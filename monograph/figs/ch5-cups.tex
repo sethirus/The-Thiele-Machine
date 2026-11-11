@@ -1,0 +1,86 @@
+\begin{thfigure}{The strip and the diamond, each a dimension with lines drawn across it; one line is one cup.}
+\begin{tikzpicture}[x=1cm,y=1cm]
+  % light from the upper left: every shadow falls to the lower right
+  % a cup standing right side up, its base centred at (#1,#2)
+  \def\cupup#1#2{\begin{scope}[shift={(#1,#2)}]
+    \fill[th lighthatch] (0.36,0.0) ellipse (0.36 and 0.085);
+    \fill[th-paper] (-0.26,0.62) -- (-0.18,0) -- (0.18,0) -- (0.26,0.62) -- cycle;
+    \fill[th lighthatch] (0.07,0) -- (0.18,0) -- (0.26,0.62) -- (0.1,0.62) -- cycle;
+    \fill[th hatch] (0,0.62) ellipse (0.26 and 0.075);
+    \fill[th xhatch] (0,0.62) ellipse (0.26 and 0.075);
+    \thline{(-0.26,0.62) -- (-0.18,0) .. controls (-0.08,-0.05) and (0.08,-0.05) .. (0.18,0) -- (0.26,0.62)}
+    \thline{(0,0.62) ellipse (0.26 and 0.075)}
+    \thline{(0.245,0.5) .. controls (0.5,0.5) and (0.48,0.16) .. (0.2,0.15)}
+  \end{scope}}
+  % a cup turned upside down, its rim on the table centred at (#1,#2): a foot ring on top, a dark wedge under the rim
+  \def\cupdown#1#2{\begin{scope}[shift={(#1,#2)}]
+    \fill[th lighthatch] (0.38,0.0) ellipse (0.4 and 0.09);
+    \fill[th-paper] (-0.27,0) -- (-0.18,0.62) -- (0.18,0.62) -- (0.27,0) -- cycle;
+    \fill[th hatch] (0.0,0) -- (0.27,0) -- (0.18,0.62) -- (0.04,0.62) -- cycle;
+    \fill[th xhatch] (0.12,0) -- (0.27,0) -- (0.18,0.62) -- (0.13,0.62) -- cycle;
+    % the dark wedge under the rim
+    \fill[th hatch] (-0.27,0) .. controls (-0.14,-0.085) and (0.14,-0.085) .. (0.27,0) .. controls (0.14,-0.03) and (-0.14,-0.03) .. cycle;
+    \fill[th xhatch] (-0.27,0) .. controls (-0.14,-0.085) and (0.14,-0.085) .. (0.27,0) .. controls (0.14,-0.03) and (-0.14,-0.03) .. cycle;
+    \thline{(-0.27,0) -- (-0.18,0.62) (0.27,0) -- (0.18,0.62)}
+    \thline{(-0.27,0) .. controls (-0.14,-0.085) and (0.14,-0.085) .. (0.27,0)}
+    % the foot ring
+    \fill[th-paper] (0,0.62) ellipse (0.18 and 0.05);
+    \thline{(0,0.62) ellipse (0.18 and 0.05)}
+    \draw[th pen,line width=0.5pt] (0,0.62) ellipse (0.11 and 0.028);
+    \thline{(0.26,0.12) .. controls (0.5,0.12) and (0.48,0.46) .. (0.2,0.47)}
+  \end{scope}}
+  \tikzset{cut/.style={th pen,line width=0.7pt,dash pattern=on 2.8pt off 1.6pt}}
+  % ================= the strip of paper =================
+  \fill[th lighthatch] (0.14,-0.14) -- (11.9,-0.12) .. controls (12.12,0.3) and (12.17,0.9) .. (12.07,1.18) -- (12.0,0.0) -- cycle;
+  \fill[th-paper] (0,0) -- (11.8,0.02) .. controls (12.0,0.4) and (12.05,0.95) .. (11.95,1.32) -- (0.02,1.34) -- cycle;
+  \thline{(0,0) -- (11.8,0.02) .. controls (12.0,0.4) and (12.05,0.95) .. (11.95,1.32) -- (0.02,1.34) -- cycle}
+  \node[th caps,anchor=south west] at (0.0,1.42) {the strip};
+  \foreach \x/\s in {1.15/proposed,3.55/set up,5.95/run,8.35/read,10.75/recorded}
+    \node[th label] at (\x,1.02) {\s};
+  % the lines across it, top edge to bottom edge, a cup standing on each
+  \foreach \x in {2.35,4.75,9.55} \draw[cut] (\x,-0.06) -- (\x,1.4);
+  \draw[th red,line width=1.25pt,dash pattern=on 3.2pt off 1.6pt] (7.15,-0.08) -- (7.15,1.4);
+  % the record, a counter lying in the read cell
+  \fill[th lighthatch] (8.42,0.5) circle (0.15);
+  \thshut{8.35}{0.58}{0.15}
+  \node[th small] at (8.35,0.2) {the record};
+  \cupup{2.35}{0.14}
+  \cupup{4.75}{0.14}
+  \cupup{7.15}{0.14}
+  \cupdown{9.55}{0.14}
+  \node[th redlabel,align=right,anchor=north east] at (7.0,-0.22) {a line across it:\\has the record reached\\at least \textup{read}?};
+  % ================= a second sheet, the diamond drawn on it =================
+  \begin{scope}[shift={(6,-7.05)}]
+    % the sheet, its lower right corner curled
+    \fill[th lighthatch] (-5.0,-0.68) -- (4.95,-0.66) -- (5.1,-0.3) -- (5.12,4.55) -- (5.0,4.65) -- (5.0,-0.5) -- (-4.85,-0.52) -- cycle;
+    \fill[th-paper] (-5.1,-0.55) -- (4.3,-0.55) .. controls (4.55,-0.3) and (4.75,-0.1) .. (4.98,0.15) -- (5.0,4.75) -- (-5.08,4.78) -- cycle;
+    \thline{(-5.1,-0.55) -- (4.3,-0.55) .. controls (4.55,-0.3) and (4.75,-0.1) .. (4.98,0.15) -- (5.0,4.75) -- (-5.08,4.78) -- cycle}
+    % the curl: the underside of the corner turned up
+    \fill[th-paper] (4.3,-0.55) .. controls (4.55,-0.3) and (4.75,-0.1) .. (4.98,0.15) .. controls (4.75,0.05) and (4.45,-0.2) .. (4.3,-0.55);
+    \fill[th hatch] (4.3,-0.55) .. controls (4.55,-0.3) and (4.75,-0.1) .. (4.98,0.15) .. controls (4.75,0.05) and (4.45,-0.2) .. (4.3,-0.55);
+    \thline{(4.3,-0.55) .. controls (4.5,-0.15) and (4.8,0.05) .. (4.98,0.15)}
+    \node[th caps,anchor=north west] at (-4.95,4.65) {the diamond};
+    % the diamond itself: neither at the bottom, two ways up, both at the top
+    \thline[th pen,th tip]{(-0.2,0.17) -- (-2.17,1.81)}
+    \thline[th pen,th tip]{(0.2,0.17) -- (2.17,1.81)}
+    \thline[th pen,th tip]{(-2.2,2.17) -- (-0.23,3.81)}
+    \thline[th pen,th tip]{(2.2,2.17) -- (0.23,3.81)}
+    % three lines across it, bowed under the places they cut off, each ending at its cup
+    \draw[cut] (-2.75,1.5) .. controls (-1.9,0.6) and (-0.5,1.0) .. (0.3,1.9) .. controls (0.7,2.35) and (1.0,2.75) .. (1.2,3.05);
+    \draw[cut] (2.75,1.5) .. controls (1.9,0.6) and (0.5,1.0) .. (-0.3,1.9) .. controls (-0.7,2.35) and (-1.0,2.75) .. (-1.2,3.05);
+    \draw[cut] (-1.0,3.25) .. controls (-0.5,3.6) and (0.5,3.6) .. (1.0,3.3) -- (1.45,3.3);
+    \cupup{-3.2}{1.05}
+    \cupdown{3.2}{1.05}
+    \cupdown{1.8}{3.3}
+    \thdot{0}{0}{0.16}
+    \thshut{-2.4}{2.0}{0.16}
+    \thdot{2.4}{2.0}{0.16}
+    \thdot{0}{4.0}{0.16}
+    \node[th label] at (0,-0.3) {neither};
+    \node[th label,anchor=south east] at (-2.15,2.22) {experiment repeated};
+    \node[th label,anchor=south west] at (2.15,2.22) {calculation checked};
+    \node[th label,anchor=east] at (-0.3,4.1) {both};
+    \node[th small,anchor=east] at (-2.65,1.95) {the record};
+  \end{scope}
+\end{tikzpicture}
+\end{thfigure}

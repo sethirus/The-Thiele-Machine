@@ -1,0 +1,68 @@
+\begin{thfigure}{A run lands on a new dot every step, comes round to its start, or has two arrows meet.}
+\begin{tikzpicture}[x=1cm,y=1cm]
+  \definecolor{th-sheet}{RGB}{252,250,245}
+  % ---- the sheet the dots are drawn on ----
+  \fill[th lighthatch] (0.2,-1.65) -- (12.65,-1.65) -- (12.65,3.20) -- (12.45,3.20) -- (12.45,-1.45) -- (0.2,-1.45) -- cycle;
+  \fill[th-sheet] (0,-1.45) rectangle (12.45,3.40);
+  \thline{(0,-1.45) rectangle (12.45,3.40)}
+  % ---- new dots, every step: the run goes on past the edge of the sheet ----
+  \thdot{0.750}{0.250}{0.200}
+  \thshut{1.677}{0.625}{0.180}
+  \thshut{2.479}{1.033}{0.162}
+  \thshut{3.166}{1.462}{0.146}
+  \thshut{3.748}{1.901}{0.131}
+  \thshut{4.236}{2.340}{0.118}
+  \thshut{4.639}{2.772}{0.106}
+  \thshut{4.966}{3.191}{0.096}
+  \draw[th faint] (5.226,3.592) circle (0.086);
+  \draw[th faint] (5.428,3.972) circle (0.077);
+  \draw[th faint] (5.580,4.329) circle (0.070);
+  \thline[th pen,th tip]{(1.000,0.351) -- (1.452,0.534)}
+  \thline[th pen,th tip]{(1.900,0.738) -- (2.279,0.931)}
+  \thline[th pen,th tip]{(2.676,1.156) -- (2.989,1.352)}
+  \thline[th pen,th tip]{(3.338,1.592) -- (3.593,1.784)}
+  \thline[th pen,th tip]{(3.898,2.036) -- (4.101,2.219)}
+  \thline[th pen,th tip]{(4.364,2.478) -- (4.523,2.648)}
+  \thline[th pen,th tip]{(4.747,2.911) -- (4.868,3.066)}
+  \thline[th faint,-{Stealth[length=2mm,width=1.6mm,round]}]{(5.050,3.321) -- (5.150,3.474)}
+  \thline[th faint,-{Stealth[length=2mm,width=1.6mm,round]}]{(5.295,3.721) -- (5.367,3.856)}
+  \thline[th faint,-{Stealth[length=2mm,width=1.6mm,round]}]{(5.482,4.099) -- (5.531,4.215)}
+  \draw[th faint,dash pattern=on 1.2pt off 2pt] (5.641,4.519) -- (5.811,5.042);
+  % ---- round to the start ----
+  \thdot{6.200}{0.100}{0.190}
+  \thshut{7.196}{0.675}{0.190}
+  \thshut{7.196}{1.825}{0.190}
+  \thshut{6.200}{2.400}{0.190}
+  \thshut{5.204}{1.825}{0.190}
+  \thshut{5.204}{0.675}{0.190}
+  \thline[th pen,th tip]{(6.434,0.235) to[bend left=18] (6.969,0.544)}
+  \thline[th pen,th tip]{(7.196,0.945) to[bend left=18] (7.196,1.563)}
+  \thline[th pen,th tip]{(6.962,1.960) to[bend left=18] (6.427,2.269)}
+  \thline[th pen,th tip]{(5.966,2.265) to[bend left=18] (5.431,1.956)}
+  \thline[th pen,th tip]{(5.204,1.555) to[bend left=18] (5.204,0.937)}
+  \thline[th pen,th tip]{(5.438,0.540) to[bend left=18] (5.973,0.231)}
+  % ---- two arrows meet ----
+  \thdot{8.163}{0.133}{0.190}
+  \thshut{9.163}{0.493}{0.190}
+  \thshut{10.243}{0.893}{0.190}
+  \thshut{11.404}{0.709}{0.190}
+  \thshut{11.938}{1.756}{0.190}
+  \thshut{11.106}{2.588}{0.190}
+  \thshut{10.059}{2.054}{0.190}
+  \thring[th red]{10.243}{0.893}{0.320}
+  \thline[th pen,th tip]{(8.417,0.224) -- (8.916,0.404)}
+  \thline[th red,th tip]{(9.416,0.587) -- (9.875,0.757)}
+  \thline[th pen,th tip]{(10.510,0.851) to[bend left=18] (11.145,0.750)}
+  \thline[th pen,th tip]{(11.527,0.950) to[bend left=18] (11.819,1.523)}
+  \thline[th pen,th tip]{(11.747,1.947) to[bend left=18] (11.292,2.402)}
+  \thline[th pen,th tip]{(10.866,2.465) to[bend left=18] (10.292,2.173)}
+  \thline[th red,th tip]{(10.101,1.787) to[bend left=18] (10.182,1.280)}
+  % ---- where each run starts, and what it does ----
+  \node[th small] at (0.750,-0.200) {start};
+  \node[th small] at (6.200,-0.350) {start};
+  \node[th small] at (8.163,-0.317) {start};
+  \node[th label] at (2.3,-0.95) {new dots, forever};
+  \node[th label] at (6.200,-0.95) {round to the start};
+  \node[th redlabel] at (10.55,-0.95) {two arrows meet};
+\end{tikzpicture}
+\end{thfigure}

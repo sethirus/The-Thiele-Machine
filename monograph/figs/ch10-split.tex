@@ -1,0 +1,69 @@
+\begin{thfigure}{The smallest picture with a direction in it, and a machine laid onto it as every split with a one-way door is.}
+\begin{tikzpicture}[x=1cm,y=1cm]
+  \def\pip#1#2{\fill[th-ink] (#1,#2) circle (0.06);}
+  \tikzset{small tip/.style={-{Stealth[length=2mm,width=1.5mm,round]}}}
+  % a do-nothing move on a state: a small loop, the big loops' shape scaled down
+  \def\stay#1#2#3{\begin{scope}[shift={(#1,#2)},rotate=#3]
+    \draw[th pen,small tip] (-0.07,0.05) .. controls (-0.32,0.45) and (0.32,0.45) .. (0.07,0.06);
+  \end{scope}}
+  % the laying: a fine line from a state up to its dot
+  \def\lay#1#2#3#4{\draw[draw=th-ink,line width=0.28pt,opacity=0.42] (#1,#2) -- ($(#3,#4)!0.36cm!(#1,#2)$);}
+  % ---------------- NO, YES, a loop on each, one arrow between ----------------
+  \thdot{3.0}{3.9}{0.34}
+  \thshut{9.0}{3.9}{0.34}
+  \node[th label,font=\normalsize\upshape] at (2.35,3.9) {NO};
+  \node[th label,font=\normalsize\upshape] at (9.75,3.9) {YES};
+  \thline[th pen,th tip]{(2.76,4.13) .. controls (1.95,5.25) and (4.05,5.25) .. (3.24,4.15)}
+  \thline[th pen,th tip]{(8.76,4.13) .. controls (7.95,5.25) and (10.05,5.25) .. (9.24,4.15)}
+  \thline[th red,th tip]{(3.42,3.9) -- (8.56,3.9)}
+  \node[th small,text=th-faint] at (6.0,3.55) {nothing comes back};
+  % ---------------- a machine laid onto it: every state on one dot, every move along an arrow ----------------
+  % the two buckets
+  \fill[th lighthatch] (3.1,1.2) ellipse (2.2 and 1.3);
+  \fill[th-paper] (3.0,1.3) ellipse (2.2 and 1.3);
+  \thline{(3.0,1.3) ellipse (2.2 and 1.3)}
+  \fill[th lighthatch] (9.1,1.2) ellipse (2.2 and 1.3);
+  \fill[th-paper] (9.0,1.3) ellipse (2.2 and 1.3);
+  \thline{(9.0,1.3) ellipse (2.2 and 1.3)}
+  % the laying, drawn first so the states and moves sit on top of it
+  \foreach \x/\y in {1.5/1.65,2.4/0.75,3.3/2.0,4.3/1.1,2.05/2.2,3.35/0.35} \lay{\x}{\y}{3.0}{3.9}
+  \foreach \x/\y in {7.7/1.05,9.3/0.65,8.1/1.5,9.0/2.15,10.2/1.6} \lay{\x}{\y}{9.0}{3.9}
+  % the wall between the buckets, with the one-way door in it
+  \fill[th lighthatch] (6.15,-0.1) -- (6.3,-0.17) -- (6.3,0.52) -- (6.15,0.6) -- cycle;
+  \fill[th lighthatch] (6.15,2.0) -- (6.3,1.92) -- (6.3,2.6) -- (6.15,2.68) -- cycle;
+  \foreach \ya/\yb in {-0.1/0.6,2.0/2.68} {
+    \fill[th-paper] (5.85,\ya) rectangle (6.15,\yb);
+    \fill[th hatch] (5.85,\ya) rectangle (6.15,\yb);
+    \fill[th xhatch] (5.85,\ya) rectangle (6.15,\yb);
+    \thline{(5.85,\ya) rectangle (6.15,\yb)} }
+  \fill[th-paper] (5.73,0.6) rectangle (5.85,0.78); \fill[th hatch] (5.73,0.6) rectangle (5.85,0.78); \thline{(5.73,0.6) rectangle (5.85,0.78)}
+  \fill[th-paper] (5.73,1.82) rectangle (5.85,2.0); \fill[th hatch] (5.73,1.82) rectangle (5.85,2.0); \thline{(5.73,1.82) rectangle (5.85,2.0)}
+  \draw[th pen,line width=0.5pt,dash pattern=on 1.6pt off 1.4pt] (6.0,0.6) arc[start angle=-90,end angle=-12,radius=1.4];
+  \begin{scope}[shift={(6.0,2.0)},rotate=-12]
+    \fill[th-paper] (0.05,-0.05) rectangle (1.4,0.07);
+    \fill[th lighthatch] (0.05,-0.05) rectangle (1.4,0.0);
+    \draw[th pen,line width=0.8pt,line join=round] (0.05,-0.05) rectangle (1.4,0.07);
+    \draw[th pen,line width=0.45pt] (0.35,-0.05) -- (0.35,0.07) (1.1,-0.05) -- (1.1,0.07);
+  \end{scope}
+  \fill[th-ink] (6.0,2.0) circle (0.065);
+  \fill[th-paper] (6.0,2.0) circle (0.022);
+  % its states
+  \foreach \x/\y in {1.5/1.65,2.4/0.75,3.3/2.0,4.3/1.1,2.05/2.2,3.35/0.35} \pip{\x}{\y}
+  \foreach \x/\y in {7.7/1.05,9.3/0.65,8.1/1.5,9.0/2.15,10.2/1.6} \pip{\x}{\y}
+  % moves that stay on NO: one chain, one pair, and one state that stays where it is
+  \draw[th pen,small tip] (2.14,2.23) .. controls (2.5,2.4) and (2.85,2.25) .. (3.2,2.05);
+  \draw[th pen,small tip] (1.58,1.6) .. controls (1.8,1.1) and (2.0,0.85) .. (2.3,0.77);
+  \draw[th pen,small tip] (2.5,0.7) .. controls (2.8,0.5) and (3.0,0.4) .. (3.25,0.36);
+  \stay{3.35}{0.35}{-70}
+  % moves that cross from NO to YES, through the door
+  \thline[th pen,small tip]{(4.4,1.08) .. controls (5.2,1.0) and (5.5,0.95) .. (6.0,0.95) .. controls (6.6,0.95) and (7.0,1.02) .. (7.59,1.05)}
+  \thline[th pen,small tip]{(3.4,1.98) .. controls (4.6,1.75) and (5.4,1.32) .. (6.0,1.32) .. controls (6.8,1.32) and (7.5,1.42) .. (7.99,1.49)}
+  % moves that stay on YES, each chain ending in a state that stays where it is
+  \draw[th pen,small tip] (7.8,1.0) .. controls (8.3,0.7) and (8.8,0.6) .. (9.2,0.64);
+  \stay{9.3}{0.65}{-50}
+  \draw[th pen,small tip] (8.2,1.55) .. controls (8.4,1.9) and (8.6,2.1) .. (8.9,2.14);
+  \draw[th pen,small tip] (9.1,2.12) .. controls (9.5,2.05) and (9.9,1.85) .. (10.12,1.66);
+  \stay{10.2}{1.6}{25}
+  \node[th caps] at (6,-0.5) {a machine laid onto it};
+\end{tikzpicture}
+\end{thfigure}

@@ -98,12 +98,13 @@ it, one step at a time, and tries to break it.
 Now look back at the pencil computer with a stop in it. That's Turing's
 machine, in miniature. Turing's machine, from his 1936 paper, is a tape and a
 table of rules: from where it is, the table says where it goes next. A thing
-and moves. It already has something that settles and stays settled: whether it
-has stopped, the same question you asked of 3, 4 and 5. What Turing never put
-in is a price on the move that stops it. Put one in, and a Turing machine that
-ever stops fits every line above. So this isn't a rival to Turing's machine,
-and it computes nothing his can't. With that price in, his machine that stops
-is one kind of Thiele machine.
+and moves. Read the way people read it now, with a stop in it, it already has
+something that settles and stays settled: whether it has stopped, the same
+question you asked of 3, 4 and 5. What Turing never put in is a price on the
+move that stops it. Put one in, and a Turing machine that ever stops fits
+every line above. So this isn't a rival to Turing's machine, and it computes
+nothing his can't. With that price in, his machine that stops is one kind of
+Thiele machine.
 
 Now try this. Give two people the same messy list of numbers. The first sorts
 it, then goes back down it checking that every number is no bigger than the
@@ -124,10 +125,11 @@ condition you put on the machine. The bare definition doesn't hand it to you.
 One more picture to carry through the book. Write "checked" on Turing's tape,
 and nothing in his model stops the next rule from rubbing it out, or from
 printing it without the check; a particular table might leave it alone, but
-the model doesn't make it hold. Cover a Thiele machine's record with your hand
-and set the price of settling to zero, and what's left is a bare machine that
-steps: every one of them, Turing's included, is a Thiele machine with a
-blindfold on.
+the model doesn't make it hold. Turing himself kept the digits of his answers
+that way, by how he wrote his tables, and his machines paid nothing for it.
+Cover a Thiele machine's record with your hand and set the price of settling
+to zero, and what's left is a bare machine that steps: every one of them,
+Turing's included, is a Thiele machine with a blindfold on.
 
 It's called the Thiele Machine. The afterword says why.
 
@@ -170,18 +172,30 @@ chapter states.
   decides whether its own shortcuts are sound, under the conditions stated.
   Chapter 17.
 
-- Heat, given Landauer. If Landauer's principle holds, a merge of states the
-  machine could really have been in gives off at least a set amount of heat;
-  on a state that's already known it sets no floor at all. The principle is an
-  assumption with its critics named, never something the book proves. Chapter
-  20.
+- Heat, given something warm. Grant three conditions: nothing is lost, or at
+  least the even spread is kept, the surroundings are a heat bath at a
+  temperature above zero, and the bath starts apart from the machine, with
+  whatever runs the step apart from the two together and back where it
+  began. Then a merge of states the machine could really have been in gives
+  off at least kT ln 2 of heat for every bit it removes, on average. That's
+  David Reeb and Michael Wolf's theorem, worked in the book with plain
+  chances, and it's Landauer's principle with its conditions written out; the
+  book names its critics. On a state that's already known there's no floor.
+  Chapter 20.
 
 - How much room keeping takes. Exact counts of the states a machine needs to
   hold off a merge. Chapter 21.
 
 Chapter 22 sorts every claim in the book into shown, chosen, assumed, cited,
 thesis, or not claimed. The theses are labeled as theses, among them the
-pointer thesis (Chapter 19) and the Thiele thesis (Chapter 22).
+pointer thesis (Chapter 19) and the Thiele thesis (Chapter 22). The Thiele
+thesis is that nothing in the world crowds itself: take anything physical
+together with everything it touches, spread the chances evenly over its
+states, and every step leaves them spread evenly. Grant it, and keeping an
+answer for good, on finitely many states, takes room outside whatever holds
+the answer. When that room comes from a heat bath that meets Chapter 20's
+other two conditions, it costs heat; that floor needs only steps that keep
+the even spread, which the thesis grants.
 
 
 WHERE TO READ MORE

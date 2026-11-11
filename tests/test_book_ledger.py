@@ -1,0 +1,103 @@
+"""The ledger in chapter twenty-two, the proof map and the proofs must agree.
+
+Every ledger row has a proof-map row with the same claim and the same kind;
+every proof-map row has a ledger row; every Gallina name a proof-map row cites
+is declared in the file it names.  A row marked shown must cite at least one
+Gallina name.
+"""
+from __future__ import annotations
+
+import re
+from pathlib import Path
+
+import pytest
+
+ROOT = Path(__file__).resolve().parents[1]
+TEX = ROOT / "monograph" / "monograph.tex"
+MAP = ROOT / "monograph" / "checks" / "proof_map.md"
+
+DECL = r"(?:Theorem|Lemma|Corollary|Proposition|Fact|Remark|Example|Definition|Fixpoint|Inductive|Record|CoFixpoint|Instance|Axiom|Parameter)"
+
+
+def _norm(s: str) -> str:
+    s = s.replace("``", '"').replace("''", '"').replace("`", "'")
+    umlaut = {"a": "ä", "o": "ö", "u": "ü", "e": "ë", "i": "ï", "A": "Ä", "O": "Ö", "U": "Ü"}
+    s = re.sub(r"\\\"\{?([aeiouAEIOU])\}?", lambda m: umlaut[m.group(1)], s)
+    s = s.replace("{,}", ",").replace("---", "—").replace("--", "–")
+    s = re.sub(r"\\emph\{([^}]*)\}", r"\1", s)
+    s = re.sub(r"\\textbf\{([^}]*)\}", r"\1", s)
+    s = s.replace("\\&", "&").replace("\\%", "%").replace("\\_", "_").replace("~", " ")
+    s = re.sub(r"\$([^$]*)\$", r"\1", s)
+    return re.sub(r"\s+", " ", s).strip().rstrip(".")
+
+
+def ledger_rows() -> list[tuple[str, str, str]]:
+    text = TEX.read_text(encoding="utf-8")
+    start = text.index("\\section{What's shown, what's chosen, what's argued}")
+    block = text[start:]
+    block = block[block.index("\\begin{longtable}"): block.index("\\end{longtable}")]
+    rows = []
+    for line in block.splitlines():
+        line = line.strip()
+        if not line.endswith("\\\\") or "\\textbf{Claim}" in line or line.startswith("\\"):
+            continue
+        cells = [c.strip() for c in line[:-2].split(" & ")]
+        if len(cells) != 3:
+            continue
+        rows.append(tuple(_norm(c) for c in cells))  # type: ignore[arg-type]
+    return rows
+
+
+def map_rows() -> list[dict[str, str]]:
+    rows = []
+    for line in MAP.read_text(encoding="utf-8").splitlines():
+        if not line.startswith("| ") or line.startswith("| #") or line.startswith("|---"):
+            continue
+        cells = [c.strip() for c in line.strip().strip("|").split("|")]
+        if len(cells) < 7:
+            continue
+        rows.append(dict(zip(["id", "ch", "claim", "kind", "python", "gallina", "status"], cells)))
+    return rows
+
+
+def test_ledger_and_map_have_the_same_rows() -> None:
+    ledger = ledger_rows()
+    themap = map_rows()
+    assert len(ledger) > 100, "ledger table not found or too small"
+    ledger_set = {(c, k) for c, k, _ in ledger}
+    map_set = {(_norm(r["claim"]), _norm(r["kind"])) for r in themap}
+    missing_in_map = sorted(ledger_set - map_set)
+    missing_in_ledger = sorted(map_set - ledger_set)
+    msg = []
+    for c, k in missing_in_map:
+        msg.append(f"ledger row has no proof-map row with same claim and kind: [{k}] {c[:90]}")
+    for c, k in missing_in_ledger:
+        msg.append(f"proof-map row has no ledger row with same claim and kind: [{k}] {c[:90]}")
+    assert not msg, "\n".join(msg)
+    assert len(ledger) == len(themap), f"{len(ledger)} ledger rows vs {len(themap)} proof-map rows"
+
+
+def _cited(gallina: str) -> list[tuple[list[str], str]]:
+    out = []
+    for m in re.finditer(r"([^();]+?)\s*\(([^()]*\.v)\)", gallina):
+        names = [n.strip() for n in re.split(r",|\band\b", m.group(1)) if re.fullmatch(r"[A-Za-z_][\w']*", n.strip())]
+        out.append((names, m.group(2).strip()))
+    return out
+
+
+@pytest.mark.parametrize("row", map_rows(), ids=lambda r: r["id"])
+def test_every_cited_gallina_name_is_declared(row: dict[str, str]) -> None:
+    kind = row["kind"].lower()
+    cited = _cited(row["gallina"])
+    if kind.startswith("shown"):
+        assert cited, f"row {row['id']} is marked shown but cites no Gallina theorem"
+    for names, rel in cited:
+        path = ROOT / rel
+        if not path.exists():
+            path = ROOT / "monograph" / rel
+        assert path.exists(), f"row {row['id']} cites missing file {rel}"
+        src = path.read_text(encoding="utf-8", errors="ignore")
+        for name in names:
+            assert re.search(DECL + r"\s+" + re.escape(name) + r"\b", src), (
+                f"row {row['id']}: {name} is not declared in {rel}"
+            )

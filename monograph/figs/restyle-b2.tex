@@ -1,0 +1,42 @@
+\begin{thfigure}{On average, half a bit is lost.}
+\begin{tikzpicture}[x=1.12cm,y=1.12cm]
+  % a card, standing a little crooked, with the shade it throws
+  \def\card#1#2#3{%
+    \begin{scope}[shift={(#1,0)},rotate=#2]
+      \fill[th lighthatch] (-0.38,-0.62) ++(0.08,-0.06) rectangle ++(0.84,1.24);
+      \fill[th-paper,rounded corners=2.5pt] (-0.42,-0.6) rectangle (0.42,0.6);
+      \draw[th pen,rounded corners=2.5pt] (-0.42,-0.6) rectangle (0.42,0.6);
+      \draw[th ghost,rounded corners=2.5pt] (-0.395,-0.62) rectangle (0.445,0.58);
+      \draw[th faint,line width=0.3pt,rounded corners=1.5pt] (-0.32,-0.5) rectangle (0.32,0.5);
+      \node[font=\large\itshape,text=th-ink] at (0,0) {#3};
+    \end{scope}
+    \node[th small] at (#1,-0.95) {one quarter};}
+  % a box marked with its letter, open at the top
+  \def\markedbox#1#2{%
+    \begin{scope}[shift={(#1,-3.2)}]
+      \fill[th hatch] (0.55,-0.45) -- (0.8,-0.27) -- (0.8,0.63) -- (0.55,0.45) -- cycle;
+      \fill[th xhatch] (-0.55,0.45) -- (0.55,0.45) -- (0.8,0.63) -- (-0.3,0.63) -- cycle;
+      \fill[th-paper] (-0.55,-0.45) rectangle (0.55,0.45);
+      \thline{(-0.55,-0.45) -- (0.55,-0.45) -- (0.55,0.45) -- (-0.55,0.45) -- cycle}
+      \thline{(0.55,-0.45) -- (0.8,-0.27) -- (0.8,0.63) -- (-0.3,0.63) -- (-0.55,0.45)}
+      \thline{(0.55,0.45) -- (0.8,0.63)}
+      \node[font=\large\itshape,text=th-ink] at (0,0) {#2};
+    \end{scope}}
+  \card{-3.6}{4}{A}
+  \card{-1.2}{-3}{B}
+  \card{1.2}{2}{C}
+  \card{3.6}{-4}{D}
+  \markedbox{-2.4}{X}
+  \markedbox{1.2}{Y}
+  \markedbox{3.6}{Z}
+  % where each card goes; two land in one box
+  \thline[th red,th tip]{(-3.55,-1.2) .. controls (-3.4,-1.9) and (-2.8,-2.1) .. (-2.55,-2.48)}
+  \thline[th red,th tip]{(-1.25,-1.2) .. controls (-1.4,-1.9) and (-2.0,-2.1) .. (-2.25,-2.48)}
+  \thline[th pen,th tip]{(1.2,-1.2) .. controls (1.15,-1.7) and (1.25,-2.1) .. (1.22,-2.48)}
+  \thline[th pen,th tip]{(3.6,-1.2) .. controls (3.55,-1.7) and (3.65,-2.1) .. (3.62,-2.48)}
+  \node[th small,align=center] at (-2.4,-4.15) {one half\\could have been A or B};
+  \node[th small,align=center] at (1.2,-4.15) {one quarter\\was C};
+  \node[th small,align=center] at (3.6,-4.15) {one quarter\\was D};
+  \node[th label] at (0,-5.1) {Half the time one question is left open; half the time the card is known.};
+\end{tikzpicture}
+\end{thfigure}

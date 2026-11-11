@@ -165,7 +165,9 @@ A configuration is the whole state: the table does not change, and the next conf
 function of the configuration alone. So a Turing machine is a machine with at most one next state,
 with the configurations as states. The claims that other models of computation compute the same
 functions as Turing's are \kind{cited}. The Church-Turing thesis, and the claim that every machine
-that can be built is covered, are claims about the world; no result in this document rests on them.
+that can be built is covered, are claims about the world. The only result here that rests on one is
+Proposition~\ref{spec:listing}(c), which takes the physical form as a stated hypothesis,
+Remark~\ref{spec:physical-ct}.
 \end{remark}
 
 \argued{sec:steps}
@@ -558,10 +560,12 @@ one-to-one on $D_{t-1}$, every term is $0$ and $|D_n|=|D_0|$.
 \argued{sec:why-charge}
 
 \begin{remark}
-Three claims about the world sit beside these results and none of them is used here: Landauer's
-principle (stated in its own chapter as an assumption), that a real device tells apart only finitely
-many states in a bounded space, and that a machine starts clean. Which reading counts as settling, and
-what the price list charges, are chosen.
+Four claims about the world sit beside these results and none of them is used here: that nothing is ever
+lost, so the whole moves one-to-one, under which Proposition~\ref{spec:outside-room} counts the room a merge
+takes outside; Landauer's principle (stated in its own chapter as an assumption, and derived there,
+Theorem~\ref{spec:thermal-floor}, from a step that keeps the even spread on a memory and a heat bath at $T>0$
+that start uncorrelated); that a real device tells apart only finitely many states in a bounded space; and
+that a machine starts clean. Which reading counts as settling, and what the price list charges, are chosen.
 \end{remark}
 
 %=============================================================================
@@ -2132,7 +2136,7 @@ E\ \ge\ |b_n|-|b_0|\ \ge\ 2u-[\,g(b_0)=\mathrm{yes}\,]\ \ge\ 2u-1 .\qedhere
 \]
 \end{proof}
 
-\begin{remark}[Outside the two conditions are the other two doors]\label{spec:other-doors}
+\begin{remark}[Outside the two conditions are the other two doors]\label{spec:other-doors} \kind{shown for the examples; sorting what lies outside the two conditions into these two doors is chosen (how the doors are named)}
 If (C2) fails, a box that a write takes down unlocks every round with no wrong answer: with $E=1$, the check
 setting the box up, the failing write setting it down, and $g$ the identity, every round unlocks. That is the
 third door, and by Proposition~\ref{spec:toggle-merges} it merges at the wipe and at the check. If (C1) fails,
@@ -2538,11 +2542,79 @@ temperature.
 
 \begin{assumption}[Landauer's principle]\label{spec:landauer} \kind{assumed; cited}
 For a chosen physical memory whose states are the states of $S$, symmetric (its states alike apart from
-their labels), prepared in a spread $p$, and in contact with surroundings at temperature $T$, a step $f$
-hands to the surroundings an average heat, over that preparation, of at least
-$k_BT\ln2\cdot\Delta_f(p)$. This is Landauer's principle in the general form used in the book; its general
-validity is disputed, and the book names the critics. It is not claimed of single runs.
+their labels), prepared in a spread $p$, and in contact with surroundings that are a heat bath at temperature
+$T$ starting uncorrelated with the memory, a step $f$ hands to the surroundings an average heat, over that
+preparation, of at least $k_BT\ln2\cdot\Delta_f(p)$. This is Landauer's principle in the general form used in
+the book; its general validity is disputed, and the book names the critics. It is not claimed of single runs.
+Theorem~\ref{spec:thermal-floor} derives it from plainer conditions, with the memory's actual spread after the
+step, $p'$, in place of $f_*p$. Under those conditions no step carries out a merge exactly: $p'$ only approaches
+$f_*p$, and $k_BT\ln2\cdot\Delta_f(p)$ is the limit of the theorem's bound. What stays assumed, of a given
+device, is that it meets those conditions.
 \end{assumption}
+
+\argued{sec:heat}
+
+\begin{theorem}[The floor from a thermal start]\label{spec:thermal-floor} \kind{cited (Reeb and Wolf, Theorem 3 and Section 5.1); argued on the page for plain chances}
+Let a memory with spread $p$ on finitely many states and a bath with finitely many states $b$ of energies $E_b$
+start uncorrelated, the bath in its thermal spread $g_b=e^{-E_b/k_BT}/Z$ at a temperature $T>0$. Let one step act
+on the memory and the bath, one-to-one on their joint states or, more generally, keeping the even spread on
+them (for quantum states: unitary, or more generally unital). A driver may take part: it starts uncorrelated
+with the memory and the bath taken together, and the step returns it exactly to its own start state from every
+joint state. Let
+$p'$ be the memory's spread after the step and $Q$ the bath's gain in average energy. Then, with $H_e$ the
+entropy in natural logarithms,
+\[ Q\ \ge\ k_BT\,\bigl(H_e(p)-H_e(p')\bigr). \]
+If moreover $p$ has $k$ states of positive chance, then so does $p'$, at least: a bath at $T>0$ with finitely
+many states carries out no merge of states of positive chance exactly, and settles no memory exactly.
+\end{theorem}
+
+\begin{proof}[Proof for plain chances]
+A driver that the step returns to its start on every run sees, for each of its start states $d$, a step on the
+memory and the bath alone, one-to-one (or keeping the even spread) since the whole step is; the driver's start is
+independent of the memory and the bath, so the step they see is the average of those steps weighted by the
+driver's spread, and an average of steps that keep the even spread keeps it. (Since the driver is returned, no
+chance moves between its start states, so each step it sees has rows and columns summing to one.) So it suffices
+to treat a step on the memory and the bath alone.
+The start is a product, so its entropy is $H_e(p)+H_e(g)$; a one-to-one step carries each chance to its own
+state, so the joint entropy after is the same, and a step that keeps the even spread is a doubly stochastic
+table, which can only raise it; and a joint spread has entropy at most the sum of its two marginals. Hence $H_e(g')-H_e(g)\ge H_e(p)-H_e(p')$, where $g'$ is the bath's spread after. By
+$\ln y\le y-1$ with $y=g_b/g'_b$, weighted by $g'_b$ and summed, $H_e(g')\le \sum_b g'_b E_b/k_BT+\ln Z$, with
+equality for $g'=g$. Subtracting, $H_e(g')-H_e(g)\le Q/k_BT$. For the last claim: every $g_b>0$, so the start
+puts positive chance on exactly $k$ times as many joint states as the bath has; a one-to-one step keeps that
+count, and a step that keeps the even spread can't lower it. For the second, let $P$ be its table, $A$ the joint states
+of positive chance before and $B$ after. Every row from a state of $A$ puts all its weight in $B$, so
+$\sum_{x\in A}\sum_{y\in B}P(x,y)=|A|$; every column sums to one, so the same sum is at most $|B|$. A memory with
+fewer than $k$ states of positive chance leaves room for fewer than $k$ times as many as the bath has. A merge
+$f$ of two states of positive chance gives $f_*p$ fewer than $k$ of them, so $p'\ne f_*p$.
+For quantum states and a unitary step, the statement is Reeb and Wolf's Theorem 3 and the rank remark after their
+Proposition 5. For a unital step, and for a driver uncorrelated with the memory and the bath taken together and left
+unchanged (their memory register $M$), their Section 5.1 gives the inequality, using that a unital positive
+trace-preserving map does not decrease von Neumann entropy (Alberti and Uhlmann, as cited there). For the last
+claim, the spectrum of $\Phi(\rho)$ is majorized by that of $\rho$ when $\Phi$ is unital (a theorem of Alberti and
+Uhlmann's, not cited by Reeb and Wolf for this), so if $\Phi(\rho)$ had smaller rank $r'$, its $r'$ largest
+eigenvalues would sum to $1$ while those of $\rho$ sum to less. The joint state's rank is at most the memory's rank
+times the bath's dimension, and the start's rank is exactly $k$ times it, so the memory keeps rank at least $k$.
+\end{proof}
+
+\begin{remark}[Each condition is needed]\label{spec:floor-conditions} \kind{cited (Vaccaro and Barnett; del Rio and four coauthors); illustrations shown}
+Without a step that keeps the even spread: sending both states of the memory to one and leaving the bath alone
+lowers the memory's entropy with $Q=0$. Without a thermal bath: swapping the memory with a spin known to be
+down whose two states have one energy erases the memory and moves no energy; a spin known to be down is thermal
+at no temperature when its two states have one energy. Without an uncorrelated start: a bath spin always equal
+to the memory, its own spread thermal, lets the memory be reset by a flip controlled by that spin with $Q=0$.
+Without the step acting on the memory and the bath alone: the swap above, with the blank spin counted beside the
+bath and not returned, is such a step. Without an uncorrelated driver: let the bath's levels come in pairs of
+equal energy and the driver start as a copy of the bath's level, uncorrelated with the memory. The step that
+swaps each joint state where the memory reads $1$ and the driver matches the bath with the one where the memory
+reads $0$, the bath is on the other level of that pair, and the driver is the same, is one-to-one, never changes
+the driver, erases the memory on every state the start allows, and moves no energy. A driver uncorrelated with
+the memory and with the bath one at a time is not enough either: with $d=m\oplus b$ for an evenly spread memory
+bit $m$ and a bath spin $b$ whose two states have one energy, flipping $m$ when $d\oplus b=1$ erases it with
+$Q=0$. Without $T>0$: for
+$T<0$ the step from $\ln y\le y-1$ gives $Q\le k_BT\,(H_e(p)-H_e(p'))$, which is below zero when the memory
+loses entropy. Vaccaro and Barnett erase into energy-degenerate spins at a cost in angular momentum; del Rio
+and four coauthors show the cost can be negative with quantum correlations.
+\end{remark}
 
 \argued{sec:heat}
 
@@ -2616,6 +2688,9 @@ Given Assumption~\ref{spec:landauer}: in the setting of Proposition~\ref{spec:ra
 from the even spread on $Y\cup K$ is at least
 $k_BT\ln2\cdot\max\bigl(\log_2\frac{m+k}{m},\frac{2k}{m+k}\bigr)$; from the even spread on the colliding pair
 of (c) it is at least $k_BT\ln2$; and under the spread of Proposition~\ref{spec:any-spread} it is positive.
+Under the conditions of Theorem~\ref{spec:thermal-floor} in place of the assumption, the bound is $k_BT$ times
+the entropy the memory actually loses; as the memory's spread after the step approaches $f_*p$, that bound
+approaches $k_BT\ln2\cdot\Delta_f(p)$, which the floors above bound from below.
 For $m=k=1$ the first floor is $k_BT\ln 2$, about $2.87\times10^{-21}$\,J at $300$\,K. For $m=1000$, $k=1$ it
 is $\frac{2\ln2}{1001}k_BT$, about $k_BT/722$, about $500$ times less than for $m=1$.
 \end{corollary}
@@ -3064,10 +3139,10 @@ each is at most $\log_2m_{\step(\cdot,i)}\le\cost(i)$ by Proposition~\ref{spec:t
 
 \argued{sec:keeping}
 
-\begin{thesis}[The second law as the toll]\label{spec:second-law} \kind{thesis, not shown}
-The second law of thermodynamics, read as a statement about what a coarse description can keep, is the toll
-seen from the physics side.
-\end{thesis}
+\begin{remark}[The second law as the toll]\label{spec:second-law} \kind{not claimed; a guess, not shown}
+The book records a guess: the second law of thermodynamics, read as a statement about what a coarse
+description can keep, is the toll seen from the physics side.
+\end{remark}
 
 \argued{sec:keeping}
 
@@ -3162,11 +3237,58 @@ Nothing here is claimed to settle P versus NP, or any question about what comput
 \end{remark}
 
 \begin{thesis}[The Thiele thesis]\label{spec:thiele-thesis} \kind{thesis}
+Every physical system, taken together with everything it interacts with, evolves by steps that keep the even
+spread: on a countable set of states, the step's table of chances has every column summing to one as well as
+every row, as in Proposition~\ref{spec:noisy}; for quantum states, the step is unital, $\Phi(\mathbf 1)=\mathbf 1$.
+No closed system becomes more concentrated on its own. On finitely many states this is weaker than the assumption that nothing is ever
+lost, which asks every step to be one-to-one; on infinitely many, a one-to-one step keeps the even spread
+exactly when it is also onto.
+\end{thesis}
+
+\begin{proposition}[Room outside a merge, where nothing is lost]\label{spec:outside-room} \kind{shown}
+Let $G:M\times O\to M\times O$ be one-to-one, written $G(x,o)=(g(x,o),h(x,o))$, and let $J\subseteq M\times O$
+be a set of joint starts with $g(x,o)=m^*$ for every $(x,o)\in J$. Then $h$ is one-to-one on $J$, so the
+outside lands on at least $|J|$ states. In particular, if $J=P\times A$, the outside lands on at least
+$|P|\cdot|A|$ states, $|P|$ times the $|A|$ it could be in before; for $|P|=2$ that is twice, one bit.
+\end{proposition}
+
+\begin{proof}
+If $h(x,o)=h(x',o')$ for two different starts in $J$, then $G(x,o)=(m^*,h(x,o))=G(x',o')$.
+\end{proof}
+
+\par\noindent\textit{Argued in the book's point chapter and in Chapter~\ref{B-sec:shown-chosen}.}\par
+
+\begin{remark}[What follows from it]\label{spec:thesis-consequences} \kind{shown, given the thesis, by the results cited; the collapse sentence cited (Carlesso and five coauthors)}
+By Proposition~\ref{spec:noisy}, and for quantum steps Proposition~\ref{spec:quantum}(c), on finitely many states
+such a step cannot raise a reading that stays, so a
+reading raised and kept for good needs an unending supply of states outside the ones that carry it. Where the
+whole step is one-to-one, Proposition~\ref{spec:outside-room} gives the size of that room. Where the room is
+taken from a heat bath under the conditions of Theorem~\ref{spec:thermal-floor}, it costs at least $k_BT$ per
+natural unit of the memory's entropy lost, on average. What would contradict the thesis is a closed system
+whose step concentrates the even spread; collapse models that thermalize toward a temperature of their own are
+of that kind, and collapse models whose averaged equation takes the evenly mixed state to itself are not.
+\end{remark}
+
+\begin{remark}[The physical Church--Turing thesis for final answers]\label{spec:physical-ct} \kind{assumed once, as the hypothesis of Proposition~\ref{spec:listing}(c); not claimed true}
 Every physical process that computes with final answers has an exact description as a machine with one next
 state for every state, given by a program-computable step on a countable set of states, with inputs placed
 by a computable map, on which the answer is a computable box that no run from any input ever turns from up
-to down, on accepted and rejected inputs alike.
-\end{thesis}
+to down, on accepted and rejected inputs alike. Proposition~\ref{spec:final-answers} shows that everything in
+this statement but computability holds by definition of any process with final answers and a next state for
+every state, taken on the states its runs reach from inputs indexed by $\N$, which are countably many.
+\end{remark}
+
+\begin{proposition}[Final answers are a reading that never goes back]\label{spec:final-answers} \kind{shown}
+Let $f:S\to S$, a set of starts, and an answer $q:S\to\{\bot,\mathrm{yes},\mathrm{no}\}$ be given, ordered by
+$\bot\le\mathrm{yes}$, $\bot\le\mathrm{no}$ and each value below itself. On the states reachable from the starts,
+$q$ is final (once $q(s)$ is yes or no, $q(f(s))$ is the same) exactly when $q(s)\le q(f(s))$ for every reachable
+$s$. So the process, with its reachable states, its own step and $q$ as the reading, is a machine whose answer
+no run turns off.
+\end{proposition}
+
+\begin{proof}
+If $q(s)=\bot$ the inequality holds; if $q(s)$ is yes or no, $q(s)\le q(f(s))$ says exactly that $q(f(s))=q(s)$.
+\end{proof}
 
 \argued{sec:shown-chosen}
 
@@ -3177,8 +3299,8 @@ $A=\{x:\exists n\ \rd(f^n(\iota(x)))=\mathrm{yes}\}$.
 \begin{enumerate}[label=(\alph*)]
 \item $A$ is listable: some program lists exactly the elements of $A$.
 \item Every listable set is the set $A$ of such a description.
-\item Given Thesis~\ref{spec:thiele-thesis}, every set that a physical process accepts with final answers is
-listable.
+\item Given the statement of Remark~\ref{spec:physical-ct}, every set that a physical process accepts with final
+answers is listable.
 \item The condition on rejected inputs is needed: the reading that starts at no, is yes while program $x$ is
 running, and falls to no for good when it stops, is yes for good exactly on the programs that never stop,
 and that set is not listable.
@@ -3209,6 +3331,14 @@ model makes a mark, once written, stay.
 \begin{proof}
 Every map of that type is a table.
 \end{proof}
+
+\begin{remark}[Turing's own record]\label{spec:turing-record} \kind{cited (Turing, 1936)}
+Turing's 1936 machines write the figures of the computed sequence on alternate squares, and of the rest he
+wrote, ``It will only be these rough notes which will be liable to erasure''; the sequence computed is ``the
+subsequence of the symbols printed by it which are of the first kind.'' So his machines carry a record that
+never goes back. The figures stay on the tape by the convention he uses in writing tables, and the sequence
+computed stays by his definition of it. Neither is held by the model's step, and both are priced at zero.
+\end{remark}
 
 \argued{sec:shown-chosen}
 

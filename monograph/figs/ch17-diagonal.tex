@@ -1,0 +1,52 @@
+\begin{thfigure}{The new row differs from every row at that row's own place, so it's nobody's row.}
+\begin{tikzpicture}[x=1cm,y=1cm]
+  % the sheet on the table: its shadow, and a corner turned down
+  \begin{scope}[rotate around={2:(3.6,3)},transform shape]
+  \fill[th lighthatch] (0.2,-0.18) -- (7.38,-0.18) -- (7.38,5.3) -- (7.18,5.3) -- (7.18,0.02) -- (0.2,0.02) -- cycle;
+  \fill[th-paper] (0,0) -- (7.18,0) -- (7.18,5.5) -- (6.68,6.0) -- (0,6.0) -- cycle;
+  \thline{(6.68,6.0) -- (0,6.0) -- (0,0) -- (7.18,0) -- (7.18,5.5)}
+  \fill[th lighthatch] (6.68,6.0) -- (7.18,5.5) -- (6.76,5.56) -- cycle;
+  \thline{(6.68,6.0) -- (6.76,5.56) -- (7.18,5.5) -- cycle}
+  % the table, ruled by hand
+  \def\cx#1{1.98+0.74*(#1-1)}
+  \def\ry#1{5.27-0.64*#1}
+  \foreach \p in {1,...,5}{\node[th caps] at ({\cx{\p}},5.5) {\p};}
+  \thline[th pen,line width=0.5pt]{(0.25,5.18) -- (5.3,5.18)}
+  \thline[th pen,line width=0.5pt]{(1.48,5.75) -- (1.48,1.8)}
+  \foreach \n/\r [count=\i] in {Amy/{1,0,1,1,0},Ben/{0,0,1,0,1},Cal/{1,1,1,0,0},Dana/{0,1,0,1,1},Eve/{1,0,0,1,0}}{%
+    \node[th label,anchor=west] at (0.35,{\ry{\i}}) {\n};
+    \foreach \d [count=\j] in \r {\node[th label] at ({\cx{\j}},{\ry{\i}}) {\d};}}
+  % the diagonal: each row asked about its own place
+  \foreach \i in {1,...,5}{\thring{\cx{\i}}{\ry{\i}}{0.25}}
+  \node[th small,anchor=west] at ({\cx{5}+0.3},{\ry{5}}) {the diagonal};
+  % the new row, each place flipped
+  \thline[th pen,line width=0.5pt]{(0.25,1.6) -- (5.3,1.6)}
+  \draw[th pen,line width=0.5pt] (0.25,1.52) -- (5.3,1.52);
+  \foreach \d [count=\j] in {0,1,0,0,1}{\node[th redlabel,font=\normalsize\itshape] at ({\cx{\j}},1.05) {\d};}
+  \node[th redlabel] at ({\cx{3}},0.45) {nobody's row};
+  \end{scope}
+  % its shadow on the table
+  \begin{scope}[shift={(6.62,0.62)},rotate=36]
+    \fill[th hatch] (0.9,-0.2) -- (4.55,-0.2) -- (4.5,-0.34) -- (1.2,-0.34) -- cycle;
+  \end{scope}
+  % the pencil that wrote it
+  \begin{scope}[shift={(6.62,0.62)},rotate=36]
+    \def\pl{4.4}\def\pw{0.19}
+    \fill[th-paper] (0,0) -- (0.7,\pw) -- (\pl,\pw) -- (\pl,-\pw) -- (0.7,-\pw) -- cycle;
+    % three faces of the hexagonal body, lit from above: lines run along it
+    \foreach \y/\o in {-0.175/0.9,-0.155/0.9,-0.135/0.85,-0.115/0.8,-0.095/0.7,-0.04/0.35,0.01/0.25}{\draw[th-ink,line width=0.28pt,opacity=\o] (0.72,\y) -- (\pl-0.55,\y);}
+    \draw[th-ink,line width=0.35pt] (0.7,0.07) -- (\pl-0.55,0.07) (0.7,-0.07) -- (\pl-0.55,-0.07);
+    % the ferrule and the rubber
+    \fill[th hatch] (\pl-0.55,-\pw) rectangle (\pl-0.2,\pw);
+    \foreach \x in {-0.5,-0.42,-0.34,-0.26}{\draw[th-ink,line width=0.45pt] (\pl+\x,\pw) -- (\pl+\x,-\pw);}
+    \fill[th lighthatch] (\pl-0.2,-\pw) -- (\pl-0.2,\pw) -- (\pl-0.05,\pw) arc[start angle=90,end angle=-90,radius=\pw] -- cycle;
+    \thline{(\pl-0.2,\pw) -- (\pl-0.05,\pw) arc[start angle=90,end angle=-90,radius=\pw] -- (\pl-0.2,-\pw)}
+    % the sharpened wood, scalloped where the blade went, and the lead
+    \draw[th-ink,line width=0.4pt] (0.7,\pw) .. controls (0.62,0.08) .. (0.7,0.0) .. controls (0.62,-0.08) .. (0.7,-\pw);
+    \foreach \t in {0.3,0.38,...,0.66}{\draw[th-ink,line width=0.28pt,opacity=0.75] (\t,{-0.068-(\t-0.25)*0.28}) -- (\t,{-0.02});}
+    \fill[th-ink] (0,0) -- (0.25,0.068) -- (0.25,-0.068) -- cycle;
+    \thline{(0,0) -- (0.7,\pw) -- (\pl-0.2,\pw) (0,0) -- (0.7,-\pw) -- (\pl-0.2,-\pw)}
+    \draw[th pen,line width=0.55pt] (\pl-0.55,\pw) -- (\pl-0.55,-\pw) (\pl-0.2,\pw) -- (\pl-0.2,-\pw);
+  \end{scope}
+\end{tikzpicture}
+\end{thfigure}

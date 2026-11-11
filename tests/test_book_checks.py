@@ -52,5 +52,7 @@ def test_proof_compiles_closed(proof: Path, tmp_path: Path) -> None:
                          capture_output=True, text=True, timeout=580)
     assert out.returncode == 0, (out.stdout + out.stderr)[-3000:]
     for block in out.stdout.split("Axioms:")[1:]:
-        names = set(re.findall(r"^([A-Za-z_][\w.']*) :", block, flags=re.M))
+        # An axiom prints as "name : type", or, when the type is long, as the
+        # name alone on its line with " : type" indented on the next.
+        names = set(re.findall(r"^([A-Za-z_][\w.']*)(?= :|\n[ \t]+:)", block, flags=re.M))
         assert names <= REAL_NUMBER_AXIOMS, sorted(names - REAL_NUMBER_AXIOMS)

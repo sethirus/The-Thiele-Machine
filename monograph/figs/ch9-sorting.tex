@@ -1,0 +1,66 @@
+\begin{thfigure}{A sorting with a one-way door: it tells you a question was closed, not that it was closed right.}
+\begin{tikzpicture}[x=1cm,y=1cm]
+  % light from the upper left: the floor of the field darkens toward the lower right
+  \def\pip#1#2{\fill[th-ink] (#1,#2) circle (0.05);}
+  \tikzset{step tip/.style={-{Stealth[length=1.7mm,width=1.3mm,round]}}}
+  % ---------------- the field of states: every state the machine could be in ----------------
+  \fill[th lighthatch] (5.6,2.1) ellipse (5.55 and 2.6);
+  \fill[th-paper] (5.45,2.25) ellipse (5.55 and 2.6);
+  \begin{scope}
+    \clip (5.45,2.25) ellipse (5.55 and 2.6);
+    \fill[th lighthatch,even odd rule] (5.45,2.25) ellipse (5.55 and 2.6) (5.15,2.55) ellipse (5.4 and 2.5);
+    \fill[th hatch,even odd rule] (5.45,2.25) ellipse (5.55 and 2.6) (5.3,2.4) ellipse (5.5 and 2.6);
+  \end{scope}
+  \thline{(5.45,2.25) ellipse (5.55 and 2.6)}
+  \foreach \x/\y in {2.06/0.63,0.51/1.79,4.51/3.66,3.8/0.94,2.72/1.2,3.64/3.92,4.34/0.31,3.05/3.06,0.96/1.33,
+                     0.42/2.84,4.89/0.82,1.87/3.41,4.41/4.39,4.43/2.97,1.3/2.19,3.31/0.53}
+    \pip{\x}{\y}
+  \foreach \x/\y in {6.32/4.48,7.42/4.26,8.6/3.55,9.9/3.3,10.3/2.75,6.9/1.25,9.5/1.2,10.15/1.5,6.6/0.35,8.3/0.2,9.35/0.6}
+    \pip{\x}{\y}
+  \node[th label,font=\normalsize\upshape] at (4.6,4.6) {NO};
+  \node[th label,font=\normalsize\upshape] at (6.45,4.6) {YES};
+  % ---------------- steps inside yes: every one of them stays on the yes side ----------------
+  \draw[th pen,step tip] (8.7,3.53) .. controls (9.1,3.65) and (9.5,3.55) .. (9.8,3.33);
+  \draw[th pen,step tip] (6.66,0.42) .. controls (6.45,0.8) and (6.5,1.1) .. (6.8,1.22);
+  \draw[th pen,step tip] (9.58,1.17) .. controls (9.8,1.1) and (10.0,1.25) .. (10.08,1.44);
+  \node[th small,align=left,anchor=north west] at (7.05,0.98) {no step leads\\back out};
+  % ---------------- the wall, with its doorway ----------------
+  \fill[th lighthatch] (5.6,-0.6) -- (5.75,-0.67) -- (5.75,1.72) -- (5.6,1.8) -- cycle;
+  \fill[th lighthatch] (5.6,2.9) -- (5.75,2.82) -- (5.75,5.0) -- (5.6,5.07) -- cycle;
+  \foreach \ya/\yb in {-0.6/1.8,2.9/5.07} {
+    \fill[th-paper] (5.3,\ya) rectangle (5.6,\yb);
+    \fill[th hatch] (5.3,\ya) rectangle (5.6,\yb);
+    \fill[th xhatch] (5.3,\ya) rectangle (5.6,\yb);
+    \thline{(5.3,\ya) rectangle (5.6,\yb)} }
+  % the stop: a lip on the no side of each jamb, so the leaf can shut against it and go no further
+  \fill[th-paper] (5.18,1.8) rectangle (5.3,2.0);
+  \fill[th hatch] (5.18,1.8) rectangle (5.3,2.0);
+  \thline{(5.18,1.8) rectangle (5.3,2.0)}
+  \fill[th-paper] (5.18,2.7) rectangle (5.3,2.9);
+  \fill[th hatch] (5.18,2.7) rectangle (5.3,2.9);
+  \thline{(5.18,2.7) rectangle (5.3,2.9)}
+  % ---------------- two claims walk through ----------------
+  \thdot{3.7}{2.55}{0.11}
+  \thdot{3.45}{1.85}{0.11}
+  \node[th small,anchor=east] at (3.5,2.6) {claim true};
+  \node[th small,anchor=east] at (3.25,1.82) {claim false};
+  \thline[th pen,th tip]{(3.85,2.53) .. controls (4.6,2.45) and (5.0,2.35) .. (5.45,2.32) .. controls (6.1,2.28) and (6.7,2.35) .. (7.2,2.42)}
+  \thline[th pen,th tip]{(3.6,1.85) .. controls (4.5,1.9) and (5.0,2.08) .. (5.45,2.1) .. controls (6.1,2.12) and (6.8,1.9) .. (7.25,1.78)}
+  \thshut{7.4}{2.44}{0.11}
+  \thshut{7.45}{1.76}{0.11}
+  \node[th small,anchor=west,text=th-faint] at (7.6,2.48) {claim true};
+  \node[th small,anchor=west,text=th-faint] at (7.65,1.74) {claim false};
+  \node[th small,align=left,anchor=west] at (8.95,2.12) {settled,\\either way};
+  % ---------------- the door: hinged at the top of the doorway, swung wide into yes ----------------
+  \draw[th red,line width=0.7pt,dash pattern=on 2pt off 1.5pt] (5.45,1.8) arc[start angle=-90,end angle=-16,radius=1.1];
+  \begin{scope}[shift={(5.45,2.9)},rotate=-16]
+    \fill[th-paper] (0.05,-0.05) rectangle (1.1,0.07);
+    \fill[th lighthatch] (0.05,-0.05) rectangle (1.1,0.0);
+    \draw[th red,line width=1pt,line join=round] (0.05,-0.05) rectangle (1.1,0.07);
+    \draw[th red,line width=0.5pt] (0.3,-0.05) -- (0.3,0.07) (0.85,-0.05) -- (0.85,0.07);
+  \end{scope}
+  \fill[th-red] (5.45,2.9) circle (0.07);
+  \fill[th-paper] (5.45,2.9) circle (0.025);
+  \node[th redlabel,align=left,anchor=south west] at (5.85,3.15) {a door that only\\swings one way};
+\end{tikzpicture}
+\end{thfigure}

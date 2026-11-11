@@ -1,0 +1,68 @@
+\begin{thfigure}{A floor and a ceiling at the drop pin every price: one on the step that settles, zero on every other, when the price may depend on where the step starts.}
+\begin{tikzpicture}[x=1cm,y=1cm]
+  % light from the upper left
+  % a small block carrying a numeral, standing on the floor at (#1,#2), held under the ceiling
+  \def\block#1#2#3#4{\begin{scope}[shift={(#1,#2)}]
+    \fill[th-paper] (-0.24,0) rectangle (0.24,0.42);
+    \fill[th hatch] (0.24,0) -- (0.32,0.06) -- (0.32,0.48) -- (0.24,0.42) -- cycle;
+    \fill[th lighthatch] (-0.24,0.42) -- (0.24,0.42) -- (0.32,0.48) -- (-0.16,0.48) -- cycle;
+    \thline{(-0.24,0) rectangle (0.24,0.42)}
+    \thline{(0.24,0.42) -- (0.32,0.48) -- (-0.16,0.48) -- (-0.24,0.42) (0.32,0.48) -- (0.32,0.06) -- (0.24,0)}
+    \node[#4,font=\small\upshape] at (0,0.21) {#3};
+  \end{scope}}
+  % ---------------- the record along a run ----------------
+  \node[th small] at (3.0,4.62) {not done, potential 1};
+  \node[th small] at (9.0,4.62) {done, potential 0};
+  \foreach \x in {1.0,3.0,5.0} \thdot{\x}{3.95}{0.2}
+  \foreach \x in {7.0,9.0,11.0} \thshut{\x}{3.95}{0.2}
+  \foreach \x in {1.0,3.0,5.0,7.0,9.0} \thline[th pen,th tip]{(\x+0.28,3.95) -- (\x+1.7,3.95)}
+  % the guides from each step down to its price
+  \foreach \x in {2,4,6,8,10} \draw[th faint,dash pattern=on 1pt off 1.6pt] (\x,3.7) -- (\x,3.38);
+  % ---------------- the ceiling: a beam, its underside at the drop ----------------
+  \fill[th-paper] (0.4,3.3) -- (11.6,3.3) -- (11.6,2.3) -- (7.0,2.3) -- (7.0,3.0) -- (5.0,3.0) -- (5.0,2.3) -- (0.4,2.3) -- cycle;
+  \fill[th lighthatch] (0.4,3.3) -- (11.6,3.3) -- (11.6,2.3) -- (7.0,2.3) -- (7.0,3.0) -- (5.0,3.0) -- (5.0,2.3) -- (0.4,2.3) -- cycle;
+  % the underside, in deeper shade
+  \fill[th hatch] (0.4,2.3) rectangle (5.0,2.46);
+  \fill[th hatch] (5.0,3.0) rectangle (7.0,3.14);
+  \fill[th hatch] (7.0,2.3) rectangle (11.6,2.46);
+  \fill[th hatch] (5.0,2.3) rectangle (5.14,3.0);
+  \thline{(0.4,3.3) -- (11.6,3.3) -- (11.6,2.3) -- (7.0,2.3) -- (7.0,3.0) -- (5.0,3.0) -- (5.0,2.3) -- (0.4,2.3) -- cycle}
+  \draw[th ghost] (0.6,2.95) .. controls (2.0,2.91) and (3.5,2.99) .. (4.8,2.95) (7.2,2.97) .. controls (8.5,2.93) and (10.0,3.01) .. (11.4,2.95);
+  \node[th small,anchor=east,fill=th-paper,inner sep=1.5pt] at (11.35,2.75) {the ceiling, at most the drop};
+  % ---------------- the floor: a stone step, lit along its top edge, its face in shadow ----------------
+  \fill[th lighthatch] (0.55,1.18) -- (11.78,1.18) -- (11.78,1.85) -- (11.6,1.85) -- (11.6,1.33) -- (0.55,1.33) -- cycle;
+  \fill[th-paper] (0.4,1.33) -- (11.6,1.33) -- (11.6,1.88) -- (7.0,1.88) -- (7.0,2.58) -- (5.0,2.58) -- (5.0,1.88) -- (0.4,1.88) -- cycle;
+  \fill[th hatch] (0.4,1.33) -- (11.6,1.33) -- (11.6,1.75) -- (7.0,1.75) -- (7.0,2.45) -- (5.0,2.45) -- (5.0,1.75) -- (0.4,1.75) -- cycle;
+  \fill[th xhatch] (0.4,1.33) -- (11.6,1.33) -- (11.6,1.75) -- (7.0,1.75) -- (7.0,2.45) -- (5.0,2.45) -- (5.0,1.75) -- (0.4,1.75) -- cycle;
+  \fill[th hatch] (7.0,1.75) rectangle (7.13,2.58);
+  \thline{(0.4,1.33) -- (11.6,1.33) -- (11.6,1.88) -- (7.0,1.88) -- (7.0,2.58) -- (5.0,2.58) -- (5.0,1.88) -- (0.4,1.88) -- cycle}
+  \node[th small,anchor=west] at (0.7,1.0) {the floor, at least the drop};
+  % the price on each step, a block held between floor and ceiling
+  \block{2.0}{1.88}{0}{th label}
+  \block{4.0}{1.88}{0}{th label}
+  \block{6.0}{2.58}{1}{th redlabel}
+  \block{8.0}{1.88}{0}{th label}
+  \block{10.0}{1.88}{0}{th label}
+  % ---------------- the count: a stick split down the middle, notched once where the step settled ----------------
+  \draw[th faint,dash pattern=on 1pt off 1.6pt] (6.0,1.28) -- (6.0,0.3);
+  \begin{scope}[shift={(0,-0.28)}]
+    \fill[th lighthatch] (0.75,-0.72) -- (11.6,-0.72) .. controls (11.78,-0.64) and (11.78,-0.1) .. (11.62,0.0) -- (11.5,0.0) -- (11.5,-0.2) -- (11.48,-0.58) -- (0.75,-0.58) -- cycle;
+    % the two halves, a hair apart
+    \fill[th-paper] (0.6,0.42) -- (11.35,0.44) .. controls (11.56,0.4) and (11.56,0.16) .. (11.35,0.12) -- (0.6,0.14) .. controls (0.44,0.18) and (0.44,0.38) .. (0.6,0.42);
+    \thline{(0.6,0.42) -- (11.35,0.44) .. controls (11.56,0.4) and (11.56,0.16) .. (11.35,0.12) -- (0.6,0.14) .. controls (0.44,0.18) and (0.44,0.38) .. (0.6,0.42)}
+    \fill[th-paper] (0.63,0.04) -- (11.38,0.02) .. controls (11.58,-0.02) and (11.58,-0.26) .. (11.38,-0.3) -- (0.63,-0.28) .. controls (0.47,-0.24) and (0.47,0.0) .. (0.63,0.04);
+    \thline{(0.63,0.04) -- (11.38,0.02) .. controls (11.58,-0.02) and (11.58,-0.26) .. (11.38,-0.3) -- (0.63,-0.28) .. controls (0.47,-0.24) and (0.47,0.0) .. (0.63,0.04)}
+    % the grain, long lines along each half
+    \draw[th ghost] (0.7,0.35) .. controls (3.5,0.31) and (7.5,0.38) .. (11.3,0.34)
+                    (0.7,0.22) .. controls (4.0,0.26) and (8.0,0.19) .. (11.3,0.23)
+                    (0.73,-0.05) .. controls (3.5,-0.01) and (7.5,-0.08) .. (11.33,-0.04)
+                    (0.73,-0.19) .. controls (4.0,-0.23) and (8.0,-0.16) .. (11.33,-0.2);
+    % the one notch, cut across before the split, so each half carries it
+    \fill[th hatch] (5.83,0.14) -- (6.0,0.4) -- (6.17,0.14) -- cycle;
+    \thline{(5.83,0.14) -- (6.0,0.4) -- (6.17,0.14)}
+    \fill[th hatch] (5.83,0.02) -- (6.0,-0.24) -- (6.17,0.02) -- cycle;
+    \thline{(5.83,0.02) -- (6.0,-0.24) -- (6.17,0.02)}
+    \node[th small,anchor=north west] at (0.7,-0.5) {the count};
+  \end{scope}
+\end{tikzpicture}
+\end{thfigure}

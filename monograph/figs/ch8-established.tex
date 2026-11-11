@@ -1,0 +1,64 @@
+\begin{thfigure}{An established record has all three together: earned by a passing check, paid for, and permanent.}
+\begin{tikzpicture}[x=1cm,y=1cm]
+  % light from the upper left: every shadow falls to the lower right
+  \def\pip#1#2{\fill[th-ink] (#1,#2) circle (0.045);}
+  % ================= the check: every list it could be handed, in two piles =================
+  \node[th label] at (1.5,2.75) {a check};
+  \fill[th lighthatch] (1.62,0.83) ellipse (1.6 and 0.95);
+  \fill[th-paper] (1.5,0.95) ellipse (1.6 and 0.95);
+  \fill[th lighthatch] (1.3,1.89) .. controls (1.08,1.3) and (1.52,0.6) .. (1.3,0.01)
+     arc[start angle=262.8,end angle=97.2,x radius=1.6,y radius=0.95] -- cycle;
+  \thline{(1.3,1.89) .. controls (1.08,1.3) and (1.52,0.6) .. (1.3,0.01)}
+  \thline{(1.5,0.95) ellipse (1.6 and 0.95)}
+  \node[th small] at (0.6,2.15) {says no};
+  \node[th small] at (2.3,2.15) {says yes};
+  \pip{0.3}{0.95} \pip{0.7}{0.55} \pip{0.95}{1.25} \pip{0.5}{1.4} \pip{0.85}{0.2}
+  \pip{1.75}{0.35} \pip{2.65}{1.35} \pip{1.7}{1.5} \pip{2.75}{0.55}
+  \thshut{2.1}{1.0}{0.12}
+  \node[th small] at (2.15,0.6) {this list};
+  \node[th caps] at (1.5,-0.45) {earned};
+  % ================= the record =================
+  \node[th label] at (7.0,2.75) {the record};
+  \fill[th lighthatch] (5.1,0.85) ellipse (0.3 and 0.24);
+  \fill[th-paper] (5.0,0.95) circle (0.26);
+  \thdot{5.0}{0.95}{0.26}
+  \fill[th lighthatch] (9.1,0.85) ellipse (0.3 and 0.24);
+  \thshut{9.0}{0.95}{0.26}
+  \node[th small] at (5.0,0.38) {no};
+  \node[th small] at (9.0,0.3) {yes};
+  \thring[th red]{9.0}{0.95}{0.48}
+  \node[th redlabel] at (9.0,1.82) {established};
+  \thline[th pen,th tip]{(5.3,1.1) .. controls (6.3,1.75) and (7.6,1.75) .. (8.45,1.17)}
+  \node[th small] at (6.9,1.92) {raised};
+  % it stays where it is: a round loop, out past the ring
+  \thline[th pen,th tip]{(9.47,1.12) .. controls (10.35,1.95) and (11.05,0.95) .. (10.3,0.45) .. controls (10.05,0.3) and (9.75,0.4) .. (9.52,0.72)}
+  \node[th caps] at (9.0,-0.45) {permanent};
+  % the passing check comes first, then the raise
+  \draw[th pen,line width=0.6pt,dash pattern=on 1.8pt off 1.6pt,-{Stealth[length=2.2mm,width=1.6mm]}]
+     (2.26,1.08) .. controls (3.3,1.5) and (4.3,1.6) .. (5.15,1.28);
+  \node[th small] at (3.75,1.72) {passed, then};
+  % ================= the count: a hazel tally stick, split lengthwise, notched once under the raise =================
+  \begin{scope}[shift={(0,-0.35)}]
+    % shadow on the table
+    \fill[th lighthatch] (5.45,-1.45) -- (8.65,-1.45) .. controls (8.82,-1.37) and (8.82,-0.85) .. (8.68,-0.76) -- (5.5,-0.76) -- (5.5,-0.92) -- (8.5,-0.92) -- (8.5,-1.3) -- (5.45,-1.3) -- cycle;
+    % the two halves, laid a hair apart
+    \fill[th-paper] (5.3,-0.6) -- (8.5,-0.58) .. controls (8.7,-0.62) and (8.7,-0.86) .. (8.5,-0.9) -- (5.3,-0.88) .. controls (5.14,-0.84) and (5.14,-0.64) .. (5.3,-0.6);
+    \thline{(5.3,-0.6) -- (8.5,-0.58) .. controls (8.7,-0.62) and (8.7,-0.86) .. (8.5,-0.9) -- (5.3,-0.88) .. controls (5.14,-0.84) and (5.14,-0.64) .. (5.3,-0.6)}
+    \fill[th-paper] (5.33,-0.98) -- (8.53,-1.0) .. controls (8.72,-1.04) and (8.72,-1.28) .. (8.53,-1.32) -- (5.33,-1.3) .. controls (5.17,-1.26) and (5.17,-1.02) .. (5.33,-0.98);
+    \thline{(5.33,-0.98) -- (8.53,-1.0) .. controls (8.72,-1.04) and (8.72,-1.28) .. (8.53,-1.32) -- (5.33,-1.3) .. controls (5.17,-1.26) and (5.17,-1.02) .. (5.33,-0.98)}
+    % the grain, long lines along each half
+    \draw[th ghost] (5.4,-0.67) .. controls (6.5,-0.63) and (7.5,-0.7) .. (8.45,-0.66)
+                    (5.4,-0.8) .. controls (6.6,-0.84) and (7.6,-0.78) .. (8.45,-0.82)
+                    (5.42,-1.08) .. controls (6.5,-1.04) and (7.5,-1.1) .. (8.48,-1.06)
+                    (5.42,-1.22) .. controls (6.6,-1.26) and (7.6,-1.2) .. (8.48,-1.22);
+    % the one notch, cut across before the split, so each half carries it
+    \fill[th hatch] (6.78,-0.88) -- (6.95,-0.66) -- (7.12,-0.88) -- cycle;
+    \thline{(6.78,-0.88) -- (6.95,-0.66) -- (7.12,-0.88)}
+    \fill[th hatch] (6.78,-1.0) -- (6.95,-1.22) -- (7.12,-1.0) -- cycle;
+    \thline{(6.78,-1.0) -- (6.95,-1.22) -- (7.12,-1.0)}
+    \node[th caps] at (6.95,-1.75) {paid for};
+  \end{scope}
+  \draw[th faint,dash pattern=on 1pt off 1.4pt] (6.95,1.55) -- (6.95,-0.85);
+  \node[th small,anchor=west] at (8.95,-1.3) {the toll, paid at the raise};
+\end{tikzpicture}
+\end{thfigure}

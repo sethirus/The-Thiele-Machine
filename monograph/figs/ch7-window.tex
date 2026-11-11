@@ -1,0 +1,78 @@
+\begin{thfigure}{Both results show 1 through the window, and none of the four readers gets the flag right on both.}
+\begin{tikzpicture}[x=1cm,y=1cm]
+  % a state: its position in a ring, its hidden flag on a pole above it, flying or lowered
+  \def\state#1#2#3#4{% x, y, position, u/d
+    \fill[th-paper] (#1,#2) circle (0.25);
+    \thdot{#1}{#2}{0.25}
+    \node[th label,font=\upshape\small] at (#1,#2) {#3};
+    \thline{(#1,#2+0.27) -- (#1,#2+1.15)}
+    \fill[th-ink] (#1,#2+1.17) circle (0.03);
+    \ifx#4u
+      \fill[th hatch] (#1,#2+1.12) -- (#1+0.42,#2+1.0) -- (#1,#2+0.85) -- cycle;
+      \thline{(#1,#2+1.12) -- (#1+0.42,#2+1.0) -- (#1,#2+0.85)}
+      \node[th small,anchor=west] at (#1+0.44,#2+1.0) {up};
+    \else
+      \fill[th hatch] (#1,#2+0.6) .. controls (#1+0.12,#2+0.5) and (#1+0.18,#2+0.42) .. (#1+0.14,#2+0.3) -- (#1,#2+0.33) -- cycle;
+      \thline{(#1,#2+0.6) .. controls (#1+0.12,#2+0.5) and (#1+0.18,#2+0.42) .. (#1+0.14,#2+0.3) -- (#1,#2+0.33)}
+      \node[th small,anchor=west] at (#1+0.3,#2+0.5) {down};
+    \fi}
+  \def\tick#1#2{\thline{(#1-0.12,#2) -- (#1-0.03,#2-0.1) -- (#1+0.14,#2+0.13)}}
+  \def\cross#1#2{\thline{(#1-0.1,#2-0.1) -- (#1+0.1,#2+0.1) (#1-0.1,#2+0.1) -- (#1+0.1,#2-0.1)}}
+  % ================= the far wall, where the light lands =================
+  \fill[th lighthatch] (7.3,-1.75) -- (9.1,-1.8) -- (9.05,-0.9) -- (9.15,0.6) -- (9.05,2.4) -- (9.1,4.75) -- (7.3,4.7) -- (7.35,3.0) -- (7.3,1.2) -- cycle;
+  \thline{(7.3,-1.75) -- (9.1,-1.8) -- (9.05,-0.9) -- (9.15,0.6) -- (9.05,2.4) -- (9.1,4.75) -- (7.3,4.7) -- (7.35,3.0) -- (7.3,1.2) -- cycle}
+  % the two pictures: the patches the window lets through
+  \fill[th-paper] (7.7,2.85) -- (8.75,2.8) -- (8.78,3.9) -- (7.72,3.92) -- cycle;
+  \thline[th ghost]{(7.7,2.85) -- (8.75,2.8) -- (8.78,3.9) -- (7.72,3.92) -- cycle}
+  \node[th label,font=\upshape\normalsize] at (8.23,3.37) {0};
+  \fill[th-paper] (7.7,0.2) -- (8.75,0.15) -- (8.78,1.25) -- (7.72,1.27) -- cycle;
+  \thline[th ghost]{(7.7,0.2) -- (8.75,0.15) -- (8.78,1.25) -- (7.72,1.27) -- cycle}
+  \node[th label,font=\upshape\normalsize] at (8.23,0.72) {1};
+  % ================= what comes through =================
+  \thline[th pen,th tip]{(2.2,3.4) -- (7.6,3.4)}
+  \thline[th red,th tip]{(2.2,1.6) .. controls (4.0,1.35) and (6.0,0.85) .. (7.6,0.78)}
+  \thline[th red,th tip]{(2.2,-0.2) .. controls (4.0,0.05) and (6.0,0.6) .. (7.6,0.66)}
+  % ================= the window: an opening in a piece of wall, seen at an angle =================
+  \fill[th-paper,even odd rule] (4.0,-1.75) -- (4.3,-1.9) -- (4.75,-1.7) -- (5.25,-1.9) -- (5.5,-1.7) -- (5.5,4.55) -- (5.15,4.7) -- (4.8,4.5) -- (4.35,4.75) -- (4.0,4.5) -- cycle
+                                (4.4,-0.7) -- (5.15,-0.45) -- (5.15,3.95) -- (4.4,3.7) -- cycle;
+  \fill[th hatch,even odd rule] (4.0,-1.75) -- (4.3,-1.9) -- (4.75,-1.7) -- (5.25,-1.9) -- (5.5,-1.7) -- (5.5,4.55) -- (5.15,4.7) -- (4.8,4.5) -- (4.35,4.75) -- (4.0,4.5) -- cycle
+                                (4.4,-0.7) -- (5.15,-0.45) -- (5.15,3.95) -- (4.4,3.7) -- cycle;
+  \thline{(4.0,-1.75) -- (4.3,-1.9) -- (4.75,-1.7) -- (5.25,-1.9) -- (5.5,-1.7) -- (5.5,4.55) -- (5.15,4.7) -- (4.8,4.5) -- (4.35,4.75) -- (4.0,4.5) -- cycle}
+  % the reveal, the thickness of the wall, in deeper shade
+  \fill[th hatch] (4.4,-0.7) -- (4.4,3.7) -- (4.62,3.62) -- (4.62,-0.62) -- cycle;
+  \fill[th xhatch] (4.4,-0.7) -- (4.4,3.7) -- (4.62,3.62) -- (4.62,-0.62) -- cycle;
+  \fill[th hatch] (4.4,3.7) -- (5.15,3.95) -- (5.15,3.78) -- (4.62,3.62) -- cycle;
+  \thline{(4.4,-0.7) -- (5.15,-0.45) -- (5.15,3.95) -- (4.4,3.7) -- cycle}
+  \thline{(4.62,-0.62) -- (4.62,3.62) -- (5.15,3.78)}
+  % the sill
+  \fill[th-paper] (4.3,-0.85) -- (5.25,-0.55) -- (5.25,-0.4) -- (4.3,-0.7) -- cycle;
+  \fill[th lighthatch] (4.3,-0.85) -- (5.25,-0.55) -- (5.25,-0.4) -- (4.3,-0.7) -- cycle;
+  \thline{(4.3,-0.85) -- (5.25,-0.55) -- (5.25,-0.4) -- (4.3,-0.7) -- cycle}
+  % a few courses of stone
+  \draw[th ghost] (4.0,4.0) -- (4.4,4.15) (5.15,4.3) -- (5.5,4.4) (4.0,1.8) -- (4.4,1.95) (5.15,2.1) -- (5.5,2.2) (4.0,-1.2) -- (4.4,-1.05) (5.15,-0.9) -- (5.5,-0.8);
+  \node[th caps] at (4.75,5.05) {the window};
+  % ================= the states and the two moves =================
+  \state{1.9}{3.4}{0}{d}
+  \state{1.9}{1.6}{1}{u}
+  \state{1.9}{-0.2}{1}{d}
+  \node[th small,anchor=east] at (1.6,3.4) {start};
+  \thline[th pen,th tip]{(1.67,3.28) .. controls (0.85,2.9) and (0.85,2.0) .. (1.63,1.68)}
+  \thline[th pen,th tip]{(1.65,3.22) .. controls (-0.1,2.6) and (0.0,0.3) .. (1.63,-0.14)}
+  \draw[th faint,dash pattern=on 1.5pt off 1.5pt] (1.95,0.6) ellipse (1.0 and 2.1);
+  \node[th small,anchor=north] at (1.95,-1.55) {the pile behind 1};
+  % ================= every possible reader, from what it sees to an answer =================
+  \node[th small,anchor=west] at (-0.55,-2.5) {every possible reader of ``is the flag up?''};
+  \node[th small,anchor=east] at (0.2,-4.2) {on 1, flag up};
+  \node[th small,anchor=east] at (0.2,-4.6) {on 1, flag down};
+  \foreach \a/\b/\up [count=\i from 0] in {no/no/0,no/yes/1,yes/no/0,yes/yes/1} {
+    \begin{scope}[shift={(0.75+\i*2.35,-3.35)}]
+      \node[th small,font=\footnotesize\upshape] (s0) at (0,0.28) {0};
+      \node[th small,font=\footnotesize\upshape] (s1) at (0,-0.28) {1};
+      \node[th small,anchor=west] (no) at (0.95,0.28) {no};
+      \node[th small,anchor=west] (yes) at (0.95,-0.28) {yes};
+      \draw[th pen,-{Stealth[length=1.8mm,width=1.3mm,round]}] (0.18,0.28) -- (\a.west);
+      \draw[th pen,-{Stealth[length=1.8mm,width=1.3mm,round]}] (0.18,-0.28) -- (\b.west);
+      \ifnum\up=1 \tick{0.7}{-0.85} \cross{0.7}{-1.25} \else \cross{0.7}{-0.85} \tick{0.7}{-1.25} \fi
+    \end{scope}}
+\end{tikzpicture}
+\end{thfigure}

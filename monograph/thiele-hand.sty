@@ -1,0 +1,45 @@
+% thiele-hand.sty: the book's hand-drawn figures.
+% Black ink on warm paper, a pen line that wavers the way a hand does, an
+% engraver's hatching for shade, and one crimson for the thing to notice.
+\ProvidesPackage{thiele-hand}[2026/11/08 Hand-drawn figures]
+\RequirePackage{tikz}
+\usetikzlibrary{arrows.meta,calc,decorations.pathmorphing,patterns,patterns.meta,positioning,fadings,shadings,intersections}
+\pgfmathsetseed{1846}
+
+\definecolor{th-ink}{RGB}{34,30,28}
+\definecolor{th-paper}{RGB}{247,243,234}
+\definecolor{th-red}{RGB}{160,38,30}
+\definecolor{th-faint}{RGB}{140,132,124}
+
+\tikzset{
+  % the pen: smooth, with a second faint pass a hair off the first (see \thline)
+  th pen/.style={draw=th-ink,line width=0.8pt,line cap=round,line join=round},
+  th ghost/.style={draw=th-ink,line width=0.3pt,opacity=0.45,line cap=round,line join=round},
+  th red/.style={draw=th-red,line width=1.2pt,line cap=round,line join=round},
+  th faint/.style={draw=th-faint,line width=0.55pt,line cap=round},
+  th tip/.style={-{Stealth[length=3mm,width=2.2mm,round]}},
+  % the engraver's shading: fine lines, then crossed for deeper shade
+  th hatch/.style={pattern={Lines[angle=40,distance=1.2pt,line width=0.36pt]},pattern color=th-ink},
+  th xhatch/.style={pattern={Lines[angle=-40,distance=1.6pt,line width=0.3pt]},pattern color=th-ink},
+  th lighthatch/.style={pattern={Lines[angle=40,distance=2.4pt,line width=0.3pt]},pattern color=th-ink},
+  th label/.style={font=\itshape\small,text=th-ink},
+  th small/.style={font=\itshape\footnotesize,text=th-ink},
+  th caps/.style={font=\footnotesize\scshape,text=th-faint},
+  th redlabel/.style={font=\itshape\small,text=th-red},
+}
+
+% \thline[style]{path}: a line drawn twice, the way a hand goes over it.
+\newcommand{\thline}[2][th pen]{\draw[#1] #2; \draw[th ghost,shift={(0.025,-0.02)}] #2;}
+% \thring[style]{x}{y}{r}: a hand-drawn ring, smooth and a little uneven.
+\newcommand{\thring}[4][th pen]{%
+  \draw[#1] plot[smooth cycle,tension=0.8,samples at={0,36,...,324},variable=\t]
+    ({#2+(#4)*(1+0.022*rand)*cos(\t)},{#3+(#4)*(1+0.022*rand)*sin(\t)});}
+% \thdot{x}{y}{r}: an open dot. \thshut{x}{y}{r}: a dot shaded the way an engraver shades.
+\newcommand{\thdot}[3]{\thring{#1}{#2}{#3}\thring[th ghost]{#1+0.02}{#2-0.02}{#3+0.025}}
+\newcommand{\thshut}[3]{\fill[th hatch] (#1,#2) circle (#3); \fill[th xhatch] (#1,#2) circle (#3);\thdot{#1}{#2}{#3}}
+\newcommand{\thhalf}[3]{\fill[th hatch] (#1,#2) circle (#3);\thdot{#1}{#2}{#3}}
+
+% A figure set in the book: drawing centred, one line under it in italics.
+\newenvironment{thfigure}[1]{\par\medskip\begin{center}\begin{minipage}{\linewidth}\centering\def\thcaption{#1}}%
+  {\par\vspace{2mm}{\footnotesize\itshape\thcaption\par}\end{minipage}\end{center}\medskip}
+\endinput

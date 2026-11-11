@@ -1,0 +1,115 @@
+\begin{thfigure}{A coin turned over and back all night settles nothing; the door swings one way, once.}
+\begin{tikzpicture}[x=1cm,y=1cm]
+  % one kitchen, one night: a candle on the table is the only light
+  \begin{scope}[x={(1cm,0cm)},y={(-0.55cm,-0.4cm)},z={(0cm,1cm)}]
+    \def\W{11.0}\def\H{4.0}\def\D{2.4}
+    % ---- the back wall, plaster hatched finer as it gets further from the candle
+    \begin{scope}
+      \clip (0,0,0) -- (\W,0,0) -- (\W,0,\H) -- (0,0,\H) -- cycle;
+      \fill[pattern={Lines[angle=40,distance=3.4pt,line width=0.28pt]},pattern color=th-ink] (0,0,0) rectangle (\W,0,\H);
+      \begin{scope}[even odd rule]
+        \clip (1.9,0,2.4) circle (2.0) (-1,0,-1) rectangle (13,0,5);
+        \fill[pattern={Lines[angle=40,distance=2.2pt,line width=0.3pt]},pattern color=th-ink] (0,0,0) rectangle (\W,0,\H);
+      \end{scope}
+      \begin{scope}[even odd rule]
+        \clip (1.9,0,2.4) circle (3.8) (-1,0,-1) rectangle (13,0,5);
+        \fill[pattern={Lines[angle=-40,distance=2.6pt,line width=0.28pt]},pattern color=th-ink] (0,0,0) rectangle (\W,0,\H);
+      \end{scope}
+      \begin{scope}[even odd rule]
+        \clip (1.9,0,2.4) circle (6.2) (-1,0,-1) rectangle (13,0,5);
+        \fill[pattern={Lines[angle=-40,distance=1.5pt,line width=0.28pt]},pattern color=th-ink] (0,0,0) rectangle (\W,0,\H);
+      \end{scope}
+    \end{scope}
+    % ---- the floor: boards coming toward us, fading
+    \foreach \x in {0.5,1.3,2.1,2.9,3.7,4.5,5.3,6.1,6.9,7.7} {
+      \draw[th faint,line width=0.3pt,opacity=0.45] (\x,0,0) -- (\x,\D,0);}
+    \foreach \x in {10.6} {\draw[th faint,line width=0.3pt,opacity=0.45] (\x,0,0) -- (\x,\D,0);}
+    \thline{(0,0,0) -- (\W,0,0)}
+    % ---- the doorway on the right, cut in the wall
+    \begin{scope}[shift={(8.35,0,0)}]
+      \fill[th-paper] (-0.12,0,0) rectangle (1.82,0,3.42);
+      % where it stood open: a faint ghost, swung toward us from its hinge
+      \draw[th faint,line width=0.45pt,dash pattern=on 1.5pt off 1.5pt] (0,0,0) -- (0,1.7,0) -- (0,1.7,3.3) -- (0,0,3.3);
+      % the door, shut in its frame, its far jamb in the candle's shade
+      \fill[th hatch] (1.7,0,0) -- (1.7,0,3.3) -- (1.82,0,3.42) -- (1.82,0,0) -- cycle;
+      \fill[th lighthatch] (-0.12,0,3.42) -- (1.82,0,3.42) -- (1.7,0,3.3) -- (0,0,3.3) -- cycle;
+      \thline{(-0.12,0,0) -- (-0.12,0,3.42) -- (1.82,0,3.42) -- (1.82,0,0)}
+      \thline{(0,0,0) -- (0,0,3.3) -- (1.7,0,3.3) -- (1.7,0,0)}
+      \draw[th pen,line width=0.45pt] (0.28,0,1.85) rectangle (1.42,0,2.95);
+      \draw[th pen,line width=0.45pt] (0.28,0,0.3) rectangle (1.42,0,1.5);
+      \fill[th hatch] (1.42,0,1.85) -- (1.42,0,2.95) -- (1.36,0,2.89) -- (1.36,0,1.91) -- cycle;
+      \fill[th hatch] (1.42,0,0.3) -- (1.42,0,1.5) -- (1.36,0,1.44) -- (1.36,0,0.36) -- cycle;
+      \fill[th hatch] (0.28,0,1.85) -- (1.42,0,1.85) -- (1.36,0,1.91) -- (0.34,0,1.91) -- cycle;
+      \fill[th hatch] (0.28,0,0.3) -- (1.42,0,0.3) -- (1.36,0,0.36) -- (0.34,0,0.36) -- cycle;
+      \fill[th-ink] (1.5,0,1.65) circle (1.7pt);
+      % the swing: one way, once
+      \draw[th red,th tip] plot[smooth,domain=88:5,samples=30,variable=\t] ({1.7*cos(\t)},{1.7*sin(\t)},0);
+    \end{scope}
+    % ---- the table, in front of the wall on the left
+    \def\tz{1.75}
+    \fill[th-paper] (0.7,0.9,\tz) -- (5.6,0.9,\tz) -- (5.6,2.1,\tz) -- (0.7,2.1,\tz) -- cycle;
+    \begin{scope}
+      \clip (0.7,0.9,\tz) -- (5.6,0.9,\tz) -- (5.6,2.1,\tz) -- (0.7,2.1,\tz) -- cycle;
+      \foreach \yy in {1.2,1.5,1.8} {\draw[th faint,line width=0.3pt,opacity=0.5] (0.7,\yy,\tz) -- (5.6,\yy,\tz);}
+    \end{scope}
+    \thline{(0.7,0.9,\tz) -- (5.6,0.9,\tz) -- (5.6,2.1,\tz) -- (0.7,2.1,\tz) -- cycle}
+    % the table's front edge and the end toward the door, in shade
+    \fill[th lighthatch] (0.7,2.1,\tz) -- (5.6,2.1,\tz) -- (5.6,2.1,\tz-0.18) -- (0.7,2.1,\tz-0.18) -- cycle;
+    \fill[th hatch] (5.6,2.1,\tz) -- (5.6,0.9,\tz) -- (5.6,0.9,\tz-0.18) -- (5.6,2.1,\tz-0.18) -- cycle;
+    \draw[th pen,line width=0.55pt] (0.7,2.1,\tz-0.18) -- (5.6,2.1,\tz-0.18) -- (5.6,0.9,\tz-0.18);
+    \draw[th pen,line width=0.55pt] (5.6,2.1,\tz) -- (5.6,2.1,\tz-0.18) (0.7,2.1,\tz) -- (0.7,2.1,\tz-0.18);
+    % its legs
+    \foreach \lx/\ly in {0.85/2.0,5.45/2.0,5.45/1.0} {
+      \fill[th-paper] (\lx-0.07,\ly,0) rectangle (\lx+0.07,\ly,\tz-0.18);
+      \draw[th pen,line width=0.55pt] (\lx-0.07,\ly,0) -- (\lx-0.07,\ly,\tz-0.18) (\lx+0.07,\ly,0) -- (\lx+0.07,\ly,\tz-0.18);
+      \fill[th hatch] (\lx+0.02,\ly,0) rectangle (\lx+0.07,\ly,\tz-0.18);}
+    \coordinate (C) at (3.9,1.5,\tz);
+    \coordinate (K) at (1.75,1.5,\tz);
+  \end{scope}
+  % ---- the coin, lying on the table, heads up, with its shadow away from the candle
+  \begin{scope}[shift={(C)},cm={1,0,-0.55,-0.4,(0,0)}]
+    \fill[th lighthatch] (0.18,-0.1) circle (0.6);
+    \fill[th-paper] (0,0) circle (0.6);
+    \draw[th pen,line width=0.7pt] (0,0) circle (0.6);
+    \draw[th ghost,shift={(0.02,-0.02)}] (0,0) circle (0.62);
+    \draw[th pen,line width=0.35pt] (0,0) circle (0.5);
+    \foreach \a in {0,10,...,350} {\draw[th pen,line width=0.22pt] (\a:0.53) -- (\a:0.59);}
+    % the head, engraved: a profile in outline, hair and collar laid in with the pen
+    \draw[th pen,line width=0.45pt] plot[smooth,tension=0.6] coordinates {
+      (-0.12,-0.36) (-0.1,-0.2) (-0.16,-0.1) (-0.14,0.06) (-0.02,0.2) (0.12,0.24) (0.22,0.14)
+      (0.24,0.0) (0.3,-0.06) (0.25,-0.1) (0.27,-0.15) (0.22,-0.19) (0.23,-0.26) (0.13,-0.3) (0.1,-0.36)};
+    \draw[th pen,line width=0.35pt] plot[smooth,tension=0.7] coordinates {(-0.14,0.06) (-0.2,0.18) (-0.1,0.3) (0.08,0.32) (0.2,0.25) (0.22,0.14)};
+    \foreach \t in {0.15,0.3,0.45,0.6,0.75} {\draw[th pen,line width=0.25pt] ($(-0.2,0.18)!\t!(0.2,0.25)+(0,0.0)$) -- ++(0.04,-0.1);}
+    \draw[th pen,line width=0.3pt] (-0.16,-0.36) -- (0.14,-0.36) (-0.2,-0.42) .. controls (0,-0.38) .. (0.18,-0.42);
+    \begin{scope}
+      \clip plot[smooth,tension=0.6] coordinates {
+        (-0.12,-0.36) (-0.1,-0.2) (-0.16,-0.1) (-0.14,0.06) (-0.02,0.2) (0.12,0.24) (0.22,0.14)
+        (0.24,0.0) (0.3,-0.06) (0.25,-0.1) (0.27,-0.15) (0.22,-0.19) (0.23,-0.26) (0.13,-0.3) (0.1,-0.36)} -- cycle;
+      \fill[th lighthatch] (-0.2,-0.4) rectangle (0.0,0.3);
+    \end{scope}
+  \end{scope}
+  % over, and back: the same turn gone over all night above the one coin
+  \foreach \d/\op in {0.2/0.15,0.13/0.25,0.06/0.4} {
+    \draw[th pen,line width=0.5pt,opacity=\op] ($(C)+(-0.55,0.1+\d)$) .. controls ($(C)+(-0.4,0.95+\d)$) and ($(C)+(0.3,0.95+\d)$) .. ($(C)+(0.45,0.12+\d)$);}
+  \thline[th pen,th tip]{($(C)+(-0.55,0.1)$) .. controls ($(C)+(-0.4,0.95)$) and ($(C)+(0.3,0.95)$) .. ($(C)+(0.45,0.12)$)}
+  \thline[th pen,th tip]{($(C)+(0.75,0.05)$) .. controls ($(C)+(0.6,1.25)$) and ($(C)+(-0.55,1.25)$) .. ($(C)+(-0.78,0.0)$)}
+  \node[th small,anchor=south] at ($(C)+(0.0,1.05)$) {over, and back};
+  % ---- the candle, burnt low, the whole night in it
+  \begin{scope}[shift={(K)}]
+    \fill[th-paper] (0,0) ellipse (0.3 and 0.11);
+    \fill[th lighthatch] (0.4,-0.04) ellipse (0.38 and 0.1);
+    \fill[th-paper] (0,0) ellipse (0.3 and 0.11);
+    \draw[th pen,line width=0.5pt] (0,0) ellipse (0.3 and 0.11);
+    \draw[th pen,line width=0.45pt] (-0.3,0) -- (-0.3,0.14) (0.3,0) -- (0.3,0.14);
+    \draw[th pen,line width=0.45pt] (-0.3,0.14) arc (180:360:0.3 and 0.1);
+    \fill[th-paper] (-0.13,0.1) rectangle (0.13,0.5);
+    \draw[th pen,line width=0.5pt] (-0.13,0.1) -- (-0.13,0.5) (0.13,0.1) -- (0.13,0.46);
+    \draw[th pen,line width=0.45pt] (-0.13,0.5) .. controls (-0.08,0.44) and (0.02,0.5) .. (0.08,0.43) .. controls (0.13,0.4) .. (0.13,0.46);
+    \fill[th hatch] (0.06,0.12) rectangle (0.13,0.44);
+    \draw[th pen,line width=0.35pt] (0.13,0.3) .. controls (0.18,0.22) .. (0.16,0.14);
+    \draw[th pen,line width=0.4pt] (0,0.47) -- (0,0.58);
+    \draw[th pen,line width=0.45pt] (0,0.56) .. controls (-0.1,0.68) and (-0.08,0.85) .. (0,0.95) .. controls (0.09,0.82) and (0.1,0.66) .. (0,0.56);
+  \end{scope}
+  \node[th small,anchor=north] at (9.3,-1.38) {one way, once};
+\end{tikzpicture}
+\end{thfigure}

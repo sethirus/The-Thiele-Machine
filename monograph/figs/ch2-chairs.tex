@@ -1,0 +1,67 @@
+\begin{thfigure}{The three inside stay inside, the one by the door comes in, and two land on one chair.}
+\begin{tikzpicture}[x=1cm,y=1cm]
+  \definecolor{th-sheet}{RGB}{252,250,245}
+  % a plain wooden chair, seen from the front and a little above: \chair{x}{y}
+  \newcommand{\chair}[2]{%
+    \begin{scope}[shift={(#1,#2)},scale=1.1]
+      % its shadow on the floor, thrown to the right
+      \fill[th lighthatch] (-0.3,0.0) -- (0.62,0.0) -- (0.78,0.3) -- (-0.12,0.3) -- cycle;
+      % back legs, seen under the seat
+      \thline{(-0.36,0.62) -- (-0.36,0.27)}
+      \thline{(0.36,0.62) -- (0.36,0.27)}
+      % back posts, rail and slat
+      \fill[th-sheet] (-0.4,0.98) rectangle (-0.32,1.95);
+      \fill[th-sheet] (0.32,0.98) rectangle (0.4,1.95);
+      \thline{(-0.4,0.98) -- (-0.4,1.95) -- (-0.32,1.95) -- (-0.32,0.98)}
+      \thline{(0.32,0.98) -- (0.32,1.95) -- (0.4,1.95) -- (0.4,0.98)}
+      \fill[th-sheet] (-0.32,1.68) rectangle (0.32,1.88);
+      \fill[th hatch] (-0.32,1.68) rectangle (0.32,1.73);
+      \thline{(-0.32,1.68) rectangle (0.32,1.88)}
+      \thline{(-0.32,1.36) -- (0.32,1.36)}
+      \draw[th pen,line width=0.4pt] (-0.32,1.31) -- (0.32,1.31);
+      % the seat, its front edge in shade
+      \fill[th-sheet] (-0.47,0.76) -- (0.47,0.76) -- (0.4,1.0) -- (-0.4,1.0) -- cycle;
+      \fill[th hatch] (-0.47,0.68) rectangle (0.47,0.76);
+      \thline{(-0.47,0.68) -- (0.47,0.68) -- (0.47,0.76) -- (0.4,1.0) -- (-0.4,1.0) -- (-0.47,0.76) -- cycle}
+      \thline{(-0.47,0.76) -- (0.47,0.76)}
+      % front legs
+      \fill[th lighthatch] (0.37,0.0) rectangle (0.45,0.68);
+      \thline{(-0.45,0.68) -- (-0.45,0.0) -- (-0.37,0.0) -- (-0.37,0.68)}
+      \thline{(0.37,0.68) -- (0.37,0.0) -- (0.45,0.0) -- (0.45,0.68)}
+    \end{scope}}
+  % a person, drawn the way the book draws a state: a dot on the seat,
+  % shaded for done, open for not done
+  \newcommand{\sitter}[3]{\fill[th-sheet] (#1,{#2+1.2}) circle (0.24);%
+    \ifx#3d\thshut{#1}{#2+1.2}{0.24}\else\thdot{#1}{#2+1.2}{0.24}\fi}
+  % ---- the floor, its boards running away from you; the engraving stops in an oval ----
+  \begin{scope}
+    \clip (5.6,1.45) ellipse (6.15 and 2.5);
+    \foreach \x in {-9,-7.8,...,21}
+      \draw[th faint,line width=0.3pt,opacity=0.4] (\x,-1.1) -- ($(5.4,9.5)!0.6!(\x,-1.1)$);
+    \foreach \y in {-0.62,0.42,1.38,2.22,2.95,3.6}
+      \draw[th faint,line width=0.25pt,opacity=0.32] (-0.6,\y) -- (12.2,\y);
+  \end{scope}
+  % ---- the done room, drawn on the floor, with its door on the right ----
+  \thline[th pen,line width=1.1pt]{(9.14,1.42) -- (8.47,3.15) -- (2.13,3.15) -- (0.75,-0.4) -- (9.85,-0.4) -- (9.44,0.65)}
+  % the door: a gap, and the way it swings
+  \draw[th pen,line width=0.5pt] (9.44,0.65) -- (10.38,1.0);
+  \draw[th faint,dash pattern=on 1.5pt off 1.5pt] (10.38,1.0) arc[start angle=20,end angle=86,radius=0.84];
+  \node[th caps] at (5.3,-0.15) {the done room};
+  % ---- the chairs, three inside and one by the door ----
+  \chair{2.9}{0.75}
+  \chair{5.3}{0.75}
+  \chair{7.7}{0.75}
+  \chair{10.95}{0.25}
+  \sitter{2.9}{0.75}{d}
+  \sitter{5.3}{0.75}{d}
+  \sitter{7.7}{0.75}{d}
+  \sitter{10.95}{0.25}{n}
+  \node[th small] at (10.95,-0.32) {by the door};
+  % ---- one move: everybody gets up at once ----
+  \thline[th pen,th tip]{(5.1,2.17) .. controls (4.6,2.85) and (3.6,2.85) .. (3.1,2.19)}
+  \thline[th pen,th tip]{(7.5,2.17) .. controls (7.0,2.85) and (6.0,2.85) .. (5.5,2.19)}
+  \thline[th red,th tip]{(2.85,2.27) .. controls (3.6,3.95) and (6.9,3.95) .. (7.6,2.3)}
+  \thline[th red,th tip]{(10.82,1.73) .. controls (10.3,2.8) and (8.6,2.95) .. (7.95,2.22)}
+  \node[th redlabel] at (9.45,3.3) {two people, one chair};
+\end{tikzpicture}
+\end{thfigure}

@@ -235,10 +235,17 @@ steps on the other.
 
 ## What keeping costs
 
-The monograph's point is that nothing becomes something for free: a
-distinction that comes into being dissipates by happening, and keeping it is
-paid on top, in a merge or in fresh states. The dissipation is physics, on two counts.
-Any real device dissipates in finite time, with one proved instance below. And
+The monograph's point is that nothing becomes something for free: keeping a
+distinction is paid in a merge or in fresh states, room outside the states
+that carry it. That room costs heat when nothing is lost (or the even spread
+is kept) and it goes into a heat bath at a temperature above zero that starts
+apart from the memory, with whatever drives the step apart from the two
+together and returned to its start. That is Reeb and Wolf's theorem, which the
+monograph's chapter 20 works with plain chances; the Coq development keeps the
+heat as a premise. Two more facts are physics. Going faster
+costs more heat, with one proved instance below, the walker under local
+detailed balance; whether a given device dissipates in finite time depends on
+how it is built and driven. And
 a fixed device that sends K inputs to one output produces at least k_B ln K of
 entropy, at least k_B T ln K of dissipated work, on its worst input, however
 slowly it runs and whatever anyone knows; only a device chosen knowing the
@@ -284,7 +291,9 @@ is the sharpest case.
 - **Proved** at the logical level. A permanent finite write is a many-to-one
   step, so it pays logically (`permanent_flip_logical_payment`).
   Coq: `permanent_write_has_logical_payment`. Economic, cryptographic, and
-  heat payment each need a premise about that level and are not derived.
+  heat payment each need a premise about that level and are not derived
+  here; the monograph derives the heat under stated conditions, and the Coq
+  development keeps it as the premise `landauer_heat`.
 - **Proved.** An eight-state machine with four program slots and a
   certification flag meets the three premises of the finite argument as
   theorems: it is finite, its certificate is permanent, its certify step and
@@ -464,8 +473,9 @@ observer maps.
 - **The second law as the toll.** The monograph sets the shapes side by
   side (a window as coarse-graining, a fibre as the states under one
   picture, a record and a ledger that only climb, a toll on the climb) and
-  states the correspondence as a thesis. Entropy's numbers, Landauer's
-  principle and any physical claim are outside the formal development.
+  offers the correspondence as a guess, not claimed. Entropy's numbers,
+  Landauer's principle and any physical claim are outside the formal
+  development.
 
 ## Standard-library axioms
 

@@ -1,0 +1,30 @@
+\begin{thfigure}{Three validators, two branches: A and B vote the left, B and C vote the right.}
+\begin{tikzpicture}[x=1cm,y=1cm]
+  % a block: one of the book's dots, a record on the chain
+  \def\block#1#2{\fill[th-paper] (#1,#2) circle (0.26); \thdot{#1}{#2}{0.26}}
+  % the rounds, ruled across like a ledger
+  \foreach \y/\r in {0/0,-1.9/1,-3.8/2}{
+    \draw[th faint,line width=0.35pt,dash pattern=on 0.8pt off 2.2pt] (-4.6,\y) -- (4.1,\y);
+    \node[th caps,anchor=east] at (-4.7,\y) {round \r};}
+  % the votes, each link a line drawn from the block it trusts to the later one
+  \thline[th pen,th tip]{(-0.22,-0.28) .. controls (-0.9,-0.9) and (-1.5,-1.3) .. (-1.95,-1.56)}
+  \thline[th pen,th tip]{(0.22,-0.28) .. controls (0.9,-0.9) and (1.5,-1.3) .. (1.95,-1.56)}
+  \thline[th pen,th tip]{(-2.4,-2.3) .. controls (-2.5,-2.7) and (-2.5,-3.0) .. (-2.42,-3.4)}
+  \thline[th pen,th tip]{(2.4,-2.3) .. controls (2.5,-2.7) and (2.5,-3.0) .. (2.42,-3.4)}
+  \node[th label,anchor=south east] at (-1.05,-0.95) {A, \textcolor{th-red}{B}};
+  \node[th label,anchor=south west] at (1.05,-0.95) {\textcolor{th-red}{B}, C};
+  \node[th label,anchor=east] at (-2.62,-2.85) {A, B};
+  \node[th label,anchor=west] at (2.62,-2.85) {B, C};
+  % the blocks
+  \block{0}{0}
+  \block{-2.4}{-1.9}
+  \block{2.4}{-1.9}
+  \block{-2.4}{-3.8}
+  \block{2.4}{-3.8}
+  \node[th label,anchor=west,fill=th-paper,inner sep=1.5pt] at (0.45,0.0) {genesis};
+  \node[th label,anchor=east,fill=th-paper,inner sep=1.5pt] at (-2.8,-1.9) {left};
+  \node[th label,anchor=west,fill=th-paper,inner sep=1.5pt] at (2.8,-1.9) {right};
+  \node[th label,anchor=east,fill=th-paper,inner sep=1.5pt] at (-2.8,-3.8) {left child};
+  \node[th label,anchor=west,fill=th-paper,inner sep=1.5pt] at (2.8,-3.8) {right child};
+\end{tikzpicture}
+\end{thfigure}

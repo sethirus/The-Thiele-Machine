@@ -36,6 +36,11 @@ build_document() {
     if grep -qiE "Rerun to get (cross-references|outlines)" "${stem}.log"; then
         echo "⚠ ${stem}: cross-references remain unsettled after three passes"
     fi
+    if grep -q "Overfull \\\\hbox" "${stem}.log"; then
+        echo "✗ ${stem}: a line or figure runs into the margin:"
+        grep -A1 "Overfull \\\\hbox" "${stem}.log" | head -20
+        exit 1
+    fi
     pdftotext -layout "${stem}.pdf" "${text_output}"
     local pages
     pages=$(pdfinfo "${stem}.pdf" 2>/dev/null | awk '/Pages:/ {print $2}')

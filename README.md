@@ -22,7 +22,7 @@ A thing. Moves that take it to the next thing. A way to tell how settled the thi
 
 Settled can be yes or no, or a checklist of ticks that don't come off. When something other than the machine picks what happens next, chance or a person or a message coming in, each way it can go is its own move, and the picking sits outside the machine.
 
-Turing's machine already has something that settles and stays settled: whether it has stopped. What it doesn't have is a price on the move that stops it. Put one in and a Turing machine that ever stops fits the definition. Cover a Thiele machine's record and set the price of settling to zero, and what's left is a bare machine that steps: every one of them, Turing's included, is a Thiele machine with a blindfold on.
+Read the way people read it now, with a stop in it, Turing's machine already has something that settles and stays settled: whether it has stopped. What it doesn't have is a price on the move that stops it. Put one in and a Turing machine that ever stops fits the definition. His own 1936 machines weren't built to stop. They kept something else for good, the digits of their answer, by how he wrote his tables, and that was free too. Cover a Thiele machine's record and set the price of settling to zero, and what's left is a bare machine that steps: every one of them, Turing's included, is a Thiele machine with a blindfold on.
 
 One more condition does a lot of work, and it's one you put on a machine, not part of the definition. A record is **established** when it goes up only right after a passing check of the very claim it records, with nothing that claim is about changed in between. Two computers can end with the same sorted list, one checked and one copied. A ticked box that only goes up after the check tells them apart.
 
@@ -78,10 +78,10 @@ Each of these is argued on the page, with the reader, under the conditions its c
 - **A box over any machine.** A box that answers only to the machine and never comes down is a cup turned by one event. Chapter 14.
 - **Four doors.** A machine that reads its box to skip work it already paid for pays in fresh editions, a box that comes down, room for every value checked, or wrong answers, and under two stated conditions there's no fifth. Chapter 16.
 - **What a machine can't decide about itself.** No procedure inside the machine decides whether its own shortcuts are sound, under the conditions stated. Chapter 17.
-- **Heat, given Landauer.** If Landauer's principle holds, a merge of states the machine could really have been in gives off at least a set amount of heat; on a state that's already known it sets no floor at all. The principle is an assumption with its critics named, never something the book proves. Chapter 20.
+- **Heat, given something warm.** Grant three conditions: nothing is lost, or at least the even spread is kept, the surroundings are a heat bath at a temperature above zero, and the bath starts apart from the machine, with whatever runs the step apart from the two together and back where it began. Then a merge of states the machine could really have been in gives off at least kT ln 2 of heat for every bit it removes, on average. That's David Reeb and Michael Wolf's theorem, worked in the book with plain chances, and it's Landauer's principle with its conditions written out; the book names its critics. On a state that's already known there's no floor. Chapter 20.
 - **How much room keeping takes.** Exact counts of the states a machine needs to hold off a merge. Chapter 21.
 
-The theses are labeled as theses, among them the pointer thesis (Chapter 19) and the Thiele thesis (Chapter 22).
+The theses are labeled as theses, among them the pointer thesis (Chapter 19) and the Thiele thesis (Chapter 22). The Thiele thesis is that nothing in the world crowds itself: take anything physical together with everything it touches, spread the chances evenly over its states, and every step leaves them spread evenly. Grant it, and keeping an answer for good, on finitely many states, takes room outside whatever holds the answer. When that room comes from a heat bath that meets Chapter 20's other two conditions, it costs heat; that floor needs only steps that keep the even spread, which the thesis grants.
 
 ## Publication and license
 
