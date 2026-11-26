@@ -12,7 +12,7 @@ from any subdirectory.
 | Directory | Role |
 |---|---|
 | [`foundation/`](foundation/) | The definition over any order (`AxCore.v`) and the member predicate (`AxThiele.v`), substrates, record-carrying machines, the record axis over any base, growing and probabilistic records, cross-base granularity, recursion and undecidability |
-| [`nfi/`](nfi/) | No Free Insight for any substrate, permanent certificates on finite machines, pricing, entropy and heat, shadow pricing, narrowing, cost frameworks |
+| [`nfi/`](nfi/) | No Free Insight for any substrate, permanent certificates on finite machines, pricing, entropy and heat, shadow pricing, narrowing, the record beside any base and in any order, save and restore, cost frameworks |
 | [`frontier/`](frontier/) | Observation policy and the window theorem, the pointer-observable criterion, the record-proliferation survey, the ecosystem game |
 | [`reductions/`](reductions/) | Narrow models of external systems: Certificate Transparency, proof-carrying code, TPM quotes, Casper FFG, gas metering, RAM record machines |
 | [`thermodynamic/`](thermodynamic/) | The two-state calorimeter protocol |

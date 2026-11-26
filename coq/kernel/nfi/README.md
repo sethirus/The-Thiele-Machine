@@ -2,7 +2,8 @@
 
 No Free Insight and its pricing. The certification-system record, the
 floor for any substrate, why the toll holds on finite machines, how large the
-bill is, and what a window can and cannot price. The No Free Insight entries of
+bill is, what a window can and cannot price, the record kept beside any base,
+and what a holder who can save and restore can do. The No Free Insight entries of
 the top-level README's [What's in this repository](../../../README.md#whats-in-this-repository) list point
 into this directory.
 
@@ -37,6 +38,31 @@ into this directory.
 | `KnowledgeNarrowing.v` | A machine's own spread of states shrinks only at a price (`run_narrowing_priced_log`); an observer's knowledge can shrink for free (`observer_narrowing_can_be_free`); wiping the display costs (`wipe_costs_at_least_one`) |
 | `KnowledgeNarrowingIncremental.v`, `KnowledgeNarrowingMinimal.v` | The incremental reading of narrowing, and the smallest machine that narrows for free (`no_free_incremental_narrowing_below_three`) |
 
+## The record beside any base
+
+| File | Purpose |
+|---|---|
+| `ShadowLift.v` | Any machine that steps, with a two-point record and a ledger beside it, is a Thiele machine once it reaches the event from a start (`lift_is_thiele`); no function of the base state gives the record or the ledger, and no verifier reading the base transcript decides whether the record was raised (`lift_record_independent`, `lift_ledger_independent`, `lift_no_verifier`); forgetting record and ledger gives back the base run (`lift_shadow`); a record written into the base state is lowered or printed by one added free rule (`encoded_record_not_thiele`), and the lifted record survives every added rule (`lift_survives_added_rules`) |
+| `ShadowTuring.v` | The kernel's Turing-machine model as a base: every table lifts (`tm_lift_is_thiele`), and a record kept in the configuration is rubbed out or printed by one added table entry (`tm_record_not_held`, `tm_checked_rubbed_out`, `tm_checked_printed_unchecked`) |
+| `ShadowBridge.v` | For a deterministic base, the premise of the kernel's honest latch gives the latch and the lift together (`det_lift_and_latch`); a base that keeps its own running total in finitely many states has every move free (`own_price_via_nec_f`) |
+| `PreorderShadow.v` | The same theorems for a record in any preorder (`preorder_lift_is_thiele`, `preorder_collision`, `preorder_no_verifier`, `preorder_lift_shadow`), with the checklist, join and jump instances (`checklist_lift_is_thiele`, `join_lift_is_thiele`, `jump_lift_is_thiele`) and the record of any order written into the base state (`encoded_order_record_not_thiele`) |
+| `PreorderTuring.v` | Every Turing machine lifts over a checklist of claims and over any preorder with a floor (`tm_checklist_lift_is_thiele`, `tm_jump_lift_is_thiele`); a record of any order kept in the configuration is lowered or printed by one added table entry (`tm_order_record_lowered`, `tm_order_record_printed`) |
+| `RecordPoints.v` | How many two-point records a finite order needs: the height under a strict map (`height_iff_strict_latches`), separating up-sets under an order-embedding (`embeds_iff_separating_upsets`), and the bound on the strict raises of any run (`raises_bounded_by_height`, `preorder_lift_raises_bounded`) |
+
+These files separate no computable functions: a lift computes what its base
+computes.
+
+## Save and restore
+
+| File | Purpose |
+|---|---|
+| `Rewind.v` | A holder who can save and restore a base passes through the end of every continuation in one run (`rewind_all`, `rewind_sees_exactly_reachable`) and shows both answers of any reading of the base state exactly when both are still reachable (`base_equivocation_iff`); a three-state point kept beside the base is not moved by restore (`base_moves_keep_point`), never shows two answers (`no_two_answers`) and gates a procedure at most once (`at_most_once`, `otm_one_secret`) |
+| `RewindGeneral.v` | A requirement never to pass through all of a list of states in one history holds against the rewinding holder exactly when one of them is unreachable (`rewind_safe_iff_vacuous`); what a record's own update preserves, every run preserves (`kept_gate_invariant`); the write-once register and a row of latches (`first_decide_wins`, `cups_at_most_k`); a holder who restores the whole state, record included, shows both answers (`whole_machine_restored_equivocates`) |
+
+The point sits outside the restorable state by construction: the holder's
+moves are the base moves, a read and a closing. The theorems say what follows
+from that, not that any device has it.
+
 ## Cost frameworks
 
 | File | Purpose |
@@ -49,4 +75,5 @@ cost calculi.
 
 ## Imports
 
-`foundation/` for substrates and the record-carrying machine definitions.
+`foundation/` for substrates, the record-carrying machine definitions, the
+definition over any order and the member predicate.
