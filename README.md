@@ -1,6 +1,6 @@
 # The Thiele Machine
 
-The Thiele Machine is a model of computation with a price in the step where something settles and stays settled. It computes nothing a Turing machine can't. What it adds is the price, and a way to see what keeping an answer takes.
+The Thiele Machine is the machine with the price in it, and it is the general thing. The computer is what's left of it when you cover its record and set the price of settling to zero. The price sits in the step where something settles and stays settled. The book builds it up from a single point.
 
 This repository holds the whole of it: the book that argues the model, a companion with the exact statements, a formal development that checks the same statements, the tooling and tests that keep that development honest, the record of the earlier builds, and the defensive publication that keeps all of it free to use.
 
@@ -8,7 +8,11 @@ This repository holds the whole of it: the book that argues the model, a compani
 
 ## The picture
 
-Here's a computer you can run with a pencil. Write 3 on a scrap of paper. The move is: erase the number and write the next one up. Tell it to stop at 5, and ask one question of each number: is it done? 3, no. 4, no. 5, yes. Once it says yes it keeps saying yes, because the machine has stopped.
+The book starts inside a point. A point has one place in it, so there's nothing about it to be one way or another but one question: is the point there? Open, the question is unanswered, and a point can't be told from nothing. Answered, it's shut, as the point or as not the point, and a shut that could come undone never settled anything, so shut stays shut the way it shut. Three ways to be, and the only move a point has is onto itself.
+
+Draw it on the back of your hand. Three dots, for open, shut as the point and shut as not the point. From open, an arrow to each shut dot; from each shut dot, going in again curls an arrow back into itself. Follow one move with your finger: from open it lands on shut, and from shut it lands on shut again. Two arrows, one landing place, and however you draw it, as long as shut stays shut the way it shut, two arrows meet. Standing on that dot, there's nothing to say whether it just shut or was shut all along.
+
+Every Thiele machine in the book, read through the right yes-or-no question, carries that shape at a bigger size. Out on a line, it's a computer you can run with a pencil. Write 3 on a scrap of paper. The move is: erase the number and write the next one up. Tell it to stop at 5, and ask one question of each number: is it done? 3, no. 4, no. 5, yes. Once it says yes it keeps saying yes, because the machine has stopped.
 
 A machine that has stopped is still somewhere on the next tick. 5 goes to 5. Draw the arrows: 4 goes to 5, and 5 goes to 5. Two different starting places, one landing place. Standing on 5, you can't tell whether you just got there or have been there all along.
 
@@ -30,7 +34,7 @@ One more condition does a lot of work, and it's one you put on a machine, not pa
 
 ### The book and its companions
 
-- [`monograph/monograph.pdf`](monograph/monograph.pdf), *The Thiele Machine: No Free Insight*, second edition, with its source (`monograph.tex`) and a plain-text copy (`monograph.txt`). Every argument is made on the page, with the reader, and chapter 22 sorts every claim into shown, chosen, assumed, cited, thesis, or not claimed.
+- [`monograph/monograph.pdf`](monograph/monograph.pdf), *The Thiele Machine: No Free Insight*, second edition, with its source (`monograph.tex`) and a plain-text copy (`monograph.txt`). Every argument is made on the page, with the reader, and chapter 22 sorts every claim into shown, chosen, assumed, cited, thesis, or belief.
 - [`monograph/thiele_machine_math_spec.pdf`](monograph/thiele_machine_math_spec.pdf), the exact statements: each definition and each result the book shows, with its hypotheses written out and a pointer to the chapter that argues it.
 - [`monograph/checks/`](monograph/checks/): a Python check for every chapter that counts something, trying every small case, and short formal proofs of the newer results. [`proof_map.md`](monograph/checks/proof_map.md) maps each line of the ledger to the check and the proofs that cover it.
 - [`THIELE_MACHINE.txt`](THIELE_MACHINE.txt), the short version in plain text.
@@ -70,9 +74,10 @@ The model has been built more than once, and each build is kept where it can be 
 
 Each of these is argued on the page, with the reader, under the conditions its chapter states.
 
+- **The point.** A point has one place and one question, whether it's there, and answering it shuts the point for good, with two arrows landing on the shut dot however its moves are drawn. Where a road can just vanish, the way it does for a machine drawn by itself, that's the whole story. Where nothing is ever lost, which is how physics usually writes the laws underneath, a point can't shut on only so much room. With room that never runs out it can, for one bit when nothing already holds its road and a new place every tick, and a point alone has that room if it keeps what it closes over when it goes in. Priced at 1 on going in, the point is a Thiele machine, and every Thiele machine, read through the right yes-or-no question about how settled it is, has the point's move in it. Chapter 0, which also writes down the definition.
 - **Keeping takes a merge or fresh paper.** Every step of a machine with one next state lands somewhere new, makes two arrows meet, or goes round a loop. On finitely many states, settling something for good makes two arrows meet. Chapters 1 and 2.
 - **The toll isn't only a preference.** With finitely many states, settled staying settled, and Bennett's rule (a move where two arrows meet costs at least one), the toll follows. Take any one of the three away and a machine walks through. Chapter 3.
-- **The smallest one.** Two boxes and one move that sends both to YES. Every machine with a move is what's left of a Thiele machine once you cover a coin. Chapter 4.
+- **The smallest one.** Two boxes and one move that sends both to YES: the point asked only whether it's shut. Every machine with a move is what's left of a Thiele machine once you cover a coin. Chapter 4.
 - **Looking isn't keeping.** A look can be free; it uses a blank page that can be handed back. Keeping what you saw is what pays. Chapter 6.
 - **A window can't price what it hides.** A window with a clash can't price exactly, and the book finds the least it has to overcharge. Chapters 7 and 15.
 - **A box over any machine.** A box that answers only to the machine and never comes down is a cup turned by one event. Chapter 14.
@@ -80,8 +85,9 @@ Each of these is argued on the page, with the reader, under the conditions its c
 - **What a machine can't decide about itself.** No procedure inside the machine decides whether its own shortcuts are sound, under the conditions stated. Chapter 17.
 - **Heat, given something warm.** Grant three conditions: nothing is lost, or at least the even spread is kept, the surroundings are a heat bath at a temperature above zero, and the bath starts apart from the machine, with whatever runs the step apart from the two together and back where it began. Then a merge of states the machine could really have been in gives off at least kT ln 2 of heat for every bit it removes, on average. That's David Reeb and Michael Wolf's theorem, worked in the book with plain chances, and it's Landauer's principle with its conditions written out; the book names its critics. On a state that's already known there's no floor. Chapter 20.
 - **How much room keeping takes.** Exact counts of the states a machine needs to hold off a merge. Chapter 21.
+- **A quantum memory with no fresh paper.** A closed quantum memory of n quantum bits under dephasing at chance p, with no fresh bits and nothing measured and fed back, keeps one quantum bit close to perfectly for at most about (n + 1) over 4p(1 - p) ticks, where the ceiling in the paper that asked was about n cubed. Chapter 21.
 
-The theses are labeled as theses, among them the pointer thesis (Chapter 19) and the Thiele thesis (Chapter 22). The Thiele thesis is that nothing in the world crowds itself: take anything physical together with everything it touches, spread the chances evenly over its states, and every step leaves them spread evenly. Grant it, and keeping an answer for good, on finitely many states, takes room outside whatever holds the answer. When that room comes from a heat bath that meets Chapter 20's other two conditions, it costs heat; that floor needs only steps that keep the even spread, which the thesis grants.
+The theses are labeled as theses, among them the pointer thesis (Chapter 19) and the Thiele thesis (Chapter 22). One conviction is labeled as a belief, in Chapter 0 and in Chapter 22: settling is what computing is, and the computers we build are its shadow. The Thiele thesis is that nothing in the world crowds itself: take anything physical together with everything it touches, spread the chances evenly over its states, and every step leaves them spread evenly. Grant it, and keeping an answer for good, on finitely many states, takes room outside whatever holds the answer. When that room comes from a heat bath that meets Chapter 20's other two conditions, it costs heat; that floor needs only steps that keep the even spread, which the thesis grants.
 
 ## Publication and license
 

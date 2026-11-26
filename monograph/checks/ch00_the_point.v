@@ -7,7 +7,7 @@
 (** The point: the claims of the book's opening chapter, proved.
 
     Taken as given, and stated below as definitions, each worked through
-    with the reader on the page: page one's definition of a Thiele machine
+    with the reader on the page: chapter zero's definition of a Thiele machine
     (the kernel's member predicate, restated word for word); what a place is,
     its numbers, the same numbers making the same place ([place]); that a
     point has no parts, worked out on the page from its one place, so a

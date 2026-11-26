@@ -51,7 +51,7 @@ Reproduce with `make coq-gate` from the repo root (see [`coq/README.md`](../READ
 
 ## Load-bearing exports
 
-The top-level README's [Where things live](../../README.md#where-things-live)
+The top-level README's [What's in this repository](../../README.md#whats-in-this-repository)
 list points into specific
 files inside this tree. The source files, their imports, and the generated
 dependency and assumption receipts are the authoritative record of the proof

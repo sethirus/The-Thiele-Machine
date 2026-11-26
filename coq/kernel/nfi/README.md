@@ -3,7 +3,7 @@
 No Free Insight and its pricing. The certification-system record, the
 floor for any substrate, why the toll holds on finite machines, how large the
 bill is, and what a window can and cannot price. The No Free Insight entries of
-the top-level README's [Where things live](../../../README.md#where-things-live) list point
+the top-level README's [What's in this repository](../../../README.md#whats-in-this-repository) list point
 into this directory.
 
 ## The floor

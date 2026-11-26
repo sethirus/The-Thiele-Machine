@@ -5,17 +5,17 @@
     the next one.
 
     Chapter one says every machine you can write down as a whole state and a
-    rule for the next state has page one's shape, and that the other ways of
+    rule for the next state has the pencil counter's shape, and that the other ways of
     writing computation down, registers instead of a tape and Church's lambda
-    calculus, are each a whole state and a rule for the next one too.  Page
-    one's shape is a kind of thing and a move that takes each thing to the
+    calculus, are each a whole state and a rule for the next one too.  The pencil
+    counter's shape is a kind of thing and a move that takes each thing to the
     next ([shape]).  This file writes both down that way and runs each on an
     example.  It doesn't prove they compute what Turing's machine does; the
     book cites that.
 
       any_whole_state_and_rule_has_page_ones_shape
                                 by definition: a whole state and a rule for
-                                the next one is page one's shape.
+                                the next one is the pencil counter's shape.
       registers_add_two_and_three
                                 a register machine written this way moves
                                 3 into 2 and stops at 5, and a stopped
@@ -28,7 +28,7 @@
 From Coq Require Import List Arith.
 Import ListNotations.
 
-(** Page one's shape: a kind of thing, and a move to the next thing. *)
+(** The pencil counter's shape: a kind of thing, and a move to the next thing. *)
 Record shape : Type := { thing : Type; next : thing -> thing }.
 
 Theorem any_whole_state_and_rule_has_page_ones_shape :

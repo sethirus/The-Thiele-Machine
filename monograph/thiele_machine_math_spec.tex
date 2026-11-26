@@ -58,13 +58,13 @@
 
 \begin{abstract}
 The book, \emph{The Thiele Machine: No Free Insight}, argues everything in plain words, with the reader, and
-leaves out theorem statements on purpose. This companion gives the exact statements: the definitions with
+leaves out theorem statements. This companion gives the exact statements: the definitions with
 every quantifier written out, and each result the book shows, with its hypotheses, in the book's order.
 Each result is tagged with its kind from the ledger of Chapter~\ref{B-sec:shown-chosen}: \kind{shown} for
 an argument, \kind{chosen} for a definition or a price, \kind{assumed} for a claim about the world that an
-argument leans on, \kind{cited} for somebody else's result, and \kind{thesis} for a claim no argument can
-settle. Where a proof is short it is printed; otherwise the pointer says where the book argues it. Nothing
-here goes beyond the book. A statement that looks stronger than the book's is a mistake in this document.
+argument leans on, \kind{cited} for somebody else's result, \kind{thesis} for a claim no argument can
+settle, and \kind{belief} for a conviction of the author's, kept out of the arguments. Where a proof is short
+it is printed; otherwise the pointer says where the book argues it.
 \end{abstract}
 
 \tableofcontents
@@ -96,6 +96,296 @@ moves.
 A \emph{window} is a function $\pi:S\to B$. The \emph{pile} behind a picture $b\in B$ is $\pi\inv(b)$.
 
 %=============================================================================
+\section{The point}\label{spec:point}
+
+Throughout this section $W=\{\circ,+,-\}$: $\circ$ is the open edge, $+$ is shut as the point, and $-$ is
+shut as not the point. The \emph{shut-or-not} reading is $\rd:W\to\Bool$ with $\rd(\circ)=\mathrm{no}$ and
+$\rd(+)=\rd(-)=\mathrm{yes}$.
+
+\begin{definition}[A place, and a point told by its place and its edge]\label{spec:pt-place} \kind{chosen}
+A place in $n$ dimensions is a list of $n$ numbers, an element of $\N^n$; two places are the same place
+when their numbers are the same. A part needs a place of its own. A point is told by its place and its
+edge's answer: a pair $(p,a)\in\N^0\times\{\bot,\mathrm{yes},\mathrm{no}\}$, where $\bot$ is no answer yet.
+\emph{The nothing} is $((),\bot)$. Write $\circ=((),\bot)$, $+=((),\mathrm{yes})$ and
+$-=((),\mathrm{no})$.
+\end{definition}
+
+\begin{proposition}[One place, three ways to be]\label{spec:pt-three} \kind{shown; (b) and (c) once a point is told by its place and its edge}
+(a) $\N^0$ has one element, the empty list $()$. So any two places in zero dimensions are the same
+place, any two parts placed in a point, $w:\{1,2\}\to\N^0$, have $w(1)=w(2)$, every map $\N^0\to\N^0$
+sends each place to itself, and $(p,a)=(q,b)$ exactly when $a=b$, for $p,q\in\N^0$. (b) For every set
+$\Sigma$ and map $\phi:\N^0\times\{\bot,\mathrm{yes},\mathrm{no}\}\to\Sigma$, $\phi(p,a)$ is one of
+$\phi(\circ)$, $\phi(+)$, $\phi(-)$, and $\phi(p,\bot)=\phi((),\bot)$: with its edge open, a point is told
+the same as the nothing. (c) Shut either way, it is not the nothing:
+$(p,\mathrm{yes})\ne((),\bot)\ne(p,\mathrm{no})$.
+\end{proposition}
+
+\begin{proof}
+A list of length $0$ is empty, so $p=()$; the rest is direct.
+\end{proof}
+
+\begin{definition}[Settled, one move per way, going in]\label{spec:pt-machine} \kind{chosen}
+For a set $I$ of moves, a step $\sigma:W\times I\to W$ \emph{keeps shut the way it shut} when
+$\sigma(s,i)=s$ for every $s\in\{+,-\}$ and $i\in I$; that is what settled means for a point. On the
+shut-or-not reading, clause (i) of Definition~\ref{def:thiele} asks less: only that shut stays shut. Each
+way of shutting is its own move, $I=\{\iota_+,\iota_-\}$, going in as the point and going in as not the
+point, and \emph{going in} is the step $\gamma$ with $\gamma(\circ,\iota_\pm)=\pm$ and $\gamma(s,\iota)=s$
+for $s\in\{+,-\}$. The \emph{point machine} is $(W,I,\gamma)$ with the reading $\rd$; write
+$\gamma_\iota=\gamma(\cdot,\iota)$.
+\end{definition}
+
+\argued{sec:point}
+
+\begin{proposition}[Whatever the arrows, two meet]\label{spec:pt-merge} \kind{shown}
+\begin{enumerate}[label=(\alph*)]
+\item Let $\mu$ fix $\circ$ and exchange $+$ with $-$ and $\iota_+$ with $\iota_-$. Then
+$\gamma(\mu s,\mu\iota)=\mu\gamma(s,\iota)$, $\rd(\mu s)=\rd(s)$, $\mu\mu s=s$, and
+$\mu(\run(\tau,s))=\run(\mu\tau,\mu s)$ for every list of moves $\tau$, with $\mu$ applied to each move.
+The machine is the same with the two shut ways renamed.
+\item Going in keeps shut the way it shut, and with the point all there is,
+$\gamma(\circ,\iota_+)=\gamma(+,\iota_+)$ and $\circ\ne+$: going in settles the point and two arrows meet.
+\item Let $\sigma:W\times I\to W$ keep shut the way it shut, for any set $I$. If $\sigma(\circ,i)\ne\circ$,
+then $\sigma(\sigma(\circ,i),i)=\sigma(\circ,i)$, so two arrows meet at $i$.
+\item Let $\sigma:W\times I\to W$ be any step, for any set $I$, such that $(W,I,\sigma)$ with $\rd$, some
+$\cost:I\to\N$ and some $S_0\subseteq W$ is a Thiele machine. Then some move $i$ settles more at some
+state, two arrows meet at $i$, and $\cost(i)\ge1$.
+\end{enumerate}
+\end{proposition}
+
+\begin{proof}
+(a) Six cases, then induction on $\tau$. (b) is direct. (c) $s=\sigma(\circ,i)$ is shut, so
+$\sigma(s,i)=s=\sigma(\circ,i)$. (d) Clause (ii) gives a run from $\mathrm{no}$ to $\mathrm{yes}$; a step of
+it by some $i$ goes from $\circ$ to a shut state, so $\cost(i)\ge1$ by the toll, and by clause (i)
+$\sigma_i$ sends all three states into the two shut ones.
+\end{proof}
+
+\argued{sec:point}
+
+\begin{definition}[The whole of everything]\label{spec:pt-whole} \kind{chosen}
+Let $O$ be a set, the \emph{outside}: whatever is not the point. The whole of everything is $W\times O$,
+stepping every tick by one map $G(s,o)=(g(s,o),h(s,o))$, the same map every tick; $g$ is the dot after
+the step and $h$ the outside. The point alone is the case of one outside state. A run is
+$x_n=G^n(x_0)$. $G$ \emph{goes in by $\iota$} when $g(s,o)=\gamma(s,\iota)$ for all $s,o$; it \emph{keeps
+shut the way it shut} when $g(s,o)=s$, and \emph{keeps shut shut} when $g(s,o)\ne\circ$, for all
+$s\ne\circ$ and all $o$.
+\end{definition}
+
+\begin{assumption}[Nothing is ever lost]\label{spec:pt-lost} \kind{assumed; argued over in Chapter~\ref{B-sec:heat} of the book}
+The whole step is one-to-one: no two ways the whole of everything can be land on one. The results below
+state as a hypothesis whatever part of it they use.
+\end{assumption}
+
+\begin{proposition}[Where nothing is lost: alone, and the road outside]\label{spec:pt-two-worlds}
+\kind{shown}
+(a) If $\sigma:W\to W$ keeps shut the way it shut and is one-to-one, then $\sigma(\circ)=\circ$; so under
+Assumption~\ref{spec:pt-lost} a point alone whose moves keep shut the way it shut never shuts. (b) If $G$
+is one-to-one, $s\ne t$ and $g(s,o)=g(t,o)$, then $h(s,o)\ne h(t,o)$. (c) If $G$ is one-to-one and keeps
+shut the way it shut, and $z=g(\circ,o)\ne\circ$, then $g(z,o)=z$ and $h(\circ,o)\ne h(z,o)$: the two
+roads into the shut dot, from the same outside, leave the outside different.
+\end{proposition}
+
+\begin{proof}
+(a) $\sigma(\circ)=s\ne\circ$ would give $\sigma(s)=s=\sigma(\circ)$. (b) Otherwise $G(s,o)=G(t,o)$.
+(c) $g(z,o)=z$ as $z$ is shut; then (b).
+\end{proof}
+
+\begin{definition}[The end, counted]\label{spec:pt-end} \kind{chosen}
+For a partial step $e:X\rightharpoonup X$, undefined where the world ends, the step with the end counted
+is $\hat e$ on $X\sqcup\{\dagger\}$: $\hat e(x)=e(x)$ where $e$ is defined, $\hat e(x)=\dagger$ where it is
+not, and $\hat e(\dagger)=\dagger$, still the end on the tick after.
+\end{definition}
+
+\begin{proposition}[Ending is a merge]\label{spec:pt-end-merge} \kind{shown}
+(a) $\hat e$ is one-to-one exactly when $e$ is defined everywhere and one-to-one. (b) Let
+$e:W\rightharpoonup W$ have $e(\circ)=+$, $e(-)=-$ and no next state at $+$. No two states that go on land
+on one, a shut state that goes on goes on as itself, and $e$ shuts the point; counted,
+$\hat e(+)=\dagger=\hat e(\dagger)$.
+\end{proposition}
+
+\begin{proof}
+(a) Where $e(x)$ is undefined, $\hat e(x)=\hat e(\dagger)$. Otherwise $\hat e$ is $e$ on $X$ and only
+$\dagger$ goes to $\dagger$. (b) is direct.
+\end{proof}
+
+\argued{sec:point}
+
+\begin{proposition}[Beside anything finite it never shuts]\label{spec:pt-finite} \kind{shown}
+(a) Let $f:X\to X$ on any set, $\rd':X\to\Bool$, and $x_n=f^n(x_0)$, with no two states of the run
+landing on one ($f(x_i)=f(x_j)$ implies $x_i=x_j$), $\rd'(x_0)=\mathrm{no}$, and $\rd'(x_n)=\mathrm{yes}$
+for every $n\ge N$, for some $N$. Then $x_{n+1}\ne x_i$ for every $i\le n$: the run is somewhere new on
+every tick. (b) Let $O$ be finite and $G$ one-to-one, keeping shut shut. Then $g(\circ,o)=\circ$ for every $o$, so
+every run from an open dot stays open. This holds from any start and however $g$ depends on the outside,
+including when the outside picks which way the point would shut.
+\end{proposition}
+
+\begin{proof}
+(a) If $x_j=x_i$ with $i<j$, cancelling $i$ steps gives $x_{j-i}=x_0$, so the run is at $x_0$ at every
+multiple of $j-i$, among them a tick past $N$. (b) $G$ permutes the finite set $W\times O$, so $G^p$ is
+the identity for some $p\ge1$; if $g(\circ,o)\ne\circ$, the run from $(\circ,o)$ is shut at every tick
+from $1$ on, yet back at $(\circ,o)$ at tick $p$.
+\end{proof}
+
+\begin{proposition}[Endless room, and how much]\label{spec:pt-room} \kind{shown}
+Let $\iota\in I$, $z=\gamma(\circ,\iota)$, and $\bar z=\mu z$ the other shut state.
+\begin{enumerate}[label=(\alph*)]
+\item Every finite set of numbers misses some number. For $o_0\in O$, there is a one-to-one $G$ that keeps
+shut the way it shut with $g(\circ,o_0)=z$ exactly when some one-to-one $k:O\to O$ is not onto; if $O$
+is finite, every one-to-one $k:O\to O$ is onto. On $O=\N$ the \emph{keep rule},
+$(\circ,n)\mapsto(z,2n+1)$, $(z,n)\mapsto(z,2n)$, $(\bar z,n)\mapsto(\bar z,n)$, is one-to-one and goes in
+by $\iota$.
+\item Let $E_0\subseteq O$ be finite and $D=\{\circ,z\}\times E_0$, so that the outside holds nothing
+about the road. If $G$ is one-to-one on $D$ and $g(\circ,o)=g(z,o)=z$ for every $o\in E_0$, then $h$ is
+one-to-one on $D$: the outside lands on exactly $2|E_0|$ states, twice its $|E_0|$, and every set holding
+them has at least $2|E_0|$ elements. From $E_0=\{0,\dots,M-1\}$ the keep rule lands it on exactly
+$\{0,\dots,2M-1\}$.
+\item Let $x_t=G^t(\circ,o_0)$ and $N\in\N$. If no two of $x_0,\dots,x_{N-1}$ land on one and the dot of
+$x_t$ is $z$ for $1\le t\le N$, the outsides of $x_1,\dots,x_N$ are pairwise different.
+\end{enumerate}
+\end{proposition}
+
+\begin{proof}
+(a) Given $G$, $k(o)=h(z,o)$ is one-to-one and misses $h(\circ,o_0)$. Given $k$ missing $o_1$, let
+$G(\circ,o_0)=(z,o_1)$, $G(z,o)=(z,k(o))$, and let $G$ fix every other state. On the dot $z$, the keep
+rule's odd numbers come from $\circ$. (b) Equal $h$ on $D$ would give equal $G$. (c) Equal outsides at
+$1\le a<b\le N$ give $x_a=x_b$; walking back, $x_0=x_{b-a}$, whose dot is $z$.
+\end{proof}
+
+Part (b) is the case $J=\{\circ,z\}\times E_0$ of Proposition~\ref{spec:outside-room}, with $G$ one-to-one
+on $J$ only.
+
+\argued{sec:point}
+
+\begin{definition}[Keeping what it closes over]\label{spec:pt-kept} \kind{chosen}
+The \emph{kept point} has the states $W\times W^*$, $W^*$ the finite lists over $W$: $(d,\ell)$ is the dot
+$d$ with the list $\ell$ of the dots it has closed over, nearest first. Its step is
+$\kappa((d,\ell),\iota)=(\gamma(d,\iota),d\ell)$, where $d\ell$ is $\ell$ with $d$ put in front. For any
+$f:A\to A$, the same keeping is written on \emph{strings} $x=(x_0,x_1,\dots)\in A^{\N}$, with dot $x_0$ and
+inside $(x_1,x_2,\dots)$, equal when they agree at every level: the \emph{kept step} is
+$f^{\natural}(x)=(f(x_0),x_0,x_1,\dots)$. For the point it is $\gamma_\iota^\natural$ on $W^{\N}$.
+\end{definition}
+
+\begin{proposition}[Any machine, keeping what it closes over]\label{spec:pt-any-kept} \kind{shown}
+Let $f:A\to A$. (a) The dot of $f^\natural(x)$ is $f(x_0)$. (b) The inside of $f^\natural(x)$ is $x$, so
+$f^\natural$ is one-to-one, whatever $f$ merges. (c) $y=f^\natural(x)$ for some $x$ exactly when
+$y_0=f(y_1)$. (d) $((f^\natural)^k(x))_{k+n}=x_n$. (e) Let $B$ be finite and nonempty, $a_1\ne a_2$ with
+$f(a_1)=f(a_2)$, and $F:A\times B\to A\times B$ any map whose first coordinate at $(a,b)$ is $f(a)$. Then
+$F$ is not one-to-one. For a machine with several moves, this holds move by move.
+\end{proposition}
+
+\begin{proof}
+(a), (b), (d) are the definition, (d) by induction. (c) Take $x=(y_1,y_2,\dots)$. (e) The $2|B|$ states of
+$\{a_1,a_2\}\times B$ land in $\{f(a_1)\}\times B$.
+\end{proof}
+
+\begin{proposition}[The kept point]\label{spec:pt-kept-point} \kind{shown}
+Let $\iota\in I$.
+\begin{enumerate}[label=(\alph*)]
+\item On strings: if $x_0=\circ$, the dot of $\gamma_\iota^\natural(x)$ is $\gamma(\circ,\iota)\ne\circ$ and
+no other string has the same image; if $x_0\ne\circ$, the dot stays $x_0$; and from $x_0=\circ$, after
+$k\ge1$ steps of $\gamma_\iota^\natural$ the dot is not $\circ$. No string with an open dot is
+$\gamma_\iota^\natural(x)$ for any $x$, so $\gamma_\iota^\natural$ is one-to-one and not onto.
+\item On lists, $\kappa(\cdot,\iota)$ is one-to-one, and the list of $\kappa(w,\iota)$ is one longer than
+that of $w$, so $\kappa(w,\iota)\ne w$; along any run, whatever the moves, the list grows by one every
+tick, so no state of the run comes back.
+\item If $B$ is finite and nonempty, no map $W\times B\to W\times B$ whose first coordinate at $(p,b)$ is
+$\gamma(p,\iota)$ is one-to-one.
+\item On $W\times\N$, $(p,n)\mapsto(\gamma(p,\iota),3n+\mathrm{code}(p))$, with $\mathrm{code}$ $0$, $1$,
+$2$ at $\circ$, $+$, $-$, is one-to-one.
+\item On $W^{\Z}$, the slide $\theta(x)_n=x_{n-1}$ is one-to-one and onto, and $\theta^k(x)_0=x_{-k}$: the
+dot is one shut value $s$ on ticks $1,\dots,K$ exactly when $x_{-1}=\dots=x_{-K}=s$.
+\end{enumerate}
+\end{proposition}
+
+\begin{proof}
+(a) Proposition~\ref{spec:pt-any-kept}(a),(b) and Definition~\ref{spec:pt-machine}; $\gamma(s,\iota)\ne\circ$
+for every $s$. (b) $d\ell=d'\ell'$ gives $d=d'$ and $\ell=\ell'$; the lists along a run have lengths
+$|\ell|,|\ell|+1,|\ell|+2,\dots$, all different. (c)
+Proposition~\ref{spec:pt-any-kept}(e). (d) Division by $3$. (e) $\theta^{-1}(y)_n=y_{n+1}$; induction.
+\end{proof}
+
+\begin{remark}
+By (a) and (b), the kept point alone loses nothing and its dot shuts; whatever move comes after, it stays
+shut the way it shut, so it is never open again, and no state of its run comes back. By (c), and Proposition~\ref{spec:pt-finite}(b), a finite inside
+does not do it; by (d), what is kept need not be the whole of what the point was.
+\end{remark}
+
+\begin{remark}[Under the Thiele thesis]\label{spec:pt-thesis} \kind{shown, given the thesis; the bit of room argued in the book}
+If $W\times O$ is finite and a step that keeps the even spread never takes a shut dot to an open one, the
+shut states form a finite closed set, and by Proposition~\ref{spec:noisy}(a) no open state enters it:
+the point alone, beside a finite outside, or with a finite inside, never shuts. On countably many
+states Thesis~\ref{spec:thiele-thesis} asks a one-to-one step to be onto; $\kappa(\cdot,\iota)$ on the
+countable $W\times W^*$ is one-to-one and, as $\gamma(s,\iota)\ne\circ$, not onto, so the thesis rules it
+out. That shutting takes at least one bit of room when nothing holds the road is argued in the book under
+the thesis; the exact bit and the new place every tick of Proposition~\ref{spec:pt-room} use the
+hypotheses stated there.
+\end{remark}
+
+\par\noindent\textit{Argued in Chapters~\ref{B-sec:point} and~\ref{B-sec:shown-chosen} of the book.}\par
+
+\begin{definition}[The price of going in]\label{spec:pt-price} \kind{chosen}
+The point machine is priced by $\cost(\iota_+)=\cost(\iota_-)=1$, with the starts $S_0=\{\circ\}$.
+\end{definition}
+
+\begin{proposition}[The point is a Thiele machine at price one]\label{spec:pt-thiele} \kind{shown}
+(a) With this price it is a Thiele machine (Definition~\ref{def:thiele}). (b) With
+$\cost(\iota_+)=\cost(\iota_-)=0$ it is not one, for any starts. (c) For every $\cost:I\to\N$, $\cost$
+obeys the toll for $\rd$ exactly when every move at which two arrows meet costs at least one; two arrows
+meet at both moves, so the toll holds exactly when both cost at least one, and the charge lands on a
+merge. (d) A tally keeps the price and not the road: on $W\times\N$, $(s,n)\mapsto(\gamma(s,\iota),n+1)$
+sends $(\circ,n)$ and $(\gamma(\circ,\iota),n)$ to one state.
+\end{proposition}
+
+\begin{proof}
+(a) Clause (i): going in keeps shut shut; (ii): one step $\iota_+$ from $\circ$; (iii): every price is
+$1$. (b), (c) $\rd(\gamma(\circ,\iota))\not\le\rd(\circ)$ for both moves, so the toll asks exactly
+$\cost(\iota)\ge1$ of each; both merge by Proposition~\ref{spec:pt-merge}(c). (d) is direct.
+\end{proof}
+
+\begin{proposition}[The latch and the clock]\label{spec:pt-latch} \kind{shown}
+(a) Read shut or not, going in is the latch's stamp (Definition~\ref{spec:latch}):
+$\rd(\gamma(s,\iota))=\mathrm{yes}=\step(\rd(s),\mathrm{stamp})$. A machine with one state is not a Thiele
+machine, for any moves, reading, price list and starts. (b) The clock, $\N$ with the move $n\mapsto n+1$, read $\mathrm{yes}$ exactly when $n\ge1$, price $1$,
+starts $\{0\}$, is a Thiele machine; its move is one-to-one and misses $0$, the room of
+Proposition~\ref{spec:pt-room}(a); no finite set holds $\N$. Asked whether it has ticked, it is the point
+going in: with $t(0)=\circ$ and $t(n+1)=+$, $t(n+1)=\gamma(t(n),\iota_+)$. (c) A clock that ticks the same on both roads keeps no road: for any $u:E\to E$, the step
+$(s,e)\mapsto(\gamma(s,\iota),u(e))$ sends $(\circ,e)$ and $(\gamma(\circ,\iota),e)$ to one state. By
+Proposition~\ref{spec:pt-two-worlds}(b), a one-to-one $G$ that goes in by $\iota$ has
+$h(\circ,o)\ne h(\gamma(\circ,\iota),o)$ for every $o$.
+\end{proposition}
+
+\begin{proof}
+(a) With one state every step is the identity and clause (ii) fails; this is also
+Proposition~\ref{spec:smallest}(b). (b) $n+1=m+1$ gives $n=m$, and a finite set misses one more than its
+largest element. The rest is direct.
+\end{proof}
+
+\begin{proposition}[Every Thiele machine has the latch's move]\label{spec:pt-every} \kind{shown}
+Let $(S,I,\step)$ with $\rd$, $\cost$ and $S_0$ be a Thiele machine, its reading into any preorder
+$(R,\le)$. There are $a\in R$ and a move $i$ such that, for the question $q(s)=\mathrm{yes}$ exactly when
+$a\le\rd(s)$, the move $i$ takes some state with $q=\mathrm{no}$ to $q=\mathrm{yes}$ and keeps every state
+with $q=\mathrm{yes}$ at $\mathrm{yes}$. On a two-point reading, $a=\mathrm{yes}$ will do.
+\end{proposition}
+
+\begin{proof}
+Take $s_0$, $\tau$ from clause (ii) and $a=\rd(\run(\tau,s_0))$. Then $q(s_0)=\mathrm{no}$ and
+$q(\run(\tau,s_0))=\mathrm{yes}$, so some step of the run, by a move $i$, takes $\mathrm{no}$ to
+$\mathrm{yes}$; and $a\le\rd(s)$ gives $a\le\rd(\step(s,i))$ by clause (i). On a two-point reading,
+$\rd(\run(\tau,s_0))\not\le\rd(s_0)$ forces $a=\mathrm{yes}$.
+\end{proof}
+
+\argued{sec:point}
+
+\begin{remark} \kind{cited}
+Ordered by $\circ$ below $+$ and $-$, $W$ is Scott's flat order of truth values. That a merge in a world
+that loses nothing shows up outside, Proposition~\ref{spec:pt-two-worlds}(b), is Landauer's and
+Bennett's; Landauer gives the one-bit form of Proposition~\ref{spec:pt-two-worlds}(a): no single push,
+however it changes over time, sends a bit to one state from both of its starts.
+Assumption~\ref{spec:pt-lost} is Heylighen's distinction conservation. Proposition~\ref{spec:pt-any-kept}(b)
+is Lecerf's and Bennett's history, and Toffoli's lossless realization of finite computations, with extra
+lines carried in and out, is a whole step in which the outside keeps the road.
+\end{remark}
+
+%=============================================================================
 \section{The definition}\label{spec:definition}
 
 \begin{definition}[The toll]\label{def:toll} \kind{chosen}
@@ -124,7 +414,7 @@ one, and most results below are stated on it; a checklist of $k$ boxes whose tic
 reading into $\{\mathrm{no},\mathrm{yes}\}^k$ ordered coordinatewise.
 \end{remark}
 
-\argued{sec:what}
+\argued{sec:point}
 
 \begin{definition}[Established record]\label{def:established} \kind{chosen}
 Let a machine carry a two-point reading $\rd$ (the box), a set of \emph{claims} $C$, for each claim
@@ -255,7 +545,7 @@ the toll forces $\cost(t)\ge1$. (b) $s\notin H$ and $f(s)\in H$ give $s\ne f(s)$
 $\bar f(f(s))=f(s)=\bar f(s)$.
 \end{proof}
 
-\argued{sec:what}
+\argued{sec:point}
 \argued{sec:steps}
 
 \begin{proposition}[Turing's model makes no mark hold]\label{spec:turing-marks} \kind{shown}
@@ -272,7 +562,7 @@ Every partial function $Q\times\Sigma\rightharpoonup Q\times\Sigma\times\{-1,0,+
 $\tau'$ is one, and the step rule of Definition~\ref{spec:turing} writes $\sigma$ at $h$.
 \end{proof}
 
-\argued{sec:what}
+\argued{sec:point}
 \argued{sec:shown-chosen}
 
 %=============================================================================
@@ -302,7 +592,7 @@ the answer, and no other state lands on $5a$. Two arrows meet at $5b$, from $5a$
 later on the run. The move as a whole is not one-to-one, as Proposition~\ref{spec:chairs} requires.
 \end{example}
 
-\argued{sec:what}
+\argued{sec:point}
 
 \begin{proposition}[Merge or fresh states, counted]\label{spec:run-fresh} \kind{shown}
 Let $f:S\to S$, $\rd$ a two-point reading that never goes back under $f$, $\rd(x_0)=\mathrm{no}$, and
@@ -639,7 +929,7 @@ both to $(\ast,\mathrm{yes})$ at price $1$.
 \end{proof}
 
 \argued{sec:smallest}
-\argued{sec:what}
+\argued{sec:point}
 \argued{sec:shown-chosen}
 
 \begin{remark}
@@ -972,8 +1262,8 @@ $\mathrm{I}(W;X)\le\mathrm{I}(W;E)$; the reverse inequality holds because $E$ is
 \argued{sec:looking}
 
 \begin{remark}\label{spec:looking-scope}
-None of this sets a quantity of heat. The halving rule is a lower bound on prices: a price list may also
-charge $\mathrm{MEASURE}$, and which step a real device pays at is not settled here. The watcher's own
+The halving rule is a lower bound on prices: a price list may also
+charge $\mathrm{MEASURE}$. The watcher's own
 notes need a blank page of their own. If the start is known for certain, $\mathrm{H}(X)=0$ and
 Proposition~\ref{spec:certainty} gives no floor.
 \end{remark}
@@ -996,7 +1286,7 @@ arbitrary off the image.
 \argued{sec:window}
 
 \begin{remark}
-The reader exists; nothing is claimed about computing it. Evaluating $g(b)$ may need a state behind $b$,
+The reader is an existence statement. Evaluating $g(b)$ may need a state behind $b$,
 and finding one may be hard or impossible to carry out.
 \end{remark}
 
@@ -1100,7 +1390,7 @@ $p$ charges it at least $1$; sum along the run. (e) and (f) follow from the defi
 \begin{remark}\label{spec:window-not-claimed}
 Seeing the whole state and the move prices exactly. A window with no collision prices exactly without
 showing the reading; a later chapter has one that shows when the record moves and not where it is. Three ways past a window are named in the chapter (the whole state, a promise mark, a question
-answered); each rests on trusting something, and none is shown here to resist a cheating party.
+answered); each rests on trusting something.
 \end{remark}
 
 %=============================================================================
@@ -1222,9 +1512,7 @@ and the claim false.
 \begin{remark}\label{spec:established-scope}
 That a check means what it says and could have failed is a fact about the checker, not a condition on the
 machine (Definition~\ref{def:established}). The guarantee covers runs from a clean start along the
-machine's own step; a start that is not clean, or a change made outside the step, is outside it. A record
-and a count that no step reads, other than to update them, can be erased without changing what the machine
-computes.
+machine's own step; a start that is not clean, or a change made outside the step, is outside it.
 \end{remark}
 
 %=============================================================================
@@ -1444,10 +1732,6 @@ settles more: no merge and no fresh state. The merge-or-fresh count of the first
 supplies neither that run nor a price.
 \end{remark}
 
-\begin{remark}[Not claimed]\label{spec:nobody-prices} \kind{not claimed}
-It is not claimed that nobody prices vouching for a grouping. The chapter reports only that its author found
-no source that does.
-\end{remark}
 
 %=============================================================================
 \section{The counter}\label{spec:ch11}
@@ -1569,8 +1853,7 @@ Proposition~\ref{spec:reader} with $q=\mu$.
 \argued{sec:counter}
 
 \begin{remark}\label{spec:counter-scope}
-Given its start and its price list, the counter is arithmetic. Nothing here says what the prices should be,
-or what a unit of spending was worth.
+Given its start and its price list, the counter is arithmetic.
 \end{remark}
 %=============================================================================
 \section{What a ticked box lets you lean on}\label{spec:ch12}
@@ -1589,11 +1872,11 @@ requires a later step to read the object or the box.
 
 \argued{sec:lean-on}
 
-\begin{remark}\label{spec:not-proves-true} \kind{not claimed}
-It is not claimed that a ticked box proves its claim true. An established box (Definition~\ref{def:established})
+\begin{remark}\label{spec:not-proves-true}
+An established box (Definition~\ref{def:established})
 says that a check of the claim passed before the raise, with nothing the claim is about changed in between.
-That the check says no whenever the claim is false is a fact about the checker, not a condition on the
-machine, and a check that says yes to everything meets the definition.
+That the check says no whenever the claim is false is a fact about the checker,
+and a check that says yes to everything meets the definition.
 \end{remark}
 
 \argued{sec:lean-on}
@@ -1762,8 +2045,7 @@ $\mathrm{CHECK}$ leaves the state where it is, and $\mathrm{STAMP}$ sends every 
 A board on which the stamp raises the box only after a passing check is built by adding to the state a
 mark that a passing $\mathrm{CHECK}$ sets and letting $\mathrm{STAMP}$ move $\mathrm{NO}$ to
 $\mathrm{YES}$ only when the mark is set. That is the established record of Definition~\ref{def:established}.
-It is a design choice; nothing in Definition~\ref{def:thiele} requires it. As in
-Remark~\ref{spec:not-proves-true}, a paid stamp does not show that its claim is true.
+It is a design choice.
 \end{remark}
 
 \argued{sec:insight}
@@ -1949,19 +2231,19 @@ cup can record that an event happened and cannot record that it did not.
 
 Let $(S,I,\step)$ carry a reading $\rd:S\to(R,\le)$ that never goes back: $\rd(s)\le\rd(\step(s,i))$. A
 step \emph{turns up a cup} when it settles more; for a reading into a chain or a checklist these are the
-steps that turn up some cup of the row. Let $\pi:S\to C$ be the \emph{covering map} onto the \emph{uncovered machine}
+steps that turn up some cup of the row. Let $\pi:S\to C$ be the \emph{covering map} onto the \emph{bare machine}
 $(C,I,\gamma)$, with
 \[
 \pi(\step(s,i))=\gamma(\pi(s),i)\qquad\text{for all }s\in S,\ i\in I .
 \]
 This equation is the condition that nothing in how the rest of the machine moves depends on the cups or the
 tally. The pile over $c\in C$ is $\pi\inv(c)$. The \emph{landing pile} of a move $i$ at $y\in S$ is
-$\{x\in S:\step(x,i)=y\}$. The uncovered machine \emph{forgets nothing} at $i$ when $\gamma(\cdot,i)$ is
+$\{x\in S:\step(x,i)=y\}$. The bare machine \emph{forgets nothing} at $i$ when $\gamma(\cdot,i)$ is
 one-to-one.
 
 \begin{theorem}[What a paid move crushes]\label{spec:crush-pile} \kind{shown}
 \begin{enumerate}[label=(\alph*)]
-\item If the uncovered machine forgets nothing at $i$, every landing pile of $i$ lies inside one pile:
+\item If the bare machine forgets nothing at $i$, every landing pile of $i$ lies inside one pile:
 $\step(x,i)=\step(y,i)$ implies $\pi(x)=\pi(y)$.
 \item If moreover $S$ is finite and $i$ settles more at some state, there are $x\ne y$ with
 $\pi(x)=\pi(y)$ and $\step(x,i)=\step(y,i)$: the move crushes two states of one pile into one.
@@ -2162,8 +2444,8 @@ There are $2^k$ sets $T$.
 
 \argued{sec:reading-box}
 
-\begin{remark}\label{spec:no-new-computation} \kind{not claimed}
-It is not claimed that reading the box computes something new. Every answer a sound shortcut gives, the long
+\begin{remark}\label{spec:no-new-computation}
+Every answer a sound shortcut gives, the long
 way gives too. What reading the box saves is steps, the way a cache does.
 \end{remark}
 
@@ -2196,18 +2478,16 @@ $p\notin A$ and $p\approx p_{\mathrm{yes}}$, so $p_{\mathrm{yes}}\notin A$, whic
 
 \begin{remark}
 The argument uses only Kleene's trick, that the flip can be run, the two examples $p_{\mathrm{yes}}$ and
-$p_{\mathrm{no}}$, and that $A$ is about behavior. It does not use a box, a tally or the toll, and it does
-not see soundness: whether a particular question about shortcuts is about behavior and not trivial is a
-separate fact about that machine. It rules out an inside procedure, one whose flip the machine can run, that
-is right on every program. It says nothing against a procedure right on some programs, one allowed to decline,
-one that uses outside evidence, or a judge outside the machine. It is Rice's form of the diagonal, with its
-own conditions, and says nothing about how hard the question is compared with stopping.
+$p_{\mathrm{no}}$, and that $A$ is about behavior. Whether a particular question about shortcuts is about
+behavior and not trivial is a separate fact about that machine. The theorem rules out an inside procedure,
+one whose flip the machine can run, that is right on every program. It is Rice's form of the diagonal, with
+its own conditions.
 \end{remark}
 
 \argued{sec:diagonal}
 
-\begin{remark}\label{spec:not-unknowable} \kind{not claimed}
-It is not claimed that undecidable means unknowable. For each single program $p$, one of the two constant
+\begin{remark}\label{spec:not-unknowable}
+For each single program $p$, one of the two constant
 procedures ``say yes'' and ``say no'' is right on $p$. Theorem~\ref{spec:no-autopilot} rules out one inside
 procedure that is right on every program.
 \end{remark}
@@ -2416,22 +2696,18 @@ $f$ maps the $|Y|+1$ states of $Y\cup\{s_0\}$ into $Y$; two of them land togethe
 
 \begin{proposition}[The count]\label{spec:five-count} \kind{shown on the copies}
 Classified by Definition~\ref{spec:fee-bond-budget}, on the pieces copied in the book: Casper attaches a
-bond to the write and takes it only on contradicting votes; gas attaches a fee to the write and a budget
-(the gas limit of each block); the quoted registers of the security chip, certificate transparency and
-proof-carrying code attach none of the three. Of the fifteen fee, bond and budget entries, three are
-filled, one of each kind, and exactly one system takes a fee at the moment of the write.
+bond to the write and takes it on contradicting votes (it also drains it from validators that stop voting); gas attaches a fee to the write,
+and its gas limit renews every block, so it is not a budget; the quoted registers of the security chip, certificate transparency and
+proof-carrying code attach none of the three. Of the fifteen fee, bond and budget entries, two are
+filled, a fee and a bond, and exactly one system takes a fee at the moment of the write.
 \end{proposition}
 
 \argued{sec:five-systems}
 
-\begin{remark}\label{spec:copy-not-system} \kind{not claimed}
-A copy of one piece of a system is not claimed to be the running system. Each statement above is about the
-piece as stated.
+\begin{remark}\label{spec:copy-not-system}
+Each statement above is about the piece as stated.
 \end{remark}
 
-\begin{remark}\label{spec:toll-vs-wall} \kind{not claimed}
-It is not claimed that a toll is a better design than a wall.
-\end{remark}
 
 %=============================================================================
 \section{Which box is worth keeping}\label{spec:ch19}
@@ -2545,7 +2821,7 @@ For a chosen physical memory whose states are the states of $S$, symmetric (its 
 their labels), prepared in a spread $p$, and in contact with surroundings that are a heat bath at temperature
 $T$ starting uncorrelated with the memory, a step $f$ hands to the surroundings an average heat, over that
 preparation, of at least $k_BT\ln2\cdot\Delta_f(p)$. This is Landauer's principle in the general form used in
-the book; its general validity is disputed, and the book names the critics. It is not claimed of single runs.
+the book; its general validity is disputed.
 Theorem~\ref{spec:thermal-floor} derives it from plainer conditions, with the memory's actual spread after the
 step, $p'$, in place of $f_*p$. Under those conditions no step carries out a merge exactly: $p'$ only approaches
 $f_*p$, and $k_BT\ln2\cdot\Delta_f(p)$ is the limit of the theorem's bound. What stays assumed, of a given
@@ -2890,6 +3166,68 @@ $\Phi(\rho)\ge0$, $\Phi(\rho)P_Y=0$.
 
 \argued{sec:keeping}
 
+\begin{theorem}[A quantum memory with no fresh paper]\label{spec:dephasing} \kind{argued on the page from standard facts about entropy named in the proof; the share per tick also cited (Wirth and Zhang); the even-and-convex step and the counting steps shown}
+Let $R$ be a reference system of dimension $d_R$ that is never touched and $A$ a computer of $n$ qubits. Let
+$\rho_0$ be any state on $R\otimes A$, with von Neumann entropy $S_0$ in bits. Fix $0<p<1$ and write
+$c_p=4p(1-p)$. For $t=1,\dots,T$ apply a unital channel on $A$ (for example any unitary or mixture of unitaries; it
+may depend on $t$) and then the noise layer $N_p=D_p^{\otimes n}$ on $A$, where $D_p(X)=(1-p)X+pZXZ$. Then
+apply any channel from $A$ to a system $B$, and call the result $\omega$ on $R\otimes B$. Write $E_R(\omega)$
+for the least relative entropy $D(\omega\|\sigma)$ over states $\sigma$ separable between $R$ and $B$, in bits.
+\begin{enumerate}
+\item[(a)] $c_p\,T\,E_R(\omega)\le n+\log_2 d_R-S_0$.
+\item[(b)] If $d_R=2^k$, $B$ is $k$ qubits and $F=\langle\Phi|\omega|\Phi\rangle$ is the overlap of $\omega$ with the maximally entangled
+state $\Phi$ of $R$ and $B$, then $c_p\,T\,(kF-h(F))\le n+k-S_0$, with $h$ the binary entropy. For $k=1$ and
+$F>1/2$, $T\le (n+1-S_0)/(c_p(1-h(F)))$.
+\item[(c)] Some $\sigma$ separable between $R$ and $B$ has
+$\|\omega-\sigma\|_1\le\sqrt{2(\ln 2)(n+\log_2 d_R-S_0)/(c_pT)}$.
+\end{enumerate}
+\end{theorem}
+\begin{proof}
+Let $\Pi_K$ be complete dephasing in the $Z$ basis of the qubits in a set $K$, $\Pi$ the dephasing of all
+$n$, and $C(\rho)=S(\Pi\rho)-S(\rho)=D(\rho\|\Pi\rho)$; write $q=1-2p$, so $1-q^2=c_p$.
+
+\emph{One qubit, any reference.} Let $\rho$ be a state on $R'\otimes A_1$, $A_1$ one qubit, $U=1\otimes Z$,
+$\sigma=\Pi\rho=\tfrac12(\rho+U\rho U)$ and $X=\rho-\sigma$. For $-1\le s\le1$ put $\rho_s=\sigma+sX$, so
+$\rho_1=\rho$, $\rho_{-1}=U\rho U$ and $D_p\rho=\rho_q$. For $|s|<1$, $\rho_s$ has the support of $\sigma$, since
+$\rho\le2\sigma$; restrict to it. Because $\log\sigma$ commutes with $U$ and $X$ anticommutes with it,
+$\operatorname{Tr}X\log\sigma=0$, so $f(s)=D(\rho_s\|\sigma)=S(\sigma)-S(\rho_s)$, with $f(0)=f'(0)=0$ and
+\[
+f''(s)=k(s)=\int_0^\infty\operatorname{Tr}\big[X(\rho_s+r)^{-1}X(\rho_s+r)^{-1}\big]\,dr\ \ge0 .
+\]
+Conjugating by $U$ gives $k(-s)=k(s)$. For fixed $r$, along $\rho_s$ the integrand has second derivative
+$6\operatorname{Tr}Y^4\ge0$ with $Y=(\rho_s+r)^{-1/2}X(\rho_s+r)^{-1/2}$, so $k$ is convex on $(-1,1)$. An even
+convex function is nondecreasing on $[0,1)$, so for $0\le q\le1$,
+$f(q)=q^2\int_0^1(1-u)k(qu)\,du\le q^2\int_0^1(1-u)k(u)\,du=q^2f(1)$, the last integral by monotone convergence
+and $f(1)$ by continuity of entropy; for $q<0$ use $f(-q)=f(q)$. So $D(D_p\rho\|\Pi\rho)\le q^2D(\rho\|\Pi\rho)$.
+
+\emph{Any number of qubits.} Let $\Phi_i$ be $D_p$ on qubit $i$ and $E_i$ the dephasing of qubit $i$. For any
+state $w$, $D(w\|E_1E_2w)=D(w\|E_1w)+D(E_1w\|E_2E_1w)$, both sides being differences of entropies. Take
+$w=\Phi_1\Phi_2\rho$. The first term is at most $q^2D(\Phi_2\rho\|\Phi_2E_1\rho)\le q^2D(\rho\|E_1\rho)$, by the
+one-qubit case with every other qubit in the reference and then monotonicity under $\Phi_2$; the second is
+$D(\Phi_2E_1\rho\|E_2E_1\rho)\le q^2D(E_1\rho\|E_2E_1\rho)$. Adding, and repeating qubit by qubit,
+$D(N_p\rho\|\Pi\rho)\le q^2C(\rho)$.
+
+\emph{Each noise layer adds at least $c_p\,C$.} Since $\Pi N_p=\Pi$ and $\log\Pi\rho$ is fixed by $\Pi$,
+$D(N_p\rho\|\Pi\rho)=S(\Pi\rho)-S(N_p\rho)$, so $S(N_p\rho)-S(\rho)=C(\rho)-D(N_p\rho\|\Pi\rho)\ge(1-q^2)C(\rho)=c_p\,C(\rho)$.
+No smaller constant works: for $\rho=(1-a)\tfrac12+a|{+}\rangle\langle{+}|$ on one qubit the ratio
+$D(D_p\rho\|\Pi\rho)/D(\rho\|\Pi\rho)$ tends to $q^2$ as $a\to0$. The same per-layer bound follows from Wirth
+and Zhang's complete gradient estimate for semigroups generated by commuting projections (their Theorem~5.1
+with Corollary~2.9), through Gao, Junge and LaRacuente's Lemma~2.6 and Proposition~2.7. Strong subadditivity
+gives the weaker $2\min(p,1-p)\,C$ by averaging over the qubits each layer dephases completely.
+
+\emph{A state that can still be decoded has coherence.} Let $\rho_t$ be the state just before the $t$-th
+noise layer. Everything after it is one channel $\Phi_t$ on $A$ alone with $\omega=(\mathrm{id}\otimes\Phi_t)\rho_t$.
+$\Pi\rho_t$ is classical on $A$, hence separable, and stays separable under $\mathrm{id}\otimes\Phi_t$. By
+monotonicity of relative entropy, $C(\rho_t)\ge D(\omega\|(\mathrm{id}\otimes\Phi_t)\Pi\rho_t)\ge E_R(\omega)$.
+
+\emph{The sum.} The entropy of $R\otimes A$ is at most $n+\log_2 d_R$, and unital channels on $A$ do not
+lower it. So the $T$ noise layers add at most $n+\log_2 d_R-S_0$ in all, and each adds at least
+$c_p\,E_R(\omega)$; this gives (a). A separable state has overlap $s\le 2^{-k}$ with the maximally entangled
+state, so monotonicity onto that two-outcome test gives
+$E_R(\omega)\ge -h(F)-F\log_2 s-(1-F)\log_2(1-s)\ge kF-h(F)$, and $\ge 1-h(F)$ when $k=1$, $F\ge 1/2$, since the middle expression decreases in $s$ for $s\le 1/2\le F$; this
+gives (b). Pinsker's inequality, $\|\omega-\sigma\|_1^2\le(2\ln 2)D(\omega\|\sigma)$, gives (c).
+\end{proof}
+
 \begin{theorem}[How much room keeping takes]\label{spec:room} \kind{shown}
 Let $F:S\to S$ and let $Z\subseteq S$ be the states holding the fixed value, with $F(x)\in Z$ for every $x$.
 Let $s_1,\dots,s_N$ be distinct starts, $L$ of them in $Z$, with $F(s)=s$ for each start $s\in Z$. Let
@@ -2925,12 +3263,27 @@ start by at most $t$ pulls of $F$ or $G$. The box \emph{keeps states apart throu
 $G$ are each one-to-one on $R_{T-1}$. The levers \emph{commute} when $F(G(x))=G(F(x))$ for every $x\in S$.
 \end{definition}
 
+\begin{lemma}[An idle lever that moves a start]\label{spec:levers-idle} \kind{shown}
+Let $T\ge1$, let $F$ be one-to-one on $R_{T-1}$, and suppose $G(a)\ne a$. Then the $2T+3$ states $a$, $G(a)$, $b$, $F^Tz$,
+$F^ka$ for $1\le k\le T$ and $F^kG(a)$ for $1\le k\le T-1$ are distinct and lie in $R_T$. Likewise with the levers swapped
+when $F(b)\ne b$. Commuting is not assumed.
+\end{lemma}
+
+\begin{proof}
+Put $a'=G(a)$; it reads $1$, differs from $a$, and lies in $R_1$. If $x\in R_t$, $y\in R_u$, $t+i\le T$, $u+j\le T$,
+$i\le j$ and $F^ix=F^jy$, then cancelling $F$ $i$ times, each time on states of $R_{T-1}$, gives $x=F^{j-i}y$; if $x$ reads $1$ and
+$y$ reads $1$ or $0$, then $j=i$ and $x=y$, since $F^{j-i}y$ reads $0$ for $j>i$. This rules out every coincidence among
+the listed states that read $0$: two on one chain give $i=j$; one on each of the chains from $a$ and $a'$ gives $a=a'$ or
+$i=j$; and $F^Tz=F^ia$ or $F^Tz=F^ja'$ makes a state reading $1$ equal to $F^{T-i}z$ or $z$, which read $0$. The states $a$, $a'$, $b$
+read $1$, $1$, $2$ and are distinct.
+\end{proof}
+
 \begin{theorem}[Two levers]\label{spec:levers} \kind{shown}
 Let $T\ge1$ and let a two-lever box keep states apart through horizon $T$.
 \begin{enumerate}[label=(\alph*)]
-\item $|S|\ge T+3$, and some such box has exactly $T+3$ states.
-\item If the levers commute, $G(a)=a$ and $F(b)=b$, then $|S|\ge2T+2$, and some such box has exactly
-$2T+2$ states.
+\item $|S|\ge|R_T|\ge T+3$, and some such box has exactly $T+3$ states.
+\item If the levers commute, then $|S|\ge|R_T|\ge2T+2$, some such box has exactly $2T+2$ states, and every
+such box with at most $2T+2$ states has $G(a)=a$ and $F(b)=b$.
 \end{enumerate}
 \end{theorem}
 
@@ -2940,7 +3293,7 @@ one-to-one into $Z_t$, so $|Z_t|\ge|Z_{t-1}|+1$; with $z\in Z_0$, $|Z_T|\ge T+1$
 $T+3$ states: $a,b,c_1,\dots,c_{T+1}$ with $z=c_1$, $F(a)=G(b)=c_1$, $F(b)=b$, $G(a)=a$, and
 $F(c_k)=G(c_k)=c_{\min(k+1,T+1)}$.
 
-(b) Walking back as in Theorem~\ref{spec:room}, the states $F^k(a)$, $1\le k\le T$, are distinct and read $0$,
+(b) If $G(a)\ne a$ or $F(b)\ne b$, Lemma~\ref{spec:levers-idle} gives $2T+3$ states of $R_T$. Otherwise, walking back as in Theorem~\ref{spec:room}, the states $F^k(a)$, $1\le k\le T$, are distinct and read $0$,
 and likewise $G^k(b)$. Commuting gives $G(F^k a)=F^k(Ga)=F^k a$ and $F(G^kb)=G^kb$. If $F^ia=G^jb$ with $i<T$,
 then $F$ moves this state to $F^{i+1}a\ne F^ia$ and also holds it still, which is impossible; so $i=T$, and
 likewise $j=T$. If $F^Ta\ne G^Tb$, the two chains give $2T$ zero states, and $a,b$ give $2T+2$. If
@@ -2956,23 +3309,22 @@ four-place box.
 
 \argued{sec:keeping}
 
-\begin{remark}\label{spec:levers-general}
-Without the conditions $G(a)=a$ and $F(b)=b$, the book argues more briefly, from the paths the idle lever
-traces and the loops they fall into, that commuting levers still need $2T+2$ states. That argument is not
-restated here as a result.
+\begin{remark}\label{spec:levers-general} \kind{found by search, not proved}
+A moved idle lever can cost more than Lemma~\ref{spec:levers-idle}'s $2T+3$ when the levers commute: with $G(G(a))=a\ne G(a)$ and
+$F(b)=b$, exhaustive search finds that commuting boxes need $3T+2$ states for $T=2,\dots,10$.
 \end{remark}
 
 \begin{proposition}[Two levers, forever]\label{spec:levers-forever} \kind{shown}
 Let $T\ge1$ and let $F$ and $G$ in a two-lever box be one-to-one on all of $S$.
 \begin{enumerate}[label=(\alph*)]
-\item If the levers commute, $G(a)=a$ and $F(b)=b$, then $|R_T|\ge2T+3$, and some such box has
+\item If the levers commute, then $|R_T|\ge2T+3$, and some such box has
 $|R_T|=2T+3$ at every horizon.
 \item Without commuting, some such box has $|R_T|=T+3$, the least Theorem~\ref{spec:levers}(a) allows.
 \end{enumerate}
 \end{proposition}
 
 \begin{proof}
-(a) If $F^ia=F^ja$ with $i<j$, canceling $F$ $i$ times gives $a=F^{j-i}a$, which reads $0$: impossible. So
+(a) If $G(a)\ne a$ or $F(b)\ne b$, Lemma~\ref{spec:levers-idle} applies, since one-to-one on $S$ is one-to-one on $R_{T-1}$. Otherwise: if $F^ia=F^ja$ with $i<j$, canceling $F$ $i$ times gives $a=F^{j-i}a$, which reads $0$: impossible. So
 $a,Fa,F^2a,\dots$ are pairwise distinct, and likewise $b,Gb,G^2b,\dots$. As in Theorem~\ref{spec:levers}(b),
 $G$ fixes every $F^ka$ and $F$ fixes every $G^kb$. If $F^ia=G^jb$, then $F^{i+1}a=F(G^jb)=G^jb=F^ia$, which
 distinctness forbids; so the chains share no state. The states $a,b,F^ka,G^kb$ for $1\le k\le T$ are $2T+2$
@@ -3139,20 +3491,20 @@ each is at most $\log_2m_{\step(\cdot,i)}\le\cost(i)$ by Proposition~\ref{spec:t
 
 \argued{sec:keeping}
 
-\begin{remark}[The second law as the toll]\label{spec:second-law} \kind{not claimed; a guess, not shown}
-The book records a guess: the second law of thermodynamics, read as a statement about what a coarse
+\begin{remark}[The second law as the toll]\label{spec:second-law} \kind{belief}
+The second law of thermodynamics, read as a statement about what a coarse
 description can keep, is the toll seen from the physics side.
 \end{remark}
 
 \argued{sec:keeping}
 
-\begin{remark}\label{spec:measurement} \kind{suspicion, kept apart}
-The book records a suspicion, not shown and used by no argument: that the event it prices on a machine is
+\begin{remark}\label{spec:measurement} \kind{belief}
+The event the book prices on a machine is
 the kind of event physics calls a measurement.
 \end{remark}
 
-\begin{remark}\label{spec:counter-not-heat} \kind{not claimed}
-The counter is not claimed to be heat in joules. Proposition~\ref{spec:calibrated} shows only that the two
+\begin{remark}\label{spec:counter-not-heat}
+Proposition~\ref{spec:calibrated} shows that the two
 assumptions it names can hold together.
 \end{remark}
 
@@ -3232,18 +3584,27 @@ statement, Theorem~\ref{spec:branch-run}, applies to one run of any kind of step
 steps with infinitely many yes states. Steps in continuous time are not covered.
 \end{remark}
 
-\begin{remark}\label{spec:p-np} \kind{not claimed}
-Nothing here is claimed to settle P versus NP, or any question about what computers can do in a given time.
-\end{remark}
 
 \begin{thesis}[The Thiele thesis]\label{spec:thiele-thesis} \kind{thesis}
 Every physical system, taken together with everything it interacts with, evolves by steps that keep the even
 spread: on a countable set of states, the step's table of chances has every column summing to one as well as
-every row, as in Proposition~\ref{spec:noisy}; for quantum states, the step is unital, $\Phi(\mathbf 1)=\mathbf 1$.
+every row, as in Proposition~\ref{spec:noisy}; for quantum states, the step is unital, $\Phi(\mathbf 1)=\mathbf 1$; on a continuum of states with a measure
+$\mu$ (Liouville's, for classical motion), $\mu(f^{-1}A)=\mu(A)$ for every measurable $A$, a meaning chosen there.
 No closed system becomes more concentrated on its own. On finitely many states this is weaker than the assumption that nothing is ever
-lost, which asks every step to be one-to-one; on infinitely many, a one-to-one step keeps the even spread
-exactly when it is also onto.
+lost, which asks every step to be one-to-one; on countably infinitely many, a one-to-one step keeps the even spread
+exactly when it is also onto. On a continuum the two are independent (Remark~\ref{spec:continuum}).
 \end{thesis}
+
+\begin{remark}[On a continuum]\label{spec:continuum} \kind{shown; the dome's flow argued by hand and tested by simulation}
+On $\mathbb R$ with Lebesgue measure, $x\mapsto x/2$ is one-to-one and onto and sends a set of measure $m$ to one of measure
+$m/2$; on $[0,1)$, $x\mapsto 2x \bmod 1$ keeps Lebesgue measure and is two-to-one; and a map equal to the identity off
+one point can merge two points and keep the measure. For Norton's dome on a line through the top, $\ddot q=\operatorname{sgn}(q)|q|^{1/2}$,
+with $H=\tfrac12p^2-\tfrac23|q|^{3/2}$: a motion reaches or leaves $q=0$ at rest only if $H=0$, a set of Lebesgue measure zero
+made of four curves and the origin; off it every state has exactly one motion for all time, the flow is one-to-one and keeps
+Lebesgue measure (the field has divergence zero and is Lipschitz away from $H=0$); on it Newton's law fixes no single next
+state, and any choice of one merges states, for example two states at equal distance on opposite sides moving up with
+$H=0$, which reach the top together at rest after time $2\sqrt3\,|q|^{1/4}$.
+\end{remark}
 
 \begin{proposition}[Room outside a merge, where nothing is lost]\label{spec:outside-room} \kind{shown}
 Let $G:M\times O\to M\times O$ be one-to-one, written $G(x,o)=(g(x,o),h(x,o))$, and let $J\subseteq M\times O$
@@ -3256,7 +3617,7 @@ $|P|\cdot|A|$ states, $|P|$ times the $|A|$ it could be in before; for $|P|=2$ t
 If $h(x,o)=h(x',o')$ for two different starts in $J$, then $G(x,o)=(m^*,h(x,o))=G(x',o')$.
 \end{proof}
 
-\par\noindent\textit{Argued in the book's point chapter and in Chapter~\ref{B-sec:shown-chosen}.}\par
+\par\noindent\textit{Argued in Chapters~\ref{B-sec:point} and~\ref{B-sec:shown-chosen} of the book.}\par
 
 \begin{remark}[What follows from it]\label{spec:thesis-consequences} \kind{shown, given the thesis, by the results cited; the collapse sentence cited (Carlesso and five coauthors)}
 By Proposition~\ref{spec:noisy}, and for quantum steps Proposition~\ref{spec:quantum}(c), on finitely many states
@@ -3269,7 +3630,7 @@ whose step concentrates the even spread; collapse models that thermalize toward 
 of that kind, and collapse models whose averaged equation takes the evenly mixed state to itself are not.
 \end{remark}
 
-\begin{remark}[The physical Church--Turing thesis for final answers]\label{spec:physical-ct} \kind{assumed once, as the hypothesis of Proposition~\ref{spec:listing}(c); not claimed true}
+\begin{remark}[The physical Church--Turing thesis for final answers]\label{spec:physical-ct} \kind{assumed once, as the hypothesis of Proposition~\ref{spec:listing}(c)}
 Every physical process that computes with final answers has an exact description as a machine with one next
 state for every state, given by a program-computable step on a countable set of states, with inputs placed
 by a computable map, on which the answer is a computable box that no run from any input ever turns from up
@@ -3377,6 +3738,11 @@ price of every move, settling included, is set to $0$.
 lands on $x$, so the box is up at the end; every move costs $1$. (b) By induction on $\tau'$. (c) By
 inspection.
 \end{proof}
+
+\begin{remark}[The direction]\label{spec:direction} \kind{belief}
+Settling is what computing is, and every computer is its shadow: a Thiele machine with its record covered and the
+price of settling set to zero. Theorem~\ref{spec:blindfold} shows the second half; the first is the author's conviction.
+\end{remark}
 
 \argued{sec:shown-chosen}
 
