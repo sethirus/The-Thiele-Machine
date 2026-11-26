@@ -217,7 +217,7 @@ Proof. intros x Dx. apply peel in Dx. destruct Dx as [_ Hk]. specialize (Hk 0). 
 Theorem left_until : forall b, D (h b) (fun _ => b).
 Proof. intros b. apply peel. split; [intros n; left; reflexivity | intros; lia]. Qed.
 
-(* BLINDNESS, said outright. A history not yet at a top place has a twin that agrees with it so far and then differs. *)
+(* BLINDNESS, said outright. A history short of a top place has a twin that agrees with it so far and then differs. *)
 Theorem unsettled_has_twin : forall x N, Hist x -> 0 < h (x N) ->
   exists y, Hist y /\ agree N x y /\ ~ eqh x y.
 Proof.
