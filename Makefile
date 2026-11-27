@@ -7,6 +7,7 @@
 .PHONY: test test-seq install-hooks
 .PHONY: coq-gate coq-core coq-kernel coq-clean proof-gate-repro proof-undeniable
 .PHONY: assumption-receipt assumption-receipt-check vacuity-audit
+.PHONY: tower
 .PHONY: check-sensitive-files check-sensitive-files-strict
 .PHONY: verify verify-research verify-holding-slice verify-manuscript-integration
 
@@ -103,6 +104,9 @@ vacuity-audit: ## Kernel-conversion vacuity gate over the manifest in scripts/va
 	@python3 scripts/vacuity_gate.py \
 		--manifest scripts/vacuity_targets.json \
 		--output artifacts/vacuity_audit.json
+
+tower: ## Every gate of this repository as one tower of points; reruns only what a change reopened
+	@python3 tower/repo_tower.py
 
 # The files the rest of the proof tree stands on: the certification system
 # and its floor, the member predicate, the record-carrying machine and the

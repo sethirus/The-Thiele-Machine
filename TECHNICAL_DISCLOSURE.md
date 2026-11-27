@@ -391,6 +391,26 @@ A universal Thiele machine is one fixed machine running one fixed program that r
 
 ---
 
+## Concept 28: The Next Level, the Inside as a Space, and Machines in a Line and Side by Side
+
+**What it is.** Chapter 16 of the monograph stands one Thiele machine on another: the upper machine's moves take effect only while a yes-or-no reading of the lower record says yes, a reading the record's climbing can turn from no to yes and never back. Chapters 17 and 21 lay the histories of a record out as a space, and chapter 22 gives the laws for standing machines in a line and setting them side by side.
+
+**What is proved.** The pair is a Thiele machine (`record_never_goes_down`, `toll_holds`, `something_settles`, `monograph/checks/ch16_the_next_level.v`). Once the lower reading says yes it says yes after every move of the pair (`the_point_stays`); a move changes the upper state, or raises the upper record, only from a state where the reading already says yes, and a move made while it says no changes nothing and is still charged (`moves_only_on_a_settled_state`, `rises_only_on_a_settled_state`, `a_blocked_move_is_charged`). From a start where the lower reading says no, a run that raises the upper record costs at least two (`two_tolls`); a tower of copies of one machine is charged at least one at each level a run turns (`each_level_pays_one`, `tower_cost`); and a level added on top adds at least one to the least cost (`one_more_level_one_more_toll`). If the lower record cannot change once the reading says yes, every value the upper machine read is the lower record at the end of the run (`what_was_read_is_what_is_there`). For a record whose places each have a longest climb above them, a history stands alone, with a stretch from its start no other history shares, exactly when it reaches a place with nothing above it (`settled_is_isolated`); removing such histories round after round leaves after k rounds exactly those with at least k steps left to climb at every tick (`peel`, `round_of_removal`); and a history with steps left to climb has a different history that agrees with it so far, so any yes-or-no worked out from a finite stretch that says yes to it says yes to one that moves on the next tick (`unsettled_has_twin`, `no_certificate`). Read as up when both are, standing on is associative up to a relabelling (`joining_order_does_not_matter`), the machine with one state and no moves is a unit under, on and beside (`one_under_changes_nothing`, `one_on_top_changes_nothing`, `one_beside_changes_nothing`), side by side is symmetric and associative (`side_by_side_either_way_round`, `side_by_side_grouping_does_not_matter`), standing on is not symmetric (`standing_on_is_not_symmetric`), and two stacks side by side take every step a pair standing on a pair takes or the step was held back, with the converse failing (`interchange_goes_one_way`, `interchange_is_not_an_equality`). The exact statements are in `monograph/thiele_machine_math_spec.tex`.
+
+**Variants disclosed.** Any build system, pipeline, proof checker or agent harness in which a stage may act only on a lower stage's result once that result has been marked final by a mark that cannot be withdrawn, with attempts made before the mark charged and refused, is a variant of this concept, as is any accounting that charges at least one unit at each such level.
+
+---
+
+## Concept 29: A Quantum Memory with No Fresh Paper
+
+**What it is.** Chapter 21 of the monograph bounds how long a closed quantum memory keeps one quantum bit under pure dephasing, when no fresh quantum bits are supplied and nothing is measured and fed back.
+
+**What is shown.** With dephasing at chance p on each of n quantum bits at every tick, one quantum bit is kept close to perfectly for at most about (1 − 2p)² (n + 1) / (4p(1 − p)) ticks. Each tick raises the uncertainty by at least 4p(1 − p) times the coherence it finds. The argument is made on the page. The share per tick is cited (Wirth and Zhang) and proved in `monograph/thiele_machine_math_spec.tex` from standard facts about entropy named there, and the spec also gives the exact ceiling for a given fidelity. The counting steps are checked in `monograph/checks/ch21_dephasing_after_the_tick.v` (`after_the_tick_chain`, `the_ticks_run_out_sooner`, `in_terms_of_the_chance`) with the quantum facts as hypotheses.
+
+**Variants disclosed.** Any bound on the storage time of a closed quantum memory obtained by charging each noise layer a fixed share of the coherence a decodable state must still carry, against a budget fixed by the number of quantum bits, is a variant of this concept.
+
+---
+
 ## Prior Art Timeline
 
 | Date | Event |

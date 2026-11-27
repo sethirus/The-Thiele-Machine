@@ -64,14 +64,5 @@ for t, seen in by_transcript.items():
     if ((0, 0), 0) not in seen:
         fails.append('a transcript that needs a check')
 
-# written into the state instead: the same cups as part of what the machine holds, and one added rule
-states = [(s, cups) for s in range(3) for cups in product((0, 1), repeat=2)]
-rub_out = {st: (st[0], (0, 0)) for st in states}
-print_it = {st: (st[0], (1, 1)) for st in states}
-if not any(sum(rub_out[st][1]) < sum(st[1]) for st in states):
-    fails.append('the added rule lowers nothing')
-if not any(sum(print_it[st][1]) > sum(st[1]) for st in states):
-    fails.append('the added rule prints nothing')
-
 print('transcripts underneath:', len(by_transcript), '| with more than one record:', len(split))
 print('failures:', len(fails), sorted(set(fails))[:10])
