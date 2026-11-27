@@ -1540,3 +1540,490 @@ Print Assumptions premises_met_and_bound_reached.
 Print Assumptions settled_yet_still_rising.
 Print Assumptions a_blocked_move_is_charged.
 Print Assumptions tower_bound_reached.
+
+(* ============================================================================================ *)
+Module Compose.
+(* Do Thiele machines compose, in a line and side by side, with laws?
+   Standard library only. No axioms, nothing admitted.
+
+   A machine here: states, moves, a record read off the state, an order on the record, a price on each move,
+   and one yes/no reading of the record (the reading something standing on it would wait for).
+
+   stack N M     N stands on M: a move of N does what it says only while M's reading says yes; otherwise it changes
+                 nothing and is still charged. The stack's own reading: both levels say yes.
+   stackU N M    the same, but the stack's reading is the upper level's alone.
+   stackG N M g  the same, but every move of N has its own reading g of M's record to wait for.
+   tens A B      side by side, neither waiting on the other. Reading: both say yes.   tensE: either says yes.
+   One           one state, no moves, reading always yes.
+
+   Iso X Y       the same machine up to renaming states and moves: steps, prices, the order of the records as read
+                 off the states, and the reading all agree. *)
+
+Record Mach := mk { St : Type; Mv : Type; Rc : Type;
+  step : Mv -> St -> St; lv : St -> Rc; le : Rc -> Rc -> Prop; cost : Mv -> nat; top : Rc -> bool }.
+
+Definition Thiele (X : Mach) : Prop :=
+  (forall a, le X a a) /\
+  (forall a b c, le X a b -> le X b c -> le X a c) /\
+  (forall m s, le X (lv X s) (lv X (step X m s))) /\
+  (forall m s, ~ le X (lv X (step X m s)) (lv X s) -> 1 <= cost X m) /\
+  (forall a b, le X a b -> top X a = true -> top X b = true).
+
+Definition stackG (N M : Mach) (gate : Mv N -> Rc M -> bool) : Mach :=
+  mk (St N * St M) (Mv M + Mv N) (Rc N * Rc M)
+     (fun mv s => match mv with
+        | inl m => (fst s, step M m (snd s))
+        | inr n => if gate n (lv M (snd s)) then (step N n (fst s), snd s) else s end)
+     (fun s => (lv N (fst s), lv M (snd s)))
+     (fun a b => le N (fst a) (fst b) /\ le M (snd a) (snd b))
+     (fun mv => match mv with inl m => cost M m | inr n => cost N n end)
+     (fun r => top N (fst r) && top M (snd r)).
+
+Definition stack (N M : Mach) : Mach := stackG N M (fun _ r => top M r).
+
+Definition stackU (N M : Mach) : Mach :=
+  mk (St N * St M) (Mv M + Mv N) (Rc N * Rc M)
+     (fun mv s => match mv with
+        | inl m => (fst s, step M m (snd s))
+        | inr n => if top M (lv M (snd s)) then (step N n (fst s), snd s) else s end)
+     (fun s => (lv N (fst s), lv M (snd s)))
+     (fun a b => le N (fst a) (fst b) /\ le M (snd a) (snd b))
+     (fun mv => match mv with inl m => cost M m | inr n => cost N n end)
+     (fun r => top N (fst r)).
+
+Definition tensW (both : bool) (A B : Mach) : Mach :=
+  mk (St A * St B) (Mv A + Mv B) (Rc A * Rc B)
+     (fun mv s => match mv with
+        | inl a => (step A a (fst s), snd s)
+        | inr b => (fst s, step B b (snd s)) end)
+     (fun s => (lv A (fst s), lv B (snd s)))
+     (fun a b => le A (fst a) (fst b) /\ le B (snd a) (snd b))
+     (fun mv => match mv with inl a => cost A a | inr b => cost B b end)
+     (fun r => if both then top A (fst r) && top B (snd r) else top A (fst r) || top B (snd r)).
+Definition tens := tensW true.
+Definition tensE := tensW false.
+
+Definition One : Mach :=
+  mk unit Empty_set unit (fun _ s => s) (fun s => s) (fun _ _ => True)
+     (fun mv => match mv with end) (fun _ => true).
+
+Definition Iso (X Y : Mach) : Prop :=
+  exists (f : St X -> St Y) (g : St Y -> St X) (fm : Mv X -> Mv Y) (gm : Mv Y -> Mv X),
+    (forall s, g (f s) = s) /\ (forall t, f (g t) = t) /\
+    (forall m, gm (fm m) = m) /\ (forall n, fm (gm n) = n) /\
+    (forall m s, f (step X m s) = step Y (fm m) (f s)) /\
+    (forall m, cost X m = cost Y (fm m)) /\
+    (forall s s', le X (lv X s) (lv X s') <-> le Y (lv Y (f s)) (lv Y (f s'))) /\
+    (forall s, top X (lv X s) = top Y (lv Y (f s))).
+
+Fixpoint run (X : Mach) (l : list (Mv X)) (s : St X) : St X :=
+  match l with [] => s | m :: l' => run X l' (step X m s) end.
+Fixpoint total (X : Mach) (l : list (Mv X)) : nat :=
+  match l with [] => 0 | m :: l' => cost X m + total X l' end.
+
+Lemma run_cons : forall (Z : Mach) m l s, run Z (m :: l) s = run Z l (step Z m s).
+Proof. reflexivity. Qed.
+Lemma total_cons : forall (Z : Mach) m l, total Z (m :: l) = cost Z m + total Z l.
+Proof. reflexivity. Qed.
+
+Ltac open := unfold stack, stackU, stackG, tens, tensE, tensW, One in *; simpl in *.
+Ltac parts := repeat match goal with
+  | s : (_ * _)%type |- _ => destruct s
+  | m : (_ + _)%type |- _ => destruct m
+  | u : unit |- _ => destruct u
+  | e : Empty_set |- _ => destruct e
+  end; simpl in *.
+Ltac cases := repeat match goal with
+  | |- context [if ?b then _ else _] => destruct b eqn:?
+  | |- context [?a && ?b] => destruct a eqn:?; simpl
+  | |- context [?a || ?b] => destruct a eqn:?; simpl
+  end; simpl in *.
+Ltac hyps := repeat match goal with
+  | H : context [?a && ?b] |- _ => destruct a eqn:?; simpl in H
+  | H : context [?a || ?b] |- _ => destruct a eqn:?; simpl in H
+  end.
+Ltac crush := intros; open; parts; cases; try reflexivity; try tauto; try congruence; try (intuition; fail);
+  hyps; try reflexivity; try congruence; try tauto.
+
+(* ---------------------------------------------------------------- they are machines again *)
+Theorem stackG_is_a_machine : forall N M gate, Thiele N -> Thiele M -> Thiele (stackG N M gate).
+Proof.
+  intros N M gate (rN & tN & mN & pN & uN) (rM & tM & mM & pM & uM). unfold Thiele. open.
+  split; [intros [a b]; simpl; split; auto|].
+  split; [intros [a b] [c d] [e f] [H1 H2] [H3 H4]; simpl in *; split; eauto|].
+  split.
+  { intros [m|n] [sN sM]; simpl; [split; auto|].
+    destruct (gate n (lv M sM)); simpl; split; auto. }
+  split.
+  { intros [m|n] [sN sM]; simpl; intro H.
+    - apply (pM m sM). intro Q. apply H. split; auto.
+    - destruct (gate n (lv M sM)); simpl in H.
+      + apply (pN n sN). intro Q. apply H. split; auto.
+      + exfalso. apply H. split; auto. }
+  intros [a b] [c d] [H1 H2]; simpl in *. rewrite !andb_true_iff. intros [P Q]. split; eauto.
+Qed.
+
+Theorem stack_is_a_machine : forall N M, Thiele N -> Thiele M -> Thiele (stack N M).
+Proof. intros. apply stackG_is_a_machine; assumption. Qed.
+
+Theorem side_by_side_is_a_machine : forall both A B, Thiele A -> Thiele B -> Thiele (tensW both A B).
+Proof.
+  intros both A B (rA & tA & mA & pA & uA) (rB & tB & mB & pB & uB). unfold Thiele. open.
+  split; [intros [a b]; simpl; split; auto|].
+  split; [intros [a b] [c d] [e f] [H1 H2] [H3 H4]; simpl in *; split; eauto|].
+  split; [intros [m|n] [sA sB]; simpl; split; auto|].
+  split.
+  { intros [m|n] [sA sB]; simpl; intro H.
+    - apply (pA m sA). intro Q. apply H. split; auto.
+    - apply (pB n sB). intro Q. apply H. split; auto. }
+  intros [a b] [c d] [H1 H2]; simpl in *. destruct both.
+  - rewrite !andb_true_iff. intros [P Q]. split; eauto.
+  - rewrite !orb_true_iff. intros [P|Q]; [left|right]; eauto.
+Qed.
+
+(* ---------------------------------------------------------------- the unit *)
+Theorem one_under_changes_nothing : forall N, Iso (stack N One) N.
+Proof.
+  intro N. unfold Iso.
+  exists (fun s => fst s), (fun t => (t, tt)), (fun mv : Empty_set + Mv N => match mv with inl e => match e with end | inr n => n end),
+         (fun n => inr n).
+  repeat split; crush.
+Qed.
+
+Theorem one_on_top_changes_nothing : forall M, Iso (stack One M) M.
+Proof.
+  intro M. unfold Iso.
+  exists (fun s => snd s), (fun t => (tt, t)), (fun mv : Mv M + Empty_set => match mv with inl m => m | inr e => match e with end end),
+         (fun m => inl m).
+  repeat split; crush.
+Qed.
+
+(* ---------------------------------------------------------------- joining order *)
+Theorem joining_order_does_not_matter : forall P N M, Iso (stack P (stack N M)) (stack (stack P N) M).
+Proof.
+  intros P N M. unfold Iso.
+  exists (fun s => ((fst s, fst (snd s)), snd (snd s))),
+         (fun t => (fst (fst t), (snd (fst t), snd t))),
+         (fun mv => match mv with
+            | inl (inl m) => inl m | inl (inr n) => inr (inl n) | inr p => inr (inr p) end),
+         (fun mv => match mv with
+            | inl m => inl (inl m) | inr (inl n) => inl (inr n) | inr (inr p) => inr p end).
+  repeat split; crush.
+Qed.
+
+(* ---------------------------------------------------------------- side by side: order, grouping, unit *)
+Theorem side_by_side_either_way_round : forall A B, Iso (tens A B) (tens B A).
+Proof.
+  intros A B. unfold Iso.
+  exists (fun s => (snd s, fst s)), (fun t => (snd t, fst t)),
+         (fun mv => match mv with inl a => inr a | inr b => inl b end),
+         (fun mv => match mv with inl b => inr b | inr a => inl a end).
+  repeat split; crush.
+Qed.
+
+Theorem side_by_side_grouping_does_not_matter : forall A B C, Iso (tens A (tens B C)) (tens (tens A B) C).
+Proof.
+  intros A B C. unfold Iso.
+  exists (fun s => ((fst s, fst (snd s)), snd (snd s))),
+         (fun t => (fst (fst t), (snd (fst t), snd t))),
+         (fun mv => match mv with
+            | inl a => inl (inl a) | inr (inl b) => inl (inr b) | inr (inr c) => inr c end),
+         (fun mv => match mv with
+            | inl (inl a) => inl a | inl (inr b) => inr (inl b) | inr c => inr (inr c) end).
+  repeat split; crush.
+Qed.
+
+Theorem one_beside_changes_nothing : forall A, Iso (tens A One) A.
+Proof.
+  intro A. unfold Iso.
+  exists (fun s => fst s), (fun t => (t, tt)), (fun mv : Mv A + Empty_set => match mv with inl a => a | inr e => match e with end end),
+         (fun a => inl a).
+  repeat split; crush.
+Qed.
+
+(* ---------------------------------------------------------------- interchange *)
+Section Interchange.
+Variables A1 A2 B1 B2 : Mach.
+(* two stacks side by side, against a pair standing on a pair *)
+Definition X := tens (stack A2 A1) (stack B2 B1).
+Definition Y := stack (tens A2 B2) (tens A1 B1).
+Definition YE := stack (tens A2 B2) (tensE A1 B1).
+
+Definition phi (s : (St A2 * St B2) * (St A1 * St B1)) : (St A2 * St A1) * (St B2 * St B1) :=
+  ((fst (fst s), fst (snd s)), (snd (fst s), snd (snd s))).
+Definition psi (s : (St A2 * St A1) * (St B2 * St B1)) : (St A2 * St B2) * (St A1 * St B1) :=
+  ((fst (fst s), fst (snd s)), (snd (fst s), snd (snd s))).
+Definition mu (m : (Mv A1 + Mv B1) + (Mv A2 + Mv B2)) : (Mv A1 + Mv A2) + (Mv B1 + Mv B2) :=
+  match m with
+  | inl (inl a1) => inl (inl a1) | inl (inr b1) => inr (inl b1)
+  | inr (inl a2) => inl (inr a2) | inr (inr b2) => inr (inr b2) end.
+Definition nu (m : (Mv A1 + Mv A2) + (Mv B1 + Mv B2)) : (Mv A1 + Mv B1) + (Mv A2 + Mv B2) :=
+  match m with
+  | inl (inl a1) => inl (inl a1) | inl (inr a2) => inr (inl a2)
+  | inr (inl b1) => inl (inr b1) | inr (inr b2) => inr (inr b2) end.
+
+(* every step of the pair on the pair is the same step of the two stacks, or it was held back *)
+Theorem interchange_goes_one_way : forall (m : Mv Y) (s : St Y),
+  phi (step Y m s) = step X (mu m) (phi s) \/ step Y m s = s.
+Proof. unfold X, Y, phi, mu. crush. Qed.
+
+Theorem lower_moves_agree : forall (m : Mv (tens A1 B1)) (s : St Y),
+  phi (step Y (inl m) s) = step X (mu (inl m)) (phi s).
+Proof. unfold X, Y, phi, mu. crush. Qed.
+
+Theorem they_agree_once_both_below_say_yes : forall (m : Mv Y) (s : St Y),
+  top (tens A1 B1) (lv (tens A1 B1) (snd s)) = true -> phi (step Y m s) = step X (mu m) (phi s).
+Proof. unfold X, Y, phi, mu. intros m s. open. parts; intro H; rewrite ?H; try reflexivity;
+  apply andb_true_iff in H; destruct H as [H1 H2]; rewrite ?H1, ?H2; reflexivity. Qed.
+
+Lemma mu_keeps_the_price : forall m : Mv Y, cost X (mu m) = cost Y m.
+Proof. unfold X, Y, mu. crush. Qed.
+
+(* so whatever the pair on the pair can reach, the two stacks reach too, for no more *)
+Theorem runs_go_one_way : forall (l : list (Mv Y)) (s : St Y),
+  exists l' : list (Mv X), phi (run Y l s) = run X l' (phi s) /\ total X l' <= total Y l.
+Proof.
+  induction l as [|m l IH]; intro s.
+  - exists []. split; [reflexivity | simpl; lia].
+  - destruct (interchange_goes_one_way m s) as [E|E].
+    + destruct (IH (step Y m s)) as [l' [R C]]. exists (mu m :: l'). split.
+      * rewrite !run_cons. rewrite <- E. exact R.
+      * rewrite !total_cons, mu_keeps_the_price. lia.
+    + destruct (IH s) as [l' [R C]]. exists l'. split.
+      * rewrite run_cons, E. exact R.
+      * rewrite total_cons. lia.
+Qed.
+
+(* with "either says yes" as the reading of the pair below, it goes the other way *)
+Theorem with_either_it_goes_the_other_way : forall (m : Mv X) (s : St X),
+  psi (step X m s) = step YE (nu m) (psi s) \/ step X m s = s.
+Proof. unfold X, YE, psi, nu. crush. Qed.
+
+(* a reading for each move puts it right: then the two are the same machine *)
+Theorem with_a_reading_for_each_move_they_are_the_same : forall gA gB,
+  Iso (tens (stackG A2 A1 gA) (stackG B2 B1 gB))
+      (stackG (tens A2 B2) (tens A1 B1)
+              (fun mv r => match mv with inl a2 => gA a2 (fst r) | inr b2 => gB b2 (snd r) end)).
+Proof.
+  intros gA gB. unfold Iso. exists psi, phi, nu, mu. unfold psi, phi, nu, mu.
+  repeat split; crush.
+Qed.
+End Interchange.
+
+(* ---------------------------------------------------------------- the cup, and the places where the laws break *)
+Definition Cup : Mach := mk bool unit bool (fun _ _ => true) (fun s => s) Bool.le (fun _ => 1) (fun r => r).
+
+Theorem the_cup_is_a_machine : Thiele Cup.
+Proof.
+  unfold Thiele, Cup; simpl. repeat split.
+  - intros []; simpl; auto.
+  - intros [] [] []; simpl; auto; discriminate.
+  - intros _ []; simpl; auto.
+  - intros; lia.
+  - intros [] []; simpl; auto; discriminate.
+Qed.
+
+(* interchange is not an equality: one cup below is up, the other is down, and an upper cup is tried *)
+Theorem interchange_is_not_an_equality :
+  exists (m : Mv (Y Cup Cup Cup Cup)) (s : St (Y Cup Cup Cup Cup)),
+    phi Cup Cup Cup Cup (step (Y Cup Cup Cup Cup) m s) <> step (X Cup Cup Cup Cup) (mu Cup Cup Cup Cup m) (phi Cup Cup Cup Cup s).
+Proof. exists (inr (inl tt)), ((false, false), (true, false)). simpl. discriminate. Qed.
+
+(* and the two stacks reach a place the pair on the pair never does *)
+Definition all_down : St (Y Cup Cup Cup Cup) := ((false, false), (false, false)).
+Definition held (s : St (Y Cup Cup Cup Cup)) : Prop :=
+  (fst (fst s) = true \/ snd (fst s) = true) -> (fst (snd s) = true /\ snd (snd s) = true).
+
+Lemma held_is_kept : forall l s, held s -> held (run (Y Cup Cup Cup Cup) l s).
+Proof.
+  induction l as [|m l IH]; intros s H; [exact H|]. simpl. apply IH. clear IH.
+  destruct s as [[a2 b2] [a1 b1]]. unfold held in *. simpl in *.
+  destruct m as [[[]|[]]|[[]|[]]]; destruct a1, b1, a2, b2; simpl in *; intuition; discriminate.
+Qed.
+
+Theorem the_two_stacks_get_there :
+  run (X Cup Cup Cup Cup) [inl (inl tt); inl (inr tt)] (phi Cup Cup Cup Cup all_down)
+  = phi Cup Cup Cup Cup ((true, false), (true, false)).
+Proof. reflexivity. Qed.
+
+Theorem the_pair_on_the_pair_never_does : forall l,
+  run (Y Cup Cup Cup Cup) l all_down <> ((true, false), (true, false)).
+Proof.
+  intros l E. pose proof (held_is_kept l all_down) as H.
+  rewrite E in H. unfold held in H. simpl in H.
+  assert (K : false = true \/ false = true -> false = true /\ false = true) by (intros [Q|Q]; discriminate).
+  destruct (H K (or_introl eq_refl)) as [_ Q]. discriminate.
+Qed.
+
+(* said for every run: in the pair on the pair, an upper cup is never up while a lower cup on either side is down *)
+Theorem nothing_above_is_up_until_both_below_are : forall l,
+  fst (fst (run (Y Cup Cup Cup Cup) l all_down)) = true \/ snd (fst (run (Y Cup Cup Cup Cup) l all_down)) = true ->
+  fst (snd (run (Y Cup Cup Cup Cup) l all_down)) = true /\ snd (snd (run (Y Cup Cup Cup Cup) l all_down)) = true.
+Proof.
+  intro l. apply (held_is_kept l all_down). unfold held, all_down. simpl. intros [Q|Q]; discriminate.
+Qed.
+
+(* with "either", the other inequality: a lower cup on the far side is up, and the near upper cup is tried *)
+Theorem with_either_it_is_not_an_equality_either :
+  exists (m : Mv (X Cup Cup Cup Cup)) (s : St (X Cup Cup Cup Cup)),
+    psi Cup Cup Cup Cup (step (X Cup Cup Cup Cup) m s) <> step (YE Cup Cup Cup Cup) (nu Cup Cup Cup Cup m) (psi Cup Cup Cup Cup s).
+Proof. exists (inl (inr tt)), ((false, false), (false, true)). simpl. discriminate. Qed.
+
+(* the unit law needs the stack to read "both levels yes": with the upper reading alone, One on a cup is not the cup *)
+Theorem with_the_upper_reading_alone_one_on_top_is_not_nothing : ~ Iso (stackU One Cup) Cup.
+Proof.
+  intros (f & g & fm & gm & gf & fg & _ & _ & _ & _ & _ & T).
+  pose proof (T (tt, false)) as T1. pose proof (T (tt, true)) as T2. simpl in T1, T2.
+  assert (E : f (tt, false) = f (tt, true)) by (rewrite <- T1, <- T2; reflexivity).
+  pose proof (gf (tt, false)) as G1. pose proof (gf (tt, true)) as G2.
+  rewrite E in G1. rewrite G1 in G2. discriminate.
+Qed.
+
+(* ---------------------------------------------------------------- "some run settles it" *)
+Definition Settles (X : Mach) : Prop := exists l s, ~ le X (lv X (run X l s)) (lv X s).
+
+Lemma a_run_below : forall N M gate (l : list (Mv M)) (sN : St N) (sM : St M),
+  run (stackG N M gate) (map (fun m => inl m) l) (sN, sM) = (sN, run M l sM).
+Proof. induction l as [|m l IH]; intros sN sM; [reflexivity|]. simpl. apply IH. Qed.
+
+Lemma a_run_on_one_side : forall both A B (l : list (Mv A)) (sA : St A) (sB : St B),
+  run (tensW both A B) (map (fun a => inl a) l) (sA, sB) = (run A l sA, sB).
+Proof. induction l as [|m l IH]; intros sA sB; [reflexivity|]. simpl. apply IH. Qed.
+
+(* a stack has a run that settles it as soon as the machine below has one (and the one above has a state at all) *)
+Theorem a_stack_settles : forall N M gate, Settles M -> (exists sN : St N, True) -> Settles (stackG N M gate).
+Proof.
+  intros N M gate (l & s & H) (sN & _). exists (map (fun m => inl m) l), (sN, s).
+  rewrite a_run_below. simpl. intros [_ Q]. apply H. exact Q.
+Qed.
+
+Theorem side_by_side_settles : forall both A B, Settles A -> (exists sB : St B, True) -> Settles (tensW both A B).
+Proof.
+  intros both A B (l & s & H) (sB & _). exists (map (fun a => inl a) l), (s, sB).
+  rewrite a_run_on_one_side. simpl. intros [Q _]. apply H. exact Q.
+Qed.
+
+Lemma a_run_on_the_other_side : forall both A B (l : list (Mv B)) (sA : St A) (sB : St B),
+  run (tensW both A B) (map (fun b => inr b) l) (sA, sB) = (sA, run B l sB).
+Proof. induction l as [|m l IH]; intros sA sB; [reflexivity|]. simpl. apply IH. Qed.
+
+Theorem side_by_side_settles_right : forall both A B, Settles B -> (exists sA : St A, True) -> Settles (tensW both A B).
+Proof.
+  intros both A B (l & s & H) (sA & _). exists (map (fun b => inr b) l), (sA, s).
+  rewrite a_run_on_the_other_side. simpl. intros [_ Q]. apply H. exact Q.
+Qed.
+
+(* the do-nothing machine settles nothing: it keeps the toll and the order, but no run of it raises anything *)
+Theorem the_unit_settles_nothing : ~ Settles One.
+Proof. intros (l & s & H). apply H. simpl. exact I. Qed.
+
+(* standing on is not symmetric: a cup on a machine that never says yes can never turn; that machine on a cup can *)
+Definition Never : Mach :=
+  mk unit Empty_set unit (fun _ s => s) (fun s => s) (fun _ _ => True)
+     (fun mv => match mv with end) (fun _ => false).
+
+Theorem standing_on_is_not_symmetric : ~ Iso (stack Never Cup) (stack Cup Never).
+Proof.
+  intros (f & g & fm & gm & gf & _ & _ & _ & C & _).
+  pose proof (C (inl tt) (tt, false)) as E.
+  assert (S : forall (mv : Mv (stack Cup Never)) (t : St (stack Cup Never)), step (stack Cup Never) mv t = t).
+  { intros [e|u] t; [destruct e | reflexivity]. }
+  rewrite S in E. simpl in E.
+  pose proof (gf (tt, true)) as G1. pose proof (gf (tt, false)) as G2.
+  rewrite E in G1. rewrite G2 in G1. discriminate.
+Qed.
+
+Print Assumptions a_stack_settles.
+Print Assumptions side_by_side_settles.
+Print Assumptions side_by_side_settles_right.
+Print Assumptions the_unit_settles_nothing.
+Print Assumptions standing_on_is_not_symmetric.
+Print Assumptions stackG_is_a_machine.
+Print Assumptions side_by_side_is_a_machine.
+Print Assumptions one_under_changes_nothing.
+Print Assumptions one_on_top_changes_nothing.
+Print Assumptions joining_order_does_not_matter.
+Print Assumptions side_by_side_either_way_round.
+Print Assumptions side_by_side_grouping_does_not_matter.
+Print Assumptions one_beside_changes_nothing.
+Print Assumptions interchange_goes_one_way.
+Print Assumptions they_agree_once_both_below_say_yes.
+Print Assumptions runs_go_one_way.
+Print Assumptions with_either_it_goes_the_other_way.
+Print Assumptions with_a_reading_for_each_move_they_are_the_same.
+Print Assumptions the_cup_is_a_machine.
+Print Assumptions interchange_is_not_an_equality.
+Print Assumptions the_two_stacks_get_there.
+Print Assumptions the_pair_on_the_pair_never_does.
+Print Assumptions nothing_above_is_up_until_both_below_are.
+Print Assumptions with_either_it_is_not_an_equality_either.
+Print Assumptions with_the_upper_reading_alone_one_on_top_is_not_nothing.
+End Compose.
+
+(* ============================================================================================ *)
+Module ComposeBridge.
+Import Compose.
+(* The stack of Compose.v is the pair of LevelUp.v, move for move, so what LevelUp.v proves of the pair holds of the stack.
+   Standard library only. No axioms, nothing admitted. *)
+
+Section Bridge.
+Variables N M : Mach.
+
+Definition as_pair_move (mv : Mv M + Mv N) : MC (Mv M) (Mv N) :=
+  match mv with inl m => inner (Mv M) (Mv N) m | inr n => outer (Mv M) (Mv N) n end.
+
+Theorem same_step : forall (mv : Mv (stack N M)) (s : St (stack N M)),
+  step (stack N M) mv s = stepC (St M) (Mv M) (Rc M) (step M) (lv M) (St N) (Mv N) (step N) (top M) (as_pair_move mv) s.
+Proof. intros [m|n] s; reflexivity. Qed.
+
+Theorem same_record : forall s : St (stack N M),
+  lv (stack N M) s = lvC (St M) (Rc M) (lv M) (St N) (Rc N) (lv N) s.
+Proof. reflexivity. Qed.
+
+Theorem same_order : forall a b : Rc (stack N M),
+  le (stack N M) a b <-> leC (Rc M) (le M) (Rc N) (le N) a b.
+Proof. intros a b. unfold leC. simpl. tauto. Qed.
+
+Theorem same_price : forall mv : Mv (stack N M),
+  cost (stack N M) mv = costC (Mv M) (cost M) (Mv N) (cost N) (as_pair_move mv).
+Proof. intros [m|n]; reflexivity. Qed.
+
+Theorem same_runs : forall (l : list (Mv (stack N M))) (s : St (stack N M)),
+  run (stack N M) l s = runC (St M) (Mv M) (Rc M) (step M) (lv M) (St N) (Mv N) (step N) (top M) (map as_pair_move l) s.
+Proof. induction l as [|mv l IH]; intro s; [reflexivity|]. simpl. rewrite <- same_step. apply IH. Qed.
+
+Theorem same_total : forall l : list (Mv (stack N M)),
+  total (stack N M) l = totalC (Mv M) (cost M) (Mv N) (cost N) (map as_pair_move l).
+Proof. induction l as [|mv l IH]; [reflexivity|]. simpl. rewrite <- IH. destruct mv; reflexivity. Qed.
+
+(* the stack's own reading is the one thing Compose.v adds: both levels say yes *)
+Theorem the_reading_of_a_stack : forall s : St (stack N M),
+  top (stack N M) (lv (stack N M) s) = top N (lv N (fst s)) && top M (lv M (snd s)).
+Proof. reflexivity. Qed.
+
+(* two of LevelUp.v's results, carried over *)
+Corollary the_point_stays_in_a_stack : Thiele M -> forall (mv : Mv (stack N M)) (s : St (stack N M)),
+  top M (lv M (snd s)) = true -> top M (lv M (snd (step (stack N M) mv s))) = true.
+Proof.
+  intros (rM & tM & mM & pM & uM) mv s H. rewrite same_step.
+  exact (the_point_stays (St M) (Mv M) (Rc M) (step M) (lv M) (le M) mM (St N) (Mv N) (step N) (top M) uM
+           (as_pair_move mv) s H).
+Qed.
+
+Corollary two_tolls_in_a_stack : Thiele N -> Thiele M -> forall (l : list (Mv (stack N M))) (s : St (stack N M)),
+  top M (lv M (snd s)) = false -> ~ le N (lv N (fst (run (stack N M) l s))) (lv N (fst s)) ->
+  2 <= total (stack N M) l.
+Proof.
+  intros (rN & tN & mN & pN & uN) (rM & tM & mM & pM & uM) l s H1 H2.
+  rewrite same_total. rewrite same_runs in H2.
+  exact (two_tolls (St M) (Mv M) (Rc M) (step M) (lv M) (le M) (cost M) rM tM mM pM
+           (St N) (Mv N) (Rc N) (step N) (lv N) (le N) (cost N) rN tN pN (top M) uM (map as_pair_move l) s H1 H2).
+Qed.
+End Bridge.
+
+Print Assumptions same_step.
+Print Assumptions same_runs.
+Print Assumptions same_total.
+Print Assumptions the_point_stays_in_a_stack.
+Print Assumptions two_tolls_in_a_stack.
+End ComposeBridge.
