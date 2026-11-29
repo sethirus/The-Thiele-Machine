@@ -3,7 +3,7 @@
 import random
 import unittest
 
-from engine import Engine, Receipt, Refused, Failed, Unsettled
+from engine import digest_of, Engine, Receipt, Refused, Failed, Unsettled
 
 CASES = 300  # random cases in each random test
 
@@ -154,10 +154,10 @@ class EngineTests(unittest.TestCase):
                 else:
                     claim_or_none(engine, name)
                 now = engine.receipts()[:len(kept)]
-                self.assertTrue(all(a is b for a, b in zip(now, kept)) and len(now) == len(kept))
+                self.assertTrue(all(a == b for a, b in zip(now, kept)) and len(now) == len(kept))
                 for name in tower.points:  # what was shut is shut with the same receipt
                     if shut[name] is not None:
-                        self.assertIs(engine.claim(name), shut[name])
+                        self.assertEqual(engine.claim(name), shut[name])
             self.assertEqual(repr(engine.receipts()[:len(kept)]), text)
 
     def test_T03_exactly_what_stood_on_it(self):
@@ -176,7 +176,7 @@ class EngineTests(unittest.TestCase):
             self.assertEqual(set(n for n in status if status[n] == "STALE"), above)
             for name in set(tower.points) - above:
                 self.assertEqual(status[name], "SHUT")
-                self.assertIs(engine.claim(name), before[name])
+                self.assertEqual(engine.claim(name), before[name])
             runs = dict((name, engine.runs(name)) for name in tower.points)
             top = tower.points[-1]  # a point at the highest level
             engine.settle(top)
@@ -184,7 +184,7 @@ class EngineTests(unittest.TestCase):
                 again = name in above and name in tower.under(top) | set([top])
                 self.assertEqual(engine.runs(name), runs[name] + (1 if again else 0))
                 if name not in above:
-                    self.assertIs(engine.claim(name), before[name])
+                    self.assertEqual(engine.claim(name), before[name])
 
     def test_T04_the_bill(self):
         for k in range(8):
@@ -281,7 +281,7 @@ class EngineTests(unittest.TestCase):
         self.assertEqual((first.value, second.value), ("A!", "B!"))
         counts = (engine.runs("low"), engine.runs("high"), engine.total_charged())
         engine.write("x", "a")
-        self.assertIs(engine.settle("high"), first)
+        self.assertEqual(engine.settle("high"), first)
         self.assertEqual((engine.runs("low"), engine.runs("high"), engine.total_charged()), counts)
         self.assertEqual(counts, (2, 2, 4))
         engine.point("slot", 0, ["x"], check=passes, door=3)  # door 3 for comparison
@@ -458,6 +458,15 @@ class EngineTests(unittest.TestCase):
         self.assertEqual(e.settle("word").value, "odd")
         e, runs = build(True); e.settle("word"); e.move("n", 5, keeps={"parity": None})
         self.assertEqual(e.settle("word").value, "even")           # stale: this is what trusting a bare claim costs
+
+    def test_T15_a_receipt_cannot_be_changed_from_outside(self):
+        e = Engine(); e.input("x", 1)
+        e.point("p", 1, ["x"], check=lambda x: (True, {"answer": x}))
+        handed = e.settle("p"); handed.value["answer"] = 999
+        for r in e.receipts(): r.value["answer"] = 777
+        kept = e.claim("p")
+        self.assertEqual(kept.value, {"answer": 1})
+        self.assertEqual(kept.digest, digest_of((kept.name, kept.stood_on, kept.value, kept.price)))
 
     def test_T14_arrays_are_told_apart_by_their_exact_numbers(self):
         """Two arrays that print alike but differ far down must not share an edition, alone or inside a receipt."""

@@ -29,6 +29,12 @@ Refused = namedtuple("Refused", "name open reason")
 Failed = namedtuple("Failed", "name value")
 
 
+def _handed_out(receipt):
+    """A copy of a receipt for whoever asked.  The engine's own receipt is never handed out, so nothing outside the
+    engine can change what it holds."""
+    return Receipt(receipt.name, copy.deepcopy(receipt.stood_on), copy.deepcopy(receipt.value), receipt.price, receipt.digest)
+
+
 class Unsettled(Exception):
     """What was asked for is not shut for the current editions."""
 
@@ -278,7 +284,7 @@ class Engine(object):
         place = self._kept_under(point, key)
         if place in point.kept:
             self.log.append(("already shut", name, point.kept[place].digest))
-            return point.kept[place]
+            return _handed_out(point.kept[place])
         values = []
         for thing in point.stands_on:
             if thing in self._inputs:
@@ -300,7 +306,7 @@ class Engine(object):
         self._receipts.append(receipt)
         row["raises"] += 1
         self.log.append(("shut", name, receipt.digest))
-        return receipt
+        return _handed_out(receipt)
 
     def settle(self, name):
         """Shut what is underneath, lowest level first, then the point itself.
@@ -316,7 +322,8 @@ class Engine(object):
                 result = self.attempt(point.name)
                 if not isinstance(result, Receipt):
                     raise Unsettled(name, self._open_under(top) + [name], result)
-        return self._current(top)
+        receipt = self._current(top)
+        return None if receipt is None else _handed_out(receipt)
 
     # ---- asking
 
@@ -330,7 +337,7 @@ class Engine(object):
         receipt = self._current(point, memo)
         if receipt is None:
             raise Unsettled(name, self._open_under(point, memo) + [name])
-        return receipt
+        return _handed_out(receipt)
 
     def report(self):
         """List of (name, level, status) for every point, lowest level first."""
@@ -361,7 +368,7 @@ class Engine(object):
 
     def receipts(self):
         """Every receipt ever issued, oldest first."""
-        return tuple(self._receipts)
+        return tuple(_handed_out(r) for r in self._receipts)
 
     def runs(self, name):
         """How many times the check of a point has run."""
