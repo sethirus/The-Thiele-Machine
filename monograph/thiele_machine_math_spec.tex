@@ -3629,7 +3629,11 @@ $x$ free. In the remaining case, running the optimal order with $l$ in the role 
 $\sigma(C\setminus\{x\})\le\sigma(C)-(g_C(l)-A)+cN$, where $N$ counts how often that order takes off the
 current right neighbour of $x$ before $x$; since $g_C(l)>2A$, the lemma follows whenever some optimal order
 has $N\le1$. Every such order found by search had $N=1$: all 34 remaining-case configurations for $S=5$ up to
-position 28, none for $S=6$ up to 22, and about three hundred random ones with up to seven pennies. The
+position 28, none for $S=6$ up to 22, and about three hundred random ones with up to seven pennies. A second reduction, over every allowance sequence that at least doubles from step to step, narrows the
+remaining case further: an optimal order that defeats the induction takes off every penny left of $x$ from
+right to left, then the single penny right of $x$, then $x$ last, and what is needed is that putting $x$ first
+is also optimal for it; every such order found by search, several hundred over several allowance sequences,
+has that property. The
 lemma itself holds in every configuration searched, for $S=3$ to position 20, $S=4$ to 26, $S=5$ to 32 and
 $S=6$ to 24; (c) alone, in the same ranges. The wall with marks is proved in Coq for two, three and four
 pennies by a closed certificate, independently of (c).
