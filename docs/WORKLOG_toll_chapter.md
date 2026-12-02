@@ -200,3 +200,26 @@ The statement about removal orders that the six attempts above worked on (sigma 
 a free penny comes off) is not implied by the ceiling and stays unproved; nothing in the book
 depends on it. Still found by search and not proved: the staircase of ticks between the walls, and
 the fast Fourier transform and sorter numbers.
+
+## After the ceiling (2 December 2026)
+
+Proved and added, Part 11 of `ch22_toll.v` and Proposition spec:pin-normal: free moves never
+change the pinned pennies (`free_moves_keep_the_pinned_pebbles`); every board walks to its pinned
+pennies by free moves (`every_board_walks_to_its_pinned_pebbles`); two boards are joined by free
+moves exactly when their pinned pennies agree (`the_pinned_pebbles_name_the_class`, with
+`boards_reached_for_free_have_no_pinned_pebble` for the empty board); the free reach is the exact
+merge-free reach (`the_free_reach_is_exact`). Ledger row T13.
+
+Corrected: the chapter, the spec remark and ledger row T9 said the last square before the wall
+costs 2(S - 1) ticks. That holds for three and four pennies only. The search gives, with no marks,
+cost per square 2, 4, 6, ... by twos, never falling: S = 5: to 15, 25, 28, 30, 31; S = 6: to 21,
+41, 47, 56, 60, 62, 63; last square 4, 6, 10, 14 ticks for S = 3, 4, 5, 6. The four-tick stretch
+ends at C(S+1, 3) + S + (C(S-1, 2) + 1) M in every case searched; no formula is known for the
+later stretches. `ch22_toll.py` now checks that the cost never falls, the four-tick formula for
+S <= 4 with marks, and the five-penny staircase.
+
+Still open: the staircase between the walls (no formula past the four-tick stretch, no proof of
+any of it); a law for wide graphs. Not in the book and worth a decision by the author: an in-place
+fast Fourier transform in exact arithmetic is made of invertible steps and forgets nothing, so the
+penny game overcharges it; a sort forgets which of N! orders came in, log2(N!) bits by counting.
+

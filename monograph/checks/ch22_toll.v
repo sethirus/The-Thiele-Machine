@@ -1801,22 +1801,22 @@ Proof.
         -- assumption.
 Qed.
 
-Lemma wall_place : forall sp c k, good sp c -> ~ In k c -> (k = 1 \/ In (k - 1) c) ->
-  length c < sp -> wall sp (rev (ins k c)) = wall sp (rev c).
+Lemma pinned_place : forall sp c k, good sp c -> ~ In k c -> (k = 1 \/ In (k - 1) c) ->
+  length c < sp -> pinned sp (rev (ins k c)) = pinned sp (rev c).
 Proof.
   intros sp c k [Hs [Hp Hl]] Hn Hk Hlt.
   destruct (ins_split k c Hs Hn) as (A & B & EA & EB & HA & HB).
   rewrite EB, EA, !rev_app_distr. simpl rev. rewrite <- app_assoc.
   change ([k] ++ rev A) with (k :: rev A).
-  unfold wall. rewrite a_free_pebble_pins_nothing; [reflexivity| |].
+  apply a_free_pebble_pins_nothing.
   - rewrite app_length, !rev_length. rewrite EA, app_length in Hlt. lia.
   - destruct Hk as [Hk|Hk]; [left; assumption|right]. rewrite EA in Hk.
     apply in_app_or in Hk. destruct Hk as [Hk|Hk]; [apply -> in_rev; assumption|].
     specialize (HB _ Hk). lia.
 Qed.
 
-Lemma wall_unplace : forall sp c k, good sp c -> In k c -> (k = 1 \/ In (k - 1) c) ->
-  wall sp (rev (del k c)) = wall sp (rev c).
+Lemma pinned_unplace : forall sp c k, good sp c -> In k c -> (k = 1 \/ In (k - 1) c) ->
+  pinned sp (rev (del k c)) = pinned sp (rev c).
 Proof.
   intros sp c k [Hs [Hp Hl]] Hin Hk.
   destruct (in_split k c Hin) as (A & B & E). subst c.
@@ -1824,7 +1824,7 @@ Proof.
   apply StronglySorted_inv in HkB as [_ HB]. rewrite Forall_forall in HB.
   rewrite (del_split A k B Hs), !rev_app_distr. simpl rev. rewrite <- app_assoc.
   change ([k] ++ rev A) with (k :: rev A).
-  unfold wall. rewrite a_free_pebble_pins_nothing; [reflexivity| |].
+  symmetry. apply a_free_pebble_pins_nothing.
   - rewrite app_length, !rev_length. rewrite app_length in Hl. simpl in Hl. lia.
   - destruct Hk as [Hk|Hk]; [left; assumption|right].
     apply in_app_or in Hk. destruct Hk as [Hk|[Hk|Hk]].
@@ -1832,6 +1832,14 @@ Proof.
     + specialize (Hp k Hin). lia.
     + specialize (HB _ Hk). lia.
 Qed.
+
+Lemma wall_place : forall sp c k, good sp c -> ~ In k c -> (k = 1 \/ In (k - 1) c) ->
+  length c < sp -> wall sp (rev (ins k c)) = wall sp (rev c).
+Proof. intros sp c k Hg Hn Hk Hlt. unfold wall. rewrite pinned_place by assumption. reflexivity. Qed.
+
+Lemma wall_unplace : forall sp c k, good sp c -> In k c -> (k = 1 \/ In (k - 1) c) ->
+  wall sp (rev (del k c)) = wall sp (rev c).
+Proof. intros sp c k Hg Hin Hk. unfold wall. rewrite pinned_unplace by assumption. reflexivity. Qed.
 
 Lemma wall_merge : forall sp c k, 2 <= sp -> good sp c -> In k c ->
   wall sp (rev (del k c)) <= wall sp (rev c) + 2 ^ (sp - 2).
@@ -1936,7 +1944,306 @@ Proof.
 Qed.
 
 (* ------------------------------------------------------------------ *)
-(* Part 11. The linear-time law in one statement.                      *)
+(* Part 11. The pinned pebbles are a normal form.                      *)
+(* Free moves never change which pebbles are pinned, every board can   *)
+(* be walked to its pinned pebbles by free moves, and so the free      *)
+(* reach is exactly the farthest square a board reaches without a      *)
+(* merge.                                                              *)
+(* ------------------------------------------------------------------ *)
+
+Lemma mstep_place_inv : forall p c k c1 w, mstep p c (Place k) c1 w ->
+  c1 = ins k c /\ w = 0 /\ 1 <= k /\ ~ In k c /\ (k = 1 \/ In (k - 1) c) /\ length c < p.
+Proof. intros p c k c1 w H. inversion H; subst. repeat split; assumption. Qed.
+
+Lemma mstep_unplace_inv : forall p c k c1 w, mstep p c (Unplace k) c1 w ->
+  c1 = del k c /\ w = 0 /\ In k c /\ (k = 1 \/ In (k - 1) c).
+Proof. intros p c k c1 w H. inversion H; subst. repeat split; assumption. Qed.
+
+Lemma mstep_merge_inv : forall p c k c1 w, mstep p c (Merge k) c1 w -> w = 1.
+Proof. intros p c k c1 w H. inversion H; subst. reflexivity. Qed.
+
+Lemma mstep_keeps_the_pinned : forall sp c m c1 w, mstep sp c m c1 w -> w = 0 -> good sp c ->
+  pinned sp (rev c1) = pinned sp (rev c).
+Proof.
+  intros sp c m c1 w H Hw Hg. destruct H; [| |discriminate].
+  - apply pinned_place; assumption.
+  - apply pinned_unplace; assumption.
+Qed.
+
+Lemma play_keeps_the_pinned : forall sp c ms M c', play sp c ms M c' -> M = 0 -> good sp c ->
+  pinned sp (rev c') = pinned sp (rev c).
+Proof.
+  intros sp c ms M c' H. induction H as [c|c m c1 w ms M c2 Hm Hp IH]; intros HM Hg; [reflexivity|].
+  assert (Hw : w = 0) by lia. assert (HM0 : M = 0) by lia.
+  rewrite (IH HM0 (mstep_good _ _ _ _ _ Hm Hg)).
+  apply (mstep_keeps_the_pinned _ _ _ _ _ Hm Hw Hg).
+Qed.
+
+Theorem free_moves_keep_the_pinned_pebbles : forall sp c ms c', play sp c ms 0 c' ->
+  good sp c -> pinned sp (rev c') = pinned sp (rev c).
+Proof. intros sp c ms c' H Hg. exact (play_keeps_the_pinned _ _ _ _ _ H eq_refl Hg). Qed.
+
+Theorem no_free_play_passes_the_free_reach : forall sp c ms c' x, play sp c ms 0 c' ->
+  good sp c -> In x c' -> x <= free_reach sp (rev c).
+Proof.
+  intros sp c ms c' x H Hg Hin.
+  destruct (play_good _ _ _ _ _ H Hg) as (_ & _ & Hl).
+  assert (E : free_reach sp (rev c) = free_reach sp (rev c')).
+  { unfold free_reach. rewrite (free_moves_keep_the_pinned_pebbles _ _ _ _ H Hg). reflexivity. }
+  rewrite E. apply free_reach_covers; [rewrite rev_length; assumption|apply -> in_rev; assumption].
+Qed.
+
+(* A free play never places a square beyond the free reach. *)
+Lemma free_play_frontier : forall sp c ms M c', play sp c ms M c' -> M = 0 -> good sp c ->
+  forall f, free_reach sp (rev c) <= f -> frs f ms = f.
+Proof.
+  intros sp c ms M c' H. induction H as [c|c m c1 w ms M c2 Hm Hp IH]; intros HM Hg f Hf; [reflexivity|].
+  assert (Hw : w = 0) by lia. assert (HM0 : M = 0) by lia.
+  pose proof (mstep_good _ _ _ _ _ Hm Hg) as Hg1.
+  assert (E : free_reach sp (rev c1) = free_reach sp (rev c)).
+  { unfold free_reach. rewrite (mstep_keeps_the_pinned _ _ _ _ _ Hm Hw Hg). reflexivity. }
+  assert (Hfr : fr f m = f).
+  { destruct m as [k|k|k]; simpl; [|reflexivity|reflexivity].
+    destruct (mstep_place_inv _ _ _ _ _ Hm) as (-> & _).
+    destruct Hg1 as (_ & _ & Hl1).
+    assert (Hk : k <= free_reach sp (rev (ins k c))).
+    { apply free_reach_covers; [rewrite rev_length; assumption|].
+      apply -> in_rev. apply in_ins. left. reflexivity. }
+    lia. }
+  simpl. rewrite Hfr. apply (IH HM0 Hg1). lia.
+Qed.
+
+Lemma ins_snoc : forall k c a, k < a -> ins k (c ++ [a]) = ins k c ++ [a].
+Proof.
+  intros k c a Hk. induction c as [|x r IH]; simpl.
+  - apply Nat.ltb_lt in Hk. rewrite Hk. reflexivity.
+  - destruct (k <? x); [reflexivity|]. destruct (k =? x); [reflexivity|]. rewrite IH. reflexivity.
+Qed.
+
+Lemma del_snoc : forall k c a, k <> a -> del k (c ++ [a]) = del k c ++ [a].
+Proof.
+  intros k c a Hk. unfold del. rewrite filter_app. simpl.
+  destruct (a =? k) eqn:E; [apply Nat.eqb_eq in E; congruence|reflexivity].
+Qed.
+
+(* A free move below a pebble a is a free move of the larger board. *)
+Lemma mstep_under_a_pebble : forall p c m c1 w a, mstep p c m c1 w -> w = 0 ->
+  (forall x, In x c -> x < a) -> (forall x, In x c1 -> x < a) ->
+  mstep (S p) (c ++ [a]) m (c1 ++ [a]) 0.
+Proof.
+  intros p c m c1 w a H Hw Hc Hc1.
+  destruct H as [c k Hk1 Hn Hl Hlen|c k Hin Hl|c k Hin Hk2 Hn]; [| |discriminate].
+  - assert (Hk : k < a) by (apply Hc1, in_ins; left; reflexivity).
+    apply mstep_place_eq.
+    + assumption.
+    + intro Hin. apply in_app_or in Hin. destruct Hin as [Hin|[Hin|[]]]; [contradiction|lia].
+    + destruct Hl as [-> | Hl]; [left; reflexivity|right; apply in_or_app; left; assumption].
+    + rewrite app_length. simpl. lia.
+    + symmetry. apply ins_snoc. assumption.
+  - assert (Hk : k < a) by (apply Hc; assumption).
+    apply mstep_unplace_eq.
+    + apply in_or_app; left; assumption.
+    + destruct Hl as [-> | Hl]; [left; reflexivity|right; apply in_or_app; left; assumption].
+    + symmetry. apply del_snoc. lia.
+Qed.
+
+Lemma play_under_a_pebble : forall p c ms M c', play p c ms M c' -> M = 0 ->
+  forall f a, good p c -> bounded c f -> frs f ms < a ->
+  play (S p) (c ++ [a]) ms 0 (c' ++ [a]).
+Proof.
+  intros p c ms M c' H. induction H as [c|c m c1 w ms M c2 Hm Hp IH]; intros HM f a Hg Hb Hf; [constructor|].
+  assert (Hw : w = 0) by lia. assert (HM0 : M = 0) by lia.
+  destruct (mstep_frontier _ _ _ _ _ f Hm Hg Hb) as (Hb1 & _ & _).
+  simpl in Hf. pose proof (frs_mono ms (fr f m)) as Hmono.
+  assert (Hff : f <= fr f m) by (destruct m; simpl; lia).
+  apply (play_cons (S p) (c ++ [a]) m (c1 ++ [a]) 0 ms 0 (c2 ++ [a])).
+  - apply (mstep_under_a_pebble _ _ _ _ _ a Hm Hw).
+    + intros x Hx. specialize (Hb x Hx). lia.
+    + intros x Hx. specialize (Hb1 x Hx). lia.
+  - apply (IH HM0 (fr f m) a (mstep_good _ _ _ _ _ Hm Hg) Hb1 Hf).
+Qed.
+
+(* A free play that gets past f first holds square f + 1 with nothing beyond it. *)
+Lemma a_free_play_stops_on_the_way : forall p c ms M c', play p c ms M c' -> M = 0 ->
+  forall f, bounded c f -> (exists x, In x c' /\ f < x) ->
+  exists ms1 c1, play p c ms1 0 c1 /\ In (S f) c1 /\ frs f ms1 = S f.
+Proof.
+  intros p c ms M c' H. induction H as [c|c m c1 w ms M c2 Hm Hp IH]; intros HM f Hb (x & Hx & Hfx).
+  - specialize (Hb x Hx). lia.
+  - assert (Hw : w = 0) by lia. assert (HM0 : M = 0) by lia. subst w.
+    destruct m as [k|k|k].
+    + destruct (mstep_place_inv _ _ _ _ _ Hm) as (E & _ & Hk1 & _ & Hl & _).
+      destruct (le_gt_dec k f) as [Hk|Hk].
+      * assert (Hb1 : bounded c1 f).
+        { subst c1. intros y Hy. apply in_ins in Hy. destruct Hy as [-> | Hy]; [assumption|apply Hb; assumption]. }
+        destruct (IH HM0 f Hb1 (ex_intro _ x (conj Hx Hfx))) as (ms1 & c3 & P1 & I1 & F1).
+        exists (Place k :: ms1), c3. split; [|split; [assumption|]].
+        -- apply (play_cons p c (Place k) c1 0 ms1 0 c3 Hm P1).
+        -- simpl. rewrite Nat.max_l by assumption. assumption.
+      * assert (Ek : k = S f).
+        { destruct Hl as [-> | Hl]; [lia|]. specialize (Hb _ Hl). lia. }
+        subst k. exists [Place (S f)], c1. split; [apply play_one; assumption|split].
+        -- subst c1. apply in_ins. left. reflexivity.
+        -- simpl. lia.
+    + destruct (mstep_unplace_inv _ _ _ _ _ Hm) as (E & _ & Hin & Hl).
+      assert (Hb1 : bounded c1 f).
+      { subst c1. intros y Hy. apply in_del in Hy. apply Hb. tauto. }
+      destruct (IH HM0 f Hb1 (ex_intro _ x (conj Hx Hfx))) as (ms1 & c3 & P1 & I1 & F1).
+      exists (Unplace k :: ms1), c3. split; [|split; [assumption|]].
+      * apply (play_cons p c (Unplace k) c1 0 ms1 0 c3 Hm P1).
+      * simpl. assumption.
+    + pose proof (mstep_merge_inv _ _ _ _ _ Hm). discriminate.
+Qed.
+
+Lemma mstep_more_room : forall p q c m c1 w, mstep p c m c1 w -> p <= q -> mstep q c m c1 w.
+Proof. intros p q c m c1 w H Hpq. destruct H; constructor; try assumption. lia. Qed.
+
+Lemma play_more_room : forall p q c ms M c', play p c ms M c' -> p <= q -> play q c ms M c'.
+Proof. intros p q c ms M c' H Hpq. induction H; econstructor; eauto using mstep_more_room. Qed.
+
+(* From its pinned pebbles a board climbs Bennett's ladder to the free reach. *)
+Lemma the_pinned_board_reaches_the_free_reach : forall p c, good p c ->
+  (exists ms, play p c ms 0 (rev (pinned p (rev c)))) -> 1 <= free_reach p (rev c) ->
+  exists ms c1, play p c ms 0 c1 /\ In (free_reach p (rev c)) c1.
+Proof.
+  intros p c Hg (ms & Hplay) Hpos.
+  pose proof (play_good _ _ _ _ _ Hplay Hg) as HgB.
+  destruct (pinned p (rev c)) as [|c0 T] eqn:E.
+  - rewrite (free_reach_empty _ _ E) in *. simpl in Hplay, HgB.
+    destruct p as [|k]; [simpl in Hpos; lia|].
+    exists (ms ++ ladder (S k) 0), (ins_all (tower (S k) 0) []). split.
+    + eapply play_app_zero; [exact Hplay|].
+      apply ladder_reaches_the_tower; [assumption|left; reflexivity|intros x []|simpl; lia].
+    + apply in_ins_all. left. apply (tower_top k 0).
+  - rewrite (free_reach_pinned _ _ _ _ E) in *. simpl rev in Hplay, HgB.
+    remember (p - S (length T)) as k eqn:Ek.
+    assert (HlB : S (length T) <= p).
+    { destruct HgB as (_ & _ & Hl). rewrite app_length, rev_length in Hl. simpl in Hl. lia. }
+    assert (HbB : forall x, In x (rev T ++ [c0]) -> x <= c0).
+    { destruct HgB as (Hs & _ & _). destruct (ss_app_inv _ _ Hs) as (_ & _ & Hc).
+      intros x Hx. apply in_app_or in Hx. destruct Hx as [Hx|[<-|[]]]; [|lia].
+      specialize (Hc x c0 Hx (or_introl eq_refl)). lia. }
+    exists (ms ++ ladder k c0), (ins_all (tower k c0) (rev T ++ [c0])). split.
+    + eapply play_app_zero; [exact Hplay|].
+      apply ladder_reaches_the_tower.
+      * assumption.
+      * right. apply in_or_app. right. left. reflexivity.
+      * intros x Hx. left. apply HbB. assumption.
+      * rewrite app_length, rev_length. simpl. lia.
+    + apply in_ins_all. destruct k as [|k'].
+      * right. apply in_or_app. right. left. simpl. lia.
+      * left. apply (tower_top k' c0).
+Qed.
+
+Lemma normal_form : forall c p, good p c ->
+  (exists ms, play p c ms 0 (rev (pinned p (rev c)))) /\
+  (1 <= free_reach p (rev c) ->
+   exists ms c1, play p c ms 0 c1 /\ In (free_reach p (rev c)) c1).
+Proof.
+  induction c as [|a c IH] using rev_ind; intros p Hg.
+  - assert (Ha : exists ms, play p [] ms 0 (rev (pinned p (rev [])))) by (exists []; constructor).
+    split; [exact Ha|]. apply the_pinned_board_reaches_the_free_reach; assumption.
+  - assert (Ha : exists ms, play p (c ++ [a]) ms 0 (rev (pinned p (rev (c ++ [a]))))).
+    { destruct Hg as (Hs & Hpos & Hl).
+      destruct (ss_app_inv _ _ Hs) as (Hsc & _ & Hlt).
+      assert (Hca : forall x, In x c -> x < a) by (intros x Hx; apply (Hlt x a Hx); left; reflexivity).
+      assert (Ha1 : 1 <= a) by (apply Hpos, in_or_app; right; left; reflexivity).
+      rewrite app_length in Hl. simpl in Hl.
+      destruct p as [|p]; [lia|].
+      assert (Hgc : good p c).
+      { repeat split; [assumption|intros x Hx; apply Hpos, in_or_app; left; assumption|lia]. }
+      assert (HgcS : good (S p) c).
+      { destruct Hgc as (H1 & H2 & H3). repeat split; [assumption|assumption|lia]. }
+      assert (HgA : good (S p) (c ++ [a])).
+      { repeat split; [assumption|assumption|rewrite app_length; simpl; lia]. }
+      rewrite rev_unit.
+      destruct (le_gt_dec (a - 1) (free_reach p (rev c))) as [Hloose|Hpin].
+      + rewrite (pinned_drop (S p) a (rev c) Hloose).
+        destruct (proj1 (IH (S p) HgcS)) as (ms2 & P2).
+        assert (Hoff : exists ms0, play (S p) (c ++ [a]) ms0 0 c).
+        { assert (Hdel : del a (c ++ [a]) = c) by (rewrite (del_split c a [] Hs); apply app_nil_r).
+          destruct (Nat.eq_dec a 1) as [Ea|Ha2].
+          - subst a. exists [Unplace 1]. apply play_one. apply mstep_unplace_eq.
+            + apply in_or_app; right; left; reflexivity.
+            + left; reflexivity.
+            + symmetry; assumption.
+          - destruct (in_dec Nat.eq_dec (a - 1) c) as [Hin|Hnin].
+            + exists [Unplace a]. apply play_one. apply mstep_unplace_eq.
+              * apply in_or_app; right; left; reflexivity.
+              * right; apply in_or_app; left; assumption.
+              * symmetry; assumption.
+            + assert (Hb : bounded c (a - 2)).
+              { intros x Hx. specialize (Hca x Hx).
+                assert (x <> a - 1) by (intro; subst; contradiction). lia. }
+              assert (Hpos1 : 1 <= free_reach p (rev c)) by lia.
+              destruct (proj2 (IH p Hgc) Hpos1) as (ms3 & c3 & P3 & I3).
+              assert (Hex : exists x, In x c3 /\ a - 2 < x)
+                by (exists (free_reach p (rev c)); split; [assumption|lia]).
+              destruct (a_free_play_stops_on_the_way _ _ _ _ _ P3 eq_refl (a - 2) Hb Hex)
+                as (ms1 & c1 & P1 & I1 & F1).
+              replace (S (a - 2)) with (a - 1) in I1, F1 by lia.
+              assert (Hfr : frs (a - 2) ms1 < a) by lia.
+              pose proof (play_under_a_pebble _ _ _ _ _ P1 eq_refl (a - 2) a Hgc Hb Hfr) as Q1.
+              destruct (play_good _ _ _ _ _ Q1 HgA) as (Hs1 & _ & _).
+              exists (ms1 ++ Unplace a :: undo ms1).
+              eapply play_app_zero; [exact Q1|].
+              apply (play_cons (S p) (c1 ++ [a]) (Unplace a) c1 0 (undo ms1) 0 c).
+              * apply mstep_unplace_eq.
+                -- apply in_or_app; right; left; reflexivity.
+                -- right; apply in_or_app; left; assumption.
+                -- rewrite (del_split c1 a [] Hs1). symmetry. apply app_nil_r.
+              * apply (play_more_room p (S p)); [|lia]. apply play_undo; assumption. }
+        destruct Hoff as (ms0 & P0). exists (ms0 ++ ms2). eapply play_app_zero; eassumption.
+      + rewrite (pinned_pin (S p) a (rev c) Hpin).
+        change (rev (a :: pinned (pred (S p)) (rev c))) with (rev (pinned p (rev c)) ++ [a]).
+        destruct (proj1 (IH p Hgc)) as (ms2 & P2). exists ms2.
+        apply (play_under_a_pebble _ _ _ _ _ P2 eq_refl (free_reach p (rev c)) a Hgc).
+        * intros x Hx. apply free_reach_covers; [rewrite rev_length; apply Hgc|apply -> in_rev; assumption].
+        * rewrite (free_play_frontier _ _ _ _ _ P2 eq_refl Hgc _ (le_n _)). lia. }
+    split; [exact Ha|]. apply the_pinned_board_reaches_the_free_reach; assumption.
+Qed.
+
+(* Every board walks to its pinned pebbles by free moves. *)
+Theorem every_board_walks_to_its_pinned_pebbles : forall sp c, good sp c ->
+  exists ms, play sp c ms 0 (rev (pinned sp (rev c))).
+Proof. intros sp c Hg. exact (proj1 (normal_form c sp Hg)). Qed.
+
+(* The free reach is the farthest square a board reaches without a merge. *)
+Theorem the_free_reach_is_exact : forall sp c, good sp c ->
+  (forall ms c' x, play sp c ms 0 c' -> In x c' -> x <= free_reach sp (rev c)) /\
+  (1 <= free_reach sp (rev c) ->
+   exists ms c', play sp c ms 0 c' /\ In (free_reach sp (rev c)) c').
+Proof.
+  intros sp c Hg. split.
+  - intros ms c' x H Hin. exact (no_free_play_passes_the_free_reach _ _ _ _ _ H Hg Hin).
+  - exact (proj2 (normal_form c sp Hg)).
+Qed.
+
+(* Two boards are joined by free moves exactly when the same pebbles
+   are pinned on both. *)
+Theorem the_pinned_pebbles_name_the_class : forall sp c1 c2, good sp c1 -> good sp c2 ->
+  ((exists ms, play sp c1 ms 0 c2) <-> pinned sp (rev c1) = pinned sp (rev c2)).
+Proof.
+  intros sp c1 c2 Hg1 Hg2. split.
+  - intros (ms & H). symmetry. exact (free_moves_keep_the_pinned_pebbles _ _ _ _ H Hg1).
+  - intros E. destruct (every_board_walks_to_its_pinned_pebbles sp c1 Hg1) as (ms1 & P1).
+    destruct (every_board_walks_to_its_pinned_pebbles sp c2 Hg2) as (ms2 & P2).
+    rewrite E in P1. exists (ms1 ++ undo ms2).
+    eapply play_app_zero; [exact P1|]. apply play_undo; assumption.
+Qed.
+
+(* A board is reached from the empty board without a merge exactly when
+   none of its pebbles is pinned. *)
+Corollary boards_reached_for_free_have_no_pinned_pebble : forall sp c, good sp c ->
+  ((exists ms, play sp [] ms 0 c) <-> pinned sp (rev c) = []).
+Proof.
+  intros sp c Hg.
+  destruct (the_pinned_pebbles_name_the_class sp [] c (good_empty sp) Hg) as [H1 H2].
+  split; intro H; [symmetry; apply H1; assumption|apply H2; symmetry; exact H].
+Qed.
+
+(* ------------------------------------------------------------------ *)
+(* Part 12. The linear-time law in one statement.                      *)
 (* ------------------------------------------------------------------ *)
 
 Theorem linear_time_law : forall sp M, 2 <= sp ->
@@ -1969,7 +2276,7 @@ Proof.
 Qed.
 
 (* ------------------------------------------------------------------ *)
-(* Part 12. The projection proposition.                                *)
+(* Part 13. The projection proposition.                                *)
 (* The game on a finite directed acyclic graph given by predecessor    *)
 (* lists.  Sources (nodes with no predecessor) are held for free and   *)
 (* never stored.  A directed path of non-source nodes v_1, ..., v_N    *)
@@ -2275,6 +2582,12 @@ Print Assumptions space_merge_law.
 Print Assumptions space_merge_wall_within_budget.
 Print Assumptions merges_needed.
 Print Assumptions one_pebble_reaches_one_square.
+Print Assumptions free_moves_keep_the_pinned_pebbles.
+Print Assumptions no_free_play_passes_the_free_reach.
+Print Assumptions every_board_walks_to_its_pinned_pebbles.
+Print Assumptions the_free_reach_is_exact.
+Print Assumptions the_pinned_pebbles_name_the_class.
+Print Assumptions boards_reached_for_free_have_no_pinned_pebble.
 Print Assumptions a_path_plays_the_strip.
 Print Assumptions a_path_inherits_the_merge_wall.
 Print Assumptions a_path_inherits_the_time_floor.

@@ -3712,22 +3712,60 @@ and~\ref{spec:pin-basic}(iv) every $x\in C_t$ has $x\le\varphi_S(C_t)\le W_S(C_t
 
 \argued{sec:toll-time-space}
 
+\begin{proposition}[The pinned pennies are a normal form]\label{spec:pin-normal} \kind{shown}
+Call a play without marks \emph{free}, and let $|C|\le S$ with $S\ge1$.
+\begin{enumerate}
+\item[(i)] A free play from $C$ to $C'$ has $\operatorname{pin}_S(C')=\operatorname{pin}_S(C)$.
+\item[(ii)] There is a free play from $C$ to the configuration $\operatorname{pin}_S(C)$.
+\item[(iii)] Two configurations are joined by a free play exactly when their pinned sets are equal. In
+particular $C$ is reached from $\emptyset$ by a free play exactly when $\operatorname{pin}_S(C)=\emptyset$.
+\item[(iv)] $\varphi_S(C)$ is the largest square held along any free play from $C$.
+\end{enumerate}
+\end{proposition}
+
+\begin{proof}
+(i) is Lemma~\ref{spec:pin-free} at every move. It gives the upper half of (iv): along a free play
+$\varphi_S$ is constant by Lemma~\ref{spec:pin-basic}(i), and by Lemma~\ref{spec:pin-grow} it is at least
+every square held.
+
+For (ii) and the lower half of (iv), induct on $|C|$ for every budget $p\ge|C|$ at once. Suppose a free play
+with $p$ pennies leads from $C$ to $P=\operatorname{pin}_p(C)$, and let $q=|P|$. From $P$ the $p-q$ free pennies
+play the ladder $L(p-q,\max P)$ of Theorem~\ref{spec:wall}, or $L(p,0)$ if $P=\emptyset$, and hold
+$\varphi_p(C)$ at its end. So the lower half of (iv) follows from (ii) for the same $C$ and $p$.
+
+Now (ii). Let $a=\max C$ and $C'=C\setminus\{a\}$. If $a$ is pinned, then $\varphi_{p-1}(C')<a-1$, so by the
+upper half of (iv) a free play from $C'$ with $p-1$ pennies never holds $a-1$ or any square above it. The
+play from $C'$ to $\operatorname{pin}_{p-1}(C')$ given by induction is therefore a free play from $C$ with $a$
+left where it is, and it ends on $\operatorname{pin}_{p-1}(C')\cup\{a\}=\operatorname{pin}_p(C)$. If $a$ is
+loose, then $a-1\le\varphi_{p-1}(C')$. If $a-1$ is $0$ or belongs to $C'$, unplace $a$. Otherwise, by
+induction some free play from $C'$ with $p-1$ pennies holds $\varphi_{p-1}(C')\ge a-1$; a square is placed
+only beside a held square, so the play holds $a-1$ at some moment before it holds anything larger. Run it to
+that moment with $a$ in place, unplace $a$, and run it backwards: this is a free play from $C$ to $C'$ with
+$p$ pennies. The induction hypothesis for $C'$ with $p$ pennies then leads to
+$\operatorname{pin}_p(C')=\operatorname{pin}_p(C)$.
+
+(iii) By (ii) and reversibility each configuration is joined to its pinned set, and by (i) no free play
+changes it.
+\end{proof}
+
+With $\emptyset$ on one side, (iii) describes the configurations of Li, Tromp and Vit\'anyi's Theorem 1 as
+those with no pinned penny.
+
 \begin{remark}[The wall number]\label{spec:wall-number}
 This is the potential method of Proposition~\ref{spec:potential} with the wall number as the potential: free moves
 leave it alone and a mark adds at most $2^{S-2}$. The free reach is not such a potential on its own. With
 $S=3$ the board $\{2,4,6\}$ has all three pennies pinned and free reach $6$; lifting $4$ leaves $\{2,6\}$
 with one pinned penny and free reach $9$, a rise of $3$ for one mark, while the wall number goes from $7$ to
-$9$. The maximum in the third line of the definition is what absorbs the difference. The check beside the
-chapter confirms on every board of up to four pennies on a short strip that $\varphi_S(C)$ is the farthest
-square a play without marks reaches from $C$; the proof above does not use that reading.
+$9$. The maximum in the third line of the definition is what absorbs the difference. The proof of the ceiling
+does not use Proposition~\ref{spec:pin-normal}; it needs only that free moves leave the wall number alone.
 \end{remark}
 
 \begin{remark}\label{spec:wall-prior}
 With $M=0$ the theorem is Li, Tromp and Vit\'anyi's Corollary 2, which the ceiling above proves again by a
 different route. Their $m$-erasure strategy reaches $(M+1)2^{S-2}$ while also removing every pebble; with the
 lift priced as here, the wall is $3\cdot2^{S-2}-1$ squares further for every $M$. The check beside the
-chapter proves the theorem and Lemmas~\ref{spec:pin-grow}, \ref{spec:pin-free} and~\ref{spec:pin-merge} in
-Coq for every $S\ge2$ and every $M$, plays every game for $S\le5$ and the marks it can afford, and a search
+chapter proves the theorem, Lemmas~\ref{spec:pin-grow}, \ref{spec:pin-free} and~\ref{spec:pin-merge} and
+Proposition~\ref{spec:pin-normal} in Coq for every $S\ge2$ and every $M$, plays every game for $S\le5$ and the marks it can afford, and a search
 while writing went to $S=6$ with one mark; none left the formula.
 \end{remark}
 
@@ -3797,9 +3835,13 @@ chapter confirms both parts for $S\le4$ and the search went to $S=6$.
 \argued{sec:toll-time-space}
 
 \begin{remark}\label{spec:staircase}
-Between the two walls the exact frontier is a staircase: past $N_{\mathrm{lin}}$ each square costs
-$4,6,\dots,2(S-1)$ ticks in turn. For $S=5$ and $M=0$: two ticks a square to 15, four to 25, six to 28, eight
-to 30, ten for 31. The search gives the staircase for $S\le6$; no proof of its shape is offered. Bennett's
+Between the two walls the exact frontier is a staircase: past $N_{\mathrm{lin}}$ the cost of each further
+square is $4,6,8,\dots$ ticks in turn and never falls. For $S=5$ and $M=0$: two ticks a square to 15, four to
+25, six to 28, eight to 30, ten for 31. For $S=6$ and $M=0$: two to 21, four to 41, six to 47, eight to 56, ten
+to 60, twelve to 62, fourteen for 63. In every case searched the four-tick stretch ends at
+$\binom{S+1}{3}+S+\bigl(\binom{S-1}{2}+1\bigr)M$; for the later stretches no formula is offered, and the last
+square costs $4,6,10,14$ ticks for $S=3,4,5,6$. The search gives the staircase for $S\le6$; no proof of its
+shape is offered. Bennett's
 recursion reaches the wall in $(3^S-1)/2$ ticks, the fewest for $S\le3$ but not for $S\ge4$ (38 against 40,
 109 against 121, 302 against 364), as Knill's recursion shows; Yokoyama gives the growth rate of the fewest.
 Kr\'a\v{l}ovi\v{c}'s Theorem 3.6 reaches $\binom{p}{2}$ at the same pace with $p$ pebbles in a game that also

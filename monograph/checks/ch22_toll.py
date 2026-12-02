@@ -5,6 +5,7 @@ holds one; it comes off square k for nothing while square k - 1 holds one, and o
 is a merge. S pennies, M merges, every move one tick. The checks try every small case by searching
 the whole game."""
 from collections import deque
+from math import comb
 fails = []
 
 def moves(state, S, cap):
@@ -85,6 +86,17 @@ for S, cap, mmax in [(2, 12, 6), (3, 20, 5), (4, 31, 4)]:
     for M in range(mmax + 1):
         nmax = 2 ** S - 1 + M * 2 ** (S - 2)
         if nmax <= cap and T[M][nmax] != walls[S](M): fails.append(f"wall time S={S} M={M}: {T[M][nmax]}")
+    # between the walls: the cost of the next square never falls, and four ticks a square ends at
+    # C(S+1, 3) + S + (C(S-1, 2) + 1) M
+    for M in range(mmax + 1):
+        nmax = 2 ** S - 1 + M * 2 ** (S - 2)
+        if nmax > cap: continue
+        cost = {N: T[M][N] - T[M][N - 1] for N in range(2, nmax + 1)}
+        if any(cost[N] > cost[N + 1] for N in range(2, nmax)): fails.append(f"the staircase steps down S={S} M={M}")
+        nlin = S * (S + 1) // 2 + (S - 1) * M
+        four = comb(S + 1, 3) + S + (comb(S - 1, 2) + 1) * M
+        for N in range(nlin + 1, nmax + 1):
+            if (cost[N] == 4) != (N <= four): fails.append(f"four-tick stretch S={S} M={M} N={N}")
 
 # ---------------- the merge-free game: Bennett's (3^S - 1)/2 ticks reach 2^S - 1, and fewer do from S = 4 ----------------
 for S, cap in [(2, 3), (3, 7), (4, 15), (5, 31)]:
@@ -93,6 +105,8 @@ for S, cap in [(2, 3), (3, 7), (4, 15), (5, 31)]:
     if T[0][cap] > bennett: fails.append(f"slower than Bennett S={S}")
     if S >= 4 and T[0][cap] >= bennett: fails.append(f"not faster than Bennett S={S}")
     if S <= 3 and T[0][cap] != bennett: fails.append(f"Bennett not optimal S={S}")
+    # the staircase the chapter reports for five pennies: 2 ticks a square to 15, 4 to 25, 6 to 28, 8 to 30, 10 for 31
+    if S == 5 and [T[0][N] for N in (15, 25, 28, 30, 31)] != [25, 65, 83, 99, 109]: fails.append("staircase S=5")
 
 # ---------------- the ceiling for every S: the wall number of a board ----------------
 # Read a board from its farthest penny down, with p pennies in hand. A penny is pinned when the pennies
@@ -148,8 +162,10 @@ for S, cap, draws in [(5, 60, 6000), (6, 110, 4000), (7, 200, 3000), (8, 380, 20
         check_wall_number(board, S, cap)
 # the free reach is what a search of the merge-free game finds: free moves are reversible, so the boards
 # fall into classes, and the farthest square of a board's class is its free reach (cut off at the strip's end)
+# and the pinned pennies name the class: one pinned set to a class, the pinned board itself in it
+def squares(state): return tuple(i + 1 for i in range(state.bit_length()) if state >> i & 1)
 for S, cap in [(2, 8), (3, 14), (4, 20)]:
-    seen = {}
+    seen, named = {}, set()
     for n in range(S + 1):
         for board in combinations(range(1, cap + 1), n):
             start = sum(1 << (i - 1) for i in board)
@@ -160,6 +176,13 @@ for S, cap in [(2, 8), (3, 14), (4, 20)]:
                 for t, merge, _ in moves(s, S, cap):
                     if not merge and t not in group: group.add(t); dq.append(t)
             for s in group: seen[s] = far
+            pins = {pinned(squares(s), S)[0] for s in group}
+            if len(pins) != 1: fails.append(f"a free move changed the pinned pennies S={S} {board}")
+            name = pins.pop()
+            if name in named: fails.append(f"two classes with the same pinned pennies S={S} {name}")
+            named.add(name)
+            if far < cap and sum(1 << (i - 1) for i in name) not in group:
+                fails.append(f"a board that cannot be walked to its pinned pennies S={S} {board}")
     for n in range(S + 1):
         for board in combinations(range(1, cap + 1), n):
             start = sum(1 << (i - 1) for i in board)

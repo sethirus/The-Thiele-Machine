@@ -3265,24 +3265,52 @@ one penny off, so by Lemma 25.6 it raises WS by at most 2S−2 . Hence WS (Ct ) 
 for every t, and by Lemmas 25.4 and 25.3(iv) every x ∈ Ct has x ≤ φS (Ct ) ≤ WS (Ct ).
 
 Argued in Chapter 22 of the book.
-Remark 25.8 (The wall number). This is the potential method of Proposition 14.7 with the wall
+Proposition 25.8 (The pinned pennies are a normal form). [shown] Call a play without marks
+free, and let |C| ≤ S with S ≥ 1.
+
+  (i) A free play from C to C ′ has pinS (C ′ ) = pinS (C).
+
+                                                    59
+ (ii) There is a free play from C to the configuration pinS (C).
+(iii) Two configurations are joined by a free play exactly when their pinned sets are equal. In
+      particular C is reached from ∅ by a free play exactly when pinS (C) = ∅.
+ (iv) φS (C) is the largest square held along any free play from C.
+
+Proof. (i) is Lemma 25.5 at every move. It gives the upper half of (iv): along a free play φS is
+constant by Lemma 25.3(i), and by Lemma 25.4 it is at least every square held.
+For (ii) and the lower half of (iv), induct on |C| for every budget p ≥ |C| at once. Suppose a
+free play with p pennies leads from C to P = pinp (C), and let q = |P |. From P the p − q free
+pennies play the ladder L(p − q, max P ) of Theorem 25.7, or L(p, 0) if P = ∅, and hold φp (C) at
+its end. So the lower half of (iv) follows from (ii) for the same C and p.
+Now (ii). Let a = max C and C ′ = C \ {a}. If a is pinned, then φp−1 (C ′ ) < a − 1, so by the
+upper half of (iv) a free play from C ′ with p − 1 pennies never holds a − 1 or any square above
+it. The play from C ′ to pinp−1 (C ′ ) given by induction is therefore a free play from C with a
+left where it is, and it ends on pinp−1 (C ′ ) ∪ {a} = pinp (C). If a is loose, then a − 1 ≤ φp−1 (C ′ ).
+If a − 1 is 0 or belongs to C ′ , unplace a. Otherwise, by induction some free play from C ′ with
+p − 1 pennies holds φp−1 (C ′ ) ≥ a − 1; a square is placed only beside a held square, so the play
+holds a − 1 at some moment before it holds anything larger. Run it to that moment with a in
+place, unplace a, and run it backwards: this is a free play from C to C ′ with p pennies. The
+induction hypothesis for C ′ with p pennies then leads to pinp (C ′ ) = pinp (C).
+(iii) By (ii) and reversibility each configuration is joined to its pinned set, and by (i) no free play
+changes it.
+
+With ∅ on one side, (iii) describes the configurations of Li, Tromp and Vitányi’s Theorem 1 as
+those with no pinned penny.
+Remark 25.9 (The wall number). This is the potential method of Proposition 14.7 with the wall
 number as the potential: free moves leave it alone and a mark adds at most 2S−2 . The free
 reach is not such a potential on its own. With S = 3 the board {2, 4, 6} has all three pennies
 pinned and free reach 6; lifting 4 leaves {2, 6} with one pinned penny and free reach 9, a rise of
-
-                                                    59
-3 for one mark, while the wall number goes from 7 to 9. The maximum in the third line of the
-definition is what absorbs the difference. The check beside the chapter confirms on every board
-of up to four pennies on a short strip that φS (C) is the farthest square a play without marks
-reaches from C; the proof above does not use that reading.
-Remark 25.9. With M = 0 the theorem is Li, Tromp and Vitányi’s Corollary 2, which the ceiling
-above proves again by a different route. Their m-erasure strategy reaches (M + 1)2S−2 while
-also removing every pebble; with the lift priced as here, the wall is 3 · 2S−2 − 1 squares further
-for every M . The check beside the chapter proves the theorem and Lemmas 25.4, 25.5 and 25.6
-in Coq for every S ≥ 2 and every M , plays every game for S ≤ 5 and the marks it can afford,
-and a search while writing went to S = 6 with one mark; none left the formula.
-
-Proposition 25.10 (Turing’s pace). [shown] Every play that reaches N has at least N placements
+3 for one mark, while the wall number goes from 7 to 9. The maximum in the third line of the
+definition is what absorbs the difference. The proof of the ceiling does not use Proposition 25.8;
+it needs only that free moves leave the wall number alone.
+Remark 25.10. With M = 0 the theorem is Li, Tromp and Vitányi’s Corollary 2, which the
+ceiling above proves again by a different route. Their m-erasure strategy reaches (M + 1)2S−2
+while also removing every pebble; with the lift priced as here, the wall is 3 · 2S−2 − 1 squares
+further for every M . The check beside the chapter proves the theorem, Lemmas 25.4, 25.5
+and 25.6 and Proposition 25.8 in Coq for every S ≥ 2 and every M , plays every game for S ≤ 5
+and the marks it can afford, and a search while writing went to S = 6 with one mark; none left
+the formula.
+Proposition 25.11 (Turing’s pace). [shown] Every play that reaches N has at least N placements
 and at least N − S removals, so T ≥ 2N − S. A play with exactly 2N − S ticks places every
 square from 1 to N exactly once, in increasing order, and removes exactly N − S pennies; the S
 pennies held when N is placed are its survivors.
@@ -3292,12 +3320,13 @@ to square 1. Placements minus removals is the number held, at most S. Equality i
 forces exactly one placement per square and exactly N − S removals, with S pennies held at the
 end; and square k’s one placement comes after square k − 1’s.
 
-Theorem 25.11 (The wall at Turing’s pace). [shown] Let Nlin (S, M ) be the largest N with
+                                                  60
+Theorem 25.12 (The wall at Turing’s pace). [shown] Let Nlin (S, M ) be the largest N with
 Tmin (N, S, M ) = 2N − S. Then
 
-                                               S(S + 1)
-                              Nlin (S, M ) =            + (S − 1)M.
-                                                  2
+                                                   S(S + 1)
+                                  Nlin (S, M ) =            + (S − 1)M.
+                                                      2
 Hence a play at that pace that reaches N has at least ⌈(N − S(S + 1)/2)/(S − 1)⌉ marks when
 S ≥ 2, and none are needed when S(S + 1)/2 ≥ N .
 
@@ -3323,11 +3352,7 @@ x, that square is also held then: its right neighbour x + 1 is removed cleanly, 
 is held, and x + 1 is removed last in the run. So a run that follows qi has at most S − i − 1
 squares and a run that follows a true-merged square at most S − i − 2, and there are at most
 ti of the latter. Hence |Gi | ≤ ti + (S − i − 1) + ti (S − i − 2) = (ti + 1)(S − i − 1), that is
-
-
-
-                                                 60
-di ≤ (S − i) + ti (S − i − 1), and
+di ≤ (S − i) + ti (S − i − 1), and
                      S−1          S−1
                      X            X                         X          S(S + 1)
                N=          di ≤         (S − i) + (S − 1)       ti ≤            + (S − 1)M.
@@ -3350,17 +3375,24 @@ place 5; take 4, place 6; merge 3, place 7; take 6, place 8: thirteen ticks, sur
 check beside the chapter confirms both parts for S ≤ 4 and the search went to S = 6.
 
 Argued in Chapter 22 of the book.
-Remark 25.12. Between the two walls the exact frontier is a staircase: past Nlin each square
-costs 4, 6, . . . , 2(S − 1) ticks in turn. For S = 5 and M = 0: two ticks a square to 15, four to
-25, six to 28, eight to 30, ten for 31. The search gives the staircase for S ≤ 6; no proof of its
-shape is offered. Bennett’s recursion reaches the wall in (3S − 1)/2 ticks, the fewest for S ≤ 3
-but not for S ≥ 4 (38 against 40, 109 against 121, 302 against 364), as Knill’s recursion   shows;
-Yokoyama gives the growth rate of the fewest. Kráľovič’s Theorem 3.6 reaches p2 at the same
-                                                                                    
 
-pace with p pebbles in a game that also clears the chain and pays a pebble for its first node,
-which is S(S + 1)/2 in the counting here.
-Proposition 25.13 (A chain inside any graph). [shown] Let G be a finite directed acyclic graph
+
+                                                      61
+Remark 25.13. Between the two walls the exact frontier is a staircase: past Nlin the cost of each
+further square is 4, 6, 8, . . . ticks in turn and never falls. For S = 5 and M = 0: two ticks a
+square to 15, four to 25, six to 28, eight to 30, ten for 31. For S = 6 and M = 0: two to 21, four
+to 41, six to 47, eight to 56, ten   to 60, twelve to 62, fourteen for 63. In every case searched the
+                             S+1           S−1
+four-tick stretch ends at 3 + S +            2   + 1 M ; for the later stretches no formula is offered,
+and the last square costs 4, 6, 10, 14 ticks for S = 3, 4, 5, 6. The search gives the staircase for
+S ≤ 6; no proof of its shape is offered. Bennett’s recursion reaches the wall in (3S − 1)/2 ticks,
+the fewest for S ≤ 3 but not for S ≥ 4 (38 against 40, 109 against 121, 302 against 364), as
+Knill’s recursion  shows; Yokoyama gives the growth rate of the fewest. Kráľovič’s Theorem 3.6
+          p
+reaches 2 at the same pace with p pebbles in a game that also clears the chain and pays a
+pebble for its first node, which is S(S + 1)/2 in the counting here.
+
+Proposition 25.14 (A chain inside any graph). [shown] Let G be a finite directed acyclic graph
 whose sources are permanently held and cost nothing, and play the game on G with S pennies:
 place v while every predecessor of v is held, remove v for nothing while every predecessor is
 held, and otherwise lift v for a mark. If v1 → v2 → · · · → vN is a directed path from a source
@@ -3374,16 +3406,16 @@ path are dropped. Ticks only fall, so a pace of two ticks a square on G is at mo
 strip.
 
 Argued in Chapter 22 of the book.
-Remark 25.14 (Energy). Demaine, Lynch, Mirano and Tyagi charge an instruction the bits it
+Remark 25.15 (Energy). Demaine, Lynch, Mirano and Tyagi charge an instruction the bits it
 destroys. A merge on the strip forgets one register of w bits, so a chain of N steps in S registers
-destroys at least w times the marks of Theorem 25.7 or, at Turing’s pace, of Theorem 25.11;
+destroys at least w times the marks of Theorem 25.7 or, at Turing’s pace, of Theorem 25.12;
 under the three conditions of Section 23 each such bit hands the bath at least kT ln 2, on average
 over the preparation. Nothing here speaks to graphs without a long path: on the eight-point
 fast Fourier transform four pennies pebble every output in turn with no mark, and holding all
 eight at once needs ten pennies and then no mark.
 
-                                                      61
-26     What’s shown, what’s chosen, what’s argued
+
+26     What’s shown, what’s chosen, what’s argued
 
 Proposition 26.1 (A clock passes the floor and fails the ceiling). [shown] (a) On any machine,
 the price list c ≡ 1 obeys the toll for every reading. (b) Let a machine carry a box and a price
@@ -3400,14 +3432,15 @@ boxes rA , rB that never fall and price lists cA , cB that obey the toll. The pa
 moves IA ⊔ IB , each move acting on its own coordinate, and price cA or cB according to the
 move.
 
- (a) The readings rA ∨ rB (either box up) and rA ∧ rB (both up) never fall, and the pair’s price
+                                                  62
+ (a) The readings rA ∨ rB (either box up) and rA ∧ rB (both up) never fall, and the pair’s price
      list obeys the toll for each.
 
- (b) A run from a state with both boxes down to a state with both up costs at least 2.
+  (b) A run from a state with both boxes down to a state with both up costs at least 2.
 
- (c) The reading rA ∧ ¬rB (the first up and the second down) falls whenever the first box is
-     up and the second machine raises its box. With such a step, it violates clause (i) of
-     Definition 3.2.
+  (c) The reading rA ∧ ¬rB (the first up and the second down) falls whenever the first box is
+      up and the second machine raises its box. With such a step, it violates clause (i) of
+      Definition 3.2.
 
 Proof. (a) A move changes one coordinate, whose box never falls, so neither reading falls. If
 either reading is raised by a move, the box of the machine that move belongs to is raised, and
@@ -3437,12 +3470,12 @@ Proof. Compare xi−d and xj−d for d = 0, 1, . . . , i−k+1. They are equal a
 xk−1 has the box down and xj−i+k−1 , with j − i + k − 1 ≥ k, has it up, so they differ. At the
 least d where they differ, p = i − d and q = j − d give xp ̸= xq and xp+1 = xq+1 .
 
-                                                  62
-Argued in Chapter 23 of the book.
+Argued in Chapter 23 of the book.
 Remark 26.5. For branching steps Proposition 26.3 says little: in the lambda calculus every term
 N is one step from (λx.x)N and from (λy.N )M , for any M and y not free in N . The single-run
 statement, Theorem 26.4, applies to one run of any kind of step, including noisy and quantum
 steps with infinitely many yes states. Steps in continuous time are not covered.
+
 Thesis 26.6 (The Thiele thesis). [thesis] Every physical system, taken together with everything it
 interacts with, evolves by steps that keep the even spread: on a countable set of states, the step’s
 table of chances has every column summing to one as well as every row, as in Proposition 24.3;
@@ -3452,7 +3485,11 @@ there. No closed system becomes more concentrated on its own. On finitely many s
 weaker than the assumption that nothing is ever lost, which asks every step to be one-to-one; on
 countably infinitely many, a one-to-one step keeps the even spread exactly when it is also onto.
 On a continuum the two are independent (Remark 26.7).
-Remark 26.7 (On a continuum). [shown; the dome’s flow argued by hand and tested by simulation]
+
+
+
+                                                63
+Remark 26.7 (On a continuum). [shown; the dome’s flow argued by hand and tested by simulation]
 On R with Lebesgue measure, x 7→ x/2 is one-to-one and onto and sends a set of measure m
 to one of measure m/2; on [0, 1), x 7→ 2x mod 1 keeps Lebesgue measure and is two-to-one;
 and a map equal to the identity off one point can merge two points and keep the measure. For
@@ -3464,6 +3501,7 @@ Newton’s law fixes no single next state, and any choice of one merges states, 
                      √ on opposite sides moving up with H = 0, which reach the top together
 states at equal distance
 at rest after time 2 3 |q|1/4 .
+
 Proposition 26.8 (Room outside a merge, where nothing is lost). [shown] Let G : M × O →
 M × O be one-to-one, written G(x, o) = (g(x, o), h(x, o)), and let J ⊆ M × O be a set of joint
 starts with g(x, o) = m∗ for every (x, o) ∈ J. Then h is one-to-one on J, so the outside lands
@@ -3488,9 +3526,7 @@ Remark 26.10 (The physical Church–Turing thesis for final answers). [assumed o
 hypothesis of Proposition 26.12(c)] Every physical process that computes with final answers
 has an exact description as a machine with one next state for every state, given by a program-
 computable step on a countable set of states, with inputs placed by a computable map, on which
-
-                                                   63
-the answer is a computable box that no run from any input ever turns from up to down, on
+the answer is a computable box that no run from any input ever turns from up to down, on
 accepted and rejected inputs alike. Proposition 26.11 shows that everything in this statement
 but computability holds by definition of any process with final answers and a next state for every
 state, taken on the states its runs reach from inputs indexed by N, which are countably many.
@@ -3506,17 +3542,15 @@ q(f (s)) = q(s).
 
 Argued in Chapter 23 of the book.
 
-Proposition 26.12 (What a final answer accepts). [shown] Let f : S → S on a countable S
+                                                   64
+Proposition 26.12 (What a final answer accepts). [shown] Let f : S → S on a countable S
 coded in N, ι : N → S, and a box r, all computable, with r(f n (ι(x))) = yes ⇒ r(f n+1 (ι(x))) = yes
 for every x, n. Let A = {x : ∃n r(f n (ι(x))) = yes}.
 
  (a) A is listable: some program lists exactly the elements of A.
-
  (b) Every listable set is the set A of such a description.
-
  (c) Given the statement of Remark 26.10, every set that a physical process accepts with final
      answers is listable.
-
  (d) The condition on rejected inputs is needed: the reading that starts at no, is yes while
      program x is running, and falls to no for good when it stops, is yes for good exactly on the
      programs that never stop, and that set is not listable.
@@ -3542,10 +3576,7 @@ condition of the model makes a mark, once written, stay.
 
 Proof. Every map of that type is a table.
 
-
-
-                                                 64
-Remark 26.14 (Turing’s own record). [cited (Turing, 1936)] Turing’s 1936 machines write the
+Remark 26.14 (Turing’s own record). [cited (Turing, 1936)] Turing’s 1936 machines write the
 figures of the computed sequence on alternate squares, and of the rest he wrote, “It will only be
 these rough notes which will be liable to erasure”; the sequence computed is “the subsequence of
 the symbols printed by it which are of the first kind.” So his machines carry a record that never
@@ -3554,7 +3585,6 @@ sequence computed stays by his definition of it. Neither is held by the model’
 are priced at zero.
 
 Argued in Chapter 23 of the book.
-
 Proposition 26.15 (A machine that stops, read through whether it has stopped). [shown] Let
 g : S ⇀ S be a partial step, H the states with no next step, ḡ(s) = g(s) for s ∈
                                                                                 / H and ḡ(s) = s
@@ -3565,7 +3595,8 @@ to g(s) ∈ H, makes two arrows meet: ḡ(s) = ḡ(g(s)).
 Proof. A stopped state stays stopped, so the box never falls; the run from s0 raises it; the one
 move costs 1.
 
-Argued in Chapter 23 of the book.
+                                                65
+Argued in Chapter 23 of the book.
 
 Theorem 26.16 (The blindfold). [shown] Let (S, I, δ) be a machine with s0 ∈ S and a list of
 moves τ such that x = run(τ, s0 ) ̸= s0 . Let Ŝ = S × {no, yes}, δ̂((s, β), i) = (δ(s, i), β ′ ) with
@@ -3596,5 +3627,5 @@ Argued in Chapter 23 of the book.
 
 
 
-                                                   65
+                                                   66
 
