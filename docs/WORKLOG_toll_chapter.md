@@ -149,6 +149,10 @@ sentence must be corrected accordingly (phase 6).
   counts are tabulated too for comparison.
 - The chapter is inserted as chapter 22 and the ledger renumbered to 23.
 
-## Session state at 08:50 UTC
+## Session state
+
+At 09:14 UTC: served model claude-fable-5-1; five-hour window at 45 percent and rising about half a percent a minute while two Opus proof agents run (they draw on the same account window; it resets at about 12:58 UTC); seven-day window at 22 percent; this session's context at 82 percent of its window, so a summary may replace the conversation and this file is the record. Rule for the next turn: if the five-hour window passes 85 percent, stop the proof agents (TaskStop) and keep the remaining budget for the close-out: final rebuild, final commit, disable the scheduled task, recap. The close-out itself needs little.
+
+At 08:50 UTC
 
 Served model claude-fable-5-1 throughout; five-hour window at 32 percent, seven-day at 20 percent, no fallback. Full test suite running in the background; the removal-lemma agent still working.
