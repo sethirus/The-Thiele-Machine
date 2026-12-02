@@ -104,9 +104,9 @@ Commit on branch `ccr-56ab2f4d-9tpsxv` and push. Update "Status" here before end
       chapter 20's premise kT ln 2 per bit.
 - [ ] Phase 3. FFT and sorting network / hash chain applications; energy floor under the
       chapter 20 premise.
-- [ ] Phase 4. Write the chapter in the book's voice; math spec section; figure.
-- [ ] Phase 5. Ledger rows, proof map, renumbering, README, THIELE_MACHINE.txt, bibliography,
-      prior-work map, assumptions appendix, vocabulary chapter if needed.
+- [x] Phase 4a. Chapter written and inserted after chapter 21 as chapter 22 (`\section{Time, space and the toll}`), with the penny-strip figure `monograph/figs/ch22-pennies.tex`; the book builds (one pass, 417 pages).
+- [~] Phase 4b. Math-spec section drafted in the scratchpad (`chapter/spec22.tex`): the game, the wall with marks (strategy and ceiling by the credit certificate, with fact (c), unplacing beside a held square never raises the credit, awaiting its proof), Turing's pace, the wall at that pace with the gap proof and the schedule, the projection to any graph, energy. To insert before the ledger section once (c) is settled.
+- [~] Phase 5. Renumbering done (ledger is chapter 23 everywhere; its checks are `ch23_*`); README and THIELE_MACHINE.txt bullets, bibliography entries (Knill, Kralovic, Li-Tromp-Vitanyi, Thumann-Soloveichik, Yokoyama), prior-work row, credits item, conditions appendix item and vocabulary entry added. Ledger rows and proof-map rows wait for the Coq theorem names.
 - [x] Phase 6. Wirth and Zhang Corollary 2.9 note corrected in the bibliography and the math spec; Wirth 2018, Muratori and Savare 2020 and Li, Junge and LaRacuente 2020 added to the chapter 21 bibliography.
 - [ ] Phase 7. Full test suite, book build, final review, push, disable the scheduled task.
 
