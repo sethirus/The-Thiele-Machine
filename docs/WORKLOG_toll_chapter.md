@@ -164,3 +164,39 @@ Served model claude-fable-5-1 throughout; five-hour window at 32 percent, seven-
 ## Final state (10:40 UTC)
 
 Proved on the page and in Coq for every S and M: the strategy (the wall with marks is reached), the time floor 2N - S, the wall at Turing's pace S(S+1)/2 + (S-1)M in both directions, the projection onto any directed path. Proved in Coq for S = 2, 3, 4 and checked by search for S <= 6: the exact wall with marks. Argued for every S up to one structural statement about optimal removal orders (Lemma spec:open-case, Remark spec:c-status): the ceiling of the wall with marks. Found by search, not proved: the staircase of ticks between the walls; the eight-point FFT and bitonic-sorter numbers. Six independent proof attempts on the open statement are summarised above; the scratchpad directories research/opus2, structural, hcp, shape, final hold their scripts (not committed).
+
+## The ceiling closed (2 December 2026)
+
+The author supplied a proof of the ceiling of the wall with marks for every S of two or more and
+every M, by a potential rather than by removal orders. Read a board from its farthest penny down
+with p pennies in hand; a penny is pinned when the pennies below it, with p - 1, cannot reach the
+square on its left for free; the free reach is 2^p - 1 with nothing pinned and c + 2^(p - q) - 1
+with q pinned, the highest on c. The wall number W_S is 2^S - 1 (nothing pinned), c + 2^(S-1) - 1
+(one pinned), max(2^S - 1, c + 2^(S-2) - 1) (two or more). Four lemmas: the definition read off;
+one more penny reaches at least 2^(p - q) farther and pins no more; a penny beside a held square
+changes neither the pinned set nor the free reach; removing any one penny raises W_S by at most
+2^(S-2). So W_S starts at 2^S - 1, free moves leave it, a merge adds at most 2^(S-2), and every
+penny is at or below it.
+
+Checked before it went in: each lemma read case by case; an independent exhaustive check of all
+four lemmas on every board of up to five pennies across the wall (1,550,201 boards for S = 5, zero
+failures; the script is `potential/verify.py` in the session scratchpad, not committed); then the
+Coq proof.
+
+In the repository: `monograph/checks/ch22_toll.v` Part 10 (`pinned`, `free_reach`, `wall`,
+`free_reach_grows`, `free_reach_covers`, `a_free_pebble_pins_nothing`,
+`a_removal_moves_the_wall_one_step`, `a_move_moves_the_wall_by_its_toll`,
+`space_merge_upper_bound`, `space_merge_law`, `merges_needed`, `one_pebble_reaches_one_square`)
+and `a_path_inherits_the_wall` in the projection part; all closed under the global context.
+`monograph/checks/ch22_toll.py` checks the three facts about the wall number on every board of up
+to four pennies and on random boards of five to eight, and that the free reach is what a search of
+the merge-free game finds. The math spec states the definition and Lemmas spec:pin-basic,
+spec:pin-grow, spec:pin-free, spec:pin-merge and proves Theorem spec:wall in full; the lemma and
+remark about removal orders are gone from it, since the theorem no longer needs them. The chapter,
+ledger rows T2 to T5 and T10, the proof map, the README and THIELE_MACHINE.txt say the law is
+proved for every S and M.
+
+The statement about removal orders that the six attempts above worked on (sigma never rises when
+a free penny comes off) is not implied by the ceiling and stays unproved; nothing in the book
+depends on it. Still found by search and not proved: the staircase of ticks between the walls, and
+the fast Fourier transform and sorter numbers.

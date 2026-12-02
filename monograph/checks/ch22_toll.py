@@ -94,5 +94,76 @@ for S, cap in [(2, 3), (3, 7), (4, 15), (5, 31)]:
     if S >= 4 and T[0][cap] >= bennett: fails.append(f"not faster than Bennett S={S}")
     if S <= 3 and T[0][cap] != bennett: fails.append(f"Bennett not optimal S={S}")
 
+# ---------------- the ceiling for every S: the wall number of a board ----------------
+# Read a board from its farthest penny down, with p pennies in hand. A penny is pinned when the pennies
+# below it, playing with one penny fewer, cannot reach the square on its left for free. The free reach is
+# 2^p - 1 with nothing pinned and c + 2^(p - q) - 1 with q pinned pennies, the highest on c.
+from functools import lru_cache
+from itertools import combinations
+import random
+
+@lru_cache(maxsize=None)
+def pinned(board, p):
+    """(pinned pennies, free reach) of an increasing tuple of squares held under a budget of p pennies"""
+    if not board: return (), 2 ** p - 1
+    top, rest = board[-1], board[:-1]
+    below, reach = pinned(rest, p - 1)
+    if reach >= top - 1: return pinned(rest, p)
+    return below + (top,), top + 2 ** (p - 1 - len(below)) - 1
+
+def wall(board, S):
+    pins, _ = pinned(board, S)
+    if not pins: return 2 ** S - 1
+    if len(pins) == 1: return pins[0] + 2 ** (S - 1) - 1
+    return max(2 ** S - 1, pins[-1] + 2 ** (S - 2) - 1)
+
+def check_wall_number(board, S, top_square):
+    """the three facts on one board; returns the largest rise of the wall number at a merge"""
+    w, held, n, rise_max = wall(board, S), set(board), len(board), 0
+    if w < 2 ** S - 1 or w < pinned(board, S)[1]: fails.append(f"wall number too small S={S} {board}")
+    if board and pinned(board, S)[1] < board[-1]: fails.append(f"free reach short of a penny S={S} {board}")
+    for k in range(1, top_square + 2):
+        left = k == 1 or k - 1 in held
+        if k not in held and left and n < S and wall(tuple(sorted(held | {k})), S) != w:
+            fails.append(f"a placement moved the wall number S={S} {board} k={k}")
+        if k in held:
+            rise = wall(tuple(x for x in board if x != k), S) - w
+            if left and rise != 0: fails.append(f"a free removal moved the wall number S={S} {board} k={k}")
+            if rise > 2 ** (S - 2): fails.append(f"a removal moved the wall number too far S={S} {board} k={k}")
+            if not left: rise_max = max(rise_max, rise)
+    return rise_max
+
+# every board of up to S pennies on a strip that runs two marks past the wall
+for S, cap in [(2, 6), (3, 12), (4, 24)]:
+    best = 0
+    for n in range(S + 1):
+        for board in combinations(range(1, cap + 1), n):
+            best = max(best, check_wall_number(board, S, cap))
+    if best != 2 ** (S - 2): fails.append(f"a merge never moves the wall number its full step S={S}: {best}")
+# boards drawn at random for more pennies, the same every run
+rng = random.Random(22)
+for S, cap, draws in [(5, 60, 6000), (6, 110, 4000), (7, 200, 3000), (8, 380, 2000)]:
+    for _ in range(draws):
+        board = tuple(sorted(rng.sample(range(1, cap + 1), rng.randint(1, S))))
+        check_wall_number(board, S, cap)
+# the free reach is what a search of the merge-free game finds: free moves are reversible, so the boards
+# fall into classes, and the farthest square of a board's class is its free reach (cut off at the strip's end)
+for S, cap in [(2, 8), (3, 14), (4, 20)]:
+    seen = {}
+    for n in range(S + 1):
+        for board in combinations(range(1, cap + 1), n):
+            start = sum(1 << (i - 1) for i in board)
+            if start in seen: continue
+            group, dq, far = {start}, deque([start]), 0
+            while dq:
+                s = dq.popleft(); far = max(far, s.bit_length())
+                for t, merge, _ in moves(s, S, cap):
+                    if not merge and t not in group: group.add(t); dq.append(t)
+            for s in group: seen[s] = far
+    for n in range(S + 1):
+        for board in combinations(range(1, cap + 1), n):
+            start = sum(1 << (i - 1) for i in board)
+            if seen[start] != min(cap, pinned(board, S)[1]): fails.append(f"free reach S={S} {board}")
+
 print("failures:", len(fails))
 for f in fails[:20]: print("  ", f)

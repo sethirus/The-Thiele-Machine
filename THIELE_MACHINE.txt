@@ -291,9 +291,10 @@ chapter states.
   of N steps in S registers pays at least ceil((N - 2^S + 1) / 2^(S-2)) merges.
   Every run that reaches N takes at least 2N - S ticks; at that pace the wall
   is exactly S(S+1)/2 + (S-1) M, so a chain run at Turing's pace pays a merge
-  every S - 1 steps. Both walls hold along any dependency path of any
-  computation, and under chapter 20's premise each merge of a w-bit register
-  gives off w kT ln 2 of heat. Chapter 22.
+  every S - 1 steps. Both walls are proved in Coq for every S of two or more
+  and every M. Both hold along any dependency path of any computation, and
+  under chapter 20's premise each merge of a w-bit register gives off
+  w kT ln 2 of heat. Chapter 22.
 
 Chapter 23 sorts every claim in the book into shown, chosen, assumed, cited,
 thesis, or belief. The theses are labeled as theses, among them the pointer

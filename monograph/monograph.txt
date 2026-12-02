@@ -275,7 +275,7 @@ of you who had it first.
                  22.1 Pennies on a strip                               278
                  22.2 Two pennies, three pennies                       279
                  22.3 The law of room and marks                        280
-                 22.4 What the law says about the blindfold            281
+                 22.4 What the law says about the blindfold            282
                  22.5 Put time on the clock                            282
                  22.6 A chain inside any computation                   284
                  22.7 Found, chosen, and what’s left                   285
@@ -10806,19 +10806,19 @@ it on 7. You hold 4, 6 and 7, and nothing can come off without going backwards.
 Thirteen moves, and square 7 is the wall. Try as long as you like: three pennies
 never reach 8.
     Here is the pattern, and it’s worth holding in your head, because the whole
-chapter turns on it. At the wall, the pennies sit at 4, 6, 7: half the way, then half of
-what’s left, then half of that. With S pennies the wall is at 2 to the S minus 1, and the
-pennies sit at the halvings. That S pennies can reach 2 to the S minus 1 is Bennett’s
-trick from 1989, and that they can go no further is Li, Tromp and Vitányi’s theorem.
+chapter turns on it. At the wall, the pennies sit at 4, 6, 7: half the way, then half
+of what’s left, then half of that. With S pennies the wall is at 2 to the S minus 1,
+and the pennies sit at the halvings. That S pennies can reach 2 to the S minus 1 is
+Bennett’s trick from 1989, and that they can go no further is Li, Tromp and Vitányi’s
 280   22 Time, space and the toll
 
 
-               Their proof is the one I’ll lean on in a moment, so here it is in a sentence. Number
-               the pennies by the order in which you’d take them off, from 0 up: a configuration
-               you can actually reach is one where every penny, when its turn comes, finds a penny
-               that comes off later, or the input, no further than 2 to its number squares to its left.
-               Follow those witnesses leftward from the farthest penny and the distances add up to
-               at most 1 plus 2 plus 4 and so on: 2 to the S minus 1.
+               theorem. Their proof, in a sentence: number the pennies by the order in which
+               you’d take them off, from 0 up, and a configuration you can actually reach is one
+               where every penny, when its turn comes, finds a penny that comes off later, or the
+               input, no further than 2 to its number squares to its left. Follow those witnesses
+               leftward from the farthest penny and the distances add up to at most 1 plus 2 plus 4
+               and so on: 2 to the S minus 1.
                    Now pay one mark. You hold 4, 6 and 7. Lift the penny off 4: nothing on 3, so
                that’s the mark. You hold 6 and 7 with one spare. Put it on 8. Take 7 off, free, since
                6 is there. Put it on 9. Three pennies and one mark reach 9. A second mark, lifted
@@ -10853,53 +10853,72 @@ trick from 1989, and that they can go no further is Li, Tromp and Vitányi’s t
                squares past the new anchor. The anchor moved from 2S−1 to 2S−1 + 2S−2 , so the
                wall moved by 2S−2 . Do it again and again; every mark moves the anchor the same
                distance.
-                                                         22.4 What the law says about the blindfold   281
+                                                                22.3 The law of room and marks   281
 
 
-    That you can’t do better. Take Li, Tromp and Vitányi’s certificate and let it carry
-credit. Number the pennies by removal order as before, and give each penny some
-whole number of credits, each credit worth 2S−2 squares. A certificate is good when
-every penny finds a penny that comes off later, or the input, within 2 to its number
-squares to its left, plus its credits. The claim is that any configuration you can reach
-with M marks has a good certificate with at most M credits in all. Putting a penny
-on beside a neighbour needs no credit: give it the lowest number, and its neighbour
-is one square away. Taking a penny off beside a neighbour is the delicate case: the
-pennies to its right that leaned on it must lean on something else, and the chain of
-witnesses leftward is what they lean on. Li, Tromp and Vitányi showed this costs
-nothing when nobody holds credit. With credit in play I can show it in every case
-but one, which the math spec states exactly: a cheapest schedule that has to begin
-by taking off a costly penny just left of a penny whose gap is only a little over its
-allowance. Every such schedule the search found has the one property the proof
-needs there, and the fact itself holds on every configuration of up to six pennies
-I could search; what’s missing is the proof of that property. Lifting a penny with
-nothing beside it is a merge, and here is where the credit comes from: its right-hand
-neighbour inherits the lifted penny’s number and its witness, and the distance it now
-has to cover is at most 2S−2 more than the lifted penny’s was, one credit. Nothing
-else changes. So M marks leave at most M credits in play, and following witnesses
-leftward from the farthest penny, the distances add to at most 2S − 1 plus the credits
-times 2S−2 .
-    That’s the whole law, with one case of its ceiling standing on a search rather than
-a proof. I haven’t found it in print. Li and Vitányi, in 1996, and Li, Tromp and Vitányi
-again in 1998, did allow a budget of erasures in this very game and built a strategy
-for it; theirs, which also has to clean up after itself, reaches ( M + 1) · 2S−2 , which
-is 3 · 2S−2 − 1 squares short of the wall for every M, and they proved no ceiling.
-In 2026 Michael Thumann and David Soloveichik put a price on each erasure and
-found the cheapest schedule to a clean finish, a different question with a different
-answer. The exact count of what a mark buys, and that nothing buys more, is this
-chapter’s.
-
-
-22.4 What the law says about the blindfold
-
-Put the three machines back on the strip. Bennett’s is M = 0: a wall at 2S − 1, so a
-run of N steps needs log2 ( N + 1) registers and, as the next section shows, a crawl.
-Turing’s is M unbounded: two registers, a mark a square, and a bill that reads zero
-because the marks aren’t counted. In between every register you add halves the
-marks you owe, and every mark you pay buys a fixed stretch of road. The toll is not
-a step counter, which was the theorist’s four-second objection in the next chapter:
+    That you can’t do better. This is the potential method of chapter eleven: give
+every board a number, and watch what each move does to it. The number here I’ll
+call the board’s wall number, and you read it off the pennies from the far end back.
+    Take the farthest penny, and say you have p pennies in all, counting the ones on
+the board. Put one question to it: could the pennies behind it, playing on their own
+with p − 1 pennies and no marks, get a penny back onto the square just left of it?
+If they could, the penny is loose. It can come off for nothing whenever you want
+it to, so forget it, and put the same question to the next penny back, still with p in
+hand. If they couldn’t, the penny is pinned: no free play will ever take it off. Leave
+it, count it as one penny spent, and go on down the board with p − 1. To answer
+the question you need to know how far a board gets for free, and the same walk
+tells you. An empty board with p pennies gets to 2 p − 1, Bennett’s wall. A board
+with q pinned pennies, the highest on square c, gets to c + 2 p−q − 1: the pennies
+that aren’t pinned play Bennett’s game from the highest pinned one.
+    Now the wall number, with all S pennies in hand. If nothing is pinned it’s 2S − 1.
+If one penny is pinned, on square c, it’s c + 2S−1 − 1, which is exactly how far
+that board gets for free. If two or more are pinned, the highest on c, it’s 2S − 1 or
+c + 2S−2 − 1, whichever is larger.
+    Why not just use how far the board gets for free? Because one lift can move that
+by more than a mark is worth. Put three pennies on 2, 4 and 6. Nothing can move
+for free, all three are pinned, and the board stops at 6. Lift the penny off 4, one
+mark, and the two that are left get to 9: three squares for a mark that buys two.
+The wall number doesn’t make that mistake. It gives the first board 7, not 6, and
+the second 9.
+    Three things are true of the wall number, and the math spec proves each. The
+farthest penny on a board is never past it. A penny put on beside a neighbour, or
+taken off beside one, doesn’t change it at all: that penny is always loose, because
+its neighbour is right there to answer the question, and every penny above it gets
+the answer it got before. And taking any one penny off, neighbour or no neighbour,
+raises it by at most 2S−2 . The third is where the work is. It comes down to the
+boards left with exactly one pinned penny after the lift, on square c say, and there
+one of three things holds. The board before the lift already had a pinned penny
+at c or beyond. Or c is no more than 2S−2 squares past the halfway square 2S−1 ,
+and then the new wall number is within one step of Bennett’s wall, which no wall
+number is ever below. Or the lifted penny stood past halfway, was itself the one
+pinned penny, and was no more than 2S−2 squares short of c.
+    So start with the empty board: its wall number is 2S − 1. Free moves leave
+it where it is. Each mark moves it by at most 2S−2 . After M marks it’s at most
+2S − 1 + M · 2S−2 , and no penny is past it. With no marks at all that’s Li, Tromp
+and Vitányi’s theorem again, by another road. The check that goes with this chapter
 282   22 Time, space and the toll
 
 
+               proves the whole argument in Coq, for every number of pennies from two up and
+               every number of marks.
+                   That’s the whole law, with both halves proved. I haven’t found it in print. Li and
+               Vitányi, in 1996, and Li, Tromp and Vitányi again in 1998, did allow a budget of
+               erasures in this very game and built a strategy for it; theirs, which also has to clean
+               up after itself, reaches ( M + 1) · 2S−2 , which is 3 · 2S−2 − 1 squares short of the
+               wall for every M, and they proved no ceiling. In 2026 Michael Thumann and David
+               Soloveichik put a price on each erasure and found the cheapest schedule to a clean
+               finish, a different question with a different answer. The exact count of what a mark
+               buys, and that nothing buys more, is this chapter’s.
+
+
+               22.4 What the law says about the blindfold
+
+               Put the three machines back on the strip. Bennett’s is M = 0: a wall at 2S − 1, so a
+               run of N steps needs log2 ( N + 1) registers and, as the next section shows, a crawl.
+               Turing’s is M unbounded: two registers, a mark a square, and a bill that reads zero
+               because the marks aren’t counted. In between every register you add halves the
+               marks you owe, and every mark you pay buys a fixed stretch of road. The toll is not
+               a step counter, which was the theorist’s four-second objection in the next chapter:
                a step counter charges every square the same and knows nothing about registers,
                while the marks charge exactly the squares that had to be forgotten, and fewer of
                them the more room you have. And it isn’t optional ghost state either, some extra
@@ -10911,47 +10930,47 @@ a step counter, which was the theorist’s four-second objection in the next cha
                22.5 Put time on the clock
                Everything so far let a run take as long as it liked. Now count ticks: every move, on
                or off, is one, and a merge is a move like any other. What does fast cost?
-                   Start with a floor that holds for every game. To reach square N you put a penny
+                  Start with a floor that holds for every game. To reach square N you put a penny
                on every square from 1 to N at least once, and at the end at most S of them are still
                on, so at least N − S came off. Any run that reaches N takes at least 2N − S ticks.
                Call that pace, two ticks a square, Turing’s pace: it’s what his machine does with
                two pennies and a mark a square.
-                   Can you keep Turing’s pace with Bennett’s rules? For a while. Three pennies, no
+                  Can you keep Turing’s pace with Bennett’s rules? For a while. Three pennies, no
                marks: on 1, 2, 3. Take 2 off, put it on 4. Take 1 off, put it on 5. Take 4 off, put it on
                6. Now you hold 3, 5 and 6, and every penny has an empty square to its left. Six
                squares at full pace, one short of the room wall, and the two walls fly apart as the
                pennies multiply: five pennies stop at 15 at this pace and reach 31 given time. With
-               S pennies the pace-two wall is 1 + 2 + · · · + S, which is S(S + 1)/2: 3, 6, 10, 15,
-               21.
-                   Here’s why, and it’s the chairs again. At full pace every square gets its penny
-               exactly once, so a penny that comes off never goes back. Look at the pennies still
-               on the strip at the end, the survivors, in order: q1 < q2 < · · · < qS , with the last of
-               them on the last square. The squares between two survivors all had their pennies
-               taken off, each one, if it came off for free, while the square to its left still held a
-               penny. So in the gap behind a survivor the pennies come off from the right, and
-               none of them can start coming off until the survivor itself is on; at that moment the
-               whole gap is still on the strip, together with every survivor to its left and the survivor
-               itself. That’s i earlier survivors, the gap, and one more, all at once, in S pennies: the
-               gap behind the i-th survivor from the left holds at most S − i − 1 squares. The gaps
-               are at most S, S − 1, . . . , 1 wide, and they add to S(S + 1)/2. And a schedule with
-               exactly those gaps exists, so the count is exact. Richard Král’ovič found this number
-               in 2004 as the length his construction reaches at that pace, in a game where the run
-               must also clean up after itself; that it is exact, I haven’t seen.
-                   Now let the pace-two run pay marks. A mark lets a penny come off with its left
-               neighbour gone, so a gap can be emptied in several runs instead of one, from the
-               right each time. Each run that gets emptied early leaves its right-hand neighbour
-                                                                       22.5 Put time on the clock   283
+                                                                         22.5 Put time on the clock   283
 
 
+S pennies the pace-two wall is 1 + 2 + · · · + S, which is S(S + 1)/2: 3, 6, 10, 15,
+21.
+    Here’s why, and it’s the chairs again. At full pace every square gets its penny
+exactly once, so a penny that comes off never goes back. Look at the pennies still
+on the strip at the end, the survivors, in order: q1 < q2 < · · · < qS , with the last of
+them on the last square. The squares between two survivors all had their pennies
+taken off, each one, if it came off for free, while the square to its left still held a
+penny. So in the gap behind a survivor the pennies come off from the right, and
+none of them can start coming off until the survivor itself is on; at that moment the
+whole gap is still on the strip, together with every survivor to its left and the survivor
+itself. That’s i earlier survivors, the gap, and one more, all at once, in S pennies: the
+gap behind the i-th survivor from the left holds at most S − i − 1 squares. The gaps
+are at most S, S − 1, . . . , 1 wide, and they add to S(S + 1)/2. And a schedule with
+exactly those gaps exists, so the count is exact. Richard Král’ovič found this number
+in 2004 as the length his construction reaches at that pace, in a game where the run
+must also clean up after itself; that it is exact, I haven’t seen.
+    Now let the pace-two run pay marks. A mark lets a penny come off with its left
+neighbour gone, so a gap can be emptied in several runs instead of one, from the
+right each time. Each run that gets emptied early leaves its right-hand neighbour
 with no penny to its left for good, and that neighbour will have to be lifted: one
 mark per run. And a run emptied for free sits whole on the strip while its first penny
 comes off, beside the survivors to its left: at most S − i − 1 squares each. So a mark
 can lengthen the gap behind the i-th survivor by at most S − i − 1 squares, and the
 most it ever buys is in the first gap: S − 1 squares. The pace-two wall with M marks
 is exactly
-                                         S ( S + 1)
-                        Nlin (S, M ) =              + (S − 1) M,
-                                              2
+                                          S ( S + 1)
+                          Nlin (S, M ) =             + (S − 1) M,
+                                               2
 and the schedule that reaches it spends every mark in the first gap. With three
 pennies and one mark: on 1, 2, 3; take 2 off, 4 on; take 1 off, 5 on; take 4 off, 6 on;
 lift 3, the mark, 7 on; take 6 off, 8 on. Thirteen ticks to square 8, two a square, and
@@ -10963,30 +10982,33 @@ Turing’s pace in S registers must pay
                               M ≥
                                              S−1
 merges: past the first few squares, one merge every S − 1 steps, whatever the
-program. Two registers, a merge a step:    √ that’s Turing. To pay nothing at full
+program. Two registers, a merge a step:   √ that’s Turing. To pay nothing at full
 pace you need S(S + 1)/2 ≥ N, about 2N registers: a thousand steps at full
 pace with no merge takes forty-five registers, a million takes fourteen hundred and
-fourteen. Král’ovič had the shape of that last fact, that about n1/k pebbles give a
-clean linear-time run for each k; the exact wall, and what each mark adds to it, is
-new here.
-   Between Turing’s pace and no clock at all, the frontier is a staircase. Past the
-pace-two wall each new square costs four ticks for a stretch, then six, then eight,
-up to 2(S − 1) for the last square before the wall of the room law. For five pennies
-and no marks: two ticks a square to 15, four to 25, six to 28, eight to 30, ten for 31.
-The search found the whole staircase for up to six pennies, and the check that goes
-with this chapter holds the small cases, but I have no proof of its shape beyond the
-two walls, and the ledger says so. One more thing the search found that I’d have bet
-against. Bennett’s thirteen moves for three pennies are the fewest. His recipe for S
-pennies takes (3S − 1)/2 moves to reach the wall, and from four pennies on that is
-no longer the fewest: 38 beats 40, 109 beats 121, 302 beats 364. Emanuel Knill saw
-this in 1995 and wrote the exact recursion for the cheapest clean reach; the growth
-rate of that cheapest crawl, about N 1.33 against Bennett’s N 1.58 , was pinned down
-by Tetsuo Yokoyama in 2026. So when this book has said that Bennett’s machine
-crawls, the crawl is real but slower than Bennett’s own schedule needs.
 284   22 Time, space and the toll
 
 
+               fourteen. Král’ovič had the shape of that last fact, that about n1/k pebbles give a
+               clean linear-time run for each k; the exact wall, and what each mark adds to it, is
+               new here.
+                  Between Turing’s pace and no clock at all, the frontier is a staircase. Past the
+               pace-two wall each new square costs four ticks for a stretch, then six, then eight,
+               up to 2(S − 1) for the last square before the wall of the room law. For five pennies
+               and no marks: two ticks a square to 15, four to 25, six to 28, eight to 30, ten for 31.
+               The search found the whole staircase for up to six pennies, and the check that goes
+               with this chapter holds the small cases, but I have no proof of its shape beyond the
+               two walls, and the ledger says so. One more thing the search found that I’d have bet
+               against. Bennett’s thirteen moves for three pennies are the fewest. His recipe for S
+               pennies takes (3S − 1)/2 moves to reach the wall, and from four pennies on that is
+               no longer the fewest: 38 beats 40, 109 beats 121, 302 beats 364. Emanuel Knill saw
+               this in 1995 and wrote the exact recursion for the cheapest clean reach; the growth
+               rate of that cheapest crawl, about N 1.33 against Bennett’s N 1.58 , was pinned down
+               by Tetsuo Yokoyama in 2026. So when this book has said that Bennett’s machine
+               crawls, the crawl is real but slower than Bennett’s own schedule needs.
+
+
                22.6 A chain inside any computation
+
                The strip is a chain, and most computations aren’t. But every computation has
                chains in it, and the law reaches every one of them. Take any dependency graph:
                steps, each needing some earlier steps. Play the penny game on it with the natural
@@ -10999,7 +11021,7 @@ crawls, the crawl is real but slower than Bennett’s own schedule needs.
                of N steps obeys both walls above, with S the total number of registers: at least
                ⌈( N − 2S + 1)/2S−2 ⌉ merges however slow it runs, and one merge per S − 1 steps
                at Turing’s pace.
-                   That’s a hash chain, a counter, a pseudorandom stream, any iterated function,
+                  That’s a hash chain, a counter, a pseudorandom stream, any iterated function,
                any chain of blocks each of which names the one before it. A million-link hash chain
                held in ten registers pays at least 3,903 merges however long it takes, and at full
                pace at least 111,105, one every nine links. Erik Demaine, Jayson Lynch, Geronimo
@@ -11007,31 +11029,32 @@ crawls, the crawl is real but slower than Bennett’s own schedule needs.
                model, where an instruction is charged the bits it destroys and nothing else; they
                called it the major open direction. For the chain, this is the answer: a merge of a
                w-bit register destroys w bits, so the chain’s energy in their units is at least w times
-               the floor above, and under the premise of chapter twenty, with the three conditions
-               named there, at least kT ln 2 of heat for each of those bits. A million-link chain of
-               256-bit hashes in ten registers gives off at least a million bits’ worth of heat, about
-               three femtojoules at room temperature, however it’s scheduled. That isn’t much. It
-               is the first floor in this book that stands on a whole algorithm rather than one reset,
-               and it grows with the run.
-                   Where the law says nothing I should say so. Demaine and his coauthors also
-               named the fast Fourier transform, and sorting networks are the other graph everyone
-               draws. Both are wide and shallow: an N-point transform is log2 N layers deep, so
-               its longest path is short and the strip law barely bites. The search bears that out.
-               On the eight-point transform, four pennies produce every output in turn without a
-               single mark, and holding all eight outputs at once is impossible with nine pennies
-               however many marks you pay and free with ten. What those graphs cost is width,
-               not length, and the law of this chapter is a law about length. A law of width would
-               need a different game, and I don’t have it.
                                                                 22.7 Found, chosen, and what’s left   285
+
+
+the floor above, and under the premise of chapter twenty, with the three conditions
+named there, at least kT ln 2 of heat for each of those bits. A million-link chain of
+256-bit hashes in ten registers gives off at least a million bits’ worth of heat, about
+three femtojoules at room temperature, however it’s scheduled. That isn’t much. It
+is the first floor in this book that stands on a whole algorithm rather than one reset,
+and it grows with the run.
+    Where the law says nothing I should say so. Demaine and his coauthors also
+named the fast Fourier transform, and sorting networks are the other graph everyone
+draws. Both are wide and shallow: an N-point transform is log2 N layers deep, so
+its longest path is short and the strip law barely bites. The search bears that out.
+On the eight-point transform, four pennies produce every output in turn without a
+single mark, and holding all eight outputs at once is impossible with nine pennies
+however many marks you pay and free with ten. What those graphs cost is width,
+not length, and the law of this chapter is a law about length. A law of width would
+need a different game, and I don’t have it.
 
 
 22.7 Found, chosen, and what’s left
 Found: the two walls, with the exact price of a mark at each, and the floor of 2N − S
-ticks. The certificate behind the first wall is Li, Tromp and Vitányi’s with credit
-added. That a merge adds one credit is proved in the math spec; that a free move
-adds none is proved there in every case but one, which is checked by machine on
-every small game and stated as what’s left. In Coq the wall with marks is proved for
-up to four pennies, and the search holds it to six. The second wall is the chairs, run
+ticks. The ceiling of the first wall is the wall number: a number read off the board
+that free moves leave alone and a mark moves by at most 2S−2 . It’s proved in the
+math spec and in Coq for every number of pennies and every number of marks, and
+the search agrees as far as it goes, to six pennies. The second wall is the chairs, run
 on the survivors’ gaps.
     Chosen: what a tick is, one move of any kind; what a merge is on a graph, a
 lift with any input missing; that square 0 is free. Change the first and the staircase
@@ -11039,8 +11062,7 @@ changes but not the walls. Change the third and every count shifts by one.
     Cited: Bennett’s recursion and its wall, Li, Tromp and Vitányi’s proof and their
 erasure strategy, Král’ovič’s linear-time construction, Knill’s recursion and Yokoyama’s
 exponent, Demaine, Lynch, Mirano and Tyagi’s model and their question.
-    Left open: the one case of the credit argument, which the search holds and no
-proof does yet; the shape of the staircase between the walls, which the search gives
+    Left open: the shape of the staircase between the walls, which the search gives
 and no proof does; and any law for the wide graphs. What’s in hand is the law a
 sharp reader asked for at the top: for a chain of N steps in S registers, the toll is a
 quantity you can compute before you write the program, and it trades against time
@@ -12220,10 +12242,10 @@ around it, leaks over it at some rate, however slow      rate)
                 nothing on square k minus 1 it is a merge that costs
                 a mark; square 0 is held for free and every move is
                 a tick
-                                                                                      23.7 The ledger   313
+                                                                                       23.7 The ledger   313
 
 
-Claim                                                 Kind                      Chapter
+Claim                                                  Kind                      Chapter
 With S pennies and no marks the farthest square is cited (Bennett’s strategy, 22
 2 to the S minus 1, and at the wall the pennies sit at 1989, and the 1998
 the halvings                                            ceiling of Li, Tromp and
@@ -12231,32 +12253,26 @@ the halvings                                            ceiling of Li, Tromp and
                                                         pebble game paper);
                                                         shown again on the
                                                         page
-With two or more pennies and M marks the farthest shown for up to four           22
-square is exactly 2 to the S minus 1 plus M times 2 pennies in Coq and six
-to the S minus 2: every mark buys 2 to the S minus by search; the strategy
-2 squares and no mark buys more; one penny              for every S and M; the
-reaches square 1 whatever the marks                     ceiling for every S
-                                                        argued in the math spec
-                                                        up to one case, stated
-                                                        there and checked by
-                                                        machine
+With two or more pennies and M marks the farthest shown; the strategy and 22
+square is exactly 2 to the S minus 1 plus M times 2 the ceiling for every S
+to the S minus 2: every mark buys 2 to the S minus and M, in the math spec
+2 squares and no mark buys more; one penny              and in Coq
+reaches square 1 whatever the marks
 A chain of N dependent steps run in S registers, S at shown, as a reading of 22
 least 2, pays at least the ceiling of (N minus 2 to the the wall
 S plus 1) over 2 to the S minus 2 merges, however
 it is scheduled
-A configuration reached with M marks has a credit argued in the math spec 22
-certificate of at most M credits: placing beside a      in every case but one,
-held square adds none, lifting with nothing beside it which is stated there;
-adds exactly one, and taking off beside a held          all three facts checked
-square adds none                                        by machine on every
-                                                        configuration with up
-                                                        to six pennies on a
-                                                        short strip
-Every run that reaches square N takes at least 2N       shown                    22
+Every board of up to S pennies has a wall number, shown                           22
+read off its pinned pennies from the far end back,
+that is never less than its farthest penny, that a
+placement or a free removal leaves unchanged, and
+that taking off any one penny raises by at most 2 to
+the S minus 2
+Every run that reaches square N takes at least 2N       shown                     22
 minus S ticks, and one that takes exactly that places
 every square once, in order, and removes exactly N
 minus S pennies
-At two ticks a square the farthest square is exactly shown                       22
+At two ticks a square the farthest square is exactly shown                        22
 S(S + 1)/2 plus (S minus 1)M: the gap behind the
 i-th survivor is at most S minus i squares wide, and
 a mark lengthens it by at most S minus i minus 1
@@ -12265,17 +12281,17 @@ at least 2, pays at least the ceiling of (N minus S(S the wall at that pace
 + 1)/2) over (S minus 1) merges, one every S
 minus 1 steps past the first few, and none when S(S
 + 1)/2 is at least N
+Between the two walls the frontier is a staircase       checked in code for up 22
+whose squares cost 4, 6 and so on up to 2(S minus to six pennies; the
+1) ticks in turn, and Bennett’s (3 to the S minus       recursion and the
+1)/2 ticks to the wall are the fewest for three         growth rate cited (Knill;
+pennies and not from four on                            Yokoyama); nothing
+                                                        argued in general
 314   23 What’s shown, what’s chosen, what’s argued
 
 
-                Claim                                                   Kind                     Chapter
-                Between the two walls the frontier is a staircase       checked in code for up 22
-                whose squares cost 4, 6 and so on up to 2(S minus       to six pennies; the
-                1) ticks in turn, and Bennett’s (3 to the S minus       recursion and the
-                1)/2 ticks to the wall are the fewest for three         growth rate cited (Knill;
-                pennies and not from four on                            Yokoyama); nothing
-                                                                        argued in general
-                A play on any dependency graph, read along one          shown                     22
+                Claim                                                   Kind                    Chapter
+                A play on any dependency graph, read along one          shown                   22
                 directed path, is a play of the strip game with no
                 more pennies and no more marks, so both walls
                 hold along every path of every computation
@@ -12292,16 +12308,16 @@ minus 1 steps past the first few, and none when S(S
                 Turing’s model lets a table rub out or print any        shown                    0, 23
                 mark on its tape; nothing in the model makes a
                 mark hold
-                Turing’s own machines keep a record that never          cited (Turing); the      0, 1, 14,
-                goes back: by how he wrote his tables, the figures      reading is mine          23
+                Turing’s own machines keep a record that never          cited (Turing); the     0, 1, 14,
+                goes back: by how he wrote his tables, the figures      reading is mine         23
                 sit on every other square with only the rough notes
                 liable to erasure, and by his definition the sequence
                 computed is the figures printed, in order; neither is
                 held by the step, and neither costs anything
-                Every machine that steps is a Thiele machine with       shown                    0, 4, 23
+                Every machine that steps is a Thiele machine with       shown                   0, 4, 23
                 its record covered and the price of settling set to
                 zero
-                Beside any machine, a record in any order with          shown                    23
+                Beside any machine, a record in any order with          shown                   23
                 checks that look at the machine, a raise that never
                 lowers the record and a price of at least one on any
                 check that can raise it make a Thiele machine, as

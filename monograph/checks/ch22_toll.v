@@ -1439,7 +1439,504 @@ Qed.
 
 
 (* ------------------------------------------------------------------ *)
-(* Part 10. The linear-time law in one statement.                      *)
+(* Part 10. The ceiling for every number of pebbles.                   *)
+(* A configuration is read from its largest square down.  A pebble is  *)
+(* pinned when the pebbles below it, with one pebble fewer in hand,    *)
+(* cannot walk back up to the square on its left without a merge.      *)
+(* [pinned p d] lists the pinned pebbles of the descending list d      *)
+(* under a budget of p pebbles, and [free_reach p d] is the square     *)
+(* that budget reaches from d by free moves.  The wall number built    *)
+(* from them is unchanged by a placement or a free removal and rises   *)
+(* by at most 2^(sp-2) at a merge.                                     *)
+(* ------------------------------------------------------------------ *)
+
+Lemma pow2_mono : forall a b, a <= b -> 2 ^ a <= 2 ^ b.
+Proof. intros a b H; apply Nat.pow_le_mono_r; lia. Qed.
+
+Definition free_reach_of (p : nat) (C : list nat) : nat :=
+  match C with
+  | [] => 2 ^ p - 1
+  | c :: T => c + 2 ^ (p - S (length T)) - 1
+  end.
+
+Fixpoint pinned (p : nat) (d : list nat) {struct d} : list nat :=
+  match d with
+  | [] => []
+  | a :: d' =>
+      if a - 1 <=? free_reach_of (pred p) (pinned (pred p) d')
+      then pinned p d'
+      else a :: pinned (pred p) d'
+  end.
+
+Definition free_reach (p : nat) (d : list nat) : nat := free_reach_of p (pinned p d).
+
+Lemma pinned_cons : forall p a d,
+  pinned p (a :: d) =
+  if a - 1 <=? free_reach (pred p) d then pinned p d else a :: pinned (pred p) d.
+Proof. reflexivity. Qed.
+
+Lemma pinned_drop : forall p a d, a - 1 <= free_reach (pred p) d ->
+  pinned p (a :: d) = pinned p d.
+Proof. intros p a d H. rewrite pinned_cons. apply Nat.leb_le in H. rewrite H. reflexivity. Qed.
+
+Lemma pinned_pin : forall p a d, free_reach (pred p) d < a - 1 ->
+  pinned p (a :: d) = a :: pinned (pred p) d.
+Proof. intros p a d H. rewrite pinned_cons. apply Nat.leb_gt in H. rewrite H. reflexivity. Qed.
+
+Lemma free_reach_drop : forall p a d, a - 1 <= free_reach (pred p) d ->
+  free_reach p (a :: d) = free_reach p d.
+Proof. intros p a d H. unfold free_reach. rewrite (pinned_drop p a d H). reflexivity. Qed.
+
+Lemma free_reach_pin : forall p a d, free_reach (pred p) d < a - 1 ->
+  free_reach p (a :: d) = a + 2 ^ (p - S (length (pinned (pred p) d))) - 1.
+Proof. intros p a d H. unfold free_reach. rewrite (pinned_pin p a d H). reflexivity. Qed.
+
+Lemma free_reach_empty : forall p d, pinned p d = [] -> free_reach p d = 2 ^ p - 1.
+Proof. intros p d H. unfold free_reach. rewrite H. reflexivity. Qed.
+
+Lemma free_reach_pinned : forall p d c T, pinned p d = c :: T ->
+  free_reach p d = c + 2 ^ (p - S (length T)) - 1.
+Proof. intros p d c T H. unfold free_reach. rewrite H. reflexivity. Qed.
+
+Lemma pinned_in : forall d p x, In x (pinned p d) -> In x d.
+Proof.
+  induction d as [|a d IH]; intros p x H; [exact H|].
+  rewrite pinned_cons in H. destruct (a - 1 <=? free_reach (pred p) d).
+  - right. eapply IH. eassumption.
+  - destruct H as [H|H]; [left; exact H|right; eapply IH; eassumption].
+Qed.
+
+Lemma pinned_length : forall d p, length (pinned p d) <= length d.
+Proof.
+  induction d as [|a d IH]; intros p; [simpl; lia|].
+  rewrite pinned_cons. destruct (a - 1 <=? free_reach (pred p) d).
+  - specialize (IH p). simpl. lia.
+  - specialize (IH (pred p)). simpl. lia.
+Qed.
+
+(* One more pebble in hand reaches farther, by at least the last
+   doubling, and pins no more pebbles. *)
+Lemma free_reach_grows : forall d p, length d <= p ->
+  free_reach p d + 2 ^ (p - length (pinned p d)) <= free_reach (S p) d /\
+  length (pinned (S p) d) <= length (pinned p d).
+Proof.
+  induction d as [|a d IH]; intros p Hl.
+  - unfold free_reach. simpl. rewrite Nat.sub_0_r. pose proof (pow2_pos p). lia.
+  - simpl in Hl. destruct p as [|p]; [lia|].
+    assert (Hl' : length d <= p) by lia.
+    destruct (IH p Hl') as [IH1 IH2].
+    destruct (IH (S p)) as [IH3 IH4]; [lia|].
+    pose proof (pinned_length d p) as Hlen.
+    assert (Hpow : 2 ^ (p - length (pinned p d)) + 2 ^ (p - length (pinned p d))
+                   <= 2 ^ (S p - length (pinned (S p) d))).
+    { rewrite <- pow2_succ. apply pow2_mono. lia. }
+    destruct (le_gt_dec (a - 1) (free_reach p d)) as [Hlo|Hlo].
+    + assert (Hhi : a - 1 <= free_reach (S p) d) by lia.
+      rewrite (pinned_drop (S p) a d Hlo), (pinned_drop (S (S p)) a d Hhi),
+              (free_reach_drop (S p) a d Hlo), (free_reach_drop (S (S p)) a d Hhi).
+      split; assumption.
+    + destruct (le_gt_dec (a - 1) (free_reach (S p) d)) as [Hhi|Hhi].
+      * rewrite (pinned_pin (S p) a d Hlo), (pinned_drop (S (S p)) a d Hhi),
+                (free_reach_pin (S p) a d Hlo), (free_reach_drop (S (S p)) a d Hhi).
+        cbn [Nat.pred length]. rewrite !Nat.sub_succ. split; lia.
+      * rewrite (pinned_pin (S p) a d Hlo), (pinned_pin (S (S p)) a d Hhi),
+                (free_reach_pin (S p) a d Hlo), (free_reach_pin (S (S p)) a d Hhi).
+        cbn [Nat.pred length]. rewrite !Nat.sub_succ. split; lia.
+Qed.
+
+(* The free reach lies at or beyond every pebble on the board. *)
+Lemma free_reach_covers : forall d p x, length d <= p -> In x d -> x <= free_reach p d.
+Proof.
+  induction d as [|a d IH]; intros p x Hl Hin; [destruct Hin|].
+  simpl in Hl. destruct p as [|p]; [lia|].
+  destruct (le_gt_dec (a - 1) (free_reach p d)) as [Hd|Hd].
+  - rewrite (free_reach_drop (S p) a d Hd). destruct Hin as [<-|Hin].
+    + destruct (free_reach_grows d p) as [H _]; [lia|].
+      pose proof (pow2_pos (p - length (pinned p d))). lia.
+    + apply IH; [lia|assumption].
+  - rewrite (free_reach_pin (S p) a d Hd). cbn [Nat.pred]. rewrite Nat.sub_succ.
+    pose proof (pow2_pos (p - length (pinned p d))).
+    destruct Hin as [<-|Hin]; [lia|].
+    specialize (IH p x ltac:(lia) Hin). lia.
+Qed.
+
+(* A pebble whose left neighbour is covered is never pinned and changes
+   nothing above it: placements and free removals leave the pinned
+   pebbles as they were. *)
+Lemma a_free_pebble_pins_nothing : forall hi lo k p,
+  length (hi ++ lo) < p -> (k = 1 \/ In (k - 1) lo) ->
+  pinned p (hi ++ k :: lo) = pinned p (hi ++ lo).
+Proof.
+  induction hi as [|a hi IH]; intros lo k p Hl Hk.
+  - rewrite !app_nil_l in *. apply pinned_drop. destruct Hk as [-> | Hk]; [lia|].
+    apply free_reach_covers; [lia|assumption].
+  - rewrite <- !app_comm_cons in *. simpl in Hl. rewrite !pinned_cons. unfold free_reach.
+    rewrite (IH lo k p ltac:(lia) Hk), (IH lo k (pred p) ltac:(lia) Hk). reflexivity.
+Qed.
+
+(* Pebbles stacked above a board either all come off freely or the
+   highest pinned one is among them. *)
+Lemma pinned_app : forall R d p,
+  pinned p (R ++ d) = pinned p d \/
+  exists R1 c R2, R = R1 ++ c :: R2 /\
+    pinned p (R ++ d) = c :: pinned (pred p) (R2 ++ d) /\
+    free_reach (pred p) (R2 ++ d) < c - 1.
+Proof.
+  induction R as [|a R IH]; intros d p; [left; reflexivity|].
+  rewrite <- app_comm_cons.
+  destruct (le_gt_dec (a - 1) (free_reach (pred p) (R ++ d))) as [H|H].
+  - rewrite (pinned_drop p a _ H).
+    destruct (IH d p) as [E|(R1 & c & R2 & E1 & E2 & E3)].
+    + left. exact E.
+    + right. exists (a :: R1), c, R2. split; [rewrite E1; reflexivity|split; assumption].
+  - right. exists [], a, R. rewrite (pinned_pin p a _ H).
+    split; [reflexivity|split; [reflexivity|assumption]].
+Qed.
+
+(* The wall number of a board held with sp pebbles. *)
+Definition wall (sp : nat) (d : list nat) : nat :=
+  match pinned sp d with
+  | [] => 2 ^ sp - 1
+  | [c] => c + 2 ^ (sp - 1) - 1
+  | c :: _ :: _ => Nat.max (2 ^ sp - 1) (c + 2 ^ (sp - 2) - 1)
+  end.
+
+Lemma wall_single : forall sp d c, pinned sp d = [c] -> wall sp d = c + 2 ^ (sp - 1) - 1.
+Proof. intros sp d c H. unfold wall. rewrite H. reflexivity. Qed.
+
+Lemma pinned_single_far : forall d p c, length d <= p -> pinned p d = [c] ->
+  2 ^ (pred p) + 1 <= c.
+Proof.
+  induction d as [|a d IH]; intros p c Hl H; [discriminate|].
+  simpl in Hl. destruct (le_gt_dec (a - 1) (free_reach (pred p) d)) as [Hd|Hd].
+  - rewrite (pinned_drop p a d Hd) in H. apply IH; [lia|assumption].
+  - rewrite (pinned_pin p a d Hd) in H. injection H as Ha Hd'. subst a.
+    rewrite (free_reach_empty _ _ Hd') in Hd. pose proof (pow2_pos (pred p)). lia.
+Qed.
+
+Lemma wall_ge_base : forall sp d, 2 <= sp -> length d <= sp -> 2 ^ sp - 1 <= wall sp d.
+Proof.
+  intros sp d Hsp Hl. unfold wall. destruct (pinned sp d) as [|c [|c2 T]] eqn:E; [lia| |lia].
+  pose proof (pinned_single_far d sp c Hl E) as H.
+  destruct sp as [|sp]; [lia|]. simpl pred in H. replace (S sp - 1) with sp by lia.
+  rewrite pow2_succ. lia.
+Qed.
+
+Lemma wall_ge_head : forall sp d c T, 2 <= sp -> pinned sp d = c :: T ->
+  c + 2 ^ (sp - 2) - 1 <= wall sp d.
+Proof.
+  intros sp d c T Hsp E. unfold wall. rewrite E. destruct T as [|c2 T]; [|lia].
+  assert (2 ^ (sp - 2) <= 2 ^ (sp - 1)) by (apply pow2_mono; lia). lia.
+Qed.
+
+Lemma wall_ge_free_reach : forall sp d, free_reach sp d <= wall sp d.
+Proof.
+  intros sp d. unfold wall, free_reach. destruct (pinned sp d) as [|c [|c2 T]]; simpl.
+  - lia.
+  - lia.
+  - assert (2 ^ (sp - S (S (length T))) <= 2 ^ (sp - 2)) by (apply pow2_mono; lia). lia.
+Qed.
+
+Lemma wall_covers : forall sp d x, length d <= sp -> In x d -> x <= wall sp d.
+Proof.
+  intros sp d x Hl Hin. pose proof (free_reach_covers d sp x Hl Hin).
+  pose proof (wall_ge_free_reach sp d). lia.
+Qed.
+
+(* Descending boards. *)
+Definition dec (d : list nat) : Prop := StronglySorted (fun a b => b < a) d.
+
+Lemma dec_app : forall l1 l2, dec (l1 ++ l2) ->
+  dec l1 /\ dec l2 /\ (forall a b, In a l1 -> In b l2 -> b < a).
+Proof.
+  induction l1 as [|x l1 IH]; intros l2 H; simpl in H.
+  - repeat split; [constructor|assumption|intros a b []].
+  - apply StronglySorted_inv in H as [H Hf]. rewrite Forall_forall in Hf.
+    destruct (IH l2 H) as [H1 [H2 H3]]. repeat split; [|assumption|].
+    + constructor; [assumption|]. apply Forall_forall; intros y Hy; apply Hf, in_or_app; auto.
+    + intros a b [<-|Ha] Hb; [apply Hf, in_or_app; auto|auto].
+Qed.
+
+Lemma dec_snoc : forall l a, dec l -> (forall y, In y l -> a < y) -> dec (l ++ [a]).
+Proof.
+  induction l as [|x l IH]; intros a D H; simpl.
+  - constructor; constructor.
+  - apply StronglySorted_inv in D as [D Hf]. rewrite Forall_forall in Hf. constructor.
+    + apply IH; [assumption|intros y Hy; apply H; right; assumption].
+    + apply Forall_forall. intros y Hy. apply in_app_or in Hy.
+      destruct Hy as [Hy|[<-|[]]]; [apply Hf; assumption|apply H; left; reflexivity].
+Qed.
+
+Lemma dec_rev : forall c, StronglySorted lt c -> dec (rev c).
+Proof.
+  induction c as [|a c IH]; intros H; simpl; [constructor|].
+  apply StronglySorted_inv in H as [H Hf]. rewrite Forall_forall in Hf.
+  apply dec_snoc; [apply IH; assumption|].
+  intros y Hy. apply Hf. apply in_rev. assumption.
+Qed.
+
+(* Removing any one pebble raises the wall number by at most 2^(sp-2). *)
+Theorem a_removal_moves_the_wall_one_step : forall sp hi x lo, 2 <= sp ->
+  dec (hi ++ x :: lo) -> length (hi ++ x :: lo) <= sp ->
+  wall sp (hi ++ lo) <= wall sp (hi ++ x :: lo) + 2 ^ (sp - 2).
+Proof.
+  intros sp hi x lo Hsp Hdec Hlen.
+  destruct sp as [|[|s]]; [lia|lia|].
+  pose proof (wall_ge_base (S (S s)) _ Hsp Hlen) as Hbase.
+  assert (Hcov : forall y, In y (hi ++ x :: lo) -> y <= wall (S (S s)) (hi ++ x :: lo))
+    by (intros y Hy; apply wall_covers; assumption).
+  assert (Hsub : forall y, In y (hi ++ lo) -> In y (hi ++ x :: lo)).
+  { intros y Hy. apply in_app_or in Hy. apply in_or_app.
+    destruct Hy; [left|right; right]; assumption. }
+  replace (S (S s) - 2) with s by lia.
+  pose proof (pow2_pos s) as P0. pose proof (pow2_succ s) as P1.
+  pose proof (pow2_succ (S s)) as P2.
+  assert (Hhead : forall c T, pinned (S (S s)) (hi ++ x :: lo) = c :: T ->
+            forall c', c' <= c ->
+            c' + 2 ^ S s - 1 <= wall (S (S s)) (hi ++ x :: lo) + 2 ^ s).
+  { intros c T Ec c' Hc. pose proof (wall_ge_head (S (S s)) _ c T Hsp Ec) as Hw.
+    replace (S (S s) - 2) with s in Hw by lia. lia. }
+  unfold wall at 1.
+  destruct (pinned (S (S s)) (hi ++ lo)) as [|c' [|c2 T]] eqn:E.
+  - lia.
+  - (* one pinned pebble after the removal *)
+    replace (S (S s) - 1) with (S s) by lia.
+    destruct (pinned_app hi lo (S (S s))) as [E1|(R1 & c & R2 & Ehi & E1 & E2)].
+    + (* it lies below the removed pebble *)
+      rewrite E in E1. symmetry in E1.
+      assert (Hc'lo : In c' lo) by (apply (pinned_in lo (S (S s))); rewrite E1; left; reflexivity).
+      destruct (dec_app hi (x :: lo) Hdec) as (_ & Dxlo & Dcross).
+      apply StronglySorted_inv in Dxlo as [_ Dx]. rewrite Forall_forall in Dx.
+      destruct (pinned_app (hi ++ [x]) lo (S (S s))) as [E3|(Q1 & c & Q2 & EQ & E3 & _)];
+        rewrite <- app_assoc in E3; change ([x] ++ lo) with (x :: lo) in E3.
+      * apply (Hhead c' []); [rewrite E3; exact E1|lia].
+      * apply (Hhead c _ E3).
+        assert (Hc : In c (hi ++ [x])) by (rewrite EQ; apply in_or_app; right; left; reflexivity).
+        apply in_app_or in Hc. destruct Hc as [Hc|[<-|[]]].
+        -- pose proof (Dcross c c' Hc (or_intror Hc'lo)). lia.
+        -- pose proof (Dx c' Hc'lo). lia.
+    + (* it lies above the removed pebble *)
+      rewrite E in E1. injection E1 as Ec E1. subst c.
+      change (pred (S (S s))) with (S s) in *. symmetry in E1.
+      rewrite (free_reach_empty _ _ E1) in E2.
+      subst hi.
+      assert (Ed : (R1 ++ c' :: R2) ++ x :: lo = R1 ++ c' :: (R2 ++ x :: lo))
+        by (rewrite <- app_assoc; reflexivity).
+      rewrite Ed in *.
+      destruct (dec_app R1 (c' :: R2 ++ x :: lo) Hdec) as (_ & Dlow & Dcross).
+      destruct (pinned_app R1 (c' :: R2 ++ x :: lo) (S (S s)))
+        as [E3|(Q1 & r & Q2 & EQ & E3 & _)].
+      2: { apply (Hhead r _ E3).
+           assert (Hr : In r R1) by (rewrite EQ; apply in_or_app; right; left; reflexivity).
+           pose proof (Dcross r c' Hr (or_introl eq_refl)). lia. }
+      destruct (le_gt_dec (c' - 1) (free_reach (S s) (R2 ++ x :: lo))) as [Hb|Ha].
+      2: { apply (Hhead c' (pinned (S s) (R2 ++ x :: lo))); [|lia].
+           rewrite E3. apply (pinned_pin (S (S s))). exact Ha. }
+      rewrite (pinned_drop (S (S s)) c' _ Hb) in E3.
+      repeat (rewrite app_length in Hlen; simpl in Hlen).
+      assert (Hlen' : length (R2 ++ lo) <= S s) by (rewrite app_length; lia).
+      assert (HL' : forall y, In y (R2 ++ lo) -> y <= 2 ^ S s - 1).
+      { intros y Hy. rewrite <- (free_reach_empty (S s) (R2 ++ lo) E1).
+        apply free_reach_covers; assumption. }
+      destruct (le_gt_dec x (2 ^ S s)) as [Hx|Hx].
+      * (* the removed pebble is in the lower half *)
+        assert (HL : forall y, In y (R2 ++ x :: lo) -> y <= 2 ^ S s).
+        { intros y Hy. apply in_app_or in Hy. destruct Hy as [Hy|[<-|Hy]]; [|exact Hx|].
+          - specialize (HL' y (in_or_app _ _ _ (or_introl Hy))). lia.
+          - specialize (HL' y (in_or_app _ _ _ (or_intror Hy))). lia. }
+        destruct (pinned (S s) (R2 ++ x :: lo)) as [|m T'] eqn:EL.
+        -- rewrite (free_reach_empty _ _ EL) in Hb. lia.
+        -- rewrite (free_reach_pinned _ _ _ _ EL) in Hb.
+           assert (Hm : m <= 2 ^ S s)
+             by (apply HL, (pinned_in _ (S s)); rewrite EL; left; reflexivity).
+           assert (Hp : 2 ^ (S s - S (length T')) <= 2 ^ s) by (apply pow2_mono; lia).
+           lia.
+      * (* the removed pebble is in the upper half *)
+        destruct R2 as [|r R2].
+        2: { exfalso. assert (Hr : r <= 2 ^ S s - 1) by (apply HL'; left; reflexivity).
+             change (c' :: (r :: R2) ++ x :: lo) with ((c' :: r :: R2) ++ x :: lo) in Dlow.
+             destruct (dec_app _ _ Dlow) as (_ & _ & Dc).
+             pose proof (Dc r x (or_intror (or_introl eq_refl)) (or_introl eq_refl)). lia. }
+        change ([] ++ x :: lo) with (x :: lo) in *. change ([] ++ lo) with lo in *.
+        simpl in Hlen.
+        assert (Hpin : free_reach (S s) lo < x - 1) by (rewrite (free_reach_empty _ _ E1); lia).
+        rewrite (pinned_pin (S (S s)) x lo Hpin) in E3.
+        change (pred (S (S s))) with (S s) in E3. rewrite E1 in E3.
+        rewrite (wall_single _ _ _ E3). replace (S (S s) - 1) with (S s) by lia.
+        assert (Hlo : length lo <= s) by lia.
+        destruct (free_reach_grows lo s Hlo) as [G _].
+        rewrite (free_reach_empty _ _ E1) in G.
+        assert (Hpin2 : free_reach s lo < x - 1)
+          by (pose proof (pow2_pos (s - length (pinned s lo))); lia).
+        rewrite (free_reach_pin (S s) x lo Hpin2) in Hb.
+        assert (Hp : 2 ^ (S s - S (length (pinned (pred (S s)) lo))) <= 2 ^ s)
+          by (apply pow2_mono; lia).
+        lia.
+  - (* two or more pinned pebbles after the removal *)
+    replace (S (S s) - 2) with s by lia.
+    assert (Hc' : In c' (hi ++ lo))
+      by (apply (pinned_in _ (S (S s))); rewrite E; left; reflexivity).
+    pose proof (Hcov c' (Hsub c' Hc')). lia.
+Qed.
+
+(* Sorted insertion splits the board around the new square. *)
+Lemma ins_split : forall k c, StronglySorted lt c -> ~ In k c ->
+  exists A B, c = A ++ B /\ ins k c = A ++ k :: B /\
+    (forall y, In y A -> y < k) /\ (forall y, In y B -> k < y).
+Proof.
+  induction c as [|x r IH]; intros Hs Hn.
+  - exists [], []. repeat split; intros y [].
+  - apply StronglySorted_inv in Hs as [Hs Hf]. rewrite Forall_forall in Hf.
+    simpl. destruct (k <? x) eqn:E1.
+    + apply Nat.ltb_lt in E1. exists [], (x :: r). repeat split; [intros y []|].
+      intros y [<-|Hy]; [assumption|specialize (Hf y Hy); lia].
+    + apply Nat.ltb_ge in E1. destruct (k =? x) eqn:E2.
+      * apply Nat.eqb_eq in E2. exfalso. apply Hn. left. symmetry. assumption.
+      * apply Nat.eqb_neq in E2.
+        destruct (IH Hs) as (A & B & EA & EB & HA & HB); [intro; apply Hn; right; assumption|].
+        exists (x :: A), B. repeat split.
+        -- simpl. rewrite <- EA. reflexivity.
+        -- rewrite EB. reflexivity.
+        -- intros y [<-|Hy]; [lia|apply HA; assumption].
+        -- assumption.
+Qed.
+
+Lemma wall_place : forall sp c k, good sp c -> ~ In k c -> (k = 1 \/ In (k - 1) c) ->
+  length c < sp -> wall sp (rev (ins k c)) = wall sp (rev c).
+Proof.
+  intros sp c k [Hs [Hp Hl]] Hn Hk Hlt.
+  destruct (ins_split k c Hs Hn) as (A & B & EA & EB & HA & HB).
+  rewrite EB, EA, !rev_app_distr. simpl rev. rewrite <- app_assoc.
+  change ([k] ++ rev A) with (k :: rev A).
+  unfold wall. rewrite a_free_pebble_pins_nothing; [reflexivity| |].
+  - rewrite app_length, !rev_length. rewrite EA, app_length in Hlt. lia.
+  - destruct Hk as [Hk|Hk]; [left; assumption|right]. rewrite EA in Hk.
+    apply in_app_or in Hk. destruct Hk as [Hk|Hk]; [apply -> in_rev; assumption|].
+    specialize (HB _ Hk). lia.
+Qed.
+
+Lemma wall_unplace : forall sp c k, good sp c -> In k c -> (k = 1 \/ In (k - 1) c) ->
+  wall sp (rev (del k c)) = wall sp (rev c).
+Proof.
+  intros sp c k [Hs [Hp Hl]] Hin Hk.
+  destruct (in_split k c Hin) as (A & B & E). subst c.
+  destruct (ss_app_inv _ _ Hs) as (_ & HkB & _).
+  apply StronglySorted_inv in HkB as [_ HB]. rewrite Forall_forall in HB.
+  rewrite (del_split A k B Hs), !rev_app_distr. simpl rev. rewrite <- app_assoc.
+  change ([k] ++ rev A) with (k :: rev A).
+  unfold wall. rewrite a_free_pebble_pins_nothing; [reflexivity| |].
+  - rewrite app_length, !rev_length. rewrite app_length in Hl. simpl in Hl. lia.
+  - destruct Hk as [Hk|Hk]; [left; assumption|right].
+    apply in_app_or in Hk. destruct Hk as [Hk|[Hk|Hk]].
+    + apply -> in_rev; assumption.
+    + specialize (Hp k Hin). lia.
+    + specialize (HB _ Hk). lia.
+Qed.
+
+Lemma wall_merge : forall sp c k, 2 <= sp -> good sp c -> In k c ->
+  wall sp (rev (del k c)) <= wall sp (rev c) + 2 ^ (sp - 2).
+Proof.
+  intros sp c k Hsp [Hs [Hp Hl]] Hin.
+  destruct (in_split k c Hin) as (A & B & E). subst c.
+  pose proof (dec_rev _ Hs) as Hd. rewrite <- (rev_length (A ++ k :: B)) in Hl.
+  rewrite (del_split A k B Hs), !rev_app_distr. rewrite rev_app_distr in Hd, Hl.
+  simpl rev in *. rewrite <- app_assoc in *.
+  change ([k] ++ rev A) with (k :: rev A) in *.
+  apply a_removal_moves_the_wall_one_step; assumption.
+Qed.
+
+Lemma step_good : forall sp c c1 w, step sp c c1 w -> good sp c -> good sp c1.
+Proof.
+  intros sp c c1 w H Hg. destruct (step_mstep _ _ _ _ H) as [m Hm].
+  eapply mstep_good; eassumption.
+Qed.
+
+Lemma reach_good : forall sp c M c', reach sp c M c' -> good sp c -> good sp c'.
+Proof. intros sp c M c' H; induction H; eauto using step_good. Qed.
+
+(* A free move leaves the wall number alone; a merge moves it one step. *)
+Theorem a_move_moves_the_wall_by_its_toll : forall sp c c1 w, 2 <= sp ->
+  step sp c c1 w -> good sp c ->
+  wall sp (rev c1) <= wall sp (rev c) + w * 2 ^ (sp - 2).
+Proof.
+  intros sp c c1 w Hsp H Hg. destruct H.
+  - rewrite wall_place by assumption. lia.
+  - rewrite wall_unplace by assumption. lia.
+  - pose proof (wall_merge sp c k Hsp Hg H). lia.
+Qed.
+
+Lemma reach_wall : forall sp c M c', reach sp c M c' -> 2 <= sp -> good sp c ->
+  wall sp (rev c') <= wall sp (rev c) + M * 2 ^ (sp - 2).
+Proof.
+  intros sp c M c' H Hsp. induction H; intros Hg; [lia|].
+  pose proof (a_move_moves_the_wall_by_its_toll sp c c1 w Hsp H Hg).
+  specialize (IHreach (step_good _ _ _ _ H Hg)).
+  rewrite Nat.mul_add_distr_r. lia.
+Qed.
+
+(* The ceiling: no play with sp pebbles and M merges passes the wall. *)
+Theorem space_merge_upper_bound : forall sp M N, 2 <= sp -> reaches sp M N ->
+  N <= 2 ^ sp - 1 + M * 2 ^ (sp - 2).
+Proof.
+  intros sp M N Hsp (c' & Hr & Hin).
+  pose proof (reach_wall sp [] M c' Hr Hsp (good_empty sp)) as H.
+  destruct (reach_good _ _ _ _ Hr (good_empty sp)) as (_ & _ & Hl).
+  assert (HN : N <= wall sp (rev c')).
+  { apply wall_covers; [rewrite rev_length; assumption|apply -> in_rev; assumption]. }
+  change (wall sp (rev [])) with (2 ^ sp - 1) in H. lia.
+Qed.
+
+(* The space-merge law, for every number of pebbles from two up and
+   every number of merges. *)
+Theorem space_merge_law : forall sp M, 2 <= sp ->
+  reaches sp M (2 ^ sp - 1 + M * 2 ^ (sp - 2)) /\
+  (forall N, reaches sp M N -> N <= 2 ^ sp - 1 + M * 2 ^ (sp - 2)).
+Proof.
+  intros sp M Hsp. split.
+  - apply space_merge_lower_bound. assumption.
+  - intros N HN. apply space_merge_upper_bound; assumption.
+Qed.
+
+(* Spending fewer merges than the budget does not pass the wall either. *)
+Corollary space_merge_wall_within_budget : forall sp M M' N, 2 <= sp -> M' <= M ->
+  reaches sp M' N -> N <= 2 ^ sp - 1 + M * 2 ^ (sp - 2).
+Proof.
+  intros sp M M' N Hsp HM H. pose proof (space_merge_upper_bound sp M' N Hsp H).
+  assert (M' * 2 ^ (sp - 2) <= M * 2 ^ (sp - 2)) by (apply Nat.mul_le_mono_r; assumption).
+  lia.
+Qed.
+
+(* The least number of merges that reaches square N with sp pebbles. *)
+Corollary merges_needed : forall sp M N, 2 <= sp -> reaches sp M N ->
+  N - (2 ^ sp - 1) <= M * 2 ^ (sp - 2).
+Proof. intros sp M N Hsp H. pose proof (space_merge_upper_bound sp M N Hsp H). lia. Qed.
+
+(* One pebble alone reaches square one and never merges. *)
+Lemma one_pebble_step : forall c c1 w, step 1 c c1 w -> (c = [] \/ c = [1]) ->
+  (c1 = [] \/ c1 = [1]) /\ w = 0.
+Proof.
+  intros c c1 w H Hc. destruct H as [c k Hk Hn Hl Hlen|c k Hin Hl|c k Hin Hk Hn].
+  - destruct Hc as [-> | ->]; [|simpl in Hlen; lia].
+    destruct Hl as [-> | []]. split; [right; reflexivity|reflexivity].
+  - destruct Hc as [-> | ->]; [destruct Hin|]. destruct Hin as [<-|[]].
+    split; [left; reflexivity|reflexivity].
+  - destruct Hc as [-> | ->]; [destruct Hin|]. destruct Hin as [<-|[]]. lia.
+Qed.
+
+Theorem one_pebble_reaches_one_square : forall M N, reaches 1 M N -> N = 1 /\ M = 0.
+Proof.
+  intros M N (c' & Hr & Hin).
+  assert (H : forall c M c', reach 1 c M c' -> (c = [] \/ c = [1]) ->
+            (c' = [] \/ c' = [1]) /\ M = 0).
+  { clear. intros c M c' H. induction H; intros Hc; [split; [assumption|reflexivity]|].
+    destruct (one_pebble_step _ _ _ H Hc) as [Hc1 ->].
+    destruct (IHreach Hc1) as [Hc2 ->]. split; [assumption|reflexivity]. }
+  destruct (H _ _ _ Hr (or_introl eq_refl)) as [[-> | ->] ->]; [destruct Hin|].
+  destruct Hin as [<-|[]]. split; reflexivity.
+Qed.
+
+(* ------------------------------------------------------------------ *)
+(* Part 11. The linear-time law in one statement.                      *)
 (* ------------------------------------------------------------------ *)
 
 Theorem linear_time_law : forall sp M, 2 <= sp ->
@@ -1472,7 +1969,7 @@ Proof.
 Qed.
 
 (* ------------------------------------------------------------------ *)
-(* Part 11. The projection proposition.                                *)
+(* Part 12. The projection proposition.                                *)
 (* The game on a finite directed acyclic graph given by predecessor    *)
 (* lists.  Sources (nodes with no predecessor) are held for free and   *)
 (* never stored.  A directed path of non-source nodes v_1, ..., v_N    *)
@@ -1724,6 +2221,17 @@ Proof.
   specialize (Hup _ R); lia.
 Qed.
 
+(* With two or more pebbles and any number of merges the path inherits
+   the strip wall of Part 10. *)
+Theorem a_path_inherits_the_wall : forall sp ms M C' j, 2 <= sp ->
+  gplay sp [] ms M C' -> 1 <= j <= length path -> In (nth (j - 1) path 0) C' ->
+  j <= 2 ^ sp - 1 + M * 2 ^ (sp - 2).
+Proof.
+  intros sp ms M C' j Hsp H Hj Hin.
+  destruct (a_path_inherits_the_merge_wall _ _ _ _ _ H Hj Hin) as [M' [HM' R]].
+  exact (space_merge_wall_within_budget sp M M' j Hsp HM' R).
+Qed.
+
 End Projection.
 
 (* ------------------------------------------------------------------ *)
@@ -1757,7 +2265,18 @@ Print Assumptions space_merge_upper_bound_by_certificate.
 Print Assumptions space_merge_law_two_pebbles.
 Print Assumptions space_merge_law_three_pebbles.
 Print Assumptions space_merge_law_four_pebbles.
+Print Assumptions free_reach_grows.
+Print Assumptions free_reach_covers.
+Print Assumptions a_free_pebble_pins_nothing.
+Print Assumptions a_removal_moves_the_wall_one_step.
+Print Assumptions a_move_moves_the_wall_by_its_toll.
+Print Assumptions space_merge_upper_bound.
+Print Assumptions space_merge_law.
+Print Assumptions space_merge_wall_within_budget.
+Print Assumptions merges_needed.
+Print Assumptions one_pebble_reaches_one_square.
 Print Assumptions a_path_plays_the_strip.
 Print Assumptions a_path_inherits_the_merge_wall.
 Print Assumptions a_path_inherits_the_time_floor.
 Print Assumptions a_path_inherits_the_three_pebble_wall.
+Print Assumptions a_path_inherits_the_wall.

@@ -3529,7 +3529,146 @@ The rules are Li, Tromp and Vit\'anyi's reversible pebble game on a line, with t
 unplace are inverse to each other, so the configurations connected by them form classes, and within a class
 every configuration is reachable from every other without a mark.
 
-\begin{theorem}[The wall with marks]\label{spec:wall} \kind{shown for $S\le4$ in Coq and $S\le6$ by search; the strategy for every $S$ and $M$; the ceiling for every $S$ argued up to Lemma~\ref{spec:open-case}}
+\begin{definition}[Pinned pennies, free reach, wall number]\label{spec:pinned} \kind{chosen}
+Let $C$ be a configuration and $p\ge|C|$ a budget of pennies. The set $\operatorname{pin}_p(C)\subseteq C$ of
+\emph{pinned} pennies and the \emph{free reach} $\varphi_p(C)$ are defined together by recursion on $|C|$.
+Put $\operatorname{pin}_p(\emptyset)=\emptyset$ and $\varphi_p(\emptyset)=2^p-1$. For $C\neq\emptyset$ let
+$a=\max C$ and $C'=C\setminus\{a\}$. If $\varphi_{p-1}(C')\ge a-1$, the penny $a$ is \emph{loose} and
+\[
+\operatorname{pin}_p(C)=\operatorname{pin}_p(C'),\qquad \varphi_p(C)=\varphi_p(C').
+\]
+Otherwise $a$ is pinned and
+\[
+\operatorname{pin}_p(C)=\operatorname{pin}_{p-1}(C')\cup\{a\},\qquad
+\varphi_p(C)=a+2^{\,p-1-|\operatorname{pin}_{p-1}(C')|}-1 .
+\]
+For $S\ge2$ and $|C|\le S$, with $P=\operatorname{pin}_S(C)$, the \emph{wall number} of $C$ is
+\[
+W_S(C)=\begin{cases}
+2^S-1 & \text{if } P=\emptyset,\\
+c+2^{S-1}-1 & \text{if } P=\{c\},\\
+\max\bigl(2^S-1,\ \max P+2^{S-2}-1\bigr) & \text{if } |P|\ge2.
+\end{cases}
+\]
+\end{definition}
+
+The question asked of the top penny is whether the pennies below it, with one penny fewer in hand, can
+bring a penny back to the square on its left without a mark. A loose penny can be taken off for nothing and
+is forgotten; a pinned one stays and uses up one penny of the budget.
+
+\begin{lemma}[Reading the definition]\label{spec:pin-basic} \kind{shown}
+Let $p\ge|C|$, $P=\operatorname{pin}_p(C)$ and $q=|P|$.
+\begin{enumerate}
+\item[(i)] If $P=\emptyset$ then $\varphi_p(C)=2^p-1$; otherwise $\varphi_p(C)=\max P+2^{p-q}-1$.
+\item[(ii)] Let $D$ be a configuration and $R$ a set of squares, each larger than every element of $D$, with
+$|R\cup D|\le p$. Either $\operatorname{pin}_p(R\cup D)=\operatorname{pin}_p(D)$, or the largest pinned penny
+of $R\cup D$ is some $r\in R$; in the second case, with $R_r=\{y\in R:y<r\}$,
+$\operatorname{pin}_p(R\cup D)=\operatorname{pin}_{p-1}(R_r\cup D)\cup\{r\}$ and $\varphi_{p-1}(R_r\cup D)<r-1$.
+\item[(iii)] If $P=\{c\}$ then $c\ge 2^{p-1}+1$.
+\item[(iv)] For $S\ge2$ and $|C|\le S$: $W_S(C)\ge 2^S-1$, $W_S(C)\ge\varphi_S(C)$, and
+$W_S(C)\ge\max\operatorname{pin}_S(C)+2^{S-2}-1$ when $\operatorname{pin}_S(C)\neq\emptyset$.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+(i) Induct on $|C|$. A loose top penny changes neither side. A pinned top penny $a$ is the largest pinned
+penny, $q=|\operatorname{pin}_{p-1}(C')|+1$, and the definition reads $\varphi_p(C)=a+2^{p-q}-1$. (ii) Take the
+pennies of $R$ from the top. If all are loose the first alternative holds. Otherwise the first pinned one is
+$r$, and the definition applied to $r$ on top of $R_r\cup D$ is the second. (iii) By (ii) with $D=\emptyset$
+the penny $c$ is pinned on top of $L=\{y\in C:y<c\}$ with $\operatorname{pin}_{p-1}(L)=\emptyset$, so by (i)
+$2^{p-1}-1=\varphi_{p-1}(L)<c-1$. (iv) If $P=\emptyset$ then $W_S(C)=\varphi_S(C)=2^S-1$. If $P=\{c\}$ then
+$W_S(C)=\varphi_S(C)=c+2^{S-1}-1$, which is at least $2^S$ by (iii). If $|P|\ge2$ then
+$\varphi_S(C)=\max P+2^{S-q}-1\le\max P+2^{S-2}-1\le W_S(C)$.
+\end{proof}
+
+\begin{lemma}[One more penny in hand]\label{spec:pin-grow} \kind{shown}
+For $p\ge|C|$,
+\[
+\varphi_{p+1}(C)\;\ge\;\varphi_p(C)+2^{\,p-|\operatorname{pin}_p(C)|}
+\qquad\text{and}\qquad
+|\operatorname{pin}_{p+1}(C)|\;\le\;|\operatorname{pin}_p(C)| .
+\]
+Hence $\varphi_p(C)\ge x$ for every $x\in C$.
+\end{lemma}
+
+\begin{proof}
+Induct on $|C|$. For $C=\emptyset$, $2^{p+1}-1=(2^p-1)+2^p$. Otherwise let $a=\max C$, $C'=C\setminus\{a\}$ and
+$t=|\operatorname{pin}_{p-1}(C')|$. By induction $\varphi_{p-1}(C')<\varphi_p(C')$ and
+$|\operatorname{pin}_{p+1}(C')|\le|\operatorname{pin}_p(C')|\le t$. If $a-1\le\varphi_{p-1}(C')$, the penny $a$
+is loose under both budgets and the claim is the induction hypothesis for $C'$. If
+$\varphi_{p-1}(C')<a-1\le\varphi_p(C')$, it is pinned under $p$ and loose under $p+1$: then
+$|\operatorname{pin}_{p+1}(C)|=|\operatorname{pin}_{p+1}(C')|\le t<t+1=|\operatorname{pin}_p(C)|$, and
+\[
+\varphi_p(C)+2^{\,p-t-1}=(a-1)+2^{\,p-t}\le\varphi_p(C')+2^{\,p-|\operatorname{pin}_p(C')|}\le\varphi_{p+1}(C')=\varphi_{p+1}(C).
+\]
+If $\varphi_p(C')<a-1$, it is pinned under both:
+$|\operatorname{pin}_{p+1}(C)|=|\operatorname{pin}_p(C')|+1\le t+1=|\operatorname{pin}_p(C)|$, and
+$\varphi_{p+1}(C)=a+2^{\,p-|\operatorname{pin}_p(C')|}-1\ge a+2^{\,p-t}-1=\varphi_p(C)+2^{\,p-t-1}$.
+
+For the last claim induct again. If $a$ is loose, $\varphi_p(C)=\varphi_p(C')\ge\varphi_{p-1}(C')+1\ge a$, and
+$\varphi_p(C')$ is at least every element of $C'$. If $a$ is pinned, $\varphi_p(C)\ge a>\varphi_{p-1}(C')+1$,
+and $\varphi_{p-1}(C')$ is at least every element of $C'$.
+\end{proof}
+
+\begin{lemma}[A free move changes nothing]\label{spec:pin-free} \kind{shown}
+Let $k\notin C$ with $k=1$ or $k-1\in C$, and let $p\ge|C|+1$. Then
+$\operatorname{pin}_p(C\cup\{k\})=\operatorname{pin}_p(C)$ and $\varphi_p(C\cup\{k\})=\varphi_p(C)$. Hence for
+$|C|<S$ a placement of $k$ on $C$, and the unplacement that undoes it, leave $W_S$ unchanged.
+\end{lemma}
+
+\begin{proof}
+Induct on the number of pennies of $C$ above $k$. If there are none, $k$ is the top penny of $C\cup\{k\}$, and
+$k-1\le\varphi_{p-1}(C)$ because $k-1$ is $0$ or an element of $C$ and Lemma~\ref{spec:pin-grow} applies with
+budget $p-1\ge|C|$; so $k$ is loose. Otherwise let $a=\max C>k$ and $C'=C\setminus\{a\}$. The hypothesis holds
+for $C'$ with the budgets $p$ and $p-1$, so by induction the pinned sets and free reaches of $C'\cup\{k\}$ and
+of $C'$ agree under both. The definition, applied to $a$ on top of $C'\cup\{k\}$, asks the same question as
+for $a$ on top of $C'$ and returns the same pair.
+\end{proof}
+
+\begin{lemma}[A removal moves the wall number by one step at most]\label{spec:pin-merge} \kind{shown}
+Let $S\ge2$, $|C|\le S$ and $x\in C$. Then $W_S(C\setminus\{x\})\le W_S(C)+2^{S-2}$.
+\end{lemma}
+
+\begin{proof}
+Write $u=2^{S-2}$, $C'=C\setminus\{x\}$ and $P'=\operatorname{pin}_S(C')$. If $P'=\emptyset$ then
+$W_S(C')=2^S-1\le W_S(C)$. If $|P'|\ge2$ then $\max P'\in C$, so
+$\max P'\le\varphi_S(C)\le W_S(C)$ by Lemmas~\ref{spec:pin-grow} and~\ref{spec:pin-basic}(iv), and
+$W_S(C')\le\max(2^S-1,\,W_S(C)+u-1)\le W_S(C)+u$.
+
+Let $P'=\{c\}$, so that $W_S(C')=c+2u-1$; it is to be shown that $W_S(C)\ge c+u-1$. By
+Lemma~\ref{spec:pin-basic}(iv) this holds whenever
+\[
+\operatorname{pin}_S(C)\neq\emptyset\quad\text{and}\quad\max\operatorname{pin}_S(C)\ge c. \tag{$*$}
+\]
+Let $L'=\{y\in C':y<c\}$. By Lemma~\ref{spec:pin-basic}(ii) and (i), $c$ is pinned on top of $L'$,
+$\operatorname{pin}_{S-1}(L')=\emptyset$ and $\varphi_{S-1}(L')=2^{S-1}-1<c-1$.
+
+\emph{Case $x>c$.} The part of $C$ up to $c$ is $L'\cup\{c\}$, with $\operatorname{pin}_S(L'\cup\{c\})=\{c\}$.
+Stack the pennies of $C$ above $c$ on it: by Lemma~\ref{spec:pin-basic}(ii) the largest pinned penny of $C$
+is $c$ or one of them, which is $(*)$.
+
+\emph{Case $x<c$.} Put $L=L'\cup\{x\}$. If $\varphi_{S-1}(L)<c-1$ then $c$ is pinned on top of $L$, and
+stacking the rest of $C$ gives $(*)$ again. Otherwise
+\[
+c-1\le\varphi_{S-1}(L)\quad\text{and}\quad\operatorname{pin}_S(L\cup\{c\})=\operatorname{pin}_S(L). \tag{$\dagger$}
+\]
+By Lemma~\ref{spec:pin-grow} every element of $L'$ is at most $\varphi_{S-1}(L')=2^{S-1}-1$.
+
+If $x\le 2^{S-1}$, every element of $L$ is at most $2^{S-1}$. The set $\operatorname{pin}_{S-1}(L)$ is not
+empty, since otherwise $\varphi_{S-1}(L)=2^{S-1}-1<c-1$ against $(\dagger)$. With $t\ge1$ elements, the largest
+at most $2^{S-1}$, it gives $\varphi_{S-1}(L)\le 2^{S-1}+2^{S-1-t}-1\le 2^{S-1}+u-1$, so $c\le 2^{S-1}+u$ by
+$(\dagger)$, and $W_S(C')=c+2u-1\le 2^S-1+u\le W_S(C)+u$.
+
+If $x>2^{S-1}$, then $x$ is the top penny of $L$ and $x-1\ge 2^{S-1}>\varphi_{S-1}(L')$, so
+$\operatorname{pin}_S(L)=\operatorname{pin}_{S-1}(L')\cup\{x\}=\{x\}$. Since $|L'|\le S-2$,
+Lemma~\ref{spec:pin-grow} gives $\varphi_{S-2}(L')<\varphi_{S-1}(L')\le x-1$, so $x$ is pinned on top of $L'$
+under the budget $S-1$ as well, $\varphi_{S-1}(L)=x+2^{S-1-t}-1$ with $t\ge1$, and $(\dagger)$ gives
+$c\le x+u$. By $(\dagger)$ again $\operatorname{pin}_S(L\cup\{c\})=\{x\}$. Stack the pennies of $C$ above $c$ on
+$L\cup\{c\}$. Either all of them are loose, $\operatorname{pin}_S(C)=\{x\}$ and
+$W_S(C)=x+2u-1\ge c+u-1$; or the largest pinned penny of $C$ is one of them, above $c$, and $(*)$ holds.
+\end{proof}
+
+\begin{theorem}[The wall with marks]\label{spec:wall} \kind{shown}
 For $S\ge2$ and $M\ge0$,
 \[
 N_{\max}(S,M)\;=\;2^S-1+M\cdot 2^{S-2},
@@ -3563,97 +3702,33 @@ $L(S-2,a')^{-1}$, legal because $L(S-2,a')$ is legal from $\{a'\}$; it leaves $\
 free. Play $L(S-1,a')$: the configuration is $\{a'\}\cup T_{S-1}(a')$ and square $a'+2^{S-1}-1$ is reached.
 After $M$ rounds the anchor is $2^{S-1}+M\,2^{S-2}$ and the square reached is $2^S-1+M\,2^{S-2}$.
 
-\emph{The ceiling.} Put $u=2^{S-2}$. For a configuration $C$ with $n$ pennies write $A(C)=2^{S-n}$, and for
-$v\in C$ let $l_C(v)$ be the nearest element of $C\cup\{0\}$ below $v$ and $g_C(v)=v-l_C(v)$ its \emph{gap}.
-Removing $v$ from $C$ \emph{costs} $c_C(v)=\max(0,\,g_C(v)-A(C))$, the excess of its gap over what the free
-pennies can bridge. A \emph{removal order} of $C$ takes its pennies off one at a time, each at the cost of the
-configuration it finds; so the allowance $A$ doubles at every step, and a gap grows exactly when its left
-neighbour goes. $\sigma(C)$ is the least total cost of a removal order of $C$, with $\sigma(\emptyset)=0$;
-equivalently $\sigma(C)=\min_{v\in C}\bigl[c_C(v)+\sigma(C\setminus\{v\})\bigr]$. Read $\sigma$ as the least
-credit, in squares, that a certificate of Li, Tromp and Vit\'anyi's kind needs when each penny may lean on a
-witness further than its allowance. Call $v$ \emph{free} in $C$ when $g_C(v)\le A(C)$. Four facts about
-$\sigma$ give the ceiling.
-
-(a) \emph{Placing beside a held square costs nothing.} If $x\notin C$, $x^-$ holds and $|C|<S$, then $x$ is free
-in $C\cup\{x\}$, and removing it first returns $C$: $\sigma(C\cup\{x\})\le\sigma(C)$.
-
-(b) \emph{Any removal costs at most $u$.} For $p\in C$, $\sigma(C\setminus\{p\})\le\sigma(C)+u$. Take an
-optimal order of $C$ and let $p$ go at step $k$ with allowance $A_k$ and gap $g_k$. Call $y$ an \emph{orphan}
-when it goes before $p$ with $p$ as its left neighbour at that moment. If there is no orphan, delete $p$ from
-the order: every earlier step keeps its gap and doubles its allowance, every later step is unchanged. Otherwise
-let $r$ be the nearest penny to the right of $p$ in $C$. Every orphan lies right of $p$; one that went while $r$
-was still there would have $r$, not $p$, as its left neighbour; so $r$ goes before $p$, at some step $a<k$ with
-allowance $A_a$, $r$ is an orphan, and every other orphan goes after $r$. Delete $p$ and move $r$ to $p$'s step.
-Steps before $r$'s old step keep their gaps and double their allowances. Steps between keep their allowances,
-and an orphan among them now has $r$, nearer than $p$, as its left neighbour. $r$ at $p$'s step has the
-allowance $A_k$ and, with $w$ the left neighbour $p$ had then, the gap $(r-p)+g_k\le A_a+c(r)+g_k$, so it costs
-at most $c(r)+c(p)+A_a$, and $A_a\le 2^{S-2}=u$ because $a\le n-1$. Later steps are unchanged.
-
-(c) \emph{Taking off a free penny never raises $\sigma$.} If $x$ is free in $C$ then
-$\sigma(C\setminus\{x\})\le\sigma(C)$. This is the one fact not proved in full here; its status is set out
-after the proof.
-
-(d) \emph{The chain bound.} $\max C\le 2^S-1+\sigma(C)$. In an optimal order, the largest penny goes with some
-gap $g$ and allowance $A_s$, so it lies within $A_s+c$ of its left neighbour then, which goes later at a larger
-allowance; follow left neighbours at their removal steps to the origin. The allowances met are distinct powers
-of two below $2^S$ and sum to at most $2^S-1$, and the costs met sum to at most $\sigma(C)$.
-
-Now let $\emptyset=C_0,\dots,C_T$ be a play with $M$ marks. By (a), (c) and (b), $\sigma(C_t)$ never rises on a
-place or an unplace and rises by at most $u$ on a merge, so $\sigma(C_T)\le Mu$, and by (d) every square reached
-is at most $2^S-1+Mu$.
+\emph{The ceiling.} Let $\emptyset=C_0,\dots,C_T$ be a play with $M$ marks. The empty board has
+$W_S(\emptyset)=2^S-1$. A placement adds a square $k$ with $k^-$ to a configuration with fewer than $S$
+pennies, and an unplacement is undone by such a placement, so by Lemma~\ref{spec:pin-free} neither changes
+$W_S$. A merge takes one penny off, so by Lemma~\ref{spec:pin-merge} it raises $W_S$ by at most $2^{S-2}$.
+Hence $W_S(C_t)\le 2^S-1+M\cdot2^{S-2}$ for every $t$, and by Lemmas~\ref{spec:pin-grow}
+and~\ref{spec:pin-basic}(iv) every $x\in C_t$ has $x\le\varphi_S(C_t)\le W_S(C_t)$.
 \end{proof}
 
 \argued{sec:toll-time-space}
 
-\begin{lemma}[What (c) needs]\label{spec:open-case} \kind{checked by machine, not proved}
-For every configuration $C$ and every $x\in C$ with $g_C(x)<2A(C)$,
-$\sigma(C\setminus\{x\})\le\sigma(C)+\max(0,\,g_C(x)-A(C))$.
-\end{lemma}
-
-\begin{remark}[Where (c) stands]\label{spec:c-status}
-Fact (c) is the case $g_C(x)\le A(C)$ of the lemma, and the lemma is what an induction on $|C|$ needs, because
-taking off a free penny's left neighbour leaves the penny with a gap that can reach twice the allowance. Write
-$A=A(C)$, $c=g_C(x)$, $l=l_C(x)$, $r$ the nearest penny right of $x$, and let $v$ be the first penny of an
-optimal order of $C$, so that $\sigma(C)=c_C(v)+\sigma(C\setminus\{v\})$ with the allowance doubled in
-$C\setminus\{v\}$. Four kinds of $v$ are settled by the inequality
-$\max(0,p+q-2A)\le\max(0,p-A)+\max(0,q-A)$ and the lemma for smaller configurations. If $v=x$ the cost
-drops by $c_C(x)$. If $v$ is neither neighbour of $x$, the gap of $x$ is unchanged, so $x$ is still free or
-nearly so in $C\setminus\{v\}$, the lemma there gives $\sigma(C\setminus\{v,x\})\le\sigma(C\setminus\{v\})+\max(0,c-2A)$
-with $c<2A$, and $v$ costs no more at the doubled allowance. If $v=r$, the same holds, and $r$ now costs
-$\max(0,g_C(r)+c-2A)\le\max(0,g_C(r)-A)+\max(0,c-A)$. If $v=l$ with $g_C(l)\le 2A$, the gap of $x$ in
-$C\setminus\{l\}$ is $g_C(l)+c<4A$, the lemma there allows $\max(0,g_C(l)+c-2A)$, and $l$ costs nothing at
-the doubled allowance. What remains is a configuration whose every optimal order begins with $l$ and
-$g_C(l)>2A$. That does happen when $x$ is not free: with $S=5$ the pennies $3,8,11,19$ have $A=2$, $x=11$
-has gap $3$, $l=8$ has gap $5$, and taking off $l$ first is the only cheapest start. It was never found with
-$x$ free. In the remaining case, running the optimal order with $l$ in the role of $x$ shows
-$\sigma(C\setminus\{x\})\le\sigma(C)-(g_C(l)-A)+cN$, where $N$ counts how often that order takes off the
-current right neighbour of $x$ before $x$; since $g_C(l)>2A$, the lemma follows whenever some optimal order
-has $N\le1$. Every such order found by search had $N=1$: all 34 remaining-case configurations for $S=5$ up to
-position 28, none for $S=6$ up to 22, and about three hundred random ones with up to seven pennies. A second reduction, over every allowance sequence that at least doubles from step to step, narrows the
-remaining case further: an optimal order that defeats the induction takes off every penny left of $x$ from
-right to left, then the single penny right of $x$, then $x$ last, and what is needed is that putting $x$ first
-is also optimal for it. For that shape it is proved: comparing the order with the $k$ orders that move one
-left penny to the very end shows, by induction from left to right, that each left gap is at most the next
-allowance, so the savings on the left pennies are at least the excess of $x$ over the allowance before $r$,
-while the extra cost of $r$ is at most that excess; and the same comparison proves (c) outright whenever at most one
-penny lies right of $x$, however the order interleaves. What is left in (c) is one case: an optimal order
-that takes off $x$ last, keeps $x$'s gap above the allowance at every step, and after its first left removal
-with a gap above twice the allowance takes off $x$'s current right neighbour two or more times. Moving $x$'s right neighbour to the very end instead settles (c)
-whenever that neighbour lies within the last allowance; so the case left needs every penny right of $x$ beyond
-the last allowance as well. Every search found no optimal order of that kind, exhaustively for up to six
-pennies on strips of forty squares and at random beyond; a proof that there is none, or that one more
-comparison beats it, would finish (c). The
-lemma itself holds in every configuration searched, for $S=3$ to position 20, $S=4$ to 26, $S=5$ to 32 and
-$S=6$ to 24; (c) alone, in the same ranges. The wall with marks is proved in Coq for two, three and four
-pennies by a closed certificate, independently of (c).
+\begin{remark}[The wall number]\label{spec:wall-number}
+This is the potential method of Proposition~\ref{spec:potential} with the wall number as the potential: free moves
+leave it alone and a mark adds at most $2^{S-2}$. The free reach is not such a potential on its own. With
+$S=3$ the board $\{2,4,6\}$ has all three pennies pinned and free reach $6$; lifting $4$ leaves $\{2,6\}$
+with one pinned penny and free reach $9$, a rise of $3$ for one mark, while the wall number goes from $7$ to
+$9$. The maximum in the third line of the definition is what absorbs the difference. The check beside the
+chapter confirms on every board of up to four pennies on a short strip that $\varphi_S(C)$ is the farthest
+square a play without marks reaches from $C$; the proof above does not use that reading.
 \end{remark}
 
 \begin{remark}\label{spec:wall-prior}
-With $M=0$ the theorem is Li, Tromp and Vit\'anyi's Corollary 2, and (a), (c) and (d) with every cost zero
-are their Theorem 1 and Corollary 1. Their $m$-erasure strategy reaches $(M+1)2^{S-2}$ while also removing
-every pebble; with the lift priced as here, the wall is $3\cdot2^{S-2}-1$ squares further for every $M$.
-The check beside the chapter plays every game for $S\le5$ and the marks it can afford, and a search while
-writing went to $S=6$ with one mark; none left the formula. Remark~\ref{spec:c-status} gives the search behind (c).
+With $M=0$ the theorem is Li, Tromp and Vit\'anyi's Corollary 2, which the ceiling above proves again by a
+different route. Their $m$-erasure strategy reaches $(M+1)2^{S-2}$ while also removing every pebble; with the
+lift priced as here, the wall is $3\cdot2^{S-2}-1$ squares further for every $M$. The check beside the
+chapter proves the theorem and Lemmas~\ref{spec:pin-grow}, \ref{spec:pin-free} and~\ref{spec:pin-merge} in
+Coq for every $S\ge2$ and every $M$, plays every game for $S\le5$ and the marks it can afford, and a search
+while writing went to $S=6$ with one mark; none left the formula.
 \end{remark}
 
 \begin{proposition}[Turing's pace]\label{spec:pace} \kind{shown}
