@@ -1472,6 +1472,261 @@ Proof.
 Qed.
 
 (* ------------------------------------------------------------------ *)
+(* Part 11. The projection proposition.                                *)
+(* The game on a finite directed acyclic graph given by predecessor    *)
+(* lists.  Sources (nodes with no predecessor) are held for free and   *)
+(* never stored.  A directed path of non-source nodes v_1, ..., v_N    *)
+(* (v_j is [nth (j - 1) path 0]) projects every graph play onto a      *)
+(* strip play, square j standing for v_j.                              *)
+(* ------------------------------------------------------------------ *)
+
+Section Projection.
+
+Variable preds : nat -> list nat.
+
+Definition covered (C : list nat) (u : nat) : Prop := preds u = [] \/ In u C.
+
+Inductive gmstep (sp : nat) : list nat -> move -> list nat -> nat -> Prop :=
+| gmstep_place : forall C v, preds v <> [] -> ~ In v C ->
+    (forall u, In u (preds v) -> covered C u) -> length C < sp ->
+    gmstep sp C (Place v) (v :: C) 0
+| gmstep_unplace : forall C v, In v C -> (forall u, In u (preds v) -> covered C u) ->
+    gmstep sp C (Unplace v) (del v C) 0
+| gmstep_merge : forall C v, In v C -> (exists u, In u (preds v) /\ ~ covered C u) ->
+    gmstep sp C (Merge v) (del v C) 1.
+
+Inductive gplay (sp : nat) : list nat -> list move -> nat -> list nat -> Prop :=
+| gplay_nil : forall C, gplay sp C [] 0 C
+| gplay_cons : forall C m C1 w ms M C2, gmstep sp C m C1 w -> gplay sp C1 ms M C2 ->
+    gplay sp C (m :: ms) (w + M) C2.
+
+Definition gvisits (sp : nat) (ms : list move) (x : nat) : Prop :=
+  exists ms1 ms2 M1 C1, ms = ms1 ++ ms2 /\ gplay sp [] ms1 M1 C1 /\ In x C1.
+
+Variable path : list nat.
+Hypothesis path_nodup : NoDup path.
+Hypothesis path_not_sources : forall v, In v path -> preds v <> [].
+Hypothesis path_linked : forall i, S i < length path ->
+  In (nth i path 0) (preds (nth (S i) path 0)).
+
+Definition proj (C : list nat) : list nat :=
+  filter (fun j => memb (nth (j - 1) path 0) C) (seq 1 (length path)).
+
+Lemma in_proj : forall C i,
+  In i (proj C) <-> 1 <= i <= length path /\ In (nth (i - 1) path 0) C.
+Proof.
+  intros C i; unfold proj; rewrite filter_In, in_seq, memb_spec; split;
+    intros [H1 H2]; split; auto; lia.
+Qed.
+
+Lemma seq_sorted : forall n a, StronglySorted lt (seq a n).
+Proof.
+  induction n as [|n IH]; intros a; simpl; constructor; auto.
+  apply Forall_forall; intros x Hx; apply in_seq in Hx; lia.
+Qed.
+
+Lemma proj_sorted : forall C, StronglySorted lt (proj C).
+Proof. intros C; apply sorted_filter, seq_sorted. Qed.
+
+Lemma proj_empty : proj [] = [].
+Proof.
+  unfold proj. generalize (seq 1 (length path)); intros l.
+  induction l; simpl; auto.
+Qed.
+
+Lemma path_index : forall i j, i < length path -> j < length path ->
+  nth i path 0 = nth j path 0 -> i = j.
+Proof. intros; apply (proj1 (NoDup_nth path 0) path_nodup); assumption. Qed.
+
+Lemma proj_same : forall C1 C2,
+  (forall u, In u path -> (In u C1 <-> In u C2)) -> proj C1 = proj C2.
+Proof.
+  intros C1 C2 H; apply sorted_ext; try apply proj_sorted.
+  intros i; rewrite !in_proj. split; intros [Hi Hn]; split; auto;
+    apply H; auto; apply nth_In; lia.
+Qed.
+
+Lemma map_nodup_inj : forall (f : nat -> nat) l, NoDup l ->
+  (forall x y, In x l -> In y l -> f x = f y -> x = y) -> NoDup (map f l).
+Proof.
+  intros f l Hl; induction Hl as [|x l Hx Hl IH]; intros Hinj; simpl; constructor.
+  - intros Hin; apply in_map_iff in Hin as [y [Hy Hyl]].
+    assert (y = x) by (apply Hinj; simpl; auto). subst; contradiction.
+  - apply IH; intros a b Ha Hb; apply Hinj; simpl; auto.
+Qed.
+
+Lemma proj_length : forall C, NoDup C -> length (proj C) <= length C.
+Proof.
+  intros C HC.
+  rewrite <- (map_length (fun j => nth (j - 1) path 0)).
+  apply NoDup_incl_length.
+  - apply map_nodup_inj.
+    + apply NoDup_filter, seq_NoDup.
+    + intros x y Hx Hy E. apply in_proj in Hx; apply in_proj in Hy.
+      assert (x - 1 = y - 1) by (apply path_index; [lia|lia|assumption]). lia.
+  - intros u Hu; apply in_map_iff in Hu as [j [<- Hj]]; apply in_proj in Hj; tauto.
+Qed.
+
+Lemma proj_cons : forall n C, n < length path ->
+  proj (nth n path 0 :: C) = ins (S n) (proj C).
+Proof.
+  intros n C Hn. apply sorted_ext; [apply proj_sorted|apply sorted_ins, proj_sorted|].
+  intros i; rewrite in_ins, !in_proj; simpl. split.
+  - intros [Hi [E|Hc]]; [left|right; auto].
+    assert (n = i - 1) by (apply path_index; [lia|lia|assumption]). lia.
+  - intros [->|[Hi Hc]]; [split; [lia|left; f_equal; lia]|auto].
+Qed.
+
+Lemma proj_del : forall n C, n < length path ->
+  proj (del (nth n path 0) C) = del (S n) (proj C).
+Proof.
+  intros n C Hn. apply sorted_ext; [apply proj_sorted|apply sorted_del, proj_sorted|].
+  intros i; rewrite in_del, !in_proj, in_del. split.
+  - intros [Hi [Hc Hne]]; split; [auto|]. intros ->; apply Hne; f_equal; lia.
+  - intros [[Hi Hc] Hne]; split; [auto|split; [auto|]].
+    intros E; apply path_index in E; [lia|lia|lia].
+Qed.
+
+Lemma gmstep_nodup : forall sp C m C1 w, gmstep sp C m C1 w -> NoDup C -> NoDup C1.
+Proof.
+  intros sp C m C1 w H HC; destruct H; [constructor; assumption|apply NoDup_filter; assumption..].
+Qed.
+
+(* A path node that is held in the graph game is held on the strip. *)
+Lemma linked_held : forall C n, S n < length path ->
+  covered C (nth n path 0) -> In (S n) (proj C).
+Proof.
+  intros C n Hn [Hs|Hc].
+  - exfalso; apply (path_not_sources (nth n path 0)); [apply nth_In; lia|assumption].
+  - apply in_proj; split; [lia|]. replace (S n - 1) with n by lia; assumption.
+Qed.
+
+Lemma gplay_nodup : forall sp C ms M C', gplay sp C ms M C' -> NoDup C -> NoDup C'.
+Proof. intros sp C ms M C' H; induction H; eauto using gmstep_nodup. Qed.
+
+Lemma gmstep_projects : forall sp C m C1 w, gmstep sp C m C1 w -> NoDup C ->
+  exists pms w', play sp (proj C) pms w' (proj C1) /\ w' <= w /\ length pms <= 1.
+Proof.
+  intros sp C m C1 w H HC.
+  assert (Hoff : forall v C', ~ In v path -> (forall u, u <> v -> (In u C' <-> In u C)) ->
+            exists pms w', play sp (proj C) pms w' (proj C') /\ w' <= w /\ length pms <= 1).
+  { intros v C' Hv HE. exists [], 0. rewrite (proj_same C' C); [split; [constructor|simpl; lia]|].
+    intros u Hu; apply HE; intros ->; contradiction. }
+  assert (Hj : forall n, n < length path -> In (S n) (proj C) <-> In (nth n path 0) C).
+  { intros n Hn; rewrite in_proj; replace (S n - 1) with n by lia; split; [tauto|split; [lia|auto]]. }
+  destruct H as [C v Hns Hn Hcov Hl|C v Hin Hcov|C v Hin Hex].
+  - destruct (in_dec Nat.eq_dec v path) as [Hp|Hp].
+    + destruct (In_nth _ _ 0 Hp) as [n [Hnl <-]].
+      exists [Place (S n)], 0. split; [|simpl; lia].
+      apply play_one, mstep_place_eq; [lia| | |pose proof (proj_length C HC); lia|apply proj_cons; auto].
+      * rewrite Hj; auto.
+      * destruct n as [|n]; [left; reflexivity|right; replace (S (S n) - 1) with (S n) by lia].
+        apply linked_held; [lia|]. apply Hcov, path_linked; lia.
+    + apply (Hoff v); auto. intros u Hu; simpl; split; [intros [E|E]; [congruence|auto]|auto].
+  - destruct (in_dec Nat.eq_dec v path) as [Hp|Hp].
+    + destruct (In_nth _ _ 0 Hp) as [n [Hnl <-]].
+      exists [Unplace (S n)], 0. split; [|simpl; lia].
+      apply play_one, mstep_unplace_eq; [rewrite Hj; auto| |apply proj_del; auto].
+      destruct n as [|n]; [left; reflexivity|right; replace (S (S n) - 1) with (S n) by lia].
+      apply linked_held; [lia|]. apply Hcov, path_linked; lia.
+    + apply (Hoff v); auto. intros u Hu; rewrite in_del; tauto.
+  - destruct (in_dec Nat.eq_dec v path) as [Hp|Hp].
+    + destruct (In_nth _ _ 0 Hp) as [n [Hnl <-]].
+      destruct (Nat.eq_dec n 0) as [->|Hn0].
+      * exists [Unplace 1], 0. split; [|simpl; lia].
+        apply play_one, mstep_unplace_eq; [rewrite Hj; auto|left; reflexivity|apply proj_del; auto].
+      * destruct (in_dec Nat.eq_dec n (proj C)) as [Hin'|Hout].
+        -- exists [Unplace (S n)], 0. split; [|simpl; lia].
+           apply play_one, mstep_unplace_eq; [rewrite Hj; auto| |apply proj_del; auto].
+           right; replace (S n - 1) with n by lia; exact Hin'.
+        -- exists [Merge (S n)], 1. split; [|simpl; lia].
+           apply play_one, mstep_merge_eq; [rewrite Hj; auto|lia| |apply proj_del; auto].
+           replace (S n - 1) with n by lia; exact Hout.
+    + apply (Hoff v); auto. intros u Hu; rewrite in_del; tauto.
+Qed.
+
+Theorem a_path_plays_the_strip : forall sp C ms M C', gplay sp C ms M C' -> NoDup C ->
+  exists pms M', play sp (proj C) pms M' (proj C') /\ M' <= M /\ length pms <= length ms.
+Proof.
+  intros sp C ms M C' H; induction H as [C|C m C1 w ms M C2 Hm Hp IH]; intros HC.
+  - exists [], 0; split; [constructor|simpl; lia].
+  - destruct (gmstep_projects _ _ _ _ _ Hm HC) as [p1 [w' [P1 [Hw Hl1]]]].
+    destruct (IH (gmstep_nodup _ _ _ _ _ Hm HC)) as [p2 [M' [P2 [HM Hl2]]]].
+    exists (p1 ++ p2), (w' + M'); split; [eapply play_app; eassumption|].
+    rewrite app_length; simpl; lia.
+Qed.
+
+Lemma gmstep_det : forall sp C m C1 w1 C2 w2,
+  gmstep sp C m C1 w1 -> gmstep sp C m C2 w2 -> C1 = C2 /\ w1 = w2.
+Proof.
+  intros sp C m C1 w1 C2 w2 H1 H2; destruct H1; inversion H2; subst; auto.
+Qed.
+
+Lemma gplay_split : forall sp ms1 ms2 C M C2, gplay sp C (ms1 ++ ms2) M C2 ->
+  exists M1 M2 C1, gplay sp C ms1 M1 C1 /\ gplay sp C1 ms2 M2 C2 /\ M = M1 + M2.
+Proof.
+  induction ms1 as [|m ms1 IH]; intros ms2 C M C2 H; simpl in H.
+  - exists 0, M, C; repeat split; [constructor|assumption].
+  - inversion H as [|C0 m0 C1 w ms0 M0 C3 Hm Hp]; subst.
+    destruct (IH _ _ _ _ Hp) as [M1 [M2 [C1' [P1 [P2 E]]]]].
+    exists (w + M1), M2, C1'; repeat split; [econstructor; eassumption|assumption|lia].
+Qed.
+
+Lemma gplay_det : forall sp C ms M1 C1 M2 C2,
+  gplay sp C ms M1 C1 -> gplay sp C ms M2 C2 -> C1 = C2 /\ M1 = M2.
+Proof.
+  intros sp C ms M1 C1 M2 C2 H1; revert M2 C2; induction H1; intros M2' C2' H2.
+  - inversion H2; subst; auto.
+  - inversion H2 as [|C' m' C1' w' ms' M' C2'' Hm' Hp']; subst.
+    destruct (gmstep_det _ _ _ _ _ _ _ H Hm') as [<- <-].
+    destruct (IHgplay _ _ Hp') as [-> ->]; auto.
+Qed.
+
+(* A graph play holding v_j at its end gives a strip play reaching j with
+   no more merges. *)
+Theorem a_path_inherits_the_merge_wall : forall sp ms M C' j,
+  gplay sp [] ms M C' -> 1 <= j <= length path -> In (nth (j - 1) path 0) C' ->
+  exists M', M' <= M /\ reaches sp M' j.
+Proof.
+  intros sp ms M C' j H Hj Hin.
+  destruct (a_path_plays_the_strip _ _ _ _ _ H (NoDup_nil _)) as [pms [M' [P [HM _]]]].
+  rewrite proj_empty in P. exists M'; split; [assumption|].
+  exists (proj C'); split; [eapply play_reach; eassumption|apply in_proj; auto].
+Qed.
+
+(* A graph play of length T that visits v_N forces 2N <= T + S. *)
+Theorem a_path_inherits_the_time_floor : forall sp ms M C' j,
+  gplay sp [] ms M C' -> 1 <= j <= length path -> gvisits sp ms (nth (j - 1) path 0) ->
+  2 * j <= length ms + sp.
+Proof.
+  intros sp ms M C' j H Hj [ms1 [ms2 [M1 [C1 [-> [P1 Hin]]]]]].
+  destruct (gplay_split _ _ _ _ _ _ H) as [M1' [M2 [C1' [Q1 [Q2 _]]]]].
+  destruct (gplay_det _ _ _ _ _ _ _ P1 Q1) as [<- _].
+  destruct (a_path_plays_the_strip _ _ _ _ _ Q1 (NoDup_nil _)) as [p1 [N1 [R1 [_ L1]]]].
+  destruct (a_path_plays_the_strip _ _ _ _ _ Q2
+              (gplay_nodup _ _ _ _ _ Q1 (NoDup_nil _))) as [p2 [N2 [R2 [_ L2]]]].
+  rewrite proj_empty in R1.
+  assert (Hv : visits sp (p1 ++ p2) j).
+  { exists p1, p2, N1, (proj C1); repeat split; [assumption|apply in_proj; auto]. }
+  pose proof (time_lower_bound _ _ _ _ _ (play_app _ _ _ _ _ _ _ _ R1 R2) Hv).
+  rewrite app_length in *; lia.
+Qed.
+
+(* With three pebbles and at most four merges the path inherits the
+   exact strip wall of Part 9. *)
+Theorem a_path_inherits_the_three_pebble_wall : forall ms M C' j,
+  M <= 4 -> gplay 3 [] ms M C' -> 1 <= j <= length path -> In (nth (j - 1) path 0) C' ->
+  j <= 7 + 2 * M.
+Proof.
+  intros ms M C' j HM H Hj Hin.
+  destruct (a_path_inherits_the_merge_wall _ _ _ _ _ H Hj Hin) as [M' [HM' R]].
+  destruct (space_merge_law_three_pebbles M' ltac:(lia)) as [_ Hup].
+  specialize (Hup _ R); lia.
+Qed.
+
+End Projection.
+
+(* ------------------------------------------------------------------ *)
 (* Assumption audit.                                                   *)
 (* ------------------------------------------------------------------ *)
 
@@ -1502,3 +1757,7 @@ Print Assumptions space_merge_upper_bound_by_certificate.
 Print Assumptions space_merge_law_two_pebbles.
 Print Assumptions space_merge_law_three_pebbles.
 Print Assumptions space_merge_law_four_pebbles.
+Print Assumptions a_path_plays_the_strip.
+Print Assumptions a_path_inherits_the_merge_wall.
+Print Assumptions a_path_inherits_the_time_floor.
+Print Assumptions a_path_inherits_the_three_pebble_wall.
