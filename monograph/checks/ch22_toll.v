@@ -4107,6 +4107,952 @@ Example five_comparators_sort_four :
 Proof. reflexivity. Qed.
 
 (* ------------------------------------------------------------------ *)
+(* Part 18. The price list.                                            *)
+(* ------------------------------------------------------------------ *)
+
+(* The first n prices of a list, added up. *)
+Definition psum (l : list nat) (n : nat) : nat := list_sum (firstn n l).
+
+(* A list whose prices never fall. *)
+Definition rising (l : list nat) : Prop := StronglySorted le l.
+
+Lemma psum_zero : forall l, psum l 0 = 0.
+Proof. intros l; reflexivity. Qed.
+
+Lemma psum_nil : forall n, psum [] n = 0.
+Proof. intros n; unfold psum; rewrite firstn_nil; reflexivity. Qed.
+
+Lemma psum_cons : forall x l n, psum (x :: l) (S n) = x + psum l n.
+Proof. intros; reflexivity. Qed.
+
+Lemma psum_step : forall l n, n < length l -> psum l (S n) = psum l n + nth n l 0.
+Proof.
+  induction l as [|x l IH]; intros n Hn; simpl in Hn; [lia|].
+  destruct n as [|n]; [rewrite psum_cons, !psum_zero; simpl; lia|].
+  rewrite !psum_cons, IH by lia. simpl. lia.
+Qed.
+
+Lemma rising_head_le : forall x l k, rising (x :: l) -> k < length (x :: l) -> x <= nth k (x :: l) 0.
+Proof.
+  intros x l k H Hk. destruct k as [|k]; simpl; [lia|].
+  inversion H as [|? ? _ Hall]; subst.
+  rewrite Forall_forall in Hall. apply Hall. apply nth_In. simpl in Hk. lia.
+Qed.
+
+Lemma rising_tail : forall x l, rising (x :: l) -> rising l.
+Proof. intros x l H; inversion H; assumption. Qed.
+
+Lemma rising_app_r : forall l1 l2, rising (l1 ++ l2) -> rising l2.
+Proof.
+  induction l1 as [|x l1 IH]; intros l2 H; simpl in H; [exact H|].
+  apply IH. exact (rising_tail _ _ H).
+Qed.
+
+Lemma rising_snoc : forall l x, rising l -> (forall z, In z l -> z <= x) -> rising (l ++ [x]).
+Proof.
+  induction l as [|y l IH]; intros x H Hx; simpl.
+  - constructor; constructor.
+  - inversion H as [|? ? Hl Hall]; subst. constructor.
+    + apply IH; [exact Hl|]. intros z Hz; apply Hx; right; exact Hz.
+    + apply Forall_app; split; [exact Hall|]. constructor; [|constructor].
+      apply Hx; left; reflexivity.
+Qed.
+
+(* Two rising lists with the same prices are the same list. *)
+Lemma rising_unique : forall l l', rising l -> rising l' -> Permutation l l' -> l = l'.
+Proof.
+  induction l as [|a l IH]; intros l' H H' HP.
+  - apply Permutation_nil in HP. symmetry; exact HP.
+  - destruct l' as [|b l'].
+    + apply Permutation_sym in HP. apply Permutation_nil in HP. discriminate.
+    + assert (Hab : a = b).
+      { inversion H as [|? ? _ Ha]; inversion H' as [|? ? _ Hb]; subst.
+        rewrite Forall_forall in Ha, Hb.
+        assert (In a (b :: l')) by (apply (Permutation_in _ HP); left; reflexivity).
+        assert (In b (a :: l)) by (apply (Permutation_in _ (Permutation_sym HP)); left; reflexivity).
+        assert (b <= a) by (destruct H0 as [E|E]; [lia|exact (Hb _ E)]).
+        assert (a <= b) by (destruct H1 as [E|E]; [lia|exact (Ha _ E)]).
+        lia. }
+      subst b. f_equal. apply IH.
+      * exact (rising_tail _ _ H).
+      * exact (rising_tail _ _ H').
+      * exact (Permutation_cons_inv HP).
+Qed.
+
+(* Sorting two rising lists together; on a tie the first list goes first. *)
+Fixpoint mrg (X : list nat) : list nat -> list nat :=
+  match X with
+  | [] => fun Y => Y
+  | x :: X' =>
+      fix aux (Y : list nat) : list nat :=
+        match Y with
+        | [] => x :: X'
+        | y :: Y' => if x <=? y then x :: mrg X' Y else y :: aux Y'
+        end
+  end.
+
+Lemma mrg_nil_l : forall Y, mrg [] Y = Y.
+Proof. reflexivity. Qed.
+
+Lemma mrg_nil_r : forall X, mrg X [] = X.
+Proof. intros [|x X]; reflexivity. Qed.
+
+Lemma mrg_cons : forall x X y Y,
+  mrg (x :: X) (y :: Y) = if x <=? y then x :: mrg X (y :: Y) else y :: mrg (x :: X) Y.
+Proof. reflexivity. Qed.
+
+Lemma mrg_ind : forall (P : list nat -> list nat -> Prop),
+  (forall Y, P [] Y) -> (forall X, P X []) ->
+  (forall x X y Y, x <= y -> P X (y :: Y) -> P (x :: X) (y :: Y)) ->
+  (forall x X y Y, y < x -> P (x :: X) Y -> P (x :: X) (y :: Y)) ->
+  forall X Y, P X Y.
+Proof.
+  intros P H1 H2 H3 H4. induction X as [|x X IHX]; [exact H1|].
+  induction Y as [|y Y IHY]; [apply H2|].
+  destruct (le_lt_dec x y) as [L|L]; [apply H3; [exact L|apply IHX]|apply H4; [exact L|exact IHY]].
+Qed.
+
+Lemma mrg_le : forall x X y Y, x <= y -> mrg (x :: X) (y :: Y) = x :: mrg X (y :: Y).
+Proof. intros. rewrite mrg_cons. apply Nat.leb_le in H. rewrite H. reflexivity. Qed.
+
+Lemma mrg_gt : forall x X y Y, y < x -> mrg (x :: X) (y :: Y) = y :: mrg (x :: X) Y.
+Proof. intros. rewrite mrg_cons. apply Nat.leb_gt in H. rewrite H. reflexivity. Qed.
+
+Lemma mrg_perm : forall X Y, Permutation (mrg X Y) (X ++ Y).
+Proof.
+  apply (mrg_ind (fun X Y => Permutation (mrg X Y) (X ++ Y))).
+  - intros Y; apply Permutation_refl.
+  - intros X; rewrite mrg_nil_r, app_nil_r; apply Permutation_refl.
+  - intros x X y Y L IH. rewrite mrg_le by exact L. simpl. apply perm_skip. exact IH.
+  - intros x X y Y L IH. rewrite mrg_gt by exact L.
+    eapply Permutation_trans; [apply perm_skip; exact IH|].
+    apply (Permutation_middle (x :: X) Y y).
+Qed.
+
+Lemma mrg_length : forall X Y, length (mrg X Y) = length X + length Y.
+Proof. intros. rewrite (Permutation_length (mrg_perm X Y)). apply app_length. Qed.
+
+Lemma mrg_rising : forall X Y, rising X -> rising Y -> rising (mrg X Y).
+Proof.
+  apply (mrg_ind (fun X Y => rising X -> rising Y -> rising (mrg X Y))).
+  - intros Y _ H; exact H.
+  - intros X H _; rewrite mrg_nil_r; exact H.
+  - intros x X y Y L IH HX HY. rewrite mrg_le by exact L.
+    inversion HX as [|? ? HX' HaX]; subst. constructor; [apply IH; assumption|].
+    apply (Permutation_Forall (Permutation_sym (mrg_perm X (y :: Y)))).
+    apply Forall_app; split; [exact HaX|].
+    inversion HY as [|? ? _ HaY]; subst. constructor; [exact L|].
+    eapply Forall_impl; [|exact HaY]. intros; simpl in *; lia.
+  - intros x X y Y L IH HX HY. rewrite mrg_gt by exact L.
+    inversion HY as [|? ? HY' HaY]; subst. constructor; [apply IH; assumption|].
+    apply (Permutation_Forall (Permutation_sym (mrg_perm (x :: X) Y))).
+    apply Forall_app; split; [|exact HaY].
+    inversion HX as [|? ? _ HaX]; subst. constructor; [lia|].
+    eapply Forall_impl; [|exact HaX]. intros; simpl in *; lia.
+Qed.
+
+(* Any m prices off the front of one list and r off the front of the other cost at least the
+   m + r cheapest of the two lists together. *)
+Lemma mrg_cheapest : forall X Y, rising X -> rising Y ->
+  forall m r, m <= length X -> r <= length Y ->
+  psum (mrg X Y) (m + r) <= psum X m + psum Y r.
+Proof.
+  apply (mrg_ind (fun X Y => rising X -> rising Y -> forall m r, m <= length X -> r <= length Y ->
+    psum (mrg X Y) (m + r) <= psum X m + psum Y r)).
+  - intros Y _ _ m r Hm _. simpl in Hm. replace m with 0 by lia. simpl. lia.
+  - intros X _ _ m r _ Hr. simpl in Hr. replace r with 0 by lia.
+    rewrite mrg_nil_r, Nat.add_0_r, psum_zero. lia.
+  - intros x X y Y L IH HX HY m r Hm Hr. rewrite mrg_le by exact L.
+    pose proof (rising_tail _ _ HX) as HX'.
+    destruct m as [|m].
+    + destruct r as [|r]; [rewrite !psum_zero; lia|].
+      change (0 + S r) with (S r). rewrite psum_cons, psum_zero.
+      assert (Hr' : r <= length (y :: Y)) by lia.
+      specialize (IH HX' HY 0 r (Nat.le_0_l _) Hr').
+      change (0 + r) with r in IH. rewrite psum_zero in IH.
+      assert (Hr'' : r < length (y :: Y)) by lia.
+      rewrite (psum_step (y :: Y) r Hr'').
+      pose proof (rising_head_le y Y r HY Hr''). lia.
+    + change (S m + r) with (S (m + r)). rewrite !psum_cons.
+      assert (Hm' : m <= length X) by (simpl in Hm; lia).
+      specialize (IH HX' HY m r Hm' Hr). lia.
+  - intros x X y Y L IH HX HY m r Hm Hr. rewrite mrg_gt by exact L.
+    pose proof (rising_tail _ _ HY) as HY'.
+    destruct r as [|r].
+    + destruct m as [|m]; [rewrite !psum_zero; lia|].
+      rewrite Nat.add_0_r, psum_cons, psum_zero.
+      assert (Hm' : m <= length (x :: X)) by lia.
+      specialize (IH HX HY' m 0 Hm' (Nat.le_0_l _)). rewrite Nat.add_0_r, psum_zero in IH.
+      assert (Hm'' : m < length (x :: X)) by lia.
+      rewrite (psum_step (x :: X) m Hm'').
+      pose proof (rising_head_le x X m HX Hm''). lia.
+    + replace (m + S r) with (S (m + r)) by lia. rewrite !psum_cons.
+      assert (Hr' : r <= length Y) by (simpl in Hr; lia).
+      specialize (IH HX HY' m r Hm Hr'). lia.
+Qed.
+
+(* The n cheapest of the two lists together are some prices off the front of each. *)
+Lemma mrg_split : forall X Y n, n <= length X + length Y ->
+  exists i j, i + j = n /\ i <= length X /\ j <= length Y /\
+    psum (mrg X Y) n = psum X i + psum Y j.
+Proof.
+  apply (mrg_ind (fun X Y => forall n, n <= length X + length Y ->
+    exists i j, i + j = n /\ i <= length X /\ j <= length Y /\
+      psum (mrg X Y) n = psum X i + psum Y j)).
+  - intros Y n Hn. exists 0, n. simpl in *. repeat split; lia.
+  - intros X n Hn. exists n, 0. rewrite mrg_nil_r, psum_zero. simpl in *. repeat split; lia.
+  - intros x X y Y L IH n Hn. rewrite mrg_le by exact L.
+    destruct n as [|n]; [exists 0, 0; rewrite !psum_zero; repeat split; simpl; lia|].
+    destruct (IH n ltac:(simpl in *; lia)) as (i & j & E & Hi & Hj & Hs).
+    exists (S i), j. rewrite !psum_cons, Hs. repeat split; simpl in *; lia.
+  - intros x X y Y L IH n Hn. rewrite mrg_gt by exact L.
+    destruct n as [|n]; [exists 0, 0; rewrite !psum_zero; repeat split; simpl; lia|].
+    destruct (IH n ltac:(simpl in *; lia)) as (i & j & E & Hi & Hj & Hs).
+    exists i, (S j). rewrite !psum_cons, Hs. repeat split; simpl in *; lia.
+Qed.
+
+(* A list that starts with the cheapest price of all keeps its head. *)
+Lemma mrg_head : forall x X Y, (forall y, In y Y -> x <= y) -> mrg (x :: X) Y = x :: mrg X Y.
+Proof.
+  intros x X [|y Y] H; [rewrite !mrg_nil_r; reflexivity|].
+  apply mrg_le. apply H; left; reflexivity.
+Qed.
+
+(* Term-by-term sums of two lists, as far as the shorter one goes. *)
+Fixpoint zipadd (c A : list nat) : list nat :=
+  match c, A with
+  | x :: c', a :: A' => (x + a) :: zipadd c' A'
+  | _, _ => []
+  end.
+
+Lemma zipadd_snoc : forall c A2 a Ak x, length A2 = length c ->
+  zipadd (c ++ [x]) (A2 ++ a :: Ak) = zipadd c (A2 ++ a :: Ak) ++ [x + a].
+Proof.
+  induction c as [|y c IH]; intros [|b A2] a Ak x H; simpl in *; try discriminate; [reflexivity|].
+  f_equal. apply IH. lia.
+Qed.
+
+Lemma zipadd_full : forall c A x, length A <= length c -> zipadd (c ++ [x]) A = zipadd c A.
+Proof.
+  induction c as [|y c IH]; intros [|a A] x H; simpl in *; try lia; try reflexivity.
+  f_equal. apply IH. lia.
+Qed.
+
+Lemma zipadd_length : forall c A, length (zipadd c A) = Nat.min (length c) (length A).
+Proof.
+  induction c as [|y c IH]; intros [|a A]; simpl; try reflexivity. rewrite IH; reflexivity.
+Qed.
+
+Lemma zipadd_all : forall x a c A, Forall (le x) c -> Forall (le a) A -> Forall (le (x + a)) (zipadd c A).
+Proof.
+  intros x a; induction c as [|y c IH]; intros [|b A] Hc HA'; simpl; try constructor.
+  - inversion Hc; inversion HA'; subst; lia.
+  - inversion Hc; inversion HA'; subst. apply IH; assumption.
+Qed.
+
+Lemma zipadd_rising : forall c A, rising c -> rising A -> rising (zipadd c A).
+Proof.
+  induction c as [|y c IH]; intros [|b A] Hc HA'; simpl; try constructor.
+  - apply IH; [exact (rising_tail _ _ Hc)|exact (rising_tail _ _ HA')].
+  - inversion Hc; inversion HA'; subst. apply zipadd_all; assumption.
+Qed.
+
+Lemma zipadd_psum : forall c A m, m <= length c -> m <= length A ->
+  psum (zipadd c A) m = psum c m + psum A m.
+Proof.
+  induction c as [|y c IH]; intros [|b A] m Hc HA'; simpl in *;
+    try (replace m with 0 by lia; rewrite !psum_zero; reflexivity).
+  destruct m as [|m]; [rewrite !psum_zero; reflexivity|].
+  rewrite !psum_cons, IH by lia. lia.
+Qed.
+
+Lemma rising_head_in : forall x l y, rising (x :: l) -> In y l -> x <= y.
+Proof.
+  intros x l y H Hy. inversion H as [|? ? _ Hall]; subst.
+  rewrite Forall_forall in Hall. exact (Hall y Hy).
+Qed.
+
+(* The cheaper of the next unused price and the next waiting sum; a tie goes to the sum. *)
+Definition pick (As Q : list nat) : option (nat * list nat * list nat) :=
+  match As, Q with
+  | [], [] => None
+  | x :: As', [] => Some (x, As', [])
+  | [], q :: Q' => Some (q, [], Q')
+  | x :: As', q :: Q' => if x <? q then Some (x, As', Q) else Some (q, As, Q')
+  end.
+
+Lemma pick_some : forall As Q x As' Q', rising As -> rising Q -> pick As Q = Some (x, As', Q') ->
+  ((As = x :: As' /\ Q' = Q) \/ (Q = x :: Q' /\ As' = As)) /\
+  (forall y, In y As' -> x <= y) /\ (forall y, In y Q' -> x <= y).
+Proof.
+  intros [|a As] [|q Q] x As' Q' HAs HQ Hp; simpl in Hp; try discriminate.
+  - injection Hp as <- <- <-. split; [right; split; reflexivity|].
+    split; [intros y []|]. intros y Hy; exact (rising_head_in _ _ _ HQ Hy).
+  - injection Hp as <- <- <-. split; [left; split; reflexivity|].
+    split; [|intros y []]. intros y Hy; exact (rising_head_in _ _ _ HAs Hy).
+  - destruct (a <? q) eqn:E; injection Hp as <- <- <-.
+    + apply Nat.ltb_lt in E. split; [left; split; reflexivity|]. split.
+      * intros y Hy; exact (rising_head_in _ _ _ HAs Hy).
+      * intros y [<- | Hy]; [lia|]. pose proof (rising_head_in _ _ _ HQ Hy). lia.
+    + apply Nat.ltb_ge in E. split; [right; split; reflexivity|]. split.
+      * intros y [<- | Hy]; [lia|]. pose proof (rising_head_in _ _ _ HAs Hy). lia.
+      * intros y Hy; exact (rising_head_in _ _ _ HQ Hy).
+Qed.
+
+Lemma pick_length : forall As Q x As' Q', pick As Q = Some (x, As', Q') ->
+  length As' + length Q' + 1 = length As + length Q.
+Proof.
+  intros [|a As] [|q Q] x As' Q' Hp; simpl in Hp; try discriminate.
+  - injection Hp as <- <- <-. simpl; lia.
+  - injection Hp as <- <- <-. simpl; lia.
+  - destruct (a <? q); injection Hp as <- <- <-; simpl; lia.
+Qed.
+
+Lemma pick_none : forall As Q, pick As Q = None -> As = [] /\ Q = [].
+Proof.
+  intros [|a As] [|q Q] Hp; simpl in Hp; try discriminate; [split; reflexivity|].
+  destruct (a <? q); discriminate.
+Qed.
+
+(* Build the next list from the list A before it: As are the prices of A still unused, Ak the
+   prices of A still to be added to an output, Q the sums waiting, out the list so far. *)
+Fixpoint grow_aux (fuel : nat) (As Ak Q out : list nat) : list nat :=
+  match fuel with
+  | 0 => out
+  | S f =>
+      match pick As Q with
+      | None => out
+      | Some (x, As', Q') =>
+          match Ak with
+          | [] => grow_aux f As' [] Q' (out ++ [x])
+          | a :: Ak' => grow_aux f As' Ak' (Q' ++ [x + a]) (out ++ [x])
+          end
+      end
+  end.
+
+Definition grow (A : list nat) : list nat := grow_aux (2 * length A) A A [] [].
+
+Section Grow.
+Variable A : list nat.
+Hypothesis HA : rising A.
+
+Definition ginv (As Ak Q out : list nat) : Prop :=
+  exists A1 A2 B1,
+    A = A1 ++ As /\ A = A2 ++ Ak /\ zipadd out A = B1 ++ Q /\
+    Permutation out (A1 ++ B1) /\ rising out /\
+    (forall z y, In z out -> In y (As ++ Q) -> z <= y) /\
+    (length A2 = length out \/ (Ak = [] /\ length A <= length out)).
+
+Lemma ginv_step : forall As Ak Q out x As' Q',
+  ginv As Ak Q out -> pick As Q = Some (x, As', Q') ->
+  match Ak with
+  | [] => ginv As' [] Q' (out ++ [x])
+  | a :: Ak' => ginv As' Ak' (Q' ++ [x + a]) (out ++ [x])
+  end.
+Proof.
+  intros As Ak Q out x As' Q' (A1 & A2 & B1 & EA1 & EA2 & EB & HP & Hr & Hle & Hlen) Hpick.
+  assert (HrAs : rising As) by (apply (rising_app_r A1); rewrite <- EA1; exact HA).
+  assert (HrQ : rising Q).
+  { apply (rising_app_r B1). rewrite <- EB. apply zipadd_rising; assumption. }
+  destruct (pick_some _ _ _ _ _ HrAs HrQ Hpick) as (Hsrc & HbA & HbQ).
+  assert (Hx : forall z, In z out -> z <= x).
+  { intros z Hz. apply (Hle z x Hz). apply in_or_app.
+    destruct Hsrc as [[E _] | [E _]]; rewrite E; [left|right]; left; reflexivity. }
+  assert (Hr' : rising (out ++ [x])) by (apply rising_snoc; assumption).
+  assert (HJ : forall Qn, (forall y, In y Qn -> x <= y) ->
+            forall z y, In z (out ++ [x]) -> In y (As' ++ Qn) -> z <= y).
+  { intros Qn HQn z y Hz Hy.
+    assert (x <= y) by (apply in_app_or in Hy; destruct Hy as [Hy|Hy]; [exact (HbA y Hy)|exact (HQn y Hy)]).
+    apply in_app_or in Hz. destruct Hz as [Hz | [<- | []]]; [pose proof (Hx z Hz)|]; lia. }
+  assert (HPA : forall L, Permutation out (A1 ++ L) -> Permutation (out ++ [x]) ((A1 ++ [x]) ++ L)).
+  { intros L HL. rewrite <- app_assoc. simpl.
+    eapply Permutation_trans; [apply Permutation_app_tail; exact HL|].
+    rewrite <- app_assoc. apply Permutation_app_head. apply Permutation_sym, Permutation_cons_append. }
+  assert (HPB : Permutation (out ++ [x]) (A1 ++ B1 ++ [x])).
+  { rewrite app_assoc. apply Permutation_app_tail. exact HP. }
+  destruct Ak as [|a Ak'].
+  - assert (HlenA : length A <= length out).
+    { destruct Hlen as [E | [_ E]]; [|exact E]. rewrite EA2, app_nil_r. lia. }
+    assert (EZ : zipadd (out ++ [x]) A = B1 ++ Q) by (rewrite zipadd_full by exact HlenA; exact EB).
+    assert (Hlen' : length A2 = length (out ++ [x]) \/ ([] = @nil nat /\ length A <= length (out ++ [x]))).
+    { right; split; [reflexivity|]. rewrite app_length; simpl; lia. }
+    destruct Hsrc as [[EAs EQ] | [EQ EAs]]; subst.
+    + exists (A1 ++ [x]), A2, B1.
+      split; [rewrite <- app_assoc; exact EA1|]. split; [exact EA2|]. split; [exact EZ|].
+      split; [apply HPA; exact HP|]. split; [exact Hr'|].
+      split; [apply HJ; exact HbQ|exact Hlen'].
+    + exists A1, A2, (B1 ++ [x]).
+      split; [exact EA1|]. split; [exact EA2|].
+      split; [rewrite EZ, <- app_assoc; reflexivity|].
+      split; [exact HPB|]. split; [exact Hr'|].
+      split; [apply HJ; exact HbQ|exact Hlen'].
+  - assert (HlenA : length A2 = length out) by (destruct Hlen as [E | [E _]]; [exact E|discriminate]).
+    assert (EZ : zipadd (out ++ [x]) A = (B1 ++ Q) ++ [x + a]).
+    { rewrite EA2. rewrite zipadd_snoc by exact HlenA. rewrite <- EA2, EB. reflexivity. }
+    assert (EA2' : A = (A2 ++ [a]) ++ Ak') by (rewrite <- app_assoc; exact EA2).
+    assert (Hlen' : length (A2 ++ [a]) = length (out ++ [x]) \/
+                    (Ak' = [] /\ length A <= length (out ++ [x]))).
+    { left. rewrite !app_length; simpl; lia. }
+    assert (HQn : forall y, In y (Q' ++ [x + a]) -> x <= y).
+    { intros y Hy. apply in_app_or in Hy. destruct Hy as [Hy | [<- | []]]; [exact (HbQ y Hy)|lia]. }
+    destruct Hsrc as [[EAs EQ] | [EQ EAs]]; subst.
+    + exists (A1 ++ [x]), (A2 ++ [a]), B1.
+      split; [rewrite <- app_assoc; exact EA1|]. split; [exact EA2'|].
+      split; [rewrite EZ, <- app_assoc; reflexivity|].
+      split; [apply HPA; exact HP|]. split; [exact Hr'|].
+      split; [apply HJ; exact HQn|exact Hlen'].
+    + exists A1, (A2 ++ [a]), (B1 ++ [x]).
+      split; [exact EA1|]. split; [exact EA2'|].
+      split; [rewrite EZ, <- !app_assoc; reflexivity|].
+      split; [exact HPB|]. split; [exact Hr'|].
+      split; [apply HJ; exact HQn|exact Hlen'].
+Qed.
+
+Lemma grow_aux_spec : forall fuel As Ak Q out,
+  ginv As Ak Q out -> fuel = length As + length Q + length Ak ->
+  rising (grow_aux fuel As Ak Q out) /\
+  Permutation (grow_aux fuel As Ak Q out) (A ++ zipadd (grow_aux fuel As Ak Q out) A).
+Proof.
+  induction fuel as [|f IH]; intros As Ak Q out Hinv Hf.
+  - destruct As; [|simpl in Hf; lia]. destruct Q; [|simpl in Hf; lia].
+    destruct Hinv as (A1 & A2 & B1 & EA1 & _ & EB & HP & Hr & _ & _).
+    rewrite app_nil_r in EA1, EB. subst A1. simpl. rewrite EB. split; assumption.
+  - simpl. destruct (pick As Q) as [[[x As'] Q']|] eqn:Ep.
+    + pose proof (ginv_step _ _ _ _ _ _ _ Hinv Ep) as Hs.
+      pose proof (pick_length _ _ _ _ _ Ep) as Hl.
+      destruct Ak as [|a Ak'].
+      * apply IH; [exact Hs|]. simpl in *; lia.
+      * apply IH; [exact Hs|]. rewrite app_length. simpl in *; lia.
+    + exfalso. destruct (pick_none _ _ Ep) as [-> ->].
+      destruct Hinv as (A1 & A2 & B1 & EA1 & EA2 & _ & HP & _ & _ & Hlen).
+      rewrite app_nil_r in EA1. subst A1.
+      pose proof (Permutation_length HP) as HL. rewrite app_length in HL.
+      pose proof (f_equal (@length nat) EA2) as HL2. rewrite app_length in HL2.
+      simpl in Hf. destruct Hlen as [E | [E _]]; [lia|]. subst Ak. simpl in Hf. lia.
+Qed.
+
+Lemma grow_spec : rising (grow A) /\ Permutation (grow A) (A ++ zipadd (grow A) A).
+Proof.
+  apply grow_aux_spec; [|simpl; lia].
+  exists [], [], [].
+  split; [reflexivity|]. split; [reflexivity|]. split; [reflexivity|].
+  split; [apply perm_nil|]. split; [constructor|].
+  split; [intros z y []|left; reflexivity].
+Qed.
+
+End Grow.
+
+(* What the built list looks like when the list before it starts 1 and goes on with prices of 2 or more. *)
+Lemma grow_shape : forall A', Forall (le 2) A' -> rising (1 :: A') ->
+  exists r, grow (1 :: A') = 1 :: r /\ Forall (le 2) r /\ rising (1 :: r) /\
+    length (1 :: r) = 2 * length (1 :: A') /\
+    1 :: r = mrg (zipadd (1 :: r) (1 :: A')) (1 :: A') /\
+    r = 2 :: mrg (zipadd r A') A'.
+Proof.
+  intros A' HA2 HA.
+  destruct (grow_spec (1 :: A') HA) as [Hr HP].
+  destruct (grow (1 :: A')) as [|h r] eqn:E.
+  { exfalso. apply Permutation_nil in HP. discriminate. }
+  assert (H1in : In 1 (h :: r)).
+  { apply (Permutation_in _ (Permutation_sym HP)). left; reflexivity. }
+  assert (Hh1 : h <= 1).
+  { destruct H1in as [<- | Hin]; [lia|]. exact (rising_head_in _ _ _ Hr Hin). }
+  assert (Hz : Forall (le 2) (zipadd r A')).
+  { apply (zipadd_all 0 2); [|exact HA2]. apply Forall_forall; intros; lia. }
+  assert (Hh2 : 1 <= h).
+  { assert (Hin : In h ((1 :: A') ++ zipadd (h :: r) (1 :: A'))).
+    { apply (Permutation_in _ HP). left; reflexivity. }
+    simpl in Hin. rewrite Forall_forall in HA2, Hz.
+    destruct Hin as [Hin | Hin]; [lia|]. apply in_app_or in Hin.
+    destruct Hin as [Hin | [Hin | Hin]]; [pose proof (HA2 _ Hin)|lia|pose proof (Hz _ Hin)]; lia. }
+  assert (h = 1) by lia. subst h.
+  exists r. split; [reflexivity|].
+  assert (HP' : Permutation r (A' ++ 2 :: zipadd r A')).
+  { simpl in HP. exact (Permutation_cons_inv HP). }
+  assert (Hr2 : Forall (le 2) r).
+  { apply (Permutation_Forall (Permutation_sym HP')). apply Forall_app; split; [exact HA2|].
+    constructor; [lia|exact Hz]. }
+  split; [exact Hr2|]. split; [exact Hr|].
+  assert (Hlen : length (1 :: r) = 2 * length (1 :: A')).
+  { pose proof (Permutation_length HP) as HL. rewrite app_length, zipadd_length in HL.
+    destruct (Nat.min_spec (length (1 :: r)) (length (1 :: A'))) as [[L1 L2] | [L1 L2]];
+      rewrite L2 in HL; lia. }
+  split; [exact Hlen|].
+  assert (Heq : 1 :: r = mrg (zipadd (1 :: r) (1 :: A')) (1 :: A')).
+  { apply rising_unique; [exact Hr| |].
+    - apply mrg_rising; [apply zipadd_rising; assumption|exact HA].
+    - eapply Permutation_trans; [exact HP|].
+      eapply Permutation_trans; [apply Permutation_app_comm|apply Permutation_sym, mrg_perm]. }
+  split; [exact Heq|].
+  simpl zipadd in Heq. change (1 + 1) with 2 in Heq.
+  rewrite mrg_gt in Heq by lia.
+  rewrite mrg_head in Heq.
+  - injection Heq as Heq. exact Heq.
+  - intros y Hy. rewrite Forall_forall in HA2. exact (HA2 y Hy).
+Qed.
+
+(* The price list for leaving one penny alone with s pennies. *)
+Fixpoint prices (s : nat) : list nat :=
+  match s with
+  | 0 => []
+  | S p => match p with 0 => [1] | S _ => grow (prices p) end
+  end.
+
+Lemma prices_well : forall p, exists r, prices (S p) = 1 :: r /\ Forall (le 2) r /\ rising (1 :: r).
+Proof.
+  induction p as [|p IH].
+  - exists []. split; [reflexivity|]. split; constructor; constructor.
+  - destruct IH as (A' & EA & HA2 & HA).
+    change (prices (S (S p))) with (grow (prices (S p))). rewrite EA.
+    destruct (grow_shape A' HA2 HA) as (r & E & Hr2 & Hr & _).
+    exists r. split; [exact E|]. split; assumption.
+Qed.
+
+Lemma prices_rising : forall s, rising (prices s).
+Proof.
+  intros [|p]; [constructor|].
+  destruct (prices_well p) as (r & E & _ & Hr). rewrite E. exact Hr.
+Qed.
+
+Lemma prices_length : forall p, length (prices (S p)) = 2 ^ p.
+Proof.
+  induction p as [|p IH]; [reflexivity|].
+  destruct (prices_well p) as (A' & EA & HA2 & HA).
+  change (prices (S (S p))) with (grow (prices (S p))). rewrite EA in *.
+  destruct (grow_shape A' HA2 HA) as (r & E & _ & _ & Hlen & _).
+  rewrite E, Hlen, IH. simpl. lia.
+Qed.
+
+Lemma psum_one : forall r n, 1 <= n -> psum (1 :: r) n = 1 + psum r (n - 1).
+Proof. intros r [|n] H; [lia|]. rewrite psum_cons. replace (S n - 1) with n by lia. reflexivity. Qed.
+
+(* Knill's lemma, the floor: leaving one penny alone on square n costs at least the first n prices. *)
+Theorem one_penny_alone_pays_the_prices : forall n s t, cost n s t ->
+  n <= length (prices s) /\ psum (prices s) n <= t.
+Proof.
+  intros n s t H; induction H as [p | m g p t1 t2 t3 H1 IH1 H2 IH2 H3 IH3].
+  - destruct (prices_well p) as (r & E & _ & _). rewrite E. simpl. rewrite psum_cons, psum_zero. lia.
+  - destruct IH1 as [L1 S1]. destruct IH2 as [L2 S2]. destruct IH3 as [L3 S3].
+    destruct (prices_well p) as (A' & EA & HA2 & HA).
+    change (prices (S (S p))) with (grow (prices (S p))) in *. rewrite EA in *.
+    destruct (grow_shape A' HA2 HA) as (r & E & Hr2 & Hr & Hlen & Heq & _).
+    rewrite E in *. split; [lia|].
+    assert (HB : length (zipadd (1 :: r) (1 :: A')) = length (1 :: A')).
+    { rewrite zipadd_length. apply Nat.min_r. lia. }
+    pose proof (mrg_cheapest (zipadd (1 :: r) (1 :: A')) (1 :: A')
+                  (zipadd_rising _ _ Hr HA) HA m g ltac:(lia) L3) as Hc.
+    rewrite <- Heq in Hc. rewrite zipadd_psum in Hc by assumption. lia.
+Qed.
+
+(* Knill's lemma, the recipe: the first n prices are enough. *)
+Theorem the_prices_leave_one_penny_alone : forall p n, 1 <= n <= length (prices (S p)) ->
+  cost n (S p) (psum (prices (S p)) n).
+Proof.
+  induction p as [|p IHp].
+  - intros n Hn. simpl in Hn. replace n with 1 by lia. apply (cost_one 0).
+  - destruct (prices_well p) as (A' & EA & HA2 & HA).
+    change (prices (S (S p))) with (grow (prices (S p))). rewrite EA in *.
+    destruct (grow_shape A' HA2 HA) as (r & E & Hr2 & Hr & Hlen & Heq & Hr').
+    rewrite E. clear E.
+    intros n; induction n as [n IHn] using lt_wf_ind; intros Hn.
+    destruct n as [|[|n']]; [lia| |].
+    + rewrite psum_cons, psum_zero. apply (cost_one (S p)).
+    + assert (Hn' : n' <= length (zipadd r A') + length A').
+      { rewrite Hr' in Hn. simpl in Hn. rewrite mrg_length in Hn. lia. }
+      destruct (mrg_split (zipadd r A') A' n' Hn') as (j & i & Eij & Hj & Hi & Hs).
+      assert (Hjr : j <= length r /\ j <= length A').
+      { rewrite zipadd_length in Hj. split; lia. }
+      assert (Hsum : psum (1 :: r) (S (S n')) =
+                     psum (1 :: r) (S j) + psum (1 :: A') (S j) + psum (1 :: A') (S i)).
+      { rewrite (psum_cons 1 r (S n')). rewrite Hr' at 1. rewrite psum_cons, Hs.
+        rewrite zipadd_psum by lia. rewrite !psum_cons. lia. }
+      rewrite Hsum. replace (S (S n')) with (S j + S i) by lia.
+      apply cost_split.
+      * apply IHn; [lia|]. simpl. simpl in Hn. lia.
+      * apply IHp. simpl. lia.
+      * apply IHp. simpl. lia.
+Qed.
+
+(* The list for a run that only has to hold its square: the lists for p, p - 1, ..., 1 pennies. *)
+Fixpoint hprices (p : nat) : list nat :=
+  match p with
+  | 0 => []
+  | S q => mrg (prices (S q)) (hprices q)
+  end.
+
+(* A list with its first price raised by one: the tick the lift takes. *)
+Definition raised (l : list nat) : list nat :=
+  match l with
+  | [] => []
+  | x :: r => S x :: r
+  end.
+
+(* One penny left alone with M marks: the list for p pennies and M raised copies of the list before. *)
+Fixpoint kprices (p M : nat) : list nat :=
+  match M with
+  | 0 => prices p
+  | S M' => mrg (kprices p M') (raised (prices (pred p)))
+  end.
+
+(* The whole price list for p pennies and M marks. *)
+Definition tprices (p M : nat) : list nat := mrg (kprices p M) (hprices (pred p)).
+
+Lemma hprices_S : forall p, hprices (S p) = mrg (prices (S p)) (hprices p).
+Proof. reflexivity. Qed.
+
+Lemma kprices_S : forall p M, kprices (S p) (S M) = mrg (kprices (S p) M) (raised (prices p)).
+Proof. reflexivity. Qed.
+
+Lemma kprices_any : forall p M, kprices p (S M) = mrg (kprices p M) (raised (prices (pred p))).
+Proof. reflexivity. Qed.
+
+Lemma tprices_S : forall p M, tprices (S p) M = mrg (kprices (S p) M) (hprices p).
+Proof. reflexivity. Qed.
+
+Arguments prices : simpl never.
+Arguments hprices : simpl never.
+Arguments kprices : simpl never.
+Arguments tprices : simpl never.
+Arguments mrg : simpl never.
+
+Lemma hprices_rising : forall p, rising (hprices p).
+Proof.
+  induction p as [|p IH]; [constructor|]. rewrite hprices_S.
+  apply mrg_rising; [apply prices_rising|exact IH].
+Qed.
+
+Lemma prices_pos : forall s y, In y (prices s) -> 1 <= y.
+Proof.
+  intros [|p] y Hy; [destruct Hy|].
+  destruct (prices_well p) as (r & E & Hr2 & _). rewrite E in Hy.
+  rewrite Forall_forall in Hr2. destruct Hy as [<- | Hy]; [lia|]. pose proof (Hr2 y Hy). lia.
+Qed.
+
+Lemma hprices_pos : forall p y, In y (hprices p) -> 1 <= y.
+Proof.
+  induction p as [|p IH]; intros y Hy; [destruct Hy|]. rewrite hprices_S in Hy.
+  apply (Permutation_in _ (mrg_perm _ _)) in Hy. apply in_app_or in Hy.
+  destruct Hy as [Hy | Hy]; [exact (prices_pos _ _ Hy)|exact (IH _ Hy)].
+Qed.
+
+Lemma raised_shape : forall s, rising (raised (prices s)) /\
+  (forall y, In y (raised (prices s)) -> 2 <= y) /\
+  length (raised (prices s)) = length (prices s) /\
+  (forall g, 1 <= g -> g <= length (prices s) ->
+     psum (raised (prices s)) g = psum (prices s) g + 1).
+Proof.
+  intros [|p].
+  - simpl. split; [constructor|]. split; [intros y []|]. split; [reflexivity|]. intros; lia.
+  - destruct (prices_well p) as (r & E & Hr2 & Hr). rewrite E. simpl raised.
+    split; [|split; [|split]].
+    + constructor; [exact (rising_tail _ _ Hr)|exact Hr2].
+    + rewrite Forall_forall in Hr2. intros y [<- | Hy]; [lia|exact (Hr2 y Hy)].
+    + reflexivity.
+    + intros [|g] Hg _; [lia|]. rewrite !psum_cons. lia.
+Qed.
+
+Lemma kprices_rising : forall p M, rising (kprices p M).
+Proof.
+  intros p M; induction M as [|M IH]; [apply prices_rising|]. rewrite kprices_any.
+  apply mrg_rising; [exact IH|]. apply raised_shape.
+Qed.
+
+Lemma kprices_head : forall p M, exists k, kprices (S p) M = 1 :: k.
+Proof.
+  intros p M; induction M as [|M [k IH]].
+  - destruct (prices_well p) as (r & E & _). exists r. exact E.
+  - rewrite kprices_S, IH. exists (mrg k (raised (prices p))).
+    apply mrg_head. intros y Hy.
+    destruct (raised_shape p) as (_ & H2 & _). pose proof (H2 y Hy). lia.
+Qed.
+
+(* More marks never make a prefix dearer. *)
+Lemma kprices_more : forall p d M a, a <= length (kprices p M) ->
+  a <= length (kprices p (d + M)) /\ psum (kprices p (d + M)) a <= psum (kprices p M) a.
+Proof.
+  intros p d; induction d as [|d IH]; intros M a Ha; [simpl; lia|].
+  destruct (IH M a Ha) as [L Sx]. change (S d + M) with (S (d + M)). rewrite kprices_any.
+  split; [rewrite mrg_length; lia|].
+  pose proof (mrg_cheapest (kprices p (d + M)) (raised (prices (pred p)))
+                (kprices_rising _ _) (proj1 (raised_shape _)) a 0 L (Nat.le_0_l _)) as Hc.
+  rewrite Nat.add_0_r, psum_zero in Hc. lia.
+Qed.
+
+Lemma hold_pays_the_prices : forall n p t, hold n p t ->
+  n <= length (hprices p) /\ psum (hprices p) n <= t.
+Proof.
+  intros n p t H; induction H as [p | m r p t1 t2 Hc Hh [L Sx]].
+  - split; [lia|]. rewrite psum_zero; lia.
+  - destruct (one_penny_alone_pays_the_prices _ _ _ Hc) as [L1 S1].
+    rewrite hprices_S. split; [rewrite mrg_length; lia|].
+    pose proof (mrg_cheapest _ _ (prices_rising (S p)) (hprices_rising p) m r L1 L). lia.
+Qed.
+
+Lemma one_penny_alone_with_marks_pays_the_prices : forall a p M t, kcost a p M t ->
+  a <= length (kprices p M) /\ psum (kprices p M) a <= t.
+Proof.
+  intros a p M t H; induction H as [a p t Hc | a g p M t1 t2 Hk [L Sx] Hc].
+  - exact (one_penny_alone_pays_the_prices _ _ _ Hc).
+  - destruct (one_penny_alone_pays_the_prices _ _ _ Hc) as [L2 S2].
+    destruct (cost_pos _ _ _ Hc) as (Hg & _).
+    destruct (raised_shape p) as (HrR & _ & HlR & HsR).
+    rewrite kprices_S. split; [rewrite mrg_length; lia|].
+    assert (Lg : g <= length (raised (prices p))) by lia.
+    pose proof (mrg_cheapest _ _ (kprices_rising (S p) M) HrR a g L Lg) as Hm.
+    rewrite (HsR g Hg L2) in Hm. lia.
+Qed.
+
+Lemma a_run_pays_the_prices : forall n p M' t M, hcost n p M' t -> M' <= M ->
+  n <= length (tprices p M) /\ psum (tprices p M) n <= t.
+Proof.
+  intros n p M' t M H HM; destruct H as [a r p M' t1 t2 Hk Hh].
+  destruct (one_penny_alone_with_marks_pays_the_prices _ _ _ _ Hk) as [L1 S1].
+  destruct (hold_pays_the_prices _ _ _ Hh) as [L2 S2].
+  destruct (kprices_more (S p) (M - M') M' a L1) as [L3 S3].
+  replace (M - M' + M') with M in * by lia.
+  rewrite tprices_S. split; [rewrite mrg_length; lia|].
+  pose proof (mrg_cheapest _ _ (kprices_rising (S p) M) (hprices_rising p) a r L3 L2). lia.
+Qed.
+
+Lemma the_prices_hold_a_square : forall p n, n <= length (hprices p) ->
+  hold n p (psum (hprices p) n).
+Proof.
+  induction p as [|p IH]; intros n Hn.
+  - simpl in Hn. replace n with 0 by lia. apply hold_zero.
+  - destruct n as [|n]; [rewrite psum_zero; apply hold_zero|].
+    destruct (prices_well p) as (r & E & _ & _).
+    rewrite hprices_S in *. rewrite E in *.
+    rewrite mrg_head in * by (intros y Hy; exact (hprices_pos _ _ Hy)).
+    simpl length in Hn. rewrite mrg_length in Hn.
+    destruct (mrg_split r (hprices p) n ltac:(lia)) as (i & j & Eij & Hi & Hj & Hs).
+    rewrite psum_cons, Hs.
+    replace (1 + (psum r i + psum (hprices p) j)) with (psum (1 :: r) (S i) + psum (hprices p) j)
+      by (rewrite psum_cons; lia).
+    replace (S n) with (S i + j) by lia.
+    apply hold_split; [|apply IH; exact Hj].
+    rewrite <- E. apply the_prices_leave_one_penny_alone. rewrite E. simpl. lia.
+Qed.
+
+Lemma the_prices_leave_one_penny_alone_with_marks : forall p M a,
+  1 <= a <= length (kprices (S p) M) ->
+  exists M', M' <= M /\ kcost a (S p) M' (psum (kprices (S p) M) a).
+Proof.
+  intros p M; induction M as [|M IH]; intros a Ha.
+  - exists 0. split; [lia|]. apply kcost_base. apply the_prices_leave_one_penny_alone. exact Ha.
+  - destruct (kprices_head p M) as (k & Ek).
+    destruct (raised_shape p) as (_ & H2 & HlR & HsR).
+    rewrite kprices_S in *. rewrite Ek in *.
+    rewrite mrg_head in * by (intros y Hy; pose proof (H2 y Hy); lia).
+    destruct a as [|a]; [lia|].
+    simpl length in Ha. rewrite mrg_length in Ha.
+    destruct (mrg_split k (raised (prices p)) a ltac:(lia)) as (i & j & Eij & Hi & Hj & Hs).
+    rewrite psum_cons, Hs.
+    destruct (IH (S i) ltac:(simpl; lia)) as (M' & HM' & Hk).
+    destruct j as [|j].
+    + exists M'. split; [lia|]. rewrite psum_zero.
+      replace (S a) with (S i) by lia.
+      replace (1 + (psum k i + 0)) with (psum (1 :: k) (S i)) by (rewrite psum_cons; lia).
+      exact Hk.
+    + destruct p as [|p]; [simpl in Hj; lia|].
+      exists (S M'). split; [lia|].
+      rewrite (HsR (S j)) by lia.
+      replace (1 + (psum k i + (psum (prices (S p)) (S j) + 1)))
+        with (psum (1 :: k) (S i) + psum (prices (S p)) (S j) + 1) by (rewrite psum_cons; lia).
+      replace (S a) with (S i + S j) by lia.
+      apply kcost_lift; [exact Hk|].
+      apply the_prices_leave_one_penny_alone. lia.
+Qed.
+
+Lemma the_prices_make_a_run : forall p M n, 1 <= n <= length (tprices (S p) M) ->
+  exists M', M' <= M /\ hcost n (S p) M' (psum (tprices (S p) M) n).
+Proof.
+  intros p M n Hn. rewrite tprices_S in *.
+  destruct (kprices_head p M) as (k & Ek). rewrite Ek in *.
+  rewrite mrg_head in * by (intros y Hy; exact (hprices_pos _ _ Hy)).
+  destruct n as [|n]; [lia|].
+  simpl length in Hn. rewrite mrg_length in Hn.
+  destruct (mrg_split k (hprices p) n ltac:(lia)) as (i & j & Eij & Hi & Hj & Hs).
+  destruct (the_prices_leave_one_penny_alone_with_marks p M (S i)) as (M' & HM' & Hk).
+  { rewrite Ek. simpl. lia. }
+  exists M'. split; [exact HM'|].
+  rewrite psum_cons, Hs. rewrite Ek in Hk.
+  replace (1 + (psum k i + psum (hprices p) j)) with (psum (1 :: k) (S i) + psum (hprices p) j)
+    by (rewrite psum_cons; lia).
+  replace (S n) with (S i + j) by lia.
+  apply hcost_split; [exact Hk|]. apply the_prices_hold_a_square. exact Hj.
+Qed.
+
+(* The time law as a price list: with S pennies and at most M marks, the fewest ticks that hold
+   square n are the n cheapest prices on the list. *)
+Theorem the_fewest_ticks_are_the_cheapest_prices : forall p M n,
+  (forall ms M0 c', play (S p) [] ms M0 c' -> M0 <= M -> In n c' ->
+     n <= length (tprices (S p) M) /\ psum (tprices (S p) M) n <= length ms) /\
+  (1 <= n <= length (tprices (S p) M) ->
+     exists ms M0 c', play (S p) [] ms M0 c' /\ M0 <= M /\ In n c' /\
+       length ms = psum (tprices (S p) M) n).
+Proof.
+  intros p M n. destruct (time_space_merge_law (S p) M n) as [Hlow Hup]. split.
+  - intros ms M0 c' Hplay HM Hin.
+    destruct (Hlow ms M0 c' Hplay HM Hin) as (t & M' & Hh & HM' & Ht).
+    destruct (a_run_pays_the_prices _ _ _ _ M Hh HM') as [L Sx]. split; [exact L|lia].
+  - intros Hn. destruct (the_prices_make_a_run p M n Hn) as (M' & HM' & Hh).
+    exact (Hup _ _ Hh HM').
+Qed.
+
+(* What the list is: the lists for S, S - 1, ..., 1 pennies and M raised copies of the list for
+   S - 1, sorted together. *)
+Fixpoint stack (s : nat) : list nat :=
+  match s with
+  | 0 => []
+  | S q => prices (S q) ++ stack q
+  end.
+
+Lemma stack_S : forall q, stack (S q) = prices (S q) ++ stack q.
+Proof. reflexivity. Qed.
+
+Arguments stack : simpl never.
+
+Lemma hprices_stack : forall p, Permutation (hprices p) (stack p).
+Proof.
+  induction p as [|p IH]; [apply Permutation_refl|].
+  rewrite hprices_S, stack_S.
+  eapply Permutation_trans; [apply mrg_perm|]. apply Permutation_app_head. exact IH.
+Qed.
+
+Lemma kprices_copies : forall p M,
+  Permutation (kprices (S p) M) (prices (S p) ++ concat (repeat (raised (prices p)) M)).
+Proof.
+  intros p M; induction M as [|M IH].
+  - simpl repeat. simpl concat. rewrite app_nil_r. apply Permutation_refl.
+  - rewrite kprices_S. simpl repeat. simpl concat.
+    eapply Permutation_trans; [apply mrg_perm|].
+    eapply Permutation_trans; [apply Permutation_app_tail; exact IH|].
+    rewrite <- app_assoc. apply Permutation_app_head. apply Permutation_app_comm.
+Qed.
+
+Theorem the_price_list_is_the_lists_sorted_together : forall p M,
+  rising (tprices (S p) M) /\
+  Permutation (tprices (S p) M) (stack (S p) ++ concat (repeat (raised (prices p)) M)).
+Proof.
+  intros p M. rewrite tprices_S. split.
+  - apply mrg_rising; [apply kprices_rising|apply hprices_rising].
+  - eapply Permutation_trans; [apply mrg_perm|].
+    eapply Permutation_trans;
+      [apply Permutation_app; [apply kprices_copies|apply hprices_stack]|].
+    rewrite stack_S, <- !app_assoc. apply Permutation_app_head. apply Permutation_app_comm.
+Qed.
+
+(* The rule that builds one list: the list before it, sorted together with the term-by-term sums
+   of the new list and the list before it. *)
+Theorem the_rule_that_builds_a_price_list : forall p,
+  prices (S (S p)) = mrg (zipadd (prices (S (S p))) (prices (S p))) (prices (S p)) /\
+  length (prices (S p)) = 2 ^ p.
+Proof.
+  intros p. split; [|apply prices_length].
+  destruct (prices_well p) as (A' & EA & HA2 & HA).
+  change (prices (S (S p))) with (grow (prices (S p))). rewrite EA.
+  destruct (grow_shape A' HA2 HA) as (r & E & _ & _ & _ & Heq & _).
+  rewrite E. exact Heq.
+Qed.
+
+Lemma stack_length : forall s, length (stack s) + 1 = 2 ^ s.
+Proof.
+  induction s as [|s IH]; [reflexivity|].
+  rewrite stack_S, app_length, prices_length. simpl. lia.
+Qed.
+
+Lemma concat_repeat_length : forall (l : list nat) M, length (concat (repeat l M)) = M * length l.
+Proof.
+  intros l M; induction M as [|M IH]; [reflexivity|].
+  simpl repeat. simpl concat. rewrite app_length, IH. lia.
+Qed.
+
+(* The first wall is the length of the list. *)
+Theorem the_price_list_is_as_long_as_the_wall : forall p M,
+  length (tprices (S (S p)) M) + 1 = 2 ^ (S (S p)) + M * 2 ^ p.
+Proof.
+  intros p M.
+  rewrite (Permutation_length (proj2 (the_price_list_is_the_lists_sorted_together (S p) M))).
+  rewrite app_length, concat_repeat_length.
+  destruct (raised_shape (S p)) as (_ & _ & Hl & _). rewrite Hl, prices_length.
+  pose proof (stack_length (S (S p))). lia.
+Qed.
+
+(* The second wall is the number of prices that are 1 or 2. *)
+Definition cheap (l : list nat) : nat := length (filter (fun x => x <=? 2) l).
+
+Lemma cheap_app : forall l l', cheap (l ++ l') = cheap l + cheap l'.
+Proof. intros; unfold cheap; rewrite filter_app, app_length; reflexivity. Qed.
+
+Lemma cheap_perm : forall l l', Permutation l l' -> cheap l = cheap l'.
+Proof.
+  intros l l' H; induction H as [|x l l' H IH|x y l|l l' l'' H1 IH1 H2 IH2]; unfold cheap in *; simpl.
+  - reflexivity.
+  - destruct (x <=? 2); simpl; lia.
+  - destruct (x <=? 2); destruct (y <=? 2); reflexivity.
+  - lia.
+Qed.
+
+Lemma cheap_none : forall l, Forall (le 3) l -> cheap l = 0.
+Proof.
+  intros l H; induction H as [|x l Hx H IH]; [reflexivity|].
+  unfold cheap in *; simpl. destruct (x <=? 2) eqn:E; [apply Nat.leb_le in E; lia|exact IH].
+Qed.
+
+Lemma cheap_cons : forall x l, x <= 2 -> cheap (x :: l) = S (cheap l).
+Proof. intros x l H; unfold cheap; simpl. apply Nat.leb_le in H. rewrite H. reflexivity. Qed.
+
+Lemma prices_cheap : forall p, cheap (prices (S p)) = S p.
+Proof.
+  induction p as [|p IH]; [reflexivity|].
+  destruct (prices_well p) as (A' & EA & HA2 & HA).
+  change (prices (S (S p))) with (grow (prices (S p))). rewrite EA in *.
+  destruct (grow_shape A' HA2 HA) as (r & E & Hr2 & _ & _ & _ & Hr').
+  rewrite E, Hr'. rewrite !cheap_cons by lia.
+  rewrite (cheap_perm _ _ (mrg_perm _ _)), cheap_app.
+  rewrite cheap_cons in IH by lia.
+  rewrite (cheap_none (zipadd r A')).
+  - lia.
+  - eapply Forall_impl; [|apply (zipadd_all 2 2); assumption]. intros; simpl in *; lia.
+Qed.
+
+Lemma raised_cheap : forall p, cheap (raised (prices p)) = p.
+Proof.
+  intros [|p]; [reflexivity|].
+  pose proof (prices_cheap p) as H.
+  destruct (prices_well p) as (r & E & _ & _). rewrite E in *. simpl raised.
+  rewrite cheap_cons in * by lia. lia.
+Qed.
+
+Lemma stack_cheap : forall s, 2 * cheap (stack s) = s * (s + 1).
+Proof.
+  induction s as [|s IH]; [reflexivity|].
+  rewrite stack_S, cheap_app, prices_cheap. lia.
+Qed.
+
+Lemma concat_repeat_cheap : forall l M, cheap (concat (repeat l M)) = M * cheap l.
+Proof.
+  intros l M; induction M as [|M IH]; [reflexivity|].
+  simpl repeat. simpl concat. rewrite cheap_app, IH. lia.
+Qed.
+
+Theorem the_cheap_prices_are_the_wall_at_pace_two : forall p M,
+  2 * cheap (tprices (S p) M) = S p * (S p + 1) + 2 * (M * p).
+Proof.
+  intros p M.
+  rewrite (cheap_perm _ _ (proj2 (the_price_list_is_the_lists_sorted_together p M))).
+  rewrite cheap_app, concat_repeat_cheap, raised_cheap.
+  pose proof (stack_cheap (S p)). lia.
+Qed.
+
+(* The lists for one to four pennies, and three pennies with one mark, worked out by Coq. *)
+Example the_first_price_lists :
+  prices 1 = [1] /\ prices 2 = [1; 2] /\ prices 3 = [1; 2; 2; 4] /\
+  prices 4 = [1; 2; 2; 2; 4; 4; 4; 6] /\
+  tprices 3 0 = [1; 1; 1; 2; 2; 2; 4] /\ tprices 3 1 = [1; 1; 1; 2; 2; 2; 2; 2; 4].
+Proof. repeat split; vm_compute; reflexivity. Qed.
+
+(* ------------------------------------------------------------------ *)
 (* Assumption audit.                                                   *)
 (* ------------------------------------------------------------------ *)
 
@@ -4177,3 +5123,11 @@ Print Assumptions a_comparator_on_a_row_merges_two.
 Print Assumptions a_sorting_network_has_the_halvings.
 Print Assumptions a_butterfly_forgets_nothing.
 Print Assumptions a_wraparound_butterfly_merges.
+Print Assumptions one_penny_alone_pays_the_prices.
+Print Assumptions the_prices_leave_one_penny_alone.
+Print Assumptions the_fewest_ticks_are_the_cheapest_prices.
+Print Assumptions the_price_list_is_the_lists_sorted_together.
+Print Assumptions the_rule_that_builds_a_price_list.
+Print Assumptions the_price_list_is_as_long_as_the_wall.
+Print Assumptions the_cheap_prices_are_the_wall_at_pace_two.
+Print Assumptions the_first_price_lists.

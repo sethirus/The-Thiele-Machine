@@ -3577,14 +3577,18 @@ ways a play that is not the shortest gives itself away. Part (i) of Proposition 
 2.5. The marks, the play that only holds its square, the list P (S, M ) with both walls as its two
 ends, and the proof by machine are not in the papers cited. The check beside the chapter proves
 Lemma 25.14 and Theorems 25.15 and 25.16 in Coq, in both directions, for every S, M and
-N , with the recipe written as four inductive relations. It computes the recipe and the price list
-and finds them equal for S ≤ 8 and M ≤ 3, plays the recipe’s moves on the board for S ≤ 6,
-and compares the recipe with a search of the whole game for S ≤ 4 with marks and S = 5 with
-one. Searches too large for that file, run while writing, agreed for S = 6 with two  marks and for
-                                                                                p
-S = 7 with none, over 427,562,462 boards. Kráľovič’s Theorem 3.6 reaches 2 at Turing’s pace
-with p pebbles in a game that also clears the chain and pays a pebble for its first node, which is
-S(S + 1)/2 in the counting here.
+N , with the recipe written as four inductive relations. It proves Proposition 25.17 in Coq as
+well: the lists are built by a function, and for every S and M no play holds square N in fewer
+ticks than the N smallest entries of P (S, M ), some play takes exactly that many, P (S, M ) has
+Nmax (S, M ) entries, and Nlin (S, M ) of them are at most 2; the count of the entries equal to 4 is
+proved here only. It computes the recipe and the price list and finds them equal for S ≤ 8 and
+M ≤ 3, plays the recipe’s moves on the board for S ≤ 6, and compares the recipe with a search
+of the whole game for S ≤ 4 with marks and S = 5 with one. Searches too large for that file,
+run while writing, agreed for S = 6 with two     marks and for S = 7 with none, over 427,562,462
+boards. Kráľovič’s Theorem 3.6 reaches p2 at Turing’s pace with p pebbles in a game that also
+                                             
+
+clears the chain and pays a pebble for its first node, which is S(S + 1)/2 in the counting here.
 
 Proposition 25.19 (A chain inside any graph). [shown] Let G be a finite directed acyclic graph
 whose sources are permanently held and cost nothing, and play the game on G with S pennies:
@@ -3602,19 +3606,17 @@ strip.
 
 Proposition 25.20 (Two graphs without a long path). [shown]
 
-  (a) Let R be a commutative ring and w ∈ R with 2w invertible. The butterfly (a, b) 7→
-      (a + wb, a − wb) is a bijection of R2 . Hence the n-point transform over Z/p, for p an odd
-      prime with a root of unity of order n = 2d , done on n registers by n2 log2 n butterflies that
 
 
                                                     65
-      each overwrite the two registers they read, is a list of bijections of (Z/p)n : no step of it
-      sends two states to one.
-
+ (a) Let R be a commutative ring and w ∈ R with 2w invertible. The butterfly (a, b) 7→
+     (a + wb, a − wb) is a bijection of R2 . Hence the n-point transform over Z/p, for p an odd
+     prime with a root of unity of order n = 2d , done on n registers by n2 log2 n butterflies that
+     each overwrite the two registers they read, is a list of bijections of (Z/p)n : no step of it
+     sends two states to one.
   (b) On Z/2k the butterfly (a, b) 7→ (a + b, a − b) sends exactly two pairs to each pair it reaches.
       If 2k ≥ n = 2d , the transform built from it on n registers sends exactly 2(n/2) log2 n inputs
       to each output it reaches.
-
   (c) If each of g1 , . . . , gc : X → X sends at most two points to one, then gc ◦ · · · ◦ g1 sends at
       most 2c points to one. A comparator, which puts the smaller of two registers first, sends at
       most two rows to one. So a network of c comparators that sorts every order of n distinct
@@ -3636,7 +3638,6 @@ zeros.
 (c) The points sent to z by g ◦ f are the points f sends to one of the points g sends to z; induct
 on c. The rows a comparator sends to a row y are y and y with the two registers exchanged.
 The n! orders all go to the sorted row.
-
 Remark 25.21. On these two graphs the marks of the penny game are not the toll. The game
 on a graph treats a node’s inputs as values that may be wanted again, and on the eight-point
 butterfly graph it finds that three pennies reach no output, four reach each output without a
@@ -3662,9 +3663,6 @@ read off Proposition 25.17; under the three conditions of Section 23 each such b
 at least kT ln 2, on average over the preparation. For the two graphs they name without a long
 path, Proposition 25.20 gives the count instead: nothing for the transform in exact arithmetic,
 and log2 n! bits for a sorter.
-
-
-
 
                                                   66
 26     What’s shown, what’s chosen, what’s argued

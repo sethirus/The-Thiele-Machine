@@ -338,3 +338,25 @@ need 111105, 55549, 22467, 11232, 5646 merges, and 3903 at any pace, where the f
 Open after this: the game with marks on graphs that are neither chains nor made of steps that
 can be undone in place (trees, grids). Deciding the fewest pebbles for a general graph is
 PSPACE-complete even without marks (Chan, Lauria, Nordstrom, Vinyals, FOCS 2015).
+
+### The price list proved in Coq (2 December 2026)
+
+`monograph/checks/ch22_toll.v`, Part 18 (Part 17 holds the transform and the sorter). `psum` is
+the sum of a prefix, `rising` a list that never falls, `mrg` the sorted merge of two lists, with
+`mrg_cheapest` (any m and r prices off the two fronts cost at least the m + r cheapest together)
+and `mrg_split` (the n cheapest are prefixes of the two). `grow` builds the list for one more
+penny from the list before it by picking, at each step, the cheaper of the next unused price and
+the next waiting sum; `grow_spec` proves the result rising and a rearrangement of the old list
+with the term-by-term sums, and `grow_shape` reads off its head, its length and the equation
+`c = mrg (zipadd c A) A`.
+
+Lists: `prices s` (one penny alone, s pennies), `hprices p` (hold), `kprices p M` (one penny
+alone, M marks), `tprices p M` (the whole list). Theorems: `one_penny_alone_pays_the_prices` and
+`the_prices_leave_one_penny_alone` (Knill's lemma, both ways), `the_fewest_ticks_are_the_cheapest_prices`
+(with `time_space_merge_law`: no play is faster than the n cheapest prices, and a play takes
+exactly that), `the_price_list_is_the_lists_sorted_together`, `the_rule_that_builds_a_price_list`,
+`the_price_list_is_as_long_as_the_wall` (length + 1 = 2^S + M 2^(S-2)),
+`the_cheap_prices_are_the_wall_at_pace_two` (twice the count of prices up to 2 is
+S(S+1) + 2M(S-1)), and `the_first_price_lists` (the lists for one to four pennies, computed).
+75 audited statements, all closed under the global context. The count of prices equal to 4 is
+proved in the math spec and checked in Python, not in Coq.

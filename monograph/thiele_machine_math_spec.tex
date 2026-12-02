@@ -4031,7 +4031,11 @@ marks, the play that only holds its square, the list $P(S,M)$ with both walls as
 by machine are not in the papers cited.
 The check beside the chapter proves Lemma~\ref{spec:cut} and Theorems~\ref{spec:lone}
 and~\ref{spec:timelaw} in Coq, in both directions, for every $S$, $M$ and $N$, with the recipe written as
-four inductive relations. It computes the recipe and the price list and finds them equal for $S\le8$ and
+four inductive relations. It proves Proposition~\ref{spec:prices} in Coq as well: the lists are built by a
+function, and for every $S$ and $M$ no play holds square $N$ in fewer ticks than the $N$ smallest entries of
+$P(S,M)$, some play takes exactly that many, $P(S,M)$ has $N_{\max}(S,M)$ entries, and
+$N_{\mathrm{lin}}(S,M)$ of them are at most 2; the count of the entries equal to 4 is proved here only.
+It computes the recipe and the price list and finds them equal for $S\le8$ and
 $M\le3$, plays the recipe's moves on the board for $S\le6$, and compares the recipe with a search of the
 whole game for $S\le4$ with marks and $S=5$ with one. Searches too large for that file, run while writing,
 agreed for $S=6$ with two marks and for $S=7$ with none, over 427{,}562{,}462 boards.

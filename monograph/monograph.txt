@@ -11110,23 +11110,27 @@ The cheapest price is always the 1 you copied, and each price in the second batc
                198, two to 172, three to 162, and each of the next four saves ten more, to 122. The
                eighth reaches Turing’s pace at 114, and a ninth buys nothing. Time, room and toll,
                and the rate of exchange between any two of them is on the list.
-                   The check that goes with this chapter works out the recipe and the list separately
-               and finds them equal up to eight pennies and three marks, plays the recipe’s moves
-               on a board for up to six pennies, and compares the recipe with a search of every
-               possible game for up to four pennies with marks and five with one. Bigger searches
-               run while writing, six pennies with two marks and seven with none, which is
-               427,562,462 boards, agreed square for square. One thing in the numbers I’d have
-               bet against. Bennett’s thirteen moves for three pennies are the fewest. His schedule
-               for S pennies takes (3S − 1)/2 moves to reach the wall, and from four pennies on
-               that is no longer the fewest: 38 beats 40, 109 beats 121, 302 beats 364, 833 beats
+                   The check that goes with this chapter proves the list in Coq the way it proves the
+               recipe. The lists are built by a short program, and for every number of pennies and
+               marks Coq proves that no play reaches square N in fewer ticks than the N cheapest
+               prices, that some play takes exactly that many, that the list is as long as the first
+               wall, and that its prices of 1 and 2 number the second. The check also works out
+               the recipe and the list separately in code and finds them equal up to eight pennies
+               and three marks, plays the recipe’s moves on a board for up to six pennies, and
+               compares the recipe with a search of every possible game for up to four pennies
+               with marks and five with one. Bigger searches run while writing, six pennies with
                                                                22.8 A chain inside any computation   287
 
 
-1,093. Halfway is the right place to cut only some of the time. Knill saw this in
-1995; the growth rate of the cheapest crawl, about N 1.33 against Bennett’s N 1.58 ,
-was pinned down by Tetsuo Yokoyama in 2026. So when this book has said that
-Bennett’s machine crawls, the crawl is real but slower than Bennett’s own schedule
-needs.
+two marks and seven with none, which is 427,562,462 boards, agreed square for
+square. One thing in the numbers I’d have bet against. Bennett’s thirteen moves for
+three pennies are the fewest. His schedule for S pennies takes (3S − 1)/2 moves
+to reach the wall, and from four pennies on that is no longer the fewest: 38 beats
+40, 109 beats 121, 302 beats 364, 833 beats 1,093. Halfway is the right place to
+cut only some of the time. Knill saw this in 1995; the growth rate of the cheapest
+crawl, about N 1.33 against Bennett’s N 1.58 , was pinned down by Tetsuo Yokoyama
+in 2026. So when this book has said that Bennett’s machine crawls, the crawl is real
+but slower than Bennett’s own schedule needs.
 
 
 22.8 A chain inside any computation
@@ -11159,13 +11163,13 @@ Demaine, Jayson Lynch, Geronimo Mirano and Nirvan Tyagi asked in 2016 for lower
 bounds in exactly this kind of model, where an instruction is charged the bits it
 destroys and nothing else; they called it the major open direction. For the chain,
 this is the answer: a merge of a w-bit register destroys w bits, so the chain’s energy
-in their units is at least w times the floor above, and under the premise of chapter
-twenty, with the three conditions named there, at least kT ln 2 of heat for each of
-those bits. A million-link chain of 256-bit hashes in ten registers gives off at least a
-million bits’ worth of heat, about three femtojoules at room temperature, however
 288   22 Time, space and the toll
 
 
+               in their units is at least w times the floor above, and under the premise of chapter
+               twenty, with the three conditions named there, at least kT ln 2 of heat for each of
+               those bits. A million-link chain of 256-bit hashes in ten registers gives off at least a
+               million bits’ worth of heat, about three femtojoules at room temperature, however
                it’s scheduled. That isn’t much. It is the first floor in this book that stands on a whole
                algorithm rather than one reset, and it grows with the run.
 
@@ -11201,14 +11205,14 @@ million bits’ worth of heat, about three femtojoules at room temperature, howe
                each output it reaches, one halving for every butterfly in it: twelve bits for eight
                points, whoever computes it. Floating point rounds, which is a third case, and I
                haven’t counted it.
-                   Sorting is the other way round, and the book has been here before. A comparator
-               looks at two registers and puts the smaller first. Afterwards you can’t tell whether it
-               swapped them: two rows have become one. That’s a merge of one bit. A network
-               that sorts N different numbers sends all N! orders they could have come in to the
-               same sorted row, and each comparator at most halves the number of rows still apart,
-                                                             22.10 Found, chosen, and what’s left   289
+                                                              22.10 Found, chosen, and what’s left   289
 
 
+    Sorting is the other way round, and the book has been here before. A comparator
+looks at two registers and puts the smaller first. Afterwards you can’t tell whether it
+swapped them: two rows have become one. That’s a merge of one bit. A network
+that sorts N different numbers sends all N! orders they could have come in to the
+same sorted row, and each comparator at most halves the number of rows still apart,
 so it needs at least log2 N! comparators. For eight numbers that’s 16. The fewest
 comparators that sort eight is 19, which Robert Floyd and Donald Knuth proved, and
 the bitonic sorter everyone draws has 24. This is the card game of chapter twelve,
@@ -11233,7 +11237,6 @@ sorting N numbers has at least log2 N! comparators, for every N.
 
 
 22.10 Found, chosen, and what’s left
-
 Found: the two walls, with the exact price of a mark at each, and the floor of 2N − S
 ticks. The ceiling of the first wall is the wall number: a number read off the board
 that free moves leave alone and a mark moves by at most 2S−2 . It’s proved in the
@@ -11241,17 +11244,16 @@ math spec and in Coq for every number of pennies and every number of marks, and
 the search agrees as far as it goes, to six pennies. The pinned pennies it’s read from
 turned out to name a board exactly, up to free moves. The second wall is the chairs,
 run on the survivors’ gaps. Between the walls, the time law: the fewest ticks for
-every number of pennies, marks and squares, as a recipe, proved in Coq both ways,
-and as a price list whose two ends are the two walls, proved in the math spec and
-checked against the recipe to eight pennies. And off the strip, the count for the
-transform and the sorter.
-    Chosen: what a tick is, one move of any kind; what a merge is on a graph, a lift
-with any input missing; that square 0 is free. Change the first and the prices on the
-list change, though not how many of them there are. Change the third and every
-count shifts by one.
+every number of pennies, marks and squares, as a recipe and as a price list whose
+two ends are the two walls, both proved in the math spec and in Coq. And off the
+strip, the count for the transform and the sorter.
 290   22 Time, space and the toll
 
 
+                   Chosen: what a tick is, one move of any kind; what a merge is on a graph, a lift
+               with any input missing; that square 0 is free. Change the first and the prices on the
+               list change, though not how many of them there are. Change the third and every
+               count shifts by one.
                    Cited: Bennett’s recursion and its wall, Li, Tromp and Vitányi’s proof and their era-
                sure strategy, Král’ovič’s linear-time construction, Knill’s theorem for one penny left
                alone and his lemma on its prices, Yokoyama’s exponent, Demaine, Lynch, Mirano
@@ -12499,14 +12501,14 @@ the recipe: one penny left alone by three legs, a       marks the theorem is
 round of one tick and one mark for each mark spent, Knill’s (1995)
 then the reach, each leg the same job with one
 penny fewer and the halfway squares chosen best
-The fewest ticks that reach square N are the N          argued in the math spec    22
-cheapest prices on one list: the lists for S, S minus from the recipe, and
-1, down to 1 pennies and, for each mark, one more checked in code against
-copy of the list for S minus 1 with its 1 raised to 2, the recipe for up to
-each list being the one before it sorted together       eight pennies and three
-with the term-by-term sums of the two; the list has marks; the rule that
-2 to the S minus 1 plus M times 2 to the S minus 2 builds one list is Knill’s
-prices and S(S + 1)/2 plus (S minus 1)M of them lemma
+The fewest ticks that reach square N are the N          shown; the rule that       22
+cheapest prices on one list: the lists for S, S minus builds one list is Knill’s
+1, down to 1 pennies and, for each mark, one more lemma (1995)
+copy of the list for S minus 1 with its 1 raised to 2,
+each list being the one before it sorted together
+with the term-by-term sums of the two; the list has
+2 to the S minus 1 plus M times 2 to the S minus 2
+prices and S(S + 1)/2 plus (S minus 1)M of them
 are 1 or 2, so the two walls are its two ends
 With no marks the fewest ticks to the wall are 4, 13, computed in code from        22
 38, 109, 302 and 833 for two to seven pennies, so the recipe; the recipe
