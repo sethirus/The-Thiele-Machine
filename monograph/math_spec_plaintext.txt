@@ -3108,10 +3108,10 @@ marks, and Tmin (N, S, M ) the fewest ticks of such a play.
 The rules are Li, Tromp and Vitányi’s reversible pebble game on a line, with the lift priced.
 Place and unplace are inverse to each other, so the configurations connected by them form
 classes, and within a class every configuration is reachable from every other without a mark.
-Theorem 25.2 (The wall with marks). [shown] For S ≥ 2 and M ≥ 0,
-
-                                  Nmax (S, M ) = 2S − 1 + M · 2S−2 ,
-
+Theorem 25.2 (The wall with marks). [shown for S ≤ 4 in Coq and S ≤ 6 by search; the
+strategy for every S and M ; the ceiling for every S argued up to Lemma 25.3] For S ≥ 2 and
+M ≥ 0,
+                              Nmax (S, M ) = 2S − 1 + M · 2S−2 ,
 and Nmax (1, M ) = 1. Hence a play with S ≥ 2 pennies that reaches N has at least ⌈(N − 2S +
 1)/2S−2 ⌉ marks.
 
@@ -3136,51 +3136,81 @@ nothing lies to the left. What remains is TS−1 (a) = {a′ } ∪ TS−2 (a′ 
 L(S − 2, a′ )−1 , legal because L(S − 2, a′ ) is legal from {a′ }; it leaves {a′ } with S − 1 pennies
 free. Play L(S − 1, a′ ): the configuration is {a′ } ∪ TS−1 (a′ ) and square a′ + 2S−1 − 1 is reached.
 After M rounds the anchor is 2S−1 + M 2S−2 and the square reached is 2S − 1 + M 2S−2 .
-The ceiling. Put u = 2S−2 . An order of a configuration C with n pennies is a bijection
-π : C → {f, f + 1, . . . , S − 1}. For x ∈ C the present set is P (x) = {z ∈ C : π(z) >
-π(x)} ∪ {0} and the witness w(x) isthe largest element of P (x) below x. The cost of x is
-c(x) = max 0, ⌈(x − w(x) − 2π(x) )/u⌉ , and σ(C) is the least total cost of an order of C, with
-σ(∅) = 0. Read π as the order in which the pennies would be taken off, π(x) as the number of
-free pennies at that moment, and c(x) as the credit, in units of u squares, that the penny needs
-beyond the 2π(x) squares its free pennies can bridge. Four facts about σ give the ceiling.
-                                                     / C, x− holds and |C| < S, then σ(C ∪ {x}) ≤
+The ceiling. Put u = 2S−2 . For a configuration C with n pennies write A(C) = 2S−n , and
+for v ∈ C let lC (v) be the nearest element of C ∪ {0} below v and gC (v) = v − lC (v) its gap.
+Removing v from C costs cC (v) = max(0, gC (v) − A(C)), the excess of its gap over what the free
+pennies can bridge. A removal order of C takes its pennies off one at a time, each at the cost of
+the configuration it finds; so the allowance A doubles at every step, and a gap grows exactly
+when its left neighbour goes. σ(C) is the least total
+                                                  
+                                                       cost of a removal order of C, with σ(∅) = 0;
+equivalently σ(C) = minv∈C cC (v) + σ(C \ {v}) . Read σ as the least credit, in squares, that a
+certificate of Li, Tromp and Vitányi’s kind needs when each penny may lean on a witness further
+than its allowance. Call v free in C when gC (v) ≤ A(C). Four facts about σ give the ceiling.
+                                                     / C, x− holds and |C| < S, then x is free in
 (a) Placing beside a held square costs nothing. If x ∈
-σ(C): extend an optimal order of C by π(x) = f − 1; no present set of another penny changes,
-and w(x) = x − 1 at distance 1 ≤ 2f −1 .
-(b) Any removal costs at most one credit. For p ∈ C, σ(C \ {p}) ≤ σ(C) + 1. Take an optimal
-order π, k = π(p). If no penny has p as witness, delete p and raise every number below k by
-one: every witness is still present and higher-numbered, distances are unchanged and allowances
-cannot fall. Otherwise let r be the nearest penny to the right of p. Every penny with witness p
+C ∪ {x}, and removing it first returns C: σ(C ∪ {x}) ≤ σ(C).
+(b) Any removal costs at most u. For p ∈ C, σ(C \ {p}) ≤ σ(C) + u. Take an optimal order of
+C and let p go at step k with allowance Ak and gap gk . Call y an orphan when it goes before p
 
                                                     57
-lies to the right of p, every penny strictly between p and such an orphan y has a number below
-π(y), and if π(r) > k no penny could have witness p; so a = π(r) < k and w(r) = p. Give r the
-number k, raise every number below a by one, and leave the rest. Then r’s witness is w(p): it lies
-left of p, its number exceeds k, and nothing between it and r has a number above k. Its distance
-is (r − p) + (p − w(p)) ≤ 2a + c(r)u + 2k + c(p)u ≤ 2k + (c(r) + c(p) + 1)u, since a ≤ S − 2. Every
-other orphan of p has r as a nearer higher-numbered penny on its left, at a smaller distance
-than p was. Every other penny keeps its witness, which remains higher-numbered because the
-renumbering is order-preserving away from r, and r’s new number exceeds that of any penny
-that had r as witness. The total cost is σ(C) − c(p) − c(r) + (c(r) + c(p) + 1) = σ(C) + 1.
-(c) Unplacing beside a held square costs nothing. If x ∈ C and x− holds, then σ(C \ {x}) ≤ σ(C).
-(d) The chain bound. If C has an order of total cost σ, then max C ≤ 2S − 1 + σu: follow
-witnesses from the largest penny to the origin; the numbers strictly increase along the way, so
-the allowances 2π met are distinct powers of two below 2S and sum to at most 2S − 1, and the
-credits met sum to at most σ.
-Now let ∅ = C0 , C1 , . . . , CT be a play with M marks. By (a), (c) and (b), σ(Ct ) never rises on
-a place or an unplace and rises by at most one on a merge, so σ(CT ) ≤ M , and by (d) every
-square reached is at most 2S − 1 + M u.
+with p as its left neighbour at that moment. If there is no orphan, delete p from the order: every
+earlier step keeps its gap and doubles its allowance, every later step is unchanged. Otherwise
+let r be the nearest penny to the right of p in C. Every orphan lies right of p; one that went
+while r was still there would have r, not p, as its left neighbour; so r goes before p, at some
+step a < k with allowance Aa , r is an orphan, and every other orphan goes after r. Delete p
+and move r to p’s step. Steps before r’s old step keep their gaps and double their allowances.
+Steps between keep their allowances, and an orphan among them now has r, nearer than p, as
+its left neighbour. r at p’s step has the allowance Ak and, with w the left neighbour p had then,
+the gap (r − p) + gk ≤ Aa + c(r) + gk , so it costs at most c(r) + c(p) + Aa , and Aa ≤ 2S−2 = u
+because a ≤ n − 1. Later steps are unchanged.
+(c) Taking off a free penny never raises σ. If x is free in C then σ(C \ {x}) ≤ σ(C). This is the
+one fact not proved in full here; its status is set out after the proof.
+(d) The chain bound. max C ≤ 2S − 1 + σ(C). In an optimal order, the largest penny goes with
+some gap g and allowance As , so it lies within As + c of its left neighbour then, which goes later
+at a larger allowance; follow left neighbours at their removal steps to the origin. The allowances
+met are distinct powers of two below 2S and sum to at most 2S − 1, and the costs met sum to
+at most σ(C).
+Now let ∅ = C0 , . . . , CT be a play with M marks. By (a), (c) and (b), σ(Ct ) never rises on a
+place or an unplace and rises by at most u on a merge, so σ(CT ) ≤ M u, and by (d) every square
+reached is at most 2S − 1 + M u.
 
 Argued in Chapter 22 of the book.
-Remark 25.3. With M = 0 the theorem is Li, Tromp and Vitányi’s Corollary 2, and (a), (c)
+
+Lemma 25.3 (The one case left in (c)). [checked by machine, not proved] Let x ∈ C with
+gC (x) < 2A(C), and let l = lC (x) be a penny with gC (l) > 2A(C). Then some optimal removal
+order of C does not begin with l.
+
+Remark 25.4 (Where (c) stands). Write A = A(C). The statement proved by induction on |C|
+is: for every optimal order π of C and every x ∈ C with gC (x) < 2A, deleting x from π gives an
+order of C \ {x} of cost at most cost(π) + max(0, gC (x) − A); (c) is the case gC (x) ≤ A. Let
+v be the first penny π removes and π ′ the rest, an optimal order of C \ {v} whose allowances
+start at 2A. If v = x the cost drops by max(0, gC (x) − A). If v is neither neighbour of x,
+the gap of x is unchanged, the induction gives the deleted π ′ no extra cost, and v costs no
+more at the doubled allowance. If v is the right neighbour r, the same holds for π ′ , and r now
+costs max(0, gC (r) + gC (x) − 2A) ≤ max(0, gC (r) − A) + max(0, gC (x) − A). If v is the left
+neighbour l with gC (l) ≤ 2A, the gap of x in C \ {l} is gC (x) + gC (l) < 4A, the induction allows
+max(0, gC (x) + gC (l) − 2A), and l costs nothing at the doubled allowance; the same inequality
+closes the case. What remains is v = l with gC (l) > 2A, and Lemma 25.3 says that case can be
+avoided by choosing another optimal order. Two swaps show how far that goes: moving a penny
+with gap at least 2A one step later past a penny not beside it never costs more, and swapping l
+with x never costs more; what blocks the swap is a run of costly left neighbours of l taken off
+right to left. In every optimal order found by exhaustive search, for S = 4 to position 22, S = 5
+to 17 and S = 6 to 13, more than a million pairs (C, x), no optimal order begins with such an l;
+and (c) itself holds on every configuration for S = 3 to position 20, S = 4 to 26, S = 5 to 32 and
+S = 6 to 24. The wall with marks is proved in Coq for two, three and four pennies by a closed
+certificate, independently of (c).
+Remark 25.5. With M = 0 the theorem is Li, Tromp and Vitányi’s Corollary 2, and (a), (c)
 and (d) with every cost zero are their Theorem 1 and Corollary 1. Their m-erasure strategy
 reaches (M + 1)2S−2 while also removing every pebble; with the lift priced as here, the wall is
 3 · 2S−2 − 1 squares further for every M . The check beside the chapter plays every game for
-S ≤ 5 and the marks it can afford, and a search while writing went to S = 6 with one mark;
-none left the formula. For S ≤ 6 the search also confirms (a), (b) and (c) on every configuration
-below its cap.
 
-Proposition 25.4 (Turing’s pace). [shown] Every play that reaches N has at least N placements
+
+                                                58
+S ≤ 5 and the marks it can afford, and a search while writing went to S = 6 with one mark;
+none left the formula. Remark 25.4 gives the search behind (c).
+
+Proposition 25.6 (Turing’s pace). [shown] Every play that reaches N has at least N placements
 and at least N − S removals, so T ≥ 2N − S. A play with exactly 2N − S ticks places every
 square from 1 to N exactly once, in increasing order, and removes exactly N − S pennies; the S
 pennies held when N is placed are its survivors.
@@ -3190,12 +3220,12 @@ to square 1. Placements minus removals is the number held, at most S. Equality i
 forces exactly one placement per square and exactly N − S removals, with S pennies held at the
 end; and square k’s one placement comes after square k − 1’s.
 
-Theorem 25.5 (The wall at Turing’s pace). [shown] Let Nlin (S, M ) be the largest N with
+Theorem 25.7 (The wall at Turing’s pace). [shown] Let Nlin (S, M ) be the largest N with
 Tmin (N, S, M ) = 2N − S. Then
 
-                                               S(S + 1)
-                              Nlin (S, M ) =            + (S − 1)M.
-                                                  2
+                                                   S(S + 1)
+                                  Nlin (S, M ) =            + (S − 1)M.
+                                                      2
 Hence a play at that pace that reaches N has at least ⌈(N − S(S + 1)/2)/(S − 1)⌉ marks when
 S ≥ 2, and none are needed when S(S + 1)/2 ≥ N .
 
@@ -3204,10 +3234,8 @@ q1 < · · · < qS = N be its survivors, q0 = 0, di = qi+1 − qi and Gi = {qi +
 0 ≤ i < S. Every square of Gi is placed once and removed once before the end, since it is not
 a survivor; no square is placed twice, so a penny that comes off never returns. Call a removal
 clean when the square to its left is held at that moment, whatever the move was called, and
-
-                                                 58
-a true merge otherwise; true merges are merges, so their number ti on squares of Gi satisfies
-  i ti ≤ M .
+a true merge otherwise; true merges are merges, so their number ti on squares of Gi satisfies
+   i ti ≤ M .
 P
 
 Three facts about moments before the end. First, the largest square placed so far, the frontier,
@@ -3234,7 +3262,10 @@ Schedule. Place 1, . . . , S. Every later round takes one penny off and places t
 so the pace is two ticks a square. First take off S − 1, S − 2, . . . , 1, one a round, while placing
 S + 1, . . . , 2S − 1: the pennies hold S, . . . , 2S − 1, and square S has lost its left neighbour. Then,
 M times, with the block b, b + 1, . . . , b + S − 1 held and b − 1 empty: take off b + S − 2, . . . , b + 1
-from the right, each beside a held square, while placing b + S, . . . , b + 2S − 3; then merge b
+
+
+                                                      59
+from the right, each beside a held square, while placing b + S, . . . , b + 2S − 3; then merge b
 while placing b + 2S − 2. The block is now b + S − 1, . . . , b + 2S − 2, moved by S − 1, with its
 first square’s left neighbour empty, so after M marks the first survivor is q1 = S + (S − 1)M
 and the pennies hold q1 , . . . , q1 + S − 1. Finally, for i = 1, . . . , S − 1 in turn, take off the
@@ -3246,24 +3277,23 @@ place 5; take 4, place 6; merge 3, place 7; take 6, place 8: thirteen ticks, sur
 check beside the chapter confirms both parts for S ≤ 4 and the search went to S = 6.
 
 Argued in Chapter 22 of the book.
-Remark 25.6. Between the two walls the exact frontier is a staircase: past Nlin each square costs
+Remark 25.8. Between the two walls the exact frontier is a staircase: past Nlin each square costs
 4, 6, . . . , 2(S − 1) ticks in turn. For S = 5 and M = 0: two ticks a square to 15, four to 25, six
 to 28, eight to 30, ten for 31. The search gives the staircase for S ≤ 6; no proof of its shape is
 offered. Bennett’s recursion reaches the wall in (3S − 1)/2 ticks, the fewest for S ≤ 3 but not for
 S ≥ 4 (38 against 40, 109 against 121, 302 against 364), as Knill’s recursion    shows; Yokoyama
-                                                                          p
-gives the growth rate of the fewest. Kráľovič’s Theorem 3.6 reaches 2 at the same pace with
+gives the growth rate of the fewest. Kráľovič’s Theorem 3.6 reaches p2 at the same pace with
+                                                                          
+
 p pebbles in a game that also clears the chain and pays a pebble for its first node, which is
 S(S + 1)/2 in the counting here.
 
-Proposition 25.7 (A chain inside any graph). [shown] Let G be a finite directed acyclic graph
+Proposition 25.9 (A chain inside any graph). [shown] Let G be a finite directed acyclic graph
 whose sources are permanently held and cost nothing, and play the game on G with S pennies:
 place v while every predecessor of v is held, remove v for nothing while every predecessor is
 held, and otherwise lift v for a mark. If v1 → v2 → · · · → vN is a directed path from a source
 v0 , then the restriction of any play to {v1 , . . . , vN }, with vj read as square j, is a play of the
-
-                                                      59
-strip game with S pennies and no more marks. Hence a play on G reaching vN has at least
+strip game with S pennies and no more marks. Hence a play on G reaching vN has at least
 ⌈(N − 2S + 1)/2S−2 ⌉ marks, and one at Turing’s pace at least ⌈(N − S(S + 1)/2)/(S − 1)⌉.
 
 Proof. A placement of vj needs vj−1 held; a free removal of vj needs vj−1 held; a lift of vj with
@@ -3272,9 +3302,9 @@ path are dropped. Ticks only fall, so a pace of two ticks a square on G is at mo
 strip.
 
 Argued in Chapter 22 of the book.
-Remark 25.8 (Energy). Demaine, Lynch, Mirano and Tyagi charge an instruction the bits it
+Remark 25.10 (Energy). Demaine, Lynch, Mirano and Tyagi charge an instruction the bits it
 destroys. A merge on the strip forgets one register of w bits, so a chain of N steps in S registers
-destroys at least w times the marks of Theorem 25.2 or, at Turing’s pace, of Theorem 25.5;
+destroys at least w times the marks of Theorem 25.2 or, at Turing’s pace, of Theorem 25.7;
 under the three conditions of Section 23 each such bit hands the bath at least kT ln 2, on average
 over the preparation. Nothing here speaks to graphs without a long path: on the eight-point
 fast Fourier transform four pennies pebble every output in turn with no mark, and holding all
@@ -3288,7 +3318,9 @@ the price list c ≡ 1 obeys the toll for every reading. (b) Let a machine carry
 list c : I → N, and suppose some step from s by i raises the box. If c obeys the toll, then the run
 ii from s costs at least 2 and raises the box once, so c(τ, s) ≤ raises(τ, s) fails.
 
-Proof. (a) Every move costs 1. (b) c(i) ≥ 1 by the toll; from δ(s, i) the box is up, so the second
+
+                                                  60
+Proof. (a) Every move costs 1. (b) c(i) ≥ 1 by the toll; from δ(s, i) the box is up, so the second
 step raises nothing and costs c(i).
 
 Argued in Chapter 23 of the book.
@@ -3315,8 +3347,7 @@ a raising step of B at t takes the reading from yes to no.
 
 Argued in Chapter 23 of the book.
 
-                                                  60
-Proposition 26.3 (Branching steps on a finite yes side). [shown] Let → be a relation on S (a
+Proposition 26.3 (Branching steps on a finite yes side). [shown] Let → be a relation on S (a
 state may have several next states). Let Y be the finite set of states where the box is up, with
 every y ∈ Y having at least one next state and every next state of y ∈ Y in Y , and let some
 s∈/ Y have a next state in Y . Then two distinct states of Y ∪ {s} have a common next state.
@@ -3342,7 +3373,9 @@ N is one step from (λx.x)N and from (λy.N )M , for any M and y not free in N .
 statement, Theorem 26.4, applies to one run of any kind of step, including noisy and quantum
 steps with infinitely many yes states. Steps in continuous time are not covered.
 
-Thesis 26.6 (The Thiele thesis). [thesis] Every physical system, taken together with everything it
+
+                                                  61
+Thesis 26.6 (The Thiele thesis). [thesis] Every physical system, taken together with everything it
 interacts with, evolves by steps that keep the even spread: on a countable set of states, the step’s
 table of chances has every column summing to one as well as every row, as in Proposition 24.3;
 for quantum states, the step is unital, Φ(1) = 1; on a continuum of states with a measure µ
@@ -3372,8 +3405,7 @@ starts with g(x, o) = m∗ for every (x, o) ∈ J. Then h is one-to-one on J, so
 on at least |J| states. In particular, if J = P × A, the outside lands on at least |P | · |A| states,
 |P | times the |A| it could be in before; for |P | = 2 that is twice, one bit.
 
-                                                 61
-Proof. If h(x, o) = h(x′ , o′ ) for two different starts in J, then G(x, o) = (m∗ , h(x, o)) = G(x′ , o′ ).
+Proof. If h(x, o) = h(x′ , o′ ) for two different starts in J, then G(x, o) = (m∗ , h(x, o)) = G(x′ , o′ ).
 
 
 Argued in Chapters 0 and 23 of the book.
@@ -3396,7 +3428,10 @@ accepted and rejected inputs alike. Proposition 26.11 shows that everything in t
 but computability holds by definition of any process with final answers and a next state for every
 state, taken on the states its runs reach from inputs indexed by N, which are countably many.
 
-Proposition 26.11 (Final answers are a reading that never goes back). [shown] Let f : S → S,
+
+
+                                                   62
+Proposition 26.11 (Final answers are a reading that never goes back). [shown] Let f : S → S,
 a set of starts, and an answer q : S → {⊥, yes, no} be given, ordered by ⊥ ≤ yes, ⊥ ≤ no and
 each value below itself. On the states reachable from the starts, q is final (once q(s) is yes or no,
 q(f (s)) is the same) exactly when q(s) ≤ q(f (s)) for every reachable s. So the process, with its
@@ -3406,18 +3441,14 @@ Proof. If q(s) = ⊥ the inequality holds; if q(s) is yes or no, q(s) ≤ q(f (s
 q(f (s)) = q(s).
 
 Argued in Chapter 23 of the book.
-
 Proposition 26.12 (What a final answer accepts). [shown] Let f : S → S on a countable S
 coded in N, ι : N → S, and a box r, all computable, with r(f n (ι(x))) = yes ⇒ r(f n+1 (ι(x))) = yes
 for every x, n. Let A = {x : ∃n r(f n (ι(x))) = yes}.
 
  (a) A is listable: some program lists exactly the elements of A.
-
  (b) Every listable set is the set A of such a description.
-
  (c) Given the statement of Remark 26.10, every set that a physical process accepts with final
      answers is listable.
-
  (d) The condition on rejected inputs is needed: the reading that starts at no, is yes while
      program x is running, and falls to no for good when it stops, is yes for good exactly on the
      programs that never stop, and that set is not listable.
@@ -3425,9 +3456,7 @@ for every x, n. Let A = {x : ∃n r(f n (ι(x))) = yes}.
 Proof. (a) At round m, run each x < m for m steps and list x if its box is up. If x ∈ A with the
 box up at step n, it is up at every later step, so x is listed at round max(n, x) + 1; only elements
 of A are listed. (b) Given a listing program, let the state hold an input and a search of the list
-
-                                                   62
-for it; on finding it the machine steps from its stopped state to itself forever, and the box reads
+for it; on finding it the machine steps from its stopped state to itself forever, and the box reads
 whether it has stopped, which nothing turns off. (c) follows from (a). (d) If a program listed
 the programs that never stop, running it beside the search for a stop would decide for every
 program whether it stops, which no program does.
@@ -3444,7 +3473,6 @@ mark, the model contains tables that rub it out and tables that print it with no
 condition of the model makes a mark, once written, stay.
 
 Proof. Every map of that type is a table.
-
 Remark 26.14 (Turing’s own record). [cited (Turing, 1936)] Turing’s 1936 machines write the
 figures of the computed sequence on alternate squares, and of the rest he wrote, “It will only be
 these rough notes which will be liable to erasure”; the sequence computed is “the subsequence of
@@ -3453,7 +3481,9 @@ goes back. The figures stay on the tape by the convention he uses in writing tab
 sequence computed stays by his definition of it. Neither is held by the model’s step, and both
 are priced at zero.
 
-Argued in Chapter 23 of the book.
+                                                 63
+Argued in Chapter 23 of the book.
+
 Proposition 26.15 (A machine that stops, read through whether it has stopped). [shown] Let
 g : S ⇀ S be a partial step, H the states with no next step, ḡ(s) = g(s) for s ∈
                                                                                 / H and ḡ(s) = s
@@ -3465,22 +3495,24 @@ Proof. A stopped state stays stopped, so the box never falls; the run from s0 ra
 move costs 1.
 
 Argued in Chapter 23 of the book.
+
 Theorem 26.16 (The blindfold). [shown] Let (S, I, δ) be a machine with s0 ∈ S and a list of
 moves τ such that x = run(τ, s0 ) ̸= s0 . Let Ŝ = S × {no, yes}, δ̂((s, β), i) = (δ(s, i), β ′ ) with
 β ′ = yes when β = yes or δ(s, i) = x and β ′ = no otherwise, ĉ ≡ 1, the box r̂(s, β) = β, and
 starts {(s, no) : s ∈ S}. Then:
 
  (a) (Ŝ, I, δ̂, r̂, ĉ) with those starts is a Thiele machine;
+
  (b) through the window π(s, β) = s, every run of it is a run of (S, I, δ): π(run(τ ′ , (s, β))) =
      run(τ ′ , s) for every τ ′ , s, β;
+
  (c) (s, no) and (s, yes) have the same picture and different readings, so no function of the
      picture gives the reading.
 
 So (S, I, δ) is what remains of a Thiele machine when its box is covered by the window π and
 the price of every move, settling included, is set to 0.
 
-                                                   63
-Proof. (a) β never goes from yes to no; from (s0 , no) the run τ is nonempty and its last step
+Proof. (a) β never goes from yes to no; from (s0 , no) the run τ is nonempty and its last step
 lands on x, so the box is up at the end; every move costs 1. (b) By induction on τ ′ . (c) By
 inspection.
 
@@ -3493,5 +3525,5 @@ Argued in Chapter 23 of the book.
 
 
 
-                                             64
+                                                   64
 

@@ -3529,7 +3529,7 @@ The rules are Li, Tromp and Vit\'anyi's reversible pebble game on a line, with t
 unplace are inverse to each other, so the configurations connected by them form classes, and within a class
 every configuration is reachable from every other without a mark.
 
-\begin{theorem}[The wall with marks]\label{spec:wall} \kind{shown}
+\begin{theorem}[The wall with marks]\label{spec:wall} \kind{shown for $S\le4$ in Coq and $S\le6$ by search; the strategy for every $S$ and $M$; the ceiling for every $S$ argued up to Lemma~\ref{spec:open-case}}
 For $S\ge2$ and $M\ge0$,
 \[
 N_{\max}(S,M)\;=\;2^S-1+M\cdot 2^{S-2},
@@ -3563,55 +3563,79 @@ $L(S-2,a')^{-1}$, legal because $L(S-2,a')$ is legal from $\{a'\}$; it leaves $\
 free. Play $L(S-1,a')$: the configuration is $\{a'\}\cup T_{S-1}(a')$ and square $a'+2^{S-1}-1$ is reached.
 After $M$ rounds the anchor is $2^{S-1}+M\,2^{S-2}$ and the square reached is $2^S-1+M\,2^{S-2}$.
 
-\emph{The ceiling.} Put $u=2^{S-2}$. An \emph{order} of a configuration $C$ with $n$ pennies is a bijection
-$\pi:C\to\{f,f+1,\dots,S-1\}$. For $x\in C$ the \emph{present} set is $P(x)=\{z\in C:\pi(z)>\pi(x)\}\cup\{0\}$
-and the \emph{witness} $w(x)$ is the largest element of $P(x)$ below $x$. The \emph{cost} of $x$ is
-$c(x)=\max\bigl(0,\lceil (x-w(x)-2^{\pi(x)})/u\rceil\bigr)$, and $\sigma(C)$ is the least total cost of an
-order of $C$, with $\sigma(\emptyset)=0$. Read $\pi$ as the order in which the pennies would be taken off,
-$\pi(x)$ as the number of free pennies at that moment, and $c(x)$ as the credit, in units of $u$ squares,
-that the penny needs beyond the $2^{\pi(x)}$ squares its free pennies can bridge. Four facts about
+\emph{The ceiling.} Put $u=2^{S-2}$. For a configuration $C$ with $n$ pennies write $A(C)=2^{S-n}$, and for
+$v\in C$ let $l_C(v)$ be the nearest element of $C\cup\{0\}$ below $v$ and $g_C(v)=v-l_C(v)$ its \emph{gap}.
+Removing $v$ from $C$ \emph{costs} $c_C(v)=\max(0,\,g_C(v)-A(C))$, the excess of its gap over what the free
+pennies can bridge. A \emph{removal order} of $C$ takes its pennies off one at a time, each at the cost of the
+configuration it finds; so the allowance $A$ doubles at every step, and a gap grows exactly when its left
+neighbour goes. $\sigma(C)$ is the least total cost of a removal order of $C$, with $\sigma(\emptyset)=0$;
+equivalently $\sigma(C)=\min_{v\in C}\bigl[c_C(v)+\sigma(C\setminus\{v\})\bigr]$. Read $\sigma$ as the least
+credit, in squares, that a certificate of Li, Tromp and Vit\'anyi's kind needs when each penny may lean on a
+witness further than its allowance. Call $v$ \emph{free} in $C$ when $g_C(v)\le A(C)$. Four facts about
 $\sigma$ give the ceiling.
 
-(a) \emph{Placing beside a held square costs nothing.} If $x\notin C$, $x^-$ holds and $|C|<S$, then
-$\sigma(C\cup\{x\})\le\sigma(C)$: extend an optimal order of $C$ by $\pi(x)=f-1$; no present set of another
-penny changes, and $w(x)=x-1$ at distance $1\le 2^{f-1}$.
+(a) \emph{Placing beside a held square costs nothing.} If $x\notin C$, $x^-$ holds and $|C|<S$, then $x$ is free
+in $C\cup\{x\}$, and removing it first returns $C$: $\sigma(C\cup\{x\})\le\sigma(C)$.
 
-(b) \emph{Any removal costs at most one credit.} For $p\in C$, $\sigma(C\setminus\{p\})\le\sigma(C)+1$. Take
-an optimal order $\pi$, $k=\pi(p)$. If no penny has $p$ as witness, delete $p$ and raise every number below
-$k$ by one: every witness is still present and higher-numbered, distances are unchanged and allowances
-cannot fall. Otherwise let $r$ be the nearest penny to the right of $p$. Every penny with witness $p$ lies to
-the right of $p$, every penny strictly between $p$ and such an orphan $y$ has a number below $\pi(y)$, and if
-$\pi(r)>k$ no penny could have witness $p$; so $a=\pi(r)<k$ and $w(r)=p$. Give $r$ the number $k$, raise
-every number below $a$ by one, and leave the rest. Then $r$'s witness is $w(p)$: it lies left of $p$, its
-number exceeds $k$, and nothing between it and $r$ has a number above $k$. Its distance is
-$(r-p)+(p-w(p))\le 2^a+c(r)u+2^k+c(p)u\le 2^k+(c(r)+c(p)+1)u$, since $a\le S-2$. Every other orphan of $p$
-has $r$ as a nearer higher-numbered penny on its left, at a smaller distance than $p$ was. Every other
-penny keeps its witness, which remains higher-numbered because the renumbering is order-preserving away from
-$r$, and $r$'s new number exceeds that of any penny that had $r$ as witness. The total cost is
-$\sigma(C)-c(p)-c(r)+(c(r)+c(p)+1)=\sigma(C)+1$.
+(b) \emph{Any removal costs at most $u$.} For $p\in C$, $\sigma(C\setminus\{p\})\le\sigma(C)+u$. Take an
+optimal order of $C$ and let $p$ go at step $k$ with allowance $A_k$ and gap $g_k$. Call $y$ an \emph{orphan}
+when it goes before $p$ with $p$ as its left neighbour at that moment. If there is no orphan, delete $p$ from
+the order: every earlier step keeps its gap and doubles its allowance, every later step is unchanged. Otherwise
+let $r$ be the nearest penny to the right of $p$ in $C$. Every orphan lies right of $p$; one that went while $r$
+was still there would have $r$, not $p$, as its left neighbour; so $r$ goes before $p$, at some step $a<k$ with
+allowance $A_a$, $r$ is an orphan, and every other orphan goes after $r$. Delete $p$ and move $r$ to $p$'s step.
+Steps before $r$'s old step keep their gaps and double their allowances. Steps between keep their allowances,
+and an orphan among them now has $r$, nearer than $p$, as its left neighbour. $r$ at $p$'s step has the
+allowance $A_k$ and, with $w$ the left neighbour $p$ had then, the gap $(r-p)+g_k\le A_a+c(r)+g_k$, so it costs
+at most $c(r)+c(p)+A_a$, and $A_a\le 2^{S-2}=u$ because $a\le n-1$. Later steps are unchanged.
 
-(c) \emph{Unplacing beside a held square costs nothing.} If $x\in C$ and $x^-$ holds, then
-$\sigma(C\setminus\{x\})\le\sigma(C)$. %% LEMMA C PROOF
+(c) \emph{Taking off a free penny never raises $\sigma$.} If $x$ is free in $C$ then
+$\sigma(C\setminus\{x\})\le\sigma(C)$. This is the one fact not proved in full here; its status is set out
+after the proof.
 
-(d) \emph{The chain bound.} If $C$ has an order of total cost $\sigma$, then
-$\max C\le 2^S-1+\sigma u$: follow witnesses from the largest penny to the origin; the numbers strictly
-increase along the way, so the allowances $2^{\pi}$ met are distinct powers of two below $2^S$ and sum to at
-most $2^S-1$, and the credits met sum to at most $\sigma$.
+(d) \emph{The chain bound.} $\max C\le 2^S-1+\sigma(C)$. In an optimal order, the largest penny goes with some
+gap $g$ and allowance $A_s$, so it lies within $A_s+c$ of its left neighbour then, which goes later at a larger
+allowance; follow left neighbours at their removal steps to the origin. The allowances met are distinct powers
+of two below $2^S$ and sum to at most $2^S-1$, and the costs met sum to at most $\sigma(C)$.
 
-Now let $\emptyset=C_0,C_1,\dots,C_T$ be a play with $M$ marks. By (a), (c) and (b), $\sigma(C_t)$ never rises
-on a place or an unplace and rises by at most one on a merge, so $\sigma(C_T)\le M$, and by (d) every square
-reached is at most $2^S-1+M u$.
+Now let $\emptyset=C_0,\dots,C_T$ be a play with $M$ marks. By (a), (c) and (b), $\sigma(C_t)$ never rises on a
+place or an unplace and rises by at most $u$ on a merge, so $\sigma(C_T)\le Mu$, and by (d) every square reached
+is at most $2^S-1+Mu$.
 \end{proof}
 
 \argued{sec:toll-time-space}
+
+\begin{lemma}[The one case left in (c)]\label{spec:open-case} \kind{checked by machine, not proved}
+Let $x\in C$ with $g_C(x)<2A(C)$, and let $l=l_C(x)$ be a penny with $g_C(l)>2A(C)$. Then some optimal removal
+order of $C$ does not begin with $l$.
+\end{lemma}
+
+\begin{remark}[Where (c) stands]\label{spec:c-status}
+Write $A=A(C)$. The statement proved by induction on $|C|$ is: for every optimal order $\pi$ of $C$ and every
+$x\in C$ with $g_C(x)<2A$, deleting $x$ from $\pi$ gives an order of $C\setminus\{x\}$ of cost at most
+$\mathrm{cost}(\pi)+\max(0,g_C(x)-A)$; (c) is the case $g_C(x)\le A$. Let $v$ be the first penny $\pi$ removes
+and $\pi'$ the rest, an optimal order of $C\setminus\{v\}$ whose allowances start at $2A$. If $v=x$ the cost
+drops by $\max(0,g_C(x)-A)$. If $v$ is neither neighbour of $x$, the gap of $x$ is unchanged, the induction
+gives the deleted $\pi'$ no extra cost, and $v$ costs no more at the doubled allowance. If $v$ is the right
+neighbour $r$, the same holds for $\pi'$, and $r$ now costs $\max(0,g_C(r)+g_C(x)-2A)\le
+\max(0,g_C(r)-A)+\max(0,g_C(x)-A)$. If $v$ is the left neighbour $l$ with $g_C(l)\le 2A$, the gap of $x$ in
+$C\setminus\{l\}$ is $g_C(x)+g_C(l)<4A$, the induction allows $\max(0,g_C(x)+g_C(l)-2A)$, and $l$ costs nothing
+at the doubled allowance; the same inequality closes the case. What remains is $v=l$ with $g_C(l)>2A$, and
+Lemma~\ref{spec:open-case} says that case can be avoided by choosing another optimal order. Two swaps show how
+far that goes: moving a penny with gap at least $2A$ one step later past a penny not beside it never costs
+more, and swapping $l$ with $x$ never costs more; what blocks the swap is a run of costly left neighbours of
+$l$ taken off right to left. In every optimal order found by exhaustive search, for $S=4$ to position 22, $S=5$
+to 17 and $S=6$ to 13, more than a million pairs $(C,x)$, no optimal order begins with such an $l$; and (c)
+itself holds on every configuration for $S=3$ to position 20, $S=4$ to 26, $S=5$ to 32 and $S=6$ to 24. The
+wall with marks is proved in Coq for two, three and four pennies by a closed certificate, independently of (c).
+\end{remark}
 
 \begin{remark}\label{spec:wall-prior}
 With $M=0$ the theorem is Li, Tromp and Vit\'anyi's Corollary 2, and (a), (c) and (d) with every cost zero
 are their Theorem 1 and Corollary 1. Their $m$-erasure strategy reaches $(M+1)2^{S-2}$ while also removing
 every pebble; with the lift priced as here, the wall is $3\cdot2^{S-2}-1$ squares further for every $M$.
 The check beside the chapter plays every game for $S\le5$ and the marks it can afford, and a search while
-writing went to $S=6$ with one mark; none left the formula. For $S\le6$ the search also confirms (a), (b)
-and (c) on every configuration below its cap.
+writing went to $S=6$ with one mark; none left the formula. Remark~\ref{spec:c-status} gives the search behind (c).
 \end{remark}
 
 \begin{proposition}[Turing's pace]\label{spec:pace} \kind{shown}

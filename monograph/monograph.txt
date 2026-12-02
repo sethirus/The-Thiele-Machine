@@ -277,8 +277,8 @@ of you who had it first.
                  22.3 The law of room and marks                        280
                  22.4 What the law says about the blindfold            281
                  22.5 Put time on the clock                            282
-                 22.6 A chain inside any computation                   283
-                 22.7 Found, chosen, and what’s left                   284
+                 22.6 A chain inside any computation                   284
+                 22.7 Found, chosen, and what’s left                   285
             23     What’s shown, what’s chosen, what’s argued          286
                  23.1 What it is, and what it’s for                    287
                  23.2 The objection a theorist makes in four seconds   287
@@ -10865,23 +10865,26 @@ with M marks has a good certificate with at most M credits in all. Putting a pen
 on beside a neighbour needs no credit: give it the lowest number, and its neighbour
 is one square away. Taking a penny off beside a neighbour is the delicate case: the
 pennies to its right that leaned on it must lean on something else, and the chain of
-witnesses leftward is what they lean on; Li, Tromp and Vitányi showed this costs
-nothing when nobody holds credit, and the math spec shows the credit never has
-to grow either, by moving at most one other penny’s turn. Lifting a penny with
-nothing beside it is a merge, and here is where the credit comes from: its right-hand
-neighbour inherits the lifted penny’s number and its witness, and the distance it now
-has to cover is at most 2S−2 more than the lifted penny’s was, one credit. Nothing
-else changes. So M marks leave at most M credits in play, and following witnesses
-leftward from the farthest penny, the distances add to at most 2S − 1 plus the credits
-times 2S−2 .
-    That’s the whole law. I haven’t found it in print. Li and Vitányi, in 1996, and Li,
-Tromp and Vitányi again in 1998, did allow a budget of erasures in this very game
-and built a strategy for it; theirs, which also has to clean up after itself, reaches
-( M + 1) · 2S−2 , which is 3 · 2S−2 − 1 squares short of the wall for every M, and they
-proved no ceiling. In 2026 Michael Thumann and David Soloveichik put a price on
-each erasure and found the cheapest schedule to a clean finish, a different question
-with a different answer. The exact count of what a mark buys, and that nothing buys
-more, is this chapter’s.
+witnesses leftward is what they lean on. Li, Tromp and Vitányi showed this costs
+nothing when nobody holds credit. With credit in play I can show it in every case but
+one, where a costly penny sits just left of the free one and comes off first. That case
+never arises in a cheapest schedule in any of the million and more configurations I
+searched, and the math spec states it exactly, as the one thing left to prove. Lifting a
+penny with nothing beside it is a merge, and here is where the credit comes from:
+its right-hand neighbour inherits the lifted penny’s number and its witness, and the
+distance it now has to cover is at most 2S−2 more than the lifted penny’s was, one
+credit. Nothing else changes. So M marks leave at most M credits in play, and
+following witnesses leftward from the farthest penny, the distances add to at most
+2S − 1 plus the credits times 2S−2 .
+    That’s the whole law, with one case of its ceiling standing on a search rather than
+a proof. I haven’t found it in print. Li and Vitányi, in 1996, and Li, Tromp and Vitányi
+again in 1998, did allow a budget of erasures in this very game and built a strategy
+for it; theirs, which also has to clean up after itself, reaches ( M + 1) · 2S−2 , which
+is 3 · 2S−2 − 1 squares short of the wall for every M, and they proved no ceiling.
+In 2026 Michael Thumann and David Soloveichik put a price on each erasure and
+found the cheapest schedule to a clean finish, a different question with a different
+answer. The exact count of what a mark buys, and that nothing buys more, is this
+chapter’s.
 
 
 22.4 What the law says about the blindfold
@@ -10893,16 +10896,17 @@ marks you owe, and every mark you pay buys a fixed stretch of road. The toll is 
 a step counter, which was the theorist’s four-second objection in the next chapter:
 a step counter charges every square the same and knows nothing about registers,
 while the marks charge exactly the squares that had to be forgotten, and fewer of
-them the more room you have. And it isn’t optional ghost state either, some extra
-ledger you could choose not to keep. The marks are forced by the room. Give the
 282   22 Time, space and the toll
 
 
+               them the more room you have. And it isn’t optional ghost state either, some extra
+               ledger you could choose not to keep. The marks are forced by the room. Give the
                run S registers and N steps and the number of marks has a floor you can compute,
                whatever program you write.
 
 
                22.5 Put time on the clock
+
                Everything so far let a run take as long as it liked. Now count ticks: every move, on
                or off, is one, and a merge is a move like any other. What does fast cost?
                    Start with a floor that holds for every game. To reach square N you put a penny
@@ -10936,11 +10940,11 @@ ledger you could choose not to keep. The marks are forced by the room. Give the
                right each time. Each run that gets emptied early leaves its right-hand neighbour
                with no penny to its left for good, and that neighbour will have to be lifted: one
                mark per run. And a run emptied for free sits whole on the strip while its first penny
-               comes off, beside the survivors to its left: at most S − i − 1 squares each. So a mark
-               can lengthen the gap behind the i-th survivor by at most S − i − 1 squares, and the
-                                                             22.6 A chain inside any computation   283
+                                                                       22.5 Put time on the clock   283
 
 
+comes off, beside the survivors to its left: at most S − i − 1 squares each. So a mark
+can lengthen the gap behind the i-th survivor by at most S − i − 1 squares, and the
 most it ever buys is in the first gap: S − 1 squares. The pace-two wall with M marks
 is exactly
                                          S ( S + 1)
@@ -10977,15 +10981,13 @@ this in 1995 and wrote the exact recursion for the cheapest clean reach; the gro
 rate of that cheapest crawl, about N 1.33 against Bennett’s N 1.58 , was pinned down
 by Tetsuo Yokoyama in 2026. So when this book has said that Bennett’s machine
 crawls, the crawl is real but slower than Bennett’s own schedule needs.
-
-
-22.6 A chain inside any computation
-The strip is a chain, and most computations aren’t. But every computation has
-chains in it, and the law reaches every one of them. Take any dependency graph:
-steps, each needing some earlier steps. Play the penny game on it with the natural
 284   22 Time, space and the toll
 
 
+               22.6 A chain inside any computation
+               The strip is a chain, and most computations aren’t. But every computation has
+               chains in it, and the law reaches every one of them. Take any dependency graph:
+               steps, each needing some earlier steps. Play the penny game on it with the natural
                rules: a step’s penny goes on only while all its inputs hold pennies, comes off free
                while they all do, and otherwise is lifted for a mark. Now look only at the squares
                of one directed path through the graph. Every move the full game makes on those
@@ -11018,24 +11020,25 @@ steps, each needing some earlier steps. Play the penny game on it with the natur
                however many marks you pay and free with ten. What those graphs cost is width,
                not length, and the law of this chapter is a law about length. A law of width would
                need a different game, and I don’t have it.
-
-
-               22.7 Found, chosen, and what’s left
-               Found: the two walls, with the exact price of a mark at each, and the floor of 2N − S
-               ticks. The certificate that proves the first wall is Li, Tromp and Vitányi’s with credit
-               added, and the two facts that make it work, that a merge adds one credit and that a
-               free move adds none, are proved in the math spec and checked by machine on every
-               small game. The second wall is the chairs, run on the survivors’ gaps.
                                                                 22.7 Found, chosen, and what’s left   285
 
 
+22.7 Found, chosen, and what’s left
+Found: the two walls, with the exact price of a mark at each, and the floor of 2N − S
+ticks. The certificate behind the first wall is Li, Tromp and Vitányi’s with credit
+added. That a merge adds one credit is proved in the math spec; that a free move
+adds none is proved there in every case but one, which is checked by machine on
+every small game and stated as what’s left. In Coq the wall with marks is proved for
+up to four pennies, and the search holds it to six. The second wall is the chairs, run
+on the survivors’ gaps.
     Chosen: what a tick is, one move of any kind; what a merge is on a graph, a
 lift with any input missing; that square 0 is free. Change the first and the staircase
 changes but not the walls. Change the third and every count shifts by one.
     Cited: Bennett’s recursion and its wall, Li, Tromp and Vitányi’s proof and their
 erasure strategy, Král’ovič’s linear-time construction, Knill’s recursion and Yokoyama’s
 exponent, Demaine, Lynch, Mirano and Tyagi’s model and their question.
-    Left open: the shape of the staircase between the walls, which the search gives
+    Left open: the one case of the credit argument, which the search holds and no
+proof does yet; the shape of the staircase between the walls, which the search gives
 and no proof does; and any law for the wide graphs. What’s in hand is the law a
 sharp reader asked for at the top: for a chain of N steps in S registers, the toll is a
 quantity you can compute before you write the program, and it trades against time
@@ -12226,25 +12229,27 @@ the halvings                                            ceiling of Li, Tromp and
                                                         pebble game paper);
                                                         shown again on the
                                                         page
-With two or more pennies and M marks the farthest shown; the strategy for 22
-square is exactly 2 to the S minus 1 plus M times 2 every S and M, the
-to the S minus 2: every mark buys 2 to the S minus ceiling argued in the
-2 squares and no mark buys more; one penny              math spec through the
-reaches square 1 whatever the marks                     credit certificate,
-                                                        proved in Coq for up to
-                                                        four pennies and
-                                                        checked by search for
-                                                        up to six
+With two or more pennies and M marks the farthest shown for up to four           22
+square is exactly 2 to the S minus 1 plus M times 2 pennies in Coq and six
+to the S minus 2: every mark buys 2 to the S minus by search; the strategy
+2 squares and no mark buys more; one penny              for every S and M; the
+reaches square 1 whatever the marks                     ceiling for every S
+                                                        argued in the math spec
+                                                        up to one case, stated
+                                                        there and checked by
+                                                        machine
 A chain of N dependent steps run in S registers, S at shown, as a reading of 22
 least 2, pays at least the ceiling of (N minus 2 to the the wall
 S plus 1) over 2 to the S minus 2 merges, however
 it is scheduled
-A configuration reached with M marks has a credit argued in the math             22
-certificate of at most M credits: placing beside a      spec; all three facts
-held square adds none, lifting with nothing beside it checked by machine on
-adds exactly one, and taking off beside a held          every configuration
-square adds none                                        with up to six pennies
-                                                        on a short strip
+A configuration reached with M marks has a credit argued in the math spec 22
+certificate of at most M credits: placing beside a      in every case but one,
+held square adds none, lifting with nothing beside it which is stated there;
+adds exactly one, and taking off beside a held          all three facts checked
+square adds none                                        by machine on every
+                                                        configuration with up
+                                                        to six pennies on a
+                                                        short strip
 Every run that reaches square N takes at least 2N       shown                    22
 minus S ticks, and one that takes exactly that places
 every square once, in order, and removes exactly N
