@@ -75,8 +75,21 @@ Commit on branch `ccr-56ab2f4d-9tpsxv` and push. Update "Status" here before end
       case under study).
 - [ ] Phase 1c. Coq proof of the law (both directions) in `monograph/checks/ch22_toll.v`,
       and the Python check `ch22_toll.py`.
-- [ ] Phase 2. Time tables T_min(N, S, M) computed; find and prove the time law and the
-      forced-merge-rate theorem.
+- [~] Phase 2. Time. Exact tables T_min(N, S, M) (moves = placements + removals, a merge is a
+      removal) computed by breadth-first search in C for S <= 5 (all M up to the cap) and S = 6
+      (M <= 1, 128-bit masks). Structure: T_min is piecewise linear in N with per-square costs
+      2, 4, 6, ..., 2(S-1). Found and proved on paper: T >= 2N - S always (N placements, N - S
+      removals), and T_min(N, S, M) = 2N - S exactly when N <= S(S+1)/2 + (S-1) M. Proof of the
+      ceiling: at pace 2 every square is placed once and never again; when the frontier reaches a
+      pebble that survives to the end, every square of the gap behind it not yet removed is on the
+      board together with the earlier survivors, so the i-th gap is at most S - i plus what merges
+      bought; a gap's early removals form runs, each run's right neighbour loses its predecessor for
+      good and must be merged later, and each reversible sub-run has at most S - i - 1 squares. So
+      N <= sum_i (S - i) + (S - 1) M. The schedule with gaps S + (S-1)M, S-1, ..., 1 reaches it.
+      Corollary (forced merge rate): a chain of N steps at Turing's pace with S pebbles needs
+      M >= ceil((N - S(S+1)/2)/(S-1)) merges, one merge per S - 1 steps asymptotically; with
+      S ~ sqrt(2N) pebbles none. The zone ends for higher paces are tabulated (end of pace 4:
+      C(S+1,3) + S + (C(S-1,2)+1) M for S = 4, 5, 6) and left as found by search, not proved.
 - [ ] Phase 3. FFT and sorting network / hash chain applications; energy floor under the
       chapter 20 premise.
 - [ ] Phase 4. Write the chapter in the book's voice; math spec section; figure.
