@@ -1,0 +1,84 @@
+# Work log: the chapter "Time, space and the toll"
+
+This file is the durable record of an overnight autonomous build of one new chapter for the
+book, so that every resumed turn starts from the same place. It is a log, and it stays
+plain: what is decided, what is proved, what is checked, what is open. It will be removed or
+folded into the repository's documentation when the chapter is finished.
+
+## The job
+
+One new chapter, placed after "Keeping without the heat" (chapter 21), so that it becomes
+chapter 22 and the ledger becomes chapter 23. The chapter does three things:
+
+1. The space-merge law. On a chain of N dependent steps with S pebbles (room) and M merges
+   (irreversible erasures), the farthest reachable square is exactly
+   N_max(S, M) = (2^S - 1) + M * 2^(S - 2) for S >= 2, and 1 for S = 1.
+   Equivalently a chain of N steps needs M >= ceil((N - 2^S + 1) / 2^(S-2)) merges.
+   Both directions proved on the page, checked exhaustively in Python, proved in Coq.
+2. The time-space-merge law. Put time T (moves) on the clock. The exact frontier linking
+   N, S, T, M on a chain, from Bennett (M = 0) to Turing (M free). The headline: a linear time
+   budget forces a strict minimum merge rate even with plenty of pebbles.
+3. Two real graphs: an N-point FFT butterfly network and a sorting network or hash chain, with
+   explicit minimum merge counts, and under chapter 20's Landauer premise a macroscopic
+   energy floor.
+
+Side task: close the unverified Wirth and Zhang Corollary 2.9 link in the math spec's
+bibliography note (chapter 21 citation).
+
+## Where things live
+
+- Research scripts (scratch, not committed): the exhaustive searches `pebbles.py`,
+  `potential.py`, `timetable.py` in the session scratchpad.
+- Chapter text: `monograph/monograph.tex`, new `\section` after "Keeping without the heat".
+- Exact statements: `monograph/thiele_machine_math_spec.tex`, new section before
+  "What's shown, what's chosen, what's argued".
+- Checks: `monograph/checks/ch22_toll.py` (Python, prints `failures: N`) and
+  `monograph/checks/ch22_toll*.v` (Coq, compiles with `coqc -Q minimal Minimal`, closed under
+  the global context). The existing `ch22_*` checks belong to the ledger chapter and move to
+  `ch23_*` with the renumbering.
+- Ledger rows: the longtable in the ledger chapter; every row mirrored in
+  `monograph/checks/proof_map.md` (test: `tests/test_book_ledger.py`).
+- Renumbering: every "chapter twenty-two" that means the ledger becomes "twenty-three", and
+  the later chapters shift too (book, README, THIELE_MACHINE.txt, TECHNICAL_DISCLOSURE.md,
+  docs/REPRODUCTION.md, proof_map.md, tests, check docstrings, bibliography subsections,
+  prior-work map rows, the assumptions appendix).
+
+## How to resume
+
+Read this file, then the "Status" section. Do the next unfinished phase. Verify (run the
+chapter check, compile the Coq file, build the book with `monograph/build_monograph.sh` when
+the text changes, run `pytest tests/test_book_ledger.py tests/test_book_checks.py -q`).
+Commit on branch `ccr-56ab2f4d-9tpsxv` and push. Update "Status" here before ending the turn.
+
+## Status
+
+- [x] Phase 0. Reconnaissance of the book, the checks, the tests, the Coq layout. Toolchain
+      installed in the container: Coq 8.18.0, pdflatex, pdftotext.
+- [x] Phase 1a. Exhaustive search confirms N_max(S, M) = 2^S - 1 + M 2^(S-2) for S = 2..5 and
+      every merge budget tested (S=2: M<=6, S=3: M<=6, S=4: M<=5, S=5: M<=2), no cap hit.
+- [ ] Phase 1b. Proof of the space-merge law on paper. Lower bound (the strategy) is clear.
+      Upper bound: the merge-free reach from a configuration C is
+      rho(C) = max(core(C)) + 2^(S - |core(C)|) - 1, where the core is the set of pebbles no
+      reversible play can remove (gap to the left neighbour > 2^free, found by a confluent
+      removal process). A single merge can raise rho by more than 2^(S-2) from some
+      configurations (for S = 4 the core {3, 6, 9} dissolves in one merge), so the potential
+      must charge for merges already spent. Computing the exact potential
+      Phi*(C) = max_M (V(C, M) - M 2^(S-2)) for small S to find its closed form.
+- [ ] Phase 1c. Coq proof of the law (both directions) in `monograph/checks/ch22_toll.v`,
+      and the Python check `ch22_toll.py`.
+- [ ] Phase 2. Time tables T_min(N, S, M) computed; find and prove the time law and the
+      forced-merge-rate theorem.
+- [ ] Phase 3. FFT and sorting network / hash chain applications; energy floor under the
+      chapter 20 premise.
+- [ ] Phase 4. Write the chapter in the book's voice; math spec section; figure.
+- [ ] Phase 5. Ledger rows, proof map, renumbering, README, THIELE_MACHINE.txt, bibliography,
+      prior-work map, assumptions appendix, vocabulary chapter if needed.
+- [ ] Phase 6. Wirth and Zhang Corollary 2.9 note.
+- [ ] Phase 7. Full test suite, book build, final review, push, disable the scheduled task.
+
+## Decisions
+
+- Formal checks are in Coq, matching the repository (there is no Lean here).
+- Time T counts every move, placements and removals alike, a merge included. Placement-only
+  counts are tabulated too for comparison.
+- The chapter is inserted as chapter 22 and the ledger renumbered to 23.
