@@ -3511,6 +3511,211 @@ assumptions it names can hold together.
 \end{remark}
 
 %=============================================================================
+\section{Time, space and the toll}\label{spec:ch22}
+
+\begin{definition}[The strip game]\label{spec:strip} \kind{chosen}
+Fix $S\ge1$. Squares are the positive integers; square $0$ is permanently held and counts for nothing. A
+\emph{configuration} is a finite set $C\subseteq\{1,2,\dots\}$ with $|C|\le S$; $f=S-|C|$ is the number of free
+pennies. For $k\ge1$ write $k^-$ for the condition $k=1$ or $k-1\in C$. The moves from $C$ are: \emph{place} $k$,
+when $k\notin C$, $k^-$ and $|C|<S$, giving $C\cup\{k\}$; \emph{unplace} $k$, when $k\in C$ and $k^-$, giving
+$C\setminus\{k\}$; and \emph{merge} $k$, when $k\in C$, $k\ge2$ and $k-1\notin C$, giving $C\setminus\{k\}$. A
+\emph{play} is a finite sequence of moves from $\emptyset$; its \emph{marks} $M$ are the number of merges in
+it, its \emph{ticks} $T$ its number of moves, and it \emph{reaches} $N$ when $N$ belongs to some configuration
+along it. $N_{\max}(S,M)$ is the largest $N$ reached by a play with at most $M$ marks, and $T_{\min}(N,S,M)$
+the fewest ticks of such a play.
+\end{definition}
+
+The rules are Li, Tromp and Vit\'anyi's reversible pebble game on a line, with the lift priced. Place and
+unplace are inverse to each other, so the configurations connected by them form classes, and within a class
+every configuration is reachable from every other without a mark.
+
+\begin{theorem}[The wall with marks]\label{spec:wall} \kind{shown}
+For $S\ge2$ and $M\ge0$,
+\[
+N_{\max}(S,M)\;=\;2^S-1+M\cdot 2^{S-2},
+\]
+and $N_{\max}(1,M)=1$. Hence a play with $S\ge2$ pennies that reaches $N$ has at least
+$\lceil (N-2^S+1)/2^{S-2}\rceil$ marks.
+\end{theorem}
+
+\begin{proof}
+\emph{One penny.} Square 2 needs square 1 held and a free penny. With one penny unplacing square 1 is never a
+merge, so square 1 is the wall whatever $M$ is.
+
+\emph{The strategy.} For $k\ge1$ and $b\ge0$ let $P(k,b)$ be the sequence of moves defined by $P(1,b)=$ place
+$b+1$, and $P(k,b)=P(k-1,b)\cdot P(k-1,\,b+2^{k-2})\cdot P(k-1,b)^{-1}$, where $\sigma^{-1}$ reverses $\sigma$
+and swaps each place for an unplace. By induction on $k$: from a configuration that holds $b$ (or $b=0$),
+holds nothing in $(b,\,b+2^{k-1}]$ and has at least $k$ free pennies, $P(k,b)$ is legal, uses at most $k$
+pennies beyond those present at the start, and ends with exactly one new penny, on $b+2^{k-1}$. For the
+inductive step, $P(k-1,b)$ places $b+2^{k-2}$; then $P(k-1,\,b+2^{k-2})$ is legal from that square with
+$k-1$ pennies free and places $b+2^{k-1}$; then $P(k-1,b)^{-1}$ is legal because place and unplace are inverse
+and the squares it touches are in the state $P(k-1,b)$ left them, and it removes the penny on $b+2^{k-2}$.
+Now let the \emph{ladder} be $L(k,b)=P(k,b)\cdot P(k-1,\,b+2^{k-1})\cdots P(1,\,b+2^k-2)$. From a
+configuration holding $b$ and nothing in $(b,\,b+2^k-1]$, with $k$ free pennies, it is legal and ends with
+the pennies on $T_k(b)=\{\,b+2^k-2^{k-i}: 1\le i\le k\,\}$, the last of them on $b+2^k-1$; note
+$T_k(b)=\{b+2^{k-1}\}\cup T_{k-1}(b+2^{k-1})$.
+
+Play $L(S,0)$: the pennies stand on $T_S(0)$ and square $2^S-1$ is reached with no mark. Set
+$a_0=2^{S-1}$, so $T_S(0)=\{a_0\}\cup T_{S-1}(a_0)$. Suppose the configuration is $\{a\}\cup T_{S-1}(a)$ with
+$a\ge2^{S-1}$. Merge $a$: its left neighbour $a-1$ is empty because $T_{S-1}(a)$ lies to the right of $a$ and
+nothing lies to the left. What remains is $T_{S-1}(a)=\{a'\}\cup T_{S-2}(a')$ with $a'=a+2^{S-2}$. Play
+$L(S-2,a')^{-1}$, legal because $L(S-2,a')$ is legal from $\{a'\}$; it leaves $\{a'\}$ with $S-1$ pennies
+free. Play $L(S-1,a')$: the configuration is $\{a'\}\cup T_{S-1}(a')$ and square $a'+2^{S-1}-1$ is reached.
+After $M$ rounds the anchor is $2^{S-1}+M\,2^{S-2}$ and the square reached is $2^S-1+M\,2^{S-2}$.
+
+\emph{The ceiling.} Put $u=2^{S-2}$. An \emph{order} of a configuration $C$ with $n$ pennies is a bijection
+$\pi:C\to\{f,f+1,\dots,S-1\}$. For $x\in C$ the \emph{present} set is $P(x)=\{z\in C:\pi(z)>\pi(x)\}\cup\{0\}$
+and the \emph{witness} $w(x)$ is the largest element of $P(x)$ below $x$. The \emph{cost} of $x$ is
+$c(x)=\max\bigl(0,\lceil (x-w(x)-2^{\pi(x)})/u\rceil\bigr)$, and $\sigma(C)$ is the least total cost of an
+order of $C$, with $\sigma(\emptyset)=0$. Read $\pi$ as the order in which the pennies would be taken off,
+$\pi(x)$ as the number of free pennies at that moment, and $c(x)$ as the credit, in units of $u$ squares,
+that the penny needs beyond the $2^{\pi(x)}$ squares its free pennies can bridge. Four facts about
+$\sigma$ give the ceiling.
+
+(a) \emph{Placing beside a held square costs nothing.} If $x\notin C$, $x^-$ holds and $|C|<S$, then
+$\sigma(C\cup\{x\})\le\sigma(C)$: extend an optimal order of $C$ by $\pi(x)=f-1$; no present set of another
+penny changes, and $w(x)=x-1$ at distance $1\le 2^{f-1}$.
+
+(b) \emph{Any removal costs at most one credit.} For $p\in C$, $\sigma(C\setminus\{p\})\le\sigma(C)+1$. Take
+an optimal order $\pi$, $k=\pi(p)$. If no penny has $p$ as witness, delete $p$ and raise every number below
+$k$ by one: every witness is still present and higher-numbered, distances are unchanged and allowances
+cannot fall. Otherwise let $r$ be the nearest penny to the right of $p$. Every penny with witness $p$ lies to
+the right of $p$, every penny strictly between $p$ and such an orphan $y$ has a number below $\pi(y)$, and if
+$\pi(r)>k$ no penny could have witness $p$; so $a=\pi(r)<k$ and $w(r)=p$. Give $r$ the number $k$, raise
+every number below $a$ by one, and leave the rest. Then $r$'s witness is $w(p)$: it lies left of $p$, its
+number exceeds $k$, and nothing between it and $r$ has a number above $k$. Its distance is
+$(r-p)+(p-w(p))\le 2^a+c(r)u+2^k+c(p)u\le 2^k+(c(r)+c(p)+1)u$, since $a\le S-2$. Every other orphan of $p$
+has $r$ as a nearer higher-numbered penny on its left, at a smaller distance than $p$ was. Every other
+penny keeps its witness, which remains higher-numbered because the renumbering is order-preserving away from
+$r$, and $r$'s new number exceeds that of any penny that had $r$ as witness. The total cost is
+$\sigma(C)-c(p)-c(r)+(c(r)+c(p)+1)=\sigma(C)+1$.
+
+(c) \emph{Unplacing beside a held square costs nothing.} If $x\in C$ and $x^-$ holds, then
+$\sigma(C\setminus\{x\})\le\sigma(C)$. %% LEMMA C PROOF
+
+(d) \emph{The chain bound.} If $C$ has an order of total cost $\sigma$, then
+$\max C\le 2^S-1+\sigma u$: follow witnesses from the largest penny to the origin; the numbers strictly
+increase along the way, so the allowances $2^{\pi}$ met are distinct powers of two below $2^S$ and sum to at
+most $2^S-1$, and the credits met sum to at most $\sigma$.
+
+Now let $\emptyset=C_0,C_1,\dots,C_T$ be a play with $M$ marks. By (a), (c) and (b), $\sigma(C_t)$ never rises
+on a place or an unplace and rises by at most one on a merge, so $\sigma(C_T)\le M$, and by (d) every square
+reached is at most $2^S-1+M u$.
+\end{proof}
+
+\argued{sec:toll-time-space}
+
+\begin{remark}\label{spec:wall-prior}
+With $M=0$ the theorem is Li, Tromp and Vit\'anyi's Corollary 2, and (a), (c) and (d) with every cost zero
+are their Theorem 1 and Corollary 1. Their $m$-erasure strategy reaches $(M+1)2^{S-2}$ while also removing
+every pebble; with the lift priced as here, the wall is $3\cdot2^{S-2}-1$ squares further for every $M$.
+The check beside the chapter plays every game for $S\le5$ and the marks it can afford, and a search while
+writing went to $S=6$ with one mark; none left the formula. For $S\le6$ the search also confirms (a), (b)
+and (c) on every configuration below its cap.
+\end{remark}
+
+\begin{proposition}[Turing's pace]\label{spec:pace} \kind{shown}
+Every play that reaches $N$ has at least $N$ placements and at least $N-S$ removals, so $T\ge 2N-S$. A play
+with exactly $2N-S$ ticks places every square from $1$ to $N$ exactly once, in increasing order, and removes
+exactly $N-S$ pennies; the $S$ pennies held when $N$ is placed are its \emph{survivors}.
+\end{proposition}
+
+\begin{proof}
+Square $N$ is placed only while $N-1$ is held, so $N-1$ was placed earlier, and so on down to square 1.
+Placements minus removals is the number held, at most $S$. Equality in $T\ge 2N-S$ forces exactly one
+placement per square and exactly $N-S$ removals, with $S$ pennies held at the end; and square $k$'s one
+placement comes after square $k-1$'s.
+\end{proof}
+
+\begin{theorem}[The wall at Turing's pace]\label{spec:pacewall} \kind{shown}
+Let $N_{\mathrm{lin}}(S,M)$ be the largest $N$ with $T_{\min}(N,S,M)=2N-S$. Then
+\[
+N_{\mathrm{lin}}(S,M)\;=\;\frac{S(S+1)}2+(S-1)M .
+\]
+Hence a play at that pace that reaches $N$ has at least $\lceil (N-S(S+1)/2)/(S-1)\rceil$ marks when
+$S\ge2$, and none are needed when $S(S+1)/2\ge N$.
+\end{theorem}
+
+\begin{proof}
+\emph{Ceiling.} Take a play with $2N-S$ ticks reaching $N$, cut at the placement of $N$, and let
+$q_1<\dots<q_S=N$ be its survivors, $q_0=0$, $d_i=q_{i+1}-q_i$ and $G_i=\{q_i+1,\dots,q_{i+1}-1\}$ for
+$0\le i<S$. Every square of $G_i$ is placed once and removed once before the end, since it is not a survivor;
+no square is placed twice, so a penny that comes off never returns. Call a removal \emph{clean} when the
+square to its left is held at that moment, whatever the move was called, and a \emph{true merge} otherwise;
+true merges are merges, so their number $t_i$ on squares of $G_i$ satisfies $\sum_i t_i\le M$.
+
+Three facts about moments before the end. First, the largest square placed so far, the frontier, is always
+held: a removed frontier would stop every later placement, since the next placement needs the frontier
+held and every smaller square has had its one placement. Second, a square $x$ removed cleanly has $x-1$
+held then, so $x-1$ is removed later or is a survivor. Third, survivors are held from their placement on,
+and $q_j<x$ is placed before $x$.
+
+Split $G_i$ into its true-merged squares and the maximal runs of consecutive cleanly removed squares. By the
+second fact the squares of a run are removed from right to left, so when the rightmost square $c$ of a run is
+removed, the whole run is held, together with $q_1,\dots,q_i$ and the frontier, which is held and exceeds
+$c$. If the square to the left of the run is a true-merged square $x$, that square is also held then: its
+right neighbour $x+1$ is removed cleanly, hence while $x$ is held, and $x+1$ is removed last in the run. So a
+run that follows $q_i$ has at most $S-i-1$ squares and a run that follows a true-merged square at most
+$S-i-2$, and there are at most $t_i$ of the latter. Hence
+$|G_i|\le t_i+(S-i-1)+t_i(S-i-2)=(t_i+1)(S-i-1)$, that is $d_i\le (S-i)+t_i(S-i-1)$, and
+\[
+N=\sum_{i=0}^{S-1}d_i\;\le\;\sum_{i=0}^{S-1}(S-i)+(S-1)\sum_i t_i\;\le\;\frac{S(S+1)}2+(S-1)M .
+\]
+
+\emph{Schedule.} Place $1,\dots,S$. Every later round takes one penny off and places the next square, so the
+pace is two ticks a square. First take off $S-1,S-2,\dots,1$, one a round, while placing $S+1,\dots,2S-1$:
+the pennies hold $S,\dots,2S-1$, and square $S$ has lost its left neighbour. Then, $M$ times, with the block
+$b,b+1,\dots,b+S-1$ held and $b-1$ empty: take off $b+S-2,\dots,b+1$ from the right, each beside a held square,
+while placing $b+S,\dots,b+2S-3$; then merge $b$ while placing $b+2S-2$. The block is now
+$b+S-1,\dots,b+2S-2$, moved by $S-1$, with its first square's left neighbour empty, so after $M$ marks the
+first survivor is $q_1=S+(S-1)M$ and the pennies hold $q_1,\dots,q_1+S-1$. Finally, for $i=1,\dots,S-1$ in
+turn, take off the $S-i-1$ squares between $q_i$ and $q_{i+1}=q_i+S-i$ from the right while placing the next
+$S-i-1$ squares: when the frontier reaches $q_{i+1}$ the gap behind it is held in full with $q_1,\dots,q_i$,
+and it comes off beside held squares, one a round. The survivors are $q_1$ and the gaps $S-1,\dots,1$, so
+$N=S+(S-1)M+S(S-1)/2$. For $S=3$ and $M=1$: hold $1,2,3$; take $2$, place $4$; take $1$, place $5$; take $4$,
+place $6$; merge $3$, place $7$; take $6$, place $8$: thirteen ticks, survivors $5,7,8$. The check beside the
+chapter confirms both parts for $S\le4$ and the search went to $S=6$.
+\end{proof}
+
+\argued{sec:toll-time-space}
+
+\begin{remark}\label{spec:staircase}
+Between the two walls the exact frontier is a staircase: past $N_{\mathrm{lin}}$ each square costs
+$4,6,\dots,2(S-1)$ ticks in turn. For $S=5$ and $M=0$: two ticks a square to 15, four to 25, six to 28, eight
+to 30, ten for 31. The search gives the staircase for $S\le6$; no proof of its shape is offered. Bennett's
+recursion reaches the wall in $(3^S-1)/2$ ticks, the fewest for $S\le3$ but not for $S\ge4$ (38 against 40,
+109 against 121, 302 against 364), as Knill's recursion shows; Yokoyama gives the growth rate of the fewest.
+Kr\'a\v{l}ovi\v{c}'s Theorem 3.6 reaches $\binom{p}{2}$ at the same pace with $p$ pebbles in a game that also
+clears the chain and pays a pebble for its first node, which is $S(S+1)/2$ in the counting here.
+\end{remark}
+
+\begin{proposition}[A chain inside any graph]\label{spec:projection} \kind{shown}
+Let $G$ be a finite directed acyclic graph whose sources are permanently held and cost nothing, and play the
+game on $G$ with $S$ pennies: place $v$ while every predecessor of $v$ is held, remove $v$ for nothing while
+every predecessor is held, and otherwise lift $v$ for a mark. If $v_1\to v_2\to\dots\to v_N$ is a directed
+path from a source $v_0$, then the restriction of any play to $\{v_1,\dots,v_N\}$, with $v_j$ read as square
+$j$, is a play of the strip game with $S$ pennies and no more marks. Hence a play on $G$ reaching $v_N$ has at
+least $\lceil (N-2^S+1)/2^{S-2}\rceil$ marks, and one at Turing's pace at least
+$\lceil (N-S(S+1)/2)/(S-1)\rceil$.
+\end{proposition}
+
+\begin{proof}
+A placement of $v_j$ needs $v_{j-1}$ held; a free removal of $v_j$ needs $v_{j-1}$ held; a lift of $v_j$
+with $v_{j-1}$ held is a free move on the strip; the pennies on the path never exceed $S$; and moves off the
+path are dropped. Ticks only fall, so a pace of two ticks a square on $G$ is at most that on the strip.
+\end{proof}
+
+\argued{sec:toll-time-space}
+
+\begin{remark}[Energy]\label{spec:energy}
+Demaine, Lynch, Mirano and Tyagi charge an instruction the bits it destroys. A merge on the strip forgets
+one register of $w$ bits, so a chain of $N$ steps in $S$ registers destroys at least $w$ times the marks of
+Theorem~\ref{spec:wall} or, at Turing's pace, of Theorem~\ref{spec:pacewall}; under the three conditions of
+Section~\ref{spec:ch20} each such bit hands the bath at least $kT\ln2$, on average over the preparation.
+Nothing here speaks to graphs without a long path: on the eight-point fast Fourier transform four pennies
+pebble every output in turn with no mark, and holding all eight at once needs ten pennies and then no mark.
+\end{remark}
+
 \section{What's shown, what's chosen, what's argued}\label{spec:ch23}
 
 \begin{proposition}[A clock passes the floor and fails the ceiling]\label{spec:clock} \kind{shown}
