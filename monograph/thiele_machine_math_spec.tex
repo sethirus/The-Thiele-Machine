@@ -3638,9 +3638,11 @@ allowance, so the savings on the left pennies are at least the excess of $x$ ove
 while the extra cost of $r$ is at most that excess; and the same comparison proves (c) outright whenever at most one
 penny lies right of $x$, however the order interleaves. What is left in (c) is one case: an optimal order
 that takes off $x$ last, keeps $x$'s gap above the allowance at every step, and after its first left removal
-with a gap above twice the allowance takes off $x$'s current right neighbour two or more times. Every
-search found no optimal order of that kind; a proof that there is none, or that one more comparison beats
-it, would finish (c). The
+with a gap above twice the allowance takes off $x$'s current right neighbour two or more times. Moving $x$'s right neighbour to the very end instead settles (c)
+whenever that neighbour lies within the last allowance; so the case left needs every penny right of $x$ beyond
+the last allowance as well. Every search found no optimal order of that kind, exhaustively for up to six
+pennies on strips of forty squares and at random beyond; a proof that there is none, or that one more
+comparison beats it, would finish (c). The
 lemma itself holds in every configuration searched, for $S=3$ to position 20, $S=4$ to 26, $S=5$ to 32 and
 $S=6$ to 24; (c) alone, in the same ranges. The wall with marks is proved in Coq for two, three and four
 pennies by a closed certificate, independently of (c).

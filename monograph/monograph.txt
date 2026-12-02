@@ -10866,16 +10866,18 @@ on beside a neighbour needs no credit: give it the lowest number, and its neighb
 is one square away. Taking a penny off beside a neighbour is the delicate case: the
 pennies to its right that leaned on it must lean on something else, and the chain of
 witnesses leftward is what they lean on. Li, Tromp and Vitányi showed this costs
-nothing when nobody holds credit. With credit in play I can show it in every case but
-one, where a costly penny sits just left of the free one and comes off first. That case
-never arises in a cheapest schedule in any of the million and more configurations I
-searched, and the math spec states it exactly, as the one thing left to prove. Lifting a
-penny with nothing beside it is a merge, and here is where the credit comes from:
-its right-hand neighbour inherits the lifted penny’s number and its witness, and the
-distance it now has to cover is at most 2S−2 more than the lifted penny’s was, one
-credit. Nothing else changes. So M marks leave at most M credits in play, and
-following witnesses leftward from the farthest penny, the distances add to at most
-2S − 1 plus the credits times 2S−2 .
+nothing when nobody holds credit. With credit in play I can show it in every case
+but one, which the math spec states exactly: a cheapest schedule that has to begin
+by taking off a costly penny just left of a penny whose gap is only a little over its
+allowance. Every such schedule the search found has the one property the proof
+needs there, and the fact itself holds on every configuration of up to six pennies
+I could search; what’s missing is the proof of that property. Lifting a penny with
+nothing beside it is a merge, and here is where the credit comes from: its right-hand
+neighbour inherits the lifted penny’s number and its witness, and the distance it now
+has to cover is at most 2S−2 more than the lifted penny’s was, one credit. Nothing
+else changes. So M marks leave at most M credits in play, and following witnesses
+leftward from the farthest penny, the distances add to at most 2S − 1 plus the credits
+times 2S−2 .
     That’s the whole law, with one case of its ceiling standing on a search rather than
 a proof. I haven’t found it in print. Li and Vitányi, in 1996, and Li, Tromp and Vitányi
 again in 1998, did allow a budget of erasures in this very game and built a strategy
@@ -10888,17 +10890,18 @@ chapter’s.
 
 
 22.4 What the law says about the blindfold
+
 Put the three machines back on the strip. Bennett’s is M = 0: a wall at 2S − 1, so a
 run of N steps needs log2 ( N + 1) registers and, as the next section shows, a crawl.
 Turing’s is M unbounded: two registers, a mark a square, and a bill that reads zero
 because the marks aren’t counted. In between every register you add halves the
 marks you owe, and every mark you pay buys a fixed stretch of road. The toll is not
 a step counter, which was the theorist’s four-second objection in the next chapter:
-a step counter charges every square the same and knows nothing about registers,
-while the marks charge exactly the squares that had to be forgotten, and fewer of
 282   22 Time, space and the toll
 
 
+               a step counter charges every square the same and knows nothing about registers,
+               while the marks charge exactly the squares that had to be forgotten, and fewer of
                them the more room you have. And it isn’t optional ghost state either, some extra
                ledger you could choose not to keep. The marks are forced by the room. Give the
                run S registers and N steps and the number of marks has a floor you can compute,
@@ -10906,7 +10909,6 @@ while the marks charge exactly the squares that had to be forgotten, and fewer o
 
 
                22.5 Put time on the clock
-
                Everything so far let a run take as long as it liked. Now count ticks: every move, on
                or off, is one, and a merge is a move like any other. What does fast cost?
                    Start with a floor that holds for every game. To reach square N you put a penny
@@ -10938,11 +10940,11 @@ while the marks charge exactly the squares that had to be forgotten, and fewer o
                    Now let the pace-two run pay marks. A mark lets a penny come off with its left
                neighbour gone, so a gap can be emptied in several runs instead of one, from the
                right each time. Each run that gets emptied early leaves its right-hand neighbour
-               with no penny to its left for good, and that neighbour will have to be lifted: one
-               mark per run. And a run emptied for free sits whole on the strip while its first penny
                                                                        22.5 Put time on the clock   283
 
 
+with no penny to its left for good, and that neighbour will have to be lifted: one
+mark per run. And a run emptied for free sits whole on the strip while its first penny
 comes off, beside the survivors to its left: at most S − i − 1 squares each. So a mark
 can lengthen the gap behind the i-th survivor by at most S − i − 1 squares, and the
 most it ever buys is in the first gap: S − 1 squares. The pace-two wall with M marks
