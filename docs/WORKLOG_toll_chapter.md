@@ -299,5 +299,42 @@ square j, and above it moved down by j), `play_low`, `play_high`, `play_tight` (
 never hold more than q pebbles is a play with q pebbles), `trace_split`, `play_above`,
 `play_under`.
 
-Not in Coq: the price-list form (convexity of the recipe in n). It is to be proved in the math
-spec and checked by the Python check against the recipe and the search.
+Not in Coq: the price-list form (convexity of the recipe in n). It is proved in the math spec
+(Proposition "The price list") and checked by the Python check against the recipe and the search.
+
+### The write-up, and the wide graphs (2 December 2026)
+
+Math spec: Definition "The recipe", Lemma "Cutting a play at a square", Theorem "One penny
+alone", Theorem "The time law", Proposition "The price list", Proposition "Two graphs without a
+long path". Knill's paper was read again for the credit: his Theorem 2.1 is the one-penny theorem
+without marks, with the same cut at the lowest square, and his Lemma 2.5 is the rule that builds
+one price list. The marks, the run that only reaches its square, the full list with both walls as
+its ends, and the Coq proof are the additions here.
+
+Chapter: two new subsections, "Every speed in between" and "The price list", and the paragraph
+on the transform and the sorter rewritten as "Where the toll comes from the job". The earlier
+text cited a search on the eight-point transform that was not in the committed check; the check
+now plays that game (three pennies reach no output, four reach each with no mark, ten hold all
+eight with no mark by an explicit schedule, nine cannot by counting).
+
+Wide graphs, what is established:
+- A butterfly (a, b) -> (a + w b, a - w b) is one-to-one wherever 2w has an inverse, so the
+  transform in place takes n registers, (n/2) log2 n steps and no merge. Coq:
+  `a_butterfly_forgets_nothing` (over Z). Python: modulo 5 and 17, against the definition.
+- On integers modulo 2^k the plain butterfly is exactly two-to-one (`a_wraparound_butterfly_merges`
+  for the collision), and the n-register transform is exactly 2^((n/2) log2 n)-to-one for
+  2^k >= n, by the Smith form of the Sylvester matrix: diag(1, 2) tensored d times.
+- A chain of c steps each at most two-to-one is at most 2^c-to-one (`a_chain_of_halvings`); a
+  comparator on a row is at most two-to-one (`a_comparator_on_a_row_merges_two`); the n! orders are
+  built and counted (`orders_of`, `length_orders`, `nodup_orders`); so a sorting network has
+  n! <= 2^c (`a_sorting_network_has_the_halvings`). Python runs networks of 5, 6, 19 and 24
+  comparators on every order of four and eight keys.
+
+Numbers added to the check: six pennies to square 60 take 264, 198, 172, 162, 152, 142, 132, 122,
+114 ticks with 0 to 8 marks; a million links in ten registers at 2, 3, 4, 6, 10 ticks a link
+need 111105, 55549, 22467, 11232, 5646 merges, and 3903 at any pace, where the fastest run is
+14,979,728 ticks.
+
+Open after this: the game with marks on graphs that are neither chains nor made of steps that
+can be undone in place (trees, grids). Deciding the fewest pebbles for a general graph is
+PSPACE-complete even without marks (Chan, Lauria, Nordstrom, Vinyals, FOCS 2015).

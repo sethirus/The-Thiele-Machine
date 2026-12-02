@@ -75,7 +75,7 @@ Contents
 
 25 Time, space and the toll                                                                          56
 
-26 What’s shown, what’s chosen, what’s argued                                                        62
+26 What’s shown, what’s chosen, what’s argued                                                        67
 
 
 1    Notation
@@ -3378,44 +3378,296 @@ Argued in Chapter 22 of the book.
 
 
                                                       61
-Remark 25.13. Between the two walls the exact frontier is a staircase: past Nlin the cost of each
-further square is 4, 6, 8, . . . ticks in turn and never falls. For S = 5 and M = 0: two ticks a
-square to 15, four to 25, six to 28, eight to 30, ten for 31. For S = 6 and M = 0: two to 21, four
-to 41, six to 47, eight to 56, ten   to 60, twelve to 62, fourteen for 63. In every case searched the
-                             S+1           S−1
-four-tick stretch ends at 3 + S +            2   + 1 M ; for the later stretches no formula is offered,
-and the last square costs 4, 6, 10, 14 ticks for S = 3, 4, 5, 6. The search gives the staircase for
-S ≤ 6; no proof of its shape is offered. Bennett’s recursion reaches the wall in (3S − 1)/2 ticks,
-the fewest for S ≤ 3 but not for S ≥ 4 (38 against 40, 109 against 121, 302 against 364), as
-Knill’s recursion  shows; Yokoyama gives the growth rate of the fewest. Kráľovič’s Theorem 3.6
-          p
-reaches 2 at the same pace with p pebbles in a game that also clears the chain and pays a
-pebble for its first node, which is S(S + 1)/2 in the counting here.
+Definition 25.13 (The recipe). Define F (n, S) and G(n, S) in N ∪ {∞} for n, S ≥ 0 by
+F (0, S) = G(0, S) = 0, by F (1, S) = 1 for S ≥ 1, and by
+                                                                         
+      F (n, S) = min F (m, S) + F (m, S − 1) + F (n − m, S − 1)                    (n ≥ 2, S ≥ 2),
+                  1≤m<n
+                                                       
+      G(n, S) = min F (m, S) + G(n − m, S − 1)                                     (n ≥ 1, S ≥ 1),
+                  1≤m≤n
 
-Proposition 25.14 (A chain inside any graph). [shown] Let G be a finite directed acyclic graph
+with the value ∞ in every case not listed. For M ≥ 0 put
+                                         n             k
+                                                       X                          o
+                      K(a, S, M ) = min F (a0 , S) +         F (gj , S − 1) + 1    ,
+                                                       j=1
+                                                                              
+                      H(n, S, M ) = min K(a, S, M ) + G(n − a, S − 1) ,
+                                     1≤a≤n
+
+the first minimum over 0 ≤ k ≤ M and a0 , g1 , . . . , gk ≥ 1 with a0 + g1 + · · · + gk = a.
+
+F is Knill’s function. In words: F leaves one penny alone on square n by leaving one alone
+on m with all S pennies, one alone on n above it with S − 1, and taking m off with S − 1. G
+holds square n by leaving a penny alone on m and holding n from there with S − 1. Each of
+the k rounds of K leaves a penny alone gj squares above the lone penny with S − 1 pennies
+and lifts the lower one for one tick and one mark. Two facts are used below without comment:
+F (n, S) ≤ F (n, S − 1), by induction on n from the recursion, and K(a, S, M ) does not rise with
+M.
+Lemma 25.14 (Cutting a play at a square). [shown] Let B0 , . . . , BT be the boards of a play
+with S pennies and let j ≥ 0.
+
+  (i) The moves on squares at or below j, in order, are a play through the boards Bt ∩ {1, . . . , j},
+      and each keeps its kind.
+
+ (ii) The moves on squares above j, with square j + i renamed i, are a play through the boards
+      {x − j : x ∈ Bt , x > j}. A lift of j + 1 becomes a free removal of square 1; every other
+      move keeps its kind.
+
+(iii) A play none of whose boards holds more than q pennies is a play with q pennies.
+
+ (iv) A play without marks, run backwards, is a play without marks.
+
+Proof. Whether a move on square k is allowed, and whether a removal is free, depends only on
+whether k = 1 or square k − 1 is held, and on the number of pennies down. In (i) both squares
+are at or below j; in (ii) both are above j, or k = j + 1, which after renaming is square 1, where
+every move is allowed and free. The penny count only falls when squares are dropped. (iii) and
+(iv) are read off the rules.
+
+Theorem 25.15 (One penny alone). [shown] For a, S ≥ 1 and M ≥ 0 the fewest ticks of a play
+from the empty board to the board {a} with S pennies and at most M marks is K(a, S, M ), and
+there is no such play when K(a, S, M ) = ∞. With M = 0 this is Knill’s theorem: the fewest is
+F (a, S).
+
+Proof. The recipe can be played. For F by induction: play to {m}; play the recipe for n − m
+with S − 1 pennies on the squares above m, which reads m as square 0; then run the recipe for
+m with S − 1 pennies backwards beneath the penny on n. The moves of the recipe for n stay at
+or below n, so the third leg never meets that penny. For K, after each round’s recipe the board
+is {a′ , a′ + g} and the penny on a′ comes off in one tick, for a mark unless a′ = 1.
+
+                                                 62
+No play is shorter. Induction on the number of ticks T , for all a, S and M at once. Let a play
+from the empty board to {a} be given, with S pennies and M marks. If a = 1 then T ≥ 1. Let
+a ≥ 2, so S ≥ 2 by Theorem 25.7. Call the play reducible if a play to {a} with S pennies, no
+more marks and fewer ticks exists; for a reducible play the induction hypothesis gives the claim.
+So suppose it is not reducible. Then no move is on a square above a, since by Lemma 25.14(i)
+those moves can be dropped, and no board after B0 is empty, since the play up to an empty
+board can be dropped.
+Let m be the least j such that every board Bt , 0 < t ≤ T , other than {a} has a penny at or
+below j. Every such board has a penny below a, and B1 = {1}, so 1 ≤ m < a; and since m is
+least, some board other than {a} has no penny below m, so that its part at or below m is {m}.
+Let tm be the last tick at which Bt ∩ {1, . . . , m} = {m}. Call the squares at or below m low and
+the others high.
+
+ (a) Every board has a low penny or is {a}, so it has at most S − 1 high pennies. By
+     Lemma 25.14(ii),(iii) the high moves are a play to {a − m} with S − 1 pennies and Mh
+     marks, so by induction there are at least K(a − m, S − 1, Mh ) of them.
+ (b) The low moves up to tm are a play to {m} with S pennies and M1 marks: at least
+     K(m, S, M1 ) of them.
+  (c) The low moves after tm take {m} to the empty board with M2 marks, and there is at least
+      one of them.
+                                                                                                 
+Here M1 + M2 + Mh ≤ M . Write K(a − m, S − 1, Mh ) = F (b0 , S − 1) + j≤k F (hj , S − 2) + 1
+                                                                          P
+
+with k ≤ Mh ; each term of the sum is at least F (hj , S − 1) + 1, a round one level up.
+Case M2 ≥ 1. T ≥ K(m, S, M1 ) + 1 + K(a − m, S − 1, Mh ), and F (b0 , S − 1) + 1 is one more
+round, so the right side is at least K(a, S, M1 + 1 + Mh ) ≥ K(a, S, M ).
+Case M2 = 0 and M1 ≥ 1. By Lemma 25.14(iv) the low moves after tm , backwards, are a play
+without marks to {m} with S pennies, at least F (m, S) of them. With K(m, S, M1 ) ≥ 1,
+        T ≥ 1 + F (m, S) + K(a − m, S − 1, Mh ) ≥ K(a, S, 1 + Mh ) ≥ K(a, S, M ),
+the middle step by taking a0 = m and F (b0 , S − 1) + 1 as the first round.
+Case M1 = M2 = 0. Suppose first that every board after tm has a high penny. Then those
+boards have at most S − 1 low pennies, Btm has one, and by Lemma 25.14(iii),(iv) the low moves
+after tm , backwards, are a play without marks to {m} with S − 1 pennies: at least F (m, S − 1)
+of them. So
+             T ≥ F (m, S) + F (m, S − 1) + K(a − m, S − 1, Mh ) ≥ K(a, S, Mh ),
+because F (m, S) + F (m, S − 1) + F (b0 , S − 1) ≥ F (m + b0 , S) by the recursion. Suppose instead
+that some board Bt′ with t′ > tm has no high penny. The low moves up to t′ are by themselves
+a play to Bt′ , so, the play not being reducible, there is no high move before t′ . Then Btm = {m},
+and the moves into it and out of it are low moves without marks. Out of {m} such a move puts
+a penny on 1, with m ≥ 2: the only other one takes the penny off when m = 1 and empties the
+board. Into {m} with m ≥ 2 such a move takes a penny off 1. So Btm −1 = Btm +1 = {1, m}, the
+two moves can be cut out, and the play is reducible after all.
+Theorem 25.16 (The time law). [shown] For N, S ≥ 1 and M ≥ 0 let Tmin (N, S, M ) be the
+fewest ticks of a play from the empty board, with S pennies and at most M marks, that ends
+holding square N . Then
+                                Tmin (N, S, M ) = H(N, S, M ),
+finite exactly when N ≤ Nmax (S, M ).
+
+                                                63
+Proof. The recipe can be played: the recipe of Theorem 25.15 to {a}, then the recipe for G on
+the squares above a, by induction on S.
+No play is shorter. Induction on S. Let a play end holding N ; drop its moves above N . Let
+m be the least j such that every non-empty board has a penny at or below j, so 1 ≤ m ≤ N ,
+and take a board Bs whose part at or below m is {m}. The moves at or below m up to s are a
+play to {m} with S pennies and M1 marks, at least K(m, S, M1 ) of them by Theorem 25.15. If
+m = N that is the claim. Otherwise every board has at most S − 1 pennies above m, so the
+moves above m are a play with S − 1 pennies and Mh marks that ends holding N − m, at least
+H(N − m, S − 1, Mh ) of them, and M1 + Mh ≤ M . Write
+                                                        X                       
+          H(N − m, S − 1, Mh ) = F (b0 , S − 1) +             F (hj , S − 2) + 1 + G(r, S − 2).
+                                                        j≤k
+
+Each term of the sum is at least a round one level up, and F (b0 , S−1)+G(r, S−2) ≥ G(b0 +r, S−1)
+by the recursion, so T ≥ K(m, S, M1 )+H(N −m, S −1, Mh ) ≥ H(N, S, M1 +Mh ) ≥ H(N, S, M ).
+Finiteness is Theorem 25.7.
+
+Proposition 25.17 (The price list). [shown] Let c1 = (1) and, for S ≥ 2, let cS1 ≤ cS2 ≤ · · · ≤
+cS2S−1 be the 2S−1 numbers
+
+                             cS−1
+                              i      and   cSi + cS−1
+                                                  i           (1 ≤ i ≤ 2S−2 )
+
+in non-decreasing order. Let ĉ S−1 be cS−1 with its first entry raised from 1 to 2, and let P (S, M )
+be the list of all entries of cS , cS−1 , . . . , c1 and of M copies of ĉ S−1 .
+
+  (i) F (n, S) = cS1 + · · · + cSn for n ≤ 2S−1 , and F (n, S) = ∞ beyond.
+
+ (ii) Tmin (N, S, M ) is the sum of the N smallest entries of P (S, M ), for S ≥ 2.
+                                                                            S
+(iii) P (S, M ) has 2S − 1 + M 2S−2 entries; S of them are 1,               2 + (S − 1)M     are 2, and
+       S    S−2
+       3 +     2 M are 4.
+
+
+So Nmax is the length of the list, Nlin is the number of its entries at most 2, and the N -th
+smallest entry is what square N adds to the fewest ticks.
+
+Proof. The definition of cS refers to itself, and it is sound: cS1 = 1 is the first entry of cS−1 , every
+sum cSi + cS−1
+           i   exceeds cSi , and the sums do not fall as i grows, so the n smallest of the 2S−1
+numbers involve only the sums with i < n.
+Call f on {0, . . . , L} with f (0) = 0 convex when its steps f (i) − f (i − 1) do not fall, and put
+f = ∞ past L. For convex f1 , . . . , fr the minimum of i fi (ni ) over n1 + · · · + nr = n is the
+                                                           P
+
+sum of the n smallest of all their steps: a choice of the ni takes the first ni steps of each fi ,
+which is some n of the steps, and the n smallest steps can be taken as first steps of each.
+                                                                                                  
+(i) Induction on S and then on n. For n ≥ 2, F (n, S) = min1≤m<n u(m) + v(n − m) with
+u(m) = F (m, S) + F (m, S − 1) and v = F (·, S − 1). By induction v is convex with steps cS−1       i
+and u is convex up to n − 1 with steps cSi + cS−1
+                                               i   . The  smallest step of all is v’s first, 1, and   u’s
+first is 2, as small as any other; so the n smallest steps can be taken with at least one of each,
+which is the condition 1 ≤ m < n. Hence F (n, S) is the sum of the n smallest of the numbers
+defining cS . This is Knill’s Lemma 2.5: the steps of F (·, S) do not fall, and each is the smaller
+of the next unused entry of cS−1 and the next unused sum.
+(ii) G(n, S) is a minimum of the same kind over F (·, S) and G(·, S − 1), so its steps are the
+entries of cS , . . . , c1 in order. In K a round of length g costs φ(g) = F (g, S − 1) + 1, with
+
+                                                   64
+φ(0) = 0 for a round not played; φ is convex with steps ĉ S−1 , because the second entry of cS−1
+is 2 when there is one. So K(a, S, M ) is the sum of the a smallest entries of cS and M copies of
+ĉ S−1 , and H adds the lists cS−1 , . . . , c1 of G(·, S − 1). The conditions a0 ≥ 1 and m ≥ 1 cost
+nothing, since cS holds a 1. Theorem 25.16 gives the claim.
+(iii) cS has 2S−1 entries. By induction it has one 1, then S − 1 entries 2, namely the S − 2 of
+cS−1 and the sum 1 + 1, in places 2 to S; and its entries 4 are those of cS−1 and thesums 2 + 2
+at i = 2, . . . , S − 1, which makes S−1
+                                      2  of them. Summing over cS , . . . , c1 gives S, S2 and S3 ; a
+copy of ĉ S−1 adds 2S−2 entries, of which S − 1 are 2 and S−2
+                                                                 
+                                                               2   are 4.
+
+Remark 25.18. The lists begin c2 = (1, 2), c3 = (1, 2, 2, 4), c4 = (1, 2, 2, 2, 4, 4, 4, 6) and c5 =
+(1, 24 , 46 , 62 , 82 , 10), exponents counting repeats. For S = 3, M = 0 the list P is 1, 1, 1, 2, 2, 2, 4:
+seven squares for thirteen ticks, six of them at Turing’s pace. For S = 5 and M = 0 it
+gives two ticks a square to 15, four to 25, six to 28, eight to 30, ten for 31; for S = 6,
+two to 21, four to 41, six to 47, eight to 56, ten to 60, twelve to 62, fourteen for 63; for
+S = 7 the entries are 1, 2, 4, 6, 8, 10, 12, 14, 18, 20, 22, with no 16. The fewest ticks to the wall
+with no marks are 4, 13, 38, 109, 302, 833 for S = 2, . . . , 7, against Bennett’s (3S − 1)/2 =
+4, 13, 40, 121, 364, 1093;       Yokoyama gives the growth rate of the fewest. By (iii) the four-tick
+                         S+1         S−1     
+stretch ends at 3 + S +                 2  + 1 M.
+Theorem 25.15 with M = 0 is Knill’s Theorem 2.1, and the proof above follows his: the least
+square that always has a penny at or below it, the three plays cut out of the one, and the two
+ways a play that is not the shortest gives itself away. Part (i) of Proposition 25.17 is his Lemma
+2.5. The marks, the play that only holds its square, the list P (S, M ) with both walls as its two
+ends, and the proof by machine are not in the papers cited. The check beside the chapter proves
+Lemma 25.14 and Theorems 25.15 and 25.16 in Coq, in both directions, for every S, M and
+N , with the recipe written as four inductive relations. It computes the recipe and the price list
+and finds them equal for S ≤ 8 and M ≤ 3, plays the recipe’s moves on the board for S ≤ 6,
+and compares the recipe with a search of the whole game for S ≤ 4 with marks and S = 5 with
+one. Searches too large for that file, run while writing, agreed for S = 6 with two  marks and for
+                                                                                p
+S = 7 with none, over 427,562,462 boards. Kráľovič’s Theorem 3.6 reaches 2 at Turing’s pace
+with p pebbles in a game that also clears the chain and pays a pebble for its first node, which is
+S(S + 1)/2 in the counting here.
+
+Proposition 25.19 (A chain inside any graph). [shown] Let G be a finite directed acyclic graph
 whose sources are permanently held and cost nothing, and play the game on G with S pennies:
 place v while every predecessor of v is held, remove v for nothing while every predecessor is
 held, and otherwise lift v for a mark. If v1 → v2 → · · · → vN is a directed path from a source
 v0 , then the restriction of any play to {v1 , . . . , vN }, with vj read as square j, is a play of the
 strip game with S pennies and no more marks. Hence a play on G reaching vN has at least
-⌈(N − 2S + 1)/2S−2 ⌉ marks, and one at Turing’s pace at least ⌈(N − S(S + 1)/2)/(S − 1)⌉.
+⌈(N − 2S + 1)/2S−2 ⌉ marks, one at Turing’s pace at least ⌈(N − S(S + 1)/2)/(S − 1)⌉, and one
+with M marks takes at least Tmin (N, S, M ) ticks.
 
 Proof. A placement of vj needs vj−1 held; a free removal of vj needs vj−1 held; a lift of vj with
 vj−1 held is a free move on the strip; the pennies on the path never exceed S; and moves off the
 path are dropped. Ticks only fall, so a pace of two ticks a square on G is at most that on the
 strip.
 
+Proposition 25.20 (Two graphs without a long path). [shown]
+
+  (a) Let R be a commutative ring and w ∈ R with 2w invertible. The butterfly (a, b) 7→
+      (a + wb, a − wb) is a bijection of R2 . Hence the n-point transform over Z/p, for p an odd
+      prime with a root of unity of order n = 2d , done on n registers by n2 log2 n butterflies that
+
+
+                                                    65
+      each overwrite the two registers they read, is a list of bijections of (Z/p)n : no step of it
+      sends two states to one.
+
+  (b) On Z/2k the butterfly (a, b) 7→ (a + b, a − b) sends exactly two pairs to each pair it reaches.
+      If 2k ≥ n = 2d , the transform built from it on n registers sends exactly 2(n/2) log2 n inputs
+      to each output it reaches.
+
+  (c) If each of g1 , . . . , gc : X → X sends at most two points to one, then gc ◦ · · · ◦ g1 sends at
+      most 2c points to one. A comparator, which puts the smaller of two registers first, sends at
+      most two rows to one. So a network of c comparators that sorts every order of n distinct
+      keys has 2c ≥ n!.
+                                                                
+Proof. (a) The inverse is (u, v) 7→ (u + v)/2, (u − v)/(2w) .
+(b) Two pairs with the same image have a − a′ = −(b − b′ ) and a − a′ = b − b′ , so 2(a − a′ ) = 0
+and b − b′ = a − a′ : the pairsare (a, b) and (a + 2k−1 , b + 2k−1 ). The transform is x 7→ Hn x with
+Hn = H2⊗d and H2 = 11 −1    1 . It is additive, so each output it reaches has as many inputs as
+
+0 has. Row and column operations over Z take H2 to diag(1, 2), so H2 = U diag(1, 2) W with
+U, W invertible over Z, and Hn = U ⊗d diag(1, 2)⊗d W ⊗d . The diagonal matrix has the entry 2i
+                                                                                            d
+in di places, and multiplication by 2i on Z/2k has 2i zeros for i ≤ k. So Hn has i 2i( i ) = 2d2
+                                                                                    Q             d−1
+
+
+zeros.
+(c) The points sent to z by g ◦ f are the points f sends to one of the points g sends to z; induct
+on c. The rows a comparator sends to a row y are y and y with the two registers exchanged.
+The n! orders all go to the sorted row.
+
+Remark 25.21. On these two graphs the marks of the penny game are not the toll. The game
+on a graph treats a node’s inputs as values that may be wanted again, and on the eight-point
+butterfly graph it finds that three pennies reach no output, four reach each output without a
+mark, and holding all eight outputs takes ten: the last output goes on beside the other seven
+and its own two inputs. By (a) the transform itself needs eight registers, twelve steps and no
+merge, each of the three at its least. By (b) and (c) what a transform on wrapping integers or a
+sorter must merge is fixed by the function: under the halving rule (Definition 6.8) a run that
+sends 2b states to one costs at least b (Proposition 9.2), whatever its registers and its time, so
+sorting n keys costs at least log2 n! and the wrapping transform n2 log2 n. For n = 8 that is 16
+comparators at least; the fewest possible is 19 (Floyd and Knuth), and the bitonic sorter has
+24. The check beside the chapter proves (c) in Coq for every n, with the n! orders built and
+counted, and proves that the butterfly over Z is one-to-one and that the wrapping butterfly
+sends two pairs to one. It runs (a) for n = 4, 8, 16 against the definition of the transform, counts
+(b) for n ≤ 8, and runs networks of five and six comparators on every order of four keys and of
+nineteen and twenty-four on every order of eight.
+
 Argued in Chapter 22 of the book.
-Remark 25.15 (Energy). Demaine, Lynch, Mirano and Tyagi charge an instruction the bits it
+Remark 25.22 (Energy). Demaine, Lynch, Mirano and Tyagi charge an instruction the bits it
 destroys. A merge on the strip forgets one register of w bits, so a chain of N steps in S registers
-destroys at least w times the marks of Theorem 25.7 or, at Turing’s pace, of Theorem 25.12;
-under the three conditions of Section 23 each such bit hands the bath at least kT ln 2, on average
-over the preparation. Nothing here speaks to graphs without a long path: on the eight-point
-fast Fourier transform four pennies pebble every output in turn with no mark, and holding all
-eight at once needs ten pennies and then no mark.
+destroys at least w times the marks of Theorem 25.7 or, at Turing’s pace, of Theorem 25.12,
+and at a pace between the two the fewest marks M with Tmin (N, S, M ) within the time allowed,
+read off Proposition 25.17; under the three conditions of Section 23 each such bit hands the bath
+at least kT ln 2, on average over the preparation. For the two graphs they name without a long
+path, Proposition 25.20 gives the count instead: nothing for the transform in exact arithmetic,
+and log2 n! bits for a sorter.
 
 
-26     What’s shown, what’s chosen, what’s argued
+
+
+                                                  66
+26     What’s shown, what’s chosen, what’s argued
 
 Proposition 26.1 (A clock passes the floor and fails the ceiling). [shown] (a) On any machine,
 the price list c ≡ 1 obeys the toll for every reading. (b) Let a machine carry a box and a price
@@ -3432,15 +3684,14 @@ boxes rA , rB that never fall and price lists cA , cB that obey the toll. The pa
 moves IA ⊔ IB , each move acting on its own coordinate, and price cA or cB according to the
 move.
 
-                                                  62
- (a) The readings rA ∨ rB (either box up) and rA ∧ rB (both up) never fall, and the pair’s price
+ (a) The readings rA ∨ rB (either box up) and rA ∧ rB (both up) never fall, and the pair’s price
      list obeys the toll for each.
 
-  (b) A run from a state with both boxes down to a state with both up costs at least 2.
+ (b) A run from a state with both boxes down to a state with both up costs at least 2.
 
-  (c) The reading rA ∧ ¬rB (the first up and the second down) falls whenever the first box is
-      up and the second machine raises its box. With such a step, it violates clause (i) of
-      Definition 3.2.
+ (c) The reading rA ∧ ¬rB (the first up and the second down) falls whenever the first box is
+     up and the second machine raises its box. With such a step, it violates clause (i) of
+     Definition 3.2.
 
 Proof. (a) A move changes one coordinate, whose box never falls, so neither reading falls. If
 either reading is raised by a move, the box of the machine that move belongs to is raised, and
@@ -3470,12 +3721,12 @@ Proof. Compare xi−d and xj−d for d = 0, 1, . . . , i−k+1. They are equal a
 xk−1 has the box down and xj−i+k−1 , with j − i + k − 1 ≥ k, has it up, so they differ. At the
 least d where they differ, p = i − d and q = j − d give xp ̸= xq and xp+1 = xq+1 .
 
-Argued in Chapter 23 of the book.
+                                                  67
+Argued in Chapter 23 of the book.
 Remark 26.5. For branching steps Proposition 26.3 says little: in the lambda calculus every term
 N is one step from (λx.x)N and from (λy.N )M , for any M and y not free in N . The single-run
 statement, Theorem 26.4, applies to one run of any kind of step, including noisy and quantum
 steps with infinitely many yes states. Steps in continuous time are not covered.
-
 Thesis 26.6 (The Thiele thesis). [thesis] Every physical system, taken together with everything it
 interacts with, evolves by steps that keep the even spread: on a countable set of states, the step’s
 table of chances has every column summing to one as well as every row, as in Proposition 24.3;
@@ -3485,11 +3736,7 @@ there. No closed system becomes more concentrated on its own. On finitely many s
 weaker than the assumption that nothing is ever lost, which asks every step to be one-to-one; on
 countably infinitely many, a one-to-one step keeps the even spread exactly when it is also onto.
 On a continuum the two are independent (Remark 26.7).
-
-
-
-                                                63
-Remark 26.7 (On a continuum). [shown; the dome’s flow argued by hand and tested by simulation]
+Remark 26.7 (On a continuum). [shown; the dome’s flow argued by hand and tested by simulation]
 On R with Lebesgue measure, x 7→ x/2 is one-to-one and onto and sends a set of measure m
 to one of measure m/2; on [0, 1), x 7→ 2x mod 1 keeps Lebesgue measure and is two-to-one;
 and a map equal to the identity off one point can merge two points and keep the measure. For
@@ -3501,7 +3748,6 @@ Newton’s law fixes no single next state, and any choice of one merges states, 
                      √ on opposite sides moving up with H = 0, which reach the top together
 states at equal distance
 at rest after time 2 3 |q|1/4 .
-
 Proposition 26.8 (Room outside a merge, where nothing is lost). [shown] Let G : M × O →
 M × O be one-to-one, written G(x, o) = (g(x, o), h(x, o)), and let J ⊆ M × O be a set of joint
 starts with g(x, o) = m∗ for every (x, o) ∈ J. Then h is one-to-one on J, so the outside lands
@@ -3526,7 +3772,9 @@ Remark 26.10 (The physical Church–Turing thesis for final answers). [assumed o
 hypothesis of Proposition 26.12(c)] Every physical process that computes with final answers
 has an exact description as a machine with one next state for every state, given by a program-
 computable step on a countable set of states, with inputs placed by a computable map, on which
-the answer is a computable box that no run from any input ever turns from up to down, on
+
+                                                   68
+the answer is a computable box that no run from any input ever turns from up to down, on
 accepted and rejected inputs alike. Proposition 26.11 shows that everything in this statement
 but computability holds by definition of any process with final answers and a next state for every
 state, taken on the states its runs reach from inputs indexed by N, which are countably many.
@@ -3542,15 +3790,17 @@ q(f (s)) = q(s).
 
 Argued in Chapter 23 of the book.
 
-                                                   64
-Proposition 26.12 (What a final answer accepts). [shown] Let f : S → S on a countable S
+Proposition 26.12 (What a final answer accepts). [shown] Let f : S → S on a countable S
 coded in N, ι : N → S, and a box r, all computable, with r(f n (ι(x))) = yes ⇒ r(f n+1 (ι(x))) = yes
 for every x, n. Let A = {x : ∃n r(f n (ι(x))) = yes}.
 
  (a) A is listable: some program lists exactly the elements of A.
+
  (b) Every listable set is the set A of such a description.
+
  (c) Given the statement of Remark 26.10, every set that a physical process accepts with final
      answers is listable.
+
  (d) The condition on rejected inputs is needed: the reading that starts at no, is yes while
      program x is running, and falls to no for good when it stops, is yes for good exactly on the
      programs that never stop, and that set is not listable.
@@ -3576,7 +3826,10 @@ condition of the model makes a mark, once written, stay.
 
 Proof. Every map of that type is a table.
 
-Remark 26.14 (Turing’s own record). [cited (Turing, 1936)] Turing’s 1936 machines write the
+
+
+                                                 69
+Remark 26.14 (Turing’s own record). [cited (Turing, 1936)] Turing’s 1936 machines write the
 figures of the computed sequence on alternate squares, and of the rest he wrote, “It will only be
 these rough notes which will be liable to erasure”; the sequence computed is “the subsequence of
 the symbols printed by it which are of the first kind.” So his machines carry a record that never
@@ -3585,6 +3838,7 @@ sequence computed stays by his definition of it. Neither is held by the model’
 are priced at zero.
 
 Argued in Chapter 23 of the book.
+
 Proposition 26.15 (A machine that stops, read through whether it has stopped). [shown] Let
 g : S ⇀ S be a partial step, H the states with no next step, ḡ(s) = g(s) for s ∈
                                                                                 / H and ḡ(s) = s
@@ -3595,8 +3849,7 @@ to g(s) ∈ H, makes two arrows meet: ḡ(s) = ḡ(g(s)).
 Proof. A stopped state stays stopped, so the box never falls; the run from s0 raises it; the one
 move costs 1.
 
-                                                65
-Argued in Chapter 23 of the book.
+Argued in Chapter 23 of the book.
 
 Theorem 26.16 (The blindfold). [shown] Let (S, I, δ) be a machine with s0 ∈ S and a list of
 moves τ such that x = run(τ, s0 ) ̸= s0 . Let Ŝ = S × {no, yes}, δ̂((s, β), i) = (δ(s, i), β ′ ) with
@@ -3627,5 +3880,5 @@ Argued in Chapter 23 of the book.
 
 
 
-                                                   66
+                                                   70
 

@@ -3834,18 +3834,209 @@ chapter confirms both parts for $S\le4$ and the search went to $S=6$.
 
 \argued{sec:toll-time-space}
 
+\begin{definition}[The recipe]\label{spec:recipe}
+Define $F(n,S)$ and $G(n,S)$ in $\mathbb N\cup\{\infty\}$ for $n,S\ge0$ by $F(0,S)=G(0,S)=0$, by
+$F(1,S)=1$ for $S\ge1$, and by
+\begin{align*}
+F(n,S)&=\min_{1\le m<n}\bigl(F(m,S)+F(m,S-1)+F(n-m,S-1)\bigr)&&(n\ge2,\ S\ge2),\\
+G(n,S)&=\min_{1\le m\le n}\bigl(F(m,S)+G(n-m,S-1)\bigr)&&(n\ge1,\ S\ge1),
+\end{align*}
+with the value $\infty$ in every case not listed. For $M\ge0$ put
+\begin{align*}
+K(a,S,M)&=\min\Bigl\{F(a_0,S)+\sum_{j=1}^{k}\bigl(F(g_j,S-1)+1\bigr)\Bigr\},\\
+H(n,S,M)&=\min_{1\le a\le n}\bigl(K(a,S,M)+G(n-a,S-1)\bigr),
+\end{align*}
+the first minimum over $0\le k\le M$ and $a_0,g_1,\dots,g_k\ge1$ with $a_0+g_1+\dots+g_k=a$.
+\end{definition}
+
+$F$ is Knill's function. In words: $F$ leaves one penny alone on square $n$ by leaving one alone on $m$
+with all $S$ pennies, one alone on $n$ above it with $S-1$, and taking $m$ off with $S-1$. $G$ holds square
+$n$ by leaving a penny alone on $m$ and holding $n$ from there with $S-1$. Each of the $k$ rounds of $K$
+leaves a penny alone $g_j$ squares above the lone penny with $S-1$ pennies and lifts the lower one for one
+tick and one mark. Two facts are used below without comment: $F(n,S)\le F(n,S-1)$, by induction on $n$ from
+the recursion, and $K(a,S,M)$ does not rise with $M$.
+
+\begin{lemma}[Cutting a play at a square]\label{spec:cut} \kind{shown}
+Let $B_0,\dots,B_T$ be the boards of a play with $S$ pennies and let $j\ge0$.
+\begin{enumerate}
+\item[(i)] The moves on squares at or below $j$, in order, are a play through the boards
+$B_t\cap\{1,\dots,j\}$, and each keeps its kind.
+\item[(ii)] The moves on squares above $j$, with square $j+i$ renamed $i$, are a play through the boards
+$\{x-j:x\in B_t,\ x>j\}$. A lift of $j+1$ becomes a free removal of square 1; every other move keeps its kind.
+\item[(iii)] A play none of whose boards holds more than $q$ pennies is a play with $q$ pennies.
+\item[(iv)] A play without marks, run backwards, is a play without marks.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+Whether a move on square $k$ is allowed, and whether a removal is free, depends only on whether $k=1$ or
+square $k-1$ is held, and on the number of pennies down. In (i) both squares are at or below $j$; in (ii)
+both are above $j$, or $k=j+1$, which after renaming is square 1, where every move is allowed and free. The
+penny count only falls when squares are dropped. (iii) and (iv) are read off the rules.
+\end{proof}
+
+\begin{theorem}[One penny alone]\label{spec:lone} \kind{shown}
+For $a,S\ge1$ and $M\ge0$ the fewest ticks of a play from the empty board to the board $\{a\}$ with $S$
+pennies and at most $M$ marks is $K(a,S,M)$, and there is no such play when $K(a,S,M)=\infty$. With $M=0$
+this is Knill's theorem: the fewest is $F(a,S)$.
+\end{theorem}
+
+\begin{proof}
+\emph{The recipe can be played.} For $F$ by induction: play to $\{m\}$; play the recipe for $n-m$ with
+$S-1$ pennies on the squares above $m$, which reads $m$ as square 0; then run the recipe for $m$ with $S-1$
+pennies backwards beneath the penny on $n$. The moves of the recipe for $n$ stay at or below $n$, so the
+third leg never meets that penny. For $K$, after each round's recipe the board is $\{a',a'+g\}$ and the
+penny on $a'$ comes off in one tick, for a mark unless $a'=1$.
+
+\emph{No play is shorter.} Induction on the number of ticks $T$, for all $a$, $S$ and $M$ at once. Let a
+play from the empty board to $\{a\}$ be given, with $S$ pennies and $M$ marks. If $a=1$ then $T\ge1$. Let
+$a\ge2$, so $S\ge2$ by Theorem~\ref{spec:wall}. Call the play \emph{reducible} if a play to $\{a\}$ with $S$
+pennies, no more marks and fewer ticks exists; for a reducible play the induction hypothesis gives the claim.
+So suppose it is not reducible. Then no move is on a square above $a$, since by Lemma~\ref{spec:cut}(i) those
+moves can be dropped, and no board after $B_0$ is empty, since the play up to an empty board can be dropped.
+
+Let $m$ be the least $j$ such that every board $B_t$, $0<t\le T$, other than $\{a\}$ has a penny at or below
+$j$. Every such board has a penny below $a$, and $B_1=\{1\}$, so $1\le m<a$; and since $m$ is least, some
+board other than $\{a\}$ has no penny below $m$, so that its part at or below $m$ is $\{m\}$. Let $t_m$ be the
+last tick at which $B_t\cap\{1,\dots,m\}=\{m\}$. Call the squares at or below $m$ low and the others high.
+\begin{enumerate}
+\item[(a)] Every board has a low penny or is $\{a\}$, so it has at most $S-1$ high pennies. By
+Lemma~\ref{spec:cut}(ii),(iii) the high moves are a play to $\{a-m\}$ with $S-1$ pennies and $M_h$ marks,
+so by induction there are at least $K(a-m,S-1,M_h)$ of them.
+\item[(b)] The low moves up to $t_m$ are a play to $\{m\}$ with $S$ pennies and $M_1$ marks: at least
+$K(m,S,M_1)$ of them.
+\item[(c)] The low moves after $t_m$ take $\{m\}$ to the empty board with $M_2$ marks, and there is at least
+one of them.
+\end{enumerate}
+Here $M_1+M_2+M_h\le M$. Write $K(a-m,S-1,M_h)=F(b_0,S-1)+\sum_{j\le k}\bigl(F(h_j,S-2)+1\bigr)$ with
+$k\le M_h$; each term of the sum is at least $F(h_j,S-1)+1$, a round one level up.
+
+\emph{Case $M_2\ge1$.} $T\ge K(m,S,M_1)+1+K(a-m,S-1,M_h)$, and $F(b_0,S-1)+1$ is one more round, so the
+right side is at least $K(a,S,M_1+1+M_h)\ge K(a,S,M)$.
+
+\emph{Case $M_2=0$ and $M_1\ge1$.} By Lemma~\ref{spec:cut}(iv) the low moves after $t_m$, backwards, are a
+play without marks to $\{m\}$ with $S$ pennies, at least $F(m,S)$ of them. With $K(m,S,M_1)\ge1$,
+\[
+T\;\ge\;1+F(m,S)+K(a-m,S-1,M_h)\;\ge\;K(a,S,1+M_h)\;\ge\;K(a,S,M),
+\]
+the middle step by taking $a_0=m$ and $F(b_0,S-1)+1$ as the first round.
+
+\emph{Case $M_1=M_2=0$.} Suppose first that every board after $t_m$ has a high penny. Then those boards
+have at most $S-1$ low pennies, $B_{t_m}$ has one, and by Lemma~\ref{spec:cut}(iii),(iv) the low moves after
+$t_m$, backwards, are a play without marks to $\{m\}$ with $S-1$ pennies: at least $F(m,S-1)$ of them. So
+\[
+T\;\ge\;F(m,S)+F(m,S-1)+K(a-m,S-1,M_h)\;\ge\;K(a,S,M_h),
+\]
+because $F(m,S)+F(m,S-1)+F(b_0,S-1)\ge F(m+b_0,S)$ by the recursion. Suppose instead that some board
+$B_{t'}$ with $t'>t_m$ has no high penny. The low moves up to $t'$ are by themselves a play to $B_{t'}$, so,
+the play not being reducible, there is no high move before $t'$. Then $B_{t_m}=\{m\}$, and the moves into it
+and out of it are low moves without marks. Out of $\{m\}$ such a move puts a penny on 1, with $m\ge2$: the
+only other one takes the penny off when $m=1$ and empties the board. Into $\{m\}$ with $m\ge2$ such a move
+takes a penny off 1. So $B_{t_m-1}=B_{t_m+1}=\{1,m\}$, the two moves can be cut out, and the play is
+reducible after all.
+\end{proof}
+
+\begin{theorem}[The time law]\label{spec:timelaw} \kind{shown}
+For $N,S\ge1$ and $M\ge0$ let $T_{\min}(N,S,M)$ be the fewest ticks of a play from the empty board, with $S$
+pennies and at most $M$ marks, that ends holding square $N$. Then
+\[
+T_{\min}(N,S,M)\;=\;H(N,S,M),
+\]
+finite exactly when $N\le N_{\max}(S,M)$.
+\end{theorem}
+
+\begin{proof}
+\emph{The recipe can be played:} the recipe of Theorem~\ref{spec:lone} to $\{a\}$, then the recipe for $G$
+on the squares above $a$, by induction on $S$.
+
+\emph{No play is shorter.} Induction on $S$. Let a play end holding $N$; drop its moves above $N$. Let $m$ be
+the least $j$ such that every non-empty board has a penny at or below $j$, so $1\le m\le N$, and take a board
+$B_s$ whose part at or below $m$ is $\{m\}$. The moves at or below $m$ up to $s$ are a play to $\{m\}$ with
+$S$ pennies and $M_1$ marks, at least $K(m,S,M_1)$ of them by Theorem~\ref{spec:lone}. If $m=N$ that is the
+claim. Otherwise every board has at most $S-1$ pennies above $m$, so the moves above $m$ are a play with
+$S-1$ pennies and $M_h$ marks that ends holding $N-m$, at least $H(N-m,S-1,M_h)$ of them, and
+$M_1+M_h\le M$. Write
+\[
+H(N-m,S-1,M_h)=F(b_0,S-1)+\sum_{j\le k}\bigl(F(h_j,S-2)+1\bigr)+G(r,S-2).
+\]
+Each term of the sum is at least a round one level up, and $F(b_0,S-1)+G(r,S-2)\ge G(b_0+r,S-1)$ by the
+recursion, so $T\ge K(m,S,M_1)+H(N-m,S-1,M_h)\ge H(N,S,M_1+M_h)\ge H(N,S,M)$. Finiteness is
+Theorem~\ref{spec:wall}.
+\end{proof}
+
+\begin{proposition}[The price list]\label{spec:prices} \kind{shown}
+Let $c^1=(1)$ and, for $S\ge2$, let $c^S_1\le c^S_2\le\dots\le c^S_{2^{S-1}}$ be the $2^{S-1}$ numbers
+\[
+c^{S-1}_i\quad\text{and}\quad c^S_i+c^{S-1}_i\qquad(1\le i\le 2^{S-2})
+\]
+in non-decreasing order. Let $\hat c^{\,S-1}$ be $c^{S-1}$ with its first entry raised from 1 to 2, and let
+$P(S,M)$ be the list of all entries of $c^S,c^{S-1},\dots,c^1$ and of $M$ copies of $\hat c^{\,S-1}$.
+\begin{enumerate}
+\item[(i)] $F(n,S)=c^S_1+\dots+c^S_n$ for $n\le2^{S-1}$, and $F(n,S)=\infty$ beyond.
+\item[(ii)] $T_{\min}(N,S,M)$ is the sum of the $N$ smallest entries of $P(S,M)$, for $S\ge2$.
+\item[(iii)] $P(S,M)$ has $2^S-1+M2^{S-2}$ entries; $S$ of them are 1, $\binom S2+(S-1)M$ are 2, and
+$\binom S3+\binom{S-2}2M$ are 4.
+\end{enumerate}
+So $N_{\max}$ is the length of the list, $N_{\mathrm{lin}}$ is the number of its entries at most 2, and the
+$N$-th smallest entry is what square $N$ adds to the fewest ticks.
+\end{proposition}
+
+\begin{proof}
+The definition of $c^S$ refers to itself, and it is sound: $c^S_1=1$ is the first entry of $c^{S-1}$, every
+sum $c^S_i+c^{S-1}_i$ exceeds $c^S_i$, and the sums do not fall as $i$ grows, so the $n$ smallest of the
+$2^{S-1}$ numbers involve only the sums with $i<n$.
+
+Call $f$ on $\{0,\dots,L\}$ with $f(0)=0$ \emph{convex} when its steps $f(i)-f(i-1)$ do not fall, and put
+$f=\infty$ past $L$. For convex $f_1,\dots,f_r$ the minimum of $\sum_if_i(n_i)$ over $n_1+\dots+n_r=n$ is
+the sum of the $n$ smallest of all their steps: a choice of the $n_i$ takes the first $n_i$ steps of each
+$f_i$, which is some $n$ of the steps, and the $n$ smallest steps can be taken as first steps of each.
+
+(i) Induction on $S$ and then on $n$. For $n\ge2$, $F(n,S)=\min_{1\le m<n}\bigl(u(m)+v(n-m)\bigr)$ with
+$u(m)=F(m,S)+F(m,S-1)$ and $v=F(\cdot,S-1)$. By induction $v$ is convex with steps $c^{S-1}_i$ and $u$ is
+convex up to $n-1$ with steps $c^S_i+c^{S-1}_i$. The smallest step of all is $v$'s first, 1, and $u$'s first
+is 2, as small as any other; so the $n$ smallest steps can be taken with at least one of each, which is the
+condition $1\le m<n$. Hence $F(n,S)$ is the sum of the $n$ smallest of the numbers defining $c^S$. This is
+Knill's Lemma 2.5: the steps of $F(\cdot,S)$ do not fall, and each is the smaller of the next unused entry
+of $c^{S-1}$ and the next unused sum.
+
+(ii) $G(n,S)$ is a minimum of the same kind over $F(\cdot,S)$ and $G(\cdot,S-1)$, so its steps are the
+entries of $c^S,\dots,c^1$ in order. In $K$ a round of length $g$ costs $\varphi(g)=F(g,S-1)+1$, with
+$\varphi(0)=0$ for a round not played; $\varphi$ is convex with steps $\hat c^{\,S-1}$, because the second
+entry of $c^{S-1}$ is 2 when there is one. So $K(a,S,M)$ is the sum of the $a$ smallest entries of $c^S$ and
+$M$ copies of $\hat c^{\,S-1}$, and $H$ adds the lists $c^{S-1},\dots,c^1$ of $G(\cdot,S-1)$. The conditions
+$a_0\ge1$ and $m\ge1$ cost nothing, since $c^S$ holds a 1. Theorem~\ref{spec:timelaw} gives the claim.
+
+(iii) $c^S$ has $2^{S-1}$ entries. By induction it has one 1, then $S-1$ entries 2, namely the $S-2$ of
+$c^{S-1}$ and the sum $1+1$, in places 2 to $S$; and its entries 4 are those of $c^{S-1}$ and the sums $2+2$
+at $i=2,\dots,S-1$, which makes $\binom{S-1}2$ of them. Summing over $c^S,\dots,c^1$ gives $S$, $\binom S2$
+and $\binom S3$; a copy of $\hat c^{\,S-1}$ adds $2^{S-2}$ entries, of which $S-1$ are 2 and $\binom{S-2}2$
+are 4.
+\end{proof}
+
 \begin{remark}\label{spec:staircase}
-Between the two walls the exact frontier is a staircase: past $N_{\mathrm{lin}}$ the cost of each further
-square is $4,6,8,\dots$ ticks in turn and never falls. For $S=5$ and $M=0$: two ticks a square to 15, four to
-25, six to 28, eight to 30, ten for 31. For $S=6$ and $M=0$: two to 21, four to 41, six to 47, eight to 56, ten
-to 60, twelve to 62, fourteen for 63. In every case searched the four-tick stretch ends at
-$\binom{S+1}{3}+S+\bigl(\binom{S-1}{2}+1\bigr)M$; for the later stretches no formula is offered, and the last
-square costs $4,6,10,14$ ticks for $S=3,4,5,6$. The search gives the staircase for $S\le6$; no proof of its
-shape is offered. Bennett's
-recursion reaches the wall in $(3^S-1)/2$ ticks, the fewest for $S\le3$ but not for $S\ge4$ (38 against 40,
-109 against 121, 302 against 364), as Knill's recursion shows; Yokoyama gives the growth rate of the fewest.
-Kr\'a\v{l}ovi\v{c}'s Theorem 3.6 reaches $\binom{p}{2}$ at the same pace with $p$ pebbles in a game that also
-clears the chain and pays a pebble for its first node, which is $S(S+1)/2$ in the counting here.
+The lists begin $c^2=(1,2)$, $c^3=(1,2,2,4)$, $c^4=(1,2,2,2,4,4,4,6)$ and
+$c^5=(1,2^4,4^6,6^2,8^2,10)$, exponents counting repeats. For $S=3$, $M=0$ the list $P$ is
+$1,1,1,2,2,2,4$: seven squares for thirteen ticks, six of them at Turing's pace. For $S=5$ and $M=0$ it gives
+two ticks a square to 15, four to 25, six to 28, eight to 30, ten for 31; for $S=6$, two to 21, four to 41,
+six to 47, eight to 56, ten to 60, twelve to 62, fourteen for 63; for $S=7$ the entries are
+$1,2,4,6,8,10,12,14,18,20,22$, with no 16. The fewest ticks to the wall with no marks are
+$4,13,38,109,302,833$ for $S=2,\dots,7$, against Bennett's $(3^S-1)/2=4,13,40,121,364,1093$; Yokoyama gives
+the growth rate of the fewest. By (iii) the four-tick stretch ends at
+$\binom{S+1}3+S+\bigl(\binom{S-1}2+1\bigr)M$.
+
+Theorem~\ref{spec:lone} with $M=0$ is Knill's Theorem 2.1, and the proof above follows his: the least
+square that always has a penny at or below it, the three plays cut out of the one, and the two ways a play
+that is not the shortest gives itself away. Part (i) of Proposition~\ref{spec:prices} is his Lemma 2.5. The
+marks, the play that only holds its square, the list $P(S,M)$ with both walls as its two ends, and the proof
+by machine are not in the papers cited.
+The check beside the chapter proves Lemma~\ref{spec:cut} and Theorems~\ref{spec:lone}
+and~\ref{spec:timelaw} in Coq, in both directions, for every $S$, $M$ and $N$, with the recipe written as
+four inductive relations. It computes the recipe and the price list and finds them equal for $S\le8$ and
+$M\le3$, plays the recipe's moves on the board for $S\le6$, and compares the recipe with a search of the
+whole game for $S\le4$ with marks and $S=5$ with one. Searches too large for that file, run while writing,
+agreed for $S=6$ with two marks and for $S=7$ with none, over 427{,}562{,}462 boards.
+Kr\'a\v{l}ovi\v{c}'s Theorem 3.6 reaches $\binom{p}{2}$ at Turing's pace with $p$ pebbles in a game that
+also clears the chain and pays a pebble for its first node, which is $S(S+1)/2$ in the counting here.
 \end{remark}
 
 \begin{proposition}[A chain inside any graph]\label{spec:projection} \kind{shown}
@@ -3854,8 +4045,8 @@ game on $G$ with $S$ pennies: place $v$ while every predecessor of $v$ is held, 
 every predecessor is held, and otherwise lift $v$ for a mark. If $v_1\to v_2\to\dots\to v_N$ is a directed
 path from a source $v_0$, then the restriction of any play to $\{v_1,\dots,v_N\}$, with $v_j$ read as square
 $j$, is a play of the strip game with $S$ pennies and no more marks. Hence a play on $G$ reaching $v_N$ has at
-least $\lceil (N-2^S+1)/2^{S-2}\rceil$ marks, and one at Turing's pace at least
-$\lceil (N-S(S+1)/2)/(S-1)\rceil$.
+least $\lceil (N-2^S+1)/2^{S-2}\rceil$ marks, one at Turing's pace at least
+$\lceil (N-S(S+1)/2)/(S-1)\rceil$, and one with $M$ marks takes at least $T_{\min}(N,S,M)$ ticks.
 \end{proposition}
 
 \begin{proof}
@@ -3864,15 +4055,68 @@ with $v_{j-1}$ held is a free move on the strip; the pennies on the path never e
 path are dropped. Ticks only fall, so a pace of two ticks a square on $G$ is at most that on the strip.
 \end{proof}
 
+\begin{proposition}[Two graphs without a long path]\label{spec:wide} \kind{shown}
+\begin{enumerate}
+\item[(a)] Let $R$ be a commutative ring and $w\in R$ with $2w$ invertible. The butterfly
+$(a,b)\mapsto(a+wb,\ a-wb)$ is a bijection of $R^2$. Hence the $n$-point transform over $\Z/p$, for $p$ an
+odd prime with a root of unity of order $n=2^d$, done on $n$ registers by $\tfrac n2\log_2n$ butterflies
+that each overwrite the two registers they read, is a list of bijections of $(\Z/p)^n$: no step of it sends
+two states to one.
+\item[(b)] On $\Z/2^k$ the butterfly $(a,b)\mapsto(a+b,\ a-b)$ sends exactly two pairs to each pair it
+reaches. If $2^k\ge n=2^d$, the transform built from it on $n$ registers sends exactly
+$2^{(n/2)\log_2n}$ inputs to each output it reaches.
+\item[(c)] If each of $g_1,\dots,g_c:X\to X$ sends at most two points to one, then
+$g_c\circ\dots\circ g_1$ sends at most $2^c$ points to one. A comparator, which puts the smaller of two
+registers first, sends at most two rows to one. So a network of $c$ comparators that sorts every order of
+$n$ distinct keys has $2^c\ge n!$.
+\end{enumerate}
+\end{proposition}
+
+\begin{proof}
+(a) The inverse is $(u,v)\mapsto\bigl((u+v)/2,\ (u-v)/(2w)\bigr)$.
+
+(b) Two pairs with the same image have $a-a'=-(b-b')$ and $a-a'=b-b'$, so $2(a-a')=0$ and $b-b'=a-a'$:
+the pairs are $(a,b)$ and $(a+2^{k-1},b+2^{k-1})$. The transform is $x\mapsto H_nx$ with
+$H_n=H_2^{\otimes d}$ and $H_2=\bigl(\begin{smallmatrix}1&1\\1&-1\end{smallmatrix}\bigr)$. It is additive,
+so each output it reaches has as many inputs as $0$ has. Row and column operations over $\Z$ take $H_2$ to
+$\mathrm{diag}(1,2)$, so $H_2=U\,\mathrm{diag}(1,2)\,W$ with $U,W$ invertible over $\Z$, and
+$H_n=U^{\otimes d}\,\mathrm{diag}(1,2)^{\otimes d}\,W^{\otimes d}$. The diagonal matrix has the entry $2^i$
+in $\binom di$ places, and multiplication by $2^i$ on $\Z/2^k$ has $2^i$ zeros for $i\le k$. So $H_n$ has
+$\prod_i2^{i\binom di}=2^{d2^{d-1}}$ zeros.
+
+(c) The points sent to $z$ by $g\circ f$ are the points $f$ sends to one of the points $g$ sends to $z$;
+induct on $c$. The rows a comparator sends to a row $y$ are $y$ and $y$ with the two registers exchanged.
+The $n!$ orders all go to the sorted row.
+\end{proof}
+
+\begin{remark}\label{spec:wide-reading}
+On these two graphs the marks of the penny game are not the toll. The game on a graph treats a node's inputs
+as values that may be wanted again, and on the eight-point butterfly graph it finds that three pennies
+reach no output, four reach each output without a mark, and holding all eight outputs takes ten: the last
+output goes on beside the other seven and its own two inputs. By (a) the transform itself needs eight
+registers, twelve steps and no merge, each of the three at its least. By (b) and (c) what a transform on
+wrapping integers or a sorter must merge is fixed by the function: under the halving rule
+(Definition~\ref{spec:halving}) a run that sends $2^b$ states to one costs at least $b$
+(Proposition~\ref{spec:row-shrinks}), whatever its registers and its time, so sorting $n$ keys costs at
+least $\log_2n!$ and the wrapping transform $\tfrac n2\log_2n$. For $n=8$ that is $16$ comparators at
+least; the fewest possible is $19$ (Floyd and Knuth), and the bitonic sorter has $24$. The check beside the
+chapter proves (c) in Coq for every $n$, with the $n!$ orders built and counted, and proves that the
+butterfly over $\Z$ is one-to-one and that the wrapping butterfly sends two pairs to one. It runs (a) for
+$n=4,8,16$ against the definition of the transform, counts (b) for $n\le8$, and runs networks of five and six
+comparators on every order of four keys and of nineteen and twenty-four on every order of eight.
+\end{remark}
+
 \argued{sec:toll-time-space}
 
 \begin{remark}[Energy]\label{spec:energy}
 Demaine, Lynch, Mirano and Tyagi charge an instruction the bits it destroys. A merge on the strip forgets
 one register of $w$ bits, so a chain of $N$ steps in $S$ registers destroys at least $w$ times the marks of
-Theorem~\ref{spec:wall} or, at Turing's pace, of Theorem~\ref{spec:pacewall}; under the three conditions of
-Section~\ref{spec:ch20} each such bit hands the bath at least $kT\ln2$, on average over the preparation.
-Nothing here speaks to graphs without a long path: on the eight-point fast Fourier transform four pennies
-pebble every output in turn with no mark, and holding all eight at once needs ten pennies and then no mark.
+Theorem~\ref{spec:wall} or, at Turing's pace, of Theorem~\ref{spec:pacewall}, and at a pace between the two
+the fewest marks $M$ with $T_{\min}(N,S,M)$ within the time allowed, read off Proposition~\ref{spec:prices};
+under the three conditions of Section~\ref{spec:ch20} each such bit hands the bath at least $kT\ln2$, on
+average over the preparation. For the two graphs they name without a long path,
+Proposition~\ref{spec:wide} gives the count instead: nothing for the transform in exact arithmetic, and
+$\log_2n!$ bits for a sorter.
 \end{remark}
 
 \section{What's shown, what's chosen, what's argued}\label{spec:ch23}

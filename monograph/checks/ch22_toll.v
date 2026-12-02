@@ -3738,6 +3738,375 @@ Qed.
 End Projection.
 
 (* ------------------------------------------------------------------ *)
+(* Part 17. Wide graphs: the toll that comes from the function.        *)
+(* ------------------------------------------------------------------ *)
+
+From Coq Require Import ZArith.
+From Coq Require Import Sorting.Permutation.
+
+(* A step sends at most n boards to one. *)
+Definition at_most_to_one {X Y : Type} (n : nat) (f : X -> Y) : Prop :=
+  forall l y, NoDup l -> (forall x, In x l -> f x = y) -> length l <= n.
+
+Lemma filter_split_length : forall (X : Type) (p : X -> bool) (l : list X),
+  length l = length (filter p l) + length (filter (fun x => negb (p x)) l).
+Proof.
+  intros X p l; induction l as [|x l IH]; simpl; [reflexivity|].
+  destruct (p x); simpl; lia.
+Qed.
+
+(* Boards that land in a list of m places, at most a to a place, number at most a times m. *)
+Lemma piles_count : forall (X Y : Type) (dec : forall y y' : Y, {y = y'} + {y <> y'})
+    (a : nat) (f : X -> Y),
+  at_most_to_one a f ->
+  forall (m : list Y) (l : list X), NoDup l -> (forall x, In x l -> In (f x) m) ->
+  length l <= a * length m.
+Proof.
+  intros X Y dec a f Hf m; induction m as [|y m IH]; intros l Hnd Hin.
+  - destruct l as [|x l]; simpl; [lia|]. exfalso; exact (Hin x (or_introl eq_refl)).
+  - set (p := fun x => if dec (f x) y then true else false).
+    rewrite (filter_split_length X p l).
+    assert (H1 : length (filter p l) <= a).
+    { apply (Hf _ y); [apply NoDup_filter; exact Hnd|].
+      intros x Hx; apply filter_In in Hx; destruct Hx as [_ Hx]; unfold p in Hx.
+      destruct (dec (f x) y); [assumption|discriminate]. }
+    assert (H2 : length (filter (fun x => negb (p x)) l) <= a * length m).
+    { apply IH; [apply NoDup_filter; exact Hnd|].
+      intros x Hx; apply filter_In in Hx; destruct Hx as [Hx Hp]; unfold p in Hp.
+      destruct (dec (f x) y) as [E|E]; [discriminate|].
+      destruct (Hin x Hx) as [E'|E']; [exfalso; apply E; symmetry; exact E'|exact E']. }
+    simpl; lia.
+Qed.
+
+Lemma steps_compose : forall (X Y Z : Type) (dec : forall y y' : Y, {y = y'} + {y <> y'})
+    (a b : nat) (f : X -> Y) (g : Y -> Z),
+  at_most_to_one a f -> at_most_to_one b g -> at_most_to_one (a * b) (fun x => g (f x)).
+Proof.
+  intros X Y Z dec a b f g Hf Hg l z Hnd Hall.
+  assert (Hm : length (nodup dec (map f l)) <= b).
+  { apply (Hg _ z); [apply NoDup_nodup|].
+    intros y Hy; apply nodup_In in Hy; apply in_map_iff in Hy.
+    destruct Hy as (x & <- & Hx); exact (Hall x Hx). }
+  assert (Hl : length l <= a * length (nodup dec (map f l))).
+  { apply (piles_count X Y dec a f Hf); [exact Hnd|].
+    intros x Hx; apply nodup_In; apply in_map; exact Hx. }
+  nia.
+Qed.
+
+(* Run a list of steps, first to last. *)
+Fixpoint run_steps {X : Type} (gs : list (X -> X)) (x : X) : X :=
+  match gs with
+  | [] => x
+  | g :: r => run_steps r (g x)
+  end.
+
+(* Steps that each send at most two boards to one send, together, at most 2^(their number) to one. *)
+Theorem a_chain_of_halvings : forall (X : Type) (dec : forall x x' : X, {x = x'} + {x <> x'})
+    (gs : list (X -> X)),
+  Forall (at_most_to_one 2) gs -> at_most_to_one (2 ^ length gs) (run_steps gs).
+Proof.
+  intros X dec gs; induction gs as [|g r IH]; intros Hall.
+  - intros l y Hnd Hy; simpl.
+    destruct l as [|x [|x' l]]; simpl; [lia|lia|exfalso].
+    inversion Hnd as [|? ? Hni _]; subst. apply Hni; left.
+    simpl in Hy. rewrite (Hy x (or_introl eq_refl)).
+    apply Hy; right; left; reflexivity.
+  - inversion Hall as [|? ? Hg Hr]; subst.
+    change (at_most_to_one (2 ^ S (length r)) (fun x => run_steps r (g x))).
+    rewrite Nat.pow_succ_r'.
+    apply (steps_compose X X X dec); [exact Hg|exact (IH Hr)].
+Qed.
+
+(* So a run of steps that sends every one of a list of distinct boards to the same board has at least
+   as many halvings in it as the list needs: for a sorter the list is the n! orders of n distinct keys. *)
+Theorem a_sorter_pays_for_every_order : forall (X : Type) (dec : forall x x' : X, {x = x'} + {x <> x'})
+    (gs : list (X -> X)) (orders : list X) (sorted : X),
+  Forall (at_most_to_one 2) gs -> NoDup orders ->
+  (forall x, In x orders -> run_steps gs x = sorted) ->
+  length orders <= 2 ^ length gs.
+Proof.
+  intros X dec gs orders sorted Hall Hnd Hs.
+  exact (a_chain_of_halvings X dec gs Hall orders sorted Hnd Hs).
+Qed.
+
+(* A comparator puts the smaller of two keys first: it sends at most two pairs to one. *)
+Definition comparator (p : nat * nat) : nat * nat := (Nat.min (fst p) (snd p), Nat.max (fst p) (snd p)).
+
+Theorem a_comparator_merges_two : at_most_to_one 2 comparator.
+Proof.
+  intros l [u v] Hnd Hall.
+  assert (Hincl : incl l [(u, v); (v, u)]).
+  { intros [a b] Hin. specialize (Hall _ Hin). unfold comparator in Hall; simpl in Hall.
+    injection Hall as H1 H2. simpl.
+    destruct (Nat.le_ge_cases a b) as [L|L].
+    - rewrite Nat.min_l in H1 by exact L. rewrite Nat.max_r in H2 by exact L. left; congruence.
+    - rewrite Nat.min_r in H1 by exact L. rewrite Nat.max_l in H2 by exact L. right; left; congruence. }
+  exact (NoDup_incl_length Hnd Hincl).
+Qed.
+
+(* A comparator on two registers of a bigger machine: the other registers ride along. *)
+Theorem a_step_beside_idle_registers : forall (A B : Type) (n : nat) (f : A -> A),
+  at_most_to_one n f -> at_most_to_one n (fun p : A * B => (f (fst p), snd p)).
+Proof.
+  intros A B n f Hf l [u r] Hnd Hall.
+  rewrite <- (map_length fst l).
+  apply (Hf _ u).
+  - assert (Hsnd : forall p, In p l -> snd p = r).
+    { intros p Hp. specialize (Hall p Hp). congruence. }
+    clear Hall. induction l as [|p l IH]; simpl; [constructor|].
+    inversion Hnd as [|? ? Hni Hnd']; subst. constructor.
+    + intros Hin. apply in_map_iff in Hin. destruct Hin as (q & Hq & Hql).
+      apply Hni. destruct p as [p1 p2], q as [q1 q2]. simpl in Hq.
+      pose proof (Hsnd (p1, p2) (or_introl eq_refl)) as E1.
+      pose proof (Hsnd (q1, q2) (or_intror Hql)) as E2. simpl in E1, E2. subst. exact Hql.
+    + apply IH; [exact Hnd'|]. intros q Hq; apply Hsnd; right; exact Hq.
+  - intros a Ha. apply in_map_iff in Ha. destruct Ha as (p & <- & Hp).
+    specialize (Hall p Hp). congruence.
+Qed.
+
+(* A butterfly over the whole numbers forgets nothing: its two outputs give back its two inputs. *)
+Theorem a_butterfly_forgets_nothing : forall w a b a' b' : Z,
+  (w <> 0 -> a + w * b = a' + w * b' -> a - w * b = a' - w * b' -> a = a' /\ b = b')%Z.
+Proof.
+  intros w a b a' b' Hw H1 H2.
+  assert (Ha : a = a') by lia. subst a'.
+  split; [reflexivity|].
+  apply (Z.mul_reg_l _ _ w Hw). lia.
+Qed.
+
+(* On numbers that wrap around at 2m the plain butterfly sends two pairs to one. *)
+Theorem a_wraparound_butterfly_merges : forall m a b : Z,
+  (0 < m ->
+   ((a + m) + (b + m)) mod (2 * m) = (a + b) mod (2 * m) /\
+   ((a + m) - (b + m)) mod (2 * m) = (a - b) mod (2 * m))%Z.
+Proof.
+  intros m a b Hm; split.
+  - replace (a + m + (b + m))%Z with (a + b + 1 * (2 * m))%Z by lia.
+    apply Z_mod_plus_full.
+  - f_equal; lia.
+Qed.
+
+(* The n! orders of the keys 1 to n, built by putting key n into every gap of an order of the others. *)
+Fixpoint inserts (x : nat) (p : list nat) : list (list nat) :=
+  match p with
+  | [] => [[x]]
+  | y :: r => (x :: p) :: map (cons y) (inserts x r)
+  end.
+
+Fixpoint orders_of (n : nat) : list (list nat) :=
+  match n with
+  | 0 => [[]]
+  | S m => flat_map (inserts (S m)) (orders_of m)
+  end.
+
+Lemma length_inserts : forall x p, length (inserts x p) = S (length p).
+Proof.
+  intros x p; induction p as [|y r IH]; simpl; [reflexivity|].
+  rewrite map_length, IH; reflexivity.
+Qed.
+
+Lemma inserts_perm : forall x p q, In q (inserts x p) -> Permutation q (x :: p).
+Proof.
+  intros x p; induction p as [|z r IH]; intros q Hq; simpl in Hq.
+  - destruct Hq as [<- | []]. apply Permutation_refl.
+  - destruct Hq as [<- | Hq]; [apply Permutation_refl|].
+    apply in_map_iff in Hq. destruct Hq as (q' & <- & Hq').
+    eapply Permutation_trans; [apply perm_skip; apply (IH _ Hq')|apply perm_swap].
+Qed.
+
+Lemma filter_absent : forall x l, ~ In x l -> filter (fun y => negb (y =? x)) l = l.
+Proof.
+  intros x l; induction l as [|y r IH]; intros Hx; simpl; [reflexivity|].
+  destruct (y =? x) eqn:E.
+  - apply Nat.eqb_eq in E. exfalso; apply Hx; left; exact E.
+  - simpl. rewrite IH; [reflexivity|]. intros H; apply Hx; right; exact H.
+Qed.
+
+Lemma strip_inserts : forall x p q, ~ In x p -> In q (inserts x p) ->
+  filter (fun y => negb (y =? x)) q = p.
+Proof.
+  intros x p; induction p as [|z r IH]; intros q Hx Hq; simpl in Hq.
+  - destruct Hq as [<- | []]. simpl. rewrite Nat.eqb_refl. reflexivity.
+  - destruct Hq as [<- | Hq].
+    + change (filter (fun y => negb (y =? x)) (x :: z :: r)) with
+        (if negb (x =? x) then x :: filter (fun y => negb (y =? x)) (z :: r)
+         else filter (fun y => negb (y =? x)) (z :: r)).
+      rewrite Nat.eqb_refl. simpl negb. cbv iota. apply filter_absent; exact Hx.
+    + apply in_map_iff in Hq. destruct Hq as (q' & <- & Hq').
+      simpl. destruct (z =? x) eqn:E.
+      * apply Nat.eqb_eq in E. exfalso; apply Hx; left; exact E.
+      * simpl. rewrite (IH q'); [reflexivity| |exact Hq']. intros H; apply Hx; right; exact H.
+Qed.
+
+Lemma nodup_map_cons : forall (z : nat) (L : list (list nat)), NoDup L -> NoDup (map (cons z) L).
+Proof.
+  intros z L H; induction H as [|q L Hni Hnd IH]; simpl; constructor; [|exact IH].
+  intros Hin. apply in_map_iff in Hin. destruct Hin as (q' & E & Hq').
+  injection E as E. subst. exact (Hni Hq').
+Qed.
+
+Lemma nodup_inserts : forall x p, ~ In x p -> NoDup (inserts x p).
+Proof.
+  intros x p; induction p as [|z r IH]; intros Hx; simpl.
+  - constructor; [intros []|constructor].
+  - constructor.
+    + intros Hin. apply in_map_iff in Hin. destruct Hin as (q' & E & _).
+      injection E as E _. apply Hx; left; exact E.
+    + apply nodup_map_cons. apply IH. intros H; apply Hx; right; exact H.
+Qed.
+
+Lemma nodup_append : forall (A : Type) (l l' : list A),
+  NoDup l -> NoDup l' -> (forall a, In a l -> ~ In a l') -> NoDup (l ++ l').
+Proof.
+  intros A l l' H; induction H as [|a l Hni Hnd IH]; intros Hl' Hd; simpl; [exact Hl'|].
+  constructor.
+  - intros Hin. apply in_app_or in Hin. destruct Hin as [Hin|Hin]; [exact (Hni Hin)|].
+    exact (Hd a (or_introl eq_refl) Hin).
+  - apply IH; [exact Hl'|]. intros b Hb; apply Hd; right; exact Hb.
+Qed.
+
+Lemma orders_facts : forall n p, In p (orders_of n) -> Permutation p (seq 1 n).
+Proof.
+  induction n as [|m IH]; intros p Hp; simpl in Hp.
+  - destruct Hp as [<- | []]. apply Permutation_refl.
+  - apply in_flat_map in Hp. destruct Hp as (p0 & Hp0 & Hp).
+    eapply Permutation_trans; [apply (inserts_perm _ _ _ Hp)|].
+    replace (S m) with (m + 1) at 2 by lia. rewrite seq_app.
+    eapply Permutation_trans; [apply perm_skip; apply (IH _ Hp0)|].
+    simpl. apply Permutation_cons_append.
+Qed.
+
+Lemma orders_small : forall n p, In p (orders_of n) -> ~ In (S n) p.
+Proof.
+  intros n p Hp Hin.
+  apply (Permutation_in _ (orders_facts n p Hp)) in Hin.
+  apply in_seq in Hin. lia.
+Qed.
+
+Lemma nodup_orders : forall n, NoDup (orders_of n).
+Proof.
+  induction n as [|m IH]; simpl; [constructor; [intros []|constructor]|].
+  assert (Hs : forall p, In p (orders_of m) -> ~ In (S m) p) by (apply orders_small).
+  revert IH Hs. generalize (orders_of m) as L.
+  induction L as [|a L IHL]; intros Hnd Hs; simpl; [constructor|].
+  inversion Hnd as [|? ? Hni Hnd']; subst.
+  apply nodup_append.
+  - apply nodup_inserts. apply Hs; left; reflexivity.
+  - apply IHL; [exact Hnd'|]. intros p Hp; apply Hs; right; exact Hp.
+  - intros q Hq Hq'. apply in_flat_map in Hq'. destruct Hq' as (b & Hb & Hqb).
+    apply Hni.
+    rewrite <- (strip_inserts (S m) a q (Hs a (or_introl eq_refl)) Hq).
+    rewrite (strip_inserts (S m) b q (Hs b (or_intror Hb)) Hqb). exact Hb.
+Qed.
+
+Lemma length_orders : forall n, length (orders_of n) = fact n.
+Proof.
+  induction n as [|m IH]; simpl; [reflexivity|].
+  assert (Hl : forall p, In p (orders_of m) -> length p = m).
+  { intros p Hp. rewrite (Permutation_length (orders_facts m p Hp)). apply seq_length. }
+  rewrite <- IH. revert Hl. generalize (orders_of m) as L.
+  induction L as [|a L IHL]; intros Hl; simpl; [lia|].
+  rewrite app_length, length_inserts, (Hl a (or_introl eq_refl)).
+  rewrite IHL by (intros p Hp; apply Hl; right; exact Hp). lia.
+Qed.
+
+(* The comparison bound as a count of merges: steps on rows of numbers, each sending at most two rows
+   to one, that send every order of the keys 1 to n to the same row, number at least log2 of n!. *)
+Theorem sorting_takes_the_halvings_of_the_orders : forall (n : nat) (gs : list (list nat -> list nat))
+    (sorted : list nat),
+  Forall (at_most_to_one 2) gs ->
+  (forall p, Permutation p (seq 1 n) -> run_steps gs p = sorted) ->
+  fact n <= 2 ^ length gs.
+Proof.
+  intros n gs sorted Hall Hs.
+  rewrite <- length_orders.
+  apply (a_sorter_pays_for_every_order _ (list_eq_dec Nat.eq_dec) gs (orders_of n) sorted Hall).
+  - apply nodup_orders.
+  - intros p Hp. apply Hs. apply orders_facts; exact Hp.
+Qed.
+
+(* A comparator on registers i and j of a row: the larger key goes to register j. *)
+Definition other (i j k : nat) : nat := if k =? i then j else if k =? j then i else k.
+
+Definition swap_at (i j : nat) (l : list nat) : list nat :=
+  map (fun k => nth (other i j k) l 0) (seq 0 (length l)).
+
+Definition compare_at (i j : nat) (l : list nat) : list nat :=
+  if (i <? length l) && (j <? length l) && (nth j l 0 <? nth i l 0) then swap_at i j l else l.
+
+Lemma other_twice : forall i j k, other i j (other i j k) = k.
+Proof.
+  intros i j k; unfold other.
+  destruct (k =? i) eqn:E1.
+  - apply Nat.eqb_eq in E1. destruct (j =? i) eqn:E3.
+    + apply Nat.eqb_eq in E3. lia.
+    + rewrite Nat.eqb_refl. lia.
+  - destruct (k =? j) eqn:E2.
+    + rewrite Nat.eqb_refl. apply Nat.eqb_eq in E2. lia.
+    + rewrite E1, E2. reflexivity.
+Qed.
+
+Lemma length_swap_at : forall i j l, length (swap_at i j l) = length l.
+Proof. intros; unfold swap_at; rewrite map_length, seq_length; reflexivity. Qed.
+
+Lemma nth_swap_at : forall i j l k, k < length l ->
+  nth k (swap_at i j l) 0 = nth (other i j k) l 0.
+Proof.
+  intros i j l k Hk. unfold swap_at.
+  rewrite (nth_indep _ 0 ((fun k => nth (other i j k) l 0) 0))
+    by (rewrite map_length, seq_length; exact Hk).
+  rewrite (map_nth (fun k => nth (other i j k) l 0)).
+  rewrite seq_nth by exact Hk. reflexivity.
+Qed.
+
+Lemma swap_at_twice : forall i j l, i < length l -> j < length l ->
+  swap_at i j (swap_at i j l) = l.
+Proof.
+  intros i j l Hi Hj. apply (nth_ext _ _ 0 0).
+  - rewrite !length_swap_at; reflexivity.
+  - intros k Hk. rewrite !length_swap_at in Hk.
+    assert (Ho : other i j k < length l).
+    { unfold other. destruct (k =? i); [exact Hj|]. destruct (k =? j); [exact Hi|exact Hk]. }
+    rewrite nth_swap_at by (rewrite length_swap_at; exact Hk).
+    rewrite nth_swap_at by exact Ho.
+    rewrite other_twice. reflexivity.
+Qed.
+
+Theorem a_comparator_on_a_row_merges_two : forall i j, at_most_to_one 2 (compare_at i j).
+Proof.
+  intros i j l y Hnd Hall.
+  assert (Hincl : incl l [y; swap_at i j y]).
+  { intros x Hx. specialize (Hall x Hx). unfold compare_at in Hall.
+    destruct ((i <? length x) && (j <? length x) && (nth j x 0 <? nth i x 0)) eqn:E.
+    - right; left. apply andb_true_iff in E. destruct E as [E _].
+      apply andb_true_iff in E. destruct E as [Ei Ej].
+      apply Nat.ltb_lt in Ei. apply Nat.ltb_lt in Ej.
+      rewrite <- Hall. apply swap_at_twice; assumption.
+    - left; symmetry; exact Hall. }
+  exact (NoDup_incl_length Hnd Hincl).
+Qed.
+
+(* A network of comparators that sorts every order of n keys has at least log2 of n! comparators. *)
+Theorem a_sorting_network_has_the_halvings : forall (n : nat) (net : list (nat * nat))
+    (sorted : list nat),
+  (forall p, Permutation p (seq 1 n) ->
+     run_steps (map (fun c => compare_at (fst c) (snd c)) net) p = sorted) ->
+  fact n <= 2 ^ length net.
+Proof.
+  intros n net sorted Hs.
+  rewrite <- (map_length (fun c => compare_at (fst c) (snd c)) net).
+  apply (sorting_takes_the_halvings_of_the_orders n _ sorted); [|exact Hs].
+  apply Forall_forall. intros g Hg. apply in_map_iff in Hg. destruct Hg as (c & <- & _).
+  apply a_comparator_on_a_row_merges_two.
+Qed.
+
+(* The five-comparator sorter of four keys, run by Coq on one order. *)
+Example five_comparators_sort_four :
+  run_steps (map (fun c => compare_at (fst c) (snd c)) [(0, 1); (2, 3); (0, 2); (1, 3); (1, 2)])
+    [3; 1; 4; 2] = [1; 2; 3; 4].
+Proof. reflexivity. Qed.
+
+(* ------------------------------------------------------------------ *)
 (* Assumption audit.                                                   *)
 (* ------------------------------------------------------------------ *)
 
@@ -3799,3 +4168,12 @@ Print Assumptions time_space_merge_law.
 Print Assumptions knill_recursion.
 Print Assumptions hcost_zero_hold.
 Print Assumptions a_path_inherits_the_time_law.
+Print Assumptions a_chain_of_halvings.
+Print Assumptions a_sorter_pays_for_every_order.
+Print Assumptions a_comparator_merges_two.
+Print Assumptions a_step_beside_idle_registers.
+Print Assumptions sorting_takes_the_halvings_of_the_orders.
+Print Assumptions a_comparator_on_a_row_merges_two.
+Print Assumptions a_sorting_network_has_the_halvings.
+Print Assumptions a_butterfly_forgets_nothing.
+Print Assumptions a_wraparound_butterfly_merges.

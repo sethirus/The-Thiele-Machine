@@ -292,9 +292,18 @@ chapter states.
   Every run that reaches N takes at least 2N - S ticks; at that pace the wall
   is exactly S(S+1)/2 + (S-1) M, so a chain run at Turing's pace pays a merge
   every S - 1 steps. Both walls are proved in Coq for every S of two or more
-  and every M. Both hold along any dependency path of any computation, and
+  and every M. Between the walls the fewest ticks are exact for every S, M
+  and N: leave one penny alone by three smaller runs, spend each mark on a
+  round that lifts the lower penny, then reach. Coq proves that the recipe
+  can be played and that no play beats it. Worked out, it is a price list,
+  one price a square, never falling: the run pays the N cheapest, the length
+  of the list is the first wall, and the number of prices up to 2 is the
+  second. All of it holds along any dependency path of any computation, and
   under chapter 20's premise each merge of a w-bit register gives off
-  w kT ln 2 of heat. Chapter 22.
+  w kT ln 2 of heat. Off the chain the count comes from the function: a
+  Fourier transform done in place in exact arithmetic merges nothing, and
+  any network that sorts N numbers has at least log2(N!) comparators, each
+  a merge of one bit. Chapter 22.
 
 Chapter 23 sorts every claim in the book into shown, chosen, assumed, cited,
 thesis, or belief. The theses are labeled as theses, among them the pointer
