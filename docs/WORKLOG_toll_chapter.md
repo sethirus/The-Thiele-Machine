@@ -54,6 +54,7 @@ Commit on branch `ccr-56ab2f4d-9tpsxv` and push. Update "Status" here before end
 
 - [x] Phase 0. Reconnaissance of the book, the checks, the tests, the Coq layout. Toolchain
       installed in the container: Coq 8.18.0, pdflatex, pdftotext.
+- [x] Literature survey and Wirth-Zhang verification done by background agents; see below.
 - [x] Phase 1a. Exhaustive search confirms N_max(S, M) = 2^S - 1 + M 2^(S-2) for S = 2..5 and
       every merge budget tested (S=2: M<=6, S=3: M<=6, S=4: M<=5, S=5: M<=2), no cap hit.
 - [ ] Phase 1b. Proof of the space-merge law on paper. Lower bound (the strategy) is clear.
@@ -75,6 +76,42 @@ Commit on branch `ccr-56ab2f4d-9tpsxv` and push. Update "Status" here before end
       prior-work map, assumptions appendix, vocabulary chapter if needed.
 - [ ] Phase 6. Wirth and Zhang Corollary 2.9 note.
 - [ ] Phase 7. Full test suite, book build, final review, push, disable the scheduled task.
+
+## Findings from the literature (background survey, verified against the texts)
+
+- Li, Tromp and Vitanyi 1998 (Physica D 120, 168-176; arXiv quant-ph/9703009) use exactly this
+  chapter's rules (node 0 permanently pebbled, place or remove node i only with i-1 pebbled).
+  Their Corollary 1 characterises the configurations reachable without merges (pebbles numbered
+  f..n-1 so that pebble i has a higher-numbered pebble or the origin within 2^i to its left) and
+  their Corollary 2 is the ceiling 2^n - 1. Their m-erasure game (also Li and Vitanyi 1996,
+  Proc. R. Soc. A 452, 769-789) gives a strategy with S pebbles and M erasures reaching
+  (M+1) 2^(S-2) and proves no ceiling with erasures. Nothing in print states
+  N_max(S, M) = 2^S - 1 + M 2^(S-2).
+- Bennett 1989 (SIAM J. Comput. 18, 766-776) reaches 2^S - 1 in (3^S - 1)/2 moves; that is not
+  time-optimal from S = 4 on. Knill 1995 (arXiv math/9508218) gives the exact recursion for the
+  cheapest clean reach and Yokoyama 2026 (arXiv 2609.15062) the growth exponent
+  n^(1.3317...) for the space-optimal case. So "Bennett's N^1.585" is Bennett's strategy, not
+  the optimum, and the chapter must say so.
+- Kralovic 2004 (RAIRO 38, 137-161): with time at most 2^k n a chain of length C(p, k) has a
+  clean reversible computation with p pebbles, so O(n^(1/k)) pebbles give linear time with no
+  merges. The forced-merge theorem must therefore be a three-way statement in S, T and M.
+- Thumann and Soloveichik 2026 (arXiv 2610.24435) price erasures (lambda each) in a clean-finish
+  game and give an exact recurrence for the cheapest schedule; no closed form for the fewest
+  erasures, no reach law. Nearest prior work; cite it.
+- Demaine, Lynch, Mirano and Tyagi 2016 pose lower bounds as the major open direction and list
+  the FFT among algorithms to study; they give no FFT algorithm.
+
+## Wirth and Zhang (background verification, read from the arXiv texts)
+
+Corollary 2.9 of arXiv:2007.13506 v2 rests on Wirth arXiv:1808.05419 Theorem 7.12 (via Theorem
+6.26), on Muratori and Savare, J. Funct. Anal. 278 (2020) Theorem 3.5, and on Li, Junge and
+LaRacuente arXiv:2006.14578 Lemma 2.15. Theorem 5.1 holds for every operator mean, so the
+logarithmic mean is regular by Wirth's Proposition 6.12. Corollary 2.9 gives the modified
+log-Sobolev inequality with constant 2K; the step to entropy decay at rate 2K is Gao, Junge and
+LaRacuente's Proposition 2.7 (Ann. Henri Poincare 21 (2020) 3409-3478, DOI
+10.1007/s00023-020-00947-9). With K = 1 and e^(-t) = 1 - 2p the per-layer factor is (1-2p)^2.
+Their Lemma 2.6 alone gives only the factor (1 - 2p). The bibliography note and the math-spec
+sentence must be corrected accordingly (phase 6).
 
 ## Decisions
 
