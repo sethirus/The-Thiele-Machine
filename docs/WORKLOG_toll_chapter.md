@@ -57,14 +57,22 @@ Commit on branch `ccr-56ab2f4d-9tpsxv` and push. Update "Status" here before end
 - [x] Literature survey and Wirth-Zhang verification done by background agents; see below.
 - [x] Phase 1a. Exhaustive search confirms N_max(S, M) = 2^S - 1 + M 2^(S-2) for S = 2..5 and
       every merge budget tested (S=2: M<=6, S=3: M<=6, S=4: M<=5, S=5: M<=2), no cap hit.
-- [ ] Phase 1b. Proof of the space-merge law on paper. Lower bound (the strategy) is clear.
-      Upper bound: the merge-free reach from a configuration C is
-      rho(C) = max(core(C)) + 2^(S - |core(C)|) - 1, where the core is the set of pebbles no
-      reversible play can remove (gap to the left neighbour > 2^free, found by a confluent
-      removal process). A single merge can raise rho by more than 2^(S-2) from some
-      configurations (for S = 4 the core {3, 6, 9} dissolves in one merge), so the potential
-      must charge for merges already spent. Computing the exact potential
-      Phi*(C) = max_M (V(C, M) - M 2^(S-2)) for small S to find its closed form.
+- [~] Phase 1b. Proof of the space-merge law on paper. Lower bound: the strategy (reach the
+      terminal configuration, merge its leftmost pebble, the rest is the terminal configuration of
+      S-2 pebbles beside a new anchor, undo it, play the S-1 game from the anchor; each merge moves
+      the anchor by 2^(S-2)). Upper bound, by a potential on configurations:
+      a removal order numbers the pebbles f..S-1 (f = free pebbles); the witness of a pebble is the
+      nearest pebble to its left that is removed later (or the origin); its cost is
+      ceil((distance - 2^number)/2^(S-2)), clamped at 0; sigma_W(C) = least total cost over orders.
+      Checked exhaustively (S = 3, 4): sigma_W never exceeds the true merge cost of a reachable
+      configuration, is constant on reversible classes, and rises by at most 1 under any merge.
+      Proved on paper: placing a pebble beside a present one never raises sigma_W (give it the
+      lowest number); removing any pebble raises sigma_W by at most 1 (its right neighbour inherits
+      its number and its witness; the extra distance is at most 2^(S-2)); the witness chain from the
+      rightmost pebble gives max C <= 2^S - 1 + sigma_W * 2^(S-2). Still to write: that removing a
+      pebble whose left neighbour is present never raises sigma_W (the lowest-number lemma, true in
+      every tested case; proved when the neighbour is removed later in the optimal order, the other
+      case under study).
 - [ ] Phase 1c. Coq proof of the law (both directions) in `monograph/checks/ch22_toll.v`,
       and the Python check `ch22_toll.py`.
 - [ ] Phase 2. Time tables T_min(N, S, M) computed; find and prove the time law and the
