@@ -1,4 +1,4 @@
-"""The ledger in chapter twenty-two, the proof map and the proofs must agree.
+"""The ledger in chapter twenty-three, the proof map and the proofs must agree.
 
 Every ledger row has a proof-map row with the same claim and the same kind;
 every proof-map row has a ledger row; every Gallina name a proof-map row cites

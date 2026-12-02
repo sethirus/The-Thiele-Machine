@@ -96,4 +96,4 @@ Each prints the cases it tried and its failures, which should be zero. The same 
 coqc -Q ../../minimal Minimal ch20_every_scale.v
 ```
 
-`monograph/checks/proof_map.md` lists every line of the ledger in chapter twenty-two with the check and the proofs that cover it. `pytest tests/test_book_checks.py` runs all of them. Like the searches above, a check that passes exercises finite cases; the general arguments are the ones on the book's pages.
+`monograph/checks/proof_map.md` lists every line of the ledger in chapter twenty-three with the check and the proofs that cover it. `pytest tests/test_book_checks.py` runs all of them. Like the searches above, a check that passes exercises finite cases; the general arguments are the ones on the book's pages.

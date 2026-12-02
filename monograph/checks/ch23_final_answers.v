@@ -1,7 +1,7 @@
 (* SCOPE NOTE: standalone proof scope. A short check written beside the book: it states its own
    process and reading as hypotheses and uses only the Coq standard library, so it does not
    import the foundation chain. *)
-(* Chapter twenty-two: a process whose answers are final, run by its own step from its own
+(* Chapter twenty-three: a process whose answers are final, run by its own step from its own
    starts, already is a machine whose answer is a reading no run turns off. *)
 From Coq Require Import Bool.
 

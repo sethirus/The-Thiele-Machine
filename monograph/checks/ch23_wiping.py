@@ -1,4 +1,4 @@
-"""Chapter twenty-two: putting a square back to blank, round after round.
+"""Chapter twenty-three: putting a square back to blank, round after round.
 
 A square, and a machine with F spare bits it knows are blank.  Each round an
 unknown bit lands on the square and the machine has to leave the square blank.

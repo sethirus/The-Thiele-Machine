@@ -1,7 +1,7 @@
 (* SCOPE NOTE: standalone proof scope.  A check written beside the book: it
    states its own machines, prices and conditions as hypotheses and uses only
    the Coq standard library, so it does not import the foundation chain. *)
-(** Chapter twenty-two: two pieces of what wiring machines together does.
+(** Chapter twenty-three: two pieces of what wiring machines together does.
     Coq 8.18, standard library only, no axioms.
 
     The first piece.  A whole with states S and moves I, and a part with

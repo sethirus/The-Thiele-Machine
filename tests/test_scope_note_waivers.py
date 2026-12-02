@@ -186,12 +186,12 @@ WAIVED_FILES = [
     "monograph/checks/ch21_receipts.v",
     "monograph/checks/ch21_room.v",
     "monograph/checks/ch21_still_possible.v",
-    "monograph/checks/ch22_even_spread.v",
-    "monograph/checks/ch22_final_answers.v",
-    "monograph/checks/ch22_pair_exact_test.v",
-    "monograph/checks/ch22_shown.v",
-    "monograph/checks/ch22_wiping.v",
-    "monograph/checks/ch22_wired_together.v",
+    "monograph/checks/ch23_even_spread.v",
+    "monograph/checks/ch23_final_answers.v",
+    "monograph/checks/ch23_pair_exact_test.v",
+    "monograph/checks/ch23_shown.v",
+    "monograph/checks/ch23_wiping.v",
+    "monograph/checks/ch23_wired_together.v",
 ]
 
 

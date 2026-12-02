@@ -1,7 +1,7 @@
 (* SCOPE NOTE: standalone proof scope.  A check written beside the book: it
    uses only the Coq standard library and does not import the foundation
    chain. *)
-(** Chapter twenty-two: putting a square back to blank, round after round.
+(** Chapter twenty-three: putting a square back to blank, round after round.
     Coq 8.18, standard library only, no axioms.
 
     Two ways to do the job.

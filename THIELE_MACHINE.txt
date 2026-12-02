@@ -66,7 +66,7 @@ Flip here means turn it over by hand. When something else picks what happens,
 chance with a die, your hand in a bucket of numbers, a person at a button, a
 message coming in, call each way it can go its own move, with exactly one next
 thing each. Whatever does the picking sits outside the machine, and chapter
-twenty-two takes on what that changes.
+twenty-three takes on what that changes.
 
 Here's a computer you can run with a pencil. Write 3 on a scrap of paper. The
 move is: erase the number and write the next one up. Do it twice. 3, 4, 5. You
@@ -281,12 +281,24 @@ chapter states.
   that never says yes is not that machine on a cup. Two stacks side by side
   take every step a pair standing on a pair takes, or the step was held back,
   and once both lower machines read yes the two agree step for step. Chapter
-  22.
+  23.
 
-Chapter 22 sorts every claim in the book into shown, chosen, assumed, cited,
+- Time, space and the toll. Pennies on a strip of squares, each square a step
+  that needs the one before it: a penny goes on beside a penny, comes off for
+  nothing beside a penny, and lifted with nothing beside it costs a mark. With
+  S pennies and no marks the wall is 2^S - 1 (Bennett's wall, Li, Tromp and
+  Vitanyi's proof); with M marks it is exactly 2^S - 1 + M 2^(S-2), so a chain
+  of N steps in S registers pays at least ceil((N - 2^S + 1) / 2^(S-2)) merges.
+  Every run that reaches N takes at least 2N - S ticks; at that pace the wall
+  is exactly S(S+1)/2 + (S-1) M, so a chain run at Turing's pace pays a merge
+  every S - 1 steps. Both walls hold along any dependency path of any
+  computation, and under chapter 20's premise each merge of a w-bit register
+  gives off w kT ln 2 of heat. Chapter 22.
+
+Chapter 23 sorts every claim in the book into shown, chosen, assumed, cited,
 thesis, or belief. The theses are labeled as theses, among them the pointer
-thesis (Chapter 19) and the Thiele thesis (Chapter 22). One conviction is
-labeled as a belief, in Chapter 0 and in Chapter 22: settling is what computing
+thesis (Chapter 19) and the Thiele thesis (Chapter 23). One conviction is
+labeled as a belief, in Chapter 0 and in Chapter 23: settling is what computing
 is, and the computers we build are its shadow. The Thiele thesis is that
 nothing in the world crowds itself: take anything physical together with
 everything it touches, spread the chances evenly over its states, and every

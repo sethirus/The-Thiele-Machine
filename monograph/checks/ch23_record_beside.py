@@ -1,4 +1,4 @@
-"""Chapter twenty-two: a record and a tally beside any machine.
+"""Chapter twenty-three: a record and a tally beside any machine.
 
 The machine underneath: a counter that steps round 0, 1, 2 or stays.  Beside
 it, two cups and a tally.  Check c passes when the counter stands on c + 1;

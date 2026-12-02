@@ -1,7 +1,7 @@
 (* SCOPE NOTE: standalone proof scope.  A check written beside the book: it
    states its own machines, prices and conditions as hypotheses and uses only
    the Coq standard library, so it does not import the foundation chain. *)
-(** Chapter twenty-two, bolting two together: which readings of a pair obey
+(** Chapter twenty-three, bolting two together: which readings of a pair obey
     the toll.  Coq 8.18, standard library only, no axioms.
 
     Two machines side by side, each with a box, rA and rB.  A move of the

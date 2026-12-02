@@ -1,4 +1,4 @@
-"""Checks of the countable claims in chapter twenty-two of the book."""
+"""Checks of the countable claims in chapter twenty-three of the book."""
 import random
 from itertools import product
 random.seed(21)
