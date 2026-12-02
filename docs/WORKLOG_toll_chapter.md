@@ -73,6 +73,8 @@ Commit on branch `ccr-56ab2f4d-9tpsxv` and push. Update "Status" here before end
       pebble whose left neighbour is present never raises sigma_W (the lowest-number lemma, true in
       every tested case; proved when the neighbour is removed later in the optimal order, the other
       case under study).
+- [~] Phase 1c (delegated to a background Coq agent, output in the scratchpad coq/ directory).
+- [~] Phase 1b remainder (the unplace lemma) delegated to a background proof agent; the three-construction case split (x first and shift; x first with the first costly chain pebble moved to x's slot; the right neighbour inherits x's slot) covers every optimal order for S = 4 (22,947 cases) and S = 5 (148,052 cases).
 - [ ] Phase 1c. Coq proof of the law (both directions) in `monograph/checks/ch22_toll.v`,
       and the Python check `ch22_toll.py`.
 - [~] Phase 2. Time. Exact tables T_min(N, S, M) (moves = placements + removals, a merge is a
@@ -90,12 +92,22 @@ Commit on branch `ccr-56ab2f4d-9tpsxv` and push. Update "Status" here before end
       M >= ceil((N - S(S+1)/2)/(S-1)) merges, one merge per S - 1 steps asymptotically; with
       S ~ sqrt(2N) pebbles none. The zone ends for higher paces are tabulated (end of pace 4:
       C(S+1,3) + S + (C(S-1,2)+1) M for S = 4, 5, 6) and left as found by search, not proved.
+- [~] Phase 3. Graphs. Projection lemma (proved on paper): a play on any dependency graph with a
+      directed path of N steps, read on that path alone, is a play of the chain game with no more
+      pebbles and no more merges, so both chain laws bound every computation with a long dependency
+      path (hash chains, iterated maps, counters). Search on the 8-point FFT (24 internal nodes) and
+      bitonic sorters: four pebbles already pebble every FFT output once with no merge; holding all
+      eight outputs together is impossible with nine pebbles however many merges; these graphs are
+      wide and shallow and the chain law says nothing about them, which the chapter states plainly.
+      Energy: Demaine, Lynch, Mirano and Tyagi charge the bits an instruction destroys; a merge of a
+      w-bit register destroys w bits, so the chain laws give w times the least merges, and under
+      chapter 20's premise kT ln 2 per bit.
 - [ ] Phase 3. FFT and sorting network / hash chain applications; energy floor under the
       chapter 20 premise.
 - [ ] Phase 4. Write the chapter in the book's voice; math spec section; figure.
 - [ ] Phase 5. Ledger rows, proof map, renumbering, README, THIELE_MACHINE.txt, bibliography,
       prior-work map, assumptions appendix, vocabulary chapter if needed.
-- [ ] Phase 6. Wirth and Zhang Corollary 2.9 note.
+- [x] Phase 6. Wirth and Zhang Corollary 2.9 note corrected in the bibliography and the math spec; Wirth 2018, Muratori and Savare 2020 and Li, Junge and LaRacuente 2020 added to the chapter 21 bibliography.
 - [ ] Phase 7. Full test suite, book build, final review, push, disable the scheduled task.
 
 ## Findings from the literature (background survey, verified against the texts)
