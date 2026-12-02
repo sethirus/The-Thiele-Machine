@@ -223,3 +223,81 @@ any of it); a law for wide graphs. Not in the book and worth a decision by the a
 fast Fourier transform in exact arithmetic is made of invertible steps and forgets nothing, so the
 penny game overcharges it; a sort forgets which of N! orders came in, log2(N!) bits by counting.
 
+
+## The staircase: a candidate exact law (2 December 2026)
+
+Write C(n, S) for the fewest ticks that take the empty board to the board {n} alone with S pennies
+and no marks, and R(n, S) for the fewest ticks to hold square n. Candidate recursion (the clean
+half is Knill's 1995 recursion for Bennett's pebble game):
+
+    C(1, S) = 1;   C(n, S) = min over 1 <= m < n of C(m, S) + C(n - m, S - 1) + C(m, S - 1)
+    R(0, S) = 0;   R(n, S) = min over 1 <= m <= n of C(m, S) + R(n - m, S - 1)
+
+Read as lists of cost per square, sorted: r^S = c^S together with r^(S-1), and
+c^S = c^(S-1) together with the sums c^S_i + c^(S-1)_i for i up to 2^(S-2).
+c^2 = {1,2}; c^3 = {1,2,2,4}; c^4 = {1,2,2,2,4,4,4,6}; c^5 = {1, 2 x4, 4 x6, 6 x2, 8 x2, 10}.
+
+With marks: each mark buys one more copy of c^(S-1) with its single 1 raised to 2 (place a new
+anchor above the old one with S - 1 pennies, cleanly, and lift the old anchor for one mark and one
+tick). Candidate law: the fewest ticks to hold N with S pennies and M marks is the sum of the N
+smallest entries of r^S together with M copies of that raised c^(S-1).
+
+Checked so far: equals the exhaustive search for S <= 6 with no marks, and by hand for
+(S, M) = (4, 1) at 48 ticks and (5, 2) at 161 ticks. Predicted, unsearched: S = 7 costs
+1 x7, 2 x21, 4 x35, 6 x10, 8 x25, 10 x10, 12 x7, 14 x6, 18 x3, 20 x2, 22 x1.
+Script: scratchpad stair/law.py (to be moved into ch22_toll.py once settled).
+
+### The candidate law holds on everything searched, and a proof on paper
+
+Searches run: up to five pennies with up to four marks, six pennies with up to two marks, seven
+pennies with no marks (427,562,462 boards; the formula was written down before that search and
+matched all 127 squares, 833 ticks at the wall). The search, the recursion and the price list agree
+everywhere, for holding a square and for ending on one penny alone.
+
+Recursion form. F = Knill's function (C above), G = the reach function (R above), and
+
+    K(a, S, M) = min of F(a0, S) + sum over j <= k of (F(g_j, S-1) + 1),  k <= M, a0 + sum g_j = a
+    H(n, S, M) = min over a of K(a, S, M) + G(n - a, S - 1)
+
+K = fewest ticks to end on {a} alone, H = fewest ticks to hold n.
+
+Proof of the floor (to be written in full in the math spec):
+1. Knill's theorem for F, made rigorous by induction on the length of the play. Take a shortest
+   play to {n}: no board repeats, no penny above n, last move lifts square 1. Let mu(t) be the
+   lowest penny at tick t, m the largest value mu takes before the end, t_m the last tick it takes
+   it. Low squares 1..m, high squares above. The high part never has S pennies, so the high moves
+   are a play to {n - m} with S - 1 pennies. The low moves up to t_m are a play to {m}. The low
+   moves after t_m, run backwards, are a play to {m}, and with S - 1 pennies provided some high
+   penny is down the whole time after t_m. If the high part were empty at some later tick t', the
+   high moves before t' could be dropped (shorter play), and with none before t' the board at t_m
+   is {m} alone, entered from {1, m} and left to {1, m}: a repeat.
+2. Reach: m = largest lowest penny over the whole play; low moves up to that tick are a play to
+   {m} with S pennies; the high moves reach n - m with S - 1. No shortest-play argument needed.
+3. With marks, K: same split. If a low merge falls after t_m: K(m,S,M1) + 1 + K(a-m,S-1,MH).
+   If none after but one before: the low moves after t_m are a clean play from {m} to nothing,
+   at least F(m, S) ticks, and K(m,S,M1) + F(m,S) + K(a-m,S-1,MH) is no better than placing m
+   cleanly and spending one mark to lift it. If no low merge at all: step 1 word for word.
+   In each case the sum is at least K(a, S, M) by F(n, S) <= F(n, S-1) and the recursion.
+4. With marks, H: step 2 with K in place of F; a merge spent high up buys a list for S - 2
+   pennies, never better than one for S - 1.
+5. Price list: F(., S) is convex in n, by induction on n from the recursion (the n-th price is
+   the n-th smallest of the merged list), so each minimum over splits is a sum of cheapest prices.
+
+### The time law proved in Coq (2 December 2026)
+
+`monograph/checks/ch22_toll.v`, Parts 13 to 15 (the projection part is now Part 16). The recipe is
+four relations: `cost n p t` (one pebble alone on n, p pebbles, no merge), `hold r p t` (square r
+held, no merge), `kcost a p M t` (one pebble alone on a, M merges), `hcost n p M t` (square n held,
+M merges). Floor: `one_pebble_alone_costs_the_recipe`, `holding_a_square_costs_the_recipe`.
+Recipe played: `the_recipe_can_be_played`, `the_hold_recipe_can_be_played`,
+`the_merge_recipe_can_be_played`, `the_toll_recipe_can_be_played`. Both in one statement:
+`time_space_merge_law`; with no merges and one pebble left: `knill_recursion`. On a path of a
+graph: `a_path_inherits_the_time_law`. All closed under the global context (58 audited statements).
+
+Tools of the proof: `lowb`/`lowm` and `highb`/`highm` (the board and the moves at or below a
+square j, and above it moved down by j), `play_low`, `play_high`, `play_tight` (a play whose boards
+never hold more than q pebbles is a play with q pebbles), `trace_split`, `play_above`,
+`play_under`.
+
+Not in Coq: the price-list form (convexity of the recipe in n). It is to be proved in the math
+spec and checked by the Python check against the recipe and the search.

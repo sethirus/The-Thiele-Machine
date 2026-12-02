@@ -2276,7 +2276,1189 @@ Proof.
 Qed.
 
 (* ------------------------------------------------------------------ *)
-(* Part 13. The projection proposition.                                *)
+(* Part 13. The time law between the walls: splitting a play.          *)
+(* A play is cut at a square j into its moves at or below j and its    *)
+(* moves above j, and each half is a play of the same game.            *)
+(* ------------------------------------------------------------------ *)
+
+Definition sq (m : move) : nat :=
+  match m with Place k => k | Unplace k => k | Merge k => k end.
+
+Definition exec (m : move) (c : list nat) : list nat :=
+  match m with Place k => ins k c | Unplace k => del k c | Merge k => del k c end.
+
+(* The boards a play passes through after its first move. *)
+Fixpoint trace (c : list nat) (ms : list move) : list (list nat) :=
+  match ms with [] => [] | m :: r => exec m c :: trace (exec m c) r end.
+
+Fixpoint mcount (ms : list move) : nat :=
+  match ms with
+  | [] => 0
+  | Merge _ :: r => S (mcount r)
+  | _ :: r => mcount r
+  end.
+
+Lemma mstep_exec : forall sp c m c1 w, mstep sp c m c1 w -> c1 = exec m c.
+Proof. intros sp c m c1 w H; destruct H; reflexivity. Qed.
+
+Lemma mstep_mcount : forall sp c m c1 w r, mstep sp c m c1 w -> mcount (m :: r) = w + mcount r.
+Proof. intros sp c m c1 w r H; destruct H; reflexivity. Qed.
+
+Lemma play_mcount : forall sp c ms M c', play sp c ms M c' -> M = mcount ms.
+Proof.
+  intros sp c ms M c' H; induction H as [c|c m c1 w ms M c2 Hm Hp IH]; [reflexivity|].
+  rewrite (mstep_mcount _ _ _ _ _ ms Hm). lia.
+Qed.
+
+Lemma mcount_app : forall a b, mcount (a ++ b) = mcount a + mcount b.
+Proof.
+  induction a as [|m a IH]; intros b; simpl; [reflexivity|].
+  destruct m; rewrite IH; reflexivity.
+Qed.
+
+Lemma trace_good : forall sp c ms M c', play sp c ms M c' -> good sp c ->
+  Forall (good sp) (trace c ms).
+Proof.
+  intros sp c ms M c' H; induction H as [c|c m c1 w ms M c2 Hm Hp IH]; intros Hg; simpl; [constructor|].
+  rewrite <- (mstep_exec _ _ _ _ _ Hm).
+  pose proof (mstep_good _ _ _ _ _ Hm Hg) as Hg1. constructor; auto.
+Qed.
+
+Lemma trace_last : forall sp c ms M c', play sp c ms M c' -> ms <> [] -> In c' (trace c ms).
+Proof.
+  intros sp c ms M c' H; induction H as [c|c m c1 w ms M c2 Hm Hp IH]; intros Hne; [congruence|].
+  simpl. rewrite <- (mstep_exec _ _ _ _ _ Hm).
+  destruct ms as [|m' ms']; [inversion Hp; subst; left; reflexivity|].
+  right; apply IH; discriminate.
+Qed.
+
+(* A play whose boards never hold more than q pebbles is a play with q pebbles. *)
+Lemma play_tight : forall sp q c ms M c', play sp c ms M c' ->
+  Forall (fun B => length B <= q) (trace c ms) -> play q c ms M c'.
+Proof.
+  intros sp q c ms M c' H; induction H as [c|c m c1 w ms M c2 Hm Hp IH]; intros HF; [constructor|].
+  simpl in HF. rewrite <- (mstep_exec _ _ _ _ _ Hm) in HF. inversion HF as [|B l HB HF']; subst.
+  econstructor; [|apply IH; assumption].
+  destruct Hm as [c k Hk1 Hn Hl Hlen|c k Hin Hl|c k Hin Hk2 Hn].
+  - constructor; try assumption. rewrite length_ins in HB by assumption. lia.
+  - constructor; assumption.
+  - constructor; assumption.
+Qed.
+
+(* Cutting a play where its trace is cut. *)
+Lemma trace_split : forall l1 sp c ms M c' x l2, play sp c ms M c' -> trace c ms = l1 ++ x :: l2 ->
+  exists ms1 ms2 M1 M2, ms = ms1 ++ ms2 /\ play sp c ms1 M1 x /\ play sp x ms2 M2 c' /\
+    M = M1 + M2 /\ trace c ms1 = l1 ++ [x] /\ trace x ms2 = l2 /\ ms1 <> [].
+Proof.
+  induction l1 as [|y l1 IH]; intros sp c ms M c' x l2 Hp Ht.
+  - destruct Hp as [c|c m c1 w ms M c2 Hm Hp]; simpl in Ht; [discriminate|].
+    pose proof (mstep_exec _ _ _ _ _ Hm) as E. injection Ht as E1 E2. subst.
+    exists [m], ms, w, M. repeat split; try assumption.
+    + apply play_one; assumption.
+    + discriminate.
+  - destruct Hp as [c|c m c1 w ms M c2 Hm Hp]; simpl in Ht; [discriminate|].
+    pose proof (mstep_exec _ _ _ _ _ Hm) as E. injection Ht as E1 E2. subst y.
+    rewrite <- E in E2.
+    destruct (IH _ _ _ _ _ _ _ Hp E2) as (ms1 & ms2 & M1 & M2 & -> & P1 & P2 & -> & T1 & T2 & _).
+    exists (m :: ms1), ms2, (w + M1), M2. repeat split; try assumption.
+    + econstructor; eassumption.
+    + lia.
+    + simpl. rewrite <- E, T1. reflexivity.
+    + discriminate.
+Qed.
+
+(* The last element of a list with a decidable property. *)
+Lemma last_such : forall (A : Type) (P : A -> Prop), (forall x, {P x} + {~ P x}) ->
+  forall l, Exists P l -> exists l1 x l2, l = l1 ++ x :: l2 /\ P x /\ Forall (fun y => ~ P y) l2.
+Proof.
+  intros A P Pdec; induction l as [|y r IH]; intros HE; [inversion HE|].
+  destruct (Exists_dec P r Pdec) as [Hr|Hr].
+  - destruct (IH Hr) as (l1 & x & l2 & -> & Hx & Hl2).
+    exists (y :: l1), x, l2; repeat split; assumption.
+  - exists [], y, r; repeat split.
+    + inversion HE; subst; [assumption|contradiction].
+    + apply Forall_Exists_neg; assumption.
+Qed.
+
+Lemma least_true : forall (Q : nat -> Prop), (forall j, {Q j} + {~ Q j}) -> forall n, Q n -> ~ Q 0 ->
+  exists m, 1 <= m <= n /\ Q m /\ ~ Q (m - 1).
+Proof.
+  intros Q Qdec; induction n as [|n IH]; intros Hn H0; [contradiction|].
+  destruct (Qdec n) as [Hq|Hq].
+  - destruct (IH Hq H0) as (m & Hm & Hqm & Hnm). exists m; repeat split; try assumption; lia.
+  - exists (S n); repeat split; try lia; try assumption.
+    replace (S n - 1) with n by lia; assumption.
+Qed.
+
+(* ---------- the low squares ---------- *)
+
+Definition lowb (j : nat) (c : list nat) : list nat := filter (fun x => x <=? j) c.
+Definition lowm (j : nat) (ms : list move) : list move := filter (fun m => sq m <=? j) ms.
+
+Lemma in_lowb : forall j c x, In x (lowb j c) <-> In x c /\ x <= j.
+Proof. intros j c x; unfold lowb; rewrite filter_In, Nat.leb_le; tauto. Qed.
+
+Lemma sorted_lowb : forall j c, StronglySorted lt c -> StronglySorted lt (lowb j c).
+Proof. intros; apply sorted_filter; assumption. Qed.
+
+Lemma length_lowb : forall j c, length (lowb j c) <= length c.
+Proof.
+  intros j c; unfold lowb; induction c as [|x r IH]; simpl; [lia|].
+  destruct (x <=? j); simpl; lia.
+Qed.
+
+Lemma lowb_ins_low : forall j k c, StronglySorted lt c -> k <= j -> lowb j (ins k c) = ins k (lowb j c).
+Proof.
+  intros j k c Hs Hk; apply sorted_ext.
+  - apply sorted_lowb, sorted_ins; assumption.
+  - apply sorted_ins, sorted_lowb; assumption.
+  - intros x; rewrite in_lowb, !in_ins, in_lowb. intuition lia.
+Qed.
+
+Lemma lowb_ins_high : forall j k c, StronglySorted lt c -> j < k -> lowb j (ins k c) = lowb j c.
+Proof.
+  intros j k c Hs Hk; apply sorted_ext.
+  - apply sorted_lowb, sorted_ins; assumption.
+  - apply sorted_lowb; assumption.
+  - intros x; rewrite !in_lowb, in_ins. intuition lia.
+Qed.
+
+Lemma lowb_del_low : forall j k c, StronglySorted lt c -> lowb j (del k c) = del k (lowb j c).
+Proof.
+  intros j k c Hs; apply sorted_ext.
+  - apply sorted_lowb, sorted_del; assumption.
+  - apply sorted_del, sorted_lowb; assumption.
+  - intros x; rewrite in_lowb, !in_del, in_lowb. tauto.
+Qed.
+
+Lemma lowb_del_high : forall j k c, StronglySorted lt c -> j < k -> lowb j (del k c) = lowb j c.
+Proof.
+  intros j k c Hs Hk; apply sorted_ext.
+  - apply sorted_lowb, sorted_del; assumption.
+  - apply sorted_lowb; assumption.
+  - intros x; rewrite !in_lowb, in_del. intuition lia.
+Qed.
+
+Lemma mstep_low : forall sp c m c1 w j, mstep sp c m c1 w -> good sp c ->
+  (sq m <= j -> mstep sp (lowb j c) m (lowb j c1) w) /\ (j < sq m -> lowb j c1 = lowb j c).
+Proof.
+  intros sp c m c1 w j H [Hs [Hp Hl]].
+  destruct H as [c k Hk1 Hn Hpr Hlen|c k Hin Hpr|c k Hin Hk2 Hn]; simpl; split; intros Hj.
+  - apply mstep_place_eq.
+    + assumption.
+    + rewrite in_lowb; tauto.
+    + destruct Hpr as [->|Hpr]; [left; reflexivity|right; apply in_lowb; split; [assumption|lia]].
+    + pose proof (length_lowb j c); lia.
+    + apply lowb_ins_low; assumption.
+  - apply lowb_ins_high; assumption.
+  - apply mstep_unplace_eq.
+    + apply in_lowb; split; assumption.
+    + destruct Hpr as [->|Hpr]; [left; reflexivity|right; apply in_lowb; split; [assumption|lia]].
+    + apply lowb_del_low; assumption.
+  - apply lowb_del_high; assumption.
+  - apply mstep_merge_eq.
+    + apply in_lowb; split; assumption.
+    + assumption.
+    + rewrite in_lowb; tauto.
+    + apply lowb_del_low; assumption.
+  - apply lowb_del_high; assumption.
+Qed.
+
+Lemma good_lowb : forall sp j c, good sp c -> good sp (lowb j c).
+Proof.
+  intros sp j c [Hs [Hp Hl]]; repeat split.
+  - apply sorted_lowb; assumption.
+  - intros x Hx; apply in_lowb in Hx; apply Hp; tauto.
+  - pose proof (length_lowb j c); lia.
+Qed.
+
+Lemma play_low : forall sp c ms M c' j, play sp c ms M c' -> good sp c ->
+  play sp (lowb j c) (lowm j ms) (mcount (lowm j ms)) (lowb j c').
+Proof.
+  intros sp c ms M c' j H; induction H as [c|c m c1 w ms M c2 Hm Hp IH]; intros Hg; simpl; [constructor|].
+  destruct (mstep_low _ _ _ _ _ j Hm Hg) as [Hlo Hhi].
+  pose proof (mstep_good _ _ _ _ _ Hm Hg) as Hg1.
+  destruct (sq m <=? j) eqn:E.
+  - apply Nat.leb_le in E. rewrite (mstep_mcount _ _ _ _ _ (lowm j ms) (Hlo E)).
+    econstructor; [apply Hlo; assumption|apply IH; assumption].
+  - apply Nat.leb_gt in E. rewrite <- (Hhi E). apply IH; assumption.
+Qed.
+
+Lemma trace_low : forall sp c ms M c' j (P : list nat -> Prop), play sp c ms M c' -> good sp c ->
+  Forall (fun B => P (lowb j B)) (trace c ms) -> Forall P (trace (lowb j c) (lowm j ms)).
+Proof.
+  intros sp c ms M c' j P H; induction H as [c|c m c1 w ms M c2 Hm Hp IH]; intros Hg HF; simpl; [constructor|].
+  destruct (mstep_low _ _ _ _ _ j Hm Hg) as [Hlo Hhi].
+  pose proof (mstep_good _ _ _ _ _ Hm Hg) as Hg1.
+  simpl in HF. rewrite <- (mstep_exec _ _ _ _ _ Hm) in HF. inversion HF as [|B l HB HF']; subst.
+  destruct (sq m <=? j) eqn:E.
+  - apply Nat.leb_le in E. simpl. rewrite <- (mstep_exec _ _ _ _ _ (Hlo E)).
+    constructor; [assumption|apply IH; assumption].
+  - apply Nat.leb_gt in E. rewrite <- (Hhi E). apply IH; assumption.
+Qed.
+
+Lemma lowm_app : forall j a b, lowm j (a ++ b) = lowm j a ++ lowm j b.
+Proof. intros; unfold lowm; apply filter_app. Qed.
+
+Lemma lowm_all_or_shorter : forall j ms, Forall (fun m => sq m <= j) ms \/ length (lowm j ms) < length ms.
+Proof.
+  intros j ms; induction ms as [|m r IH]; [left; constructor|].
+  simpl. destruct (sq m <=? j) eqn:E.
+  - destruct IH as [IH|IH]; [left; constructor; [apply Nat.leb_le; assumption|assumption]|right; simpl; lia].
+  - right. pose proof (filter_length_le (fun m => sq m <=? j) r). unfold lowm. lia.
+Qed.
+
+Lemma lowm_id : forall j ms, Forall (fun m => sq m <= j) ms -> lowm j ms = ms.
+Proof.
+  intros j ms H; induction H as [|m r Hm Hr IH]; [reflexivity|].
+  simpl. apply Nat.leb_le in Hm. rewrite Hm, IH. reflexivity.
+Qed.
+
+Lemma mcount_lowm_le : forall j ms, mcount (lowm j ms) <= mcount ms.
+Proof.
+  intros j ms; induction ms as [|m r IH]; simpl; [lia|].
+  destruct (sq m <=? j); destruct m; simpl; lia.
+Qed.
+
+(* A play whose moves all sit at or below j keeps its boards at or below j. *)
+Lemma trace_bounded : forall sp c ms M c' j, play sp c ms M c' -> Forall (fun m => sq m <= j) ms ->
+  bounded c j -> Forall (fun B => bounded B j) (trace c ms) /\ bounded c' j.
+Proof.
+  intros sp c ms M c' j H; induction H as [c|c m c1 w ms M c2 Hm Hp IH]; intros HF Hb; simpl.
+  - split; [constructor|assumption].
+  - inversion HF as [|m' l Hm' HF']; subst.
+    assert (Hb1 : bounded c1 j).
+    { destruct Hm; simpl in Hm'; intros x Hx.
+      - apply in_ins in Hx; destruct Hx as [->|Hx]; [assumption|apply Hb; assumption].
+      - apply in_del in Hx; apply Hb; tauto.
+      - apply in_del in Hx; apply Hb; tauto. }
+    rewrite <- (mstep_exec _ _ _ _ _ Hm). destruct (IH HF' Hb1) as [IH1 IH2].
+    split; [constructor; assumption|assumption].
+Qed.
+
+Lemma lowb_bounded : forall j c, bounded c j -> lowb j c = c.
+Proof.
+  intros j c Hb; unfold lowb; induction c as [|x r IH]; [reflexivity|].
+  simpl. assert (Hx : x <= j) by (apply Hb; left; reflexivity).
+  apply Nat.leb_le in Hx. rewrite Hx, IH; [reflexivity|].
+  intros y Hy; apply Hb; right; assumption.
+Qed.
+
+(* ---------- the high squares, moved down by j ---------- *)
+
+Definition highb (j : nat) (c : list nat) : list nat :=
+  map (fun x => x - j) (filter (fun x => j <? x) c).
+
+Definition highm1 (j : nat) (m : move) : move :=
+  match m with
+  | Place k => Place (k - j)
+  | Unplace k => Unplace (k - j)
+  | Merge k => if k =? S j then Unplace 1 else Merge (k - j)
+  end.
+
+Definition highm (j : nat) (ms : list move) : list move :=
+  map (highm1 j) (filter (fun m => j <? sq m) ms).
+
+Lemma in_highb : forall j c y, In y (highb j c) <-> 1 <= y /\ In (y + j) c.
+Proof.
+  intros j c y; unfold highb; rewrite in_map_iff; split.
+  - intros (x & <- & Hx). apply filter_In in Hx. destruct Hx as [Hx Hj]. apply Nat.ltb_lt in Hj.
+    split; [lia|]. replace (x - j + j) with x by lia. assumption.
+  - intros [Hy Hin]. exists (y + j); split; [lia|]. apply filter_In; split; [assumption|].
+    apply Nat.ltb_lt; lia.
+Qed.
+
+Lemma sorted_highb : forall j c, StronglySorted lt c -> StronglySorted lt (highb j c).
+Proof.
+  intros j c H; induction H as [|x r Hr IH Hf]; [constructor|].
+  unfold highb; simpl. destruct (j <? x) eqn:E; [|exact IH].
+  apply Nat.ltb_lt in E. simpl. constructor; [exact IH|].
+  apply Forall_forall; intros y Hy. apply in_highb in Hy. destruct Hy as [Hy1 Hy2].
+  rewrite Forall_forall in Hf. specialize (Hf _ Hy2). lia.
+Qed.
+
+Lemma length_low_high : forall j c, length (lowb j c) + length (highb j c) = length c.
+Proof.
+  intros j c; unfold lowb, highb; rewrite map_length; induction c as [|x r IH]; [reflexivity|].
+  simpl. destruct (x <=? j) eqn:E1; destruct (j <? x) eqn:E2; simpl; try lia.
+  - apply Nat.leb_le in E1; apply Nat.ltb_lt in E2; lia.
+  - apply Nat.leb_gt in E1; apply Nat.ltb_ge in E2; lia.
+Qed.
+
+Lemma highb_ins_high : forall j k c, StronglySorted lt c -> j < k ->
+  highb j (ins k c) = ins (k - j) (highb j c).
+Proof.
+  intros j k c Hs Hk; apply sorted_ext.
+  - apply sorted_highb, sorted_ins; assumption.
+  - apply sorted_ins, sorted_highb; assumption.
+  - intros x; rewrite in_highb, !in_ins, in_highb. intuition lia.
+Qed.
+
+Lemma highb_ins_low : forall j k c, StronglySorted lt c -> k <= j -> highb j (ins k c) = highb j c.
+Proof.
+  intros j k c Hs Hk; apply sorted_ext.
+  - apply sorted_highb, sorted_ins; assumption.
+  - apply sorted_highb; assumption.
+  - intros x; rewrite !in_highb, in_ins. intuition lia.
+Qed.
+
+Lemma highb_del_high : forall j k c, StronglySorted lt c -> j < k ->
+  highb j (del k c) = del (k - j) (highb j c).
+Proof.
+  intros j k c Hs Hk; apply sorted_ext.
+  - apply sorted_highb, sorted_del; assumption.
+  - apply sorted_del, sorted_highb; assumption.
+  - intros x; rewrite in_highb, !in_del, in_highb. intuition lia.
+Qed.
+
+Lemma highb_del_low : forall j k c, StronglySorted lt c -> k <= j -> highb j (del k c) = highb j c.
+Proof.
+  intros j k c Hs Hk; apply sorted_ext.
+  - apply sorted_highb, sorted_del; assumption.
+  - apply sorted_highb; assumption.
+  - intros x; rewrite !in_highb, in_del. intuition lia.
+Qed.
+
+Lemma mstep_high : forall sp c m c1 w j, mstep sp c m c1 w -> good sp c ->
+  (j < sq m -> mstep sp (highb j c) (highm1 j m) (highb j c1) (mcount [highm1 j m])) /\
+  (sq m <= j -> highb j c1 = highb j c).
+Proof.
+  intros sp c m c1 w j H [Hs [Hp Hl]].
+  destruct H as [c k Hk1 Hn Hpr Hlen|c k Hin Hpr|c k Hin Hk2 Hn]; simpl; split; intros Hj.
+  - apply mstep_place_eq.
+    + lia.
+    + rewrite in_highb. replace (k - j + j) with k by lia. tauto.
+    + destruct Hpr as [->|Hpr]; [left; lia|].
+      destruct (Nat.eq_dec (k - 1) j) as [E|E]; [left; lia|right].
+      apply in_highb. split; [lia|]. replace (k - j - 1 + j) with (k - 1) by lia. assumption.
+    + pose proof (length_low_high j c); lia.
+    + apply highb_ins_high; assumption.
+  - apply highb_ins_low; assumption.
+  - apply mstep_unplace_eq.
+    + apply in_highb. split; [lia|]. replace (k - j + j) with k by lia. assumption.
+    + destruct Hpr as [->|Hpr]; [left; lia|].
+      destruct (Nat.eq_dec (k - 1) j) as [E|E]; [left; lia|right].
+      apply in_highb. split; [lia|]. replace (k - j - 1 + j) with (k - 1) by lia. assumption.
+    + apply highb_del_high; assumption.
+  - apply highb_del_low; assumption.
+  - destruct (Nat.eqb_spec k (S j)) as [E|E].
+    + apply mstep_unplace_eq.
+      * apply in_highb. split; [lia|]. replace (1 + j) with k by lia. assumption.
+      * left; reflexivity.
+      * rewrite highb_del_high by (assumption || lia). replace (k - j) with 1 by lia. reflexivity.
+    + apply mstep_merge_eq.
+      * apply in_highb. split; [lia|]. replace (k - j + j) with k by lia. assumption.
+      * lia.
+      * rewrite in_highb. replace (k - j - 1 + j) with (k - 1) by lia. tauto.
+      * apply highb_del_high; assumption.
+  - apply highb_del_low; assumption.
+Qed.
+
+Lemma highm_cons : forall j m ms,
+  highm j (m :: ms) = if j <? sq m then highm1 j m :: highm j ms else highm j ms.
+Proof. intros j m ms; unfold highm; simpl; destruct (j <? sq m); reflexivity. Qed.
+
+Lemma play_high : forall sp c ms M c' j, play sp c ms M c' -> good sp c ->
+  play sp (highb j c) (highm j ms) (mcount (highm j ms)) (highb j c').
+Proof.
+  intros sp c ms M c' j H; induction H as [c|c m c1 w ms M c2 Hm Hp IH]; intros Hg; [constructor|].
+  destruct (mstep_high _ _ _ _ _ j Hm Hg) as [Hhi Hlo].
+  pose proof (mstep_good _ _ _ _ _ Hm Hg) as Hg1.
+  rewrite highm_cons. destruct (j <? sq m) eqn:E.
+  - apply Nat.ltb_lt in E.
+    rewrite (mstep_mcount _ _ _ _ _ (highm j ms) (Hhi E)).
+    econstructor; [apply Hhi; assumption|apply IH; assumption].
+  - apply Nat.ltb_ge in E. rewrite <- (Hlo E). apply IH; assumption.
+Qed.
+
+Lemma trace_high : forall sp c ms M c' j (P : list nat -> Prop), play sp c ms M c' -> good sp c ->
+  Forall (fun B => P (highb j B)) (trace c ms) -> Forall P (trace (highb j c) (highm j ms)).
+Proof.
+  intros sp c ms M c' j P H; induction H as [c|c m c1 w ms M c2 Hm Hp IH]; intros Hg HF; [constructor|].
+  destruct (mstep_high _ _ _ _ _ j Hm Hg) as [Hhi Hlo].
+  pose proof (mstep_good _ _ _ _ _ Hm Hg) as Hg1.
+  simpl in HF. rewrite <- (mstep_exec _ _ _ _ _ Hm) in HF. inversion HF as [|B l HB HF']; subst.
+  rewrite highm_cons. destruct (j <? sq m) eqn:E.
+  - apply Nat.ltb_lt in E. cbn [trace]. rewrite <- (mstep_exec _ _ _ _ _ (Hhi E)).
+    constructor; [assumption|apply IH; assumption].
+  - apply Nat.ltb_ge in E. rewrite <- (Hlo E). apply IH; assumption.
+Qed.
+
+Lemma length_low_high_moves : forall j ms, length (lowm j ms) + length (highm j ms) = length ms.
+Proof.
+  intros j ms; unfold lowm, highm; rewrite map_length; induction ms as [|m r IH]; [reflexivity|].
+  simpl. destruct (sq m <=? j) eqn:E1; destruct (j <? sq m) eqn:E2; simpl; try lia.
+  - apply Nat.leb_le in E1; apply Nat.ltb_lt in E2; lia.
+  - apply Nat.leb_gt in E1; apply Nat.ltb_ge in E2; lia.
+Qed.
+
+Lemma mcount_low_high : forall j ms, mcount (lowm j ms) + mcount (highm j ms) <= mcount ms.
+Proof.
+  intros j ms; induction ms as [|m r IH]; [simpl; lia|].
+  rewrite highm_cons. unfold lowm; cbn [filter]; fold (lowm j r).
+  destruct (sq m <=? j) eqn:E1; destruct (j <? sq m) eqn:E2.
+  - apply Nat.leb_le in E1; apply Nat.ltb_lt in E2; lia.
+  - destruct m; simpl; lia.
+  - destruct m as [k|k|k]; simpl; try lia. destruct (k =? S j); simpl; lia.
+  - apply Nat.leb_gt in E1; apply Nat.ltb_ge in E2; lia.
+Qed.
+
+Lemma highb_bounded : forall j c, bounded c j -> highb j c = [].
+Proof.
+  intros j c Hb. destruct (highb j c) as [|y l] eqn:E; [reflexivity|].
+  assert (Hy : In y (highb j c)) by (rewrite E; left; reflexivity).
+  apply in_highb in Hy. destruct Hy as [Hy1 Hy2]. specialize (Hb _ Hy2). lia.
+Qed.
+
+Lemma highb_nil_bounded : forall j c, highb j c = [] -> bounded c j.
+Proof.
+  intros j c E x Hx. destruct (le_lt_dec x j) as [H|H]; [assumption|].
+  assert (Hy : In (x - j) (highb j c)).
+  { apply in_highb. split; [lia|]. replace (x - j + j) with x by lia. assumption. }
+  rewrite E in Hy. destruct Hy.
+Qed.
+
+(* ------------------------------------------------------------------ *)
+(* Part 14. The time law between the walls: the floor.                 *)
+(* The recipe is written as four relations; every play pays at least   *)
+(* what the recipe asks.                                               *)
+(* ------------------------------------------------------------------ *)
+
+(* cost n p t: the recipe leaves one pebble alone on square n, with p pebbles and no merge, in t ticks. *)
+Inductive cost : nat -> nat -> nat -> Prop :=
+| cost_one : forall p, cost 1 (S p) 1
+| cost_split : forall m g p t1 t2 t3,
+    cost m (S (S p)) t1 -> cost m (S p) t2 -> cost g (S p) t3 ->
+    cost (m + g) (S (S p)) (t1 + t2 + t3).
+
+(* hold r p t: the recipe holds square r (or nothing, r = 0) with p pebbles and no merge in t ticks. *)
+Inductive hold : nat -> nat -> nat -> Prop :=
+| hold_zero : forall p, hold 0 p 0
+| hold_split : forall m r p t1 t2, cost m (S p) t1 -> hold r p t2 -> hold (m + r) (S p) (t1 + t2).
+
+(* kcost a p M t: one pebble alone on square a, p pebbles, M merges, t ticks. *)
+Inductive kcost : nat -> nat -> nat -> nat -> Prop :=
+| kcost_base : forall a p t, cost a p t -> kcost a p 0 t
+| kcost_lift : forall a g p M t1 t2, kcost a (S p) M t1 -> cost g p t2 ->
+    kcost (a + g) (S p) (S M) (t1 + t2 + 1).
+
+(* hcost n p M t: square n held, p pebbles, M merges, t ticks. *)
+Inductive hcost : nat -> nat -> nat -> nat -> Prop :=
+| hcost_split : forall a r p M t1 t2, kcost a (S p) M t1 -> hold r p t2 ->
+    hcost (a + r) (S p) M (t1 + t2).
+
+Lemma cost_pos : forall n p t, cost n p t -> 1 <= n /\ 1 <= t /\ 1 <= p.
+Proof. intros n p t H; induction H; lia. Qed.
+
+Lemma cost_mono : forall n p t, cost n p t -> cost n (S p) t.
+Proof. intros n p t H; induction H; [apply cost_one|apply cost_split; assumption]. Qed.
+
+Lemma kcost_pos : forall a p M t, kcost a p M t -> 1 <= a /\ 1 <= t.
+Proof.
+  intros a p M t H; induction H as [a p t Hc|a g p M t1 t2 Hk IH Hc].
+  - destruct (cost_pos _ _ _ Hc); lia.
+  - lia.
+Qed.
+
+Lemma kcost_zero_inv : forall a p t, kcost a p 0 t -> cost a p t.
+Proof. intros a p t H; inversion H; subst; assumption. Qed.
+
+Lemma kcost_eq : forall a p M t a' M' t', kcost a p M t -> a = a' -> M = M' -> t = t' -> kcost a' p M' t'.
+Proof. intros; subst; assumption. Qed.
+
+Lemma hcost_eq : forall a p M t a' M' t', hcost a p M t -> a = a' -> M = M' -> t = t' -> hcost a' p M' t'.
+Proof. intros; subst; assumption. Qed.
+
+(* A merge spent on the low anchor after a high stretch with merges of its own. *)
+Lemma kcost_join : forall b p M3 t3, kcost b p M3 t3 -> forall m M1 t1, kcost m (S p) M1 t1 ->
+  kcost (m + b) (S p) (M1 + S M3) (t1 + t3 + 1).
+Proof.
+  intros b p M3 t3 H; induction H as [b p t3 Hc|b g p M t' w Hk IH Hc]; intros m M1 t1 K.
+  - eapply kcost_eq; [apply (kcost_lift _ _ _ _ _ _ K Hc)|lia|lia|lia].
+  - eapply kcost_eq; [apply (kcost_lift _ _ _ _ _ _ (IH _ _ _ K) (cost_mono _ _ _ Hc))|lia|lia|lia].
+Qed.
+
+(* The low anchor placed and removed without a merge, under a high stretch. *)
+Lemma cost_join3 : forall b p M3 t3, kcost b p M3 t3 -> forall m t1 t2,
+  cost m (S p) t1 -> cost m p t2 -> kcost (m + b) (S p) M3 (t1 + t2 + t3).
+Proof.
+  intros b p M3 t3 H; induction H as [b p t3 Hc|b g p M t' w Hk IH Hc]; intros m t1 t2 C1 C2.
+  - destruct p as [|p]; [destruct (cost_pos _ _ _ Hc); lia|].
+    apply kcost_base. apply cost_split; assumption.
+  - eapply kcost_eq; [apply (kcost_lift _ _ _ _ _ _ (IH _ _ _ C1 C2) (cost_mono _ _ _ Hc))|lia|lia|lia].
+Qed.
+
+(* A high stretch with merges, folded into the low one. *)
+Lemma absorb : forall b p M3 u, kcost b p M3 u -> forall p' m M1 t1 r v, p = S p' ->
+  kcost m (S p) M1 t1 -> hold r p' v -> hcost (m + b + r) (S p) (M1 + M3) (t1 + u + v).
+Proof.
+  intros b p M3 u H; induction H as [b p u Hc|b g p M u' w Hk IH Hc]; intros p' m M1 t1 r v Ep K Hh.
+  - subst p. eapply hcost_eq; [apply (hcost_split _ _ _ _ _ _ K (hold_split _ _ _ _ _ Hc Hh))|lia|lia|lia].
+  - injection Ep as Ep; subst p.
+    eapply hcost_eq;
+      [apply (IH p' (m + g) (S M1) (t1 + w + 1) r v eq_refl (kcost_lift _ _ _ _ _ _ K (cost_mono _ _ _ Hc)) Hh)
+      |lia|lia|lia].
+Qed.
+
+(* ---------- small facts about plays ---------- *)
+
+Definition board_eq_dec : forall (a b : list nat), {a = b} + {a <> b} := list_eq_dec Nat.eq_dec.
+
+Lemma nonnil_dec : forall (l : list nat), {l <> []} + {~ l <> []}.
+Proof. intros [|x l]; [right; intros H; apply H; reflexivity|left; discriminate]. Qed.
+
+Lemma qdec : forall j a (B : list nat),
+  {lowb j B <> [] \/ B = [a]} + {~ (lowb j B <> [] \/ B = [a])}.
+Proof.
+  intros j a B. destruct (board_eq_dec B [a]) as [E|E]; [left; right; assumption|].
+  destruct (board_eq_dec (lowb j B) []) as [E1|E1]; [right; intros [H|H]; contradiction|left; left; assumption].
+Qed.
+
+Lemma hdec : forall j (B : list nat), {B = [] \/ lowb j B <> []} + {~ (B = [] \/ lowb j B <> [])}.
+Proof.
+  intros j B. destruct (board_eq_dec B []) as [E|E]; [left; left; assumption|].
+  destruct (board_eq_dec (lowb j B) []) as [E1|E1]; [right; intros [H|H]; contradiction|left; right; assumption].
+Qed.
+
+Lemma first_move : forall sp m c1 w, mstep sp [] m c1 w -> c1 = [1].
+Proof.
+  intros sp m c1 w H. inversion H as [c k Hk1 Hn Hpr Hlen|c k Hin Hpr|c k Hin Hk2 Hn]; subst.
+  - destruct Hpr as [-> | []]. reflexivity.
+  - destruct Hin.
+  - destruct Hin.
+Qed.
+
+Lemma trace_first : forall sp ms M c', play sp [] ms M c' -> ms <> [] ->
+  exists l, trace [] ms = [1] :: l.
+Proof.
+  intros sp ms M c' H Hne. inversion H as [|c m c1 w ms' M' c2 Hm Hp]; subst; [congruence|].
+  simpl. rewrite <- (mstep_exec _ _ _ _ _ Hm). rewrite (first_move _ _ _ _ Hm). eexists; reflexivity.
+Qed.
+
+Lemma play_nonempty : forall sp c ms M c', play sp c ms M c' -> c <> c' -> 1 <= length ms.
+Proof. intros sp c ms M c' H Hne; destruct H; [congruence|simpl; lia]. Qed.
+
+Lemma play_single_inv : forall sp c mv M c', play sp c [mv] M c' -> mstep sp c mv c' M.
+Proof.
+  intros sp c mv M c' H. inversion H as [|c0 m c1 w ms M' c2 Hm Hp]; subst.
+  inversion Hp; subst. rewrite Nat.add_0_r. assumption.
+Qed.
+
+Lemma play_cons_inv : forall sp c m ms M c', play sp c (m :: ms) M c' ->
+  exists c1 w M', mstep sp c m c1 w /\ play sp c1 ms M' c' /\ M = w + M'.
+Proof.
+  intros sp c m ms M c' H. inversion H as [|c0 m0 c1 w ms0 M0 c2 Hm Hp]; subst.
+  exists c1, w, M0; repeat split; assumption.
+Qed.
+
+Lemma length_undo : forall ms, length (undo ms) = length ms.
+Proof. intros ms; unfold undo; rewrite rev_length, map_length; reflexivity. Qed.
+
+Lemma bounded_nil : forall j, bounded [] j.
+Proof. intros j x []. Qed.
+
+Lemma lowb_step : forall m B, StronglySorted lt B -> 1 <= m -> lowb (m - 1) B = [] -> lowb m B <> [] ->
+  lowb m B = [m].
+Proof.
+  intros m B Hs Hm H0 Hne.
+  assert (Hall : forall x, In x (lowb m B) -> x = m).
+  { intros x Hx. apply in_lowb in Hx. destruct Hx as [Hx Hle].
+    destruct (Nat.eq_dec x m) as [|Hn]; [assumption|exfalso].
+    assert (Hin : In x (lowb (m - 1) B)) by (apply in_lowb; split; [assumption|lia]).
+    rewrite H0 in Hin. destruct Hin. }
+  apply sorted_ext.
+  - apply sorted_lowb; assumption.
+  - repeat constructor.
+  - intros x; split.
+    + intros Hx. left. symmetry. apply Hall; assumption.
+    + intros [<- | []]. destruct (lowb m B) as [|y l] eqn:E; [exfalso; apply Hne; reflexivity|].
+      left. apply Hall. left; reflexivity.
+Qed.
+
+Lemma lowb_single_high : forall m a, m < a -> lowb m [a] = [].
+Proof.
+  intros m a H; unfold lowb; simpl. destruct (a <=? m) eqn:E; [apply Nat.leb_le in E; lia|reflexivity].
+Qed.
+
+Lemma lowb_single_low : forall m a, a <= m -> lowb m [a] = [a].
+Proof.
+  intros m a H; unfold lowb; simpl. apply Nat.leb_le in H. rewrite H. reflexivity.
+Qed.
+
+Lemma highb_single : forall m a, m < a -> highb m [a] = [a - m].
+Proof.
+  intros m a H; unfold highb; simpl. apply Nat.ltb_lt in H. rewrite H. reflexivity.
+Qed.
+
+(* The one move out of a board holding only m that stays at or below m and does not empty it. *)
+Lemma move_out_of_single : forall sp m mo c2 w, mstep sp [m] mo c2 w -> sq mo <= m -> c2 <> [] ->
+  2 <= m /\ c2 = [1; m].
+Proof.
+  intros sp m mo c2 w H Hsq Hne.
+  inversion H as [c k Hk1 Hn Hpr Hlen|c k Hin Hpr|c k Hin Hk2 Hn]; subst; simpl in Hsq.
+  - destruct Hpr as [-> | [E|[]]]; [|lia].
+    assert (Hm : m <> 1) by (intros ->; apply Hn; left; reflexivity).
+    split; [assert (In m [m]) by (left; reflexivity); lia|].
+    simpl. destruct (Nat.ltb_spec 1 m); [reflexivity|lia].
+  - destruct Hin as [-> | []]. exfalso; apply Hne. unfold del; simpl. rewrite Nat.eqb_refl. reflexivity.
+  - destruct Hin as [-> | []]. exfalso; apply Hne. unfold del; simpl. rewrite Nat.eqb_refl. reflexivity.
+Qed.
+
+(* The one merge-free move into a board holding only m from a board at or below m. *)
+Lemma move_into_single : forall sp m mi c0, mstep sp c0 mi [m] 0 -> good sp c0 -> sq mi <= m -> 2 <= m ->
+  c0 = [1; m].
+Proof.
+  intros sp m mi c0 H [Hs [Hpos Hlen]] Hsq Hm.
+  inversion H as [c k Hk1 Hn Hpr Hl E1 E2 E3 E4|c k Hin Hpr E1 E2 E3 E4|c k Hin Hk2 Hn E1 E2 E3 E4]; subst; simpl in Hsq.
+  - assert (Hk : In k [m]) by (rewrite <- E3; apply in_ins; left; reflexivity).
+    destruct Hk as [<- | []].
+    assert (Hc0 : c0 = []).
+    { destruct c0 as [|y l]; [reflexivity|exfalso].
+      assert (Hy : In y [m]) by (rewrite <- E3; apply in_ins; right; left; reflexivity).
+      destruct Hy as [<- | []]. apply Hn; left; reflexivity. }
+    subst c0. destruct Hpr as [-> | []]. lia.
+  - assert (Hmem : forall y, In y c0 <-> y = k \/ y = m).
+    { intros y; split.
+      - intros Hy. destruct (Nat.eq_dec y k) as [|Hne]; [left; assumption|right].
+        assert (Hy' : In y [m]) by (rewrite <- E3; apply in_del; split; assumption).
+        destruct Hy' as [<- | []]; reflexivity.
+      - intros [-> | ->]; [assumption|].
+        assert (Hy' : In m (del k c0)) by (rewrite E3; left; reflexivity).
+        apply in_del in Hy'; tauto. }
+    assert (Hkm : k <> m).
+    { intros ->. assert (Hy' : In m (del m c0)) by (rewrite E3; left; reflexivity).
+      apply in_del in Hy'. destruct Hy' as [_ Hy']. apply Hy'; reflexivity. }
+    assert (Hk1 : k = 1).
+    { destruct Hpr as [|Hpr]; [assumption|]. apply Hmem in Hpr. pose proof (Hpos k Hin). lia. }
+    subst k. rewrite ?E3. apply sorted_ext; [assumption|repeat constructor; lia|].
+    intros y; rewrite Hmem; simpl; intuition lia.
+Qed.
+
+(* ------------------------------------------------------------------ *)
+(* The floor for leaving one pebble alone on a square.                 *)
+(* ------------------------------------------------------------------ *)
+
+Theorem one_pebble_alone_costs_the_recipe : forall T sp ms M a, length ms = T -> play sp [] ms M [a] ->
+  exists t M', kcost a sp M' t /\ t <= T /\ M' <= M.
+Proof.
+  induction T as [T IH] using lt_wf_ind. intros sp ms M a HT Hp.
+  assert (Hga : good sp [a]) by (eapply play_good; [eassumption|apply good_empty]).
+  assert (Ha1 : 1 <= a) by (destruct Hga as (_ & Hpos & _); apply Hpos; left; reflexivity).
+  assert (HM : M = mcount ms) by (eapply play_mcount; eassumption).
+  assert (Hsp1 : 1 <= sp) by (destruct Hga as (_ & _ & Hl); simpl in Hl; lia).
+  assert (Hne : ms <> []) by (intros ->; inversion Hp).
+  destruct (Nat.eq_dec a 1) as [-> | Ha2].
+  { exists 1, 0. split; [apply kcost_base; destruct sp; [lia|apply cost_one]|].
+    split; [|lia]. destruct ms; [congruence|simpl in HT; lia]. }
+  assert (Hsp2 : 2 <= sp).
+  { destruct (Nat.eq_dec sp 1) as [-> | ]; [|lia]. exfalso.
+    assert (Hr : reaches 1 M a) by (exists [a]; split; [eapply play_reach; eassumption|left; reflexivity]).
+    apply one_pebble_reaches_one_square in Hr. lia. }
+  destruct sp as [|[|p]]; [lia|lia|].
+  (* every move at or below a, or a shorter play *)
+  destruct (lowm_all_or_shorter a ms) as [Hall|Hshort].
+  2:{ pose proof (play_low _ _ _ _ _ a Hp (good_empty _)) as Hl.
+      rewrite lowb_single_low in Hl by lia. change (lowb a []) with (@nil nat) in Hl.
+      destruct (IH (length (lowm a ms)) ltac:(lia) _ _ _ _ eq_refl Hl) as (t & M' & Hk & Ht & HM').
+      pose proof (mcount_lowm_le a ms).
+      exists t, M'. repeat split; try assumption; lia. }
+  destruct (trace_bounded _ _ _ _ _ a Hp Hall (bounded_nil a)) as [Hbd _].
+  pose proof (trace_good _ _ _ _ _ Hp (good_empty _)) as Hgd.
+  rewrite Forall_forall in Hbd, Hgd.
+  (* the board never comes back to empty, or a shorter play *)
+  destruct (in_dec board_eq_dec [] (trace [] ms)) as [Hin|Hnin].
+  { apply in_split in Hin. destruct Hin as (l1 & l2 & Ht).
+    destruct (trace_split _ _ _ _ _ _ _ _ Hp Ht) as (ms1 & ms2 & M1 & M2 & Ems & P1 & P2 & EM & _ & _ & Hne1).
+    assert (Hl1 : length ms2 < T).
+    { rewrite <- HT, Ems, app_length. destruct ms1; [congruence|simpl; lia]. }
+    destruct (IH (length ms2) Hl1 _ _ _ _ eq_refl P2) as (t & M' & Hk & Ht' & HM').
+    exists t, M'. repeat split; try assumption; lia. }
+  (* the lowest pebble: the least m such that every board on the way has a pebble at or below m *)
+  set (Q := fun j => Forall (fun B => lowb j B <> [] \/ B = [a]) (trace [] ms)).
+  assert (Qdec : forall j, {Q j} + {~ Q j}) by (intros j; apply Forall_dec; apply qdec).
+  assert (Qa : Q (a - 1)).
+  { unfold Q. rewrite Forall_forall. intros B HB.
+    destruct (board_eq_dec B [a]) as [E|E]; [right; assumption|left].
+    intros Hnil. apply E.
+    destruct (Hgd B HB) as (Hs & Hpos & _).
+    assert (Hall' : forall x, In x B -> x = a).
+    { intros x Hx. destruct (Nat.eq_dec x a); [assumption|exfalso].
+      assert (Hin' : In x (lowb (a - 1) B)).
+      { apply in_lowb; split; [assumption|]. pose proof (Hbd B HB x Hx). lia. }
+      rewrite Hnil in Hin'. destruct Hin'. }
+    apply sorted_ext; [assumption|repeat constructor|].
+    intros x; split.
+    - intros Hx; left; symmetry; apply Hall'; assumption.
+    - intros [<- | []]. destruct B as [|y l]; [exfalso; apply Hnin; assumption|].
+      left. apply Hall'. left; reflexivity. }
+  assert (Q0 : ~ Q 0).
+  { unfold Q. intros HQ. destruct (trace_first _ _ _ _ Hp Hne) as (l & El). rewrite El in HQ.
+    inversion HQ as [|B l' HB _]; subst. destruct HB as [HB|HB].
+    - apply HB. reflexivity.
+    - injection HB as HB. lia. }
+  destruct (least_true Q Qdec (a - 1) Qa Q0) as (m & Hm & Qm & Qm1).
+  assert (HQm : forall B, In B (trace [] ms) -> lowb m B <> [] \/ B = [a]) by (apply Forall_forall; exact Qm).
+  assert (HE : Exists (fun B => lowb m B = [m]) (trace [] ms)).
+  { destruct (Forall_Exists_dec _ (qdec (m - 1) a) (trace [] ms)) as [HF|HEx]; [contradiction|].
+    apply Exists_exists in HEx. destruct HEx as (B & HB & HnB). apply Exists_exists. exists B. split; [assumption|].
+    destruct (HQm B HB) as [Hl|Hl]; [|exfalso; apply HnB; right; assumption].
+    apply lowb_step; try lia; try assumption.
+    - apply (Hgd B HB).
+    - destruct (board_eq_dec (lowb (m - 1) B) []); [assumption|exfalso; apply HnB; left; assumption]. }
+  destruct (last_such _ (fun B => lowb m B = [m]) (fun B => board_eq_dec (lowb m B) [m]) _ HE)
+    as (l1 & x & l2 & Ht & Hx & Hl2).
+  destruct (trace_split _ _ _ _ _ _ _ _ Hp Ht) as (ms1 & ms2 & M1 & M2 & Ems & P1 & P2 & EM & T1 & T2 & Hne1).
+  assert (Hgx : good (S (S p)) x) by (eapply play_good; [exact P1|apply good_empty]).
+  assert (Hin2 : forall B, In B l2 -> In B (trace [] ms)).
+  { intros B HB. rewrite Ht. apply in_or_app; right; right; assumption. }
+  (* the three plays inside the play *)
+  pose proof (play_low _ _ _ _ _ m P1 (good_empty _)) as L1.
+  change (lowb m []) with (@nil nat) in L1. rewrite Hx in L1.
+  pose proof (play_low _ _ _ _ _ m P2 Hgx) as L2. rewrite Hx in L2.
+  rewrite lowb_single_high in L2 by lia.
+  pose proof (play_high _ _ _ _ _ m Hp (good_empty _)) as Hh.
+  change (highb m []) with (@nil nat) in Hh. rewrite highb_single in Hh by lia.
+  assert (Hhinv : Forall (fun B => length (highb m B) <= S p) (trace [] ms)).
+  { rewrite Forall_forall. intros B HB. destruct (HQm B HB) as [Hl| ->].
+    - pose proof (length_low_high m B). destruct (Hgd B HB) as (_ & _ & Hlen).
+      destruct (lowb m B); [congruence|simpl in *; lia].
+    - rewrite highb_single by lia. simpl. lia. }
+  pose proof (trace_high _ _ _ _ _ m (fun B => length B <= S p) Hp (good_empty _) Hhinv) as TH.
+  change (highb m []) with (@nil nat) in TH.
+  pose proof (play_tight _ (S p) _ _ _ _ Hh TH) as Hh'.
+  assert (Elm : lowm m ms = lowm m ms1 ++ lowm m ms2) by (rewrite Ems; apply lowm_app).
+  pose proof (length_low_high_moves m ms) as HL. rewrite Elm, app_length in HL.
+  pose proof (mcount_low_high m ms) as HMc. rewrite Elm, mcount_app in HMc.
+  assert (Hn1 : 1 <= length (lowm m ms1)) by (eapply play_nonempty; [exact L1|discriminate]).
+  assert (Hn2 : 1 <= length (lowm m ms2)) by (eapply play_nonempty; [exact L2|discriminate]).
+  destruct (IH (length (highm m ms)) ltac:(lia) _ _ _ _ eq_refl Hh') as (t3 & M3 & K3 & Ht3 & HM3).
+  destruct (IH (length (lowm m ms1)) ltac:(lia) _ _ _ _ eq_refl L1) as (t1 & M1' & K1 & Ht1 & HM1).
+  (* a merge among the low moves after the cut *)
+  destruct (Nat.eq_dec (mcount (lowm m ms2)) 0) as [Z2|NZ2].
+  2:{ exists (t1 + t3 + 1), (M1' + S M3). split; [|split; lia].
+      replace a with (m + (a - m)) by lia. apply (kcost_join _ _ _ _ K3 _ _ _ K1). }
+  rewrite Z2 in L2.
+  assert (Hgm : good (S (S p)) [m]) by (eapply play_good; [exact L1|apply good_empty]).
+  pose proof (play_undo _ _ _ _ L2 Hgm) as U2.
+  (* a merge among the low moves before the cut *)
+  destruct (Nat.eq_dec (mcount (lowm m ms1)) 0) as [Z1|NZ1].
+  2:{ assert (Hlu : length (undo (lowm m ms2)) < T) by (rewrite length_undo; lia).
+      destruct (IH _ Hlu _ _ _ _ eq_refl U2) as (t2 & M2' & K2 & Ht2 & HM2).
+      assert (M2' = 0) by lia. subst M2'. apply kcost_zero_inv in K2.
+      rewrite length_undo in Ht2.
+      destruct (kcost_pos _ _ _ _ K1) as [_ Ht1pos].
+      exists (t2 + t3 + 1), (0 + S M3). split; [|split; lia].
+      replace a with (m + (a - m)) by lia. apply (kcost_join _ _ _ _ K3). apply kcost_base; assumption. }
+  (* no merge among the low moves *)
+  assert (M1' = 0) by lia. subst M1'. apply kcost_zero_inv in K1.
+  destruct (Forall_Exists_dec _ (fun B => nonnil_dec (highb m B)) l2) as [HF|HEx].
+  - (* a high pebble is down the whole time after the cut *)
+    assert (Hlinv : Forall (fun B => length (lowb m B) <= S p) (trace x ms2)).
+    { rewrite T2. rewrite Forall_forall in HF |- *. intros B HB. specialize (HF B HB).
+      pose proof (length_low_high m B). destruct (Hgd B (Hin2 B HB)) as (_ & _ & Hlen).
+      destruct (highb m B); [congruence|simpl in *; lia]. }
+    pose proof (trace_low _ _ _ _ _ m (fun B => length B <= S p) P2 Hgx Hlinv) as TL. rewrite Hx in TL.
+    pose proof (play_tight _ (S p) _ _ _ _ L2 TL) as L2'.
+    assert (Hgm' : good (S p) [m]).
+    { destruct Hgm as (A1 & A2 & A3). repeat split; [assumption|assumption|simpl; lia]. }
+    pose proof (play_undo _ _ _ _ L2' Hgm') as U2'.
+    assert (Hlu : length (undo (lowm m ms2)) < T) by (rewrite length_undo; lia).
+    destruct (IH _ Hlu _ _ _ _ eq_refl U2') as (t2 & M2' & K2 & Ht2 & HM2).
+    assert (M2' = 0) by lia. subst M2'. apply kcost_zero_inv in K2. rewrite length_undo in Ht2.
+    exists (t1 + t2 + t3), M3. split; [|split; lia].
+    replace a with (m + (a - m)) by lia. apply (cost_join3 _ _ _ _ K3); assumption.
+  - (* the high squares are empty at some later board: a shorter play *)
+    apply Exists_exists in HEx. destruct HEx as (B & HB & HnB).
+    assert (EB : highb m B = []) by (destruct (highb m B); [reflexivity|exfalso; apply HnB; discriminate]).
+    assert (HBt : In B (trace [] ms)) by (apply Hin2; assumption).
+    apply in_split in HB. destruct HB as (l2a & l2b & El2). rewrite <- T2 in El2.
+    destruct (trace_split _ _ _ _ _ _ _ _ P2 El2)
+      as (ms2a & ms2b & M2a & M2b & Ems2 & P2a & P2b & EM2 & T2a & T2b & Hne2a).
+    pose proof (highb_nil_bounded _ _ EB) as HBb.
+    pose proof (play_app _ _ _ _ _ _ _ _ P1 P2a) as Ppre.
+    pose proof (play_low _ _ _ _ _ m Ppre (good_empty _)) as Lpre.
+    change (lowb m []) with (@nil nat) in Lpre. rewrite (lowb_bounded _ _ HBb) in Lpre.
+    pose proof (play_app _ _ _ _ _ _ _ _ Lpre P2b) as Pnew.
+    assert (HTs : length ms1 + length ms2a + length ms2b = T).
+    { rewrite <- HT, Ems, Ems2, !app_length. lia. }
+    assert (HMs : M = mcount ms1 + mcount ms2a + mcount ms2b).
+    { rewrite HM, Ems, Ems2, !mcount_app. lia. }
+    pose proof (play_mcount _ _ _ _ _ P2b) as EM2b.
+    destruct (lowm_all_or_shorter m (ms1 ++ ms2a)) as [Hlow|Hsh].
+    2:{ assert (Hlt : length (lowm m (ms1 ++ ms2a) ++ ms2b) < T).
+        { rewrite app_length. rewrite app_length in Hsh. lia. }
+        destruct (IH _ Hlt _ _ _ _ eq_refl Pnew) as (t & M' & Hk & Ht' & HM').
+        pose proof (mcount_lowm_le m (ms1 ++ ms2a)) as Hle. rewrite mcount_app in Hle.
+        exists t, M'. split; [assumption|split; lia]. }
+    apply Forall_app in Hlow. destruct Hlow as [Hlow1 Hlow2a].
+    destruct (trace_bounded _ _ _ _ _ m P1 Hlow1 (bounded_nil m)) as [_ Hxb].
+    assert (Ex : x = [m]) by (rewrite <- Hx; symmetry; apply lowb_bounded; assumption).
+    subst x.
+    (* the move out of [m] *)
+    destruct ms2a as [|mo ms2a']; [congruence|].
+    destruct (play_cons_inv _ _ _ _ _ _ P2a) as (c2 & w2 & M0 & Hmo & P2a' & EM0).
+    assert (Hc2 : In c2 l2).
+    { rewrite <- T2, Ems2. simpl. left. symmetry. eapply mstep_exec; eassumption. }
+    assert (Hc2ne : c2 <> []).
+    { intros ->. destruct (HQm [] (Hin2 _ Hc2)) as [H|H]; [apply H; reflexivity|discriminate]. }
+    pose proof (Forall_inv Hlow2a) as Hsqo.
+    destruct (move_out_of_single _ _ _ _ _ Hmo Hsqo Hc2ne) as [Hm2 Ec2]. subst c2.
+    (* the move into [m] *)
+    destruct (exists_last Hne1) as (ms1' & mi & Ems1). subst ms1.
+    destruct (play_split _ _ _ _ _ _ P1) as (Ma & Mb & c0 & P1a & P1b & EMab).
+    apply play_single_inv in P1b.
+    apply Forall_app in Hlow1. destruct Hlow1 as [Hlow1' Hlowi].
+    pose proof (Forall_inv Hlowi) as Hsqi.
+    assert (Hgc0 : good (S (S p)) c0) by (eapply play_good; [exact P1a|apply good_empty]).
+    assert (Mb = 0).
+    { pose proof (play_mcount _ _ _ _ _ P1) as E. rewrite (lowm_id _ _ (proj2 (Forall_app _ _ _) (conj Hlow1' Hlowi))) in Z1.
+      lia. }
+    subst Mb.
+    pose proof (move_into_single _ _ _ _ P1b Hgc0 Hsqi Hm2) as Ec0. subst c0.
+    pose proof (play_app _ _ _ _ _ _ _ _ P1a (play_app _ _ _ _ _ _ _ _ P2a' P2b)) as Pcut.
+    assert (Hlt : length (ms1' ++ ms2a' ++ ms2b) < T).
+    { rewrite !app_length. rewrite !app_length in HTs. simpl in HTs. lia. }
+    destruct (IH _ Hlt _ _ _ _ eq_refl Pcut) as (t & M' & Hk & Ht' & HM').
+    pose proof (play_mcount _ _ _ _ _ P1a) as EMa. pose proof (play_mcount _ _ _ _ _ P2a') as EM0'.
+    rewrite !mcount_app in HMs. simpl in HMs.
+    exists t, M'. split; [assumption|split; [lia|]].
+    assert (mcount (mo :: ms2a') = w2 + mcount ms2a') by (eapply mstep_mcount; eassumption).
+    lia.
+Qed.
+
+Lemma hcost_inv : forall n p M t, hcost n p M t ->
+  exists a r p' u v, n = a + r /\ p = S p' /\ t = u + v /\ kcost a (S p') M u /\ hold r p' v.
+Proof.
+  intros n p M t H. inversion H as [a r p' M' u v Hk Hh]; subst.
+  exists a, r, p', u, v. repeat split; assumption.
+Qed.
+
+(* ------------------------------------------------------------------ *)
+(* The floor for holding a square.                                     *)
+(* ------------------------------------------------------------------ *)
+
+Theorem holding_a_square_costs_the_recipe : forall T sp ms M c' n,
+  length ms = T -> play sp [] ms M c' -> In n c' ->
+  exists t M', hcost n sp M' t /\ t <= T /\ M' <= M.
+Proof.
+  induction T as [T IH] using lt_wf_ind. intros sp ms M c' n HT Hp Hn.
+  assert (Hgc : good sp c') by (eapply play_good; [eassumption|apply good_empty]).
+  assert (Hn1 : 1 <= n) by (destruct Hgc as (_ & Hpos & _); apply Hpos; assumption).
+  assert (HM : M = mcount ms) by (eapply play_mcount; eassumption).
+  assert (Hne : ms <> []).
+  { intros ->. inversion Hp as [c E1 E2 E3|]; subst. destruct Hn. }
+  assert (Hsp1 : 1 <= sp).
+  { destruct Hgc as (_ & _ & Hl). destruct c'; [destruct Hn|simpl in Hl; lia]. }
+  destruct sp as [|p]; [lia|].
+  destruct (lowm_all_or_shorter n ms) as [Hall|Hshort].
+  2:{ pose proof (play_low _ _ _ _ _ n Hp (good_empty _)) as Hl. change (lowb n []) with (@nil nat) in Hl.
+      assert (Hn' : In n (lowb n c')) by (apply in_lowb; split; [assumption|lia]).
+      destruct (IH (length (lowm n ms)) ltac:(lia) _ _ _ _ _ eq_refl Hl Hn') as (t & M' & Hk & Ht & HM').
+      pose proof (mcount_lowm_le n ms).
+      exists t, M'. repeat split; try assumption; lia. }
+  destruct (trace_bounded _ _ _ _ _ n Hp Hall (bounded_nil n)) as [Hbd _].
+  pose proof (trace_good _ _ _ _ _ Hp (good_empty _)) as Hgd.
+  rewrite Forall_forall in Hbd, Hgd.
+  set (Q := fun j => Forall (fun B => B = [] \/ lowb j B <> []) (trace [] ms)).
+  assert (Qdec : forall j, {Q j} + {~ Q j}) by (intros j; apply Forall_dec; apply hdec).
+  assert (Qn : Q n).
+  { unfold Q. rewrite Forall_forall. intros B HB. destruct B as [|y l]; [left; reflexivity|right].
+    rewrite (lowb_bounded _ _ (Hbd _ HB)). discriminate. }
+  assert (Q0 : ~ Q 0).
+  { unfold Q. rewrite Forall_forall. intros HQ.
+    pose proof (trace_last _ _ _ _ _ Hp Hne) as Hlast. destruct (HQ _ Hlast) as [E|E].
+    - rewrite E in Hn. destruct Hn.
+    - apply E. destruct (lowb 0 c') as [|y l] eqn:El; [reflexivity|exfalso].
+      assert (Hy : In y (lowb 0 c')) by (rewrite El; left; reflexivity).
+      apply in_lowb in Hy. destruct Hy as [Hy1 Hy2]. destruct Hgc as (_ & Hpos & _).
+      specialize (Hpos _ Hy1). lia. }
+  destruct (least_true Q Qdec n Qn Q0) as (m & Hm & Qm & Qm1).
+  assert (HQm : forall B, In B (trace [] ms) -> B = [] \/ lowb m B <> []) by (apply Forall_forall; exact Qm).
+  assert (HE : exists B, In B (trace [] ms) /\ lowb m B = [m]).
+  { destruct (Forall_Exists_dec _ (hdec (m - 1)) (trace [] ms)) as [HF|HEx]; [contradiction|].
+    apply Exists_exists in HEx. destruct HEx as (B & HB & HnB). exists B. split; [assumption|].
+    destruct (HQm B HB) as [Hl|Hl]; [exfalso; apply HnB; left; assumption|].
+    apply lowb_step; try lia; try assumption.
+    - apply (Hgd B HB).
+    - destruct (board_eq_dec (lowb (m - 1) B) []); [assumption|exfalso; apply HnB; right; assumption]. }
+  destruct HE as (x & Hxin & Hx).
+  apply in_split in Hxin. destruct Hxin as (l1 & l2 & Ht).
+  destruct (trace_split _ _ _ _ _ _ _ _ Hp Ht) as (ms1 & ms2 & M1 & M2 & Ems & P1 & P2 & EM & T1 & T2 & Hne1).
+  pose proof (play_low _ _ _ _ _ m P1 (good_empty _)) as L1.
+  change (lowb m []) with (@nil nat) in L1. rewrite Hx in L1.
+  pose proof (play_high _ _ _ _ _ m Hp (good_empty _)) as Hh. change (highb m []) with (@nil nat) in Hh.
+  assert (Hhinv : Forall (fun B => length (highb m B) <= p) (trace [] ms)).
+  { rewrite Forall_forall. intros B HB. destruct (HQm B HB) as [E|Hl].
+    - rewrite E. simpl. lia.
+    - pose proof (length_low_high m B). destruct (Hgd B HB) as (_ & _ & Hlen).
+      destruct (lowb m B); [congruence|simpl in *; lia]. }
+  pose proof (trace_high _ _ _ _ _ m (fun B => length B <= p) Hp (good_empty _) Hhinv) as TH.
+  change (highb m []) with (@nil nat) in TH.
+  pose proof (play_tight _ p _ _ _ _ Hh TH) as Hh'.
+  assert (Elm : lowm m ms = lowm m ms1 ++ lowm m ms2) by (rewrite Ems; apply lowm_app).
+  pose proof (length_low_high_moves m ms) as HL. rewrite Elm, app_length in HL.
+  pose proof (mcount_low_high m ms) as HMc. rewrite Elm, mcount_app in HMc.
+  assert (Hn1' : 1 <= length (lowm m ms1)) by (eapply play_nonempty; [exact L1|discriminate]).
+  destruct (one_pebble_alone_costs_the_recipe _ _ _ _ _ eq_refl L1) as (t1 & M1' & K1 & Ht1 & HM1).
+  destruct (Nat.eq_dec m n) as [Emn|Hmn].
+  - rewrite Emn in *. exists (t1 + 0), M1'. split; [|split; lia].
+    eapply hcost_eq; [apply (hcost_split _ _ _ _ _ _ K1 (hold_zero p))|lia|lia|lia].
+  - assert (Hnh : In (n - m) (highb m c')).
+    { apply in_highb; split; [lia|]. replace (n - m + m) with n by lia. assumption. }
+    destruct (IH (length (highm m ms)) ltac:(lia) _ _ _ _ _ eq_refl Hh' Hnh) as (t3 & M3 & K3 & Ht3 & HM3).
+    destruct (hcost_inv _ _ _ _ K3) as (a' & r & p' & u & v & En & Ep & Et & Ka & Hr).
+    rewrite Ep in *.
+    exists (t1 + u + v), (M1' + M3). split; [|split; lia].
+    eapply hcost_eq; [apply (absorb _ _ _ _ Ka p' m M1' t1 r v eq_refl K1 Hr)|lia|lia|lia].
+Qed.
+
+(* ------------------------------------------------------------------ *)
+(* Part 15. The time law between the walls: the recipe can be played.  *)
+(* ------------------------------------------------------------------ *)
+
+Definition upb (b : nat) (c : list nat) : list nat := map (fun x => x + b) c.
+
+Definition upm1 (b : nat) (m : move) : move :=
+  match m with
+  | Place k => Place (k + b)
+  | Unplace k => Unplace (k + b)
+  | Merge k => Merge (k + b)
+  end.
+
+Lemma in_upb : forall b c y, In y (upb b c) <-> exists x, In x c /\ y = x + b.
+Proof.
+  intros b c y; unfold upb; rewrite in_map_iff; split.
+  - intros (x & E & Hx); exists x; split; [assumption|lia].
+  - intros (x & Hx & E); exists x; split; [lia|assumption].
+Qed.
+
+Lemma upb_ins : forall b k c, upb b (ins k c) = ins (k + b) (upb b c).
+Proof.
+  intros b k c; induction c as [|x r IH]; [reflexivity|].
+  simpl. destruct (Nat.ltb_spec k x); destruct (Nat.ltb_spec (k + b) (x + b)); try lia; [reflexivity|].
+  destruct (Nat.eqb_spec k x); destruct (Nat.eqb_spec (k + b) (x + b)); try lia; [reflexivity|].
+  simpl. rewrite IH. reflexivity.
+Qed.
+
+Lemma upb_del : forall b k c, upb b (del k c) = del (k + b) (upb b c).
+Proof.
+  intros b k c; unfold del; induction c as [|x r IH]; [reflexivity|].
+  simpl. destruct (Nat.eqb_spec x k); destruct (Nat.eqb_spec (x + b) (k + b)); try lia; simpl; rewrite IH; reflexivity.
+Qed.
+
+Lemma ins_above_head : forall b k l, 1 <= k -> ins (k + b) (b :: l) = b :: ins (k + b) l.
+Proof.
+  intros b k l Hk; simpl.
+  destruct (Nat.ltb_spec (k + b) b); [lia|]. destruct (Nat.eqb_spec (k + b) b); [lia|reflexivity].
+Qed.
+
+Lemma del_above_head : forall b k l, 1 <= k -> del (k + b) (b :: l) = b :: del (k + b) l.
+Proof.
+  intros b k l Hk; unfold del; simpl. destruct (Nat.eqb_spec b (k + b)); [lia|reflexivity].
+Qed.
+
+(* A play, moved up to sit on a pebble at b. *)
+Lemma mstep_above : forall q c m c1 w b, mstep q c m c1 w -> good q c -> 1 <= b ->
+  mstep (S q) (b :: upb b c) (upm1 b m) (b :: upb b c1) w.
+Proof.
+  intros q c m c1 w b H [Hs [Hpos Hlen]] Hb.
+  destruct H as [c k Hk1 Hn Hpr Hl|c k Hin Hpr|c k Hin Hk2 Hn]; simpl.
+  - apply mstep_place_eq.
+    + lia.
+    + intros [E|E]; [lia|]. apply in_upb in E. destruct E as (x & Hx & E).
+      replace x with k in Hx by lia. contradiction.
+    + right. destruct Hpr as [->|Hpr]; [left; lia|right].
+      apply in_upb. exists (k - 1). split; [assumption|lia].
+    + simpl. unfold upb. rewrite map_length. lia.
+    + rewrite upb_ins. symmetry. apply ins_above_head. assumption.
+  - pose proof (Hpos k Hin) as Hk1.
+    apply mstep_unplace_eq.
+    + right. apply in_upb. exists k. split; [assumption|reflexivity].
+    + right. destruct Hpr as [->|Hpr]; [left; lia|right].
+      apply in_upb. exists (k - 1). split; [assumption|lia].
+    + rewrite upb_del. symmetry. apply del_above_head. assumption.
+  - apply mstep_merge_eq.
+    + right. apply in_upb. exists k. split; [assumption|reflexivity].
+    + lia.
+    + intros [E|E]; [lia|]. apply in_upb in E. destruct E as (x & Hx & E).
+      replace x with (k - 1) in Hx by lia. contradiction.
+    + rewrite upb_del. symmetry. apply del_above_head. lia.
+Qed.
+
+Lemma play_above : forall q c ms M c' b, play q c ms M c' -> good q c -> 1 <= b ->
+  play (S q) (b :: upb b c) (map (upm1 b) ms) M (b :: upb b c').
+Proof.
+  intros q c ms M c' b H; induction H as [c|c m c1 w ms M c2 Hm Hp IH]; intros Hg Hb; simpl; [constructor|].
+  econstructor; [apply mstep_above; eassumption|].
+  apply IH; [eapply mstep_good; eassumption|assumption].
+Qed.
+
+(* A merge-free play, carried out under a pebble a that it never reaches. *)
+Lemma play_under : forall p c ms M c' a, play p c ms M c' -> M = 0 -> good p c ->
+  Forall (fun m => sq m < a) ms -> (forall x, In x c -> x < a) ->
+  play (S p) (c ++ [a]) ms 0 (c' ++ [a]).
+Proof.
+  intros p c ms M c' a H; induction H as [c|c m c1 w ms M c2 Hm Hp IH]; intros HM Hg HF Hc; [constructor|].
+  assert (Hw : w = 0) by lia. assert (HM0 : M = 0) by lia.
+  inversion HF as [|m' l Hsq HF']; subst.
+  assert (Hc1 : forall x, In x c1 -> x < a).
+  { destruct Hm; simpl in Hsq; intros x Hx.
+    - apply in_ins in Hx; destruct Hx as [->|Hx]; [assumption|apply Hc; assumption].
+    - apply in_del in Hx; apply Hc; tauto.
+    - apply in_del in Hx; apply Hc; tauto. }
+  apply (play_cons (S p) (c ++ [a]) m (c1 ++ [a]) 0 ms 0 (c2 ++ [a])).
+  - apply (mstep_under_a_pebble _ _ _ _ _ a Hm eq_refl Hc Hc1).
+  - apply IH; [reflexivity|eapply mstep_good; eassumption|assumption|assumption].
+Qed.
+
+Lemma sq_inv_move : forall m, sq (inv_move m) = sq m.
+Proof. intros [k|k|k]; reflexivity. Qed.
+
+Lemma Forall_undo : forall (j : nat) ms, Forall (fun m => sq m <= j) ms -> Forall (fun m => sq m <= j) (undo ms).
+Proof.
+  intros j ms H. rewrite Forall_forall in *. intros m Hm. unfold undo in Hm.
+  apply in_rev in Hm. apply in_map_iff in Hm. destruct Hm as (m0 & <- & Hm0).
+  rewrite sq_inv_move. apply H; assumption.
+Qed.
+
+Lemma sq_upm1 : forall b m, sq (upm1 b m) = sq m + b.
+Proof. intros b [k|k|k]; reflexivity. Qed.
+
+Lemma del_head : forall a b, a <> b -> del a [a; b] = [b].
+Proof.
+  intros a b H; unfold del; simpl. rewrite Nat.eqb_refl. simpl.
+  destruct (Nat.eqb_spec b a); [congruence|reflexivity].
+Qed.
+
+Theorem the_recipe_can_be_played : forall n p t, cost n p t ->
+  exists ms, play p [] ms 0 [n] /\ length ms = t /\ Forall (fun m => sq m <= n) ms.
+Proof.
+  intros n p t H; induction H as [p|m g p t1 t2 t3 H1 IH1 H2 IH2 H3 IH3].
+  - exists [Place 1]. split; [|split; [reflexivity|repeat constructor]].
+    apply play_one. apply mstep_place_eq; [lia|intros []|left; reflexivity|simpl; lia|reflexivity].
+  - destruct IH1 as (ms1 & P1 & L1 & F1). destruct IH2 as (ms2 & P2 & L2 & F2).
+    destruct IH3 as (ms3 & P3 & L3 & F3).
+    destruct (cost_pos _ _ _ H1) as (Hm1 & _ & _). destruct (cost_pos _ _ _ H3) as (Hg1 & _ & _).
+    pose proof (play_above _ _ _ _ _ m P3 (good_empty _) Hm1) as PA. simpl in PA.
+    pose proof (play_undo _ _ _ _ P2 (good_empty _)) as PU.
+    assert (Hgm : good (S p) [m]) by (eapply play_good; [exact P2|apply good_empty]).
+    assert (FU : Forall (fun mv => sq mv < g + m) (undo ms2)).
+    { pose proof (Forall_undo _ _ F2) as FU. rewrite Forall_forall in *. intros mv Hmv. specialize (FU mv Hmv). lia. }
+    assert (Hlt : forall x, In x [m] -> x < g + m) by (intros x [<- | []]; lia).
+    pose proof (play_under _ _ _ _ _ (g + m) PU eq_refl Hgm FU Hlt) as PD. simpl in PD.
+    exists (ms1 ++ map (upm1 m) ms3 ++ undo ms2). split; [|split].
+    + replace (m + g) with (g + m) by lia.
+      eapply play_app_zero; [exact P1|]. eapply play_app_zero; [exact PA|exact PD].
+    + rewrite !app_length, map_length, length_undo. lia.
+    + apply Forall_app; split; [|apply Forall_app; split].
+      * rewrite Forall_forall in *. intros mv Hmv. specialize (F1 mv Hmv). lia.
+      * rewrite Forall_forall in *. intros mv Hmv. apply in_map_iff in Hmv. destruct Hmv as (m0 & <- & Hm0).
+        rewrite sq_upm1. specialize (F3 m0 Hm0). lia.
+      * rewrite Forall_forall in *. intros mv Hmv. specialize (FU mv Hmv). lia.
+Qed.
+
+Theorem the_hold_recipe_can_be_played : forall r p t, hold r p t ->
+  exists ms c', play p [] ms 0 c' /\ length ms = t /\ (r = 0 \/ In r c').
+Proof.
+  intros r p t H; induction H as [p|m r p t1 t2 Hc Hh IH].
+  - exists [], []. split; [constructor|split; [reflexivity|left; reflexivity]].
+  - destruct (the_recipe_can_be_played _ _ _ Hc) as (ms1 & P1 & L1 & _).
+    destruct IH as (ms2 & c2 & P2 & L2 & Hr).
+    destruct (cost_pos _ _ _ Hc) as (Hm1 & _ & _).
+    pose proof (play_above _ _ _ _ _ m P2 (good_empty _) Hm1) as PA. simpl in PA.
+    exists (ms1 ++ map (upm1 m) ms2), (m :: upb m c2). split; [|split].
+    + eapply play_app_zero; [exact P1|exact PA].
+    + rewrite app_length, map_length. lia.
+    + right. destruct Hr as [-> | Hr]; [left; lia|right].
+      apply in_upb. exists r. split; [assumption|lia].
+Qed.
+
+Theorem the_merge_recipe_can_be_played : forall a p M t, kcost a p M t ->
+  exists ms M', play p [] ms M' [a] /\ length ms = t /\ M' <= M.
+Proof.
+  intros a p M t H; induction H as [a p t Hc|a g p M t1 t2 Hk IH Hc].
+  - destruct (the_recipe_can_be_played _ _ _ Hc) as (ms & P & L & _).
+    exists ms, 0. repeat split; [assumption|assumption|lia].
+  - destruct IH as (ms1 & M1 & P1 & L1 & HM1).
+    destruct (the_recipe_can_be_played _ _ _ Hc) as (ms2 & P2 & L2 & _).
+    destruct (kcost_pos _ _ _ _ Hk) as [Ha1 _]. destruct (cost_pos _ _ _ Hc) as (Hg1 & _ & _).
+    pose proof (play_above _ _ _ _ _ a P2 (good_empty _) Ha1) as PA. simpl in PA.
+    destruct (Nat.eq_dec a 1) as [-> | Ha].
+    + exists (ms1 ++ map (upm1 1) ms2 ++ [Unplace 1]), (M1 + (0 + 0)). split; [|split].
+      * eapply play_app; [exact P1|]. eapply play_app; [exact PA|].
+        apply play_one. apply mstep_unplace_eq; [left; reflexivity|left; reflexivity|].
+        rewrite del_head by lia. f_equal. lia.
+      * rewrite !app_length, map_length. simpl. lia.
+      * lia.
+    + exists (ms1 ++ map (upm1 a) ms2 ++ [Merge a]), (M1 + (0 + 1)). split; [|split].
+      * eapply play_app; [exact P1|]. eapply play_app; [exact PA|].
+        apply play_one. apply mstep_merge_eq; [left; reflexivity|lia| |].
+        -- intros [E|[E|[]]]; lia.
+        -- rewrite del_head by lia. f_equal. lia.
+      * rewrite !app_length, map_length. simpl. lia.
+      * lia.
+Qed.
+
+Theorem the_toll_recipe_can_be_played : forall n p M t, hcost n p M t ->
+  exists ms M' c', play p [] ms M' c' /\ In n c' /\ length ms = t /\ M' <= M.
+Proof.
+  intros n p M t H; destruct H as [a r p M t1 t2 Hk Hh].
+  destruct (the_merge_recipe_can_be_played _ _ _ _ Hk) as (ms1 & M1 & P1 & L1 & HM1).
+  destruct (the_hold_recipe_can_be_played _ _ _ Hh) as (ms2 & c2 & P2 & L2 & Hr).
+  destruct (kcost_pos _ _ _ _ Hk) as [Ha1 _].
+  pose proof (play_above _ _ _ _ _ a P2 (good_empty _) Ha1) as PA. simpl in PA.
+  exists (ms1 ++ map (upm1 a) ms2), (M1 + 0), (a :: upb a c2). split; [|split; [|split]].
+  - eapply play_app; [exact P1|exact PA].
+  - destruct Hr as [-> | Hr]; [left; lia|right]. apply in_upb. exists r. split; [assumption|lia].
+  - rewrite app_length, map_length. lia.
+  - lia.
+Qed.
+
+(* ------------------------------------------------------------------ *)
+(* The time law between the walls, in one statement.                   *)
+(* ------------------------------------------------------------------ *)
+
+Theorem time_space_merge_law : forall sp M n,
+  (forall ms M0 c', play sp [] ms M0 c' -> M0 <= M -> In n c' ->
+     exists t M', hcost n sp M' t /\ M' <= M /\ t <= length ms) /\
+  (forall t M', hcost n sp M' t -> M' <= M ->
+     exists ms M0 c', play sp [] ms M0 c' /\ M0 <= M /\ In n c' /\ length ms = t).
+Proof.
+  intros sp M n; split.
+  - intros ms M0 c' Hp HM Hn.
+    destruct (holding_a_square_costs_the_recipe _ _ _ _ _ _ eq_refl Hp Hn) as (t & M' & Hk & Ht & HM').
+    exists t, M'. repeat split; [assumption|lia|assumption].
+  - intros t M' Hk HM.
+    destruct (the_toll_recipe_can_be_played _ _ _ _ Hk) as (ms & M0 & c' & Hp & Hn & Hl & HM0).
+    exists ms, M0, c'. repeat split; [assumption|lia|assumption|assumption].
+Qed.
+
+(* Knill's theorem: one pebble alone on square n, no merges. *)
+Theorem knill_recursion : forall sp n,
+  (forall ms, play sp [] ms 0 [n] -> exists t, cost n sp t /\ t <= length ms) /\
+  (forall t, cost n sp t -> exists ms, play sp [] ms 0 [n] /\ length ms = t).
+Proof.
+  intros sp n; split.
+  - intros ms Hp.
+    destruct (one_pebble_alone_costs_the_recipe _ _ _ _ _ eq_refl Hp) as (t & M' & Hk & Ht & HM').
+    assert (M' = 0) by lia. subst M'. exists t. split; [apply kcost_zero_inv; assumption|assumption].
+  - intros t Hc. destruct (the_recipe_can_be_played _ _ _ Hc) as (ms & P & L & _).
+    exists ms. split; assumption.
+Qed.
+
+(* With no merges the bill for holding a square is the merge-free one. *)
+Lemma hcost_zero_hold : forall n p t, hcost n p 0 t <-> (1 <= n /\ hold n p t).
+Proof.
+  intros n p t; split.
+  - intros H. destruct (hcost_inv _ _ _ _ H) as (a & r & p' & u & v & -> & -> & -> & Hk & Hh).
+    apply kcost_zero_inv in Hk. destruct (cost_pos _ _ _ Hk) as (Ha & _ & _).
+    split; [lia|apply hold_split; assumption].
+  - intros [Hn H]. inversion H as [p0|m r p0 t1 t2 Hc Hh]; subst; [lia|].
+    apply hcost_split; [apply kcost_base; assumption|assumption].
+Qed.
+
+(* ------------------------------------------------------------------ *)
+(* Part 16. The projection proposition.                                *)
 (* The game on a finite directed acyclic graph given by predecessor    *)
 (* lists.  Sources (nodes with no predecessor) are held for free and   *)
 (* never stored.  A directed path of non-source nodes v_1, ..., v_N    *)
@@ -2539,6 +3721,20 @@ Proof.
   exact (space_merge_wall_within_budget sp M M' j Hsp HM' R).
 Qed.
 
+(* A graph play that ends holding v_j pays at least the strip's bill for
+   square j. *)
+Theorem a_path_inherits_the_time_law : forall sp ms M C' j,
+  gplay sp [] ms M C' -> 1 <= j <= length path -> In (nth (j - 1) path 0) C' ->
+  exists t M', hcost j sp M' t /\ M' <= M /\ t <= length ms.
+Proof.
+  intros sp ms M C' j H Hj Hin.
+  destruct (a_path_plays_the_strip _ _ _ _ _ H (NoDup_nil _)) as [pms [M' [P [HM HL]]]].
+  rewrite proj_empty in P.
+  assert (Hin' : In j (proj C')) by (apply in_proj; auto).
+  destruct (holding_a_square_costs_the_recipe _ _ _ _ _ _ eq_refl P Hin') as (t & M'' & Hk & Ht & HM'').
+  exists t, M''. repeat split; [assumption|lia|lia].
+Qed.
+
 End Projection.
 
 (* ------------------------------------------------------------------ *)
@@ -2593,3 +3789,13 @@ Print Assumptions a_path_inherits_the_merge_wall.
 Print Assumptions a_path_inherits_the_time_floor.
 Print Assumptions a_path_inherits_the_three_pebble_wall.
 Print Assumptions a_path_inherits_the_wall.
+Print Assumptions one_pebble_alone_costs_the_recipe.
+Print Assumptions holding_a_square_costs_the_recipe.
+Print Assumptions the_recipe_can_be_played.
+Print Assumptions the_hold_recipe_can_be_played.
+Print Assumptions the_merge_recipe_can_be_played.
+Print Assumptions the_toll_recipe_can_be_played.
+Print Assumptions time_space_merge_law.
+Print Assumptions knill_recursion.
+Print Assumptions hcost_zero_hold.
+Print Assumptions a_path_inherits_the_time_law.
