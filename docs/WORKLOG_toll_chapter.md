@@ -73,7 +73,7 @@ Commit on branch `ccr-56ab2f4d-9tpsxv` and push. Update "Status" here before end
       pebble whose left neighbour is present never raises sigma_W (the lowest-number lemma, true in
       every tested case; proved when the neighbour is removed later in the optimal order, the other
       case under study).
-- [~] Phase 1c (delegated to a background Coq agent, output in the scratchpad coq/ directory).
+- [x] Phase 1c. `monograph/checks/ch22_toll.v` (1,504 lines, standard library only, 27 Print Assumptions all closed): the game as an inductive relation; the strategy for every S and M (`space_merge_lower_bound`); the time floor (`time_lower_bound`); the linear-time ceiling for every S and M by a potential, frontier plus tri(S minus stuck pebbles) minus the final run, which a merge raises by at most S - 1 (`linear_time_ceiling`), and the schedule (`linear_time_schedule`, `linear_time_law`); the exact space-merge law for two, three and four pennies by a checked closed certificate (`space_merge_upper_bound_by_certificate`, `space_merge_law_*_pebbles`). Missing in Coq: the general ceiling of the space-merge law (depends on the unplace lemma) and the path projection (requested from the agent).
 - [~] Phase 1b remainder (the unplace lemma) delegated to a background proof agent; the three-construction case split (x first and shift; x first with the first costly chain pebble moved to x's slot; the right neighbour inherits x's slot) covers every optimal order for S = 4 (22,947 cases) and S = 5 (148,052 cases).
 - [ ] Phase 1c. Coq proof of the law (both directions) in `monograph/checks/ch22_toll.v`,
       and the Python check `ch22_toll.py`.
