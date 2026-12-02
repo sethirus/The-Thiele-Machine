@@ -149,6 +149,10 @@ sentence must be corrected accordingly (phase 6).
   counts are tabulated too for comparison.
 - The chapter is inserted as chapter 22 and the ledger renumbered to 23.
 
+## Close-out bookkeeping
+
+The hourly task now carries the close-out procedure. Attempts on HC' launched since 10:00 UTC: 0 (the fourth agent was launched at 09:29 UTC with the sharpened brief: the hard optimal order has the rigid shape l_1, ..., l_k, r, x; prove that x, l_1, ..., l_k, r costs no more, using optimality against alternative orders and the hardness inequalities; false without optimality). Fully proved wording to restore if HC' is proved: chapter sentence 'the math spec shows the credit never has to grow either'; T3 kind 'shown; the strategy for every S and M, the ceiling argued in the math spec through the credit certificate, proved in Coq for up to four pennies and checked by search for up to six'; T5 kind 'argued in the math spec; all three facts checked by machine on every configuration with up to six pennies on a short strip'.
+
 ## Session state
 
 At 09:14 UTC: served model claude-fable-5-1; five-hour window at 45 percent and rising about half a percent a minute while two Opus proof agents run (they draw on the same account window; it resets at about 12:58 UTC); seven-day window at 22 percent; this session's context at 82 percent of its window, so a summary may replace the conversation and this file is the record. Rule for the next turn: if the five-hour window passes 85 percent, stop the proof agents (TaskStop) and keep the remaining budget for the close-out: final rebuild, final commit, disable the scheduled task, recap. The close-out itself needs little.
