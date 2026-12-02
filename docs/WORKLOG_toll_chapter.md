@@ -74,10 +74,8 @@ Commit on branch `ccr-56ab2f4d-9tpsxv` and push. Update "Status" here before end
       every tested case; proved when the neighbour is removed later in the optimal order, the other
       case under study).
 - [x] Phase 1c. `monograph/checks/ch22_toll.v` (1,504 lines, standard library only, 27 Print Assumptions all closed): the game as an inductive relation; the strategy for every S and M (`space_merge_lower_bound`); the time floor (`time_lower_bound`); the linear-time ceiling for every S and M by a potential, frontier plus tri(S minus stuck pebbles) minus the final run, which a merge raises by at most S - 1 (`linear_time_ceiling`), and the schedule (`linear_time_schedule`, `linear_time_law`); the exact space-merge law for two, three and four pennies by a checked closed certificate (`space_merge_upper_bound_by_certificate`, `space_merge_law_*_pebbles`). Missing in Coq: the general ceiling of the space-merge law (depends on the unplace lemma) and the path projection (requested from the agent).
-- [~] Phase 1b remainder (the unplace lemma) delegated to a background proof agent; the three-construction case split (x first and shift; x first with the first costly chain pebble moved to x's slot; the right neighbour inherits x's slot) covers every optimal order for S = 4 (22,947 cases) and S = 5 (148,052 cases).
-- [ ] Phase 1c. Coq proof of the law (both directions) in `monograph/checks/ch22_toll.v`,
-      and the Python check `ch22_toll.py`.
-- [~] Phase 2. Time. Exact tables T_min(N, S, M) (moves = placements + removals, a merge is a
+- [~] Phase 1b remainder (the unplace lemma, fact (c) of the spec) delegated to a background proof agent; the three-construction case split (x first and shift; x first with the first costly chain pebble moved to x's slot; the right neighbour inherits x's slot) covers every optimal order for S = 4 (22,947 cases) and S = 5 (148,052 cases).
+- [x] Phase 2. Time (the staircase between the walls stays found by search). Exact tables T_min(N, S, M) (moves = placements + removals, a merge is a
       removal) computed by breadth-first search in C for S <= 5 (all M up to the cap) and S = 6
       (M <= 1, 128-bit masks). Structure: T_min is piecewise linear in N with per-square costs
       2, 4, 6, ..., 2(S-1). Found and proved on paper: T >= 2N - S always (N placements, N - S
@@ -92,7 +90,7 @@ Commit on branch `ccr-56ab2f4d-9tpsxv` and push. Update "Status" here before end
       M >= ceil((N - S(S+1)/2)/(S-1)) merges, one merge per S - 1 steps asymptotically; with
       S ~ sqrt(2N) pebbles none. The zone ends for higher paces are tabulated (end of pace 4:
       C(S+1,3) + S + (C(S-1,2)+1) M for S = 4, 5, 6) and left as found by search, not proved.
-- [~] Phase 3. Graphs. Projection lemma (proved on paper): a play on any dependency graph with a
+- [x] Phase 3. Graphs (projection proved in Coq: a_path_plays_the_strip and its corollaries). Projection lemma (proved on paper): a play on any dependency graph with a
       directed path of N steps, read on that path alone, is a play of the chain game with no more
       pebbles and no more merges, so both chain laws bound every computation with a long dependency
       path (hash chains, iterated maps, counters). Search on the 8-point FFT (24 internal nodes) and
@@ -102,8 +100,6 @@ Commit on branch `ccr-56ab2f4d-9tpsxv` and push. Update "Status" here before end
       Energy: Demaine, Lynch, Mirano and Tyagi charge the bits an instruction destroys; a merge of a
       w-bit register destroys w bits, so the chain laws give w times the least merges, and under
       chapter 20's premise kT ln 2 per bit.
-- [ ] Phase 3. FFT and sorting network / hash chain applications; energy floor under the
-      chapter 20 premise.
 - [x] Phase 4a. Chapter written and inserted after chapter 21 as chapter 22 (`\section{Time, space and the toll}`), with the penny-strip figure `monograph/figs/ch22-pennies.tex`; the book builds (one pass, 417 pages).
 - [~] Phase 4b. Math-spec section inserted before the ledger section and building (64 pages); drafted from `chapter/spec22.tex`: the game, the wall with marks (strategy and ceiling by the credit certificate, with fact (c), unplacing beside a held square never raises the credit, awaiting its proof), Turing's pace, the wall at that pace with the gap proof and the schedule, the projection to any graph, energy. Fact (c)'s proof is the one open item, marked `%% LEMMA C PROOF` in the spec source.
 - [~] Phase 5. Renumbering done (ledger is chapter 23 everywhere; its checks are `ch23_*`); README and THIELE_MACHINE.txt bullets, bibliography entries (Knill, Kralovic, Li-Tromp-Vitanyi, Thumann-Soloveichik, Yokoyama), prior-work row, credits item, conditions appendix item and vocabulary entry added. Ledger rows and proof-map rows wait for the Coq theorem names.
@@ -152,3 +148,7 @@ sentence must be corrected accordingly (phase 6).
 - Time T counts every move, placements and removals alike, a merge included. Placement-only
   counts are tabulated too for comparison.
 - The chapter is inserted as chapter 22 and the ledger renumbered to 23.
+
+## Session state at 08:50 UTC
+
+Served model claude-fable-5-1 throughout; five-hour window at 32 percent, seven-day at 20 percent, no fallback. Full test suite running in the background; the removal-lemma agent still working.
