@@ -430,6 +430,18 @@ formula for graphs in general, and the transform in floating point. Where each o
   and one mark can come to, the root placeable from none, so mu(7) = 2; a clean finish of the tree
   of height six takes exactly one mark with nine pennies and three with eight, which gives
   mu(h) <= h - 3 up to 133.
+- The wall at the fastest pace, on a tree. Math spec Proposition spec:tree-pace: a play that places
+  every node once with S pennies and M marks has N <= S(S+1)/2 + (S-1)M, the strip's count at
+  Turing's pace, by sorting the nodes into clumps under the nodes that are never lifted or lifted for
+  a mark. Fewest marks at 2N - S ticks from larger searches run while writing (C++, session
+  scratchpad): height five, 13, 9, 5, 3, 2, 1, 0 for 7 to 13 pennies; height six, 27, 20, 14, 11, 9,
+  8, 7, 5, 3, 1, 0 for 8 to 18; height seven, 54, 41, 32, 29, 26 for 9 to 13; height eight, 103 for
+  10. Least room for the fastest pace with no marks: 3, 4, 6, 8, 13, 18 for heights one to six (26
+  and 36 for seven and eight by a search over clumps). A helper also wrote out a recursion for the
+  least-room column (continuing 193, 362, 680, 1291) with an argument that it is exact; that
+  argument was not checked line by line and is not carried into the book. A play that finishes one
+  branch before starting the next is not always cheapest: F(4,8) = 0 and F(6,12) = 9 need two
+  branches worked in turn.
 - What is pinned between bounds and not exact: the marks for the last penny past height 35 (h - 5 to
   h - 3), and the fewest ticks of a tall tree with no marks in its least room (between 2N - 1 and
   the play above). There is no single formula here for the fewest ticks of a tree at every number of

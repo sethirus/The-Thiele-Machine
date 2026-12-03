@@ -168,6 +168,25 @@ for (h, S), want in TREE_TICKS.items():
     if want[-1] != 2 * N - S or (len(want) > 1 and want[-2] == want[-1]): fails.append(f"the fastest pace on the tree of height {h}")
 if tree_ticks(4, 6, 10, alone=True) != [None, 115, 99, 83, 79, 75, 71, 67, 65, 63, 61]: fails.append("the clean finish on the tree of height four")
 
+# The wall at the fastest pace. On the strip, at two ticks a square, S pennies and M marks do exactly
+# S(S+1)/2 + (S-1)M squares. On a tree the same count is a ceiling: a play at two ticks a node has
+# N <= S(S+1)/2 + (S-1)M. It holds for the fewest marks the search above found, and for the larger
+# searches run while writing: (height, pennies) -> fewest marks at two ticks a node.
+FASTEST = {(2, 4): 0, (2, 5): 0, (3, 5): 1, (3, 6): 0, (4, 6): 5, (4, 7): 2, (4, 8): 0,
+           (5, 7): 13, (5, 8): 9, (5, 9): 5, (5, 10): 3, (5, 11): 2, (5, 12): 1, (5, 13): 0,
+           (6, 8): 27, (6, 9): 20, (6, 10): 14, (6, 11): 11, (6, 12): 9, (6, 13): 8, (6, 14): 7, (6, 15): 5,
+           (6, 16): 3, (6, 17): 1, (6, 18): 0, (7, 9): 54, (7, 10): 41, (7, 11): 32, (7, 12): 29, (7, 13): 26,
+           (8, 10): 103}
+for (h, S), want in TREE_TICKS.items():
+    if FASTEST[(h, S)] != len(want) - 1: fails.append(f"the marks at the fastest pace, height {h} with {S} pennies")
+for (h, S), marks in FASTEST.items():
+    if 2 ** (h + 1) - 1 > S * (S + 1) // 2 + (S - 1) * marks: fails.append(f"the wall at the fastest pace, height {h} with {S} pennies")
+    if (h, S + 1) in FASTEST and FASTEST[(h, S + 1)] > marks: fails.append(f"a penny more needs more marks, height {h}")
+# with no marks the fastest pace needs 4, 6, 8, 13, 18 pennies for heights two to six; the count alone would allow 4, 5, 8, 11, 16
+no_mark_room = {h: min(S for (k, S), marks in FASTEST.items() if k == h and marks == 0) for h in range(2, 7)}
+by_count = {h: next(S for S in range(1, 99) if S * (S + 1) // 2 >= 2 ** (h + 1) - 1) for h in range(2, 7)}
+if no_mark_room != {2: 4, 3: 6, 4: 8, 5: 13, 6: 18} or by_count != {2: 4, 3: 5, 4: 8, 5: 11, 6: 16}: fails.append("the room the fastest pace takes with no marks")
+
 # ---------------- tables ----------------
 # A triangle of height h takes h + 2 pennies with marks to burn and no fewer; a square of side n takes n + 1.
 for h in range(1, 6):

@@ -75,7 +75,7 @@ Contents
 
 25 Time, space and the toll                                                                          56
 
-26 What’s shown, what’s chosen, what’s argued                                                        74
+26 What’s shown, what’s chosen, what’s argued                                                        75
 
 
 1    Notation
@@ -3993,7 +3993,60 @@ the play of (iii) out move by move for heights 6 to 9 and the play of (iv) for h
 counts their marks, and adds up the room of the play of (iv) part by part for every height to 35.
 Between h − 5 and these ceilings the exact count past height 35 is not settled here.
 
-Proposition 25.30 (Deciding it for every graph). [cited] Given a graph of fan-in two with
+Proposition 25.30 (The wall at the fastest pace, on a tree). [shown] A play on Th that places
+every node once, never has more than S pennies down and spends M marks has
+
+                                 S(S + 1)
+                           N≤             + (S − 1)M,           N = 2h+1 − 1.
+                                    2
+By Proposition 25.22(ii) that covers
+                              
+                                     every play of 2N − S ticks. So at two ticks a node a tree
+takes at least N − S(S + 1)/2 /(S − 1) marks, and it takes none only if S(S + 1)/2 ≥ N .
+
+Proof. A node that is not the root is on the board when its parent is placed, and since it is
+placed once it is on the board from its own placing until it is lifted. Call an internal node a
+head if it is never lifted or is lifted for a mark; the root is a head, and at most M heads are ever
+
+
+                                                    72
+lifted. Every other internal node is lifted free, with both its children down. For a head x let its
+clump be x, the internal nodes that are not heads and have x as the nearest head above them,
+and the leaves whose parent is one of these or x. The clumps divide the nodes of the tree among
+them, one clump to a head.
+When x is placed its whole clump is down. Let v be in the clump, v ̸= x, and let v =
+w0 , w1 , . . . , wj = x be the path up. Each wi with 0 < i < j is lifted free, so wi−1 is down then
+and is lifted later; and wj−1 is down when x is placed. So v is lifted after x is placed, and it was
+placed before.
+When a head other than the first is placed, a penny lies outside its clump. List the heads in the
+order they are placed, x1 , . . . , xn , and let q ≥ 2. If x1 lies below xq , go up from x1 to the first
+node in the clump of xq ; the node y just before it is internal and not in the clump, so it is a
+head, and its parent u is in the clump. If u = xq then y is down when xq is placed; if not, u is
+lifted free after xq is placed, with y down, and y was placed before u. If x1 does not lie below
+xq , take the highest node z on the way from x1 to the root that has been placed. Its parent has
+not been and will be, so z is down; and z is not below xq , or x1 would be.
+The count. When xq is placed the heads x1 , . . . , xq−1 are down except the at most M that have
+been lifted, and no head lies in another’s clump. So the clump of xq has at most S nodes for
+q = 1 and at most S − max(1, q − 1 − M ) for q ≥ 2. Clumps are not empty, so adding up,
+                                                   S−1
+                                                   X                 S(S + 1)
+                  N ≤ S + (M + 1)(S − 1) +               (S − i) =            + (S − 1)M.
+                                                   i=2
+                                                                        2
+
+Remark 25.31. This is the count of Theorem 25.12, the strip’s wall at Turing’s pace, and there
+it is reached. On a tree it is a floor only, because a clump is a piece of the tree and cannot be
+any size. Write F (h, S) for the fewest marks at 2N − S ticks. Searches of the whole game run
+while writing give F (h, h + 2) = 0, 1, 5, 13, 27 for h = 2, . . . , 6, the rows F (5, S) = 13, 9, 5, 3, 2, 1, 0
+for S = 7, . . . , 13 and F (6, S) = 27, 20, 14, 11, 9, 8, 7, 5, 3, 1, 0 for S = 8, . . . , 18, and so the least
+room for the fastest pace with no marks: 4, 6, 8, 13, 18 for h = 2, . . . , 6, where the count alone
+would allow 4, 5, 8, 11, 16. A search over clumps, which by the argument above loses no play,
+adds F (7, S) = 54, 41, 32, 29, 26 for S = 9, . . . , 13 and F (8, 10) = 103. The check beside the
+chapter repeats the search to height 4 and tests the inequality on every one of these numbers.
+No formula for F is given here: a play that finishes one branch before it starts the next is not
+always the cheapest, and F (4, 8) = 0 is reached only by working two branches in turn.
+
+Proposition 25.32 (Deciding it for every graph). [cited] Given a graph of fan-in two with
 one sink and a number S, it is PSPACE-complete to decide whether S pennies and no marks
 leave the sink alone on the board (Chan, Lauria, Nordström and Vinyals, Theorem 3.2), and
 PSPACE-complete to decide whether S pennies reach the sink with no bound on the marks
@@ -4003,22 +4056,22 @@ marks is a case of the game with a budget of them, so a rule that worked out the
 for every graph and every budget in time polynomial in the size of the graph would put all of
 PSPACE in polynomial time.
 
-Remark 25.31 (What the search adds). The numbers in the chapter for trees and tables between
+Remark 25.33 (What the search adds). The numbers in the chapter for trees and tables between
 the floor of room and the floor of time come from a search of the whole game, on boards taken
-
-
-                                                    72
-up to exchanging the two children of a node for the trees. The check beside the chapter repeats
+up to exchanging the two children of a node for the trees. The check beside the chapter repeats
 it for trees to height 5, triangles to height 5 and squares to side 5, and confirms (i) and (ii) of
 Theorem 25.25 on them, (iii) for trees to height 5 and for the clean finish on triangles to height
 4, and Proposition 25.22 on forty graphs drawn at random; larger searches run while writing
 gave the rows for height 6. The check also proves Proposition 25.22(i)–(iii) in Coq for every
-graph, and the floor of Theorem 25.25(i) for the tree Th at every height, there by keeping one
+
+                                                      73
+graph, and the floor of Theorem 25.25(i) for the tree Th at every height, there by keeping one
 fact true of every board a play with h + 1 pennies can reach: either some path from the root
 down to a leaf holds no penny, or the board is full and lifting any one penny opens such a path.
 No formula is offered here for the fewest ticks between the two floors; with no marks and the
 least room Theorem 25.26 puts it between 2N − 1 and about 1.1 N log2 3 .
-Proposition 25.32 (The butterfly in rounded arithmetic). [shown] Let fl round to p ≥ 3 leading
+
+Proposition 25.34 (The butterfly in rounded arithmetic). [shown] Let fl round to p ≥ 3 leading
 binary digits, ties to the even neighbour, and let B(a, b) = (fl(a + b), fl(a − b)) on pairs of positive
 numbers with exactly p digits, a with its leading digit in place e and b with its leading digit in
 place e − d.
@@ -4026,8 +4079,10 @@ place e − d.
   (i) For d = 0, B sends at most two pairs to one, and it sends two to one only when a + b is
       odd in units of the last place. Half the pairs have a + b even, so over the pairs it forgets
       less than half a bit on average.
+
  (ii) For d ≥ p + 2, B(a, b) = (a, a): all 2p−1 values of b go to one, and B forgets p − 1 bits, the
       whole of b but its size.
+
 (iii) A map (x, y) 7→ (x + r(y), y) on a ring is a bijection for every function r. So a butterfly
       written as steps of that form, with the rounding inside r, forgets nothing.
 
@@ -4039,7 +4094,8 @@ b. The sum is even for exactly half the pairs, and some pair with an odd sum has
 inside the range. (ii) Here b < 2e−d+1 ≤ 2e−p−1 , which is a quarter of the gap from a to the next
 number above it and at most half the gap to the next below. So both a + b and a − b round to
 a. (iii) The inverse is (u, y) 7→ (u − r(y), y).
-Remark 25.33. Calderbank, Daubechies, Sweldens and Yeo use (iii) to make wavelet transforms
+
+Remark 25.35. Calderbank, Daubechies, Sweldens and Yeo use (iii) to make wavelet transforms
 that send whole numbers to whole numbers and can be undone exactly; a turn of the plane is
 three such steps. The check beside the chapter counts the outputs of B for p = 3, . . . , 8: (i) and
 (ii) hold, the bits forgotten rise with d from d = 1 to d = p + 2, and for p = 4 the 64 pairs go to
@@ -4050,7 +4106,7 @@ nothing and p − 1 bits according to the numbers that meet in it, and nothing a
 butterflies are written as in (iii).
 
 Argued in Chapter 22 of the book.
-Remark 25.34 (Energy). Demaine, Lynch, Mirano and Tyagi charge an instruction the bits it
+Remark 25.36 (Energy). Demaine, Lynch, Mirano and Tyagi charge an instruction the bits it
 destroys. A merge on the strip forgets one register of w bits, so a chain of N steps in S registers
 destroys at least w times the marks of Theorem 25.7 or, at Turing’s pace, of Theorem 25.12,
 and at a pace between the two the fewest marks M with Tmin (N, S, M ) within the time allowed,
@@ -4059,7 +4115,10 @@ at least kT ln 2, on average over the preparation. For the two graphs they name 
 path, Proposition 25.20 gives the count instead: nothing for the transform in exact arithmetic,
 and log2 n! bits for a sorter.
 
-                                                  73
+
+
+
+                                                  74
 26     What’s shown, what’s chosen, what’s argued
 
 Proposition 26.1 (A clock passes the floor and fails the ceiling). [shown] (a) On any machine,
@@ -4114,7 +4173,7 @@ Proof. Compare xi−d and xj−d for d = 0, 1, . . . , i−k+1. They are equal a
 xk−1 has the box down and xj−i+k−1 , with j − i + k − 1 ≥ k, has it up, so they differ. At the
 least d where they differ, p = i − d and q = j − d give xp ̸= xq and xp+1 = xq+1 .
 
-                                                  74
+                                                  75
 Argued in Chapter 23 of the book.
 Remark 26.5. For branching steps Proposition 26.3 says little: in the lambda calculus every term
 N is one step from (λx.x)N and from (λy.N )M , for any M and y not free in N . The single-run
@@ -4166,7 +4225,7 @@ hypothesis of Proposition 26.12(c)] Every physical process that computes with fi
 has an exact description as a machine with one next state for every state, given by a program-
 computable step on a countable set of states, with inputs placed by a computable map, on which
 
-                                                   75
+                                                   76
 the answer is a computable box that no run from any input ever turns from up to down, on
 accepted and rejected inputs alike. Proposition 26.11 shows that everything in this statement
 but computability holds by definition of any process with final answers and a next state for every
@@ -4221,7 +4280,7 @@ Proof. Every map of that type is a table.
 
 
 
-                                                 76
+                                                 77
 Remark 26.14 (Turing’s own record). [cited (Turing, 1936)] Turing’s 1936 machines write the
 figures of the computed sequence on alternate squares, and of the rest he wrote, “It will only be
 these rough notes which will be liable to erasure”; the sequence computed is “the subsequence of
@@ -4273,5 +4332,5 @@ Argued in Chapter 23 of the book.
 
 
 
-                                                   77
+                                                   78
 
