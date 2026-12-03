@@ -1,0 +1,46 @@
+\begin{thfigure}{Seven cards and their brackets. To check $d_3$ you're handed three cards, $d_2$, $a$ and $R$, and you rebuild $b$, $L$ and the root yourself.}
+\begin{tikzpicture}[x=1cm,y=1cm]
+  % a card or a bracket's tag: centred at (#2,#3), half-width #4, drawn in colour #1, with #5 written on it
+  \newcommand{\tcard}[5][th-ink]{%
+    \fill[th lighthatch] (#2-#4+0.09,#3-0.4) rectangle (#2+#4+0.09,#3+0.22);
+    \fill[th-paper] (#2-#4,#3-0.31) rectangle (#2+#4,#3+0.31);
+    \draw[draw=#1,line width=0.8pt,line join=round] (#2-#4,#3-0.31) rectangle (#2+#4,#3+0.31);
+    \draw[draw=#1,line width=0.3pt,opacity=0.45,shift={(0.025,-0.02)}] (#2-#4,#3-0.31) rectangle (#2+#4,#3+0.31);
+    \node[th label,text=#1,inner sep=0pt] at (#2,#3) {#5};}
+  % a paper bracket: from two things below, at (#2,#3) and (#4,#5), up to the tag at height #6; style #1
+  \newcommand{\brk}[6][th pen,line width=0.6pt]{%
+    \draw[#1] (#2,#3) -- (#2,#6-0.75) -- (#4,#6-0.75) -- (#4,#5);
+    \draw[#1] ({(#2+#4)/2},#6-0.75) -- ({(#2+#4)/2},#6-0.33);}
+  % ---- the tree as it was with four cards ----
+  \draw[th faint,dash pattern=on 2.2pt off 1.8pt,rounded corners=4mm] (-0.25,-0.95) rectangle (6.2,3.72);
+  \node[th small,text=th-faint,anchor=north west] at (-0.2,-1.0) {the tree when it had four cards: its root was $L$};
+  % ---- the brackets, drawn under the cards ----
+  \brk{0.55}{0.33}{1.95}{0.33}{1.75}
+  \brk{4.05}{0.33}{5.45}{0.33}{1.75}
+  \brk{7.55}{0.33}{8.95}{0.33}{1.75}
+  \brk{1.25}{2.08}{4.75}{2.08}{3.25}
+  \brk{8.25}{2.08}{10.85}{0.33}{3.25}
+  \brk{3.0}{3.58}{9.55}{3.58}{4.75}
+  % ---- the climb from d3, rebuilt by hand ----
+  \draw[th pen,line width=1.5pt] (5.45,0.33) -- (5.45,1.0) -- (4.75,1.0) -- (4.75,1.42);
+  \draw[th pen,line width=1.5pt] (4.75,2.08) -- (4.75,2.5) -- (3.0,2.5) -- (3.0,2.92);
+  \draw[th pen,line width=1.5pt] (3.0,3.58) -- (3.0,4.0) -- (6.275,4.0) -- (6.275,4.42);
+  % ---- the cards ----
+  \foreach \x/\n in {0.55/0,1.95/1,5.45/3,7.55/4,8.95/5,10.85/6}{\tcard{\x}{0}{0.5}{$d_\n$}}
+  \tcard{4.75}{1.75}{0.36}{$b$}
+  \tcard{8.25}{1.75}{0.36}{$c$}
+  \tcard{3.0}{3.25}{0.36}{$L$}
+  \tcard{6.275}{4.75}{0.55}{root}
+  % ---- the three cards handed over ----
+  \tcard[th-red]{4.05}{0}{0.5}{$d_2$}
+  \tcard[th-red]{1.25}{1.75}{0.36}{$a$}
+  \tcard[th-red]{9.55}{3.25}{0.36}{$R$}
+  \node[th redlabel,font=\itshape\footnotesize] at (4.05,-0.6) {first};
+  \node[th redlabel,font=\itshape\footnotesize,anchor=east] at (0.8,1.75) {second};
+  \node[th redlabel,font=\itshape\footnotesize,anchor=west] at (10.05,3.25) {third};
+  \node[th small] at (5.45,-0.6) {start here};
+  \node[th small,anchor=west] at (6.95,4.95) {rebuilt, and compared};
+  \node[th redlabel,anchor=west] at (7.25,-0.95) {handed over: $d_2$, $a$, $R$};
+  \node[th small,anchor=west] at (7.25,-1.4) {heavy line: the climb you redo};
+\end{tikzpicture}
+\end{thfigure}

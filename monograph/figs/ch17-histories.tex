@@ -1,0 +1,52 @@
+\begin{thfigure}{Ten ticks handed over, with the cup still down at tick ten. Two histories agree on all ten, and nothing in the stretch says which one you're holding.}
+\begin{tikzpicture}[x=1cm,y=1cm]
+  \definecolor{th-sheet}{RGB}{252,250,245}
+  % a small cup: \cupdown{x}{y}{colour} upside down, \cupup{x}{y}{colour} right side up
+  \def\cupdown#1#2#3{%
+    \begin{scope}[shift={({#1},{#2})}]
+      \fill[th lighthatch] (0.2,0) ellipse [x radius=0.3,y radius=0.055];
+      \fill[th-paper] (-0.25,0) -- (-0.15,0.58) -- (0.15,0.58) -- (0.25,0) arc[start angle=0,end angle=-180,x radius=0.25,y radius=0.05] -- cycle;
+      \foreach \t/\o in {0.45/0.22,0.62/0.35,0.76/0.5,0.88/0.72}{\draw[#3,line width=0.28pt,opacity=\o] ({0.25*\t},-0.03) -- ({0.15*\t},0.56);}
+      \draw[#3,line width=0.75pt,line join=round] (-0.25,0) -- (-0.15,0.58) (0.15,0.58) -- (0.25,0) arc[start angle=0,end angle=-180,x radius=0.25,y radius=0.05];
+      \draw[#3,line width=0.75pt] (0,0.58) ellipse [x radius=0.15,y radius=0.032];
+    \end{scope}}
+  \def\cupup#1#2#3{%
+    \begin{scope}[shift={({#1},{#2})}]
+      \fill[th lighthatch] (0.2,0) ellipse [x radius=0.3,y radius=0.055];
+      \fill[th-paper] (-0.15,0) -- (-0.25,0.58) -- (0.25,0.58) -- (0.15,0) arc[start angle=0,end angle=-180,x radius=0.15,y radius=0.032] -- cycle;
+      \foreach \t/\o in {0.45/0.22,0.62/0.35,0.76/0.5,0.88/0.72}{\draw[#3,line width=0.28pt,opacity=\o] ({0.15*\t},-0.02) -- ({0.25*\t},0.56);}
+      \fill[pattern={Lines[angle=40,distance=1.1pt,line width=0.36pt]},pattern color=#3] (0,0.58) ellipse [x radius=0.25,y radius=0.055];
+      \draw[#3,line width=0.75pt,line join=round] (-0.15,0) -- (-0.25,0.58) (0.25,0.58) -- (0.15,0) arc[start angle=0,end angle=-180,x radius=0.15,y radius=0.032];
+      \draw[#3,line width=0.75pt] (0,0.58) ellipse [x radius=0.25,y radius=0.055];
+    \end{scope}}
+  \def\cw{0.76}\def\fx{8.75}
+  \tikzset{torn/.style={decorate,decoration={random steps,segment length=1.1mm,amplitude=0.22mm}}}
+  % ================= the stretch you were handed: ticks one to ten =================
+  \fill[th lighthatch] (0.1,-0.1) rectangle (10*\cw+0.06,0.95);
+  \fill[th-sheet] (0,0) -- (10*\cw,0) [torn] -- (10*\cw,1.05) [torn=false] -- (0,1.05) -- cycle;
+  \thline{(10*\cw,1.05) -- (0,1.05) -- (0,0) -- (10*\cw,0)}
+  \draw[th pen,line width=0.5pt,torn] (10*\cw,0) -- (10*\cw,1.05);
+  \foreach \i in {1,...,9}{\draw[th faint,line width=0.35pt] (\i*\cw,0.02) -- (\i*\cw,1.03);}
+  \foreach \i in {1,...,10}{%
+    \cupdown{(\i-0.5)*\cw}{0.2}{th-ink}
+    \node[th caps] at ({(\i-0.5)*\cw},1.3) {\i};}
+  \node[th caps,anchor=east] at (-0.15,1.3) {tick};
+  \thline[th pen,line width=0.6pt]{(0,-0.3) -- (0,-0.45) -- (10*\cw,-0.45) -- (10*\cw,-0.3)}
+  \node[th small,anchor=north] at (5*\cw,-0.5) {the ten ticks you were handed: the same in both};
+  % ================= the two ways it can go on =================
+  \foreach \yo/\a/\b/\c in {1.55/0/0/0,-1.75/1/1/1}{%
+    \fill[th lighthatch] (\fx+0.1,\yo-0.1) rectangle (\fx+3*\cw+0.1,\yo+0.95);
+    \fill[th-sheet] (\fx,\yo) rectangle (\fx+3*\cw,\yo+1.05);
+    \thline{(\fx,\yo) rectangle (\fx+3*\cw,\yo+1.05)}
+    \foreach \i in {1,2}{\draw[th faint,line width=0.35pt] (\fx+\i*\cw,\yo+0.02) -- (\fx+\i*\cw,\yo+1.03);}
+    \foreach \t [count=\i] in {11,12,13}{\node[th caps] at ({\fx+(\i-0.5)*\cw},\yo+1.3) {\t};}
+    \node[th small,text=th-faint,anchor=west] at (\fx+3*\cw+0.1,\yo+0.5) {$\cdots$};}
+  \foreach \i in {1,2,3}{\cupdown{\fx+(\i-0.5)*\cw}{1.75}{th-ink}}
+  \cupup{\fx+0.5*\cw}{-1.55}{th-red}
+  \foreach \i in {2,3}{\cupup{\fx+(\i-0.5)*\cw}{-1.55}{th-ink}}
+  \thline[th pen,th tip]{(10*\cw+0.15,0.75) .. controls (8.0,1.3) and (8.05,1.95) .. (\fx-0.15,2.05)}
+  \thline[th pen,th tip]{(10*\cw+0.15,0.3) .. controls (8.0,-0.3) and (8.05,-1.1) .. (\fx-0.15,-1.25)}
+  \node[th label,anchor=south east] at (\fx+3*\cw,3.1) {nothing moves after tick ten};
+  \node[th redlabel,anchor=north east] at (\fx+3*\cw,-1.95) {the cup goes up at tick eleven};
+\end{tikzpicture}
+\end{thfigure}

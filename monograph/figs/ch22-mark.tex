@@ -1,22 +1,25 @@
-\begin{thfigure}{What one mark buys three pennies. Lift the penny off 4 with nothing on 3, and the two that are left carry the wall from 7 to 9.}
-\begin{tikzpicture}[x=0.55cm,y=0.55cm]
-  \foreach \i in {0,...,9} \node[th small] at (\i+0.5,1.05) {\i};
-  \fill[th lighthatch] (0,-4.5) rectangle (1,0.5);
-  \foreach \r in {0,...,3} \draw[th faint,line width=0.3pt] (0,-\r-0.5) -- (10,-\r-0.5);
-  \foreach \i in {1,...,9} \draw[th faint,line width=0.3pt] (\i,0.5) -- (\i,-4.5);
-  \thline{(0,0.5) rectangle (10,-4.5)}
-  \foreach \r/\what/\held in {
-     0/{the wall: 4, 6 and 7}/{4,6,7}, 2/{8 on}/{6,7,8},
-     3/{7 off, beside 6}/{6,8}, 4/{9 on}/{6,8,9}} {
-    \node[th small,anchor=west] at (10.3,-\r) {\what};
-    \foreach \s in \held { \thshut{\s+0.5}{-\r}{0.27} }
-  }
-  % the lift, in crimson: the penny that was on 4, and the mark it costs
-  \foreach \s in {6,7} { \thshut{\s+0.5}{-1}{0.27} }
-  \thring[th red]{4.5}{-1}{0.27}
-  \node[th redlabel,anchor=west] at (10.3,-1) {4 lifted, nothing on 3: one mark};
-  % what the mark bought
-  \draw[th red,line width=0.8pt] (8,-4.7) -- (8,-4.95) -- (10,-4.95) -- (10,-4.7);
-  \node[th redlabel,anchor=north] at (9,-5.0) {two squares};
+\begin{thfigure}{What a mark buys three pennies. Lift the penny off 4 with nothing on 3, and the two that are left carry the wall from 7 to 9. Lift the one off 6 and they carry it to 11. Two squares a mark, every time.}
+\begin{tikzpicture}[x=1cm,y=1cm]
+  \renewcommand{\thcw}{0.58}\renewcommand{\thch}{0.46}\renewcommand{\thpr}{0.155}
+  \foreach \k in {0,...,11}{\node[th small,inner sep=0pt] at ({(\k+0.5)*\thcw},0.0) {\k};}
+  % where three pennies stop with no marks
+  \draw[th faint,dash pattern=on 2.2pt off 1.8pt] (4.64,-0.2) -- (4.64,-6.5);
+  \node[th small,text=th-faint,anchor=north] at (4.64,-6.5) {the wall with no marks};
+  % \l is the square a penny was lifted from on that move, or nothing; \g sets the three lots apart
+  \foreach \b/\l/\m/\g [count=\i] in {
+      {4,6,7}/{}/{at the wall}/0,
+      {6,7}/4/{}/1, {6,7,8}/{}/{8 on}/1, {6,8}/{}/{7 off, beside 6}/1, {6,8,9}/{}/{9 on}/1,
+      {8,9}/6/{}/2, {8,9,10}/{}/{10 on}/2, {8,10}/{}/{9 off, beside 8}/2, {8,10,11}/{}/{11 on}/2}{%
+    \thstrip{-0.64*\i-0.24*\g-0.1}{11}
+    \foreach \k in \b {\thpenny{-0.64*\i-0.24*\g-0.1}{\k}}
+    \foreach \k in \l {\thlifted{-0.64*\i-0.24*\g-0.1}{\k}}
+    \node[th small,anchor=west] at (7.15,{-0.64*\i-0.24*\g+0.13}) {\m};}
+  % the two lifts, and what each has bought by the end of its lot
+  \node[th redlabel,anchor=west] at (7.15,-1.39) {lift 4, nothing on 3: one mark};
+  \node[th redlabel,anchor=west] at (7.15,-4.19) {lift 6, nothing on 5: one more};
+  \thtally{11.9}{-1.39}
+  \thtally{11.9}{-4.19}\thtally{12.05}{-4.19}
+  \node[th redlabel,anchor=west] at (8.1,-3.31) {two squares past the wall};
+  \node[th redlabel,anchor=west] at (8.1,-6.11) {and two more};
 \end{tikzpicture}
 \end{thfigure}

@@ -1,0 +1,49 @@
+\begin{thfigure}{Turing's rule lands a mark and a blank on one blank square, every round. Where nothing is lost, each round trades the square for a spare blank, and three spares last three rounds.}
+\begin{tikzpicture}[x=1cm,y=1cm]
+  % one square of the tape, a paper tile with its shadow: lower left corner at (#1,#2).
+  % #3 is b for a blank, m for a mark, u for whatever was dropped where the machine can't see
+  \def\tile#1#2#3{%
+    \fill[th lighthatch] ({#1+0.08},{#2-0.08}) -- ({#1+0.78},{#2-0.08}) -- ({#1+0.78},{#2+0.62}) -- ({#1+0.7},{#2+0.62}) -- ({#1+0.7},#2) -- ({#1+0.08},#2) -- cycle;
+    \fill[th-paper] (#1,#2) rectangle ({#1+0.7},{#2+0.7});
+    \if#3u\fill[th hatch] (#1,#2) rectangle ({#1+0.7},{#2+0.7});\fill[th xhatch] ({#1+0.35},#2) rectangle ({#1+0.7},{#2+0.7});\fi
+    \thline{(#1,#2) rectangle ({#1+0.7},{#2+0.7})}
+    \if#3m\node[font=\Large\itshape,text=th-ink,inner sep=0pt] at ({#1+0.35},{#2+0.36}) {1};\fi}
+  \tikzset{mv/.style={th pen,line width=0.7pt,-{Stealth[length=2.4mm,width=1.8mm,round]}}}
+  % ================= Turing's rule =================
+  \node[th caps,anchor=west] at (0,5.55) {Turing's rule: whatever's there, write blank};
+  \tile{1.35}{4.25}{m}
+  \tile{1.35}{3.05}{b}
+  \node[th small,anchor=east] at (1.2,4.6) {a mark};
+  \node[th small,anchor=east] at (1.2,3.4) {a blank};
+  \tile{4.15}{3.65}{b}
+  \thline[th red,th tip]{(2.22,4.6) .. controls (2.9,4.6) and (3.4,4.35) .. (4.02,4.1)}
+  \thline[th red,th tip]{(2.22,3.4) .. controls (2.9,3.4) and (3.4,3.65) .. (4.02,3.9)}
+  \node[th redlabel,anchor=west,align=left] at (5.1,4.0) {two arrows on one spot,\\every round};
+  % what the shading means
+  \tile{9.0}{4.4}{u}
+  \node[th small,anchor=west,align=left] at (9.85,4.75) {dropped, unseen:\\a mark or a blank};
+  \tile{9.0}{3.3}{b}
+  \node[th small,anchor=west] at (9.85,3.65) {known to be blank};
+  % ================= where nothing is ever lost =================
+  \node[th caps,anchor=west] at (0,2.25) {where nothing is ever lost: trade the square for a spare blank};
+  % a round begins
+  \tile{0.1}{0.5}{u}
+  \tile{1.3}{0.5}{b} \tile{2.0}{0.5}{b} \tile{2.7}{0.5}{b}
+  \node[th small,anchor=south] at (1.75,1.3) {a round begins};
+  \node[th small,anchor=north,align=center] at (0.45,0.3) {the\\square};
+  \node[th small,anchor=north,align=center] at (2.35,0.3) {three spare\\blanks};
+  % after the trade
+  \thline[mv]{(3.65,0.85) -- (4.3,0.85)}
+  \tile{4.6}{0.5}{b}
+  \tile{5.8}{0.5}{u} \tile{6.5}{0.5}{b} \tile{7.2}{0.5}{b}
+  \thline[th red,th tip]{(5.05,1.3) .. controls (5.3,1.75) and (5.8,1.75) .. (6.1,1.32)}
+  \thline[th red,th tip]{(6.0,0.38) .. controls (5.75,-0.02) and (5.3,-0.02) .. (5.05,0.36)}
+  \node[th small,anchor=north,align=center] at (6.25,-0.05) {after the trade: the square is blank, and\\what was dropped sits where a blank was};
+  % after three rounds
+  \thline[mv]{(8.15,0.85) -- (8.8,0.85)}
+  \tile{9.1}{0.5}{b}
+  \tile{10.3}{0.5}{u} \tile{11.0}{0.5}{u} \tile{11.7}{0.5}{u}
+  \node[th small,anchor=south] at (10.75,1.3) {after three rounds};
+  \node[th redlabel,font=\itshape\footnotesize,anchor=north] at (11.35,0.3) {no blank left to trade};
+\end{tikzpicture}
+\end{thfigure}

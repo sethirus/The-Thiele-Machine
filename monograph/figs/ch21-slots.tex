@@ -1,0 +1,52 @@
+\begin{thfigure}{Four slots and one flag, eight states. The outer ring is the four slots with the flag up, the inner ring the same slots with it down. Each move's price is the number of halvings in its biggest pile.}
+\begin{tikzpicture}[x=1cm,y=1cm]
+  \tikzset{mv/.style={th pen,line width=0.6pt,-{Stealth[length=2mm,width=1.6mm,round]}}}
+  % an arrow along the outer ring (radius 1.45) or the inner ring (radius 0.7) of the panel centred at #1, from angle #2 to angle #3
+  \def\oarc#1#2#3#4{\draw[mv,#4] ({#1+1.45*cos(#2)},{1.45*sin(#2)}) arc[start angle=#2,end angle=#3,radius=1.45];}
+  \def\iarc#1#2#3#4{\draw[mv,#4] ({#1+0.7*cos(#2)},{0.7*sin(#2)}) arc[start angle=#2,end angle=#3,radius=0.7];}
+  % the eight states of the panel centred at #1: flag up outside, flag down inside
+  \def\states#1{%
+    \foreach \a in {90,0,-90,180}{%
+      \fill[th-paper] ({#1+1.45*cos(\a)},{1.45*sin(\a)}) circle (0.16);
+      \pgfmathsetmacro{\ox}{#1+1.45*cos(\a)}\pgfmathsetmacro{\oy}{1.45*sin(\a)}
+      \thshut{\ox}{\oy}{0.16}
+      \fill[th-paper] ({#1+0.7*cos(\a)},{0.7*sin(\a)}) circle (0.15);
+      \pgfmathsetmacro{\ix}{#1+0.7*cos(\a)}\pgfmathsetmacro{\iy}{0.7*sin(\a)}
+      \thdot{\ix}{\iy}{0.15}}}
+  % ================= next: each ring steps round, and nothing lands together =================
+  \foreach \a in {90,0,-90,180}{%
+    \oarc{1.75}{\a-11}{\a-78}{}
+    \iarc{1.75}{\a-22}{\a-66}{}}
+  \states{1.75}
+  \foreach \a/\n in {90/1,0/2,-90/3,180/4}{\node[th small] at ({1.75+1.86*cos(\a)},{1.86*sin(\a)}) {\n};}
+  \node[th small,align=center] at (1.75,0) {flag\\down};
+  \node[th small] at (0.42,1.62) {flag up};
+  \draw[th faint,line width=0.5pt] (0.52,1.42) -- (0.72,1.12);
+  \node[th caps] at (1.75,2.75) {next};
+  \node[th label] at (1.75,-2.5) {cost zero};
+  \node[th small,align=center] at (1.75,-3.15) {every state lands\\somewhere different};
+  % ================= stamp: flag up and flag down from one slot land together =================
+  \foreach \a in {0,-90,180}{%
+    \oarc{6.0}{\a-11}{\a-78}{}
+    \draw[mv] ({6.0+0.7*cos(\a)+0.22*cos(\a-64)},{0.7*sin(\a)+0.22*sin(\a-64)}) -- ({6.0+1.45*cos(\a-90)-0.26*cos(\a-64)},{1.45*sin(\a-90)-0.26*sin(\a-64)});}
+  \oarc{6.0}{79}{12}{th-red,line width=1.1pt}
+  \draw[mv,th-red,line width=1.1pt] ({6.0+0.22*cos(26)},{0.7+0.22*sin(26)}) -- ({6.0+1.45-0.26*cos(26)},{-0.26*sin(26)});
+  \states{6.0}
+  \node[th caps] at (6.0,2.75) {stamp};
+  \node[th label] at (6.0,-2.5) {cost one};
+  \node[th redlabel,align=center] at (6.0,-3.15) {two land together:\\one halving};
+  % ================= jump, here to slot 2: all four slots with the same flag land together =================
+  \oarc{10.25}{79}{12}{th-red,line width=1.1pt}
+  \oarc{10.25}{-79}{-12}{th-red,line width=1.1pt}
+  \draw[mv,th-red,line width=1.1pt] (8.78,0.22) .. controls (8.85,2.7) and (11.55,2.7) .. (11.72,0.26);
+  \draw[mv,th-red,line width=1.1pt] (11.88,0.12) .. controls (12.6,0.62) and (12.6,-0.62) .. (11.89,-0.13);
+  \iarc{10.25}{68}{24}{}
+  \iarc{10.25}{-68}{-24}{}
+  \draw[mv] (9.76,0) -- (10.72,0);
+  \draw[mv] (11.08,0.1) .. controls (11.42,0.36) and (11.42,-0.36) .. (11.09,-0.11);
+  \states{10.25}
+  \node[th caps] at (10.25,2.75) {jump, here to the second slot};
+  \node[th label] at (10.25,-2.5) {cost two};
+  \node[th redlabel,align=center] at (10.25,-3.15) {four land together:\\two halvings};
+\end{tikzpicture}
+\end{thfigure}

@@ -1,0 +1,40 @@
+\begin{thfigure}{Seven pennies that needn't come back reach square 127 standing on 64, 96, 112, 120, 124, 126 and 127, each step half the one before. To stop at 100 they stand on 64, 96 and 100, with four still in hand.}
+\begin{tikzpicture}[x=1cm,y=1cm]
+  \def\penny#1#2{\fill[th lighthatch] (#1+0.05,#2-0.06) circle (0.22);\thshut{#1}{#2}{0.2}}
+  \def\sqw{0.094}
+  % a strip of 127 squares, drawn like a tape: #1 is its height on the page
+  \def\tape#1{%
+    \fill[th lighthatch] (0.0,#1-0.1) -- (12.19,#1-0.1) -- (12.19,#1+0.42) -- (12.09,#1+0.42) -- (12.09,#1) -- (0,#1) -- cycle;
+    \fill[th-paper] (-0.1,#1) rectangle (12.09,#1+0.52);
+    \fill[th hatch] (-0.1,#1) rectangle (0.05,#1+0.52);
+    \thline{(-0.1,#1) rectangle (12.09,#1+0.52)}
+    \foreach \n in {1,...,127} { \draw[th-ink,line width=0.25pt] (\n*\sqw,#1+0.52) -- (\n*\sqw,#1+0.36); }
+    \foreach \n in {8,16,...,120} { \draw[th-ink,line width=0.4pt] (\n*\sqw,#1+0.52) -- (\n*\sqw,#1+0.24); }
+    \foreach \n in {32,64,96} { \draw[th-ink,line width=0.6pt] (\n*\sqw,#1+0.52) -- (\n*\sqw,#1+0.1); }
+    \foreach \n in {0,32,64,96,127} { \node[th small,anchor=north] at (\n*\sqw,#1-0.12) {\n}; }}
+  % a penny held over its square on a fine line
+  \def\stand#1#2#3#4{% the square, where the penny is drawn (x, y), the strip's height
+    \draw[th-ink,line width=0.4pt] (#1*\sqw,#4+0.52) -- (#2,#3-0.2);
+    \penny{#2}{#3}
+    \node[th small,anchor=south] at (#2,#3+0.22) {#1};}
+  % ---------------- seven pennies, as far as they go ----------------
+  \tape{3.6}
+  \stand{64}{6.016}{4.9}{3.6}
+  \stand{96}{9.024}{4.9}{3.6}
+  \stand{112}{10.1}{4.9}{3.6}
+  \stand{120}{10.75}{5.35}{3.6}
+  \stand{124}{11.4}{5.7}{3.6}
+  \stand{126}{12.05}{5.35}{3.6}
+  \stand{127}{12.65}{4.9}{3.6}
+  \node[th caps,anchor=south west] at (-0.1,4.25) {seven pennies, all seven down};
+  % ---------------- the same seven, stopping at 100 ----------------
+  \tape{0}
+  \stand{64}{6.016}{1.3}{0}
+  \stand{96}{8.75}{1.3}{0}
+  \stand{100}{9.65}{1.3}{0}
+  \node[th caps,anchor=south west] at (-0.1,0.65) {stopping at square 100};
+  \foreach \x in {10.95,11.37,11.79,12.21} { \penny{\x}{1.3} }
+  \draw[th red,line width=0.8pt] (10.7,0.98) -- (10.7,0.88) -- (12.46,0.88) -- (12.46,0.98);
+  \node[th redlabel,font=\itshape\footnotesize,anchor=south] at (11.58,1.58) {four in your hand};
+\end{tikzpicture}
+\end{thfigure}

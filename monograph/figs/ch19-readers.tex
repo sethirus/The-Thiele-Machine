@@ -1,0 +1,64 @@
+\begin{thfigure}{Three readers on one switch agree, and they're one reader three times. Three separate switches can sit any way at all, until something copies one record onto all of them.}
+\begin{tikzpicture}[x=0.97cm,y=0.97cm]
+  % a wall switch at (#1,#2): #3 is 1 for up, 0 for down
+  \def\switch#1#2#3{%
+    \begin{scope}[shift={({#1},{#2})}]
+      \fill[th lighthatch] (-0.35,-0.76) rectangle (0.55,0.6);
+      \fill[th-paper] (-0.45,-0.68) rectangle (0.45,0.68);
+      \thline{(-0.45,-0.68) rectangle (0.45,0.68)}
+      \fill[th-ink] (0,0.55) circle (0.03) (0,-0.55) circle (0.03);
+      \ifnum#3=1
+        \fill[th hatch] (-0.12,-0.36) rectangle (0.12,0); \fill[th xhatch] (-0.12,-0.36) rectangle (0.12,0);
+        \draw[th pen,line width=0.5pt] (-0.12,-0.36) rectangle (0.12,0.36);
+        \fill[th-paper] (-0.1,0) -- (-0.17,0.44) -- (0.17,0.44) -- (0.1,0) -- cycle;
+        \fill[th lighthatch] (0.02,0) -- (0.04,0.44) -- (0.17,0.44) -- (0.1,0) -- cycle;
+        \draw[th pen,line width=0.75pt,line join=round] (-0.1,0) -- (-0.17,0.44) -- (0.17,0.44) -- (0.1,0) -- cycle;
+      \else
+        \fill[th hatch] (-0.12,0) rectangle (0.12,0.36); \fill[th xhatch] (-0.12,0) rectangle (0.12,0.36);
+        \draw[th pen,line width=0.5pt] (-0.12,-0.36) rectangle (0.12,0.36);
+        \fill[th-paper] (-0.1,0) -- (-0.17,-0.44) -- (0.17,-0.44) -- (0.1,0) -- cycle;
+        \fill[th lighthatch] (0.02,0) -- (0.04,-0.44) -- (0.17,-0.44) -- (0.1,0) -- cycle;
+        \draw[th pen,line width=0.75pt,line join=round] (-0.1,0) -- (-0.17,-0.44) -- (0.17,-0.44) -- (0.1,0) -- cycle;
+      \fi
+    \end{scope}}
+  % a reader: an eye at (#1,#2)
+  \def\eye#1#2{%
+    \begin{scope}[shift={({#1},{#2})}]
+      \fill[th-paper] (-0.3,0) .. controls (-0.12,0.22) and (0.12,0.22) .. (0.3,0) .. controls (0.12,-0.22) and (-0.12,-0.22) .. cycle;
+      \thline{(-0.3,0) .. controls (-0.12,0.22) and (0.12,0.22) .. (0.3,0) .. controls (0.12,-0.22) and (-0.12,-0.22) .. cycle}
+      \fill[th-ink] (0,0.02) circle (0.065);
+      \thring{0}{0.02}{0.11}
+    \end{scope}}
+  \tikzset{sight/.style={th faint,dash pattern=on 1.2pt off 1.6pt}}
+  % ---------------- three readers, one switch ----------------
+  \draw[sight] (0.55,0.6) -- (1.6,1.75) (1.9,0.5) -- (1.9,1.6) (3.25,0.6) -- (2.2,1.75);
+  \switch{1.9}{2.3}{1}
+  \eye{0.45}{0.4} \eye{1.9}{0.25} \eye{3.35}{0.4}
+  \node[th caps] at (1.9,-0.45) {one switch};
+  \node[th small,align=center,anchor=north] at (1.9,-0.7) {they agree: one reader,\\three times};
+  % ---------------- three switches, set any way at all ----------------
+  \begin{scope}[shift={(4.65,0)}]
+    \foreach \x/\s in {0.6/1,1.9/0,3.2/1}{%
+      \draw[sight] (\x,0.5) -- (\x,1.6);
+      \switch{\x}{2.3}{\s}
+      \eye{\x}{0.25}}
+    \node[th caps] at (1.9,-0.45) {three switches};
+    \node[th small,align=center,anchor=north] at (1.9,-0.7) {separate, and nothing\\puts them in step};
+  \end{scope}
+  % ---------------- three switches, copied from one record ----------------
+  \begin{scope}[shift={(9.3,0)}]
+    \foreach \x in {0.6,1.9,3.2}{%
+      \draw[sight] (\x,0.5) -- (\x,1.6);
+      \switch{\x}{2.3}{1}
+      \eye{\x}{0.25}}
+    \fill[th lighthatch] (1.98,4.12) circle (0.2);
+    \thshut{1.9}{4.2}{0.2}
+    \node[th small,anchor=west] at (2.2,4.3) {the record};
+    \thline[th red,th tip]{(1.68,4.05) .. controls (1.0,3.8) and (0.65,3.4) .. (0.6,3.12)}
+    \thline[th red,th tip]{(1.9,3.92) -- (1.9,3.12)}
+    \thline[th red,th tip]{(2.12,4.05) .. controls (2.8,3.8) and (3.15,3.4) .. (3.2,3.12)}
+    \node[th caps] at (1.9,-0.45) {three switches, copied};
+    \node[th small,align=center,anchor=north] at (1.9,-0.7) {separate, and now\\they agree};
+  \end{scope}
+\end{tikzpicture}
+\end{thfigure}

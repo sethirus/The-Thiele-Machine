@@ -1,0 +1,32 @@
+\begin{thfigure}{The eight-point transform: three layers of eight nodes over the input, each worked out from two in the layer below. Any one output is the root of a tree of height two, so four pennies reach it and three can't.}
+\begin{tikzpicture}[x=1cm,y=1cm]
+  \def\cx#1{0.45+1.25*(#1)}
+  % the input, always there: a strip of eight squares
+  \fill[th lighthatch] (-0.05,-0.42) -- (9.75,-0.42) -- (9.75,0.3) -- (9.65,0.3) -- (9.65,-0.32) -- (-0.05,-0.32) -- cycle;
+  \fill[th-paper] (-0.15,-0.32) rectangle (9.65,0.38);
+  \fill[th hatch] (-0.15,-0.32) rectangle (9.65,0.38);
+  \thline{(-0.15,-0.32) rectangle (9.65,0.38)}
+  \foreach \i in {1,...,7} { \draw[th pen,line width=0.5pt] ({\cx{\i}-0.625},-0.32) -- ({\cx{\i}-0.625},0.38); }
+  % every wire: a node reads the node under it and one more, 1, 2 or 4 places along
+  \foreach \l/\span/\ya/\yb in {1/1/0.38/1.5, 2/2/1.5/3.0, 3/4/3.0/4.5} {
+    \foreach \i in {0,...,7} {
+      \pgfmathtruncatemacro{\j}{\i+\span-2*\span*mod(int(\i/\span),2)}
+      \draw[th faint,line width=0.45pt] ({\cx{\i}},\yb) -- ({\cx{\i}},\ya);
+      \draw[th faint,line width=0.45pt] ({\cx{\i}},\yb) -- ({\cx{\j}},\ya);
+    }
+  }
+  % one output and everything it's worked out from
+  \foreach \a/\ya/\b/\yb in {0/4.5/0/3.0, 0/4.5/4/3.0, 0/3.0/0/1.5, 0/3.0/2/1.5, 4/3.0/4/1.5, 4/3.0/6/1.5} {
+    \draw[th red] ({\cx{\a}},\ya) -- ({\cx{\b}},\yb);
+  }
+  \foreach \y in {1.5,3.0,4.5} {
+    \foreach \i in {0,...,7} { \fill[th-paper] ({\cx{\i}},\y) circle (0.2); \thdot{\cx{\i}}{\y}{0.2} }
+  }
+  \foreach \i/\y in {0/4.5, 0/3.0, 4/3.0, 0/1.5, 2/1.5, 4/1.5, 6/1.5} {
+    \fill[th-paper] ({\cx{\i}},\y) circle (0.2); \thring[th red]{\cx{\i}}{\y}{0.2}
+  }
+  \node[th small,anchor=west] at (9.75,4.5) {the outputs};
+  \node[th small,anchor=west,align=left] at (9.85,0.03) {the input,\\always there};
+  \node[th redlabel,anchor=south west] at (0.25,4.85) {one output, and all it's worked out from};
+\end{tikzpicture}
+\end{thfigure}

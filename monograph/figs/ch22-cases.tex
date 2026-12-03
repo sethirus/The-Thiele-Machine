@@ -1,21 +1,32 @@
-\begin{thfigure}{The third thing as a map. One penny comes off, and every branch ends with the wall number up by no more than $u$, which is $2^{S-2}$. The easy way out is a penny that was already pinned on $c$ or beyond before the lift.}
-\begin{tikzpicture}[x=1cm,y=0.64cm]
-  \tikzset{leaf/.style={th small,anchor=west,inner sep=1pt}}
-  \node[leaf] at (0,0) {One penny comes off, from square $x$. How many are pinned afterwards?};
-  \node[leaf] at (0.75,-1) {\textup{None.} The wall number is Bennett's wall, and none is ever below that.};
-  \node[leaf] at (0.75,-2) {\textup{Two or more,} the highest on $c$. That penny was on the board before.};
-  \node[leaf] at (0.75,-3) {\textup{Exactly one,} on $c$. Enough: the old wall number was $c+u-1$ or more.};
-  \node[leaf] at (1.5,-4) {\textup{$x$ beyond $c$.} The easy way out.};
-  \node[leaf] at (1.5,-5) {\textup{$x$ behind $c$.} Did the pennies behind $c$ reach $c-1$ before?};
-  \node[leaf] at (2.25,-6) {\textup{No.} The easy way out.};
-  \node[leaf] at (2.25,-7) {\textup{Yes, $x$ at halfway or short.} Then $c$ is at most $3u$.};
-  \node[leaf] at (2.25,-8) {\textup{Yes, $x$ past halfway.} Then $x$ is at least $c-u$.};
-  % the trunk and its branches, by hand
-  \thline{(0.25,-0.45) -- (0.25,-3)}
-  \foreach \y in {-1,-2,-3} { \thline{(0.25,\y) -- (0.68,\y)} }
-  \thline{(1.0,-3.45) -- (1.0,-5)}
-  \foreach \y in {-4,-5} { \thline{(1.0,\y) -- (1.43,\y)} }
-  \thline{(1.75,-5.45) -- (1.75,-8)}
-  \foreach \y in {-6,-7,-8} { \thline{(1.75,\y) -- (2.18,\y)} }
+\begin{thfigure}{The third thing as a map. One penny comes off, and every branch ends with the wall number up by no more than u, which is $2^{S-2}$. The easy way out is a penny that was already pinned on c or beyond before the lift.}
+\begin{tikzpicture}[x=1cm,y=1cm]
+  % the sheet on the table: its shadow, and a corner turned down
+  \begin{scope}[rotate around={-0.9:(6.2,3.3)}]
+  \fill[th lighthatch] (0.2,-0.18) -- (12.5,-0.18) -- (12.5,6.25) -- (12.3,6.25) -- (12.3,0.02) -- (0.2,0.02) -- cycle;
+  \fill[th-paper] (0,0) -- (12.3,0) -- (12.3,6.35) -- (11.8,6.85) -- (0,6.85) -- cycle;
+  \thline{(11.8,6.85) -- (0,6.85) -- (0,0) -- (12.3,0) -- (12.3,6.35)}
+  \fill[th lighthatch] (11.8,6.85) -- (12.3,6.35) -- (11.88,6.41) -- cycle;
+  \thline{(11.8,6.85) -- (11.88,6.41) -- (12.3,6.35) -- cycle}
+  % the question at the top, and under it the map
+  \node[th label,anchor=west] at (0.4,6.25) {One penny comes off, from square $x$. How many are pinned afterwards?};
+  \thline[th pen,line width=0.5pt]{(0.4,5.98) -- (10.9,5.98)}
+  \def\ry#1{5.98-0.62*#1}
+  \thline{(0.7,5.98) -- (0.7,{\ry{3}})}
+  \foreach \i in {1,2,3}{\thline{(0.7,{\ry{\i}}) -- (1.1,{\ry{\i}})}}
+  \node[th label,anchor=west] at (1.15,{\ry{1}}) {\textup{None.} The wall number is Bennett's wall, and none is ever below that.};
+  \node[th label,anchor=west] at (1.15,{\ry{2}}) {\textup{Two or more,} the highest on $c$. That penny was on the board before.};
+  \node[th label,anchor=west] at (1.15,{\ry{3}}) {\textup{Exactly one,} on $c$. Enough: the old wall number was $c+u-1$ or more.};
+  \thline{(1.75,{\ry{3}-0.24}) -- (1.75,{\ry{5}})}
+  \foreach \i in {4,5}{\thline{(1.75,{\ry{\i}}) -- (2.15,{\ry{\i}})}}
+  \node[th label,anchor=west] at (2.2,{\ry{4}}) {\textup{$x$ beyond $c$.} \textcolor{th-red}{The easy way out.}};
+  \node[th label,anchor=west] at (2.2,{\ry{5}}) {\textup{$x$ behind $c$.} Did the pennies behind $c$ reach $c-1$ before?};
+  \thline{(2.8,{\ry{5}-0.24}) -- (2.8,{\ry{8}})}
+  \foreach \i in {6,7,8}{\thline{(2.8,{\ry{\i}}) -- (3.2,{\ry{\i}})}}
+  \node[th label,anchor=west] at (3.25,{\ry{6}}) {\textup{No.} \textcolor{th-red}{The easy way out.}};
+  \node[th label,anchor=west] at (3.25,{\ry{7}}) {\textup{Yes, and $x$ at halfway or short.} Then $c$ is at most $3u$.};
+  \node[th label,anchor=west] at (3.25,{\ry{8}}) {\textup{Yes, and $x$ past halfway.} Then $x$ is at least $c-u$.};
+  \end{scope}
+  % the pencil that wrote it
+  \thpencil{7.4}{0.22}{-4}
 \end{tikzpicture}
 \end{thfigure}

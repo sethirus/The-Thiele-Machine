@@ -1,0 +1,57 @@
+\begin{thfigure}{Every history one cup can have. The later the cup goes up, the longer its history agrees with the one where it never does, so as dots they run in to that one.}
+\begin{tikzpicture}[x=1cm,y=1cm]
+  % a small cup standing right side up: it has gone up
+  \def\cupup#1#2{\begin{scope}[shift={(#1,#2)},scale=0.62]
+    \fill[th lighthatch] (0.36,0.0) ellipse (0.36 and 0.085);
+    \fill[th-paper] (-0.26,0.62) -- (-0.18,0) -- (0.18,0) -- (0.26,0.62) -- cycle;
+    \fill[th lighthatch] (0.07,0) -- (0.18,0) -- (0.26,0.62) -- (0.1,0.62) -- cycle;
+    \fill[th hatch] (0,0.62) ellipse (0.26 and 0.075);
+    \fill[th xhatch] (0,0.62) ellipse (0.26 and 0.075);
+    \thline[th pen,line width=0.6pt]{(-0.26,0.62) -- (-0.18,0) .. controls (-0.08,-0.05) and (0.08,-0.05) .. (0.18,0) -- (0.26,0.62)}
+    \thline[th pen,line width=0.6pt]{(0,0.62) ellipse (0.26 and 0.075)}
+  \end{scope}}
+  % a small cup upside down: it hasn't gone up yet
+  \def\cupdown#1#2{\begin{scope}[shift={(#1,#2)},scale=0.62]
+    \fill[th lighthatch] (0.38,0.0) ellipse (0.4 and 0.09);
+    \fill[th-paper] (-0.27,0) -- (-0.18,0.62) -- (0.18,0.62) -- (0.27,0) -- cycle;
+    \fill[th hatch] (0.0,0) -- (0.27,0) -- (0.18,0.62) -- (0.04,0.62) -- cycle;
+    \fill[th xhatch] (0.12,0) -- (0.27,0) -- (0.18,0.62) -- (0.13,0.62) -- cycle;
+    \thline[th pen,line width=0.6pt]{(-0.27,0) -- (-0.18,0.62) (0.27,0) -- (0.18,0.62)}
+    \thline[th pen,line width=0.6pt]{(-0.27,0) .. controls (-0.14,-0.085) and (0.14,-0.085) .. (0.27,0)}
+    \fill[th-paper] (0,0.62) ellipse (0.18 and 0.05);
+    \thline[th pen,line width=0.6pt]{(0,0.62) ellipse (0.18 and 0.05)}
+  \end{scope}}
+  % ---------------- the histories written out, a row each, a column for every tick ----------------
+  \node[th caps,anchor=east] at (2.4,4.42) {tick};
+  \foreach \k in {1,...,6}{\node[th small] at ({2.9+0.66*(\k-1)},4.42) {\k};}
+  \foreach \r/\l in {1/turns at tick one,2/turns at tick two,3/turns at tick three,4/turns at tick four}{%
+    \pgfmathsetmacro{\y}{3.6-0.68*(\r-1)}
+    \draw[th faint,line width=0.4pt] (2.5,\y-0.07) -- (7.3,\y-0.07);
+    \node[th small,anchor=east] at (2.4,\y+0.16) {\l};
+    \foreach \k in {1,...,6}{%
+      \pgfmathsetmacro{\x}{2.9+0.66*(\k-1)}
+      \ifnum\k<\r \cupdown{\x}{\y}\else \cupup{\x}{\y}\fi}
+    \foreach \d in {6.75,6.92,7.09}{\fill[th-ink] (\d,\y+0.16) circle (0.022);}}
+  \foreach \y in {1.16,1.0,0.84}{\fill[th-ink] (1.2,\y) circle (0.022); \fill[th-ink] (4.55,\y) circle (0.022);}
+  \draw[th red,line width=0.5pt] (2.5,0.2) -- (7.3,0.2);
+  \node[th redlabel,anchor=east] at (2.4,0.43) {never turns};
+  \foreach \k in {1,...,6}{\pgfmathsetmacro{\x}{2.9+0.66*(\k-1)}\cupdown{\x}{0.27}}
+  \foreach \d in {6.75,6.92,7.09}{\fill[th-ink] (\d,0.43) circle (0.022);}
+  % the further down the page, the longer the agreement with the last row
+  \thline[th pen,line width=0.55pt,th tip]{(7.75,3.75) -- (7.75,0.35)}
+  \node[th small,anchor=west,align=left] at (7.95,2.05) {the later it turns,\\the longer it agrees\\with the one that\\never does};
+  % ---------------- the same histories as dots, close together when they agree for a long time ----------------
+  \draw[th faint,line width=0.4pt] (0.6,-1.5) -- (10.9,-1.5);
+  \foreach \k/\r in {0/0.12,1/0.12,2/0.115,3/0.105,4/0.095,5/0.085,6/0.075,7/0.065,8/0.055,9/0.048,10/0.042,11/0.036,12/0.03}{%
+    \pgfmathsetmacro{\x}{0.9+9.4*(1-0.62^\k)}
+    \fill[th-paper] (\x,-1.5) circle (\r);
+    \draw[th pen,line width=0.55pt] (\x,-1.5) circle (\r);}
+  \fill[th-paper] (10.32,-1.5) circle (0.15); \thshut{10.32}{-1.5}{0.15}
+  \thring[th red]{10.32}{-1.5}{0.24}
+  \foreach \k/\l in {0/tick one,1/tick two,2/tick three,3/tick four}{%
+    \pgfmathsetmacro{\x}{0.9+9.4*(1-0.62^\k)}
+    \node[th small] at (\x,-1.98) {\l};}
+  \node[th redlabel] at (10.32,-2.05) {never turns};
+  \node[th caps] at (5.6,-0.95) {the same histories as dots};
+\end{tikzpicture}
+\end{thfigure}

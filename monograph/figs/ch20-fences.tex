@@ -1,0 +1,101 @@
+\begin{thfigure}{Two fences step to one. Down among the fine states, one of three things has to happen.}
+\begin{tikzpicture}[x=1cm,y=1cm]
+  \definecolor{th-sheet}{RGB}{252,250,245}
+  \tikzset{tip s/.style={-{Stealth[length=2.2mm,width=1.7mm,round]}}}
+  % a fence seen from above: one rail and its posts
+  \def\fence#1#2#3#4{%
+    \draw[th pen,line width=0.55pt] plot[smooth cycle,tension=0.8,samples at={0,30,...,330},variable=\t]
+      ({#1+#3*(1+0.02*rand)*cos(\t)},{#2+#4*(1+0.02*rand)*sin(\t)});
+    \foreach \t in {0,18,...,342}{%
+      \draw[th pen,line width=0.5pt] ({#1+(#3-0.07)*cos(\t)},{#2+(#4-0.07)*sin(\t)}) -- ({#1+(#3+0.07)*cos(\t)},{#2+(#4+0.07)*sin(\t)});}}
+  % a fine state that is followed, and one that is only there
+  \def\fine#1#2{\fill[th-sheet] (#1,#2) circle (0.1); \thdot{#1}{#2}{0.1}}
+  \def\faintfine#1#2{\draw[th faint,line width=0.45pt] (#1,#2) circle (0.085);}
+  % the sheet, lying a little crooked, with its shadow engraved under it
+  \begin{scope}[rotate=-0.7]
+    \fill[th lighthatch] (0.2,-0.2) -- (12.9,-0.2) -- (12.9,7.35) -- (12.7,7.4) -- (12.7,0) -- (0.2,0) -- cycle;
+    \fill[th-sheet] (0,0) -- (12.7,0) -- (12.7,7.4) -- (12.25,7.85) -- (0,7.85) -- cycle;
+    \thline{(0,0) -- (12.7,0) -- (12.7,7.4)}
+    \thline{(12.25,7.85) -- (0,7.85) -- (0,0)}
+    \fill[th hatch] (12.7,7.4) -- (12.25,7.85) -- (12.3,7.45) -- cycle;
+    \thline{(12.7,7.4) -- (12.3,7.45) -- (12.25,7.85) -- cycle}
+  \end{scope}
+  % pencil lines dividing the sheet in four
+  \draw[th faint,dash pattern=on 2pt off 2pt] (6.4,0.25) -- (6.4,7.35);
+  \draw[th faint,dash pattern=on 2pt off 2pt] (0.45,3.85) -- (12.3,3.8);
+  % ---------------- the coarse picture ----------------
+  \begin{scope}[shift={(0.35,3.95)}]
+    \node[th caps,anchor=west] at (0,3.3) {the coarse picture};
+    \fence{1.3}{2.4}{0.8}{0.5}
+    \fence{1.3}{1.15}{0.8}{0.5}
+    \fence{4.4}{1.75}{0.95}{0.65}
+    \foreach \x/\y in {0.95/2.45,1.35/2.25,1.65/2.55,1.0/1.1,1.55/1.2,4.05/1.9,4.5/1.5,4.8/1.95}{\faintfine{\x}{\y}}
+    \thline[th red,th tip]{(2.27,2.35) .. controls (2.7,2.3) and (3.0,2.15) .. (3.36,1.97)}
+    \thline[th red,th tip]{(2.27,1.2) .. controls (2.7,1.25) and (3.0,1.4) .. (3.36,1.56)}
+    \node[th redlabel] at (2.95,0.32) {two fences step to one};
+  \end{scope}
+  % ---------------- down below, one: the fine step merges ----------------
+  \begin{scope}[shift={(6.55,3.95)}]
+    \node[th caps,anchor=west] at (0,3.3) {down below};
+    \fence{1.3}{2.4}{0.8}{0.5}
+    \fence{1.3}{1.15}{0.8}{0.5}
+    \fence{4.4}{1.75}{0.95}{0.65}
+    \thline[th pen,tip s]{(1.44,2.42) .. controls (2.4,2.5) and (3.4,2.25) .. (4.27,1.84)}
+    \thline[th pen,tip s]{(1.44,1.13) .. controls (2.4,1.05) and (3.4,1.3) .. (4.27,1.67)}
+    \fine{1.3}{2.4} \fine{1.3}{1.15} \fine{4.4}{1.75}
+    \node[th label] at (2.95,0.32) {the fine step merges,};
+  \end{scope}
+  % ---------------- two: it steps outside the fenced states ----------------
+  \begin{scope}[shift={(0.35,0.25)}]
+    \node[th caps,anchor=west] at (0,3.3) {down below};
+    \fence{1.3}{2.4}{0.8}{0.5}
+    \fence{1.3}{1.15}{0.8}{0.5}
+    \fence{4.1}{1.75}{0.8}{0.5}
+    \thline[th pen,tip s]{(1.44,2.44) .. controls (2.6,2.95) and (4.3,3.05) .. (5.38,2.46)}
+    \thline[th pen,tip s]{(1.44,1.11) .. controls (2.6,0.6) and (4.3,0.5) .. (5.38,1.04)}
+    \fine{1.3}{2.4} \fine{1.3}{1.15} \faintfine{4.1}{1.75}
+    \fine{5.5}{2.38} \fine{5.5}{1.12}
+    \node[th label] at (2.95,0.32) {or it steps outside the fences,};
+  \end{scope}
+  % ---------------- three: a new state every tick ----------------
+  \begin{scope}[shift={(6.55,0.25)}]
+    \node[th caps,anchor=west] at (0,3.3) {down below};
+    \fence{1.3}{2.4}{0.8}{0.5}
+    \fence{1.3}{1.15}{0.8}{0.5}
+    % a fence with no far end
+    \draw[th pen,line width=0.55pt] (5.2,2.4) -- (3.55,2.4) arc[start angle=90,end angle=270,radius=0.65] -- (5.2,1.1);
+    \draw[th pen,line width=0.55pt,dash pattern=on 2.5pt off 2pt] (5.2,2.4) -- (5.95,2.4) (5.2,1.1) -- (5.95,1.1);
+    \foreach \t in {108,126,...,252}{%
+      \draw[th pen,line width=0.5pt] ({3.55+0.58*cos(\t)},{1.75+0.58*sin(\t)}) -- ({3.55+0.72*cos(\t)},{1.75+0.72*sin(\t)});}
+    \foreach \x in {3.6,3.85,...,5.15}{%
+      \draw[th pen,line width=0.5pt] (\x,2.33) -- (\x,2.47);
+      \draw[th pen,line width=0.5pt] (\x,1.03) -- (\x,1.17);}
+    \thline[th pen,tip s]{(1.44,2.4) .. controls (2.2,2.45) and (2.8,2.3) .. (3.41,2.1)}
+    \thline[th pen,tip s]{(1.44,1.15) .. controls (2.2,1.1) and (2.8,1.2) .. (3.41,1.4)}
+    \foreach \y in {2.05,1.45}{%
+      \thline[th pen,tip s]{(3.7,\y) -- (4.16,\y)}
+      \thline[th pen,tip s]{(4.44,\y) -- (4.9,\y)}
+      \thline[th pen,tip s]{(5.18,\y) -- (5.6,\y)}
+      \fine{3.55}{\y} \fine{4.3}{\y} \fine{5.04}{\y}
+      \foreach \x in {5.74,5.86,5.98}{\fill[th-ink] (\x,\y) circle (0.022);}}
+    \node[th label] at (2.95,0.32) {or it takes a new state every tick.};
+  \end{scope}
+  % the pencil that drew them
+  \begin{scope}[shift={(12.75,-0.72)},rotate=178]
+    \fill[th lighthatch] (0.2,-0.24) rectangle (4.2,-0.13);
+    \thline{(0.12,-0.13) -- (0.38,-0.13) -- (0.38,0.13) -- (0.12,0.13) arc[start angle=90,end angle=270,radius=0.13]}
+    \fill[th lighthatch] (0.38,-0.13) rectangle (0.66,0.13);
+    \thline{(0.38,-0.13) rectangle (0.66,0.13)}
+    \draw[th pen,line width=0.4pt] (0.47,-0.13) -- (0.47,0.13) (0.57,-0.13) -- (0.57,0.13);
+    \fill[th hatch] (0.66,0.045) rectangle (3.55,0.13);
+    \thline{(0.66,-0.13) -- (3.55,-0.13)}
+    \thline{(0.66,0.13) -- (3.55,0.13)}
+    \draw[th ghost] (0.66,-0.045) -- (3.55,-0.045) (0.66,0.045) -- (3.55,0.045);
+    \fill[th lighthatch] (3.55,0.13) .. controls (3.6,0.07) and (3.62,-0.07) .. (3.55,-0.13) -- (4.08,-0.035) -- (4.08,0.035) -- cycle;
+    \thline{(3.55,0.13) .. controls (3.6,0.07) and (3.62,-0.07) .. (3.55,-0.13)}
+    \thline{(3.55,0.13) -- (4.08,0.035)}
+    \thline{(3.55,-0.13) -- (4.08,-0.035)}
+    \fill[th-ink] (4.08,0.035) -- (4.27,0) -- (4.08,-0.035) -- cycle;
+  \end{scope}
+\end{tikzpicture}
+\end{thfigure}

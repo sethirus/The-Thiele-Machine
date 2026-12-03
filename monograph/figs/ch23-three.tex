@@ -1,0 +1,85 @@
+\begin{thfigure}{Three things people have meant by a machine computing an answer. Under each one is the same cup, going up and staying up.}
+\begin{tikzpicture}[x=1cm,y=1cm]
+  \definecolor{th-sheet}{RGB}{252,250,245}
+  \tikzset{num/.style={font=\LARGE\itshape,text=th-ink,inner sep=1pt},
+           fig/.style={font=\large\itshape,text=th-ink,inner sep=0pt},
+           torn/.style={decorate,decoration={random steps,segment length=1.1mm,amplitude=0.22mm}},
+           mv/.style={th pen,line width=0.7pt,-{Stealth[length=2.4mm,width=1.8mm,round]}},
+           stay/.style={th red,line width=1pt,-{Stealth[length=2.4mm,width=1.8mm,round]}}}
+  \def\cupscale{0.46}
+  \def\cupbody#1#2{% bottom half-width, top half-width
+    \fill[th-paper] (-#1,0) -- (-#2,1.3) -- (#2,1.3) -- (#1,0) arc[start angle=0,end angle=-180,x radius=#1,y radius=0.12] -- cycle;
+    \foreach \t/\o in {0.45/0.2,0.62/0.35,0.76/0.5,0.87/0.65,0.95/0.84}{%
+      \draw[th-ink,line width=0.3pt,opacity=\o] ({#1*\t},{-0.12*sin(acos(\t))}) -- ({#2*\t},{1.3-0.09*sin(acos(\t))});}
+    \thline{(-#1,0) -- (-#2,1.3)}
+    \thline{(#1,0) -- (#2,1.3)}
+    \thline{(-#1,0) arc[start angle=180,end angle=360,x radius=#1,y radius=0.12]}}
+  \def\cupdown#1#2{%
+    \begin{scope}[shift={({#1},{#2})},scale=\cupscale]
+      \fill[th lighthatch] (0.7,0.0) ellipse [x radius=0.9,y radius=0.16];
+      \cupbody{0.62}{0.47}
+      \thline{(0,1.3) ellipse [x radius=0.47,y radius=0.085]}
+      \draw[th-ink,line width=0.35pt,opacity=0.7] (0,1.305) ellipse [x radius=0.33,y radius=0.055];
+    \end{scope}}
+  \def\cupup#1#2{%
+    \begin{scope}[shift={({#1},{#2})},scale=\cupscale]
+      \fill[th lighthatch] (0.7,0.0) ellipse [x radius=0.9,y radius=0.16];
+      \cupbody{0.47}{0.62}
+      \fill[th hatch] (0,1.3) ellipse [x radius=0.62,y radius=0.12];
+      \fill[th xhatch] (0.15,1.29) ellipse [x radius=0.44,y radius=0.085];
+      \thline{(0,1.3) ellipse [x radius=0.62,y radius=0.12]}
+    \end{scope}}
+  % the same cup under each: down, then up, and up for good. Centred on x = #1.
+  \def\samecup#1{%
+    \cupdown{#1-0.95}{0}
+    \cupup{#1+0.45}{0}
+    \thline[mv]{({#1-0.55},0.38) .. controls ({#1-0.3},0.62) and ({#1-0.15},0.62) .. ({#1+0.08},0.4)}
+    \thline[stay]{({#1+0.8},0.5) .. controls ({#1+1.5},0.95) and ({#1+1.55},-0.1) .. ({#1+0.85},0.18)}
+    \node[th small,anchor=north] at ({#1-0.95},-0.15) {no};
+    \node[th small,anchor=north] at ({#1+0.45},-0.15) {yes};}
+  % ================= Turing, 1936: the figures on every other square =================
+  \node[th caps] at (2.05,5.0) {what it prints};
+  \fill[th lighthatch] (0.33,3.38) -- (3.98,3.38) -- (3.98,3.95) -- (3.85,3.95) -- (3.85,3.5) -- (0.33,3.5) -- cycle;
+  \fill[th-sheet] (0.25,3.5) rectangle (3.85,4.1);
+  \foreach \i in {1,...,5}{\draw[th faint,line width=0.4pt] ({0.25+0.6*\i},3.5) -- ({0.25+0.6*\i},4.1);}
+  \thline{(3.85,3.5) -- (0.25,3.5) -- (0.25,4.1) -- (3.85,4.1)}
+  \draw[th faint,dash pattern=on 1.5pt off 1.5pt] (3.85,3.5) -- (4.2,3.5) (3.85,4.1) -- (4.2,4.1);
+  \node[fig] at (0.55,3.8) {0};
+  \node[fig] at (1.75,3.8) {1};
+  \node[fig] at (2.95,3.8) {0};
+  \node[th small,text=th-faint,align=center] at (2.05,2.95) {a figure on every other square,\\and none ever unprinted};
+  \node[th label] at (2.05,2.0) {``the sequence begins 0, 1, 0''};
+  % ================= the machine that stops =================
+  \node[th caps] at (6.35,5.0) {what it stops on};
+  \begin{scope}[rotate around={1.2:(6.35,3.8)}]
+    \fill[th lighthatch] (5.27,3.23) -- (7.57,3.23) -- (7.57,4.2) -- (7.45,4.2) -- (7.45,3.35) -- (5.27,3.35) -- cycle;
+    \fill[th-sheet] (5.15,3.35) -- (7.45,3.35) -- (7.45,4.3) [torn] -- (5.15,4.35) -- cycle;
+    \thline{(5.15,4.35) -- (5.15,3.35) -- (7.45,3.35) -- (7.45,4.3)}
+    \draw[th pen,line width=0.5pt,torn] (7.45,4.3) -- (5.15,4.35);
+  \end{scope}
+  \node[num] at (6.0,3.8) {42};
+  \thline[mv]{(6.45,4.0) .. controls (7.2,4.4) and (7.25,3.25) .. (6.48,3.62)}
+  \node[th small,text=th-faint,align=center] at (6.35,2.8) {a stopped machine\\stays where it is};
+  \node[th label] at (6.35,2.0) {``stopped, and showing 42''};
+  % ================= the guess that may change its mind =================
+  \node[th caps] at (10.65,5.0) {what its guess stays on};
+  \fill[th lighthatch] (8.93,3.38) -- (12.58,3.38) -- (12.58,3.95) -- (12.45,3.95) -- (12.45,3.5) -- (8.93,3.5) -- cycle;
+  \fill[th-sheet] (8.85,3.5) rectangle (12.45,4.1);
+  \thline{(12.45,3.5) -- (8.85,3.5) -- (8.85,4.1) -- (12.45,4.1)}
+  % two earlier guesses, crossed out
+  \foreach \x in {9.3,10.0}{%
+    \draw[th pen,line width=0.5pt] plot[smooth,tension=0.6] coordinates {({\x-0.2},3.72) ({\x-0.12},3.9) ({\x-0.03},3.7) ({\x+0.06},3.92) ({\x+0.14},3.7) ({\x+0.2},3.86)};
+    \thline[th pen,line width=0.7pt]{({\x-0.27},3.68) -- ({\x+0.27},3.94)}}
+  \node[fig] at (10.75,3.8) {42};
+  \node[fig] at (11.45,3.8) {42};
+  \node[fig] at (12.1,3.8) {42};
+  \node[th small,text=th-faint,align=center] at (10.65,2.95) {it may change its mind,\\and then it doesn't};
+  \node[th label] at (10.65,2.0) {``the guess is 42''};
+  % ================= under each, the same cup =================
+  \samecup{2.05}
+  \samecup{6.35}
+  \samecup{10.65}
+  \foreach \x in {2.05,6.35,10.65}{\draw[th faint,dash pattern=on 1pt off 1.4pt] (\x+0.45,1.75) -- (\x+0.45,0.8);}
+  \node[th redlabel,font=\itshape\footnotesize,anchor=north] at (6.35,-0.75) {up, and up at every look from then on};
+\end{tikzpicture}
+\end{thfigure}

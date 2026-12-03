@@ -1,0 +1,53 @@
+\begin{thfigure}{Writing a 0 lands blank and zero on the same cell. Add a state that remembers, and there are four places to start from and three to land on, so two still share.}
+\begin{tikzpicture}[x=1cm,y=1cm]
+  \definecolor{th-sheet}{RGB}{252,250,245}
+  % a cell: a square tile lying on the table, with what's written on it
+  \def\cell#1#2#3{%
+    \fill[th lighthatch] ({#1-0.33},{#2-0.47}) rectangle ({#1+0.47},{#2+0.33});
+    \fill[th-sheet] ({#1-0.4},{#2-0.4}) rectangle ({#1+0.4},{#2+0.4});
+    \thline{({#1-0.45},{#2+0.4+0.01*rand}) -- ({#1+0.44},{#2+0.4+0.012*rand})}
+    \thline{({#1+0.4+0.012*rand},{#2+0.45}) -- ({#1+0.4+0.01*rand},{#2-0.44})}
+    \thline{({#1+0.45},{#2-0.4+0.01*rand}) -- ({#1-0.44},{#2-0.4+0.012*rand})}
+    \thline{({#1-0.4+0.01*rand},{#2-0.45}) -- ({#1-0.4+0.012*rand},{#2+0.44})}
+    \node[font=\large\itshape,text=th-ink] at ({#1},{#2}) {#3};}
+  % the same tile with a corner turned down: a 0 that remembers it was blank
+  \def\cellr#1#2{%
+    \cell{#1}{#2}{0}
+    \fill[th-sheet] ({#1+0.42},{#2+0.08}) -- ({#1+0.08},{#2+0.42}) -- ({#1+0.46},{#2+0.46}) -- cycle;
+    \fill[th hatch] ({#1+0.4},{#2+0.1}) -- ({#1+0.1},{#2+0.4}) -- ({#1+0.14},{#2+0.14}) -- cycle;
+    \thline[th pen,line width=0.6pt]{({#1+0.4},{#2+0.1}) -- ({#1+0.1},{#2+0.4}) -- ({#1+0.14},{#2+0.14}) -- cycle}}
+  % ---------------- three states, and the move "write a 0" ----------------
+  \node[th caps,anchor=west] at (-0.45,3.8) {write a 0};
+  \cell{0}{2.4}{}
+  \cell{2.3}{2.4}{0}
+  \cell{2.3}{0.5}{1}
+  \node[th small] at (0,1.72) {blank};
+  \node[th small] at (2.3,1.72) {zero};
+  \node[th small] at (2.3,-0.18) {one};
+  \thline[th red,th tip]{(0.5,2.62) .. controls (0.95,3.12) and (1.4,3.12) .. (1.82,2.66)}
+  \thline[th red,th tip]{(2.78,2.7) .. controls (3.85,3.4) and (3.85,1.45) .. (2.8,2.12)}
+  \thline[th pen,th tip]{(2.78,0.8) .. controls (3.85,1.5) and (3.85,-0.45) .. (2.8,0.22)}
+  \node[th redlabel] at (1.15,3.32) {two arrows meet};
+  % ---------------- the same move with a fourth state that remembers ----------------
+  \draw[th faint,line width=0.5pt] (4.22,-0.45) -- (4.22,3.95);
+  \begin{scope}[shift={(5.1,0)}]
+    \node[th caps,anchor=west] at (-0.45,3.8) {four places to start from};
+    \cell{0}{2.4}{0}
+    \cell{1.5}{2.4}{1}
+    \cell{3.0}{2.4}{}
+    \cellr{4.5}{2.4}
+    \node[th small] at (0,3.08) {zero};
+    \node[th small] at (1.5,3.08) {one};
+    \node[th small] at (3.0,3.08) {blank};
+    \node[th small,anchor=west,align=left] at (5.05,2.5) {0, and it was\\blank before};
+    \cell{0}{0.5}{0}
+    \cell{1.5}{0.5}{1}
+    \cellr{3.0}{0.5}
+    \node[th caps,anchor=west] at (-0.45,-0.3) {three places to land};
+    \foreach \x in {0,1.5,3.0}{\thline[th pen,th tip]{(\x,1.9) -- (\x+0.01,1.02)}}
+    % the remembering state is written, so it has to land on one of the three
+    \thline[th red,th tip,dash pattern=on 3pt off 2pt]{(4.5,1.9) .. controls (4.55,1.15) and (4.3,0.62) .. (3.6,0.5)}
+    \node[th redlabel,anchor=west,align=left] at (4.72,0.85) {it has to land\\on one of these};
+  \end{scope}
+\end{tikzpicture}
+\end{thfigure}

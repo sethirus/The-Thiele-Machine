@@ -1,0 +1,42 @@
+\begin{thfigure}{A thousand states already read yes and one newcomer joins them: one pile of two, and nothing else piles up.}
+\begin{tikzpicture}[x=1cm,y=1cm]
+  \tikzset{tip s/.style={-{Stealth[length=2.2mm,width=1.7mm,round]}}}
+  % a counter lying flat, lit from the upper left: \counter{x}{y}{1} reads yes, \counter{x}{y}{0} reads no
+  \def\counter#1#2#3{%
+    \begin{scope}[shift={(#1,#2)}]
+      \fill[th-paper] (-0.34,0) -- (-0.34,-0.1) arc[start angle=180,end angle=360,x radius=0.34,y radius=0.11] -- (0.34,0) -- cycle;
+      \fill[th hatch] (0,-0.2) -- (0,-0.1) arc[start angle=270,end angle=360,x radius=0.34,y radius=0.11] -- (0.34,-0.1) arc[start angle=0,end angle=-90,x radius=0.34,y radius=0.11] -- cycle;
+      \thline{(-0.34,0) -- (-0.34,-0.1) arc[start angle=180,end angle=360,x radius=0.34,y radius=0.11] -- (0.34,0)}
+      \fill[th-paper] (0,0) ellipse [x radius=0.34,y radius=0.11];
+      \ifnum#3=1
+        \fill[th hatch] (0,0) ellipse [x radius=0.34,y radius=0.11];
+        \fill[th xhatch] (0,0) ellipse [x radius=0.34,y radius=0.11];
+      \fi
+      \thline{(0,0) ellipse [x radius=0.34,y radius=0.11]}
+    \end{scope}}
+  \def\shade#1#2{\fill[th lighthatch] (#1+0.3,#2-0.13) ellipse [x radius=0.42,y radius=0.11];}
+  % ---------------- before ----------------
+  \node[th caps,anchor=east] at (-0.35,3.0) {before};
+  \shade{0.6}{3.0} \counter{0.6}{3.0}{0}
+  \foreach \x in {2.5,3.55,4.6,5.65,8.55,9.6,10.65}{\shade{\x}{3.0} \counter{\x}{3.0}{1}}
+  \foreach \x in {6.75,7.1,7.45}{\fill[th-ink] (\x,2.95) circle (0.03);}
+  \node[th small,align=center] at (0.6,3.75) {one newcomer,\\reading no};
+  \draw[th pen,line width=0.5pt] (2.16,3.42) -- (2.16,3.55) -- (10.99,3.55) -- (10.99,3.42);
+  \node[th small] at (6.57,3.85) {a thousand states that already read yes, each staying where it is};
+  % ---------------- after ----------------
+  \node[th caps,anchor=east] at (-0.35,0.75) {after};
+  \shade{2.5}{0.75} \counter{2.5}{0.75}{1} \counter{2.5}{0.95}{0}
+  \foreach \x in {3.55,4.6,5.65,8.55,9.6,10.65}{\shade{\x}{0.75} \counter{\x}{0.75}{1}}
+  \foreach \x in {6.75,7.1,7.45}{\fill[th-ink] (\x,0.7) circle (0.03);}
+  % each old yes-state keeps its place
+  \foreach \x in {2.5,3.55,4.6,5.65,8.55,9.6,10.65}{%
+    \draw[th pen,line width=0.5pt,tip s] (\x,2.55) -- (\x,1.4);}
+  % the newcomer lands on one of them
+  \thline[th red,th tip]{(0.7,2.6) .. controls (0.95,1.9) and (1.5,1.45) .. (2.08,1.02)}
+  \thring[th red]{2.5}{0.76}{0.62}
+  \node[th redlabel] at (2.5,-0.2) {a pile of two};
+  \draw[th pen,line width=0.5pt] (3.21,0.3) -- (3.21,0.17) -- (10.99,0.17) -- (10.99,0.3);
+  \node[th small] at (7.1,-0.2) {999 piles of one, which add nothing};
+  \node[th label,align=center] at (5.3,-1.15) {You land in the pile of two with chance 2 in 1001, and then one bit is gone:\\on average 2 over 1001 of a bit, about 0.002.};
+\end{tikzpicture}
+\end{thfigure}

@@ -1,0 +1,88 @@
+\begin{thfigure}{Four cups built two ways, with the lower left cup turned up. In the two stacks the upper left cup turns, and in the pair on the pair it's held, because the lower right cup is still down.}
+\begin{tikzpicture}[x=1cm,y=1cm]
+  % light from the upper left: every shadow falls to the lower right
+  \def\cupscale{0.6}
+  \def\cupbody#1#2#3{% bottom half-width, top half-width, pen
+    \fill[th-paper] (-#1,0) -- (-#2,1.3) -- (#2,1.3) -- (#1,0) arc[start angle=0,end angle=-180,x radius=#1,y radius=0.12] -- cycle;
+    \foreach \t/\o in {0.4/0.16,0.52/0.24,0.63/0.32,0.72/0.42,0.8/0.52,0.86/0.62,0.91/0.72,0.95/0.84}{%
+      \draw[th-ink,line width=0.3pt,opacity=\o] ({#1*\t},{-0.12*sin(acos(\t))}) -- ({#2*\t},{1.3-0.09*sin(acos(\t))});}
+    \thline[#3]{(-#1,0) -- (-#2,1.3)}
+    \thline[#3]{(#1,0) -- (#2,1.3)}
+    \thline[#3]{(-#1,0) arc[start angle=180,end angle=360,x radius=#1,y radius=0.12]}}
+  % a cup standing upside down: not turned yet
+  \def\cupdown#1#2#3{%
+    \begin{scope}[shift={({#1},{#2})},scale=\cupscale]
+      \fill[th lighthatch] (0.75,0.0) ellipse [x radius=0.95,y radius=0.16];
+      \fill[th hatch] (0.45,0.0) ellipse [x radius=0.45,y radius=0.12];
+      \cupbody{0.62}{0.47}{#3}
+      \thline[#3]{(0,1.3) ellipse [x radius=0.47,y radius=0.085]}
+      \draw[th-ink,line width=0.35pt,opacity=0.7] (0,1.305) ellipse [x radius=0.33,y radius=0.055];
+    \end{scope}}
+  % a cup turned up
+  \def\cupup#1#2#3{%
+    \begin{scope}[shift={({#1},{#2})},scale=\cupscale]
+      \fill[th lighthatch] (0.75,0.0) ellipse [x radius=0.95,y radius=0.16];
+      \fill[th hatch] (0.4,0.0) ellipse [x radius=0.4,y radius=0.1];
+      \cupbody{0.47}{0.62}{#3}
+      \fill[th hatch] (0,1.3) ellipse [x radius=0.62,y radius=0.12];
+      \fill[th xhatch] (0.15,1.29) ellipse [x radius=0.44,y radius=0.085];
+      \thline[#3]{(0,1.3) ellipse [x radius=0.62,y radius=0.12]}
+    \end{scope}}
+  % a plank on two posts, standing on the table: \shelf{left}{right}
+  \def\shelf#1#2{%
+    % the posts, their right faces in shade
+    \fill[th-paper] ({#1+0.08},0.0) rectangle ({#1+0.2},1.5);
+    \fill[th lighthatch] ({#1+0.15},0.0) rectangle ({#1+0.2},1.5);
+    \thline{({#1+0.08},1.5) -- ({#1+0.08},0.0) -- ({#1+0.2},0.0) -- ({#1+0.2},1.5)}
+    \fill[th-paper] ({#2-0.2},0.0) rectangle ({#2-0.08},1.5);
+    \fill[th lighthatch] ({#2-0.13},0.0) rectangle ({#2-0.08},1.5);
+    \thline{({#2-0.2},1.5) -- ({#2-0.2},0.0) -- ({#2-0.08},0.0) -- ({#2-0.08},1.5)}
+    % the plank, its front edge in shade, the grain running along it
+    \fill[th lighthatch] ({#1+0.12},1.36) rectangle ({#2+0.12},1.5);
+    \fill[th-paper] (#1,1.5) -- (#2,1.5) -- ({#2-0.12},1.78) -- ({#1+0.12},1.78) -- cycle;
+    \fill[th hatch] (#1,1.42) rectangle (#2,1.5);
+    \thline{(#1,1.42) -- (#2,1.42) -- (#2,1.5) -- ({#2-0.12},1.78) -- ({#1+0.12},1.78) -- (#1,1.5) -- cycle}
+    \thline{(#1,1.5) -- (#2,1.5)}
+    \draw[th ghost] ({#1+0.25},1.6) -- ({#2-0.3},1.61) ({#1+0.4},1.69) -- ({#2-0.22},1.68);}
+  % the table under one build: \tabletop{left}{right}
+  \def\tabletop#1#2{%
+    \fill[th-paper] ({#1-0.25},-0.42) -- ({#2+0.25},-0.42) -- (#2,0.3) -- (#1,0.3) -- cycle;
+    \foreach \y/\o in {0.2/0.3,0.06/0.24,-0.1/0.18,-0.28/0.13}{%
+      \draw[th-ink,line width=0.3pt,opacity=\o] ({#1-0.02+0.3*rand},\y) -- ({#2-0.4+0.3*rand},\y);}
+    \thline{(#1,0.3) -- (#2,0.3)}
+    \thline{(#1,0.3) -- ({#1-0.25},-0.42)}
+    \thline{(#2,0.3) -- ({#2+0.25},-0.42)}
+    \fill[th hatch] ({#1-0.25},-0.42) rectangle ({#2+0.25},-0.56);
+    \thline{({#1-0.25},-0.42) -- ({#2+0.25},-0.42)}
+    \draw[th pen,line width=0.5pt] ({#1-0.25},-0.56) -- ({#2+0.25},-0.56);}
+  % ================= one build: two stacks, side by side =================
+  \tabletop{0.1}{5.3}
+  \shelf{0.55}{2.45}
+  \shelf{2.95}{4.85}
+  \cupup{1.5}{0.02}{th pen}
+  \cupdown{3.9}{0.02}{th pen}
+  \cupup{1.5}{1.64}{th pen,draw=th-red}
+  \cupdown{3.9}{1.64}{th pen}
+  \thline[th red,th tip]{(0.72,2.72) .. controls (0.95,3.2) and (1.5,3.3) .. (1.82,2.82)}
+  \node[th redlabel,anchor=south] at (1.25,3.2) {it turns};
+  \node[th small,anchor=north] at (1.5,-0.62) {up};
+  \node[th small,anchor=north] at (3.9,-0.62) {down};
+  \node[th caps,anchor=north] at (2.7,-1.12) {two stacks, side by side};
+  \node[th small,text=th-faint,anchor=north,align=center] at (2.7,-1.5) {each upper cup waits\\for the cup under it};
+  % ================= the other build: a pair standing on a pair =================
+  \begin{scope}[shift={(6.7,0)}]
+    \tabletop{0.1}{5.3}
+    \shelf{0.55}{4.85}
+    \cupup{1.5}{0.02}{th pen}
+    \cupdown{3.9}{0.02}{th pen,draw=th-red}
+    \cupdown{1.5}{1.64}{th pen}
+    \cupdown{3.9}{1.64}{th pen}
+    \node[th redlabel,anchor=south] at (1.5,2.52) {held};
+    \draw[th red,line width=0.9pt,dash pattern=on 2.6pt off 1.8pt] (3.9,0.95) -- (3.9,1.36);
+    \node[th small,anchor=north] at (1.5,-0.62) {up};
+    \node[th redlabel,font=\itshape\footnotesize,anchor=north] at (3.9,-0.62) {still down};
+    \node[th caps,anchor=north] at (2.7,-1.12) {a pair standing on a pair};
+    \node[th small,text=th-faint,anchor=north,align=center] at (2.7,-1.5) {the upper pair waits\\for both lower cups};
+  \end{scope}
+\end{tikzpicture}
+\end{thfigure}

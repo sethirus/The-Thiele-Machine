@@ -1,0 +1,29 @@
+\begin{thfigure}{The three machines on one strip. Turing's lifts a penny every square and counts none of it. Bennett's never lifts and stops at its wall. The Thiele machine lifts, and writes each lift down.}
+\begin{tikzpicture}[x=1cm,y=1cm]
+  \renewcommand{\thcw}{0.9}\renewcommand{\thch}{0.66}\renewcommand{\thpr}{0.23}
+  % Turing: two pennies, a lift a square, nothing written
+  \begin{scope}[shift={(0,4.5)}]
+    \thstripon{0}{12}\thnums{0}{12}\thpenny{0}{11}\thpenny{0}{12}
+    \foreach \k in {2,...,10}{\thgone{0}{\k}}
+    \thgone{0}{1}
+    \node[th caps,anchor=south west] at (0,0.82) {turing's machine};
+    \node[th small,anchor=south west] at (3.75,0.8) {two pennies, a lift a square, and no mark on the bill};
+  \end{scope}
+  % Bennett: no lifts, and the wall
+  \begin{scope}[shift={(0,2.25)}]
+    \thstripon{0}{12}\thnums{0}{12}\thpenny{0}{4}\thpenny{0}{6}\thpenny{0}{7}
+    \fill[th-paper] (7.1,-0.12) rectangle (7.3,1.0);
+    \fill[th hatch] (7.1,-0.12) rectangle (7.3,1.0);\fill[th xhatch] (7.1,-0.12) rectangle (7.3,1.0);
+    \thline{(7.1,-0.12) rectangle (7.3,1.0)}
+    \node[th caps,anchor=south west] at (0,0.82) {bennett's machine};
+    \node[th small,anchor=south west] at (3.75,0.8) {three pennies, no lifts,};
+    \node[th small,anchor=south west] at (7.4,0.8) {and a wall at 7};
+  \end{scope}
+  % Thiele: two lifts, two marks
+  \thstripon{0}{12}\thnums{0}{12}\thpenny{0}{8}\thpenny{0}{10}\thpenny{0}{11}
+  \thlifted{0}{4}\thlifted{0}{6}
+  \thtally{4.05}{0.98}\thtally{5.85}{0.98}
+  \node[th caps,anchor=south west] at (0,0.82) {the thiele machine};
+  \node[th redlabel,anchor=south west] at (6.4,0.74) {two lifts, two marks written down: 11};
+\end{tikzpicture}
+\end{thfigure}

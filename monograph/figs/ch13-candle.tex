@@ -1,0 +1,118 @@
+\begin{thfigure}{The same candle, box, tacks and matches, twice. Handed the box empty, people see the shelf far more readily.}
+\begin{tikzpicture}[x=0.95cm,y=0.95cm]
+  % light from the upper left: every shadow falls to the lower right
+  % a candle standing on its end, its base centred at (#1,#2)
+  \def\candle#1#2{\begin{scope}[shift={(#1,#2)}]
+    \fill[th lighthatch] (0.42,-0.02) ellipse [x radius=0.6,y radius=0.1];
+    \fill[th-paper] (-0.17,0) -- (-0.17,1.7) arc[start angle=180,end angle=0,x radius=0.17,y radius=0.05] -- (0.17,0) arc[start angle=0,end angle=-180,x radius=0.17,y radius=0.05] -- cycle;
+    \foreach \t/\o in {0.3/0.18,0.5/0.3,0.68/0.45,0.82/0.6,0.93/0.8}{\draw[th-ink,line width=0.28pt,opacity=\o] ({0.17*\t},{-0.05*sin(acos(\t))}) -- ({0.17*\t},{1.7-0.05*sin(acos(\t))});}
+    \thline{(-0.17,1.7) -- (-0.17,0) arc[start angle=180,end angle=360,x radius=0.17,y radius=0.05] -- (0.17,1.7)}
+    \thline{(0,1.7) ellipse [x radius=0.17,y radius=0.05]}
+    \draw[th pen,line width=0.65pt] (0,1.7) .. controls (0.0,1.8) and (0.03,1.84) .. (0.06,1.92);
+  \end{scope}}
+  % a tack: a round head at (#1,#2), its pin pointing along #3
+  \def\tack#1#2#3{\draw[th pen,line width=0.5pt] (#1,#2) -- ++(#3:0.17);
+    \fill[th-paper] (#1,#2) ellipse [x radius=0.075,y radius=0.04];
+    \draw[th pen,line width=0.55pt] (#1,#2) ellipse [x radius=0.075,y radius=0.04];}
+  % the cardboard box, open at the top: front left bottom corner at (#1,#2); #3 draws what is in it
+  \def\tackbox#1#2#3{\begin{scope}[shift={(#1,#2)}]
+    \fill[th lighthatch] (0.25,-0.14) -- (1.7,-0.14) -- (2.25,0.28) -- (2.25,0.5) -- (1.9,0.3) -- (1.5,0) -- (0.25,0) -- cycle;
+    % the inside: the back wall in half shade, the left wall dark
+    \fill[th-paper] (0,0.55) -- (1.5,0.55) -- (1.9,0.85) -- (0.4,0.85) -- cycle;
+    \fill[th lighthatch] (0.4,0.55) -- (1.5,0.55) -- (1.9,0.85) -- (0.4,0.85) -- cycle;
+    \fill[th hatch] (0,0.55) -- (0.4,0.55) -- (0.4,0.85) -- cycle;
+    \fill[th xhatch] (0,0.55) -- (0.4,0.55) -- (0.4,0.85) -- cycle;
+    \fill[th hatch] (0.4,0.55) -- (1.5,0.55) -- (1.62,0.64) -- (0.4,0.64) -- cycle;
+    \draw[th pen,line width=0.5pt] (0.4,0.55) -- (0.4,0.85);
+    #3
+    % the right face, in shade, and the front face
+    \fill[th-paper] (1.5,0) -- (1.9,0.3) -- (1.9,0.85) -- (1.5,0.55) -- cycle;
+    \fill[th lighthatch] (1.5,0) -- (1.9,0.3) -- (1.9,0.85) -- (1.5,0.55) -- cycle;
+    \fill[th-paper] (0,0) rectangle (1.5,0.55);
+    \thline{(0,0) rectangle (1.5,0.55)}
+    \thline{(1.5,0) -- (1.9,0.3) -- (1.9,0.85) -- (1.5,0.55)}
+    \thline{(0,0.55) -- (0.4,0.85) -- (1.9,0.85)}
+  \end{scope}}
+  % a box of matches, and one match out of it
+  \def\matches#1#2{\begin{scope}[shift={(#1,#2)}]
+    \fill[th lighthatch] (0.12,-0.1) -- (0.95,-0.1) -- (1.22,0.12) -- (1.22,0.25) -- (0.9,0) -- (0.12,0) -- cycle;
+    \fill[th-paper] (0,0) rectangle (0.9,0.24);
+    \fill[th xhatch] (0.9,0) -- (1.12,0.17) -- (1.12,0.41) -- (0.9,0.24) -- cycle;
+    \fill[th-paper] (0,0.24) -- (0.9,0.24) -- (1.12,0.41) -- (0.22,0.41) -- cycle;
+    \thline{(0,0) rectangle (0.9,0.24)}
+    \thline{(0.9,0) -- (1.12,0.17) -- (1.12,0.41) -- (0.9,0.24)}
+    \thline{(0,0.24) -- (0.22,0.41) -- (1.12,0.41)}
+    \draw[th pen,line width=0.6pt] (0.1,-0.32) -- (0.8,-0.2);
+    \fill[th-ink] (0.82,-0.197) ellipse [x radius=0.06,y radius=0.04];
+  \end{scope}}
+  % ================= the table =================
+  \fill[th-paper] (-0.35,-0.55) -- (8.75,-0.55) -- (8.3,1.25) -- (0.1,1.25) -- cycle;
+  \begin{scope}
+    \clip (-0.35,-0.55) -- (8.75,-0.55) -- (8.3,1.25) -- (0.1,1.25) -- cycle;
+    \foreach \y/\o in {1.14/0.3,0.98/0.26,0.78/0.22,0.53/0.18,0.22/0.14,-0.16/0.11}{%
+      \foreach \k in {1,...,3}{%
+        \pgfmathsetmacro{\a}{-0.4+(\k-1)*3.1+rand*0.25}
+        \pgfmathsetmacro{\b}{-0.4+\k*3.1-0.4+rand*0.3}
+        \draw[th-ink,line width=0.3pt,opacity=\o] (\a,\y) -- (\b,\y);}}
+  \end{scope}
+  \thline{(0.1,1.25) -- (8.3,1.25)}
+  \thline{(0.1,1.25) -- (-0.35,-0.55)}
+  \thline{(8.3,1.25) -- (8.75,-0.55)}
+  \begin{scope}
+    \clip (-0.35,-0.55) rectangle (8.75,-0.8);
+    \foreach \x in {-0.5,-0.44,...,8.8}{\draw[th-ink,line width=0.3pt,opacity=0.6] (\x,-0.8) -- (\x+0.22,-0.55);}
+  \end{scope}
+  \thline{(-0.35,-0.55) -- (8.75,-0.55)}
+  \draw[th pen,line width=0.5pt] (-0.35,-0.8) -- (8.75,-0.8) (-0.35,-0.55) -- (-0.35,-0.8) (8.75,-0.55) -- (8.75,-0.8);
+  % ---- handed over full: the tacks are in the box ----
+  \candle{0.75}{0.5}
+  \tackbox{1.55}{0.05}{%
+    \fill[th-paper] (0.05,0.55) -- (1.5,0.55) -- (1.8,0.775) .. controls (1.4,0.83) and (0.9,0.74) .. (0.42,0.8) -- cycle;
+    \draw[th pen,line width=0.4pt] (1.8,0.775) .. controls (1.4,0.83) and (0.9,0.74) .. (0.42,0.8);
+    \foreach \x/\y in {0.3/0.61,0.55/0.66,0.82/0.6,1.08/0.65,1.33/0.61,0.62/0.73,0.95/0.72,1.25/0.73,1.55/0.71,0.45/0.75}{%
+      \draw[th pen,line width=0.5pt] (\x,\y) ellipse [x radius=0.075,y radius=0.04];}
+    \foreach \x/\y/\a in {0.75/0.77/75,1.12/0.78/100,1.45/0.78/60}{\tack{\x}{\y}{\a}}}
+  \matches{0.1}{-0.12}
+  % ---- handed over empty: the tacks are beside it ----
+  \candle{5.05}{0.5}
+  \tackbox{5.85}{0.25}{}
+  \matches{4.35}{-0.12}
+  \foreach \x/\y/\a in {6.05/-0.05/200,6.45/-0.22/330,6.8/0.02/160,7.15/-0.2/20,7.5/-0.02/250,7.85/-0.25/140,8.05/0.3/300,6.25/-0.36/60,7.0/-0.38/190,7.62/-0.4/30,8.0/0.72/210}{\tack{\x}{\y}{\a}}
+  \node[th caps] at (1.9,-1.15) {handed over full};
+  \node[th caps] at (6.4,-1.15) {handed over empty};
+  % ================= the wall, and the box seen as a shelf =================
+  \begin{scope}[shift={(9.55,0)}]
+    \begin{scope}
+      \clip (0,-0.8) rectangle (3.5,3.2);
+      \foreach \y in {-0.75,-0.69,...,3.2}{\draw[th-ink,line width=0.28pt,opacity={0.12+0.1*(\y+0.8)}] (0,\y) -- (3.5,\y);}
+    \end{scope}
+    \draw[th pen,line width=0.5pt] (0,-0.8) -- (0,3.2) (3.5,-0.8) -- (3.5,3.2);
+    % the shadow the shelf throws down the wall
+    \fill[th hatch] (1.0,0.75) -- (2.5,0.75) -- (2.85,0.45) -- (1.35,0.45) -- cycle;
+    % the back of the box against the wall, two tacks through it
+    \fill[th-paper] (0.75,1.3) -- (2.25,1.3) -- (2.55,1.52) -- (1.05,1.52) -- cycle;
+    \fill[th lighthatch] (0.75,1.3) -- (2.25,1.3) -- (2.55,1.52) -- (1.05,1.52) -- cycle;
+    \foreach \x in {1.3,2.12}{\fill[th-ink] (\x,1.42) circle (0.035); \draw[th pen,line width=0.45pt] (\x,1.42) circle (0.07);}
+    % the candle standing in it, lit
+    \begin{scope}[shift={(1.62,1.05)}]
+      \fill[th-paper] (-0.17,0) -- (-0.17,1.7) arc[start angle=180,end angle=0,x radius=0.17,y radius=0.05] -- (0.17,0) -- cycle;
+      \foreach \t/\o in {0.3/0.18,0.5/0.3,0.68/0.45,0.82/0.6,0.93/0.8}{\draw[th-ink,line width=0.28pt,opacity=\o] ({0.17*\t},0) -- ({0.17*\t},{1.7-0.05*sin(acos(\t))});}
+      \thline{(-0.17,0) -- (-0.17,1.7)}
+      \thline{(0.17,0) -- (0.17,1.7)}
+      \thline{(0,1.7) ellipse [x radius=0.17,y radius=0.05]}
+      \draw[th pen,line width=0.65pt] (0,1.7) .. controls (0.0,1.8) and (0.03,1.84) .. (0.05,1.9);
+      \fill[th-paper] (0.05,1.88) .. controls (-0.12,2.0) and (-0.04,2.2) .. (0.06,2.38) .. controls (0.14,2.2) and (0.2,2.0) .. cycle;
+      \thline{(0.05,1.88) .. controls (-0.12,2.0) and (-0.04,2.2) .. (0.06,2.38) .. controls (0.14,2.2) and (0.2,2.0) .. cycle}
+      \foreach \a in {20,55,90,125,160}{\draw[th faint,line width=0.4pt] ($(0.05,2.1)+(\a:0.42)$) -- ($(0.05,2.1)+(\a:0.6)$);}
+    \end{scope}
+    % the box itself, in crimson: the one thing that changed its job
+    \fill[th-paper] (2.25,0.75) -- (2.55,0.97) -- (2.55,1.52) -- (2.25,1.3) -- cycle;
+    \fill[th lighthatch] (2.25,0.75) -- (2.55,0.97) -- (2.55,1.52) -- (2.25,1.3) -- cycle;
+    \fill[th-paper] (0.75,0.75) rectangle (2.25,1.3);
+    \thline[th red]{(0.75,0.75) rectangle (2.25,1.3)}
+    \thline[th red]{(2.25,0.75) -- (2.55,0.97) -- (2.55,1.52) -- (2.25,1.3)}
+    \thline[th red]{(0.75,1.3) -- (1.05,1.52) -- (2.55,1.52)}
+    \node[th redlabel] at (1.75,-1.15) {the box as a shelf};
+  \end{scope}
+\end{tikzpicture}
+\end{thfigure}

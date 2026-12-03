@@ -1,0 +1,38 @@
+\begin{thfigure}{A tree laid over a triangle of its height, root on the point, each node's two children on the two cells below its cell. The two cousins land on one cell, and a cell counts as held while any node lying on it holds a penny.}
+\begin{tikzpicture}[x=1cm,y=1cm]
+  \def\penny#1#2{\fill[th-paper] (#1,#2) circle (0.27);\fill[th lighthatch] (#1+0.05,#2-0.06) circle (0.24);\thshut{#1}{#2}{0.22}}
+  \def\bare#1#2{\fill[th-paper] (#1,#2) circle (0.22);\thdot{#1}{#2}{0.22}}
+  % ---------------- the tree by itself ----------------
+  \begin{scope}[shift={(0,0.35)}]
+    \foreach \a/\b/\c/\d in {1.9/3.0/0.9/1.7, 1.9/3.0/2.9/1.7, 0.9/1.7/0.4/0.4, 0.9/1.7/1.4/0.4, 2.9/1.7/2.4/0.4, 2.9/1.7/3.4/0.4} {
+      \thline[th pen,line width=0.65pt]{(\a,\b) -- (\c,\d)}
+    }
+    \bare{1.9}{3.0}\bare{2.9}{1.7}\bare{0.4}{0.4}\bare{1.4}{0.4}
+    \penny{0.9}{1.7}\penny{2.4}{0.4}\penny{3.4}{0.4}
+    \thring[th red]{1.4}{0.4}{0.33}\thring[th red]{2.4}{0.4}{0.33}
+    \node[th redlabel,anchor=north] at (1.9,-0.05) {cousins};
+    \node[th caps,anchor=south] at (1.9,3.4) {the tree};
+  \end{scope}
+  \thline[th pen,th tip]{(3.75,2.75) .. controls (4.25,3.2) and (4.8,3.2) .. (5.3,2.8)}
+  \node[th small,anchor=south] at (4.5,3.15) {laid over};
+  % ---------------- the triangle, with the tree lying on it ----------------
+  \begin{scope}[shift={(5.6,0)}]
+    \foreach \r/\i/\held in {0/0/0,0/1/1,0/2/1,1/0/1,1/1/0,2/0/0} {
+      \pgfmathsetmacro{\xa}{1.15*\r+2.3*\i}
+      \pgfmathsetmacro{\ya}{1.3*\r}
+      \fill[th lighthatch] (\xa+0.09,\ya-0.09) rectangle (\xa+2.29,\ya+1.06);
+      \fill[th-paper] (\xa,\ya) rectangle (\xa+2.2,\ya+1.15);
+      \ifnum\held=1 \fill[th lighthatch] (\xa,\ya) rectangle (\xa+2.2,\ya+1.15);\fi
+      \thline{(\xa,\ya) rectangle (\xa+2.2,\ya+1.15)}
+    }
+    \foreach \a/\b/\c/\d in {3.4/3.175/2.25/1.875, 3.4/3.175/4.55/1.875, 2.25/1.875/1.1/0.575, 2.25/1.875/2.9/0.575, 4.55/1.875/3.9/0.575, 4.55/1.875/5.7/0.575} {
+      \thline[th pen,line width=0.65pt]{(\a,\b) -- (\c,\d)}
+    }
+    \bare{3.4}{3.175}\bare{4.55}{1.875}\bare{1.1}{0.575}\bare{2.9}{0.575}
+    \penny{2.25}{1.875}\penny{3.9}{0.575}\penny{5.7}{0.575}
+    \thring[th red]{2.9}{0.575}{0.33}\thring[th red]{3.9}{0.575}{0.33}
+    \node[th redlabel,anchor=north] at (3.4,-0.2) {both cousins on one cell};
+    \node[th caps,anchor=south west] at (4.8,3.2) {the triangle};
+  \end{scope}
+\end{tikzpicture}
+\end{thfigure}

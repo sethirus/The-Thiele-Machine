@@ -1,0 +1,29 @@
+\begin{thfigure}{Five pennies and no marks. A square's price is the height of its step: one tick for each of the first five, two as far as square 15, four to 25, six to 28, eight to 30, and ten for the wall.}
+\begin{tikzpicture}[x=0.4cm,y=0.4cm]
+  \def\stair{(0,0) -- (0,1) -- (5,1) -- (5,2) -- (15,2) -- (15,4) -- (25,4) -- (25,6) -- (28,6) -- (28,8) -- (30,8) -- (30,10) -- (31,10) -- (31,0) -- cycle}
+  % the shadow the stair throws on the ground, light from the upper left
+  \fill[th lighthatch] (31,0) -- (31,10) -- (32.3,8.9) -- (32.3,-0.45) -- (0.6,-0.45) -- (0,0) -- cycle;
+  \fill[th-paper] \stair;
+  % one course for every tick, one upright for every square
+  \begin{scope}
+    \clip \stair;
+    \foreach \y in {1,...,9} { \draw[th faint,line width=0.3pt] (0,\y) -- (31,\y); }
+    \foreach \x in {1,...,30} { \draw[th faint,line width=0.3pt] (\x,0) -- (\x,10); }
+    % the risers in shade
+    \foreach \x/\ya/\yb in {5/1/2,15/2/4,25/4/6,28/6/8,30/8/10} { \fill[th hatch] (\x,0) rectangle (\x+0.38,\yb); }
+  \end{scope}
+  \thline{\stair}
+  % the price on each tread
+  \foreach \x/\y/\p in {2.5/1/1,10/2/2,20/4/4,26.5/6/6,29/8/8} { \node[th label,anchor=south] at (\x,\y+0.05) {\p}; }
+  \node[th caps,anchor=south west] at (0,2.3) {ticks a square};
+  % the squares along the bottom
+  \foreach \x/\n in {1/1,5/5,15/15,25/25} { \node[th small,anchor=north] at (\x-0.5,-0.55) {\n}; }
+  \node[th small,anchor=north] at (27.4,-0.55) {28};
+  \node[th small,anchor=north] at (29.4,-0.55) {30};
+  \node[th caps,anchor=north west] at (0,-1.75) {square};
+  % the wall, in crimson
+  \draw[th red,line width=1pt] (30,0) rectangle (31,10);
+  \node[th redlabel,anchor=south east] at (30.6,10.35) {square 31, the wall: ten ticks};
+  \node[th redlabel,font=\itshape\footnotesize,anchor=north] at (30.6,-0.55) {31};
+\end{tikzpicture}
+\end{thfigure}

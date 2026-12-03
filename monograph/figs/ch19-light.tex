@@ -1,0 +1,47 @@
+\begin{thfigure}{The light off a dial carries its reading to every corner of the room. Each person catches a different scrap of it, they all agree where the pointer is, and nobody has touched the dial.}
+\begin{tikzpicture}[x=1cm,y=1cm]
+  % a reader: an eye at (#1,#2)
+  \def\eye#1#2{%
+    \begin{scope}[shift={({#1},{#2})}]
+      \fill[th-paper] (-0.3,0) .. controls (-0.12,0.22) and (0.12,0.22) .. (0.3,0) .. controls (0.12,-0.22) and (-0.12,-0.22) .. cycle;
+      \thline{(-0.3,0) .. controls (-0.12,0.22) and (0.12,0.22) .. (0.3,0) .. controls (0.12,-0.22) and (-0.12,-0.22) .. cycle}
+      \fill[th-ink] (0,0.02) circle (0.065);
+      \thring{0}{0.02}{0.11}
+    \end{scope}}
+  % what one reader caught: a small copy of the reading at (#1,#2)
+  \def\copyof#1#2{%
+    \fill[th-paper] (#1,#2) circle (0.3);
+    \thring[th pen,line width=0.6pt]{#1}{#2}{0.3}
+    \foreach \a in {210,150,90,30,-30}{\draw[th-ink,line width=0.3pt] ($(#1,#2)+(\a:0.21)$) -- ($(#1,#2)+(\a:0.27)$);}
+    \draw[th red,line width=0.9pt] (#1,#2) -- ++(60:0.22);
+    \fill[th-ink] (#1,#2) circle (0.025);}
+  % ================= the light, a scrap of it to each reader =================
+  \foreach \x/\y/\a in {6.0/4.25/42,8.3/2.95/14,10.9/3.9/20,7.3/0.85/-22,10.4/0.75/-14,12.3/2.3/0}{%
+    \draw[th faint,dash pattern=on 3.2pt off 2.4pt] ($(2.2,2.3)+(\a:1.55)$) -- ($(\x,\y)+(\a+180:0.45)$);}
+  % ================= the dial on its stand =================
+  \fill[th lighthatch] (2.75,0.12) ellipse [x radius=1.75,y radius=0.2];
+  \fill[th-paper] (1.55,0.2) -- (1.85,0.95) -- (2.55,0.95) -- (2.85,0.2) -- cycle;
+  \fill[th lighthatch] (2.3,0.2) -- (2.35,0.95) -- (2.55,0.95) -- (2.85,0.2) -- cycle;
+  \thline{(1.55,0.2) -- (1.85,0.95) -- (2.55,0.95) -- (2.85,0.2) -- cycle}
+  \fill[th-paper] (2.2,2.3) circle (1.42);
+  \fill[th hatch,even odd rule] (2.2,2.3) circle (1.42) (2.2,2.3) circle (1.2);
+  \begin{scope}
+    \clip (2.2,2.3) circle (1.42);
+    \fill[th xhatch,even odd rule] (2.45,2.05) circle (1.42) (2.2,2.3) circle (1.2);
+  \end{scope}
+  \thring{2.2}{2.3}{1.42}
+  \thring[th ghost]{2.22}{2.28}{1.445}
+  \thring[th pen,line width=0.6pt]{2.2}{2.3}{1.2}
+  \foreach \a in {210,180,...,-30}{\draw[th pen,line width=0.6pt] ($(2.2,2.3)+(\a:0.92)$) -- ($(2.2,2.3)+(\a:1.08)$);}
+  \foreach \a in {195,165,...,-15}{\draw[th-ink,line width=0.3pt] ($(2.2,2.3)+(\a:1.0)$) -- ($(2.2,2.3)+(\a:1.08)$);}
+  \thline[th red]{(2.2,2.3) -- ++(60:0.86)}
+  \fill[th-ink] (2.2,2.3) circle (0.07);
+  \node[th small,anchor=north] at (2.2,-0.15) {the dial, and nobody touching it};
+  % ================= the readers, and what each one caught =================
+  \foreach \x/\y in {6.0/4.25,8.3/2.95,10.9/3.9,7.3/0.85,10.4/0.75,12.3/2.3}{%
+    \eye{\x}{\y}
+    \copyof{\x+0.1}{\y-0.68}}
+  \node[th small,anchor=south] at (8.6,4.55) {each catches a different scrap of the light};
+  \node[th redlabel,font=\itshape\footnotesize,anchor=north] at (9.0,-0.15) {and every one of them reads the pointer in the same place};
+\end{tikzpicture}
+\end{thfigure}

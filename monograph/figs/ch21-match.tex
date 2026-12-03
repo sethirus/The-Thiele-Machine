@@ -1,0 +1,50 @@
+\begin{thfigure}{Draw a state twice and shade where the two draws match. Spread evenly, the shaded part is a quarter and a quarter, a half. With three quarters on one state it's nine sixteenths and one sixteenth, so bunching made a match likelier.}
+\begin{tikzpicture}[x=1cm,y=1cm]
+  \definecolor{th-sheet}{RGB}{252,250,245}
+  % a square card whose sides are cut in the chances of the two states:
+  % #1 where it lies, #2 how much of a side (out of 3.2) the first state takes
+  \def\card#1#2{%
+    \begin{scope}[shift={(#1,0)}]
+      \fill[th lighthatch] (0.12,-0.12) rectangle (3.32,3.08);
+      \fill[th-sheet] (0,0) rectangle (3.2,3.2);
+      % the two draws match here
+      \fill[th hatch] (0,{3.2-#2}) rectangle (#2,3.2);
+      \fill[th hatch] (#2,0) rectangle (3.2,{3.2-#2});
+      \thline{(-0.05,0) -- (3.24,0.01)}
+      \thline{(3.2,-0.05) -- (3.21,3.24)}
+      \thline{(3.25,3.2) -- (-0.04,3.21)}
+      \thline{(0,3.25) -- (0.01,-0.04)}
+      \thline[th pen,line width=0.55pt]{(#2,-0.03) -- (#2,3.23)}
+      \thline[th pen,line width=0.55pt]{(-0.03,{3.2-#2}) -- (3.23,{3.2-#2})}
+      % the two states, along the top for the first draw and down the side for the second
+      \pgfmathsetmacro{\ma}{#2/2}
+      \pgfmathsetmacro{\mb}{(3.2+#2)/2}
+      \pgfmathsetmacro{\mc}{3.2-#2/2}
+      \pgfmathsetmacro{\md}{(3.2-#2)/2}
+      \thdot{\ma}{3.55}{0.13}
+      \thshut{\mb}{3.55}{0.13}
+      \thdot{-0.35}{\mc}{0.13}
+      \thshut{-0.35}{\md}{0.13}
+      \node[th caps] at (1.6,4.55) {first draw};
+      \node[th caps,rotate=90] at (-1.45,1.6) {second draw};
+    \end{scope}}
+  % ---------------- two equally likely states ----------------
+  \card{0}{1.6}
+  \foreach \x in {0.8,2.4}{\node[th small] at (\x,3.98) {$\tfrac12$};}
+  \foreach \y in {0.8,2.4}{\node[th small] at (-0.82,\y) {$\tfrac12$};}
+  \node[th label,fill=th-sheet,inner sep=2pt,rounded corners=2pt] at (0.8,2.4) {$\tfrac14$};
+  \node[th label,fill=th-sheet,inner sep=2pt,rounded corners=2pt] at (2.4,0.8) {$\tfrac14$};
+  \node[th caps] at (1.6,-0.5) {two equally likely states};
+  \node[th label] at (1.6,-1.0) {a match half the time};
+  % ---------------- three quarters on one and a quarter on the other ----------------
+  \card{6.9}{2.4}
+  \node[th small] at (8.1,3.98) {$\tfrac34$};
+  \node[th small] at (9.7,3.98) {$\tfrac14$};
+  \node[th small] at (6.08,2.0) {$\tfrac34$};
+  \node[th small] at (6.08,0.4) {$\tfrac14$};
+  \node[th label,fill=th-sheet,inner sep=2pt,rounded corners=2pt] at (8.1,2.0) {$\tfrac{9}{16}$};
+  \node[th label,fill=th-sheet,inner sep=1.2pt,rounded corners=2pt] at (9.7,0.4) {$\tfrac{1}{16}$};
+  \node[th caps] at (8.5,-0.5) {three quarters and a quarter};
+  \node[th redlabel] at (8.5,-1.0) {a match ten times in sixteen};
+\end{tikzpicture}
+\end{thfigure}

@@ -1,0 +1,26 @@
+\begin{thfigure}{A butterfly forgets nothing. Its two answers give back the two numbers that went in, so it can write them over its own inputs and need no more room.}
+\begin{tikzpicture}[x=1cm,y=1cm]
+  % a register: a slip of paper with something written on it
+  \def\slip#1#2#3{\begin{scope}[shift={({#1},{#2})}]
+    \fill[th lighthatch] (0.09,-0.09) rectangle (2.19,0.81);
+    \fill[th-paper] (0,0) rectangle (2.1,0.9);
+    \thline{(0,0) rectangle (2.1,0.9)}
+    \node[text=th-ink] at (1.05,0.45) {#3};
+  \end{scope}}
+  \slip{0}{2.4}{$a$}
+  \slip{0}{0.6}{$b$}
+  \slip{6.6}{2.4}{$a+wb$}
+  \slip{6.6}{0.6}{$a-wb$}
+  % the butterfly: each answer is made from both numbers
+  \foreach \ya/\yb in {2.85/2.85, 2.85/1.05, 1.05/2.85, 1.05/1.05} {
+    \thline[th pen,line width=0.65pt,-{Stealth[length=2.4mm,width=1.8mm,round]}]{(2.35,\ya) -- (6.4,\yb)}
+  }
+  \node[th caps,fill=th-paper,inner sep=2pt] at (4.375,3.25) {one butterfly};
+  % and back again
+  \draw[th red,line width=0.9pt] (8.95,3.3) -- (9.1,3.3) -- (9.1,0.6) -- (8.95,0.6);
+  \thline[th red,th tip]{(9.1,3.3) .. controls (9.1,4.7) and (1.3,4.9) .. (1.05,3.45)}
+  \thline[th red,th tip]{(9.1,0.6) .. controls (9.1,-0.8) and (1.3,-1.0) .. (1.05,0.45)}
+  \node[th redlabel] at (4.9,4.72) {add the two and halve: $a$ again};
+  \node[th redlabel] at (4.9,-0.82) {subtract, halve, divide by $w$: $b$ again};
+\end{tikzpicture}
+\end{thfigure}

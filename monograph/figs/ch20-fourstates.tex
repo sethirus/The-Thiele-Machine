@@ -1,0 +1,26 @@
+\begin{thfigure}{Only the first state reads no. The second's and the third's arrows meet, and the newcomer's lands alone.}
+\begin{tikzpicture}[x=1cm,y=1cm]
+  \definecolor{th-sheet}{RGB}{252,250,245}
+  % a slip of paper, lying a little crooked, with its shadow engraved under it
+  \begin{scope}[rotate=0.5]
+    \fill[th lighthatch] (0.18,-1.78) -- (10.98,-1.78) -- (10.98,2.3) -- (10.8,2.35) -- (10.8,-1.6) -- (0.18,-1.6) -- cycle;
+    \fill[th-sheet] (0,-1.6) rectangle (10.8,2.4);
+    \thline{(0,-1.6) rectangle (10.8,2.4)}
+  \end{scope}
+  % the four states: the first reads no, the rest read yes
+  \fill[th-sheet] (1.3,0) circle (0.24);
+  \thdot{1.3}{0}{0.24}
+  \foreach \x in {3.9,6.5,9.1}{\thshut{\x}{0}{0.24}}
+  \foreach \x/\n in {1.3/first,3.9/second,6.5/third,9.1/fourth}{\node[th caps] at (\x,-0.62) {\n};}
+  \node[th small] at (1.3,-1.08) {reads no};
+  \foreach \x in {3.9,6.5,9.1}{\node[th small] at (\x,-1.08) {reads yes};}
+  % the move
+  \thline[th pen,th tip]{(1.5,0.26) .. controls (2.1,1.0) and (3.05,1.0) .. (3.66,0.3)}
+  \thline[th red,th tip]{(4.1,0.26) .. controls (4.7,1.0) and (5.65,1.0) .. (6.26,0.3)}
+  \thline[th red,th tip]{(6.73,0.14) .. controls (7.6,0.55) and (7.25,1.5) .. (6.6,0.36)}
+  \thline[th pen,th tip]{(9.33,0.14) .. controls (10.2,0.55) and (9.85,1.5) .. (9.2,0.36)}
+  \node[th small] at (2.55,1.2) {lands alone};
+  \node[th redlabel] at (6.1,1.75) {two arrows meet here};
+  \node[th small] at (9.5,1.55) {stays};
+\end{tikzpicture}
+\end{thfigure}

@@ -1,0 +1,73 @@
+\begin{thfigure}{The test. One half of a pair goes in the safe and the other half into a sealed machine of n quantum bits. Every tick, each bit in the machine has its phase flipped with chance p. Nobody hands in a fresh bit, and nothing is measured from outside.}
+\begin{tikzpicture}[x=1cm,y=1cm]
+  \definecolor{th-sheet}{RGB}{252,250,245}
+  % light from the upper left: every shadow falls to the lower right
+  % ================= the safe =================
+  \fill[th lighthatch] (0.25,-0.2) -- (2.95,-0.2) -- (3.3,0.1) -- (2.65,0.1) -- (2.2,-0.02) -- (0.25,-0.02) -- cycle;
+  \fill[th-sheet] (0,0) rectangle (2.2,2.3);
+  \fill[th-sheet] (0,2.3) -- (2.2,2.3) -- (2.65,2.63) -- (0.45,2.63) -- cycle;
+  \fill[th lighthatch] (0,2.3) -- (2.2,2.3) -- (2.65,2.63) -- (0.45,2.63) -- cycle;
+  \fill[th hatch] (2.2,0) -- (2.65,0.33) -- (2.65,2.63) -- (2.2,2.3) -- cycle;
+  \fill[th xhatch] (2.2,0) -- (2.65,0.33) -- (2.65,1.2) -- (2.2,0.87) -- cycle;
+  \thline{(0,0) -- (2.2,0) -- (2.2,2.3) -- (0,2.3) -- cycle}
+  \thline{(0,2.3) -- (0.45,2.63) -- (2.65,2.63) -- (2.2,2.3)}
+  \thline{(2.2,0) -- (2.65,0.33) -- (2.65,2.63)}
+  % the door, its hinges, the dial and the handle
+  \thline[th pen,line width=0.6pt]{(0.22,0.2) -- (1.98,0.2) -- (1.98,2.1) -- (0.22,2.1) -- cycle}
+  \draw[th ghost] (0.26,0.24) -- (1.94,0.24) -- (1.94,2.06);
+  \foreach \y in {0.5,1.62}{%
+    \fill[th hatch] (0.12,\y) rectangle (0.3,\y+0.3);
+    \draw[th pen,line width=0.5pt] (0.12,\y) rectangle (0.3,\y+0.3);}
+  \fill[th-sheet] (1.38,1.42) circle (0.3);
+  \thring[th pen,line width=0.7pt]{1.38}{1.42}{0.3}
+  \foreach \a in {0,30,...,330}{\draw[th pen,line width=0.4pt] ({1.38+0.22*cos(\a)},{1.42+0.22*sin(\a)}) -- ({1.38+0.29*cos(\a)},{1.42+0.29*sin(\a)});}
+  \fill[th hatch] (1.38,1.42) circle (0.1);
+  \draw[th pen,line width=0.5pt] (1.38,1.42) circle (0.1);
+  \thline[th pen,line width=1.1pt]{(1.12,0.66) -- (1.64,0.66)}
+  \draw[th pen,line width=0.6pt] (1.38,0.66) -- (1.38,0.82);
+  % the half kept inside, drawn the way a hidden edge is drawn
+  \fill[th-sheet] (0.68,0.72) circle (0.17);
+  \draw[th red,line width=0.8pt,dash pattern=on 1.5pt off 1.2pt] (0.68,0.72) circle (0.17);
+  \node[th caps] at (1.25,-0.55) {the safe};
+  \node[th small] at (1.25,-0.98) {never touched};
+  % ================= the sealed machine =================
+  \fill[th lighthatch] (4.75,-0.2) -- (11.15,-0.2) -- (11.5,0.1) -- (10.85,0.1) -- (10.4,-0.02) -- (4.75,-0.02) -- cycle;
+  \fill[th-sheet] (4.5,0) rectangle (10.4,1.7);
+  \fill[th-sheet] (4.5,1.7) -- (10.4,1.7) -- (10.85,2.03) -- (4.95,2.03) -- cycle;
+  \fill[th lighthatch] (4.5,1.7) -- (10.4,1.7) -- (10.85,2.03) -- (4.95,2.03) -- cycle;
+  \fill[th hatch] (10.4,0) -- (10.85,0.33) -- (10.85,2.03) -- (10.4,1.7) -- cycle;
+  \fill[th xhatch] (10.4,0) -- (10.85,0.33) -- (10.85,0.95) -- (10.4,0.62) -- cycle;
+  \thline{(4.5,0) -- (10.4,0) -- (10.4,1.7) -- (4.5,1.7) -- cycle}
+  \thline{(4.5,1.7) -- (4.95,2.03) -- (10.85,2.03) -- (10.4,1.7)}
+  \thline{(10.4,0) -- (10.85,0.33) -- (10.85,2.03)}
+  % the lid's seam, and the seal across it
+  \thline[th pen,line width=0.55pt]{(4.5,1.32) -- (10.4,1.32)}
+  \draw[th pen,line width=0.55pt] (10.4,1.32) -- (10.85,1.65);
+  \fill[th-sheet] (7.2,0.98) -- (7.32,1.3) -- (7.58,1.3) -- (7.7,0.98) -- (7.45,1.08) -- cycle;
+  \draw[th pen,line width=0.5pt] (7.2,0.98) -- (7.32,1.3) (7.58,1.3) -- (7.7,0.98) -- (7.45,1.08) -- (7.2,0.98);
+  \fill[th-sheet] (7.45,1.34) circle (0.21);
+  \thshut{7.45}{1.34}{0.21}
+  % the bits inside: the half handed over, and the machine's own
+  \fill[th-sheet] (5.1,0.52) circle (0.17);
+  \draw[th red,line width=0.8pt,dash pattern=on 1.5pt off 1.2pt] (5.1,0.52) circle (0.17);
+  \foreach \x in {5.85,6.6,8.75,9.5}{%
+    \draw[th pen,line width=0.6pt,dash pattern=on 1.5pt off 1.2pt] (\x,0.52) circle (0.17);}
+  \foreach \x in {7.3,7.68,8.06}{\fill[th-ink] (\x,0.52) circle (0.025);}
+  \node[th caps] at (7.45,-0.55) {the sealed machine};
+  \node[th small] at (7.45,-0.98) {n quantum bits, and any reversible step it likes between ticks};
+  % the pair: one half in each
+  \thline[th red,dash pattern=on 3pt off 2pt,line width=0.9pt]{(0.74,0.9) .. controls (1.4,3.9) and (4.3,3.8) .. (5.06,0.71)}
+  \node[th redlabel,align=center] at (2.9,3.72) {one pair,\\made to agree};
+  % the noise, on every bit, every tick
+  \foreach \x in {5.35,6.1,6.85,9.0,9.75}{%
+    \draw[th pen,line width=0.55pt,decorate,decoration={snake,amplitude=0.55mm,segment length=1.9mm,post length=1.4mm},-{Stealth[length=1.8mm,width=1.4mm]}] (\x,3.05) -- (\x,2.12);}
+  \node[th label] at (7.75,3.4) {every tick, each bit's phase is flipped with chance $p$};
+  % nothing handed in, nothing read out: each arrow struck through
+  \thline[th pen,line width=0.6pt,-{Stealth[length=2mm,width=1.6mm]}]{(12.5,1.5) -- (11.25,1.5)}
+  \draw[th pen,line width=0.9pt] (11.78,1.34) -- (12.06,1.66) (11.78,1.66) -- (12.06,1.34);
+  \node[th small,anchor=south] at (11.95,1.68) {no fresh bit};
+  \thline[th pen,line width=0.6pt,-{Stealth[length=2mm,width=1.6mm]}]{(11.25,0.78) -- (12.5,0.78)}
+  \draw[th pen,line width=0.9pt] (11.7,0.62) -- (11.98,0.94) (11.7,0.94) -- (11.98,0.62);
+  \node[th small,anchor=north] at (11.95,0.6) {nothing read};
+\end{tikzpicture}
+\end{thfigure}

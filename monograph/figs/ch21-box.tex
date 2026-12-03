@@ -1,0 +1,74 @@
+\begin{thfigure}{The box with two levers. The tabletop shows a value, and the whole states stand above the value they show. Every pull adds at least one state above 0, so within T pulls the box needs T plus 3.}
+\begin{tikzpicture}[x=1cm,y=1cm]
+  \definecolor{th-sheet}{RGB}{252,250,245}
+  % a bead on a spindle, lit from the upper left: #3 is the colour of its outline
+  \def\bead#1#2#3{%
+    \fill[th-sheet] (#1,#2) ellipse [x radius=0.31,y radius=0.21];
+    \begin{scope}
+      \clip (#1,#2) ellipse [x radius=0.31,y radius=0.21];
+      \fill[th lighthatch] ({#1-0.02},{#2-0.3}) rectangle ({#1+0.4},{#2+0.3});
+      \fill[th hatch] ({#1+0.13},{#2-0.3}) rectangle ({#1+0.4},{#2+0.3});
+    \end{scope}
+    \draw[th pen,#3] (#1,#2) ellipse [x radius=0.31,y radius=0.21];
+    \draw[th ghost] ({#1+0.02},{#2-0.02}) ellipse [x radius=0.31,y radius=0.21];}
+  % a lever on the front of the box: a slot and a knob
+  \def\lever#1{%
+    \fill[th hatch] (#1-0.07,0.3) rectangle (#1+0.07,1.15);
+    \draw[th pen,line width=0.55pt,rounded corners=1.5pt] (#1-0.07,0.3) rectangle (#1+0.07,1.15);
+    \fill[th hatch] (#1+0.05,0.87) circle (0.19);
+    \fill[th-sheet] (#1,0.92) circle (0.19);
+    \fill[th lighthatch] (#1,0.92) circle (0.19);
+    \thdot{#1}{0.92}{0.19}
+    \fill[th-sheet] (#1-0.05,0.97) circle (0.07);}
+  % ================= the box =================
+  \fill[th lighthatch] (0.3,-0.2) -- (10.2,-0.2) -- (11.25,0.75) -- (10.0,0.75) -- (9.0,-0.02) -- (0.3,-0.02) -- cycle;
+  \fill[th-sheet] (0,0) rectangle (9,1.5);
+  \fill[th hatch] (9,0) -- (10,0.9) -- (10,2.4) -- (9,1.5) -- cycle;
+  \fill[th xhatch] (9,0) -- (10,0.9) -- (10,1.45) -- (9,0.55) -- cycle;
+  % the tabletop, with a little grain
+  \fill[th-sheet] (0,1.5) -- (9,1.5) -- (10,2.4) -- (1,2.4) -- cycle;
+  \begin{scope}
+    \clip (0,1.5) -- (9,1.5) -- (10,2.4) -- (1,2.4) -- cycle;
+    \foreach \y/\o in {1.58/0.14,1.7/0.17,1.84/0.2,1.99/0.23,2.15/0.27,2.31/0.3}{%
+      \foreach \k in {1,...,3}{%
+        \pgfmathsetmacro{\a}{(\y-1.5)/0.9+(\k-1)*3+rand*0.25}
+        \pgfmathsetmacro{\b}{(\y-1.5)/0.9+\k*3-0.4+rand*0.3}
+        \draw[th-ink,line width=0.3pt,opacity=\o] (\a,\y) -- (\b,\y);}}
+  \end{scope}
+  \thline{(0,0) -- (9,0) -- (9,1.5) -- (0,1.5) -- cycle}
+  \thline{(0,1.5) -- (1,2.4) -- (10,2.4) -- (9,1.5)}
+  \thline{(9,0) -- (10,0.9) -- (10,2.4)}
+  \node[th caps,anchor=west] at (3.55,0.72) {the box};
+  % the two levers
+  \lever{2.3}
+  \lever{8.0}
+  \node[th small,align=center] at (2.3,-0.62) {the first lever wipes\\1 to 0, leaves 2 alone};
+  \node[th small,align=center] at (8.0,-0.62) {the second lever wipes\\2 to 0, leaves 1 alone};
+  % ================= what the tabletop shows, and the whole states above each value =================
+  \foreach \x/\v in {2.6/1,5.6/0,8.6/2}{%
+    \fill[th-sheet] (\x,1.95) ellipse [x radius=0.52,y radius=0.19];
+    \draw[th pen,line width=0.55pt] (\x,1.95) ellipse [x radius=0.52,y radius=0.19];
+    \node[font=\large\itshape,text=th-ink] at (\x-0.85,1.8) {\v};}
+  \thline[th pen,line width=0.9pt]{(2.6,1.95) -- (2.6,3.25)}
+  \thline[th pen,line width=0.9pt]{(8.6,1.95) -- (8.6,3.25)}
+  \thline[th pen,line width=0.9pt]{(5.6,1.95) -- (5.6,6.05)}
+  \bead{2.6}{2.72}{}
+  \bead{8.6}{2.72}{}
+  \bead{5.6}{2.72}{}
+  \foreach \y in {3.3,3.88,4.46,5.52}{\bead{5.6}{\y}{th-red,line width=1pt}}
+  \foreach \y in {4.86,4.99,5.12}{\fill[th-red] (5.95,\y) circle (0.028);}
+  % the tabletop moves
+  \thline[th pen,line width=0.6pt,th tip]{(3.3,2.2) -- (5.0,2.2)}
+  \thline[th pen,line width=0.6pt,th tip]{(7.95,2.2) -- (6.25,2.2)}
+  % the labels
+  \node[th small] at (2.6,3.55) {a start};
+  \node[th small] at (8.6,3.55) {a start};
+  \node[th small,anchor=east] at (5.12,2.72) {the zero start};
+  \draw[th red,line width=0.7pt] (6.12,3.12) -- (6.26,3.12) -- (6.26,5.7) -- (6.12,5.7);
+  \node[th redlabel,anchor=west,align=left] at (6.42,4.45) {T more: every pull\\adds at least one};
+  \node[th small,anchor=west,align=left] at (0.1,4.85) {each whole state stands\\above the value it shows};
+  \node[th small,anchor=west] at (0.1,3.3) {the tabletop};
+  \draw[th faint,line width=0.5pt] (0.75,3.1) -- (1.0,2.2);
+  \node[th label] at (5.0,-1.6) {one above 1, one above 2, and T plus one above 0};
+\end{tikzpicture}
+\end{thfigure}

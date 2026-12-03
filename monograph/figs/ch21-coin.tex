@@ -1,0 +1,83 @@
+\begin{thfigure}{A coin flipped in a crowded room, in five pieces, and under each piece the name of whoever leans on it. Rovelli and Bohr lean on a step that only goes one way, Zurek and Peirce on many onlookers who agree.}
+\begin{tikzpicture}[x=1cm,y=1cm]
+  \definecolor{th-sheet}{RGB}{252,250,245}
+  % the table under one piece of the story, centred at #1
+  \def\tbl#1{%
+    \fill[th lighthatch] ({#1-1.05},0.1) rectangle ({#1+1.05},0.26);
+    \thline[th pen,line width=0.65pt]{({#1-1.05},0.26) -- ({#1+1.05},0.27)}}
+  % a coin lying flat at (#1,#2), the face that came up showing
+  \def\flat#1#2{%
+    \fill[th hatch] ({#1+0.2},{#2-0.07}) ellipse [x radius=0.46,y radius=0.12];
+    \fill[th-sheet] ({#1-0.4},{#2}) -- ({#1-0.4},{#2-0.07}) arc[start angle=180,end angle=360,x radius=0.4,y radius=0.13] -- ({#1+0.4},{#2}) -- cycle;
+    \draw[th pen,line width=0.6pt] ({#1-0.4},{#2}) -- ({#1-0.4},{#2-0.07}) arc[start angle=180,end angle=360,x radius=0.4,y radius=0.13] -- ({#1+0.4},{#2});
+    \fill[th-sheet] ({#1},{#2}) ellipse [x radius=0.4,y radius=0.13];
+    \fill[th hatch] ({#1},{#2}) ellipse [x radius=0.4,y radius=0.13];
+    \fill[th-sheet] ({#1},{#2}) ellipse [x radius=0.25,y radius=0.075];
+    \draw[th pen,line width=0.6pt] ({#1},{#2}) ellipse [x radius=0.4,y radius=0.13];
+    \draw[th-ink,line width=0.35pt] ({#1},{#2}) ellipse [x radius=0.25,y radius=0.075];}
+  % an onlooker's eye at (#1,#2)
+  \def\eye#1#2{\begin{scope}[shift={(#1,#2)},scale=0.78]
+    \fill[th-paper] (-0.3,0) .. controls (-0.12,0.22) and (0.12,0.22) .. (0.3,0) .. controls (0.12,-0.22) and (-0.12,-0.22) .. cycle;
+    \thline[th pen,line width=0.65pt]{(-0.3,0) .. controls (-0.12,0.22) and (0.12,0.22) .. (0.3,0) .. controls (0.12,-0.22) and (-0.12,-0.22) .. cycle}
+    \fill[th-ink] (0,0) circle (0.065);
+    \draw[th pen,line width=0.5pt] (0,0) circle (0.115);
+  \end{scope}}
+  % ================= the question: in the air, it could go either way =================
+  \tbl{1.15}
+  \begin{scope}[shift={(1.15,1.85)},rotate=24]
+    \fill[th-sheet] (0,0) ellipse [x radius=0.42,y radius=0.17];
+    \fill[th lighthatch] (0,0) ellipse [x radius=0.42,y radius=0.17];
+    \thline[th pen,line width=0.65pt]{(0,0) ellipse [x radius=0.42,y radius=0.17]}
+    \draw[th pen,line width=0.6pt] (-0.42,0) -- (-0.42,-0.06) arc[start angle=180,end angle=360,x radius=0.42,y radius=0.17] -- (0.42,0);
+  \end{scope}
+  \draw[th faint,line width=0.55pt] (0.6,1.92) .. controls (0.58,2.18) and (0.8,2.33) .. (1.02,2.32);
+  \draw[th faint,line width=0.55pt] (1.7,1.78) .. controls (1.72,1.52) and (1.5,1.37) .. (1.28,1.38);
+  \draw[th pen,line width=0.5pt,dash pattern=on 1.6pt off 1.4pt,-{Stealth[length=1.7mm,width=1.3mm]}] (0.95,1.5) .. controls (0.8,1.15) and (0.68,0.9) .. (0.62,0.62);
+  \draw[th pen,line width=0.5pt,dash pattern=on 1.6pt off 1.4pt,-{Stealth[length=1.7mm,width=1.3mm]}] (1.35,1.5) .. controls (1.5,1.15) and (1.62,0.9) .. (1.68,0.62);
+  \draw[th pen,line width=0.5pt,dash pattern=on 1.4pt off 1.2pt] (0.6,0.42) ellipse [x radius=0.34,y radius=0.11];
+  \fill[th lighthatch] (1.7,0.42) ellipse [x radius=0.34,y radius=0.11];
+  \draw[th pen,line width=0.5pt,dash pattern=on 1.4pt off 1.2pt] (1.7,0.42) ellipse [x radius=0.34,y radius=0.11];
+  % ================= the landing =================
+  \tbl{3.7}
+  \draw[th pen,line width=0.5pt,dash pattern=on 1.6pt off 1.4pt,-{Stealth[length=1.7mm,width=1.3mm]}] (3.7,2.15) -- (3.7,0.72);
+  \flat{3.7}{0.42}
+  \foreach \a/\b in {-0.62/0.5,-0.7/0.36,0.62/0.5,0.7/0.36}{\draw[th pen,line width=0.5pt] ({3.7+\a},\b) -- ({3.7+1.28*\a},{\b+0.3*(\b-0.3)});}
+  % ================= the chalk mark =================
+  \tbl{6.25}
+  \thline[th pen,line width=0.7pt]{(5.72,0.86) -- (5.5,0.27)}
+  \thline[th pen,line width=0.7pt]{(6.78,0.86) -- (7.0,0.27)}
+  \fill[th hatch] (5.5,0.86) rectangle (7.0,2.1);
+  \fill[th xhatch] (5.5,0.86) rectangle (7.0,2.1);
+  \thline{(5.5,0.86) -- (7.0,0.86) -- (7.0,2.1) -- (5.5,2.1) -- cycle}
+  \draw[th pen,line width=0.5pt] (5.42,0.86) -- (7.08,0.86) -- (7.08,0.78) -- (5.42,0.78) -- cycle;
+  \fill[th-sheet] (6.72,0.86) rectangle (6.95,0.93);
+  \draw[th pen,line width=0.4pt] (6.72,0.86) rectangle (6.95,0.93);
+  \draw[th-sheet,line width=2.2pt,line cap=round] (6.25,1.5) ellipse [x radius=0.4,y radius=0.26];
+  \draw[th-sheet,line width=1.2pt,line cap=round] (6.25,1.5) ellipse [x radius=0.2,y radius=0.12];
+  % ================= the copies: out into the light and the air =================
+  \tbl{8.8}
+  \flat{8.8}{0.42}
+  \foreach \a in {18,46,74,106,134,162}{%
+    \draw[th pen,line width=0.45pt,-{Stealth[length=1.5mm,width=1.1mm]}] ({8.8+0.5*cos(\a)},{0.6+0.32*sin(\a)}) -- ({8.8+1.02*cos(\a)},{0.6+1.45*sin(\a)});
+    \fill[th-sheet] ({8.8+1.15*cos(\a)},{0.63+1.66*sin(\a)}) ellipse [x radius=0.15,y radius=0.06];
+    \fill[th hatch] ({8.8+1.15*cos(\a)},{0.63+1.66*sin(\a)}) ellipse [x radius=0.15,y radius=0.06];
+    \draw[th pen,line width=0.45pt] ({8.8+1.15*cos(\a)},{0.63+1.66*sin(\a)}) ellipse [x radius=0.15,y radius=0.06];}
+  % ================= the agreeing: everybody who looks says the same =================
+  \tbl{11.35}
+  \flat{11.35}{0.42}
+  \foreach \x/\y in {10.55/1.75,11.35/2.15,12.15/1.75}{%
+    \draw[th faint,line width=0.5pt,dash pattern=on 1.2pt off 1.6pt] (\x,\y-0.2) -- ({11.35+0.3*(\x-11.35)},0.62);
+    \eye{\x}{\y}
+    \fill[th-sheet] (\x,\y+0.36) ellipse [x radius=0.15,y radius=0.06];
+    \fill[th hatch] (\x,\y+0.36) ellipse [x radius=0.15,y radius=0.06];
+    \draw[th pen,line width=0.45pt] (\x,\y+0.36) ellipse [x radius=0.15,y radius=0.06];}
+  % ================= the five pieces, and who leans on which =================
+  \foreach \x/\tx/\t/\n in {1.15/1.15/the question/Wheeler,3.7/3.55/the landing/Rovelli,6.25/6.33/the chalk mark/Bohr,8.8/8.9/the copies/Zurek,11.35/11.35/the agreeing/Peirce}{%
+    \node[th caps] at (\tx,3.05) {\t};
+    \node[th label] at (\x,-0.3) {\n};}
+  \draw[th pen,line width=0.5pt] (2.75,-0.62) -- (2.75,-0.76) -- (7.2,-0.76) -- (7.2,-0.62);
+  \node[th small] at (4.975,-1.08) {a step that only goes one way};
+  \draw[th pen,line width=0.5pt] (7.85,-0.62) -- (7.85,-0.76) -- (12.3,-0.76) -- (12.3,-0.62);
+  \node[th small] at (10.075,-1.08) {many onlookers who agree};
+\end{tikzpicture}
+\end{thfigure}

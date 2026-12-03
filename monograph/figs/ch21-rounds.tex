@@ -1,0 +1,54 @@
+\begin{thfigure}{Two cups, one going up at a time. For every wait there's a copy of the one-cup line, and the copies run in to the history where nothing ever moves. Round one takes the dots that stand alone, round two takes the dots they ran in to, and round three takes the last.}
+\begin{tikzpicture}[x=1cm,y=1cm]
+  % one row of histories at height #1; #2 is 1 to draw the dots round one takes, #3 is 1 to draw the dots round two takes
+  \def\histrow#1#2#3{%
+    \draw[th faint,line width=0.4pt] (-0.25,#1) -- (9.55,#1);
+    \foreach \w in {0,...,5}{%
+      \pgfmathsetmacro{\a}{9.2*(1-0.6^\w)}
+      \pgfmathsetmacro{\W}{9.2*0.4*0.6^\w}
+      \pgfmathsetmacro{\rr}{0.105*0.84^\w}
+      \ifnum#2=1
+        \foreach \k in {0,...,7}{%
+          \pgfmathsetmacro{\x}{\a+0.86*\W*(1-0.56^\k)}
+          \pgfmathsetmacro{\r}{\rr*0.9^\k}
+          \fill[th-paper] (\x,#1) circle (\r);
+          \draw[th pen,line width=0.5pt] (\x,#1) circle (\r);}
+      \fi
+      \ifnum#3=1
+        \pgfmathsetmacro{\x}{\a+0.86*\W}
+        \pgfmathsetmacro{\r}{0.13*0.87^\w}
+        \fill[th-paper] (\x,#1) circle (\r);
+        \thhalf{\x}{#1}{\r}
+      \fi}
+    % the copies too small to draw, still running in
+    \ifnum#3=1
+      \foreach \x/\r in {8.86/0.05,8.97/0.04,9.05/0.032,9.1/0.026}{%
+        \fill[th-paper] (\x,#1) circle (\r);
+        \draw[th pen,line width=0.45pt] (\x,#1) circle (\r);
+        \fill[th-ink,opacity=0.45] (\x,#1) circle (\r);}
+    \fi
+    \fill[th-paper] (9.2,#1) circle (0.15);
+    \thshut{9.2}{#1}{0.15}}
+  % ---------------- every history ----------------
+  \histrow{0}{1}{1}
+  \foreach \a/\b/\l in {-0.14/3.32/the first cup goes up at tick one,3.56/5.82/at tick two,5.88/7.28/at tick three}{%
+    \draw[th pen,line width=0.5pt] (\a,0.3) -- (\a,0.42) -- (\b,0.42) -- (\b,0.3);
+    \node[th small,anchor=south] at ({(\a+\b)/2},0.46) {\l};}
+  \foreach \x in {7.7,7.86,8.02}{\fill[th-ink] (\x,0.6) circle (0.022);}
+  \node[th small,anchor=east] at (-0.5,0) {every history};
+  % ---------------- after round one, and after round two ----------------
+  \histrow{-1.05}{0}{1}
+  \node[th small,anchor=east] at (-0.5,-1.05) {after round one};
+  \histrow{-2.1}{0}{0}
+  \node[th small,anchor=east] at (-0.5,-2.1) {after round two};
+  \thring[th red]{9.2}{-2.1}{0.28}
+  \node[th redlabel,anchor=east] at (8.8,-2.48) {round three takes this one};
+  % ---------------- what the three kinds of dot are ----------------
+  \fill[th-paper] (0.1,-3.4) circle (0.11); \thdot{0.1}{-3.4}{0.11}
+  \node[th small,anchor=west] at (0.3,-3.4) {both cups up};
+  \fill[th-paper] (3.0,-3.4) circle (0.12); \thhalf{3.0}{-3.4}{0.12}
+  \node[th small,anchor=west] at (3.2,-3.4) {one up, the other never};
+  \fill[th-paper] (7.05,-3.4) circle (0.13); \thshut{7.05}{-3.4}{0.13}
+  \node[th small,anchor=west] at (7.27,-3.4) {nothing ever moves};
+\end{tikzpicture}
+\end{thfigure}

@@ -1,28 +1,57 @@
 \begin{thfigure}{One bit on the dial. The coherence is nothing at zero and the same on both sides, and it bends harder the further out the dial goes. So it stays under the dashed curve, the road of a car that speeds up steadily, and at $1-2p$ it's at most $(1-2p)^2$ of what it is at 1.}
-\begin{tikzpicture}[x=4.3cm,y=3.4cm]
-  % the dial along the bottom
-  \thline[th pen,th tip]{(-1.12,0) -- (1.2,0)}
-  \foreach \x/\l in {-1/{$-1$},0/{0},0.6/{$1-2p$},1/{1}} {
-    \draw[th pen,line width=0.5pt] (\x,0) -- (\x,-0.04);
-    \node[th small,anchor=north] at (\x,-0.05) {\l};
-  }
-  \node[th caps,anchor=north] at (-1,-0.17) {the mirror};
-  \node[th caps,anchor=north] at (0,-0.17) {phase gone};
-  \node[th caps,anchor=north] at (1,-0.17) {the state};
-  \node[th small,anchor=west] at (1.2,0) {dial};
+\begin{tikzpicture}[x=0.985cm,y=0.985cm]
+  \definecolor{th-sheet}{RGB}{252,250,245}
+  % the dial runs from -1 to 1; one unit of it is 4 cm, and full coherence stands 3.3 cm tall
+  \def\coh{plot[domain=-1:1,samples=61,smooth] ({4*\x},{3.3*(0.5*\x*\x+0.5*\x*\x*\x*\x)})}
+  \def\car{plot[domain=-1:1,samples=61,smooth] ({4*\x},{3.3*\x*\x})}
+  % the sheet it's drawn on, with its shadow and a corner turned down
+  \fill[th lighthatch] (-5.7,-1.72) -- (6.42,-1.72) -- (6.42,3.5) -- (6.22,3.55) -- (6.22,-1.52) -- (-5.7,-1.52) -- cycle;
+  \fill[th-sheet] (-5.9,-1.52) -- (6.22,-1.52) -- (6.22,3.6) -- (5.77,4.05) -- (-5.9,4.05) -- cycle;
+  \thline{(-5.9,-1.52) -- (6.22,-1.52) -- (6.22,3.6)}
+  \thline{(5.77,4.05) -- (-5.9,4.05) -- (-5.9,-1.52)}
+  \fill[th hatch] (6.22,3.6) -- (5.77,4.05) -- (5.82,3.65) -- cycle;
+  \thline{(6.22,3.6) -- (5.82,3.65) -- (5.77,4.05) -- cycle}
+  % the ground under the coherence, engraved: lines fading away below the curve
+  \begin{scope}
+    \clip (-4.05,0.0) rectangle (4.05,3.32);
+    \foreach \k/\w/\o in {1/0.42/0.8,2/0.36/0.66,3/0.3/0.52,4/0.25/0.4,5/0.2/0.3,6/0.16/0.2,7/0.14/0.13}{%
+      \draw[draw=th-ink,line width=\w pt,opacity=\o,shift={(0,-0.075*\k)}] \coh;}
+  \end{scope}
   % a car that speeds up steadily: the square of the dial
-  \draw[th faint,dash pattern=on 2.5pt off 2pt] plot[domain=-1:1,samples=41,smooth] (\x,{\x*\x});
+  \draw[th faint,line width=0.7pt,dash pattern=on 2.6pt off 2pt] \car;
   % the coherence: flat at zero, bending harder further out
-  \draw[th pen] plot[domain=-1:1,samples=41,smooth] (\x,{0.5*\x*\x+0.5*\x*\x*\x*\x});
-  \draw[th ghost,shift={(0.006,-0.006)}] plot[domain=-1:1,samples=41,smooth] (\x,{0.5*\x*\x+0.5*\x*\x*\x*\x});
-  \node[th small] at (-0.22,0.72) {coherence};
-  \draw[th faint,line width=0.5pt] (-0.42,0.66) -- (-0.74,0.5);
-  % what the tick found, and what it left
-  \draw[th faint,line width=0.5pt] (1,0) -- (1,1);
-  \node[th small,anchor=west] at (1.03,0.55) {what the tick found};
-  \draw[th red,line width=1pt] (0.6,0) -- (0.6,0.2448);
-  \draw[th faint,dash pattern=on 1pt off 2pt] (0.6,0.2448) -- (0.6,0.36);
-  \node[th redlabel,anchor=east] at (0.56,0.47) {what it left};
-  \draw[th red,line width=0.5pt] (0.2,0.42) -- (0.58,0.14);
+  \thline{\coh}
+  \node[th label,anchor=east] at (-3.8,1.75) {the coherence};
+  \node[th small,align=center] at (-1.35,2.85) {a car that speeds\\up steadily};
+  \draw[th faint,line width=0.5pt] (-2.45,2.6) -- (-3.2,2.2);
+  % the dial itself: a slot with a pointer that slides
+  \fill[th lighthatch] (-4.5,-0.3) rectangle (4.6,0);
+  \thline{(-4.5,0) -- (4.6,0)}
+  \thline{(4.6,0) -- (4.6,-0.3) -- (-4.5,-0.3) -- (-4.5,0)}
+  \foreach \s/\l in {-1/{$-1$},0/{0},0.6/{$1-2p$},1/{1}}{%
+    \draw[th pen,line width=0.55pt] ({4*\s},0) -- ({4*\s},-0.3);
+    \node[th small,anchor=north] at ({4*\s},-0.36) {\l};}
+  \node[th caps,anchor=north] at (-4,-0.86) {the mirror};
+  \node[th caps,anchor=north] at (0,-0.86) {phase gone};
+  \node[th caps,anchor=north] at (4,-0.86) {the state};
+  \node[th small,anchor=west] at (4.72,-0.15) {the dial};
+  % where the pointer was before the tick, and what the tick found there
+  \draw[th faint,line width=0.55pt] (4,0) -- (4,3.3);
+  \fill[th-sheet] (4,-0.15) circle (0.13);
+  \draw[th pen,line width=0.5pt,dash pattern=on 1.3pt off 1.1pt] (4,-0.15) circle (0.13);
+  \fill[th-sheet] (4,3.3) circle (0.075); \thdot{4}{3.3}{0.075}
+  \node[th small,anchor=west,align=left] at (4.14,1.75) {what the\\tick found};
+  % where the tick leaves it, and what's left
+  \draw[th faint,line width=0.5pt,dash pattern=on 1pt off 1.6pt] (2.4,0.808) -- (2.4,1.188);
+  \draw[th red,line width=1.2pt] (2.4,0) -- (2.4,0.808);
+  \fill[th-sheet] (2.4,-0.15) circle (0.13); \thshut{2.4}{-0.15}{0.13}
+  \draw[th red,line width=0.9pt] (2.4,-0.15) circle (0.13);
+  \fill[th-sheet] (2.4,1.188) circle (0.075); \thdot{2.4}{1.188}{0.075}
+  \thline[th red,th tip]{(3.86,0.14) .. controls (3.5,0.34) and (3.0,0.34) .. (2.6,0.14)}
+  \node[th redlabel,anchor=south] at (3.3,0.3) {one tick};
+  \node[th redlabel,anchor=east] at (1.25,0.62) {what it left};
+  \draw[th red,line width=0.5pt] (1.3,0.6) -- (2.32,0.45);
+  \node[th small,anchor=east,align=right] at (1.28,1.62) {$(1-2p)^2$ of what\\the tick found};
+  \draw[th faint,line width=0.5pt] (1.33,1.5) -- (2.3,1.22);
 \end{tikzpicture}
 \end{thfigure}

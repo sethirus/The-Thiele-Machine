@@ -1,0 +1,34 @@
+\begin{thfigure}{Read down. Every lock and every unlock after the first has to raise a box, and boxes only go up, so five boxes buy three unlocked rounds and then the long way for good.}
+\begin{tikzpicture}[x=1cm,y=1cm]
+  % a small cup: \cupdown{x}{y}{colour} upside down, \cupup{x}{y}{colour} right side up
+  \def\cupdown#1#2#3{%
+    \begin{scope}[shift={({#1},{#2})}]
+      \fill[th lighthatch] (0.2,0) ellipse [x radius=0.3,y radius=0.055];
+      \fill[th-paper] (-0.25,0) -- (-0.15,0.58) -- (0.15,0.58) -- (0.25,0) arc[start angle=0,end angle=-180,x radius=0.25,y radius=0.05] -- cycle;
+      \foreach \t/\o in {0.45/0.22,0.62/0.35,0.76/0.5,0.88/0.72}{\draw[#3,line width=0.28pt,opacity=\o] ({0.25*\t},-0.03) -- ({0.15*\t},0.56);}
+      \draw[#3,line width=0.75pt,line join=round] (-0.25,0) -- (-0.15,0.58) (0.15,0.58) -- (0.25,0) arc[start angle=0,end angle=-180,x radius=0.25,y radius=0.05];
+      \draw[#3,line width=0.75pt] (0,0.58) ellipse [x radius=0.15,y radius=0.032];
+    \end{scope}}
+  \def\cupup#1#2#3{%
+    \begin{scope}[shift={({#1},{#2})}]
+      \fill[th lighthatch] (0.2,0) ellipse [x radius=0.3,y radius=0.055];
+      \fill[th-paper] (-0.15,0) -- (-0.25,0.58) -- (0.25,0.58) -- (0.15,0) arc[start angle=0,end angle=-180,x radius=0.15,y radius=0.032] -- cycle;
+      \foreach \t/\o in {0.45/0.22,0.62/0.35,0.76/0.5,0.88/0.72}{\draw[#3,line width=0.28pt,opacity=\o] ({0.15*\t},-0.02) -- ({0.25*\t},0.56);}
+      \fill[pattern={Lines[angle=40,distance=1.1pt,line width=0.36pt]},pattern color=#3] (0,0.58) ellipse [x radius=0.25,y radius=0.055];
+      \draw[#3,line width=0.75pt,line join=round] (-0.15,0) -- (-0.25,0.58) (0.25,0.58) -- (0.15,0) arc[start angle=0,end angle=-180,x radius=0.15,y radius=0.032];
+      \draw[#3,line width=0.75pt] (0,0.58) ellipse [x radius=0.25,y radius=0.055];
+    \end{scope}}
+  % the five boxes after each change: row k has k of them up, the newest in crimson
+  \foreach \k/\lock/\what in {0/unlocked/{round one: the shortcut runs},1/locked/{a failing value is written},2/unlocked/{round two},3/locked/{a failing value is written},4/unlocked/{round three},5/locked/{no box left to raise: the long way from here on}}{%
+    \pgfmathsetmacro{\y}{-1.0*\k}
+    \draw[th faint,line width=0.4pt] (-0.55,\y-0.08) -- (4.15,\y-0.08);
+    \foreach \c in {1,...,5}{%
+      \ifnum\c<\k \cupup{0.9*\c-0.9}{\y}{th-ink}\fi
+      \ifnum\c=\k \cupup{0.9*\c-0.9}{\y}{th-red}\fi
+      \ifnum\c>\k \cupdown{0.9*\c-0.9}{\y}{th-ink}\fi}
+    \ifodd\k \node[th label,anchor=base east,text=th-faint] at (-0.85,\y+0.12) {\lock};
+      \node[th small,anchor=base west,text=th-faint] at (4.45,\y+0.12) {\what};
+    \else \node[th label,anchor=base east] at (-0.85,\y+0.12) {\lock};
+      \node[th label,anchor=base west] at (4.45,\y+0.12) {\what};\fi}
+\end{tikzpicture}
+\end{thfigure}

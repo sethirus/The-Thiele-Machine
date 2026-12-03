@@ -1,0 +1,28 @@
+\begin{thfigure}{The halting problem as it's taught, on two index cards. Hand B to A, and whichever answer A gives, B does the other.}
+\begin{tikzpicture}[x=1cm,y=1cm]
+  \definecolor{th-sheet}{RGB}{252,250,245}
+  % an index card, ruled: lower left corner at the origin of its scope
+  \def\icard{%
+    \fill[th lighthatch] (0.16,-0.16) -- (5.86,-0.16) -- (5.86,3.3) -- (5.7,3.3) -- (5.7,0) -- (0.16,0) -- cycle;
+    \fill[th-sheet] (0,0) rectangle (5.7,3.45);
+    \foreach \y in {0.48,1.05,1.62,2.19}{\draw[th faint,line width=0.3pt] (0.02,\y) -- (5.68,\y);}
+    \draw[th pen,line width=0.5pt] (0.02,2.78) -- (5.68,2.78);
+    \thline{(0,0) rectangle (5.7,3.45)}}
+  % ---------------- card A: the Checker ----------------
+  \begin{scope}[rotate=-2,transform shape]
+    \icard
+    \node[font=\scshape,text=th-ink,anchor=west] at (0.25,3.08) {a\quad the checker};
+    \node[th label,anchor=north west,align=left,text width=5.1cm] at (0.25,2.62) {Hand me any program card.\\[1.5mm] I announce ``stops''\\[1.5mm] or ``runs forever.''};
+  \end{scope}
+  % ---------------- card B: the Contrarian ----------------
+  \begin{scope}[shift={(6.95,-0.55)},rotate=1.5,transform shape]
+    \icard
+    \node[font=\scshape,text=th-ink,anchor=west] at (0.25,3.08) {b\quad the contrarian};
+    \node[th label,anchor=north west,align=left,text width=5.2cm] at (0.25,2.62) {Hand me to the Checker.\\[1.5mm] If it says I stop, run forever.\\[1.5mm] If it says I run forever, stop.};
+  \end{scope}
+  % hand B to A
+  \thline[th red,th tip]{(9.3,3.15) .. controls (8.2,4.35) and (5.6,4.5) .. (4.2,3.5)}
+  \node[th redlabel] at (6.9,4.45) {hand B to A};
+  \node[th redlabel,font=\itshape\footnotesize] at (6.4,-1.1) {``stops'' and B runs forever; ``runs forever'' and B stops: either answer is wrong};
+\end{tikzpicture}
+\end{thfigure}

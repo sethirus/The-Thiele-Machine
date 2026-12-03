@@ -1,0 +1,40 @@
+\begin{thfigure}{The room is n plus one bits and no more. A machine that's going to pass the test has every tick raise its uncertainty by at least $4p(1-p)$ over $(1-2p)^2$, times $1-h(F)$, and nothing between the ticks brings it back down. So the ticks run out when the jar is full.}
+\begin{tikzpicture}[x=1cm,y=1cm]
+  \definecolor{th-sheet}{RGB}{252,250,245}
+  % the jar's shadow on the table, the light coming from the upper left
+  \fill[th lighthatch] (1.35,-0.06) ellipse [x radius=2.35,y radius=0.36];
+  \fill[th hatch] (0.75,-0.04) ellipse [x radius=1.6,y radius=0.3];
+  % the glass
+  \fill[th-sheet] (-1.5,5.0) -- (-1.5,0) arc[start angle=180,end angle=360,x radius=1.5,y radius=0.28] -- (1.5,5.0) arc[start angle=0,end angle=180,x radius=1.5,y radius=0.28] -- cycle;
+  % what the ticks have put in so far, a layer for each
+  \fill[th lighthatch] (-1.5,1.68) -- (-1.5,0) arc[start angle=180,end angle=360,x radius=1.5,y radius=0.28] -- (1.5,1.68) arc[start angle=0,end angle=-180,x radius=1.5,y radius=0.28] -- cycle;
+  \fill[th-sheet] (0,1.68) ellipse [x radius=1.5,y radius=0.28];
+  \fill[th lighthatch,opacity=0.45] (0,1.68) ellipse [x radius=1.5,y radius=0.28];
+  \draw[th pen,line width=0.5pt] (0,1.68) ellipse [x radius=1.5,y radius=0.28];
+  \foreach \y in {0.42,0.84,1.26}{\draw[th pen,line width=0.5pt] (-1.5,\y) arc[start angle=180,end angle=360,x radius=1.5,y radius=0.28];}
+  \foreach \y/\l in {-0.07/tick one,0.35/tick two,0.77/tick three,1.19/tick four}{%
+    \node[th small,fill=th-sheet,inner sep=1.2pt] at (0,\y) {\l};}
+  \foreach \y in {2.55,2.95,3.35}{\fill[th-ink] (0,\y) circle (0.03);}
+  % the brim: all the room there is
+  \draw[th red,line width=0.9pt,dash pattern=on 3pt off 2pt] (-1.5,4.5) arc[start angle=180,end angle=360,x radius=1.5,y radius=0.28];
+  \draw[th red,line width=0.5pt,dash pattern=on 1.5pt off 2pt,opacity=0.6] (1.5,4.5) arc[start angle=0,end angle=180,x radius=1.5,y radius=0.28];
+  % the glass again, over everything: its walls, its foot, its rim and a glint
+  \thline{(-1.5,5.0) -- (-1.5,0) arc[start angle=180,end angle=360,x radius=1.5,y radius=0.28] -- (1.5,5.0)}
+  \fill[th-sheet] (0,5.0) ellipse [x radius=1.5,y radius=0.28];
+  \thline{(0,5.0) ellipse [x radius=1.5,y radius=0.28]}
+  \draw[th-ink,line width=0.35pt,opacity=0.7] (0,5.0) ellipse [x radius=1.38,y radius=0.225];
+  \draw[th-ink,line width=0.3pt,opacity=0.45] (-1.3,2.1) -- (-1.3,4.3) (-1.18,2.5) -- (-1.18,4.05);
+  \foreach \t/\o in {0.80/0.2,0.86/0.3,0.91/0.42,0.95/0.55,0.98/0.7}{%
+    \draw[th-ink,line width=0.3pt,opacity=\o] ({1.5*\t},{1.86-0.28*sin(acos(\t))}) -- ({1.5*\t},{4.95-0.28*sin(acos(\t))});}
+  % how high the uncertainty stands
+  \thline[th pen,line width=0.55pt,th tip]{(-2.1,-0.25) -- (-2.1,5.5)}
+  \node[th caps,rotate=90] at (-2.43,2.6) {uncertainty};
+  % the labels
+  \node[th redlabel,anchor=west,align=left] at (2.05,4.32) {full: n plus one bits,\\all the room there is};
+  \draw[th red,line width=0.5pt] (2.0,4.3) -- (1.56,4.38);
+  \draw[th pen,line width=0.55pt] (1.64,0.84) -- (1.78,0.84) -- (1.78,1.26) -- (1.64,1.26);
+  \draw[th pen,line width=0.5pt] (1.78,1.05) -- (2.3,1.3);
+  \node[th small,anchor=west,align=left] at (2.38,1.45) {every tick adds at least this much,\\and nothing brings it back down};
+  \node[th small,anchor=west,align=left] at (2.05,2.95) {a thousand bits, each hit one tick in a hundred:\\full within about twenty-four thousand ticks};
+\end{tikzpicture}
+\end{thfigure}

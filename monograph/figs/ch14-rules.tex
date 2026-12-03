@@ -1,0 +1,59 @@
+\begin{thfigure}{Three boxes over the same list of rolls. The toggle answers to the machine and comes back down. The timestamp stays up and answers to a hidden tally. A record answers to the machine and stays up.}
+\begin{tikzpicture}[x=1cm,y=1cm]
+  % a small cup: \cupdown{x}{y}{colour} upside down, \cupup{x}{y}{colour} right side up
+  \def\cupdown#1#2#3{%
+    \begin{scope}[shift={({#1},{#2})}]
+      \fill[th lighthatch] (0.2,0) ellipse [x radius=0.3,y radius=0.055];
+      \fill[th-paper] (-0.25,0) -- (-0.15,0.58) -- (0.15,0.58) -- (0.25,0) arc[start angle=0,end angle=-180,x radius=0.25,y radius=0.05] -- cycle;
+      \foreach \t/\o in {0.45/0.22,0.62/0.35,0.76/0.5,0.88/0.72}{\draw[#3,line width=0.28pt,opacity=\o] ({0.25*\t},-0.03) -- ({0.15*\t},0.56);}
+      \draw[#3,line width=0.75pt,line join=round] (-0.25,0) -- (-0.15,0.58) (0.15,0.58) -- (0.25,0) arc[start angle=0,end angle=-180,x radius=0.25,y radius=0.05];
+      \draw[#3,line width=0.75pt] (0,0.58) ellipse [x radius=0.15,y radius=0.032];
+    \end{scope}}
+  \def\cupup#1#2#3{%
+    \begin{scope}[shift={({#1},{#2})}]
+      \fill[th lighthatch] (0.2,0) ellipse [x radius=0.3,y radius=0.055];
+      \fill[th-paper] (-0.15,0) -- (-0.25,0.58) -- (0.25,0.58) -- (0.15,0) arc[start angle=0,end angle=-180,x radius=0.15,y radius=0.032] -- cycle;
+      \foreach \t/\o in {0.45/0.22,0.62/0.35,0.76/0.5,0.88/0.72}{\draw[#3,line width=0.28pt,opacity=\o] ({0.15*\t},-0.02) -- ({0.25*\t},0.56);}
+      \fill[pattern={Lines[angle=40,distance=1.1pt,line width=0.36pt]},pattern color=#3] (0,0.58) ellipse [x radius=0.25,y radius=0.055];
+      \draw[#3,line width=0.75pt,line join=round] (-0.15,0) -- (-0.25,0.58) (0.25,0.58) -- (0.15,0) arc[start angle=0,end angle=-180,x radius=0.15,y radius=0.032];
+      \draw[#3,line width=0.75pt] (0,0.58) ellipse [x radius=0.25,y radius=0.055];
+    \end{scope}}
+  % the written-down rolls, the same list every time: \strip{y}
+  \def\cw{0.78}
+  \def\strip#1{%
+    \fill[th lighthatch] (0.07,#1-0.07) rectangle (8*\cw+0.07,#1+0.5-0.07);
+    \fill[th-paper] (0,#1) rectangle (8*\cw,#1+0.5);
+    \foreach \i in {1,...,7}{\draw[th faint,line width=0.35pt] (\i*\cw,#1) -- (\i*\cw,#1+0.5);}
+    \thline{(0,#1) rectangle (8*\cw,#1+0.5)}
+    \foreach \r [count=\i] in {2,5,1,4,6,3,6,1}{\node[th label,inner sep=0pt] at ({(\i-0.5)*\cw},#1+0.25) {\r};}}
+  % the box after each step, a cup under each roll: \cups{y}{list of u and d}
+  \def\cups#1#2{%
+    \draw[th faint,line width=0.4pt] (-0.1,#1-0.07) -- (8*\cw+0.1,#1-0.07);
+    \foreach \s [count=\i] in {#2}{%
+      \ifnum\s=1 \cupup{(\i-0.5)*\cw}{#1}{th-ink}\else \cupdown{(\i-0.5)*\cw}{#1}{th-ink}\fi}}
+  % ---------------- a toggle ----------------
+  \node[th caps,anchor=south west] at (0,0.58) {the list, read one roll a step};
+  \strip{0}
+  \cups{-0.95}{1,0,1,0,1,0,1,0}
+  \node[th label,anchor=west] at (8*\cw+0.45,-0.2) {a toggle};
+  \node[th small,anchor=north west,align=left] at (8*\cw+0.45,-0.42) {flips at every step: answers to\\the machine, doesn't stay up};
+  % ---------------- a timestamp ----------------
+  \strip{-2.75}
+  \cups{-3.7}{0,0,1,1,1,1,1,1}
+  % the hidden tally beside the list, started out of step
+  \foreach \i in {0,...,8}{\draw[th faint,dash pattern=on 1.4pt off 1.4pt] (\i*\cw,-4.5) -- (\i*\cw,-4.08);}
+  \draw[th faint,dash pattern=on 1.4pt off 1.4pt] (0,-4.5) -- (8*\cw,-4.5) (0,-4.08) -- (8*\cw,-4.08);
+  \foreach \r [count=\i] in {3,4,5,6,7,8,9,10}{\node[th small,text=th-faint,inner sep=0pt] at ({(\i-0.5)*\cw},-4.29) {\r};}
+  \thring{2.5*\cw}{-4.29}{0.2}
+  \node[th small,text=th-faint,anchor=north west] at (0,-4.55) {a hidden tally, started anywhere};
+  \node[th label,anchor=west] at (8*\cw+0.45,-2.95) {a timestamp};
+  \node[th small,anchor=north west,align=left] at (8*\cw+0.45,-3.17) {turns when the hidden tally reads\\five: stays up, doesn't answer\\to the machine};
+  % ---------------- a record ----------------
+  \strip{-6.2}
+  \cups{-7.15}{0,0,0,0,1,1,1,1}
+  \cupup{4.5*\cw}{-7.15}{th-red}
+  \thring[th red]{4.5*\cw}{-5.95}{0.24}
+  \node[th redlabel,anchor=west] at (8*\cw+0.45,-6.4) {a record};
+  \node[th small,anchor=north west,align=left] at (8*\cw+0.45,-6.62) {turns on the first six: answers\\to the machine and stays up};
+\end{tikzpicture}
+\end{thfigure}

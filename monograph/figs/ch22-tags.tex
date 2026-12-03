@@ -1,0 +1,36 @@
+\begin{thfigure}{Four lists, each made from the one above. Some tags are copied straight down, and each of the others is two prices added, one from its own list and one from the list above, place for place.}
+\begin{tikzpicture}[x=1cm,y=1cm]
+  % a price tag lying on the table: #1,#2 where, #3 the price, #4 the ink it is written in
+  \def\tagshape{(-0.42,-0.27) -- (0.42,-0.27) -- (0.42,0.27) -- (-0.42,0.27) -- (-0.62,0) -- cycle}
+  \def\pricetag#1#2#3#4{\begin{scope}[shift={({#1},{#2})}]
+    \fill[th lighthatch,shift={(0.08,-0.09)}] \tagshape;
+    \fill[th-paper] \tagshape;
+    \draw[draw=#4,line width=0.8pt,line cap=round,line join=round] \tagshape;
+    \draw[th ghost,shift={(0.025,-0.02)}] \tagshape;
+    \draw[draw=#4,line width=0.45pt] (-0.42,0) circle (0.05);
+    \draw[th-ink,line width=0.35pt,line cap=round] (-0.46,0.0) .. controls (-0.62,0.1) and (-0.66,-0.2) .. (-0.84,-0.13);
+    \node[font=\itshape,text=#4] at (0.06,0) {#3};
+  \end{scope}}
+  \def\px#1{2.75+1.36*(#1-1)}
+  % the four lists, a row each
+  \foreach \y/\n in {5.1/one penny,3.5/two,1.9/three,0.3/four} {
+    \node[th caps,anchor=west] at (0,\y) {\n};
+  }
+  % copies: a faint line down from the tag it was copied from
+  \foreach \ya/\yb/\a/\b in {5.1/3.5/1/1, 3.5/1.9/1/1, 3.5/1.9/2/2, 1.9/0.3/1/1, 1.9/0.3/2/2, 1.9/0.3/3/3, 1.9/0.3/4/5} {
+    \draw[th faint,-{Stealth[length=1.6mm,width=1.2mm]}] ({\px{\a}},\ya-0.42) -- ({\px{\b}},\yb+0.4);
+  }
+  \foreach \y/\i/\p in {5.1/1/1, 3.5/1/1, 1.9/1/1, 1.9/2/2, 0.3/1/1, 0.3/2/2, 0.3/3/2, 0.3/5/4} {
+    \pricetag{\px{\i}}{\y}{\p}{th-ink}
+  }
+  % the second batch, in crimson, each with the two prices it adds
+  \foreach \y/\i/\p/\s in {3.5/2/2/{1 + 1}, 1.9/3/2/{1 + 1}, 1.9/4/4/{2 + 2}, 0.3/4/2/{1 + 1}, 0.3/6/4/{2 + 2}, 0.3/7/4/{2 + 2}, 0.3/8/6/{2 + 4}} {
+    \pricetag{\px{\i}}{\y}{\p}{th-red}
+    \node[th redlabel,font=\itshape\footnotesize] at ({\px{\i}+0.02},\y+0.5) {\s};
+  }
+  % what the two kinds are
+  \draw[th faint,-{Stealth[length=1.6mm,width=1.2mm]}] (6.6,5.45) -- (6.6,4.85);
+  \node[th small,anchor=west] at (6.8,5.15) {copied from the list above};
+  \node[th redlabel,anchor=west,align=left] at (6.5,3.75) {the second batch: first plus first,\\second plus second, and so on};
+\end{tikzpicture}
+\end{thfigure}

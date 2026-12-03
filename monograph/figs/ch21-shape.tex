@@ -1,0 +1,49 @@
+\begin{thfigure}{The model's drawing in the middle, its own words on the left, and on the right the shapes that line up with it on the second law's side. That they're the same drawing is a guess.}
+\begin{tikzpicture}[x=1cm,y=1cm]
+  \definecolor{th-sheet}{RGB}{252,250,245}
+  \tikzset{guess/.style={th small,text=th-faint,anchor=west,align=left}}
+  % a picture: a small card with what the window shows
+  \def\card#1#2{%
+    \fill[th lighthatch] (#1-0.36,5.19) rectangle (#1+0.5,5.81);
+    \fill[th-sheet,rounded corners=2pt] (#1-0.42,5.25) rectangle (#1+0.42,5.87);
+    \draw[th pen,line width=0.6pt,rounded corners=2pt] (#1-0.42,5.25) rectangle (#1+0.42,5.87);
+    \draw[th ghost,rounded corners=2pt] (#1-0.4,5.23) rectangle (#1+0.44,5.85);
+    \node[th label,font=\normalsize\itshape] at (#1,5.56) {#2};}
+  % a state in a pile
+  \def\st#1#2{\fill[th-paper] (#1,#2) circle (0.105); \thshut{#1}{#2}{0.105}}
+  % ================= pictures, and the pile of states under each =================
+  \card{4.5}{0}
+  \card{6.4}{1}
+  \card{8.5}{2}
+  \foreach \x/\rx in {4.5/0.5,6.4/0.62,8.5/0.76}{%
+    \draw[th faint,line width=0.5pt,dash pattern=on 1.2pt off 1.4pt] (\x,4.18) ellipse [x radius=\rx,y radius=0.5];
+    \draw[th faint,line width=0.5pt] (\x,5.22) -- (\x,4.72);}
+  \st{4.36}{4.18} \st{4.64}{4.18}
+  \st{6.12}{4.05} \st{6.4}{4.05} \st{6.68}{4.05} \st{6.4}{4.33}
+  \st{8.08}{4.05} \st{8.36}{4.05} \st{8.64}{4.05} \st{8.92}{4.05} \st{8.22}{4.33} \st{8.5}{4.33} \st{8.78}{4.33}
+  % ================= the record along a run: it climbs, and never comes down =================
+  \fill[th lighthatch] (3.7,1.25) -- (3.7,1.55) -- (5.05,1.55) -- (5.05,2.05) -- (6.5,2.05) -- (6.5,2.55) -- (7.95,2.55) -- (7.95,3.05) -- (9.3,3.05) -- (9.3,1.25) -- cycle;
+  \thline{(3.7,1.55) -- (5.05,1.55) -- (5.05,2.05) -- (6.5,2.05) -- (6.5,2.55) -- (7.95,2.55) -- (7.95,3.05) -- (9.3,3.05)}
+  \thline[th pen,line width=0.55pt]{(3.7,1.55) -- (3.7,1.25) -- (9.3,1.25) -- (9.3,3.05)}
+  % ================= the running total of the charges, kept as a tally: a mark for every climb =================
+  \fill[th lighthatch] (3.8,0.2) rectangle (9.42,0.72);
+  \fill[th-sheet] (3.7,0.3) rectangle (9.3,0.82);
+  \thline[th pen,line width=0.6pt]{(3.7,0.3) -- (9.3,0.3) -- (9.3,0.82) -- (3.7,0.82) -- cycle}
+  \foreach \x in {5.05,6.5,7.95}{\draw[th faint,line width=0.5pt,dash pattern=on 1.2pt off 1.4pt] (\x,1.25) -- (\x,0.3);}
+  \foreach \x/\n in {5.7/1,7.1/2,8.5/3}{%
+    \foreach \k in {1,...,\n}{%
+      \draw[th pen,line width=0.7pt] ({\x-0.14+0.13*\k+0.012*rand},0.4) -- ({\x-0.11+0.13*\k+0.012*rand},0.72);}}
+  % ================= the model's words =================
+  \node[th caps,anchor=east] at (3.2,6.45) {the model};
+  \node[th small,anchor=east,align=right] at (3.2,5.56) {the picture a\\window gives};
+  \node[th small,anchor=east,align=right] at (3.2,4.18) {its pile: the states\\that give that picture};
+  \node[th small,anchor=east,align=right] at (3.2,2.25) {the record,\\which never falls};
+  \node[th small,anchor=east,align=right] at (3.2,0.56) {the running total:\\every climb is charged};
+  % ================= the shapes on the other side =================
+  \node[th caps,anchor=west] at (9.8,6.45) {the second law};
+  \node[guess] at (9.8,5.56) {a coarse description:\\a macrostate};
+  \node[guess] at (9.8,4.18) {the fine states\\under it: its microstates};
+  \node[guess] at (9.8,2.25) {a quantity that only\\goes one way};
+  \node[guess] at (9.8,0.56) {a price on the\\one-way change};
+\end{tikzpicture}
+\end{thfigure}

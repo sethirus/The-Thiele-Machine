@@ -1,0 +1,58 @@
+\begin{thfigure}{Two resets that owe no heat: a spin that's no heat bath, and a bath spin that didn't start apart.}
+\begin{tikzpicture}[x=1cm,y=1cm]
+  % the memory: a card.  \memory{x}{y}{what it shows}
+  \def\memory#1#2#3{%
+    \begin{scope}[shift={(#1,#2)}]
+      \fill[th lighthatch] (-0.32,-0.46) rectangle (0.5,0.36);
+      \fill[th-paper,rounded corners=2pt] (-0.41,-0.41) rectangle (0.41,0.41);
+      \draw[th pen,rounded corners=2pt] (-0.41,-0.41) rectangle (0.41,0.41);
+      \draw[th ghost,rounded corners=2pt] (-0.385,-0.43) rectangle (0.435,0.39);
+      #3
+    \end{scope}}
+  % a spin: a round counter.  \spin{x}{y}{what it shows}
+  \def\spin#1#2#3{%
+    \begin{scope}[shift={(#1,#2)}]
+      \fill[th lighthatch] (0.09,-0.08) circle (0.41);
+      \fill[th-paper] (0,0) circle (0.41);
+      \thdot{0}{0}{0.41}
+      #3
+    \end{scope}}
+  \def\spinup{\thline[th pen,line width=1pt,-{Stealth[length=2.4mm,width=2mm,round]}]{(0,-0.25) -- (0,0.27)}}
+  \def\spindown{\thline[th pen,line width=1pt,-{Stealth[length=2.4mm,width=2mm,round]}]{(0,0.25) -- (0,-0.27)}}
+  \def\readone{\node[font=\large\itshape,text=th-ink] at (0,0) {1};}
+  \def\readzero{\node[font=\large\itshape,text=th-ink] at (0,0) {0};}
+  % one case: memory and spin before, the step, memory and spin after
+  \def\onecase#1#2#3#4#5{% x, memory before, spin before, memory after, spin after
+    \memory{#1+0.6}{0}{#2} \spin{#1+1.65}{0}{#3}
+    \thline[th pen,th tip]{(#1+2.3,0) -- (#1+3.2,0)}
+    \memory{#1+3.9}{0}{#4} \spin{#1+4.95}{0}{#5}
+    \thring[th red]{#1+4.95}{0}{0.56}}
+  % ---------------- a swap with a blank spin ----------------
+  \begin{scope}[shift={(0,5.35)}]
+    \node[th caps,anchor=west] at (0.1,2.6) {without the second condition: no heat bath};
+    \node[th small,anchor=west,align=left] at (0.1,1.9) {Trade the memory with a spin you know points down,\\whose two states have the same energy.};
+    \node[th small] at (2.9,0.95) {if the memory held up};
+    \node[th small] at (9.6,0.95) {if the memory held down};
+    \onecase{0.1}{\spinup}{\spindown}{\spindown}{\spinup}
+    \onecase{6.8}{\spindown}{\spindown}{\spindown}{\spindown}
+    \node[th small] at (0.7,-0.75) {memory};
+    \node[th small] at (1.75,-0.75) {spin};
+    \node[th redlabel] at (8.4,-0.95) {the spin now holds what the memory held};
+    \node[th label,align=center] at (6.2,-1.8) {The memory ends down either way.\\The room was paid, in a blank spin. The energy wasn't.};
+  \end{scope}
+  \draw[th faint,dash pattern=on 2pt off 2pt] (0.1,2.95) -- (12.4,2.95);
+  % ---------------- a bath spin that already matches ----------------
+  \begin{scope}[shift={(0,0)}]
+    \node[th caps,anchor=west] at (0.1,2.5) {without the third condition: the bath doesn't start apart};
+    \node[th small,anchor=west,align=left] at (0.1,1.8) {One of the bath's spins always matches the memory.\\Flip the memory whenever that spin reads one.};
+    \node[th small] at (2.9,0.95) {if the memory read one};
+    \node[th small] at (9.6,0.95) {if the memory read zero};
+    \onecase{0.1}{\readone}{\readone}{\readzero}{\readone}
+    \onecase{6.8}{\readzero}{\readzero}{\readzero}{\readzero}
+    \node[th small] at (0.7,-0.75) {memory};
+    \node[th small] at (1.75,-0.75) {spin};
+    \node[th redlabel] at (8.4,-0.95) {the spin held it all along};
+    \node[th label] at (6.2,-1.6) {The memory ends at zero either way, and no heat is handed over.};
+  \end{scope}
+\end{tikzpicture}
+\end{thfigure}

@@ -1,0 +1,64 @@
+\begin{thfigure}{Four states, each holding one share of the chance, and three kinds of step. The first two leave one share in every state, and the third crowds two shares into one state and leaves another with none.}
+\begin{tikzpicture}[x=1cm,y=1cm]
+  % a glass standing on the table, holding #3 shares of the chance: base centred at (#1,#2).
+  % The small tick on its side is the height of one share.
+  \def\jar#1#2#3#4{% x, y, shares, pen
+    \begin{scope}[shift={(#1,#2)}]
+      \fill[th lighthatch] (0.32,0) ellipse [x radius=0.44,y radius=0.085];
+      \fill[th-paper] (-0.3,0) -- (-0.3,1.2) -- (0.3,1.2) -- (0.3,0) arc[start angle=0,end angle=-180,x radius=0.3,y radius=0.07] -- cycle;
+      \ifdim #3pt>0pt
+        \fill[th hatch] (-0.3,0) arc[start angle=180,end angle=360,x radius=0.3,y radius=0.07] -- (0.3,{0.5*#3}) arc[start angle=0,end angle=-180,x radius=0.3,y radius=0.07] -- cycle;
+        \fill[th xhatch] (0.05,-0.065) -- (0.3,0) -- (0.3,{0.5*#3}) -- (0.05,{0.5*#3-0.065}) -- cycle;
+        \fill[th-paper] (0,{0.5*#3}) ellipse [x radius=0.3,y radius=0.07];
+        \fill[th lighthatch] (0,{0.5*#3}) ellipse [x radius=0.3,y radius=0.07];
+        \draw[th pen,line width=0.45pt] (0,{0.5*#3}) ellipse [x radius=0.3,y radius=0.07];
+      \fi
+      \thline[#4]{(-0.3,1.2) -- (-0.3,0) arc[start angle=180,end angle=360,x radius=0.3,y radius=0.07] -- (0.3,1.2)}
+      \thline[#4]{(0,1.2) ellipse [x radius=0.3,y radius=0.07]}
+      \draw[th pen,line width=0.45pt] (-0.38,0.5) -- (-0.3,0.5);
+    \end{scope}}
+  \tikzset{mv/.style={th pen,line width=0.6pt,-{Stealth[length=2.1mm,width=1.6mm,round]}},
+           hf/.style={th pen,line width=0.45pt,-{Stealth[length=1.8mm,width=1.4mm,round]}},
+           crowd/.style={th red,line width=1pt,-{Stealth[length=2.4mm,width=1.8mm,round]}}}
+  \node[th small] at (6.3,5.75) {before the step: one share of the chance in every state};
+  % ================= a step that loses nothing: every share goes on whole, to a state of its own =================
+  \begin{scope}[shift={(2.0,0)}]
+    \foreach \x in {-1.35,-0.45,0.45,1.35}{\jar{\x}{3.9}{1}{th pen}}
+    \foreach \x in {-1.35,-0.45,0.45,1.35}{\jar{\x}{0}{1}{th pen}}
+    \thline[mv]{(-1.35,3.7) -- (-0.5,1.5)}
+    \thline[mv]{(-0.45,3.7) -- (0.4,1.5)}
+    \thline[mv]{(0.45,3.7) -- (1.3,1.5)}
+    \thline[mv]{(1.35,3.7) .. controls (0.9,2.9) and (-0.9,2.5) .. (-1.3,1.5)}
+    \node[th caps,anchor=north] at (0,-0.3) {loses nothing};
+    \node[th small,anchor=north] at (0,-0.7) {still one share each};
+  \end{scope}
+  % ================= a step that only stirs: every share is split, and every state still ends with one =================
+  \begin{scope}[shift={(6.3,0)}]
+    \foreach \x in {-1.35,-0.45,0.45,1.35}{\jar{\x}{3.9}{1}{th pen}}
+    \foreach \x in {-1.35,-0.45,0.45,1.35}{\jar{\x}{0}{1}{th pen}}
+    \foreach \x in {-1.35,-0.45,0.45,1.35}{\thline[hf]{({\x-0.08},3.7) -- ({\x-0.08},1.5)}}
+    \thline[hf]{(-1.27,3.7) -- (-0.55,1.5)}
+    \thline[hf]{(-0.37,3.7) -- (0.35,1.5)}
+    \thline[hf]{(0.53,3.7) -- (1.25,1.5)}
+    \thline[hf]{(1.43,3.7) .. controls (1.0,2.9) and (-0.8,2.5) .. (-1.22,1.5)}
+    \node[th small,text=th-faint,anchor=west] at (1.5,2.6) {half};
+    \node[th small,text=th-faint,anchor=east] at (-1.5,2.6) {half};
+    \node[th caps,anchor=north] at (0,-0.3) {only stirs};
+    \node[th small,anchor=north] at (0,-0.7) {still one share each};
+  \end{scope}
+  % ================= a step that crowds: two shares into one state, none into another =================
+  \begin{scope}[shift={(10.6,0)}]
+    \foreach \x in {-1.35,-0.45,0.45,1.35}{\jar{\x}{3.9}{1}{th pen}}
+    \jar{-1.35}{0}{2}{th pen,draw=th-red}
+    \jar{-0.45}{0}{0}{th pen,draw=th-red}
+    \jar{0.45}{0}{1}{th pen}
+    \jar{1.35}{0}{1}{th pen}
+    \thline[crowd]{(-1.4,3.7) -- (-1.4,1.5)}
+    \thline[crowd]{(-0.5,3.7) -- (-1.25,1.5)}
+    \thline[mv]{(0.45,3.7) -- (0.45,1.5)}
+    \thline[mv]{(1.35,3.7) -- (1.35,1.5)}
+    \node[th caps,anchor=north] at (0,-0.3) {crowds};
+    \node[th redlabel,font=\itshape\footnotesize,anchor=north] at (0,-0.7) {two shares in one, none in the next};
+  \end{scope}
+\end{tikzpicture}
+\end{thfigure}

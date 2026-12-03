@@ -1,0 +1,60 @@
+\begin{thfigure}{A table of chances where every row and every column adds to one. The two yes rows never leave, so between them they already fill the two yes columns, and the outside rows have nothing left to send in.}
+\begin{tikzpicture}[x=1cm,y=1cm]
+  \definecolor{th-sheet}{RGB}{252,250,245}
+  % the sheet on the table: its shadow, and a corner turned down
+  \begin{scope}[rotate around={-1.5:(4,3)},transform shape]
+  \fill[th lighthatch] (0.2,-0.18) -- (8.3,-0.18) -- (8.3,5.5) -- (8.1,5.5) -- (8.1,0.02) -- (0.2,0.02) -- cycle;
+  \fill[th-sheet] (0,0) -- (8.1,0) -- (8.1,5.7) -- (7.6,6.2) -- (0,6.2) -- cycle;
+  \thline{(7.6,6.2) -- (0,6.2) -- (0,0) -- (8.1,0) -- (8.1,5.7)}
+  \fill[th lighthatch] (7.6,6.2) -- (8.1,5.7) -- (7.68,5.76) -- cycle;
+  \thline{(7.6,6.2) -- (7.68,5.76) -- (8.1,5.7) -- cycle}
+  % the table, ruled by hand: a row for where a step starts, a column for where it lands
+  \def\cx#1{2.95+0.98*(#1-1)}
+  \def\ry#1{5.02-0.74*#1}
+  \node[th small] at ({\cx{1.5}},5.72) {lands outside};
+  \node[th small] at ({\cx{3.5}},5.72) {lands on yes};
+  \node[th small] at (7.08,5.72) {adds to};
+  \node[th label,anchor=east] at (2.12,{\ry{1.5}}) {starts outside};
+  \node[th label,anchor=east] at (2.12,{\ry{3.5}}) {starts on yes};
+  \thline[th pen,line width=0.5pt]{(0.3,5.4) -- (7.75,5.4)}
+  \thline[th pen,line width=0.5pt]{(2.3,6.0) -- (2.3,0.35)}
+  \draw[th faint,line width=0.4pt] ({\cx{2.5}},5.4) -- ({\cx{2.5}},1.5);
+  \draw[th faint,line width=0.4pt] (2.3,{\ry{2.5}}) -- (6.55,{\ry{2.5}});
+  \draw[th faint,line width=0.4pt] (6.52,5.4) -- (6.52,1.5);
+  \foreach \r [count=\i] in {{$\tfrac12$,$\tfrac12$,,},{$\tfrac12$,$\tfrac12$,,},{0,0,$\tfrac34$,$\tfrac14$},{0,0,$\tfrac14$,$\tfrac34$}}{%
+    \foreach \d [count=\j] in \r {\node[th label,font=\normalsize\itshape] at ({\cx{\j}},{\ry{\i}}) {\d};}
+    \node[th label,font=\normalsize\itshape] at (7.08,{\ry{\i}}) {1};}
+  % each column adds to one
+  \thline[th pen,line width=0.5pt]{(0.3,1.5) -- (7.75,1.5)}
+  \draw[th pen,line width=0.5pt] (0.3,1.42) -- (7.75,1.42);
+  \node[th label,anchor=east] at (2.12,0.88) {adds to};
+  \foreach \j in {1,...,4}{\node[th label,font=\normalsize\itshape] at ({\cx{\j}},0.88) {1};}
+  % the yes rows already fill the yes columns
+  \draw[th pen,line width=0.5pt,rounded corners=7pt] ({\cx{3}-0.42},{\ry{4}-0.33}) rectangle ({\cx{4}+0.42},{\ry{3}+0.33});
+  % so there's nothing left for an outside row to put there
+  \foreach \i in {1,2}{\foreach \j in {3,4}{\node[th redlabel,font=\normalsize\itshape] at ({\cx{\j}},{\ry{\i}}) {0};}}
+  \draw[th red,line width=0.9pt,rounded corners=7pt] ({\cx{3}-0.42},{\ry{2}-0.31}) rectangle ({\cx{4}+0.42},{\ry{1}+0.31});
+  \end{scope}
+  \node[th redlabel,anchor=west,align=left] at (8.75,4.3) {none, not\\a small chance};
+  \thline[th red,th tip]{(8.72,4.3) .. controls (8.1,4.1) and (7.4,3.95) .. (6.45,3.93)}
+  \node[th small,anchor=west,align=left] at (8.75,2.75) {these two rows\\already fill both\\yes columns};
+  \thline[th pen,th tip,line width=0.55pt]{(8.72,2.75) .. controls (8.1,2.6) and (7.4,2.47) .. (6.45,2.45)}
+  % the pencil that added it up, and its shadow
+  \begin{scope}[shift={(6.9,0.5)},rotate=9]
+    \fill[th hatch] (0.9,-0.2) -- (4.55,-0.2) -- (4.5,-0.34) -- (1.2,-0.34) -- cycle;
+    \def\pl{4.4}\def\pw{0.19}
+    \fill[th-paper] (0,0) -- (0.7,\pw) -- (\pl,\pw) -- (\pl,-\pw) -- (0.7,-\pw) -- cycle;
+    \foreach \y/\o in {-0.175/0.9,-0.155/0.9,-0.135/0.85,-0.115/0.8,-0.095/0.7,-0.04/0.35,0.01/0.25}{\draw[th-ink,line width=0.28pt,opacity=\o] (0.72,\y) -- (\pl-0.55,\y);}
+    \draw[th-ink,line width=0.35pt] (0.7,0.07) -- (\pl-0.55,0.07) (0.7,-0.07) -- (\pl-0.55,-0.07);
+    \fill[th hatch] (\pl-0.55,-\pw) rectangle (\pl-0.2,\pw);
+    \foreach \x in {-0.5,-0.42,-0.34,-0.26}{\draw[th-ink,line width=0.45pt] (\pl+\x,\pw) -- (\pl+\x,-\pw);}
+    \fill[th lighthatch] (\pl-0.2,-\pw) -- (\pl-0.2,\pw) -- (\pl-0.05,\pw) arc[start angle=90,end angle=-90,radius=\pw] -- cycle;
+    \thline{(\pl-0.2,\pw) -- (\pl-0.05,\pw) arc[start angle=90,end angle=-90,radius=\pw] -- (\pl-0.2,-\pw)}
+    \draw[th-ink,line width=0.4pt] (0.7,\pw) .. controls (0.62,0.08) .. (0.7,0.0) .. controls (0.62,-0.08) .. (0.7,-\pw);
+    \foreach \t in {0.3,0.38,...,0.66}{\draw[th-ink,line width=0.28pt,opacity=0.75] (\t,{-0.068-(\t-0.25)*0.28}) -- (\t,{-0.02});}
+    \fill[th-ink] (0,0) -- (0.25,0.068) -- (0.25,-0.068) -- cycle;
+    \thline{(0,0) -- (0.7,\pw) -- (\pl-0.2,\pw) (0,0) -- (0.7,-\pw) -- (\pl-0.2,-\pw)}
+    \draw[th pen,line width=0.55pt] (\pl-0.55,\pw) -- (\pl-0.55,-\pw) (\pl-0.2,\pw) -- (\pl-0.2,-\pw);
+  \end{scope}
+\end{tikzpicture}
+\end{thfigure}

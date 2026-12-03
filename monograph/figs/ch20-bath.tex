@@ -1,0 +1,54 @@
+\begin{thfigure}{A memory beside a warm bath that holds nothing about it. If the pair loses nothing, what the memory forgets the bath gains, and a warm bath gains it only by taking in heat.}
+\begin{tikzpicture}[x=1cm,y=1cm]
+  % a card showing a bit
+  \def\bitcard#1#2#3#4{%
+    \begin{scope}[shift={(#1,#2)},rotate=#3]
+      \fill[th lighthatch] (-0.29,-0.45) rectangle (0.43,0.35);
+      \fill[th-paper,rounded corners=2pt] (-0.36,-0.41) rectangle (0.36,0.41);
+      \draw[th pen,rounded corners=2pt] (-0.36,-0.41) rectangle (0.36,0.41);
+      \draw[th ghost,rounded corners=2pt] (-0.335,-0.43) rectangle (0.385,0.39);
+      \node[font=\large\itshape,text=th-ink] at (0,0) {#4};
+    \end{scope}}
+  % a basin of warm water, lit from the upper left, its base centred at (#1,0)
+  \def\basin#1{%
+    \begin{scope}[shift={(#1,0)},scale=0.85]
+      \fill[th lighthatch] (0.75,-0.02) ellipse [x radius=1.6,y radius=0.26];
+      \fill[th hatch] (0.4,0) ellipse [x radius=1.2,y radius=0.2];
+      \fill[th-paper] (-1.5,1.0) -- (-1.1,0) arc[start angle=180,end angle=360,x radius=1.1,y radius=0.2] -- (1.5,1.0) -- cycle;
+      \foreach \t/\o in {0.35/0.16,0.48/0.22,0.59/0.3,0.68/0.38,0.76/0.48,0.83/0.58,0.89/0.68,0.94/0.8,0.975/0.9}{%
+        \draw[th-ink,line width=0.3pt,opacity=\o] ({1.1*\t},{-0.2*sin(acos(\t))}) -- ({1.5*\t},{1.0-0.3*sin(acos(\t))});}
+      \thline{(-1.5,1.0) -- (-1.1,0) arc[start angle=180,end angle=360,x radius=1.1,y radius=0.2] -- (1.5,1.0)}
+      \fill[th-paper] (0,1.0) ellipse [x radius=1.5,y radius=0.3];
+      % the water, a little below the rim
+      \begin{scope}
+        \clip (0,0.95) ellipse [x radius=1.38,y radius=0.25];
+        \fill[th lighthatch] (-1.5,0.6) rectangle (1.5,1.3);
+        \fill[th hatch] (-1.5,1.03) rectangle (1.5,1.3);
+        \foreach \x/\y/\w in {-0.75/0.86/0.5,-0.05/0.8/0.6,0.6/0.9/0.45}{%
+          \draw[th-paper,line width=1.1pt] (\x,\y) .. controls (\x+0.3*\w,\y+0.05) and (\x+0.7*\w,\y-0.05) .. (\x+\w,\y);}
+      \end{scope}
+      \draw[th pen,line width=0.5pt] (0,0.95) ellipse [x radius=1.38,y radius=0.25];
+      \thline{(0,1.0) ellipse [x radius=1.5,y radius=0.3]}
+      % warmth rising off it
+      \foreach \x/\h in {-0.55/0.75,0.05/0.95,0.65/0.7}{%
+        \draw[th pen,line width=0.45pt,opacity=0.75] (\x,1.42) .. controls (\x+0.16,1.42+0.25*\h) and (\x-0.16,1.42+0.5*\h) .. (\x,1.42+0.75*\h) .. controls (\x+0.12,1.42+0.9*\h) and (\x+0.02,1.42+0.97*\h) .. (\x+0.06,1.42+\h);}
+    \end{scope}}
+  % ---------------- before ----------------
+  \node[th caps,anchor=west] at (0.15,3.15) {before};
+  \bitcard{0.55}{0.64}{8}{0} \bitcard{1.17}{0.52}{-7}{1}
+  \basin{3.55}
+  \node[th small,align=center] at (0.86,-0.75) {the memory:\\0 or 1?};
+  \node[th small,align=center] at (3.9,-0.75) {the bath: warm, and holding\\nothing about the memory};
+  % ---------------- the step ----------------
+  \thline[th pen,th tip]{(5.75,0.6) -- (6.8,0.6)}
+  \node[th small,align=center] at (6.27,1.4) {a step on the\\pair that\\loses nothing};
+  % ---------------- after ----------------
+  \node[th caps,anchor=west] at (7.2,3.15) {after};
+  \bitcard{7.6}{0.57}{3}{0}
+  \basin{10.55}
+  \node[th small,align=center] at (7.6,-0.75) {the memory: 0};
+  \node[th small,align=center] at (10.7,-0.75) {the bath gained at least\\what the memory lost};
+  \thline[th red,th tip]{(7.8,1.15) .. controls (8.2,2.0) and (9.0,2.05) .. (9.85,1.0)}
+  \node[th redlabel,align=center] at (9.0,2.5) {at least $kT\ln 2$ of heat\\for the bit, on average};
+\end{tikzpicture}
+\end{thfigure}

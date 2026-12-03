@@ -1,23 +1,30 @@
-\begin{thfigure}{The recipe. The first leg leaves a penny alone on $m$, the second leaves one alone on $n$, and the third walks back for the penny on $m$. A mark buys a round: that penny is lifted where the third leg would have gone back for it.}
+\begin{thfigure}{The recipe's two pieces. Three legs leave one penny alone on n and lift nothing: up to m, on to n, and back for the penny on m. A round leaves a penny alone higher up and then lifts the old one instead of walking back for it.}
 \begin{tikzpicture}[x=1cm,y=1cm]
-  % the strip as a line, the input at its foot
-  \thline{(0.4,0) -- (10.2,0)}
-  \fill[th hatch] (0.1,-0.25) rectangle (0.6,0.25);
-  \thline{(0.1,-0.25) rectangle (0.6,0.25)}
-  \node[th small,anchor=north] at (0.35,-0.35) {the input};
-  \thshut{4.4}{0}{0.24} \node[th small,anchor=north] at (4.4,-0.35) {$m$};
-  \thshut{9.6}{0}{0.24} \node[th small,anchor=north] at (9.6,-0.35) {$n$};
-  % first and second legs, above
-  \thline[th pen,th tip]{(0.6,0.45) .. controls (1.6,1.5) and (3.2,1.5) .. (4.25,0.45)}
-  \node[th small,anchor=south] at (2.4,1.3) {first leg, with all $S$ pennies};
-  \thline[th pen,th tip]{(4.6,0.45) .. controls (5.8,1.5) and (8.2,1.5) .. (9.45,0.45)}
-  \node[th small,anchor=south] at (7.0,1.3) {second leg, with $S-1$};
-  % third leg, below, walking back
-  \thline[th pen,th tip]{(4.2,-0.95) .. controls (3.2,-1.75) and (1.6,-1.75) .. (0.75,-0.95)}
-  \node[th small,anchor=north] at (2.4,-1.7) {third leg, with $S-1$};
-  % the round a mark buys
-  \draw[th red,dash pattern=on 2.2pt off 1.8pt] (4.6,-0.85) -- (5.3,-1.45);
-  \thring[th red]{5.6}{-1.65}{0.24}
-  \node[th redlabel,anchor=west] at (6.0,-1.65) {or lift it: one tick, one mark};
+  \renewcommand{\thcw}{0.62}\renewcommand{\thch}{0.56}\renewcommand{\thpr}{0.19}
+  % three legs
+  \begin{scope}[shift={(0,3.7)}]
+    \thstripon{0}{18}\thpenny{0}{7}\thpenny{0}{16}
+    \node[th small,anchor=north] at (0.31,-0.1) {the input};
+    \node[th label,anchor=north] at (4.65,-0.1) {$m$};
+    \node[th label,anchor=north] at (10.23,-0.1) {$n$};
+    \thline[th pen,th tip]{(0.4,0.68) .. controls (1.4,1.5) and (3.5,1.5) .. (4.55,0.7)}
+    \node[th small,anchor=south] at (2.45,1.3) {first leg, with all $S$ pennies};
+    \thline[th pen,th tip]{(4.8,0.68) .. controls (6.0,1.5) and (9.0,1.5) .. (10.13,0.7)}
+    \node[th small,anchor=south] at (7.5,1.3) {second leg, with $S-1$};
+    \thline[th pen,th tip]{(4.2,-0.22) .. controls (3.4,-0.95) and (1.8,-0.95) .. (1.0,-0.22)}
+    \node[th small,anchor=north] at (2.6,-0.82) {third leg, with $S-1$: back for the penny on $m$};
+    \node[th caps,anchor=south west] at (0,1.85) {three legs};
+  \end{scope}
+  % a round
+  \thstripon{0}{18}\thpenny{0}{14}
+  \node[th small,anchor=north] at (0.31,-0.1) {the input};
+  \thline[th pen,th tip]{(3.6,0.68) .. controls (5.0,1.4) and (7.7,1.4) .. (8.9,0.7)}
+  \node[th small,anchor=south] at (6.4,1.22) {a penny left alone higher up, with the $S-1$ spares};
+  \thlifted{0}{5}
+  \draw[th red,line width=0.8pt,dash pattern=on 2.2pt off 1.8pt] (3.41,0.02) -- (3.41,-0.72);
+  \thring[th red,line width=0.9pt]{3.41}{-0.95}{0.19}
+  \node[th redlabel,anchor=west] at (3.75,-0.95) {then the old one is lifted: one tick, one mark};
+  \thtally{10.95}{-0.95}
+  \node[th caps,anchor=south west] at (0,1.85) {a round};
 \end{tikzpicture}
 \end{thfigure}

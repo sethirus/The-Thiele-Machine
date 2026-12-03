@@ -1,0 +1,68 @@
+\begin{thfigure}{The stamp pressed three times and billed two ways. A price on the move's name charges the two presses that raised nothing, and a price on where the step starts is a receipt for the one raise.}
+\begin{tikzpicture}[x=1cm,y=1cm]
+  \definecolor{th-sheet}{RGB}{252,250,245}
+  \tikzset{mv/.style={th pen,line width=0.7pt,-{Stealth[length=2.4mm,width=1.8mm,round]}}}
+  \def\cupscale{0.5}
+  \def\cupbody#1#2{% bottom half-width, top half-width
+    \fill[th-paper] (-#1,0) -- (-#2,1.3) -- (#2,1.3) -- (#1,0) arc[start angle=0,end angle=-180,x radius=#1,y radius=0.12] -- cycle;
+    \foreach \t/\o in {0.4/0.16,0.52/0.24,0.63/0.32,0.72/0.42,0.8/0.52,0.86/0.62,0.91/0.72,0.95/0.84}{%
+      \draw[th-ink,line width=0.3pt,opacity=\o] ({#1*\t},{-0.12*sin(acos(\t))}) -- ({#2*\t},{1.3-0.09*sin(acos(\t))});}
+    \thline{(-#1,0) -- (-#2,1.3)}
+    \thline{(#1,0) -- (#2,1.3)}
+    \thline{(-#1,0) arc[start angle=180,end angle=360,x radius=#1,y radius=0.12]}}
+  \def\cupdown#1#2{%
+    \begin{scope}[shift={({#1},{#2})},scale=\cupscale]
+      \fill[th lighthatch] (0.75,0.0) ellipse [x radius=0.95,y radius=0.16];
+      \fill[th hatch] (0.45,0.0) ellipse [x radius=0.45,y radius=0.12];
+      \cupbody{0.62}{0.47}
+      \thline{(0,1.3) ellipse [x radius=0.47,y radius=0.085]}
+      \draw[th-ink,line width=0.35pt,opacity=0.7] (0,1.305) ellipse [x radius=0.33,y radius=0.055];
+    \end{scope}}
+  \def\cupup#1#2{%
+    \begin{scope}[shift={({#1},{#2})},scale=\cupscale]
+      \fill[th lighthatch] (0.75,0.0) ellipse [x radius=0.95,y radius=0.16];
+      \fill[th hatch] (0.4,0.0) ellipse [x radius=0.4,y radius=0.1];
+      \cupbody{0.47}{0.62}
+      \fill[th hatch] (0,1.3) ellipse [x radius=0.62,y radius=0.12];
+      \fill[th xhatch] (0.15,1.29) ellipse [x radius=0.44,y radius=0.085];
+      \thline{(0,1.3) ellipse [x radius=0.62,y radius=0.12]}
+    \end{scope}}
+  \def\tick#1#2{\thline{(#1-0.12,#2) -- (#1-0.03,#2-0.1) -- (#1+0.14,#2+0.13)}}
+  \def\cross#1#2{\thline[th red,line width=1pt]{(#1-0.1,#2-0.1) -- (#1+0.1,#2+0.1) (#1-0.1,#2+0.1) -- (#1+0.1,#2-0.1)}}
+  % a strip of paper for one bill: lower edge at y = #1
+  \def\bill#1{%
+    \fill[th lighthatch] (3.48,#1-0.08) -- (8.98,#1-0.08) -- (8.98,#1+0.62) -- (8.9,#1+0.62) -- (8.9,#1) -- (3.48,#1) -- cycle;
+    \fill[th-sheet] (3.4,#1) rectangle (8.9,#1+0.7);
+    \thline{(3.4,#1) rectangle (8.9,#1+0.7)}}
+  % ================= the run: the box starts down, and the same move is pressed three times =================
+  \cupdown{3.75}{3.2}
+  \cupup{5.35}{3.2}
+  \cupup{6.95}{3.2}
+  \cupup{8.55}{3.2}
+  \foreach \x in {4.55,6.15,7.75}{%
+    \thline[mv]{({\x-0.4},3.95) .. controls ({\x-0.15},4.3) and ({\x+0.15},4.3) .. ({\x+0.4},3.95)}
+    \draw[th faint,dash pattern=on 1pt off 1.5pt] (\x,3.85) -- (\x,0.05);}
+  \node[th small,anchor=south] at (4.55,4.3) {raises it};
+  \draw[th faint] (5.8,4.45) -- (5.8,4.55) -- (8.1,4.55) -- (8.1,4.45);
+  \node[th small,anchor=south] at (6.95,4.6) {the same move again, raising nothing};
+  \node[th small,anchor=east,align=right] at (3.2,3.5) {the box};
+  % ================= the two bills =================
+  \bill{1.75}
+  \bill{0.35}
+  \node[th small,anchor=east,align=right] at (3.2,2.1) {a price on\\the move's name};
+  \node[th small,anchor=east,align=right] at (3.2,0.7) {a price on where\\the step starts};
+  \draw[th pen,line width=1pt] (4.52,1.9) -- (4.58,2.3);
+  \draw[th red] (6.12,1.9) -- (6.18,2.3);
+  \draw[th red] (7.72,1.9) -- (7.78,2.3);
+  \draw[th pen,line width=1pt] (4.52,0.5) -- (4.58,0.9);
+  % ================= the floor and the ceiling =================
+  \node[th caps] at (10.0,4.35) {floor};
+  \node[th small,text=th-faint,align=center] at (10.0,3.6) {the raise\\is charged};
+  \node[th caps] at (12.0,4.35) {ceiling};
+  \node[th small,text=th-faint,align=center] at (12.0,3.6) {no more marks\\than raises};
+  \tick{10.0}{2.1}
+  \cross{12.0}{2.1}
+  \tick{10.0}{0.7}
+  \tick{12.0}{0.7}
+\end{tikzpicture}
+\end{thfigure}
