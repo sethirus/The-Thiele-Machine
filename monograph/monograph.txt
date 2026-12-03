@@ -11244,17 +11244,18 @@ up that can’t be done without a mark. If it sat lower down, a branch of that h
 to be done again on the spot, in its bare room, and that costs a mark as well. So
 this level owes a mark, and the half done from nothing owes its own by the same
 argument one level down. The play that meets the floor walks down the right-hand
-edge of the tree, leaves one penny on each left-hand branch for a mark apiece, and
-climbs back up the edge with the five pennies it has left, the way five pennies climb
+edge of the tree, leaves one penny on each left-hand branch, for a mark apiece on
+the tall ones, and climbs back up the edge with the five pennies it has left, the way
 290   22 Time, space and the toll
 
 
-               a strip. Five pennies climb 31 squares with no mark, which is why the count is exact
-               to height 35. Past that the climb needs marks of its own, at the strip’s rate of eight
-               squares a mark, so the count is h − 5 or h − 4 up to height 43, and a larger search
-               keeps it to h − 3 at most all the way to height 133. So on a tree a penny of room is
-               worth about a mark a level. On the strip it was worth every square there is.
-                   Time is where the marks go. With marks to burn, a tree or a table is done in its
+               five pennies climb a strip. Five pennies climb 31 squares with no mark, which is
+               why the count is exact to height 35. Past that the climb needs marks of its own, at
+               the strip’s rate of eight squares a mark, so the count is h − 5 or h − 4 up to height
+               43, and a larger search keeps it to h − 3 at most all the way to height 133. So on a
+               tree a penny of room is worth about a mark a level. On the strip it was worth every
+               square there is.
+                  Time is where the marks go. With marks to burn, a tree or a table is done in its
                least room and at the fastest pace both at once: h + 2 pennies and two ticks a node.
                Put the nodes on in the natural order, each once, and lift a penny nobody needs any
                more only when the board is full and the next node is due. The strip was the same,
@@ -11320,13 +11321,13 @@ height, for a tree with two to the height leaves. Counted out: with no marks, in
 least room there is, a tree of N nodes is done and tidied to one penny in fewer than
 1.1 ( N + 1)1.585 ticks at every height up to 133, and in no more than N 2 at every
 height whatever. Their own recursion gives the same once it’s added up instead of
-bounded a term at a time. The check that goes with this chapter proves it in Coq
-for every height up to 133, which is every tree whose room is four pennies over
-its height: a play from the empty board to one penny on the root, no mark, h + 4
-pennies, at most 4 · 3h ticks. It also writes the play out and referees every move up
-to height nine. It isn’t the fastest play. For the tree of height four the search finds
-155 ticks where this one takes 199, and the floor is two ticks a node. The fastest is
-somewhere between, and that’s as near as I can put it.
+bounded a term at a time. The check that goes with this chapter proves it in Coq for
+every height up to 133. From height six up, where the least room is four pennies
+over the height, that’s a play from the empty board to one penny on the root, no
+mark, h + 4 pennies, at most 4 · 3h ticks. It also writes the play out and referees
+every move up to height nine. It isn’t the fastest play. For the tree of height four the
+search finds 155 ticks where this one takes 199, and the floor is two ticks a node.
+The fastest is somewhere between, and that’s as near as I can put it.
 
 
 22.10 Where the toll comes from the job
