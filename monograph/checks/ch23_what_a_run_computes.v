@@ -14,6 +14,11 @@
                                         was still open at x exactly when no run leads from y
                                         back to x
      a_move_settles_something_exactly_when_it_cannot_be_undone
+     with_every_move_undone_there_is_always_a_way_back
+     with_every_move_undone_nothing_is_settled
+                                        a machine in which every move has a move that takes
+                                        it back settles nothing, on any number of places
+     a_machine_that_stops_and_stays_lands_two_on_one
      what_is_kept_grows_exactly_where_there_is_no_way_back
      any_record_that_stays_rises_only_where_there_is_no_way_back
                                         whatever record anybody keeps on the machine, if no
@@ -129,6 +134,26 @@ Section Machine.
       { apply H. intros z Hyz. split; intro; [apply here | exact Hyz]. }
       apply (K y Hxy). apply here.
     - intros Hyx Q K. apply (kept_along Q y x Hyx K).
+  Qed.
+
+  (* A machine built so that every move has a move that takes it back. *)
+  Theorem with_every_move_undone_there_is_always_a_way_back :
+    (forall m x, exists m', step m' (step m x) = x) ->
+    forall x y, reach x y -> reach y x.
+  Proof.
+    intros U x y H. induction H as [x | m x y _ IH].
+    - apply here.
+    - apply (reach_trans y (step m x) x); [exact IH |].
+      destruct (U m x) as [m' E]. apply (further m'). rewrite E. apply here.
+  Qed.
+
+  Theorem with_every_move_undone_nothing_is_settled :
+    (forall m x, exists m', step m' (step m x) = x) ->
+    forall x y, reach x y -> ~ (exists Q, unsettled Q x /\ kept Q y).
+  Proof.
+    intros U x y Hxy H.
+    apply (proj1 (a_run_settles_something_exactly_when_there_is_no_way_back x y Hxy) H).
+    apply with_every_move_undone_there_is_always_a_way_back; assumption.
   Qed.
 
   (* A record anybody keeps on the machine, in any order, that no move lowers. *)
@@ -553,10 +578,25 @@ Section Limit.
   Qed.
 End Limit.
 
+(* ---------- stopping and staying ---------- *)
+(* A machine that steps to a place and then stands still there has landed two places on one:
+   the place it came from and the place it stands on. *)
+Theorem a_machine_that_stops_and_stays_lands_two_on_one :
+  forall (X : Type) (f : X -> X) (x : X),
+    f x <> x -> f (f x) = f x -> exists a b, a <> b /\ f a = f b.
+Proof.
+  intros X f x Hmove Hstay. exists x, (f x). split.
+  - intro E. apply Hmove. symmetry. exact E.
+  - symmetry. exact Hstay.
+Qed.
+
 Print Assumptions what_is_kept_stays_kept.
 Print Assumptions kept_is_what_every_later_look_agrees_on.
 Print Assumptions a_run_settles_something_exactly_when_there_is_no_way_back.
 Print Assumptions a_move_settles_something_exactly_when_it_cannot_be_undone.
+Print Assumptions with_every_move_undone_there_is_always_a_way_back.
+Print Assumptions with_every_move_undone_nothing_is_settled.
+Print Assumptions a_machine_that_stops_and_stays_lands_two_on_one.
 Print Assumptions what_is_kept_grows_exactly_where_there_is_no_way_back.
 Print Assumptions any_record_that_stays_rises_only_where_there_is_no_way_back.
 Print Assumptions a_record_that_stays_is_made_of_kept_questions.

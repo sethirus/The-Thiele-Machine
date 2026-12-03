@@ -19,6 +19,9 @@ moves on up to four, is tried, with every question, against:
     start has no way back, and at no price the one line that fails is the toll;
   with no two arrows meeting there is always a way back, and a move with no
     way back lands two places on one;
+  where every move has a move that takes it back there is always a way back
+    and nothing is settled, and a move to a place where the machine then
+    stands still lands two places on one;
   with one rule, whoever looks late enough can rely on an answer exactly when
     it is kept from some tick on, and a run computes something exactly when
     its start never comes back.
@@ -88,6 +91,20 @@ def check_machine(n, moves, full):
         for x in range(n):
             if not (R[mv[x]] >> x) & 1 and one_to_one[i]:
                 note('a move with no way back that lands no two on one')
+    # every move has a move that takes it back: then there is always a way back
+    if all(any(other[mv[x]] == x for other in moves) for mv in moves for x in range(n)):
+        for x in range(n):
+            for y in range(n):
+                if (R[x] >> y) & 1:
+                    if not (R[y] >> x) & 1:
+                        note('every move can be undone and still no way back')
+                    if any((not K[x][Q]) and K[y][Q] for Q in questions):
+                        note('every move can be undone and something was settled')
+    # a move to a place where the machine then stands still lands two places on one
+    for mv in moves:
+        for x in range(n):
+            if mv[x] != x and mv[mv[x]] == mv[x] and len(set(mv)) == n:
+                note('stopped and stayed with no two landing on one')
     if not full:
         return
     # a record in the order 0, 1, 2 that no move lowers

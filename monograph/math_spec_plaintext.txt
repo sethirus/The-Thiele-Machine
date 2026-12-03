@@ -4431,7 +4431,30 @@ a question that no tick keeps, the same clause gives, in classical logic, a late
 after every tick, and by clause (c) a machine of finitely many states on which no two arrows
 meet is back at its start again and again. So a meaning of “computes” that asks for less than a
 kept answer adds only answers that are taken back without end.
-Remark 26.23 (Whose the pieces are). [cited] A question kept from a state on is Chandy and
+Proposition 26.23 (Two cases that press on that meaning). [shown]
+
+ (a) If for every state s and move i some move j has δ(δ(s, i), j) = s, then s ⇝ t implies t ⇝ s,
+     so by Theorem 26.18 no run leaves a question kept that was open at its start, on any
+     number of states.
+
+ (b) If f : S → S has f (s) ̸= s and f (f (s)) = f (s), then s and f (s) are two states that f sends
+     to one: a machine that stops and stays is not one-to-one.
+
+ (c) If a question is open at s and kept at t with s ⇝ t, then t ̸⇝ s (Theorem 26.18); in
+     particular, when the state is a pair and one coordinate comes to hold an answer that stays,
+     the pair does not return, whatever the other coordinate does.
+
+Proof. (a) Induct on the run: a move is undone by a move, and runs compose. (b) f (s) = f (f (s))
+with s ̸= f (s). (c) is one direction of Theorem 26.18.
+
+                                                 80
+Remark 26.24. So a machine every one of whose moves can be undone, a reversible machine or a
+quantum circuit before it is measured, computes nothing in the sense of Definition 26.21 when
+taken alone, and it cannot stop and stay without a merge; the answer is computed by the pair it
+makes with whatever reads it out and keeps the reading. A server that returns to the state it
+left has settled nothing alone; the pair it makes with whoever keeps the reply has. A one-to-one
+machine on infinitely many states can settle things, by never repeating a state (Proposition 4.5).
+Remark 26.25 (Whose the pieces are). [cited] A question kept from a state on is Chandy and
 Lamport’s stable property, taken at the state where it becomes fixed either way. The relation
 s ⇝ t with t ⇝ s sorts the states into the strongly connected components of the graph of
 moves, and a step with no way back is a step from one component to another. On finitely many
@@ -4439,15 +4462,15 @@ states, clause (c) of Theorem 26.19 is Zermelo’s recurrence in the finite form
 Whether a question is kept at a given state is not something a program can always decide: for
 the question “stopped,” deciding whether it is kept at no is deciding whether the machine never
 stops (Turing, 1936; the diagonal of Proposition 13.1).
-Theorem 26.24 (The direction). [shown, with “computes” as in Definition 26.21] Settling is
+
+Theorem 26.26 (The direction). [shown, with “computes” as in Definition 26.21] Settling is
 what computing is, and every computer is its shadow. Precisely, for every machine:
 
  (a) a run from s to t has computed something exactly when K(t) ̸⊆ K(s), which is exactly
      when t ̸⇝ s; with one rule, the run from x0 computes something exactly when its start
      never comes back;
 
-                                                 80
- (b) every reading that never goes back rises only on such a run and is made of kept questions,
+ (b) every reading that never goes back rises only on such a run and is made of kept questions,
      and the machine read through what is kept is a Thiele machine exactly when the moves
      with no way back are priced and some run from a start has no way back;
 

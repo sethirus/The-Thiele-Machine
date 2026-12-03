@@ -4905,6 +4905,33 @@ again. So a meaning of ``computes'' that asks for less than a kept answer adds o
 back without end.
 \end{remark}
 
+\begin{proposition}[Two cases that press on that meaning]\label{spec:computes-pressed} \kind{shown}
+\begin{enumerate}
+\item[(a)] If for every state $s$ and move $i$ some move $j$ has $\step(\step(s,i),j)=s$, then
+$s\rightsquigarrow t$ implies $t\rightsquigarrow s$, so by Theorem~\ref{spec:settles} no run leaves a question kept
+that was open at its start, on any number of states.
+\item[(b)] If $f:S\to S$ has $f(s)\ne s$ and $f(f(s))=f(s)$, then $s$ and $f(s)$ are two states that $f$ sends
+to one: a machine that stops and stays is not one-to-one.
+\item[(c)] If a question is open at $s$ and kept at $t$ with $s\rightsquigarrow t$, then $t\not\rightsquigarrow s$
+(Theorem~\ref{spec:settles}); in particular, when the state is a pair and one coordinate comes to hold
+an answer that stays, the pair does not return, whatever the other coordinate does.
+\end{enumerate}
+\end{proposition}
+
+\begin{proof}
+(a) Induct on the run: a move is undone by a move, and runs compose. (b) $f(s)=f(f(s))$ with $s\ne f(s)$.
+(c) is one direction of Theorem~\ref{spec:settles}.
+\end{proof}
+
+\begin{remark}\label{spec:computes-pressed-reading}
+So a machine every one of whose moves can be undone, a reversible machine or a quantum circuit before it
+is measured, computes nothing in the sense of Definition~\ref{spec:computes} when taken alone, and it cannot
+stop and stay without a merge; the answer is computed by the pair it makes with whatever reads it out and
+keeps the reading. A server that returns to the state it left has settled nothing alone; the pair it makes
+with whoever keeps the reply has. A one-to-one machine on infinitely many states can settle things, by never
+repeating a state (Proposition~\ref{spec:keeping-run}).
+\end{remark}
+
 \begin{remark}[Whose the pieces are]\label{spec:computes-credits} \kind{cited}
 A question kept from a state on is Chandy and Lamport's stable property, taken at the state where it
 becomes fixed either way. The relation $s\rightsquigarrow t$ with $t\rightsquigarrow s$ sorts the states into the
