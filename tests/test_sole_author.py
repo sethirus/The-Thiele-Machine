@@ -3,7 +3,8 @@
 The people who may author a commit are the people CITATION.cff names as
 authors, under their own name or the account the repository lives in.  No
 commit message credits anyone else as a co-author.  A tool that helps with
-the work is not an author of it and is never credited as one.
+the work is not an author of it and is never credited as one, and it leaves
+no line about itself in a commit message.
 """
 from __future__ import annotations
 
@@ -69,4 +70,18 @@ def test_no_commit_credits_a_co_author() -> None:
     assert not credited, (
         "commit messages credit a co-author CITATION.cff does not name. "
         "Take the line out of the message:\n" + "\n".join(credited[:20])
+    )
+
+
+def test_no_commit_carries_a_tools_mark() -> None:
+    """No session link, signature or advertisement from a tool that helped."""
+    mark = re.compile(r"^\s*claude-session:|claude\.ai/|generated with .*claude|noreply@anthropic", re.IGNORECASE)
+    marked = []
+    for short, _, message in commits():
+        for line in message.splitlines():
+            if mark.search(line):
+                marked.append(f"{short}: {line.strip()}")
+    assert not marked, (
+        "commit messages carry a line a tool added about itself. "
+        "Take the line out of the message:\n" + "\n".join(marked[:20])
     )
