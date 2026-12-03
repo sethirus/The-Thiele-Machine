@@ -358,5 +358,8 @@ exactly that), `the_price_list_is_the_lists_sorted_together`, `the_rule_that_bui
 `the_price_list_is_as_long_as_the_wall` (length + 1 = 2^S + M 2^(S-2)),
 `the_cheap_prices_are_the_wall_at_pace_two` (twice the count of prices up to 2 is
 S(S+1) + 2M(S-1)), and `the_first_price_lists` (the lists for one to four pennies, computed).
-75 audited statements, all closed under the global context. The count of prices equal to 4 is
+`a_clean_finish_pays_its_own_prices` and `a_clean_finish_has_its_own_wall` do the same for a play
+that must end with one penny alone: its list is the list for S pennies with one raised copy of the
+list for S - 1 per mark, 2^(S-1) + M 2^(S-2) prices long.
+77 audited statements, all closed under the global context. The count of prices equal to 4 is
 proved in the math spec and checked in Python, not in Coq.

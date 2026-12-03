@@ -3516,7 +3516,9 @@ be the list of all entries of cS , cS−1 , . . . , c1 and of M copies of ĉ S�
 
   (i) F (n, S) = cS1 + · · · + cSn for n ≤ 2S−1 , and F (n, S) = ∞ beyond.
 
- (ii) Tmin (N, S, M ) is the sum of the N smallest entries of P (S, M ), for S ≥ 2.
+ (ii) For S ≥ 2, K(a, S, M ) is the sum of the a smallest entries of cS and M copies of ĉ S−1 , a
+      list of 2S−1 + M 2S−2 entries, and K(a, S, M ) = ∞ beyond; and Tmin (N, S, M ) is the sum
+      of the N smallest entries of P (S, M ).
                                                                             S
 (iii) P (S, M ) has 2S − 1 + M 2S−2 entries; S of them are 1,               2 + (S − 1)M     are 2, and
        S    S−2
@@ -3524,7 +3526,9 @@ be the list of all entries of cS , cS−1 , . . . , c1 and of M copies of ĉ S�
 
 
 So Nmax is the length of the list, Nlin is the number of its entries at most 2, and the N -th
-smallest entry is what square N adds to the fewest ticks.
+smallest entry is what square N adds to the fewest ticks. A play that must end with one penny
+alone reaches square 2S−1 + M 2S−2 and no farther, so a mark is worth 2S−2 squares to it as
+well.
 
 Proof. The definition of cS refers to itself, and it is sound: cS1 = 1 is the first entry of cS−1 , every
 sum cSi + cS−1
@@ -3543,13 +3547,14 @@ and u is convex up to n − 1 with steps cSi + cS−1
                                                i   . The  smallest step of all is v’s first, 1, and   u’s
 first is 2, as small as any other; so the n smallest steps can be taken with at least one of each,
 which is the condition 1 ≤ m < n. Hence F (n, S) is the sum of the n smallest of the numbers
-defining cS . This is Knill’s Lemma 2.5: the steps of F (·, S) do not fall, and each is the smaller
+
+
+                                                   64
+defining cS . This is Knill’s Lemma 2.5: the steps of F (·, S) do not fall, and each is the smaller
 of the next unused entry of cS−1 and the next unused sum.
 (ii) G(n, S) is a minimum of the same kind over F (·, S) and G(·, S − 1), so its steps are the
 entries of cS , . . . , c1 in order. In K a round of length g costs φ(g) = F (g, S − 1) + 1, with
-
-                                                   64
-φ(0) = 0 for a round not played; φ is convex with steps ĉ S−1 , because the second entry of cS−1
+φ(0) = 0 for a round not played; φ is convex with steps ĉ S−1 , because the second entry of cS−1
 is 2 when there is one. So K(a, S, M ) is the sum of the a smallest entries of cS and M copies of
 ĉ S−1 , and H adds the lists cS−1 , . . . , c1 of G(·, S − 1). The conditions a0 ≥ 1 and m ≥ 1 cost
 nothing, since cS holds a 1. Theorem 25.16 gives the claim.
@@ -3560,7 +3565,6 @@ at i = 2, . . . , S − 1, which makes S−1
 copy of ĉ S−1 adds 2S−2 entries, of which S − 1 are 2 and S−2
                                                                  
                                                                2   are 4.
-
 Remark 25.18. The lists begin c2 = (1, 2), c3 = (1, 2, 2, 4), c4 = (1, 2, 2, 2, 4, 4, 4, 6) and c5 =
 (1, 24 , 46 , 62 , 82 , 10), exponents counting repeats. For S = 3, M = 0 the list P is 1, 1, 1, 2, 2, 2, 4:
 seven squares for thirteen ticks, six of them at Turing’s pace. For S = 5 and M = 0 it
@@ -3580,16 +3584,15 @@ Lemma 25.14 and Theorems 25.15 and 25.16 in Coq, in both directions, for every S
 N , with the recipe written as four inductive relations. It proves Proposition 25.17 in Coq as
 well: the lists are built by a function, and for every S and M no play holds square N in fewer
 ticks than the N smallest entries of P (S, M ), some play takes exactly that many, P (S, M ) has
-Nmax (S, M ) entries, and Nlin (S, M ) of them are at most 2; the count of the entries equal to 4 is
-proved here only. It computes the recipe and the price list and finds them equal for S ≤ 8 and
-M ≤ 3, plays the recipe’s moves on the board for S ≤ 6, and compares the recipe with a search
-of the whole game for S ≤ 4 with marks and S = 5 with one. Searches too large for that file,
-run while writing, agreed for S = 6 with two     marks and for S = 7 with none, over 427,562,462
-boards. Kráľovič’s Theorem 3.6 reaches p2 at Turing’s pace with p pebbles in a game that also
-                                             
-
-clears the chain and pays a pebble for its first node, which is S(S + 1)/2 in the counting here.
-
+Nmax (S, M ) entries, and Nlin (S, M ) of them are at most 2; and the same for a play that ends
+with one penny alone and the shorter list of (ii), with its length. The count of the entries equal
+to 4 is proved here only. It computes the recipe and the price list and finds them equal for S ≤ 8
+and M ≤ 3, plays the recipe’s moves on the board for S ≤ 6, and compares the recipe with
+a search of the whole game for S ≤ 4 with marks and S = 5 with one. Searches too large for
+that file, run while writing, agreed for S = 6 with twomarks and for S = 7 with none, over
+427,562,462 boards. Kráľovič’s Theorem 3.6 reaches p2 at Turing’s pace with p pebbles in a
+game that also clears the chain and pays a pebble for its first node, which is S(S + 1)/2 in the
+counting here.
 Proposition 25.19 (A chain inside any graph). [shown] Let G be a finite directed acyclic graph
 whose sources are permanently held and cost nothing, and play the game on G with S pennies:
 place v while every predecessor of v is held, remove v for nothing while every predecessor is
@@ -3600,23 +3603,24 @@ strip game with S pennies and no more marks. Hence a play on G reaching vN has a
 with M marks takes at least Tmin (N, S, M ) ticks.
 
 Proof. A placement of vj needs vj−1 held; a free removal of vj needs vj−1 held; a lift of vj with
-vj−1 held is a free move on the strip; the pennies on the path never exceed S; and moves off the
+
+                                                    65
+vj−1 held is a free move on the strip; the pennies on the path never exceed S; and moves off the
 path are dropped. Ticks only fall, so a pace of two ticks a square on G is at most that on the
 strip.
 
 Proposition 25.20 (Two graphs without a long path). [shown]
 
-
-
-                                                    65
- (a) Let R be a commutative ring and w ∈ R with 2w invertible. The butterfly (a, b) 7→
+ (a) Let R be a commutative ring and w ∈ R with 2w invertible. The butterfly (a, b) 7→
      (a + wb, a − wb) is a bijection of R2 . Hence the n-point transform over Z/p, for p an odd
      prime with a root of unity of order n = 2d , done on n registers by n2 log2 n butterflies that
      each overwrite the two registers they read, is a list of bijections of (Z/p)n : no step of it
      sends two states to one.
+
   (b) On Z/2k the butterfly (a, b) 7→ (a + b, a − b) sends exactly two pairs to each pair it reaches.
       If 2k ≥ n = 2d , the transform built from it on n registers sends exactly 2(n/2) log2 n inputs
       to each output it reaches.
+
   (c) If each of g1 , . . . , gc : X → X sends at most two points to one, then gc ◦ · · · ◦ g1 sends at
       most 2c points to one. A comparator, which puts the smaller of two registers first, sends at
       most two rows to one. So a network of c comparators that sorts every order of n distinct
@@ -3638,6 +3642,7 @@ zeros.
 (c) The points sent to z by g ◦ f are the points f sends to one of the points g sends to z; induct
 on c. The rows a comparator sends to a row y are y and y with the two registers exchanged.
 The n! orders all go to the sorted row.
+
 Remark 25.21. On these two graphs the marks of the penny game are not the toll. The game
 on a graph treats a node’s inputs as values that may be wanted again, and on the eight-point
 butterfly graph it finds that three pennies reach no output, four reach each output without a
@@ -3655,7 +3660,11 @@ sends two pairs to one. It runs (a) for n = 4, 8, 16 against the definition of t
 nineteen and twenty-four on every order of eight.
 
 Argued in Chapter 22 of the book.
-Remark 25.22 (Energy). Demaine, Lynch, Mirano and Tyagi charge an instruction the bits it
+
+
+
+                                                  66
+Remark 25.22 (Energy). Demaine, Lynch, Mirano and Tyagi charge an instruction the bits it
 destroys. A merge on the strip forgets one register of w bits, so a chain of N steps in S registers
 destroys at least w times the marks of Theorem 25.7 or, at Turing’s pace, of Theorem 25.12,
 and at a pace between the two the fewest marks M with Tmin (N, S, M ) within the time allowed,
@@ -3664,8 +3673,8 @@ at least kT ln 2, on average over the preparation. For the two graphs they name 
 path, Proposition 25.20 gives the count instead: nothing for the transform in exact arithmetic,
 and log2 n! bits for a sorter.
 
-                                                  66
-26     What’s shown, what’s chosen, what’s argued
+
+26     What’s shown, what’s chosen, what’s argued
 
 Proposition 26.1 (A clock passes the floor and fails the ceiling). [shown] (a) On any machine,
 the price list c ≡ 1 obeys the toll for every reading. (b) Let a machine carry a box and a price
@@ -3707,7 +3716,9 @@ s∈/ Y have a next state in Y . Then two distinct states of Y ∪ {s} have a co
 Proof. Choose one next state in Y for each of the |Y | + 1 states of Y ∪ {s}; two choices
 coincide.
 
-Argued in Chapter 23 of the book.
+
+                                                  67
+Argued in Chapter 23 of the book.
 
 Theorem 26.4 (A branching run after the raise). [shown] Let x0 , x1 , . . . be a run of a relation
 → on any set S (xn → xn+1 for every n), and let k ≥ 1 with the box down at xk−1 and up at
@@ -3719,12 +3730,12 @@ Proof. Compare xi−d and xj−d for d = 0, 1, . . . , i−k+1. They are equal a
 xk−1 has the box down and xj−i+k−1 , with j − i + k − 1 ≥ k, has it up, so they differ. At the
 least d where they differ, p = i − d and q = j − d give xp ̸= xq and xp+1 = xq+1 .
 
-                                                  67
-Argued in Chapter 23 of the book.
+Argued in Chapter 23 of the book.
 Remark 26.5. For branching steps Proposition 26.3 says little: in the lambda calculus every term
 N is one step from (λx.x)N and from (λy.N )M , for any M and y not free in N . The single-run
 statement, Theorem 26.4, applies to one run of any kind of step, including noisy and quantum
 steps with infinitely many yes states. Steps in continuous time are not covered.
+
 Thesis 26.6 (The Thiele thesis). [thesis] Every physical system, taken together with everything it
 interacts with, evolves by steps that keep the even spread: on a countable set of states, the step’s
 table of chances has every column summing to one as well as every row, as in Proposition 24.3;
@@ -3734,6 +3745,7 @@ there. No closed system becomes more concentrated on its own. On finitely many s
 weaker than the assumption that nothing is ever lost, which asks every step to be one-to-one; on
 countably infinitely many, a one-to-one step keeps the even spread exactly when it is also onto.
 On a continuum the two are independent (Remark 26.7).
+
 Remark 26.7 (On a continuum). [shown; the dome’s flow argued by hand and tested by simulation]
 On R with Lebesgue measure, x 7→ x/2 is one-to-one and onto and sends a set of measure m
 to one of measure m/2; on [0, 1), x 7→ 2x mod 1 keeps Lebesgue measure and is two-to-one;
@@ -3743,9 +3755,11 @@ reaches or leaves q = 0 at rest only if H = 0, a set of Lebesgue measure zero ma
 and the origin; off it every state has exactly one motion for all time, the flow is one-to-one and
 keeps Lebesgue measure (the field has divergence zero and is Lipschitz away from H = 0); on it
 Newton’s law fixes no single next state, and any choice of one merges states, for example two
-                     √ on opposite sides moving up with H = 0, which reach the top together
 states at equal distance
-at rest after time 2 3 |q|1/4 .
+                     √ on     opposite sides moving up with H = 0, which reach the top together
+                           1/4
+at rest after time 2 3 |q| .
+
 Proposition 26.8 (Room outside a merge, where nothing is lost). [shown] Let G : M × O →
 M × O be one-to-one, written G(x, o) = (g(x, o), h(x, o)), and let J ⊆ M × O be a set of joint
 starts with g(x, o) = m∗ for every (x, o) ∈ J. Then h is one-to-one on J, so the outside lands
@@ -3759,7 +3773,9 @@ Argued in Chapters 0 and 23 of the book.
 Remark 26.9 (What follows from it). [shown, given the thesis, by the results cited; the collapse
 sentence cited (Carlesso and five coauthors)] By Proposition 24.3, and for quantum steps
 Proposition 24.4(c), on finitely many states such a step cannot raise a reading that stays, so a
-reading raised and kept for good needs an unending supply of states outside the ones that carry
+
+                                                   68
+reading raised and kept for good needs an unending supply of states outside the ones that carry
 it. Where the whole step is one-to-one, Proposition 26.8 gives the size of that room. Where the
 room is taken from a heat bath under the conditions of Theorem 23.2, it costs at least kB T per
 natural unit of the memory’s entropy lost, on average. What would contradict the thesis is a
@@ -3770,9 +3786,7 @@ Remark 26.10 (The physical Church–Turing thesis for final answers). [assumed o
 hypothesis of Proposition 26.12(c)] Every physical process that computes with final answers
 has an exact description as a machine with one next state for every state, given by a program-
 computable step on a countable set of states, with inputs placed by a computable map, on which
-
-                                                   68
-the answer is a computable box that no run from any input ever turns from up to down, on
+the answer is a computable box that no run from any input ever turns from up to down, on
 accepted and rejected inputs alike. Proposition 26.11 shows that everything in this statement
 but computability holds by definition of any process with final answers and a next state for every
 state, taken on the states its runs reach from inputs indexed by N, which are countably many.
@@ -3814,7 +3828,9 @@ program whether it stops, which no program does.
 Argued in Chapter 23 of the book.
 
 
-The blindfold
+
+                                                 69
+The blindfold
 
 Proposition 26.13 (Turing’s model makes no mark hold). [shown] For finite sets Q of states
 and Σ of symbols, a table is any map t : Q × Σ → Q × Σ × {L, R}. For every table t, every (q, a)
@@ -3824,10 +3840,7 @@ condition of the model makes a mark, once written, stay.
 
 Proof. Every map of that type is a table.
 
-
-
-                                                 69
-Remark 26.14 (Turing’s own record). [cited (Turing, 1936)] Turing’s 1936 machines write the
+Remark 26.14 (Turing’s own record). [cited (Turing, 1936)] Turing’s 1936 machines write the
 figures of the computed sequence on alternate squares, and of the rest he wrote, “It will only be
 these rough notes which will be liable to erasure”; the sequence computed is “the subsequence of
 the symbols printed by it which are of the first kind.” So his machines carry a record that never
@@ -3836,7 +3849,6 @@ sequence computed stays by his definition of it. Neither is held by the model’
 are priced at zero.
 
 Argued in Chapter 23 of the book.
-
 Proposition 26.15 (A machine that stops, read through whether it has stopped). [shown] Let
 g : S ⇀ S be a partial step, H the states with no next step, ḡ(s) = g(s) for s ∈
                                                                                 / H and ḡ(s) = s
@@ -3848,17 +3860,14 @@ Proof. A stopped state stays stopped, so the box never falls; the run from s0 ra
 move costs 1.
 
 Argued in Chapter 23 of the book.
-
 Theorem 26.16 (The blindfold). [shown] Let (S, I, δ) be a machine with s0 ∈ S and a list of
 moves τ such that x = run(τ, s0 ) ̸= s0 . Let Ŝ = S × {no, yes}, δ̂((s, β), i) = (δ(s, i), β ′ ) with
 β ′ = yes when β = yes or δ(s, i) = x and β ′ = no otherwise, ĉ ≡ 1, the box r̂(s, β) = β, and
 starts {(s, no) : s ∈ S}. Then:
 
  (a) (Ŝ, I, δ̂, r̂, ĉ) with those starts is a Thiele machine;
-
  (b) through the window π(s, β) = s, every run of it is a run of (S, I, δ): π(run(τ ′ , (s, β))) =
      run(τ ′ , s) for every τ ′ , s, β;
-
  (c) (s, no) and (s, yes) have the same picture and different readings, so no function of the
      picture gives the reading.
 
@@ -3873,10 +3882,11 @@ Remark 26.17 (The direction). [belief] Settling is what computing is, and every 
 its shadow: a Thiele machine with its record covered and the price of settling set to zero.
 Theorem 26.16 shows the second half; the first is the author’s conviction.
 
-Argued in Chapter 23 of the book.
-
-
-
-
                                                    70
+Argued in Chapter 23 of the book.
+
+
+
+
+                                    71
 

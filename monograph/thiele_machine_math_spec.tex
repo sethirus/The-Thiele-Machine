@@ -3973,12 +3973,16 @@ in non-decreasing order. Let $\hat c^{\,S-1}$ be $c^{S-1}$ with its first entry 
 $P(S,M)$ be the list of all entries of $c^S,c^{S-1},\dots,c^1$ and of $M$ copies of $\hat c^{\,S-1}$.
 \begin{enumerate}
 \item[(i)] $F(n,S)=c^S_1+\dots+c^S_n$ for $n\le2^{S-1}$, and $F(n,S)=\infty$ beyond.
-\item[(ii)] $T_{\min}(N,S,M)$ is the sum of the $N$ smallest entries of $P(S,M)$, for $S\ge2$.
+\item[(ii)] For $S\ge2$, $K(a,S,M)$ is the sum of the $a$ smallest entries of $c^S$ and $M$ copies of
+$\hat c^{\,S-1}$, a list of $2^{S-1}+M2^{S-2}$ entries, and $K(a,S,M)=\infty$ beyond; and
+$T_{\min}(N,S,M)$ is the sum of the $N$ smallest entries of $P(S,M)$.
 \item[(iii)] $P(S,M)$ has $2^S-1+M2^{S-2}$ entries; $S$ of them are 1, $\binom S2+(S-1)M$ are 2, and
 $\binom S3+\binom{S-2}2M$ are 4.
 \end{enumerate}
 So $N_{\max}$ is the length of the list, $N_{\mathrm{lin}}$ is the number of its entries at most 2, and the
-$N$-th smallest entry is what square $N$ adds to the fewest ticks.
+$N$-th smallest entry is what square $N$ adds to the fewest ticks. A play that must end with one penny
+alone reaches square $2^{S-1}+M2^{S-2}$ and no farther, so a mark is worth $2^{S-2}$ squares to it as
+well.
 \end{proposition}
 
 \begin{proof}
@@ -4034,7 +4038,8 @@ and~\ref{spec:timelaw} in Coq, in both directions, for every $S$, $M$ and $N$, w
 four inductive relations. It proves Proposition~\ref{spec:prices} in Coq as well: the lists are built by a
 function, and for every $S$ and $M$ no play holds square $N$ in fewer ticks than the $N$ smallest entries of
 $P(S,M)$, some play takes exactly that many, $P(S,M)$ has $N_{\max}(S,M)$ entries, and
-$N_{\mathrm{lin}}(S,M)$ of them are at most 2; the count of the entries equal to 4 is proved here only.
+$N_{\mathrm{lin}}(S,M)$ of them are at most 2; and the same for a play that ends with one penny alone and
+the shorter list of (ii), with its length. The count of the entries equal to 4 is proved here only.
 It computes the recipe and the price list and finds them equal for $S\le8$ and
 $M\le3$, plays the recipe's moves on the board for $S\le6$, and compares the recipe with a search of the
 whole game for $S\le4$ with marks and $S=5$ with one. Searches too large for that file, run while writing,

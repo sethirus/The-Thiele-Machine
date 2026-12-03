@@ -5045,11 +5045,44 @@ Proof.
   pose proof (stack_cheap (S p)). lia.
 Qed.
 
+(* A play that has to end clean, one penny alone on its square and the rest in hand, pays the cheapest
+   prices of a shorter list: the list for its own pennies and, for each mark, one more copy of the list
+   before it with its 1 raised to 2. *)
+Theorem a_clean_finish_pays_its_own_prices : forall p M a,
+  (forall ms M0, play (S p) [] ms M0 [a] -> M0 <= M ->
+     a <= length (kprices (S p) M) /\ psum (kprices (S p) M) a <= length ms) /\
+  (1 <= a <= length (kprices (S p) M) ->
+     exists ms M0, play (S p) [] ms M0 [a] /\ M0 <= M /\
+       length ms = psum (kprices (S p) M) a).
+Proof.
+  intros p M a. split.
+  - intros ms M0 Hp HM.
+    destruct (one_pebble_alone_costs_the_recipe (length ms) (S p) ms M0 a eq_refl Hp)
+      as (t & M' & Hk & Ht & HM').
+    destruct (one_penny_alone_with_marks_pays_the_prices _ _ _ _ Hk) as [L1 S1].
+    destruct (kprices_more (S p) (M - M') M' a L1) as [L2 S2].
+    replace (M - M' + M') with M in * by lia. split; [exact L2|lia].
+  - intros Ha.
+    destruct (the_prices_leave_one_penny_alone_with_marks p M a Ha) as (M' & HM' & Hk).
+    destruct (the_merge_recipe_can_be_played _ _ _ _ Hk) as (ms & M'' & Hp & Hl & HM'').
+    exists ms, M''. split; [exact Hp|]. split; [lia|exact Hl].
+Qed.
+
+(* Its wall is the length of that list: 2^(S-1) squares, and 2^(S-2) more for every mark. *)
+Theorem a_clean_finish_has_its_own_wall : forall p M,
+  length (kprices (S (S p)) M) = 2 ^ (S p) + M * 2 ^ p.
+Proof.
+  intros p M. rewrite (Permutation_length (kprices_copies (S p) M)).
+  rewrite app_length, concat_repeat_length.
+  destruct (raised_shape (S p)) as (_ & _ & Hl & _). rewrite Hl, !prices_length. simpl. lia.
+Qed.
+
 (* The lists for one to four pennies, and three pennies with one mark, worked out by Coq. *)
 Example the_first_price_lists :
   prices 1 = [1] /\ prices 2 = [1; 2] /\ prices 3 = [1; 2; 2; 4] /\
   prices 4 = [1; 2; 2; 2; 4; 4; 4; 6] /\
-  tprices 3 0 = [1; 1; 1; 2; 2; 2; 4] /\ tprices 3 1 = [1; 1; 1; 2; 2; 2; 2; 2; 4].
+  tprices 3 0 = [1; 1; 1; 2; 2; 2; 4] /\ tprices 3 1 = [1; 1; 1; 2; 2; 2; 2; 2; 4] /\
+  kprices 3 1 = [1; 2; 2; 2; 2; 4].
 Proof. repeat split; vm_compute; reflexivity. Qed.
 
 (* ------------------------------------------------------------------ *)
@@ -5130,4 +5163,6 @@ Print Assumptions the_price_list_is_the_lists_sorted_together.
 Print Assumptions the_rule_that_builds_a_price_list.
 Print Assumptions the_price_list_is_as_long_as_the_wall.
 Print Assumptions the_cheap_prices_are_the_wall_at_pace_two.
+Print Assumptions a_clean_finish_pays_its_own_prices.
+Print Assumptions a_clean_finish_has_its_own_wall.
 Print Assumptions the_first_price_lists.

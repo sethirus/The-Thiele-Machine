@@ -280,6 +280,15 @@ for S in range(1, 9):
             want = sum(pl[:N]) if N <= len(pl) else INF
             if toll(N, S, M) != want: fails.append(f"price list S={S} M={M} N={N}")
 if prices(5) != (1, 2, 2, 2, 2, 4, 4, 4, 4, 4, 4, 6, 6, 8, 8, 10): fails.append("price list for five pennies")
+# a play that has to end clean, one penny alone and the rest in hand: its own list and one raised copy of
+# the list before it for each mark, so its wall is 2^(S-1) + M 2^(S-2)
+for S in range(2, 9):
+    for M in range(4):
+        cl = sorted(list(prices(S)) + [2 if x == 1 else x for x in prices(S - 1)] * M)
+        if len(cl) != 2 ** (S - 1) + M * 2 ** (S - 2): fails.append(f"clean list length S={S} M={M}")
+        for a_ in range(1, len(cl) + 2):
+            want = sum(cl[:a_]) if a_ <= len(cl) else INF
+            if lone(a_, S, M) != want: fails.append(f"clean list S={S} M={M} a={a_}")
 # the prices of the last square, three to seven pennies, and the ticks to the wall the chapter reports;
 # the six- and seven-penny rows were also found by searches too big for this file (427,562,462 boards for seven)
 if [prices(S)[-1] for S in range(3, 8)] != [4, 6, 10, 14, 22]: fails.append("last prices")
