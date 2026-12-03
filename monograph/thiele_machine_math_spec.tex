@@ -4172,8 +4172,9 @@ are held, so the predecessors of $c$ are held and the lift of $c$ is free. Leave
 $i+j=n-1$ are its row 0, which may be placed and lifted at any time in $\Pi_{n-1}$.
 \end{proof}
 
-\begin{theorem}[The room a tree and a table take]\label{spec:room}
-\kind{shown; the floors in (i) are Cook's and the classical one for trees, and (iii) is cited}
+\begin{theorem}[The room a tree and a table take]\label{spec:wide-room}
+\kind{shown, and the floor for the tree in (i) machine-checked; the floors in (i) are Cook's and the
+classical one for trees, and (iii) is cited}
 Let $h\ge1$ and $n\ge2$, and write $N$ for the number of nodes of the graph in hand.
 \begin{enumerate}
 \item[(i)] No play puts a penny on the top of $\Pi_h$ with $h+1$ pennies, whatever its marks. Hence none
@@ -4233,6 +4234,203 @@ whole, and the other subtree holds a penny throughout, so it never has more than
 and the value in (iii).
 \end{proof}
 
+\begin{theorem}[A tree in its least room, without a mark, in about $3^h$ ticks]\label{spec:tree-poly}
+\kind{shown, and machine-checked for $h\le133$ with the constant 4; the play is Chan, Lauria, Nordstr\"om
+and Vinyals's (their Lemma 5.5) and the count is done here; that the room is the least is cited}
+Let $g$ be as in Theorem~\ref{spec:wide-room}(iii), $\Delta(0)=1$ and $\Delta(h)=g^{-1}(h)$ for $h\ge1$.
+Let $s(1)=1$ and $s(n)=2s(2^{q-1})+s(n-2^{q-1})$ for $2^{q-1}<n\le2^q$, $q\ge1$. Let $t(0)=1$ and for
+$h\ge1$, with $k=g(\Delta(h)-1)$ and $m=h-k$,
+\[t(h)=2\sum_{j=k}^{h-1}t(j)+2t(k)+s(m).\]
+\begin{enumerate}
+\item[(i)] For every $h\ge0$ there is a play on $T_h$ with no marks and $h+\Delta(h)$ pennies, from the
+empty board to the board that holds the root alone, of exactly $t(h)$ ticks.
+\item[(ii)] $t(h)\le3^{h+1}(4/3)^{\Delta(h)-1}-2$ for every $h$, and $t(h)<3.29\cdot3^h$ for $h\le133$.
+\item[(iii)] For every $h\ge1$ there is a play with no marks and $h-1+\Delta(h+1)$ pennies that puts a penny
+on the root of $T_h$ in fewer than $t(h+1)/2$ ticks; and unless $h+1=g(\Delta(h+1))$ it ends with fewer
+than $h-1+\Delta(h+1)$ pennies down.
+\item[(iv)] Write $N=2^{h+1}-1$ for the number of nodes. Then $3^h=(N+1)^{\log_23}/3$, and
+$\Delta(h)<3+\log_2h$ for $h\ge1$. So the play of (i) takes at most
+$(4/3)^{\Delta(h)-1}(N+1)^{\log_23}$ ticks, fewer than $1.1\,(N+1)^{\log_23}$ for $h\le133$, and
+$\log_23<1.585$. For every $h$, $t(h)\le N^2$.
+\end{enumerate}
+By Theorem~\ref{spec:wide-room}(iii) no play without marks does either job with fewer pennies. So with no
+marks a complete binary tree is done in its least room in a number of ticks polynomial in its size.
+\end{theorem}
+
+\begin{proof}
+Two things are used throughout. Whether a move on a node is allowed, and whether it is free, depends only
+on the node, the pennies on its predecessors and the number of pennies down; and a play without marks, run
+backwards with every placement turned into a removal and every removal into a placement, is a play without
+marks through the same boards.
+
+\emph{A chain.} Let $x_1,\dots,x_n$ be nodes, $x_{i+1}$ having $x_i$ among its predecessors, and suppose
+every other predecessor of every $x_i$ holds a penny that stays. Then (a) if $n\le2^q$, a play of $s(n)$
+ticks without marks takes the chain from no penny to a penny on $x_n$ alone and never has more than $q+1$
+pennies on it, and $s(n)\le3^{\lceil\log_2n\rceil}$; and (b) if $n\le2^q-1$, a play of at most $(3^q-1)/2$
+ticks without marks puts a penny on $x_n$ and never has more than $q$ on the chain. For (a), with $n=1$
+place $x_1$. Otherwise let $2^{r-1}<n\le2^r$, so $r\le q$. Leave a penny alone on $x_{2^{r-1}}$; leave one
+alone on $x_n$, the chain from $x_{2^{r-1}+1}$ to $x_n$ resting on the penny just left; and run the first
+play backwards. By induction the three parts have at most $r$, $1+r$ and $1+r$ pennies on the chain, and
+take $s(2^{r-1})+s(n-2^{r-1})+s(2^{r-1})=s(n)\le3\cdot3^{r-1}$ ticks. For (b), with $n\ge1$ let
+$2^{r-1}\le n\le2^r-1$: leave a penny alone on $x_{2^{r-1}}$ by (a), with $r$ pennies, and reach $x_n$ from
+there by (b) with $r-1$; that is at most $3^{r-1}+(3^{r-1}-1)/2$ ticks, and the play ends with as many
+pennies on the chain as $n$ has ones in binary. The same induction shows $s$ does not fall as $n$ grows.
+
+\emph{(i).} By induction on $h$ in this form: if $v$ is the root of a copy of $T_h$ inside a tree and the
+board holds nothing at or below $v$, a play without marks of $t(h)$ ticks puts a penny on $v$, leaves
+everything else as it was, and never has more than $h+\Delta(h)$ pennies at or below $v$. For $h=0$ place
+the leaf. Let $h\ge1$, $\Delta=\Delta(h)$ and $k=g(\Delta-1)$. Then $k<h\le g(\Delta)$, so
+$1\le m\le g(\Delta)-g(\Delta-1)=2^{k+\Delta-2}$, and $\Delta(k)=\Delta-1$. Let $c_0=v$, let $c_i$ be the
+right child of $c_{i-1}$ and $L_i$ its left child, for $1\le i\le m$; $L_i$ is the root of a copy of
+$T_{h-i}$ and $c_m$ of a copy of $T_k$. The play has five parts, and beside each is the most pennies it has
+at or below $v$, where $\Delta(h-i)\le\Delta$ is used.
+\begin{enumerate}
+\item[1.] For $i=1,\dots,m$ in turn put a penny on $L_i$ by induction: $(i-1)+(h-i)+\Delta(h-i)\le
+h+\Delta-1$.
+\item[2.] Put a penny on $c_m$ by induction: $m+k+\Delta(k)=h+\Delta-1$.
+\item[3.] The nodes $c_{m-1},\dots,c_0$ are a chain of $m\le2^{k+\Delta-2}$ nodes resting on $c_m$, and the
+other predecessor of $c_{i-1}$ is $L_i$, which is held. Leave a penny alone on $c_0$ by (a):
+$m+1+(k+\Delta-1)=h+\Delta$.
+\item[4.] Run part 2 backwards, $c_0$ now held as well: $m+1+k+\Delta(k)=h+\Delta$.
+\item[5.] For $i=m,\dots,1$ run the play that put a penny on $L_i$ backwards: $(i-1)+1+(h-i)+\Delta(h-i)\le
+h+\Delta$.
+\end{enumerate}
+It ends with a penny on $v$ and nothing else at or below it, after $2\sum_{i=1}^{m}t(h-i)+2t(k)+s(m)$
+ticks.
+
+\emph{(ii).} Fix $\Delta\ge2$ and $k=g(\Delta-1)$. For $h=k+1$ the recursion reads $t(k+1)=4t(k)+1$, and
+for $k+2\le h\le g(\Delta)$ subtracting it at $h-1$ from it at $h$ gives
+$t(h)=3t(h-1)+s(h-k)-s(h-k-1)$. As $s$ does not fall, $t(h)\ge3t(h-1)$ for every $h$, so $t(h)\ge3^h$; and
+$t(h)\le3t(h-1)+3^{\lceil\log_2(h-k)\rceil}$, so
+\[t(h)\le3^{m-1}\bigl(4t(k)+1\bigr)+3^{m}\sum_{i=2}^{m}3^{\lceil\log_2i\rceil-i}.\]
+The terms of $\sum_{i\ge2}3^{\lceil\log_2i\rceil-i}$ for $i=2,\dots,8$ add up to $229/243$ and the rest to
+less than $1/100$, so the sum is less than 1 and $t(h)<4\cdot3^{m-1}(t(k)+1)$. Hence
+$t(h)+2\le4\cdot3^{m-1}(t(k)+2)=\tfrac43\,3^{h-k}(t(k)+2)$. Since $\Delta(k)=\Delta(h)-1$ and $t(0)+2=3$,
+induction on $\Delta(h)$ gives $t(h)+2\le3^{h+1}(4/3)^{\Delta(h)-1}$. The second bound is the recursion
+worked out for $h=0,\dots,133$, where $t(h)/3^h$ rises to $3.2899\ldots$ and stays below $3.29$.
+
+\emph{(iii).} Let $\Delta'=\Delta(h+1)$, $k=g(\Delta'-1)\le h$ and $m=h+1-k\le2^{k+\Delta'-2}$, and let
+$c_1$ be the root of $T_h$, with $c_i$ and $L_i$ below it as before for $2\le i\le m$. Put a penny on
+$L_2,\dots,L_m$ in turn by (i), with at most $(i-2)+(h+1-i)+\Delta'$ pennies; then on $c_m$, with at most
+$(m-1)+k+\Delta(k)=h-1+\Delta'$; then reach $c_1$ along the chain $c_{m-1},\dots,c_1$ of $m-1\le
+2^{k+\Delta'-2}-1$ nodes by (b), with at most $(m-1)+1+(k+\Delta'-2)=h-1+\Delta'$. That is
+$\sum_{j=k}^{h-1}t(j)+t(k)+r$ ticks with $r\le(3^{\lceil\log_2m\rceil}-1)/2<3^h\le t(h)$, which is less than
+$\sum_{j=k}^{h}t(j)+t(k)\le t(h+1)/2$. The play ends with $m-1$ pennies on the $L_i$, one on $c_m$ and
+as many on the chain as $m-1$ has ones in binary, which is fewer than $k+\Delta'-2$ unless
+$m-1=2^{k+\Delta'-2}-1$, that is, unless $h+1=g(\Delta')$.
+
+\emph{(iv).} $3^h=2^{h\log_23}=\bigl((N+1)/2\bigr)^{\log_23}$ and $2^{\log_23}=3$. For $\Delta\ge2$,
+$g(\Delta)\ge2^{\Delta-2}$ by induction from $g(2)=1$. If $\Delta(h)=\Delta\ge3$ then $g(\Delta-1)<h$, so
+$2^{\Delta-3}<h$; and for $\Delta\le2$ there is nothing to show. For the last claim, $t(0)=1$, $t(1)=5$
+and $t(2)=21$ are at most $1$, $9$ and $49$. For $h\ge3$, $\Delta(h)\le h$: it is 3 for $h\le5$, 4 for
+$h\le133$, and less than $3+\log_2h$ after. So $3^{h+1}(4/3)^{\Delta(h)-1}=4^{h+1}(3/4)^{h+2-\Delta(h)}\le
+\tfrac{9}{16}4^{h+1}\le(2^{h+1}-1)^2$.
+\end{proof}
+
+\begin{remark}[The question this answers, and the one it leaves]\label{spec:tree-poly-reading}
+The play of (i) is the one by which Chan, Lauria, Nordstr\"om and Vinyals show that $h+\Delta(h)$ pennies
+are enough. Komarath, Sarma and Sawlani bound the length of a play of this shape by the recursion
+$t(h)\le2[t(h-1)+\dots+t(\log h+1)]+(2h-\log h+1)^{3\log h}$, replace the bracket by $h\,t(h-1)$, and
+conclude $n^{O(\log\log n)}$ for a tree of $n$ nodes (their Theorem 17). They list first among their open
+problems whether an optimal play of a complete binary tree takes at most $O(n^k)$ steps for a fixed $k$.
+Their own recursion, summed instead of bounded term by term, already gives $O(3^h)$ times their last term,
+which is $n^{\log_23+o(1)}$; Theorem~\ref{spec:tree-poly} gives the play with every count explicit, and the
+answer is yes with $k=2$. I found no statement of this in what I could read, and the reading is recorded
+under Sources in the book. What stays unknown is the exact fewest ticks. In the least room with no marks it
+lies between the $2N-1$ of Proposition~\ref{spec:anygraph} and $t(h)$; for the root left alone the search
+finds $5$, $17$, $53$ and $155$ for $h=1,\dots,4$, against $t(h)=5$, $21$, $65$ and $199$, so the play
+above is not the fastest. The check beside the chapter proves in Coq, for every $6\le h\le133$, that a
+play without marks takes $T_h$ from the empty board to its root alone with $h+4$ pennies in at most
+$3^{h-6}(2375+h)\le4\cdot3^h$ ticks, and the like for $h\le5$; it proves the step down the right-hand edge
+once, for any heights, and applies it. Its chain of three nodes is split one and two, which is why its
+counts for $h=4$ and $5$ are $197$ and $595$. The check also writes the plays of (i) and (iii) out move by
+move for heights up to 9 and referees every move, and evaluates the recursion and the bounds of (ii) and
+(iv) to height 300.
+\end{remark}
+
+\begin{proposition}[What the last penny costs]\label{spec:last-penny}
+\kind{shown; (i) rests on a search of the tree of height five}
+For $h\ge1$ let $\mu(h)$ be the fewest marks of a play that puts a penny on the root of $T_h$ with $h+2$
+pennies, and $\pi(h)$ the fewest marks of a play that leaves the root of $T_h$ alone with $h+3$.
+\begin{enumerate}
+\item[(i)] $\mu(h)=0$ for $h\le4$, and $\mu(5)=1$.
+\item[(ii)] $\mu$ does not fall as $h$ grows, and $\mu(h)\ge\mu(h-1)+1$ for $h\ge7$. So $\mu(h)\ge h-5$ for
+every $h\ge6$.
+\item[(iii)] $\pi(h)=1$ for $6\le h\le132$.
+\item[(iv)] $\mu(h)=h-5$ for $6\le h\le35$.
+\item[(v)] $h-5\le\mu(h)\le h-5+\lceil(h-35)/8\rceil$ for $36\le h\le133$.
+\end{enumerate}
+\end{proposition}
+
+\begin{proof}
+As in the last proof, the moves a play makes inside the subtree below a node are a play of that subtree,
+each of the kind it had, and a play without marks runs backwards. Let $\mu_s(h)$ be the fewest marks of a
+play with $h+2$ pennies that comes to a board with a penny on the root and at most $h+1$ pennies down; then
+$\mu(h)\le\mu_s(h)$.
+
+\emph{(a) For $h\ge3$, $\mu(h)\ge\mu_s(h-1)+\min\bigl(\pi(h-1),\mu_s(h-2)\bigr)$.} Take a play with $h+2$
+pennies and let $t_0$ be the first moment its root is placed, so the board just before holds both children
+of the root and at most $h+1$ pennies. Let $s<t_0$ be the last moment at which the subtree of a child was
+empty; call that subtree $R$ and the other $L$. After $s$ and before $t_0$ neither is empty. So the moves
+in $R$ are a play of $T_{h-1}$ from nothing with at most $h+1$ pennies that ends with its root held and at
+most $h$ pennies down: $R$ has at least $\mu_s(h-1)$ marked lifts. By Theorem~\ref{spec:wide-room}(i) there
+is a moment $p$ after $s$ at which $R$ holds $h+1$ pennies, and then $L$ holds exactly one, on a node $z$.
+If $z$ is the root of $L$, the moves in $L$ up to $p$ leave the root of $T_{h-1}$ alone with at most $h+2$
+pennies, and $L$ has at least $\pi(h-1)$ marked lifts. If not, let $t_1$ be the first moment after $p$ at
+which the root of $L$ is placed, and $q$ the last moment from $p$ to before $t_1$ at which one of the two
+subtrees below that root was empty; at $p$ one is, since $L$ holds one penny. Call it $X$. After $q$ and
+before $t_1$ the other subtree of $L$ and $R$ each hold a penny, so $X$ holds at most $h$; and just before
+$t_1$ the board holds at most $h+1$, so $X$ holds at most $h-1$, its root among them. So the moves in $X$
+are a play of $T_{h-2}$ from nothing with $h$ pennies ending with a penny to spare, and $L$ has at least
+$\mu_s(h-2)$ marked lifts. Lifts in $L$ and in $R$ are different moves.
+
+\emph{(b) If a play without marks leaves the root of $T_n$ alone with $S$ pennies, a play without marks
+reaches the root of $T_{n-1}$ with $S-2$.} Run the play backwards from its end to the last moment its root
+was placed. Through that stretch the root is held, both subtrees below it start empty, and both end with
+their roots held. Let $\sigma$ be the last moment of the stretch at which one of them is empty. From then
+on the other holds a penny and so does the root, so the moves in the first are a play of $T_{n-1}$ from
+nothing to a board with its root held, with at most $S-2$ pennies. With $S=n+3$: if $\mu(n-1)\ge1$ then
+$\pi(n)\ge1$.
+
+\emph{(c) $\mu(h)\le\pi(h-1)+\mu_s(h-1)$.} Leave the root of the left subtree alone with $h+2$ pennies;
+reach the root of the right with $h+1$, ending with at most $h$ there; the board holds at most $h+1$, and
+the root goes on.
+
+\emph{(i).} With $h+2$ pennies and no marks the search finds a play for $h\le4$ and none for $h=5$, as
+Theorem~\ref{spec:wide-room}(iii) says, and the play of (iv) below does $h=5$ with one mark.
+
+\emph{(ii).} By (a), $\mu(h)\ge\mu_s(h-1)\ge\mu(h-1)$. So $\mu(h)\ge1$ for $h\ge5$, hence $\pi(n)\ge1$ for
+$n\ge6$ by (b), hence $\mu(h)\ge\mu_s(h-1)+1\ge\mu(h-1)+1$ for $h\ge7$ by (a).
+
+\emph{(iii).} $\pi(h)\ge1$ was just shown. For the play, leave the root of the left subtree alone by
+Theorem~\ref{spec:tree-poly}(i), with $(h-1)+\Delta(h-1)\le h+3$ pennies. Reach the root of the right
+subtree by Theorem~\ref{spec:tree-poly}(iii), with $(h-2)+\Delta(h)=h+2$ pennies and the one held; since
+$h\ne g(4)$ it ends with at most $h+1$ there. Place the root, lift the left child for a mark, and run the
+play in the right subtree backwards.
+
+\emph{(iv) and (v).} The floor is (ii) with $\mu(6)\ge\mu(5)=1$. For the play let $x_h$ be the root,
+$x_{j-1}$ the right child of $x_j$ and $y_j$ its left child. For $j=h,h-1,\dots,7$ leave $y_j$ alone by
+the play of (iii) for one mark each: a tree of height $j-1$ with $j+2$ pennies, while $h-j$ are held. Leave
+$y_6$ and then $y_5$ alone without a mark by Theorem~\ref{spec:tree-poly}(i), with 8 and 7 pennies. Leave
+$x_4$ alone for one mark with the 6 pennies that remain, by the play of (iii) one size down: the left
+subtree with 6, the right reached with 5 and a slot to spare, the root, the marked lift, the way back. Now
+$x_5,\dots,x_h$ is a chain of $h-4$ nodes resting on $x_4$ with the $y_j$ held, and 5 pennies are left for
+it. For $h\le35$ that is at most 31 nodes and the chain is climbed without a mark, for $h-5$ marks in all.
+For longer chains climb it as a strip with 5 pennies and marks: by Theorem~\ref{spec:wall} $M$ marks reach
+its square $31+8M$, and a lift that costs nothing on the strip costs nothing here.
+\end{proof}
+
+\begin{remark}\label{spec:last-penny-reading}
+So the one penny of room that separates a tree with marks from a tree without costs about a mark a level.
+Larger searches run while writing agree with (i) to (iv) where they reach: every board of $T_7$ that 9
+pennies and one mark can come to was listed, and the root goes on from none of them; $T_6$ takes one mark
+with 8 pennies; and $\pi(6)=1$. They also found a play that leaves the root of $T_6$ alone with 8 pennies
+and three marks, which, put at $x_6$ under a chain climbed with 7 pennies, gives $\mu(h)\le h-3$ up to
+$h=133$. The check beside the chapter writes the play of (iii) out move by move for heights 6 to 9 and the play
+of (iv) for heights 5 to 10 and counts their marks, and adds up the room of the play of (iv) part by part for every height to 35.
+Between $h-5$ and these ceilings the exact count past height 35 is not settled here.
+\end{remark}
+
 \begin{proposition}[Deciding it for every graph]\label{spec:hard} \kind{cited}
 Given a graph of fan-in two with one sink and a number $S$, it is PSPACE-complete to decide whether $S$
 pennies and no marks leave the sink alone on the board (Chan, Lauria, Nordstr\"om and Vinyals, Theorem 3.2),
@@ -4247,13 +4445,15 @@ time polynomial in the size of the graph would put all of PSPACE in polynomial t
 The numbers in the chapter for trees and tables between the floor of room and the floor of time come from a
 search of the whole game, on boards taken up to exchanging the two children of a node for the trees. The
 check beside the chapter repeats it for trees to height 5, triangles to height 5 and squares to side 5, and
-confirms (i) and (ii) of Theorem~\ref{spec:room} on them, (iii) for trees to height 5 and for the clean
+confirms (i) and (ii) of Theorem~\ref{spec:wide-room} on them, (iii) for trees to height 5 and for the clean
 finish on triangles to height 4, and Proposition~\ref{spec:anygraph} on forty graphs drawn at random; larger
 searches run while writing gave the rows for height 6. The check also proves
-Proposition~\ref{spec:anygraph}(i)--(iii) in Coq for every graph. No formula is offered here for the fewest
-ticks between the two floors. Komarath, Sarma and Sawlani show that with no marks the root of $T_h$ can be
-left alone in the least room in $n^{O(\log\log n)}$ steps, $n$ the number of nodes, and in polynomially many
-with a fraction more room, and they list as open whether polynomially many are enough in the least room.
+Proposition~\ref{spec:anygraph}(i)--(iii) in Coq for every graph, and the floor of
+Theorem~\ref{spec:wide-room}(i) for the tree $T_h$ at every height, there by keeping one fact true of
+every board a play with $h+1$ pennies can reach: either some path from the root down to a leaf holds no
+penny, or the board is full and lifting any one penny opens such a path. No formula is offered here for the fewest
+ticks between the two floors; with no marks and the least room Theorem~\ref{spec:tree-poly} puts it
+between $2N-1$ and about $1.1\,N^{\log_23}$.
 \end{remark}
 
 \begin{proposition}[The butterfly in rounded arithmetic]\label{spec:rounding} \kind{shown}

@@ -250,6 +250,136 @@ for n in range(2, 10):
         if not end or (n - 1, n - 1) not in end[0] or len(end[0]) != S or len(script) != 2 * N - S:
             fails.append(f"marks to burn on the square of side {n} with {S} pennies")
 
+# ---------------- no marks: the least room, in about three to the height ticks ----------------
+# A play of the tree with no marks, in the least room there is, written out move by move. From the node v
+# walk down to the right m times; do the left-hand subtree at each step and leave its root on; do the
+# subtree at the bottom of the walk; climb the walk as a strip, Bennett's way; then undo everything below.
+# A move is +v to put a penny on v and -v to take it off, and both need the two children of v held.
+def strip_alone(nodes):
+    """Leave a penny alone on the last of nodes, a chain whose first node rests on pennies that stay."""
+    if len(nodes) == 1: return [nodes[0]]
+    half = 1
+    while 2 * half < len(nodes): half *= 2
+    low = strip_alone(nodes[:half])
+    return low + strip_alone(nodes[half:]) + [-x for x in reversed(low)]
+def strip_reach(nodes):
+    """Put a penny on the last of nodes, the same chain, with one penny fewer than strip_alone needs."""
+    if not nodes: return []
+    half = 1
+    while 2 * half <= len(nodes): half *= 2
+    return strip_alone(nodes[:half]) + strip_reach(nodes[half:])
+def walk(v, m):
+    spine = [v]
+    for _ in range(m): spine.append(2 * spine[-1] + 1)
+    return spine
+def clean_play(v, h):
+    """From nothing at or below v to a penny on v alone; v is the root of a tree of height h."""
+    if h == 0: return [v]
+    k = g(ginv(h) - 1); m = h - k
+    spine = walk(v, m)
+    down = []
+    for i in range(m): down += clean_play(2 * spine[i], h - 1 - i)
+    down += clean_play(spine[m], k)
+    return down + strip_alone(spine[m - 1::-1]) + [-x for x in reversed(down)]
+def reach_play(v, h):
+    """From nothing at or below v to a board with a penny on v, in two pennies fewer than the tree one taller."""
+    k = g(ginv(h + 1) - 1); m = h + 1 - k
+    spine = walk(v, m - 1)
+    down = []
+    for i in range(m - 1): down += clean_play(2 * spine[i], h - 1 - i)
+    down += clean_play(spine[m - 1], k)
+    return down + strip_reach(spine[m - 2::-1] if m >= 2 else [])
+def referee(h, play):
+    """Ticks, the most pennies down at once and the last board; None if a move breaks the rules."""
+    held = set(); most = 0
+    for move in play:
+        v = abs(move)
+        if not 1 <= v < 2 ** (h + 1): return None
+        if v < 2 ** h and not (2 * v in held and 2 * v + 1 in held): return None
+        if (move > 0) == (v in held): return None
+        held ^= {v}; most = max(most, len(held))
+    return len(play), most, held
+def strip_ticks(n): return 1 if n == 1 else 2 * strip_ticks(1 << (n - 1).bit_length() - 1) + strip_ticks(n - (1 << (n - 1).bit_length() - 1))
+def clean_ticks(h, memo={0: 1}):
+    if h not in memo:
+        k = g(ginv(h) - 1)
+        memo[h] = 2 * sum(clean_ticks(j) for j in range(k, h)) + 2 * clean_ticks(k) + strip_ticks(h - k)
+    return memo[h]
+CLEAN_TICKS = [1, 5, 21, 65, 199, 599, 2397, 7193, 21583, 64751]
+for h in range(10):
+    done = referee(h, clean_play(1, h))
+    if done is None or done != (CLEAN_TICKS[h], h + ginv(h), {1}): fails.append(f"the play of the tree of height {h} with no marks, root left alone")
+    if clean_ticks(h) != CLEAN_TICKS[h]: fails.append(f"the count of that play at height {h}")
+for h in range(1, 10):
+    done = referee(h, reach_play(1, h))
+    if done is None or done[1] != h - 1 + ginv(h + 1) or 1 not in done[2] or 2 * done[0] >= clean_ticks(h + 1):
+        fails.append(f"the play that reaches the root of the tree of height {h} with no marks")
+# its length for every height: under 3^(h+1) (4/3)^(ginv(h)-1), and under 3.29 times 3^h as far as height 133,
+# which is under 1.1 (N + 1)^(log2 3) for a tree of N nodes
+for h in range(0, 300):
+    if clean_ticks(h) * 3 ** (ginv(h) - 1) > 3 ** (h + 1) * 4 ** (ginv(h) - 1): fails.append(f"the bound on the play at height {h}")
+    if h >= 1 and clean_ticks(h) < 3 * clean_ticks(h - 1): fails.append(f"the play grows threefold a level, height {h}")
+    if clean_ticks(h) > (2 ** (h + 1) - 1) ** 2: fails.append(f"the play is longer than the square of the tree's size, height {h}")
+if any(100 * clean_ticks(h) >= 329 * 3 ** h for h in range(134)): fails.append("3.29 times three to the height, to height 133")
+if not (clean_ticks(134) == 4 * clean_ticks(133) + 1 and clean_ticks(6) == 4 * clean_ticks(5) + 1): fails.append("the step where the room grows")
+# the series used in the proof: the sum over i >= 2 of 3^(ceil(log2 i) - i) is under 1
+from fractions import Fraction
+if not sum(Fraction(3 ** (i - 1).bit_length(), 3 ** i) for i in range(2, 200)) < Fraction(95, 100): fails.append("the series in the proof")
+
+# the fewest ticks there are for the root left alone in the least room with no marks, by search, heights one to four
+if [tree_ticks(h, h + ginv(h), 0, alone=True)[0] for h in range(1, 5)] != [5, 17, 53, 155]: fails.append("the fewest ticks for a clean finish in the least room")
+
+# ---------------- what the last penny costs ----------------
+# With marks to burn a tree of height h takes h + 2 pennies; with none it takes one more from height five.
+# So how many marks does h + 2 take? One at heights five and six, and one more for every level after that.
+# The plays below do it in h - 5 marks from height six up; the floor is argued in the math spec from the
+# search above, which found no play of the tree of height five with seven pennies and no marks.
+def judge(h, play):
+    """Like referee, but a penny may come off with a child missing, for a mark. Returns the marks too."""
+    held = set(); most = marks = 0
+    for move in play:
+        v = abs(move)
+        if not 1 <= v < 2 ** (h + 1): return None
+        ready = v >= 2 ** h or (2 * v in held and 2 * v + 1 in held)
+        if (move > 0) == (v in held) or (move > 0 and not ready): return None
+        if move < 0 and not ready: marks += 1
+        held ^= {v}; most = max(most, len(held))
+    return len(play), most, held, marks
+def one_mark_clean(v, m):
+    """A penny on v alone for one mark: do the left half and leave its root, reach the right half's root,
+    put v on, lift the left root for the mark, and undo the right half."""
+    right = reach_play(2 * v + 1, m - 1)
+    return clean_play(2 * v, m - 1) + right + [v, -2 * v] + [-x for x in reversed(right)]
+def last_penny_play(k):
+    """The root of the tree of height k with k + 2 pennies, for k from 5 to 35."""
+    spine = walk(1, k - 4)                      # x_k, ..., x_4
+    play = []
+    for j in range(k, 4, -1):
+        left = 2 * spine[k - j]                 # the left child of x_j, a tree of height j - 1
+        play += one_mark_clean(left, j - 1) if j >= 7 else clean_play(left, j - 1)
+    return play + one_mark_clean(spine[k - 4], 4) + strip_reach(spine[k - 5::-1])
+if judge(4, one_mark_clean(1, 4))[1:] != (6, {1}, 1): fails.append("a clean finish of the tree of height four with six pennies and one mark")
+for m in range(6, 10):
+    if judge(m, one_mark_clean(1, m))[1:] != (m + 3, {1}, 1): fails.append(f"a clean finish of the tree of height {m} with one mark")
+for k in range(5, 11):
+    ticks_k, most, held, marks = judge(k, last_penny_play(k))
+    if most != k + 2 or 1 not in held or marks != max(k - 6, 0) + 1: fails.append(f"the last penny at height {k}")
+    if len(held) > k + 1: fails.append(f"a slot to spare at the end, height {k}")
+# the same count for every height to 35, each part judged alone: the pennies held outside a part plus the
+# most it has down itself never pass k + 2, and the walk up at the end is at most 31 nodes for 5 pennies
+def room_of(play_height, play): return judge(play_height, play)[1]
+part_room = {("clean", j): h_room for j in range(0, 6) for h_room in [room_of(j, clean_play(1, j))]}
+part_room[("mark", 4)] = room_of(4, one_mark_clean(1, 4))
+for k in range(5, 36):
+    marks = 0; outside = 0; fits = True
+    for j in range(k, 4, -1):
+        if j >= 7: need = (j - 1) + 3; marks += 1          # one_mark_clean on a tree of height j - 1 >= 6
+        else: need = part_room[("clean", j - 1)]
+        fits &= outside + need <= k + 2; outside += 1
+    fits &= outside + part_room[("mark", 4)] <= k + 2; marks += 1; outside += 1
+    fits &= (k - 4) <= 2 ** (k + 2 - outside) - 1
+    if not fits or marks != (k - 5 if k >= 6 else 1): fails.append(f"the last penny at height {k}, part by part")
+
 # ---------------- the butterfly in rounded arithmetic ----------------
 def fl(x, p):
     """the whole number x rounded to p leading binary digits, ties to the even neighbour"""

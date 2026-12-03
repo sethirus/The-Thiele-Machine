@@ -363,3 +363,74 @@ that must end with one penny alone: its list is the list for S pennies with one 
 list for S - 1 per mark, 2^(S-1) + M 2^(S-2) prices long.
 77 audited statements, all closed under the global context. The count of prices equal to 4 is
 proved in the math spec and checked in Python, not in Coq.
+
+### Off the strip: trees, tables and rounded butterflies (3 December 2026)
+
+The chapter's list of open items named a tree of hashes, a table filled in from its neighbours, a
+formula for graphs in general, and the transform in floating point. Where each one stands:
+
+- Any graph. `ch22_toll.v` Part 19: `any_graph_takes_two_ticks_a_node` (a play that reaches a goal
+  takes at least 2N - S ticks, N the stored nodes the goal needs),
+  `at_the_fastest_pace_every_node_is_placed_once`, `more_marks_never_hurt`,
+  `more_pennies_never_hurt`. A formula for every graph is ruled out by the cited hardness theorems
+  (math spec, Proposition spec:hard).
+- The room a tree takes, in Coq. `ch22_toll.v` Part 20: `a_tree_takes_two_more_than_its_height` (no
+  play reaches the root of the tree of height h with h + 1 pebbles, whatever its merges), by keeping
+  one fact true of every board: some root-to-leaf path is open, or the board is full and every pebble
+  is critical. `three_pebbles_do_the_smallest_tree` shows the bound is met at height one.
+- A tree without a merge, in Coq. `ch22_toll.v` Part 21:
+  `a_tree_is_done_without_a_merge_in_about_three_to_its_height` (for 6 <= h <= 133 a play from the
+  empty board to the board [1] with h + 4 pebbles, no merge, at most 4 * 3^h moves),
+  `a_tall_tree_is_done_in_this_many_moves` (at most 3^(h-6) (2375 + h)),
+  `a_small_tree_is_done_without_a_merge` (heights 2 to 5, h + 3 pebbles),
+  `the_first_trees_without_a_merge`, and the step itself, `a_spine_step_cleans_a_taller_tree` and
+  `a_spine_step_with_its_chain`. 89 audited statements, all closed under the global context; the
+  file compiles in about a minute.
+- Trees and tables. Math spec: Proposition spec:anygraph, Proposition spec:fold (a tree folds onto
+  the triangle of its height, a square onto the triangle in its corner, with no more pennies, marks
+  or ticks), Theorem spec:wide-room (h + 2 pennies for a tree or triangle and n + 1 for a square whatever
+  the marks, with proofs; exactly 2N - S ticks in that room with marks to burn; the cited exact room
+  with no marks, h + 2 up to height four and h + 3 from five to 132). So all the marks save at most
+  one penny of room on a tree and the rest of what they buy is time.
+- Search. `monograph/checks/ch22_wide.py` searches the whole game on trees (boards taken up to
+  swapping children) to height five, triangles to height five and squares to side five, plays out the
+  marks-to-burn plays, checks the fold, and tests the any-graph laws on forty random graphs.
+  Numbers from larger searches run while writing (C++ programs in the session scratchpad, not
+  committed): tree of height five with seven pennies, ticks for 1 to 13 marks: 241, 183, 167, 155,
+  145, 141, 137, 133, 129, 125, 123, 121, 119; with eight pennies, 0 to 9 marks: 190, 168, 156, 144,
+  132, 128, 124, 122, 120, 118; with nine, 0 to 5: 161, 147, 135, 123, 119, 117. Tree of height six
+  with eight pennies, 1 to 6 marks: 672, 508, 450, 404, 382, 366, and no play without a mark.
+  Fewest marks at two ticks a node: height four 5, 2, 0 for six to eight pennies; height five 13, 9,
+  5, 3, 2 for seven to eleven; height six 27 for eight. Triangles: height four 2, 0; height five 3,
+  1, 0; height six 5, 3, 0.
+- Guesses the searches refuted: 2^(h-1) - 3 for the marks at the fastest pace in the least room
+  (fits heights three to five, fails at six); max(0, 3h + 2 - 2S) for triangles (fails at height
+  six); any rule that assumes the best play finishes one branch before starting the next.
+- Floating point. Math spec Proposition spec:rounding: the rounded butterfly forgets less than half
+  a bit on numbers of a size and the whole smaller number once it is p + 2 places down; a step
+  x += r(y) forgets nothing for any rounding r. Counted in `ch22_wide.py` for p = 3 to 8.
+- A tree with no marks in its least room takes polynomially many ticks. Math spec Theorem
+  spec:tree-poly: the play of Chan, Lauria, Nordström and Vinyals (their Lemma 5.5: down the right
+  edge, each left subtree left with a pebble on its root, a Bennett climb, then undo) has length
+  t(h) = 2 (t(h-1) + ... + t(k)) + 2 t(k) + s(h-k), which is at most 3^(h+1) (4/3)^(Delta(h)-1),
+  under 3.29 * 3^h up to height 133, under 1.1 (N+1)^(log2 3) for N nodes, and at most N^2 always.
+  Komarath, Sarma and Sawlani (arXiv 1604.05510, Theorem 17) bound a play of this shape by
+  t(h) <= 2[t(h-1) + ... + t(log h + 1)] + (2h)^(3 log h), replace the bracket by h t(h-1), get
+  n^(O(log log n)), and list first among their open problems whether O(n^k) steps are enough. The
+  recursion summed exactly gives O(3^h) times their last term, so the answer is yes. A web search on
+  3 December 2026 found no statement of this; the journal page could not be opened. Coq proves the
+  play for every height up to 133 (Part 21 above). `ch22_wide.py` writes the play out and referees every move to height nine and evaluates the recursion and the
+  bounds to height 300. Exact fewest ticks by search for the root left alone in the least room with
+  no marks: 5, 17, 53, 155 for heights one to four (this play: 5, 21, 65, 199).
+- What the last penny costs. Math spec Proposition spec:last-penny: mu(h), the fewest marks that
+  reach the root of the tree of height h with h + 2 pennies, is 0 to height four, 1 at five and six,
+  at least h - 5 from six up (mu(h) >= mu(h-1) + 1 for h >= 7), exactly h - 5 up to height 35, and
+  at most h - 5 + ceil((h-35)/8) up to 133. Larger searches run while writing (C++, session
+  scratchpad, not committed): all 605,664,915 boards of the tree of height seven that nine pennies
+  and one mark can come to, the root placeable from none, so mu(7) = 2; a clean finish of the tree
+  of height six takes exactly one mark with nine pennies and three with eight, which gives
+  mu(h) <= h - 3 up to 133.
+- What is pinned between bounds and not exact: the marks for the last penny past height 35 (h - 5 to
+  h - 3), and the fewest ticks of a tall tree with no marks in its least room (between 2N - 1 and
+  the play above). There is no single formula here for the fewest ticks of a tree at every number of
+  pennies and marks; the search gives the number for any tree small enough to search.

@@ -5262,6 +5262,1137 @@ Qed.
 End AnyGraph.
 
 (* ------------------------------------------------------------------ *)
+(* Part 20. The room a tree takes.                                     *)
+(* The complete binary tree of height h in heap order: the root is 1,  *)
+(* the children of v are 2v and 2v + 1, the leaves are the nodes from  *)
+(* 2^h up to 2^(h+1) - 1 and are worked out from the source 0.  No     *)
+(* play puts a pebble on the root with h + 1 pebbles, whatever its     *)
+(* merges.  The proof keeps one fact true of every board: either some  *)
+(* path from the root down to a leaf holds no pebble, or the board is  *)
+(* full and taking any one pebble off opens such a path.               *)
+(* ------------------------------------------------------------------ *)
+
+Section TreeRoom.
+
+Variable h : nat.
+
+Local Arguments Nat.mul : simpl never.
+Local Arguments Nat.pow : simpl never.
+Local Arguments Nat.div : simpl never.
+
+Definition tpreds (v : nat) : list nat :=
+  if (v =? 0) || (2 ^ (S h) <=? v) then []
+  else if v <? 2 ^ h then [2 * v; 2 * v + 1] else [0].
+
+(* [blocked k v C]: every path from v down k levels meets a pebble. *)
+Fixpoint blocked (k v : nat) (C : list nat) : bool :=
+  memb v C ||
+  match k with 0 => false | S k' => blocked k' (2 * v) C && blocked k' (2 * v + 1) C end.
+
+(* [desc k v x]: x lies at most k levels below v. *)
+Definition descb (k v x : nat) : bool := existsb (fun j => x / 2 ^ j =? v) (seq 0 (S k)).
+
+Lemma descb_spec : forall k v x, descb k v x = true <-> exists j, j <= k /\ x / 2 ^ j = v.
+Proof.
+  intros k v x; unfold descb; rewrite existsb_exists; split.
+  - intros [j [Hj E]]; apply in_seq in Hj; apply Nat.eqb_eq in E; exists j; split; [lia|assumption].
+  - intros [j [Hj E]]; exists j; split; [apply in_seq; lia|apply Nat.eqb_eq; assumption].
+Qed.
+
+Lemma descb_self : forall k v, descb k v v = true.
+Proof. intros k v; apply descb_spec; exists 0; split; [lia|rewrite Nat.pow_0_r; apply Nat.div_1_r]. Qed.
+
+Lemma div_pow_succ : forall x j, x / 2 ^ S j = x / 2 ^ j / 2.
+Proof. intros x j; rewrite Nat.Div0.div_div; f_equal; rewrite Nat.pow_succ_r'; lia. Qed.
+
+Lemma half_is : forall m v, m / 2 = v <-> m = 2 * v \/ m = 2 * v + 1.
+Proof.
+  intros m v; pose proof (Nat.div_mod_eq m 2) as E; pose proof (Nat.mod_upper_bound m 2 ltac:(lia)).
+  split; [intros <-; lia|intros [->| ->]].
+  - replace (2 * v) with (v * 2) by lia; apply Nat.div_mul; lia.
+  - symmetry; apply (Nat.div_unique (2 * v + 1) 2 v 1); lia.
+Qed.
+
+Lemma descb_step : forall k v x,
+  descb (S k) v x = true <-> x = v \/ descb k (2 * v) x = true \/ descb k (2 * v + 1) x = true.
+Proof.
+  intros k v x; rewrite !descb_spec; split.
+  - intros [[|j] [Hj E]].
+    + left; rewrite Nat.pow_0_r, Nat.div_1_r in E; assumption.
+    + right; rewrite div_pow_succ in E; apply half_is in E; destruct E as [E|E]; [left|right];
+        exists j; split; auto; lia.
+  - intros [->|[[j [Hj E]]|[j [Hj E]]]].
+    + exists 0; split; [lia|rewrite Nat.pow_0_r; apply Nat.div_1_r].
+    + exists (S j); split; [lia|rewrite div_pow_succ; apply half_is; left; assumption].
+    + exists (S j); split; [lia|rewrite div_pow_succ; apply half_is; right; assumption].
+Qed.
+
+Lemma div_pow_le : forall x i j, i <= j -> x / 2 ^ j <= x / 2 ^ i.
+Proof.
+  intros x i j Hij; apply Nat.div_le_compat_l; split.
+  - pose proof (Nat.pow_nonzero 2 i ltac:(lia)); lia.
+  - apply Nat.pow_le_mono_r; lia.
+Qed.
+
+Lemma div_pow_later : forall x i j, i < j -> x / 2 ^ j <= x / 2 ^ i / 2.
+Proof. intros x i j Hij; rewrite <- div_pow_succ; apply div_pow_le; lia. Qed.
+
+(* The two halves below a node share nothing. *)
+Lemma descb_apart : forall k v x, 1 <= v ->
+  descb k (2 * v) x = true -> descb k (2 * v + 1) x = true -> False.
+Proof.
+  intros k v x Hv H1 H2; apply descb_spec in H1 as [i [_ Ei]]; apply descb_spec in H2 as [j [_ Ej]].
+  destruct (Nat.lt_trichotomy i j) as [L|[E|L]].
+  - pose proof (div_pow_later x i j L) as P. rewrite Ei, Ej in P.
+    replace (2 * v / 2) with v in P by (symmetry; apply half_is; lia). lia.
+  - subst; lia.
+  - pose proof (div_pow_later x j i L) as P. rewrite Ei, Ej in P.
+    replace ((2 * v + 1) / 2) with v in P by (symmetry; apply half_is; lia). lia.
+Qed.
+
+Definition cnt (k v : nat) (C : list nat) : nat := length (filter (descb k v) C).
+
+Lemma cnt_le : forall k v C, cnt k v C <= length C.
+Proof. intros k v C; unfold cnt; induction C as [|y C IH]; simpl; [lia|]. destruct (descb k v y); simpl; lia. Qed.
+
+Lemma cnt_all : forall k v C, cnt k v C = length C -> forall y, In y C -> descb k v y = true.
+Proof.
+  intros k v C; unfold cnt; induction C as [|z C IH]; simpl; intros E y Hy; [destruct Hy|].
+  pose proof (cnt_le k v C) as L; unfold cnt in L.
+  destruct (descb k v z) eqn:D; simpl in E; [|lia].
+  destruct Hy as [->|Hy]; [assumption|apply IH; [lia|assumption]].
+Qed.
+
+Lemma cnt_halves : forall k v C, 1 <= v ->
+  cnt k (2 * v) C + cnt k (2 * v + 1) C <= cnt (S k) v C.
+Proof.
+  intros k v C Hv; unfold cnt; induction C as [|y C IH]; simpl; [lia|].
+  destruct (descb k (2 * v) y) eqn:D1; destruct (descb k (2 * v + 1) y) eqn:D2.
+  - exfalso; eapply descb_apart; eassumption.
+  - assert (D : descb (S k) v y = true) by (apply descb_step; auto). rewrite D; simpl; lia.
+  - assert (D : descb (S k) v y = true) by (apply descb_step; auto). rewrite D; simpl; lia.
+  - destruct (descb (S k) v y); simpl; lia.
+Qed.
+
+Lemma cnt_del : forall k v y C, In y C -> descb k v y = true -> cnt k v (del y C) < cnt k v C.
+Proof.
+  intros k v y C; unfold cnt, del; induction C as [|z C IH]; simpl; intros Hin D; [destruct Hin|].
+  assert (Hle : length (filter (descb k v) (filter (fun x => negb (x =? y)) C))
+                <= length (filter (descb k v) C)).
+  { clear; induction C as [|w C IH]; simpl; [lia|].
+    destruct (negb (w =? y)); simpl; destruct (descb k v w); simpl; lia. }
+  destruct (z =? y) eqn:E; simpl.
+  - apply Nat.eqb_eq in E; subst z; rewrite D; simpl; lia.
+  - destruct Hin as [->|Hin]; [rewrite Nat.eqb_refl in E; discriminate|].
+    specialize (IH Hin D). destruct (descb k v z); simpl; lia.
+Qed.
+
+Lemma blocked_holds : forall k v C, blocked k v C = true -> exists y, In y C /\ descb k v y = true.
+Proof.
+  induction k as [|k IH]; intros v C; simpl; rewrite ?orb_false_r.
+  - intros Hm; apply memb_spec in Hm; exists v; split; [assumption|apply descb_self].
+  - intros Hb; apply orb_true_iff in Hb as [Hm|Hb].
+    + apply memb_spec in Hm; exists v; split; [assumption|apply descb_self].
+    + apply andb_true_iff in Hb as [Hb _]. destruct (IH _ _ Hb) as [y [Hy D]].
+      exists y; split; [assumption|apply descb_step; auto].
+Qed.
+
+Lemma blocked_nil : forall k v, blocked k v [] = false.
+Proof. induction k as [|k IH]; intros v; simpl; [reflexivity|rewrite !IH; reflexivity]. Qed.
+
+Lemma blocked_cnt : forall k v C, blocked k v C = true -> 1 <= cnt k v C.
+Proof.
+  intros k v C Hb; destruct (blocked_holds _ _ _ Hb) as [y [Hy D]].
+  pose proof (cnt_del k v y C Hy D); lia.
+Qed.
+
+(* Whether v is blocked depends only on the pebbles below v. *)
+Lemma blocked_ext : forall k v C C',
+  (forall y, descb k v y = true -> (In y C <-> In y C')) -> blocked k v C = blocked k v C'.
+Proof.
+  induction k as [|k IH]; intros v C C' H; simpl.
+  - f_equal. apply eq_true_iff_eq; rewrite !memb_spec; apply H, descb_self.
+  - f_equal; [apply eq_true_iff_eq; rewrite !memb_spec; apply H, descb_self|].
+    f_equal; apply IH; intros y D; apply H, descb_step; auto.
+Qed.
+
+Lemma blocked_less : forall k v y C, blocked k v (del y C) = true -> blocked k v C = true.
+Proof.
+  induction k as [|k IH]; intros v y C; simpl; rewrite ?orb_false_r.
+  - rewrite !memb_spec, in_del; tauto.
+  - rewrite !orb_true_iff, !andb_true_iff, !memb_spec, in_del.
+    intros [[H _]|[H1 H2]]; [left; assumption|right; split; eapply IH; eassumption].
+Qed.
+
+(* A node at depth d with k levels below it, d + k = h. *)
+Definition at_level (k v : nat) : Prop := exists d, d + k = h /\ 2 ^ d <= v < 2 ^ S d.
+
+Lemma at_level_children : forall k v, at_level (S k) v ->
+  at_level k (2 * v) /\ at_level k (2 * v + 1) /\ 1 <= v /\ v < 2 ^ h.
+Proof.
+  intros k v [d [Hd [Hlo Hhi]]].
+  pose proof (Nat.pow_nonzero 2 d ltac:(lia)).
+  assert (2 ^ S d <= 2 ^ h) by (apply Nat.pow_le_mono_r; lia).
+  repeat split; try lia; exists (S d); (split; [lia|]); rewrite !Nat.pow_succ_r' in *; lia.
+Qed.
+
+Lemma at_level_leaf : forall v, at_level 0 v -> 2 ^ h <= v.
+Proof. intros v [d [Hd [Hlo _]]]; replace d with h in Hlo by lia; assumption. Qed.
+
+(* Putting a pebble on a node whose two children hold pebbles blocks nothing new. *)
+Lemma blocked_inner : forall x C, x < 2 ^ h -> In (2 * x) C -> In (2 * x + 1) C ->
+  forall k v, at_level k v -> blocked k v (x :: C) = blocked k v C.
+Proof.
+  intros x C Hx H1 H2; induction k as [|k IH]; intros v Hl; simpl.
+  - apply at_level_leaf in Hl. assert (E : (v =? x) = false) by (apply Nat.eqb_neq; lia).
+    unfold memb; simpl; rewrite E; reflexivity.
+  - destruct (at_level_children _ _ Hl) as (La & Lb & _ & _).
+    rewrite (IH _ La), (IH _ Lb). unfold memb; simpl. destruct (v =? x) eqn:E; simpl; [|reflexivity].
+    apply Nat.eqb_eq in E; subst v.
+    assert (Ba : blocked k (2 * x) C = true).
+    { destruct k; simpl; rewrite ?orb_false_r; [|apply orb_true_iff; left]; apply memb_spec; assumption. }
+    assert (Bb : blocked k (2 * x + 1) C = true).
+    { destruct k; simpl; rewrite ?orb_false_r; [|apply orb_true_iff; left]; apply memb_spec; assumption. }
+    rewrite Ba, Bb; simpl; rewrite orb_true_r; reflexivity.
+Qed.
+
+(* A leaf that closes the last open path below v: at least k + 1 pebbles
+   lie below v, and if no more, taking any one of them off opens a path. *)
+Lemma blocked_by_a_leaf : forall x C, 2 ^ h <= x -> forall k v, at_level k v ->
+  blocked k v C = false -> blocked k v (x :: C) = true ->
+  k + 1 <= cnt k v (x :: C) /\
+  (cnt k v (x :: C) <= k + 1 ->
+   forall y, In y (x :: C) -> descb k v y = true -> blocked k v (del y (x :: C)) = false).
+Proof.
+  intros x C Hx; induction k as [|k IH]; intros v Hl Hopen Hshut.
+  - split; [pose proof (blocked_cnt 0 v (x :: C) Hshut); lia|].
+    intros _ y Hy D. apply descb_spec in D as [j [Hj E]].
+    replace j with 0 in E by lia; rewrite Nat.pow_0_r, Nat.div_1_r in E; subst y.
+    cbn [blocked]; rewrite orb_false_r; apply not_true_is_false; rewrite memb_spec, in_del; tauto.
+  - destruct (at_level_children _ _ Hl) as (La & Lb & Hv & Hvh).
+    cbn [blocked] in Hopen, Hshut.
+    apply orb_false_iff in Hopen as [Hm Hkids].
+    assert (Hm' : memb v (x :: C) = false).
+    { apply not_true_is_false; rewrite memb_spec; intros [E|E]; [lia|].
+      apply memb_spec in E; congruence. }
+    rewrite Hm', orb_false_l in Hshut. apply andb_true_iff in Hshut as [Sa Sb].
+    assert (Hside : forall a b, at_level k a -> blocked k a C = false -> blocked k a (x :: C) = true ->
+              blocked k b (x :: C) = true -> (forall z, descb k a z = true -> descb k b z = true -> False) ->
+              (forall z, descb (S k) v z = true -> z = v \/ descb k a z = true \/ descb k b z = true) ->
+              cnt k a (x :: C) + cnt k b (x :: C) <= cnt (S k) v (x :: C) ->
+              (forall D', blocked k a D' = false -> memb v D' = false -> blocked (S k) v D' = false) ->
+              (forall D', blocked k b D' = false -> memb v D' = false -> blocked (S k) v D' = false) ->
+              S k + 1 <= cnt (S k) v (x :: C) /\
+              (cnt (S k) v (x :: C) <= S k + 1 ->
+               forall y, In y (x :: C) -> descb (S k) v y = true ->
+                 blocked (S k) v (del y (x :: C)) = false)).
+    { intros a b Lx Oa Sa' Sb' Hapart Hsplit Hsum Ha Hb.
+      destruct (IH a Lx Oa Sa') as [Hc Htight]. pose proof (blocked_cnt _ _ _ Sb') as Hone.
+      split; [lia|]. intros Hmax y Hy D.
+      assert (Hmy : memb v (del y (x :: C)) = false).
+      { apply not_true_is_false; rewrite memb_spec, in_del. intros [Hin _].
+        apply memb_spec in Hin; congruence. }
+      destruct (Hsplit y D) as [->|[Da|Db]].
+      - exfalso. apply memb_spec in Hy; congruence.
+      - apply Ha; [apply Htight; [lia|assumption|assumption]|assumption].
+      - apply Hb; [|assumption]. apply not_true_is_false; intros Hbl.
+        pose proof (blocked_cnt _ _ _ Hbl). pose proof (cnt_del k b y (x :: C) Hy Db). lia. }
+    assert (Hsplit : forall z, descb (S k) v z = true ->
+              z = v \/ descb k (2 * v) z = true \/ descb k (2 * v + 1) z = true)
+      by (intros z; apply descb_step).
+    assert (Hfa : forall D', blocked k (2 * v) D' = false -> memb v D' = false -> blocked (S k) v D' = false)
+      by (intros D' E1 E2; cbn [blocked]; rewrite E1, E2; reflexivity).
+    assert (Hfb : forall D', blocked k (2 * v + 1) D' = false -> memb v D' = false -> blocked (S k) v D' = false)
+      by (intros D' E1 E2; cbn [blocked]; rewrite E1, E2; apply andb_false_r).
+    pose proof (cnt_halves k v (x :: C) Hv) as Hsum.
+    destruct (blocked k (2 * v) C) eqn:Oa.
+    + rewrite andb_true_l in Hkids.
+      apply (Hside (2 * v + 1) (2 * v)); auto; try lia.
+      * intros z D1 D2; eapply descb_apart; eassumption.
+      * intros z D; destruct (Hsplit z D) as [E|[E|E]]; auto.
+    + apply (Hside (2 * v) (2 * v + 1)); auto.
+      intros z D1 D2; eapply descb_apart; eassumption.
+Qed.
+
+Lemma tpreds_cases : forall v, tpreds v <> [] ->
+  1 <= v < 2 ^ S h /\ (v < 2 ^ h /\ tpreds v = [2 * v; 2 * v + 1] \/ 2 ^ h <= v /\ tpreds v = [0]).
+Proof.
+  intros v; unfold tpreds.
+  destruct (v =? 0) eqn:E0; simpl; [congruence|]. apply Nat.eqb_neq in E0.
+  destruct (2 ^ S h <=? v) eqn:E1; [congruence|]. apply Nat.leb_gt in E1.
+  destruct (v <? 2 ^ h) eqn:E2; intros _; (split; [lia|]).
+  - apply Nat.ltb_lt in E2; left; auto.
+  - apply Nat.ltb_ge in E2; right; auto.
+Qed.
+
+Lemma tpreds_stored : forall v, 1 <= v < 2 ^ S h -> tpreds v <> [].
+Proof.
+  intros v [Hlo Hhi]; unfold tpreds.
+  assert (E0 : (v =? 0) = false) by (apply Nat.eqb_neq; lia).
+  assert (E1 : (2 ^ S h <=? v) = false) by (apply Nat.leb_gt; lia).
+  rewrite E0, E1; simpl. destruct (v <? 2 ^ h); discriminate.
+Qed.
+
+Definition snug (C : list nat) : Prop :=
+  blocked h 1 C = false \/
+  (length C = h + 1 /\ forall y, In y C -> blocked h 1 (del y C) = false).
+
+Lemma root_level : at_level h 1.
+Proof. exists 0; split; [lia|rewrite Nat.pow_0_r, Nat.pow_1_r; lia]. Qed.
+
+Lemma gmstep_snug : forall sp C m C1 w, sp <= h + 1 ->
+  gmstep tpreds sp C m C1 w -> snug C -> snug C1.
+Proof.
+  intros sp C m C1 w Hsp Hm Hs.
+  assert (Hrem : forall v, In v C -> snug (del v C)).
+  { intros v Hv; left. destruct Hs as [Ho|[_ Ht]]; [|apply Ht; assumption].
+    apply not_true_is_false; intros Hb; apply blocked_less in Hb; congruence. }
+  destruct Hm as [C v Hns Hn Hcov Hl|C v Hin Hcov|C v Hin Hex]; [|apply Hrem; assumption..].
+  destruct Hs as [Ho|[Hfull _]]; [|lia].
+  destruct (tpreds_cases v Hns) as [Hrange [[Hlt Ep]|[Hge Ep]]].
+  - left. rewrite (blocked_inner v C Hlt); [assumption| | |apply root_level].
+    + assert (Hc : covered tpreds C (2 * v)) by (apply Hcov; rewrite Ep; simpl; auto).
+      destruct Hc as [Hc|Hc]; [|assumption]. exfalso; revert Hc; apply tpreds_stored.
+      rewrite Nat.pow_succ_r'; lia.
+    + assert (Hc : covered tpreds C (2 * v + 1)) by (apply Hcov; rewrite Ep; simpl; auto).
+      destruct Hc as [Hc|Hc]; [|assumption]. exfalso; revert Hc; apply tpreds_stored.
+      rewrite Nat.pow_succ_r'; lia.
+  - destruct (blocked h 1 (v :: C)) eqn:Hb; [right|left; assumption].
+    destruct (blocked_by_a_leaf v C Hge h 1 root_level Ho Hb) as [Hc Htight].
+    pose proof (cnt_le h 1 (v :: C)) as Hle. simpl in Hle.
+    assert (Hlen : length (v :: C) = h + 1) by (simpl; lia).
+    split; [assumption|]. intros y Hy. apply Htight; [lia|assumption|].
+    apply (cnt_all h 1 (v :: C)); [lia|assumption].
+Qed.
+
+Lemma gplay_snug : forall sp C ms M C', sp <= h + 1 ->
+  gplay tpreds sp C ms M C' -> snug C -> snug C'.
+Proof.
+  intros sp C ms M C' Hsp H; induction H; intros Hs; [assumption|].
+  apply IHgplay; eapply gmstep_snug; eassumption.
+Qed.
+
+(* The room a tree takes: with h + 1 pebbles no play reaches the root,
+   whatever its merges. *)
+Theorem a_tree_takes_two_more_than_its_height : forall sp ms M C', 1 <= h ->
+  gplay tpreds sp [] ms M C' -> In 1 C' -> h + 2 <= sp.
+Proof.
+  intros sp ms M C' Hh P Hroot.
+  destruct (le_lt_dec sp (h + 1)) as [Hsp|Hsp]; [exfalso|lia].
+  assert (Hs : snug C') by (eapply gplay_snug; [exact Hsp|exact P|left; apply blocked_nil]).
+  assert (Hb : forall D, In 1 D -> blocked h 1 D = true).
+  { intros D HD; destruct h; simpl; rewrite ?orb_false_r; [|apply orb_true_iff; left];
+      apply memb_spec; assumption. }
+  destruct Hs as [Ho|[Hlen Ht]]; [rewrite (Hb C' Hroot) in Ho; discriminate|].
+  pose proof (gplay_nodup tpreds _ _ _ _ _ P (NoDup_nil _)) as Hnd.
+  assert (Hy : exists y, In y C' /\ y <> 1).
+  { destruct C' as [|a [|b C'']]; simpl in Hlen; try lia.
+    destruct (Nat.eq_dec a 1) as [->|Ha]; [|exists a; simpl; auto].
+    exists b; split; [simpl; auto|]. intros ->. inversion Hnd as [|? ? Hna _]; apply Hna; simpl; auto. }
+  destruct Hy as [y [Hy Hne]]. specialize (Ht y Hy).
+  rewrite Hb in Ht; [discriminate|apply in_del; auto].
+Qed.
+
+End TreeRoom.
+
+(* Three pebbles do the tree of height one, so the bound is met there. *)
+Example three_pebbles_do_the_smallest_tree :
+  gplay (tpreds 1) 3 [] [Place 2; Place 3; Place 1] 0 [1; 3; 2].
+Proof.
+  change 0 with (0 + (0 + (0 + 0))).
+  eapply gplay_cons; [apply gmstep_place;
+    [vm_compute; discriminate|simpl; tauto|intros u [<-|[]]; left; reflexivity|simpl; lia]|].
+  eapply gplay_cons; [apply gmstep_place;
+    [vm_compute; discriminate|simpl; intros [E|[]]; discriminate|intros u [<-|[]]; left; reflexivity|simpl; lia]|].
+  eapply gplay_cons; [apply gmstep_place;
+    [vm_compute; discriminate|simpl; intros [E|[E|[]]]; discriminate
+    |intros u [<-|[<-|[]]]; right; simpl; auto|simpl; lia]|].
+  constructor.
+Qed.
+
+(* ------------------------------------------------------------------ *)
+(* Part 21. A tree in its least room, without a merge, in polynomial   *)
+(* time.                                                               *)
+(* The tree of Part 20 again, played without a single merge.  A play   *)
+(* from the empty board ends with one pebble on the root and nothing   *)
+(* else, in four pebbles more than the height, and its length is a     *)
+(* small multiple of three to the height, which is a fixed power of    *)
+(* the number of nodes.  The play walks down the right spine below a   *)
+(* node, leaving a pebble on the left child at every step and one on   *)
+(* the node where the walk stops; it then climbs the spine as a strip  *)
+(* is climbed, by halving, to leave a pebble on the top; and it takes  *)
+(* the walk back, move for move.                                       *)
+(* ------------------------------------------------------------------ *)
+
+Section TreeSpine.
+
+Variable h : nat.
+
+Local Arguments Nat.mul : simpl never.
+Local Arguments Nat.pow : simpl never.
+Local Arguments Nat.div : simpl never.
+
+(* Two boards hold the same nodes.  A placement puts its node at the
+   front of the list and a removal takes it out of the middle, so boards
+   reached by different roads agree only in this sense. *)
+Definition sameb (C D : list nat) : Prop := forall x, In x C <-> In x D.
+
+Lemma sameb_refl : forall C, sameb C C.
+Proof. intros C x; tauto. Qed.
+
+Lemma sameb_sym : forall C D, sameb C D -> sameb D C.
+Proof. intros C D H x; destruct (H x); split; assumption. Qed.
+
+Lemma sameb_trans : forall C D E, sameb C D -> sameb D E -> sameb C E.
+Proof. intros C D E H1 H2 x; destruct (H1 x); destruct (H2 x); split; auto. Qed.
+
+Lemma sameb_cons : forall v C D, sameb C D -> sameb (v :: C) (v :: D).
+Proof. intros v C D H x; destruct (H x); simpl; split; intros [E|Hx]; auto. Qed.
+
+Lemma sameb_swap : forall a b C, sameb (a :: b :: C) (b :: a :: C).
+Proof. intros a b C x; simpl; tauto. Qed.
+
+Lemma sameb_length : forall C D, NoDup C -> sameb C D -> length C <= length D.
+Proof.
+  intros C D HC HS; apply NoDup_incl_length; [assumption|].
+  intros x Hx; apply HS; assumption.
+Qed.
+
+(* A board in good order: no node twice, and no source on it. *)
+Definition tidy (C : list nat) : Prop :=
+  NoDup C /\ forall x, In x C -> tpreds h x <> [].
+
+Lemma tidy_cons : forall v C, tidy C -> ~ In v C -> tpreds h v <> [] -> tidy (v :: C).
+Proof.
+  intros v C [HN HS] Hv Hp; split; [constructor; assumption|].
+  intros x [<-|Hx]; [assumption|apply HS; assumption].
+Qed.
+
+(* [treach sp C D n]: from any list of the nodes of C, at most n moves
+   and no merge lead to a list of the nodes of D. *)
+Definition treach (sp : nat) (C D : list nat) (n : nat) : Prop :=
+  forall C0, NoDup C0 -> sameb C0 C ->
+  exists ms D0, gplay (tpreds h) sp C0 ms 0 D0 /\ length ms <= n /\ sameb D0 D.
+
+Lemma gplay_join : forall sp C ms1 M1 C1 ms2 M2 C2,
+  gplay (tpreds h) sp C ms1 M1 C1 -> gplay (tpreds h) sp C1 ms2 M2 C2 ->
+  gplay (tpreds h) sp C (ms1 ++ ms2) (M1 + M2) C2.
+Proof.
+  intros sp C ms1 M1 C1 ms2 M2 C2 H1; induction H1; intros H2; simpl.
+  - assumption.
+  - rewrite <- Nat.add_assoc; econstructor; eauto.
+Qed.
+
+Lemma gplay_single : forall sp C m C1,
+  gmstep (tpreds h) sp C m C1 0 -> gplay (tpreds h) sp C [m] 0 C1.
+Proof.
+  intros sp C m C1 H.
+  exact (gplay_cons (tpreds h) sp C m C1 0 [] 0 C1 H (gplay_nil (tpreds h) sp C1)).
+Qed.
+
+Lemma treach_trans : forall sp C D E n1 n2,
+  treach sp C D n1 -> treach sp D E n2 -> treach sp C E (n1 + n2).
+Proof.
+  intros sp C D E n1 n2 H1 H2 C0 HC0 HS.
+  destruct (H1 C0 HC0 HS) as (ms1 & D0 & P1 & L1 & S1).
+  destruct (H2 D0 (gplay_nodup _ _ _ _ _ _ P1 HC0) S1) as (ms2 & E0 & P2 & L2 & S2).
+  exists (ms1 ++ ms2), E0; split; [|split].
+  - exact (gplay_join _ _ _ _ _ _ _ _ P1 P2).
+  - rewrite app_length; lia.
+  - assumption.
+Qed.
+
+Lemma treach_weaken : forall sp C D n n', treach sp C D n -> n <= n' -> treach sp C D n'.
+Proof.
+  intros sp C D n n' H Hn C0 HC0 HS.
+  destruct (H C0 HC0 HS) as (ms & D0 & P & L & S).
+  exists ms, D0; split; [assumption|split; [lia|assumption]].
+Qed.
+
+Lemma treach_same : forall sp C C' D D' n,
+  sameb C' C -> sameb D D' -> treach sp C D n -> treach sp C' D' n.
+Proof.
+  intros sp C C' D D' n HC HD H C0 HC0 HS.
+  destruct (H C0 HC0 (sameb_trans _ _ _ HS HC)) as (ms & D0 & P & L & S).
+  exists ms, D0; split; [assumption|split; [assumption|eapply sameb_trans; eassumption]].
+Qed.
+
+(* One placement. *)
+Lemma treach_place : forall sp C v, tpreds h v <> [] -> ~ In v C ->
+  (forall u, In u (tpreds h v) -> covered (tpreds h) C u) -> length C < sp ->
+  treach sp C (v :: C) 1.
+Proof.
+  intros sp C v Hp Hv Hcov Hl C0 HC0 HS.
+  exists [Place v], (v :: C0); split; [|split].
+  - apply gplay_single, gmstep_place.
+    + assumption.
+    + intros Hin; apply Hv, HS; assumption.
+    + intros u Hu; destruct (Hcov u Hu) as [E|E]; [left; assumption|right; apply HS; assumption].
+    + pose proof (sameb_length _ _ HC0 HS); lia.
+  - simpl; lia.
+  - apply sameb_cons; assumption.
+Qed.
+
+(* No node of the tree is worked out from itself. *)
+Lemma tpreds_not_self : forall v u, In u (tpreds h v) -> u <> v.
+Proof.
+  intros v u Hu.
+  assert (Hs : tpreds h v <> []) by (intros E; rewrite E in Hu; destruct Hu).
+  destruct (tpreds_cases h v Hs) as [Hr [[_ Ep]|[_ Ep]]]; rewrite Ep in Hu.
+  - destruct Hu as [<-|[<-|[]]]; lia.
+  - destruct Hu as [<-|[]]; lia.
+Qed.
+
+(* A play without a merge runs backwards: each placement is answered by
+   a removal and each removal by a placement, in the opposite order. *)
+Lemma gplay_back : forall sp C ms M D, gplay (tpreds h) sp C ms M D -> M = 0 ->
+  tidy C -> length C <= sp ->
+  forall D0, NoDup D0 -> sameb D0 D ->
+  exists ms' C', gplay (tpreds h) sp D0 ms' 0 C' /\ length ms' = length ms /\ sameb C' C.
+Proof.
+  intros sp C ms M D H; induction H as [C|C m C1 w ms M C2 Hm Hp IH];
+    intros HM HC Hlen D0 HD0 HS.
+  - exists [], D0; split; [constructor|split; [reflexivity|assumption]].
+  - destruct Hm as [C v Hns Hn Hcov Hl|C v Hin Hcov|C v Hin Hex]; [| |lia].
+    + destruct (IH ltac:(lia) (tidy_cons v C HC Hn Hns) ltac:(simpl; lia) D0 HD0 HS)
+        as (ms' & C' & P & L & S').
+      exists (ms' ++ [Unplace v]), (del v C'); split; [|split].
+      * change 0 with (0 + 0). apply (gplay_join _ _ _ _ _ _ _ _ P).
+        apply gplay_single, gmstep_unplace.
+        -- apply S'; left; reflexivity.
+        -- intros u Hu; destruct (Hcov u Hu) as [E|E]; [left; assumption|].
+           right; apply S'; right; assumption.
+      * rewrite app_length; simpl; lia.
+      * intros x; rewrite in_del; split.
+        -- intros [Hx Hne]; apply S' in Hx; destruct Hx as [E|Hx]; [congruence|assumption].
+        -- intros Hx; split; [apply S'; right; assumption|intros ->; contradiction].
+    + destruct HC as [HN HSt].
+      assert (HT : tidy (del v C)).
+      { split; [apply NoDup_filter; assumption|].
+        intros x Hx; apply in_del in Hx; apply HSt; tauto. }
+      pose proof (del_length_nodup v C HN Hin) as Hd.
+      destruct (IH ltac:(lia) HT ltac:(lia) D0 HD0 HS) as (ms' & C' & P & L & S').
+      assert (HN' : NoDup C') by (eapply gplay_nodup; eassumption).
+      exists (ms' ++ [Place v]), (v :: C'); split; [|split].
+      * change 0 with (0 + 0). apply (gplay_join _ _ _ _ _ _ _ _ P).
+        apply gplay_single, gmstep_place.
+        -- apply HSt; assumption.
+        -- intros Hx; apply S' in Hx; apply in_del in Hx; tauto.
+        -- intros u Hu; destruct (Hcov u Hu) as [E|E]; [left; assumption|].
+           right; apply S'; apply in_del; split; [assumption|].
+           eapply tpreds_not_self; eassumption.
+        -- pose proof (sameb_length _ _ HN' S'); lia.
+      * rewrite app_length; simpl; lia.
+      * intros x; simpl; split.
+        -- intros [<-|Hx]; [assumption|apply S' in Hx; apply in_del in Hx; tauto].
+        -- intros Hx; destruct (Nat.eq_dec v x) as [E|E]; [left; assumption|].
+           right; apply S'; apply in_del; split; [assumption|congruence].
+Qed.
+
+Lemma treach_back : forall sp C D n,
+  treach sp C D n -> tidy C -> length C <= sp -> treach sp D C n.
+Proof.
+  intros sp C D n H HC Hlen D0 HD0 HS.
+  destruct (H C (proj1 HC) (sameb_refl C)) as (ms & D1 & P & L & S1).
+  destruct (gplay_back _ _ _ _ _ P eq_refl HC Hlen D0 HD0) as (ms' & C' & P' & L' & S').
+  { eapply sameb_trans; [exact HS|apply sameb_sym; exact S1]. }
+  exists ms', C'; split; [assumption|split; [lia|assumption]].
+Qed.
+
+(* The right spine below c: the node reached by n steps to the right. *)
+Fixpoint rspine (n c : nat) : nat :=
+  match n with 0 => c | S n' => rspine n' (2 * c + 1) end.
+
+Lemma rspine_le : forall n c, c <= rspine n c.
+Proof.
+  induction n as [|n IH]; intros c; simpl; [lia|].
+  specialize (IH (2 * c + 1)); lia.
+Qed.
+
+Lemma rspine_lt : forall n c, 1 <= n -> c < rspine n c.
+Proof.
+  intros [|n] c Hn; [lia|]. simpl. pose proof (rspine_le n (2 * c + 1)); lia.
+Qed.
+
+(* [chain_ok n c B]: on the board B the n spine nodes from c down are
+   bare, the left child of each of them holds a pebble, and so does the
+   spine node n steps below c. *)
+Fixpoint chain_ok (n c : nat) (B : list nat) : Prop :=
+  match n with
+  | 0 => In c B
+  | S n' => ~ In c B /\ In (2 * c) B /\ 1 <= c < 2 ^ h /\ chain_ok n' (2 * c + 1) B
+  end.
+
+Lemma chain_ok_top : forall n c B, 1 <= n -> chain_ok n c B ->
+  ~ In c B /\ 1 <= c < 2 ^ h.
+Proof. intros [|n] c B Hn; [lia|]. simpl. tauto. Qed.
+
+Lemma chain_ok_lower : forall n1 n2 c B,
+  chain_ok (n2 + n1) c B -> chain_ok n1 (rspine n2 c) B.
+Proof.
+  intros n1; induction n2 as [|n2 IH]; intros c B; simpl; [tauto|].
+  intros (_ & _ & _ & H); apply IH; assumption.
+Qed.
+
+Lemma chain_ok_upper : forall n1 n2 c B,
+  chain_ok (n2 + n1) c B -> chain_ok n2 c (rspine n2 c :: B).
+Proof.
+  intros n1; induction n2 as [|n2 IH]; intros c B; simpl.
+  - intros _; left; reflexivity.
+  - intros (H1 & H2 & H3 & H4). split; [|split; [|split]].
+    + intros [E|E]; [|contradiction]. pose proof (rspine_le n2 (2 * c + 1)); lia.
+    + right; assumption.
+    + assumption.
+    + apply IH; assumption.
+Qed.
+
+Lemma chain_ok_under : forall n c x B, x < c -> chain_ok n c B -> chain_ok n c (x :: B).
+Proof.
+  induction n as [|n IH]; intros c x B Hx; simpl.
+  - intros H; right; assumption.
+  - intros (H1 & H2 & H3 & H4). split; [|split; [|split]].
+    + intros [E|E]; [lia|contradiction].
+    + right; assumption.
+    + assumption.
+    + apply IH; [lia|assumption].
+Qed.
+
+Lemma stored_inner : forall v, 1 <= v < 2 ^ h ->
+  tpreds h v <> [] /\ tpreds h v = [2 * v; 2 * v + 1].
+Proof.
+  intros v Hv.
+  assert (Hs : tpreds h v <> []) by (apply tpreds_stored; rewrite Nat.pow_succ_r'; lia).
+  split; [assumption|].
+  destruct (tpreds_cases h v Hs) as [_ [[_ Ep]|[Hge _]]]; [assumption|lia].
+Qed.
+
+(* [chainable n p t]: with p pebbles to spare, t moves leave a pebble on
+   the top of a chain of n spine nodes and the rest of the board as it
+   was. *)
+Definition chainable (n p t : nat) : Prop :=
+  forall sp c B, chain_ok n c B -> tidy B -> length B + p <= sp ->
+  treach sp B (c :: B) t.
+
+Lemma chainable_more : forall n p t p' t',
+  chainable n p t -> p <= p' -> t <= t' -> chainable n p' t'.
+Proof.
+  intros n p t p' t' H Hp Ht sp c B Hc HB Hl.
+  eapply treach_weaken; [apply H; [assumption|assumption|lia]|assumption].
+Qed.
+
+Lemma chainable_one : chainable 1 1 1.
+Proof.
+  intros sp c B Hc HB Hl. simpl in Hc. destruct Hc as (H1 & H2 & H3 & H4).
+  destruct (stored_inner c H3) as [Hs Ep].
+  apply treach_place; [assumption|assumption| |lia].
+  intros u Hu; rewrite Ep in Hu; right. destruct Hu as [<-|[<-|[]]]; assumption.
+Qed.
+
+(* The halving step: go up the lower part, then the upper part from
+   there, then take the lower part back. *)
+Lemma chainable_split : forall n1 n2 p t1 t2, 1 <= n1 -> 1 <= n2 ->
+  chainable n1 p t1 -> chainable n2 p t2 -> chainable (n2 + n1) (S p) (2 * t1 + t2).
+Proof.
+  intros n1 n2 p t1 t2 Hn1 Hn2 K1 K2 sp c B Hc HB Hl.
+  pose proof (chain_ok_lower _ _ _ _ Hc) as Hlow.
+  pose proof (chain_ok_upper _ _ _ _ Hc) as Hup.
+  pose proof (rspine_lt n2 c Hn2) as Hcc.
+  destruct (chain_ok_top (n2 + n1) c B ltac:(lia) Hc) as [Hc1 Hc2].
+  destruct (chain_ok_top _ _ _ Hn1 Hlow) as [Hm1 Hm2].
+  remember (rspine n2 c) as c' eqn:Ec'. clear Ec'.
+  assert (HB1 : tidy (c' :: B)).
+  { apply tidy_cons; [assumption|assumption|apply stored_inner; assumption]. }
+  assert (HB2 : tidy (c :: B)).
+  { apply tidy_cons; [assumption|assumption|apply stored_inner; assumption]. }
+  assert (R1 : treach sp B (c' :: B) t1) by (apply K1; [assumption|assumption|lia]).
+  assert (R2 : treach sp (c' :: B) (c :: c' :: B) t2).
+  { apply K2; [assumption|assumption|simpl; lia]. }
+  assert (R3 : treach sp (c :: B) (c' :: c :: B) t1).
+  { apply K1; [apply chain_ok_under; assumption|assumption|simpl; lia]. }
+  apply treach_back in R3; [|assumption|simpl; lia].
+  eapply treach_weaken.
+  - eapply treach_trans; [eapply treach_trans; [exact R1|exact R2]|].
+    eapply treach_same; [apply sameb_swap|apply sameb_refl|exact R3].
+  - lia.
+Qed.
+
+(* A chain of at most 2^q nodes is climbed with q + 1 pebbles in 3^q
+   moves. *)
+Lemma bennett_chain : forall q n, 1 <= n <= 2 ^ q -> chainable n (q + 1) (3 ^ q).
+Proof.
+  induction q as [|q IH]; intros n Hn.
+  - rewrite Nat.pow_0_r in Hn. assert (n = 1) by lia; subst n. exact chainable_one.
+  - rewrite Nat.pow_succ_r' in Hn.
+    pose proof (Nat.pow_nonzero 2 q ltac:(lia)) as Hpos.
+    destruct (le_lt_dec n (2 ^ q)) as [Hs|Hb].
+    + eapply chainable_more; [apply IH; lia|lia|].
+      rewrite Nat.pow_succ_r'; lia.
+    + replace n with ((n - 2 ^ q) + 2 ^ q) by lia.
+      eapply chainable_more.
+      * apply (chainable_split (2 ^ q) (n - 2 ^ q) (q + 1) (3 ^ q) (3 ^ q));
+          [lia|lia|apply IH; lia|apply IH; lia].
+      * lia.
+      * rewrite Nat.pow_succ_r'; lia.
+Qed.
+
+(* [clear_of j v C]: the board C holds no node of the j levels from v
+   down. *)
+Definition clear_of (j v : nat) (C : list nat) : Prop :=
+  forall x, In x C -> descb j v x = false.
+
+Lemma descb_ge : forall k v x, descb k v x = true -> v <= x.
+Proof.
+  intros k v x H; apply descb_spec in H as [j [_ <-]].
+  pose proof (div_pow_le x 0 j ltac:(lia)) as P.
+  rewrite Nat.pow_0_r, Nat.div_1_r in P; exact P.
+Qed.
+
+Lemma at_level_stored : forall j v, at_level h j v -> tpreds h v <> [].
+Proof.
+  intros j v [d [Hd [Hlo Hhi]]]. apply tpreds_stored.
+  pose proof (Nat.pow_nonzero 2 d ltac:(lia)).
+  assert (2 ^ S d <= 2 ^ S h) by (apply Nat.pow_le_mono_r; lia). lia.
+Qed.
+
+(* What a node with j + 1 levels below it hands to its two children. *)
+Lemma frame_step : forall j c C, at_level h (S j) c -> tidy C -> clear_of (S j) c C ->
+  at_level h j (2 * c) /\ at_level h j (2 * c + 1) /\ 1 <= c < 2 ^ h /\
+  ~ In c C /\ clear_of j (2 * c) C /\ tidy (2 * c :: C) /\
+  clear_of j (2 * c + 1) (2 * c :: C).
+Proof.
+  intros j c C Hl HC Hoff.
+  destruct (at_level_children h j c Hl) as (La & Lb & Hc1 & Hc2).
+  assert (Hn : ~ In c C).
+  { intros Hin; specialize (Hoff c Hin); rewrite descb_self in Hoff; discriminate. }
+  assert (Ha : clear_of j (2 * c) C).
+  { intros x Hx; apply not_true_is_false; intros D. specialize (Hoff x Hx).
+    assert (D' : descb (S j) c x = true) by (apply descb_step; auto). congruence. }
+  assert (Hb : clear_of j (2 * c + 1) C).
+  { intros x Hx; apply not_true_is_false; intros D. specialize (Hoff x Hx).
+    assert (D' : descb (S j) c x = true) by (apply descb_step; auto). congruence. }
+  split; [assumption|]. split; [assumption|]. split; [lia|]. split; [assumption|].
+  split; [assumption|]. split.
+  - apply tidy_cons; [assumption| |eapply at_level_stored; eassumption].
+    intros Hin; specialize (Ha _ Hin); rewrite descb_self in Ha; discriminate.
+  - intros x [<-|Hx]; [|apply Hb; assumption].
+    apply not_true_is_false; intros D.
+    apply (descb_apart j c (2 * c)); [lia|apply descb_self|exact D].
+Qed.
+
+(* The same with the node itself on the board. *)
+Lemma frame_top : forall j c C, at_level h (S j) c -> tidy C -> clear_of (S j) c C ->
+  tidy (c :: C) /\ clear_of j (2 * c) (c :: C) /\ tidy (2 * c :: c :: C) /\
+  clear_of j (2 * c + 1) (2 * c :: c :: C).
+Proof.
+  intros j c C Hl HC Hoff.
+  destruct (frame_step j c C Hl HC Hoff) as (La & Lb & Hc & Hn & Ha & Ht & Hb).
+  assert (Htc : tidy (c :: C)).
+  { apply tidy_cons; [assumption|assumption|eapply at_level_stored; eassumption]. }
+  split; [assumption|]. split; [|split].
+  - intros x [<-|Hx]; [|apply Ha; assumption].
+    apply not_true_is_false; intros D; apply descb_ge in D; lia.
+  - apply tidy_cons; [assumption| |eapply at_level_stored; eassumption].
+    intros [E|Hin]; [lia|]. specialize (Ha _ Hin); rewrite descb_self in Ha; discriminate.
+  - intros x [<-|[<-|Hx]].
+    + apply Hb; left; reflexivity.
+    + apply not_true_is_false; intros D; apply descb_ge in D; lia.
+    + apply Hb; right; assumption.
+Qed.
+
+(* [cleanable j v room n]: whatever else is on the board, so long as it
+   is none of the j levels from v down and leaves [room] pebbles free,
+   at most n moves and no merge put a pebble on v and leave the rest of
+   the board as it was. *)
+Definition cleanable (j v room n : nat) : Prop :=
+  forall sp C, tidy C -> clear_of j v C -> length C + room <= sp ->
+  treach sp C (v :: C) n.
+
+(* The same of every node with j levels below it in the tree. *)
+Definition level_clean (j room n : nat) : Prop :=
+  forall v, at_level h j v -> cleanable j v room n.
+
+Lemma clean_more : forall j room n room' n',
+  level_clean j room n -> room <= room' -> n <= n' -> level_clean j room' n'.
+Proof.
+  intros j room n room' n' H Hr Hn v Hv sp C HC Hoff Hl.
+  eapply treach_weaken; [apply (H v Hv); [assumption|assumption|lia]|assumption].
+Qed.
+
+(* A leaf is one placement. *)
+Lemma a_leaf_is_one_move : level_clean 0 1 1.
+Proof.
+  intros v Hv sp C HC Hoff Hl.
+  assert (Hs : tpreds h v <> []) by (eapply at_level_stored; eassumption).
+  pose proof (at_level_leaf h v Hv) as Hge.
+  destruct (tpreds_cases h v Hs) as [_ [[Hlt _]|[_ Ep]]]; [lia|].
+  apply treach_place; [assumption| | |lia].
+  - intros Hin; specialize (Hoff v Hin); rewrite descb_self in Hoff; discriminate.
+  - intros u Hu; rewrite Ep in Hu; destruct Hu as [<-|[]]; left; reflexivity.
+Qed.
+
+(* The board after the walk down m steps of the spine from c: the left
+   child at every step, and the node where the walk stops. *)
+Fixpoint spineB (m c : nat) (C : list nat) : list nat :=
+  match m with
+  | 0 => c :: C
+  | S m' => spineB m' (2 * c + 1) (2 * c :: C)
+  end.
+
+(* The moves of the heights k, k + 1, ..., k + m - 1 added up. *)
+Fixpoint tsum (T : nat -> nat) (k m : nat) : nat :=
+  match m with
+  | 0 => 0
+  | S m' => T (k + m') + tsum T k m'
+  end.
+
+Lemma spineB_in : forall m c C x, In x (spineB m c C) <-> In x (spineB m c []) \/ In x C.
+Proof.
+  induction m as [|m IH]; intros c C x; simpl.
+  - tauto.
+  - rewrite (IH (2 * c + 1) (2 * c :: C)), (IH (2 * c + 1) [2 * c]); simpl; tauto.
+Qed.
+
+Lemma spineB_new : forall m c C x, In x (spineB m c C) -> In x C \/ c <= x.
+Proof.
+  induction m as [|m IH]; intros c C x; simpl.
+  - intros [<-|Hx]; [right; lia|left; assumption].
+  - intros Hx; destruct (IH _ _ _ Hx) as [[<-|Hin]|Hge]; [right; lia|left; assumption|right; lia].
+Qed.
+
+Lemma spine_board : forall k m c C,
+  at_level h (k + m) c -> tidy C -> clear_of (k + m) c C ->
+  tidy (spineB m c C) /\ length (spineB m c C) = S m + length C /\
+  chain_ok m c (spineB m c C).
+Proof.
+  intros k; induction m as [|m IH]; intros c C Hl HC Hoff.
+  - replace (k + 0) with k in * by lia. simpl.
+    split; [|split; [reflexivity|left; reflexivity]].
+    apply tidy_cons; [assumption| |eapply at_level_stored; eassumption].
+    intros Hin; specialize (Hoff c Hin); rewrite descb_self in Hoff; discriminate.
+  - replace (k + S m) with (S (k + m)) in * by lia.
+    destruct (frame_step _ _ _ Hl HC Hoff) as (La & Lb & Hc & Hn & Ha & Ht & Hb).
+    destruct (IH (2 * c + 1) (2 * c :: C) Lb Ht Hb) as (H1 & H2 & H3).
+    simpl. split; [assumption|]. split; [rewrite H2; simpl; lia|].
+    split; [|split; [|split; [assumption|assumption]]].
+    + intros Hin; apply spineB_new in Hin.
+      destruct Hin as [[E|Hin]|Hge]; [lia|contradiction|lia].
+    + apply spineB_in; right; left; reflexivity.
+Qed.
+
+(* The walk down the spine. *)
+Lemma spine_down : forall k d T Tk, level_clean k (k + d) Tk ->
+  forall m, (forall i, k <= i < k + m -> level_clean i (i + d + 1) (T i)) ->
+  forall c sp C, at_level h (k + m) c -> tidy C -> clear_of (k + m) c C ->
+  length C + (k + m + d) <= sp ->
+  treach sp C (spineB m c C) (tsum T k m + Tk).
+Proof.
+  intros k d T Tk Hk; induction m as [|m IH]; intros HT c sp C Hl HC Hoff Hlen.
+  - replace (k + 0) with k in * by lia. simpl.
+    apply (Hk c Hl); [assumption|assumption|lia].
+  - replace (k + S m) with (S (k + m)) in * by lia.
+    destruct (frame_step _ _ _ Hl HC Hoff) as (La & Lb & Hc & Hn & Ha & Ht & Hb).
+    simpl. eapply treach_weaken.
+    + apply (treach_trans sp C (2 * c :: C) (spineB m (2 * c + 1) (2 * c :: C))
+               (T (k + m)) (tsum T k m + Tk)).
+      * apply (HT (k + m) ltac:(lia) (2 * c) La); [assumption|assumption|lia].
+      * apply IH; [intros i Hi; apply HT; lia|exact Lb|assumption|assumption|simpl; lia].
+    + lia.
+Qed.
+
+(* The spine step.  Take a node with k + m levels below it and walk m
+   steps down its right spine.  Going down, clean the left child at
+   every step and then the node where the walk stops, which has k levels
+   below it.  With those m + 1 pebbles held, climb the chain of the m
+   spine nodes to leave a pebble on the top.  Then take the walk back
+   with the top held.  Counting the pebbles held elsewhere at each
+   point: a subtree of a height i from k up to k + m - 1 has to be
+   cleaned in i + d + 1 pebbles, the one of height k where the walk
+   stops in k + d, and the chain climbed in k + d.  The whole then fits
+   in k + m + d + 1 pebbles, and its moves are twice those of the walk
+   down and the t moves of the chain. *)
+Theorem a_spine_step_with_its_chain : forall k d m T Tk p t,
+  level_clean k (k + d) Tk ->
+  (forall i, k <= i < k + m -> level_clean i (i + d + 1) (T i)) ->
+  chainable m p t -> 1 <= m -> p <= k + d ->
+  level_clean (k + m) (k + m + d + 1) (2 * tsum T k m + 2 * Tk + t).
+Proof.
+  intros k d m T Tk p t Hk HT Hch Hm Hp v Hl sp C HC Hoff Hlen.
+  destruct m as [|m]; [lia|].
+  replace (k + S m) with (S (k + m)) in * by lia.
+  destruct (frame_step _ _ _ Hl HC Hoff) as (La & Lb & Hc & Hn & Ha & Ht & Hb).
+  destruct (frame_top _ _ _ Hl HC Hoff) as (Htv & Hav & Htt & Hbv).
+  destruct (spine_board k m (2 * v + 1) (2 * v :: C) Lb Ht Hb) as (HtB & HlB & HcB).
+  assert (R1 : treach sp C (2 * v :: C) (T (k + m))).
+  { apply (HT (k + m) ltac:(lia) (2 * v) La); [assumption|assumption|lia]. }
+  assert (R2 : treach sp (2 * v :: C) (spineB m (2 * v + 1) (2 * v :: C)) (tsum T k m + Tk)).
+  { apply (spine_down k d T Tk Hk m);
+      [intros i Hi; apply HT; lia|exact Lb|assumption|assumption|simpl; lia]. }
+  assert (R4 : treach sp (2 * v :: v :: C) (spineB m (2 * v + 1) (2 * v :: v :: C))
+                 (tsum T k m + Tk)).
+  { apply (spine_down k d T Tk Hk m);
+      [intros i Hi; apply HT; lia|exact Lb|assumption|assumption|simpl; lia]. }
+  apply treach_back in R4; [|assumption|simpl; lia].
+  assert (R5 : treach sp (v :: C) (2 * v :: v :: C) (T (k + m))).
+  { apply (HT (k + m) ltac:(lia) (2 * v) La); [assumption|assumption|simpl; lia]. }
+  apply treach_back in R5; [|assumption|simpl; lia].
+  remember (spineB m (2 * v + 1) (2 * v :: C)) as B eqn:EB.
+  assert (R3 : treach sp B (v :: B) t).
+  { apply Hch; [|assumption|rewrite HlB; simpl; lia].
+    simpl. split; [|split; [|split; [lia|assumption]]].
+    - rewrite EB; intros Hin; apply spineB_new in Hin.
+      destruct Hin as [[E|Hin]|Hge]; [lia|contradiction|lia].
+    - rewrite EB; apply spineB_in; right; left; reflexivity. }
+  eapply treach_weaken.
+  - eapply treach_trans; [eapply treach_trans; [eapply treach_trans;
+      [eapply treach_trans; [exact R1|exact R2]|exact R3]|]|exact R5].
+    eapply treach_same; [|apply sameb_refl|exact R4].
+    intros x; rewrite EB, (spineB_in m (2 * v + 1) (2 * v :: v :: C)).
+    simpl; rewrite (spineB_in m (2 * v + 1) (2 * v :: C)); simpl; tauto.
+  - simpl; lia.
+Qed.
+
+(* The spine step with the chain climbed by halving.  If every subtree
+   of a height i from k up to k + m - 1 is cleaned in i + d + 1 pebbles,
+   one of height k also in k + d, and m is at most 2^q with q + 1 at
+   most k + d, then every subtree of height k + m is cleaned in
+   k + m + d + 1 pebbles, in twice the moves of all of those heights
+   added up, twice the moves of height k again, and 3^q more. *)
+Theorem a_spine_step_cleans_a_taller_tree : forall k d m q T Tk,
+  1 <= m <= 2 ^ q -> q + 1 <= k + d ->
+  level_clean k (k + d) Tk ->
+  (forall i, k <= i < k + m -> level_clean i (i + d + 1) (T i)) ->
+  level_clean (k + m) (k + m + d + 1) (2 * tsum T k m + 2 * Tk + 3 ^ q).
+Proof.
+  intros k d m q T Tk Hm Hq Hk HT.
+  apply (a_spine_step_with_its_chain k d m T Tk (q + 1) (3 ^ q));
+    [assumption|assumption|apply bennett_chain; assumption|lia|lia].
+Qed.
+
+(* Height one: three pebbles and five moves. *)
+Lemma height_one : level_clean 1 3 5.
+Proof.
+  apply (a_spine_step_with_its_chain 0 1 1 (fun _ => 1) 1 1 1).
+  - exact a_leaf_is_one_move.
+  - intros i Hi. assert (i = 0) by lia; subst i.
+    eapply clean_more; [exact a_leaf_is_one_move|lia|lia].
+  - exact chainable_one.
+  - lia.
+  - lia.
+Qed.
+
+(* The short chains, split by hand. *)
+Lemma chainable_two : chainable 2 2 3.
+Proof. exact (chainable_split 1 1 1 1 1 ltac:(lia) ltac:(lia) chainable_one chainable_one). Qed.
+
+Lemma chainable_three : chainable 3 3 5.
+Proof.
+  apply (chainable_split 1 2 2 1 3); [lia|lia| |exact chainable_two].
+  eapply chainable_more; [exact chainable_one|lia|lia].
+Qed.
+
+Lemma chainable_four : chainable 4 3 9.
+Proof. exact (chainable_split 2 2 2 3 3 ltac:(lia) ltac:(lia) chainable_two chainable_two). Qed.
+
+(* The moves of the heights one to five. *)
+Definition small_T (j : nat) : nat :=
+  match j with
+  | 1 => 5
+  | 2 => 21
+  | 3 => 65
+  | 4 => 197
+  | 5 => 595
+  | _ => 0
+  end.
+
+(* Heights two to five: three pebbles more than the height.  The walk
+   stops at height one, and the chain of at most four nodes is climbed
+   with three pebbles. *)
+Lemma small_levels : forall j, 2 <= j <= 5 -> level_clean j (j + 3) (small_T j).
+Proof.
+  assert (H2 : level_clean 2 5 21).
+  { apply (a_spine_step_with_its_chain 1 2 1 small_T 5 1 1);
+      [exact height_one| |exact chainable_one|lia|lia].
+    intros i Hi. assert (i = 1) by lia; subst i.
+    eapply clean_more; [exact height_one|lia|simpl; lia]. }
+  assert (H3 : level_clean 3 6 65).
+  { apply (a_spine_step_with_its_chain 1 2 2 small_T 5 2 3);
+      [exact height_one| |exact chainable_two|lia|lia].
+    intros i Hi. assert (E : i = 1 \/ i = 2) by lia. destruct E as [->| ->].
+    - eapply clean_more; [exact height_one|lia|simpl; lia].
+    - eapply clean_more; [exact H2|lia|simpl; lia]. }
+  assert (H4 : level_clean 4 7 197).
+  { apply (a_spine_step_with_its_chain 1 2 3 small_T 5 3 5);
+      [exact height_one| |exact chainable_three|lia|lia].
+    intros i Hi. assert (E : i = 1 \/ i = 2 \/ i = 3) by lia. destruct E as [->|[->| ->]].
+    - eapply clean_more; [exact height_one|lia|simpl; lia].
+    - eapply clean_more; [exact H2|lia|simpl; lia].
+    - eapply clean_more; [exact H3|lia|simpl; lia]. }
+  assert (H5 : level_clean 5 8 595).
+  { apply (a_spine_step_with_its_chain 1 2 4 small_T 5 3 9);
+      [exact height_one| |exact chainable_four|lia|lia].
+    intros i Hi. assert (E : i = 1 \/ i = 2 \/ i = 3 \/ i = 4) by lia.
+    destruct E as [->|[->|[->| ->]]].
+    - eapply clean_more; [exact height_one|lia|simpl; lia].
+    - eapply clean_more; [exact H2|lia|simpl; lia].
+    - eapply clean_more; [exact H3|lia|simpl; lia].
+    - eapply clean_more; [exact H4|lia|simpl; lia]. }
+  intros j Hj. assert (E : j = 2 \/ j = 3 \/ j = 4 \/ j = 5) by lia.
+  destruct E as [->|[->|[->| ->]]]; assumption.
+Qed.
+
+(* The tall trees.  The walk stops at height five, which is cleaned with
+   eight pebbles, and the chain is climbed with eight pebbles, which is
+   enough for up to 128 spine nodes.  A chain of m nodes is climbed in
+   at most 3^(m - 1) moves. *)
+Lemma long_chain : forall m, 1 <= m <= 128 -> chainable m 8 (3 ^ (m - 1)).
+Proof.
+  intros m Hm. destruct (le_lt_dec m 8) as [Hs|Hb].
+  - eapply chainable_more; [apply (bennett_chain (m - 1) m)|lia|lia].
+    split; [lia|]. pose proof (Nat.pow_gt_lin_r 2 (m - 1) ltac:(lia)). lia.
+  - eapply chainable_more; [apply (bennett_chain 7 m)|lia|].
+    + split; [lia|]. change (2 ^ 7) with 128. lia.
+    + apply Nat.pow_le_mono_r; lia.
+Qed.
+
+(* The moves of the tall trees: 595 at height five, and at most
+   3^n * (2381 + n) at height 6 + n.  Each height takes twice the moves
+   of all the heights below it down to five, twice those of height five
+   again, and the moves of its chain. *)
+Definition big_count (n : nat) : nat :=
+  match n with
+  | 0 => 595
+  | S n' => 3 ^ n' * (2381 + n')
+  end.
+
+Definition big_T (j : nat) : nat := big_count (j - 5).
+
+Lemma big_T_at : forall n, big_T (5 + n) = big_count n.
+Proof. intros n; unfold big_T; f_equal; lia. Qed.
+
+Lemma big_arith : forall a X n K c, 2 * a + c + X <= X * (K + n) ->
+  2 * (X * (K + n) + a) + c + 3 * X <= 3 * X * (K + S n).
+Proof.
+  intros a X n K c H.
+  replace (3 * X * (K + S n)) with (3 * (X * (K + n)) + 3 * X) by lia.
+  remember (X * (K + n)) as Y eqn:EY. clear EY. lia.
+Qed.
+
+Lemma big_sum : forall n, 2 * tsum big_T 5 (S n) + 2 * 595 + 3 ^ n <= big_count (S n).
+Proof.
+  induction n as [|n IH].
+  - cbn [tsum]. rewrite big_T_at. cbn [big_count]. rewrite Nat.pow_0_r. lia.
+  - cbn [tsum] in *. rewrite !big_T_at in *. cbn [big_count] in *.
+    rewrite Nat.pow_succ_r'. apply big_arith. exact IH.
+Qed.
+
+Lemma tall_levels : forall n, n <= 128 ->
+  forall i, 5 <= i <= 5 + n -> level_clean i (i + 4) (big_T i).
+Proof.
+  assert (H5 : level_clean 5 8 595) by (apply (small_levels 5); lia).
+  induction n as [|n IH]; intros Hn i Hi.
+  - assert (i = 5) by lia; subst i.
+    eapply clean_more; [exact H5|lia|apply Nat.le_refl].
+  - destruct (le_lt_dec i (5 + n)) as [Hs|Hb]; [apply IH; lia|].
+    assert (i = 5 + S n) by lia; subst i.
+    eapply clean_more.
+    + apply (a_spine_step_with_its_chain 5 3 (S n) big_T 595 8 (3 ^ n)).
+      * exact H5.
+      * intros i Hi'. eapply clean_more; [apply IH; lia|lia|apply Nat.le_refl].
+      * replace (3 ^ n) with (3 ^ (S n - 1)) by (f_equal; lia). apply long_chain; lia.
+      * lia.
+      * lia.
+    + lia.
+    + rewrite big_T_at. apply big_sum.
+Qed.
+
+(* A board that holds the node 1 and nothing else is the list [1]. *)
+Lemma only_one : forall D, NoDup D -> sameb D [1] -> D = [1].
+Proof.
+  intros D HN HS. destruct D as [|a [|b D]].
+  - destruct (proj2 (HS 1) (or_introl eq_refl)).
+  - destruct (proj1 (HS a) (or_introl eq_refl)) as [E|[]]. congruence.
+  - exfalso.
+    assert (Ea : a = 1) by (destruct (proj1 (HS a) (or_introl eq_refl)) as [E|[]]; congruence).
+    assert (Eb : b = 1).
+    { destruct (proj1 (HS b) (or_intror (or_introl eq_refl))) as [E|[]]; congruence. }
+    subst. inversion HN as [|? ? Hna _]; apply Hna; left; reflexivity.
+Qed.
+
+(* Cleaning the top level is a play from the empty board to the root. *)
+Lemma root_done : forall room n, level_clean h room n ->
+  exists ms, gplay (tpreds h) room [] ms 0 [1] /\ length ms <= n.
+Proof.
+  intros room n H.
+  assert (HT : tidy []) by (split; [constructor|intros x []]).
+  assert (HO : clear_of h 1 []) by (intros x []).
+  destruct (H 1 (root_level h) room [] HT HO ltac:(simpl; lia) [] (NoDup_nil _) (sameb_refl _))
+    as (ms & D0 & P & L & S).
+  pose proof (gplay_nodup _ _ _ _ _ _ P (NoDup_nil _)) as HN.
+  rewrite (only_one D0 HN S) in P. exists ms; split; assumption.
+Qed.
+
+(* Heights two to five: three pebbles more than the height and at most
+   three times three to the height in moves. *)
+Theorem a_small_tree_is_done_without_a_merge : 2 <= h <= 5 ->
+  exists ms, gplay (tpreds h) (h + 3) [] ms 0 [1] /\ length ms <= 3 * 3 ^ h.
+Proof.
+  intros Hh. destruct (root_done (h + 3) (small_T h) (small_levels h Hh)) as [ms [P L]].
+  exists ms; split; [assumption|].
+  apply (Nat.le_trans _ _ _ L).
+  assert (E : h = 2 \/ h = 3 \/ h = 4 \/ h = 5) by lia.
+  destruct E as [E|[E|[E|E]]]; rewrite E; apply Nat.leb_le; reflexivity.
+Qed.
+
+(* Heights six to 133: four pebbles more than the height, with the moves
+   counted out. *)
+Theorem a_tall_tree_is_done_in_this_many_moves : 6 <= h <= 133 ->
+  exists ms, gplay (tpreds h) (h + 4) [] ms 0 [1] /\
+    length ms <= 3 ^ (h - 6) * (2375 + h).
+Proof.
+  intros Hh.
+  destruct (root_done (h + 4) (big_T h)) as [ms [P L]].
+  { apply (tall_levels (h - 5)); lia. }
+  exists ms; split; [assumption|].
+  apply (Nat.le_trans _ _ _ L). unfold big_T.
+  replace (h - 5) with (S (h - 6)) by lia. cbn [big_count].
+  apply Nat.mul_le_mono_l; lia.
+Qed.
+
+(* The same in round numbers: at most four times three to the height in
+   moves. *)
+Theorem a_tree_is_done_without_a_merge_in_about_three_to_its_height : 6 <= h <= 133 ->
+  exists ms, gplay (tpreds h) (h + 4) [] ms 0 [1] /\ length ms <= 4 * 3 ^ h.
+Proof.
+  intros Hh. destruct (a_tall_tree_is_done_in_this_many_moves Hh) as [ms [P L]].
+  exists ms; split; [assumption|].
+  apply (Nat.le_trans _ _ _ L).
+  replace (3 ^ h) with (3 ^ 6 * 3 ^ (h - 6)) by (rewrite <- Nat.pow_add_r; f_equal; lia).
+  change (3 ^ 6) with 729.
+  assert (Hb : 3 ^ (h - 6) * (2375 + h) <= 3 ^ (h - 6) * 2916).
+  { apply Nat.mul_le_mono_l; lia. }
+  lia.
+Qed.
+
+End TreeSpine.
+
+(* The first trees, with the moves counted out. *)
+Theorem the_first_trees_without_a_merge :
+  (exists ms, gplay (tpreds 0) 1 [] ms 0 [1] /\ length ms <= 1) /\
+  (exists ms, gplay (tpreds 1) 3 [] ms 0 [1] /\ length ms <= 5) /\
+  (exists ms, gplay (tpreds 2) 5 [] ms 0 [1] /\ length ms <= 21) /\
+  (exists ms, gplay (tpreds 3) 6 [] ms 0 [1] /\ length ms <= 65) /\
+  (exists ms, gplay (tpreds 4) 7 [] ms 0 [1] /\ length ms <= 197) /\
+  (exists ms, gplay (tpreds 5) 8 [] ms 0 [1] /\ length ms <= 595).
+Proof.
+  split; [exact (root_done 0 1 1 (a_leaf_is_one_move 0))|].
+  split; [exact (root_done 1 3 5 (height_one 1))|].
+  split; [exact (root_done 2 5 21 (small_levels 2 2 ltac:(lia)))|].
+  split; [exact (root_done 3 6 65 (small_levels 3 3 ltac:(lia)))|].
+  split; [exact (root_done 4 7 197 (small_levels 4 4 ltac:(lia)))|].
+  exact (root_done 5 8 595 (small_levels 5 5 ltac:(lia))).
+Qed.
+
+(* ------------------------------------------------------------------ *)
 (* Assumption audit.                                                   *)
 (* ------------------------------------------------------------------ *)
 
@@ -5346,3 +6477,11 @@ Print Assumptions any_graph_takes_two_ticks_a_node.
 Print Assumptions at_the_fastest_pace_every_node_is_placed_once.
 Print Assumptions more_marks_never_hurt.
 Print Assumptions more_pennies_never_hurt.
+Print Assumptions a_tree_takes_two_more_than_its_height.
+Print Assumptions three_pebbles_do_the_smallest_tree.
+Print Assumptions a_spine_step_with_its_chain.
+Print Assumptions a_spine_step_cleans_a_taller_tree.
+Print Assumptions a_small_tree_is_done_without_a_merge.
+Print Assumptions a_tall_tree_is_done_in_this_many_moves.
+Print Assumptions a_tree_is_done_without_a_merge_in_about_three_to_its_height.
+Print Assumptions the_first_trees_without_a_merge.
