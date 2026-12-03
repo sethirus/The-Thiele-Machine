@@ -1,0 +1,22 @@
+\begin{thfigure}{What one mark buys three pennies. Lift the penny off 4 with nothing on 3, and the two that are left carry the wall from 7 to 9.}
+\begin{tikzpicture}[x=0.55cm,y=0.55cm]
+  \foreach \i in {0,...,9} \node[th small] at (\i+0.5,1.05) {\i};
+  \fill[th lighthatch] (0,-4.5) rectangle (1,0.5);
+  \foreach \r in {0,...,3} \draw[th faint,line width=0.3pt] (0,-\r-0.5) -- (10,-\r-0.5);
+  \foreach \i in {1,...,9} \draw[th faint,line width=0.3pt] (\i,0.5) -- (\i,-4.5);
+  \thline{(0,0.5) rectangle (10,-4.5)}
+  \foreach \r/\what/\held in {
+     0/{the wall: 4, 6 and 7}/{4,6,7}, 2/{8 on}/{6,7,8},
+     3/{7 off, beside 6}/{6,8}, 4/{9 on}/{6,8,9}} {
+    \node[th small,anchor=west] at (10.3,-\r) {\what};
+    \foreach \s in \held { \thshut{\s+0.5}{-\r}{0.27} }
+  }
+  % the lift, in crimson: the penny that was on 4, and the mark it costs
+  \foreach \s in {6,7} { \thshut{\s+0.5}{-1}{0.27} }
+  \thring[th red]{4.5}{-1}{0.27}
+  \node[th redlabel,anchor=west] at (10.3,-1) {4 lifted, nothing on 3: one mark};
+  % what the mark bought
+  \draw[th red,line width=0.8pt] (8,-4.7) -- (8,-4.95) -- (10,-4.95) -- (10,-4.7);
+  \node[th redlabel,anchor=north] at (9,-5.0) {two squares};
+\end{tikzpicture}
+\end{thfigure}

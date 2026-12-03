@@ -1,0 +1,28 @@
+\begin{thfigure}{One bit on the dial. The coherence is nothing at zero and the same on both sides, and it bends harder the further out the dial goes. So it stays under the dashed curve, the road of a car that speeds up steadily, and at $1-2p$ it's at most $(1-2p)^2$ of what it is at 1.}
+\begin{tikzpicture}[x=4.3cm,y=3.4cm]
+  % the dial along the bottom
+  \thline[th pen,th tip]{(-1.12,0) -- (1.2,0)}
+  \foreach \x/\l in {-1/{$-1$},0/{0},0.6/{$1-2p$},1/{1}} {
+    \draw[th pen,line width=0.5pt] (\x,0) -- (\x,-0.04);
+    \node[th small,anchor=north] at (\x,-0.05) {\l};
+  }
+  \node[th caps,anchor=north] at (-1,-0.17) {the mirror};
+  \node[th caps,anchor=north] at (0,-0.17) {phase gone};
+  \node[th caps,anchor=north] at (1,-0.17) {the state};
+  \node[th small,anchor=west] at (1.2,0) {dial};
+  % a car that speeds up steadily: the square of the dial
+  \draw[th faint,dash pattern=on 2.5pt off 2pt] plot[domain=-1:1,samples=41,smooth] (\x,{\x*\x});
+  % the coherence: flat at zero, bending harder further out
+  \draw[th pen] plot[domain=-1:1,samples=41,smooth] (\x,{0.5*\x*\x+0.5*\x*\x*\x*\x});
+  \draw[th ghost,shift={(0.006,-0.006)}] plot[domain=-1:1,samples=41,smooth] (\x,{0.5*\x*\x+0.5*\x*\x*\x*\x});
+  \node[th small] at (-0.22,0.72) {coherence};
+  \draw[th faint,line width=0.5pt] (-0.42,0.66) -- (-0.74,0.5);
+  % what the tick found, and what it left
+  \draw[th faint,line width=0.5pt] (1,0) -- (1,1);
+  \node[th small,anchor=west] at (1.03,0.55) {what the tick found};
+  \draw[th red,line width=1pt] (0.6,0) -- (0.6,0.2448);
+  \draw[th faint,dash pattern=on 1pt off 2pt] (0.6,0.2448) -- (0.6,0.36);
+  \node[th redlabel,anchor=east] at (0.56,0.47) {what it left};
+  \draw[th red,line width=0.5pt] (0.2,0.42) -- (0.58,0.14);
+\end{tikzpicture}
+\end{thfigure}

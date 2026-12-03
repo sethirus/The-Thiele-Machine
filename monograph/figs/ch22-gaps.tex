@@ -1,0 +1,21 @@
+\begin{thfigure}{Four pennies at two ticks a square, with no marks. The pennies still down at the end sit on 4, 7, 9 and 10. Count each gap with the penny that closes it and they run 4, 3, 2 and 1.}
+\begin{tikzpicture}[x=0.9cm,y=0.9cm]
+  % the strip, square 0 the input
+  \fill[th lighthatch] (0.08,-0.08) -- (11.08,-0.08) -- (11.08,0.92) -- (0.08,0.92) -- cycle;
+  \fill[th-paper] (0,0) rectangle (11,1);
+  \thline{(0,0) rectangle (11,1)}
+  \foreach \i in {1,...,10} \draw[th pen,line width=0.5pt] (\i,0) -- (\i,1);
+  \fill[th hatch] (0,0) rectangle (1,1);
+  \foreach \i in {0,...,10} \node[th small] at (\i+0.5,-0.3) {\i};
+  % squares whose pennies came and went: a faint ring
+  \foreach \s in {1,2,3,5,6,8} { \thring[th faint]{\s+0.5}{0.5}{0.3} }
+  % the survivors
+  \foreach \s in {4,7,9,10} { \thshut{\s+0.5}{0.5}{0.3} }
+  % each gap with the penny that closes it
+  \foreach \a/\b/\n in {1/5/4, 5/8/3, 8/10/2, 10/11/1} {
+    \draw[th red,line width=0.8pt] (\a+0.08,1.2) -- (\a+0.08,1.4) -- (\b-0.08,1.4) -- (\b-0.08,1.2);
+    \node[th redlabel,anchor=south] at ({(\a+\b)/2},1.42) {\n};
+  }
+  \node[th small,anchor=north] at (5.5,-0.75) {4 and 3 and 2 and 1 make 10, and that's as far as four pennies get at this pace};
+\end{tikzpicture}
+\end{thfigure}
