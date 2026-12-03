@@ -75,7 +75,7 @@ Contents
 
 25 Time, space and the toll                                                                          56
 
-26 What’s shown, what’s chosen, what’s argued                                                        67
+26 What’s shown, what’s chosen, what’s argued                                                        70
 
 
 1    Notation
@@ -2907,7 +2907,7 @@ one-to-one into Zt , so |Zt | ≥ |Zt−1 | + 1; with z ∈ Z0 , |ZT | ≥ T + 1
 with T + 3 states: a, b, c1 , . . . , cT +1 with z = c1 , F (a) = G(b) = c1 , F (b) = b, G(a) = a, and
 F (ck ) = G(ck ) = cmin(k+1,T +1) .
 (b) If G(a) ̸= a or F (b) ̸= b, Lemma 24.8 gives 2T + 3 states of RT . Otherwise, walking back
-as in Theorem 24.6, the states F k (a), 1 ≤ k ≤ T , are distinct and read 0, and likewise Gk (b).
+as in Theorem 25.25, the states F k (a), 1 ≤ k ≤ T , are distinct and read 0, and likewise Gk (b).
 Commuting gives G(F k a) = F k (Ga) = F k a and F (Gk b) = Gk b. If F i a = Gj b with i < T , then
 F moves this state to F i+1 a ̸= F i a and also holds it still, which is impossible; so i = T , and
 likewise j = T . If F T a =             ̸ GT b, the two chains give 2T zero states, and a, b give 2T + 2. If
@@ -3659,12 +3659,185 @@ sends two pairs to one. It runs (a) for n = 4, 8, 16 against the definition of t
 (b) for n ≤ 8, and runs networks of five and six comparators on every order of four keys and of
 nineteen and twenty-four on every order of eight.
 
-Argued in Chapter 22 of the book.
-
-
+Proposition 25.22 (Any graph). [shown] Play the game of Proposition 25.19 on G with S
+pennies towards a node v ∗ , and let N count the nodes that are not sources and from which v ∗
+can be reached, v ∗ among them.
 
                                                   66
-Remark 25.22 (Energy). Demaine, Lynch, Mirano and Tyagi charge an instruction the bits it
+  (i) A play that puts a penny on v ∗ takes at least 2N − S ticks.
+
+ (ii) A play that takes exactly 2N − S ticks places each of the N nodes once, places no other
+      node, and ends with S pennies on the board.
+
+(iii) A play within M marks is a play within any M ′ ≥ M , and a play with S pennies is a play
+      with any S ′ ≥ S. With no bound on M the game is the black pebble game without sliding,
+      and with M = 0 it is the reversible pebble game. So the fewest pennies that reach v ∗ within
+      M marks fall, as M grows, from the reversible price of v ∗ to its black price.
+
+ (iv) Let v1 , . . . , vN = v ∗ list the N nodes, each after its predecessors, and suppose that for every
+      j at most S − 1 of v1 , . . . , vj−1 are a predecessor of one of vj , . . . , vN . If S ≤ N , some
+      play reaches v ∗ in exactly 2N − S ticks.
+
+Proof. (i) A node holds a penny only after it is placed, and it is placed only while its predecessors
+are held. So along any path into v ∗ every node that is not a source is placed at least once:
+P ≥ N placements. The board ends with at most S pennies, so there are at least P − S removals,
+and T ≥ 2P − S ≥ 2N − S. (ii) Equality forces P = N and exactly P − S removals. (iii) is the
+definition of the game. (iv) Place the nodes in the order given. When vj is due and the board
+holds S pennies, one of them is a predecessor of none of vj , . . . , vN , since at most S − 1 are; lift
+it, for a mark if that is what it costs. Every node is placed once, the first S placements need no
+lift, and each later one needs exactly one: N + (N − S) ticks.
+
+Definition 25.23 (Trees and tables). [chosen] Th is the complete binary tree of height h, its 2h
+leaves each with a source as its only predecessor, the goal its root; it has 2h+1 − 1 nodes. The
+triangle Πh has the cells (r, i) with 0 ≤ r ≤ h and 0 ≤ i ≤ h − r; a cell of row 0 has a source
+as its only predecessor, and (r, i) with r ≥ 1 has the predecessors (r − 1, i) and (r − 1, i + 1);
+the goal is the top (h, 0), and there are (h + 1)(h + 2)/2 cells. The square Qn has the cells (i, j)
+with 0 ≤ i, j < n; the predecessors of (i, j) are (i − 1, j) and (i, j − 1) where they exist, and a
+source for (0, 0); the goal is (n − 1, n − 1).
+
+Proposition 25.24 (Folding). [shown]
+
+  (i) Send the root of Th to the top of Πh , and the two children of a node sent to (r, i) to (r − 1, i)
+      and (r − 1, i + 1). The image of a play on Th with S pennies, M marks and T ticks is,
+      once the moves that leave the image of the board unchanged are dropped, a play on Πh with
+      at most S pennies, M marks and T ticks, and it holds the top whenever the tree play holds
+      the root.
+
+ (ii) The cells (i, j) of Qn with i + j ≥ n − 1 are a copy of Πn−1 , and a play on Qn restricted to
+      them is a play on Πn−1 with no more pennies, marks or ticks.
+
+Proof. (i) The image of a board is no larger than the board. A placement on v with image c
+places c if c is not held; the predecessors of c are the images of the children of v, which are held.
+A removal of v lifts c if no other held node has the image c; if the removal of v was free the
+children of v are held, so the predecessors of c are held and the lift of c is free. Leaves go to row
+0. (ii) A cell with i + j ≥ n has i, j ≥ 1 and both its predecessors in the copy, and the cells with
+i + j = n − 1 are its row 0, which may be placed and lifted at any time in Πn−1 .
+
+Theorem 25.25 (The room a tree and a table take). [shown; the floors in (i) are Cook’s and
+the classical one for trees, and (iii) is cited] Let h ≥ 1 and n ≥ 2, and write N for the number of
+nodes of the graph in hand.
+
+
+
+                                                   67
+  (i) No play puts a penny on the top of Πh with h + 1 pennies, whatever its marks. Hence none
+      reaches the root of Th with h + 1, and none the last cell of Qn with n.
+
+ (ii) With no bound on the marks, Th and Πh are done with S pennies in exactly 2N − S ticks
+      for every h + 2 ≤ S ≤ N , and Qn for every n + 1 ≤ S ≤ N .
+
+(iii) Let g(1) = 0, g(∆) = 2 g(∆−1)+∆−2 + g(∆ − 1), so that g(2) = 1, g(3) = 5, g(4) = 133, and
+      let g −1 (x) be the least ∆ with g(∆) ≥ x. With no marks, the fewest pennies that leave the
+      root of Th alone on the board, and the fewest that leave the top of Πh alone, are h + g −1 (h);
+      and the fewest that reach the root of Th are h − 1 + g −1 (h + 1): that is h + 2 for h ≤ 4,
+      h + 3 for 5 ≤ h ≤ 132, and h + 4 from there to beyond 2136 .
+
+ (iv) If h + 2 pennies and M marks reach the root of Th , h ≥ 2, then h + 1 pennies and M
+      marks reach the root of Th−1 .
+
+  (v) So on a tree of height at most 132 no budget of marks saves more than one penny of room,
+      and on a tree of height at most 4 none saves any.
+
+Proof. (i) Call a path from row 0 to the top open when none of its cells holds a penny. Let t0 be
+the moment the top is first placed. At the start every path is open and after t0 none is; let t be
+the last moment before t0 at which some path is open. The move after t is a placement on a
+cell p0 that lies on every open path. It is in row 0: a cell above row 0 is placed only while its
+two predecessors are held, and a path through it runs through one of them. Let p0 , p1 , . . . , ph
+be a path open at t, with pj in row j. Write a cell (r, i) as the interval [i, i + r] of the row-0
+cells below it; its predecessors are the interval less its last point and the interval less its first.
+For 1 ≤ j ≤ h let qj be the predecessor of pj = [xj , yj ] other than pj−1 , and let Lj be the cells
+from qj straight down to row 0: the intervals [x, yj ] with x > xj if pj−1 = [xj , yj − 1], and the
+intervals [xj , y] with y < yj if pj−1 = [xj + 1, yj ]. The cells pi with i < j lie inside pj−1 and those
+with i ≥ j contain pj , so Lj misses the path; and for j < k the cells of Lj lie inside pj , so inside
+pk−1 , which Lk misses. The path Lj , pj , . . . , ph is closed after the placement and pj , . . . , ph hold
+nothing, so Lj holds a penny. That is h pennies on the Lj and one on p0 . With S = h + 1 the
+board is full and holds exactly these, and the top is not yet held, so there is a next move and it
+is not a placement. It is a removal, and removing p0 opens p0 , . . . , ph , while removing the one
+penny on Lj opens Lj , pj , . . . , ph : against the choice of t. The rest is Proposition 25.24.
+(ii) The floor is Proposition 25.22(i). For the play take part (iv) of it with the tree in post-order,
+the triangle row by row, and the square row by row. When a tree node is due, the earlier nodes
+still wanted are its two children and the left child of each ancestor it hangs below on the right,
+at most h + 1. When the cell (r, i) of the triangle is due they are (r − 1, i), . . . , (r − 1, h − r + 1)
+and (r, 0), . . . , (r, i − 1), at most h + 1. When the cell (i, j) of the square is due they are
+(i − 1, j), . . . , (i − 1, n − 1) and (i, 0), . . . , (i, j − 1), at most n.
+(iii) The first formula is Theorem 5.3 of Chan, Lauria, Nordström and Vinyals. Kráľovič’s Lemma
+4.3 says that leaving the root alone takes, on the tree one level taller, two pennies more than
+reaching the root; so reaching the root of Th takes (h + 1) + g −1 (h + 1) − 2.
+(iv) Let t0 be the moment the root is first placed and s < t0 the last moment at which the
+subtree of one of its two children held no penny; say it was the subtree of b. After s and before
+t0 neither subtree is empty. The moves made in the subtree of b between s and t0 are a play of
+Th−1 from the empty board to a board holding its root, each at the cost it had: whether a move
+is allowed, and whether a lift is free, depends only on the node and its two children. The play
+has no more marks than the whole, and the other subtree holds a penny throughout, so it never
+has more than h + 1.
+
+
+
+                                                    68
+(v) By (i) and Proposition 25.22(iii) the fewest pennies within M marks lie between h + 2 and
+the value in (iii).
+
+Proposition 25.26 (Deciding it for every graph). [cited] Given a graph of fan-in two with
+one sink and a number S, it is PSPACE-complete to decide whether S pennies and no marks
+leave the sink alone on the board (Chan, Lauria, Nordström and Vinyals, Theorem 3.2), and
+PSPACE-complete to decide whether S pennies reach the sink with no bound on the marks
+(Gilbert, Lengauer and Tarjan, as they cite it). For a given S, M and T a search of the boards,
+each with the marks spent so far, decides in finite time whether a play exists. The game with no
+marks is a case of the game with a budget of them, so a rule that worked out the fewest pennies
+for every graph and every budget in time polynomial in the size of the graph would put all of
+PSPACE in polynomial time.
+
+Remark 25.27 (What the search adds). The numbers in the chapter for trees and tables between
+the floor of room and the floor of time come from a search of the whole game, on boards taken
+up to exchanging the two children of a node for the trees. The check beside the chapter repeats
+it for trees to height 5, triangles to height 5 and squares to side 5, and confirms (i) and (ii) of
+Theorem 25.25 on them, (iii) for trees to height 5 and for the clean finish on triangles to height 4,
+and Proposition 25.22 on forty graphs drawn at random; larger searches run while writing gave
+the rows for height 6. The check also proves Proposition 25.22(i)–(iii) in Coq for every graph.
+No formula is offered here for the fewest ticks between the two floors. Komarath, Sarma and
+Sawlani show that with no marks the root of Th can be left alone in the least room in nO(log log n)
+steps, n the number of nodes, and in polynomially many with a fraction more room, and they
+list as open whether polynomially many are enough in the least room.
+
+Proposition 25.28 (The butterfly in rounded arithmetic). [shown] Let fl round to p ≥ 3 leading
+binary digits, ties to the even neighbour, and let B(a, b) = (fl(a + b), fl(a − b)) on pairs of positive
+numbers with exactly p digits, a with its leading digit in place e and b with its leading digit in
+place e − d.
+
+  (i) For d = 0, B sends at most two pairs to one, and it sends two to one only when a + b is
+      odd in units of the last place. Half the pairs have a + b even, so over the pairs it forgets
+      less than half a bit on average.
+
+ (ii) For d ≥ p + 2, B(a, b) = (a, a): all 2p−1 values of b go to one, and B forgets p − 1 bits, the
+      whole of b but its size.
+
+(iii) A map (x, y) 7→ (x + r(y), y) on a ring is a bijection for every function r. So a butterfly
+      written as steps of that form, with the rounding inside r, forgets nothing.
+
+Proof. (i) Take the last place of a and b as the unit, so 2p−1 ≤ a, b < 2p . Then |a − b| < 2p−1 is
+kept exactly, and 2p ≤ a + b < 2p+1 has p + 1 digits: an even sum is kept exactly, and an odd
+sum goes to the multiple of 4 beside it, the same for 4k − 1 and 4k + 1. The difference and the
+rounded sum give the sum back up to that choice, and the sum and the difference give a and
+b. The sum is even for exactly half the pairs, and some pair with an odd sum has no partner
+inside the range. (ii) Here b < 2e−d+1 ≤ 2e−p−1 , which is a quarter of the gap from a to the next
+number above it and at most half the gap to the next below. So both a + b and a − b round to
+a. (iii) The inverse is (u, y) 7→ (u − r(y), y).
+
+Remark 25.29. Calderbank, Daubechies, Sweldens and Yeo use (iii) to make wavelet transforms
+that send whole numbers to whole numbers and can be undone exactly; a turn of the plane is
+three such steps. The check beside the chapter counts the outputs of B for p = 3, . . . , 8: (i) and
+(ii) hold, the bits forgotten rise with d from d = 1 to d = p + 2, and for p = 4 the 64 pairs go to
+
+
+                                                  69
+52, 56, 32, 20, 13, 9 and then 8 outputs for d = 0, 1, 2, . . . . It also runs a turn written as three
+rounded steps on every pair of six-bit numbers and gets every pair back. Under the halving rule
+(Definition 6.8) a transform in rounded arithmetic therefore owes, for each butterfly, between
+nothing and p − 1 bits according to the numbers that meet in it, and nothing at all when its
+butterflies are written as in (iii).
+
+Argued in Chapter 22 of the book.
+Remark 25.30 (Energy). Demaine, Lynch, Mirano and Tyagi charge an instruction the bits it
 destroys. A merge on the strip forgets one register of w bits, so a chain of N steps in S registers
 destroys at least w times the marks of Theorem 25.7 or, at Turing’s pace, of Theorem 25.12,
 and at a pace between the two the fewest marks M with Tmin (N, S, M ) within the time allowed,
@@ -3694,11 +3867,11 @@ move.
  (a) The readings rA ∨ rB (either box up) and rA ∧ rB (both up) never fall, and the pair’s price
      list obeys the toll for each.
 
- (b) A run from a state with both boxes down to a state with both up costs at least 2.
+  (b) A run from a state with both boxes down to a state with both up costs at least 2.
 
- (c) The reading rA ∧ ¬rB (the first up and the second down) falls whenever the first box is
-     up and the second machine raises its box. With such a step, it violates clause (i) of
-     Definition 3.2.
+  (c) The reading rA ∧ ¬rB (the first up and the second down) falls whenever the first box is
+      up and the second machine raises its box. With such a step, it violates clause (i) of
+      Definition 3.2.
 
 Proof. (a) A move changes one coordinate, whose box never falls, so neither reading falls. If
 either reading is raised by a move, the box of the machine that move belongs to is raised, and
@@ -3708,7 +3881,10 @@ a raising step of B at t takes the reading from yes to no.
 
 Argued in Chapter 23 of the book.
 
-Proposition 26.3 (Branching steps on a finite yes side). [shown] Let → be a relation on S (a
+
+
+                                                  70
+Proposition 26.3 (Branching steps on a finite yes side). [shown] Let → be a relation on S (a
 state may have several next states). Let Y be the finite set of states where the box is up, with
 every y ∈ Y having at least one next state and every next state of y ∈ Y in Y , and let some
 s∈/ Y have a next state in Y . Then two distinct states of Y ∪ {s} have a common next state.
@@ -3716,9 +3892,7 @@ s∈/ Y have a next state in Y . Then two distinct states of Y ∪ {s} have a co
 Proof. Choose one next state in Y for each of the |Y | + 1 states of Y ∪ {s}; two choices
 coincide.
 
-
-                                                  67
-Argued in Chapter 23 of the book.
+Argued in Chapter 23 of the book.
 
 Theorem 26.4 (A branching run after the raise). [shown] Let x0 , x1 , . . . be a run of a relation
 → on any set S (xn → xn+1 for every n), and let k ≥ 1 with the box down at xk−1 and up at
@@ -3766,16 +3940,15 @@ starts with g(x, o) = m∗ for every (x, o) ∈ J. Then h is one-to-one on J, so
 on at least |J| states. In particular, if J = P × A, the outside lands on at least |P | · |A| states,
 |P | times the |A| it could be in before; for |P | = 2 that is twice, one bit.
 
-Proof. If h(x, o) = h(x′ , o′ ) for two different starts in J, then G(x, o) = (m∗ , h(x, o)) = G(x′ , o′ ).
+                                                 71
+Proof. If h(x, o) = h(x′ , o′ ) for two different starts in J, then G(x, o) = (m∗ , h(x, o)) = G(x′ , o′ ).
 
 
 Argued in Chapters 0 and 23 of the book.
 Remark 26.9 (What follows from it). [shown, given the thesis, by the results cited; the collapse
 sentence cited (Carlesso and five coauthors)] By Proposition 24.3, and for quantum steps
 Proposition 24.4(c), on finitely many states such a step cannot raise a reading that stays, so a
-
-                                                   68
-reading raised and kept for good needs an unending supply of states outside the ones that carry
+reading raised and kept for good needs an unending supply of states outside the ones that carry
 it. Where the whole step is one-to-one, Proposition 26.8 gives the size of that room. Where the
 room is taken from a heat bath under the conditions of Theorem 23.2, it costs at least kB T per
 natural unit of the memory’s entropy lost, on average. What would contradict the thesis is a
@@ -3820,7 +3993,9 @@ for every x, n. Let A = {x : ∃n r(f n (ι(x))) = yes}.
 Proof. (a) At round m, run each x < m for m steps and list x if its box is up. If x ∈ A with the
 box up at step n, it is up at every later step, so x is listed at round max(n, x) + 1; only elements
 of A are listed. (b) Given a listing program, let the state hold an input and a search of the list
-for it; on finding it the machine steps from its stopped state to itself forever, and the box reads
+
+                                                   72
+for it; on finding it the machine steps from its stopped state to itself forever, and the box reads
 whether it has stopped, which nothing turns off. (c) follows from (a). (d) If a program listed
 the programs that never stop, running it beside the search for a stop would decide for every
 program whether it stops, which no program does.
@@ -3828,9 +4003,7 @@ program whether it stops, which no program does.
 Argued in Chapter 23 of the book.
 
 
-
-                                                 69
-The blindfold
+The blindfold
 
 Proposition 26.13 (Turing’s model makes no mark hold). [shown] For finite sets Q of states
 and Σ of symbols, a table is any map t : Q × Σ → Q × Σ × {L, R}. For every table t, every (q, a)
@@ -3874,7 +4047,8 @@ starts {(s, no) : s ∈ S}. Then:
 So (S, I, δ) is what remains of a Thiele machine when its box is covered by the window π and
 the price of every move, settling included, is set to 0.
 
-Proof. (a) β never goes from yes to no; from (s0 , no) the run τ is nonempty and its last step
+                                                   73
+Proof. (a) β never goes from yes to no; from (s0 , no) the run τ is nonempty and its last step
 lands on x, so the box is up at the end; every move costs 1. (b) By induction on τ ′ . (c) By
 inspection.
 
@@ -3882,11 +4056,10 @@ Remark 26.17 (The direction). [belief] Settling is what computing is, and every 
 its shadow: a Thiele machine with its record covered and the price of settling set to zero.
 Theorem 26.16 shows the second half; the first is the author’s conviction.
 
-                                                   70
-Argued in Chapter 23 of the book.
+Argued in Chapter 23 of the book.
 
 
 
 
-                                    71
+                                             74
 

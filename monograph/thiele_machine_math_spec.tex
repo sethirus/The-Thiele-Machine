@@ -4115,6 +4115,184 @@ $n=4,8,16$ against the definition of the transform, counts (b) for $n\le8$, and 
 comparators on every order of four keys and of nineteen and twenty-four on every order of eight.
 \end{remark}
 
+\begin{proposition}[Any graph]\label{spec:anygraph} \kind{shown}
+Play the game of Proposition~\ref{spec:projection} on $G$ with $S$ pennies towards a node $v^*$, and let $N$
+count the nodes that are not sources and from which $v^*$ can be reached, $v^*$ among them.
+\begin{enumerate}
+\item[(i)] A play that puts a penny on $v^*$ takes at least $2N-S$ ticks.
+\item[(ii)] A play that takes exactly $2N-S$ ticks places each of the $N$ nodes once, places no other node,
+and ends with $S$ pennies on the board.
+\item[(iii)] A play within $M$ marks is a play within any $M'\ge M$, and a play with $S$ pennies is a play
+with any $S'\ge S$. With no bound on $M$ the game is the black pebble game without sliding, and with $M=0$
+it is the reversible pebble game. So the fewest pennies that reach $v^*$ within $M$ marks fall, as $M$ grows,
+from the reversible price of $v^*$ to its black price.
+\item[(iv)] Let $v_1,\dots,v_N=v^*$ list the $N$ nodes, each after its predecessors, and suppose that for
+every $j$ at most $S-1$ of $v_1,\dots,v_{j-1}$ are a predecessor of one of $v_j,\dots,v_N$. If $S\le N$,
+some play reaches $v^*$ in exactly $2N-S$ ticks.
+\end{enumerate}
+\end{proposition}
+
+\begin{proof}
+(i) A node holds a penny only after it is placed, and it is placed only while its predecessors are held.
+So along any path into $v^*$ every node that is not a source is placed at least once: $P\ge N$ placements.
+The board ends with at most $S$ pennies, so there are at least $P-S$ removals, and $T\ge 2P-S\ge 2N-S$.
+(ii) Equality forces $P=N$ and exactly $P-S$ removals. (iii) is the definition of the game.
+(iv) Place the nodes in the order given. When $v_j$ is due and the board holds $S$ pennies, one of them is
+a predecessor of none of $v_j,\dots,v_N$, since at most $S-1$ are; lift it, for a mark if that is what it
+costs. Every node is placed once, the first $S$ placements need no lift, and each later one needs exactly
+one: $N+(N-S)$ ticks.
+\end{proof}
+
+\begin{definition}[Trees and tables]\label{spec:tree-table} \kind{chosen}
+$T_h$ is the complete binary tree of height $h$, its $2^h$ leaves each with a source as its only
+predecessor, the goal its root; it has $2^{h+1}-1$ nodes. The triangle $\Pi_h$ has the cells $(r,i)$ with
+$0\le r\le h$ and $0\le i\le h-r$; a cell of row 0 has a source as its only predecessor, and $(r,i)$ with
+$r\ge1$ has the predecessors $(r-1,i)$ and $(r-1,i+1)$; the goal is the top $(h,0)$, and there are
+$(h+1)(h+2)/2$ cells. The square $Q_n$ has the cells $(i,j)$ with $0\le i,j<n$; the predecessors of $(i,j)$
+are $(i-1,j)$ and $(i,j-1)$ where they exist, and a source for $(0,0)$; the goal is $(n-1,n-1)$.
+\end{definition}
+
+\begin{proposition}[Folding]\label{spec:fold} \kind{shown}
+\begin{enumerate}
+\item[(i)] Send the root of $T_h$ to the top of $\Pi_h$, and the two children of a node sent to $(r,i)$ to
+$(r-1,i)$ and $(r-1,i+1)$. The image of a play on $T_h$ with $S$ pennies, $M$ marks and $T$ ticks is, once
+the moves that leave the image of the board unchanged are dropped, a play on $\Pi_h$ with at most $S$
+pennies, $M$ marks and $T$ ticks, and it holds the top whenever the tree play holds the root.
+\item[(ii)] The cells $(i,j)$ of $Q_n$ with $i+j\ge n-1$ are a copy of $\Pi_{n-1}$, and a play on $Q_n$
+restricted to them is a play on $\Pi_{n-1}$ with no more pennies, marks or ticks.
+\end{enumerate}
+\end{proposition}
+
+\begin{proof}
+(i) The image of a board is no larger than the board. A placement on $v$ with image $c$ places $c$ if $c$
+is not held; the predecessors of $c$ are the images of the children of $v$, which are held. A removal of
+$v$ lifts $c$ if no other held node has the image $c$; if the removal of $v$ was free the children of $v$
+are held, so the predecessors of $c$ are held and the lift of $c$ is free. Leaves go to row 0.
+(ii) A cell with $i+j\ge n$ has $i,j\ge1$ and both its predecessors in the copy, and the cells with
+$i+j=n-1$ are its row 0, which may be placed and lifted at any time in $\Pi_{n-1}$.
+\end{proof}
+
+\begin{theorem}[The room a tree and a table take]\label{spec:room}
+\kind{shown; the floors in (i) are Cook's and the classical one for trees, and (iii) is cited}
+Let $h\ge1$ and $n\ge2$, and write $N$ for the number of nodes of the graph in hand.
+\begin{enumerate}
+\item[(i)] No play puts a penny on the top of $\Pi_h$ with $h+1$ pennies, whatever its marks. Hence none
+reaches the root of $T_h$ with $h+1$, and none the last cell of $Q_n$ with $n$.
+\item[(ii)] With no bound on the marks, $T_h$ and $\Pi_h$ are done with $S$ pennies in exactly $2N-S$ ticks
+for every $h+2\le S\le N$, and $Q_n$ for every $n+1\le S\le N$.
+\item[(iii)] Let $g(1)=0$, $g(\Delta)=2^{\,g(\Delta-1)+\Delta-2}+g(\Delta-1)$, so that $g(2)=1$, $g(3)=5$,
+$g(4)=133$, and let $g^{-1}(x)$ be the least $\Delta$ with $g(\Delta)\ge x$. With no marks, the fewest
+pennies that leave the root of $T_h$ alone on the board, and the fewest that leave the top of $\Pi_h$
+alone, are $h+g^{-1}(h)$; and the fewest that reach the root of $T_h$ are $h-1+g^{-1}(h+1)$: that is $h+2$
+for $h\le4$, $h+3$ for $5\le h\le132$, and $h+4$ from there to beyond $2^{136}$.
+\item[(iv)] If $h+2$ pennies and $M$ marks reach the root of $T_h$, $h\ge2$, then $h+1$ pennies and $M$ marks
+reach the root of $T_{h-1}$.
+\item[(v)] So on a tree of height at most 132 no budget of marks saves more than one penny of room, and on a
+tree of height at most 4 none saves any.
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+(i) Call a path from row 0 to the top open when none of its cells holds a penny. Let $t_0$ be the moment
+the top is first placed. At the start every path is open and after $t_0$ none is; let $t$ be the last
+moment before $t_0$ at which some path is open. The move after $t$ is a placement on a cell $p_0$ that
+lies on every open path. It is in row 0: a cell above row 0 is placed only while its two predecessors are
+held, and a path through it runs through one of them. Let $p_0,p_1,\dots,p_h$ be a path open at $t$, with
+$p_j$ in row $j$. Write a cell $(r,i)$ as the interval $[i,i+r]$ of the row-0 cells below it; its
+predecessors are the interval less its last point and the interval less its first. For $1\le j\le h$ let
+$q_j$ be the predecessor of $p_j=[x_j,y_j]$ other than $p_{j-1}$, and let $L_j$ be the cells from $q_j$
+straight down to row 0: the intervals $[x,y_j]$ with $x>x_j$ if $p_{j-1}=[x_j,y_j-1]$, and the intervals
+$[x_j,y]$ with $y<y_j$ if $p_{j-1}=[x_j+1,y_j]$. The cells $p_i$ with $i<j$ lie inside $p_{j-1}$ and those
+with $i\ge j$ contain $p_j$, so $L_j$ misses the path; and for $j<k$ the cells of $L_j$ lie inside $p_j$,
+so inside $p_{k-1}$, which $L_k$ misses. The path $L_j,p_j,\dots,p_h$ is closed after the placement and
+$p_j,\dots,p_h$ hold nothing, so $L_j$ holds a penny. That is $h$ pennies on the $L_j$ and one on $p_0$.
+With $S=h+1$ the board is full and holds exactly these, and the top is not yet held, so there is a next
+move and it is not a placement. It is a removal, and removing $p_0$ opens $p_0,\dots,p_h$, while removing
+the one penny on $L_j$ opens $L_j,p_j,\dots,p_h$: against the choice of $t$. The rest is
+Proposition~\ref{spec:fold}.
+
+(ii) The floor is Proposition~\ref{spec:anygraph}(i). For the play take part (iv) of it with the tree in
+post-order, the triangle row by row, and the square row by row. When a tree node is due, the earlier nodes
+still wanted are its two children and the left child of each ancestor it hangs below on the right, at most
+$h+1$. When the cell $(r,i)$ of the triangle is due they are $(r-1,i),\dots,(r-1,h-r+1)$ and
+$(r,0),\dots,(r,i-1)$, at most $h+1$. When the cell $(i,j)$ of the square is due they are
+$(i-1,j),\dots,(i-1,n-1)$ and $(i,0),\dots,(i,j-1)$, at most $n$.
+
+(iii) The first formula is Theorem 5.3 of Chan, Lauria, Nordstr\"om and Vinyals. Kr\'a\v{l}ovi\v{c}'s
+Lemma 4.3 says that leaving the root alone takes, on the tree one level taller, two pennies more than
+reaching the root; so reaching the root of $T_h$ takes $(h+1)+g^{-1}(h+1)-2$.
+
+(iv) Let $t_0$ be the moment the root is first placed and $s<t_0$ the last moment at which the subtree of
+one of its two children held no penny; say it was the subtree of $b$. After $s$ and before $t_0$ neither
+subtree is empty. The moves made in the subtree of $b$ between $s$ and $t_0$ are a play of $T_{h-1}$ from
+the empty board to a board holding its root, each at the cost it had: whether a move is allowed, and
+whether a lift is free, depends only on the node and its two children. The play has no more marks than the
+whole, and the other subtree holds a penny throughout, so it never has more than $h+1$.
+
+(v) By (i) and Proposition~\ref{spec:anygraph}(iii) the fewest pennies within $M$ marks lie between $h+2$
+and the value in (iii).
+\end{proof}
+
+\begin{proposition}[Deciding it for every graph]\label{spec:hard} \kind{cited}
+Given a graph of fan-in two with one sink and a number $S$, it is PSPACE-complete to decide whether $S$
+pennies and no marks leave the sink alone on the board (Chan, Lauria, Nordstr\"om and Vinyals, Theorem 3.2),
+and PSPACE-complete to decide whether $S$ pennies reach the sink with no bound on the marks (Gilbert,
+Lengauer and Tarjan, as they cite it). For a given $S$, $M$ and $T$ a search of the boards, each with the
+marks spent so far, decides in finite time whether a play exists. The game with no marks is a case of the
+game with a budget of them, so a rule that worked out the fewest pennies for every graph and every budget in
+time polynomial in the size of the graph would put all of PSPACE in polynomial time.
+\end{proposition}
+
+\begin{remark}[What the search adds]\label{spec:wide-numbers}
+The numbers in the chapter for trees and tables between the floor of room and the floor of time come from a
+search of the whole game, on boards taken up to exchanging the two children of a node for the trees. The
+check beside the chapter repeats it for trees to height 5, triangles to height 5 and squares to side 5, and
+confirms (i) and (ii) of Theorem~\ref{spec:room} on them, (iii) for trees to height 5 and for the clean
+finish on triangles to height 4, and Proposition~\ref{spec:anygraph} on forty graphs drawn at random; larger
+searches run while writing gave the rows for height 6. The check also proves
+Proposition~\ref{spec:anygraph}(i)--(iii) in Coq for every graph. No formula is offered here for the fewest
+ticks between the two floors. Komarath, Sarma and Sawlani show that with no marks the root of $T_h$ can be
+left alone in the least room in $n^{O(\log\log n)}$ steps, $n$ the number of nodes, and in polynomially many
+with a fraction more room, and they list as open whether polynomially many are enough in the least room.
+\end{remark}
+
+\begin{proposition}[The butterfly in rounded arithmetic]\label{spec:rounding} \kind{shown}
+Let $\mathrm{fl}$ round to $p\ge3$ leading binary digits, ties to the even neighbour, and let
+$B(a,b)=(\mathrm{fl}(a+b),\mathrm{fl}(a-b))$ on pairs of positive numbers with exactly $p$ digits, $a$ with
+its leading digit in place $e$ and $b$ with its leading digit in place $e-d$.
+\begin{enumerate}
+\item[(i)] For $d=0$, $B$ sends at most two pairs to one, and it sends two to one only when $a+b$ is odd in
+units of the last place. Half the pairs have $a+b$ even, so over the pairs it forgets less than half a bit
+on average.
+\item[(ii)] For $d\ge p+2$, $B(a,b)=(a,a)$: all $2^{p-1}$ values of $b$ go to one, and $B$ forgets $p-1$
+bits, the whole of $b$ but its size.
+\item[(iii)] A map $(x,y)\mapsto(x+r(y),y)$ on a ring is a bijection for every function $r$. So a butterfly
+written as steps of that form, with the rounding inside $r$, forgets nothing.
+\end{enumerate}
+\end{proposition}
+
+\begin{proof}
+(i) Take the last place of $a$ and $b$ as the unit, so $2^{p-1}\le a,b<2^p$. Then $|a-b|<2^{p-1}$ is kept
+exactly, and $2^p\le a+b<2^{p+1}$ has $p+1$ digits: an even sum is kept exactly, and an odd sum goes to the
+multiple of 4 beside it, the same for $4k-1$ and $4k+1$. The difference and the rounded sum give the sum
+back up to that choice, and the sum and the difference give $a$ and $b$. The sum is even for exactly half
+the pairs, and some pair with an odd sum has no partner inside the range.
+(ii) Here $b<2^{e-d+1}\le2^{e-p-1}$, which is a quarter of the gap from $a$ to the next number above it and
+at most half the gap to the next below. So both $a+b$ and $a-b$ round to $a$.
+(iii) The inverse is $(u,y)\mapsto(u-r(y),y)$.
+\end{proof}
+
+\begin{remark}\label{spec:rounding-reading}
+Calderbank, Daubechies, Sweldens and Yeo use (iii) to make wavelet transforms that send whole numbers to
+whole numbers and can be undone exactly; a turn of the plane is three such steps. The check beside the
+chapter counts the outputs of $B$ for $p=3,\dots,8$: (i) and (ii) hold, the bits forgotten rise with $d$
+from $d=1$ to $d=p+2$, and for $p=4$ the 64 pairs go to 52, 56, 32, 20, 13, 9 and then 8 outputs for
+$d=0,1,2,\dots$. It also runs a turn written as three rounded steps on every pair of six-bit numbers and
+gets every pair back. Under the halving rule (Definition~\ref{spec:halving}) a transform in rounded
+arithmetic therefore owes, for each butterfly, between nothing and $p-1$ bits according to the numbers that
+meet in it, and nothing at all when its butterflies are written as in (iii).
+\end{remark}
+
 \argued{sec:toll-time-space}
 
 \begin{remark}[Energy]\label{spec:energy}

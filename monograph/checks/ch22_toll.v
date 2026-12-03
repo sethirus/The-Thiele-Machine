@@ -5086,6 +5086,182 @@ Example the_first_price_lists :
 Proof. repeat split; vm_compute; reflexivity. Qed.
 
 (* ------------------------------------------------------------------ *)
+(* Part 19. Any graph: two ticks a node.                               *)
+(* The game of Part 16 on any finite directed acyclic graph.  A play   *)
+(* that reaches a goal places every stored node the goal is computed   *)
+(* from, so twice their number is at most the ticks plus the pebbles.  *)
+(* At that pace each of them is placed once, nothing else is placed,   *)
+(* and the board is full when the play stops.                          *)
+(* ------------------------------------------------------------------ *)
+
+Section AnyGraph.
+
+Variable preds : nat -> list nat.
+
+(* [needs v w]: w is v, or a stored node that v is computed from. *)
+Inductive needs : nat -> nat -> Prop :=
+| needs_self : forall v, preds v <> [] -> needs v v
+| needs_step : forall v u w, In u (preds v) -> needs u w -> needs v w.
+
+Fixpoint placed (ms : list move) : list nat :=
+  match ms with
+  | [] => []
+  | Place v :: ms' => v :: placed ms'
+  | _ :: ms' => placed ms'
+  end.
+
+Lemma placed_app : forall ms1 ms2, placed (ms1 ++ ms2) = placed ms1 ++ placed ms2.
+Proof.
+  induction ms1 as [|m ms1 IH]; intros ms2; simpl; [reflexivity|].
+  destruct m; simpl; rewrite ?IH; reflexivity.
+Qed.
+
+Lemma del_length_nodup : forall v C, NoDup C -> In v C -> S (length (del v C)) = length C.
+Proof.
+  intros v C H; induction H as [|x l Hx Hl IH]; intros Hin; [destruct Hin|].
+  unfold del; simpl. destruct (x =? v) eqn:E; simpl.
+  - apply Nat.eqb_eq in E; subst x. fold (del v l). rewrite del_notin; auto.
+  - apply Nat.eqb_neq in E. destruct Hin as [->|Hin]; [congruence|].
+    fold (del v l). rewrite IH; auto.
+Qed.
+
+Lemma del_length_le : forall v C, length (del v C) <= length C.
+Proof. intros v C; unfold del; induction C as [|x l IH]; simpl; [lia|]. destruct (negb (x =? v)); simpl; lia. Qed.
+
+(* Each placement adds a pebble and each removal takes one away. *)
+Lemma gplay_counts : forall sp C ms M C', gplay preds sp C ms M C' -> NoDup C ->
+  length C' + length ms = length C + 2 * length (placed ms).
+Proof.
+  intros sp C ms M C' H; induction H as [C|C m C1 w ms M C2 Hm Hp IH]; intros HC; [simpl; lia|].
+  specialize (IH (gmstep_nodup _ _ _ _ _ _ Hm HC)).
+  destruct Hm as [C v Hns Hn Hcov Hl|C v Hin Hcov|C v Hin Hex]; simpl in *.
+  - lia.
+  - pose proof (del_length_nodup v C HC Hin). lia.
+  - pose proof (del_length_nodup v C HC Hin). lia.
+Qed.
+
+Lemma gplay_within : forall sp C ms M C', gplay preds sp C ms M C' ->
+  length C <= sp -> length C' <= sp.
+Proof.
+  intros sp C ms M C' H; induction H as [C|C m C1 w ms M C2 Hm Hp IH]; intros HC; [assumption|].
+  apply IH. destruct Hm as [C v Hns Hn Hcov Hl|C v Hin Hcov|C v Hin Hex]; simpl.
+  - lia.
+  - pose proof (del_length_le v C); lia.
+  - pose proof (del_length_le v C); lia.
+Qed.
+
+(* A node on the board was there at the start or was placed, and when it
+   was placed everything it is computed from was held. *)
+Lemma gplay_held : forall sp C ms M C' v, gplay preds sp C ms M C' -> In v C' ->
+  In v C \/
+  (In v (placed ms) /\
+   exists ms1 ms2 M1 C1, ms = ms1 ++ ms2 /\ gplay preds sp C ms1 M1 C1 /\
+     forall u, In u (preds v) -> covered preds C1 u).
+Proof.
+  intros sp C ms M C' v H; induction H as [C|C m C1 w ms M C2 Hm Hp IH]; intros Hin; [left; assumption|].
+  destruct (IH Hin) as [H1|[Hpl [ms1 [ms2 [M1 [C3 [-> [P Hc]]]]]]]].
+  - destruct Hm as [C x Hns Hn Hcov Hl|C x Hin' Hcov|C x Hin' Hex].
+    + destruct H1 as [->|H1]; [|left; assumption].
+      right; split; [simpl; left; reflexivity|].
+      exists [], (Place v :: ms), 0, C; repeat split; [constructor|assumption].
+    + left; apply in_del in H1; tauto.
+    + left; apply in_del in H1; tauto.
+  - right; split.
+    + destruct m; simpl; auto.
+    + exists (m :: ms1), ms2, (w + M1), C3; repeat split; [econstructor; eassumption|assumption].
+Qed.
+
+Lemma gvisits_placed : forall sp ms v, gvisits preds sp ms v -> In v (placed ms).
+Proof.
+  intros sp ms v [ms1 [ms2 [M1 [C1 [-> [P Hin]]]]]].
+  destruct (gplay_held _ _ _ _ _ _ P Hin) as [[]|[Hpl _]].
+  rewrite placed_app; apply in_or_app; left; assumption.
+Qed.
+
+(* What a visited node is computed from was visited before it. *)
+Lemma gvisits_input : forall sp ms v u, gvisits preds sp ms v ->
+  In u (preds v) -> preds u <> [] -> gvisits preds sp ms u.
+Proof.
+  intros sp ms v u [ms1 [ms2 [M1 [C1 [-> [P Hin]]]]]] Hu Hns.
+  destruct (gplay_held _ _ _ _ _ _ P Hin) as [[]|[_ [ma [mb [Ma [Ca [-> [Pa Hc]]]]]]]].
+  exists ma, (mb ++ ms2), Ma, Ca; repeat split; [rewrite app_assoc; reflexivity|assumption|].
+  destruct (Hc u Hu) as [E|E]; [contradiction|assumption].
+Qed.
+
+Lemma needs_stored : forall v w, needs v w -> preds v <> [].
+Proof. intros v w H; destruct H as [v Hv|v u w Hu _]; [assumption|intros E; rewrite E in Hu; destruct Hu]. Qed.
+
+Lemma gvisits_needs : forall sp ms v w, needs v w -> gvisits preds sp ms v -> gvisits preds sp ms w.
+Proof.
+  intros sp ms v w H; induction H as [v Hv|v u w Hu Hn IH]; intros Hv'; [assumption|].
+  apply IH. eapply gvisits_input; [eassumption|assumption|eapply needs_stored; eassumption].
+Qed.
+
+(* The time floor on any graph: a play that reaches the goal takes at
+   least two ticks for every node the goal needs, less the pebbles. *)
+Theorem any_graph_takes_two_ticks_a_node : forall sp ms M C' goal need,
+  gplay preds sp [] ms M C' -> gvisits preds sp ms goal -> NoDup need ->
+  (forall w, In w need -> needs goal w) ->
+  2 * length need <= length ms + sp.
+Proof.
+  intros sp ms M C' goal need P Hg Hnd Hall.
+  assert (Hincl : incl need (placed ms)).
+  { intros w Hw. eapply gvisits_placed, gvisits_needs; [apply Hall; exact Hw|exact Hg]. }
+  pose proof (NoDup_incl_length Hnd Hincl) as Hlen.
+  pose proof (gplay_counts _ _ _ _ _ P (NoDup_nil _)) as Hc. simpl in Hc.
+  pose proof (gplay_within _ _ _ _ _ P ltac:(simpl; lia)) as Hw.
+  lia.
+Qed.
+
+(* At that pace nothing is placed twice, nothing is placed that the goal
+   does not need, and the board is full at the end. *)
+Theorem at_the_fastest_pace_every_node_is_placed_once : forall sp ms M C' goal need,
+  gplay preds sp [] ms M C' -> gvisits preds sp ms goal -> NoDup need ->
+  (forall w, In w need -> needs goal w) ->
+  length ms + sp = 2 * length need ->
+  NoDup (placed ms) /\ incl (placed ms) need /\ length C' = sp.
+Proof.
+  intros sp ms M C' goal need P Hg Hnd Hall Heq.
+  assert (Hincl : incl need (placed ms)).
+  { intros w Hw. eapply gvisits_placed, gvisits_needs; [apply Hall; exact Hw|exact Hg]. }
+  pose proof (NoDup_incl_length Hnd Hincl) as Hlen.
+  pose proof (gplay_counts _ _ _ _ _ P (NoDup_nil _)) as Hc. simpl in Hc.
+  pose proof (gplay_within _ _ _ _ _ P ltac:(simpl; lia)) as Hw.
+  assert (Hle : length (placed ms) <= length need) by lia.
+  repeat split.
+  - eapply NoDup_incl_NoDup; eassumption.
+  - apply NoDup_length_incl; assumption.
+  - lia.
+Qed.
+
+(* A budget of marks is only a ceiling: a play within one budget is a
+   play within every larger one, and with no ceiling the game is the
+   ordinary pebble game, with a ceiling of nought the reversible one. *)
+Definition greaches (sp M : nat) (goal : nat) : Prop :=
+  exists ms M0 C', gplay preds sp [] ms M0 C' /\ M0 <= M /\ In goal C'.
+
+Theorem more_marks_never_hurt : forall sp M M' goal, M <= M' ->
+  greaches sp M goal -> greaches sp M' goal.
+Proof.
+  intros sp M M' goal HM [ms [M0 [C' [P [H0 Hin]]]]]; exists ms, M0, C'; repeat split; [assumption|lia|assumption].
+Qed.
+
+Lemma gmstep_more_room : forall sp sp' C m C1 w, sp <= sp' ->
+  gmstep preds sp C m C1 w -> gmstep preds sp' C m C1 w.
+Proof.
+  intros sp sp' C m C1 w Hs H; destruct H; [apply gmstep_place; auto; lia|apply gmstep_unplace; auto|apply gmstep_merge; auto].
+Qed.
+
+Theorem more_pennies_never_hurt : forall sp sp' M goal, sp <= sp' ->
+  greaches sp M goal -> greaches sp' M goal.
+Proof.
+  intros sp sp' M goal Hs [ms [M0 [C' [P [H0 Hin]]]]]; exists ms, M0, C'; repeat split; [|assumption|assumption].
+  clear H0 Hin; induction P; [constructor|econstructor; [eapply gmstep_more_room; eassumption|assumption]].
+Qed.
+
+End AnyGraph.
+
+(* ------------------------------------------------------------------ *)
 (* Assumption audit.                                                   *)
 (* ------------------------------------------------------------------ *)
 
@@ -5166,3 +5342,7 @@ Print Assumptions the_cheap_prices_are_the_wall_at_pace_two.
 Print Assumptions a_clean_finish_pays_its_own_prices.
 Print Assumptions a_clean_finish_has_its_own_wall.
 Print Assumptions the_first_price_lists.
+Print Assumptions any_graph_takes_two_ticks_a_node.
+Print Assumptions at_the_fastest_pace_every_node_is_placed_once.
+Print Assumptions more_marks_never_hurt.
+Print Assumptions more_pennies_never_hurt.
