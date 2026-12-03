@@ -4784,10 +4784,161 @@ lands on $x$, so the box is up at the end; every move costs $1$. (b) By inductio
 inspection.
 \end{proof}
 
-\begin{remark}[The direction]\label{spec:direction} \kind{belief}
-Settling is what computing is, and every computer is its shadow: a Thiele machine with its record covered and the
-price of settling set to zero. Theorem~\ref{spec:blindfold} shows the second half; the first is the author's conviction.
+\argued{sec:shown-chosen}
+
+\subsection*{What a run computes}
+
+Throughout, $(S,I,\step)$ is any machine, with no condition on $S$ or $I$. Write $s\rightsquigarrow t$ when
+$t=\run(\tau,s)$ for some list of moves $\tau$, the empty list included.
+
+\begin{definition}[A question, kept and open]\label{spec:kept} \kind{chosen}
+A \emph{question} is a subset $Q\subseteq S$; its answer at $s$ is whether $s\in Q$. The answer is
+\emph{kept} at $s$ when $t\in Q\Leftrightarrow s\in Q$ for every $t$ with $s\rightsquigarrow t$, and
+\emph{open} at $s$ when some $t$ with $s\rightsquigarrow t$ has $t\in Q\not\Leftrightarrow s\in Q$.
+Write $K(s)$ for the set of questions kept at $s$.
+\end{definition}
+
+\begin{theorem}[What a run settles]\label{spec:settles} \kind{shown}
+For every machine $(S,I,\step)$:
+\begin{enumerate}[label=(\alph*)]
+\item (kept never goes back) $K(s)\subseteq K(\step(s,i))$ for every $s$ and $i$;
+\item $Q\in K(s)$ exactly when any two looks from $s$ on agree: $t\in Q\Leftrightarrow u\in Q$ whenever
+$s\rightsquigarrow t$ and $s\rightsquigarrow u$;
+\item if $s\rightsquigarrow t$, then $K(t)\subseteq K(s)$ exactly when $t\rightsquigarrow s$; and some
+question open at $s$ is kept at $t$ exactly when $t\not\rightsquigarrow s$. In particular the move $i$ at
+$s$ settles a question that was open exactly when there is no way back from $\step(s,i)$ to $s$;
+\item (any record) if a reading $\rd:S\to(R,\le)$ into a preorder satisfies clause (i) of
+Definition~\ref{def:thiele}, then $s\rightsquigarrow t$ and $\rd(t)\not\le\rd(s)$ give
+$t\not\rightsquigarrow s$; and for every $a\in R$ and every $s$ with $a\le\rd(s)$, the question
+$\{z: a\le\rd(z)\}$ is kept at $s$;
+\item (the machine read through what is kept) take the reading $s\mapsto K(s)$, ordered by inclusion,
+a price list $\cost$ and starts $S_0$. This is a Thiele machine exactly when $\cost(i)\ge1$ for every move
+$i$ that has some $s$ with $\step(s,i)\not\rightsquigarrow s$, and some $s_0\in S_0$ has a $t$ with
+$s_0\rightsquigarrow t$ and $t\not\rightsquigarrow s_0$. With $\cost\equiv0$ and such an $s_0$, clauses
+(i) and (ii) of Definition~\ref{def:thiele} hold and clause (iii), the toll, fails.
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+(a) If $\step(s,i)\rightsquigarrow t$ then $s\rightsquigarrow t$, so $t$ and $\step(s,i)$ both answer as
+$s$ does. (b) Forward, both agree with $s$; back, take $u=s$. (c) If $t\rightsquigarrow s$ and $Q\in K(t)$,
+every $u$ with $s\rightsquigarrow u$ has $t\rightsquigarrow u$, so $u$ and $s$ both answer as $t$ does, and
+$Q\in K(s)$. Conversely let $Q=\{z: t\rightsquigarrow z\}$. Every $z$ with $t\rightsquigarrow z$ is in $Q$,
+so $Q\in K(t)$; if $K(t)\subseteq K(s)$ then $Q\in K(s)$, and since $s\rightsquigarrow t$ and $t\in Q$ this
+gives $s\in Q$, which is $t\rightsquigarrow s$. For the second half, if $Q$ is open at $s$ and kept at $t$
+and $t\rightsquigarrow s$, the first half puts $Q$ in $K(s)$, a contradiction; and if
+$t\not\rightsquigarrow s$, the question $\{z: z\rightsquigarrow s\}$ holds at $s$ and fails at $t$, so it
+is open at $s$, and it fails at every $z$ with $t\rightsquigarrow z$, so it is kept at $t$. The last
+sentence is the case $t=\step(s,i)$. (d) Clause (i) along a run gives $\rd(s)\le\rd(t)$ whenever
+$s\rightsquigarrow t$; so $t\rightsquigarrow s$ would give $\rd(t)\le\rd(s)$. If $a\le\rd(s)$ and
+$s\rightsquigarrow z$ then $a\le\rd(s)\le\rd(z)$. (e) Clause (i) is (a). By (c),
+$K(\step(s,i))\not\subseteq K(s)$ exactly when $\step(s,i)\not\rightsquigarrow s$, which turns clauses (ii)
+and (iii) into the two conditions stated. With $\cost\equiv0$ the toll would give
+$\step(s,i)\rightsquigarrow s$ for every $s$ and $i$, hence $t\rightsquigarrow s_0$ for every $t$ with
+$s_0\rightsquigarrow t$ by induction along the run, against the choice of $s_0$.
+\end{proof}
+
+\begin{theorem}[One rule: the late look]\label{spec:late-look} \kind{shown}
+Let $f:S\to S$ and $x_n=f^n(x_0)$, with no condition on $S$.
+\begin{enumerate}[label=(\alph*)]
+\item For a question $Q$, there is a tick $T$ with $x_t\in Q\Leftrightarrow x_T\in Q$ for every $t\ge T$
+exactly when $Q$ is kept at $x_T$ for some $T$.
+\item Some question open at $x_0$ is kept at some $x_T$ exactly when $x_n\ne x_0$ for every $n\ge1$.
+\item If $S$ is finite and $f$ is one-to-one, then $x_{kp}=x_0$ for some $p\ge1$ and every $k$, and no
+question open at $x_0$ is kept at any $x_T$. For any moves: if $S$ is finite and every move is one-to-one,
+then $s\rightsquigarrow t$ gives $t\rightsquigarrow s$, and $K$ is the same all along every run.
+\item If $S$ is finite and $\step(s,i)\not\rightsquigarrow s$, then the move $i$ lands two states on one.
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+(a) The states $t$ with $x_T\rightsquigarrow t$ are the $x_t$ with $t\ge T$. (b) If $x_n=x_0$ with $n\ge1$
+then $x_{Tn}=x_0$, so $x_T\rightsquigarrow x_0$ and Theorem~\ref{spec:settles}(c) forbids it. If the start
+never comes back, $x_1\not\rightsquigarrow x_0$ and the same clause gives the question, with $T=1$.
+(c) Proposition~\ref{spec:zermelo} gives $p$; then (b). For several moves, as in
+Corollary~\ref{spec:all-perm}, each move is undone by repeating it, so every run has a run back, and
+Theorem~\ref{spec:settles}(c) gives $K(s)=K(t)$. (d) If the move were one-to-one on the finite set $S$,
+repeating it from $\step(s,i)$ would come back to $s$.
+\end{proof}
+
+\begin{proposition}[Three definitions of what a machine computes]\label{spec:three-definitions}
+\kind{shown; Turing's definition (1936) and Gold's and Putnam's (1965) cited, and the stopping definition taken in the form today's textbooks give it}
+Let $f:S\to S$ and $x_n=f^n(x_0)$.
+\begin{enumerate}[label=(\alph*)]
+\item (stopping) Let $g:S\rightharpoonup S$, $H$ and $\bar g$ be as in Proposition~\ref{spec:blind-stop},
+$f=\bar g$, and $o:S\to A$ what a state shows. The run \emph{stops showing $a$} when $x_T\in H$ and
+$o(x_T)=a$ for some $T$. That holds exactly when the question $B_a=\{s\in H: o(s)=a\}$ holds and is kept at
+some $x_T$. If $x_0\notin H$ and the run stops showing $a$, then $B_a$ is open at $x_0$.
+\item (figures) Let $\phi:S\to F^{*}$ give the figures printed so far, in order, with $\phi(f(s))$ always
+an extension of $\phi(s)$, as in Remark~\ref{spec:turing-record}. For a word $w\in F^{*}$, the question
+$\{s:\phi(s)\text{ begins with }w\}$ is kept at every state where it holds. So the sequence computed
+begins with $w$ exactly when that question holds and is kept at some $x_T$.
+\item (the limit) Let $\gamma:S\to A$ be the guess a state shows. The run \emph{computes $a$ in the limit}
+when $\gamma(x_t)=a$ for every $t$ from some $T$ on. That holds exactly when the question
+$\{s:\gamma(s)=a\}$ holds and is kept at some $x_T$.
+\end{enumerate}
+\end{proposition}
+
+\begin{proof}
+(a) A stopped state steps to itself, so from $x_T\in H$ the run stays at $x_T$ and every question is kept
+there; $B_a$ fails at $x_0\notin H$ and holds at $x_T$. (b) By induction along the run, a word that
+$\phi(s)$ begins with is one $\phi(f^n(s))$ begins with. (c) is Theorem~\ref{spec:late-look}(a) for that
+question, with the answer yes.
+\end{proof}
+
+\begin{definition}[What a run computes]\label{spec:computes} \kind{chosen (a meaning)}
+What the run of $f$ from $x_0$ \emph{computes} is the set of questions that are open at $x_0$ and kept at
+some $x_T$, each with the answer it is kept at. For a machine with several moves, what a run from $s$ to
+$t$ has computed is the set of questions open at $s$ and kept at $t$.
+\end{definition}
+
+\begin{remark}[Why that meaning]\label{spec:computes-reading}
+\kind{shown that the three definitions fit it; the choice of the word is the author's}
+By Proposition~\ref{spec:three-definitions}, under the stopping definition, under Turing's and under the
+limit definition, ``the run computes $a$'' says that a named question holds and is kept from some tick on;
+when the run does any work to get there, in (a) when it does not start stopped, that question is among
+those of Definition~\ref{spec:computes}. By Theorem~\ref{spec:late-look}(a), a question is kept from some
+tick on exactly when whoever looks at any later tick gets the same answer. For a question that no tick
+keeps, the same clause gives, in classical logic, a later look that disagrees after every tick, and by
+clause (c) a machine of finitely many states on which no two arrows meet is back at its start again and
+again. So a meaning of ``computes'' that asks for less than a kept answer adds only answers that are taken
+back without end.
 \end{remark}
+
+\begin{remark}[Whose the pieces are]\label{spec:computes-credits} \kind{cited}
+A question kept from a state on is Chandy and Lamport's stable property, taken at the state where it
+becomes fixed either way. The relation $s\rightsquigarrow t$ with $t\rightsquigarrow s$ sorts the states into the
+strongly connected components of the graph of moves, and a step with no way back is a step from one
+component to another. On finitely many states, clause (c) of Theorem~\ref{spec:late-look} is Zermelo's
+recurrence in the finite form of Proposition~\ref{spec:zermelo}. Whether a question is kept at a given
+state is not something a program can always decide: for the question ``stopped,'' deciding whether it is
+kept at no is deciding whether the machine never stops (Turing, 1936; the diagonal of
+Proposition~\ref{spec:diagonal}).
+\end{remark}
+
+\begin{theorem}[The direction]\label{spec:direction}
+\kind{shown, with ``computes'' as in Definition~\ref{spec:computes}}
+Settling is what computing is, and every computer is its shadow. Precisely, for every machine:
+\begin{enumerate}[label=(\alph*)]
+\item a run from $s$ to $t$ has computed something exactly when $K(t)\not\subseteq K(s)$, which is exactly
+when $t\not\rightsquigarrow s$; with one rule, the run from $x_0$ computes something exactly when its start
+never comes back;
+\item every reading that never goes back rises only on such a run and is made of kept questions, and the
+machine read through what is kept is a Thiele machine exactly when the moves with no way back are priced
+and some run from a start has no way back;
+\item with every price set to zero it meets every clause of Definition~\ref{def:thiele} but the toll;
+\item on finitely many states with no two arrows meeting, no run computes anything, and a move that
+settles anything lands two states on one;
+\item every machine with a run that leaves its start is what remains of a Thiele machine when its box is
+covered and every price is set to zero.
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+(a) Theorem~\ref{spec:settles}(c) and Theorem~\ref{spec:late-look}(b). (b) Theorem~\ref{spec:settles}(d),
+(e). (c) Theorem~\ref{spec:settles}(e). (d) Theorem~\ref{spec:late-look}(c), (d). (e)
+Theorem~\ref{spec:blindfold}.
+\end{proof}
 
 \argued{sec:shown-chosen}
 

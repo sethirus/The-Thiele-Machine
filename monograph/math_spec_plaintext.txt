@@ -4323,14 +4323,149 @@ Proof. (a) β never goes from yes to no; from (s0 , no) the run τ is nonempty a
 lands on x, so the box is up at the end; every move costs 1. (b) By induction on τ ′ . (c) By
 inspection.
 
-Remark 26.17 (The direction). [belief] Settling is what computing is, and every computer is
-its shadow: a Thiele machine with its record covered and the price of settling set to zero.
-Theorem 26.16 shows the second half; the first is the author’s conviction.
+Argued in Chapter 23 of the book.
+
+
+What a run computes
+
+Throughout, (S, I, δ) is any machine, with no condition on S or I. Write s ⇝ t when t = run(τ, s)
+for some list of moves τ , the empty list included.
+
+Definition 26.17 (A question, kept and open). [chosen] A question is a subset Q ⊆ S; its
+answer at s is whether s ∈ Q. The answer is kept at s when t ∈ Q ⇔ s ∈ Q for every t with
+s ⇝ t, and open at s when some t with s ⇝ t has t ∈ Q ̸⇔ s ∈ Q. Write K(s) for the set of
+questions kept at s.
+
+                                                   78
+Theorem 26.18 (What a run settles). [shown] For every machine (S, I, δ):
+
+ (a) (kept never goes back) K(s) ⊆ K(δ(s, i)) for every s and i;
+
+  (b) Q ∈ K(s) exactly when any two looks from s on agree: t ∈ Q ⇔ u ∈ Q whenever s ⇝ t
+      and s ⇝ u;
+
+  (c) if s ⇝ t, then K(t) ⊆ K(s) exactly when t ⇝ s; and some question open at s is kept at t
+      exactly when t ̸⇝ s. In particular the move i at s settles a question that was open exactly
+      when there is no way back from δ(s, i) to s;
+
+ (d) (any record) if a reading r : S → (R, ≤) into a preorder satisfies clause (i) of Definition 3.2,
+     then s ⇝ t and r(t) ̸≤ r(s) give t ̸⇝ s; and for every a ∈ R and every s with a ≤ r(s), the
+     question {z : a ≤ r(z)} is kept at s;
+
+  (e) (the machine read through what is kept) take the reading s 7→ K(s), ordered by inclusion, a
+      price list c and starts S0 . This is a Thiele machine exactly when c(i) ≥ 1 for every move i
+      that has some s with δ(s, i) ̸⇝ s, and some s0 ∈ S0 has a t with s0 ⇝ t and t ̸⇝ s0 . With
+      c ≡ 0 and such an s0 , clauses (i) and (ii) of Definition 3.2 hold and clause (iii), the toll,
+      fails.
+
+Proof. (a) If δ(s, i) ⇝ t then s ⇝ t, so t and δ(s, i) both answer as s does. (b) Forward, both
+agree with s; back, take u = s. (c) If t ⇝ s and Q ∈ K(t), every u with s ⇝ u has t ⇝ u, so
+u and s both answer as t does, and Q ∈ K(s). Conversely let Q = {z : t ⇝ z}. Every z with
+t ⇝ z is in Q, so Q ∈ K(t); if K(t) ⊆ K(s) then Q ∈ K(s), and since s ⇝ t and t ∈ Q this gives
+s ∈ Q, which is t ⇝ s. For the second half, if Q is open at s and kept at t and t ⇝ s, the first
+half puts Q in K(s), a contradiction; and if t ̸⇝ s, the question {z : z ⇝ s} holds at s and fails
+at t, so it is open at s, and it fails at every z with t ⇝ z, so it is kept at t. The last sentence
+is the case t = δ(s, i). (d) Clause (i) along a run gives r(s) ≤ r(t) whenever s ⇝ t; so t ⇝ s
+would give r(t) ≤ r(s). If a ≤ r(s) and s ⇝ z then a ≤ r(s) ≤ r(z). (e) Clause (i) is (a). By
+(c), K(δ(s, i)) ̸⊆ K(s) exactly when δ(s, i) ̸⇝ s, which turns clauses (ii) and (iii) into the two
+conditions stated. With c ≡ 0 the toll would give δ(s, i) ⇝ s for every s and i, hence t ⇝ s0 for
+every t with s0 ⇝ t by induction along the run, against the choice of s0 .
+
+Theorem 26.19 (One rule: the late look). [shown] Let f : S → S and xn = f n (x0 ), with no
+condition on S.
+
+ (a) For a question Q, there is a tick T with xt ∈ Q ⇔ xT ∈ Q for every t ≥ T exactly when Q
+     is kept at xT for some T .
+
+  (b) Some question open at x0 is kept at some xT exactly when xn ̸= x0 for every n ≥ 1.
+
+  (c) If S is finite and f is one-to-one, then xkp = x0 for some p ≥ 1 and every k, and no
+      question open at x0 is kept at any xT . For any moves: if S is finite and every move is
+      one-to-one, then s ⇝ t gives t ⇝ s, and K is the same all along every run.
+
+ (d) If S is finite and δ(s, i) ̸⇝ s, then the move i lands two states on one.
+
+Proof. (a) The states t with xT ⇝ t are the xt with t ≥ T . (b) If xn = x0 with n ≥ 1 then
+xT n = x0 , so xT ⇝ x0 and Theorem 26.18(c) forbids it. If the start never comes back, x1 ̸⇝ x0
+and the same clause gives the question, with T = 1. (c) Proposition 5.5 gives p; then (b). For
+several moves, as in Corollary 5.6, each move is undone by repeating it, so every run has a run
+back, and Theorem 26.18(c) gives K(s) = K(t). (d) If the move were one-to-one on the finite
+set S, repeating it from δ(s, i) would come back to s.
+
+                                                79
+Proposition 26.20 (Three definitions of what a machine computes). [shown; Turing’s definition
+(1936) and Gold’s and Putnam’s (1965) cited, and the stopping definition taken in the form
+today’s textbooks give it] Let f : S → S and xn = f n (x0 ).
+
+ (a) (stopping) Let g : S ⇀ S, H and ḡ be as in Proposition 26.15, f = ḡ, and o : S → A what
+     a state shows. The run stops showing a when xT ∈ H and o(xT ) = a for some T . That
+     holds exactly when the question Ba = {s ∈ H : o(s) = a} holds and is kept at some xT . If
+     x0 ∈/ H and the run stops showing a, then Ba is open at x0 .
+
+ (b) (figures) Let ϕ : S → F ∗ give the figures printed so far, in order, with ϕ(f (s)) al-
+     ways an extension of ϕ(s), as in Remark 26.14. For a word w ∈ F ∗ , the question
+     {s : ϕ(s) begins with w} is kept at every state where it holds. So the sequence computed
+     begins with w exactly when that question holds and is kept at some xT .
+
+ (c) (the limit) Let γ : S → A be the guess a state shows. The run computes a in the limit when
+     γ(xt ) = a for every t from some T on. That holds exactly when the question {s : γ(s) = a}
+     holds and is kept at some xT .
+
+Proof. (a) A stopped state steps to itself, so from xT ∈ H the run stays at xT and every question
+is kept there; Ba fails at x0 ∈
+                              / H and holds at xT . (b) By induction along the run, a word that
+ϕ(s) begins with is one ϕ(f n (s)) begins with. (c) is Theorem 26.19(a) for that question, with
+the answer yes.
+
+Definition 26.21 (What a run computes). [chosen (a meaning)] What the run of f from x0
+computes is the set of questions that are open at x0 and kept at some xT , each with the answer
+it is kept at. For a machine with several moves, what a run from s to t has computed is the set
+of questions open at s and kept at t.
+Remark 26.22 (Why that meaning). [shown that the three definitions fit it; the choice of the
+word is the author’s] By Proposition 26.20, under the stopping definition, under Turing’s and
+under the limit definition, “the run computes a” says that a named question holds and is kept
+from some tick on; when the run does any work to get there, in (a) when it does not start
+stopped, that question is among those of Definition 26.21. By Theorem 26.19(a), a question is
+kept from some tick on exactly when whoever looks at any later tick gets the same answer. For
+a question that no tick keeps, the same clause gives, in classical logic, a later look that disagrees
+after every tick, and by clause (c) a machine of finitely many states on which no two arrows
+meet is back at its start again and again. So a meaning of “computes” that asks for less than a
+kept answer adds only answers that are taken back without end.
+Remark 26.23 (Whose the pieces are). [cited] A question kept from a state on is Chandy and
+Lamport’s stable property, taken at the state where it becomes fixed either way. The relation
+s ⇝ t with t ⇝ s sorts the states into the strongly connected components of the graph of
+moves, and a step with no way back is a step from one component to another. On finitely many
+states, clause (c) of Theorem 26.19 is Zermelo’s recurrence in the finite form of Proposition 5.5.
+Whether a question is kept at a given state is not something a program can always decide: for
+the question “stopped,” deciding whether it is kept at no is deciding whether the machine never
+stops (Turing, 1936; the diagonal of Proposition 13.1).
+Theorem 26.24 (The direction). [shown, with “computes” as in Definition 26.21] Settling is
+what computing is, and every computer is its shadow. Precisely, for every machine:
+
+ (a) a run from s to t has computed something exactly when K(t) ̸⊆ K(s), which is exactly
+     when t ̸⇝ s; with one rule, the run from x0 computes something exactly when its start
+     never comes back;
+
+                                                 80
+ (b) every reading that never goes back rises only on such a run and is made of kept questions,
+     and the machine read through what is kept is a Thiele machine exactly when the moves
+     with no way back are priced and some run from a start has no way back;
+
+ (c) with every price set to zero it meets every clause of Definition 3.2 but the toll;
+
+ (d) on finitely many states with no two arrows meeting, no run computes anything, and a move
+     that settles anything lands two states on one;
+
+ (e) every machine with a run that leaves its start is what remains of a Thiele machine when
+     its box is covered and every price is set to zero.
+
+Proof. (a) Theorem 26.18(c) and Theorem 26.19(b). (b) Theorem 26.18(d), (e). (c) Theo-
+rem 26.18(e). (d) Theorem 26.19(c), (d). (e) Theorem 26.16.
 
 Argued in Chapter 23 of the book.
 
 
 
 
-                                                   78
+                                               81
 

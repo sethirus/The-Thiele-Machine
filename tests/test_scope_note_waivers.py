@@ -191,6 +191,7 @@ WAIVED_FILES = [
     "monograph/checks/ch23_final_answers.v",
     "monograph/checks/ch23_pair_exact_test.v",
     "monograph/checks/ch23_shown.v",
+    "monograph/checks/ch23_what_a_run_computes.v",
     "monograph/checks/ch23_wiping.v",
     "monograph/checks/ch23_wired_together.v",
 ]
