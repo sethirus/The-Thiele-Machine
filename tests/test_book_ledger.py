@@ -20,6 +20,10 @@ DECL = r"(?:Theorem|Lemma|Corollary|Proposition|Fact|Remark|Example|Definition|F
 
 
 def _norm(s: str) -> str:
+    acute = {"a": "á", "e": "é", "i": "í", "o": "ó", "u": "ú", "y": "ý", "E": "É"}
+    s = re.sub(r"\\'\{?([aeiouyE])\}?", lambda m: acute[m.group(1)], s)
+    caron = {"c": "č", "l": "ľ", "s": "š", "z": "ž", "C": "Č", "S": "Š", "Z": "Ž"}
+    s = re.sub(r"\\v\{([clszCSZ])\}", lambda m: caron[m.group(1)], s)
     s = s.replace("``", '"').replace("''", '"').replace("`", "'")
     umlaut = {"a": "ä", "o": "ö", "u": "ü", "e": "ë", "i": "ï", "A": "Ä", "O": "Ö", "U": "Ü"}
     s = re.sub(r"\\\"\{?([aeiouAEIOU])\}?", lambda m: umlaut[m.group(1)], s)

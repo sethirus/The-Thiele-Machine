@@ -11008,16 +11008,17 @@ the computation: you can’t take a step until the step before it is in hand.
 Thirteen moves, and square 7 is the wall. Try as long as you like: three pennies
 never reach 8.
      Here is the pattern, and it’s worth holding in your head, because the whole
-chapter turns on it. At the wall, the pennies sit at 4, 6, 7: half the way, then half
-of what’s left, then half of that. With S pennies the wall is at 2 to the S minus 1,
-and the pennies sit at the halvings. That S pennies can reach 2 to the S minus 1 is
-Bennett’s trick from 1989, and that they can go no further is Li, Tromp and Vitányi’s
-theorem. Their proof, in a sentence: take the pennies off in some order, give each
-one the number of pennies in your hand when its turn comes, and a board you
-can actually reach is one where, for some such order, every penny finds a penny
-that comes off later, or the input, no further than 2 to its number squares to its left.
-Follow those witnesses leftward from the farthest penny and the distances add up to
-at most 1 plus 2 plus 4 and so on: 2 to the S minus 1.
+chapter turns on it. At the wall, the pennies sit at 4, 6, 7: half the way, then half of
+what’s left, then half of that. With S pennies the wall is at one less than 2 to the S,
+which is 3, 7, 15 and 31 for two, three, four and five pennies, and the pennies sit
+at the halvings. That S pennies can get that far is Bennett’s trick from 1989, and
+that they can go no further is Li, Tromp and Vitányi’s theorem. Their proof, in a
+sentence: take the pennies off in some order, give each one the number of pennies
+in your hand when its turn comes, and a board you can actually reach is one where,
+for some such order, every penny finds a penny that comes off later, or the input, no
+further than 2 to its number squares to its left. Follow those witnesses leftward from
+the farthest penny and the distances add up to at most 1 plus 2 plus 4 and so on, S
+of them: one less than 2 to the S.
      Bennett’s trick is worth having whole, because everything after this leans on it.
 I’ll call it his ladder. Stand on any held square b, the input or a penny, with the
 squares beyond it empty and k pennies in hand. Then you can leave one penny 2k−1
@@ -13684,27 +13685,25 @@ nothing on square k minus 1 it is a merge that costs
 a mark; square 0 is held for free and every move is
 a tick
 With S pennies and no marks the farthest square is cited (Bennett’s strategy, 22
-2 to the S minus 1, and at the wall the pennies sit at 1989, and the 1998
-the halvings                                            ceiling of Li, Tromp and
-                                                        the third author of the
-                                                        pebble game paper);
-                                                        shown again on the
-                                                        page
+one less than 2 to the S, and at the wall the pennies 1989, and the 1998
+sit at the halvings                                     ceiling of Li, Tromp and
+                                                        Vitányi); shown again
+                                                        on the page
 With two or more pennies and M marks the farthest shown, for every S and 22
-square is exactly 2 to the S minus 1 plus M times 2 M
-to the S minus 2: every mark buys 2 to the S minus
-2 squares and no mark buys more; one penny
-reaches square 1 whatever the marks
+square is exactly one less than 2 to the S, plus M      M
+times 2 to the (S minus 2): every mark buys 2 to
+the (S minus 2) squares and no mark buys more;
+one penny reaches square 1 whatever the marks
 A chain of N dependent steps run in S registers, S at shown, as a reading of 22
-least 2, pays at least the ceiling of (N minus 2 to the the wall
-S plus 1) over 2 to the S minus 2 merges, however
+least 2, pays at least the ceiling of (N plus 1 minus 2 the wall
+to the S) over 2 to the (S minus 2) merges, however
 it is scheduled
 Every board of up to S pennies has a wall number, shown                          22
 read off its pinned pennies from the far end back,
 that is never less than its farthest penny, that a
 placement or a free removal leaves unchanged, and
 that taking off any one penny raises by at most 2 to
-the S minus 2
+the (S minus 2)
 A placement or a free removal never changes which shown                          22
 pennies are pinned, and every board can be walked
 to its pinned pennies by free moves; so two boards
@@ -13716,52 +13715,53 @@ Every run that reaches square N takes at least 2N       shown                   
 minus S ticks, and one that takes exactly that places
 every square once, in order, and removes exactly N
 minus S pennies
+At two ticks a square the farthest square is exactly shown                       22
+S(S + 1)/2 plus (S minus 1)M: the gap behind the
+i-th survivor is at most S minus i squares wide, and
+a mark lengthens it by at most S minus i minus 1
 348   23 What’s shown, what’s chosen, what’s argued
 
 
                 Claim                                                 Kind                        Chapter
-               At two ticks a square the farthest square is exactly shown                         22
-               S(S + 1)/2 plus (S minus 1)M: the gap behind the
-               i-th survivor is at most S minus i squares wide, and
-               a mark lengthens it by at most S minus i minus 1
                A chain of N steps at Turing’s pace in S registers, S shown, as a reading of       22
                at least 2, pays at least the ceiling of (N minus S(S the wall at that pace
                + 1)/2) over (S minus 1) merges, one every S
                minus 1 steps past the first few, and none when S(S
                + 1)/2 is at least N
-               For every number of pennies, marks and squares,         shown; for one penny       22
+               For every number of pennies, marks and squares,          shown; for one penny      22
                the fewest ticks that reach square N are the ticks of left alone with no
-               the recipe: one penny left alone by three legs, a       marks the theorem is
+               the recipe: one penny left alone by three legs, a        marks the theorem is
                round of one tick and one mark for each mark spent, Knill’s (1995)
                then the reach, each leg the same job with one
                penny fewer and the halfway squares chosen best
-               The fewest ticks that reach square N are the N          shown; the rule that       22
+               The fewest ticks that reach square N are the N           shown; the rule that      22
                cheapest prices on one list: the lists for S, S minus builds one list is Knill’s
                1, down to 1 pennies and, for each mark, one more lemma (1995)
                copy of the list for S minus 1 with its 1 raised to 2,
                each list being the one before it sorted together
-               with the term-by-term sums of the two; the list has
-               2 to the S minus 1 plus M times 2 to the S minus 2
-               prices and S(S + 1)/2 plus (S minus 1)M of them
-               are 1 or 2, so the two walls are its two ends
-               A play that has to end with one penny alone on          shown; with no marks       22
+               with the term-by-term sums of the two; the number
+               of prices on the list is one less than 2 to the S, plus
+               M times 2 to the (S minus 2), and S(S + 1)/2 plus
+               (S minus 1)M of them are 1 or 2, so the two walls
+               are its two ends
+               A play that has to end with one penny alone on           shown; with no marks      22
                square N and the rest in hand takes at least the N it is Knill’s theorem
-               cheapest prices of a shorter list, the list for S       (1995)
+               cheapest prices of a shorter list, the list for S        (1995)
                pennies and, for each mark, one more copy of the
                list for S minus 1 with its 1 raised to 2, and some
-               play takes exactly that; the list has 2 to the S minus
-               1 plus M times 2 to the S minus 2 prices, so that is
-               the farthest square a clean play reaches
+               play takes exactly that; the list has 2 to the (S
+               minus 1) plus M times 2 to the (S minus 2) prices,
+               so that is the farthest square a clean play reaches
                With no marks the fewest ticks to the wall are 4, 13, computed from the            22
                38, 109, 302 and 833 for two to seven pennies, so recipe, which is shown;
-               Bennett’s (3 to the S minus 1)/2 ticks are the fewest a machine that tried
-               for three pennies and not from four on, and the last every game for up to
-               square, the wall itself, costs 4, 6, 10, 14 and 22      seven pennies agrees;
-               ticks for three to seven pennies; six pennies reach the growth rate cited
-               square 60 in 264 ticks with no marks and 114 with (Yokoyama)
-               eight; a million-link chain in ten registers allowed 2,
-               3, 4, 6 and 10 ticks a link pays at least 111,105,
-               55,549, 22,467, 11,232 and 5,646 merges
+               Bennett’s count, half of one less than 3 to the S, is a machine that tried
+               the fewest for three pennies and not from four on, every game for up to
+               and the last square, the wall itself, costs 4, 6, 10, 14 seven pennies agrees;
+               and 22 ticks for three to seven pennies; six pennies the growth rate cited
+               reach square 60 in 264 ticks with no marks and 114 (Yokoyama)
+               with eight; a million-link chain in ten registers
+               allowed 2, 3, 4, 6 and 10 ticks a link pays at least
+               111,105, 55,549, 22,467, 11,232 and 5,646 merges
                                                                                    23.7 The ledger   349
 
 
@@ -13815,12 +13815,11 @@ marks or of pennies never loses a play
                                                                         height five and side five
                 With no marks a tree of height h takes h plus 2         cited (Chan, Lauria,      22
                 pennies up to height four and h plus 3 from height Nordström and Vinyals,
-                five to height 132, so all the marks in the world       2015, with a lemma
-                save at most one penny of room on such a tree           from the 2004 paper on
-                                                                        reversible pebbling in
-                                                                        Sources); a machine
-                                                                        that tried every game
-                                                                        agrees to height six
+                five to height 132, so all the marks in the world       2015, with a lemma of
+                save at most one penny of room on such a tree           Král’ovič’s, 2004); a
+                                                                        machine that tried
+                                                                        every game agrees to
+                                                                        height six
                 The tree of height five cannot be done with seven computed, by a                  22
                 pennies and no marks; with one mark it takes 241 machine that tried
                 ticks, with two 183 and with three 167, and             every game
@@ -17686,29 +17685,13 @@ one-bit value written t times takes t of them (p. 6).
 
 
                 Chapter 17. What a machine can’t decide about itself
+
                 Nikolay Bazhenov, Manat Mustafa, Sergei Ospichev and Luca San Mauro (2021).
                 Approximating approximate reasoning: fuzzy sets and the Ershov hierarchy. arXiv:
                 2107.10033. Read in the arXiv text for Definition 2.3, sets a machine gets right with
                 at most n changes of guess, for Ershov’s result that those levels never collapse, and
                 for the closing section, where every set that guessing gets right in the end sits at
                 some level of Ershov’s ladder once the levels run past the whole numbers.
-                Yu. L. Ershov (1968). On a hierarchy of sets. II. Algebra and Logic 7(4), pp.
-                212–232. Cited through Bazhenov, Mustafa, Ospichev and San Mauro, who give its
-                Theorem 6; not read in the original.
-                Andrew Marks (2024). Computability theory. Lecture notes, University of California,
-                Berkeley, version of 25 February 2024. PDF at math.berkeley.edu, computabil-
-                ity_notes_v1. Theorem 16.7, which the notes call Post’s hierarchy theorem, and
-                Theorem 16.13, the limit lemma.
-                Ludovic Patey (2016). The reverse mathematics of Ramsey-type theorems. PhD
-                thesis. arXiv: 1601.04428. Lemma 1.2.3 on p. 19 of the arXiv text, “Shoenfield’s
-                limit lemma.”
-                Joseph R. Shoenfield (1959). On degrees of unsolvability. Annals of Mathematics
-                69, pp. 644–653. Cited through Patey’s thesis, not read in the original.
-                Albert R. Meyer and Larry J. Stockmeyer (1972). The equivalence problem for regu-
-                lar expressions with squaring requires exponential space. 13th Annual Symposium
-                on Switching and Automata Theory, pp. 125–129. The ladder for feasible time.
-                Cited through the Wikipedia article on the polynomial hierarchy, which gives “P =
-                NP if and only if P = PH”; not read in the original. Wikipedia, Polynomial hierarchy
                 Manuel Blum (1967). A machine-independent theory of the complexity of recursive
                 functions. Journal of the ACM 14(2), pp. 322–336. DOI: 10.1145/321386.321395.
                 The speedup theorem: functions with no fastest program.
@@ -17717,23 +17700,26 @@ one-bit value written t times takes t of them (p. 6).
                 DOI: 10.1515/crll.1874.77.258. The first, harder proof.
                 Georg Cantor (1891). Über eine elementare Frage der Mannigfaltigkeitslehre.
                 Jahresbericht der Deutschen Mathematiker-Vereinigung 1, pp. 75–78. English: On
+                an elementary question in the theory of manifolds, translated by Anthony Phillips,
+                translation at math.stonybrook.edu, cantor. The diagonal argument, with the
+                symbols m and w and the comparison with the 1874 proof on p. 75.
+                Yu. L. Ershov (1968). On a hierarchy of sets. II. Algebra and Logic 7(4), pp.
+                212–232. Cited through Bazhenov, Mustafa, Ospichev and San Mauro, who give its
+                Theorem 6; not read in the original.
+                Solomon Feferman (2006).       Are There Absolutely Unsolvable Problems?
+                Gödel’s Dichotomy. Philosophia Mathematica (III) 14(2), pp. 134–152. DOI:
+                10.1093/philmat/nkj003. The Gibbs lecture, Gödel’s private conviction, and why he
+                stated only the either-or.
+                Solomon Feferman (2006). The nature and significance of Gödel’s incompleteness
+                theorems. Lecture, Institute for Advanced Study, Gödel Centenary Program, 17
+                November 2006. Author’s text at math.stanford.edu, Godel-IAS. The announcement
+                at Königsberg met with general incomprehension except from von Neumann, and
+                von Neumann’s letter of 20 November 1930.
+                Kurt Gödel (1951). Some basic theorems on the foundations of mathematics and
+                their implications. Gibbs Lecture, American Mathematical Society, Brown University,
                                                                                         Sources   449
 
 
-an elementary question in the theory of manifolds, translated by Anthony Phillips,
-translation at math.stonybrook.edu, cantor. The diagonal argument, with the
-symbols m and w and the comparison with the 1874 proof on p. 75.
-Solomon Feferman (2006).       Are There Absolutely Unsolvable Problems?
-Gödel’s Dichotomy. Philosophia Mathematica (III) 14(2), pp. 134–152. DOI:
-10.1093/philmat/nkj003. The Gibbs lecture, Gödel’s private conviction, and why he
-stated only the either-or.
-Solomon Feferman (2006). The nature and significance of Gödel’s incompleteness
-theorems. Lecture, Institute for Advanced Study, Gödel Centenary Program, 17
-November 2006. Author’s text at math.stanford.edu, Godel-IAS. The announcement
-at Königsberg met with general incomprehension except from von Neumann, and
-von Neumann’s letter of 20 November 1930.
-Kurt Gödel (1951). Some basic theorems on the foundations of mathematics and
-their implications. Gibbs Lecture, American Mathematical Society, Brown University,
 26 December 1951. In Kurt Gödel, Collected Works, Vol. III: Unpublished Essays
 and Lectures, S. Feferman et al. (eds.), Oxford University Press, 1995, pp. 304–323.
 Douglas R. Hofstadter (1979). Gödel, Escher, Bach: An Eternal Golden Braid. Basic
@@ -17754,17 +17740,29 @@ Martin H. Löb (1955). Solution of a problem of Leon Henkin. Journal of Symbolic
 Logic 20(2), pp. 115–118. DOI: 10.2307/2266895.
 J. R. Lucas (1961). Minds, Machines and Gödel. Philosophy 36(137), pp. 112–127.
 DOI: 10.1017/S0031819100057983.
+Andrew Marks (2024). Computability theory. Lecture notes, University of California,
+Berkeley, version of 25 February 2024. PDF at math.berkeley.edu, computabil-
+ity_notes_v1. Theorem 16.7, which the notes call Post’s hierarchy theorem, and
+Theorem 16.13, the limit lemma.
+Albert R. Meyer and Larry J. Stockmeyer (1972). The equivalence problem for regu-
+lar expressions with squaring requires exponential space. 13th Annual Symposium
+on Switching and Automata Theory, pp. 125–129. The ladder for feasible time.
+Cited through the Wikipedia article on the polynomial hierarchy, which gives “P =
+NP if and only if P = PH”; not read in the original. Wikipedia, Polynomial hierarchy
 Yiannis N. Moschovakis (2010). Kleene’s Amazing Second Recursion Theorem.
 Bulletin of Symbolic Logic 16(2), pp. 189–239. DOI: 10.2178/bsl/1286889124.
+Extended abstract in Computer Science Logic 2009, Lecture Notes in Computer
+Science 5771, pp. 24–39. “This little gem is stated unbilled and proved (completely)
+in the last two lines of §2 of the short note Kleene [1938].”
+Caspar Oesterheld (2019). Robust program equilibrium. Theory and Decision 86(1),
+pp. 143–159. DOI: 10.1007/s11238-018-9679-3. Programs that cooperate by
+simulating each other, with a grounding step to stop the regress.
 450   Sources
 
 
-                Extended abstract in Computer Science Logic 2009, Lecture Notes in Computer
-                Science 5771, pp. 24–39. “This little gem is stated unbilled and proved (completely)
-                in the last two lines of §2 of the short note Kleene [1938].”
-                Caspar Oesterheld (2019). Robust program equilibrium. Theory and Decision 86(1),
-                pp. 143–159. DOI: 10.1007/s11238-018-9679-3. Programs that cooperate by
-                simulating each other, with a grounding step to stop the regress.
+                Ludovic Patey (2016). The reverse mathematics of Ramsey-type theorems. PhD
+                thesis. arXiv: 1601.04428. Lemma 1.2.3 on p. 19 of the arXiv text, “Shoenfield’s
+                limit lemma.”
                 Roger Penrose (1989). The Emperor’s New Mind: Concerning Computers, Minds,
                 and the Laws of Physics. Oxford University Press.
                 Roger Penrose (1994). Shadows of the Mind: A Search for the Missing Science of
@@ -17796,6 +17794,8 @@ Bulletin of Symbolic Logic 16(2), pp. 189–239. DOI: 10.2178/bsl/1286889124.
                 de morale 14, pp. 627–650. The first printing of Berry’s paradox, credited to G.
                 G. Berry; Berry as a junior librarian at the Bodleian: Wikipedia, Wikipedia, Berry
                 paradox.
+                Joseph R. Shoenfield (1959). On degrees of unsolvability. Annals of Mathematics
+                69, pp. 644–653. Cited through Patey’s thesis, not read in the original.
                                                                                        Sources   451
 
 
@@ -18297,22 +18297,6 @@ summed over the gates as the circuit Landauer loss, with wires adding nothing
 
 
 Chapter 21. Keeping without the heat
-
-Ivar Bendixson (1883). Quelques théorèmes de la théorie des ensembles de points.
-Acta Mathematica 2, pp. 415–429. Cited through Tserunyan’s notes, not read in the
-original.
-Georg Cantor (1883). Sur divers théorèmes de la théorie des ensembles de points
-situés dans un espace continu à n dimensions. Première communication. Acta
-Mathematica 2, pp. 409–414. Cited through Tserunyan’s notes, not read in the
-original.
-Ville Salo and Ilkka Törmä (2014). Complexity of Conjugacy, Factoring and Embed-
-ding for Countable Sofic Shifts of Rank 2. arXiv: 1408.6695. Read in the arXiv text
-for Lemma 3, which gives the number of rounds for a countable space of lists that
-run on in both directions as one more than a count read off its description.
-Anush Tserunyan (n.d.). Introduction to Descriptive Set Theory. Lecture notes,
-McGill University. PDF at math.mcgill.ca, dst_lectures. Theorem 4.4, which the
-notes call Cantor–Bendixson, Definition 4.6, taking away the points that stand alone
-and doing it again, and Theorem 4.7.
 E. Aprile and 177 coauthors, for the XENON collaboration (2026). Challenging
 spontaneous quantum collapse with the XENONnT dark matter detector. Physical
 Review Letters 136, 120201. DOI: 10.1103/2jm3-4976; arXiv: 2506.05507. The
@@ -18321,29 +18305,32 @@ time”; “a wider parameter range remains to be probed for colored or dissipat
 model extensions.”
 M. Baumann, J. Stein and C. Linnhoff-Popien (2026). The fundamental memory
 ceiling of noisy quantum reservoirs. arXiv: 2610.26228. Read in the arXiv text,
+the main text and parts of the supplement. “Fresh qubits, not size, set how long a
+noisy quantum system can remember”: under depolarizing noise with no feedback,
+keeping an input for T time steps takes on the order of the logarithm of T fresh
+qubits per step (Theorem 1).
+Jacob D. Bekenstein (1981). Universal upper bound on the entropy-to-energy ratio
+for bounded systems. Physical Review D 23(2), pp. 287–298. DOI: 10.1103/Phys-
+RevD.23.287. The bound ties entropy to energy and size under its own physical
+assumptions; it isn’t a measured count of a device’s states.
+John S. Bell (1990). Against “measurement”. Physics World 3(8), pp. 33–41. DOI:
+10.1088/2058-7058/3/8/26. The list of words with no place in a physics that wants
+to be precise, with measurement the worst of all. Known here as quoted by Gregg
+Jaeger, 2017, arXiv: 1707.07561; I haven’t seen the original.
+Michael Ben-Or, Daniel Gottesman and Avinatan Hassidim (2013). Quantum Refrig-
+erator. arXiv: 1301.1995. Read in the arXiv text. The model is in Section 2 (p. 4):
+perfect gates, the same single-qubit noise on every qubit at every step, and for the
+upper bounds any many-qubit unitary between noise layers; “it is not possible to
 464   Sources
 
 
-                the main text and parts of the supplement. “Fresh qubits, not size, set how long a
-                noisy quantum system can remember”: under depolarizing noise with no feedback,
-                keeping an input for T time steps takes on the order of the logarithm of T fresh
-                qubits per step (Theorem 1).
-                Jacob D. Bekenstein (1981). Universal upper bound on the entropy-to-energy ratio
-                for bounded systems. Physical Review D 23(2), pp. 287–298. DOI: 10.1103/Phys-
-                RevD.23.287. The bound ties entropy to energy and size under its own physical
-                assumptions; it isn’t a measured count of a device’s states.
-                John S. Bell (1990). Against “measurement”. Physics World 3(8), pp. 33–41. DOI:
-                10.1088/2058-7058/3/8/26. The list of words with no place in a physics that wants
-                to be precise, with measurement the worst of all. Known here as quoted by Gregg
-                Jaeger, 2017, arXiv: 1707.07561; I haven’t seen the original.
-                Michael Ben-Or, Daniel Gottesman and Avinatan Hassidim (2013). Quantum Refrig-
-                erator. arXiv: 1301.1995. Read in the arXiv text. The model is in Section 2 (p. 4):
-                perfect gates, the same single-qubit noise on every qubit at every step, and for the
-                upper bounds any many-qubit unitary between noise layers; “it is not possible to
                 measure error syndromes and perform corrections based on classical processing of
                 the outcome.” Theorem 5.2 is the ceiling of order n3 for dephasing. The question
                 quoted is in Section 7 (p. 13), where storage for O(n/ log n) time “using a good
                 QECC” is stated in one sentence.
+                Ivar Bendixson (1883). Quelques théorèmes de la théorie des ensembles de points.
+                Acta Mathematica 2, pp. 415–429. Cited through Tserunyan’s notes, not read in the
+                original.
                 Charles H. Bennett (1989). Time/Space Trade-Offs for Reversible Computation.
                 SIAM Journal on Computing 18(4), pp. 766–776. DOI: 10.1137/0218053. A
                 reversible machine saves room by undoing and redoing its own intermediate work,
@@ -18360,19 +18347,23 @@ ceiling of noisy quantum reservoirs. arXiv: 2610.26228. Read in the arXiv text,
                 copy carries: of the order of n for a counter on n copies (Theorem 15) and of n times
                 the logarithm of the number of updates for a set that allows removals (Theorem 17),
                 from runs built so that the copies’ states “must be distinct.”
+                Georg Cantor (1883). Sur divers théorèmes de la théorie des ensembles de points
+                situés dans un espace continu à n dimensions. Première communication. Acta
+                Mathematica 2, pp. 409–414. Cited through Tserunyan’s notes, not read in the
+                original.
                 Matteo Carlesso, Sandro Donadi, Luca Ferialdi, Mauro Paternostro, Hendrik Ulbricht
                 and Angelo Bassi (2022). Present status and future challenges of non-interferometric
+                tests of collapse models. Nature Physics 18(3), pp. 243–250. DOI: 10.1038/s41567-
+                021-01489-5; arXiv: 2203.04231. In the versions that also cool, “the system
+                eventually thermalizes to a temperature T0 , which is a further collapse parameter.”
+                Sandro Donadi, Kristian Piscicchia, Catalina Curceanu, Lajos Diósi, Matthias Lauben-
+                stein and Angelo Bassi (2021). Underground test of gravity-related wave function
+                collapse. Nature Physics 17, pp. 74–78. DOI: 10.1038/s41567-020-1008-4. The
+                radiation a gravity-driven collapse would give off, listened for at Gran Sasso and not
+                found at the level the version with no adjustable settings predicts.
                                                                                          Sources   465
 
 
-tests of collapse models. Nature Physics 18(3), pp. 243–250. DOI: 10.1038/s41567-
-021-01489-5; arXiv: 2203.04231. In the versions that also cool, “the system
-eventually thermalizes to a temperature T0 , which is a further collapse parameter.”
-Sandro Donadi, Kristian Piscicchia, Catalina Curceanu, Lajos Diósi, Matthias Lauben-
-stein and Angelo Bassi (2021). Underground test of gravity-related wave function
-collapse. Nature Physics 17, pp. 74–78. DOI: 10.1038/s41567-020-1008-4. The
-radiation a gravity-driven collapse would give off, listened for at Gran Sasso and not
-found at the level the version with no adjustable settings predicts.
 Mauro Dorato and Jan Faye (2026). Niels Bohr as a Physicist of Principle. Preprint.
 arXiv: 2609.04297. Where I first found Bohr’s line; their quotation runs on into a
 clause about a water drop forming around an ion in a cloud chamber, which isn’t on
@@ -18391,22 +18382,29 @@ logarithmic Sobolev inequality for matrix-valued functions. Annales Henri Poinca
 21, pp. 3409–3478. arXiv: 1807.08838. Read in the arXiv text for Lemma 1.1,
 Lemma 1.2(ii) and Proposition 2.7, which together give the per-tick share of the
 coherence with a reference system included.
-Göran Lindblad (1975). Completely positive maps and entropy inequalities. Com-
-munications in Mathematical Physics 40, pp. 147–151. DOI: 10.1007/BF01609396.
-That no step a machine or its noise can take leaves two quantum states further
-apart, counted in bits. The title, the journal and the abstract were checked; the body
-wasn’t read.
 Hendrik A. Kramers (1940). Brownian motion in a field of force and the diffusion
 model of chemical reactions. Physica 7(4), pp. 284–304. DOI: 10.1016/S0031-
 8914(40)90098-2; scan at jeti.uni-freiburg.de, H_A_Kramers_1940, in the Internet
 Archive. A particle caught in a hole behind a barrier of height Q, kicked about by a
 surrounding medium at temperature T, escapes over the barrier with “the chance
 in unit time” proportional to e−Q/T , which is never zero, in eq. (17) on p. 293 and
+eq. (25) on p. 295. His T has Boltzmann’s constant set to 1 (p. 286), he takes Q
+large compared with T (p. 291), and he leaves quantum effects out (p. 292).
+Haojian Li, Marius Junge and Nicholas LaRacuente (2020). Graph Hörmander
+systems. arXiv: 2006.14578. Cited by Wirth and Zhang for their Corollary 2.9
+(Lemma 2.15); not read.
+Göran Lindblad (1975). Completely positive maps and entropy inequalities. Com-
+munications in Mathematical Physics 40, pp. 147–151. DOI: 10.1007/BF01609396.
+That no step a machine or its noise can take leaves two quantum states further
+apart, counted in bits. The title, the journal and the abstract were checked; the body
+wasn’t read.
+Matteo Muratori and Giuseppe Savaré (2020). Gradient flows and evolution varia-
+tional inequalities in metric spaces. I: Structural properties. Journal of Functional
+Analysis 278(4), 108347. DOI: 10.1016/j.jfa.2019.108347. Cited by Wirth and
+Zhang for their Corollary 2.9 (Theorem 3.5); not read.
 466   Sources
 
 
-                eq. (25) on p. 295. His T has Boltzmann’s constant set to 1 (p. 286), he takes Q
-                large compared with T (p. 291), and he leaves quantum effects out (p. 292).
                 Fernando Pastawski, Alastair Kay, Norbert Schuch and Ignacio Cirac (2009). How
                 long can a quantum memory withstand depolarizing noise? Physical Review Letters
                 103, 080501. arXiv: 0904.4861. Read in the arXiv text for the conclusions, where
@@ -18417,49 +18415,50 @@ in unit time” proportional to e−Q/T , which is never zero, in eq. (17) on p.
                 tum many-body system. Science 360(6386), pp. 307–310. DOI: 10.1126/sci-
                 ence.aan7938; arXiv: 1705.08231. The coherence of an isolated gas of thousands of
                 atoms came partly back around.
+                Ville Salo and Ilkka Törmä (2014). Complexity of Conjugacy, Factoring and Embed-
+                ding for Countable Sofic Shifts of Rank 2. arXiv: 1408.6695. Read in the arXiv text
+                for Lemma 3, which gives the number of rounds for a countable space of lists that
+                run on in both directions as one more than a count read off its description.
+                Anush Tserunyan (n.d.). Introduction to Descriptive Set Theory. Lecture notes,
+                McGill University. PDF at math.mcgill.ca, dst_lectures. Theorem 4.4, which the
+                notes call Cantor–Bendixson, Definition 4.6, taking away the points that stand alone
+                and doing it again, and Theorem 4.7.
                 Andrea Vinante, Rima Mezzena, Paolo Falferi, Matteo Carlesso and Angelo
                 Bassi (2017). Improved noninterferometric test of collapse models using ultra-
                 cold cantilevers. Physical Review Letters 119, 110401. DOI: 10.1103/Phys-
                 RevLett.119.110401. A cantilever at millikelvin with a force noise of unknown
                 origin, compatible with the heating one collapse model predicts.
-                Melchior Wirth and Haonan Zhang (2021). Complete gradient estimates of quantum
-                Markov semigroups. Communications in Mathematical Physics 387, pp. 761–791.
-                DOI: 10.1007/s00220-021-04199-4; arXiv: 2007.13506. Read in the arXiv text
-                (version 2) for Theorem 5.1 and its proof (a semigroup generated by commuting
-                projections satisfies the complete gradient estimate with constant 1, for every
-                operator mean), Example 3.8, and Corollary 2.9 with its proof. That proof rests on
-                Wirth’s Theorem 7.12, through his Theorem 6.26 (a gradient estimate with constant
-                K and a regular logarithmic mean make the semigroup an evolution variational
-                inequality gradient flow of the entropy), read as stated with its hypotheses checked:
-                the logarithmic mean is regular by Wirth’s Proposition 6.12, since Theorem 5.1 holds
-                for the arithmetic mean too. The proof also uses Muratori and Savaré’s Theorem 3.5
-                and Li, Junge and LaRacuente’s Lemma 2.15, which were not read. Corollary 2.9
-                gives the modified logarithmic Sobolev inequality with constant 2K; the step from
-                that inequality to the entropy shrinking at rate 2K is Gao, Junge and LaRacuente’s
-                Proposition 2.7. With K = 1 and the semigroup run to the time where each coherence
-                is multiplied by 1 - 2p, it gives the share 4p(1 - p) per tick of dephasing, with any
-                reference.
+                John Archibald Wheeler (1989). Information, Physics, Quantum: The Search for
+                Links. Proceedings of the 3rd International Symposium on Foundations of Quantum
+                Mechanics, Tokyo, 1989, pp. 354–368. PDF at jawarchive.files.wordpress.com,
+                informationquantumphysics. Also printed in Wojciech H. Zurek (ed.), Complexity,
+                Entropy and the Physics of Information, Addison-Wesley, 1990. It from bit.
                 Melchior Wirth (2018). A noncommutative transport metric and symmetric quantum
                 Markov semigroups as gradient flows of the entropy. arXiv: 1808.05419. Read in the
                 arXiv text (version 2) for Theorem 7.12 and Theorem 6.26, which carry a gradient
                 estimate over to an evolution variational inequality for the entropy, and Proposition
+                6.12, which makes the logarithmic mean regular once the estimate holds for the
+                arithmetic mean too.
+                Melchior Wirth and Haonan Zhang (2021). Complete gradient estimates of quantum
+                Markov semigroups. Communications in Mathematical Physics 387, pp. 761–791.
+                DOI: 10.1007/s00220-021-04199-4; arXiv: 2007.13506. Read in the arXiv text
                                                                                          Sources   467
 
 
-6.12, which makes the logarithmic mean regular once the estimate holds for the
-arithmetic mean too.
-Matteo Muratori and Giuseppe Savaré (2020). Gradient flows and evolution varia-
-tional inequalities in metric spaces. I: Structural properties. Journal of Functional
-Analysis 278(4), 108347. DOI: 10.1016/j.jfa.2019.108347. Cited by Wirth and
-Zhang for their Corollary 2.9 (Theorem 3.5); not read.
-Haojian Li, Marius Junge and Nicholas LaRacuente (2020). Graph Hörmander
-systems. arXiv: 2006.14578. Cited by Wirth and Zhang for their Corollary 2.9
-(Lemma 2.15); not read.
-John Archibald Wheeler (1989). Information, Physics, Quantum: The Search for
-Links. Proceedings of the 3rd International Symposium on Foundations of Quantum
-Mechanics, Tokyo, 1989, pp. 354–368. PDF at jawarchive.files.wordpress.com,
-informationquantumphysics. Also printed in Wojciech H. Zurek (ed.), Complexity,
-Entropy and the Physics of Information, Addison-Wesley, 1990. It from bit.
+(version 2) for Theorem 5.1 and its proof (a semigroup generated by commuting
+projections satisfies the complete gradient estimate with constant 1, for every
+operator mean), Example 3.8, and Corollary 2.9 with its proof. That proof rests on
+Wirth’s Theorem 7.12, through his Theorem 6.26 (a gradient estimate with constant
+K and a regular logarithmic mean make the semigroup an evolution variational
+inequality gradient flow of the entropy), read as stated with its hypotheses checked:
+the logarithmic mean is regular by Wirth’s Proposition 6.12, since Theorem 5.1 holds
+for the arithmetic mean too. The proof also uses Muratori and Savaré’s Theorem 3.5
+and Li, Junge and LaRacuente’s Lemma 2.15, which were not read. Corollary 2.9
+gives the modified logarithmic Sobolev inequality with constant 2K; the step from
+that inequality to the entropy shrinking at rate 2K is Gao, Junge and LaRacuente’s
+Proposition 2.7. With K = 1 and the semigroup run to the time where each coherence
+is multiplied by 1 - 2p, it gives the share 4p(1 - p) per tick of dephasing, with any
+reference.
 
 
 Chapter 22. Time, space and the toll
@@ -18484,10 +18483,10 @@ that shows the pebbles are enough, which chapter twenty-two rebuilds, counts and
 referees. The other proofs not checked line by line.
 Michael Codish, Luís Cruz-Filipe, Michael Frank and Peter Schneider-Kamp (2014).
 Twenty-five comparators is optimal when sorting nine inputs (and twenty-nine
+for ten). arXiv: 1405.5754. Read in the arXiv text (version 3) for the abstract
 468   Sources
 
 
-                for ten). arXiv: 1405.5754. Read in the arXiv text (version 3) for the abstract
                 and section 2, which say Floyd and Knuth gave sorting networks of the fewest
                 comparators for up to eight inputs and proved them the fewest, and for the table
                 there, which has 19 for eight inputs.
@@ -18524,11 +18523,11 @@ Twenty-five comparators is optimal when sorting nine inputs (and twenty-nine
                 one takes at most a fixed power of n steps. The recursion in the proof of Theorem
                 17 was read line by line; chapter twenty-two adds it up. arXiv lists the one version;
                 the journal’s page would not open, so the published text was not compared.
+                Richard Král’ovič (2004). Time and space complexity of reversible pebbling.
+                RAIRO Theoretical Informatics and Applications 38(2), pp. 137–161. DOI:
                                                                                             Sources   469
 
 
-Richard Král’ovič (2004). Time and space complexity of reversible pebbling.
-RAIRO Theoretical Informatics and Applications 38(2), pp. 137–161. DOI:
 10.1051/ita:2004008. Earlier in SOFSEM 2001, Lecture Notes in Computer Science,
 pp. 292–303, DOI: 10.1007/3-540-45627-9_26. Read in the journal text for Theo-
 rem 3.1, the wall 2 p − 1 with a reference to Li, Tromp and Vitányi, Corollary 3.5,
@@ -18566,16 +18565,15 @@ but gives no closed form for them.
 Tetsuo Yokoyama (2026). The exact growth rate of space-optimal reversible pebbling
 on chains. arXiv: 2609.15062. Read in the arXiv text for Theorem 1.2, that the
 fewest moves to reach 2 p−1 cleanly with p pebbles grow like n1.3317... , against
+Bennett’s nlog2 3 , and section 4.4, the recursion for the fewest moves that first reach
 470   Sources
 
 
-                Bennett’s nlog2 3 , and section 4.4, the recursion for the fewest moves that first reach
                 a node without cleaning up. The paper reports its results checked in Lean 4; I did
                 not run that check.
 
 
                 Chapter 23. What’s shown, what’s chosen, what’s argued
-
                 Elie M. Adam (2019). Generativity and Interactional Effects: an Overview. arXiv:
                 1911.10406. Read in the arXiv text. Definition 3 (p. 6) is the veil, an order-keeping
                 map from systems to what can be observed of them, and Definition 4 says a veil
@@ -18607,11 +18605,11 @@ fewest moves to reach 2 p−1 cleanly with p pebbles grow like n1.3317... , agai
                 of Definition 2.2, pp. 41–42.
                 Robin Gandy (1980). Church’s Thesis and Principles for Mechanisms. In The Kleene
                 Symposium, Studies in Logic and the Foundations of Mathematics, North-Holland,
+                Amsterdam, pp. 123–148. DOI: 10.1016/S0049-237X(08)71257-6. Principles for
+                mechanisms from which computability follows.
                                                                                         Sources   471
 
 
-Amsterdam, pp. 123–148. DOI: 10.1016/S0049-237X(08)71257-6. Principles for
-mechanisms from which computability follows.
 Douglas Harper (n.d.). Online Etymology Dictionary, entry “ledger”. etymon-
 line.com, ledger. A large book that lay in one place, around 1400; the account-book
 sense from the 1580s.
@@ -18648,11 +18646,11 @@ Nikhil Swamy (2018). Recalling a Witness: Foundations and Applications of Mono-
 tonic State. POPL 2018. arXiv: 1707.02466. Read in the arXiv text. State that
 moves only along an order, and properties that stay true as it moves; the word cost
 isn’t in the paper.
+Lindsey Kuper, Aaron Turon, Neelakantan R. Krishnaswami and Ryan R. Newton
+(2014). Freeze After Writing: Quasi-Deterministic Parallel Programming with LVars.
 472   Sources
 
 
-                Lindsey Kuper, Aaron Turon, Neelakantan R. Krishnaswami and Ryan R. Newton
-                (2014). Freeze After Writing: Quasi-Deterministic Parallel Programming with LVars.
                 POPL 2014. Author’s copy at cl.cam.ac.uk, lvish-popl. Once a cell is frozen, “it
                 becomes possible to discover the exact value of the LVar.”
                 Robert K. Merton (1957). Priorities in Scientific Discovery: A Chapter in the
