@@ -4924,9 +4924,10 @@ an answer that stays, the pair does not return, whatever the other coordinate do
 \end{proof}
 
 \begin{remark}\label{spec:computes-pressed-reading}
-So a machine every one of whose moves can be undone, a reversible machine or a quantum circuit before it
-is measured, computes nothing in the sense of Definition~\ref{spec:computes} when taken alone, and it cannot
-stop and stay without a merge; the answer is computed by the pair it makes with whatever reads it out and
+So a machine of finitely many states on which no two arrows meet (Theorem~\ref{spec:late-look}(c)), and
+on any number of states a machine that may itself make the move undoing each step, as a quantum circuit
+before it is measured may by (a), computes nothing in the sense of Definition~\ref{spec:computes} when taken
+alone, and by (b) it cannot stop and stay without a merge; the answer is computed by the pair it makes with whatever reads it out and
 keeps the reading. A server that returns to the state it left has settled nothing alone; the pair it makes
 with whoever keeps the reply has. A one-to-one machine on infinitely many states can settle things, by never
 repeating a state (Proposition~\ref{spec:keeping-run}).

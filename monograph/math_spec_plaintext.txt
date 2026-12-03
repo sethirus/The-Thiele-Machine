@@ -4448,12 +4448,14 @@ Proof. (a) Induct on the run: a move is undone by a move, and runs compose. (b) 
 with s ̸= f (s). (c) is one direction of Theorem 26.18.
 
                                                  80
-Remark 26.24. So a machine every one of whose moves can be undone, a reversible machine or a
-quantum circuit before it is measured, computes nothing in the sense of Definition 26.21 when
-taken alone, and it cannot stop and stay without a merge; the answer is computed by the pair it
-makes with whatever reads it out and keeps the reading. A server that returns to the state it
-left has settled nothing alone; the pair it makes with whoever keeps the reply has. A one-to-one
-machine on infinitely many states can settle things, by never repeating a state (Proposition 4.5).
+Remark 26.24. So a machine of finitely many states on which no two arrows meet (Theo-
+rem 26.19(c)), and on any number of states a machine that may itself make the move undoing
+each step, as a quantum circuit before it is measured may by (a), computes nothing in the sense
+of Definition 26.21 when taken alone, and by (b) it cannot stop and stay without a merge; the
+answer is computed by the pair it makes with whatever reads it out and keeps the reading. A
+server that returns to the state it left has settled nothing alone; the pair it makes with whoever
+keeps the reply has. A one-to-one machine on infinitely many states can settle things, by never
+repeating a state (Proposition 4.5).
 Remark 26.25 (Whose the pieces are). [cited] A question kept from a state on is Chandy and
 Lamport’s stable property, taken at the state where it becomes fixed either way. The relation
 s ⇝ t with t ⇝ s sorts the states into the strongly connected components of the graph of
