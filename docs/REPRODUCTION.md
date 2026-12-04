@@ -97,3 +97,14 @@ coqc -Q ../../minimal Minimal ch20_every_scale.v
 ```
 
 `monograph/checks/proof_map.md` lists every line of the ledger in chapter twenty-three with the check and the proofs that cover it. `pytest tests/test_book_checks.py` runs all of them. Like the searches above, a check that passes exercises finite cases; the general arguments are the ones on the book's pages.
+
+## The book's sources
+
+The monograph's Sources section gives an arXiv number or a DOI for most of what it cites. To check each of them against the place it is registered:
+
+```sh
+python3 scripts/check_sources.py            # every arXiv number and DOI
+python3 scripts/check_sources.py --links    # and every other web address
+```
+
+It needs the network. For each number it fetches the registered title and authors and holds them against the entry. A number that resolves to nothing is an error. An entry whose registered title or authors differ is listed for a person to read; the ones listed today are reprints and translations registered under a later title, and entries that say they know a paper only through another and link that one. The script shows that a source exists and is the paper the entry names. It does not show that the source says what the book takes from it.
