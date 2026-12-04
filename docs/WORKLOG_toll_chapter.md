@@ -446,3 +446,14 @@ formula for graphs in general, and the transform in floating point. Where each o
   h - 3), and the fewest ticks of a tall tree with no marks in its least room (between 2N - 1 and
   the play above). There is no single formula here for the fewest ticks of a tree at every number of
   pennies and marks; the search gives the number for any tree small enough to search.
+
+## Correction, 4 December 2026
+
+Phase 3 above says both chain laws "bound every computation with a long dependency path (hash chains,
+iterated maps, counters)". That claims too much. The laws are laws of the penny game, where a register
+holds one whole answer or nothing. A counter's step can be undone from its answer and needs none of it.
+And a machine that adds a new answer into a register already holding another gets past the first wall:
+two registers and one mark reach square 5, not 4 (monograph/checks/ch22_xor.v), and by search the wall
+is the game's wall for one more mark than was paid, for two, three and four registers
+(monograph/checks/ch22_xor.py, ch22_xor_search.cpp). The chapter, the ledger and the front pages now
+say so.

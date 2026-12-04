@@ -280,25 +280,33 @@ Each of these holds under the conditions named with it.
   nothing beside a penny, and lifted with nothing beside it costs a mark. With
   S pennies and no marks the wall is 2^S - 1 (Bennett's wall, Li, Tromp and
   Vitanyi's proof); with M marks it is exactly 2^S - 1 + M 2^(S-2), so a chain
-  of N steps in S registers pays at least ceil((N - 2^S + 1) / 2^(S-2))
-  merges. Every run that reaches N takes at least 2N - S ticks; at that pace
-  the wall is exactly S(S+1)/2 + (S-1) M, so a chain run at Turing's pace pays
-  a merge every S - 1 steps. Both walls are proved in Coq for every S of two
-  or more and every M. Between the walls the fewest ticks are exact for every
-  S, M and N: leave one penny alone by three smaller runs, spend each mark on
-  a round that lifts the lower penny, then reach. Coq proves that the recipe
-  can be played and that no play beats it. Worked out, it is a price list, one
-  price a square, never falling: the run pays the N cheapest, the length of
-  the list is the first wall, and the number of prices up to 2 is the second.
-  Coq proves the list as well. All of it holds along any dependency path of
-  any computation, and under the three conditions of the heat floor above each
-  merge of a w-bit register gives off w kT ln 2 of heat. Off the chain the
-  same game is played on trees and tables. On any graph a job of N nodes takes
-  at least 2N - S ticks (Coq). A tree of height h takes h + 2 pennies with
-  marks to burn and no fewer, and with no marks h + 2 up to height four and h
-  + 3 from five to 132 (Kralovic; Chan, Lauria, Nordstrom and Vinyals), so all
-  the marks there are save one penny of room at most; what marks buy on a tree
-  is time, and with marks to burn the least room and the fastest pace come
+  of N steps played with S pennies pays at least ceil((N - 2^S + 1) / 2^(S-2))
+  marks. Every run that reaches N takes at least 2N - S ticks; at that pace
+  the wall is exactly S(S+1)/2 + (S-1) M, so a chain played at Turing's pace
+  pays a mark every S - 1 steps. Both walls are proved in Coq for every S of
+  two or more and every M. Between the walls the fewest ticks are exact for
+  every S, M and N: leave one penny alone by three smaller runs, spend each
+  mark on a round that lifts the lower penny, then reach. Coq proves that the
+  recipe can be played and that no play beats it. Worked out, it is a price
+  list, one price a square, never falling: the run pays the N cheapest, the
+  length of the list is the first wall, and the number of prices up to 2 is
+  the second. Coq proves the list as well. All of it holds along any
+  dependency path of any play, and under the three conditions of the heat
+  floor above each merge of a w-bit register gives off w kT ln 2 of heat.
+  These are walls of the game, where a register holds one whole answer or
+  nothing, and not of every machine. A machine that adds a new answer into a
+  register already holding another, so the register holds the two mixed,
+  reaches square 5 with two registers and one mark, where the game stops at 4
+  (Coq). By search it reaches the game's wall for one more mark than it paid,
+  for two, three and four registers, and gains nothing with no marks. That
+  isn't proved for every number of registers. A step that can be undone from
+  its answer alone, like a counter, needs none of this. Off the chain the same
+  game is played on trees and tables. On any graph a job of N nodes takes at
+  least 2N - S ticks (Coq). A tree of height h takes h + 2 pennies with marks
+  to burn and no fewer, and with no marks h + 2 up to height four and h + 3
+  from five to 132 (Kralovic; Chan, Lauria, Nordstrom and Vinyals), so all the
+  marks there are save one penny of room at most; what marks buy on a tree is
+  time, and with marks to burn the least room and the fastest pace come
   together. That last penny costs about a mark a level: exactly h - 5 marks
   from height six to 35. With no marks a tree is done in its least room in
   about three to its height ticks, a fixed power of its size, which answers a

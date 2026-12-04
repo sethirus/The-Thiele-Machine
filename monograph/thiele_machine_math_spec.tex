@@ -3788,6 +3788,42 @@ Proposition~\ref{spec:pin-normal} in Coq for every $S\ge2$ and every $M$, plays 
 while writing went to $S=6$ with one mark; none left the formula.
 \end{remark}
 
+\begin{proposition}[A register that holds two answers mixed]\label{spec:mixing} \kind{shown}
+Let $h$ be any function on bit strings of a fixed length, $\oplus$ their bitwise sum, $x_0$ a string and
+$h_k=h^k(x_0)$. A machine has two registers $(r_1,r_2)$, both zero at the start, and three kinds of move:
+$r_i\leftarrow r_i\oplus h(x_0)$; $r_i\leftarrow r_i\oplus h(r_j)$ for $j\neq i$; and the erasure
+$r_i\leftarrow 0$. Each move of the first two kinds is its own inverse. The ten moves
+\[
+\begin{aligned}
+&r_1\oplus h(x_0),\ \ r_2\oplus h(r_1),\ \ r_1\oplus h(x_0),\ \ r_1\oplus h(r_2),\ \ r_2\oplus h(r_1),\\
+&r_1\leftarrow0,\ \ r_1\oplus h(x_0),\ \ r_2\oplus h(r_1),\ \ r_1\oplus h(x_0),\ \ r_1\oplus h(r_2)
+\end{aligned}
+\]
+use one erasure and end in $(h_5,h_4)$; after the fifth the registers hold $(h_3,\,h_2\oplus h_4)$.
+\end{proposition}
+\begin{proof}
+The registers pass through $(h_1,0)$, $(h_1,h_2)$, $(0,h_2)$, $(h_3,h_2)$, $(h_3,h_2\oplus h_4)$,
+$(0,h_2\oplus h_4)$, $(h_1,h_2\oplus h_4)$, $(h_1,h_4)$, $(0,h_4)$, $(h_5,h_4)$, using $a\oplus a=0$.
+\end{proof}
+
+\begin{remark}[What the strip game leaves out]\label{spec:mixing-scope}
+By Theorem~\ref{spec:wall}, $N_{\max}(2,1)=4$. Proposition~\ref{spec:mixing} holds the fifth answer with two
+registers and one erasure, so $N_{\max}$ bounds a machine only while each register holds one answer of the
+chain or none. The fifth move, which adds $h_4$ into a register holding $h_2$, is not a move of
+Definition~\ref{spec:strip}. Take instead as configurations the subspaces $V\subseteq\mathbb{F}_2^{\,n}$ of
+dimension at most $S$, the span of what the registers hold with $e_k$ standing for $h_k$; allow, when $k=1$
+or $e_{k-1}\in V$, the replacement of $V$ by $W+\langle u+e_k\rangle$ for any $u\in V$ and any subspace
+$W\subseteq V$ of dimension at most $S-1$ with $W+\langle u\rangle=V$ and, when $k\ge2$, $e_{k-1}\in W$; and
+count one mark for passing to a hyperplane of $V$. An exhaustive search of this game
+(\texttt{monograph/checks/ch22\_xor.py}, and for four registers \texttt{ch22\_xor\_search.cpp}) finds the
+farthest $k$ with $e_k\in V$ to be $2^S-1$ with no marks and $2^S-1+(M+1)\,2^{S-2}$ with $M\ge1$ marks, for
+$S=2$ and $M\le6$, $S=3$ and $M\le5$, and $S=4$ and $M\le1$. No proof of that for every $S$ is given, and
+nothing is claimed for a machine whose registers hold anything other than such sums. That a reversible
+machine needs hardly more space than an irreversible one given exponential time is Lange, McKenzie and
+Tapp's theorem (2000); that Bennett's schedule is optimal for iterating a one-way function is a conjecture
+of Frank and Ammer (2017).
+\end{remark}
+
 \begin{proposition}[Turing's pace]\label{spec:pace} \kind{shown}
 Every play that reaches $N$ has at least $N$ placements and at least $N-S$ removals, so $T\ge 2N-S$. A play
 with exactly $2N-S$ ticks places every square from $1$ to $N$ exactly once, in increasing order, and removes
