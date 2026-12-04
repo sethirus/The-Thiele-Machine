@@ -3967,7 +3967,8 @@ the mixing game (\texttt{monograph/checks/ch22\_xor.py}, and for four registers
 \texttt{ch22\_xor\_search.cpp}) finds the farthest whole answer with $M\ge1$ marks to be
 $2^S-1+(M+1)\,2^{S-2}$ for $S=2$ and $M\le6$, $S=3$ and $M\le5$, and $S=4$ and $M=1$, the value
 Proposition~\ref{spec:mixing-play} reaches for every $S\ge2$ and $M\ge1$. That nothing goes further with
-marks is not proved for any $S\ge2$. The theorem itself is checked three ways in
+marks is not proved for any $S\ge2$; Proposition~\ref{spec:mixing-ceiling} gives a ceiling four times as far
+for each mark. The theorem itself is checked three ways in
 \texttt{monograph/checks/ch22\_mixwall.py}: the mixing game with no marks is searched to the end for $S=2$
 and $3$ (and for $S=4$ in \texttt{ch22\_mixwall\_search.cpp}) with and without leaves, and reaches the same
 boards; every one of those boards has a strip configuration under it as the theorem says; and the proof's
@@ -3978,6 +3979,75 @@ reversible machine needs hardly more space than an irreversible one given expone
 McKenzie and Tapp's theorem (2000); that Bennett's schedule is optimal for iterating a one-way function is a
 conjecture of Frank and Ammer (2017); the theorem above is about room alone, and about machines of this
 one kind.
+\end{remark}
+
+\begin{corollary}[From any board of pennies]\label{spec:mixing-start} \kind{shown}
+Let $C$ be a configuration of the strip game. Every board reached from $\langle e_k:k\in C\rangle$ by queries
+has under it, in the sense of Theorem~\ref{spec:mixing-wall}, a configuration reached from $C$ by places and
+unplaces, and every answer whole on it is at most $\varphi_S(C)$.
+\end{corollary}
+\begin{proof}
+The proof of Theorem~\ref{spec:mixing-wall} used of the empty table only that its registers are its pennies.
+Start instead from the table with pennies $C$ and $r_p=e_p$. The last claim is
+Proposition~\ref{spec:pin-normal}(iv).
+\end{proof}
+
+\begin{proposition}[A ceiling with marks]\label{spec:mixing-ceiling} \kind{shown}
+An answer whole on a board reached by a play of the mixing game with at most $M$ marks is at most
+$(M+1)\,2^S-1$.
+\end{proposition}
+\begin{proof}
+Induct on $M$; the case $M=0$ is Theorem~\ref{spec:mixing-wall}. Let the first mark of the play lead from
+$V_{\tau-1}$ to $V_\tau$, and put $H=2^S$. A coordinate is nonzero on a board only after a query at it, and
+a query at $k\ge2$ needs $k-1$ whole; so by Theorem~\ref{spec:mixing-wall} every coordinate that is nonzero on
+some board up to $V_\tau$ is at most $H$. For $t\ge\tau$ let $U_t$ be $V_t$ with the coordinates $1,\dots,H$
+cleared. Then $U_\tau=0$. A query at $k\le H$ leaves $U$ alone. A query at $k>H$ gives
+$U_t+\langle e_k\rangle=U_{t+1}+\langle e_k\rangle$ and, when $k\ge H+2$, $e_{k-1}\in U_t\cap U_{t+1}$. A mark
+sends $U_t$ to itself or to a hyperplane of it. So, with square $H+i$ renamed $i$ and repeats dropped, the
+$U_t$ are a play of the mixing game from the zero board with at most $M-1$ marks. An answer $N>H$ whole on
+$V_t$ is whole on $U_t$, so $N-H\le M\,2^S-1$ by induction.
+\end{proof}
+
+\begin{lemma}[Readings]\label{spec:mixing-readings} \kind{shown}
+Let $S\ge2$. Call a set $B$ of coordinates a \emph{reading} of a board $V$ when $|B|=\dim V$ and $V$ projects
+one to one onto the coordinates in $B$, and let $w(V)$ be the least $W_S(B)$ over the readings $B$ of $V$.
+\begin{enumerate}
+\item[(i)] Every answer whole on $V$ belongs to every reading of $V$, and is at most $w(V)$.
+\item[(ii)] If $V'$ is a hyperplane of $V$ then $w(V')\le w(V)+2^{S-2}$.
+\item[(iii)] If a query leads from $V$ to $V'$ and is a place or a remove, then $w(V')=w(V)$; if it is a
+join, then $w(V')\le w(V)$.
+\end{enumerate}
+So among the moves of the mixing game only a mark and a leave can raise $w$.
+\end{lemma}
+\begin{proof}
+(i) If $k\notin B$ then $e_k$ projects to zero on $B$. Every element of $B$ is at most
+$\varphi_S(B)\le W_S(B)$ by Lemmas~\ref{spec:pin-grow} and~\ref{spec:pin-basic}(iv). (ii) Let $B$ be a
+reading of $V$ with $W_S(B)=w(V)$. The image of $V'$ in $\mathbb{F}_2^{\,B}$ is a hyperplane, the zero set of
+$\sum_{i\in\Omega}x_i$ for some nonempty $\Omega\subseteq B$. Take $x\in\Omega$. A vector of that hyperplane
+that vanishes on $B\setminus\{x\}$ is $0$, since $e_x$ is not in it; so $B\setminus\{x\}$ is a reading of $V'$,
+and $W_S(B\setminus\{x\})\le W_S(B)+2^{S-2}$ by Lemma~\ref{spec:pin-merge}. (iii) For a place of $k$,
+$V'=V\oplus\langle e_k\rangle$ and $k$ is absent on $V$; the readings of $V'$ are the sets $B\cup\{k\}$ with $B$
+a reading of $V$, and $k-1\in B$ by (i) when $k\ge2$, so $W_S(B\cup\{k\})=W_S(B)$ by
+Lemma~\ref{spec:pin-free}. A remove is a place run backward. For a join, $V'=\{v+\varphi(v)e_k:v\in V\}$ with $k$
+absent on $V$; a reading of $V$ does not contain $k$, and $V'$ has the same projection onto it, so every
+reading of $V$ is a reading of $V'$.
+\end{proof}
+
+\begin{remark}[The wall with marks: what is proved and what is found]\label{spec:mixing-marks}
+Write $h(S,M)$ for the farthest answer a play of the mixing game with at most $M$ marks holds whole. By
+Theorem~\ref{spec:mixing-wall}, $h(S,0)=2^S-1$. For $M\ge1$ and $S\ge2$,
+Propositions~\ref{spec:mixing-play} and~\ref{spec:mixing-ceiling} give
+\[
+2^S-1+(M+1)\,2^{S-2}\;\le\;h(S,M)\;\le\;(M+1)\,2^S-1,
+\]
+and every search has found the lower value. By Lemma~\ref{spec:mixing-readings} the lower value would follow
+from a bound on what leaves can add to $w$: the search
+(\texttt{monograph/checks/ch22\_mixmarks.py}) finds $w(V)\le 2^S-1+(M+1)\,2^{S-2}$ on every board reached with
+$M\ge1$ marks, for $S=2$ and $M\le5$ and for $S=3$ and $M\le2$, and has no proof of it. The
+proof of Theorem~\ref{spec:mixing-wall} removes a leave by running the play backward to before the mix was
+made, and cannot do so across a mark. The statement cannot be strengthened to a configuration under $V$ that the strip game reaches
+with $M+1$ marks: for $S=3$ the board $\langle e_8,e_{12}\rangle$ is reached with two marks, its one reading
+$\{8,12\}$ has $W_3=13=N_{\max}(3,3)$, and the strip game needs four marks to reach $\{8,12\}$.
 \end{remark}
 
 \begin{remark}[Mixing against the clock]\label{spec:mixing-clock}

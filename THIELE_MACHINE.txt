@@ -303,17 +303,18 @@ Each of these holds under the conditions named with it.
   can be rewritten as a play of the game with the mixing laid over it. That is
   proved on paper, with the rewriting run and refereed by machine, and is not
   in Coq. With marks, search finds the game's wall for one more mark to be as
-  far as it gets for two, three and four registers, and that isn't proved.
-  Against the clock there are searches only: with no marks, a machine that
-  does nothing but add answers into registers is tick for tick no faster than
-  the game for two, three and four registers. A step that can be undone from
-  its answer alone, like a counter, needs none of this. Off the chain the same
-  game is played on trees and tables. On any graph a job of N nodes takes at
-  least 2N - S ticks (Coq). A tree of height h takes h + 2 pennies with marks
-  to burn and no fewer, and with no marks h + 2 up to height four and h + 3
-  from five to 132 (Kralovic; Chan, Lauria, Nordstrom and Vinyals), so all the
-  marks there are save one penny of room at most; what marks buy on a tree is
-  time, and with marks to burn the least room and the fastest pace come
+  far as it gets for two, three and four registers, and that isn't proved;
+  what is proved is a ceiling four times as generous, (M + 1) 2^S - 1 with M
+  marks. Against the clock there are searches only: with no marks, a machine
+  that does nothing but add answers into registers is tick for tick no faster
+  than the game for two, three and four registers. A step that can be undone
+  from its answer alone, like a counter, needs none of this. Off the chain the
+  same game is played on trees and tables. On any graph a job of N nodes takes
+  at least 2N - S ticks (Coq). A tree of height h takes h + 2 pennies with
+  marks to burn and no fewer, and with no marks h + 2 up to height four and h
+  + 3 from five to 132 (Kralovic; Chan, Lauria, Nordstrom and Vinyals), so all
+  the marks there are save one penny of room at most; what marks buy on a tree
+  is time, and with marks to burn the least room and the fastest pace come
   together. That last penny costs about a mark a level: exactly h - 5 marks
   from height six to 35. With no marks a tree is done in its least room in
   about three to its height ticks, a fixed power of its size, which answers a
