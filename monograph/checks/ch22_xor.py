@@ -26,10 +26,28 @@ mixed (their bitwise sum).  Checked in order:
     game's own wall, one less than 2 to the S, plus M times 2 to the (S - 2).
     That shows the search can tell the two apart.
 
+4.  The play that gets a mixing machine to the game's wall for one more
+    mark, for any number of registers: climb to the game's wall; add answer
+    2^S into the register holding answer 2^(S-1); take the top S-2 pennies
+    back off; throw away the penny on 2^(S-1) + 2^(S-2), the first mark; walk
+    S-1 blank registers up from the input to 2^(S-1) - 1, add answer 2^(S-1)
+    into the mixed register, where it cancels, and walk back down; climb from
+    2^S with S-1 pennies; then spend each further mark the game's way.  The
+    play is generated for two to eight registers and one to six marks and
+    refereed move by move: an answer goes into a register only while another
+    register holds the answer before it whole, or it is the first.  It ends
+    on one less than 2^S, plus (M + 1) times 2^(S-2), every time.
+
+5.  With no marks, the boards on which every register holds one whole answer
+    are exactly the boards of the penny game, for two and three registers.
+
 Four registers are out of reach of this file's search in the time the tests
-allow.  The same search written in C++ gave 15 with no marks and 23 with one,
-which fits the pattern; this file doesn't check that.
+allow.  Run with --four to search four registers with no marks (a few
+minutes): the wall is 15 and the all-whole boards are again exactly the
+game's.  The same search written in C++ (ch22_xor_search.cpp) gave 23 for
+four registers and one mark; this file doesn't check that.
 """
+import sys
 import hashlib
 
 fails = []
@@ -163,7 +181,129 @@ for S, marks in ((2, 6), (3, 3)):
         fails.append(('2: the game with mixing', S, mixed_walls, want))
 if walls(2, 8, 1, mixing=True)[1] != 5 or walls(2, 8, 1, mixing=False)[1] != 4:
     fails.append('2: two registers and one mark')
+# 4. the general play, refereed
+class Machine:
+    def __init__(self, S):
+        self.reg = [frozenset() for _ in range(S)]; self.marks = 0; self.far = 0
+    def find(self, k):
+        for i, r in enumerate(self.reg):
+            if r == frozenset([k]):
+                return i
+        raise AssertionError('answer %d is not held whole' % k)
+    def blank(self):
+        for i, r in enumerate(self.reg):
+            if not r:
+                return i
+        raise AssertionError('no blank register')
+    def query(self, k, y):
+        if k > 1 and self.find(k - 1) == y:
+            raise AssertionError('the register holding the step before cannot take the answer')
+        self.reg[y] = self.reg[y] ^ frozenset([k])
+        for r in self.reg:
+            if len(r) == 1:
+                self.far = max(self.far, next(iter(r)))
+    def erase(self, y):
+        assert self.reg[y]; self.reg[y] = frozenset(); self.marks += 1
+    def put(self, k):
+        self.query(k, self.blank())
+    def take(self, k):
+        self.query(k, self.find(k))
+def rung(m, b, k, back=False):
+    """Bennett's rung: with k pennies in hand leave one 2^(k-1) past b; back=True undoes it."""
+    if k == 1:
+        (m.take if back else m.put)(b + 1); return
+    half = 2 ** (k - 2)
+    if not back:
+        rung(m, b, k - 1); rung(m, b + half, k - 1); rung(m, b, k - 1, back=True)
+    else:
+        rung(m, b, k - 1); rung(m, b + half, k - 1, back=True); rung(m, b, k - 1, back=True)
+def climb(m, b, k, back=False):
+    """k pennies onto the halvings past b; back=True takes them all off again."""
+    steps = []; pos = b
+    for j in range(k, 0, -1):
+        steps.append((pos, j)); pos += 2 ** (j - 1)
+    for p, j in (reversed(steps) if back else steps):
+        rung(m, p, j, back=back)
+def the_general_play(S, M):
+    m = Machine(S)
+    climb(m, 0, S)
+    a1, a2 = 2 ** (S - 1), 2 ** (S - 1) + 2 ** (S - 2)
+    m.query(2 ** S, m.find(a1))
+    mixed = m.reg.index(frozenset([a1, 2 ** S]))
+    if S >= 3:
+        climb(m, a2, S - 2, back=True)
+    m.erase(m.find(a2))
+    climb(m, 0, S - 1); m.query(a1, mixed); climb(m, 0, S - 1, back=True)
+    if m.reg[mixed] != frozenset([2 ** S]) or sum(1 for r in m.reg if r) != 1:
+        raise AssertionError('the mix did not come out whole and alone')
+    anchor = 2 ** S
+    climb(m, anchor, S - 1)
+    for _ in range(M - 1):
+        nxt = anchor + 2 ** (S - 2)
+        if S >= 3:
+            climb(m, nxt, S - 2, back=True)
+        m.erase(m.find(anchor)); anchor = nxt
+        climb(m, anchor, S - 1)
+    return m.far, m.marks
+plays = 0
+for S in range(2, 9):
+    for M in range(1, 7):
+        try:
+            far, marks = the_general_play(S, M)
+        except AssertionError as e:
+            fails.append(('4: the general play breaks a rule', S, M, str(e))); continue
+        plays += 1
+        if far != game_wall(S, M + 1) or marks != M:
+            fails.append(('4: the general play', S, M, far, marks))
+
+# 5. with no marks, the all-whole boards are the penny game's boards
+def boards(S, n, mixing):
+    seen = {()}; queue = [()]; i = 0
+    while i < len(queue):
+        V = queue[i]; i += 1
+        d = len(V)
+        for k in range(1, n + 1):
+            ek = 1 << (k - 1); c = 0
+            if k > 1:
+                prev = 1 << (k - 2)
+                if reduce(V, prev):
+                    continue
+                for j, b in enumerate(V):
+                    if prev >> top(b) & 1:
+                        c |= 1 << j
+            nxt = []
+            if d <= S - 1:
+                for a in range(1 << d):
+                    u = 0
+                    for j in range(d):
+                        if a >> j & 1:
+                            u ^= V[j]
+                    nxt.append(add(V, u ^ ek))
+            for f in range(1, 1 << d):
+                if k > 1 and bin(f & c).count('1') & 1:
+                    continue
+                w, u = hyperplane(V, f)
+                nxt.append(add(w, u ^ ek))
+            for W in nxt:
+                if len(W) > S or W in seen:
+                    continue
+                if not mixing and any(b & (b - 1) for b in W):
+                    continue
+                seen.add(W); queue.append(W)
+    return seen
+def whole_boards(found):
+    return {V for V in found if all(b & (b - 1) == 0 for b in V)}
+for S in (2, 3) + ((4,) if '--four' in sys.argv else ()):
+    n = 2 ** S + 2
+    mixed_boards = boards(S, n, mixing=True)
+    if whole_boards(mixed_boards) != boards(S, n, mixing=False):
+        fails.append(('5: an all-whole board the penny game does not reach', S))
+    far = max((top(b) + 1 for V in whole_boards(mixed_boards) for b in V), default=0)
+    far_any = max((k for V in mixed_boards for k in range(1, n + 1) if not reduce(V, 1 << (k - 1))), default=0)
+    if far != 2 ** S - 1 or far_any != 2 ** S - 1:
+        fails.append(('5: the wall with no marks', S, far, far_any))
 print('walls searched:', tried)
+print('plays refereed:', plays)
 print('failures:', len(fails))
 for f in fails[:10]:
     print(f)

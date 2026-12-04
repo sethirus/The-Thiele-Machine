@@ -3806,6 +3806,30 @@ The registers pass through $(h_1,0)$, $(h_1,h_2)$, $(0,h_2)$, $(h_3,h_2)$, $(h_3
 $(0,h_2\oplus h_4)$, $(h_1,h_2\oplus h_4)$, $(h_1,h_4)$, $(0,h_4)$, $(h_5,h_4)$, using $a\oplus a=0$.
 \end{proof}
 
+\begin{proposition}[The mixing play for every $S$]\label{spec:mixing-play} \kind{shown}
+Let the machine of Proposition~\ref{spec:mixing} have $S\ge2$ registers. For every $M\ge1$ some sequence of
+its moves with $M$ erasures holds $h_N$ alone in a register for
+\[
+N\;=\;(2^S-1)+(M+1)\,2^{S-2}.
+\]
+\end{proposition}
+\begin{proof}
+A register holding a single $h_k$ is a penny on $k$, and a move $r_i\leftarrow r_i\oplus h(r_j)$ with $r_j=h_{k-1}$
+and $r_i\in\{0,h_k\}$ is a place or unplace of Definition~\ref{spec:strip}; so every play of the strip game
+is a sequence of moves of the machine. Write $L(k,b)$ for the ladder of Theorem~\ref{spec:wall}: from a
+penny on $b$, or the input if $b=0$, with $k$ free registers and nothing held beyond $b$, it leaves pennies on
+$b+2^{k-1},\,b+2^{k-1}+2^{k-2},\dots,b+2^k-1$ by places and unplaces, and so can be run backward.
+Play $L(S,0)$: pennies stand on $a_1=2^{S-1}$, $a_2=2^{S-1}+2^{S-2}$, and so on up to $2^S-1$. Add $h(h_{2^S-1})$
+into the register holding $h_{a_1}$, which now holds $h_{a_1}\oplus h_{2^S}$. The pennies above $a_2$ are those
+of $L(S-2,a_2)$; run it backward, which uses only $a_2$ and the squares above it. Erase the register holding
+$h_{a_2}$: one erasure, and $S-1$ registers are zero. Play $L(S-1,0)$, which puts a penny on $2^{S-1}-1=a_1-1$;
+add $h(h_{a_1-1})$ into the mixed register, which now holds $h_{2^S}$; run $L(S-1,0)$ backward. One register
+holds $h_{2^S}$ and the others are zero. Play $L(S-1,2^S)$: its last penny is on $2^S+2^{S-1}-1$, which is $N$
+for $M=1$. The pennies now stand on an anchor $c=2^S$ and on $c+2^{S-2},\dots,c+2^{S-1}-1$. For each further
+erasure, run $L(S-2,c+2^{S-2})$ backward, erase the register holding $h_c$, and play $L(S-1,c+2^{S-2})$; the
+anchor and the last penny each move $2^{S-2}$ further.
+\end{proof}
+
 \begin{remark}[What the strip game leaves out]\label{spec:mixing-scope}
 By Theorem~\ref{spec:wall}, $N_{\max}(2,1)=4$. Proposition~\ref{spec:mixing} holds the fifth answer with two
 registers and one erasure, so $N_{\max}$ bounds a machine only while each register holds one answer of the
@@ -3817,7 +3841,10 @@ $W\subseteq V$ of dimension at most $S-1$ with $W+\langle u\rangle=V$ and, when 
 count one mark for passing to a hyperplane of $V$. An exhaustive search of this game
 (\texttt{monograph/checks/ch22\_xor.py}, and for four registers \texttt{ch22\_xor\_search.cpp}) finds the
 farthest $k$ with $e_k\in V$ to be $2^S-1$ with no marks and $2^S-1+(M+1)\,2^{S-2}$ with $M\ge1$ marks, for
-$S=2$ and $M\le6$, $S=3$ and $M\le5$, and $S=4$ and $M\le1$. No proof of that for every $S$ is given, and
+$S=2$ and $M\le6$, $S=3$ and $M\le5$, and $S=4$ and $M\le1$; Proposition~\ref{spec:mixing-play} reaches that
+value for every $S\ge2$ and $M\ge1$. With no marks the search also finds, for $S\le4$, that the reachable $V$
+spanned by unit vectors are exactly the configurations the strip game reaches. That nothing goes further
+is not proved for any $S\ge2$ beyond those searched, with or without marks, and
 nothing is claimed for a machine whose registers hold anything other than such sums. That a reversible
 machine needs hardly more space than an irreversible one given exponential time is Lange, McKenzie and
 Tapp's theorem (2000); that Bennett's schedule is optimal for iterating a one-way function is a conjecture
