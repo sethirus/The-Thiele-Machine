@@ -69,8 +69,20 @@ def test_pointer_criterion_is_stated_as_a_thesis():
     assert "& thesis & 19" in monograph
     spec = normalized(ROOT / "monograph/thiele_machine_math_spec.tex")
     assert r"\begin{thesis}" in spec and "pointer" in spec.lower()
-    assert "the pointer thesis (Chapter 19)" in normalized(ROOT / "README.md")
+    assert "The theses are labeled as theses, among them the pointer thesis" in normalized(ROOT / "README.md")
     assert "The pointer-observable criterion is a thesis." in normalized(
         ROOT / "coq/RESULTS.md"
     )
     assert "the pointer thesis and the Thiele thesis are theses" in normalized(ROOT / "CITATION.cff")
+
+
+def test_readme_does_not_speak_of_the_book():
+    # The README is about the machine and this repository. It may link to
+    # files wherever they sit, but what a reader sees never mentions the book.
+    import re
+
+    text = (ROOT / "README.md").read_text(encoding="utf-8")
+    seen = re.sub(r"\]\([^)]*\)", "]", text)
+    found = sorted({m.group(0).lower() for m in re.finditer(
+        r"monograph|\bbooks?\b|\bchapters?\b|no free insight", seen, re.IGNORECASE)})
+    assert not found, f"the README mentions the book: {found}"
