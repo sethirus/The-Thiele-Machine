@@ -3830,25 +3830,168 @@ erasure, run $L(S-2,c+2^{S-2})$ backward, erase the register holding $h_c$, and 
 anchor and the last penny each move $2^{S-2}$ further.
 \end{proof}
 
-\begin{remark}[What the strip game leaves out]\label{spec:mixing-scope}
-By Theorem~\ref{spec:wall}, $N_{\max}(2,1)=4$. Proposition~\ref{spec:mixing} holds the fifth answer with two
-registers and one erasure, so $N_{\max}$ bounds a machine only while each register holds one answer of the
-chain or none. The fifth move, which adds $h_4$ into a register holding $h_2$, is not a move of
-Definition~\ref{spec:strip}. Take instead as configurations the subspaces $V\subseteq\mathbb{F}_2^{\,n}$ of
-dimension at most $S$, the span of what the registers hold with $e_k$ standing for $h_k$; allow, when $k=1$
-or $e_{k-1}\in V$, the replacement of $V$ by $W+\langle u+e_k\rangle$ for any $u\in V$ and any subspace
-$W\subseteq V$ of dimension at most $S-1$ with $W+\langle u\rangle=V$ and, when $k\ge2$, $e_{k-1}\in W$; and
-count one mark for passing to a hyperplane of $V$. An exhaustive search of this game
-(\texttt{monograph/checks/ch22\_xor.py}, and for four registers \texttt{ch22\_xor\_search.cpp}) finds the
-farthest $k$ with $e_k\in V$ to be $2^S-1$ with no marks and $2^S-1+(M+1)\,2^{S-2}$ with $M\ge1$ marks, for
-$S=2$ and $M\le6$, $S=3$ and $M\le5$, and $S=4$ and $M\le1$; Proposition~\ref{spec:mixing-play} reaches that
-value for every $S\ge2$ and $M\ge1$. With no marks the search also finds, for $S\le4$, that the reachable $V$
-spanned by unit vectors are exactly the configurations the strip game reaches. That nothing goes further
-is not proved for any $S\ge2$ beyond those searched, with or without marks, and
-nothing is claimed for a machine whose registers hold anything other than such sums. That a reversible
-machine needs hardly more space than an irreversible one given exponential time is Lange, McKenzie and
-Tapp's theorem (2000); that Bennett's schedule is optimal for iterating a one-way function is a conjecture
-of Frank and Ammer (2017).
+\begin{definition}[The mixing game]\label{spec:mixing-game} \kind{chosen}
+Fix $S\ge1$ and $n$. A \emph{board} is a subspace $V\subseteq\mathbb{F}_2^{\,n}$ of dimension at most $S$:
+the span of what $S$ registers hold, with $e_k$ standing for $h_k$. Answer $k$ is \emph{whole} on $V$ when
+$e_k\in V$, \emph{absent} when every vector of $V$ has $k$th coordinate $0$, and \emph{mixed} otherwise. A
+\emph{query at $k$} replaces a board $V$ by a board $V'$ with
+\[
+V+\langle e_k\rangle=V'+\langle e_k\rangle\qquad\text{and, when }k\ge2,\qquad e_{k-1}\in V\cap V'.
+\]
+A \emph{mark} replaces $V$ by a hyperplane of $V$. A \emph{play} is a finite sequence of queries and marks
+from the zero board.
+\end{definition}
+
+A query at $k$ is the same thing as writing $V=W+\langle u\rangle$ with $e_{k-1}\in W$ when $k\ge2$ and passing
+to $V'=W+\langle u+e_k\rangle$: given such $W$ and $u$ the two displayed conditions hold, and given the
+conditions take $W=V\cap V'$ and for $u$ take $0$ if $V\subseteq V'$, $e_k$ if $V'\subsetneq V$, and otherwise
+any vector of $V$ outside $V'$. So let the machine of
+Proposition~\ref{spec:mixing} have $S$ registers and be allowed, besides its own moves, to add one register
+into another. Adding a register into another leaves the span alone; $r_i\leftarrow r_i\oplus h(r_j)$ with
+$r_j=h_{k-1}$ is a query at $k$, with $W$ the span of the other registers and $u=r_i$; and an erasure passes
+to the span of the other registers, a hyperplane or the same board. So every sequence of the machine's moves
+is a play of the mixing game, with as many marks as it has erasures or fewer, and a register holding
+$h_k$ alone makes $k$ whole. The strip game of Definition~\ref{spec:strip} is the mixing game on boards
+spanned by unit vectors.
+
+\begin{theorem}[With nothing erased, mixing reaches no further]\label{spec:mixing-wall} \kind{shown}
+Let $V$ be a board reached by a play of the mixing game with no marks. Then there is a set
+$B\subseteq\{1,\dots,n\}$ with $|B|=\dim V$ such that the projection of $V$ onto the coordinates in $B$ is
+one to one and $B$ is a configuration the strip game reaches with $S$ pennies by places and unplaces alone.
+Every answer whole on $V$ belongs to $B$. Hence:
+\begin{enumerate}
+\item[(i)] an answer whole on $V$ is at most $2^S-1$;
+\item[(ii)] if $V$ is spanned by unit vectors, then $V=\langle e_k:k\in B\rangle$, a configuration of the
+strip game reached without a merge.
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+\emph{Tables.} A \emph{table} is a set $P$ of at most $S$ squares, its \emph{pennies}, with a vector
+$r_p\in\mathbb{F}_2^{\,n}$ for each $p\in P$, the \emph{register} of $p$, such that $(r_p)_q=1$ if $q=p$ and
+$0$ otherwise, for all $p,q\in P$. Its \emph{board} is the span of its registers, which has dimension $|P|$ and
+projects one to one onto the coordinates in $P$. A square $c\notin P$ with $(r_p)_c=1$ for some $p$ is a
+\emph{ghost}, and $A_c=\{p\in P:(r_p)_c=1\}$ is its \emph{support}. On the board of a table a penny $p$ is whole
+exactly when $r_p=e_p$, that is, when $p$ is in no support, since $r_p$ is the only vector of the board with
+the coordinates of $e_p$ on $P$; a ghost is mixed, since $e_c$ projects to zero on $P$; and every other square
+is absent. So every whole answer is a penny. Say the \emph{gate} at $k$ is open when $k=1$ or $k-1$ is a whole
+penny. There are three moves on tables, each needing the gate at $k$ open:
+\begin{itemize}
+\item \emph{place} $k$, when $k$ is absent and $|P|<S$: $k$ becomes a penny with $r_k=e_k$;
+\item \emph{remove} $k$, when $k$ is a whole penny: it and its register are dropped;
+\item \emph{join} $(k,A)$, when $k$ is absent, $\emptyset\ne A\subseteq P$ and $k-1\notin A$: $e_k$ is added to
+$r_p$ for each $p\in A$, so $k$ becomes a ghost with support $A$.
+\end{itemize}
+Each changes the board by a query at $k$. Three facts follow from the definitions. (a) No move changes
+coordinate $c$ of any register while $c$ is a ghost, so a ghost keeps its support, and a penny in some
+support is not whole and is never removed. (b) While $c$ is a ghost or a penny in some support there is no
+move at $c$, since $c$ is neither absent nor whole, and none at $c+1$, since its gate is shut. (c) Strike the
+joins out of a sequence of these moves from the empty table and what is left is a sequence of places and
+removes from the empty table, legal because with no ghosts every penny is whole and every other square
+absent; it reaches the same pennies, and it is a play of the strip game by places and unplaces.
+
+\emph{Every query is table moves and leaves.} Let $V\to V'$ be a query at $k$ and let $U$ be the image of $V$,
+equally of $V'$, under clearing the $k$th coordinate. Then $V\to U$ and $U\to V'$ are queries at $k$ or
+equalities. If $V$ is the board of a table, $V\to U$ is nothing when $k$ is absent on $V$, a remove when $k$ is
+whole, and otherwise is called a \emph{leave} of $k$. If $U$ is the board of a table, $U\to V'$ is nothing when
+$k$ is absent on $V'$, a place when $k$ is whole on $V'$, and otherwise $V'=\{u+\varphi(u)e_k:u\in U\}$ for a
+nonzero linear $\varphi:U\to\mathbb{F}_2$ with $\varphi(e_{k-1})=0$, which is the join $(k,A)$ with
+$A=\{p:\varphi(r_p)=1\}$. So it is enough to prove the following.
+
+\emph{Taking a leave out.} Let a sequence $\Pi$ of places, removes and joins lead from the empty table to a
+table $T$ with pennies $P$, registers $r_p$ and board $V$, and let $V\to V'$ be a leave of $k$. Then some
+sequence of places, removes and joins leads from the empty table to a table with board $V'$.
+
+Suppose first that $k$ is a ghost. Strike its join out of $\Pi$. By (b) no later move was at $k$ or $k+1$;
+every other later move finds its gate open, its square absent or whole and its support among the pennies as
+before, since the only change is that coordinate $k$ of every register is $0$. The table reached is $T$
+with coordinate $k$ cleared, and its board is $V'$.
+
+Suppose instead that $k\in P$. Since $k$ is mixed, $r_k\ne e_k$, so some ghost has $k$ in its support. Let
+$b$ be the one that joined first, $A=A_b$, and split $\Pi=\Pi_0\cdot\mathrm{join}(b,A)\cdot\Pi_1$. For a table
+with penny $k$ and ghost $b$, $k\in A_b$, define its \emph{turn}: the pennies are $P\setminus\{k\}\cup\{b\}$ and
+the registers are
+\[
+r'_b=r_k+e_k,\qquad r'_p=r_p+(r_p)_b\,(r_k+e_k)\quad(p\in P\setminus\{k\}).
+\]
+These have the right coordinates on the new pennies, because $(r_k)_b=1$, and they span the board with its
+$k$th coordinate cleared, because $(r_p)_k=0$ for $p\ne k$. So the turn of $T$ is a table with board $V'$. Let
+$\Pi_1^-$ be $\Pi_1$ with its joins struck out, $(\Pi_1^-)^{-1}$ the same moves in reverse order with each place
+made a remove and each remove a place, and $\Pi_1^{*}$ the sequence $\Pi_1$ with each join $(c,A_c)$ in which
+$k\in A_c$ replaced by the join $(c,(A_c\,\triangle\,A)\cup\{b\})$. The claim is that
+\[
+\Pi_0\cdot\Pi_1^-\cdot\mathrm{remove}\ k\cdot(\Pi_1^-)^{-1}\cdot\mathrm{place}\ b\cdot\Pi_1^{*}
+\]
+is a legal sequence from the empty table to the turn of $T$.
+
+After $\Pi_0$ the square $k$ is a penny, since $k\in A$, and whole, since $b$ was the first ghost with $k$ in
+its support. By (a) and (b), $\Pi_1$ has no move at $k$ or $k+1$, and never removes a penny of $A$. The moves
+of $\Pi_1^-$ are legal after $\Pi_0$: each found its gate penny whole and its own square absent or whole on
+a table with more ghosts than it meets now. They end on the pennies $P$ with the ghosts of $\Pi_0$ only, so
+$k$ is whole; and the gate at $k$ is open, because $e_{k-1}\in V$ makes $k-1$ a whole penny of $T$, in no
+support at all. So remove $k$ is legal. The moves of $(\Pi_1^-)^{-1}$ are legal because each undoes a place or
+a remove at a square other than $k$ and $k+1$, between the same two tables with the penny $k$ taken away. That
+returns the table $\Pi_0$ reached, less the penny $k$. There the gate at $b$ is open, since it was open when
+$b$ joined and the gate penny $b-1$ is not $k$, which lies in $A$; $b$ is absent; and a penny is missing. So
+place $b$ is legal, and the table it gives is the turn of the table that $\Pi_0\cdot\mathrm{join}(b,A)$ reached:
+in that table $r_k=e_k+e_b$ and the registers of $A$ carry $e_b$, so its turn has $r'_b=e_b$ and the other
+registers as $\Pi_0$ left them.
+
+Last, let $T_1\to T_2$ be a move of $\Pi_1$. Then the corresponding move of $\Pi_1^{*}$ leads from the turn of
+$T_1$ to the turn of $T_2$. A gate penny or a removed penny $q$ of the move is whole on $T_1$, so $q\ne k$,
+$q\ne b$ and $(r_q)_b=0$, whence $r'_q=r_q=e_q$: it is whole on the turn. A square absent on $T_1$ is absent on
+the turn, whose registers have no coordinates but those of $T_1$'s. A place or a remove changes no other
+register, so it commutes with the turn. A join $(c,A_c)$ adds $e_c$ to $r_p$ for $p\in A_c$; on the turn that
+adds $e_c$ to $r'_p$ for $p\in A_c$ if $k\notin A_c$, and if $k\in A_c$ it adds $e_c$ to $r'_b$ and to $r'_p$
+for exactly those $p\ne k$ that lie in one of $A_c$ and $A$ and not the other, because $(r_p)_b=1$ exactly
+when $p\in A$. That is the join $(c,(A_c\triangle A)\cup\{b\})$, whose support avoids $c-1$, a whole penny of
+$T_1$ and so outside $A_c$, outside $A$ and different from $b$. So $\Pi_1^{*}$ is legal and ends on the turn
+of $T$.
+
+\emph{Conclusion.} A play with no marks is a sequence of places, removes, joins and leaves. If it has a
+leave, replace the part up to and through its first leave by a sequence with none that reaches a table with
+the same board; the rest of the play goes on from that board. This lowers the number of leaves by one, so
+every board reached has a table reached from the empty table by places, removes and joins. Let $B$ be its
+pennies. By (c), $B$ is reached in the strip game without a merge. Every whole answer is a penny, and (i) is
+Theorem~\ref{spec:wall} with $M=0$. If $V$ is spanned by unit vectors it is spanned by the $e_k$ whole on it,
+which are $|B|$ in number and lie in $B$.
+\end{proof}
+
+\begin{remark}[What the theorem uses, and where it stops]\label{spec:mixing-scope}
+The proof uses that nothing is erased at one point only: the moves $(\Pi_1^-)^{-1}$ run a stretch of the play
+backward. With a mark in that stretch they cannot be run backward, and Proposition~\ref{spec:mixing-play}
+shows the conclusion then fails: by Theorem~\ref{spec:wall}, $N_{\max}(2,1)=4$, and
+Proposition~\ref{spec:mixing} holds the fifth answer with two registers and one erasure. So $N_{\max}$ bounds
+a machine with marks only while each register holds one answer of the chain or none. An exhaustive search of
+the mixing game (\texttt{monograph/checks/ch22\_xor.py}, and for four registers
+\texttt{ch22\_xor\_search.cpp}) finds the farthest whole answer with $M\ge1$ marks to be
+$2^S-1+(M+1)\,2^{S-2}$ for $S=2$ and $M\le6$, $S=3$ and $M\le5$, and $S=4$ and $M=1$, the value
+Proposition~\ref{spec:mixing-play} reaches for every $S\ge2$ and $M\ge1$. That nothing goes further with
+marks is not proved for any $S\ge2$. The theorem itself is checked three ways in
+\texttt{monograph/checks/ch22\_mixwall.py}: the mixing game with no marks is searched to the end for $S=2$
+and $3$ (and for $S=4$ in \texttt{ch22\_mixwall\_search.cpp}) with and without leaves, and reaches the same
+boards; every one of those boards has a strip configuration under it as the theorem says; and the proof's
+own rewriting is run on random plays for $S\le6$ and each rewritten play refereed against the definition.
+A search bounded at answer $n$ loses nothing below $n$: clearing the coordinates above $n$ carries plays to
+plays. Nothing is claimed for a machine whose registers hold anything other than sums of answers. That a
+reversible machine needs hardly more space than an irreversible one given exponential time is Lange,
+McKenzie and Tapp's theorem (2000); that Bennett's schedule is optimal for iterating a one-way function is a
+conjecture of Frank and Ammer (2017); the theorem above is about room alone, and about machines of this
+one kind.
+\end{remark}
+
+\begin{remark}[Mixing against the clock]\label{spec:mixing-clock}
+Theorem~\ref{spec:mixing-wall} says how far and not how soon; its rewriting makes plays longer. Count one
+tick for each query. Three machines with no erasure were searched to the end
+(\texttt{monograph/checks/ch22\_mixclock.py}; the larger cases in \texttt{ch22\_xor\_clock.cpp}). If a query
+adds $h_k$ into one register while another register holds $h_{k-1}$ alone, and nothing else is allowed, the
+fewest ticks to hold $h_N$ alone equal $T_{\min}(N,S,0)$ of the strip game for $S=2,3,4$ and every
+$N\le2^S-1$. The same holds for $S=2,3$ when adding one register into another is allowed and counted as a
+tick. When such additions are free, which is the mixing game with a tick for each query, the fewest ticks
+are those of the strip game up to $N=S(S+1)/2$ and then fewer: $12$ against $13$ for $S=3$, $N=7$, and
+$19,22,26,30,35$ against $20,24,28,32,38$ for $S=4$, $N=11,\dots,15$. With marks, for $S=2$ and $M\le4$ and
+$S=3$ and $M\le5$, the mixing game never takes fewer than $2N-S$ ticks and takes exactly $2N-S$ for the same
+$N$ as the strip game, those up to $S(S+1)/2+(S-1)M$ of Theorem~\ref{spec:pacewall}. None of this is proved.
 \end{remark}
 
 \begin{proposition}[Turing's pace]\label{spec:pace} \kind{shown}
@@ -4624,6 +4767,41 @@ meet in it, and nothing at all when its butterflies are written as in (iii).
 \end{remark}
 
 \argued{sec:toll-time-space}
+
+\begin{proposition}[A job read once, in fixed room]\label{spec:or-stream} \kind{shown}
+A \emph{one-pass machine} with $W$ states for inputs of $n$ bits is a start state $q_0$ and, for each
+$t=1,\dots,n$, two maps $f_{t,0},f_{t,1}$ from the $W$ states to themselves; on $x_1\dots x_n$ it ends in
+$f_{n,x_n}\circ\dots\circ f_{1,x_1}(q_0)$, and it \emph{computes} a function of the input when inputs with
+different values end in different states. Let $m_t$ be the largest number of states that $f_{t,0}$ or
+$f_{t,1}$ sends to one state, $b_t=\log_2m_t$, and $B=\sum_tb_t$. If the machine computes the OR of its $n$
+bits, then
+\[
+n\;\le\;(W-1)+\frac W2\,B,\qquad\text{which for }W=2^S\text{ is}\qquad n\le(2^S-1)+B\cdot2^{S-1}.
+\]
+The parity of $n$ bits is computed, for every $n$, by a machine with $W=2$ and $B=0$.
+\end{proposition}
+\begin{proof}
+Let $z_t$ be the state after $t$ zeros and $A_t$ the set of states reached after $t$ bits not all zero. If
+$z_t\in A_t$, some input with a $1$ in its first $t$ bits and zeros after ends where the all-zero input
+ends; so $z_t\notin A_t$ and $|A_t|\le W-1$. Since $A_t\supseteq f_{t,1}(A_{t-1}\cup\{z_{t-1}\})$ and $f_{t,1}$
+sends at most $m_t$ states to one, $|A_t|\ge(|A_{t-1}|+1)/m_t$, so
+\[
+|A_t|\;\ge\;|A_{t-1}|+1-(|A_{t-1}|+1)\Bigl(1-\frac1{m_t}\Bigr)\;\ge\;|A_{t-1}|+1-\frac W2\,b_t ,
+\]
+using $|A_{t-1}|+1\le W$ and $1-1/m\le\tfrac12\log_2m$ for every whole $m\ge1$ (equality at $m=1,2$;
+$\tfrac23<\tfrac12\log_23$ at $m=3$; and for $m\ge4$ the left side is below $1\le\tfrac12\log_2m$). Summing from $|A_0|=0$ gives $W-1\ge|A_n|\ge n-\tfrac W2B$. For
+parity take $f_{t,0}$ the identity and $f_{t,1}$ the swap of the two states.
+\end{proof}
+
+\begin{remark}\label{spec:or-stream-reading}
+$b_t$ is the charge of the step in bits, the logarithm of its worst merge, as in the row law. The bound has
+the shape of Theorem~\ref{spec:wall}: free reach $2^S-1$, and a fixed number of squares for each bit of toll,
+here $2^{S-1}$ and there $2^{S-2}$ a mark. But the two tolls have different sources. The chain's steps lose
+nothing and the toll is forced by the room; OR loses $n-1$ bits whoever computes it with two states, and
+room buys the toll down. A search of every machine with two states for $n\le8$ and with four states for
+$n\le9$ (\texttt{monograph/checks/ch22\_or\_stream.py}) finds the least $B$ to be the bound rounded up to a
+whole bit every time: $n-1$ for two states and $\lceil(n-3)/2\rceil$ for four.
+\end{remark}
 
 \begin{remark}[Energy]\label{spec:energy}
 Demaine, Lynch, Mirano and Tyagi charge an instruction the bits it destroys. A merge on the strip forgets
