@@ -1,4 +1,4 @@
-\begin{thfigure}{Taking a leave out, with three registers. On the left a register holds 2 and 4 mixed; a penny goes on 1 and the 2 is taken out of the mix, which leaves 4 whole though no penny was ever put on it. On the right pennies alone come to the same board: the same moves with the mixing struck out, then 2 off, then those moves backward, then 4 on beside 3, then the moves forward again.}
+\begin{thfigure}{Doing without the taking out, with three registers. On the left a register holds 2 and 4 mixed; a penny goes on 1 and the 2 is taken out of the mix, which leaves 4 whole though no penny was ever put on it. On the right pennies alone come to the same board: the same moves with the mixing struck out, then 2 off, then those moves backward, then 4 on beside 3, then the moves forward again.}
 \begin{tikzpicture}[x=1cm,y=1cm]
   \renewcommand{\thcw}{0.6}\renewcommand{\thch}{0.46}\renewcommand{\thpr}{0.15}
   \newcommand{\halfpenny}[2]{%
@@ -14,7 +14,7 @@
   \node[th caps,anchor=west] at (0,0.42) {with the mix};
   \foreach \k in {0,...,4}{\node[th small,inner sep=0pt] at ({(\k+0.5)*\thcw},0.0) {\k};}
   \foreach \b/\t/\m [count=\i] in {
-      {3}/1/{4 rides with 2},
+      {3}/1/{4 mixed in with 2},
       {1,3}/1/{1 on},
       {1,3,4}/0/{}}{%
     \thstrip{-0.8*\i-0.1}{4}
