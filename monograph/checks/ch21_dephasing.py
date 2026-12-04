@@ -11,7 +11,11 @@ of the coherence, the share the chapter states, which is the same for p and 1 - 
 quantum bit with a reference, washing the phase out and then comparing back costs at least
 as much as the other way round, the inequality that share rests on; and the averaging step behind it,
 that a quantity with diminishing returns keeps at least a share q of its whole when each
-part is kept with chance q, on every coverage count over 2 to 4 parts.
+part is kept with chance q, on every coverage count over 2 to 4 parts.  Last, the ceiling read
+as a count of fresh paper: a blank qubit set to 0 comes through the noise unchanged whatever
+it sits beside; wiping a qubit is trading it for a blank and dropping the old one; and for
+whole numbers of qubits, blanks and ticks the count of blanks is the ceiling for the bigger
+machine solved for the blanks, a sheet for every 24.25 ticks at one hit in a hundred.
 """
 from itertools import product
 import numpy as np
@@ -67,5 +71,43 @@ for n in (2, 3, 4):
         for q in (0.0, 0.2, 0.5, 0.8, 1.0):
             avg = sum(np.prod([q if b else 1 - q for b in J]) * f(J) for J in product((0, 1), repeat=n))
             if avg < q * f((1,) * n) - 1e-9: fails.append(('3', n, q))
+# 4. the ceiling read as a count of fresh paper
+from fractions import Fraction
+ket0 = np.diag([1.0, 0.0])
+def ptrace_qubit(r, q, n, dR):
+    # drop qubit q of n from a state on the reference and n qubits
+    dims = [dR] + [2] * n
+    t = r.reshape(dims + dims)
+    t = np.trace(t, axis1=1 + q, axis2=1 + q + len(dims))
+    d = dR * 2 ** (n - 1)
+    return t.reshape(d, d)
+for n in (1, 2):
+    for dR in (1, 2):
+        d = dR * 2 ** n
+        for p in (0.01, 0.25, 0.6):
+            for _ in range(20):
+                r = rand_state(d, int(rng.integers(1, d + 1)))
+                # a blank beside the machine comes through a tick unchanged, and so does the rest
+                both = noise(np.kron(r, ket0), n + 1, dR, p)
+                if np.abs(both - np.kron(noise(r, n, dR, p), ket0)).max() > 1e-12: fails.append(('4 blank', n, dR, p))
+        for _ in range(20):
+            r = rand_state(d, int(rng.integers(1, d + 1)))
+            # wipe the last qubit: swap it with a blank, drop the old one
+            dims = [dR] + [2] * (n + 1)
+            t = np.kron(r, ket0).reshape(dims + dims)
+            k = len(dims)
+            t = np.swapaxes(np.swapaxes(t, k - 2, k - 1), 2 * k - 2, 2 * k - 1)
+            swapped = t.reshape(d * 2, d * 2)
+            wiped = ptrace_qubit(swapped, n, n + 1, dR)
+            if np.abs(wiped - np.kron(ptrace_qubit(r, n - 1, n, dR), ket0)).max() > 1e-12: fails.append(('4 wipe', n, dR))
+for pn, pd in ((1, 100), (1, 10), (1, 4), (3, 5)):
+    p = Fraction(pn, pd); rate = 4 * p * (1 - p) / (1 - 2 * p) ** 2
+    for n in range(0, 6):
+        for a in range(0, 8):
+            for T in range(0, 400):
+                under_the_ceiling = T * rate <= n + a + 1
+                enough_sheets = a >= rate * T - (n + 1)
+                if under_the_ceiling != enough_sheets: fails.append(('4 count', p, n, a, T))
+if 1 / (4 * Fraction(1, 100) * Fraction(99, 100) / Fraction(98, 100) ** 2) != Fraction(2401, 99): fails.append('4 rate')
 print('failures:', len(fails))
 for f_ in fails[:10]: print(f_)

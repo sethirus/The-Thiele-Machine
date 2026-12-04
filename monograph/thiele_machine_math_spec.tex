@@ -3230,6 +3230,25 @@ $E_R(\omega)\ge -h(F)-F\log_2 s-(1-F)\log_2(1-s)\ge kF-h(F)$, and $\ge 1-h(F)$ w
 gives (b). Pinsker's inequality, $\|\omega-\sigma\|_1^2\le(2\ln 2)D(\omega\|\sigma)$, gives (c).
 \end{proof}
 
+\begin{corollary}[Fresh paper at a rate]\label{spec:dephasing-rate} \kind{shown from Theorem~\ref{spec:dephasing}}
+In the setting of Theorem~\ref{spec:dephasing}(b) with $k=1$ and $F>1/2$, suppose that during the run the
+computer is also handed fresh qubits, each in the state $|0\rangle$ and each joining $A$ at a tick of the
+computer's choosing, and resets qubits of its own to $|0\rangle$; let $a$ be the number of handings and resets
+together. Then
+\[
+a\ \ge\ \frac{c_p\,(1-h(F))}{(1-2p)^2}\;T\;-\;(n+1-S_0).
+\]
+\end{corollary}
+\begin{proof}
+Let $A'$ be $A$ with $a$ further qubits, each starting in $|0\rangle$, so the entropy of the start is still
+$S_0$. A reset of a qubit is a swap with a further qubit that has not yet been used, after which the old one
+is not used again; a swap is unitary. A further qubit not yet used is in the state $|0\rangle\langle0|$,
+which $D_p$ fixes, and the channel at each tick acts on it as the identity, so that channel stays unital. A
+qubit that is no longer used is left out by the final channel from $A'$ to $B$, and the noise on it does not
+change the state of the rest. So the run is a run of Theorem~\ref{spec:dephasing} on the $n+a$ qubits of $A'$
+with the same $\omega$, and (b) gives $T\le(1-2p)^2\,(n+a+1-S_0)/(c_p(1-h(F)))$, which is the claim.
+\end{proof}
+
 \begin{theorem}[How much room keeping takes]\label{spec:room} \kind{shown}
 Let $F:S\to S$ and let $Z\subseteq S$ be the states holding the fixed value, with $F(x)\in Z$ for every $x$.
 Let $s_1,\dots,s_N$ be distinct starts, $L$ of them in $Z$, with $F(s)=s$ for each start $s\in Z$. Let
