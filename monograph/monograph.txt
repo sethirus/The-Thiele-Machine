@@ -286,7 +286,7 @@ III    The workbench                                             249
                  22.5 The walk tells the truth                         326
                  22.6 What a machine can do that a penny can’t         327
                  22.7 What the law says about the blindfold            342
-                 22.8 Put time on the clock                            342
+                 22.8 Put time on the clock                            343
                  22.9 Every speed in between                           346
                  22.10 The price list                                  352
                  22.11 A chain inside any computation                  357
@@ -12886,14 +12886,14 @@ the mark is the first, the old board touched nothing past 4u, and that’s enoug
                than 3u. The walk has to find that square loose, and everything behind it then sits
                at 2u or lower, where nothing reaches past 3u − 1 with S − 1 in hand: 2u − 1 with
                no penny frozen, and at most u − 1 past a frozen penny otherwise.
-                   The old board was anchored. The square c was free on it and past 4u, so it’s on
-               the ladder of a frozen penny. Call that penny’s square a. Nothing frozen on the
-               old board is past a, because it would have to stand between a and c, on a’s own
-               free squares. If nothing else is frozen the old board is a penny frozen alone, and
-               anchored. If something else is, the ladder is at most u long, so a is past 4u, and
-               what I have to show is that what’s frozen behind a washes out. The penny on c was
-               kept with its free squares struck out. Put them back, take c itself out, and add what
-               you get to the low part. What you get is something the low part already makes,
+                   The old board was anchored. The square c was free on it and past 4u, so it’s one
+               of the free squares after a frozen penny. Call that penny’s square a. Nothing frozen
+               on the old board is past a, because it would have to stand between a and c, on a’s
+               own free squares. If nothing else is frozen the old board is a penny frozen alone,
+               and anchored. If something else is, at most u squares are free after a, so a is past 4u,
+               and what I have to show is that what’s frozen behind a washes out. The penny on c
+               was kept with its free squares struck out. Put them back, take c itself out, and add
+               what you get to the low part. What you get is something the low part already makes,
                plus answers on the low part’s free squares, and a thing made only of free squares
                changes nothing with a register more in hand. So this fuller low part washes out
                as well, and it touches nothing past 4u, short of a. Now walk the old board down
@@ -12901,27 +12901,28 @@ the mark is the first, the old board touched nothing past 4u, and that’s enoug
                fuller low part and one thing more, and the one thing more is what carries a. So
                what doesn’t touch a is the fuller low part exactly. What the walk freezes behind a is
                what it freezes of that, and it washes out.
-                   And c is at most a + u. If two or more things were frozen on the old board, its
-               ladders are at most u long and c is on the one from a. So let the old board be a
-               penny frozen alone on a. Then 2u squares are free after the input and 2u after a,
-               and the old board touches nothing but those and a. It touches c, which is past 5u,
-               so a is past 3u. The low part of the new board sits on the old board’s squares and
-               washes out. It has no gap, and a is past 3u, so all of it is at 2u or lower. Then with
-               S − 1 in hand or fewer it reaches no further than 3u − 1, and its free squares stop
-               at 3u. So neither the low part nor the penny on c, free squares put back, touches a.
-               On the old board c is loose. So what’s behind c there reaches c − 1 with S − 1 in
-                                                      22.6 What a machine can do that a penny can’t   335
+                   And c is at most a + u. If two or more things were frozen on the old board, at
+               most u squares are free after each frozen penny, and c is one of those after a. So
+               let the old board be a penny frozen alone on a. Then 2u squares are free after the
+               input and 2u after a, and the old board touches nothing but those and a. It touches
+               c, which is past 5u, so a is past 3u. The low part of the new board sits on the old
+               board’s squares and washes out. It has no gap, and a is past 3u, so all of it is at 2u
+               or lower. Then with S − 1 in hand or fewer it reaches no further than 3u − 1, and
+               its free squares stop at 3u. So neither the low part nor the penny on c, free squares
+               put back, touches a. On the old board c is loose. So what’s behind c there reaches
+                                                     22.6 What a machine can do that a penny can’t   335
 
 
-hand, and that’s the low part and one thing more, the thing that carries a. Walk it.
-Its farthest square is a or beyond, and the low part with S − 2 in hand falls short of
-the square beside that, so the one thing more is pinned on top of the low part. If it
-stayed a mixture it would be dead weight, and the reach behind c would be the low
-part’s, short of c − 1. So the walk keeps a penny there. To keep a penny it has to
-be rid of everything else the thing had in it, by striking it out or by making it from
-what’s frozen below, and all of that sits at 3u or lower. The thing carries a, which
-is past 3u. So the penny is on a, at most S − 2 registers are free behind c, and the
-reach there is at most a + u − 1. It’s at least c − 1. So c is at most a + u.
+c − 1 with S − 1 in hand, and that’s the low part and one thing more, the thing that
+carries a. Walk it. Its farthest square is a or beyond, and the low part with S − 2 in
+hand falls short of the square beside that, so the one thing more is pinned on top of
+the low part. If it stayed a mixture it would be dead weight, and the reach behind c
+would be the low part’s, short of c − 1. So the walk keeps a penny there. To keep a
+penny it has to be rid of everything else the thing had in it, by striking it out or by
+making it from what’s frozen below, and all of that sits at 3u or lower. The thing
+carries a, which is past 3u. So the penny is on a, at most S − 2 registers are free
+behind c, and the reach there is at most a + u − 1. It’s at least c − 1. So c is at most
+a + u.
     That’s the wall. With one mark or more a machine that mixes holds no answer
 whole past (2S − 1) + ( M + 1) · 2S−2 , and the play further up gets there, so that is
 exactly how far it goes. The walk reads what the registers can be added up to make,
@@ -12938,26 +12939,33 @@ either.
     First the rule, said exactly. A board is everything its registers can be added up to
 make. Call each of those a thing on the board, and say the board needs d registers
 when d is the fewest things that all the rest can be added up from. You have p in
-hand, d or more. Take the farthest square the board touches, a. The things that
-don’t touch a are a board too, the board behind a. It needs one register fewer, and
-the whole board is the board behind and one thing more. Any thing that touches a
-will do for the one thing more, because two things that touch a add up to one that
-doesn’t. Walk the board behind with p − 1 in hand. If its reach is a − 1 or more, a is
-loose: strike a out of every thing on the board and walk what that leaves, with p. If
-its reach is less, a is pinned: take a thing that touches a, strike out of it every answer
-on a free square of the board behind, and keep it. The board’s frozen part is then
-what’s frozen behind and the kept thing, and all that can be added up from them.
-    Count what a pinned square does. Say the board behind froze t things with p − 1
-in hand. The board freezes t + 1 with p, so the same p − 1 − t registers are free, and
-the ladders are as long as they were behind. The free squares behind stop one past
-the reach behind, short of a, so the strike left a in the kept thing. If the frozen part
-can make a’s answer by itself, there’s a frozen penny on a: the board’s free squares
-are the ones behind and the ladder after a, and its reach is the end of that ladder. If
+hand, d or more. A blank board freezes nothing. Otherwise take the farthest square
+the board touches, a. The things that don’t touch a are a board too, the board behind
+a. It needs one register fewer, and the whole board is the board behind and one
+thing more. Any thing that touches a will do for the one thing more, because two
+things that touch a add up to one that doesn’t. Walk the board behind with p − 1
+in hand. If its reach is a − 1 or more, a is loose: strike a out of every thing on the
+board and walk what that leaves, with p. If its reach is less, a is pinned: take a thing
+that touches a, strike out of it every answer on a free square of the board behind,
+and keep it. The board’s frozen part is then what’s frozen behind and the kept thing,
+and all that can be added up from them.
+    Count what a pinned square does. Say the board behind froze t things with
+p − 1 in hand. The walk keeps only things of the board with answers struck out of
+them, and no more of them than the board needs registers. So what’s frozen behind
+touches nothing as far out as a, and t is p − 1 or less. The board freezes t + 1 with
 336   22 Time, space and the toll
 
 
-               it can’t, the kept thing is dead weight, and the board’s free squares and its reach are
-               exactly those of the board behind with p − 1. A loose square does nothing to the
+               p, so the same p − 1 − t registers are free. Call that number f . The free squares
+               after a frozen penny, or after the input, are the 2 f squares that follow it, the ladder
+               and one square more, and there are as many of them as there were behind. The free
+               squares behind stop one past the reach behind, short of a, so the strike left a in the
+               kept thing. So anything frozen that doesn’t touch a is frozen behind, and the frozen
+               pennies short of a are the frozen pennies behind. If the frozen part can make a’s
+               answer by itself, there’s a frozen penny on a: the board’s free squares are the ones
+               behind and the 2 f after a, and its reach is a + 2 f − 1, one short of the last of them.
+               If it can’t, the kept thing is dead weight, and the board’s free squares and its reach
+               are exactly those of the board behind with p − 1. A loose square does nothing to the
                count: the board has the frozen part, the free squares and the reach of the board
                with a struck out. And two things are true of any board, from how the free squares
                were laid out. No free square is more than one past the reach. And every square
@@ -12977,28 +12985,29 @@ are the ones behind and the ladder after a, and its reach is the end of that lad
                the old frozen part with more struck out of it, which needs no more registers than it
                did, and the thing put on adds one at most.
                    A thing of free squares changes nothing. If the thing put on is made only of answers
-               on the board’s free squares, then with the register more the board freezes exactly
-               what it would have frozen without the thing.
+               on the board’s free squares, then the board with the thing and the board without it
+               freeze the same, both read with the register more.
                    One more in hand lifts the reach. Take one register more in hand and put nothing
-               on. The reach goes up by at least a ladder, 2 f if f registers were free.
-                   On the blank board all four are plain. Nothing is frozen, and a register more
-               doubles the ladder from the input. For any other board, suppose all four are settled
-               for every board whose farthest square is nearer, whatever is in hand. In the second
-               and third the board that counts is the bigger one, with the thing on it. I’ll show the
-               four pass up, in that order.
-                   Struck out, earned. Call the far square a. The board behind is nearer, so striking
-               its free squares out of it leaves its frozen part, which touches nothing as far out
-               as a and needs no more than the p − 1 registers in hand. Two things that touch a
-               differ by a thing of the board behind, so after the strike the two kept things differ by
-               something frozen behind, and it doesn’t matter which thing the walk took. Say a
-               is pinned. The board’s free squares are the ones behind and perhaps a ladder past
-               a, where the board touches nothing. So striking them out of the board strikes the
-               board behind down to its frozen part and the one thing more down to the kept thing.
-               Say a is loose. The board reads as the board with a struck out, which is nearer, so
-               the frozen part is that board with the free squares struck out. Striking a and then
+               on. The reach goes up by at least 2 f , if f registers were free.
+                   In the second and third the board that counts is the bigger one, with the thing on
+               it. When the board that counts is blank all four are plain. Nothing is frozen, nothing
+               was put on, and a register more takes the reach from 2 p − 1 to 2 p+1 − 1, which is
+               2 p more. For any other board, suppose all four are settled whenever the board that
+               counts has a nearer farthest square, whatever is in hand. I’ll show the four pass up,
+               in that order.
                                                     22.6 What a machine can do that a penny can’t   337
 
 
+    Struck out, earned. Call the far square a. The board behind is nearer, so striking
+its free squares out of it leaves its frozen part, which touches nothing as far out
+as a and needs no more than the p − 1 registers in hand. Two things that touch a
+differ by a thing of the board behind, so after the strike the two kept things differ
+by something frozen behind, and it doesn’t matter which thing the walk took. Say
+a is pinned. The board’s free squares are the ones behind and perhaps some past
+a, where the board touches nothing. So striking them out of the board strikes the
+board behind down to its frozen part and the one thing more down to the kept thing.
+Say a is loose. The board reads as the board with a struck out, which is nearer, so
+the frozen part is that board with the free squares struck out. Striking a and then
 the free squares is the same as striking the free squares, as long as a is one of them.
 It is. The board behind reaches a − 1 with p − 1 in hand and its frozen pennies are
 short of a, so a is free on the board behind. The board with a struck out is the board
@@ -13021,36 +13030,37 @@ There are three ways it can go.
 behind does, and b is loose on the new board. Both boards read with b struck out,
 the new one is still the old one and a thing more, and both are nearer.
     Pinned on both. The old board’s free squares are those of the old board behind,
-and the ladder after b if there’s a frozen penny on b. The new board’s are those of
-the new board behind, and a ladder after b at least as long if there’s a frozen penny
+and the ones after b if there’s a frozen penny on b. The new board’s are those of the
+new board behind, and the ones after b, at least as many, if there’s a frozen penny
 on b there. So all I need is that a frozen penny on b stays one. Take a thing of the
 old board that touches b. A frozen penny on b means the kept thing is b’s answer by
 itself, give or take something frozen behind. The kept thing is that thing with free
 squares of the old board behind struck out, and by the first fact whatever is frozen
 behind is a thing of the old board behind with those same squares struck out. So the
 thing, with b’s answer taken out of it, is a thing of the old board behind plus answers
-on free squares of the old board behind. Call that the penny’s receipt. Now walk the
-new board with the same thing. The thing of the old board behind is on the new
-board behind, and those free squares are free there. So when the walk strikes the
-new board behind’s free squares out, what’s left of the receipt is something frozen
-behind, and what’s left of the thing is b’s answer and that. Take it off and b’s answer
-stands by itself. A frozen penny.
-    Pinned on the old board and loose on the new. The new board reads as the new
-board behind and one thing more, the old thing that touched b with b struck out,
-and it’s read with p + 1. Free squares of the old board behind are free on the new
-board behind and so free on this: free stays free, twice. If the kept thing was dead
 338   22 Time, space and the toll
 
 
-               weight on the old board, those are all its free squares. If there was a frozen penny
-               on b, the ladder after b has to be free as well. By the receipt, the one thing more is
-               a thing of the new board behind plus answers on its free squares. So by the third
-               fact this board freezes what the new board behind freezes with p + 1. By the fourth
-               fact that reaches at least a ladder past where the new board behind reaches with p,
-               which is b − 1 or beyond because b is loose, and the ladder is at least as long as the
-               old one. Nothing frozen there is as far out as b. So every square from b to the end of
-               the old ladder is past the frozen pennies and no more than one past the reach. It’s
-               free.
+               on free squares of the old board behind. Call that the penny’s receipt. Now walk the
+               new board with the same thing. The thing of the old board behind is on the new
+               board behind, and those free squares are free there. So when the walk strikes the
+               new board behind’s free squares out, what’s left of the receipt is something frozen
+               behind, and what’s left of the thing is b’s answer and that. Take it off and b’s answer
+               stands by itself. A frozen penny.
+                   Pinned on the old board and loose on the new. The new board reads as the new
+               board behind and one thing more, the old thing that touched b with b struck out,
+               and it’s read with p + 1. Free squares of the old board behind are free on the new
+               board behind and so free on this: free stays free, twice. If the kept thing was dead
+               weight on the old board, those are all its free squares. If there was a frozen penny on
+               b, the squares after b that were free have to be free as well. Say the old board had f
+               registers free, so those are the squares from b + 1 to b + 2 f . By the receipt, the one
+               thing more is a thing of the new board behind plus answers on its free squares. So
+               by the third fact this board freezes what the new board behind freezes with p + 1.
+               The new board behind has at least f registers free with p in hand, so by the fourth
+               fact that reaches at least 2 f further than the new board behind reaches with p. And
+               with p it reaches b − 1 or beyond, because b is loose. So the reach is b − 1 + 2 f or
+               more. Nothing frozen there is as far out as b. So every square from b to b + 2 f is
+               past the frozen pennies and no more than one past the reach. It’s free.
                    A thing of free squares, earned. The old board is walked with p, the thing is made
                of answers on its free squares, and the new board is walked with p + 1, far square b.
                If the old board already makes the thing there’s nothing to show.
@@ -13071,20 +13081,20 @@ board behind and so free on this: free stays free, twice. If the kept thing was 
                fact one size down the two freeze the same with p in hand. Then with p + 1 the
                walk gets the same answer for b on both boards. If b is pinned on both, the same
                thing is struck the same way and kept, and the frozen parts are the same. If b is
-               loose on both, the old board reads as its board behind and one thing more, and the
-               new board reads as that with the thing on it. The thing’s squares were free on the
-               old board behind with p − 1, so they’re free on that with p, because free stays free.
-               So this fact one size down finishes it.
-                   One more in hand, earned. Far square b, and say the board behind freezes t things
-               with p − 1 in hand. By what’s settled, with p in hand it freezes t at most and reaches
-               at least 2 p−1−t further. With p in hand the walk asks the board behind with p − 1,
-               and with p + 1 it asks it with p, so a square that was loose stays loose. Three ways
-               again.
-                   Loose both times. Both walks read the board with b struck out. Nearer, and
-               settled.
                                                       22.6 What a machine can do that a penny can’t   339
 
 
+loose on both, the old board reads as its board behind and one thing more, and the
+new board reads as that with the thing on it. The thing’s squares were free on the
+old board behind with p − 1, so they’re free on that with p, because free stays free.
+So this fact one size down finishes it.
+    One more in hand, earned. Far square b, and say the board behind freezes t things
+with p − 1 in hand. By what’s settled, with p in hand it freezes t at most and reaches
+at least 2 p−1−t further. With p in hand the walk asks the board behind with p − 1,
+and with p + 1 it asks it with p, so a square that was loose stays loose. Three ways
+again.
+    Loose both times. Both walks read the board with b struck out. Nearer, and
+settled.
     Pinned both times. With p the board freezes t + 1, so p − 1 − t are free and the
 lift I owe is 2 p−1−t . If there’s a frozen penny on b with p there’s one with p + 1, by
 its receipt, as before. At least p − t registers are free now, so the reach goes from
@@ -13095,45 +13105,47 @@ it’s at least the board behind’s with p.
 p − 1 and makes it with p. With p + 1 the board reads as the board behind and one
 thing more, the thing that touched b with b struck out. If there was a frozen penny
 on b, its receipt says the one thing more is a thing of the board behind plus answers
-on its free squares, so by the third fact the reach is the board behind’s with p + 1.
-That’s at least its reach with p, which is b − 1 or more, plus a ladder of at least 2 p−t .
-The old reach was b + 2 p−1−t − 1, and b − 1 + 2 p−t is exactly 2 p−1−t more than
-that. If the kept thing was dead weight, the old reach was the board behind’s with
-p − 1, and the new one is at least the board behind’s with p, since a thing more and
-a register more don’t lower a reach.
+on squares that were free behind with p − 1. Free stays free, so they’re free behind
+with p, and by the third fact the reach is the board behind’s with p + 1. That’s at
+least its reach with p, which is b − 1 or more, plus 2 p−t or more. The old reach was
+b + 2 p−1−t − 1, and b − 1 + 2 p−t is exactly 2 p−1−t more than that. If the kept thing
+was dead weight, the old reach was the board behind’s with p − 1, and the new one
+is at least the board behind’s with p, since a thing more and a register more don’t
+lower a reach.
     That’s the four facts. Now the three things.
     No whole answer is past the reach, and the square after a whole answer is free.
 Square 1 is always free, being the first square after the input. Say the board makes
 the answer to k whole, and let a be its far square. If k is a, take that answer for the
 thing that touches a. If a is pinned, nothing is struck out of it, so it’s kept as it is, a
-frozen penny: the reach is a or more, and a + 1 is on its ladder. If a is loose, striking
-a out leaves the board behind, read with p. It reached a − 1 with p − 1, and one
-more in hand lifts a reach, so it reaches a. Its frozen pennies are short of a, so a + 1
-is free. If k is short of a, the answer to k is on the board behind and on the board
-with a struck out. If a is pinned, the board reaches at least as far as the board behind
-and has its free squares. If a is loose, the board reads as the struck board. Either
-way it’s settled one size down.
-    A step changes nothing. On boards a step is this. Part of the board, call it the rest,
-makes the answer to k − 1 whole, or else k is 1. The board is the rest and one thing
-more, and the step adds the answer to k into that thing. If the rest already makes k
-whole, the board doesn’t change. Otherwise I say the board before and the board
-after freeze the same, with any number in hand that covers both. The thing can be
-traded for itself plus anything the rest makes, and the two boards are what they
-were. Measure a step by whichever is farther out, its k or the far square of the board
-before, and suppose the claim is settled for every step that measures less.
-    Say k is past everything the board before touches. On the board after, k is the far
-square and the board behind it is the rest. The rest reaches k − 1 with one fewer
-in hand, because it makes k − 1 whole and no whole answer is past the reach, or
-because k is 1. So k is loose, and striking it out gives back the board before.
+frozen penny: the reach is a or more, and a + 1 is free, the first square after it. If a
+is loose, striking a out leaves the board behind, read with p. It reached a − 1 with
+p − 1, and one more in hand lifts a reach, so it reaches a. Its frozen pennies are
+short of a, so a + 1 is free. If k is short of a, the answer to k is on the board behind
+and on the board with a struck out. If a is pinned, the board reaches at least as far
+as the board behind and has its free squares. If a is loose, the board reads as the
+struck board. Either way it’s settled one size down.
 340   22 Time, space and the toll
 
 
+                   A step changes nothing. On boards a step is this. Part of the board, call it the rest,
+               makes the answer to k − 1 whole, or else k is 1. The board is the rest and one thing
+               more, and the step adds the answer to k into that thing. If the rest already makes k
+               whole, the board doesn’t change. Otherwise I say the board before and the board
+               after freeze the same, with any number in hand that covers both. The thing can be
+               traded for itself plus anything the rest makes, and the two boards are what they
+               were. Measure a step by whichever is farther out, its k or the far square of the board
+               before, and suppose the claim is settled for every step that measures less.
+                   Say k is past everything the board before touches. On the board after, k is the far
+               square and the board behind it is the rest. The rest reaches k − 1 with one fewer
+               in hand, because it makes k − 1 whole and no whole answer is past the reach, or
+               because k is 1. So k is loose, and striking it out gives back the board before.
                    Say k is the far square of the board before. If the rest touches k, trade the thing
-               for one that doesn’t. Then both boards have far square k, and the answer to k − 1
-               is on the board behind in both, so k is loose on both. With k struck out they’re one
-               board. If the rest doesn’t touch k, the thing does, and the board after is the board
-               before with k struck out. And k is loose on the board before, for the reason just
-               given.
+               for one that doesn’t. Here k isn’t 1, or the rest would make it whole. Then both
+               boards have far square k, and the answer to k − 1 is on the board behind in both, so
+               k is loose on both. With k struck out they’re one board. If the rest doesn’t touch k,
+               the thing does, and the board after is the board before with k struck out. And k is
+               loose on the board before, for the reason given when k was past the board: the rest
+               reaches k − 1 with one fewer in hand.
                    Say k is short of the far square, a. Then a is the far square after the step too. If
                the rest touches a, trade the thing for one that doesn’t. Then the boards behind
                a, before and after, are a step apart themselves, since the rest behind a still makes
@@ -13154,22 +13166,22 @@ because k is 1. So k is loose, and striking it out gives back the board before.
                pennies climb it, every move a step of the machine, with the frozen registers sitting
                still. That makes k − 1 whole, and at the top of the highest ladder it makes the reach
                whole. Whatever was climbed can be climbed back down.
-                   Now the way down, by the far square a. The board is the board behind and one
-               thing more. Hold the one thing more in a register of its own and play the board
-               behind down to its frozen part with the other p − 1. That’s settled, and it never calls
-               on the extra register. Say a is pinned. Take each free square k of the board behind
-               whose answer is in the one thing more. Climb until k − 1 is whole, add k in, which
-               takes it out, and climb back down. Square 1 needs no climb. At the end the register
-               holds the kept thing, and the registers together hold the frozen part. Say a is loose.
-               Then a − 1 is a frozen penny behind, or it’s the input, or it’s past every frozen penny
-               behind and no further than the reach behind. In the last case a is free behind, and a
-               climb makes a − 1 whole. Add a into the one thing more, which takes it out. Then
-               make every step so far over again in the opposite order. The registers hold the board
-               with a struck out, which is nearer and plays down to its frozen part, and that’s the
-               board’s frozen part.
-                                                     22.6 What a machine can do that a penny can’t   341
+                                                    22.6 What a machine can do that a penny can’t   341
 
 
+    Now the way down, by the far square a. The board is the board behind and one
+thing more. Hold the one thing more in a register of its own and play the board
+behind down to its frozen part with the other p − 1. That’s settled, and it never calls
+on the extra register. Say a is pinned. Take each free square k of the board behind
+whose answer is in the one thing more. Climb until k − 1 is whole, add k in, which
+takes it out, and climb back down. Square 1 needs no climb. At the end the register
+holds the kept thing, and the registers together hold the frozen part. Say a is loose.
+Then a − 1 is a frozen penny behind, or it’s the input, or it’s past every frozen penny
+behind and no further than the reach behind. In the last case a is free behind, and a
+climb makes a − 1 whole. Add a into the one thing more, which takes it out. Then
+make every step that came before that one over again, in the opposite order. The
+registers hold the board with a struck out, which is nearer and plays down to its
+frozen part, and that’s the board’s frozen part.
     So a board is joined to its frozen part by steps that never need more than p
 registers. Take one register more in hand. Each of those is still a step, and a step
 changes nothing. So with one more in hand a board freezes what its frozen part
@@ -13178,8 +13190,9 @@ freezes.
 answer is past the reach, and by the first of the four facts every square a board
 touches is free or touched by its frozen part, which is the second. The way down
 and the way up, with the third of the four facts, are the third. On a board of pennies
-every kept thing is a penny and nothing is ever struck out, so the cases with dead
-weight never come up, and what’s left is the walk of the last two sections.
+the walk can take the penny on a for its thing every time. Nothing is struck out of
+it, so every kept thing is a penny, the cases with dead weight never come up, and
+what’s left is the walk of the last two sections.
     So here is what the law of room and marks is, said as carefully as I can. For
 pennies it’s exact, and proved. For a machine that mixes and throws nothing away
 it’s the same law, Bennett’s wall for any number of registers, and that’s proved too.
@@ -13196,20 +13209,23 @@ back out, and I don’t know that nothing beats this.
 can’t be run backward from its answer alone. A step that can, the next number in
 a count, needs none of this: one register does it and nothing is thrown away. The
 section on where the toll comes from the job has a step like that. The second is
-time. Klaus-Jörn Lange, Pierre McKenzie and Alain Tapp showed in 2000 that a
-machine built never to merge needs hardly any more room than one that merges
-freely, at the price of a run that takes exponentially long. Nobody will run a chain
-that way, but it means no wall of this kind holds for a machine with all the time in
-the world. Whether Bennett’s way is the best any machine can do in reasonable time
-is a question in print. Michael Frank and Josephine Ammer conjectured that it is, for
-exactly this job, a chain of steps that can’t be run backward, and proved part of it for
-a machine handed the step as a sealed box. As far as I know it’s still a conjecture.
-    Everything else in this chapter is about pennies. Where it says registers, read one
-answer to a register.
 342   22 Time, space and the toll
 
 
+               time. Klaus-Jörn Lange, Pierre McKenzie and Alain Tapp showed in 2000 that a
+               machine built never to merge needs hardly any more room than one that merges
+               freely, at the price of a run that takes exponentially long. Nobody will run a chain
+               that way, but it means no wall of this kind holds for a machine with all the time in
+               the world. Whether Bennett’s way is the best any machine can do in reasonable time
+               is a question in print. Michael Frank and Josephine Ammer conjectured that it is, for
+               exactly this job, a chain of steps that can’t be run backward, and proved part of it for
+               a machine handed the step as a sealed box. As far as I know it’s still a conjecture.
+                   Everything else in this chapter is about pennies. Where it says registers, read one
+               answer to a register.
+
+
                22.7 What the law says about the blindfold
+
                Put the three machines back on the strip. Bennett’s is M = 0: a wall at 2S − 1, so
                a run of N steps needs enough registers that 2S is more than N and, as the next
                section shows, a crawl. Turing’s is M unbounded: two registers, a mark a square,
@@ -13223,40 +13239,40 @@ answer to a register.
                forced by the room. Give the game S pennies and N squares and the number of
                marks has a floor you can compute, whatever schedule you play. A machine that
                mixes moves that floor by one mark and doesn’t take it away.
-                     TURING’S MACHINE              two pennies, a lift a square, and no mark on the bill
+                                                                                       22.8 Put time on the clock   343
+
+
+      TURING’S MACHINE              two pennies, a lift a square, and no mark on the bill
 
 
 
-                       0      1      2      3       4      5       6          7   8      9     10     11     12
+        0      1      2      3       4      5       6          7   8      9     10     11     12
 
 
-                     BENNETT’S MACHINE             three pennies, no lifts,       and a wall at 7
-
-
-
-                       0      1      2      3       4      5       6          7   8      9     10     11     12
-
-
-                     THE THIELE MACHINE                                  two lifts, two marks written down: 11
-
-
-                       0      1      2      3       4      5       6          7   8      9     10     11     12
-               The three machines on one strip. Turing’s lifts a penny every square and counts none of it. Bennett’s never
-                            lifts and stops at its wall. The Thiele machine lifts, and writes each lift down.
+      BENNETT’S MACHINE             three pennies, no lifts,       and a wall at 7
 
 
 
-               22.8 Put time on the clock
-
-               Everything so far let a run take as long as it liked. Now count ticks: every move, on
-               or off, is one, and a merge is a move like any other. What does fast cost?
-                   Start with a floor that holds for every game. To reach square N you put a penny
-               on every square from 1 to N at least once, because each square needs a penny on
-               the one before it. At the end at most S of them are still on, so at least N − S came
-               off. Any run that reaches N takes at least 2N − S ticks. Call that pace, two ticks a
-                                                                         22.8 Put time on the clock   343
+        0      1      2      3       4      5       6          7   8      9     10     11     12
 
 
+      THE THIELE MACHINE                                  two lifts, two marks written down: 11
+
+
+        0      1      2      3       4      5       6          7   8      9     10     11     12
+The three machines on one strip. Turing’s lifts a penny every square and counts none of it. Bennett’s never
+             lifts and stops at its wall. The Thiele machine lifts, and writes each lift down.
+
+
+
+22.8 Put time on the clock
+
+Everything so far let a run take as long as it liked. Now count ticks: every move, on
+or off, is one, and a merge is a move like any other. What does fast cost?
+    Start with a floor that holds for every game. To reach square N you put a penny
+on every square from 1 to N at least once, because each square needs a penny on
+the one before it. At the end at most S of them are still on, so at least N − S came
+off. Any run that reaches N takes at least 2N − S ticks. Call that pace, two ticks a
 square, Turing’s pace: it’s what his machine does with two pennies and a mark a
 square.
     Can you keep Turing’s pace with Bennett’s rules? For a while. Three pennies, no
@@ -13272,29 +13288,30 @@ exact, so nothing was wasted: every square from 1 to N got its penny exactly onc
 in order, and a penny that came off never went back. Exactly N − S came off, so
 exactly S are on the strip at the end. Three things follow from that, and the rest is
 counting.
-    One. Call the farthest square that has had its penny so far the front. The front
-penny is always on the strip. If it came off, the next square could never get its penny:
-it needs the front beside it, and the front has had its one turn.
-    Two. Call the S pennies on the strip at the end the survivors, and write their
-squares in order, q1 < q2 < · · · < qS , with the last of them on square N. A survivor
-sits where it is from the moment it goes on, because nothing that comes off comes
-back.
-    Three. Every other square loses its penny once. If it comes off for free, the square
-to its left was the input or held a penny at that moment, and such a penny comes
-off later or is a survivor. So wherever a stretch of neighbouring squares all come off
-for free, the rightmost goes first and the rest follow from the right.
-    Now take the gap behind a survivor, the squares between one survivor and the
-next. Let i count the survivors to the left of the gap, so the first gap, from the input
-up to q1 , has i = 0. With no marks every square in the gap comes off free, so the
-gap’s rightmost square goes first. Look at the strip at that moment. The whole gap
-is on it: every square of the gap had its penny before the rightmost did, and none
-has come off yet. The i survivors to its left are on it. And the front penny is on it,
-somewhere to the right, since the penny coming off can’t be the front. That’s the
-gap, i survivors and one more, all at once, in S pennies. So the gap with i survivors
-to its left holds at most S − i − 1 squares. Count each gap together with the survivor
-that closes it: at most S, then S − 1, and so on down to 1. They add to S(S + 1)/2.
 344   22 Time, space and the toll
 
+
+                   One. Call the farthest square that has had its penny so far the front. The front
+               penny is always on the strip. If it came off, the next square could never get its penny:
+               it needs the front beside it, and the front has had its one turn.
+                   Two. Call the S pennies on the strip at the end the survivors, and write their
+               squares in order, q1 < q2 < · · · < qS , with the last of them on square N. A survivor
+               sits where it is from the moment it goes on, because nothing that comes off comes
+               back.
+                   Three. Every other square loses its penny once. If it comes off for free, the square
+               to its left was the input or held a penny at that moment, and such a penny comes
+               off later or is a survivor. So wherever a stretch of neighbouring squares all come off
+               for free, the rightmost goes first and the rest follow from the right.
+                   Now take the gap behind a survivor, the squares between one survivor and the
+               next. Let i count the survivors to the left of the gap, so the first gap, from the input
+               up to q1 , has i = 0. With no marks every square in the gap comes off free, so the
+               gap’s rightmost square goes first. Look at the strip at that moment. The whole gap
+               is on it: every square of the gap had its penny before the rightmost did, and none
+               has come off yet. The i survivors to its left are on it. And the front penny is on it,
+               somewhere to the right, since the penny coming off can’t be the front. That’s the
+               gap, i survivors and one more, all at once, in S pennies. So the gap with i survivors
+               to its left holds at most S − i − 1 squares. Count each gap together with the survivor
+               that closes it: at most S, then S − 1, and so on down to 1. They add to S(S + 1)/2.
                                                    4                         3                  2          1
 
 
@@ -13316,37 +13333,38 @@ that closes it: at most S, then S − 1, and so on down to 1. They add to S(S + 
                shorter than the one before. After the first S squares every two ticks are one penny
                off and one penny on, so the pace is full, and you’ve reached S + (S − 1) + · · · + 1.
                So the count is exact. Richard Král’ovič found this number in 2004 as the length his
-               construction reaches at that pace, in a game where the run must also clean up after
-               itself; that it is exact, I haven’t seen.
-                   Now let the pace-two run pay marks. The three things above still hold, because
-               none of them used the marks. What changes is that a square in a gap doesn’t have
-               to come off free. It can be lifted, with nothing on its left, and that’s a mark. Say t
-               squares in a gap are lifted. They cut the gap into pieces. First comes a stretch that
-               comes off free, right after the survivor. Then comes each lifted square with the free
-               stretch after it, which may be empty. The first stretch holds at most S − i − 1 squares,
-               by the count just made. Now take a lifted square and its stretch. The stretch comes
-               off from the right, and its leftmost square comes off last and free, so the lifted square
-               beside it is still on the strip all that while. So at the moment the rightmost square of
-               the piece comes off, the whole piece is on the strip, and so are the i survivors and
-               the front penny. If the stretch is empty, that moment is the lift itself, and the same
-               pennies are there. Either way the piece holds at most S − i − 1 squares as well.
-                   So a gap with t lifted squares in it holds at most (t + 1)(S − i − 1): each mark
-               lengthens the gap with i survivors to its left by at most S − i − 1 squares. The most
-               a mark ever buys is in the first gap, where i = 0: that’s S − 1 squares. In the last
-               gap it buys none. Add the gaps and the survivors, and a run at full pace with M
-               marks reaches at most S(S + 1)/2 + (S − 1) M.
-                                                                                               22.8 Put time on the clock   345
-
-                                 4 and 3 more                              3                   2            1
+                                                                                        22.8 Put time on the clock   345
 
 
+construction reaches at that pace, in a game where the run must also clean up after
+itself; that it is exact, I haven’t seen.
+    Now let the pace-two run pay marks. The three things above still hold, because
+none of them used the marks. What changes is that a square in a gap doesn’t have
+to come off free. It can be lifted, with nothing on its left, and that’s a mark. Say t
+squares in a gap are lifted. They cut the gap into pieces. First comes a stretch that
+comes off free, right after the survivor. Then comes each lifted square with the free
+stretch after it, which may be empty. The first stretch holds at most S − i − 1 squares,
+by the count just made. Now take a lifted square and its stretch. The stretch comes
+off from the right, and its leftmost square comes off last and free, so the lifted square
+beside it is still on the strip all that while. So at the moment the rightmost square of
+the piece comes off, the whole piece is on the strip, and so are the i survivors and
+the front penny. If the stretch is empty, that moment is the lift itself, and the same
+pennies are there. Either way the piece holds at most S − i − 1 squares as well.
+    So a gap with t lifted squares in it holds at most (t + 1)(S − i − 1): each mark
+lengthens the gap with i survivors to its left by at most S − i − 1 squares. The most
+a mark ever buys is in the first gap, where i = 0: that’s S − 1 squares. In the last
+gap it buys none. Add the gaps and the survivors, and a run at full pace with M
+marks reaches at most S(S + 1)/2 + (S − 1) M.
+                           4 and 3 more                              3                  2         1
 
-     0       1         2         3       4       5       6   7        8     9     10      11       12       13
 
-                           one lift, and this piece is what it buys
 
- The same four pennies with one mark, spent in the first gap. The lifted square and the two after it are a
-       second piece as long as the first, so the gap is three squares longer and the run ends on 13.
+    0      1      2        3      4      5      6      7         8   9      10     11       12    13
+
+                      one lift, and this piece is what it buys
+
+The same four pennies with one mark, spent in the first gap. The lifted square and the two after it are a
+      second piece as long as the first, so the gap is three squares longer and the run ends on 13.
     And that many can be reached. Lay the pennies on 1 to S and bring the first
 S − 1 forward as before, so you hold a row of S pennies with nothing behind it.
 Spend a mark like this. Take the row’s pennies off from the right, all but its first and
@@ -13360,33 +13378,33 @@ is exactly
                                             2
 and the run that reaches it spends every mark in the first gap. With three pennies
 and one mark: on 1, 2, 3; take 2 off, 4 on; take 1 off, 5 on; take 4 off, 6 on; lift 3,
-the mark, 7 on; take 6 off, 8 on. Thirteen ticks to square 8, two a square, and the
-survivors sit at 5, 7, 8.
-         0   1     2         3       4   5   6       7   8
-                                                             1, 2 and 3 on: three ticks
-
-                                                             2 off, 4 on
-
-                                                             1 off, 5 on
-
-                                                             4 off, 6 on, and nothing more comes off free
-
-
-                                                             lift 3, nothing on 2: one mark. 7 on
-                                                             6 off, 8 on: the survivors sit on 5, 7 and 8
-
-Three pennies at Turing’s pace. After the first row, every row is one penny off and one penny on, and a faint
-ring is a square that has had its turn. With no mark the run sticks at 6. Lift the penny off 3 and it gets to 8
-                                                in thirteen ticks.
-   Turn it around and it’s the result I set out to find. A chain of N steps played at
-Turing’s pace with S pennies must pay
-                                      N − S(S + 1)/2
-                                                       
-                             M ≥
-                                            S−1
 346   22 Time, space and the toll
 
 
+               the mark, 7 on; take 6 off, 8 on. Thirteen ticks to square 8, two a square, and the
+               survivors sit at 5, 7, 8.
+                       0    1     2    3     4    5     6    7     8
+                                                                         1, 2 and 3 on: three ticks
+
+                                                                         2 off, 4 on
+
+                                                                         1 off, 5 on
+
+                                                                         4 off, 6 on, and nothing more comes off free
+
+
+                                                                         lift 3, nothing on 2: one mark. 7 on
+                                                                         6 off, 8 on: the survivors sit on 5, 7 and 8
+
+               Three pennies at Turing’s pace. After the first row, every row is one penny off and one penny on, and a faint
+               ring is a square that has had its turn. With no mark the run sticks at 6. Lift the penny off 3 and it gets to 8
+                                                               in thirteen ticks.
+                  Turn it around and it’s the result I set out to find. A chain of N steps played at
+               Turing’s pace with S pennies must pay
+                                                     N − S(S + 1)/2
+                                                                      
+                                            M ≥
+                                                           S−1
                merges: past the first few squares, one merge every S − 1 steps, whatever the
                schedule. Two registers, a merge √ a step: that’s Turing. To pay nothing at full pace
                you need S(S + 1)/2 ≥ N, about 2N registers: a thousand steps at full pace with
@@ -13397,7 +13415,6 @@ Turing’s pace with S pennies must pay
 
 
                22.9 Every speed in between
-
                Those are the two ends: all the time in the world, and no time to spare. Most runs
                live in between, a little slow or a lot, and for them the answer turns out to be a price
                list. It takes a recipe to get there.
@@ -13409,18 +13426,19 @@ Turing’s pace with S pennies must pay
                leave another alone on n, with the S − 1 pennies you have left. Third leg: go back
                and take the penny off m, which is the first leg run backwards, done with the S − 1
                pennies that aren’t sitting on n. Each leg is the same job again, smaller, so the recipe
-               feeds itself, and you pick m to make the three legs cheapest. Bennett’s own schedule
-               is this recipe with m always halfway.
-                   Now the job this chapter cares about: reach square N, and never mind what’s
-               left lying about. That’s two legs. Leave a penny alone on some square m, and from
-               there reach N with the other S − 1 pennies, which is the same job one size down.
-               There’s no third leg, because nothing has to be picked up.
-                   And marks. You’re standing with one penny alone on a square. Leave a second
-               one alone some way above it, with your S − 1 spares, and then, instead of walking
-               back down to pick the first one up, lift it: one tick, one mark. That’s a third leg
-               skipped outright, and each mark buys one such round.
                                                                                         22.9 Every speed in between   347
 
+
+feeds itself, and you pick m to make the three legs cheapest. Bennett’s own schedule
+is this recipe with m always halfway.
+    Now the job this chapter cares about: reach square N, and never mind what’s
+left lying about. That’s two legs. Leave a penny alone on some square m, and from
+there reach N with the other S − 1 pennies, which is the same job one size down.
+There’s no third leg, because nothing has to be picked up.
+    And marks. You’re standing with one penny alone on a square. Leave a second
+one alone some way above it, with your S − 1 spares, and then, instead of walking
+back down to pick the first one up, lift it: one tick, one mark. That’s a third leg
+skipped outright, and each mark buys one such round.
         THREE LEGS
 
              first leg, with all S pennies               second leg, with S − 1
@@ -13456,18 +13474,18 @@ penny alone on square 1, is one tick, and everything bigger is legs. If no choic
 squares works, the recipe can’t do the job at all.
     Cutting. Look at what a move asks of the board. Whether a penny may go on
 a square, and whether a penny comes off free or for a mark, turns on one square
-only: the one just to its left. So take any legal play and draw a line across the strip
-between two squares. Keep only the moves below the line, in the order they were
-made. Each one looks left at a square that’s also below the line and finds there what
-it found before, so those moves are a legal play all by themselves, with the free
-moves still free and the lifts still lifts. Now keep only the moves above the line, and
-treat the last square below the line as the input. A move on the first square above
-the line has the input beside it now, so it’s allowed and it’s free, even if in the whole
-play it was a lift. Every other move above the line looks left at a square above the
-line and finds what it found before. So the moves above the line are a legal play too,
 348   22 Time, space and the toll
 
 
+               only: the one just to its left. So take any legal play and draw a line across the strip
+               between two squares. Keep only the moves below the line, in the order they were
+               made. Each one looks left at a square that’s also below the line and finds there what
+               it found before, so those moves are a legal play all by themselves, with the free
+               moves still free and the lifts still lifts. Now keep only the moves above the line, and
+               treat the last square below the line as the input. A move on the first square above
+               the line has the input beside it now, so it’s allowed and it’s free, even if in the whole
+               play it was a lift. Every other move above the line looks left at a square above the
+               line and finds what it found before. So the moves above the line are a legal play too,
                with no more marks than they had. Either way you’ve only left pennies out, so there
                are never more down than there were.
                                                                  the line
@@ -13500,18 +13518,18 @@ line and finds what it found before. So the moves above the line are a legal pla
                the penny stays where it is for the whole leg, and the leg has the other S − 1 pennies
                to itself. The third is the recipe for leaving a penny alone on m with S − 1 pennies,
                run backwards, and the third fact says that’s legal. It stays at or below m, so it never
-               touches the penny waiting on n, and with that penny counted there are never more
-               than S down.
-                   A round starts from one penny alone, plays three legs above it with the S − 1
-               spares, and ends with two pennies down, the old one and the new one. Then the
-               old one comes off in a single tick: for a mark, or for nothing if it stood on square 1.
-               The reach is a penny left alone and then the same job above it, one penny down. So
-               every recipe can be played, and it takes the ticks it says.
-                   No play is quicker: one penny left alone. Say a play beats the recipe if it leaves
-               one penny alone on a square in fewer ticks than the recipe charges for that square,
                                                                        22.9 Every speed in between   349
 
 
+touches the penny waiting on n, and with that penny counted there are never more
+than S down.
+    A round starts from one penny alone, plays three legs above it with the S − 1
+spares, and ends with two pennies down, the old one and the new one. Then the
+old one comes off in a single tick: for a mark, or for nothing if it stood on square 1.
+The reach is a penny left alone and then the same job above it, one penny down. So
+every recipe can be played, and it takes the ticks it says.
+    No play is quicker: one penny left alone. Say a play beats the recipe if it leaves
+one penny alone on a square in fewer ticks than the recipe charges for that square,
 or on a square the recipe can’t get to at all, with the same number of pennies and
 with as many rounds allowed as the play paid marks. A play that doesn’t beat the
 recipe obeys the law. Suppose some plays did beat it. Of all of them, on any square,
@@ -13543,17 +13561,18 @@ the whole play, whose first move is below the line. So it obeys the law: it took
 least what the recipe charges to leave a penny alone n − m squares up, with S − 1
 pennies and as many rounds as the upper play paid marks. Spell that charge out.
 It’s three legs to a lone penny some way up, b squares say, with S − 1 pennies, and
-then some rounds, no more of them than the upper play’s marks, each played with
-S − 2 spares.
-    The moves below the line up to the turn are a legal play that leaves one penny
-alone on m, with S pennies. Call it the lower play. It’s shorter than the whole play
-too, so it took at least what the recipe charges for that, with as many rounds as it
-paid marks.
-    The moves below the line after the turn start with the penny on m alone down
-there and end with nothing below the line. Call them the clearing, since they clear
-the penny off m. There’s at least one of them.
 350   22 Time, space and the toll
 
+
+               then some rounds, no more of them than the upper play’s marks, each played with
+               S − 2 spares.
+                  The moves below the line up to the turn are a legal play that leaves one penny
+               alone on m, with S pennies. Call it the lower play. It’s shorter than the whole play
+               too, so it took at least what the recipe charges for that, with as many rounds as it
+               paid marks.
+                  The moves below the line after the turn start with the penny on m alone down
+               there and end with nothing below the line. Call them the clearing, since they clear
+               the penny off m. There’s at least one of them.
                                                       m           n
                                            0     1     2    3     4
                                                                         1 on
@@ -13578,7 +13597,7 @@ the penny off m. There’s at least one of them.
 
                The line sorts a play three ways. Here the play is the nine moves that leave a penny alone on 4, and m is 2.
                         In a longer play the three lots are shuffled together, and the line sorts them just the same.
-                   Those three lots are all the play’s moves, so their ticks add up to the play’s, and
+                  Those three lots are all the play’s moves, so their ticks add up to the play’s, and
                their marks come to no more than the play’s, since cutting never turns a free move
                into a lift. One more plain fact is wanted before adding up: a recipe never charges
                more for having an extra penny in hand, because it can make the same choices, and
@@ -13587,21 +13606,21 @@ the penny off m. There’s at least one of them.
                Now there are four ways things can stand. In each of the first three I’ll name a recipe
                for the whole job that costs no more ticks than the three lots together and is allowed
                no more rounds than the play paid marks. The fourth can’t happen.
-                   One of the clearing moves is a lift. Then the play paid a mark there, and at least a
+                  One of the clearing moves is a lift. Then the play paid a mark there, and at least a
                tick. Take the recipe for the lower play, just as it is. Add a round: with the S − 1
                spares leave a penny alone b squares above m, and lift the penny on m. The climb is
                on the upper play’s bill, and the lift’s one tick is paid for by the clearing. Then add
-               the upper play’s rounds. Count the rounds: the lower play’s, one for the lift in the
-               clearing, and the upper play’s, and the play paid a mark for each.
-                   No clearing move is a lift, but the lower play paid a mark. Run the clearing
-               backwards. It’s a play with no lifts that leaves one penny alone on m with S pennies,
-               and it’s shorter than the whole play, so it obeys the law: it took at least what the
-               recipe charges for three legs to m. The lower play took at least a tick. So here’s the
-               recipe: three legs to m; then the same round as before, its climb on the upper play’s
-               bill and its one tick paid for by the lower play; then the upper play’s rounds. That’s
                                                                        22.9 Every speed in between   351
 
 
+the upper play’s rounds. Count the rounds: the lower play’s, one for the lift in the
+clearing, and the upper play’s, and the play paid a mark for each.
+    No clearing move is a lift, but the lower play paid a mark. Run the clearing
+backwards. It’s a play with no lifts that leaves one penny alone on m with S pennies,
+and it’s shorter than the whole play, so it obeys the law: it took at least what the
+recipe charges for three legs to m. The lower play took at least a tick. So here’s the
+recipe: three legs to m; then the same round as before, its climb on the upper play’s
+bill and its one tick paid for by the lower play; then the upper play’s rounds. That’s
 one round more than the upper play’s marks, and the play paid those marks and at
 least one more, in the lower play.
     No lift below the line at all, and at every moment after the turn there’s a penny
@@ -13633,18 +13652,18 @@ the play is two ticks shorter, and it was supposed to waste nothing.
     So the play that beat the recipe didn’t beat it, and there is no such play. Whenever
 a play leaves one penny alone, the recipe does it in no more ticks, with no more
 rounds than the play paid marks.
-    No play is quicker: reaching a square. Go up through the numbers of pennies,
-each leaning on the one before. With one penny the only square is square 1, for
-one tick, and that’s the recipe. Say the law holds for S − 1 pennies, and take any
-play at all with S pennies that reaches square N. Stop it as the penny lands on
-N, and by cutting leave out any moves above N. Watch the lowest penny again:
-let m be the lowest square of which it’s true that whenever the board isn’t empty
-there’s a penny at or below it. It’s no higher than N, and as before there’s a moment
-when the only penny at or below m is the one on m. Draw the line just above m.
-The moves below the line up to that moment leave one penny alone on m with S
 352   22 Time, space and the toll
 
 
+                   No play is quicker: reaching a square. Go up through the numbers of pennies,
+               each leaning on the one before. With one penny the only square is square 1, for
+               one tick, and that’s the recipe. Say the law holds for S − 1 pennies, and take any
+               play at all with S pennies that reaches square N. Stop it as the penny lands on
+               N, and by cutting leave out any moves above N. Watch the lowest penny again:
+               let m be the lowest square of which it’s true that whenever the board isn’t empty
+               there’s a penny at or below it. It’s no higher than N, and as before there’s a moment
+               when the only penny at or below m is the one on m. Draw the line just above m.
+               The moves below the line up to that moment leave one penny alone on m with S
                pennies, so by what’s just been shown they took at least what the recipe charges for
                that: three legs and some rounds, no more rounds than their marks. If m is N itself,
                that’s the whole job. If it isn’t, the moves above the line are a legal play, standing on
@@ -13653,13 +13672,13 @@ The moves below the line up to that moment leave one penny alone on m with S
                S − 1 pennies it took at least what that recipe charges: three legs to a lone penny b
                squares up with S − 1 pennies, some rounds with S − 2 spares, and a reach of the
                rest of the way with S − 2.
-                  Put the pieces in the recipe’s order. First the lone penny on m and its rounds.
+                   Put the pieces in the recipe’s order. First the lone penny on m and its rounds.
                Then the upper play’s rounds, played on top of those with S − 1 spares, for no more.
                Then the lone penny b squares up with S − 1 pennies and the reach from it with
                S − 2, which are the two legs of a reach with S − 1 pennies. That’s a recipe for
                reaching N with S pennies. It’s allowed no more rounds than the play paid marks,
                and it costs no more ticks than the play took.
-                  And where the recipe has no way to a square, nothing has, because the argument
+                   And where the recipe has no way to a square, nothing has, because the argument
                turns any play that gets there into a recipe that gets there. For one penny left alone
                with no marks, the theorem and the idea of its proof are Knill’s. The reach and the
                marks are what I’ve added.
@@ -13674,26 +13693,25 @@ The moves below the line up to that moment leave one penny alone on m with S
                    That isn’t an accident of three pennies. Each number of pennies has a list of
                its own, for the job of leaving one penny alone, and each list is built from the one
                before it:
-                                    one penny   1
-                                    two         1, 2
-                                    three       1, 2, 2, 4
-                                    four        1, 2, 2, 2, 4, 4, 4, 6
-                                    five        1, 2, 2, 2, 2, 4, 4, 4, 4, 4, 4, 6, 6, 8, 8, 10
-               To make a list, copy the one above it. Then make a second batch of prices, as many
-               again: the first is the first price of the list you’re making plus the first price of the list
-               above, the second is the second plus the second, and so on. Sort the two batches
-               together. It sounds as if you need the list before you can make it, and you don’t. Fill
-               it in from the cheap end. The cheapest price is the 1 you copied, since every price in
-               the second batch is two prices added together. From then on the list always has at
-               least one more price in place than you’ve used from the second batch, so the next
-               price in that batch is made from one that’s already there. Three pennies, from 1, 2:
                                                                                                22.10 The price list   353
 
-
+                     one penny        1
+                     two              1, 2
+                     three            1, 2, 2, 4
+                     four             1, 2, 2, 2, 4, 4, 4, 6
+                     five             1, 2, 2, 2, 2, 4, 4, 4, 4, 4, 4, 6, 6, 8, 8, 10
+To make a list, copy the one above it. Then make a second batch of prices, as many
+again: the first is the first price of the list you’re making plus the first price of the list
+above, the second is the second plus the second, and so on. Sort the two batches
+together. It sounds as if you need the list before you can make it, and you don’t. Fill
+it in from the cheap end. The cheapest price is the 1 you copied, since every price in
+the second batch is two prices added together. From then on the list always has at
+least one more price in place than you’ve used from the second batch, so the next
+price in that batch is made from one that’s already there. Three pennies, from 1, 2:
 the second batch starts with 1 plus 1, so the list begins 1, 2, 2, and the batch goes
 on with 2 plus 2, so it ends with 4.
 
-   ONE PENNY           1                                 copied from the list above
+   ONE PENNY           1                                  copied from the list above
 
 
                                 1+1                    the second batch: first plus first,
@@ -13701,10 +13719,10 @@ on with 2 plus 2, so it ends with 4.
 
 
                                            1+1        2+2
-   THREE               1          2          2          4
+   THREE               1          2           2         4
 
-                                                      1+1                   2+2       2+2        2+4
-   FOUR                1          2          2          2          4          4          4          6
+                                                      1+1                   2+2         2+2      2+4
+   FOUR                1          2           2         2          4          4          4          6
 
 Four lists, each made from the one above. Some tags are copied straight down, and each of the others is two
                prices added, one from its own list and one from the list above, place for place.
@@ -13720,21 +13738,21 @@ look at three legs to square n with the halfway penny on m. The second leg leave
 a penny alone n − m squares up with one penny fewer, so it costs the first n − m
 prices of the list above, which is the first n − m prices of the copied batch. The first
 leg goes to m on your own list and the third comes back from m on the list above,
-so the two together cost the first m prices of the one plus the first m prices of the
-other, and that’s the first m prices of the second batch. So choosing m is choosing
-how many prices to take off the front of each batch, n of them in all and at least one
-from each.
-   Here’s the fact that settles it, and it’s a fact about any piles of price tags. Say you
-have a few piles, and in each one the prices never go down as you work through it.
-You’re to take n tags in all, and from each pile only off the front. Then the least you
-can pay is the n cheapest tags of all the piles together. You can’t pay less than that
-for any n tags. And you can pay exactly that: pick the tags cheapest first, and when
-two cost the same pick the one nearer the front of its pile. A tag is never cheaper
-than the ones in front of it, so those are always picked before it, and what you end
-up holding is a run off the front of each pile.
 354   22 Time, space and the toll
 
 
+               so the two together cost the first m prices of the one plus the first m prices of the
+               other, and that’s the first m prices of the second batch. So choosing m is choosing
+               how many prices to take off the front of each batch, n of them in all and at least one
+               from each.
+                   Here’s the fact that settles it, and it’s a fact about any piles of price tags. Say you
+               have a few piles, and in each one the prices never go down as you work through it.
+               You’re to take n tags in all, and from each pile only off the front. Then the least you
+               can pay is the n cheapest tags of all the piles together. You can’t pay less than that
+               for any n tags. And you can pay exactly that: pick the tags cheapest first, and when
+               two cost the same pick the one nearer the front of its pile. A tag is never cheaper
+               than the ones in front of it, so those are always picked before it, and what you end
+               up holding is a run off the front of each pile.
                    The two batches are two such piles. Having to take at least one from each costs
                nothing: the copied 1 is the cheapest tag there is, so it’s picked first, and the second
                batch opens with 1 plus 1, and since nothing but that 1 is cheaper than 2 it can be
@@ -13763,16 +13781,16 @@ up holding is a run off the front of each pile.
                1 raised to 2. That’s still a pile whose prices never go down, since the price after the
                1 was already a 2. So a run with M marks to spend takes tags off the front of its
                own list, off the front of M copies of the raised list, one for each round it might play,
-               and off the front of the pile for the reach, which is the lists above sorted together. A
-               round it doesn’t play is a copy it takes nothing from, and the one tag it must take
-               from its own list is still the 1. By the fact about piles, the least the recipe can charge
-               for N squares is the N cheapest prices of all those lists together, and by the law of
-               the last section no play does it in less. For three pennies a mark adds 2, 2. So three
-               pennies and one mark have nine prices, 1, 1, 1, 2, 2, 2, 2, 2, 4: nine squares for
-               seventeen ticks, the first eight of them at Turing’s pace.
                                                                                                                  22.10 The price list   355
 
 
+and off the front of the pile for the reach, which is the lists above sorted together. A
+round it doesn’t play is a copy it takes nothing from, and the one tag it must take
+from its own list is still the 1. By the fact about piles, the least the recipe can charge
+for N squares is the N cheapest prices of all those lists together, and by the law of
+the last section no play does it in less. For three pennies a mark adds 2, 2. So three
+pennies and one mark have nine prices, 1, 1, 1, 2, 2, 2, 2, 2, 4: nine squares for
+seventeen ticks, the first eight of them at Turing’s pace.
          the front: tags come off here
 
 
@@ -13785,7 +13803,7 @@ up holding is a run off the front of each pile.
 
 
        SQUARE          1           2            3           4            5           6        7          8            9
-    ITS PRICE              1           1            1           2            2           2        2          2            4
+     ITS PRICE             1           1            1           2            2           2        2          2            4
  TICKS SO FAR          1           2            3           5            7           9        11        13            17
 
 Three pennies and one mark: every list is a pile, and the mark brings a pile of its own. Take tags off the
@@ -13809,17 +13827,17 @@ square at two. So a run keeps that pace exactly as far as the list’s 1s and 2s
 no farther. I proved those two laws separately, by two arguments that have nothing
 to do with each other, one with a potential and one with chairs. They’re the two
 ends of one list, and everything between is the middle of it.
-    After the twos come the fours. Every price but the 1 is even, since the second
-batch opens with 2 and after that adds even prices to even prices. So a price in the
-second batch is 4 only as 2 plus 2. Your own list has its 2s in places 2 to S and the
-list above has its 2s in places 2 to S − 1, so that happens S − 2 times, and each list
-has S − 2 more fours than the list above: none, none, 1, 3, 6 and 10 for one penny
-up to six. Add the lists up and that’s 1, 4, 10 and 20 fours for three pennies up to
-six, which is S(S − 1)(S − 2)/6. A mark’s copy of the list above brings that list’s
-fours with it, (S − 2)(S − 3)/2 more for each mark, since raising its 1 doesn’t touch
 356   22 Time, space and the toll
 
 
+                   After the twos come the fours. Every price but the 1 is even, since the second
+               batch opens with 2 and after that adds even prices to even prices. So a price in the
+               second batch is 4 only as 2 plus 2. Your own list has its 2s in places 2 to S and the
+               list above has its 2s in places 2 to S − 1, so that happens S − 2 times, and each list
+               has S − 2 more fours than the list above: none, none, 1, 3, 6 and 10 for one penny
+               up to six. Add the lists up and that’s 1, 4, 10 and 20 fours for three pennies up to
+               six, which is S(S − 1)(S − 2)/6. A mark’s copy of the list above brings that list’s
+               fours with it, (S − 2)(S − 3)/2 more for each mark, since raising its 1 doesn’t touch
                them. Then the sixes, and on up. For five pennies and no marks: two ticks a square
                to 15, four to 25, six to 28, eight to 30, ten for 31. For six: two to 21, four to 41,
                six to 47, eight to 56, ten to 60, twelve to 62, fourteen for 63. For seven the prices
@@ -13843,7 +13861,7 @@ fours with it, (S − 2)(S − 3)/2 more for each mark, since raising its 1 does
 
                Five pennies and no marks. A square’s price is the height of its step: one tick for each of the first five, two as
                                 far as square 15, four to 25, six to 28, eight to 30, and ten for the wall.
-                   If the strip has to be clean at the end, one penny on its square and the rest back
+                  If the strip has to be clean at the end, one penny on its square and the rest back
                in your hand, marks work the same way, and for the same reason. That job is the
                penny left alone with its rounds and no reach after, and the last section showed
                that no play does it quicker than the recipe. So its list is your own and, for each
@@ -13852,20 +13870,20 @@ fours with it, (S − 2)(S − 3)/2 more for each mark, since raising its 1 does
                clean play goes 2S−1 squares, and 2S−2 more for every mark, and no farther. A mark
                is worth the same number of squares whether you tidy up or not. Li, Tromp and
                Vitányi’s strategy, at ( M + 1) · 2S−2 , stops 2S−2 squares short of that.
-                   Read the list the other way and it prices a deadline. Say six pennies have to reach
+                  Read the list the other way and it prices a deadline. Say six pennies have to reach
                square 60. With no marks the fewest ticks are 264. One mark brings that down to
                198, two to 172, three to 162, and each of the next four saves ten more, to 122. The
-               eighth reaches Turing’s pace at 114, and a ninth buys nothing. Time, room and toll,
-               and the rate of exchange between any two of them is on the list.
-                   I didn’t leave any of this to the argument alone. I had a computer work the recipe
-               out by its rule and build the lists by theirs, and the two agree on every square, for
-               every number of pennies up to eight with up to three marks. It played the recipe’s
-               moves out on a board one at a time, for up to six pennies and two marks, and every
-               move was legal and the penny landed where the recipe said, in the ticks it said. And
-               it tried every possible game, every board that can be reached and the quickest way
                                                             22.11 A chain inside any computation   357
 
 
+eighth reaches Turing’s pace at 114, and a ninth buys nothing. Time, room and toll,
+and the rate of exchange between any two of them is on the list.
+    I didn’t leave any of this to the argument alone. I had a computer work the recipe
+out by its rule and build the lists by theirs, and the two agree on every square, for
+every number of pennies up to eight with up to three marks. It played the recipe’s
+moves out on a board one at a time, for up to six pennies and two marks, and every
+move was legal and the penny landed where the recipe said, in the ticks it said. And
+it tried every possible game, every board that can be reached and the quickest way
 to each, for up to four pennies with a handful of marks and for five pennies with
 one. The fewest ticks any game took to reach a square, or to leave a penny alone
 on one, were the list’s every time, and no game got past the end of the list. Two

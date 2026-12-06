@@ -527,3 +527,10 @@ spec:mix-back and spec:mix-lone and Proposition spec:mix-normal. Not in Coq.
   anchored board, which is true only of the board after the mark and only past the first wall.
 - The book. The walk's three things for a machine are now earned on the page, every case, at the
   end of the section. Ledger row T33 is shown.
+- A third independent read, of that new passage sentence by sentence against the math spec and by
+  a program written from the definition (every space on up to seven squares), found no wrong step,
+  no missing case and no wrong number. It found the word ladder used for two lengths, the
+  2^f - 1 squares a ladder climbs and the 2^f free squares after a penny, which made several
+  sentences false as written, in the new passage and in the count of marks written the day before;
+  three steps whose reason was not given where it was used; and a few sentences that could be read
+  two ways. All fixed.
