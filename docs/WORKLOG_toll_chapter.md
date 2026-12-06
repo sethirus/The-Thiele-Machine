@@ -506,11 +506,24 @@ spec:mix-back and spec:mix-lone and Proposition spec:mix-normal. Not in Coq.
   are an_anchored_board_comes_from_an_anchored_board and a_lone_pin_moves_one_step. The file does not
   play boards down. In place of that it proves free_squares_of_a_part_can_be_cleared, which gives
   one_more_register_reads_the_frozen_part. Closed under the global context; compiles in about half a
-  minute. That the wall is reached is not in the file.
+  minute.
+- The play in Coq. The same file proves that the wall is reached, for every S of two or more and
+  every M: the_mixing_wall_is_reached builds a run with M erasures that ends with the answer at the
+  wall alone in a register, by Bennett's rung and ladder on registers (bennett_rung, tower_conn), the
+  first erasure (first_mark) and the later ones (later_marks). It never adds one register into
+  another. the_mixing_wall_is_exact states both halves together.
 - An independent read of the math spec's walk lemmas, line by line and by programs written from the
   definition alone, found no false statement and no gap, and two omissions, now fixed: the
   definition of the walk used that the frozen part has no more dimensions or squares than the board
   before saying so, and the description of a query left out the query that leaves the board as it
   is.
+- A second independent read, of the anchored boards, the two lemmas about a mark and the theorem,
+  again line by line and by programs written from the definitions alone (every pair of a board and
+  a hyperplane on up to twenty squares for two registers and eighteen for three, and the game
+  searched through seven and eight marks), found no false statement and no gap, and three sentences
+  to add, now added: why a play with exactly the least number of marks exists for every answer and
+  not only at the walls; that the theorem is about machines that apply the step only to the input
+  or to a register holding one answer; and a remark that said a rise of two marks' worth needs an
+  anchored board, which is true only of the board after the mark and only past the first wall.
 - The book. The walk's three things for a machine are now earned on the page, every case, at the
   end of the section. Ledger row T33 is shown.

@@ -298,13 +298,13 @@ Each of these holds under the conditions named with it.
   register already holding another, so the register holds the two mixed,
   reaches square 5 with two registers and one mark, where the game stops at 4
   (Coq). A play written out for every number of registers gets it to the
-  game's wall for one more mark than it paid. With no marks such a machine
+  game's wall for one more mark than it paid (Coq). With no marks such a machine
   gets no further than the game, for any number of registers: every play of it
   can be rewritten as a play of the game with the mixing laid over it. That is
   proved on paper, with the rewriting run and refereed by machine, and is not
   in Coq. With marks, the game's wall for one more mark is exactly as far as
   it gets, for any number of registers from two up and any number of marks
-  from one up. That nothing gets past that wall is proved in Coq: read a board
+  from one up. That nothing gets past that wall is proved in Coq too: read a board
   as everything its registers can be added up to make, walk it from the far
   end the way the game's boards are walked, and count marks from the start.
   Every lemma of it is also checked by machine on all small boards and on

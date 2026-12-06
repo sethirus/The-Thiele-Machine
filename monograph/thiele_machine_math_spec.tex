@@ -3852,6 +3852,7 @@ Proposition~\ref{spec:mixing} have $S$ registers and be allowed, besides its own
 into another. Adding a register into another leaves the span alone; $r_i\leftarrow r_i\oplus h(r_j)$ with
 $r_j=h_{k-1}$ is a query at $k$, with $W$ the span of the other registers and $u=r_i$; and an erasure passes
 to the span of the other registers, a hyperplane or the same board. So every sequence of the machine's moves
+in which $h$ is applied only to $x_0$ or to a register that holds a single $h_{k-1}$
 is a play of the mixing game, with as many marks as it has erasures or fewer, and a register holding
 $h_k$ alone makes $k$ whole. The strip game of Definition~\ref{spec:strip} is the mixing game on boards
 spanned by unit vectors.
@@ -4392,14 +4393,15 @@ h(S,M)\;=\;2^S-1+(M+1)\,2^{S-2}\qquad(M\ge1).
 Hence a play that holds an answer $N>2^S-1$ whole has at least
 $\max\bigl(1,\ \lceil(N-2^S+1)/2^{S-2}\rceil-1\bigr)$ marks, and some play has exactly that many. The same is
 true of the machine of Proposition~\ref{spec:mixing} with $S$ registers, with erasures for marks, whether or
-not it may add one register into another.
+not it may add one register into another, as long as $h$ is applied only to $x_0$ or to a register that
+holds a single $h_k$.
 \end{theorem}
 
 \begin{proof}
 \emph{That much is reached.} The ladder of Theorem~\ref{spec:wall} holds $2^S-1$ without a mark, and
 Proposition~\ref{spec:mixing-play} holds $2^S-1+(M+1)2^{S-2}$ with $M\ge1$ erasures; both are sequences of
-moves of the machine of Proposition~\ref{spec:mixing}, and every such sequence is a play of the mixing game
-with no more marks than erasures.
+moves of the machine of Proposition~\ref{spec:mixing} that apply $h$ only to $x_0$ or to a register holding a
+single answer, and every such sequence is a play of the mixing game with no more marks than erasures.
 
 \emph{No more is.} Put $B_0=4u-1$ and $B_m=(m+5)u-1$ for $m\ge1$. Let $0=V_0,V_1,\dots,V_T$ be a play and let
 $m_t$ be the number of marks among its first $t$ moves. The following hold for every $t$, with $m=m_t$.
@@ -4434,16 +4436,21 @@ $\varphi_S(K)=\max A(Q)+2^{S-d}-1\le(B_m+1)+u-1\le B_{m+1}$, because $\max A(Q)$
 By Lemma~\ref{spec:mix-whole} an answer whole on $V_t$ is at most $\varphi_S(V_t)\le B_{m_t}$, and $B_m$ grows
 with $m$. For $M\ge1$, $B_M=2^S-1+(M+1)2^{S-2}$.
 
-The count of marks: $N\le B_M$ with $M\ge1$ says $(M+1)\,2^{S-2}\ge N-2^S+1$.
+The count of marks: $N\le B_M$ with $M\ge1$ says $(M+1)\,2^{S-2}\ge N-2^S+1$. That many are enough. A
+square $k\ge2$ becomes a square of the board only at a query at $k$, which needs $k-1$ whole, so a play that
+holds $B_M$ whole has held every $N\le B_M$ whole on the way. Stopped there it has at most $M$ marks, and
+$M$ is the bound when $B_{M-1}<N\le B_M$.
 \end{proof}
 
 \begin{remark}[How the wall is proved, and how it is checked]\label{spec:mixing-exact-scope}
 Theorem~\ref{spec:wall} is proved with a potential, the wall number. Theorem~\ref{spec:mixing-exact} is not.
 The reach is no potential here either: with $S=4$ the board $\langle e_8+e_{19},\,e_{15}\rangle$ has frozen
 part $\langle e_8,e_{15}\rangle$, is anchored at $15$ and has reach $18$, and its hyperplane
-$\langle e_8+e_{19}\rangle$ is a lone pin at $19$ with reach $26$, a rise of $2u$ for one mark. Such a rise
-needs an anchored board, and the proof counts marks from the zero board to show that anchors are never far
-enough out for it to pass the wall: by (b) an anchor moves at most $u$ a mark after the first.
+$\langle e_8+e_{19}\rangle$ is a lone pin at $19$ with reach $26$, a rise of $2u$ for one mark. By the
+argument for (a), a board left by a mark that is not a lone pin reaches no further than $4u-1$, or at most
+$u-1$ past a square of the board before; only a lone pin reaches $2u-1$ past its anchor. So the proof counts
+marks from the zero board to show that anchors are never far enough out for that to pass the wall: by (b)
+an anchor moves at most $u$ a mark after the first.
 
 That no play passes the wall is proved in Coq, for every $S\ge2$ and every number of marks, in
 \texttt{monograph/checks/ch22\_mixexact.v}. The file states the game as in Definition~\ref{spec:mixing-game},
@@ -4454,8 +4461,11 @@ and~\ref{spec:mix-lone}, the invariants (a), (b) and (c), and the ceiling for th
 registers that may also add one register into another. It does not go through
 Lemma~\ref{spec:mix-play}. In its place it proves, by induction on $\operatorname{top}Z$, that
 $\operatorname{fr}_q(Z)=\operatorname{fr}_q\bigl(\pi_{R_p(U)}Z\bigr)$ whenever $U\subseteq Z$, $\dim U\le p$
-and $\dim Z-\dim U\le q-p$, which with $U=Z$ and $q=p+1$ is Lemma~\ref{spec:mix-play}(iv). That the wall is
-reached, Proposition~\ref{spec:mixing-play}, is not in that file.
+and $\dim Z-\dim U\le q-p$, which with $U=Z$ and $q=p+1$ is Lemma~\ref{spec:mix-play}(iv). The file proves
+Proposition~\ref{spec:mixing-play} too, with the ladder of Theorem~\ref{spec:wall} played on registers: for
+every $S\ge2$ and every $M$ a sequence of the machine's moves with $M$ erasures, none of them adding one
+register into another, ends with $h_N$ alone in a register for $N=h(S,M)$. So it proves both halves of
+Theorem~\ref{spec:mixing-exact}.
 \texttt{monograph/checks/ch22\_mixexact.py} computes the walk
 and checks Lemmas~\ref{spec:mix-read} to~\ref{spec:mix-lone} on every space of small size and on spaces drawn
 at random for up to six registers, and checks (a), (b) and (c) on every board the mixing game reaches with
