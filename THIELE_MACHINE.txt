@@ -302,28 +302,32 @@ Each of these holds under the conditions named with it.
   gets no further than the game, for any number of registers: every play of it
   can be rewritten as a play of the game with the mixing laid over it. That is
   proved on paper, with the rewriting run and refereed by machine, and is not
-  in Coq. With marks, search finds the game's wall for one more mark to be as
-  far as it gets for two, three and four registers, and that isn't proved;
-  what is proved is a ceiling four times as generous, (M + 1) 2^S - 1 with M
-  marks. Against the clock there are searches only: with no marks, a machine
-  that does nothing but add answers into registers is tick for tick no faster
-  than the game for two, three and four registers. A step that can be undone
-  from its answer alone, like a counter, needs none of this. Off the chain the
-  same game is played on trees and tables. On any graph a job of N nodes takes
-  at least 2N - S ticks (Coq). A tree of height h takes h + 2 pennies with
-  marks to burn and no fewer, and with no marks h + 2 up to height four and h
-  + 3 from five to 132 (Kralovic; Chan, Lauria, Nordstrom and Vinyals), so all
-  the marks there are save one penny of room at most; what marks buy on a tree
-  is time, and with marks to burn the least room and the fastest pace come
-  together. That last penny costs about a mark a level: exactly h - 5 marks
-  from height six to 35. With no marks a tree is done in its least room in
-  about three to its height ticks, a fixed power of its size, which answers a
-  question Komarath, Sarma and Sawlani listed as open. The fewest ticks in
-  between are found by search. Some of the toll comes from the function
-  instead: a Fourier transform done in place in exact arithmetic merges
-  nothing, in integers that wrap it merges one bit a butterfly, in floats
-  between nothing and the whole of the smaller number, and any network that
-  sorts N numbers has at least log2(N!) comparators, each a merge of one bit.
+  in Coq. With marks, the game's wall for one more mark is exactly as far as
+  it gets, for any number of registers from two up and any number of marks
+  from one up. That is proved on paper too: read a board as everything its
+  registers can be added up to make, walk it from the far end the way the
+  game's boards are walked, and count marks from the start. Every lemma of it
+  is checked by machine on all small boards and on every board reached with
+  two and three registers, and it is not in Coq. Against the clock there are
+  searches only: with no marks, a machine that does nothing but add answers
+  into registers is tick for tick no faster than the game for two, three and
+  four registers. A step that can be undone from its answer alone, like a
+  counter, needs none of this. Off the chain the same game is played on trees
+  and tables. On any graph a job of N nodes takes at least 2N - S ticks (Coq).
+  A tree of height h takes h + 2 pennies with marks to burn and no fewer, and
+  with no marks h + 2 up to height four and h + 3 from five to 132 (Kralovic;
+  Chan, Lauria, Nordstrom and Vinyals), so all the marks there are save one
+  penny of room at most; what marks buy on a tree is time, and with marks to
+  burn the least room and the fastest pace come together. That last penny
+  costs about a mark a level: exactly h - 5 marks from height six to 35. With
+  no marks a tree is done in its least room in about three to its height
+  ticks, a fixed power of its size, which answers a question Komarath, Sarma
+  and Sawlani listed as open. The fewest ticks in between are found by search.
+  Some of the toll comes from the function instead: a Fourier transform done
+  in place in exact arithmetic merges nothing, in integers that wrap it merges
+  one bit a butterfly, in floats between nothing and the whole of the smaller
+  number, and any network that sorts N numbers has at least log2(N!)
+  comparators, each a merge of one bit.
 
 Not every line above is the same kind of claim. Each is shown, chosen,
 assumed, cited, a thesis or a belief. The theses are labeled as theses, among

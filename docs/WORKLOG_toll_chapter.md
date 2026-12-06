@@ -457,3 +457,36 @@ two registers and one mark reach square 5, not 4 (monograph/checks/ch22_xor.v), 
 is the game's wall for one more mark than was paid, for two, three and four registers
 (monograph/checks/ch22_xor.py, ch22_xor_search.cpp). The chapter, the ledger and the front pages now
 say so.
+
+## The mixing machine's wall with marks, 6 December 2026
+
+The question the chapter left open is closed. With S registers, S at least 2, and M marks, M at least
+1, a machine that adds answers into its registers holds no answer whole past
+2^S - 1 + (M + 1) 2^(S-2), the game's wall for one more mark; the play already in the chapter gets
+there, so that is its wall exactly. Math spec Theorem spec:mixing-exact, with Definition
+spec:mix-walk, Lemmas spec:mix-read, spec:mix-whole, spec:mix-free, spec:mix-play, spec:mix-gap,
+spec:mix-back and spec:mix-lone and Proposition spec:mix-normal. Not in Coq.
+
+- The walk on a board. A board is read as the span of what the registers hold. From the farthest
+  square back: a square is loose if what does not touch it, with one register fewer, reaches the
+  square beside it, and then it is cleared; otherwise the vector carrying it is kept with its free
+  squares cleared. What is kept is the frozen part. The free squares and the reach are read off the
+  frozen part as for pinned pennies. A query never changes the frozen part, no whole answer is past
+  the reach, and every board plays down to its frozen part. On boards of pennies this is the penny
+  walk.
+- No score. Every number read off a board alone that was tried as a potential failed on some board
+  (the reach, the game's wall number on the lowest squares of the vectors, and closed forms built
+  from the frozen part). The proof counts marks from the blank board and carries three facts: the
+  reach is inside the wall, no square is more than one past it, and an anchor after m marks is at
+  most (m + 3) 2^(S-2). A board is anchored when its frozen part has a whole answer on top and the
+  rest washes out with all S registers.
+- The two lemmas about a mark. If a mark leaves a board anchored at c, with c past 5 * 2^(S-2) and
+  past everything frozen before the mark, the board before was anchored too (spec:mix-back), and if
+  it was one whole answer alone on a then c <= a + 2^(S-2) (spec:mix-lone).
+- Checks. monograph/checks/ch22_mixexact.py: every lemma on all boards in small strips (61,314
+  boards) and on boards drawn at random up to six registers; frozen parts name the free classes
+  exactly in two small strips; the three facts on every board reached with two registers and up to
+  five marks and three and up to three (108,461 boards). monograph/checks/ch22_mixexact_search.cpp:
+  three registers and up to four marks (279,482 boards in 6,444 classes), and 262,986 constructed
+  marks for three, four and five registers. No failure; the anchor bound and the one-step bound are
+  both met with equality.

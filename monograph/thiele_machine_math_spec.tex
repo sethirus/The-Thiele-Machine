@@ -3987,26 +3987,484 @@ $U_t$ are a play of the mixing game from the zero board with at most $M-1$ marks
 $V_t$ is whole on $U_t$, so $N-H\le M\,2^S-1$ by induction.
 \end{proof}
 
-\begin{remark}[What is proved with marks, and what is found]\label{spec:mixing-scope}
+\begin{definition}[The walk of a board]\label{spec:mix-walk} \kind{chosen}
+From here through Theorem~\ref{spec:mixing-exact} a \emph{square} is a coordinate, a \emph{space} is a
+subspace of $\mathbb{F}_2^{\,n}$, $\operatorname{supp}X$ is the set of squares that are nonzero on some vector
+of a space $X$, and $\operatorname{top}X$ is the largest of them, with $\operatorname{top}0=0$. For a set $T$
+of positive integers $\pi_T$ is the linear map that clears the coordinates in $T$; $\pi_a$, $\pi_{>c}$ and
+$\pi_{\ge c}$ stand for $\pi_T$ with $T=\{a\}$, $\{c+1,c+2,\dots\}$ and $\{c,c+1,\dots\}$.
+
+Let $P$ be a space and $p\ge\dim P$ a budget. Put $f=p-\dim P$, $A(P)=\{j:e_j\in P\}$,
+\[
+R_p(P)=\{1,\dots,2^f\}\,\cup\bigcup_{j\in A(P)}\{j+1,\dots,j+2^f\},\qquad
+\varphi_p(P)=\max\bigl(A(P)\cup\{0\}\bigr)+2^f-1 .
+\]
+For a space $X$ and a budget $p\ge\dim X$ the \emph{frozen part} $\operatorname{fr}_p(X)$ is a space defined
+by recursion on $\operatorname{top}X$. Put $\operatorname{fr}_p(0)=0$. Otherwise let $a=\operatorname{top}X$,
+$X^\circ=\{v\in X:v_a=0\}$, $P'=\operatorname{fr}_{p-1}(X^\circ)$ and $R'=R_{p-1}(P')$. If
+$\varphi_{p-1}(P')\ge a-1$ the square $a$ is \emph{loose} in $X$ and
+$\operatorname{fr}_p(X)=\operatorname{fr}_p(\pi_aX)$. Otherwise $a$ is \emph{pinned} in $X$ and
+\[
+\operatorname{fr}_p(X)=P'+\langle\pi_{R'}(w)\rangle\qquad\text{for any } w\in X\setminus X^\circ ,
+\]
+and $a$ is \emph{pure} if $e_a\in\operatorname{fr}_p(X)$. Write $d_p(X)$, $f_p(X)$, $A_p(X)$, $R_p(X)$ and
+$\varphi_p(X)$ for $\dim P$, $p-\dim P$, $A(P)$, $R_p(P)$ and $\varphi_p(P)$ with $P=\operatorname{fr}_p(X)$. The
+number $\varphi_p(X)$ is the \emph{reach} of $X$ and $R_p(X)$ is its set of \emph{free squares}.
+\end{definition}
+
+The recursion ends because $X^\circ$ and $\pi_aX$ have smaller tops than $X$. That the pinned case does not
+depend on $w$ is part of Lemma~\ref{spec:mix-read}(i). In the pinned case $\pi_{R'}(w)$ has $a$th coordinate
+$1$, because no element of $R'$ exceeds $\varphi_{p-1}(P')+1<a$. So $\dim\operatorname{fr}_p(X)=\dim P'+1$, the
+vectors of $\operatorname{fr}_p(X)$ with $a$th coordinate $0$ are those of $P'$, the number $f=f_p(X)$ equals
+$f_{p-1}(X^\circ)$, and $A(P')\subseteq A_p(X)\subseteq A(P')\cup\{a\}$. Hence, in the pinned case,
+\[
+\begin{aligned}
+R_p(X)&=R', & \varphi_p(X)&=\varphi_{p-1}(X^\circ) &&\text{if $a$ is not pure,}\\
+R_p(X)&=R'\cup\{a+1,\dots,a+2^f\}, & \varphi_p(X)&=a+2^f-1 &&\text{if $a$ is pure.}
+\end{aligned}\tag{$\ddagger$}
+\]
+In the loose case $R_p(X)=R_p(\pi_aX)$ and $\varphi_p(X)=\varphi_p(\pi_aX)$. From the formulas, no element of
+$R_p(X)$ exceeds $\varphi_p(X)+1$, and $R_p(X)$ contains every square $s$ with
+$\max(A_p(X)\cup\{0\})<s\le\varphi_p(X)+1$. On the board spanned by the $e_k$ with $k$ in a configuration $C$ of
+the strip game the walk is Definition~\ref{spec:pinned}: every pinned square is pure, the frozen part is
+spanned by the pinned pennies and the reach is the free reach.
+
+\begin{lemma}[Reading the walk]\label{spec:mix-read} \kind{shown}
+Let $X$ and $U$ be spaces with $\dim X\le p$ and $\dim U\le p$, and let $z$ be a vector with
+$\dim(U+\langle z\rangle)\le p+1$.
+\begin{enumerate}
+\item[(i)] $\operatorname{fr}_p(X)=\pi_R(X)$ with $R=R_p(X)$. So $\operatorname{supp}\operatorname{fr}_p(X)$ and
+$R_p(X)$ are disjoint, $\operatorname{supp}X\subseteq\operatorname{supp}\operatorname{fr}_p(X)\cup R_p(X)$, and
+$d_p(X)\le\dim X$.
+\item[(ii)] $R_p(U)\subseteq R_{p+1}(U+\langle z\rangle)$. Hence
+$\varphi_{p+1}(U+\langle z\rangle)\ge\varphi_p(U)$ and $d_{p+1}(U+\langle z\rangle)\le d_p(U)+1$, and with $z=0$:
+$R_p(U)\subseteq R_{p+1}(U)$, $\varphi_{p+1}(U)\ge\varphi_p(U)$ and $d_{p+1}(U)\le d_p(U)$.
+\item[(iii)] If $\operatorname{supp}z\subseteq R_p(U)$ then
+$\operatorname{fr}_{p+1}(U+\langle z\rangle)=\operatorname{fr}_{p+1}(U)$.
+\item[(iv)] $\varphi_{p+1}(U)\ge\varphi_p(U)+2^{f_p(U)}$.
+\item[(v)] Let $P=\operatorname{fr}_p(X)$. If $P=0$ then $\operatorname{fr}_p(\pi_{>s}X)=0$ for every $s$, and the
+top square of every nonzero $\pi_{>s}X$ is loose in it. If $P\ne0$ let $c=\operatorname{top}P$. Then
+$\operatorname{fr}_p(\pi_{>s}X)=P$ for every $s\ge c$, the space $\pi_{>c}X$ has top $c$, the square $c$ is
+pinned in it, and $\operatorname{fr}_{p-1}\bigl((\pi_{>c}X)^\circ\bigr)=\{v\in P:v_c=0\}$.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+(v) is the definition read from the top. Clearing a square $a$ removes $a$ from the support and no other
+square, so as long as the top square is loose the walk passes from $X$ to the spaces $\pi_{>s}X$ with $s$
+decreasing, all with the same frozen part. A pinned step returns a space whose top is the pinned square. So
+if $P=0$ no step is pinned, and if $P\ne0$ the first pinned square is $c$, met at the space $\pi_{>c}X$, where
+the definition reads $P=\operatorname{fr}_{p-1}((\pi_{>c}X)^\circ)+\langle\pi_{R'}(w)\rangle$.
+
+The consequences named in (ii) follow from the inclusion. Write $R=R_p(U)$ and $R^+=R_{p+1}(U+\langle z\rangle)$.
+The square $\varphi_p(U)+1$ lies in $R\subseteq R^+$, and no element of $R^+$ exceeds
+$\varphi_{p+1}(U+\langle z\rangle)+1$. By (i),
+$\operatorname{fr}_{p+1}(U+\langle z\rangle)=\pi_{R^+}(U)+\langle\pi_{R^+}(z)\rangle$ and
+$\pi_{R^+}(U)=\pi_{R^+}(\pi_R(U))=\pi_{R^+}(\operatorname{fr}_p(U))$, of dimension at most $d_p(U)$.
+
+Statements (i) to (iv) are proved together by induction on $m$, where $m=\operatorname{top}X$ in (i),
+$m=\operatorname{top}(U+\langle z\rangle)$ in (ii) and (iii), and $m=\operatorname{top}U$ in (iv). For $m=0$ every
+space in sight is zero and all four are immediate. Let $m\ge1$ and suppose all four hold whenever the top is
+below $m$.
+
+\emph{(i).} Let $a=\operatorname{top}X=m$. By (i) for $X^\circ$, $\pi_{R'}(X^\circ)=P'$; since $w$ is determined
+up to a vector of $X^\circ$, $\pi_{R'}(w)$ is determined up to a vector of $P'$, and the definition is sound. If
+$a$ is pinned, then by $(\ddagger)$ the sets $R$ and $R'$ differ only above $a$, where $X$ has no square, so
+$\pi_R(X)=\pi_{R'}(X^\circ)+\langle\pi_{R'}(w)\rangle=\operatorname{fr}_p(X)$. If $a$ is loose, then
+$\operatorname{fr}_p(X)=\operatorname{fr}_p(\pi_aX)=\pi_R(\pi_aX)$ by (i) for $\pi_aX$, with
+$R=R_p(\pi_aX)=R_p(X)$; so it is enough that $a\in R$. Every pure square of $P'$ is below $a$ and
+$a\le\varphi_{p-1}(P')+1$, so $a\in R'=R_{p-1}(X^\circ)$. And $\pi_aX=X^\circ+\langle\pi_a(w)\rangle$ has top below
+$m$, so $R_{p-1}(X^\circ)\subseteq R_p(\pi_aX)$ by (ii).
+
+\emph{(ii).} Let $Z=U+\langle z\rangle$ and $b=\operatorname{top}Z=m$, and let $P',R',\varphi'$ belong to
+$Z^\circ$ under the budget $p$.
+
+Suppose $b\notin\operatorname{supp}U$. Then $z\notin U$ and $Z^\circ=U$. If $b$ is loose in $Z$, then
+$R_{p+1}(Z)=R_{p+1}(\pi_bZ)$ and $\pi_bZ=U+\langle\pi_b(z)\rangle$ has top below $m$, so (ii) applies. If $b$ is
+pinned in $Z$, then $R_{p+1}(Z)\supseteq R'=R_p(U)$ by $(\ddagger)$.
+
+Suppose $b\in\operatorname{supp}U$, and fix $w\in U$ with $w_b=1$. Then $Z^\circ=U^\circ+\langle z_0\rangle$,
+where $z_0$ is whichever of $z$ and $z+w$ has $b$th coordinate $0$. Let $P'',R'',\varphi''$ belong to
+$U^\circ$ under the budget $p-1$. By (ii) for $U^\circ$ and $z_0$, $R''\subseteq R'$, $\varphi''\le\varphi'$ and
+$\dim P'\le\dim P''+1$. Put $f=p-1-\dim P''$.
+\begin{itemize}
+\item $b$ loose in $U$. Then $\varphi'\ge\varphi''\ge b-1$, so $b$ is loose in $Z$, and
+$R_p(U)=R_p(\pi_bU)\subseteq R_{p+1}(\pi_bU+\langle\pi_b(z)\rangle)=R_{p+1}(\pi_bZ)=R_{p+1}(Z)$ by (ii) below $m$.
+\item $b$ pinned in $U$ and in $Z$. By $(\ddagger)$, $R_p(U)$ is $R''$, with $\{b+1,\dots,b+2^f\}$ added if $b$
+is pure in $U$, and $R_{p+1}(Z)$ is $R'$, with $\{b+1,\dots,b+2^{\,p-\dim P'}\}$ added if $b$ is pure in $Z$;
+and $p-\dim P'\ge f$. If $b$ is pure in $U$, then $\pi_{R''}(w)+e_b\in P''=\pi_{R''}(U^\circ)$, that is,
+\[
+w+e_b=x+\rho\qquad\text{with }x\in U^\circ\text{ and }\operatorname{supp}\rho\subseteq R'' .\tag{$\S$}
+\]
+Then $\pi_{R'}(w)+e_b=\pi_{R'}(x)\in\pi_{R'}(Z^\circ)=P'$, so $b$ is pure in $Z$.
+\item $b$ pinned in $U$ and loose in $Z$. Then $R_{p+1}(Z)=R_{p+1}(\pi_bZ)$ and
+$\pi_bZ=Z^\circ+\langle\pi_b(w)\rangle$ has top below $m$, so $R''\subseteq R'=R_p(Z^\circ)\subseteq R_{p+1}(\pi_bZ)$ by
+(ii). If $b$ is not pure in $U$ this is the claim. If it is, then by $(\S)$
+$\pi_bZ=Z^\circ+\langle\rho\rangle$ with $\operatorname{supp}\rho\subseteq R_p(Z^\circ)$, so by (iii) and (iv)
+below $m$
+\[
+\varphi_{p+1}(\pi_bZ)=\varphi_{p+1}(Z^\circ)\ \ge\ \varphi'+2^{\,p-\dim P'}\ \ge\ b-1+2^f .
+\]
+Every pure square of $\operatorname{fr}_{p+1}(\pi_bZ)$ is below $b$, so $R_{p+1}(\pi_bZ)$ contains every square from
+$b$ to $b+2^f$.
+\end{itemize}
+
+\emph{(iii).} Let $Z=U+\langle z\rangle$ with $\operatorname{supp}z\subseteq R_p(U)$ and $z\notin U$, and let
+$b=\operatorname{top}Z=m$.
+
+Suppose $b\notin\operatorname{supp}U$. Then $z_b=1$, $Z^\circ=U$ and $b\in R_p(U)$, so $b-1\le\varphi_p(U)$ and
+$b$ is loose in $Z$ under the budget $p+1$:
+$\operatorname{fr}_{p+1}(Z)=\operatorname{fr}_{p+1}(U+\langle\pi_b(z)\rangle)=\operatorname{fr}_{p+1}(U)$ by (iii) below
+$m$.
+
+Suppose $\operatorname{top}U=b$ and $b$ is loose in $U$ under $p$, so that $\varphi_{p-1}(U^\circ)\ge b-1$. By
+(ii), $\varphi_p(U^\circ)\ge b-1$ and $\varphi_p(Z^\circ)\ge b-1$, since $Z^\circ$ is $U^\circ$ with a vector
+added. So $b$ is loose in $U$ and in $Z$ under $p+1$, and
+$\operatorname{fr}_{p+1}(Z)=\operatorname{fr}_{p+1}(\pi_bU+\langle\pi_b(z)\rangle)=\operatorname{fr}_{p+1}(\pi_bU)=
+\operatorname{fr}_{p+1}(U)$ by (iii) below $m$, because $\operatorname{supp}\pi_b(z)\subseteq R_p(U)=R_p(\pi_bU)$.
+
+Suppose $\operatorname{top}U=b$ and $b$ is pinned in $U$ under $p$. Then $b\notin R_p(U)$ by (i), so $z_b=0$,
+$Z^\circ=U^\circ+\langle z\rangle$, and $\operatorname{supp}z\subseteq R''$ by $(\ddagger)$, where
+$R''=R_{p-1}(U^\circ)$. By (iii) below $m$, $\operatorname{fr}_p(Z^\circ)=\operatorname{fr}_p(U^\circ)$; call it $P'$
+and put $R'=R_p(P')$. So under the budget $p+1$ the square $b$ is loose in both of $U$ and $Z$ or pinned in
+both. If pinned, a vector
+$w\in U\setminus U^\circ$ serves for both and
+$\operatorname{fr}_{p+1}(Z)=P'+\langle\pi_{R'}(w)\rangle=\operatorname{fr}_{p+1}(U)$. If loose,
+$\operatorname{fr}_{p+1}(U)=\operatorname{fr}_{p+1}(Y)$ and $\operatorname{fr}_{p+1}(Z)=\operatorname{fr}_{p+1}(Y+\langle z\rangle)$
+with $Y=U^\circ+\langle\pi_b(w)\rangle$; and $\operatorname{supp}z\subseteq R_{p-1}(U^\circ)\subseteq R_p(Y)$ by (ii),
+so the two agree by (iii) below $m$.
+
+\emph{(iv).} Let $b=\operatorname{top}U=m$, $t=d_{p-1}(U^\circ)$, $\varphi''=\varphi_{p-1}(U^\circ)$,
+$\varphi'=\varphi_p(U^\circ)$ and $d'=d_p(U^\circ)$. By (ii) and (iv) below $m$, $d'\le t$ and
+$\varphi'\ge\varphi''+2^{\,p-1-t}$.
+\begin{itemize}
+\item $b$ loose under $p$. Then it is loose under $p+1$, and (iv) for $\pi_bU$ is the claim.
+\item $b$ pinned under $p$ and under $p+1$. Here $f_p(U)=p-1-t$. If $b$ is pure under $p$ it is pure under
+$p+1$, by the argument for the second case under $b\in\operatorname{supp}U$ in (ii), with $z=0$, and
+$\varphi_{p+1}(U)=b+2^{\,p-d'}-1\ge b+2^{\,p-t}-1=\varphi_p(U)+2^{\,p-1-t}$. If it is not pure under $p$, then
+$\varphi_p(U)=\varphi''$ and $\varphi_{p+1}(U)\ge\varphi'\ge\varphi''+2^{\,p-1-t}$.
+\item $b$ pinned under $p$ and loose under $p+1$. Then $\varphi''<b-1\le\varphi'$ and
+$\operatorname{fr}_{p+1}(U)=\operatorname{fr}_{p+1}(U^\circ+\langle\pi_b(w)\rangle)$ for $w\in U\setminus U^\circ$. If
+$b$ is pure under $p$, then by $(\S)$ and (ii) the space $U^\circ+\langle\pi_b(w)\rangle$ is
+$U^\circ+\langle\rho\rangle$ with $\operatorname{supp}\rho\subseteq R_p(U^\circ)$, so by (iii) and (iv) below $m$
+\[
+\varphi_{p+1}(U)=\varphi_{p+1}(U^\circ)\ \ge\ \varphi'+2^{\,p-d'}\ \ge\ b-1+2^{\,p-t}=\varphi_p(U)+2^{\,p-1-t} .
+\]
+If $b$ is not pure under $p$, then $\varphi_p(U)=\varphi''$ and, by (ii) below $m$,
+$\varphi_{p+1}(U^\circ+\langle\pi_b(w)\rangle)\ge\varphi'\ge\varphi''+2^{\,p-1-t}$.
+\end{itemize}
+\end{proof}
+
+\begin{lemma}[Whole answers]\label{spec:mix-whole} \kind{shown}
+Let $\dim X\le p$. Then $1\in R_p(X)$, and if $e_k\in X$ then $k\le\varphi_p(X)$ and $k+1\in R_p(X)$.
+\end{lemma}
+
+\begin{proof}
+$1\in R_p(X)$ because $2^{f_p(X)}\ge1$. For the rest induct on $a=\operatorname{top}X$. Let $e_k\in X$.
+
+If $k=a$, take $w=e_a$. If $a$ is pinned it is pure, so $\varphi_p(X)=a+2^f-1\ge a$ and $a+1\in R_p(X)$ by
+$(\ddagger)$. If $a$ is loose, then $\pi_aX=X^\circ$ and, by Lemma~\ref{spec:mix-read}(iv),
+$\varphi_p(X)=\varphi_p(X^\circ)\ge\varphi_{p-1}(X^\circ)+1\ge a$; every pure square of
+$\operatorname{fr}_p(X^\circ)$ is below $a$, so $a+1\in R_p(X^\circ)=R_p(X)$.
+
+If $k<a$, then $e_k$ lies in $X^\circ$ and in $\pi_aX$. If $a$ is pinned, $\varphi_p(X)\ge\varphi_{p-1}(X^\circ)\ge k$
+and $R_p(X)\supseteq R_{p-1}(X^\circ)\ni k+1$ by $(\ddagger)$ and induction. If $a$ is loose, induction for
+$\pi_aX$ is the claim.
+\end{proof}
+
+\begin{lemma}[A query changes nothing]\label{spec:mix-free} \kind{shown}
+Let $W$ be a space, $u$ a vector and $k$ a square with $k=1$ or $e_{k-1}\in W$, and let $p$ be at least the
+dimensions of $X=W+\langle u\rangle$ and $X'=W+\langle u+e_k\rangle$. Then
+$\operatorname{fr}_p(X)=\operatorname{fr}_p(X')$. So along a play of the mixing game $\operatorname{fr}_S$, and
+with it $R_S$ and $\varphi_S$, change only at marks.
+\end{lemma}
+
+\begin{proof}
+If $e_k\in W$ then $X=X'$. Suppose not, and induct on $\max(\operatorname{top}X,k)$. Note that $X$ and $X'$
+depend on $u$ only up to a vector of $W$.
+
+\emph{$k>\operatorname{top}X$.} Then $X'$ has top $k$ and $X'^{\,\circ}=W$, of dimension at most $p-1$. If
+$k\ge2$ then $e_{k-1}\in W$ and $\varphi_{p-1}(W)\ge k-1$ by Lemma~\ref{spec:mix-whole}; if $k=1$ then
+$W=0$ and $\varphi_{p-1}(0)\ge0$. So $k$ is loose in $X'$ and
+$\operatorname{fr}_p(X')=\operatorname{fr}_p(\pi_kX')=\operatorname{fr}_p(X)$.
+
+\emph{$k=\operatorname{top}X$.} If $k\in\operatorname{supp}W$, choose $u$ with $u_k=0$. Then $X$ and $X'$ both
+have top $k$, and $X^\circ$ and $X'^{\,\circ}$ both contain $e_{k-1}$ and have dimension at most $p-1$, so $k$ is
+loose in both by Lemma~\ref{spec:mix-whole}; and $\pi_kX=\pi_kW+\langle u\rangle=\pi_kX'$. If
+$k\notin\operatorname{supp}W$, then $u_k=1$, $X^\circ=W$ and $X'=\pi_kX$; $k$ is loose in $X$ as in the case
+before, so $\operatorname{fr}_p(X)=\operatorname{fr}_p(\pi_kX)=\operatorname{fr}_p(X')$.
+
+\emph{$k<a=\operatorname{top}X$.} Then $X'$ has top $a$ as well. If $a\in\operatorname{supp}W$, choose $u$ with
+$u_a=0$ and $w\in W$ with $w_a=1$. Then $X^\circ=W^\circ+\langle u\rangle$ and
+$X'^{\,\circ}=W^\circ+\langle u+e_k\rangle$, with $e_{k-1}\in W^\circ$ when $k\ge2$, so by induction
+$\operatorname{fr}_{p-1}(X^\circ)=\operatorname{fr}_{p-1}(X'^{\,\circ})$, and $a$ is loose in both of $X$ and $X'$ or
+pinned in both. If pinned, both frozen parts are $P'+\langle\pi_{R'}(w)\rangle$. If loose, they are those of
+$\pi_aW+\langle u\rangle$ and $\pi_aW+\langle u+e_k\rangle$, equal by induction. If
+$a\notin\operatorname{supp}W$, then $u_a=1$ and $X^\circ=W=X'^{\,\circ}$, so again $a$ is loose in both or pinned
+in both. If pinned, the frozen parts are $P'+\langle\pi_{R'}(u)\rangle$ and $P'+\langle\pi_{R'}(u+e_k)\rangle$
+with $R'=R_{p-1}(W)$, and $k\in R'$ by Lemma~\ref{spec:mix-whole}, so they are equal. If loose, they are those
+of $W+\langle\pi_a(u)\rangle$ and $W+\langle\pi_a(u)+e_k\rangle$, equal by induction.
+
+The last sentence follows because a query at $k$ passes from some $W+\langle u\rangle$ to
+$W+\langle u+e_k\rangle$ with $e_{k-1}\in W$ when $k\ge2$, as noted after Definition~\ref{spec:mixing-game}.
+\end{proof}
+
+With $S$ registers and no mark this gives the first part of Theorem~\ref{spec:mixing-wall} a second time,
+by another road: the zero board has reach $2^S-1$, queries leave the reach alone, and by
+Lemma~\ref{spec:mix-whole} no whole answer is past it.
+
+\begin{lemma}[Playing a board down]\label{spec:mix-play} \kind{shown}
+Call a sequence of queries \emph{free}, and say it stays \emph{within $(p,N)$} if every space along it has
+dimension at most $p$ and no square above $N$. Let $\dim X\le p$ and $Q=\operatorname{fr}_p(X)$.
+\begin{enumerate}
+\item[(i)] If $V\to V'$ is a query at $k$ and $y$ is any vector, then
+$V+\langle y\rangle\to V'+\langle y\rangle$ is a query at $k$ or an equality.
+\item[(ii)] For every $k$ in $R_p(X)$ with $2\le k\le n+1$ a free sequence within
+$(p,\max(\operatorname{top}Q,k-1))$ leads from $Q$ to a space that contains $e_{k-1}$. If
+$1\le\varphi_p(X)\le n$, one leads from $Q$ to a space that contains $e_{\varphi_p(X)}$.
+\item[(iii)] A free sequence within $(p,\operatorname{top}X)$ leads from $X$ to $Q$.
+\item[(iv)] $\operatorname{fr}_{p+1}(X)=\operatorname{fr}_{p+1}(Q)$.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+(i) $V+\langle y\rangle+\langle e_k\rangle=V'+\langle y\rangle+\langle e_k\rangle$, and $e_{k-1}$ lies in both
+spaces when $k\ge2$.
+
+(ii) Let $f=f_p(X)$. By the formula for $R_p$, $k-1=j+s$ with $j\in A(Q)\cup\{0\}$ and $0\le s\le 2^f-1$. If
+$s=0$ then $j\ge1$ and $e_{k-1}\in Q$. Otherwise the squares $j+1,\dots,j+2^f$ are free, so by
+Lemma~\ref{spec:mix-read}(i) none is in $\operatorname{supp}Q$. The ladder $L(f,0)$ of Theorem~\ref{spec:wall}
+is a play of the strip game by places and unplaces with $f$ pennies that holds $2^f-1$; a penny goes on only
+beside a held square, so it holds $s$ at some moment and nothing above $s$ before then. Stop it there and
+move every square up by $j$. Its configurations $C$ give the spaces $Q+\langle e_{j+i}:i\in C\rangle$, of
+dimension at most $d_p(X)+f=p$, and a place or an unplace of $i$ is a query at $j+i$: it passes between $W$
+and $W+\langle e_{j+i}\rangle$, where $W$ is the space with fewer pennies, and $e_{j+i-1}$ is in $W$ because
+$i-1\in C$, or $i=1$ and $e_j\in Q$, or $j+i=1$. The second claim is the case $s=2^f-1$ with
+$j=\max(A(Q)\cup\{0\})$.
+
+(iii) Induct on $a=\operatorname{top}X$; for $X=0$ there is nothing to do. Let $P'$ and $R'$ be as in
+Definition~\ref{spec:mix-walk} and fix $w\in X\setminus X^\circ$. By induction a free sequence within
+$(p-1,a-1)$ leads from $X^\circ$ to $P'$.
+
+Let $a$ be pinned. By (i) the same queries lead from $X=X^\circ+\langle w\rangle$ to $P'+\langle w\rangle$,
+within $(p,a)$. Take the squares $k\in R'\cap\operatorname{supp}w$ one at a time, and write $w'$ for the
+vector carried so far, at first $w$; each such $k$ is below $a$. If $k\ge2$, go by (ii), applied to $X^\circ$
+with the budget $p-1$, from $P'$ to a space $B\ni e_{k-1}$, carrying $w'$ by (i); the query at $k$ with $W=B$
+and $u=w'$ leads to $B+\langle w'+e_k\rangle$; return to $P'$ by the same queries in reverse, carrying
+$w'+e_k$. If $k=1$ the query needs no $B$. At the end the space is $P'+\langle\pi_{R'}(w)\rangle=Q$.
+
+Let $a$ be loose, so that $a-1\le\varphi_{p-1}(P')$. If $a\ge2$, a free sequence within $(p-1,a-1)$ leads
+from $P'$ to a space $B\ni e_{a-1}$: if $a-1\in A(P')$ take $B=P'$, and otherwise $a-1$ is above every pure
+square of $P'$, so $a\in R'$ and (ii) applies. Let $\Sigma$ be the sequence from $X^\circ$ to $P'$ followed by
+this one. Carry $w$ along $\Sigma$ from $X$ to $B+\langle w\rangle$, make the query at $a$ with $W=B$ and
+$u=w$, which leads to $B+\langle\pi_a(w)\rangle$, and run $\Sigma$ in reverse, carrying $\pi_a(w)$, to
+$X^\circ+\langle\pi_a(w)\rangle=\pi_aX$. If $a=1$ then $X=\langle e_1\rangle$ and one
+query at $1$ leads to $0=\pi_1X$. Induction for $\pi_aX$ then leads to
+$\operatorname{fr}_p(\pi_aX)=Q$.
+
+(iv) The sequence of (iii) stays within dimension $p+1$, so Lemma~\ref{spec:mix-free} applies with the
+budget $p+1$ at each of its queries.
+\end{proof}
+
+\begin{proposition}[The frozen part is a normal form]\label{spec:mix-normal} \kind{shown}
+Let $V$ and $V'$ be boards of the mixing game with $S$ registers.
+\begin{enumerate}
+\item[(i)] A play without marks leads from $V$ to $V'$ exactly when
+$\operatorname{fr}_S(V)=\operatorname{fr}_S(V')$. In particular $V$ is reached from the zero board without a
+mark exactly when $\operatorname{fr}_S(V)=0$.
+\item[(ii)] No answer whole on a board that a play without marks reaches from $V$ is larger than
+$\varphi_S(V)$, and if $1\le\varphi_S(V)\le n$ some such board holds $\varphi_S(V)$ whole.
+\end{enumerate}
+\end{proposition}
+
+\begin{proof}
+A query is undone by a query. By Lemma~\ref{spec:mix-free} a play without marks keeps $\operatorname{fr}_S$,
+and by Lemma~\ref{spec:mix-play}(iii) each board is joined to its frozen part by such a play. That is (i).
+For (ii), the reach is the same on every board so reached and no whole answer is past it, by
+Lemma~\ref{spec:mix-whole}; and Lemma~\ref{spec:mix-play}(ii) and (iii) reach a board on which $\varphi_S(V)$
+is whole.
+\end{proof}
+
+\begin{definition}[Blank and anchored boards]\label{spec:mix-anchored} \kind{chosen}
+Fix $S\ge2$ and write $u=2^{S-2}$. A space $X$ of dimension at most $S$ is \emph{blank} if
+$\operatorname{fr}_S(X)=0$. It is \emph{anchored at $c$} if $P=\operatorname{fr}_S(X)$ is not zero,
+$c=\operatorname{top}P$, $e_c\in P$, and the space $P_{<c}=\{v\in P:v_c=0\}$ is blank. An anchored space with
+$P=\langle e_c\rangle$ is a \emph{lone pin}.
+\end{definition}
+
+By Lemma~\ref{spec:mix-free} these are properties of every board a play passes through between two marks.
+An anchored board has reach $c+2^{S-d}-1$ with $d=d_S(X)$: $c+2u-1$ for a lone pin and at most $c+u-1$
+otherwise. A blank space has all its squares in $\{1,\dots,4u\}$, by Lemma~\ref{spec:mix-read}(i).
+
+\begin{lemma}[No gap in a blank space]\label{spec:mix-gap} \kind{shown}
+If a blank space has a square above $2u$, its lowest square above $2u$ is at most $3u$.
+\end{lemma}
+
+\begin{proof}
+Let $X$ be blank and $s$ its lowest square above $2u$. The space $\pi_{>s}X$ has top $s$, and $s$ is loose in
+it by Lemma~\ref{spec:mix-read}(v). So $\varphi_{S-1}(Y)\ge s-1$ for $Y=(\pi_{>s}X)^\circ$, whose squares are at
+most $2u$. Let $Q=\operatorname{fr}_{S-1}(Y)$; its squares are squares of $Y$. If $Q=0$ then
+$\varphi_{S-1}(Y)=2u-1$. Otherwise $\varphi_{S-1}(Y)=\max(A(Q)\cup\{0\})+2^{S-1-\dim Q}-1\le 2u+u-1$. So $s\le3u$.
+\end{proof}
+
+\begin{lemma}[An anchored board comes from an anchored board]\label{spec:mix-back} \kind{shown}
+Let $H$ be a hyperplane of a board $V$. Suppose that $H$ is anchored at $c$, that $c>5u$, and that $c$ is
+larger than every square of $\operatorname{fr}_S(V)$. Then $V$ is anchored.
+\end{lemma}
+
+\begin{proof}
+Let $P=\operatorname{fr}_S(V)$, $d=\dim P$ and $f=S-d$.
+
+\emph{The top of $P$ is pure.} The square $c$ lies in $\operatorname{supp}\operatorname{fr}_S(H)\subseteq
+\operatorname{supp}H\subseteq\operatorname{supp}V$ and not in $\operatorname{supp}P$, so $c\in R_S(V)$ by
+Lemma~\ref{spec:mix-read}(i), and $c\le\varphi_S(V)+1$. If $A(P)$ were empty this would give $c\le 2^f\le4u$. So
+let $a=\max A(P)$; then $c\le a+2^f$. The squares $a+1,\dots,a+2^f$ are free, so none is a square of $P$, while
+$a\le\operatorname{top}P<c\le a+2^f$. So $\operatorname{top}P=a$ and $e_a\in P$. If $d=1$ then $V$ is a lone
+pin. Let $d\ge2$. Then $f\le S-2$ and $a\ge c-u>4u$, and it is to be shown that $P_{<a}$ is blank.
+
+\emph{The part of $H$ below $c$.} By Lemma~\ref{spec:mix-read}(v) the space $H_c=\pi_{>c}H$ has top $c$, the
+square $c$ is pinned in it, and $X_0=H_c^{\,\circ}$ has $\operatorname{fr}_{S-1}(X_0)=L$, where
+$L=\{v\in\operatorname{fr}_S(H):v_c=0\}$ is blank. By Lemma~\ref{spec:mix-play}(iv),
+$\operatorname{fr}_S(X_0)=\operatorname{fr}_S(L)=0$. Let $w\in H_c\setminus X_0$ and $R'=R_{S-1}(X_0)$. Since
+$e_c\in\operatorname{fr}_S(H)=L+\langle\pi_{R'}(w)\rangle$ and $L=\pi_{R'}(X_0)$,
+\[
+w+e_c=x+\rho\qquad\text{with }x\in X_0\text{ and }\operatorname{supp}\rho\subseteq R' .\tag{$\P$}
+\]
+Put $X_1=\pi_c(H_c)=X_0+\langle w+e_c\rangle=X_0+\langle\rho\rangle$. By Lemma~\ref{spec:mix-read}(iii),
+$\operatorname{fr}_S(X_1)=\operatorname{fr}_S(X_0)=0$. So $X_1$ is blank, and its squares are at most $4u$.
+
+\emph{The part of $V$ below $c$.} Let $Z=\pi_{\ge c}V$. Since $c-1\ge\operatorname{top}P$,
+Lemma~\ref{spec:mix-read}(v) gives $\operatorname{fr}_S(Z)=P$. Also $Z\supseteq\pi_{\ge c}H=X_1$, and
+$\dim Z\le\dim X_1+1$ because $H$ is a hyperplane of $V$. By Lemma~\ref{spec:mix-read}(v) for $Z$, the space
+$\pi_{>a}Z$ has top $a$ and $G=(\pi_{>a}Z)^\circ$ has $\operatorname{fr}_{S-1}(G)=P_{<a}$. The squares of $X_1$ are
+below $a$, so $X_1=\pi_{>a}(X_1)\subseteq G$; and $\dim G=\dim\pi_{>a}Z-1\le\dim X_1$. So $G=X_1$, and by
+Lemma~\ref{spec:mix-play}(iv)
+$\operatorname{fr}_S(P_{<a})=\operatorname{fr}_S(\operatorname{fr}_{S-1}(X_1))=\operatorname{fr}_S(X_1)=0$.
+\end{proof}
+
+\begin{lemma}[A lone pin moves one step at most]\label{spec:mix-lone} \kind{shown}
+In Lemma~\ref{spec:mix-back} let $V$ be a lone pin, $\operatorname{fr}_S(V)=\langle e_a\rangle$. Then
+$c\le a+u$.
+\end{lemma}
+
+\begin{proof}
+Here $R_S(V)=\{1,\dots,2u\}\cup\{a+1,\dots,a+2u\}$, so by Lemma~\ref{spec:mix-read}(i) every square of $V$ is
+at most $2u$, or is $a$, or lies in $\{a+1,\dots,a+2u\}$. Since $c>a$ is a square of $V$, $a\ge c-2u>3u$.
+
+Keep $H_c$, $X_0$, $w$, $x$, $\rho$ and $R'$ from the proof of Lemma~\ref{spec:mix-back}. The squares of
+$X_0$ are squares of $V$ below $c$, so each is at most $2u$ or at least $a>3u$. Since $X_0$ is blank,
+Lemma~\ref{spec:mix-gap} leaves only the first: $\operatorname{supp}X_0\subseteq\{1,\dots,2u\}$. A space with
+no square above $2u$ has reach at most $3u-1$ under any budget up to $S-1$, as in the proof of
+Lemma~\ref{spec:mix-gap}. So $\varphi_{S-1}(X_0)$ and $\varphi_{S-2}(X_0)$ are at most $3u-1$, and $R'$ and
+$R''=R_{S-2}(X_0)$ have no element above $3u$. By $(\P)$ the squares of $w$ other than $c$ are at most $3u$.
+In particular $a$ is a square neither of $X_0$ nor of $w$.
+
+Let $V_c=\pi_{>c}V$. By Lemma~\ref{spec:mix-read}(v), $\operatorname{fr}_S(V_c)=\langle e_a\rangle$; its top is
+below $c=\operatorname{top}V_c$, so $c$ is loose in $V_c$, and $\varphi_{S-1}(Y)\ge c-1$ for $Y=V_c^{\,\circ}$.
+Now $Y\supseteq X_0$ and $\dim Y\le\dim X_0+1$, because $V_c\supseteq H_c$ with $\dim V_c\le\dim H_c+1$; and
+$Y\ne X_0$, because $\varphi_{S-1}(X_0)\le3u-1<c-1$. So $Y=X_0+\langle y\rangle$ and
+$V_c=X_0+\langle y\rangle+\langle w\rangle$. The square $a$ is a square of $V_c$, by
+Lemma~\ref{spec:mix-read}(i), so $y_a=1$.
+
+Let $t=\operatorname{top}Y$. Then $t\ge a>3u$, so $t$ is not a square of $X_0$ and $Y^\circ=X_0$. Walk $Y$ under
+the budget $S-1$. Since $\varphi_{S-2}(X_0)\le3u-1<t-1$, the square $t$ is pinned, and
+$\operatorname{fr}_{S-1}(Y)=Q''+\langle\pi_{R''}(y)\rangle$ with $Q''=\operatorname{fr}_{S-2}(X_0)$. If $t$ were
+not pure, $(\ddagger)$ would give $\varphi_{S-1}(Y)=\varphi_{S-2}(X_0)<c-1$. So $t$ is pure:
+$\pi_{R''}(y)+e_t\in Q''$. The squares of $Q''$ are at most $2u$ and those of $R''$ at most $3u$, so $y$ has no
+square above $3u$ except $t$. Since $y_a=1$ and $a>3u$, $t=a$. By $(\ddagger)$,
+$c-1\le\varphi_{S-1}(Y)=a+2^{\,S-2-\dim Q''}-1\le a+u-1$.
+\end{proof}
+
+\begin{theorem}[The wall of the mixing game]\label{spec:mixing-exact} \kind{shown}
+Let $S\ge2$, and let $h(S,M)$ be the largest answer whole on a board reached by a play of the mixing game
+with $S$ registers and at most $M$ marks, with $n$ as large as needed. Then $h(S,0)=2^S-1$ and
+\[
+h(S,M)\;=\;2^S-1+(M+1)\,2^{S-2}\qquad(M\ge1).
+\]
+Hence a play that holds an answer $N>2^S-1$ whole has at least
+$\max\bigl(1,\ \lceil(N-2^S+1)/2^{S-2}\rceil-1\bigr)$ marks, and some play has exactly that many. The same is
+true of the machine of Proposition~\ref{spec:mixing} with $S$ registers, with erasures for marks, whether or
+not it may add one register into another.
+\end{theorem}
+
+\begin{proof}
+\emph{That much is reached.} The ladder of Theorem~\ref{spec:wall} holds $2^S-1$ without a mark, and
+Proposition~\ref{spec:mixing-play} holds $2^S-1+(M+1)2^{S-2}$ with $M\ge1$ erasures; both are sequences of
+moves of the machine of Proposition~\ref{spec:mixing}, and every such sequence is a play of the mixing game
+with no more marks than erasures.
+
+\emph{No more is.} Put $B_0=4u-1$ and $B_m=(m+5)u-1$ for $m\ge1$. Let $0=V_0,V_1,\dots,V_T$ be a play and let
+$m_t$ be the number of marks among its first $t$ moves. The following hold for every $t$, with $m=m_t$.
+\begin{enumerate}
+\item[(a)] $\varphi_S(V_t)\le B_m$.
+\item[(b)] If $m\ge1$ and $V_t$ is anchored at $c$, then $c\le(m+3)u$.
+\item[(c)] No square of $V_t$ exceeds $B_m+1$. If $m=0$ then $\operatorname{fr}_S(V_t)=0$, and if $m\ge1$ no
+square of $\operatorname{fr}_S(V_t)$ exceeds $B_{m-1}+1$.
+\end{enumerate}
+Induct on $t$. For $t=0$ the board is zero and its reach is $2^S-1=B_0$.
+
+Let $V_t\to V_{t+1}$ be a query. By Lemma~\ref{spec:mix-free} the frozen part, the reach and the free
+squares do not change, so (a), (b) and the second half of (c) pass to $V_{t+1}$. By
+Lemma~\ref{spec:mix-read}(i) a square of $V_{t+1}$ is a square of the frozen part or a free square; the
+first is at most $B_m+1$ by (c), and the second is at most $\varphi_S(V_{t+1})+1\le B_m+1$ by (a).
+
+Let $V_t\to V_{t+1}$ be a mark, and write $V=V_t$, $K=V_{t+1}$, $m=m_t$ and $Q=\operatorname{fr}_S(K)$, so that
+$m_{t+1}=m+1$. The squares of $Q$ are squares of $K$, and those are squares of $V$, so none exceeds $B_m+1$:
+that is (c).
+
+For (b), let $K$ be anchored at $c$; it is to be shown that $c\le(m+4)u$. If $m=0$ then
+$c\le B_0+1=4u$. Let $m\ge1$. If $c\le5u$ there is nothing to show. If $c$ is at most some square of
+$\operatorname{fr}_S(V)$, then $c\le B_{m-1}+1\le(m+4)u$ by (c). Otherwise Lemma~\ref{spec:mix-back} applies and
+$V$ is anchored, at some $a\le(m+3)u$ by (b). If $V$ is a lone pin, $c\le a+u$ by Lemma~\ref{spec:mix-lone}.
+If it is not, then $c$ is a square of $V$ and not of its frozen part, so it is a free square of $V$, and
+$c\le\varphi_S(V)+1\le a+u$. Either way $c\le(m+4)u$.
+
+For (a), let $d=\dim Q$. If $A(Q)$ is empty, $\varphi_S(K)=2^{S-d}-1\le B_0$. If $Q=\langle e_c\rangle$, then $K$
+is a lone pin and $\varphi_S(K)=c+2u-1\le(m+6)u-1=B_{m+1}$ by (b). Otherwise $d\ge2$ and
+$\varphi_S(K)=\max A(Q)+2^{S-d}-1\le(B_m+1)+u-1\le B_{m+1}$, because $\max A(Q)$ is a square of $Q$.
+
+By Lemma~\ref{spec:mix-whole} an answer whole on $V_t$ is at most $\varphi_S(V_t)\le B_{m_t}$, and $B_m$ grows
+with $m$. For $M\ge1$, $B_M=2^S-1+(M+1)2^{S-2}$.
+
+The count of marks: $N\le B_M$ with $M\ge1$ says $(M+1)\,2^{S-2}\ge N-2^S+1$.
+\end{proof}
+
+\begin{remark}[How the wall is proved, and how it is checked]\label{spec:mixing-exact-scope}
+Theorem~\ref{spec:wall} is proved with a potential, the wall number. Theorem~\ref{spec:mixing-exact} is not.
+The reach is no potential here either: with $S=4$ the board $\langle e_8+e_{19},\,e_{15}\rangle$ has frozen
+part $\langle e_8,e_{15}\rangle$, is anchored at $15$ and has reach $18$, and its hyperplane
+$\langle e_8+e_{19}\rangle$ is a lone pin at $19$ with reach $26$, a rise of $2u$ for one mark. Such a rise
+needs an anchored board, and the proof counts marks from the zero board to show that anchors are never far
+enough out for it to pass the wall: by (b) an anchor moves at most $u$ a mark after the first.
+
+The theorem and its lemmas are not proved in Coq. \texttt{monograph/checks/ch22\_mixexact.py} computes the walk
+and checks Lemmas~\ref{spec:mix-read} to~\ref{spec:mix-lone} on every space of small size and on spaces drawn
+at random for up to six registers, and checks (a), (b) and (c) on every board the mixing game reaches with
+two registers and up to five marks and with three registers and up to three.
+\texttt{monograph/checks/ch22\_mixexact\_search.cpp} does the same on every board reached with three
+registers and up to four marks, and on larger samples.
+\end{remark}
+
+\begin{remark}[What is proved with marks]\label{spec:mixing-scope}
 The proof of Theorem~\ref{spec:mixing-wall} uses that nothing is erased at one point only: the moves
 $(\Pi_1^-)^{-1}$ run a stretch of the play backward. With a mark in that stretch they cannot be run
 backward, and Proposition~\ref{spec:mixing-play} shows the conclusion then fails: $N_{\max}(2,1)=4$ by
 Theorem~\ref{spec:wall}, and Proposition~\ref{spec:mixing} holds the fifth answer with two registers and one
-erasure. Write $h(S,M)$ for the farthest answer a play of the mixing game with at most $M$ marks holds
-whole. Then $h(S,0)=2^S-1$, and for $M\ge1$ and $S\ge2$
+erasure. Proposition~\ref{spec:mixing-ceiling} bounds $h(S,M)$ by $(M+1)\,2^S-1$ in a few lines, and
+Theorem~\ref{spec:mixing-exact} gives its value: $h(S,0)=2^S-1$, and for $M\ge1$ and $S\ge2$
 \[
-2^S-1+(M+1)\,2^{S-2}\;\le\;h(S,M)\;\le\;(M+1)\,2^S-1
+h(S,M)\;=\;2^S-1+(M+1)\,2^{S-2}\;=\;N_{\max}(S,M+1) .
 \]
-by Propositions~\ref{spec:mixing-play} and~\ref{spec:mixing-ceiling}. Since $N_{\max}(S,M)=2^S-1+M\,2^{S-2}$,
-a play that holds answer $N>2^S-1$ whole has at least $\lceil(N+1)/2^S\rceil-1=\lceil m/4\rceil$ marks, where
-$m=\lceil(N+1-2^S)/2^{S-2}\rceil$ is the number the strip game needs. An exhaustive search
-(\texttt{monograph/checks/ch22\_xor.py}, and for four registers \texttt{ch22\_xor\_search.cpp}) finds $h(S,M)$
-equal to the lower value for $S=2$ and $M\le6$, $S=3$ and $M\le5$, and $S=4$ and $M=1$. Whether it is the
-lower value for every $S$ and $M$ is open. Nothing is claimed for a machine whose registers hold anything
-other than sums of answers. That a reversible machine needs hardly more space than an irreversible one
-given exponential time is Lange, McKenzie and Tapp's theorem (2000); that Bennett's schedule is optimal for
-iterating a one-way function is a conjecture of Frank and Ammer (2017); Theorem~\ref{spec:mixing-wall} is
-about room alone, and about machines of this one kind.
+So a mark buys the mixing game what it buys the strip game, $2^{S-2}$ answers, except the first, which buys
+twice that. A play that holds an answer $N>2^S-1$ whole has at least $\max(1,m-1)$ marks, where
+$m=\lceil(N+1-2^S)/2^{S-2}\rceil$ is the number the strip game needs, and that many are enough. An exhaustive
+search (\texttt{monograph/checks/ch22\_xor.py}, and for four registers \texttt{ch22\_xor\_search.cpp}) had found
+these values for $S=2$ and $M\le6$, $S=3$ and $M\le5$, and $S=4$ and $M=1$. Nothing is claimed for a machine
+whose registers hold anything other than sums of answers. That a reversible machine needs hardly more space
+than an irreversible one given exponential time is Lange, McKenzie and Tapp's theorem (2000); that Bennett's
+schedule is optimal for iterating a one-way function is a conjecture of Frank and Ammer (2017);
+Theorems~\ref{spec:mixing-wall} and~\ref{spec:mixing-exact} are about room alone, and about machines of this
+one kind.
 \end{remark}
 
 \begin{remark}[The clock]\label{spec:mixing-clock}

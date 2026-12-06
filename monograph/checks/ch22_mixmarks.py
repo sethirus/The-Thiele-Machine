@@ -20,8 +20,9 @@ into another, so that everything found holds for the chapter's machine too.
     reached with M - 1 marks.
 
 2.  The farthest answer held whole is under the ceiling.  It is also exactly
-    the penny game's wall for one more mark, 2^S - 1 + (M + 1) * 2^(S-2),
-    which is what the chapter reports from its searches and does not prove.
+    the penny game's wall for one more mark, 2^S - 1 + (M + 1) * 2^(S-2).
+    That this is the wall for every S and M the chapter proves another way,
+    and ch22_mixexact.py checks that proof.
 """
 import sys
 
