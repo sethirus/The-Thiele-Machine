@@ -285,54 +285,54 @@ III    The workbench                                             249
                  22.4 Why no mark buys more                            320
                  22.5 The walk tells the truth                         326
                  22.6 What a machine can do that a penny can’t         327
-                 22.7 What the law says about the blindfold            336
-                 22.8 Put time on the clock                            337
-                 22.9 Every speed in between                           340
-                 22.10 The price list                                  346
-                 22.11 A chain inside any computation                  351
-                 22.12 Trees and tables                                353
-                 22.13 Where the toll comes from the job               365
-                 22.14 Found, chosen, and what’s left                  371
+                 22.7 What the law says about the blindfold            342
+                 22.8 Put time on the clock                            342
+                 22.9 Every speed in between                           346
+                 22.10 The price list                                  352
+                 22.11 A chain inside any computation                  357
+                 22.12 Trees and tables                                359
+                 22.13 Where the toll comes from the job               371
+                 22.14 Found, chosen, and what’s left                  377
 
-            IV    The ledger                                           373
-            23     What’s shown, what’s chosen, what’s argued          374
-                 23.1 What it is, and what it’s for                    375
-                 23.2 The objection a theorist makes in four seconds   375
-                 23.3 Bolting two together                             377
-                 23.4 In a line and side by side                       378
-                 23.5 Steps that branch                                380
+            IV    The ledger                                           379
+            23     What’s shown, what’s chosen, what’s argued          380
+                 23.1 What it is, and what it’s for                    381
+                 23.2 The objection a theorist makes in four seconds   381
+                 23.3 Bolting two together                             383
+                 23.4 In a line and side by side                       384
+                 23.5 Steps that branch                                386
                                         CONTENTS   13
 
 
-    23.6 Conditions in one place      381
-    23.7 The ledger                   382
-    23.8 Whose is what                414
-    23.9 The Thiele thesis            415
-    23.10 Wiping one square           419
-    23.11 What isn’t settled          421
-    23.12 Back to the warehouse       421
-    23.13 Next to Turing’s machine    422
-    23.14 The blindfold               422
-    23.15 What a run computes         425
-Afterword: how I got here             430
-A     Things I had to learn first     437
-    A.1 Counting                      437
-    A.2 Machines and programs         438
-    A.3 Heat                          440
-    A.4 Structure                     442
-    A.5 Words this book builds        443
-B     Every assumption in one place   446
-    B.1 The point                     446
-    B.2 The definition                446
-    B.3 What a machine is             447
-    B.4 Prices                        447
-    B.5 Conditions put on a machine   448
-    B.6 Assumptions about the world   450
-    B.7 Theses                        451
-C     What’s mine, and what isn’t     453
-    C.1 The prior-work map            453
-    C.2 What I’m claiming             461
-Sources                               465
+    23.6 Conditions in one place      387
+    23.7 The ledger                   388
+    23.8 Whose is what                420
+    23.9 The Thiele thesis            421
+    23.10 Wiping one square           425
+    23.11 What isn’t settled          427
+    23.12 Back to the warehouse       427
+    23.13 Next to Turing’s machine    428
+    23.14 The blindfold               428
+    23.15 What a run computes         431
+Afterword: how I got here             436
+A     Things I had to learn first     443
+    A.1 Counting                      443
+    A.2 Machines and programs         444
+    A.3 Heat                          446
+    A.4 Structure                     448
+    A.5 Words this book builds        449
+B     Every assumption in one place   452
+    B.1 The point                     452
+    B.2 The definition                452
+    B.3 What a machine is             453
+    B.4 Prices                        453
+    B.5 Conditions put on a machine   454
+    B.6 Assumptions about the world   456
+    B.7 Theses                        457
+C     What’s mine, and what isn’t     459
+    C.1 The prior-work map            459
+    C.2 What I’m claiming             467
+Sources                               471
 Before you start
 
 This book starts in an odd place: nowhere, and then one point. Chapter 0 is the
@@ -12822,13 +12822,13 @@ in yet. And it has one mark fewer. So whatever M − 1 marks reach from nothing,
                reach, so with one more register in hand it reads the way its frozen part reads, and
                a thing made only of free squares, put on the board with a register more in hand,
                changes nothing. They’re earned the way the penny ones were, a square at a time
-               from the far end, with more cases because a kept thing can be a mixture, and I won’t
-               walk them across the page a second time. With no marks they give the first thing by
+               from the far end, with more cases because a kept thing can be a mixture. I’ll use
+               them first and earn them at the end of this section, every case. With no marks they
                                                     22.6 What a machine can do that a penny can’t   333
 
 
-another road: the blank board has nothing frozen and reach 2S − 1, and no step
-moves either.
+give the first thing by another road: the blank board has nothing frozen and reach
+2S − 1, and no step moves either.
     Marks are where this parts from pennies. There one number did everything, the
 wall number: free moves left it alone and a lift raised it by a mark’s worth. I have no
 number like that for this machine. The reach won’t do, and for more than the old
@@ -12910,7 +12910,7 @@ the mark is the first, the old board touched nothing past 4u, and that’s enoug
                S − 1 in hand or fewer it reaches no further than 3u − 1, and its free squares stop
                at 3u. So neither the low part nor the penny on c, free squares put back, touches a.
                On the old board c is loose. So what’s behind c there reaches c − 1 with S − 1 in
-                                                   22.6 What a machine can do that a penny can’t   335
+                                                      22.6 What a machine can do that a penny can’t   335
 
 
 hand, and that’s the low part and one thing more, the thing that carries a. Walk it.
@@ -12932,6 +12932,253 @@ them all. It checked the wall, the anchors and the two counts on every board the
 machine reaches with two registers and up to six marks and with three registers and
 up to four. And it tried the two counts on a quarter of a million made-up marks that
 leave a far anchor, with three, four and five registers. Nothing failed.
+    What’s left is to earn the walk’s three things for a machine. It goes the way it
+went for pennies, a square at a time from the far end, and I’ll leave no case out here
+either.
+    First the rule, said exactly. A board is everything its registers can be added up to
+make. Call each of those a thing on the board, and say the board needs d registers
+when d is the fewest things that all the rest can be added up from. You have p in
+hand, d or more. Take the farthest square the board touches, a. The things that
+don’t touch a are a board too, the board behind a. It needs one register fewer, and
+the whole board is the board behind and one thing more. Any thing that touches a
+will do for the one thing more, because two things that touch a add up to one that
+doesn’t. Walk the board behind with p − 1 in hand. If its reach is a − 1 or more, a is
+loose: strike a out of every thing on the board and walk what that leaves, with p. If
+its reach is less, a is pinned: take a thing that touches a, strike out of it every answer
+on a free square of the board behind, and keep it. The board’s frozen part is then
+what’s frozen behind and the kept thing, and all that can be added up from them.
+    Count what a pinned square does. Say the board behind froze t things with p − 1
+in hand. The board freezes t + 1 with p, so the same p − 1 − t registers are free, and
+the ladders are as long as they were behind. The free squares behind stop one past
+the reach behind, short of a, so the strike left a in the kept thing. If the frozen part
+can make a’s answer by itself, there’s a frozen penny on a: the board’s free squares
+are the ones behind and the ladder after a, and its reach is the end of that ladder. If
+336   22 Time, space and the toll
+
+
+               it can’t, the kept thing is dead weight, and the board’s free squares and its reach are
+               exactly those of the board behind with p − 1. A loose square does nothing to the
+               count: the board has the frozen part, the free squares and the reach of the board
+               with a struck out. And two things are true of any board, from how the free squares
+               were laid out. No free square is more than one past the reach. And every square
+               past the highest frozen penny, or past the input if no penny is frozen, is free, up to
+               one past the reach.
+                   Four facts carry everything.
+                   Struck out. Strike the board’s free squares out of every thing on it, and what’s left
+               is exactly the frozen part. So the frozen part touches no free square, every square the
+               board touches is free or is touched by the frozen part, and the frozen part touches
+               only squares the board touched and needs no more registers than the board.
+                   Free stays free. Put one thing more on a board and take one register more in
+               hand. Every square that was free is free still. Two things come with that. The reach
+               doesn’t fall: the square one past the old reach was free, so it’s free still, and no free
+               square is more than one past the reach. And at most one more thing is frozen, none
+               more if nothing was put on. By the first fact the new frozen part is the new board
+               with the new free squares struck out. Strike those out of the old board and you get
+               the old frozen part with more struck out of it, which needs no more registers than it
+               did, and the thing put on adds one at most.
+                   A thing of free squares changes nothing. If the thing put on is made only of answers
+               on the board’s free squares, then with the register more the board freezes exactly
+               what it would have frozen without the thing.
+                   One more in hand lifts the reach. Take one register more in hand and put nothing
+               on. The reach goes up by at least a ladder, 2 f if f registers were free.
+                   On the blank board all four are plain. Nothing is frozen, and a register more
+               doubles the ladder from the input. For any other board, suppose all four are settled
+               for every board whose farthest square is nearer, whatever is in hand. In the second
+               and third the board that counts is the bigger one, with the thing on it. I’ll show the
+               four pass up, in that order.
+                   Struck out, earned. Call the far square a. The board behind is nearer, so striking
+               its free squares out of it leaves its frozen part, which touches nothing as far out
+               as a and needs no more than the p − 1 registers in hand. Two things that touch a
+               differ by a thing of the board behind, so after the strike the two kept things differ by
+               something frozen behind, and it doesn’t matter which thing the walk took. Say a
+               is pinned. The board’s free squares are the ones behind and perhaps a ladder past
+               a, where the board touches nothing. So striking them out of the board strikes the
+               board behind down to its frozen part and the one thing more down to the kept thing.
+               Say a is loose. The board reads as the board with a struck out, which is nearer, so
+               the frozen part is that board with the free squares struck out. Striking a and then
+                                                    22.6 What a machine can do that a penny can’t   337
+
+
+the free squares is the same as striking the free squares, as long as a is one of them.
+It is. The board behind reaches a − 1 with p − 1 in hand and its frozen pennies are
+short of a, so a is free on the board behind. The board with a struck out is the board
+behind and one thing more, with one register more, and free stays free.
+    Free stays free, earned. Call the board the old board and the board with the thing
+on it the new one. The old one is walked with p and the new one with p + 1. Let b
+be the far square of the new one.
+    Say the old board doesn’t touch b. Then the thing does, and the board behind b
+on the new board is the old board, walked with p. If b is pinned, the new board’s
+free squares include the ones behind, and those are the old board’s. If b is loose, the
+new board reads as the old board and the thing with b struck out. That’s nearer, and
+settled.
+    Say the old board touches b. Then b is its far square as well. The new board
+behind b is the old board behind b and at most one thing more, walked with p where
+the old one is walked with p − 1. That’s this same fact one size down. So the new
+board behind has every free square the old board behind had, reaches at least as far,
+and freezes at most one thing more, which leaves it at least as many registers free.
+There are three ways it can go.
+    Loose on the old board. The old board behind reaches b − 1, so the new board
+behind does, and b is loose on the new board. Both boards read with b struck out,
+the new one is still the old one and a thing more, and both are nearer.
+    Pinned on both. The old board’s free squares are those of the old board behind,
+and the ladder after b if there’s a frozen penny on b. The new board’s are those of
+the new board behind, and a ladder after b at least as long if there’s a frozen penny
+on b there. So all I need is that a frozen penny on b stays one. Take a thing of the
+old board that touches b. A frozen penny on b means the kept thing is b’s answer by
+itself, give or take something frozen behind. The kept thing is that thing with free
+squares of the old board behind struck out, and by the first fact whatever is frozen
+behind is a thing of the old board behind with those same squares struck out. So the
+thing, with b’s answer taken out of it, is a thing of the old board behind plus answers
+on free squares of the old board behind. Call that the penny’s receipt. Now walk the
+new board with the same thing. The thing of the old board behind is on the new
+board behind, and those free squares are free there. So when the walk strikes the
+new board behind’s free squares out, what’s left of the receipt is something frozen
+behind, and what’s left of the thing is b’s answer and that. Take it off and b’s answer
+stands by itself. A frozen penny.
+    Pinned on the old board and loose on the new. The new board reads as the new
+board behind and one thing more, the old thing that touched b with b struck out,
+and it’s read with p + 1. Free squares of the old board behind are free on the new
+board behind and so free on this: free stays free, twice. If the kept thing was dead
+338   22 Time, space and the toll
+
+
+               weight on the old board, those are all its free squares. If there was a frozen penny
+               on b, the ladder after b has to be free as well. By the receipt, the one thing more is
+               a thing of the new board behind plus answers on its free squares. So by the third
+               fact this board freezes what the new board behind freezes with p + 1. By the fourth
+               fact that reaches at least a ladder past where the new board behind reaches with p,
+               which is b − 1 or beyond because b is loose, and the ladder is at least as long as the
+               old one. Nothing frozen there is as far out as b. So every square from b to the end of
+               the old ladder is past the frozen pennies and no more than one past the reach. It’s
+               free.
+                   A thing of free squares, earned. The old board is walked with p, the thing is made
+               of answers on its free squares, and the new board is walked with p + 1, far square b.
+               If the old board already makes the thing there’s nothing to show.
+                   Say the old board doesn’t touch b. Then the thing does, so b is a free square of
+               the old board, no more than one past its reach. The board behind b on the new
+               board is the old board, walked with p, and it reaches b − 1. Loose. The new board
+               reads as the old board and the thing with b struck out, which is nearer and still
+               made of free squares.
+                   Say b is the old board’s far square and is loose there with p in hand. A register
+               more doesn’t lower a reach, and neither does a thing more with it. So with p + 1 in
+               hand b is loose on the old board and on the new, and both read with b struck out.
+               The struck old board has the old board’s free squares, the thing with b struck out is
+               made of them, and both boards are nearer.
+                   Say b is the old board’s far square and is pinned there with p in hand. The frozen
+               part touches b and touches no free square, so b isn’t free and the thing doesn’t touch
+               it. The thing touches nothing past b, so its squares are free squares of the old board
+               behind. So the new board behind is the old board behind and the thing, and by this
+               fact one size down the two freeze the same with p in hand. Then with p + 1 the
+               walk gets the same answer for b on both boards. If b is pinned on both, the same
+               thing is struck the same way and kept, and the frozen parts are the same. If b is
+               loose on both, the old board reads as its board behind and one thing more, and the
+               new board reads as that with the thing on it. The thing’s squares were free on the
+               old board behind with p − 1, so they’re free on that with p, because free stays free.
+               So this fact one size down finishes it.
+                   One more in hand, earned. Far square b, and say the board behind freezes t things
+               with p − 1 in hand. By what’s settled, with p in hand it freezes t at most and reaches
+               at least 2 p−1−t further. With p in hand the walk asks the board behind with p − 1,
+               and with p + 1 it asks it with p, so a square that was loose stays loose. Three ways
+               again.
+                   Loose both times. Both walks read the board with b struck out. Nearer, and
+               settled.
+                                                      22.6 What a machine can do that a penny can’t   339
+
+
+    Pinned both times. With p the board freezes t + 1, so p − 1 − t are free and the
+lift I owe is 2 p−1−t . If there’s a frozen penny on b with p there’s one with p + 1, by
+its receipt, as before. At least p − t registers are free now, so the reach goes from
+b + 2 p−1−t − 1 to at least b + 2 p−t − 1, which is 2 p−1−t more. If the kept thing is
+dead weight with p, the reach was the board behind’s with p − 1, and with p + 1
+it’s at least the board behind’s with p.
+    Pinned with p and loose with p + 1. The board behind falls short of b − 1 with
+p − 1 and makes it with p. With p + 1 the board reads as the board behind and one
+thing more, the thing that touched b with b struck out. If there was a frozen penny
+on b, its receipt says the one thing more is a thing of the board behind plus answers
+on its free squares, so by the third fact the reach is the board behind’s with p + 1.
+That’s at least its reach with p, which is b − 1 or more, plus a ladder of at least 2 p−t .
+The old reach was b + 2 p−1−t − 1, and b − 1 + 2 p−t is exactly 2 p−1−t more than
+that. If the kept thing was dead weight, the old reach was the board behind’s with
+p − 1, and the new one is at least the board behind’s with p, since a thing more and
+a register more don’t lower a reach.
+    That’s the four facts. Now the three things.
+    No whole answer is past the reach, and the square after a whole answer is free.
+Square 1 is always free, being the first square after the input. Say the board makes
+the answer to k whole, and let a be its far square. If k is a, take that answer for the
+thing that touches a. If a is pinned, nothing is struck out of it, so it’s kept as it is, a
+frozen penny: the reach is a or more, and a + 1 is on its ladder. If a is loose, striking
+a out leaves the board behind, read with p. It reached a − 1 with p − 1, and one
+more in hand lifts a reach, so it reaches a. Its frozen pennies are short of a, so a + 1
+is free. If k is short of a, the answer to k is on the board behind and on the board
+with a struck out. If a is pinned, the board reaches at least as far as the board behind
+and has its free squares. If a is loose, the board reads as the struck board. Either
+way it’s settled one size down.
+    A step changes nothing. On boards a step is this. Part of the board, call it the rest,
+makes the answer to k − 1 whole, or else k is 1. The board is the rest and one thing
+more, and the step adds the answer to k into that thing. If the rest already makes k
+whole, the board doesn’t change. Otherwise I say the board before and the board
+after freeze the same, with any number in hand that covers both. The thing can be
+traded for itself plus anything the rest makes, and the two boards are what they
+were. Suppose the claim is settled whenever the far square and k are both nearer.
+    Say k is past everything the board before touches. On the board after, k is the far
+square and the board behind it is the rest. The rest reaches k − 1 with one fewer
+in hand, because it makes k − 1 whole and no whole answer is past the reach, or
+because k is 1. So k is loose, and striking it out gives back the board before.
+340   22 Time, space and the toll
+
+
+                   Say k is the far square of the board before. If the rest touches k, trade the thing
+               for one that doesn’t. Then both boards have far square k, and the answer to k − 1
+               is on the board behind in both, so k is loose on both. With k struck out they’re one
+               board. If the rest doesn’t touch k, the thing does, and the board after is the board
+               before with k struck out. And k is loose on the board before, for the reason just
+               given.
+                   Say k is short of the far square, a. Then a is the far square after the step too. If
+               the rest touches a, trade the thing for one that doesn’t. Then the boards behind
+               a, before and after, are a step apart themselves, since the rest behind a still makes
+               k − 1 whole. They’re nearer, so they freeze the same, and a is loose on both boards
+               or pinned on both. Pinned, the walk keeps the same thing of the rest on both. Loose,
+               the two struck boards are a step apart, and nearer. If the rest doesn’t touch a, the
+               thing does, and the board behind a is the rest, before and after. So again a is loose
+               on both or pinned on both. Pinned, the kept things are the thing before the step and
+               the thing after it, each with the rest’s free squares struck out. Square k is one of
+               those, being the square after a whole answer, or square 1. So the kept things are the
+               same. Loose, the struck boards are a step apart, and nearer.
+                   Every board plays down to its frozen part, and from there up to its reach. With no
+               mark, and with the p registers in hand. Take the way up first. Say f registers are
+               free, and take a free square k other than square 1. The square before it is a frozen
+               penny, or it’s on the ladder after one, or on the ladder after the input. If it’s a frozen
+               penny its answer is whole already. If not, the ladder’s squares are free, so nothing
+               frozen touches them, and the free registers climb Bennett’s ladder there the way
+               pennies climb it, every move a step of the machine, with the frozen registers sitting
+               still. That makes k − 1 whole, and at the top of the highest ladder it makes the reach
+               whole. Whatever was climbed can be climbed back down.
+                   Now the way down, by the far square a. The board is the board behind and one
+               thing more. Hold the one thing more in a register of its own and play the board
+               behind down to its frozen part with the other p − 1. That’s settled, and it never calls
+               on the extra register. Say a is pinned. Take each free square k of the board behind
+               whose answer is in the one thing more. Climb until k − 1 is whole, add k in, which
+               takes it out, and climb back down. Square 1 needs no climb. At the end the register
+               holds the kept thing, and the registers together hold the frozen part. Say a is loose.
+               Then a − 1 is a frozen penny behind, or it’s the input, or it’s past every frozen penny
+               behind and no further than the reach behind. In the last case a is free behind, and a
+               climb makes a − 1 whole. Add a into the one thing more, which takes it out. Then
+               make every step so far over again in the opposite order. The registers hold the board
+               with a struck out, which is nearer and plays down to its frozen part, and that’s the
+               board’s frozen part.
+                                                     22.6 What a machine can do that a penny can’t   341
+
+
+    So a board is joined to its frozen part by steps that never need more than p
+registers. Take one register more in hand. Each of those is still a step, and a step
+changes nothing. So with one more in hand a board freezes what its frozen part
+freezes.
+    That’s the three things. A step changes nothing, which is the first. No whole
+answer is past the reach, and by the first of the four facts every square a board
+touches is free or touched by its frozen part, which is the second. The way down
+and the way up, with the third of the four facts, are the third. On a board of pennies
+every kept thing is a penny and nothing is ever struck out, so the cases with dead
+weight never come up, and what’s left is the walk of the last two sections.
     So here is what the law of room and marks is, said as carefully as I can. For
 pennies it’s exact, and proved. For a machine that mixes and throws nothing away
 it’s the same law, Bennett’s wall for any number of registers, and that’s proved too.
@@ -12953,14 +13200,12 @@ machine built never to merge needs hardly any more room than one that merges
 freely, at the price of a run that takes exponentially long. Nobody will run a chain
 that way, but it means no wall of this kind holds for a machine with all the time in
 the world. Whether Bennett’s way is the best any machine can do in reasonable time
-336   22 Time, space and the toll
-
-
-               is a question in print. Michael Frank and Josephine Ammer conjectured that it is, for
-               exactly this job, a chain of steps that can’t be run backward, and proved part of it for
-               a machine handed the step as a sealed box. As far as I know it’s still a conjecture.
-                   Everything else in this chapter is about pennies. Where it says registers, read one
-               answer to a register.
+is a question in print. Michael Frank and Josephine Ammer conjectured that it is, for
+exactly this job, a chain of steps that can’t be run backward, and proved part of it for
+a machine handed the step as a sealed box. As far as I know it’s still a conjecture.
+    Everything else in this chapter is about pennies. Where it says registers, read one
+answer to a register.
+342   22 Time, space and the toll
 
 
                22.7 What the law says about the blindfold
@@ -12997,16 +13242,20 @@ the world. Whether Bennett’s way is the best any machine can do in reasonable 
                        0      1      2      3       4      5       6          7   8      9     10     11     12
                The three machines on one strip. Turing’s lifts a penny every square and counts none of it. Bennett’s never
                             lifts and stops at its wall. The Thiele machine lifts, and writes each lift down.
-                                                                         22.8 Put time on the clock   337
 
 
-22.8 Put time on the clock
-Everything so far let a run take as long as it liked. Now count ticks: every move, on
-or off, is one, and a merge is a move like any other. What does fast cost?
-    Start with a floor that holds for every game. To reach square N you put a penny
-on every square from 1 to N at least once, because each square needs a penny on
-the one before it. At the end at most S of them are still on, so at least N − S came
-off. Any run that reaches N takes at least 2N − S ticks. Call that pace, two ticks a
+
+               22.8 Put time on the clock
+
+               Everything so far let a run take as long as it liked. Now count ticks: every move, on
+               or off, is one, and a merge is a move like any other. What does fast cost?
+                   Start with a floor that holds for every game. To reach square N you put a penny
+               on every square from 1 to N at least once, because each square needs a penny on
+               the one before it. At the end at most S of them are still on, so at least N − S came
+               off. Any run that reaches N takes at least 2N − S ticks. Call that pace, two ticks a
+                                                                         22.8 Put time on the clock   343
+
+
 square, Turing’s pace: it’s what his machine does with two pennies and a mark a
 square.
     Can you keep Turing’s pace with Bennett’s rules? For a while. Three pennies, no
@@ -13039,13 +13288,12 @@ up to q1 , has i = 0. With no marks every square in the gap comes off free, so t
 gap’s rightmost square goes first. Look at the strip at that moment. The whole gap
 is on it: every square of the gap had its penny before the rightmost did, and none
 has come off yet. The i survivors to its left are on it. And the front penny is on it,
-338   22 Time, space and the toll
+somewhere to the right, since the penny coming off can’t be the front. That’s the
+gap, i survivors and one more, all at once, in S pennies. So the gap with i survivors
+to its left holds at most S − i − 1 squares. Count each gap together with the survivor
+that closes it: at most S, then S − 1, and so on down to 1. They add to S(S + 1)/2.
+344   22 Time, space and the toll
 
-
-               somewhere to the right, since the penny coming off can’t be the front. That’s the
-               gap, i survivors and one more, all at once, in S pennies. So the gap with i survivors
-               to its left holds at most S − i − 1 squares. Count each gap together with the survivor
-               that closes it: at most S, then S − 1, and so on down to 1. They add to S(S + 1)/2.
                                                    4                         3                  2          1
 
 
@@ -13084,11 +13332,10 @@ has come off yet. The i survivors to its left are on it. And the front penny is 
                    So a gap with t lifted squares in it holds at most (t + 1)(S − i − 1): each mark
                lengthens the gap with i survivors to its left by at most S − i − 1 squares. The most
                a mark ever buys is in the first gap, where i = 0: that’s S − 1 squares. In the last
-                                                                                               22.8 Put time on the clock   339
+               gap it buys none. Add the gaps and the survivors, and a run at full pace with M
+               marks reaches at most S(S + 1)/2 + (S − 1) M.
+                                                                                               22.8 Put time on the clock   345
 
-
-gap it buys none. Add the gaps and the survivors, and a run at full pace with M
-marks reaches at most S(S + 1)/2 + (S − 1) M.
                                  4 and 3 more                              3                   2            1
 
 
@@ -13130,15 +13377,15 @@ survivors sit at 5, 7, 8.
 Three pennies at Turing’s pace. After the first row, every row is one penny off and one penny on, and a faint
 ring is a square that has had its turn. With no mark the run sticks at 6. Lift the penny off 3 and it gets to 8
                                                 in thirteen ticks.
-340   22 Time, space and the toll
+   Turn it around and it’s the result I set out to find. A chain of N steps played at
+Turing’s pace with S pennies must pay
+                                      N − S(S + 1)/2
+                                                       
+                             M ≥
+                                            S−1
+346   22 Time, space and the toll
 
 
-                  Turn it around and it’s the result I set out to find. A chain of N steps played at
-               Turing’s pace with S pennies must pay
-                                                     N − S(S + 1)/2
-                                                                      
-                                            M ≥
-                                                           S−1
                merges: past the first few squares, one merge every S − 1 steps, whatever the
                schedule. Two registers, a merge √ a step: that’s Turing. To pay nothing at full pace
                you need S(S + 1)/2 ≥ N, about 2N registers: a thousand steps at full pace with
@@ -13149,6 +13396,7 @@ ring is a square that has had its turn. With no mark the run sticks at 6. Lift t
 
 
                22.9 Every speed in between
+
                Those are the two ends: all the time in the world, and no time to spare. Most runs
                live in between, a little slow or a lot, and for them the answer turns out to be a price
                list. It takes a recipe to get there.
@@ -13170,7 +13418,7 @@ ring is a square that has had its turn. With no mark the run sticks at 6. Lift t
                one alone some way above it, with your S − 1 spares, and then, instead of walking
                back down to pick the first one up, lift it: one tick, one mark. That’s a third leg
                skipped outright, and each mark buys one such round.
-                                                                                        22.9 Every speed in between   341
+                                                                                        22.9 Every speed in between   347
 
         THREE LEGS
 
@@ -13216,7 +13464,7 @@ treat the last square below the line as the input. A move on the first square ab
 the line has the input beside it now, so it’s allowed and it’s free, even if in the whole
 play it was a lift. Every other move above the line looks left at a square above the
 line and finds what it found before. So the moves above the line are a legal play too,
-342   22 Time, space and the toll
+348   22 Time, space and the toll
 
 
                with no more marks than they had. Either way you’ve only left pennies out, so there
@@ -13260,7 +13508,7 @@ line and finds what it found before. So the moves above the line are a legal pla
                every recipe can be played, and it takes the ticks it says.
                    No play is quicker: one penny left alone. Say a play beats the recipe if it leaves
                one penny alone on a square in fewer ticks than the recipe charges for that square,
-                                                                       22.9 Every speed in between   343
+                                                                       22.9 Every speed in between   349
 
 
 or on a square the recipe can’t get to at all, with the same number of pennies and
@@ -13303,7 +13551,7 @@ paid marks.
     The moves below the line after the turn start with the penny on m alone down
 there and end with nothing below the line. Call them the clearing, since they clear
 the penny off m. There’s at least one of them.
-344   22 Time, space and the toll
+350   22 Time, space and the toll
 
                                                       m           n
                                            0     1     2    3     4
@@ -13350,7 +13598,7 @@ the penny off m. There’s at least one of them.
                recipe charges for three legs to m. The lower play took at least a tick. So here’s the
                recipe: three legs to m; then the same round as before, its climb on the upper play’s
                bill and its one tick paid for by the lower play; then the upper play’s rounds. That’s
-                                                                       22.9 Every speed in between   345
+                                                                       22.9 Every speed in between   351
 
 
 one round more than the upper play’s marks, and the play paid those marks and at
@@ -13393,7 +13641,7 @@ let m be the lowest square of which it’s true that whenever the board isn’t 
 there’s a penny at or below it. It’s no higher than N, and as before there’s a moment
 when the only penny at or below m is the one on m. Draw the line just above m.
 The moves below the line up to that moment leave one penny alone on m with S
-346   22 Time, space and the toll
+352   22 Time, space and the toll
 
 
                pennies, so by what’s just been shown they took at least what the recipe charges for
@@ -13438,7 +13686,7 @@ The moves below the line up to that moment leave one penny alone on m with S
                the second batch is two prices added together. From then on the list always has at
                least one more price in place than you’ve used from the second batch, so the next
                price in that batch is made from one that’s already there. Three pennies, from 1, 2:
-                                                                                               22.10 The price list   347
+                                                                                               22.10 The price list   353
 
 
 the second batch starts with 1 plus 1, so the list begins 1, 2, 2, and the batch goes
@@ -13483,7 +13731,7 @@ for any n tags. And you can pay exactly that: pick the tags cheapest first, and 
 two cost the same pick the one nearer the front of its pile. A tag is never cheaper
 than the ones in front of it, so those are always picked before it, and what you end
 up holding is a run off the front of each pile.
-348   22 Time, space and the toll
+354   22 Time, space and the toll
 
 
                    The two batches are two such piles. Having to take at least one from each costs
@@ -13521,7 +13769,7 @@ up holding is a run off the front of each pile.
                the last section no play does it in less. For three pennies a mark adds 2, 2. So three
                pennies and one mark have nine prices, 1, 1, 1, 2, 2, 2, 2, 2, 4: nine squares for
                seventeen ticks, the first eight of them at Turing’s pace.
-                                                                                                                 22.10 The price list   349
+                                                                                                                 22.10 The price list   355
 
 
          the front: tags come off here
@@ -13568,7 +13816,7 @@ has S − 2 more fours than the list above: none, none, 1, 3, 6 and 10 for one p
 up to six. Add the lists up and that’s 1, 4, 10 and 20 fours for three pennies up to
 six, which is S(S − 1)(S − 2)/6. A mark’s copy of the list above brings that list’s
 fours with it, (S − 2)(S − 3)/2 more for each mark, since raising its 1 doesn’t touch
-350   22 Time, space and the toll
+356   22 Time, space and the toll
 
 
                them. Then the sixes, and on up. For five pennies and no marks: two ticks a square
@@ -13614,7 +13862,7 @@ fours with it, (S − 2)(S − 3)/2 more for each mark, since raising its 1 does
                moves out on a board one at a time, for up to six pennies and two marks, and every
                move was legal and the penny landed where the recipe said, in the ticks it said. And
                it tried every possible game, every board that can be reached and the quickest way
-                                                            22.11 A chain inside any computation   351
+                                                            22.11 A chain inside any computation   357
 
 
 to each, for up to four pennies with a handful of marks and for five pennies with
@@ -13647,7 +13895,7 @@ both walls above, with S the total number of pennies: at least ⌈( N − 2S + 1
 merges however slow it runs, and one merge per S − 1 steps at Turing’s pace. It
 obeys the price list too: with M merges it takes at least the N cheapest prices on the
 list for S and M.
-352   22 Time, space and the toll
+358   22 Time, space and the toll
 
 
                                                                   a penny off the path
@@ -13689,7 +13937,7 @@ list for S and M.
                so such a play costs at least w times the floor above in their units, and under the
                premise of chapter twenty, with the three conditions named there, at least kT ln 2 of
                heat for each of those bits. A million-link chain of 256-bit hashes played with ten
-                                                                                              22.12 Trees and tables   353
+                                                                                              22.12 Trees and tables   359
 
 
 pennies gives off at least 999,168 bits’ worth of heat, just under a million, about
@@ -13735,7 +13983,7 @@ two ticks a node, the strip’s floor over again. A play at that pace puts every
 exactly once and ends with the board full.
     The second is that marks only ever stand in for room or for time. Allow as many
 as you like and this is the pebble game people have studied since the 1970s, where
-354   22 Time, space and the toll
+360   22 Time, space and the toll
 
 
                a pebble can be picked up whenever you please. Allow none and it’s the reversible
@@ -13778,7 +14026,7 @@ as you like and this is the pebble game people have studied since the 1970s, whe
                halves.
                   With marks to burn a tree of height h takes h + 2 pennies and can’t be done with
                h + 1. That’s old, and the whole reason fits here. Start with height one, three nodes.
-                                                                                           22.12 Trees and tables   355
+                                                                                           22.12 Trees and tables   361
 
 
 The root goes on only while both leaves hold pennies, and then three are down.
@@ -13813,7 +14061,7 @@ need? Its own two children, and for each node above it that it hangs under on th
 right-hand side, that node’s left child, waiting for its partner. That’s never more than
 h + 1. Everything else can be lifted, for a mark when it has to be, so with h + 2
 pennies there’s always a place for the node that’s due.
-356   22 Time, space and the toll
+362   22 Time, space and the toll
 
                                                                    THE ROOT
 
@@ -13859,7 +14107,7 @@ pennies there’s always a place for the node that’s due.
                root and the rest of the edge is clear. The climb is Bennett’s. Leave a penny alone
                on the biggest power-of-two square short of the top, go the rest of the way from
                there in the same manner, and come back for the first one. Every doubling of the
-                                                                                              22.12 Trees and tables   357
+                                                                                              22.12 Trees and tables   363
 
 
 edge costs one more penny, so one penny does one square, two do two, three do
@@ -13906,7 +14154,7 @@ and the edge is at most four squares. At height one the walk is one step and the
 edge one square.
    Reaching the root is the same play with the end left off: walk down, do the
 bottom tree, climb the edge, and stop at the top with the pennies wherever they’ve
-358   22 Time, space and the toll
+364   22 Time, space and the toll
 
 
                got to. A climb that doesn’t have to come back gets farther on the same pennies.
@@ -13949,7 +14197,7 @@ bottom tree, climb the edge, and stop at the top with the pennies wherever they�
                a penny and so does the root, so this half never has more than h + 1 down. Nothing
                was lifted for a mark, so run the emptying backwards. It’s a play that does that half
                from nothing, up to a penny on its root, in h + 1 pennies with no mark. But that
-                                                                          22.12 Trees and tables   359
+                                                                          22.12 Trees and tables   365
 
 
 half is a tree of height h − 1, which is five or more, and h + 1 is its bare room. Step
@@ -13988,7 +14236,7 @@ only when the whole tree is 133 high. So put the penny on the root. Lift the pen
 off the root of the left half: there’s nothing under it, so that’s the mark. Then undo
 the right half, which was done with no mark and runs backwards for nothing. The
 root stands alone.
-360   22 Time, space and the toll
+366   22 Time, space and the toll
 
 
                                                                                                                  124
@@ -14041,7 +14289,7 @@ root stands alone.
                behind you that’s exactly h + 2. The next two branches, of heights five and four, are
                reached and tidied with no mark in 8 pennies and 7, and those fit too. Stop there.
                The tree below you has height four, and you have six pennies left. Reach and tidy it
-                                                                            22.12 Trees and tables   361
+                                                                            22.12 Trees and tables   367
 
 
 with one mark, the same job one size down: its left half in 6 pennies, its right half
@@ -14083,7 +14331,7 @@ a mark buys ticks, fifty-eight for the second, sixteen for the third and never m
 again, until thirteen bring the tree to the floor. A spare penny does the same work as
 several marks: nine pennies and one mark beat eight pennies and two. The triangle
 of height five has twenty-one cells in place of sixty-three nodes, and is cheaper all
-362   22 Time, space and the toll
+368   22 Time, space and the toll
 
 
                round, as the fold says it has to be: with seven pennies it can’t be done without a
@@ -14128,7 +14376,7 @@ of height five has twenty-one cells in place of sixty-three nodes, and is cheape
                head’s clump? No. A node of the clump comes off free, later than now, with both its
                children down, and this child won’t be down again. So the parent is gone for good
                as well, and by the same reasoning its own parent has been on already. Climb like
-                                                                          22.12 Trees and tables   363
+                                                                          22.12 Trees and tables   369
 
 
 that and you come to the root, already on, while the new head is only now arriving.
@@ -14171,7 +14419,7 @@ undoing takes as many ticks as doing. So does the bottom tree. The edge is climb
 once. So a tree costs twice each of its branches, twice its bottom tree, and the climb.
 The climb is the one from before. To leave one penny on the top square of an edge,
 find the biggest power of two that’s short of the top, leave a penny alone on that
-364   22 Time, space and the toll
+370   22 Time, space and the toll
 
 
                square, do what’s left of the edge from there in the same manner, and then take
@@ -14214,7 +14462,7 @@ find the biggest power of two that’s short of the top, leave a penny alone on 
                the number creeps from 3.2881 to 3.2899 and stops. So up to height 133 the play
                takes fewer than 3.29 · 3h ticks. Set that against the size of the tree. A tree of height
                h has N = 2h+1 − 1 nodes, so N + 1 is 2h+1 . Two to the power 1.585 is a shade over
-                                                           22.13 Where the toll comes from the job   365
+                                                           22.13 Where the toll comes from the job   371
 
 
 three, so ( N + 1)1.585 is more than 3h+1 , which is 3 · 3h . And 3.29 is less than 1.1
@@ -14250,7 +14498,7 @@ there. Demaine and his coauthors also named the fast Fourier transform, and sort
 networks are the other graph everyone draws. Both are wide and shallow: an
 N-point transform is log2 N layers deep, so its longest path is short and the strip law
 barely bites.
-366   22 Time, space and the toll
+372   22 Time, space and the toll
 
 
                          one output, and all it’s worked out from
@@ -14288,7 +14536,7 @@ barely bites.
                twelve butterflies and no marks. Eight is the fewest registers that can hold eight
                answers, twelve is every butterfly in the graph done once, and none is none. All
                three are at the floor together, and there’s no trade to make.
-                                                                        22.13 Where the toll comes from the job   367
+                                                                        22.13 Where the toll comes from the job   373
 
 
                                        add the two and halve: a again
@@ -14337,7 +14585,7 @@ merge of one bit.
 registers wide enough to count to N, the transform built from plain butterflies sends
 exactly 2( N/2) log2 N inputs to each output it reaches, one halving for every butterfly
 in it: twelve bits for eight points, whoever computes it. It can’t be more, because the
-368   22 Time, space and the toll
+374   22 Time, space and the toll
 
 
                transform is ( N/2) log2 N butterflies one after another and each sends at most two
@@ -14380,7 +14628,7 @@ in it: twelve bits for eight points, whoever computes it. It can’t be more, be
                number from another are gone. So a transform in floats owes, for every butterfly,
                somewhere between nothing and the whole of the smaller number that went in,
                and which it is depends on the data. There’s a way to owe nothing, and it’s the
-                                                                        22.13 Where the toll comes from the job   369
+                                                                        22.13 Where the toll comes from the job   375
 
 
 butterfly’s own trick. A sum and a difference of whole numbers are both even or
@@ -14425,7 +14673,7 @@ table; what’s charged is what the machine does to its own memory. A table that
 sends two states to one has merged them. Count it the way chapter six does: a step
 whose worst pile is two states costs one bit, four states two bits, and in general the
 base-two logarithm of the pile.
-370   22 Time, space and the toll
+376   22 Time, space and the toll
 
 
                    Ask whether the number of 1s is odd. Two states do it for a row of any length and
@@ -14468,7 +14716,7 @@ base-two logarithm of the pile.
                the strip, and the price list is its exact rate. It’s the tree and the table too, at the rates
                of the last section. The exact transform has neither: it’s one-to-one, and it’s shaped
                so that it never needs a register it doesn’t have. Whatever in this section was small
-                                                            22.14 Found, chosen, and what’s left   371
+                                                            22.14 Found, chosen, and what’s left   377
 
 
 enough to try, I had a computer try: the penny game on the eight-point graph, the
@@ -14510,7 +14758,7 @@ with any input missing; that square 0 is free; and the game itself, where a regi
 holds one whole answer or nothing. Change the first and the prices on the list
 change, though not how many of them there are. Change the third and every count
 shifts by one. Change the last, and let a register hold two answers mixed, and with
-372   22 Time, space and the toll
+378   22 Time, space and the toll
 
 
                no marks nothing moves, while with one mark or more the first wall moves out by a
@@ -14595,8 +14843,8 @@ piles, the found pile written as shown, or it’s cited, a thesis, or a belief o
 
 
 
-                                 374
-                                                                             23.1 What it is, and what it’s for   375
+                                 380
+                                                                             23.1 What it is, and what it’s for   381
 
 
               no                              no                                no
@@ -14642,7 +14890,7 @@ settling move. It doesn’t tie the rest of the bill to anything kept. So what d
 down? One thing in this book, and it’s a ceiling: ask that a run’s total never be more
 than the number of times the box went up. Chapter eleven showed that with a price
 that can depend on where the step starts, the floor and that ceiling leave exactly one
-376   23 What’s shown, what’s chosen, what’s argued
+382   23 What’s shown, what’s chosen, what’s argued
 
 
                way of charging, one unit per raise and nothing else. What if the price goes by the
@@ -14687,7 +14935,7 @@ that can depend on where the step starts, the floor and that ceiling leave exact
                chapter one found needs none of that: every run of anything with one next state for
                every state lands somewhere new every tick, makes two arrows meet once, or goes
                round a loop through its start and keeps nothing.
-                                                                                           23.3 Bolting two together   377
+                                                                                           23.3 Bolting two together   383
 
 
 23.3 Bolting two together
@@ -14733,7 +14981,7 @@ from somewhere else. Wiring one machine into another, so that what one holds
 feeds the other, is a bigger question, and this book has two pieces of it. Wiring can’t
 get a part out of what it owes. If every step of the whole is carried in a part by that
 part’s own moves, the part’s reading never comes down on the whole, and a step
-378   23 What’s shown, what’s chosen, what’s argued
+384   23 What’s shown, what’s chosen, what’s argued
 
 
                that raises it is carried by moves that cost at least one. And wiring can make a toll
@@ -14777,7 +15025,7 @@ part’s own moves, the part’s reading never comes down on the whole, and a st
                first build because its own gate asks the middle and the gate on its pair asks the
                bottom, in the second because the pair under it reads yes only when both do. Same
                moves, same waits, same prices. It’s one machine written two ways. Side by side is
-                                                                                                   23.4 In a line and side by side         379
+                                                                                                   23.4 In a line and side by side         385
 
 
 easier still. Read as up when both are, it’s the same machine either way round and
@@ -14831,7 +15079,7 @@ everything above is held.
 
 Four cups built two ways, with the lower left cup turned up. In the two stacks the upper left cup turns, and
                  in the pair on the pair it’s held, because the lower right cup is still down.
-380   23 What’s shown, what’s chosen, what’s argued
+386   23 What’s shown, what’s chosen, what’s argued
 
 
                    That much holds for any four machines. Every step the pair on the pair takes, the
@@ -14873,7 +15121,7 @@ Four cups built two ways, with the lower left cup turned up. In the two stacks t
                a state and then leave it for good with nothing meeting, which one rule can’t do. A
                state with no next step at all is chapter one’s machine that stops: a reading kept by
                stopping is kept with nothing meeting.
-                                                                                    23.6 Conditions in one place   381
+                                                                                    23.6 Conditions in one place   387
 
 
 
@@ -14921,7 +15169,7 @@ and still give those branches different weights, one choosing evenly and one two
 one. The price list doesn’t fix the chances.
    Every guarantee about an established record is about runs: any list of moves,
 from a clean start, on a step that does what it says, one step at a time. Whoever sets
-382   23 What’s shown, what’s chosen, what’s argued
+388   23 What’s shown, what’s chosen, what’s argued
 
 
                the start, the wire that carries the report out and the tools that built the step are
@@ -14967,7 +15215,7 @@ from a clean start, on a step that does what it says, one step at a time. Whoeve
                and you might even be right. Find its line. Read the kind before anything else. Then
                go to the chapter and check that the line says no more than the chapter does. If it
                says more, you’ve found my mistake.
-                                                                                     23.7 The ledger   383
+                                                                                     23.7 The ledger   389
 
 
 Claim                                                 Kind                      Chapter
@@ -15010,7 +15258,7 @@ from the same outside, leave the outside different,
 so something outside the point keeps the road
 Where nothing is ever lost, a point that is only its   shown                     0
 place and its edge, all alone, never shuts
-384   23 What’s shown, what’s chosen, what’s argued
+390   23 What’s shown, what’s chosen, what’s argued
 
 
                 Claim                                               Kind                      Chapter
@@ -15055,7 +15303,7 @@ place and its edge, all alone, never shuts
                 the point was: one number that never runs out can
                 be room enough, for instance tripled on every tick
                 with 0, 1 or 2 added for the way the point was
-                                                                                       23.7 The ledger   385
+                                                                                       23.7 The ledger   391
 
 
 Claim                                                  Kind                      Chapter
@@ -15099,7 +15347,7 @@ on a merge
 With the two shut ways lumped together, a point        shown                     0
 going in is chapter four’s latch, and with one way to
 be nothing settles
-386   23 What’s shown, what’s chosen, what’s argued
+392   23 What’s shown, what’s chosen, what’s argued
 
 
                 Claim                                                    Kind                      Chapter
@@ -15145,7 +15393,7 @@ be nothing settles
                 that are nothing or more, and the toll
                 A machine that has stopped is still somewhere on         chosen (the way I count 0, 1
                 the next tick, staying where it is                       it)
-                                                                                           23.7 The ledger   387
+                                                                                           23.7 The ledger   393
 
 
 Claim                                                  Kind                         Chapter
@@ -15191,7 +15439,7 @@ states, comes back to its start and settles nothing
 new
 Bennett’s rule: a move where two arrows meet             chosen                     3
 costs at least one
-388   23 What’s shown, what’s chosen, what’s argued
+394   23 What’s shown, what’s chosen, what’s argued
 
 
                 Claim                                                    Kind                  Chapter
@@ -15236,7 +15484,7 @@ costs at least one
                 A free move leaves the settled question exactly        shown                   4
                 where it found it: the toll stops it taking no to yes,
                 and done stays done
-                                                                               23.7 The ledger   389
+                                                                               23.7 The ledger   395
 
 
 Claim                                                 Kind                 Chapter
@@ -15278,7 +15526,7 @@ Three is the fewest states where two that look alike shown                 6
 at first can come apart later: two states can’t, with
 any arrows, and a ring of three does it with nothing
 meeting
-390   23 What’s shown, what’s chosen, what’s argued
+396   23 What’s shown, what’s chosen, what’s argued
 
 
                 Claim                                                    Kind                   Chapter
@@ -15323,7 +15571,7 @@ meeting
                very claim came before the raise, with nothing it’s
                about changed in between, and that piece of history
                is all it keeps
-                                                                                         23.7 The ledger   391
+                                                                                         23.7 The ledger   397
 
 
 Claim                                                    Kind                    Chapter
@@ -15364,7 +15612,7 @@ with one move it charges every tick alike
 A counter allowed to go down gets leaned on where        cited (Ethereum’s        11
 it goes down                                             refunds); the reading is
                                                          mine
-392   23 What’s shown, what’s chosen, what’s argued
+398   23 What’s shown, what’s chosen, what’s argued
 
 
                 Claim                                                Kind                        Chapter
@@ -15408,7 +15656,7 @@ it goes down                                             refunds); the reading i
                                                                         by the surcharge
                 Guesses allowed one change, from no to yes, give shown                           14
                 exactly the sets a program can list
-                                                                                        23.7 The ledger   393
+                                                                                        23.7 The ledger   399
 
 
 Claim                                                Kind                       Chapter
@@ -15454,7 +15702,7 @@ whichever were checked, takes 2 to the k memory
 states
 A box that comes down on every write still makes shown                          16
 two arrows meet, at the wipe and at the check
-394   23 What’s shown, what’s chosen, what’s argued
+400   23 What’s shown, what’s chosen, what’s argued
 
 
                 Claim                                                    Kind                   Chapter
@@ -15495,7 +15743,7 @@ two arrows meet, at the wipe and at the check
                 run starts, making it at each level in turn from the
                 bottom turns every level, at that run’s price once for
                 each
-                                                                                      23.7 The ledger   395
+                                                                                      23.7 The ledger   401
 
 
 Claim                                                    Kind                    Chapter
@@ -15538,7 +15786,7 @@ answers, answers the same questions outright; and
 the whole ladder of changes of mind, carried past
 every whole number, is the ground the next ladder
 stands on
-396   23 What’s shown, what’s chosen, what’s argued
+402   23 What’s shown, what’s chosen, what’s argued
 
 
                 Claim                                                    Kind                 Chapter
@@ -15583,7 +15831,7 @@ stands on
                 eighth down after an empty one, and every copy
                 reads it and acts on it, so being copied and relied
                 on doesn’t by itself pick out the established record
-                                                                                           23.7 The ledger   397
+                                                                                           23.7 The ledger   403
 
 
 Claim                                                    Kind                     Chapter
@@ -15629,7 +15877,7 @@ together, a temperature below zero                       spin and the driver are
                                                          my illustrations,
                                                          checked by machine;
                                                          below zero, shown
-398   23 What’s shown, what’s chosen, what’s argued
+404   23 What’s shown, what’s chosen, what’s argued
 
 
                 Claim                                                  Kind                         Chapter
@@ -15673,7 +15921,7 @@ together, a temperature below zero                       spin and the driver are
                 physics
                 A fixed device that merges K inputs produces at           shown, under the stated   20
                 least k ln K of entropy on one of them                    physics
-                                                                                       23.7 The ledger   399
+                                                                                       23.7 The ledger   405
 
 
 Claim                                                  Kind                    Chapter
@@ -15719,7 +15967,7 @@ on one, a coin can raise a reading that stays
 On finitely many states, a noisy step that keeps the   shown                   21
 even spread can’t raise a reading that stays; one
 that can makes the spread lumpier
-400   23 What’s shown, what’s chosen, what’s argued
+406   23 What’s shown, what’s chosen, what’s argued
 
 
                 Claim                                                 Kind                        Chapter
@@ -15759,7 +16007,7 @@ that can makes the spread lumpier
                 history stands alone, with some stretch from its
                 start that no other history shares, exactly when it
                 reaches a place with nothing above it
-                                                                     23.7 The ledger   401
+                                                                     23.7 The ledger   407
 
 
 Claim                                                 Kind      Chapter
@@ -15803,7 +16051,7 @@ forever, need 2T + 3 if they commute, and T + 3 if
 they don’t
 Receipts cover the merges a run shows, when one shown           21
 of every colliding pair pays
-402   23 What’s shown, what’s chosen, what’s argued
+408   23 What’s shown, what’s chosen, what’s argued
 
 
                 Claim                                                  Kind                        Chapter
@@ -15843,7 +16091,7 @@ of every colliding pair pays
                 takes fully settled bits from elsewhere, the halvings
                 between the two numbers rounded up, at least one,
                 and that many are enough
-                                                                                    23.7 The ledger   403
+                                                                                    23.7 The ledger   409
 
 
 Claim                                                Kind                     Chapter
@@ -15885,7 +16133,7 @@ that is never less than its farthest penny, that a
 placement or a free removal leaves unchanged, and
 that taking off any one penny raises by at most 2 to
 the (S minus 2)
-404   23 What’s shown, what’s chosen, what’s argued
+410   23 What’s shown, what’s chosen, what’s argued
 
 
                 Claim                                                   Kind               Chapter
@@ -15926,57 +16174,65 @@ the (S minus 2)
                                                                   up to five marks and
                                                                   three registers and up
                                                                   to two
-                                                                                       23.7 The ledger   405
+                                                                                         23.7 The ledger   411
 
 
-Claim                                                    Kind                    Chapter
-With M marks, M one or more, that machine holds        argued on the page, by 22
-no answer whole past the game’s wall for one more      the walk read on what
-mark, so that wall, one less than 2 to the S, plus (M  the registers can be
-plus 1) times 2 to the (S minus 2), is exactly how     added up to make and a
-far it goes, and a chain of N steps past one less than count of marks from the
-2 to the S costs it one mark less than it costs        start; the walk’s three
-pennies and never less than one                        things for a machine are
-                                                       stated there and their
-                                                       cases left off the page;
-                                                       checked by machine on
-                                                       every board reached
-                                                       with two registers and
-                                                       up to five marks and
-                                                       three registers and up
-                                                       to three; the wall also
+Claim                                                  Kind                         Chapter
+With M marks, M one or more, that machine holds shown, for every S of               22
+no answer whole past the game’s wall for one more two or more and every
+mark, so that wall, one less than 2 to the S, plus (M M, that nothing whole
+plus 1) times 2 to the (S minus 2), is exactly how     is past that wall; that it
+far it goes, and a chain of N steps past one less than gets there is the play
+2 to the S costs it one mark less than it costs        written out for every S,
+pennies and never less than one                        argued on the page; the
+                                                       wall is argued on the
+                                                       page as well, by the
+                                                       walk read on what the
+                                                       registers can be added
+                                                       up to make and a count
+                                                       of marks from the start,
+                                                       with the walk’s three
+                                                       things for a machine
+                                                       earned there case by
+                                                       case; checked by
+                                                       machine on every board
+                                                       reached with two
+                                                       registers and up to five
+                                                       marks and three
+                                                       registers and up to
+                                                       three; the wall also
                                                        found by a machine
                                                        that tried every play, for
                                                        two registers and up to
                                                        six marks, three and up
                                                        to five, and four and
                                                        one
-With nothing thrown away that machine is never a computed, by a                   22
+With nothing thrown away that machine is never a computed, by a                     22
 tick faster than pennies to any square, for two,       machine that tried
 three and four registers                               every play; no proof
-Every run that reaches square N takes at least 2N      shown                      22
+Every run that reaches square N takes at least 2N      shown                        22
 minus S ticks, and one that takes exactly that places
 every square once, in order, and removes exactly N
 minus S pennies
-At two ticks a square the farthest square is exactly shown                        22
+At two ticks a square the farthest square is exactly shown                          22
 S(S + 1)/2 plus (S minus 1)M: the gap behind the
 i-th survivor is at most S minus i squares wide, and
 a mark lengthens it by at most S minus i minus 1
-A chain of N steps played at Turing’s pace with S      shown, as a reading of 22
-pennies, S at least 2, pays at least the ceiling of (N the wall at that pace
-minus S(S + 1)/2) over (S minus 1) marks, one
-every S minus 1 steps past the first few, and none
-when S(S + 1)/2 is at least N
-For every number of pennies, marks and squares,        shown; for one penny       22
-the fewest ticks that reach square N are the ticks of left alone with no
-the recipe: one penny left alone by three legs, a      marks the theorem is
-round of one tick and one mark for each mark spent, Knill’s (1995)
-then the reach, each leg the same job with one
-penny fewer and the halfway squares chosen best
-406   23 What’s shown, what’s chosen, what’s argued
+412   23 What’s shown, what’s chosen, what’s argued
 
 
                 Claim                                                  Kind                        Chapter
+                A chain of N steps played at Turing’s pace with S        shown, as a reading of    22
+                pennies, S at least 2, pays at least the ceiling of (N the wall at that pace
+                minus S(S + 1)/2) over (S minus 1) marks, one
+                every S minus 1 steps past the first few, and none
+                when S(S + 1)/2 is at least N
+                For every number of pennies, marks and squares,          shown; for one penny      22
+                the fewest ticks that reach square N are the ticks of left alone with no
+                the recipe: one penny left alone by three legs, a        marks the theorem is
+                round of one tick and one mark for each mark spent, Knill’s (1995)
+                then the reach, each leg the same job with one
+                penny fewer and the halfway squares chosen best
                 The fewest ticks that reach square N are the N           shown; the rule that      22
                 cheapest prices on one list: the lists for S, S minus builds one list is Knill’s
                 1, down to 1 pennies and, for each mark, one more lemma (1995)
@@ -16006,64 +16262,64 @@ penny fewer and the halfway squares chosen best
                 pennies allowed 2, 3, 4, 6 and 10 ticks a link pays
                 at least 111,105, 55,549, 22,467, 11,232 and 5,646
                 merges
-                A play on any dependency graph, read along one           shown                     22
-                directed path, is a play of the strip game with no
-                more pennies and no more marks, so both walls and
-                the time law hold along every path of every play
-                A merge of a w-bit register destroys w bits, so a        cited (Demaine, Lynch,    22
-                chain played with pennies costs at least w times the Mirano and Tyagi’s
-                fewest marks in Demaine, Lynch, Mirano and               model); the floor is
-                Tyagi’s units, and under chapter twenty’s three          chapter twenty’s, under
-                conditions at least kT ln 2 of heat for each of those the stated physics
-                bits
-                                                                                      23.7 The ledger   407
+                                                                                    23.7 The ledger   413
 
 
-Claim                                                 Kind                       Chapter
-On the graph of the eight-point transform three      shown for the butterfly     22
-pennies reach no output, four reach every output in  over the whole
-turn with no mark, and holding all eight outputs     numbers; the penny
-takes ten; done in place in exact arithmetic the     game on the graph and
-transform takes eight registers, twelve butterflies  the transform modulo a
-and no merge, because a butterfly’s two answers      prime checked by
-give back its two inputs                             machine, every game
-                                                     tried
-On whole numbers that wrap around at a power of argued on the page;              22
-two the plain butterfly sends exactly two pairs to   that two pairs meet is
+Claim                                                   Kind                  Chapter
+A play on any dependency graph, read along one          shown                 22
+directed path, is a play of the strip game with no
+more pennies and no more marks, so both walls and
+the time law hold along every path of every play
+A merge of a w-bit register destroys w bits, so a       cited (Demaine, Lynch, 22
+chain played with pennies costs at least w times the    Mirano and Tyagi’s
+fewest marks in Demaine, Lynch, Mirano and              model); the floor is
+Tyagi’s units, and under chapter twenty’s three         chapter twenty’s, under
+conditions at least kT ln 2 of heat for each of those   the stated physics
+bits
+On the graph of the eight-point transform three     shown for the butterfly   22
+pennies reach no output, four reach every output in over the whole
+turn with no mark, and holding all eight outputs    numbers; the penny
+takes ten; done in place in exact arithmetic the    game on the graph and
+transform takes eight registers, twelve butterflies the transform modulo a
+and no merge, because a butterfly’s two answers     prime checked by
+give back its two inputs                            machine, every game
+                                                    tried
+On whole numbers that wrap around at a power of argued on the page;           22
+two the plain butterfly sends exactly two pairs to  that two pairs meet is
 one, and the transform built from it on N registers shown; counted by
-wide enough to count to N sends exactly 2 to the     machine for up to eight
-(N/2) log2 N inputs to each output it reaches        registers
-A comparator sends at most two rows to one, so a shown; it is the                22
-network that sorts every order of N different        textbook floor for
-numbers has at least log2 of N! comparators: at      sorting by comparing,
+wide enough to count to N sends exactly 2 to the    machine for up to eight
+(N/2) log2 N inputs to each output it reaches       registers
+A comparator sends at most two rows to one, so a shown; it is the             22
+network that sorts every order of N different       textbook floor for
+numbers has at least log2 of N! comparators: at     sorting by comparing,
 least 16 for eight numbers, where the fewest is 19 read as merges; the 19
-and the bitonic sorter has 24                        cited (Floyd and Knuth)
-On any dependency graph a play that reaches an       shown                       22
+and the bitonic sorter has 24                       cited (Floyd and Knuth)
+On any dependency graph a play that reaches an      shown                     22
 answer worked out from N steps takes at least 2N
 minus S ticks, and one that takes exactly that puts
 each of the N steps on once, puts on nothing else
 and ends with the board full; a larger budget of
 marks or of pennies never loses a play
-A tree of height h cannot be done with h plus 1      shown for the tree’s        22
-pennies whatever the marks, nor a triangle of        floor; the rest argued on
-height h, nor a square table of side n with n        the page; the floor for
-pennies; with marks to burn each is done in that     the triangle is Cook’s
-least room at exactly 2N minus S ticks; and a play (1974) and the one for
-on the tree, read through the fold that lays it over the tree is classical;
-the triangle, is a play on the triangle with no more checked by a machine
-pennies, marks or ticks                              that tried every game to
-                                                     height five and side five
-With no marks a tree of height h takes h plus 2      cited (Chan, Lauria,        22
-pennies up to height four and h plus 3 from height Nordström and Vinyals,
-five to height 132, so all the marks in the world    2015, with a lemma of
-save at most one penny of room on such a tree        Král’ovič’s, 2004); a
-                                                     machine that tried
-                                                     every game agrees to
-                                                     height six
-408   23 What’s shown, what’s chosen, what’s argued
+414   23 What’s shown, what’s chosen, what’s argued
 
 
-                Claim                                                 Kind                        Chapter
+                Claim                                                  Kind                      Chapter
+                A tree of height h cannot be done with h plus 1         shown for the tree’s      22
+                pennies whatever the marks, nor a triangle of           floor; the rest argued on
+                height h, nor a square table of side n with n           the page; the floor for
+                pennies; with marks to burn each is done in that        the triangle is Cook’s
+                least room at exactly 2N minus S ticks; and a play      (1974) and the one for
+                on the tree, read through the fold that lays it over    the tree is classical;
+                the triangle, is a play on the triangle with no more    checked by a machine
+                pennies, marks or ticks                                 that tried every game to
+                                                                        height five and side five
+                With no marks a tree of height h takes h plus 2         cited (Chan, Lauria,      22
+                pennies up to height four and h plus 3 from height Nordström and Vinyals,
+                five to height 132, so all the marks in the world       2015, with a lemma of
+                save at most one penny of room on such a tree           Král’ovič’s, 2004); a
+                                                                        machine that tried
+                                                                        every game agrees to
+                                                                        height six
                 The tree of height five cannot be done with seven computed, by a                  22
                 pennies and no marks; with one mark it takes 241 machine that tried
                 ticks, with two 183 and with three 167, and             every game
@@ -16089,19 +16345,19 @@ save at most one penny of room on such a tree        Král’ovič’s, 2004); 
                 S that is one less than 2 to the S, plus 2 to the (S    where the least toll is
                 minus 1) for each bit; a machine with two states        the bound rounded up
                 says whether the 1s are odd and pays nothing            to a whole bit
-                Deciding whether S pennies and no marks do a            cited (Chan, Lauria,      22
-                graph is as hard as any problem that can be solved Nordström and Vinyals,
-                in polynomial memory, and so is the game where a 2015; Gilbert, Lengauer
-                pebble lifts freely                                     and Tarjan, 1980)
-                                                                                          23.7 The ledger   409
+                                                                                          23.7 The ledger   415
 
 
-Claim                                                    Kind                    Chapter
-With no marks a tree of height h is done in the least  shown for every height 22
+Claim                                                  Kind                      Chapter
+Deciding whether S pennies and no marks do a           cited (Chan, Lauria,       22
+graph is as hard as any problem that can be solved Nordström and Vinyals,
+in polynomial memory, and so is the game where a 2015; Gilbert, Lengauer
+pebble lifts freely                                    and Tarjan, 1980)
+With no marks a tree of height h is done in the least shown for every height 22
 room there is, its root left alone, in fewer than 3.29 up to 133, with 4 in
 times 3 to the h ticks at every height up to 133,      place of 3.29; the closer
-which is under 1.1 times (N plus 1) to the 1.585 for   count and the taller
-a tree of N nodes, and in at most N squared ticks at   trees argued on the
+which is under 1.1 times (N plus 1) to the 1.585 for count and the taller
+a tree of N nodes, and in at most N squared ticks at trees argued on the
 every height; so the fastest such play takes a         page; the play written
 number of ticks polynomial in the size of the tree     out and checked against
                                                        the rules move by move,
@@ -16135,7 +16391,7 @@ and 27 marks for heights three to six
 Turing’s model lets a table rub out or print any       shown                      0, 23
 mark on its tape; nothing in the model makes a
 mark hold
-410   23 What’s shown, what’s chosen, what’s argued
+416   23 What’s shown, what’s chosen, what’s argued
 
 
                 Claim                                                   Kind                  Chapter
@@ -16177,7 +16433,7 @@ mark hold
                 on that line would move the record; kept beside the
                 machine, the record comes through any rule added
                 underneath
-                                                                                      23.7 The ledger   411
+                                                                                      23.7 The ledger   417
 
 
 Claim                                                   Kind                 Chapter
@@ -16224,7 +16480,7 @@ Thiele machine holds a record in the step, never
 lowered and paid for when it rises; and from the
 steps and the paper alone nothing tells a run that
 raised the record from one that didn’t
-412   23 What’s shown, what’s chosen, what’s argued
+418   23 What’s shown, what’s chosen, what’s argued
 
 
                 Claim                                                Kind      Chapter
@@ -16270,7 +16526,7 @@ raised the record from one that didn’t
                 each upper move makes the two the same machine
                 After the raise, a run with branching steps makes      shown   23
                 two arrows meet or never repeats a state
-                                                                                      23.7 The ledger   413
+                                                                                      23.7 The ledger   419
 
 
 Claim                                                 Kind                       Chapter
@@ -16310,7 +16566,7 @@ blank does it with exactly n; a move that writes
 blank over whatever is there clears one square for
 any number of rounds, with two arrows meeting
 every time
-414   23 What’s shown, what’s chosen, what’s argued
+420   23 What’s shown, what’s chosen, what’s argued
 
 
                 Claim                                                 Kind                       Chapter
@@ -16355,7 +16611,7 @@ every time
                Wolf’s theorem, one in a line of derivations that goes back to Kousuke Shizume.
                Others had already priced merges. Thomas Ouldridge and David Wolpert put a
                physical price on them for finite automata. Ming Li and Paul Vitányi put a unit price
-                                                                            23.9 The Thiele thesis   415
+                                                                            23.9 The Thiele thesis   421
 
 
 on each bit a computation erases, or takes in, irreversibly, and Erik Demaine and his
@@ -16398,7 +16654,7 @@ by one, there’s no even spread of chance to start from, so keeping the even sp
 there means every state still gets exactly its one share. On a continuum of states,
 where they run into each other the way places on a line do, there’s no share for a
 single state either. There I’ll take the even spread to be the size of patches, measured
-416   23 What’s shown, what’s chosen, what’s argued
+422   23 What’s shown, what’s chosen, what’s argued
 
 
                in places and speeds the way Liouville’s theorem measures them, and a step keeps it
@@ -16439,7 +16695,7 @@ single state either. There I’ll take the even spread to be the size of patches
                takes room that never runs out. And when the room comes out of a heat bath above
                zero that starts apart from the memory, with whatever runs the step apart from the
                two together and back where it began, it costs heat: on average at least kT ln 2 for
-                                                                          23.9 The Thiele thesis   417
+                                                                          23.9 The Thiele thesis   423
 
 
 every bit the memory loses. That last part isn’t a second bet. Chapter twenty worked
@@ -16471,7 +16727,7 @@ collapse models tested most are of that kind too, as chapter twenty-one says. Wh
 would break it is a closed thing that gets more crowded on its own. The collapse
 models that also cool things toward a temperature of their own would do that, if
 one of them is right.
-418   23 What’s shown, what’s chosen, what’s argued
+424   23 What’s shown, what’s chosen, what’s argued
 
                                                                                           ANYTHING   EVEN SPREAD
                                                                                            LOST?         KEPT?
@@ -16520,7 +16776,7 @@ one of them is right.
                evolution is computable. Those are real assumptions about the world.
                    Grant that tie, put it next to final answers, and it says something you can check:
                every set a physical process accepts with final answers is one a program can list.
-                                                                         23.10 Wiping one square   419
+                                                                         23.10 Wiping one square   425
 
 
 Here’s how. Take the description a program can follow and run it from every input,
@@ -16558,7 +16814,7 @@ the rest now holds, and nothing merged. Each round clears one bit nobody knew.
 So a machine with F spare blanks finishes F rounds and no more. That’s the one law
 under both chapters, on one square. Where nothing is lost, settling a bit takes a
 settled bit from somewhere else.
-420   23 What’s shown, what’s chosen, what’s argued
+426   23 What’s shown, what’s chosen, what’s argued
 
 
                   T U R I N G ’ S R U L E : W H AT E V E R ’ S T H E R E , W R I T E B L A N K
@@ -16608,7 +16864,7 @@ settled bit from somewhere else.
                thesis above. It goes by the states still possible, so blanking a square whose content is
                already known takes nothing, where the toll charges the move whatever it’s handed.
                And it counts how many bits were settled, blind to what they say.
-                                                                        23.11 What isn’t settled   421
+                                                                        23.11 What isn’t settled   427
 
 
 23.11 What isn’t settled
@@ -16651,7 +16907,7 @@ different operations with different consequences, and you can follow each one wi
 your finger.
     Carry a report out of the warehouse and you’ve got another question: what
 connects the report to the machine? The box doesn’t answer it. A window, a copy, a
-422   23 What’s shown, what’s chosen, what’s argued
+428   23 What’s shown, what’s chosen, what’s argued
 
 
                second machine and a reader each bring relations of their own, and the chapters
@@ -16695,7 +16951,7 @@ connects the report to the machine? The box doesn’t answer it. A window, a cop
                them puts a price in the step, and none of them asks that a mark mean what it says.
                Write “checked” on Turing’s tape, and his model allows the next rule to rub it out, or
                to print it without the check. A particular table might leave the mark alone forever,
-                                                                              23.14 The blindfold   423
+                                                                              23.14 The blindfold   429
 
 
 the way chapter two’s endless strip does, but nothing in the model makes it hold.
@@ -16736,7 +16992,7 @@ by a program or by anything else, says rightly every time whether that cup is up
 because it would have to say yes and no about the same steps. And whatever the
 machine underneath shows, it shows on a run with every cup down and a blank
 sheet.
-424   23 What’s shown, what’s chosen, what’s argued
+430   23 What’s shown, what’s chosen, what’s argued
 
                   THE FIRST RUN
 
@@ -16783,7 +17039,7 @@ sheet.
                meeting, unless the machine stops; on an endless one it can, by taking fresh states
                forever. A noisy step that keeps the even spread can’t raise it at all, and neither
                can a turn in a finite quantum space. A window that drops the record can’t tell you
-                                                                     23.15 What a run computes   425
+                                                                     23.15 What a run computes   431
 
 
 whether an answer was established or just printed. And a machine that reads its
@@ -16816,7 +17072,7 @@ goes to 2 and 2 goes back to 1. Every look from 1 sees both places and every loo
 from 2 sees both places, so whatever is kept at one is kept at the other. Nothing is
 ever settled there. Then look again at the step from 3 to 4. What’s different is that
 there’s no way back to 3.
-426   23 What’s shown, what’s chosen, what’s argued
+432   23 What’s shown, what’s chosen, what’s argued
 
 
                                            no way back
@@ -16860,7 +17116,7 @@ there’s no way back to 3.
                computes is whatever its guess finally stays on. “The guess is 42” turns to yes and,
                from some tick on, is kept. In all three, to compute an answer is for a box to go up
                and stay up.
-                                                                                    23.15 What a run computes   427
+                                                                                    23.15 What a run computes   433
 
          W H AT I T P R I N T S          W H AT I T S T O P S O N     W H AT I T S G U E S S S TA Y S O N
 
@@ -16908,7 +17164,7 @@ from where it ends to where it began. With one rule, it’s exactly when its sta
 comes round again. Take a machine with a run like that, put a price on the moves
 with no way back, and it’s a Thiele machine with nothing added to it. Leave the
 price off and it meets every line of the definition but the toll. On finitely many states
-428   23 What’s shown, what’s chosen, what’s argued
+434   23 What’s shown, what’s chosen, what’s argued
 
 
                with no two arrows meeting there’s always a way back, so nothing is computed at all.
@@ -16950,7 +17206,7 @@ price off and it meets every line of the definition but the toll. On finitely ma
                nothing, and the meaning says the computing isn’t in it. So where is it? In whoever
                got the reply and kept it. Server and asker together never get back to where they
                were, because one of them is now holding an answer it didn’t hold before, and it’s
-                                                                                         23.15 What a run computes   429
+                                                                                         23.15 What a run computes   435
 
 
 the pair that computed. And a server that does keep a log has a record that stays,
@@ -17029,8 +17285,8 @@ watch the current one actually run. Category. Object. Morphism. Functor. Monoida
 product. It came together in pieces and never in chapters, the way a picture resolves
 
 
-                                 430
-                                                                       Afterword: how I got here   431
+                                 436
+                                                                       Afterword: how I got here   437
 
 
 out of static. The Yoneda lemma (a result buried deep in category theory) was the
@@ -17053,7 +17309,7 @@ I was onto something. She said okay.
                                         through his world.
 Over every state you can see sits a pile of states that differ only in what was kept, and no amount of staring
                                          at the surface tells them apart.
-434   Afterword: how I got here
+440   Afterword: how I got here
 
 
                    Then I hit a wall, and it’s the wall this whole book is about. Every tool I had for
@@ -17096,7 +17352,7 @@ I was onto something. She said okay.
                thing the machine runs on. It is no metaphor laid over some realer state underneath.
                Category theory was the first language I found for that structure. It is not what
                the model is. The basic model asks for states, moves, a step, prices and a reading.
-                                                                         Afterword: how I got here   435
+                                                                         Afterword: how I got here   441
 
 
 The counter and the window are further structure the constructions use. None of
@@ -17139,7 +17395,7 @@ stubbornness picking what lights up and which way I move through it, and that’
 the part you can’t lift out without turning me back into a search engine. So I see
 where a thing has to fit, the shape it is obligated to have, usually well before I could
 write it down in a single symbol. Then the model gives me the symbols, and I refuse
-436   Afterword: how I got here
+442   Afterword: how I got here
 
 
                anything whose argument does not hold or does not match the shape I am holding.
@@ -17218,8 +17474,8 @@ An even spread gives every state the same chance. The usual word is probability
 distribution.
 
 
-                                                  437
-438   A Things I had to learn first
+                                                  443
+444   A Things I had to learn first
 
 
                     Shannon’s entropy, for a spread, is roughly the average number of yes-or-no
@@ -17264,7 +17520,7 @@ distribution.
                   Kleene’s recursion theorem: for any way of transforming programs that a program
                can carry out, there’s a program that behaves exactly as if it had been handed its
                own source code. Chapter seventeen uses it.
-                                                                                         A.2 Machines and programs   439
+                                                                                         A.2 Machines and programs   445
 
 
    P versus NP. P is the yes-or-no problems a program can solve in time bounded
@@ -17310,7 +17566,7 @@ never negative, then a whole run costs at least what the potential dropped. Chap
 eleven has where it came from.
     A pebble game puts markers on the steps of a computation drawn as a graph. A
 marker on a step means its answer is in hand, and a step can be worked only while
-440   A Things I had to learn first
+446   A Things I had to learn first
 
 
                 the steps it needs have markers, so the markers count memory. In the reversible
@@ -17345,7 +17601,7 @@ marker on a step means its answer is in hand, and a step can be worked only whil
                two boxes of gas, letting fast molecules one way and slow ones the other, so one
                side heats and the other cools with no work done. Chapter six tells how the looking
                got separated from the wiping.
-                                                                                                             A.3 Heat   441
+                                                                                                             A.3 Heat   447
 
 
                                                        the demon, at the door
@@ -17393,7 +17649,7 @@ chance, instead of to one certain next state. A unitary step is how a closed qua
 system moves: it turns the list of directions the system can point in without stretching
 or squashing any of them, so it can always be run backwards. Chapter twenty-one
 does both.
-442   A Things I had to learn first
+448   A Things I had to learn first
 
 
                     A macrostate is a description that groups many exact states, the microstates, un-
@@ -17440,7 +17696,7 @@ does both.
                    A monoidal product is a way to set two objects side by side and get one, like
                 pairing, with an empty object that changes nothing when you set it beside another,
                 and rules that make the grouping not matter.
-                                                                       A.5 Words this book builds   443
+                                                                       A.5 Words this book builds   449
 
 
    The Yoneda lemma is a result deep in category theory. One consequence of it:
@@ -17483,7 +17739,7 @@ its worst pile-up, the place where the most arrows land. Both are in chapter thr
     The latch: chapter four’s smallest Thiele machine, two boxes and one move that
 sends both to YES, the point asked only whether it’s shut. Covering the coin is how
 any machine with a move becomes what’s left of a Thiele machine.
-444   A Things I had to learn first
+450   A Things I had to learn first
 
 
                    A row of cups is a record with more than two places: cups that only ever get
@@ -17526,7 +17782,7 @@ any machine with a move becomes what’s left of a Thiele machine.
                    An edition is a count of how many times something has been written, so a box
                can be about one edition. The guard is whatever decides whether a shortcut may
                run. The four doors are chapter sixteen’s names for the ways a finite machine that
-                                                                     A.5 Words this book builds   445
+                                                                     A.5 Words this book builds   451
 
 
 reads its box to skip work can pay for it, in order: wrong answers once the editions
@@ -17591,8 +17847,8 @@ a flip back, settled and unsettled, forever, and nothing has to give. Chapter th
 second door.
 
 
-                                 446
-                                                                           B.3 What a machine is   447
+                                 452
+                                                                           B.3 What a machine is   453
 
 
     Some run, from a start you pick, that actually settles it more than it was. Take
@@ -17635,7 +17891,7 @@ three conditions in chapter three. Take it away and the stamp at zero walks thro
 a move that sends both states to YES, priced at nothing. Chapter three’s third door.
    The halving rule: each unit of cost pays for at most one halving of the places
 you could have been. It’s stronger than Bennett’s rule, and it’s what sizes the toll: a
-448   B Every assumption in one place
+454   B Every assumption in one place
 
 
                move that squeezes m + k states into m pays at least the halvings between them.
@@ -17678,7 +17934,7 @@ you could have been. It’s stronger than Bennett’s rule, and it’s what size
                    Answering only to the machine. A box whose next position depends only on
                what the base is doing right now and where the box is right now, with a tally that
                never goes down, a toll on the step that turns the box up, a box that stays up once
-                                                                  B.5 Conditions put on a machine   449
+                                                                  B.5 Conditions put on a machine   455
 
 
 up, and some run that turns it up. Those are chapter fourteen’s five rules. Drop
@@ -17720,7 +17976,7 @@ programs that behave alike always get the same answer, and there’s one program
 that passes and one that fails. Under those, no procedure inside the machine decides
 it. A procedure that answers only for some programs, or needs outside evidence,
 isn’t ruled out. Chapter seventeen.
-450   B Every assumption in one place
+456   B Every assumption in one place
 
 
                    Two levers that keep states apart. In chapter twenty-one each lever has to keep
@@ -17764,7 +18020,7 @@ isn’t ruled out. Chapter seventeen.
                lowering uncertainty about its state by a bit hands at least kT ln 2 of heat to the
                surroundings, on average. It has critics, and chapter twenty names them. Every
                heat floor in the book is “given Landauer” or given one of the two assumptions right
-                                                                                     B.7 Theses   451
+                                                                                     B.7 Theses   457
 
 
 after it. Chapter twenty works the principle out from three conditions. Nothing is
@@ -17804,7 +18060,7 @@ that carry it. Where nothing is lost, counting also gives how much. When the roo
 comes from a heat bath above zero that starts apart from the memory, with whatever
 runs the step apart from the two together and back where it began, it costs heat.
 Chapter twenty-three, with what would break it.
-452   B Every assumption in one place
+458   B Every assumption in one place
 
 
                               ASSUMED                                ASSUMED
@@ -17868,8 +18124,8 @@ three things, and the ledger in chapter twenty-three says which for every claim:
 a definition or a price I chose, an argument I haven’t found anywhere else, or a
 reading of other people’s work, which is only ever as good as my reading.
 
-                                                  453
-454   C What’s mine, and what isn’t
+                                                  459
+460   C What’s mine, and what isn’t
 
 
                 Ch.     Who had it before me                                  What’s mine
@@ -17907,7 +18163,7 @@ reading of other people’s work, which is only ever as good as my reading.
                         the counting isn’t mine. Turing’s machine, Church’s two says whose.
                         lambda calculus and the proofs that they match
                         are theirs.
-                                                                           C.1 The prior-work map   455
+                                                                           C.1 The prior-work map   461
 
 
 Ch.   Who had it before me                                 What’s mine
@@ -17954,7 +18210,7 @@ Ch.   Who had it before me                                 What’s mine
       functions far older than this book. Moore, 1956;    the least it has to overcharge.
       Kalman, 1960; Codd, 1970; Sampath and
       coauthors, 1995; Saboori and Hadjicostis, 2007.
-456   C What’s mine, and what isn’t
+462   C What’s mine, and what isn’t
 
 
                 Ch.     Who had it before me                                  What’s mine
@@ -17999,7 +18255,7 @@ Ch.   Who had it before me                                 What’s mine
                                                                               cup crushes two states of one
                                                                               pile when the conditions
                                                                               hold.
-                                                                            C.1 The prior-work map   457
+                                                                            C.1 The prior-work map   463
 
 
 Ch.   Who had it before me                                  What’s mine
@@ -18028,7 +18284,7 @@ Ch.   Who had it before me                                  What’s mine
 19    Pointer states and quantum Darwinism: Zurek,          The pointer thesis, stated as a
       from 1981, with Riedel and Zwolak; Brandão,           thesis.
       Piani and Horodecki, 2015; Qi and Ranard, 2021.
-458   C What’s mine, and what isn’t
+464   C What’s mine, and what isn’t
 
 
                 Ch.     Who had it before me                               What’s mine
@@ -18055,7 +18311,7 @@ Ch.   Who had it before me                                  What’s mine
                         and Bellon, 2026. The heat of running a device as
                         parts that work apart: Wolpert and Kolchinsky,
                         2020; Boyd, Mandal and Crutchfield, 2018.
-                                                                               C.1 The prior-work map   459
+                                                                               C.1 The prior-work map   465
 
 
 Ch.     Who had it before me                                  What’s mine
@@ -18102,7 +18358,7 @@ Ch.     Who had it before me                                  What’s mine
        many rounds that takes for lists over a finite
        alphabet that run on both ways: Salo and Törmä,
        2014.
-460   C What’s mine, and what isn’t
+466   C What’s mine, and what isn’t
 
 
                 Ch.     Who had it before me                                      What’s mine
@@ -18155,7 +18411,7 @@ Ch.     Who had it before me                                  What’s mine
                                                                                    forgets; the heat floor for a
                                                                                    whole chain under chapter
                                                                                    twenty’s premise.
-                                                                               C.2 What I’m claiming   461
+                                                                               C.2 What I’m claiming   467
 
 
 Ch.     Who had it before me                                 What’s mine
@@ -18201,7 +18457,7 @@ one-bit case of a point never shutting alone is Landauer’s too, on page 184 of
 paper: in a world that loses nothing, no single push sends a bit to the same answer
 from both of its starts. Keeping everything a machine did, so that no two arrows
 meet, is Lecerf’s, from 1963, and Bennett’s, from 1973. The three ways to be are
-462   C What’s mine, and what isn’t
+468   C What’s mine, and what isn’t
 
 
                Scott’s three truth values, with the undefined below both. What I haven’t found is
@@ -18244,7 +18500,7 @@ meet, is Lecerf’s, from 1963, and Bennett’s, from 1973. The three ways to be
                a proof. The chapter’s last section stands a second machine on the box. Guarded
                commands, stable properties and rules sorted into layers are the parts, and the
                chapter names whose they are. What I haven’t found is the pair read as one priced
-                                                                           C.2 What I’m claiming   463
+                                                                           C.2 What I’m claiming   469
 
 
 machine, again a Thiele machine, with the box below staying up and the toll owed
@@ -18287,7 +18543,7 @@ anyone could make, and the heat floor for a whole chain played that way is chapt
 twenty’s premise applied to it. That mixing passes the first wall by a mark is a play,
 written out for every number of registers; that it passes it by no more is the walk
 again, read on what the registers can be added up to make, with marks counted
-464   C What’s mine, and what isn’t
+470   C What’s mine, and what isn’t
 
 
                from the start. That with no marks it doesn’t pass the wall at all is an argument, the
@@ -18356,8 +18612,8 @@ G. Spencer-Brown (1969). Laws of Form. London: George Allen and Unwin. The
 law of crossing is the second axiom, and he sums it up as “for any boundary, to
 
 
-                                                  465
-466   Sources
+                                                  471
+472   Sources
 
 
                 recross is not to cross.” The book’s own page not seen; the axiom and its restatement
@@ -18398,7 +18654,7 @@ law of crossing is the second axiom, and he sums it up as “for any boundary, t
                 Francis Heylighen (1989). Causality as Distinction Conservation: a theory of
                 predictability, reversibility and time order. Cybernetics and Systems 20, pp. 361–384.
                 Author’s copy at pespmc1.vub.ac.be. The causal relation as a distinction-conserving
-                                                                                          Sources   467
+                                                                                          Sources   473
 
 
 map, “distinct causes have distinct effects”; irreversibility as “distinct causes have
@@ -18436,7 +18692,7 @@ match with Church’s version. Section 1 has the figures of the answer and the r
 notes, “It will only be these rough notes which will be liable to erasure.” Section 2
 defines the sequence computed as the figures the machine prints. Section 3 puts the
 figures on alternate squares, a convention he says he’ll always use.
-468   Sources
+474   Sources
 
 
                 Chapter 1. Any machine that steps
@@ -18474,7 +18730,7 @@ figures on alternate squares, a convention he says he’ll always use.
                 Dava Sobel (2016). The Glass Universe: How the Ladies of the Harvard Observatory
                 Took the Measure of the Stars. Viking. The women who cataloged stars by hand at
                 Harvard, Henrietta Leavitt among them.
-                                                                                       Sources   469
+                                                                                       Sources   475
 
 
 Alan M. Turing (1937). Computability and λ-definability. Journal of Symbolic Logic
@@ -18514,7 +18770,7 @@ Peter Gustav Lejeune Dirichlet (1842). Recherches sur les formes quadratiques à
 coefficients et à indéterminées complexes. Journal für die reine und angewandte
 Mathematik 24, pp. 291–371. DOI: 10.1515/crll.1842.24.291. One of his two
 papers of 1842 that use the drawer principle.
-470   Sources
+476   Sources
 
 
                 Peter Gustav Lejeune Dirichlet (1842). Verallgemeinerung eines Satzes aus der
@@ -18554,7 +18810,7 @@ papers of 1842 that use the drawer principle.
                 tum systems: theory and experiment. Physical Review Letters 128, 080401. DOI:
                 10.1103/PhysRevLett.128.080401; arXiv: 2009.14649. An irreversible task built
                 from quantum bits that partly swap with each other, run with photons.
-                                                                                       Sources   471
+                                                                                       Sources   477
 
 
 Kenichi Morita (1996). Universality of a reversible two-counter machine. Theoretical
@@ -18594,7 +18850,7 @@ chon’s remark of 1622, and Dirichlet’s uses of the principle in 1842 and his
 name for it. Read in the preprint, dated 25 February 2013, not in the journal.
 Morgan Rogers (2019). Toposes of Discrete Monoid Actions. arXiv: 1905.10277.
 Morgan Rogers (2021). Toposes of Monoid Actions. arXiv: 2112.10198.
-472   Sources
+478   Sources
 
 
                 Tilman Sauer and Ulrich Majer, eds. (2009). David Hilbert’s Lectures on the Founda-
@@ -18635,7 +18891,7 @@ Morgan Rogers (2021). Toposes of Monoid Actions. arXiv: 2112.10198.
                 der mechanischen Wärmetheorie und der Wahrscheinlichkeitsrechnung respek-
                 tive den Sätzen über das Wärmegleichgewicht. Sitzungsberichte der Kaiserlichen
                 Akademie der Wissenschaften in Wien, Mathematisch-Naturwissenschaftliche Classe
-                                                                                       Sources   473
+                                                                                       Sources   479
 
 
 76, pp. 373–435. Entropy as the logarithm of the number of ways the parts could
@@ -18675,7 +18931,7 @@ government code section 27320; section 27361. Read in the text reproduced there
 from the state’s legislative site, which refused automated access: the recorder
 endorses on a document the “year, month, day, hour, and minute of its reception”
 and records it, and the fee is set by the page.
-474   Sources
+480   Sources
 
 
                 Michael T. Clanchy (1979). From Memory to Written Record: England 1066–1307.
@@ -18714,7 +18970,7 @@ and records it, and the fee is set by the page.
                 or date. Mirror of the paper. Reads Pacioli as reporting that books were taken to a
                 consul to be authenticated before use. Pacioli’s own text is seen here only through
                 this paper.
-                                                                                          Sources   475
+                                                                                          Sources   481
 
 
 Dean P. Foster and Robert A. Stine (2008). α-investing: a procedure for sequential
@@ -18753,7 +19009,7 @@ Alvaro Martinelli (1983). The Ledger of Cristianus Lomellinus and Dominicus De
 Garibaldo, Stewards of the City of Genoa (1340–41). Abacus 19(2), pp. 83–118.
 DOI: 10.1111/j.1467-6281.1983.tb00242.x. The Genoa treasurers’ ledger for 1340,
 kept in double entry.
-476   Sources
+482   Sources
 
 
                 Ralph C. Merkle (1979). Secrecy, Authentication, and Public Key Systems. PhD
@@ -18790,7 +19046,7 @@ kept in double entry.
                 Constantine, trans. Christopher B. Coleman, Yale University Press, 1922. Coleman
                 translation at history.hanover.edu, vallaintro. The Donation taken apart by its Latin,
                 “satraps” among the words no Roman of Constantine’s day would have used.
-                                                                                        Sources   477
+                                                                                        Sources   483
 
 
 Chapter 5. More settled
@@ -18830,7 +19086,7 @@ or the wipe gets charged is partly a choice of bookkeeping, and the total is wha
 fixed.
 Aurélien Garivier, Tor Lattimore and Emilie Kaufmann (2016). On explore-then-
 commit strategies. Advances in Neural Information Processing Systems 29 (NeurIPS
-478   Sources
+484   Sources
 
 
                 2016), pp. 784–792. arXiv: 1605.08988. Over a long run, the best strategies that
@@ -18870,7 +19126,7 @@ commit strategies. Advances in Neural Information Processing Systems 29 (NeurIPS
                 1867, printed in Cargill Gilston Knott, Life and Scientific Work of Peter Guthrie Tait,
                 Cambridge University Press, 1911, pp. 213–214 (“very observant and neat-fingered
                 being,” p. 214), with the undated note “Concerning Demons” on pp. 214–215 (“Call
-                                                                                        Sources   479
+                                                                                        Sources   485
 
 
 him no more a demon but a valve,” p. 215); and Theory of Heat, Longmans, Green,
@@ -18909,7 +19165,7 @@ near the end.
 Takahiro Sagawa and Masahito Ueda (2009). Minimal Energy Cost for Thermody-
 namic Information Processing: Measurement and Information Erasure. Physical
 Review Letters 102(25), 250602. DOI: 10.1103/PhysRevLett.102.250602; arXiv:
-480   Sources
+486   Sources
 
 
                 0809.4098v3. A bound on the total cost of measuring and erasing, with the split de-
@@ -18949,7 +19205,7 @@ Review Letters 102(25), 250602. DOI: 10.1103/PhysRevLett.102.250602; arXiv:
                 Laurent Bindschaedler, Quentin Botha and Christoph Siebenbrunner (2026). Agent
                 Flight Recorder: Tamper-Evident Audit Trails with On-Chain Anchoring for Long-
                 Horizon Tool-Using Agents. Preprint. arXiv: 2609.01931.
-                                                                                        Sources   481
+                                                                                        Sources   487
 
 
 Manuel Blum (1983). Coin Flipping by Telephone: A Protocol for Solving Impossible
@@ -18989,7 +19245,7 @@ mation Theory 66(6), pp. 3745–3752. DOI: 10.1109/TIT.2020.2967048; arXiv:
 Kenny Easwaran (2009). Probabilistic proofs and transferability. Philosophia Math-
 ematica (III) 17(3), pp. 341–362. DOI: 10.1093/philmat/nkn032. A step-by-step
 proof carries its reason across to the reader, and a proof based on chance doesn’t.
-482   Sources
+488   Sources
 
 
                 Ronald Fagin, Joseph Y. Halpern, Yoram Moses and Moshe Y. Vardi (1995). Reason-
@@ -19029,7 +19285,7 @@ proof carries its reason across to the reader, and a proof based on chance doesn
                 04444-1_10. Systems that enforce their rules after the fact, by audit.
                 Christoph Jäger and Nicholas Shackel (2025). Testimonial authority and
                 knowledge transmission. Social Epistemology 39(6), pp. 636–651. DOI:
-                                                                                     Sources   483
+                                                                                     Sources   489
 
 
 10.1080/02691728.2025.2449608. A model where the speaker knowing is neither
@@ -19068,7 +19324,7 @@ the pen name a pun on Abbott’s initials, EAA.
 John Locke (1690). An Essay Concerning Human Understanding, Book I, chapter
 iv, section 23. Modernized text of Book I. Believing something on authority isn’t
 knowing it.
-484   Sources
+490   Sources
 
 
                 Leonard A. McGee and Stanley F. Schmidt (1985). Discovery of the Kalman Filter as
@@ -19107,7 +19363,7 @@ knowing it.
                 observer can never be sure the system is in a secret state.
                 Meera Sampath, Raja Sengupta, Stéphane Lafortune, Kasim Sinnamohideen and
                 Demosthenis Teneketzis (1995). Diagnosability of discrete-event systems. IEEE
-                                                                                      Sources   485
+                                                                                      Sources   491
 
 
 Transactions on Automatic Control 40(9), pp. 1555–1575. DOI: 10.1109/9.412626.
@@ -19148,7 +19404,7 @@ Monitors checked at every instruction, with their guarantees proved.
 James P. Anderson (1972). Computer Security Technology Planning Study, Volume
 II. Technical Report ESD-TR-73-51, Electronic Systems Division, Air Force Systems
 Command, Hanscom Field, Bedford, MA. PDF at csrc.nist.gov, early computer
-486   Sources
+492   Sources
 
 
                 security papers, ande72. The reference validation mechanism “must be tamper
@@ -19188,7 +19444,7 @@ Command, Hanscom Field, Bedford, MA. PDF at csrc.nist.gov, early computer
                 agents. Journal of Logic and Computation 7(5), pp. 633–648. DOI: 10.1093/log-
                 com/7.5.633. Knowing as what an agent could come to know with more steps of
                 reasoning.
-                                                                                         Sources   487
+                                                                                         Sources   493
 
 
 Edmund L. Gettier (1963). Is Justified True Belief Knowledge? Analysis 23(6), pp.
@@ -19227,7 +19483,7 @@ rency control. ACM Transactions on Database Systems 6(2), pp. 213–226. DOI:
 been written since.
 Leonid A. Levin (1984). Randomness Conservation Inequalities; Information and
 Independence in Mathematical Theories. Information and Control 61(1), pp. 15–
-488   Sources
+494   Sources
 
 
                 37. DOI: 10.1016/S0019-9958(84)80060-1. Running a program can’t add much
@@ -19267,7 +19523,7 @@ Independence in Mathematical Theories. Information and Control 61(1), pp. 15–
                 10.1002/j.1538-7305.1948.tb01338.x; DOI: 10.1002/j.1538-7305.1948.tb00917.x.
                 Structure “allows one to make a saving in time (or channel capacity),” p. 385; half
                 of English “determined by the structure of the language,” p. 399.
-                                                                                         Sources   489
+                                                                                         Sources   495
 
 
 Ray J. Solomonoff (1964). A Formal Theory of Inductive Inference, Parts I and II.
@@ -19307,7 +19563,7 @@ possible moves of all the pieces are the same.
 Carl Friedrich Gauss (1831). Untersuchungen über die Eigenschaften der positiven
 ternären quadratischen Formen von Ludwig August Seeber. Göttingische gelehrte
 Anzeigen, 9 July 1831; reprinted in Journal für die reine und angewandte Mathe-
-490   Sources
+496   Sources
 
 
                 matik 20 (1840), pp. 312–320. DOI of the reprint: 10.1515/crll.1840.20.312. The
@@ -19346,7 +19602,7 @@ Anzeigen, 9 July 1831; reprinted in Journal für die reine und angewandte Mathe-
                 Alfred Bray Kempe (1879). On the Geographical Problem of the Four Colours.
                 American Journal of Mathematics 2(3), pp. 193–200. DOI: 10.2307/2369235. The
                 proof that stood for eleven years; his account of finding it is quoted from p. 194.
-                                                                                     Sources   491
+                                                                                     Sources   497
 
 
 MacTutor History of Mathematics. Alfred Bray Kempe (J. J. O’Connor and E. F.
@@ -19385,7 +19641,7 @@ tions of the Logical Laws. Nordic Journal of Philosophical Logic 1(1), pp. 11–
 Lectures given in Siena, 6–9 April 1983. PDF at ncatlab.org, MartinLofOnTheMean-
 ing96. “Thus a proof is, not an object, but an act,” and “Only secondarily, and
 irrevocably, does it become the act that has been performed.”
-492   Sources
+498   Sources
 
 
                 Bureau International des Poids et Mesures (2019). The International System of
@@ -19425,7 +19681,7 @@ irrevocably, does it become the act that has been performed.”
                 matics 2(3), from p. 201. DOI: 10.2307/2369236. “Substantially proved,” p. 201.
                 Göran Sundholm (2014). Constructive Recursive Functions, Church’s Thesis, and
                 Brouwer’s Theory of the Creating Subject: Afterthoughts on a Parisian Joint Session.
-                                                                                          Sources   493
+                                                                                          Sources   499
 
 
 In Jacques Dubucs and Michel Bourdeau (eds.), Constructivity and Computability
@@ -19465,7 +19721,7 @@ lenschneider and Eric Lutz (2012). Experimental verification of Landauer’s pri
 ciple linking information and thermodynamics. Nature 483, pp. 187–189. DOI:
 10.1038/nature10872. One bit erased in a single colloidal bead at the École Normale
 Supérieure in Lyon, the mean heat approaching Landauer’s bound as the erasure
-494   Sources
+500   Sources
 
 
                 is slowed. Cited through Bérut, Petrosyan and Ciliberto’s long version of 2015, not
@@ -19505,7 +19761,7 @@ Supérieure in Lyon, the mean heat approaching Landauer’s bound as the erasure
                 Equivalences. Transactions of the American Mathematical Society 58(2), pp. 231–
                 294. DOI: 10.1090/S0002-9947-1945-0013131-6. Where category theory starts:
                 categories, functors and natural transformations.
-                                                                                        Sources   495
+                                                                                        Sources   501
 
 
 Gottlob Frege (1884). Die Grundlagen der Arithmetik. Wilhelm Koebner, Breslau.
@@ -19544,7 +19800,7 @@ Aristotle. Metaphysics. Translated by W. D. Ross. Book I, chapter 5 (985b–986a
 on the Pythagoreans: “they supposed the elements of numbers to be the elements
 of all things” (MIT Classics, Book I); Book I, chapter 9 (990b17), where the “third
 man” is named; Book VII, chapter 3, the bronze as matter, the shape as form and
-496   Sources
+502   Sources
 
 
                 the statue as the compound; Book VII, chapter 11 (1036a31 onward), the circle in
@@ -19582,7 +19838,7 @@ man” is named; Book VII, chapter 3, the bronze as matter, the shape as form an
                 MacTutor History of Mathematics. Emmy Amalie Noether. University of St Andrews.
                 MacTutor biography, Noether Emmy. Habilitation closed to women, her courses
                 advertised under Hilbert’s name, and habilitation at last in 1919.
-                                                                                          Sources   497
+                                                                                          Sources   503
 
 
 MacTutor History of Mathematics. Farkas Wolfgang Bolyai. University of St Andrews.
@@ -19622,7 +19878,7 @@ Aristotle later called the third man.
 Plato. Timaeus 50c–56b. Translated by W. R. M. Lamb. Perseus Digital Library text,
 Perseus:text:1999.01.0180. The receptacle that takes impressions, the two right
 triangles, and the four elements as regular solids.
-498   Sources
+504   Sources
 
 
                 Proclus. A Commentary on the First Book of Euclid’s Elements. Translated by Glenn
@@ -19662,7 +19918,7 @@ triangles, and the four elements as regular solids.
                 Stanley Burris and Marcel Jackson. George Boole. Stanford Encyclopedia of Philoso-
                 phy. Stanford Encyclopedia of Philosophy, entry boole. Boole as a schoolmaster who
                 carried on his own education.
-                                                                                       Sources   499
+                                                                                       Sources   505
 
 
 Alfred Tarski (1954). Contributions to the theory of models, I and II. Indagationes
@@ -19702,7 +19958,7 @@ torial approach. Logical Methods in Computer Science 16(1), paper 32. DOI:
 Norman Danner, Daniel R. Licata and Ramyaa Ramyaa (2015). Denotational cost
 semantics for functional languages with inductive types. Proceedings of ICFP 2015,
 pp. 140–151. DOI: 10.1145/2784731.2784749.
-500   Sources
+506   Sources
 
 
                 Norman Danner and Daniel R. Licata (2022). Denotational semantics as a foundation
@@ -19740,7 +19996,7 @@ pp. 140–151. DOI: 10.1145/2784731.2784749.
                 Leslie Lamport (1978). Time, clocks, and the ordering of events in a dis-
                 tributed system. Communications of the ACM 21(7), pp. 558–565. DOI:
                 10.1145/359545.359563. “Counters with no actual timing mechanism” is on p. 559.
-                                                                                       Sources   501
+                                                                                       Sources   507
 
 
 Leslie Lamport (n.d.). The Writings of Leslie Lamport, note on “Time, Clocks and the
@@ -19781,7 +20037,7 @@ get assigned.
 Marcel-Paul Schützenberger (1961). On the definition of a family of automata. Infor-
 mation and Control 4(2–3), pp. 245–270. DOI: 10.1016/S0019-9958(61)80020-X.
 Automata with weights on their moves.
-502   Sources
+508   Sources
 
 
                 Caroline Shenton (2012). The Day Parliament Burned Down. Oxford University
@@ -19822,7 +20078,7 @@ Automata with weights on their moves.
                 the Model 299 crash to institutionalize its use.”
                 Robert B. Brandom (1994). Making It Explicit: Reasoning, Representing, and
                 Discursive Commitment. Harvard University Press, Cambridge, Massachusetts.
-                                                                                        Sources   503
+                                                                                        Sources   509
 
 
 Commitment, entitlement, and the score speakers keep on each other; his home
@@ -19861,7 +20117,7 @@ revision, not update.
 Ralph V. L. Hartley (1928). Transmission of Information. Bell System Technical Jour-
 nal 7(3), pp. 535–563. DOI: 10.1002/j.1538-7305.1928.tb01236.x. Information
 measured by the count of possibilities alone.
-504   Sources
+510   Sources
 
 
                 David Hume (1748). An Enquiry Concerning Human Understanding, Section X,
@@ -19900,7 +20156,7 @@ measured by the count of possibilities alone.
                 George C. Necula (1997). Proof-Carrying Code. Proceedings of the 24th ACM
                 SIGPLAN-SIGACT Symposium on Principles of Programming Languages (POPL ’97),
                 pp. 106–119. DOI: 10.1145/263699.263712.
-                                                                                        Sources   505
+                                                                                        Sources   511
 
 
 New Castle News (1935). Report on the crash of the Boeing bomber at Wright Field,
@@ -19940,7 +20196,7 @@ and perceptual recognition. Journal of Experimental Psychology 63(1), pp. 36–4
 DOI: 10.1037/h0044683. The candle problem with prize money on it.
 I. J. Good (1979). Studies in the History of Probability and Statistics XXXVII: A.
 M. Turing’s statistical work in World War II. Biometrika 66(2), pp. 393–396. DOI:
-506   Sources
+512   Sources
 
 
                 10.1093/biomet/66.2.393. Turing’s expected weight of evidence, the ban and the
@@ -19981,7 +20237,7 @@ M. Turing’s statistical work in World War II. Biometrika 66(2), pp. 393–396.
                 Pietro Baroni and Massimiliano Giacomin (2007). On principle-based evaluation of
                 extension-based argumentation semantics. Artificial Intelligence 171(10–15), pp.
                 675–700. DOI: 10.1016/j.artint.2007.04.004.
-                                                                                      Sources   507
+                                                                                      Sources   513
 
 
 John S. Bell (1975). On wave packet reduction in the Coleman-Hepp model. Hel-
@@ -20020,7 +20276,7 @@ Multibaker Maps. Entropy 26(9), article 776. DOI: 10.3390/e26090776.
 W. H. Eccles and F. W. Jordan (1919). A trigger relay utilizing three-electrode
 thermionic vacuum tubes. The Electrician 83, p. 298, 19 September 1919; reprinted
 in Radio Review 1(3), pp. 143–146.
-508   Sources
+514   Sources
 
 
                 W. H. Eccles and F. W. Jordan (1920). Improvements in ionic relays. British
@@ -20060,7 +20316,7 @@ in Radio Review 1(3), pp. 143–146.
                 Klaus Hepp (1972). Quantum theory of measurement and macroscopic observables.
                 Helvetica Physica Acta 45, p. 237. The Coleman-Hepp model. Cited through Bell’s
                 1975 paper, not read in the original.
-                                                                                        Sources   509
+                                                                                        Sources   515
 
 
 Erik C. W. Krabbe (2001). The problem of retraction in critical discussion. Synthese
@@ -20100,7 +20356,7 @@ square and never erase one.
 Wikipedia. Programmable ROM, History section. Wikipedia, Programmable ROM.
 Chow’s invention at Arma in 1956, at the Air Force’s request, to hold the targeting
 constants of the Atlas computer, and “burn” as the patent’s word.
-510   Sources
+516   Sources
 
 
                 David H. Wolpert (1992). Memory systems, computation, and the second law of
@@ -20141,7 +20397,7 @@ constants of the Atlas computer, and “burn” as the patent’s word.
                 A. P. Ershov (1958). On programming of arithmetic operations. Communications
                 of the ACM 1(8), pp. 3–6. DOI: 10.1145/368892.368907. Translated by Morris D.
                 Friedman from Doklady Akademii Nauk SSSR 118(3), 1958, pp. 427–430. Never
-                                                                                           Sources   511
+                                                                                           Sources   517
 
 
 working out the same expression twice, in time that grows with the number of
@@ -20179,7 +20435,7 @@ Ronald L. Rivest and Adi Shamir (1982). How to reuse a “write-once” memory.
 Information and Control 55, pp. 1–19. Author’s copy at people.csail.mit.edu. Bit
 positions that start at 0 and may later be “irreversibly overwritten” with a 1 (p. 1); a
 one-bit value written t times takes t of them (p. 6).
-512   Sources
+518   Sources
 
 
                 R. Kent Treiber (1986). Systems Programming: Coping with Parallelism. Research
@@ -20220,7 +20476,7 @@ one-bit value written t times takes t of them (p. 6).
                 von Neumann’s letter of 20 November 1930.
                 Kurt Gödel (1951). Some basic theorems on the foundations of mathematics and
                 their implications. Gibbs Lecture, American Mathematical Society, Brown University,
-                                                                                        Sources   513
+                                                                                        Sources   519
 
 
 26 December 1951. In Kurt Gödel, Collected Works, Vol. III: Unpublished Essays
@@ -20260,7 +20516,7 @@ in the last two lines of §2 of the short note Kleene [1938].”
 Caspar Oesterheld (2019). Robust program equilibrium. Theory and Decision 86(1),
 pp. 143–159. DOI: 10.1007/s11238-018-9679-3. Programs that cooperate by
 simulating each other, with a grounding step to stop the regress.
-514   Sources
+520   Sources
 
 
                 Ludovic Patey (2016). The reverse mathematics of Ramsey-type theorems. PhD
@@ -20299,7 +20555,7 @@ simulating each other, with a grounding step to stop the regress.
                 paradox.
                 Joseph R. Shoenfield (1959). On degrees of unsolvability. Annals of Mathematics
                 69, pp. 644–653. Cited through Patey’s thesis, not read in the original.
-                                                                                       Sources   515
+                                                                                       Sources   521
 
 
 Ken Thompson (1984). Reflections on Trusting Trust. Communications of the ACM
@@ -20339,7 +20595,7 @@ Vitalik Buterin (2016). EIP-150: Gas cost changes for IO-heavy operations. Ether
 Improvement Proposals, created 24 September 2016. eips.ethereum.org/EIPS/eip-
 150. The repair switched on in the Tangerine Whistle fork, raising the prices of the
 opcodes that read the state from disk.
-516   Sources
+522   Sources
 
 
                 Vitalik Buterin (2016). Transaction spam attack: next steps. Ethereum Foundation
@@ -20378,7 +20634,7 @@ opcodes that read the state from disk.
                 requirement. Certificate Transparency Policy group, 17 November 2025. Google
                 Groups post, chromium.org ct-policy, thread amrnTiDFdwM. The proposal to stop
                 requiring every certificate to carry a timestamp from at least one RFC 6962 log.
-                                                                                            Sources   517
+                                                                                            Sources   523
 
 
 Jérémie Decouchant, David Kozhaya, Vincent Rahli and Jiangshan Yu (2022). Damy-
@@ -20418,7 +20674,7 @@ includes one-time programs.
 Maurice Herlihy (1991). Wait-free synchronization. ACM Transactions on Program-
 ming Languages and Systems 13(1), pp. 124–149. Author’s copy at cs.brown.edu.
 A consensus object’s operations all “return the argument value of the first decide,”
-518   Sources
+524   Sources
 
 
                 with a pointer to Plotkin’s sticky bit (p. 130); “Read/write registers have consensus
@@ -20458,7 +20714,7 @@ A consensus object’s operations all “return the argument value of the first 
                 Verification of Casper in the Coq Proof Assistant. Technical report, Runtime Verifi-
                 cation, Inc., The University of Texas at Austin and University of Illinois at Urbana-
                 Champaign. PDF at github.com, runtimeverification/casper-proofs, report.
-                                                                                        Sources   519
+                                                                                        Sources   525
 
 
 Bryan Parno, Jacob R. Lorch, John R. Douceur, James Mickens and Jonathan M.
@@ -20499,7 +20755,7 @@ tropy in terms of information loss. Entropy 13(11), pp. 1945–1957. DOI:
 10.3390/e13111945; arXiv: 1106.1791. Shannon’s entropy, up to a constant,
 as the only measure of information loss that adds along a chain of maps, mixes the
 way probabilities mix, and changes smoothly.
-520   Sources
+526   Sources
 
 
                 Philip Ball (2019). Quantum Darwinism, an Idea to Explain Objective Reality, Passes
@@ -20539,7 +20795,7 @@ way probabilities mix, and changes smoothly.
                 information when running an experiment twice costs twice as much.
                 Xiao-Liang Qi and Daniel Ranard (2021). Emergent classicality in general multipar-
                 tite states and channels. Quantum 5, article 555. DOI: 10.22331/q-2021-09-28-555.
-                                                                                     Sources   521
+                                                                                     Sources   527
 
 
 C. Jess Riedel, Wojciech H. Zurek and Michael Zwolak (2016). Objective past of a
@@ -20580,7 +20836,7 @@ Antoine Bérut, Artyom Petrosyan and Sergio Ciliberto (2015). Information and
 thermodynamics: experimental verification of Landauer’s erasure principle. Journal
 of Statistical Mechanics: Theory and Experiment, P06015. DOI: 10.1088/1742-
 5468/2015/06/P06015; arXiv: 1503.06537. The long version, with the protocol
-522   Sources
+528   Sources
 
 
                 in full, the fit ⟨ Q⟩ = kT ln 2 + B/τ with B = 8.15 kT · s, and the hopping times of
@@ -20621,7 +20877,7 @@ of Statistical Mechanics: Theory and Experiment, P06015. DOI: 10.1088/1742-
                 black hole that forms and evaporates ends in a mixed state, because “part of the
                 information about the state of the system is lost down the hole.” Known here only
                 from its abstract.
-                                                                                           Sources   523
+                                                                                           Sources   529
 
 
 Stephen W. Hawking (2005). Information loss in black holes. Physical Review D 72,
@@ -20661,7 +20917,7 @@ Journal de Mathématiques Pures et Appliquées, series 1, volume 3, pp. 342–34
 Numdam, JMPA_1838_1_3__342_0. For a law of motion whose force doesn’t depend
 on speed, a patch of starting states keeps its size as the motion runs. For one equation
 it’s stated on p. 343, with that condition, and proved by p. 345; for many equations
-524   Sources
+530   Sources
 
 
                 at once, written as rates of change, the condition on p. 349 is that the changes of
@@ -20702,7 +20958,7 @@ it’s stated on p. 343, with that condition, and proved by p. 345; for many equ
                 tional Perspectives on Physics, Cambridge University Press, pp. 240–256. DOI:
                 10.1017/9781316759745.012; PhilSci-Archive 14808. The demon exorcised with
                 Liouville’s theorem alone.
-                                                                                       Sources   525
+                                                                                       Sources   531
 
 
 John D. Norton (2025). The simply uninformed thermodynamics of erasure. Philos-
@@ -20742,7 +20998,7 @@ RevLett.98.108301; arXiv: cond-mat/0701554. The least work to drag a trapped
 bead a set distance in a set time.
 J. Schnakenberg (1976). Network theory of microscopic and macroscopic behavior
 of master equation systems. Reviews of Modern Physics 48(4), pp. 571–585.
-526   Sources
+532   Sources
 
 
                 DOI: 10.1103/RevModPhys.48.571. The entropy produced by a system that jumps
@@ -20783,7 +21039,7 @@ of master equation systems. Reviews of Modern Physics 48(4), pp. 571–585.
                 10.1098/rspa.2010.0577; arXiv: 1004.5330. “this energy cost can be reduced to
                 zero by paying a cost in angular momentum or any other conserved quantity”; theory,
                 with spins whose two states have the same energy.
-                                                                                         Sources   527
+                                                                                         Sources   533
 
 
 Suriyanarayanan Vaikuntanathan and Christopher Jarzynski (2009). Dissipation
@@ -20824,7 +21080,7 @@ Michael Ben-Or, Daniel Gottesman and Avinatan Hassidim (2013). Quantum Refrig-
 erator. arXiv: 1301.1995. Read in the arXiv text. The model is in Section 2 (p. 4):
 perfect gates, the same single-qubit noise on every qubit at every step, and for the
 upper bounds any many-qubit unitary between noise layers; “it is not possible to
-528   Sources
+534   Sources
 
 
                 measure error syndromes and perform corrections based on classical processing of
@@ -20864,7 +21120,7 @@ upper bounds any many-qubit unitary between noise layers; “it is not possible 
                 collapse. Nature Physics 17, pp. 74–78. DOI: 10.1038/s41567-020-1008-4. The
                 radiation a gravity-driven collapse would give off, listened for at Gran Sasso and not
                 found at the level the version with no adjustable settings predicts.
-                                                                                         Sources   529
+                                                                                         Sources   535
 
 
 Mauro Dorato and Jan Faye (2026). Niels Bohr as a Physicist of Principle. Preprint.
@@ -20905,7 +21161,7 @@ Matteo Muratori and Giuseppe Savaré (2020). Gradient flows and evolution varia-
 tional inequalities in metric spaces. I: Structural properties. Journal of Functional
 Analysis 278(4), 108347. DOI: 10.1016/j.jfa.2019.108347. Cited by Wirth and
 Zhang for their Corollary 2.9 (Theorem 3.5); not read.
-530   Sources
+536   Sources
 
 
                 Fernando Pastawski, Alastair Kay, Norbert Schuch and Ignacio Cirac (2009). How
@@ -20945,7 +21201,7 @@ Zhang for their Corollary 2.9 (Theorem 3.5); not read.
                 Melchior Wirth and Haonan Zhang (2021). Complete gradient estimates of quantum
                 Markov semigroups. Communications in Mathematical Physics 387, pp. 761–791.
                 DOI: 10.1007/s00220-021-04199-4; arXiv: 2007.13506. Read in the arXiv text
-                                                                                         Sources   531
+                                                                                         Sources   537
 
 
 (version 2) for Theorem 5.1 and its proof (a semigroup generated by commuting
@@ -20987,7 +21243,7 @@ pebbles are enough to reversibly pebble a graph of fan-in two is PSPACE-complete
 Theorems 3.3 and 5.3, that the persistent price of a binary tree and of a pyramid of
 height h is h + g−1 (h); the introduction, for Gilbert, Lengauer and Tarjan’s theorem;
 section 5, for Cook’s h + 2 and the remark that a pyramid is a binary tree with
-532   Sources
+538   Sources
 
 
                 vertices identified; and Lemma 5.5, the play down the right-hand edge of a tree
@@ -21027,7 +21283,7 @@ section 5, for Cook’s h + 2 and the remark that a pyramid is a binary tree wit
                 to and which the proof in chapter twenty-two follows; Theorem 2.3, that this is
                 possible exactly when n ≤ 2S−1 ; Lemma 2.5, that the extra moves for one more
                 node are the smaller of one earlier such number and the sum of two others, which is
-                                                                                            Sources   533
+                                                                                            Sources   539
 
 
 the rule that builds the chapter’s list of prices; and Table 1, where 25 beats Bennett’s
@@ -21069,7 +21325,7 @@ every weakly solvable configuration is strongly solvable, Corollary 1, the numbe
 that characterises the reachable configurations, Corollary 2, the wall 2n − 1, and the
 corrected Lemma 1, a strategy with n + 2 pebbles and m − 1 erasures for a chain of
 m · 2n .
-534   Sources
+540   Sources
 
 
                 Jakob Nordström (2015). New wine into old wineskins: a survey of some pebbling
@@ -21110,7 +21366,7 @@ m · 2n .
                 Definition 1 (p. 8) is a logically reversible Turing machine with an “initially blank
                 free-energy tape” among its tapes, and Definition 2 measures what a run consumes
                 by how far along that tape its last 1 sits.
-                                                                                        Sources   535
+                                                                                        Sources   541
 
 
 Erik D. Demaine, Jayson Lynch, Geronimo J. Mirano and Nirvan Tyagi (2016).
@@ -21150,7 +21406,7 @@ David H. Wolpert (2019). The stochastic thermodynamics of computation. Journal
 of Physics A 52, 193001. arXiv: 1905.05669. Read in the arXiv text, searched whole,
 with pp. 7, 10, 23 and 71 read. On p. 71 the benefits of reversible computing are
 “exactly analogous to the supposed thermodynamic benefits of running a Maxwell’s
-536   Sources
+542   Sources
 
 
                 demon”: there for a single run, and “as soon as you try to use the system more than

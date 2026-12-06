@@ -3842,10 +3842,12 @@ A \emph{mark} replaces $V$ by a hyperplane of $V$. A \emph{play} is a finite seq
 from the zero board.
 \end{definition}
 
-A query at $k$ is the same thing as writing $V=W+\langle u\rangle$ with $e_{k-1}\in W$ when $k\ge2$ and passing
+A query at $k$ either leaves the board as it is, $V'=V$, or is the same thing as writing
+$V=W+\langle u\rangle$ with $e_{k-1}\in W$ when $k\ge2$ and passing
 to $V'=W+\langle u+e_k\rangle$: given such $W$ and $u$ the two displayed conditions hold, and given the
-conditions take $W=V\cap V'$ and for $u$ take $0$ if $V\subseteq V'$, $e_k$ if $V'\subsetneq V$, and otherwise
-any vector of $V$ outside $V'$. So let the machine of
+conditions with $V'\ne V$ take $W=V\cap V'$ and for $u$ take $0$ if $V\subsetneq V'$, $e_k$ if
+$V'\subsetneq V$, and otherwise any vector of $V$ outside $V'$. In the last case neither board contains
+$e_k$, so $u=v'+e_k$ with $v'\in V'$, and $u+e_k=v'$ lies in $V'$ and outside $V$. So let the machine of
 Proposition~\ref{spec:mixing} have $S$ registers and be allowed, besides its own moves, to add one register
 into another. Adding a register into another leaves the span alone; $r_i\leftarrow r_i\oplus h(r_j)$ with
 $r_j=h_{k-1}$ is a query at $k$, with $W$ the span of the other registers and $u=r_i$; and an erasure passes
@@ -4012,7 +4014,12 @@ $\varphi_p(X)$ for $\dim P$, $p-\dim P$, $A(P)$, $R_p(P)$ and $\varphi_p(P)$ wit
 number $\varphi_p(X)$ is the \emph{reach} of $X$ and $R_p(X)$ is its set of \emph{free squares}.
 \end{definition}
 
-The recursion ends because $X^\circ$ and $\pi_aX$ have smaller tops than $X$. That the pinned case does not
+The recursion ends because $X^\circ$ and $\pi_aX$ have smaller tops than $X$. By induction on
+$\operatorname{top}X$, every square of $\operatorname{fr}_p(X)$ is a square of $X$ and
+$\dim\operatorname{fr}_p(X)\le\dim X$, whichever $w$ is taken: in the loose case because both hold for
+$\pi_aX$, and in the pinned case because both hold for $X^\circ$ under the budget $p-1$ and one vector with
+squares among those of $X$ is added. So $\dim P'\le\dim X^\circ\le p-1$, which is what $R_{p-1}(P')$ and
+$\varphi_{p-1}(P')$ need, and $P'$ has no square at or above $a$. That the pinned case does not
 depend on $w$ is part of Lemma~\ref{spec:mix-read}(i). In the pinned case $\pi_{R'}(w)$ has $a$th coordinate
 $1$, because no element of $R'$ exceeds $\varphi_{p-1}(P')+1<a$. So $\dim\operatorname{fr}_p(X)=\dim P'+1$, the
 vectors of $\operatorname{fr}_p(X)$ with $a$th coordinate $0$ are those of $P'$, the number $f=f_p(X)$ equals
@@ -4205,8 +4212,9 @@ in both. If pinned, the frozen parts are $P'+\langle\pi_{R'}(u)\rangle$ and $P'+
 with $R'=R_{p-1}(W)$, and $k\in R'$ by Lemma~\ref{spec:mix-whole}, so they are equal. If loose, they are those
 of $W+\langle\pi_a(u)\rangle$ and $W+\langle\pi_a(u)+e_k\rangle$, equal by induction.
 
-The last sentence follows because a query at $k$ passes from some $W+\langle u\rangle$ to
-$W+\langle u+e_k\rangle$ with $e_{k-1}\in W$ when $k\ge2$, as noted after Definition~\ref{spec:mixing-game}.
+The last sentence follows because a query at $k$ leaves the board as it is or passes from some
+$W+\langle u\rangle$ to $W+\langle u+e_k\rangle$ with $e_{k-1}\in W$ when $k\ge2$, as noted after
+Definition~\ref{spec:mixing-game}.
 \end{proof}
 
 With $S$ registers and no mark this gives the first part of Theorem~\ref{spec:mixing-wall} a second time,
@@ -4437,7 +4445,18 @@ $\langle e_8+e_{19}\rangle$ is a lone pin at $19$ with reach $26$, a rise of $2u
 needs an anchored board, and the proof counts marks from the zero board to show that anchors are never far
 enough out for it to pass the wall: by (b) an anchor moves at most $u$ a mark after the first.
 
-The theorem and its lemmas are not proved in Coq. \texttt{monograph/checks/ch22\_mixexact.py} computes the walk
+That no play passes the wall is proved in Coq, for every $S\ge2$ and every number of marks, in
+\texttt{monograph/checks/ch22\_mixexact.v}. The file states the game as in Definition~\ref{spec:mixing-game},
+with a board a list of vectors in a standard form, and a mark allowed to leave the board as it is; it proves
+the description of a query given after that definition, Lemma~\ref{spec:mix-read}(i) to (iv) and what is
+used of (v), Lemmas~\ref{spec:mix-whole}, \ref{spec:mix-free}, \ref{spec:mix-gap}, \ref{spec:mix-back}
+and~\ref{spec:mix-lone}, the invariants (a), (b) and (c), and the ceiling for the game and for the machine of Proposition~\ref{spec:mixing} with $S$
+registers that may also add one register into another. It does not go through
+Lemma~\ref{spec:mix-play}. In its place it proves, by induction on $\operatorname{top}Z$, that
+$\operatorname{fr}_q(Z)=\operatorname{fr}_q\bigl(\pi_{R_p(U)}Z\bigr)$ whenever $U\subseteq Z$, $\dim U\le p$
+and $\dim Z-\dim U\le q-p$, which with $U=Z$ and $q=p+1$ is Lemma~\ref{spec:mix-play}(iv). That the wall is
+reached, Proposition~\ref{spec:mixing-play}, is not in that file.
+\texttt{monograph/checks/ch22\_mixexact.py} computes the walk
 and checks Lemmas~\ref{spec:mix-read} to~\ref{spec:mix-lone} on every space of small size and on spaces drawn
 at random for up to six registers, and checks (a), (b) and (c) on every board the mixing game reaches with
 two registers and up to five marks and with three registers and up to three.

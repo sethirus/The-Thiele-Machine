@@ -304,11 +304,11 @@ Each of these holds under the conditions named with it.
   proved on paper, with the rewriting run and refereed by machine, and is not
   in Coq. With marks, the game's wall for one more mark is exactly as far as
   it gets, for any number of registers from two up and any number of marks
-  from one up. That is proved on paper too: read a board as everything its
-  registers can be added up to make, walk it from the far end the way the
-  game's boards are walked, and count marks from the start. Every lemma of it
-  is checked by machine on all small boards and on every board reached with
-  two and three registers, and it is not in Coq. Against the clock there are
+  from one up. That nothing gets past that wall is proved in Coq: read a board
+  as everything its registers can be added up to make, walk it from the far
+  end the way the game's boards are walked, and count marks from the start.
+  Every lemma of it is also checked by machine on all small boards and on
+  every board reached with two and three registers. Against the clock there are
   searches only: with no marks, a machine that does nothing but add answers
   into registers is tick for tick no faster than the game for two, three and
   four registers. A step that can be undone from its answer alone, like a

@@ -490,3 +490,27 @@ spec:mix-back and spec:mix-lone and Proposition spec:mix-normal. Not in Coq.
   three registers and up to four marks (279,482 boards in 6,444 classes), and 262,986 constructed
   marks for three, four and five registers. No failure; the anchor bound and the one-step bound are
   both met with equality.
+
+## The mixing machine's wall in Coq, and the walk on the page, 6 December 2026
+
+- Coq. monograph/checks/ch22_mixexact.v proves that no play of the mixing game passes the wall, for
+  every S of two or more and every number of marks: no_whole_answer_past_the_mixing_wall, with
+  mixing_wall_without_a_mark, mixing_wall_with_marks and marks_needed_to_hold_an_answer, and for the
+  machine with S registers that may also add one register into another
+  no_register_holds_an_answer_past_the_mixing_wall, machine_wall_with_erasures and
+  machine_wall_without_an_erasure. Vectors are binary numbers, a board is a list in a standard form,
+  and the game is stated as in the math spec's definition (query_at, play), with query_split proving
+  the description of a query used in the proofs. The walk's lemmas are frozen_is_cleared,
+  free_stays_free, free_vector_changes_nothing, one_more_register_lifts_the_reach,
+  whole_answers_are_inside_the_reach and a_query_keeps_the_frozen_part; the two lemmas about a mark
+  are an_anchored_board_comes_from_an_anchored_board and a_lone_pin_moves_one_step. The file does not
+  play boards down. In place of that it proves free_squares_of_a_part_can_be_cleared, which gives
+  one_more_register_reads_the_frozen_part. Closed under the global context; compiles in about half a
+  minute. That the wall is reached is not in the file.
+- An independent read of the math spec's walk lemmas, line by line and by programs written from the
+  definition alone, found no false statement and no gap, and two omissions, now fixed: the
+  definition of the walk used that the frozen part has no more dimensions or squares than the board
+  before saying so, and the description of a query left out the query that leaves the board as it
+  is.
+- The book. The walk's three things for a machine are now earned on the page, every case, at the
+  end of the section. Ledger row T33 is shown.
