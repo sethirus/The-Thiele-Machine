@@ -3513,6 +3513,19 @@ Proof.
   pose proof (pow2_pos s). rewrite !pow2_S. destruct M as [|M']; unfold wall in H; lia.
 Qed.
 
+(* The marks an answer costs in the game: the same count, for plays and marks. *)
+Theorem the_marks_an_answer_costs_in_the_game : forall s M N, 1 <= M -> wall s (M - 1) < N -> N <= wall s M ->
+  (exists X, play s M X /\ whole X N) /\ (forall M' X, play s M' X -> whole X N -> M <= M').
+Proof.
+  intros s M N HM Hlo Hhi. split.
+  - destruct (the_marks_a_chain_costs s M N HM Hlo Hhi) as [(R & Hr & Hin) _].
+    exists (canon R). split; [exact (proj1 (run_play s M R (prun_run _ _ _ Hr)))|].
+    unfold whole. apply span_canon. apply span_in. exact Hin.
+  - intros M' X Hp Hw. pose proof (no_whole_answer_past_the_mixing_wall s M' X N Hp Hw) as H.
+    destruct (le_lt_dec M M') as [Hle|Hlt]; [exact Hle|]. exfalso.
+    pose proof (wall_le s M' (M - 1) ltac:(lia)). lia.
+Qed.
+
 (* The other half of what a query is: over a part that makes answer k - 1 whole, or with k = 1, swapping a
    vector u for u plus answer k is a query at k. *)
 Lemma a_swap_is_a_query : forall W u k, 1 <= k -> gate W k ->
@@ -3629,7 +3642,11 @@ Print Assumptions machine_wall_with_at_most_M_erasures.
 Print Assumptions the_mixing_game_wall_is_exact.
 Print Assumptions mixing_wall_with_at_most_M_marks.
 Print Assumptions a_cruder_ceiling_for_the_game.
+Print Assumptions the_marks_an_answer_costs_in_the_game.
 Print Assumptions a_swap_is_a_query.
+Print Assumptions query_split.
+Print Assumptions run_play.
+Print Assumptions prun_run.
 Print Assumptions one_register_holds_only_the_first_answer.
 Print Assumptions with_nothing_erased_the_wall_is_bennetts.
 Print Assumptions a_cruder_ceiling_for_every_number_of_registers.

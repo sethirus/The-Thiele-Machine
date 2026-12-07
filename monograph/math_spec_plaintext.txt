@@ -3957,7 +3957,8 @@ moves with M erasures ends with hN alone in a register for N = h(S, M ). Every s
                                                  71
 is a play, so the game reaches h(S, M ) too. And it proves the count of marks: an answer N with
 BM −1 < N ≤ BM and M ≥ 1 is held alone by that machine with exactly M erasures, and by
-neither machine with fewer. For the machine with any number S ≥ 1 of registers, one register
+neither machine with fewer; and the same of plays of the game and their marks. For the machine
+that may also add one register into another, with any number S ≥ 1 of registers, one register
 being treated apart, it derives the wall 2S − 1 with nothing erased and the ceiling (M + 1)2S − 1
 of Proposition 25.16; for the game it derives that ceiling when S ≥ 2. What a chain costs
 pennies is Theorem 25.7, proved in Coq in monograph/checks/ch22_toll.v; setting the two
@@ -3976,9 +3977,7 @@ that stretch they cannot be run backward, and Proposition 25.12 shows the conclu
 fails: Nmax (2, 1) = 4 by Theorem 25.7, and Proposition 25.11 holds the fifth answer with two
 registers and one erasure. Proposition 25.16 bounds h(S, M ) by (M + 1) 2S − 1 in a few lines,
 and Theorem 25.27 gives its value: h(S, 0) = 2S − 1, and for M ≥ 1 and S ≥ 2
-
                     h(S, M ) = 2S − 1 + (M + 1) 2S−2 = Nmax (S, M + 1).
-
 So a mark buys the mixing game what it buys the strip game, 2S−2 answers, except the first,
 which buys twice that. A play that holds an answer N > 2S − 1 whole has at least max(1, m − 1)
 marks, where m = ⌈(N + 1 − 2S )/2S−2 ⌉ is the number the strip game needs, and that many
@@ -4868,7 +4867,8 @@ The chain’s steps lose nothing and the toll is forced by the room; OR loses n 
 computes it with two states, and room buys the toll down. A search of every machine with two
 states for n ≤ 8 and with four states for n ≤ 9 (monograph/checks/ch22_or_stream.py) finds
 the least B to be the bound rounded up to a whole bit every time: n − 1 for two states and
-⌈(n − 3)/2⌉ for four.
+⌈(n − 3)/2⌉ for four. The proposition is proved in Coq, on the standard library’s real numbers
+for the logarithm, in monograph/checks/ch22_or_stream.v.
 Remark 25.58 (Energy). Demaine, Lynch, Mirano and Tyagi charge an instruction the bits it
 destroys. A merge on the strip forgets one register of w bits, so a chain of N steps in S registers
 destroys at least w times the marks of Theorem 25.7 or, at Turing’s pace, of Theorem 25.32,
@@ -4899,10 +4899,11 @@ move.
  (a) The readings rA ∨ rB (either box up) and rA ∧ rB (both up) never fall, and the pair’s price
      list obeys the toll for each.
 
- (b) A run from a state with both boxes down to a state with both up costs at least 2.
 
                                                   87
-  (c) The reading rA ∧ ¬rB (the first up and the second down) falls whenever the first box is
+  (b) A run from a state with both boxes down to a state with both up costs at least 2.
+
+  (c) The reading rA ∧ ¬rB (the first up and the second down) falls whenever the first box is
       up and the second machine raises its box. With such a step, it violates clause (i) of
       Definition 3.2.
 
@@ -4953,11 +4954,11 @@ On a continuum the two are independent (Remark 26.7).
 Remark 26.7 (On a continuum). [shown; the dome’s flow argued by hand and tested by simulation]
 On R with Lebesgue measure, x 7→ x/2 is one-to-one and onto and sends a set of measure m
 to one of measure m/2; on [0, 1), x 7→ 2x mod 1 keeps Lebesgue measure and is two-to-one;
-and a map equal to the identity off one point can merge two points and keep the measure. For
-Norton’s dome on a line through the top, q̈ = sgn(q)|q|1/2 , with H = 12 p2 − 32 |q|3/2 : a motion
 
                                                 88
-reaches or leaves q = 0 at rest only if H = 0, a set of Lebesgue measure zero made of four curves
+and a map equal to the identity off one point can merge two points and keep the measure. For
+Norton’s dome on a line through the top, q̈ = sgn(q)|q|1/2 , with H = 12 p2 − 32 |q|3/2 : a motion
+reaches or leaves q = 0 at rest only if H = 0, a set of Lebesgue measure zero made of four curves
 and the origin; off it every state has exactly one motion for all time, the flow is one-to-one and
 keeps Lebesgue measure (the field has divergence zero and is Lipschitz away from H = 0); on it
 Newton’s law fixes no single next state, and any choice of one merges states, for example two
@@ -5006,10 +5007,10 @@ Proposition 26.12 (What a final answer accepts). [shown] Let f : S → S on a co
 coded in N, ι : N → S, and a box r, all computable, with r(f n (ι(x))) = yes ⇒ r(f n+1 (ι(x))) = yes
 for every x, n. Let A = {x : ∃n r(f n (ι(x))) = yes}.
 
- (a) A is listable: some program lists exactly the elements of A.
-
                                                    89
- (b) Every listable set is the set A of such a description.
+ (a) A is listable: some program lists exactly the elements of A.
+
+ (b) Every listable set is the set A of such a description.
 
  (c) Given the statement of Remark 26.10, every set that a physical process accepts with final
      answers is listable.
@@ -5060,7 +5061,6 @@ Proof. A stopped state stays stopped, so the box never falls; the run from s0 ra
 move costs 1.
 
 Argued in Chapter 23 of the book.
-
 
 
 

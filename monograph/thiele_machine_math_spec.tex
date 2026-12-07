@@ -4468,8 +4468,9 @@ Theorem~\ref{spec:wall} played on registers, for the machine with no move that a
 another: for every $S\ge2$ and every $M$ a sequence of its moves with $M$ erasures ends with $h_N$ alone in a
 register for $N=h(S,M)$. Every such sequence is a play, so the game reaches $h(S,M)$ too. And it proves the
 count of marks: an answer $N$ with $B_{M-1}<N\le B_M$ and $M\ge1$ is held alone by that machine with exactly
-$M$ erasures, and by neither machine with fewer. For the machine with any number $S\ge1$ of registers, one
-register being treated apart, it derives the wall $2^S-1$ with nothing erased and the ceiling $(M+1)2^S-1$
+$M$ erasures, and by neither machine with fewer; and the same of plays of the game and their marks. For the
+machine that may also add one register into another, with any number $S\ge1$ of registers, one register
+being treated apart, it derives the wall $2^S-1$ with nothing erased and the ceiling $(M+1)2^S-1$
 of Proposition~\ref{spec:mixing-ceiling}; for the game it derives that ceiling when $S\ge2$. What a chain
 costs pennies is Theorem~\ref{spec:wall}, proved in Coq in \texttt{monograph/checks/ch22\_toll.v}; setting
 the two counts side by side is arithmetic that neither file states.
@@ -5318,7 +5319,9 @@ here $2^{S-1}$ and there $2^{S-2}$ a mark. But the two tolls have different sour
 nothing and the toll is forced by the room; OR loses $n-1$ bits whoever computes it with two states, and
 room buys the toll down. A search of every machine with two states for $n\le8$ and with four states for
 $n\le9$ (\texttt{monograph/checks/ch22\_or\_stream.py}) finds the least $B$ to be the bound rounded up to a
-whole bit every time: $n-1$ for two states and $\lceil(n-3)/2\rceil$ for four.
+whole bit every time: $n-1$ for two states and $\lceil(n-3)/2\rceil$ for four. The proposition is proved
+in Coq, on the standard library's real numbers for the logarithm, in
+\texttt{monograph/checks/ch22\_or\_stream.v}.
 \end{remark}
 
 \begin{remark}[Energy]\label{spec:energy}
