@@ -2779,6 +2779,9 @@ Proof. intros s m Hm. destruct m as [|m']; [lia|]. unfold wall. rewrite !pow2_S.
 Lemma wall_mono : forall s m, wall s m <= wall s (S m).
 Proof. intros s m. pose proof (pow2_pos s). destruct m as [|m']; unfold wall; lia. Qed.
 
+Lemma wall_le : forall s a b, a <= b -> wall s a <= wall s b.
+Proof. intros s a b H. induction H as [|b H IH]; [lia|]. pose proof (wall_mono s b). lia. Qed.
+
 (* What holds of every board after m marks. *)
 Definition inv (s m : nat) (X : list N) : Prop :=
   canonical X /\ length X <= S (S s) /\
@@ -3117,11 +3120,28 @@ Proof.
   apply (no_register_holds_an_answer_past_the_mixing_wall s 0 R N Hr). apply span_in. exact Hin.
 Qed.
 
+(* The plain machine: the same steps, without adding one register into another. The play is built on it. *)
+Inductive pstep : list N -> list N -> nat -> Prop :=
+| ps_first : forall A r B, pstep (A ++ r :: B) (A ++ N.lxor r (e 1) :: B) 0
+| ps_next : forall A r B k, 2 <= k -> In (e (k - 1)) (A ++ B) -> pstep (A ++ r :: B) (A ++ N.lxor r (e k) :: B) 0
+| ps_erase : forall A r B, pstep (A ++ r :: B) (A ++ 0%N :: B) 1.
+
+Inductive prun (n : nat) : nat -> list N -> Prop :=
+| prun_start : prun n 0 (repeat 0%N n)
+| prun_step : forall m w R R', prun n m R -> pstep R R' w -> prun n (m + w) R'.
+
+Lemma pstep_mstep : forall R R' w, pstep R R' w -> mstep R R' w.
+Proof. intros R R' w H. destruct H; [apply ms_first | apply ms_next; assumption | apply ms_erase]. Qed.
+
+Lemma prun_run : forall n m R, prun n m R -> run n m R.
+Proof.
+  intros n m R H. induction H as [|m w R R' H IH Hs]; [apply run_start|].
+  exact (run_step n m w R R' IH (pstep_mstep R R' w Hs)).
+Qed.
+
 (* ------------------------------------------------------------------ *)
 (* Part 13. The wall is reached: the play, for every s and M.         *)
 (* ------------------------------------------------------------------ *)
-
-(* The run built here never adds one register into another, so the plain machine reaches the wall too. *)
 
 Lemma e_inj : forall a b, e a = e b -> a = b.
 Proof. intros a b H. rewrite <- (lead_e a), <- (lead_e b), H. reflexivity. Qed.
@@ -3145,46 +3165,42 @@ Proof.
 Qed.
 
 (* A step seen after the registers are shuffled. *)
-Lemma mstep_perm_after : forall R1 R2 w C, mstep R1 R2 w -> Permutation R2 C ->
-  exists R1', Permutation R1 R1' /\ mstep R1' C w.
+Lemma pstep_perm_after : forall R1 R2 w C, pstep R1 R2 w -> Permutation R2 C ->
+  exists R1', Permutation R1 R1' /\ pstep R1' C w.
 Proof.
   intros R1 R2 w C Hs HP.
-  destruct Hs as [A r B|A r B k Hk Hin|A r B r' Hin|A r B];
+  destruct Hs as [A r B|A r B k Hk Hin|A r B];
     destruct (perm_mid _ _ _ _ HP) as (A' & B' & -> & HP'); exists (A' ++ r :: B');
     (split; [apply perm_put; exact HP'|]).
-  - apply ms_first.
-  - apply ms_next; [exact Hk | exact (Permutation_in _ HP' Hin)].
-  - apply ms_add. exact (Permutation_in _ HP' Hin).
-  - apply ms_erase.
+  - apply ps_first.
+  - apply ps_next; [exact Hk | exact (Permutation_in _ HP' Hin)].
+  - apply ps_erase.
 Qed.
 
-Lemma mstep_perm_before : forall R1 R2 w C, mstep R1 R2 w -> Permutation R1 C ->
-  exists C2, mstep C C2 w /\ Permutation R2 C2.
+Lemma pstep_perm_before : forall R1 R2 w C, pstep R1 R2 w -> Permutation R1 C ->
+  exists C2, pstep C C2 w /\ Permutation R2 C2.
 Proof.
   intros R1 R2 w C Hs HP.
-  destruct Hs as [A r B|A r B k Hk Hin|A r B r' Hin|A r B];
+  destruct Hs as [A r B|A r B k Hk Hin|A r B];
     destruct (perm_mid _ _ _ _ HP) as (A' & B' & -> & HP').
-  - exists (A' ++ N.lxor r (e 1) :: B'). split; [apply ms_first | apply perm_put; exact HP'].
+  - exists (A' ++ N.lxor r (e 1) :: B'). split; [apply ps_first | apply perm_put; exact HP'].
   - exists (A' ++ N.lxor r (e k) :: B'). split; [|apply perm_put; exact HP'].
-    apply ms_next; [exact Hk | exact (Permutation_in _ HP' Hin)].
-  - exists (A' ++ N.lxor r r' :: B'). split; [|apply perm_put; exact HP'].
-    apply ms_add. exact (Permutation_in _ HP' Hin).
-  - exists (A' ++ 0%N :: B'). split; [apply ms_erase | apply perm_put; exact HP'].
+    apply ps_next; [exact Hk | exact (Permutation_in _ HP' Hin)].
+  - exists (A' ++ 0%N :: B'). split; [apply ps_erase | apply perm_put; exact HP'].
 Qed.
 
 (* A step with no erasure can be taken back. *)
-Lemma mstep_back : forall R1 R2, mstep R1 R2 0 -> mstep R2 R1 0.
+Lemma pstep_back : forall R1 R2, pstep R1 R2 0 -> pstep R2 R1 0.
 Proof.
-  intros R1 R2 Hs. inversion Hs as [A r B|A r B k Hk Hin|A r B r' Hin|]; subst.
-  - pose proof (ms_first A (N.lxor r (e 1)) B) as H. rewrite xor_cancel in H. exact H.
-  - pose proof (ms_next A (N.lxor r (e k)) B k Hk Hin) as H. rewrite xor_cancel in H. exact H.
-  - pose proof (ms_add A (N.lxor r r') B r' Hin) as H. rewrite xor_cancel in H. exact H.
+  intros R1 R2 Hs. inversion Hs as [A r B|A r B k Hk Hin|]; subst.
+  - pose proof (ps_first A (N.lxor r (e 1)) B) as H. rewrite xor_cancel in H. exact H.
+  - pose proof (ps_next A (N.lxor r (e k)) B k Hk Hin) as H. rewrite xor_cancel in H. exact H.
 Qed.
 
 (* Joined by steps with no erasure, the registers in any order. *)
 Inductive conn : list N -> list N -> Prop :=
 | conn_perm : forall R R', Permutation R R' -> conn R R'
-| conn_step : forall R R1 R2, conn R R1 -> mstep R1 R2 0 -> conn R R2.
+| conn_step : forall R R1 R2, conn R R1 -> pstep R1 R2 0 -> conn R R2.
 
 Lemma conn_refl : forall R, conn R R.
 Proof. intro R. apply conn_perm, Permutation_refl. Qed.
@@ -3193,7 +3209,7 @@ Lemma conn_then_perm : forall A B C, conn A B -> Permutation B C -> conn A C.
 Proof.
   intros A B C H. revert C. induction H as [R R' HP|R R1 R2 H IH Hs]; intros C HC.
   - apply conn_perm. exact (Permutation_trans HP HC).
-  - destruct (mstep_perm_after R1 R2 0 C Hs HC) as (R1' & HP1 & Hs').
+  - destruct (pstep_perm_after R1 R2 0 C Hs HC) as (R1' & HP1 & Hs').
     exact (conn_step R R1' C (IH R1' HP1) Hs').
 Qed.
 
@@ -3208,7 +3224,7 @@ Lemma conn_sym : forall A B, conn A B -> conn B A.
 Proof.
   intros A B H. induction H as [R R' HP|R R1 R2 H IH Hs].
   - apply conn_perm, Permutation_sym, HP.
-  - exact (conn_trans R2 R1 R (conn_step R2 R2 R1 (conn_refl R2) (mstep_back R1 R2 Hs)) IH).
+  - exact (conn_trans R2 R1 R (conn_step R2 R2 R1 (conn_refl R2) (pstep_back R1 R2 Hs)) IH).
 Qed.
 
 (* Bennett's rung: k + 1 blank registers, standing on answer b or on the input, leave answer b + 2^k alone. *)
@@ -3219,9 +3235,9 @@ Proof.
   - apply (conn_step _ (F ++ [0%N]) _ (conn_refl _)). simpl repeat.
     replace (b + 2 ^ 0) with (S b) by (simpl; lia).
     destruct b as [|b'].
-    + exact (ms_first F 0%N []).
+    + exact (ps_first F 0%N []).
     + destruct Hb as [Hb|Hb]; [discriminate|].
-      pose proof (ms_next F 0%N [] (S (S b')) ltac:(lia)) as H.
+      pose proof (ps_next F 0%N [] (S (S b')) ltac:(lia)) as H.
       replace (S (S b') - 1) with (S b') in H by lia. rewrite app_nil_r, N.lxor_0_l in H.
       exact (H Hb).
   - set (m := b + 2 ^ k). set (t := m + 2 ^ k).
@@ -3265,27 +3281,27 @@ Proof.
 Qed.
 
 (* What a run reaches, the registers in any order. *)
-Definition reached (s m : nat) (R : list N) : Prop := exists R', run (S (S s)) m R' /\ Permutation R R'.
+Definition reached (s m : nat) (R : list N) : Prop := exists R', prun (S (S s)) m R' /\ Permutation R R'.
 
 Lemma reached_conn : forall s m R R', reached s m R -> conn R R' -> reached s m R'.
 Proof.
   intros s m R R' Hr Hc. induction Hc as [R R' HP|R R1 R2 H IH Hs].
   - destruct Hr as (Q & Hrun & HQ). exists Q. split; [exact Hrun | exact (Permutation_trans (Permutation_sym HP) HQ)].
   - destruct (IH Hr) as (Q & Hrun & HQ).
-    destruct (mstep_perm_before R1 R2 0 Q Hs HQ) as (Q2 & Hs2 & HQ2).
-    exists Q2. split; [|exact HQ2]. pose proof (run_step (S (S s)) m 0 Q Q2 Hrun Hs2) as H0.
+    destruct (pstep_perm_before R1 R2 0 Q Hs HQ) as (Q2 & Hs2 & HQ2).
+    exists Q2. split; [|exact HQ2]. pose proof (prun_step (S (S s)) m 0 Q Q2 Hrun Hs2) as H0.
     rewrite Nat.add_0_r in H0. exact H0.
 Qed.
 
 Lemma reached_erase : forall s m A r B, reached s m (A ++ r :: B) -> reached s (S m) (A ++ 0%N :: B).
 Proof.
   intros s m A r B (Q & Hrun & HQ).
-  destruct (mstep_perm_before _ _ 1 Q (ms_erase A r B) HQ) as (Q2 & Hs2 & HQ2).
-  exists Q2. split; [|exact HQ2]. pose proof (run_step (S (S s)) m 1 Q Q2 Hrun Hs2) as H0.
+  destruct (pstep_perm_before _ _ 1 Q (ps_erase A r B) HQ) as (Q2 & Hs2 & HQ2).
+  exists Q2. split; [|exact HQ2]. pose proof (prun_step (S (S s)) m 1 Q Q2 Hrun Hs2) as H0.
   rewrite Nat.add_1_r in H0. exact H0.
 Qed.
 
-Lemma reached_step : forall s m R R', reached s m R -> mstep R R' 0 -> reached s m R'.
+Lemma reached_step : forall s m R R', reached s m R -> pstep R R' 0 -> reached s m R'.
 Proof. intros s m R R' Hr Hs. exact (reached_conn s m R R' Hr (conn_step R R R' (conn_refl R) Hs)). Qed.
 
 (* After the first erasure: one register holds answer 4u alone, with the ladder of s + 1 registers above it. *)
@@ -3297,12 +3313,12 @@ Proof.
   (* climb to the game's wall *)
   assert (R1 : reached s 0 (e a1 :: e a2 :: tower s a2)).
   { apply (reached_conn s 0 (repeat 0%N (S (S s)))).
-    - exists (repeat 0%N (S (S s))). split; [apply run_start | apply Permutation_refl].
+    - exists (repeat 0%N (S (S s))). split; [apply prun_start | apply Permutation_refl].
     - pose proof (tower_conn (S (S s)) 0 [] (or_introl eq_refl)) as H. exact H. }
   (* mix answer 4u into the lowest register *)
   assert (R2 : reached s 0 (mx :: e a2 :: tower s a2)).
   { apply (reached_step s 0 _ _ R1).
-    apply (ms_next [] (e a1) (e a2 :: tower s a2) (4 * u) ltac:(lia)).
+    apply (ps_next [] (e a1) (e a2 :: tower s a2) (4 * u) ltac:(lia)).
     pose proof (tower_top s a2) as H. replace (a2 + 2 ^ s - 1) with (4 * u - 1) in H by (unfold a2, u; lia). exact H. }
   (* take the top of the ladder back off *)
   assert (R3 : reached s 0 ([mx; e a2] ++ repeat 0%N s)).
@@ -3317,7 +3333,7 @@ Proof.
   { assert (Hmx : N.lxor mx (e a1) = e (4 * u)).
     { unfold mx. rewrite (N.lxor_comm (e a1)). apply xor_cancel. }
     rewrite <- Hmx. apply (reached_step s 1 _ _ R5).
-    apply (ms_next [] mx (tower (S s) 0) a1 ltac:(lia)).
+    apply (ps_next [] mx (tower (S s) 0) a1 ltac:(lia)).
     pose proof (tower_top (S s) 0) as H. destruct H as [H|H]; [|exact H].
     exfalso. pose proof (e_inj _ _ H) as H0. lia. }
   assert (R7 : reached s 1 ([e (4 * u)] ++ repeat 0%N (S s))).
@@ -3346,14 +3362,15 @@ Proof.
     exact (tower_conn (S s) (c + 2 ^ s) [e (c + 2 ^ s)] ltac:(right; left; reflexivity)).
 Qed.
 
-(* The wall is reached: some run with M erasures ends with the answer at the wall alone in a register. *)
-Theorem the_mixing_wall_is_reached : forall s M, exists R, run (S (S s)) M R /\ In (e (wall s M)) R.
+(* The wall is reached: some run of the plain machine with M erasures ends with the answer at the wall alone
+   in a register. *)
+Theorem the_plain_machine_reaches_the_mixing_wall : forall s M, exists R, prun (S (S s)) M R /\ In (e (wall s M)) R.
 Proof.
   intros s M. pose proof (pow2_pos s) as Hpos. pose proof (pow2_S s) as HS1. pose proof (pow2_S (S s)) as HS2.
   destruct M as [|M'].
   - assert (Hr : reached s 0 (tower (S (S s)) 0)).
     { apply (reached_conn s 0 (repeat 0%N (S (S s)))).
-      - exists (repeat 0%N (S (S s))). split; [apply run_start | apply Permutation_refl].
+      - exists (repeat 0%N (S (S s))). split; [apply prun_start | apply Permutation_refl].
       - exact (tower_conn (S (S s)) 0 [] (or_introl eq_refl)). }
     destruct Hr as (Q & Hrun & HQ). exists Q. split; [exact Hrun|]. apply (Permutation_in _ HQ).
     pose proof (tower_top (S (S s)) 0) as H. rewrite wall_zero. destruct H as [H|H]; [|exact H].
@@ -3366,6 +3383,22 @@ Proof.
     exfalso. pose proof (e_inj _ _ H) as H0. lia.
 Qed.
 
+(* So the machine that may also add registers into one another reaches it. *)
+Theorem the_mixing_wall_is_reached : forall s M, exists R, run (S (S s)) M R /\ In (e (wall s M)) R.
+Proof.
+  intros s M. destruct (the_plain_machine_reaches_the_mixing_wall s M) as (R & Hr & Hin).
+  exists R. split; [apply prun_run; exact Hr | exact Hin].
+Qed.
+
+(* Both halves for the plain machine: it reaches the wall, and it is a machine of the bigger kind, so nothing is past it. *)
+Theorem the_mixing_wall_is_exact_for_the_plain_machine : forall s M,
+  (exists R, prun (S (S s)) M R /\ In (e (wall s M)) R) /\
+  (forall R N, prun (S (S s)) M R -> span R (e N) -> N <= wall s M).
+Proof.
+  intros s M. split; [apply the_plain_machine_reaches_the_mixing_wall|].
+  intros R N Hr. apply no_register_holds_an_answer_past_the_mixing_wall. apply prun_run. exact Hr.
+Qed.
+
 (* Both halves: the wall is exactly how far the machine goes. *)
 Theorem the_mixing_wall_is_exact : forall s M,
   (exists R, run (S (S s)) M R /\ In (e (wall s M)) R) /\
@@ -3373,6 +3406,120 @@ Theorem the_mixing_wall_is_exact : forall s M,
 Proof.
   intros s M. split; [apply the_mixing_wall_is_reached|].
   intros R N. apply no_register_holds_an_answer_past_the_mixing_wall.
+Qed.
+
+(* ---------- the marks a chain costs ---------- *)
+
+(* An answer past the first gets into a register only by a step taken from the answer before it. *)
+Lemma the_answer_before_was_held : forall n M R N, 2 <= N -> prun n M R ->
+  (exists r, In r R /\ tb r N = true) -> exists M' R', M' <= M /\ prun n M' R' /\ In (e (N - 1)) R'.
+Proof.
+  intros n M R N HN Hr. induction Hr as [|m w R R' Hr IH Hstep].
+  - intros (r & Hin & Hb). apply repeat_spec in Hin. subst r. rewrite tb_0 in Hb. discriminate.
+  - intros (r0 & Hin & Hb).
+    assert (Hkeep : (exists r, In r R /\ tb r N = true) ->
+                    exists M' R0, M' <= m + w /\ prun n M' R0 /\ In (e (N - 1)) R0).
+    { intro H. destruct (IH H) as (M' & R0 & HM & Hp & Hi). exists M', R0. split; [lia | split; assumption]. }
+    destruct Hstep as [A r B|A r B k Hk Hink|A r B]; apply in_app_iff in Hin; destruct Hin as [Hin|[Hin|Hin]].
+    + apply Hkeep. exists r0. split; [apply in_or_app; left; exact Hin | exact Hb].
+    + subst r0. rewrite tb_xor, tb_e in Hb.
+      replace (N =? 1) with false in Hb by (symmetry; apply Nat.eqb_neq; lia). rewrite xorb_false_r in Hb.
+      apply Hkeep. exists r. split; [apply in_elt | exact Hb].
+    + apply Hkeep. exists r0. split; [apply in_or_app; right; right; exact Hin | exact Hb].
+    + apply Hkeep. exists r0. split; [apply in_or_app; left; exact Hin | exact Hb].
+    + subst r0. rewrite tb_xor, tb_e in Hb. destruct (Nat.eq_dec N k) as [E|Hne].
+      * subst k. exists m, (A ++ r :: B). split; [lia|]. split; [exact Hr|].
+        apply in_app_iff in Hink. apply in_app_iff. destruct Hink as [H|H]; [left | right; right]; exact H.
+      * replace (N =? k) with false in Hb by (symmetry; apply Nat.eqb_neq; exact Hne). rewrite xorb_false_r in Hb.
+        apply Hkeep. exists r. split; [apply in_elt | exact Hb].
+    + apply Hkeep. exists r0. split; [apply in_or_app; right; right; exact Hin | exact Hb].
+    + apply Hkeep. exists r0. split; [apply in_or_app; left; exact Hin | exact Hb].
+    + subst r0. rewrite tb_0 in Hb. discriminate.
+    + apply Hkeep. exists r0. split; [apply in_or_app; right; right; exact Hin | exact Hb].
+Qed.
+
+(* So a run that holds an answer has held every answer before it on the way, with no more erasures. *)
+Lemma answers_below_are_held : forall n M R N, prun n M R -> In (e N) R -> forall K, 1 <= K -> K <= N ->
+  exists M' R', M' <= M /\ prun n M' R' /\ In (e K) R'.
+Proof.
+  intros n M R N Hr Hin K HK HKN. remember (N - K) as d eqn:Ed. revert N M R Hr Hin HKN Ed.
+  induction d as [|d IH]; intros N M R Hr Hin HKN Ed.
+  - assert (E : N = K) by lia. subst N. exists M, R. split; [lia | split; assumption].
+  - destruct (the_answer_before_was_held n M R N ltac:(lia) Hr) as (M1 & R1 & HM1 & Hr1 & Hin1).
+    { exists (e N). split; [exact Hin | rewrite tb_e; apply Nat.eqb_refl]. }
+    destruct (IH (N - 1) M1 R1 Hr1 Hin1 ltac:(lia) ltac:(lia)) as (M2 & R2 & HM2 & Hr2 & Hin2).
+    exists M2, R2. split; [lia | split; assumption].
+Qed.
+
+(* Every answer up to the first wall is held with nothing erased. *)
+Theorem answers_up_to_the_first_wall_cost_no_erasure : forall s N, 1 <= N -> N <= wall s 0 ->
+  exists R, prun (S (S s)) 0 R /\ In (e N) R.
+Proof.
+  intros s N HN Hhi. destruct (the_plain_machine_reaches_the_mixing_wall s 0) as (R & Hr & Hin).
+  destruct (answers_below_are_held (S (S s)) 0 R (wall s 0) Hr Hin N HN Hhi) as (M' & R' & HM' & Hr' & Hin').
+  assert (E : M' = 0) by lia. subst M'. exists R'. split; assumption.
+Qed.
+
+(* The marks a chain costs. An answer past the wall for M - 1 erasures and inside the wall for M is held by the
+   plain machine with exactly M erasures, and by no machine of either kind with fewer. *)
+Theorem the_marks_a_chain_costs : forall s M N, 1 <= M -> wall s (M - 1) < N -> N <= wall s M ->
+  (exists R, prun (S (S s)) M R /\ In (e N) R) /\
+  (forall M' R, run (S (S s)) M' R -> span R (e N) -> M <= M').
+Proof.
+  intros s M N HM Hlo Hhi.
+  assert (Hfloor : forall M' R, run (S (S s)) M' R -> span R (e N) -> M <= M').
+  { intros M' R Hr Hs. pose proof (no_register_holds_an_answer_past_the_mixing_wall s M' R N Hr Hs) as H.
+    destruct (le_lt_dec M M') as [Hle|Hlt]; [exact Hle|]. exfalso.
+    pose proof (wall_le s M' (M - 1) ltac:(lia)). lia. }
+  split; [|exact Hfloor].
+  destruct (the_plain_machine_reaches_the_mixing_wall s M) as (R & Hr & Hin).
+  destruct (answers_below_are_held (S (S s)) M R (wall s M) Hr Hin N ltac:(lia) Hhi) as (M' & R' & HM' & Hr' & Hin').
+  pose proof (Hfloor M' R' (prun_run _ _ _ Hr') (span_in _ _ Hin')) as H.
+  assert (E : M' = M) by lia. subst M'. exists R'. split; assumption.
+Qed.
+
+(* With at most M erasures, since a wall never comes back. *)
+Theorem machine_wall_with_at_most_M_erasures : forall s M M' R N, M' <= M ->
+  run (S (S s)) M' R -> span R (e N) -> N <= wall s M.
+Proof.
+  intros s M M' R N H Hr Hs. pose proof (no_register_holds_an_answer_past_the_mixing_wall s M' R N Hr Hs).
+  pose proof (wall_le s M' M H). lia.
+Qed.
+
+(* ---------- the same for the game ---------- *)
+
+(* The game's wall is exact too: every run is a play. *)
+Theorem the_mixing_game_wall_is_exact : forall s M,
+  (exists X, play s M X /\ whole X (wall s M)) /\
+  (forall X N, play s M X -> whole X N -> N <= wall s M).
+Proof.
+  intros s M. split.
+  - destruct (the_mixing_wall_is_reached s M) as (R & Hr & Hin). exists (canon R).
+    split; [exact (proj1 (run_play s M R Hr))|]. unfold whole. apply span_canon. apply span_in. exact Hin.
+  - intros X N. apply no_whole_answer_past_the_mixing_wall.
+Qed.
+
+Theorem mixing_wall_with_at_most_M_marks : forall s M M' X N, M' <= M ->
+  play s M' X -> whole X N -> N <= wall s M.
+Proof.
+  intros s M M' X N H Hp Hw. pose proof (no_whole_answer_past_the_mixing_wall s M' X N Hp Hw).
+  pose proof (wall_le s M' M H). lia.
+Qed.
+
+Theorem a_cruder_ceiling_for_the_game : forall s M X N, play s M X -> whole X N ->
+  N <= (M + 1) * 2 ^ S (S s) - 1.
+Proof.
+  intros s M X N Hp Hw. pose proof (no_whole_answer_past_the_mixing_wall s M X N Hp Hw) as H.
+  pose proof (pow2_pos s). rewrite !pow2_S. destruct M as [|M']; unfold wall in H; lia.
+Qed.
+
+(* The other half of what a query is: over a part that makes answer k - 1 whole, or with k = 1, swapping a
+   vector u for u plus answer k is a query at k. *)
+Lemma a_swap_is_a_query : forall W u k, 1 <= k -> gate W k ->
+  query_at k (ins u W) (ins (N.lxor u (e k)) W).
+Proof.
+  intros W u k Hk Hg. unfold query_at. split; [exact Hk|]. split; [apply same_query|].
+  intro Hk2. destruct Hg as [E|Hg]; [lia|]. unfold whole. split; apply sub_ins; exact Hg.
 Qed.
 
 (* ---------- one register, and every number of registers ---------- *)
@@ -3472,9 +3619,18 @@ Print Assumptions marks_needed_to_hold_an_answer.
 Print Assumptions no_register_holds_an_answer_past_the_mixing_wall.
 Print Assumptions machine_wall_with_erasures.
 Print Assumptions machine_wall_without_an_erasure.
-Print Assumptions ten_moves_reach_the_wall_with_two_registers.
+Print Assumptions the_plain_machine_reaches_the_mixing_wall.
 Print Assumptions the_mixing_wall_is_reached.
+Print Assumptions the_mixing_wall_is_exact_for_the_plain_machine.
 Print Assumptions the_mixing_wall_is_exact.
+Print Assumptions answers_up_to_the_first_wall_cost_no_erasure.
+Print Assumptions the_marks_a_chain_costs.
+Print Assumptions machine_wall_with_at_most_M_erasures.
+Print Assumptions the_mixing_game_wall_is_exact.
+Print Assumptions mixing_wall_with_at_most_M_marks.
+Print Assumptions a_cruder_ceiling_for_the_game.
+Print Assumptions a_swap_is_a_query.
 Print Assumptions one_register_holds_only_the_first_answer.
 Print Assumptions with_nothing_erased_the_wall_is_bennetts.
 Print Assumptions a_cruder_ceiling_for_every_number_of_registers.
+Print Assumptions ten_moves_reach_the_wall_with_two_registers.
