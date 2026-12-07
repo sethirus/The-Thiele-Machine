@@ -14449,19 +14449,20 @@ finite, so for any pennies, marks and ticks you name, trying every game either f
 a play or shows there’s none.
     One question about the tree had its answer waiting. With no marks and the
 least room, how many ticks does reaching and tidying take? Balagopal Komarath,
-Jayalal Sarma and Saurabh Sawlani showed in 2016 that it’s far fewer than had
-been thought, though their bound still outgrows every fixed power of the tree’s size,
-and they put first on their list of open problems whether a fixed power is enough. It
-is. The play that shows it is the one you’ve already walked through, Chan and his
-coauthors’ walk down the right-hand edge, and all that’s left is to count its ticks.
+Jayalal Sarma and Saurabh Sawlani showed, in a paper posted in 2016 and printed
+in 2018, that it’s far fewer than had been thought, though their bound still outgrows
+every fixed power of the tree’s size, and they put first on their list of open problems
+whether a fixed power is enough. It is. The play that shows it is the one you’ve
+already walked through, Chan and his coauthors’ walk down the right-hand edge,
+and all that’s left is to count its ticks.
     Every left-hand branch is done once going in and undone once coming out, and
 undoing takes as many ticks as doing. So does the bottom tree. The edge is climbed
 once. So a tree costs twice each of its branches, twice its bottom tree, and the climb.
 The climb is the one from before. To leave one penny on the top square of an edge,
-find the biggest power of two that’s short of the top, leave a penny alone on that
 370   22 Time, space and the toll
 
 
+               find the biggest power of two that’s short of the top, leave a penny alone on that
                square, do what’s left of the edge from there in the same manner, and then take
                the first penny back by running its moves backwards. One square is one tick. Two
                squares are 3 ticks, three are 7, four are 9. An edge of 2, 4 or 8 squares is three
@@ -14501,10 +14502,10 @@ find the biggest power of two that’s short of the top, leave a penny alone on 
                the count is over half a million and the extra is 2 ticks. Worked out height by height,
                the number creeps from 3.2881 to 3.2899 and stops. So up to height 133 the play
                takes fewer than 3.29 · 3h ticks. Set that against the size of the tree. A tree of height
-               h has N = 2h+1 − 1 nodes, so N + 1 is 2h+1 . Two to the power 1.585 is a shade over
                                                            22.13 Where the toll comes from the job   371
 
 
+h has N = 2h+1 − 1 nodes, so N + 1 is 2h+1 . Two to the power 1.585 is a shade over
 three, so ( N + 1)1.585 is more than 3h+1 , which is 3 · 3h . And 3.29 is less than 1.1
 times 3. So with no marks, in the least room there is, a tree of N nodes is reached
 and tidied in fewer than 1.1 ( N + 1)1.585 ticks at every height up to 133.
