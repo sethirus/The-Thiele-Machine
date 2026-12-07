@@ -4751,10 +4751,11 @@ q = 1 and at most S − max(1, q − 1 − M ) for q ≥ 2. Clumps are not empty
                                                    i=2
                                                                         2
 
-Remark 25.51. This is the count of Theorem 25.32, the strip’s wall at Turing’s pace, and there
-it is reached. On a tree it is a floor only, because a clump is a piece of the tree and cannot be
-any size. Write F (h, S) for the fewest marks at 2N − S ticks. Searches of the whole game run
-while writing give F (h, h + 2) = 0, 1, 5, 13, 27 for h = 2, . . . , 6, the rows F (5, S) = 13, 9, 5, 3, 2, 1, 0
+Remark 25.51. This is the count of Theorem 25.32, the strip’s wall at Turing’s pace, and there it is
+reached. The proposition is proved in Coq, by the clumps, in monograph/checks/ch22_toll.v.
+On a tree it is a floor only, because a clump is a piece of the tree and cannot be any size.
+Write F (h, S) for the fewest marks at 2N − S ticks. Searches of the whole game run while
+writing give F (h, h + 2) = 0, 1, 5, 13, 27 for h = 2, . . . , 6, the rows F (5, S) = 13, 9, 5, 3, 2, 1, 0
 for S = 7, . . . , 13 and F (6, S) = 27, 20, 14, 11, 9, 8, 7, 5, 3, 1, 0 for S = 8, . . . , 18, and so the least
 room for the fastest pace with no marks: 4, 6, 8, 13, 18 for h = 2, . . . , 6, where the count alone
 would allow 4, 5, 8, 11, 16. A search over clumps, which by the argument above loses no play,
@@ -4778,16 +4779,15 @@ the floor of room and the floor of time come from a search of the whole game, on
 up to exchanging the two children of a node for the trees. The check beside the chapter repeats
 it for trees to height 5, triangles to height 5 and squares to side 5, and confirms (i) and (ii) of
 Theorem 25.45 on them, (iii) for trees to height 5 and for the clean finish on triangles to height
-4, and Proposition 25.42 on forty graphs drawn at random; larger searches run while writing
 
                                                       85
-gave the rows for height 6. The check also proves Proposition 25.42(i)–(iii) in Coq for every
+4, and Proposition 25.42 on forty graphs drawn at random; larger searches run while writing
+gave the rows for height 6. The check also proves Proposition 25.42(i)–(iii) in Coq for every
 graph, and the floor of Theorem 25.45(i) for the tree Th at every height, there by keeping one
 fact true of every board a play with h + 1 pennies can reach: either some path from the root
 down to a leaf holds no penny, or the board is full and lifting any one penny opens such a path.
 No formula is offered here for the fewest ticks between the two floors; with no marks and the
 least room Theorem 25.46 puts it between 2N − 1 and about 1.1 N log2 3 .
-
 Proposition 25.54 (The butterfly in rounded arithmetic). [shown] Let fl round to p ≥ 3 leading
 binary digits, ties to the even neighbour, and let B(a, b) = (fl(a + b), fl(a − b)) on pairs of positive
 numbers with exactly p digits, a with its leading digit in place e and b with its leading digit in
@@ -4823,7 +4823,6 @@ nothing and p − 1 bits according to the numbers that meet in it, and nothing a
 butterflies are written as in (iii).
 
 Argued in Chapter 22 of the book.
-
 Proposition 25.56 (A job read once, in fixed room). [shown] A one-pass machine with W
 states for inputs of n bits is a start state q0 and, for each t = 1, . . . , n, two maps ft,0 , ft,1 from
 the W states to themselves; on x1 . . . xn it ends in fn,xn ◦ · · · ◦ f1,x1 (q0 ), and it computes a

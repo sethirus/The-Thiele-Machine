@@ -28,7 +28,7 @@ NOT_YET_CLOSED = {
     "T23": "the butterfly in floats is argued and counted, not proved in Coq",
     "T25": "Coq stops at height 133 and uses 4 where the claim says 3.29",
     "T26": "the cost of the last penny is argued and rests on a searched base case",
-    "T27": "the tree's wall at the fastest pace is argued, and its numbers are searched",
+    "T27": "the pennies and marks at the fastest pace come from a search Coq has not checked",
     "T30": "the mixing machine's clock is searched for two, three and four registers, and open beyond",
 }
 

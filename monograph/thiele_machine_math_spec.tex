@@ -5216,7 +5216,7 @@ $q=1$ and at most $S-\max(1,q-1-M)$ for $q\ge2$. Clumps are not empty, so adding
 
 \begin{remark}\label{spec:tree-pace-reading}
 This is the count of Theorem~\ref{spec:pacewall}, the strip's wall at Turing's pace, and there it is
-reached. On a tree it is a floor only, because a clump is a piece of the tree and cannot be any size.
+reached. The proposition is proved in Coq, by the clumps, in \texttt{monograph/checks/ch22\_toll.v}. On a tree it is a floor only, because a clump is a piece of the tree and cannot be any size.
 Write $F(h,S)$ for the fewest marks at $2N-S$ ticks. Searches of the whole game run while writing give
 $F(h,h+2)=0,1,5,13,27$ for $h=2,\dots,6$, the rows $F(5,S)=13,9,5,3,2,1,0$ for $S=7,\dots,13$ and
 $F(6,S)=27,20,14,11,9,8,7,5,3,1,0$ for $S=8,\dots,18$, and so the least room for the fastest pace with no

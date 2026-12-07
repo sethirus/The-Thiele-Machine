@@ -6644,6 +6644,663 @@ Proof.
     rewrite d1, d2, d3, d4 in H. specialize (H ltac:(lia)). lia.
 Qed.
 
+(* ------------------------------------------------------------------ *)
+(* Part 23. The wall at the fastest pace, on a tree.                   *)
+(* A play on the tree of Part 20 that places every node once, with sp  *)
+(* pennies and M marks, has  2 N <= sp (sp + 1) + 2 (sp - 1) M  for    *)
+(* the N = 2^(h+1) - 1 nodes of the tree.  By Part 19 every play that  *)
+(* reaches the root in 2 N - sp ticks is such a play.  The proof cuts  *)
+(* the tree into clumps.  A head is the root, or a node above the      *)
+(* leaves that is never lifted free; its clump is the head and the     *)
+(* nodes below it down to the next heads.  When a head is placed its   *)
+(* clump is down, and so are the heads placed before it and not yet    *)
+(* lifted for a mark, and a penny outside the clump if there is such   *)
+(* a head.  Adding up the room that leaves the clumps gives the wall.  *)
+(* ------------------------------------------------------------------ *)
+
+(* [when f ms]: how many moves go by before the first one that f picks
+   out, or the length of the play if f picks none. *)
+Fixpoint when (f : move -> bool) (ms : list move) : nat :=
+  match ms with
+  | [] => 0
+  | m :: ms' => if f m then 0 else S (when f ms')
+  end.
+
+Lemma when_early : forall f a b, existsb f a = true -> when f (a ++ b) < length a.
+Proof.
+  intros f a b; induction a as [|m a IH]; simpl; [discriminate|].
+  destruct (f m); simpl; [lia|]. intros H; specialize (IH H); lia.
+Qed.
+
+Lemma when_late : forall f a b, existsb f a = false -> when f (a ++ b) = length a + when f b.
+Proof.
+  intros f a b; induction a as [|m a IH]; simpl; [reflexivity|].
+  destruct (f m); simpl; [discriminate|]. intros H; rewrite (IH H); reflexivity.
+Qed.
+
+Lemma when_here : forall f a m b, f m = true -> when f (a ++ m :: b) <= length a.
+Proof. intros f a m b H; induction a as [|k a IH]; simpl; [rewrite H; lia|destruct (f k); lia]. Qed.
+
+Lemma when_elsewhere : forall f a m b, f m = false -> when f (a ++ m :: b) <> length a.
+Proof. intros f a m b H; induction a as [|k a IH]; simpl; [rewrite H; lia|destruct (f k); lia]. Qed.
+
+(* The move that places v, and the moves that lift it. *)
+Definition places (v : nat) (m : move) : bool :=
+  match m with Place k => k =? v | _ => false end.
+
+Definition lifts (v : nat) (m : move) : bool :=
+  match m with Place _ => false | Unplace k => k =? v | Merge k => k =? v end.
+
+Lemma placed_places : forall v ms, existsb (places v) ms = true <-> In v (placed ms).
+Proof.
+  intros v ms; induction ms as [|m ms IH]; simpl; [split; [discriminate|tauto]|].
+  destruct m as [k|k|k]; simpl; [|exact IH|exact IH].
+  rewrite orb_true_iff, Nat.eqb_eq, IH; tauto.
+Qed.
+
+Lemma placed_split : forall v ms, In v (placed ms) -> exists a b, ms = a ++ Place v :: b.
+Proof.
+  intros v ms; induction ms as [|m ms IH]; simpl; [tauto|].
+  assert (Hrest : In v (placed ms) -> exists a b, m :: ms = a ++ Place v :: b).
+  { intros H; destruct (IH H) as [a [b ->]]; exists (m :: a), b; reflexivity. }
+  destruct m as [k|k|k]; simpl; [|exact Hrest|exact Hrest].
+  intros [->|H]; [exists [], ms; reflexivity|exact (Hrest H)].
+Qed.
+
+(* The nodes lifted for a mark, in the order of the play. *)
+Fixpoint marked (ms : list move) : list nat :=
+  match ms with
+  | [] => []
+  | Merge v :: ms' => v :: marked ms'
+  | _ :: ms' => marked ms'
+  end.
+
+Lemma marked_in : forall v ms, In (Merge v) ms -> In v (marked ms).
+Proof.
+  intros v ms; induction ms as [|m ms IH]; simpl; [tauto|].
+  intros [->|H]; [left; reflexivity|]. destruct m; simpl; auto.
+Qed.
+
+(* Two lists joined without a repeat share nothing, and two lists that
+   share nothing and have no repeats join without one. *)
+Lemma nodup_app_apart : forall (l1 l2 : list nat) x, NoDup (l1 ++ l2) -> In x l1 -> In x l2 -> False.
+Proof.
+  induction l1 as [|y l1 IH]; simpl; intros l2 x H Hx1 Hx2; [assumption|].
+  inversion H as [|? ? Hy Hrest]; subst.
+  destruct Hx1 as [->|Hx1]; [apply Hy, in_or_app; right; assumption|eapply IH; eassumption].
+Qed.
+
+Lemma nodup_app_join : forall (l1 l2 : list nat), NoDup l1 -> NoDup l2 ->
+  (forall x, In x l1 -> In x l2 -> False) -> NoDup (l1 ++ l2).
+Proof.
+  intros l1 l2 H1 H2; induction H1 as [|y l1 Hy H1 IH]; simpl; intros Hd; [assumption|].
+  constructor.
+  - intros Hin; apply in_app_or in Hin as [Hin|Hin]; [contradiction|apply (Hd y); auto].
+  - apply IH; intros x Hx; apply Hd; auto.
+Qed.
+
+(* The members of l that f picks out: those g picks out too, and the rest. *)
+Lemma filter_two_ways : forall (f g : nat -> bool) l,
+  length (filter f l) =
+  length (filter (fun v => f v && g v) l) + length (filter (fun v => f v && negb (g v)) l).
+Proof.
+  intros f g l; induction l as [|v l IH]; simpl; [reflexivity|].
+  destruct (f v), (g v); simpl; lia.
+Qed.
+
+(* A sum grows when no term shrinks and one term grows. *)
+Lemma sum_bump : forall (g g' : nat -> nat) y l, In y l -> (forall x, g x <= g' x) -> g y < g' y ->
+  list_sum (map g l) < list_sum (map g' l).
+Proof.
+  intros g g' y l; induction l as [|x l IH]; simpl; intros Hin Hle Hlt; [destruct Hin|].
+  assert (Hrest : list_sum (map g l) <= list_sum (map g' l)).
+  { clear -Hle; induction l as [|z l IH]; simpl; [lia|]. specialize (Hle z); lia. }
+  destruct Hin as [->|Hin]; [lia|]. specialize (IH Hin Hle Hlt). specialize (Hle x). lia.
+Qed.
+
+(* If f sends every member of L into hs, the shares of the members of hs
+   add up to at least the length of L. *)
+Lemma shares_add_up : forall (f : nat -> nat) (hs L : list nat),
+  (forall v, In v L -> In (f v) hs) ->
+  length L <= list_sum (map (fun x => length (filter (fun v => f v =? x) L)) hs).
+Proof.
+  intros f hs; induction L as [|v L IH]; intros H; [simpl; lia|].
+  specialize (IH (fun u Hu => H u (or_intror Hu))).
+  pose proof (sum_bump (fun x => length (filter (fun u => f u =? x) L))
+                       (fun x => length (filter (fun u => f u =? x) (v :: L))) (f v) hs
+                       (H v (or_introl eq_refl))) as Hb.
+  cbv beta in Hb. simpl length at 1.
+  assert (H1 : forall x, length (filter (fun u => f u =? x) L) <=
+                         length (filter (fun u => f u =? x) (v :: L)))
+    by (intros x; simpl; destruct (f v =? x); simpl; lia).
+  assert (H2 : length (filter (fun u => f u =? f v) L) <
+               length (filter (fun u => f u =? f v) (v :: L)))
+    by (simpl; rewrite Nat.eqb_refl; simpl; lia).
+  specialize (Hb H1 H2). lia.
+Qed.
+
+(* The smaller of s - 1 and k, added up for k from 1 to d: the most the
+   clumps of d heads can hold when the k-th of them from the last has at
+   most that many nodes. *)
+Fixpoint clump_room (s d : nat) : nat :=
+  match d with
+  | 0 => 0
+  | S d' => Nat.min (s - 1) d + clump_room s d'
+  end.
+
+Lemma clump_room_low : forall s d, d <= s - 1 -> 2 * clump_room s d = d * (d + 1).
+Proof.
+  intros s; induction d as [|d IH]; intros Hd; [reflexivity|].
+  cbn [clump_room]. rewrite Nat.min_r by lia. specialize (IH ltac:(lia)). nia.
+Qed.
+
+Lemma clump_room_high : forall s m, 2 * clump_room s (s - 1 + m) = (s - 1) * s + 2 * m * (s - 1).
+Proof.
+  intros s; induction m as [|m IH].
+  - rewrite Nat.add_0_r, clump_room_low by lia. nia.
+  - replace (s - 1 + S m) with (S (s - 1 + m)) by lia.
+    cbn [clump_room]. rewrite Nat.min_l by lia. nia.
+Qed.
+
+Section OncePlaced.
+
+Variable preds : nat -> list nat.
+
+(* The marks of a play are its lifts for a mark. *)
+Lemma gplay_marked : forall sp C ms M C', gplay preds sp C ms M C' -> length (marked ms) = M.
+Proof.
+  intros sp C ms M C' H; induction H as [C|C m C1 w ms M C2 Hm Hp IH]; [reflexivity|].
+  destruct Hm; simpl; rewrite IH; reflexivity.
+Qed.
+
+(* A node that is placed is not a source. *)
+Lemma placed_stored : forall sp C ms M C' v, gplay preds sp C ms M C' ->
+  In v (placed ms) -> preds v <> [].
+Proof.
+  intros sp C ms M C' v H; induction H as [C|C m C1 w ms M C2 Hm Hp IH]; simpl; [tauto|].
+  destruct Hm; simpl; auto. intros [<-|Hin]; auto.
+Qed.
+
+(* The board a node is placed on: there is room, and what the node is
+   worked out from is held. *)
+Lemma gplay_at_place : forall sp C a x b M C', gplay preds sp C (a ++ Place x :: b) M C' ->
+  exists Ma Ca, gplay preds sp C a Ma Ca /\ Ma <= M /\ length Ca < sp /\
+    forall u, In u (preds x) -> covered preds Ca u.
+Proof.
+  intros sp C a x b M C' H.
+  destruct (gplay_split preds _ _ _ _ _ _ H) as [M1 [M2 [C1 [Ha [Hb HM]]]]].
+  inversion Hb as [|? ? ? ? ? ? ? Hstep Hrest]; subst.
+  inversion Hstep; subst. exists M1, C1; repeat split; [assumption|lia|assumption|assumption].
+Qed.
+
+(* The board a node is lifted free from: the node is down, and what it
+   is worked out from is held. *)
+Lemma gplay_at_unplace : forall sp C a x b M C', gplay preds sp C (a ++ Unplace x :: b) M C' ->
+  exists Ma Ca, gplay preds sp C a Ma Ca /\ In x Ca /\
+    forall u, In u (preds x) -> covered preds Ca u.
+Proof.
+  intros sp C a x b M C' H.
+  destruct (gplay_split preds _ _ _ _ _ _ H) as [M1 [M2 [C1 [Ha [Hb HM]]]]].
+  inversion Hb as [|? ? ? ? ? ? ? Hstep Hrest]; subst.
+  inversion Hstep; subst. exists M1, C1; repeat split; assumption.
+Qed.
+
+(* A penny that is down or is put down, and is not lifted, is down at the end. *)
+Lemma gplay_stays : forall sp C ms M C' v, gplay preds sp C ms M C' ->
+  In v C \/ In v (placed ms) -> existsb (lifts v) ms = false -> In v C'.
+Proof.
+  intros sp C ms M C' v H; induction H as [C|C m C1 w ms M C2 Hm Hp IH]; simpl.
+  - intros [H|[]] _; assumption.
+  - intros Hin Hl. apply orb_false_iff in Hl as [Hl1 Hl2]. apply IH; [|assumption].
+    destruct Hm as [C x Hns Hn Hcov Hlen|C x Hx Hcov|C x Hx Hex]; simpl in *.
+    + destruct Hin as [Hin|[->|Hin]]; [left; right; assumption|left; left; reflexivity|right; assumption].
+    + apply Nat.eqb_neq in Hl1.
+      destruct Hin as [Hin|Hin]; [left; apply in_del; split; [assumption|congruence]|right; assumption].
+    + apply Nat.eqb_neq in Hl1.
+      destruct Hin as [Hin|Hin]; [left; apply in_del; split; [assumption|congruence]|right; assumption].
+Qed.
+
+(* In a play from the empty board that places nothing twice, a penny is
+   down just when its node has been placed and not yet lifted. *)
+Lemma gplay_down_iff : forall sp a Ma Ca v, gplay preds sp [] a Ma Ca -> NoDup (placed a) ->
+  (In v Ca <-> existsb (places v) a = true /\ existsb (lifts v) a = false).
+Proof.
+  intros sp a Ma Ca v H Hnd; split.
+  - intros Hin; split.
+    + apply placed_places. destruct (gplay_held preds _ _ _ _ _ _ H Hin) as [[]|[Hp _]]; exact Hp.
+    + destruct (existsb (lifts v) a) eqn:E; [exfalso|reflexivity].
+      apply existsb_exists in E as [m [Hm Hl]]. apply in_split in Hm as [a1 [a2 ->]].
+      destruct (gplay_split preds _ _ _ _ _ _ H) as [M1 [M2 [C1 [H1 [H2 _]]]]].
+      inversion H2 as [|? ? C2 ? ? ? ? Hstep Hrest]; subst.
+      assert (Hv : In v C1 /\ ~ In v C2 /\ placed (m :: a2) = placed a2).
+      { destruct Hstep; simpl in Hl; try discriminate; apply Nat.eqb_eq in Hl; subst;
+          (split; [assumption|split; [rewrite in_del; tauto|reflexivity]]). }
+      destruct Hv as [Hv1 [Hv2 Hv3]].
+      destruct (gplay_held preds _ _ _ _ _ _ H1 Hv1) as [[]|[Hp1 _]].
+      destruct (gplay_held preds _ _ _ _ _ _ Hrest Hin) as [Hc|[Hp2 _]]; [contradiction|].
+      rewrite placed_app, Hv3 in Hnd. exact (nodup_app_apart _ _ v Hnd Hp1 Hp2).
+  - intros [Hp Hl]. eapply gplay_stays; [exact H|right; apply placed_places; exact Hp|exact Hl].
+Qed.
+
+(* A node is needed by whatever needs a node worked out from it. *)
+Lemma needs_down : forall a b c, needs preds a b -> In c (preds b) -> preds c <> [] ->
+  needs preds a c.
+Proof.
+  intros a b c H; induction H as [v Hv|v u w Hu Hn IH]; intros Hc Hs.
+  - eapply needs_step; [exact Hc|apply needs_self; exact Hs].
+  - eapply needs_step; [exact Hu|apply IH; assumption].
+Qed.
+
+End OncePlaced.
+
+(* Half of a number that is at least two. *)
+Lemma half_less : forall v, 2 <= v -> 1 <= v / 2 < v.
+Proof. intros v Hv; destruct (proj1 (half_is v (v / 2)) eq_refl) as [E|E]; lia. Qed.
+
+(* The node above a node of the tree that is not the root. *)
+Lemma node_above : forall h v, 1 <= v < 2 ^ S h -> v <> 1 ->
+  1 <= v / 2 < 2 ^ h /\ 1 <= v / 2 < 2 ^ S h /\ v / 2 < v /\
+  (v = 2 * (v / 2) \/ v = 2 * (v / 2) + 1).
+Proof.
+  intros h v Hv Hne; rewrite Nat.pow_succ_r' in *.
+  destruct (proj1 (half_is v (v / 2)) eq_refl) as [E|E]; lia.
+Qed.
+
+(* The root of the tree needs every node of it. *)
+Lemma the_root_needs_every_node : forall h w, 1 <= w < 2 ^ S h -> needs (tpreds h) 1 w.
+Proof.
+  intros h; induction w as [w IH] using lt_wf_ind; intros Hw.
+  destruct (Nat.eq_dec w 1) as [->|Hne]; [apply needs_self, tpreds_stored; exact Hw|].
+  destruct (node_above h w Hw Hne) as (Hu & Hs & Hlt & Hkid).
+  apply needs_down with (b := w / 2); [apply IH; [exact Hlt|exact Hs]| |apply tpreds_stored; exact Hw].
+  destruct (tpreds_cases h (w / 2) (tpreds_stored h _ Hs)) as [_ [[_ ->]|[Hge _]]]; [cbn [In]; lia|lia].
+Qed.
+
+Section TreePace.
+
+Variables h sp M : nat.
+Variable ms : list move.
+Variable Cend : list nat.
+
+Local Arguments Nat.mul : simpl never.
+Local Arguments Nat.pow : simpl never.
+Local Arguments Nat.div : simpl never.
+
+(* A play on the tree that places every node, and none twice. *)
+Hypothesis play_ok : gplay (tpreds h) sp [] ms M Cend.
+Hypothesis placed_once : NoDup (placed ms).
+Hypothesis placed_all : forall v, 1 <= v < 2 ^ S h -> In v (placed ms).
+
+(* The tick at which v is placed, and the tick at which it is lifted:
+   the length of the play if it never is. *)
+Definition put_at (v : nat) : nat := when (places v) ms.
+Definition off_at (v : nat) : nat := when (lifts v) ms.
+
+Lemma placed_in_tree : forall v, In v (placed ms) -> 1 <= v < 2 ^ S h.
+Proof.
+  intros v Hv. apply (tpreds_cases h v). exact (placed_stored _ _ _ _ _ _ v play_ok Hv).
+Qed.
+
+(* The board after the moves a holds v just when v was placed among
+   them and is lifted later or never. *)
+Lemma down_between : forall a b Ma Ca v, ms = a ++ b -> gplay (tpreds h) sp [] a Ma Ca ->
+  (In v Ca <-> put_at v < length a /\ length a <= off_at v).
+Proof.
+  intros a b Ma Ca v E Ha.
+  assert (Hnd : NoDup (placed a)).
+  { pose proof placed_once as H. rewrite E, placed_app in H. exact (NoDup_app_remove_r _ _ H). }
+  rewrite (gplay_down_iff _ _ _ _ _ v Ha Hnd). unfold put_at, off_at; rewrite E. split.
+  - intros [Hp Hl]. pose proof (when_early _ a b Hp). pose proof (when_late _ a b Hl). lia.
+  - intros [Hp Hl]. split.
+    + destruct (existsb (places v) a) eqn:E1; [reflexivity|]. pose proof (when_late _ a b E1). lia.
+    + destruct (existsb (lifts v) a) eqn:E2; [|reflexivity]. pose proof (when_early _ a b E2). lia.
+Qed.
+
+Lemma put_at_place : forall a x b, ms = a ++ Place x :: b -> put_at x = length a.
+Proof.
+  intros a x b E. unfold put_at. rewrite E.
+  assert (Hx : existsb (places x) a = false).
+  { destruct (existsb (places x) a) eqn:E1; [exfalso|reflexivity]. apply placed_places in E1.
+    pose proof placed_once as H. rewrite E, placed_app in H. simpl in H.
+    exact (nodup_app_apart _ _ x H E1 (or_introl eq_refl)). }
+  rewrite (when_late _ _ _ Hx). simpl. rewrite Nat.eqb_refl. lia.
+Qed.
+
+Lemma put_at_early : forall a b y, ms = a ++ b -> In y (placed a) -> put_at y < length a.
+Proof. intros a b y E H; unfold put_at; rewrite E; apply when_early, placed_places; exact H. Qed.
+
+(* A node is placed before the node above it, and is down then. *)
+Lemma below_goes_first : forall v, 2 <= v < 2 ^ S h ->
+  put_at v < put_at (v / 2) /\ put_at (v / 2) <= off_at v.
+Proof.
+  intros v Hv.
+  destruct (node_above h v ltac:(lia) ltac:(lia)) as (Hu & Hs & Hlt & Hkid).
+  destruct (placed_split _ _ (placed_all (v / 2) Hs)) as [a [b E]].
+  pose proof play_ok as P. rewrite E in P.
+  destruct (gplay_at_place _ _ _ _ _ _ _ _ P) as [Ma [Ca [Ha [_ [_ Hcov]]]]].
+  assert (Hin : In v Ca).
+  { destruct (tpreds_cases h _ (tpreds_stored h _ Hs)) as [_ [[_ Ep]|[Hge _]]]; [|lia].
+    destruct (Hcov v) as [Hc|Hc]; [rewrite Ep; cbn [In]; lia| |exact Hc].
+    exfalso; revert Hc; apply tpreds_stored; lia. }
+  rewrite (put_at_place _ _ _ E). apply (down_between a _ Ma Ca v E Ha) in Hin. lia.
+Qed.
+
+(* A node lifted free is lifted before the nodes just below it. *)
+Lemma lifted_free_goes_first : forall v, 2 <= v < 2 ^ S h -> In (Unplace (v / 2)) ms ->
+  off_at (v / 2) < off_at v.
+Proof.
+  intros v Hv Hfree.
+  destruct (node_above h v ltac:(lia) ltac:(lia)) as (Hu & Hs & Hlt & Hkid).
+  apply in_split in Hfree as [a [b E]].
+  pose proof play_ok as P. rewrite E in P.
+  destruct (gplay_at_unplace _ _ _ _ _ _ _ _ P) as [Ma [Ca [Ha [Hup Hcov]]]].
+  assert (Hin : In v Ca).
+  { destruct (tpreds_cases h _ (tpreds_stored h _ Hs)) as [_ [[_ Ep]|[Hge _]]]; [|lia].
+    destruct (Hcov v) as [Hc|Hc]; [rewrite Ep; cbn [In]; lia| |exact Hc].
+    exfalso; revert Hc; apply tpreds_stored; lia. }
+  apply (down_between a _ Ma Ca _ E Ha) in Hup. apply (down_between a _ Ma Ca _ E Ha) in Hin.
+  assert (H1 : off_at (v / 2) <= length a).
+  { unfold off_at; rewrite E; apply when_here; simpl; apply Nat.eqb_refl. }
+  assert (H2 : off_at v <> length a).
+  { unfold off_at; rewrite E; apply when_elsewhere; simpl; apply Nat.eqb_neq; lia. }
+  lia.
+Qed.
+
+(* The root is the last node placed. *)
+Lemma the_root_goes_last : forall v, 1 <= v < 2 ^ S h -> put_at v <= put_at 1.
+Proof.
+  induction v as [v IH] using lt_wf_ind; intros Hv.
+  destruct (Nat.eq_dec v 1) as [->|Hne]; [lia|].
+  destruct (node_above h v Hv Hne) as (_ & Hs & Hlt & _).
+  destruct (below_goes_first v ltac:(lia)) as [H1 _].
+  specialize (IH (v / 2) Hlt Hs). lia.
+Qed.
+
+(* Whether the play lifts v free. *)
+Definition freed (v : nat) : bool :=
+  existsb (fun m => match m with Unplace k => k =? v | _ => false end) ms.
+
+Lemma freed_spec : forall v, freed v = true <-> In (Unplace v) ms.
+Proof.
+  intros v; unfold freed; rewrite existsb_exists; split.
+  - intros [m [Hm E]]. destruct m as [k|k|k]; try discriminate.
+    apply Nat.eqb_eq in E; rewrite <- E; exact Hm.
+  - intros H; exists (Unplace v); split; [exact H|apply Nat.eqb_refl].
+Qed.
+
+(* A head: the root, or a node above the leaves that is never lifted
+   free, so that it is lifted for a mark or not at all. *)
+Definition headb (v : nat) : bool := (v =? 1) || ((v <? 2 ^ h) && negb (freed v)).
+
+Lemma not_a_head : forall v, headb v = false -> v <> 1 /\ (v < 2 ^ h -> In (Unplace v) ms).
+Proof.
+  intros v H; unfold headb in H. apply orb_false_iff in H as [H1 H2]. apply Nat.eqb_neq in H1.
+  split; [exact H1|]. intros Hv. apply Nat.ltb_lt in Hv. rewrite Hv in H2. simpl in H2.
+  apply freed_spec. destruct (freed v); [reflexivity|discriminate].
+Qed.
+
+Lemma a_head_is_not_freed : forall v, headb v = true -> v <> 1 -> ~ In (Unplace v) ms.
+Proof.
+  intros v H Hne Hin. apply freed_spec in Hin. unfold headb in H. rewrite Hin in H.
+  apply Nat.eqb_neq in Hne. rewrite Hne, andb_false_r in H. discriminate.
+Qed.
+
+(* [top v]: the nearest head at or above v.  The clump of a head x is
+   the set of nodes v with top v = x. *)
+Fixpoint topf (k v : nat) : nat :=
+  match k with
+  | 0 => v
+  | S k' => if headb v then v else topf k' (v / 2)
+  end.
+
+Definition top (v : nat) : nat := topf v v.
+
+(* More fuel than the number of the node changes nothing. *)
+Lemma topf_fuel : forall k k' v, 1 <= v <= k -> v <= k' -> topf k v = topf k' v.
+Proof.
+  induction k as [|k IH]; intros k' v Hk Hk'; [lia|].
+  destruct k' as [|k']; [lia|]. simpl.
+  destruct (headb v) eqn:E; [reflexivity|].
+  destruct (not_a_head v E) as [Hne _]. pose proof (half_less v ltac:(lia)). apply IH; lia.
+Qed.
+
+Lemma top_head : forall v, headb v = true -> top v = v.
+Proof. intros v H; unfold top; destruct v; simpl; [reflexivity|rewrite H; reflexivity]. Qed.
+
+Lemma top_step : forall v, 1 <= v -> headb v = false -> top v = top (v / 2).
+Proof.
+  intros v Hv H; unfold top. destruct (not_a_head v H) as [Hne _].
+  pose proof (half_less v ltac:(lia)).
+  destruct v as [|n]; [lia|]. simpl. rewrite H. apply topf_fuel; lia.
+Qed.
+
+Lemma top_is_head : forall v, 1 <= v -> headb (top v) = true /\ 1 <= top v <= v.
+Proof.
+  induction v as [v IH] using lt_wf_ind; intros Hv.
+  destruct (headb v) eqn:E.
+  - rewrite (top_head v E). split; [exact E|lia].
+  - destruct (not_a_head v E) as [Hne _]. rewrite (top_step v Hv E).
+    pose proof (half_less v ltac:(lia)).
+    destruct (IH (v / 2) ltac:(lia) ltac:(lia)) as [H1 H2]. split; [exact H1|lia].
+Qed.
+
+(* When a head is placed its whole clump is down. *)
+Lemma a_clump_is_down : forall x v, 1 <= v < 2 ^ S h -> top v = x -> v <> x ->
+  put_at v < put_at x /\ put_at x <= off_at v.
+Proof.
+  intros x; induction v as [v IH] using lt_wf_ind; intros Hv Ht Hne.
+  destruct (headb v) eqn:E; [rewrite (top_head v E) in Ht; contradiction|].
+  destruct (not_a_head v E) as [H1 _].
+  rewrite (top_step v ltac:(lia) E) in Ht.
+  destruct (node_above h v Hv H1) as (Hu & Hs & Hlt & _).
+  destruct (below_goes_first v ltac:(lia)) as [Ha Hb].
+  destruct (Nat.eq_dec (v / 2) x) as [Ex|Ex]; [rewrite <- Ex; lia|].
+  destruct (IH (v / 2) Hlt Hs Ht Ex) as [Hc Hd].
+  destruct (headb (v / 2)) eqn:E2; [rewrite (top_head _ E2) in Ht; contradiction|].
+  destruct (not_a_head _ E2) as [_ Hfree].
+  pose proof (lifted_free_goes_first v ltac:(lia) (Hfree ltac:(lia))). lia.
+Qed.
+
+(* If a node outside the clump of x was placed before x, some penny
+   outside the clump is down when x is placed. *)
+Lemma a_penny_lies_outside : forall x, 1 <= x < 2 ^ S h ->
+  forall z, 1 <= z < 2 ^ S h -> put_at z < put_at x -> top z <> x ->
+  exists y, 1 <= y < 2 ^ S h /\ top y <> x /\ put_at y < put_at x /\ put_at x <= off_at y.
+Proof.
+  intros x Hx; induction z as [z IH] using lt_wf_ind; intros Hz Hp Ht.
+  destruct (Nat.eq_dec z 1) as [->|Hne]; [pose proof (the_root_goes_last x Hx); lia|].
+  destruct (node_above h z Hz Hne) as (Hu & Hs & Hhalf & _).
+  destruct (below_goes_first z ltac:(lia)) as [Ha Hb].
+  destruct (le_lt_dec (put_at x) (put_at (z / 2))) as [Hle|Hlt].
+  - exists z; repeat split; try lia; assumption.
+  - destruct (Nat.eq_dec (top (z / 2)) x) as [Ex|Ex].
+    + assert (Hne2 : z / 2 <> x) by (intros E; rewrite E in Hlt; lia).
+      destruct (a_clump_is_down x (z / 2) Hs Ex Hne2) as [_ Hd].
+      destruct (headb (z / 2)) eqn:E2; [rewrite (top_head _ E2) in Ex; contradiction|].
+      destruct (not_a_head _ E2) as [_ Hfree].
+      pose proof (lifted_free_goes_first z ltac:(lia) (Hfree ltac:(lia))).
+      exists z; repeat split; try lia; assumption.
+    + apply (IH (z / 2)); try lia; assumption.
+Qed.
+
+(* The number of nodes in the clump of x. *)
+Definition csize (x : nat) : nat := length (filter (fun v => top v =? x) (placed ms)).
+
+(* The count.  When the head x is placed, its clump is down but for x,
+   the heads placed before it are down but for those lifted for a mark,
+   and if there is such a head a penny lies outside the clump. *)
+Lemma a_head_has_this_much_room : forall a x b, ms = a ++ Place x :: b -> headb x = true ->
+  1 <= csize x /\ csize x <= sp /\
+  csize x + length (filter headb (placed a)) <= sp + M /\
+  (filter headb (placed a) <> [] -> csize x + 1 <= sp).
+Proof.
+  intros a x b E Hx.
+  pose proof play_ok as P. rewrite E in P.
+  destruct (gplay_at_place _ _ _ _ _ _ _ _ P) as [Ma [Ca [Ha [HMa [Hlen _]]]]].
+  pose proof (put_at_place _ _ _ E) as Epx.
+  assert (Hxin : In x (placed ms))
+    by (rewrite E, placed_app; apply in_or_app; right; left; reflexivity).
+  pose proof (placed_in_tree x Hxin) as Hxt.
+  assert (Hnda : NoDup (placed a)).
+  { pose proof placed_once as H. rewrite E, placed_app in H. exact (NoDup_app_remove_r _ _ H). }
+  assert (Hdown : forall y, put_at y < put_at x -> put_at x <= off_at y -> In y Ca).
+  { intros y H1 H2. apply (down_between a _ Ma Ca y E Ha). lia. }
+  set (K := filter (fun v => (top v =? x) && negb (v =? x)) (placed ms)).
+  assert (HK : forall v, In v K -> In v Ca /\ top v = x).
+  { intros v Hv. apply filter_In in Hv as [Hv1 Hv2]. apply andb_true_iff in Hv2 as [Hv2 Hv3].
+    apply Nat.eqb_eq in Hv2. apply negb_true_iff, Nat.eqb_neq in Hv3. split; [|exact Hv2].
+    destruct (a_clump_is_down x v (placed_in_tree v Hv1) Hv2 Hv3) as [H1 H2]. apply Hdown; assumption. }
+  assert (HKnd : NoDup K) by (apply NoDup_filter; exact placed_once).
+  assert (Hc : csize x <= S (length K)).
+  { change (S (length K)) with (length (x :: K)).
+    apply NoDup_incl_length; [apply NoDup_filter; exact placed_once|].
+    intros v Hv. apply filter_In in Hv as [Hv1 Hv2].
+    destruct (Nat.eq_dec v x) as [->|Hne]; [left; reflexivity|right].
+    apply filter_In; split; [exact Hv1|]. rewrite Hv2; simpl.
+    apply negb_true_iff, Nat.eqb_neq; exact Hne. }
+  assert (H1 : 1 <= csize x).
+  { assert (Hin : In x (filter (fun v => top v =? x) (placed ms)))
+      by (apply filter_In; split; [exact Hxin|rewrite (top_head x Hx); apply Nat.eqb_refl]).
+    unfold csize. destruct (filter (fun v => top v =? x) (placed ms)); [destruct Hin|simpl; lia]. }
+  set (Hd := filter (fun y => headb y && memb y Ca) (placed a)).
+  set (Hu := filter (fun y => headb y && negb (memb y Ca)) (placed a)).
+  assert (Hsplit : length (filter headb (placed a)) = length Hd + length Hu)
+    by exact (filter_two_ways headb (fun y => memb y Ca) (placed a)).
+  assert (HHu : length Hu <= Ma).
+  { rewrite <- (gplay_marked _ _ _ _ _ _ Ha). apply NoDup_incl_length; [apply NoDup_filter; exact Hnda|].
+    intros y Hy. apply filter_In in Hy as [Hy1 Hy2]. apply andb_true_iff in Hy2 as [Hy2 Hy3].
+    apply negb_true_iff, memb_false in Hy3.
+    destruct (existsb (lifts y) a) eqn:El.
+    - apply existsb_exists in El as [m [Hm Hl]].
+      destruct m as [k|k|k]; simpl in Hl; try discriminate; apply Nat.eqb_eq in Hl; rewrite Hl in Hm.
+      + exfalso. apply (a_head_is_not_freed y Hy2).
+        * intros ->. pose proof (put_at_early a _ 1 E Hy1). pose proof (the_root_goes_last x Hxt). lia.
+        * rewrite E; apply in_or_app; left; exact Hm.
+      + apply marked_in; exact Hm.
+    - exfalso; apply Hy3. eapply gplay_stays; [exact Ha|right; exact Hy1|exact El]. }
+  assert (HKH : length K + length Hd <= length Ca).
+  { rewrite <- app_length. apply NoDup_incl_length.
+    - apply nodup_app_join; [exact HKnd|apply NoDup_filter; exact Hnda|].
+      intros y Hy1 Hy2. apply HK in Hy1 as [_ Hy1]. apply filter_In in Hy2 as [Hy2 Hy3].
+      apply andb_true_iff in Hy3 as [Hy3 _]. rewrite (top_head y Hy3) in Hy1.
+      pose proof (put_at_early a _ y E Hy2). rewrite Hy1 in *. lia.
+    - intros y Hy. apply in_app_or in Hy as [Hy|Hy]; [apply HK; exact Hy|].
+      apply filter_In in Hy as [_ Hy]. apply andb_true_iff in Hy as [_ Hy].
+      apply memb_spec; exact Hy. }
+  repeat split; [exact H1|lia|lia|].
+  intros Hsome.
+  destruct (filter headb (placed a)) as [|z l] eqn:Ef; [contradiction|].
+  assert (Hz : In z (filter headb (placed a))) by (rewrite Ef; left; reflexivity).
+  apply filter_In in Hz as [Hz1 Hz2].
+  pose proof (put_at_early a _ z E Hz1) as Hz3.
+  assert (Hzt : 1 <= z < 2 ^ S h)
+    by (apply placed_in_tree; rewrite E, placed_app; apply in_or_app; left; exact Hz1).
+  assert (Hz4 : top z <> x) by (rewrite (top_head z Hz2); intros ->; lia).
+  destruct (a_penny_lies_outside x Hxt z Hzt ltac:(lia) Hz4) as [y [Hy1 [Hy2 [Hy3 Hy4]]]].
+  assert (HyK : length (y :: K) <= length Ca).
+  { apply NoDup_incl_length.
+    - constructor; [intros Hin; apply HK in Hin as [_ Hin]; contradiction|exact HKnd].
+    - intros v [<-|Hv]; [apply Hdown; assumption|apply HK; exact Hv]. }
+  simpl in HyK. lia.
+Qed.
+
+(* The clumps of the heads placed in the rest b of the play, added up.
+   The clump of the first head of the play has at most sp nodes, and the
+   clump of a head with i heads placed before it has at most the smaller
+   of sp - 1 and sp + M - i. *)
+Lemma the_clumps_add_up : forall b a, ms = a ++ b ->
+  list_sum (map csize (filter headb (placed b))) <=
+  match length (filter headb (placed a)) with
+  | 0 => sp + clump_room sp (sp + M - 1)
+  | S i => clump_room sp (sp + M - S i)
+  end.
+Proof.
+  induction b as [|m b IH]; intros a E.
+  - simpl. destruct (length (filter headb (placed a))); lia.
+  - assert (E' : ms = (a ++ [m]) ++ b) by (rewrite <- app_assoc; exact E).
+    specialize (IH (a ++ [m]) E'). rewrite placed_app, filter_app, app_length in IH.
+    destruct m as [x|x|x]; simpl in IH; simpl; rewrite ?Nat.add_0_r in IH; try exact IH.
+    destruct (headb x) eqn:Hx; simpl in IH; rewrite ?Nat.add_0_r in IH; [|exact IH].
+    destruct (a_head_has_this_much_room a x b E Hx) as [H1 [H2 [H3 H4]]].
+    simpl. destruct (length (filter headb (placed a))) as [|i] eqn:Ei.
+    + simpl in IH. lia.
+    + replace (S i + 1) with (S (S i)) in IH by lia.
+      assert (H5 : csize x + 1 <= sp).
+      { apply H4. intros En. rewrite En in Ei. discriminate. }
+      replace (sp + M - S i) with (S (sp + M - S (S i))) by lia.
+      cbn [clump_room]. lia.
+Qed.
+
+(* Every node lies in the clump of some head, so the clumps hold all
+   the nodes of the tree, and the count gives the wall. *)
+Lemma the_clumps_fill_the_wall : 2 * (2 ^ S h - 1) <= sp * (sp + 1) + 2 * (sp - 1) * M.
+Proof.
+  pose proof (the_clumps_add_up ms [] eq_refl) as Hsum. simpl in Hsum.
+  assert (Hto : forall v, In v (placed ms) -> In (top v) (filter headb (placed ms))).
+  { intros v Hv. pose proof (placed_in_tree v Hv) as Hvt.
+    destruct (top_is_head v ltac:(lia)) as [H1 H2].
+    apply filter_In; split; [apply placed_all; lia|exact H1]. }
+  pose proof (shares_add_up top (filter headb (placed ms)) (placed ms) Hto) as Hpart.
+  unfold csize in Hsum.
+  assert (Hn : 2 ^ S h - 1 <= length (placed ms)).
+  { rewrite <- (seq_length (2 ^ S h - 1) 1). apply NoDup_incl_length; [apply seq_NoDup|].
+    intros v Hv; apply in_seq in Hv; apply placed_all; lia. }
+  assert (Hroot : 1 <= 1 < 2 ^ S h).
+  { pose proof (Nat.pow_nonzero 2 h ltac:(lia)). rewrite Nat.pow_succ_r'. lia. }
+  destruct (placed_split _ _ (placed_all 1 Hroot)) as [a [b E]].
+  destruct (a_head_has_this_much_room a 1 b E eq_refl) as [Hc1 [Hc2 _]].
+  pose proof (clump_room_high sp M) as Hcl.
+  replace (sp + M - 1) with (sp - 1 + M) in Hsum by lia.
+  nia.
+Qed.
+
+End TreePace.
+
+(* The wall for a play that places every node of the tree once: with sp
+   pennies and M marks, twice the number of nodes is at most
+   sp (sp + 1) + 2 (sp - 1) M. *)
+Theorem a_tree_placed_once_has_its_wall : forall h sp ms M C',
+  gplay (tpreds h) sp [] ms M C' -> NoDup (placed ms) ->
+  (forall v, 1 <= v < 2 ^ (h + 1) -> In v (placed ms)) ->
+  2 * (2 ^ (h + 1) - 1) <= sp * (sp + 1) + 2 * (sp - 1) * M.
+Proof.
+  intros h sp ms M C' P Hnd Hall. replace (h + 1) with (S h) in * by lia.
+  exact (the_clumps_fill_the_wall h sp M ms C' P Hnd Hall).
+Qed.
+
+(* The wall at the fastest pace.  A play that reaches the root of the
+   tree in two ticks a node less the pennies, the fewest there can be,
+   places every node once by Part 19, so it has the same wall.  M is
+   the number of marks the play spends. *)
+Theorem a_tree_at_the_fastest_pace_has_its_wall : forall h sp ms M C',
+  gplay (tpreds h) sp [] ms M C' -> gvisits (tpreds h) sp ms 1 ->
+  length ms + sp = 2 * (2 ^ (h + 1) - 1) ->
+  2 * (2 ^ (h + 1) - 1) <= sp * (sp + 1) + 2 * (sp - 1) * M.
+Proof.
+  intros h sp ms M C' P Hg Ht.
+  assert (Hneed : forall w, In w (seq 1 (2 ^ (h + 1) - 1)) -> needs (tpreds h) 1 w).
+  { intros w Hw; apply in_seq in Hw; apply the_root_needs_every_node.
+    replace (S h) with (h + 1) by lia. lia. }
+  destruct (at_the_fastest_pace_every_node_is_placed_once (tpreds h) sp ms M C' 1
+              (seq 1 (2 ^ (h + 1) - 1)) P Hg (seq_NoDup _ _) Hneed
+              ltac:(rewrite seq_length; exact Ht)) as [Hnd _].
+  apply (a_tree_placed_once_has_its_wall h sp ms M C' P Hnd).
+  intros v Hv. eapply gvisits_placed, gvisits_needs; [|exact Hg].
+  apply the_root_needs_every_node. replace (S h) with (h + 1) by lia. exact Hv.
+Qed.
+
+(* With no marks: a tree played at the fastest pace takes room sp with
+   sp (sp + 1) / 2 at least the number of its nodes. *)
+Theorem the_fastest_pace_with_no_marks_needs_this_much_room : forall h sp ms C',
+  gplay (tpreds h) sp [] ms 0 C' -> gvisits (tpreds h) sp ms 1 ->
+  length ms + sp = 2 * (2 ^ (h + 1) - 1) ->
+  2 * (2 ^ (h + 1) - 1) <= sp * (sp + 1).
+Proof.
+  intros h sp ms C' P Hg Ht.
+  pose proof (a_tree_at_the_fastest_pace_has_its_wall h sp ms 0 C' P Hg Ht) as H.
+  rewrite Nat.mul_0_r, Nat.add_0_r in H. exact H.
+Qed.
+
 Print Assumptions play_reach.
 Print Assumptions reach_play.
 Print Assumptions play_undo.
@@ -6738,3 +7395,6 @@ Print Assumptions the_last_square_costs.
 Print Assumptions six_pennies_to_square_sixty.
 Print Assumptions bennetts_count_is_the_fewest_up_to_three_pennies_and_not_from_four_on.
 Print Assumptions a_million_links_in_ten_registers.
+Print Assumptions a_tree_placed_once_has_its_wall.
+Print Assumptions a_tree_at_the_fastest_pace_has_its_wall.
+Print Assumptions the_fastest_pace_with_no_marks_needs_this_much_room.
