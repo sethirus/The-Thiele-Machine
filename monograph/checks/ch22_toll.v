@@ -6653,9 +6653,10 @@ Qed.
 (* the tree into clumps.  A head is the root, or a node above the      *)
 (* leaves that is never lifted free; its clump is the head and the     *)
 (* nodes below it down to the next heads.  When a head is placed its   *)
-(* clump is down, and so are the heads placed before it and not yet    *)
-(* lifted for a mark, and a penny outside the clump if there is such   *)
-(* a head.  Adding up the room that leaves the clumps gives the wall.  *)
+(* clump is down, and so are the heads placed before it, all but the   *)
+(* ones lifted for a mark, and a penny outside the clump if there is   *)
+(* such a head.  Adding up the room that leaves the clumps gives the   *)
+(* wall.                                                               *)
 (* ------------------------------------------------------------------ *)
 
 (* [when f ms]: how many moves go by before the first one that f picks
@@ -6861,7 +6862,7 @@ Proof.
 Qed.
 
 (* In a play from the empty board that places nothing twice, a penny is
-   down just when its node has been placed and not yet lifted. *)
+   down just when its node has been placed and has not been lifted. *)
 Lemma gplay_down_iff : forall sp a Ma Ca v, gplay preds sp [] a Ma Ca -> NoDup (placed a) ->
   (In v Ca <-> existsb (places v) a = true /\ existsb (lifts v) a = false).
 Proof.
