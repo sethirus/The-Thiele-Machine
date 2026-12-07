@@ -4856,7 +4856,10 @@ wrapping integers or a sorter must merge is fixed by the function: under the hal
 least $\log_2n!$ and the wrapping transform $\tfrac n2\log_2n$. For $n=8$ that is $16$ comparators at
 least; the fewest possible is $19$ (Floyd and Knuth), and the bitonic sorter has $24$. The check beside the
 chapter proves (c) in Coq for every $n$, with the $n!$ orders built and counted, and proves that the
-butterfly over $\Z$ is one-to-one and that the wrapping butterfly sends two pairs to one. It runs (a) for
+butterfly over $\Z$ is one-to-one and that the wrapping butterfly sends two pairs to one. The count in (b)
+is proved in Coq as well, in \texttt{monograph/checks/ch22\_transform.v}, for every $n=2^d$ and every
+$2^k\ge n$, by another road than the one above: with $K(d,j)$ the number of inputs on $2^d$ registers that
+the transform sends to zero modulo $2^j$, $K(d+1,j)=2^{2^d}K(d,j)K(d,j-1)$. It runs (a) for
 $n=4,8,16$ against the definition of the transform, counts (b) for $n\le8$, and runs networks of five and six
 comparators on every order of four keys and of nineteen and twenty-four on every order of eight.
 \end{remark}
