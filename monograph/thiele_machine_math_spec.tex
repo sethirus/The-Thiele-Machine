@@ -4769,7 +4769,9 @@ two ticks a square to 15, four to 25, six to 28, eight to 30, ten for 31; for $S
 six to 47, eight to 56, ten to 60, twelve to 62, fourteen for 63; for $S=7$ the entries are
 $1,2,4,6,8,10,12,14,18,20,22$, with no 16. The fewest ticks to the wall with no marks are
 $4,13,38,109,302,833$ for $S=2,\dots,7$, against Bennett's $(3^S-1)/2=4,13,40,121,364,1093$; Yokoyama gives
-the growth rate of the fewest. By (iii) the four-tick stretch ends at
+the growth rate of the fewest. The check beside the chapter reads these numbers off the list in Coq, and
+proves that the fewest is Bennett's count for $S=2,3$ and less for every $S\ge4$: the list for $S+1$ pennies
+adds up to at most three times the list for $S$, and the list for four adds up to $25<27$. By (iii) the four-tick stretch ends at
 $\binom{S+1}3+S+\bigl(\binom{S-1}2+1\bigr)M$.
 
 Theorem~\ref{spec:lone} with $M=0$ is Knill's Theorem 2.1, and the proof above follows his: the least

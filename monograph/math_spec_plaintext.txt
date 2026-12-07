@@ -4274,17 +4274,18 @@ copy of ĉ S−1 adds 2S−2 entries, of which S − 1 are 2 and S−2     are 
 
 Remark 25.38. The lists begin c2 = (1, 2), c3 = (1, 2, 2, 4), c4 = (1, 2, 2, 2, 4, 4, 4, 6) and c5 =
 (1, 24 , 46 , 62 , 82 , 10), exponents counting repeats. For S = 3, M = 0 the list P is 1, 1, 1, 2, 2, 2, 4:
-seven squares for thirteen ticks, six of them at Turing’s pace. For S = 5 and M = 0 it
-gives two ticks a square to 15, four to 25, six to 28, eight to 30, ten for 31; for S = 6,
-two to 21, four to 41, six to 47, eight to 56, ten to 60, twelve to 62, fourteen for 63; for
-S = 7 the entries are 1, 2, 4, 6, 8, 10, 12, 14, 18, 20, 22, with no 16. The fewest ticks to the wall
-with no marks are 4, 13, 38, 109, 302, 833 for S = 2, . . . , 7, against Bennett’s (3S − 1)/2 =
-4, 13, 40, 121, 364, 1093;       Yokoyama gives the growth rate of the fewest. By (iii) the four-tick
-stretch ends at 3 + S +  S+1         S−1
-                                           + 1 M.
-                                              
-                                        2
-
+seven squares for thirteen ticks, six of them at Turing’s pace. For S = 5 and M = 0 it gives
+two ticks a square to 15, four to 25, six to 28, eight to 30, ten for 31; for S = 6, two to 21,
+four to 41, six to 47, eight to 56, ten to 60, twelve to 62, fourteen for 63; for S = 7 the entries
+are 1, 2, 4, 6, 8, 10, 12, 14, 18, 20, 22, with no 16. The fewest ticks to the wall with no marks are
+4, 13, 38, 109, 302, 833 for S = 2, . . . , 7, against Bennett’s (3S − 1)/2 = 4, 13, 40, 121, 364, 1093;
+Yokoyama gives the growth rate of the fewest. The check beside the chapter reads these numbers
+off the list in Coq, and proves that the fewest is Bennett’s count for S = 2, 3 and less for every
+S ≥ 4: the list for S + 1 pennies adds up to at most three times the         list for S, and the  list for
+four adds up to 25 < 27. By (iii) the four-tick stretch ends at S+1         +    +    S−1
+                                                                                           + 1     .
+                                                                                              
+                                                                        3      S       2         M
 Theorem 25.35 with M = 0 is Knill’s Theorem 2.1, and the proof above follows his: the least
 square that always has a penny at or below it, the three plays cut out of the one, and the two
 ways a play that is not the shortest gives itself away. Part (i) of Proposition 25.37 is his Lemma
@@ -4314,12 +4315,10 @@ strip game with S pennies and no more marks. Hence a play on G reaching vN has a
 with M marks takes at least Tmin (N, S, M ) ticks.
 
 Proof. A placement of vj needs vj−1 held; a free removal of vj needs vj−1 held; a lift of vj with
-vj−1 held is a free move on the strip; the pennies on the path never exceed S; and moves off the
-
-
 
                                                     77
-path are dropped. Ticks only fall, so a pace of two ticks a square on G is at most that on the
+vj−1 held is a free move on the strip; the pennies on the path never exceed S; and moves off the
+path are dropped. Ticks only fall, so a pace of two ticks a square on G is at most that on the
 strip.
 
 Proposition 25.40 (Two graphs without a long path). [shown]
@@ -4376,7 +4375,6 @@ nineteen and twenty-four on every order of eight.
 Proposition 25.42 (Any graph). [shown] Play the game of Proposition 25.39 on G with S
 pennies towards a node v ∗ , and let N count the nodes that are not sources and from which v ∗
 can be reached, v ∗ among them.
-
 
                                                   78
   (i) A play that puts a penny on v ∗ takes at least 2N − S ticks.

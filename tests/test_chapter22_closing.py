@@ -23,7 +23,6 @@ AT_THE_START = frozenset({"T12", "T15", "T16", "T20", "T22", "T23", "T25", "T26"
 # The rows not closed now, with what is missing from each.
 NOT_YET_CLOSED = {
     "T12": "the game on the transform's graph and the transform modulo a prime are searched, not proved",
-    "T15": "the numbers are worked out from the recipe by a program, not by Coq",
     "T16": "the count for the wraparound transform is argued, not proved in Coq",
     "T20": "the square table, the plays at exactly 2N - S ticks, the fold and the triangle's floor are not in Coq",
     "T22": "the numbers come from a search Coq has not checked",

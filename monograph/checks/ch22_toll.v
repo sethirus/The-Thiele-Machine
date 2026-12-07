@@ -6396,6 +6396,254 @@ Qed.
 (* Assumption audit.                                                   *)
 (* ------------------------------------------------------------------ *)
 
+(* ------------------------------------------------------------------ *)
+(* Part 22. The numbers read off the price list.                       *)
+(* The time law says the fewest ticks are the cheapest prices on one   *)
+(* list.  Here the list is worked out and the numbers are read off it. *)
+(* ------------------------------------------------------------------ *)
+
+(* T ticks are the fewest that hold square n with S pennies and at most M marks. *)
+Definition the_fewest_ticks_are (S M n T : nat) : Prop :=
+  (forall ms M0 c', play S [] ms M0 c' -> M0 <= M -> In n c' -> T <= length ms) /\
+  (exists ms M0 c', play S [] ms M0 c' /\ M0 <= M /\ In n c' /\ length ms = T).
+
+Lemma read_off_the_list : forall p M n, 1 <= n <= length (tprices (S p) M) ->
+  the_fewest_ticks_are (S p) M n (psum (tprices (S p) M) n).
+Proof.
+  intros p M n Hn. destruct (the_fewest_ticks_are_the_cheapest_prices p M n) as [Hlow Hup]. split.
+  - intros ms M0 c' P HM Hin. exact (proj2 (Hlow ms M0 c' P HM Hin)).
+  - exact (Hup Hn).
+Qed.
+
+Ltac off_the_list p M n :=
+  match goal with
+  | |- the_fewest_ticks_are _ _ _ ?T =>
+      replace T with (psum (tprices (S p) M) n) by (vm_compute; reflexivity);
+      apply (read_off_the_list p M n); split; [lia | vm_compute; lia]
+  end.
+
+(* With no marks the fewest ticks to the wall, for two to seven pennies. *)
+Theorem the_fewest_ticks_to_the_wall :
+  the_fewest_ticks_are 2 0 3 4 /\ the_fewest_ticks_are 3 0 7 13 /\ the_fewest_ticks_are 4 0 15 38 /\
+  the_fewest_ticks_are 5 0 31 109 /\ the_fewest_ticks_are 6 0 63 302 /\ the_fewest_ticks_are 7 0 127 833.
+Proof.
+  refine (conj _ (conj _ (conj _ (conj _ (conj _ _))))).
+  - off_the_list 1 0 3.
+  - off_the_list 2 0 7.
+  - off_the_list 3 0 15.
+  - off_the_list 4 0 31.
+  - off_the_list 5 0 63.
+  - off_the_list 6 0 127.
+Qed.
+
+(* The last square, the wall itself, costs 4, 6, 10, 14 and 22 ticks for three to seven pennies: these are
+   the fewest ticks to the square before the wall. *)
+Theorem the_last_square_costs :
+  the_fewest_ticks_are 3 0 6 (13 - 4) /\ the_fewest_ticks_are 4 0 14 (38 - 6) /\
+  the_fewest_ticks_are 5 0 30 (109 - 10) /\ the_fewest_ticks_are 6 0 62 (302 - 14) /\
+  the_fewest_ticks_are 7 0 126 (833 - 22).
+Proof.
+  refine (conj _ (conj _ (conj _ (conj _ _)))).
+  - off_the_list 2 0 6.
+  - off_the_list 3 0 14.
+  - off_the_list 4 0 30.
+  - off_the_list 5 0 62.
+  - off_the_list 6 0 126.
+Qed.
+
+(* Six pennies reach square 60 in 264 ticks with no marks and in 114 with eight. *)
+Theorem six_pennies_to_square_sixty :
+  the_fewest_ticks_are 6 0 60 264 /\ the_fewest_ticks_are 6 8 60 114.
+Proof. split; [off_the_list 5 0 60 | off_the_list 5 8 60]. Qed.
+
+(* ---------- Bennett's count ---------- *)
+
+Lemma list_sum_perm : forall l l', Permutation l l' -> list_sum l = list_sum l'.
+Proof. intros l l' H. induction H; simpl; lia. Qed.
+
+Lemma psum_all : forall l, psum l (length l) = list_sum l.
+Proof. intro l. unfold psum. rewrite firstn_all. reflexivity. Qed.
+
+(* One more penny at most triples what the far square of its list costs. *)
+Lemma a_list_at_most_triples : forall p, list_sum (prices (S (S p))) <= 3 * list_sum (prices (S p)).
+Proof.
+  intro p. destruct (the_rule_that_builds_a_price_list p) as [Hrule Hlen].
+  set (A := prices (S p)) in *. set (P2 := prices (S (S p))) in *.
+  assert (HlenP2 : length P2 = 2 ^ S p) by apply prices_length.
+  assert (HA : rising A) by apply prices_rising.
+  assert (HP2 : rising P2) by apply prices_rising.
+  assert (HZ : rising (zipadd P2 A)) by (apply zipadd_rising; assumption).
+  assert (HlenZ : length (zipadd P2 A) = length A).
+  { rewrite zipadd_length, HlenP2, Hlen. simpl. lia. }
+  assert (Hsum : list_sum P2 = list_sum (zipadd P2 A) + list_sum A).
+  { rewrite Hrule at 1. rewrite (list_sum_perm _ _ (mrg_perm (zipadd P2 A) A)), list_sum_app. reflexivity. }
+  assert (HsumZ : list_sum (zipadd P2 A) = psum P2 (length A) + list_sum A).
+  { rewrite <- (psum_all (zipadd P2 A)), HlenZ, (zipadd_psum P2 A (length A)), psum_all; [reflexivity | | lia].
+    rewrite HlenP2, Hlen. simpl. lia. }
+  assert (Hhalf : psum P2 (length A) <= list_sum A).
+  { pose proof (mrg_cheapest (zipadd P2 A) A HZ HA 0 (length A) ltac:(lia) ltac:(lia)) as H.
+    rewrite <- Hrule in H. rewrite Nat.add_0_l, psum_zero, psum_all in H. exact H. }
+  lia.
+Qed.
+
+Lemma a_list_costs_at_most_bennetts : forall p, list_sum (prices (S p)) <= 3 ^ p.
+Proof.
+  induction p as [|p IH]; [simpl; lia|].
+  pose proof (a_list_at_most_triples p). rewrite Nat.pow_succ_r'. lia.
+Qed.
+
+Lemma the_wall_costs_the_whole_list : forall p,
+  the_fewest_ticks_are (S (S p)) 0 (2 ^ S (S p) - 1) (list_sum (stack (S (S p)))).
+Proof.
+  intro p.
+  assert (Hlen : length (tprices (S (S p)) 0) = 2 ^ S (S p) - 1).
+  { pose proof (the_price_list_is_as_long_as_the_wall p 0). lia. }
+  assert (Hsum : psum (tprices (S (S p)) 0) (2 ^ S (S p) - 1) = list_sum (stack (S (S p)))).
+  { rewrite <- Hlen, psum_all.
+    destruct (the_price_list_is_the_lists_sorted_together (S p) 0) as [_ HP].
+    rewrite (list_sum_perm _ _ HP). simpl. rewrite app_nil_r. reflexivity. }
+  rewrite <- Hsum. apply read_off_the_list. rewrite Hlen.
+  assert (2 <= 2 ^ S (S p)) by (rewrite !Nat.pow_succ_r'; pose proof (Nat.pow_nonzero 2 p ltac:(lia)); lia).
+  lia.
+Qed.
+
+(* Bennett's own play takes half of one less than 3 to the S ticks to the wall. That is the fewest for two
+   and three pennies, and from four pennies on it is not. *)
+Theorem bennetts_count_is_the_fewest_up_to_three_pennies_and_not_from_four_on :
+  (the_fewest_ticks_are 2 0 3 4 /\ 2 * 4 + 1 = 3 ^ 2) /\
+  (the_fewest_ticks_are 3 0 7 13 /\ 2 * 13 + 1 = 3 ^ 3) /\
+  (forall S, 4 <= S -> exists T, the_fewest_ticks_are S 0 (2 ^ S - 1) T /\ 2 * T + 1 < 3 ^ S).
+Proof.
+  destruct the_fewest_ticks_to_the_wall as (H2 & H3 & _).
+  split; [split; [exact H2 | reflexivity]|]. split; [split; [exact H3 | reflexivity]|].
+  intros S HS. destruct S as [|[|p]]; [lia | lia|].
+  exists (list_sum (stack (Datatypes.S (Datatypes.S p)))). split; [apply the_wall_costs_the_whole_list|].
+  assert (Hp : 2 <= p) by lia. clear HS.
+  induction p as [|p IH]; [lia|].
+  destruct (Nat.eq_dec p 1) as [->|Hne].
+  - vm_compute. lia.
+  - specialize (IH ltac:(lia)).
+    rewrite (stack_S (Datatypes.S (Datatypes.S p))), list_sum_app.
+    pose proof (a_list_costs_at_most_bennetts (Datatypes.S (Datatypes.S p))) as Hb.
+    rewrite (Nat.pow_succ_r' 3 (Datatypes.S (Datatypes.S p))). lia.
+Qed.
+
+(* ---------- a long chain ---------- *)
+
+(* The prices below v on a list. *)
+Definition below (v : nat) (l : list nat) : list nat := filter (fun x => x <? v) l.
+
+Lemma below_perm : forall v l l', Permutation l l' -> Permutation (below v l) (below v l').
+Proof.
+  intros v l l' H. unfold below. induction H as [|x l l' H IH|x y l|l l' l'' H1 IH1 H2 IH2]; simpl.
+  - constructor.
+  - destruct (x <? v); [constructor|]; exact IH.
+  - destruct (x <? v), (y <? v); try apply Permutation_refl. apply perm_swap.
+  - exact (Permutation_trans IH1 IH2).
+Qed.
+
+Lemma below_app : forall v l l', below v (l ++ l') = below v l ++ below v l'.
+Proof. intros. unfold below. apply filter_app. Qed.
+
+Lemma below_copies : forall v B M,
+  length (below v (concat (repeat B M))) = M * length (below v B) /\
+  list_sum (below v (concat (repeat B M))) = M * list_sum (below v B).
+Proof.
+  intros v B M. induction M as [|M [IH1 IH2]]; [split; reflexivity|].
+  simpl repeat. simpl concat. rewrite below_app, app_length, list_sum_app, IH1, IH2. split; simpl; lia.
+Qed.
+
+Lemma psum_at_least : forall v L n, Forall (le v) L -> n <= length L -> v * n <= psum L n.
+Proof.
+  intros v L. induction L as [|x L IH]; intros n HF Hn.
+  - simpl in Hn. assert (n = 0) by lia. subst. rewrite psum_zero. lia.
+  - destruct n as [|n]; [rewrite psum_zero; lia|]. rewrite psum_cons.
+    inversion HF as [|? ? Hx HF']; subst. simpl in Hn. pose proof (IH n HF' ltac:(lia)). lia.
+Qed.
+
+(* On a list that never falls, the n cheapest prices are all the prices below v and then prices of v or more. *)
+Lemma the_cheapest_by_count : forall v L n, rising L -> length (below v L) <= n -> n <= length L ->
+  list_sum (below v L) + v * (n - length (below v L)) <= psum L n.
+Proof.
+  intros v L. induction L as [|x L IH]; intros n HL Hc Hn.
+  - simpl in *. assert (n = 0) by lia. subst. rewrite psum_zero. lia.
+  - unfold below in *. simpl filter in *. destruct (x <? v) eqn:Ex.
+    + simpl length in Hc. destruct n as [|n]; [lia|]. rewrite psum_cons. simpl list_sum. simpl length.
+      pose proof (IH n (rising_tail x L HL) ltac:(lia) ltac:(simpl in Hn; lia)) as H.
+      replace (S n - S (length (filter (fun x0 => x0 <? v) L))) with (n - length (filter (fun x0 => x0 <? v) L)) by lia.
+      lia.
+    + apply Nat.ltb_ge in Ex.
+      assert (HF : Forall (le v) (x :: L)).
+      { constructor; [exact Ex|]. apply Forall_forall. intros y Hy. pose proof (rising_head_in x L y HL Hy). lia. }
+      assert (E : filter (fun x0 => x0 <? v) L = []).
+      { inversion HF as [|? ? _ HF']; subst. clear - HF'. induction L as [|y L IH]; [reflexivity|].
+        inversion HF' as [|? ? Hy HF'']; subst. simpl.
+        replace (y <? v) with false by (symmetry; apply Nat.ltb_ge; exact Hy). exact (IH HF''). }
+      rewrite E. simpl. rewrite Nat.sub_0_r. exact (psum_at_least v (x :: L) n HF Hn).
+Qed.
+
+(* What a play pays to hold square n, read off the counts of cheap prices. *)
+Lemma a_long_chain_pays : forall p M v n ms M0 c', play (S p) [] ms M0 c' -> M0 <= M -> In n c' ->
+  length (below v (stack (S p))) + M * length (below v (raised (prices p))) <= n ->
+  list_sum (below v (stack (S p))) + M * list_sum (below v (raised (prices p)))
+    + v * (n - (length (below v (stack (S p))) + M * length (below v (raised (prices p))))) <= length ms.
+Proof.
+  intros p M v n ms M0 c' P HM Hin Hc.
+  destruct (the_fewest_ticks_are_the_cheapest_prices p M n) as [Hlow _].
+  destruct (Hlow ms M0 c' P HM Hin) as [Hn Hsum].
+  destruct (the_price_list_is_the_lists_sorted_together p M) as [Hrise HP].
+  pose proof (below_perm v _ _ HP) as HB. rewrite below_app in HB.
+  destruct (below_copies v (raised (prices p)) M) as [E1 E2].
+  assert (Elen : length (below v (tprices (S p) M)) =
+                 length (below v (stack (S p))) + M * length (below v (raised (prices p)))).
+  { rewrite (Permutation_length HB), app_length, E1. reflexivity. }
+  assert (Esum : list_sum (below v (tprices (S p) M)) =
+                 list_sum (below v (stack (S p))) + M * list_sum (below v (raised (prices p)))).
+  { rewrite (list_sum_perm _ _ HB), list_sum_app, E2. reflexivity. }
+  pose proof (the_cheapest_by_count v (tprices (S p) M) n Hrise ltac:(rewrite Elen; exact Hc) Hn) as H.
+  rewrite Elen, Esum in H. lia.
+Qed.
+
+(* A chain of a million links played with ten pennies. Allowed two ticks a link, which is the floor of ten
+   less than two million, it pays at least 111,105 marks; allowed three, four, six and ten ticks a link it
+   pays at least 55,549, 22,467, 11,232 and 5,646. *)
+Theorem a_million_links_in_ten_registers : forall ms M0 c',
+  play 10 [] ms M0 c' -> In (1000 * 1000) c' ->
+  (length ms + 10 <= 2 * (1000 * 1000) -> 111 * 1000 + 105 <= M0) /\
+  (length ms <= 3 * (1000 * 1000) -> 55 * 1000 + 549 <= M0) /\
+  (length ms <= 4 * (1000 * 1000) -> 22 * 1000 + 467 <= M0) /\
+  (length ms <= 6 * (1000 * 1000) -> 11 * 1000 + 232 <= M0) /\
+  (length ms <= 10 * (1000 * 1000) -> 5 * 1000 + 646 <= M0).
+Proof.
+  intros ms M0 c' P Hin.
+  assert (A4 : length (below 4 (stack 10)) = 55 /\ list_sum (below 4 (stack 10)) = 100 /\
+               length (below 4 (raised (prices 9))) = 9 /\ list_sum (below 4 (raised (prices 9))) = 18)
+    by (repeat split; vm_compute; reflexivity).
+  assert (A8 : length (below 8 (stack 10)) = 203 /\ list_sum (below 8 (stack 10)) = 748 /\
+               length (below 8 (raised (prices 9))) = 43 /\ list_sum (below 8 (raised (prices 9))) = 166)
+    by (repeat split; vm_compute; reflexivity).
+  assert (A18 : length (below 18 (stack 10)) = 642 /\ list_sum (below 18 (stack 10)) = 5 * 1000 + 710 /\
+                length (below 18 (raised (prices 9))) = 164 /\ list_sum (below 18 (raised (prices 9))) = 1536)
+    by (repeat split; vm_compute; reflexivity).
+  destruct A4 as (a1 & a2 & a3 & a4). destruct A8 as (b1 & b2 & b3 & b4). destruct A18 as (d1 & d2 & d3 & d4).
+  refine (conj _ (conj _ (conj _ (conj _ _)))); intro HT.
+  - destruct (le_lt_dec (111 * 1000 + 105) M0) as [Hle|Hlt]; [exact Hle|]. exfalso.
+    pose proof (a_long_chain_pays 9 (111 * 1000 + 104) 4 (1000 * 1000) ms M0 c' P ltac:(lia) Hin) as H.
+    rewrite a1, a2, a3, a4 in H. specialize (H ltac:(lia)). lia.
+  - destruct (le_lt_dec (55 * 1000 + 549) M0) as [Hle|Hlt]; [exact Hle|]. exfalso.
+    pose proof (a_long_chain_pays 9 (55 * 1000 + 548) 4 (1000 * 1000) ms M0 c' P ltac:(lia) Hin) as H.
+    rewrite a1, a2, a3, a4 in H. specialize (H ltac:(lia)). lia.
+  - destruct (le_lt_dec (22 * 1000 + 467) M0) as [Hle|Hlt]; [exact Hle|]. exfalso.
+    pose proof (a_long_chain_pays 9 (22 * 1000 + 466) 8 (1000 * 1000) ms M0 c' P ltac:(lia) Hin) as H.
+    rewrite b1, b2, b3, b4 in H. specialize (H ltac:(lia)). lia.
+  - destruct (le_lt_dec (11 * 1000 + 232) M0) as [Hle|Hlt]; [exact Hle|]. exfalso.
+    pose proof (a_long_chain_pays 9 (11 * 1000 + 231) 8 (1000 * 1000) ms M0 c' P ltac:(lia) Hin) as H.
+    rewrite b1, b2, b3, b4 in H. specialize (H ltac:(lia)). lia.
+  - destruct (le_lt_dec (5 * 1000 + 646) M0) as [Hle|Hlt]; [exact Hle|]. exfalso.
+    pose proof (a_long_chain_pays 9 (5 * 1000 + 645) 18 (1000 * 1000) ms M0 c' P ltac:(lia) Hin) as H.
+    rewrite d1, d2, d3, d4 in H. specialize (H ltac:(lia)). lia.
+Qed.
+
 Print Assumptions play_reach.
 Print Assumptions reach_play.
 Print Assumptions play_undo.
@@ -6485,3 +6733,8 @@ Print Assumptions a_small_tree_is_done_without_a_merge.
 Print Assumptions a_tall_tree_is_done_in_this_many_moves.
 Print Assumptions a_tree_is_done_without_a_merge_in_about_three_to_its_height.
 Print Assumptions the_first_trees_without_a_merge.
+Print Assumptions the_fewest_ticks_to_the_wall.
+Print Assumptions the_last_square_costs.
+Print Assumptions six_pennies_to_square_sixty.
+Print Assumptions bennetts_count_is_the_fewest_up_to_three_pennies_and_not_from_four_on.
+Print Assumptions a_million_links_in_ten_registers.
