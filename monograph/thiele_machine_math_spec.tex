@@ -4465,7 +4465,9 @@ and $\dim Z-\dim U\le q-p$, which with $U=Z$ and $q=p+1$ is Lemma~\ref{spec:mix-
 Proposition~\ref{spec:mixing-play} too, with the ladder of Theorem~\ref{spec:wall} played on registers: for
 every $S\ge2$ and every $M$ a sequence of the machine's moves with $M$ erasures, none of them adding one
 register into another, ends with $h_N$ alone in a register for $N=h(S,M)$. So it proves both halves of
-Theorem~\ref{spec:mixing-exact}.
+Theorem~\ref{spec:mixing-exact}. It treats one register apart, and from the whole it derives, for every
+$S\ge1$, the wall $2^S-1$ of Theorem~\ref{spec:mixing-wall}(i) and the ceiling of
+Proposition~\ref{spec:mixing-ceiling}.
 \texttt{monograph/checks/ch22\_mixexact.py} computes the walk
 and checks Lemmas~\ref{spec:mix-read} to~\ref{spec:mix-lone} on every space of small size and on spaces drawn
 at random for up to six registers, and checks (a), (b) and (c) on every board the mixing game reaches with

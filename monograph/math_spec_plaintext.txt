@@ -3948,15 +3948,17 @@ on top Z, that frq (Z) = frq πRp (U ) Z whenever U ⊆ Z, dim U ≤ p and dim Z
 which with U = Z and q = p + 1 is Lemma 25.21(iv). The file proves Proposition 25.12 too,
 with the ladder of Theorem 25.7 played on registers: for every S ≥ 2 and every M a sequence
 of the machine’s moves with M erasures, none of them adding one register into another, ends
-with hN alone in a register for N = h(S, M ). So it proves both halves of Theorem 25.27.
-monograph/checks/ch22_mixexact.py computes the walk and checks Lemmas 25.18 to 25.26
+with hN alone in a register for N = h(S, M ). So it proves both halves of Theorem 25.27. It
+treats one register apart, and from the whole it derives, for every S ≥ 1, the wall 2S − 1 of
 
 
                                                  71
-on every space of small size and on spaces drawn at random for up to six registers, and checks (a),
-(b) and (c) on every board the mixing game reaches with two registers and up to five marks and
-with three registers and up to three. monograph/checks/ch22_mixexact_search.cpp does the
-same on every board reached with three registers and up to four marks, and on larger samples.
+Theorem 25.14(i) and the ceiling of Proposition 25.16. monograph/checks/ch22_mixexact.py
+computes the walk and checks Lemmas 25.18 to 25.26 on every space of small size and on spaces
+drawn at random for up to six registers, and checks (a), (b) and (c) on every board the mixing
+game reaches with two registers and up to five marks and with three registers and up to three.
+monograph/checks/ch22_mixexact_search.cpp does the same on every board reached with
+three registers and up to four marks, and on larger samples.
 Remark 25.29 (What is proved with marks). The proof of Theorem 25.14 uses that nothing is
 erased at one point only: the moves (Π−
                                       1)
@@ -4005,11 +4007,11 @@ S ≥ 2, and none are needed when S(S + 1)/2 ≥ N .
 
 Proof. Ceiling. Take a play with 2N − S ticks reaching N , cut at the placement of N , and let
 q1 < · · · < qS = N be its survivors, q0 = 0, di = qi+1 − qi and Gi = {qi + 1, . . . , qi+1 − 1} for
-0 ≤ i < S. Every square of Gi is placed once and removed once before the end, since it is not
-a survivor; no square is placed twice, so a penny that comes off never returns. Call a removal
 
                                                  72
-clean when the square to its left is held at that moment, whatever the move was called, and
+0 ≤ i < S. Every square of Gi is placed once and removed once before the end, since it is not
+a survivor; no square is placed twice, so a penny that comes off never returns. Call a removal
+clean when the square to its left is held at that moment, whatever the move was called, and
 a true merge otherwise; true merges are merges, so their number ti on squares of Gi satisfies
    i ti ≤ M .
 P
@@ -4073,17 +4075,18 @@ with the value ∞ in every case not listed. For M ≥ 0 put
                                                                                    
                                           1≤a≤n
 
-the first minimum over 0 ≤ k ≤ M and a0 , g1 , . . . , gk ≥ 1 with a0 + g1 + · · · + gk = a.
+
 
                                                       73
-F is Knill’s function. In words: F leaves one penny alone on square n by leaving one alone
+the first minimum over 0 ≤ k ≤ M and a0 , g1 , . . . , gk ≥ 1 with a0 + g1 + · · · + gk = a.
+
+F is Knill’s function. In words: F leaves one penny alone on square n by leaving one alone
 on m with all S pennies, one alone on n above it with S − 1, and taking m off with S − 1. G
 holds square n by leaving a penny alone on m and holding n from there with S − 1. Each of
 the k rounds of K leaves a penny alone gj squares above the lone penny with S − 1 pennies
 and lifts the lower one for one tick and one mark. Two facts are used below without comment:
 F (n, S) ≤ F (n, S − 1), by induction on n from the recursion, and K(a, S, M ) does not rise with
 M.
-
 Lemma 25.34 (Cutting a play at a square). [shown] Let B0 , . . . , BT be the boards of a play
 with S pennies and let j ≥ 0.
 
@@ -4126,9 +4129,6 @@ below j. Every such board has a penny below a, and B1 = {1}, so 1 ≤ m < a; and
 least, some board other than {a} has no penny below m, so that its part at or below m is {m}.
 Let tm be the last tick at which Bt ∩ {1, . . . , m} = {m}. Call the squares at or below m low and
 the others high.
-
-
-
 
                                                  74
  (a) Every board has a low penny or is {a}, so it has at most S − 1 high pennies. By
