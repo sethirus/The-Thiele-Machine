@@ -5287,7 +5287,10 @@ from $d=1$ to $d=p+2$, and for $p=4$ the 64 pairs go to 52, 56, 32, 20, 13, 9 an
 $d=0,1,2,\dots$. It also runs a turn written as three rounded steps on every pair of six-bit numbers and
 gets every pair back. Under the halving rule (Definition~\ref{spec:halving}) a transform in rounded
 arithmetic therefore owes, for each butterfly, between nothing and $p-1$ bits according to the numbers that
-meet in it, and nothing at all when its butterflies are written as in (iii).
+meet in it, and nothing at all when its butterflies are written as in (iii). The proposition is proved in
+Coq for every $p\ge3$, in \texttt{monograph/checks/ch22\_rounding.v}: rounding is defined on whole numbers
+with no bound on their size, so there is no overflow or underflow, and ``less than half a bit on average''
+is proved as: fewer than half the pairs share their output with another pair, and none with two.
 \end{remark}
 
 \argued{sec:toll-time-space}

@@ -4788,6 +4788,7 @@ fact true of every board a play with h + 1 pennies can reach: either some path f
 down to a leaf holds no penny, or the board is full and lifting any one penny opens such a path.
 No formula is offered here for the fewest ticks between the two floors; with no marks and the
 least room Theorem 25.46 puts it between 2N − 1 and about 1.1 N log2 3 .
+
 Proposition 25.54 (The butterfly in rounded arithmetic). [shown] Let fl round to p ≥ 3 leading
 binary digits, ties to the even neighbour, and let B(a, b) = (fl(a + b), fl(a − b)) on pairs of positive
 numbers with exactly p digits, a with its leading digit in place e and b with its leading digit in
@@ -4814,15 +4815,19 @@ a. (iii) The inverse is (u, y) 7→ (u − r(y), y).
 
 Remark 25.55. Calderbank, Daubechies, Sweldens and Yeo use (iii) to make wavelet transforms
 that send whole numbers to whole numbers and can be undone exactly; a turn of the plane is
-three such steps. The check beside the chapter counts the outputs of B for p = 3, . . . , 8: (i) and
-(ii) hold, the bits forgotten rise with d from d = 1 to d = p + 2, and for p = 4 the 64 pairs go to
-52, 56, 32, 20, 13, 9 and then 8 outputs for d = 0, 1, 2, . . . . It also runs a turn written as three
-rounded steps on every pair of six-bit numbers and gets every pair back. Under the halving rule
-(Definition 6.8) a transform in rounded arithmetic therefore owes, for each butterfly, between
-nothing and p − 1 bits according to the numbers that meet in it, and nothing at all when its
-butterflies are written as in (iii).
+three such steps. The check beside the chapter counts the outputs of B for p = 3, . . . , 8: (i)
+and (ii) hold, the bits forgotten rise with d from d = 1 to d = p + 2, and for p = 4 the 64 pairs
+go to 52, 56, 32, 20, 13, 9 and then 8 outputs for d = 0, 1, 2, . . . . It also runs a turn written
+as three rounded steps on every pair of six-bit numbers and gets every pair back. Under the
+halving rule (Definition 6.8) a transform in rounded arithmetic therefore owes, for each butterfly,
+between nothing and p − 1 bits according to the numbers that meet in it, and nothing at all
+when its butterflies are written as in (iii). The proposition is proved in Coq for every p ≥ 3, in
+monograph/checks/ch22_rounding.v: rounding is defined on whole numbers with no bound
+on their size, so there is no overflow or underflow, and “less than half a bit on average” is proved
+as: fewer than half the pairs share their output with another pair, and none with two.
 
 Argued in Chapter 22 of the book.
+
 Proposition 25.56 (A job read once, in fixed room). [shown] A one-pass machine with W
 states for inputs of n bits is a start state q0 and, for each t = 1, . . . , n, two maps ft,0 , ft,1 from
 the W states to themselves; on x1 . . . xn it ends in fn,xn ◦ · · · ◦ f1,x1 (q0 ), and it computes a
@@ -4830,20 +4835,23 @@ function of the input when inputs with different values end in different states.
 largest number of states that ft,0 or ft,1 sends to one state, bt = log2 mt , and B = t bt . If the
                                                                                           P
 
-machine computes the OR of its n bits, then
-                            W
-         n ≤ (W − 1) +        B,        which for W = 2S is         n ≤ (2S − 1) + B · 2S−1 .
-                            2
-The parity of n bits is computed, for every n, by a machine with W = 2 and B = 0.
+
+
 
                                                    86
-Proof. Let zt be the state after t zeros and At the set of states reached after t bits not all zero.
+machine computes the OR of its n bits, then
+                           W
+         n ≤ (W − 1) +       B,       which for W = 2S is        n ≤ (2S − 1) + B · 2S−1 .
+                           2
+The parity of n bits is computed, for every n, by a machine with W = 2 and B = 0.
+
+Proof. Let zt be the state after t zeros and At the set of states reached after t bits not all zero.
 If zt ∈ At , some input with a 1 in its first t bits and zeros after ends where the all-zero input
 ends; so zt ∈ / At and |At | ≤ W − 1. Since At ⊇ ft,1 (At−1 ∪ {zt−1 }) and ft,1 sends at most mt
 states to one, |At | ≥ (|At−1 | + 1)/mt , so
-                                                         1                  W
-                |At | ≥ |At−1 | + 1 − (|At−1 | + 1) 1 −       ≥ |At−1 | + 1 −   bt ,
-                                                          mt                  2
+                                                        1                  W
+               |At | ≥ |At−1 | + 1 − (|At−1 | + 1) 1 −       ≥ |At−1 | + 1 −   bt ,
+                                                         mt                  2
 
 using |At−1 | + 1 ≤ W and 1 − 1/m ≤ 21 log2 m for every whole m ≥ 1 (equality at m = 1, 2;
 3 < 2 log2 3 at m = 3; and for m ≥ 4 the left side is below 1 ≤ 2 log2 m). Summing from
@@ -4885,7 +4893,11 @@ step raises nothing and costs c(i).
 
 Argued in Chapter 23 of the book.
 
-Proposition 26.2 (Two machines side by side). [shown] Let (SA , IA , δA ) and (SB , IB , δB ) carry
+
+
+
+                                                87
+Proposition 26.2 (Two machines side by side). [shown] Let (SA , IA , δA ) and (SB , IB , δB ) carry
 boxes rA , rB that never fall and price lists cA , cB that obey the toll. The pair has states SA × SB ,
 moves IA ⊔ IB , each move acting on its own coordinate, and price cA or cB according to the
 move.
@@ -4893,9 +4905,7 @@ move.
  (a) The readings rA ∨ rB (either box up) and rA ∧ rB (both up) never fall, and the pair’s price
      list obeys the toll for each.
 
-
-                                                  87
-  (b) A run from a state with both boxes down to a state with both up costs at least 2.
+  (b) A run from a state with both boxes down to a state with both up costs at least 2.
 
   (c) The reading rA ∧ ¬rB (the first up and the second down) falls whenever the first box is
       up and the second machine raises its box. With such a step, it violates clause (i) of
@@ -4940,7 +4950,9 @@ interacts with, evolves by steps that keep the even spread: on a countable set o
 table of chances has every column summing to one as well as every row, as in Proposition 24.3;
 for quantum states, the step is unital, Φ(1) = 1; on a continuum of states with a measure µ
 (Liouville’s, for classical motion), µ(f −1 A) = µ(A) for every measurable A, a meaning chosen
-there. No closed system becomes more concentrated on its own. On finitely many states this is
+
+                                                  88
+there. No closed system becomes more concentrated on its own. On finitely many states this is
 weaker than the assumption that nothing is ever lost, which asks every step to be one-to-one; on
 countably infinitely many, a one-to-one step keeps the even spread exactly when it is also onto.
 On a continuum the two are independent (Remark 26.7).
@@ -4948,9 +4960,7 @@ On a continuum the two are independent (Remark 26.7).
 Remark 26.7 (On a continuum). [shown; the dome’s flow argued by hand and tested by simulation]
 On R with Lebesgue measure, x 7→ x/2 is one-to-one and onto and sends a set of measure m
 to one of measure m/2; on [0, 1), x 7→ 2x mod 1 keeps Lebesgue measure and is two-to-one;
-
-                                                88
-and a map equal to the identity off one point can merge two points and keep the measure. For
+and a map equal to the identity off one point can merge two points and keep the measure. For
 Norton’s dome on a line through the top, q̈ = sgn(q)|q|1/2 , with H = 12 p2 − 32 |q|3/2 : a motion
 reaches or leaves q = 0 at rest only if H = 0, a set of Lebesgue measure zero made of four curves
 and the origin; off it every state has exactly one motion for all time, the flow is one-to-one and
@@ -4959,6 +4969,7 @@ Newton’s law fixes no single next state, and any choice of one merges states, 
 states at equal distance
                      √ on opposite sides moving up with H = 0, which reach the top together
 at rest after time 2 3 |q|1/4 .
+
 Proposition 26.8 (Room outside a merge, where nothing is lost). [shown] Let G : M × O →
 M × O be one-to-one, written G(x, o) = (g(x, o), h(x, o)), and let J ⊆ M × O be a set of joint
 starts with g(x, o) = m∗ for every (x, o) ∈ J. Then h is one-to-one on J, so the outside lands
@@ -4987,22 +4998,25 @@ the answer is a computable box that no run from any input ever turns from up to 
 accepted and rejected inputs alike. Proposition 26.11 shows that everything in this statement
 but computability holds by definition of any process with final answers and a next state for every
 state, taken on the states its runs reach from inputs indexed by N, which are countably many.
+
 Proposition 26.11 (Final answers are a reading that never goes back). [shown] Let f : S → S,
 a set of starts, and an answer q : S → {⊥, yes, no} be given, ordered by ⊥ ≤ yes, ⊥ ≤ no and
 each value below itself. On the states reachable from the starts, q is final (once q(s) is yes or no,
 q(f (s)) is the same) exactly when q(s) ≤ q(f (s)) for every reachable s. So the process, with its
 reachable states, its own step and q as the reading, is a machine whose answer no run turns off.
 
-Proof. If q(s) = ⊥ the inequality holds; if q(s) is yes or no, q(s) ≤ q(f (s)) says exactly that
+
+                                                   89
+Proof. If q(s) = ⊥ the inequality holds; if q(s) is yes or no, q(s) ≤ q(f (s)) says exactly that
 q(f (s)) = q(s).
 
 Argued in Chapter 23 of the book.
+
 Proposition 26.12 (What a final answer accepts). [shown] Let f : S → S on a countable S
 coded in N, ι : N → S, and a box r, all computable, with r(f n (ι(x))) = yes ⇒ r(f n+1 (ι(x))) = yes
 for every x, n. Let A = {x : ∃n r(f n (ι(x))) = yes}.
 
-                                                   89
- (a) A is listable: some program lists exactly the elements of A.
+ (a) A is listable: some program lists exactly the elements of A.
 
  (b) Every listable set is the set A of such a description.
 
@@ -5044,7 +5058,11 @@ are priced at zero.
 
 Argued in Chapter 23 of the book.
 
-Proposition 26.15 (A machine that stops, read through whether it has stopped). [shown] Let
+
+
+
+                                                90
+Proposition 26.15 (A machine that stops, read through whether it has stopped). [shown] Let
 g : S ⇀ S be a partial step, H the states with no next step, ḡ(s) = g(s) for s ∈
                                                                                 / H and ḡ(s) = s
 for s ∈ H, and r(s) = yes exactly when s ∈ H. If some start s0 ∈ / H reaches H, then ḡ with one
@@ -5055,11 +5073,7 @@ Proof. A stopped state stays stopped, so the box never falls; the run from s0 ra
 move costs 1.
 
 Argued in Chapter 23 of the book.
-
-
-
-                                                90
-Theorem 26.16 (The blindfold). [shown] Let (S, I, δ) be a machine with s0 ∈ S and a list of
+Theorem 26.16 (The blindfold). [shown] Let (S, I, δ) be a machine with s0 ∈ S and a list of
 moves τ such that x = run(τ, s0 ) ̸= s0 . Let Ŝ = S × {no, yes}, δ̂((s, β), i) = (δ(s, i), β ′ ) with
 β ′ = yes when β = yes or δ(s, i) = x and β ′ = no otherwise, ĉ ≡ 1, the box r̂(s, β) = β, and
 starts {(s, no) : s ∈ S}. Then:
@@ -5086,12 +5100,10 @@ What a run computes
 
 Throughout, (S, I, δ) is any machine, with no condition on S or I. Write s ⇝ t when t = run(τ, s)
 for some list of moves τ , the empty list included.
-
 Definition 26.17 (A question, kept and open). [chosen] A question is a subset Q ⊆ S; its
 answer at s is whether s ∈ Q. The answer is kept at s when t ∈ Q ⇔ s ∈ Q for every t with
 s ⇝ t, and open at s when some t with s ⇝ t has t ∈ Q ̸⇔ s ∈ Q. Write K(s) for the set of
 questions kept at s.
-
 Theorem 26.18 (What a run settles). [shown] For every machine (S, I, δ):
 
  (a) (kept never goes back) K(s) ⊆ K(δ(s, i)) for every s and i;
@@ -5103,19 +5115,18 @@ Theorem 26.18 (What a run settles). [shown] For every machine (S, I, δ):
      exactly when t ̸⇝ s. In particular the move i at s settles a question that was open exactly
      when there is no way back from δ(s, i) to s;
 
- (d) (any record) if a reading r : S → (R, ≤) into a preorder satisfies clause (i) of Definition 3.2,
+                                                   91
+ (d) (any record) if a reading r : S → (R, ≤) into a preorder satisfies clause (i) of Definition 3.2,
      then s ⇝ t and r(t) ̸≤ r(s) give t ̸⇝ s; and for every a ∈ R and every s with a ≤ r(s), the
      question {z : a ≤ r(z)} is kept at s;
 
- (e) (the machine read through what is kept) take the reading s 7→ K(s), ordered by inclusion, a
-     price list c and starts S0 . This is a Thiele machine exactly when c(i) ≥ 1 for every move i
-     that has some s with δ(s, i) ̸⇝ s, and some s0 ∈ S0 has a t with s0 ⇝ t and t ̸⇝ s0 . With
-     c ≡ 0 and such an s0 , clauses (i) and (ii) of Definition 3.2 hold and clause (iii), the toll,
-     fails.
+  (e) (the machine read through what is kept) take the reading s 7→ K(s), ordered by inclusion, a
+      price list c and starts S0 . This is a Thiele machine exactly when c(i) ≥ 1 for every move i
+      that has some s with δ(s, i) ̸⇝ s, and some s0 ∈ S0 has a t with s0 ⇝ t and t ̸⇝ s0 . With
+      c ≡ 0 and such an s0 , clauses (i) and (ii) of Definition 3.2 hold and clause (iii), the toll,
+      fails.
 
-
-                                                   91
-Proof. (a) If δ(s, i) ⇝ t then s ⇝ t, so t and δ(s, i) both answer as s does. (b) Forward, both
+Proof. (a) If δ(s, i) ⇝ t then s ⇝ t, so t and δ(s, i) both answer as s does. (b) Forward, both
 agree with s; back, take u = s. (c) If t ⇝ s and Q ∈ K(t), every u with s ⇝ u has t ⇝ u, so
 u and s both answer as t does, and Q ∈ K(s). Conversely let Q = {z : t ⇝ z}. Every z with
 t ⇝ z is in Q, so Q ∈ K(t); if K(t) ⊆ K(s) then Q ∈ K(s), and since s ⇝ t and t ∈ Q this gives
@@ -5158,30 +5169,30 @@ today’s textbooks give it] Let f : S → S and xn = f n (x0 ).
      holds exactly when the question Ba = {s ∈ H : o(s) = a} holds and is kept at some xT . If
      x0 ∈/ H and the run stops showing a, then Ba is open at x0 .
 
-  (b) (figures) Let ϕ : S → F ∗ give the figures printed so far, in order, with ϕ(f (s)) al-
-      ways an extension of ϕ(s), as in Remark 26.14. For a word w ∈ F ∗ , the question
-      {s : ϕ(s) begins with w} is kept at every state where it holds. So the sequence computed
-      begins with w exactly when that question holds and is kept at some xT .
-
-  (c) (the limit) Let γ : S → A be the guess a state shows. The run computes a in the limit when
-      γ(xt ) = a for every t from some T on. That holds exactly when the question {s : γ(s) = a}
-      holds and is kept at some xT .
-
-
 
 
                                                 92
-Proof. (a) A stopped state steps to itself, so from xT ∈ H the run stays at xT and every question
+ (b) (figures) Let ϕ : S → F ∗ give the figures printed so far, in order, with ϕ(f (s)) al-
+     ways an extension of ϕ(s), as in Remark 26.14. For a word w ∈ F ∗ , the question
+     {s : ϕ(s) begins with w} is kept at every state where it holds. So the sequence computed
+     begins with w exactly when that question holds and is kept at some xT .
+
+ (c) (the limit) Let γ : S → A be the guess a state shows. The run computes a in the limit when
+     γ(xt ) = a for every t from some T on. That holds exactly when the question {s : γ(s) = a}
+     holds and is kept at some xT .
+
+Proof. (a) A stopped state steps to itself, so from xT ∈ H the run stays at xT and every question
 is kept there; Ba fails at x0 ∈
                               / H and holds at xT . (b) By induction along the run, a word that
-ϕ(s) begins with is one ϕ(f n (s)) begins with. (c) is Theorem 26.19(a) for that question, with
+ϕ(s) begins with is one ϕ(f (s)) begins with. (c) is Theorem 26.19(a) for that question, with
+                              n
+
 the answer yes.
 
 Definition 26.21 (What a run computes). [chosen (a meaning)] What the run of f from x0
 computes is the set of questions that are open at x0 and kept at some xT , each with the answer
 it is kept at. For a machine with several moves, what a run from s to t has computed is the set
 of questions open at s and kept at t.
-
 Remark 26.22 (Why that meaning). [shown that the three definitions fit it; the choice of the
 word is the author’s] By Proposition 26.20, under the stopping definition, under Turing’s and
 under the limit definition, “the run computes a” says that a named question holds and is kept
@@ -5192,7 +5203,6 @@ a question that no tick keeps, the same clause gives, in classical logic, a late
 after every tick, and by clause (c) a machine of finitely many states on which no two arrows
 meet is back at its start again and again. So a meaning of “computes” that asks for less than a
 kept answer adds only answers that are taken back without end.
-
 Proposition 26.23 (Two cases that press on that meaning). [shown]
 
  (a) If for every state s and move i some move j has δ(δ(s, i), j) = s, then s ⇝ t implies t ⇝ s,
@@ -5217,7 +5227,9 @@ answer is computed by the pair it makes with whatever reads it out and keeps the
 server that returns to the state it left has settled nothing alone; the pair it makes with whoever
 keeps the reply has. A one-to-one machine on infinitely many states can settle things, by never
 repeating a state (Proposition 4.5).
-Remark 26.25 (Whose the pieces are). [cited] A question kept from a state on is Chandy and
+
+                                                 93
+Remark 26.25 (Whose the pieces are). [cited] A question kept from a state on is Chandy and
 Lamport’s stable property, taken at the state where it becomes fixed either way. The relation
 s ⇝ t with t ⇝ s sorts the states into the strongly connected components of the graph of
 moves, and a step with no way back is a step from one component to another. On finitely many
@@ -5226,8 +5238,7 @@ Whether a question is kept at a given state is not something a program can alway
 the question “stopped,” deciding whether it is kept at no is deciding whether the machine never
 stops (Turing, 1936; the diagonal of Proposition 13.1).
 
-                                                 93
-Theorem 26.26 (The direction). [shown, with “computes” as in Definition 26.21] Settling is
+Theorem 26.26 (The direction). [shown, with “computes” as in Definition 26.21] Settling is
 what computing is, and every computer is its shadow. Precisely, for every machine:
 
  (a) a run from s to t has computed something exactly when K(t) ̸⊆ K(s), which is exactly

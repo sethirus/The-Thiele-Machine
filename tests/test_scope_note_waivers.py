@@ -188,6 +188,7 @@ WAIVED_FILES = [
     "monograph/checks/ch21_still_possible.v",
     "monograph/checks/ch22_mixexact.v",
     "monograph/checks/ch22_or_stream.v",
+    "monograph/checks/ch22_rounding.v",
     "monograph/checks/ch22_toll.v",
     "monograph/checks/ch22_transform.v",
     "monograph/checks/ch23_even_spread.v",
