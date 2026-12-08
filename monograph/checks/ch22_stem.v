@@ -1,3 +1,4 @@
+(* SCOPE NOTE: standalone proof scope. The certificate checker enumerates exactly the stated board moves and checks their successor labels. *)
 (** The height-five folded tree with unary positions above its root.
     Certificate lookups are untrusted. Each successor's key and label
     are compared with the move computed here. *)

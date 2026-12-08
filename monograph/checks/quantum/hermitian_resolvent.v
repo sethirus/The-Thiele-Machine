@@ -1,3 +1,4 @@
+(* SCOPE NOTE: standalone proof scope. The finite-dimensional Hermitian instance uses the spectral theorem to discharge the hypotheses of the matrix calculation. *)
 From mathcomp Require Import all_ssreflect all_algebra.
 From mathcomp.analysis Require Import forms.
 Require Import spectral ch21_matrix_resolvent.

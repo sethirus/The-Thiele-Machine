@@ -376,6 +376,7 @@ Proof.
 Qed.
 
 (* The numbers of p digits, counted up from the smallest, and all the valid pairs. *)
+(* SAFE: powers of two in Z are nonnegative, including zero for a negative exponent. *)
 Definition p_digit_numbers (p : Z) : list Z :=
   map (fun i => 2 ^ (p - 1) + Z.of_nat i) (seq 0 (Z.to_nat (2 ^ (p - 1)))).
 Definition pairs (p : Z) : list (Z * Z) := list_prod (p_digit_numbers p) (p_digit_numbers p).
@@ -389,7 +390,10 @@ Proof.
   - apply no_repeats_after_a_one_to_one_map; [|apply seq_NoDup]. intros i j _ _ Hij. lia.
   - intro a. rewrite in_map_iff. split.
     + intros [i [Hi Hin]]. apply in_seq in Hin. lia.
-    + intros Ha. exists (Z.to_nat (a - 2 ^ (p - 1))). split; [lia|]. apply in_seq. lia.
+    + intros Ha.
+      assert (0 <= a - 2 ^ (p - 1)) by lia.
+      (* SAFE: the lower bound on a makes this an exact index. *)
+      exists (Z.to_nat (a - 2 ^ (p - 1))). split; [lia|]. apply in_seq. lia.
 Qed.
 
 (* The list of pairs has no repeats and holds just the valid pairs. *)
@@ -501,6 +505,7 @@ Qed.
 (* There are 2^(p - 1) numbers of p digits, and beside such a larger number each of them gives the same
    output: the butterfly forgets p - 1 bits, the whole of the smaller number but its size. *)
 Theorem all_the_smaller_numbers_go_to_one : forall p d A, 3 <= p -> p + 2 <= d -> has_p_digits p A ->
+  (* SAFE: p >= 3 makes this power of two strictly positive. *)
   length (p_digit_numbers p) = Z.to_nat (2 ^ (p - 1)) /\
   forall b, In b (p_digit_numbers p) -> butterfly p (A * 2 ^ d, b) = (A * 2 ^ d, A * 2 ^ d).
 Proof.

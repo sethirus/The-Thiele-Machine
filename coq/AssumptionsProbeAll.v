@@ -430,12 +430,13 @@ Print Assumptions Kernel.AxThiele.history_lift_is_thiele.
 Print Assumptions Kernel.AxThiele.shadow_hides_history.
 Print Assumptions Kernel.AxThiele.shadow_hides_history_reachable.
 Print Assumptions Kernel.AxThiele.moving_machine_is_a_shadow.
-(* === Kernel.AxWindow : 10 addressable theorems (unaddressable: 0) === *)
+(* === Kernel.AxWindow : 11 addressable theorems (unaddressable: 0) === *)
 Print Assumptions Kernel.AxWindow.ax_window_collision_overcharges.
 Print Assumptions Kernel.AxWindow.ax_window_no_exact_price.
 Print Assumptions Kernel.AxWindow.ax_step_price_exact.
 Print Assumptions Kernel.AxWindow.ax_window_sees_record_exact.
 Print Assumptions Kernel.AxWindow.ax_window_exact_iff_no_collision.
+Print Assumptions Kernel.AxWindow.ax_exact_under_observed_raise_decision.
 Print Assumptions Kernel.AxWindow.ax_overcharge_lower.
 Print Assumptions Kernel.AxWindow.ax_overcharge_tight.
 Print Assumptions Kernel.AxWindow.ax_exact_without_position.

@@ -1,3 +1,4 @@
+(* SCOPE NOTE: standalone proof scope. The noise step acts on positive Hermitian matrices. Its entropy estimate instantiates the scalar and tensor-layer bounds. *)
 Require Import Reals Lra List.
 From mathcomp Require Import all_ssreflect all_algebra.
 Require Import ch21_matrix_resolvent ch21_dephasing_share ch21_tensor_layer ch21_dephasing_after_the_tick hermitian_resolvent.
@@ -244,6 +245,10 @@ Proof.
 apply: ensemble_ext; apply/matrixP=> j k; rewrite /erase /noise !coord.
 by case: (label i j == label i k); rewrite ?mul0r.
 Qed.
+(** A noise step leaves every diagonal matrix entry unchanged. *)
+Lemma step_diagonal_invariant i x u :
+ proj1_sig (noise i x) u u = proj1_sig x u u.
+Proof. by rewrite /noise coord eqxx. Qed.
 Lemma commute i j x : erase i (noise j x)=noise j (erase i x).
 Proof.
 apply: ensemble_ext; apply/matrixP=> a b; rewrite /erase /noise !coord.

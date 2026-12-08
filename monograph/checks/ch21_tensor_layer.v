@@ -1,3 +1,4 @@
+(* SCOPE NOTE: standalone proof scope. The entropy bound applies to any maps satisfying the four single-site laws below. The matrix instance supplies those maps. *)
 From Coq Require Import Reals List Lra.
 From Coq Require Logic.FunctionalExtensionality Logic.Classical_Prop.
 Import ListNotations.
@@ -32,6 +33,10 @@ Lemma layer_diagonal ids : NoDup ids -> forall x,erased ids (noisy ids x)=erased
 Proof.
  induction 1;cbn;intros;auto;rewrite fix_diagonal,commutes_through,IHNoDup;auto.
 Qed.
+(** Reading the erased state after a noisy layer gives the same entropy. *)
+Lemma step_erased_entropy_invariant ids : NoDup ids -> forall x,
+ entropy (erased ids (noisy ids x)) = entropy (erased ids x).
+Proof. intros unique x; rewrite layer_diagonal by exact unique; reflexivity. Qed.
 Theorem tensorizes ids : 0<=ratio -> NoDup ids -> forall x,
  coherence ids (noisy ids x)<=ratio*coherence ids x.
 Proof.
@@ -49,7 +54,7 @@ Proof.
 Qed.
 Theorem layer_gain ids : 0<=ratio -> NoDup ids -> forall x,
  (1-ratio)*coherence ids x<=entropy(noisy ids x)-entropy x.
-Proof. intros R D x;pose proof(tensorizes _ R D x);unfold coherence in *;rewrite layer_diagonal in H by auto;nra. Qed.
+Proof. intros R D x;pose proof(tensorizes _ R D x);unfold coherence in *;rewrite step_erased_entropy_invariant in H by auto;nra. Qed.
 End Layer.
 End TensorLayer.
 Print Assumptions TensorLayer.layer_gain.

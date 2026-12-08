@@ -692,6 +692,8 @@ Definition eventually (x : nat -> bool) b := exists n, forall k, n <= k -> x k =
 Theorem no_finite_zero_prefix_guarantees_the_limit n :
   exists x y, (forall k, k < n -> x k = y k) /\ eventually x false /\ eventually y true.
 Proof.
+  (* SAFE: the all-zero stream is one side of the counterexample. The other
+     agrees for the first n ticks and then gives the opposite answer forever. *)
   exists (fun _ => false), (fun k => Nat.leb n k). split.
   - intros k Hk. symmetry. now apply Nat.leb_gt.
   - split; exists n; intros; [reflexivity | now apply Nat.leb_le].

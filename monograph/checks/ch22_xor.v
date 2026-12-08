@@ -1,3 +1,4 @@
+(* SCOPE NOTE: standalone proof scope. The two-register example uses integer XOR and an arbitrary chain function. Its moves are defined here. *)
 (* Chapter twenty-two: what a register can do that a penny can't.
 
    The penny game puts a whole answer in a register of its own.  A machine

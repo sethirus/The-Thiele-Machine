@@ -9,23 +9,23 @@ The commands below run that check from the repository root.
 BEGIN RELEASE RECORD
 Companion sources:
   https://github.com/sethirus/The-Thiele-Machine
-  tag v5.0.0
+  published tag v5.0.0
 Companion source revision:
-  the commit named by v5.0.0; print its hash with
-  git rev-list -n 1 v5.0.0
+  The receipt below accompanies this checkout. Print its source revision with
+  git rev-parse HEAD
 Dependency snapshot:
   Coq 8.18.0 and its standard library
 Build command:
   python3 scripts/reproduce_coq.py
 Audit report:
   artifacts/print_assumptions_all_proofs.json
-  SHA-256 2151208329ad72f71e5c9924e8e5f5b9
-          acf1425b51cd82efda800f86dac4c033
-  corpus digest e6a44db790098ffd2b2d886847121e4f
-                2dc31e9e3320f0f28d0816942ce0e14d
+  SHA-256 a9791066669941f49c1ca81b2a377532
+          8e90b80ecb1de064de463e2204db18f1
+  corpus digest 0849e7cfbd80576256a43a905acab233
+                7943818ecec5b93d5ad914610cf967a8
 Receipt scope:
-  1,783 named declarations in 163 files; the report and raw
-  output state the assumptions used by those declarations.
+  The report gives the number of files and declarations checked. The raw
+  output lists the assumptions Coq found for each declaration in order.
 END RELEASE RECORD
 
 Prerequisites

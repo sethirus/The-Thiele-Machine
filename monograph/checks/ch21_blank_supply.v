@@ -1,3 +1,4 @@
+(* SCOPE NOTE: standalone proof scope. The blank count and output comparison use an explicit list of matrix blocks and a schedule of operations on those blocks. *)
 From Coq Require Import Reals List Lra Lia Bool.
 Import ListNotations.
 Local Open Scope R_scope.

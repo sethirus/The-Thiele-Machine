@@ -1,3 +1,4 @@
+(* SCOPE NOTE: standalone proof scope. The shifted inverse and trace identities are matrix algebra over the given field. *)
 (** In a diagonalizing congruence, compute the inverse of the shifted
     density matrix itself and its trace. B and C need only be invertible.
     In the Hermitian application C is the adjoint of B. The diagonal

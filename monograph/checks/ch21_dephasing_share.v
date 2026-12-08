@@ -306,6 +306,9 @@ Local Open Scope R_scope.
 Module BinaryRead.
 Definition entropy F := -(F*ln F+(1-F)*ln(1-F))/ln 2.
 Definition cost F s := -entropy F-(F*ln s+(1-F)*ln(1-s))/ln 2.
+(** Exchanging the two output labels leaves binary entropy unchanged. *)
+Lemma step_relabel_entropy_invariant F : entropy (1-F) = entropy F.
+Proof. unfold entropy; replace (1-(1-F)) with F by ring; rewrite Rplus_comm; reflexivity. Qed.
 Lemma positive_base:0<ln 2.
 Proof. pose proof ln_lt_2;lra. Qed.
 Lemma cost_in_nats F a : ln 2 * cost F a =

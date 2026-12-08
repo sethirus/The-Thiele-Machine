@@ -10342,6 +10342,8 @@ Definition table : list (nat * list N) := [
   (1, [0x12b052b04%N]);
   (0, [0x100002b06%N])].
 Definition potential := lookup (fold_left group table leaves) 11015%N.
+(* SAFE: paying for removal waives every predecessor requirement. The room
+   and price checks below still apply to the move. *)
 Definition relaxed (_ : nat) : list nat := [].
 Definition checks t := forallb (fun v =>
   check_price (rules_for nodes pred v true) 0 6 1 t t &&

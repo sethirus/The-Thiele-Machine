@@ -135,6 +135,7 @@ WAIVED_FILES = [
     "minimal/VerifierSmall.v",
     # The short checks beside the book state their machines as hypotheses on the
     # standard library alone; the book, not the foundation chain, is what they check.
+    "monograph/checks/certificates/pace_groups.v",
     "monograph/checks/ch00_free_alone.v",
     "monograph/checks/ch00_free_breaker_odds.v",
     "monograph/checks/ch00_free_breaker_quantum.v",
@@ -146,6 +147,7 @@ WAIVED_FILES = [
     "monograph/checks/ch00_the_point.v",
     "monograph/checks/ch00_two_sides.v",
     "monograph/checks/ch01_whole_state_and_rule.v",
+    "monograph/checks/ch02_fixed_guess.v",
     "monograph/checks/ch03_price_on_the_move.v",
     "monograph/checks/ch05_how_many_cups.v",
     "monograph/checks/ch05_without_the_third_rule.v",
@@ -174,7 +176,9 @@ WAIVED_FILES = [
     "monograph/checks/ch20_dome.v",
     "monograph/checks/ch20_every_scale.v",
     "monograph/checks/ch20_newton.v",
+    "monograph/checks/ch20_uniform_piles.v",
     "monograph/checks/ch20_walker.v",
+    "monograph/checks/ch21_blank_supply.v",
     "monograph/checks/ch21_dephasing.v",
     "monograph/checks/ch21_dephasing_after_the_tick.v",
     "monograph/checks/ch21_dephasing_share.v",
@@ -183,14 +187,18 @@ WAIVED_FILES = [
     "monograph/checks/ch21_levers_boxes.v",
     "monograph/checks/ch21_levers_forever.v",
     "monograph/checks/ch21_levers_general.v",
+    "monograph/checks/ch21_matrix_resolvent.v",
     "monograph/checks/ch21_receipts.v",
     "monograph/checks/ch21_room.v",
     "monograph/checks/ch21_still_possible.v",
+    "monograph/checks/ch21_tensor_layer.v",
     "monograph/checks/ch22_mixexact.v",
     "monograph/checks/ch22_or_stream.v",
     "monograph/checks/ch22_rounding.v",
+    "monograph/checks/ch22_stem.v",
     "monograph/checks/ch22_toll.v",
     "monograph/checks/ch22_transform.v",
+    "monograph/checks/ch22_xor.v",
     "monograph/checks/ch23_even_spread.v",
     "monograph/checks/ch23_final_answers.v",
     "monograph/checks/ch23_pair_exact_test.v",
@@ -198,6 +206,8 @@ WAIVED_FILES = [
     "monograph/checks/ch23_what_a_run_computes.v",
     "monograph/checks/ch23_wiping.v",
     "monograph/checks/ch23_wired_together.v",
+    "monograph/checks/quantum/entropy_from_matrices.v",
+    "monograph/checks/quantum/hermitian_resolvent.v",
 ]
 
 
@@ -205,7 +215,7 @@ def proof_files() -> list[Path]:
     return sorted(
         list((REPO_ROOT / "coq").rglob("*.v"))
         + list((REPO_ROOT / "minimal").glob("*.v"))
-        + list((REPO_ROOT / "monograph" / "checks").glob("*.v"))
+        + list((REPO_ROOT / "monograph" / "checks").rglob("*.v"))
     )
 
 

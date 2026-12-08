@@ -694,9 +694,6 @@ Proof.
     split; [apply maxl_in; discriminate|]. apply andb_true_iff. split; [apply Nat.ltb_lt; lia | apply Nat.leb_le; lia].
 Qed.
 
-Lemma freeb_0 : forall p P, freeb p P 0 = true.
-Proof. intros. unfold freeb. reflexivity. Qed.
-
 Lemma is_unit_spec : forall b, is_unit b = true <-> b = e (lead b).
 Proof. intro b. unfold is_unit. apply N.eqb_eq. Qed.
 
@@ -1395,7 +1392,7 @@ Section BelowJ.
         assert (HlenY : length Y <= S p) by (pose proof (length_pia (w :: X)); simpl in H; unfold Y; lia).
         pose proof (J_SI Y (S p) (canonical_pia _) ltac:(lia) HlenY) as HIY.
         assert (Hfree : freeb (S p) (fr (S p) Y) (lead w) = true).
-        { destruct (lead w) as [|a] eqn:Ea; [apply freeb_0|].
+        { destruct (lead w) as [|a] eqn:Ea; [reflexivity|].
           assert (F1 : freeb p (fr p X) (S a) = true).
           { apply freeb_top.
             - apply maxl_lt; [|lia]. intros j Hjj. apply (pures_fr_lt p X (S a) j HcX); [lia | exact Hjj].

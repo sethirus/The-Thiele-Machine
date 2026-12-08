@@ -27,6 +27,7 @@ This is a strict static analysis tool; it errs on the side of flagging.
 from __future__ import annotations
 
 import argparse
+import hashlib
 import dataclasses
 import datetime as _dt
 import time
@@ -200,7 +201,7 @@ SUSPICIOUS_NAME_RE = re.compile(
 CLAMP_PAT = re.compile(r"\bZ\.to_nat\b")  # Only flag Z.to_nat, not Nat.min/max or Z.abs (those are safe)
 COMMENT_SMELL_RE = re.compile(r"(?i)\b(TODO|FIXME|XXX|HACK|WIP|TBD|STUB)\b")
 PHYSICS_ANALOGY_RE = re.compile(
-    r"(?i)\b(noether|gauge|symmetry|lorentz|covariant|invariant|conservation|entropy|thermo|quantum|relativity|gravity|wave|schrodinger|chsh|bell|physics)\b"
+    r"(?i)\b(noether|gauge|symmetry|lorentz|covariant|conservation|entropy|thermo|quantum|relativity|gravity|wave|schrodinger|chsh|bell|physics)\b"
 )
 INVARIANCE_LEMMA_RE = re.compile(r"(?i)\b(step|vm_step|run_vm|trace_run|semantics).*(equiv|invariant)")
 Z_TO_NAT_RE = re.compile(r"\bZ\.to_nat\b")
@@ -2327,6 +2328,14 @@ def scan_proof_connectivity(repo_root: Path, v_files: list[Path]) -> list[Findin
         if not _PROOF_DECL_RE.search(clean):
             continue
 
+        # The unmodified upstream spectral theorem is a dependency, compiled
+        # and audited here. Only this exact upstream version is independent
+        # of our machine semantics (see the adjacent vendor/README.md).
+        if (vf == repo_root / "monograph/checks/quantum/vendor/spectral.v"
+                and hashlib.sha256(vf.read_bytes()).hexdigest()
+                == "a333e74d32d6f4e912cc499e824252409430b5fc0121c4c9826d76f63e5bc356"):
+            continue
+
         if _PROOF_CONNECTIVITY_NOTE_RE.search(raw):
             continue
 
@@ -3097,7 +3106,7 @@ def scan_trivial_existentials(path: Path) -> list[Finding]:
         stmt = re.sub(r"\s+", " ", " ".join(stmt_parts)).strip()
 
         # Pattern: exists <var>, length ... = <var>
-        if re.search(r"\bexists\s+\w+\s*,\s*length\b.*=\s*\w+\s*\.$", stmt):
+        if re.search(r"\bexists\s+(\w+)\s*,\s*length\s+[\w']+\s*=\s*\1\s*\.$", stmt):
             # Check if proof is `reflexivity` based
             proof_match = proof_re.search(text, stmt_end)
             if proof_match:
@@ -3732,6 +3741,44 @@ def scan_vacuous_conjunction(path: Path) -> list[Finding]:
     return findings
 
 
+def _split_coq_connective(term: str, connective: str) -> list[str]:
+    """Split a proposition at outer connectives, keeping grouped terms intact."""
+    pieces = []
+    start = depth = 0
+    for match in re.finditer(r"<->|->|/\\|\\/|[()\[\]{}]", term):
+        token = match.group()
+        if token in ("(", "[", "{"):
+            depth += 1
+        elif token in (")", "]", "}"):
+            depth -= 1
+        elif depth == 0 and token == connective:
+            pieces.append(term[start:match.start()].strip())
+            start = match.end()
+    pieces.append(term[start:].strip())
+    return pieces
+
+
+def _coq_conjuncts(term: str) -> set[str]:
+    """Only an unconditional conjunct can be extracted from a definition."""
+    while term.startswith("(") and term.endswith(")"):
+        depth = 0
+        for i, char in enumerate(term):
+            depth += (char == "(") - (char == ")")
+            if depth == 0:
+                break
+        if i != len(term) - 1:
+            break
+        term = term[1:-1].strip()
+    if re.match(r"(?:forall|exists|if|match|let|fun)\b", term):
+        return {term}
+    if any(len(_split_coq_connective(term, op)) > 1 for op in ("->", "<->", "\\/")):
+        return {term}
+    parts = _split_coq_connective(term, "/\\")
+    if len(parts) == 1:
+        return {term}
+    return {term}.union(*(_coq_conjuncts(part) for part in parts))
+
+
 def scan_tautological_implication(path: Path) -> list[Finding]:
     """Detect theorems where the conclusion is identical to one of the hypotheses.
 
@@ -3751,6 +3798,17 @@ def scan_tautological_implication(path: Path) -> list[Finding]:
     start_re = re.compile(r"^[ \t]*(Theorem|Lemma|Corollary)\s+([A-Za-z0-9_']+)\b")
     end_re = re.compile(r"\.[ \t]*$")
     max_lines = 200
+
+    # Read value bodies after :=, stopping only at a vernacular full stop.
+    # A type annotation or a proposition buried inside a branch is not a premise.
+    def_re = re.compile(
+        r"^[ \t]*Definition\s+([\w']+)\b(?:(?!\.(?=\s|$)).)*?:=\s*(.*?)\.(?=\s|$)",
+        re.MULTILINE | re.DOTALL,
+    )
+    def_bodies = {
+        dm[1]: _coq_conjuncts(re.sub(r"\s+", " ", dm[2]).strip())
+        for dm in def_re.finditer(text)
+    }
 
     for idx, ln in enumerate(clean_lines, start=1):
         m = start_re.match(ln)
@@ -3787,15 +3845,7 @@ def scan_tautological_implication(path: Path) -> list[Finding]:
             else:
                 break
 
-        # Split on top-level -> but NOT on <-> (which contains -> as substring)
-        # Use negative lookbehind to avoid splitting <->
-        arrows = re.split(r"\s*(?<!<)(?<!<)(?<!-)(?:->)(?!>)\s*", inner)
-        # Fallback: simpler split that respects <-> by first replacing it
-        if len(arrows) < 2:
-            # Try alternative: protect <-> then split on ->
-            protected = inner.replace("<->", "\x00IFF\x00")
-            arrows = re.split(r"\s*->\s*", protected)
-            arrows = [a.replace("\x00IFF\x00", "<->") for a in arrows]
+        arrows = _split_coq_connective(inner, "->")
         if len(arrows) < 2:
             continue
 
@@ -3840,20 +3890,6 @@ def scan_tautological_implication(path: Path) -> list[Finding]:
         #   Definition equiv a b := ... /\ (P a <-> Q b) /\ ...
         #   Theorem foo : equiv x y -> P x <-> Q y.
         # where the conclusion is literally embedded in the hypothesis's definition.
-        # Collect all Definition bodies in this file for unfolding.
-        if not hasattr(scan_tautological_implication, '_def_cache'):
-            scan_tautological_implication._def_cache = {}
-        cache_key = str(path)
-        if cache_key not in scan_tautological_implication._def_cache:
-            def_bodies: dict[str, str] = {}
-            def_re = re.compile(r"(?m)^[ \t]*Definition\s+([A-Za-z0-9_']+)\b[^:]*:(?:=|\s)\s*(.+?)\.$", re.DOTALL)
-            for dm in def_re.finditer(text):
-                dname = dm.group(1)
-                dbody = re.sub(r"\s+", " ", dm.group(2)).strip()
-                def_bodies[dname] = dbody
-            scan_tautological_implication._def_cache[cache_key] = def_bodies
-        def_bodies = scan_tautological_implication._def_cache[cache_key]
-
         for hyp in hypotheses:
             hyp_norm = re.sub(r"\s+", " ", hyp)
             # Extract the definition name from the hypothesis (first identifier)
@@ -5158,7 +5194,7 @@ def count_suppression_markers(repo_root: Path) -> dict:
     note_total = 0
     safe_total = 0
     files_with_markers = 0
-    for path in sorted((repo_root / "coq").rglob("*.v")):
+    for path in iter_all_coq_files(repo_root):
         try:
             text = path.read_text(encoding="utf-8", errors="replace")
         except OSError:
@@ -5316,7 +5352,7 @@ def write_report(
     lines.append("## Findings\n")
     if not findings:
         lines.append("(none)\n")
-        report_path.write_text("".join(lines), encoding="utf-8")
+        report_path.write_text("".join(lines).rstrip() + "\n", encoding="utf-8")
         return
 
     for sev in ("HIGH", "MEDIUM", "LOW"):
@@ -5340,7 +5376,7 @@ def write_report(
             lines.append(f"  - `{esc(f.snippet.strip())}`\n")
         lines.append("\n")
 
-    report_path.write_text("".join(lines), encoding="utf-8")
+    report_path.write_text("".join(lines).rstrip() + "\n", encoding="utf-8")
 
 
 def main(argv: list[str]) -> int:

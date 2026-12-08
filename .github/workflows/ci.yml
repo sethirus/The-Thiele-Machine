@@ -202,6 +202,7 @@ jobs:
           # between coq/_CoqProject, on-disk .v files, and the canonical
           # NON_PROOF_BEARING_FILES list shows up here with a clear
           # diagnostic before the heavier audits run.
+          echo "::add-matcher::.github/ci-errors.json"
           python -m pytest tests/test_coq_proof_scope.py -v
           python scripts/inquisitor.py --report INQUISITOR_REPORT.md
 
@@ -354,7 +355,9 @@ jobs:
       - name: Run pytest (FULL suite — no marker filter, no skips)
         # --strict-backends turns backend-missing skips into hard failures,
         # so a silently broken toolchain install cannot shrink this job.
-        run: python -m pytest tests/ -q --tb=short --strict-backends
+        run: |
+          echo "::add-matcher::.github/ci-errors.json"
+          python -m pytest tests/ -q --tb=short --strict-backends
 
   # The book and the mathematical specification must build. This compiles
   # them from source; the committed PDF/plaintext copies are refreshed by the
@@ -392,6 +395,13 @@ jobs:
     runs-on: ubuntu-24.04
     steps:
       - uses: actions/checkout@v4
+      - name: Make room for the pinned Lean toolchain and Mathlib
+        # This proof job uses over 12 GiB before Lake builds the book.
+        # The Android SDK on the disposable Ubuntu image is unused here.
+        run: |
+          sudo rm -rf /usr/local/lib/android/sdk
+          df -h .
+          echo "::add-matcher::.github/ci-errors.json"
       - uses: leanprover/lean-action@v1
         with:
           lake-package-directory: monograph/checks/lean

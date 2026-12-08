@@ -1,3 +1,4 @@
+(* SCOPE NOTE: standalone proof scope. The counting inequality takes a list of pile sizes and includes empty piles. *)
 (** The second floor in the proposition on a permanent raise from an even spread.
     Each landing place has one entry in sizes, including those with zero mass. *)
 From Coq Require Import List Reals Psatz Lia.

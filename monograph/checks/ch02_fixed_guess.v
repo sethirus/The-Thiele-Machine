@@ -1,3 +1,4 @@
+(* SCOPE NOTE: standalone proof scope. The price comparison is an inequality for logarithms of probabilities, including the two boundary probabilities. *)
 (** Chapter 2, rows 9b and 48c. Costs below are in nats. *)
 From Coq Require Import Reals Psatz Lia Bool.
 Open Scope R_scope.

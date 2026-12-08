@@ -1,11 +1,11 @@
 # INQUISITOR REPORT
-Generated: 2026-11-27 00:51:45Z (UTC)
-Scanned: 227 Coq files across the repo
+Generated: 2026-12-08 05:15:01Z (UTC)
+Scanned: 244 Coq files across the repo
 ## Summary
 - HIGH: 0
 - MEDIUM: 0
-- LOW: 0
-- SCOPE NOTES: 77 in-source scope markers across 64 files (65 SCOPE NOTE, 12 SAFE markers)
+- LOW: 1
+- SCOPE NOTES: 201 in-source scope markers across 175 files (176 SCOPE NOTE, 25 SAFE markers)
   - Read the severity counts as *unsuppressed* findings. Each scope note silences one check at one site; the justification is the comment text itself. Grep for the markers to audit them.
 
 ## Rules
@@ -75,7 +75,16 @@ Scanned: 227 Coq files across the repo
 - `KERNEL_CONVERTIBILITY_VACUITY`: theorem conclusion is kernel-convertible (after δ/ι/ζ/β reduction) to `True` or to a hypothesis — verified by `scripts/vacuity_gate.py` running synthesised Coq proofs (HIGH)
 
 ## Vacuity Ranking (file-level)
-(no files scored above zero — no trivially-true or placeholder patterns detected)
+Files scored by trivially-true / placeholder / definitional-proof heuristics.
+Score >= 100 → MEDIUM finding (fails gate). Score >= 50 → LOW warning.
+
+| score | tags | file |
+|---:|---|---|
+| 65 | const-fun | `monograph/checks/ch21_blank_supply.v` |
 
 ## Findings
-(none)
+### LOW
+
+#### `monograph/checks/ch21_blank_supply.v`
+- L1: **VACUITY_SCORE** — Vacuity score 65 ≥ LOW threshold 50. Tags: const-fun. Review for trivially-true/placeholder/definitional proofs that don't advance the core goal.
+  - `(file-level vacuity scan)`
