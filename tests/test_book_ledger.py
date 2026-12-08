@@ -30,6 +30,7 @@ def _norm(s: str) -> str:
     s = s.replace("{,}", ",").replace("---", "—").replace("--", "–")
     s = re.sub(r"\\emph\{([^}]*)\}", r"\1", s)
     s = re.sub(r"\\textbf\{([^}]*)\}", r"\1", s)
+    s = s.replace(r"\par\smallskip", " ")
     s = s.replace("\\&", "&").replace("\\%", "%").replace("\\_", "_").replace("~", " ")
     s = re.sub(r"\$([^$]*)\$", r"\1", s)
     return re.sub(r"\s+", " ", s).strip().rstrip(".")
