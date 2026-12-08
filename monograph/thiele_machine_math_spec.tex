@@ -5545,7 +5545,7 @@ differ, $p=i-d$ and $q=j-d$ give $x_p\ne x_q$ and $x_{p+1}=x_{q+1}$.
 
 \begin{remark}\label{spec:lambda}
 For branching steps Proposition~\ref{spec:branch-choice} says little: in the lambda calculus every term $N$ is
-one step from $(\lambda x.x)N$ and from $(\lambda y.N)M$, for any $M$ and $y$ not free in $N$. The single-run
+one step from $(\lambda x.x)N$ and from $(\lambda y.N)M$, where $M$ can be chosen different from $N$ so the two starting terms are distinct, and $y$ is not free in $N$. The single-run
 statement, Theorem~\ref{spec:branch-run}, applies to one run of any kind of step, including noisy and quantum
 steps with infinitely many yes states. Steps in continuous time are not covered.
 \end{remark}

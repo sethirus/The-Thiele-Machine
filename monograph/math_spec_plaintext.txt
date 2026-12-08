@@ -16,7 +16,7 @@
         The contents give the book’s chapter number beside each title. Theorem numbers belong
     to this volume. A tag beside a statement tells you whether the author chose a rule, assumed
     something about the world, cited a source or proved the result. The book’s claim ledger is
-    on page 386 of the manuscript.
+    on page 388 of the manuscript.
 
 
 
@@ -6991,9 +6991,10 @@ least d where they differ, p = i − d and q = j − d give xp ̸= xq and xp+1 =
 
 Argued in Chapter 23 of the book.
 Remark 26.5. For branching steps Proposition 26.3 says little: in the lambda calculus every term
-N is one step from (λx.x)N and from (λy.N )M , for any M and y not free in N . The single-run
-statement, Theorem 26.4, applies to one run of any kind of step, including noisy and quantum
-steps with infinitely many yes states. Steps in continuous time are not covered.
+N is one step from (λx.x)N and from (λy.N )M , where M can be chosen different from N so the
+two starting terms are distinct, and y is not free in N . The single-run statement, Theorem 26.4,
+applies to one run of any kind of step, including noisy and quantum steps with infinitely many
+yes states. Steps in continuous time are not covered.
 
 Thesis 26.6 (The Thiele thesis). [thesis] Every physical system, taken together with everything it
 interacts with, evolves by steps that keep the even spread: on a countable set of states, the step’s
@@ -7013,14 +7014,12 @@ two points and keep the measure. For Norton’s dome on a line through the top, 
 with H = 12 p2 − 32 |q|3/2 : a motion reaches or leaves q = 0 at rest only if H = 0, a set of Lebesgue
 measure zero made of four curves and the origin; off it every state has exactly one motion for all
 time, the flow is one-to-one and keeps Lebesgue measure by the energy and time coordinates
-of Section 23.1. At the resting top Newton’s law admits several continuations. Two states at
 
                                                  126
-equal
+of Section 23.1. At the resting top Newton’s law admits several continuations. Two states at
+equal
  √ distance on opposite sides moving up with H = 0, reach the top together at rest after time
-2 3 |q| .
-       1/4
-
+2 3 |q|1/4 .
 
 Proposition 26.8 (Room outside a merge, where nothing is lost). [shown] Let G : M × O →
 M × O be one-to-one, written G(x, o) = (g(x, o), h(x, o)), and let J ⊆ M × O be a set of joint
@@ -7050,6 +7049,7 @@ the answer is a computable box that no run from any input ever turns from up to 
 accepted and rejected inputs alike. Proposition 26.11 shows that everything in this statement
 but computability holds by definition of any process with final answers and a next state for every
 state, taken on the states its runs reach from inputs indexed by N, which are countably many.
+
 Proposition 26.11 (Final answers are a reading that never goes back). [shown] Let f : S → S,
 a set of starts, and an answer q : S → {⊥, yes, no} be given, ordered by ⊥ ≤ yes, ⊥ ≤ no and
 each value below itself. On the states reachable from the starts, q is final (once q(s) is yes or no,
@@ -7060,17 +7060,21 @@ Proof. If q(s) = ⊥ the inequality holds; if q(s) is yes or no, q(s) ≤ q(f (s
 q(f (s)) = q(s).
 
 Argued in Chapter 23 of the book.
+
 Proposition 26.12 (What a final answer accepts). [shown] Let f : S → S on a countable S
 coded in N, ι : N → S, and a box r, all computable, with r(f n (ι(x))) = yes ⇒ r(f n+1 (ι(x))) = yes
 for every x, n. Let A = {x : ∃n r(f n (ι(x))) = yes}.
 
  (a) A is listable: some program lists exactly the elements of A.
+
  (b) Every listable set is the set A of such a description.
- (c) Given the statement of Remark 26.10, every set that a physical process accepts with final
-     answers is listable.
+
 
                                                    127
- (d) The condition on rejected inputs is needed: the reading that starts at no, is yes while
+ (c) Given the statement of Remark 26.10, every set that a physical process accepts with final
+     answers is listable.
+
+ (d) The condition on rejected inputs is needed: the reading that starts at no, is yes while
      program x is running, and falls to no for good when it stops, is yes for good exactly on the
      programs that never stop, and that set is not listable.
 
@@ -7104,7 +7108,6 @@ sequence computed stays by his definition of it. Neither is held by the model’
 are priced at zero.
 
 Argued in Chapter 23 of the book.
-
 Proposition 26.15 (A machine that stops, read through whether it has stopped). [shown] Let
 g : S ⇀ S be a partial step, H the states with no next step, ḡ(s) = g(s) for s ∈
                                                                                 / H and ḡ(s) = s
@@ -7116,17 +7119,15 @@ Proof. A stopped state stays stopped, so the box never falls; the run from s0 ra
 move costs 1.
 
 Argued in Chapter 23 of the book.
-
 Theorem 26.16 (The blindfold). [shown] Let (S, I, δ) be a machine with s0 ∈ S and a list of
 moves τ such that x = run(τ, s0 ) ̸= s0 . Let Ŝ = S × {no, yes}, δ̂((s, β), i) = (δ(s, i), β ′ ) with
 β ′ = yes when β = yes or δ(s, i) = x and β ′ = no otherwise, ĉ ≡ 1, the box r̂(s, β) = β, and
 starts {(s, no) : s ∈ S}. Then:
 
- (a) (Ŝ, I, δ̂, r̂, ĉ) with those starts is a Thiele machine;
+                                                 128
+ (a) (Ŝ, I, δ̂, r̂, ĉ) with those starts is a Thiele machine;
 
-
-                                                   128
- (b) through the window π(s, β) = s, every run of it is a run of (S, I, δ): π(run(τ ′ , (s, β))) =
+ (b) through the window π(s, β) = s, every run of it is a run of (S, I, δ): π(run(τ ′ , (s, β))) =
      run(τ ′ , s) for every τ ′ , s, β;
 
  (c) (s, no) and (s, yes) have the same picture and different readings, so no function of the
@@ -7177,11 +7178,12 @@ Proof. Draw the run from s to t. From t you can carry on along any legal path. E
 could then see was already somewhere you could reach from s, by taking the drawn run first.
 (a) and (b). A question kept at s has the same answer everywhere you can reach from s. The
 first step can only take possible futures off that list. The question therefore stays kept. Any
-two looks from s on agree. Conversely, if any two looks agree, take the first look right now at s.
-Every later one agrees with it. That’s the definition of kept.
 
-                                                129
-(c). Can you walk back from t to s? If you can, the two places have exactly the same futures. A
+
+                                                   129
+two looks from s on agree. Conversely, if any two looks agree, take the first look right now at s.
+Every later one agrees with it. That’s the definition of kept.
+(c). Can you walk back from t to s? If you can, the two places have exactly the same futures. A
 question kept at either is kept at both.
 If you can’t, put a pencil ring round every place from which you can get back to s. State s is
 inside its own ring by the empty walk. State t is outside. Could any future of t lie inside? Walk
@@ -7230,12 +7232,12 @@ today’s textbooks give it] Let f : S → S and xn = f n (x0 ).
 
  (b) (figures) Let ϕ : S → F ∗ give the figures printed so far, in order, with ϕ(f (s)) al-
      ways an extension of ϕ(s), as in Remark 26.14. For a word w ∈ F ∗ , the question
-     {s : ϕ(s) begins with w} is kept at every state where it holds. So the sequence computed
-     begins with w exactly when that question holds and is kept at some xT .
 
+                                               130
+      {s : ϕ(s) begins with w} is kept at every state where it holds. So the sequence computed
+      begins with w exactly when that question holds and is kept at some xT .
 
-                                              130
- (c) (the limit) Let γ : S → A be the guess a state shows. The run computes a in the limit when
+ (c) (the limit) Let γ : S → A be the guess a state shows. The run computes a in the limit when
      γ(xt ) = a for every t from some T on. That holds exactly when the question {s : γ(s) = a}
      holds and is kept at some xT .
 
@@ -7285,7 +7287,6 @@ answer is computed by the pair it makes with whatever reads it out and keeps the
 server that returns to the state it left has settled nothing alone; the pair it makes with whoever
 keeps the reply has. A one-to-one machine on infinitely many states can settle things, by never
 repeating a state (Proposition 4.5).
-
 
 
 
