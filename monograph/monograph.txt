@@ -8910,130 +8910,146 @@ visible and the stopping proof still goes through. That time we gave the propose
 
 Five real systems
 
-Go and find the move where somebody pays. In one system money changes hands
-when a record goes in. In another you stand to lose money if you go back on what
-you wrote. Those can look much the same the day everybody keeps their word.
-What happens the day somebody doesn’t?
-    I’ll give you the answer first, because it’s one sentence and it surprised me. Of the
-five, read through the pieces of four I copied out and the ideas of the fifth, one takes
-a fee at the moment of the write, and that one leaks at exactly the place chapter
-eleven said a counter leaks: where it goes back down.
-    “Price” needs one meaning for all five, or the answer is whatever I want it to
-be. So here it is, fixed before looking. A system prices an event if it attaches one
-of three costs to it. A fee is something taken at the event itself, whatever happens
-afterwards. A bond is something put at risk by the event and lost only if some later
-event happens, like a contradiction. Think of a deposit on an apartment, which the
-landlord keeps only if you wreck the place. A budget is a limited allowance the
-event draws down, so only so many such events can ever happen. A wall isn’t a
-price under this. Nobody pays a scrambling function; undoing one is just too hard.
-Neither is work a system needs and never charges for. The table at the end has a
-column for each of the three, and because the definition came first, what the table
-shows is a finding about the five, not something I arranged.
-    Three things are easy to blur here, so I’ll keep them apart all the way through.
-There’s the real system, the document that real money and real security run on.
-There’s my copy, one piece of that document, copied out small enough to check
-by hand. And for some of the five there’s a yardstick, a tiny model that takes one
-condition as given and says what follows. A claim checked at one level isn’t a claim
-about the level above it. Near the end of the gas section I’ll walk gas through all
-three, so you can see where each claim stops.
+Suppose I want to put my name in a book. You say that’ll be a dollar. I hand it over,
+write my name and go home. Next door there’s another book. This time you ask me
+to leave a dollar with you. If I come back and cross my name out, you keep it. Leave
+my name there until tomorrow and I get it back. I still have to find a dollar in my
+pocket. But did writing my name cost me a dollar both times? Come back tomorrow
+and look at the two accounts.
+    That’s the question I wanted to take to five real systems that keep records. I’ll use
+three words for what I might find. In the first book I paid a fee. The charge went on
+my account when I wrote. In the second I put up a bond. The write put my dollar at
+risk. Some further condition has to be met before I lose it. For a third arrangement,
+give me a strip of five tickets. I tear one off each time I write, and I never get any
+new ones. That’s a budget. You can count how many writes I have left. A fresh strip
+every morning would limit my writing per day. It wouldn’t put a limit on my whole
+writing career, such as it is.
+    I’ll ask about a particular event in each system. At that event, does a charge go
+on the account? Does somebody put something at risk? Does a supply that can’t be
+renewed get smaller? A calculation can take a great deal of work even if the system
+makes no such charge. Suppose a puzzle lock keeps the book shut. I might spend
+hours working out how to open it. Find me the entry in the book that charged me
+for any of those attempts. In the table at the end I want to know what, if anything,
+the system actually makes someone pay.
+    Four times I’ll take a little piece of a published set of rules and work through it
+on paper. For the fifth I’ll follow the idea in its published description. Sometimes I’ll
+also make a much smaller machine that keeps just the feature I want to measure.
+Those give me different sorts of evidence. I can tell you what a rule says, I can
+show you what happens in the piece I copied, and I can prove a fact about my little
+machine. A computer running the full system may be doing any number of other
+things at the same time. When we get to gas, we’ll follow one write through all
+three accounts.
 
 
-18.1 Proof-of-stake finality: the price is on going back
-Suppose the three of us each keep a notebook saying who has paid whom. Until
-this morning all three copies agreed. Now you show me one next page, and our
+
 
                                                   237
 238   18 Five real systems
 
 
-               friend shows me another. Which page can I safely carry forward? That’s a problem
-               Ethereum has. Its notebook is a shared ledger kept on many computers. A page in
-               our story stands for a block, a batch of transactions that points back to the block
-               before it. Follow those pointers and you get a chain. Two different blocks pointing
-               to the same previous block give you the fork in our notebooks. Ethereum uses votes
-               to decide which blocks are final. The system weights each person’s vote by the
-               money they’ve locked up. That money is their stake, and the people voting are
-               called validators. They vote on checkpoints, blocks picked out at regular numbered
-               rounds, which they call epochs. A vote isn’t for one checkpoint. It’s a link from a
-               checkpoint the validator already trusts to a later one, and every chain starts from
-               one first block, the genesis block, which counts as trusted from the start. In the
-               design Vitalik Buterin and Virgil Griffith published in 2017, called Casper, getting to
-               final takes two steps. Start your finger on the trusted first block. If votes worth at
-               least two thirds of all the stake point from there to a checkpoint, you can mark that
-               checkpoint justified. It can now serve as a starting place for the same test. When a
-               justified checkpoint gets a two-thirds link to its own direct child one round later, go
-               back to the parent and mark the parent final. Which block did you just mark? The
-               parent. The child’s votes helped settle its parent. The record is “this checkpoint is
-               final.”
-                   Two rules carry the price. Don’t vote for two different targets in the same round.
-               And don’t cast a vote whose span, from where it starts to where it lands, surrounds
-               the span of another of your votes. A link from round 1 to round 4, say, surrounds
-               one from round 2 to round 3. Break either, and your deposit can be destroyed, which
-               is called slashing. Two checkpoints contradict each other when they sit on different
-               branches, so neither is an ancestor of the other. The theorem they prove, which
-               they call accountable safety, says that if two checkpoints that contradict each other
-               ever both become final, at least a third of the stake broke a rule and can be slashed.
-               So the price is on going back, on making the record contradict itself. Writing the
-               record, voting honestly to finalize, costs no stake at all. In the terms above, Casper’s
-               price is a bond. The deposit stands behind every vote, the honest ones included, and
-               it’s taken from a validator whose own votes contradict each other. The paper also
-               drains it slowly from a validator that stops voting, which it calls an inactivity leak.
-                   Do it with three validators of equal stake. Draw the genesis block at round 0, two
-               competing blocks at round 1, and one child of each at round 2. Let A and B vote
-               both links on the left branch, genesis to its first block and that block to the next. Let
-               B and C vote both links on the right.
-                                                         18.1 Proof-of-stake finality: the price is on going back   239
+                   Here’s the part that surprised me. Among the five record-making events I looked
+               at, just one carries a fee as the record goes in. In that system you can also clear the
+               entry and earn a credit. Remember the counter in Chapter 11 that could go back
+               down? We’ll have a real bill to try it on.
 
 
-           ROUND 0                                             genesis
+               18.1 Proof-of-stake finality: the price is on going back
 
-                                             A, B                    B, C
+               Suppose the three of us each keep a notebook of payments. Yesterday our copies
+               agreed right down to the last page. This morning you and our friend each bring me
+               a new page, and the two of you have written different things. Which page can I
+               safely carry forward into tomorrow’s book?
+                   Ethereum keeps a ledger, a record of transactions shared across many computers.
+               In our story one page stands for a batch of transactions called a block. Each new
+               block carries a reference to the preceding one. Follow the references back and you
+               can trace a chain. Both of this morning’s pages refer to yesterday’s. That’s how we
+               got two branches.
+                   In 2017 Vitalik Buterin and Virgil Griffith described a voting system called Casper.
+               Its job was to mark which parts of such a chain people could treat as settled. Here’s
+               how to read one of its votes. A voter picks two checkpoints, an earlier one they
+               already trust and a later one on the same branch. The vote says which two, so we
+               can draw it as an arrow. Checkpoints come at numbered rounds called epochs. The
+               voters are called validators. They lock up money, their stake. In the rule we’re trying,
+               a deposit twice the size of mine carries twice the voting weight.
+                   Start at round zero with the first block, called genesis. It counts as trusted from
+               the start. Look for votes from there to one particular later checkpoint. If they carry
+               at least two thirds of the total stake, mark that later checkpoint justified. You may
+               now start another arrow from there and apply the rule again. There’s a second
+               mark, final. Suppose a justified checkpoint gets that much support for an arrow to
+               its own child in the very next round. Go back to the beginning of that arrow and
+               write FINAL beside the parent. Which page can I carry forward? The votes for the
+               child have helped settle its parent.
+                   When does anyone lose money? A validator mustn’t vote for two different targets
+               in the same round. There’s a second rule about two votes by the same validator.
+               Write their round numbers as pairs. A vote from 1 to 4 starts strictly before a vote
+               from 2 to 3 and ends strictly after it. One surrounds the other, which the rule forbids.
+               A validator who breaks either rule can lose stake, a penalty called slashing. The
+               system also has a separate penalty for prolonged inactivity. An ordinary vote costs
+               its signer no part of the deposit just for voting.
+                   Buterin and Griffith asked what the signatures would tell us if the system ever
+               marked two incompatible pages FINAL. Incompatible means neither one can be
+                                                        18.1 Proof-of-stake finality: the price is on going back   239
 
 
-           ROUND 1               left                                             right
+reached by tracing the other back through its parents. Their theorem, called account-
+able safety, says that the signed votes would then identify at least a third of the stake
+as liable to slashing. That’s a bond behind a record. Let’s see what evidence you’d
+actually have in your hands.
+   Look at the fork in the drawing. Yesterday’s page is at the top. The letters A,
+B and C stand for three validators with equal deposits. Read each arrow as a slip
+already signed. On the left are the signatures A and B, on the right B and C. Each
+pair accounts for two thirds. Start with genesis, follow the arrows and use the two
+marking rules yourself.
+           ROUND 0                                            genesis
 
-                                 A, B                                            B, C
+                                             A, B                   B, C
 
-           ROUND 2         left child                                             right child
 
- Circle the name that voted on both branches. If each pair of voters came to tell you its own branch was
-                             settled, whose two votes would you ask to see?
-    Each link has two of the three votes, two thirds of the stake. So both round-1
-blocks are justified, each has a two-thirds link to its child, and both are final. They’re
-siblings, so neither is an ancestor of the other. That’s two final checkpoints that
-contradict each other, the very thing the theorem puts a price on. B voted for two
-different targets in round 1, so B’s third of the stake can be slashed. A and C each
-voted one link landing in round 1 and one landing in round 2, which neither doubles
-nor surrounds, so they broke no rule. The picture records votes; nothing in it takes
-anybody’s money. What it shows is that the theorem’s condition can actually happen:
-forks like that can be built, and the theorem fires on them.
-    Why does the theorem hold? Walk it. Say two contradicting checkpoints are both
-final, one in round v and the other in round w.
-    If v and w are the same round, then two groups, each with two thirds of the
-stake, voted links landing in that round on two different blocks. Two thirds plus two
-thirds is four thirds, more than everything, so the two groups share at least a third.
-Every validator in that shared part voted two different targets in one round.
-    If they’re different rounds, say v is the earlier one. The earlier checkpoint is final,
-so a two-thirds link runs from it at round v to its child at round v plus one; call that
-its finalizing link.
-    Now look at how the later checkpoint got justified: a chain of two-thirds links
-climbing from genesis, every block on it an ancestor of the later checkpoint. None
-of those blocks can be the earlier checkpoint or anything after it, because then the
-later checkpoint would come after it too, and the two contradict. So that chain has
-to climb past round v without touching the earlier checkpoint, and some link in it
-starts at or before v and lands after v. There are three ways that can go. If it lands at
-exactly v plus one, then it and the finalizing link land in the same round on different
-blocks. Each was voted by two thirds of the stake, so at least a third voted both, and
-that’s a double vote. If it starts at exactly v, then its starting block is a justified block
-at round v that isn’t the earlier checkpoint. The two links that justified those two
-blocks land in round v on different blocks, and that’s a double vote again. Otherwise
+           ROUND 1               left                                            right
+
+                                 A, B                                           B, C
+
+           ROUND 2         left child                                            right child
+
+Start at genesis and read the names beside each arrow. Mark the two round-one pages that count as final.
+            Which two signatures on votes into round one would you bring back as evidence?
+    Both round-one pages get the first mark, JUSTIFIED. Each has enough signatures
+on an arrow to its own child, so both round-one pages also get FINAL. Hold the two
+round-one slips beside one another. B signed for two different targets in one round.
+B has a third of the stake. A signed for one branch, C for the other, and neither one’s
+second vote surrounds their first. You can see on the paper who could lose money.
+Nothing in the picture has collected it.
+    That was three equal deposits. Why should the same fraction show up if there
+are thousands of deposits of different sizes? Think of the entire stake as a dollar.
+Two collections of signatures each worth at least two thirds of that dollar add up to
+at least four thirds. There’s only one dollar. At least a third of it had to be counted
+twice. The arithmetic works whenever both collections are measured against that
+same total stake.
+    Now put two incompatible final marks anywhere on the chain. If they’re in the
+same round, each marked checkpoint had to be justified first. Look at the two
+collections of signatures that justified them. Their target pages differ, and their
+target rounds agree. Every signer in the overlap broke the first rule. The common
+genesis checkpoint can’t be one of our incompatible pages because both branches
+start there.
 240   18 Five real systems
 
 
-               it starts before v and lands after v plus one, so it surrounds the finalizing link, which
-               runs from v to v plus one, and the shared third made a surround vote. In every case
-               a third of the stake broke a rule.
-                        the shut dot is the final checkpoint
+                  If the final marks come in different rounds, call the earlier round v. Draw the
+               arrow that made that checkpoint final. It goes from v to its child at v + 1. On the
+               other branch, trace the arrows that justified the later final checkpoint, beginning
+               at genesis. Somewhere that sequence must cross from a round at or below v to a
+               round above it. Mark the first such arrow. Its checkpoints lie on the route to the
+               later page, so neither can be the earlier final page or its descendant. If either were,
+               our two pages would be on the same branch.
+                  Try fitting that crossing arrow alongside the one from v to v + 1. If it lands at
+               v + 1, the two arrows land in the same round on different targets. If it starts at v,
+               look one step further back: two different checkpoints in round v had to be justified.
+               Again there are two different targets in the same round. That leaves an arrow
+               starting strictly before v and landing strictly after v + 1. It surrounds the arrow that
+               made the earlier page final. Whichever case you draw, you find two signature lists
+               each worth at least two thirds. The signers in their overlap have either voted twice
+               for different targets in a round or signed a forbidden surround.
+                   the shaded dot is the earlier final checkpoint
 
                  an earlier round
 
@@ -9048,37 +9064,39 @@ blocks land in round v on different blocks, and that’s a double vote again. Ot
 
 
                     a later round
-                                    it lands in round v plus one:   it starts in round v:   it starts before, lands after:
-                                            a double vote               a double vote              a surround vote
+                                    it lands in round v plus one:   it starts in round v:     it starts before, lands after:
+                                            a double vote               a double vote                a surround vote
 
-               The three ways a chain of links can get past a final checkpoint in round v. In each one, two links break a
-                                      rule together, and at least a third of the stake voted both.
-                   Everything there stands on the overlap. Take away “two groups of two thirds
-               share a third,” and the argument promises nothing.
-                   The piece I copied out comes from a published proof by Runtime Verification and
-               the University of Texas at Austin, based on Yoichi Hirai’s, with that overlap taken as
-               a condition. On a chain with one validator, one vote finalizes the genesis block and
-               nobody is slashed: that’s “writing costs no stake,” shown in the simplest case there
-               is.
-                   Lay the two conflicting signed pages side by side. Each still carries its votes.
-               Together they tell you that at least a third of the stake signed votes for which it
-               can be penalized. Even a single page whose votes are all in order can carry a false
-               statement.
-                   Is the 2017 design what Ethereum actually runs? Partly, and the paper’s title is
-               the clue: Casper the Friendly Finality Gadget. Its first sentence says it’s a finality
-               system laid over a chain still choosing its blocks by proof of work, where computers
-               race to solve a puzzle and the winner adds the next block. So it’s a gadget, bolted on
-               top. In 2020 a larger group, Buterin among them, wrote up Gasper, joining Casper’s
-               finality to a rule for picking branches called LMD GHOST. Then on 15 September
-               2022, in the switch people called the Merge, Ethereum stopped choosing blocks by
-               proof of work at all and went over to proof of stake. So the checkpoints and the two
-               slashing rules are one part of a system that holds real money today, and my copy
-               is of that part’s safety argument, the way the 2017 design states it. Finalizing still
-               costs an honest validator no stake, and what costs is contradicting yourself.
+                 Time runs down the page. In the first picture, find the two arrows that end in the same round. In the
+                 middle picture, look one vote further back. In the last picture, put your fingers on the ends of the long
+                                    arrow. Which other vote fits entirely between those two rounds?
+                  The overlap is doing real work here. If the deposits change between votes, for
+               instance, you have to establish the relevant overlap for the rule you are studying.
+               The little piece I copied comes from a published proof by Runtime Verification and
+               the University of Texas at Austin, based on work by Yoichi Hirai. It takes the overlap
+               as a condition. You can also run the example with just one validator and one vote
+               from genesis to its child. That settles genesis. What would you slash the validator
+               for? There’s only one signature on the desk. No pair of votes broke a rule.
+                  There are two questions we could ask about a signed page. Which page did these
+               people agree to carry forward? And is every statement on it true? A set of signatures
+               can answer the first even when it gives you no independent evidence for the second.
                                                     18.2 Gas: the one that charges a fee at the write   241
 
 
+   How much of this is the Ethereum people use? The name on the 2017 paper is
+Casper the Friendly Finality Gadget. At the time computers raced to solve a puzzle
+for the chance to add the next block. That’s called proof of work. The voting gadget
+sat on top of that arrangement. In 2020 Buterin and his coauthors described a
+system called Gasper. It combines Casper’s finality rules with a rule for picking
+which branch to build on, called LMD GHOST. On 15 September 2022 Ethereum
+made the change known as the Merge. Proof of stake took over from the puzzle
+race. My little copy concerns the checkpoint votes and the penalties in the 2017
+safety argument. You can use it to see why an honest finalizing vote needn’t cost
+any stake, and exactly which pair of signatures would put a deposit in danger.
+
+
 18.2 Gas: the one that charges a fee at the write
+
 Ethereum isn’t only a ledger. It runs programs too, and every operation on it costs
 gas, a count of work, paid for in ether, Ethereum’s money, by whoever sent the
 transaction. The yellow paper, Ethereum’s formal specification, gives the reason in
@@ -9105,21 +9123,21 @@ started filling blocks with an operation that was cheap in gas and expensive in 
 it sent every copy of the chain off to read data from its disk, and copies fell behind.
 The first repair, a change that October called Tangerine Whistle, raised the prices of
 the operations the attack leaned on.
-    The cold-slot charge came later, in a proposal by Vitalik Buterin and Martin
-Swende called EIP-2929, switched on in the Berlin upgrade of April 2021, and the
-reason it gives is still those 2016 attacks. So twenty-one hundred isn’t a law of
-nature or a measurement of anything deep. It’s a scar: a price set after somebody
-found where the old price was wrong. That doesn’t change the argument; the write
-is still priced at the moment of the write. It does change how I read the rest of that
-table. Some of its numbers, at least, are somebody’s answer to “what did this cost
-us last time,” which is a record of a different kind.
-    Now the leak, which is chapter eleven’s leak. Set a slot and clear it again in the
-same transaction, and you get a refund. Count it through. The first write costs
-twenty-two thousand one hundred. Clearing it costs a hundred and credits a refund
-of nineteen thousand nine hundred. On the slot’s own bill that leaves twenty-three
 242   18 Five real systems
 
 
+                   The cold-slot charge came later, in a proposal by Vitalik Buterin and Martin
+               Swende called EIP-2929, switched on in the Berlin upgrade of April 2021, and the
+               reason it gives is still those 2016 attacks. So twenty-one hundred isn’t a law of
+               nature or a measurement of anything deep. It’s a scar: a price set after somebody
+               found where the old price was wrong. That doesn’t change the argument; the write
+               is still priced at the moment of the write. It does change how I read the rest of that
+               table. Some of its numbers, at least, are somebody’s answer to “what did this cost
+               us last time,” which is a record of a different kind.
+                   Now the leak, which is chapter eleven’s leak. Set a slot and clear it again in the
+               same transaction, and you get a refund. Count it through. The first write costs
+               twenty-two thousand one hundred. Clearing it costs a hundred and credits a refund
+               of nineteen thousand nine hundred. On the slot’s own bill that leaves twenty-three
                hundred. Leave it set, and the slot costs at least twenty thousand. What gets taken
                off the bill for the whole transaction?
                    Twenty-three hundred on its own misleads, though, because of the 2021 change

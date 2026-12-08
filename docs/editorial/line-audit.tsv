@@ -6576,147 +6576,147 @@ page	line	decision	reading	revision	original
 209	23	retain	The second experiment must supply the entire program and input before asking for a halting verdict.		So there are two walls, on two different axes. The diagonal is about what no
 209	24	revise	Inside and outside labels aren't by themselves a proof of either barrier.	Name the missing observation in one trial and the flipped promised verdict in the other.	inside procedure can decide. The window is about what no outside watcher can see.
 209	25	retain	Devon's closing concern survives as a practical way he can recognize which limit he met.		The book needs both, and I’ll try not to call one by the other’s name.
-210	1	pending			CHAPTER 18
-210	2	pending			Five real systems
-210	3	pending			Go and find the move where somebody pays. In one system money changes hands
-210	4	pending			when a record goes in. In another you stand to lose money if you go back on what
-210	5	pending			you wrote. Those can look much the same the day everybody keeps their word.
-210	6	pending			What happens the day somebody doesn’t?
-210	7	pending			I’ll give you the answer first, because it’s one sentence and it surprised me. Of the
-210	8	pending			five, read through the pieces of four I copied out and the ideas of the fifth, one takes
-210	9	pending			a fee at the moment of the write, and that one leaks at exactly the place chapter
-210	10	pending			eleven said a counter leaks: where it goes back down.
-210	11	pending			“Price” needs one meaning for all five, or the answer is whatever I want it to
-210	12	pending			be. So here it is, fixed before looking. A system prices an event if it attaches one
-210	13	pending			of three costs to it. A fee is something taken at the event itself, whatever happens
-210	14	pending			afterwards. A bond is something put at risk by the event and lost only if some later
-210	15	pending			event happens, like a contradiction. Think of a deposit on an apartment, which the
-210	16	pending			landlord keeps only if you wreck the place. A budget is a limited allowance the
-210	17	pending			event draws down, so only so many such events can ever happen. A wall isn’t a
-210	18	pending			price under this. Nobody pays a scrambling function; undoing one is just too hard.
-210	19	pending			Neither is work a system needs and never charges for. The table at the end has a
-210	20	pending			column for each of the three, and because the definition came first, what the table
-210	21	pending			shows is a finding about the five, not something I arranged.
-210	22	pending			Three things are easy to blur here, so I’ll keep them apart all the way through.
-210	23	pending			There’s the real system, the document that real money and real security run on.
-210	24	pending			There’s my copy, one piece of that document, copied out small enough to check
-210	25	pending			by hand. And for some of the five there’s a yardstick, a tiny model that takes one
-210	26	pending			condition as given and says what follows. A claim checked at one level isn’t a claim
-210	27	pending			about the level above it. Near the end of the gas section I’ll walk gas through all
-210	28	pending			three, so you can see where each claim stops.
-210	29	pending			18.1 Proof-of-stake finality: the price is on going back
-210	30	pending			Suppose the three of us each keep a notebook saying who has paid whom. Until
-210	31	pending			this morning all three copies agreed. Now you show me one next page, and our
-210	32	pending			210
-211	1	pending			18.1 Proof-of-stake finality: the price is on going back   211
-211	2	pending			friend shows me another. Which page can I safely carry forward? That’s a problem
-211	3	pending			Ethereum has. Its notebook is a shared ledger kept on many computers. A page in
-211	4	pending			our story stands for a block, a batch of transactions that points back to the block
-211	5	pending			before it. Follow those pointers and you get a chain. Two different blocks pointing
-211	6	pending			to the same previous block give you the fork in our notebooks. Ethereum uses votes
-211	7	pending			to decide which blocks are final. The system weights each person’s vote by the
-211	8	pending			money they’ve locked up. That money is their stake, and the people voting are
-211	9	pending			called validators. They vote on checkpoints, blocks picked out at regular numbered
-211	10	pending			rounds, which they call epochs. A vote isn’t for one checkpoint. It’s a link from a
-211	11	pending			checkpoint the validator already trusts to a later one, and every chain starts from
-211	12	pending			one first block, the genesis block, which counts as trusted from the start. In the
-211	13	pending			design Vitalik Buterin and Virgil Griffith published in 2017, called Casper, getting to
-211	14	pending			final takes two steps. Start your finger on the trusted first block. If votes worth at
-211	15	pending			least two thirds of all the stake point from there to a checkpoint, you can mark that
-211	16	pending			checkpoint justified. It can now serve as a starting place for the same test. When a
-211	17	pending			justified checkpoint gets a two-thirds link to its own direct child one round later, go
-211	18	pending			back to the parent and mark the parent final. Which block did you just mark? The
-211	19	pending			parent. The child’s votes helped settle its parent. The record is “this checkpoint is
-211	20	pending			final.”
-211	21	pending			Two rules carry the price. Don’t vote for two different targets in the same round.
-211	22	pending			And don’t cast a vote whose span, from where it starts to where it lands, surrounds
-211	23	pending			the span of another of your votes. A link from round 1 to round 4, say, surrounds
-211	24	pending			one from round 2 to round 3. Break either, and your deposit can be destroyed, which
-211	25	pending			is called slashing. Two checkpoints contradict each other when they sit on different
-211	26	pending			branches, so neither is an ancestor of the other. The theorem they prove, which
-211	27	pending			they call accountable safety, says that if two checkpoints that contradict each other
-211	28	pending			ever both become final, at least a third of the stake broke a rule and can be slashed.
-211	29	pending			So the price is on going back, on making the record contradict itself. Writing the
-211	30	pending			record, voting honestly to finalize, costs no stake at all. In the terms above, Casper’s
-211	31	pending			price is a bond. The deposit stands behind every vote, the honest ones included, and
-211	32	pending			it’s taken from a validator whose own votes contradict each other. The paper also
-211	33	pending			drains it slowly from a validator that stops voting, which it calls an inactivity leak.
-211	34	pending			Do it with three validators of equal stake. Draw the genesis block at round 0, two
-211	35	pending			competing blocks at round 1, and one child of each at round 2. Let A and B vote
-211	36	pending			both links on the left branch, genesis to its first block and that block to the next. Let
-211	37	pending			B and C vote both links on the right.
-212	1	pending			212   18 Five real systems
-212	2	pending			ROUND 0                                             genesis
-212	3	pending			A, B                    B, C
-212	4	pending			ROUND 1               left                                             right
-212	5	pending			A, B                                            B, C
-212	6	pending			ROUND 2         left child                                             right child
-212	7	pending			Circle the name that voted on both branches. If each pair of voters came to tell you its own branch was
-212	8	pending			settled, whose two votes would you ask to see?
-212	9	pending			Each link has two of the three votes, two thirds of the stake. So both round-1
-212	10	pending			blocks are justified, each has a two-thirds link to its child, and both are final. They’re
-212	11	pending			siblings, so neither is an ancestor of the other. That’s two final checkpoints that
-212	12	pending			contradict each other, the very thing the theorem puts a price on. B voted for two
-212	13	pending			different targets in round 1, so B’s third of the stake can be slashed. A and C each
-212	14	pending			voted one link landing in round 1 and one landing in round 2, which neither doubles
-212	15	pending			nor surrounds, so they broke no rule. The picture records votes; nothing in it takes
-212	16	pending			anybody’s money. What it shows is that the theorem’s condition can actually happen:
-212	17	pending			forks like that can be built, and the theorem fires on them.
-212	18	pending			Why does the theorem hold? Walk it. Say two contradicting checkpoints are both
-212	19	pending			final, one in round v and the other in round w.
-212	20	pending			If v and w are the same round, then two groups, each with two thirds of the
-212	21	pending			stake, voted links landing in that round on two different blocks. Two thirds plus two
-212	22	pending			thirds is four thirds, more than everything, so the two groups share at least a third.
-212	23	pending			Every validator in that shared part voted two different targets in one round.
-212	24	pending			If they’re different rounds, say v is the earlier one. The earlier checkpoint is final,
-212	25	pending			so a two-thirds link runs from it at round v to its child at round v plus one; call that
-212	26	pending			its finalizing link.
-212	27	pending			Now look at how the later checkpoint got justified: a chain of two-thirds links
-212	28	pending			climbing from genesis, every block on it an ancestor of the later checkpoint. None
-212	29	pending			of those blocks can be the earlier checkpoint or anything after it, because then the
-212	30	pending			later checkpoint would come after it too, and the two contradict. So that chain has
-212	31	pending			to climb past round v without touching the earlier checkpoint, and some link in it
-212	32	pending			starts at or before v and lands after v. There are three ways that can go. If it lands at
-212	33	pending			exactly v plus one, then it and the finalizing link land in the same round on different
-212	34	pending			blocks. Each was voted by two thirds of the stake, so at least a third voted both, and
-212	35	pending			that’s a double vote. If it starts at exactly v, then its starting block is a justified block
-212	36	pending			at round v that isn’t the earlier checkpoint. The two links that justified those two
-212	37	pending			blocks land in round v on different blocks, and that’s a double vote again. Otherwise
-213	1	pending			18.1 Proof-of-stake finality: the price is on going back   213
-213	2	pending			it starts before v and lands after v plus one, so it surrounds the finalizing link, which
-213	3	pending			runs from v to v plus one, and the shared third made a surround vote. In every case
-213	4	pending			a third of the stake broke a rule.
-213	5	pending			the shut dot is the final checkpoint
-213	6	pending			an earlier round
-213	7	pending			round v
-213	8	pending			round v plus one
-213	9	pending			a later round
-213	10	pending			it lands in round v plus one:   it starts in round v:    it starts before, lands after:
-213	11	pending			a double vote               a double vote               a surround vote
-213	12	pending			The three ways a chain of links can get past a final checkpoint in round v. In each one, two links break a
-213	13	pending			rule together, and at least a third of the stake voted both.
-213	14	pending			Everything there stands on the overlap. Take away “two groups of two thirds
-213	15	pending			share a third,” and the argument promises nothing.
-213	16	pending			The piece I copied out comes from a published proof by Runtime Verification and
-213	17	pending			the University of Texas at Austin, based on Yoichi Hirai’s, with that overlap taken as
-213	18	pending			a condition. On a chain with one validator, one vote finalizes the genesis block and
-213	19	pending			nobody is slashed: that’s “writing costs no stake,” shown in the simplest case there
-213	20	pending			is.
-213	21	pending			Lay the two conflicting signed pages side by side. Each still carries its votes.
-213	22	pending			Together they tell you that at least a third of the stake signed votes for which it
-213	23	pending			can be penalized. Even a single page whose votes are all in order can carry a false
-213	24	pending			statement.
-213	25	pending			Is the 2017 design what Ethereum actually runs? Partly, and the paper’s title is
-213	26	pending			the clue: Casper the Friendly Finality Gadget. Its first sentence says it’s a finality
-213	27	pending			system laid over a chain still choosing its blocks by proof of work, where computers
-213	28	pending			race to solve a puzzle and the winner adds the next block. So it’s a gadget, bolted on
-213	29	pending			top. In 2020 a larger group, Buterin among them, wrote up Gasper, joining Casper’s
-213	30	pending			finality to a rule for picking branches called LMD GHOST. Then on 15 September
-213	31	pending			2022, in the switch people called the Merge, Ethereum stopped choosing blocks by
-213	32	pending			proof of work at all and went over to proof of stake. So the checkpoints and the two
-213	33	pending			slashing rules are one part of a system that holds real money today, and my copy
-213	34	pending			is of that part’s safety argument, the way the 2017 design states it. Finalizing still
-213	35	pending			costs an honest validator no stake, and what costs is contradicting yourself.
+210	1	retain	Keep the chapter number at the start of the real-system comparison.		CHAPTER 18
+210	2	retain	Five real systems tells the reader the examples are published designs rather than five new axioms.		Five real systems
+210	3	revise	“Go and find the move” sounds like an order before the reader has anywhere to look.	Hand over a dollar to write a name in a book.	Go and find the move where somebody pays. In one system money changes hands
+210	4	retain	Risking money on a later change really can feel like paying it at the time of writing.		when a record goes in. In another you stand to lose money if you go back on what
+210	5	retain	Keep the difference that only shows up later, using the condition for getting the dollar back.		you wrote. Those can look much the same the day everybody keeps their word.
+210	6	revise	“Somebody doesn't” requires reconstructing both the promise and its consequence.	Specify crossing the name out versus leaving it there until tomorrow.	What happens the day somebody doesn’t?
+210	7	retain	Devon's surprise at the result belongs after the reader knows what he counted.		I’ll give you the answer first, because it’s one sentence and it surprised me. Of the
+210	8	revise	“Pieces of four ... ideas of the fifth” buries the evidence standard in a compressed aside.	Give the copies, descriptions and small models their own paragraph.	five, read through the pieces of four I copied out and the ideas of the fifth, one takes
+210	9	retain	Exactly one of the five chosen record-making events incurs a fee when it happens.		a fee at the moment of the write, and that one leaks at exactly the place chapter
+210	10	revise	Leak is a term the reader has to remember across seven chapters.	Let the reader clear an entry to get a credit before recalling the counter going down.	eleven said a counter leaks: where it goes back down.
+210	11	retain	The same definition of price must apply to all five systems; put the three questions in advance.		“Price” needs one meaning for all five, or the answer is whatever I want it to
+210	12	retain	The event being priced is fixed first, an essential protection against changing the question halfway through.		be. So here it is, fixed before looking. A system prices an event if it attaches one
+210	13	revise	A fee “whatever happens afterwards” could wrongly suggest there can be no later refund.	Put the charge on the account at the time of the write and treat any credit as a later event.	of three costs to it. A fee is something taken at the event itself, whatever happens
+210	14	retain	The bond places the dollar at risk; loss is conditional on something happening after the write.		afterwards. A bond is something put at risk by the event and lost only if some later
+210	15	revise	The apartment comparison changes scenes a second time to make the same distinction.	Use the same second book, the same dollar and crossing the name out.	event happens, like a contradiction. Think of a deposit on an apartment, which the
+210	16	retain	A budget is a finite allowance, made countable here as five tickets on a strip.		landlord keeps only if you wreck the place. A budget is a limited allowance the
+210	17	retain	“Only so many ... ever” requires that spent tickets are never replenished.		event draws down, so only so many such events can ever happen. A wall isn’t a
+210	18	revise	“Scrambling function” is unexplained and recovering an original can even be ambiguous.	A puzzle lock makes the reader spend effort without the book debiting an account.	price under this. Nobody pays a scrambling function; undoing one is just too hard.
+210	19	retain	Keep work done without a system charge distinct from a price entered by the system.		Neither is work a system needs and never charges for. The table at the end has a
+210	20	retain	The table applies the previously stated fee, bond and budget questions to each chosen event.		column for each of the three, and because the definition came first, what the table
+210	21	revise	“Not something I arranged” could overstate how much the fixed definition establishes about selection of examples.	Report the finding for just the five record-making events examined.	shows is a finding about the five, not something I arranged.
+210	22	retain	The three sources of evidence remain important enough for their own paragraph.		Three things are easy to blur here, so I’ll keep them apart all the way through.
+210	23	revise	The real system isn't identical to the document specifying it.	Identify the published rule and the computer running the full system separately.	There’s the real system, the document that real money and real security run on.
+210	24	retain	The hand-checkable copy is a small piece of a published rule; retain the count of four copies.		There’s my copy, one piece of that document, copied out small enough to check
+210	25	retain	The little measuring machine isolates a feature rather than reproducing the whole implementation.		by hand. And for some of the five there’s a yardstick, a tiny model that takes one
+210	26	retain	Conclusions about the model and about the actual full system really have different scope.		condition as given and says what follows. A claim checked at one level isn’t a claim
+210	27	retain	Walk one write through the gas example so the distinction can be tried.		about the level above it. Near the end of the gas section I’ll walk gas through all
+210	28	retain	The end of the introduction promises a demonstration of where each account stops.		three, so you can see where each claim stops.
+210	29	retain	The proof-of-stake heading can name its subject because the notebooks immediately explain the problem.		18.1 Proof-of-stake finality: the price is on going back
+210	30	retain	Three personal payment notebooks give the shared ledger a familiar job before it is named.		Suppose the three of us each keep a notebook saying who has paid whom. Until
+210	31	retain	Agreement through yesterday's final page makes the competing next pages possible to picture.		this morning all three copies agreed. Now you show me one next page, and our
+210	32	retain	The opening page's centered number is a folio, not another count in the example.		210
+211	1	retain	The running title locates the page turn within the question about finality.		18.1 Proof-of-stake finality: the price is on going back   211
+211	2	retain	Let the friend produce a second page so the question about carrying forward has two actual options.		friend shows me another. Which page can I safely carry forward? That’s a problem
+211	3	retain	The shared ledger on multiple computers preserves the notebook analogy while introducing Ethereum.		Ethereum has. Its notebook is a shared ledger kept on many computers. A page in
+211	4	retain	Block names a batch of transactions; keep that definition tied to a single page.		our story stands for a block, a batch of transactions that points back to the block
+211	5	retain	Following backward references lets the reader reconstruct the chain by hand.		before it. Follow those pointers and you get a chain. Two different blocks pointing
+211	6	retain	Two morning pages sharing yesterday's page provide the literal fork that votes must resolve.		to the same previous block give you the fork in our notebooks. Ethereum uses votes
+211	7	retain	The settlement question is about blocks, and the historical voting design must be named before using it.		to decide which blocks are final. The system weights each person’s vote by the
+211	8	retain	Stake is money the validator locks up, and it weights the vote in this model.		money they’ve locked up. That money is their stake, and the people voting are
+211	9	retain	Introduce validator as the voter and checkpoint as a selected place on a branch.		called validators. They vote on checkpoints, blocks picked out at regular numbered
+211	10	revise	“Vote isn't for one checkpoint” needs the two items on the voting slip.	Give the earlier trusted checkpoint and later target, then draw an arrow.	rounds, which they call epochs. A vote isn’t for one checkpoint. It’s a link from a
+211	11	retain	The earlier and later checkpoints must be on the same branch in this test.		checkpoint the validator already trusts to a later one, and every chain starts from
+211	12	retain	Genesis has its special status as the common trusted starting checkpoint.		one first block, the genesis block, which counts as trusted from the start. In the
+211	13	retain	Keep both authors, the 2017 publication and the name Casper.		design Vitalik Buterin and Virgil Griffith published in 2017, called Casper, getting to
+211	14	retain	The justified and final markings are distinct operations; start the finger at genesis.		final takes two steps. Start your finger on the trusted first block. If votes worth at
+211	15	retain	At least two thirds of total stake supporting this same target is the first threshold.		least two thirds of all the stake point from there to a checkpoint, you can mark that
+211	16	retain	Marking the target justified lets the reader start another supported link from it.		checkpoint justified. It can now serve as a starting place for the same test. When a
+211	17	retain	The child has to be direct and one numbered round later for the second rule used here.		justified checkpoint gets a two-thirds link to its own direct child one round later, go
+211	18	retain	Mark the parent final, a direction easy to get wrong on the picture.		back to the parent and mark the parent final. Which block did you just mark? The
+211	19	retain	Keep the child's supporting votes distinct from the parent's final status.		parent. The child’s votes helped settle its parent. The record is “this checkpoint is
+211	20	retain	FINAL remains the specified claim marked beside the checkpoint.		final.”
+211	21	retain	Double-voting is a rule about different targets in the same round.		Two rules carry the price. Don’t vote for two different targets in the same round.
+211	22	retain	The surround prohibition concerns two votes cast by the very same validator.		And don’t cast a vote whose span, from where it starts to where it lands, surrounds
+211	23	retain	The nested spans 1 to 4 and 2 to 3 are good small numbers for testing it.		the span of another of your votes. A link from round 1 to round 4, say, surrounds
+211	24	retain	Both inequalities are strict and either type of breach can put a deposit at risk.		one from round 2 to round 3. Break either, and your deposit can be destroyed, which
+211	25	retain	Give slashing its monetary meaning before defining what it means for the records to conflict.		is called slashing. Two checkpoints contradict each other when they sit on different
+211	26	retain	Neither being an ancestor of the other can be tested by following the parent references backward.		branches, so neither is an ancestor of the other. The theorem they prove, which
+211	27	retain	Retain the named accountable-safety theorem with the two incompatible final pages as its hypothesis.		they call accountable safety, says that if two checkpoints that contradict each other
+211	28	retain	At least a third of the stake being liable is the conclusion; actual collection is a separate event.		ever both become final, at least a third of the stake broke a rule and can be slashed.
+211	29	revise	“Going back” sounds like an ordinary edit, although the evidence is two incompatible signed votes.	State what the signatures on the pages can prove.	So the price is on going back, on making the record contradict itself. Writing the
+211	30	retain	An honest finalizing vote does not itself subtract from the locked deposit.		record, voting honestly to finalize, costs no stake at all. In the terms above, Casper’s
+211	31	retain	The bond stands behind honest and dishonest votes alike; keep the deposited dollar in view.		price is a bond. The deposit stands behind every vote, the honest ones included, and
+211	32	revise	“It's taken” implies a deduction simply from seeing a fork.	Say the stake is liable to slashing, and distinguish the separate inactivity penalty.	it’s taken from a validator whose own votes contradict each other. The paper also
+211	33	retain	Retain prolonged nonparticipation as a different reason a deposit could shrink.		drains it slowly from a validator that stops voting, which it calls an inactivity leak.
+211	34	retain	Three validators of equal size make signature counts stand for stake fractions in this one example.		Do it with three validators of equal stake. Draw the genesis block at round 0, two
+211	35	retain	Genesis, the competing round-one pages and their two round-two children remain visible in the drawing.		competing blocks at round 1, and one child of each at round 2. Let A and B vote
+211	36	revise	The reader's job here is checking existing signed records for accountability.	Hand over the signed arrows and ask which pages meet the two marking rules.	both links on the left branch, genesis to its first block and that block to the next. Let
+211	37	retain	The right-hand pair B and C can be read directly alongside the left-hand A and B in the figure.		B and C vote both links on the right.
+212	1	retain	The chapter running head leaves the fork drawing first on the page.		212   18 Five real systems
+212	2	retain	Round zero and genesis occupy the same top row, showing the common start.		ROUND 0                                             genesis
+212	3	retain	Read the left upper A/B and right upper B/C separately; B's appearances supply the shared evidence.		A, B                    B, C
+212	4	retain	The left and right blocks sit at the same height in round one.		ROUND 1               left                                             right
+212	5	retain	The second A/B and B/C labels attach to later arrows, not to extra round-one votes.		A, B                                            B, C
+212	6	retain	Both children are on the round-two row, letting the child votes settle their parents.		ROUND 2         left child                                             right child
+212	7	revise	Circling the person alone leaves out which offenses can be substantiated.	Have the reader mark the two final parents and identify the relevant signed slips.	Circle the name that voted on both branches. If each pair of voters came to tell you its own branch was
+212	8	revise	“Came to tell you” leaves the evidence with the speakers.	Ask which pair of signatures into round one to bring back.	settled, whose two votes would you ask to see?
+212	9	retain	Two of these three equal deposits reach the two-thirds threshold on every arrow.		Each link has two of the three votes, two thirds of the stake. So both round-1
+212	10	retain	Both round-one parents become justified and then final using the distinct child links.		blocks are justified, each has a two-thirds link to its child, and both are final. They’re
+212	11	retain	The two sibling pages cannot be ancestors of one another.		siblings, so neither is an ancestor of the other. That’s two final checkpoints that
+212	12	retain	The theorem applies to the incompatible final parents; the shared signer is visible on the paper.		contradict each other, the very thing the theorem puts a price on. B voted for two
+212	13	retain	B's two targets in round one expose that third of the stake to a penalty.		different targets in round 1, so B’s third of the stake can be slashed. A and C each
+212	14	retain	A's two slips and C's two slips each follow only one branch across successive rounds.		voted one link landing in round 1 and one landing in round 2, which neither doubles
+212	15	retain	Neither a duplicate target round nor strict nesting occurs in A or C's pair.		nor surrounds, so they broke no rule. The picture records votes; nothing in it takes
+212	16	retain	The diagram only records signatures; liability differs from any money being taken.		anybody’s money. What it shows is that the theorem’s condition can actually happen:
+212	17	revise	“The theorem fires” isn't an action the reader can observe.	Point to the incompatible final pages and the two conflicting signatures.	forks like that can be built, and the theorem fires on them.
+212	18	revise	“Walk it” doesn't indicate why this proof is needed after the three-person example.	Ask how the fraction can survive thousands of unequal deposits.	Why does the theorem hold? Walk it. Say two contradicting checkpoints are both
+212	19	retain	The two round indices get a purpose by putting the incompatible final marks in time.		final, one in round v and the other in round w.
+212	20	retain	For equal rounds, the evidence is the incoming votes that justified each checkpoint.		If v and w are the same round, then two groups, each with two thirds of the
+212	21	retain	Two different target pages in one round violate the first rule for any common signer.		stake, voted links landing in that round on two different blocks. Two thirds plus two
+212	22	retain	Adding two thirds twice counts at least a third of the common total stake twice.		thirds is four thirds, more than everything, so the two groups share at least a third.
+212	23	retain	Keep the conclusion about each validator in that shared part, not all signers on either list.		Every validator in that shared part voted two different targets in one round.
+212	24	retain	In unequal rounds use the earlier final checkpoint to locate the link to its child.		If they’re different rounds, say v is the earlier one. The earlier checkpoint is final,
+212	25	retain	The earlier finalizing link spans exactly v and v plus one.		so a two-thirds link runs from it at round v to its child at round v plus one; call that
+212	26	retain	Naming that link is useful because the proof compares every crossing with this arrow.		its finalizing link.
+212	27	retain	The later checkpoint had to be justified by a sequence of supported links from genesis.		Now look at how the later checkpoint got justified: a chain of two-thirds links
+212	28	retain	Every checkpoint in that sequence belongs to the later page's ancestry.		climbing from genesis, every block on it an ancestor of the later checkpoint. None
+212	29	revise	“Anything after it” could mean later in time, although many later blocks on the other branch are allowed.	State precisely that none can be the earlier final page or its descendant.	of those blocks can be the earlier checkpoint or anything after it, because then the
+212	30	retain	If it were a descendant the later checkpoint would lie on that branch too, contradicting incompatibility.		later checkpoint would come after it too, and the two contradict. So that chain has
+212	31	retain	Some arrow must cross past round v because the route begins at genesis and ends later.		to climb past round v without touching the earlier checkpoint, and some link in it
+212	32	retain	The first arrow starting at or below v and ending above v is one the reader can mark on the drawing.		starts at or before v and lands after v. There are three ways that can go. If it lands at
+212	33	retain	Landing at v plus one gives two different targets in the same round.		exactly v plus one, then it and the finalizing link land in the same round on different
+212	34	retain	Two lists with the threshold carry the shared stake bound over to this pair.		blocks. Each was voted by two thirds of the stake, so at least a third voted both, and
+212	35	retain	Starting at v instead points back to the justification of a different checkpoint at v.		that’s a double vote. If it starts at exactly v, then its starting block is a justified block
+212	36	retain	Both round-v targets have to be justified, unless genesis, which cannot be on a conflicting branch.		at round v that isn’t the earlier checkpoint. The two links that justified those two
+212	37	retain	The incoming arrows to those two different targets are the same-round proof in the middle panel.		blocks land in round v on different blocks, and that’s a double vote again. Otherwise
+213	1	retain	The running title keeps the continuation of the three-case proof in the finality section.		18.1 Proof-of-stake finality: the price is on going back   213
+213	2	retain	Strictly before v and strictly after v plus one are exactly the two conditions for the surround case.		it starts before v and lands after v plus one, so it surrounds the finalizing link, which
+213	3	retain	The short finalizing vote lies wholly between those endpoints and the stake overlap applies again.		runs from v to v plus one, and the shared third made a surround vote. In every case
+213	4	retain	Keep the at-least-one-third conclusion for every case, with the possible penalty still conditional.		a third of the stake broke a rule.
+213	5	revise	“Shut dot” is hard to decode from the tiny key when several dots look closed.	Call the visibly shaded dot the earlier final checkpoint and darken the key.	the shut dot is the final checkpoint
+213	6	retain	Earlier rounds occupy the top row; the new caption states the direction time runs.		an earlier round
+213	7	retain	Round v is the row containing the shaded checkpoint in each of the three panels.		round v
+213	8	retain	The next row is exactly one round later, as the direct-child rule requires.		round v plus one
+213	9	retain	The later row lets the long arrow extend strictly past the child.		a later round
+213	10	retain	The three headings correspond to landing at v plus one, starting at v and strict crossing on both sides.		it lands in round v plus one:   it starts in round v:    it starts before, lands after:
+213	11	retain	Two panels yield same-round double votes while the long surrounding arrow yields the other kind.		a double vote               a double vote               a surround vote
+213	12	revise	The summary caption gives the result before asking the reader to find the two relevant arrows.	Have the reader locate the same-round targets and then look back in the middle panel.	The three ways a chain of links can get past a final checkpoint in round v. In each one, two links break a
+213	13	revise	“Two links break a rule together” omits that the same signer must have signed both.	Use the drawing for locating the arrows and the adjacent proof for why the two signature lists overlap.	rule together, and at least a third of the stake voted both.
+213	14	retain	The overlap assumption that supplies the one-third bound deserves explicit discussion after the figure.		Everything there stands on the overlap. Take away “two groups of two thirds
+213	15	revise	“Promises nothing” does not tell a reader when the assumption needs work.	Ask what happens when deposits change between the two lists.	share a third,” and the argument promises nothing.
+213	16	retain	Keep the published proof's institutional credit with the description of Devon's particular copy.		The piece I copied out comes from a published proof by Runtime Verification and
+213	17	retain	The University of Texas at Austin and Yoichi Hirai's earlier work retain their places in that credit.		the University of Texas at Austin, based on Yoichi Hirai’s, with that overlap taken as
+213	18	retain	The one-validator run illustrates zero loss under the same justified/final rules for genesis.		a condition. On a chain with one validator, one vote finalizes the genesis block and
+213	19	retain	One vote cannot supply a forbidden pair; the single signer can finalize without losing stake.		nobody is slashed: that’s “writing costs no stake,” shown in the simplest case there
+213	20	revise	The clipped “there is” adds emphasis but no description of the simplest example.	End on the one signature and absence of a pair.	is.
+213	21	retain	The signed pages serve as evidence to be checked, rather than someone's word about two chains.		Lay the two conflicting signed pages side by side. Each still carries its votes.
+213	22	retain	The signature comparison establishes liability for shared stake when both incompatible marks are present.		Together they tell you that at least a third of the stake signed votes for which it
+213	23	retain	The truth of a statement written on a page is a separate question from which page people selected.		can be penalized. Even a single page whose votes are all in order can carry a false
+213	24	retain	Retain the distinction as a question about independent evidence for the statement.		statement.
+213	25	retain	Keep the question about how the 2017 paper relates to Ethereum's actual development.		Is the 2017 design what Ethereum actually runs? Partly, and the paper’s title is
+213	26	retain	The full title Casper the Friendly Finality Gadget helps explain its job as an addition to a chain.		the clue: Casper the Friendly Finality Gadget. Its first sentence says it’s a finality
+213	27	retain	The earlier chain used proof of work; the finality component sat above block selection.		system laid over a chain still choosing its blocks by proof of work, where computers
+213	28	retain	Explain the puzzle race before relying on the label proof of work.		race to solve a puzzle and the winner adds the next block. So it’s a gadget, bolted on
+213	29	retain	Keep Gasper's 2020 publication and Buterin among its coauthors.		top. In 2020 a larger group, Buterin among them, wrote up Gasper, joining Casper’s
+213	30	retain	LMD GHOST's job is choosing the branch to build upon; keep that role beside the unfamiliar name.		finality to a rule for picking branches called LMD GHOST. Then on 15 September
+213	31	retain	Retain the complete date and the name the Merge for the historical change.		2022, in the switch people called the Merge, Ethereum stopped choosing blocks by
+213	32	retain	The shift to proof of stake concerns block production, while the votes were only one component.		proof of work at all and went over to proof of stake. So the checkpoints and the two
+213	33	retain	Keep the limited scope of the author's copied rule in view after the history.		slashing rules are one part of a system that holds real money today, and my copy
+213	34	retain	The copied safety argument is explicitly the 2017 version's, not a reproduction of a deployed network.		is of that part’s safety argument, the way the 2017 design states it. Finalizing still
+213	35	revise	“What costs is contradicting yourself” could accidentally deny the separately noted inactivity penalty.	Finish on ordinary finalization and the two particular signatures that expose the deposit.	costs an honest validator no stake, and what costs is contradicting yourself.
 214	1	pending			214   18 Five real systems
 214	2	pending			18.2 Gas: the one that charges a fee at the write
 214	3	pending			Ethereum isn’t only a ledger. It runs programs too, and every operation on it costs
