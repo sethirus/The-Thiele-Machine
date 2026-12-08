@@ -6364,218 +6364,218 @@ page	line	decision	reading	revision	original
 203	37	retain	Credit Yanofsky with working through the examples.		changes the answer. Noson Yanofsky worked through how that pattern appears in
 203	38	retain	Identifying a pattern isn't yet an implementation in any particular theory.		Cantor, Russell, Gödel and Turing. In each case we still have to show what plays the
 203	39	retain	Show how each application constructs its row, question and flip.		row, what plays the question and how the flip gets made.
-204	1	pending			204   17 What a machine can’t decide about itself
-204	2	pending			17.3 Where the diagonal gets misused
-204	3	pending			Before pointing it at a machine with a box, look at how it gets misused. Each time,
-204	4	pending			the trouble is forgetting who the judge is and what it has to judge.
-204	5	pending			“Gödel shows minds aren’t machines.” John Lucas, a philosopher at Oxford,
-204	6	pending			argued it in 1961. Roger Penrose, the Oxford mathematical physicist, revived it in
-204	7	pending			two books, The Emperor’s New Mind in 1989 and Shadows of the Mind in 1994.
-204	8	pending			The standard replies, as far as I can tell, have held up: the Gödel sentence is true
-204	9	pending			only if the system doesn’t contradict itself, so a person who “sees” it’s true has to
-204	10	pending			know that, which is the hard part; and nobody can build the Gödel sentence of
-204	11	pending			a system they can’t write down, so people might be machines too complicated to
-204	12	pending			diagonalize. The theorem has an “if” in it, and the argument drops the “if.”
-204	13	pending			The part that’s easy to miss is that Gödel himself didn’t go as far as Lucas. In a
-204	14	pending			lecture on 26 December 1951, at a meeting of the American Mathematical Society
-204	15	pending			at Brown University, he drew only an either-or from his own theorems: either the
-204	16	pending			human mind infinitely surpasses any finite machine, even in pure mathematics, or
-204	17	pending			there are questions about whole numbers, of a certain simple kind, that no proof
-204	18	pending			a human can conceive will ever settle. Feferman, writing about that lecture, says
-204	19	pending			Gödel privately believed the first half and still stated only the either-or, because
-204	20	pending			he didn’t have a knock-down argument against the machine side. Gödel meant
-204	21	pending			to publish the lecture and never did. So the man whose theorem gets quoted for
-204	22	pending			“minds aren’t machines” stated an either-or and left the deciding to whoever came
-204	23	pending			next. The “if” is there again, kept by the person with the most right to drop it.
-204	24	pending			“Undecidable means unknowable.” No. Two senses share the word: no single
-204	25	pending			program that’s right on every case, and a sentence one particular system can’t settle.
-204	26	pending			Neither means nobody can know a given answer. For one particular program, one
-204	27	pending			of the cards “yes” and “no” already carries the right answer. Which card should
-204	28	pending			you hand over? Nothing in that argument tells you. What’s ruled out is one inside
-204	29	pending			procedure that’s right on every case.
-204	30	pending			“Everything interesting is undecidable.” No. Rice is about what programs do, over
-204	31	pending			all programs. It says nothing against checking the text, nothing against answering for
-204	32	pending			particular programs, nothing against checks allowed to say “I don’t know,” nothing
-204	33	pending			against checking finite machines. Real compilers and analyzers live with Rice by
-204	34	pending			being careful and incomplete, and what limits them in practice is mostly cost.
-204	35	pending			“Self-reference is a paradox.” It’s a theorem with a construction, as Kleene, the
-204	36	pending			quines and Thompson show.
-205	1	pending			17.4 Now point it at the box   205
-205	2	pending			17.4 Now point it at the box
-205	3	pending			Let a program hand its proposed shortcut to a judge. The judge must finish, say yes
-205	4	pending			or no, and always get it right. A cup that keeps the verdict is easy to draw. Could
-205	5	pending			the machine also contain a judge like that for every program you might hand it?
-205	6	pending			Ask first what the judge is judging. Two programs that behave exactly alike must
-205	7	pending			get the same verdict. And you need one program that passes and one that fails. If
-205	8	pending			all programs pass, the judge just says yes. With those two conditions the diagonal
-205	9	pending			argument below bites. It leaves room for a judge that works on a limited class, or a
-205	10	pending			checker that needs evidence handed in with the program.
-205	11	pending			And because the argument only looks at what programs do, not how, “shortcut”
-205	12	pending			here is a label. A question like “is there a cheaper program that gives the same
-205	13	pending			answers?” isn’t the argument’s question. The nearest thing I know of is Manuel
-205	14	pending			Blum’s speedup theorem from 1967, and it goes somewhere stranger: there are
-205	15	pending			functions with no fastest program at all, where every program for them has another
-205	16	pending			that’s faster on all but finitely many inputs. That’s about cost, not deciding.
-205	17	pending			The answer is no, under conditions, and the proof is the two index cards. Suppose
-205	18	pending			there were an autopilot that says yes exactly when a program has a shortcut. Build
-205	19	pending			the flip: “If the autopilot says yes about me, behave like the program that fails; if
-205	20	pending			it says no, behave like the one that passes.” The argument needs four things. The
-205	21	pending			machine has Kleene’s trick, so a program can be handed its own code. The flip is
-205	22	pending			something the machine can run. The question only depends on what programs do.
-205	23	pending			And there’s one program each way. With all four, there’s a program that behaves
-205	24	pending			exactly like its own flip. Ask the autopilot about it. If it says yes, the program
-205	25	pending			behaves like the one that fails, and behaving alike means getting the same answer,
-205	26	pending			so it fails. The autopilot was wrong. If it says no, the program behaves like the one
-205	27	pending			that passes, so it passes. Wrong again. Those are the only two answers.
-205	28	pending			Look at what that used: Kleene’s trick, the flip being runnable, the two examples,
-205	29	pending			and “behaves alike, answers alike.” It never touched the tally, the toll, or the box.
-205	30	pending			It’s Rice’s trick one floor over, with its own conditions.
-205	31	pending			So the wall is there. The honest part is who counts as the judge. The argument
-205	32	pending			rules out a judge whose flip the machine itself can run. It says nothing about a
-205	33	pending			judge standing outside. An outside judge can exist for the very same question, right
-205	34	pending			on every program. The line between inside and outside is Richard’s lesson: the
-205	35	pending			language you talk about a system in isn’t the language it talks in.
-205	36	pending			17.5 What this does to the book
-205	37	pending			It does two things. It keeps me honest: nothing in this book claims a machine with
-205	38	pending			a box can check its own shortcuts on autopilot, because that’s a wall, the same
-206	1	pending			206   17 What a machine can’t decide about itself
-206	2	pending			wall, and I’ve shown you the bricks. And it tells you what a box can do instead: it
-206	3	pending			can carry a shortcut along with its receipt, so that “was this earned?” is answered
-206	4	pending			by a step you can point at. No judge has to exist for that, which is lucky, because
-206	5	pending			on a machine with Kleene’s trick, under the conditions above, no inside one can.
-206	6	pending			The diagonal says the judging can’t be automated from inside. The cup says the
-206	7	pending			commitment can be recorded. Different jobs, and a box does the second.
-206	8	pending			The diagonal has a famous cousin that looks like it ought to bite a box too.
-206	9	pending			Gödel’s second theorem says a system strong enough for arithmetic that doesn’t
-206	10	pending			contradict itself can’t prove that it doesn’t, and Martin Löb sharpened that in 1955:
-206	11	pending			if such a system proves “if this is provable, it’s true,” it already proves the thing itself.
-206	12	pending			So can a box vouch for itself, and does Löb stop it?
-206	13	pending			You might guess yes, since a box looks like a system talking about itself. It lands
-206	14	pending			somewhere else, and mostly it’s a relief. Hold two things side by side: “there’s a
-206	15	pending			receipt for this somewhere,” and the receipt in your hand. Löb’s theorem is about
-206	16	pending			the first one, provability, the bare claim that some proof exists somewhere. A raised
-206	17	pending			box isn’t the receipt in your hand either. From a clean start, chapter eight says a
-206	18	pending			check passed before the raise, but the box doesn’t say which claim, and it doesn’t
-206	19	pending			hold a proof of it. Sergei Artemov’s line from chapter eight, between “there’s a proof”
-206	20	pending			and “this is the proof,” is useful here, but a box doesn’t turn one into the other. So
-206	21	pending			where does the trust in this book come from? From a proof about the checker, the
-206	22	pending			clean start and every move, made outside the machine. That isn’t a proof inside the
-206	23	pending			machine that the machine is sound, so it doesn’t get around Gödel or Löb.
-206	24	pending			That holds only as far as the receipt does, and a receipt is only as good as whoever
-206	25	pending			wrote it. Its trust rests on the checker meaning what it says, and that gets settled
-206	26	pending			once, from outside. That’s where I chose to stop this machine’s chain of reasons.
-206	27	pending			Eliezer Yudkowsky and Marcello Herreshoff’s 2013 draft on programs that trust
-206	28	pending			their own rewrites describes a related problem they call the Löbian obstacle: how a
-206	29	pending			program can justify trusting its successor’s proofs. So I didn’t get rid of the receipt
-206	30	pending			somewhere. I moved it out of the machine and handed it to whoever reads the
-206	31	pending			record.
-206	32	pending			One more thing follows from the same picture, and it’s short enough to check
-206	33	pending			by hand. Can a box rest on itself, the way the sentence “this sentence is certified”
-206	34	pending			would like to? Not if it’s established and permanent. The check behind the raise
-206	35	pending			happened while the box was still down, because the box goes up only after that
-206	36	pending			check passes. And once up it never comes down, so it goes up only once.
-206	37	pending			Now take a claim whose check can pass only with the box already up. It can’t be
-206	38	pending			the claim the box went up on, because when that check ran, the box was down. The
-206	39	pending			same goes for a claim whose truth needs the box already up, as long as the check
-206	40	pending			says no when its claim is false: when the check ran, that claim was false.
-207	1	pending			17.6 The ladder and the wall   207
-207	2	pending			Saul Kripke’s 1975 theory of truth calls a sentence that only ever leans on itself
-207	3	pending			ungrounded, and established boxes are grounded in something like his sense: every
-207	4	pending			one bottoms out in a check that didn’t lean on it. Caspar Oesterheld’s 2019 work on
-207	5	pending			programs that cooperate by simulating each other needed a grounding step of the
-207	6	pending			same kind to stop an endless regress.
-207	7	pending			17.6 The ladder and the wall
-207	8	pending			Chapter fourteen had a ladder: Putnam’s and Gold’s machines that answer by
-207	9	pending			guessing and revising, which Ershov sorted by how many changes of mind they’re
-207	10	pending			allowed. This chapter has a wall. The two meet, and the place where they meet is
-207	11	pending			small enough to set on a table.
-207	12	pending			Take a row of cups that only go up, and write down where the row stands at
-207	13	pending			every tick. Call that list a history of the row. Say I hand you the first ten ticks of one,
-207	14	pending			and at tick ten a cup is still down. Has it come to rest, never to move again? Here
-207	15	pending			are two histories. In one, nothing moves after tick ten. In the other, that cup goes
-207	16	pending			up at tick eleven. They agree on every tick you were handed, so any yes-or-no you
-207	17	pending			work out from those ten ticks comes out the same for both. If it says “done moving,”
-207	18	pending			it says so about a history that moves on the very next tick. It’s the same at any tick,
-207	19	pending			for any record, wherever the place reached has somewhere higher to go. The history
-207	20	pending			that copies yours so far and then goes there is a different one, and nothing in the
-207	21	pending			stretch tells them apart. The only stretch that vouches for itself ends at a place with
-207	22	pending			nothing above it. And coming to rest is a different question from whether a box is
-207	23	pending			up, which you can read off at the tick it happens.
-207	24	pending			nothing moves after tick ten
-207	25	pending			11    12     13
-207	26	pending			···
-207	27	pending			TICK      1      2     3     4      5     6     7     8      9    10
-207	28	pending			11    12     13
-207	29	pending			the ten ticks you were handed: the same in both
-207	30	pending			···
-207	31	pending			the cup goes up at tick eleven
-207	32	pending			Ten ticks handed over, with the cup still down at tick ten. Two histories agree on all ten, and nothing in the
-207	33	pending			stretch says which one you’re holding.
-208	1	pending			208   17 What a machine can’t decide about itself
-208	2	pending			That’s Putnam’s trouble at full size. His machine prints yes, no, yes. Suppose that
-208	3	pending			last yes happens to be the answer. How would you know it was the last? On the first
-208	4	pending			page of his paper he says “we have no procedure for telling whether the machine
-208	5	pending			will change its mind or not.” Even when it’s right, “we are never sure that we have
-208	6	pending			the correct answer.” This chapter’s wall is why no program could do the telling. If
-208	7	pending			one could say when the guesses had stopped changing, you’d wait for it and read
-208	8	pending			off the answer, and guessing would buy nothing a plain answer doesn’t. It does buy
-208	9	pending			something. “Does this program stop” is a question guessing gets right: guess no, and
-208	10	pending			switch to yes if it ever stops. The two index cards showed no program answers it
-208	11	pending			outright.
-208	12	pending			Write “no” on a card and start a program. If you ever see it stop, cross out “no”
-208	13	pending			and write “yes.” Eventually your card carries the right word either way. Could you
-208	14	pending			ring a bell the instant you knew the card would never change again? Seeing “no” on
-208	15	pending			it for a million ticks gives you no such bell.
-208	16	pending			Imagine a second clerk who can ask whether any program stops and get an
-208	17	pending			answer on the spot. That’s an extra power given at the start of a thought experiment.
-208	18	pending			Joseph Shoenfield’s limit lemma, together with a theorem of Emil Post’s, says exactly
-208	19	pending			which questions the second clerk can decide. They’re the ones the first clerk can get
-208	20	pending			right in the end by guessing and revising. We only needed one revision on our card.
-208	21	pending			Other questions can take more.
-208	22	pending			Hand the second clerk the two index cards from this chapter. The same trick
-208	23	pending			works on that clerk’s programs too. Each level has questions it can decide and
-208	24	pending			questions for which it can only let the guesses run. Stay with the clerk and count
-208	25	pending			the times the pencil crosses out an answer. That’s what the mathematician Yuri
-208	26	pending			Ershov counted. No fixed whole-number allowance covers everything one can get
-208	27	pending			right in the end. He carried the count beyond the whole numbers. The full ladder of
-208	28	pending			allowable changes reaches all the guesses that eventually come to rest in this sense.
-208	29	pending			Every piece of that is theirs. I have the limit lemma from Ludovic Patey’s thesis,
-208	30	pending			Post’s theorem from Andrew Marks’s lecture notes and the top of Ershov’s ladder
-208	31	pending			from Nikolay Bazhenov and three coauthors. I haven’t read the originals.
-208	32	pending			Here’s the whole of it in one sentence. A point isn’t dead when it shuts, spaces
-208	33	pending			nest inside spaces until they settle into a point, and the settled point is what the
-208	34	pending			next level steps on. For the machines of this book that’s shown. The last section of
-208	35	pending			chapter sixteen has the box below staying up and the machine above moving only
-208	36	pending			once it is. Chapter twenty-one has the histories of a row holding the histories of the
-208	37	pending			row below, and a history standing alone as a point exactly when it has reached a
-208	38	pending			place with nothing above it. For machines that guess, it’s the tower just described,
-208	39	pending			and it belongs to the people named there. Past those two it’s a belief of mine, and
-208	40	pending			the ledger files it as one.
-209	1	pending			17.7 Two walls   209
-209	2	pending			The same ladder can be drawn for feasible time, where a program gets only a
-209	3	pending			number of steps bounded by a fixed power of the size of its input. On the ground
-209	4	pending			are the questions a program answers that fast. One rung up are the ones where
-209	5	pending			a proposed answer can be checked that fast, which is chapter four’s certificates.
-209	6	pending			Whether that rung is any higher than the ground is P versus NP, and it’s open. If it
-209	7	pending			isn’t, every rung above it comes down to the ground as well, and the whole feasible
-209	8	pending			ladder is one point; that’s how Albert Meyer and Larry Stockmeyer’s ladder for
-209	9	pending			feasible time works. So at that scale, whether the ladder is more than a point is the
-209	10	pending			open question of whether finding is harder than checking.
-209	11	pending			Every one of these has a floor. A row has only so many cups to turn, chapter
-209	12	pending			sixteen’s tower has a bottom machine, and the ladder of guesses starts from ques-
-209	13	pending			tions a program just answers. The climbing is all upward, and nothing here nests
-209	14	pending			downward without end.
-209	15	pending			17.7 Two walls
-209	16	pending			One last distinction, because the two are easy to run together, and running them
-209	17	pending			together is the easiest way to misread this book.
-209	18	pending			There’s a second wall, nothing to do with the diagonal. It’s chapter seven’s: two
-209	19	pending			states that differ in their box can give the same view through a window that doesn’t
-209	20	pending			let the box through, and then no reader of the window can get the box back. That
-209	21	pending			wall comes from missing information. Nothing about it is undecidable. It holds for
-209	22	pending			small finite things with nothing to compute. Rice isn’t underneath it.
-209	23	pending			So there are two walls, on two different axes. The diagonal is about what no
-209	24	pending			inside procedure can decide. The window is about what no outside watcher can see.
-209	25	pending			The book needs both, and I’ll try not to call one by the other’s name.
+204	1	retain	The chapter heading still tells the reader which machine limit is at issue.		204   17 What a machine can’t decide about itself
+204	2	retain	The subsection title invites a test of what the diagonal actually licensed.		17.3 Where the diagonal gets misused
+204	3	revise	“Pointing it” leaves the reader to recover last page's construction.	Begin by changing card A's promise and handing it a program that stops.	Before pointing it at a machine with a box, look at how it gets misused. Each time,
+204	4	revise	Who judges and what they judge needs a case first.	Try STOP and keep-adding-one, then ask which collection A promised to cover.	the trouble is forgetting who the judge is and what it has to judge.
+204	5	retain	Lucas gets his name, work as a philosopher, and a specific claim about the mind to examine.		“Gödel shows minds aren’t machines.” John Lucas, a philosopher at Oxford,
+204	6	retain	Keep Lucas's 1961 date and Penrose's different role as a mathematical physicist.		argued it in 1961. Roger Penrose, the Oxford mathematical physicist, revived it in
+204	7	retain	Retain both book titles and dates so the two revivals can be traced.		two books, The Emperor’s New Mind in 1989 and Shadows of the Mind in 1994.
+204	8	revise	An unnamed set of “standard replies” asks for trust just when we could try the inference.	Hand the narrator a particular set of rules and let him attempt the argument.	The standard replies, as far as I can tell, have held up: the Gödel sentence is true
+204	9	revise	The truth condition as stated is too sweeping about the converse.	Use the implication from consistency to the system's inability to prove this sentence.	only if the system doesn’t contradict itself, so a person who “sees” it’s true has to
+204	10	retain	Knowing that the rules are consistent is a genuine extra premise, worth asking the reader to locate.		know that, which is the hard part; and nobody can build the Gödel sentence of
+204	11	revise	The complexity of the mind is a conjectural distraction from the missing input.	Ask where a complete description of the proposed reasoning system would come from.	a system they can’t write down, so people might be machines too complicated to
+204	12	retain	The missing “if” is the heart of the criticism; preserve it inside the argument about a specified system.		diagonalize. The theorem has an “if” in it, and the argument drops the “if.”
+204	13	retain	Keep Gödel's own position distinct from the later claim by Lucas.		The part that’s easy to miss is that Gödel himself didn’t go as far as Lucas. In a
+204	14	retain	The lecture date and sponsoring society establish when and where Gödel made his public argument.		lecture on 26 December 1951, at a meeting of the American Mathematical Society
+204	15	retain	Brown and the two-way conclusion survive with a separate sentence to mark the choice.		at Brown University, he drew only an either-or from his own theorems: either the
+204	16	retain	The first possibility compares human mathematical powers to every fixed finite machine.		human mind infinitely surpasses any finite machine, even in pure mathematics, or
+204	17	retain	The restriction to a simple class of whole-number questions belongs on the second branch.		there are questions about whole numbers, of a certain simple kind, that no proof
+204	18	retain	The second branch concerns every proof a human could conceive; Feferman is the source for the personal interpretation.		a human can conceive will ever settle. Feferman, writing about that lecture, says
+204	19	retain	Retain the difference between the disjunction Gödel defended and the possibility he favored.		Gödel privately believed the first half and still stated only the either-or, because
+204	20	revise	“Knock-down” replaces the actual missing inference with a boxing phrase.	Let the narrator say what Gödel could establish in the lecture.	he didn’t have a knock-down argument against the machine side. Gödel meant
+204	21	retain	The intended but unrealized publication belongs to the history and can stand in one sentence.		to publish the lecture and never did. So the man whose theorem gets quoted for
+204	22	revise	“Whoever came next” implies a handoff the historical claims don't require.	Stay with the exact either-or Gödel presented.	“minds aren’t machines” stated an either-or and left the deciding to whoever came
+204	23	revise	Nobody has a right to drop an assumption in a proof.	Credit Gödel for separating his conviction from his conclusion and apply that care to the box.	next. The “if” is there again, kept by the person with the most right to drop it.
+204	24	revise	Scolding an imaginary reader for equating two unfamiliar words gets in the way.	Start from two stopping cards whose fates the reader can decide.	“Undecidable means unknowable.” No. Two senses share the word: no single
+204	25	retain	Preserve both senses of undecidability, spelling out a family of questions versus one sentence in a given theory.		program that’s right on every case, and a sentence one particular system can’t settle.
+204	26	retain	One particular stopping answer can be known; demonstrate that with two elementary programs.		Neither means nobody can know a given answer. For one particular program, one
+204	27	revise	Two cards already bearing the possible answers don't tell the reader which to choose.	Use a STOP instruction and a forever loop whose answers can be worked out.	of the cards “yes” and “no” already carries the right answer. Which card should
+204	28	revise	The original asks for an answer after supplying no usable procedure.	Have the reader run the two concrete instructions before addressing the universal promise.	you hand over? Nothing in that argument tells you. What’s ruled out is one inside
+204	29	retain	One procedure answering every case remains exactly what the impossibility proof forbids.		procedure that’s right on every case.
+204	30	revise	“Everything interesting” is a made-up opponent; Rice's actual boundary is more interesting.	Ask about spelling and then about a finite deterministic machine.	“Everything interesting is undecidable.” No. Rice is about what programs do, over
+204	31	retain	Checking the text survives as the literal search for IF in a finite program.		all programs. It says nothing against checking the text, nothing against answering for
+204	32	retain	Keep both a checker for particular programs and a checker allowed to say it doesn't know.		particular programs, nothing against checks allowed to say “I don’t know,” nothing
+204	33	revise	“Finite machines” doesn't tell a newcomer how finiteness helps.	Run the fixed next-step rule until a stop or a repeated position.	against checking finite machines. Real compilers and analyzers live with Rice by
+204	34	revise	“Mostly cost” generalizes beyond what was established about real tools.	Explain the difference between eventual termination and finishing before lunch.	being careful and incomplete, and what limits them in practice is mostly cost.
+204	35	revise	Self-reference itself isn't a theorem and needn't generate a paradox.	Have the reader recall the harmless output of Kleene's little printer.	“Self-reference is a paradox.” It’s a theorem with a construction, as Kleene, the
+204	36	retain	The working printer is sufficient evidence here; other examples keep their places earlier in the chapter.		quines and Thompson show.
+205	1	retain	The running head introduces the reader to the new application.		17.4 Now point it at the box   205
+205	2	retain	Keep the heading that carries the earlier argument back to the book's box.		17.4 Now point it at the box
+205	3	revise	“Proposed shortcut” gives the judge no stated yes-or-no question.	Write the tripling specification on the tray and require finishing on every input.	Let a program hand its proposed shortcut to a judge. The judge must finish, say yes
+205	4	retain	Keep the promise to finish and answer correctly, distinguishing recording that verdict from producing it.		or no, and always get it right. A cup that keeps the verdict is easy to draw. Could
+205	5	retain	The aim really is a judge for every program in this class; preserve “every” in the tray experiment.		the machine also contain a judge like that for every program you might hand it?
+205	6	retain	Behavioral equality must force equal verdicts. Show it with two differently written cards.		Ask first what the judge is judging. Two programs that behave exactly alike must
+205	7	retain	Both a passing and a failing card are needed. Use tripling and constant zero, with five as witness.		get the same verdict. And you need one program that passes and one that fails. If
+205	8	revise	The trivial all-pass judge doesn't by itself explain why two conditions suffice.	State the runnability and programming-system conditions before making the flip.	all programs pass, the judge just says yes. With those two conditions the diagonal
+205	9	retain	Limiting the input class can change the decision problem; keep a finite-table example.		argument below bites. It leaves room for a judge that works on a limited class, or a
+205	10	retain	Handing in verifiable evidence changes the job and deserves its own qualification.		checker that needs evidence handed in with the program.
+205	11	revise	“Shortcut” suggests a time saving that the behavior test cannot judge.	Decide the tripling claim first, then take time as a different measurement.	And because the argument only looks at what programs do, not how, “shortcut”
+205	12	retain	Retain the comparison of programs computing the same answers when speed comes into play.		here is a label. A question like “is there a cheaper program that gives the same
+205	13	retain	Blum enters in connection with finding a faster program for the same computation.		answers?” isn’t the argument’s question. The nearest thing I know of is Manuel
+205	14	retain	The 1967 theorem still has its historical attribution and a stated model.		Blum’s speedup theorem from 1967, and it goes somewhere stranger: there are
+205	15	retain	The absence of a fastest program is worth keeping with the qualification “for suitable calculations.”		functions with no fastest program at all, where every program for them has another
+205	16	retain	“All but finitely many inputs” preserves the actual speed comparison, not an absolute timing win.		that’s faster on all but finitely many inputs. That’s about cost, not deciding.
+205	17	revise	“The proof is the two index cards” skips how arbitrary behavior tests enter.	Build the transformation on an ordinary input card X.	The answer is no, under conditions, and the proof is the two index cards. Suppose
+205	18	revise	Calling the judge an autopilot gives it an unexplained new name and a vague specification.	Use one judge with PASS and FAIL throughout.	there were an autopilot that says yes exactly when a program has a shortcut. Build
+205	19	revise	“Says yes about me” quietly assumes self-access.	First build a new program that asks about X and runs the failing card on PASS.	the flip: “If the autopilot says yes about me, behave like the program that fails; if
+205	20	retain	On FAIL the new program must run the passing card, on the very input it received.		it says no, behave like the one that passes.” The argument needs four things. The
+205	21	revise	Kleene does not conjure the text of the current program as an automatic input.	Invoke the theorem for a program behaviorally equal to its transformed version.	machine has Kleene’s trick, so a program can be handed its own code. The flip is
+205	22	retain	The transformation being runnable and the verdict depending only on behavior are both genuine hypotheses.		something the machine can run. The question only depends on what programs do.
+205	23	retain	Use the actual passing and failing cards when applying the behavioral fixed point.		And there’s one program each way. With all four, there’s a program that behaves
+205	24	retain	The matching of behaviors at the card's own transformation is the step that puts the judge in its own case.		exactly like its own flip. Ask the autopilot about it. If it says yes, the program
+205	25	retain	The PASS branch transfers the failing behavior's verdict to the card being judged.		behaves like the one that fails, and behaving alike means getting the same answer,
+205	26	retain	The other verdict transfers the passing behavior; keep it as a separately tested case.		so it fails. The autopilot was wrong. If it says no, the program behaves like the one
+205	27	retain	Two available verdicts exhaust the promise; both produce a wrong prediction.		that passes, so it passes. Wrong again. Those are the only two answers.
+205	28	retain	Taking inventory after the argument tells the reader exactly where Kleene and the witnesses entered.		Look at what that used: Kleene’s trick, the flip being runnable, the two examples,
+205	29	retain	The cup and the mark are absent from the inference. Ask whether either was ever used.		and “behaves alike, answers alike.” It never touched the tally, the toll, or the box.
+205	30	revise	“One floor over” blurs the common mathematical content.	Explain why the same argument applies to the Thiele judge under these conditions.	It’s Rice’s trick one floor over, with its own conditions.
+205	31	retain	Where the judge stands matters, provided its access is given an operational meaning.		So the wall is there. The honest part is who counts as the judge. The argument
+205	32	retain	The contradiction requires the machine to be able to run the judge and act on its verdict.		rules out a judge whose flip the machine itself can run. It says nothing about a
+205	33	revise	“An outside judge can exist” risks promising an effective procedure merely by moving a person.	Separate a classically specified correct labeling from an oracle explicitly granted to the judge.	judge standing outside. An outside judge can exist for the very same question, right
+205	34	retain	The language describing what verdict is right can be used even when the programs can't decide it.		on every program. The line between inside and outside is Richard’s lesson: the
+205	35	revise	Richard's reference doesn't specify which new programs the outside judge can cover.	Try granting the service and flipping its verdict for the enlarged system itself.	language you talk about a system in isn’t the language it talks in.
+205	36	retain	The following heading still asks what all this changes about our own machine.		17.5 What this does to the book
+205	37	revise	The author saying he's honest substitutes assurance for evidence.	Give the visitor the actual cup, its check and its permitted starting condition.	It does two things. It keeps me honest: nothing in this book claims a machine with
+205	38	revise	The wall metaphor at the page break puts off the positive claim the visitor needs.	Show what a first legal raise can certify for this particular box.	a box can check its own shortcuts on autopilot, because that’s a wall, the same
+206	1	retain	The running title continues the argument about what the machine can certify.		206   17 What a machine can’t decide about itself
+206	2	revise	“Shown you the bricks” is a boast where a positive example belongs.	Put the number four in the holder and let a visitor see the raised cup.	wall, and I’ve shown you the bricks. And it tells you what a box can do instead: it
+206	3	revise	The box carrying a receipt sounds as if the cup contains an inspectable proof.	Identify the edition, write rules and check that explain this particular mark.	can carry a shortcut along with its receipt, so that “was this earned?” is answered
+206	4	retain	The decisive step is the successful check preceding the raise; trace it from an allowed start.		by a step you can point at. No judge has to exist for that, which is lucky, because
+206	5	retain	The universal inside judge is unnecessary for this particular claim about one run.		on a machine with Kleene’s trick, under the conditions above, no inside one can.
+206	6	revise	“The judging can't be automated” can wrongly rule out the machine's own finite checks.	Limit the prohibition to always deciding every program's behavior in the stated system.	The diagonal says the judging can’t be automated from inside. The cup says the
+206	7	retain	Keep recording a result distinct from the work needed to establish it.		commitment can be recorded. Different jobs, and a box does the second.
+206	8	revise	The “famous cousin” arrives as a threat before the reader has a question for it.	Ask what follows when a proof system speaks about its own proofs.	The diagonal has a famous cousin that looks like it ought to bite a box too.
+206	9	retain	Gödel's consistency limit has been explained just above in the account of von Neumann.		Gödel’s second theorem says a system strong enough for arithmetic that doesn’t
+206	10	retain	Löb's name and 1955 date stay attached to his more precise provability result.		contradict itself can’t prove that it doesn’t, and Martin Löb sharpened that in 1955:
+206	11	revise	Unbound “this” and “the thing” make the implication difficult to reconstruct.	Pick one sentence and spell out what the system can prove about that very sentence.	if such a system proves “if this is provable, it’s true,” it already proves the thing itself.
+206	12	retain	Asking what an up cup warrants brings the theorem back to the visitor.		So can a box vouch for itself, and does Löb stop it?
+206	13	revise	Guessing yes is encouraged before the visitor's evidence is even specified.	Ask what the visitor actually received and make two comparison slips.	You might guess yes, since a box looks like a system talking about itself. It lands
+206	14	retain	Keep the side-by-side comparison so readers can inspect the two objects for themselves.		somewhere else, and mostly it’s a relief. Hold two things side by side: “there’s a
+206	15	retain	“A receipt somewhere” and a receipt in hand become an existence statement and written proof lines.		receipt for this somewhere,” and the receipt in your hand. Löb’s theorem is about
+206	16	retain	The bare claim of provability still differs from producing a proof somebody else can check.		the first one, provability, the bare claim that some proof exists somewhere. A raised
+206	17	retain	The raised cup does not contain the proof lines; the clean start is essential to its history.		box isn’t the receipt in your hand either. From a clean start, chapter eight says a
+206	18	retain	Keep the successful check before the raise and the fact that the cup itself does not name the claim.		check passed before the raise, but the box doesn’t say which claim, and it doesn’t
+206	19	retain	Preserve Artemov's credit with his role and the earlier meeting in Chapter 8.		hold a proof of it. Sergei Artemov’s line from chapter eight, between “there’s a proof”
+206	20	retain	The mark alone cannot turn the assertion that a proof exists into that proof.		and “this is the proof,” is useful here, but a box doesn’t turn one into the other. So
+206	21	retain	Trust comes from the proof about the particular checker, which the visitor can actually inspect.		where does the trust in this book come from? From a proof about the checker, the
+206	22	retain	Starting conditions and permitted moves belong to the argument made from outside.		clean start and every move, made outside the machine. That isn’t a proof inside the
+206	23	retain	A proof of a single invariant supplies no general inside claim of soundness.		machine that the machine is sound, so it doesn’t get around Gödel or Löb.
+206	24	revise	“Only as good as whoever wrote it” substitutes the writer's credibility for the check we can perform.	Specify that the visitor can inspect the rules and the argument about them.	That holds only as far as the receipt does, and a receipt is only as good as whoever
+206	25	revise	“Meaning what it says” needs a condition that a test can fail.	Distinguish a check requiring an up cup from a sound check of a claim requiring it.	wrote it. Its trust rests on the checker meaning what it says, and that gets settled
+206	26	retain	Keep Devon explaining where he chose to stop this chain of reasons.		once, from outside. That’s where I chose to stop this machine’s chain of reasons.
+206	27	retain	Both names and the draft date are retained after the successor's trust question is posed.		Eliezer Yudkowsky and Marcello Herreshoff’s 2013 draft on programs that trust
+206	28	retain	Keep the name Löbian obstacle, defining it by what happens to a proposed rewrite.		their own rewrites describes a related problem they call the Löbian obstacle: how a
+206	29	retain	The question is specifically about accepting proofs from a successor program.		program can justify trusting its successor’s proofs. So I didn’t get rid of the receipt
+206	30	revise	Handing an unnamed receipt to a reader sounds like passing on the proof itself.	Say which rules, start and check the visitor can request.	somewhere. I moved it out of the machine and handed it to whoever reads the
+206	31	revise	“Record” alone cannot distinguish the mark from its proof.	Point out what an unlabeled tick leaves missing.	record.
+206	32	retain	The reader can try to defeat the little first-raise argument by hand.		One more thing follows from the same picture, and it’s short enough to check
+206	33	revise	“A box rest on itself” is hard to interpret literally.	Give it a checking rule that would require the same cup already to be up.	by hand. Can a box rest on itself, the way the sentence “this sentence is certified”
+206	34	retain	Keep both establishment and permanence as start-down and no-downward-move rules.		would like to? Not if it’s established and permanent. The check behind the raise
+206	35	retain	The time of checking matters; before the first rise all its earlier checks saw the cup down.		happened while the box was still down, because the box goes up only after that
+206	36	retain	After the first rise it stays up, so no later check could have earned another rise.		check passes. And once up it never comes down, so it goes up only once.
+206	37	retain	A check that actually requires up cannot be the one that passed while still down.		Now take a claim whose check can pass only with the box already up. It can’t be
+206	38	retain	Keep the temporal contradiction on this very cup rather than a claim about self-reference in general.		the claim the box went up on, because when that check ran, the box was down. The
+206	39	retain	The truth-dependent version needs a sound checker, an additional assumption.		same goes for a claim whose truth needs the box already up, as long as the check
+206	40	retain	The claim was false at the check; a checker capable of passing false claims breaks the inference.		says no when its claim is false: when the check ran, that claim was false.
+207	1	retain	The running head names the section beginning below the short carryover on this page.		17.6 The ladder and the wall   207
+207	2	retain	Keep Kripke's 1975 question about the truth of a sentence whose only support leads back to itself.		Saul Kripke’s 1975 theory of truth calls a sentence that only ever leans on itself
+207	3	retain	Introduce “ungrounded” after showing why the circular support never supplies a first reason.		ungrounded, and established boxes are grounded in something like his sense: every
+207	4	retain	The check that starts a rise is the limited resemblance. Oesterheld gets his own dated example.		one bottoms out in a check that didn’t lean on it. Caspar Oesterheld’s 2019 work on
+207	5	retain	Preserve the cooperating programs simulating one another, giving each a specific wait for the other.		programs that cooperate by simulating each other needed a grounding step of the
+207	6	revise	“Endless regress” names a problem we could let the reader experience.	Ask which simulation finishes first if both wait for the other to finish.	same kind to stop an endless regress.
+207	7	retain	The ladder and the wall heading can stay once both jobs are made tangible.		17.6 The ladder and the wall
+207	8	retain	Both Putnam and Gold belong to the earlier example of guessing with permission to revise.		Chapter fourteen had a ladder: Putnam’s and Gold’s machines that answer by
+207	9	retain	The number of changes is the subject of Ershov's work; defer him until there are changes to count.		guessing and revising, which Ershov sorted by how many changes of mind they’re
+207	10	revise	Announcing a meeting of ladders and walls before either can be tried assumes too much.	Begin with one cup's ten-tick record.	allowed. This chapter has a wall. The two meet, and the place where they meet is
+207	11	revise	“Small enough to set on a table” promises a prop.	Actually hand the reader the torn-off strip of observations.	small enough to set on a table.
+207	12	retain	The direction of permitted change matters; begin with one cup and return explicitly to a row.		Take a row of cups that only go up, and write down where the row stands at
+207	13	retain	The first ten entries of a history become a physical scrap someone can inspect.		every tick. Call that list a history of the row. Say I hand you the first ten ticks of one,
+207	14	retain	Ask separately whether it has already turned and whether it will ever turn.		and at tick ten a cup is still down. Has it come to rest, never to move again? Here
+207	15	retain	The no-change history must include permission to leave the cup alone forever.		are two histories. In one, nothing moves after tick ten. In the other, that cup goes
+207	16	retain	The rise at eleven shares all ten observations with that unchanged history.		up at tick eleven. They agree on every tick you were handed, so any yes-or-no you
+207	17	retain	The same evidence must support the same proposed certificate in both cases.		work out from those ten ticks comes out the same for both. If it says “done moving,”
+207	18	retain	The next turn refutes “done” in one history. Keep the extension to later finite observation times.		it says so about a history that moves on the very next tick. It’s the same at any tick,
+207	19	revise	“Somewhere higher” could be a drawing the rules do not let a run reach.	Require that a legal continuation can actually raise another cup.	for any record, wherever the place reached has somewhere higher to go. The history
+207	20	retain	The alternative history agrees so far then follows the allowed rise.		that copies yours so far and then goes there is a different one, and nothing in the
+207	21	revise	“Only stretch that vouches for itself” needs the possibility of waiting and an identified question.	Say precisely when the row's future reading is fixed.	stretch tells them apart. The only stretch that vouches for itself ends at a place with
+207	22	retain	If no legal continuation can change the reading then the future is indeed settled.		nothing above it. And coming to rest is a different question from whether a box is
+207	23	retain	The present condition of an up cup is available at that tick without predicting anything.		up, which you can read off at the tick it happens.
+207	24	retain	The upper branch label identifies the continuation which always waits.		nothing moves after tick ten
+207	25	retain	The upper sequence starts at eleven and continues through thirteen, directly after the common ten.		11    12     13
+207	26	revise	The upper ellipsis is a faint indication that the unchanged run continues.	Darken the continuation dots.	···
+207	27	revise	The ten tick numerals are pale above ten identical cup snapshots.	Darken the tick numbers and name the snapshots in the new caption.	TICK      1      2     3     4      5     6     7     8      9    10
+207	28	retain	The lower strip uses the very same tick numbers, making comparison at eleven possible.		11    12     13
+207	29	retain	The bracket correctly labels a single observation strip shared by both histories.		the ten ticks you were handed: the same in both
+207	30	revise	The lower continuation dots are easy to overlook at reading size.	Render them in the same dark ink as the upper dots.	···
+207	31	retain	The lower label identifies the one changed cup at tick eleven.		the cup goes up at tick eleven
+207	32	revise	The caption reports agreement without asking the reader to use the drawing.	Cover both future strips and predict from the ten pictures of the same cup.	Ten ticks handed over, with the cup still down at tick ten. Two histories agree on all ten, and nothing in the
+207	33	revise	“Which one you're holding” leaves it unclear whether the reader has a history or a single strip.	Uncover the two alternatives and test the prediction against both.	stretch says which one you’re holding.
+208	1	retain	The chapter running head remains distinct from the history caption on the preceding page.		208   17 What a machine can’t decide about itself
+208	2	revise	“Putnam's trouble at full size” loses the thread of the ten snapshots.	Carry the difference between an answer and its finality to a card allowed to change.	That’s Putnam’s trouble at full size. His machine prints yes, no, yes. Suppose that
+208	3	retain	Knowing a guess happens to be right is distinct from knowing it is the last; the bell now tests this.		last yes happens to be the answer. How would you know it was the last? On the first
+208	4	retain	Keep Putnam's own words about the procedure one would need, with attribution.		page of his paper he says “we have no procedure for telling whether the machine
+208	5	revise	“Never sure” can sound like a ban even on knowing a witnessed YES in this example.	Preserve the quote on future changes and explain that seeing an actual stop settles YES immediately.	will change its mind or not.” Even when it’s right, “we are never sure that we have
+208	6	revise	The wall alone isn't a proof about a bell.	Require eventual ringing on every input and correctness for good at the instant it rings.	the correct answer.” This chapter’s wall is why no program could do the telling. If
+208	7	retain	Waiting for that reliable bell and then reading is the proposed ordinary decision procedure.		one could say when the guesses had stopped changing, you’d wait for it and read
+208	8	retain	Show why the extra power of eventual correctness would disappear if finality were always detectable.		off the answer, and guessing would buy nothing a plain answer doesn’t. It does buy
+208	9	retain	The stopping question supplies an example where guessing does buy more.		something. “Does this program stop” is a question guessing gets right: guess no, and
+208	10	retain	The two cards prove there is no always-finishing stopping decider; keep that explicit contradiction.		switch to yes if it ever stops. The two index cards showed no program answers it
+208	11	retain	“Outright” becomes “always-finishing” so the impossible operation has a time requirement.		outright.
+208	12	retain	NO is what the reader writes before seeing whether this program stops.		Write “no” on a card and start a program. If you ever see it stop, cross out “no”
+208	13	retain	Change to YES only on an observed stop; either outcome eventually leaves the right word in place.		and write “yes.” Eventually your card carries the right word either way. Could you
+208	14	revise	The bell needn't ring the very instant correctness begins for the contradiction to work.	Allow it any delay provided it eventually rings and the answer then stays correct.	ring a bell the instant you knew the card would never change again? Seeing “no” on
+208	15	retain	A million ticks of NO let a reader try the failed inference on the actual card.		it for a million ticks gives you no such bell.
+208	16	retain	The second clerk receives a new answering service; specify ordinary programs and their inputs.		Imagine a second clerk who can ask whether any program stops and get an
+208	17	retain	The power is explicitly granted in the model and must not be mistaken for an implementation.		answer on the spot. That’s an extra power given at the start of a thought experiment.
+208	18	revise	Two names in one clause hide the hard equivalence.	Name Shoenfield at the statement, prove both directions, and locate Post's hierarchy result with the sources.	Joseph Shoenfield’s limit lemma, together with a theorem of Emil Post’s, says exactly
+208	19	retain	The second clerk's decidable questions are the particular class being characterized.		which questions the second clerk can decide. They’re the ones the first clerk can get
+208	20	retain	The ordinary guesser only needs to settle for each input, with no announced time.		right in the end by guessing and revising. We only needed one revision on our card.
+208	21	retain	Other questions can need more revisions; introduce the budget after the one-change stopping example.		Other questions can take more.
+208	22	revise	Handing ordinary cards over doesn't yet show a limit for programs with oracle calls.	Give the clerk cards that can themselves call its answering service.	Hand the second clerk the two index cards from this chapter. The same trick
+208	23	retain	The same contrarian defeats a purported stopping checker for this enlarged collection.		works on that clerk’s programs too. Each level has questions it can decide and
+208	24	revise	Counting changes and strengthening an oracle are two different ladders.	Move back to the ordinary desk before beginning to count cross-outs.	questions for which it can only let the guesses run. Stay with the clerk and count
+208	25	retain	The pencil crossing out an answer provides Ershov's quantity in visible units.		the times the pencil crosses out an answer. That’s what the mathematician Yuri
+208	26	retain	Keep Yuri Ershov's credit and the absence of a universal finite bound.		Ershov counted. No fixed whole-number allowance covers everything one can get
+208	27	revise	“Beyond the whole numbers” needs an operation a reader can perform.	Place a marker on an effectively described order and require it to descend at each change.	right in the end. He carried the count beyond the whole numbers. The full ladder of
+208	28	retain	The extended ladder recovers the class of sets reached by eventually correct guesses.		allowable changes reaches all the guesses that eventually come to rest in this sense.
+208	29	retain	Keep Devon's attribution to Ludovic Patey's thesis for the limit lemma.		Every piece of that is theirs. I have the limit lemma from Ludovic Patey’s thesis,
+208	30	retain	Andrew Marks's notes are Devon's source for Post's theorem; separate this credit from Ershov's.		Post’s theorem from Andrew Marks’s lecture notes and the top of Ershov’s ladder
+208	31	retain	Keep Bazhenov and coauthors as secondary sources and the disclosure about the originals.		from Nikolay Bazhenov and three coauthors. I haven’t read the originals.
+208	32	revise	“A point isn't dead” doesn't say what a settled point lets someone do.	Have the back machine take the move it was waiting to make.	Here’s the whole of it in one sentence. A point isn’t dead when it shuts, spaces
+208	33	retain	The whole settled front job is one available fact at the next level, a central author claim.		nest inside spaces until they settle into a point, and the settled point is what the
+208	34	revise	“That's shown” covers several different claims at once.	Identify the front cup, back machine and allowed move before turning to histories.	next level steps on. For the machines of this book that’s shown. The last section of
+208	35	retain	The back machine in Chapter 16 has to wait for the signal below; retain that exact dependency.		chapter sixteen has the box below staying up and the machine above moving only
+208	36	retain	The possible histories of the lower machine can themselves be objects of study in Chapter 21.		once it is. Chapter twenty-one has the histories of a row holding the histories of the
+208	37	retain	Explain isolation as a finite piece shared with no other permitted history.		row below, and a history standing alone as a point exactly when it has reached a
+208	38	revise	“Nothing above it” must mean no permitted future change; a taller drawing proves nothing.	Use optional waits and legal rises in the row example.	place with nothing above it. For machines that guess, it’s the tower just described,
+208	39	retain	Keep the theorists' credit for the hierarchy of guessing machines distinct from Devon's interpretation.		and it belongs to the people named there. Past those two it’s a belief of mine, and
+208	40	revise	Making sense of the passage shouldn't require an external ledger.	State directly that extending the picture to nature is Devon's interpretation.	the ledger files it as one.
+209	1	retain	The running title anticipates the final section below and doesn't start it prematurely.		17.7 Two walls   209
+209	2	retain	Time gets its own ladder; begin by measuring the written length of the input.		The same ladder can be drawn for feasible time, where a program gets only a
+209	3	retain	The exponent must be fixed for all inputs. Give an actual square and cube for scale.		number of steps bounded by a fixed power of the size of its input. On the ground
+209	4	retain	On the ground are the decision problems a program can answer within that polynomial bound.		are the questions a program answers that fast. One rung up are the ones where
+209	5	revise	“A proposed answer can be checked” omits which answers have certificates and how long they can be.	Require short witnesses for yes and rejection of every witness for no.	a proposed answer can be checked that fast, which is chapter four’s certificates.
+209	6	retain	Keep P versus NP explicitly open after giving the easy inclusion its own proof.		Whether that rung is any higher than the ground is P versus NP, and it’s open. If it
+209	7	revise	“Every rung above it comes down” was asserted without telling the reader why.	Eliminate the innermost bounded choice and repeat for a fixed number of rounds.	isn’t, every rung above it comes down to the ground as well, and the whole feasible
+209	8	retain	Keep Meyer and Stockmeyer's attribution where a short choice and a short challenge introduce the hierarchy.		ladder is one point; that’s how Albert Meyer and Larry Stockmeyer’s ladder for
+209	9	revise	“More than a point” obscures which two classes already differ in the other case.	Identify NP as the first existential level above P.	feasible time works. So at that scale, whether the ladder is more than a point is the
+209	10	revise	“Finding” can mean searching for a witness rather than deciding a yes-or-no problem.	Phrase P versus NP using the decision and certificate definitions just supplied.	open question of whether finding is harder than checking.
+209	11	retain	The finite cup row provides one concrete bottom for comparison.		Every one of these has a floor. A row has only so many cups to turn, chapter
+209	12	retain	The tower starts with a bottom machine and oracle extensions start with ordinary programs.		sixteen’s tower has a bottom machine, and the ladder of guesses starts from ques-
+209	13	retain	Climbing these particular ladders needn't introduce an infinite descent.		tions a program just answers. The climbing is all upward, and nothing here nests
+209	14	retain	The conclusion is about these constructions and doesn't settle every possible cosmological interpretation.		downward without end.
+209	15	retain	Keep the final two walls heading for the two contrasting experiments.		17.7 Two walls
+209	16	revise	An announcement that the two are easy to confuse doesn't let the reader distinguish them.	Put the same cropped photograph into their hand on either starting state.	One last distinction, because the two are easy to run together, and running them
+209	17	revise	Warning about the easiest misreading spends a line without offering a test.	State exactly what the picture includes and what stays outside it.	together is the easiest way to misread this book.
+209	18	retain	The earlier finite observation-window result is the appropriate comparison with the diagonal argument.		There’s a second wall, nothing to do with the diagonal. It’s chapter seven’s: two
+209	19	retain	Give both starts the same visible penny and opposite hidden lid positions.		states that differ in their box can give the same view through a window that doesn’t
+209	20	retain	The same cropped view cannot disclose the lid even to a reader with unlimited time.		let the box through, and then no reader of the window can get the box back. That
+209	21	revise	“Nothing about it is undecidable” needs care because the reader truly cannot decide the lid from this view.	Widen the crop and recover the answer, isolating precisely what was missing.	wall comes from missing information. Nothing about it is undecidable. It holds for
+209	22	retain	Retain the finite, two-start experiment to make clear that complicated computation plays no role.		small finite things with nothing to compute. Rice isn’t underneath it.
+209	23	retain	The second experiment must supply the entire program and input before asking for a halting verdict.		So there are two walls, on two different axes. The diagonal is about what no
+209	24	revise	Inside and outside labels aren't by themselves a proof of either barrier.	Name the missing observation in one trial and the flipped promised verdict in the other.	inside procedure can decide. The window is about what no outside watcher can see.
+209	25	retain	Devon's closing concern survives as a practical way he can recognize which limit he met.		The book needs both, and I’ll try not to call one by the other’s name.
 210	1	pending			CHAPTER 18
 210	2	pending			Five real systems
 210	3	pending			Go and find the move where somebody pays. In one system money changes hands

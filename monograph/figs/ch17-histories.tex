@@ -1,4 +1,4 @@
-\begin{thfigure}{Ten ticks handed over, with the cup still down at tick ten. Two histories agree on all ten, and nothing in the stretch says which one you're holding.}
+\begin{thfigure}{Cover the two strips on the right. You can see ten pictures of the same cup. Would you predict that it is done moving? Uncover tick eleven on each strip and try your prediction against both.}
 \begin{tikzpicture}[x=1cm,y=1cm]
   \definecolor{th-sheet}{RGB}{252,250,245}
   % a small cup: \cupdown{x}{y}{colour} upside down, \cupup{x}{y}{colour} right side up
@@ -29,8 +29,8 @@
   \foreach \i in {1,...,9}{\draw[th faint,line width=0.35pt] (\i*\cw,0.02) -- (\i*\cw,1.03);}
   \foreach \i in {1,...,10}{%
     \cupdown{(\i-0.5)*\cw}{0.2}{th-ink}
-    \node[th caps] at ({(\i-0.5)*\cw},1.3) {\i};}
-  \node[th caps,anchor=east] at (-0.15,1.3) {tick};
+    \node[th caps,text=th-ink] at ({(\i-0.5)*\cw},1.3) {\i};}
+  \node[th caps,text=th-ink,anchor=east] at (-0.15,1.3) {tick};
   \thline[th pen,line width=0.6pt]{(0,-0.3) -- (0,-0.45) -- (10*\cw,-0.45) -- (10*\cw,-0.3)}
   \node[th small,anchor=north] at (5*\cw,-0.5) {the ten ticks you were handed: the same in both};
   % ================= the two ways it can go on =================
@@ -39,8 +39,8 @@
     \fill[th-sheet] (\fx,\yo) rectangle (\fx+3*\cw,\yo+1.05);
     \thline{(\fx,\yo) rectangle (\fx+3*\cw,\yo+1.05)}
     \foreach \i in {1,2}{\draw[th faint,line width=0.35pt] (\fx+\i*\cw,\yo+0.02) -- (\fx+\i*\cw,\yo+1.03);}
-    \foreach \t [count=\i] in {11,12,13}{\node[th caps] at ({\fx+(\i-0.5)*\cw},\yo+1.3) {\t};}
-    \node[th small,text=th-faint,anchor=west] at (\fx+3*\cw+0.1,\yo+0.5) {$\cdots$};}
+    \foreach \t [count=\i] in {11,12,13}{\node[th caps,text=th-ink] at ({\fx+(\i-0.5)*\cw},\yo+1.3) {\t};}
+    \node[th small,text=th-ink,anchor=west] at (\fx+3*\cw+0.1,\yo+0.5) {$\cdots$};}
   \foreach \i in {1,2,3}{\cupdown{\fx+(\i-0.5)*\cw}{1.75}{th-ink}}
   \cupup{\fx+0.5*\cw}{-1.55}{th-red}
   \foreach \i in {2,3}{\cupup{\fx+(\i-0.5)*\cw}{-1.55}{th-ink}}
