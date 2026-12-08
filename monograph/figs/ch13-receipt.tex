@@ -1,4 +1,4 @@
-\begin{thfigure}{Two players, one board each. Both coins sit in YES and both stamps made one mark, so the receipt can't say which commitment was checked first.}
+\begin{thfigure}{You see both plays. The visitor sees only the final square and the tally. Here CHECK costs zero and STAMP costs one. Cover the headings and arrows. Compare the coins and count the tally marks.}
 \begin{tikzpicture}[x=1cm,y=1cm]
   \definecolor{th-sheet}{RGB}{252,250,245}
   % a hand-drawn box: four strokes, each running a hair past the corner
@@ -41,21 +41,18 @@
   % ================= the player who checked first =================
   \begin{scope}[rotate=-1.2]
     \board
-    \node[th caps,anchor=north west] at (0.2,3.98) {checked, then stamped};
+    \node[th caps,text=th-ink,anchor=north west] at (0.2,3.98) {checked, then stamped};
     % CHECK: a look that leaves the coin where it is
     \thline[th pen,th tip]{(0.68,2.55) .. controls (-0.02,3.2) and (0.05,1.35) .. (0.66,1.92)}
-    \node[th small,anchor=west] at (0.12,3.22) {\textup{\textsc{check}}: pass};
+    \node[th small,anchor=west] at (0.12,3.22) {\textup{\textsc{check}}: pass (free)};
     % what CHECK was charged, then the stamp's one mark
-    \draw[th faint,dash pattern=on 1.4pt off 1.4pt] (0.8,0.63) rectangle (3.35,1.03);
-    \node[th small,text=th-faint] at (2.08,0.83) {whatever \textup{\textsc{check}} cost};
-    \draw[th red,line width=1.1pt] (3.67,0.64) -- (3.73,1.04);
+    \draw[th red,line width=1.1pt] (1.12,0.68) -- (1.18,1.08);
   \end{scope}
   % ================= the player who only stamped =================
   \begin{scope}[shift={(6.75,-0.1)},rotate=1.0]
     \board
-    \node[th caps,anchor=north west] at (0.2,3.98) {stamped, no check};
+    \node[th caps,text=th-ink,anchor=north west] at (0.2,3.98) {stamped, no check};
     \draw[th red,line width=1.1pt] (1.12,0.68) -- (1.18,1.08);
-    \node[th redlabel,font=\itshape\footnotesize,anchor=west] at (1.4,0.88) {the same one mark};
   \end{scope}
 \end{tikzpicture}
 \end{thfigure}

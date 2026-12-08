@@ -1,4 +1,4 @@
-\begin{thfigure}{Cover the shelf on the right. How would you fasten the candle to the wall? Empty the tacks out of the box and try again. The box itself is one of the things you can use.}
+\begin{thfigure}{Cover the little wall at the far right, including its label. Look first at the box full of tacks on the left, then at the empty box in the middle. What could hold up the candle?}
 \begin{tikzpicture}[x=0.95cm,y=0.95cm]
   % light from the upper left: every shadow falls to the lower right
   % a candle standing on its end, its base centred at (#1,#2)
@@ -78,8 +78,8 @@
   \tackbox{5.85}{0.25}{}
   \matches{4.35}{-0.12}
   \foreach \x/\y/\a in {6.05/-0.05/200,6.45/-0.22/330,6.8/0.02/160,7.15/-0.2/20,7.5/-0.02/250,7.85/-0.25/140,8.05/0.3/300,6.25/-0.36/60,7.0/-0.38/190,7.62/-0.4/30,8.0/0.72/210}{\tack{\x}{\y}{\a}}
-  \node[th caps] at (1.9,-1.15) {handed over full};
-  \node[th caps] at (6.4,-1.15) {handed over empty};
+  \node[th caps,text=th-ink] at (1.9,-1.15) {handed over full};
+  \node[th caps,text=th-ink] at (6.4,-1.15) {handed over empty};
   % ================= the wall, and the box seen as a shelf =================
   \begin{scope}[shift={(9.55,0)}]
     \begin{scope}
