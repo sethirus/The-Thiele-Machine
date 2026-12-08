@@ -30,6 +30,8 @@ Keep the time of a question visible. With Moore's card box, “Which card did I 
 
 Give a check something it ought to refuse, and then give it something surprising it ought to accept. An order checker rejects 1, 4, 3 and accepts 1, 1, 1. I can now say exactly what its tick tells me. For a claim about where two arrows meet, label the positions, follow the first rise, then look for the meeting. A to B to C with C fixed lets a reader catch an argument that quietly puts those two events in the same place.
 
+When sources disagree, let the reader see what each actually says. One writer dates the never-forgetting rule to a particular page in Troelstra. Another list of Kreisel's rules leaves it out. Omitting a rule does not identify the person who added it. A reader should be able to use the rule in the example while knowing exactly which historical question remains unresolved.
+
 ## A decision for every line
 
 Use the fixed 611-page edition at commit `0cff0a61f391d6200d3b2c6305b6426f1da09616`, PDF SHA-256 `ca229fe3782d3d782a387a07057cb1e48379a056c391cb70e16be5c067a3a805`. The cover is page 1. Each row in `line-audit.tsv` quotes one nonblank line from the layout-preserving PDF extraction. Its page and line identify it even when the words repeat. Preserve that original wording as edits move the typeset lines. `visual-audit.tsv` records what the eye sees, including words baked into artwork, marks, panels and deliberately blank leaves. Add a separate entry for each image-only label as it is found.
