@@ -1,4 +1,4 @@
-\begin{thfigure}{A category is objects and arrows: two arrows end to end always give a third, and every object has an arrow to itself that changes nothing. A functor carries one such drawing onto another and keeps all of that.}
+\begin{thfigure}{On the left, follow the arrows from $a$ through $b$ to $c$. The red arrow is the two moves taken together. Match each dot to the dot at the end of its dotted line. On the right the corresponding two arrows still compose to the red arrow, and each little loop still means stay put. That's what the functor preserves.}
 \begin{tikzpicture}[x=1cm,y=1cm]
   \definecolor{th-sheet}{RGB}{252,250,245}
   \tikzset{mv/.style={th pen,line width=0.75pt,-{Stealth[length=2.4mm,width=1.8mm,round]}},
@@ -30,7 +30,7 @@
   \sheet{0.2}{0.1}{5.7}{4.1}{0.8}
   \triangle{1.2}{1.3}{1.15}{a}{b}{c}
   \node[th redlabel,font=\itshape\footnotesize,anchor=north] at (2.95,1.2) {one, then the other};
-  \node[th small,text=th-faint,anchor=north west] at (0.4,0.72) {each has an arrow to itself};
+  \node[th small,text=th-ink!75!white,anchor=north west] at (0.4,0.72) {each has an arrow to itself};
   % ================= another, and the functor between them =================
   \sheet{7.6}{0.25}{5.0}{3.8}{-1.2}
   \triangle{8.6}{1.35}{0.95}{}{}{}
@@ -38,8 +38,8 @@
   \draw[carry] (3.15,3.4) .. controls (5.0,4.5) and (8.0,4.3) .. (9.85,3.2);
   \draw[carry] (4.85,1.05) .. controls (6.5,0.3) and (9.5,0.2) .. (11.3,1.15);
   \node[th small,fill=white,inner sep=1.5pt,align=center] at (6.65,3.0) {objects to objects,\\arrows to arrows};
-  \node[th caps,anchor=north] at (3.05,-0.2) {a category};
-  \node[th caps,anchor=north] at (10.1,-0.2) {another};
-  \node[th caps,anchor=north] at (6.65,-0.2) {a functor};
+  \node[th caps,text=th-ink,anchor=north] at (3.05,-0.2) {a category};
+  \node[th caps,text=th-ink,anchor=north] at (10.1,-0.2) {another};
+  \node[th caps,text=th-ink,anchor=north] at (6.65,-0.2) {a functor};
 \end{tikzpicture}
 \end{thfigure}
