@@ -1,10 +1,10 @@
-\begin{thfigure}{What a mark buys three pennies. Lift the penny off 4 with nothing on 3, and the two that are left carry the wall from 7 to 9. Lift the one off 6 and they carry it to 11. Two squares a mark, every time.}
+\begin{thfigure}{What a mark buys three pennies. Lift the penny off 4 with nothing on 3, and the two that are left carry the wall from 7 to 9. Lift the one off 6 and they carry it to 11. Both red lifts buy two more squares on this walk.}
 \begin{tikzpicture}[x=1cm,y=1cm]
   \renewcommand{\thcw}{0.58}\renewcommand{\thch}{0.46}\renewcommand{\thpr}{0.155}
   \foreach \k in {0,...,11}{\node[th small,inner sep=0pt] at ({(\k+0.5)*\thcw},0.0) {\k};}
   % where three pennies stop with no marks
   \draw[th faint,dash pattern=on 2.2pt off 1.8pt] (4.64,-0.2) -- (4.64,-6.5);
-  \node[th small,text=th-faint,anchor=north] at (4.64,-6.5) {the wall with no marks};
+  \node[th small,text=th-ink,anchor=north] at (4.64,-6.5) {the wall with no marks};
   % \l is the square a penny was lifted from on that move, or nothing; \g sets the three lots apart
   \foreach \b/\l/\m/\g [count=\i] in {
       {4,6,7}/{}/{at the wall}/0,

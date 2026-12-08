@@ -1,4 +1,4 @@
-\begin{thfigure}{One rung of Bennett's ladder, with three pennies. Leave a penny two squares out, do the same again standing on it, then play the first three moves backwards. One penny stands four squares out, the other two are back in hand, and every removal had its left neighbor in place.}
+\begin{thfigure}{One rung of Bennett's ladder, with three pennies. Leave a penny two squares out, do the same again using it as a new input, then play the first three moves backwards. One penny stands four squares out, the other two are back in hand, and every removal had its left neighbor in place.}
 \begin{tikzpicture}[x=1cm,y=1cm]
   \renewcommand{\thcw}{0.7}\renewcommand{\thch}{0.46}\renewcommand{\thpr}{0.155}
   \foreach \k in {0,...,4}{\node[th small,inner sep=0pt] at ({(\k+0.5)*\thcw},0.0) {\k};}
@@ -12,8 +12,8 @@
     \node[th small,anchor=east] at (-0.2,{-0.64*\i-0.26*\g+0.13}) {\i};
     \node[th small,anchor=west] at (3.7,{-0.64*\i-0.26*\g+0.13}) {\m};}
   % what each lot of three does
-  \foreach \g/\t in {0/{with two of them, a penny stands two squares out},
-                     1/{the same again, standing on that penny},
+  \foreach \g/\t in {0/{leave a penny alone on 2},
+                     1/{start from 2 and leave another on 4},
                      2/{the first three moves, played backwards}}{%
     \thline[th pen,line width=0.5pt]{(4.95,{-0.62-2.18*\g+0.3}) -- (5.1,{-0.62-2.18*\g+0.3}) -- (5.1,{-2.14-2.18*\g+0.2}) -- (4.95,{-2.14-2.18*\g+0.2})}
     \node[th label,anchor=west] at (5.3,{-1.34-2.18*\g+0.22}) {\t};}

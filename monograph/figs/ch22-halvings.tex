@@ -1,4 +1,4 @@
-\begin{thfigure}{The pennies at the wall sit at the halvings: half the way, then half of what's left, then half of that. Two pennies stop at 3, three at 7, four at 15.}
+\begin{thfigure}{The pennies at the wall sit at the halvings: each gap is half the length of the previous gap. Two pennies stop at 3, three at 7, four at 15.}
 \begin{tikzpicture}[x=1cm,y=1cm]
   \renewcommand{\thcw}{0.78}\renewcommand{\thch}{0.6}\renewcommand{\thpr}{0.2}
   % a jump from square #2 to square #3 over the strip at height #1, #4 squares long, with what to write over it
@@ -18,7 +18,7 @@
   \end{scope}
   % four pennies
   \thstrip{0}{15}\thnums{0}{15}\thpenny{0}{8}\thpenny{0}{12}\thpenny{0}{14}\thpenny{0}{15}
-  \jump{0}{0}{8}{8}{8: half the way}\jump{0}{8}{12}{4}{4: half of what's left}\jump{0}{12}{14}{2}{2}\jump{0}{14}{15}{1}{1}
+  \jump{0}{0}{8}{8}{8 squares}\jump{0}{8}{12}{4}{4 squares}\jump{0}{12}{14}{2}{2}\jump{0}{14}{15}{1}{1}
   \node[th caps,anchor=west] at (0,-0.72) {four pennies};
 \end{tikzpicture}
 \end{thfigure}

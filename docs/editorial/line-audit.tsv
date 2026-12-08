@@ -9439,193 +9439,193 @@ page	line	decision	reading	revision	original
 296	30	revise	From here to a section named in words is a long detour from playing.	Give answer 17 and try to recover 16 with the instructions on the card.	Everything from here to the section on what a machine can do that a penny can’t is
 296	31	retain	The restriction sets the scope of the claimed walls.		the law of the game as it’s just been laid down. That section says how far a machine
 296	32	retain	Later mixing of answers is announced with a concrete change of storage rules.		gets past it.
-296	33	pending			22.2 Two pennies, three pennies
-296	34	pending			Take two pennies and no marks. Put one on 1, one on 2. Now square 3 wants a
-296	35	pending			penny and you have none free. Take the penny off 1: square 0 is beside it, so that’s
-296	36	pending			free. Put it on 3. Now you hold 2 and 3, and both hands are empty. To reach 4
-297	1	pending			22.2 Two pennies, three pennies   297
-297	2	pending			now, leave 3 in place and find a spare penny. Can you take 2? Its left neighbor, 1, is
-297	3	pending			missing. You can take 3, but then what will let you put a penny on 4? That rules out
-297	4	pending			going straight on. How do we know a different route wouldn’t work?
-297	5	pending			1 on                      2 on              1 off, beside the input            3 on
-297	6	pending			0    1    2    3          0    1     2    3          0    1    2     3         0    1    2     3
-297	7	pending			only move: take 3 back
-297	8	pending			Two pennies, four moves. The penny on 2 can’t come off while square 1 is empty, and taking the one off 3
-297	9	pending			only goes back. Square 3 is their wall.
-297	10	pending			Write down just the occupied square numbers, leaving out the fixed input penny.
-297	11	pending			Here are all the boards you can visit without a mark. Each arrow goes both ways.
-297	12	pending			empty ←→ 1 ←→ 1, 2 ←→ 2 ←→ 2, 3
-297	13	pending			Put your finger on 2 alone. You have a spare penny. You can put it on 1 beside the
-297	14	pending			input, or on 3 beside 2. Try taking 2 off. Its left neighbor is missing. Those are all
-297	15	pending			your choices there. At 1, 2 both pennies are down and either can come off. At 1
-297	16	pending			alone you can pick it up or cover 2. At the two ends there is only the arrow back
-297	17	pending			into the row. Now start at empty. Each legal move keeps your finger on this drawing,
-297	18	pending			however many times you go back. Look for a 4 anywhere on it.
-297	19	pending			Three pennies, no marks. Put them on 1, 2, 3. Take 1 off, free. Put it on 4. Take
-297	20	pending			3 off, since 2 is beside it. You hold 2 and 4 with one spare. Put the spare on 1, take
-297	21	pending			2 off, take 1 off: you hold 4 alone, two spare. Put them on 5 and 6, take 5 off, put
-297	22	pending			it on 7. You hold 4, 6 and 7, and nothing can come off without going backwards.
-297	23	pending			Thirteen moves, and square 7 is the wall. Try as long as you like: three pennies
-297	24	pending			never reach 8.
-298	1	pending			298   22 Time, space and the toll
-298	2	pending			MOVE       0    1    2    3   4    5    6    7
-298	3	pending			1                                             1 on
-298	4	pending			2                                             2 on
-298	5	pending			3                                             3 on
-298	6	pending			4                                             1 off, beside the input
-298	7	pending			5                                             4 on
-298	8	pending			6                                             3 off, beside 2
-298	9	pending			7                                             1 on
-298	10	pending			8                                             2 off, beside 1
-298	11	pending			9                                             1 off, beside the input
-298	12	pending			10                                             5 on
-298	13	pending			11                                             6 on
-298	14	pending			12                                             5 off, beside 4
-298	15	pending			13                                             7 on     the wall
-298	16	pending			Three pennies, thirteen moves: the strip after each one. No penny comes off unless the square to its left is
-298	17	pending			held. The last row is the wall, 4, 6 and 7.
-298	18	pending			Here is the pattern, and it’s worth holding in your head, because the whole
-298	19	pending			chapter turns on it. At the wall, the pennies sit at 4, 6, 7: half the way, then half of
-298	20	pending			what’s left, then half of that. With S pennies the wall is at one less than 2 to the S,
-298	21	pending			which is 3, 7, 15 and 31 for two, three, four and five pennies, and the pennies sit
-298	22	pending			at the halvings. That S pennies can get that far is Bennett’s trick from 1989, and
-298	23	pending			that they can go no further is Li, Tromp and Vitányi’s theorem. Their proof, in a
-298	24	pending			sentence: take the pennies off in some order, give each one the number of pennies
-298	25	pending			in your hand when its turn comes, and a board you can actually reach is one where,
-298	26	pending			for some such order, every penny finds a penny that comes off later, or the input, no
-298	27	pending			further than 2 to its number squares to its left. Follow those witnesses leftward from
-298	28	pending			the farthest penny and the distances add up to at most 1 plus 2 plus 4 and so on, S
-298	29	pending			of them: one less than 2 to the S.
-299	1	pending			22.2 Two pennies, three pennies   299
-299	2	pending			4
-299	3	pending			2         1                                                     2           1
-299	4	pending			0      1     2        3                0     1      2      3     4     5      6        7
-299	5	pending			TWO PENNIES                             THREE PENNIES
-299	6	pending			8: half the way
-299	7	pending			4: half of what’s left
-299	8	pending			2         1
-299	9	pending			0      1     2        3    4     5      6     7     8       9    10    11     12       13   14       15
-299	10	pending			FOUR PENNIES
-299	11	pending			The pennies at the wall sit at the halvings: half the way, then half of what’s left, then half of that. Two
-299	12	pending			pennies stop at 3, three at 7, four at 15.
-299	13	pending			Bennett’s ladder begins with two pennies. Put one on 1, put the other on 2, then
-299	14	pending			lift the one on 1. There you stand on 2 with a penny back in your hand. With a third
-299	15	pending			penny, use that same three-move trick to go from 2 to 4. Leave 4 alone. Can you
-299	16	pending			clear away the 2? Play the first trick backwards. Put a penny back on 1, lift 2, lift 1.
-299	17	pending			You’ve doubled the distance and tidied the middle.
-299	18	pending			Call your starting square b and the number of pennies in your hand k. The
-299	19	pending			squares past b are empty. The trick leaves one penny 2k−1 squares beyond b and
-299	20	pending			gives you back all the others. With one penny, just put it on the next square. To see
-299	21	pending			why the trick keeps working, suppose you can already do it with one fewer penny.
-299	22	pending			Use those k − 1 pennies to build a rest 2k−2 squares out. Keep that penny still and
-299	23	pending			do the same trick from the rest with the k − 1 you now hold. Two equal stretches put
-299	24	pending			you 2k−1 squares out. Leave the far penny there and undo the first stretch. Every
-299	25	pending			square it used is just as you left it. That clears the rest, fits in your hand of k pennies,
-299	26	pending			and finishes the proof for one more penny.
-299	27	pending			Now use the trick over and over, leaving each far penny down. With three pennies
-299	28	pending			the stretches are 4, then 2, then 1. With k pennies they’re 2k−1 , 2k−2 , . . . , 1. Add
-299	29	pending			them and you finish 2k − 1 squares past b, without spending a mark.
-300	1	pending			300   22 Time, space and the toll
-300	2	pending			0       1       2       3   4
-300	3	pending			1                                         1 on
-300	4	pending			2                                         2 on        with two of them, a penny stands two squares out
-300	5	pending			3                                         1 off
-300	6	pending			4                                         3 on
-300	7	pending			5                                         4 on        the same again, standing on that penny
-300	8	pending			6                                         3 off
-300	9	pending			7                                         1 on
-300	10	pending			8                                         2 off       the first three moves, played backwards
-300	11	pending			9                                         1 off
-300	12	pending			one penny alone, four squares out, and two back in hand
-300	13	pending			One rung of Bennett’s ladder, with three pennies. Leave a penny two squares out, do the same again
-300	14	pending			standing on it, then play the first three moves backwards. One penny stands four squares out, the other two
-300	15	pending			are back in hand, and every removal had its left neighbor in place.
-300	16	pending			Now pay one mark. You hold 4, 6 and 7. Lift the penny off 4: nothing on 3, so
-300	17	pending			that’s the mark. You hold 6 and 7 with one spare. Put it on 8. Take 7 off, free, since
-300	18	pending			6 is there. Put it on 9. Three pennies and one mark reach 9. A second mark, lifted
-300	19	pending			off 6 when you hold 6, 8 and 9: then 10, take 9 off, 11. Every mark buys exactly
-300	20	pending			two squares.
-300	21	pending			0    1       2       3   4   5   6      7    8   9   10 11
-300	22	pending			at the wall
-300	23	pending			lift 4, nothing on 3: one mark
-300	24	pending			8 on
-300	25	pending			7 off, beside 6
-300	26	pending			9 on    two squares past the wall
-300	27	pending			lift 6, nothing on 5: one more
-300	28	pending			10 on
-300	29	pending			9 off, beside 8
-300	30	pending			11 on and two more
-300	31	pending			the wall with no marks
-300	32	pending			What a mark buys three pennies. Lift the penny off 4 with nothing on 3, and the two that are left carry the
-300	33	pending			wall from 7 to 9. Lift the one off 6 and they carry it to 11. Two squares a mark, every time.
-301	1	pending			22.3 What did the mark buy?   301
-301	2	pending			Do it with four pennies and the wall is 15, and every mark buys four squares: 19,
-301	3	pending			23, 27. Five pennies: 31, then eight a mark. Six: 63, then sixteen. I didn’t leave that
-301	4	pending			to my fingers. A computer played every possible game, every legal move from every
-301	5	pending			board it could get to, for up to five pennies and a handful of marks, and again for
-301	6	pending			six pennies and one mark. The wall never moved from the formula.
-301	7	pending			22.3 What did the mark buy?
-301	8	pending			Look at the strip again. Three pennies got you to 7. One mark got you to 9. Could
-301	9	pending			you spend that mark somewhere cleverer and get to 10?
-301	10	pending			Here’s the difficulty. Suppose the penny you want back is on 4. Square 3 is empty.
-301	11	pending			Could you put a penny on 3 again without disturbing the one on 4? That depends
-301	12	pending			on what the other pennies can still reach. A penny can be out in the open, right
-301	13	pending			where you can see it, and as good as nailed to the table.
-301	14	pending			Start at the far end and ask that question about each penny. The ones you can
-301	15	pending			free give you room to work. The ones you can’t free tell you where you have to start
-301	16	pending			the next climb. You can put a number on a board this way. Every penny lies at or
-301	17	pending			below that number. Playing a free move leaves it alone. Spending one mark can
-301	18	pending			increase it by at most two when you have three pennies. The empty board starts at 7.
-301	19	pending			That’s what rules out 10. The full walk on page 451 proves those three statements
-301	20	pending			even for a board with several pennies stuck.
-301	21	pending			With two pennies each mark buys one more square. With three it buys two. With
-301	22	pending			four it buys four. Each extra penny doubles what a mark buys. Here that says exactly
-301	23	pending			how far you can get, however long you’re willing to sit there moving pennies.
-301	24	pending			22.4 Now put a clock beside the strip
-301	25	pending			How did you get the penny on 4 by itself? You did some work to get there, and then
-301	26	pending			you went back and did some of the work again to free your other pennies. That’s
-301	27	pending			fine if the clock is off. Turn it on. You paid time for the penny you got back.
-301	28	pending			Try for six squares with three pennies. Put them on 1, 2 and 3. Lift 2 while 1
-301	29	pending			is down, then lift 1. Put the two spare pennies on 4 and 5. Lift 4 while 3 is down
-301	30	pending			and put it on 6. Nine ticks. You had to make six placements and at least three lifts
-301	31	pending			to fit those placements in three slots. You used every tick that count allows. At
-301	32	pending			seven squares the same count asks for seven placements and four lifts, eleven ticks.
-301	33	pending			Three pennies can reach seven without a mark, but they can’t do it in eleven. That’s
-301	34	pending			what full pace means here. On the strip we can give the length, the pennies and the
-301	35	pending			marks, and work out the fewest ticks. Page 495 builds the list of those times.
-301	36	pending			Now give a square two children. Both have to be down to place the penny above
-301	37	pending			them. Stand at the fork. If you leave a penny on the left while you work on the
-302	1	pending			302   22 Time, space and the toll
-302	2	pending			right, that is one penny you cannot spend on the right. If you clear the left, you
-302	3	pending			may have to build it again. You can feel the choice with one fork. Higher up, both
-302	4	pending			branches can be half finished at once.
-302	5	pending			On a tree of height five with seven pennies, one mark gets you to the root on
-302	6	pending			tick 241. Two marks get you there on tick 183. To show that 183 is possible you
-302	7	pending			can hand somebody a play. To rule out 182 you have to say something about every
-302	8	pending			play. Turning the tree around helps with that. A play on its mirror costs exactly the
-302	9	pending			same and takes exactly as long. The two boards can share a place in the count. The
-302	10	pending			boards, the rule for checking them, and the eleven arrival times are on page 521. At
-302	11	pending			arbitrary height I don’t have a rule giving the exact time to tidy the tree in the least
-302	12	pending			room.
-302	13	pending			22.5 A register can do something a penny can’t
-302	14	pending			Put two slips marked 15 and 29 in the same envelope. Here’s the rule for changing
-302	15	pending			the contents. Call out a number. If its slip is missing, put it in. If it’s already in there,
-302	16	pending			take it out. That’s what I’ll mean by toggling. Toggle 15. What can you now read by
-302	17	pending			itself? Just 29. A register in this game works like the envelope. A single penny can
-302	18	pending			only sit on one square. The part that makes this a game is who gives you permission
-302	19	pending			to call out 15.
-302	20	pending			You still have to earn the move. On tick 88 of a five-register play one register
-302	21	pending			holds that mixture. A different register holds 14 all by itself. That’s the permission
-302	22	pending			you need to toggle 15. On tick 89 you can read 29. Set five pennies on the strip and
-302	23	pending			the first arrival at 29 takes 91 ticks. The game didn’t predict that saving. Giving the
-302	24	pending			register a different move did. Page 481 gives every move from the empty start and
-302	25	pending			proves that neither clock can do better.
-302	26	pending			What has this to do with the machine with a tape? Take the two runs where the
-302	27	pending			tape ended up the same. Put back the room in which they ran. Did the work fit?
-302	28	pending			Was something thrown away to make it fit? Did one run go back and do the work
-302	29	pending			again? On the strip you can answer those questions down to the last square and tick.
-302	30	pending			To say the same about a computer you have to look at what its registers can actually
-302	31	pending			do. The mixed 29 is a small enough reason to see why.
+296	33	retain	Section title names both hands to try.		22.2 Two pennies, three pennies
+296	34	retain	Two pennies and no marks are the first test conditions.		Take two pennies and no marks. Put one on 1, one on 2. Now square 3 wants a
+296	35	retain	Square zero directly licenses lifting the penny from one.		penny and you have none free. Take the penny off 1: square 0 is beside it, so that’s
+296	36	retain	Occupied 2 and 3 leaves no spare for a placement on 4.		free. Put it on 3. Now you hold 2 and 3, and both hands are empty. To reach 4
+297	1	retain	The running title retains both hand sizes.		22.2 Two pennies, three pennies   297
+297	2	retain	Keeping 3 while attempting to lift 2 reveals its missing prerequisite.		now, leave 3 in place and find a spare penny. Can you take 2? Its left neighbor, 1, is
+297	3	retain	Clearing 3 would remove the prerequisite for adding 4.		missing. You can take 3, but then what will let you put a penny on 4? That rules out
+297	4	retain	The question distinguishes this stuck route from all alternatives.		going straight on. How do we know a different route wouldn’t work?
+297	5	retain	The four board labels trace four distinct moves in order.		1 on                      2 on              1 off, beside the input            3 on
+297	6	retain	The four repeated number scales belong to four snapshots of the same strip.		0    1    2    3          0    1     2    3          0    1    2     3         0    1    2     3
+297	7	retain	At 2 and 3 only returning 3 is permitted.		only move: take 3 back
+297	8	retain	The caption gives the forbidden lift's missing predecessor precisely.		Two pennies, four moves. The penny on 2 can’t come off while square 1 is empty, and taking the one off 3
+297	9	retain	The wall claim is supported by the complete graph immediately below.		only goes back. Square 3 is their wall.
+297	10	retain	Omitting 0 from the board list is explained because it is permanently held.		Write down just the occupied square numbers, leaving out the fixed input penny.
+297	11	retain	Each linked move in the bare board list is reversible.		Here are all the boards you can visit without a mark. Each arrow goes both ways.
+297	12	retain	I can trace all five configurations through the four double arrows.		empty ←→ 1 ←→ 1, 2 ←→ 2 ←→ 2, 3
+297	13	retain	At 2 alone the hand has one penny to try on either side.		Put your finger on 2 alone. You have a spare penny. You can put it on 1 beside the
+297	14	retain	Missing 1 prohibits lifting 2 while 3 can still be placed.		input, or on 3 beside 2. Try taking 2 off. Its left neighbor is missing. Those are all
+297	15	retain	At 1,2 either occupied square may be lifted.		your choices there. At 1, 2 both pennies are down and either can come off. At 1
+297	16	retain	At 1 alone the two arrows suffice; endpoints have a single neighbor.		alone you can pick it up or cover 2. At the two ends there is only the arrow back
+297	17	retain	Starting empty establishes reachability inside this complete list.		into the row. Now start at empty. Each legal move keeps your finger on this drawing,
+297	18	retain	Absence of a 4 anywhere in the list proves the two-penny wall.		however many times you go back. Look for a 4 anywhere on it.
+297	19	retain	The first three placements and lift of 1 start the three-penny trial.		Three pennies, no marks. Put them on 1, 2, 3. Take 1 off, free. Put it on 4. Take
+297	20	revise	The useful backtrack at 1 is buried among a string of directions.	Pause at 2 and 4 and ask what to do with the spare.	3 off, since 2 is beside it. You hold 2 and 4 with one spare. Put the spare on 1, take
+297	21	retain	Putting 1 back is what allows 2 to be cleared on the way to 4 alone.		2 off, take 1 off: you hold 4 alone, two spare. Put them on 5 and 6, take 5 off, put
+297	22	revise	Nothing can come off without going backwards hides the only legal choice.	Inspect squares 3 and 5 and identify 7 as the only free lift.	it on 7. You hold 4, 6 and 7, and nothing can come off without going backwards.
+297	23	revise	Thirteen moves show a route, not that all other routes fail.	Count the route, then give the board test proving the ceiling.	Thirteen moves, and square 7 is the wall. Try as long as you like: three pennies
+297	24	retain	Never reaching 8 needs an argument about all reachable boards, supplied below.		never reach 8.
+298	1	retain	The chapter head introduces the full recorded walk.		298   22 Time, space and the toll
+298	2	retain	The move number and eight square labels index the picture in two directions.		MOVE       0    1    2    3   4    5    6    7
+298	3	retain	First placement comes from the shaded fixed input.		1                                             1 on
+298	4	retain	Second placement has square 1 occupied.		2                                             2 on
+298	5	retain	Third placement uses the penny on 2.		3                                             3 on
+298	6	retain	The fourth move releases 1 beside the input.		4                                             1 off, beside the input
+298	7	retain	The newly free penny covers 4 beside 3.		5                                             4 on
+298	8	retain	Removing 3 is free with 2 still on the board.		6                                             3 off, beside 2
+298	9	retain	The spare returns to 1 so the next removal can be free.		7                                             1 on
+298	10	retain	Taking 2 off now leaves 1 and 4.		8                                             2 off, beside 1
+298	11	retain	The input permits removal of 1, leaving 4 alone.		9                                             1 off, beside the input
+298	12	retain	One spare goes to 5 beside 4.		10                                             5 on
+298	13	retain	Six goes on with 5 still covered.		11                                             6 on
+298	14	retain	Five comes off with 4 still covered.		12                                             5 off, beside 4
+298	15	retain	Thirteenth row places 7; the marked board is 4,6,7.		13                                             7 on     the wall
+298	16	retain	Thirteen rows after thirteen steps are distinct times in one walk.		Three pennies, thirteen moves: the strip after each one. No penny comes off unless the square to its left is
+298	17	retain	The final occupied numbers are clear inside the red rectangle.		held. The last row is the wall, 4, 6 and 7.
+298	18	revise	Worth holding in your head asks for memory before identifying what to look at.	Count the gaps starting from input 0.	Here is the pattern, and it’s worth holding in your head, because the whole
+298	19	revise	Four is not half the distance from 0 to 7.	Compare the successive gaps 4, 2 and 1 instead.	chapter turns on it. At the wall, the pennies sit at 4, 6, 7: half the way, then half of
+298	20	retain	The general wall is one less than two to the hand size.		what’s left, then half of that. With S pennies the wall is at one less than 2 to the S,
+298	21	retain	Three, seven, fifteen and thirty-one illustrate successive hand sizes.		which is 3, 7, 15 and 31 for two, three, four and five pennies, and the pennies sit
+298	22	retain	Bennett gets the construction that actually reaches the limit.		at the halvings. That S pennies can get that far is Bennett’s trick from 1989, and
+298	23	retain	Li, Tromp and Vitányi get the upper bound by characterizing reachable boards.		that they can go no further is Li, Tromp and Vitányi’s theorem. Their proof, in a
+298	24	revise	A sentence about taking pennies off could be misread as a legal one-tick lift.	Cross numbers off a paper copy as a separate test.	sentence: take the pennies off in some order, give each one the number of pennies
+298	25	revise	Number of pennies in your hand needs a concrete example before the variable exponent.	Try zero, one and two spares on 7,6,4 in order.	in your hand when its turn comes, and a board you can actually reach is one where,
+298	26	retain	It is enough that some crossing order works.		for some such order, every penny finds a penny that comes off later, or the input, no
+298	27	retain	The witness is an uncrossed neighbor to the left or the fixed input.		further than 2 to its number squares to its left. Follow those witnesses leftward from
+298	28	revise	Why each power is counted at most once is hidden in the ordering.	The next witness comes off later and therefore has a strictly larger spare allowance.	the farthest penny and the distances add up to at most 1 plus 2 plus 4 and so on, S
+298	29	retain	The sum of the first S powers of two is one below the next power.		of them: one less than 2 to the S.
+299	1	retain	Running title groups the two- and three-penny constructions.		22.2 Two pennies, three pennies   299
+299	2	retain	Four labels the longest arc of the three-penny panel.		4
+299	3	retain	Two and one label later gaps as well as the two-penny panel.		2         1                                                     2           1
+299	4	retain	Square numbers run from the permanent input to the last penny of each panel.		0      1     2        3                0     1      2      3     4     5      6        7
+299	5	retain	The headings give the two different hand limits.		TWO PENNIES                             THREE PENNIES
+299	6	revise	Eight isn't half of fifteen, the actual distance shown.	Mark the first arc eight squares.	8: half the way
+299	7	revise	Four isn't half the seven squares left past eight.	Label the next arc four squares.	4: half of what’s left
+299	8	retain	Two and one finish the sequence of decreasing gaps in the four-penny panel.		2         1
+299	9	retain	The long strip shows positions zero through fifteen in order.		0      1     2        3    4     5      6     7     8       9    10    11     12       13   14       15
+299	10	retain	Four pennies names the hand budget on the long row.		FOUR PENNIES
+299	11	revise	The caption's halving is applied to remaining distance, not to successive gap lengths.	State that each new gap is half its predecessor.	The pennies at the wall sit at the halvings: half the way, then half of what’s left, then half of that. Two
+299	12	retain	The three displayed final distances agree with the last occupied squares.		pennies stop at 3, three at 7, four at 15.
+299	13	retain	Three moves make a clean rest on 2 using two pennies.		Bennett’s ladder begins with two pennies. Put one on 1, put the other on 2, then
+299	14	retain	The second stretch uses retained 2 as a temporary input.		lift the one on 1. There you stand on 2 with a penny back in your hand. With a third
+299	15	retain	Holding 4 fixes the far end while 2 must be cleared.		penny, use that same three-move trick to go from 2 to 4. Leave 4 alone. Can you
+299	16	retain	Putting 1 back lets the reader undo the first trick in reverse.		clear away the 2? Play the first trick backwards. Put a penny back on 1, lift 2, lift 1.
+299	17	retain	The middle is clear at the end; the travel distance doubled.		You’ve doubled the distance and tidied the middle.
+299	18	revise	Two letters b and k are introduced before the reader needs b.	Speak of the held starting square and name only the spare count k.	Call your starting square b and the number of pennies in your hand k. The
+299	19	retain	The clean region to the right is needed to build the new stretch.		squares past b are empty. The trick leaves one penny 2k−1 squares beyond b and
+299	20	retain	One spare completes the one-square base case.		gives you back all the others. With one penny, just put it on the next square. To see
+299	21	retain	The induction assumes success with exactly one fewer spare available.		why the trick keeps working, suppose you can already do it with one fewer penny.
+299	22	revise	The first abstract power obscures why the first trip leaves enough room.	Name the shorter clean stretch d and keep the extra penny in hand.	Use those k − 1 pennies to build a rest 2k−2 squares out. Keep that penny still and
+299	23	retain	One penny at that rest leaves k minus one available for a second trip.		do the same trick from the rest with the k − 1 you now hold. Two equal stretches put
+299	24	retain	Two copies of the same shorter stretch give distance 2d.		you 2k−1 squares out. Leave the far penny there and undo the first stretch. Every
+299	25	retain	Count the rest penny among those available to replay the inverse.		square it used is just as you left it. That clears the rest, fits in your hand of k pennies,
+299	26	retain	Doubling from the one-square base gives the stated clean length.		and finishes the proof for one more penny.
+299	27	retain	Repeated clean stretches let the reader keep each final position anchored.		Now use the trick over and over, leaving each far penny down. With three pennies
+299	28	retain	Four, two and one exhibit the general sum for three pennies.		the stretches are 4, then 2, then 1. With k pennies they’re 2k−1 , 2k−2 , . . . , 1. Add
+299	29	retain	The sum gives the full reachable distance with zero paid lifts.		them and you finish 2k − 1 squares past b, without spending a mark.
+300	1	retain	The chapter header leaves room for both diagrams on this page.		300   22 Time, space and the toll
+300	2	retain	Zero through four label the slots for the nine-move construction.		0       1       2       3   4
+300	3	retain	The first row shows a single penny newly on one.		1                                         1 on
+300	4	retain	Row two is a placement, not yet the clean finish on two.		2                                         2 on        with two of them, a penny stands two squares out
+300	5	retain	Row three removes 1 to complete the first clean stretch.		3                                         1 off
+300	6	retain	Row four starts the same walk from the penny on 2.		4                                         3 on
+300	7	retain	Row five reaches 4 before tidying 3.		5                                         4 on        the same again, standing on that penny
+300	8	retain	Row six releases 3 with 2 as its support.		6                                         3 off
+300	9	retain	Row seven restores 1 for the inverse of the first trip.		7                                         1 on
+300	10	retain	Row eight releases 2 beside the restored 1.		8                                         2 off       the first three moves, played backwards
+300	11	retain	Row nine releases 1 beside the permanent input.		9                                         1 off
+300	12	retain	Only 4 still occupied leaves two spare pennies in hand.		one penny alone, four squares out, and two back in hand
+300	13	retain	Drawing brackets separate the three groups of three moves.		One rung of Bennett’s ladder, with three pennies. Leave a penny two squares out, do the same again
+300	14	revise	Standing on it suggests physically balancing on a penny.	Use the held penny as a new input.	standing on it, then play the first three moves backwards. One penny stands four squares out, the other two
+300	15	retain	Every removal can be checked by inspecting the previous row's left neighbor.		are back in hand, and every removal had its left neighbor in place.
+300	16	retain	The first paid lift at the wall removes 4 with square 3 empty.		Now pay one mark. You hold 4, 6 and 7. Lift the penny off 4: nothing on 3, so
+300	17	retain	The spare covers 8 before 7 is lifted beside 6.		that’s the mark. You hold 6 and 7 with one spare. Put it on 8. Take 7 off, free, since
+300	18	retain	After putting 7's penny on 9 the first mark has bought two squares.		6 is there. Put it on 9. Three pennies and one mark reach 9. A second mark, lifted
+300	19	revise	Exactly two is too early as a conclusion about every possible strategy.	Repeat the four moves on this route and ask whether another route gets three.	off 6 when you hold 6, 8 and 9: then 10, take 9 off, 11. Every mark buys exactly
+300	20	retain	Two is the observed gain of this repeated construction.		two squares.
+300	21	retain	The second chart gives square positions up to the new endpoint 11.		0    1       2       3   4   5   6      7    8   9   10 11
+300	22	retain	Its top row starts at the no-mark wall 4,6,7.		at the wall
+300	23	retain	Red ring above 4 marks a paid removal, with no 3.		lift 4, nothing on 3: one mark
+300	24	retain	Square 8 is supported by the occupied 7.		8 on
+300	25	retain	Six remains in place when 7 is lifted.		7 off, beside 6
+300	26	retain	Nine is supported by 8, two beyond 7.		9 on    two squares past the wall
+300	27	retain	Removing 6 costs the second mark with no penny on 5.		lift 6, nothing on 5: one more
+300	28	retain	Ten goes on with 9 still occupied.		10 on
+300	29	retain	Nine lifts for free beside 8.		9 off, beside 8
+300	30	retain	Eleven goes on beside 10 and ends the shown route.		11 on and two more
+300	31	revise	The no-marks wall label was too pale below the last row.	Print the label at full text contrast.	the wall with no marks
+300	32	retain	The caption identifies which paid lift initiates the first stretch.		What a mark buys three pennies. Lift the penny off 4 with nothing on 3, and the two that are left carry the
+300	33	revise	Every time could suggest the drawing proves optimality across plays.	Say what the two red lifts bought on this walk.	wall from 7 to 9. Lift the one off 6 and they carry it to 11. Two squares a mark, every time.
+301	1	retain	Running head anticipates the section underneath the small-search results.		22.3 What did the mark buy?   301
+301	2	retain	Four pennies first reach 15, then 19, 23 and 27 with successive marks.		Do it with four pennies and the wall is 15, and every mark buys four squares: 19,
+301	3	retain	Five and six give larger candidate gains to be checked against the general proof.		23, 27. Five pennies: 31, then eight a mark. Six: 63, then sixteen. I didn’t leave that
+301	4	revise	Every possible game includes infinitely many backtracks even on a finite board list.	Explain the search as visiting new boards and mark counts.	to my fingers. A computer played every possible game, every legal move from every
+301	5	retain	The reported finite trials include a separate six-penny one-mark search.		board it could get to, for up to five pennies and a handful of marks, and again for
+301	6	revise	Never moved from the formula needs its finite search range carried into the conclusion.	Say the tested budgets agree and ask for an argument at every budget.	six pennies and one mark. The wall never moved from the formula.
+301	7	retain	The question is what extra distance is obtained for one erasure mark.		22.3 What did the mark buy?
+301	8	retain	Seven and nine are the observed no-mark and one-mark positions.		Look at the strip again. Three pennies got you to 7. One mark got you to 9. Could
+301	9	retain	Trying ten turns a construction into a question about all possible plays.		you spend that mark somewhere cleverer and get to 10?
+301	10	retain	Keeping 4 while missing 3 is the local obstruction to free removal.		Here’s the difficulty. Suppose the penny you want back is on 4. Square 3 is empty.
+301	11	retain	Rebuilding an immediate predecessor may be possible depending on remaining room.		Could you put a penny on 3 again without disturbing the one on 4? That depends
+301	12	retain	A visible paid-for answer can occupy an unusable slot.		on what the other pennies can still reach. A penny can be out in the open, right
+301	13	retain	Nailed to the table is the apt tactile distinction to keep.		where you can see it, and as good as nailed to the table.
+301	14	revise	Start at the far end gives no board on which the reader can test that instruction.	Set out 2, 4 and 6 and check the bare squares to their left.	Start at the far end and ask that question about each penny. The ones you can
+301	15	retain	Pennies we cannot free reduce the room left to work with.		free give you room to work. The ones you can’t free tell you where you have to start
+301	16	retain	The ceiling is assigned per board.		the next climb. You can put a number on a board this way. Every penny lies at or
+301	17	retain	The crucial invariance belongs to free moves, plus a bound on one mark.		below that number. Playing a free move leaves it alone. Spending one mark can
+301	18	revise	The empty board starts at 7 could be read as a penny already on 7.	Attribute seven explicitly to the empty board's ceiling.	increase it by at most two when you have three pennies. The empty board starts at 7.
+301	19	retain	Even with unlimited free moves one mark cannot move the ceiling from 7 to 10.		That’s what rules out 10. The full walk on page 451 proves those three statements
+301	20	retain	The complete proof is at a specified page inside the same book.		even for a board with several pennies stuck.
+301	21	retain	One square per mark for two pennies and two squares for three summarize exact distance.		With two pennies each mark buys one more square. With three it buys two. With
+301	22	retain	Four pennies give four more squares per mark and each larger hand doubles the gain.		four it buys four. Each extra penny doubles what a mark buys. Here that says exactly
+301	23	retain	The theorem permits an arbitrary amount of time for that reaching job.		how far you can get, however long you’re willing to sit there moving pennies.
+301	24	retain	The heading adds time as a separate observable expense.		22.4 Now put a clock beside the strip
+301	25	retain	The reader has already made a lone penny on 4.		How did you get the penny on 4 by itself? You did some work to get there, and then
+301	26	retain	Reconstruction of earlier work was the cost of clearing spare slots.		you went back and did some of the work again to free your other pennies. That’s
+301	27	retain	Turning on the clock preserves the room rule and counts those repeated moves.		fine if the clock is off. Turn it on. You paid time for the penny you got back.
+301	28	retain	The six-square trial uses exactly the three on-board positions stated.		Try for six squares with three pennies. Put them on 1, 2 and 3. Lift 2 while 1
+301	29	retain	The supported lifts of 2 and 1 leave 3 for placement of 4 and 5.		is down, then lift 1. Put the two spare pennies on 4 and 5. Lift 4 while 3 is down
+301	30	retain	Six placements and at least three lifts give the lower bound.		and put it on 6. Nine ticks. You had to make six placements and at least three lifts
+301	31	retain	The nine-tick witness meets that lower bound.		to fit those placements in three slots. You used every tick that count allows. At
+301	32	retain	First arrival at 7 needs seven placements and at least four lifts.		seven squares the same count asks for seven placements and four lifts, eleven ticks.
+301	33	revise	Can't do eleven is a real claim about every mark-free play; the rough count alone permits it.	Give the complete once-per-square board table and compare 11, 12 and 13 ticks.	Three pennies can reach seven without a mark, but they can’t do it in eleven. That’s
+301	34	revise	Full pace needs a definition before saying the seven-square play misses it.	Define it at six where the simple time floor is attained.	what full pace means here. On the strip we can give the length, the pennies and the
+301	35	retain	The later page in this book works out the exact strip times.		marks, and work out the fewest ticks. Page 495 builds the list of those times.
+301	36	revise	Two children do not yet tell the reader what a free lift or a leaf does.	Draw the two ends and give the placement and supported-lift rules at their parent.	Now give a square two children. Both have to be down to place the penny above
+301	37	retain	Leaving a penny on the left consumes real working room on the right.		them. Stand at the fork. If you leave a penny on the left while you work on the
+302	1	retain	The running head resumes the split-branch example.		302   22 Time, space and the toll
+302	2	retain	Clearing the left can demand a second computation later.		right, that is one penny you cannot spend on the right. If you clear the left, you
+302	3	retain	The single fork exposes the trade between working space and time.		may have to build it again. You can feel the choice with one fork. Higher up, both
+302	4	retain	Both branches can carry partial work simultaneously on a higher tree.		branches can be half finished at once.
+302	5	revise	Height five and the stopping condition are not yet defined for this first trial.	Count five edges from root to leaf and stop on first covering the root.	On a tree of height five with seven pennies, one mark gets you to the root on
+302	6	retain	241 and 183 are separate first-arrival times under one- and two-mark limits.		tick 241. Two marks get you there on tick 183. To show that 183 is possible you
+302	7	retain	A positive play establishes attainability while a lower bound covers all plays.		can hand somebody a play. To rule out 182 you have to say something about every
+302	8	retain	Child swaps can reduce the set of boards needed to verify a lower bound.		play. Turning the tree around helps with that. A play on its mirror costs exactly the
+302	9	retain	Mirrored steps take one tick and preserve their costs.		same and takes exactly as long. The two boards can share a place in the count. The
+302	10	revise	The two boards is ambiguous without saying which parts were reflected.	Exchange entire child subtrees and identify boards differing only by those swaps.	boards, the rule for checking them, and the eleven arrival times are on page 521. At
+302	11	retain	The eleven exact answers refer the reader to the finite distance calculation in the same volume.		arbitrary height I don’t have a rule giving the exact time to tidy the tree in the least
+302	12	retain	Tidying the root in minimum room at arbitrary height remains a different open clock.		room.
+302	13	retain	The heading introduces registers with a richer representation.		22.5 A register can do something a penny can’t
+302	14	retain	Two labelled slips give the hand something to manipulate.		Put two slips marked 15 and 29 in the same envelope. Here’s the rule for changing
+302	15	retain	Putting in a missing slip and removing a present one define toggling.		the contents. Call out a number. If its slip is missing, put it in. If it’s already in there,
+302	16	retain	Toggling 15 removes it from the chosen mixture.		take it out. That’s what I’ll mean by toggling. Toggle 15. What can you now read by
+302	17	revise	Reading 29 by itself needs a rule about when the game's answer is exposed.	Count only a lone slip as a readable answer.	itself? Just 29. A register in this game works like the envelope. A single penny can
+302	18	retain	Only one occupied square can be represented by one ordinary penny.		only sit on one square. The part that makes this a game is who gives you permission
+302	19	retain	Permission to toggle distinguishes the register game from arbitrary envelope handling.		to call out 15.
+302	20	revise	The comparison does not state which marks or starting contents are allowed.	Start five empty registers and forbid paid erasures on both sides.	You still have to earn the move. On tick 88 of a five-register play one register
+302	21	retain	The separate register holding 14 licenses the change at 15.		holds that mixture. A different register holds 14 all by itself. That’s the permission
+302	22	retain	Removing 15 exposes 29 at tick 89.		you need to toggle 15. On tick 89 you can read 29. Set five pennies on the strip and
+302	23	retain	The original strip needs 91 ticks for that first arrival under the same zero-mark allowance.		the first arrival at 29 takes 91 ticks. The game didn’t predict that saving. Giving the
+302	24	retain	The improved clock comes from a specified new move.		register a different move did. Page 481 gives every move from the empty start and
+302	25	retain	The detailed play and the lower bound both have a printed location.		proves that neither clock can do better.
+302	26	retain	The closing question returns the new clock to the tape machine.		What has this to do with the machine with a tape? Take the two runs where the
+302	27	retain	The two runs with identical tape contents are the earlier comparison.		tape ended up the same. Put back the room in which they ran. Did the work fit?
+302	28	retain	Asking what was discarded and what fitted makes the enclosing room relevant.		Was something thrown away to make it fit? Did one run go back and do the work
+302	29	retain	Repeated work is a separate feature of a run's cost.		again? On the strip you can answer those questions down to the last square and tick.
+302	30	retain	The explicit game gives exact answers only for the stated moves.		To say the same about a computer you have to look at what its registers can actually
+302	31	revise	The mixed 29 can sound as if a mixed register itself satisfies the goal.	End with the two saved ticks for exposing 29 alone.	do. The mixed 29 is a small enough reason to see why.
 303	1	pending			PA RT I V
 303	2	pending			The ledger
 303	3	pending			Each opening leaves something out.
