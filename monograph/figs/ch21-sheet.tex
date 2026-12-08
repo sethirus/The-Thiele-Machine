@@ -1,4 +1,4 @@
-\begin{thfigure}{A turn keeps right angles. If the sheet still fills its plane after the turn, the direction through it is still at right angles to all of it.}
+\begin{thfigure}{Tilt the paper and its pencil together. The red pencil still sticks straight out of the paper. Now try the different turn in the text. If the paper stays flat on the table, can the pencil lie down?}
 \begin{tikzpicture}[x=1cm,y=1cm]
   % the sheet, seen in depth, every direction along it is yes
   \fill[th lighthatch,opacity=0.6] (0,0) -- (4.2,0.9) -- (4.2,3.4) -- (0,2.5) -- cycle;
@@ -14,7 +14,7 @@
   \draw[th-red,line width=0.6pt] (2.1,1.7) ++(-0.27,-0.23) -- ++(0.2,-0.2) -- ++(0.27,0.23);
   % the turn
   \draw[th faint,-{Stealth[length=2mm,width=1.6mm,round]}] (5.1,1.3) arc[start angle=-45,end angle=55,radius=1.3];
-  \node[th caps,anchor=north] at (5.95,0.85) {turn the whole arrangement};
+  \node[th caps,anchor=north] at (5.85,-0.6) {turn the whole arrangement};
   % after: same sheet, same right angle, turned together
   \begin{scope}[shift={(8.2,0.2)},rotate=28]
     \fill[th lighthatch,opacity=0.6] (0,0) -- (4.2,0.9) -- (4.2,3.4) -- (0,2.5) -- cycle;
