@@ -402,8 +402,7 @@ A price list $\cost$ \emph{obeys the toll} for a reading $\rd$ on a machine $(S,
 \end{definition}
 
 \begin{definition}[Thiele machine]\label{def:thiele} \kind{chosen}
-A \emph{Thiele machine} is a machine $(S,I,\step)$ with a reading $\rd:S\to(R,\le)$, a price list
-$\cost:I\to\N$, and a set $S_0\subseteq S$ of starts, such that
+The data of a \emph{Thiele machine} describe a situation together with what its permitted moves keep. They are a state set $S$, allowed starts $S_0\subseteq S$, instructions $I$ with update $\step$, a reading $\rd:S\to(R,\le)$ into a preorder, and posted prices $\cost:I\to\N$. They obey the following conditions.
 \begin{enumerate}[label=(\roman*)]
 \item (settled never goes back) $\rd(s)\le\rd(\step(s,i))$ for every $s\in S$ and $i\in I$;
 \item (something settles) there are $s_0\in S_0$ and a list of moves $\tau$ with
@@ -419,6 +418,25 @@ Prices in $\N$ rule out a later move paying back an earlier charge. The smallest
 one, and most results below are stated on it; a checklist of $k$ boxes whose ticks never come off is the
 reading into $\{\mathrm{no},\mathrm{yes}\}^k$ ordered coordinatewise.
 \end{remark}
+
+\begin{proposition}[Reading the moves, projecting a tape, and counting a refill]\label{spec:projection-account}
+Write $s\leadsto t$ if a finite list of allowed moves, possibly empty, takes $s$ to $t$. A yes-or-no question is kept at a state if its answer there and at every reachable state is the same.
+\begin{enumerate}[label=(\alph*)]
+\item For $s\leadsto t$, some question open at $s$ is kept at $t$ exactly when $t$ has no path back to $s$. This statement allows all subsets of the state set as questions.
+\item A deterministic tape computation admitting a step from an allowed start is the projection of a Thiele machine. Its tape configurations include the control and the head position. The projection respects every defined tape step. A visible finish need not determine the hidden history.
+\item If a deterministic instruction keeps a finite YES set $Y$ inside $Y$ and sends one further start into $Y$, two starts share a finish. If the same outside preparation is used and the whole step is injective, the two corresponding outside finishes must differ. Restoring an unknown binary work square to blank on each of $r$ rounds, for all $2^r$ input histories, requires at least $2^r$ distinguishable final possibilities elsewhere when the complete implementation preserves those histories. With all other visible final data fixed, $r$ prepared blank bits suffice.
+\end{enumerate}
+\end{proposition}
+
+\begin{proof}
+For (a), take $Q=\{u:t\leadsto u\}$. If there is no return, $Q$ excludes $s$, contains $t$, and contains every continuation of $t$. Conversely a return makes exactly the same states reachable from $s$ and $t$, by concatenating paths in either direction. Thus every question kept at one is already kept at the other.
+
+For (b), use nonempty finite histories of configurations, with singleton histories at the allowed starts. An instruction appends the configuration it computes from the last entry. For a terminal configuration one may use the usual fixed-state continuation and leave its history in place after stopping. The reading is the history length and the price is one for each instruction. No move shortens a history and the assumed available step lengthens one. Taking the last entry gives the initial tape configuration and commutes with each step, so induction gives the whole tape run. The ordinary tape accounting retains its step count and assigns no separate refill charge. For an explicit ambiguity take a rule sending either old symbol, blank or marked, to blank with the same next control and head motion. Its two starting configurations can differ only at that square. Their finishes coincide and their histories differ. Even a whole projected trace can be ambiguous: pair a common tape start with either value of an independent, unchanged bit, follow the same tape rule, and project away the bit. Induction gives identical projected traces. In general a projected instruction is well-defined precisely if any two states with the same visible part still have the same visible part after the instruction: necessity follows by applying the visible instruction, and sufficiency by taking the common visible successor. Knowledge of a fully specified augmented start and update permits replay of that augmentation. The ambiguity concerns information supplied by the projection alone.
+
+For (c), $|Y|+1$ starts land in at most $|Y|$ places. For a colliding pair, equal outside finishes as well would identify the joint finishes of two distinct joint starts. Over $r$ binary choices, if all work squares finish blank and the remaining visible output is fixed, all $2^r$ histories must therefore be distinguished elsewhere under the stated lossless requirement. Swap the input each round with its own known blank. The work square is then blank and the $r$ spares contain the original string, which proves attainment.
+\end{proof}
+
+The price list in Definition~\ref{def:thiele} is an accounting choice. Neither the collision count nor the number of distinguishable finishes changes if its positive unit changes. The physical Thiele thesis asks whether the complete dynamics preserve an even spread under the measure appropriate to the system. For a finite deterministic endomap this implies a permutation, since the uniform mass at each finish counts its preimages. A random update can preserve uniform mass without retaining the old input in its output. For example, returning a fair coin independently of either input does so. Recoverability in (c) uses the explicitly lossless whole. Deriving an average heat floor further requires the thermal preparation and update conditions of Chapter 20.
 
 \argued{sec:point}
 
@@ -1764,7 +1782,7 @@ supplies neither that run nor a price.
 
 
 %=============================================================================
-\section[The counter (book chapter 11)]{The counter}\label{spec:ch11}
+\section[What does the receipt remember? (book chapter 11)]{What does the receipt remember?}\label{spec:ch11}
 
 Suppose two moves cost one and three marks. After both, a tally started at zero must read four. Allow a move to write some other number and a later reader can no longer add up the price from the tally alone.
 
@@ -2087,7 +2105,7 @@ It is a design choice.
 \argued{sec:insight}
 
 %=============================================================================
-\section[A box over any machine (book chapter 14)]{A box over any machine}\label{spec:ch14}
+\section[What can one cup tell you about a run? (book chapter 14)]{What can one cup tell you about a run?}\label{spec:ch14}
 
 Let the old machine run and put a cup beside it. Ask who is allowed to turn the cup and what they must have seen first. Dropping the cup from the drawing later will let us compare the two runs move for move.
 
@@ -2265,7 +2283,7 @@ cup can record that an event happened and cannot record that it did not.
 \argued{sec:any-machine}
 
 %=============================================================================
-\section[The machine with the record dropped (book chapter 15)]{The machine with the record dropped}\label{spec:ch15}
+\section[What can you recover when the record is covered? (book chapter 15)]{What can you recover when the record is covered?}\label{spec:ch15}
 
 Cover the cup with your hand. Copy every step still visible onto a second sheet. If two runs give exactly the same sheet, anything a reader works out from it must agree on the two runs. The missing charge needn't agree.
 

@@ -407,7 +407,7 @@ Print Assumptions Kernel.AxShadow.ax_compression_iff_fibres.
 Print Assumptions Kernel.AxShadow.shadow_merge_escape.
 Print Assumptions Kernel.AxShadow.ax_thresholds_separate.
 Print Assumptions Kernel.AxShadow.ax_threshold_view_separates.
-(* === Kernel.AxThiele : 22 addressable theorems (unaddressable: 0) === *)
+(* === Kernel.AxThiele : 24 addressable theorems (unaddressable: 0) === *)
 Print Assumptions Kernel.AxThiele.flat_obeys_toll.
 Print Assumptions Kernel.AxThiele.ax_flat_run.
 Print Assumptions Kernel.AxThiele.flat_has_no_distinction.
@@ -430,6 +430,8 @@ Print Assumptions Kernel.AxThiele.history_lift_is_thiele.
 Print Assumptions Kernel.AxThiele.shadow_hides_history.
 Print Assumptions Kernel.AxThiele.shadow_hides_history_reachable.
 Print Assumptions Kernel.AxThiele.moving_machine_is_a_shadow.
+Print Assumptions Kernel.AxThiele.notebook_projects_every_run.
+Print Assumptions Kernel.AxThiele.notebook_is_thiele.
 (* === Kernel.AxWindow : 11 addressable theorems (unaddressable: 0) === *)
 Print Assumptions Kernel.AxWindow.ax_window_collision_overcharges.
 Print Assumptions Kernel.AxWindow.ax_window_no_exact_price.

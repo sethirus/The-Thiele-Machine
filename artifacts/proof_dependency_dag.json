@@ -4,12 +4,12 @@
       "coq",
       "minimal"
     ],
-    "nodeCount": 3325,
-    "edgeCount": 17604,
+    "nodeCount": 3331,
+    "edgeCount": 17630,
     "note": "Edges are symbol-reference dependencies inferred from theorem statements and proof bodies.",
     "buildStats": {
       "ambiguous_token_hits": 1373,
-      "self_token_hits_skipped": 3325,
+      "self_token_hits_skipped": 3331,
       "multi_target_token_edges": 3858
     }
   },
@@ -2540,6 +2540,48 @@
       "kind": "Theorem",
       "file": "coq/kernel/foundation/AxThiele.v",
       "line": 356
+    },
+    {
+      "id": "coq/kernel/foundation/AxThiele.v:375:definition:clerk_tick",
+      "name": "clerk_tick",
+      "kind": "Definition",
+      "file": "coq/kernel/foundation/AxThiele.v",
+      "line": 375
+    },
+    {
+      "id": "coq/kernel/foundation/AxThiele.v:378:definition:notebook_tick",
+      "name": "notebook_tick",
+      "kind": "Definition",
+      "file": "coq/kernel/foundation/AxThiele.v",
+      "line": 378
+    },
+    {
+      "id": "coq/kernel/foundation/AxThiele.v:382:definition:clerk_machine",
+      "name": "clerk_machine",
+      "kind": "Definition",
+      "file": "coq/kernel/foundation/AxThiele.v",
+      "line": 382
+    },
+    {
+      "id": "coq/kernel/foundation/AxThiele.v:386:definition:notebook_machine",
+      "name": "notebook_machine",
+      "kind": "Definition",
+      "file": "coq/kernel/foundation/AxThiele.v",
+      "line": 386
+    },
+    {
+      "id": "coq/kernel/foundation/AxThiele.v:390:theorem:notebook_projects_every_run",
+      "name": "notebook_projects_every_run",
+      "kind": "Theorem",
+      "file": "coq/kernel/foundation/AxThiele.v",
+      "line": 390
+    },
+    {
+      "id": "coq/kernel/foundation/AxThiele.v:398:theorem:notebook_is_thiele",
+      "name": "notebook_is_thiele",
+      "kind": "Theorem",
+      "file": "coq/kernel/foundation/AxThiele.v",
+      "line": 398
     },
     {
       "id": "coq/kernel/foundation/AxWindow.v:59:definition:ax_shadow_cost",
@@ -39194,6 +39236,214 @@
       "toId": "minimal/MuCore.v:199:definition:s0",
       "fromFile": "coq/kernel/foundation/AxThiele.v",
       "toFile": "minimal/MuCore.v"
+    },
+    {
+      "from": "clerk_tick",
+      "to": "c",
+      "fromId": "coq/kernel/foundation/AxThiele.v:375:definition:clerk_tick",
+      "toId": "coq/kernel/reductions/RFC9162Merkle.v:53:definition:c",
+      "fromFile": "coq/kernel/foundation/AxThiele.v",
+      "toFile": "coq/kernel/reductions/RFC9162Merkle.v"
+    },
+    {
+      "from": "clerk_tick",
+      "to": "d",
+      "fromId": "coq/kernel/foundation/AxThiele.v:375:definition:clerk_tick",
+      "toId": "coq/kernel/reductions/RFC9162Merkle.v:54:definition:d",
+      "fromFile": "coq/kernel/foundation/AxThiele.v",
+      "toFile": "coq/kernel/reductions/RFC9162Merkle.v"
+    },
+    {
+      "from": "notebook_tick",
+      "to": "c",
+      "fromId": "coq/kernel/foundation/AxThiele.v:378:definition:notebook_tick",
+      "toId": "coq/kernel/reductions/RFC9162Merkle.v:53:definition:c",
+      "fromFile": "coq/kernel/foundation/AxThiele.v",
+      "toFile": "coq/kernel/reductions/RFC9162Merkle.v"
+    },
+    {
+      "from": "notebook_tick",
+      "to": "d",
+      "fromId": "coq/kernel/foundation/AxThiele.v:378:definition:notebook_tick",
+      "toId": "coq/kernel/reductions/RFC9162Merkle.v:54:definition:d",
+      "fromFile": "coq/kernel/foundation/AxThiele.v",
+      "toFile": "coq/kernel/reductions/RFC9162Merkle.v"
+    },
+    {
+      "from": "clerk_machine",
+      "to": "AxSys",
+      "fromId": "coq/kernel/foundation/AxThiele.v:382:definition:clerk_machine",
+      "toId": "coq/kernel/foundation/AxCore.v:106:record:AxSys",
+      "fromFile": "coq/kernel/foundation/AxThiele.v",
+      "toFile": "coq/kernel/foundation/AxCore.v"
+    },
+    {
+      "from": "clerk_machine",
+      "to": "nat_pre",
+      "fromId": "coq/kernel/foundation/AxThiele.v:382:definition:clerk_machine",
+      "toId": "coq/kernel/foundation/AxCore.v:82:definition:nat_pre",
+      "fromFile": "coq/kernel/foundation/AxThiele.v",
+      "toFile": "coq/kernel/foundation/AxCore.v"
+    },
+    {
+      "from": "clerk_machine",
+      "to": "clerk_tick",
+      "fromId": "coq/kernel/foundation/AxThiele.v:382:definition:clerk_machine",
+      "toId": "coq/kernel/foundation/AxThiele.v:375:definition:clerk_tick",
+      "fromFile": "coq/kernel/foundation/AxThiele.v",
+      "toFile": "coq/kernel/foundation/AxThiele.v"
+    },
+    {
+      "from": "clerk_machine",
+      "to": "c",
+      "fromId": "coq/kernel/foundation/AxThiele.v:382:definition:clerk_machine",
+      "toId": "coq/kernel/reductions/RFC9162Merkle.v:53:definition:c",
+      "fromFile": "coq/kernel/foundation/AxThiele.v",
+      "toFile": "coq/kernel/reductions/RFC9162Merkle.v"
+    },
+    {
+      "from": "notebook_machine",
+      "to": "AxSys",
+      "fromId": "coq/kernel/foundation/AxThiele.v:386:definition:notebook_machine",
+      "toId": "coq/kernel/foundation/AxCore.v:106:record:AxSys",
+      "fromFile": "coq/kernel/foundation/AxThiele.v",
+      "toFile": "coq/kernel/foundation/AxCore.v"
+    },
+    {
+      "from": "notebook_machine",
+      "to": "nat_pre",
+      "fromId": "coq/kernel/foundation/AxThiele.v:386:definition:notebook_machine",
+      "toId": "coq/kernel/foundation/AxCore.v:82:definition:nat_pre",
+      "fromFile": "coq/kernel/foundation/AxThiele.v",
+      "toFile": "coq/kernel/foundation/AxCore.v"
+    },
+    {
+      "from": "notebook_machine",
+      "to": "notebook_tick",
+      "fromId": "coq/kernel/foundation/AxThiele.v:386:definition:notebook_machine",
+      "toId": "coq/kernel/foundation/AxThiele.v:378:definition:notebook_tick",
+      "fromFile": "coq/kernel/foundation/AxThiele.v",
+      "toFile": "coq/kernel/foundation/AxThiele.v"
+    },
+    {
+      "from": "notebook_projects_every_run",
+      "to": "ax_run",
+      "fromId": "coq/kernel/foundation/AxThiele.v:390:theorem:notebook_projects_every_run",
+      "toId": "coq/kernel/foundation/AxCore.v:120:fixpoint:ax_run",
+      "fromFile": "coq/kernel/foundation/AxThiele.v",
+      "toFile": "coq/kernel/foundation/AxCore.v"
+    },
+    {
+      "from": "notebook_projects_every_run",
+      "to": "clerk_tick",
+      "fromId": "coq/kernel/foundation/AxThiele.v:390:theorem:notebook_projects_every_run",
+      "toId": "coq/kernel/foundation/AxThiele.v:375:definition:clerk_tick",
+      "fromFile": "coq/kernel/foundation/AxThiele.v",
+      "toFile": "coq/kernel/foundation/AxThiele.v"
+    },
+    {
+      "from": "notebook_projects_every_run",
+      "to": "notebook_tick",
+      "fromId": "coq/kernel/foundation/AxThiele.v:390:theorem:notebook_projects_every_run",
+      "toId": "coq/kernel/foundation/AxThiele.v:378:definition:notebook_tick",
+      "fromFile": "coq/kernel/foundation/AxThiele.v",
+      "toFile": "coq/kernel/foundation/AxThiele.v"
+    },
+    {
+      "from": "notebook_projects_every_run",
+      "to": "clerk_machine",
+      "fromId": "coq/kernel/foundation/AxThiele.v:390:theorem:notebook_projects_every_run",
+      "toId": "coq/kernel/foundation/AxThiele.v:382:definition:clerk_machine",
+      "fromFile": "coq/kernel/foundation/AxThiele.v",
+      "toFile": "coq/kernel/foundation/AxThiele.v"
+    },
+    {
+      "from": "notebook_projects_every_run",
+      "to": "notebook_machine",
+      "fromId": "coq/kernel/foundation/AxThiele.v:390:theorem:notebook_projects_every_run",
+      "toId": "coq/kernel/foundation/AxThiele.v:386:definition:notebook_machine",
+      "fromFile": "coq/kernel/foundation/AxThiele.v",
+      "toFile": "coq/kernel/foundation/AxThiele.v"
+    },
+    {
+      "from": "notebook_projects_every_run",
+      "to": "tick",
+      "fromId": "coq/kernel/foundation/AxThiele.v:390:theorem:notebook_projects_every_run",
+      "toId": "coq/kernel/nfi/PreorderShadow.v:412:definition:tick",
+      "fromFile": "coq/kernel/foundation/AxThiele.v",
+      "toFile": "coq/kernel/nfi/PreorderShadow.v"
+    },
+    {
+      "from": "notebook_projects_every_run",
+      "to": "c",
+      "fromId": "coq/kernel/foundation/AxThiele.v:390:theorem:notebook_projects_every_run",
+      "toId": "coq/kernel/reductions/RFC9162Merkle.v:53:definition:c",
+      "fromFile": "coq/kernel/foundation/AxThiele.v",
+      "toFile": "coq/kernel/reductions/RFC9162Merkle.v"
+    },
+    {
+      "from": "notebook_is_thiele",
+      "to": "nat_pre_le",
+      "fromId": "coq/kernel/foundation/AxThiele.v:398:theorem:notebook_is_thiele",
+      "toId": "coq/kernel/foundation/AxCore.v:89:lemma:nat_pre_le",
+      "fromFile": "coq/kernel/foundation/AxThiele.v",
+      "toFile": "coq/kernel/foundation/AxCore.v"
+    },
+    {
+      "from": "notebook_is_thiele",
+      "to": "notebook_tick",
+      "fromId": "coq/kernel/foundation/AxThiele.v:398:theorem:notebook_is_thiele",
+      "toId": "coq/kernel/foundation/AxThiele.v:378:definition:notebook_tick",
+      "fromFile": "coq/kernel/foundation/AxThiele.v",
+      "toFile": "coq/kernel/foundation/AxThiele.v"
+    },
+    {
+      "from": "notebook_is_thiele",
+      "to": "notebook_machine",
+      "fromId": "coq/kernel/foundation/AxThiele.v:398:theorem:notebook_is_thiele",
+      "toId": "coq/kernel/foundation/AxThiele.v:386:definition:notebook_machine",
+      "fromFile": "coq/kernel/foundation/AxThiele.v",
+      "toFile": "coq/kernel/foundation/AxThiele.v"
+    },
+    {
+      "from": "notebook_is_thiele",
+      "to": "ax_thiele",
+      "fromId": "coq/kernel/foundation/AxThiele.v:398:theorem:notebook_is_thiele",
+      "toId": "coq/kernel/foundation/AxThiele.v:93:definition:ax_thiele",
+      "fromFile": "coq/kernel/foundation/AxThiele.v",
+      "toFile": "coq/kernel/foundation/AxThiele.v"
+    },
+    {
+      "from": "notebook_is_thiele",
+      "to": "tick",
+      "fromId": "coq/kernel/foundation/AxThiele.v:398:theorem:notebook_is_thiele",
+      "toId": "coq/kernel/nfi/PreorderShadow.v:412:definition:tick",
+      "fromFile": "coq/kernel/foundation/AxThiele.v",
+      "toFile": "coq/kernel/nfi/PreorderShadow.v"
+    },
+    {
+      "from": "notebook_is_thiele",
+      "to": "c",
+      "fromId": "coq/kernel/foundation/AxThiele.v:398:theorem:notebook_is_thiele",
+      "toId": "coq/kernel/reductions/RFC9162Merkle.v:53:definition:c",
+      "fromFile": "coq/kernel/foundation/AxThiele.v",
+      "toFile": "coq/kernel/reductions/RFC9162Merkle.v"
+    },
+    {
+      "from": "notebook_is_thiele",
+      "to": "d",
+      "fromId": "coq/kernel/foundation/AxThiele.v:398:theorem:notebook_is_thiele",
+      "toId": "coq/kernel/reductions/RFC9162Merkle.v:54:definition:d",
+      "fromFile": "coq/kernel/foundation/AxThiele.v",
+      "toFile": "coq/kernel/reductions/RFC9162Merkle.v"
+    },
+    {
+      "from": "notebook_is_thiele",
+      "to": "H",
+      "fromId": "coq/kernel/foundation/AxThiele.v:398:theorem:notebook_is_thiele",
+      "toId": "minimal/GibbsGap.v:100:definition:H",
+      "fromFile": "coq/kernel/foundation/AxThiele.v",
+      "toFile": "minimal/GibbsGap.v"
     },
     {
       "from": "ax_flat",
@@ -166059,6 +166309,12 @@
     "clean_start_exact_history": [
       "minimal/SlicedEstablishment.v:242:theorem:clean_start_exact_history"
     ],
+    "clerk_machine": [
+      "coq/kernel/foundation/AxThiele.v:382:definition:clerk_machine"
+    ],
+    "clerk_tick": [
+      "coq/kernel/foundation/AxThiele.v:375:definition:clerk_tick"
+    ],
     "clock_can_represent_original_meter": [
       "minimal/MeterRepresentation.v:73:theorem:clock_can_represent_original_meter"
     ],
@@ -170445,6 +170701,18 @@
     "not_nodup_map_witness": [
       "coq/kernel/nfi/PermanentCertificationEntropy.v:622:lemma:not_nodup_map_witness"
     ],
+    "notebook_is_thiele": [
+      "coq/kernel/foundation/AxThiele.v:398:theorem:notebook_is_thiele"
+    ],
+    "notebook_machine": [
+      "coq/kernel/foundation/AxThiele.v:386:definition:notebook_machine"
+    ],
+    "notebook_projects_every_run": [
+      "coq/kernel/foundation/AxThiele.v:390:theorem:notebook_projects_every_run"
+    ],
+    "notebook_tick": [
+      "coq/kernel/foundation/AxThiele.v:378:definition:notebook_tick"
+    ],
     "nothing_at_stake_free_finalization": [
       "coq/kernel/reductions/PoSFinality.v:114:theorem:nothing_at_stake_free_finalization"
     ],
@@ -173938,7 +174206,7 @@
     ]
   },
   "rank": {
-    "rootCount": 833,
+    "rootCount": 835,
     "leafCount": 219,
     "isolatedCount": 10,
     "roots": [
@@ -174048,6 +174316,8 @@
       "coq/kernel/foundation/AxThiele.v:307:theorem:shadow_hides_history",
       "coq/kernel/foundation/AxThiele.v:331:theorem:shadow_hides_history_reachable",
       "coq/kernel/foundation/AxThiele.v:356:theorem:moving_machine_is_a_shadow",
+      "coq/kernel/foundation/AxThiele.v:390:theorem:notebook_projects_every_run",
+      "coq/kernel/foundation/AxThiele.v:398:theorem:notebook_is_thiele",
       "coq/kernel/foundation/AxThiele.v:97:theorem:flat_obeys_toll",
       "coq/kernel/foundation/AxWindow.v:111:theorem:ax_window_sees_record_exact",
       "coq/kernel/foundation/AxWindow.v:136:theorem:ax_window_exact_iff_no_collision",
@@ -175118,7 +175388,7 @@
       },
       {
         "id": "minimal/GibbsGap.v:100:definition:H",
-        "in": 586
+        "in": 587
       },
       {
         "id": "coq/kernel/reductions/RFC9162Merkle.v:52:definition:b",
@@ -175131,6 +175401,10 @@
       {
         "id": "minimal/SharpHost.v:37:definition:step",
         "in": 256
+      },
+      {
+        "id": "coq/kernel/reductions/RFC9162Merkle.v:53:definition:c",
+        "in": 251
       },
       {
         "id": "minimal/MuCore.v:103:definition:step",
@@ -175150,10 +175424,6 @@
       },
       {
         "id": "coq/kernel/foundation/LRecursion.v:105:inductive:step",
-        "in": 246
-      },
-      {
-        "id": "coq/kernel/reductions/RFC9162Merkle.v:53:definition:c",
         "in": 246
       },
       {
@@ -175311,7 +175581,7 @@
         "declCount": 36
       },
       {
-        "file": "minimal/NoisyChairs.v",
+        "file": "coq/kernel/foundation/AxThiele.v",
         "declCount": 34
       }
     ],
@@ -175319,7 +175589,7 @@
       "count": 18,
       "largest": [
         {
-          "size": 3292,
+          "size": 3298,
           "sample": [
             "coq/audit/AdaptiveBlindness.v:17:fixpoint:probe",
             "coq/audit/AdaptiveBlindness.v:25:definition:visible",
