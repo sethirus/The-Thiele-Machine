@@ -1,4 +1,4 @@
-\begin{thfigure}{Trace the first six down the page. Then try another roll. Which box can come back down? Which needs to know a count you couldn't read from the die? The last one only remembers that a six came.}
+\begin{thfigure}{Each cup shows its position just after the number above it was read. At the first 6, compare all three cups. Then move one place to the right. Which one can come back down?}
 \begin{tikzpicture}[x=1cm,y=1cm]
   % a small cup: \cupdown{x}{y}{colour} upside down, \cupup{x}{y}{colour} right side up
   \def\cupdown#1#2#3{%
@@ -32,7 +32,7 @@
     \foreach \s [count=\i] in {#2}{%
       \ifnum\s=1 \cupup{(\i-0.5)*\cw}{#1}{th-ink}\else \cupdown{(\i-0.5)*\cw}{#1}{th-ink}\fi}}
   % ---------------- a toggle ----------------
-  \node[th caps,anchor=south west] at (0,0.58) {the list, read one roll a step};
+  \node[th caps,text=th-ink,anchor=south west] at (0,0.58) {the list, read one roll a step};
   \strip{0}
   \cups{-0.95}{1,0,1,0,1,0,1,0}
   \node[th label,anchor=west] at (8*\cw+0.45,-0.2) {a toggle};
@@ -43,9 +43,9 @@
   % the hidden tally beside the list, started out of step
   \foreach \i in {0,...,8}{\draw[th faint,dash pattern=on 1.4pt off 1.4pt] (\i*\cw,-4.5) -- (\i*\cw,-4.08);}
   \draw[th faint,dash pattern=on 1.4pt off 1.4pt] (0,-4.5) -- (8*\cw,-4.5) (0,-4.08) -- (8*\cw,-4.08);
-  \foreach \r [count=\i] in {3,4,5,6,7,8,9,10}{\node[th small,text=th-faint,inner sep=0pt] at ({(\i-0.5)*\cw},-4.29) {\r};}
+  \foreach \r [count=\i] in {3,4,5,6,7,8,9,10}{\node[th small,text=th-ink,inner sep=0pt] at ({(\i-0.5)*\cw},-4.29) {\r};}
   \thring{2.5*\cw}{-4.29}{0.2}
-  \node[th small,text=th-faint,anchor=north west] at (0,-4.55) {a hidden tally, started anywhere};
+  \node[th small,text=th-ink,anchor=north west] at (0,-4.55) {hidden tally, starting at 3 here};
   \node[th label,anchor=west] at (8*\cw+0.45,-2.95) {a timestamp};
   \node[th small,anchor=north west,align=left] at (8*\cw+0.45,-3.17) {turns when the hidden tally reads\\five: stays up, doesn't answer\\to the machine};
   % ---------------- a record ----------------

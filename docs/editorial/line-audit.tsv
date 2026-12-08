@@ -5187,439 +5187,439 @@ page	line	decision	reading	revision	original
 168	22	retain	Recall that Devon drew the two squares and named the stamp.		box on one sheet of paper, with a rule I chose and a count I added. Is the shape of
 168	23	retain	Let the next reader supply a machine with a lasting difference already in its workings.		that box something I picked, or is it what any box the machine itself turns on has to
 168	24	retain	Bring in the cup and die of the next chapter at the turn.		look like, on any machine at all? That’s the next chapter.
-169	1	pending			CHAPTER 14
-169	2	pending			A box over any machine
-169	3	pending			Put a cup beside a die. Say the cup turns up the first time the die shows six, and
-169	4	pending			stays up. You could have picked two instead. What is it about the cup that would
-169	5	pending			work just as well beside a tape, or beside anything else that takes a step?
-169	6	pending			The answer is one shape, and it’s a shape you can build from a cup and a die.
-169	7	pending			14.1 A cup and a die
-169	8	pending			Put a cup upside down on the table. The rule is that the first time a six comes up,
-169	9	pending			you turn the cup right side up, and there’s no rule for turning it back over. Now roll
-169	10	pending			a die twenty times. If a six comes up, the cup turns over on the first one and stays
-169	11	pending			turned over, and you write down which roll did it. That number is where the record
-169	12	pending			happened, and the cup afterward is the record. If no six comes up, the cup stays
-169	13	pending			down.
-169	14	pending			To make the die part of a machine with one next state, write the twenty rolls
-169	15	pending			down first and read them off one at a time. The machine underneath is the list and a
-169	16	pending			finger pointing at the next entry; each step moves the finger one place, whatever the
-169	17	pending			cup is doing. The question the cup asks at each step is: is this entry a six? Nothing
-169	18	pending			about the cup changes which entry comes next.
-169	19	pending			The cup is a latch, the same thing you built with two boxes in chapter four.
-169	20	pending			Electrical engineers have had the circuit since 1918, when two British physicists
-169	21	pending			working in London, William Eccles and Frank Jordan, applied for a patent on a
-169	22	pending			two-valve arrangement that holds whichever state you last put it in. Their 1919
-169	23	pending			paper calls it a trigger relay. It became the flip-flop, and the memory inside the
-169	24	pending			device you’re reading this on comes from it, and so does the memory in the machines
-169	25	pending			I wrote this book with. Cut its reset wire and what’s left has one input, “set,” and
-169	26	pending			one rule: the new state is the old state, or set. Once set, it stays set. The cup is that
-169	27	pending			circuit with its reset wire cut.
-169	28	pending			Set the two on the table together, the circuit with its reset wire and the cup
-169	29	pending			without it, and feed them the same letters, a’s and b’s off a list. Wire the circuit so
-169	30	pending			that an a sets it and a b resets it, and it always says whether the last letter was an a.
-169	31	pending			Let the cup turn on the first b, and it says whether a b has come yet.
-169	32	pending			169
-170	1	pending			170   14 A box over any machine
-170	2	pending			Look at each as a record first. Try to read the circuit with anything that never
-170	3	pending			comes down. Set takes down to up, so up can’t read lower than down. Reset takes
-170	4	pending			up to down, so down can’t read lower than up. The two states read the same, and
-170	5	pending			nothing in that circuit ever settles. That’s chapter three’s second door, a thing that
-170	6	pending			can come back down. The cup has no move back, so down can read below up. The
-170	7	pending			turn raises it once, and both states land on up.
-170	8	pending			Now look at what each gives off. Chapter two put both through Ouldridge and
-170	9	pending			Wolpert’s formula, with the letters drawn independently at even chances and the
-170	10	pending			same step taken at every letter. The circuit gives off about a bit a letter that can’t
-170	11	pending			be got back, for as long as it runs. The cup gives off the logarithm of the length of
-170	12	pending			the run plus a constant, in all, for not knowing when its b would come, and less per
-170	13	pending			letter the longer it runs.
-170	14	pending			So one wire decides both. With it, the cell keeps nothing for good and the loss
-170	15	pending			never stops. Cut it, and the cell settles once and the loss per letter dies away. Each
-170	16	pending			half has a condition on it. The bit a letter is for a step that has only the cell and the
-170	17	pending			letter coming in to work with. And the cup only says its b came. Whether a check
-170	18	pending			stands behind a cup that’s up is still chapter eight’s condition, put on the machine
-170	19	pending			by whoever builds it.
-170	20	pending			Did anybody ever build a whole memory out of cups with no reset wire, on
-170	21	pending			purpose? Somebody did, and for a reason close to this book’s. In the mid-1950s
-170	22	pending			Wen Tsing Chow, an engineer at the Arma division of the American Bosch Arma
-170	23	pending			Corporation in Garden City, New York, was asked by the United States Air Force,
-170	24	pending			according to the Wikipedia history of the programmable read-only memory, for a
-170	25	pending			safer way to hold the fixed numbers, the targeting constants, inside the guidance
-170	26	pending			computer of the Atlas missile. Chow and William Henrich filed their patent in 1957.
-170	27	pending			It was granted in 1962 under the plain title “Storage matrix.” Picture a grid with a
-170	28	pending			connection at every crossing. You set the numbers by taking out the connections
-170	29	pending			you didn’t want, or burning them out with too much current. The word burn is right
-170	30	pending			there in the patent, and people still say they burn a chip. A fuse blown in one stays
-170	31	pending			blown. That proves nothing here, because nothing below cares what a cup is made
-170	32	pending			of. But it’s good to know the shape wasn’t invented for a sheet of paper. Somebody
-170	33	pending			needed it, for higher stakes than a die.
-170	34	pending			Here’s the claim, loosely first: every box that answers only to what the machine
-170	35	pending			is doing, and never comes back down, is a cup with no reset wire, turned by some
-170	36	pending			event the machine passes through.
-170	37	pending			14.2 What “answers only to the machine” has to mean
-170	38	pending			Give two people the same list of die rolls. Start each with the cup down. One turns
-170	39	pending			it up on the first six. The other turns it up when the clock on the wall strikes noon.
-171	1	pending			14.2 What “answers only to the machine” has to mean   171
-171	2	pending			Could they settle which picture to draw from the list alone? The first person can. To
-171	3	pending			get the second picture you have to tell them something else. That’s the distinction
-171	4	pending			the rules below have to catch.
-171	5	pending			Call the machine underneath the base: the part the box watches. Now build a
-171	6	pending			bigger machine that has the base inside it, plus whatever else you like, plus the box
-171	7	pending			and a tally. The bigger machine has to run the base faithfully: start where the base
-171	8	pending			starts, step when the base steps, and stop when the base stops. It can carry as much
-171	9	pending			extra hidden stuff as it wants. The base doesn’t get to see any of that, and the extra
-171	10	pending			stuff doesn’t get to change what the base does.
-171	11	pending			Now the five rules for the box and the tally.
-171	12	pending			The box’s next position depends only on what the base is doing right now and
-171	13	pending			where the box is right now. “What the base is doing” means the state it’s in and,
-171	14	pending			when it has more than one move from there, the move it’s making, like the stamp
-171	15	pending			and the WORK move on the board from chapter thirteen. Nothing else. No clock on
-171	16	pending			the wall, no hidden dial, no outside hand. I’ll call that answering to the machine.
-171	17	pending			The proof behind this chapter is written for a machine with one next state from
-171	18	pending			each state. When a state has several moves, the same two lines go through word for
-171	19	pending			word, with the event reading the move too.
-171	20	pending			The tally never goes down.
-171	21	pending			The step that turns the box up costs at least one. That’s the toll.
-171	22	pending			Once up, the box stays up.
-171	23	pending			And some run, from a place the machine can start, actually turns it up. Otherwise
-171	24	pending			the box is decoration.
-171	25	pending			Here’s what follows. Pick a state of the base, and the move too when it has a
-171	26	pending			choice, and ask the bigger machine what it would do there with the box down. Does
-171	27	pending			the box go up on the next step, or not? Call that answer the event. Since the box
-171	28	pending			answers only to the base, there’s one answer per base state, or per state and move,
-171	29	pending			and no hidden stuff can change it. Now take any actual moment. If the box is down,
-171	30	pending			the event is exactly what happens to it. If the box is up, it stays up, whatever the
-171	31	pending			event says. Put those together and the box’s next position is “already up, or the
-171	32	pending			event holds right now.” That’s the cup’s rule. The cup turns over the first time the
-171	33	pending			event holds and never turns back.
-171	34	pending			Look at which rules that used: only two of the five. Answering to the machine,
-171	35	pending			and staying up. The tally, the toll, and the reachable turn played no part. A cup is
-171	36	pending			what you get from “answers only to the base” and “never comes back down,” all by
-171	37	pending			themselves.
-171	38	pending			The other three rules matter for the other direction. Pick any base and any event
-171	39	pending			the base can actually reach, build the cup on that event, and price each move that
-171	40	pending			can turn it at one and everything else at zero. Does it pass the five rules? The cup
-171	41	pending			only looks at the base and itself, the tally only goes up, the turn costs one, the cup
-172	1	pending			172   14 A box over any machine
-172	2	pending			stays up, and the run that reaches the event turns it. So every cup is a box like that
-172	3	pending			too. Put the two directions together, and the boxes that answer only to the machine
-172	4	pending			and never come down are exactly cups, nothing more and nothing less, over any
-172	5	pending			machine at all.
-172	6	pending			Imagine erasing the cup from the drawing after each roll. The next roll can
-172	7	pending			still go ahead, but how would the person checking your claim remember that a
-172	8	pending			six had come earlier? That’s the same problem people ran into when trying to
-172	9	pending			prove programs correct. Martín Abadi and Leslie Lamport, in 1991, added “history
-172	10	pending			variables” to descriptions of systems, extra state that records what has happened
-172	11	pending			and never steers the system. A history variable that only ever turns on is the cup.
-172	12	pending			And there’s a logic for talking about the past, set out by Orna Lichtenstein, Amir
-172	13	pending			Pnueli and Lenore Zuck, with an operator “once”: “once h” is true now exactly when
-172	14	pending			h has been true at some point so far. A program watching a running system keeps
-172	15	pending			“once h” in a single bit with exactly the cup’s rule, and Klaus Havelund and Grigore
-172	16	pending			Roşu built watchers like that. What this chapter adds is the other direction: a box
-172	17	pending			that answers to the machine and never comes down can’t be anything else.
-172	18	pending			One thing about that argument cuts both ways: it never asks what the base is.
-172	19	pending			You decide that, by deciding what goes in the base and what goes in the extra stuff.
-172	20	pending			Draw the line low, with the base being only the machine’s own working state, and
-172	21	pending			“answers only to the base” is a real demand. Draw it high, put every table and every
-172	22	pending			rule into the base, and it’s easy to meet. The cup comes out the same either way. So
-172	23	pending			the argument holds wherever you draw the line, and that’s exactly why it can’t tell
-172	24	pending			you where a record’s meaning lives. The meaning lives in what the event looks at,
-172	25	pending			and that’s in the base, by how you drew it. When you meet a real machine, ask it
-172	26	pending			first what it puts below the line.
-172	27	pending			14.3 A base that never merges
-172	28	pending			What about a base where no two arrows ever meet? Can it carry a cup?
-172	29	pending			It can, and you can see exactly what it pays. Keep every earlier position of the
-172	30	pending			cup on a strip that grows by one entry each step, newest first. Do two arrows ever
-172	31	pending			meet in the whole machine now? No. Say two whole states land in the same place.
-172	32	pending			Then their strips are the same, so their old cup positions were the same. Their base
-172	33	pending			parts were the same too, because the base never merges. So the two states were
-172	34	pending			the same to begin with. But the strip gets longer every step, so the machine never
-172	35	pending			comes back to a state it’s been in. That’s the fresh-paper column from chapter two.
-172	36	pending			It’s also what the point in chapter zero kept inside itself, with the cup for the dot
-172	37	pending			and the strip for the dots it closed over. And on a machine with finitely many states,
-172	38	pending			there’s no fresh paper to be had, so a box that stays up can’t be turned on by a move
-172	39	pending			where no two arrows ever meet. That’s the chairs, again.
-173	1	pending			14.4 The clean start   173
-173	2	pending			People who study processes that talk to each other ran into the same thing from
-173	3	pending			the other side. Vincent Danos and Jean Krivine, two computer scientists in Paris,
-173	4	pending			wanted to pin down what a transaction is. In 2004 they built a version of Robin
-173	5	pending			Milner’s calculus of processes where every step can be rolled back, and in 2005 they
-173	6	pending			modeled a transaction in it as a process that wanders freely through everything that
-173	7	pending			can be undone, until it does something declared impossible to undo: the commit.
-173	8	pending			They start from steps that all come undone and ask what has to be added before
-173	9	pending			anything sticks. This chapter starts from a box and asks what the step under it has
-173	10	pending			to be. Theirs is declared. I thought mine was forced by counting, since on a finite
-173	11	pending			machine the first turn of the cup makes two arrows meet whatever anyone calls it.
-173	12	pending			That claim has a soft spot. I choose the event, and on a base that grows its history
-173	13	pending			forever, nothing merges at all, so there my staying up is declared too.
-173	14	pending			14.4 The clean start
-173	15	pending			There’s an arrow of time in this, and I should say where it came from, because I put
-173	16	pending			it there by hand. The cup starts down. That’s the only reason a turned cup means
-173	17	pending			the event happened: it was down at the start, and only the event turns it. Turn the
-173	18	pending			cup up before the first roll and it tells you nothing about the die. So the clean start is
-173	19	pending			assumed. It’s a small version of what the philosopher David Albert, in 2000, named
-173	20	pending			the past hypothesis: an assumed low-entropy beginning of the universe, an idea that
-173	21	pending			goes back to Boltzmann. Several accounts of why records point to the past lean on
-173	22	pending			it. Every result in this book that reads a turned cup as news that the event happened
-173	23	pending			assumes a clean start and starts from there. The cup argument above doesn’t need
-173	24	pending			it, and that’s exactly why, on its own, it can’t say the event happened.
-173	25	pending			When I went looking for who else had found the arrow hiding in the start, I got
-173	26	pending			five papers that read like five unrelated answers. They lined up once I asked each
-173	27	pending			the same question: what does the cup being down at the start rest on? There are
-173	28	pending			two places to put it. At the beginning, as a fact about how things started. Or in the
-173	29	pending			structure of what causes what.
-173	30	pending			David Wolpert, a physicist, sorted memory systems in 1992, and one of his kinds
-173	31	pending			works only because it begins in a prepared state, set up by a process that runs one
-173	32	pending			way. That’s the cup put down by somebody before the game. Wolpert and Jens
-173	33	pending			Kipper, a philosopher, put that sorting on firmer footing in 2024, and they say plainly
-173	34	pending			that they have no formal proof this kind can only remember the past. I trust them
-173	35	pending			more for that sentence.
-173	36	pending			Aram Ebtekar and Marcus Hutter built a toy world in 2024 where every step
-173	37	pending			can be reversed, imposed a clean start on it, and got records of the past and none
-173	38	pending			of the future. On their route, the clean start goes through cause and effect first,
-173	39	pending			and the arrow comes out of that. Thomas Blanchard, a philosopher, got the same
-174	1	pending			174   14 A box over any machine
-174	2	pending			lopsidedness of knowing out of a condition on cause and effect, also in 2024. So he
-174	3	pending			starts in the middle of Ebtekar and Hutter’s road. One is a toy world and the other
-174	4	pending			is philosophy, and the fit between them is my reading.
-174	5	pending			And Carlo Rovelli, two years before his paper on the cost of choosing from chapter
-174	6	pending			six, studied traces in a 2022 paper called “Memory and Entropy,” and concluded that
-174	7	pending			a memory turns a low-entropy start into information you can use. He’s at the first
-174	8	pending			place, and he says what the beginning gets spent on. Read next to the cup: that’s
-174	9	pending			the blank the record uses up. The cup can say yes once because it started at no.
-174	10	pending			The step runs forward and the runs start clean, and anything built on those two
-174	11	pending			can only hand the arrow back. Even the strip that grows forever starts empty, so it
-174	12	pending			leans on the same blank. On the map, this book sits at the first place, with Wolpert
-174	13	pending			and Rovelli, and it sits there by assumption.
-174	14	pending			Constructor theory, David Deutsch and Chiara Marletto’s way of writing physics
-174	15	pending			from chapter two, has a paper on time. It says that laws stated as which trans-
-174	16	pending			formations are possible can’t mention time at all, so duration has to come from a
-174	17	pending			second system you count, a clock. This book is in that position by construction, since
-174	18	pending			the only time in it is the machine’s own steps. In the next section a hidden clock
-174	19	pending			gets thrown out by the first rule. Read next to them, that rule says which system
-174	20	pending			is allowed to be the clock: the one being recorded. But their laws have no step in
-174	21	pending			them, and I put a step into the base by definition. So I’m in their position only at the
-174	22	pending			far end of their argument, where a clock already exists. The base is my clock, and I
-174	23	pending			assumed it.
-174	24	pending			Physicists have built this cup on paper in quantum mechanics too, and it behaves
-174	25	pending			the way the reversible base above says. The question that sorted them for me is
-174	26	pending			where the cup puts what it forgets. Klaus Hepp, in 1972, wanted a measuring device
-174	27	pending			inside quantum mechanics itself, and studied a particle passing down a long chain.
-174	28	pending			Each link carries a spin, a quantum property with two possible readings along a
-174	29	pending			chosen direction. A passing particle can flip those readings one after another and
-174	30	pending			leave a trail. That’s the measuring device in the Coleman-Hepp model. John Bell took
-174	31	pending			it apart in 1975: the record is exactly definite only in a limit that’s never reached, an
-174	32	pending			endlessly long chain and an endless time. That’s the fresh-paper column—a history
-174	33	pending			that never ends.
-174	34	pending			Jonathan Halliwell used a two-state detector that flips once when a particle
-174	35	pending			passes and is kept from flipping back by a large surrounding environment, and his
-174	36	pending			summary calls it “effectively irreversible.” I like that he puts the word “effectively”
-174	37	pending			right there where you can see it. And Murray Gell-Mann, who named the quark,
-174	38	pending			and James Hartle gave the property a name: the permanence of the past, past
-174	39	pending			alternatives that stay settled as the story goes on.
-175	1	pending			14.5 Both rules do work   175
-175	2	pending			Hepp’s chain had to be endless. Halliwell’s had to live in an environment. Mine
-175	3	pending			stays up, and the toll writes a unit on a tally. That’s fine in a model of computation,
-175	4	pending			and it’s exactly where this stops being physics.
-175	5	pending			14.5 Both rules do work
-175	6	pending			A result with two conditions should have two counterexamples, one for each con-
-175	7	pending			dition dropped. It does, and they’re the two ways a record goes wrong in the
-175	8	pending			world.
-175	9	pending			Drop “stays up.” Take a base that just counts, and a box that flips at every step:
-175	10	pending			up, down, up, down. It answers to the machine, but it doesn’t stay up, and it’s not
-175	11	pending			a cup on any event. That’s the coin from chapter three, the toggle, working state
-175	12	pending			dressed up as a record. So how do you take something back? If a take-back has to
-175	13	pending			stick, it’s a second cup, “withdrawn,” which is how lists of revoked web certificates
-175	14	pending			actually work. You add an entry; you never delete the certificate. Alin Tomescu and
-175	15	pending			his coauthors built add-only lists like that for public logs in 2019, and a revocation
-175	16	pending			fits exactly, because it goes in once and stays. Two cups can also look at each other.
-175	17	pending			Try it with two cups where the second only turns on an even roll if the first is already
-175	18	pending			up, and you’ll see the second can never turn before the first. Each is still a cup; its
-175	19	pending			event just gets to look at the other one.
-175	20	pending			Drop “answers to the machine.” Take a base that counts, and a box that turns
-175	21	pending			up at the fifth tick of a hidden clock, whatever the base is doing. It stays up, but it
-175	22	pending			doesn’t answer to the machine. That’s a timestamp. A timestamp says when, not
-175	23	pending			what happened. A record switched by an outside party or a clock records that party
-175	24	pending			or that clock, and leaves the computation out. Try it with the written-down die rolls:
-175	25	pending			keep a second, hidden tally beside the list, and turn the cup when that tally reads
-175	26	pending			five, then move both the tally and the finger. Start two runs at the same place on the
-175	27	pending			list with the cup down, but one with the hidden tally at five and one at zero. The
-175	28	pending			next cup positions disagree, although everything about the base agrees.
-175	29	pending			One more thing about the timestamp, because it’s sneakier than it looks. Start it
-175	30	pending			in step with the base, hidden tally and finger together. Then, on every state its runs
-175	31	pending			actually reach, the hidden tally equals the position in the list, and the timestamp is
-175	32	pending			exactly the cup on “this is position five.” The first rule only throws it out because
-175	33	pending			the rule looks at every state, including the out-of-step ones no run from a clean start
-175	34	pending			ever reaches. So here’s the honest version. A timestamp with its clock free to start
-175	35	pending			anywhere fails even on the states its runs reach. Started in step, it’s a cup on the
-175	36	pending			runs it has.
-175	37	pending			The hidden clock gives us one way to stay up without recording what the machine
-175	38	pending			did. The toggle gives us one way to follow the machine and then lose what happened.
-175	39	pending			To test a record, ask both questions. What turned it up? What keeps it up?
-176	1	pending			176   14 A box over any machine
-176	2	pending			T H E L I S T, R E A D O N E R O L L A S T E P
-176	3	pending			2       5       1       4      6       3        6   1
-176	4	pending			a toggle
-176	5	pending			flips at every step: answers to
-176	6	pending			the machine, doesn’t stay up
-176	7	pending			2       5       1       4      6       3        6   1
-176	8	pending			a timestamp
-176	9	pending			turns when the hidden tally reads
-176	10	pending			five: stays up, doesn’t answer
-176	11	pending			3       4       5       6      7       8        9   10   to the machine
-176	12	pending			a hidden tally, started anywhere
-176	13	pending			2       5       1       4      6       3        6   1
-176	14	pending			a record
-176	15	pending			turns on the first six: answers
-176	16	pending			to the machine and stays up
-176	17	pending			Trace the first six down the page. Then try another roll. Which box can come back down? Which needs to
-176	18	pending			know a count you couldn’t read from the die? The last one only remembers that a six came.
-176	19	pending			14.6 Arguing with cups
-176	20	pending			People who study arguments built the two-cup rule for debates. Give each speaker
-176	21	pending			a row of cups, one for every claim they’ve made. Everybody I read in this field is
-176	22	pending			answering two questions about those cups: whose hand turns them, and can they
-176	23	pending			come back down?
-176	24	pending			In his 1970 book Fallacies, C. L. Hamblin, an Australian philosopher and logician,
-176	25	pending			asked what happens to each speaker’s commitments as an argument goes on. In one
-176	26	pending			chapter each speaker has a store of what they’re on the hook for, and the rules of the
-176	27	pending			debate update it, not the speaker. That’s “answers to the machine,” for arguments.
-176	28	pending			The speaker’s hand is kept off the cup. Henry Prakken, who works on AI and law,
-176	29	pending			built debate games on stores like that and made the claims sticky. A claim can be
-176	30	pending			taken back only after it’s been challenged, and taking back has a cost. He also floats
-176	31	pending			a rule that once a speaker takes a claim back, they can’t take it on again, which is a
-176	32	pending			revocation that stays revoked. Erik Krabbe, an argumentation theorist, names the
-176	33	pending			awkward part. Taking things back is frowned on, and yet settling a dispute takes
-176	34	pending			somebody taking back a doubt. A store that never gives can’t settle anything, and a
-176	35	pending			store that gives whenever asked isn’t a store. This book answers Krabbe with a price.
-176	36	pending			A take-back is a second cup, “withdrawn,” and turning it costs at least one like any
-177	1	pending			14.7 A box that can change its mind   177
-177	2	pending			other turn. Where mine gives is Prakken’s first condition, because nothing in my
-177	3	pending			cup asks why the second cup turned. Its event can look at the base and the first cup,
-177	4	pending			and nothing requires a challenge.
-177	5	pending			The same field has something that looks a lot like earning. In Phan Minh Dung’s
-177	6	pending			1995 setup, arguments attack each other, and the most careful way of accepting
-177	7	pending			them starts from the arguments nobody attacks and keeps adding the ones they
-177	8	pending			defend. Things go in and never come out: a row of cups turned one at a time.
-177	9	pending			Pietro Baroni and Massimiliano Giacomin, and then Martin Caminada, worked out
-177	10	pending			a stronger version where every accepted argument is defended by others that don’t
-177	11	pending			lean back on it, so the support bottoms out. That’s an earned claim, in argument
-177	12	pending			form. Notice the bottom, though: an argument nobody attacks gets in on a check
-177	13	pending			that can’t fail, and chapter eight says a check that can’t fail establishes nothing. Turn
-177	14	pending			that on my own cups, because it lands. My first turn needs only that the event holds,
-177	15	pending			and I charge one for it, and a charge isn’t a check. So my earned records bottom
-177	16	pending			out the same way Dung’s do, in something let in without an argument. The one
-177	17	pending			difference is that mine pays to get in.
-177	18	pending			14.7 A box that can change its mind
-177	19	pending			A box that’s allowed to change its mind isn’t lawless. It’s somebody else’s subject.
-177	20	pending			Count how many times the cup may be turned. Once, from down to up, is the cup.
-177	21	pending			More than once and you’re somewhere else, and the people who went there sorted
-177	22	pending			it by how many turns are allowed, and by how long the game runs.
-177	23	pending			The philosopher Hilary Putnam and the computer scientist E. Mark Gold, in
-177	24	pending			back-to-back papers in 1965, looked at questions a machine answers by guessing
-177	25	pending			and revising, where the answer is whatever the guesses finally settle on. Putnam’s
-177	26	pending			paper says outright that you’re never sure you’ve got the right answer. What kind of
-177	27	pending			answer can’t you ever be sure you have? Picture it with the cup. Its position at any
-177	28	pending			moment is the current guess, the answer is where it ends up, and nobody watching
-177	29	pending			can tell when it’s done moving. Yuri Ershov, a logician in Novosibirsk, sorted those
-177	30	pending			in 1968 by how many changes they’re allowed; that’s how Rod Downey and three
-177	31	pending			coauthors describe his ladder. Allow one change, from no to yes, and you get exactly
-177	32	pending			the sets a program can list, the bottom rung. You can check that one yourself, both
-177	33	pending			ways. If a program lists the set, guess no for every number and switch to yes when
-177	34	pending			the number shows up on the list. Going back, if every guess flips at most once, from
-177	35	pending			no to yes, run all the guessing side by side and write a number down the moment
-177	36	pending			its guess says yes.
-177	37	pending			Now put Putnam’s worry on the cup, because it lands. On the bottom rung, a yes
-177	38	pending			is final the moment it shows up, and a no never is, since down means “not yet.” A
-177	39	pending			single cup can establish that something happened, and can never establish that it
-178	1	pending			178   14 A box over any machine
-178	2	pending			didn’t. A final no would take a second cup, turned by finding a reason, and that’s the
-178	3	pending			two cups again. That’s what the bottom rung costs. This book stays on the bottom
-178	4	pending			rung.
-178	5	pending			the first six turns the cup over
-178	6	pending			2     5   1   4   6     3   6    1
-178	7	pending			a yes is final
-178	8	pending			3     1   5   2   4     4   1    2           not read yet
-178	9	pending			down means “not yet”
-178	10	pending			the finger
-178	11	pending			A single cup can establish that something happened, and can never establish that it didn’t.
-178	12	pending			Put a new number on a list at each tick: first 1, then 2, then 3. Which tick wrote
-178	13	pending			the last number? There wasn’t one. Mathematicians can still ask for a list at a new
-178	14	pending			stage, after all those ticks. They have to say what goes on it. One rule is to gather
-178	15	pending			everything that ever went on the earlier lists. Under that rule our new list holds
-178	16	pending			every positive whole number. That new stage is called a limit. Wayne Richter and
-178	17	pending			Peter Aczel studied definitions that grow this way. The cup fits because a yes, once
-178	18	pending			added, never comes off. Let it take things back and keep only what stays put from
-178	19	pending			some stage on, and you have what John Burgess called quasi-inductive definitions.
-178	20	pending			He met them in theories of truth that grew up beside Saul Kripke’s 1975 theory
-178	21	pending			of truth built up in stages. And Joel Hamkins, the same set theorist as in chapter
-178	22	pending			one, and Andy Lewis let a Turing machine keep running past endless time. At each
-178	23	pending			limit, a square keeps its value if it settled, and reads 1 if it kept flipping forever.
-178	24	pending			Their favorite trick is the toggle. Flash a flag every time a guess changes, and at the
-178	25	pending			limit the flag is on exactly when the guess changed endlessly often. Past infinity, the
-178	26	pending			toggle is the clever one, because a cup can only tell you a thing happened at least
-178	27	pending			once. I threw the toggle out anyway, and I’d do it again, because before the limit its
-178	28	pending			reading can’t be leaned on, and nobody using a real machine gets to wait for a limit.
-178	29	pending			One fact about finite time belongs beside that. Hao Wang, in 1957, described a
-178	30	pending			machine whose only write is to mark a square and which can never erase one, and it
-178	31	pending			computes everything a Turing machine does. Turing had kept half his tape that way
-178	32	pending			in 1936. The digits of the answer went on every other square, and only the rough
-178	33	pending			notes between them were “liable to erasure.” That takes an endless tape, since each
-179	1	pending			14.8 One shape, two choices nobody forces   179
-179	2	pending			mark goes on a square nobody marked before, which is fresh paper again. What
-179	3	pending			this book prices is a box raised by a step that has to work whether or not the box is
-179	4	pending			already up.
-179	5	pending			14.8 One shape, two choices nobody forces
-179	6	pending			“There’s only one way to carry a record” packs three different claims into one
-179	7	pending			sentence, so take them apart.
-179	8	pending			Given the toll and a fixed price list, is there only one way to keep the books?
-179	9	pending			Yes, on every state you can reach: that’s chapter eleven’s one honest count, and it
-179	10	pending			assumes the price list.
-179	11	pending			Is every box over a base the same machine, charges and all? Let’s try changing
-179	12	pending			the price while keeping the box. Take any box over any base, and give it a new tally
-179	13	pending			that adds each step’s old cost plus one more, whatever the step is. Walk the five
-179	14	pending			rules. The box still answers only to the base and itself. The tally still only goes up.
-179	15	pending			The turn still costs at least one; the toll is a floor and a surcharge only raises it. The
-179	16	pending			box still stays up, and the same run still turns it. So the surcharged machine passes,
-179	17	pending			but it isn’t the one you started with. Do it with the cup and the die: charge one for
-179	18	pending			every roll, six or not. The cup turns on the same roll as before. You’ve changed the
-179	19	pending			cost and nothing about the record. A machine that charges for running time passes,
-179	20	pending			but it isn’t the one that doesn’t.
-179	21	pending			And the second choice nobody forces, the one that still surprises me: which event
-179	22	pending			is the record? Nothing in the five rules picks it, beyond the demand that some run
-179	23	pending			reach it. You saw that above. For any event the base can reach, the cup on that event,
-179	24	pending			priced at one, passes. Do it with the die. One cup turns on the first six. Another
-179	25	pending			turns on the first one. Both pass. Roll a one first, and until a six shows up, the
-179	26	pending			two cups disagree about whether anything has happened. So which permanent box
-179	27	pending			counts as “the record” is a second thing nobody forces on you. The price list is one
-179	28	pending			free choice and the event is the other, and that second one is what a later chapter is
-179	29	pending			about: what, if anything, makes “a check passed” the event worth recording.
-179	30	pending			the first one turns this cup over
-179	31	pending			2    5    1    4           no six yet
-179	32	pending			the finger            the cup on the first one:    the cup on the first six:
-179	33	pending			something happened               nothing yet
-179	34	pending			Two cups over one list, both inside the rules. After a one and before a six, they disagree about whether
-179	35	pending			anything has happened.
-180	1	pending			180   14 A box over any machine
-180	2	pending			Now let the cup wobble. Say whatever turns it over sometimes does and some-
-180	3	pending			times doesn’t, with chances you could write on a card. Does fixing the price list fix
-180	4	pending			the chances? No: two cups with the same possible moves and the same charges,
-180	5	pending			one turning with a fair coin and one with a two-to-one coin, pass the same rules
-180	6	pending			and aren’t the same. And a cup that, from down, can either stay down or go up,
-180	7	pending			depending on chance, isn’t a cup on any one event at all.
-180	8	pending			And is there one set of states, up to renaming, that every box machine has to
-180	9	pending			have? No, because the bigger machine can carry any hidden stuff it likes.
-180	10	pending			14.9 What leaving the base open buys
-180	11	pending			So here’s the answer to the suspicion I started with. The box isn’t special pleading
-180	12	pending			for one board. Over any machine that steps, a box that answers to the machine and
-180	13	pending			never comes down is a cup on some event, and the argument doesn’t care what the
-180	14	pending			machine is. What a particular machine adds on top of the cup is a price list and an
-180	15	pending			event, and both are choices. The surcharged cup shows the first, because the price
-180	16	pending			can change and the record doesn’t notice. The two cups on one die show the second,
-180	17	pending			because the rules are happy with either event. That’s also why the chairs in chapter
-180	18	pending			two never needed the word “check”: they force two arrows to meet in whatever
-180	19	pending			stays.
-180	20	pending			And chapter five already showed what happens when a box has more than two
-180	21	pending			positions that climb in an order: it’s a row of cups, one for each line, each one a cup
-180	22	pending			like this one, where each cup’s event may look at where the row already is.
+169	1	retain	Keep the chapter number after the transition from the two receipts.		CHAPTER 14
+169	2	retain	The title names the question of carrying a record alongside another machine.		A box over any machine
+169	3	revise	Don't give away the cup rule before the reader has a job for it.	Ask the reader to leave the visitor evidence of a six.	Put a cup beside a die. Say the cup turns up the first time the die shows six, and
+169	4	retain	Which event the cup is to remember remains a choice.		stays up. You could have picked two instead. What is it about the cup that would
+169	5	revise	The tape comparison asks for an abstraction before a single trial.	Start with a visitor who sees the cup and misses all the rolls.	work just as well beside a tape, or beside anything else that takes a step?
+169	6	revise	“One shape” is hard to picture before playing.	Ask what the visitor can read when the game is over.	The answer is one shape, and it’s a shape you can build from a cup and a die.
+169	7	retain	Keep the simple objects in the first subsection heading.		14.1 A cup and a die
+169	8	retain	The initial mouth-down position gives the later turn its evidential meaning.		Put a cup upside down on the table. The rule is that the first time a six comes up,
+169	9	retain	Keep the lack of a return instruction after a six.		you turn the cup right side up, and there’s no rule for turning it back over. Now roll
+169	10	revise	Twenty random rolls might never illustrate the first six or the next roll.	Work 2, 5, 6, 2 before inviting another twenty.	a die twenty times. If a six comes up, the cup turns over on the first one and stays
+169	11	revise	Writing the turn number is a separate record with another capacity.	Ask how the cup alone could tell a visitor that it happened on roll three.	turned over, and you write down which roll did it. That number is where the record
+169	12	retain	Keep the event and the state afterwards distinct, including the possibility of no six.		happened, and the cup afterward is the record. If no six comes up, the cup stays
+169	13	retain	Down is the ending when the list has no six and the cup began down.		down.
+169	14	retain	Prewriting the rolls makes the same run repeatable.		To make the die part of a machine with one next state, write the twenty rolls
+169	15	retain	Give the reader a list and a pointer to the next entry.		down first and read them off one at a time. The machine underneath is the list and a
+169	16	retain	The step advances the finger regardless of how the cup stands.		finger pointing at the next entry; each step moves the finger one place, whatever the
+169	17	retain	Whether this entry is a six is readable from the current list position.		cup is doing. The question the cup asks at each step is: is this entry a six? Nothing
+169	18	retain	The cup cannot alter the order of numbers the base reads.		about the cup changes which entry comes next.
+169	19	revise	“Latch” needs an operation before the electronics arrives.	Bring back the two paper squares and explain holding a position after the signal ends.	The cup is a latch, the same thing you built with two boxes in chapter four.
+169	20	retain	Keep 1918 for the patent application, distinguishing it from the paper.		Electrical engineers have had the circuit since 1918, when two British physicists
+169	21	retain	Name Eccles and Jordan with their work in London.		working in London, William Eccles and Frank Jordan, applied for a patent on a
+169	22	retain	Two valves could hold the position selected by a signal.		two-valve arrangement that holds whichever state you last put it in. Their 1919
+169	23	retain	Keep the name trigger relay with its 1919 date and explain flip-flop by its two readings.		paper calls it a trigger relay. It became the flip-flop, and the memory inside the
+169	24	revise	“Device you're reading this on” presumes the reader has an electronic edition.	Identify a family of memory circuits without requiring a screen.	device you’re reading this on comes from it, and so does the memory in the machines
+169	25	revise	“Cut its reset wire” reads as a hardware instruction and assumes the reader can see the circuit.	Make SET and RESET commands on the paper model.	I wrote this book with. Cut its reset wire and what’s left has one input, “set,” and
+169	26	revise	“Old state, or set” asks the reader to understand logical OR too early.	Show how withholding RESET lets YES persist.	one rule: the new state is the old state, or set. Once set, it stays set. The cup is that
+169	27	retain	Keep the comparison to memory with no allowed reset.		circuit with its reset wire cut.
+169	28	revise	No actual circuit is supplied to set on the table.	Give two players paper markers and feed both the same three letters.	Set the two on the table together, the circuit with its reset wire and the cup
+169	29	retain	Keep the same letter stream for both memories.		without it, and feed them the same letters, a’s and b’s off a list. Wire the circuit so
+169	30	retain	Describe the first player's answer as whether the latest letter was a.		that an a sets it and a b resets it, and it always says whether the last letter was an a.
+169	31	retain	The second player's answer is whether any b has occurred so far.		Let the cup turn on the first b, and it says whether a b has come yet.
+169	32	retain	The bottom folio belongs to the newly opened chapter.		169
+170	1	retain	Retain the even-page chapter header above the reset comparison.		170   14 A box over any machine
+170	2	revise	“Look at each as a record” doesn't say which information the visitor gets.	Restrict the proposed permanent reading to the current marker alone.	Look at each as a record first. Try to read the circuit with anything that never
+170	3	retain	SET takes down to up, which orders the two readouts one way.		comes down. Set takes down to up, so up can’t read lower than down. Reset takes
+170	4	retain	RESET imposes the reverse inequality on the same two readouts.		up to down, so down can’t read lower than up. The two states read the same, and
+170	5	revise	“Nothing in that circuit ever settles” could include an outside observer's notebook.	Conclude that a reading of the current marker alone cannot keep the history.	nothing in that circuit ever settles. That’s chapter three’s second door, a thing that
+170	6	retain	Without the return move the two ordered readings may differ.		can come back down. The cup has no move back, so down can read below up. The
+170	7	retain	Sending both starting positions up on b exhibits the merge explicitly.		turn raises it once, and both states land on up.
+170	8	revise	“Gives off” suggests a measured physical exhaust.	State the information quantity in the Chapter 2 calculation.	Now look at what each gives off. Chapter two put both through Ouldridge and
+170	9	retain	The model needs independent fair draws and the same mechanism for each letter.		Wolpert’s formula, with the letters drawn independently at even chances and the
+170	10	retain	The bit-per-letter result is for repeatedly overwriting the latest-letter cell.		same step taken at every letter. The circuit gives off about a bit a letter that can’t
+170	11	revise	“That can't be got back” needs the vantage point of the machine.	Give the mechanism the incoming letter and marker with the best fixed odds.	be got back, for as long as it runs. The cup gives off the logarithm of the length of
+170	12	revise	“Logarithm” is less usable here than actually doubling a count.	Compare a long list and a list twice as long.	the run plus a constant, in all, for not knowing when its b would come, and less per
+170	13	retain	Keep total cost and cost per letter distinct as the list grows.		letter the longer it runs.
+170	14	revise	“One wire decides both” hides the different jobs assigned to the two players.	Compare the two questions about the same a,b,a list under the specified inputs.	So one wire decides both. With it, the cell keeps nothing for good and the loss
+170	15	retain	Keep persistence and vanishing average cost as different conclusions.		never stops. Cut it, and the cell settles once and the loss per letter dies away. Each
+170	16	retain	Retain the restriction to the current cell and incoming letter.		half has a condition on it. The bit a letter is for a step that has only the cell and the
+170	17	retain	The raised cell tells a visitor only whether b occurred, given the clean start.		letter coming in to work with. And the cup only says its b came. Whether a check
+170	18	retain	An evidentially reliable check requires more than a recorded input event.		stands behind a cup that’s up is still chapter eight’s condition, put on the machine
+170	19	retain	Keep responsibility for checking with the machine's design.		by whoever builds it.
+170	20	retain	Retain the question why anyone would deliberately build a memory without a reset.		Did anybody ever build a whole memory out of cups with no reset wire, on
+170	21	revise	“Somebody did” could be made into an actual use before the history.	Ask about settings meant to survive switching a device off and on.	purpose? Somebody did, and for a reason close to this book’s. In the mid-1950s
+170	22	retain	Credit Wen Tsing Chow as an engineer working at Arma.		Wen Tsing Chow, an engineer at the Arma division of the American Bosch Arma
+170	23	revise	The full corporate address delays the memory mechanism.	Identify the patent first and retain the attributed Air Force origin separately.	Corporation in Garden City, New York, was asked by the United States Air Force,
+170	24	retain	Keep the distinction between the secondary historical account and what the patent establishes.		according to the Wikipedia history of the programmable read-only memory, for a
+170	25	revise	The specialist term for fixed guidance settings contributes little to the memory question.	Explain the requirement as storing fixed numbers for later reading.	safer way to hold the fixed numbers, the targeting constants, inside the guidance
+170	26	retain	Keep Henrich's credit and the 1957 filing, with the Atlas account attributed.		computer of the Atlas missile. Chow and William Henrich filed their patent in 1957.
+170	27	retain	Keep the 1962 grant and its title and picture a grid of connections.		It was granted in 1962 under the plain title “Storage matrix.” Picture a grid with a
+170	28	retain	Stored settings arise from which locations remain connected.		connection at every crossing. You set the numbers by taking out the connections
+170	29	revise	Programming by burning gives a physical detail before the point of permanence.	Explain that a fuse location could be permanently disconnected.	you didn’t want, or burning them out with too much current. The word burn is right
+170	30	retain	A blown fuse stays blown, giving a physical example of a lasting distinction.		there in the patent, and people still say they burn a chip. A fuse blown in one stays
+170	31	retain	The theorem about cup positions does not require a particular material.		blown. That proves nothing here, because nothing below cares what a cup is made
+170	32	revise	“Somebody needed it” leaves the engineering purpose unnamed.	Describe setting a pattern once and reading it again on later use.	of. But it’s good to know the shape wasn’t invented for a sheet of paper. Somebody
+170	33	revise	“Higher stakes” doesn't specify what the reader can carry back to the table.	Identify the lasting reading as the common property.	needed it, for higher stakes than a die.
+170	34	retain	Introduce the coming claim through the restriction on what can turn the cup.		Here’s the claim, loosely first: every box that answers only to what the machine
+170	35	retain	The reading must persist once a machine event has raised it.		is doing, and never comes back down, is a cup with no reset wire, turned by some
+170	36	retain	Keep the event tied to a step the base can actually take.		event the machine passes through.
+170	37	retain	Retain the subsection heading about what answering only to the machine means.		14.2 What “answers only to the machine” has to mean
+170	38	retain	Two people need the same roll list and same initial down cup for the comparison.		Give two people the same list of die rolls. Start each with the cup down. One turns
+170	39	revise	The clock striking in the middle of an unstated step leaves timing ambiguous.	Use the first roll after noon and replay morning and afternoon.	it up on the first six. The other turns it up when the clock on the wall strikes noon.
+171	1	retain	The running heading locates the rule about information available to the watcher.		14.2 What “answers only to the machine” has to mean   171
+171	2	retain	Keep the difference between replaying from the list and needing the wall clock too.		Could they settle which picture to draw from the list alone? The first person can. To
+171	3	retain	The second player's extra input is necessary to predict the cup's move.		get the second picture you have to tell them something else. That’s the distinction
+171	4	revise	“Distinction the rules below have to catch” is better tested than announced.	Ask both friends to replay the same list before and after noon.	the rules below have to catch.
+171	5	retain	Give the word base to the machine already laid out with list and finger.		Call the machine underneath the base: the part the box watches. Now build a
+171	6	retain	Extra state is allowed above the base together with a cup and a tally.		bigger machine that has the base inside it, plus whatever else you like, plus the box
+171	7	revise	“Run faithfully” needs both parts of the starting condition.	Cover all the extras and check the correspondence of starts in both directions.	and a tally. The bigger machine has to run the base faithfully: start where the base
+171	8	retain	Advance the finger at every base step and stop exactly at a base stop.		starts, step when the base steps, and stop when the base stops. It can carry as much
+171	9	retain	The hidden material may be present in arbitrary quantities.		extra hidden stuff as it wants. The base doesn’t get to see any of that, and the extra
+171	10	retain	No hidden material may steer a different sequence of base moves.		stuff doesn’t get to change what the base does.
+171	11	retain	Keep the count of five requirements so the later two-rule proof is checkable.		Now the five rules for the box and the tally.
+171	12	retain	The update rule is for the next position of the cup.		The box’s next position depends only on what the base is doing right now and
+171	13	retain	Keep its present position among the allowed inputs.		where the box is right now. “What the base is doing” means the state it’s in and,
+171	14	retain	For more than one instruction, identify the chosen move in addition to the base state.		when it has more than one move from there, the move it’s making, like the stamp
+171	15	retain	The WORK and STAMP buttons supply distinct possible decisions at one position.		and the WORK move on the board from chapter thirteen. Nothing else. No clock on
+171	16	retain	The wall clock and hidden dial may not supply an extra input.		the wall, no hidden dial, no outside hand. I’ll call that answering to the machine.
+171	17	revise	The one-instruction qualification deserves a test of its own.	Use the advancing finger for a single instruction, then show two different buttons from one state.	The proof behind this chapter is written for a machine with one next state from
+171	18	revise	“Same two lines” asks for faith in an unseen proof.	Put the instruction on the event card and give both cases explicitly.	each state. When a state has several moves, the same two lines go through word for
+171	19	retain	With alternative moves available, the event may depend on the move too.		word, with the event reading the move too.
+171	20	retain	The tally is required never to decrease.		The tally never goes down.
+171	21	retain	The rise incurs a minimum one-unit increment.		The step that turns the box up costs at least one. That’s the toll.
+171	22	retain	An allowed next move cannot undo an up cup.		Once up, the box stays up.
+171	23	retain	There must actually be a raise somewhere from an allowed start.		And some run, from a place the machine can start, actually turns it up. Otherwise
+171	24	revise	“Decoration” can be tested literally.	Glue a cup mouth up and check which promises that alone satisfies.	the box is decoration.
+171	25	retain	Define a prospective event using both position and particular instruction.		Here’s what follows. Pick a state of the base, and the move too when it has a
+171	26	revise	Not every real system has a down cup over every base position.	Query the supplied total update rule with down as its input.	choice, and ask the bigger machine what it would do there with the box down. Does
+171	27	retain	Whether that rule would produce up supplies a yes-or-no event value.		the box go up on the next step, or not? Call that answer the event. Since the box
+171	28	retain	Each card has one answer for a fixed base state and instruction.		answers only to the base, there’s one answer per base state, or per state and move,
+171	29	retain	No hidden component gets to change the card's answer.		and no hidden stuff can change it. Now take any actual moment. If the box is down,
+171	30	retain	When down the cup follows the event; when up persistence governs it.		the event is exactly what happens to it. If the box is up, it stays up, whatever the
+171	31	retain	Combine the two cases only after trying each separately.		event says. Put those together and the box’s next position is “already up, or the
+171	32	retain	The resulting “already up or event now” describes the next position.		event holds right now.” That’s the cup’s rule. The cup turns over the first time the
+171	33	retain	From a down start the first occurrence turns the cup for good.		event holds and never turns back.
+171	34	retain	Identify the two requirements the forward proof actually used.		Look at which rules that used: only two of the five. Answering to the machine,
+171	35	retain	The tally, payment and reachable-rise clauses are unnecessary for that direction.		and staying up. The tally, the toll, and the reachable turn played no part. A cup is
+171	36	retain	The result is about the visible cup over the declared base.		what you get from “answers only to the base” and “never comes back down,” all by
+171	37	revise	“By themselves” could be read as a characterization of the entire larger state space.	Leave the hidden drawer unconstrained in the conclusion.	themselves.
+171	38	retain	The construction in the opposite direction must meet the other three requirements too.		The other three rules matter for the other direction. Pick any base and any event
+171	39	retain	Choose an event reachable along an allowed base run.		the base can actually reach, build the cup on that event, and price each move that
+171	40	revise	Pricing “each move that can turn it” leaves already-up charges uncertain in this construction.	Add exactly one on an actual down-to-up turn, zero elsewhere.	can turn it at one and everything else at zero. Does it pass the five rules? The cup
+171	41	retain	Check the information rule, nondecreasing tally and unit toll on the constructed machine.		only looks at the base and itself, the tally only goes up, the turn costs one, the cup
+172	1	retain	Keep the running chapter title over the rest of the converse.		172   14 A box over any machine
+172	2	revise	Reaching some occurrence doesn't guarantee a fresh raise at that occurrence.	Stop the witness run at its first event after a down start.	stays up, and the run that reaches the event turns it. So every cup is a box like that
+172	3	retain	Keep the converse construction alongside the forward characterization.		too. Put the two directions together, and the boxes that answer only to the machine
+172	4	revise	“Nothing more and nothing less” falsely suggests no one may store anything else.	Allow a drawer of extra state while identifying the cup's update.	and never come down are exactly cups, nothing more and nothing less, over any
+172	5	retain	The type of calculation performed by the base played no role in the proof.		machine at all.
+172	6	retain	Taking the cup away should leave the roll sequence alone.		Imagine erasing the cup from the drawing after each roll. The next roll can
+172	7	retain	The person responsible for the history loses access to it when the cup is removed.		still go ahead, but how would the person checking your claim remember that a
+172	8	retain	The first six can still matter long after the die has moved on.		six had come earlier? That’s the same problem people ran into when trying to
+172	9	retain	Identify Abadi and Lamport together with the 1991 program-proof work.		prove programs correct. Martín Abadi and Leslie Lamport, in 1991, added “history
+172	10	retain	Explain what a history variable stores at the point of first naming it.		variables” to descriptions of systems, extra state that records what has happened
+172	11	retain	The extra entry does not steer the original process.		and never steers the system. A history variable that only ever turns on is the cup.
+172	12	retain	Credit the authors who studied a language for talking about earlier events.		And there’s a logic for talking about the past, set out by Orna Lichtenstein, Amir
+172	13	revise	“Once h” asks a beginner to interpret an unassigned letter.	Try “once a six” on the list 2, 6, 2.	Pnueli and Lenore Zuck, with an operator “once”: “once h” is true now exactly when
+172	14	retain	At the last entry, the condition concerns earlier steps as well as the current one.		h has been true at some point so far. A program watching a running system keeps
+172	15	retain	Keep the single bit and credit the people who built watchers using it.		“once h” in a single bit with exactly the cup’s rule, and Klaus Havelund and Grigore
+172	16	retain	Distinguish those watchers from the book's result in the other direction.		Roşu built watchers like that. What this chapter adds is the other direction: a box
+172	17	retain	The converse characterization concerns the continuing two-valued reading.		that answers to the machine and never comes down can’t be anything else.
+172	18	retain	The proof presumes a declared base without selecting one for the reader.		One thing about that argument cuts both ways: it never asks what the base is.
+172	19	retain	Designating extra components as base state changes the information available.		You decide that, by deciding what goes in the base and what goes in the extra stuff.
+172	20	revise	“Draw the line low” gives the reader no place to put a finger.	Try the same roll list with time-of-day values erased.	Draw the line low, with the base being only the machine’s own working state, and
+172	21	revise	“Draw it high” needs an actual item on the other side.	Write the time next to every roll.	“answers only to the base” is a real demand. Draw it high, put every table and every
+172	22	retain	The same cup update form works with either declared base.		rule into the base, and it’s easy to meet. The cup comes out the same either way. So
+172	23	retain	Keep the theorem's inability to determine what information the user ought to supply.		the argument holds wherever you draw the line, and that’s exactly why it can’t tell
+172	24	revise	“Where a record's meaning lives” risks turning a testable restriction into a metaphor.	Ask whether the time of the roll is readable from the chosen list.	you where a record’s meaning lives. The meaning lives in what the event looks at,
+172	25	retain	The meaning of a particular event depends on what the declared base shows.		and that’s in the base, by how you drew it. When you meet a real machine, ask it
+172	26	retain	Keep the invitation to identify the base before testing a real record.		first what it puts below the line.
+172	27	retain	The new heading introduces a concrete restriction on allowed base transitions.		14.3 A base that never merges
+172	28	revise	Two arrows meeting must be for the same instruction.	Hold that instruction fixed in the recovery experiment.	What about a base where no two arrows ever meet? Can it carry a cup?
+172	29	retain	Write the whole sequence of old cup positions to the growing strip.		It can, and you can see exactly what it pays. Keep every earlier position of the
+172	30	retain	Newest first lets the player recover the most recent old position directly.		cup on a strip that grows by one entry each step, newest first. Do two arrows ever
+172	31	retain	Prove absence of a merge by comparing two entire finishes.		meet in the whole machine now? No. Say two whole states land in the same place.
+172	32	revise	Equality of strips gives more than equality of the top entries.	Cover the first word to recover the previous strip too.	Then their strips are the same, so their old cup positions were the same. Their base
+172	33	retain	Recover the old base from the new base and the fixed instruction by injectivity.		parts were the same too, because the base never merges. So the two states were
+172	34	retain	All the components of the old state have now been recovered.		the same to begin with. But the strip gets longer every step, so the machine never
+172	35	retain	The strip length strictly increases whatever the cup or base does.		comes back to a state it’s been in. That’s the fresh-paper column from chapter two.
+172	36	retain	The growing strip recalls the stored trail in the point argument.		It’s also what the point in chapter zero kept inside itself, with the cup for the dot
+172	37	retain	Preserve the connection to finite-state counting and the lack of endless spare paper.		and the strip for the dots it closed over. And on a machine with finitely many states,
+172	38	retain	Count the already-up states and the new arrival for this very instruction.		there’s no fresh paper to be had, so a box that stays up can’t be turned on by a move
+172	39	retain	Two starts must then share a finish somewhere under this instruction.		where no two arrows ever meet. That’s the chairs, again.
+173	1	retain	The running head previews the clean-start section lower down.		14.4 The clean start   173
+173	2	revise	“Processes that talk” needs something the reader can recognize as a transaction.	Try arranging a purchase that has a cancellation stage.	People who study processes that talk to each other ran into the same thing from
+173	3	retain	Name Danos and Krivine once their rollback question has a job.		the other side. Vincent Danos and Jean Krivine, two computer scientists in Paris,
+173	4	retain	The 2004 work supplied the reversible process rules.		wanted to pin down what a transaction is. In 2004 they built a version of Robin
+173	5	revise	“Calculus of processes” assumes the reader already knows what a calculus does.	Explain that Milner's rules describe processes that communicate.	Milner’s calculus of processes where every step can be rolled back, and in 2005 they
+173	6	retain	The 2005 model then uses those rules to study transactions.		modeled a transaction in it as a process that wanders freely through everything that
+173	7	retain	Keep the contrast between acts that can be retraced and a declared commitment.		can be undone, until it does something declared impossible to undo: the commit.
+173	8	retain	The starting point of their question is a description that allows rollback.		They start from steps that all come undone and ask what has to be added before
+173	9	retain	Devon begins his examination with a visible box already specified.		anything sticks. This chapter starts from a box and asks what the step under it has
+173	10	retain	Keep his first thought that counting might force the commitment without declaration.		to be. Theirs is declared. I thought mine was forced by counting, since on a finite
+173	11	revise	“First turn ... makes two arrows meet” needs the finite-room restriction and a location.	Repeat the chair count and test it against the growing strip.	machine the first turn of the cup makes two arrows meet whatever anyone calls it.
+173	12	retain	The event is chosen even when the finite instruction has a forced merge.		That claim has a soft spot. I choose the event, and on a base that grows its history
+173	13	retain	With unbounded history, different old cups can survive in the strip.		forever, nothing merges at all, so there my staying up is declared too.
+173	14	retain	The clean-start heading identifies an assumption separate from the update rule.		14.4 The clean start
+173	15	revise	“Arrow of time” can wait until the player tries the wrong start.	Open on a list with no six and a cup set up beforehand.	There’s an arrow of time in this, and I should say where it came from, because I put
+173	16	retain	The previous guarantee depends on a down starting position.		it there by hand. The cup starts down. That’s the only reason a turned cup means
+173	17	retain	If a down cup becomes up, some earlier step was its first turn.		the event happened: it was down at the start, and only the event turns it. Turn the
+173	18	retain	Try an already-up cup on a list where no six ever occurs.		cup up before the first roll and it tells you nothing about the die. So the clean start is
+173	19	retain	Identify the special preparation before discussing its analogy in physics.		assumed. It’s a small version of what the philosopher David Albert, in 2000, named
+173	20	revise	Define low entropy with something more tangible than an assumed early universe.	Put loose counters in one corner of a box before scattering them.	the past hypothesis: an assumed low-entropy beginning of the universe, an idea that
+173	21	retain	Keep Boltzmann as historical background to Albert's name for the assumption.		goes back to Boltzmann. Several accounts of why records point to the past lean on
+173	22	retain	Statements reading news from the mark require the relevant start condition.		it. Every result in this book that reads a turned cup as news that the event happened
+173	23	retain	The structural cup rule itself also works on an initially up cup.		assumes a clean start and starts from there. The cup argument above doesn’t need
+173	24	retain	Retain the counterexample establishing the failure of deducing the event from that up cup.		it, and that’s exactly why, on its own, it can’t say the event happened.
+173	25	retain	Use the author's search for related accounts to ask where the preparation comes from.		When I went looking for who else had found the arrow hiding in the start, I got
+173	26	retain	Compare answers by the question each addresses.		five papers that read like five unrelated answers. They lined up once I asked each
+173	27	retain	Whether the cup begins down gives this comparison a specific starting point.		the same question: what does the cup being down at the start rest on? There are
+173	28	retain	One approach supplies an initial condition.		two places to put it. At the beginning, as a fact about how things started. Or in the
+173	29	retain	The other starts from a relation of cause and effect.		structure of what causes what.
+173	30	retain	Identify Wolpert with his 1992 account of memory preparation.		David Wolpert, a physicist, sorted memory systems in 1992, and one of his kinds
+173	31	retain	Explain preparation by a machine that begins in a particular state.		works only because it begins in a prepared state, set up by a process that runs one
+173	32	retain	Putting the cup down before the game shows what such a preparation might do.		way. That’s the cup put down by somebody before the game. Wolpert and Jens
+173	33	retain	Credit Wolpert and Kipper's 2024 treatment and identify Kipper's subject.		Kipper, a philosopher, put that sorting on firmer footing in 2024, and they say plainly
+173	34	retain	Keep the lack of a formal proof that this memory kind could remember only the past.		that they have no formal proof this kind can only remember the past. I trust them
+173	35	revise	Trust is better attached to the scope of what we can borrow from their work.	State which conclusion remains open there.	more for that sentence.
+173	36	retain	Name Ebtekar and Hutter with their 2024 model world.		Aram Ebtekar and Marcus Hutter built a toy world in 2024 where every step
+173	37	retain	Keep reversibility of its moves separate from the special beginning imposed.		can be reversed, imposed a clean start on it, and got records of the past and none
+173	38	retain	Their route reaches a temporal direction through its causal structure.		of the future. On their route, the clean start goes through cause and effect first,
+173	39	retain	Blanchard opens a comparison of starting assumptions across the page turn.		and the arrow comes out of that. Thomas Blanchard, a philosopher, got the same
+174	1	retain	The running head correctly locates the continuing clean-start discussion.		174   14 A box over any machine
+174	2	retain	Keep the separate 2024 argument from a condition on causation.		lopsidedness of knowing out of a condition on cause and effect, also in 2024. So he
+174	3	retain	Describe the relation between that starting point and Ebtekar and Hutter's model.		starts in the middle of Ebtekar and Hutter’s road. One is a toy world and the other
+174	4	retain	Identify the relationship as the narrator's reading of the two works.		is philosophy, and the fit between them is my reading.
+174	5	revise	“Two years before his paper ... from chapter six” makes readers retrieve a date they don't need.	Introduce Rovelli via the question about what a trace takes from its beginning.	And Carlo Rovelli, two years before his paper on the cost of choosing from chapter
+174	6	retain	Keep the 2022 date and Memory and Entropy title.		six, studied traces in a 2022 paper called “Memory and Entropy,” and concluded that
+174	7	retain	The special beginning matters to the later usefulness of the trace.		a memory turns a low-entropy start into information you can use. He’s at the first
+174	8	revise	“At the first place” expects the reader to remember a map they cannot see.	Compare Rovelli's use of the starting condition to the initially down cup.	place, and he says what the beginning gets spent on. Read next to the cup: that’s
+174	9	retain	The down starting position gives the turn its informative contrast.		the blank the record uses up. The cup can say yes once because it started at no.
+174	10	retain	Keep the direction built into the prescribed steps and starting state.		The step runs forward and the runs start clean, and anything built on those two
+174	11	retain	Even the strip that can grow without bound can be started empty.		can only hand the arrow back. Even the strip that grows forever starts empty, so it
+174	12	revise	“On the map” doesn't name the assumption shared by the examples.	Give the paper strip a first blank place to write.	leans on the same blank. On the map, this book sits at the first place, with Wolpert
+174	13	retain	The author's model obtains its direction from assumptions made in setting it up.		and Rovelli, and it sits there by assumption.
+174	14	retain	Deutsch and Marletto's framework asks which changes a device can bring about.		Constructor theory, David Deutsch and Chiara Marletto’s way of writing physics
+174	15	retain	Keep the timing question associated with that framework.		from chapter two, has a paper on time. It says that laws stated as which trans-
+174	16	revise	The statement about no mention of time needs a clear distinction between possible change and duration.	Ask how many seconds the list's three rolls took.	formations are possible can’t mention time at all, so duration has to come from a
+174	17	retain	Comparing the change to another system can supply a clock.		second system you count, a clock. This book is in that position by construction, since
+174	18	retain	Distinguish the base's step count from elapsed time on a wall clock.		the only time in it is the machine’s own steps. In the next section a hidden clock
+174	19	retain	Inclusion of wall-clock readings in the base determines whether they may affect the cup.		gets thrown out by the first rule. Read next to them, that rule says which system
+174	20	revise	“Which system is allowed to be the clock” could exclude a clock explicitly included in the base.	Let the observer include its readings as a declared part of the base.	is allowed to be the clock: the one being recorded. But their laws have no step in
+174	21	retain	The book supplies steps as part of its model.		them, and I put a step into the base by definition. So I’m in their position only at the
+174	22	retain	The counted steps are present before adding the record.		far end of their argument, where a clock already exists. The base is my clock, and I
+174	23	retain	Keep the admission that the calculation already assumes that much temporal structure.		assumed it.
+174	24	retain	Introduce a physical detector through the question how it can retain a signal.		Physicists have built this cup on paper in quantum mechanics too, and it behaves
+174	25	revise	“Behaves the way ... above says” overstates the connection between different models.	Describe individually how a chain and an environment support a physical trace.	the way the reversible base above says. The question that sorted them for me is
+174	26	retain	Hepp's 1972 question asks for measurement inside a quantum model.		where the cup puts what it forgets. Klaus Hepp, in 1972, wanted a measuring device
+174	27	retain	Keep the particle passing successive links in a chain.		inside quantum mechanics itself, and studied a particle passing down a long chain.
+174	28	retain	Define spin here by what its measurement along a chosen direction can report.		Each link carries a spin, a quantum property with two possible readings along a
+174	29	retain	The passing particle can change those readings one after another.		chosen direction. A passing particle can flip those readings one after another and
+174	30	retain	Credit the Coleman–Hepp model and identify Bell as the critic of the limiting argument.		leave a trail. That’s the measuring device in the Coleman-Hepp model. John Bell took
+174	31	retain	Exact definiteness here needs a limit and not just a long finite trial.		it apart in 1975: the record is exactly definite only in a limit that’s never reached, an
+174	32	revise	Don't identify an infinite quantum limit with the injective paper-strip proof.	Say what finite inspection cannot reach in the model.	endlessly long chain and an endless time. That’s the fresh-paper column—a history
+174	33	retain	Retain the difference between indefinitely extending a record and a finite completed observation.		that never ends.
+174	34	retain	Halliwell's detector has a two-state reading that responds to a particle.		Jonathan Halliwell used a two-state detector that flips once when a particle
+174	35	retain	The surrounding environment is essential in describing suppression of a return.		passes and is kept from flipping back by a large surrounding environment, and his
+174	36	retain	Keep the author's quoted “effectively irreversible” qualifier.		summary calls it “effectively irreversible.” I like that he puts the word “effectively”
+174	37	revise	The aside about who named the quark doesn't help operate the detector.	Introduce Gell-Mann and Hartle for their question about persistence.	right there where you can see it. And Murray Gell-Mann, who named the quark,
+174	38	retain	Credit both authors for the permanence-of-the-past expression.		and James Hartle gave the property a name: the permanence of the past, past
+174	39	retain	Explain the expression as alternatives remaining settled as a history continues.		alternatives that stay settled as the story goes on.
+175	1	retain	The header anticipates the pair of counterexamples.		14.5 Both rules do work   175
+175	2	retain	Retain Hepp's limiting chain and Halliwell's surroundings as distinct modeling assumptions.		Hepp’s chain had to be endless. Halliwell’s had to live in an environment. Mine
+175	3	revise	“Writes a unit” needs care since the toll is a floor in general.	Speak of the tally pricing the mark under the stated rule.	stays up, and the toll writes a unit on a tally. That’s fine in a model of computation,
+175	4	retain	The machine construction alone does not predict physical detector behavior.		and it’s exactly where this stops being physics.
+175	5	retain	Keep the heading about testing each requirement's role.		14.5 Both rules do work
+175	6	revise	“Should have two counterexamples” is no logical requirement.	Invite the reader to try breaking each promise in turn.	A result with two conditions should have two counterexamples, one for each con-
+175	7	revise	The examples do not exhaust every way an actual record can fail.	Say which of the two specific promises is removed in each trial.	dition dropped. It does, and they’re the two ways a record goes wrong in the
+175	8	remove	Completing “in the world” repeats the unsupported generalization.	End the introduction with a proposed game rather than a universal taxonomy.	world.
+175	9	retain	Keep the first trial a marker that flips at each step.		Drop “stays up.” Take a base that just counts, and a box that flips at every step:
+175	10	retain	Following the instruction perfectly need not keep the first YES.		up, down, up, down. It answers to the machine, but it doesn’t stay up, and it’s not
+175	11	retain	Connect the alternating marker to the earlier toggle.		a cup on any event. That’s the coin from chapter three, the toggle, working state
+175	12	retain	Retain the practical question of withdrawing a claim while remembering its history.		dressed up as a record. So how do you take something back? If a take-back has to
+175	13	revise	Revocation need not work the same way for all web certificates.	Give one example of an append-only public log.	stick, it’s a second cup, “withdrawn,” which is how lists of revoked web certificates
+175	14	revise	“You never delete the certificate” overstates the operation on the log.	Preserve its earlier entry and append the withdrawal.	actually work. You add an entry; you never delete the certificate. Alin Tomescu and
+175	15	retain	Credit Tomescu and coauthors with the 2019 work on add-only logs.		his coauthors built add-only lists like that for public logs in 2019, and a revocation
+175	16	retain	Keep the ability to see issuance and withdrawal and to couple two cups.		fits exactly, because it goes in once and stays. Two cups can also look at each other.
+175	17	revise	“Even roll” could mean an even-numbered turn or an even face.	Require an even face and try 3, 6, 4.	Try it with two cups where the second only turns on an even roll if the first is already
+175	18	retain	The first cup must already be up when the second evaluates its rule.		up, and you’ll see the second can never turn before the first. Each is still a cup; its
+175	19	retain	The second cup may observe the first without losing its own persistence.		event just gets to look at the other one.
+175	20	retain	For the second failure test preserve persistence and change the information source.		Drop “answers to the machine.” Take a base that counts, and a box that turns
+175	21	revise	“Fifth tick” assumes an origin for a clock that may start at any number.	Inspect the hidden count before each increment and trigger when it reads five.	up at the fifth tick of a hidden clock, whatever the base is doing. It stays up, but it
+175	22	revise	Not all timestamps violate the information condition.	Test two clocks with different hidden starting readings.	doesn’t answer to the machine. That’s a timestamp. A timestamp says when, not
+175	23	retain	An outside party may control a mark without revealing an event in the visible base.		what happened. A record switched by an outside party or a clock records that party
+175	24	retain	Use the same written list to make the clock a genuinely additional component.		or that clock, and leaves the computation out. Try it with the written-down die rolls:
+175	25	retain	The hidden tally alone supplies the trigger at five.		keep a second, hidden tally beside the list, and turn the cup when that tally reads
+175	26	retain	Advance tally and finger after examining their current readings.		five, then move both the tally and the finger. Start two runs at the same place on the
+175	27	retain	Start the two down cups at identical base positions with different hidden counts.		list with the cup down, but one with the hidden tally at five and one at zero. The
+175	28	retain	Different next readings contradict one visible update rule.		next cup positions disagree, although everything about the base agrees.
+175	29	retain	Try a second experiment coupling hidden and visible starting positions.		One more thing about the timestamp, because it’s sneakier than it looks. Start it
+175	30	retain	Both the finger and hidden count have matching increments.		in step with the base, hidden tally and finger together. Then, on every state its runs
+175	31	retain	On reachable synchronized starts their readings agree at every step.		actually reach, the hidden tally equals the position in the list, and the timestamp is
+175	32	retain	On those runs “position five” gives the same event as the hidden counter.		exactly the cup on “this is position five.” The first rule only throws it out because
+175	33	retain	The first rule in the theorem is imposed at all states in its declared state space.		the rule looks at every state, including the out-of-step ones no run from a clean start
+175	34	retain	Out-of-step states can violate it despite being unreachable from a synchronized start.		ever reaches. So here’s the honest version. A timestamp with its clock free to start
+175	35	retain	When either hidden start is allowed the disagreement is reachable.		anywhere fails even on the states its runs reach. Started in step, it’s a cup on the
+175	36	retain	Restricting to synchronized runs gives a rule for that restricted set.		runs it has.
+175	37	retain	The hidden clock gives a permanent mark that needn't report visible work.		The hidden clock gives us one way to stay up without recording what the machine
+175	38	retain	The toggle, conversely, follows a visible rule and can lose the mark.		did. The toggle gives us one way to follow the machine and then lose what happened.
+175	39	retain	Ask which information turned the cup and whether any later move can undo it.		To test a record, ask both questions. What turned it up? What keeps it up?
+176	1	retain	Keep the even-page running title over the three ways of reading the list.		176   14 A box over any machine
+176	2	revise	The title above the drawing is very pale.	Darken it and identify the orientation as the position after the entry is read.	T H E L I S T, R E A D O N E R O L L A S T E P
+176	3	retain	Keep the eight top-row rolls in the order used by the actual toggle sequence.		2       5       1       4      6       3        6   1
+176	4	retain	Toggle names the marker whose cup positions alternate under the first strip.		a toggle
+176	5	retain	The top marker flips even when two list entries could have matched.		flips at every step: answers to
+176	6	retain	The change from up to down in the top row demonstrates lost persistence.		the machine, doesn’t stay up
+176	7	retain	The second row repeats the visible list exactly for the hidden-counter trial.		2       5       1       4      6       3        6   1
+176	8	retain	The timestamp label belongs to the middle strip with the extra row of numbers.		a timestamp
+176	9	retain	The hidden count, rather than any die value, is the input to this turn.		turns when the hidden tally reads
+176	10	retain	The circled five triggers a lasting up cup in the middle row.		five: stays up, doesn’t answer
+176	11	revise	The extremely faint row contains essential evidence the other players lack.	Darken the count from 3 to 10 and identify the 5 under the roll of 1.	3       4       5       6      7       8        9   10   to the machine
+176	12	revise	“Started anywhere” leaves the actual initial count hard to find.	Label this hidden tally as starting at 3 here.	a hidden tally, started anywhere
+176	13	retain	The bottom row again uses the same eight entries for the actual event watcher.		2       5       1       4      6       3        6   1
+176	14	retain	Keep the recorded cup identified at the right of the bottom strip.		a record
+176	15	retain	The fifth column shows the first six that turns the bottom cup.		turns on the first six: answers
+176	16	retain	The seventh column's second six leaves the same lasting reading.		to the machine and stays up
+176	17	revise	“Trace ... down” is ambiguous about whether the cup is shown before or after the number.	State that each cup is shown just after its entry and compare the following column.	Trace the first six down the page. Then try another roll. Which box can come back down? Which needs to
+176	18	retain	Ask which extra count was unavailable from the die and which cup records just the six.		know a count you couldn’t read from the die? The last one only remembers that a six came.
+176	19	retain	Keep the change from the die strips to keeping track of an argument.		14.6 Arguing with cups
+176	20	revise	Debate theorists didn't literally build our cups.	Begin with an actual speaker claiming the coin is under cup one.	People who study arguments built the two-cup rule for debates. Give each speaker
+176	21	retain	Keep a separately recorded commitment for each claim a speaker makes.		a row of cups, one for every claim they’ve made. Everybody I read in this field is
+176	22	revise	“Everybody I read” gives readers no way to test the question of control.	Let one speaker show the other an empty table and try to withdraw the claim.	answering two questions about those cups: whose hand turns them, and can they
+176	23	retain	Preserve the questions who can change the record and whether withdrawal is possible.		come back down?
+176	24	retain	Identify Hamblin's profession and 1970 book when the two speakers need a rule.		In his 1970 book Fallacies, C. L. Hamblin, an Australian philosopher and logician,
+176	25	retain	His question concerns the changing commitments of each speaker.		asked what happens to each speaker’s commitments as an argument goes on. In one
+176	26	revise	“Store of what they're on the hook for” can be an actual object a beginner can follow.	Imagine a separate public sheet beside each speaker.	chapter each speaker has a store of what they’re on the hook for, and the rules of the
+176	27	retain	The debate rules determine what is entered after an assertion.		debate update it, not the speaker. That’s “answers to the machine,” for arguments.
+176	28	retain	Give Prakken's work in law and computing a role in which a speaker may withdraw.		The speaker’s hand is kept off the cup. Henry Prakken, who works on AI and law,
+176	29	revise	“Sticky” by itself doesn't tell me which withdrawal will fail.	Require a challenge first in the particular game described.	built debate games on stores like that and made the claims sticky. A claim can be
+176	30	retain	Keep the cost of withdrawal separate from the requirement for a challenge.		taken back only after it’s been challenged, and taking back has a cost. He also floats
+176	31	retain	Prakken's additional no-reassertion rule is a possibility, not universally required.		a rule that once a speaker takes a claim back, they can’t take it on again, which is a
+176	32	retain	Identify Krabbe through the difficulty of resolving an argument after withdrawal.		revocation that stays revoked. Erik Krabbe, an argumentation theorist, names the
+176	33	retain	Keep the tension between having an answerable claim and being able to retract it.		awkward part. Taking things back is frowned on, and yet settling a dispute takes
+176	34	revise	“A store that never gives can't settle anything” sounds universal for any two speakers.	Try one dispute on which neither speaker can give up a claim or doubt.	somebody taking back a doubt. A store that never gives can’t settle anything, and a
+176	35	revise	“Answers Krabbe” claims more than a two-bit record has shown.	Ask what two cups can retain about this particular withdrawal.	store that gives whenever asked isn’t a store. This book answers Krabbe with a price.
+176	36	retain	Under the toll the withdrawn cup, like the issued cup, must pay for its turn.		A take-back is a second cup, “withdrawn,” and turning it costs at least one like any
+177	1	retain	The running head names the changing-mind section below the debate example.		14.7 A box that can change its mind   177
+177	2	retain	Preserve the difference between a price floor and Prakken's challenge requirement.		other turn. Where mine gives is Prakken’s first condition, because nothing in my
+177	3	retain	The second cup can depend on the base and the first cup's state.		cup asks why the second cup turned. Its event can look at the base and the first cup,
+177	4	retain	The first cup by itself does not require a challenge before retraction.		and nothing requires a challenge.
+177	5	revise	“Something that looks a lot like earning” leaves a new theory without a problem.	Ask what earns a place on the accepted list and draw three named cards.	The same field has something that looks a lot like earning. In Phan Minh Dung’s
+177	6	retain	Introduce Dung's 1995 work through a directed attack from A to B.		1995 setup, arguments attack each other, and the most careful way of accepting
+177	7	retain	Begin by accepting unattacked arguments, then consider which attacks are answered.		them starts from the arguments nobody attacks and keeps adding the ones they
+177	8	revise	An accepted batch needn't have just one argument.	Work the chain A attacks B attacks C one addition at a time and state the all-attackers rule.	defend. Things go in and never come out: a row of cups turned one at a time.
+177	9	retain	Credit Baroni, Giacomin and Caminada for work on strong defense.		Pietro Baroni and Massimiliano Giacomin, and then Martin Caminada, worked out
+177	10	retain	Show what support without circular dependence means by following C's defense back to A.		a stronger version where every accepted argument is defended by others that don’t
+177	11	revise	“Earned claim” risks confusing defense in a graph with truth.	Ask what A's being unattacked actually establishes.	lean back on it, so the support bottoms out. That’s an earned claim, in argument
+177	12	retain	Unattacked arguments enter the initial stage because there are no incoming attacks to answer.		form. Notice the bottom, though: an argument nobody attacks gets in on a check
+177	13	revise	The no-incoming-arrow check can fail for a different graph.	Add an arrow from B to A and repeat the actual test.	that can’t fail, and chapter eight says a check that can’t fail establishes nothing. Turn
+177	14	retain	Turn that distinction back on the author's own rule for accepting an event.		that on my own cups, because it lands. My first turn needs only that the event holds,
+177	15	retain	Keep price separate from a truth check of the claim on the card.		and I charge one for it, and a charge isn’t a check. So my earned records bottom
+177	16	revise	Equating the foundations of both theories exceeds what the example demonstrates.	Compare the evidence of a graph property with the evidence of a paid machine event.	out the same way Dung’s do, in something let in without an argument. The one
+177	17	revise	“The one difference” overstates the comparison of the two constructions.	End with the further information required to believe A.	difference is that mine pays to get in.
+177	18	retain	The new heading permits a marker to change after its first YES.		14.7 A box that can change its mind
+177	19	revise	“Somebody else's subject” sends a beginner away before they've tried the move.	Give the movable cup a job as a current guess.	A box that’s allowed to change its mind isn’t lawless. It’s somebody else’s subject.
+177	20	retain	Keep the count of allowed changes as the object of study.		Count how many times the cup may be turned. Once, from down to up, is the cup.
+177	21	retain	Allowing corrections changes what the current cup certifies.		More than once and you’re somewhere else, and the people who went there sorted
+177	22	retain	The duration of the game matters when the final guess may never be announced.		it by how many turns are allowed, and by how long the game runs.
+177	23	retain	Introduce Putnam and Gold with their professions and the shared 1965 question.		The philosopher Hilary Putnam and the computer scientist E. Mark Gold, in
+177	24	retain	Retain the separate papers and the idea of answering by revising guesses.		back-to-back papers in 1965, looked at questions a machine answers by guessing
+177	25	retain	The eventual answer is the value the guesses ultimately take for good.		and revising, where the answer is whatever the guesses finally settle on. Putnam’s
+177	26	revise	“You're never sure” sounds like a claim about every particular algorithm and input.	Try a procedure promising only eventual correctness.	paper says outright that you’re never sure you’ve got the right answer. What kind of
+177	27	retain	Use the cup's present position as the current provisional guess.		answer can’t you ever be sure you have? Picture it with the cup. Its position at any
+177	28	retain	One hundred identical guesses still allow a change on the next tick under that promise.		moment is the current guess, the answer is where it ends up, and nobody watching
+177	29	retain	Introduce Ershov at the point where we ask how many corrections are allowed.		can tell when it’s done moving. Yuri Ershov, a logician in Novosibirsk, sorted those
+177	30	retain	Credit Downey and coauthors' description of the 1968 hierarchy.		in 1968 by how many changes they’re allowed; that’s how Rod Downey and three
+177	31	retain	Keep the special restriction to a single NO-to-YES change starting down.		coauthors describe his ladder. Allow one change, from no to yes, and you get exactly
+177	32	retain	State the correspondence with program-listable sets and give both directions.		the sets a program can list, the bottom rung. You can check that one yourself, both
+177	33	retain	If a listing program is given, wait for this number to be listed.		ways. If a program lists the set, guess no for every number and switch to yes when
+177	34	retain	Only change that number's guess when its first appearance warrants YES.		the number shows up on the list. Going back, if every guess flips at most once, from
+177	35	revise	“Run all ... side by side” asks for infinitely many simultaneous actions.	In round n run finitely many more copies, one step per copy.	no to yes, run all the guessing side by side and write a number down the moment
+177	36	retain	Print a number only at its first YES; explain why every member eventually gets enough turns.		its guess says yes.
+177	37	retain	Revisit Putnam's question about recognizing a correct value while the machine runs.		Now put Putnam’s worry on the cup, because it lands. On the bottom rung, a yes
+177	38	revise	A current NO can settle the question for a known finished list.	Explicitly distinguish “so far,” an open-ended continuation, and a visible finish.	is final the moment it shows up, and a no never is, since down means “not yet.” A
+177	39	retain	Keep the positive witness of an event that has already occurred.		single cup can establish that something happened, and can never establish that it
+178	1	retain	The running chapter name separates the two uses of time on this leaf.		178   14 A box over any machine
+178	2	revise	“Didn't” is even correct for the observed past when the clean cup is down.	Ask whether it will ever happen on any continuation and give two possible continuations.	didn’t. A final no would take a second cup, turned by finding a reason, and that’s the
+178	3	revise	A second cup only helps with a justified rule for when to turn it.	Give the visitor the agreed twenty-roll finish or an independently warranted finish mark.	two cups again. That’s what the bottom rung costs. This book stays on the bottom
+178	4	remove	“This book stays on the bottom rung” could wrongly restrict the whole machine's computing power.	Limit this correspondence to the one-change reading being studied.	rung.
+178	5	retain	The top caption associates the circled first 6 with the upward cup.		the first six turns the cup over
+178	6	retain	The top list has its first 6 in fifth place and another 6 later.		2     5   1   4   6     3   6    1
+178	7	retain	The up cup establishes a past occurrence under a clean start.		a yes is final
+178	8	retain	The lower strip contains no 6 among the eight entries shown; the remainder is rolled up.		3     1   5   2   4     4   1    2           not read yet
+178	9	retain	Down certifies no six so far on that strip.		down means “not yet”
+178	10	retain	The lower finger marks how far the reader has actually looked.		the finger
+178	11	revise	The old caption makes an unrestricted impossibility claim even for a list known to have ended.	Distinguish the visible prefix from what could be under the roll of paper.	A single cup can establish that something happened, and can never establish that it didn’t.
+178	12	retain	The list beginning 1, 2, 3 supplies a concrete infinite sequence of stages.		Put a new number on a list at each tick: first 1, then 2, then 3. Which tick wrote
+178	13	retain	No ordinary finite tick produces all the positive whole numbers.		the last number? There wasn’t one. Mathematicians can still ask for a list at a new
+178	14	retain	A later mathematical stage needs a rule for what to do there.		stage, after all those ticks. They have to say what goes on it. One rule is to gather
+178	15	retain	Taking the union includes every earlier entry when entries persist.		everything that ever went on the earlier lists. Under that rule our new list holds
+178	16	retain	The resulting list contains every positive integer. Name the new stage a limit.		every positive whole number. That new stage is called a limit. Wayne Richter and
+178	17	retain	Credit Richter and Aczel when the monotone case is already in view.		Peter Aczel studied definitions that grow this way. The cup fits because a yes, once
+178	18	retain	With removals allowed one may keep entries eventually present at every later stage.		added, never comes off. Let it take things back and keep only what stays put from
+178	19	retain	Keep Burgess's term for these definitions where its limit rule can be inspected.		some stage on, and you have what John Burgess called quasi-inductive definitions.
+178	20	retain	Credit Kripke's earlier staged approach to truth and place it in 1975.		He met them in theories of truth that grew up beside Saul Kripke’s 1975 theory
+178	21	retain	Reintroduce Hamkins through the earlier chapter and supply Lewis's credit.		of truth built up in stages. And Joel Hamkins, the same set theorist as in chapter
+178	22	revise	“Past endless time” could be mistaken for an instruction on Turing's ordinary machine.	Identify the added limit stage in Hamkins and Lewis's model.	one, and Andy Lewis let a Turing machine keep running past endless time. At each
+178	23	retain	Give both cases for a tape square at that limit.		limit, a square keeps its value if it settled, and reads 1 if it kept flipping forever.
+178	24	revise	“Favorite trick” attributes a preference and leaves the flag reset unspecified.	Pulse the flag at each change and put it back to 0.	Their favorite trick is the toggle. Flash a flag every time a guess changes, and at the
+178	25	retain	Prove the distinction by comparing finitely many flashes with endlessly many flashes.		limit the flag is on exactly when the guess changed endlessly often. Past infinity, the
+178	26	retain	The single lasting cup would only detect the first flash.		toggle is the clever one, because a cup can only tell you a thing happened at least
+178	27	retain	At ordinary finite times no observer can yet read the value supplied by the limit rule.		once. I threw the toggle out anyway, and I’d do it again, because before the limit its
+178	28	retain	Keep the distinction between mathematical extension and waiting through a finite list.		reading can’t be leaned on, and nobody using a real machine gets to wait for a limit.
+178	29	retain	Return to ordinary computation before introducing Wang's 1957 machine.		One fact about finite time belongs beside that. Hao Wang, in 1957, described a
+178	30	retain	The tape can be marked but a written mark cannot be erased.		machine whose only write is to mark a square and which can never erase one, and it
+178	31	retain	Retain the equivalence of computable functions for the mark-only model with unbounded space.		computes everything a Turing machine does. Turing had kept half his tape that way
+178	32	retain	Turing's alternating squares gave answer digits and working notes different roles.		in 1936. The digits of the answer went on every other square, and only the rough
+178	33	retain	Preserve the quoted erasure rule on the rough-work squares and the need for fresh space.		notes between them were “liable to erasure.” That takes an endless tape, since each
+179	1	retain	The running title previews the freedom to choose two different things.		14.8 One shape, two choices nobody forces   179
+179	2	retain	Each new permanent tape mark consumes space that can be supplied elsewhere.		mark goes on a square nobody marked before, which is fresh paper again. What
+179	3	retain	The local price of raising a particular bit is distinct from the ability to do other work on the tape.		this book prices is a box raised by a step that has to work whether or not the box is
+179	4	retain	The already-up case is the other case of the cup update, previously proved separately.		already up.
+179	5	retain	Keep the heading that separates the two choices from the common update pattern.		14.8 One shape, two choices nobody forces
+179	6	revise	“One way” might mean a reading, a price, a machine or a unique tally.	Start with one fixed run and a price for each move.	“There’s only one way to carry a record” packs three different claims into one
+179	7	retain	Retain the invitation to test the distinct uniqueness claims separately.		sentence, so take them apart.
+179	8	retain	Fix the price list before asking whether the resulting totals are determined.		Given the toll and a fixed price list, is there only one way to keep the books?
+179	9	revise	Uniqueness also requires the same starting value.	Start two honest tallies at zero and follow one run to any reachable state.	Yes, on every state you can reach: that’s chapter eleven’s one honest count, and it
+179	10	retain	The equality argument assumes prices already agreed upon.		assumes the price list.
+179	11	retain	Keep the visible cup unchanged while testing whether charges can differ.		Is every box over a base the same machine, charges and all? Let’s try changing
+179	12	retain	The construction can add a second counter to any machine already satisfying the rules.		the price while keeping the box. Take any box over any base, and give it a new tally
+179	13	retain	The extra tally adds precisely the old charge plus one at every step.		that adds each step’s old cost plus one more, whatever the step is. Walk the five
+179	14	retain	No change in cup information or tally monotonicity is required.		rules. The box still answers only to the base and itself. The tally still only goes up.
+179	15	retain	The new raise costs at least one because the old one did.		The turn still costs at least one; the toll is a floor and a surcharge only raises it. The
+179	16	retain	Persistence and the reachable witness are inherited by the new machine.		box still stays up, and the same run still turns it. So the surcharged machine passes,
+179	17	revise	“Charge one for every roll” could mean replacing the original price instead of adding a surcharge.	Write the two charge sequences on 2,5,6,2.	but it isn’t the one you started with. Do it with the cup and the die: charge one for
+179	18	retain	The same third entry is still the first six in both runs.		every roll, six or not. The cup turns on the same roll as before. You’ve changed the
+179	19	retain	Keep the surcharge account distinct from the event that causes a lasting record.		cost and nothing about the record. A machine that charges for running time passes,
+179	20	retain	The games therefore have different totals on identical inputs.		but it isn’t the one that doesn’t.
+179	21	retain	Ask who chose the event the cup is supposed to remember.		And the second choice nobody forces, the one that still surprises me: which event
+179	22	retain	The five rules require some actual permitted occurrence of the event.		is the record? Nothing in the five rules picks it, beyond the demand that some run
+179	23	retain	Reachability must be checked against allowed starts and lists.		reach it. You saw that above. For any event the base can reach, the cup on that event,
+179	24	retain	One first-one watcher and one first-six watcher can each spend a penny at their actual rise.		priced at one, passes. Do it with the die. One cup turns on the first six. Another
+179	25	revise	“Roll a one first” doesn't line up with the drawing's initial 2 and 5.	Use the drawing's 2,5,1,4 in the prose too.	turns on the first one. Both pass. Roll a one first, and until a six shows up, the
+179	26	revise	The two watchers answer different questions about a single history.	Explicitly name both questions before asking who should say yes.	two cups disagree about whether anything has happened. So which permanent box
+179	27	retain	The definition alone cannot choose which event merits the name record.		counts as “the record” is a second thing nobody forces on you. The price list is one
+179	28	retain	Distinguish changing the rule for price from changing the watched event.		free choice and the event is the other, and that second one is what a later chapter is
+179	29	retain	If a pass is the desired event, specify which check could produce it.		about: what, if anything, makes “a check passed” the event worth recording.
+179	30	retain	The circled third entry 1 turns the first-one cup.		the first one turns this cup over
+179	31	retain	All four entries precede the pointed-to unread paper. None is a 6.		2    5    1    4           no six yet
+179	32	revise	“Something happened” and “nothing yet” are ambiguous at a glance.	Label each cup with the actual question about 1 or 6 and its answer.	the finger            the cup on the first one:    the cup on the first six:
+179	33	revise	The down cup is also in a run where things have happened.	Put “not yet” immediately under the question about 6.	something happened               nothing yet
+179	34	retain	Both cups can satisfy the five rules over the same base and allowed lists.		Two cups over one list, both inside the rules. After a one and before a six, they disagree about whether
+179	35	revise	“Anything has happened” suggests mutually contradictory claims about one event.	Ask the reader to point to each cup's signal in the four entries.	anything has happened.
+180	1	retain	The even-page running title stays with the last chapter experiment.		180   14 A box over any machine
+180	2	revise	“Let the cup wobble” doesn't say what selects the outcome.	Have a coin toss determine whether the down cup turns.	Now let the cup wobble. Say whatever turns it over sometimes does and some-
+180	3	retain	The question is whether a price determines the probabilities.		times doesn’t, with chances you could write on a card. Does fixing the price list fix
+180	4	retain	Keep possible outcomes and charges fixed while varying their chances.		the chances? No: two cups with the same possible moves and the same charges,
+180	5	revise	“Pass the same rules” conflates probabilistic evolution with the preceding deterministic rule.	Point out that the previous three inputs alone no longer fix the next cup.	one turning with a fair coin and one with a two-to-one coin, pass the same rules
+180	6	retain	On the old visible base a down cup now has two possible next positions.		and aren’t the same. And a cup that, from down, can either stay down or go up,
+180	7	revise	“Isn't a cup on any one event at all” depends on which inputs one can observe.	Include the toss in the watched inputs and recover the ordinary heads event.	depending on chance, isn’t a cup on any one event at all.
+180	8	retain	Ask whether the visible cup rule fixes the set of hidden states.		And is there one set of states, up to renaming, that every box machine has to
+180	9	retain	An unobserved drawer can vary without changing the rule of the cup.		have? No, because the bigger machine can carry any hidden stuff it likes.
+180	10	retain	The closing heading asks what the freedom of choosing the base actually bought.		14.9 What leaving the base open buys
+180	11	retain	Keep the author's return to the question about his own chosen board.		So here’s the answer to the suspicion I started with. The box isn’t special pleading
+180	12	retain	An arbitrary original machine can supply the base and visible instruction.		for one board. Over any machine that steps, a box that answers to the machine and
+180	13	retain	Under both information and persistence assumptions the reading has a cup rule.		never comes down is a cup on some event, and the argument doesn’t care what the
+180	14	retain	The theorem does not rely on a particular task the original machine performs.		machine is. What a particular machine adds on top of the cup is a price list and an
+180	15	retain	The price and the event remain choices within the stated constraints.		event, and both are choices. The surcharged cup shows the first, because the price
+180	16	retain	The surcharge changes what is paid while the visible turn remains the same.		can change and the record doesn’t notice. The two cups on one die show the second,
+180	17	retain	The two cups use different qualifying events over one roll list.		because the rules are happy with either event. That’s also why the chairs in chapter
+180	18	revise	Saying “they force two arrows to meet in whatever stays” omits a new raise and finite room.	Require a finite YES room and an actual raising instruction for the chair conclusion.	two never needed the word “check”: they force two arrows to meet in whatever
+180	19	retain	The counting proof does not need a particular interpretation of the event.		stays.
+180	20	retain	Keep the link to records with more than two possible readings.		And chapter five already showed what happens when a box has more than two
+180	21	retain	For multiple lasting marks one may follow each individual yes/no threshold.		positions that climb in an order: it’s a row of cups, one for each line, each one a cup
+180	22	retain	Other existing marks may contribute to a cup's event. Covering them leads to the next chapter.		like this one, where each cup’s event may look at where the row already is.
 181	1	pending			CHAPTER 15
 181	2	pending			The machine with the record
 181	3	pending			dropped

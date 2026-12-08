@@ -1,4 +1,4 @@
-\begin{thfigure}{Two cups over one list, both inside the rules. After a one and before a six, they disagree about whether anything has happened.}
+\begin{thfigure}{The finger has passed four entries. You can point to the 1 that turned the left cup. Have any of those four entries given the right cup its signal?}
 \begin{tikzpicture}[x=1cm,y=1cm]
   % a cup, engraved: \cupdown{x}{y} stands upside down, \cupup{x}{y} right side up
   \def\cupbody#1#2{% bottom half-width, top half-width
@@ -53,7 +53,7 @@
   \thring[th red]{2.5*\cw}{0.65}{0.26}
   \thline[th red,th tip]{(2.5*\cw,0.94) .. controls (1.9,2.5) and (4.6,2.6) .. (5.6,1.62)}
   \node[th label] at (3.35,2.62) {the first one turns this cup over};
-  \node[th label,anchor=north,align=center] at (5.9,-0.13) {the cup on the first one:\\something happened};
-  \node[th label,anchor=north,align=center] at (9.6,-0.13) {the cup on the first six:\\nothing yet};
+  \node[th label,anchor=north,align=center] at (5.9,-0.13) {first 1?\\yes};
+  \node[th label,anchor=north,align=center] at (9.6,-0.13) {first 6?\\not yet};
 \end{tikzpicture}
 \end{thfigure}
