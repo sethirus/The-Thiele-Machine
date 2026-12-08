@@ -8115,134 +8115,134 @@ page	line	decision	reading	revision	original
 258	22	retain	The ambiguous box has both positive conditional uncertainty and positive probability.		find a spot holding more than they brought, so their shares are more than zero. A
 258	23	revise	Positive heat must stay conditional on the thermal model.	Carry the symmetric memory and positive-temperature assumptions to the concluding sentence.	positive number of bits, handed to a heat bath at a positive temperature, is positive
 258	24	revise	Heat alone hides the absence of a uniform positive bound across uneven preparations.	Make one starting card rarer and watch the separate lower bounds tend to zero.	heat.
-258	25	pending			20.9 Three roads, two strengths
-258	26	pending			There are three ways to charge for forgetting, and they come in two strengths. The
-258	27	pending			first charges the bits a move removes, on every spread; that’s entropy pricing. The
-258	28	pending			second, the one chapter three used, charges at least as many units as the halvings
-258	29	pending			in a move’s biggest landing pile; that’s the halving rule. Those two are the same
-258	30	pending			rule. Why? The most bits a move can remove, on any spread, is log2 of its biggest
-258	31	pending			pile, because once you know which pile you landed in, the starts left to tell apart are
-258	32	pending			at most that many. And the even spread on that biggest pile removes exactly that
-258	33	pending			much. So a price that covers every spread covers the biggest pile, and a price that
-258	34	pending			covers the biggest pile covers every spread.
-258	35	pending			The third road is Bennett’s rule from chapter three, at least one whenever any
-258	36	pending			two arrows meet. That’s the halving rule looked at through two starts only. If two
-258	37	pending			starts land apart nothing’s lost, and if they land together, a pile of two asks for one
-258	38	pending			halving. So it’s weaker. Try eight equally likely cards all sent to one box, and three
-258	39	pending			bits are lost. A charge of one passes Bennett’s rule and fails the other two, which ask
-259	1	pending			20.10 The coin under the cup   259
-259	2	pending			for three. All three give the toll on a permanent raise; only the stronger two give
-259	3	pending			the size of the squeeze.
-259	4	pending			first halving
-259	5	pending			second
-259	6	pending			third                            eight cards, each one chance in eight
-259	7	pending			A        B       C       D     E      F      G     H                              ASKS    A CHARGE
-259	8	pending			FOR     OF ONE
-259	9	pending			entropy pricing   three
-259	10	pending			the halving rule three
-259	11	pending			Bennett’s rule     one
-259	12	pending			could have been any of the eight:
-259	13	pending			three halvings, three bits, lost
-259	14	pending			Eight cards into one box lose three bits. A charge of one passes Bennett’s rule and fails the other two.
-259	15	pending			20.10 The coin under the cup
-259	16	pending			Now the case where the floor is zero. Toss a fair coin under a cup without looking at
-259	17	pending			how it landed, and let the rule be: set it heads up. You might have had tails; now
-259	18	pending			you have heads; one bit of what you didn’t know is gone, and that’s the bit Landauer
-259	19	pending			charges for. Now lift the cup, see heads, put the cup back, and apply the rule again.
-259	20	pending			Nothing you didn’t know changed, and no bit was lost. And the assumption, applied
-259	21	pending			to a state you already knew, asks for nothing: a known state is a spread with all its
-259	22	pending			chance on one state, which holds no bits before or after, so the assumption reads
-259	23	pending			“heat at least zero.” It sets no positive floor.
-260	1	pending			260   20 Heat
-260	2	pending			put it back, and
-260	3	pending			set it heads up         lift it and look                 set it heads up again
-260	4	pending			?                        H                          H                       H
-260	5	pending			tossed unseen                heads                     seen: heads                heads
-260	6	pending			heads or tails?           one bit gone                                    no bit gone, no floor
-260	7	pending			Set an unseen coin heads up and one bit of what you didn’t know is gone. Look first, and the same rule
-260	8	pending			removes nothing.
-260	9	pending			A real stamping device run on a known-blank sheet may still cost something
-260	10	pending			because it runs in finite time; how much depends on how it’s built, how it’s driven
-260	11	pending			and how fast it goes. The assumption sets no positive floor there. The floor comes
-260	12	pending			from what you didn’t know. If you lifted the cup after an uncertain toss, you made a
-260	13	pending			record that’s tied up with the coin, and resetting that record has to be counted with
-260	14	pending			that tie. If the coin was handed to you heads up for certain, there was no uncertain
-260	15	pending			toss to record. Those are different preparations.
-260	16	pending			This is the general form of Landauer’s principle, worked out by Owen Maroney,
-260	17	pending			in a paper he wrote at the Perimeter Institute in Canada, and by Sagawa. Landauer
-260	18	pending			himself had the seed of it in 1961. Try resetting a row that’s already all ONE. There’s
-260	19	pending			nothing to do, he wrote, so no entropy changes and no heat is given off. Now start
-260	20	pending			from a row known to be all ZERO and turn it to ONE. Here something changed, but
-260	21	pending			there was no uncertainty in either row. Again the entropy change is zero.
-260	22	pending			Notice that the toll still charges the known-state stamp one unit, because the
-260	23	pending			toll is a rule about the move, and the move doesn’t know what the watcher knows.
-260	24	pending			That’s the worst-case gap from the start of the chapter, and it’s the price of having a
-260	25	pending			rule a machine can follow without asking who’s watching.
-260	26	pending			The physics of all this has a standard review, Juan Parrondo, Jordan Horowitz and
-260	27	pending			Takahiro Sagawa’s “Thermodynamics of information,” which puts Landauer’s bound,
-260	28	pending			its general form and the costs of measuring and acting on what you measured side
-260	29	pending			by side. Think of building one eraser for a drawer where nearly every switch comes
-260	30	pending			in down, then moving that eraser to a drawer where up and down come in equally
-260	31	pending			often. The hardware stayed the same. Did its bill? Artemy Kolchinsky and David
-260	32	pending			Wolpert showed that a fixed process built to waste as little as possible on one spread
-260	33	pending			over its states pays extra when it runs on another. The extra is how much closer the
-260	34	pending			process brings the two spreads together, measured in relative entropy, a standard
-261	1	pending			20.10 The coin under the cup   261
-261	2	pending			measure of how far one spread is from another. They called it the dissipation due to
-261	3	pending			an incorrect prior, and Wolpert and Kolchinsky later gave it the name it goes by now,
-261	4	pending			mismatch cost.
-261	5	pending			Under their conditions, their formula says which input pays: the one the device’s
-261	6	pending			own best spread gave the least chance. A device can make one input cheap only by
-261	7	pending			making another dear. That’s the worst-case gap again, priced for an actual spread,
-261	8	pending			where the toll prices the move.
-261	9	pending			In that later paper they priced a circuit too. A gate that sees only its own inputs
-261	10	pending			can’t use what the rest of the circuit holds about them, and whatever tie between the
-261	11	pending			two it destroys comes out as heat it can’t avoid. They call the total over the gates the
-261	12	pending			circuit Landauer loss, and the wires add nothing to it. Alexander Boyd, Dibyendu
-261	13	pending			Mandal and James Crutchfield found the same for any device run as parts that work
-261	14	pending			apart, and called it “a thermodynamic cost above and beyond the Landauer bound
-261	15	pending			for modular operations.” So connecting parts has a price in heat, and it lands where
-261	16	pending			a part merges what it can’t see the rest of. Both are averages over a spread of inputs,
-261	17	pending			like the mismatch cost.
-261	18	pending			There’s a second piece of fine print, about who works the controls. Lower this
-261	19	pending			barrier, tilt that well, raise the barrier again: those operations have a timing and a
-261	20	pending			physical build, and counting bits prices neither. Paul Riechers and three coauthors
-261	21	pending			analyzed memories held behind barriers under controls that are the same played
-261	22	pending			forwards or backwards. A symmetric clock pulse can be like that; an arbitrary one
-261	23	pending			needn’t be. They call a transition nonreciprocal when the operation, done twice,
-261	24	pending			doesn’t bring the state back to where it started. In their setting, as the allowed error
-261	25	pending			shrinks, the least work picks up an extra term. It grows like kT times the log of one
-261	26	pending			over the error, times the chance that the memory sits in a state whose transition
-261	27	pending			is nonreciprocal. A permanent raise is nonreciprocal at the no-state, since doing it
-261	28	pending			twice can’t bring it back to no. So a known input there can face extra work in their
-261	29	pending			setting, even though it holds no bits. A three-state cycle, which merges nothing, is
-261	30	pending			nonreciprocal too. So the extra work is about the allowed controls as well as the
-261	31	pending			arrows.
-261	32	pending			One more limit, about which states collide. Chapter two guarantees two arrows
-261	33	pending			meet among the yes-states together with the one coming in. It doesn’t guarantee
-261	34	pending			that the one coming in is one of the two. Take four states with only the first reading
-261	35	pending			no, and a move that sends the first to the second, the second to the third, and leaves
-261	36	pending			the third and fourth where they are. The second and third land together on the third,
-261	37	pending			and the first shares with nobody. So for a spread with all its chance on no-states,
-261	38	pending			this counting alone forces no loss. The toll on the move still follows from Bennett’s
-261	39	pending			rule, because that rule charges the move for any two arrows meeting, not only the
-261	40	pending			newcomer’s.
-262	1	pending			262   20 Heat
-262	2	pending			two arrows meet here            stays
-262	3	pending			lands alone
-262	4	pending			FIRST                 SECOND               THIRD             F O U RT H
-262	5	pending			reads no               reads yes           reads yes          reads yes
-262	6	pending			Only the first state reads no. The second’s and the third’s arrows meet, and the newcomer’s lands alone.
-262	7	pending			So here’s what the counting and the assumption give together. A permanent raise
-262	8	pending			has two starting states that land on one. Prepare those two with equal chances, and
-262	9	pending			the raise removes one bit. On the assumption, a device carrying it out gives off at
-262	10	pending			least kT ln 2 of heat, on average, for every bit it actually removes, and in a warm
-262	11	pending			bath that comes as close to one bit as you like. That’s a worst-case preparation, not
-262	12	pending			a charge on every run. A known start gets no floor from the assumption. A fixed
-262	13	pending			device that merges K inputs produces at least k ln K of entropy on one of them.
-262	14	pending			And the ledger charges the merging move whatever the preparation, because my
-262	15	pending			rule says so. The counting proves a collision; the preparation decides how much
-262	16	pending			uncertainty is removed; and the physics connects that to heat.
+258	25	retain	The heading raises a comparison among three price tests.		20.9 Three roads, two strengths
+258	26	revise	Three ways and two strengths gives the verdict before we have a price to test.	Start with eight labeled cards and an actual bill of one.	There are three ways to charge for forgetting, and they come in two strengths. The
+258	27	retain	The first demand covers information lost under every allowed preparation.		first charges the bits a move removes, on every spread; that’s entropy pricing. The
+258	28	retain	The second counts halvings needed by the largest landing pile.		second, the one chapter three used, charges at least as many units as the halvings
+258	29	retain	The two tests impose equivalent requirements on a preparation-independent price.		in a move’s biggest landing pile; that’s the halving rule. Those two are the same
+258	30	retain	The greatest possible loss depends on the largest number of starts with a common finish.		rule. Why? The most bits a move can remove, on any spread, is log2 of its biggest
+258	31	retain	Knowing the landing pile bounds the number of candidates that remain.		pile, because once you know which pile you landed in, the starts left to tell apart are
+258	32	retain	The uniform preparation supported on the largest pile attains the stated maximum.		at most that many. And the even spread on that biggest pile removes exactly that
+258	33	retain	Both implications are needed for the claimed equivalence.		much. So a price that covers every spread covers the biggest pile, and a price that
+258	34	retain	The same minimum whole number covers both tests if charges are integers.		covers the biggest pile covers every spread.
+258	35	retain	Bennett's criterion only tests whether any pair of distinct starts meets.		The third road is Bennett’s rule from chapter three, at least one whenever any
+258	36	retain	Trying pairs is enough to test the unit charge but not every entropy bound.		two arrows meet. That’s the halving rule looked at through two starts only. If two
+258	37	retain	No starting distinction is lost when a two-card preparation has two separate destinations.		starts land apart nothing’s lost, and if they land together, a pile of two asks for one
+258	38	retain	Eight fair cards with one common destination leave exactly three bits unresolved.		halving. So it’s weaker. Try eight equally likely cards all sent to one box, and three
+258	39	retain	Charging one passes the merger test while undershooting the two stronger bounds.		bits are lost. A charge of one passes Bennett’s rule and fails the other two, which ask
+259	1	retain	The running title introduces the coin subsection printed below the eight-card picture.		20.10 The coin under the cup   259
+259	2	retain	All three tests enforce at least a positive charge on a finite permanent rise.		for three. All three give the toll on a permanent raise; only the stronger two give
+259	3	retain	Only the stronger two also track the multi-card worst-case loss.		the size of the squeeze.
+259	4	retain	The first halving divides the eight possibilities into two groups of four.		first halving
+259	5	retain	The next separation resolves which pair in the group of four.		second
+259	6	retain	The final separation determines a single letter and the eight cards each have equal chance.		third                            eight cards, each one chance in eight
+259	7	retain	The diagram headings distinguish letter labels from the test's required and offered prices.		A        B       C       D     E      F      G     H                              ASKS    A CHARGE
+259	8	retain	For and of one complete the two price-table column headings.		FOR     OF ONE
+259	9	retain	Entropy pricing asks for three units on the fair eight-card reset.		entropy pricing   three
+259	10	retain	The largest-pile halving rule asks for three as well.		the halving rule three
+259	11	retain	Bennett's rule asks only for one and the offered unit meets it.		Bennett’s rule     one
+259	12	retain	The common box leaves all eight starts possible.		could have been any of the eight:
+259	13	retain	Three halvings give three bits before comparing the price list.		three halvings, three bits, lost
+259	14	revise	The caption repeats the answers in the table rather than letting a reader use the drawing.	Cover the table and test a price of one by tracing the eight arrows.	Eight cards into one box lose three bits. A charge of one passes Bennett’s rule and fails the other two.
+259	15	retain	The cup heading gives the reader another object to operate.		20.10 The coin under the cup
+259	16	retain	Use a fair toss left unseen to supply the first uncertain preparation.		Now the case where the floor is zero. Toss a fair coin under a cup without looking at
+259	17	retain	Set it heads either way makes the output certain even without lifting the cup.		how it landed, and let the rule be: set it heads up. You might have had tails; now
+259	18	retain	Under the stated symmetric thermal assumptions the first full reset loses one fair bit.		you have heads; one bit of what you didn’t know is gone, and that’s the bit Landauer
+259	19	revise	Lift the cup needs timing in relation to the first reset.	Look after the device has already set heads and retoss nothing.	charges for. Now lift the cup, see heads, put the cup back, and apply the rule again.
+259	20	retain	The second input is known to be heads because the first reset just made it so.		Nothing you didn’t know changed, and no bit was lost. And the assumption, applied
+259	21	retain	One possible input has zero entropy both before and after the second instruction.		to a state you already knew, asks for nothing: a known state is a spread with all its
+259	22	retain	The resulting thermal lower bound is average heat at least zero.		chance on one state, which holds no bits before or after, so the assumption reads
+259	23	retain	A zero lower bound is compatible with an actual mechanism using energy.		“heat at least zero.” It sets no positive floor.
+260	1	retain	The running header places the two coin resets in the heat test.		260   20 Heat
+260	2	retain	Put it back refers to covering the same coin with the same cup.		put it back, and
+260	3	retain	The central look happens after the first reset and before the repeated one.		set it heads up         lift it and look                 set it heads up again
+260	4	retain	The hidden question mark changes to heads and the observed heads remains heads in the final frame.		?                        H                          H                       H
+260	5	retain	Tossed unseen and seen heads identify the evidence available in each frame.		tossed unseen                heads                     seen: heads                heads
+260	6	retain	The first lost bit and the later zero loss concern two different input preparations.		heads or tails?           one bit gone                                    no bit gone, no floor
+260	7	revise	Look first contradicts the sequence actually drawn on this sheet.	Ask whether the second reset is given a new toss or the coin just prepared.	Set an unseen coin heads up and one bit of what you didn’t know is gone. Look first, and the same rule
+260	8	revise	Removes nothing needs the second input specified.	Say why the second instruction has no fair choice left to erase.	removes nothing.
+260	9	retain	The real apparatus may dissipate energy even on a known blank.		A real stamping device run on a known-blank sheet may still cost something
+260	10	retain	The value depends on how the machine is constructed, operated and timed.		because it runs in finite time; how much depends on how it’s built, how it’s driven
+260	11	retain	The information-loss bound can be zero even for a real energy-consuming process.		and how fast it goes. The assumption sets no positive floor there. The floor comes
+260	12	revise	What you didn't know isn't equivalent to what the physical preparation contained.	Compare a coin prepared heads with a genuinely uncertain coin measured before reset.	from what you didn’t know. If you lifted the cup after an uncertain toss, you made a
+260	13	retain	Remembering a measurement gives the observer a correlated record.		record that’s tied up with the coin, and resetting that record has to be counted with
+260	14	retain	Erasing that record requires accounting for its relation to the coin.		that tie. If the coin was handed to you heads up for certain, there was no uncertain
+260	15	retain	The known preparation never required making a record of an uncertain toss.		toss to record. Those are different preparations.
+260	16	retain	Maroney and Sagawa studied the dependence of the thermal calculation on preparation.		This is the general form of Landauer’s principle, worked out by Owen Maroney,
+260	17	retain	Keep the Perimeter Institute attribution with Maroney's contribution.		in a paper he wrote at the Perimeter Institute in Canada, and by Sagawa. Landauer
+260	18	retain	Landauer's all-one row gives an example in which the instruction could leave the system alone.		himself had the seed of it in 1961. Try resetting a row that’s already all ONE. There’s
+260	19	revise	No heat is given off needs the permitted leave-alone operation, not any implementation being guaranteed free.	Say the operator could leave the already-one row as it was.	nothing to do, he wrote, so no entropy changes and no heat is given off. Now start
+260	20	retain	Changing an all-zero row to all-one shows movement without a decrease in uncertainty.		from a row known to be all ZERO and turn it to ONE. Here something changed, but
+260	21	retain	The entropy change of the specified input and output distributions is zero in both cases.		there was no uncertainty in either row. Again the entropy change is zero.
+260	22	retain	The price on the instruction can still be one on a known input.		Notice that the toll still charges the known-state stamp one unit, because the
+260	23	retain	The merger test can be found by following possible arrows independently of who watched.		toll is a rule about the move, and the move doesn’t know what the watcher knows.
+260	24	retain	This is the earlier worst-possible-input aspect of the chosen price.		That’s the worst-case gap from the start of the chapter, and it’s the price of having a
+260	25	retain	The user of the price list needs no interview with an observer.		rule a machine can follow without asking who’s watching.
+260	26	retain	Give Parrondo, Horowitz and Sagawa a specific reason to enter the chapter.		The physics of all this has a standard review, Juan Parrondo, Jordan Horowitz and
+260	27	retain	Keep the review title with its comparison of heat bounds and other physical operations.		Takahiro Sagawa’s “Thermodynamics of information,” which puts Landauer’s bound,
+260	28	retain	Measurement and acting on a result belong with reset costs in that review.		its general form and the costs of measuring and acting on what you measured side
+260	29	retain	The nearly all-down drawer gives a concrete distribution a designer could target.		by side. Think of building one eraser for a drawer where nearly every switch comes
+260	30	retain	The second drawer changes input chances without changing the fixed hardware.		in down, then moving that eraser to a drawer where up and down come in equally
+260	31	retain	Kolchinsky and Wolpert supply the question about the resulting cost.		often. The hardware stayed the same. Did its bill? Artemy Kolchinsky and David
+260	32	revise	Pays extra on another omits when the discrepancy can be preserved by the output.	State the decrease in discrepancy under the fixed process.	Wolpert showed that a fixed process built to waste as little as possible on one spread
+260	33	retain	The comparison requires both the original pair of distributions and their two outputs.		over its states pays extra when it runs on another. The extra is how much closer the
+260	34	revise	How far is ambiguous about there being an ordinary distance.	Describe relative entropy as a discrepancy that depends on the probabilities assigned to the same possibilities.	process brings the two spreads together, measured in relative entropy, a standard
+261	1	retain	The running title carries the known-input discussion across the page.		20.10 The coin under the cup   261
+261	2	retain	Relative entropy compares the distributions; the early name referred to a mismatched prior.		measure of how far one spread is from another. They called it the dissipation due to
+261	3	retain	Preserve the distinction between the early description and the later terminology.		an incorrect prior, and Wolpert and Kolchinsky later gave it the name it goes by now,
+261	4	retain	Mismatch cost is the term readers will encounter in the later paper.		mismatch cost.
+261	5	revise	Which input pays is too general for an arbitrary fixed process where outputs may still distinguish starts.	Work the case of a common physical reset output.	Under their conditions, their formula says which input pays: the one the device’s
+261	6	retain	For a known input to that reset, the inverse probability under the preferred preparation determines its discrepancy.		own best spread gave the least chance. A device can make one input cheap only by
+261	7	revise	Cheap only by making another dear needs the fixed design and input distribution qualified.	Explain how changing the preferred preparation can shift the largest mismatch term.	making another dear. That’s the worst-case gap again, priced for an actual spread,
+261	8	retain	An input-dependent physical cost and an instruction price answer different questions.		where the toll prices the move.
+261	9	retain	Use a gate with a limited local view to enter the circuit account.		In that later paper they priced a circuit too. A gate that sees only its own inputs
+261	10	retain	The rest of the circuit can already carry information about its inputs.		can’t use what the rest of the circuit holds about them, and whatever tie between the
+261	11	retain	Lost correlations must be included under the paper's physical hypotheses.		two it destroys comes out as heat it can’t avoid. They call the total over the gates the
+261	12	retain	The wires contribute no independent term in the stated circuit model.		circuit Landauer loss, and the wires add nothing to it. Alexander Boyd, Dibyendu
+261	13	retain	Credit Boyd, Mandal and Crutchfield for the related modular operation result.		Mandal and James Crutchfield found the same for any device run as parts that work
+261	14	retain	Keep the authors' published description of the additional thermodynamic cost.		apart, and called it “a thermodynamic cost above and beyond the Landauer bound
+261	15	revise	Connecting parts has a price in heat generalizes a conditional result to every possible connection.	Ask whether the local operation actually destroyed information shared with the rest of the system.	for modular operations.” So connecting parts has a price in heat, and it lands where
+261	16	retain	Distributions of inputs are needed for these average costs.		a part merges what it can’t see the rest of. Both are averages over a spread of inputs,
+261	17	retain	The comparison with mismatch concerns average dissipation under a preparation.		like the mismatch cost.
+261	18	revise	Fine print makes a change of physical protocol sound incidental.	Introduce it by asking how the controls themselves run.	There’s a second piece of fine print, about who works the controls. Lower this
+261	19	retain	Lowering and then raising a barrier gives the pulse sequence a physical implementation.		barrier, tilt that well, raise the barrier again: those operations have a timing and a
+261	20	retain	Bits alone do not specify the timing or controls of that process.		physical build, and counting bits prices neither. Paul Riechers and three coauthors
+261	21	retain	Riechers and colleagues used a time-symmetric class of controls.		analyzed memories held behind barriers under controls that are the same played
+261	22	retain	Running the same schedule in reverse time gives a concrete symmetry check.		forwards or backwards. A symmetric clock pulse can be like that; an arbitrary one
+261	23	retain	Applying the memory operation twice gives a test for nonreciprocity.		needn’t be. They call a transition nonreciprocal when the operation, done twice,
+261	24	retain	Failure to return to the starting state is that test; reliability is another parameter.		doesn’t bring the state back to where it started. In their setting, as the allowed error
+261	25	retain	It is a small-error work penalty under that physical protocol.		shrinks, the least work picks up an extra term. It grows like kT times the log of one
+261	26	retain	The logarithmic growth is weighted by the chance of a nonreciprocal transition.		over the error, times the chance that the memory sits in a state whose transition
+261	27	retain	After a permanent rise, the second application cannot return the incoming NO to NO.		is nonreciprocal. A permanent raise is nonreciprocal at the no-state, since doing it
+261	28	retain	A known input can incur this protocol-specific extra work.		twice can’t bring it back to no. So a known input there can face extra work in their
+261	29	retain	The three-state cycle supplies a counterexample to identifying nonreciprocity with a merge.		setting, even though it holds no bits. A three-state cycle, which merges nothing, is
+261	30	retain	The cycle is one-to-one and can still have a nonreciprocal two-step transition.		nonreciprocal too. So the extra work is about the allowed controls as well as the
+261	31	retain	Distinguish the physical expression from what follows from inspecting arrows alone.		arrows.
+261	32	retain	The earlier count guarantees the existence of some collision.		One more limit, about which states collide. Chapter two guarantees two arrows
+261	33	retain	The positive-region starts together with the arriving one are the candidates.		meet among the yes-states together with the one coming in. It doesn’t guarantee
+261	34	retain	A four-state machine gives a check on whether the newcomer is necessarily involved.		that the one coming in is one of the two. Take four states with only the first reading
+261	35	retain	Specify all changed arrows before trying any start.		no, and a move that sends the first to the second, the second to the third, and leaves
+261	36	retain	The two fixed starts let the reader trace the collision of the second and third inputs.		the third and fourth where they are. The second and third land together on the third,
+261	37	retain	The first input lands alone in that example.		and the first shares with nobody. So for a spread with all its chance on no-states,
+261	38	retain	Only the initial preparation decides whether the possibility of loss is realized.		this counting alone forces no loss. The toll on the move still follows from Bennett’s
+261	39	retain	The positive unit price on this instruction follows from Bennett's criterion on any pair.		rule, because that rule charges the move for any two arrows meeting, not only the
+261	40	retain	The new arrival needn't be among the pair used to justify that entry.		newcomer’s.
+262	1	retain	The heat header sits above the small four-state drawing.		262   20 Heat
+262	2	retain	The red pair ends over the third state and the far-right loop stays at the fourth.		two arrows meet here            stays
+262	3	retain	Lands alone labels the first arrow arriving at the second position.		lands alone
+262	4	retain	The four column labels give an index for tracing each arrow exactly once.		FIRST                 SECOND               THIRD             F O U RT H
+262	5	retain	Only the first reading is no and all three later starts read yes.		reads no               reads yes           reads yes          reads yes
+262	6	revise	The caption states the verdict before a new reader tries the arrows.	Ask them which arrow reaches 2 and which two reach 3.	Only the first state reads no. The second’s and the third’s arrows meet, and the newcomer’s lands alone.
+262	7	retain	The final comparison needs both the finite counting result and the physical conditions.		So here’s what the counting and the assumption give together. A permanent raise
+262	8	retain	Equal chances on the particular two meeting inputs form a one-bit preparation.		has two starting states that land on one. Prepare those two with equal chances, and
+262	9	retain	The loss for that preparation is one bit and the thermal claim is conditional.		the raise removes one bit. On the assumption, a device carrying it out gives off at
+262	10	retain	The bound is on average heat per bit actually removed.		least kT ln 2 of heat, on average, for every bit it actually removes, and in a warm
+262	11	revise	As close to one bit as you like needs a choice of realizations, not an arbitrary fixed finite bath.	Refer to the stated thermal assumptions and full-reset limit.	bath that comes as close to one bit as you like. That’s a worst-case preparation, not
+262	12	retain	The known start has no strictly positive heat bound from its uncertainty alone.		a charge on every run. A known start gets no floor from the assumption. A fixed
+262	13	retain	The separate worst-input theorem concerns total entropy produced by one fixed device with identical complete outputs.		device that merges K inputs produces at least k ln K of entropy on one of them.
+262	14	retain	The ledger price is set on a move and can stay fixed across preparations.		And the ledger charges the merging move whatever the preparation, because my
+262	15	retain	The structural proof only identifies a possible collision; probabilities determine the loss.		rule says so. The counting proves a collision; the preparation decides how much
+262	16	retain	Physics then relates that loss to energy transferred as heat on average.		uncertainty is removed; and the physics connects that to heat.
 262	17	pending			20.11 Going faster gives off more heat
 262	18	pending			Everything so far is about the floor, the least heat as you go slower and slower. Going
 262	19	pending			at a speed costs on top of that, and here there’s a small model I can work all the
