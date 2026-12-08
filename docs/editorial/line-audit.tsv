@@ -798,7 +798,7 @@ page	line	decision	reading	revision	original
 34	27	retain	The stopped state keeps saying yes on all subsequent ticks under the stated convention.		yes, because the machine has stopped.
 34	28	retain	Define the stopped machine's next state rather than assuming the clock ends. This returns to the earlier STOPPED example.		A machine that has stopped is still somewhere on the next tick, the way I’ll count
 34	29	retain	The two explicit arrows allow the reader to see both predecessors of 5.		it. It stays where it is: 5 goes to 5. Draw the arrows. 4 goes to 5. 5 goes to 5. Two
-34	30	retain	The same displayed finish is compatible with starting at 4 or at 5.		different starting places, one landing place. Standing on 5, you can’t tell whether
+34	30	revise	“Standing on 5” asks a reader to occupy a numeral when the evidence available is the numeral on the paper.	Give the reader the page showing 5 and ask which previous reading they can recover.	different starting places, one landing place. Standing on 5, you can’t tell whether
 34	31	retain	The comparison to the shut dot works because both visits yield an identical reading.		you just got there or have been there all along. It’s the point’s shut dot, out on a
 34	32	retain	The single word completes the location in the number-line analogy. It is the displayed numbers that support that reading.		line.
 34	33	retain	Trying a second done state is the natural next attempt to avoid a collision.		Could you dodge that? Try letting the stopped machine rock back and forth
@@ -943,7 +943,7 @@ page	line	decision	reading	revision	original
 38	28	retain	Asking what decision was left open gives the card a concrete design purpose.		to do next, something has been left up to them. Can we put that missing decision
 38	29	retain	The 1936 clerk is introduced after the problem that motivated the description.		on the card too? In 1936 Turing described a clerk whose next move was completely
 38	30	retain	The “desk” leads straight to drawing a strip and taking the clerk's place.		down on paper. Here’s enough of that desk for you to take the clerk’s place.
-38	31	retain	The opening foIio is below the text and navigates to the first rule-card exercise.		38
+38	31	retain	The opening folio is below the text and navigates to the first rule-card exercise.		38
 39	1	retain	Running head identifies the pencil-computer experiment on the facing page.		1.1 Is the pencil thing a computer?   39
 39	2	revise	“That's the tape” might suggest a Turing tape has a hard limit of three squares.	Draw the three needed for this example and say blank squares may be added when needed.	Draw a strip of three squares. That’s the tape. Write 1 in the first square, 1 in the
 39	3	retain	Leaving the third square blank gives the second rule a specific place to act.		second, leave the third blank.
@@ -1113,464 +1113,464 @@ page	line	decision	reading	revision	original
 43	35	retain	Printing the digits of a number can proceed without a last digit or a final stopping state.		about printed out the digits of a number, forever. What he proved no machine could
 43	36	retain	Keeping on producing digits is a different decision question from ever printing a specified symbol, and both claims are named.		always decide was a question about those: whether a machine keeps printing digits,
 43	37	revise	“A few lines away” asserts a connection a first-time reader has no way to supply.	Build a watcher that stops precisely when the specified symbol is printed.	and whether it ever prints a given symbol. The second one is a few lines away from
-44	1	pending			44   1 Any machine that steps
-44	2	pending			the halting problem, so in a real sense he had it. But he never wrote it down that
-44	3	pending			way. Stephen Kleene stated it in 1952. Martin Davis seems to be the first to have
-44	4	pending			called it “the halting problem,” in 1958. That’s from the same paper by Hamkins
-44	5	pending			and Nenu, who went back to Turing’s 1936 paper and checked, line by line.
-44	6	pending			So the machine that stops, the one sitting right in the hole, is Turing’s machine
-44	7	pending			the way people later learned to read it. It’s the one chapter zero meant when it said
-44	8	pending			Turing’s machine already has something that settles and stays settled: whether it
-44	9	pending			has stopped. His own machine, the one that printed forever, kept something else for
-44	10	pending			good: every digit it printed. Chapter twenty-three comes back to that.
-44	11	pending			Put it together. Read a Turing machine through “has it stopped?” Give the
-44	12	pending			stopped line a next line by letting it stay put. Now point to the stopped line. One
-44	13	pending			arrow gets there from the last running line. Draw the arrow from the stopped line
-44	14	pending			itself. Its tip lands in exactly the same place. Holding that very line still is what
-44	15	pending			makes the arrows meet right there. That’s the step I charge for. Charging for it is
-44	16	pending			still my choice. That something gives there isn’t.
-44	17	pending			The dots in this chapter could go on forever. The next question is what happens
-44	18	pending			when they can’t, when the paper runs out.
-45	1	pending			CHAPTER 2
-45	2	pending			Running out of room
-45	3	pending			Draw a fresh dot every time the machine takes a step. That’s one way to keep every
-45	4	pending			yesterday. When you ask which dot it came from, there’s only one behind it.
-45	5	pending			But nobody has a sheet that never ends. So what happens when the paper is
-45	6	pending			finite?
-45	7	pending			2.1 Four people, three chairs
-45	8	pending			Do this one with real chairs, or with coins on a table. It takes about a minute.
-45	9	pending			45
-46	1	pending			Sit four people down, one per chair.
-47	1	pending			2.1 Four people, three chairs   47
-47	2	pending			Draw a box on the floor and call it the done room. Put three chairs inside it and
-47	3	pending			one chair outside, by the door. Sit four people down, one per chair. Hand each
-47	4	pending			person a slip saying where they started. Each slip is a different try at the same
-47	5	pending			machine. On any one try the machine has just one chair to move from. The three
-47	6	pending			inside are already done. The one by the door isn’t.
-47	7	pending			One move of the machine moves everybody at once: each person gets up and
-47	8	pending			goes to whatever chair the rule sends them to. There are two rules about where
-47	9	pending			they can go.
-47	10	pending			Nobody inside may end up outside. Done stays done.
-47	11	pending			The person by the door has to end up inside. This is the move that settles their
-47	12	pending			answer.
-47	13	pending			Now try to finish the move with one person in each chair.
-47	14	pending			Seat the three insiders first. Did two pick the same chair? Then you’ve already
-47	15	pending			found the two starts that meet. Did they take separate chairs? Now all three are full.
-47	16	pending			Bring in the person from the door. Which chair could they take without sharing?
-47	17	pending			Two people, one chair: two arrows, one landing place.
-47	18	pending			two people, one chair
-47	19	pending			THE DONE ROOM
-47	20	pending			by the door
-47	21	pending			Seat the three people who are already inside. Now bring in the person by the door. Point to a spare chair.
-47	22	pending			What would you have to change to give everybody a seat of their own?
-47	23	pending			Try it with more chairs. With ten inside and one by the door, eleven people have
-47	24	pending			to fit into ten chairs. With a thousand inside and one by the door, it’s a thousand
-47	25	pending			and one people for a thousand chairs. It doesn’t matter how big the room is, as long
-47	26	pending			as the number of chairs is finite. Either two insiders share or they fill every inside
-47	27	pending			chair before the newcomer arrives.
-47	28	pending			Notice who ends up sharing. It doesn’t have to be the newcomer. The rule could
-47	29	pending			send the newcomer to an empty-looking chair and send two insiders to the same
-47	30	pending			chair somewhere else. Chapter zero already showed you that: 4 went to 5a, and the
-47	31	pending			arrows met a tick later on 5b. What’s forced is that two arrows meet somewhere in
-47	32	pending			that move. Where they meet depends on the rule.
-48	1	pending			48   2 Running out of room
-48	2	pending			Two words I’ll need from here on. A move is one-to-one when two different
-48	3	pending			starting places always end up in two different places: nobody shares a chair. A move
-48	4	pending			that isn’t one-to-one is a merge: two arrows, one landing place.
-48	5	pending			Now say what the chairs showed in those words. Take any move that keeps done
-48	6	pending			states done and takes one state from not done to done, on a machine with K done
-48	7	pending			states. If the move were one-to-one, the K people already inside would fill all K
-48	8	pending			inside chairs with nobody sharing, and the newcomer would have nowhere to land.
-48	9	pending			So it can’t be one-to-one. It merges. The point was the smallest case: two shut dots
-48	10	pending			for chairs, and open coming in.
-48	11	pending			That’s the whole argument, and it’s the chairs. The only thing finiteness did was
-48	12	pending			make “it fills all K done states” true: K people into K chairs with no sharing leaves
-48	13	pending			no empty chair. That’s the one place the size of the room mattered.
-48	14	pending			2.2 This is very old
-48	15	pending			The piece of mathematics doing the work there is old, but it isn’t mine. Put more
-48	16	pending			things into boxes than there are boxes, and some box gets two. People call it the
-48	17	pending			pigeonhole principle. The earliest use of it I could find is Jean Leurechon in 1622,
-48	18	pending			stating in one sentence, with no argument, that somewhere two people must have
-48	19	pending			exactly the same number of hairs on their heads. The first name for it I could find
-48	20	pending			came from Dirichlet, who used it in 1842 and later called it the drawer principle. It’s
-48	21	pending			the kind of fact a child accepts and a mathematician spends a whole career finding
-48	22	pending			new uses for.
-48	23	pending			And the use I just made of it turned out to be old too. I found that out twice, and
-48	24	pending			the second time stung more.
-48	25	pending			The first time was physics. In 1876 Josef Loschmidt pointed out, against Ludwig
-48	26	pending			Boltzmann’s account of how a gas settles down, that the laws of motion run just as
-48	27	pending			well backwards: reverse every molecule and the gas retraces its steps.
-48	28	pending			Twenty years later, in 1896, a young assistant of Max Planck’s in Berlin pushed
-48	29	pending			harder. He used Henri Poincaré’s recurrence theorem from 1890. Follow the gas in
-48	30	pending			a bounded region of places and speeds, with the motion preserving volume. From
-48	31	pending			almost every start it comes back as close as you like to where it began, again and
-48	32	pending			again. What could keep climbing away from its starting value in a world that keeps
-48	33	pending			coming back like that? The assistant was Ernst Zermelo, the same Zermelo who
-48	34	pending			would put set theory on firm axioms twelve years later.
-48	35	pending			Boltzmann answered the same year, not very politely, that you’d have to wait
-48	36	pending			so long for a return that nobody would ever see one. (Jos Uffink, who wrote the
-48	37	pending			Stanford Encyclopedia’s entry on Boltzmann’s physics, calls that reply drenched
-48	38	pending			in sarcasm and bitterness, and calls Zermelo’s paper a careful logical argument.)
-48	39	pending			Poincaré had already put the clash in print himself, in 1893: a bounded world under
-49	1	pending			2.2 This is very old   49
-49	2	pending			mechanics alone comes back near where it started, while the laws of experiment,
-49	3	pending			pushed all the way, send the universe toward a final state it can never leave.
-49	4	pending			You can see Zermelo’s point on the dots from the last chapter. Draw a finite
-49	5	pending			number of dots where no two arrows ever land on the same dot. Every dot has one
-49	6	pending			arrow in and one arrow out. Follow any run. At the first repeat, could the dot you
-49	7	pending			reach be anywhere but the start? No: that would take two arrows into one dot. So
-49	8	pending			since the dots are finite and it can’t keep finding new ones, it has to come back to its
-49	9	pending			start. Every run goes around in a loop. Now color the start white and some dots
-49	10	pending			black, done stays done. Can a run go from white to black? If it did, it would have to
-49	11	pending			come back around to its white start, and black can’t go back to white. So it can’t. A
-49	12	pending			machine where no two arrows ever meet, on a finite sheet, can never settle anything
-49	13	pending			new for good.
-49	14	pending			That’s Zermelo’s objection, with the infinities taken out. On a finite set you
-49	15	pending			don’t need Poincaré’s theorem. And the wait isn’t enormous; it’s at most as many
-49	16	pending			steps as there are dots. Zermelo was asking about heat. Let gas spread through
-49	17	pending			an empty box. Why does it spread out so reliably if the motion of its molecules
-49	18	pending			can bring it back? The rule his question puts under pressure is the second law of
-49	19	pending			thermodynamics: the total entropy of an isolated system doesn’t decrease in the
-49	20	pending			ordinary large-scale account. Think of the ways the gas could look the same to us.
-49	21	pending			Far more arrangements of its molecules look spread out than look crowded into
-49	22	pending			one corner. Entropy puts a number on that difference. A quantum version came in
-49	23	pending			1957, when P. Bocchieri and A. Loinger proved a return result for closed quantum
-49	24	pending			systems under conditions on their possible energies. A system with only finitely
-49	25	pending			many independent quantum states is one case. Isolation alone doesn’t promise a
-49	26	pending			return. That’s a neighbor, not the same proof: even a small quantum system has
-49	27	pending			endlessly many states, and you’d have to say how a record is read off it. I know their
-49	28	pending			paper only from its abstract; the rest is behind a paywall, and I’m not paying to read
-49	29	pending			a paper. Papers should be free.
-49	30	pending			The second time was computer science, and that’s the one that stung. Picture a
-49	31	pending			small machine that reads letters, one move per letter. If every letter just reshuffles
-49	32	pending			its states, no two arrows meeting, people call it a permutation automaton, and the
-49	33	pending			sets of inputs such machines can pick out are called group languages. Jean-Éric Pin’s
-49	34	pending			1992 paper on reversible automata takes a wider class, where a letter may also leave
-49	35	pending			some states with no move at all, and sorts out what those machines can recognize.
-49	36	pending			In that world the chairs argument is folklore: a machine like that can’t recognize
-49	37	pending			“has seen a b at some point,” because recognizing it would mean a done that stays
-49	38	pending			done. Try feeding it nothing but b’s. Keep shuffling finite chairs the same way and
-49	39	pending			the starting chair comes round again. What should it answer there? Before the first
-49	40	pending			b it owed you NO. Now it owes you YES. Going quantum doesn’t get around it. Alex
-49	41	pending			Brodsky and Nicholas Pippenger showed in 2002 that a quantum version that only
-50	1	pending			50   2 Running out of room
-50	2	pending			measures once, at the end, recognizes exactly the same group languages. One that’s
-50	3	pending			allowed to measure after every letter, and stop on what it sees, does better, and “has
-50	4	pending			seen a b” is one of the things it picks up. A measurement that can stop the machine
-50	5	pending			is a record that stays. That’s the extra thing that lets it in.
-50	6	pending			Then the closest one, and it’s recent. In 2023 Thomas Ouldridge and David
-50	7	pending			Wolpert worked out the physics of a small machine built the way real computers
-50	8	pending			are: the same physical step run over and over. They sorted what such machines
-50	9	pending			recognize into two kinds. If the smallest machine for a job has a letter where two
-50	10	pending			arrows meet, every machine for that job does, and on their derivation running it
-50	11	pending			gives off entropy that no cleverer design can get back. If the smallest machine only
-50	12	pending			reshuffles, they find it can run with no unavoidable entropy at all.
-50	13	pending			One of their worked examples is exactly “has not seen a b,” which is “has seen
-50	14	pending			a b” turned inside out. Work their formula through on that example, with each
-50	15	pending			letter drawn independently and a and b equally likely, and the price has a size. Two
-50	16	pending			arrows meet only when a b comes in, on the question of whether it’s the first one.
-50	17	pending			Write down a, a, b, b. Ask at each b whether the old box was empty of b’s. The right
-50	18	pending			answers are yes, then no. A run with all a’s never gets asked. The step has to use
-50	19	pending			the same betting odds whenever a b does arrive. It has no clock to tell these visits
-50	20	pending			apart. The best fixed guess shrinks like one over the length of the run, and being
-50	21	pending			that surprised once costs the logarithm of the length. In bits, the logarithm counts
-50	22	pending			doublings. Go from 1 to 2 to 4 to 8. Three doublings, so the logarithm of 8 in base
-50	23	pending			two is 3. It takes ten doublings to get from 1 to 1,024. The full count has a small
-50	24	pending			extra term. Averaged over thousand-letter runs, it comes to about ten and a half
-50	25	pending			bits for the whole run. Double a long run and the bill grows by about one bit.
-50	26	pending			A machine that writes over what it holds at every letter, like one that keeps
-50	27	pending			whether the last letter was an a, loses about a bit a letter for good. The logarithm is
-50	28	pending			a price on not knowing the time.
-50	29	pending			In their accounting a step that carries a counter as long as the run has a bounded
-50	30	pending			total loss, whatever the length. The formula for a step that repeats, with the run’s
-50	31	pending			average as the best guess, is in a 2026 paper by J. Schaefer and three coauthors, and
-50	32	pending			John Norton found the same logarithm in 2013 for a computer that drifts through
-50	33	pending			its steps on thermal jiggling. So the counting, and a physical price on it, were in
-50	34	pending			their paper three years before this book. Their price comes out of the physics of the
-50	35	pending			device. Mine, in the next chapter, is a choice I make and say so.
-50	36	pending			Suppose somebody brings you a device that does the job once. When you ask for
-50	37	pending			a second turn it needs a new part. Was that part doing some of the work? David
-50	38	pending			Deutsch and Chiara Marletto ask what changes a device can bring about while
-50	39	pending			keeping the ability to do the job again. They call this way of asking questions about
-50	40	pending			physics constructor theory. If a device can do the forward job that way, can any
-50	41	pending			device reliably do the reverse job too? Marletto, Vlatko Vedral and their coauthors
-51	1	pending			2.3 The hotel that never runs out   51
-51	2	pending			built an irreversible task out of a machine of quantum bits that partly swap their
-51	3	pending			states, and ran it with individual packets of light called photons. A quantum bit gives
-51	4	pending			you one of two answers when you read it a particular way. There are other ways
-51	5	pending			to read it, and a preparation that settles one reading can leave another uncertain.
-51	6	pending			Maria Violaris and Marletto argued that this machine, run in a cycle, can take a
-51	7	pending			bit in one fully specified quantum state (a pure state) and leave it with the same
-51	8	pending			readings as a random mixture of different preparations. That’s a mixed state. They
-51	9	pending			argue that running the machine in a cycle can’t reliably turn it back, even though
-51	10	pending			every piece of it can be reversed. They take that as a reason to ask whether erasing
-51	11	pending			can cost more than the usual bound.
-51	12	pending			The chairs are a small, exact, classical relative of that: a set of states the step can’t
-51	13	pending			leave, a task that’s possible, and no way back. Theirs is quantum and approximate
-51	14	pending			and aimed at physics. Mine is counted. Deutsch and Marletto’s paper on information
-51	15	pending			has another neighbor in it: measuring one quantity disturbs another for good, and
-51	16	pending			nothing can undo the disturbance while the result is still being kept. That’s a second
-51	17	pending			way of saying that a record that stays makes the step impossible to run backwards.
-51	18	pending			Try walking into the done room and then playing a set of moves that undoes
-51	19	pending			your walk. Where would you finish? Morgan Rogers studied the general setting for
-51	20	pending			this argument: if every move can be undone by some other sequence of moves, you
-51	21	pending			can never enter a room you’re not allowed to leave, because the undoing sequence
-51	22	pending			would have to take you back out. On a finite set, a move where no two arrows meet
-51	23	pending			can always be undone that way: repeat it enough times and everybody comes home.
-51	24	pending			So the counting isn’t mine. It had homes in physics and in automata long before
-51	25	pending			me, and a physical price on it since Rolf Landauer in 1961, worked out again for
-51	26	pending			machines that read letters a few years before me. What I do with it starts in the next
-51	27	pending			chapter.
-51	28	pending			Feed the box four letters, a, b, a, b. Its job is to remember whether a b has ever
-51	29	pending			come. At the first b the box reads zero before and one after. At the last b it reads one
-51	30	pending			both times. Hand me just the letter b and the one it left behind. Which time was it?
-51	31	pending			Let the box see the clock and the odds change. At the very first letter the old cell
-51	32	pending			had to be zero. Ten letters in, all ten would have had to be a for it still to be zero.
-51	33	pending			One guess used on every b misses that difference. The price in this example depends
-51	34	pending			on what the step can see.
-51	35	pending			The whole calculation starts on page 404.
-51	36	pending			2.3 The hotel that never runs out
-51	37	pending			Now the way out. If the chairs run out, give the room more chairs. Endlessly many.
-51	38	pending			Take a strip of paper that never ends. Each move writes a 1 in the next empty
-51	39	pending			box. Done means “there’s at least one 1 on the strip.” Check it against everything
-52	1	pending			52   2 Running out of room
-52	2	pending			so far. Done stays done: once there’s a 1, there’s always a 1. The first move takes
-52	3	pending			the empty strip to done. And no two arrows ever meet: two different strips it can
-52	4	pending			make always become two different strips, because you can always erase the last 1
-52	5	pending			and get back where you were. So here’s a machine that settles something, keeps it,
-52	6	pending			and never merges anything.
-52	7	pending			It got out of the chairs, but it didn’t get out of paying. Look at what every move
-52	8	pending			does: it writes in a box nobody has used before, the first move and every move after
-52	9	pending			it, forever. That’s the other column from the last chapter, fresh paper on every tick.
-52	10	pending			Back in Pointland, the point that kept what it closed over paid the same way, one
-52	11	pending			more dot for every tick it stayed shut.
-52	12	pending			done, and it stays done
-52	13	pending			the newest 1
-52	14	pending			fresh paper, as far as it goes
-52	15	pending			1                 1              1
-52	16	pending			T H E E M P T Y S T R I P H A S N O Y E S T E R D AY
-52	17	pending			Each move writes a 1 in the next empty box. Done stays done, and no two arrows ever meet: fresh paper,
-52	18	pending			forever.
-52	19	pending			If the endless strip feels like a cheat, try running it as a hotel. David Hilbert
-52	20	pending			told a story in a lecture course in the winter of 1924 to 1925 about a hotel with
-52	21	pending			endlessly many rooms, every one of them taken, where a new guest still gets a room.
-52	22	pending			Everybody moves from room n to room n + 1, and room 1 is left empty. Nobody
-52	23	pending			shares. The one-to-one move leaves a gap. That’s the strip.
-52	24	pending			The part worth checking is that Hilbert never published it. The hotel got famous
-52	25	pending			because George Gamow put it in a popular book in 1947, and for a long time it
-52	26	pending			wasn’t clear Hilbert had told it at all. The historian of science Helge Kragh first
-52	27	pending			guessed that Gamow made it up. Then Tilman Sauer, who had helped edit the
-52	28	pending			volume of Hilbert’s lectures on physics, pointed him to Hilbert’s lecture notes on
-52	29	pending			the infinite, which had just been printed in another volume in 2013, and in 2014
-52	30	pending			Kragh took his guess back in a paper called “The True (?) Story of Hilbert’s Infinite
-52	31	pending			Hotel.” Keep the question mark. Even Kragh’s paper says January 1924 twice, in its
-52	32	pending			summary and its text, and January 1925 twice, in a heading and its conclusion. It
-52	33	pending			can’t be 1924: the course ran in the winter semester of 1924 to 1925, which hadn’t
-52	34	pending			started yet in January 1924. January 1925 fits, though Kragh is the only one I’ve
-52	35	pending			found who gives the month. Still, this time a story everybody repeated had a real
-52	36	pending			lecture behind it. I’ve learned not to count on that.
-53	1	pending			2.4 Cut the strip   53
-53	2	pending			Bring it back to the chairs. In the closed room the person from the door had
-53	3	pending			nowhere to sit because the chairs ran out. In Hilbert’s hotel they never do. So the
-53	4	pending			whole argument was about running out of room, all along.
-53	5	pending			You can run the chairs backwards to see exactly how much room. Take a move
-53	6	pending			that keeps done states done, settles one new state, and never lands two arrows on
-53	7	pending			one place. Everybody already in the done room moves to a different done chair.
-53	8	pending			The newcomer gets a done chair too, and nobody already inside is moving into it,
-53	9	pending			because that would be two arrows meeting. So everybody already inside got seated
-53	10	pending			in the done room with at least one chair to spare. With n chairs, that’s n people into
-53	11	pending			n - 1 chairs, which can’t be done. So a move like that needs a done room with no
-53	12	pending			end to it. Give the room any fixed size, and the move merges.
-53	13	pending			That’s Hilbert’s front desk run backwards. It’s also exactly how Richard Dedekind
-53	14	pending			defined “infinite” in 1888: a collection is infinite when you can match it one-to-one
-53	15	pending			with a part of itself that leaves something out. So taking fresh paper isn’t a way out
-53	16	pending			of paying. It’s the other way to pay, and only a machine with endlessly many states
-53	17	pending			can keep paying it.
-53	18	pending			2.4 Cut the strip
-53	19	pending			Now cut the strip to eight boxes. Same rule: fill the next empty box from the left,
-53	20	pending			never touch the earlier marks. There are nine possible strips, from empty to full.
-53	21	pending			Write them down:
-53	22	pending			0 marks    00000000    next: 10000000
-53	23	pending			1 mark     10000000    next: 11000000
-53	24	pending			..         ..          ..
-53	25	pending			.          .           .
-53	26	pending			7 marks    11111110    next: 11111111
-53	27	pending			8 marks    11111111    next: ?
-53	28	pending			After eight moves the strip is full. What should the ninth move do? Try each
-53	29	pending			answer.
-53	30	pending			It stays full: then the strip with seven marks and the full strip both go to the full
-53	31	pending			strip. Two arrows, one landing. The chairs.
-53	32	pending			It stops: then it has no next state, and that’s the stopping hole from the last
-53	33	pending			chapter.
-53	34	pending			It clears the strip: then done went back to not done.
-53	35	pending			The first answer is the chairs, and the other two each give up one of the things
-53	36	pending			the chairs needed. None of them gets past the chairs.
-53	37	pending			Keeping the whole history like this is the trick Charles Bennett used in 1973, when
-53	38	pending			he showed that any computation can be done without two arrows ever meeting, if
-53	39	pending			you let it keep a copy of everything it did. Rolf Landauer, back in 1961, had already
-53	40	pending			written that for a machine that runs a program that doesn’t stop, the space to hold
-54	1	pending			54   2 Running out of room
-54	2	pending			every step “cannot be there.” Keeping the history is a real way to pay. It costs a
-54	3	pending			memory that never fills, and every machine you can buy has a memory that fills.
-54	4	pending			Bennett wasn’t the first there, or the last. Yves Lecerf showed in a short note
-54	5	pending			to the French Academy of Sciences in 1963 that machines with no merging can
-54	6	pending			imitate any Turing machine, and hardly anybody noticed. Tommaso Toffoli, and then
-54	7	pending			Edward Fredkin and Toffoli together, both at MIT, built logic gates and circuits that
-54	8	pending			compute anything and lose nothing, by carrying extra inputs in and extra outputs
-54	9	pending			out. Their basic gate wasn’t new even then: Landauer’s own 1961 paper writes
-54	10	pending			one down, calls it reversible and able to do an AND, and contends that a machine
-54	11	pending			made reversible that way isn’t a useful computing machine. What Toffoli added
-54	12	pending			was the proof that it computes everything. And Kenichi Morita proved that even a
-54	13	pending			tiny machine with two counters can compute everything with no two arrows ever
-54	14	pending			meeting. Every one of them keeps what it doesn’t forget somewhere: a history, extra
-54	15	pending			outputs, a counter that codes the past. They all pay in fresh paper.
-54	16	pending			2.5 How long can a finite machine hold off?
-54	17	pending			One more question, because the 5a and 5b example in chapter zero hinted at it. If
-54	18	pending			the machine has a few spare done states, can it put off the merge for a while? Yes,
-54	19	pending			and you can count exactly how long.
-54	20	pending			At three o’clock a screen says 42. The program is finished. Leave the camera
-54	21	pending			running. At 3:01 it says 42. At 3:02 it says 42. The screen hasn’t changed, but
-54	22	pending			the box behind it still has a next state every tick. It can stay exactly where it is, or
-54	23	pending			something inside it can move while the screen stays put. Picture a wheel turning
-54	24	pending			from “first holding position” to “second holding position.”
-54	25	pending			Say the box has K different ways of holding the answer 42. Start one tick before
-54	26	pending			it finishes. Suppose the run goes through its holding ticks without two arrows ever
-54	27	pending			meeting along the way. Could two of those holding ticks be the exact same state? If
-54	28	pending			they were, follow the arrows backwards from both, one tick at a time. Since no two
-54	29	pending			arrows meet along the way, being on the same state now means they were on the
-54	30	pending			same state a tick ago. Keep walking both back. Eventually the earlier one reaches
-54	31	pending			the tick before it finished, the state that wasn’t done yet, while the later one is still
-54	32	pending			on a done state. A state that isn’t done would have to be the same state as one that
-54	33	pending			is: impossible. So every holding tick needs its own state, and with K of them, it can
-54	34	pending			last at most K ticks. Within K + 1 ticks of finishing, two arrows meet.
-54	35	pending			You can build one that lasts exactly that long: the unfinished state, then K
-54	36	pending			holding states in a row, the last one stepping to itself. The answer holds for K ticks
-54	37	pending			with nothing merging, and on the next tick the last two arrows meet. A bigger
-54	38	pending			memory puts off the merge without making it go away, and Landauer said as much
-54	39	pending			in 1961. The many-into-one step, he wrote, “need not happen in full detail during
-55	1	pending			2.6 What’s being counted   55
-55	2	pending			the machine cycle which performed the logical function. But it must eventually take
-55	3	pending			place.”
-55	4	pending			2.6 What’s being counted
-55	5	pending			One thing to keep straight before going on. Whether a move merges depends on
-55	6	pending			what you count as the state. The endless strip keeps its whole history in the state,
-55	7	pending			so nothing ever merges; cut it to eight boxes and the same rule merges. Keep a list
-55	8	pending			of every earlier state alongside the current one, and any machine’s moves become
-55	9	pending			one-to-one, because two different histories never look the same; chapter twenty-one
-55	10	pending			proves that. Keeping only the state one step back isn’t enough: two states that differ
-55	11	pending			only in what came before them still land together.
-55	12	pending			So “this move merges” is always a fact about a move on a stated set of states.
-55	13	pending			Every merge in this book is counted on the whole state the machine says it has, and
-55	14	pending			nothing outside that state is counted.
-55	15	pending			What I’ve got now is counting and nothing else: on a finite machine, settling
-55	16	pending			something for good means two arrows meet. The next chapter is about what I do
-55	17	pending			with that, and which parts of it are my choice.
-56	1	pending			CHAPTER 3
-56	2	pending			Why charge for it
-56	3	pending			You can see two pencil lines come together on a page. Look at the dot where they
-56	4	pending			meet. Can you see a price written there? You can draw exactly those lines and write
-56	5	pending			a zero beside them.
-56	6	pending			Chapter zero also said something I do get to choose: I charge for the move where
-56	7	pending			the answer goes from not done to done. This chapter is about how much of a choice
-56	8	pending			that is. If it’s nothing but my preference, then the whole machine is a long way of
-56	9	pending			telling you my favorite color, and you should treat it that way. So I want to find out
-56	10	pending			what it rests on.
-56	11	pending			3.1 A rule you can refuse
-56	12	pending			I’m not going to ask you to believe a price. I’m going to write one down as a rule, in
-56	13	pending			the smallest form I can, and you can accept it or refuse it.
-56	14	pending			Any move where two arrows meet costs at least one.
-56	15	pending			That’s all it says. It doesn’t mention done or not done. It doesn’t mention checking
-56	16	pending			or settling. It puts a price on one thing: a move that sends two different states to
-56	17	pending			the same place.
-56	18	pending			It isn’t my rule. Charles Bennett, who spent decades working out what computing
-56	19	pending			has to cost, stated Landauer’s principle this way in 2003: “the erasure of a bit or the
-56	20	pending			merging of two computation paths” has to come with a matching rise in entropy, in
-56	21	pending			the parts of the device that don’t hold the information or in its surroundings. Two
-56	22	pending			arrows meeting is two paths merging. I’m taking the shape of that rule, without the
-56	23	pending			physics, and writing it on the move as a price.
-56	24	pending			Now put it next to the chairs. The chairs said: with only so many done states,
-56	25	pending			a move that settles something and keeps every done state done is a move where
-56	26	pending			two arrows meet. The rule says: a move where two arrows meet costs at least one.
-56	27	pending			Put those two sentences side by side and read them together. A move that settles
-56	28	pending			something for good costs at least one. That works because the price sits on the
-56	29	pending			move. Chapter zero’s counter with done in two spots shows why it has to: 4 goes
-56	30	pending			to 5a and nothing else lands on 5a, and the arrows meet a tick later, on 5b. The
-56	31	pending			move as a whole lands two arrows on one, so Bennett’s rule charges it, and it pays
-56	32	pending			56
-57	1	pending			3.2 The first door: endless paper   57
-57	2	pending			every time it’s made, the time it settles the answer included. Charge each step on its
-57	3	pending			own instead, only the steps where arrows meet, and the step that settled the answer
-57	4	pending			would go free.
-57	5	pending			That’s the rule from chapter zero, the one I said was my choice. I call it the toll.
-57	6	pending			That was my word for it before I could prove any of this: there had to be a toll, a cost
-57	7	pending			in the transition, in the step itself. And look at where it came from just now. Nobody
-57	8	pending			handed it to the machine. It fell out of the chairs and Bennett’s rule together.
-57	9	pending			So it isn’t only my preference. But it isn’t free of choices either. Count what went
-57	10	pending			into it. There are three, and you can refuse each one.
-57	11	pending			The done states have to be finitely many, so the chairs run out.
-57	12	pending			Done has to stay done.
-57	13	pending			And two arrows meeting has to cost something.
-57	14	pending			Accept all three and you don’t get to refuse the toll. It comes with them. Refuse
-57	15	pending			any one, and the toll goes back to being my choice. So the question “did I have
-57	16	pending			to pick it?” has turned into three smaller questions, and those are better things to
-57	17	pending			argue about. For each one there’s a machine that walks out through that door, and
-57	18	pending			you should see each one, because a rule you can’t picture breaking is a rule you’re
-57	19	pending			taking on faith.
-57	20	pending			A PRICE ON
-57	21	pending			FINITE CHAIRS                   D O N E S TAY S D O N E
-57	22	pending			TWO ARROWS MEETING
-57	23	pending			tails                          blank
-57	24	pending			price 0
-57	25	pending			heads                         stamped
-57	26	pending			1
-57	27	pending			1
-57	28	pending			1
-57	29	pending			endless paper               let it come back down               don’t charge for it
-57	30	pending			Try each door with one rule crossed out. With endless paper, where does the next mark go? With the turning
-57	31	pending			coin, what becomes of yesterday’s answer? With the free stamp, who pays?
-57	32	pending			3.2 The first door: endless paper
-57	33	pending			You’ve already seen this machine. It’s the strip from the last chapter that never runs
-57	34	pending			out. Each move writes a 1 in the next empty box. Done stays done, the first move
-57	35	pending			settles it, and no two arrows ever meet.
-58	1	pending			58   3 Why charge for it
-58	2	pending			So Bennett’s rule never charges it anything. Two arrows never meet, so there’s
-58	3	pending			nothing to charge. The strip settles its answer at no cost on the price list.
-58	4	pending			But it didn’t get out of paying. It pays in fresh paper, on every move, forever. A
-58	5	pending			price list that only charges for arrows meeting just isn’t looking at that column. And
-58	6	pending			on any real machine the paper runs out, an assumption I’ll name at the end of this
-58	7	pending			chapter, and the chairs come back.
-58	8	pending			3.3 The second door: let it come back down
-58	9	pending			Take one coin. The only move is: turn it over. Heads is done, tails is not done.
-58	10	pending			Draw the arrows. Tails goes to heads. Heads goes to tails. Two dots, two arrows,
-58	11	pending			but they never meet. So Bennett’s rule never charges it.
-58	12	pending			And it does get to done: tails goes to heads, not done to done. At no cost.
-58	13	pending			What it broke is the second condition. The same move that took tails to heads
-58	14	pending			takes heads back to tails. Done doesn’t stay done. So it’s not keeping anything. It’s
-58	15	pending			flipping a switch back and forth, and the definition in chapter zero already throws it
-58	16	pending			out: a Thiele machine’s done never goes back.
-58	17	pending			Here’s the part of this I found sharpest. Forget about done staying done entirely,
-58	18	pending			and keep only the finite chairs. Take any move that takes some state from not done
-58	19	pending			to done. Now go through the done states, one at a time, and ask: does this move
-58	20	pending			send any of them back to not done?
-58	21	pending			If it does, you’ve found the coin: the move takes something back somewhere.
-58	22	pending			If it doesn’t, then this move keeps every done state done. That’s all the chairs
-58	23	pending			needed, for this one move. So two arrows meet.
-58	24	pending			There’s no third answer. On a finite machine, a move that settles something
-58	25	pending			either has two arrows meet, or it takes something back somewhere else. Once you
-58	26	pending			charge for arrows meeting, a finite machine has only one way to make that change
-58	27	pending			for free. Somewhere the same move must take a YES back to NO.
-58	28	pending			That’s narrower than “every record costs.” It’s still true, and I’ll take it.
-58	29	pending			One more picture, so you don’t think it’s tidier than it is. Take three cards, T0,
-58	30	pending			T1 and T2, with a star on T1, and a move that sends T0 to T1, T1 to T2, and T2
-58	31	pending			to T1. T0 gains the star, so something settled. T1 loses the star, so something was
-58	32	pending			taken back. And T0 and T2 both land on T1, so two arrows meet. So Bennett’s rule
-58	33	pending			charges this move, and yet it doesn’t keep anything for good. Charged moves and
-58	34	pending			permanent moves aren’t the same list, and what’s true only goes one direction: on a
-58	35	pending			finite machine, every move that settles something for good is a move Bennett’s rule
-58	36	pending			charges.
-58	37	pending			And there’s an exact way to say which moves Bennett’s rule charges no matter
-58	38	pending			what the rest of the price list looks like. A move where two arrows meet gets charged
-58	39	pending			by every price list that follows the rule; that’s what the rule says. A move where they
+44	1	revise	The modern halting result being derivable from the symbol-printing result differs from Turing stating that result in modern terms.	Show what a halting decider would tell us about the watcher, then state the historical distinction.	44   1 Any machine that steps
+44	2	retain	Kleene's 1952 formulation is credited separately from Turing's result, and the modern name is considered next.		the halting problem, so in a real sense he had it. But he never wrote it down that
+44	3	retain	Davis's priority for the wording is a qualified historical claim. Preserve “seems” and the year it modifies on the next line.		way. Stephen Kleene stated it in 1952. Martin Davis seems to be the first to have
+44	4	retain	The attribution points back to Hamkins and Nenu's historical study, not to Devon discovering the bibliography himself.		called it “the halting problem,” in 1958. That’s from the same paper by Hamkins
+44	5	retain	“Checked, line by line” describes the historical research their paper reports. The earlier paragraph identifies what they were checking.		and Nenu, who went back to Turing’s 1936 paper and checked, line by line.
+44	6	revise	“The one sitting right in the hole” has no usable referent.	Refer to the version of the tape machine whose rule table can end at STOP.	So the machine that stops, the one sitting right in the hole, is Turing’s machine
+44	7	revise	The later convention matters to this book because it supplies a persistent observation.	Give the STOP reading as its concrete use.	the way people later learned to read it. It’s the one chapter zero meant when it said
+44	8	retain	An observed halt remains a fact about the run even if future ticks keep reporting the same stopped state.		Turing’s machine already has something that settles and stays settled: whether it
+44	9	revise	Turing's original decision questions concerned designated output symbols. Saying his machine simply printed forever obscures runs that fail to do so.	Limit the comparison to a machine successfully producing successive answer digits.	has stopped. His own machine, the one that printed forever, kept something else for
+44	10	retain	What is kept in the digit example is each output already produced, as distinct from reaching STOP.		good: every digit it printed. Chapter twenty-three comes back to that.
+44	11	retain	The final paragraph asks a single declared question of the machine, so the latch reading is clear.		Put it together. Read a Turing machine through “has it stopped?” Give the
+44	12	retain	Giving a stopped state a successor by leaving it in place is an explicit convention that completes the rule.		stopped line a next line by letting it stay put. Now point to the stopped line. One
+44	13	retain	The arrow from the last running state witnesses actual entry into STOP in the run under discussion.		arrow gets there from the last running line. Draw the arrow from the stopped line
+44	14	retain	The extra outgoing arrow from STOP is a self-loop, because its next report and complete state stay fixed in this construction.		itself. Its tip lands in exactly the same place. Holding that very line still is what
+44	15	retain	Meeting the two arrows is a structural fact under this extension. The monetary language denotes a separate assigned price.		makes the arrows meet right there. That’s the step I charge for. Charging for it is
+44	16	retain	The author explicitly distinguishes deciding to charge from proving the collision; both are needed for the book's larger comparison.		still my choice. That something gives there isn’t.
+44	17	retain	The next problem restricts the number of available states after allowing unlimited supply here.		The dots in this chapter could go on forever. The next question is what happens
+44	18	retain	Running out of paper leads directly into Chapter 2 on finite room and the cost of a merge.		when they can’t, when the paper runs out.
+45	1	retain	The chapter number follows the just-finished explanation of how to draw a run.		CHAPTER 2
+45	2	retain	Room recalls the pencil and paper used for the preceding examples.		Running out of room
+45	3	revise	Drawing only dots gives the reader no record of the order.	Draw an arrow from the old dot to the fresh one at each tick.	Draw a fresh dot every time the machine takes a step. That’s one way to keep every
+45	4	revise	“There’s only one behind it” needs a direction and an exception for the first dot.	Point to a newly added dot and follow its incoming arrow.	yesterday. When you ask which dot it came from, there’s only one behind it.
+45	5	revise	The edge of a physical sheet supplies an unintended answer: turn the page.	Give the reader a fixed allowance of places for this machine.	But nobody has a sheet that never ends. So what happens when the paper is
+45	6	revise	“Finite” by itself hides the question of reusing a place.	Ask what can still be recovered after all the places have been used.	finite?
+45	7	retain	The heading counts the participants and the available destination chairs.		2.1 Four people, three chairs
+45	8	revise	The coin alternative leaves the reader without miniature chairs.	Draw four circles on paper and use coins for the people.	Do this one with real chairs, or with coins on a table. It takes about a minute.
+45	9	retain	The folio locates the beginning of the chair experiment.		45
+46	1	revise	The picture already shows everyone sitting. Use the red boundary to explain why the reader can see four occupied chairs under a heading that says three.	Count the three starting chairs inside the line and the fourth beside the door. Only the three inside are destinations.	Sit four people down, one per chair.
+47	1	retain	The header keeps the intended count of destinations visible on returning from the plate.		2.1 Four people, three chairs   47
+47	2	retain	The box supplies a physical boundary a coin can cross; three chairs go inside.		Draw a box on the floor and call it the done room. Put three chairs inside it and
+47	3	retain	The fourth chair by the door makes an unfinished starting place directly visible.		one chair outside, by the door. Sit four people down, one per chair. Hand each
+47	4	revise	Calling a slip a try confuses the record of the start with the person representing the try.	Give each coin its starting seat on a slip and first run one coin alone.	person a slip saying where they started. Each slip is a different try at the same
+47	5	revise	“On any one try” leaves the reader to reconcile the individual and collective experiments.	Set the other coins aside for one turn, then put them back to compare the four possible starts.	machine. On any one try the machine has just one chair to move from. The three
+47	6	retain	Three already-done starts and one waiting start exhaust the arrangements being compared.		inside are already done. The one by the door isn’t.
+47	7	revise	“Moves everybody at once” sounds like four people are part of one machine state.	Explain that four tokens let us lay four separate trials side by side.	One move of the machine moves everybody at once: each person gets up and
+47	8	revise	One fixed rule has to govern every trial, even when we work it out one chair at a time.	Ask for one destination per starting chair, written down before moving the coins.	goes to whatever chair the rule sends them to. There are two rules about where
+47	9	retain	The next two restrictions specify exactly which destination arrows can be drawn.		they can go.
+47	10	retain	“Done stays done” is readable as an instruction about the floor line just introduced.		Nobody inside may end up outside. Done stays done.
+47	11	retain	The outside participant walking in represents the answer becoming done during this move.		The person by the door has to end up inside. This is the move that settles their
+47	12	retain	“Answer” ends the outside participant’s rule and connects the room game to the book’s question.		answer.
+47	13	revise	There are four chairs visible and one always ends empty.	Ask whether each person can have an inside seat to themselves.	Now try to finish the move with one person in each chair.
+47	14	retain	Seating the insiders first splits the proof into cases that can actually be tried.		Seat the three insiders first. Did two pick the same chair? Then you’ve already
+47	15	retain	If the insiders take separate seats all three are used; if two meet the reader has a witness already.		found the two starts that meet. Did they take separate chairs? Now all three are full.
+47	16	retain	The door participant’s question now has a visible set of occupied destinations.		Bring in the person from the door. Which chair could they take without sharing?
+47	17	retain	The two arrows encode two possible starts finishing in the same complete state.		Two people, one chair: two arrows, one landing place.
+47	18	retain	The red label sits beside the pair of arrows with the shared endpoint.		two people, one chair
+47	19	retain	The floor label tells a reader the three seats belong to the same permanent set.		THE DONE ROOM
+47	20	retain	The door label identifies the lone open circle as the unfinished start.		by the door
+47	21	revise	“Point to a spare chair” invites pointing outside, which the newcomer cannot use.	Trace two particular arrows, first from the leftmost seat and then from the door.	Seat the three people who are already inside. Now bring in the person by the door. Point to a spare chair.
+47	22	revise	Giving everybody a seat could mean changing the floor drawing or keeping a new record.	Ask which of the two starting slips can be recovered by looking only at that shared chair.	What would you have to change to give everybody a seat of their own?
+47	23	retain	Ten inside lets the reader repeat the same count without rearranging a real room.		Try it with more chairs. With ten inside and one by the door, eleven people have
+47	24	retain	The extra person survives increasing the number of chairs by two orders of magnitude.		to fit into ten chairs. With a thousand inside and one by the door, it’s a thousand
+47	25	retain	The thousand-and-one comparison supplies a numerical bridge to any finite room.		and one people for a thousand chairs. It doesn’t matter how big the room is, as long
+47	26	retain	The two cases concern the already-done people, whose moves cannot take them outside.		as the number of chairs is finite. Either two insiders share or they fill every inside
+47	27	retain	If all seats are already claimed, the newcomer's destination necessarily has a second claimant.		chair before the newcomer arrives.
+47	28	retain	It is a worthwhile surprise that the person entering may get an entire chair to themselves.		Notice who ends up sharing. It doesn’t have to be the newcomer. The rule could
+47	29	revise	“Empty-looking” suggests an optical illusion instead of a genuinely unused destination.	Say that the newcomer gets a seat to themselves and two insiders share another.	send the newcomer to an empty-looking chair and send two insiders to the same
+47	30	revise	Only a reader who remembers both versions of 5 will understand the labels unaided.	Recall that 5a and 5b both display 5, and write down their respective successors.	chair somewhere else. Chapter zero already showed you that: 4 went to 5a, and the
+47	31	revise	Meeting “a tick later” confuses following one participant in time with comparing different starting states under one rule.	Distinguish when a traveler first encounters the shared destination from where the rule already has two incoming arrows.	arrows met a tick later on 5b. What’s forced is that two arrows meet somewhere in
+47	32	retain	The choice of rule determines which destination has the two incoming arrows.		that move. Where they meet depends on the rule.
+48	1	retain	The running chapter title orients the reader after the chair drawing.		48   2 Running out of room
+48	2	retain	The term one-to-one comes after the coins can be tried, so it names a distinction the reader has seen.		Two words I’ll need from here on. A move is one-to-one when two different
+48	3	retain	The test compares the destinations of any pair of distinct starts under the same rule.		starting places always end up in two different places: nobody shares a chair. A move
+48	4	revise	A move with several collisions is described as if it were itself one merge.	Locate a merge at each shared destination and use a missing starting slip to demonstrate its effect.	that isn’t one-to-one is a merge: two arrows, one landing place.
+48	5	revise	“Say what the chairs showed” hands the reader a symbolic exercise before defining K.	Name K as the count of inside chairs first, with three, ten and a thousand as values.	Now say what the chairs showed in those words. Take any move that keeps done
+48	6	revise	The count of done states is required to be finite.	State finiteness beside the introduction of K and tie the entering state to the person by the door.	states done and takes one state from not done to done, on a machine with K done
+48	7	retain	Different destinations for all K insiders must use K distinct inside seats.		states. If the move were one-to-one, the K people already inside would fill all K
+48	8	retain	No spare inside seat remains for the newcomer if the insiders all sit separately.		inside chairs with nobody sharing, and the newcomer would have nowhere to land.
+48	9	revise	“The point was the smallest case” is false here: one done state and one outside state would suffice.	Call the opening point a small example and give its two shut seats and one open seat without a minimality claim.	So it can’t be one-to-one. It merges. The point was the smallest case: two shut dots
+48	10	retain	The opening point’s two shut states can both be represented as chairs inside the floor line.		for chairs, and open coming in.
+48	11	revise	“That’s the whole argument” repeats the conclusion instead of testing what made it go through.	Try shifting everyone along an endless row of occupied seats.	That’s the whole argument, and it’s the chairs. The only thing finiteness did was
+48	12	revise	The finite-occupancy premise deserves a visible failure when the row is infinite.	Show that a one-seat shift frees the first seat despite starting with every seat occupied.	make “it fills all K done states” true: K people into K chairs with no sharing leaves
+48	13	revise	The reader can personally find where the endless-row move breaks on a finite row.	Ask which destination to give the person in the last seat.	no empty chair. That’s the one place the size of the room mattered.
+48	14	retain	The heading turns from the author's proof to the older work behind its counting step.		2.2 This is very old
+48	15	retain	The author credits a long-standing argument immediately after the reader has worked it.		The piece of mathematics doing the work there is old, but it isn’t mine. Put more
+48	16	retain	The box comparison counts assigned objects exactly as the chair comparison counted coins.		things into boxes than there are boxes, and some box gets two. People call it the
+48	17	revise	“Pigeonhole” appears just before the paragraph jumps to human hair.	First put a pigeon in a named hole, then identify Leurechon by the example he wrote.	pigeonhole principle. The earliest use of it I could find is Jean Leurechon in 1622,
+48	18	revise	The hair-count statement would require an upper bound and enough people.	Make the pigeonhole test conditional on having more people than possible counts.	stating in one sentence, with no argument, that somewhere two people must have
+48	19	revise	The chairs seem unrelated to the number of hairs until their labels are specified.	Seat each person on the chair labeled with their hair count.	exactly the same number of hairs on their heads. The first name for it I could find
+48	20	revise	Dirichlet is introduced as a surname without saying why he is here.	Identify the mathematician's drawer terminology as a new name for the same argument.	came from Dirichlet, who used it in 1842 and later called it the drawer principle. It’s
+48	21	revise	The child comparison risks making the reader feel slow for having to think this through.	Trade chairs for drawers as a concrete test of which part of the proof survives.	the kind of fact a child accepts and a mathematician spends a whole career finding
+48	22	revise	The historical point concerns the counting rule's reuse; “new uses” leaves all the work offstage.	Let the reader carry the same assignment argument across all three examples.	new uses for.
+48	23	retain	Finding an earlier use twice gives the history a personal question to answer.		And the use I just made of it turned out to be old too. I found that out twice, and
+48	24	retain	“The second time stung more” is an author's observation with a payoff in the next discipline.		the second time stung more.
+48	25	revise	Loschmidt speaks before the reader knows what Boltzmann hoped to explain.	Open the divider in the box and introduce Boltzmann’s gas question before the objection.	The first time was physics. In 1876 Josef Loschmidt pointed out, against Ludwig
+48	26	revise	“A gas settles down” gives the reader nothing visible to look for.	Say that the gas spreads from one side into the available space.	Boltzmann’s account of how a gas settles down, that the laws of motion run just as
+48	27	revise	“Reverse every molecule” could mean rotate it.	Reverse each molecule’s velocity at one instant and trace it back into the original side.	well backwards: reverse every molecule and the gas retraces its steps.
+48	28	revise	The assistant's relationship to Max Planck obscures whose question the reader is considering.	Name Ernst Zermelo immediately and ask whether the gas could return on its own.	Twenty years later, in 1896, a young assistant of Max Planck’s in Berlin pushed
+48	29	revise	Recurrence receives its name before the reader has imagined a return.	Ask the return question first, then credit Poincaré's result and its date.	harder. He used Henri Poincaré’s recurrence theorem from 1890. Follow the gas in
+48	30	revise	“Motion preserving volume” can sound like merely keeping the gas in the same box.	Describe a region of possible positions and speeds, its conserved volume and its finite available volume.	a bounded region of places and speeds, with the motion preserving volume. From
+48	31	retain	“Almost every” and arbitrary closeness both matter; neither universal nor exact return follows.		almost every start it comes back as close as you like to where it began, again and
+48	32	revise	“Climbing away” would require specifying the reading that climbs.	Ask whether the system could permanently settle far from the arrangement it keeps revisiting.	again. What could keep climbing away from its starting value in a world that keeps
+48	33	revise	Zermelo’s late reveal makes the reader retrospectively reassign the question.	Identify him when he asks it and bring his return question forward.	coming back like that? The assistant was Ernst Zermelo, the same Zermelo who
+48	34	remove	The remark about later axioms introduces another discipline with no bearing on this proof.	End the explanation with the distinction between coming close and coming back exactly.	would put set theory on firm axioms twelve years later.
+48	35	retain	Boltzmann's timescale answer addresses the possibility of seeing a return.		Boltzmann answered the same year, not very politely, that you’d have to wait
+48	36	retain	The duration of an experiment matters to the reply, and Uffink is the source of the characterization of tone.		so long for a return that nobody would ever see one. (Jos Uffink, who wrote the
+48	37	revise	The encyclopedia title interrupts the participants’ exchange.	Identify Uffink by his work on the history of physics and put his reading of the exchange together.	Stanford Encyclopedia’s entry on Boltzmann’s physics, calls that reply drenched
+48	38	retain	The assessment of Zermelo's reasoning is attributed to Uffink, separate from the physical argument.		in sarcasm and bitterness, and calls Zermelo’s paper a careful logical argument.)
+48	39	revise	The 1893 date is helpful but “a bounded world” omits a necessary assumption.	Relate the 1893 discussion to the recurrence conditions already described and the prospect of permanent settlement far from the start.	Poincaré had already put the clash in print himself, in 1893: a bounded world under
+49	1	retain	The running head locates this mathematical detour in the historical section.		2.2 This is very old   49
+49	2	revise	“Mechanics alone” could be mistaken for a theorem about every possible motion.	Refer back to the conditions on the evolving set of gas arrangements.	mechanics alone comes back near where it started, while the laws of experiment,
+49	3	revise	Extrapolating lab measurements to a final state of the universe takes us away from the box the reader can picture.	Ask whether this system could settle permanently far from the arrangements it keeps revisiting.	pushed all the way, send the universe toward a final state it can never leave.
+49	4	retain	Zermelo’s question makes a good reason to get the pencil and dots back out.		You can see Zermelo’s point on the dots from the last chapter. Draw a finite
+49	5	revise	The drawing needs an outgoing arrow at every dot before counting the incoming ones.	Give each dot one arrow out first, then forbid shared destinations and count arrows.	number of dots where no two arrows ever land on the same dot. Every dot has one
+49	6	revise	The first-repeat question jumps directly to its answer without asking how we would check.	Put the pencil on a specific dot and distinguish the first incoming arrow from the returning arrow.	arrow in and one arrow out. Follow any run. At the first repeat, could the dot you
+49	7	revise	“That would take two arrows” is the central deduction and needs the reason their origins differ.	Show that every preceding dot before the first repeat was distinct.	reach be anywhere but the start? No: that would take two arrows into one dot. So
+49	8	retain	Finiteness guarantees the walk eventually does revisit a dot, independently of the collision argument.		since the dots are finite and it can’t keep finding new ones, it has to come back to its
+49	9	retain	Returning to the start lets the reader apply a color test to that very walk.		start. Every run goes around in a loop. Now color the start white and some dots
+49	10	retain	Requiring all future dots to stay black makes permanence observable on the drawing.		black, done stays done. Can a run go from white to black? If it did, it would have to
+49	11	retain	The forced return to white and the obligation to stay black contradict each other on the same run.		come back around to its white start, and black can’t go back to white. So it can’t. A
+49	12	retain	Both a finite sheet and distinct destinations are required for the conclusion.		machine where no two arrows ever meet, on a finite sheet, can never settle anything
+49	13	retain	“New for good” is essential; a machine already black is outside this claim.		new for good.
+49	14	revise	“With the infinities taken out” hides a difference besides system size.	Distinguish exact return on dots from near return for the gas.	That’s Zermelo’s objection, with the infinities taken out. On a finite set you
+49	15	revise	The bounded waiting time follows from the dot count; use a number the reader can draw.	Six dots force a return in at most six moves, before returning to the physical question.	don’t need Poincaré’s theorem. And the wait isn’t enormous; it’s at most as many
+49	16	revise	“Spread through an empty box” leaves the source of the gas unclear.	Refer back to the occupied half of the box with the divider.	steps as there are dots. Zermelo was asking about heat. Let gas spread through
+49	17	retain	The observation to be explained is that gas reliably spreads, even though its motion can run backwards.		an empty box. Why does it spread out so reliably if the motion of its molecules
+49	18	revise	The physical law’s name comes before a concrete reason to care about its quantity.	Count arrangements that look the same from across the room before introducing entropy.	can bring it back? The rule his question puts under pressure is the second law of
+49	19	retain	The qualification about isolated systems and the ordinary large scale belongs with the second law.		thermodynamics: the total entropy of an isolated system doesn’t decrease in the
+49	20	retain	Different molecular arrangements can give us the same visible condition of the gas.		ordinary large-scale account. Think of the ways the gas could look the same to us.
+49	21	retain	The corner and spread-out cases concretely distinguish small from large numbers of arrangements.		Far more arrangements of its molecules look spread out than look crowded into
+49	22	revise	“Puts a number on that difference” leaves the reader guessing which direction the number goes.	Say which visible condition has greater entropy in this counting argument.	one corner. Entropy puts a number on that difference. A quantum version came in
+49	23	retain	The date and both authors credit the particular quantum return theorem being used.		1957, when P. Bocchieri and A. Loinger proved a return result for closed quantum
+49	24	revise	“Possible energies” alone gives a new reader no example of when a return theorem applies.	Give fixed energy evolution with finitely many independent states as one sufficient case.	systems under conditions on their possible energies. A system with only finitely
+49	25	revise	“Finitely many independent” next to “endlessly many” looks like a contradiction until combinations are explained.	Say that continuously many combinations of a finite set remain possible.	many independent quantum states is one case. Isolation alone doesn’t promise a
+49	26	revise	The word “neighbor” leaves the proof distinction to the reader.	Test the six-dot proof by asking whether one could draw one dot for each combination.	return. That’s a neighbor, not the same proof: even a small quantum system has
+49	27	retain	How a record is measured is extra information needed to turn the quantum result into a claim about an answer.		endlessly many states, and you’d have to say how a record is read off it. I know their
+49	28	retain	The author's personal account distinguishes what he has read from what he cannot check behind the paywall.		paper only from its abstract; the rest is behind a paywall, and I’m not paying to read
+49	29	retain	“Papers should be free” is Devon speaking directly and belongs with the account of access.		a paper. Papers should be free.
+49	30	retain	The return to the second, more personal disappointment pays off the earlier promise.		The second time was computer science, and that’s the one that stung. Picture a
+49	31	revise	Letter input is introduced before the reader has anything to ask of its machine.	Give it the job of remembering a b and work one repeated letter through the chairs.	small machine that reads letters, one move per letter. If every letter just reshuffles
+49	32	revise	The term permutation automaton can wait until the reader has personally tried several rearrangements.	Name the model after the chair argument and translate permutation as rearrangement.	its states, no two arrows meeting, people call it a permutation automaton, and the
+49	33	revise	“Sets of inputs” means strings of letters in this example.	Give one specific collection the machine cannot recognize before introducing Pin's more general class.	sets of inputs such machines can pick out are called group languages. Jean-Éric Pin’s
+49	34	retain	The 1992 paper is credited for studying a wider definition of a reversible letter machine.		1992 paper on reversible automata takes a wider class, where a letter may also leave
+49	35	retain	Letting a letter supply no successor at some state is the specific change in Pin's model.		some states with no move at all, and sorts out what those machines can recognize.
+49	36	revise	“In that world” blurs Pin’s partial machines with the everywhere-defined permutations used in the following proof.	Prove the elementary obstruction for total rearrangements before introducing Pin.	In that world the chairs argument is folklore: a machine like that can’t recognize
+49	37	retain	Seeing a b once really does mean the answer must then stay YES under every continuation.		“has seen a b at some point,” because recognizing it would mean a done that stays
+49	38	retain	The all-b input is enough to witness the failure of any finite rearrangement rule for b.		done. Try feeding it nothing but b’s. Keep shuffling finite chairs the same way and
+49	39	retain	When the original chair returns, the same complete state must give the same reading.		the starting chair comes round again. What should it answer there? Before the first
+49	40	revise	“Going quantum doesn’t get around it” overstates what holds once intermediate measurements are allowed.	Introduce the timing of the measurement as the issue and distinguish the two models.	b it owed you NO. Now it owes you YES. Going quantum doesn’t get around it. Alex
+49	41	revise	The group-language characterization needs a success condition and a named class of models.	Attribute the comparison, state fixed advantage over guessing, and specify measurement only at the end.	Brodsky and Nicholas Pippenger showed in 2002 that a quantum version that only
+50	1	retain	The chapter title in the margin still serves a discussion of the consequences of a finite stock of states.		50   2 Running out of room
+50	2	retain	The comparison to group languages needs the specified measurement schedule and recognition criterion from the preceding line.		measures once, at the end, recognizes exactly the same group languages. One that’s
+50	3	retain	Permission to stop on an intermediate result is the new behavior that the reader must track.		allowed to measure after every letter, and stop on what it sees, does better, and “has
+50	4	retain	“Has seen a b” is the same question just tested on an endless sequence of b's.		seen a b” is one of the things it picks up. A measurement that can stop the machine
+50	5	revise	An observation by itself need not stay recorded; the model makes a decision final when it stops.	Explain why no subsequent letter changes a stopped YES.	is a record that stays. That’s the extra thing that lets it in.
+50	6	revise	“Then the closest one” doesn't identify what came close or why the work has two authors.	Introduce Ouldridge and Wolpert with the question about the physical cost of one letter after another.	Then the closest one, and it’s recent. In 2023 Thomas Ouldridge and David
+50	7	revise	“Built the way real computers are” assigns every computer the same constraints.	Give a specific box access just to its incoming letter and memory cell.	Wolpert worked out the physics of a small machine built the way real computers
+50	8	retain	The same physical update on every letter prevents choosing a different guessed distribution at every time.		are: the same physical step run over and over. They sorted what such machines
+50	9	revise	“Smallest machine” initially sounds like the physically smallest device.	Specify the finite state-and-letter model and correctness on every string.	recognize into two kinds. If the smallest machine for a job has a letter where two
+50	10	retain	The structural merge is unavoidable in any finite machine of the specified kind doing the same job.		arrows meet, every machine for that job does, and on their derivation running it
+50	11	revise	“Running it gives off entropy” elides inputs and access assumptions and suggests the charge applies to each run individually.	State what the mechanism sees and introduce an average over a fair input source.	gives off entropy that no cleverer design can get back. If the smallest machine only
+50	12	retain	The claim of possible zero dissipation for rearrangements is stated as an in-principle claim within the physical model.		reshuffles, they find it can run with no unavoidable entropy at all.
+50	13	retain	Turning the paper's negative question into the positive one just swaps the YES and NO labels.		One of their worked examples is exactly “has not seen a b,” which is “has seen
+50	14	revise	“Turned inside out” does not show what the two old readings were on the two visits.	Use a light and have the reader display its setting with a coin.	a b” turned inside out. Work their formula through on that example, with each
+50	15	retain	Drawing a and b independently with equal chances can be reproduced by a fresh coin toss for each letter.		letter drawn independently and a and b equally likely, and the price has a size. Two
+50	16	retain	Only an incoming b makes the two prior values of the ever-seen cell coincide.		arrows meet only when a b comes in, on the question of whether it’s the first one.
+50	17	retain	The string a,a,b,b lets the reader find a first b and a later b without any other inputs.		Write down a, a, b, b. Ask at each b whether the old box was empty of b’s. The right
+50	18	retain	The first b finds the light off and the next one finds it on. A string of a's has no such visit.		answers are yes, then no. A run with all a’s never gets asked. The step has to use
+50	19	revise	“Betting odds” could mean merely choosing the most likely single answer.	Allocate a share of the probability to each possible old cell and work half, quarter and eighth shares.	the same betting odds whenever a b does arrive. It has no clock to tell these visits
+50	20	revise	“Best fixed guess shrinks” fails to identify which outcome becomes unlikely.	Estimate the share of incoming b's that can possibly find the light still off.	apart. The best fixed guess shrinks like one over the length of the run, and being
+50	21	revise	A logarithmic price arrives before the reader knows how odds translate to cost.	Assign one additional bit for each halving of the probability given to the observed outcome.	that surprised once costs the logarithm of the length. In bits, the logarithm counts
+50	22	retain	The doubling example makes the base-two logarithm countable without a calculator.		doublings. Go from 1 to 2 to 4 to 8. Three doublings, so the logarithm of 8 in base
+50	23	revise	The small extra charge gets lost in an otherwise unmotivated ten-doubling calculation.	Identify the smaller charges for the b's after the first and include them in the total.	two is 3. It takes ten doublings to get from 1 to 1,024. The full count has a small
+50	24	revise	“Ten and a half” is a coarse rounding of a number nearer 10.4.	Report about 10.4 bits on average at a thousand letters and keep the calculation in the book.	extra term. Averaged over thousand-letter runs, it comes to about ten and a half
+50	25	retain	Doubling a long run adds about one bit to the total rather than to each letter.		bits for the whole run. Double a long run and the bill grows by about one bit.
+50	26	revise	A new machine is easier to compare if the light and the letters remain the same.	Change only the rule from ever seen b to last letter was b.	A machine that writes over what it holds at every letter, like one that keeps
+50	27	revise	“Loses about a bit a letter for good” needs a mechanism.	On fresh fair draws, the previous letter being overwritten is independent of the one now visible.	whether the last letter was an a, loses about a bit a letter for good. The logarithm is
+50	28	revise	“Not knowing the time” would explain the first light but not the overwrite light.	Attach the time comparison explicitly to the ever-seen question.	a price on not knowing the time.
+50	29	revise	“A counter as long as the run” sounds like physically hauling a length of paper.	Give the step the draw number and test the first draw against the third.	In their accounting a step that carries a counter as long as the run has a bounded
+50	30	retain	The finite upper bound is independent of run length; it does not mean zero accumulated cost.		total loss, whatever the length. The formula for a step that repeats, with the run’s
+50	31	revise	The author of the formula needs to be connected to this particular use of a fixed guess.	Credit Schaefer and coauthors for the best fixed odds for a repeated process.	average as the best guess, is in a 2026 paper by J. Schaefer and three coauthors, and
+50	32	retain	Norton's 2013 work is a separate physical route to a logarithmic dependence.		John Norton found the same logarithm in 2013 for a computer that drifts through
+50	33	revise	“Thermal jiggling” is vivid but “their paper” then seems to refer to Norton or to Schaefer.	Describe random motion from heat and name who supplied the letter model.	its steps on thermal jiggling. So the counting, and a physical price on it, were in
+50	34	revise	The calendar comparison obscures which calculation was the author's.	Credit the 2023 model and state which example Devon worked through from it.	their paper three years before this book. Their price comes out of the physics of the
+50	35	retain	The chosen toll in the next chapter has a different origin from a model-derived physical price.		device. Mine, in the next chapter, is a choice I make and say so.
+50	36	retain	The one-use device is a relatable way to ask what it would take to do the reverse job.		Suppose somebody brings you a device that does the job once. When you ask for
+50	37	retain	Needing a new part motivates counting what was consumed on the first try.		a second turn it needs a new part. Was that part doing some of the work? David
+50	38	retain	The question gives Deutsch and Marletto a reason to appear before naming the field.		Deutsch and Chiara Marletto ask what changes a device can bring about while
+50	39	retain	Repeatability states the particular property of a constructor that this argument needs.		keeping the ability to do the job again. They call this way of asking questions about
+50	40	retain	The name constructor theory now labels an approach the reader can describe with the one-use device.		physics constructor theory. If a device can do the forward job that way, can any
+50	41	revise	Several new scientists arrive with no visible link between a repeatable device and their experiment.	State the repeatability question in one paragraph and introduce the photon experiment in the next.	device reliably do the reverse job too? Marletto, Vlatko Vedral and their coauthors
+51	1	retain	The running head previews the new subsection near the foot of the page.		2.3 The hotel that never runs out   51
+51	2	revise	An “irreversible task” built from partial swaps needs parts with a specified reversible behavior.	Explain what an encounter between bits exchanges and distinguish it from repeating the entire cycle.	built an irreversible task out of a machine of quantum bits that partly swap their
+51	3	retain	Photons get an ordinary-language introduction as packets of light used to carry the bits.		states, and ran it with individual packets of light called photons. A quantum bit gives
+51	4	retain	Fixing a measurement before talking about the two possible answers is essential.		you one of two answers when you read it a particular way. There are other ways
+51	5	retain	A definite result for one choice of measurement can leave uncertainty for another.		to read it, and a preparation that settles one reading can leave another uncertain.
+51	6	retain	Violaris and Marletto are credited specifically for the argument about repeating cycles.		Maria Violaris and Marletto argued that this machine, run in a cycle, can take a
+51	7	retain	The definition of a pure state concerns its preparation and does not promise certain answers to all possible measurements.		bit in one fully specified quantum state (a pure state) and leave it with the same
+51	8	revise	“Same readings” might imply every measurement gives the same individual result.	Say that the statistics agree with those of a mixture of preparations.	readings as a random mixture of different preparations. That’s a mixed state. They
+51	9	retain	Put the claim about inability to repeat the reverse reliably in the authors' own argument.		argue that running the machine in a cycle can’t reliably turn it back, even though
+51	10	retain	An individual reversible interaction and a repeatable reverse task are different demands in the experiment just described.		every piece of it can be reversed. They take that as a reason to ask whether erasing
+51	11	revise	“Usual bound” appears without units, assumptions or a value a newcomer could recognize.	Present the cost of erasure as the question the authors raised and state what chair counting establishes.	can cost more than the usual bound.
+51	12	revise	“Exact, classical relative” leaves the reader to work out the relationship.	Recreate the obstruction by walking into the room and then attempting to undo the walk.	The chairs are a small, exact, classical relative of that: a set of states the step can’t
+51	13	retain	The no-exit condition is what makes the reverse task fail in the chair model.		leave, a task that’s possible, and no way back. Theirs is quantum and approximate
+51	14	revise	“Mine is counted” gives the physical experiment and the chairs no definite points of comparison.	Identify the chair obstruction as something the reader can settle by following permitted moves.	and aimed at physics. Mine is counted. Deutsch and Marletto’s paper on information
+51	15	revise	“Measuring one quantity disturbs another for good” can sound true of every measurement and every other quantity.	Specify the circumstances discussed by Deutsch and Marletto and ask what restoring the whole measurement entails.	has another neighbor in it: measuring one quantity disturbs another for good, and
+51	16	revise	Keeping the answer while undoing everything appears to make two incompatible demands.	Give the reader a dial initially ready and then indicating a particular result.	nothing can undo the disturbance while the result is still being kept. That’s a second
+51	17	revise	“A second way of saying” overidentifies the authors' physical claims and this finite exercise.	Use restoration of the whole record as a question connecting the two cases.	way of saying that a record that stays makes the step impossible to run backwards.
+51	18	retain	Walking in and trying to undo one's own walk has an observable answer without symbols.		Try walking into the done room and then playing a set of moves that undoes
+51	19	retain	Link Rogers to his study of composing moves before using his more general setting.		your walk. Where would you finish? Morgan Rogers studied the general setting for
+51	20	retain	The premise concerns an undoing sequence that is itself made from permitted moves.		this argument: if every move can be undone by some other sequence of moves, you
+51	21	retain	Leaving the room would violate the permanence requirement on those moves.		can never enter a room you’re not allowed to leave, because the undoing sequence
+51	22	retain	On a finite set a one-to-one everywhere-defined move is a rearrangement and its return gives a concrete inverse.		would have to take you back out. On a finite set, a move where no two arrows meet
+51	23	revise	“Everybody comes home” at one time needs an argument when individual cycles have different lengths.	Choose a multiple of all the cycle lengths and finish that many repetitions after the first move.	can always be undone that way: repeat it enough times and everybody comes home.
+51	24	retain	The admission about prior work gives the history a purpose consistent with the author's own account.		So the counting isn’t mine. It had homes in physics and in automata long before
+51	25	revise	Landauer's name and the year precede any explanation of what he priced.	Describe two old bit values leading to the same fixed value on resetting a device.	me, and a physical price on it since Rolf Landauer in 1961, worked out again for
+51	26	retain	The finite letter example and the later toll each deserve separate attribution.		machines that read letters a few years before me. What I do with it starts in the next
+51	27	retain	The next chapter is the right place for the author's chosen price after the physical examples.		chapter.
+51	28	revise	Repeating the letter light experiment after constructor theory breaks the narrative and changes the input string without a new job for it.	Move the reader's first-vs-later b test into the original letter model discussion.	Feed the box four letters, a, b, a, b. Its job is to remember whether a b has ever
+51	29	retain	The two visits to b can come from different old answers while leaving the same new answer.		come. At the first b the box reads zero before and one after. At the last b it reads one
+51	30	retain	Withholding all but the letter and the final light gives a precise test of missing information.		both times. Hand me just the letter b and the one it left behind. Which time was it?
+51	31	retain	The draw number changes which previous light settings are likely from that point in the run.		Let the box see the clock and the odds change. At the very first letter the old cell
+51	32	revise	“Ten letters in” can mean before the tenth or after the tenth.	Compare before the first draw with before the third, after two explicit draws.	had to be zero. Ten letters in, all ten would have had to be a for it still to be zero.
+51	33	retain	The visible clock is what allows the guess to depend on time.		One guess used on every b misses that difference. The price in this example depends
+51	34	retain	The model's local view places a limit on what the step can use in the calculation.		on what the step can see.
+51	35	revise	An isolated page reference puts the worked explanation far from the reader's question.	Place the reference to the in-book two-draw calculation at the end of the letter-cost example itself.	The whole calculation starts on page 404.
+51	36	retain	The hotel heading marks a deliberate change from a fixed stock of seats to endlessly many.		2.3 The hotel that never runs out
+51	37	retain	“Endlessly many” explicitly changes the earlier room-size assumption.		Now the way out. If the chairs run out, give the room more chairs. Endlessly many.
+51	38	retain	Writing at the next empty square gives the infinite supply a rule that can still be tried finitely.		Take a strip of paper that never ends. Each move writes a 1 in the next empty
+51	39	retain	At least one 1 is a test for settlement that the reader can apply after the very first write.		box. Done means “there’s at least one 1 on the strip.” Check it against everything
+52	1	retain	The running chapter title places the continuing strip example in the room argument.		52   2 Running out of room
+52	2	retain	The first 1 remains on the strip, supplying a visible reason for permanence.		so far. Done stays done: once there’s a 1, there’s always a 1. The first move takes
+52	3	retain	The first tick converts a blank strip to a marked strip, so there is an actual new settlement.		the empty strip to done. And no two arrows ever meet: two different strips it can
+52	4	revise	Telling the reader to erase the last 1 sounds like an allowed forward move that could undo YES.	Cover the newest mark with a finger to recover the previous state without changing the machine’s rule.	make always become two different strips, because you can always erase the last 1
+52	5	retain	The rightmost mark singles out one predecessor among the states this machine can reach.		and get back where you were. So here’s a machine that settles something, keeps it,
+52	6	retain	The conclusion concerns complete strips, which are distinguishable by their number of marks.		and never merges anything.
+52	7	revise	“Paying” risks naming a monetary or energy cost before defining the counted resource.	Identify the promise to give the reader another unused box whenever asked.	It got out of the chairs, but it didn’t get out of paying. Look at what every move
+52	8	retain	The strip requires a fresh box at every tick, including ticks after the visible answer settles.		does: it writes in a box nobody has used before, the first move and every move after
+52	9	retain	The cost keeps accruing while the answer stays YES, just as in the earlier proof.		it, forever. That’s the other column from the last chapter, fresh paper on every tick.
+52	10	revise	“Point that kept what it closed over” obscures which factor had to separate the states.	Recall explicitly that the point stayed shut while its surroundings kept ticks distinct.	Back in Pointland, the point that kept what it closed over paid the same way, one
+52	11	retain	One more available state for every additional tick is the resource shared by these examples.		more dot for every tick it stayed shut.
+52	12	retain	The label above the bracket refers to the lasting reading after the first 1.		done, and it stays done
+52	13	retain	The newest mark is identified by both position and label, rather than color alone.		the newest 1
+52	14	revise	“As far as it goes” suggests an endpoint visible at the vanishing point, contradicting the rule.	Label the right side “more blank boxes to the right.”	fresh paper, as far as it goes
+52	15	retain	The pictured contents have precisely three 1s and blank boxes beyond.		1                 1              1
+52	16	revise	“No yesterday” needs a starting assumption and can be mistaken for a claim about time itself.	State the property of the move: no tick produces a blank strip.	T H E E M P T Y S T R I P H A S N O Y E S T E R D AY
+52	17	revise	A general conclusion under the picture wastes the chance to let the reader check the pictured case.	Ask the reader to cover the last of the three marks to recover the previous strip.	Each move writes a 1 in the next empty box. Done stays done, and no two arrows ever meet: fresh paper,
+52	18	revise	“Forever” is a claim about every tick while the picture is a single instant.	Uncover the mark and find the blank the next tick will fill.	forever.
+52	19	retain	Hilbert earns his place with a puzzle that uses the room argument the reader has just tried.		If the endless strip feels like a cheat, try running it as a hotel. David Hilbert
+52	20	retain	The winter lecture course locates the origin of the story and prepares the later date check.		told a story in a lecture course in the winter of 1924 to 1925 about a hotel with
+52	21	retain	A fully occupied hotel that can admit another guest states the question without an abstract definition.		endlessly many rooms, every one of them taken, where a new guest still gets a room.
+52	22	revise	Room n and room n+1 appear before someone who has never met n could try the rule.	Give concrete keys for rooms 1, 2 and 3, then generalize to everyone moving one door.	Everybody moves from room n to room n + 1, and room 1 is left empty. Nobody
+52	23	revise	“That’s the strip” hides which strip corresponds to the hotel's newly empty room.	Number strips by their mark counts and identify the empty strip as the missed successor.	shares. The one-to-one move leaves a gap. That’s the strip.
+52	24	retain	Distinguishing what Hilbert said from what he published makes the historical question intelligible.		The part worth checking is that Hilbert never published it. The hotel got famous
+52	25	retain	Gamow’s popular account explains why this particular puzzle became familiar.		because George Gamow put it in a popular book in 1947, and for a long time it
+52	26	retain	Kragh’s role in investigating the puzzle is named before describing his first guess.		wasn’t clear Hilbert had told it at all. The historian of science Helge Kragh first
+52	27	retain	Sauer helped edit the lectures, which explains how he could identify a better source.		guessed that Gamow made it up. Then Tilman Sauer, who had helped edit the
+52	28	retain	The distinction between Hilbert’s lecture content and its later appearance in print matters here.		volume of Hilbert’s lectures on physics, pointed him to Hilbert’s lecture notes on
+52	29	retain	2013 refers to printing the lecture notes, and 2014 to Kragh’s correction.		the infinite, which had just been printed in another volume in 2013, and in 2014
+52	30	retain	Kragh’s title is kept because its actual question mark matters to the next sentence.		Kragh took his guess back in a paper called “The True (?) Story of Hilbert’s Infinite
+52	31	retain	Two January dates within the same source create a check the reader can do.		Hotel.” Keep the question mark. Even Kragh’s paper says January 1924 twice, in its
+52	32	retain	The contrast between the heading and text identifies the discrepancy on the printed record.		summary and its text, and January 1925 twice, in a heading and its conclusion. It
+52	33	retain	The winter semester supplies an independent chronological constraint on the earlier January.		can’t be 1924: the course ran in the winter semester of 1924 to 1925, which hadn’t
+52	34	retain	January 1924 predates the start of the course, while January 1925 fits inside it.		started yet in January 1924. January 1925 fits, though Kragh is the only one I’ve
+52	35	retain	The author limits his claim to the sources he found for the exact month.		found who gives the month. Still, this time a story everybody repeated had a real
+52	36	retain	“I’ve learned not to count on that” gives this historical check a human reason for being here.		lecture behind it. I’ve learned not to count on that.
+53	1	retain	The running header locates the experiment with the eight-square strip.		2.4 Cut the strip   53
+53	2	revise	“In the closed room” can suggest a shut door rather than a condition on permitted moves.	Keep the door open and make staying inside a rule about destinations.	Bring it back to the chairs. In the closed room the person from the door had
+53	3	revise	The inside seats exist even after the count runs out; the newcomer simply cannot have one to themselves.	Ask the reader to reserve the chair the newcomer supposedly got.	nowhere to sit because the chairs ran out. In Hilbert’s hotel they never do. So the
+53	4	revise	The restatement of the chapter title does little to advance the argument.	Use the vacated-chair test to derive the required property of the room.	whole argument was about running out of room, all along.
+53	5	revise	“Run the chairs backwards” might mean invert a move that has yet to be proved reversible.	Reverse the question: suppose the newcomer was seated without a collision and ask what follows.	You can run the chairs backwards to see exactly how much room. Take a move
+53	6	retain	Keeping settled states inside, adding a new one, and forbidding collisions are the three premises.		that keeps done states done, settles one new state, and never lands two arrows on
+53	7	retain	The insiders all have distinct destinations inside under the proposed rule.		one place. Everybody already in the done room moves to a different done chair.
+53	8	retain	Setting aside the newcomer’s chair identifies a specific inside place no insider used.		The newcomer gets a done chair too, and nobody already inside is moving into it,
+53	9	retain	An insider sent to that reserved chair would be a second start at the same destination.		because that would be two arrows meeting. So everybody already inside got seated
+53	10	revise	A general n arrives before the reader has tried the argument with a small labeled number.	Put ten insiders into the nine chairs still available.	in the done room with at least one chair to spare. With n chairs, that’s n people into
+53	11	retain	Removing the newcomer's seat leaves exactly one fewer seat than there are insiders.		n - 1 chairs, which can’t be done. So a move like that needs a done room with no
+53	12	retain	Any finite room has this same shortage, however large it starts.		end to it. Give the room any fixed size, and the move merges.
+53	13	revise	“Front desk run backwards” still leaves the precise correspondence to Dedekind implicit.	Introduce Dedekind’s criterion as what the test has just forced.	That’s Hilbert’s front desk run backwards. It’s also exactly how Richard Dedekind
+53	14	retain	One-to-one matching with a proper part is the specific sense of infinity being used.		defined “infinite” in 1888: a collection is infinite when you can match it one-to-one
+53	15	revise	A proper part becomes concrete when someone specifies a missing member.	Identify unused room 1 and the blank strip with no predecessor.	with a part of itself that leaves something out. So taking fresh paper isn’t a way out
+53	16	revise	Paying in “fresh paper” is clear only if the reader identifies the extra states rather than a literal endless roll purchased at the start.	Match each strip to its successor and locate the missing strip.	of paying. It’s the other way to pay, and only a machine with endlessly many states
+53	17	revise	“Keep paying it” ends with an unidentified referent after the new definition.	End with the precise match between the hotel and the strip.	can keep paying it.
+53	18	retain	The instruction to cut the strip clearly changes the capacity assumption.		2.4 Cut the strip
+53	19	retain	Filling from the left fixes how the state for a given mark count looks.		Now cut the strip to eight boxes. Same rule: fill the next empty box from the left,
+53	20	revise	“Nine possible strips” is false for arbitrary markings of eight bits, though nine configurations are reachable here.	Say there are nine reachable states starting empty and following the rule.	never touch the earlier marks. There are nine possible strips, from empty to full.
+53	21	revise	“Write them down” immediately precedes a table that omits five rows.	Explain that the table shows the ends and invite the reader to fill its middle.	Write them down:
+53	22	retain	Zero marks correctly maps the all-blank state to just its first square filled.		0 marks    00000000    next: 10000000
+53	23	retain	One mark becomes two; adjacent 1s denote separate occupied squares as in the tape exercise.		1 mark     10000000    next: 11000000
+53	24	retain	The upper pieces of the extracted dots belong to a vertical ellipsis in each table column.		..         ..          ..
+53	25	retain	The lower pieces of the same three ellipses are not machine states; the new setup tells readers which rows to supply.		.          .           .
+53	26	retain	Seven leading marks plus one blank leads to the completely full strip.		7 marks    11111110    next: 11111111
+53	27	retain	The question mark is a genuine unspecified successor, a choice for the reader to try.		8 marks    11111111    next: ?
+53	28	revise	“Try each” sounds like the three named cases exhaust all conceivable ninth moves.	Try these three, then show what happens for every other allowed destination.	After eight moves the strip is full. What should the ninth move do? Try each
+53	29	retain	The open question asks for the table entry corresponding to the ninth move.		answer.
+53	30	retain	Leaving the full strip full makes the seven- and eight-mark rows equal at the output.		It stays full: then the strip with seven marks and the full strip both go to the full
+53	31	revise	“The chairs” is a compressed callback with no object for a first-time reader to find.	Ask them to point to the two rows with identical destinations.	strip. Two arrows, one landing. The chairs.
+53	32	revise	A “stopping hole” is unnecessary shorthand for an easily stated missing hypothesis.	Explain that ending leaves this state without a next move.	It stops: then it has no next state, and that’s the stopping hole from the last
+53	33	retain	The earlier chapter already distinguished ending a rule from continuing to report the last state.		chapter.
+53	34	retain	Clearing the strip loses the settled answer and explicitly violates its persistence.		It clears the strip: then done went back to not done.
+53	35	revise	The proof can handle possible ninth moves other than staying, stopping or clearing.	Show that each nonempty destination has already been used by an earlier row.	The first answer is the chairs, and the other two each give up one of the things
+53	36	revise	“Gets past the chairs” presumes the very obstruction the reader is testing.	Finish with the specific collision found for any other nonempty destination.	the chairs needed. None of them gets past the chairs.
+53	37	retain	Bennett’s 1973 result is an appropriate historical answer to keeping information recoverable.		Keeping the whole history like this is the trick Charles Bennett used in 1973, when
+53	38	revise	“Any computation” needs the intended ability to simulate and reconstruct individual steps.	Give the reader the result and a slip for each step with the information needed to undo it.	he showed that any computation can be done without two arrows ever meeting, if
+53	39	revise	Bennett’s method also recovers working space after copying a finished output.	Describe that backward sweep before discussing an unending computation.	you let it keep a copy of everything it did. Rolf Landauer, back in 1961, had already
+53	40	retain	Landauer’s warning concerns space to keep an unbounded history, not every reversible transition in isolation.		written that for a machine that runs a program that doesn’t stop, the space to hold
+54	1	retain	The running chapter title is clear above the continuation of Landauer’s quotation.		54   2 Running out of room
+54	2	retain	The short quotation is tied to the requirement that the machine retain every step.		every step “cannot be there.” Keeping the history is a real way to pay. It costs a
+54	3	retain	Any purchased fixed-capacity memory will eventually be insufficient if the rule demands ever more slips.		memory that never fills, and every machine you can buy has a memory that fills.
+54	4	revise	“Wasn’t the first there, or the last” introduces an unframed procession of names.	Ask what different ways are available to preserve enough information to go backwards.	Bennett wasn’t the first there, or the last. Yves Lecerf showed in a short note
+54	5	retain	Lecerf’s contribution and date credit a reversible simulation predating Bennett's.		to the French Academy of Sciences in 1963 that machines with no merging can
+54	6	revise	The reader already knows what a Turing machine does; “hardly anybody noticed” leaves the gate comparison unmotivated.	Follow the earlier simulation result with a question about a single component.	imitate any Turing machine, and hardly anybody noticed. Tommaso Toffoli, and then
+54	7	revise	“Logic gates” enters without so much as one input or output a reader could try.	Work the two-input AND gate and let the reader recover, or fail to recover, its inputs.	Edward Fredkin and Toffoli together, both at MIT, built logic gates and circuits that
+54	8	revise	“Compute anything and lose nothing” could be mistaken for the bare one-bit AND output preserving its inputs.	Retain the inputs as additional outputs.	compute anything and lose nothing, by carrying extra inputs in and extra outputs
+54	9	retain	Landauer gave an example of a reversible gate in his earlier paper.		out. Their basic gate wasn’t new even then: Landauer’s own 1961 paper writes
+54	10	revise	AND needs its truth rule before a reader can assess either its use or its reversibility.	Spell out that only two 1s yield 1 and list the three possible input pairs behind a 0.	one down, calls it reversible and able to do an AND, and contends that a machine
+54	11	retain	Landauer’s view about usefulness is reported as his judgment, distinct from what was later built.		made reversible that way isn’t a useful computing machine. What Toffoli added
+54	12	revise	“Computes everything” hides the role of circuits constructed from gates.	State Toffoli's universality contribution in terms of composing reversible gates.	was the proof that it computes everything. And Kenichi Morita proved that even a
+54	13	revise	Calling Morita’s machine tiny suggests its memory has a tiny fixed capacity.	Compare two unbounded counters with two ten-position dials.	tiny machine with two counters can compute everything with no two arrows ever
+54	14	retain	A description with just two counters can encode endlessly many complete states.		meeting. Every one of them keeps what it doesn’t forget somewhere: a history, extra
+54	15	revise	“They all pay in fresh paper” makes an unbounded-history requirement sound like a requirement that every reversible gate consumes fresh material on every use.	End with the specific state capacity in Morita's construction.	outputs, a counter that codes the past. They all pay in fresh paper.
+54	16	retain	The heading asks how long a finite supply can delay seeing a collision.		2.5 How long can a finite machine hold off?
+54	17	revise	Requiring the reader to remember 5a and 5b is unnecessary when the screen can introduce the question.	Ask what evidence a traveler can collect on one run.	One more question, because the 5a and 5b example in chapter zero hinted at it. If
+54	18	revise	“Put off the merge” conflates the fixed rule having a merge with the traveler first witnessing both incoming arrows.	Distinguish these explicitly before asking about delay.	the machine has a few spare done states, can it put off the merge for a while? Yes,
+54	19	retain	The quantity to be bounded is now the number of holding entries before the first repeated arrival.		and you can count exactly how long.
+54	20	retain	The screen showing a finished 42 gives the camera a definite observation.		At three o’clock a screen says 42. The program is finished. Leave the camera
+54	21	retain	Minute-by-minute readings make it possible for an unchanged display to hide different machine states.		running. At 3:01 it says 42. At 3:02 it says 42. The screen hasn’t changed, but
+54	22	retain	Having a successor at each tick is a substantive assumption under the holding experiment.		the box behind it still has a next state every tick. It can stay exactly where it is, or
+54	23	retain	A wheel moving behind a stationary displayed number supplies a physical picture for an internal change.		something inside it can move while the screen stays put. Picture a wheel turning
+54	24	retain	Two labeled holding positions make the idea of a hidden state comprehensible.		from “first holding position” to “second holding position.”
+54	25	revise	The camera aimed at the screen cannot establish a limit on complete states or observe the two predecessors.	Open the box and record its whole state beginning before the first display of 42.	Say the box has K different ways of holding the answer 42. Start one tick before
+54	26	retain	Including the unfinished predecessor gives an incoming edge even for the first holding state.		it finishes. Suppose the run goes through its holding ticks without two arrows ever
+54	27	revise	“Two holding ticks be the same state” is easier to test with an actual number of available states.	Ask what goes on a fourth slip when three distinct holding states have been used.	meeting along the way. Could two of those holding ticks be the exact same state? If
+54	28	revise	Walking back both visits is more demanding than finding the first repeated entry directly on the written list.	Name the first state seen twice and mark what immediately preceded each visit.	they were, follow the arrows backwards from both, one tick at a time. Since no two
+54	29	retain	If both predecessors matched, an earlier repetition would already have occurred.		arrows meet along the way, being on the same state now means they were on the
+54	30	revise	The first repetition argument should identify precisely why those two origins differ.	All entries before this arrival were distinct.	same state a tick ago. Keep walking both back. Eventually the earlier one reaches
+54	31	retain	The pre-finish entry cannot be a later holding state because it gave the opposite reading.		the tick before it finished, the state that wasn’t done yet, while the later one is still
+54	32	retain	Different visible readings suffice here to rule out equality of two complete states.		on a done state. A state that isn’t done would have to be the same state as one that
+54	33	retain	At most K distinct holding entries fit before a repetition when K holding states are available.		is: impossible. So every holding tick needs its own state, and with K of them, it can
+54	34	revise	“Within K + 1 ticks of finishing” is ambiguous by one between entries and elapsed ticks.	Count the first display as holding entry one and say both arrivals occur by entry K+1.	last at most K ticks. Within K + 1 ticks of finishing, two arrows meet.
+54	35	retain	The example should attain the stated upper bound rather than just approach it.		You can build one that lasts exactly that long: the unfinished state, then K
+54	36	revise	“Answer holds for K ticks” might mean the answer disappears on the next one.	Write open, first, second, third, third: the answer still holds after the repetition.	holding states in a row, the last one stepping to itself. The answer holds for K ticks
+54	37	revise	“Nothing merging” could imply the fixed arrow diagram gains a merge as time goes on.	Say that the observer needs the fourth holding entry to have traveled both arrows.	with nothing merging, and on the next tick the last two arrows meet. A bigger
+54	38	retain	The physical timing observation can now be related to, but distinguished from, the exact state-count bound.		memory puts off the merge without making it go away, and Landauer said as much
+54	39	retain	Landauer's original wording about the machine cycle is credited with its year.		in 1961. The many-into-one step, he wrote, “need not happen in full detail during
+55	1	retain	The running section title points to the accounting question in the body.		2.6 What’s being counted   55
+55	2	retain	Landauer's quoted words complete the claim about when a physical loss need occur.		the machine cycle which performed the logical function. But it must eventually take
+55	3	retain	The quotation ends at “place” without attributing the later finite counting bound to Landauer.		place.”
+55	4	retain	The heading is an appropriate invitation to identify the contents of a complete state.		2.6 What’s being counted
+55	5	revise	“One thing to keep straight” gives an instruction without a way to check it.	Hand the reader two cards that display the same current number but have different previous numbers.	One thing to keep straight before going on. Whether a move merges depends on
+55	6	retain	The claim about whether a move merges depends on what information belongs to the stated machine.		what you count as the state. The endless strip keeps its whole history in the state,
+55	7	revise	The eight-square strip merges only for an extension such as staying full. The unfinished fill-next rule alone has no ninth transition.	Test the specific leaves-5-alone rule on two cards and track its successors.	so nothing ever merges; cut it to eight boxes and the same rule merges. Keep a list
+55	8	retain	Saving an entire history with the current value supplies enough information to reconstruct the previous history.		of every earlier state alongside the current one, and any machine’s moves become
+55	9	revise	An assertion followed by a reference to Chapter 21 is a missed opportunity to prove the present claim on the page.	Cover the latest entry; the old complete history is exactly the list still visible.	one-to-one, because two different histories never look the same; chapter twenty-one
+55	10	revise	“One step back isn’t enough” should be a counterexample to a general guarantee, rather than a claim about every machine.	Start one card at previous 4, current 5 and the other at previous 5, current 5.	proves that. Keeping only the state one step back isn’t enough: two states that differ
+55	11	retain	Both different histories in the two-slot example end up with previous 5 and current 5.		only in what came before them still land together.
+55	12	retain	The closing rule asks the reader to identify the move and the set of complete states it acts on.		So “this move merges” is always a fact about a move on a stated set of states.
+55	13	retain	Counting the entire specified machine is necessary to compare the one-slot, two-slot and list examples.		Every merge in this book is counted on the whole state the machine says it has, and
+55	14	revise	“Nothing outside that state is counted” could discourage the reader from exploring the extended machine.	Ask which representation the speaker means before applying the conclusion.	nothing outside that state is counted.
+55	15	revise	“On a finite machine” is missing the total successor assumption the strip experiment has just highlighted.	Add “with a next state on every tick” to the final theorem.	What I’ve got now is counting and nothing else: on a finite machine, settling
+55	16	retain	New permanent settlement forces a merge somewhere in that finite rule.		something for good means two arrows meet. The next chapter is about what I do
+55	17	retain	The author explicitly owns the separate pricing choice in Chapter 3.		with that, and which parts of it are my choice.
+56	1	retain	The chapter number marks the move from a counting proof to a pricing question.		CHAPTER 3
+56	2	retain	The title asks for a reason to charge and follows the counterexamples to free settlement.		Why charge for it
+56	3	revise	“You can see two pencil lines” need not assume a drawing is already in front of the reader.	Ask them to draw two arrows with different starts and one finish.	You can see two pencil lines come together on a page. Look at the dot where they
+56	4	retain	Someone can write a zero beside a perfectly good merge drawing.		meet. Can you see a price written there? You can draw exactly those lines and write
+56	5	retain	The zero tests whether a numerical price was inherent in the arrows.		a zero beside them.
+56	6	retain	The author first proposed a charge in Chapter 0 and may now ask how much of it was optional.		Chapter zero also said something I do get to choose: I charge for the move where
+56	7	retain	The target is the instruction used when the answer first becomes permanently done.		the answer goes from not done to done. This chapter is about how much of a choice
+56	8	retain	The author worries about which parts of the construction are his preference.		that is. If it’s nothing but my preference, then the whole machine is a long way of
+56	9	retain	The favorite-color comparison puts the concern in his voice without depreciating a learner.		telling you my favorite color, and you should treat it that way. So I want to find out
+56	10	revise	“What it rests on” lacks a particular step to look for.	Ask where the author wrote the one beside the drawing.	what it rests on.
+56	11	retain	The heading correctly invites testing a chosen rule.		3.1 A rule you can refuse
+56	12	revise	Price assigned to what object is not yet clear at the start of the chapter.	Give the reader a list with one entry for each instruction.	I’m not going to ask you to believe a price. I’m going to write one down as a rule, in
+56	13	revise	Accepting a condition is more meaningful when its units and scope can be inspected.	Specify the same price on every call before stating the condition.	the smallest form I can, and you can accept it or refuse it.
+56	14	retain	Keep the single sentence defining the minimum charge; the next paragraph will say what “one” measures.		Any move where two arrows meet costs at least one.
+56	15	revise	Several negative sentences enumerate hidden distinctions before stating the simple test.	Ask “One what?” and define a unit on the chosen list.	That’s all it says. It doesn’t mention done or not done. It doesn’t mention checking
+56	16	revise	“Costs at least one” needs to distinguish the whole instruction from one arrow someone actually traveled.	Try one instruction at all its possible starts and compare the finishes.	or settling. It puts a price on one thing: a move that sends two different states to
+56	17	retain	Two distinct starts at the same end are the exact condition to inspect.		the same place.
+56	18	revise	“It isn’t my rule” can attribute the author's flat abstract toll to a physical theorem.	Credit Bennett for the shape of the rule and Devon for his price-list choice.	It isn’t my rule. Charles Bennett, who spent decades working out what computing
+56	19	retain	The 2003 quotation credits Bennett's description of Landauer's principle.		has to cost, stated Landauer’s principle this way in 2003: “the erasure of a bit or the
+56	20	retain	The merging of computation paths is indeed the part being borrowed for the new formal rule.		merging of two computation paths” has to come with a matching rise in entropy, in
+56	21	retain	The physics concerns a device in relation to its surroundings as well as its output state.		the parts of the device that don’t hold the information or in its surroundings. Two
+56	22	retain	The meeting of paths maps precisely to two different starts sharing a finish.		arrows meeting is two paths merging. I’m taking the shape of that rule, without the
+56	23	revise	“Without the physics” doesn't yet tell the reader what one unit means.	Say the written unit belongs to the list and more facts are needed to obtain heat for a device.	physics, and writing it on the move as a price.
+56	24	retain	The finite interior of the done room makes the earlier counting lemma applicable.		Now put it next to the chairs. The chairs said: with only so many done states,
+56	25	retain	The instruction keeps all old settled states inside while bringing a new one in.		a move that settles something and keeps every done state done is a move where
+56	26	retain	This instruction must therefore have a shared destination; the pricing premise applies.		two arrows meet. The rule says: a move where two arrows meet costs at least one.
+56	27	revise	“Put those two sentences side by side” can be turned into a calculation the reader performs.	Look up the settling instruction on the list and ask what smallest price is allowed.	Put those two sentences side by side and read them together. A move that settles
+56	28	retain	The finite-room result forces a toll because a price attaches to the instruction.		something for good costs at least one. That works because the price sits on the
+56	29	revise	An unnamed counter move looks like several operations when its arrows go to different states.	Give its sole instruction the name NEXT and write its three destinations.	move. Chapter zero’s counter with done in two spots shows why it has to: 4 goes
+56	30	retain	4 goes alone to 5a, while the two starts 5a and 5b have the shared finish 5b.		to 5a and nothing else lands on 5a, and the arrows meet a tick later, on 5b. The
+56	31	revise	“Bennett’s rule charges it” can be read as measuring heat in this particular use.	Charge NEXT according to the stipulated price list even when it is called on 4.	move as a whole lands two arrows on one, so Bennett’s rule charges it, and it pays
+56	32	retain	The folio sits beneath the chapter opening, separated from the argument.		56
+57	1	retain	The running header previews the section that begins at the foot of this page.		3.2 The first door: endless paper   57
+57	2	retain	The price per instruction applies even on a turn whose particular destination has a single predecessor.		every time it’s made, the time it settles the answer included. Charge each step on its
+57	3	revise	Charging only “steps where arrows meet” conflates a shared state, an arrow and an instruction again.	Draw the alternative list with a separate entry per individual arrow.	own instead, only the steps where arrows meet, and the step that settled the answer
+57	4	retain	That alternative allows zero for the trip from 4 to 5a, a useful check on the distinction.		would go free.
+57	5	retain	“Toll” is the author's word for his charge and belongs next to his original question.		That’s the rule from chapter zero, the one I said was my choice. I call it the toll.
+57	6	retain	He named it before he derived conditions for it; keep this first-person chronology.		That was my word for it before I could prove any of this: there had to be a toll, a cost
+57	7	revise	“In the step itself” can now be made exact without counting a thermodynamic effect.	State what the author had to agree to for a per-instruction toll to follow.	in the transition, in the step itself. And look at where it came from just now. Nobody
+57	8	revise	“Fell out of the chairs and Bennett’s rule” hides the granularity choice that the counter just exposed.	State the price-per-instruction convention before counting the three premises.	handed it to the machine. It fell out of the chairs and Bennett’s rule together.
+57	9	revise	Going back and forth about preferences is less clear than enumerating the premises.	Transition directly from the author’s question to things the reader can test.	So it isn’t only my preference. But it isn’t free of choices either. Count what went
+57	10	retain	Three conditions are being examined within that already declared pricing convention.		into it. There are three, and you can refuse each one.
+57	11	retain	Finitely many done states means a finite number of inside seats.		The done states have to be finitely many, so the chairs run out.
+57	12	retain	Staying done is the forward-closure rule on the room.		Done has to stay done.
+57	13	revise	“Costs something” omits the unit and the full instruction to which it belongs.	Say that an instruction sending two starts to one finish costs at least one.	And two arrows meeting has to cost something.
+57	14	retain	These conditions force the toll only when the instruction actually brings somebody new inside.		Accept all three and you don’t get to refuse the toll. It comes with them. Refuse
+57	15	revise	Removing a premise does not force every weakened machine to be free.	Ask whether the remaining requirements still force a price and exhibit one machine escaping it.	any one, and the toll goes back to being my choice. So the question “did I have
+57	16	retain	Breaking the dependency into three questions gives the reader manageable alternatives.		to pick it?” has turned into three smaller questions, and those are better things to
+57	17	retain	Each door is a concrete example that drops just the indicated condition while testing the others.		argue about. For each one there’s a machine that walks out through that door, and
+57	18	revise	“A rule you can’t picture breaking” risks blaming the reader for skipping the example.	Let the picture invite them to test the three machines directly.	you should see each one, because a rule you can’t picture breaking is a rule you’re
+57	19	revise	“Taking on faith” can be replaced by an immediate means of checking.	Introduce the picture as three counterexamples to try.	taking on faith.
+57	20	retain	“A price on” sits above the right door and joins “two arrows meeting” below it.		A PRICE ON
+57	21	retain	The left and middle signs name the finite-chair and permanent-answer assumptions in that order.		FINITE CHAIRS                   D O N E S TAY S D O N E
+57	22	retain	The second line of the right sign completes its pricing condition.		TWO ARROWS MEETING
+57	23	retain	“Tails” at the top of the middle door and “blank” at the top of the right one identify different initial states.		tails                          blank
+57	24	retain	The red zero label is beside the stamp rule and supplies its chosen price.		price 0
+57	25	retain	“Heads” and “stamped” are the two lower states in their own respective panels.		heads                         stamped
+57	26	retain	The farthest of the three printed ones belongs to an occupied square on the left walkway.		1
+57	27	retain	The middle one is a second occupied square, not an input value to the coin in the next panel.		1
+57	28	retain	The nearest one completes three separate marks on the receding strip.		1
+57	29	retain	The doorway captions name three different changes; they align with their respective assumptions above.		endless paper               let it come back down               don’t charge for it
+57	30	revise	“Crossed out” tells the reader to look for marks absent from the illustration.	Say that each overhead sign names the condition given up inside that door.	Try each door with one rule crossed out. With endless paper, where does the next mark go? With the turning
+57	31	revise	“Who pays?” is ambiguous between the drawn price and a physical observer's bill.	Turn the coin twice and apply the stamp at the printed zero.	coin, what becomes of yesterday’s answer? With the free stamp, who pays?
+57	32	retain	The door heading identifies which finite-room assumption is being changed.		3.2 The first door: endless paper
+57	33	retain	The prior chapter’s strip is a concrete previously worked machine with an unlimited supply.		You’ve already seen this machine. It’s the strip from the last chapter that never runs
+57	34	retain	Writing at the next blank preserves all earlier marks, including the one that made YES.		out. Each move writes a 1 in the next empty box. Done stays done, the first move
+57	35	retain	No two incoming arrows meet because covering the newest mark exhibits a unique predecessor.		settles it, and no two arrows ever meet.
+58	1	retain	The running title accompanies the first exception to the toll argument.		58   3 Why charge for it
+58	2	revise	“Never charges” falsely sounds like a prohibition on setting a positive price for an injective move.	Let the reader put zero beside WRITE and explain that choosing a positive price is permitted too.	So Bennett’s rule never charges it anything. Two arrows never meet, so there’s
+58	3	revise	“At no cost on the price list” requires choosing a particular admissible price list.	Test the explicit zero-price list as the counterexample.	nothing to charge. The strip settles its answer at no cost on the price list.
+58	4	retain	The fresh square consumed per tick survives the choice of a zero toll.		But it didn’t get out of paying. It pays in fresh paper, on every move, forever. A
+58	5	retain	The particular price being counted does not account for every resource used by the machine.		price list that only charges for arrows meeting just isn’t looking at that column. And
+58	6	revise	The physical premise that paper runs out is easier to test on the model already drawn.	Give the strip a last square and recall the ninth move from the eight-square example.	on any real machine the paper runs out, an assumption I’ll name at the end of this
+58	7	retain	When the number of available states becomes finite the earlier counting obstacle returns.		chapter, and the chairs come back.
+58	8	retain	The second-door heading describes undoing the settled reading.		3.3 The second door: let it come back down
+58	9	retain	The two distinct faces of a coin and the turn-over rule can be tried at a table.		Take one coin. The only move is: turn it over. Heads is done, tails is not done.
+58	10	retain	Drawing tails to heads and heads to tails accounts for every allowed start.		Draw the arrows. Tails goes to heads. Heads goes to tails. Two dots, two arrows,
+58	11	revise	Again, no merge does not prohibit a nonzero toll.	Put an explicit zero on TURN OVER and show it obeys the condition.	but they never meet. So Bennett’s rule never charges it.
+58	12	revise	“Gets to done” can be confused with settling permanently.	Turn the coin a second time to test what the person arriving later can still learn.	And it does get to done: tails goes to heads, not done to done. At no cost.
+58	13	retain	The newly gained YES is not guaranteed to survive the next move.		What it broke is the second condition. The same move that took tails to heads
+58	14	retain	Heads is taken back to tails by exactly the same instruction used to gain the YES.		takes heads back to tails. Done doesn’t stay done. So it’s not keeping anything. It’s
+58	15	revise	“Not keeping anything” is too strong: other information about a flip can be recoverable.	Identify the particular YES reading that fails to be permanent.	flipping a switch back and forth, and the definition in chapter zero already throws it
+58	16	revise	“Throws it out” could sound like reversible coin models are categorically excluded regardless of their declared reading.	State that this specific two-valued reading fails the Thiele permanence condition.	out: a Thiele machine’s done never goes back.
+58	17	retain	The author's remark pinpoints a consequence he personally found surprising.		Here’s the part of this I found sharpest. Forget about done staying done entirely,
+58	18	retain	Finite room remains in force while the independent permanence condition is temporarily dropped.		and keep only the finite chairs. Take any move that takes some state from not done
+58	19	retain	Checking the specified move on each done state tests whether it actually preserves that set.		to done. Now go through the done states, one at a time, and ask: does this move
+58	20	retain	The test asks for any YES-to-NO transition, not necessarily the original starting state's next visit.		send any of them back to not done?
+58	21	revise	“You’ve found the coin” can imply that the actual graph must be a two-state flip.	Ask the reader to point to the particular arrow losing YES, which can occur elsewhere.	If it does, you’ve found the coin: the move takes something back somewhere.
+58	22	retain	If every done state remains done under this specific move, the finite-chair argument applies to it.		If it doesn’t, then this move keeps every done state done. That’s all the chairs
+58	23	retain	That argument forces a meeting of arrows whether or not other moves preserve the reading.		needed, for this one move. So two arrows meet.
+58	24	revise	“Settles something” usually means permanent elsewhere in the book. Here only gaining YES once is assumed.	Say a move changes some NO to YES.	There’s no third answer. On a finite machine, a move that settles something
+58	25	revise	The alternatives can overlap rather than forming an exclusive choice.	Say explicitly that both a merge and a YES-to-NO arrow can occur.	either has two arrows meet, or it takes something back somewhere else. Once you
+58	26	retain	For a free move under the stated pricing constraint, a merge is impossible.		charge for arrows meeting, a finite machine has only one way to make that change
+58	27	retain	With finite done room and one new YES, such a free move must take a YES back to NO somewhere.		for free. Somewhere the same move must take a YES back to NO.
+58	28	retain	The author's first-person acceptance states precisely how much of his intuition survived.		That’s narrower than “every record costs.” It’s still true, and I’ll take it.
+58	29	retain	Three actual cards are enough to test coexistence of a gain, a loss and a merge.		One more picture, so you don’t think it’s tidier than it is. Take three cards, T0,
+58	30	retain	The star, its single location and the three destinations are completely specified.		T1 and T2, with a star on T1, and a move that sends T0 to T1, T1 to T2, and T2
+58	31	revise	Gaining the star at T0 was called “settled” even though the next step can lose it.	Describe exactly what a traveler starting at T0 sees now and on the next turn.	to T1. T0 gains the star, so something settled. T1 loses the star, so something was
+58	32	retain	Two origins T0 and T2 give a common T1 destination, qualifying the instruction for a charge.		taken back. And T0 and T2 both land on T1, so two arrows meet. So Bennett’s rule
+58	33	revise	“Doesn’t keep anything” is a sweeping claim about other possible readings.	Say the chosen star can disappear even though the move is charged.	charges this move, and yet it doesn’t keep anything for good. Charged moves and
+58	34	retain	The charged star example disproves the converse implication from charged to newly permanent.		permanent moves aren’t the same list, and what’s true only goes one direction: on a
+58	35	retain	With finite done space and a permanent new YES, the pricing rule charges the instruction.		finite machine, every move that settles something for good is a move Bennett’s rule
+58	36	retain	The conclusion about charging follows from the declared restriction on the price list.		charges.
+58	37	retain	The next question asks which moves are charged by every compatible list.		And there’s an exact way to say which moves Bennett’s rule charges no matter
+58	38	retain	The universal quantifier over admissible price lists is the substance of the characterization.		what the rest of the price list looks like. A move where two arrows meet gets charged
+58	39	retain	The definition proves one direction; the converse is checked on the following page by constructing a price list.		by every price list that follows the rule; that’s what the rule says. A move where they
 59	1	pending			3.4 The third door: don’t charge for it   59
 59	2	pending			never meet doesn’t have to be: price that one move at zero and every other move at
 59	3	pending			one, and the rule is still followed. So the moves the rule forces you to charge are

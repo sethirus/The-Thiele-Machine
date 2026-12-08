@@ -33,6 +33,33 @@ def check_revised_lines():
     return len(seen)
 
 
+def check_visuals(page_count):
+    statuses = {}
+    keys = set()
+    observations = {}
+    with (DIRECTORY / "visual-audit.tsv").open(newline="") as file:
+        for row in csv.DictReader(file, delimiter="\t"):
+            page = int(row["page"])
+            key = (page, row["element"])
+            if not row["element"].strip() or key in keys:
+                raise ValueError(f"Missing or duplicate visual element at {key}")
+            keys.add(key)
+            status = row["status"]
+            note = row["observation"].strip()
+            if status not in {"pending", "inspected"} or bool(note) != (status == "inspected"):
+                raise ValueError(f"Visual reading and status disagree at {key}")
+            if page in statuses and status != statuses[page]:
+                raise ValueError(f"Page {page} appears both inspected and pending")
+            statuses[page] = status
+            if note:
+                if note in observations:
+                    raise ValueError(f"Same visual observation at {observations[note]} and {key}")
+                observations[note] = key
+    if set(statuses) != set(range(1, page_count + 1)):
+        raise ValueError("Visual inventory does not cover the entire reading copy")
+    return sum(status == "inspected" for status in statuses.values())
+
+
 def main():
     original = subprocess.check_output(
         ["git", "show", f"{BASELINE}:monograph/monograph.txt"],
@@ -63,6 +90,8 @@ def main():
     print(f"{total - counts['pending']:,} of {total:,} original lines have decisions.")
     for key in ("retain", "revise", "remove", "pending"):
         print(f"{key:>8}  {counts[key]:,}")
+    page_count = len(original.removesuffix("\f").split("\f"))
+    print(f"{check_visuals(page_count):,} of {page_count:,} original pages have visual observations.")
     print(f"{check_revised_lines():,} lines have separate typeset rereadings.")
 
 
