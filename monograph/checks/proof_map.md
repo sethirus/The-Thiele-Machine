@@ -3,7 +3,7 @@
 Each row identifies the printed claim, its kind, any executable check and the theorems that verify it.
 For Coq, “Closed under the global context” is the result of `Print Assumptions` when a theorem uses no global axioms.
 “Coq real-number axioms” refers to `ClassicalDedekindReals.sig_forall_dec`, `ClassicalDedekindReals.sig_not_dec` and functional extensionality. Rows using classical logic may also use `Classical_Prop.classic`.
-Rows 84b and 91b include Lean checks. Their named theorems audit their transitive assumptions against propositional extensionality, classical choice and quotient soundness. Compound results identify which checker covers each part and where the on-page proof joins them. A closed ledger row has met its stated scope. Definitions, choices, cited results and physical theses retain their printed classifications. [Reader’s Index and closure rule](../../PROJECT_INDEX.md#tier-1) · [Lean reproduction](lean/README.md)
+Rows 84b and 91b include Lean checks. Their named theorems audit their transitive assumptions against propositional extensionality, classical choice and quotient soundness. Compound results identify which checker covers each part and where the on-page proof joins them. A closed ledger row has met its stated scope. Definitions, choices, cited results and physical theses retain their printed classifications. [Proof status and closure rule](../../PROJECT_INDEX.md#tier-1) · [Lean reproduction](lean/README.md)
 
 | # | Ch. | Claim | Kind | Python | Gallina | Status |
 |---|---|---|---|---|---|---|

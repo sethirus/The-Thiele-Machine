@@ -7,8 +7,7 @@ Let $q$ be signed distance along the dome and $p$ its velocity. Write
 $V(q)=\tfrac23|q|^{3/2}$ and $H(q,p)=p^2/2-V(q)$. The equations are
 $\dot q=p$ and $\dot p=V'(q)$. A dot over a letter means how fast that quantity changes at this instant. So the first equation says velocity is how fast position changes. The second says how the slope of $V$ changes the velocity. Why take a slope? Over a short stretch the change in $V$ is about the slope times the distance covered. Per second, that gives the slope times velocity. The kinetic part, $p^2/2$, gains at precisely that same rate. Subtract and the gains cancel.
 
-The derivative $V'$ is continuous even at
-zero, where the difference quotient tends to zero. The chain rule gives
+What about the top itself? Compare $V(q)$ with $V(0)=0$. Divide the change in $V$ by the signed distance $q$. The size of that slope is $\tfrac23\sqrt{|q|}$, which tends to zero from either side. Away from the top the slope has size $\sqrt{|q|}$, so it meets the zero slope there continuously. Along a moving ball the change per second in $V$ is the change per unit distance times the distance covered per second. That's the chain rule. It gives
 $\dot H=p\dot p-V'(q)\dot q=0$ along every solution. A visit to the top
 \emph{at rest} therefore requires zero energy. A visit with nonzero speed
 has positive energy.

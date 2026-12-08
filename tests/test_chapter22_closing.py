@@ -1,4 +1,4 @@
-"""Check the Chapter 22 ledger rows against the Reader's Index Tier 1 queue.
+"""Check the Chapter 22 ledger rows against the project’s Tier 1 proof queue.
 
 The index owns the outstanding work and its exit criteria. This gate covers
 the remaining ledger rows and the register and tree distance certificates.

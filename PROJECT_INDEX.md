@@ -1,4 +1,4 @@
-# The Thiele Machine · reader’s index and proof status
+# The Thiele Machine · project notes and proof status
 
 Draw a line on a sheet. Put the tip of your pencil on it and follow it wherever it goes. Now lift the paper with your other hand. What move along the line could have told the pencil that you lifted it? Someone who can read only the places visited along the line gets the same list either way. You can ask that question about a tape, too.
 

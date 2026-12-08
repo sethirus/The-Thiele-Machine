@@ -22,7 +22,7 @@ lake build
 
 Use the Lean version in `lean-toolchain`. Lake resolves the pinned package
 revisions and checks the reported assumptions of the named book theorems.
-The tree and clock certificates replay through the Chapter 22 tests. [Reader’s Index](../PROJECT_INDEX.md) · [Proof ledger](../monograph/checks/proof_map.md)
+The tree and clock certificates replay through the Chapter 22 tests. [Project proof status](../PROJECT_INDEX.md) · [Proof ledger](../monograph/checks/proof_map.md)
 
 ## Fresh source-only run
 

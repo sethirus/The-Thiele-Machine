@@ -4,7 +4,7 @@ The Thiele Machine is the machine with the price in it, and it is the general th
 
 This repository holds the exact statements, a formal development that checks them, the tooling and tests that keep that development honest, the record of the earlier builds, and the defensive publication that keeps all of it free to use.
 
-[Reader’s index](PROJECT_INDEX.md) · [Active proof queue](PROJECT_INDEX.md#tier-1) · [Exact statements](monograph/thiele_machine_math_spec.pdf) · [Plain-text introduction](THIELE_MACHINE.txt) · [Formal development](coq/README.md) · [Reproduction](docs/REPRODUCTION.md)
+[Read The Thiele Machine (PDF)](monograph/monograph.pdf) · [Exact statements](monograph/thiele_machine_math_spec.pdf) · [Plain-text introduction](THIELE_MACHINE.txt) · [Formal development](coq/README.md) · [Reproduction](docs/REPRODUCTION.md)
 
 ## What it shows
 

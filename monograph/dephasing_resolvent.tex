@@ -39,9 +39,9 @@ Every inverse here is taken at $r>0$. Since the traces for $s$ and $-s$
 agree, we may average their inverses inside the trace.
 
 Fix $r>0$. Put $A=\sigma+rI$ and $Y=A^{-1/2}XA^{-1/2}$. The matrices
-$I\pm Y=A^{-1/2}(\rho_{\pm1}+rI)A^{-1/2}$ are positive definite.
-Every eigenvalue $y$ of the Hermitian matrix $Y$ therefore lies strictly
-between $-1$ and $1$. In an orthonormal eigenbasis with vectors $v_j$,
+$I\pm Y=A^{-1/2}(\rho_{\pm1}+rI)A^{-1/2}$ are positive definite. Here is what that buys us. Pick any nonzero arrow, act on it with either table, and take the inner product with the arrow you started with. The number you get is positive. Try an arrow whose direction $Y$ preserves, with scale factor $y$. The two tables scale it by $1+y$ and $1-y$. Both have to be positive.
+Every eigenvalue $y$ of $Y$ therefore lies strictly
+between $-1$ and $1$. Why can we count this way in every direction we need? $Y$ is Hermitian: reflecting its table across the diagonal and taking complex conjugates gives the same table back. Here $i$ stands for a number whose square is $-1$. Taking the conjugate changes $a+bi$ to $a-bi$. Such a table admits a full set of mutually perpendicular unit arrows that it only scales. Take those arrows, written $v_j$, as the measuring directions. In this basis,
 factor $\rho_s+rI=A^{1/2}(I+sY)A^{1/2}$. Cyclicity of trace shows that
 the averaged trace difference is the sum, over that basis, of
 \[
