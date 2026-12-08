@@ -1,4 +1,4 @@
-\begin{thfigure}{Two lines on a sheet, and the four kinds of store that move between them. Each store keeps the line it lands on, so a slot left holding something has cost at least twenty thousand.}
+\begin{thfigure}{On this sheet we count charges minus credits earned on the slot, before the refund cap. Start on the right with exactly 20,000. Try the arrow marked cleared. How much is left when you reach the box on the left?}
 \begin{tikzpicture}[x=1cm,y=1cm]
   \definecolor{th-sheet}{RGB}{252,250,245}
   % a hand-drawn box: four strokes, each running a hair past the corner
@@ -16,7 +16,7 @@
     \fill[th hatch] (12.2,5.25) -- (11.75,5.7) -- (11.8,5.3) -- cycle;
     \thline{(12.2,5.25) -- (11.8,5.3) -- (11.75,5.7) -- cycle}
   \end{scope}
-  \node[th caps,anchor=north west] at (0.3,5.45) {one slot, one transaction, starting from zero};
+  \node[th caps,text=th-ink,anchor=north west] at (0.3,5.45) {one slot, one transaction, starting from zero};
   % the two lines, each in its box
   \thsq{1.5}{1.75}{4.6}{3.85}
   \thsq{7.45}{1.6}{10.85}{3.7}
@@ -29,11 +29,11 @@
   \node[th redlabel] at (6.02,4.62) {a fresh write: 20,000};
   % something back to zero
   \thline[th pen,th tip]{(7.3,1.95) .. controls (6.6,1.05) and (5.5,1.05) .. (4.75,2.05)}
-  \node[th small,align=center] at (6.02,0.72) {cleared: 100,\\and 19,900 back};
+  \node[th small,align=center] at (6.02,0.72) {cleared: 100,\\credit 19,900};
   % zero to zero, and something to something else
   \thline[th pen,th tip]{(1.42,3.3) .. controls (0.15,4.05) and (0.15,1.6) .. (1.4,2.35)}
   \node[th small,align=center] at (1.3,1.2) {zero again:\\100};
   \thline[th pen,th tip]{(10.98,3.15) .. controls (12.1,3.85) and (12.1,1.5) .. (11.0,2.2)}
-  \node[th small,align=center] at (10.95,1.05) {something else:\\100};
+  \node[th small,align=center] at (10.95,1.05) {nonzero again:\\100};
 \end{tikzpicture}
 \end{thfigure}

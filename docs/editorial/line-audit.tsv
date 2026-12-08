@@ -6717,280 +6717,280 @@ page	line	decision	reading	revision	original
 213	33	retain	Keep the limited scope of the author's copied rule in view after the history.		slashing rules are one part of a system that holds real money today, and my copy
 213	34	retain	The copied safety argument is explicitly the 2017 version's, not a reproduction of a deployed network.		is of that part’s safety argument, the way the 2017 design states it. Finalizing still
 213	35	revise	“What costs is contradicting yourself” could accidentally deny the separately noted inactivity penalty.	Finish on ordinary finalization and the two particular signatures that expose the deposit.	costs an honest validator no stake, and what costs is contradicting yourself.
-214	1	pending			214   18 Five real systems
-214	2	pending			18.2 Gas: the one that charges a fee at the write
-214	3	pending			Ethereum isn’t only a ledger. It runs programs too, and every operation on it costs
-214	4	pending			gas, a count of work, paid for in ether, Ethereum’s money, by whoever sent the
-214	5	pending			transaction. The yellow paper, Ethereum’s formal specification, gives the reason in
-214	6	pending			one line: every computation costs a fee, so the network can’t be abused and the
-214	7	pending			questions that come with a language that can do anything, stopping among them,
-214	8	pending			are sidestepped. A program can also keep numbers in storage slots, and every slot
-214	9	pending			starts out at zero. The record I care about is a storage slot holding something other
-214	10	pending			than zero, which every full copy of the chain in the world has to keep until it’s
-214	11	pending			cleared. Clearing a slot is allowed, and the refunds below exist to reward it.
-214	12	pending			Writing a fresh slot, from zero to something, costs twenty thousand gas, by the
-214	13	pending			table in the yellow paper’s appendix. On top of that comes twenty-one hundred for
-214	14	pending			touching a cold slot, one the transaction hasn’t touched yet; after the first touch
-214	15	pending			it’s warm. The point of the twenty thousand is to discourage storage growth, since
-214	16	pending			storage grows every copy’s database. That charge is a fee on the write, at the
-214	17	pending			moment of the write, and it’s the only fee in the five. Gas has a limit too. Every
-214	18	pending			block has a gas limit, and the gas its transactions use can’t go over it, so only so
-214	19	pending			many writes fit in a block. But the limit renews with every block, so by the definition
-214	20	pending			above it isn’t a budget; nothing says how many writes can ever happen.
-214	21	pending			Where does a number like twenty-one hundred come from? Somebody picked it,
-214	22	pending			so the next question is who, and why, and the answer has a date on it. In September
-214	23	pending			2016, just as Ethereum’s developers were gathering in Shanghai for Devcon 2, their
-214	24	pending			developer conference (the third one, since they started counting at zero), attackers
-214	25	pending			started filling blocks with an operation that was cheap in gas and expensive in fact:
-214	26	pending			it sent every copy of the chain off to read data from its disk, and copies fell behind.
-214	27	pending			The first repair, a change that October called Tangerine Whistle, raised the prices of
-214	28	pending			the operations the attack leaned on.
-214	29	pending			The cold-slot charge came later, in a proposal by Vitalik Buterin and Martin
-214	30	pending			Swende called EIP-2929, switched on in the Berlin upgrade of April 2021, and the
-214	31	pending			reason it gives is still those 2016 attacks. So twenty-one hundred isn’t a law of
-214	32	pending			nature or a measurement of anything deep. It’s a scar: a price set after somebody
-214	33	pending			found where the old price was wrong. That doesn’t change the argument; the write
-214	34	pending			is still priced at the moment of the write. It does change how I read the rest of that
-214	35	pending			table. Some of its numbers, at least, are somebody’s answer to “what did this cost
-214	36	pending			us last time,” which is a record of a different kind.
-214	37	pending			Now the leak, which is chapter eleven’s leak. Set a slot and clear it again in the
-214	38	pending			same transaction, and you get a refund. Count it through. The first write costs
-214	39	pending			twenty-two thousand one hundred. Clearing it costs a hundred and credits a refund
-214	40	pending			of nineteen thousand nine hundred. On the slot’s own bill that leaves twenty-three
-215	1	pending			18.2 Gas: the one that charges a fee at the write   215
-215	2	pending			hundred. Leave it set, and the slot costs at least twenty thousand. What gets taken
-215	3	pending			off the bill for the whole transaction?
-215	4	pending			Twenty-three hundred on its own misleads, though, because of the 2021 change
-215	5	pending			from chapter eleven, the one that ended the refund-hoarding token’s advantage.
-215	6	pending			Since then, the refund a transaction actually gets is capped at a fifth of all the gas
-215	7	pending			it used, and that includes the twenty-one thousand every transaction pays just for
-215	8	pending			existing. So take a transaction that does nothing but set and clear the slot, and
-215	9	pending			count only that base and the two stores (the steps that load their arguments add
-215	10	pending			about a dozen more). It uses 43,200 gas. A fifth of that is 8,640, so that’s all the
-215	11	pending			refund it gets, and it pays 34,560. That’s 13,560 on top of the base. If you looked
-215	12	pending			at the slot alone and forgot the base, which the rule doesn’t do, you’d get 17,760.
-215	13	pending			Either way it’s far above twenty-three hundred.
-215	14	pending			You can check the twenty-thousand floor with a pencil. My copy follows the
-215	15	pending			specification’s rule for one slot in one transaction, starting from zero. A store of
-215	16	pending			something that isn’t zero into a slot that’s still zero costs twenty thousand; any
-215	17	pending			other store costs a hundred; and putting the slot back to zero gives back nineteen
-215	18	pending			thousand nine hundred.
-215	19	pending			Keep two lines on a sheet. “Slot at zero: net so far at least zero.” “Slot not at
-215	20	pending			zero: net so far at least twenty thousand.” The fresh slot meets the first line. Now
-215	21	pending			check that every store keeps whichever line fits where it lands. Zero to zero adds a
-215	22	pending			hundred, so still at least zero. Zero to something adds twenty thousand, so from at
-215	23	pending			least zero to at least twenty thousand. Something to something else adds a hundred,
-215	24	pending			so still at least twenty thousand. Something back to zero adds a hundred and takes
-215	25	pending			off nineteen thousand nine hundred, nineteen thousand eight hundred off in all, so
-215	26	pending			from at least twenty thousand down to at least two hundred, still at least zero. So
-215	27	pending			whatever the list of stores, if the slot ends up holding something, the net is at least
-215	28	pending			twenty thousand. The cold charge comes once, on the first store, and nothing after
-215	29	pending			it depends on it, so from a cold slot it’s at least twenty-two thousand one hundred.
-216	1	pending			216   18 Five real systems
-216	2	pending			O N E S L O T , O N E T R A N S A C T I O N , S TA RT I N G F R O M Z E R O
-216	3	pending			a fresh write: 20,000
-216	4	pending			S L O T AT Z E R O
-216	5	pending			S L O T N O T AT Z E R O
-216	6	pending			net so far:                                                   net so far:
-216	7	pending			at least 0                                                 at least 20,000
-216	8	pending			zero again:
-216	9	pending			something else:
-216	10	pending			100                                      cleared: 100,                                      100
-216	11	pending			and 19,900 back
-216	12	pending			Two lines on a sheet, and the four kinds of store that move between them. Each store keeps the line it lands
-216	13	pending			on, so a slot left holding something has cost at least twenty thousand.
-216	14	pending			That copy covers one slot in one transaction, with the gas and refund arithmetic
-216	15	pending			copied out of Ethereum’s execution specification.
-216	16	pending			The yardstick is a different kind of thing. It’s a gas schedule in the abstract, with
-216	17	pending			no Ethereum in it at all: any states, any steps, a cost on each step, a box that’s up or
-216	18	pending			down, and a rule saying which steps get charged. It’s chapter seven’s clerk doing
-216	19	pending			chapter eleven’s sums. Now ask a schedule for two things. Every run pays at least
-216	20	pending			as much as the number of times it turned the box up, and no run pays more than
-216	21	pending			that. Both hold together exactly when the schedule charges one on each step that
-216	22	pending			turns the box up and nothing on any other. You can see both halves on a run of a
-216	23	pending			single step. Leave one step that turns the box up uncharged, and that one-step run
-216	24	pending			turns it up for free, so the first fails. Charge one step that doesn’t turn it up, and
-216	25	pending			that one-step run pays more than the nothing it turned up, so the second fails.
-216	26	pending			So walk gas through all three. Think of Ethereum as it runs as a kitchen, and my
-216	27	pending			copy as a photocopy of one recipe from it. The photocopy says a set-then-clear nets
-216	28	pending			twenty-three hundred, and inside the photocopy that’s right. Now add the kitchen’s
-216	29	pending			base charge and refund cap. You get 34,560 from the base and the two stores alone.
-216	30	pending			The few instructions that bring the ingredients to the stove have their own charges
-216	31	pending			too. The yardstick isn’t from that kitchen at all: it says what an exact price would
-216	32	pending			have to look like, one per raise, and Ethereum’s twenty thousand isn’t that and
-216	33	pending			isn’t trying to be. A claim made with the photocopy in hand is a claim about the
-216	34	pending			photocopy.
-216	35	pending			Gas prices storage and computation. It says nothing about whether what’s stored
-216	36	pending			is true.
-217	1	pending			18.3 Attestation: a quote about the past   217
-217	2	pending			18.3 Attestation: a quote about the past
-217	3	pending			A lot of computers carry a small security chip, a trusted platform module. One
-217	4	pending			thing it’s for is keeping an account of what the computer started up with. Pieces
-217	5	pending			of software and settings get measured, which means scrambled down to a short
-217	6	pending			fingerprint, and the measurements are handed to the chip. The chip folds them into
-217	7	pending			registers, and a register can’t simply be overwritten. It can only be extended: each
-217	8	pending			new measurement gets scrambled together with the old value, and the result takes
-217	9	pending			its place. A quote is how somebody far away gets to read them. It’s the chip signing
-217	10	pending			some of those registers along with a challenge from whoever’s asking, so they can
-217	11	pending			tell it’s fresh, and the asker still has to check the signature, the challenge and the
-217	12	pending			values they expected. That can give you a fresh report of what was measured. It
-217	13	pending			doesn’t tell you every important fact about the machine got measured.
-217	14	pending			Some of those registers can be reset, though, depending on the register and the
-217	15	pending			rules of the platform. Some reset at startup; some allow resets partway through.
-217	16	pending			So “you can only extend” is true of a stretch of time with those resets left out, and
-217	17	pending			a claim about an unbroken history has to say which resets it allows. Intel’s SGX
-217	18	pending			enclaves, sealed-off places on Intel’s processors where a program can run, use their
-217	19	pending			own measurements and reports for a similar purpose, but not these registers.
-217	20	pending			What does the specification price on the registers? Nothing. No fee, no bond, no
-217	21	pending			budget. Forging a different measurement history that passes depends on breaking
-217	22	pending			the scrambling or the trusted parts, which is a wall, not a price. An allowed reset
-217	23	pending			is a separate thing, not an attack. A price makes something expensive, and a wall
-217	24	pending			makes it impossible in practice. The two are easy to blur, which is why the definition
-217	25	pending			at the start of this chapter leaves walls out.
-217	26	pending			So what stands behind a cost can come in three currencies. It can be money, a
-217	27	pending			fee or a deposit the system takes, and that’s where Casper and gas are. It can be a
-217	28	pending			wall, going back made too hard by something nobody knows how to undo, with no
-217	29	pending			exact price on it, and that’s where attestation and transparency are. Or it can be
-217	30	pending			physical, energy spent or hardware worn, which none of these five charges as a fee
-217	31	pending			or a bond; the nearest is the chip’s write lifetime, below, which turns out not to be a
-217	32	pending			budget at all.
-217	33	pending			Why the registers, then, when something that lasts would make a better record?
-217	34	pending			Because the quote is what a faraway asker reads, and the registers are what it signs.
-217	35	pending			The same chip does have longer-lasting records, closer to the cup than anything else
-217	36	pending			in this chapter. Version 2.0 of its specification has slots of a kind it calls a bit field. A
-217	37	pending			bit field is a row of bits, and the only command that changes it ORs new bits into
-217	38	pending			the old value, so any bit that’s 1 in either comes out 1. While that slot exists, it can
-217	39	pending			set a bit and can’t clear one, unless the slot was made with one of the settings that
-217	40	pending			clear it on a restart. Deleting a slot and making it again is governed by separate
-218	1	pending			218   18 Five real systems
-218	2	pending			permissions, and any claim about how long the record lasts has to include them.
-218	3	pending			The chip also has counters that only go up. A new counter starts at the highest count
-218	4	pending			the chip has ever held, so its first tick takes it past that, and deleting a counter and
-218	5	pending			making a new one doesn’t start over at zero. That’s a promise about this chip, not
-218	6	pending			about somebody swapping in another chip.
-218	7	pending			Those slots are rationed. Bryan Parno and his coauthors, building a system
-218	8	pending			called Memoir in 2011, noted two limits. The specification of the day only required
-218	9	pending			a counter to be able to tick once every five seconds. And the chip’s storage was
-218	10	pending			expected to survive about a hundred thousand writes in its whole life, so writing
-218	11	pending			once a second would wear it out in under twenty-eight hours.
-218	12	pending			Memoir’s tuned version writes to it twice per startup. That’s an expected lifetime,
-218	13	pending			not a budget the protocol enforces, and the quoted registers have no number like
-218	14	pending			it at all. But on the bit field it’s chapter five’s row of cups, which can only turn up
-218	15	pending			as many times as there are cups. Phones and small controllers go one floor further
-218	16	pending			down, to fuses like Chow’s in chapter fourteen. A blown fuse stays blown, so the
-218	17	pending			version number is kept as a row of them, one more blown at each security update,
-218	18	pending			and the startup code refuses anything older. Rob Smart wrote a guide in 2021 for
-218	19	pending			PSA Certified, a security certification scheme for chips and devices. It tells designers
-218	20	pending			to make sure there are enough fuses to last the number of updates expected over
-218	21	pending			the supported life of the chip’s root of trust, the part every later check starts from.
-218	22	pending			That’s chapter five’s count of cups, written as a design rule.
-218	23	pending			What it’s all for is rollback, which means putting a machine back to an old saved
-218	24	pending			state so it forgets something that happened since. Memoir’s example is a password
-218	25	pending			checker put back to an old saved state to undo a user’s password change. In 2017 a
-218	26	pending			system called ROTE did the same job for Intel’s enclaves by having several machines
-218	27	pending			vouch for each other’s counters. Its authors say the only way left to break it is to reset
-218	28	pending			every one of them to its start. In 2016 Raoul Strackx and Frank Piessens’s Ariadne
-218	29	pending			got the job down to flipping one bit of lasting memory per update, which they call
-218	30	pending			the lowest possible. Notice who the attacker is in every one of these: whoever gets
-218	31	pending			to put an old state back. Not a bad program. A record kept by the step can’t see
-218	32	pending			that attacker, and here’s why. Everything an established record guarantees about its
-218	33	pending			history is stated from a clean start, the limit chapter eight set out. Put back a state
-218	34	pending			the machine really reached, and every guarantee still holds of it, through the run
-218	35	pending			that reached it first. None of them can say nothing came after it. The toll on each
-218	36	pending			step still holds after a restore; it just can’t tell you what happened before.
-218	37	pending			Suppose I give you a file and promise it can answer just one question. What’s to
-218	38	pending			stop you making two copies before you ask? Ask the first copy one question and the
-218	39	pending			second a different one. Shafi Goldwasser, Yael Kalai and Guy Rothblum gave that
-218	40	pending			objection in 2008: “any piece of software can be copied and run again.” So what
-218	41	pending			would you have to hand somebody along with the file to make the promise stick?
-219	1	pending			18.3 Attestation: a quote about the past   219
-219	2	pending			Their answer is a small device that holds two keys. It gives out one and destroys
-219	3	pending			itself. In the middle of it is one bit that goes from 0 to 1 and can’t be set back. That
-219	4	pending			bit is chapter four’s latch. The other half of the device is keys the holder can’t read
-219	5	pending			before they’re handed over, and nothing in a Thiele machine gives you that. Vipul
-219	6	pending			Goyal and four coauthors showed that such devices holding single bits are enough
-219	7	pending			for any one-time program, and Anne Broadbent, Gus Gutoski and Douglas Stebila
-219	8	pending			showed that quantum states, in general, don’t get you one without the device.
-219	9	pending			Imagine three copies of the same program taking votes. One copy tells you it
-219	10	pending			voted left and tells your neighbor it voted right. Can either of you show the other
-219	11	pending			what happened? The answer depends on who can read the record and who can
-219	12	pending			check where it came from.
-219	13	pending			Ask each voter to put a number on its vote. A liar with an ordinary pencil could
-219	14	pending			write left on its fifth slip for you and right on its fifth slip for me. For the number to
-219	15	pending			help, something we both trust has to stop that second fifth slip from being issued.
-219	16	pending			Byung-Gon Chun and his coauthors built a log you could only add to, called A2M,
-219	17	pending			inside each copy. Even a copy that had been taken over couldn’t give two different
-219	18	pending			entries the same place in the log. Dave Levin and his coauthors shrank that idea to
-219	19	pending			a trusted counter, TrInc. MinBFT, from Giuliana Veronese and her coauthors, uses a
-219	20	pending			trusted counter to reach agreement with three copies when one may lie. The usual
-219	21	pending			rule needs four. With f possible liars, the counts are 2 f + 1 and 3 f + 1. Damysus,
-219	22	pending			from Jérémie Decouchant and three coauthors, calls its small trusted service the
-219	23	pending			Checker. It keeps a count that only goes up.
-219	24	pending			Which piece earned the saving? Allen Clement and three coauthors worked out
-219	25	pending			the limits. When messages can be slow, stopping one copy from saying two different
-219	26	pending			things by itself doesn’t lower the usual count. Add signatures a third party can check,
-219	27	pending			and a system that survives crashes can survive liars with the same number of copies.
-219	28	pending			What you can keep inside one box and what you can establish across the room are
-219	29	pending			different questions again.
-219	30	pending			The oldest hard result about copies agreeing has the point in it. In 1985 Michael
-219	31	pending			Fischer, Nancy Lynch and Michael Paterson proved that when messages can take any
-219	32	pending			length of time, no way of agreeing is sure to finish if even one copy may stop. Each
-219	33	pending			copy’s answer sits in a register they call “write-once,” with three values, none yet, 0
-219	34	pending			and 1. They call a state of the whole system bivalent while both answers can still be
-219	35	pending			reached and univalent once only one can, and the step from the first to the second,
-219	36	pending			they say, “determines the eventual decision value.” Bivalent is open, univalent is
-219	37	pending			shut, and that step is a settling move. The match is that small and no bigger. Their
-219	38	pending			proof runs on what one copy can’t tell apart, every copy may keep as much as it
-219	39	pending			likes, and nothing in it counts room or puts a price on the step.
-219	40	pending			The cell itself has a name in that field. Maurice Herlihy’s 1991 paper has an
-219	41	pending			object that hands every asker the first value it was given, and he points to Serge
-220	1	pending			220   18 Five real systems
-220	2	pending			Plotkin’s sticky bit as the same thing. Read through chapter zero, it’s a point shared
-220	3	pending			between machines, open until the first value goes in and shut that way for good.
-220	4	pending			Herlihy showed that an object like that lets any number of machines agree with
-220	5	pending			none of them waiting on another, and so build any shared object, while plain cells
-220	6	pending			that can be read and written over can’t get even two to agree that way. It isn’t the
-220	7	pending			only thing that can. Compare-and-swap, chapter sixteen’s instruction, sits in the
-220	8	pending			same row of his table with three more.
-220	9	pending			Under those three currencies there’s a fourth, and every permanent record on a
-220	10	pending			finite chip pays in it, the chairs from chapter two. Here’s how. Forgetting by itself
-220	11	pending			doesn’t pick out a record write, because any step that overwrites a field that could
-220	12	pending			hold two things forgets something. What picks it out is where the forgetting lands.
-220	13	pending			Count the states where the record already reads yes, and call that number K. Take
-220	14	pending			a step that never turns the record off anywhere, and turns it on at one state that
-220	15	pending			read no. That step sends each of the K yes-states to a yes-state, and it sends the one
-220	16	pending			no-state to a yes-state too. That’s K plus one starting places and only K yes-states
-220	17	pending			to land on, four into three if K is three, so two of them land together. Both came
-220	18	pending			from the yes side or from the one it just raised. So what a permanent write destroys
-220	19	pending			is a distinction on the record’s own yes side: two states it already vouched for, or
-220	20	pending			the one it just raised and one that was up already. Any overwrite merges something
-220	21	pending			somewhere. A permanent write has to merge it there. That needs no assumption
-220	22	pending			about money, keys or heat. The other three each need an assumption of their own:
-220	23	pending			a fee rule, a wall nobody can climb, a law of physics.
-220	24	pending			What the quote can do is say what was measured. It can’t say the measured code
-220	25	pending			is correct, and it can’t say anything about what was never folded in. A correctly
-220	26	pending			measured buggy program gets a beautiful quote. Try it with the smallest pair there
-220	27	pending			is: two machines with nothing measured at all, one with some running flag up and
-220	28	pending			one with it down. Their registers are the same, so their quotes are the same, and
-220	29	pending			anything that reads only the quote has to give them the same answer. No reader
-220	30	pending			of the quote can recover the flag. That’s chapter seven’s window again. Hand the
-220	31	pending			asker the measurements as well. They can work out what the signed registers ought
-220	32	pending			to say and check the match. Hand them just the fingerprint. Where could they
-220	33	pending			read an individual measurement back out of it? And a “sign and check” interface
-220	34	pending			by itself promises nothing: a check that always says yes fits the interface perfectly
-220	35	pending			and accepts a signature no key ever made. The protection has to come from the
-220	36	pending			scrambling and the keys, which is a further assumption.
-220	37	pending			That limit, turned outward, is the honest edge of chapter eight’s four conditions.
-220	38	pending			Every one of them is about a thing the machine holds: same property, same thing,
-220	39	pending			same edition, honest check. For a claim about the world—the oven is hot, the parcel
-220	40	pending			arrived—there’s no edition the machine controls. Whatever reads the world is a
-220	41	pending			window onto it, and “nothing changed between the check and the commit” stops
-221	1	pending			18.4 Certificate transparency: visible, unpriced   221
-221	2	pending			being something a step can enforce and becomes an assumption about the sensor.
-221	3	pending			So a record can establish claims about the machine’s own state, and claims about the
-221	4	pending			world only through stated assumptions about whatever measured them. A correctly
-221	5	pending			recorded sensor reading establishes what the sensor reported. Whether the oven
-221	6	pending			was hot still depends on the sensor and on how its report connects to the world.
+214	1	retain	Keep the chapter head above the new example about prices.		214   18 Five real systems
+214	2	retain	The heading identifies the one chosen record-making event that actually incurs a fee.		18.2 Gas: the one that charges a fee at the write
+214	3	revise	“Every operation” is too broad for the schedule and starts with terminology before the reader has a job.	Ask Ethereum to remember 7 at a numbered place.	Ethereum isn’t only a ledger. It runs programs too, and every operation on it costs
+214	4	retain	Gas units, ether and the transaction sender stay distinct as measure, currency and payer.		gas, a count of work, paid for in ether, Ethereum’s money, by whoever sent the
+214	5	retain	Identify the Yellow Paper as the formal rulebook that explains metering.		transaction. The yellow paper, Ethereum’s formal specification, gives the reason in
+214	6	revise	“The network can't be abused” is stronger than any gas rule could establish.	Show how running out ends this attempt at charged work.	one line: every computation costs a fee, so the network can’t be abused and the
+214	7	revise	“Language that can do anything” muddles expressiveness and actual finite resources.	Use an otherwise forever-running program with a finite gas allowance.	questions that come with a language that can do anything, stopping among them,
+214	8	retain	Storage slots are the numbered places in which a program can keep numbers.		are sidestepped. A program can also keep numbers in storage slots, and every slot
+214	9	retain	Zero for an unused slot and 7 for the new record give the two states a visible difference.		starts out at zero. The record I care about is a storage slot holding something other
+214	10	revise	“Every full copy ... in the world” suggests all nodes retain all previous data the same way.	Say a full copy of current ledger state must be able to recover this 7.	than zero, which every full copy of the chain in the world has to keep until it’s
+214	11	retain	Clearing the slot is a legal next move and can earn a credit under the stated starting conditions.		cleared. Clearing a slot is allowed, and the refunds below exist to reward it.
+214	12	retain	The 20,000 charge is specifically for a formerly zero, originally zero slot receiving a nonzero value.		Writing a fresh slot, from zero to something, costs twenty thousand gas, by the
+214	13	retain	The extra 2,100 belongs to the initial cold access in this example.		table in the yellow paper’s appendix. On top of that comes twenty-one hundred for
+214	14	revise	First touch alone doesn't cover slots already warm at the transaction's start.	Describe cold as not already ready under this transaction's access rules.	touching a cold slot, one the transaction hasn’t touched yet; after the first touch
+214	15	retain	Warmth after access and the burden of keeping additional data explain why this write is metered.		it’s warm. The point of the twenty thousand is to discourage storage growth, since
+214	16	retain	The new value must be kept after the write; the schedule charges at that step.		storage grows every copy’s database. That charge is a fee on the write, at the
+214	17	retain	Keep the unique fee finding limited to the five specified events, and distinguish the block limit.		moment of the write, and it’s the only fee in the five. Gas has a limit too. Every
+214	18	retain	The total allowance per block really bounds how many costly writes that block can hold.		block has a gas limit, and the gas its transactions use can’t go over it, so only so
+214	19	retain	The next block gets a new allowance, an important contrast with once-only tickets.		many writes fit in a block. But the limit renews with every block, so by the definition
+214	20	retain	No lifetime cap on writes follows from that recurring per-block limit.		above it isn’t a budget; nothing says how many writes can ever happen.
+214	21	retain	The author's question about where a specific price came from leads naturally to its history.		Where does a number like twenty-one hundred come from? Somebody picked it,
+214	22	retain	Keep the date beside the decision rather than presenting the rate as a law of nature.		so the next question is who, and why, and the answer has a date on it. In September
+214	23	retain	Shanghai, September 2016 and Devcon 2 identify the event at which the mismatch became clear.		2016, just as Ethereum’s developers were gathering in Shanghai for Devcon 2, their
+214	24	retain	The third conference being called Devcon 2 is an earned, factual counting joke.		developer conference (the third one, since they started counting at zero), attackers
+214	25	revise	The relevant observation is the mismatch between costs, not a set of instructions for causing disruption.	Describe what the computers experienced when work was underpriced.	started filling blocks with an operation that was cheap in gas and expensive in fact:
+214	26	retain	Copies falling behind shows why a cheap paper price didn't measure the system's actual burden.		it sent every copy of the chain off to read data from its disk, and copies fell behind.
+214	27	retain	Retain the October repricing and the name Tangerine Whistle.		The first repair, a change that October called Tangerine Whistle, raised the prices of
+214	28	revise	“Operations the attack leaned on” repeats the incident without clarifying the repair.	Describe the change as raising some mismatched prices.	the operations the attack leaned on.
+214	29	retain	Buterin and Swende introduced the later proposal behind the cold access charge.		The cold-slot charge came later, in a proposal by Vitalik Buterin and Martin
+214	30	retain	Keep the EIP-2929 identifier, Berlin name and April 2021 date.		Swende called EIP-2929, switched on in the Berlin upgrade of April 2021, and the
+214	31	retain	Keep the proposal's explicit connection to lessons from 2016.		reason it gives is still those 2016 attacks. So twenty-one hundred isn’t a law of
+214	32	revise	“Scar” shifts into the hard-boiled register when the history already explains the number.	Let the narrator say why he reads 2,100 differently now.	nature or a measurement of anything deep. It’s a scar: a price set after somebody
+214	33	retain	The actual charge still belongs to the system's price list even when people chose the amount.		found where the old price was wrong. That doesn’t change the argument; the write
+214	34	retain	The first-person change in how Devon reads the table is worth preserving.		is still priced at the moment of the write. It does change how I read the rest of that
+214	35	retain	Some prices reflect the burden people actually observed on the network.		table. Some of its numbers, at least, are somebody’s answer to “what did this cost
+214	36	revise	“Record of a different kind” gestures vaguely at a second thesis.	End on the concrete comparison between the bill and what computers had experienced.	us last time,” which is a record of a different kind.
+214	37	revise	“The leak” gives away a conclusion before showing the account concerned.	Write 7 and then clear it in the very same transaction.	Now the leak, which is chapter eleven’s leak. Set a slot and clear it again in the
+214	38	revise	“Get a refund” doesn't distinguish earning credit from being allowed to claim all of it.	Make separate columns for gas used and credit earned.	same transaction, and you get a refund. Count it through. The first write costs
+214	39	retain	22,100 is the first cold write, and 100 is charged for clearing it again.		twenty-two thousand one hundred. Clearing it costs a hundred and credits a refund
+214	40	retain	Keep the 19,900 credit and let the reader subtract it from both charges combined.		of nineteen thousand nine hundred. On the slot’s own bill that leaves twenty-three
+215	1	retain	The running title keeps the continued subtraction within the gas section.		18.2 Gas: the one that charges a fee at the write   215
+215	2	retain	2,300 belongs to the isolated slot before the cap; keeping a nonzero value has a different lower bound.		hundred. Leave it set, and the slot costs at least twenty thousand. What gets taken
+215	3	retain	The question about the whole transaction is the reason to turn the slip over.		off the bill for the whole transaction?
+215	4	retain	The later refund rule is needed to read the slot's small net number honestly.		Twenty-three hundred on its own misleads, though, because of the 2021 change
+215	5	retain	Keep the Chapter 11 link to the diminished value of saving refunds.		from chapter eleven, the one that ended the refund-hoarding token’s advantage.
+215	6	retain	A fifth of total gas used is the cap under the dated rule being examined.		Since then, the refund a transaction actually gets is capped at a fifth of all the gas
+215	7	retain	The ordinary base fee in this example belongs inside that denominator.		it used, and that includes the twenty-one thousand every transaction pays just for
+215	8	retain	A transaction doing little besides setting and clearing the slot is a useful calculation if its simplification is visible.		existing. So take a transaction that does nothing but set and clear the slot, and
+215	9	retain	Only the base and the two stores are being summed; the argument-loading steps have charges too.		count only that base and the two stores (the steps that load their arguments add
+215	10	retain	43,200 divided by five gives 8,640, an amount the reader can verify on paper.		about a dozen more). It uses 43,200 gas. A fifth of that is 8,640, so that’s all the
+215	11	retain	34,560 after the refund is 13,560 above the assumed base; keep both with their different meanings.		refund it gets, and it pays 34,560. That’s 13,560 on top of the base. If you looked
+215	12	retain	17,760 is the result of incorrectly applying the cap to the slot alone, not a charge the rule actually assesses.		at the slot alone and forgot the base, which the rule doesn’t do, you’d get 17,760.
+215	13	revise	“Either way” risks making the incorrect calculation look like an alternative valid bill.	Explain why the three numbers answer three distinct accounting questions.	Either way it’s far above twenty-three hundred.
+215	14	retain	The lower bound is a separate question the reader can check over arbitrary stores with a pencil.		You can check the twenty-thousand floor with a pencil. My copy follows the
+215	15	retain	One slot, one transaction and initially zero all matter to this little copy of the rule.		specification’s rule for one slot in one transaction, starting from zero. A store of
+215	16	retain	The fresh nonzero write gets 20,000, with the cold fee temporarily set aside.		something that isn’t zero into a slot that’s still zero costs twenty thousand; any
+215	17	retain	Within the one-initially-zero-slot rule the other warm stores cost 100; a restoration can earn a credit.		other store costs a hundred; and putting the slot back to zero gives back nineteen
+215	18	retain	Keep the 19,900 credit with that restoration to the starting zero.		thousand nine hundred.
+215	19	retain	The promise at zero is a nonnegative uncapped running net.		Keep two lines on a sheet. “Slot at zero: net so far at least zero.” “Slot not at
+215	20	retain	The nonzero box promises at least 20,000 and the initially fresh state really meets the first promise.		zero: net so far at least twenty thousand.” The fresh slot meets the first line. Now
+215	21	retain	Checking the destination promise on every arrow is the inductive step.		check that every store keeps whichever line fits where it lands. Zero to zero adds a
+215	22	retain	Writing zero again costs 100; a first write to something costs 20,000.		hundred, so still at least zero. Zero to something adds twenty thousand, so from at
+215	23	revise	“Something else” can exclude rewriting the identical nonzero value, which is still allowed.	Include any nonzero number, even the one already there.	least zero to at least twenty thousand. Something to something else adds a hundred,
+215	24	retain	The return move's 100 charge belongs on the same account as the credit.		so still at least twenty thousand. Something back to zero adds a hundred and takes
+215	25	retain	Subtracting 19,900 after adding 100 is a net drop of 19,800.		off nineteen thousand nine hundred, nineteen thousand eight hundred off in all, so
+215	26	retain	At least 200 remains when a charged nonzero slot is cleared, enough for the zero-state promise.		from at least twenty thousand down to at least two hundred, still at least zero. So
+215	27	retain	The conclusion covers any length of write sequence provided the slot ends nonzero.		whatever the list of stores, if the slot ends up holding something, the net is at least
+215	28	retain	The 20,000 floor is for the warm accounting, with a separate one-time cold charge.		twenty thousand. The cold charge comes once, on the first store, and nothing after
+215	29	retain	State the extra 2,100 when the first store itself incurred it; later arrows never remove that charge.		it depends on it, so from a cold slot it’s at least twenty-two thousand one hundred.
+216	1	retain	Keep the chapter head distinct from the words printed inside the drawn sheet.		216   18 Five real systems
+216	2	retain	One slot, one transaction and a zero start are the three scope conditions above the boxes.		O N E S L O T , O N E T R A N S A C T I O N , S TA RT I N G F R O M Z E R O
+216	3	retain	The red upper arrow leads from zero to nonzero and has the 20,000 charge it should.		a fresh write: 20,000
+216	4	retain	The left box names a state, not a charge; keep its heading separate from its lower bound.		S L O T AT Z E R O
+216	5	retain	The right box is for every nonzero value, even when 7 is rewritten as 7.		S L O T N O T AT Z E R O
+216	6	retain	“Net so far” heads both bounds inside their respective boxes.		net so far:                                                   net so far:
+216	7	retain	Left at least zero and right at least twenty thousand are the two promises the proof maintains.		at least 0                                                 at least 20,000
+216	8	retain	The left loop represents rewriting zero and keeps the finger in the left box.		zero again:
+216	9	revise	“Something else” excludes the identical nonzero case by its ordinary meaning.	Label the right loop “nonzero again.”	something else:
+216	10	retain	The two loop charges and the 100 on the clearing arrow are three separate entries on the drawing.		100                                      cleared: 100,                                      100
+216	11	revise	“19,900 back” could suggest the whole credit was paid out.	Call it a credit on the clearing arrow and identify the before-cap account in the caption.	and 19,900 back
+216	12	revise	The caption repeats the presence of two boxes and four arrows without telling me how to test one.	Ask the reader to try clearing a 20,000 balance.	Two lines on a sheet, and the four kinds of store that move between them. Each store keeps the line it lands
+216	13	retain	The 20,000 lower bound survives for a slot left nonzero; make the uncapped account explicit.		on, so a slot left holding something has cost at least twenty thousand.
+216	14	retain	Keep the provenance and the boundary of the small execution-rule copy in the introductory pencil experiment.		That copy covers one slot in one transaction, with the gas and refund arithmetic
+216	15	retain	Ethereum's execution rules supply the accounting rather than any law of computation.		copied out of Ethereum’s execution specification.
+216	16	revise	“A different kind of thing” gives the reader no instructions for making the yardstick.	Draw a cup beside every position and write a charge beside each permitted step.	The yardstick is a different kind of thing. It’s a gas schedule in the abstract, with
+216	17	retain	The small machine is arbitrary; this part of the proof is independent of any Ethereum rate.		no Ethereum in it at all: any states, any steps, a cost on each step, a box that’s up or
+216	18	retain	Each step has a price and cup readings before and after; count each change from down to up.		down, and a rule saying which steps get charged. It’s chapter seven’s clerk doing
+216	19	revise	Chapter-number shorthand assumes the comparison is already understood.	Directly add the charges and count the raises on the same run.	chapter eleven’s sums. Now ask a schedule for two things. Every run pays at least
+216	20	retain	The two inequalities together ask for equality on every run.		as much as the number of times it turned the box up, and no run pays more than
+216	21	retain	Getting exactly the raise count requires the right charge on every individual step.		that. Both hold together exactly when the schedule charges one on each step that
+216	22	retain	Try each permitted step by itself to find the necessary value.		turns the box up and nothing on any other. You can see both halves on a run of a
+216	23	retain	On a raising step a free or otherwise incorrectly priced move would miss the count of one.		single step. Leave one step that turns the box up uncharged, and that one-step run
+216	24	retain	For a nonraising step the correct count is zero, including a step that lowers the cup.		turns it up for free, so the first fails. Charge one step that doesn’t turn it up, and
+216	25	revise	The two special violations don't establish the converse for arbitrary charges.	Sum the now-equal contributions along a run and prove the totals agree.	that one-step run pays more than the nothing it turned up, so the second fails.
+216	26	revise	Starting a kitchen analogy here gives the reader a fourth set of objects to track.	Stay with the three slips of accounts already worked through.	So walk gas through all three. Think of Ethereum as it runs as a kitchen, and my
+216	27	retain	The one-slot copy establishes its own set-and-clear net before the cap.		copy as a photocopy of one recipe from it. The photocopy says a set-then-clear nets
+216	28	retain	Keep 2,300 in that restricted account; the cap and base come from the transaction rules.		twenty-three hundred, and inside the photocopy that’s right. Now add the kitchen’s
+216	29	retain	34,560 is calculated only for the base and the two stores, not a guessed live bill.		base charge and refund cap. You get 34,560 from the base and the two stores alone.
+216	30	retain	The instructions supplying arguments still have costs, kept with the actual calculation.		The few instructions that bring the ingredients to the stove have their own charges
+216	31	retain	The exact-price experiment asks what charges yield the rise count on every run.		too. The yardstick isn’t from that kitchen at all: it says what an exact price would
+216	32	retain	Charging exactly one per raise solves that particular abstract job.		have to look like, one per raise, and Ethereum’s twenty thousand isn’t that and
+216	33	retain	The 20,000 write charge isn't a candidate for being one mark per raise in the abstract model.		isn’t trying to be. A claim made with the photocopy in hand is a claim about the
+216	34	revise	Repeating “photocopy” at the page end doesn't tell me how a mistaken inference would look.	Ask whether a cup mark could pay a transaction bill.	photocopy.
+216	35	retain	Price attests that a write has been charged, independently of the value written.		Gas prices storage and computation. It says nothing about whether what’s stored
+216	36	retain	Make the truth boundary concrete with a properly paid write of 7 when the intended answer was 8.		is true.
+217	1	retain	The section's running head can introduce the history question on the odd page.		18.3 Attestation: a quote about the past   217
+217	2	retain	Retain the quote-in-the-past heading and make clear which past its freshness attests to.		18.3 Attestation: a quote about the past
+217	3	revise	An unfamiliar security chip shouldn't be the opening subject before the reader knows the job.	Put the reader across town trying to check a startup report, then name the TPM.	A lot of computers carry a small security chip, a trusted platform module. One
+217	4	retain	Startup software and settings are what the example is meant to record.		thing it’s for is keeping an account of what the computer started up with. Pieces
+217	5	revise	“Scrambled down” suggests encryption which could readily be unscrambled.	Explain the short fingerprint calculation on a particular program or settings.	of software and settings get measured, which means scrambled down to a short
+217	6	retain	Handing measurements to the chip is distinct from the chip itself measuring all the software.		fingerprint, and the measurements are handed to the chip. The chip folds them into
+217	7	retain	Registers accumulate values by extension; specify the old register and the supplied measurement.		registers, and a register can’t simply be overwritten. It can only be extended: each
+217	8	retain	The order old value, new fingerprint, then fingerprint of their pair makes the operation reproducible.		new measurement gets scrambled together with the old value, and the result takes
+217	9	retain	A quote lets the faraway reader check a report about selected register contents.		its place. A quote is how somebody far away gets to read them. It’s the chip signing
+217	10	revise	The chip normally signs a summary rather than the raw chosen registers laid side by side.	Describe the signed summary together with the fresh request value.	some of those registers along with a challenge from whoever’s asking, so they can
+217	11	retain	The reader must check the signature, challenge and expected measurement values.		tell it’s fresh, and the asker still has to check the signature, the challenge and the
+217	12	retain	Freshness attaches to the report and its response to this particular request.		values they expected. That can give you a fresh report of what was measured. It
+217	13	retain	Keep the boundary about unmeasured facts; use the same indicator lamp in two indistinguishable reports.		doesn’t tell you every important fact about the machine got measured.
+217	14	retain	Reset rules differ by register and by platform; do not promise universal immutability.		Some of those registers can be reset, though, depending on the register and the
+217	15	retain	Keep both startup resets and resets allowed during operation.		rules of the platform. Some reset at startup; some allow resets partway through.
+217	16	retain	The extension history has to be qualified by a particular interval and its allowed resets.		So “you can only extend” is true of a stretch of time with those resets left out, and
+217	17	retain	The comparison to SGX must not transfer a TPM register rule to another technology.		a claim about an unbroken history has to say which resets it allows. Intel’s SGX
+217	18	retain	Explain enclave as a protected area on a processor before describing its reports.		enclaves, sealed-off places on Intel’s processors where a program can run, use their
+217	19	retain	Its own measurements can serve a similar job using a different reporting mechanism.		own measurements and reports for a similar purpose, but not these registers.
+217	20	retain	Ask whether the specification itself charges for the extension; the answer concerns the three defined costs.		What does the specification price on the registers? Nothing. No fee, no bond, no
+217	21	revise	“Forging” shifts the focus from the reader's evidence to an adversary's action.	Identify the trusted measuring part, keys and fingerprint assumptions.	budget. Forging a different measurement history that passes depends on breaking
+217	22	retain	Allowed resets are part of the history model and are already described among the permitted moves.		the scrambling or the trusted parts, which is a wall, not a price. An allowed reset
+217	23	revise	“A price makes something expensive” isn't the book's precise definition of a posted fee or bond.	Ask which entry is charged, which deposit is at risk and which tickets are used up.	is a separate thing, not an attack. A price makes something expensive, and a wall
+217	24	revise	“Impossible in practice” sounds absolute despite the unstated threat assumptions.	Call the relevant computational difficulty and key trust the wall.	makes it impossible in practice. The two are easy to blur, which is why the definition
+217	25	retain	Use the chapter's definition of price to distinguish a trusted boundary from an actual levy.		at the start of this chapter leaves walls out.
+217	26	revise	Calling every cost a currency suggests energy or difficulty is necessarily invoiced.	Compare the separate reasons for trusting a report or expecting a payment.	So what stands behind a cost can come in three currencies. It can be money, a
+217	27	retain	The earlier examples supply a fee on storage and a bond behind a checkpoint.		fee or a deposit the system takes, and that’s where Casper and gas are. It can be a
+217	28	revise	“Nobody knows how to undo” is too general for measurement integrity.	State the assumed difficulty of agreeing with the same fingerprint on a different measured history.	wall, going back made too hard by something nobody knows how to undo, with no
+217	29	retain	Public certificate logs provide a forward example of a similar wall with no posted fee on the record.		exact price on it, and that’s where attestation and transparency are. Or it can be
+217	30	retain	Energy use and storage wear are real physical considerations distinct from protocol charges.		physical, energy spent or hardware worn, which none of these five charges as a fee
+217	31	retain	The chip's estimated write endurance is the nearest physical example and deserves its own calculation.		or a bond; the nearest is the chip’s write lifetime, below, which turns out not to be a
+217	32	retain	Keep the important finding that a wear estimate is not an enforced finite budget.		budget at all.
+217	33	retain	The narrator's question about wanting a more permanent record gets a concrete answer.		Why the registers, then, when something that lasts would make a better record?
+217	34	retain	The remote quote reports on the chosen registers, which justifies choosing those particular records.		Because the quote is what a faraway asker reads, and the registers are what it signs.
+217	35	retain	Contrast other, longer-lived storage in the same TPM with those measurement registers.		The same chip does have longer-lasting records, closer to the cup than anything else
+217	36	retain	Identify the 2.0 specification and introduce its bit field with three actual boxes.		in this chapter. Version 2.0 of its specification has slots of a kind it calls a bit field. A
+217	37	revise	“ORs” gives the operation's name before the reader has had a chance to perform it.	Set the middle and last box and inspect 0,1,1.	bit field is a row of bits, and the only command that changes it ORs new bits into
+217	38	retain	Retaining a 1 in either the old or new row is the exact OR rule.		the old value, so any bit that’s 1 in either comes out 1. While that slot exists, it can
+217	39	retain	The limitation is on the ordinary set operation while the slot continues under its specified rules.		set a bit and can’t clear one, unless the slot was made with one of the settings that
+217	40	retain	Restart clearing and deletion permissions must qualify the claimed lifetime of the row.		clear it on a restart. Deleting a slot and making it again is governed by separate
+218	1	retain	Keep the chapter head above the continuation about the life of a slot.		218   18 Five real systems
+218	2	retain	The slot's permissions constrain claims about permanence; name deletion explicitly.		permissions, and any claim about how long the record lasts has to include them.
+218	3	revise	Highest count ever held could overclaim across chip lifetimes or different kinds of register.	Specify the high count the same chip must preserve under this counter rule.	The chip also has counters that only go up. A new counter starts at the highest count
+218	4	retain	The first increment of a newly created counter takes it above the protected earlier count.		the chip has ever held, so its first tick takes it past that, and deleting a counter and
+218	5	retain	Recreating the counter does not by itself produce a reset-to-zero guarantee.		making a new one doesn’t start over at zero. That’s a promise about this chip, not
+218	6	retain	The promise concerns continuity on this chip, not an interchangeable replacement.		about somebody swapping in another chip.
+218	7	retain	Parno and his coauthors enter with a real design question about retaining a position across restarts.		Those slots are rationed. Bryan Parno and his coauthors, building a system
+218	8	retain	Keep Memoir and 2011 with the bounds reported under the then-applicable chip specification.		called Memoir in 2011, noted two limits. The specification of the day only required
+218	9	retain	Once per five seconds was a required increment capability, not an underlying physical constant.		a counter to be able to tick once every five seconds. And the chip’s storage was
+218	10	retain	The expected 100,000 writes are an endurance estimate for storage, a separate quantity.		expected to survive about a hundred thousand writes in its whole life, so writing
+218	11	retain	Keep the under-28-hours calculation but divide by 3,600 explicitly.		once a second would wear it out in under twenty-eight hours.
+218	12	retain	Memoir's tuned two writes per startup relate the design to the wear estimate.		Memoir’s tuned version writes to it twice per startup. That’s an expected lifetime,
+218	13	retain	Distinguish an estimated lifetime from a budget the rules enforce, specifically for the chosen storage.		not a budget the protocol enforces, and the quoted registers have no number like
+218	14	retain	The three-bit row can demonstrate a genuine bound on first rises distinct from measurement registers.		it at all. But on the bit field it’s chapter five’s row of cups, which can only turn up
+218	15	retain	Once all three bits are 1, no ordinary set operation can earn a fourth first rise.		as many times as there are cups. Phones and small controllers go one floor further
+218	16	retain	The comparison to Chow's one-use fuses connects an irreversible mark to real design practice.		down, to fuses like Chow’s in chapter fourteen. A blown fuse stays blown, so the
+218	17	revise	“One more blown at each security update” assumes every update raises the protected version.	Say an update that raises the minimum acceptable version needs another fuse.	version number is kept as a row of them, one more blown at each security update,
+218	18	retain	The count of blown fuses gives startup code a minimum accepted version; keep Smart's credit and date.		and the startup code refuses anything older. Rob Smart wrote a guide in 2021 for
+218	19	retain	Explain PSA Certified as a device-security certification scheme.		PSA Certified, a security certification scheme for chips and devices. It tells designers
+218	20	retain	The fuse count must cover the relevant updates during supported life.		to make sure there are enough fuses to last the number of updates expected over
+218	21	retain	The root of trust is the component on which subsequent checks rely.		the supported life of the chip’s root of trust, the part every later check starts from.
+218	22	retain	Recover the relation to the book's cup budget by actually asking for a fourth rise.		That’s chapter five’s count of cups, written as a design rule.
+218	23	retain	Explain rollback as returning to an earlier saved state in ordinary time order.		What it’s all for is rollback, which means putting a machine back to an old saved
+218	24	retain	Memoir's password example provides a real reason the Tuesday state matters.		state so it forgets something that happened since. Memoir’s example is a password
+218	25	revise	“Undo” as an imperative isn't needed to understand the distinction between valid and current.	Give the reader an old Monday file after a Tuesday password change.	checker put back to an old saved state to undo a user’s password change. In 2017 a
+218	26	retain	ROTE's 2017 approach brings in evidence from other machines for Intel enclaves.		system called ROTE did the same job for Intel’s enclaves by having several machines
+218	27	retain	Retain that the distributed evidence has to survive somewhere in the group.		vouch for each other’s counters. Its authors say the only way left to break it is to reset
+218	28	revise	The relevant boundary is loss of everyone's retained evidence.	State the authors' common-start exclusion without a recipe for causing that loss; retain the Ariadne authors.	every one of them to its start. In 2016 Raoul Strackx and Frank Piessens’s Ariadne
+218	29	retain	Keep Ariadne's bit change per update and its own authors' minimality claim.		got the job down to flipping one bit of lasting memory per update, which they call
+218	30	revise	“Notice who the attacker is” pushes the reader away from the actual evidence on the desk.	Ask where Tuesday could possibly be written in the Monday file.	the lowest possible. Notice who the attacker is in every one of these: whoever gets
+218	31	revise	“Not a bad program” frames a dispute where distinguishing the observations is enough.	Contrast a perfectly valid saved state with the additional evidence of recency.	to put an old state back. Not a bad program. A record kept by the step can’t see
+218	32	retain	The clean start in Chapter 8 fixes what a machine's existing marks can certify.		that attacker, and here’s why. Everything an established record guarantees about its
+218	33	retain	A really reached earlier state still has a historically valid path to it.		history is stated from a clean start, the limit chapter eight set out. Put back a state
+218	34	retain	Everything necessary up to that start-to-state history can be true.		the machine really reached, and every guarantee still holds of it, through the run
+218	35	retain	The old file cannot certify that nothing subsequently happened.		that reached it first. None of them can say nothing came after it. The toll on each
+218	36	retain	A tally of costs up to a point also doesn't establish which copy is current.		step still holds after a restore; it just can’t tell you what happened before.
+218	37	retain	The one-answer file poses a useful question about a finite allowance.		Suppose I give you a file and promise it can answer just one question. What’s to
+218	38	retain	Copying a file preserves the starting position, and therefore the unused opportunity.		stop you making two copies before you ask? Ask the first copy one question and the
+218	39	retain	Retain the Goldwasser, Kalai and Rothblum attribution and the one-time program setting.		second a different one. Shafi Goldwasser, Yael Kalai and Guy Rothblum gave that
+218	40	retain	The 2008 wording about copying and running again supplies the reason software alone is insufficient.		objection in 2008: “any piece of software can be copied and run again.” So what
+218	41	retain	The necessary additional device can now enter in answer to a real reader question.		would you have to hand somebody along with the file to make the promise stick?
+219	1	retain	The section head keeps the one-time device discussion in its larger attestation setting.		18.3 Attestation: a quote about the past   219
+219	2	revise	“Destroys itself” sounds like a physical mechanism required by the theorem.	Give the reader a device that offers two keys and releases just the selected one.	Their answer is a small device that holds two keys. It gives out one and destroys
+219	3	retain	The once-only choice uses a bit going permanently from 0 to 1.		itself. In the middle of it is one bit that goes from 0 to 1 and can’t be set back. That
+219	4	retain	Connect that bit to the Chapter 4 latch while separating the additional secrecy requirement.		bit is chapter four’s latch. The other half of the device is keys the holder can’t read
+219	5	retain	The holder cannot already read both keys; our latch alone supplies no such secrecy.		before they’re handed over, and nothing in a Thiele machine gives you that. Vipul
+219	6	retain	Retain Goyal and coauthors' result about single-bit devices.		Goyal and four coauthors showed that such devices holding single bits are enough
+219	7	retain	The general one-time program construction and the separate quantum result need different credits.		for any one-time program, and Anne Broadbent, Gus Gutoski and Douglas Stebila
+219	8	retain	Keep Broadbent, Gutoski and Stebila's limitation scoped to general programs with quantum states alone.		showed that quantum states, in general, don’t get you one without the device.
+219	9	retain	Putting three programs in different rooms sets up the observation and evidence problem.		Imagine three copies of the same program taking votes. One copy tells you it
+219	10	retain	Left on one slip and right on another let two people compare an actual inconsistency.		voted left and tells your neighbor it voted right. Can either of you show the other
+219	11	retain	What can be shown to a third person depends on the evidence that can travel.		what happened? The answer depends on who can read the record and who can
+219	12	retain	Provenance is the issue; give both recipients a fifth slip with a number to test.		check where it came from.
+219	13	retain	An ordinary number written in pencil supplies no guarantee of unique issuance.		Ask each voter to put a number on its vote. A liar with an ordinary pencil could
+219	14	retain	The same number five next to left and right is a good minimal counterexample.		write left on its fifth slip for you and right on its fifth slip for me. For the number to
+219	15	retain	Something trusted has to enforce that one place can't receive two different entries.		help, something we both trust has to stop that second fifth slip from being issued.
+219	16	retain	Keep Chun and coauthors' add-only A2M log with its purpose beside the acronym.		Byung-Gon Chun and his coauthors built a log you could only add to, called A2M,
+219	17	retain	The trusted log is the component whose promise must hold for the larger system to use it.		inside each copy. Even a copy that had been taken over couldn’t give two different
+219	18	retain	No two different entries at the same place is the relevant guarantee. Then introduce Levin's simplification.		entries the same place in the log. Dave Levin and his coauthors shrank that idea to
+219	19	retain	Name TrInc as the trusted counter and MinBFT with Veronese and coauthors.		a trusted counter, TrInc. MinBFT, from Giuliana Veronese and her coauthors, uses a
+219	20	retain	Three copies with one possible liar is a result under the indicated trusted-counter protocol.		trusted counter to reach agreement with three copies when one may lie. The usual
+219	21	retain	Keep the four-versus-three contrast and test 2f+1 versus 3f+1 with f equal to one.		rule needs four. With f possible liars, the counts are 2 f + 1 and 3 f + 1. Damysus,
+219	22	retain	Damysus belongs to Decouchant and coauthors; identify it as another design using a small service.		from Jérémie Decouchant and three coauthors, calls its small trusted service the
+219	23	retain	“Checker” is their name for the service that maintains the rising count.		Checker. It keeps a count that only goes up.
+219	24	retain	Ask which piece of evidence really earns the smaller count and retain Clement's attribution.		Which piece earned the saving? Allen Clement and three coauthors worked out
+219	25	retain	Delayed messages matter to the result about preventing inconsistent statements at one sender.		the limits. When messages can be slow, stopping one copy from saying two different
+219	26	retain	Keep the need for evidence a third party can independently check.		things by itself doesn’t lower the usual count. Add signatures a third party can check,
+219	27	retain	The construction transfers the crash-tolerant participant count to dishonest participants under its added assumptions.		and a system that survives crashes can survive liars with the same number of copies.
+219	28	retain	An inside counter and publicly verifiable evidence are two separate jobs the reader can picture.		What you can keep inside one box and what you can establish across the room are
+219	29	retain	Use the two rooms to carry the distinction instead of leaving “different questions” abstract.		different questions again.
+219	30	revise	“Oldest hard result” asks the reader for reverence and risks a historical superlative.	Introduce Fischer, Lynch and Paterson with the question about a late message.	The oldest hard result about copies agreeing has the point in it. In 1985 Michael
+219	31	retain	The 1985 authors and unbounded delivery delay are essential to their result.		Fischer, Nancy Lynch and Michael Paterson proved that when messages can take any
+219	32	revise	“No way of agreeing” overstates the scope by suppressing determinism and guaranteed termination.	Name the model and the guarantee lost even if only one participant may stop.	length of time, no way of agreeing is sure to finish if even one copy may stop. Each
+219	33	retain	The three write-once answer states give a visible point of comparison with the cup.		copy’s answer sits in a register they call “write-once,” with three values, none yet, 0
+219	34	retain	Bivalent means both 0 and 1 remain available in future decisions.		and 1. They call a state of the whole system bivalent while both answers can still be
+219	35	retain	Univalent means the remaining decision value is unique; draw out why any further reachable decision keeps it.		reached and univalent once only one can, and the step from the first to the second,
+219	36	retain	Retain their quoted description of the step that determines the eventual value.		they say, “determines the eventual decision value.” Bivalent is open, univalent is
+219	37	retain	The open-to-shut comparison belongs to this one feature of their analysis.		shut, and that step is a settling move. The match is that small and no bigger. Their
+219	38	retain	The proof concerns what a participant can distinguish even with ample memory.		proof runs on what one copy can’t tell apart, every copy may keep as much as it
+219	39	retain	Room and price are outside that impossibility argument.		likes, and nothing in it counts room or puts a price on the step.
+219	40	retain	Herlihy's 1991 question about a shared first-proposal cell follows naturally from the write-once register.		The cell itself has a name in that field. Maurice Herlihy’s 1991 paper has an
+219	41	retain	The first value is returned to everyone; Plotkin's binary version is distinguished on the next page.		object that hands every asker the first value it was given, and he points to Serge
+220	1	retain	The chapter header belongs above the continued historical attribution.		220   18 Five real systems
+220	2	retain	Plotkin gets credit for the sticky bit; its binary version can be tested with proposals zero and one.		Plotkin’s sticky bit as the same thing. Read through chapter zero, it’s a point shared
+220	3	retain	The first proposal settles the shared cell and remains the value other readers get.		between machines, open until the first value goes in and shut that way for good.
+220	4	retain	Keep the arbitrary-participant agreement result with its stated concurrency guarantee.		Herlihy showed that an object like that lets any number of machines agree with
+220	5	revise	“So build any shared object” skips ordinary storage and what completion without waiting means.	Name the additional shared memory and explain that nobody must wait for another participant.	none of them waiting on another, and so build any shared object, while plain cells
+220	6	retain	Plain read/write cells cannot guarantee even two-person wait-free agreement. Define the finite own-step condition.		that can be read and written over can’t get even two to agree that way. It isn’t the
+220	7	retain	Compare-and-swap connects the other objects with this power back to the conditional update in Chapter 16.		only thing that can. Compare-and-swap, chapter sixteen’s instruction, sits in the
+220	8	retain	Retain that other objects share its place in the hierarchy without requiring the reader to fetch the table.		same row of his table with three more.
+220	9	revise	“Fourth currency” risks making a collision among states sound like a bill from a chip.	Draw three yes chairs and ask where four arrows must land.	Under those three currencies there’s a fourth, and every permanent record on a
+220	10	retain	The argument needs a finite state space and a permanent rise, neither a measured heat nor a financial charge.		finite chip pays in it, the chairs from chapter two. Here’s how. Forgetting by itself
+220	11	revise	“Any step that overwrites a field” ignores the possibility that another field preserves its former value.	Use a counting proof about complete positions instead.	doesn’t pick out a record write, because any step that overwrites a field that could
+220	12	retain	The particular contribution is locating where two starting positions must meet.		hold two things forgets something. What picks it out is where the forgetting lands.
+220	13	retain	Count all the finite yes positions before naming the count K.		Count the states where the record already reads yes, and call that number K. Take
+220	14	revise	The step must be one update available on every one of the starting positions being counted.	State that assumption in the three-chair exercise before the general argument.	a step that never turns the record off anywhere, and turns it on at one state that
+220	15	retain	All K already-yes starts must stay in the same set of yes destinations.		read no. That step sends each of the K yes-states to a yes-state, and it sends the one
+220	16	retain	The one no start that rises contributes the extra arrow, making K+1 starts.		no-state to a yes-state too. That’s K plus one starting places and only K yes-states
+220	17	retain	Four arrows into three possible yes chairs is a countable example before general K.		to land on, four into three if K is three, so two of them land together. Both came
+220	18	retain	There are two possible kinds of merged pair in this set of starts.		from the yes side or from the one it just raised. So what a permanent write destroys
+220	19	retain	Two previously yes states may merge in the yes region; the proof doesn't require this particular case.		is a distinction on the record’s own yes side: two states it already vouched for, or
+220	20	retain	One raised no state could instead merge with one of the previously yes states.		the one it just raised and one that was up already. Any overwrite merges something
+220	21	revise	“Any overwrite merges something” is too broad about the state of the whole machine.	State the guaranteed location of the meeting for this particular permanent-rise theorem.	somewhere. A permanent write has to merge it there. That needs no assumption
+220	22	retain	No assumptions about money or heat enter the finite-state argument.		about money, keys or heat. The other three each need an assumption of their own:
+220	23	retain	Separate the protocol price rule, practical security assumption and physical law required for other cost claims.		a fee rule, a wall nobody can climb, a law of physics.
+220	24	retain	Return from the mathematical count to what the actual signed quote can establish.		What the quote can do is say what was measured. It can’t say the measured code
+220	25	retain	Measured code might still be wrong, and unmeasured variables aren't reported.		is correct, and it can’t say anything about what was never folded in. A correctly
+220	26	revise	A “beautiful quote” doesn't help the reader construct two observations they could really confuse.	Use one machine with an unmeasured lamp and two possible runs.	measured buggy program gets a beautiful quote. Try it with the smallest pair there
+220	27	revise	Two separate machines could sign with different keys and inadvertently reveal which is which.	Hold the key and challenge fixed across runs changing only the lamp.	is: two machines with nothing measured at all, one with some running flag up and
+220	28	revise	Equal registers alone don't make quote bytes equal with randomized signatures.	Hold all signed fields and the signing choices fixed to show the same report is possible.	one with it down. Their registers are the same, so their quotes are the same, and
+220	29	retain	Every reader of identical evidence must give the same answer in both runs.		anything that reads only the quote has to give them the same answer. No reader
+220	30	retain	Keep the connection to the earlier observation window after showing the actual ambiguity.		of the quote can recover the flag. That’s chapter seven’s window again. Hand the
+220	31	retain	With the measurement sequence a reader can replay the extensions and check the summary.		asker the measurements as well. They can work out what the signed registers ought
+220	32	retain	Distinguish recomputing a known list's fingerprint from recovering that list from its final value.		to say and check the match. Hand them just the fingerprint. Where could they
+220	33	retain	The names on a signing and checking interface do not suffice to prove integrity.		read an individual measurement back out of it? And a “sign and check” interface
+220	34	retain	An always-YES verifier is a concrete counterexample that has the right-shaped interface.		by itself promises nothing: a check that always says yes fits the interface perfectly
+220	35	retain	Such a button doesn't establish authenticity and the data being checked cannot remedy its false acceptance.		and accepts a signature no key ever made. The protection has to come from the
+220	36	retain	The fingerprint and key assumptions belong alongside the actual checking rule.		scrambling and the keys, which is a further assumption.
+220	37	revise	“Honest edge” is editorial commentary about a theorem when the reader needs an example.	Put an oven temperature in a signed entry and ask what the machine can establish.	That limit, turned outward, is the honest edge of chapter eight’s four conditions.
+220	38	retain	Keep the four conditions about property, object, edition and successful honest checking.		Every one of them is about a thing the machine holds: same property, same thing,
+220	39	retain	There is a controllable edition of the sensor report even when the oven itself can change.		same edition, honest check. For a claim about the world—the oven is hot, the parcel
+220	40	retain	The difference between a stored report and the world it describes drives the oven example.		arrived—there’s no edition the machine controls. Whatever reads the world is a
+220	41	retain	The timing between check and commit really matters; let the oven cool in that interval.		window onto it, and “nothing changed between the check and the commit” stops
+221	1	retain	The running head anticipates the certificate-log section further down the page.		18.4 Certificate transparency: visible, unpriced   221
+221	2	retain	The report alone does not enforce stability of the world after the measurement.		being something a step can enforce and becomes an assumption about the sensor.
+221	3	retain	Claims about a machine's own recorded state can be established by the internal checking rules.		So a record can establish claims about the machine’s own state, and claims about the
+221	4	retain	Claims about the world require assumptions about how the measurement was obtained.		world only through stated assumptions about whatever measured them. A correctly
+221	5	retain	The reliably recorded report certifies what the sensor said.		recorded sensor reading establishes what the sensor reported. Whether the oven
+221	6	retain	Specify time, placement and connection to temperature to justify a statement about the actual oven.		was hot still depends on the sensor and on how its report connects to the world.
 221	7	pending			18.4 Certificate transparency: visible, unpriced
 221	8	pending			When your browser shows a padlock, it’s because the site handed it a certificate, a
 221	9	pending			signed note from an authority the browser trusts, saying this key belongs to this site.
