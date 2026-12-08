@@ -6928,3 +6928,191 @@ deb9b955c02696d1a3872b264c7302a2e550f00c	241	11	The two conflicting signatures f
 0ca2096409e1a64961a5a2920e5865775a61fff4	249	3	A claim that the oven stayed hot needs evidence for the whole interval.	further reason it couldn’t have cooled in between. What the machine can establish
 0ca2096409e1a64961a5a2920e5865775a61fff4	249	4	Independently the machine can establish which sensor report it recorded.	on its own is which report it recorded. What that tells us about the oven depends on
 0ca2096409e1a64961a5a2920e5865775a61fff4	249	5	The final line puts the evidential responsibility where the reader can look, in how that report was made.	how the report was made.
+041105576218bad9c565319907180287339b6ac1	249	6	The new bold title follows the completed oven argument before changing subject.	18.4 Certificate transparency: visible, unpriced
+041105576218bad9c565319907180287339b6ac1	249	7	The browser is given a key for a bank and has to decide what it is worth.	Suppose a browser is connecting to your bank. Somebody hands it a key. What
+041105576218bad9c565319907180287339b6ac1	249	8	A signed certificate is introduced as an answer to this specific identity question.	reason has it to believe that key belongs to the bank’s site? A certificate is a signed
+041105576218bad9c565319907180287339b6ac1	249	9	Its claim links a public key to a particular site name.	statement linking a site name to a public key. The browser checks that statement
+041105576218bad9c565319907180287339b6ac1	249	10	The browser checks trusted authorities and more than the signature alone.	against authorities it trusts, along with other conditions. That’s part of what lay
+041105576218bad9c565319907180287339b6ac1	249	11	The padlock is historically qualified and the question now changes to misissuance.	behind the little padlock on browsers that displayed one. Now suppose an authority
+041105576218bad9c565319907180287339b6ac1	249	12	I can understand why the owner would want to discover a second certificate for the site.	has issued a certificate for your site that it shouldn’t have. How would you even find
+041105576218bad9c565319907180287339b6ac1	249	13	The short question poses a discovery problem, independent of the key's mathematical validity.	out that the certificate existed?
+041105576218bad9c565319907180287339b6ac1	249	14	The public log supplies a place for an observer to look.	Certificate Transparency gives people a public log to look in. The entries are
+041105576218bad9c565319907180287339b6ac1	249	15	New entries belong at the end in order, which gives the checker an expected relationship.	meant to stay in order, with new ones added at the end. A log can supply evidence
+041105576218bad9c565319907180287339b6ac1	249	16	Inclusion is a statement about a particular edition.	for two different claims. One is “my entry is in this edition of the list.” The other
+041105576218bad9c565319907180287339b6ac1	249	17	Extension compares editions at two times, an entirely different test.	is “this longer list continues the earlier one I saw.” Neither makes the authority’s
+041105576218bad9c565319907180287339b6ac1	249	18	A precisely logged mistake is still a mistake, distinguishing evidence from correctness.	original statement true. A certificate issued in error can be perfectly well logged.
+041105576218bad9c565319907180287339b6ac1	249	19	The numbered documents are introduced as instructions for constructing and checking the logs.	The instructions for making and checking these logs are published as numbered
+041105576218bad9c565319907180287339b6ac1	249	20	Both RFC numbers have dates and appear in chronological order.	documents called RFCs. RFC 6962 appeared in 2013. RFC 9162 followed in 2021. I
+041105576218bad9c565319907180287339b6ac1	249	21	The hand copy explicitly uses the second document.	copied a piece of the second one. Why bother telling you which? Mozilla’s account
+041105576218bad9c565319907180287339b6ac1	249	22	Mozilla's browser account is presented as historical evidence rather than a live universal claim.	for web developers described browser use of the earlier version. As late as November
+041105576218bad9c565319907180287339b6ac1	249	23	November 2025 dates a particular Chrome proposal, not an assertion about its adoption.	2025 the Chrome team was proposing to drop a requirement for a timestamp from
+041105576218bad9c565319907180287339b6ac1	249	24	6962 is the required log version in the described policy and the timestamp now has a job.	at least one log following 6962. A timestamp here is the log’s dated promise to
+041105576218bad9c565319907180287339b6ac1	249	25	A promise to include is distinct from already verifying an entry against an actual root.	include an entry. The version I checked on paper and the rules a browser was using
+041105576218bad9c565319907180287339b6ac1	249	26	The reader can distinguish the proof's source edition from dated browser requirements.	at a particular date are two things you might reasonably have expected to be the
+041105576218bad9c565319907180287339b6ac1	249	27	The short closing word belongs to the expectation that those two sources agreed.	same.
+041105576218bad9c565319907180287339b6ac1	249	28	The million-entry problem gives a scale at which short proofs matter.	Imagine checking one entry in a list of a million without having to bring home
+041105576218bad9c565319907180287339b6ac1	249	29	999,999 entries can remain at home; Merkle is introduced with what his tree achieves.	the other 999,999. Ralph Merkle’s tree, which we met in Chapter 4, makes that
+041105576218bad9c565319907180287339b6ac1	249	30	The first inputs are short fingerprints of the individual entries.	possible. Think of pairing neighboring entries. Start with a short fingerprint for each
+041105576218bad9c565319907180287339b6ac1	249	31	Each ordered pair produces a different-level fingerprint.	entry. Give each pair a new fingerprint calculated from those two values in order.
+041105576218bad9c565319907180287339b6ac1	249	32	Repeated pairing eventually puts one fingerprint at the top of the entire tree.	Pair up those results in turn until you’re left with one fingerprint for the whole tree,
+041105576218bad9c565319907180287339b6ac1	249	33	A trusted root is something the reader already possesses before checking the path.	its root. Suppose you already have a root you trust. As you climb from your own
+041105576218bad9c565319907180287339b6ac1	249	34	The neighboring piece is what the log sends at the next join, not an entire branch.	entry to the top, somebody can hand you the fingerprint of the neighboring piece at
+041105576218bad9c565319907180287339b6ac1	249	35	Comparing the rebuilt root with the trusted value completes the operation.	each join. You can rebuild the root they ought to give and compare it with yours.
+041105576218bad9c565319907180287339b6ac1	249	36	Crosby and Wallach get both their institution and their relationship to these logs.	Scott Crosby and Dan Wallach, computer scientists at Rice University, used such
+041105576218bad9c565319907180287339b6ac1	249	37	Their trees provide inclusion and continuity, the two questions already posed.	trees for logs with both kinds of proof. Even in a very large tree the climb needs
+041105576218bad9c565319907180287339b6ac1	249	38	One neighboring value standing for a whole branch explains why the proof can stay short.	only a few values, because each join can stand for a whole branch.
+041105576218bad9c565319907180287339b6ac1	250	1	The chapter head sits above the introduction of the seven-paper exercise.	250   18 Five real systems
+041105576218bad9c565319907180287339b6ac1	250	2	Seven pieces of paper eliminate the need to calculate actual hashes in order to try the path.	Let’s borrow seven pieces of paper for a tree we can actually hold. Write d0
+041105576218bad9c565319907180287339b6ac1	250	3	The small numbers are ordinary labels from zero through six read left to right.	through d6 on them; the little number just says which card. Lay them out from left
+041105576218bad9c565319907180287339b6ac1	250	4	A names the first adjacent pair, giving its bracket a distinct job.	to right. Put a bracket round the first pair and call the pair a. The next two pairs are
+041105576218bad9c565319907180287339b6ac1	250	5	The seventh card has no partner at that layer, and L combines a and b.	b and c. The last card, d6 , has no partner yet. One level up, join a with b to get L,
+041105576218bad9c565319907180287339b6ac1	250	6	R includes the unpaired leaf; L then R is the specified order of the final join.	and c with d6 to get R. Joining L on the left to R on the right gives the root.
+041105576218bad9c565319907180287339b6ac1	250	7	The top label tells me to compare what I rebuild, not merely reach the drawing's top.	rebuilt, and compared
+041105576218bad9c565319907180287339b6ac1	250	8	Root is visibly the single top box above the two subtrees.	root
+041105576218bad9c565319907180287339b6ac1	250	9	L is reconstructed on the heavy path; R is the third neighbor supplied.	L                                                      R     third
+041105576218bad9c565319907180287339b6ac1	250	10	The red a is evidence at step two, while b is reconstructed and c stays unopened.	second     a                            b                             c
+041105576218bad9c565319907180287339b6ac1	250	11	I can count seven leaves and see why the last one belongs on a shorter path.	d0           d1              d2            d3               d4         d5             d6
+041105576218bad9c565319907180287339b6ac1	250	12	“First” points to the supplied d2; “start here” belongs to the reader's d3.	first       start here
+041105576218bad9c565319907180287339b6ac1	250	13	The red list matches exactly the three red boxes the reader receives.	handed over: d2 , a, R
+041105576218bad9c565319907180287339b6ac1	250	14	The dotted old tree ends at L; the separate heavy route shows what I reconstruct for d3.	the tree when it had four cards: its root was L                heavy line: the climb you redo
+041105576218bad9c565319907180287339b6ac1	250	15	My own card starts the caption so it is not mistakenly counted among the supplied neighbors.	Start with your own card d3 . Follow the heavy line up the tree. At each join, find the neighboring value the
+041105576218bad9c565319907180287339b6ac1	250	16	The trusted root is for the seven-card edition and provides the comparison at the end.	log supplies. Can you rebuild the root you already have for this seven-card list?
+041105576218bad9c565319907180287339b6ac1	250	17	The table heading now accommodates both initial possession and later receipts.	Step    What you have or receive             What you can rebuild
+041105576218bad9c565319907180287339b6ac1	250	18	I have d3 before the log has sent one additional value.	Start   Your entry d3                        Its leaf value d3
+041105576218bad9c565319907180287339b6ac1	250	19	First handoff on the left plus my own leaf gives b in the correct order.	1     d2 on the left                       b from d2 , d3
+041105576218bad9c565319907180287339b6ac1	250	20	Second handoff on the left joins a with b to give L.	2     a on the left                        L from a, b
+041105576218bad9c565319907180287339b6ac1	250	21	R on the right completes the root, so the last join differs in direction.	3     R on the right                       The root from L, R
+041105576218bad9c565319907180287339b6ac1	250	22	Putting a finger on the fourth card reproduces the starting place of the diagram.	Put a finger on your own card, d3 . What else did the log have to send? Just d2 ,
+041105576218bad9c565319907180287339b6ac1	250	23	Three named additional values suffice for all three moves.	a and R. The table lets you take the heavy path up the drawing in three moves.
+041105576218bad9c565319907180287339b6ac1	250	24	The comparison is with the root for this exact size and version.	When you get to the top, compare what you rebuilt with the root for the seven-card
+041105576218bad9c565319907180287339b6ac1	250	25	Swapping R to the left is a concrete mistake that changes the bracket.	edition. You never had to open a or R. But try putting R on the left in that last step.
+041105576218bad9c565319907180287339b6ac1	250	26	Side as well as value matters when computing each join.	You will have made a different bracket. Each piece of evidence needs a side as well
+041105576218bad9c565319907180287339b6ac1	250	27	Size and leaf position tell the checker the needed order without extra side labels on every message.	as a value; the size of the tree and the position of the leaf tell the checker which
+041105576218bad9c565319907180287339b6ac1	250	28	The one-word finish completes the explanation of how to recover the side.	side.
+041105576218bad9c565319907180287339b6ac1	250	29	Starting at d0 I get d1, b and R in order.	Try moving your finger. Start at d0 and your three neighbors are d1 , b and R,
+041105576218bad9c565319907180287339b6ac1	250	30	All are on the right for d0; for d4 the first two are d5 and d6 on the right.	each on the right. Start instead at d4 and they are d5 on the right, d6 on the right,
+041105576218bad9c565319907180287339b6ac1	250	31	The third for d4 is L on the left; d6 bypasses the first pairing.	then L on the left. One more: start with d6 . It missed the first pairing, so you receive
+041105576218bad9c565319907180287339b6ac1	250	32	The two values c and L are both left neighbors on the shorter journey.	only c and L, both on the left. The change of starting card really changed the length
+041105576218bad9c565319907180287339b6ac1	250	33	The number of additional values therefore differs with the starting leaf.	of the proof.
+041105576218bad9c565319907180287339b6ac1	250	34	The second test starts with an actual earlier four-card root in hand.	Now suppose I kept the root when the log had only four cards. Find them in the
+041105576218bad9c565319907180287339b6ac1	250	35	The dotted outline ends at that L while the new root covers seven cards.	dotted outline at the left. Their root was L. Today I’ve been given a root for seven.
+041105576218bad9c565319907180287339b6ac1	251	1	The running title anticipates the next example while the old/new-root proof finishes above it.	18.5 Proof-carrying code: no toll required   251
+041105576218bad9c565319907180287339b6ac1	251	2	Only one R must be provided for these two particular tree sizes.	For these two sizes the log need send just R. Join the old L and the supplied R in
+041105576218bad9c565319907180287339b6ac1	251	3	Comparing in the right order reconstructs today's root if the old four fit.	that order. Does it make today’s root? If it does, I can see how the earlier four fit, in
+041105576218bad9c565319907180287339b6ac1	251	4	The four form the ordered initial segment of the seven, which is what continuity claims.	order, at the beginning of the seven. This time I checked continuity from the old
+041105576218bad9c565319907180287339b6ac1	251	5	The comparison had no single leaf as its subject.	edition. I didn’t ask about any one card.
+041105576218bad9c565319907180287339b6ac1	251	6	The fact paper brackets open for inspection is a qualification on what I have just proved.	You and I used paper brackets whose contents we could open and inspect. A
+041105576218bad9c565319907180287339b6ac1	251	7	Real leaf and branch fingerprints have different markings so their roles can't be confused.	real log calculates fingerprints for leaves and for joins, with different markings for
+041105576218bad9c565319907180287339b6ac1	251	8	The real-world assumption is difficulty of finding different contents with a matching fingerprint.	the two jobs. The real check relies on how hard it is to find different contents with
+041105576218bad9c565319907180287339b6ac1	251	9	Finite fingerprint length limits the number of distinct possible values.	the same fingerprint. There are only finitely many possible fingerprints of a fixed
+041105576218bad9c565319907180287339b6ac1	251	10	An absolute mathematical impossibility would require more than this fixed range supplies.	length, so a claim that equal fingerprints are mathematically impossible for different
+041105576218bad9c565319907180287339b6ac1	251	11	The appropriately limited security statement completes the paper-versus-log comparison.	contents would be too strong.
+041105576218bad9c565319907180287339b6ac1	251	12	Neither published rule requires a fee for the selected insertion.	What does the log charge when the entry goes in? Neither RFC requires a fee,
+041105576218bad9c565319907180287339b6ac1	251	13	A bond and finite lifetime allowance are absent as well, while after-the-fact visibility is provided.	bond or lifetime ticket for that write. What it supplies is visibility after issuance.
+041105576218bad9c565319907180287339b6ac1	251	14	One root identifies which edition was used for the local evidence.	Someone checking an entry against one root knows which edition they checked.
+041105576218bad9c565319907180287339b6ac1	251	15	Compatibility across separate readers is an additional question.	To establish that different readers really saw compatible editions, there has to be
+041105576218bad9c565319907180287339b6ac1	251	16	Their evidence must be compared; the older RFC's particular word is attributed to it.	evidence they can compare across those readings. RFC 6962 called logs untrusted;
+041105576218bad9c565319907180287339b6ac1	251	17	The later RFC discusses remaining trust in what different readers receive.	RFC 9162 explicitly discusses the trust that remains when readers may receive
+041105576218bad9c565319907180287339b6ac1	251	18	The short ending identifies divergent views as the residual concern.	different views.
+041105576218bad9c565319907180287339b6ac1	251	19	The practical reason for logging still needs an answer despite the missing fee.	If there’s no charge in the log rules, why would an authority take the trouble?
+041105576218bad9c565319907180287339b6ac1	251	20	The browser's acceptance policy supplies a distinguishable set of rules.	Consider a different set of rules, the ones a browser uses to decide what to accept.
+041105576218bad9c565319907180287339b6ac1	251	21	Version 68 and July 2018 locate the enforcement event historically.	Chrome began enforcing its transparency policy in version 68 in July 2018 for
+041105576218bad9c565319907180287339b6ac1	251	22	The date cutoff is about when the certificate was issued.	publicly trusted certificates issued after 30 April 2018. A visitor to a site whose
+041105576218bad9c565319907180287339b6ac1	251	23	A full-page warning is an actual effect a visitor could experience.	certificate failed that policy could see a full-page warning. That’s a real consequence
+041105576218bad9c565319907180287339b6ac1	251	24	That consequence is for reaching the visitor and can be changed by the browser maker.	for a site trying to reach its visitors. If a browser maker changes its policy, it needn’t
+041105576218bad9c565319907180287339b6ac1	251	25	No modification of the tree is necessary for a browser-policy revision.	change one bracket in Merkle’s tree. That’s why the comparison below gives the
+041105576218bad9c565319907180287339b6ac1	251	26	An empty fee box is a statement about the log's write rules, not a survey of incentives.	log’s write rule and why its empty fee box doesn’t mean that nobody has any reason
+041105576218bad9c565319907180287339b6ac1	251	27	The last line closes the logging question before the chapter's fifth example.	to log.
+041105576218bad9c565319907180287339b6ac1	251	28	The heading introduces proof-carrying code with space to meet its recipient.	18.5 Proof-carrying code: no toll required
+041105576218bad9c565319907180287339b6ac1	251	29	The receiver has a program to run and an independent safety rule.	For the fifth example, suppose you send me a program to run. One of my rules is
+041105576218bad9c565319907180287339b6ac1	251	30	The memory-permission example states precisely what is to be checked.	that it may read only from memory it has permission to use. How do I know your
+041105576218bad9c565319907180287339b6ac1	251	31	Necula's idea answers how this new sender might give evidence for the rule.	program will keep that rule? In George Necula’s proof-carrying code, which we
+041105576218bad9c565319907180287339b6ac1	251	32	The receiver gets program and proof and can determine which claim it needs.	met in Chapter 12, you send the program with a proof. My computer works out
+041105576218bad9c565319907180287339b6ac1	251	33	Compliance is relative to this program under these receiver rules.	which claim would establish compliance for this program under my rules. A small
+041105576218bad9c565319907180287339b6ac1	251	34	The supplied instructions have not yet run when the small checker acts.	checker checks your proof against that claim before any of your instructions run.
+041105576218bad9c565319907180287339b6ac1	251	35	Keeping either the proof or a record of acceptance are separate choices.	I might keep the proof. I might just keep the result of checking; I might also run
+041105576218bad9c565319907180287339b6ac1	251	36	The receiver can admit the program and keep neither afterward.	the admitted program and keep neither afterwards. The check itself requires no
+041105576218bad9c565319907180287339b6ac1	251	37	Nothing in the idea imposes a permanent cup or a mandatory acceptance levy.	write-once cup and charges no toll for acceptance. This fifth comparison follows the
+041105576218bad9c565319907180287339b6ac1	251	38	Devon states clearly that this fifth comparison is conceptual, unlike the first four copies.	idea. I haven’t copied out an implementation of Necula’s system.
+041105576218bad9c565319907180287339b6ac1	252	1	The chapter title sits above the new comparison heading.	252   18 Five real systems
+041105576218bad9c565319907180287339b6ac1	252	2	Five ways means five selected record-making events answering the same pricing questions.	18.6 The same question, five ways
+041105576218bad9c565319907180287339b6ac1	252	3	The instruction first identifies the event so its price isn't confused with costs elsewhere.	Let’s fill in the table we started with. For each system, look only at the event we
+041105576218bad9c565319907180287339b6ac1	252	4	A charge, an at-risk deposit and a limited allowance provide the first three tests.	picked. Does the rule post a charge at the write? Put a deposit at risk? Use up one
+041105576218bad9c565319907180287339b6ac1	252	5	The last column is evidence, outside the three possible prices.	of a limited lifetime allowance? The last column reminds me how I got the answer.
+041105576218bad9c565319907180287339b6ac1	252	6	The bit field's genuine finite count is a case in which choosing the wrong event would change the table.	In particular, my bit field has a limited number of first rises, but the chip’s quote was
+041105576218bad9c565319907180287339b6ac1	252	7	The quote concerns measurement registers; those have no such first-rise budget.	about its measurement registers. I can’t move a price from one of those pieces to
+041105576218bad9c565319907180287339b6ac1	252	8	An empty square cannot be filled using some other component's rule.	the other just to fill an empty square.
+041105576218bad9c565319907180287339b6ac1	252	9	All five column heads are legible on one row, and I can scan lifetime budget separately from evidence.	System         Fee at write       Bond              Lifetime budget What I checked
+041105576218bad9c565319907180287339b6ac1	252	10	Casper has no fee, stake at risk, no budget, and conflicting final pages as its evidence case.	Casper         None               Stake liable      None            Conflicting final
+041105576218bad9c565319907180287339b6ac1	252	11	The word finality finishes the system name; “for conflicting” qualifies the liable stake.	finality                          for conflicting                   pages expose at
+041105576218bad9c565319907180287339b6ac1	252	12	An actual pair of votes is required and the weight is at least a third.	votes                             least a third of the
+041105576218bad9c565319907180287339b6ac1	252	13	The last word “stake” completes that fraction's denominator.	stake.
+041105576218bad9c565319907180287339b6ac1	252	14	The gas fee begins at 20,000, with no bond and no cross-block budget.	Gas            20,000 for a       None              None across     Leave an initially
+041105576218bad9c565319907180287339b6ac1	252	15	The fresh slot and initially zero state name the two relevant pieces of the worked example.	fresh slot, plus                     blocks          zero slot nonzero.
+041105576218bad9c565319907180287339b6ac1	252	16	Cold access can add to the charge and the net is measured before the refund cap.	cold access if                                       Its uncapped net is
+041105576218bad9c565319907180287339b6ac1	252	17	“At least 20,000” is a lower bound rather than a universal exact bill.	due                                                  at least 20,000.
+041105576218bad9c565319907180287339b6ac1	252	18	The TPM row scopes its no fee and no budget to the chosen registers.	Attestation    None on the        None              None on those   The same quote
+041105576218bad9c565319907180287339b6ac1	252	19	The repeated report can appear even when the two runs differ on an unmeasured fact.	quoted                               registers       can accompany
+041105576218bad9c565319907180287339b6ac1	252	20	Both occurrences of “registers” finish the condition in their respective columns.	registers                                            different
+041105576218bad9c565319907180287339b6ac1	252	21	The unmeasured variable is exactly what the remote reader cannot establish.	unmeasured facts.
+041105576218bad9c565319907180287339b6ac1	252	22	The transparency row has none in each pricing column with evidence in the fifth one.	Transparency None                 None              None            The copied check
+041105576218bad9c565319907180287339b6ac1	252	23	The copied check agrees with an external set of worked examples.	agrees with the
+041105576218bad9c565319907180287339b6ac1	252	24	The RFC owns the examples, so the row makes a specific limited claim.	RFC’s examples.
+041105576218bad9c565319907180287339b6ac1	252	25	Necula's conceptual comparison requires neither fee, bond nor lifetime allowance.	Proof-        None required       None              None            The receiver checks
+041105576218bad9c565319907180287339b6ac1	252	26	The wrapped system name and the supplied proof stay inside their separate columns.	carrying code                                                       a supplied proof.
+041105576218bad9c565319907180287339b6ac1	252	27	The evidence is explicitly called a comparison.	Comparison of
+041105576218bad9c565319907180287339b6ac1	252	28	“Ideas” finishes that qualifier; the bottom rule closes all five rows on one page.	ideas.
+041105576218bad9c565319907180287339b6ac1	252	29	Five rows times three price columns gives the fifteen entries being counted.	Count just the three price columns. Five events, three questions apiece, fifteen
+041105576218bad9c565319907180287339b6ac1	252	30	Just two are positive. The renewal of gas per block explains one of the empty lifetime cells.	squares. One fee and one bond. The gas allowance is renewed each block. Clearing
+041105576218bad9c565319907180287339b6ac1	252	31	A same-transaction credit need not become a payment of its whole face amount.	a slot in the same transaction can earn a credit, but we saw why that doesn’t mean I
+041105576218bad9c565319907180287339b6ac1	252	32	Keeping most of the charge can be consistent with actually earning a large nominal credit.	get most of my payment back. There’s no lifetime budget on any of the five selected
+041105576218bad9c565319907180287339b6ac1	252	33	Devon limits the count to the selected events and declines to score the toll by them.	events. I don’t take the count as a win or a loss for the toll. It tells me what the
+041105576218bad9c565319907180287339b6ac1	252	34	The designs actually studied mark the scope of the conclusion.	designers charged for in the cases I actually looked at.
+041105576218bad9c565319907180287339b6ac1	252	35	The local fee proof begins by limiting the information the clerk has.	There’s a little proof behind one difficulty a fee runs into. Suppose all a clerk can
+041105576218bad9c565319907180287339b6ac1	252	36	The reader's identity and own notebook are the first two local inputs.	see when a page is delivered is the reader’s identity, their notebook so far and the
+041105576218bad9c565319907180287339b6ac1	252	37	A new A is the third input, after the common old ending.	new page. I hand you page A after yesterday’s common last page. In the first trial
+041105576218bad9c565319907180287339b6ac1	252	38	In the ordinary trial the friend's shorter old book fits the extended one.	our friend has just the old notebook; adding A to yours is an ordinary continuation.
+041105576218bad9c565319907180287339b6ac1	252	39	The second trial changes only the friend's private next page, continuing across the turn.	Try a second possibility. Our friend has already received a different page B after that
+041105576218bad9c565319907180287339b6ac1	253	1	The running head locates the completion of the two-notebook argument.	18.6 The same question, five ways   253
+041105576218bad9c565319907180287339b6ac1	253	2	Even after B reaches the friend, my copy is still just the old common prefix.	same old ending, and you still have only the old notebook. So far the shorter book
+041105576218bad9c565319907180287339b6ac1	253	3	The two books were compatible until my A created the different same-place endings.	fits the beginning of the longer one. Now give you A. The two endings disagree for
+041105576218bad9c565319907180287339b6ac1	253	4	“For the first time” identifies the precise delivery whose fee is in question.	the first time.
+041105576218bad9c565319907180287339b6ac1	253	5	Standing behind the charging clerk fixes what the observer can read.	Stand behind the clerk who charges for your delivery. Your identity, your old
+041105576218bad9c565319907180287339b6ac1	253	6	Identity, old notebook and A all match in the two trials.	notebook and your incoming A look exactly the same in those two cases. A rule that
+041105576218bad9c565319907180287339b6ac1	253	7	A function of those same three inputs has to return the same charge.	sets its price from just those three things must return the same number both times. If
+041105576218bad9c565319907180287339b6ac1	253	8	A dollar is the proposed minimum at the instant disagreement first occurs.	it promises to charge at least a dollar whenever the delivery creates a disagreement,
+041105576218bad9c565319907180287339b6ac1	253	9	That lower bound therefore applies to the ordinary delivery too.	it has to charge at least a dollar for the ordinary delivery too. Your old notebook
+041105576218bad9c565319907180287339b6ac1	253	10	Any prefix and incoming page can play the same roles under the stated model.	and A could have been any legal prefix and next page in this model, provided there
+041105576218bad9c565319907180287339b6ac1	253	11	A second reader and a different alternative page are required for the construction.	is a second reader and a different possible next page. Nor does adding up the two
+041105576218bad9c565319907180287339b6ac1	253	12	Adding the separate bills creates no additional cost specific to the disagreement.	local bills produce an extra conflict charge. Each bill depends only on what its own
+041105576218bad9c565319907180287339b6ac1	253	13	Each reader's own delivery determines its bill; the other page stays outside the observation.	reader received. That’s the window problem of Chapter 7, with the other reader’s
+041105576218bad9c565319907180287339b6ac1	253	14	The window comparison now has a concrete missing observation.	page outside the window.
+041105576218bad9c565319907180287339b6ac1	253	15	With two signed pages together, a third reader can verify a common signer.	Suppose both pages carry signatures. When they come together a third reader
+041105576218bad9c565319907180287339b6ac1	253	16	Different entries for the same place are the comparison the bond rule might require.	can check who signed the different entries for the same place. Under a bond rule
+041105576218bad9c565319907180287339b6ac1	253	17	If the rule calls for it, this evidence may trigger a loss; the counter is an alternative enforcement example.	that evidence may now trigger a loss. Or a trusted counter can enforce that just
+041105576218bad9c565319907180287339b6ac1	253	18	The trusted device would have to bind one particular content to each issued number.	one content is ever issued for each numbered place; that promise needs the same
+041105576218bad9c565319907180287339b6ac1	253	19	It must also retain its state for that uniqueness promise to hold.	counter to retain its state. A signature, a running number and a dollar are three
+041105576218bad9c565319907180287339b6ac1	253	20	Of the dollar, number and signature on the slip, only the dollar is a write fee in this example.	different things you could put on a slip. Only the dollar is a fee collected at the write
+041105576218bad9c565319907180287339b6ac1	253	21	The qualification finishes just this style of local-charge experiment.	in this example.
+041105576218bad9c565319907180287339b6ac1	253	22	The interpretation begins in Devon's own voice, recalling the finite chairs.	I see a pattern here. Fees and budgets can ration the chairs we counted in Chapter
+041105576218bad9c565319907180287339b6ac1	253	23	Bonds and other barriers can answer a later comparison of two inconsistent histories.	2. Bonds and practical barriers can answer contradictions like the ones two readers
+041105576218bad9c565319907180287339b6ac1	253	24	He identifies this pattern as his reading of the five cases.	discover when they compare their windows. That’s my reading of five examples. It
+041105576218bad9c565319907180287339b6ac1	253	25	Bitcoin is one design for which the simplified division needs care.	doesn’t sort every design neatly. Bitcoin puts work behind a proposed history. Public
+041105576218bad9c565319907180287339b6ac1	253	26	A public log can control admission, and a different system could pay through rent.	logs can restrict which entries they accept. You can charge rent for keeping a record,
+041105576218bad9c565319907180287339b6ac1	253	27	An occupancy deposit or an expiry date introduces another distinct mechanism.	hold a deposit for as long as it occupies a place, or give it an expiry date. Those
+041105576218bad9c565319907180287339b6ac1	253	28	These arrangements are stated as possibilities outside the five-row comparison.	would be different arrangements again.
+041105576218bad9c565319907180287339b6ac1	253	29	The dollar and the notebook bring the final question back to the chapter's opening.	We began with a dollar and a notebook. Somewhere along the way we chose
+041105576218bad9c565319907180287339b6ac1	253	30	Finalizing a page supplies the first concrete recording event.	what would count as making a record in each system. One group finalized a page,
+041105576218bad9c565319907180287339b6ac1	253	31	The storage write, measured value and logged entry each have different meanings.	another wrote a value to storage, a chip measured something, a log included an
+041105576218bad9c565319907180287339b6ac1	253	32	The checked proof is the fifth, and the five records have no common promised lifetime.	entry, and a receiver checked a proof. They didn’t even promise to keep those things
+041105576218bad9c565319907180287339b6ac1	253	33	That difference raises the question of how to select an event from the moves of a machine.	for the same length of time. Could the moves of a machine themselves give us a
+041105576218bad9c565319907180287339b6ac1	253	34	The reader can say what a choice would have to pick out.	reason to pick out one of them as the event to record? That’s where I want to go
+041105576218bad9c565319907180287339b6ac1	253	35	The short last word leaves the question open for Chapter 19.	next.
+041105576218bad9c565319907180287339b6ac1	246	17	The promise about ROTE still rests on surviving evidence and leads directly into the condition below.	Its authors’ guarantee depends on retaining evidence across the group; they explicitly
+041105576218bad9c565319907180287339b6ac1	246	18	The common-start exception is complete before the 2016 Ariadne authors enter.	exclude losing everyone’s state back to the common start. In 2016 Raoul Strackx
+041105576218bad9c565319907180287339b6ac1	246	19	Ariadne now has its own sentence, and the one lasting bit is stated as a per-update cost.	and Frank Piessens described Ariadne. It needs one lasting bit change per update.
+041105576218bad9c565319907180287339b6ac1	246	20	The authors, rather than the narrator, identify the minimum; the new sentence has an explicit subject.	The authors identify that as the least change that can distinguish the new state from
+041105576218bad9c565319907180287339b6ac1	246	21	The distinguishing change concerns the new and old states, before the paragraph returns to where the evidence lives.	the old. Each proposal tells you where to look for something the old file alone can’t
+041105576218bad9c565319907180287339b6ac1	246	22	The short final word belongs to what an old file alone cannot tell a reader.	say.
+041105576218bad9c565319907180287339b6ac1	246	23	The one-answer file begins a distinct next example after both persistence projects are complete.	What if all I send you is a file with the promise “one answer per customer”? In
+041105576218bad9c565319907180287339b6ac1	249	5	The oven's evidential boundary finishes in a full sentence before the new bank-key question begins.	how the report was made.

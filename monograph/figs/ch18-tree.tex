@@ -1,4 +1,4 @@
-\begin{thfigure}{Seven cards and their brackets. To check $d_3$ you're handed three cards, $d_2$, $a$ and $R$, and you rebuild $b$, $L$ and the root yourself.}
+\begin{thfigure}{Start with your own card $d_3$. Follow the heavy line up the tree. At each join, find the neighboring value the log supplies. Can you rebuild the root you already have for this seven-card list?}
 \begin{tikzpicture}[x=1cm,y=1cm]
   % a card or a bracket's tag: centred at (#2,#3), half-width #4, drawn in colour #1, with #5 written on it
   \newcommand{\tcard}[5][th-ink]{%
@@ -13,7 +13,7 @@
     \draw[#1] ({(#2+#4)/2},#6-0.75) -- ({(#2+#4)/2},#6-0.33);}
   % ---- the tree as it was with four cards ----
   \draw[th faint,dash pattern=on 2.2pt off 1.8pt,rounded corners=4mm] (-0.25,-0.95) rectangle (6.2,3.72);
-  \node[th small,text=th-faint,anchor=north west] at (-0.2,-1.0) {the tree when it had four cards: its root was $L$};
+  \node[th small,text=th-ink,anchor=north west] at (-0.2,-1.0) {the tree when it had four cards: its root was $L$};
   % ---- the brackets, drawn under the cards ----
   \brk{0.55}{0.33}{1.95}{0.33}{1.75}
   \brk{4.05}{0.33}{5.45}{0.33}{1.75}

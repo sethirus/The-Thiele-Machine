@@ -6991,164 +6991,164 @@ page	line	decision	reading	revision	original
 221	4	retain	Claims about the world require assumptions about how the measurement was obtained.		world only through stated assumptions about whatever measured them. A correctly
 221	5	retain	The reliably recorded report certifies what the sensor said.		recorded sensor reading establishes what the sensor reported. Whether the oven
 221	6	retain	Specify time, placement and connection to temperature to justify a statement about the actual oven.		was hot still depends on the sensor and on how its report connects to the world.
-221	7	pending			18.4 Certificate transparency: visible, unpriced
-221	8	pending			When your browser shows a padlock, it’s because the site handed it a certificate, a
-221	9	pending			signed note from an authority the browser trusts, saying this key belongs to this site.
-221	10	pending			Those certificates are issued by hundreds of authorities, and a bad or broken one
-221	11	pending			can issue a certificate for a site it shouldn’t. Certificate Transparency puts certificates
-221	12	pending			in public logs you can only add to, built as trees of scrambled values. It was written
-221	13	pending			up as RFC 6962 in 2013 and revised as RFC 9162 in 2021; RFCs are the numbered
-221	14	pending			documents the internet’s protocols are published in. I went looking for which one
-221	15	pending			the running logs follow, and it’s still 6962. Mozilla’s reference for web developers
-221	16	pending			says browsers are built to it, and as late as November 2025 Chrome’s team was only
-221	17	pending			proposing to drop its rule that every certificate carry a timestamp from at least one
-221	18	pending			6962 log. My copy is of 9162.
-221	19	pending			Imagine asking a log keeper for proof that your certificate is on the list. You
-221	20	pending			know the value somebody published for the whole list. Could you check your own
-221	21	pending			entry against it without taking home everybody else’s? That’s the job for Ralph
-221	22	pending			Merkle’s branching arrangement from chapter four. Take a short fingerprint of each
-221	23	pending			certificate. Those fingerprints are the leaves. Scramble the leaves together in pairs,
-221	24	pending			then those in pairs, and so on, up to one value at the top, the root. To prove one leaf
-221	25	pending			is in, the log hands you only the few values sitting beside the climb from that leaf to
-221	26	pending			the root, and you redo the climb yourself. A second check shows that a bigger tree
-221	27	pending			is a smaller one with leaves added on the end and nothing rewritten. The record is
-221	28	pending			a leaf in the tree.
-221	29	pending			That kind of tree has a history of its own. The computer scientists Scott Crosby
-221	30	pending			and Dan Wallach, at Rice University, built logs you can’t quietly change on the same
-221	31	pending			kind of tree, with a proof that an entry is in the log and a proof that a later version
-221	32	pending			extends an earlier one, each only a handful of values long even for a huge log. A
-221	33	pending			rewrite that doesn’t extend a root somebody already saw gets caught by the second
-221	34	pending			check.
-221	35	pending			Do the climb by hand. Lay out seven cards, d0 through d6. Join neighbors with
-221	36	pending			paper brackets: a joins d0 and d1, b joins d2 and d3, c joins d4 and d5. d6 stands
-221	37	pending			alone. Then L joins a and b, and R joins c and d6. The root joins L and R.
-222	1	pending			222   18 Five real systems
-222	2	pending			rebuilt, and compared
-222	3	pending			root
-222	4	pending			L                                                    R     third
-222	5	pending			second     a                            b                           c
-222	6	pending			d0          d1               d2            d3             d4         d5             d6
-222	7	pending			first       start here
-222	8	pending			handed over: d2 , a, R
-222	9	pending			the tree when it had four cards: its root was L              heavy line: the climb you redo
-222	10	pending			Seven cards and their brackets. To check d3 you’re handed three cards, d2 , a and R, and you rebuild b, L
-222	11	pending			and the root yourself.
-222	12	pending			Step     Card handed over            What you rebuild
-222	13	pending			Start    d3 itself                   d3
-222	14	pending			1      d2 , on the left            b, joining d2 and d3
-222	15	pending			2      a, on the left              L, joining a and b
-222	16	pending			3      R, on the right             the root, joining L and R
-222	17	pending			To check d3, you only need three cards: d2, a and R. Join d2 on the left of d3 and
-222	18	pending			you’ve rebuilt b. Join a on the left of that and you’ve rebuilt L. Join R on the right
-222	19	pending			and you’ve rebuilt the root. You never opened a or R. Swap left and right anywhere,
-222	20	pending			though, and the bracket changes: the proof has to carry the order as well as the
-222	21	pending			cards. The same seven cards check every other leaf too. d0 needs d1, b and R, all
-222	22	pending			on the right. d4 needs d5 and d6 on the right and then L on the left. d6, standing
-222	23	pending			alone, needs only c and then L, both on the left.
-222	24	pending			Now the second check. Say you saw the tree when it had four cards, and its root
-222	25	pending			was L. Now it has seven. The log hands you one card, R. Put L on the left of R and
-222	26	pending			you get the new root. So the old tree is the left half of the new one, untouched, and
-222	27	pending			only cards were added on the end.
-222	28	pending			My brackets are brackets, not numbers, so what you just checked is how the tree
-222	29	pending			is put together. A real log uses short scrambled values, and “two different trees can’t
-222	30	pending			give the same root” is then a separate promise, from the wall.
-222	31	pending			What does the RFC price? Nothing. It says in its first section that logs let people
-222	32	pending			detect a bad certificate afterwards. They don’t prevent one. And a log that shows
-222	33	pending			different trees to different people can beat the checking, so the second version of the
-222	34	pending			RFC, 9162, says logs are still trusted parties. The first, 6962, which the logs running
-222	35	pending			today follow, called them untrusted. What it buys is visibility.
-223	1	pending			18.5 Proof-carrying code: no toll required   223
-223	2	pending			So why does any authority bother logging? Nothing in the RFC makes it. A
-223	3	pending			browser does. Chrome’s team set the rule, enforced from Chrome 68 in July 2018,
-223	4	pending			that every certificate issued after 30 April 2018 had to meet its transparency policy,
-223	5	pending			and a publicly trusted certificate that doesn’t simply isn’t trusted by Chrome: the
-223	6	pending			visitor gets a full-page warning in front of the site. So there is a price after all,
-223	7	pending			though it isn’t in the specification. It lives in one company’s browser, and it’s the
-223	8	pending			price of being shown to that browser’s users at all. Which means the strongest lever
-223	9	pending			on this record is a policy one company can change, and that’s a fact about who holds
-223	10	pending			the stamp, not about the tree. It changes nothing in the table, which asks what each
-223	11	pending			specification prices. But keep two sentences apart: “the specification prices nothing”
-223	12	pending			and “nothing is priced.”
-223	13	pending			18.5 Proof-carrying code: no toll required
-223	14	pending			George Necula’s idea, from chapter twelve, is to send untrusted code with a proof
-223	15	pending			that it follows the receiving computer’s rules; the receiving computer works out
-223	16	pending			what would have to be true and checks the proof with a small checker before
-223	17	pending			running anything. The record is the checked proof, or the result of checking it, and a
-223	18	pending			computer may keep either. Nothing in the idea requires a permanent box, or charges
-223	19	pending			anything for accepting.
-223	20	pending			18.6 The same question, five ways
-223	21	pending			Lay them out by the one definition of price from the start. Casper puts a bond
-223	22	pending			behind the write and takes it on going back. Gas takes a fee at the write, and mostly
-223	23	pending			refunds it, up to a cap, if you take the write back in the same transaction. It also
-223	24	pending			caps the writes in each block, but that limit renews every block, so it isn’t a budget.
-223	25	pending			The chip’s quoted registers have no fee and no budget; its separate bit fields have
-223	26	pending			only so many bits to set, which is a budget on those slots, not on the record the
-223	27	pending			quote signs. Transparency charges nothing at the write; what it gives is that a bad
-223	28	pending			certificate can be seen afterwards. Proof-carrying code requires neither a toll nor
-223	29	pending			keeping anything.
-223	30	pending			System        Fee at the       Bond            Budget            What the copy
-223	31	pending			write                                              shows
-223	32	pending			Casper         none            the deposit,    none              two contradicting
-223	33	pending			finality                       taken on a                        final checkpoints
-223	34	pending			contradicting                     mean a third of the
-223	35	pending			vote                              stake can be
-223	36	pending			slashed
-224	1	pending			224   18 Five real systems
-224	2	pending			System        Fee at the        Bond          Budget           What the copy
-224	3	pending			write                                            shows
-224	4	pending			Gas           20000 for a       none          none; the gas    a write left
-224	5	pending			fresh slot,                     limit renews     standing in an
-224	6	pending			mostly                          every block      empty slot nets at
-224	7	pending			refunded if                                      least 20000
-224	8	pending			taken back in
-224	9	pending			the same
-224	10	pending			transaction, up
-224	11	pending			to a cap
-224	12	pending			Attestation   none on the       none          none on those    the quote can’t tell
-224	13	pending			quoted                          registers        you what it never
-224	14	pending			registers                                        measured
-224	15	pending			Transparency none; a bad        none          none             the RFC’s own
-224	16	pending			certificate can                                  examples pass
-224	17	pending			be seen
-224	18	pending			Proof-        none required     none          none             a comparison of
-224	19	pending			carrying code                                                  ideas
-224	20	pending			The first four rows come with a piece copied out and checked; the fifth is a
-224	21	pending			comparison of ideas.
-224	22	pending			So the thing the toll charges for, the moment the record is written, gets a fee
-224	23	pending			in one of the five, and in that one the designers had to patch the place where the
-224	24	pending			charge could be clawed back. I don’t find that a win or a loss. It’s a fact about what
-224	25	pending			people built, and what they built was mostly walls and penalties for contradicting
-224	26	pending			yourself. A toll on the write was rare. That’s a count. The table has fifteen squares
-224	27	pending			for a fee, a bond or a budget, three for each system, and two of them are filled, a
-224	28	pending			fee and a bond. There’s no budget on any record a faraway asker reads, and only
-224	29	pending			gas takes a payment at the moment of the write.
-224	30	pending			Why would it come out that way? Part of the answer can be proved. A fee is
-224	31	pending			worked out where a write happens, from what that one place can see. Going back, in
-224	32	pending			Casper’s sense or a log’s, means showing two readers two different histories. Picture
-224	33	pending			one reader handed one story and another reader handed a different one. At the
-224	34	pending			place where either of those writes happens, it looks just like an honest write. So a
-224	35	pending			fee that never lets a contradiction through uncharged has to charge every honest
-224	36	pending			write just as much. It’s chapter seven’s clash again, and what doesn’t come through
-224	37	pending			the window this time is whether the two readers’ views have parted. And somebody
-224	38	pending			who tells two readers two different stories pays exactly what telling each of them
-224	39	pending			their own story would have cost, no more. A signature doesn’t stop it either. A key
-224	40	pending			alone can sign two stories. What the signature buys is that once the two stories
-225	1	pending			18.6 The same question, five ways   225
-225	2	pending			meet, anyone can check the contradiction, and that’s when a bond can be taken. A
-225	3	pending			counter that never goes back does stop it, and one reset is enough to undo that. So
-225	4	pending			a fee at the write is a price on volume, and a contradiction gets answered by a bond,
-225	5	pending			a counter, or being caught.
-225	6	pending			I read the table one step further, and this part is only my reading: fees and
-225	7	pending			budgets ration room, the chairs from chapter two, and bonds and walls answer
-225	8	pending			contradictions, the windows from chapter seven. It doesn’t sort everything. Bitcoin
-225	9	pending			answers a second history with the work it takes to write one. Certificate Transparency
-225	10	pending			keeps its logs from filling up by deciding who may write to them at all. And plenty
-225	11	pending			of systems ration room with things my definition of price doesn’t count: a deposit
-225	12	pending			held for as long as the record stays, rent, records that expire.
-225	13	pending			Each one has something it treats as the record, they last for different lengths of
-225	14	pending			time, and they all picked something different: final, committed, measured, logged,
-225	15	pending			checked. Is there anything that picks out one event as the one worth recording, or is
-225	16	pending			it a free choice every time? That’s the next chapter.
+221	7	retain	The new heading introduces a record whose visibility and price can be examined separately.		18.4 Certificate transparency: visible, unpriced
+221	8	revise	The browser's visible padlock is not universal and doesn't follow from a presented certificate alone.	Give the browser a bank name and a key and ask why they belong together.	When your browser shows a padlock, it’s because the site handed it a certificate, a
+221	9	retain	Explain a certificate by the binding the authority signs and the trust the browser has to check.		signed note from an authority the browser trusts, saying this key belongs to this site.
+221	10	retain	A misissued certificate supplies a real question for a site owner even after ordinary validation.		Those certificates are issued by hundreds of authorities, and a bad or broken one
+221	11	retain	Introduce the public log as a place a site owner can look for a certificate issued in error.		can issue a certificate for a site it shouldn’t. Certificate Transparency puts certificates
+221	12	retain	The ordering promise is append-only; the two tree checks will test its consequences.		in public logs you can only add to, built as trees of scrambled values. It was written
+221	13	retain	Keep both dated versions of the numbered RFC documents and the job those documents perform.		up as RFC 6962 in 2013 and revised as RFC 9162 in 2021; RFCs are the numbered
+221	14	retain	The author needs to identify which specification supplied the hand-checkable copy.		documents the internet’s protocols are published in. I went looking for which one
+221	15	revise	“It's still 6962” is an undated claim about a changing deployment landscape.	Identify Mozilla's account and the specifically dated 2025 policy discussion.	the running logs follow, and it’s still 6962. Mozilla’s reference for web developers
+221	16	retain	Retain the browser context of Mozilla's reference and the November 2025 evidence.		says browsers are built to it, and as late as November 2025 Chrome’s team was only
+221	17	retain	The rule under discussion concerned a timestamp from at least one qualifying log.		proposing to drop its rule that every certificate carry a timestamp from at least one
+221	18	retain	The copied RFC is 9162; distinguish that evidence from a then-current browser policy.		6962 log. My copy is of 9162.
+221	19	retain	The owner of an entry wants to check its inclusion without downloading everyone else's entries.		Imagine asking a log keeper for proof that your certificate is on the list. You
+221	20	retain	Knowing a trusted value for the whole particular edition is essential to the comparison.		know the value somebody published for the whole list. Could you check your own
+221	21	retain	Keep the practical question that introduces Merkle's earlier tree.		entry against it without taking home everybody else’s? That’s the job for Ralph
+221	22	retain	Merkle's name belongs beside the branching method he supplied and its earlier appearance.		Merkle’s branching arrangement from chapter four. Take a short fingerprint of each
+221	23	retain	The leaf fingerprints and ordered neighboring pairs describe how to make the first level.		certificate. Those fingerprints are the leaves. Scramble the leaves together in pairs,
+221	24	retain	The repeated joins give the reader one value for the whole tree, called the root.		then those in pairs, and so on, up to one value at the top, the root. To prove one leaf
+221	25	retain	The proof brings only the values adjacent to the path to reconstruct.		is in, the log hands you only the few values sitting beside the climb from that leaf to
+221	26	retain	A continuity check asks a different question from the single-entry inclusion check.		the root, and you redo the climb yourself. A second check shows that a bigger tree
+221	27	retain	Keep the order of earlier leaves fixed in the larger tree.		is a smaller one with leaves added on the end and nothing rewritten. The record is
+221	28	retain	A leaf is the particular chosen record whose inclusion the first check addresses.		a leaf in the tree.
+221	29	retain	Attribution to Crosby and Wallach should come with their question about changing published histories.		That kind of tree has a history of its own. The computer scientists Scott Crosby
+221	30	retain	Both are identified as computer scientists at Rice and as designers of logs using such trees.		and Dan Wallach, at Rice University, built logs you can’t quietly change on the same
+221	31	retain	Retain the two short proofs for inclusion and extension of an earlier version.		kind of tree, with a proof that an entry is in the log and a proof that a later version
+221	32	retain	Small proofs on a large tree are possible because each neighboring value represents a whole subtree.		extends an earlier one, each only a handful of values long even for a huge log. A
+221	33	retain	Compare with an earlier root somebody actually retained to establish continuity.		rewrite that doesn’t extend a root somebody already saw gets caught by the second
+221	34	retain	The reader can do the concrete check without a hashing implementation by using brackets.		check.
+221	35	retain	Lay seven actual cards out from left to right and explain what their little numbered labels mean.		Do the climb by hand. Lay out seven cards, d0 through d6. Join neighbors with
+221	36	retain	Keep a, b and c as the ordered first pairs and leave the seventh card unpaired at that level.		paper brackets: a joins d0 and d1, b joins d2 and d3, c joins d4 and d5. d6 stands
+221	37	retain	The construction of L and R differs on the two sides; the final root joins them in that order.		alone. Then L joins a and b, and R joins c and d6. The root joins L and R.
+222	1	retain	The running title leaves the seven-card diagram first on the page.		222   18 Five real systems
+222	2	retain	The small top label calls for comparison as well as reconstruction; identify the trusted root in the caption.		rebuilt, and compared
+222	3	retain	Root is the top box where the heavy path ends.		root
+222	4	retain	L on the left is rebuilt; R on the right, marked third, is handed over.		L                                                    R     third
+222	5	retain	Read the second received value a, rebuilt b, and c on the other branch separately.		second     a                            b                           c
+222	6	retain	The seven leaves sit left to right d0 through d6, with d6 one level nearer the root.		d0          d1               d2            d3             d4         d5             d6
+222	7	retain	“First” labels d2 and “start here” labels d3, distinguishing the evidence from one's own card.		first       start here
+222	8	retain	The handed-over list contains only d2, a and R, not the reader's own entry.		handed over: d2 , a, R
+222	9	retain	The dotted outline's L was the old four-card root; the heavy path is for the different inclusion job.		the tree when it had four cards: its root was L              heavy line: the climb you redo
+222	10	revise	The caption names three supplied cards without a reason the reader already has d3.	Start at the reader's own d3 and follow the dark line with the three supplied neighbors.	Seven cards and their brackets. To check d3 you’re handed three cards, d2 , a and R, and you rebuild b, L
+222	11	retain	Rebuilding the root is only the first part; comparing to the trusted edition completes the check.		and the root yourself.
+222	12	revise	The first column calls d3 handed over, contradicting the count of three.	Label it “What you have or receive.”	Step     Card handed over            What you rebuild
+222	13	retain	At the start the reader has their own d3, whose printed token stands for its leaf value.		Start    d3 itself                   d3
+222	14	retain	The first actual handoff is d2 on the left, making b.		1      d2 , on the left            b, joining d2 and d3
+222	15	retain	The second handoff a must be to the left of b to rebuild L.		2      a, on the left              L, joining a and b
+222	16	retain	The third handoff R must be to the right of L to make the root.		3      R, on the right             the root, joining L and R
+222	17	retain	Only three additional values are needed once d3 is supplied by the reader.		To check d3, you only need three cards: d2, a and R. Join d2 on the left of d3 and
+222	18	retain	Both early joins put the supplied value on the left and the last puts it on the right.		you’ve rebuilt b. Join a on the left of that and you’ve rebuilt L. Join R on the right
+222	19	retain	One needn't expand a or R to use them as neighboring subtree values.		and you’ve rebuilt the root. You never opened a or R. Swap left and right anywhere,
+222	20	revise	“Carry the order” might imply the RFC sends explicit side tags for every value.	Put R deliberately on the wrong side, then explain how size and leaf position determine the order.	though, and the bracket changes: the proof has to carry the order as well as the
+222	21	retain	For d0 the neighbors d1, b and R are all on the right.		cards. The same seven cards check every other leaf too. d0 needs d1, b and R, all
+222	22	retain	For d4 the neighbors are d5, d6, L in right, right, left order.		on the right. d4 needs d5 and d6 on the right and then L on the left. d6, standing
+222	23	retain	For d6 the path is shorter; c and L are both on its left.		alone, needs only c and then L, both on the left.
+222	24	retain	The second problem starts from the trusted root of an earlier four-card edition.		Now the second check. Say you saw the tree when it had four cards, and its root
+222	25	retain	For extension from four to seven, one supplied R suffices alongside the old L.		was L. Now it has seven. The log hands you one card, R. Put L on the left of R and
+222	26	revise	“Left half” is ambiguous in a seven-leaf tree.	Point to the first four cards at the beginning in their original order.	you get the new root. So the old tree is the left half of the new one, untouched, and
+222	27	retain	The remaining cards have been added at the end rather than interspersed.		only cards were added on the end.
+222	28	retain	Paper brackets can be opened for inspection, making this a structural check.		My brackets are brackets, not numbers, so what you just checked is how the tree
+222	29	retain	A real log uses fixed-length fingerprints; their security is a further assumption.		is put together. A real log uses short scrambled values, and “two different trees can’t
+222	30	revise	Different contents can mathematically have the same fixed-length fingerprint.	Distinguish existence of collisions from feasibility of finding them.	give the same root” is then a separate promise, from the wall.
+222	31	retain	The RFC's entry rule has none of the three prices defined at the chapter start.		What does the RFC price? Nothing. It says in its first section that logs let people
+222	32	retain	Public evidence can reveal misissuance afterwards without making an erroneous certificate valid.		detect a bad certificate afterwards. They don’t prevent one. And a log that shows
+222	33	revise	“Beat the checking” shifts to the wrong job for the reader.	Ask what evidence lets different readers compare their editions.	different trees to different people can beat the checking, so the second version of the
+222	34	retain	Keep the change in the RFCs' own description of trust without asserting undated universal adoption.		RFC, 9162, says logs are still trusted parties. The first, 6962, which the logs running
+222	35	retain	The first RFC called logs untrusted; the example establishes visibility given the actual comparisons.		today follow, called them untrusted. What it buys is visibility.
+223	1	retain	The running head anticipates the proof-carrying section lower down without interrupting the browser-policy example.		18.5 Proof-carrying code: no toll required   223
+223	2	revise	“Nothing ... makes it” is an overbroad statement about incentives.	Ask which consequence is supplied by the browser rather than the log rule.	So why does any authority bother logging? Nothing in the RFC makes it. A
+223	3	retain	Chrome's enforcement in version 68 in July 2018 is a concrete dated example.		browser does. Chrome’s team set the rule, enforced from Chrome 68 in July 2018,
+223	4	retain	30 April 2018 makes clear which issued certificates the new policy covered.		that every certificate issued after 30 April 2018 had to meet its transparency policy,
+223	5	retain	Keep the publicly trusted certificate scope so the reader won't infer a rule for every private certificate.		and a publicly trusted certificate that doesn’t simply isn’t trusted by Chrome: the
+223	6	retain	The full-page warning is an observable consequence for the visitor.		visitor gets a full-page warning in front of the site. So there is a price after all,
+223	7	revise	“Price after all” sounds as though it fills a defined price column.	Distinguish the concrete consequence of the browser's acceptance policy from the record's write fee.	though it isn’t in the specification. It lives in one company’s browser, and it’s the
+223	8	revise	“Being shown ... at all” overstates a warning interposed in front of a site.	Say what a visitor could actually see.	price of being shown to that browser’s users at all. Which means the strongest lever
+223	9	retain	The browser maker controls its own acceptance policy; the tree's mathematical structure doesn't fix it.		on this record is a policy one company can change, and that’s a fact about who holds
+223	10	retain	Keep the comparison limited to the rules each row actually studies.		the stamp, not about the tree. It changes nothing in the table, which asks what each
+223	11	retain	The absence of a price in one specification doesn't settle all costs outside it.		specification prices. But keep two sentences apart: “the specification prices nothing”
+223	12	retain	Retain a concrete reason to log even where the fee column is empty.		and “nothing is priced.”
+223	13	retain	The next heading identifies proof-carrying code as the fifth case.		18.5 Proof-carrying code: no toll required
+223	14	retain	Give Necula credit where the receiver has a question about code someone else supplies.		George Necula’s idea, from chapter twelve, is to send untrusted code with a proof
+223	15	retain	The receiver's own rule matters, illustrated by which memory the visiting program may read.		that it follows the receiving computer’s rules; the receiving computer works out
+223	16	retain	The receiver determines the required claim and checks the accompanying proof against it.		what would have to be true and checks the proof with a small checker before
+223	17	retain	The checker runs before the supplied program; the record could be proof or result.		running anything. The record is the checked proof, or the result of checking it, and a
+223	18	retain	Its retention is optional after checking and a permanent cup is not a required mechanism.		computer may keep either. Nothing in the idea requires a permanent box, or charges
+223	19	retain	The idea itself imposes no fee for acceptance.		anything for accepting.
+223	20	retain	Keep the final heading where the same three questions return for five different events.		18.6 The same question, five ways
+223	21	retain	Casper's chosen liability is a bond behind a particular signed record.		Lay them out by the one definition of price from the start. Casper puts a bond
+223	22	revise	“Takes it on going back” conflates conflicting signed votes with an automatic loss.	Say the stake is liable for conflicting votes.	behind the write and takes it on going back. Gas takes a fee at the write, and mostly
+223	23	revise	“Mostly refunds it” can be false after the transaction cap.	Say a credit can be earned and the earlier bill shows how much survives.	refunds it, up to a cap, if you take the write back in the same transaction. It also
+223	24	retain	The renewing per-block allowance does not constrain the total over the design's whole lifetime.		caps the writes in each block, but that limit renews every block, so it isn’t a budget.
+223	25	retain	The quoted measurement registers and the chip's separate bit fields carry different promises.		The chip’s quoted registers have no fee and no budget; its separate bit fields have
+223	26	retain	Only finitely many first rises are possible in a fixed bit field under the stated settings.		only so many bits to set, which is a budget on those slots, not on the record the
+223	27	retain	The selected quote isn't about that row, and the public log's event is a different record again.		quote signs. Transparency charges nothing at the write; what it gives is that a bad
+223	28	retain	Keep the visibility of a misissued certificate and the absence of a proof-acceptance toll as different observations.		certificate can be seen afterwards. Proof-carrying code requires neither a toll nor
+223	29	retain	The receiver can keep neither proof nor verdict after checking if its own use permits that choice.		keeping anything.
+223	30	retain	Retain five table headings, with lifetime made explicit over the budget column.		System        Fee at the       Bond            Budget            What the copy
+223	31	revise	“What the copy shows” suggests each row had an implementation copy.	Use “What I checked” since the fifth row is a comparison of ideas.	write                                              shows
+223	32	retain	Casper row still shows no write fee and no lifetime budget, but a stake bond.		Casper         none            the deposit,    none              two contradicting
+223	33	revise	“Taken on a” reads like an automatic penalty.	Use possible liability once conflicting signatures are present.	finality                       taken on a                        final checkpoints
+223	34	revise	The proof establishes a lower bound, not necessarily exactly one third.	Put “at least a third” in the evidence cell itself.	contradicting                     mean a third of the
+223	35	retain	The stake held by the conflicting signers is the quantity exposed to the penalty.		vote                              stake can be
+223	36	retain	Keep the possibility of slashing rather than implying the reproduced vote record collected it.		slashed
+224	1	retain	The running head stays separate from the continued table.		224   18 Five real systems
+224	2	retain	Repeat the column names on a new page when the longtable needs a break.		System        Fee at the        Bond          Budget           What the copy
+224	3	retain	The fee column specifically concerns the write; the last column is about what was checked.		write                                            shows
+224	4	retain	The fresh-slot fee is 20,000 excluding cold access; the bond entry remains empty.		Gas           20000 for a       none          none; the gas    a write left
+224	5	retain	The block limit covers just that block. Keep the condition that the slot is left holding something.		fresh slot,                     limit renews     standing in an
+224	6	revise	“Mostly” advertises a refund size that the cap can deny.	Keep the numeric fresh fee and put the conditional credit in the surrounding worked account.	mostly                          every block      empty slot nets at
+224	7	retain	The lower bound of 20,000 refers to the uncapped net on an initially zero slot left nonzero.		refunded if                                      least 20000
+224	8	revise	“Taken back” doesn't identify which account gets a credit.	Describe restoration of the slot in the same transaction in the accompanying prose.	taken back in
+224	9	retain	The slot has to return to its original zero for this restoration credit.		the same
+224	10	retain	Keep the single transaction as the scope condition for the worked credit.		transaction, up
+224	11	retain	The cap is applied to the transaction rather than separately to the slot.		to a cap
+224	12	retain	Attestation has no specified fee or budget on those quoted registers and no bond.		Attestation   none on the       none          none on those    the quote can’t tell
+224	13	retain	Only the selected measurement registers are in scope; an unmeasured indicator can differ.		quoted                          registers        you what it never
+224	14	retain	Nothing in the same signed report can determine a fact that never contributed to it.		registers                                        measured
+224	15	retain	Transparency's write rule has no fee, bond or lifetime budget; the evidence cell concerns the RFC checks.		Transparency none; a bad        none          none             the RFC’s own
+224	16	retain	The checks agree with the RFC examples, which is a claim about this piece of the specification.		certificate can                                  examples pass
+224	17	retain	Visibility belongs in the explanation of the log, rather than implying it is a monetary charge.		be seen
+224	18	retain	Proof-carrying code requires no fee, bond or budget as part of the idea itself.		Proof-        none required     none          none             a comparison of
+224	19	retain	Keep this as a conceptual comparison of the receiver's proof check.		carrying code                                                  ideas
+224	20	retain	The four hand-checkable rule copies do not supply evidence of an implemented fifth system.		The first four rows come with a piece copied out and checked; the fifth is a
+224	21	retain	Retain the fifth as an expressly identified comparison of ideas.		comparison of ideas.
+224	22	retain	The record-making event, not a later challenge, is the event whose fee is being counted.		So the thing the toll charges for, the moment the record is written, gets a fee
+224	23	retain	Keep the finding of one write fee conditional on these five chosen systems.		in one of the five, and in that one the designers had to patch the place where the
+224	24	revise	“Clawed back” is less precise than a credit subject to a cap.	Link the count back to the 7-then-clear account and its actual refund.	charge could be clawed back. I don’t find that a win or a loss. It’s a fact about what
+224	25	revise	“What people built” overgeneralizes from small copies of specified rules.	Limit the conclusion to the designs and events actually compared.	people built, and what they built was mostly walls and penalties for contradicting
+224	26	retain	Devon's conclusion is a count and not a score for his machine; retain his viewpoint.		yourself. A toll on the write was rare. That’s a count. The table has fifteen squares
+224	27	retain	Fifteen squares follow from three price questions for each of five events.		for a fee, a bond or a budget, three for each system, and two of them are filled, a
+224	28	retain	Only two price cells have a positive answer: one fee and one bond.		fee and a bond. There’s no budget on any record a faraway asker reads, and only
+224	29	retain	The absence of a lifetime budget concerns the selected records, not every service of every device.		gas takes a payment at the moment of the write.
+224	30	retain	Gas supplies the one positive fee; the earlier comparison states exactly when it arises.		Why would it come out that way? Part of the answer can be proved. A fee is
+224	31	retain	There is a provable local-observation limit behind the interpretation; make the reader attempt it.		worked out where a write happens, from what that one place can see. Going back, in
+224	32	retain	Specify the fee's three visible inputs: reader identity, previous notebook and incoming content.		Casper’s sense or a log’s, means showing two readers two different histories. Picture
+224	33	revise	“Going back ... means” blurs different systems' definitions.	Set up a small model of two ordered notebooks and define incompatibility concretely.	one reader handed one story and another reader handed a different one. At the
+224	34	retain	Two readers can have incompatible new pages appended to the same earlier ending.		place where either of those writes happens, it looks just like an honest write. So a
+224	35	retain	The local delivery is the same on both trials, regardless of the other reader's current page.		fee that never lets a contradiction through uncharged has to charge every honest
+224	36	revise	“Charge every honest write just as much” needs the lower-bound quantifier and alternate content hypothesis.	Prove the same local charge in two cases for an arbitrary possible page and prefix.	write just as much. It’s chapter seven’s clash again, and what doesn’t come through
+224	37	retain	Recover the Chapter 7 window only after specifying what the local clerk actually sees.		the window this time is whether the two readers’ views have parted. And somebody
+224	38	retain	The other reader's conflicting page is the missing observation.		who tells two readers two different stories pays exactly what telling each of them
+224	39	retain	Adding the local fees charges the local events with no special conflict surcharge.		their own story would have cost, no more. A signature doesn’t stop it either. A key
+224	40	retain	One signature by itself prevents no second signing; its evidential role emerges when the signed pages meet.		alone can sign two stories. What the signature buys is that once the two stories
+225	1	retain	The section's running head correctly covers the ending of the two-reader argument.		18.6 The same question, five ways   225
+225	2	retain	Comparing both signatures can give a third reader the evidence a bond rule needs.		meet, anyone can check the contradiction, and that’s when a bond can be taken. A
+225	3	revise	An ever-rising counter alone needn't bind a unique content to a numbered place.	Require the trusted counter to enforce single issuance per value and preserve its state.	counter that never goes back does stop it, and one reset is enough to undo that. So
+225	4	retain	Charging at the write and responding to known conflicts really are different jobs.		a fee at the write is a price on volume, and a contradiction gets answered by a bond,
+225	5	retain	The reader can distinguish evidence of a conflict from actually enforcing the bond.		a counter, or being caught.
+225	6	retain	Devon marks the allocation of jobs across mechanisms as his interpretation of this table.		I read the table one step further, and this part is only my reading: fees and
+225	7	retain	Chairs and windows recall the earlier concrete questions of room and observability.		budgets ration room, the chairs from chapter two, and bonds and walls answer
+225	8	retain	Retain explicit examples outside any proposed clean division.		contradictions, the windows from chapter seven. It doesn’t sort everything. Bitcoin
+225	9	retain	Bitcoin's proposed history involves work and a public log may control admission.		answers a second history with the work it takes to write one. Certificate Transparency
+225	10	revise	“Keeps its logs from filling up” claims an absolute capacity guarantee from admission rules.	State that public logs can restrict the entries they admit.	keeps its logs from filling up by deciding who may write to them at all. And plenty
+225	11	retain	Rent and occupancy deposits ration space through other arrangements.		of systems ration room with things my definition of price doesn’t count: a deposit
+225	12	retain	Expiry provides yet another way a record can stop occupying room.		held for as long as the record stays, rent, records that expire.
+225	13	retain	Different events and different promised lifetimes are a meaningful comparison beyond the prices.		Each one has something it treats as the record, they last for different lengths of
+225	14	retain	Recall finalization, storage, measurement, inclusion and proof checking as actual verbs.		time, and they all picked something different: final, committed, measured, logged,
+225	15	retain	Ask whether the machine's moves give a reason for picking a particular event to record.		checked. Is there anything that picks out one event as the one worth recording, or is
+225	16	retain	The closing question leads to the next chapter's choice of box without an external index.		it a free choice every time? That’s the next chapter.
 226	1	pending			CHAPTER 19
 226	2	pending			Which box is worth keeping
 226	3	pending			Put a second cup by the die. Let one cup turn up on a two, the other on a six. Both
