@@ -1728,99 +1728,121 @@ large scale, the total entropy of an isolated system doesn’t decrease. What we
               soon as a measurement says YES. It can recognize that a b has occurred. Once the
               machine has stopped with YES, no later letter can take it back to the starting NO.
               The permission to stop and keep that answer changes the problem.
-                  Then the closest one, and it’s recent. In 2023 Thomas Ouldridge and David
-              Wolpert worked out the physics of a small machine built the way real computers
-              are: the same physical step run over and over. They sorted what such machines
-              recognize into two kinds. If the smallest machine for a job has a letter where two
-              arrows meet, every machine for that job does, and on their derivation running it
-                                                                              2.2 This is very old   55
+                  Here’s the paper that came closest to what I’d been doing. In 2023 Thomas
+              Ouldridge and David Wolpert asked what it costs a physical machine to read one
+              letter after another. Imagine a box that gets to look only at the incoming letter and
+              the little cell where it keeps its answer. It has to do its job with the same mechanism
+              every time.
+                                                                                 2.2 This is very old   55
 
 
-gives off entropy that no cleverer design can get back. If the smallest machine only
-reshuffles, they find it can run with no unavoidable entropy at all.
-    One of their worked examples is exactly “has not seen a b,” which is “has seen
-a b” turned inside out. Work their formula through on that example, with each
-letter drawn independently and a and b equally likely, and the price has a size. Two
-arrows meet only when a b comes in, on the question of whether it’s the first one.
-Write down a, a, b, b. Ask at each b whether the old box was empty of b’s. The right
-answers are yes, then no. A run with all a’s never gets asked. The step has to use
-the same betting odds whenever a b does arrive. It has no clock to tell these visits
-apart. The best fixed guess shrinks like one over the length of the run, and being
-that surprised once costs the logarithm of the length. In bits, the logarithm counts
-doublings. Go from 1 to 2 to 4 to 8. Three doublings, so the logarithm of 8 in base
-two is 3. It takes ten doublings to get from 1 to 1,024. The full count has a small
-extra term. Averaged over thousand-letter runs, it comes to about ten and a half
-bits for the whole run. Double a long run and the bill grows by about one bit.
-    A machine that writes over what it holds at every letter, like one that keeps
-whether the last letter was an a, loses about a bit a letter for good. The logarithm is
-a price on not knowing the time.
-    In their accounting a step that carries a counter as long as the run has a bounded
-total loss, whatever the length. The formula for a step that repeats, with the run’s
-average as the best guess, is in a 2026 paper by J. Schaefer and three coauthors, and
-John Norton found the same logarithm in 2013 for a computer that drifts through
-its steps on thermal jiggling. So the counting, and a physical price on it, were in
-their paper three years before this book. Their price comes out of the physics of the
-device. Mine, in the next chapter, is a choice I make and say so.
-    Suppose somebody brings you a device that does the job once. When you ask for
-a second turn it needs a new part. Was that part doing some of the work? David
-Deutsch and Chiara Marletto ask what changes a device can bring about while
-keeping the ability to do the job again. They call this way of asking questions about
-physics constructor theory. If a device can do the forward job that way, can any
-device reliably do the reverse job too? Marletto, Vlatko Vedral and their coauthors
-built an irreversible task out of a machine of quantum bits that partly swap their
-states, and ran it with individual packets of light called photons. A quantum bit gives
-you one of two answers when you read it a particular way. There are other ways
-to read it, and a preparation that settles one reading can leave another uncertain.
-Maria Violaris and Marletto argued that this machine, run in a cycle, can take a
-bit in one fully specified quantum state (a pure state) and leave it with the same
-readings as a random mixture of different preparations. That’s a mixed state. They
-argue that running the machine in a cycle can’t reliably turn it back, even though
+    Their example asks whether the box has gone the whole run without seeing a
+b. Let’s turn the answer round and put a light on the front. It starts off. The first
+b switches it on and it stays on. Write down a, a, b, b. Use a coin for the light, tails
+for off and heads for on. Start it tails up and read the letters in order. What did the
+light do at the first b? It came on. At the second b? It stayed on. Hand someone
+just the letter b and the glowing light. Can they tell whether a moment ago the light
+was off or on?
+    You might think a bigger, cleverer machine could avoid ever losing that distinction.
+Here’s where their counting meets ours. For finite machines with one prescribed
+next state for each state and letter, required to answer correctly on every string,
+if the smallest machine for the job merges two states on some letter, every finite
+machine for that job has some merge. In their model the physical cost depends on
+which inputs actually occur and what the mechanism can see. A machine whose
+letters only rearrange its states can in principle avoid the cost of a merge altogether.
+    Let’s give the box a fair coin’s worth of choice at each tick. Heads sends it an a,
+tails a b, and we toss afresh each time. To reckon the cost, their rule needs a guess
+about the old light whenever a b leaves it on. By a guess I mean a share of the odds
+for each possibility. Give the right answer half the odds and it costs one bit under
+their rule. Give it a quarter and it costs two. Give it an eighth and it costs three.
+Each halving adds a bit. Counting those halvings is what a logarithm to base two
+does here.
+    Why does the length of the run matter? In a thousand letters you expect five
+hundred b’s. At most one of those can be the first. A clockless mechanism has to use
+the same odds for the first b as for all the others. Over many runs its best fixed odds
+put only about one chance in five hundred on finding the light off. Most of the time
+that guess fits beautifully. The day the light does come on, the unlikely outcome is
+exactly the one it has to pay for. Include the smaller charges from all the other b’s
+and the average bill is about 10.4 bits for the whole thousand-letter run. Double a
+long run and the total goes up by about one bit.
+    Try changing the job. Have the light tell us whether the last letter was b. It can
+go out again on the very next a. Before you overwrite the old answer, either letter
+was equally likely on the preceding toss. You lose about a bit per letter over a long
+run. Same letters, same size light, different bill.
+    Now give the original box the draw number. Before the first draw it knows the
+light is off. Before the third draw it can still be off only if the first two letters were
+aa, one chance in four. The clock lets the odds change. In this calculation the total
+cost of the lost old values then stays below a fixed bound, however long the run
+lasts. The bill here counts the lost old values. Buying or running a clock would be
+another entry in the account.
 56   2 Running out of room
 
 
-              every piece of it can be reversed. They take that as a reason to ask whether erasing
-              can cost more than the usual bound.
-                 The chairs are a small, exact, classical relative of that: a set of states the step can’t
-              leave, a task that’s possible, and no way back. Theirs is quantum and approximate
-              and aimed at physics. Mine is counted. Deutsch and Marletto’s paper on information
-              has another neighbor in it: measuring one quantity disturbs another for good, and
-              nothing can undo the disturbance while the result is still being kept. That’s a second
-              way of saying that a record that stays makes the step impossible to run backwards.
-                 Try walking into the done room and then playing a set of moves that undoes
-              your walk. Where would you finish? Morgan Rogers studied the general setting for
-              this argument: if every move can be undone by some other sequence of moves, you
-              can never enter a room you’re not allowed to leave, because the undoing sequence
-              would have to take you back out. On a finite set, a move where no two arrows meet
-              can always be undone that way: repeat it enough times and everybody comes home.
-                 So the counting isn’t mine. It had homes in physics and in automata long before
-              me, and a physical price on it since Rolf Landauer in 1961, worked out again for
-              machines that read letters a few years before me. What I do with it starts in the next
-              chapter.
-                 Feed the box four letters, a, b, a, b. Its job is to remember whether a b has ever
-              come. At the first b the box reads zero before and one after. At the last b it reads one
-              both times. Hand me just the letter b and the one it left behind. Which time was it?
-                 Let the box see the clock and the odds change. At the very first letter the old cell
-              had to be zero. Ten letters in, all ten would have had to be a for it still to be zero.
-              One guess used on every b misses that difference. The price in this example depends
-              on what the step can see.
-                 The whole calculation starts on page 408.
-
-
-              2.3 The hotel that never runs out
-              Now the way out. If the chairs run out, give the room more chairs. Endlessly many.
-                  Take a strip of paper that never ends. Each move writes a 1 in the next empty
-              box. Done means “there’s at least one 1 on the strip.” Check it against everything
-              so far. Done stays done: once there’s a 1, there’s always a 1. The first move takes
-              the empty strip to done. And no two arrows ever meet: two different strips it can
-              make always become two different strips, because you can always erase the last 1
-              and get back where you were. So here’s a machine that settles something, keeps it,
-              and never merges anything.
-                  It got out of the chairs, but it didn’t get out of paying. Look at what every move
-              does: it writes in a box nobody has used before, the first move and every move after
-              it, forever. That’s the other column from the last chapter, fresh paper on every tick.
+                  Ouldridge and Wolpert supplied the 2023 physical model. J. Schaefer and
+              coauthors give the general rule for the best fixed odds for a repeated process in
+              a 2026 paper. John Norton had found logarithmic growth in 2013 by a different
+              route, for a computer whose steps are driven by random motion from heat. I wanted
+              to know what the letter model actually charged for these two jobs, so I worked
+              it through. You can try it with just two draws, then check the full calculation on
+              page 408. The price I’ll put on a move in the next chapter is one I choose.
+                  There’s another way to test what a machine has kept. Suppose somebody brings
+              you a device that does its job beautifully once. The second time it needs a new
+              part. Was the part doing some of the work? David Deutsch and Chiara Marletto
+              put repeatability at the heart of an approach to physics they call constructor theory.
+              Ask which changes a device can make while keeping the ability to do the job again.
+              Then ask the same question about doing the job backwards.
+                  Marletto, Vlatko Vedral and their coauthors tested a related idea using individual
+              packets of light, called photons. They used them to carry quantum bits. Pick a
+              way of measuring such a bit and the instrument has two possible answers. You can
+              prepare it so one answer to that measurement is certain, yet be uncertain what a
+              different measurement will say. The parts in their machine exchange some of what
+              determines those answers at each encounter. The rule for an individual encounter
+              can be reversed.
+                  Maria Violaris and Marletto asked what a whole cycle could do. Start with a bit
+              in a fully specified quantum state, called a pure state. After the cycle the bit can
+              give the same measurement statistics as a random mixture of different preparations.
+              That’s a mixed state. They argue that a device which can keep doing the forward job
+              needn’t be able to do the reverse job reliably, cycle after cycle. They ask whether
+              this can raise the cost of erasure. Their question is about physical devices. A count
+              of chairs gives us no measured price for erasing a bit.
+                  Deutsch and Marletto also describe circumstances where measuring one quantity
+              disturbs another. Suppose you wanted to undo the whole measurement but keep
+              the answer on the dial. The dial itself used to be ready for a new reading and now
+              shows a particular result. Which parts were you proposing to put back? Asking what
+              gets restored, including the record, is a question our chair experiment can answer
+              exactly.
+                  Walk in from the door and try to undo your walk using only permitted moves. To
+              get all the way back you’d have to finish outside. Every permitted move from inside
+              finishes inside. There’s your obstruction. Morgan Rogers studied rules for putting
+              a sequence of moves together. In that setting, if every move has a sequence that
+              undoes it, there can be no entrance to a room none of the moves can leave. On a
+              finite set a rearrangement supplies its own undoing sequence. Follow each chair
+              until its coin comes home. Repeat the rule a number of times that’s a multiple of all
                                                                                            2.3 The hotel that never runs out   57
 
 
+those trip lengths and everybody is home together. After just one move, finishing
+the rest of those repetitions undoes it.
+   I found versions of that argument in physics and in machines that read letters.
+In 1961 the physicist Rolf Landauer had already asked what a real device must do
+when it resets a bit to one fixed value. Both old values can lead to that one finish.
+The chairs let you see the merge. Working out what it costs a device takes physical
+assumptions as well. What I do with the count starts in the next chapter.
+
+
+2.3 The hotel that never runs out
+
+Now the way out. If the chairs run out, give the room more chairs. Endlessly many.
+    Take a strip of paper that never ends. Each move writes a 1 in the next empty
+box. Done means “there’s at least one 1 on the strip.” Check it against everything
+so far. Done stays done: once there’s a 1, there’s always a 1. The first move takes
+the empty strip to done. And no two arrows ever meet: two different strips it can
+make always become two different strips, because you can always erase the last 1
+and get back where you were. So here’s a machine that settles something, keeps it,
+and never merges anything.
+    It got out of the chairs, but it didn’t get out of paying. Look at what every move
+does: it writes in a box nobody has used before, the first move and every move after
+it, forever. That’s the other column from the last chapter, fresh paper on every tick.
 Back in Pointland, the point that kept what it closed over paid the same way, one
 more dot for every tick it stayed shut.
                 done, and it stays done
@@ -1835,36 +1857,36 @@ more dot for every tick it stayed shut.
 
 Each move writes a 1 in the next empty box. Done stays done, and no two arrows ever meet: fresh paper,
                                                forever.
-    If the endless strip feels like a cheat, try running it as a hotel. David Hilbert
+   If the endless strip feels like a cheat, try running it as a hotel. David Hilbert
 told a story in a lecture course in the winter of 1924 to 1925 about a hotel with
 endlessly many rooms, every one of them taken, where a new guest still gets a room.
 Everybody moves from room n to room n + 1, and room 1 is left empty. Nobody
 shares. The one-to-one move leaves a gap. That’s the strip.
-    The part worth checking is that Hilbert never published it. The hotel got famous
+   The part worth checking is that Hilbert never published it. The hotel got famous
 because George Gamow put it in a popular book in 1947, and for a long time it
-wasn’t clear Hilbert had told it at all. The historian of science Helge Kragh first
-guessed that Gamow made it up. Then Tilman Sauer, who had helped edit the
-volume of Hilbert’s lectures on physics, pointed him to Hilbert’s lecture notes on
-the infinite, which had just been printed in another volume in 2013, and in 2014
-Kragh took his guess back in a paper called “The True (?) Story of Hilbert’s Infinite
-Hotel.” Keep the question mark. Even Kragh’s paper says January 1924 twice, in its
-summary and its text, and January 1925 twice, in a heading and its conclusion. It
-can’t be 1924: the course ran in the winter semester of 1924 to 1925, which hadn’t
-started yet in January 1924. January 1925 fits, though Kragh is the only one I’ve
-found who gives the month. Still, this time a story everybody repeated had a real
-lecture behind it. I’ve learned not to count on that.
-    Bring it back to the chairs. In the closed room the person from the door had
-nowhere to sit because the chairs ran out. In Hilbert’s hotel they never do. So the
-whole argument was about running out of room, all along.
-    You can run the chairs backwards to see exactly how much room. Take a move
-that keeps done states done, settles one new state, and never lands two arrows on
-one place. Everybody already in the done room moves to a different done chair.
-The newcomer gets a done chair too, and nobody already inside is moving into it,
-because that would be two arrows meeting. So everybody already inside got seated
-in the done room with at least one chair to spare. With n chairs, that’s n people into
 58   2 Running out of room
 
 
+              wasn’t clear Hilbert had told it at all. The historian of science Helge Kragh first
+              guessed that Gamow made it up. Then Tilman Sauer, who had helped edit the
+              volume of Hilbert’s lectures on physics, pointed him to Hilbert’s lecture notes on
+              the infinite, which had just been printed in another volume in 2013, and in 2014
+              Kragh took his guess back in a paper called “The True (?) Story of Hilbert’s Infinite
+              Hotel.” Keep the question mark. Even Kragh’s paper says January 1924 twice, in its
+              summary and its text, and January 1925 twice, in a heading and its conclusion. It
+              can’t be 1924: the course ran in the winter semester of 1924 to 1925, which hadn’t
+              started yet in January 1924. January 1925 fits, though Kragh is the only one I’ve
+              found who gives the month. Still, this time a story everybody repeated had a real
+              lecture behind it. I’ve learned not to count on that.
+                  Bring it back to the chairs. In the closed room the person from the door had
+              nowhere to sit because the chairs ran out. In Hilbert’s hotel they never do. So the
+              whole argument was about running out of room, all along.
+                  You can run the chairs backwards to see exactly how much room. Take a move
+              that keeps done states done, settles one new state, and never lands two arrows on
+              one place. Everybody already in the done room moves to a different done chair.
+              The newcomer gets a done chair too, and nobody already inside is moving into it,
+              because that would be two arrows meeting. So everybody already inside got seated
+              in the done room with at least one chair to spare. With n chairs, that’s n people into
               n - 1 chairs, which can’t be done. So a move like that needs a done room with no
               end to it. Give the room any fixed size, and the move merges.
                   That’s Hilbert’s front desk run backwards. It’s also exactly how Richard Dedekind
@@ -1879,37 +1901,37 @@ in the done room with at least one chair to spare. With n chairs, that’s n peo
               Now cut the strip to eight boxes. Same rule: fill the next empty box from the left,
               never touch the earlier marks. There are nine possible strips, from empty to full.
               Write them down:
-                                       0 marks    00000000    next: 10000000
-                                       1 mark     10000000    next: 11000000
-                                       ..         ..          ..
-                                        .          .           .
-                                        7 marks    11111110    next: 11111111
-                                        8 marks    11111111    next: ?
-                  After eight moves the strip is full. What should the ninth move do? Try each
+                                      0 marks    00000000    next: 10000000
+                                      1 mark     10000000    next: 11000000
+                                      ..         ..          ..
+                                       .          .           .
+                                       7 marks    11111110    next: 11111111
+                                       8 marks    11111111    next: ?
+                 After eight moves the strip is full. What should the ninth move do? Try each
               answer.
-                  It stays full: then the strip with seven marks and the full strip both go to the full
-              strip. Two arrows, one landing. The chairs.
-                  It stops: then it has no next state, and that’s the stopping hole from the last
-              chapter.
-                  It clears the strip: then done went back to not done.
-                  The first answer is the chairs, and the other two each give up one of the things
-              the chairs needed. None of them gets past the chairs.
-                  Keeping the whole history like this is the trick Charles Bennett used in 1973, when
-              he showed that any computation can be done without two arrows ever meeting, if
-              you let it keep a copy of everything it did. Rolf Landauer, back in 1961, had already
-              written that for a machine that runs a program that doesn’t stop, the space to hold
-              every step “cannot be there.” Keeping the history is a real way to pay. It costs a
-              memory that never fills, and every machine you can buy has a memory that fills.
-                  Bennett wasn’t the first there, or the last. Yves Lecerf showed in a short note
-              to the French Academy of Sciences in 1963 that machines with no merging can
-              imitate any Turing machine, and hardly anybody noticed. Tommaso Toffoli, and then
-              Edward Fredkin and Toffoli together, both at MIT, built logic gates and circuits that
-              compute anything and lose nothing, by carrying extra inputs in and extra outputs
-              out. Their basic gate wasn’t new even then: Landauer’s own 1961 paper writes
-              one down, calls it reversible and able to do an AND, and contends that a machine
                                                           2.5 How long can a finite machine hold off?   59
 
 
+    It stays full: then the strip with seven marks and the full strip both go to the full
+strip. Two arrows, one landing. The chairs.
+    It stops: then it has no next state, and that’s the stopping hole from the last
+chapter.
+    It clears the strip: then done went back to not done.
+    The first answer is the chairs, and the other two each give up one of the things
+the chairs needed. None of them gets past the chairs.
+    Keeping the whole history like this is the trick Charles Bennett used in 1973, when
+he showed that any computation can be done without two arrows ever meeting, if
+you let it keep a copy of everything it did. Rolf Landauer, back in 1961, had already
+written that for a machine that runs a program that doesn’t stop, the space to hold
+every step “cannot be there.” Keeping the history is a real way to pay. It costs a
+memory that never fills, and every machine you can buy has a memory that fills.
+    Bennett wasn’t the first there, or the last. Yves Lecerf showed in a short note
+to the French Academy of Sciences in 1963 that machines with no merging can
+imitate any Turing machine, and hardly anybody noticed. Tommaso Toffoli, and then
+Edward Fredkin and Toffoli together, both at MIT, built logic gates and circuits that
+compute anything and lose nothing, by carrying extra inputs in and extra outputs
+out. Their basic gate wasn’t new even then: Landauer’s own 1961 paper writes
+one down, calls it reversible and able to do an AND, and contends that a machine
 made reversible that way isn’t a useful computing machine. What Toffoli added
 was the proof that it computes everything. And Kenichi Morita proved that even a
 tiny machine with two counters can compute everything with no two arrows ever
@@ -1930,30 +1952,30 @@ from “first holding position” to “second holding position.”
 it finishes. Suppose the run goes through its holding ticks without two arrows ever
 meeting along the way. Could two of those holding ticks be the exact same state? If
 they were, follow the arrows backwards from both, one tick at a time. Since no two
-arrows meet along the way, being on the same state now means they were on the
-same state a tick ago. Keep walking both back. Eventually the earlier one reaches
-the tick before it finished, the state that wasn’t done yet, while the later one is still
-on a done state. A state that isn’t done would have to be the same state as one that
-is: impossible. So every holding tick needs its own state, and with K of them, it can
-last at most K ticks. Within K + 1 ticks of finishing, two arrows meet.
-     You can build one that lasts exactly that long: the unfinished state, then K
-holding states in a row, the last one stepping to itself. The answer holds for K ticks
-with nothing merging, and on the next tick the last two arrows meet. A bigger
-memory puts off the merge without making it go away, and Landauer said as much
-in 1961. The many-into-one step, he wrote, “need not happen in full detail during
-the machine cycle which performed the logical function. But it must eventually take
-place.”
-
-
-2.6 What’s being counted
-
-One thing to keep straight before going on. Whether a move merges depends on
-what you count as the state. The endless strip keeps its whole history in the state,
-so nothing ever merges; cut it to eight boxes and the same rule merges. Keep a list
-of every earlier state alongside the current one, and any machine’s moves become
 60   2 Running out of room
 
 
+              arrows meet along the way, being on the same state now means they were on the
+              same state a tick ago. Keep walking both back. Eventually the earlier one reaches
+              the tick before it finished, the state that wasn’t done yet, while the later one is still
+              on a done state. A state that isn’t done would have to be the same state as one that
+              is: impossible. So every holding tick needs its own state, and with K of them, it can
+              last at most K ticks. Within K + 1 ticks of finishing, two arrows meet.
+                  You can build one that lasts exactly that long: the unfinished state, then K
+              holding states in a row, the last one stepping to itself. The answer holds for K ticks
+              with nothing merging, and on the next tick the last two arrows meet. A bigger
+              memory puts off the merge without making it go away, and Landauer said as much
+              in 1961. The many-into-one step, he wrote, “need not happen in full detail during
+              the machine cycle which performed the logical function. But it must eventually take
+              place.”
+
+
+              2.6 What’s being counted
+
+              One thing to keep straight before going on. Whether a move merges depends on
+              what you count as the state. The endless strip keeps its whole history in the state,
+              so nothing ever merges; cut it to eight boxes and the same rule merges. Keep a list
+              of every earlier state alongside the current one, and any machine’s moves become
               one-to-one, because two different histories never look the same; chapter twenty-one
               proves that. Keeping only the state one step back isn’t enough: two states that differ
               only in what came before them still land together.
