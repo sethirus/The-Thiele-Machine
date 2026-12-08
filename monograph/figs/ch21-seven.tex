@@ -1,4 +1,4 @@
-\begin{thfigure}{Three starts and two repetitions take seven states: one for the start that's already fixed, and a row of three for each of the other two. Nothing lands together the first time or the second. The third time, the merge comes due.}
+\begin{thfigure}{Start at 1, 4 and 7 in turn. After two presses you can still tell where each step came from. Take a third press. How many different places now send you to 7?}
 \begin{tikzpicture}[x=1cm,y=1cm]
   \definecolor{th-sheet}{RGB}{252,250,245}
   % the sheet, its lower right corner curled
@@ -33,8 +33,8 @@
   \thline[th red,th tip,dash pattern=on 3pt off 2pt]{(4.9,0.24) .. controls (5.9,0.3) and (6.6,0.65) .. (7.2,1.08)}
   \node[th redlabel,align=center] at (5.95,1.25) {the third\\time};
   % what each state reads as
-  \node[th caps] at (0,3.45) {reads as its start};
-  \node[th caps] at (5.3,3.45) {all of these read the fixed way};
+  \node[th caps] at (0,3.45) {starting display};
+  \node[th caps] at (5.3,3.45) {all these show 0};
   \node[th label] at (3.9,-1.08) {one, and three for each of the other two: seven};
 \end{tikzpicture}
 \end{thfigure}

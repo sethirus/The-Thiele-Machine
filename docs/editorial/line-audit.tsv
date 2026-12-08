@@ -8683,110 +8683,110 @@ page	line	decision	reading	revision	original
 275	16	revise	The paragraph immediately repeats the preceding table entry.	Keep energy, size and assumptions in the table with Bekenstein's name.	Bekenstein’s bound ties entropy to energy and size under its own physical as-
 275	17	retain	The book's finite-memory results depend on a finiteness assumption.		sumptions. The counts in this book that lean on finitely many states take them as an
 275	18	revise	Nobody has measured where the ceiling is claims more than this argument establishes.	Revisit the missing rung in the model to locate the assumption.	assumption, and nobody has measured where that ceiling is.
-275	19	pending			21.4 Can you give the pair back?
-275	20	pending			Put a zero in the box. The particular noise we’re about to try can run all night and
-275	21	pending			leave it a zero. If all you ask for in the morning is that zero, there’s no puzzle.
-275	22	pending			So try a different promise. Prepare two quantum bits together. Put one in a safe.
-275	23	pending			Hand the other to the person with the box. When they hand it back, test the two
-275	24	pending			together. There is a way for them to pass every time if they’ve kept their half of the
-275	25	pending			pair. Handing back a zero won’t do it.
-275	26	pending			one pair,
-275	27	pending			made to agree every tick, each bit’s phase is flipped with chance p
-275	28	pending			no fresh bit
-275	29	pending			nothing read
-275	30	pending			THE SAFE                                   THE SEALED MACHINE
-275	31	pending			never touched              n quantum bits, and any reversible step it likes between ticks
-275	32	pending			The test. One half of a pair goes in the safe and the other half into a sealed machine of n quantum bits.
-275	33	pending			Every tick, each bit in the machine has its phase flipped with chance p. Nobody hands in a fresh bit, and
-275	34	pending			nothing is measured from outside.
-276	1	pending			276   21 Keeping without the heat
-276	2	pending			What does the noise spoil? Two preparations can both give you zero half the
-276	3	pending			time and one half the time, and still be different. Think of a plus sign between the
-276	4	pending			two parts of one preparation and a minus in the other. There is a reading that tells
-276	5	pending			the signs apart. Toss a fair coin in secret and flip the sign on heads. Whichever sign
-276	6	pending			you began with, you now get the same even mixture. The safe hasn’t been touched.
-276	7	pending			The box has lost something you needed for the joint test.
-276	8	pending			Make it a gentler shake. Flip the sign with a chance of one in four, independently
-276	9	pending			on each bit in the box. Give the person three bits of room in all, including the one
-276	10	pending			you handed over. Let them rearrange those bits between shakes. Keep the box
-276	11	pending			closed. No fresh bits go in.
-276	12	pending			Could they still promise you a perfect pair after two shakes? Here are the two
-276	13	pending			numbers that decide it. To pass perfectly you still need at least one bit’s worth of
-276	14	pending			the difference that rubbing out all the signs would destroy. A shake leaves at most a
-276	15	pending			quarter of what you had by that measure. To leave one, it had to find at least four.
-276	16	pending			At least three went into uncertainty on that shake.
-276	17	pending			Suppose you can give the pair back at the end. After the first shake you still had
-276	18	pending			to be able to finish the job, so the count applies there too. Two shakes would put at
-276	19	pending			least six bits into uncertainty. The entire box and the bit in the safe together have
-276	20	pending			room for four. Where would the other two go?
-276	21	pending			Why a quarter? Why does a successful test still need a whole bit? The numbers
-276	22	pending			depend on those two answers. Page 432 works them out and shows what changes if
-276	23	pending			somebody can hand a clean bit into the box.
-276	24	pending			21.5 How much room keeping takes
-276	25	pending			So far, keeping meant a merge or fresh states forever. In between there’s a question
-276	26	pending			with an exact answer: how long can a finite memory hold off the merge?
-276	27	pending			Take a reset, or anything that works like one. Whatever value it finds, it sends to
-276	28	pending			one fixed value, and it leaves a state that already holds that value where it is. Hand
-276	29	pending			it N different starting states, one of which already holds the fixed value. Now repeat
-276	30	pending			it T times, and ask that no two of the states it passes through land on the same next
-276	31	pending			state. How many states does the memory need?
-276	32	pending			Follow one of the N minus one starts that doesn’t already hold the fixed value
-276	33	pending			through T repetitions. It passes through T plus one states. Could it pass through one
-276	34	pending			of them twice? Then walking back, the way chapter two walks back two meeting
-276	35	pending			arrows, would make the start equal to a later state of its own path, and every later
-276	36	pending			state holds the fixed value while the start doesn’t. Could two of those paths share a
-276	37	pending			state? Walk both back together until one of them reaches its start, and either two
-276	38	pending			different starts are one state, or a start is a state that already holds the fixed value.
-276	39	pending			So that’s (T + 1) times (N minus 1) states, all different.
-277	1	pending			21.5 How much room keeping takes   277
-277	2	pending			The start that’s already fixed needs one more, and only one. It can’t be a state on
-277	3	pending			another start’s path. The operation leaves it where it is, so the state just before it on
-277	4	pending			that path and the start itself would land together on it, and walking back finds the
-277	5	pending			same contradiction.
-277	6	pending			And one is enough. Every state on its own path holds the fixed value, so walking
-277	7	pending			back along it finds no contradiction, and its path can fold onto a single state. So the
-277	8	pending			memory needs at least 1 plus (T + 1) times (N minus 1) states. With three starts
-277	9	pending			and two repetitions, that’s seven: one for the start that’s already fixed, and three for
-277	10	pending			each of the other two.
-277	11	pending			And that’s enough, so the number is exact. One state for the start that’s already
-277	12	pending			fixed; the operation leaves it there. For every other start, a row of T plus one
-277	13	pending			states: the first reads the way that start reads, the rest read the fixed way, and the
-277	14	pending			operation walks the row, sending its last state to the common fixed state. For as
-277	15	pending			many repetitions as you asked for, nothing lands together. On the next one, the last
-277	16	pending			state of a row and the fixed state both go to the fixed state: the merge, delayed
-277	17	pending			exactly as long as you paid room for.
-277	18	pending			R E A D S A S I T S S TA RT          A L L O F T H E S E R E A D T H E F I X E D WAY
-277	19	pending			the start that’s
-277	20	pending			the first time       the second                             already fixed
-277	21	pending			a start
-277	22	pending			1                    2                   3
-277	23	pending			the third
-277	24	pending			time
-277	25	pending			the first time       the second                                 7
-277	26	pending			a start
-277	27	pending			4                    5                   6
-277	28	pending			one, and three for each of the other two: seven
-277	29	pending			Three starts and two repetitions take seven states: one for the start that’s already fixed, and a row of three
-277	30	pending			for each of the other two. Nothing lands together the first time or the second. The third time, the merge
-277	31	pending			comes due.
-277	32	pending			What if more than one start is already resting? With L of them, the same count
-277	33	pending			gives N plus T times (N minus L). In bits, a memory of B bits has at most 2 to the B
-277	34	pending			states, so holding off T repetitions with one resting start takes B at least log2 of 1
-277	35	pending			plus (T + 1) times (N minus 1). With two starts, one of them resting, holding off
-277	36	pending			the merge for a million repetitions takes a million and two states, and twenty bits
-277	37	pending			hold that many where nineteen don’t. The memory grows with the logarithm of
-277	38	pending			how long the history is kept. A fresh state every step isn’t a fresh cell every step.
-277	39	pending			Charles Bennett showed in 1989 that a reversible machine can save room by
-277	40	pending			undoing and redoing its own intermediate work, keeping only enough to get it back.
-278	1	pending			278   21 Keeping without the heat
-278	2	pending			That trades time for space. It doesn’t let a machine running on its own, under this
-278	3	pending			count, reuse a state it has been in without a merge. The nearest counts of room I
-278	4	pending			know of are for many machines. Sebastian Burckhardt and three coauthors proved
-278	5	pending			in 2014 that when a counter is kept as copies on n machines that never wait for
-278	6	pending			each other, a copy has to carry extra state that grows with n, and more for a set that
-278	7	pending			allows removals. They get it by building runs that force states to be different and
-278	8	pending			counting them, which is this chapter’s kind of counting. Theirs are orders of growth
-278	9	pending			across n copies. The counts here are exact, for one machine.
+275	19	retain	Giving the pair back is an intelligible question once the preceding section has a pass test.		21.4 Can you give the pair back?
+275	20	retain	An untouched zero makes an invitingly easy first exam.		Put a zero in the box. The particular noise we’re about to try can run all night and
+275	21	retain	The morning zero promises no protection of phase.		leave it a zero. If all you ask for in the morning is that zero, there’s no puzzle.
+275	22	revise	Two quantum bits together could just be two matched coins.	Say what the chosen pair is, and try the joint test on a coin-like substitute.	So try a different promise. Prepare two quantum bits together. Put one in a safe.
+275	23	retain	The safe keeps one half under the reader's control.		Hand the other to the person with the box. When they hand it back, test the two
+275	24	revise	There is a way needs a test the beginner can identify.	Test the whole arrow against the direction in which the pair was prepared.	together. There is a way for them to pass every time if they’ve kept their half of the
+275	25	revise	Returning zero fails for a reason we can calculate.	Compare the squared overlap of a plain both-zero pair with the target.	pair. Handing back a zero won’t do it.
+275	26	retain	One pair is the right caption for the dashed red connection.		one pair,
+275	27	revise	Made to agree could describe matched envelopes.	Label the dashed link as the original pair and show what agreement alone misses.	made to agree every tick, each bit’s phase is flipped with chance p
+275	28	retain	No fresh bit states the input restriction at the crossed arrow.		no fresh bit
+275	29	revise	Nothing read can sound as though the final exam is forbidden.	Label the crossed output as a restriction during the ticks.	nothing read
+275	30	retain	The safe and the sealed machine are distinct holders in the drawing.		THE SAFE                                   THE SEALED MACHINE
+275	31	retain	The safe stays out of every reversible rearrangement inside the box.		never touched              n quantum bits, and any reversible step it likes between ticks
+275	32	revise	The caption tells us the number of bits without asking what we can trace.	Follow the dashed line and locate the half out of reach of the noise.	The test. One half of a pair goes in the safe and the other half into a sealed machine of n quantum bits.
+275	33	retain	Every bit inside gets its own toss at every tick.		Every tick, each bit in the machine has its phase flipped with chance p. Nobody hands in a fresh bit, and
+275	34	revise	Outside reading needs its time window.	Say what the closed lid forbids before the final test.	nothing is measured from outside.
+276	1	retain	The heading keeps the pair experiment in the chapter about keeping.		276   21 Keeping without the heat
+276	2	retain	The two equally likely digit results are a good puzzle.		What does the noise spoil? Two preparations can both give you zero half the
+276	3	revise	Different preparations with the same digit odds need a second test.	Introduce the two diagonals.	time and one half the time, and still be different. Think of a plus sign between the
+276	4	revise	The signs require directions for a learner to compare.	Name the sign flip as a change on the 1 part.	two parts of one preparation and a minus in the other. There is a reading that tells
+276	5	retain	The secret coin toss keeps the reader from undoing a known sign change.		the signs apart. Toss a fair coin in secret and flip the sign on heads. Whichever sign
+276	6	retain	The same even mixture follows for either starting diagonal.		you began with, you now get the same even mixture. The safe hasn’t been touched.
+276	7	retain	The safe's bit stays intact while the joint test suffers.		The box has lost something you needed for the joint test.
+276	8	retain	One in four defines a gentler noise than the complete washout.		Make it a gentler shake. Flip the sign with a chance of one in four, independently
+276	9	retain	Three bits includes the half handed into the box.		on each bit in the box. Give the person three bits of room in all, including the one
+276	10	retain	The moves between shakes must remain reversible in this example.		you handed over. Let them rearrange those bits between shakes. Keep the box
+276	11	retain	No clean bit enters during the run.		closed. No fresh bits go in.
+276	12	revise	Starting with two shakes might suggest one perfect shake can be survived.	Show the one-tick ceiling for this same three-bit box first.	Could they still promise you a perfect pair after two shakes? Here are the two
+276	13	revise	One bit's worth needs an account in which to measure it.	Define coherence as a difference of joint uncertainties.	numbers that decide it. To pass perfectly you still need at least one bit’s worth of
+276	14	revise	Rubbing out signs must apply only to the bits inside the box.	Say explicitly what washes out and what is counted.	the difference that rubbing out all the signs would destroy. A shake leaves at most a
+276	15	retain	Dividing one by a quarter gives the required starting four.		quarter of what you had by that measure. To leave one, it had to find at least four.
+276	16	retain	At least three lost from coherence goes into uncertainty on the shake.		At least three went into uncertainty on that shake.
+276	17	retain	Conditioning the accounting on eventual success is legitimate.		Suppose you can give the pair back at the end. After the first shake you still had
+276	18	retain	The first shake also has to leave enough for the final promise.		to be able to finish the job, so the count applies there too. Two shakes would put at
+276	19	retain	Six bits would exceed the four-bit room shared by box and safe.		least six bits into uncertainty. The entire box and the bit in the safe together have
+276	20	retain	Where would the extra two go is the right arithmetic question.		room for four. Where would the other two go?
+276	21	revise	The second proof is stronger in a different way than the one-tick example.	Explain why a bound for imperfect returns still needs the uncertainty calculation.	Why a quarter? Why does a successful test still need a whole bit? The numbers
+276	22	retain	The page reference takes the reader to the proof inside the book.		depend on those two answers. Page 432 works them out and shows what changes if
+276	23	retain	Handing in a clean bit changes the closed-box assumption.		somebody can hand a clean bit into the box.
+276	24	retain	How much room introduces the finite-horizon question.		21.5 How much room keeping takes
+276	25	revise	The move from forever to a finite horizon needs a thing to count.	Put three numbered cards on the table.	So far, keeping meant a merge or fresh states forever. In between there’s a question
+276	26	retain	Holding off a merge is the condition whose duration matters.		with an exact answer: how long can a finite memory hold off the merge?
+276	27	revise	Reset might refer to a visible value or to the full machine.	Define what the display reads and what can be kept behind it.	Take a reset, or anything that works like one. Whatever value it finds, it sends to
+276	28	revise	Leaving every resting state fixed would forbid the hidden trails we construct.	Require a fixed whole state for each already-resting start only.	one fixed value, and it leaves a state that already holds that value where it is. Hand
+276	29	retain	The distinct starts are the objects handed to the machine.		it N different starting states, one of which already holds the fixed value. Now repeat
+276	30	revise	No two states it passes through leaves the comparison times implicit.	Compare all states reached in fewer than T presses, even at different times.	it T times, and ask that no two of the states it passes through land on the same next
+276	31	retain	Counting whole states asks the right size question.		state. How many states does the memory need?
+276	32	revise	The generic N minus one trails arrive before a reader has tried a single one.	Begin at a card reading 1 and trace two presses.	Follow one of the N minus one starts that doesn’t already hold the fixed value
+276	33	retain	Two presses give three positions including the start.		through T repetitions. It passes through T plus one states. Could it pass through one
+276	34	retain	Walking back needs precisely the no-meeting promise on the visited predecessors.		of them twice? Then walking back, the way chapter two walks back two meeting
+276	35	retain	A repeated state would make the start coincide with a subsequent zero.		arrows, would make the start equal to a later state of its own path, and every later
+276	36	retain	Looking for a shared place tests the count between rows too.		state holds the fixed value while the start doesn’t. Could two of those paths share a
+276	37	retain	Back up until the earlier of the two trial times reaches its start.		state? Walk both back together until one of them reaches its start, and either two
+276	38	retain	A meeting at equal depths would identify the two starts.		different starts are one state, or a start is a state that already holds the fixed value.
+276	39	retain	Each moving start therefore needs its own full row of places.		So that’s (T + 1) times (N minus 1) states, all different.
+277	1	retain	The header identifies the continued count.		21.5 How much room keeping takes   277
+277	2	retain	The already-resting start contributes another state.		The start that’s already fixed needs one more, and only one. It can’t be a state on
+277	3	revise	The operation could change a hidden register under a still-zero display.	Require the resting start to stay in exactly its chair.	another start’s path. The operation leaves it where it is, so the state just before it on
+277	4	retain	Tracing from a resting start and a moving one cannot produce the same history.		that path and the start itself would land together on it, and walking back finds the
+277	5	retain	The contradiction excludes that chair from every other trail.		same contradiction.
+277	6	revise	Every state on its path holding the fixed value alone doesn't prove it stays in place.	Use the fixed-start hypothesis directly.	And one is enough. Every state on its own path holds the fixed value, so walking
+277	7	revise	Its path can fold sounds as though a fold is part of the lower bound.	Give that start a loop in the attaining construction.	back along it finds no contradiction, and its path can fold onto a single state. So the
+277	8	retain	One plus a row per moving start gives the one-resting total.		memory needs at least 1 plus (T + 1) times (N minus 1) states. With three starts
+277	9	retain	The seven-state example is small enough to work by hand.		and two repetitions, that’s seven: one for the start that’s already fixed, and three for
+277	10	retain	Each of the two other starts gets three addresses.		each of the other two.
+277	11	retain	Showing an example that attains the lower bound is necessary for exactness.		And that’s enough, so the number is exact. One state for the start that’s already
+277	12	retain	The fixed start loops while the other starts begin rows.		fixed; the operation leaves it there. For every other start, a row of T plus one
+277	13	revise	Fixed way can be read as a fixed whole state.	Give every place after the first a display of zero.	states: the first reads the way that start reads, the rest read the fixed way, and the
+277	14	retain	The last state can feed a common resting start once the promise expires.		operation walks the row, sending its last state to the common fixed state. For as
+277	15	retain	The first two presses on the drawn model preserve distinct predecessors.		many repetitions as you asked for, nothing lands together. On the next one, the last
+277	16	retain	After the promise the fixed chair receives several arrows.		state of a row and the fixed state both go to the fixed state: the merge, delayed
+277	17	retain	Two paid-for presses are exactly what this construction delivers.		exactly as long as you paid room for.
+277	18	revise	Reads as its start is not enough to distinguish address 4 from display 2.	Name both starting readings and label the other places as showing 0.	R E A D S A S I T S S TA RT          A L L O F T H E S E R E A D T H E F I X E D WAY
+277	19	retain	The short left half of the label points to the resting chair.		the start that’s
+277	20	retain	The first two press labels sit above the two solid arrows.		the first time       the second                             already fixed
+277	21	retain	A start marks the beginning of the upper row.		a start
+277	22	retain	Addresses 1, 2 and 3 name three whole states.		1                    2                   3
+277	23	retain	The third marks both dashed arrows meeting.		the third
+277	24	retain	Time belongs to the label on the delayed merge.		time
+277	25	retain	The second row has the same timeline and 7 labels the fixed chair.		the first time       the second                                 7
+277	26	retain	A start marks the beginning of the lower trail.		a start
+277	27	retain	Addresses 4, 5 and 6 let us replay the other start separately.		4                    5                   6
+277	28	retain	The addition at the bottom counts both rows and the resting chair.		one, and three for each of the other two: seven
+277	29	revise	The caption could give the reader a move to try before revealing seven.	Ask for the possible predecessors of 7 on the third press.	Three starts and two repetitions take seven states: one for the start that’s already fixed, and a row of three
+277	30	retain	The first and second moves preserve distinctions in this construction.		for each of the other two. Nothing lands together the first time or the second. The third time, the merge
+277	31	retain	The third press is the first possible meeting in this example.		comes due.
+277	32	revise	The universal count has an exception when no starts rest and zero presses are promised.	Show the extra destination forced by totality in the zero-press case.	What if more than one start is already resting? With L of them, the same count
+277	33	retain	Binary capacity comes from the number of possible bit patterns.		gives N plus T times (N minus L). In bits, a memory of B bits has at most 2 to the B
+277	34	revise	The log threshold is easier to understand after counting doublings.	Test nineteen and twenty bits first.	states, so holding off T repetitions with one resting start takes B at least log2 of 1
+277	35	retain	The two-start example uses just one moving start.		plus (T + 1) times (N minus 1). With two starts, one of them resting, holding off
+277	36	retain	One million and two counts both starts and all extra places.		the merge for a million repetitions takes a million and two states, and twenty bits
+277	37	revise	Doesn't fit in nineteen deserves actual capacities.	Give the two powers of two.	hold that many where nineteen don’t. The memory grows with the logarithm of
+277	38	retain	A place in the history need not cost a new physical bit.		how long the history is kept. A fresh state every step isn’t a fresh cell every step.
+277	39	retain	Bennett receives the date and credit for the reversible trade.		Charles Bennett showed in 1989 that a reversible machine can save room by
+277	40	retain	Undoing and redoing a milestone explains how time can save room.		undoing and redoing its own intermediate work, keeping only enough to get it back.
+278	1	retain	The chapter header precedes the continuation of the comparison.		278   21 Keeping without the heat
+278	2	retain	Bennett's saving is a trade of time for space.		That trades time for space. It doesn’t let a machine running on its own, under this
+278	3	revise	Never reusing a state overstates the rule since the resting start can loop.	Restrict the contradiction to reusing distinct places in the count.	count, reuse a state it has been in without a merge. The nearest counts of room I
+278	4	retain	The distributed example is related by the method of counting.		know of are for many machines. Sebastian Burckhardt and three coauthors proved
+278	5	revise	Copies on machines that never wait needs a purpose.	Let disconnected computers accumulate updates before comparing copies.	in 2014 that when a counter is kept as copies on n machines that never wait for
+278	6	retain	The number of machines is the quantity driving the extra information.		each other, a copy has to carry extra state that grows with n, and more for a set that
+278	7	retain	Removable set members are the team's additional example.		allows removals. They get it by building runs that force states to be different and
+278	8	retain	Distinguishable runs give the reasoning shared by the two problems.		counting them, which is this chapter’s kind of counting. Theirs are orders of growth
+278	9	retain	The present result counts places in one particular finite-horizon box.		across n copies. The counts here are exact, for one machine.
 278	10	pending			21.6 Two levers
 278	11	pending			Now a harder version of the same question. Put two reset levers on a box. The
 278	12	pending			tabletop is the part of the box you can see, and it shows 0, 1 or 2. The first lever

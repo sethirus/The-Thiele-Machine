@@ -3302,6 +3302,8 @@ inequality and general channels are given on page~\pageref{proof:channel-contrac
 and in the calculations following it.
 \end{proof}
 
+For the three-qubit example in Chapter 21, one tick already excludes perfect recovery. At $p=1/4$ each local noise channel is $\tfrac12 I+\tfrac12\Pi_i$, with $I$ the identity channel and $\Pi_i$ complete dephasing on site $i$. The independent choices give the fully dephased branch weight $1/8$. Its state is a mixture of product states of the reference and the computer, and every later local operation preserves that property. The Bell test accepts a product state with probability at most $1/2$ by the overlap calculation above, so even allowing probability one on every other branch gives $F\le(7/8)+(1/8)(1/2)=15/16$. The lifetime estimate also applies to imperfect returns.
+
 \begin{corollary}[Fresh paper at a rate]\label{spec:dephasing-rate} \kind{shown from Theorem~\ref{spec:dephasing}}
 In the setting of Theorem~\ref{spec:dephasing}(b) with $k=1$ and $F>1/2$, suppose that during the run the
 computer is also handed fresh qubits, each in the state $|0\rangle$ and each joining $A$ at a tick of the
@@ -3331,8 +3333,7 @@ $F(F^i(s))=F(F^j(s'))\Rightarrow F^i(s)=F^j(s')$. Then
 \[
 |S|\ \ge\ N+T(N-L).
 \]
-The bound is attained: for every $N$, $L\le N$ and $T$ there are $S,F,Z$ and starts meeting every condition
-with $|S|=N+T(N-L)$. For $L=1$ the least number of states is $1+(T+1)(N-1)$, and a memory of $B$ bits needs
+The bound is attained except when $N>0$ and $L=T=0$. In that case the exact minimum is $N+1$. For $L=1$ the least number of states is $1+(T+1)(N-1)$, and a memory of $B$ bits needs
 $B\ge\log_2\bigl(1+(T+1)(N-1)\bigr)$.
 \end{theorem}
 
@@ -3344,8 +3345,9 @@ then $s=F^{j-i}(s')$, which lies in $Z$ if $j>i$; so $j=i$ and $s=s'$. If $s\in 
 $F^j(s)=s=F^j(s')$, so walking back $j$ steps gives $s=s'$. If $s'\in Z$, then $j=0=i$ and $s=s'$. So the
 positions give distinct states. For attainment, give each start in $Z$ one state, fixed by $F$, and each other
 start a row of $T+1$ states, the first being the start and the others in $Z$, with $F$ walking the row and
-sending its last state to a start in $Z$ (or to itself if $L=0$). Steps from states reached in fewer than $T$
+sending its last state to a start in $Z$ (or to itself if $L=0$ and $T>0$). Steps from states reached in fewer than $T$
 repetitions land on distinct states.
+If $N>0$ and $L=T=0$, the total map must still send a start into $Z$. That target is outside the $N$ starts. One extra state suffices: mark it resting and send every state to it. At zero presses the injectivity promise is empty. For $N=0$ the empty state set and its empty map attain zero.
 \end{proof}
 
 \argued{sec:keeping}

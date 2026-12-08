@@ -1,4 +1,4 @@
-\begin{thfigure}{The test. One half of a pair goes in the safe and the other half into a sealed machine of n quantum bits. Every tick, each bit in the machine has its phase flipped with chance p. Nobody hands in a fresh bit, and nothing is measured from outside.}
+\begin{thfigure}{Follow the dashed line from the safe to the box. Which half is exposed to the noise? Each of the $n$ bits inside takes its own chance $p$ of a sign flip at every tick. Until the final test, nobody supplies a fresh bit or takes a reading from outside.}
 \begin{tikzpicture}[x=1cm,y=1cm]
   \definecolor{th-sheet}{RGB}{252,250,245}
   % light from the upper left: every shadow falls to the lower right
@@ -57,7 +57,7 @@
   \node[th small] at (7.45,-0.98) {n quantum bits, and any reversible step it likes between ticks};
   % the pair: one half in each
   \thline[th red,dash pattern=on 3pt off 2pt,line width=0.9pt]{(0.74,0.9) .. controls (1.4,3.9) and (4.3,3.8) .. (5.06,0.71)}
-  \node[th redlabel,align=center] at (2.9,3.72) {one pair,\\made to agree};
+  \node[th redlabel,align=center] at (2.9,3.72) {the original\\pair};
   % the noise, on every bit, every tick
   \foreach \x in {5.35,6.1,6.85,9.0,9.75}{%
     \draw[th pen,line width=0.55pt,decorate,decoration={snake,amplitude=0.55mm,segment length=1.9mm,post length=1.4mm},-{Stealth[length=1.8mm,width=1.4mm]}] (\x,3.05) -- (\x,2.12);}
@@ -68,6 +68,6 @@
   \node[th small,anchor=south] at (11.95,1.68) {no fresh bit};
   \thline[th pen,line width=0.6pt,-{Stealth[length=2mm,width=1.6mm]}]{(11.25,0.78) -- (12.5,0.78)}
   \draw[th pen,line width=0.9pt] (11.7,0.62) -- (11.98,0.94) (11.7,0.94) -- (11.98,0.62);
-  \node[th small,anchor=north] at (11.95,0.6) {nothing read};
+  \node[th small,anchor=north] at (11.95,0.6) {no reading yet};
 \end{tikzpicture}
 \end{thfigure}

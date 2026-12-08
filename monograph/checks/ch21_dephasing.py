@@ -109,5 +109,21 @@ for pn, pd in ((1, 100), (1, 10), (1, 4), (3, 5)):
                 enough_sheets = a >= rate * T - (n + 1)
                 if under_the_ceiling != enough_sheets: fails.append(('4 count', p, n, a, T))
 if 1 / (4 * Fraction(1, 100) * Fraction(99, 100) / Fraction(98, 100) ** 2) != Fraction(2401, 99): fails.append('4 rate')
+# Three independent two-coin shakes, with a sign flip only on double heads.
+flip_counts = {}
+washed_trials = 0
+for gates in product((0, 1), repeat=3):
+    for signs in product((0, 1), repeat=3):
+        flips = tuple(gate * sign for gate, sign in zip(gates, signs))
+        flip_counts[flips] = flip_counts.get(flips, 0) + 1
+        if all(gates):
+            washed_trials += 1
+for flips, count in flip_counts.items():
+    hits = sum(flips)
+    if Fraction(count, 64) != Fraction(1, 4)**hits * Fraction(3, 4)**(3 - hits):
+        fails.append(('two-coin noise', flips))
+washed_weight = Fraction(washed_trials, 64)
+if washed_weight != Fraction(1, 8) or 1 - washed_weight / 2 != Fraction(15, 16):
+    fails.append('three-bit pair-test ceiling')
 print('failures:', len(fails))
 for f_ in fails[:10]: print(f_)
