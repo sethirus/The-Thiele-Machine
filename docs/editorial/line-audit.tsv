@@ -3191,171 +3191,171 @@ page	line	decision	reading	revision	original
 112	6	revise	“Pressed stamp” doesn't yet explain what had to precede the press.	Ask explicitly what the person with the stamp had to do to earn the mark.	through the right window. What does a pressed stamp actually tell you? Anybody
 112	7	retain	Anybody can put CHECKED on a whiteboard. The mundane act provides the next counterexample.		can write “CHECKED” on a whiteboard. What would make the stamp mean the list
 112	8	retain	What would make CHECKED evidence of an actual check is a direct question for the next chapter.		was checked? That’s the next chapter.
-113	1	pending			CHAPTER 8
-113	2	pending			Established
-113	3	pending			The last chapter ended at a whiteboard. Give a worker a whiteboard and a pen, and
-113	4	pending			ask for an answer with a line underneath that says “CHECKED = YES.” The worker
-113	5	pending			can write both. So can somebody who copied the answer and checked nothing. The
-113	6	pending			extra line tells you nothing about which one happened.
-113	7	pending			Give the worker’s pen to the copier. Can the copier write that line too? Then the
-113	8	pending			interesting thing to change is what has to happen before the pen will write it.
-113	9	pending			8.1 Two computers that end up the same
-113	10	pending			Put two computers on a table and hand each one the same list of a thousand
-113	11	pending			numbers.
-113	12	pending			The first one sorts it. It compares, swaps, walks the list again and again until
-113	13	pending			nothing is out of order. Then it does one more thing: it walks the whole list front to
-113	14	pending			back and checks that every number is no bigger than the one after it. That check
-113	15	pending			could have failed. It passes. Then the computer tidies up after itself, wipes its scratch
-113	16	pending			work, and leaves the sorted list in memory. (That check is about order. Whether the
-113	17	pending			list still holds your thousand numbers and no others is a second question, and it
-113	18	pending			would take a second check.)
-113	19	pending			The second computer never looks at your list. Somebody typed the sorted version
-113	20	pending			in earlier, the same thousand numbers in the same order, and it puts them in memory.
-113	21	pending			Now wait until both are done and read what’s left: the list, the working registers,
-113	22	pending			where each one is in its program. Arrange for both to stop at the same point in
-113	23	pending			the same program and clear their scratch work, and all of that can agree. The first
-113	24	pending			compared the numbers and checked their order. The second loaded the answer and
-113	25	pending			did neither. Wheel the boxes out, swap them, and bring them back. From what’s
-113	26	pending			left, neither of us can tell which run happened.
-113	27	pending			On two real computers, the room, the heat, a clock or a saved log might still
-113	28	pending			carry evidence. And an ordinary computer can keep a “checked” flag or a log, as
-113	29	pending			long as its program leaves them alone. These two were set up so the difference got
-113	30	pending			wiped from what you can read. That choice, and what it stops the next reader from
-113	31	pending			answering, is the example.
-113	32	pending			113
-114	1	pending			114   8 Established
-114	2	pending			Who cares? Anybody who’s been handed a sheet that says “all tests passed.”
-114	3	pending			Anybody who’s looked at an inspection sticker on a windshield: the sticker looks the
-114	4	pending			same whether somebody checked the brakes or somebody sold the sticker. An audit,
-114	5	pending			a proof, a ledger, an AI that sounds very sure of itself: each one is a pile of bits that
-114	6	pending			could have come out of either computer, and the question that matters is the one
-114	7	pending			the bits can’t answer. Did something establish this, or did it just print it? I’ll come
-114	8	pending			back to every one of those at the end of this chapter and say which ones this book
-114	9	pending			actually helps with, and it’s fewer than you’d hope.
-114	10	pending			8.2 Look harder
-114	11	pending			What would we see if we could walk inside both computers while they ran? So
-114	12	pending			make the computers as easy to look at as computers get. Scale them up to the size
-114	13	pending			of a warehouse, every wire a lamp that’s lit or dark, every switch something you can
-114	14	pending			walk up to and touch. Nothing is hidden in a chip too small to see. Put them side by
-114	15	pending			side and walk the floor.
-114	16	pending			While they run, you’d see the difference: one has a whole wing lighting up,
-114	17	pending			comparing and swapping, and the other just copies. But they finish, and the
-114	18	pending			comparing wing goes dark. Walk the floor now and look at every lamp. The sorted
-114	19	pending			list is spelled out in lit and dark lamps in both, the same pattern, and everything
-114	20	pending			else is dark in both, because both cleaned up.
-114	21	pending			There’s no lamp anywhere that says “a check ran here and passed.” It isn’t hidden,
-114	22	pending			and it isn’t scrambled. It just isn’t there. Looking harder doesn’t help, because the
-114	23	pending			problem was never that you couldn’t see enough. Nothing was kept.
-114	24	pending			8.3 So keep the trace
-114	25	pending			Then don’t let the run go. Keep the trace: every comparison, every swap, the check
-114	26	pending			and its answer, written down as it happens. Wheel the computers out and back,
-114	27	pending			read the traces, and you’ll know which one sorted.
-114	28	pending			It’s the right instinct, and it gets most of the way. But it has three problems.
-114	29	pending			First, a trace is bits, and bits can be typed in. Whoever typed the sorted list into
-114	30	pending			the second computer can type a trace in too: “compared, swapped, checked, passed,”
-114	31	pending			a few thousand lines of it, every one of them believable. A trace a program writes is
-114	32	pending			something the program produced. Keeping it doesn’t answer the question. It moves
-114	33	pending			it: did something establish this trace, or did it just print it?
-114	34	pending			Second, the way out of that is to take the pen away from the program. Don’t let
-114	35	pending			the program write its own trace. Have something underneath it write the trace, one
-114	36	pending			step at a time, as the steps actually happen, so nothing a program does can add a
-114	37	pending			line that didn’t happen or erase one that did. Airplanes do a version of this. Flight
-115	1	pending			8.3 So keep the trace   115
-115	2	pending			recorders go back to a prototype David Warren built in Melbourne in the 1950s; he
-115	3	pending			was an Australian scientist at the Aeronautical Research Laboratories, working on
-115	4	pending			fuels, and after a string of unexplained airliner crashes he wanted a box that would
-115	5	pending			hold the instrument readings and the voices in the cockpit for whoever came looking
-115	6	pending			afterwards. I know his story from museum and encyclopedia accounts, not his own
-115	7	pending			report. What comes out of a recorder is evidence of what its channels carried, as
-115	8	pending			long as the recorder and its sensors worked. A recorded reading can still be wrong
-115	9	pending			about the airplane. The recorder has the right shape, though, and that shape isn’t
-115	10	pending			mine. In computer security it’s called a reference monitor, and I’ll come back to it.
-115	11	pending			Third, you can’t keep everything. If every tick of a run can go either of two ways,
-115	12	pending			then after n ticks there are 2 to the n possible histories, and a fixed number of bits
-115	13	pending			eventually can’t tell them all apart. Flight recorders make a practical choice here: a
-115	14	pending			voice recorder loops, replacing the oldest sound when it’s full. Thirty minutes, two
-115	15	pending			hours, twenty-five hours: the window depends on the aircraft and the rule, and the
-115	16	pending			FAA’s 2026 rule stretches it to twenty-five hours for certain new aircraft. Whatever
-115	17	pending			the length, it’s a window.
-115	18	pending			Suppose the warehouse keeps a short fingerprint of its notebook. At each new
-115	19	pending			line it takes the old fingerprint and the new line together and works out a new
-115	20	pending			fingerprint. That’s a hash chain. Haber and Stornetta used the idea for timestamps,
-115	21	pending			Bruce Schneier and John Kelsey for audit logs, and a security chip in many computers
-115	22	pending			does something similar with its measurements.
-115	23	pending			Now somebody asks what was on line seven. Hand them the fingerprint. Where
-115	24	pending			would they read that line? Give them the notebook as well and they have a different
-115	25	pending			job they can actually do. Start from the beginning, work out the fingerprint again,
-115	26	pending			and see whether it matches. Trust in that check depends on how hard it would be
-115	27	pending			for somebody to find two different notebooks that match.
-115	28	pending			Why must some pair match? Suppose your fingerprint had just two bits. Write
-115	29	pending			out its whole stock of labels: 00, 01, 10, 11. Hand out labels to five different
-115	30	pending			notebooks. Somebody gets a label that’s been used. More bits put that day off. A
-115	31	pending			fixed number of bits still runs out.
-115	32	pending			Moni Naor and Guy Rothblum proved a sharper count for a file that somebody
-115	33	pending			else stores for you. Against an opponent with unlimited computing, multiply the size
-115	34	pending			of your fingerprint by the number of bits you read. Their bound says that product
-115	35	pending			has to grow at least in proportion to the file. Beating it even slightly against a weaker
-115	36	pending			opponent takes an assumption about how hard a search is. That’s the distinction the
-115	37	pending			warehouse needs. A few dozen bytes can bind you to a history you already have a
-115	38	pending			copy of. Try using them to read back the missing seventh line.
-115	39	pending			So the real question was never “save everything.” It’s: what’s the smallest thing
-115	40	pending			worth keeping for good, and what does keeping it take? Not every comparison
-115	41	pending			the sort made. Just the one fact that a check of this very claim passed and the
-116	1	pending			116   8 Established
-116	2	pending			question got closed. And keeping even that one fact for good takes something, on
-116	3	pending			every machine with a next state for every state: two arrows meeting, or fresh paper
-116	4	pending			forever. That’s chapters one and two.
-116	5	pending			So it was never true that computers can’t keep records. They keep records all
-116	6	pending			day. What nothing in an ordinary computer’s rules does is make a record paid for,
-116	7	pending			permanent, and earned. Those come in at different places. Paid for is the toll.
-116	8	pending			Permanent is in the definition: a Thiele machine’s settled answer never goes back.
-116	9	pending			Earned, meaning a check of this very claim passed first, isn’t in the definition at all.
-116	10	pending			It’s what this chapter adds.
-116	11	pending			a check                                  the record
-116	12	pending			says no    says yes
-116	13	pending			raised        established
-116	14	pending			passed, then
-116	15	pending			this list
-116	16	pending			no                             yes
-116	17	pending			EARNED                                                   PERMANENT
-116	18	pending			the toll, paid at the raise
-116	19	pending			PA I D F O R
-116	20	pending			Follow the tick back to the check. What did the check look at? A passing check on somebody else’s list
-116	21	pending			wouldn’t earn this list its tick.
-116	22	pending			8.4 More boxes to tick
-116	23	pending			Go back to the sorter. It checked the order of the list. Did it also check that none of
-116	24	pending			the numbers went missing? The list can be the same whether that second check ran
-116	25	pending			or not. One lamp saying “checked” won’t tell you which work was done.
-116	26	pending			So put a sheet beside the scratch work, with a box for each check you care about:
-116	27	pending			one for order, one for “nothing missing,” and so on. When you come back you want
-116	28	pending			to know which boxes got ticked.
-116	29	pending			How much room does that take? Say four checks would pass on this list, and
-116	30	pending			each one can be run or skipped. That’s two choices, four times over, so sixteen
-116	31	pending			different sheets, all sitting behind the same list. Two of them that differ on even one
-116	32	pending			box can’t be the same state of the machine, because asking about that box would
-116	33	pending			need two answers. So the machine needs room for all sixteen behind that one list. In
-116	34	pending			general it’s two to the number of checks that would pass on a list, added up over all
-116	35	pending			the lists. That much is what I proved a machine needs, and it’s enough: a machine
-116	36	pending			that keeps the list and the sheet, clears the sheet whenever a new list is written, and
-116	37	pending			ticks a box only when its check passes uses that much and no more.
-117	1	pending			8.5 Computed, stored, established   117
-117	2	pending			Look at one small piece of it, because the arrows meet there too. Take a list that’s
-117	3	pending			true or false, and one check, and there are three states: false; true and unchecked;
-117	4	pending			true and checked. The check takes “true and unchecked” to “true and checked,” and
-117	5	pending			leaves “true and checked” where it is. Two arrows, one landing place, right above
-117	6	pending			the same list.
-117	7	pending			Now say you keep the old sheets when the list gets wiped and reused, like carbon
-117	8	pending			copies filed before each sheet goes in the bin. On each of n rounds you can choose
-117	9	pending			to check or not, and every round comes back to the same final list. Then you can ask
-117	10	pending			about any round you like: was that one checked? Two histories that disagree on any
-117	11	pending			round need two different states, however alike the final list looks, so that’s 2 to the
-117	12	pending			n states for n rounds. Keep asking for one more round, with the same freedom and
-117	13	pending			the right to ask about every one, and no finite amount of room is enough. That’s
-117	14	pending			where the endless paper comes from here. It doesn’t come from keeping one answer,
-117	15	pending			which a merge can keep in two states. It comes from keeping a file of answers that
-117	16	pending			never stops growing.
-117	17	pending			Ask the file a smaller question, “was anything ever checked?”, and it becomes a
-117	18	pending			single box that only goes up. That’s the kind of record a Thiele machine keeps.
+113	1	retain	The chapter number gives the whiteboard experiment a fresh start.		CHAPTER 8
+113	2	retain	Established is the word whose price and meaning the next pages actually investigate.		Established
+113	3	revise	The whiteboard appears twice before there is anything for the reader to write.	Have the reader pick up the pen and write the three familiar numbers.	The last chapter ended at a whiteboard. Give a worker a whiteboard and a pen, and
+113	4	revise	An unnamed answer hides which check might plausibly have taken place.	Use 1, 3, 4 with CHECKED directly underneath.	ask for an answer with a line underneath that says “CHECKED = YES.” The worker
+113	5	revise	The copier's ability to make the same marks is the useful puzzle.	Put the same pen in the narrator's hand and let him write without comparing any pair.	can write both. So can somebody who copied the answer and checked nothing. The
+113	6	retain	Identical visible claims cannot by themselves certify the difference between the two histories.		extra line tells you nothing about which one happened.
+113	7	revise	Passing the pen around again repeats a test I've already done.	Ask how a pen would have to work for the writing privilege to depend on the check.	Give the worker’s pen to the copier. Can the copier write that line too? Then the
+113	8	revise	The physical pen has no such mechanism yet, so I need the next experiment's conditions.	Allow the late reader access to everything the machine kept.	interesting thing to change is what has to happen before the pen will write it.
+113	9	retain	The two computers heading names the collision between distinct histories and matching endings.		8.1 Two computers that end up the same
+113	10	revise	Giving two computers a list doesn't specify how they could finish in the same complete state.	Give both the same two-job program and matching access to a prewritten answer.	Put two computers on a table and hand each one the same list of a thousand
+113	11	retain	Keep the thousand numbers as the full-sized example, with three to work by hand.		numbers.
+113	12	revise	“Compares, swaps, walks” is difficult to picture without an actual comparison.	Follow the 4 past the 1 and then the 3.	The first one sorts it. It compares, swaps, walks the list again and again until
+113	13	revise	The separate checking pass must be distinguishable from all the movements that did the sort.	Give the finished row to a separate instruction whose only job is to check.	nothing is out of order. Then it does one more thing: it walks the whole list front to
+113	14	retain	No neighboring pair may decrease. This permits equal values as it should.		back and checks that every number is no bigger than the one after it. That check
+113	15	revise	“Could have failed” might mean the sorter actually malfunctioned on the stated trial.	Try 1, 4, 3 on the checker itself, then return to the passing trial.	could have failed. It passes. Then the computer tidies up after itself, wipes its scratch
+113	16	revise	The aside is a second whole question that deserves its own example.	Hand the order checker 1, 1, 1 and see that yes is the right answer to its limited question.	work, and leaves the sorted list in memory. (That check is about order. Whether the
+113	17	retain	Whether the original entries and their multiplicities survived is independent of order.		list still holds your thousand numbers and no others is a second question, and it
+113	18	retain	Preserve the need for another check before claiming that all the supplied numbers survived.		would take a second check.)
+113	19	retain	The copier can load a prepared output without reading the input list.		The second computer never looks at your list. Somebody typed the sorted version
+113	20	revise	The earlier storage of the answer might itself leave a difference between the two machines.	Put the same prepared answer on both.	in earlier, the same thousand numbers in the same order, and it puts them in memory.
+113	21	revise	Working registers are extra places to inspect, not an obvious term for a first-time reader.	Have both clear the temporary storage, selection switch and check result explicitly.	Now wait until both are done and read what’s left: the list, the working registers,
+113	22	retain	Stopping at the same location in one common program rules out a giveaway in the instruction position.		where each one is in its program. Arrange for both to stop at the same point in
+113	23	retain	The machines can have the same ending when all the temporary differences have been cleared.		the same program and clear their scratch work, and all of that can agree. The first
+113	24	retain	One run checked the list while the other only loaded the precomputed answer.		compared the numbers and checked their order. The second loaded the answer and
+113	25	revise	Wheeling two boxes around raises questions about labels and dents unrelated to their machine states.	Invite inspection of the output, cleared storage and identical stopping point instead.	did neither. Wheel the boxes out, swap them, and bring them back. From what’s
+113	26	retain	That ending alone leaves the act of checking undecidable for the late reader.		left, neither of us can tell which run happened.
+113	27	retain	Real equipment can leave physical traces outside the modeled state.		On two real computers, the room, the heat, a clock or a saved log might still
+113	28	retain	An ordinary computer is free to retain a checked flag or a log. Keep this important capability.		carry evidence. And an ordinary computer can keep a “checked” flag or a log, as
+113	29	retain	The missing evidence is a deliberate feature of the two runs in this example.		long as its program leaves them alone. These two were set up so the difference got
+113	30	revise	“That choice” is vague after the list of other evidence.	Say these two computers were built to test what can be recovered from their particular endings.	wiped from what you can read. That choice, and what it stops the next reader from
+113	31	retain	Keep the final distinction between a check that really ran and an ending that cannot identify it.		answering, is the example.
+113	32	retain	The printed folio identifies the original opening leaf.		113
+114	1	retain	The running header returns to the chapter's proposed meaning of established.		114   8 Established
+114	2	revise	“Who cares?” sounds like a challenge when taking a result sheet on trust is a familiar experience.	Ask the reader whether they've received an all-tests-passed report.	Who cares? Anybody who’s been handed a sheet that says “all tests passed.”
+114	3	retain	An inspection sticker brings the problem out of the computer and onto something recognizable.		Anybody who’s looked at an inspection sticker on a windshield: the sticker looks the
+114	4	revise	The hypothetical sale of a sticker is secondary to what I can find out about the brakes.	Ask who actually performed the inspection.	same whether somebody checked the brakes or somebody sold the sticker. An audit,
+114	5	revise	Calling every proof, ledger and confident answer a pile of bits treats different evidence as interchangeable.	Present them as further cases in which to ask what the ending shows.	a proof, a ledger, an AI that sounds very sure of itself: each one is a pile of bits that
+114	6	retain	The two computers can produce identical words with different histories.		could have come out of either computer, and the question that matters is the one
+114	7	retain	The question is whether merely printing the statement was sufficient to put it there.		the bits can’t answer. Did something establish this, or did it just print it? I’ll come
+114	8	retain	Preserve the promise to return to these everyday cases later in the chapter.		back to every one of those at the end of this chapter and say which ones this book
+114	9	revise	“Fewer than you'd hope” presumes what I was hoping for.	Let the examples later establish the reach of the book's result.	actually helps with, and it’s fewer than you’d hope.
+114	10	retain	The heading gives voice to the reader who suspects more careful inspection might help.		8.2 Look harder
+114	11	revise	I can't walk into the computer that was on the table a paragraph ago.	Identify the warehouse explicitly as a larger model with lights visible from an aisle.	What would we see if we could walk inside both computers while they ran? So
+114	12	revise	“Scale them up” leaves the reader to decide how a hidden bit becomes a visible object.	Give each piece of storage a lamp and name the two values it can show.	make the computers as easy to look at as computers get. Scale them up to the size
+114	13	retain	Warehouse-sized displays put the reader where both the progress and the final arrangement can be observed.		of a warehouse, every wire a lamp that’s lit or dark, every switch something you can
+114	14	revise	Touching switches might itself alter the run under investigation.	Put lamps by the working parts so I can watch while leaving their state intact.	walk up to and touch. Nothing is hidden in a chip too small to see. Put them side by
+114	15	retain	Walking the floor after the machines finish is a meaningful new observation time.		side and walk the floor.
+114	16	retain	While the programs run the two activities can genuinely look different.		While they run, you’d see the difference: one has a whole wing lighting up,
+114	17	retain	One branch compares and swaps while the other copies, despite the eventual agreement.		comparing and swapping, and the other just copies. But they finish, and the
+114	18	revise	“Walk the floor now” can imply a later reader also saw everything that happened earlier.	Make the second visitor wait outside until both programs stop.	comparing wing goes dark. Walk the floor now and look at every lamp. The sorted
+114	19	retain	The output lamps show matching patterns for the sorted list in both rooms.		list is spelled out in lit and dark lamps in both, the same pattern, and everything
+114	20	revise	“Everything else is dark” need not hold for shared instructions, stopping positions or the prepared answer.	Inspect cleared scratch lamps and identical program positions without requiring every other lamp to be off.	else is dark in both, because both cleaned up.
+114	21	retain	Nothing identifies a dedicated record of the earlier successful check in either ending.		There’s no lamp anywhere that says “a check ran here and passed.” It isn’t hidden,
+114	22	revise	The list of ways evidence could be hidden eases no actual inference for the reader.	Ask which lamp had a job requiring it to remain on after a successful check.	and it isn’t scrambled. It just isn’t there. Looking harder doesn’t help, because the
+114	23	revise	“Nothing was kept” overlooks the stored list itself.	State exactly which observable difference lacked a place to stay for the later visitor.	problem was never that you couldn’t see enough. Nothing was kept.
+114	24	retain	Keeping a trace is the natural next response to taking the history away.		8.3 So keep the trace
+114	25	revise	“Every comparison” deserves an example of what the operator would actually write.	Begin the notebook with compared 4 and 1, swapped them, then compare 4 and 3.	Then don’t let the run go. Keep the trace: every comparison, every swap, the check
+114	26	retain	Recording as each step happens is the essential condition behind a faithful trace.		and its answer, written down as it happens. Wheel the computers out and back,
+114	27	revise	Claiming that reading the traces settles which run occurred assumes the writer already deserves trust.	Let the late visitor receive a notebook and investigate who could write it.	read the traces, and you’ll know which one sorted.
+114	28	revise	“Three problems” is clearer as three jobs the writer has to do.	Ask who held the pen, who else might hold it, and how much room its notebook has.	It’s the right instinct, and it gets most of the way. But it has three problems.
+114	29	retain	Printed traces themselves can be copied; this is the first problem.		First, a trace is bits, and bits can be typed in. Whoever typed the sorted list into
+114	30	retain	Someone loading a prepared answer can also load a prepared account of sorting.		the second computer can type a trace in too: “compared, swapped, checked, passed,”
+114	31	revise	A large number of plausible lines doesn’t distinguish a replayed script from an observation.	Have the reader actually get to the copied “check passed” without settling who wrote it.	a few thousand lines of it, every one of them believable. A trace a program writes is
+114	32	retain	Having a file from the program makes its contents available but does not attest to its origin.		something the program produced. Keeping it doesn’t answer the question. It moves
+114	33	retain	Whether the trace itself was earned is the next trust question.		it: did something establish this trace, or did it just print it?
+114	34	retain	Giving the pen to a separate recorder changes which evidence the application can manufacture.		Second, the way out of that is to take the pen away from the program. Don’t let
+114	35	revise	“Something underneath” gives me no identifiable witness to the steps.	Place a recorder beside the machine and specify what it can observe and write.	the program write its own trace. Have something underneath it write the trace, one
+114	36	retain	The writer must see all relevant operations and be able to preserve their entries against additions or erasure.		step at a time, as the steps actually happen, so nothing a program does can add a
+114	37	revise	“Airplanes do a version” could suggest a flight recorder enforces its own view of what an aircraft did.	Use Warren for observations and explicitly distinguish recording from enforcing an operation check.	line that didn’t happen or erase one that did. Airplanes do a version of this. Flight
+115	1	retain	The trace heading keeps the aviation story attached to the question about evidence.		8.3 So keep the trace   115
+115	2	retain	The Melbourne prototype and its decade belong with the person who built it.		recorders go back to a prototype David Warren built in Melbourne in the 1950s; he
+115	3	retain	Warren's work as an Australian laboratory scientist introduces him as a person with a job.		was an Australian scientist at the Aeronautical Research Laboratories, working on
+115	4	retain	The unexplained crashes give his idea a reason for existing.		fuels, and after a string of unexplained airliner crashes he wanted a box that would
+115	5	retain	Voices and instrument readings are distinct channels an investigator could recover.		hold the instrument readings and the voices in the cockpit for whoever came looking
+115	6	retain	The author learned this from museum and encyclopedia accounts, a source limit worth retaining.		afterwards. I know his story from museum and encyclopedia accounts, not his own
+115	7	retain	What a recording documents most immediately is what its channel received.		report. What comes out of a recorder is evidence of what its channels carried, as
+115	8	retain	Even accurate recording can preserve a faulty measurement.		long as the recorder and its sensors worked. A recorded reading can still be wrong
+115	9	revise	“Has the right shape” hides which part of the example belongs to the next idea.	Ask which instrument fed the channel and whether it was working.	about the airplane. The recorder has the right shape, though, and that shape isn’t
+115	10	revise	Identifying a flight recorder itself as a reference monitor confuses recording with enforcing access.	Introduce a reference monitor separately as a protected check every relevant operation must pass.	mine. In computer security it’s called a reference monitor, and I’ll come back to it.
+115	11	revise	“You can't keep everything” lacks its crucial qualifier of fixed finite room and unbounded histories.	Give the notebook a capacity question and allow either independent choice at every tick.	Third, you can’t keep everything. If every tick of a run can go either of two ways,
+115	12	revise	The general power of two comes too fast without a counting argument.	Double from two to four to eight by appending either event to each earlier account.	then after n ticks there are 2 to the n possible histories, and a fixed number of bits
+115	13	retain	With fixed finite labels, enough binary choices force two histories to share a label.		eventually can’t tell them all apart. Flight recorders make a practical choice here: a
+115	14	retain	Replacing older cockpit audio with newer audio is a real example of finite room.		voice recorder loops, replacing the oldest sound when it’s full. Thirty minutes, two
+115	15	retain	The differing time windows depend on the particular aircraft and regulation.		hours, twenty-five hours: the window depends on the aircraft and the rule, and the
+115	16	revise	FAA appears unexplained for a reader outside the United States.	Spell out Federal Aviation Administration when giving the 2026 rule's restricted scope.	FAA’s 2026 rule stretches it to twenty-five hours for certain new aircraft. Whatever
+115	17	revise	“It’s a window” needs to say what question a reader is now unable to answer.	Note that an earlier conversation may fall outside every such finite span.	the length, it’s a window.
+115	18	retain	The warehouse notebook gives a concrete object to summarize with a fingerprint.		Suppose the warehouse keeps a short fingerprint of its notebook. At each new
+115	19	revise	Computing a new fingerprint recursively requires an agreed starting value too.	Supply the initial label before feeding in the first line.	line it takes the old fingerprint and the new line together and works out a new
+115	20	revise	Haber and Stornetta's names and “timestamps” land before the reader knows why they enter.	Give their first names and explain the link to dating documents.	fingerprint. That’s a hash chain. Haber and Stornetta used the idea for timestamps,
+115	21	retain	Schneier and Kelsey enter for recordkeeping, and a security chip offers another use of accumulated observations.		Bruce Schneier and John Kelsey for audit logs, and a security chip in many computers
+115	22	retain	Successive measurements can update a saved value much as entries update a fingerprint.		does something similar with its measurements.
+115	23	retain	Line seven is a specific piece of writing whose recovery we can test.		Now somebody asks what was on line seven. Hand them the fingerprint. Where
+115	24	retain	Supplying the proposed notebook changes decoding into checking a candidate.		would they read that line? Give them the notebook as well and they have a different
+115	25	retain	Recalculation has to begin from the same agreed initial label and use entries in order.		job they can actually do. Start from the beginning, work out the fingerprint again,
+115	26	revise	“See whether it matches” leaves the force of a mismatch unstated.	Establish that a mismatch rules out the candidate before discussing what a match can support.	and see whether it matches. Trust in that check depends on how hard it would be
+115	27	retain	Different notebooks can match, so trust in agreement involves a computational assumption.		for somebody to find two different notebooks that match.
+115	28	retain	Two bits make the complete set of labels small enough to write down.		Why must some pair match? Suppose your fingerprint had just two bits. Write
+115	29	retain	All four labels against five different notebooks demonstrate the point without notation.		out its whole stock of labels: 00, 01, 10, 11. Hand out labels to five different
+115	30	retain	At least one label must be reused. The reader can try to assign all five.		notebooks. Somebody gets a label that’s been used. More bits put that day off. A
+115	31	retain	Adding bits delays the collision but leaves only finitely many labels at fixed width.		fixed number of bits still runs out.
+115	32	retain	Naor and Rothblum enter for a related problem about checking a file held by someone else.		Moni Naor and Guy Rothblum proved a sharper count for a file that somebody
+115	33	revise	“Opponent” arrives before the reader knows what the checker can keep and read.	Give the checker trusted local memory and the ability to inspect parts of the stored file.	else stores for you. Against an opponent with unlimited computing, multiply the size
+115	34	revise	Calling all trusted memory a fingerprint unnecessarily narrows the lower bound.	Multiply the trusted-memory size by the number of bits read in the checking model.	of your fingerprint by the number of bits you read. Their bound says that product
+115	35	retain	Against unlimited computation the product lower bound grows proportionally to file size.		has to grow at least in proportion to the file. Beating it even slightly against a weaker
+115	36	retain	Using a limited adversary to beat the bound introduces a hardness assumption.		opponent takes an assumption about how hard a search is. That’s the distinction the
+115	37	revise	A short fixed label binds a history only under a computational condition. The warehouse metaphor alone does not tell me what I can do with it.	Keep the assumption and ask the reader to check an actual candidate notebook.	warehouse needs. A few dozen bytes can bind you to a history you already have a
+115	38	retain	Reading the missing seventh line is a concrete task the fingerprint alone cannot guarantee.		copy of. Try using them to read back the missing seventh line.
+115	39	revise	The question about saving everything needs to refer back to an action we performed.	Ask which of the warehouse observations the next reader actually needs.	So the real question was never “save everything.” It’s: what’s the smallest thing
+115	40	revise	“Every comparison” can be made tangible with the three-number example.	Recall the 4 passing two neighbors and give the reader permission to discard that detail.	worth keeping for good, and what does keeping it take? Not every comparison
+115	41	retain	The lasting fact concerns the successful test on this particular list.		the sort made. Just the one fact that a check of this very claim passed and the
+116	1	retain	The running chapter title stays over the conclusion to the counting argument.		116   8 Established
+116	2	revise	“Takes something” is too easy to hear as a law about energy or an assumed price.	Work the finite-room argument for the actual first rise.	question got closed. And keeping even that one fact for good takes something, on
+116	3	revise	“Two arrows meeting” needs the reader to see why a no could never return on a lossless finite orbit.	Reapply the same instruction and show that a finite rearrangement would bring the starting no back.	every machine with a next state for every state: two arrows meeting, or fresh paper
+116	4	revise	Merely naming chapters one and two asks the reader to supply the central inference.	Bring the contradiction to a lasting yes onto this page.	forever. That’s chapters one and two.
+116	5	retain	An ordinary computer already records things. Keep that as a starting fact.		So it was never true that computers can’t keep records. They keep records all
+116	6	revise	“Nothing in ... rules” risks denying what an ordinary machine can explicitly be programmed to keep.	Separate the questions about what this model prices, preserves and requires.	day. What nothing in an ordinary computer’s rules does is make a record paid for,
+116	7	retain	The price belongs to the declared toll and must be distinguished from the record's truth.		permanent, and earned. Those come in at different places. Paid for is the toll.
+116	8	retain	Persistence ranges over all permitted later moves.		Permanent is in the definition: a Thiele machine’s settled answer never goes back.
+116	9	retain	The extra check has to concern this claim, not merely some successful check in the past.		Earned, meaning a check of this very claim passed first, isn’t in the definition at all.
+116	10	retain	Earning the mark is the new requirement this chapter adds.		It’s what this chapter adds.
+116	11	retain	The drawing names the test at left and the resulting record at right.		a check                                  the record
+116	12	retain	Two regions separate failing lists from ones the check accepts.		says no    says yes
+116	13	retain	Raised labels the operation; established names the resulting marked condition.		raised        established
+116	14	retain	Passed, then gives the dotted path a temporal order.		passed, then
+116	15	retain	The dot for this list matters because another passing input is insufficient evidence.		this list
+116	16	retain	No and yes sit under the pre- and post-rise record states.		no                             yes
+116	17	retain	EARNED beneath the test and PERMANENT beneath the loop identify distinct features.		EARNED                                                   PERMANENT
+116	18	retain	The small bars attach the declared toll to the actual rise.		the toll, paid at the raise
+116	19	retain	Spaced capitals on PAID FOR are lettering in the figure and identify the fee.		PA I D F O R
+116	20	revise	Following a tick back sends me against the arrow before I know what the dots stand for.	Start at this list, look at its test region and follow the dotted path forward.	Follow the tick back to the check. What did the check look at? A passing check on somebody else’s list
+116	21	revise	Paying and staying marked also appear here; the original caption left those signs unused.	Point out the bars under the rise and ask the reader to locate the later move from yes.	wouldn’t earn this list its tick.
+116	22	retain	More boxes to tick extends one recorded check to several distinct reported results.		8.4 More boxes to tick
+116	23	retain	Order is one question about a list, and preservation of the entries is another.		Go back to the sorter. It checked the order of the list. Did it also check that none of
+116	24	revise	“None missing” might still permit extra copies or extra entries.	Ask for every original number with the right multiplicity.	the numbers went missing? The list can be the same whether that second check ran
+116	25	retain	One undifferentiated check indicator cannot say which tests actually succeeded.		or not. One lamp saying “checked” won’t tell you which work was done.
+116	26	retain	One square per claim gives each check its own place on the slip.		So put a sheet beside the scratch work, with a box for each check you care about:
+116	27	retain	The slip has to accompany the same list to answer for the late reader.		one for order, one for “nothing missing,” and so on. When you come back you want
+116	28	retain	Which passing tests were run is answered by reading the individual ticks.		to know which boxes got ticked.
+116	29	retain	One particular list must be fixed before counting how many sheets might accompany it.		How much room does that take? Say four checks would pass on this list, and
+116	30	revise	Jumping straight from binary choices to sixteen skips the operation the reader could do by hand.	Double through the first two checks before giving the count for four.	each one can be run or skipped. That’s two choices, four times over, so sixteen
+116	31	retain	Different sheets over one list must disagree on a particular question the reader can ask.		different sheets, all sitting behind the same list. Two of them that differ on even one
+116	32	retain	If both full states matched, answering about that square would require two answers from one state.		box can’t be the same state of the machine, because asking about that box would
+116	33	retain	The lower bound of sixteen applies behind just that one fixed list.		need two answers. So the machine needs room for all sixteen behind that one list. In
+116	34	revise	The general power and sum are easier to reconstruct from the rule for filling slips.	Start with one empty slip, double for each test that can pass, and add across readable lists.	general it’s two to the number of checks that would pass on a list, added up over all
+116	35	retain	A matching upper bound requires a concrete representation as well as the impossibility of doing better.		the lists. That much is what I proved a machine needs, and it’s enough: a machine
+116	36	retain	A new version gets a fresh sheet. Old ticks shouldn't silently certify that new version.		that keeps the list and the sheet, clears the sheet whenever a new list is written, and
+116	37	revise	The exact state count needs reachability, in addition to forbidding ticks on failures.	Show that running exactly the desired passing checks realizes each counted slip.	ticks a box only when its check passes uses that much and no more.
+117	1	retain	The heading at the top of the leaf belongs to the section that follows the example.		8.5 Computed, stored, established   117
+117	2	revise	“A small piece” needs to say which behavior we're trying to see.	Take the smallest list-and-check arrangement that exhibits two moves ending together.	Look at one small piece of it, because the arrows meet there too. Take a list that’s
+117	3	revise	A list itself isn't ordinarily true or false.	Specify two lists, one passing and one failing the one available check.	true or false, and one check, and there are three states: false; true and unchecked;
+117	4	retain	The failing list and the passing list with empty or ticked square give exactly three possible states.		true and checked. The check takes “true and unchecked” to “true and checked,” and
+117	5	retain	Starting from either square on the passing list and checking again gives the same ticked outcome.		leaves “true and checked” where it is. Two arrows, one landing place, right above
+117	6	retain	The entire example happens without changing the list itself.		the same list.
+117	7	revise	“Old sheets ... wiped and reused” blurs whether the version or the paper is being kept.	Give the reader Tuesday's check to ask about after Wednesday's new list arrives.	Now say you keep the old sheets when the list gets wiped and reused, like carbon
+117	8	revise	Carbon copies assume familiarity with an older office practice that the tally doesn't require.	Keep an actual copy of each round's slip.	copies filed before each sheet goes in the bin. On each of n rounds you can choose
+117	9	retain	Each round can independently check or skip even though the same list ends up on display.		to check or not, and every round comes back to the same final list. Then you can ask
+117	10	retain	The ability to ask about any named round is the crucial interface for the file-size claim.		about any round you like: was that one checked? Two histories that disagree on any
+117	11	retain	Two histories differing in even one answer demand two distinct retrievable states.		round need two different states, however alike the final list looks, so that’s 2 to the
+117	12	revise	The expression two to the n is easier after the four actual histories for two rounds.	Spell out both skips, both checks and the two distinct orders of a skip and a check.	n states for n rounds. Keep asking for one more round, with the same freedom and
+117	13	retain	Unlimited independent rounds and access to every answer cannot fit in fixed finite room.		the right to ask about every one, and no finite amount of room is enough. That’s
+117	14	retain	Endless growth depends on this history request. Keep the contrast to a single permanent yes.		where the endless paper comes from here. It doesn’t come from keeping one answer,
+117	15	retain	One tiny record can retain whether any check passed without keeping all the per-round choices.		which a merge can keep in two states. It comes from keeping a file of answers that
+117	16	retain	The growing file of separately accessible answers accounts for the growing room requirement.		never stops growing.
+117	17	revise	“Was anything ever checked?” needs the stipulated pass condition for this example.	Ask whether any check ever passed and let the first lasting tick answer that.	Ask the file a smaller question, “was anything ever checked?”, and it becomes a
+117	18	retain	The one-way record survives without preserving each round's individual sheet.		single box that only goes up. That’s the kind of record a Thiele machine keeps.
 117	19	pending			8.5 Computed, stored, established
 117	20	pending			Take the two lists off the computers and mix them up. Whichever sheet you pick up,
 117	21	pending			you can read the answer. Now try answering three different questions about it.
