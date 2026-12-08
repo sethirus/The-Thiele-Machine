@@ -1,4 +1,4 @@
-\begin{thfigure}{Three readers on one switch agree, and they're one reader three times. Three separate switches can sit any way at all, until something copies one record onto all of them.}
+\begin{thfigure}{Cover the shared switch on the left. Now cover one switch on the right. Which readers can still find out what the record says?}
 \begin{tikzpicture}[x=0.97cm,y=0.97cm]
   % a wall switch at (#1,#2): #3 is 1 for up, 0 for down
   \def\switch#1#2#3{%
@@ -35,7 +35,7 @@
   \switch{1.9}{2.3}{1}
   \eye{0.45}{0.4} \eye{1.9}{0.25} \eye{3.35}{0.4}
   \node[th caps] at (1.9,-0.45) {one switch};
-  \node[th small,align=center,anchor=north] at (1.9,-0.7) {they agree: one reader,\\three times};
+  \node[th small,align=center,anchor=north] at (1.9,-0.7) {three readers,\\one source};
   % ---------------- three switches, set any way at all ----------------
   \begin{scope}[shift={(4.65,0)}]
     \foreach \x/\s in {0.6/1,1.9/0,3.2/1}{%

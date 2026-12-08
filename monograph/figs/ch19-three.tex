@@ -1,4 +1,4 @@
-\begin{thfigure}{Two moves on three states, six steps to price. The list settles five of them. The smooth from once merges and raises nothing, and the list has nothing to say about it.}
+\begin{thfigure}{Follow each small loop back to its start. How many entries on the six-step price list does that settle? Now follow the red arrow from once. Has the reading changed?}
 \begin{tikzpicture}[x=1cm,y=1cm]
   % the three states: blank open, once and twice shut, because they read yes
   \def\states#1{%
@@ -8,10 +8,10 @@
   % a step that changes nothing: a loop under the state at (#1,#2)
   \def\stay#1#2{%
     \thline[th pen,th tip]{(#1+0.22,#2-0.24) .. controls (#1+1.25,#2-1.3) and (#1-1.25,#2-1.3) .. (#1-0.22,#2-0.24)}
-    \node[th small,text=th-faint] at (#1,#2-1.28) {changes nothing: free};}
+    \node[th small,text=th-ink] at (#1,#2-1.28) {changes nothing: free};}
   \foreach \x/\n in {2.8/blank,6.4/once,10.0/twice}{\node[th label] at (\x,3.55) {\n};}
   \thline[th pen,line width=0.6pt]{(5.9,3.92) -- (5.9,4.05) -- (10.5,4.05) -- (10.5,3.92)}
-  \node[th caps] at (8.2,4.3) {these two read yes};
+  \node[th caps,text=th-ink] at (8.2,4.3) {these two read yes};
   % ---------------- the flip ----------------
   \node[th label,anchor=east] at (1.75,2.7) {the flip};
   \thline[th pen,th tip]{(3.15,2.7) -- (6.05,2.7)}

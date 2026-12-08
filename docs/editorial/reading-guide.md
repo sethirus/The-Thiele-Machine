@@ -34,6 +34,8 @@ When sources disagree, let the reader see what each actually says. One writer da
 
 When someone gets only part of the story, make the slip they actually receive. In Chapter 16 one run has an extra closing of the lid. A list with a blank line for that move gives the reader a clue. A list carrying only the tape instructions can be identical on both runs. Work the example again from the slip alone. When checking a shortcut, put the right and wrong answers side by side as well. A reader who can multiply three by five can catch a button returning minus one, even on their first encounter with a cache.
 
+Try the number just either side of a rule's boundary. A full block takes an Ethereum fee of 800 to 900, but this doesn't tell a reader how the rule handles a change smaller than one whole unit. Work the smallest increase and the smallest decrease before trusting the explanation. For a diagram about copies, cover one source with a thumb. Count which people can still read the mark. Count people and pieces of information separately.
+
 ## A decision for every line
 
 Use the fixed 611-page edition at commit `0cff0a61f391d6200d3b2c6305b6426f1da09616`, PDF SHA-256 `ca229fe3782d3d782a387a07057cb1e48379a056c391cb70e16be5c067a3a805`. The cover is page 1. Each row in `line-audit.tsv` quotes one nonblank line from the layout-preserving PDF extraction. Its page and line identify it even when the words repeat. Preserve that original wording as edits move the typeset lines. `visual-audit.tsv` records what the eye sees, including words baked into artwork, marks, panels and deliberately blank leaves. Add a separate entry for each image-only label as it is found.
