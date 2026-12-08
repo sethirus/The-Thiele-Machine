@@ -9738,222 +9738,222 @@ page	line	decision	reading	revision	original
 307	4	retain	At another first repeat the inbound states necessarily differ.		If it’s any other place, look at the two different places you came from. Their arrows
 307	5	retain	On a walk with no repeated place, each tick needs a fresh one.		meet here. And if you can keep walking without a repeat, every tick needs a fresh
 307	6	retain	Fresh place completes the third possibility before choosing a Thiele reading.		place.
-307	7	pending			23.3 Bolting two together
-307	8	pending			Put two Thiele machines side by side: each move is a move of one or the other, and
-307	9	pending			the costs add. Is the pair a Thiele machine? It depends on how you read the pair.
-307	10	pending			Say you read it as “either box is up,” or as “both are.” Then the pair’s reading can
-307	11	pending			only go up when one of the boxes goes up. That move is a move of that machine,
-307	12	pending			and that machine’s toll already charged it, so the pair obeys the toll. Read through
-307	13	pending			“both are,” a run that starts with both down and ends with both up raises each box
-307	14	pending			once, and each raise is charged by its own machine, so the run costs at least two.
-307	15	pending			From a start with one box already up, one raise is enough, so two is a floor only
-307	16	pending			from the clean start.
-307	17	pending			Now read it as “the first is up and the second is down.” That reading comes down
-307	18	pending			the moment the second box goes up, and a Thiele machine’s reading never comes
-307	19	pending			down. The pair is out.
-307	20	pending			“the first is up and
-307	21	pending			“either box is up”                    “both are”                      the second is down”
-307	22	pending			reads yes
-307	23	pending			and                          comes down
-307	24	pending			one more                                 here
-307	25	pending			reads yes
-307	26	pending			one                                  reads yes
-307	27	pending			mark
-307	28	pending			both down                         both down                              both down
-307	29	pending			O N LY G O E S U P                O N LY G O E S U P                  T H E PA I R I S O U T
-307	30	pending			Two machines side by side, each drawn as a cup, and the pair read three ways. The first two readings only
-307	31	pending			ever go up, and the third comes down the moment the second cup turns, so the pair read that way is out.
-307	32	pending			So some readings of a pair keep the toll and some don’t. A reading keeps it if it
-307	33	pending			never comes down and can’t go up without one of the parts going up. That’s enough,
-307	34	pending			and it asks more than the toll does, because a price sits on a move’s name and not
-307	35	pending			on one use of the move.
-308	1	pending			308   23 What’s shown, what’s chosen, what’s argued
-308	2	pending			Charge each part the cheapest way its toll allows, one for a move that raises its
-308	3	pending			own box from some state and nothing for the rest. Then the pair obeys the toll
-308	4	pending			exactly when every move that raises the pair’s reading from some state raises its
-308	5	pending			own box from some state. So a pair’s reading can go up on a step where neither box
-308	6	pending			does and still be paid for, when that same move raises its box from somewhere else.
-308	7	pending			Wiring one machine into another, so that what one holds feeds the other, is a
-308	8	pending			bigger question, and this book has two pieces of it. Wiring can’t get a part out of
-308	9	pending			what it owes. If every step of the whole is carried in a part by that part’s own moves,
-308	10	pending			the part’s reading never comes down on the whole, and a step that raises it is carried
-308	11	pending			by moves that cost at least one.
-308	12	pending			And wiring can make a toll where there wasn’t one. A copier, a cell that takes
-308	13	pending			whatever it’s handed, has nothing to settle by itself, so any price on it obeys the toll,
-308	14	pending			zero included. Feed it from a latch and read the pair as “both are up.” Now the copy
-308	15	pending			is the move that raises a reading that stays. Two states land on one there, and any
-308	16	pending			price that obeys the toll charges the copy at least one. How much a wiring makes its
-308	17	pending			parts owe, for every wiring, this book doesn’t say.
-308	18	pending			Look through a separate window at each loose part, then wire the parts together
-308	19	pending			and look again. Could the wire let you see something that neither loose part could
-308	20	pending			show you? That’s the question that led me to Elie Adam. What chapter seven
-308	21	pending			calls a window, Adam calls a veil, and a veil has generative effects when what
-308	22	pending			comes through it from two systems joined isn’t what you’d get by joining what came
-308	23	pending			through from each. Brendan Fong and David Spivak give the same definition for
-308	24	pending			any map that keeps an order, with an example where an observation is false of each
-308	25	pending			of two systems and true of the two joined. That’s the case a wiring has to watch
-308	26	pending			for, a reading of the whole going up when no part’s did. Neither puts a price on it,
-308	27	pending			and I haven’t found one in print. The side-by-side half is standard, and it’s in their
-308	28	pending			book too. Its rule for combining two ordered things is that if each part is at or above
-308	29	pending			where it was, so is the pair, and “either” and “both” are combinations of that kind.
-308	30	pending			23.4 In a line and side by side
-308	31	pending			This book now has two ways to put machines together. Chapter sixteen stood one
-308	32	pending			on another, the upper one moving only while a reading of the lower one says yes.
-308	33	pending			The section before this one set two side by side, neither waiting on the other. Do the
-308	34	pending			two ways behave? Take them one at a time, and then together.
-308	35	pending			Start with nothing. Picture a machine with one state, no moves, and a reading
-308	36	pending			that always says yes. Stand any machine on it and you have that machine back,
-308	37	pending			since its moves never wait. Stand it on any machine, or set it beside one, and again
-308	38	pending			nothing has changed, as long as a stack, and a pair side by side, is read as up only
-308	39	pending			when both are. Read a stack by its top level alone and that falls over: put the
-309	1	pending			23.4 In a line and side by side          309
-309	2	pending			do-nothing machine on a cup and the stack says yes from the start, cup up or down,
-309	3	pending			so it isn’t the cup any more. One more thing about the do-nothing machine. It keeps
-309	4	pending			every rule but one. No run of it settles anything, so it isn’t a Thiele machine. It’s the
-309	5	pending			blank the others are measured against.
-309	6	pending			Now three machines in a line. Stand the third on the second and that pair on
-309	7	pending			the first, or stand the second on the first and the third on that pair. Ask when each
-309	8	pending			one may move. The bottom one always may. The middle one may once the bottom
-309	9	pending			reads yes. The top one may once the middle and the bottom both read yes: in the
-309	10	pending			first build because its own gate asks the middle and the gate on its pair asks the
-309	11	pending			bottom, in the second because the pair under it reads yes only when both do. Same
-309	12	pending			moves, same waits, same prices. It’s one machine written two ways. Side by side is
-309	13	pending			easier still. Read as up when both are, it’s the same machine either way round and
-309	14	pending			grouped either way, since nobody waits on anybody.
-309	15	pending			the top one
-309	16	pending			this pair first
-309	17	pending			once the middle and the bottom both read yes
-309	18	pending			the middle one
-309	19	pending			this pair first
-309	20	pending			once the bottom reads yes
-309	21	pending			the bottom one
-309	22	pending			always
-309	23	pending			the third on the second,                   M AY M O V E                   the second on the first,
-309	24	pending			that pair on the first                                                   the third on that pair
-309	25	pending			Three machines in a line, grouped two ways. The grouping changes nothing about who waits for whom, so
-309	26	pending			it’s one machine written twice.
-309	27	pending			A line has a direction, though. Stand a cup on a machine whose reading never
-309	28	pending			says yes and the cup can never turn. Stand that machine on the cup and the cup
-309	29	pending			turns whenever you like.
-309	30	pending			Now both at once, with four cups: two lower ones, left and right, and two upper
-309	31	pending			ones. One build is two stacks, each upper cup on the lower cup beneath it, set side
-309	32	pending			by side. The other sets the two lower cups side by side, the two upper cups side
-309	33	pending			by side, and stands the upper pair on the lower pair, waiting for both lower cups.
-309	34	pending			Turn the lower left cup up and try the upper left one. In the two stacks it turns. Its
-309	35	pending			own cup is up underneath it, and that’s all it was waiting for. In the pair on the pair
-309	36	pending			it doesn’t. The lower right cup is still down, the pair below doesn’t read yes, and
-309	37	pending			everything above is held.
-310	1	pending			310   23 What’s shown, what’s chosen, what’s argued
-310	2	pending			it turns
-310	3	pending			held
-310	4	pending			up                     down                            up                still down
-310	5	pending			T W O S TA C K S , S I D E B Y S I D E                A PA I R S TA N D I N G O N A PA I R
-310	6	pending			each upper cup waits                                  the upper pair waits
-310	7	pending			for the cup under it                                  for both lower cups
-310	8	pending			Four cups built two ways, with the lower left cup turned up. In the two stacks the upper left cup turns, and
-310	9	pending			in the pair on the pair it’s held, because the lower right cup is still down.
-310	10	pending			That much holds for any four machines. Every step the pair on the pair takes, the
-310	11	pending			two stacks take too, or else it was a step that got held back and changed nothing.
-310	12	pending			So whatever the pair on the pair can reach, the two stacks reach, for no more marks.
-310	13	pending			The other direction fails, and the four cups are where: starting with all four down,
-310	14	pending			no run of the pair on the pair ever has an upper cup up while a lower cup is down.
-310	15	pending			Once both lower machines read yes the two builds agree step for step.
-310	16	pending			Change what the upper pair waits for and the difference moves. Let it wait for
-310	17	pending			either lower cup, and now the pair on the pair lets too much through: the upper left
-310	18	pending			cup can turn on the strength of the lower right one. Let each upper move wait on
-310	19	pending			its own reading of what’s underneath, the upper left cup on the lower left and the
-310	20	pending			upper right on the lower right, and the two builds are the same machine, move for
-310	21	pending			move.
-310	22	pending			So a gate that asks one question for a whole level makes things wait that had
-310	23	pending			nothing to wait for, or lets things go that had no business going. A gate for each
-310	24	pending			move does neither.
-310	25	pending			23.5 Steps that branch
-310	26	pending			Draw two arrows out of one dot. This time you may take either one. Think of
-310	27	pending			working out (1 + 2) + (3 + 4). You can do the sum on the left first, or the sum
-310	28	pending			on the right. Those choices leave different things written on your paper. Rules for
-310	29	pending			rewriting expressions can branch that way, including the rules of Church’s lambda
-310	30	pending			calculus. Which parts of our counting still work if the same starting dot can lead
-310	31	pending			two ways?
-311	1	pending			23.5 Steps that branch   311
-311	2	pending			The first is chapter two’s chairs on one choice of next step. Say only finitely many
-311	3	pending			states read yes, none of them can step to a state reading no, each has at least one
-311	4	pending			next state, and some state reading no can step into the yes side. Pick one next state
-311	5	pending			for each yes-state, and the step in from outside. That’s one more step than there
-311	6	pending			are yes-states, each leaving a different state and landing on a yes-state, so two land
-311	7	pending			on the same one. It needs the yes side finite; Hilbert’s hotel keeps a reading with
-311	8	pending			nobody sharing.
-311	9	pending			The second follows one run, however its choices fall. Take the step where the
-311	10	pending			reading goes up, and say it stays up for the rest of that run. If the run is in the same
-311	11	pending			state at two times after the raise, step both times back together. They can’t stay
-311	12	pending			equal all the way back past the raise, because the state just before the raise reads no
-311	13	pending			and every state after it reads yes. So at the first pair that differs, two different states
-311	14	pending			of that very run step onto one. After the raise, the run makes two arrows meet or
-311	15	pending			never repeats a state, on any number of states. Before the raise it can come back to
-311	16	pending			a state and then leave it for good with nothing meeting, which one rule can’t do. A
-311	17	pending			state with no next step at all is chapter one’s machine that stops: a reading kept by
-311	18	pending			stopping is kept with nothing meeting.
-311	19	pending			2
-311	20	pending			5      the raise       6               ticks 7 and 10
-311	21	pending			ticks 1 and 4
-311	22	pending			the same state at ticks 7
-311	23	pending			8
-311	24	pending			and 10: step both back, and
-311	25	pending			6 and 9, two different states
-311	26	pending			3                              of this run, step onto one
-311	27	pending			back to the same state,                                                        9
-311	28	pending			and out by another way:       READS NO       READS YES
-311	29	pending			nothing met
-311	30	pending			One run through a machine whose steps branch. Before the raise it can come back to a state and leave by
-311	31	pending			another way, and after the raise coming back means two states of the run stepped onto one.
-311	32	pending			For branching steps the first argument says less than it looks. In the lambda
-311	33	pending			calculus, two different terms are each one step away from any term N: “do nothing”
-311	34	pending			applied to N, and a function that throws its argument away with N inside it, handed
-311	35	pending			anything. Two different states sharing a next state is no news there. The second
-311	36	pending			argument is the one that carries weight.
-311	37	pending			So where does it all stop? Steps in continuous time have no next state to count,
-311	38	pending			and nothing here covers them. Noisy steps where endlessly many states read yes,
-311	39	pending			and quantum steps whose kept part has endlessly many directions, get none of the
-311	40	pending			finite arguments; the endless ladder keeps a reading with nothing meeting, a fresh
-312	1	pending			312   23 What’s shown, what’s chosen, what’s argued
-312	2	pending			rung every tick. What still reaches them is the single run, since the second argument
-312	3	pending			covers any one run of them. And a truth isn’t a process at all. That a statement is
-312	4	pending			provable is a fact with no step in it; the arguments are about a run that derives it.
-312	5	pending			23.6 Conditions in one place
-312	6	pending			A few results come with conditions that are easy to lose track of. Here they are in
-312	7	pending			one place.
-312	8	pending			The cup over any machine is a theorem, and it says the event is a choice. The
-312	9	pending			pointer thesis is a thesis.
-312	10	pending			The entitlement count in chapter twelve is handed its two lists, and either a tree
-312	11	pending			of questions that covers the narrowing or a share every test keeps.
-312	12	pending			Two honest random records can have the same branches and the same charges
-312	13	pending			and still give those branches different weights, one choosing evenly and one two to
-312	14	pending			one. The price list doesn’t fix the chances.
-312	15	pending			Every guarantee about an established record is about runs: any list of moves,
-312	16	pending			from a clean start, on a step that does what it says, one step at a time. Whoever sets
-312	17	pending			the start, the wire that carries the report out and the tools that built the step are
-312	18	pending			outside that fence.
-312	19	pending			the guarantee is about what happens in here
-312	20	pending			the wire that carries
-312	21	pending			the report out
-312	22	pending			a clean start
-312	23	pending			whoever sets                  any list of moves, one step at a time
-312	24	pending			the start
-312	25	pending			the tools that
-312	26	pending			built the step
-312	27	pending			What a guarantee about an established record covers is inside the fence: any list of moves, from a clean
-312	28	pending			start, one step at a time. Whoever sets the start, the wire out and the tools that built the step are outside it.
-312	29	pending			Four of the five real systems are copies of pieces and the fifth is a comparison of
-312	30	pending			ideas, as chapter eighteen says. What the book proves that reaches real systems is
-312	31	pending			chapter sixteen’s: a machine that reads a box to skip work it already paid for goes,
-312	32	pending			under the conditions stated there, through one of four doors. The caches, version
-312	33	pending			counters and memo tables people build go through one of those doors, or a mix of
-312	34	pending			them, wherever they meet those conditions.
-313	1	pending			23.7 Whose is what   313
-313	2	pending			Pick one thing you want to challenge. Was it counted on the table? Was it a price
-313	3	pending			I wrote beside a move? Was it something I believe about the world? Those have
-313	4	pending			different ways of going wrong. The claim ledger on page 338 gives each claim a
-313	5	pending			place you can come back to. The prices and the physical claims in particular have
-313	6	pending			different authors. Who supplied each piece?
+307	7	retain	The heading introduces an actual construction with two separate devices.		23.3 Bolting two together
+307	8	retain	Only one part moves per press, and a run's price adds those individual presses.		Put two Thiele machines side by side: each move is a move of one or the other, and
+307	9	retain	How the combined machine is read changes which claims are true of it.		the costs add. Is the pair a Thiele machine? It depends on how you read the pair.
+307	10	retain	Either cup versus both cups are two different questions for the same pair.		Say you read it as “either box is up,” or as “both are.” Then the pair’s reading can
+307	11	retain	If either displayed answer rises, at least one individual cup has turned.		only go up when one of the boxes goes up. That move is a move of that machine,
+307	12	retain	The toll on the part that moves already covers that tick.		and that machine’s toll already charged it, so the pair obeys the toll. Read through
+307	13	retain	From both down to both up requires two separate raises on the two parts.		“both are,” a run that starts with both down and ends with both up raises each box
+307	14	retain	With one move per tick the two charges cannot be the same tick.		once, and each raise is charged by its own machine, so the run costs at least two.
+307	15	retain	Starting with one cup already upright can avoid one of those charges.		From a start with one box already up, one raise is enough, so two is a floor only
+307	16	retain	The two-unit lower bound is scoped to a clean initial pair.		from the clean start.
+307	17	revise	The failure of first up and second down needs a state where the first already is up.	Press Left, read YES, then press Right and read NO.	Now read it as “the first is up and the second is down.” That reading comes down
+307	18	retain	Once the second rises in that trial the combined reading comes down.		the moment the second box goes up, and a Thiele machine’s reading never comes
+307	19	retain	This failure of permanence suffices to rule out the pair with this reading.		down. The pair is out.
+307	20	retain	The quoted heading begins the adversarial third reading.		“the first is up and
+307	21	retain	All three questions in the three diagrams have both cups as their inputs.		“either box is up”                    “both are”                      the second is down”
+307	22	retain	YES is attached to the left-up-only state in the third picture.		reads yes
+307	23	retain	The extra-charge label and the falling arrow belong to separate diagrams.		and                          comes down
+307	24	retain	One more refers to the second part's independent paid turn.		one more                                 here
+307	25	retain	The additional YES labels mark the accepted states under each question.		reads yes
+307	26	retain	One mark goes on the first turning arrow even for the both-up question.		one                                  reads yes
+307	27	retain	Mark completes the two-line annotation on the rising path.		mark
+307	28	retain	All three panels begin at a pair of down cups.		both down                         both down                              both down
+307	29	retain	Only goes up contrasts the first two readings with the falling third.		O N LY G O E S U P                O N LY G O E S U P                  T H E PA I R I S O U T
+307	30	retain	The two cups in one diamond are two separate machines at the same tick.		Two machines side by side, each drawn as a cup, and the pair read three ways. The first two readings only
+307	31	revise	Third comes down the moment the second turns overshoots when the first is still down.	Trace the indicated path starting with Left, then Right.	ever go up, and the third comes down the moment the second cup turns, so the pair read that way is out.
+307	32	revise	Keeps the toll mixes monotonicity and the price condition.	Test the price list and then separately test permanence and an actual rise.	So some readings of a pair keep the toll and some don’t. A reading keeps it if it
+307	33	retain	Making every combined raise also a local raise is sufficient for pricing.		never comes down and can’t go up without one of the parts going up. That’s enough,
+307	34	retain	A price fixed by instruction name may cover a tick without a local raise there.		and it asks more than the toll does, because a price sits on a move’s name and not
+307	35	revise	More than the toll does needs a positive example.	Use a left box with blank, ready and done and a posted button price of one.	on one use of the move.
+308	1	retain	The running head identifies the section's place in the ledger.		308   23 What’s shown, what’s chosen, what’s argued
+308	2	retain	Each locally raise-capable name costs one on the cheapest list.		Charge each part the cheapest way its toll allows, one for a move that raises its
+308	3	retain	Incapable names cost zero under that list.		own box from some state and nothing for the rest. Then the pair obeys the toll
+308	4	retain	The condition quantifies over names capable of a combined raise somewhere.		exactly when every move that raises the pair’s reading from some state raises its
+308	5	retain	The local witness for capability can be at a different state.		own box from some state. So a pair’s reading can go up on a step where neither box
+308	6	retain	The three-position box demonstrates how that different witness can pay for a combined raise.		does and still be paid for, when that same move raises its box from somewhere else.
+308	7	retain	Wiring lets a value held in one part supply the other.		Wiring one machine into another, so that what one holds feeds the other, is a
+308	8	revise	Can't get a part out of what it owes could imply all possible global price rules charge the same.	Name the bill as the part's cost of its own instruction sequence.	bigger question, and this book has two pieces of it. Wiring can’t get a part out of
+308	9	retain	The sequence inside the part must really carry the change seen in the whole.		what it owes. If every step of the whole is carried in a part by that part’s own moves,
+308	10	retain	The permanent part reading can never decrease along that sequence.		the part’s reading never comes down on the whole, and a step that raises it is carried
+308	11	retain	At least one actual rise requires the part's sequence to pay a unit or more.		by moves that cost at least one.
+308	12	retain	The loose two-valued cell provides a concrete comparison with a wired copy.		And wiring can make a toll where there wasn’t one. A copier, a cell that takes
+308	13	revise	Settles nothing deserves the two-way argument before invoking a vacuous toll.	Write zero, write one, then write zero again; both directions are legal.	whatever it’s handed, has nothing to settle by itself, so any price on it obeys the toll,
+308	14	retain	Feeding the cell from a latch restricts what it can be told to copy later.		zero included. Feed it from a latch and read the pair as “both are up.” Now the copy
+308	15	retain	Both-up is persistent under the two specifically wired instructions.		is the move that raises a reading that stays. Two states land on one there, and any
+308	16	retain	Two different pre-copy states go to the same joint landing.		price that obeys the toll charges the copy at least one. How much a wiring makes its
+308	17	revise	General wirings is an unbounded question that needn't dominate the example.	Draw the one wire and say exactly which input becomes unavailable after YES.	parts owe, for every wiring, this book doesn’t say.
+308	18	retain	First inspecting each part through its own window sets up the literature connection.		Look through a separate window at each loose part, then wire the parts together
+308	19	retain	An observation of connected parts can differ from joining the separate observations.		and look again. Could the wire let you see something that neither loose part could
+308	20	retain	Adam enters where the author has encountered the question he studies.		show you? That’s the question that led me to Elie Adam. What chapter seven
+308	21	retain	Veil and generative effect need the actual order of the two operations spelled out.		calls a window, Adam calls a veil, and a veil has generative effects when what
+308	22	retain	Joining first and observing later need not equal observing then joining.		comes through it from two systems joined isn’t what you’d get by joining what came
+308	23	retain	Fong and Spivak get credit for their order-based treatment.		through from each. Brendan Fong and David Spivak give the same definition for
+308	24	retain	Their example concerns a property false on each system taken alone.		any map that keeps an order, with an example where an observation is false of each
+308	25	retain	Something can be true on the combined system without either individual property holding.		of two systems and true of the two joined. That’s the case a wiring has to watch
+308	26	retain	Pricing a newly active button is a further question specific to this book.		for, a reading of the whole going up when no part’s did. Neither puts a price on it,
+308	27	retain	The literature relation is stated at the level of the author's search.		and I haven’t found one in print. The side-by-side half is standard, and it’s in their
+308	28	retain	An order-preserving combination respects two readings that have only increased.		book too. Its rule for combining two ordered things is that if each part is at or above
+308	29	retain	Both and either share this property for persistent Boolean readings.		where it was, so is the pair, and “either” and “both” are combinations of that kind.
+308	30	retain	The new heading names the two ways of connecting things.		23.4 In a line and side by side
+308	31	retain	Stacking was introduced earlier and now needs its operating rule recalled.		This book now has two ways to put machines together. Chapter sixteen stood one
+308	32	retain	The top level waits on a reading of the lower level.		on another, the upper one moving only while a reading of the lower one says yes.
+308	33	retain	Two independent neighboring machines have no such gate.		The section before this one set two side by side, neither waiting on the other. Do the
+308	34	revise	Do the two ways behave leaves unspecified what is being compared.	Test what happens with an inert level and with different groupings.	two ways behave? Take them one at a time, and then together.
+308	35	retain	One state and no instructions define the blank piece explicitly.		Start with nothing. Picture a machine with one state, no moves, and a reading
+308	36	retain	YES on a blank lower level always permits an upper move.		that always says yes. Stand any machine on it and you have that machine back,
+308	37	retain	Blank above leaves the lower cup's own instruction free.		since its moves never wait. Stand it on any machine, or set it beside one, and again
+308	38	retain	The equivalence uses the combined both-up reading.		nothing has changed, as long as a stack, and a pair side by side, is read as up only
+308	39	retain	A top-only reading can destroy that equivalence even with identical permitted moves.		when both are. Read a stack by its top level alone and that falls over: put the
+309	1	retain	Running head names the two arrangements being tested.		23.4 In a line and side by side          309
+309	2	retain	The always-YES upper blank hides a down lower cup under the top-only reading.		do-nothing machine on a cup and the stack says yes from the start, cup up or down,
+309	3	retain	The blank piece cannot supply a run with a strict rise.		so it isn’t the cup any more. One more thing about the do-nothing machine. It keeps
+309	4	retain	Nonvacuity is the clause it fails even though permanence is easy.		every rule but one. No run of it settles anything, so it isn’t a Thiele machine. It’s the
+309	5	retain	The blank is useful in a construction despite that failure.		blank the others are measured against.
+309	6	retain	Three levels allow two genuinely different parenthesizations to try.		Now three machines in a line. Stand the third on the second and that pair on
+309	7	retain	The question about permissions compares their behavior, not just the pictures.		the first, or stand the second on the first and the third on that pair. Ask when each
+309	8	retain	The bottom button is always free to act.		one may move. The bottom one always may. The middle one may once the bottom
+309	9	retain	The middle needs bottom up, and the top needs both lower permissions.		reads yes. The top one may once the middle and the bottom both read yes: in the
+309	10	retain	Building the top pair first imposes the two checks at different boundaries.		first build because its own gate asks the middle and the gate on its pair asks the
+309	11	retain	Building the lower pair first obtains both checks through its joint reading.		bottom, in the second because the pair under it reads yes only when both do. Same
+309	12	retain	Matching state addresses and instruction prices gives the claimed equivalence.		moves, same waits, same prices. It’s one machine written two ways. Side by side is
+309	13	retain	Grouping and swapping independent side-by-side parts do not alter their gate conditions.		easier still. Read as up when both are, it’s the same machine either way round and
+309	14	retain	No part has to wait when the arrangement is side by side.		grouped either way, since nobody waits on anybody.
+309	15	retain	The top level's label aligns with the highest pair of cups.		the top one
+309	16	retain	The red bracket on this side puts the upper two together first.		this pair first
+309	17	retain	The top question requires both lower readiness readings.		once the middle and the bottom both read yes
+309	18	retain	The middle one aligns with the middle shelf.		the middle one
+309	19	retain	The other red bracket groups the bottom and middle first.		this pair first
+309	20	retain	Only the bottom reading is checked at the middle level.		once the bottom reads yes
+309	21	retain	The bottom one is the base of both towers.		the bottom one
+309	22	retain	Always names its permission condition.		always
+309	23	retain	The three text columns belong to the left grouping, permission and right grouping.		the third on the second,                   M AY M O V E                   the second on the first,
+309	24	retain	The second line of each side label finishes that particular grouping.		that pair on the first                                                   the third on that pair
+309	25	retain	The two pictures use the same three machines under different parentheses.		Three machines in a line, grouped two ways. The grouping changes nothing about who waits for whom, so
+309	26	retain	The conclusion is about matched permissions and corresponding states and moves.		it’s one machine written twice.
+309	27	retain	An always-NO support provides a concrete witness against reversing stack order.		A line has a direction, though. Stand a cup on a machine whose reading never
+309	28	retain	The top cup can be held back forever while the blank stays NO.		says yes and the cup can never turn. Stand that machine on the cup and the cup
+309	29	retain	Moving that cup downstairs removes the gate on its own move.		turns whenever you like.
+309	30	retain	The four-cup test needs both left/right and upper/lower labels.		Now both at once, with four cups: two lower ones, left and right, and two upper
+309	31	retain	In the independent stacks each upper cup uses its own support.		ones. One build is two stacks, each upper cup on the lower cup beneath it, set side
+309	32	retain	The second build combines a whole lower pair and a whole upper pair first.		by side. The other sets the two lower cups side by side, the two upper cups side
+309	33	retain	Waiting for both lower cups is a single permission for the entire shelf.		by side, and stands the upper pair on the lower pair, waiting for both lower cups.
+309	34	retain	The down lower right cannot prevent upper left in the independent stack.		Turn the lower left cup up and try the upper left one. In the two stacks it turns. Its
+309	35	retain	The same down lower right blocks upper left on the shared shelf.		own cup is up underneath it, and that’s all it was waiting for. In the pair on the pair
+309	36	retain	The two gates differ while everything else is held equal.		it doesn’t. The lower right cup is still down, the pair below doesn’t read yes, and
+309	37	retain	The entire upper shelf waits at that state.		everything above is held.
+310	1	retain	The chapter header leaves room for the two different shelves.		310   23 What’s shown, what’s chosen, what’s argued
+310	2	retain	It turns labels the permitted upper-left move.		it turns
+310	3	retain	Held labels that same requested move on the shared shelf.		held
+310	4	retain	The two drawings start with lower-left up and lower-right down.		up                     down                            up                still down
+310	5	retain	The headings distinguish two separate stacks from a pair over another pair.		T W O S TA C K S , S I D E B Y S I D E                A PA I R S TA N D I N G O N A PA I R
+310	6	retain	The left caption explains a permission specific to each upper cup.		each upper cup waits                                  the upper pair waits
+310	7	retain	The right caption requires both lower cups upright.		for the cup under it                                  for both lower cups
+310	8	retain	The diagram caption identifies the lowered-right counterexample correctly.		Four cups built two ways, with the lower left cup turned up. In the two stacks the upper left cup turns, and
+310	9	retain	The shared upper move is held while the separate one is permitted.		in the pair on the pair it’s held, because the lower right cup is still down.
+310	10	retain	General inclusion of reachable states is a further claim beyond the drawing.		That much holds for any four machines. Every step the pair on the pair takes, the
+310	11	retain	An attempted step held back on the shelf need not be copied on separate stacks.		two stacks take too, or else it was a step that got held back and changed nothing.
+310	12	retain	Omitting such steps cannot increase cost because prices are nonnegative.		So whatever the pair on the pair can reach, the two stacks reach, for no more marks.
+310	13	retain	The independent stacks can reach an upper-up state excluded on the shared shelf.		The other direction fails, and the four cups are where: starting with all four down,
+310	14	retain	The reverse invariant uses the permanent lower readings after an upper rise.		no run of the pair on the pair ever has an upper cup up while a lower cup is down.
+310	15	retain	Once both lower gates stay open the two systems take the same presses.		Once both lower machines read yes the two builds agree step for step.
+310	16	retain	Changing the shared permission to either reverses which setup can move too early.		Change what the upper pair waits for and the difference moves. Let it wait for
+310	17	retain	Lower right alone suffices to enable upper left on that shared shelf.		either lower cup, and now the pair on the pair lets too much through: the upper left
+310	18	retain	Separate permissions for each named upper move recover both behaviors.		cup can turn on the strength of the lower right one. Let each upper move wait on
+310	19	retain	Upper right uses the lower right instead of the whole level's reading.		its own reading of what’s underneath, the upper left cup on the lower left and the
+310	20	retain	Every corresponding instruction now consults the same gate and updates the same part.		upper right on the lower right, and the two builds are the same machine, move for
+310	21	retain	Move for move closes the stronger identity claim after mere reachability.		move.
+310	22	revise	A gate for a level is only too strict or loose in the examples with different local needs.	Restrict the conclusion to the four-cup arrangements tested.	So a gate that asks one question for a whole level makes things wait that had
+310	23	retain	Holding back or enabling an unrelated press describes the two specific failures.		nothing to wait for, or lets things go that had no business going. A gate for each
+310	24	retain	Giving each move its own test resolves both in this construction.		move does neither.
+310	25	retain	The heading promises a change to the next-step rule.		23.5 Steps that branch
+310	26	retain	Drawing a fork is an immediate way to give a state two choices.		Draw two arrows out of one dot. This time you may take either one. Think of
+310	27	retain	The two sums use the same small numbers for both walks.		working out (1 + 2) + (3 + 4). You can do the sum on the left first, or the sum
+310	28	revise	The two papers are never shown.	Write out each partly evaluated expression.	on the right. Those choices leave different things written on your paper. Rules for
+310	29	revise	Church's name arrives without a reason to care about this particular rule system.	Introduce his calculus where the reader actually tries two applications.	rewriting expressions can branch that way, including the rules of Church’s lambda
+310	30	revise	The counting question doesn't yet distinguish a diagram from a diary.	Ask about a meeting and take those two objects in turn.	calculus. Which parts of our counting still work if the same starting dot can lead
+310	31	retain	Two possible next states are the issue carried over the page.		two ways?
+311	1	retain	The running head keeps the topic visible while the diagram is in view.		23.5 Steps that branch   311
+311	2	revise	The chairs reference asks me to reconstruct the example.	Circle the YES dots and try the count with four.	The first is chapter two’s chairs on one choice of next step. Say only finitely many
+311	3	retain	Keeping all outgoing arrows inside and allowing a successor are separate conditions.		states read yes, none of them can step to a state reading no, each has at least one
+311	4	retain	A NO arrow into the circle is the extra one in the count.		next state, and some state reading no can step into the yes side. Pick one next state
+311	5	retain	Choosing one arrow per YES state gives distinct origins.		for each yes-state, and the step in from outside. That’s one more step than there
+311	6	revise	The count can be done without algebra on the picture.	Show the five starts and four destinations.	are yes-states, each leaving a different state and landing on a yes-state, so two land
+311	7	revise	The hotel name alone doesn't explain how it gets out of the count.	Move each guest up one room.	on the same one. It needs the yes side finite; Hilbert’s hotel keeps a reading with
+311	8	retain	Nobody doubling up in that example is the relevant exception.		nobody sharing.
+311	9	revise	Following one run needs a record of the states as well as their readings.	Hand the reader the diary including the start.	The second follows one run, however its choices fall. Take the step where the
+311	10	retain	NO to YES followed by YES at every later entry scopes the claim to the walk.		reading goes up, and say it stays up for the rest of that run. If the run is in the same
+311	11	revise	The backward instruction could sound like running the machine in reverse.	Put fingers on two entries in the diary.	state at two times after the raise, step both times back together. They can’t stay
+311	12	retain	The earlier finger can reach the NO while the later remains in YES.		equal all the way back past the raise, because the state just before the raise reads no
+311	13	revise	The last equal pair can get lost in the alternating descriptions.	Locate the two different entries leading into the pair just left.	and every state after it reads yes. So at the first pair that differs, two different states
+311	14	retain	Actual arrivals underwrite the meeting on this walk.		of that very run step onto one. After the raise, the run makes two arrows meet or
+311	15	retain	A fresh state at every later tick is the remaining possibility.		never repeats a state, on any number of states. Before the raise it can come back to
+311	16	revise	The before-raise exception is in the picture but unconnected to the text.	Go round to tick 4 and then try a different exit.	a state and then leave it for good with nothing meeting, which one rule can’t do. A
+311	17	revise	The terminal-state exception belongs with the selection of outgoing arrows.	Place it alongside that choice.	state with no next step at all is chapter one’s machine that stops: a reading kept by
+311	18	retain	Stopping with no collision is a valid failure of the outgoing-arrow premise.		stopping is kept with nothing meeting.
+311	19	revise	Tick 2 is a pale guide on the upper loop.	Darken the numbered visits.	2
+311	20	revise	Ticks 5 and 6 bracket the conversion; 7 and 10 give the exact repeated state.	Trace both in the prose and darken the tick labels.	5      the raise       6               ticks 7 and 10
+311	21	revise	Returning to the starting dot produces no observed incoming pair there.	Walk through the distinction using ticks 1 and 4.	ticks 1 and 4
+311	22	retain	The red callout locates a repeated actual state.		the same state at ticks 7
+311	23	revise	Tick 8 is hard to see by the edge of the sheet.	Give tick labels a darker ink.	8
+311	24	retain	Stepping back from both diary entries compares their actual predecessors.		and 10: step both back, and
+311	25	retain	The labels 6 and 9 agree with the two tails of the red arrows.		6 and 9, two different states
+311	26	retain	Both red arrows land on one dot; tick 3 is part of the other loop.		3                              of this run, step onto one
+311	27	revise	Tick 9 under the red arrow is essential to checking the text.	Increase tick label contrast.	back to the same state,                                                        9
+311	28	retain	The division into reads NO and reads YES runs through the raise.		and out by another way:       READS NO       READS YES
+311	29	retain	The two solid paths before the raise include no pair of different observed predecessors to one dot.		nothing met
+311	30	revise	The caption largely retells the general claim.	Give a key to dashed versus solid arrows.	One run through a machine whose steps branch. Before the raise it can come back to a state and leave by
+311	31	revise	The example can stand on its own with a checkable question.	Ask for the two arrivals at the marked dot.	another way, and after the raise coming back means two states of the run stepped onto one.
+311	32	revise	The relevance of Church's calculus hasn't been explained here.	Introduce calculation by applying a written rule to an argument.	For branching steps the first argument says less than it looks. In the lambda
+311	33	revise	The two terms can actually be put on paper.	Construct an identity instruction and a constant instruction.	calculus, two different terms are each one step away from any term N: “do nothing”
+311	34	revise	The discarded argument and the fixed result are easy to mix up.	Use different arguments and give a fresh name for the discarded one.	applied to N, and a function that throws its argument away with N inside it, handed
+311	35	retain	Finding two possible starts says little about which starts were visited.		anything. Two different states sharing a next state is no news there. The second
+311	36	revise	The important second argument could be named in everyday terms.	Ask whether the diary contains both arrivals.	argument is the one that carries weight.
+311	37	revise	Continuous time is too broadly dismissed.	Distinguish an exact continuous trajectory from photographs at successive seconds.	So where does it all stop? Steps in continuous time have no next state to count,
+311	38	retain	An infinite supply of YES states defeats a finite counting argument.		and nothing here covers them. Noisy steps where endlessly many states read yes,
+311	39	retain	Infinitely many directions similarly require a different finite-room argument.		and quantum steps whose kept part has endlessly many directions, get none of the
+311	40	revise	General language leaves out the kind of state comparison needed on a single walk.	Require exact states at successive entries.	finite arguments; the endless ladder keeps a reading with nothing meeting, a fresh
+312	1	retain	The running head identifies the chapter during the transition to its conditions.		312   23 What’s shown, what’s chosen, what’s argued
+312	2	retain	Fresh rungs illustrate how a walk can stay in YES forever without repeating.		rung every tick. What still reaches them is the single run, since the second argument
+312	3	revise	Any one run would also suggest a continuous trace automatically qualifies.	State the needed discrete walk and kept reading.	covers any one run of them. And a truth isn’t a process at all. That a statement is
+312	4	retain	The fact that a theorem holds and the steps of deriving it are different objects.		provable is a fact with no step in it; the arguments are about a run that derives it.
+312	5	retain	The conditions heading does a job in the last chapter.		23.6 Conditions in one place
+312	6	revise	Generic introduction delays the reader's first check.	Start by choosing when the cup turns.	A few results come with conditions that are easy to lose track of. Here they are in
+312	7	revise	The summary needs an event one can change.	Use the first writing of 6.	one place.
+312	8	revise	The theorem is compressed to an assertion.	Tell what the added cup does before and after that event.	The cup over any machine is a theorem, and it says the event is a choice. The
+312	9	revise	Calling the pointer thesis a thesis doesn't say how to test it.	Ask who made a copy and acted on it outside the construction.	pointer thesis is a thesis.
+312	10	revise	The two lists are unnamed.	Take possible deals before and after a check.	The entitlement count in chapter twelve is handed its two lists, and either a tree
+312	11	revise	Tree coverage and fraction kept are different hypotheses.	Work sixteen down to two under each rule separately.	of questions that covers the narrowing or a share every test keeps.
+312	12	revise	Honest isn't a probability specification.	Use two coin machines that both record their own results accurately.	Two honest random records can have the same branches and the same charges
+312	13	revise	Two to one is easy to read as two chances in one.	State the two-in-three chance for heads.	and still give those branches different weights, one choosing evenly and one two to
+312	14	retain	Identical prices can accompany different branch chances.		one. The price list doesn’t fix the chances.
+312	15	retain	The universal guarantee ranges over permitted sequences of moves.		Every guarantee about an established record is about runs: any list of moves,
+312	16	retain	The clean start and actual step rule are independent premises.		from a clean start, on a step that does what it says, one step at a time. Whoever sets
+312	17	revise	Different things outside the fence can defeat a claim about a report.	Try a prestamped slip and a substituted report.	the start, the wire that carries the report out and the tools that built the step are
+312	18	retain	The fence separates modeled steps from preparation, manufacture and communication.		outside that fence.
+312	19	retain	The wording above the fence occurs over the part it describes.		the guarantee is about what happens in here
+312	20	retain	The wire is shown crossing from the modeled machine to the outside.		the wire that carries
+312	21	retain	The label for the delivered report is legible above the slip.		the report out
+312	22	retain	A clean start labels the initial state inside the boundary.		a clean start
+312	23	retain	The reaching hand and the sequence of allowed moves sit on different sides of the fence.		whoever sets                  any list of moves, one step at a time
+312	24	retain	The starting hand is outside, the starting state inside.		the start
+312	25	retain	The hammer and spanner identify a third external dependency.		the tools that
+312	26	retain	The label completes what the tools are supposed to deliver.		built the step
+312	27	retain	The caption identifies both the clean start and the quantifier over move lists.		What a guarantee about an established record covers is inside the fence: any list of moves, from a clean
+312	28	retain	The three outside items in the caption can all be located in the drawing.		start, one step at a time. Whoever sets the start, the wire out and the tools that built the step are outside it.
+312	29	revise	Copies of pieces makes four whole installations sound as if they were reproduced.	Limit each copy to a selected operation.	Four of the five real systems are copies of pieces and the fifth is a comparison of
+312	30	revise	The fifth design's evidential role is unclear.	Describe a comparison of ideas and keep the four-door claim distinct.	ideas, as chapter eighteen says. What the book proves that reaches real systems is
+312	31	revise	Reading a box doesn't by itself imply the proved bound.	State what the guard sees and what its cups can do.	chapter sixteen’s: a machine that reads a box to skip work it already paid for goes,
+312	32	revise	The four doors are assumed familiar and all described as a theorem.	Follow alternating passing and failing values until a cup is spent at each change.	under the conditions stated there, through one of four doors. The caches, version
+312	33	revise	The roles of lowering a mark and reading a stored value are missing.	State how the two other designs change the guard's rules.	counters and memo tables people build go through one of those doors, or a mix of
+312	34	retain	Checking the implementation's conditions is what licenses the application.		them, wherever they meet those conditions.
+313	1	retain	The running header introduces the next question about credit.		23.7 Whose is what   313
+313	2	retain	The author's invitation to challenge one claim sets the tone for attribution.		Pick one thing you want to challenge. Was it counted on the table? Was it a price
+313	3	retain	Price setting and belief about the world are pertinent different questions.		I wrote beside a move? Was it something I believe about the world? Those have
+313	4	retain	Different possible failures justify the claim ledger.		different ways of going wrong. The claim ledger on page 338 gives each claim a
+313	5	revise	The move to authorship could also include the proofs.	Ask the question on each of the preceding kinds of claim.	place you can come back to. The prices and the physical claims in particular have
+313	6	revise	The closing question sounds like authorship of the prices alone.	Ask directly whose idea it was.	different authors. Who supplied each piece?
 313	7	pending			23.7 Whose is what
 313	8	pending			Here’s the short form of who did what. The long form is at the back of the book, in
 313	9	pending			What’s mine, and what isn’t.

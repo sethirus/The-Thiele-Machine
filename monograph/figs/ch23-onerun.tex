@@ -1,9 +1,9 @@
-\begin{thfigure}{One run through a machine whose steps branch. Before the raise it can come back to a state and leave by another way, and after the raise coming back means two states of the run stepped onto one.}
+\begin{thfigure}{One run through a machine whose steps branch. Follow the numbered visits along the solid arrows. Dashed arrows are choices we passed up. Find the two solid arrows that arrive at the dot marked 7 and 10.}
 \begin{tikzpicture}[x=1cm,y=1cm]
   \definecolor{th-sheet}{RGB}{252,250,245}
   \tikzset{mv/.style={th pen,line width=0.75pt,-{Stealth[length=2.4mm,width=1.8mm,round]}},
            other/.style={th faint,line width=0.5pt,dash pattern=on 2pt off 1.6pt,-{Stealth[length=2mm,width=1.5mm,round]}},
-           tick/.style={font=\scriptsize\itshape,text=th-faint,inner sep=1pt}}
+           tick/.style={font=\scriptsize\itshape,text=th-ink,inner sep=1pt}}
   % the sheet the machine is drawn on
   \begin{scope}[rotate=-0.5]
     \fill[th lighthatch] (0.15,-0.15) -- (12.85,-0.15) -- (12.85,4.95) -- (12.7,4.95) -- (12.7,0) -- (0.15,0) -- cycle;
