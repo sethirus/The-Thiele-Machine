@@ -8,6 +8,20 @@ unfinished lemmas elsewhere in that library. If a book theorem relied on one
 of those lemmas, its assumption list would include `sorryAx` and the check
 would fail.
 
+GitHub Actions builds with `CI=true`. In that mode Mathlib's `says` tactic
+reruns a proof suggestion. In the pinned quantum library, the suggestion for
+Sion's minimax theorem tries to simplify the goal, but the needed hypothesis
+is `hu`. A second suggestion for the relative entropy of a state compared
+with itself omits the hypothesis `hα`. The patch in this directory uses the
+library's explicit `simp only` proofs, including those hypotheses. To reproduce the hosted build from
+a fresh checkout, run these commands here.
+
+```sh
+lake exe cache get
+git -C .lake/packages/quantumInfo apply "$PWD/quantumInfo-ci.patch"
+CI=true lake build
+```
+
 `DomeArea.completed_patch` extends area preservation from Borel sets to the
 Lebesgue completion. `DomeArea.join_patches` joins disjoint invariant branches
 along a measurable partition. Both lemmas apply to an arbitrary measure.

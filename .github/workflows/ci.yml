@@ -405,8 +405,15 @@ jobs:
       - uses: leanprover/lean-action@v1
         with:
           lake-package-directory: monograph/checks/lean
-          build: "true"
+          auto-config: "false"
+          build: "false"
           use-mathlib-cache: "true"
+
+      - name: Check the Lean book and its quantum proofs
+        working-directory: monograph/checks/lean
+        run: |
+          git -C .lake/packages/quantumInfo apply "$PWD/quantumInfo-ci.patch"
+          lake build
 
   # Dependency audit (independent)
   dependencies:

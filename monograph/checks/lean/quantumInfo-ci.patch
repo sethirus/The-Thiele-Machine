@@ -1,0 +1,23 @@
+diff --git a/QuantumInfo/Finite/Entropy/Relative.lean b/QuantumInfo/Finite/Entropy/Relative.lean
+index 39ce975..d03daeb 100644
+--- a/QuantumInfo/Finite/Entropy/Relative.lean
++++ b/QuantumInfo/Finite/Entropy/Relative.lean
+@@ -1572,6 +1572,5 @@ theorem sandwichedRelRentropy_self (hα : 0 < α) (ρ : MState d) :
+   --TODO: Maybe SandwichedRelRentropy should actually be defined differently for α = 0?
+     D̃_ α(ρ‖ρ) = 0 := by
+-  simp? [SandwichedRelRentropy, NNReal.eq_iff] says
+-    simp only [SandwichedRelRentropy, hα, ↓reduceDIte, le_refl, sub_self, inner_zero_right,
++  simp only [SandwichedRelRentropy, hα, ↓reduceDIte, le_refl, sub_self, inner_zero_right,
+     ENNReal.coe_eq_zero, NNReal.eq_iff, NNReal.coe_mk, NNReal.coe_zero, ite_eq_left_iff,
+     div_eq_zero_iff, Real.log_eq_zero]
+diff --git a/QuantumInfo/ForMathlib/SionMinimax.lean b/QuantumInfo/ForMathlib/SionMinimax.lean
+index 2811c4a..1c5cc79 100644
+--- a/QuantumInfo/ForMathlib/SionMinimax.lean
++++ b/QuantumInfo/ForMathlib/SionMinimax.lean
+@@ -730,5 +730,5 @@ theorem sion_minimax
+   · convert Set.inter_empty _
+     by_contra hu
+-    simp? [Set.iInter_eq_empty_iff] says simp only [
++    simp only [
+       Set.iInter_coe_set, Set.iInter_eq_empty_iff, Set.mem_iInter, Set.mem_setOf_eq,
+       Classical.not_imp, not_and, not_le, not_forall, not_exists, not_lt] at hu
