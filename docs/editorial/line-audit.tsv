@@ -5620,160 +5620,160 @@ page	line	decision	reading	revision	original
 180	20	retain	Keep the link to records with more than two possible readings.		And chapter five already showed what happens when a box has more than two
 180	21	retain	For multiple lasting marks one may follow each individual yes/no threshold.		positions that climb in an order: it’s a row of cups, one for each line, each one a cup
 180	22	retain	Other existing marks may contribute to a cup's event. Covering them leads to the next chapter.		like this one, where each cup’s event may look at where the row already is.
-181	1	pending			CHAPTER 15
-181	2	pending			The machine with the record
-181	3	pending			dropped
-181	4	pending			Cover the cup with your hand. Roll the die. Roll it again. If you write down every
-181	5	pending			number, you’ve kept everything the die did. Have you kept everything the machine
-181	6	pending			on the table did? That depends on what can happen under your hand. Let’s try to
-181	7	pending			get the cup back from the numbers.
-181	8	pending			15.1 What’s left when you cover the cups
-181	9	pending			Back in chapter four you covered a coin with your hand and watched the rest of the
-181	10	pending			machine run, move for move, as if the coin weren’t there. Do that with everything:
-181	11	pending			cover the whole row of cups and the tally. What’s left still rolls the same numbers.
-181	12	pending			Start with the cup down and show me every roll and I can tell you when the first six
-181	13	pending			came. Let somebody set the cup before I arrive and that same list no longer tells me
-181	14	pending			whether the cup was already up. Covering the cup is easy. Getting it back costs us a
-181	15	pending			question about the start.
-181	16	pending			Try to break the trick. Write an instruction: if the cup is up, turn left; if it’s down,
-181	17	pending			turn right. Cover the cup with your hand. I can see where the machine stands and
-181	18	pending			read the instruction aloud. Can I tell which way to turn? Lift your hand and the
-181	19	pending			missing piece of the answer comes back. So the honest condition is: nothing in how
-181	20	pending			the rest of the machine moves depends on the cups or the tally. Where that holds,
-181	21	pending			call what’s left the bare machine. It’s the ordinary computer, read without its record.
-181	22	pending			Over any one state of the bare machine there’s a pile: all the full states that look
-181	23	pending			like that one once you cover the cups, differing only in their cups and their tally.
-181	24	pending			That’s chapter seven’s pile behind one picture, with the window being “everything
-181	25	pending			but the cups.”
-181	26	pending			Every move has piles of its own too: the states that move sends to the same
-181	27	pending			landing place. Call those its landing piles. A pile behind a picture is everything that
-181	28	pending			looks the same before anybody moves. A landing pile is everything that ends up in
-181	29	pending			the same place after one move. Try a cup with your hand over it. Up and down look
-181	30	pending			181
-182	1	pending			182   15 The machine with the record dropped
-182	2	pending			alike to the watcher. Tell the machine to wait. Up stays up and down stays down.
-182	3	pending			One picture pile, two landing piles. Now tell it to stamp. Both starts finish up. Same
-182	4	pending			covered cup, different answer to the landing question. Keep the two kinds apart,
-182	5	pending			because this chapter turns on how they meet.
-182	6	pending			15.2 Pricing through a window, with a whole row
-182	7	pending			First the window question again, with a row of cups. Say a clerk prices each step
-182	8	pending			from what comes through a window before and after it. The price never misses if it
-182	9	pending			charges at least one for every step that turns up a cup. It’s exact if it also charges
-182	10	pending			nothing for every step that turns up no cup. A clash is two steps that look the same
-182	11	pending			through the window, where one turned up a cup and the other didn’t.
-182	12	pending			With one box, the fix in chapter seven was to put the box in the window. So
-182	13	pending			you might guess, for a row, that the window has to show some of the cups. Try the
-182	14	pending			smallest case. Let the record be a count that climbs: 0, 1, 2, and so on, with a cup
-182	15	pending			for “at least 1,” a cup for “at least 2,” and so on. Let the window show only the first
-182	16	pending			cup, “at least 1.” Let the count go up on some steps and sit still on others. Once
-182	17	pending			it’s past one, that first cup is up before and after both kinds of step. So a step that
-182	18	pending			turned up a later cup looks exactly like a step that turned up nothing. That’s a clash.
-182	19	pending			So, you might guess next, the window has to show every cup. That’s wrong too,
-182	20	pending			from the other side. Same counting record, with two moves: one adds one, the
-182	21	pending			other leaves it alone. Now let the window show only whether the count is even. You
-182	22	pending			can’t read the count off that window: 0 and 2 look the same through it. But look at
-182	23	pending			when evenness changes. It changes on exactly the steps that add one, and on no
-182	24	pending			other step. So “charge one exactly when evenness changed” is exact, every time.
-182	25	pending			That changed how I think about windows. A window doesn’t have to show the
-182	26	pending			cups to price them. It has to show them move.
-183	1	pending			15.3 What a paid move destroys   183
-183	2	pending			adds one         sits still         adds one          sits still          adds one
-183	3	pending			the count       0                1                  1                 2                   2                3
-183	4	pending			a window on
-183	5	pending			the first cup
-183	6	pending			these two steps look the same
-183	7	pending			a window on
-183	8	pending			even              odd                odd              even                even              odd
-183	9	pending			even or odd
-183	10	pending			one mark each time it changes: the right price, every time
-183	11	pending			Hide the count. An even number changes to odd whenever you add one. Can you tell that a mark is due?
-183	12	pending			Can you tell whether the count is one or three?
-183	13	pending			The rest of the clerk’s story carries over from chapter seven unchanged. If the
-183	14	pending			window has a clash, no price from it is exact. Any price that never misses has to
-183	15	pending			overcharge at least once for every step that turns up no cup and still looks like one
-183	16	pending			that does. That’s the least it can overcharge, and there’s a price that overcharges
-183	17	pending			exactly that much. If the window has no clash, an exact price exists, and given
-183	18	pending			complete finite lists of states and instructions and a test for equal views you can
-183	19	pending			work it out. On an endless machine the formal version of that first half takes one
-183	20	pending			classical step of logic, which the ordinary argument doesn’t notice.
-183	21	pending			15.3 What a paid move destroys
-183	22	pending			Now the piles. Chapter two showed that on a finite machine, a move that settles
-183	23	pending			something for good makes two arrows meet somewhere. Chapter five showed the
-183	24	pending			same for a step that turns up any cup, once cups only go up. On a finite machine
-183	25	pending			the tally sits beside the machine and not in its state, because chapter eleven showed
-183	26	pending			that a machine that keeps its own receipt needs endlessly many states, so there the
-183	27	pending			piles differ only in their cups. Which two arrows? It matters a great deal.
-183	28	pending			If the two states that meet sit in different piles, the bare machine lost a distinction
-183	29	pending			too: two of its own states became one. If they sit in the same pile, the bare machine
-183	30	pending			lost nothing. What got crushed was only ever under your hand: two states that
-183	31	pending			looked the same once the cups were covered, told apart only by their cups or their
-183	32	pending			tally, now made one.
-183	33	pending			You might guess it’s always the second kind, because the cups are where every-
-183	34	pending			thing happens. It isn’t always. It depends on whether the bare machine forgets
-183	35	pending			anything on its own.
-184	1	pending			184   15 The machine with the record dropped
-184	2	pending			Here’s the case where it’s the second kind. Say the bare machine, for this move,
-184	3	pending			never lands two of its own states on one, and two full states meet. Cover the cups,
-184	4	pending			and their uncovered parts land in the same place too. But the bare machine keeps
-184	5	pending			its states apart, so those two uncovered parts must have been the same to begin
-184	6	pending			with, and the two states that met sat in the same pile. So in that case every landing
-184	7	pending			pile of the move lies inside one pile behind one picture.
-184	8	pending			And here’s the case where it isn’t. Take the stamp from chapter four, and let
-184	9	pending			the window show the box itself, so each state is its own picture. The stamp sends
-184	10	pending			NO and YES to YES. Two states meet, and they sit in different piles, because the
-184	11	pending			bare machine is the stamp itself and the stamp merges. Nobody ever had to cover
-184	12	pending			anything.
-184	13	pending			one pile                    the next pile
-184	14	pending			a pile of one            a pile of one
-184	15	pending			NO                      YES
-184	16	pending			cups covered: one arrow, nothing meets                    nothing to cover: two arrows meet
-184	17	pending			THEY MET INSIDE ONE PILE                               THEY MET FROM TWO PILES
-184	18	pending			Which two arrows meet? On the left they sat in one pile, told apart only by the cup. On the right, the stamp
-184	19	pending			with its box in the window, they sat in two.
-184	20	pending			One more fact about landing piles, and it ties back to chapter three. The halving
-184	21	pending			rule said each unit of cost pays for at most one halving. That holds exactly when
-184	22	pending			no landing pile of a move has more than two to the power of its price in it: a cost
-184	23	pending			of one allows piles of two, a cost of two allows piles of four. And that holds on a
-184	24	pending			machine of any size.
-184	25	pending			So say the machine has finitely many states, its record only grows, and its bare
-184	26	pending			machine forgets nothing. Then the toll is a price on crushing a pile: on taking two
-184	27	pending			states that look the same once the cups are covered, told apart only by what’s under
-184	28	pending			your hand, and making them one.
-184	29	pending			15.4 What’s left over is the ordinary computer
-184	30	pending			Put that together and you get the shape I’ve been circling since the night with the
-184	31	pending			Flatland video that the afterword tells about.
-185	1	pending			15.5 Shortcuts   185
-185	2	pending			Leave the tape in sight and cover every cup. Let the tape take its steps without
-185	3	pending			consulting a cup. How many things on the table might look exactly like the one tape
-185	4	pending			you see? One for every arrangement of the cups and the tally that’s allowed over
-185	5	pending			that tape.
-185	6	pending			On a finite machine suppose the tape itself never sends two different starts to the
-185	7	pending			same place, and the record only grows. On a move that raises the record two starts
-185	8	pending			must end up together somewhere. They had to begin over the same tape. Otherwise
-185	9	pending			even the tape would have lost a difference. That’s where the merge has to be. The
-185	10	pending			raise costs at least one. A window might show enough to charge for that move even
-185	11	pending			while it hides which cup went up. And if you charge in halvings, the biggest pile
-185	12	pending			you squeezed together sets a floor on the price.
-185	13	pending			That nature keeps a dimension like this over its own bare machines is a belief of
-185	14	pending			mine. What I have shown, and you can check, comes with its conditions showing. A
-185	15	pending			machine whose box answers to the computation and climbs an order is a row of cups,
-185	16	pending			one cup for each line. If it also has finitely many states, never lets its record come
-185	17	pending			down, and prices two arrows meeting, it has to pay this way. And when its bare
-185	18	pending			machine forgets nothing, what it pays for is exactly this. That’s what the Flatland
-185	19	pending			night saw, and in the model it held when I pushed. What the book stakes on the
-185	20	pending			world is narrower than that belief. It’s chapter twenty-three’s thesis, that nothing,
-185	21	pending			taken with everything it touches, gets more crowded on its own, and chapter zero’s
-185	22	pending			world, where nothing is ever lost. With those, counting tells you how much room
-185	23	pending			keeping something takes.
-185	24	pending			15.5 Shortcuts
-185	25	pending			Think of chapter ten’s table of buckets. Once the entry is there, you can look up
-185	26	pending			a block’s bucket without working through the sorting rule again. That’s what a
-185	27	pending			later machine wants from a box that’s up. Call a move that reads off the answer a
-185	28	pending			shortcut. It’s sound if it gives the answer the long way would have given.
-185	29	pending			But everything in this chapter covered the box, and it could only do that because
-185	30	pending			nothing in the machine read it. A machine that reads its box to take a shortcut isn’t
-185	31	pending			the machine this chapter studied: cover the box and the steps change. So what
-185	32	pending			happens when the machine actually reads its box? That’s the next chapter.
+181	1	retain	Keep the chapter number following the cover-the-row experiment.		CHAPTER 15
+181	2	retain	Keep the first part of the title identifying the same machine under examination.		The machine with the record
+181	3	retain	Dropped completes the title; the opening should make clear who loses sight of the record.		dropped
+181	4	revise	Covering a cup with my own hand and rolling a die twice doesn't fix what the other person sees.	Put the friend behind a screen and give the reader four spoken rolls to copy.	Cover the cup with your hand. Roll the die. Roll it again. If you write down every
+181	5	revise	“Everything the die did” could include a physical path the list never records.	Promise precisely the numbers in the order spoken.	number, you’ve kept everything the die did. Have you kept everything the machine
+181	6	retain	Ask whether the same visible run settles the hidden position.		on the table did? That depends on what can happen under your hand. Let’s try to
+181	7	retain	Keep the problem of recovering a cup from the numbers rather than just naming a projection.		get the cup back from the numbers.
+181	8	retain	The heading asks what can still be operated with information covered.		15.1 What’s left when you cover the cups
+181	9	revise	The chapter-four reminder doesn't give the visitor an initial condition.	Ask which way up the friend's cup was to start with.	Back in chapter four you covered a coin with your hand and watched the rest of the
+181	10	retain	Whether a visible machine still runs independently needs to be tested move for move.		machine run, move for move, as if the coin weren’t there. Do that with everything:
+181	11	retain	The visible list can be copied while the whole row and any tally are withheld.		cover the whole row of cups and the tally. What’s left still rolls the same numbers.
+181	12	retain	Give the visitor the starting cup as well as the complete list before replay.		Start with the cup down and show me every roll and I can tell you when the first six
+181	13	retain	With an unobserved initial position the same visible rolls can go with different histories.		came. Let somebody set the cup before I arrive and that same list no longer tells me
+181	14	retain	Covering a component and recovering its values from a record are two different jobs.		whether the cup was already up. Covering the cup is easy. Getting it back costs us a
+181	15	retain	Keep the missing condition as a question the visitor could actually ask.		question about the start.
+181	16	revise	“Turn left” needs a thing to turn or move and a space it can move in.	Put a playing piece in the center of three visible squares.	Try to break the trick. Write an instruction: if the cup is up, turn left; if it’s down,
+181	17	retain	The observer knows the instruction and sees the starting spot.		turn right. Cover the cup with your hand. I can see where the machine stands and
+181	18	retain	The instruction alone cannot choose between the left and right finishes.		read the instruction aloud. Can I tell which way to turn? Lift your hand and the
+181	19	retain	Both possible cup positions fit the same view before the move.		missing piece of the answer comes back. So the honest condition is: nothing in how
+181	20	retain	State the precise condition that no hidden component changes the next visible position for a given move.		the rest of the machine moves depends on the cups or the tally. Where that holds,
+181	21	revise	Calling every complement “the ordinary computer” assumes what sort of base the user supplied.	Define the bare machine by the matching-view test and then actually name the parts of a Turing base.	call what’s left the bare machine. It’s the ordinary computer, read without its record.
+181	22	revise	“A pile” is introduced without anything the reader could stack.	Make a card per full state with the visible picture on its back.	Over any one state of the bare machine there’s a pile: all the full states that look
+181	23	retain	Full states can share a visible back and differ in hidden components.		like that one once you cover the cups, differing only in their cups and their tally.
+181	24	retain	The picture pile is determined by what remains visible.		That’s chapter seven’s pile behind one picture, with the window being “everything
+181	25	revise	“Everything but the cups” quietly lets an earlier covered tally back into view.	Place the tally on the desk outside the game and specify the pictured spot.	but the cups.”
+181	26	retain	The second sorting groups by the complete result of one fixed instruction.		Every move has piles of its own too: the states that move sends to the same
+181	27	retain	Introduce the name landing pile after carrying out the second sort.		landing place. Call those its landing piles. A pile behind a picture is everything that
+181	28	retain	First sort by a view before a move, separately from the full position afterward.		looks the same before anybody moves. A landing pile is everything that ends up in
+181	29	retain	Use two alternative starting cards, one cup up and one down.		the same place after one move. Try a cup with your hand over it. Up and down look
+181	30	retain	The printed folio follows the first half of the cup comparison.		181
+182	1	retain	Retain the chapter header above the two sorts of the covered cards.		182   15 The machine with the record dropped
+182	2	retain	WAIT preserves both cup positions despite their equal visible backs.		alike to the watcher. Tell the machine to wait. Up stays up and down stays down.
+182	3	retain	STAMP puts both starts into one whole finish while the original picture pile stays the same.		One picture pile, two landing piles. Now tell it to stamp. Both starts finish up. Same
+182	4	retain	The shared visible picture doesn't determine which sorting question the reader is asking.		covered cup, different answer to the landing question. Keep the two kinds apart,
+182	5	revise	“Turns on how they meet” doesn't tell me how to do the second sort.	Ask for the instruction and compare the whole finishes.	because this chapter turns on how they meet.
+182	6	retain	The heading brings the Chapter 7 clerk back to a row of cups.		15.2 Pricing through a window, with a whole row
+182	7	retain	Price the move from the clerk's limited view rather than the experimenter's knowledge.		First the window question again, with a row of cups. Say a clerk prices each step
+182	8	retain	The clerk receives a picture taken both before and after the move.		from what comes through a window before and after it. The price never misses if it
+182	9	retain	For a never-missed raise collect at least one; exactness also specifies the no-raise case.		charges at least one for every step that turns up a cup. It’s exact if it also charges
+182	10	retain	Keep the price zero for any quiet step under the exact rule.		nothing for every step that turns up no cup. A clash is two steps that look the same
+182	11	retain	Two identical pairs of views that require different prices make a clash.		through the window, where one turned up a cup and the other didn’t.
+182	12	revise	“Put the box in the window” assumes the reader remembers how the box is used.	Give the first cup its threshold, “at least one,” and let the clerk see just it.	With one box, the fix in chapter seven was to put the box in the window. So
+182	13	retain	Test whether seeing one cup suffices by trying two actual button presses.		you might guess, for a row, that the window has to show some of the cups. Try the
+182	14	revise	The “smallest case” uses an indefinitely climbing count and many cups.	Start the trial at count one and introduce only the thresholds as needed.	smallest case. Let the record be a count that climbs: 0, 1, 2, and so on, with a cup
+182	15	retain	The threshold numbers each refer to the value of the same count.		for “at least 1,” a cup for “at least 2,” and so on. Let the window show only the first
+182	16	retain	Only the first cup is visible despite later thresholds being raised.		cup, “at least 1.” Let the count go up on some steps and sit still on others. Once
+182	17	revise	“Past one” is unnecessarily restrictive and omits the first easy pair of trials.	Start exactly at one with WAIT and ADD as alternatives.	it’s past one, that first cup is up before and after both kinds of step. So a step that
+182	18	retain	The second cup rises on ADD and remains down on WAIT although the first cup looks identical.		turned up a later cup looks exactly like a step that turned up nothing. That’s a clash.
+182	19	revise	“That's wrong too” gives a verdict before the reader tries the next viewing rule.	Invite a cheaper window and let the reader work out what it reveals.	So, you might guess next, the window has to show every cup. That’s wrong too,
+182	20	retain	The same two moves remain available when the window changes.		from the other side. Same counting record, with two moves: one adds one, the
+182	21	retain	The new window shows parity, meaning only EVEN or ODD.		other leaves it alone. Now let the window show only whether the count is even. You
+182	22	retain	Zero and two provide distinct counts with the same single reading.		can’t read the count off that window: 0 and 2 look the same through it. But look at
+182	23	retain	ADD changes the displayed word on either an even or an odd count.		when evenness changes. It changes on exactly the steps that add one, and on no
+182	24	retain	Only ADD changes parity under these two instructions, so the exact price is determined.		other step. So “charge one exactly when evenness changed” is exact, every time.
+182	25	retain	The observation that worked belongs to a pair of views.		That changed how I think about windows. A window doesn’t have to show the
+182	26	revise	“Has to show them move” suggests the cups themselves have to be visible.	Record a change in the two words without showing a cup or count.	cups to price them. It has to show them move.
+183	1	revise	The header implies paying always destroys information, including a voluntarily charged WAIT.	Ask instead where two starts actually met.	15.3 What a paid move destroys   183
+183	2	retain	The instructions above the diagram alternate ADD and WAIT with a final ADD.		adds one         sits still         adds one          sits still          adds one
+183	3	retain	The six displayed counts 0,1,1,2,2,3 agree with the five instructions.		the count       0                1                  1                 2                   2                3
+183	4	retain	The first window label is separate from the instruction labels.		a window on
+183	5	retain	Only the cup testing “at least one” appears on the middle row.		the first cup
+183	6	retain	The bracket spans one WAIT and one ADD with identical before-and-after cup views.		these two steps look the same
+183	7	retain	The bottom window is a different reader of the same run.		a window on
+183	8	retain	The parity labels match the numbers above from even zero to odd three.		even              odd                odd              even                even              odd
+183	9	retain	The label identifies the two possible words even and odd.		even or odd
+183	10	retain	Each of the three changes of word has a single red mark between columns.		one mark each time it changes: the right price, every time
+183	11	revise	Hiding only the count would still let the clerk read the button names and learn the charge.	Cover the numbers and button names before comparing the words.	Hide the count. An even number changes to odd whenever you add one. Can you tell that a mark is due?
+183	12	revise	Identifying one versus three needs a precise limit on the observation.	Ask what a visitor can learn from only the last word.	Can you tell whether the count is one or three?
+183	13	revise	“Carries over ... unchanged” asks the beginner to retrieve the whole proof from Chapter 7.	Derive the table rule again from a pair of pictures.	The rest of the clerk’s story carries over from chapter seven unchanged. If the
+183	14	retain	One pair cannot carry both the required positive fee and a required zero.		window has a clash, no price from it is exact. Any price that never misses has to
+183	15	revise	“Overcharge at least once for every step” needs the step and the run being counted.	Show why every quiet lookalike on a run must be charged when raises may not be missed.	overcharge at least once for every step that turns up no cup and still looks like one
+183	16	retain	There is a concrete one-or-zero rule attaining the minimum false charges.		that does. That’s the least it can overcharge, and there’s a price that overcharges
+183	17	retain	With no ambiguous pair the same table gives an exact price.		exactly that much. If the window has no clash, an exact price exists, and given
+183	18	retain	Enumerate every finite starting state and instruction with a test for matching views.		complete finite lists of states and instructions and a test for equal views you can
+183	19	revise	“Formal version of that first half” leaves the question undecided by a real clerk unnamed.	Distinguish whether a raise exists from how a search can tell none exists.	work it out. On an endless machine the formal version of that first half takes one
+183	20	revise	“The ordinary argument doesn't notice” asks the reader to skip exactly the difficult step.	Ask when the clerk can stop searching an endless list.	classical step of logic, which the ordinary argument doesn’t notice.
+183	21	revise	Paying is not the hypothesis that forces the merge in this argument.	Retitle the subsection “Where did the two starts meet?”	15.3 What a paid move destroys
+183	22	retain	Use a finite state space and a genuinely new lasting reading in the chair proof.		Now the piles. Chapter two showed that on a finite machine, a move that settles
+183	23	retain	Recall why two starts under the same raising instruction must meet somewhere.		something for good makes two arrows meet somewhere. Chapter five showed the
+183	24	retain	For a row it suffices to take the particular newly raised cup.		same for a step that turns up any cup, once cups only go up. On a finite machine
+183	25	revise	The tally need only be kept externally when its possible unbounded totals would break finiteness.	Put the receipt on the desk in the finite example and explain the indefinite paid-button case.	the tally sits beside the machine and not in its state, because chapter eleven showed
+183	26	revise	A machine with bounded total charges can have a bounded receipt.	Require the player to be able to keep pressing a paid button and generating new totals.	that a machine that keeps its own receipt needs endlessly many states, so there the
+183	27	retain	Return to the concrete question which two starting cards share a finish.		piles differ only in their cups. Which two arrows? It matters a great deal.
+183	28	retain	Two differing starting pictures that meet exhibit loss by the bare machine itself.		If the two states that meet sit in different piles, the bare machine lost a distinction
+183	29	revise	“The bare machine lost nothing” could be misread as a claim about every other pair.	Speak of the visible difference lost on this particular pair.	too: two of its own states became one. If they sit in the same pile, the bare machine
+183	30	retain	Two starting states with identical backs had only their hidden parts to distinguish them.		lost nothing. What got crushed was only ever under your hand: two states that
+183	31	retain	Keep the possible differences tied to the components actually hidden in that experiment.		looked the same once the cups were covered, told apart only by their cups or their
+183	32	retain	After a full merge even the uncovered whole state no longer distinguishes that pair.		tally, now made one.
+183	33	revise	“Where everything happens” suggests the base has no job of its own.	Examine an actual instruction on the bare machine.	You might guess it’s always the second kind, because the cups are where every-
+183	34	retain	The second kind is guaranteed when the bare move preserves distinct visible starts.		thing happens. It isn’t always. It depends on whether the bare machine forgets
+183	35	retain	The upcoming proof uses the bare transition for this one instruction.		anything on its own.
+184	1	retain	The even-page header identifies the chapter as the merge proof continues.		184   15 The machine with the record dropped
+184	2	retain	Keep the no-merge assumption local to the particular bare instruction.		Here’s the case where it’s the second kind. Say the bare machine, for this move,
+184	3	retain	Suppose two full starts do reach the same full finish under it.		never lands two of its own states on one, and two full states meet. Cover the cups,
+184	4	retain	Identical whole finishes necessarily give identical visible backs.		and their uncovered parts land in the same place too. But the bare machine keeps
+184	5	retain	Under bare injectivity identical visible finishes require identical visible starts.		its states apart, so those two uncovered parts must have been the same to begin
+184	6	retain	Therefore each pair of cards from the same landing pile had the same original back.		with, and the two states that met sat in the same pile. So in that case every landing
+184	7	retain	Containment of the landing pile in one picture pile is the precise result.		pile of the move lies inside one pile behind one picture.
+184	8	retain	The right-hand example drops exactly the bare no-merge assumption.		And here’s the case where it isn’t. Take the stamp from chapter four, and let
+184	9	retain	With the box in full view each starting state gets its own visible picture.		the window show the box itself, so each state is its own picture. The stamp sends
+184	10	retain	STAMP sends both NO and YES to YES under the same instruction.		NO and YES to YES. Two states meet, and they sit in different piles, because the
+184	11	retain	Here the bare move itself merges two distinct starts.		bare machine is the stamp itself and the stamp merges. Nobody ever had to cover
+184	12	retain	No hidden component was necessary for the counterexample.		anything.
+184	13	revise	The two labels above the left piles are very faint next to the red arrows.	Darken the labels and tell the reader the cup cards are alternative starts.	one pile                    the next pile
+184	14	retain	The two right piles each contain a single fully visible state.		a pile of one            a pile of one
+184	15	retain	Keep NO and YES as separate starting cards on the right.		NO                      YES
+184	16	retain	The black arrows show what remains visible below the two panels.		cups covered: one arrow, nothing meets                    nothing to cover: two arrows meet
+184	17	revise	The two small uppercase conclusions below the panels are hard to read at book size.	Use darker ink and let the caption refer to the black arrows under each pair.	THEY MET INSIDE ONE PILE                               THEY MET FROM TWO PILES
+184	18	revise	“They sat in one pile” gives the answer without telling the reader how to inspect the arrows.	Pick two starts in each panel and follow both red arrows to their common end.	Which two arrows meet? On the left they sat in one pile, told apart only by the cup. On the right, the stamp
+184	19	retain	On the right the distinct visible starting spots also occur in the lower drawing.		with its box in the window, they sat in two.
+184	20	retain	Link the size of a landing pile to the earlier halving rule.		One more fact about landing piles, and it ties back to chapter three. The halving
+184	21	revise	“One halving” needs a starting count and an ending count before a price makes sense.	Try three starts under a one-penny move with one surviving finish.	rule said each unit of cost pays for at most one halving. That holds exactly when
+184	22	retain	At cost c a landing pile is bounded by one doubled c times.		no landing pile of a move has more than two to the power of its price in it: a cost
+184	23	retain	One penny allows two, two pennies allow four possibilities behind one finish.		of one allows piles of two, a cost of two allows piles of four. And that holds on a
+184	24	revise	“Any size” hides how to test an infinite pile with finitely many cards.	Take allowance plus one from the pile for one direction; group any finite trial by its finishes for the other.	machine of any size.
+184	25	retain	Retain finiteness, a lasting rise and distinct bare starts staying distinct.		So say the machine has finitely many states, its record only grows, and its bare
+184	26	revise	“The toll is a price on crushing” needs an explicit pricing assumption.	State that a price card charging at least one on merging instructions makes the penny due.	machine forgets nothing. Then the toll is a price on crushing a pile: on taking two
+184	27	retain	Two complete starts over the same visible base differ only in the unobserved room.		states that look the same once the cups are covered, told apart only by what’s under
+184	28	retain	The two starts meet as full states under the instruction, not merely in the photograph.		your hand, and making them one.
+184	29	retain	Use the ordinary-computer heading to return to the role of a tape and its full working position.		15.4 What’s left over is the ordinary computer
+184	30	retain	Preserve the author's first-person recollection of the Flatland viewing.		Put that together and you get the shape I’ve been circling since the night with the
+184	31	revise	“That the afterword tells about” sends the reader elsewhere for the connection.	Give Devon a tape in view and put the extra record beside it on this page.	Flatland video that the afterword tells about.
+185	1	retain	The running head previews the shortcut experiment on the same page.		15.5 Shortcuts   185
+185	2	revise	“Leave the tape in sight” can leave the tape head and rule state unaccounted for.	Give the reader the working state and the square currently read as well as the tape.	Leave the tape in sight and cover every cup. Let the tape take its steps without
+185	3	retain	The tape must take its steps without consulting the cups for this projection.		consulting a cup. How many things on the table might look exactly like the one tape
+185	4	retain	Each visible base position may stand for many allowed hidden arrangements. Count a tally among them only when the whole machine includes it.		you see? One for every arrangement of the cups and the tally that’s allowed over
+185	5	retain	The pile is over the given whole tape-machine position, not a bare string of symbols.		that tape.
+185	6	revise	An ordinary unbounded Turing tape doesn't meet the finite-state premise.	For this part bound the tape length, alphabet, controls and cups and put the receipt outside.	On a finite machine suppose the tape itself never sends two different starts to the
+185	7	retain	Assume the chosen bare instruction preserves distinct starts and the full record stays up.		same place, and the record only grows. On a move that raises the record two starts
+185	8	retain	Some starts meet somewhere under this raising instruction.		must end up together somewhere. They had to begin over the same tape. Otherwise
+185	9	retain	They must have had the same bare position or the bare instruction lost a difference.		even the tape would have lost a difference. That’s where the merge has to be. The
+185	10	retain	State the one-unit minimum with the appropriate instruction price rule.		raise costs at least one. A window might show enough to charge for that move even
+185	11	retain	The even/odd clerk can charge a new raise without identifying the threshold.		while it hides which cup went up. And if you charge in halvings, the biggest pile
+185	12	retain	The largest landing pile constrains charges under the stronger halving rule.		you squeezed together sets a floor on the price.
+185	13	retain	Keep the author's stated belief about a dimension in nature as his personal interpretation.		That nature keeps a dimension like this over its own bare machines is a belief of
+185	14	retain	Separate what the table proves from how Devon reads the Flatland picture.		mine. What I have shown, and you can check, comes with its conditions showing. A
+185	15	retain	Keep the link from a rising ordered reading to individual threshold cups.		machine whose box answers to the computation and climbs an order is a row of cups,
+185	16	retain	Treat the checklist and threshold-chain constructions explicitly and retain finiteness for the merge result.		one cup for each line. If it also has finitely many states, never lets its record come
+185	17	retain	Under persistence and a price on a merging instruction, an actual rise incurs a floor.		down, and prices two arrows meeting, it has to pay this way. And when its bare
+185	18	revise	“Exactly this” may suggest there are no discretionary charges or unseen distinctions.	Identify the pair of starts over the same base position and what is forced to disappear there.	machine forgets nothing, what it pays for is exactly this. That’s what the Flatland
+185	19	retain	Retain Devon's account of what the Flatland picture prompted him to ask.		night saw, and in the model it held when I pushed. What the book stakes on the
+185	20	retain	Keep the reach of the physical claim distinct from the finite-state theorem.		world is narrower than that belief. It’s chapter twenty-three’s thesis, that nothing,
+185	21	retain	Connect the declared whole in Chapter 0 with including everything a device touches in Chapter 23.		taken with everything it touches, gets more crowded on its own, and chapter zero’s
+185	22	retain	If the whole preserves differences, ask what else has to retain the old distinction.		world, where nothing is ever lost. With those, counting tells you how much room
+185	23	retain	Counting the required room depends on what has been included in the whole.		keeping something takes.
+185	24	retain	The shortcuts heading changes from an independent base to one that can consult the record.		15.5 Shortcuts
+185	25	retain	The table of groups from Chapter 10 supplies a familiar saved answer.		Think of chapter ten’s table of buckets. Once the entry is there, you can look up
+185	26	retain	Looking up a stored group avoids redoing a sorting rule.		a block’s bucket without working through the sorting rule again. That’s what a
+185	27	retain	Reading a saved answer is a concrete example of taking a shortcut.		later machine wants from a box that’s up. Call a move that reads off the answer a
+185	28	retain	Soundness requires agreement with the full check on the present item.		shortcut. It’s sound if it gives the answer the long way would have given.
+185	29	revise	“Nothing in the machine read it” confuses the base with a whole machine allowed to read its cups.	State the exact condition that the bare move can proceed without that information.	But everything in this chapter covered the box, and it could only do that because
+185	30	retain	Let the machine consult its saved answer before deciding to skip a check.		nothing in the machine read it. A machine that reads its box to take a shortcut isn’t
+185	31	retain	Covering the deciding card can remove the information needed for the next move.		the machine this chapter studied: cover the box and the steps change. So what
+185	32	retain	Ask what earns a shortcut and what could invalidate it before Chapter 16.		happens when the machine actually reads its box? That’s the next chapter.
 186	1	pending			CHAPTER 16
 186	2	pending			Reading the box
 186	3	pending			Leave the cup where the machine can see it. If it’s up, let the machine go straight
