@@ -24,6 +24,8 @@ Read the illustrated instruction back to the author as something you actually di
 
 When two accounts of an experiment disagree, give each observer an actual object to read. In the demon drawing, the stone shows where either trial can finish. The paper belongs to someone who saw one trial. Cross out a candidate on the slip and trace both arrows on the stone again. When a sentence says that something disappeared, the reader should be able to point to what disappeared and from whose account.
 
+Try to beat an example before it goes to print. If two photographs are supposed to be identical, look for a reflection, a different crop or a timestamp. Say what the friend actually receives. If a particular observation is supposed to leave two answers possible, make both objects that would produce it. A ball and a round tin can meet the same sheet in the same circle. Having that second object in hand gives the reader a reason for the limit.
+
 ## A decision for every line
 
 Use the fixed 611-page edition at commit `0cff0a61f391d6200d3b2c6305b6426f1da09616`, PDF SHA-256 `ca229fe3782d3d782a387a07057cb1e48379a056c391cb70e16be5c067a3a805`. The cover is page 1. Each row in `line-audit.tsv` quotes one nonblank line from the layout-preserving PDF extraction. Its page and line identify it even when the words repeat. Preserve that original wording as edits move the typeset lines. `visual-audit.tsv` records what the eye sees, including words baked into artwork, marks, panels and deliberately blank leaves. Add a separate entry for each image-only label as it is found.
