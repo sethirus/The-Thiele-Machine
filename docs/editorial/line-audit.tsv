@@ -3356,372 +3356,372 @@ page	line	decision	reading	revision	original
 117	16	retain	The growing file of separately accessible answers accounts for the growing room requirement.		never stops growing.
 117	17	revise	“Was anything ever checked?” needs the stipulated pass condition for this example.	Ask whether any check ever passed and let the first lasting tick answer that.	Ask the file a smaller question, “was anything ever checked?”, and it becomes a
 117	18	retain	The one-way record survives without preserving each round's individual sheet.		single box that only goes up. That’s the kind of record a Thiele machine keeps.
-117	19	pending			8.5 Computed, stored, established
-117	20	pending			Take the two lists off the computers and mix them up. Whichever sheet you pick up,
-117	21	pending			you can read the answer. Now try answering three different questions about it.
-117	22	pending			Computed is about the steps. The first computer computed the sorted list. The
-117	23	pending			second didn’t.
-117	24	pending			Stored is about the bits. Both stored it.
-117	25	pending			Suppose you stood in the first warehouse while the checker ran. You saw it test
-117	26	pending			this list, saw it pass, and saw the job finish. Now trade places with me. I came in
-117	27	pending			after the lamps went dark. Which lamp lets me say what you saw? None. Something
-117	28	pending			happened that I can’t recover from either sheet. What I’d like the machine to keep
-117	29	pending			for me is a mark the copier couldn’t have made just by typing.
-117	30	pending			Four words, and I’ll hold them still from here on. A check is the test, the thing
-117	31	pending			that could say no. A commit is the closing: the question shut for good, about that
-117	32	pending			version of that thing. The record is whatever stays behind to say so. And established,
-117	33	pending			in the sense a machine can carry, is all three, about one thing.
-117	34	pending			What if the second computer, handed the typed-in list, runs the check on it? Then
-117	35	pending			it has what the first had, and if it closes the question and keeps the record, it has
-117	36	pending			established the list is in order. It didn’t sort and doesn’t need to. The line here is
-117	37	pending			between checked and unchecked, not between worked hard and didn’t. Whatever
-117	38	pending			this book counts, it isn’t effort.
-118	1	pending			118   8 Established
-118	2	pending			8.6 The clerk who forgets everything
-118	3	pending			The picture of a computer in chapter one was a person with a pencil, a strip of paper
-118	4	pending			and a short list of rules, and Turing’s 1936 paper takes it a long way. He’s careful
-118	5	pending			with the clerk’s mind: whatever the clerk knows, beyond a handful of states, has
-118	6	pending			to go down on paper. Then he goes all the way. He imagines the clerk getting up,
-118	7	pending			walking off, forgetting everything, and coming back later. To pick up where he left
-118	8	pending			off, the clerk leaves himself “a note of instructions,” and Turing says that note is the
-118	9	pending			clerk’s state of mind, as far as the computing goes. Marks on paper and a note are
-118	10	pending			the whole state.
-118	11	pending			The two computers are sitting right inside that. Suppose the clerk didn’t write
-118	12	pending			the note. Somebody slipped it under the door, in the right form, with the right
-118	13	pending			instructions. He comes back, reads it, carries on, and every mark he makes from
-118	14	pending			then on is exactly what he’d have made if he’d written it himself. Turing’s model
-118	15	pending			can’t tell the clerk who did the work from the clerk who was handed a note saying
-118	16	pending			he did. It was never asked to. Turing wanted something you could check without
-118	17	pending			crawling into anybody’s head, and a note on a desk is as checkable as it gets. That’s
-118	18	pending			why the paper still works ninety years later. A Turing machine could keep a note of
-118	19	pending			who wrote the note, and rules about who’s allowed to. This one just doesn’t.
-118	20	pending			So the founding picture of computing is a man who leaves his desk, forgets
-118	21	pending			everything he was doing, and trusts a sticky note. I relate to him deeply.
-118	22	pending			8.7 Information doesn’t have it either
-118	23	pending			What if one computer got more information than the other? Before we can try that
-118	24	pending			answer we need to know what we’re counting. Suppose I have four equally likely
-118	25	pending			messages to send you. We could agree to send 00, 01, 10 or 11. Two marks on the
-118	26	pending			wire tell you which one I picked. Would the wire need a third mark if one message
-118	27	pending			said the list had been checked and another said it hadn’t? In 1948 Claude Shannon
-118	28	pending			was asking what a channel has to carry for a message to reach the other end. That’s
-118	29	pending			why he said its meaning was “irrelevant to the engineering problem.” Give our two
-118	30	pending			computers the same chances for each message and let them send the same one.
-118	31	pending			Shannon’s count agrees down to the last bit. You still can’t tell which computer
-118	32	pending			checked the list.
-118	33	pending			What if I hand you just one message? Say it’s a hundred sevens in a row. You
-118	34	pending			could copy them out, or you could write an instruction: print a seven a hundred
-118	35	pending			times. Both give me back every last seven. How short an instruction could do the
-118	36	pending			job? Agree on the language the instructions have to run in, then count the length of
-118	37	pending			the shortest program that prints the message. In the 1960s Ray Solomonoff, Andrei
-118	38	pending			Kolmogorov and Gregory Chaitin each arrived at a version of that idea. Use the same
-119	1	pending			8.7 Information doesn’t have it either   119
-119	2	pending			language to measure the strings on our two computers. The letters match, so the
-119	3	pending			shortest program for one works for the other. And running a program can’t add much
-119	4	pending			of that kind of information. What comes out can’t hold more than what went in
-119	5	pending			plus the program, give or take a little. Leonid Levin, who studied under Kolmogorov,
-119	6	pending			proved a general version, and has a line for it that’s too good not to repeat: you can
-119	7	pending			torture an uninformed witness all you want, you won’t get information about the
-119	8	pending			crime.
-119	9	pending			That doesn’t say sorting tells a person nothing. A person in a hurry can read the
-119	10	pending			smallest number straight off the first slot of a sorted list. Short descriptions, useful
-119	11	pending			access, and a record that a particular check ran are three different things.
-119	12	pending			Logic says the same thing in a different coat. The standard logic of knowing, the
-119	13	pending			one Jaakko Hintikka worked out in 1962, has a property called logical omniscience:
-119	14	pending			if you know some facts, you automatically know everything that follows from them.
-119	15	pending			So by that logic, once you knew every number on your list, you already knew
-119	16	pending			whether it was in order. Hintikka flagged the problem himself, and people have been
-119	17	pending			trying to fix it ever since. The fixes read like a pile until I asked each one the same
-119	18	pending			question: when it lets you write “known” next to “in order,” what does it make you
-119	19	pending			write in the margin? Hintikka’s margin is empty. Each fix writes one thing there.
-119	20	pending			The closest one to me is Sergei Artemov’s. He wanted a logic that could name
-119	21	pending			the proof itself: you only get to know a thing if you’ve built an actual reason for it,
-119	22	pending			and the reason travels along with the claim. That’s almost a record. Almost, because
-119	23	pending			nothing in his margin says the reason was ever run, or when. Try writing down
-119	24	pending			the reason, then count the steps you take to check it. Now count the space it takes
-119	25	pending			up on your sheet. These can be different burdens. Ho Ngoc Duc made knowing
-119	26	pending			take steps of reasoning, and Artemov and Roman Kuznets asked how big a reason
-119	27	pending			can get before knowing by it stops being practical. Francisco Bavera and Eduardo
-119	28	pending			Bonelli turned it into a programming language whose terms carry the history of the
-119	29	pending			computation that made them, and Samuel Bucheli, Meghdad Ghari and Thomas
-119	30	pending			Studer put reasons on a time line where they last and change.
-119	31	pending			Line those up against what this chapter wants in the margin: earned, paid for,
-119	32	pending			permanent, and placed at a step in the run. Artemov’s reason is nearly earned. The
-119	33	pending			counted versions put prices on reasoning. The time line gives dates. What none
-119	34	pending			of them has is the closing of a question as a single step with a price on it. Mine
-119	35	pending			has two soft spots of its own, though. Artemov’s margin holds the reason itself,
-119	36	pending			and mine only says a check passed. And their prices grow with how hard the thing
-119	37	pending			was to know; this book charges the step that closes the question, and how long the
-119	38	pending			checking took never enters it. For a measure of effort, read theirs.
-119	39	pending			And yet you know something after the sort that you didn’t before. You can stop
-119	40	pending			worrying. Something happened, and it’s the first solid clue: whatever established is,
-120	1	pending			120   8 Established
-120	2	pending			it isn’t new bits. It’s the same bits, settled: a question sorted into yes and no, with
-120	3	pending			yes made to stay.
-120	4	pending			8.8 Statues that walk off
-120	5	pending			If it isn’t in the information, maybe it’s in the knowing, so I went and read the
-120	6	pending			philosophers. They’d been arguing about the difference between having the right
-120	7	pending			answer and knowing it for a couple of thousand years.
-120	8	pending			Plato’s version is a joke about statues. There was a story that the sculptor
-120	9	pending			Daedalus made statues so lifelike they’d walk off if you didn’t tie them down. True
-120	10	pending			beliefs, Plato says in the Meno, are like that: they wander off, and they’re not worth
-120	11	pending			much until you tie them down with the reason why. Once they’re tied down, they’re
-120	12	pending			knowledge, and they stay put. Knowledge tied to a reason, and knowledge that
-120	13	pending			stays.
-120	14	pending			Can you have a reason, get the answer right, and still miss what happened? Try
-120	15	pending			this with two people, Smith and Jones, up for the same job. Smith has good reason
-120	16	pending			to think Jones will get it, and he’s counted the coins in Jones’s pocket: ten. So Smith
-120	17	pending			figures, with good reason, that the man who gets the job has ten coins in his pocket.
-120	18	pending			Then Smith gets the job, and, without knowing it, Smith also has ten coins in his
-120	19	pending			pocket. Smith had a belief that was true and backed by a reason, and it still wasn’t
-120	20	pending			knowledge. He was right by luck, because his reason was about the wrong pocket.
-120	21	pending			This is the example the philosopher Edmund Gettier used in 1963. His paper took
-120	22	pending			three pages. The part we need fits in those two pockets.
-120	23	pending			That’s the push that matters for a machine. Checking one pocket and closing the
-120	24	pending			question about another is right by luck. So whatever a machine closes, the check
-120	25	pending			behind it has to be about this very claim, and here’s exactly what that means. Four
-120	26	pending			things.
-120	27	pending			It checks the same property the commit names, not a cousin of it.
-120	28	pending			It checks that property on the same thing the commit names, not the thing next
-120	29	pending			to it.
-120	30	pending			Nothing has written to that thing between the check and the commit, so it’s still
-120	31	pending			the same version the check looked at.
-120	32	pending			And the check is honest: it says yes when the property holds and no when it
-120	33	pending			doesn’t, on anything it could ever be handed.
-120	34	pending			Break the first three and you’re Smith with his ten coins. Break the fourth and
-120	35	pending			the check is a rubber stamp. Two notes on those. The fourth asks a little more
-120	36	pending			than it needs, because to rule out luck a check only has to never say yes when the
-120	37	pending			property is false. And the third is a very old bug in computing wearing Gettier’s
-120	38	pending			coat. Security people call it time-of-check to time-of-use: you check a file, you use it,
-120	39	pending			and something swaps the file in between. Matt Bishop and Michael Dilger wrote up
-121	1	pending			8.9 What “could have failed” means   121
-121	2	pending			how to hunt for it in 1996. Databases guard against the same thing by making sure,
-121	3	pending			just before a commit, that nothing they read has been written since; H. T. Kung and
-121	4	pending			John Robinson called that optimistic concurrency control in 1981. A philosopher’s
-121	5	pending			pocket and a programmer’s race condition are the same bug. One limit belongs here
-121	6	pending			too. A machine can only promise “nothing has written to that thing” about its own
-121	7	pending			memory. For brake pads or a voter roll, that condition becomes an assumption about
-121	8	pending			whoever measured.
-121	9	pending			Does anything fix Gettier for good? People tried for years. The first patch was “no
-121	10	pending			false steps in the reasoning.” Then the philosopher Alvin Goldman came back with
-121	11	pending			barns, crediting them to Carl Ginet. You’re driving through a county that, without
-121	12	pending			your knowing, is full of fake barns, just painted fronts propped up to look real. You
-121	13	pending			look at the one real barn and think “that’s a barn.” It’s true, you believe it, you have
-121	14	pending			a good reason—your own eyes—and there’s no false step anywhere. And you were
-121	15	pending			still lucky: if you’d glanced at the next one over you’d have believed the same thing
-121	16	pending			and been wrong. Every patch gets a new barn. What I keep from that: whether a
-121	17	pending			check was good isn’t only about this one case. It’s about what the check would have
-121	18	pending			done on the cases next door.
-121	19	pending			8.9 What “could have failed” means
-121	20	pending			I keep saying the first computer’s check could have failed. The computer is determin-
-121	21	pending			istic. Given your list, the check was always going to pass. So in what sense could it
-121	22	pending			have failed?
-121	23	pending			Here’s the sense. Hand it the slip with 2, 4, 7 on it. It says yes. Swap the last two
-121	24	pending			numbers and try again. This time it catches the 7 before the 4. It says no. That’s
-121	25	pending			all there is to it, and chance has nothing to do with it. A check splits every possible
-121	26	pending			input into a pile it says yes to and a pile it says no to, and “could have failed” means
-121	27	pending			the no pile isn’t empty. A check that says yes to everything has an empty no pile,
-121	28	pending			and it tells you nothing, however long it runs. The philosopher Robert Nozick made
-121	29	pending			a version of this a condition for knowing, in 1981: you know a thing only if, had it
-121	30	pending			been false, you wouldn’t believe it.
-121	31	pending			Notice that “could have failed” is about what the check would have done on
-121	32	pending			other lists. It’s not a fact about the finished state at all. Look at the first computer’s
-121	33	pending			memory: a sorted list. Nothing in those bits says “and whatever made me would
-121	34	pending			have caught a mistake.” That’s exactly why the only way a machine can own this is
-121	35	pending			to write something down at the moment the check passes, and have that something
-121	36	pending			mean what it says. Even then the record only carries half of it. It can say a check
-121	37	pending			ran on this version and passed. That the check would have said no on a bad list is a
-121	38	pending			fact about the checker, and that half rests on a proof about the checker, made once,
-121	39	pending			outside any run.
-122	1	pending			122   8 Established
-122	2	pending			Rig a check to pass only on your one list. Is that cheating? No. It’s an honest
-122	3	pending			check of a different claim: “this is that exact list.” Its no pile is huge: every other list.
-122	4	pending			It establishes exactly that and nothing more. A check establishes what it’s honest
-122	5	pending			about.
-122	6	pending			And one thing I’ll say plainly now: nothing here stops you from asking a question
-122	7	pending			that can’t come out no, like “is the number of cups on this table at least zero?” Ask
-122	8	pending			one, pay for the check and the close, and nothing is established but the record of
-122	9	pending			asking.
-122	10	pending			8.10 Computing already had a word for it
-122	11	pending			Suppose a bank has taken ten dollars out of my account and is about to put them
-122	12	pending			into yours. If the power goes out between the two, which changes should still count
-122	13	pending			when it comes back? I want both changes to count together or neither to count.
-122	14	pending			Otherwise ten dollars can vanish on the trip from my account to yours. That’s the job
-122	15	pending			of COMMIT. A database does a pile of tentative work, and then there’s one moment,
-122	16	pending			the commit, written to a log, after which the change counts.
-122	17	pending			Jim Gray, who more or less built the theory behind that, opens his 1981 paper on
-122	18	pending			it by saying the idea comes from contract law, and his example is a wedding. People
-122	19	pending			negotiate, somebody asks, two people say “I do,” and from then on it’s binding. If it
-122	20	pending			was a mistake, you don’t erase it. You do another transaction to fix it, the way a bad
-122	21	pending			contract gets a second contract.
-122	22	pending			The wedding was a philosopher’s example first. J. L. Austin, lecturing at Harvard
-122	23	pending			in 1955, said “I do” makes a marriage; it doesn’t describe one, and sayings like that
-122	24	pending			aren’t true or false. They can misfire: the wrong person says it, a step gets skipped.
-122	25	pending			A commit works the same way. Writing the commit record doesn’t report that a
-122	26	pending			question got closed. Writing it is the closing. It can’t be false; it can misfire, by
-122	27	pending			closing without the check, or about the wrong pocket. Then somebody else reads
-122	28	pending			the record, and for them it turns into a report, “this was checked and closed,” and
-122	29	pending			a report can be false. That’s how a commit gets tied to the truth: through a check,
-122	30	pending			and no further than the check reaches.
-122	31	pending			Robin Milner, building a proof checker in the 1970s, ran out of memory, so he
-122	32	pending			decided to keep only the finished theorems and throw the proofs away, like a teacher
-122	33	pending			rubbing out the blackboard to make room. But suppose I pick up a piece of chalk
-122	34	pending			and write a claim of my own. With the blackboard wiped, how do you tell mine
-122	35	pending			from one the checker proved? His answer was beautiful. Theorems got their own
-122	36	pending			type in the programming language, and the only way to make one was through the
-122	37	pending			rules of logic. You couldn’t forge one because the language wouldn’t let you build it
-122	38	pending			any other way. He named that language ML, for Meta Language. I wanted to call
-122	39	pending			my machine the meta machine. I’m choosing to treat that as a coincidence.
-123	1	pending			8.10 Computing already had a word for it   123
-123	2	pending			Bitcoin keeps a history that’s expensive to replace. A node that comes back online
-123	3	pending			checks the candidate chains against its rules and follows the valid one with the
-123	4	pending			most work behind it. Replacing an old block means redoing the work that ties every
-123	5	pending			later block to it. That’s protection under assumptions about the attacker and the
-123	6	pending			network, and a recent block can still be undone. And the work is tied to something
-123	7	pending			scarce, electricity and hardware. A unit of cost in this book is tied to nothing. The
-123	8	pending			economist Eric Budish showed in 2025 what that tie has to cost: for Bitcoin’s kind
-123	9	pending			of trust to hold, the honest work has to stay expensive at every moment compared
-123	10	pending			with what an attacker could win. A flat charge of one unit can’t do that, and isn’t
-123	11	pending			trying to. It’s a count, not a lock. The lock is the rule that the close waits for the
-123	12	pending			check, and it would work at a price of zero. The price is there because, on a finite
-123	13	pending			machine, keeping the answer makes two arrows meet.
-123	14	pending			And Bitcoin wasn’t first. Pull on its footnotes and three of the eight references
-123	15	pending			in the paper that started it point to Stuart Haber and Scott Stornetta, who in 1991
-123	16	pending			worked out how to stamp a document with a time nobody could fake later, by
-123	17	pending			chaining each stamp to the ones before. A company built on their idea, Surety,
-123	18	pending			printed a short fingerprint of its chain in the classified ads of the New York Times
-123	19	pending			once a week from 1995, and was still doing it in 2018, under “Notices & Lost and
-123	20	pending			Found,” according to a piece the journalist Daniel Oberhaus wrote that year. To
-123	21	pending			make a record nobody could quietly rewrite, they put it somewhere a million people
-123	22	pending			would keep a copy without meaning to.
-123	23	pending			All of those work. I lean on all of them. The next thing isn’t “they’re broken.”
-123	24	pending			It’s where they sit. The database’s commit is bits in a log, kept by a database
-123	25	pending			program, on a machine whose own step will overwrite those bits the moment some
-123	26	pending			instruction says to. Milner’s guarantee holds inside programs written in his language
-123	27	pending			and nowhere else. Bitcoin is a set of rules running on ordinary computers that do
-123	28	pending			whatever they’re told. Each one is a program or a rule sitting on top of a machine
-123	29	pending			that can’t tell the two computers apart.
-123	30	pending			Try putting the check at the one door every action has to pass through. Now
-123	31	pending			try to go around it. Security people call that a reference monitor. James Anderson
-123	32	pending			described it in a 1972 planning study for the US Air Force: a piece every access
-123	33	pending			passes through, that can’t be tampered with, and small enough to check. Fred
-123	34	pending			Schneider argued that a monitor that only watches a run as it goes can enforce only
-123	35	pending			rules whose breaking shows up at some point you can name, and “no close without
-123	36	pending			an earlier passing check of the same claim” is one of those. And Arthur Azevedo de
-123	37	pending			Amorim and six coauthors built monitors that check a rule at every single instruction,
-123	38	pending			and proved them correct.
-123	39	pending			Putting a rule under every program, so nothing can get around it, is their move,
-123	40	pending			not mine. A monitor that wouldn’t let any program raise its record without paying
-123	41	pending			and without the check first would be one way to build what this book describes.
-124	1	pending			124   8 Established
-124	2	pending			That’s an implementation, not the thing. What I’m putting under that move is
-124	3	pending			narrower: a record that has to be paid for, that has to be earned, and a reason from
-124	4	pending			counting why, on a finite machine, the move that raises a record that never comes
-124	5	pending			down is a move where two arrows meet.
-124	6	pending			8.11 The two computers, put back together
-124	7	pending			Here’s the two-computer story again, rebuilt as Thiele machines, with the record
-124	8	pending			and a running count written out. The record here is established: it goes up only
-124	9	pending			right after a check of the claim passes. The prices are one to check, one to raise the
-124	10	pending			record, and nothing for ordinary work.
-124	11	pending			Why does the check cost anything, if effort never counts? Not for the work. The
-124	12	pending			check leaves a mark saying it passed, so the raise can see it, and you’ve already
-124	13	pending			drawn what that mark does: “true and unchecked” and “true and checked” both
-124	14	pending			land on “true and checked.” Two arrows meet, so Bennett’s rule charges it. The
-124	15	pending			raise costs one because that’s the toll. And the copier’s raise costs one even though
-124	16	pending			it’s refused, because the price is on the button, the same as the stamp pressed on
-124	17	pending			YES in chapter four.
-124	18	pending			step    sorter does              record   count   copier does                record   count
-124	19	pending			start   nothing yet                no       0     nothing yet                  no       0
-124	20	pending			1       sorts (ordinary steps)     no       0     copies in the typed list     no       0
-124	21	pending			2       checks “in order” on       no       1     (no check)                   no       0
-124	22	pending			this list: passes
-124	23	pending			3       raises the record         yes      2      tries to raise      the     no       1
-124	24	pending			record: refused
-124	25	pending			At the end, the lists are still the same. Everything else differs. The sorter’s record
-124	26	pending			is up and its count reads 2. The copier’s record is down, and it paid 1 for the attempt,
-124	27	pending			because an attempt costs what it costs. Nothing the copier can do raises its record
-124	28	pending			without first running a passing check of the claim. And anything that lets through
-124	29	pending			only the list can’t tell you which is which. Walk the warehouse now and there’s
-124	30	pending			finally a lamp that’s lit in one and dark in the other.
-124	31	pending			How literally should you take that table? It’s a picture of the condition, and that
-124	32	pending			condition is the whole of what established means. What it needs from the question
-124	33	pending			is a checker that says yes exactly when the answer is yes. Without one, the record is
-124	34	pending			honest about whatever the checker reads, and only by convention about your list.
-124	35	pending			That’s Gettier’s pocket again.
-124	36	pending			And a lamp for whom? The record is bits too. It’s a lamp in the machine, for
-124	37	pending			anybody walking that warehouse. Print it out and hand it across a desk, and you’re
-124	38	pending			back at the sticker on the windshield: the person reading it has to trust whoever
-124	39	pending			handed it over, or have some way to check the box that says it ran. That’s the last
-124	40	pending			chapter’s problem, and this book doesn’t solve it. What changes is the question,
-125	1	pending			8.12 What putting it in the step buys   125
-125	2	pending			from “did it run?” to “do I trust the box that says it ran?” That’s a smaller question.
-125	3	pending			It isn’t no question.
-125	4	pending			So, back to the list from the start of the chapter. The windshield sticker is about
-125	5	pending			whether a piece of paper is genuine, and nothing here touches it. The “all tests
-125	6	pending			passed” sheet fits only if the test is a checker proved to mean what it says; a set of
-125	7	pending			tests that can miss a bug establishes “this procedure said yes,” which is true and
-125	8	pending			smaller. An audit or a ledger kept by a program on an ordinary computer is bits the
-125	9	pending			program wrote; it fits only where the step underneath keeps the record and refuses
-125	10	pending			to raise it without the check. A proof is one example: checking its steps is a check
-125	11	pending			that can say no, though whether its statement says what you meant is still yours to
-125	12	pending			read. The AI that sounds sure of itself isn’t touched at all.
-125	13	pending			Now the honest half. Take away the rule that the raise waits for the check, and
-125	14	pending			keep only the bare toll from chapter zero, and the copier has an easier move: pay
-125	15	pending			one, raise the record, done. The toll is satisfied and the receipt is real, but it’s a
-125	16	pending			receipt for nothing. The bare toll prices the closing of the door. The check behind it
-125	17	pending			goes unpriced and unrequired. That’s why established is a condition you add, not
-125	18	pending			something the definition hands you.
-125	19	pending			8.12 What putting it in the step buys
-125	20	pending			The hardest objection is one I’d rather make myself. You defined a mark and a
-125	21	pending			charge, then showed the charge gets paid when the mark goes up. That’s your
-125	22	pending			definitions agreeing with each other.
-125	23	pending			For the bare machine, that’s fair, and the copier’s receipt for nothing is the proof.
-125	24	pending			What makes the record mean established is the condition that it goes up only after a
-125	25	pending			check of that very claim passed. That covers the first three of the four conditions,
-125	26	pending			and the fourth, an honest checker, is a fact about the checker. And the condition
-125	27	pending			isn’t about one program. On every run from a clean start, if the record is up, then
-125	28	pending			somewhere earlier a check of the claim passed, with nothing touching the thing
-125	29	pending			between the check and the raise. That’s proved twice: once for the machine where
-125	30	pending			the check and the raise are one step, and again for the table above, where the check
-125	31	pending			leaves a mark, a write clears it, and the raise only goes up on the mark.
-125	32	pending			So a raised record, from a clean start, tells you a claim went through a passing
-125	33	pending			check before the raise. That piece of history is what it keeps, and only that. It doesn’t
-125	34	pending			say the claim still holds at the end; the thing it’s about can change after the raise.
-125	35	pending			The record stays up about the version that was checked.
-125	36	pending			That “every run” is what a rule on every step buys. A log written by one program
-125	37	pending			is only as good as that program. A rule the step itself enforces covers every run,
-125	38	pending			hostile programs included. There are two limits on that “every,” and I’ll say them
-125	39	pending			now so you don’t have to find them later. It’s every run, not every everything: every
-126	1	pending			126   8 Established
-126	2	pending			run from a clean start, one step at a time, on a step that does what its definition says.
-126	3	pending			A hostile start, a soldering iron on the record’s bit, or a hostile reader is outside it.
-126	4	pending			And on their own, the record and the count are what people who prove programs
-126	5	pending			correct call ghost state. Erase them and every program computes exactly what it did
-126	6	pending			before. What isn’t ghost is whatever the step reads before it lets the record rise: the
-126	7	pending			check in front of it.
-126	8	pending			A computer that runs a Thiele machine, your laptop say, isn’t that machine.
-126	9	pending			It implements it, inside bounds, the way a laptop implements a Turing machine.
-126	10	pending			Turing’s tape never runs out, and a laptop’s memory does; strictly, a laptop is a very
-126	11	pending			big finite machine, and it acts like a Turing machine only on the computations that
-126	12	pending			fit. Nobody minds, because the bound is known and most of what people compute
-126	13	pending			fits. That’s the same deal any device running a Thiele machine gets. The bounds
-126	14	pending			aren’t fine print. They’re the whole difference between running a model and being
-126	15	pending			one.
-126	16	pending			How much can a difference in size matter? On 4 June 1996 the first Ariane
-126	17	pending			5 rocket lifted off and broke apart about forty seconds later. The inquiry board,
-126	18	pending			chaired by the mathematician Jacques-Louis Lions, traced it to one conversion in
-126	19	pending			the guidance software: a 64-bit number, a value tied to horizontal speed, squeezed
-126	20	pending			into a 16-bit whole number. On Ariane 4, where the software came from, that value
-126	21	pending			could never get big enough to overflow, because of how that rocket flew.
-126	22	pending			Ariane 5 flew differently. The value got too big, the backup unit failed on it,
-126	23	pending			the main unit failed the same way a fraction of a second later, and the code doing
-126	24	pending			the converting didn’t even serve a purpose once the rocket was off the ground; it
-126	25	pending			was kept so the software would match the old rocket’s. The board’s report says the
-126	26	pending			assumption that made the conversion safe had been agreed on and then, without
-126	27	pending			anyone meaning to, kept out of sight of any outside review.
-126	28	pending			An assumption about size that holds on one machine is a fact about how that
-126	29	pending			machine gets used. The code doesn’t carry it, and yet it travels with the code without
-126	30	pending			anybody noticing. The only defense I know is the dull one: write the assumption
-126	31	pending			into every statement that needs it, where the next person will trip over it.
+117	19	retain	The three terms in the heading set three questions the warehouse can now answer separately.		8.5 Computed, stored, established
+117	20	revise	I liked being handed the sheets but didn't know what marks I was supposed to inspect.	Turn them over one at a time and read the actual row on each.	Take the two lists off the computers and mix them up. Whichever sheet you pick up,
+117	21	revise	The reader is told to answer questions without being given the questions.	Ask first what's on the sheet, then whether this computer sorted its input.	you can read the answer. Now try answering three different questions about it.
+117	22	revise	Calling one result computed implies that copying may not be computation.	Ask what steps each ran, including the steps needed to make a copy.	Computed is about the steps. The first computer computed the sorted list. The
+117	23	revise	This bare denial gives the wrong impression about the second computer.	Identify copying as its job and distinguish it from sorting.	second didn’t.
+117	24	retain	Both machines stored the row. Keep that word beside the practical test of reading either printout.		Stored is about the bits. Both stored it.
+117	25	revise	Standing in the warehouse repeats the earlier visit without telling me how to remedy the missing lamp.	Start with a square associated with this version and actually run the test.	Suppose you stood in the first warehouse while the checker ran. You saw it test
+117	26	retain	The checker tested this particular list and finished. These are the events the new square has to attest to.		this list, saw it pass, and saw the job finish. Now trade places with me. I came in
+117	27	revise	Dark lamps are wrong for a storage device whose output is a pattern of lit and dark lamps.	Ask the reader to look at the identical printed rows and their blank backs.	after the lamps went dark. Which lamp lets me say what you saw? None. Something
+117	28	retain	The two sheets cannot say who did the checking. Retain that as the question the added square must answer.		happened that I can’t recover from either sheet. What I’d like the machine to keep
+117	29	retain	The copyist's ability to manufacture the marks by hand remains a good test of the proposed design.		for me is a mark the copier couldn’t have made just by typing.
+117	30	revise	Four quick definitions in a row put the words before the experience that distinguishes them.	Name the check when the reader compares a neighboring pair.	Four words, and I’ll hold them still from here on. A check is the test, the thing
+117	31	revise	Shut for good is understandable once we see what was open and which later moves can affect it.	Name the commit at the allowed tick, then say it cannot reopen this question.	that could say no. A commit is the closing: the question shut for good, about that
+117	32	retain	Both the version attached to the question and the visible thing left behind matter; retain them explicitly in the square exercise.		version of that thing. The record is whatever stays behind to say so. And established,
+117	33	revise	All three about one thing leaves me to guess what links the check, commit and record.	Run the comparisons, permit the tick only on passage, then read what stays.	in the sense a machine can carry, is all three, about one thing.
+117	34	retain	The question about handing a correctly copied list to the checker is the right test of the distinction.		What if the second computer, handed the typed-in list, runs the check on it? Then
+117	35	revise	It has what the first had passes too quickly over the actual test.	Compare 1 with 3 and 3 with 4 on the copy before allowing its tick.	it has what the first had, and if it closes the question and keeps the record, it has
+117	36	retain	The copyist can establish the order without having performed a sort. Keep the absence of swaps as a visible test.		established the list is in order. It didn’t sort and doesn’t need to. The line here is
+117	37	revise	The two abstract oppositions read like a verdict.	Let the narrator discover which activities the tick can actually attest to.	between checked and unchecked, not between worked hard and didn’t. Whatever
+117	38	revise	The claim about everything the book counts is too broad for this single experiment.	End on this check, this version, its passage and its lasting closure.	this book counts, it isn’t effort.
+118	1	retain	The folio orients me after the printout experiment and before the clerk returns.		118   8 Established
+118	2	retain	The heading poses a problem about forgetting that a reader can actually try to solve.		8.6 The clerk who forgets everything
+118	3	retain	Retain the person at the desk and the narrow strip of paper from the earlier chapter.		The picture of a computer in chapter one was a person with a pencil, a strip of paper
+118	4	revise	Takes it a long way doesn't tell me what Turing is asking.	Give his full name again and ask where to resume halfway through a check.	and a short list of rules, and Turing’s 1936 paper takes it a long way. He’s careful
+118	5	revise	The reference to states of mind makes the limitation sound like a claim about human memory.	Give the clerk a job and specify what is forgotten over lunch.	with the clerk’s mind: whatever the clerk knows, beyond a handful of states, has
+118	6	retain	The paper lets the clerk leave enough behind to resume. Make that happen at the desk.		to go down on paper. Then he goes all the way. He imagines the clerk getting up,
+118	7	retain	Coming back after forgetting the job is the device that brings the example to life. Keep the return from lunch.		walking off, forgetting everything, and coming back later. To pick up where he left
+118	8	retain	Keep Turing's short quotation and let the clerk supply an actual note of instructions in plain words.		off, the clerk leaves himself “a note of instructions,” and Turing says that note is the
+118	9	revise	Marks and a note haven't quite specified where the pencil is.	Mark the middle 3 on the strip and give the instruction for looking to its right.	clerk’s state of mind, as far as the computing goes. Marks on paper and a note are
+118	10	revise	Whole state could be mistaken for everything inside a person's head.	Name the inscription, position and instruction needed for the next calculation.	the whole state.
+118	11	revise	Sitting right inside that doesn't tell me what the two trials share.	Prepare the same desk in a second way while the clerk is out.	The two computers are sitting right inside that. Suppose the clerk didn’t write
+118	12	retain	The possibility that someone else supplied the instructions is exactly the alternative history to try.		the note. Somebody slipped it under the door, in the right form, with the right
+118	13	revise	Carrying on tells me no particular action the note caused.	Really compare 3 with 4 upon returning in the second trial.	instructions. He comes back, reads it, carries on, and every mark he makes from
+118	14	revise	The equality of every later mark needs more than the prediction about the first.	Repeat the reasoning from equal place, marks and instruction at each next step.	then on is exactly what he’d have made if he’d written it himself. Turing’s model
+118	15	revise	Turing's model can't tell can sound like a limit on what every Turing machine can record.	Limit the conclusion to the desk exactly as found and equip a second desk to record a check.	can’t tell the clerk who did the work from the clerk who was handed a note saying
+118	16	retain	Retain the point that one may predict the work without knowing who supplied the note.		he did. It was never asked to. Turing wanted something you could check without
+118	17	revise	Calling the note checkable could suggest that it authenticates its own author.	Explain precisely what the clerk can check with the note and what they would have to guess.	crawling into anybody’s head, and a note on a desk is as checkable as it gets. That’s
+118	18	revise	The paper's age is no reason for the claim about today's desk.	Move straight to the design change that could preserve another fact.	why the paper still works ninety years later. A Turing machine could keep a note of
+118	19	retain	The permission to write matters as much as leaving paper. Keep both the separate record and its writing rules.		who wrote the note, and rules about who’s allowed to. This one just doesn’t.
+118	20	revise	Calling the clerk who forgets the founding picture overstates the reach of one illustrative passage.	Let the return from lunch belong to this very clerk at this very desk.	So the founding picture of computing is a man who leaves his desk, forgets
+118	21	revise	Relating deeply is funny but leaves me with no next step I could perform.	Keep the lunch joke and let the reader actually resume at the marked 3.	everything he was doing, and trusts a sticky note. I relate to him deeply.
+118	22	revise	It is not yet clear what information is supposed to lack.	Ask if we could tell which run took place from the information on the slips.	8.7 Information doesn’t have it either
+118	23	retain	It is worth asking what is being counted when someone invokes information.		What if one computer got more information than the other? Before we can try that
+118	24	retain	Keep the explicit assumption that each of four messages has the same chance.		answer we need to know what we’re counting. Suppose I have four equally likely
+118	25	retain	The four pairs of binary digits make a complete code a reader can check by eye.		messages to send you. We could agree to send 00, 01, 10 or 11. Two marks on the
+118	26	revise	Two marks tell me which message without explaining how I'd decode them.	Use the first digit to choose a pair of slips and the second to select one.	wire tell you which one I picked. Would the wire need a third mark if one message
+118	27	revise	Having two different messages here obscures the two equal messages central to the argument.	Give 01 a meaning and have both floors send exactly 01.	said the list had been checked and another said it hadn’t? In 1948 Claude Shannon
+118	28	retain	Keep the date and the question about what the channel must carry beside Shannon's name.		was asking what a channel has to carry for a message to reach the other end. That’s
+118	29	retain	The engineering qualification belongs with Shannon's quotation so nobody reads it as a judgement about meaning in general.		why he said its meaning was “irrelevant to the engineering problem.” Give our two
+118	30	retain	Matching the chances as well as the message is essential for matching the information counts.		computers the same chances for each message and let them send the same one.
+118	31	retain	Keep the exact agreement of the counts and explicitly identify what the recipient now knows.		Shannon’s count agrees down to the last bit. You still can’t tell which computer
+118	32	retain	Knowing the slip still leaves open whether its sender checked the list.		checked the list.
+118	33	retain	One hundred sevens is a string that a novice can both describe and reproduce.		What if I hand you just one message? Say it’s a hundred sevens in a row. You
+118	34	retain	Keep the short instruction for making that repetitive string in place of the long literal one.		could copy them out, or you could write an instruction: print a seven a hundred
+118	35	retain	Getting every single seven right is the condition a candidate description has to meet.		times. Both give me back every last seven. How short an instruction could do the
+118	36	retain	Agreeing on the language before asking for a shortest program makes the count meaningful.		job? Agree on the language the instructions have to run in, then count the length of
+118	37	retain	The historical credit stays with the idea of measuring a string by the length of its shortest program.		the shortest program that prints the message. In the 1960s Ray Solomonoff, Andrei
+118	38	retain	Keep credit to all three researchers and use one fixed language for both printouts.		Kolmogorov and Gregory Chaitin each arrived at a version of that idea. Use the same
+119	1	revise	The old running title gives a verdict before I know what information counts.	It now repeats the question about telling the runs apart.	8.7 Information doesn’t have it either   119
+119	2	retain	The same language and same string are the two conditions that make the equality immediate.		language to measure the strings on our two computers. The letters match, so the
+119	3	retain	Keep the short proof: any program reproducing one sheet also reproduces the other.		shortest program for one works for the other. And running a program can’t add much
+119	4	revise	Can't add much sounds qualitative without giving me a description I could actually supply.	Show how to make the input and hand the reader the program to run.	of that kind of information. What comes out can’t hold more than what went in
+119	5	revise	Plus the program, give or take a little leaves the handling of the two descriptions mysterious.	Specify a fixed readable way of joining the instructions, then use their combination as a description.	plus the program, give or take a little. Leonid Levin, who studied under Kolmogorov,
+119	6	revise	The biographical link did not tell me what Levin's result had to do with our little construction.	Credit him with studying more general bounds and phrase the witness comparison as a paraphrase.	proved a general version, and has a line for it that’s too good not to repeat: you can
+119	7	retain	Keep the idea that even prolonged questioning cannot supply a missing observation.		torture an uninformed witness all you want, you won’t get information about the
+119	8	revise	Ending a line on crime doesn't identify what the witness lacks.	Name the missing memory of what actually happened.	crime.
+119	9	retain	Sorting can save the person who wants a minimum a great deal of searching. Retain that familiar use.		That doesn’t say sorting tells a person nothing. A person in a hurry can read the
+119	10	retain	Point to the first place in the sorted row; that position makes the saving concrete.		smallest number straight off the first slot of a sorted list. Short descriptions, useful
+119	11	retain	The ease of finding a number and the evidence that someone checked it answer distinct questions.		access, and a record that a particular check ran are three different things.
+119	12	revise	Logic in a coat doesn't explain what question could make me want a logic of knowing.	Offer a thousand entries and ask whether the reader has had time to compare them.	Logic says the same thing in a different coat. The standard logic of knowing, the
+119	13	revise	Hintikka and logical omniscience arrive in the same breath without showing what the model does.	Give his occupation and the rule for what holds in all still-possible situations.	one Jaakko Hintikka worked out in 1962, has a property called logical omniscience:
+119	14	revise	Automatically know sounds like an empirical claim about me.	Give the ideal reasoner credit in the model and give the actual reader as much time as comparison takes.	if you know some facts, you automatically know everything that follows from them.
+119	15	retain	Once all entries in their positions are fixed, no possibility remains that changes their order. Keep that deduction.		So by that logic, once you knew every number on your list, you already knew
+119	16	revise	Trying to fix it ever since makes the whole subject sound like a single failed design.	Contrast the ideal reasoner's immediate credit with the actual task on the page.	whether it was in order. Hintikka flagged the problem himself, and people have been
+119	17	revise	Calling the research a pile does nothing for the reader meeting it for the first time.	Divide the questions by what a person might actually want to keep beside a claim.	trying to fix it ever since. The fixes read like a pile until I asked each one the same
+119	18	retain	Keep the practical image of writing beside the claim that the list is in order.		question: when it lets you write “known” next to “in order,” what does it make you
+119	19	revise	Hintikka's margin is empty caricatures a semantics designed to answer a different question.	Explain what the possible-situations rule does, then introduce the separate request for a reason.	write in the margin? Hintikka’s margin is empty. Each fix writes one thing there.
+119	20	retain	Artemov enters through the idea of attaching a reason to a claim. Preserve the personal connection to the machine question.		The closest one to me is Sergei Artemov’s. He wanted a logic that could name
+119	21	revise	Only get to know if you've built it yourself overstates the requirement on the person with a reason.	Put explicit evidence beside a claim that someone else may inspect.	the proof itself: you only get to know a thing if you’ve built an actual reason for it,
+119	22	retain	Let the evidence travel with the claim and give it a concrete form in the two comparisons.		and the reason travels along with the claim. That’s almost a record. Almost, because
+119	23	retain	Written reasons do not timestamp a particular clerk's inspection. Keep that specific limitation.		nothing in his margin says the reason was ever run, or when. Try writing down
+119	24	retain	Working through a reason and recording it take different resources. Retain both reader actions.		the reason, then count the steps you take to check it. Now count the space it takes
+119	25	retain	Paper occupied by a proof offers a second measurable cost alongside time spent checking it.		up on your sheet. These can be different burdens. Ho Ngoc Duc made knowing
+119	26	retain	Ho Ngoc Duc's reasoning steps and Artemov and Kuznets's questions of size belong with those different costs.		take steps of reasoning, and Artemov and Roman Kuznets asked how big a reason
+119	27	revise	Naming a third group within the size sentence breaks the thread connecting the first two.	Give the work on histories its own question after the size comparison is complete.	can get before knowing by it stops being practical. Francisco Bavera and Eduardo
+119	28	retain	Keep Bavera and Bonelli's credit for attaching histories of computation to programs and their results.		Bonelli turned it into a programming language whose terms carry the history of the
+119	29	revise	Two author groups meet in the middle of a sentence even though they offered different things to read.	Finish the computation history before switching to persistence over time.	computation that made them, and Samuel Bucheli, Meghdad Ghari and Thomas
+119	30	retain	Keep Bucheli, Ghari and Studer with the question of what happens to reasons over time.		Studer put reasons on a time line where they last and change.
+119	31	revise	Lining up four adjectives asks the reader to perform a comparison with no objects in front of them.	Put a written reason and a second square side by side on the paper.	Line those up against what this chapter wants in the margin: earned, paid for,
+119	32	revise	Nearly earned blurs having a valid reason with an event in which someone checked it.	Let the reader copy a good reason and leave the check square empty.	permanent, and placed at a step in the run. Artemov’s reason is nearly earned. The
+119	33	revise	The counted versions put prices on reasoning confuses measuring time or size with charging for a commit.	Locate each cost on its own actual operation.	counted versions put prices on reasoning. The time line gives dates. What none
+119	34	revise	What none of them has is a broad negative claim about entire bodies of work.	Compare the actual records the text has just shown on this list.	of them has is the closing of a question as a single step with a price on it. Mine
+119	35	retain	One real limitation of the tick is that it doesn't give me Artemov's reason to inspect.		has two soft spots of its own, though. Artemov’s margin holds the reason itself,
+119	36	revise	Their prices grow with how hard the thing was to know joins distinct measures as if they were one.	Ask separately about time spent reasoning and the space occupied by a reason.	and mine only says a check passed. And their prices grow with how hard the thing
+119	37	retain	Keep the distinction between the charge on closure and the earlier time spent comparing.		was to know; this book charges the step that closes the question, and how long the
+119	38	revise	Read theirs dismisses the reader just when the comparison is becoming clear.	Use the two squares to test what making a copy would leave behind.	checking took never enters it. For a measure of effort, read theirs.
+119	39	revise	Knowing something after the sort is ambiguous about which person was present.	Give the clerk and later reader different evidence they can actually examine.	And yet you know something after the sort that you didn’t before. You can stop
+119	40	revise	Reassurance isn't a criterion for establishment.	Conclude with the tick linked to a passing check on this version and the copyable reason beside it.	worrying. Something happened, and it’s the first solid clue: whatever established is,
+120	1	retain	The chapter folio still identifies the page as part of the question about establishment.		120   8 Established
+120	2	revise	Same bits, settled could mean a check leaves identical *whole* states even when we have added a visible square.	Keep the equal printouts and show the extra square representing a checked closure.	it isn’t new bits. It’s the same bits, settled: a question sorted into yes and no, with
+120	3	retain	The yes has to stay. Preserve that last condition when the clerk finally earns the second square.		yes made to stay.
+120	4	retain	Statues walking away is a genuine puzzle the story can answer. Keep the heading.		8.8 Statues that walk off
+120	5	revise	Already being in the middle of a discussion of knowing makes the abrupt turn to philosophers confusing.	Start with the specific question about being right for a reason and missing what happened.	If it isn’t in the information, maybe it’s in the knowing, so I went and read the
+120	6	revise	They'd been arguing can sound like asking the reader to take sides in a dispute they haven't heard.	Enter through one person's question about what good a statue is if it leaves.	philosophers. They’d been arguing about the difference between having the right
+120	7	revise	The thousands of years tell me less than what I could actually try.	Locate Plato in ancient Greece and let his character give the problem.	answer and knowing it for a couple of thousand years.
+120	8	revise	Calling it Plato's joke skips over whose voice tells the story.	Explain what a dialogue is through Socrates raising the statues in Plato's Meno.	Plato’s version is a joke about statues. There was a story that the sculptor
+120	9	retain	The statues' supposed ability to wander away is the physical image on which the whole comparison rests.		Daedalus made statues so lifelike they’d walk off if you didn’t tie them down. True
+120	10	revise	They're not worth much obscures the usefulness of a true opinion before it escapes.	Work through following correct directions to a town.	beliefs, Plato says in the Meno, are like that: they wander off, and they’re not worth
+120	11	retain	Keep the tie as a reason why the answer is right. It gives the later two-pocket question something to challenge.		much until you tie them down with the reason why. Once they’re tied down, they’re
+120	12	retain	What stays when the reason is tied on is the feature of the old discussion that interests the author.		knowledge, and they stay put. Knowledge tied to a reason, and knowledge that
+120	13	revise	Repeating stays adds no further sense of what the tying achieves.	Ask which pocket the reason is tied to, preparing the next experiment.	stays.
+120	14	retain	The question about a correct answer backed by a reason is the right way into the job applicants' story.		Can you have a reason, get the answer right, and still miss what happened? Try
+120	15	retain	Give the two applicants their names and one job so I can keep track of whom the sentence will pick out.		this with two people, Smith and Jones, up for the same job. Smith has good reason
+120	16	retain	Retain Smith's good grounds for expecting Jones to get the job and his count of Jones's coins.		to think Jones will get it, and he’s counted the coins in Jones’s pocket: ten. So Smith
+120	17	retain	Let the reader derive Smith's exact prediction about the eventual successful applicant.		figures, with good reason, that the man who gets the job has ten coins in his pocket.
+120	18	retain	Smith gets the job and unknowingly has ten coins himself. Both surprises are needed for the example.		Then Smith gets the job, and, without knowing it, Smith also has ten coins in his
+120	19	revise	The verdict of true justified belief comes before I have retraced what made Smith's sentence true.	Open the letter and ask the reader to read his prediction again.	pocket. Smith had a belief that was true and backed by a reason, and it still wasn’t
+120	20	retain	Keep the distinction between the pocket that supplied the reason and the pocket that made the words true.		knowledge. He was right by luck, because his reason was about the wrong pocket.
+120	21	retain	Keep Gettier's name and the date after the reader has tried the example.		This is the example the philosopher Edmund Gettier used in 1963. His paper took
+120	22	retain	Three pages and two pockets is the author's own dry line and makes the point memorable.		three pages. The part we need fits in those two pockets.
+120	23	revise	The push that matters doesn't yet show me the machine that has two pockets.	Put a sheet labeled A on the left and B on the right.	That’s the push that matters for a machine. Checking one pocket and closing the
+120	24	retain	Checking one thing and certifying another can come out right by luck. Show it happening between A and B.		question about another is right by luck. So whatever a machine closes, the check
+120	25	revise	Here is exactly what it means promises a definition before the reader can spot the mistake.	Ask what business a check on A has putting a tick on B.	behind it has to be about this very claim, and here’s exactly what that means. Four
+120	26	revise	Four things becomes a disconnected line at this wrap.	Give each condition as an instruction for earning a tick on A.	things.
+120	27	revise	Not a cousin gives me no property that I could confuse with order.	Check the length of 3,1,4 and see why its three entries won't certify their order.	It checks the same property the commit names, not a cousin of it.
+120	28	revise	The thing next to it has no physical identity yet.	Aim an accurate checker at the named sheet B when the claim is about sheet A.	It checks that property on the same thing the commit names, not the thing next
+120	29	retain	The neighboring object is a distinct way to go wrong even if the property and checker are both correct.		to it.
+120	30	retain	Keep the interval between check and commit as the time in which a write could invalidate the evidence.		Nothing has written to that thing between the check and the commit, so it’s still
+120	31	revise	The same version becomes much more concrete when the reader sees a replacement.	Write 4,3,1 over the passing row before the tick goes on.	the same version the check looked at.
+120	32	retain	The full specification says yes exactly for rows with the property. Spell out both answers.		And the check is honest: it says yes when the property holds and no when it
+120	33	retain	Keep the quantifier over all lists the device can be given. A single good example is insufficient.		doesn’t, on anything it could ever be handed.
+120	34	revise	Breaking the first three can sound as if all three must go wrong at once.	Give a separate concrete failure for each of property, object and version.	Break the first three and you’re Smith with his ten coins. Break the fourth and
+120	35	revise	Rubber stamp is not the only bad checker; one that rejects everything never gives a false yes.	Work the always-refusing checker to separate safety from passing good lists.	the check is a rubber stamp. Two notes on those. The fourth asks a little more
+120	36	retain	Keep the weaker one-way condition required to avoid false acceptance.		than it needs, because to rule out luck a check only has to never say yes when the
+120	37	revise	Gettier's coat makes the reader untangle the metaphor before seeing the timing problem.	Let the file name refer to something else between the two operations.	property is false. And the third is a very old bug in computing wearing Gettier’s
+120	38	retain	Spell out what time-of-check to time-of-use means with a check followed by an actual use.		coat. Security people call it time-of-check to time-of-use: you check a file, you use it,
+120	39	retain	Keep Bishop and Dilger attached to their work on detecting that class of errors.		and something swaps the file in between. Matt Bishop and Michael Dilger wrote up
+121	1	retain	The running title previews the could-have-failed question below the barn example.		8.9 What “could have failed” means   121
+121	2	retain	Keep the 1996 date with the two people studying detection, ahead of the related database example.		how to hunt for it in 1996. Databases guard against the same thing by making sure,
+121	3	revise	Everything a database has read being unwritten since is too broad a description of validation.	Explain it as one technique for checking if concurrent work invalidated the work about to be accepted.	just before a commit, that nothing they read has been written since; H. T. Kung and
+121	4	retain	Keep both Kung and Robinson with the 1981 approach. Explain why it is called optimistic.		John Robinson called that optimistic concurrency control in 1981. A philosopher’s
+121	5	revise	A philosophical example and a timing bug aren't literally the same mistake.	Show the shared mismatch and let each example keep its own mechanism.	pocket and a programmer’s race condition are the same bug. One limit belongs here
+121	6	retain	The limit applies to memory whose writes the machine actually controls. Preserve that qualification.		too. A machine can only promise “nothing has written to that thing” about its own
+121	7	revise	Brake pads and a voter roll give me two external objects but neither is worked through.	Keep the pads and distinguish a write to the stored measurement from replacing the actual pads.	memory. For brake pads or a voter roll, that condition becomes an assumption about
+121	8	revise	Whoever measured doesn't cover a real change after measurement.	Ask what happened to the car after the measurement was taken.	whoever measured.
+121	9	revise	Fix Gettier for good frames a large philosophical debate as if the book needed to settle it.	Test just one natural reply, whether the trouble was a false step.	Does anything fix Gettier for good? People tried for years. The first patch was “no
+121	10	retain	The next example should let the observer get the answer right without starting from Smith's false expectation.		false steps in the reasoning.” Then the philosopher Alvin Goldman came back with
+121	11	retain	Retain Goldman with credit to Ginet and give the passenger a place to look from.		barns, crediting them to Carl Ginet. You’re driving through a county that, without
+121	12	retain	Painted fronts that look real from the road are essential to the misleading nearby cases.		your knowing, is full of fake barns, just painted fronts propped up to look real. You
+121	13	retain	Have the passenger look at the one genuine barn. The truth of this particular judgment is not in doubt.		look at the one real barn and think “that’s a barn.” It’s true, you believe it, you have
+121	14	retain	Keep the question asking where any false step occurred in this particular sighting.		a good reason—your own eyes—and there’s no false step anywhere. And you were
+121	15	retain	Moving the glance to the next driveway supplies the test while keeping the observer and method fixed.		still lucky: if you’d glanced at the next one over you’d have believed the same thing
+121	16	revise	Every patch gets a new barn is funny but claims something about all attempted solutions.	Use the driveway counterexample to ask about a neighboring list.	and been wrong. Every patch gets a new barn. What I keep from that: whether a
+121	17	retain	The test's performance on one object cannot establish how it handles other possible inputs.		check was good isn’t only about this one case. It’s about what the check would have
+121	18	retain	The phrase cases next door earns its keep here because I can still see the next painted barn.		done on the cases next door.
+121	19	retain	The heading asks the question the deterministic check genuinely raises.		8.9 What “could have failed” means
+121	20	revise	The word deterministic breaks over two lines before the reader sees what it describes.	Run the very same list ten times under unchanging instructions and then name the property.	I keep saying the first computer’s check could have failed. The computer is determin-
+121	21	retain	The original list always passes under these instructions. Keep that fixed-input condition explicit.		istic. Given your list, the check was always going to pass. So in what sense could it
+121	22	retain	Keep the puzzle of possible failure after all ten copies pass. It motivates changing the input.		have failed?
+121	23	retain	The slip 2,4,7 is a fully specified passing input. Keep it and the swap.		Here’s the sense. Hand it the slip with 2, 4, 7 on it. It says yes. Swap the last two
+121	24	retain	The 7 before the 4 is the exact witness a reader can catch on the changed slip.		numbers and try again. This time it catches the 7 before the 4. It says no. That’s
+121	25	retain	Chance has no role in the test. Its alternative behavior comes from being handed a different list.		all there is to it, and chance has nothing to do with it. A check splits every possible
+121	26	retain	Keep the two piles and put one actual list in each before reasoning about all inputs.		input into a pile it says yes to and a pile it says no to, and “could have failed” means
+121	27	retain	An always-yes stamp leaves the no pile empty. That is the relevant limit on its evidence.		the no pile isn’t empty. A check that says yes to everything has an empty no pile,
+121	28	revise	Tells you nothing is too broad, since a record could still show a stamp was used.	Show it cannot distinguish these two rows even after a million uses.	and it tells you nothing, however long it runs. The philosopher Robert Nozick made
+121	29	retain	Keep Nozick with his question about whether belief would persist if the claim had been false.		a version of this a condition for knowing, in 1981: you know a thing only if, had it
+121	30	retain	Retain that as a condition considered for knowledge; apply it to the device by analogy.		been false, you wouldn’t believe it.
+121	31	retain	Alternative inputs are what the reader must try. This is distinct from looking longer at the present list.		Notice that “could have failed” is about what the check would have done on
+121	32	revise	Not a fact about the finished state at all overstates the point if the finished machine contains its checker.	Restrict the observation to the printed sheet and ask what it contains.	other lists. It’s not a fact about the finished state at all. Look at the first computer’s
+121	33	retain	Identical output bits can come from a source that never checked at all. Keep the concrete alternative origin.		memory: a sorted list. Nothing in those bits says “and whatever made me would
+121	34	revise	The only way sounds like a universal impossibility result about all conceivable record designs.	Give the particular check-and-tick rule and explain what its output attests to.	have caught a mistake.” That’s exactly why the only way a machine can own this is
+121	35	revise	Writing it at the moment the check passes would exclude the later chapter's separate checked flag and commit.	Distinguish a recorded passing event on this run from the checker's behavior on other lists.	to write something down at the moment the check passes, and have that something
+121	36	retain	The record by itself can testify to this check having run and passed, under its writing rule.		mean what it says. Even then the record only carries half of it. It can say a check
+121	37	retain	How the checker would respond to a different list needs an argument about its instructions.		ran on this version and passed. That the check would have said no on a bad list is a
+121	38	revise	The text asks for a proof and leaves the teenager to find one.	Show why an adjacent descent forces refusal and why absence of a descent is exactly the required order.	fact about the checker, and that half rests on a proof about the checker, made once,
+121	39	retain	Keep the distinction between a reason that applies to every use and a slip from one execution.		outside any run.
+122	1	retain	Keep the chapter folio as the examples change from an order test to an exact-match test.		122   8 Established
+122	2	revise	Your one list is too easy to lose between the good and bad rows.	Name 2,4,7 as the checker’s only accepted list and try 1,3,4.	Rig a check to pass only on your one list. Is that cheating? No. It’s an honest
+122	3	retain	Keep exactly that list as the honest property and put every other list in its other pile.		check of a different claim: “this is that exact list.” Its no pile is huge: every other list.
+122	4	revise	Establishes exactly that needs a reader test to show why it fails as an order checker.	Let it reject an ordered row with different entries.	It establishes exactly that and nothing more. A check establishes what it’s honest
+122	5	revise	About carries a conclusion but gives an isolated word little to refer to.	Finish by putting the check's actual question above the piles.	about.
+122	6	retain	Allow a question whose negative answer has no possible witness.		And one thing I’ll say plainly now: nothing here stops you from asking a question
+122	7	retain	Counting cups on an empty table is enough to try the lower limit zero.		that can’t come out no, like “is the number of cups on this table at least zero?” Ask
+122	8	retain	Keep both the toll and the lasting record of having asked the question.		one, pay for the check and the close, and nothing is established but the record of
+122	9	revise	Asking doesn't quite finish the point about what was learned.	Show that the receipt cannot distinguish two possible sorts of tables when one pile is empty.	asking.
+122	10	retain	The heading belongs to the step called a commit and the bank example will supply a reason for the name.		8.10 Computing already had a word for it
+122	11	retain	Keep ten dollars as the amount moving between speaker and reader.		Suppose a bank has taken ten dollars out of my account and is about to put them
+122	12	retain	Cut the power between the two changes to give the reader a real reason to care which one stuck.		into yours. If the power goes out between the two, which changes should still count
+122	13	retain	Both or neither is what we should see after recovery. Show it with balances.		when it comes back? I want both changes to count together or neither to count.
+122	14	revise	The money vanishes in the telling before I have any bank balances to check.	Draw three candidate balance rows and add the two accounts across each one.	Otherwise ten dollars can vanish on the trip from my account to yours. That’s the job
+122	15	revise	COMMIT and a pile of tentative work assume a reader already knows what a database does.	Treat the two changes as one job, name a transaction, then explain the final decision.	of COMMIT. A database does a pile of tentative work, and then there’s one moment,
+122	16	retain	Keep the recoverable record of the decision and say how the bank can use it after a power cut.		the commit, written to a log, after which the change counts.
+122	17	revise	More or less built the theory is too vague to introduce Gray.	Introduce him by the question he studied about the way databases decide.	Jim Gray, who more or less built the theory behind that, opens his 1981 paper on
+122	18	retain	Keep his wedding and contract-law example attached to its 1981 source.		it by saying the idea comes from contract law, and his example is a wedding. People
+122	19	retain	The moment of answering in a ceremony gives the otherwise abstract closure a recognizable setting.		negotiate, somebody asks, two people say “I do,” and from then on it’s binding. If it
+122	20	retain	Undoing a binding agreement requires another act. Keep that distinction from erasing the record.		was a mistake, you don’t erase it. You do another transaction to fix it, the way a bad
+122	21	revise	The comparison of a bad contract and a second contract is circular for someone unfamiliar with either.	Ask what tearing a page from the register would accomplish.	contract gets a second contract.
+122	22	revise	Who used weddings first distracts from why a second person enters the discussion.	Introduce the philosopher Austin through the particular words he examined in his lectures.	The wedding was a philosopher’s example first. J. L. Austin, lecturing at Harvard
+122	23	revise	I do makes a marriage needs the right occasion.	Invite the reader to say the words aloud right now and see whether anything happened.	in 1955, said “I do” makes a marriage; it doesn’t describe one, and sayings like that
+122	24	retain	The speaker and circumstances matter to whether the act succeeds. Keep those conditions explicit.		aren’t true or false. They can misfire: the wrong person says it, a step gets skipped.
+122	25	revise	The categorical comparison needs two different encounters with the same written mark.	Have the machine make it, then have another person come and read it.	A commit works the same way. Writing the commit record doesn’t report that a
+122	26	retain	Making the mark is the act that closes this version's question. Keep the sense of making something happen.		question got closed. Writing it is the closing. It can’t be false; it can misfire, by
+122	27	retain	Closing about the wrong pocket can leave a genuine act with poor evidence behind it.		closing without the check, or about the wrong pocket. Then somebody else reads
+122	28	retain	To a later reader the existing mark is a report about what took place. Keep the change of viewpoint.		the record, and for them it turns into a report, “this was checked and closed,” and
+122	29	retain	The report can mislead when the check and claim do not match.		a report can be false. That’s how a commit gets tied to the truth: through a check,
+122	30	revise	No further than the check reaches is correct but leaves me without an object.	Have the later reader trust a tick after the clerk checked the wrong pocket.	and no further than the check reaches.
+122	31	revise	Ran out of memory turns a design constraint into a dramatic episode.	Locate Milner and the proof-checking team at Edinburgh and say what retaining whole proofs cost.	Robin Milner, building a proof checker in the 1970s, ran out of memory, so he
+122	32	retain	The teacher erasing the blackboard is a physically understandable model of reclaiming room.		decided to keep only the finished theorems and throw the proofs away, like a teacher
+122	33	retain	Keep the piece of chalk available to the reader as a way to test the assurance.		rubbing out the blackboard to make room. But suppose I pick up a piece of chalk
+122	34	retain	The possibility of writing an arbitrary claim is precisely the difficulty the design must handle.		and write a claim of my own. With the blackboard wiped, how do you tell mine
+122	35	revise	Beautiful asks me to admire the answer before I understand how it works.	Give a proved statement a special kind of value and try to obtain one.	from one the checker proved? His answer was beautiful. Theorems got their own
+122	36	retain	The language rules governing how that special value can be constructed are essential.		type in the programming language, and the only way to make one was through the
+122	37	revise	You couldn't forge one needs a limit on what actions are available.	Distinguish typing the words from obtaining a theorem value inside the system.	rules of logic. You couldn’t forge one because the language wouldn’t let you build it
+122	38	retain	Keep the expansion Meta Language and the author's thought of naming his own machine.		any other way. He named that language ML, for Meta Language. I wanted to call
+122	39	retain	The coincidence joke gets its effect from the story we now know about the name. Preserve it.		my machine the meta machine. I’m choosing to treat that as a coincidence.
+123	1	retain	The running title keeps the historical examples under the question of what a commit does.		8.10 Computing already had a word for it   123
+123	2	revise	Node and history arrive before a first-time reader knows what the computers keep.	Gather copies of an account book and group the transfers into named blocks.	Bitcoin keeps a history that’s expensive to replace. A node that comes back online
+123	3	retain	The rejoining computer checks histories against rules before choosing among alternatives. Preserve that order.		checks the candidate chains against its rules and follows the valid one with the
+123	4	retain	Keep the most accumulated work criterion among valid chains.		most work behind it. Replacing an old block means redoing the work that ties every
+123	5	revise	Redoing every block is only part of what would displace the accepted chain.	Require a competing valid chain with enough work to overtake it.	later block to it. That’s protection under assumptions about the attacker and the
+123	6	retain	Network assumptions matter and recent entries may still be displaced.		network, and a recent block can still be undone. And the work is tied to something
+123	7	retain	Hardware and electricity are resources the participants actually use. Keep them distinct from the paper unit.		scarce, electricity and hardware. A unit of cost in this book is tied to nothing. The
+123	8	retain	Identify Budish as the economist studying the cost of this arrangement in 2025.		economist Eric Budish showed in 2025 what that tie has to cost: for Bitcoin’s kind
+123	9	retain	Honest participants keep spending resources while the history needs protection.		of trust to hold, the honest work has to stay expensive at every moment compared
+123	10	retain	The cost of replacement matters relative to what might be gained from it.		with what an attacker could win. A flat charge of one unit can’t do that, and isn’t
+123	11	revise	A count and a lock have to be unpacked separately for somebody new to Bitcoin.	Put the unit on the clerk's card with a pencil, then try changing it to zero.	trying to. It’s a count, not a lock. The lock is the rule that the close waits for the
+123	12	retain	The guard can enforce the check even at a price of zero. Retain that test of independence.		check, and it would work at a price of zero. The price is there because, on a finite
+123	13	revise	The finite argument doesn't itself dictate our choice of unit.	Identify price as a choice and locate the actual forced merger in a later three-position example.	machine, keeping the answer makes two arrows meet.
+123	14	retain	Keep the count of three relevant references among the eight in Bitcoin's original paper.		And Bitcoin wasn’t first. Pull on its footnotes and three of the eight references
+123	15	retain	Preserve the 1991 dating work and identify Stornetta consistently with the earlier hash-chain passage.		in the paper that started it point to Stuart Haber and Scott Stornetta, who in 1991
+123	16	revise	A time nobody could fake is an unconditional security claim.	Show what a changed record would disagree with in independently retained evidence.	worked out how to stamp a document with a time nobody could fake later, by
+123	17	retain	Linking successive stamps and the company using that idea are the bridge to a visible example.		chaining each stamp to the ones before. A company built on their idea, Surety,
+123	18	retain	The newspaper classified page makes an otherwise obscure distribution method imaginable.		printed a short fingerprint of its chain in the classified ads of the New York Times
+123	19	retain	Keep the weekly publication and the dates 1995 and 2018 with their source.		once a week from 1995, and was still doing it in 2018, under “Notices & Lost and
+123	20	retain	Keep Oberhaus's reporting with the name of the particular column where he found the fingerprint.		Found,” according to a piece the journalist Daniel Oberhaus wrote that year. To
+123	21	revise	A million copies isn't an established count in this paragraph.	Follow one crossword buyer who inadvertently takes the evidence home.	make a record nobody could quietly rewrite, they put it somewhere a million people
+123	22	retain	Keep the delightful accident that readers could preserve the evidence without knowing they'd done it.		would keep a copy without meaning to.
+123	23	revise	All of those work waves away important conditions just described.	Ask what has to obey which rule in each design.	All of those work. I lean on all of them. The next thing isn’t “they’re broken.”
+123	24	revise	Where they sit is abstract until the machine starts recovery.	Ask whether the part restoring the two bank accounts respects the recorded decision.	It’s where they sit. The database’s commit is bits in a log, kept by a database
+123	25	revise	The machine will overwrite bits on command overlooks restrictions that real hardware can impose.	State the particular guarantee the bank requires without universal claims about hardware.	program, on a machine whose own step will overwrite those bits the moment some
+123	26	retain	Keep the restriction on who may make a theorem value inside ML as a design requirement.		instruction says to. Milner’s guarantee holds inside programs written in his language
+123	27	revise	Ordinary computers doing whatever told leaves out their validation of acceptable histories.	Return to the checking rules and resource assumptions used in the Bitcoin example.	and nowhere else. Bitcoin is a set of rules running on ordinary computers that do
+123	28	revise	Sitting on top does not identify which operation would defeat the clerk's own scheme.	Ask what stops the other program from writing a success mark.	whatever they’re told. Each one is a program or a rule sitting on top of a machine
+123	29	revise	Can't tell the two computers apart overstates a limit on a particular machine ending.	Test the specific copier's ability to write this tick.	that can’t tell the two computers apart.
+123	30	retain	The one doorway is a good way to imagine requiring both programs to request the same permission.		Try putting the check at the one door every action has to pass through. Now
+123	31	retain	Keep reference monitor and Anderson together and recall the recorder with the only pen.		try to go around it. Security people call that a reference monitor. James Anderson
+123	32	retain	Keep his US Air Force study and its date in 1972.		described it in a 1972 planning study for the US Air Force: a piece every access
+123	33	retain	Cover all accesses of interest, protect the mechanism, and keep it examinable. All three requirements survive.		passes through, that can’t be tampered with, and small enough to check. Fred
+123	34	retain	Preserve Schneider's question about rules that can be enforced while watching a run.		Schneider argued that a monitor that only watches a run as it goes can enforce only
+123	35	revise	Shows up at some point needs the crucial condition that a finite stretch suffices to show the violation.	Ask for the finite sequence and the action at which a monitor could refuse.	rules whose breaking shows up at some point you can name, and “no close without
+123	36	retain	The attempt to close before a passing check gives the monitor a concrete moment at which to intervene.		an earlier passing check of the same claim” is one of those. And Arthur Azevedo de
+123	37	retain	Keep Azevedo de Amorim and colleagues with their work at the level of individual instructions.		Amorim and six coauthors built monitors that check a rule at every single instruction,
+123	38	revise	Proved them correct needs a stated object for the proof.	Describe proofs of the properties of the rules those monitors enforced.	and proved them correct.
+123	39	retain	Retain attribution for the idea of requiring every program to pass through the guard.		Putting a rule under every program, so nothing can get around it, is their move,
+123	40	retain	Our additional requirements about charging for the mark and checking before raising it belong to the new example.		not mine. A monitor that wouldn’t let any program raise its record without paying
+123	41	retain	The guard constitutes one possible implementation of the specified behavior. Keep the conditional claim.		and without the check first would be one way to build what this book describes.
+124	1	retain	The chapter folio carries the conclusion of the monitor passage onto a new leaf.		124   8 Established
+124	2	revise	Narrower and under that move leave me guessing what the monitor is supposed to keep.	Point to the passing check, priced mark and lasting yes on the clerk's desk.	That’s an implementation, not the thing. What I’m putting under that move is
+124	3	retain	Payment and earning are separate requirements and both still appear on the guard's list.		narrower: a record that has to be paid for, that has to be earned, and a reason from
+124	4	revise	Counting forces a merger for the instruction somewhere in a finite room, without locating the actual entering edge.	Work A to B to C with C fixed, reading no at A and yes at B and C.	counting why, on a finite machine, the move that raises a record that never comes
+124	5	revise	The original locates the meeting too confidently for the particular crossing a reader might watch.	The first yes occurs at B but the two arrows land at C. Name both locations.	down is a move where two arrows meet.
+124	6	retain	Keep the heading that brings the programs back together for one more observable comparison.		8.11 The two computers, put back together
+124	7	revise	The record and count are introduced while the temporary mark that governs the whole table is invisible.	Put a small check lamp and big permanent lamp beside each actual list.	Here’s the two-computer story again, rebuilt as Thiele machines, with the record
+124	8	revise	Established as a first description asks me to assume the very condition we need to inspect.	Start both lamps dark and tell me how to light each one.	and a running count written out. The record here is established: it goes up only
+124	9	revise	Right after is stronger than required since unrelated moves can intervene.	State the permission using the small lamp, which goes dark on every write.	right after a check of the claim passes. The prices are one to check, one to raise the
+124	10	retain	Keep the card with its prices for checking, pressing and ordinary writing.		record, and nothing for ordinary work.
+124	11	retain	Keep the reader's reasonable objection to charging for a test whose duration varies.		Why does the check cost anything, if effort never counts? Not for the work. The
+124	12	retain	The check leaves a mark the later raising instruction can see. Give that mark its own small lamp.		check leaves a mark saying it passed, so the raise can see it, and you’ve already
+124	13	retain	Take the same passing list with the small lamp in both possible positions.		drawn what that mark does: “true and unchecked” and “true and checked” both
+124	14	retain	Both inputs to a passing check end with the small lamp lit. That merger explains the stated check price.		land on “true and checked.” Two arrows meet, so Bennett’s rule charges it. The
+124	15	retain	Attempting the big button costs a unit even when the big lamp doesn't change.		raise costs one because that’s the toll. And the copier’s raise costs one even though
+124	16	retain	Keep the price on using the button, independently of the success of that use.		it’s refused, because the price is on the button, the same as the stamp pressed on
+124	17	revise	Remembering a special case in Chapter 4 is unnecessary when the card can be tried here.	Specify the refused-press price on the warehouse card.	YES in chapter four.
+124	18	revise	Both halves show the count and permanent record but hide the thing the reader needs to predict the last row.	Print small and big lamp columns as well as spent on each half.	step    sorter does              record   count   copier does                record   count
+124	19	retain	Keep both clean starts side by side, showing both lamps off and zero spent.		start   nothing yet                no       0     nothing yet                  no       0
+124	20	retain	Both jobs finish the writing stage with the same row and no charge on this card.		1       sorts (ordinary steps)     no       0     copies in the typed list     no       0
+124	21	retain	The sorter performs the passing check; the copier skips it and pays nothing at this stage.		2       checks “in order” on       no       1     (no check)                   no       0
+124	22	revise	This list: passes wraps into a row of its own in just the sorter column.	Use a single test-the-order entry and a visible on for the small lamp.	this list: passes
+124	23	retain	Both press the same button. Keep different big-lamp readings and cumulative prices after the press.		3       raises the record         yes      2      tries to raise      the     no       1
+124	24	revise	The refused action breaks across lines, making the reason hard to track across the row.	Give both actions a single word and use the two small-lamp histories to explain the outcome.	record: refused
+124	25	revise	Everything else differs is too strong for the same rulebook, program and room.	State exactly which lamps and prices differ after the last row.	At the end, the lists are still the same. Everything else differs. The sorter’s record
+124	26	retain	Keep the sorter's total of two and the copier's one for its last attempt.		is up and its count reads 2. The copier’s record is down, and it paid 1 for the attempt,
+124	27	revise	An attempt costs what it costs explains nothing about which rule made it so.	Direct the reader to the price card and cover the last row before predicting the result.	because an attempt costs what it costs. Nothing the copier can do raises its record
+124	28	retain	The copier cannot light the big lamp without first passing a check. Keep the distinction from merely receiving the ordered row.		without first running a passing check of the claim. And anything that lets through
+124	29	retain	Showing just the list makes the runs indistinguishable in that view. Keep the output window concrete.		only the list can’t tell you which is which. Walk the warehouse now and there’s
+124	30	retain	Seeing the permanent lamp is sufficient to distinguish these two particular runs.		finally a lamp that’s lit in one and dark in the other.
+124	31	revise	How literally should you take the table sounds as if its numbers might be fictitious even for the model.	Ask instead what I can infer from its lit lamp under the stated rules.	How literally should you take that table? It’s a picture of the condition, and that
+124	32	revise	The whole of what established means rushes past the further need for a correct checker.	Separate the observed test execution from the reason its yes means order.	condition is the whole of what established means. What it needs from the question
+124	33	retain	Keep the question whether the check says yes exactly when the intended condition holds.		is a checker that says yes exactly when the answer is yes. Without one, the record is
+124	34	retain	The record can faithfully report a different test. Show it by wiring the light to a length check.		honest about whatever the checker reads, and only by convention about your list.
+124	35	retain	Return to the wrong pocket only after I have an actual incorrectly certified 3,1,4 to inspect.		That’s Gettier’s pocket again.
+124	36	retain	The question about whom the lamp informs leads naturally to the printout and its recipient.		And a lamp for whom? The record is bits too. It’s a lamp in the machine, for
+124	37	retain	Carry actual evidence across the desk, this time as a photograph of a real lamp.		anybody walking that warehouse. Print it out and hand it across a desk, and you’re
+124	38	retain	Reading a windshield sticker and knowing what inspection it attests to are different opportunities for error.		back at the sticker on the windshield: the person reading it has to trust whoever
+124	39	retain	Keep the question of how I know which machine produced the evidence I've just received.		handed it over, or have some way to check the box that says it ran. That’s the last
+124	40	revise	Announcing that the book doesn't solve last chapter's problem doesn't help me inspect the photograph.	Let me ask what the camera was pointed at and whose car was inspected.	chapter’s problem, and this book doesn’t solve it. What changes is the question,
+125	1	retain	The new section on guarantees begins below, so its running title belongs on this original page.		8.12 What putting it in the step buys   125
+125	2	retain	Keep the question of trust in the box that produced the report. Make it the question of a particular photograph.		from “did it run?” to “do I trust the box that says it ran?” That’s a smaller question.
+125	3	revise	It isn't no question makes the reader untangle two negatives.	Finish with a direct question about the origin of the evidence.	It isn’t no question.
+125	4	retain	The examples from the chapter opening should return while their checks can actually be examined.		So, back to the list from the start of the chapter. The windshield sticker is about
+125	5	revise	Nothing here touches it ignores how the machine could help about one part of an inspection.	Distinguish the printed inspection date from who put it there and whose car was examined.	whether a piece of paper is genuine, and nothing here touches it. The “all tests
+125	6	retain	The phrase all tests passed should make us ask which tests actually ran.		passed” sheet fits only if the test is a checker proved to mean what it says; a set of
+125	7	retain	Passing a particular procedure can leave other defects undetected. Use the earlier three ones.		tests that can miss a bug establishes “this procedure said yes,” which is true and
+125	8	retain	Keep the ledger example as another situation where the writer might make its own mark.		smaller. An audit or a ledger kept by a program on an ordinary computer is bits the
+125	9	retain	The restriction on writing is what gives a ledger entry its relevant history. Spell out who must be prevented from writing a tick.		program wrote; it fits only where the step underneath keeps the record and refuses
+125	10	retain	Proof checking can give a definite negative answer when a step is invalid.		to raise it without the check. A proof is one example: checking its steps is a check
+125	11	retain	The reader still has to inspect the statement whose proof succeeded. Preserve that limit.		that can say no, though whether its statement says what you meant is still yours to
+125	12	retain	Sounding confident offers no rule about how an answer was obtained. Keep the computer voice as a test case.		read. The AI that sounds sure of itself isn’t touched at all.
+125	13	retain	Removing just the check requirement isolates the role of the toll.		Now the honest half. Take away the rule that the raise waits for the check, and
+125	14	retain	Let the copier pay the ordinary single unit and attempt its first raise from a fresh start.		keep only the bare toll from chapter zero, and the copier has an easier move: pay
+125	15	retain	In this different machine one press really does raise the record, without any comparisons.		one, raise the record, done. The toll is satisfied and the receipt is real, but it’s a
+125	16	revise	Receipt for nothing obscures the one thing the receipt accurately reports.	Let the reader count zero comparisons and one unit spent.	receipt for nothing. The bare toll prices the closing of the door. The check behind it
+125	17	retain	The toll by itself imposes no prerequisite on the work of comparing numbers.		goes unpriced and unrequired. That’s why established is a condition you add, not
+125	18	retain	Keep establishment as an additional restriction and let the last trial show precisely why it is needed.		something the definition hands you.
+125	19	retain	The heading asks what changes when the rule is enforced by the step every program uses.		8.12 What putting it in the step buys
+125	20	retain	The circularity objection sounds like the author challenging his own construction. Keep that voice.		The hardest objection is one I’d rather make myself. You defined a mark and a
+125	21	retain	The price written on the button trivially predicts the charge at the button. Let the reader grant that.		charge, then showed the charge gets paid when the mark goes up. That’s your
+125	22	retain	Keep the concession before turning to the genuinely separate fact about all programs.		definitions agreeing with each other.
+125	23	retain	The unchecked copier is the experiment showing why the charge alone cannot answer our question.		For the bare machine, that’s fair, and the copier’s receipt for nothing is the proof.
+125	24	retain	The event on this very claim must precede closing. Preserve the exact dependency.		What makes the record mean established is the condition that it goes up only after a
+125	25	revise	The first three of four conditions are hard to recall from a few pages back.	Challenge the reader to cheat with an old row and use the reset on writing to show why it fails.	check of that very claim passed. That covers the first three of the four conditions,
+125	26	retain	Checker correctness is a separate fact about the test. Keep it with the comparison instructions.		and the fourth, an honest checker, is a fact about the checker. And the condition
+125	27	retain	All runs start with both lamps dark in this two-lamp construction. Begin the proof there.		isn’t about one program. On every run from a clean start, if the record is up, then
+125	28	retain	Only a check on the relevant list can light the small lamp, and the proof has to exclude intervening writes.		somewhere earlier a check of the claim passed, with nothing touching the thing
+125	29	revise	That's proved twice reports the existence of a proof instead of giving it to the first-time reader.	Start with the first big raise and trace back to the last possible passing check.	between the check and the raise. That’s proved twice: once for the machine where
+125	30	retain	Preserve the single-instruction alternative and distinguish it from a check followed by a separate press.		the check and the raise are one step, and again for the table above, where the check
+125	31	retain	Keep all three concrete two-lamp rules for checking, clearing on a write and refusing an unearned raise.		leaves a mark, a write clears it, and the raise only goes up on the mark.
+125	32	retain	The raised record tells us something true about the history starting with the lamps off.		So a raised record, from a clean start, tells you a claim went through a passing
+125	33	retain	The passing check occurred before this raise in the table. Keep the proof at the first raise.		check before the raise. That piece of history is what it keeps, and only that. It doesn’t
+125	34	retain	The list may change after the tick. Actually overwrite it with a disordered row to test that boundary.		say the claim still holds at the end; the thing it’s about can change after the raise.
+125	35	retain	The permanent answer is about a version examined in the past. Say what the new big lamp still remembers.		The record stays up about the version that was checked.
+125	36	retain	Rules applying to every step are what turn the trial into a statement covering other possible programs.		That “every run” is what a rule on every step buys. A log written by one program
+125	37	retain	The monitor's guarantee is about all executions following the same rules. Preserve that scope.		is only as good as that program. A rule the step itself enforces covers every run,
+125	38	retain	The attempted cheat is itself covered if carried out by legal instructions. Keep that challenge in the proof.		hostile programs included. There are two limits on that “every,” and I’ll say them
+125	39	revise	Every run, not every everything asks me to parse a slogan at the page turn.	State the clean-start and allowed-instruction assumptions and try handing over a prelit lamp.	now so you don’t have to find them later. It’s every run, not every everything: every
+126	1	retain	The folio identifies the last page of Chapter 8 before the next chapter begins.		126   8 Established
+126	2	retain	Keep both conditions, starting in the clean state and executing the specified instructions.		run from a clean start, one step at a time, on a step that does what its definition says.
+126	3	retain	The soldering iron and the prelit lamp are concrete ways of leaving the assumptions.		A hostile start, a soldering iron on the record’s bit, or a hostile reader is outside it.
+126	4	retain	Retain the programming term ghost state but give it a test the reader can perform.		And on their own, the record and the count are what people who prove programs
+126	5	revise	Erasing them preserves every program is false for a program allowed to read the count and branch on it.	Condition the erasure on not using the bookkeeping to choose a move, and specify the list as the observed output.	correct call ghost state. Erase them and every program computes exactly what it did
+126	6	revise	What isn't ghost needs the operation for which the distinction matters.	Physically disconnect the small lamp and ask what happens to the big-lamp promise.	before. What isn’t ghost is whatever the step reads before it lets the record rise: the
+126	7	retain	The check in front of the raise matters operationally for the guard. Keep that contrast in the experiment.		check in front of it.
+126	8	revise	Isn't that machine is too abstract without saying what a laptop actually has to store.	Put the list, two lamp bits and the bill in memory.	A computer that runs a Thiele machine, your laptop say, isn’t that machine.
+126	9	retain	Keep the comparison with running the paper-strip model within a laptop's memory bounds.		It implements it, inside bounds, the way a laptop implements a Turing machine.
+126	10	retain	Turing's unbounded supply of squares differs from any specified laptop's finite memory.		Turing’s tape never runs out, and a laptop’s memory does; strictly, a laptop is a very
+126	11	retain	Keep the qualification that the laptop can follow executions that fit.		big finite machine, and it acts like a Turing machine only on the computations that
+126	12	revise	Nobody minds presumes how the reader feels about a genuine logical limitation.	Contrast giving the right next move on a job that fits with making the promise for all jobs.	fit. Nobody minds, because the bound is known and most of what people compute
+126	13	retain	Apply the same accounting of room to a device running a Thiele machine.		fits. That’s the same deal any device running a Thiele machine gets. The bounds
+126	14	revise	Bounds aren't fine print needs an instance where two similar promises give different advice.	Ask what happens when the clerk actually asks for the first square that doesn't fit.	aren’t fine print. They’re the whole difference between running a model and being
+126	15	revise	One as a separate line carries little meaning after an abstract claim about being a model.	Finish the paragraph with the obligation to give the limits of the laptop implementation.	one.
+126	16	retain	The date of the first Ariane 5 flight makes the size question a historical one.		How much can a difference in size matter? On 4 June 1996 the first Ariane
+126	17	retain	Keep the approximate time of breakup distinct from the preceding failures.		5 rocket lifted off and broke apart about forty seconds later. The inquiry board,
+126	18	retain	Introduce Lions as chair of the inquiry that investigated the failure; keep the attribution for the explanation.		chaired by the mathematician Jacques-Louis Lions, traced it to one conversion in
+126	19	revise	Guidance software and 64-bit number are technical terms without a job or representation.	Say what the inertial equipment tracked and specify the floating-point input.	the guidance software: a 64-bit number, a value tied to horizontal speed, squeezed
+126	20	retain	Keep the smaller 16-bit whole-number destination and the earlier Ariane 4 context.		into a 16-bit whole number. On Ariane 4, where the software came from, that value
+126	21	retain	The earlier rocket's flight kept the value in range. Retain the dependency on how the rocket flew.		could never get big enough to overflow, because of how that rocket flew.
+126	22	retain	The different flight brought the value outside that range. Preserve the order of failures.		Ariane 5 flew differently. The value got too big, the backup unit failed on it,
+126	23	retain	Keep the backup failure before the main failure and the small gap between them.		the main unit failed the same way a fraction of a second later, and the code doing
+126	24	retain	The alignment function was unnecessary after this rocket had lifted off. Keep that point without implying all guidance was unnecessary.		the converting didn’t even serve a purpose once the rocket was off the ground; it
+126	25	retain	The code was retained for compatibility. Attribute the finding to the inquiry board.		was kept so the software would match the old rocket’s. The board’s report says the
+126	26	retain	The agreed range assumption is the part of the history worth locating for readers.		assumption that made the conversion safe had been agreed on and then, without
+126	27	retain	Keep the board's point that obscuring that assumption was unintentional and mattered to review.		anyone meaning to, kept out of sight of any outside review.
+126	28	retain	An input-size assumption can hold in one operating setting and fail in another. Retain the connection to the clerk's allowed space.		An assumption about size that holds on one machine is a fact about how that
+126	29	revise	Code doesn't carry it can suggest no code can ever check a range.	Narrow the conclusion to the promises actually being compared on these machines.	machine gets used. The code doesn’t carry it, and yet it travels with the code without
+126	30	revise	The only defense I know is too sweeping when bounds can also be enforced.	Explain why the author wants this assumption stated beside a claim that uses it.	anybody noticing. The only defense I know is the dull one: write the assumption
+126	31	retain	Keep the author's invitation to find the precise spot where a limited promise was used.		into every statement that needs it, where the next person will trip over it.
 127	1	pending			CHAPTER 9
 127	2	pending			Settled
 127	3	pending			Say the check was a bad one. The list is out of order, the checker misses it, and the
