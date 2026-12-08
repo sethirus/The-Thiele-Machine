@@ -325,7 +325,7 @@ I call that distinction the \emph{edge}. I had to give an ordinary word a partic
 
 For the moment the question is unanswered. I'll call that \emph{open}. Imagine keeping just what the point has to show, its one possible address and whatever answer has been settled there. You and I can tell two stories from outside. In one we say a point has appeared and its question is still open. In the other we say nothing has appeared to distinguish that place yet. What entry would differ between the two? The address is the same and in both cases the answer is blank. That's the precise sense in which the open point can't be told from the nothing we started with.
 
-A German philosopher named Hegel had arrived at a difficulty like this by a much grander entrance. He began his \emph{Science of Logic} with the idea of simply being. Leave out every detail that would make a thing this particular thing, and what remains by which you could recognize it? He wrote that ``Pure Being and pure nothing are, therefore, the same.'' Our little point gives me a way to feel the difficulty he meant. In the story my dad and I watched, a boy runs into trouble trying to follow directions. He has a dog along for company.
+A German philosopher named Hegel had arrived at a difficulty like this by a much grander entrance. He began his \emph{Science of Logic} with the idea of simply being. Leave out every detail that would make a thing this particular thing, and what remains by which you could recognize it? He wrote that ``Pure Being and pure nothing are, therefore, the same.'' Our little point gives me a way to feel the difficulty he meant.
 
 My dad and I watched \emph{The Point!} together, plenty of times. The whole film is a father telling his son a story at bedtime. Down inside the story there's a round-headed boy named Oblio, in a land where everyone and everything has a point. He's sent off to the Pointless Forest with his dog, Arrow, and out there a man pointing in every direction at once, the Pointed Man, tells him, ``A point in every direction is the same as no point at all!'' As directions for finding your way that's dead right. If he points down every path, which path did he pick for you? Our unanswered question leaves us in much the same position. Both answers are still possible and neither one has been given.
 
@@ -423,7 +423,7 @@ Here's a different way to keep the old state. Give the point one whole number wi
 
 You can give any machine the pile-of-slips treatment. Let it do whatever its instruction says. Write its new state on top and keep the whole old pile underneath. Someone watching the top sees every step the original machine would have taken. Someone allowed to lift that slip can recover the whole previous pile. Even an instruction that used to send two starts to the same finish now preserves the difference in the full record.
 
-Could a cleverer arrangement get by with a fixed number of memory settings? Pick two different starts that the original instruction sends to the same answer. Suppose the extra memory has ten possible settings and can start at any of the ten beside either start. That's twenty possible beginnings. The instruction has to give the same visible answer in all twenty. With only ten memory settings left to tell the finishes apart, at least two beginnings give the same finish. Pick a million settings and you have two million beginnings. The counting works for any positive finite number of settings, provided the machine still gives the promised answer on each of them.
+Could a cleverer arrangement get by with a fixed number of memory settings? Pick two different starts that the original instruction sends to exactly the same state. If only their screens match, open the boxes and check the rest before counting a merge. Suppose the extra memory has ten possible settings and can start at any of the ten beside either start. That's twenty possible beginnings. On all twenty tries the original part of the machine has to finish in that same state. With only ten memory settings left to tell the finishes apart, at least two beginnings give the same finish. Pick a million settings and you have two million beginnings. The counting works for any positive finite number of settings, provided the machine still gives the promised answer on each of them.
 
 I can now say what each of my two worlds lets me do. In the first I can erase OPEN and write YES, and that can be the whole story. In the second, two starts must still be distinguishable after the instruction. Somewhere I need room for that difference. The bead beside the point does the job. So does a point equipped with its own growing record.
 
@@ -857,35 +857,35 @@ Whenever I say that two arrows meet, ask what I'm counting as the machine's whol
 \label{sec:why-charge}
 %===========================================================================
 
-You can see two pencil lines come together on a page. Look at the dot where they meet. Can you see a price written there? You can draw exactly those lines and write a zero beside them.
+Draw two arrows from different dots to the same dot, just as we did with the chairs. Now write a zero beside the drawing. Did your pencil slip? Does anything about the dots say you should have written a one?
 
-Chapter zero also said something I do get to choose: I charge for the move where the answer goes from not done to done. This chapter is about how much of a choice that is. If it's nothing but my preference, then the whole machine is a long way of telling you my favorite color, and you should treat it that way. So I want to find out what it rests on.
+That's what bothered me about the toll. I charged for the move that settles an answer back in chapter zero. If the whole machine is a long way of telling you my favorite color, you ought to be able to find the spot where I took a preference of mine and asked you to live with it. Let's see exactly where I wrote that one.
 
 \subsection{A rule you can refuse}
 
-I'm not going to ask you to believe a price. I'm going to write one down as a rule, in the smallest form I can, and you can accept it or refuse it.
+Make a price list with one entry for each instruction the machine can carry out. The price belongs to the instruction, so every time you call it you pay the same amount. Here's a condition I'll try putting on the list.
 
 \begin{quote}
 \textit{Any move where two arrows meet costs at least one.}
 \end{quote}
 
-That's all it says. It doesn't mention done or not done. It doesn't mention checking or settling. It puts a price on one thing: a move that sends two different states to the same place.
+One what? One unit on this list. We haven't connected a meter to a machine. To find out whether the rule applies, take one instruction and try it from each of its possible starting states. If two different starts give the same finish, the price beside that instruction has to be at least one. So far we haven't even asked which states count as done.
 
-It isn't my rule. Charles Bennett, who spent decades working out what computing has to cost, stated Landauer's principle this way in 2003: ``the erasure of a bit or the merging of two computation paths'' has to come with a matching rise in entropy, in the parts of the device that don't hold the information or in its surroundings. Two arrows meeting is two paths merging. I'm taking the shape of that rule, without the physics, and writing it on the move as a price.
+I borrowed the idea from Charles Bennett, who spent decades studying what it costs a physical computer to forget. In 2003 he described Landauer's principle in terms of ``the erasure of a bit or the merging of two computation paths.'' If the part of the device carrying the answer loses a distinction in that way, his physical account asks what happens to the rest of the device and its surroundings. My pencil rule borrows the meeting of the two paths. Writing the number one on a price list is a choice I make here. Turning it into an amount of heat would take more information about a real device.
 
-Now put it next to the chairs. The chairs said: with only so many done states, a move that settles something and keeps every done state done is a move where two arrows meet. The rule says: a move where two arrows meet costs at least one. Put those two sentences side by side and read them together. A move that settles something for good costs at least one. That works because the price sits on the move. Chapter zero's counter with done in two spots shows why it has to: 4 goes to 5a and nothing else lands on 5a, and the arrows meet a tick later, on 5b. The move as a whole lands two arrows on one, so Bennett's rule charges it, and it pays every time it's made, the time it settles the answer included. Charge each step on its own instead, only the steps where arrows meet, and the step that settled the answer would go free.
+Go back to the chairs. Suppose one instruction keeps everyone already in the done room inside, and also brings in somebody from the door. When the room has only finitely many seats, we've proved that two starts for that instruction have to share a destination. Now look up the instruction on our price list. What is the smallest number you're allowed to see there? One. That's the toll, including on the very turn when the answer first settles.
 
-That's the rule from chapter zero, the one I said was my choice. I call it the toll. That was my word for it before I could prove any of this: there had to be a toll, a cost in the transition, in the step itself. And look at where it came from just now. Nobody handed it to the machine. It fell out of the chairs and Bennett's rule together.
+Try it with the counter. Give its only instruction a name, NEXT. From 4, NEXT goes to 5a. From 5a it goes to 5b, and from 5b it stays at 5b. Your first trip, from 4 to 5a, gets a destination all to itself. But there's only one entry for NEXT on the price list. Because the trips from 5a and 5b meet, NEXT costs at least one, even when you call it on 4. If instead you wrote a separate price beside each individual arrow, you could put a zero on the arrow from 4 to 5a. That's a different way to draw up a bill.
 
-So it isn't only my preference. But it isn't free of choices either. Count what went into it. There are three, and you can refuse each one.
+I called it a toll before I had any of that worked out. Now I know what I'd have to agree to for that toll to follow. Given a price per instruction, there are three things to check.
 
-The done states have to be finitely many, so the chairs run out.
+The done room has finitely many seats.
 
-Done has to stay done.
+Once inside, you stay inside.
 
-And two arrows meeting has to cost something.
+An instruction that sends two starts to the same finish costs at least one.
 
-Accept all three and you don't get to refuse the toll. It comes with them. Refuse any one, and the toll goes back to being my choice. So the question ``did I have to pick it?'' has turned into three smaller questions, and those are better things to argue about. For each one there's a machine that walks out through that door, and you should see each one, because a rule you can't picture breaking is a rule you're taking on faith.
+Keep all three, and the toll follows for any instruction that brings a new start inside. Leave one out and we can draw a machine to see whether the other two still force the charge. That's what the three doors in the picture are for.
 
 \input{figs/ch3-doors.tex}
 
@@ -893,31 +893,27 @@ Accept all three and you don't get to refuse the toll. It comes with them. Refus
 
 You've already seen this machine. It's the strip from the last chapter that never runs out. Each move writes a 1 in the next empty box. Done stays done, the first move settles it, and no two arrows ever meet.
 
-So Bennett's rule never charges it anything. Two arrows never meet, so there's nothing to charge. The strip settles its answer at no cost on the price list.
+Put a zero beside WRITE. Is there a pair of arrows to tell us we broke the price rule? No. Cover the last 1 and you can see which strip you had before; there was only one way to get this one. You could choose to charge for writing. Zero is also allowed, which is enough to show that the other two conditions alone don't force a toll.
 
-But it didn't get out of paying. It pays in fresh paper, on every move, forever. A price list that only charges for arrows meeting just isn't looking at that column. And on any real machine the paper runs out, an assumption I'll name at the end of this chapter, and the chairs come back.
+Look at the stack of paper, though. This machine asks for another blank square on every turn, even after it has given you YES. The zero we wrote counts a price per instruction. It doesn't give the machine an unlimited supply of paper. Give it a last square and the problem with the full eight-square strip comes back.
 
 \subsection{The second door: let it come back down}
 
-Take one coin. The only move is: turn it over. Heads is done, tails is not done.
+Lay a coin tails up and call the tails reading NO. Heads means YES. There's one instruction, TURN OVER. Do it once. You've reached YES. Do it again. You're back at NO.
 
-Draw the arrows. Tails goes to heads. Heads goes to tails. Two dots, two arrows, but they never meet. So Bennett's rule never charges it.
-
-And it does get to done: tails goes to heads, not done to done. At no cost.
-
-What it broke is the second condition. The same move that took tails to heads takes heads back to tails. Done doesn't stay done. So it's not keeping anything. It's flipping a switch back and forth, and the definition in chapter zero already throws it out: a Thiele machine's done never goes back.
+Draw those two arrows and look at their tips. One finishes on heads, one on tails. You can put a zero beside TURN OVER without breaking the price rule. What did you give up this time? You can get a YES, but a person who arrives one turn later can find it gone. This reading fails the permanent-answer requirement for a Thiele machine.
 
 Here's the part of this I found sharpest. Forget about done staying done entirely, and keep only the finite chairs. Take any move that takes some state from not done to done. Now go through the done states, one at a time, and ask: does this move send any of them back to not done?
 
-If it does, you've found the coin: the move takes something back somewhere.
+If it does, point to that arrow. While one start gained a YES, this other start lost one. They needn't be the two faces of the same coin.
 
 If it doesn't, then this move keeps every done state done. That's all the chairs needed, for this one move. So two arrows meet.
 
-There's no third answer. On a finite machine, a move that settles something either has two arrows meet, or it takes something back somewhere else. Once you charge for arrows meeting, a finite machine has only one way to make that change for free. Somewhere the same move must take a YES back to NO.
+There's no third answer. On a finite machine, a move that turns some NO into YES either sends two starts to the same finish or sends some YES back to NO. Both can happen. Once you charge for arrows meeting, a finite machine has only one way to make that change for free. Somewhere the same move must take a YES back to NO.
 
 That's narrower than ``every record costs.'' It's still true, and I'll take it.
 
-One more picture, so you don't think it's tidier than it is. Take three cards, T0, T1 and T2, with a star on T1, and a move that sends T0 to T1, T1 to T2, and T2 to T1. T0 gains the star, so something settled. T1 loses the star, so something was taken back. And T0 and T2 both land on T1, so two arrows meet. So Bennett's rule charges this move, and yet it doesn't keep anything for good. Charged moves and permanent moves aren't the same list, and what's true only goes one direction: on a finite machine, every move that settles something for good is a move Bennett's rule charges.
+One more picture, so you don't think it's tidier than it is. Take three cards, T0, T1 and T2, with a star on T1, and a move that sends T0 to T1, T1 to T2, and T2 to T1. Starting at T0 you gain the star. Starting at T1 you lose it again. A star on this tick is no promise of a star on the next one. And T0 and T2 both land on T1, so two arrows meet. Our price rule charges this move even though the star can disappear. Charged moves and permanent moves aren't the same list, and what's true only goes one direction: on a finite machine, every move that settles something for good is a move Bennett's rule charges.
 
 And there's an exact way to say which moves Bennett's rule charges no matter what the rest of the price list looks like. A move where two arrows meet gets charged by every price list that follows the rule; that's what the rule says. A move where they never meet doesn't have to be: price that one move at zero and every other move at one, and the rule is still followed. So the moves the rule forces you to charge are exactly the moves where two arrows meet. That one holds on any machine, finite or not.
 
@@ -931,35 +927,37 @@ Now set the price of the stamp to zero.
 
 Nothing in counting stops you. The stamp merges two states, and you just decided merges are free. The answer settled, and the bill says zero.
 
-Price the stamp at one instead, and every condition holds at once, so the three can live together. That stamp at one is the smallest Thiele machine there is, and it gets its own chapter. But the third door asks whether they have to live together, and counting can't say so. The only thing that could close this door is a claim about the world, one that makes two arrows meeting really cost something, out there, in a real device.
+Go ahead and change the zero to a one. Same drawing, same stamp. Now it's a Thiele machine with just two states, one instruction and a toll of one. You need at least two states for this job because the starting answer and the newly settled answer have to differ. That's the sense in which it's the smallest one. Nothing about the two arrows changed when you picked up the pencil to change the price.
 
-One such claim is what I took as given in chapter zero, that nothing is ever lost. Grant it, and counting shows a merge must cost room outside the device, unless the outside already held what was merged. Rolf Landauer's claim, from 1961, goes further: that forgetting gives off heat, into something warm around the device. It's measured for a few devices and argued over for everything else, and it gets its own chapter, with the people who doubt it named. I'll say one thing about it now, because it matters here. Bennett's rule as I wrote it charges every move where two arrows meet, whether or not you already knew which state you were in. Landauer's heat, as that chapter will show, is only owed for what you didn't know, for a given preparation, though a device built to work on every input still pays on its worst one; and the room is only owed for what the outside didn't already hold. The rule I'm using is the worst case on purpose: a move that has to work whatever it's handed pays for the worst it could do.
+There's a question about the world hiding here. If nothing is ever lost from a complete physical state, what happens when a device brings two of its own states to the same finish? Try a blank sheet and an already stamped sheet, with the surroundings prepared the same way each time. Suppose the device finishes in exactly the same state on both tries. Something outside it must then distinguish the two finishes. Otherwise the two whole starting arrangements would have become one. If the surroundings already held a copy of which sheet you had, keeping that copy could do the job.
 
-So that's where the toll stands. Accept finite chairs, done stays done, and a price on two arrows meeting, and the toll isn't a choice; it's what the three say together. Each of the three is a choice, and I've shown you a machine walking out through each door. The physics that would close the third door is a premise, and I'll always call it one.
+In 1961 Rolf Landauer asked what forgetting costs a physical device. Imagine a bit prepared by a fair toss, then reset to zero in contact with surroundings at a fixed temperature. Under the physical conditions we'll work through in chapter twenty, resetting that unknown bit has a lower bound on the average heat released. Prepare it already at zero every time and that bound for erasing an unknown value no longer applies. Those are different preparations of the device. They matter to the physics whether or not I personally happened to peek at the toss.
+
+The price on my stamp answers a different question. It has one entry on the list and must work for either input. Under the price rule it gets charged even on a day when you and I both saw you start with a stamped page. So here's what the three doors established. With a finite done room, an answer that stays done, and a price per instruction that charges a merge, a move that brings somebody new inside owes a toll. The drawings give that conclusion. Deciding when a physical device owes heat takes a physical premise.
 
 \subsection{How much}
 
-The toll says at least one. Counting can say more, if you let it.
+One is enough to say a move cost something. Can we tell the difference between a move that merges two starts and one that merges four?
 
-Take four cards and write A, B, C and DONE on them. Pick one without showing me. Now cover its face with a label that says DONE. Whatever you picked, the face now says DONE. Before the label, how many yes-or-no questions would it take me to find out which card you had? Two: ``Is it A or B?'' and then one more. After the label, I don't need to ask anything, because there's only one thing the face can say. Two questions' worth of difference got squeezed out.
+Take four cards. Write A, B, C and DONE on them. Pick one without showing me. I'm allowed yes-or-no questions. Is it A or B? If you say yes, I ask whether it's A. If you say no, I ask whether it's C. Whichever card you picked, two answers are enough for me to name it. One answer could distinguish only two possibilities.
 
-That's four states landing on one. Each question you no longer need halves the number of places you could have been: four to two, two to one. Two halvings.
+Now cover the face with a label saying DONE. What can I tell you about the new face? Exactly what it says, without asking a single question. Can I name your original card from the new face? No. That's where the two questions' worth of distinction went. Of course you can peel the label off. The card game tells us what the \emph{visible face} preserves. It hasn't measured any heat.
 
-If you're willing to go one step further than Bennett's rule, and say each unit of cost pays for at most one halving, then that move costs at least two. And two is enough. In general: if m states were already done and the move settles k more, all m + k of them land on the m done ones, and the move has to pay at least as many halvings as it takes to get from m + k down to m. One newcomer next to one done state is one halving: the toll again.
+Try a stronger price rule. Charge in whole units, each enough to distinguish two possibilities. One unit can tell two starts apart, two units can tell four apart, three can tell eight apart. To price an instruction, look for the destination with the largest crowd of possible starts. How many yes-or-no answers would you need to identify any member of \emph{that} crowd? Set the price at least that high. For our four cards it comes to two. A crowd of three also takes two, because one answer still gives you only two possibilities.
 
-(The label can be peeled off, so the cards only show the squeeze on what the face says. Whether anything physical got erased is a different question, for the heat chapter.)
+Return to the done room. Suppose there are three chairs inside and the instruction must settle four new starts as well as keeping the old three inside. Seven starts, three destinations. Could every chair have at most two arrivals? That would account for only six starts. Some chair must have at least three, so this instruction costs at least two whole units on our stronger list. In general, let $m$ be the number of done chairs and $k$ the new starts coming in. Then $m+k$ arrivals have to fit into $m$ chairs. At least one chair receives the average $(m+k)/m$ or more. Double from one until you have enough possibilities for that many arrivals. The number of doublings gives a lower bound on the price. With one chair and one new start, you need one doubling. There's the original toll.
 
-There's a plainer way to say what the halving rule asks for. Look at one move and find the place where the most arrows land. Call that its worst pile-up. A cost of one allows piles of two. A cost of two allows piles of four. A pile of three already needs two. That's why the m + k states in the done room had to pay at least that much: spread m + k arrows across m chairs as evenly as you like, and the fullest chair still gets at least (m + k) / m of them. So the rule asks every move to pay for the worst it could ever do, whichever state it's actually handed.
+You can see why the biggest crowd matters with the AND gate we tried earlier. Its lamp comes on only when both switches are up. Three starting pairs leave it dark. If the whole operation must preserve distinctions and the extra memory starts in the same condition each time, one extra binary digit gives only two ways to tag those three dark finishes. Two extra digits give four tags, enough to distinguish all three. You may reuse a tag for a lit finish because the lamp itself distinguishes it. This works for any finite move. Number the starts separately within each crowd. The number of extra binary digits that fits the largest crowd suffices for every destination, and fewer would fail there.
 
-Suppose you have to build one box that works every time. Would you size it for a lucky input or for the input that leaves you most to account for? Philippe Faist and three coauthors asked how much physical work you must allow when the step must succeed on every input. In their setting the same count of the biggest pile enters the answer. Take two switches. Light a lamp only when both are up. This rule is called AND. See the lamp dark and three starts still fit: both down, just the left up, just the right up. One yes-or-no question can name only two starts. Two questions have room for all three. That's why the bill, in whole units, comes to two. My rule counts the same thing in units of cost. Joules don't come into it. And when nothing is ever lost, that count, rounded up to whole units, is also the fewest binary digits of room the rest of the world has to add to carry the move whatever it's handed. That part is counted, not chosen. Dmitri Maslov and Gerhard Dueck counted it in 2004, as the fewest extra outputs a circuit that loses nothing needs to compute the move.
+Dmitri Maslov and Gerhard Dueck counted these extra outputs for reversible circuits in 2004. Philippe Faist and coauthors asked about a related physical design problem. How much work must a device allow for if the step has to succeed on every input? In their setting that largest crowd enters the answer too. Here the number two counts binary digits of room, and under my stronger rule it sets a price in whole units. To get a number in joules we would also need to specify a physical device and how it was prepared.
 
-You can also count the whole run this way. Write N different starting states on cards. Run each card through the rule once, and stack the cards that land on the same state into one pile. Do it again with the piles. Each tick, count how many different states you're down to. The drops add up exactly: what you started with equals everything lost along the way plus what's left at the end. If you end up with fewer than you started with, some tick had two arrows meet. Turn the cards over first, though. Two runs can show the same answer on the front and still be different underneath, and those are different states.
+We can use the cards to follow more than one tick. Put a different complete starting state on each of four cards. Apply the same instruction to all four. Make a pile for each different destination. On the next tick, move each pile to its new destination and let piles that arrive together join up. Count the piles, not the cards. Suppose the counts go four, three, one. We lost one separate destination on the first tick and two on the next. Those three plus the one pile left make the four we started with. That's true however many cards and ticks you use. Each drop counts destinations that have just become indistinguishable. Before stacking, check the \emph{whole state}. Two screens saying 42 can still have different settings on the wheels behind them.
 
-When the heat chapter writes $k_B T$, the $T$ means temperature. The little B stands for Boltzmann. What does his number have to do with our four cards?
+Keep the four cards handy. We're about to meet a piece of counting somebody thought enough of to carve in stone. Boltzmann's grave in Vienna has $S=k\log W$ carved on it. Read it from the right. $W$ counts the different microscopic arrangements consistent with the condition you see, like all the arrangements of molecules that would look like gas spread through the box. The logarithm changes the scale we count on. With four equally likely cards, the base-two logarithm counts the two yes-or-no answers you need. In the formula on the grave, the logarithm uses a different base and $k$ supplies the physical units. The quantity on the left, $S$, is entropy.
 
-Boltzmann's grave in Vienna has $S=k\log W$ carved on it. $W$ counts how many ways the parts could be arranged. The logarithm turns that count into a measure of uncertainty. The idea is his. The constant and the equation written that way came from Max Planck around 1900. In his Nobel lecture in 1920 Planck said the constant ``is frequently termed Boltzmann's constant, although to the best of my knowledge Boltzmann himself never introduced it.''
+The idea is Boltzmann's. Max Planck gave the equation that form around 1900. In his Nobel lecture in 1920 Planck said the constant ``is frequently termed Boltzmann's constant, although to the best of my knowledge Boltzmann himself never introduced it.'' That's why you'll see the constant written $k_B$, with a little B.
 
-Take away the constant and the cards give you the count you started with. Two fair yes-or-no questions settle which of four cards you held. To go from one bit of uncertainty to a quantity of heat you need a physical rule, a temperature, and an exchange rate. Chapter twenty works out where the factor $k_B T\ln 2$ enters and what happens when the cards have unequal chances. Whether a device pays that bill is a question about the world.
+Suppose you want to know how much heat corresponds to resetting one initially fair bit in the physical experiment. The answer involves the temperature, measured from absolute zero, and the factor $k_B T\ln 2$. The $T$ is the temperature. The $\ln 2$ is the natural logarithm of two, the conversion for one binary choice. The heat chapter works out why that product gives the lower bound under its physical assumptions and how the bound changes when the two starting values have unequal chances.
 
 \subsection{Found, assumed, chosen}
 
@@ -969,37 +967,37 @@ I see it like this. I didn't invent a machine. I found one. That walks straight 
 
 None of that settles whether I found the Thiele Machine or made it up, and a proof wouldn't settle it either. So it's a conviction, and I'll call it one. What it changes is how I hold the thing: like something that was already there, which means I can be wrong about its shape and the shape won't care. And ``found'' only covers what counting forced. Here are the three piles.
 
-Found: what counting forces on any machine.
+\emph{What I found.} Start with a machine whose fixed instruction has a next state at every dot. Here's what the drawing makes you accept.
 
 Follow the arrows until the first time you come back to a dot. If that's the start, you've drawn a loop. If it's another dot, trace both arrows that brought you there: two different dots sent you to one. If there's no first repeat, every dot on your walk is new. You drew that in chapter one.
 
 A run that settles something and keeps it can't circle back to its start, so it has two arrows meet or takes fresh states forever. When only finitely many states are done, the move that settles it has two arrows meet. You sat people in chairs for that.
 
-A machine that stops, with no next state, slips past all of it, and gets caught the moment you say what it does on the next tick.
+Stop the run without giving the final state a successor and the fresh-states-or-merge argument no longer applies. Have every later look report the same stopped state, and you can draw its second incoming arrow yourself.
 
-If nothing is ever lost, counting forces more. When two arrows meet in the machine, the road the merge lets go of is kept outside the machine, and carrying a move whatever it's handed takes an outside that grows by a factor of at least the move's worst pile-up. With only finitely many ways for the whole of everything to be, nothing settles at all. And when a finite machine settles something and keeps it, the whole of everything is somewhere new on every tick, so no finite outside will do. You worked most of that out with the point in chapter zero.
+We can also prove something conditional. \emph{Suppose} that from the complete state after a tick you can tell the complete state before it. If the machine alone loses the distinction between two starting arrangements, some part of the whole must still distinguish them. Take three inputs that give the same output. If each can start with either of two outside settings, there are six different complete starts. The common machine output needs at least six different outside finishes. That's the factor of three from the fullest pile.
 
-Assumed: what the found pile is taken to stand on in the world.
+Keep the same lossless rule ticking. Suppose an answer first settles and stays settled. The path of complete states can't return to its open start, and losslessness rules out the other sort of repeat, where two arrows meet. Each tick on that path needs a fresh complete state. A whole world with finitely many states couldn't supply them. If the machine inside has only finitely many states, its surroundings have to supply the rest. That was the point of asking what happens outside the point in chapter zero.
 
-That nothing is ever lost: no two ways the whole of everything can be ever land on one. It's what I took as given in chapter zero, and chapter twenty says what physics says about it.
+\emph{What I'm assuming about the world.} The counting proves what follows \emph{if} the complete step loses nothing. Saying that the physical world satisfies that condition is a further claim. Chapter twenty examines it.
 
-That the device can give heat to its surroundings. Picture a memory chip warming the water around it by a tiny amount. The water plays the part called a heat bath. Let the water settle at one temperature above absolute zero. Its molecules still move about, but the chances of finding them at different energies have settled. That's thermal equilibrium. For the argument the bath starts that way, and its starting state carries no clue about which state the chip was in. Whatever runs the step starts separate from chip and bath and has to end separate and back where it began. Grant that and the one before it, and chapter twenty shows that two arrows meeting gives off heat, when the device really could have been in either state and the two are alike apart from their labels. That's Landauer's principle, and its critics are named in that chapter.
+That the device can give heat to its surroundings. Picture a memory chip warming the water around it by a tiny amount. The water plays the part called a heat bath. Let the water settle at one temperature above absolute zero. Its molecules still move about, but the chances of finding them at different energies have settled. That's thermal equilibrium. For the argument the bath starts that way, and its starting state carries no clue about which state the chip was in. Whatever runs the step starts separate from chip and bath and has to end separate and back where it began. Under these assumptions chapter twenty derives a lower bound on average heat for resetting an uncertain bit whose two states are alike apart from their labels. That's Landauer's principle, and its critics are named in that chapter.
 
-That a real device can only tell apart finitely many states in any bounded space, so its fresh paper runs out. Nobody has measured where that ceiling is.
+That a real device can only tell apart finitely many states in any bounded space, so its fresh paper runs out. A finite ceiling in a physical region is an assumption here. Counting the drawn dots does not measure one.
 
 That the machine starts clean: if done means ``this happened,'' that's only because it started at not done. That start is put in by hand.
 
-Chosen: what I add, each of which could have gone another way.
+\emph{What I chose.} You could draw the very same arrows and make different choices about how to read them or what to charge.
 
 To put the price inside the step, as part of what a step is.
 
 That done stays done. That's in the definition because I put it there.
 
-I put at least one on the move that settles something. With finite chairs and done staying done, a price on two arrows meeting gives me that much. Bennett would also charge a meeting that settles nothing. Where nothing is ever lost, even that meeting needs room outside to take whatever input it's handed.
+I put at least one on the move that settles something. With finite chairs and done staying done, a price on two arrows meeting gives me that much. The price rule I borrowed from Bennett also charges a meeting that settles nothing. Where nothing is ever lost, even that meeting needs room outside to take whatever input it's handed.
 
-Try the stamp. No landing place has more than two arrows coming in. Every move where arrows meet can settle something. On any finite machine with those two properties, write the cheapest price beside each move three ways: by my toll, by Bennett's rule, and by the outside room the move needs in binary digits. You get the same list each time. One on the settling moves, zero on the rest.
+Try the stamp one last time. Its instruction settles a blank page, so my toll puts a one on it. Its two arrows meet, so the price rule for merges also asks for one. If you must be able to recover which state you started with, one spare binary digit can distinguish blank from stamped. Same number, three reasons for writing it down.
 
-Which thing gets to count as settling, and what the price list charges. Nothing I've shown you forces either one.
+Here's when that agreement carries over. On a finite machine with an answer that stays done, suppose no destination of any instruction has more than two starts, and every instruction with a merge can settle a new answer. Every settling instruction has a merge by the chairs argument. Every merging instruction settles on some start by the second supposition. And two possible starts for one finish need just one spare digit, while a unique start needs none. So the cheapest permitted lists coincide, instruction by instruction. One for those that can settle, zero for the rest. Which reading you set the machine to watch, and whether you actually use the cheapest list, are choices you still have to make.
 
 Everything after this chapter is built on those three piles, and I'll keep saying which pile each piece comes from.
 
@@ -4670,7 +4668,7 @@ The strip. Chapter twenty-two's two walls are for a game: a computation in which
 
 Nothing is ever lost: no two ways the whole of everything can be ever land on one. It's the one thing about the world chapter zero takes as given, and chapters three, six, fifteen, twenty, twenty-one, twenty-two and twenty-three lean on it where they say so. Allow a step that crowds two states into one with nothing else to carry the difference, and a point can go in alone, two arrows meet, and nothing else anywhere pays. Under it, counting puts what a merge costs outside the machine, in room: as many times the outside's ways as there were states in the pile, when the outside didn't already tell them apart, and less when it already did, down to none. Once the record first rises from NO to a lasting YES, the whole has to be somewhere new every tick, so beside a finite machine no finite outside will do. Chapter twenty says what physics says about it and where people argue over it. The Thiele thesis, under Theses below, asks less than this on finitely many states.
 
-Finitely many states in a real device. That a real device can only tell apart finitely many states in any bounded space, so its fresh paper runs out. Chapter three names it, and chapter twenty-one says why Bekenstein's bound doesn't hand you the list. Nobody has measured where that ceiling is.
+Finitely many states in a real device. That a real device can only tell apart finitely many states in any bounded space, so its fresh paper runs out. Chapter three names it, and chapter twenty-one says why Bekenstein's bound doesn't hand you the list. A finite ceiling in a physical region is an assumption here. Counting the drawn dots does not measure one.
 
 Landauer's principle: in a memory whose states are alike apart from their labels, lowering uncertainty about its state by a bit hands at least kT ln 2 of heat to the surroundings, on average. It has critics, and chapter twenty names them. Every heat floor in the book is ``given Landauer'' or given one of the two assumptions right after it. Chapter twenty works the principle out from three conditions. Nothing is lost, or, more weakly, the even spread is kept. The surroundings are a heat bath at a temperature above zero. And the bath starts apart from the memory, with whatever runs the step apart from the two together and back where it began. Under those it's David Reeb and Michael Wolf's theorem, cited and worked on the page, so the assumption, said of a device, is only that it meets the three. The step in the theorem that reads uncertainty as entropy is the one Norton calls a fallacy. On a state that's already known, the principle gives a lower bound of zero.
 

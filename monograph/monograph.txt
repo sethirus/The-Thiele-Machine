@@ -61,9 +61,9 @@ I     The idea                                     11
 1       Any machine that steps                     41
 2       Running out of room                        49
 3      Why charge for it                           62
-4       The smallest one                           70
-5       More settled                               83
-6       Looking isn’t keeping                      90
+4       The smallest one                           71
+5       More settled                               84
+6       Looking isn’t keeping                      91
 
 II    The record                                  103
 7       Looking through a window                  104
@@ -284,9 +284,7 @@ carries only the place.
                                                                                     0.1 The point   15
 
 
-In the story my dad and I watched, a boy runs into trouble trying to follow directions.
-He has a dog along for company.
-    My dad and I watched The Point! together, plenty of times. The whole film is
+   My dad and I watched The Point! together, plenty of times. The whole film is
 a father telling his son a story at bedtime. Down inside the story there’s a round-
 headed boy named Oblio, in a land where everyone and everything has a point. He’s
 sent off to the Pointless Forest with his dog, Arrow, and out there a man pointing in
@@ -298,7 +296,6 @@ has been given.
 
 
 0.1 The point
-
 Oblio and Arrow soon find out that even the Pointless Forest has a point. Back on
 our sheet there’s a small difference the word “nothing” can hide. Suppose I ask you
 over the phone whether the crossing is marked. While I’m waiting, my answer box is
@@ -683,22 +680,23 @@ answer I gave before. There isn’t a last slip whose change of position I could
               instruction that used to send two starts to the same finish now preserves the
               difference in the full record.
                   Could a cleverer arrangement get by with a fixed number of memory settings?
-              Pick two different starts that the original instruction sends to the same answer.
-              Suppose the extra memory has ten possible settings and can start at any of the ten
-              beside either start. That’s twenty possible beginnings. The instruction has to give
-              the same visible answer in all twenty. With only ten memory settings left to tell the
-              finishes apart, at least two beginnings give the same finish. Pick a million settings
-              and you have two million beginnings. The counting works for any positive finite
-              number of settings, provided the machine still gives the promised answer on each of
-              them.
+              Pick two different starts that the original instruction sends to exactly the same state.
+              If only their screens match, open the boxes and check the rest before counting a
+              merge. Suppose the extra memory has ten possible settings and can start at any of
+              the ten beside either start. That’s twenty possible beginnings. On all twenty tries the
+              original part of the machine has to finish in that same state. With only ten memory
+              settings left to tell the finishes apart, at least two beginnings give the same finish.
+              Pick a million settings and you have two million beginnings. The counting works for
+              any positive finite number of settings, provided the machine still gives the promised
+              answer on each of them.
                   I can now say what each of my two worlds lets me do. In the first I can erase
               OPEN and write YES, and that can be the whole story. In the second, two starts
               must still be distinguishable after the instruction. Somewhere I need room for that
-              difference. The bead beside the point does the job. So does a point equipped with
-              its own growing record.
                                                                                     0.2 Not the point   25
 
 
+difference. The bead beside the point does the job. So does a point equipped with
+its own growing record.
     Which world is this one? We could count slips until the kitchen table gave way
 and still have to ask how nature actually behaves. My starting assumption here is
 that the whole of a closed system loses nothing. By closed I mean we have included
@@ -736,12 +734,12 @@ at least twenty outside settings are needed, even when a share can split between
 several finishes. That’s the factor of two again, one bit. The exact count of twenty
 finishes from twenty starts used a stronger rule: each start had one finish and no
 two of those finishes coincided.
-    What happens if our memory is a pile of slips that can grow without a fixed limit?
-We can list all its possible finite histories: first the empty pile, then all piles one slip
-long, then all piles two slips long, and so on. For a rule on a list of states like this, if
 26   0 The point
 
 
+                  What happens if our memory is a pile of slips that can grow without a fixed limit?
+              We can list all its possible finite histories: first the empty pile, then all piles one slip
+              long, then all piles two slips long, and so on. For a rule on a list of states like this, if
               each start has its own distinct finish, the crowding thesis also requires that every
               state can be reached from some start in a single step. Try finding a predecessor for
               a pile with OPEN on top after we give the instruction for yes. Whatever was on
@@ -779,12 +777,12 @@ long, then all piles two slips long, and so on. For a rule on a list of states l
               write?
                   Could answered yes-or-no questions be what a physical thing is made of? The
               physicist John Wheeler called that idea “it from bit.” Chapter twenty-one gives
-              his words. Here’s a smaller question we can actually check on our dots. Put two
-              fingers on different starting dots. Give both the same instruction and follow the
-              corresponding arrows. Did the two fingers finish at the same dot? If they did, that
                                                                                   0.2 Not the point   27
 
 
+his words. Here’s a smaller question we can actually check on our dots. Put two
+fingers on different starting dots. Give both the same instruction and follow the
+corresponding arrows. Did the two fingers finish at the same dot? If they did, that
 move lost a distinction. In 1989 Francis Heylighen, building on Spencer-Brown’s
 work on drawing distinctions, used that test to say what it means for a process to
 conserve them.
@@ -822,12 +820,12 @@ that question for circuits in 1976. Lamport later called the underlying difficul
 Buridan’s principle, after the old story of a donkey unable to choose between two
 equally inviting heaps of hay. Give one request a good head start and the switch
 must pick it. Give the other the head start and the switch must pick the other. Its
-physical signals vary continuously as we slide from the first timing to the second. At
-any deadline we set, some timing between the two leaves the output between the
-two clear verdicts. A circuit can be built to wait for a clear winner. It can’t promise
 28   0 The point
 
 
+              physical signals vary continuously as we slide from the first timing to the second. At
+              any deadline we set, some timing between the two leaves the output between the
+              two clear verdicts. A circuit can be built to wait for a clear winner. It can’t promise
               in advance how long any pair of arrivals will take. In 1991 James H. Anderson and
               Mohamed Gouda proved a corresponding result for a model built out of gates and
               wires. Even there you can have to wait past any deadline you picked in advance.
@@ -865,11 +863,11 @@ two clear verdicts. A circuit can be built to wait for a clear winner. It can’
               question been answered?” In that window both YES and NO show up as ANSWERED.
               OPEN shows up as WAITING. Either instruction takes WAITING to ANSWERED and
               leaves ANSWERED there. That’s a latch. Chapter four lets you run it with a coin on
-              a sheet of paper. Its boxes say NO and YES because the question there is whether
-              the latch has been set.
                                                            0.3 The point and the room you drew it in   29
 
 
+a sheet of paper. Its boxes say NO and YES because the question there is whether
+the latch has been set.
    Could this last drawing use just one state? Think what a single state would
 have to tell us. Its reading would have to be the same before and after every move,
 because it is the very same state. It could never show a run on which the reading
@@ -878,6 +876,7 @@ and the number of states of the machine at that place are two different counts.
 
 
 0.3 The point and the room you drew it in
+
 Draw a straight line on a sheet of paper. Rest the pencil tip on the paper just to one
 side of the line. Now lift your pencil and hold the tip an inch above the line. Both
 times the tip is off the line. Only the first time is it on the sheet.
@@ -2014,70 +2013,68 @@ counting. Next comes the price I choose to put on it.
 
 Why charge for it
 
-You can see two pencil lines come together on a page. Look at the dot where they
-meet. Can you see a price written there? You can draw exactly those lines and write
-a zero beside them.
-    Chapter zero also said something I do get to choose: I charge for the move where
-the answer goes from not done to done. This chapter is about how much of a choice
-that is. If it’s nothing but my preference, then the whole machine is a long way of
-telling you my favorite color, and you should treat it that way. So I want to find out
-what it rests on.
+Draw two arrows from different dots to the same dot, just as we did with the chairs.
+Now write a zero beside the drawing. Did your pencil slip? Does anything about the
+dots say you should have written a one?
+   That’s what bothered me about the toll. I charged for the move that settles an
+answer back in chapter zero. If the whole machine is a long way of telling you my
+favorite color, you ought to be able to find the spot where I took a preference of
+mine and asked you to live with it. Let’s see exactly where I wrote that one.
 
 
 3.1 A rule you can refuse
-
-I’m not going to ask you to believe a price. I’m going to write one down as a rule, in
-the smallest form I can, and you can accept it or refuse it.
+Make a price list with one entry for each instruction the machine can carry out. The
+price belongs to the instruction, so every time you call it you pay the same amount.
+Here’s a condition I’ll try putting on the list.
        Any move where two arrows meet costs at least one.
-   That’s all it says. It doesn’t mention done or not done. It doesn’t mention checking
-or settling. It puts a price on one thing: a move that sends two different states to
-the same place.
-   It isn’t my rule. Charles Bennett, who spent decades working out what computing
-has to cost, stated Landauer’s principle this way in 2003: “the erasure of a bit or the
-merging of two computation paths” has to come with a matching rise in entropy, in
-the parts of the device that don’t hold the information or in its surroundings. Two
-arrows meeting is two paths merging. I’m taking the shape of that rule, without the
-physics, and writing it on the move as a price.
-   Now put it next to the chairs. The chairs said: with only so many done states,
-a move that settles something and keeps every done state done is a move where
-two arrows meet. The rule says: a move where two arrows meet costs at least one.
-Put those two sentences side by side and read them together. A move that settles
-something for good costs at least one. That works because the price sits on the
-move. Chapter zero’s counter with done in two spots shows why it has to: 4 goes
-to 5a and nothing else lands on 5a, and the arrows meet a tick later, on 5b. The
-move as a whole lands two arrows on one, so Bennett’s rule charges it, and it pays
+    One what? One unit on this list. We haven’t connected a meter to a machine. To
+find out whether the rule applies, take one instruction and try it from each of its
+possible starting states. If two different starts give the same finish, the price beside
+that instruction has to be at least one. So far we haven’t even asked which states
+count as done.
+    I borrowed the idea from Charles Bennett, who spent decades studying what it
+costs a physical computer to forget. In 2003 he described Landauer’s principle in
+terms of “the erasure of a bit or the merging of two computation paths.” If the part
+of the device carrying the answer loses a distinction in that way, his physical account
+asks what happens to the rest of the device and its surroundings. My pencil rule
+borrows the meeting of the two paths. Writing the number one on a price list is a
+choice I make here. Turning it into an amount of heat would take more information
+about a real device.
+    Go back to the chairs. Suppose one instruction keeps everyone already in the
+done room inside, and also brings in somebody from the door. When the room
+has only finitely many seats, we’ve proved that two starts for that instruction have
+to share a destination. Now look up the instruction on our price list. What is the
 
                                   62
                                                                                   3.2 The first door: endless paper   63
 
 
-every time it’s made, the time it settles the answer included. Charge each step on its
-own instead, only the steps where arrows meet, and the step that settled the answer
-would go free.
-    That’s the rule from chapter zero, the one I said was my choice. I call it the toll.
-That was my word for it before I could prove any of this: there had to be a toll, a cost
-in the transition, in the step itself. And look at where it came from just now. Nobody
-handed it to the machine. It fell out of the chairs and Bennett’s rule together.
-    So it isn’t only my preference. But it isn’t free of choices either. Count what went
-into it. There are three, and you can refuse each one.
-    The done states have to be finitely many, so the chairs run out.
-    Done has to stay done.
-    And two arrows meeting has to cost something.
-    Accept all three and you don’t get to refuse the toll. It comes with them. Refuse
-any one, and the toll goes back to being my choice. So the question “did I have
-to pick it?” has turned into three smaller questions, and those are better things to
-argue about. For each one there’s a machine that walks out through that door, and
-you should see each one, because a rule you can’t picture breaking is a rule you’re
-taking on faith.
+smallest number you’re allowed to see there? One. That’s the toll, including on the
+very turn when the answer first settles.
+    Try it with the counter. Give its only instruction a name, NEXT. From 4, NEXT
+goes to 5a. From 5a it goes to 5b, and from 5b it stays at 5b. Your first trip, from 4
+to 5a, gets a destination all to itself. But there’s only one entry for NEXT on the price
+list. Because the trips from 5a and 5b meet, NEXT costs at least one, even when you
+call it on 4. If instead you wrote a separate price beside each individual arrow, you
+could put a zero on the arrow from 4 to 5a. That’s a different way to draw up a bill.
+    I called it a toll before I had any of that worked out. Now I know what I’d have to
+agree to for that toll to follow. Given a price per instruction, there are three things
+to check.
+    The done room has finitely many seats.
+    Once inside, you stay inside.
+    An instruction that sends two starts to the same finish costs at least one.
+    Keep all three, and the toll follows for any instruction that brings a new start
+inside. Leave one out and we can draw a machine to see whether the other two still
+force the charge. That’s what the three doors in the picture are for.
 
-                                                                                A PRICE ON
+                                                                                 A PRICE ON
             FINITE CHAIRS                   D O N E S TAY S D O N E
-                                                                          TWO ARROWS MEETING
+                                                                           TWO ARROWS MEETING
 
 
 
 
-                                                    tails                          blank
+                                                    tails                           blank
 
 
 
@@ -2085,15 +2082,15 @@ taking on faith.
 
 
 
-                                                   heads                         stamped
+                                                   heads                          stamped
 
+                   1
                   1
                   1
-                  1
-            endless paper               let it come back down               don’t charge for it
+            endless paper                let it come back down              don’t charge for it
 
-Try each door with one rule crossed out. With endless paper, where does the next mark go? With the turning
-               coin, what becomes of yesterday’s answer? With the free stamp, who pays?
+The sign above each doorway names the condition you’re about to give up. On the left, find a place for one
+ more mark. In the middle, turn the coin twice. On the right, try the stamp at the price printed beside it.
 
 
 
@@ -2105,49 +2102,54 @@ settles it, and no two arrows ever meet.
 64   3 Why charge for it
 
 
-                  So Bennett’s rule never charges it anything. Two arrows never meet, so there’s
-               nothing to charge. The strip settles its answer at no cost on the price list.
-                  But it didn’t get out of paying. It pays in fresh paper, on every move, forever. A
-               price list that only charges for arrows meeting just isn’t looking at that column. And
-               on any real machine the paper runs out, an assumption I’ll name at the end of this
-               chapter, and the chairs come back.
+                   Put a zero beside WRITE. Is there a pair of arrows to tell us we broke the price
+               rule? No. Cover the last 1 and you can see which strip you had before; there was
+               only one way to get this one. You could choose to charge for writing. Zero is also
+               allowed, which is enough to show that the other two conditions alone don’t force a
+               toll.
+                   Look at the stack of paper, though. This machine asks for another blank square
+               on every turn, even after it has given you YES. The zero we wrote counts a price per
+               instruction. It doesn’t give the machine an unlimited supply of paper. Give it a last
+               square and the problem with the full eight-square strip comes back.
 
 
                3.3 The second door: let it come back down
-               Take one coin. The only move is: turn it over. Heads is done, tails is not done.
-                   Draw the arrows. Tails goes to heads. Heads goes to tails. Two dots, two arrows,
-               but they never meet. So Bennett’s rule never charges it.
-                   And it does get to done: tails goes to heads, not done to done. At no cost.
-                   What it broke is the second condition. The same move that took tails to heads
-               takes heads back to tails. Done doesn’t stay done. So it’s not keeping anything. It’s
-               flipping a switch back and forth, and the definition in chapter zero already throws it
-               out: a Thiele machine’s done never goes back.
+               Lay a coin tails up and call the tails reading NO. Heads means YES. There’s one
+               instruction, TURN OVER. Do it once. You’ve reached YES. Do it again. You’re back
+               at NO.
+                   Draw those two arrows and look at their tips. One finishes on heads, one on tails.
+               You can put a zero beside TURN OVER without breaking the price rule. What did
+               you give up this time? You can get a YES, but a person who arrives one turn later
+               can find it gone. This reading fails the permanent-answer requirement for a Thiele
+               machine.
                    Here’s the part of this I found sharpest. Forget about done staying done entirely,
                and keep only the finite chairs. Take any move that takes some state from not done
                to done. Now go through the done states, one at a time, and ask: does this move
                send any of them back to not done?
-                   If it does, you’ve found the coin: the move takes something back somewhere.
+                   If it does, point to that arrow. While one start gained a YES, this other start lost
+               one. They needn’t be the two faces of the same coin.
                    If it doesn’t, then this move keeps every done state done. That’s all the chairs
                needed, for this one move. So two arrows meet.
-                   There’s no third answer. On a finite machine, a move that settles something
-               either has two arrows meet, or it takes something back somewhere else. Once you
-               charge for arrows meeting, a finite machine has only one way to make that change
-               for free. Somewhere the same move must take a YES back to NO.
+                   There’s no third answer. On a finite machine, a move that turns some NO into
+               YES either sends two starts to the same finish or sends some YES back to NO. Both
+               can happen. Once you charge for arrows meeting, a finite machine has only one
+               way to make that change for free. Somewhere the same move must take a YES back
+               to NO.
                    That’s narrower than “every record costs.” It’s still true, and I’ll take it.
                    One more picture, so you don’t think it’s tidier than it is. Take three cards, T0,
-               T1 and T2, with a star on T1, and a move that sends T0 to T1, T1 to T2, and T2
-               to T1. T0 gains the star, so something settled. T1 loses the star, so something was
-               taken back. And T0 and T2 both land on T1, so two arrows meet. So Bennett’s rule
-               charges this move, and yet it doesn’t keep anything for good. Charged moves and
-               permanent moves aren’t the same list, and what’s true only goes one direction: on a
-               finite machine, every move that settles something for good is a move Bennett’s rule
-               charges.
-                   And there’s an exact way to say which moves Bennett’s rule charges no matter
-               what the rest of the price list looks like. A move where two arrows meet gets charged
-               by every price list that follows the rule; that’s what the rule says. A move where they
+               T1 and T2, with a star on T1, and a move that sends T0 to T1, T1 to T2, and T2 to
+               T1. Starting at T0 you gain the star. Starting at T1 you lose it again. A star on this
+               tick is no promise of a star on the next one. And T0 and T2 both land on T1, so two
+               arrows meet. Our price rule charges this move even though the star can disappear.
+               Charged moves and permanent moves aren’t the same list, and what’s true only goes
                                                               3.4 The third door: don’t charge for it   65
 
 
+one direction: on a finite machine, every move that settles something for good is a
+move Bennett’s rule charges.
+   And there’s an exact way to say which moves Bennett’s rule charges no matter
+what the rest of the price list looks like. A move where two arrows meet gets charged
+by every price list that follows the rule; that’s what the rule says. A move where they
 never meet doesn’t have to be: price that one move at zero and every other move at
 one, and the rule is still followed. So the moves the rule forces you to charge are
 exactly the moves where two arrows meet. That one holds on any machine, finite or
@@ -2155,7 +2157,6 @@ not.
 
 
 3.4 The third door: don’t charge for it
-
 Take a sheet of paper. It’s either blank or stamped. One move: stamp it. Blank goes
 to stamped, and stamped stays stamped.
     Check the conditions. Two states, so the chairs run out. Stamped stays stamped.
@@ -2165,122 +2166,141 @@ is here.
     Now set the price of the stamp to zero.
     Nothing in counting stops you. The stamp merges two states, and you just
 decided merges are free. The answer settled, and the bill says zero.
-    Price the stamp at one instead, and every condition holds at once, so the three
-can live together. That stamp at one is the smallest Thiele machine there is, and it
-gets its own chapter. But the third door asks whether they have to live together, and
-counting can’t say so. The only thing that could close this door is a claim about the
-world, one that makes two arrows meeting really cost something, out there, in a
-real device.
-    One such claim is what I took as given in chapter zero, that nothing is ever lost.
-Grant it, and counting shows a merge must cost room outside the device, unless
-the outside already held what was merged. Rolf Landauer’s claim, from 1961, goes
-further: that forgetting gives off heat, into something warm around the device.
-It’s measured for a few devices and argued over for everything else, and it gets its
-own chapter, with the people who doubt it named. I’ll say one thing about it now,
-because it matters here. Bennett’s rule as I wrote it charges every move where two
-arrows meet, whether or not you already knew which state you were in. Landauer’s
-heat, as that chapter will show, is only owed for what you didn’t know, for a given
-preparation, though a device built to work on every input still pays on its worst one;
-and the room is only owed for what the outside didn’t already hold. The rule I’m
-using is the worst case on purpose: a move that has to work whatever it’s handed
-pays for the worst it could do.
-    So that’s where the toll stands. Accept finite chairs, done stays done, and a price
-on two arrows meeting, and the toll isn’t a choice; it’s what the three say together.
-Each of the three is a choice, and I’ve shown you a machine walking out through
-each door. The physics that would close the third door is a premise, and I’ll always
-call it one.
+    Go ahead and change the zero to a one. Same drawing, same stamp. Now it’s
+a Thiele machine with just two states, one instruction and a toll of one. You need
+at least two states for this job because the starting answer and the newly settled
+answer have to differ. That’s the sense in which it’s the smallest one. Nothing about
+the two arrows changed when you picked up the pencil to change the price.
+    There’s a question about the world hiding here. If nothing is ever lost from a
+complete physical state, what happens when a device brings two of its own states
+to the same finish? Try a blank sheet and an already stamped sheet, with the
+surroundings prepared the same way each time. Suppose the device finishes in
+exactly the same state on both tries. Something outside it must then distinguish the
+two finishes. Otherwise the two whole starting arrangements would have become
+one. If the surroundings already held a copy of which sheet you had, keeping that
+copy could do the job.
+    In 1961 Rolf Landauer asked what forgetting costs a physical device. Imagine a
+bit prepared by a fair toss, then reset to zero in contact with surroundings at a fixed
+temperature. Under the physical conditions we’ll work through in chapter twenty,
+resetting that unknown bit has a lower bound on the average heat released. Prepare
+it already at zero every time and that bound for erasing an unknown value no longer
 66   3 Why charge for it
 
 
+               applies. Those are different preparations of the device. They matter to the physics
+               whether or not I personally happened to peek at the toss.
+                  The price on my stamp answers a different question. It has one entry on the list
+               and must work for either input. Under the price rule it gets charged even on a day
+               when you and I both saw you start with a stamped page. So here’s what the three
+               doors established. With a finite done room, an answer that stays done, and a price
+               per instruction that charges a merge, a move that brings somebody new inside owes
+               a toll. The drawings give that conclusion. Deciding when a physical device owes
+               heat takes a physical premise.
+
+
                3.5 How much
-               The toll says at least one. Counting can say more, if you let it.
-                   Take four cards and write A, B, C and DONE on them. Pick one without showing
-               me. Now cover its face with a label that says DONE. Whatever you picked, the face
-               now says DONE. Before the label, how many yes-or-no questions would it take me
-               to find out which card you had? Two: “Is it A or B?” and then one more. After the
-               label, I don’t need to ask anything, because there’s only one thing the face can say.
-               Two questions’ worth of difference got squeezed out.
-                   That’s four states landing on one. Each question you no longer need halves the
-               number of places you could have been: four to two, two to one. Two halvings.
-                   If you’re willing to go one step further than Bennett’s rule, and say each unit of
-               cost pays for at most one halving, then that move costs at least two. And two is
-               enough. In general: if m states were already done and the move settles k more, all
-               m + k of them land on the m done ones, and the move has to pay at least as many
-               halvings as it takes to get from m + k down to m. One newcomer next to one done
-               state is one halving: the toll again.
-                   (The label can be peeled off, so the cards only show the squeeze on what the
-               face says. Whether anything physical got erased is a different question, for the heat
-               chapter.)
-                   There’s a plainer way to say what the halving rule asks for. Look at one move
-               and find the place where the most arrows land. Call that its worst pile-up. A cost of
-               one allows piles of two. A cost of two allows piles of four. A pile of three already
-               needs two. That’s why the m + k states in the done room had to pay at least that
-               much: spread m + k arrows across m chairs as evenly as you like, and the fullest
-               chair still gets at least (m + k) / m of them. So the rule asks every move to pay for
-               the worst it could ever do, whichever state it’s actually handed.
-                   Suppose you have to build one box that works every time. Would you size it for
-               a lucky input or for the input that leaves you most to account for? Philippe Faist and
-               three coauthors asked how much physical work you must allow when the step must
-               succeed on every input. In their setting the same count of the biggest pile enters the
-               answer. Take two switches. Light a lamp only when both are up. This rule is called
-               AND. See the lamp dark and three starts still fit: both down, just the left up, just
-               the right up. One yes-or-no question can name only two starts. Two questions have
-               room for all three. That’s why the bill, in whole units, comes to two. My rule counts
-               the same thing in units of cost. Joules don’t come into it. And when nothing is ever
-               lost, that count, rounded up to whole units, is also the fewest binary digits of room
-               the rest of the world has to add to carry the move whatever it’s handed. That part is
-               counted, not chosen. Dmitri Maslov and Gerhard Dueck counted it in 2004, as the
-               fewest extra outputs a circuit that loses nothing needs to compute the move.
-                                                                          3.6 Found, assumed, chosen   67
+               One is enough to say a move cost something. Can we tell the difference between a
+               move that merges two starts and one that merges four?
+                   Take four cards. Write A, B, C and DONE on them. Pick one without showing
+               me. I’m allowed yes-or-no questions. Is it A or B? If you say yes, I ask whether it’s
+               A. If you say no, I ask whether it’s C. Whichever card you picked, two answers are
+               enough for me to name it. One answer could distinguish only two possibilities.
+                   Now cover the face with a label saying DONE. What can I tell you about the
+               new face? Exactly what it says, without asking a single question. Can I name your
+               original card from the new face? No. That’s where the two questions’ worth of
+               distinction went. Of course you can peel the label off. The card game tells us what
+               the visible face preserves. It hasn’t measured any heat.
+                   Try a stronger price rule. Charge in whole units, each enough to distinguish two
+               possibilities. One unit can tell two starts apart, two units can tell four apart, three
+               can tell eight apart. To price an instruction, look for the destination with the largest
+               crowd of possible starts. How many yes-or-no answers would you need to identify
+               any member of that crowd? Set the price at least that high. For our four cards it
+               comes to two. A crowd of three also takes two, because one answer still gives you
+               only two possibilities.
+                   Return to the done room. Suppose there are three chairs inside and the instruction
+               must settle four new starts as well as keeping the old three inside. Seven starts,
+               three destinations. Could every chair have at most two arrivals? That would account
+               for only six starts. Some chair must have at least three, so this instruction costs
+               at least two whole units on our stronger list. In general, let m be the number of
+               done chairs and k the new starts coming in. Then m + k arrivals have to fit into m
+               chairs. At least one chair receives the average (m + k )/m or more. Double from one
+               until you have enough possibilities for that many arrivals. The number of doublings
+               gives a lower bound on the price. With one chair and one new start, you need one
+               doubling. There’s the original toll.
+                                                                                    3.5 How much   67
 
 
-    You can also count the whole run this way. Write N different starting states on
-cards. Run each card through the rule once, and stack the cards that land on the
-same state into one pile. Do it again with the piles. Each tick, count how many
-different states you’re down to. The drops add up exactly: what you started with
-equals everything lost along the way plus what’s left at the end. If you end up with
-fewer than you started with, some tick had two arrows meet. Turn the cards over
-first, though. Two runs can show the same answer on the front and still be different
-underneath, and those are different states.
-    When the heat chapter writes k B T, the T means temperature. The little B stands
-for Boltzmann. What does his number have to do with our four cards?
-    Boltzmann’s grave in Vienna has S = k log W carved on it. W counts how many
-ways the parts could be arranged. The logarithm turns that count into a measure of
-uncertainty. The idea is his. The constant and the equation written that way came
-from Max Planck around 1900. In his Nobel lecture in 1920 Planck said the constant
-“is frequently termed Boltzmann’s constant, although to the best of my knowledge
-Boltzmann himself never introduced it.”
-    Take away the constant and the cards give you the count you started with. Two
-fair yes-or-no questions settle which of four cards you held. To go from one bit of
-uncertainty to a quantity of heat you need a physical rule, a temperature, and an
-exchange rate. Chapter twenty works out where the factor k B T ln 2 enters and what
-happens when the cards have unequal chances. Whether a device pays that bill is a
-question about the world.
-
-
-3.6 Found, assumed, chosen
-That’s the place to sort everything so far into three piles, because the rest of the
-book depends on where each thing falls.
-   I see it like this. I didn’t invent a machine. I found one. That walks straight into
-one of the oldest fights in mathematics, so here’s a short trip into it. G. H. Hardy,
-the Cambridge number theorist who wrote A Mathematician’s Apology in 1940,
-came down on the found side about as hard as anyone ever has. He wrote that
-mathematical reality lies outside the people who study it, and the theorems they like
-to call their creations are really notes on what they saw. The German mathematician
-Leopold Kronecker supposedly split the difference: God made the whole numbers,
-and everything else is the work of people. Supposedly, because lean on that line
-and it gets thin fast. It comes down through Heinrich Weber, in a memorial piece
-written after Kronecker died, pointing back to a lecture from 1886, and that’s the
-only source I could find anybody citing. It’s a great line with one witness.
-   None of that settles whether I found the Thiele Machine or made it up, and a
-proof wouldn’t settle it either. So it’s a conviction, and I’ll call it one. What it changes
+    You can see why the biggest crowd matters with the AND gate we tried earlier.
+Its lamp comes on only when both switches are up. Three starting pairs leave it dark.
+If the whole operation must preserve distinctions and the extra memory starts in the
+same condition each time, one extra binary digit gives only two ways to tag those
+three dark finishes. Two extra digits give four tags, enough to distinguish all three.
+You may reuse a tag for a lit finish because the lamp itself distinguishes it. This
+works for any finite move. Number the starts separately within each crowd. The
+number of extra binary digits that fits the largest crowd suffices for every destination,
+and fewer would fail there.
+    Dmitri Maslov and Gerhard Dueck counted these extra outputs for reversible
+circuits in 2004. Philippe Faist and coauthors asked about a related physical design
+problem. How much work must a device allow for if the step has to succeed on
+every input? In their setting that largest crowd enters the answer too. Here the
+number two counts binary digits of room, and under my stronger rule it sets a price
+in whole units. To get a number in joules we would also need to specify a physical
+device and how it was prepared.
+    We can use the cards to follow more than one tick. Put a different complete
+starting state on each of four cards. Apply the same instruction to all four. Make
+a pile for each different destination. On the next tick, move each pile to its new
+destination and let piles that arrive together join up. Count the piles, not the cards.
+Suppose the counts go four, three, one. We lost one separate destination on the
+first tick and two on the next. Those three plus the one pile left make the four we
+started with. That’s true however many cards and ticks you use. Each drop counts
+destinations that have just become indistinguishable. Before stacking, check the
+whole state. Two screens saying 42 can still have different settings on the wheels
+behind them.
+    Keep the four cards handy. We’re about to meet a piece of counting somebody
+thought enough of to carve in stone. Boltzmann’s grave in Vienna has S = k log W
+carved on it. Read it from the right. W counts the different microscopic arrangements
+consistent with the condition you see, like all the arrangements of molecules that
+would look like gas spread through the box. The logarithm changes the scale we
+count on. With four equally likely cards, the base-two logarithm counts the two
+yes-or-no answers you need. In the formula on the grave, the logarithm uses a
+different base and k supplies the physical units. The quantity on the left, S, is
+entropy.
+    The idea is Boltzmann’s. Max Planck gave the equation that form around 1900. In
+his Nobel lecture in 1920 Planck said the constant “is frequently termed Boltzmann’s
+constant, although to the best of my knowledge Boltzmann himself never introduced
+it.” That’s why you’ll see the constant written k B , with a little B.
 68   3 Why charge for it
 
 
+                   Suppose you want to know how much heat corresponds to resetting one initially
+               fair bit in the physical experiment. The answer involves the temperature, measured
+               from absolute zero, and the factor k B T ln 2. The T is the temperature. The ln 2 is
+               the natural logarithm of two, the conversion for one binary choice. The heat chapter
+               works out why that product gives the lower bound under its physical assumptions
+               and how the bound changes when the two starting values have unequal chances.
+
+
+               3.6 Found, assumed, chosen
+               That’s the place to sort everything so far into three piles, because the rest of the
+               book depends on where each thing falls.
+                   I see it like this. I didn’t invent a machine. I found one. That walks straight into
+               one of the oldest fights in mathematics, so here’s a short trip into it. G. H. Hardy,
+               the Cambridge number theorist who wrote A Mathematician’s Apology in 1940,
+               came down on the found side about as hard as anyone ever has. He wrote that
+               mathematical reality lies outside the people who study it, and the theorems they like
+               to call their creations are really notes on what they saw. The German mathematician
+               Leopold Kronecker supposedly split the difference: God made the whole numbers,
+               and everything else is the work of people. Supposedly, because lean on that line
+               and it gets thin fast. It comes down through Heinrich Weber, in a memorial piece
+               written after Kronecker died, pointing back to a lecture from 1886, and that’s the
+               only source I could find anybody citing. It’s a great line with one witness.
+                   None of that settles whether I found the Thiele Machine or made it up, and a
+               proof wouldn’t settle it either. So it’s a conviction, and I’ll call it one. What it changes
                is how I hold the thing: like something that was already there, which means I can
                be wrong about its shape and the shape won’t care. And “found” only covers what
                counting forced. Here are the three piles.
-                   Found: what counting forces on any machine.
+                   What I found. Start with a machine whose fixed instruction has a next state at
+               every dot. Here’s what the drawing makes you accept.
                    Follow the arrows until the first time you come back to a dot. If that’s the start,
                you’ve drawn a loop. If it’s another dot, trace both arrows that brought you there:
                two different dots sent you to one. If there’s no first repeat, every dot on your walk
@@ -2288,53 +2308,71 @@ proof wouldn’t settle it either. So it’s a conviction, and I’ll call it on
                    A run that settles something and keeps it can’t circle back to its start, so it has
                two arrows meet or takes fresh states forever. When only finitely many states are
                done, the move that settles it has two arrows meet. You sat people in chairs for that.
-                   A machine that stops, with no next state, slips past all of it, and gets caught the
-               moment you say what it does on the next tick.
-                   If nothing is ever lost, counting forces more. When two arrows meet in the
-               machine, the road the merge lets go of is kept outside the machine, and carrying a
-               move whatever it’s handed takes an outside that grows by a factor of at least the
-               move’s worst pile-up. With only finitely many ways for the whole of everything to
-               be, nothing settles at all. And when a finite machine settles something and keeps it,
-               the whole of everything is somewhere new on every tick, so no finite outside will do.
-               You worked most of that out with the point in chapter zero.
-                   Assumed: what the found pile is taken to stand on in the world.
-                   That nothing is ever lost: no two ways the whole of everything can be ever land
-               on one. It’s what I took as given in chapter zero, and chapter twenty says what
-               physics says about it.
-                   That the device can give heat to its surroundings. Picture a memory chip warming
-               the water around it by a tiny amount. The water plays the part called a heat bath.
-               Let the water settle at one temperature above absolute zero. Its molecules still move
-               about, but the chances of finding them at different energies have settled. That’s
-               thermal equilibrium. For the argument the bath starts that way, and its starting state
-               carries no clue about which state the chip was in. Whatever runs the step starts
-               separate from chip and bath and has to end separate and back where it began. Grant
-               that and the one before it, and chapter twenty shows that two arrows meeting gives
-               off heat, when the device really could have been in either state and the two are alike
-               apart from their labels. That’s Landauer’s principle, and its critics are named in that
-               chapter.
-                   That a real device can only tell apart finitely many states in any bounded space,
-               so its fresh paper runs out. Nobody has measured where that ceiling is.
-                   That the machine starts clean: if done means “this happened,” that’s only because
-               it started at not done. That start is put in by hand.
-                   Chosen: what I add, each of which could have gone another way.
-                                                                      3.6 Found, assumed, chosen   69
+                   Stop the run without giving the final state a successor and the fresh-states-or-
+               merge argument no longer applies. Have every later look report the same stopped
+               state, and you can draw its second incoming arrow yourself.
+                                                                        3.6 Found, assumed, chosen   69
 
 
+    We can also prove something conditional. Suppose that from the complete state
+after a tick you can tell the complete state before it. If the machine alone loses the
+distinction between two starting arrangements, some part of the whole must still
+distinguish them. Take three inputs that give the same output. If each can start with
+either of two outside settings, there are six different complete starts. The common
+machine output needs at least six different outside finishes. That’s the factor of three
+from the fullest pile.
+    Keep the same lossless rule ticking. Suppose an answer first settles and stays
+settled. The path of complete states can’t return to its open start, and losslessness
+rules out the other sort of repeat, where two arrows meet. Each tick on that path
+needs a fresh complete state. A whole world with finitely many states couldn’t
+supply them. If the machine inside has only finitely many states, its surroundings
+have to supply the rest. That was the point of asking what happens outside the point
+in chapter zero.
+    What I’m assuming about the world. The counting proves what follows if the
+complete step loses nothing. Saying that the physical world satisfies that condition
+is a further claim. Chapter twenty examines it.
+    That the device can give heat to its surroundings. Picture a memory chip warming
+the water around it by a tiny amount. The water plays the part called a heat bath.
+Let the water settle at one temperature above absolute zero. Its molecules still move
+about, but the chances of finding them at different energies have settled. That’s
+thermal equilibrium. For the argument the bath starts that way, and its starting
+state carries no clue about which state the chip was in. Whatever runs the step
+starts separate from chip and bath and has to end separate and back where it began.
+Under these assumptions chapter twenty derives a lower bound on average heat for
+resetting an uncertain bit whose two states are alike apart from their labels. That’s
+Landauer’s principle, and its critics are named in that chapter.
+    That a real device can only tell apart finitely many states in any bounded space,
+so its fresh paper runs out. A finite ceiling in a physical region is an assumption here.
+Counting the drawn dots does not measure one.
+    That the machine starts clean: if done means “this happened,” that’s only because
+it started at not done. That start is put in by hand.
+    What I chose. You could draw the very same arrows and make different choices
+about how to read them or what to charge.
     To put the price inside the step, as part of what a step is.
     That done stays done. That’s in the definition because I put it there.
-    I put at least one on the move that settles something. With finite chairs and done
-staying done, a price on two arrows meeting gives me that much. Bennett would
-also charge a meeting that settles nothing. Where nothing is ever lost, even that
-meeting needs room outside to take whatever input it’s handed.
-    Try the stamp. No landing place has more than two arrows coming in. Every
-move where arrows meet can settle something. On any finite machine with those
-two properties, write the cheapest price beside each move three ways: by my toll,
-by Bennett’s rule, and by the outside room the move needs in binary digits. You get
-the same list each time. One on the settling moves, zero on the rest.
-    Which thing gets to count as settling, and what the price list charges. Nothing
-I’ve shown you forces either one.
-    Everything after this chapter is built on those three piles, and I’ll keep saying
-which pile each piece comes from.
+    I put at least one on the move that settles something. With finite chairs and
+done staying done, a price on two arrows meeting gives me that much. The price
+rule I borrowed from Bennett also charges a meeting that settles nothing. Where
+70   3 Why charge for it
+
+
+               nothing is ever lost, even that meeting needs room outside to take whatever input
+               it’s handed.
+                   Try the stamp one last time. Its instruction settles a blank page, so my toll puts
+               a one on it. Its two arrows meet, so the price rule for merges also asks for one. If
+               you must be able to recover which state you started with, one spare binary digit can
+               distinguish blank from stamped. Same number, three reasons for writing it down.
+                   Here’s when that agreement carries over. On a finite machine with an answer that
+               stays done, suppose no destination of any instruction has more than two starts, and
+               every instruction with a merge can settle a new answer. Every settling instruction
+               has a merge by the chairs argument. Every merging instruction settles on some start
+               by the second supposition. And two possible starts for one finish need just one spare
+               digit, while a unique start needs none. So the cheapest permitted lists coincide,
+               instruction by instruction. One for those that can settle, zero for the rest. Which
+               reading you set the machine to watch, and whether you actually use the cheapest
+               list, are choices you still have to make.
+                   Everything after this chapter is built on those three piles, and I’ll keep saying
+               which pile each piece comes from.
 CHAPTER 4
 
 
@@ -2375,349 +2413,349 @@ the scales, and the buyer of the estate, seven people in all, and when the cerem
 fell away the seven seals kept the count. Maine’s is the only account of that I found,
 so treat it as his.
 
-                                 70
-                                                               4.1 Clay, seals, and seven witnesses   71
+                                                 71
+72   4 The smallest one
 
 
-    Try it. Write “paid five dollars, signed A” on a napkin and ask a friend to forge
-it. It takes them ten seconds. Now have two other people initial it at the moment
-of payment and each keep a copy. If whoever reads it later compares those copies
-and trusts the people holding them, changing your napkin alone gets caught. Stolen
-copies, forged initials or a reader who never compares them can still beat it. The
-claim didn’t change. What stands behind it did.
+                   Try it. Write “paid five dollars, signed A” on a napkin and ask a friend to forge
+               it. It takes them ten seconds. Now have two other people initial it at the moment
+               of payment and each keep a copy. If whoever reads it later compares those copies
+               and trusts the people holding them, changing your napkin alone gets caught. Stolen
+               copies, forged initials or a reader who never compares them can still beat it. The
+               claim didn’t change. What stands behind it did.
 England between the Norman Conquest and the early 1300s was learning to trust writing.
-                                                                     4.2 Two columns and a stamp   73
-
-
-    Which brings me to seals, and the medieval historian Michael Clanchy, whose
-book is called From Memory to Written Record. England between the Norman
-Conquest and the early 1300s was learning to trust writing. Until then it had trusted
-people who remembered. The lesson was painful: seals were forged, charters were
-forged, and historians today have a whole craft of telling real charters from fakes
-because there are so many fakes. A seal is only as good as whoever holds the stamp.
-In 2011 a company called DigiNotar, which issued the certificates web browsers
-trust, found out the same thing at the cost of its existence: a mathematically perfect
-signature is worth exactly what the custody of the key is worth, and intruders had
-taken over the machines that signed. It’s the same failure nine hundred years apart,
-and I find that oddly comforting.
-    But what if somebody copied the seal? What caught the forgery? It wasn’t
-the seals. The most famous forged record in European history is the Donation of
-Constantine, a document in which the emperor Constantine supposedly handed
-rule over Rome and the western empire to the Pope. It was most likely written
-in the eighth century, some four hundred years after Constantine died, and it was
-leaned on for centuries. Around 1440 a scholar named Lorenzo Valla took it apart
-by its Latin: the language belonged to a much later age, and it used words, “satraps”
-among them, that no Roman of Constantine’s day would have used for his officials.
-(Valla wasn’t even first. Nicholas of Cusa, a German churchman who later became
-a cardinal, had already called it a forgery in 1433. Valla’s is the version people
-remember, which is a pattern that keeps turning up.)
-    Look at what kind of check that was. The question wasn’t “is the stamp real.” It
-was “could these words have been written when they say they were.” A record can
-pass the first and fail the second. That was my first hint that what I kept calling one
-thing, a record, was doing more than one job.
-
-
-4.2 Two columns and a stamp
-The one I’d never have guessed mattered is bookkeeping. Write a transaction twice,
-once where the money came from and once where it went. Now the columns have
-to balance. The earliest complete example anyone has found is in a ledger kept
-around 1300 by the Provence branch of a Florentine company called Farolfi. The
-treasurers of the city of Genoa kept their ledger for 1340 that way. And in 1494 a
-friar named Luca Pacioli printed the method in a mathematics book, and it spread.
-    Do it for one day. Keep two columns of every dollar that moves, and total them at
-night. Have a friend secretly change one entry in one column. The totals disagree;
-you catch it. Now have them change the matching entry in both columns. The totals
-agree, and you’ve caught nothing. So that’s what double entry actually is: a check
-for slips, which a careful liar walks straight through.
 74   4 The smallest one
 
 
-                   Did Pacioli see that? A scholar named Forrester, on the University of Strathclyde’s
-               accounting-history pages, reads him as reporting that in many places the books
-               were taken to the local consul to be stamped before a single entry went in. The
-               stamp is a witness again, from outside. The two columns are a method. The stamp
-               is somebody else agreeing to stand behind the fact that these are the books. Keep
-               those two apart, because one is a habit and the other is a commitment.
-                   Then I found where this got turned into a motto. The Royal Society, founded in
-               London in 1660 and still running, picked as its motto Nullius in verba: take nobody’s
-               word for it. These days I’d count a machine as somebody, at least for that. Where
-               did they get it? From somebody’s words, naturally. It’s half a line of the Roman poet
-               Horace, from a letter to his patron, saying he isn’t bound to swear by the words of
-               any master. So the society that takes nobody’s word for it took its motto from a poet
-               and cut the line to fit. That’s not a contradiction. It’s a nice picture of the method:
-               borrow what’s useful, say whose it was, and don’t swear by it.
-                   The historian Steven Shapin wrote about what that motto meant in practice, and
-               the answer is more interesting than the slogan. Robert Boyle—pumping the air out
-               of a glass globe to see what happens to a candle or a bird—had three problems: the
-               machine, the report, and the witnesses. He solved the third by having gentlemen in
-               the room who’d sign their names, and the second by writing the report so richly that
-               a reader who wasn’t there could picture the scene and count as a witness anyway.
-               Shapin calls that virtual witnessing, and he notes, dryly, that the air pump was very
-               expensive, the big science of the 1600s. So there was a cost. It just wasn’t a cost of
-               declaring the fact. It was the cost of the instrument and of getting enough people
-               into the room. Keep that difference in front of you. The rest of the book hangs on it.
+                  Which brings me to seals, and the medieval historian Michael Clanchy, whose
+              book is called From Memory to Written Record. England between the Norman
+              Conquest and the early 1300s was learning to trust writing. Until then it had trusted
+              people who remembered. The lesson was painful: seals were forged, charters were
+              forged, and historians today have a whole craft of telling real charters from fakes
+              because there are so many fakes. A seal is only as good as whoever holds the stamp.
+              In 2011 a company called DigiNotar, which issued the certificates web browsers
+              trust, found out the same thing at the cost of its existence: a mathematically perfect
+              signature is worth exactly what the custody of the key is worth, and intruders had
+              taken over the machines that signed. It’s the same failure nine hundred years apart,
+              and I find that oddly comforting.
+                  But what if somebody copied the seal? What caught the forgery? It wasn’t
+              the seals. The most famous forged record in European history is the Donation of
+              Constantine, a document in which the emperor Constantine supposedly handed
+              rule over Rome and the western empire to the Pope. It was most likely written
+              in the eighth century, some four hundred years after Constantine died, and it was
+              leaned on for centuries. Around 1440 a scholar named Lorenzo Valla took it apart
+              by its Latin: the language belonged to a much later age, and it used words, “satraps”
+              among them, that no Roman of Constantine’s day would have used for his officials.
+              (Valla wasn’t even first. Nicholas of Cusa, a German churchman who later became
+              a cardinal, had already called it a forgery in 1433. Valla’s is the version people
+              remember, which is a pattern that keeps turning up.)
+                  Look at what kind of check that was. The question wasn’t “is the stamp real.” It
+              was “could these words have been written when they say they were.” A record can
+              pass the first and fail the second. That was my first hint that what I kept calling one
+              thing, a record, was doing more than one job.
 
 
-               4.3 Closer to now
-
-               The rest of the lineage points the same way, so I’ll go through it quickly.
-                   Regulators who made stockbrokers keep their electronic records on media that
-               can’t be rewritten (from 1997 the US Securities and Exchange Commission allowed
-               records kept electronically only on media written once and read many times, and in
-               2022 it allowed an audit trail as another way) were paying for the hardware. The
-               rule put no charge on the act of writing.
-                   Stuart Haber and Scott Stornetta, in 1991, chained time-stamped records together
-               so that changing an old entry breaks every entry after it. The paper that introduced
-               Bitcoin, a way for people to agree on payments without one bank keeping the books,
-               cites their work. Try the idea with a running total. Take five entries, 1, 2, 3, 4, 5,
-               and add each to the total so far: 1, 3, 6, 10, 15. Now change the second entry to
-               3. The totals become 1, 4, 7, 11, 16. The change travels all the way down. Now
-               also lower the third entry to 2, and the last total is 15 again. Simple addition can
+               4.2 Two columns and a stamp
+               The one I’d never have guessed mattered is bookkeeping. Write a transaction twice,
+               once where the money came from and once where it went. Now the columns have
+               to balance. The earliest complete example anyone has found is in a ledger kept
+               around 1300 by the Provence branch of a Florentine company called Farolfi. The
+               treasurers of the city of Genoa kept their ledger for 1340 that way. And in 1494 a
+               friar named Luca Pacioli printed the method in a mathematics book, and it spread.
+                   Do it for one day. Keep two columns of every dollar that moves, and total them at
+               night. Have a friend secretly change one entry in one column. The totals disagree;
+               you catch it. Now have them change the matching entry in both columns. The totals
+               agree, and you’ve caught nothing. So that’s what double entry actually is: a check
+               for slips, which a careful liar walks straight through.
                                                                                4.3 Closer to now   75
 
 
-be fooled by changes that cancel out. A real chain uses a fingerprint that’s much
-harder to duplicate on purpose than that running total, and somebody has to keep a
-trusted copy of the last value to compare against. Ralph Merkle tried a branching
-version in his 1979 Stanford thesis. Give each record a short fingerprint computed
-from its contents. Pair the fingerprints and compute one for each pair. Keep pairing
-until just one is left. Change a record and you can follow the change up to the top.
-That’s a hash tree. Its protection depends on how hard it is to fake a match. What
-the running total shows you is how each entry depends on the ones before it. It
-doesn’t put a price on writing one.
-   Proof of work, which Cynthia Dwork and Moni Naor proposed in 1992 to make
-junk mail expensive, and which Bitcoin later chained, is the one place where a
-record really does cost something. Try writing a number beside the proposed entry
-and taking a fingerprint of the pair. Read the fingerprint as a number too. Is it below
-the agreed target? If it misses, change the number you wrote and try again. Finding
-a hit can take many tries. Checking the winning pair takes one. An empty block and
-a full one face the same target. The work pays for the search. Nothing extra gets
-charged for the moment anything becomes settled.
-   Try putting a note beside the instruction that stamps a list. Write that every pair
-has been checked by the time you reach this line. Can you show that every route to
-the stamp passes all those checks? That’s the kind of question Robert Floyd and Tony
-Hoare took up in 1967 and 1969. A proof about the instructions can cover every run.
-Now follow the instructions once with your pencil. At which step does the machine
-keep a receipt for this particular check? The proof is there on the programmer’s
-sheet. To keep a receipt on the machine somebody has to give it a place and an
-instruction for writing it.
-   The certificates of complexity theory, going back to Stephen Cook in 1971, are
-answers designed to be quick to check: hand me the certificate and I can confirm
-the claim fast. Think of checking a finished puzzle against its clues. Having a quick
-check in hand, can you always get a quick way to tell whether a solution exists?
-That’s P versus NP. Here quick has a precise meaning: as the puzzle grows, the
-number of steps stays below a fixed power of its size, times a constant. Either way,
-what’s bounded is the checking. Nothing is charged for raising a flag.
-   And from statistics, a ledger that runs the other way. Dean Foster and Robert
-Stine’s alpha-investing runs a long string of tests against a budget of allowed false
-alarms: every test spends some of the budget, and every test that finds something
-earns some back. That’s a budget for how often you’re allowed to be wrong. A
-reward there doesn’t mean the discovery was true.
+    Did Pacioli see that? A scholar named Forrester, on the University of Strathclyde’s
+accounting-history pages, reads him as reporting that in many places the books
+were taken to the local consul to be stamped before a single entry went in. The
+stamp is a witness again, from outside. The two columns are a method. The stamp
+is somebody else agreeing to stand behind the fact that these are the books. Keep
+those two apart, because one is a habit and the other is a commitment.
+    Then I found where this got turned into a motto. The Royal Society, founded in
+London in 1660 and still running, picked as its motto Nullius in verba: take nobody’s
+word for it. These days I’d count a machine as somebody, at least for that. Where
+did they get it? From somebody’s words, naturally. It’s half a line of the Roman poet
+Horace, from a letter to his patron, saying he isn’t bound to swear by the words of
+any master. So the society that takes nobody’s word for it took its motto from a poet
+and cut the line to fit. That’s not a contradiction. It’s a nice picture of the method:
+borrow what’s useful, say whose it was, and don’t swear by it.
+    The historian Steven Shapin wrote about what that motto meant in practice, and
+the answer is more interesting than the slogan. Robert Boyle—pumping the air out
+of a glass globe to see what happens to a candle or a bird—had three problems: the
+machine, the report, and the witnesses. He solved the third by having gentlemen in
+the room who’d sign their names, and the second by writing the report so richly that
+a reader who wasn’t there could picture the scene and count as a witness anyway.
+Shapin calls that virtual witnessing, and he notes, dryly, that the air pump was very
+expensive, the big science of the 1600s. So there was a cost. It just wasn’t a cost of
+declaring the fact. It was the cost of the instrument and of getting enough people
+into the room. Keep that difference in front of you. The rest of the book hangs on it.
+
+
+4.3 Closer to now
+
+The rest of the lineage points the same way, so I’ll go through it quickly.
+    Regulators who made stockbrokers keep their electronic records on media that
+can’t be rewritten (from 1997 the US Securities and Exchange Commission allowed
+records kept electronically only on media written once and read many times, and in
+2022 it allowed an audit trail as another way) were paying for the hardware. The
+rule put no charge on the act of writing.
+    Stuart Haber and Scott Stornetta, in 1991, chained time-stamped records together
+so that changing an old entry breaks every entry after it. The paper that introduced
+Bitcoin, a way for people to agree on payments without one bank keeping the books,
+cites their work. Try the idea with a running total. Take five entries, 1, 2, 3, 4, 5,
+and add each to the total so far: 1, 3, 6, 10, 15. Now change the second entry to
+3. The totals become 1, 4, 7, 11, 16. The change travels all the way down. Now
+also lower the third entry to 2, and the last total is 15 again. Simple addition can
 76   4 The smallest one
 
 
-               4.4 Five jobs
-               Lay them all down together, and what shows through isn’t one thing. It’s five
-               different jobs the word “record” has been doing, and I’d been letting one word carry
-               all five. Two of them come with a corpse.
-                   Durability: the record can’t be quietly undone. The clay ball, the write-once disk
-               and the hash chain do this one. The corpse is the editable log, and the company that
-               kept its debts off the books: Enron hid debt in side companies set up to keep it off
-               the balance sheet, which is how the Justice Department described it in 2002, and its
-               auditor, Arthur Andersen, shredded paper. Andersen was convicted that year, and
-               the Supreme Court threw the conviction out in 2005 over how the jury had been
-               instructed. Notice that this job doesn’t need a witness at all. A copy will do, as long
-               as somebody else holds it.
-                   Authenticity: the record came from who it says. Seals, signatures and the consul’s
-               stamp do this one. The corpse is the forged charter, and DigiNotar. A perfectly
-               authentic entry can still be erased, and a perfectly durable one can still be a forgery.
-               They’re different jobs.
-                   Evidence: enough independent people stand behind the claim that lying gets
-               expensive. Two witnesses, seven seals and Boyle’s gentlemen. This one is about how
-               many people put their own risk next to the claim. Paper has nothing to do with it.
-                   Accounting: the record checks itself for slips. The two columns. And the second
-               column isn’t an outside witness. It’s you, checking you. It catches a dropped digit,
-               and a careful liar gets past it.
-                   Quick checking: a certificate, signature or fingerprint that makes one particular
-               check fast. Checking doesn’t have to be cheaper than making, and I once thought it
-               had to. Plenty of records are checked by doing the whole thing over, and that’s fine
-               when the thing is small.
-                   Now the thing none of them says. People have charged right at the moment
-               a record goes on and stays, and some still do. In 1694 England taxed paper by
-               stamping it before anything could be written on it, and a deed on paper without the
-               stamp couldn’t be given in evidence in any court. A county recorder in California
-               today takes a fee when you hand over a deed, writes down the day, hour and minute
-               it came in, and keeps it for good. But look at what sets those charges: the number
-               of pages, or the money changing hands, paid as a tax or for the clerk’s time. Proof of
-               work prices a search. Bookkeeping prices a habit. Witnesses and seals price showing
-               up and guarding the stamp. None of them sets the price by what the record settles.
-               I looked, with everything I had, and that’s where it ran out. If somebody priced
-               the moment by what it settles, in a record-keeper’s books, they’re on a shelf I never
-               found. The physicists priced its shape, as chapter two said.
-                   So I had to try it myself, on the smallest thing I could build.
-                           4.5 Two boxes and a coin   77
+               be fooled by changes that cancel out. A real chain uses a fingerprint that’s much
+               harder to duplicate on purpose than that running total, and somebody has to keep a
+               trusted copy of the last value to compare against. Ralph Merkle tried a branching
+               version in his 1979 Stanford thesis. Give each record a short fingerprint computed
+               from its contents. Pair the fingerprints and compute one for each pair. Keep pairing
+               until just one is left. Change a record and you can follow the change up to the top.
+               That’s a hash tree. Its protection depends on how hard it is to fake a match. What
+               the running total shows you is how each entry depends on the ones before it. It
+               doesn’t put a price on writing one.
+                  Proof of work, which Cynthia Dwork and Moni Naor proposed in 1992 to make
+               junk mail expensive, and which Bitcoin later chained, is the one place where a
+               record really does cost something. Try writing a number beside the proposed entry
+               and taking a fingerprint of the pair. Read the fingerprint as a number too. Is it below
+               the agreed target? If it misses, change the number you wrote and try again. Finding
+               a hit can take many tries. Checking the winning pair takes one. An empty block and
+               a full one face the same target. The work pays for the search. Nothing extra gets
+               charged for the moment anything becomes settled.
+                  Try putting a note beside the instruction that stamps a list. Write that every pair
+               has been checked by the time you reach this line. Can you show that every route to
+               the stamp passes all those checks? That’s the kind of question Robert Floyd and Tony
+               Hoare took up in 1967 and 1969. A proof about the instructions can cover every run.
+               Now follow the instructions once with your pencil. At which step does the machine
+               keep a receipt for this particular check? The proof is there on the programmer’s
+               sheet. To keep a receipt on the machine somebody has to give it a place and an
+               instruction for writing it.
+                  The certificates of complexity theory, going back to Stephen Cook in 1971, are
+               answers designed to be quick to check: hand me the certificate and I can confirm
+               the claim fast. Think of checking a finished puzzle against its clues. Having a quick
+               check in hand, can you always get a quick way to tell whether a solution exists?
+               That’s P versus NP. Here quick has a precise meaning: as the puzzle grows, the
+               number of steps stays below a fixed power of its size, times a constant. Either way,
+               what’s bounded is the checking. Nothing is charged for raising a flag.
+                  And from statistics, a ledger that runs the other way. Dean Foster and Robert
+               Stine’s alpha-investing runs a long string of tests against a budget of allowed false
+               alarms: every test spends some of the budget, and every test that finds something
+               earns some back. That’s a budget for how often you’re allowed to be wrong. A
+               reward there doesn’t mean the discovery was true.
+                                                                                     4.4 Five jobs   77
 
 
-4.5 Two boxes and a coin
+4.4 Five jobs
+Lay them all down together, and what shows through isn’t one thing. It’s five
+different jobs the word “record” has been doing, and I’d been letting one word carry
+all five. Two of them come with a corpse.
+    Durability: the record can’t be quietly undone. The clay ball, the write-once disk
+and the hash chain do this one. The corpse is the editable log, and the company that
+kept its debts off the books: Enron hid debt in side companies set up to keep it off
+the balance sheet, which is how the Justice Department described it in 2002, and its
+auditor, Arthur Andersen, shredded paper. Andersen was convicted that year, and
+the Supreme Court threw the conviction out in 2005 over how the jury had been
+instructed. Notice that this job doesn’t need a witness at all. A copy will do, as long
+as somebody else holds it.
+    Authenticity: the record came from who it says. Seals, signatures and the consul’s
+stamp do this one. The corpse is the forged charter, and DigiNotar. A perfectly
+authentic entry can still be erased, and a perfectly durable one can still be a forgery.
+They’re different jobs.
+    Evidence: enough independent people stand behind the claim that lying gets
+expensive. Two witnesses, seven seals and Boyle’s gentlemen. This one is about how
+many people put their own risk next to the claim. Paper has nothing to do with it.
+    Accounting: the record checks itself for slips. The two columns. And the second
+column isn’t an outside witness. It’s you, checking you. It catches a dropped digit,
+and a careful liar gets past it.
+    Quick checking: a certificate, signature or fingerprint that makes one particular
+check fast. Checking doesn’t have to be cheaper than making, and I once thought it
+had to. Plenty of records are checked by doing the whole thing over, and that’s fine
+when the thing is small.
+    Now the thing none of them says. People have charged right at the moment
+a record goes on and stays, and some still do. In 1694 England taxed paper by
+stamping it before anything could be written on it, and a deed on paper without the
+stamp couldn’t be given in evidence in any court. A county recorder in California
+today takes a fee when you hand over a deed, writes down the day, hour and minute
+it came in, and keeps it for good. But look at what sets those charges: the number
+of pages, or the money changing hands, paid as a tax or for the clerk’s time. Proof of
+work prices a search. Bookkeeping prices a habit. Witnesses and seals price showing
+up and guarding the stamp. None of them sets the price by what the record settles.
+I looked, with everything I had, and that’s where it ran out. If somebody priced
+the moment by what it settles, in a record-keeper’s books, they’re on a shelf I never
+found. The physicists priced its shape, as chapter two said.
+    So I had to try it myself, on the smallest thing I could build.
+78   4 The smallest one
+
+
+               4.5 Two boxes and a coin
 Put a coin in NO.
-                                                                                       4.5 Two boxes and a coin   79
-
-
-    Take a sheet of paper. Draw two boxes and label them NO and YES. NO is not
-done, YES is done. Put a coin in NO. Draw a line underneath for tally marks; that’s
-where you keep score.
-    You get one move. Call it the stamp. From NO, the coin slides to YES. From YES,
-it stays in YES. Every time you make the move, whichever box you’re in, you put
-down one tally mark.
-
-
-
-
-                                          the stamp
-                          NO                                      YES
-
-
-
-
-                        not done                                  done
-
-
-                tally
-
-
-
-
-Put the coin on NO and press twice. There is one trip to YES and there are two tally marks. Which press
-                                       made the second mark?
-    Play. Start in NO, make the move as many times as you like, and look at the tally.
-Now try to get to YES with no marks at all. You can’t, and you can see why: the only
-way from NO to YES is the stamp, and the stamp makes a mark.
-    Now cross out the mark in the stamp’s rule and play again. You get to YES with
-no marks, every time. That’s how little the mark is. The board doesn’t force it.
-Chapter three is the reason it’s there: finite chairs, done stays done, and Bennett’s
-rule. Here it’s written on a card.
-    Draw the arrows for the stamp. NO goes to YES. YES goes to YES. Two arrows,
-one landing place. It’s the same picture as 4 and 5 both going to 5 in chapter zero.
-    That’s a Thiele machine. A thing (where the coin is). A move (the stamp). A way
-to tell how settled it is (NO or YES), where YES never goes back to NO. A run that
-actually settles it (start in NO, stamp once). A price on the move (one mark, never a
-refund). And the toll holds: the move that takes NO to YES costs one.
-    Is there a smaller one? Try.
-    One box? Then there’s nothing to settle. The coin is always in the same place, so
-no run ever takes it from not done to done.
-    Two boxes, then. A move either sends the two boxes to two different boxes, or
-it sends both to the same one. If it keeps them apart, there are only two ways to
 80   4 The smallest one
 
 
-               do that: leave each where it is, or swap them. Leaving them where they are never
-               settles anything. Swapping them is the coin from the second door: it takes NO to
-               YES, but it also takes YES back to NO, and done has to stay done. So a two-box
-               machine that settles anything has to have a move that sends both boxes to the same
-               box, and since YES has to stay YES, that box is YES. That’s the stamp.
-                   So nothing smaller works, and look at what that means. Chapters one and two
-               found that keeping something takes two arrows meeting or endless fresh paper.
-               Here there are only two boxes, so there’s no fresh paper to be had, and the arrows
-               meet. The smallest machine there is already has the merge inside it, in plain view.
-               Nobody added it. A fuse that blows, a bead that drops into a dip and stays, a stamp
-               pressed onto a box: each one is two states and one move that sends both to the
-               done side, and each one, with that move priced at one, is this machine. Landauer
-               had the move in 1961. His paper’s example of an operation that can’t be undone
-               is RESTORE TO ONE, “which leaves the particle in the ONE state, regardless of its
-               initial location.” That’s the stamp.
-                   I’ll call it the latch, because that’s what it is: something that catches and holds.
-               It’s what the point in chapter zero looks like when you ask it only whether it’s shut.
+                   Take a sheet of paper. Draw two boxes and label them NO and YES. NO is not
+               done, YES is done. Put a coin in NO. Draw a line underneath for tally marks; that’s
+               where you keep score.
+                   You get one move. Call it the stamp. From NO, the coin slides to YES. From YES,
+               it stays in YES. Every time you make the move, whichever box you’re in, you put
+               down one tally mark.
 
 
-               4.6 What the tally is and isn’t
-
-               Why tally marks? Because they’re about the oldest receipt there is. The real ones,
-               notched sticks split down the middle, get their own chapter later, fire and all. The
-               tally on your paper is nothing like those. Nobody holds the other half. You keep it,
-               beside the board, and you could rub a mark out and nobody would ever know.
-                   Remember that one. Of the five jobs, the latch does a small piece of the first one:
-               none of its moves takes YES back to NO. It has no witnesses, no signature, no second
-               column, and nothing in it checks anything. YES means the coin is in YES. That’s all
-               it means. Whether a YES can ever be made to mean “this was checked and can be
-               relied on” is a real question, and it’s the one the second half of the book is about.
-               For now the tally is a scorekeeper’s receipt: you know what you paid, and nobody
-               else has any reason to believe you.
 
 
-               4.7 Every machine is one with the coin covered
-
-               Here’s something the latch lets you do to any machine at all.
-                  Take any machine, any states, any moves. Pick one state, call it x, that some
-               move lands on. Now build a new machine right beside it: the same states and the
-               same moves, with one extra coin riding along in its own two boxes, NO and YES.
-               The coin starts in NO. The first time a move lands on x, the coin goes to YES, and it
-               never comes back. Price every move at one.
-                                                                   4.8 Which question gets charged?   81
+                                                         the stamp
+                                         NO                                      YES
 
 
-    Check it against the definition. The coin never goes back to NO. Start anywhere
-the move that lands on x can be made, with the coin in NO, and make it: the coin
-goes to YES. Every move costs one, so the toll holds. It’s a Thiele machine.
-    Now cover the extra coin with your hand and watch the rest. What you see is the
-machine you started with, move for move. Nothing about it changed. The coin rode
-along and the old machine never knew.
-    And with your hand over the coin, you can’t tell which box it’s in. Let any spot
-with the coin in NO count as a place to start. Now find a moment where the old
-machine is sitting on x. Did it just arrive there, which put the coin up? Or did it
-start there, with the coin still down? Both can happen, and the part you can see
-looks exactly the same. The coin is the only place the difference lives.
-    So every machine that has a move at all is what’s left of a Thiele machine once
-you cover the coin. Even a machine with one state and one move that goes nowhere:
-the move lands on that one state, so the coin goes up, and what you’ve built is the
-latch. A Turing machine that ever stops, read through “has it stopped?”, doesn’t even
-need the extra coin: chapter one showed it already has a done that stays done, and
-when you give each stopped configuration the instruction to stay put, the arriving
-arrow meets the one that stays there. Both ways, it points the same direction chapter
-zero did. The machine with the price in it is the general thing. The computer is
-what’s left of it when you cover the coin and set the price of settling to zero.
 
 
-4.8 Which question gets charged?
+                                       not done                                  done
 
-One more puzzle, because it shows why the definition picks one question and charges
-only that one.
-    Put a tile on a table and slide it one place to the right. Let that move be free.
-Now ask a new question: is the tile in the place it just reached? Before the slide, no.
-After it, yes. If every question had to follow the toll, that slide would have to cost at
-least one.
-    Try it with any free move that changes anything. Ask “is the machine where this
-move just put it?” The answer goes from no to yes. So if the toll applied to every
-question you could ask, every move that changes anything would cost something,
-and nothing could ever happen for free. That’s why the toll belongs to one question,
-the one the machine says is “how settled,” and not to every question you could think
-of.
-    And for that one question, a free move can’t touch it. It can’t take NO to YES,
-because the toll charges that. It can’t take YES to NO, because done stays done. So
-a free move leaves the settled question exactly where it found it. That’s the whole
-reason the free moves and the settling moves come apart so cleanly.
+
+                               tally
+
+
+
+
+               Put the coin on NO and press twice. There is one trip to YES and there are two tally marks. Which press
+                                                      made the second mark?
+                   Play. Start in NO, make the move as many times as you like, and look at the tally.
+               Now try to get to YES with no marks at all. You can’t, and you can see why: the only
+               way from NO to YES is the stamp, and the stamp makes a mark.
+                   Now cross out the mark in the stamp’s rule and play again. You get to YES with
+               no marks, every time. That’s how little the mark is. The board doesn’t force it.
+               Chapter three is the reason it’s there: finite chairs, done stays done, and Bennett’s
+               rule. Here it’s written on a card.
+                   Draw the arrows for the stamp. NO goes to YES. YES goes to YES. Two arrows,
+               one landing place. It’s the same picture as 4 and 5 both going to 5 in chapter zero.
+                   That’s a Thiele machine. A thing (where the coin is). A move (the stamp). A way
+               to tell how settled it is (NO or YES), where YES never goes back to NO. A run that
+               actually settles it (start in NO, stamp once). A price on the move (one mark, never a
+               refund). And the toll holds: the move that takes NO to YES costs one.
+                   Is there a smaller one? Try.
+                   One box? Then there’s nothing to settle. The coin is always in the same place, so
+               no run ever takes it from not done to done.
+                   Two boxes, then. A move either sends the two boxes to two different boxes, or
+               it sends both to the same one. If it keeps them apart, there are only two ways to
+                                                                     4.6 What the tally is and isn’t   81
+
+
+do that: leave each where it is, or swap them. Leaving them where they are never
+settles anything. Swapping them is the coin from the second door: it takes NO to
+YES, but it also takes YES back to NO, and done has to stay done. So a two-box
+machine that settles anything has to have a move that sends both boxes to the same
+box, and since YES has to stay YES, that box is YES. That’s the stamp.
+    So nothing smaller works, and look at what that means. Chapters one and two
+found that keeping something takes two arrows meeting or endless fresh paper.
+Here there are only two boxes, so there’s no fresh paper to be had, and the arrows
+meet. The smallest machine there is already has the merge inside it, in plain view.
+Nobody added it. A fuse that blows, a bead that drops into a dip and stays, a stamp
+pressed onto a box: each one is two states and one move that sends both to the
+done side, and each one, with that move priced at one, is this machine. Landauer
+had the move in 1961. His paper’s example of an operation that can’t be undone
+is RESTORE TO ONE, “which leaves the particle in the ONE state, regardless of its
+initial location.” That’s the stamp.
+    I’ll call it the latch, because that’s what it is: something that catches and holds.
+It’s what the point in chapter zero looks like when you ask it only whether it’s shut.
+
+
+4.6 What the tally is and isn’t
+
+Why tally marks? Because they’re about the oldest receipt there is. The real ones,
+notched sticks split down the middle, get their own chapter later, fire and all. The
+tally on your paper is nothing like those. Nobody holds the other half. You keep it,
+beside the board, and you could rub a mark out and nobody would ever know.
+    Remember that one. Of the five jobs, the latch does a small piece of the first one:
+none of its moves takes YES back to NO. It has no witnesses, no signature, no second
+column, and nothing in it checks anything. YES means the coin is in YES. That’s all
+it means. Whether a YES can ever be made to mean “this was checked and can be
+relied on” is a real question, and it’s the one the second half of the book is about.
+For now the tally is a scorekeeper’s receipt: you know what you paid, and nobody
+else has any reason to believe you.
+
+
+4.7 Every machine is one with the coin covered
+
+Here’s something the latch lets you do to any machine at all.
+   Take any machine, any states, any moves. Pick one state, call it x, that some
+move lands on. Now build a new machine right beside it: the same states and the
+same moves, with one extra coin riding along in its own two boxes, NO and YES.
+The coin starts in NO. The first time a move lands on x, the coin goes to YES, and it
+never comes back. Price every move at one.
 82   4 The smallest one
 
 
-               4.9 The cheapest price list
-               Last thing about the latch. Put three price cards next to a button: zero, one and two.
-               Somewhere in the machine, pressing that button takes NO to YES. Cross out zero;
-               the toll won’t allow it. One works. Two works too. The toll picked the smallest card
-               it could, without forbidding the bigger ones.
-                   Now take a button that never takes NO to YES, from anywhere. Zero works. So
-               go through the buttons: one on each button that can settle something somewhere,
-               zero on each button that never does. On a finite board you can make that price list
-               by trying each button from every square. If the board goes on forever, finding one
-               square where the button raises the record settles its price at one. What would tell
-               you to stop looking and write zero? The rule still names a unique cheapest price,
-               even when this way of searching can’t finish. Notice the price stays on the button:
-               the stamp costs one even when you press it on YES and nothing changes. The toll is
-               a floor, not an exact bill.
-                   And it counts. Every time a run goes from NO to YES, that step costs at least one,
-               so a run costs at least as much as the number of times it settled something. On the
-               latch that’s at most once, because YES stays YES. The count doesn’t even need done
-               to stay done, so try it on a switch that can be turned off for free: you could settle it
-               and unsettle it a hundred times, and you’d pay at least a hundred. A latch settles
-               once, and keeps it.
+                   Check it against the definition. The coin never goes back to NO. Start anywhere
+               the move that lands on x can be made, with the coin in NO, and make it: the coin
+               goes to YES. Every move costs one, so the toll holds. It’s a Thiele machine.
+                   Now cover the extra coin with your hand and watch the rest. What you see is the
+               machine you started with, move for move. Nothing about it changed. The coin rode
+               along and the old machine never knew.
+                   And with your hand over the coin, you can’t tell which box it’s in. Let any spot
+               with the coin in NO count as a place to start. Now find a moment where the old
+               machine is sitting on x. Did it just arrive there, which put the coin up? Or did it
+               start there, with the coin still down? Both can happen, and the part you can see
+               looks exactly the same. The coin is the only place the difference lives.
+                   So every machine that has a move at all is what’s left of a Thiele machine once
+               you cover the coin. Even a machine with one state and one move that goes nowhere:
+               the move lands on that one state, so the coin goes up, and what you’ve built is the
+               latch. A Turing machine that ever stops, read through “has it stopped?”, doesn’t even
+               need the extra coin: chapter one showed it already has a done that stays done, and
+               when you give each stopped configuration the instruction to stay put, the arriving
+               arrow meets the one that stays there. Both ways, it points the same direction chapter
+               zero did. The machine with the price in it is the general thing. The computer is
+               what’s left of it when you cover the coin and set the price of settling to zero.
+
+
+               4.8 Which question gets charged?
+
+               One more puzzle, because it shows why the definition picks one question and charges
+               only that one.
+                   Put a tile on a table and slide it one place to the right. Let that move be free.
+               Now ask a new question: is the tile in the place it just reached? Before the slide, no.
+               After it, yes. If every question had to follow the toll, that slide would have to cost at
+               least one.
+                   Try it with any free move that changes anything. Ask “is the machine where this
+               move just put it?” The answer goes from no to yes. So if the toll applied to every
+               question you could ask, every move that changes anything would cost something,
+               and nothing could ever happen for free. That’s why the toll belongs to one question,
+               the one the machine says is “how settled,” and not to every question you could think
+               of.
+                   And for that one question, a free move can’t touch it. It can’t take NO to YES,
+               because the toll charges that. It can’t take YES to NO, because done stays done. So
+               a free move leaves the settled question exactly where it found it. That’s the whole
+               reason the free moves and the settling moves come apart so cleanly.
+                                                                         4.9 The cheapest price list   83
+
+
+4.9 The cheapest price list
+Last thing about the latch. Put three price cards next to a button: zero, one and two.
+Somewhere in the machine, pressing that button takes NO to YES. Cross out zero;
+the toll won’t allow it. One works. Two works too. The toll picked the smallest card
+it could, without forbidding the bigger ones.
+    Now take a button that never takes NO to YES, from anywhere. Zero works. So
+go through the buttons: one on each button that can settle something somewhere,
+zero on each button that never does. On a finite board you can make that price list
+by trying each button from every square. If the board goes on forever, finding one
+square where the button raises the record settles its price at one. What would tell
+you to stop looking and write zero? The rule still names a unique cheapest price,
+even when this way of searching can’t finish. Notice the price stays on the button:
+the stamp costs one even when you press it on YES and nothing changes. The toll is
+a floor, not an exact bill.
+    And it counts. Every time a run goes from NO to YES, that step costs at least one,
+so a run costs at least as much as the number of times it settled something. On the
+latch that’s at most once, because YES stays YES. The count doesn’t even need done
+to stay done, so try it on a switch that can be turned off for free: you could settle it
+and unsettle it a hundred times, and you’d pay at least a hundred. A latch settles
+once, and keeps it.
 CHAPTER 5
 
 
@@ -2759,266 +2797,266 @@ Find the row with every cup down. Count that row too. Four cups can turn once ap
    Two things to notice with the cups in front of you.
 
 
-                                                           83
-84   5 More settled
+                                       84
+                                                                                                   5.1 A row of cups   85
 
 
-                  Each cup on its own is the latch from the last chapter: down or up, and once up,
-              it stays up.
-                  And four cups were enough for five stages. Could three do it? Turn them up one
-              at a time, never back down, and count the different arrangements you pass through:
-              none up, one up, two up, three up. That’s four arrangements, and you needed five,
-              so it can’t be done. Every time the arrangement changes, at least one more cup goes
-              up, and with three cups that can only happen three times. So three cups give you at
-              most four stages, and in general a row of cups that only go up can tell apart at most
-              one more stage than it has cups. A straight line of stages needs one cup fewer than
-              it has stages, and no fewer.
-                  Doesn’t an ordinary binary counter hold a thousand stages in ten bits? It does,
-              and that doesn’t break anything here, because a counter’s bits go down as well as
-              up. These cups don’t.
-                  Now a harder strip, for checks that don’t line up. Say one person repeats the
-              experiment, and somebody else, separately, works through the calculation. Neither
-              one includes the other. You can draw that as a diamond: “neither” at the bottom,
-              “experiment repeated” on the left, “calculation checked” on the right, “both” at the
-              top. There are two ways up, and the two middle points don’t come before or after
-              each other.
-                                                               both acts
-
-
-
-
-                                                      neither includes the other
-
-                                experiment repeated                                calculation checked
+    Each cup on its own is the latch from the last chapter: down or up, and once up,
+it stays up.
+    And four cups were enough for five stages. Could three do it? Turn them up one
+at a time, never back down, and count the different arrangements you pass through:
+none up, one up, two up, three up. That’s four arrangements, and you needed five,
+so it can’t be done. Every time the arrangement changes, at least one more cup goes
+up, and with three cups that can only happen three times. So three cups give you at
+most four stages, and in general a row of cups that only go up can tell apart at most
+one more stage than it has cups. A straight line of stages needs one cup fewer than
+it has stages, and no fewer.
+    Doesn’t an ordinary binary counter hold a thousand stages in ten bits? It does,
+and that doesn’t break anything here, because a counter’s bits go down as well as
+up. These cups don’t.
+    Now a harder strip, for checks that don’t line up. Say one person repeats the
+experiment, and somebody else, separately, works through the calculation. Neither
+one includes the other. You can draw that as a diamond: “neither” at the bottom,
+“experiment repeated” on the left, “calculation checked” on the right, “both” at the
+top. There are two ways up, and the two middle points don’t come before or after
+each other.
+                                                both acts
 
 
 
 
-                                                              neither act
-                                                     cups: repeat, calculation, both
+                                       neither includes the other
 
-               Two ways up, and neither includes the other; the third cup repeats information the first two already supply.
-                  Put a cup on each point except the bottom: one for the repeat, one for the
-               calculation, one for both. Each cup is still a latch. The cups tell you which things
-               have happened. They don’t tell you whether the experiment was set up right or the
-               calculation started from the right place. That’s a different question, and it comes
-               later.
-                                                                                5.2 Naming what’s on the table   85
-
-
-5.2 Naming what’s on the table
-Now that you’ve seen the pieces, here are the names I’ll use for them.
-    Try the experiment twice, starting fresh each time. On the first try turn up just
-the left cup. On the second turn up just the right. Each time you had one cup up.
-Did you have the same thing on the table? Somebody waiting on the left cup could
-tell the two apart. I need a name for the whole drawing of where a record can be
-and how one place sits above another. I’ll call that the dimension. Back at the fly we
-counted directions in space. Here a drawing with a fork in it will do.
-    Each question of the form “has the record reached at least this place?” I’ll call
-a line across it. One line is one cup. For the left cup on the diamond, put your
-finger on the bottom, the left, the right, then the top. Ask each time whether you’ve
-reached at least the left. You should get no, yes, no, yes. The right branch is one
-step up too, but it hasn’t done the left job.
-    THE STRIP
-
-       proposed            set up               run               read             recorded
-
-                                                               the record
-
-                                      a line across it:
-                               has the record reached
-                                        at least read?
-
-
-           THE DIAMOND
-                                         both
-
-
-
-         experiment repeated                                        calculation checked
-                  the record
+                 experiment repeated                                calculation checked
 
 
 
 
-                                              neither
+                                               neither act
+                                      cups: repeat, calculation, both
 
-     The strip and the diamond, each a dimension with lines drawn across it; one line is one cup.
-   To say “at least this place,” you need to be able to compare two places: is this
-one at or below that one? The strip and the diamond let you see that by looking.
-Said exactly, it’s a test you can put to any two places, and it has to follow two rules.
-Every place is at or below itself. And if one place is at or below a second, and the
-second is at or below a third, then the first is at or below the third.
+Two ways up, and neither includes the other; the third cup repeats information the first two already supply.
+   Put a cup on each point except the bottom: one for the repeat, one for the
+calculation, one for both. Each cup is still a latch. The cups tell you which things
+have happened. They don’t tell you whether the experiment was set up right or the
+calculation started from the right place. That’s a different question, and it comes
+later.
 86   5 More settled
 
 
-                  There’s a third rule you might expect: if two places are each at or below the
-              other, they’re the same place. Every strip and diamond on the table follows it. To
-              see what a rule like that is doing, take it away.
-                  So take two places, left and right, and say each one is at or below the other,
-              without them being the same place. Now there are two cups: “at least left?” and “at
-              least right?” Put the record on left, and both cups are up, because left is at or below
-              itself and at or below right. Put it on right, and both cups are up again. Looking at
-              the cups, you can’t tell where the record is.
-                  Now let the record swap between left and right on every step, for free. Is that
-              allowed? It never goes below where it was, since each is at or below the other. No
-              cup ever moves, so nothing ever settles, so the toll never asks for anything. The
-              record moved on every single step, and nothing on the table noticed. It never settles
-              anything either, so it isn’t a Thiele machine.
-                  Put the third rule back, and the cups tell you exactly where the record is. Suppose
-              two places leave exactly the same cups up. The cup for the first place is up when
-              the record sits on the first place, so it’s up on the second place too, which says the
-              first is at or below the second. The same goes the other way round. So each is at or
-              below the other, and by the third rule they’re the same place. Without the third rule
-              the cups can miss moves, and neither way is wrong. Dropping the rule just tells the
-              cups not to care about moves between places on the same rung, and they don’t.
+               5.2 Naming what’s on the table
+               Now that you’ve seen the pieces, here are the names I’ll use for them.
+                   Try the experiment twice, starting fresh each time. On the first try turn up just
+               the left cup. On the second turn up just the right. Each time you had one cup up.
+               Did you have the same thing on the table? Somebody waiting on the left cup could
+               tell the two apart. I need a name for the whole drawing of where a record can be
+               and how one place sits above another. I’ll call that the dimension. Back at the fly we
+               counted directions in space. Here a drawing with a fork in it will do.
+                   Each question of the form “has the record reached at least this place?” I’ll call
+               a line across it. One line is one cup. For the left cup on the diamond, put your
+               finger on the bottom, the left, the right, then the top. Ask each time whether you’ve
+               reached at least the left. You should get no, yes, no, yes. The right branch is one
+               step up too, but it hasn’t done the left job.
+                      THE STRIP
+
+                        proposed             set up               run               read             recorded
+
+                                                                                 the record
+
+                                                        a line across it:
+                                                 has the record reached
+                                                          at least read?
 
 
-               5.3 The toll on the whole dimension
-
-              One cup had one rule: the step that turns it up pays. Now there’s a row of cups, or a
-              diamond, and one step can turn up several at once. Here’s the rule I’d guess first,
-              and it turns out to be the right one: a step that turns up any cup pays at least one.
-              Three cups at once still only has to pay one. The rule asks whether a step turned
-              something up, not how many.
-                 Does that still give you what one cup gave you? Take any run where some cup is
-              up at the end that was down at the start. Somewhere along the run, one step turned
-              that cup up, and that step paid. So the run paid at least one. And every step that
-              turned anything up paid, so the run paid at least once for each of them.
-                 Look at what that argument never used. It didn’t care whether the cups sat in a
-              row or a diamond. It didn’t care how many cups there were. It didn’t even use the
-              fact that cups never come back down: if something could knock a cup back over, the
-              argument still works, because all it needed was the one step where that cup went
-              up. It never asked who wrote it down, either.
-                 Can you catch a cup going up from just the two places on the drawing? Put a
-              finger on the place you left and another on the place you reached. Start with the cup
-              belonging to that second place. It’s up now: you’ve reached its place. Call the place
-                                                                         5.4 One cup isn’t enough   87
+                             THE DIAMOND
+                                                           both
 
 
-you left x and the place you reached y. Was it down before? It was down exactly
-when y isn’t at or below x. And if y is at or below x, every cup that’s up at y was
-already up at x, so nothing turned up. So a step turns up some cup exactly when it
-lands somewhere that isn’t at or below where it started. That’s the toll from chapter
-zero, written on any dimension.
-    And checking it one cup at a time is the same as checking it on the whole thing.
-If every cup on its own follows the two-box toll, the whole dimension follows the
-toll, and the other way round.
+
+                           experiment repeated                                        calculation checked
+                                    the record
 
 
-5.4 One cup isn’t enough
 
-Could one cleverer cup do the job of all four? Say you keep one latch and try to
-read the record’s place off the latch together with whatever else the machine shows.
-    Take the smallest case: a machine with nothing else to show, and a record that
-climbs through three places, bottom, middle and top. One latch gives you two
-answers, down or up. With three places and two answers, some two places get read
-the same, so one cup can’t do it.
-    Try three places on a strip. Call them bottom, middle and top. Press the button at
-bottom and it sends you to top. Press it at middle and you stay at middle. Nothing
-has gone down.
-    Can you give the button one fixed place of its own and say “keep whichever is
-higher, where you were or the button’s place”? Try bottom first. To end at top,
-the button has to mean top. Now try middle. You get top again. Look back at the
-drawing. Middle was supposed to stay where it was. A rule that works for one cup
-just failed on two.
-    What works is giving every cup its own event, and letting each cup’s event look
-at where the record already is. A later chapter builds that out over any machine.
-    How many cups does a dimension need? That depends on what you ask the cups
-to do, so start with the smallest job: tell where the record is, using cups that only
-ever go up as the record climbs. For that job a cup doesn’t have to be “at least this
-one place.” It can go up at several places, as long as climbing never knocks it back
-down.
-    A straight strip needs one fewer cup than it has stages; you counted that above.
-A dimension that branches needs at least as many cups as the steps in its longest
-climb, and at least enough to tell all its places apart.
-    Put three places above a bottom, none of them above another. The longest climb
-is one step, but one cup can’t tell four places apart, so it takes at least two. Two do
-it, if you let a cup go up at more than one place: one cup that goes up at the first
-and third places, one that goes up at the second and third. Every place gets its own
-pattern. But look at those two cups alone and the third place seems to sit above
+
+                                                                neither
+
+                       The strip and the diamond, each a dimension with lines drawn across it; one line is one cup.
+                  To say “at least this place,” you need to be able to compare two places: is this
+               one at or below that one? The strip and the diamond let you see that by looking.
+               Said exactly, it’s a test you can put to any two places, and it has to follow two rules.
+               Every place is at or below itself. And if one place is at or below a second, and the
+               second is at or below a third, then the first is at or below the third.
+                                                               5.3 The toll on the whole dimension   87
+
+
+    There’s a third rule you might expect: if two places are each at or below the
+other, they’re the same place. Every strip and diamond on the table follows it. To
+see what a rule like that is doing, take it away.
+    So take two places, left and right, and say each one is at or below the other,
+without them being the same place. Now there are two cups: “at least left?” and “at
+least right?” Put the record on left, and both cups are up, because left is at or below
+itself and at or below right. Put it on right, and both cups are up again. Looking at
+the cups, you can’t tell where the record is.
+    Now let the record swap between left and right on every step, for free. Is that
+allowed? It never goes below where it was, since each is at or below the other. No
+cup ever moves, so nothing ever settles, so the toll never asks for anything. The
+record moved on every single step, and nothing on the table noticed. It never settles
+anything either, so it isn’t a Thiele machine.
+    Put the third rule back, and the cups tell you exactly where the record is. Suppose
+two places leave exactly the same cups up. The cup for the first place is up when
+the record sits on the first place, so it’s up on the second place too, which says the
+first is at or below the second. The same goes the other way round. So each is at or
+below the other, and by the third rule they’re the same place. Without the third rule
+the cups can miss moves, and neither way is wrong. Dropping the rule just tells the
+cups not to care about moves between places on the same rung, and they don’t.
+
+
+5.3 The toll on the whole dimension
+
+One cup had one rule: the step that turns it up pays. Now there’s a row of cups, or a
+diamond, and one step can turn up several at once. Here’s the rule I’d guess first,
+and it turns out to be the right one: a step that turns up any cup pays at least one.
+Three cups at once still only has to pay one. The rule asks whether a step turned
+something up, not how many.
+   Does that still give you what one cup gave you? Take any run where some cup is
+up at the end that was down at the start. Somewhere along the run, one step turned
+that cup up, and that step paid. So the run paid at least one. And every step that
+turned anything up paid, so the run paid at least once for each of them.
+   Look at what that argument never used. It didn’t care whether the cups sat in a
+row or a diamond. It didn’t care how many cups there were. It didn’t even use the
+fact that cups never come back down: if something could knock a cup back over, the
+argument still works, because all it needed was the one step where that cup went
+up. It never asked who wrote it down, either.
+   Can you catch a cup going up from just the two places on the drawing? Put a
+finger on the place you left and another on the place you reached. Start with the cup
+belonging to that second place. It’s up now: you’ve reached its place. Call the place
 88   5 More settled
 
 
-              the first, because every cup that’s up at the first is up at the third too. If you also
-              want the cups to show which places sit above which, it takes three: one “at least
-              this place” cup for each of the three.
-                  And sometimes just telling the places apart needs more than both of those. Take
-              two places, each below the same two others. That’s one step of climb and four
-              places, and two cups still won’t do it, because both upper places would have to keep
-              up every cup either lower place has up, and two cups don’t leave room for that. Try
-              three cups numbered 1, 2 and 3. On the two bottom cards draw no cups up and just
-              cup 1 up. On the two top cards draw 1 and 2 up, and 1 and 3 up. You can name all
-              four cards. Now look at the bottom pair. If all you had were the cups, you might
-              think you could climb from the first bottom card to the second. To get rid of that
-              false climb, give each bottom card its own cup. Both top cards must keep those two
-              up. To keep the tops from looking like a climb too, each needs a cup the other lacks.
-              That’s four cups, and you can draw the four cards to see they do the job.
+              you left x and the place you reached y. Was it down before? It was down exactly
+              when y isn’t at or below x. And if y is at or below x, every cup that’s up at y was
+              already up at x, so nothing turned up. So a step turns up some cup exactly when it
+              lands somewhere that isn’t at or below where it started. That’s the toll from chapter
+              zero, written on any dimension.
+                  And checking it one cup at a time is the same as checking it on the whole thing.
+              If every cup on its own follows the two-box toll, the whole dimension follows the
+              toll, and the other way round.
 
 
-               5.5 Somebody got here first, from the side
+               5.4 One cup isn’t enough
 
-              People got here before me, from a direction I didn’t expect: programming for many
-              processors at once. Lindsey Kuper and Ryan Newton’s LVars, from 2013, are memory
-              cells whose value only climbs, where a program can’t ask for the value itself, only
-              whether it has climbed past some point. That’s a cup. Two writers running side by
-              side can push the value up in different orders, and a point once passed stays passed.
-              Picture one writer adding your name to a list and another waiting for your name
-              to appear. If the second gets there early, it waits; once it continues, your name is
-              there either way. Change its instruction to “look now and report yes or no.” Run the
-              writers in the opposite order. Now their timing can change the answer. That’s why it
-              matters which questions the language lets a program ask.
-                  A running program need never see the row of cups. Someone proving the
-              program correct can keep the row beside the proof and only let it climb. Amin
-              Timany and Lars Birkedal showed in 2021 how to do that for any order at all. Think
-              of two cups whose whole row tells how far a job has got. The person checking the
-              program can ask separately whether the first cup is up and whether the second is up.
-              The program can go about its business without asking either question. That’s the
-              connection I mean by cutting a dimension into lines. You started with one reading
-              of progress and found separate questions that let you follow it.
-                  The two of them rest on the same shape, a value that only climbs and a question
-              that only asks whether it’s past a point, and they use it for opposite jobs. In an LVar
-              the question steers the program. In Timany and Birkedal’s logic, the value lives in
-              the proof and the program never looks at it. The shape is theirs first. What I can’t
-              find in either is a price on crossing a line.
-                                                               5.6 Why crossing a line has to cost   89
+               Could one cleverer cup do the job of all four? Say you keep one latch and try to
+               read the record’s place off the latch together with whatever else the machine shows.
+                   Take the smallest case: a machine with nothing else to show, and a record that
+               climbs through three places, bottom, middle and top. One latch gives you two
+               answers, down or up. With three places and two answers, some two places get read
+               the same, so one cup can’t do it.
+                   Try three places on a strip. Call them bottom, middle and top. Press the button at
+               bottom and it sends you to top. Press it at middle and you stay at middle. Nothing
+               has gone down.
+                   Can you give the button one fixed place of its own and say “keep whichever is
+               higher, where you were or the button’s place”? Try bottom first. To end at top,
+               the button has to mean top. Now try middle. You get top again. Look back at the
+               drawing. Middle was supposed to stay where it was. A rule that works for one cup
+               just failed on two.
+                   What works is giving every cup its own event, and letting each cup’s event look
+               at where the record already is. A later chapter builds that out over any machine.
+                   How many cups does a dimension need? That depends on what you ask the cups
+               to do, so start with the smallest job: tell where the record is, using cups that only
+               ever go up as the record climbs. For that job a cup doesn’t have to be “at least this
+               one place.” It can go up at several places, as long as climbing never knocks it back
+               down.
+                   A straight strip needs one fewer cup than it has stages; you counted that above.
+               A dimension that branches needs at least as many cups as the steps in its longest
+               climb, and at least enough to tell all its places apart.
+                   Put three places above a bottom, none of them above another. The longest climb
+               is one step, but one cup can’t tell four places apart, so it takes at least two. Two do
+               it, if you let a cup go up at more than one place: one cup that goes up at the first
+               and third places, one that goes up at the second and third. Every place gets its own
+               pattern. But look at those two cups alone and the third place seems to sit above
+                                                          5.5 Somebody got here first, from the side   89
 
 
-5.6 Why crossing a line has to cost
-Chapters two and three got the toll out of the chairs: on a finite machine, a move
-that settles something for good lands two states on one. Does that survive a whole
-row of cups?
-    The chairs need one yes-or-no question to count with, and now there are many
-cups. So which cup? The first one I’d reach for is the cup at the place where the
-record starts. That goes nowhere: the starting state already has that cup up, so
-there’s no newcomer coming in from outside. The cup that works is the one the step
-turns up, the cup at the place where the record lands. It’s up afterwards and it was
-down before. So put everybody who has that cup up in the done room, and the state
-the step starts from is the person by the door.
-    Now it’s the chairs again, once for that cup. If the move keeps everybody in the
-room inside and never lands two of them on one chair, they fill every chair, and
-there’s none left for the newcomer. So one of two things happened: two arrows met,
-or somebody inside got moved out, which means that cup went back down. If cups
-never come back down, it has to be the first one. Two arrows meet.
-    And then Bennett’s rule from chapter three does the rest. A move where two
-arrows meet costs at least one, so a move that turns up a cup costs at least one. The
-toll on the whole dimension rests on the same three things as the toll on one cup:
-finitely many states with each cup up, cups that never come back down, and a price
-on two arrows meeting.
-    Each of those can be knocked out, and each one goes the same way it did for one
-cup. Take away the finite count, and the states can be all the whole numbers, with
-the record counting up by one on every step, free. Nothing ever merges, the price
-list has nothing to charge, and every step turns up a new cup. That’s the endless
-strip, paying in fresh paper. If cups can come back down, a two-state record can
-swap back and forth. Nothing merges, and the cup it turns up gets knocked back
-down. That’s the coin. And with no price on two arrows meeting, a two-state record
-can stamp every state up and charge nothing. The arrows meet and nobody asked
-them to pay. That’s the stamp at zero.
-    So nothing new got smuggled in when one cup became a row, and nothing the
-one cup needed got left behind. You might expect the diamond to need some extra
-rule for the two middle cups that don’t come before or after each other. It doesn’t.
-Every cup gets its own room of chairs, and the argument in each room is the old
-one.
+the first, because every cup that’s up at the first is up at the third too. If you also
+want the cups to show which places sit above which, it takes three: one “at least
+this place” cup for each of the three.
+    And sometimes just telling the places apart needs more than both of those. Take
+two places, each below the same two others. That’s one step of climb and four
+places, and two cups still won’t do it, because both upper places would have to keep
+up every cup either lower place has up, and two cups don’t leave room for that. Try
+three cups numbered 1, 2 and 3. On the two bottom cards draw no cups up and just
+cup 1 up. On the two top cards draw 1 and 2 up, and 1 and 3 up. You can name all
+four cards. Now look at the bottom pair. If all you had were the cups, you might
+think you could climb from the first bottom card to the second. To get rid of that
+false climb, give each bottom card its own cup. Both top cards must keep those two
+up. To keep the tops from looking like a climb too, each needs a cup the other lacks.
+That’s four cups, and you can draw the four cards to see they do the job.
+
+
+5.5 Somebody got here first, from the side
+
+People got here before me, from a direction I didn’t expect: programming for many
+processors at once. Lindsey Kuper and Ryan Newton’s LVars, from 2013, are memory
+cells whose value only climbs, where a program can’t ask for the value itself, only
+whether it has climbed past some point. That’s a cup. Two writers running side by
+side can push the value up in different orders, and a point once passed stays passed.
+Picture one writer adding your name to a list and another waiting for your name
+to appear. If the second gets there early, it waits; once it continues, your name is
+there either way. Change its instruction to “look now and report yes or no.” Run the
+writers in the opposite order. Now their timing can change the answer. That’s why it
+matters which questions the language lets a program ask.
+    A running program need never see the row of cups. Someone proving the
+program correct can keep the row beside the proof and only let it climb. Amin
+Timany and Lars Birkedal showed in 2021 how to do that for any order at all. Think
+of two cups whose whole row tells how far a job has got. The person checking the
+program can ask separately whether the first cup is up and whether the second is up.
+The program can go about its business without asking either question. That’s the
+connection I mean by cutting a dimension into lines. You started with one reading
+of progress and found separate questions that let you follow it.
+    The two of them rest on the same shape, a value that only climbs and a question
+that only asks whether it’s past a point, and they use it for opposite jobs. In an LVar
+the question steers the program. In Timany and Birkedal’s logic, the value lives in
+the proof and the program never looks at it. The shape is theirs first. What I can’t
+find in either is a price on crossing a line.
+90   5 More settled
+
+
+               5.6 Why crossing a line has to cost
+               Chapters two and three got the toll out of the chairs: on a finite machine, a move
+               that settles something for good lands two states on one. Does that survive a whole
+               row of cups?
+                   The chairs need one yes-or-no question to count with, and now there are many
+               cups. So which cup? The first one I’d reach for is the cup at the place where the
+               record starts. That goes nowhere: the starting state already has that cup up, so
+               there’s no newcomer coming in from outside. The cup that works is the one the step
+               turns up, the cup at the place where the record lands. It’s up afterwards and it was
+               down before. So put everybody who has that cup up in the done room, and the state
+               the step starts from is the person by the door.
+                   Now it’s the chairs again, once for that cup. If the move keeps everybody in the
+               room inside and never lands two of them on one chair, they fill every chair, and
+               there’s none left for the newcomer. So one of two things happened: two arrows met,
+               or somebody inside got moved out, which means that cup went back down. If cups
+               never come back down, it has to be the first one. Two arrows meet.
+                   And then Bennett’s rule from chapter three does the rest. A move where two
+               arrows meet costs at least one, so a move that turns up a cup costs at least one. The
+               toll on the whole dimension rests on the same three things as the toll on one cup:
+               finitely many states with each cup up, cups that never come back down, and a price
+               on two arrows meeting.
+                   Each of those can be knocked out, and each one goes the same way it did for one
+               cup. Take away the finite count, and the states can be all the whole numbers, with
+               the record counting up by one on every step, free. Nothing ever merges, the price
+               list has nothing to charge, and every step turns up a new cup. That’s the endless
+               strip, paying in fresh paper. If cups can come back down, a two-state record can
+               swap back and forth. Nothing merges, and the cup it turns up gets knocked back
+               down. That’s the coin. And with no price on two arrows meeting, a two-state record
+               can stamp every state up and charge nothing. The arrows meet and nobody asked
+               them to pay. That’s the stamp at zero.
+                   So nothing new got smuggled in when one cup became a row, and nothing the
+               one cup needed got left behind. You might expect the diamond to need some extra
+               rule for the two middle cups that don’t come before or after each other. It doesn’t.
+               Every cup gets its own room of chairs, and the argument in each room is the old
+               one.
 CHAPTER 6
 
 
@@ -3054,417 +3092,417 @@ to contradict it has nothing for it but to collapse in deepest humiliation.
 
 
 
-                                90
+                                                91
 it got named Maxwell’s demon, though not by Maxwell.
-92   6 Looking isn’t keeping
+                                                                6.2 Bennett moves where the cost is   93
 
 
-                  Maxwell put the being in his textbook in 1871, and it got named Maxwell’s
-               demon, though not by Maxwell. William Thomson, later Lord Kelvin, called it a
-               demon in the journal Nature in 1874. Maxwell, in an undated note to Tait headed
-               “Concerning Demons,” tried to take the name back: “Call him no more a demon but
-               a valve.” Nobody listened, which is probably for the best, because “Maxwell’s valve”
-               wouldn’t have lasted a century. But his correction is exactly right, and it’s the whole
-               problem: the being does no work. It opens and shuts a door.
-                  So physicists spent the next century trying to find where the being was cheating.
-               Try charging for the look. How could the being pick a molecule without first finding
-               out where it was? In 1929 Leo Szilard cut the box down to a single molecule and
-               did the arithmetic. The second law survives, he said, if finding out which side the
-               molecule is on costs at least as much as the being gains. In 1951 the French physicist
-               Léon Brillouin made it concrete: to see a molecule you have to bounce light off it,
-               and, the way the philosopher of physics Jeffrey Bub sums it up, finding out that way
-               costs at least one halving’s worth of entropy for every bit. For thirty years that was
-               the answer. Information costs because getting it costs.
-                  But that’s a price on one way of looking. It doesn’t show that every way of looking
-               has to pay it.
-                  Szilard is worth one more minute, for a reason that has nothing to do with the
-               demon. Four years after the one-molecule engine—in September 1933, by his own
-               later telling—he was waiting at a traffic light on Southampton Row in London.
-               He had just read a newspaper report in which Ernest Rutherford, the physicist
-               who announced the atomic nucleus, called the hope of getting power out of atoms
-               moonshine. As the light changed, it occurred to him that an element which gave off
-               two neutrons when it swallowed one could keep a reaction going by itself. That’s the
-               nuclear chain reaction, thought up crossing a street. It’s his memory of himself, and
-               Richard Rhodes’s history of the bomb opens with it, in a chapter called “Moonshine,”
-               so hold it as the man’s own story, not a record made at the time. It changes nothing
-               about the demon. What it adds is a picture of the man: the same mind looked at
-               one molecule in 1929 and one neutron in 1933, and both times the question was
-               what a single small step forces downstream.
+   Maxwell put the being in his textbook in 1871, and it got named Maxwell’s
+demon, though not by Maxwell. William Thomson, later Lord Kelvin, called it a
+demon in the journal Nature in 1874. Maxwell, in an undated note to Tait headed
+“Concerning Demons,” tried to take the name back: “Call him no more a demon but
+a valve.” Nobody listened, which is probably for the best, because “Maxwell’s valve”
+wouldn’t have lasted a century. But his correction is exactly right, and it’s the whole
+problem: the being does no work. It opens and shuts a door.
+   So physicists spent the next century trying to find where the being was cheating.
+Try charging for the look. How could the being pick a molecule without first finding
+out where it was? In 1929 Leo Szilard cut the box down to a single molecule and
+did the arithmetic. The second law survives, he said, if finding out which side the
+molecule is on costs at least as much as the being gains. In 1951 the French physicist
+Léon Brillouin made it concrete: to see a molecule you have to bounce light off it,
+and, the way the philosopher of physics Jeffrey Bub sums it up, finding out that way
+costs at least one halving’s worth of entropy for every bit. For thirty years that was
+the answer. Information costs because getting it costs.
+   But that’s a price on one way of looking. It doesn’t show that every way of looking
+has to pay it.
+   Szilard is worth one more minute, for a reason that has nothing to do with the
+demon. Four years after the one-molecule engine—in September 1933, by his own
+later telling—he was waiting at a traffic light on Southampton Row in London.
+He had just read a newspaper report in which Ernest Rutherford, the physicist
+who announced the atomic nucleus, called the hope of getting power out of atoms
+moonshine. As the light changed, it occurred to him that an element which gave off
+two neutrons when it swallowed one could keep a reaction going by itself. That’s the
+nuclear chain reaction, thought up crossing a street. It’s his memory of himself, and
+Richard Rhodes’s history of the bomb opens with it, in a chapter called “Moonshine,”
+so hold it as the man’s own story, not a record made at the time. It changes nothing
+about the demon. What it adds is a picture of the man: the same mind looked at
+one molecule in 1929 and one neutron in 1933, and both times the question was
+what a single small step forces downstream.
 
 
-               6.2 Bennett moves where the cost is
+6.2 Bennett moves where the cost is
 
-               In 1982 Charles Bennett, who had already shown in 1973 that computing can be
-               done with no two arrows meeting if you keep the whole history, took the demon
-               apart one step at a time.
-                  The being looks at a molecule and writes down which side it’s on. Draw it. Before
-               the look, there are two ways the world could be: molecule on the left with a blank
-               notepad, or molecule on the right with a blank notepad. After the look, there are
-                                                                  6.3 The demon on a sheet of paper   93
-
-
-two ways: molecule left with the pad saying “left,” or molecule right with the pad
-saying “right.” Two went in, two came out, and you can read the before off the after.
-No two arrows met.
-   But something got used up, and that’s the blank page. Before the look the pad
-was blank and ready, and after it the pad is full. That’s the fresh paper from chapter
-one. The look didn’t merge anything; it borrowed a page.
-   So where’s the cost? The being has one notepad and a lot of molecules. After
-the first molecule the page is full, and to do the next one it has to wipe it. Draw the
-wipe. Pad says “left” goes to blank. Pad says “right” goes to blank. Two arrows, one
-landing place. There it is. Looking feels like the active part, the thing the being does,
-and wiping feels like housekeeping. The housekeeping is where two arrows meet.
-   That’s Bennett’s, and it’s the same rule chapter three wrote on the move: what
-has to cost is “the erasure of a bit or the merging of two computation paths.” Take
-a blank place and copy onto it. Bennett lists that very operation in his 2003 paper
-among the ones that can, in principle, be done for free.
-
-
-6.3 The demon on a sheet of paper
-
-Build it, because the whole thing is four dots, and you should see the arrows meet
-or not meet for yourself.
-    The machine has a hidden bit, which is the molecule’s side, and a display, which
-is the notepad. Write its four states as pairs, hidden bit first and display second: 00,
-01, 10, 11. It has two moves.
-    MEASURE copies the hidden bit onto the display the way a light switch adds:
-if the hidden bit is 1, flip the display; if it’s 0, leave it alone. Draw the arrows. 00
-goes to 00. 01 goes to 01. 10 goes to 11. 11 goes to 10. Every state has exactly one
-arrow landing on it. Nothing met.
-    Look at the two states where the display starts blank, 00 and 10. They go to 00
-and 11: the hidden bit got copied onto the blank display. That’s the look.
-    WIPE sets the display to 0 no matter what it held. 00 goes to 00, and 01 goes to
-00 as well. 10 goes to 10, and 11 goes to 10 as well. Two arrows land on 00 and
-two land on 10. That’s the wipe, and arrows meet twice.
-                 Starting pair   MEASURE from start    WIPE from start
-                      00               00                    00
-                      01               01                    00
-                      10               11                    10
-                      11               10                    10
-   So Bennett’s rule charges WIPE at least one, and it’s allowed to charge MEASURE
-nothing. Zero on the price list doesn’t mean zero spent in a real device; a real
-MEASURE takes time and energy, and it uses up the blank display. What it doesn’t
-do is make two arrows meet.
+In 1982 Charles Bennett, who had already shown in 1973 that computing can be
+done with no two arrows meeting if you keep the whole history, took the demon
+apart one step at a time.
+   The being looks at a molecule and writes down which side it’s on. Draw it. Before
+the look, there are two ways the world could be: molecule on the left with a blank
+notepad, or molecule on the right with a blank notepad. After the look, there are
 94   6 Looking isn’t keeping
 
 
-                   There’s one detail worth seeing. Follow only the two cases you actually set up,
-               the ones with a blank display, and after MEASURE they’re 00 and 11. WIPE sends
-               those to 00 and 10, which are still two different states, because the hidden bit still
-               tells them apart. So on those two cases, WIPE didn’t lose anything. The rule charges
-               it anyway, because the rule has to answer for every state it might be handed, and on
-               the full table the arrows meet. The price is the worst case on purpose.
-                   Now say you’re the one watching. You can see the display and not the hidden bit.
-               The display starts blank, so you’ve got two candidates for what’s going on, 00 or 10,
-               and that’s one bit you don’t know. The machine runs MEASURE, and you look. If
-               the display shows 1, only 10 could have done that, and if it shows 0, only 00. Your
-               two candidates went down to one, and you learned the hidden bit.
-                   The price was zero. And the machine’s own list of where it could be went from
-               00 and 10 to 00 and 11, which is still two. Nothing it could have been got merged
-               with anything else.
-                   You narrowed. It didn’t.
+               two ways: molecule left with the pad saying “left,” or molecule right with the pad
+               saying “right.” Two went in, two came out, and you can read the before off the after.
+               No two arrows met.
+                  But something got used up, and that’s the blank page. Before the look the pad
+               was blank and ready, and after it the pad is full. That’s the fresh paper from chapter
+               one. The look didn’t merge anything; it borrowed a page.
+                  So where’s the cost? The being has one notepad and a lot of molecules. After
+               the first molecule the page is full, and to do the next one it has to wipe it. Draw the
+               wipe. Pad says “left” goes to blank. Pad says “right” goes to blank. Two arrows, one
+               landing place. There it is. Looking feels like the active part, the thing the being does,
+               and wiping feels like housekeeping. The housekeeping is where two arrows meet.
+                  That’s Bennett’s, and it’s the same rule chapter three wrote on the move: what
+               has to cost is “the erasure of a bit or the merging of two computation paths.” Take
+               a blank place and copy onto it. Bennett lists that very operation in his 2003 paper
+               among the ones that can, in principle, be done for free.
 
 
-               6.4 Two rows of dots
-               That last line is the thing I had to get straight before any of this made sense, so here
-               it is as a picture.
-                   Draw the machine’s possible states as a row of dots. Now draw a second row
-               above it: the dots that you, watching from outside, still think it might be on. The
-               first row is a fact about the machine. The second is a fact about you, about what
-               you’ve seen and what you’ve crossed off. Both rows can shrink, and they shrink for
-               different reasons.
-                                                                                          6.4 Two rows of dots   95
+               6.3 The demon on a sheet of paper
+
+               Build it, because the whole thing is four dots, and you should see the arrows meet
+               or not meet for yourself.
+                   The machine has a hidden bit, which is the molecule’s side, and a display, which
+               is the notepad. Write its four states as pairs, hidden bit first and display second: 00,
+               01, 10, 11. It has two moves.
+                   MEASURE copies the hidden bit onto the display the way a light switch adds:
+               if the hidden bit is 1, flip the display; if it’s 0, leave it alone. Draw the arrows. 00
+               goes to 00. 01 goes to 01. 10 goes to 11. 11 goes to 10. Every state has exactly one
+               arrow landing on it. Nothing met.
+                   Look at the two states where the display starts blank, 00 and 10. They go to 00
+               and 11: the hidden bit got copied onto the blank display. That’s the look.
+                   WIPE sets the display to 0 no matter what it held. 00 goes to 00, and 01 goes to
+               00 as well. 10 goes to 10, and 11 goes to 10 as well. Two arrows land on 00 and
+               two land on 10. That’s the wipe, and arrows meet twice.
+                                Starting pair   MEASURE from start    WIPE from start
+                                     00               00                    00
+                                     01               01                    00
+                                     10               11                    10
+                                     11               10                    10
+                  So Bennett’s rule charges WIPE at least one, and it’s allowed to charge MEASURE
+               nothing. Zero on the price list doesn’t mean zero spent in a real device; a real
+               MEASURE takes time and energy, and it uses up the blank display. What it doesn’t
+               do is make two arrows meet.
+                                                                              6.4 Two rows of dots   95
 
 
-
-                            you
-             what you still think
-                  it might be on
-                                                                                   one
-
-
-                        it runs M E A S U R E ; you look: the display shows 1
-
-
-
-                   the machine
-                where it could be              MEASURE
-                                                price 0
-                                                                                  two
-
-                                          00      01       10       11
+    There’s one detail worth seeing. Follow only the two cases you actually set up,
+the ones with a blank display, and after MEASURE they’re 00 and 11. WIPE sends
+those to 00 and 10, which are still two different states, because the hidden bit still
+tells them apart. So on those two cases, WIPE didn’t lose anything. The rule charges
+it anyway, because the rule has to answer for every state it might be handed, and on
+the full table the arrows meet. The price is the worst case on purpose.
+    Now say you’re the one watching. You can see the display and not the hidden bit.
+The display starts blank, so you’ve got two candidates for what’s going on, 00 or 10,
+and that’s one bit you don’t know. The machine runs MEASURE, and you look. If
+the display shows 1, only 10 could have done that, and if it shows 0, only 00. Your
+two candidates went down to one, and you learned the hidden bit.
+    The price was zero. And the machine’s own list of where it could be went from
+00 and 10 to 00 and 11, which is still two. Nothing it could have been got merged
+with anything else.
+    You narrowed. It didn’t.
 
 
-Cover the top row and take the look again. Did a dot disappear from the machine? Uncover the top row.
-                             That’s where you can cross out a possibility.
-   The machine’s row shrinks only when two of its arrows meet. That’s what the
-price charges. Run the halving rule from chapter three along a whole run and the
-counts just multiply: if the first move costs one, the row can at most halve; if the
-next costs two, it can shrink to a quarter of that; and so on. So a run can’t shrink the
-machine’s own row by more halvings than it paid for, all told. (If you count in whole
-yes-or-no questions instead, you lose a little. Four places and three places both take
-two questions to pin down, so that rounded count can’t see the row squeeze from
-four to three. The plain count can.)
-   Your row shrinks when you see something some of your candidates couldn’t have
-shown you, and you cross them off. Nothing happened to the machine. It didn’t
-merge anything. It doesn’t know you’re watching. It would have done the same
-thing with nobody there.
-   The physicist Edwin Jaynes had a name for mixing those two rows up, and it’s
-one of the most useful names I know: the mind projection fallacy, treating what you
-know about a thing as if it were a property of the thing. Your list of candidates is in
-your head. The machine’s row is in the machine. The price is about the machine’s
-row, and crossing a candidate off yours doesn’t move it.
-   I have to be fair to Jaynes, though, because he’d argue with where I just took his
-phrase. In a 1965 paper he wrote that entropy is “an anthropomorphic concept,”
-a phrase he credited to the physicist Eugene Wigner, meaning it belongs to the
-particular experiments you or I choose to do on a system, not to the system alone.
-For Jaynes, the second law is about what’s known too, and the line I’d like to draw,
-that physics cares about the machine’s row and not yours, is exactly the line he’d
-refuse. That fight, Jaynes against Boltzmann, is one of the oldest in the subject, and
+6.4 Two rows of dots
+That last line is the thing I had to get straight before any of this made sense, so here
+it is as a picture.
+    Draw the machine’s possible states as a row of dots. Now draw a second row
+above it: the dots that you, watching from outside, still think it might be on. The
+first row is a fact about the machine. The second is a fact about you, about what
+you’ve seen and what you’ve crossed off. Both rows can shrink, and they shrink for
+different reasons.
 96   6 Looking isn’t keeping
 
 
-               I can’t settle it and don’t have to. What I need is only this: the two rows are different
-               rows, and only one of them belongs to the machine.
+
+                                              you
+                               what you still think
+                                    it might be on
+                                                                                                   one
 
 
-               6.5 Who holds the pen
-               Here’s the most beautiful thing in this chapter, and you find it by playing with the
-               four dots, not by thinking about them.
-                  Run MEASURE twice. The first time copies the hidden bit onto the display. The
-               second time adds the hidden bit in again, and adding it twice the light-switch way
-               gets you back where you started. Check the arrows: 10 goes to 11, and 11 goes
-               back to 10. The display went full and then blank again, no two arrows met, and the
-               price was zero both times.
-                  So a display that was blank before the first MEASURE can be put back to blank
-               with no arrows meeting, by a second MEASURE. Not by WIPE. This is the borrowed
-               page being handed back: while the original is still there to check against, the copy
-               can be un-copied.
-                  What’s the difference? MEASURE looks at the hidden bit while it clears the
-               display. It has the thing the copy came from, so it can undo the copy. WIPE doesn’t
-               look. It sets the display to 0 regardless, and “regardless” is exactly where the arrows
-               meet. Bennett has this in his 2003 paper too: he lists erasing “one of two copies
-               of data known to be identical” as a step that loses nothing, because you’re only
-               removing a duplicate. And Lídia del Rio and her colleagues argued that the cost of
-               erasing a system depends on how much the eraser already knows about it, dropping
-               to zero, and in the quantum case below zero. The cost of clearing a record falls on
-               whoever clears it, and it’s lower the more they know.
-                  You can try it with a card under a cup, red or blue, and a note that’s blank or
-               marked. Start with the note blank and lift the cup. If the card is red, flip the note,
-               blank to marked or marked to blank, and if it’s blue, leave the note alone. Now the
-               note tells you the color. Do the same thing again while the card is still there, and the
-               note goes back to blank. Check all four card-and-note combinations and you’ll see
-               this rule undoes itself, so no two combinations land together. Now erase the note
-               regardless of the card. For either card, blank and marked both land on blank, and
-               arrows meet. The cards show which information each rule gets to use.
+                                          it runs M E A S U R E ; you look: the display shows 1
 
 
-               6.6 Learning after the first look
 
-               A fair objection: the demon’s watcher learned something by looking, but any watcher
-               learns something on the very first look, before the machine does anything. So the
-               better question is, after that first look, can a step teach you more, at no cost?
-                                                                            6.7 Finishing together   97
+                                     the machine
+                                 where it could be               MEASURE
+                                                                  price 0
+                                                                                                  two
 
-
-    Yes. The smallest machine that does it has three states in a ring: U goes to V, V
-goes to W, and W goes back to U. Say all you can see is whether it’s on W, and you
-start with two candidates, U or V. Neither is on W, so the first look tells you nothing.
-Now take one step. From U you’d be on V, not W, and from V you’d be on W. One
-step told them apart, and a ring never has two arrows meeting, so the price can be
-zero.
-    Two states can’t do it, ever, with any arrows. If you can’t tell two states apart
-at the first look, what you can see is the same on both, and those two are all the
-states there are. So what you can see is the same everywhere, forever. Put a gray
-sticker on each of the two dots to show the view they share. Draw any arrow you
-like. What color sticker could possibly be at its tip? Three is the smallest number of
-states where two that look alike at first can come apart later.
+                                                            00      01       10       11
 
 
-6.7 Finishing together
-How much room did you need while you were learning? Try keeping the pictures
-from two runs instead of one.
-    Start the machine in two different places and take a picture at every tick. Put the
-first run across the top of the table and the second just below it. Both finish for the
-first time on the same tick. You can see “finished” in the picture. Use the same rule
-on every tick, and suppose it never takes two distinct states in the same column to
-one state in the next, even on the last step. Now lay out a row for every start you’re
-allowing. Look straight down a column. Could two rows have come together there?
-    Could two photographs on that sheet show the same state? Say two in the same
-column did. Walk both back a tick at a time, and since no arrows met, they were
-equal the tick before, all the way back to the starts. But the starts were different.
-Now say two in different columns did. Give them both the same remaining steps,
-and the one that’s ahead would finish first, when it was supposed to finish at the
-same tick as everybody else. So every photograph shows a different state. With N
-starts and T ticks, the machine needs room for N times (T + 1) states. Running in
-step and finishing together has a size.
+                Cover the top row and take the look again. Did a dot disappear from the machine? Uncover the top row.
+                                             That’s where you can cross out a possibility.
+                  The machine’s row shrinks only when two of its arrows meet. That’s what the
+               price charges. Run the halving rule from chapter three along a whole run and the
+               counts just multiply: if the first move costs one, the row can at most halve; if the
+               next costs two, it can shrink to a quarter of that; and so on. So a run can’t shrink the
+               machine’s own row by more halvings than it paid for, all told. (If you count in whole
+               yes-or-no questions instead, you lose a little. Four places and three places both take
+               two questions to pin down, so that rounded count can’t see the row squeeze from
+               four to three. The plain count can.)
+                  Your row shrinks when you see something some of your candidates couldn’t have
+               shown you, and you cross them off. Nothing happened to the machine. It didn’t
+               merge anything. It doesn’t know you’re watching. It would have done the same
+               thing with nobody there.
+                  The physicist Edwin Jaynes had a name for mixing those two rows up, and it’s
+               one of the most useful names I know: the mind projection fallacy, treating what you
+               know about a thing as if it were a property of the thing. Your list of candidates is in
+               your head. The machine’s row is in the machine. The price is about the machine’s
+               row, and crossing a candidate off yours doesn’t move it.
+                  I have to be fair to Jaynes, though, because he’d argue with where I just took his
+               phrase. In a 1965 paper he wrote that entropy is “an anthropomorphic concept,”
+               a phrase he credited to the physicist Eugene Wigner, meaning it belongs to the
+               particular experiments you or I choose to do on a system, not to the system alone.
+               For Jaynes, the second law is about what’s known too, and the line I’d like to draw,
+               that physics cares about the machine’s row and not yours, is exactly the line he’d
+               refuse. That fight, Jaynes against Boltzmann, is one of the oldest in the subject, and
+                                                                             6.5 Who holds the pen   97
 
 
-6.8 The certainty count
+I can’t settle it and don’t have to. What I need is only this: the two rows are different
+rows, and only one of them belongs to the machine.
 
-Now I can put the whole path from not knowing to knowing on one page.
-   You don’t know which state the machine started in. There are a few it could have
-been, each with its chance. Now run the machine, take any two of those possible
-starts, and watch where they go. Only two things can happen. Either they land on
-the same state, and the difference between them is gone from the machine: two
-arrows met, and under the halving rule from chapter three the price covered it, at
+
+6.5 Who holds the pen
+Here’s the most beautiful thing in this chapter, and you find it by playing with the
+four dots, not by thinking about them.
+   Run MEASURE twice. The first time copies the hidden bit onto the display. The
+second time adds the hidden bit in again, and adding it twice the light-switch way
+gets you back where you started. Check the arrows: 10 goes to 11, and 11 goes
+back to 10. The display went full and then blank again, no two arrows met, and the
+price was zero both times.
+   So a display that was blank before the first MEASURE can be put back to blank
+with no arrows meeting, by a second MEASURE. Not by WIPE. This is the borrowed
+page being handed back: while the original is still there to check against, the copy
+can be un-copied.
+   What’s the difference? MEASURE looks at the hidden bit while it clears the
+display. It has the thing the copy came from, so it can undo the copy. WIPE doesn’t
+look. It sets the display to 0 regardless, and “regardless” is exactly where the arrows
+meet. Bennett has this in his 2003 paper too: he lists erasing “one of two copies
+of data known to be identical” as a step that loses nothing, because you’re only
+removing a duplicate. And Lídia del Rio and her colleagues argued that the cost of
+erasing a system depends on how much the eraser already knows about it, dropping
+to zero, and in the quantum case below zero. The cost of clearing a record falls on
+whoever clears it, and it’s lower the more they know.
+   You can try it with a card under a cup, red or blue, and a note that’s blank or
+marked. Start with the note blank and lift the cup. If the card is red, flip the note,
+blank to marked or marked to blank, and if it’s blue, leave the note alone. Now the
+note tells you the color. Do the same thing again while the card is still there, and the
+note goes back to blank. Check all four card-and-note combinations and you’ll see
+this rule undoes itself, so no two combinations land together. Now erase the note
+regardless of the card. For either card, blank and marked both land on blank, and
+arrows meet. The cards show which information each rule gets to use.
+
+
+6.6 Learning after the first look
+
+A fair objection: the demon’s watcher learned something by looking, but any watcher
+learns something on the very first look, before the machine does anything. So the
+better question is, after that first look, can a step teach you more, at no cost?
 98   6 Looking isn’t keeping
 
 
-               most one halving per unit. Or they land on two different states, and the difference
-               is still sitting in the machine, kept as two states held apart. There’s no third thing a
-               pair of starts can do.
-                   So everything you didn’t know about the start splits cleanly in two: the part the
-               run destroyed, which was paid for, and the part the end state still holds.
-                   The split comes with an amount. Mark off one part of the machine, say the
-               squares the input came in on, and let everything else start blank and known. Count
-               what that part could be holding, before the run and after, in halvings. What it lost
-               is never more than what the run merged plus what the rest now holds, because
-               whatever left that part without being merged is sitting on what used to be blank.
-               Think back to what happened when two pencil paths met. Once they shared a dot,
-               the dot alone couldn’t tell you which path you’d taken. An empty square gave you
-               somewhere to write the difference. A machine with several squares can do some of
-               each. One that clears two unknown bits can merge one and move the other onto a
-               blank square. Writing an answer onto blank squares clears nothing by this count. It
-               uses the squares up. With nothing merged, the count is one Austin Hulse, Benjamin
-               Schumacher and Michael Westmoreland prove for sets of possible states, that no
-               process leaves fewer of them, and Gilad Gour and four coauthors have its like for
-               chances spread evenly. The sum for a run of a machine I haven’t found in print.
-                   Now put a watcher outside, who can see some part of the machine and not the
-               rest. Whatever they see depends only on where the machine started, so whatever
-               they learn is a fact about the start. Try two switches, each equally likely to start up
-               or down, independently. You see them both. Now reset the left one and leave the
-               right one alone. Of the four starts, two can end with the right switch up and two
-               with it down. The ending still answers your question about the right switch. For the
-               left switch you need your own notes. The machine let go of one of the two bits you
-               saw. A run that costs nothing leaves everything the watcher learned still held in the
-               machine.
-                   That’s the exact sense of “looking borrows.” The watcher’s copy is a copy, and
-               the machine still holds the original. When the machine lets go of the original, two
-               arrows meet, and the bill comes due.
-                   How much heat that comes to is a question for the heat chapter. The watcher’s
-               own notes need a blank page too. If the start is known for certain, there’s nothing to
-               learn and nothing destroyed, so the count gives no floor. Keeping something for good
-               has a floor of its own, though. Say nothing is ever lost, and a finite machine settles
-               something and keeps it. Then even from a known start, the whole of everything is
-               somewhere new on every tick, so no finite outside will do.
-                                                          6.9 Who gets charged is partly bookkeeping   99
+                   Yes. The smallest machine that does it has three states in a ring: U goes to V, V
+               goes to W, and W goes back to U. Say all you can see is whether it’s on W, and you
+               start with two candidates, U or V. Neither is on W, so the first look tells you nothing.
+               Now take one step. From U you’d be on V, not W, and from V you’d be on W. One
+               step told them apart, and a ring never has two arrows meeting, so the price can be
+               zero.
+                   Two states can’t do it, ever, with any arrows. If you can’t tell two states apart
+               at the first look, what you can see is the same on both, and those two are all the
+               states there are. So what you can see is the same everywhere, forever. Put a gray
+               sticker on each of the two dots to show the view they share. Draw any arrow you
+               like. What color sticker could possibly be at its tip? Three is the smallest number of
+               states where two that look alike at first can come apart later.
 
 
-6.9 Who gets charged is partly bookkeeping
-The physicists had this freedom on the books before me. Paul Fahn in 1996, doing
-the accounting of Szilard’s one-molecule engine step by step, argued that whether
-you charge the looking step or the wiping step is partly a choice of how you keep
-the books, and that the total is what’s fixed. Takahiro Sagawa and Masahito Ueda in
-2009 worked out a bound on that total, with the split depending on the memory. So
-“a price list could charge MEASURE instead” is a known freedom, not a loophole I
-found.
-   The other side is alive too. Ruth Kastner argues that Brillouin was essentially
-right after all: put the real physics of measuring back in, and it’s the measuring that
-pays and stops the demon, and Bennett’s free copy fails as physics. And John Norton
-argues that at the scale of molecules, jiggling from heat keeps any process that’s
-supposed to be perfectly reversible from ever finishing, and finishing it costs more
-than Landauer’s amount. If either of them is right, a real demon’s look has a cost
-after all.
-   What’s on the page here survives that, because it’s about price lists: a price list
-that follows Bennett’s rule isn’t forced to charge the copy, whatever a real device
-spends. What wouldn’t survive is the physics I’ve been hanging on it, that a real
-demon can look for free. If Norton is right, the line between looking and keeping
-keeps its counting and loses its physics.
-   And in 2010 a group in Tokyo, Shoichi Toyabe and four colleagues, ran a real
-demon: a tiny particle walked up a staircase by feedback on what a camera saw.
-The energy it gained was paid for by the information the camera took, and nothing
-was violated. The demon is real, it works, and it pays. Where it pays is the part that
-took a century.
+               6.7 Finishing together
+               How much room did you need while you were learning? Try keeping the pictures
+               from two runs instead of one.
+                   Start the machine in two different places and take a picture at every tick. Put the
+               first run across the top of the table and the second just below it. Both finish for the
+               first time on the same tick. You can see “finished” in the picture. Use the same rule
+               on every tick, and suppose it never takes two distinct states in the same column to
+               one state in the next, even on the last step. Now lay out a row for every start you’re
+               allowing. Look straight down a column. Could two rows have come together there?
+                   Could two photographs on that sheet show the same state? Say two in the same
+               column did. Walk both back a tick at a time, and since no arrows met, they were
+               equal the tick before, all the way back to the starts. But the starts were different.
+               Now say two in different columns did. Give them both the same remaining steps,
+               and the one that’s ahead would finish first, when it was supposed to finish at the
+               same tick as everybody else. So every photograph shows a different state. With N
+               starts and T ticks, the machine needs room for N times (T + 1) states. Running in
+               step and finishing together has a size.
 
 
-6.10 Somebody got there first, goddamn it
-I’d been sitting on this idea, that making a result stay so it can’t be handed back is
-what pays, and finding out only borrows, and I thought: this one’s mine. Then I
-found Carlo Rovelli’s 2024 paper, “The Thermodynamic Cost of Choosing.” A real
-physicist, with a real paper, saying that making a choice that sticks gives off at least
-the heat Landauer charges for erasing a bit. He even quotes a German saying, Wahl
-ist Leiden, to choose is to suffer, and at that point what are you going to do but
-laugh.
-    It pissed me off. It’s hard to have an original thought in this world. But it didn’t
-last long, because once I actually looked, his was a sentence on the surface, and the
-machinery under it was different.
+               6.8 The certainty count
+
+               Now I can put the whole path from not knowing to knowing on one page.
+                  You don’t know which state the machine started in. There are a few it could have
+               been, each with its chance. Now run the machine, take any two of those possible
+               starts, and watch where they go. Only two things can happen. Either they land on
+               the same state, and the difference between them is gone from the machine: two
+               arrows met, and under the halving rule from chapter three the price covered it, at
+                                                                           6.8 The certainty count   99
+
+
+most one halving per unit. Or they land on two different states, and the difference
+is still sitting in the machine, kept as two states held apart. There’s no third thing a
+pair of starts can do.
+    So everything you didn’t know about the start splits cleanly in two: the part the
+run destroyed, which was paid for, and the part the end state still holds.
+    The split comes with an amount. Mark off one part of the machine, say the
+squares the input came in on, and let everything else start blank and known. Count
+what that part could be holding, before the run and after, in halvings. What it lost
+is never more than what the run merged plus what the rest now holds, because
+whatever left that part without being merged is sitting on what used to be blank.
+Think back to what happened when two pencil paths met. Once they shared a dot,
+the dot alone couldn’t tell you which path you’d taken. An empty square gave you
+somewhere to write the difference. A machine with several squares can do some of
+each. One that clears two unknown bits can merge one and move the other onto a
+blank square. Writing an answer onto blank squares clears nothing by this count. It
+uses the squares up. With nothing merged, the count is one Austin Hulse, Benjamin
+Schumacher and Michael Westmoreland prove for sets of possible states, that no
+process leaves fewer of them, and Gilad Gour and four coauthors have its like for
+chances spread evenly. The sum for a run of a machine I haven’t found in print.
+    Now put a watcher outside, who can see some part of the machine and not the
+rest. Whatever they see depends only on where the machine started, so whatever
+they learn is a fact about the start. Try two switches, each equally likely to start up
+or down, independently. You see them both. Now reset the left one and leave the
+right one alone. Of the four starts, two can end with the right switch up and two
+with it down. The ending still answers your question about the right switch. For the
+left switch you need your own notes. The machine let go of one of the two bits you
+saw. A run that costs nothing leaves everything the watcher learned still held in the
+machine.
+    That’s the exact sense of “looking borrows.” The watcher’s copy is a copy, and
+the machine still holds the original. When the machine lets go of the original, two
+arrows meet, and the bill comes due.
+    How much heat that comes to is a question for the heat chapter. The watcher’s
+own notes need a blank page too. If the start is known for certain, there’s nothing to
+learn and nothing destroyed, so the count gives no floor. Keeping something for good
+has a floor of its own, though. Say nothing is ever lost, and a finite machine settles
+something and keeps it. Then even from a known start, the whole of everything is
+somewhere new on every tick, so no finite outside will do.
 100   6 Looking isn’t keeping
 
 
-                   On its face he contradicts Bennett. Bennett says measuring doesn’t have to cost;
-               Rovelli says any measurement costs. So look at what Rovelli calls a choice. A coin
-               in the air hasn’t chosen anything; it has to hit the ground and stop. And then the
-               sentence I’d put on my wall: “stabilization must be irreversible, otherwise it is not
-               stabilization.” Bennett’s free look is one that can still be undone, which is why it’s
-               free. Rovelli’s choice is one that’s been made to stay, which is why it costs. That puts
-               them on opposite sides of the same line: looking, which borrows, on Bennett’s side,
-               and keeping, which pays, on Rovelli’s.
-                   That reading is mine, and I owe you exactly how much of it. Push on it with his
-               paper open and it gives in four places. He saves the word “choice” for an outcome
-               that’s stable and not predictable, and rules out a thermostat because it runs on a
-               predictable mechanism; the settling move in this book is fixed in advance by a rule,
-               so by his own definition his result doesn’t cover it.
-                   His choice is one possibility branching into two, which he calls, in a sense, the
-               inverse of erasing; the toll comes from two arrows meeting, the opposite shape. His
-               stability lasts a while, not forever; mine is forever, by definition.
-                   And he doesn’t stand beside Bennett at all: he holds that any measurement costs,
-               credits that to the philosopher Hans Reichenbach, and doesn’t cite Bennett.
-                   So what Rovelli and I share is a sentence: a choice that sticks costs something.
-               Follow it through and his coin hitting the ground, a fact nobody could predict, sits
-               closer to looking than to keeping. I still think it’s the same instinct. You’ve got
-               everything you need to disagree.
-                   And on copying, the nearest physics isn’t Rovelli’s. It’s in biology. Thomas
-               Ouldridge and Pieter Rein ten Wolde worked out the basic costs of making a copy
-               of a molecule that stays matched to its template after the two separate, and of
-               destroying one. A companion paper, with Christopher Govern, does the same kind of
-               accounting for how a cell reads out its own sensors, which is a measurement in all
-               but name. The copy that has to stay is the one that pays. Then Jenny Poulton, with
-               ten Wolde and Ouldridge, found the sharp form: in their simple models, when a copy
-               grows with the weakest possible push, its advantage over random copying, and the
-               efficiency of storing that information, both vanish. Pushing harder, with chemical
-               work, makes copies that stay matched after the two let go. That’s finding out against
-               keeping, in chemistry, with the cost attached, and biology had the distinction before
-               I did. Theirs is a correlation between molecules, with heat in it. Mine is a reading in
-               a model of computation, with no temperature anywhere.
-                   There are two more neighbors. Suppose a machine guesses an answer from
-               examples. After each guess it adjusts the strengths of the connections between
-               its parts, so the next guess can change. That’s the kind of learner called a neural
-               network. Sebastian Goldt and Udo Seifert studied a physical model of one. In
-               their model the entropy produced as those connections change limits how much the
-                                                              6.11 What the toll is for, said at last   101
+               6.9 Who gets charged is partly bookkeeping
+               The physicists had this freedom on the books before me. Paul Fahn in 1996, doing
+               the accounting of Szilard’s one-molecule engine step by step, argued that whether
+               you charge the looking step or the wiping step is partly a choice of how you keep
+               the books, and that the total is what’s fixed. Takahiro Sagawa and Masahito Ueda in
+               2009 worked out a bound on that total, with the split depending on the memory. So
+               “a price list could charge MEASURE instead” is a known freedom, not a loophole I
+               found.
+                  The other side is alive too. Ruth Kastner argues that Brillouin was essentially
+               right after all: put the real physics of measuring back in, and it’s the measuring that
+               pays and stops the demon, and Bennett’s free copy fails as physics. And John Norton
+               argues that at the scale of molecules, jiggling from heat keeps any process that’s
+               supposed to be perfectly reversible from ever finishing, and finishing it costs more
+               than Landauer’s amount. If either of them is right, a real demon’s look has a cost
+               after all.
+                  What’s on the page here survives that, because it’s about price lists: a price list
+               that follows Bennett’s rule isn’t forced to charge the copy, whatever a real device
+               spends. What wouldn’t survive is the physics I’ve been hanging on it, that a real
+               demon can look for free. If Norton is right, the line between looking and keeping
+               keeps its counting and loses its physics.
+                  And in 2010 a group in Tokyo, Shoichi Toyabe and four colleagues, ran a real
+               demon: a tiny particle walked up a staircase by feedback on what a camera saw.
+               The energy it gained was paid for by the information the camera took, and nothing
+               was violated. The demon is real, it works, and it pays. Where it pays is the part that
+               took a century.
 
 
-learner can learn. Their learner isn’t copying onto a blank page; it’s a driven, noisy
-physical system, and that’s what they price. And from statistics, Aurélien Garivier
-and two coauthors compared strategies that explore for a while and then commit to
-one choice against strategies that keep adjusting as they go. In their setting, over a
-long run, the best strategies that commit lose about twice as much reward as the
-best ones that keep adjusting. That’s the closest published sentence I’ve found to
-“committing costs something” with a number on it. It’s lost reward, though, not a
-count on a ledger, so it’s a cousin, not a twin.
+               6.10 Somebody got there first, goddamn it
+               I’d been sitting on this idea, that making a result stay so it can’t be handed back is
+               what pays, and finding out only borrows, and I thought: this one’s mine. Then I
+               found Carlo Rovelli’s 2024 paper, “The Thermodynamic Cost of Choosing.” A real
+               physicist, with a real paper, saying that making a choice that sticks gives off at least
+               the heat Landauer charges for erasing a bit. He even quotes a German saying, Wahl
+               ist Leiden, to choose is to suffer, and at that point what are you going to do but
+               laugh.
+                   It pissed me off. It’s hard to have an original thought in this world. But it didn’t
+               last long, because once I actually looked, his was a sentence on the surface, and the
+               machinery under it was different.
+                                                         6.10 Somebody got there first, goddamn it   101
 
 
-6.11 What the toll is for, said at last
+    On its face he contradicts Bennett. Bennett says measuring doesn’t have to cost;
+Rovelli says any measurement costs. So look at what Rovelli calls a choice. A coin
+in the air hasn’t chosen anything; it has to hit the ground and stop. And then the
+sentence I’d put on my wall: “stabilization must be irreversible, otherwise it is not
+stabilization.” Bennett’s free look is one that can still be undone, which is why it’s
+free. Rovelli’s choice is one that’s been made to stay, which is why it costs. That puts
+them on opposite sides of the same line: looking, which borrows, on Bennett’s side,
+and keeping, which pays, on Rovelli’s.
+    That reading is mine, and I owe you exactly how much of it. Push on it with his
+paper open and it gives in four places. He saves the word “choice” for an outcome
+that’s stable and not predictable, and rules out a thermostat because it runs on a
+predictable mechanism; the settling move in this book is fixed in advance by a rule,
+so by his own definition his result doesn’t cover it.
+    His choice is one possibility branching into two, which he calls, in a sense, the
+inverse of erasing; the toll comes from two arrows meeting, the opposite shape. His
+stability lasts a while, not forever; mine is forever, by definition.
+    And he doesn’t stand beside Bennett at all: he holds that any measurement costs,
+credits that to the philosopher Hans Reichenbach, and doesn’t cite Bennett.
+    So what Rovelli and I share is a sentence: a choice that sticks costs something.
+Follow it through and his coin hitting the ground, a fact nobody could predict, sits
+closer to looking than to keeping. I still think it’s the same instinct. You’ve got
+everything you need to disagree.
+    And on copying, the nearest physics isn’t Rovelli’s. It’s in biology. Thomas
+Ouldridge and Pieter Rein ten Wolde worked out the basic costs of making a copy
+of a molecule that stays matched to its template after the two separate, and of
+destroying one. A companion paper, with Christopher Govern, does the same kind of
+accounting for how a cell reads out its own sensors, which is a measurement in all
+but name. The copy that has to stay is the one that pays. Then Jenny Poulton, with
+ten Wolde and Ouldridge, found the sharp form: in their simple models, when a copy
+grows with the weakest possible push, its advantage over random copying, and the
+efficiency of storing that information, both vanish. Pushing harder, with chemical
+work, makes copies that stay matched after the two let go. That’s finding out against
+keeping, in chemistry, with the cost attached, and biology had the distinction before
+I did. Theirs is a correlation between molecules, with heat in it. Mine is a reading in
+a model of computation, with no temperature anywhere.
+    There are two more neighbors. Suppose a machine guesses an answer from
+examples. After each guess it adjusts the strengths of the connections between
+its parts, so the next guess can change. That’s the kind of learner called a neural
+network. Sebastian Goldt and Udo Seifert studied a physical model of one. In
+their model the entropy produced as those connections change limits how much the
+102   6 Looking isn’t keeping
 
-Now I can say exactly what the toll charges. Not looking. Not copying. Not finding
-out. A look can be done with no arrows meeting, on a price list that charges nothing
-for it; the demon is a machine where that happens. Looking uses up a blank page,
-and while the original is still there, the page can be handed back. What gets charged
-is the one thing chapter two showed can’t be done on a finite machine without two
-arrows meeting: settling something so it stays, a record nothing hands back.
-    That’s what “No Free Insight,” the name I gave the toll before I understood it,
-really covers, and I don’t want the name doing work it hasn’t earned. Insight in the
-sense of finding out can come free; it borrows a page. The insight the toll prices is
-the kind made to stay. Whether that narrower thing deserves the name is fair to
-argue about. I kept the name because it’s the question I started with, and because
-narrowing it down is the finding.
-    One more thing this tells you, for later. A later chapter counts what it takes to
-narrow a list of candidates down to a shorter one, and puts a cost on it. Narrowing
-alone doesn’t force anybody to pay anything; the demon just narrowed two candi-
-dates to one for free. So wherever this book puts a price on narrowing, the payment
-goes in as an assumption, out in the open, and I’ll keep calling it one.
-PA RT I I
+
+               learner can learn. Their learner isn’t copying onto a blank page; it’s a driven, noisy
+               physical system, and that’s what they price. And from statistics, Aurélien Garivier
+               and two coauthors compared strategies that explore for a while and then commit to
+               one choice against strategies that keep adjusting as they go. In their setting, over a
+               long run, the best strategies that commit lose about twice as much reward as the
+               best ones that keep adjusting. That’s the closest published sentence I’ve found to
+               “committing costs something” with a number on it. It’s lost reward, though, not a
+               count on a ledger, so it’s a cousin, not a twin.
+
+
+               6.11 What the toll is for, said at last
+
+               Now I can say exactly what the toll charges. Not looking. Not copying. Not finding
+               out. A look can be done with no arrows meeting, on a price list that charges nothing
+               for it; the demon is a machine where that happens. Looking uses up a blank page,
+               and while the original is still there, the page can be handed back. What gets charged
+               is the one thing chapter two showed can’t be done on a finite machine without two
+               arrows meeting: settling something so it stays, a record nothing hands back.
+                   That’s what “No Free Insight,” the name I gave the toll before I understood it,
+               really covers, and I don’t want the name doing work it hasn’t earned. Insight in the
+               sense of finding out can come free; it borrows a page. The insight the toll prices is
+               the kind made to stay. Whether that narrower thing deserves the name is fair to
+               argue about. I kept the name because it’s the question I started with, and because
+               narrowing it down is the finding.
+                   One more thing this tells you, for later. A later chapter counts what it takes to
+               narrow a list of candidates down to a shorter one, and puts a cost on it. Narrowing
+               alone doesn’t force anybody to pay anything; the demon just narrowed two candi-
+               dates to one for free. So wherever this book puts a price on narrowing, the payment
+               goes in as an assumption, out in the open, and I’ll keep calling it one.
+PA RT I I
 
 
 
@@ -15182,8 +15220,9 @@ the record first rises from NO to a lasting YES, the whole has to be somewhere n
                Theses below, asks less than this on finitely many states.
                    Finitely many states in a real device. That a real device can only tell apart finitely
                many states in any bounded space, so its fresh paper runs out. Chapter three names
-               it, and chapter twenty-one says why Bekenstein’s bound doesn’t hand you the list.
-               Nobody has measured where that ceiling is.
+               it, and chapter twenty-one says why Bekenstein’s bound doesn’t hand you the list. A
+               finite ceiling in a physical region is an assumption here. Counting the drawn dots
+               does not measure one.
                    Landauer’s principle: in a memory whose states are alike apart from their labels,
                lowering uncertainty about its state by a bit hands at least kT ln 2 of heat to the
                surroundings, on average. It has critics, and chapter twenty names them. Every
@@ -15211,7 +15250,6 @@ the record first rises from NO to a lasting YES, the whole has to be somewhere n
 
 
                B.7 Theses
-
                A thesis ties a definition to the world, and no argument can settle one. The book
                has two, stated as theses where they’re made.
                   The pointer thesis: the established record is the event that gets copied and relied

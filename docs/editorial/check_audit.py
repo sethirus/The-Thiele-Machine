@@ -72,6 +72,7 @@ def main():
         expected.extend((str(page), str(i), line) for i, line in enumerate(lines, 1))
 
     counts = Counter()
+    first_pending = None
     with (DIRECTORY / "line-audit.tsv").open(newline="") as file:
         rows = csv.DictReader(file, delimiter="\t")
         for row, anchor in zip(rows, expected, strict=True):
@@ -85,6 +86,8 @@ def main():
                 raise ValueError(f"Reading note and decision disagree at {key[:2]}")
             if bool(row["revision"]) != (decision in {"revise", "remove"}):
                 raise ValueError(f"Revision note and decision disagree at {key[:2]}")
+            if decision == "pending" and first_pending is None:
+                first_pending = key[:2]
             counts[decision] += 1
     total = counts.total()
     print(f"{total - counts['pending']:,} of {total:,} original lines have decisions.")
@@ -92,7 +95,10 @@ def main():
         print(f"{key:>8}  {counts[key]:,}")
     page_count = len(original.removesuffix("\f").split("\f"))
     print(f"{check_visuals(page_count):,} of {page_count:,} original pages have visual observations.")
-    print(f"{check_revised_lines():,} lines have separate typeset rereadings.")
+    print(f"{check_revised_lines():,} typeset rereadings are recorded across the cited editions.")
+    if first_pending:
+        page, line = first_pending
+        print(f"Next original line awaiting a decision: page {page}, line {line}.")
 
 
 if __name__ == "__main__":

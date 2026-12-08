@@ -1571,181 +1571,181 @@ page	line	decision	reading	revision	original
 58	37	retain	The next question asks which moves are charged by every compatible list.		And there’s an exact way to say which moves Bennett’s rule charges no matter
 58	38	retain	The universal quantifier over admissible price lists is the substance of the characterization.		what the rest of the price list looks like. A move where two arrows meet gets charged
 58	39	retain	The definition proves one direction; the converse is checked on the following page by constructing a price list.		by every price list that follows the rule; that’s what the rule says. A move where they
-59	1	pending			3.4 The third door: don’t charge for it   59
-59	2	pending			never meet doesn’t have to be: price that one move at zero and every other move at
-59	3	pending			one, and the rule is still followed. So the moves the rule forces you to charge are
-59	4	pending			exactly the moves where two arrows meet. That one holds on any machine, finite or
-59	5	pending			not.
-59	6	pending			3.4 The third door: don’t charge for it
-59	7	pending			Take a sheet of paper. It’s either blank or stamped. One move: stamp it. Blank goes
-59	8	pending			to stamped, and stamped stays stamped.
-59	9	pending			Check the conditions. Two states, so the chairs run out. Stamped stays stamped.
-59	10	pending			Blank goes to stamped, so something settles. And draw the arrows: blank goes to
-59	11	pending			stamped, stamped goes to stamped. Two arrows meet. Everything the chairs needed
-59	12	pending			is here.
-59	13	pending			Now set the price of the stamp to zero.
-59	14	pending			Nothing in counting stops you. The stamp merges two states, and you just
-59	15	pending			decided merges are free. The answer settled, and the bill says zero.
-59	16	pending			Price the stamp at one instead, and every condition holds at once, so the three
-59	17	pending			can live together. That stamp at one is the smallest Thiele machine there is, and it
-59	18	pending			gets its own chapter. But the third door asks whether they have to live together, and
-59	19	pending			counting can’t say so. The only thing that could close this door is a claim about the
-59	20	pending			world, one that makes two arrows meeting really cost something, out there, in a
-59	21	pending			real device.
-59	22	pending			One such claim is what I took as given in chapter zero, that nothing is ever lost.
-59	23	pending			Grant it, and counting shows a merge must cost room outside the device, unless
-59	24	pending			the outside already held what was merged. Rolf Landauer’s claim, from 1961, goes
-59	25	pending			further: that forgetting gives off heat, into something warm around the device.
-59	26	pending			It’s measured for a few devices and argued over for everything else, and it gets its
-59	27	pending			own chapter, with the people who doubt it named. I’ll say one thing about it now,
-59	28	pending			because it matters here. Bennett’s rule as I wrote it charges every move where two
-59	29	pending			arrows meet, whether or not you already knew which state you were in. Landauer’s
-59	30	pending			heat, as that chapter will show, is only owed for what you didn’t know, for a given
-59	31	pending			preparation, though a device built to work on every input still pays on its worst one;
-59	32	pending			and the room is only owed for what the outside didn’t already hold. The rule I’m
-59	33	pending			using is the worst case on purpose: a move that has to work whatever it’s handed
-59	34	pending			pays for the worst it could do.
-59	35	pending			So that’s where the toll stands. Accept finite chairs, done stays done, and a price
-59	36	pending			on two arrows meeting, and the toll isn’t a choice; it’s what the three say together.
-59	37	pending			Each of the three is a choice, and I’ve shown you a machine walking out through
-59	38	pending			each door. The physics that would close the third door is a premise, and I’ll always
-59	39	pending			call it one.
-60	1	pending			60   3 Why charge for it
-60	2	pending			3.5 How much
-60	3	pending			The toll says at least one. Counting can say more, if you let it.
-60	4	pending			Take four cards and write A, B, C and DONE on them. Pick one without showing
-60	5	pending			me. Now cover its face with a label that says DONE. Whatever you picked, the face
-60	6	pending			now says DONE. Before the label, how many yes-or-no questions would it take me
-60	7	pending			to find out which card you had? Two: “Is it A or B?” and then one more. After the
-60	8	pending			label, I don’t need to ask anything, because there’s only one thing the face can say.
-60	9	pending			Two questions’ worth of difference got squeezed out.
-60	10	pending			That’s four states landing on one. Each question you no longer need halves the
-60	11	pending			number of places you could have been: four to two, two to one. Two halvings.
-60	12	pending			If you’re willing to go one step further than Bennett’s rule, and say each unit of
-60	13	pending			cost pays for at most one halving, then that move costs at least two. And two is
-60	14	pending			enough. In general: if m states were already done and the move settles k more, all
-60	15	pending			m + k of them land on the m done ones, and the move has to pay at least as many
-60	16	pending			halvings as it takes to get from m + k down to m. One newcomer next to one done
-60	17	pending			state is one halving: the toll again.
-60	18	pending			(The label can be peeled off, so the cards only show the squeeze on what the
-60	19	pending			face says. Whether anything physical got erased is a different question, for the heat
-60	20	pending			chapter.)
-60	21	pending			There’s a plainer way to say what the halving rule asks for. Look at one move
-60	22	pending			and find the place where the most arrows land. Call that its worst pile-up. A cost of
-60	23	pending			one allows piles of two. A cost of two allows piles of four. A pile of three already
-60	24	pending			needs two. That’s why the m + k states in the done room had to pay at least that
-60	25	pending			much: spread m + k arrows across m chairs as evenly as you like, and the fullest
-60	26	pending			chair still gets at least (m + k) / m of them. So the rule asks every move to pay for
-60	27	pending			the worst it could ever do, whichever state it’s actually handed.
-60	28	pending			Suppose you have to build one box that works every time. Would you size it for
-60	29	pending			a lucky input or for the input that leaves you most to account for? Philippe Faist and
-60	30	pending			three coauthors asked how much physical work you must allow when the step must
-60	31	pending			succeed on every input. In their setting the same count of the biggest pile enters the
-60	32	pending			answer. Take two switches. Light a lamp only when both are up. This rule is called
-60	33	pending			AND. See the lamp dark and three starts still fit: both down, just the left up, just
-60	34	pending			the right up. One yes-or-no question can name only two starts. Two questions have
-60	35	pending			room for all three. That’s why the bill, in whole units, comes to two. My rule counts
-60	36	pending			the same thing in units of cost. Joules don’t come into it. And when nothing is ever
-60	37	pending			lost, that count, rounded up to whole units, is also the fewest binary digits of room
-60	38	pending			the rest of the world has to add to carry the move whatever it’s handed. That part is
-60	39	pending			counted, not chosen. Dmitri Maslov and Gerhard Dueck counted it in 2004, as the
-60	40	pending			fewest extra outputs a circuit that loses nothing needs to compute the move.
-61	1	pending			3.6 Found, assumed, chosen   61
-61	2	pending			You can also count the whole run this way. Write N different starting states on
-61	3	pending			cards. Run each card through the rule once, and stack the cards that land on the
-61	4	pending			same state into one pile. Do it again with the piles. Each tick, count how many
-61	5	pending			different states you’re down to. The drops add up exactly: what you started with
-61	6	pending			equals everything lost along the way plus what’s left at the end. If you end up with
-61	7	pending			fewer than you started with, some tick had two arrows meet. Turn the cards over
-61	8	pending			first, though. Two runs can show the same answer on the front and still be different
-61	9	pending			underneath, and those are different states.
-61	10	pending			When the heat chapter writes k B T, the T means temperature. The little B stands
-61	11	pending			for Boltzmann. What does his number have to do with our four cards?
-61	12	pending			Boltzmann’s grave in Vienna has S = k log W carved on it. W counts how many
-61	13	pending			ways the parts could be arranged. The logarithm turns that count into a measure of
-61	14	pending			uncertainty. The idea is his. The constant and the equation written that way came
-61	15	pending			from Max Planck around 1900. In his Nobel lecture in 1920 Planck said the constant
-61	16	pending			“is frequently termed Boltzmann’s constant, although to the best of my knowledge
-61	17	pending			Boltzmann himself never introduced it.”
-61	18	pending			Take away the constant and the cards give you the count you started with. Two
-61	19	pending			fair yes-or-no questions settle which of four cards you held. To go from one bit of
-61	20	pending			uncertainty to a quantity of heat you need a physical rule, a temperature, and an
-61	21	pending			exchange rate. Chapter twenty works out where the factor k B T ln 2 enters and what
-61	22	pending			happens when the cards have unequal chances. Whether a device pays that bill is a
-61	23	pending			question about the world.
-61	24	pending			3.6 Found, assumed, chosen
-61	25	pending			That’s the place to sort everything so far into three piles, because the rest of the
-61	26	pending			book depends on where each thing falls.
-61	27	pending			I see it like this. I didn’t invent a machine. I found one. That walks straight into
-61	28	pending			one of the oldest fights in mathematics, so here’s a short trip into it. G. H. Hardy,
-61	29	pending			the Cambridge number theorist who wrote A Mathematician’s Apology in 1940,
-61	30	pending			came down on the found side about as hard as anyone ever has. He wrote that
-61	31	pending			mathematical reality lies outside the people who study it, and the theorems they like
-61	32	pending			to call their creations are really notes on what they saw. The German mathematician
-61	33	pending			Leopold Kronecker supposedly split the difference: God made the whole numbers,
-61	34	pending			and everything else is the work of people. Supposedly, because lean on that line
-61	35	pending			and it gets thin fast. It comes down through Heinrich Weber, in a memorial piece
-61	36	pending			written after Kronecker died, pointing back to a lecture from 1886, and that’s the
-61	37	pending			only source I could find anybody citing. It’s a great line with one witness.
-61	38	pending			None of that settles whether I found the Thiele Machine or made it up, and a
-61	39	pending			proof wouldn’t settle it either. So it’s a conviction, and I’ll call it one. What it changes
-62	1	pending			62   3 Why charge for it
-62	2	pending			is how I hold the thing: like something that was already there, which means I can
-62	3	pending			be wrong about its shape and the shape won’t care. And “found” only covers what
-62	4	pending			counting forced. Here are the three piles.
-62	5	pending			Found: what counting forces on any machine.
-62	6	pending			Follow the arrows until the first time you come back to a dot. If that’s the start,
-62	7	pending			you’ve drawn a loop. If it’s another dot, trace both arrows that brought you there:
-62	8	pending			two different dots sent you to one. If there’s no first repeat, every dot on your walk
-62	9	pending			is new. You drew that in chapter one.
-62	10	pending			A run that settles something and keeps it can’t circle back to its start, so it has
-62	11	pending			two arrows meet or takes fresh states forever. When only finitely many states are
-62	12	pending			done, the move that settles it has two arrows meet. You sat people in chairs for that.
-62	13	pending			A machine that stops, with no next state, slips past all of it, and gets caught the
-62	14	pending			moment you say what it does on the next tick.
-62	15	pending			If nothing is ever lost, counting forces more. When two arrows meet in the
-62	16	pending			machine, the road the merge lets go of is kept outside the machine, and carrying a
-62	17	pending			move whatever it’s handed takes an outside that grows by a factor of at least the
-62	18	pending			move’s worst pile-up. With only finitely many ways for the whole of everything to
-62	19	pending			be, nothing settles at all. And when a finite machine settles something and keeps it,
-62	20	pending			the whole of everything is somewhere new on every tick, so no finite outside will do.
-62	21	pending			You worked most of that out with the point in chapter zero.
-62	22	pending			Assumed: what the found pile is taken to stand on in the world.
-62	23	pending			That nothing is ever lost: no two ways the whole of everything can be ever land
-62	24	pending			on one. It’s what I took as given in chapter zero, and chapter twenty says what
-62	25	pending			physics says about it.
-62	26	pending			That the device can give heat to its surroundings. Picture a memory chip warming
-62	27	pending			the water around it by a tiny amount. The water plays the part called a heat bath.
-62	28	pending			Let the water settle at one temperature above absolute zero. Its molecules still move
-62	29	pending			about, but the chances of finding them at different energies have settled. That’s
-62	30	pending			thermal equilibrium. For the argument the bath starts that way, and its starting state
-62	31	pending			carries no clue about which state the chip was in. Whatever runs the step starts
-62	32	pending			separate from chip and bath and has to end separate and back where it began. Grant
-62	33	pending			that and the one before it, and chapter twenty shows that two arrows meeting gives
-62	34	pending			off heat, when the device really could have been in either state and the two are alike
-62	35	pending			apart from their labels. That’s Landauer’s principle, and its critics are named in that
-62	36	pending			chapter.
-62	37	pending			That a real device can only tell apart finitely many states in any bounded space,
-62	38	pending			so its fresh paper runs out. Nobody has measured where that ceiling is.
-62	39	pending			That the machine starts clean: if done means “this happened,” that’s only because
-62	40	pending			it started at not done. That start is put in by hand.
-62	41	pending			Chosen: what I add, each of which could have gone another way.
-63	1	pending			3.6 Found, assumed, chosen   63
-63	2	pending			To put the price inside the step, as part of what a step is.
-63	3	pending			That done stays done. That’s in the definition because I put it there.
-63	4	pending			I put at least one on the move that settles something. With finite chairs and done
-63	5	pending			staying done, a price on two arrows meeting gives me that much. Bennett would
-63	6	pending			also charge a meeting that settles nothing. Where nothing is ever lost, even that
-63	7	pending			meeting needs room outside to take whatever input it’s handed.
-63	8	pending			Try the stamp. No landing place has more than two arrows coming in. Every
-63	9	pending			move where arrows meet can settle something. On any finite machine with those
-63	10	pending			two properties, write the cheapest price beside each move three ways: by my toll,
-63	11	pending			by Bennett’s rule, and by the outside room the move needs in binary digits. You get
-63	12	pending			the same list each time. One on the settling moves, zero on the rest.
-63	13	pending			Which thing gets to count as settling, and what the price list charges. Nothing
-63	14	pending			I’ve shown you forces either one.
-63	15	pending			Everything after this chapter is built on those three piles, and I’ll keep saying
-63	16	pending			which pile each piece comes from.
+59	1	retain	The header locates the zero-price stamp experiment which follows the previous result.		3.4 The third door: don’t charge for it   59
+59	2	retain	Assigning zero to the particular injective move and one to every other move constructs the required list.		never meet doesn’t have to be: price that one move at zero and every other move at
+59	3	retain	Explicitly building one such list establishes that not all compliant lists charge this move.		one, and the rule is still followed. So the moves the rule forces you to charge are
+59	4	retain	Characterizing mandatory charges by shared destinations needs no assumption of finitely many states.		exactly the moves where two arrows meet. That one holds on any machine, finite or
+59	5	retain	The sentence ending across the line correctly extends that price-list result to infinite models.		not.
+59	6	retain	The third door changes the price while leaving the state diagram available to inspect.		3.4 The third door: don’t charge for it
+59	7	retain	Blank and stamped are two observable paper states and STAMP is one instruction.		Take a sheet of paper. It’s either blank or stamped. One move: stamp it. Blank goes
+59	8	retain	Both possible inputs to STAMP now have a specified successor.		to stamped, and stamped stays stamped.
+59	9	retain	Finite state space and permanence still hold in this counterexample.		Check the conditions. Two states, so the chairs run out. Stamped stays stamped.
+59	10	retain	The move from blank to stamped witnesses a new permanent answer.		Blank goes to stamped, so something settles. And draw the arrows: blank goes to
+59	11	retain	The move from stamped to stamped supplies the second arrow entering the same state.		stamped, stamped goes to stamped. Two arrows meet. Everything the chairs needed
+59	12	retain	The finite-chair counting result survives even when charging for a merge is optional.		is here.
+59	13	retain	Choosing zero is a single explicit intervention the reader can make independently of the arrows.		Now set the price of the stamp to zero.
+59	14	retain	No property of two convergent arrows fixes a numerical price without a pricing premise.		Nothing in counting stops you. The stamp merges two states, and you just
+59	15	retain	The bill on the chosen zero-price list agrees with the reader's pencil mark.		decided merges are free. The answer settled, and the bill says zero.
+59	16	retain	Changing the price alone to one gives a useful control on the experiment.		Price the stamp at one instead, and every condition holds at once, so the three
+59	17	revise	“Smallest” needs a specific quantity and the reason one fewer would fail.	Count two states and one instruction; newly different answers cannot both occur in a one-state machine.	can live together. That stamp at one is the smallest Thiele machine there is, and it
+59	18	revise	“Gets its own chapter” defers the explanation of minimality after the reader has already been asked to accept it.	Give the two-state reason beside the stamp diagram's two possible answers.	gets its own chapter. But the third door asks whether they have to live together, and
+59	19	revise	“The only thing that could close this door” conflates choosing a formal constraint with establishing that nature enforces a physical cost.	Ask separately what distinction would have to survive if a physical step were lossless.	counting can’t say so. The only thing that could close this door is a claim about the
+59	20	revise	“Really cost something” leaves room, arithmetic toll and heat interchangeable.	First compare complete joint finishes of the sheet and its surroundings.	world, one that makes two arrows meeting really cost something, out there, in a
+59	21	retain	A physical device and its preparation are independent ingredients in the heat claim.		real device.
+59	22	retain	Whole-state losslessness is an explicit assumption introduced in the opening chapter.		One such claim is what I took as given in chapter zero, that nothing is ever lost.
+59	23	revise	Room outside only follows for distinct allowed initial preparations of the whole system.	Start blank and stamped trials with identical surroundings and compare their final whole states.	Grant it, and counting shows a merge must cost room outside the device, unless
+59	24	retain	If the outside already carries the relevant distinction it can keep that record.		the outside already held what was merged. Rolf Landauer’s claim, from 1961, goes
+59	25	revise	“Forgetting gives off heat” reads as a mandatory measured pulse from every use of a stamp.	Give the specific fair-bit reset example with a thermal environment and an average lower bound under stated conditions.	further: that forgetting gives off heat, into something warm around the device.
+59	26	revise	“A few devices” estimates an unspecified body of experiments without helping the reader understand the bound.	Describe the input preparation and distinguish it from a known-zero preparation.	It’s measured for a few devices and argued over for everything else, and it gets its
+59	27	retain	The later heat chapter can supply full physical conditions while this page states the relevant distinction.		own chapter, with the people who doubt it named. I’ll say one thing about it now,
+59	28	revise	“Bennett’s rule as I wrote it” can obscure who chose the per-instruction toll.	Refer to Devon’s one fixed price on the stamp.	because it matters here. Bennett’s rule as I wrote it charges every move where two
+59	29	retain	Exactly the same instruction can be applied to a known stamped sheet or an unknown one.		arrows meet, whether or not you already knew which state you were in. Landauer’s
+59	30	revise	“Only owed for what you didn’t know” makes personal knowledge seem able to change the amount of heat.	Contrast an actual fair preparation with always preparing zero, independently of whether the observer peeked.	heat, as that chapter will show, is only owed for what you didn’t know, for a given
+59	31	revise	Worst-case capability and average physical heat are different quantities that the clause runs together.	Discuss the price-list worst case separately from the fair-bit thermal lower bound.	preparation, though a device built to work on every input still pays on its worst one;
+59	32	retain	Whether the outside already holds a copy matters to how much extra room is needed.		and the room is only owed for what the outside didn’t already hold. The rule I’m
+59	33	retain	The formal price is one number for an instruction which must handle every allowed input.		using is the worst case on purpose: a move that has to work whatever it’s handed
+59	34	retain	The worst pair of possible starts is enough to require the chosen per-instruction toll.		pays for the worst it could do.
+59	35	retain	The conclusion recaps finite done room, permanence and a charge for merging instructions.		So that’s where the toll stands. Accept finite chairs, done stays done, and a price
+59	36	retain	With that pricing granularity the three conditions jointly force a charge on a settling instruction.		on two arrows meeting, and the toll isn’t a choice; it’s what the three say together.
+59	37	retain	Each door tests the necessity of one premise for this general argument.		Each of the three is a choice, and I’ve shown you a machine walking out through
+59	38	retain	Reaching a physical conclusion about heat requires a physical premise in addition to the arrows.		each door. The physics that would close the third door is a premise, and I’ll always
+59	39	retain	The author commits to marking the status of those premises in the physics discussion.		call it one.
+60	1	retain	The running chapter title keeps the question of how much tied to the pricing choice.		60   3 Why charge for it
+60	2	retain	The heading asks for an amount after establishing that a positive toll is forced.		3.5 How much
+60	3	revise	“Counting can say more” needs to flag that a stronger pricing convention is about to be introduced.	Ask whether a two-way merge and a four-way merge should have different charges.	The toll says at least one. Counting can say more, if you let it.
+60	4	retain	Four different printed faces give the first reader a small concrete collection to identify.		Take four cards and write A, B, C and DONE on them. Pick one without showing
+60	5	retain	The DONE label makes all four displayed outputs indistinguishable.		me. Now cover its face with a label that says DONE. Whatever you picked, the face
+60	6	retain	A hidden original card and the new visible face ask two different identification questions.		now says DONE. Before the label, how many yes-or-no questions would it take me
+60	7	revise	“And then one more” leaves half the promised demonstration for the reader to guess.	Give both possible second questions after asking if the card is A or B.	to find out which card you had? Two: “Is it A or B?” and then one more. After the
+60	8	revise	Needing no question to read DONE can sound like learning the original card costs nothing.	Ask separately what the current face says and whether the original can be recovered.	label, I don’t need to ask anything, because there’s only one thing the face can say.
+60	9	retain	Two binary answers’ worth of original distinctions can be obscured by this cover.		Two questions’ worth of difference got squeezed out.
+60	10	revise	“Each question ... halves” sounds true for a useless or unbalanced question too.	Use the balanced A-or-B tree and count possible two-answer patterns explicitly.	That’s four states landing on one. Each question you no longer need halves the
+60	11	retain	Four options can be distinguished with two binary decisions, while one decision distinguishes only two.		number of places you could have been: four to two, two to one. Two halvings.
+60	12	retain	The whole-unit rule is a genuine strengthening of the earlier lower bound of one for any merge.		If you’re willing to go one step further than Bennett’s rule, and say each unit of
+60	13	retain	Two units suffice for four starts because two binary answers can name all four.		cost pays for at most one halving, then that move costs at least two. And two is
+60	14	revise	The symbols m and k arrive before the reader has divided arrivals among multiple chairs.	Try seven arrivals for three seats, then name m and k.	enough. In general: if m states were already done and the move settles k more, all
+60	15	retain	The count includes all old done states and the k distinct starts newly brought inside.		m + k of them land on the m done ones, and the move has to pay at least as many
+60	16	revise	“From m+k down to m” hides why a single instruction must allow room for the busiest destination.	Give the average and explain why some chair has at least that many arrivals.	halvings as it takes to get from m + k down to m. One newcomer next to one done
+60	17	retain	One old done chair plus one newcomer forces one binary distinction.		state is one halving: the toll again.
+60	18	retain	Being able to peel off the card label is central to what the experiment actually establishes.		(The label can be peeled off, so the cards only show the squeeze on what the
+60	19	retain	Only the visible face has been overwritten in this demonstration.		face says. Whether anything physical got erased is a different question, for the heat
+60	20	revise	The parenthesis about physical erasure appears after unrelated notation.	Position the peel-off observation immediately after the reader covers the chosen card.	chapter.)
+60	21	retain	The rule must be tested on the entire mapping made by the chosen move.		There’s a plainer way to say what the halving rule asks for. Look at one move
+60	22	retain	At the most crowded destination the old state is the hardest to recover, so its count sets the lower bound.		and find the place where the most arrows land. Call that its worst pile-up. A cost of
+60	23	retain	One binary unit fits two cases and two units fit four cases.		one allows piles of two. A cost of two allows piles of four. A pile of three already
+60	24	retain	Three equally possible tags require two whole binary digits even if one of the four combinations is unused.		needs two. That’s why the m + k states in the done room had to pay at least that
+60	25	retain	The finite-chair argument is a lower bound even when starts are spread as evenly as possible.		much: spread m + k arrows across m chairs as evenly as you like, and the fullest
+60	26	retain	Dividing the number of starts by the positive number of seats yields a lower bound on the largest crowd.		chair still gets at least (m + k) / m of them. So the rule asks every move to pay for
+60	27	retain	One price must suffice whatever starting state the instruction gets.		the worst it could ever do, whichever state it’s actually handed.
+60	28	retain	Sizing one apparatus for every input explains using the busiest possible finish.		Suppose you have to build one box that works every time. Would you size it for
+60	29	retain	The worst input rather than an average is the design question Faist’s work helps identify.		a lucky input or for the input that leaves you most to account for? Philippe Faist and
+60	30	retain	Physical work has a different unit from the chosen dimensionless charge or the number of stored bits.		three coauthors asked how much physical work you must allow when the step must
+60	31	retain	The comparison is made within the physical researchers' setting and requires its own assumptions.		succeed on every input. In their setting the same count of the biggest pile enters the
+60	32	retain	Lighting the lamp exactly when both switches are up gives an actual two-input AND gate.		answer. Take two switches. Light a lamp only when both are up. This rule is called
+60	33	retain	Both down or precisely one up account for all three dark-lamp starts.		AND. See the lamp dark and three starts still fit: both down, just the left up, just
+60	34	retain	One binary question gives at most two answer strings; two give four.		the right up. One yes-or-no question can name only two starts. Two questions have
+60	35	retain	Two whole binary units are enough for this worst output, including one unused tag.		room for all three. That’s why the bill, in whole units, comes to two. My rule counts
+60	36	revise	“Joules don't come into it” mentions a new unit without saying what would be needed to compute it.	Explain the difference between binary room, list units and physical work for a specified preparation.	the same thing in units of cost. Joules don’t come into it. And when nothing is ever
+60	37	revise	The smallest room requirement needs an explicit initial condition on available extra memory.	Give it the same initial value on every input so there is no pre-held copy.	lost, that count, rounded up to whole units, is also the fewest binary digits of room
+60	38	revise	Both necessity and sufficiency deserve a demonstration the reader can repeat.	Number starts separately within each destination, reusing tags across visibly different outputs.	the rest of the world has to add to carry the move whatever it’s handed. That part is
+60	39	retain	The counted number of extra digits is independent of our freedom to choose a larger abstract price.		counted, not chosen. Dmitri Maslov and Gerhard Dueck counted it in 2004, as the
+60	40	retain	Maslov and Dueck receive credit for counting exactly this kind of extra circuit output.		fewest extra outputs a circuit that loses nothing needs to compute the move.
+61	1	retain	The header refers to the section starting below the entropy example.		3.6 Found, assumed, chosen   61
+61	2	revise	N introduces notation before the reader has actually made piles.	Use the four familiar cards first, each with a distinct complete state.	You can also count the whole run this way. Write N different starting states on
+61	3	retain	Applying a common rule to every card fixes which transitions the reader is comparing.		cards. Run each card through the rule once, and stack the cards that land on the
+61	4	retain	Moving the piles on a second tick shows how previously merged starts stay together under a common rule.		same state into one pile. Do it again with the piles. Each tick, count how many
+61	5	revise	“Drops add up exactly” is an identity the reader deserves to see in numbers.	Work the change from four different destinations to three to one.	different states you’re down to. The drops add up exactly: what you started with
+61	6	retain	A drop of one followed by a drop of two accounts for the three destinations lost from the initial count.		equals everything lost along the way plus what’s left at the end. If you end up with
+61	7	retain	If distinct reachable destinations decrease, two earlier destinations shared a successor.		fewer than you started with, some tick had two arrows meet. Turn the cards over
+61	8	revise	“Turn the cards over” assumes hidden faces were marked without telling the reader what counts as different.	Compare the machines' complete states before stacking and recall the hidden wheel behind 42.	first, though. Two runs can show the same answer on the front and still be different
+61	9	retain	Matching screens do not authorize stacking when the underlying states differ.		underneath, and those are different states.
+61	10	revise	The isolated product kBT appears before the reader needs either factor.	Begin with the four cards and the inscription, then introduce temperature when converting to heat.	When the heat chapter writes k B T, the T means temperature. The little B stands
+61	11	retain	Boltzmann is a person encountered in the gas example; the subscript can now refer to a known name.		for Boltzmann. What does his number have to do with our four cards?
+61	12	retain	The carved inscription is an actual reason for writing the symbols down here.		Boltzmann’s grave in Vienna has S = k log W carved on it. W counts how many
+61	13	revise	W must count microscopic arrangements consistent with one macroscopic appearance.	Specify the spread-out gas in the box and the different molecular arrangements behind it.	ways the parts could be arranged. The logarithm turns that count into a measure of
+61	14	revise	“Measure of uncertainty” leaves the letter S unexplained and tacitly equates two logarithm bases.	Define S as entropy, show the four-card base-two example, and identify the conversion to physical units.	uncertainty. The idea is his. The constant and the equation written that way came
+61	15	retain	Planck gets credit for this form of the equation and the date is supplied.		from Max Planck around 1900. In his Nobel lecture in 1920 Planck said the constant
+61	16	retain	The quoted remark explains why the name on a constant can differ from who introduced it.		“is frequently termed Boltzmann’s constant, although to the best of my knowledge
+61	17	retain	The attribution ends with Planck's qualification about his own knowledge.		Boltzmann himself never introduced it.”
+61	18	revise	Removing the constant alone does not change the natural logarithm into a count in bits.	Explain explicitly that the card count uses base two while the physical expression uses the natural logarithm.	Take away the constant and the cards give you the count you started with. Two
+61	19	retain	Two balanced binary answers distinguish four equiprobable cards.		fair yes-or-no questions settle which of four cards you held. To go from one bit of
+61	20	retain	Computing physical heat needs information beyond how many binary outcomes there are.		uncertainty to a quantity of heat you need a physical rule, a temperature, and an
+61	21	revise	The compact factor needs both the meaning of T and the reason for ln 2 on the page where it appears.	Introduce absolute temperature and the logarithm-base conversion next to the displayed factors.	exchange rate. Chapter twenty works out where the factor k B T ln 2 enters and what
+61	22	retain	Unequal chances of the original bit values can change the thermal lower bound.		happens when the cards have unequal chances. Whether a device pays that bill is a
+61	23	retain	Whether a device releases the predicted heat requires physical premises or observation.		question about the world.
+61	24	retain	The heading distinguishes proof, physical assumptions and chosen definitions.		3.6 Found, assumed, chosen
+61	25	retain	The author's three piles let the reader keep track of what kind of claim is being advanced.		That’s the place to sort everything so far into three piles, because the rest of the
+61	26	retain	Those differences matter in subsequent chapters, especially when a physical model comes back.		book depends on where each thing falls.
+61	27	retain	“I found one” is the author's own conviction, central to the voice and argument.		I see it like this. I didn’t invent a machine. I found one. That walks straight into
+61	28	retain	Hardy appears to put a recognizable version of mathematical discovery on the table.		one of the oldest fights in mathematics, so here’s a short trip into it. G. H. Hardy,
+61	29	retain	Identifying Hardy’s subject, book and date explains the source of his view.		the Cambridge number theorist who wrote A Mathematician’s Apology in 1940,
+61	30	retain	Hardy is presented as a person expressing a position on discovery.		came down on the found side about as hard as anyone ever has. He wrote that
+61	31	retain	The position that mathematical facts exist independently of their discoverers is stated in everyday language.		mathematical reality lies outside the people who study it, and the theorems they like
+61	32	retain	Treating theorems as reports of what someone saw gives a reader a concrete image of Hardy's position.		to call their creations are really notes on what they saw. The German mathematician
+61	33	retain	Kronecker is introduced with a statement attributed to him and a warning about its uncertain provenance.		Leopold Kronecker supposedly split the difference: God made the whole numbers,
+61	34	retain	The contrast between whole numbers and invented constructions is what makes the saying relevant.		and everything else is the work of people. Supposedly, because lean on that line
+61	35	retain	Weber is introduced as the person through whom the saying reaches later readers.		and it gets thin fast. It comes down through Heinrich Weber, in a memorial piece
+61	36	retain	The memorial and the date of the lecture distinguish the remembered episode from a surviving direct quote.		written after Kronecker died, pointing back to a lecture from 1886, and that’s the
+61	37	retain	“A great line with one witness” preserves the author's humor while specifying the evidentiary limit.		only source I could find anybody citing. It’s a great line with one witness.
+61	38	retain	The author explicitly refuses to substitute another person's philosophy for proof of his own claim.		None of that settles whether I found the Thiele Machine or made it up, and a
+61	39	retain	Calling it a conviction distinguishes it from the counting result even as the sentence crosses the turn.		proof wouldn’t settle it either. So it’s a conviction, and I’ll call it one. What it changes
+62	1	retain	The running title keeps the author's philosophical aside in the chapter about choosing a price.		62   3 Why charge for it
+62	2	retain	The author's relationship to the machine is personal and stated as such.		is how I hold the thing: like something that was already there, which means I can
+62	3	retain	“The shape won’t care” makes the author's willingness to be wrong tangible.		be wrong about its shape and the shape won’t care. And “found” only covers what
+62	4	retain	The transition promises an accounting of what follows under which premises.		counting forced. Here are the three piles.
+62	5	revise	“Any machine” is too broad if read to include a stopped state with no successor.	State the fixed complete successor rule as the starting condition of the found pile.	Found: what counting forces on any machine.
+62	6	retain	The reader can distinguish returning to the initial dot from a later first repeat.		Follow the arrows until the first time you come back to a dot. If that’s the start,
+62	7	retain	Two different predecessors can be found by following the listed arrivals at a noninitial repeat.		you’ve drawn a loop. If it’s another dot, trace both arrows that brought you there:
+62	8	retain	A run with no repeated visit uses a new complete state on every tick.		two different dots sent you to one. If there’s no first repeat, every dot on your walk
+62	9	retain	The reference to a drawing the reader performed reinforces an argument already explained in full.		is new. You drew that in chapter one.
+62	10	retain	A change from open to permanently done rules out the cycle back to the initial open state.		A run that settles something and keeps it can’t circle back to its start, so it has
+62	11	retain	The resulting alternatives apply to individual runs; the finite-chair result concerns a whole instruction.		two arrows meet or takes fresh states forever. When only finitely many states are
+62	12	retain	Only the done states have to be finite for the chair argument about an entering instruction.		done, the move that settles it has two arrows meet. You sat people in chairs for that.
+62	13	revise	“Slips past ... gets caught” gives a stopped machine a motive and hides the exact condition it violates.	Compare a rule ending at STOP to a rule with a self-loop at STOP.	A machine that stops, with no next state, slips past all of it, and gets caught the
+62	14	revise	Any next step alone does not guarantee a permanent reading.	Use the previously specified repeated final report to recover the second incoming arrow.	moment you say what it does on the next tick.
+62	15	retain	The joint-state argument is conditional on losslessness of the complete step.		If nothing is ever lost, counting forces more. When two arrows meet in the
+62	16	revise	“The road the merge lets go of” leaves the reader without a test for whether two complete finishes differ.	Start with three possible old machine states and count the corresponding whole starts.	machine, the road the merge lets go of is kept outside the machine, and carrying a
+62	17	revise	The factor of growth requires independent initial settings available at each of those starts.	Allow either of two outside settings with all three machine inputs.	move whatever it’s handed takes an outside that grows by a factor of at least the
+62	18	revise	“Worst pile-up” becomes a number a reader can verify with a three-input example.	Six distinct whole starts finishing with one machine output require six distinguishable outside finishes.	move’s worst pile-up. With only finitely many ways for the whole of everything to
+62	19	revise	“Nothing settles at all” can include states that were already done.	Specify an actually new permanent answer during repeated applications of one lossless rule.	be, nothing settles at all. And when a finite machine settles something and keeps it,
+62	20	retain	If the inner machine has only finitely many states, infinitely many distinct complete states require an unbounded outside.		the whole of everything is somewhere new on every tick, so no finite outside will do.
+62	21	retain	The point and its surroundings have already furnished a concrete example of this counting argument.		You worked most of that out with the point in chapter zero.
+62	22	revise	“Found pile is taken to stand on” inverts the order of premise and conclusion.	Distinguish the conditional proof from assuming physical systems satisfy its premise.	Assumed: what the found pile is taken to stand on in the world.
+62	23	retain	Whole-step losslessness means two distinct complete states never share a successor.		That nothing is ever lost: no two ways the whole of everything can be ever land
+62	24	retain	The opening chapter introduced the condition as a premise and later physics can assess it.		on one. It’s what I took as given in chapter zero, and chapter twenty says what
+62	25	retain	The question of physical applicability is identified where it arises.		physics says about it.
+62	26	retain	The proposed physical example concerns heat exchange between a device and its surroundings.		That the device can give heat to its surroundings. Picture a memory chip warming
+62	27	retain	The warmer water gives “heat bath” a role a reader can picture.		the water around it by a tiny amount. The water plays the part called a heat bath.
+62	28	retain	The bath starts at a positive absolute temperature; its molecules need not stand still.		Let the water settle at one temperature above absolute zero. Its molecules still move
+62	29	retain	Equilibrium here concerns relative chances of different energies, as the words explain.		about, but the chances of finding them at different energies have settled. That’s
+62	30	retain	The energy distribution must be prepared in equilibrium for this particular heat argument.		thermal equilibrium. For the argument the bath starts that way, and its starting state
+62	31	retain	The bath must not already carry a record of which input state the chip received.		carries no clue about which state the chip was in. Whatever runs the step starts
+62	32	retain	Resetting the auxiliary operating apparatus also matters if its state could retain the input.		separate from chip and bath and has to end separate and back where it began. Grant
+62	33	revise	“Two arrows meeting gives off heat” again sounds like a temperature pulse on each use.	Describe a bound on average heat for a particular uncertain-bit reset.	that and the one before it, and chapter twenty shows that two arrows meeting gives
+62	34	retain	The relevant bit preparations are physically alike apart from their different logical labels.		off heat, when the device really could have been in either state and the two are alike
+62	35	retain	Landauer’s principle is identified as a conditional physical statement after its assumptions have been given.		apart from their labels. That’s Landauer’s principle, and its critics are named in that
+62	36	retain	The attribution and discussion of criticisms remain connected to the heat chapter.		chapter.
+62	37	retain	Finite distinguishable states in a bounded region is presented as an assumption about devices.		That a real device can only tell apart finitely many states in any bounded space,
+62	38	revise	“Nobody has measured” is a categorical empirical claim the state count cannot establish.	Say why this book's counting argument supplies no measured ceiling.	so its fresh paper runs out. Nobody has measured where that ceiling is.
+62	39	retain	An initially clear record is required to use the current YES as evidence of something happening on this run.		That the machine starts clean: if done means “this happened,” that’s only because
+62	40	retain	An open initial state is supplied by the setup rather than deduced from the subsequent rule.		it started at not done. That start is put in by hand.
+62	41	revise	“Chosen” appears at the bottom of the page with no example before the turn.	Lead with the reader's ability to choose another reading or price for the same arrows.	Chosen: what I add, each of which could have gone another way.
+63	1	retain	The section header is useful after “chosen” first appears on the preceding page.		3.6 Found, assumed, chosen   63
+63	2	retain	Charging by the instruction rather than by the particular transition is identified as a choice.		To put the price inside the step, as part of what a step is.
+63	3	retain	The permanence of a newly settled reading is deliberately part of this model's definition.		That done stays done. That’s in the definition because I put it there.
+63	4	retain	The author distinguishes his chosen toll from what follows after imposing the further premises.		I put at least one on the move that settles something. With finite chairs and done
+63	5	retain	Finiteness and permanence together force a merge on an instruction that can newly settle.		staying done, a price on two arrows meeting gives me that much. Bennett would
+63	6	revise	“Bennett would also charge” assigns Devon’s abstract pricing convention directly to a physicist.	Call it the price rule borrowed from Bennett and point out that a charged merge can settle nothing.	also charge a meeting that settles nothing. Where nothing is ever lost, even that
+63	7	retain	Keeping the whole evolution lossless requires sufficient outside capacity to accept the possible original inputs.		meeting needs room outside to take whatever input it’s handed.
+63	8	revise	The stamp example begins with two abstract properties instead of showing the three prices being compared.	Price that one stamp by each rule before stating conditions for equality on other machines.	Try the stamp. No landing place has more than two arrows coming in. Every
+63	9	retain	The second condition is that every instruction having a merge is also capable of settling the chosen reading on some input.		move where arrows meet can settle something. On any finite machine with those
+63	10	revise	“Those two properties” alone do not articulate the permanent-reading condition used in the proof.	Explicitly require a finite machine whose done reading stays done.	two properties, write the cheapest price beside each move three ways: by my toll,
+63	11	revise	The three lists are named but agreement is asserted without enough argument at the point of use.	Use the chairs in one direction, the second condition for the converse, and count spare tags for the binary capacity.	by Bennett’s rule, and by the outside room the move needs in binary digits. You get
+63	12	retain	The comparison concerns the smallest admissible prices, one when settlement is possible and zero otherwise.		the same list each time. One on the settling moves, zero on the rest.
+63	13	revise	The freedom to choose a reading or impose a higher price deserves a complete sentence rather than a fragment.	Name both choices after proving identical minima for a specified reading.	Which thing gets to count as settling, and what the price list charges. Nothing
+63	14	revise	“Nothing ... forces either one” obscures the just-proved restrictions once choices have been made.	Distinguish choosing which reading to use and whether to use the cheapest admissible list.	I’ve shown you forces either one.
+63	15	retain	The ending commits future chapters to identifying the source of each premise.		Everything after this chapter is built on those three piles, and I’ll keep saying
+63	16	retain	The three-pile metaphor refers to the concrete distinctions the chapter has just demonstrated.		which pile each piece comes from.
 64	1	pending			CHAPTER 4
 64	2	pending			The smallest one
 64	3	pending			Press a seal into wet clay. Somebody else can come along tomorrow and see where

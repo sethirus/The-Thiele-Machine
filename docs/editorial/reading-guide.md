@@ -12,6 +12,14 @@ Work the example. Check its starting conditions, units, available observations, 
 
 Look at the actual page. Read every label, arrow, caption, table heading, footnote, and continuation. Check the direction, scale, and sequence against the prose. If a drawing makes an impossible action look possible, redraw it. Inspect the revised page afterward.
 
+## What the voice sounds like on the page
+
+Devon can know the name of a thing and still want somebody to show him how it works. Give the reader that same standing. At the first Turing machine, a coin marks the square being read, a pencil does the writing, and a scrap says which rule applies. Someone coming in halfway through can use those three things to take the next turn. That's a better test of the explanation than asking whether the reader remembers the word *head*.
+
+Let a personal memory do its work once. When Devon and his dad watch *The Point!*, let Oblio and Arrow enter in the telling of the film. Introducing the boy, introducing the dog, and then starting the memory over makes the reader sit through the entrance twice. Preserve the real memory, the timing of the joke, and the part that leads back to the question on the paper.
+
+At a hard sentence, finish these two thoughts in the margin: “Up to here the reader has seen …” and “This line lets them find out …”. For a new name, ask what the person was trying to explain. For a new symbol, say what someone could count or measure to give it a value. For an instruction, try handing the experiment to a friend halfway through. If the friend has to guess where the coin was or what was written on the scrap, supply the missing detail on the page.
+
 ## A decision for every line
 
 Use the fixed 611-page edition at commit `0cff0a61f391d6200d3b2c6305b6426f1da09616`, PDF SHA-256 `ca229fe3782d3d782a387a07057cb1e48379a056c391cb70e16be5c067a3a805`. The cover is page 1. Each row in `line-audit.tsv` quotes one nonblank line from the layout-preserving PDF extraction. Its page and line identify it even when the words repeat. Preserve that original wording as edits move the typeset lines. `visual-audit.tsv` records what the eye sees, including words baked into artwork, marks, panels and deliberately blank leaves. Add a separate entry for each image-only label as it is found.
