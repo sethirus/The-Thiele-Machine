@@ -61,10 +61,18 @@ for _ in range(5000):
 
 # ---------------- EIP-1559: last block's gas sets the next base fee ----------------
 def next_base(base, used, target):
-    return base + base * (used - target) // target // 8
+    change = base * abs(used - target) // target // 8
+    if used > target:
+        return base + max(change, 1)
+    return base - change
+
 if next_base(800, 30_000_000, 15_000_000) != 900: fails.append('full block +1/8')
 if next_base(800, 0, 15_000_000) != 700: fails.append('empty block -1/8')
 if next_base(800, 15_000_000, 15_000_000) != 800: fails.append('on target')
+if next_base(80, 99, 100) != 80:
+    fails.append('round the downward change before subtracting')
+if next_base(80, 101, 100) != 81:
+    fails.append('minimum one-unit increase above target')
 
 # ---------------- three observers on one bit vs three bits ----------------
 # one carrier: every observer reads bit 0; the event proliferates with no independence

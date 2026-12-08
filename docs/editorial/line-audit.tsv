@@ -7149,134 +7149,134 @@ page	line	decision	reading	revision	original
 225	14	retain	Recall finalization, storage, measurement, inclusion and proof checking as actual verbs.		time, and they all picked something different: final, committed, measured, logged,
 225	15	retain	Ask whether the machine's moves give a reason for picking a particular event to record.		checked. Is there anything that picks out one event as the one worth recording, or is
 225	16	retain	The closing question leads to the next chapter's choice of box without an external index.		it a free choice every time? That’s the next chapter.
-226	1	pending			CHAPTER 19
-226	2	pending			Which box is worth keeping
-226	3	pending			Put a second cup by the die. Let one cup turn up on a two, the other on a six. Both
-226	4	pending			stay up. Both can have a price. If you had to pick the one people actually build
-226	5	pending			things on, how far would looking at those rules get you?
-226	6	pending			What I have is a thesis, in the same sense the Church-Turing thesis from chapter
-226	7	pending			one is one: a claim tying things I can define to the world, which no proof can settle.
-226	8	pending			The cups, the windows and the counting hold whichever event a system records.
-226	9	pending			What follows is where the idea came from, what exactly it claims, and how you’d
-226	10	pending			catch it being wrong.
-226	11	pending			19.1 A dial and the light off it
-226	12	pending			The shape comes from physics, and I want to tell you exactly where, because I
-226	13	pending			borrowed a word and didn’t get to keep all of it.
-226	14	pending			Look at the needle on a dial. On this reading you see it point to one mark.
-226	15	pending			In quantum mechanics you can write down a state that combines two different
-226	16	pending			positions of that needle. How did you come to see just the one? Physicists still
-226	17	pending			disagree about what happens in a measurement. In 1981 Wojciech Zurek asked a
-226	18	pending			sharper question: of all the ways a measuring device could end up, why does it end
-226	19	pending			up recording one particular kind of quantity, the position of a pointer on a dial, say,
-226	20	pending			and never some blend? His answer, built up over twenty years and summed up in
-226	21	pending			a 2009 paper called “Quantum Darwinism,” is that the environment decides. The
-226	22	pending			air, the light, the table, everything the device touches, keeps interacting with it, and
-226	23	pending			only certain states of the device survive that; those are what he calls the pointer
-226	24	pending			states. More than that, the environment picks them out and then copies them. The
-226	25	pending			light bouncing off a dial carries the dial’s reading to every corner of the room, over
-226	26	pending			and over, so a thousand people can each catch a different scrap of that light and all
-226	27	pending			agree on where the pointer is, without any of them touching the dial. On his view,
-226	28	pending			being objective is being copied like that: a property is objective when many separate
-226	29	pending			pieces of the world each carry it.
-226	30	pending			226
-227	1	pending			19.2 The claim   227
-227	2	pending			each catches a different scrap of the light
-227	3	pending			the dial, and nobody touching it            and every one of them reads the pointer in the same place
-227	4	pending			Cover one person’s view of the dial. The others can still tell you where it points. Which piece did all their
-227	5	pending			different scraps of light come from?
-227	6	pending			If you and I each catch a little of the light, do we necessarily learn the same
-227	7	pending			thing? Fernando Brandão, Marco Piani and Paweł Horodecki worked out how close
-227	8	pending			pieces of the surroundings come to reporting one common measurement. Think of
-227	9	pending			the small pieces of a large environment as scraps of the light in that room. For most
-227	10	pending			of them, what each piece carries can be matched, up to a small error, by measuring
-227	11	pending			the system in one common way and handing each piece the result. The size of that
-227	12	pending			error and the share of exceptions are part of their theorem, and for the pieces to
-227	13	pending			agree on outcomes they also have to carry enough about them. Xiao-Liang Qi and
-227	14	pending			Daniel Ranard later tightened the bound on the exceptions.
-227	15	pending			What I borrowed is the shape. Take a machine together with everything around
-227	16	pending			it that reads, stores and relies on its records. The established record is to that crowd
-227	17	pending			what the pointer reading is to the room: the thing that gets copied everywhere. It’s
-227	18	pending			a good shape, and I think it’s the right hunch. But I’ll be exact about what survived
-227	19	pending			the trip, because my word “copied” does less work than his.
-227	20	pending			19.2 The claim
-227	21	pending			Watch a mark travel. Somebody checked something here and kept the result. Over
-227	22	pending			there somebody else has a copy and takes a step they wouldn’t take without it.
-227	23	pending			Which mark in a running system makes that trip? My claim is that the established
-227	24	pending			record is the one independent parties come to rely on that way. Now try to catch
-227	25	pending			that claim giving the wrong answer.
-227	26	pending			Copying alone can’t be the test. A system run as many copies, like chapter
-227	27	pending			eighteen’s chains, copies everything it holds to every copy, the gas a block used as
-227	28	pending			faithfully as the word final. So rival events get copied too. Reliance doesn’t split
-227	29	pending			them apart either. On Ethereum, since a 2021 change called EIP-1559, the gas the
-228	1	pending			228   19 Which box is worth keeping
-228	2	pending			last block used sets the next block’s base fee, the least a transaction has to pay per
-228	3	pending			unit of gas to get into a block. The aim is a block half full. If the last one came out
-228	4	pending			completely full, the base fee goes up by an eighth, so 800 becomes 900; if it came
-228	5	pending			out empty, it drops by an eighth, to 700. Every copy reads that number and acts on
-228	6	pending			it. That’s an event nobody would call an established record, copied and relied on by
-228	7	pending			parties who didn’t make it.
-228	8	pending			So examples can’t show that only the established record gets copied and relied
-228	9	pending			on. What the thesis has to ask is narrower: whether some kind of reliance, picked
-228	10	pending			out for its own reasons, selects that event, and whether that selection gives a reason
-228	11	pending			to charge for it. Any exact test fixes its readers and their actions in advance. It can
-228	12	pending			test those choices, but it can’t choose the real readers for me.
-228	13	pending			There’s a second handle on the same question, from chapter three. On a finite
-228	14	pending			machine, every move that settles something for good is a move Bennett’s rule
-228	15	pending			charges, and that argument never used the word “check.” So it points at a narrower
-228	16	pending			candidate: the events worth pricing are the ones that write a record no later step
-228	17	pending			can take back. The established record is one of those. As an exact answer, though,
-228	18	pending			that candidate is wrong, because the three cards in chapter three showed a charged
-228	19	pending			move that takes a star back. Whether the records that get copied and relied on are
-228	20	pending			the permanent ones, and whether being copied and relied on picks out anything the
-228	21	pending			merging doesn’t, is what the two handles have to settle between them.
-228	22	pending			I can see two holes in this from here, so you don’t have to find them for me.
-228	23	pending			The first is a missing step. Even if the world copies established records more
-228	24	pending			than any other kind, “copied” doesn’t give you “priced” by itself. Something has to
-228	25	pending			connect them, and the best candidate I have is about incentives: a record that many
-228	26	pending			separate parties copy and lean on is exactly the record worth forging, so it’s the one
-228	27	pending			where a price buys the most protection. Chapter eighteen says which kind: a charge
-228	28	pending			at the write can’t tell a forgery shown to some readers from an honest write, so the
-228	29	pending			price that protects a record like that is a bond taken when the two stories meet, or a
-228	30	pending			counter that never goes back. That’s reasonable, but it’s an assumption. The thesis
-228	31	pending			states the connection as something to test.
-228	32	pending			The second is a circle. If “established record” just meant “the record other people
-228	33	pending			rely on,” then of course it would be the one that gets relied on and copied, and the
-228	34	pending			claim would say nothing. So the event has to be picked out without mentioning
-228	35	pending			reliance, and it is: a box going up for good right after a check of the same claim
-228	36	pending			passed. You can find that in a run without asking who reads it. Whether the world
-228	37	pending			copies that event more than its rivals is then a real question, and it could come out
-228	38	pending			no.
-228	39	pending			Now the word. Fix, for some crowd of readers, a test for whether an event is
-228	40	pending			copied and relied on by parties who didn’t make it. That test has to come from
-228	41	pending			somewhere other than the established record, or the whole thing repeats a definition.
-229	1	pending			19.2 The claim   229
-229	2	pending			Call an event a pointer, after Zurek’s dial, if it passes that test and, on every state the
-229	3	pending			machine can actually reach, every other event that passes holds wherever it does.
-229	4	pending			Picture each event as the set of states where it holds. Then a pointer is a set that
-229	5	pending			passes and, on the reachable states, sits inside every other set that passes. There
-229	6	pending			may not be one. But there can’t be two that disagree. Suppose two sets, A and B,
-229	7	pending			both fit that description. Try to put a dot in A but outside B. B passed the test, so A
-229	8	pending			has to fit inside B. Now try a dot in B but outside A. A passed too. Neither set has a
-229	9	pending			dot the other lacks.
-229	10	pending			T H E S TAT E S T H E M A C H I N E C A N A C T UA L LY R E A C H      the pointer: inside all three
-229	11	pending			an event that passes                             and a third                another that passes
-229	12	pending			Each event drawn as the set of states where it holds. A pointer passes the test and sits inside every other set
-229	13	pending			that passes, so there can’t be two different ones.
-229	14	pending			So here’s the thesis, which I call the pointer thesis. Take record-keeping the way
-229	15	pending			people actually run it, modeled faithfully. Then two things. First, the established
-229	16	pending			record is the pointer: it gets copied and relied on by parties who didn’t make it, and
-229	17	pending			every event that gets copied and relied on that way holds wherever it does. Second,
-229	18	pending			every record the system puts a price on gets copied and relied on by parties who
-229	19	pending			didn’t make it.
-229	20	pending			It’s a thesis and not a theorem because of two words: “faithfully” and “actually
-229	21	pending			run.” Those are what tie the definitions to the world, the way “everything a person
-229	22	pending			could do by following rules” does for Church and Turing, and no definition can do
-229	23	pending			that job. It needs one more thing, separate carriers for the readers, and that one
-229	24	pending			does have an exact meaning. Each reader’s view depends only on its own part of
-229	25	pending			the world, and any two readers’ parts could be set independently of each other.
-229	26	pending			The states the machine actually reaches can still tie those parts together, and that’s
-229	27	pending			where the thesis asks for agreement. Everything else, which systems, which states,
-229	28	pending			which event, which prices, goes in as input.
+226	1	retain	Keep the printed chapter number on the opener about choosing an event.		CHAPTER 19
+226	2	retain	The title asks a real question after seeing five different kinds of records.		Which box is worth keeping
+226	3	retain	Let both cups start down near one die and give each a specific triggering face.		Put a second cup by the die. Let one cup turn up on a two, the other on a six. Both
+226	4	retain	Both stay up and both first raises can cost a penny, keeping those rules deliberately symmetric.		stay up. Both can have a price. If you had to pick the one people actually build
+226	5	revise	“Build things on” is vague about who can pick which cup.	Place a person in another room who may be waiting to start a job.	things on, how far would looking at those rules get you?
+226	6	retain	Retain the connection to the Church–Turing thesis but restate what part was mathematical and what part reaches beyond the rules.		What I have is a thesis, in the same sense the Church-Turing thesis from chapter
+226	7	revise	“No proof can settle” could imply the core formal implications can't be proved.	Explain what we can prove from the tape or cup rules and what requires studying actual use.	one is one: a claim tying things I can define to the world, which no proof can settle.
+226	8	retain	Keep the formal results about the cups applicable whichever record people choose.		The cups, the windows and the counting hold whichever event a system records.
+226	9	retain	Origin, precise content and a possible refutation all matter to this thesis.		What follows is where the idea came from, what exactly it claims, and how you’d
+226	10	retain	Devon wants a claim that could give a wrong answer; let the reader bring a contrary case.		catch it being wrong.
+226	11	retain	The heading identifies the dial and light as the objects to follow.		19.1 A dial and the light off it
+226	12	revise	“The shape comes from physics” asks readers to imagine an unspecified shape.	Begin on the far side of a room facing a lit needle.	The shape comes from physics, and I want to tell you exactly where, because I
+226	13	retain	Preserve the borrowing with its limitations once the reader has experienced the optical example.		borrowed a word and didn’t get to keep all of it.
+226	14	retain	Look at the actual needle occupying one mark and give another reader a place to stand.		Look at the needle on a dial. On this reading you see it point to one mark.
+226	15	retain	Quantum theory can describe a combination of needle positions; avoid reducing that to ignorance about an already fixed position.		In quantum mechanics you can write down a state that combines two different
+226	16	retain	Which outcome is seen is explicitly distinguished from why a particular kind of reading is stable.		positions of that needle. How did you come to see just the one? Physicists still
+226	17	retain	Physicists' disagreement about measurement and Zurek's 1981 question both survive.		disagree about what happens in a measurement. In 1981 Wojciech Zurek asked a
+226	18	retain	Retain his narrower question about the kinds of records an instrument can keep.		sharper question: of all the ways a measuring device could end up, why does it end
+226	19	retain	The position of a dial needle gives an example of the kind of quantity selected.		up recording one particular kind of quantity, the position of a pointer on a dial, say,
+226	20	revise	“Never some blend” implies a general ban the example doesn't establish.	Describe relative stability under interaction with the surroundings.	and never some blend? His answer, built up over twenty years and summed up in
+226	21	retain	Zurek's 2009 Quantum Darwinism paper gets its title and its place in the long development.		a 2009 paper called “Quantum Darwinism,” is that the environment decides. The
+226	22	retain	The environment actually interacts with the instrument; use light as the particular carrier the reader can locate.		air, the light, the table, everything the device touches, keeps interacting with it, and
+226	23	revise	“Only certain states survive” sounds like literal destruction of every other state.	Describe pointer states as particularly stable under those interactions.	only certain states of the device survive that; those are what he calls the pointer
+226	24	retain	Redundant spread of information about a pointer reading supplies the second requirement.		states. More than that, the environment picks them out and then copies them. The
+226	25	retain	Different light from one dial can reach people in different parts of the room.		light bouncing off a dial carries the dial’s reading to every corner of the room, over
+226	26	retain	Other observers receive their own light, so one reader turning away leaves the others' access intact.		and over, so a thousand people can each catch a different scrap of that light and all
+226	27	retain	Agreement need not require anybody touching the instrument; preserve that feature of the optical example.		agree on where the pointer is, without any of them touching the dial. On his view,
+226	28	retain	Attribute this account of objective availability to Zurek rather than declaring a universal definition.		being objective is being copied like that: a property is objective when many separate
+226	29	retain	Each reader's separate fragment carrying information is the reason the comparison is interesting.		pieces of the world each carry it.
+226	30	retain	The opener's centered footer is the original folio and not a dial reading.		226
+227	1	retain	The running head is the next subsection; the dial illustration still belongs to the preceding one.		19.2 The claim   227
+227	2	retain	The label above the eyes identifies distinct pieces of light from the same source.		each catches a different scrap of the light
+227	3	revise	The little dials can look like six extra instruments.	Keep both labels and use the caption to say the small needles show what each reader reports.	the dial, and nobody touching it            and every one of them reads the pointer in the same place
+227	4	retain	Covering just one view is an actual test the reader can perform on the printed drawing.		Cover one person’s view of the dial. The others can still tell you where it points. Which piece did all their
+227	5	revise	“Which piece did ... come from” is ambiguous between the dial and a piece of the light.	Ask what all six observers were looking at.	different scraps of light come from?
+227	6	retain	The shared question is whether two fragments necessarily give identical information.		If you and I each catch a little of the light, do we necessarily learn the same
+227	7	retain	Credit Brandão, Piani and Horodecki for the precise common-measurement result.		thing? Fernando Brandão, Marco Piani and Paweł Horodecki worked out how close
+227	8	retain	The environment fragments describe the output of the studied information-spreading process.		pieces of the surroundings come to reporting one common measurement. Think of
+227	9	retain	The light in the room is an example to picture, not an assertion about every possible fragment.		the small pieces of a large environment as scraps of the light in that room. For most
+227	10	retain	Most fragments, with a bounded discrepancy, are approximated by reports of one measurement.		of them, what each piece carries can be matched, up to a small error, by measuring
+227	11	revise	“Handing each piece the result” might imply that all fragment states are identical.	Separate the common measurement from the different reports prepared for each fragment given its outcome.	the system in one common way and handing each piece the result. The size of that
+227	12	retain	The error and allowable exceptional fraction belong to the quantitative theorem.		error and the share of exceptions are part of their theorem, and for the pieces to
+227	13	retain	Enough information is an additional condition for independent readers to recover an outcome.		agree on outcomes they also have to carry enough about them. Xiao-Liang Qi and
+227	14	retain	Retain Qi and Ranard's credit for sharpening the exception bound.		Daniel Ranard later tightened the bound on the exceptions.
+227	15	retain	Keep the distinction between borrowing a pattern and applying a quantum law directly to an ordinary computer.		What I borrowed is the shape. Take a machine together with everything around
+227	16	retain	Place the readers and storage around a machine, not inside its single register by assumption.		it that reads, stores and relies on its records. The established record is to that crowd
+227	17	revise	“Thing that gets copied everywhere” presents the proposed pointer thesis as already proved.	Ask which mark reaches these readers and say Devon thinks the established one plays that role.	what the pointer reading is to the room: the thing that gets copied everywhere. It’s
+227	18	retain	Keep the author's personal investment in the proposed analogy.		a good shape, and I think it’s the right hunch. But I’ll be exact about what survived
+227	19	retain	The way machine records are copied will require an independent definition and test.		the trip, because my word “copied” does less work than his.
+227	20	retain	Keep the heading where the tentative analogy becomes a falsifiable claim.		19.2 The claim
+227	21	retain	One successful check and kept result are the origin of the mark to be followed.		Watch a mark travel. Somebody checked something here and kept the result. Over
+227	22	retain	The other person's action must actually depend on receiving the copy.		there somebody else has a copy and takes a step they wouldn’t take without it.
+227	23	retain	Ask which competing record in a real system also makes that trip.		Which mark in a running system makes that trip? My claim is that the established
+227	24	retain	The established record is the candidate for the independent reliance test, not its definition.		record is the one independent parties come to rely on that way. Now try to catch
+227	25	retain	Invite a counterexample from the ledger rather than soliciting assent.		that claim giving the wrong answer.
+227	26	retain	Replication alone copies many fields and so cannot isolate one chosen event.		Copying alone can’t be the test. A system run as many copies, like chapter
+227	27	retain	The block's gas use and checkpoint information are clearly different things carried by replicas.		eighteen’s chains, copies everything it holds to every copy, the gas a block used as
+227	28	retain	Acting on gas shows why bare reliance doesn't single out the established mark either.		faithfully as the word final. So rival events get copied too. Reliance doesn’t split
+227	29	retain	Keep EIP-1559's date and identify what the preceding block contributes to the next price.		them apart either. On Ethereum, since a 2021 change called EIP-1559, the gas the
+228	1	retain	The running head identifies the chapter in which the continuing base-fee calculation appears.		228   19 Which box is worth keeping
+228	2	retain	The previous use determines the next block's basic price per unit; keep the per-unit denominator.		last block used sets the next block’s base fee, the least a transaction has to pay per
+228	3	retain	The conventional twofold block limit makes the target half full.		unit of gas to get into a block. The aim is a block half full. If the last one came out
+228	4	retain	For an 800 starting base fee at full use, one eighth really gives 900.		completely full, the base fee goes up by an eighth, so 800 becomes 900; if it came
+228	5	revise	The 700 at empty use is right for 800, but the unstated whole-unit rules fail near the target.	Add the 80 at usage 99 and 101 cases and correct the two-direction rounding in the spec and checker.	out empty, it drops by an eighth, to 700. Every copy reads that number and acts on
+228	6	revise	“Nobody would call” asks for agreement in place of a testable distinction.	Point out that this fee can change next block while the specific established yes cannot.	it. That’s an event nobody would call an established record, copied and relied on by
+228	7	retain	Other parties really copy and act on gas use despite not having produced the preceding block.		parties who didn’t make it.
+228	8	retain	One constructed rival disproves selection merely by replication and use.		So examples can’t show that only the established record gets copied and relied
+228	9	retain	Picking a particular kind of reliance needs a reason independent of which event wins.		on. What the thesis has to ask is narrower: whether some kind of reliance, picked
+228	10	retain	Keep the separate question of whether the selected record also gets priced.		out for its own reasons, selects that event, and whether that selection gives a reason
+228	11	retain	Fix readers and the actions their copies allow before applying a mathematical test.		to charge for it. Any exact test fixes its readers and their actions in advance. It can
+228	12	retain	The formal rule cannot retrospectively choose who counted as an actual reader.		test those choices, but it can’t choose the real readers for me.
+228	13	retain	Chapter 3's merge criterion is another proposed way of choosing a record.		There’s a second handle on the same question, from chapter three. On a finite
+228	14	retain	The permanence-to-merge implication needs a finite supply of yes states and the same move at all of them.		machine, every move that settles something for good is a move Bennett’s rule
+228	15	retain	The proof of a merge needs no checker; remind the reader of the actual chairs.		charges, and that argument never used the word “check.” So it points at a narrower
+228	16	retain	Test whether a price on a merge picks out a permanent rise of the reading we're watching.		candidate: the events worth pricing are the ones that write a record no later step
+228	17	retain	The established mark is one example of a permanent reading under its machine's rules.		can take back. The established record is one of those. As an exact answer, though,
+228	18	retain	Retain the counterexample using the same three cards, now giving their actual transitions.		that candidate is wrong, because the three cards in chapter three showed a charged
+228	19	retain	Going from starred T1 to bare T2 loses the star despite the move being priced as a merge.		move that takes a star back. Whether the records that get copied and relied on are
+228	20	retain	Which marks readers copy is still an empirical question once the logical implication is clear.		the permanent ones, and whether being copied and relied on picks out anything the
+228	21	revise	“Two handles have to settle between them” is too abstract to tell a novice what remains to be observed.	Ask whether a particular reader uses that particular permanent mark.	merging doesn’t, is what the two handles have to settle between them.
+228	22	revise	“You don't have to find them for me” sounds defensive toward the reader.	Let the author identify the two difficulties he found in trying to state his claim.	I can see two holes in this from here, so you don’t have to find them for me.
+228	23	retain	Even universal copying does not logically impose a price rule.		The first is a missing step. Even if the world copies established records more
+228	24	retain	Keeping the price question independent prevents a copied record from being defined into a paid one.		than any other kind, “copied” doesn’t give you “priced” by itself. Something has to
+228	25	retain	Incentives are Devon's suggested reason someone might choose to protect a relied-on record.		connect them, and the best candidate I have is about incentives: a record that many
+228	26	revise	“Exactly the record worth forging” is a universal economic claim with no evidence here.	State why reliance might make protection worthwhile, with no optimality claim.	separate parties copy and lean on is exactly the record worth forging, so it’s the one
+228	27	revise	“Buys the most protection” needs a threat and relative cost model.	Return to the bond and unique-issuance example that the previous chapter actually supports.	where a price buys the most protection. Chapter eighteen says which kind: a charge
+228	28	retain	The local clerk cannot see the other reader's delivery; keep the exact sensed information in the claim.		at the write can’t tell a forgery shown to some readers from an honest write, so the
+228	29	retain	Two signed, incompatible pages can bring a bond rule into play.		price that protects a record like that is a bond taken when the two stories meet, or a
+228	30	revise	A counter's merely never going back does not bind content.	Require trusted unique issuance at each numbered place before crediting the device with protection.	counter that never goes back. That’s reasonable, but it’s an assumption. The thesis
+228	31	retain	Actual choices of mechanism are part of the empirical thesis.		states the connection as something to test.
+228	32	retain	Keep the danger of using outside reliance to define the established record.		The second is a circle. If “established record” just meant “the record other people
+228	33	retain	A definition using reliance on both sides would guarantee agreement even in a bad model.		rely on,” then of course it would be the one that gets relied on and copied, and the
+228	34	retain	The way to escape the circle is independent identification of the two events.		claim would say nothing. So the event has to be picked out without mentioning
+228	35	revise	“Right after” imposes unnecessary adjacency and omits what must stay untouched.	Allow intervening moves only if they leave the subject of the successful check unchanged.	reliance, and it is: a box going up for good right after a check of the same claim
+228	36	retain	The first observer can identify a checked raise by inspecting the run alone.		passed. You can find that in a run without asking who reads it. Whether the world
+228	37	retain	The independent inquiry may give a different result, which is essential to testing the thesis.		copies that event more than its rivals is then a real question, and it could come out
+228	38	retain	The reader must be free to report a negative result from the two investigations.		no.
+228	39	retain	Fix a group of readers when stating their reliance test.		Now the word. Fix, for some crowd of readers, a test for whether an event is
+228	40	retain	Their copies and actions must be identified without already selecting the established event.		copied and relied on by parties who didn’t make it. That test has to come from
+228	41	retain	Keep the requirement of an independently justified test where the new definition is introduced.		somewhere other than the established record, or the whole thing repeats a definition.
+229	1	retain	The running head continues the claim about which cup becomes a pointer.		19.2 The claim   229
+229	2	retain	Pointer is the borrowed name for a passing event satisfying a further universal comparison.		Call an event a pointer, after Zurek’s dial, if it passes that test and, on every state the
+229	3	revise	“Every other event ... holds wherever it does” is easy to reverse.	Stand at a dot inside the candidate and try each other passing reading there.	machine can actually reach, every other event that passes holds wherever it does.
+229	4	retain	The dots represent reachable positions and an event is the subset where its words are true.		Picture each event as the set of states where it holds. Then a pointer is a set that
+229	5	retain	Containment in every other passing set is needed, as well as passing the test oneself.		passes and, on the reachable states, sits inside every other set that passes. There
+229	6	retain	Existence can fail; show two singleton events as the only passing sets. The uniqueness proof starts by supposing there are two pointers.		may not be one. But there can’t be two that disagree. Suppose two sets, A and B,
+229	7	retain	The supposed dot in A outside B violates the first candidate's condition.		both fit that description. Try to put a dot in A but outside B. B passed the test, so A
+229	8	retain	Exchanging the roles of A and B yields the other containment.		has to fit inside B. Now try a dot in B but outside A. A passed too. Neither set has a
+229	9	retain	Two pointers can differ away from reachable positions; the proof concludes equality only on those dots.		dot the other lacks.
+229	10	revise	The figure key identifies the reachable domain but doesn't tell me whether the red event passed.	Darken the domain heading and name the red event as passing in its own right.	T H E S TAT E S T H E M A C H I N E C A N A C T UA L LY R E A C H      the pointer: inside all three
+229	11	retain	Read the three outer labels as distinct passing events, including the central oval.		an event that passes                             and a third                another that passes
+229	12	revise	The caption should let the reader test both containment and the independent pass condition.	Find a dot inside the shaded loop and check its three surrounding loops.	Each event drawn as the set of states where it holds. A pointer passes the test and sits inside every other set
+229	13	retain	The uniqueness conclusion is limited to the reachable sheet; keep it in the adjacent proof.		that passes, so there can’t be two different ones.
+229	14	retain	Keep the authorial name pointer thesis now that the mathematical meaning of pointer is available.		So here’s the thesis, which I call the pointer thesis. Take record-keeping the way
+229	15	retain	Actual use and faithful modeling are conditions on the empirical connection.		people actually run it, modeled faithfully. Then two things. First, the established
+229	16	retain	The first assertion includes independent copying/reliance of the established record itself.		record is the pointer: it gets copied and relied on by parties who didn’t make it, and
+229	17	retain	Other passing events must hold at each reachable state in which that record holds.		every event that gets copied and relied on that way holds wherever it does. Second,
+229	18	retain	The second assertion ranges over records the particular system prices.		every record the system puts a price on gets copied and relied on by parties who
+229	19	retain	Parties who didn't make the record are the people whose reliance the test concerns.		didn’t make it.
+229	20	retain	The word thesis distinguishes applying the formal definitions to actual use from deriving implications within the model.		It’s a thesis and not a theorem because of two words: “faithfully” and “actually
+229	21	retain	The faithfulness of the chosen account of the world remains a real ingredient.		run.” Those are what tie the definitions to the world, the way “everything a person
+229	22	retain	Recall what the rule-following comparison with Church and Turing was about at the opening.		could do by following rules” does for Church and Turing, and no definition can do
+229	23	retain	Separate carriers supply an additional precise requirement on the kinds of readers allowed.		that job. It needs one more thing, separate carriers for the readers, and that one
+229	24	retain	Each view depends only on its own component, represented by two slips in the revision.		does have an exact meaning. Each reader’s view depends only on its own part of
+229	25	retain	One can set the two slips differently in the ambient space before restricting to runs of the machine.		the world, and any two readers’ parts could be set independently of each other.
+229	26	retain	Reachable copies can agree even though separate carriers allow disagreement in principle.		The states the machine actually reaches can still tie those parts together, and that’s
+229	27	retain	Test agreement on accessible positions, with the system, events and prices all specified.		where the thesis asks for agreement. Everything else, which systems, which states,
+229	28	retain	The modeled inputs are things observers must actually identify before claiming support for the thesis.		which event, which prices, goes in as input.
 230	1	pending			230   19 Which box is worth keeping
 230	2	pending			19.3 How much of the borrowed shape survived
 230	3	pending			Zurek’s copying comes in degrees: each piece of the environment carries almost

@@ -9644,407 +9644,428 @@ next.
 
 Which box is worth keeping
 
-Put a second cup by the die. Let one cup turn up on a two, the other on a six. Both
-stay up. Both can have a price. If you had to pick the one people actually build
-things on, how far would looking at those rules get you?
-   What I have is a thesis, in the same sense the Church-Turing thesis from chapter
-one is one: a claim tying things I can define to the world, which no proof can settle.
-The cups, the windows and the counting hold whichever event a system records.
-What follows is where the idea came from, what exactly it claims, and how you’d
-catch it being wrong.
+Put two cups beside a die. Roll a two and I’ll turn the first one up. Roll a six and
+I’ll turn the second one up. Leave each up once it’s raised and put a penny in the
+dish for each first raise. Suppose I show you the rules and let you play with them all
+afternoon. Can you tell me which cup somebody in the next room is waiting for?
+I haven’t told you what that person is doing. They might be waiting to start a job;
+they might never look at either cup.
+     That’s the part I want to know about the machines people build. In Chapter 1
+we met Church and Turing through a similar kind of question. We could describe
+exactly what a person following the tape rules could do. Claiming that those rules
+cover everything a person could calculate just by following instructions takes a step
+beyond a theorem about a tape. Here I can prove things about both cups. Which
+mark people actually copy, and what they do with it once they’ve got it, are things
+we can go and look at. My claim about that connection is a thesis. I want to say it
+precisely enough that you could bring me a case where it goes wrong.
 
 
 19.1 A dial and the light off it
 
-The shape comes from physics, and I want to tell you exactly where, because I
-borrowed a word and didn’t get to keep all of it.
-    Look at the needle on a dial. On this reading you see it point to one mark.
-In quantum mechanics you can write down a state that combines two different
-positions of that needle. How did you come to see just the one? Physicists still
-disagree about what happens in a measurement. In 1981 Wojciech Zurek asked a
-sharper question: of all the ways a measuring device could end up, why does it end
-up recording one particular kind of quantity, the position of a pointer on a dial, say,
-and never some blend? His answer, built up over twenty years and summed up in
-a 2009 paper called “Quantum Darwinism,” is that the environment decides. The
-air, the light, the table, everything the device touches, keeps interacting with it, and
-only certain states of the device survive that; those are what he calls the pointer
-states. More than that, the environment picks them out and then copies them. The
-light bouncing off a dial carries the dial’s reading to every corner of the room, over
-and over, so a thousand people can each catch a different scrap of that light and all
-agree on where the pointer is, without any of them touching the dial. On his view,
-being objective is being copied like that: a property is objective when many separate
-pieces of the world each carry it.
-
-
-
+Stand across the room from a dial with a needle. Don’t touch anything. You can still
+tell me where the needle points. Something did come from the dial to you: light
+bounced off it and entered your eye. Stand someone by the door. They receive other
+light from it and can tell me where the same needle points. Turn your back. Have
+you taken their reading away? That little experiment is where I want to borrow a
+word from physics.
+    In 1981 the physicist Wojciech Zurek asked what lets a measuring instrument
+keep a particular kind of reading. Quantum mechanics allows us to describe a
+state that combines alternatives, such as two needle positions. That’s a different
+description from saying the needle is already at one of the marks and we haven’t
+looked yet. Why do our readings reliably concern the needle’s position? How one
+definite outcome comes about is a larger question physicists still debate. Zurek asked
+which possible records of the instrument can stay recognizable as its surroundings
+interact with it.
 
                                  254
-                                                                                                      19.2 The claim   255
+                                                                                     19.1 A dial and the light off it   255
 
 
+   In his account, some states of the instrument are particularly stable under those
+interactions. He calls them pointer states. Light leaving the dial can carry informa-
+tion about its position many times over. People in different parts of the room can
+then get the same reading from different light, without having to take turns with
+the dial or borrow one another’s eyes. Zurek developed that account over many
+years and described it in his 2009 paper “Quantum Darwinism.” This is the sense
+of objective that interested me: the same fact becomes available to several people,
+each through a different part of the surroundings.
                                                    each catches a different scrap of the light
 
 
 
 
-  the dial, and nobody touching it            and every one of them reads the pointer in the same place
+   the dial, and nobody touching it          and every one of them reads the pointer in the same place
 
-Cover one person’s view of the dial. The others can still tell you where it points. Which piece did all their
-                                   different scraps of light come from?
-    If you and I each catch a little of the light, do we necessarily learn the same
-thing? Fernando Brandão, Marco Piani and Paweł Horodecki worked out how close
-pieces of the surroundings come to reporting one common measurement. Think of
-the small pieces of a large environment as scraps of the light in that room. For most
-of them, what each piece carries can be matched, up to a small error, by measuring
-the system in one common way and handing each piece the result. The size of that
-error and the share of exceptions are part of their theorem, and for the pieces to
-agree on outcomes they also have to carry enough about them. Xiao-Liang Qi and
-Daniel Ranard later tightened the bound on the exceptions.
-    What I borrowed is the shape. Take a machine together with everything around
-it that reads, stores and relies on its records. The established record is to that crowd
-what the pointer reading is to the room: the thing that gets copied everywhere. It’s
-a good shape, and I think it’s the right hunch. But I’ll be exact about what survived
-the trip, because my word “copied” does less work than his.
-
-
-19.2 The claim
-
-Watch a mark travel. Somebody checked something here and kept the result. Over
-there somebody else has a copy and takes a step they wouldn’t take without it.
-Which mark in a running system makes that trip? My claim is that the established
-record is the one independent parties come to rely on that way. Now try to catch
-that claim giving the wrong answer.
-    Copying alone can’t be the test. A system run as many copies, like chapter
-eighteen’s chains, copies everything it holds to every copy, the gas a block used as
-faithfully as the word final. So rival events get copied too. Reliance doesn’t split
-them apart either. On Ethereum, since a 2021 change called EIP-1559, the gas the
+There is one instrument, on the left. The six little needles show what the six readers report. Cover one eye
+                 and its reading. Can the others still tell you where the big needle points?
+   How much can two scraps of the surroundings really tell their readers? Fernando
+Brandão, Marco Piani and Paweł Horodecki proved a result about a system spreading
+information into many small pieces of its environment. For most of the pieces, here’s
+how you can approximate what each one reports. Use one common measurement
+on the original system. Given the outcome, prepare a report for that piece. The
+measurement is the same; the reports made from its outcome can differ. Their
+theorem bounds how far off this account can be and how many pieces can be
+exceptions. It doesn’t promise that an eye receiving almost no useful light can
+read the dial. To agree on the outcome, the separate pieces must carry enough
+information about it. Xiao-Liang Qi and Daniel Ranard later tightened the bound on
+the exceptions.
+   Now bring the question back to our two cups. Around an ordinary machine there
+are people and other machines taking readings, saving them and acting on them.
+Which of its records makes its way to those readers? I think the established record
+plays a part like the position of Zurek’s needle. That is what I want to try out. I
+haven’t turned a computer into a quantum experiment by calling its record a pointer.
 256   19 Which box is worth keeping
 
 
-              last block used sets the next block’s base fee, the least a transaction has to pay per
-              unit of gas to get into a block. The aim is a block half full. If the last one came out
-              completely full, the base fee goes up by an eighth, so 800 becomes 900; if it came
-              out empty, it drops by an eighth, to 700. Every copy reads that number and acts on
-              it. That’s an event nobody would call an established record, copied and relied on by
-              parties who didn’t make it.
-                  So examples can’t show that only the established record gets copied and relied
-              on. What the thesis has to ask is narrower: whether some kind of reliance, picked
-              out for its own reasons, selects that event, and whether that selection gives a reason
-              to charge for it. Any exact test fixes its readers and their actions in advance. It can
-              test those choices, but it can’t choose the real readers for me.
-                  There’s a second handle on the same question, from chapter three. On a finite
-              machine, every move that settles something for good is a move Bennett’s rule
-              charges, and that argument never used the word “check.” So it points at a narrower
-              candidate: the events worth pricing are the ones that write a record no later step
-              can take back. The established record is one of those. As an exact answer, though,
-              that candidate is wrong, because the three cards in chapter three showed a charged
-              move that takes a star back. Whether the records that get copied and relied on are
-              the permanent ones, and whether being copied and relied on picks out anything the
-              merging doesn’t, is what the two handles have to settle between them.
-                  I can see two holes in this from here, so you don’t have to find them for me.
-                  The first is a missing step. Even if the world copies established records more
-              than any other kind, “copied” doesn’t give you “priced” by itself. Something has to
-              connect them, and the best candidate I have is about incentives: a record that many
-              separate parties copy and lean on is exactly the record worth forging, so it’s the one
-              where a price buys the most protection. Chapter eighteen says which kind: a charge
-              at the write can’t tell a forgery shown to some readers from an honest write, so the
-              price that protects a record like that is a bond taken when the two stories meet, or a
-              counter that never goes back. That’s reasonable, but it’s an assumption. The thesis
-              states the connection as something to test.
-                  The second is a circle. If “established record” just meant “the record other people
-              rely on,” then of course it would be the one that gets relied on and copied, and the
-              claim would say nothing. So the event has to be picked out without mentioning
-              reliance, and it is: a box going up for good right after a check of the same claim
-              passed. You can find that in a run without asking who reads it. Whether the world
-              copies that event more than its rivals is then a real question, and it could come out
-              no.
-                  Now the word. Fix, for some crowd of readers, a test for whether an event is
-              copied and relied on by parties who didn’t make it. That test has to come from
-              somewhere other than the established record, or the whole thing repeats a definition.
-                                                                                                       19.2 The claim   257
+              19.2 The claim
+              Suppose a checker raises a cup here and somebody across the room gets a copy of
+              the mark. She takes a step she would otherwise have had to wait for. Try to tell
+              that story about a different piece of information before accepting it as the special
+              thing about a checked cup. Remember the Ethereum ledger? Its copies carry the gas
+              used by a block as faithfully as they carry its checkpoint information. Does anybody
+              actually use that other number?
+                  In 2021 Ethereum adopted a change called EIP-1559. A block has a target for gas
+              use, ordinarily half its limit. If the last block was busier than the target, the basic
+              price per unit of gas goes up for the next one; if it was quieter, the price can come
+              down. Try a base fee of 800, measured in the smallest units of ether per unit of
+              gas. After a completely full block an eighth of 800 is added, giving 900. After an
+              empty block the same 100 comes off, giving 700. The update works in whole units.
+              It rounds the amount of the change down, with a minimum increase of one when use
+              was above target. At a fee of 80 and a target of 100, usage of 99 gives a decrease of
+              less than one unit, rounded to zero. Usage of 101 gives a calculated increase just as
+              small, but the minimum raises the fee to 81. The price can change again at the very
+              next block.
+                  Here are parties who didn’t produce the preceding block but who copy its gas
+              use and act on it. It’s a changing quantity they need for the next calculation. It isn’t
+              the mark saying a particular check has passed for good. So “other people copied it”
+              won’t pick out our established record by itself. Even “somebody used a copy to take
+              a step” lets this rival in. If a particular kind of reliance matters, we need a way of
+              identifying that reliance before we go looking for the winner.
+                  There is another idea worth trying. In Chapter 3 we used Bennett’s criterion to
+              charge a move when two starting positions finish in one place. On a finite machine,
+              a move available at every position that raises a permanent yes has to send two
+              starts to the same yes position. We just counted those chairs. That argument never
+              even asked who did the checking. Does a charge on a merge pick out exactly the
+              permanent rises of the record we’re watching? Try the three cards again. T0 and T2
+              both go to the starred T1, so this move merges. On the very next use it takes T1 to
+              the unstarred T2. The price on the merge didn’t make the star permanent. Whether
+              the readers take a particular permanent mark and use it is another question they
+              can answer differently from the count of arrows.
+                  Two things bothered me about turning that idea into a claim. First, even if copies
+              of a record reach every desk in the building, what puts a price on the write? No
+              amount of counting the copies will turn up a fee that the rules never charged. I can
+              see a reason people might protect a record on which many others rely. In Chapter
+              18, two signed incompatible votes could put a deposit at risk once the slips were
+                                                                                 19.2 The claim   257
 
 
-Call an event a pointer, after Zurek’s dial, if it passes that test and, on every state the
-machine can actually reach, every other event that passes holds wherever it does.
-Picture each event as the set of states where it holds. Then a pointer is a set that
-passes and, on the reachable states, sits inside every other set that passes. There
-may not be one. But there can’t be two that disagree. Suppose two sets, A and B,
-both fit that description. Try to put a dot in A but outside B. B passed the test, so A
-has to fit inside B. Now try a dot in B but outside A. A passed too. Neither set has a
-dot the other lacks.
-      T H E S TAT E S T H E M A C H I N E C A N A C T UA L LY R E A C H      the pointer: inside all three
-
-
-
-
-    an event that passes                             and a third                another that passes
-
-Each event drawn as the set of states where it holds. A pointer passes the test and sits inside every other set
-                             that passes, so there can’t be two different ones.
-   So here’s the thesis, which I call the pointer thesis. Take record-keeping the way
-people actually run it, modeled faithfully. Then two things. First, the established
-record is the pointer: it gets copied and relied on by parties who didn’t make it, and
-every event that gets copied and relied on that way holds wherever it does. Second,
-every record the system puts a price on gets copied and relied on by parties who
-didn’t make it.
-   It’s a thesis and not a theorem because of two words: “faithfully” and “actually
-run.” Those are what tie the definitions to the world, the way “everything a person
-could do by following rules” does for Church and Turing, and no definition can do
-that job. It needs one more thing, separate carriers for the readers, and that one
-does have an exact meaning. Each reader’s view depends only on its own part of
-the world, and any two readers’ parts could be set independently of each other.
-The states the machine actually reaches can still tie those parts together, and that’s
-where the thesis asks for agreement. Everything else, which systems, which states,
-which event, which prices, goes in as input.
+brought together. A trusted device could enforce unique issuance at a numbered
+place. The local write fee alone couldn’t tell whether our friend’s page differed.
+Which of those arrangements people actually choose is something we have to test.
+    Second, suppose I called whichever mark people relied on “the established
+record.” I’d be bound to find that people relied on the established record every time.
+Here’s how to avoid giving myself the answer in advance. One observer can find the
+earned mark from the machine’s moves alone. Start with the cup down. Look for
+a successful check of this claim about this object and edition, then the permanent
+raise it earned. Between the check and the raise nothing the claim depends on may
+have changed. The observer needs no information about who copied it. Separately
+identify the outside readers, the copies they received, and the actions those copies
+allowed them to take. The test they use has to have a reason of its own. Those two
+investigations can now disagree.
+    What would it mean for one event to be picked out among all the events that
+pass that second test? Draw a dot for each position our machine can reach. An event
+such as “the first cup is up” picks out all the dots at which those words are true. Put
+a loop round those dots. Do the same for each event that passes the readers’ test. I’ll
+call one of the passing events a pointer if every dot it contains also lies inside every
+other passing event. Standing at a pointer dot, you could truthfully say yes to every
+one of those other readings.
+    Try to draw two different pointers. Pick a dot belonging to the first but missing
+from the second. The second passed the test. Our rule therefore requires the first
+loop to fit inside the second, so that dot won’t do. Exchange the names of the two
+loops and the same argument rules out a dot belonging only to the second. Two
+pointers must agree at every reachable dot. Do we know even one pointer exists?
+Suppose the only passing loops surround two different single dots. Neither loop fits
+in the other, and drawing a new loop doesn’t make it pass the readers’ test.
 258   19 Which box is worth keeping
+
+                       T H E S TAT E S T H E M A C H I N E C A N A C T UA L LY R E A C H    the pointer passes too
+
+
+
+
+                     an event that passes                             and a third              another that passes
+
+              The shaded event passed the readers’ test too. Pick a dot inside its boundary. Can you find it inside each of
+                           the three larger loops? Only positions the machine can reach are on this sheet.
+                  Here’s what I call the pointer thesis. Fix a record-keeping system as people
+              actually run it and a faithful model of its records and a test of reliance chosen for its
+              own reasons. First, I claim the established record passes the test and is a pointer.
+              Wherever that record holds on a reachable run, every other passing event holds
+              too. Second, I claim every record the system puts a price on passes the test of being
+              copied and relied on by parties who didn’t make it. If a priced record fails the test,
+              the second claim fails. If another passing event is absent where the established
+              record holds, the first claim fails. Being able to prove a pointer is unique hasn’t
+              proved either of those claims about a real system.
+                  One last detail before we go and count readers. Imagine that you and I each get
+              a slip of our own. My reader only sees what’s on my slip; yours only sees what’s
+              on yours. I could put yes on mine and no on yours. In that sense the carriers are
+              separate. The machine we actually run may arrange to write the same mark on both,
+              so that we never reach that particular disagreement. The separation is in what the
+              two slips can hold. The agreement is in the histories the machine produces. We
+              must say which readers, slips, actions, reachable positions and prices we’re studying
+              if we’re going to find out whether the thesis describes them.
 
 
               19.3 How much of the borrowed shape survived
+
               Zurek’s copying comes in degrees: each piece of the environment carries almost
               all of it, with a little lost. And it needs the pieces to be separate: different people
               reading different parts of the light.
                   My first try at writing this down had neither. It was the no-loss case with no
               separateness at all: a crowd of readers, one yes-or-no each, and an event counted as
-              copied when every reader’s yes matched it exactly. Nothing in that says two readers
-              draw on different parts of anything. Picture three readers all looking at the same
-              single switch. They agree perfectly, and they’re one reader three times. So I’d kept
-              the word and dropped the separateness that makes his version mean “objective.”
-              Give each reader a switch of their own. Now you’ve got separate carriers. But the
-              three switches can be set any way you like. What puts them in step? The copying
-              has to happen somewhere too.
-                                                                                                         the record
+                                                                 19.3 How much of the borrowed shape survived   259
+
+
+copied when every reader’s yes matched it exactly. Nothing in that says two readers
+draw on different parts of anything. Picture three readers all looking at the same
+single switch. They agree perfectly, and they’re one reader three times. So I’d kept
+the word and dropped the separateness that makes his version mean “objective.”
+Give each reader a switch of their own. Now you’ve got separate carriers. But the
+three switches can be set any way you like. What puts them in step? The copying
+has to happen somewhere too.
+                                                                                           the record
 
 
 
 
-                       ONE SWITCH                       THREE SWITCHES                 THREE SWITCHES, COPIED
+         ONE SWITCH                       THREE SWITCHES                 THREE SWITCHES, COPIED
 
-                  they agree: one reader,              separate, and nothing                separate, and now
-                        three times                      puts them in step                      they agree
+    they agree: one reader,              separate, and nothing                separate, and now
+          three times                      puts them in step                      they agree
 
-              Three readers on one switch agree, and they’re one reader three times. Three separate switches can sit any
-                                    way at all, until something copies one record onto all of them.
-                 The separateness I dropped is exactly what the thesis’s closest published neighbor
-              keeps. Jess Riedel, Zurek and Michael Zwolak in 2016 took histories of a closed
-              quantum system, the story a whole run of events tells, and asked which of them the
-              world keeps records of in many separate pieces of the environment. In their paper,
-              records kept in many separate pieces make a history behave, so ordinary yes-or-no
-              reasoning about it works, and they pick out a small set of histories from the huge
-              number that merely behave: in their words, an objective past. That’s “what gets
-              copied is what counts,” in quantum form, with the separateness in it, and it came
-              before this book. Jonathan Halliwell, in a 1999 paper called “Somewhere in the
-              universe,” had already carried the link between records and well-behaved histories
-              from the simplest starting states to messier ones, where the records still exist but
-              can’t be perfect.
-                                                     19.3 How much of the borrowed shape survived   259
-
-
-    There’s a deeper mismatch in the borrowing, and it runs against this book, so it
+Three readers on one switch agree, and they’re one reader three times. Three separate switches can sit any
+                      way at all, until something copies one record onto all of them.
+   The separateness I dropped is exactly what the thesis’s closest published neighbor
+keeps. Jess Riedel, Zurek and Michael Zwolak in 2016 took histories of a closed
+quantum system, the story a whole run of events tells, and asked which of them the
+world keeps records of in many separate pieces of the environment. In their paper,
+records kept in many separate pieces make a history behave, so ordinary yes-or-no
+reasoning about it works, and they pick out a small set of histories from the huge
+number that merely behave: in their words, an objective past. That’s “what gets
+copied is what counts,” in quantum form, with the separateness in it, and it came
+before this book. Jonathan Halliwell, in a 1999 paper called “Somewhere in the
+universe,” had already carried the link between records and well-behaved histories
+from the simplest starting states to messier ones, where the records still exist but
+can’t be perfect.
+   There’s a deeper mismatch in the borrowing, and it runs against this book, so it
 goes here. In Zurek’s picture the whole thing, system and device and environment
 together, follows quantum mechanics’ rule for a closed system, and that rule never
 lands two states on one. Every step can be run backwards. So seen from the whole,
 the environment’s copying is just copying: the dial’s reading gets written onto fresh
-light, and no two states anywhere meet. That’s chapter two’s way out, fresh paper,
-and chapter six’s blank page.
-    Look at the dial alone and it’s different, because you’ve thrown away how it’s tied
-up with the light. Picture two ripples arriving together. Crest meets crest and the
-water rises higher. Crest meets trough and they can cancel. How one ripple lines up
-with the other is their relative phase. Quantum alternatives can reinforce or cancel
-in the calculation of a reading’s chance. That’s where their relative phase shows up.
-Take two states of the dial that are as different as two states can be, differing only in
-the phase of one part relative to the other, like two waves whose crests line up in
-one preparation and oppose each other in the other. Let the environment wash the
-phase out completely, and the dial on its own ends up exactly the same from either
-start. Two arrows met, in the dial’s own description. For a different experiment, let
-each tick halve the part of the signal that tells the preparations apart. Half is left,
-then a quarter, then an eighth. However many ticks you wait, there’s still some left.
-So an exact merge in a part of the picture, a slow loss of what you could tell apart,
-and a flow of heat are three different claims. Getting a heat cost out of any of them
-needs more: how the thing was prepared, what the change in disorder was, and the
-conditions that make heat the right word. Copying by itself supplies none of that.
-    A published no-go cuts closer still. Philippe Allard Guérin, Veronika Baumann,
-Flavio Del Santo and Časlav Brukner gave an argument in 2021 that rests on
-assumptions that look natural in quantum mechanics. Under them, an observer’s
-own record of an outcome at two different times can’t share one reality. Say the
-observer reads the record once, and again later. One reality for the two readings
-would mean one table of chances for the pair, depending in the simple straight-line
-way on the starting state, and no such table matches what quantum theory predicts
-for each. A record that lasts, for the one holding it, is exactly what gets into trouble
-once the whole is treated as never merging anything. It isn’t a theorem about my
-machine, which isn’t quantum. It’s still the strongest published reason I know to
-hold the word “permanent” loosely when a physicist is in the room.
-    Which leaves the question to ask of any borrowed shape: has anybody checked
-the original? For a long time quantum Darwinism was a theory without a lab.
-    Then, in 2018 and 2019, three groups working separately, in Italy, China and
-Germany, went looking for its fingerprint, as Philip Ball’s 2019 report in Quanta
-Magazine tells it. The German one, at Ulm, with Zurek among the authors, watched
-the spin of a single defect inside a diamond and the carbon atoms around it, and
 260   19 Which box is worth keeping
 
 
+              light, and no two states anywhere meet. That’s chapter two’s way out, fresh paper,
+              and chapter six’s blank page.
+                  Look at the dial alone and it’s different, because you’ve thrown away how it’s tied
+              up with the light. Picture two ripples arriving together. Crest meets crest and the
+              water rises higher. Crest meets trough and they can cancel. How one ripple lines up
+              with the other is their relative phase. Quantum alternatives can reinforce or cancel
+              in the calculation of a reading’s chance. That’s where their relative phase shows up.
+              Take two states of the dial that are as different as two states can be, differing only in
+              the phase of one part relative to the other, like two waves whose crests line up in
+              one preparation and oppose each other in the other. Let the environment wash the
+              phase out completely, and the dial on its own ends up exactly the same from either
+              start. Two arrows met, in the dial’s own description. For a different experiment, let
+              each tick halve the part of the signal that tells the preparations apart. Half is left,
+              then a quarter, then an eighth. However many ticks you wait, there’s still some left.
+              So an exact merge in a part of the picture, a slow loss of what you could tell apart,
+              and a flow of heat are three different claims. Getting a heat cost out of any of them
+              needs more: how the thing was prepared, what the change in disorder was, and the
+              conditions that make heat the right word. Copying by itself supplies none of that.
+                  A published no-go cuts closer still. Philippe Allard Guérin, Veronika Baumann,
+              Flavio Del Santo and Časlav Brukner gave an argument in 2021 that rests on
+              assumptions that look natural in quantum mechanics. Under them, an observer’s
+              own record of an outcome at two different times can’t share one reality. Say the
+              observer reads the record once, and again later. One reality for the two readings
+              would mean one table of chances for the pair, depending in the simple straight-line
+              way on the starting state, and no such table matches what quantum theory predicts
+              for each. A record that lasts, for the one holding it, is exactly what gets into trouble
+              once the whole is treated as never merging anything. It isn’t a theorem about my
+              machine, which isn’t quantum. It’s still the strongest published reason I know to
+              hold the word “permanent” loosely when a physicist is in the room.
+                  Which leaves the question to ask of any borrowed shape: has anybody checked
+              the original? For a long time quantum Darwinism was a theory without a lab.
+                  Then, in 2018 and 2019, three groups working separately, in Italy, China and
+              Germany, went looking for its fingerprint, as Philip Ball’s 2019 report in Quanta
+              Magazine tells it. The German one, at Ulm, with Zurek among the authors, watched
+              the spin of a single defect inside a diamond and the carbon atoms around it, and
               saw the copying the theory predicts. The defect’s state turned up copied in its
               surroundings, and it didn’t take much of the surroundings before more of them told
               you nothing new. The other two did it with light. Is that the bottom? Not by a long
               way, and the people involved said so. Zurek himself pointed out that the experiments
               with light make their copies artificially and that the diamond’s environment is small,
-              and others noted that all three are sketches of a real environment and don’t rule out
-              rival accounts. So the shape I borrowed has passed some first tests in a lab, at the
-              scale of a handful of atoms or bits of light, with those cautions written on it. None of
-              that touches the thesis here, which is about machines and never rested on quantum
-              physics. It changes how I hold the picture. What I borrowed is a lead somebody is
-              checking. It isn’t settled, and I don’t get to lean on it as if it were.
+                                                          19.4 What the thesis asks of the examples   261
 
 
-              19.4 What the thesis asks of the examples
-
-              Three comparisons would test it, and each one could come out against it.
-                  First, look at a record a real system puts a price on. Do parties who didn’t make it
-              copy it and rely on it? A priced record that nobody else relies on breaks the second
-              half.
-                  Second, put the established record next to its rivals. Find a rival that passes the
-              same copying and reliance test. Now look for a reachable state where the established
-              record is up and the rival is down. One such state puts a dot of the established
-              record outside the rival’s set. That would rule out the proposed pointer. The base fee
-              from a moment ago is a candidate: on Ethereum it’s read and acted on everywhere.
-              Whether it passes a test of reliance that was picked for its own reasons, and not to
-              let it in or keep it out, is exactly the kind of thing the thesis has to face.
-                  Third, give the readers separate carriers in a faithful model, and ask whether the
-              established record itself passes. Each reader has to be able to recover the event from
-              its own view. A reader whose view stays the same whether the event happened or
-              not can’t; that’s chapter seven’s wall, where nothing about the box comes through.
-              Naming a crowd of readers isn’t enough. The model has to say what each one can
-              read and what each one relies on.
-                  Those comparisons are the evidence the claim about the world asks for.
+and others noted that all three are sketches of a real environment and don’t rule out
+rival accounts. So the shape I borrowed has passed some first tests in a lab, at the
+scale of a handful of atoms or bits of light, with those cautions written on it. None of
+that touches the thesis here, which is about machines and never rested on quantum
+physics. It changes how I hold the picture. What I borrowed is a lead somebody is
+checking. It isn’t settled, and I don’t get to lean on it as if it were.
 
 
-              19.5 Where the argument has got to
-              This is the last choice the book has to own, so here’s the whole road behind it, with
-              what was shown kept apart from what was chosen.
-                 Chapters one and two showed that settling something for good makes two arrows
-              meet or uses fresh paper on every tick, and that on a finite machine, where the paper
-              runs out, two arrows meet. Chapter three chose a price on two arrows meeting,
-                                                19.6 Does the list of requirements pick out the toll?   261
+19.4 What the thesis asks of the examples
+Three comparisons would test it, and each one could come out against it.
+    First, look at a record a real system puts a price on. Do parties who didn’t make it
+copy it and rely on it? A priced record that nobody else relies on breaks the second
+half.
+    Second, put the established record next to its rivals. Find a rival that passes the
+same copying and reliance test. Now look for a reachable state where the established
+record is up and the rival is down. One such state puts a dot of the established
+record outside the rival’s set. That would rule out the proposed pointer. The base fee
+from a moment ago is a candidate: on Ethereum it’s read and acted on everywhere.
+Whether it passes a test of reliance that was picked for its own reasons, and not to
+let it in or keep it out, is exactly the kind of thing the thesis has to face.
+    Third, give the readers separate carriers in a faithful model, and ask whether the
+established record itself passes. Each reader has to be able to recover the event from
+its own view. A reader whose view stays the same whether the event happened or
+not can’t; that’s chapter seven’s wall, where nothing about the box comes through.
+Naming a crowd of readers isn’t enough. The model has to say what each one can
+read and what each one relies on.
+    Those comparisons are the evidence the claim about the world asks for.
 
 
+19.5 Where the argument has got to
+
+This is the last choice the book has to own, so here’s the whole road behind it, with
+what was shown kept apart from what was chosen.
+   Chapters one and two showed that settling something for good makes two arrows
+meet or uses fresh paper on every tick, and that on a finite machine, where the paper
+runs out, two arrows meet. Chapter three chose a price on two arrows meeting,
 Bennett’s rule, and showed that with it, on a finite machine, every move that settles
 something for good costs at least one. Chapter four built the smallest machine where
 that happens. Chapter five showed that a record with more than two positions is a
 row of cups, that a straight line of stages needs exactly one cup fewer than it has
-stages, and that the toll on the row charges at least one on any step that turns up a
-cup.
-   Chapter six showed that looking can be free. A look uses up a blank page, which
-can be handed back, and owes no floor. Chapter seven showed that a window with
-a clash can’t price exactly. Chapter eight chose what “established” means: up only
-right after a passing check of the claim.
-   Chapter nine drew what settling looks like, a sorting with a door that only swings
-one way. Chapter ten said what structure is and which ruler I chose to measure it.
-Chapter eleven showed that once the price list is fixed, the counter is arithmetic,
-and read Ethereum’s refunds as a counter leaned on where it went down. Chapter
-twelve showed what a ticked box lets you lean on, and no more. Chapter thirteen
-chose the meaning of insight: a distinction made to stay, with price and depth kept
-apart.
-   Chapter fourteen showed that over any machine, a box that answers to it and
-never comes down is a cup, with two choices left open, the price list and the event.
-Chapter fifteen showed what the toll pays for when the machine is finite, the record
-only grows and the bare machine forgets nothing. It pays for crushing two states of
-one pile.
-   Chapter sixteen let the machine read its box to take a shortcut, and tried four
-things that could happen when the data changed. One let the box keep giving an
-answer that had gone stale. Chapter seventeen showed that, under its conditions, a
-machine’s own shortcuts can’t all be judged from inside it, and that the commitment
-can still be recorded. Chapter eighteen found that of five real systems, one charges
-a fee at the write. And this chapter proposes the event, and says how the proposal
-could fail.
-
-
-19.6 Does the list of requirements pick out the toll?
-Do the requirements I’ve put on a price pick out the toll? For a list that never
-mentions the reading, the three-state example below admits several prices. Adding
-a ceiling that counts raises of the reading picks out one price exactly.
-   Call them blank, once and twice, with once and twice reading yes. There are
-two moves. The flip takes blank to once and leaves the other two where they are.
-The smooth takes once to twice, and leaves twice and blank alone. If you draw
-the arrows, the smooth lands once and twice both on twice: two arrows meet, so
-Bennett’s rule charges it. The flip lands blank and once both on once, so the rule
 262   19 Which box is worth keeping
 
 
+              stages, and that the toll on the row charges at least one on any step that turns up a
+              cup.
+                 Chapter six showed that looking can be free. A look uses up a blank page, which
+              can be handed back, and owes no floor. Chapter seven showed that a window with
+              a clash can’t price exactly. Chapter eight chose what “established” means: up only
+              right after a passing check of the claim.
+                 Chapter nine drew what settling looks like, a sorting with a door that only swings
+              one way. Chapter ten said what structure is and which ruler I chose to measure it.
+              Chapter eleven showed that once the price list is fixed, the counter is arithmetic,
+              and read Ethereum’s refunds as a counter leaned on where it went down. Chapter
+              twelve showed what a ticked box lets you lean on, and no more. Chapter thirteen
+              chose the meaning of insight: a distinction made to stay, with price and depth kept
+              apart.
+                 Chapter fourteen showed that over any machine, a box that answers to it and
+              never comes down is a cup, with two choices left open, the price list and the event.
+              Chapter fifteen showed what the toll pays for when the machine is finite, the record
+              only grows and the bare machine forgets nothing. It pays for crushing two states of
+              one pile.
+                 Chapter sixteen let the machine read its box to take a shortcut, and tried four
+              things that could happen when the data changed. One let the box keep giving an
+              answer that had gone stale. Chapter seventeen showed that, under its conditions, a
+              machine’s own shortcuts can’t all be judged from inside it, and that the commitment
+              can still be recorded. Chapter eighteen found that of five real systems, one charges
+              a fee at the write. And this chapter proposes the event, and says how the proposal
+              could fail.
+
+
+              19.6 Does the list of requirements pick out the toll?
+              Do the requirements I’ve put on a price pick out the toll? For a list that never
+              mentions the reading, the three-state example below admits several prices. Adding
+              a ceiling that counts raises of the reading picks out one price exactly.
+                 Call them blank, once and twice, with once and twice reading yes. There are
+              two moves. The flip takes blank to once and leaves the other two where they are.
+              The smooth takes once to twice, and leaves twice and blank alone. If you draw
+              the arrows, the smooth lands once and twice both on twice: two arrows meet, so
+              Bennett’s rule charges it. The flip lands blank and once both on once, so the rule
               charges it too. But only the flip raises anything, and only from blank. The smooth
               goes from yes to yes.
                  Now try requirements that never mention the reading. No charge on a move
               that changes nothing. No charge on a move that forgets nothing (both moves here
-              forget, so this one asks nothing). The same cost if you rename the states (the only
-              renaming that keeps both moves the same is leaving every name alone, so this asks
-              nothing either). A total that adds up along a run. A cost that depends only on the
-              state and the move. And a cost of one on the flip from blank. Let the price depend
-              on the state as well as the move, the way chapter seven’s clerk was allowed to. That
-              makes six steps to price, each move from each of the three states, and you can go
-              through them one at a time. The flip from once and the flip from twice change
-              nothing, so they’re free. The smooth from blank and the smooth from twice change
-              nothing, so they’re free. The flip from blank costs one. That leaves the smooth from
-              once, and nothing on the list says a word about it. Charge it nothing, and you have
-              the toll: one on the raise and nothing else. Charge it one, and you have a price on
-              merging. Charge it two, and that passes too. The list can’t choose.
-                                                                               THESE TWO READ YES
+                                                              19.6 Does the list of requirements pick out the toll?   263
 
 
-                                         blank                          once                           twice
-                                                 the raise: costs one
-                          the flip
+forget, so this one asks nothing). The same cost if you rename the states (the only
+renaming that keeps both moves the same is leaving every name alone, so this asks
+nothing either). A total that adds up along a run. A cost that depends only on the
+state and the move. And a cost of one on the flip from blank. Let the price depend
+on the state as well as the move, the way chapter seven’s clerk was allowed to. That
+makes six steps to price, each move from each of the three states, and you can go
+through them one at a time. The flip from once and the flip from twice change
+nothing, so they’re free. The smooth from blank and the smooth from twice change
+nothing, so they’re free. The flip from blank costs one. That leaves the smooth from
+once, and nothing on the list says a word about it. Charge it nothing, and you have
+the toll: one on the raise and nothing else. Charge it one, and you have a price on
+merging. Charge it two, and that passes too. The list can’t choose.
+                                                                 THESE TWO READ YES
 
 
-                                                               changes nothing: free         changes nothing: free
+                           blank                          once                           twice
+                                   the raise: costs one
+            the flip
 
 
-                                                                                nothing, one or two?
-                      the smooth
-                                                                                     yes to yes
+                                                 changes nothing: free         changes nothing: free
 
 
-                                 changes nothing: free                                       changes nothing: free
-
-              Two moves on three states, six steps to price. The list settles five of them. The smooth from once merges and
-                                       raises nothing, and the list has nothing to say about it.
-                 What chooses is a requirement that names the record: over any run, the total is
-              never more than the number of times the reading went up. The smooth from once
-              raises nothing, so it has to cost nothing. With the floor from the toll, that leaves
-              exactly one price, one per raise and nothing else, which is chapter eleven’s price
-              again. So the uniqueness is real, and it’s small. It holds once you’ve said which
-              reading you’re charging for. And which reading deserves the charge is the pointer
-              thesis, which is still a thesis.
-                 The uniqueness results that do exist are about pricing information lost, and
-              they’re worth a look because they say what kind of charge a price on merging is.
-                                                  19.6 Does the list of requirements pick out the toll?   263
+                                                                  nothing, one or two?
+        the smooth
+                                                                       yes to yes
 
 
+                   changes nothing: free                                       changes nothing: free
+
+Two moves on three states, six steps to price. The list settles five of them. The smooth from once merges and
+                         raises nothing, and the list has nothing to say about it.
+   What chooses is a requirement that names the record: over any run, the total is
+never more than the number of times the reading went up. The smooth from once
+raises nothing, so it has to cost nothing. With the floor from the toll, that leaves
+exactly one price, one per raise and nothing else, which is chapter eleven’s price
+again. So the uniqueness is real, and it’s small. It holds once you’ve said which
+reading you’re charging for. And which reading deserves the charge is the pointer
+thesis, which is still a thesis.
+   The uniqueness results that do exist are about pricing information lost, and
+they’re worth a look because they say what kind of charge a price on merging is.
 John Baez, Tobias Fritz and Tom Leinster, mathematicians who study how maps fit
 together (the subject is called category theory), asked what a measure of information
 loss has to look like. They proved that for maps that keep track of the probabilities,
 Shannon’s entropy, up to a constant factor, is the only measure of information loss
-with three natural properties: it adds up along a chain of maps, it mixes the way
-probabilities mix, and it changes smoothly.
-    János Aczél, Bruno Forte and Che Tat Ng, mathematicians who worked on
-functional equations, asked which entropies deserve to be called natural, and proved
-that the ones with a short list of natural properties are exactly the mixtures of
-Shannon’s and Hartley’s, where Hartley’s is just the log of the count. So even for
-merges, the choice between the average and the count is a real choice. Both price
-merges. Neither prices raises, so neither picks out the toll, and that’s the three states
-again, at a larger size.
-    On the other side of the fence, Luciano Pomatto, Philipp Strack and Omer Tamuz,
-economists who asked what learning something should cost, proved a uniqueness
-result for what it costs to get information, when running the same experiment twice
-costs exactly twice as much as running it once. That prices producing a signal, which
-is a different matter from chapter six’s copy onto a blank page; the copy owes no
-floor and borrows fresh paper.
-    Most of that isn’t a machine. The arguments in this book are about any states
-and any moves, and chapter eighteen’s copies are small pieces of four of somebody
-else’s systems. The smallest machine is the box from chapter four, with every part
-named and every price written down. That’s where everything above has something
-to bump into. If a statement up there doesn’t mean what I think it means, the box
-and the four copies are where it shows.
-    Every price in this book so far is one I wrote down. Whether the world charges
-anything like it, in heat, is a question for physics, and it’s the next chapter.
-PA RT I I I
+264   19 Which box is worth keeping
+
+
+              with three natural properties: it adds up along a chain of maps, it mixes the way
+              probabilities mix, and it changes smoothly.
+                  János Aczél, Bruno Forte and Che Tat Ng, mathematicians who worked on
+              functional equations, asked which entropies deserve to be called natural, and proved
+              that the ones with a short list of natural properties are exactly the mixtures of
+              Shannon’s and Hartley’s, where Hartley’s is just the log of the count. So even for
+              merges, the choice between the average and the count is a real choice. Both price
+              merges. Neither prices raises, so neither picks out the toll, and that’s the three states
+              again, at a larger size.
+                  On the other side of the fence, Luciano Pomatto, Philipp Strack and Omer Tamuz,
+              economists who asked what learning something should cost, proved a uniqueness
+              result for what it costs to get information, when running the same experiment twice
+              costs exactly twice as much as running it once. That prices producing a signal, which
+              is a different matter from chapter six’s copy onto a blank page; the copy owes no
+              floor and borrows fresh paper.
+                  Most of that isn’t a machine. The arguments in this book are about any states
+              and any moves, and chapter eighteen’s copies are small pieces of four of somebody
+              else’s systems. The smallest machine is the box from chapter four, with every part
+              named and every price written down. That’s where everything above has something
+              to bump into. If a statement up there doesn’t mean what I think it means, the box
+              and the four copies are where it shows.
+                  Every price in this book so far is one I wrote down. Whether the world charges
+              anything like it, in heat, is a question for physics, and it’s the next chapter.
+PA RT I I I
 
 
 
@@ -14733,8 +14754,8 @@ states on the record’s own yes side
 own state, and claims about the world only through
 stated assumptions about whatever measured them
 69b. On Ethereum the gas the last block used sets cited (EIP-1559); the          19
-the next base fee, an eighth up after a full block and reading is mine
-an eighth down after an empty one, and every copy
+the next base fee, 800 rises to 900 after a full block reading is mine
+and falls to 700 after an empty one, and every copy
 reads it and acts on it, so being copied and relied
 on doesn’t by itself pick out the established record
 70. There’s at most one pointer, since each              shown                   19

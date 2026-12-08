@@ -2800,9 +2800,14 @@ relied on by parties who did not make it.
 \argued{sec:worth-keeping}
 
 \begin{example}[A rival event that is copied and relied on]\label{spec:base-fee} \kind{shown}
-Let a block's base fee be $b$, its target use $g^*$ (half the block limit) and its use $g$. The next base
-fee is $b+b(g-g^*)/(8g^*)$, rounded down. A full block ($g=2g^*$) takes $800$ to $900$; an empty block
-takes $800$ to $700$. Every copy of the chain reads the last block's use and acts on it.
+Use the ordinary EIP-1559 update, with previous base fee $b$ in whole units, positive target $g^*$
+(half the block limit in this example), and actual gas use $g$. Work out the size of the adjustment
+before choosing its direction. Put $d=\lfloor b\,|g-g^*|/(8g^*)\rfloor$.
+Above target the next fee is $b+\max(1,d)$, at target it stays $b$, and below target it is $b-d$.
+At $b=800$, a full block ($g=2g^*$) and an empty one ($g=0$) both give $d=100$,
+hence next fees 900 and 700 respectively. For a rounding check, let $b=80$ and $g^*=100$.
+Both $g=99$ and $g=101$ give $d=\lfloor80/800\rfloor=0$. The former leaves the fee at 80.
+The latter raises it to 81. Every copy validating the next block uses the previous block's gas use.
 \end{example}
 
 \argued{sec:worth-keeping}

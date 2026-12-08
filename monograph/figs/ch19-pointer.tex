@@ -1,11 +1,11 @@
-\begin{thfigure}{Each event drawn as the set of states where it holds. A pointer passes the test and sits inside every other set that passes, so there can't be two different ones.}
+\begin{thfigure}{The shaded event passed the readers' test too. Pick a dot inside its boundary. Can you find it inside each of the three larger loops? Only positions the machine can reach are on this sheet.}
 \begin{tikzpicture}[x=1cm,y=1cm]
   \def\pip#1#2{\fill[th-ink] (#1,#2) circle (0.045);}
   % the states the machine can actually reach: a sheet of them, with its shadow
   \fill[th lighthatch] (6.02,2.08) ellipse (5.6 and 2.45);
   \fill[th-paper] (5.9,2.2) ellipse (5.6 and 2.45);
   \thline{(5.9,2.2) ellipse (5.6 and 2.45)}
-  \node[th caps,anchor=west] at (0.2,4.95) {the states the machine can actually reach};
+  \node[th caps,text=th-ink,anchor=west] at (0.2,4.95) {the states the machine can actually reach};
   % the events that pass the test
   \begin{scope}[rotate around={8:(5.0,2.3)}]
     \thline{(5.0,2.3) ellipse (3.7 and 1.55)}
@@ -27,6 +27,6 @@
   \draw[th faint,line width=0.5pt] (5.9,-0.55) -- (5.9,0.28);
   \node[th small,anchor=north] at (5.9,-0.55) {and a third};
   \draw[th red,line width=0.6pt] (7.0,2.5) -- (8.6,4.75);
-  \node[th redlabel,font=\itshape\footnotesize,anchor=west] at (8.7,4.85) {the pointer: inside all three};
+  \node[th redlabel,font=\itshape\footnotesize,anchor=west] at (8.7,4.85) {the pointer passes too};
 \end{tikzpicture}
 \end{thfigure}
