@@ -4283,298 +4283,298 @@ page	line	decision	reading	revision	original
 142	4	retain	Keep the NO start, subsequent lasting YES, and the same rule at every tick.		starts at NO and follows a new YES that stays, under one fixed rule with a move
 142	5	retain	Every state needs a next move for the infinite-run conclusion, and the two alternatives should be stated again here.		for every state. That’s the case the merge-or-fresh conclusion covers. A grouping by
 142	6	retain	The grouping alone gives no observed crossing or charge. The closing question can now lead to the counter.		itself doesn’t hand you that run, or its price.
-143	1	pending			CHAPTER 11
-143	2	pending			The counter
-143	3	pending			Put a pencil mark beside the box each time you press the stamp. Who’s keeping
-143	4	pending			the total? You are. Close the door and leave the machine to run overnight. In the
-143	5	pending			morning you want to ask it how many marks it owes you. That piece of paper has to
-143	6	pending			go inside the door with it.
-143	7	pending			So this chapter is about what a running total inside a machine has to be before
-143	8	pending			you’re allowed to call it a receipt. Here’s the answer first, because it’s short, and
-143	9	pending			then the chapter is about why each word is there: a receipt is a total that lives in the
-143	10	pending			state, that only climbs, that equals the sum of what was charged, and that nothing
-143	11	pending			else could have been.
-143	12	pending			11.1 A stick, split down the middle
-143	13	pending			The oldest receipt I could find that you can still hold is a piece of wood. From about
-143	14	pending			1100, under Henry the First, until 1826, the English treasury recorded what it was
-143	15	pending			owed on tally sticks: a strip of hazel, notched across with cuts of set widths, then
-143	16	pending			split lengthwise so each half carried the same notches. The treasury’s own handbook
-143	17	pending			from around 1180, the Dialogue of the Exchequer, gives the widths: a thumb’s width
-143	18	pending			for a hundred pounds, a swollen barleycorn for a pound, a bare cut for a penny.
-143	19	pending			The payer kept one half, called the stock, which is one story for where the word
-143	20	pending			stockholder comes from. The treasury kept the other. When the time came to settle,
-143	21	pending			you laid the two halves together, and only the two original halves fit, because wood
-143	22	pending			splits along a grain nobody can copy. Add a notch to your half and the other half
-143	23	pending			shows a gap where the partner should be. Try to take a notch away and you find
-143	24	pending			that wood can’t be uncut.
-143	25	pending			When they finally stopped using them, the clerks burned centuries of old tallies
-143	26	pending			in the furnaces under the House of Lords, overheated the flue, and burned down
-143	27	pending			the Palace of Westminster. I mention that because it’s the best fact I picked up for
-143	28	pending			this book, and because it tells you how many of them there were.
-143	29	pending			You can make one out of card. Draw a border around a strip, notch it once for
-143	30	pending			every coin you hand a friend, then split it lengthwise through the notches and keep
-143	31	pending			half each, with no trimming the edge and no fresh strip swapped in. Now add a
-143	32	pending			143
-144	1	pending			144   11 The counter
-144	2	pending			notch to one half and put the two back together, and you’ll see the mismatch straight
-144	3	pending			away. You can’t put a cut back either; a patch is just one more thing to look at. The
-144	4	pending			total is the notches, one per coin, and the count only climbs. Both halves started
-144	5	pending			with the same count, so if they disagree now, somebody changed one, though the
-144	6	pending			mismatch won’t tell you who. What the stick gives you is a comparison you can
-144	7	pending			make, not an object nobody can forge.
-144	8	pending			Economists read the same stick another way, and they’re not wrong either. Alfred
-144	9	pending			Mitchell-Innes made the treasury tally his star witness in 1913 that money is credit:
-144	10	pending			the crown paid the people it owed by “raising a tally” on some branch of its income,
-144	11	pending			a wooden promise to pay. A receipt to me, money to him, and it’s the same piece
-144	12	pending			of wood. Narayana Kocherlakota proved a version of his point. In a wide range
-144	13	pending			of economies where nobody can be held to a promise, anything money lets people
-144	14	pending			do, a memory of everyone’s past dealings lets them do too. His title says it in three
-144	15	pending			words: money is memory.
-144	16	pending			11.2 Why it has to climb
-144	17	pending			Chapter zero already showed why there are no refunds. If a later move could pay
-144	18	pending			you back, the move that settles charges you one, the next move hands it back, and
-144	19	pending			the whole run comes out free. A total that can come back down is an accountant
-144	20	pending			you can lean on to revise the books, and then you get a receipt reading “This run
-144	21	pending			cost at least one” for a run that, netted out, cost nothing. So the count only climbing
-144	22	pending			isn’t decoration. It’s what makes “at least” mean something.
-144	23	pending			The same rule turns up in two places that have nothing to do with each other,
-144	24	pending			pointing in opposite directions, and that’s a big part of why I trust it.
-144	25	pending			In 1978 Leslie Lamport asked how a set of computers passing each other messages,
-144	26	pending			with no shared clock, could ever agree on what happened before what. His answer
-144	27	pending			is a counter on each machine with two rules: raise it before you do anything, by one
-144	28	pending			or more, and when a message arrives carrying the sender’s count, jump your own
-144	29	pending			counter above it, never below your own. Those counters, he showed, respect cause
-144	30	pending			and effect: if this caused that, this has the smaller number. And they do it, in his
-144	31	pending			words, “with no actual timing mechanism.” They’re clocks only in name.
-145	1	pending			11.2 Why it has to climb   145
-145	2	pending			Alice                                  Bob                                Carol
-145	3	pending			elsewhere
-145	4	pending			1           a local act                          0
-145	5	pending			sends
-145	6	pending			2                    messa
-145	7	pending			g   e
-145	8	pending			receives: above
-145	9	pending			3
-145	10	pending			his 0 and the 2
-145	11	pending			next local act                                  1
-145	12	pending			4 replies             an unrelated act
-145	13	pending			reply
-145	14	pending			5           receives: above
-145	15	pending			her 2 and the 4
-145	16	pending			Start at the unrelated act stamped 1. Can you trace a message from it to the reply? Putting the numbers in
-145	17	pending			order is easy. Showing that one act could affect another takes a path.
-145	18	pending			Try it with three people passing notes and you’ll see it work in two minutes. Then
-145	19	pending			let one of them reset their counter to zero after reading a note, and watch a reply
-145	20	pending			come out numbered before the note it replies to. A counter that goes down can’t
-145	21	pending			be leaned on for order. The other direction doesn’t hold, though: two people can
-145	22	pending			number two unrelated acts 1 and 2, and the numbers alone don’t say the first caused
-145	23	pending			the second.
-145	24	pending			Where did Lamport get it? In the notes he keeps on his own papers, he says
-145	25	pending			the timestamps came from an earlier note by Paul Johnson and Bob Thomas on
-145	26	pending			keeping copies of a database in step, whose method wasn’t quite right: it let things
-145	27	pending			happen in an order that broke cause and effect. What let him see the fix, he says,
-145	28	pending			was special relativity, which teaches that the one order of events everybody agrees
-145	29	pending			on is the order of what could have caused what. And he passes on a line from Jim
-145	30	pending			Gray, the database man whose wedding you met in chapter eight: Gray had heard
-145	31	pending			two opinions of the paper, that it was trivial and that it was brilliant. Lamport says
-145	32	pending			he can’t argue with the first and isn’t inclined to argue with the second.
-145	33	pending			Now the other direction. In 1949 Alan Turing, and in 1967 Robert Floyd, each
-145	34	pending			asked how you prove a program stops. Both times the answer was to find a number
-145	35	pending			that goes down on every step and can’t go down forever, like a whole number that
-145	36	pending			can’t go below zero. If every step lowers it, the steps can’t go on forever. Up-only
-145	37	pending			gives you order, and down-only gives you stopping. They’re the same shape, seen
-145	38	pending			from the two ends: a number that only goes one way is something you can build on.
-145	39	pending			And there’s a real case where a counter was allowed to go down and got gamed
-145	40	pending			exactly there. Ethereum keeps a shared notebook on many computers. Each runs
-145	41	pending			the instructions that go with a new entry so the copies agree. It counts that work in
-145	42	pending			units called gas, and for years it gave gas back when a program freed up storage.
-145	43	pending			Someone noticed you could fill storage when gas was cheap, hold it, and cash the
-146	1	pending			146   11 The counter
-146	2	pending			refunds when gas was dear, and a token was built to do exactly that. The real work
-146	3	pending			in a block could reach nearly twice the block’s stated limit. In 2021 a change called
-146	4	pending			EIP-3529 cut the refunds sharply and capped them at one fifth of the gas used. The
-146	5	pending			written reasons are the token and those overfull blocks. I read both as the same
-146	6	pending			lesson: a counter that goes down was being leaned on at the place where it went
-146	7	pending			down. Gas comes back in a later chapter, as the one real system of five that charges
-146	8	pending			at the moment of the write.
-146	9	pending			11.3 The total is the charges and nothing else
-146	10	pending			The next property is the plainest. The counter after a step is the counter before, plus
-146	11	pending			what that step was charged. Add up a whole run, and all the middle values cancel
-146	12	pending			out, the way a sum of differences collapses to last minus first. The total is the sum
-146	13	pending			of the charges.
-146	14	pending			Why say it? Because it’s the property that fails quietly. Say a machine charges
-146	15	pending			one for raising its record, and somewhere in its error handling forgets to add the
-146	16	pending			charge when the step fails halfway through. Or it charges two on one path and one
-146	17	pending			on another for the same move. Or it has one step that writes the counter directly.
-146	18	pending			Then the counter is mostly the sum of the charges, and “mostly” is the whole gap
-146	19	pending			between a receipt and a note that says “trust me, about this much.” Try the step that
-146	20	pending			failed halfway through. The charge here is on the attempt. The counter has to add
-146	21	pending			that charge even on the way out through the error handler. For a machine built that
-146	22	pending			way, the rule can’t fail. What can fail is the claim that a real machine is built that
-146	23	pending			way, and checking that means going through every move it has, the failure branches
-146	24	pending			included, one at a time. It’s dull, and it’s the whole job.
-146	25	pending			One thing it doesn’t say is that every unit bought something. The total is exact
-146	26	pending			about what was spent. What the spending was worth is a later chapter’s question.
-146	27	pending			11.4 Only one honest count
-146	28	pending			Give two people the same price list and start their books at zero. This move costs
-146	29	pending			one. The next one is free. The third costs one again. When you get to the end of the
-146	30	pending			three moves could one book say two and the other three, if both people used the
-146	31	pending			list?
-146	32	pending			Try to find the first line where the books differ. They agreed on the line above it.
-146	33	pending			They both added the price of the very same move. So they still agree. That works
-146	34	pending			however many moves you took. It says something about every state you can actually
-146	35	pending			get to from that start. It says nothing about an entry in a book for a place you never
-146	36	pending			reached.
-147	1	pending			11.5 The toll’s arithmetic is an old trick   147
-147	2	pending			Give the two bookkeepers a page for a place the machine never visits. What entry
-147	3	pending			on the journey could settle a disagreement on that page?
-147	4	pending			And one thing follows that’s easy to miss. Say the counter is part of the state.
-147	5	pending			Then a run that comes back to a state it’s already been in has the same counter both
-147	6	pending			times, so the moves around that loop cost nothing in total, and that’s the only kind
-147	7	pending			of loop the machine can go round. Every paid move lands it on a state it’s never
-147	8	pending			been in, because the counter is higher there than anywhere before. So a counter
-147	9	pending			that only climbs is itself paid for in fresh paper. Now take a finite machine where a
-147	10	pending			move costs the same wherever you press it. Play any move over and over and the
-147	11	pending			states come back around. That’s a loop, and a loop costs nothing, so no move can
-147	12	pending			be priced above zero at all. A machine that keeps its own receipt, with even one
-147	13	pending			paid move, needs endlessly many states. That’s chapter two again, coming up from
-147	14	pending			underneath.
-147	15	pending			Here’s a puzzle that shows where the “only one” stops. Take the one-switch
-147	16	pending			machine whose set costs one and whose reset costs zero. Set it once and it’s up.
-147	17	pending			Reset it and set it again, and it’s up again, in the same state. Now picture a second
-147	18	pending			machine that keeps the whole list of moves. To it, the first trip reads “set.” Start
-147	19	pending			again for the second trip and the list reads “set, reset, set.” Both end with the switch
-147	20	pending			up. There’s always exactly one way to carry a list of moves over into the second
-147	21	pending			machine, which is to run it. What you can’t always carry over is the first machine’s
-147	22	pending			states, because two lists that land the first machine on the same state can land the
-147	23	pending			second on different ones. You can do it exactly when the second machine never tells
-147	24	pending			apart two lists the first one treats the same. Joseph Goguen put that as a general
-147	25	pending			rule in 1972, in a paper whose title says it outright, “Realization is universal,” and
-147	26	pending			Thomas Colcombet and Daniela Petrişan redid it in 2020. None of that uses the toll
-147	27	pending			at all.
-147	28	pending			The nearest relative in physics is in thermodynamics. Elliott Lieb and Jakob
-147	29	pending			Yngvason showed in 1999 that once you fix which states can be reached from which,
-147	30	pending			and that order follows a short list of rules, there’s a quantity that goes up exactly
-147	31	pending			along it. It’s the only one, once you pick where zero is and what one unit is. Their
-147	32	pending			order goes in and their count comes out forced. Here the price list goes in and the
-147	33	pending			count comes out forced.
-147	34	pending			11.5 The toll’s arithmetic is an old trick
-147	35	pending			It would be nice to have a new kind of cost argument here. This isn’t one. The
-147	36	pending			toll is a case of a technique computer scientists have used since 1985, and that a
-147	37	pending			mathematician studying whether things settle down had, in another form, in 1892.
-147	38	pending			One move can look cheap because somebody paid for it three moves ago. How
-147	39	pending			do you keep that earlier payment in view? Give each state a number for how much
-148	1	pending			148   11 The counter
-148	2	pending			is stored up in it. That number is its potential, and keeping accounts with it is called
-148	3	pending			the potential method. Then look at each step and ask: does the step’s cost, plus the
-148	4	pending			change in potential, ever come out negative? If it never does, then any run costs at
-148	5	pending			least as much as the potential dropped from start to finish, because the drop had to
-148	6	pending			be paid for along the way. Robert Tarjan set it out in 1985, crediting the potential
-148	7	pending			view to Daniel Sleator. Tarjan used it the other way round, to show a run costs at
-148	8	pending			most so much.
-148	9	pending			Do his stack example with coins. Every operation takes some coins off the top,
-148	10	pending			maybe none, then puts one on, and costs one for each coin it moves. Let the potential
-148	11	pending			be the number of coins. An operation that takes off k coins and puts one on costs k
-148	12	pending			+ 1 and changes the potential by 1 minus k, so its cost plus the change is exactly 2,
-148	13	pending			every time. Try three operations from empty. Put one coin on, put another on, then
-148	14	pending			take both off and put one on. You moved one coin, then one, then three. That’s five
-148	15	pending			moves. Add the one coin left on the stack and you get six, twice the three operations.
-148	16	pending			Why does that addition work? Every change in the stack carries into the next count.
-148	17	pending			Add all the changes from empty and only the final pile remains. The moves plus that
-148	18	pending			pile come to two per operation. The moves alone can cost no more.
-148	19	pending			The decreasing number underneath it is Aleksandr Lyapunov’s, from his 1892
-148	20	pending			doctoral thesis on whether a moving system settles down. It was in Russian. A
-148	21	pending			French translation came out in 1907, made by a French naval engineer, Édouard
-148	22	pending			Davaux, and corrected by Lyapunov himself. The English one came out in 1992,
-148	23	pending			a hundred years after the original, translated from the French. A translation of a
-148	24	pending			translation. Did the computer scientists of 1985 get it from him? I can’t tell you,
-148	25	pending			and nothing here needs them to have. What I have is a picture: the same idea, a
-148	26	pending			number that only goes one way along a run, in a thesis about whether a moving
-148	27	pending			system settles down and in a paper about data structures, close to a century apart.
-148	28	pending			Now point it at the record. Let the potential be one when the record says not
-148	29	pending			done and zero when it says done. A step that takes not done to done drops the
-148	30	pending			potential by one, so for the step’s cost plus the change in potential not to come out
-148	31	pending			negative, that step has to cost at least one. That’s the toll, exactly. And “any run
-148	32	pending			from not done to done costs at least one” is just the method’s usual conclusion, the
-148	33	pending			potential dropping from one to zero.
-148	34	pending			Now ask for the other direction too, that a step never costs more than the
-148	35	pending			potential it drops. The two together pin every price exactly: one on a step that
-148	36	pending			settles something, zero on every other step, and nothing ever going back to not
-148	37	pending			done. There’s one catch. That only works if the price can depend on where the step
-148	38	pending			starts. With a single price per button, like the stamp, a button that settles once still
-148	39	pending			costs one when it’s pressed again on done, so no price list per button can meet both
-148	40	pending			directions.
-149	1	pending			11.5 The toll’s arithmetic is an old trick   149
-149	2	pending			not done, potential 1                               done, potential 0
-149	3	pending			1              the ceiling, at most the drop
-149	4	pending			0                0                                0               0
-149	5	pending			the floor, at least the drop
-149	6	pending			the count
-149	7	pending			A floor and a ceiling at the drop pin every price: one on the step that settles, zero on every other, when the
-149	8	pending			price may depend on where the step starts.
-149	9	pending			Try keeping the bill two ways. Put a clerk beside the machine. At every move the
-149	10	pending			clerk adds its price to the running bill. At the end you get the machine’s answer and
-149	11	pending			the clerk’s total. Norman Danner and Daniel Licata used that arrangement to reason
-149	12	pending			about the cost of programs. Or give each move its price ahead of time, as a tag that
-149	13	pending			adds up as the moves do; those are Shin-ya Katsumata’s grades, which Dominic
-149	14	pending			Orchard and two coauthors put into a working language. The potential method
-149	15	pending			itself went into the checking of programs before any of those, with Martin Hofmann
-149	16	pending			and Steffen Jost, and Jan Hoffmann, Klaus Aehlig and Hofmann after them.
-149	17	pending			So what’s different here? When the number gets written. A cost checked ahead
-149	18	pending			of time gets checked before the program runs, by whoever checks it. A cost kept
-149	19	pending			in the state gets written while it runs, by the step itself. The number is the same,
-149	20	pending			and the moment of truth is different. On a program with loops whose cost depends
-149	21	pending			on its input, a fixed tag can only bound the cost, while the counter holds the exact
-149	22	pending			number. Cost-aware type theories like calf, from Yue Niu, Robert Harper and two
-149	23	pending			coauthors, reason about such costs with proofs.
-149	24	pending			And there’s one more neighbor, closer than any of those. A number the step
-149	25	pending			keeps up to date and nothing else ever reads is what people who prove programs
-149	26	pending			correct call ghost state. Susan Owicki and David Gries used it in 1976, crediting the
-149	27	pending			first use they’d found to Maurice Clint, because some true facts about a program
-149	28	pending			can’t be proved without it. Their rule lets it appear only where it’s being updated
-149	29	pending			itself, so it never steers the program. Jean-Christophe Filliâtre and two coauthors
-149	30	pending			worked out when ghost code can be removed without changing what the program
-149	31	pending			computes. By that test the counter is ghost whenever no step reads it. So what
-149	32	pending			does putting it in the step buy? Two things. The number is there while the machine
-149	33	pending			runs, where somebody looking through a window can see it, not only inside a proof
-150	1	pending			150   11 The counter
-150	2	pending			written afterwards. And the rule that keeps it covers every move the machine has,
-150	3	pending			so every run.
-150	4	pending			Put your pencil in the not-done part of a map. Trace any road to the done part.
-150	5	pending			Somewhere that road crosses the border. If every crossing costs at least one, could a
-150	6	pending			cleverer route get you there free? That’s the cheapest-path argument from chapter
-150	7	pending			four. Machines with prices on their arrows go back to Marcel-Paul Schützenberger
-150	8	pending			in 1961.
-150	9	pending			Physicists ask a related question. Give somebody a list of operations they may do
-150	10	pending			for free. Is there a quantity that no sequence of those operations can increase? Such
-150	11	pending			a quantity is called a monotone. Bob Coecke, Tobias Fritz and Robert Spekkens gave
-150	12	pending			the general setup, Fritz worked out its algebra, and Tomáš Gonda and Spekkens
-150	13	pending			cataloged quantities of that kind.
-150	14	pending			In this book, a free move can’t raise the reading, and no move can lower it. So a
-150	15	pending			free move leaves it where it was. Trace a paid arrow forward and the reading might
-150	16	pending			rise. Trace a free arrow forward or put your pencil on its tip and trace it backward.
-150	17	pending			The reading at its two ends is the same. Along any path made of forward steps and
-150	18	pending			backward free steps the reading never drops. Theirs is a number and ours can be a
-150	19	pending			whole row of cups, but that’s the rule we share.
-150	20	pending			So what’s new, if the method isn’t? Only where it’s pointed. Tarjan and Sleator’s
-150	21	pending			method proves things about costs. What this book adds is which potential, the one
-150	22	pending			that drops when something settles, and what happens to that when you can only
-150	23	pending			see part of the state through a window.
-150	24	pending			11.6 What the counter is, said once
-150	25	pending			A receipt is a total that lives in the state, only climbs, equals the sum of the charges
-150	26	pending			on every path including the failures, and is the only such total, on every state a run
-150	27	pending			from the start reaches, for its price list. Each of those had a home before this book:
-150	28	pending			the stick for a total that lives in the state, Lamport’s clocks for climbing, Turing’s and
-150	29	pending			Floyd’s numbers that only go down for the same rule run backwards, the canceling
-150	30	pending			sum for adding up, the step-by-step argument for the one honest count. None of
-150	31	pending			them is physics, and none of them says what the charges should be. Once you’ve
-150	32	pending			chosen the charges, the counter is the arithmetic.
-150	33	pending			Lay the two halves of the stick together and you can check the notches. Now
-150	34	pending			cover them with your thumb. Take one photo of a stick with one notch and another
-150	35	pending			of a stick with two. If everything else in the photos looks alike, what count will you
-150	36	pending			give me? Whichever number you pick, hand me that same answer for both photos
-150	37	pending			and one will be wrong. To read the count, something you can see has to change
-150	38	pending			with it.
+143	1	retain	Retain the new chapter number after the closing question about who keeps the bill.		CHAPTER 11
+143	2	retain	The counter names the object that will answer that question.		The counter
+143	3	retain	Keep the hand-made pencil mark, and say when a press costs one penny.		Put a pencil mark beside the box each time you press the stamp. Who’s keeping
+143	4	retain	Who's keeping the total makes closing the room and sending the observer home meaningful.		the total? You are. Close the door and leave the machine to run overnight. In the
+143	5	revise	Asking how much the box owes you confuses its cost with a debt to the observer.	Ask what the machine charged in the observer's absence.	morning you want to ask it how many marks it owes you. That piece of paper has to
+143	6	revise	Paper going inside a door doesn't automatically let the machine write on it.	Give the box an actual counting window advanced on charged moves.	go inside the door with it.
+143	7	retain	The running total has to be readable in the running machine.		So this chapter is about what a running total inside a machine has to be before
+143	8	revise	Before you're allowed to call it a receipt sounds like a permission test.	Try a paid move, a free move and a paid move and read the three results.	you’re allowed to call it a receipt. Here’s the answer first, because it’s short, and
+143	9	retain	Retain the requirement that the total be part of the state, translated into a window on the device.		then the chapter is about why each word is there: a receipt is a total that lives in the
+143	10	revise	Only climbs could be taken to demand a rise even on a free move.	Show 1, 1, 2 before asking what the count guarantees.	state, that only climbs, that equals the sum of what was charged, and that nothing
+143	11	revise	Nothing else could have been needs a fixed start and price list.	Ask whether anyone following the same prices from zero could get a different figure.	else could have been.
+143	12	retain	Keep the heading, whose split anticipates a comparison of two pieces that really match.		11.1 A stick, split down the middle
+143	13	revise	The oldest receipt I could find may prompt a contest about priority where the actual object matters.	Introduce the wooden receipt by why it made sense to the narrator.	The oldest receipt I could find that you can still hold is a piece of wood. From about
+143	14	retain	Retain the date range and identify Henry I as the king.		1100, under Henry the First, until 1826, the English treasury recorded what it was
+143	15	retain	Keep hazel, cuts of different widths and the name tally stick.		owed on tally sticks: a strip of hazel, notched across with cuts of set widths, then
+143	16	retain	The lengthwise split has to pass through the marks; two independently marked sticks won't do.		split lengthwise so each half carried the same notches. The treasury’s own handbook
+143	17	retain	Keep the handbook’s age and title and introduce Richard fitz Nigel through his job there.		from around 1180, the Dialogue of the Exchequer, gives the widths: a thumb’s width
+143	18	retain	Retain the hundred pounds, pound and penny examples. Explain barleycorn as a grain.		for a hundred pounds, a swollen barleycorn for a pound, a bare cut for a penny.
+143	19	retain	Retain the name of the longer half and qualify the suggested link to stockholder.		The payer kept one half, called the stock, which is one story for where the word
+143	20	retain	Keep the other physical half with the treasury, ready for comparison.		stockholder comes from. The treasury kept the other. When the time came to settle,
+143	21	revise	Only the two originals fit is an absolute anti-forgery assertion the demonstration cannot establish.	Compare grain and corresponding cuts across a particular join.	you laid the two halves together, and only the two original halves fit, because wood
+143	22	revise	Nobody can copy a grain is stronger than observing a mismatch in the two pieces at hand.	Ask what wood faces the extra cut on the opposite piece.	splits along a grain nobody can copy. Add a notch to your half and the other half
+143	23	retain	The absent partner is something the reader can now point to.		shows a gap where the partner should be. Try to take a notch away and you find
+143	24	retain	Keep the distinction between a new cut and the original uncut surface.		that wood can’t be uncut.
+143	25	retain	Keep disposing of the old tallies after their official use ended; date the disposal separately.		When they finally stopped using them, the clerks burned centuries of old tallies
+143	26	retain	The stoves under the Lords and the overheated flues connect the wood to the fire.		in the furnaces under the House of Lords, overheated the flue, and burned down
+143	27	revise	Burned down the palace sounds like every part was lost.	Say much of the Palace of Westminster burned.	the Palace of Westminster. I mention that because it’s the best fact I picked up for
+143	28	revise	The fire alone doesn't establish how many sticks there were.	Keep the author's pleasure in the fact and give the recorded two cartloads.	this book, and because it tells you how many of them there were.
+143	29	revise	The card instruction needs to make two half-notches that will actually agree.	Fold the bordered strip along its length before snipping its folded edge.	You can make one out of card. Draw a border around a strip, notch it once for
+143	30	retain	The tally counts one coin per notch; use pennies of equal value for the exercise.		every coin you hand a friend, then split it lengthwise through the notches and keep
+143	31	retain	Keep a half apiece without trimming or replacing it and compare it to its actual partner.		half each, with no trimming the edge and no fresh strip swapped in. Now add a
+143	32	retain	The centered folio is separate from the card instruction that continues overleaf.		143
+144	1	retain	The running title locates the rest of the split-card exercise.		144   11 The counter
+144	2	retain	Keep the act of adding a notch to just one half before fitting the two back together.		notch to one half and put the two back together, and you’ll see the mismatch straight
+144	3	retain	A visible alteration is the limit of what the card experiment shows.		away. You can’t put a cut back either; a patch is just one more thing to look at. The
+144	4	retain	One notch per equal coin lets both people count what they handed over.		total is the notches, one per coin, and the count only climbs. Both halves started
+144	5	retain	Preserve agreement at the start and separation of the halves before something changes.		with the same count, so if they disagree now, somebody changed one, though the
+144	6	retain	The discrepancy doesn't tell the reader which partner acted.		mismatch won’t tell you who. What the stick gives you is a comparison you can
+144	7	retain	Retain this boundary on what presenting the original pieces establishes.		make, not an object nobody can forge.
+144	8	revise	Not wrong either opens by defending economists before the reader has an issue with them.	Give the tally an actual second job, a claim on income still to come.	Economists read the same stick another way, and they’re not wrong either. Alfred
+144	9	retain	Keep Mitchell-Innes's name, date and argument about credit.		Mitchell-Innes made the treasury tally his star witness in 1913 that money is credit:
+144	10	revise	Raising a tally on a branch of income is obscure without a debtor and a source of funds.	Have the crown issue a claim on taxes it expects to collect.	the crown paid the people it owed by “raising a tally” on some branch of its income,
+144	11	retain	The same object can be read as evidence of a count or as a promise to a creditor.		a wooden promise to pay. A receipt to me, money to him, and it’s the same piece
+144	12	revise	Proved a version could imply a finding about this historical stick.	Introduce Kocherlakota with date and the separate question his economic model answers.	of wood. Narayana Kocherlakota proved a version of his point. In a wide range
+144	13	retain	The absence of binding promises is a condition on the modeled exchanges.		of economies where nobody can be held to a promise, anything money lets people
+144	14	retain	Retain the one-way claim from an exchange possible with money to support by a shared memory.		do, a memory of everyone’s past dealings lets them do too. His title says it in three
+144	15	retain	Keep the title as the economist's own three words after explaining what the result covers.		words: money is memory.
+144	16	retain	The heading raises a question that a charge and a refund can settle.		11.2 Why it has to climb
+144	17	revise	No refunds can sound like a claim about all bills or all prices.	Press a button costing one and then consider a button returning the penny.	Chapter zero already showed why there are no refunds. If a later move could pay
+144	18	retain	Keep the one-unit charge and the separate subsequent refund.		you back, the move that settles charges you one, the next move hands it back, and
+144	19	revise	Whole run comes out free needs the distinction between gross charges and net payment.	Ask the reader both questions and work out one and zero.	the whole run comes out free. A total that can come back down is an accountant
+144	20	revise	An accountant you can lean on can turn a valid refund into an accusation of dishonesty.	Show the two legitimate bill entries and state which one the counter measures.	you can lean on to revise the books, and then you get a receipt reading “This run
+144	21	retain	Keep the lower bound attributed specifically to charges incurred.		cost at least one” for a run that, netted out, cost nothing. So the count only climbing
+144	22	retain	The later inspection must still be able to recover the “at least one” answer.		isn’t decoration. It’s what makes “at least” mean something.
+144	23	revise	Same rule before the examples obscures the difference between nondecreasing and strictly decreasing.	Begin with a concrete ordering problem and save stopping for a separate game.	The same rule turns up in two places that have nothing to do with each other,
+144	24	revise	An analogy doesn't establish the counter rule.	Let each example earn its own conclusion with its own proof.	pointing in opposite directions, and that’s a big part of why I trust it.
+144	25	retain	Retain Lamport, the year and the problem of computers exchanging messages.		In 1978 Leslie Lamport asked how a set of computers passing each other messages,
+144	26	revise	Agree on what happened before what can imply all events are comparable.	Ask which event could have influenced which and use a note needing to arrive before its reply.	with no shared clock, could ever agree on what happened before what. His answer
+144	27	retain	Give each participant a separate count and a separate sheet of paper.		is a counter on each machine with two rules: raise it before you do anything, by one
+144	28	retain	Keep the local advance and the number sent with each note.		or more, and when a message arrives carrying the sender’s count, jump your own
+144	29	revise	Above the sender and never below your own could permit a tie with your previous local act.	Take one more than the larger of the previous local count and incoming stamp.	counter above it, never below your own. Those counters, he showed, respect cause
+144	30	revise	If this caused that can overclaim actual causation.	Trace the path on which one event could have influenced the other.	and effect: if this caused that, this has the smaller number. And they do it, in his
+144	31	retain	Keep Lamport's own phrase and explain what these numbers can say without measuring minutes.		words, “with no actual timing mechanism.” They’re clocks only in name.
+145	1	retain	The section name and number place the stamps with the question about climbing.		11.2 Why it has to climb   145
+145	2	retain	The three named tracks give me three people holding independent sheets.		Alice                                  Bob                                Carol
+145	3	revise	Elsewhere is faint on the printed drawing.	Make Carol's separation visible by the lack of any connecting arrow and darken the label.	elsewhere
+145	4	revise	The faint 1 at Alice and the 0 at Bob have different roles.	Darken both, keep an act for Alice and name the 0 as Bob's starting count.	1           a local act                          0
+145	5	retain	The word “sends” belongs to Alice's outgoing arrow.		sends
+145	6	retain	The 2 is Alice's send stamp; the following tilted letters are a message label, not another number.		2                    messa
+145	7	revise	The layout extraction splits the single word message across lines, while its printed tilt overlaps the path visually.	Keep the intact label legible by giving it a small paper background.	g   e
+145	8	retain	“Receives” belongs at Bob's end and its two operands must both be considered.		receives: above
+145	9	retain	Keep 3 on the receiving dot; one plus the larger of 0 and 2 is 3.		3
+145	10	retain	Keep the actual 0 and 2 visible by Bob to let a reader recompute that stamp.		his 0 and the 2
+145	11	revise	Next local act floats beside Bob without an event at its height and the other 1 is Carol's.	Put Bob's next-act explanation beside his actual reply and keep Carol's ring on her separate track.	next local act                                  1
+145	12	retain	Keep Bob's 4 at the reply and the unrelated-act caption at Carol on the same printed row.		4 replies             an unrelated act
+145	13	retain	The tilted reply label identifies the arrow traveling back to Alice.		reply
+145	14	retain	The returning note causes Alice to write 5; point the arrow to her receiving dot.		5           receives: above
+145	15	retain	Her own old 2 and the incoming 4 both matter to the new count.		her 2 and the 4
+145	16	revise	Start at the unrelated act does not say which 1 to choose when two people have a 1.	Name Carol and locate her separate track; walk Alice and Bob's arrows first.	Start at the unrelated act stamped 1. Can you trace a message from it to the reply? Putting the numbers in
+145	17	retain	The difference between an ordered number and an actual path is the reason for keeping Carol.		order is easy. Showing that one act could affect another takes a path.
+145	18	revise	Try it in two minutes assumes a procedure not yet fully given.	Hand out three sheets, start at zero and give send, receive and local rules.	Try it with three people passing notes and you’ll see it work in two minutes. Then
+145	19	retain	Keep the deliberate reset as a way to break a premise in the proof.		let one of them reset their counter to zero after reading a note, and watch a reply
+145	20	revise	Numbered before needs actual numbers.	Show Bob receiving with 3, resetting to 0 and sending the reply with 1.	come out numbered before the note it replies to. A counter that goes down can’t
+145	21	retain	Retain the failure of the implication in the reverse direction.		be leaned on for order. The other direction doesn’t hold, though: two people can
+145	22	retain	Different participants can make unrelated events with stamps that still compare.		number two unrelated acts 1 and 2, and the numbers alone don’t say the first caused
+145	23	retain	Keep the conclusion that a smaller stamp on its own establishes no causal path.		the second.
+145	24	retain	Retain Lamport's own account of the source of his idea.		Where did Lamport get it? In the notes he keeps on his own papers, he says
+145	25	retain	Preserve Paul Johnson and Bob Thomas where timestamps from their previous note enter.		the timestamps came from an earlier note by Paul Johnson and Bob Thomas on
+145	26	revise	Keeping copies in step needs its object named.	Introduce their attempt to keep copies of one database in agreement.	keeping copies of a database in step, whose method wasn’t quite right: it let things
+145	27	retain	The relevant defect was the ordering of events connected by an influence.		happen in an order that broke cause and effect. What let him see the fix, he says,
+145	28	revise	Special relativity is a major idea brought in too quickly to do work for a novice.	Use a signal that must leave before it arrives even when clocks disagree.	was special relativity, which teaches that the one order of events everybody agrees
+145	29	retain	Keep the difference between a possible influence and a comparison of clock readings.		on is the order of what could have caused what. And he passes on a line from Jim
+145	30	revise	Whose wedding suggests Chapter 8 described Gray's own wedding.	Recall his use of a wedding ceremony to explain a database transaction.	Gray, the database man whose wedding you met in chapter eight: Gray had heard
+145	31	retain	Keep the two conflicting opinions reported to Gray.		two opinions of the paper, that it was trivial and that it was brilliant. Lamport says
+145	32	retain	Lamport's understated reaction is an earned joke after the reader can do his construction.		he can’t argue with the first and isn’t inclined to argue with the second.
+145	33	retain	Keep both Turing in 1949 and Floyd in 1967 in the discussion of proving termination.		Now the other direction. In 1949 Alan Turing, and in 1967 Robert Floyd, each
+145	34	retain	Introduce the question of whether every run stops with a game that has moves left to spend.		asked how you prove a program stops. Both times the answer was to find a number
+145	35	retain	The number must decrease strictly and cannot continue descending indefinitely.		that goes down on every step and can’t go down forever, like a whole number that
+145	36	retain	Show why the whole-number condition matters by contrasting a fractional count that can halve forever.		can’t go below zero. If every step lowers it, the steps can’t go on forever. Up-only
+145	37	revise	Up-only gives you order might promise a converse that Carol has just disproved.	Give the two separate results with their own arguments.	gives you order, and down-only gives you stopping. They’re the same shape, seen
+145	38	revise	Something you can build on doesn't explain which premise excludes endless play.	Return to five buttons and the impossibility of a sixth removal.	from the two ends: a number that only goes one way is something you can build on.
+145	39	revise	Got gamed tells the story before defining what the counter measured.	Begin with work done and the different total left after refunds.	And there’s a real case where a counter was allowed to go down and got gamed
+145	40	retain	Explain the shared record and the computers that check it.		exactly there. Ethereum keeps a shared notebook on many computers. Each runs
+145	41	retain	The work being metered is the work of running entry instructions.		the instructions that go with a new entry so the copies agree. It counts that work in
+145	42	retain	Keep the name gas and the fact that freeing storage formerly qualified for a refund.		units called gas, and for years it gave gas back when a program freed up storage.
+145	43	revise	The strategy detail takes attention away from the difference between gross and net work.	Preserve the historical existence of refund-based tokens and explain the effect on the work limit.	Someone noticed you could fill storage when gas was cheap, hold it, and cash the
+146	1	retain	The header carries the discussion of charged work into the counter chapter's claim.		146   11 The counter
+146	2	retain	Retain the existence of a refund-based token, with the author's focus on work represented on a bill.		refunds when gas was dear, and a token was built to do exactly that. The real work
+146	3	retain	The quantity that could approach double is the real work relative to the stated block limit.		in a block could reach nearly twice the block’s stated limit. In 2021 a change called
+146	4	retain	Name the 2021 rule change and retain the one-fifth cap, specifying what it divides.		EIP-3529 cut the refunds sharply and capped them at one fifth of the gas used. The
+146	5	retain	The authors of the change named both the tokens and the excessive work in their rationale.		written reasons are the token and those overfull blocks. I read both as the same
+146	6	revise	Being leaned on repeats an image without stating the measurement error.	Ask whether one number represents gross work or net bill.	lesson: a counter that goes down was being leaned on at the place where it went
+146	7	retain	Return to gas later at the point where the reader investigates when a write is charged.		down. Gas comes back in a later chapter, as the one real system of five that charges
+146	8	revise	At the moment of the write isn't established by this refund example itself.	Leave the timing question to the real-systems comparison and finish the gross/net example here.	at the moment of the write.
+146	9	retain	Keep the heading; two readings and the known charges will verify its claim.		11.3 The total is the charges and nothing else
+146	10	retain	The exact increment law has to hold on each move; demonstrate it beginning with an existing seven.		The next property is the plainest. The counter after a step is the counter before, plus
+146	11	revise	All the middle values cancel out needs an addition the reader can do.	Show 7, 9, 9, 10 and subtract adjacent readings.	what that step was charged. Add up a whole run, and all the middle values cancel
+146	12	revise	Last minus first equals the accumulated cost, which equals the final total only for a zero start.	Perform both the nonzero example and the zero-start conclusion.	out, the way a sum of differences collapses to last minus first. The total is the sum
+146	13	retain	Retain the sum of the charges as the quantity being measured.		of the charges.
+146	14	retain	Keep the possibility of failure in a real machine rather than assuming every dial is exact.		Why say it? Because it’s the property that fails quietly. Say a machine charges
+146	15	revise	Charges one for raising its record clashes with the later charge on an unsuccessful attempt.	Define a penny *per attempt* before the stamp jams.	one for raising its record, and somewhere in its error handling forgets to add the
+146	16	retain	Keep the missed increment when a partly completed operation takes its failure exit.		charge when the step fails halfway through. Or it charges two on one path and one
+146	17	retain	A direct write to the window supplies a different failure from a missed charge.		on another for the same move. Or it has one step that writes the counter directly.
+146	18	retain	Retain the exactness demand and illustrate a specific one-penny discrepancy.		Then the counter is mostly the sum of the charges, and “mostly” is the whole gap
+146	19	retain	The reader should try a failed attempt; preserve it as an instruction that makes a bad rule show itself.		between a receipt and a note that says “trust me, about this much.” Try the step that
+146	20	retain	Keep the price rule for an attempt explicit while following the failure branch.		failed halfway through. The charge here is on the attempt. The counter has to add
+146	21	retain	The counting rule must cover the failed press as well as a clean one.		that charge even on the way out through the error handler. For a machine built that
+146	22	retain	Every permitted move is the scope of the general rule.		way, the rule can’t fail. What can fail is the claim that a real machine is built that
+146	23	retain	Inspecting one actual machine requires following all its different possible moves.		way, and checking that means going through every move it has, the failure branches
+146	24	revise	Calling the job dull before the reader can try it undercuts the demonstration.	End with the tangible missing penny after the successful-path-only check.	included, one at a time. It’s dull, and it’s the whole job.
+146	25	retain	Spending a penny need not buy a stamp.		One thing it doesn’t say is that every unit bought something. The total is exact
+146	26	retain	Keep the distinction between value received and an exact record of spending.		about what was spent. What the spending was worth is a later chapter’s question.
+146	27	retain	The heading asks about uniqueness only after the price list is given.		11.4 Only one honest count
+146	28	retain	Two people, same list and both books initially zero are the right initial conditions.		Give two people the same price list and start their books at zero. This move costs
+146	29	retain	The sequence one, zero, one is small enough to test by hand.		one. The next one is free. The third costs one again. When you get to the end of the
+146	30	retain	The two rival final readings give the proof a concrete disagreement to examine.		three moves could one book say two and the other three, if both people used the
+146	31	retain	Both people must follow the same list for the question to have a definite answer.		list?
+146	32	retain	Retain the first-difference proof and compare the immediately preceding entries.		Try to find the first line where the books differ. They agreed on the line above it.
+146	33	retain	Adding the same price to equal entries cannot introduce the claimed first difference.		They both added the price of the very same move. So they still agree. That works
+146	34	retain	The argument covers every finite run from the given start.		however many moves you took. It says something about every state you can actually
+146	35	retain	Unreachable states need their own page in the bookkeeper story so the boundary is visible.		get to from that start. It says nothing about an entry in a book for a place you never
+146	36	retain	No entry on a trip from the chosen start can decide the balance at an unreachable state.		reached.
+147	1	retain	The running heading anticipates the next subsection on the same page.		11.5 The toll’s arithmetic is an old trick   147
+147	2	retain	Give both bookkeepers the unreachable page as the actual thing they might disagree about.		Give the two bookkeepers a page for a place the machine never visits. What entry
+147	3	retain	The question about an entry in a journey makes the reachability condition testable.		on the journey could settle a disagreement on that page?
+147	4	retain	The counter belongs inside the state for the argument about a repeated state.		And one thing follows that’s easy to miss. Say the counter is part of the state.
+147	5	retain	Returning to exactly that state returns the window to its old reading.		Then a run that comes back to a state it’s already been in has the same counter both
+147	6	retain	Subtract the equal readings to recover a zero total around the loop.		times, so the moves around that loop cost nothing in total, and that’s the only kind
+147	7	retain	Nonnegative prices are what turn a zero sum into every step being free.		of loop the machine can go round. Every paid move lands it on a state it’s never
+147	8	retain	After a positive-price move the reading exceeds every earlier reading on this run.		been in, because the counter is higher there than anywhere before. So a counter
+147	9	revise	Only climbs is not on its own sufficient for endlessly many states.	Separate a single positive increase from a repeatable positively priced move.	that only climbs is itself paid for in fresh paper. Now take a finite machine where a
+147	10	retain	Retain the assumption that a button has one price wherever it is pressed.		move costs the same wherever you press it. Play any move over and over and the
+147	11	revise	A finite state might have no next press.	Make the button always operable before asking the reader to keep pressing it.	states come back around. That’s a loop, and a loop costs nothing, so no move can
+147	12	revise	Even one paid move without the earlier hypotheses overstates the result.	Write one repeatable, uniformly positive button and test a two-state counterexample with a first-press-only charge.	be priced above zero at all. A machine that keeps its own receipt, with even one
+147	13	retain	Keep the infinite-room result under its stated conditions.		paid move, needs endlessly many states. That’s chapter two again, coming up from
+147	14	revise	Coming up from underneath gives no way to tell what the earlier result adds.	Demonstrate the eleven distinct readings against ten possible states and generalize.	underneath.
+147	15	retain	The single switch is a good boundary test for the uniqueness claim.		Here’s a puzzle that shows where the “only one” stops. Take the one-switch
+147	16	retain	Give Set and Reset their own prices and start the switch down each trial.		machine whose set costs one and whose reset costs zero. Set it once and it’s up.
+147	17	retain	Keep the same switch reading after two different lists of moves.		Reset it and set it again, and it’s up again, in the same state. Now picture a second
+147	18	retain	Retain the second machine that can actually read back its list.		machine that keeps the whole list of moves. To it, the first trip reads “set.” Start
+147	19	retain	Set versus Set, Reset, Set gives both an observable difference and bills of one versus two.		again for the second trip and the list reads “set, reset, set.” Both end with the switch
+147	20	retain	Keep the unique ending when a specified second machine runs a specified list.		up. There’s always exactly one way to carry a list of moves over into the second
+147	21	retain	A bare switch state may fail to determine the second machine's more detailed state.		machine, which is to run it. What you can’t always carry over is the first machine’s
+147	22	retain	The two lists deliberately agree on the first and disagree on the second.		states, because two lists that land the first machine on the same state can land the
+147	23	retain	Retain the condition that every pair of lists merged by the first must agree on the second.		second on different ones. You can do it exactly when the second machine never tells
+147	24	revise	You can do it exactly when needs both a necessity and a construction.	Choose a reaching list, show independence of the choice, and append a move.	apart two lists the first one treats the same. Joseph Goguen put that as a general
+147	25	retain	Keep Goguen's 1972 paper and explain what realizing behavior means here.		rule in 1972, in a paper whose title says it outright, “Realization is universal,” and
+147	26	retain	Credit Colcombet and Petrişan for revisiting the construction in 2020.		Thomas Colcombet and Daniela Petrişan redid it in 2020. None of that uses the toll
+147	27	retain	This result uses specified starts and moves before anybody assigns prices.		at all.
+147	28	revise	Nearest relative in physics doesn't help if the reader doesn't know thermodynamics.	Introduce heat, work and equipment that can carry out a change.	The nearest relative in physics is in thermodynamics. Elliott Lieb and Jakob
+147	29	retain	Keep Lieb and Yngvason with the year and their reachability comparison.		Yngvason showed in 1999 that once you fix which states can be reached from which,
+147	30	revise	Short list of rules could read like an arbitrary reachability relation always has one numerical reading.	Include their comparability condition and limit the statement to their setup.	and that order follows a short list of rules, there’s a quantity that goes up exactly
+147	31	retain	The choice of a zero and unit is part of the uniqueness result.		along it. It’s the only one, once you pick where zero is and what one unit is. Their
+147	32	retain	Preserve the difference in the given data, an ordering for the physical account and a price list here.		order goes in and their count comes out forced. Here the price list goes in and the
+147	33	retain	Return to the two bookkeepers to say what fixes the machine's count.		count comes out forced.
+147	34	retain	Keep the author's acknowledgment in the heading that the cost arithmetic has earlier uses.		11.5 The toll’s arithmetic is an old trick
+147	35	revise	It would be nice to have a new kind of argument says what the author might like before giving the reader a problem.	Put coins beside a saucer and run the three trials first.	It would be nice to have a new kind of cost argument here. This isn’t one. The
+147	36	retain	Retain the use in computer science since Tarjan's 1985 account, at the point where the reader has seen a potential work.		toll is a case of a technique computer scientists have used since 1985, and that a
+147	37	retain	Keep the older 1892 stability argument and introduce its writer through the problem of motion.		mathematician studying whether things settle down had, in another form, in 1892.
+147	38	retain	Work performed earlier can explain a later cost bound; the bill beside the saucer gives it a place to accumulate.		One move can look cheap because somebody paid for it three moves ago. How
+147	39	revise	How much is stored up is vague about whether potential is physically stored energy.	Count the actual coins left and later name this assigned number a potential.	do you keep that earlier payment in view? Give each state a number for how much
+148	1	retain	Keep the chapter name and folio above the continued definition.		148   11 The counter
+148	2	retain	Potential is a number assigned to the current state; the saucer makes the chosen number inspectable.		is stored up in it. That number is its potential, and keeping accounts with it is called
+148	3	retain	Retain addition of step price and change in potential; use the coins before generalizing to the lamp.		the potential method. Then look at each step and ask: does the step’s cost, plus the
+148	4	retain	Keep nonnegativity as the condition for the run lower bound.		change in potential, ever come out negative? If it never does, then any run costs at
+148	5	retain	Keep the start-to-finish drop on the side of the inequality the run cost must cover.		least as much as the potential dropped from start to finish, because the drop had to
+148	6	retain	Retain Tarjan's year and credit to Sleator with the computer-science example.		be paid for along the way. Robert Tarjan set it out in 1985, crediting the potential
+148	7	retain	The coin example gives an upper bound on total work, unlike the toll's lower bound.		view to Daniel Sleator. Tarjan used it the other way round, to show a run costs at
+148	8	retain	Preserve the upper bound with the restriction that the pile starts empty.		most so much.
+148	9	retain	Keep the stack experiment reproducible using a handful of coins.		Do his stack example with coins. Every operation takes some coins off the top,
+148	10	retain	Taking off zero coins is allowed; every turn still adds exactly one.		maybe none, then puts one on, and costs one for each coin it moves. Let the potential
+148	11	revise	The first appearance of k could bypass a reader who's just picked up the coins.	Try removing seven and then none, before canceling each removed coin's two contributions.	be the number of coins. An operation that takes off k coins and puts one on costs k
+148	12	retain	Keep the invariant work plus change in coin count equals two, for every permitted turn.		+ 1 and changes the potential by 1 minus k, so its cost plus the change is exactly 2,
+148	13	retain	Three operations from empty test the accounting without assuming the general rule.		every time. Try three operations from empty. Put one coin on, put another on, then
+148	14	retain	The actual costs are one, one and three, all countable by hand.		take both off and put one on. You moved one coin, then one, then three. That’s five
+148	15	retain	The one coin left plus five marks makes six for three turns.		moves. Add the one coin left on the stack and you get six, twice the three operations.
+148	16	retain	What carries through the next step must be accounted for; count additions and removals in the pile and work separately.		Why does that addition work? Every change in the stack carries into the next count.
+148	17	retain	The sum of successive changes equals the final pile because it began empty.		Add all the changes from empty and only the final pile remains. The moves plus that
+148	18	retain	Bound the moves alone using nonnegativity of the pile remaining.		pile come to two per operation. The moves alone can cost no more.
+148	19	revise	Saying the decreasing number underneath is Lyapunov's suggests the saucer potential decreases, although it rises on turn one.	Give a physical stability example and specify that the saucer's count can rise or fall.	The decreasing number underneath it is Aleksandr Lyapunov’s, from his 1892
+148	20	retain	Retain the 1892 Russian thesis and the question of stability.		doctoral thesis on whether a moving system settles down. It was in Russian. A
+148	21	retain	Preserve the French translation, its 1907 date and the naval engineer responsible.		French translation came out in 1907, made by a French naval engineer, Édouard
+148	22	retain	Keep Davaux's name and Lyapunov's own corrections, followed by the English date.		Davaux, and corrected by Lyapunov himself. The English one came out in 1992,
+148	23	retain	The 1992 version used the French, explaining why the translation took two stages.		a hundred years after the original, translated from the French. A translation of a
+148	24	retain	The author doesn't know whether that historical path led to 1985 and should say so.		translation. Did the computer scientists of 1985 get it from him? I can’t tell you,
+148	25	retain	A possible resemblance between arguments doesn't establish who read whom.		and nothing here needs them to have. What I have is a picture: the same idea, a
+148	26	revise	The same one-way number misdescribes Tarjan's pile size.	Compare the different roles of two assigned quantities without requiring both to decrease.	number that only goes one way along a run, in a thesis about whether a moving
+148	27	retain	Retain the distance in time between the Russian thesis and the data-structures account.		system settles down and in a paper about data structures, close to a century apart.
+148	28	retain	Keep the potential one for a waiting record and zero for a finished one.		Now point it at the record. Let the potential be one when the record says not
+148	29	retain	Apply the rule to the first step taking waiting to done.		done and zero when it says done. A step that takes not done to done drops the
+148	30	retain	The value changes by minus one; substitute it into the nonnegativity condition.		potential by one, so for the step’s cost plus the change in potential not to come out
+148	31	retain	Test zero and one as proposed costs so the lower bound can be seen.		negative, that step has to cost at least one. That’s the toll, exactly. And “any run
+148	32	retain	Retain the lower bound on every complete run that starts waiting and ends done.		from not done to done costs at least one” is just the method’s usual conclusion, the
+148	33	retain	One minus zero is the run's total drop even if the route is long.		potential dropping from one to zero.
+148	34	retain	The separate upper assumption bounds price by the same drop.		Now ask for the other direction too, that a step never costs more than the
+148	35	retain	Both bounds together force equality step by step.		potential it drops. The two together pin every price exactly: one on a step that
+148	36	retain	Keep 1 on a rise, 0 on a steady reading and the impossibility of a return with nonnegative price.		settles something, zero on every other step, and nothing ever going back to not
+148	37	retain	Retain the condition that cost may depend on the state at the start of the step.		done. There’s one catch. That only works if the price can depend on where the step
+148	38	retain	Compare pressing the very same button on waiting and on done.		starts. With a single price per button, like the stamp, a button that settles once still
+148	39	retain	The single sticker would need two values, one on the first press and zero on the second.		costs one when it’s pressed again on done, so no price list per button can meet both
+148	40	retain	State the impossibility for that fixed-price button, alongside a state-and-button table that works.		directions.
+149	1	retain	The section name gives the figure the context of the preceding coin arithmetic.		11.5 The toll’s arithmetic is an old trick   149
+149	2	retain	Keep both values above the two sets of dots, open for pending and shaded for done.		not done, potential 1                               done, potential 0
+149	3	retain	The unique central 1 fits between the raised floor and the raised ceiling.		1              the ceiling, at most the drop
+149	4	retain	Four zero blocks correspond to the four arrows with unchanged reading.		0                0                                0               0
+149	5	retain	Retain the label on the floor distinguishing the lower constraint from the upper beam.		the floor, at least the drop
+149	6	retain	Keep the count beside the split tally so the exact price corresponds to an actual notch.		the count
+149	7	revise	Pin every price skips the job of reading the picture.	Start above the central 1 and follow its arrow and vertical alignment.	A floor and a ceiling at the drop pin every price: one on the step that settles, zero on every other, when the
+149	8	retain	The state-dependent-price condition belongs in the adjacent two-press test; use the caption to compare two successive arrows.		price may depend on where the step starts.
+149	9	retain	Retain a clerk outside the machine as a second way to keep the bill.		Try keeping the bill two ways. Put a clerk beside the machine. At every move the
+149	10	retain	Work the clerk's job on a list with one pencil mark per comparison.		clerk adds its price to the running bill. At the end you get the machine’s answer and
+149	11	retain	Keep Danner and Licata where the cost and ordinary answer appear as a pair.		the clerk’s total. Norman Danner and Daniel Licata used that arrangement to reason
+149	12	retain	Retain the question of attaching a cost before the program runs.		about the cost of programs. Or give each move its price ahead of time, as a tag that
+149	13	revise	Katsumata's grades arrives before we see a grade combine.	Put 1 on a comparison, then put 2 on two in succession.	adds up as the moves do; those are Shin-ya Katsumata’s grades, which Dominic
+149	14	retain	Keep Orchard's language as an application of checking such tags. Allow the list to end early for an actual boundary.		Orchard and two coauthors put into a working language. The potential method
+149	15	retain	Retain the earlier application of the potential method by Martin Hofmann to program analysis.		itself went into the checking of programs before any of those, with Martin Hofmann
+149	16	retain	Identify both sets of collaborators by their contributions, storage bounds and bounds with several input sizes.		and Steffen Jost, and Jan Hoffmann, Klaus Aehlig and Hofmann after them.
+149	17	retain	When someone gets to read the cost is the author's question linking these accounts.		So what’s different here? When the number gets written. A cost checked ahead
+149	18	retain	Keep checking a guarantee before the input arrives as one operation.		of time gets checked before the program runs, by whoever checks it. A cost kept
+149	19	retain	A window read at a particular step is a different source of evidence about the current run.		in the state gets written while it runs, by the step itself. The number is the same,
+149	20	revise	The number is the same is too strong when one number is an upper bound.	Use a four-entry list with a bound of three comparisons and a trial that stops after one.	and the moment of truth is different. On a program with loops whose cost depends
+149	21	retain	Retain input dependence as the reason one constant cannot be exact for both trials.		on its input, a fixed tag can only bound the cost, while the counter holds the exact
+149	22	revise	Cost-aware type theory and calf need a purpose before more names arrive.	Introduce a system for writing and checking a proof of a cost.	number. Cost-aware type theories like calf, from Yue Niu, Robert Harper and two
+149	23	retain	Keep Harper's credit in the book's full bibliography with the coauthors and identify Niu's group in the narrative.		coauthors, reason about such costs with proofs.
+149	24	retain	The next close relative of the window has to be tested through what the running procedure uses.		And there’s one more neighbor, closer than any of those. A number the step
+149	25	revise	Nothing else ever reads overlooks the user specifically looking through a window.	Cover it and separately ask about list comparisons and the observer's bill.	keeps up to date and nothing else ever reads is what people who prove programs
+149	26	retain	Keep Owicki and Gries, their 1976 use and the name ghost state after the cover experiment.		correct call ghost state. Susan Owicki and David Gries used it in 1976, crediting the
+149	27	retain	Keep their explicitly limited historical credit to Maurice Clint.		first use they’d found to Maurice Clint, because some true facts about a program
+149	28	retain	The bookkeeping can supply facts to a proof while leaving ordinary program decisions intact.		can’t be proved without it. Their rule lets it appear only where it’s being updated
+149	29	retain	Filliâtre's contribution answers the new question of when one can erase the extra work.		itself, so it never steers the program. Jean-Christophe Filliâtre and two coauthors
+149	30	retain	Preserve the condition on retaining what the ordinary program returns.		worked out when ghost code can be removed without changing what the program
+149	31	revise	Whenever no step reads it forgets to specify observable outputs.	A person entitled to read the window will notice its removal even if the list answer stays fixed.	computes. By that test the counter is ghost whenever no step reads it. So what
+149	32	retain	Keep the advantage that someone can read the amount during the actual run.		does putting it in the step buy? Two things. The number is there while the machine
+149	33	retain	Retain the visible window and give it the earlier jammed-stamp test for coverage of every move.		runs, where somebody looking through a window can see it, not only inside a proof
+150	1	retain	Keep the chapter header while finishing the point about proof versus a running record.		150   11 The counter
+150	2	retain	The rule maintaining the counter has to cover the machine's failures too.		written afterwards. And the rule that keeps it covers every move the machine has,
+150	3	retain	Every permitted run follows once each move has been accounted for.		so every run.
+150	4	retain	Keep the pencil starting in waiting and a route that actually finishes in done.		Put your pencil in the not-done part of a map. Trace any road to the done part.
+150	5	retain	The route necessarily crosses somewhere; this gives the reader the lower bound's witness.		Somewhere that road crosses the border. If every crossing costs at least one, could a
+150	6	revise	Every crossing priced at least one doesn't suffice if a detour can refund it.	State all the other prices are nonnegative too.	cleverer route get you there free? That’s the cheapest-path argument from chapter
+150	7	retain	Keep Chapter 4 as the earlier cheapest-path argument and credit Schützenberger with machines that price moves.		four. Machines with prices on their arrows go back to Marcel-Paul Schützenberger
+150	8	retain	Keep the 1961 date attached to that line of work.		in 1961.
+150	9	retain	The allowed free operations must be specified before asking what can't increase.		Physicists ask a related question. Give somebody a list of operations they may do
+150	10	retain	Use two pockets and their combined coins as a free-operations test anyone can perform.		for free. Is there a quantity that no sequence of those operations can increase? Such
+150	11	retain	Retain the mathematical name monotone after giving it a concrete interpretation.		a quantity is called a monotone. Bob Coecke, Tobias Fritz and Robert Spekkens gave
+150	12	retain	Introduce Coecke, Fritz and Spekkens through the general question and Fritz through composition.		the general setup, Fritz worked out its algebra, and Tomáš Gonda and Spekkens
+150	13	retain	Keep Gonda and Spekkens for finding and comparing these quantities.		cataloged quantities of that kind.
+150	14	retain	Retain both conditions, free moves can't raise a reading and permitted moves can't lower it.		In this book, a free move can’t raise the reading, and no move can lower it. So a
+150	15	retain	Together the rules force equal readings at both ends of a free arrow.		free move leaves it where it was. Trace a paid arrow forward and the reading might
+150	16	retain	The arrows traced backwards are free ones only.		rise. Trace a free arrow forward or put your pencil on its tip and trace it backward.
+150	17	retain	Following a free arrow backwards on paper is an endpoint comparison; it doesn't grant a reverse machine move.		The reading at its two ends is the same. Along any path made of forward steps and
+150	18	retain	The forward and backward pieces chain to give a reading that never falls.		backward free steps the reading never drops. Theirs is a number and ours can be a
+150	19	retain	The conclusion also works for the individual answers in a row of cups.		whole row of cups, but that’s the rule we share.
+150	20	retain	The author's particular choice of potential is what connects this part to the rest of his book.		So what’s new, if the method isn’t? Only where it’s pointed. Tarjan and Sleator’s
+150	21	retain	Retain Tarjan and Sleator's credit for the old method.		method proves things about costs. What this book adds is which potential, the one
+150	22	retain	Keep the drop coinciding with the first settled reading.		that drops when something settles, and what happens to that when you can only
+150	23	retain	Partial visibility supplies the reason for the next chapter.		see part of the state through a window.
+150	24	retain	Keep the concluding heading; the look at the morning window now recalls the opening.		11.6 What the counter is, said once
+150	25	retain	Retain all the defining properties by working out the window reading from its initial zero.		A receipt is a total that lives in the state, only climbs, equals the sum of the charges
+150	26	retain	Include charged attempts that failed, not just paths producing useful outputs.		on every path including the failures, and is the only such total, on every state a run
+150	27	retain	Limit forced uniqueness to reachable places for the given prices and start.		from the start reaches, for its price list. Each of those had a home before this book:
+150	28	revise	Another condensed roll call requires readers to remember several names at once.	Leave credits beside the examples and collect the actual mathematical conditions here.	the stick for a total that lives in the state, Lamport’s clocks for climbing, Turing’s and
+150	29	revise	Running the same rule backwards obscures the different need for strict decrease and a lower bound.	Keep each historical argument with the experiment it proves.	Floyd’s numbers that only go down for the same rule run backwards, the canceling
+150	30	retain	Retain the step-by-step explanation for why two honest bookkeepers cannot disagree.		sum for adding up, the step-by-step argument for the one honest count. None of
+150	31	retain	The price list is an input to the arithmetic and does not come from it.		them is physics, and none of them says what the charges should be. Once you’ve
+150	32	retain	Conclude the count calculation only after the prices have been chosen.		chosen the charges, the counter is the arithmetic.
+150	33	retain	Bring back the two halves for an experiment about a deliberately restricted view.		Lay the two halves of the stick together and you can check the notches. Now
+150	34	revise	Thumb and two separately taken photos can reveal extra clues such as thumb position or grain differences.	Use duplicate prints and the same opaque patch, then copy the covered prints.	cover them with your thumb. Take one photo of a stick with one notch and another
+150	35	retain	The two notch counts must differ while everything given to the observer looks identical.		of a stick with two. If everything else in the photos looks alike, what count will you
+150	36	retain	The reader should be handed the actual restricted observations with no flap to lift.		give me? Whichever number you pick, hand me that same answer for both photos
+150	37	retain	Any single answer must fail on one of two indistinguishable counts.		and one will be wrong. To read the count, something you can see has to change
+150	38	retain	The last line connects a reading inside the machine to an observation available outside.		with it.
 151	1	pending			CHAPTER 12
 151	2	pending			What a ticked box lets you lean
 151	3	pending			on
