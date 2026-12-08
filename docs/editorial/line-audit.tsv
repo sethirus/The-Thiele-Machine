@@ -9059,69 +9059,69 @@ page	line	decision	reading	revision	original
 285	35	retain	The claim about what the author has found in print is explicitly personal.		for a record’s histories: that one stands alone exactly when it reaches a place with
 285	36	retain	Reaching a maximal place and having stopped below one lead to different rounds.		nothing above it, and that the round it goes in is one past the steps left to climb
 285	37	retain	The remaining climb height at the resting place completes the count.		where it rests.
-286	1	pending			286   21 Keeping without the heat
-286	2	pending			21.9 The counter and the heat
-286	3	pending			Does a machine’s counter track heat? Here’s the one test I think is good discipline,
-286	4	pending			and it’s a test of whether two assumptions can even hold together. Say you want
-286	5	pending			both of these: every step you’ve chosen to count gives off at least one unit, and
-286	6	pending			nothing gives off more than its charge. Can both be true at once? Exactly when
-286	7	pending			every step you’ve chosen to count is charged at least one. If every one of them is,
-286	8	pending			take the heat to be the charge itself, and both hold. If a counted step is charged
-286	9	pending			zero, it would have to give off at least one and at most zero.
-286	10	pending			The model that passes the test just takes the heat to be the charge, so it only
-286	11	pending			shows the two assumptions don’t contradict each other. Still, it bites. Point it at a
-286	12	pending			machine that computes at no cost underneath and counts every step that collapses
-286	13	pending			some yes-or-no question, and it fails: such a machine has free moves that merge,
-286	14	pending			and no heat can be at least one and at most zero. A machine that prices the moves
-286	15	pending			that raise its record and leaves its other merges free has both assumptions for the
-286	16	pending			toll’s steps, and not for the rest. The hardware can give off heat on those free merges,
-286	17	pending			off the ledger. The ledger counts the record and nothing else. A unit of cost is not a
-286	18	pending			joule.
-286	19	pending			Three statements are in play here, and each points its own way. Energy at a scale,
-286	20	pending			a unit of cost times so many joules, is a conversion; it points nowhere. “Nothing
-286	21	pending			gives off more than its charge” puts the charge above the heat: an upper bound.
-286	22	pending			Landauer puts the heat above a loss of uncertainty: a lower bound. The test above
-286	23	pending			says the assumptions can live together. That’s compatibility, not evidence.
-286	24	pending			Is there a heat prediction the permanent record makes that Landauer alone
-286	25	pending			doesn’t? No, and the reason is short. The smallest case, one state already yes and
-286	26	pending			one flipping in, is “set a bit to one whatever it held,” which is the reset Landauer
-286	27	pending			described and Bérut’s group measured. The general bound, for squeezing m plus k
-286	28	pending			equally likely states into m, is what Landauer’s assumption gives for that squeeze.
-286	29	pending			What the counting adds is the structural half: on a finite machine, a reading that
-286	30	pending			stays forces the raising move to merge. It doesn’t say the state coming in is one of
-286	31	pending			the two that meet, and it doesn’t supply the spread or the physical conditions a heat
-286	32	pending			bound needs. Supply those and Landauer prices the uncertainty actually removed.
-286	33	pending			The counting and the physics do different jobs.
-286	34	pending			There’s one more way to put receipts next to merges, and it’s exact. Draw the
-286	35	pending			arrows of one run, and put a receipt beside each state the run leaves from. A parked
-286	36	pending			state is charged on the way in and idles for free after that. Now mark every landing
-286	37	pending			place that two different states in the run lead to, and count each mark once. Ask
-286	38	pending			for one thing, that whenever two different states the run leaves from land together,
-286	39	pending			at least one of them pays. Then the marks never outnumber the receipts. Every
-287	1	pending			21.10 What you’re entitled to   287
-287	2	pending			marked landing has a paid state behind it, and one paid state can’t stand behind
-287	3	pending			two marks, because it only goes one place.
-287	4	pending			Try it with no going to yes and yes going to itself. Charge one at no and zero at
-287	5	pending			yes. Entry pays the one, and every idle step after pays nothing. The merge is covered
-287	6	pending			and the parked machine stays parked for free. Now ask that parked yes-state how
-287	7	pending			many merges you’ve watched. After one step you’ve seen only no leave, so no merge
-287	8	pending			yet. After two you’ve seen no and yes both lead to yes, so one merge. The state in
-287	9	pending			your hand is yes both times, but it can’t tell you which. Add a clock, and the two
-287	10	pending			endings become yes at 1 and yes at 2, so you can read off the count. But draw the
-287	11	pending			new machine, with the clock in it, and the clock keeps those two visits apart. Try
-287	12	pending			NO at noon and YES at noon as separate starts. Both land on YES a tick later, at
-287	13	pending			the very same time. Keep both drawings on the table so you can see which arrows
-287	14	pending			you’re counting.
-287	15	pending			THE MACHINE
-287	16	pending			WITH A CLOCK IN IT
-287	17	pending			no               yes
-287	18	pending			no          yes at 1       yes at 2
-287	19	pending			1            two lead here:                            three snapshots of one run:
-287	20	pending			a receipt:          one mark                                each shows a different time
-287	21	pending			charged one
-287	22	pending			Both drawings on the table. On the left, no and yes both lead to yes, one mark, and the receipt at no covers
-287	23	pending			it. On the right, follow one run. Its clock tells two visits apart. Try a second start at the same time to check
-287	24	pending			whether the whole rule still merges.
+286	1	retain	The running head names the chapter that separates the two counts.		286   21 Keeping without the heat
+286	2	retain	Counter and heat are the two things put beside one another.		21.9 The counter and the heat
+286	3	revise	The question is Devon's but the discipline remark postpones the experiment.	Put a thermometer beside the counter.	Does a machine’s counter track heat? Here’s the one test I think is good discipline,
+286	4	revise	The unspecified assumptions need objects to test against one another.	Leave a heat space beside an actual price.	and it’s a test of whether two assumptions can even hold together. Say you want
+286	5	revise	Units and the steps selected to pay need naming before the test.	Choose one unit and circle selected steps.	both of these: every step you’ve chosen to count gives off at least one unit, and
+286	6	retain	Every step is subject to the ceiling, including those outside the circles.		nothing gives off more than its charge. Can both be true at once? Exactly when
+286	7	retain	At least one on all selected steps is exactly the needed condition.		every step you’ve chosen to count is charged at least one. If every one of them is,
+286	8	retain	Copying every charge across supplies a simultaneous assignment of heats.		take the heat to be the charge itself, and both hold. If a counted step is charged
+286	9	retain	At least one and at most zero is the obstruction on a free step.		zero, it would have to give off at least one and at most zero.
+286	10	revise	Calling the paper assignment a model can suggest it models the apparatus.	Leave the thermometer in its box.	The model that passes the test just takes the heat to be the charge, so it only
+286	11	retain	Compatibility can be established without evidence of actual heating.		shows the two assumptions don’t contradict each other. Still, it bites. Point it at a
+286	12	revise	Computes at no cost underneath never identifies a particular paid action.	Give the flag a price and ordinary work zero.	machine that computes at no cost underneath and counts every step that collapses
+286	13	revise	Collapsing a question could mean answering it rather than losing a distinction.	Circle a specific free reset.	some yes-or-no question, and it fails: such a machine has free moves that merge,
+286	14	retain	Zero on a circled reset runs into the same two inequalities.		and no heat can be at least one and at most zero. A machine that prices the moves
+286	15	revise	Having both assumptions for the toll's steps sounds like a physical conclusion.	Say the price list passes with just the raises circled.	that raise its record and leaves its other merges free has both assumptions for the
+286	16	retain	Real heat can accompany a merge left off this price list.		toll’s steps, and not for the rest. The hardware can give off heat on those free merges,
+286	17	retain	The unchanged counter can be seen while the device warms the room.		off the ledger. The ledger counts the record and nothing else. A unit of cost is not a
+286	18	retain	Joule supplies a physical energy unit to set next to a ledger number.		joule.
+286	19	revise	Energy at a scale is hard to picture without a conversion.	Give each unit a stated number of joules.	Three statements are in play here, and each points its own way. Energy at a scale,
+286	20	revise	Points nowhere makes the reader decipher what the conversion fails to predict.	Show what is being converted.	a unit of cost times so many joules, is a conversion; it points nowhere. “Nothing
+286	21	retain	The charge as an upper bound is the ceiling on a proposed heat number.		gives off more than its charge” puts the charge above the heat: an upper bound.
+286	22	revise	Loss of uncertainty alone lacks preparation, units and averaging for Landauer.	State average heat and Chapter 20 conditions.	Landauer puts the heat above a loss of uncertainty: a lower bound. The test above
+286	23	retain	Copying numbers proves the promises fit together.		says the assumptions can live together. That’s compatibility, not evidence.
+286	24	retain	The question about a separate prediction is answered with an actual reset.		Is there a heat prediction the permanent record makes that Landauer alone
+286	25	retain	The one existing YES and one entrant are the smallest nontrivial example.		doesn’t? No, and the reason is short. The smallest case, one state already yes and
+286	26	retain	Set to one irrespective of the old state is the physical bead preparation's logical operation.		one flipping in, is “set a bit to one whatever it held,” which is the reset Landauer
+286	27	revise	The names alone leave the two sides of the measured experiment invisible.	Walk the bead to the chosen side.	described and Bérut’s group measured. The general bound, for squeezing m plus k
+286	28	revise	The amount of loss and the reason for equally likely starts are buried.	Compare the initial log count with the largest final uncertainty.	equally likely states into m, is what Landauer’s assumption gives for that squeeze.
+286	29	retain	The finite count uses all old YES states as well as the entrants.		What the counting adds is the structural half: on a finite machine, a reading that
+286	30	revise	Forces the raising move to merge might sound like a collision on the entering arrow.	Count all landings, then distinguish an individual entrant.	stays forces the raising move to merge. It doesn’t say the state coming in is one of
+286	31	retain	The probability spread and the device conditions are additional physical information.		the two that meet, and it doesn’t supply the spread or the physical conditions a heat
+286	32	retain	The physical argument prices uncertainty removed under Chapter 20's conditions.		bound needs. Supply those and Landauer prices the uncertainty actually removed.
+286	33	retain	Ends the distinction between the ring count and a heat claim.		The counting and the physics do different jobs.
+286	34	revise	Unspecified arrows of one run could include freely varied instructions.	Set one fixed rule and a finite watch.	There’s one more way to put receipts next to merges, and it’s exact. Draw the
+286	35	revise	Writing a receipt beside every state would include the unpaid idle start.	Issue one per distinct source costing at least one.	arrows of one run, and put a receipt beside each state the run leaves from. A parked
+286	36	revise	A parked state charged on entry belongs to the next example rather than the general premise.	Set NO and YES prices when the example starts.	state is charged on the way in and idles for free after that. Now mark every landing
+286	37	retain	One ring per distinct destination with two observed different predecessors.		place that two different states in the run lead to, and count each mark once. Ask
+286	38	retain	The condition is on pairs actually seen entering the same place.		for one thing, that whenever two different states the run leaves from land together,
+286	39	revise	Pays does not specify a whole unit, necessary for the inequality with the total toll.	Require at least one unit and distinguish receipts from repetitions.	at least one of them pays. Then the marks never outnumber the receipts. Every
+287	1	retain	The running head anticipates the later section on this page.		21.10 What you’re entitled to   287
+287	2	retain	Each marked destination supplies at least one eligible paying predecessor.		marked landing has a paid state behind it, and one paid state can’t stand behind
+287	3	retain	One fixed outgoing arrow prevents that predecessor from covering a different destination.		two marks, because it only goes one place.
+287	4	retain	Entry from NO costs exactly one, idle from YES costs zero.		Try it with no going to yes and yes going to itself. Charge one at no and zero at
+287	5	retain	First receipt can cover the collision once the second arrow is witnessed.		yes. Entry pays the one, and every idle step after pays nothing. The merge is covered
+287	6	retain	The idle run stays there however long we choose to watch.		and the parked machine stays parked for free. Now ask that parked yes-state how
+287	7	retain	One observed departure supplies just one predecessor.		many merges you’ve watched. After one step you’ve seen only no leave, so no merge
+287	8	retain	Two ticks from NO expose both incoming arrows to YES.		yet. After two you’ve seen no and yes both lead to yes, so one merge. The state in
+287	9	retain	The final flag reads alike after both watches.		your hand is yes both times, but it can’t tell you which. Add a clock, and the two
+287	10	revise	The clock reading identifies the old count only for a known preparation.	Start at NO with the clock at zero.	endings become yes at 1 and yes at 2, so you can read off the count. But draw the
+287	11	retain	Including the clock in the state separates the two observed visits.		new machine, with the clock in it, and the clock keeps those two visits apart. Try
+287	12	retain	Two preparations at the same time test the larger rule as a whole.		NO at noon and YES at noon as separate starts. Both land on YES a tick later, at
+287	13	retain	Both preparations end with the very same time and flag.		the very same time. Keep both drawings on the table so you can see which arrows
+287	14	retain	Counting the arrows on separate sheets keeps the two experiments straight.		you’re counting.
+287	15	retain	The left panel is a map of the bare flag.		THE MACHINE
+287	16	retain	The right panel adds a visible clock to that map.		WITH A CLOCK IN IT
+287	17	retain	The left labels place NO and YES at the two origins.		no               yes
+287	18	revise	Only the later snapshots carry their time in the right-hand drawing.	Label the first one NO at 0.	no          yes at 1       yes at 2
+287	19	retain	Receipt 1 belongs to NO; the callout marks the landing and the other panel describes one trajectory.		1            two lead here:                            three snapshots of one run:
+287	20	retain	One mark labels the convergence and different times explain the separate snapshots.		a receipt:          one mark                                each shows a different time
+287	21	retain	Charged one labels the source receipt.		charged one
+287	22	retain	The caption traces both incoming arrows on the left before counting their mark.		Both drawings on the table. On the left, no and yes both lead to yes, one mark, and the receipt at no covers
+287	23	retain	The direction to try two starts changes the reader's experiment on purpose.		it. On the right, follow one run. Its clock tells two visits apart. Try a second start at the same time to check
+287	24	retain	The last caption line asks about the whole rule across starts.		whether the whole rule still merges.
 287	25	pending			21.10 What you’re entitled to
 287	26	pending			Let me total it up: what you’ve earned the right to conclude, and where there’s still
 287	27	pending			a way out.
