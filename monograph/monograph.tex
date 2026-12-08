@@ -566,15 +566,17 @@ If you did the adding with a pencil and then put the pencil down, who did the co
 
 \subsection{Is the pencil thing a computer?}
 
-Start with what the word used to mean. Before about 1940 a computer wasn't a machine. It was a job. In the late 1800s the Harvard Observatory hired rooms full of women to do the arithmetic of the sky, cataloging stars by hand for a fraction of what a man was paid. Some of them found things nobody else had; Henrietta Leavitt found the pattern in blinking stars that became the way to tell how far away a star is. (I got that from Dava Sobel's history of those women and from the historians at the American Institute of Physics.) Rooms like that worked out artillery tables in both world wars; that one's from David Alan Grier's history of human computers.
+For a long time, if you had gone looking for a computer, somebody might have introduced you to a person. It was a job title. In the late 1800s women at the Harvard College Observatory did the painstaking work of cataloguing stars, for a fraction of what men earned. One of them, Henrietta Leavitt, studied photographs of stars that brighten and fade over and over. Among stars of one kind in the same distant star cloud, she found that the ones taking longer to go through that cycle were brighter. Since they were all about the same distance from us, that told her something about the stars themselves. Once astronomers had a scale for how bright such a star really is, they could compare that with how bright it looks from Earth and estimate how far away it is. Somebody employed to carry out calculations had found a new way to measure the sky.
 
-So the pencil thing wasn't a toy version of a computer. For a long time it was the only kind there was. Good start, but that's history, not proof. A person with a pencil can do a lot of things that aren't following rules. I wanted to know what was left if you took the person away and kept only the rules.
+I learned about those women from Dava Sobel's history of the observatory and from the historians at the American Institute of Physics. David Alan Grier's history of human computers describes people doing long calculations in both world wars so that artillery crews could look up the results in printed tables. You could make your living computing long before there was a machine on your desk.
+
+So when you worked out a sum with your pencil, you were doing something people were paid to do as computers. That changes the question for me. A person can also stop halfway through a sum, think of a quicker way to do it, or put the kettle on. Which part of the job could we hand to somebody who would follow the written instructions exactly?
 
 Turing wanted to know which numbers a person could work out digit by digit by a fixed procedure. Suppose two people following it reach the same mark on the paper with the same instruction in hand. If they can honestly disagree about what to do next, something has been left up to them. Can we put that missing decision on the card too? In 1936 Turing described a clerk whose next move was completely down on paper. Here's enough of that desk for you to take the clerk's place.
 
-Draw a strip of three squares. That's the tape. Write 1 in the first square, 1 in the second, leave the third blank.
+Draw three squares side by side, large enough to write in. This is the bit of tape we'll need today. We can add more blank squares at either end when a calculation needs them. Write 1 in the first square, 1 in the second, leave the third blank.
 
-Point to the first square with a coin. Leave the writing showing so you can see what the clerk sees. On a machine the part that reads and writes at this spot is called the head. On our table your pencil does the writing and the coin remembers the spot.
+Put a coin just above the first square, close enough to show which square you're reading and far enough away that the writing is still visible. On a machine the part that reads and writes at this spot is called the head. On our table your pencil does the writing and the coin remembers the spot.
 
 On a scrap of paper write the letter A. That's which step of the procedure the clerk is on. That's the clerk's state. Later I'll ask for the state of the whole machine. For that you'll also have to tell me where the coin is and what's on the tape.
 
@@ -585,41 +587,41 @@ If you're on A and looking at a 1: leave it, move the coin one square right, sta
 If you're on A and looking at a blank: write a 1 there, don't move, and change the letter to STOP.
 \end{quote}
 
-That's the whole machine: a tape, a head, a state, and a card of rules. Now run it. Each tick, read the card and do what it says. After each tick, write down everything about the table: what's on each square, where the coin is, and the letter. Look up after the second tick. You've moved twice without writing a thing. What does the card tell you to do now?
+Set the scrap marked A beside the tape and leave the card where you can read it. You're ready to take the first turn. Each tick, read the card and do what it says. After each tick, write down everything about the table: what's on each square, where the coin is, and the letter. Look up after the second tick. You've moved twice without writing a thing. What does the card tell you to do now?
 
 \input{figs/tape-by-hand.tex}
 
-It started with two 1s and ended with three. It added one. That's the same thing the pencil computer did when it went from 4 to 5.
+Count the marks, the way you'd count tally strokes. Here 11 means two marks and 111 means three; we're using the number of marks to represent the number. The last step added one. That's the same thing the pencil computer did when it went from 4 to 5.
 
-Put a finger on the second and third pictures. The writing on the strip is identical. Would the next tick do the same thing? In one picture the coin is over a 1 and in the other it's over a blank. Now include the coin and the letter on the scrap. Is there anything about this machine at that moment that isn't in the picture? Try to think of something. The rules don't change. The tape, the coin and the letter are all there is. So one picture gives the whole thing, and the card takes one picture to the next until it stops. What a stopped machine does on the next tick is a question coming up. Thing, move, next thing.
+Put a finger on the second and third pictures. The writing on the strip is identical. Would the next tick do the same thing? In one picture the coin is over a 1 and in the other it's over a blank. Your snapshot has to include where the coin is. Include the letter on the scrap too: looking at the third square has different consequences in A and in STOP. The rule card stays the same on the table. With that card and a snapshot of the tape, the coin and the letter, somebody coming into the room can tell exactly which instruction to carry out, or that the machine has stopped.
 
 Hand the card and the finished strip to somebody else. They can find the answer by counting the three marks. Give them the starting strip instead and they can make every move you did. That's what the card bought us. If another sum needs more paper, we can keep drawing squares. The same card can add one to a row of a hundred marks without your having to write a hundred instructions.
 
 \subsection{How far does that go?}
 
-It would be nice if the answer were ``every computer, done.'' It isn't quite. When I pushed on it, it came apart into three different claims that people tend to run together. Here they are, and what each one stands on.
+I had three questions at this point and kept giving the answer to one of them as though it answered all three. Can I describe a whole step on paper? Can two quite different machines work out the same answers? Does that cover everything anyone could ever calculate? The little rule card gives us a way to start separating them.
 
-The first one is the one you just did. Every machine you can write down as a whole state and a rule for the next state has the pencil counter's shape from chapter zero. You checked that yourself for Turing's machine: one line, one card, next line.
+For the first question, take the photograph just before the final tick. The coin is over a blank and the scrap says A. The card tells us exactly which photograph comes next. Any machine with a complete description of its state and a fixed rule giving one next state fits that pattern. That's a claim about describing a step. To claim that one machine can do another's arithmetic, there is more to show.
 
-The second claim is about getting the same answers. Draw two boxes, one marked A and one marked B. Write 4 in A. An instruction can say to add one to the number in A. That box, which holds one number you can read and change, is called a register. Can a tape do the register computation? And can registers do the tape computation? There are proofs in both directions.
+Draw a box marked A and put the number 4 in it. Give it an instruction that changes 4 to 5 by adding one. A box holding one number which a program can read and change is called a \emph{register}. Our tape can do this particular sum too: four tally marks become five. The harder claim is about whole families of machines. In the standard register model, registers can hold any nonnegative whole number, and instructions can add one, test for zero, subtract one from a positive number and choose where to go next. Register programs and Turing machines can be translated into one another to compute the same number functions. The sizes of the numbers and the supply of tape have no fixed upper limit in that result. It says nothing about the two jobs taking the same number of ticks.
 
-Try giving me two instructions: ``double a number'' and ``do the instruction I give you twice.'' Give the first to the second and start with 3. Out comes 6, then 12. A function is a rule for getting an output from an input. Here one rule took another rule as its input. The logician Alonzo Church built a way to compute by writing and applying rules like those. What would it mean for a strip of marks to do what Church's rules do? Give each the same starting number. Whenever one gives an answer the other must give that answer too, and where one gives no answer neither may invent one. Turing sketched that match in the appendix to his 1936 paper. It matches what you can get out. Counting the pencil strokes along the way is another question. You can check a smaller point right here. Write the whole expression down. Pick a rule for which part to work on next. Now you have something in front of you and a rule for the next step, just as you did with the coin. The choice matters because Church's calculus can offer you several places to work.
+Try giving me two instructions: ``double a number'' and ``do the instruction I give you twice.'' Give the first to the second and start with 3. Out comes 6, then 12. A function is a rule for getting an output from an input. Here one rule took another rule as its input. The logician Alonzo Church built a way to compute by writing and applying rules like those. What would it mean for a strip of marks to do what Church's rules do? Agree first on how each machine will represent a number. Then give them the same starting number in their respective forms. Whenever one gives an answer the other must give that answer too, and where one gives no answer neither may invent one. Turing sketched that match in the appendix to his 1936 paper. It matches what you can get out. Counting the pencil strokes along the way is another question. You can check a smaller point right here. Write the whole expression down. Pick a rule for which part to work on next. Now you have something in front of you and a rule for the next step, just as you did with the coin. For example, in ``double the result of doubling 3,'' the inner doubling is a place you can do work. Church's formal system, the lambda calculus, specifies how to replace an expression when you apply a rule. A separate choice specifies which available replacement to make first.
 
 Here's where I nearly took one step too many. You and I can write down all the rules of the tape and all of Church's rules, so somebody can prove a claim about both. Who's got a complete list of everything a person could ever do by following an exact procedure? Saying that every such calculation can be done on Turing's tape is the Church-Turing thesis. The word \emph{thesis} matters there. One side of the comparison is our everyday idea of following instructions. And if you ask about every device that nature would let us build, you've changed the question again. An answer about a strip of paper needs a reason to apply to that device. Running a tape calculation faster would still give you a tape-computable answer.
 
-So the debt from chapter zero comes out like this. For every machine you can write down as a whole state and a rule for the next state, paid: you just checked it. For every machine anybody could ever build, that's a claim about the world, it's labeled as a claim, and I lean on it once, in chapter twenty-three, and say so there.
+So whenever I say ``any machine that steps'' in the argument below, here's the promise I'm using. We know what its possible states are, and under the rule being tried each state has exactly one next state. We can now prove something about every such machine. Whether all the devices nature allows us to build fit a particular description is a question about nature, and chapter twenty-three returns to it.
 
 \subsection{Try to break it}
 
 Now the question that actually mattered to me. Chapter zero showed that when the counter settled on 5, two arrows had to meet, unless it used fresh paper forever. That was one little counter. Is it true of every machine with this shape?
 
-Don't take my word for it. Get a sheet of paper and do this.
+A few drawings helped me see what the proof would have to cover. There's room to try one in the margin.
 
 Draw some dots. Ten, twenty, as many as you like. Those are states. From every dot, draw exactly one arrow to some dot. It can point anywhere, even back at the dot it starts from. That's the one rule: every state has exactly one next state.
 
 Now pick a dot to start on and follow the arrows. Keep a list of every dot you've been on.
 
-Do it a few times, with different drawings and different starts. Stop the first time your pencil touches a dot you've listed before. If that never happens, keep going. Up to that first repeat, what can the next arrow do?
+Do it a few times, with different drawings and different starts. Stop the first time your pencil touches a dot you've listed before. With ten dots it has to happen by the time you've written eleven entries. Later we'll also allow a supply of dots with no end. Up to that first repeat, what can the next arrow do?
 
 It lands on a dot that isn't on your list yet. A new one.
 
@@ -627,7 +629,7 @@ It lands on the dot you started from. Now you're going around in a circle, and s
 
 Or it lands on some other dot that's already on your list, and this is the first time you've landed on any dot twice. The first time you got to that dot, you came in on an arrow from the dot right before it on your list. Now you've come in again, on an arrow from the dot you were just on. Those have to be two different dots, because until this step you hadn't been on any dot twice. Two arrows, from two different dots, landing on one. That's a merge, the same thing as 4 and 5 both going to 5. And from there you're on a path you've walked before, so you walk it again, forever.
 
-Now try to make it do a fourth thing. Really try. Draw whatever you want.
+I tried to draw a fourth case. It was easier to see what kept going wrong by looking at the list beside the drawing.
 
 Here's why you can't. Wherever the next arrow points, that dot is either on your list or it isn't. If it isn't, it's new. If it is, it's either the start or it isn't the start. There's no other place for the arrow to point. Three cases, and they cover everything.
 
@@ -645,9 +647,9 @@ It can't circle back to the start. The start is white, and you can never get bac
 
 So it's one of the other two. Either it keeps landing on new dots forever, or two arrows meet somewhere.
 
-Try to draw a counterexample: a run that goes from white to black, stays black, never lands on a new dot forever, and never has two arrows meet. You'll be drawing for a while. There isn't one, and the three cases above are the reason.
+Suppose the run did revisit a dot. It cannot revisit the white start after reaching black. Nor could it have repeated a white dot earlier: the fixed arrows would then have taken it round that white loop forever, and it would never have reached black. So if there's a first repeat, it is a repeat away from the start. The two arrows into that dot are the ones we found by comparing the entries on our list.
 
-That's what chapter zero promised: ``the book proves it for any machine that goes from one state to a next.'' You drew it for one counter there. Now you've drawn it for any machine at all, any number of dots. It's the point's walk back again, on as many dots as you like.
+That's the counting argument we wanted for the pencil counter. Each state needs one next state, the run has to go from white to black, and the reading has to stay black afterward. We didn't otherwise use what the states are made of, or how many of them there are. That's why the same proof works on a tape, on a pencil counter and on any machine meeting those conditions.
 
 Whether two arrows meeting gives off heat in a real device is a question about the device, and it gets its own chapter.
 
@@ -659,9 +661,9 @@ Go back to the tape and the coin. The last line was 1 1 [1], STOP. What does the
 
 That breaks the one thing the three cases needed. So try the keeping question on a machine that stops. Draw two dots. ``Working'' is white. ``Stopped'' is black. One arrow, from working to stopped, and no arrow out of stopped.
 
-Follow it. White, then black, then nowhere. Did two arrows meet? No, there's only one arrow. Did it use up new dots forever? No, it stopped. The answer settled and nothing gave.
+Follow it and write down what you visited. The list is white, black. It ends there. Did two arrows meet? No, there's only one arrow. Did it use up new dots forever? No, it stopped. We reached a final answered state. The earlier proof had required a further step from every state, and our drawing has no such step from black.
 
-Give the machine one more tick: what does a stopped machine do on the next tick? Not ``nothing happens,'' because something is still there. The usual answer is that it stays where it is. So give stopped an arrow back to itself. Now look again. Working points to stopped. Stopped points to stopped. Two arrows, one dot. The merge is back.
+Give the machine one more tick: what does a stopped machine do on the next tick? One way to give that question an answer is to keep reporting the last state. Then the machine has a next state even when the report no longer changes. So give stopped an arrow back to itself. Now look again. Working points to stopped. Stopped points to stopped. Two arrows, one dot. The merge is back.
 
 What if you don't want it to stay put? Point stopped at a new dot, ``parked,'' and point parked at itself. Now stopped and parked both point at parked. Two arrows, one dot again. The merge moved one dot over. It didn't go away. That's the 5a and 5b machine from chapter zero.
 
@@ -669,11 +671,11 @@ So a machine that stops only dodges this by not answering what happens next. Ans
 
 \subsection{What Turing actually proved}
 
-Turing is usually credited with the halting problem: that no machine can look at every other machine and say whether it stops. Joel David Hamkins, a set theorist, and Theodor Nenu open their paper on it by questioning ``the attribution commonly given to Turing's 1936 paper.'' The stopping machine is right in the middle of this chapter. I went back to what Turing actually wrote, with an AI walking me through the paper and the links it turned up. The usual story leaves something out.
+Turing is usually credited with the halting problem: that no single procedure can take an arbitrary machine and its input and always correctly answer whether that run will stop. Joel David Hamkins, a set theorist, and Theodor Nenu open their paper on it by questioning ``the attribution commonly given to Turing's 1936 paper.'' The stopping machine is right in the middle of this chapter. I went back to what Turing actually wrote, with an AI walking me through the paper and the links it turned up. The usual story leaves something out.
 
-Turing's own machines in 1936 weren't built to stop at all. The ones he cared about printed out the digits of a number, forever. What he proved no machine could always decide was a question about those: whether a machine keeps printing digits, and whether it ever prints a given symbol. The second one is a few lines away from the halting problem, so in a real sense he had it. But he never wrote it down that way. Stephen Kleene stated it in 1952. Martin Davis seems to be the first to have called it ``the halting problem,'' in 1958. That's from the same paper by Hamkins and Nenu, who went back to Turing's 1936 paper and checked, line by line.
+In 1936 Turing was asking what it takes to produce the digits of a number one after another. A machine that succeeds at that job keeps printing. A machine that gets stuck or carries on working without producing any further digits has failed the test, even if it has filled the tape with other marks. What he proved no machine could always decide was a question about those: whether a machine keeps printing digits, and whether it ever prints a given symbol. There's a short connection to the modern stopping question. Imagine you could settle every such question. Have a second machine follow the first one, watching for the particular symbol. Make the watcher stop just when the symbol is printed. Being able to say in advance whether the watcher stops would tell you whether the first machine ever prints that symbol. Turing had already proved you couldn't always decide that. This argument gives the modern result from his, even though he didn't state it in these words. Stephen Kleene stated it in 1952. Martin Davis seems to be the first to have called it ``the halting problem,'' in 1958. That's from the same paper by Hamkins and Nenu, who went back to Turing's 1936 paper and checked, line by line.
 
-So the machine that stops, the one sitting right in the hole, is Turing's machine the way people later learned to read it. It's the one chapter zero meant when it said Turing's machine already has something that settles and stays settled: whether it has stopped. His own machine, the one that printed forever, kept something else for good: every digit it printed. Chapter twenty-three comes back to that.
+That gives us two different pieces of news a tape can keep. In the version we ran at our table, the rule card reached STOP. From then on we could say the run had halted. In Turing's digit-producing example, each answer digit, once printed, stood while the machine worked on the next one. A useful answer could already be on the tape while the work was still going on. Chapter twenty-three comes back to that distinction.
 
 Put it together. Read a Turing machine through ``has it stopped?'' Give the stopped line a next line by letting it stay put. Now point to the stopped line. One arrow gets there from the last running line. Draw the arrow from the stopped line itself. Its tip lands in exactly the same place. Holding that very line still is what makes the arrows meet right there. That's the step I charge for. Charging for it is still my choice. That something gives there isn't.
 
