@@ -12174,149 +12174,149 @@ page	line	decision	reading	revision	original
 372	12	retain	The state of the outside at entry is missing from the image of the common move.		lands on the outside state at entry. With infinitely
 372	13	retain	An infinite string of inside phases can carry the whole record of progress.		many shut phases, the outside can stay at a single
 372	14	retain	The one-point outside in this example cannot acquire its own rising reading.		point
-373	1	pending			APPENDIX A
-373	2	pending			Things I had to learn first
-373	3	pending			These are words I had to go look up. Here’s how I tell whether I’ve got hold of one:
-373	4	pending			put away the definition and see if I can make a little example of my own. For a bit,
-373	5	pending			all we’ll need is a pencil and a square. And if one of these is wrong, I want to hear
-373	6	pending			it, the same as anywhere else in the book.
-373	7	pending			The first four parts are words other people built. The last part is the words this
-373	8	pending			book builds, each with the chapter where it’s built properly; here they only get a
-373	9	pending			reminder.
-373	10	pending			A.1 Counting
-373	11	pending			Write a 0 or a 1 in a square. That’s one bit. Give it a second square and try to run
-373	12	pending			out of ways to fill them. You get 00, 01, 10 and 11. Put a third square beside those
-373	13	pending			four drawings. Each can now end two ways. That’s why every extra bit doubles the
-373	14	pending			room. Eight bits make a byte, with 256 ways to be. Which drawing means a letter
-373	15	pending			or a color is something you have to agree on.
-373	16	pending			Think of the rule “add one to the number on your slip.” Hand it 4 today or
-373	17	pending			tomorrow and it gives you 5. That’s a function. Every input it accepts gets exactly
-373	18	pending			one answer. “One next state for every state” is a function from states to states. A
-373	19	pending			function is one-to-one when no two inputs share an output. In the book’s pictures
-373	20	pending			that’s a machine where two arrows never land on the same spot.
-373	21	pending			The pigeonhole principle: put more pigeons than holes and some hole holds two.
-373	22	pending			Chapter two does it with four people and three chairs, and chapter two also tells
-373	23	pending			how old it is.
-373	24	pending			The logarithm base two of a number is how many times you can halve it before
-373	25	pending			you reach one. Eight halves three times, so log base two of 8 is 3. For a number that
-373	26	pending			isn’t a power of two it lands in between: log base two of 3 is about 1.58. That’s why
-373	27	pending			an AND gate, which sends three of its four inputs to 0, needs about 1.6 halvings
-373	28	pending			in chapter three. The natural logarithm, ln, is the same idea with a base of about
-373	29	pending			2.718 instead of two; ln 2 is about 0.693.
-373	30	pending			373
-374	1	pending			374   A Things I had to learn first
-374	2	pending			A spread, in this book, is a list of chances, one for each state, that add up to one.
-374	3	pending			An even spread gives every state the same chance. The usual word is probability
-374	4	pending			distribution.
-374	5	pending			Shannon’s entropy, for a spread, is roughly the average number of yes-or-no
-374	6	pending			questions you’d need to pin down the state. An even spread over n states has log
-374	7	pending			base two of n bits of it, and that’s the most any spread over n states can have. One
-374	8	pending			bit is one question.
-374	9	pending			is the first bit 0?
-374	10	pending			arrangements
-374	11	pending			000     001     010      011      100        101   110   111           8      of three bits
-374	12	pending			one halving
-374	13	pending			is the second bit 0?
-374	14	pending			000     001     010      011      100        101   110   111           4
-374	15	pending			two
-374	16	pending			is the third bit 0?
-374	17	pending			000     001     010      011                                           2
-374	18	pending			three
-374	19	pending			one left: every
-374	20	pending			000     001                                                            1      bit is known
-374	21	pending			Three bits have eight arrangements. Ask for one digit at a time. Four arrangements start with zero. Two of
-374	22	pending			those have zero next. Only one has zero in all three places. Asking whether the whole answer was 000
-374	23	pending			straight away would split the eight into one and seven. The three questions drawn here each cut the
-374	24	pending			remaining pile in half.
-374	25	pending			A.2 Machines and programs
-374	26	pending			A Turing machine is a tape of squares, a head that reads one square at a time, a
-374	27	pending			state, and a card of rules. For each state and each symbol under the head, the card
-374	28	pending			says what to write, which way to move, and which state comes next. Chapter one
-374	29	pending			builds one on a strip of three squares.
-374	30	pending			Give me a rule for doubling a number and I can hand it to another rule that says
-374	31	pending			to do it twice. On 3 I get 12. Alonzo Church made applying rules to things, including
-374	32	pending			other rules, into a whole language called the lambda calculus. Its agreement with a
-374	33	pending			Turing machine is about the answer for each input, including which inputs never
-374	34	pending			give an answer. Neither the route to 12 nor its price has to match.
-374	35	pending			The halting problem: no program decides, for every program and every input,
-374	36	pending			whether that program stops on that input. Chapter one tells what Turing actually
-374	37	pending			proved and who first called it the halting problem; chapter seventeen puts it beside
-374	38	pending			the other walls.
-375	1	pending			A.2 Machines and programs   375
-375	2	pending			A diagonal argument builds the one thing that does the opposite of what a list
-375	3	pending			says about it, so the list has to be wrong somewhere. Cantor used it on lists of
-375	4	pending			numbers, Gödel and Turing on statements and programs.
-375	5	pending			Suppose a printer could read a program and print the words “I was given”
-375	6	pending			followed by that program. Where could a program get its own words to hand to
-375	7	pending			the printer? Stephen Kleene’s recursion theorem gives a way around that difficulty.
-375	8	pending			Given any programmable recipe that takes a program’s description and an input,
-375	9	pending			some program on that input behaves as the recipe would with that very program’s
-375	10	pending			description. Chapter seventeen needs that promise when the machine being judged
-375	11	pending			is the one built to contradict the judge.
-375	12	pending			P versus NP. P is the yes-or-no problems a program can solve in time bounded
-375	13	pending			by some fixed power of the size of the input. An NP problem has a short witness
-375	14	pending			to every YES that a program can check that fast. Does this map have a round trip
-375	15	pending			that visits every town exactly once? Hand over a list of towns and check each road,
-375	16	pending			including the road home. Whether every problem in NP is in P is open, and the Clay
-375	17	pending			Mathematics Institute will pay a million dollars for an answer.
-375	18	pending			A cache is a copy of a result kept close at hand so the work that made it doesn’t
-375	19	pending			have to be done again. Keeping a function’s past answers in a table is what Donald
-375	20	pending			Michie called a memo function. Chapter sixteen tells that history.
-375	21	pending			A hash is a short fingerprint of a longer piece of data, made so that finding two
-375	22	pending			inputs with the same fingerprint is supposed to be hard. A hash chain folds each
-375	23	pending			new record into the fingerprint of the one before, so an edit makes you recompute
-375	24	pending			that fingerprint and all the later ones. To hide the edit under the old final fingerprint
-375	25	pending			you would need a collision, two different inputs with the same fingerprint. A Merkle
-375	26	pending			tree folds records in pairs, then pairs of pairs, up to one fingerprint at the top.
-375	27	pending			one fingerprint
-375	28	pending			at the top
-375	29	pending			change this one
-375	30	pending			a record                                                       pairs
-375	31	pending			its
-375	32	pending			fingerprint
-375	33	pending			and check every later fingerprint
-375	34	pending			A HASH CHAIN                                  A MERKLE TREE
-375	35	pending			A hash chain folds each record into the fingerprint before it, so a change makes you check the rest of the
-375	36	pending			chain. A Merkle tree folds records in pairs, then the pairs in pairs, up to one fingerprint.
-376	1	pending			376   A Things I had to learn first
-376	2	pending			A commit, in a database, is the one moment after which a pile of tentative work
-376	3	pending			counts. It’s written to a log, and a mistake after it gets fixed by another transaction,
-376	4	pending			not by erasing. Chapter eight tells where the idea came from.
-376	5	pending			Compare-and-swap is an instruction that writes a new value into a memory cell
-376	6	pending			only if the cell still holds the value you read a moment ago. The ABA problem is
-376	7	pending			its blind spot: the value went from A to B and back to A while you weren’t looking,
-376	8	pending			so the check passes on something that changed. Chapter sixteen has it from IBM’s
-376	9	pending			manual.
-376	10	pending			A potential, in counting the cost of a run, is a number given to every state that
-376	11	pending			measures how much is stored up in it. If a step’s cost plus the change in potential is
-376	12	pending			never negative, then a whole run costs at least what the potential dropped. Put five
-376	13	pending			coins in a jar. If every coin taken out has to be paid for and the jar ends empty, you
-376	14	pending			paid for at least five, however many times you topped it up. Chapter eleven does
-376	15	pending			this accounting one move at a time.
-376	16	pending			A pebble game puts markers on the steps of a computation drawn as a graph. A
-376	17	pending			marker on a step means its answer is in hand, and a step can be worked only while
-376	18	pending			the steps it needs have markers, so the markers count memory. In the reversible
-376	19	pending			pebble game a marker also comes off only beside what produced it, which is Bennett’s
-376	20	pending			uncomputing. Chapter twenty-two plays it with pennies on a strip and adds the
-376	21	pending			move the others leave out: lifting a marker with nothing beside it, for a mark.
-376	22	pending			A.3 Heat
-376	23	pending			Temperature in physics is measured in kelvin, from absolute zero. Room temperature
-376	24	pending			is about 300 kelvin.
-376	25	pending			A joule is a unit of energy, about what it takes to lift an apple one meter. A
-376	26	pending			zeptojoule is a thousandth of a billionth of a billionth of a joule; an attojoule is a
-376	27	pending			thousand zeptojoules.
-376	28	pending			Boltzmann’s constant, k, is about 1.38 times ten to the minus twenty-three joules
-376	29	pending			per kelvin. It turns counting into physics: one bit of entropy, written in physical
-376	30	pending			units, is k times ln 2. kT is Boltzmann’s constant times the temperature, an amount
-376	31	pending			of energy; at room temperature it’s about four zeptojoules, and kT ln 2 is about
-376	32	pending			three.
-376	33	pending			Landauer’s principle, from Rolf Landauer in 1961: in a memory whose states
-376	34	pending			are alike apart from their labels, lowering the uncertainty about its state by one
-376	35	pending			bit hands at least kT ln 2 of heat, on average, to the surroundings, when they’re a
-376	36	pending			heat bath that starts apart from the memory. It’s a claim about the world, and it has
-376	37	pending			critics. Chapter twenty says what he actually wrote and who doubts it, and shows it
-376	38	pending			follows once you grant three things set out there. Said of a real device, it’s always
-376	39	pending			an assumption in this book, with its name on it.
+373	1	retain	The appendix label signals a new part after the ledger.		APPENDIX A
+373	2	retain	“Things I had to learn first” puts the author beside a learner.		Things I had to learn first
+373	3	retain	The author describes his own need to look a word up.		These are words I had to go look up. Here’s how I tell whether I’ve got hold of one:
+373	4	retain	Making his own example gives the reader a repeatable test of understanding.		put away the definition and see if I can make a little example of my own. For a bit,
+373	5	retain	A bit is promised an actual square to write in.		all we’ll need is a pencil and a square. And if one of these is wrong, I want to hear
+373	6	retain	Inviting corrections lets the reader try the examples on equal terms.		it, the same as anywhere else in the book.
+373	7	revise	“Words other people built” leaves an awkward division of credit.	Distinguish borrowed terms from the book's own constructions.	The first four parts are words other people built. The last part is the words this
+373	8	revise	Built “properly” could make an appendix reader feel sent away.	Offer the chapter where the experiment can be tried again.	book builds, each with the chapter where it’s built properly; here they only get a
+373	9	retain	A reminder is enough for the stated job of this last group.		reminder.
+373	10	retain	The counting section begins with an observable quantity.		A.1 Counting
+373	11	retain	One pencil square has two possible marks.		Write a 0 or a 1 in a square. That’s one bit. Give it a second square and try to run
+373	12	retain	Listing 00, 01, 10 and 11 accounts for every ordered pair.		out of ways to fill them. You get 00, 01, 10 and 11. Put a third square beside those
+373	13	retain	Each drawing splits into two after adding another binary square.		four drawings. Each can now end two ways. That’s why every extra bit doubles the
+373	14	retain	A byte's 256 possibilities follow by eight doublings.		room. Eight bits make a byte, with 256 ways to be. Which drawing means a letter
+373	15	retain	Assigning letters or colors is a coding choice.		or a color is something you have to agree on.
+373	16	retain	The slip with the rule to add one is an immediately playable example.		Think of the rule “add one to the number on your slip.” Hand it 4 today or
+373	17	retain	Handing in 4 on two different days yields the same answer.		tomorrow and it gives you 5. That’s a function. Every input it accepts gets exactly
+373	18	retain	Exactly one output for every accepted input defines a function here.		one answer. “One next state for every state” is a function from states to states. A
+373	19	retain	Distinct inputs having distinct outputs explains one-to-one.		function is one-to-one when no two inputs share an output. In the book’s pictures
+373	20	retain	Arrows landing on spots connect the term to the machine drawings.		that’s a machine where two arrows never land on the same spot.
+373	21	revise	Pigeons need to be assigned to holes before a shared hole follows.	Seat all four people in three chairs first.	The pigeonhole principle: put more pigeons than holes and some hole holds two.
+373	22	revise	The repeated chapter reference replaces a step the reader could do.	Try giving all four people separate chairs.	Chapter two does it with four people and three chairs, and chapter two also tells
+373	23	revise	The familiar pigeon label can wait until after the count.	Replace people and chairs with birds and holes to name the rule.	how old it is.
+373	24	revise	Halving cannot reach exactly one from three in a whole number of steps.	Define logarithms by the exponent of the base.	The logarithm base two of a number is how many times you can halve it before
+373	25	retain	Three successive doublings give eight; reversing that list explains what is being counted.		you reach one. Eight halves three times, so log base two of 8 is 3. For a number that
+373	26	revise	A number between powers needs an interpretation beyond fractional questions.	Locate the exponent for three between one and two.	isn’t a power of two it lands in between: log base two of 3 is about 1.58. That’s why
+373	27	retain	The three inputs leading to zero form a pile of size three.		an AND gate, which sends three of its four inputs to 0, needs about 1.6 halvings
+373	28	revise	Distinguish the AND gate's pile size from an actual count of questions asked.	Explicitly measure that pile on the doubling scale.	in chapter three. The natural logarithm, ln, is the same idea with a base of about
+373	29	revise	The base of the natural logarithm needs a name.	Introduce e and interpret ln 2 as its exponent giving two.	2.718 instead of two; ln 2 is about 0.693.
+373	30	retain	The folio is centered below the opening leaf.		373
+374	1	retain	The running head locates the probability example within the appendix.		374   A Things I had to learn first
+374	2	retain	For finitely many states these probabilities add to one.		A spread, in this book, is a list of chances, one for each state, that add up to one.
+374	3	retain	Equal chances explain even before introducing the longer statistical name.		An even spread gives every state the same chance. The usual word is probability
+374	4	retain	Distribution is a standard name the reader can now attach to the list.		distribution.
+374	5	revise	Actual average whole binary question counts need not equal Shannon entropy.	Use weighted surprise with the fair coin example.	Shannon’s entropy, for a spread, is roughly the average number of yes-or-no
+374	6	retain	The question count works exactly for these eight equally likely tosses.		questions you’d need to pin down the state. An even spread over n states has log
+374	7	retain	The maximum for a finite set of n outcomes is log base two of n.		base two of n bits of it, and that’s the most any spread over n states can have. One
+374	8	revise	One yes-or-no question need not supply a bit of information.	State the equal-chances condition and compare a known result.	bit is one question.
+374	9	retain	The first question addresses the first position in every surviving string.		is the first bit 0?
+374	10	revise	The arrangements label is tiny and pale on this printing.	Increase contrast in the halving diagram's explanatory labels.	arrangements
+374	11	retain	There are eight distinct starting triples and no repeats.		000     001     010      011      100        101   110   111           8      of three bits
+374	12	retain	One halving names the elimination of four triples after the first yes.		one halving
+374	13	retain	Only the surviving group should answer the second-bit question.		is the second bit 0?
+374	14	revise	The dotted group remains legible as alternatives already eliminated.	Explain the dotted outline in the caption.	000     001     010      011      100        101   110   111           4
+374	15	retain	Two beside the count ladder indicates the second halving.		two
+374	16	retain	The third question is limited to the two triples remaining.		is the third bit 0?
+374	17	retain	The outlined candidates are 000 and 001 at this stage.		000     001     010      011                                           2
+374	18	retain	Three names the accumulated number of halvings.		three
+374	19	retain	“One left” belongs to the last count, with only the single surviving triple.		one left: every
+374	20	revise	The discarded 001 should be seen as discarded without losing its digits.	Darken the discarded examples while keeping the dotted boundary.	000     001                                                            1      bit is known
+374	21	revise	The caption needs to tell which branch of each question we are following.	Follow yes on the three questions and read the solid outline.	Three bits have eight arrangements. Ask for one digit at a time. Four arrangements start with zero. Two of
+374	22	retain	Only one surviving string has three zeros.		those have zero next. Only one has zero in all three places. Asking whether the whole answer was 000
+374	23	retain	An entire-word question could split the original eight unevenly.		straight away would split the eight into one and seven. The three questions drawn here each cut the
+374	24	retain	The successive equal splits explain the three-bit count.		remaining pile in half.
+374	25	retain	The familiar terms section moves to programs.		A.2 Machines and programs
+374	26	revise	Head and state need something a learner can manipulate.	Use a coin for the head and the current instruction on a card.	A Turing machine is a tape of squares, a head that reads one square at a time, a
+374	27	retain	The control state and symbol jointly select the entry.		state, and a card of rules. For each state and each symbol under the head, the card
+374	28	retain	Writing, moving and choosing the next instruction are the three visible actions.		says what to write, which way to move, and which state comes next. Chapter one
+374	29	revise	Three squares are enough for the example but not a lifetime tape limit.	Say the clerk has more squares available as needed and note what a hidden slip withholds.	builds one on a strip of three squares.
+374	30	retain	A rule taking another rule as its argument starts with a concrete doubling operation.		Give me a rule for doubling a number and I can hand it to another rule that says
+374	31	retain	Applying doubling twice to 3 gives 12.		to do it twice. On 3 I get 12. Alonzo Church made applying rules to things, including
+374	32	retain	Church's name comes with an explanation of the language he made.		other rules, into a whole language called the lambda calculus. Its agreement with a
+374	33	retain	Computability here compares answers and the inputs on which there is none.		Turing machine is about the answer for each input, including which inputs never
+374	34	retain	Equal answers alone need not agree about the path or its price.		give an answer. Neither the route to 12 nor its price has to match.
+374	35	revise	“Decides” means always getting the right yes or no for every pair.	Ask whether one program could do the job for any given program and input.	The halting problem: no program decides, for every program and every input,
+374	36	revise	A particular fast-ending run presents no such universal difficulty.	Contrast the pencil reaching five with the general test.	whether that program stops on that input. Chapter one tells what Turing actually
+374	37	retain	Turing's original problem and its later formulation are historically distinct.		proved and who first called it the halting problem; chapter seventeen puts it beside
+374	38	revise	“The other walls” makes a vague destination for a reader needing the idea now.	Close the definition on the universal decision problem.	the other walls.
+375	1	retain	The header identifies the machine-and-program terms which continue here.		A.2 Machines and programs   375
+375	2	revise	A diagonal argument needs an actual list for a beginner to operate on.	Take a proposed list of infinite binary strings.	A diagonal argument builds the one thing that does the opposite of what a list
+375	3	revise	Opposing the entry at the matching row and column supplies the construction.	Change the first bit of row one, second of row two and so on.	says about it, so the list has to be wrong somewhere. Cantor used it on lists of
+375	4	revise	The three names need a reason they fit this example.	Try row eleven, then distinguish Cantor's strings from numbered statements and programs.	numbers, Gödel and Turing on statements and programs.
+375	5	retain	The printer is given a program as text.		Suppose a printer could read a program and print the words “I was given”
+375	6	retain	The question is how a program can make its own description available.		followed by that program. Where could a program get its own words to hand to
+375	7	retain	Kleene's recursion theorem is named only after the puzzle.		the printer? Stephen Kleene’s recursion theorem gives a way around that difficulty.
+375	8	retain	The recipe has two inputs, a description and a working input.		Given any programmable recipe that takes a program’s description and an input,
+375	9	retain	The result is agreement of behavior with the recipe given this program's own description.		some program on that input behaves as the recipe would with that very program’s
+375	10	retain	The later judge makes self-reference relevant.		description. Chapter seventeen needs that promise when the machine being judged
+375	11	retain	Contradicting the judge requires judging the very program that was constructed.		is the one built to contradict the judge.
+375	12	revise	P and NP are abstract before a reader sees a task.	Begin with a road map and a proposed list of towns.	P versus NP. P is the yes-or-no problems a program can solve in time bounded
+375	13	revise	“Short” needs a scale relative to the input.	Give a polynomial bound in the size of the map.	by some fixed power of the size of the input. An NP problem has a short witness
+375	14	retain	A YES witness can be checked in polynomial time including checking that every town was visited.		to every YES that a program can check that fast. Does this map have a round trip
+375	15	retain	Checking each leg and the list of towns tests the proposed trip.		that visits every town exactly once? Hand over a list of towns and check each road,
+375	16	retain	The final road home is an essential leg as well.		including the road home. Whether every problem in NP is in P is open, and the Clay
+375	17	revise	The million dollars names a prize problem; an answer does not automatically earn payment.	Say the Institute lists the question as a million-dollar prize problem.	Mathematics Institute will pay a million dollars for an answer.
+375	18	retain	A cache is given a job the reader can recognize.		A cache is a copy of a result kept close at hand so the work that made it doesn’t
+375	19	retain	Keeping a past function value for its argument is one way to cache a result.		have to be done again. Keeping a function’s past answers in a table is what Donald
+375	20	retain	Donald Michie is credited with the memo-function name.		Michie called a memo function. Chapter sixteen tells that history.
+375	21	revise	Finding collisions is meant to be difficult for cryptographic hashes; other hash functions need no such promise.	Specify cryptographic hashing and the necessary existence of collisions.	A hash is a short fingerprint of a longer piece of data, made so that finding two
+375	22	revise	The inputs to a chain step can be identified individually.	Combine the prior fingerprint and the new record.	inputs with the same fingerprint is supposed to be hard. A hash chain folds each
+375	23	retain	An edit to a record calls for recomputing from that link onward.		new record into the fingerprint of the one before, so an edit makes you recompute
+375	24	revise	The reason to compare against an old final hash is an observer who retained it.	Give the old final fingerprint to a friend.	that fingerprint and all the later ones. To hide the edit under the old final fingerprint
+375	25	retain	At some link different inputs must hash identically if the edited chain matches that old finish.		you would need a collision, two different inputs with the same fingerprint. A Merkle
+375	26	revise	A tree begins by hashing individual records, then combines hashes in pairs.	Follow the four leaves and give Ralph Merkle his name.	tree folds records in pairs, then pairs of pairs, up to one fingerprint at the top.
+375	27	retain	The top label sits beside the tree's root fingerprint.		one fingerprint
+375	28	retain	The second line completes the position of that single root.		at the top
+375	29	retain	The red instruction points to the second record, leaving the first unchanged.		change this one
+375	30	revise	The record and pairs labels are pale against the page.	Use ink-colored text for both labels.	a record                                                       pairs
+375	31	revise	“Its” refers to the chain record beside the earlier first fingerprint.	Darken that label while preserving the two-line arrangement.	its
+375	32	retain	The fingerprint symbol is distinguishable from the rectangular record.		fingerprint
+375	33	retain	Later fingerprints depend on the changed record even though the later records are intact.		and check every later fingerprint
+375	34	revise	The two games need legible names below the respective panels.	Darken both lower labels for print.	A HASH CHAIN                                  A MERKLE TREE
+375	35	retain	The chain caption requests a check of the remaining links.		A hash chain folds each record into the fingerprint before it, so a change makes you check the rest of the
+375	36	retain	Pairwise combination gives the tree a single fingerprint at the top.		chain. A Merkle tree folds records in pairs, then the pairs in pairs, up to one fingerprint.
+376	1	retain	The even-page folio locates the continued glossary.		376   A Things I had to learn first
+376	2	revise	A commit makes a unit of work count; give that unit observable parts.	Move ten dollars between two accounts in one transaction.	A commit, in a database, is the one moment after which a pile of tentative work
+376	3	revise	Logging is a particular durability mechanism, not mandatory to define commitment.	Explain what must survive a power cut and give a log as one implementation.	counts. It’s written to a log, and a mistake after it gets fixed by another transaction,
+376	4	revise	An adjusting transaction and cancellation are different events.	Correct the balances in a later transfer and contrast with canceling before commit.	not by erasing. Chapter eight tells where the idea came from.
+376	5	retain	Compare-and-swap names the instruction before specifying its condition.		Compare-and-swap is an instruction that writes a new value into a memory cell
+376	6	retain	It checks the current value against the expected old value.		only if the cell still holds the value you read a moment ago. The ABA problem is
+376	7	retain	A to B to A supplies two histories with a common current value.		its blind spot: the value went from A to B and back to A while you weren’t looking,
+376	8	retain	The check succeeds on either history even though one changed twice.		so the check passes on something that changed. Chapter sixteen has it from IBM’s
+376	9	retain	The IBM manual has been introduced where the ABA problem was considered.		manual.
+376	10	retain	A potential is assigned to each state for use in the cost calculation.		A potential, in counting the cost of a run, is a number given to every state that
+376	11	retain	The change in potential is the new value minus the old.		measures how much is stored up in it. If a step’s cost plus the change in potential is
+376	12	retain	Adding the inequalities gives a bound on the decrease over the whole run.		never negative, then a whole run costs at least what the potential dropped. Put five
+376	13	retain	The five-coin jar makes a difference of potential tangible.		coins in a jar. If every coin taken out has to be paid for and the jar ends empty, you
+376	14	retain	Top-ups require more removals before the jar can finish empty.		paid for at least five, however many times you topped it up. Chapter eleven does
+376	15	retain	Per-move accounting links that bound back to the receipt chapter.		this accounting one move at a time.
+376	16	revise	A graph of a computation needs the meaning of an arrow as well as its dots.	Draw an arrow into an answer from each answer it needs.	A pebble game puts markers on the steps of a computation drawn as a graph. A
+376	17	retain	A marker means the corresponding answer is available now.		marker on a step means its answer is in hand, and a step can be worked only while
+376	18	retain	Memory counts the answers held simultaneously.		the steps it needs have markers, so the markers count memory. In the reversible
+376	19	revise	“Beside what produced it” can sound like any neighbor suffices.	Require a penny at every predecessor on both placement and supported removal.	pebble game a marker also comes off only beside what produced it, which is Bennett’s
+376	20	retain	The directed strip narrows the prerequisite to the immediate left neighbor.		uncomputing. Chapter twenty-two plays it with pennies on a strip and adds the
+376	21	revise	An unsupported lift is allowed only by charging the mark.	Tie the mark to the missing required predecessor.	move the others leave out: lifting a marker with nothing beside it, for a mark.
+376	22	retain	The heat heading starts a new family of physical units.		A.3 Heat
+376	23	retain	Kelvin here uses the absolute temperature scale.		Temperature in physics is measured in kelvin, from absolute zero. Room temperature
+376	24	retain	About 300 kelvin is a reasonable room-temperature approximation.		is about 300 kelvin.
+376	25	revise	An unspecified apple has an unspecified weight.	Use a hundred-gram apple raised a metre on Earth.	A joule is a unit of energy, about what it takes to lift an apple one meter. A
+376	26	revise	Three successive “of” phrases make the small units hard to keep apart.	Begin with a billionth of a billionth as one attojoule.	zeptojoule is a thousandth of a billionth of a billionth of a joule; an attojoule is a
+376	27	retain	Dividing that unit by a thousand gives one zeptojoule.		thousand zeptojoules.
+376	28	retain	The numerical approximation for Boltzmann's constant has its units attached.		Boltzmann’s constant, k, is about 1.38 times ten to the minus twenty-three joules
+376	29	retain	One bit of physical entropy corresponds to k times the natural log of two.		per kelvin. It turns counting into physics: one bit of entropy, written in physical
+376	30	retain	Multiplication by the absolute temperature produces an energy scale.		units, is k times ln 2. kT is Boltzmann’s constant times the temperature, an amount
+376	31	retain	At room temperature kT is about four zeptojoules.		of energy; at room temperature it’s about four zeptojoules, and kT ln 2 is about
+376	32	retain	The smaller value of kT ln two is about three zeptojoules.		three.
+376	33	revise	The physical memory and how its unknown bit is prepared need to be concrete.	Begin with an independently fair choice of the two equivalent memory states.	Landauer’s principle, from Rolf Landauer in 1961: in a memory whose states
+376	34	retain	Returning either possible input to a single known output removes one bit in that preparation.		are alike apart from their labels, lowering the uncertainty about its state by one
+376	35	retain	The heat statement is an average and requires physical premises.		bit hands at least kT ln 2 of heat, on average, to the surroundings, when they’re a
+376	36	revise	“Apart” could mean spatial separation instead of statistical independence.	Specify an independently prepared bath in thermal equilibrium above absolute zero.	heat bath that starts apart from the memory. It’s a claim about the world, and it has
+376	37	revise	The deduction and comparison with a real device need their own conditions.	Name the restored independent driver and whole-system preservation.	critics. Chapter twenty says what he actually wrote and who doubts it, and shows it
+376	38	revise	Saying three things were granted sends the reader elsewhere for the operative constraints.	State them in the example and cite the chapter with the proof.	follows once you grant three things set out there. Said of a real device, it’s always
+376	39	revise	The known-blank control tests which uncertainty was actually lost.	Leave an already known blank alone and count zero bits of loss.	an assumption in this book, with its name on it.
 377	1	pending			A.3 Heat   377
 377	2	pending			A heat bath is something warm around a device, spread over its own states the
 377	3	pending			way heat spreads anything left alone, each state less likely the more energy it holds.

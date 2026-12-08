@@ -438,6 +438,10 @@ For (c), $|Y|+1$ starts land in at most $|Y|$ places. For a colliding pair, equa
 
 The price list in Definition~\ref{def:thiele} is an accounting choice. Neither the collision count nor the number of distinguishable finishes changes if its positive unit changes. The physical Thiele thesis asks whether the complete dynamics preserve an even spread under the measure appropriate to the system. For a finite deterministic endomap this implies a permutation, since the uniform mass at each finish counts its preimages. A random update can preserve uniform mass without retaining the old input in its output. For example, returning a fair coin independently of either input does so. Recoverability in (c) uses the explicitly lossless whole. Deriving an average heat floor further requires the thermal preparation and update conditions of Chapter 20.
 
+\begin{example}[The same input-output function with and without a check]
+Let $f$ sort every finite list of integers into nondecreasing order. One procedure returns $f(x)$. A second computes $y=f(x)$, compares every neighboring pair of $y$ and returns $y$ unchanged. Both terminate and return the very same list for every $x$. On $x=(7,2,4)$ only the second performs this extra comparison pass. Any reader receiving only $x$ and the returned list has identical evidence in the two trials and therefore cannot decide which performed the pass. The descriptions of the procedures, or a trustworthy record of the pass, provide additional evidence. This example separates input-output equality from the history of a check; it requires no claim of a noncomputable function.
+\end{example}
+
 \argued{sec:point}
 
 \begin{definition}[Established record]\label{def:established} \kind{chosen}
@@ -5206,7 +5210,7 @@ $\sum_{j=k}^{h}t(j)+t(k)\le t(h+1)/2$. The play ends with $m-1$ pennies on the $
 as many on the chain as $m-1$ has ones in binary, which is fewer than $k+\Delta'-2$ unless
 $m-1=2^{k+\Delta'-2}-1$, that is, unless $h+1=g(\Delta')$.
 
-\emph{(iv).} $3^h=2^{h\log_23}=\bigl((N+1)/2\bigr)^{\log_23}$ and $2^{\log_23}=3$. For $\Delta\ge2$,
+\emph{(iv).} $3^h=2^{h\log_23}=\bigl((N+1)/2\bigr)^{\log_23}$ and $2^{\log_23}=3$. Thus the separate estimate $t(h)<3.29\cdot3^h$ of (ii), valid through height 133, gives $t(h)<(3.29/3)(N+1)^{\log_23}<1.1(N+1)^{1.585}$ in that range. For $\Delta\ge2$,
 $g(\Delta)\ge2^{\Delta-2}$ by induction from $g(2)=1$. If $\Delta(h)=\Delta\ge3$ then $g(\Delta-1)<h$, so
 $2^{\Delta-3}<h$; and for $\Delta\le2$ there is nothing to show. For the last claim, $t(0)=1$, $t(1)=5$
 and $t(2)=21$ are at most $1$, $9$ and $49$. For $h\ge3$, $\Delta(h)\le h$: it is 3 for $h\le5$, 4 for

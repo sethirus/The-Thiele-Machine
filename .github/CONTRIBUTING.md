@@ -1,5 +1,7 @@
 # Commit checks and CI access
 
+For work on the book and its follow-on implementations, follow the [line-by-line reading guide and the author's order of work](../docs/editorial/reading-guide.md#after-the-edition-is-finished). Finish the edition before beginning the compiler pass, agent kernel or preregistered field audit.
+
 Run `make install-hooks` once in each checkout. The installer also supports
 linked Git worktrees and repairs a missing executable bit on an already
 configured hook.

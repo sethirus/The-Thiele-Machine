@@ -1,9 +1,9 @@
-\begin{thfigure}{Three bits have eight arrangements. Ask for one digit at a time. Four arrangements start with zero. Two of those have zero next. Only one has zero in all three places. Asking whether the whole answer was 000 straight away would split the eight into one and seven. The three questions drawn here each cut the remaining pile in half.}
+\begin{thfigure}{Three bits have eight arrangements. Follow the trial where the answer to each red question is yes. The solid box keeps the arrangements still possible. The dotted outline shows the ones the last answer ruled out. Four arrangements start with zero. Two of those have zero next. Only one has zero in all three places. Asking whether the whole answer was 000 straight away would split the eight into one and seven. The three questions drawn here each cut the remaining pile in half.}
 \begin{tikzpicture}[x=1cm,y=1cm]
   \definecolor{th-sheet}{RGB}{252,250,245}
   \tikzset{num/.style={font=\LARGE\itshape,text=th-ink,inner sep=1pt},
            bits/.style={font=\footnotesize,text=th-ink,inner sep=0pt},
-           gone/.style={font=\footnotesize,text=th-faint,inner sep=0pt}}
+           gone/.style={font=\footnotesize,text=th-ink!74!white,inner sep=0pt}}
   % a strip of #2 cells, each one cell wide, lower left corner at (0.4,#1), with its shadow
   \def\strip#1#2{%
     \fill[th lighthatch] (0.48,#1-0.08) -- ({0.48+#2},#1-0.08) -- ({0.48+#2},#1+0.57) -- ({0.4+#2},#1+0.57) -- ({0.4+#2},#1) -- (0.48,#1) -- cycle;
@@ -47,7 +47,7 @@
   \foreach \y/\t in {4.1/one halving,2.65/two,1.2/three}{%
     \thline[th pen,line width=0.7pt,-{Stealth[length=2.4mm,width=1.8mm,round]}]{(9.7,{\y+0.38}) -- (9.7,{\y-0.38})}
     \node[th small,anchor=west] at (10.0,\y) {\t};}
-  \node[th small,text=th-faint,anchor=west,align=left] at (10.35,4.82) {arrangements\\of three bits};
-  \node[th small,text=th-faint,anchor=west,align=left] at (10.35,0.47) {one left: every\\bit is known};
+  \node[th small,text=th-ink!74!white,anchor=west,align=left] at (10.35,4.82) {arrangements\\of three bits};
+  \node[th small,text=th-ink!74!white,anchor=west,align=left] at (10.35,0.47) {one left: every\\bit is known};
 \end{tikzpicture}
 \end{thfigure}

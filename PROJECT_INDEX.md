@@ -100,6 +100,8 @@ The five questions come from Chapter 23. A reproducible violation can decide aga
 
 ## How to verify a closure
 
+The compiler pass, agent execution kernel and preregistered Pointer Thesis audit follow the finished edition. The [standing project instructions](docs/editorial/reading-guide.md#after-the-edition-is-finished) specify the handoff, what each project must deliver and when its findings come back into the book.
+
 Look up the claim by its unique printed ID. For example, 114b compares even spread on finite, countable and continuous spaces. 114d gives the outside-room and conditional heat consequences. Check the hypotheses, observer, allowed moves and resource against the theorem's type. [Printed ledger](monograph/monograph.tex#L4127) · [Evidence map](monograph/checks/proof_map.md)
 
 Run `python -m pytest -q tests/test_book_ledger.py tests/test_chapter22_closing.py tests/test_results_doc.py` for ledger and tracker consistency. Use `python -m pytest tests/test_book_checks.py` for the book proofs and executable checks, and `python scripts/reproduce_coq.py` for the active kernel corpus. For the planar area, quantum channels and measurement checks, run `lake build` from `monograph/checks/lean` with its pinned toolchain. Rebuild the manuscript and spec after a change to the printed argument. The [Tier 1 queue](#tier-1) records the editorial finish line. [Reproduction](docs/REPRODUCTION.md) · [Publication build](monograph/build_monograph.sh) · [Assurance and edition scope](docs/ASSURANCE.md)

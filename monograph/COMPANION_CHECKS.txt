@@ -74,6 +74,38 @@ The book's own checks, one per chapter that counts something, and the
 short formal proofs beside them:
   python3 -m pytest tests/test_book_checks.py
 
+Independent reading of the quantitative claims
+
+For the chain, start from an empty strip with square zero permanently
+available. Row T14 gives a list at fixed room and mark budget. Its length
+bounds reach, its prefix sums give shortest times and the entries costing
+at most two determine reach at the 2N-S pace. With four pennies the two
+reach limits are 15 and 10 at zero marks, and 19 and 13 at one mark.
+Check both the matching plays and the lower bounds in Appendix I.
+
+For the register comparison, use the no-erasure, single-toggle rules in
+monograph/five_register_clock.tex. First replay the 89 ticks. Separately
+check the argument reducing a register to two bits, and then the first
+arrival layers. Changing which register operations are free changes the
+question. From the repository root run:
+  python3 scripts/check_ch22_layers.py five
+
+For complete binary trees, compare row T25 with Theorem 17 and the open
+questions in Komarath, Sarma and Sawlani, arXiv:1604.05510. Use a clean
+root, no marks and minimum room. Audit the count of the existing
+construction at every height, including the base cases. The mark jumps
+in T26 instead concern reaching the root with h+2 pennies.
+
+For the quantum memory, compare row 91b and Appendix H with Sections 2,
+5 and 7 of Ben-Or, Gottesman and Hassidim, arXiv:1301.1995. Check the
+noise channel, the allowed controls, the untouched reference, the pair
+test and the absence of fresh pure bits. In the lifetime inequality hold
+the noise probability and required success probability fixed as the size
+grows. The proof map identifies the matrix inequalities checked in Lean
+and the argument that combines them into the lifetime bound on the page.
+An independent review can report the exact claim, source revision and
+any extra premise needed at a particular step.
+
 Tests requiring the proof compiler skip without version 8.18 and a compiled tree.
 The custom auditor uses heuristics: a warning requires
 inspection and is not itself evidence that a theorem is false.
