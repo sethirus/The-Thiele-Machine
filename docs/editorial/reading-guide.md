@@ -22,6 +22,8 @@ At a hard sentence, finish these two thoughts in the margin: “Up to here the r
 
 Read the illustrated instruction back to the author as something you actually did. On the experiment diamond, the right-hand picture and the rightmost cup are different things. The middle cup in the right-hand picture means somebody checked the arithmetic. The rightmost cup means both jobs are done. Try following the words with your finger before giving them to the reader. Do the same with physical experiments. Opening a glued cookie tin might tear the paper or peel the glue away. Ask what happened to this strip before asking what its condition could prove.
 
+When two accounts of an experiment disagree, give each observer an actual object to read. In the demon drawing, the stone shows where either trial can finish. The paper belongs to someone who saw one trial. Cross out a candidate on the slip and trace both arrows on the stone again. When a sentence says that something disappeared, the reader should be able to point to what disappeared and from whose account.
+
 ## A decision for every line
 
 Use the fixed 611-page edition at commit `0cff0a61f391d6200d3b2c6305b6426f1da09616`, PDF SHA-256 `ca229fe3782d3d782a387a07057cb1e48379a056c391cb70e16be5c067a3a805`. The cover is page 1. Each row in `line-audit.tsv` quotes one nonblank line from the layout-preserving PDF extraction. Its page and line identify it even when the words repeat. Preserve that original wording as edits move the typeset lines. `visual-audit.tsv` records what the eye sees, including words baked into artwork, marks, panels and deliberately blank leaves. Add a separate entry for each image-only label as it is found.
