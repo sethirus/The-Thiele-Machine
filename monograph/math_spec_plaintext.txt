@@ -16,7 +16,7 @@
         The contents give the book’s chapter number beside each title. Theorem numbers belong
     to this volume. A tag beside a statement tells you whether the author chose a rule, assumed
     something about the world, cited a source or proved the result. The book’s claim ledger is
-    on page 350 of the manuscript.
+    on page 352 of the manuscript.
 
 
 
@@ -49,13 +49,13 @@ Contents
 10 Looking through a window (book chapter 7)                                                    27
   10.1 Making the clerk’s price list . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 29
 
-11 Established (book chapter 8)                                                                 29
+11 Established (book chapter 8)                                                                 30
 
-12 Settled (book chapter 9)                                                                     31
+12 Settled (book chapter 9)                                                                     32
 
-13 What structure is (book chapter 10)                                                          32
+13 What structure is (book chapter 10)                                                          33
 
-14 The counter (book chapter 11)                                                                35
+14 The counter (book chapter 11)                                                                36
 
 15 What a ticked box lets you lean on (book chapter 12)                                         38
 
@@ -63,7 +63,7 @@ Contents
 
 17 A box over any machine (book chapter 14)                                                     41
 
-18 The machine with the record dropped (book chapter 15)                                        43
+18 The machine with the record dropped (book chapter 15)                                        44
 
 19 Reading the box (book chapter 16)                                                            45
   19.1 What can the machine underneath see? . . . . . . . . . . . . . . . . . . . . . . . 47
@@ -1506,10 +1506,12 @@ Theorem 10.10 (A window with a clash cannot price exactly). [shown]
                                                   28
  (d) (Least overcharge.) For every clerk price p that meets the floor and every run, the total
      that p charges along the run is at least the number of shadowed steps in the run.
+
  (e) (A price that reaches it.) The clerk price p∃ (b, b′ ) = 1 when the tray of (b, b′ ) holds a
      settling step, and 0 otherwise, meets the floor and charges a step that does not settle 1 if it
      is shadowed and 0 if not. Along every run its overcharge equals the number of shadowed
      steps.
+
   (f) The clerk price p∀ (b, b′ ) = 1 when the tray of (b, b′ ) is nonempty and all its steps settle,
       and 0 otherwise, never overcharges. p∃ and p∀ agree on every nonempty tray if and only if
       there is no collision.
@@ -1526,36 +1528,42 @@ Argued in Chapter 7 of the book.
 
 10.1     Making the clerk’s price list
 
-Hand the clerk both pictures. Could any move with these pictures have raised the record?
-Suppose the clerk can decide that for each pair. Put one on the price list for yes and zero for no.
-Every raise pays, since the move itself is a way to get its two pictures. Could a move that raises
-nothing pay too? Only if a raise had exactly its pictures. In that case any clerk would have to
-put both zero and a positive price beside the very same pair. So the list charges exactly when
-there’s no such clash.
-On a finite machine you can make the list at the desk. Try every state and every instruction,
-look for a raise, and file the two pictures together whenever you see one. This takes a complete
-list of states and instructions and a way to recognize matching pictures and a raise. Charge zero
-for a pair never filed. On an infinite machine you can still describe the set of pairs a raise can
-give. Classical mathematics assigns one to the pairs in that set and zero to the rest. It doesn’t
-tell the clerk how long to look before deciding a missing pair will never turn up.
-For a clerk who needs a rule they can actually run, the exact test in either size of room is this.
-Can one yes-or-no rule on the two pictures give the raise answer for every step? If so, that bit
-serves as the price. Conversely, given any exact price rule, ask whether its charge is positive.
-That recovers the bit from the pictures.
+Let’s actually make the list for a machine small enough to fit on the desk. Take each possible
+starting state in turn and try every allowed instruction from it. Look at the record itself.
+Whenever you see it rise, file the before and after pictures together in a folder marked ONE.
+Keep their order. When you’re through, the clerk gets the folder. Hand her an ordered pair of
+pictures. If there’s a match in the folder she charges one. Otherwise she charges zero.
+Could that list miss a raise? The move that made it was one of the moves we tried, so its
+pictures are in the folder. Could it charge for an ordinary move? Only if that move gave exactly
+the same pair of pictures as a raise. That’s precisely the clash where no price on the pictures
+can be exact. So in the absence of a clash the folder works. To build it we needed a complete
+finite list of states and instructions, a way to recognize a raise and a way to tell whether two
+pictures match.
+With infinitely many possible states we can still describe which pairs belong in ONE. A pair
+belongs if at least one move can produce it while raising the record. That defines a price for
+every pair in classical mathematics, and the same proof tells us when it’s exact. But imagine
+the clerk looking through a list with no last entry. Finding a match would settle yes. When can
+she stop and say no? The definition gives her no stopping rule for that search.
+If she needs an exact price she can compute, there’s a test that applies to machines of either
+size. Can a procedure take a pair of pictures, always finish, and answer correctly whether the
+record rose whenever that pair came from an allowed step? Use its yes as one and its no as zero.
+Conversely, if she’s already got a procedure that always finishes with an exact price, ask whether
+that price is positive. That answers the raise question. Each procedure gives us the other.
 Remark 10.11. Seeing the whole state and the move prices exactly. A window with no collision
 prices exactly without showing the reading; a later chapter has one that shows when the record
 moves and not where it is. Three ways past a window are named in the chapter (the whole state,
 a promise mark, a question answered); each rests on trusting something.
 
 
-11      Established
+
+                                                       29
+11     Established
 
 Two computers print the same answer and light the same green lamp. On one, the lamp can
 come on only after a check passes. To see what the lamp establishes, try to reach it along a run
 where the check failed.
+The condition of Definition 3.4 is used throughout.
 
-                                                       29
-The condition of Definition 3.4 is used throughout.
 Proposition 11.1 (Two computers, one answer). [shown] Let S =           ̸ ∅, let flag : S → {no, yes},
 and let set : S × {no, yes} → S satisfy flag(set(s, b)) = b and π(set(s, b)) = π(s) for all s, b: the
 flag can be set on its own, and the window drops it. Then there is no reader g : B → {no, yes}
@@ -1565,10 +1573,12 @@ same picture and differ only in the flag.
 Proof. For any s0 , g(π(s0 )) = g(π(set(s0 , yes))) = yes and likewise g(π(s0 )) = no.
 
 Argued in Chapter 8 of the book.
+
 Proposition 11.2 (Room for the sheet). [shown] Let V be a finite set of values, C a set of
 checks, and for v ∈ V let P (v) ⊆ C be the finite set of checks that pass on v, m(v) = |P (v)|.
 Suppose a machine has readings val : S → V and tickκ : S → {no, yes} for κ ∈ C, and for every
 v and every X ⊆ P (v) a state s with val(s) = v and {κ : tickκ (s) = yes} = X. Then
+
                                                           2m(v) .
                                                     X
                                            |S| ≥
@@ -1582,12 +1592,14 @@ Proof. Two pairs (v, X) ̸= (v ′ , X ′ ) differ in val or in some tickκ , s
 differ.
 
 Argued in Chapter 8 of the book.
+
 Example 11.3 (The check is a merge). [shown] Take one claim and three states: F (false), T U
 (true, unchecked), T C (true, checked). The check sends F 7→ F , T U 7→ T C, T C 7→ T C. Two
 arrows meet at the check, above the same value “true”, so every price list obeying Bennett’s
 rule charges the check at least 1.
 
 Argued in Chapter 8 of the book.
+
 Proposition 11.4 (A file of answers needs endless room). [shown] Suppose that after n rounds,
 for every history h ∈ {0, 1}n (round k checked or not), a machine has a run ending in a state
 sh , all with the same list value, and readings r1 , . . . , rn : S → {no, yes} with rk (sh ) = hk . Then
@@ -1598,7 +1610,10 @@ end states above one final list.
 Proof. Histories h ̸= h′ differ at some k, so rk (sh ) ̸= rk (sh′ ).
 
 Argued in Chapter 8 of the book.
-Remark 11.5. The question “was anything ever checked” is the disjunction of the file. As a
+
+
+                                                    30
+Remark 11.5. The question “was anything ever checked” is the disjunction of the file. As a
 reading it is a single box that only goes up, which is a reading of a Thiele machine.
 Example 11.6 (The sorter and the copier). [shown] Let L be a set of lists and ok : L → {no, yes}
 the claim “in order”. States are triples (v, m, b) with v ∈ L, a mark m ∈ {0, 1} and a box
@@ -1607,11 +1622,8 @@ sends (v, m, b) to (w, 0, b) at price 0 (ordinary work; it touches the list); CH
 to (v, 1, b) if ok(v) and leaves it otherwise, at price 1, and passes at (v, m, b) exactly when ok(v);
 RAISE sends (v, 1, b) to (v, 1, yes) and leaves (v, 0, b), at price 1. Suppose some list is in order.
 
-                                                    30
- (a) This is a Thiele machine, and the box is established for “in order”.
-
+ (a) This is a Thiele machine, and the box is established for “in order”.
  (b) CHECK makes two arrows meet: (v, 0, b) and (v, 1, b) both go to (v, 1, b) when ok(v).
-
   (c) Let u ∈ L and w ∈ L with ok(w). The sorter’s run WRITEw , CHECK, RAISE from
       (u, 0, no) ends at (w, 1, yes) at total price 2. The copier’s run WRITEw , RAISE from
       (u, 0, no) ends at (w, 0, no) at total price 1. The lists agree; the box and the count differ.
@@ -1623,7 +1635,6 @@ returns to 0 at every WRITE, so every raising RAISE is preceded by a passing che
 write between. (b) and (c) are read off the moves.
 
 Argued in Chapter 8 of the book.
-
 Proposition 11.7 (The toll alone does not establish). [shown] There is a Thiele machine whose
 box is not established for any claim: states (v, b) with v ∈ L, reading b, starts (v, no), and one
 move RAISE that sends (v, b) to (v, yes) at price 1, besides price-0 writes of the list. From a
@@ -1633,7 +1644,6 @@ Proof. Clauses (i) to (iii) of Definition 3.2 hold by inspection. The raise in t
 preceded by no step at all.
 
 Argued in Chapter 8 of the book.
-
 Proposition 11.8 (What a raised established box tells). [shown] Let the box be established for
 κ. On every run from a clean start that reaches a state with the box up, some step earlier in the
 run is a passing check of κ, followed by no move that touches what κ is about until a step that
@@ -1652,17 +1662,14 @@ not a condition on the machine (Definition 3.4). The guarantee covers runs from 
 along the machine’s own step; a start that is not clean, or a change made outside the step, is
 outside it.
 
-
-12     Settled
+                                                 31
+12     Settled
 
 A mark can stay on paper for good even when what it says is wrong. Pick the question the
 mark answers and follow the allowed moves. That settles permanence. Whether a passing check
 earned it was the previous chapter’s question.
 
-
-
-                                                31
-Definition 12.1 (A settled question). [chosen] A question on the states is a function Q : S →
+Definition 12.1 (A settled question). [chosen] A question on the states is a function Q : S →
 {no, yes}. It sorts S when it is not constant: then {Q−1 (no), Q−1 (yes)} is a partition of S into
 two nonempty blocks. It has a one-way door when Q(s) = yes implies Q(δ(s, i)) = yes for every
 s ∈ S and i ∈ I. A settled question is a sorting question with a one-way door.
@@ -1708,15 +1715,14 @@ terms. A finite X has no infinite sequence of distinct elements.
 Argued in Chapter 9 of the book.
 
 
-13     What structure is
+
+                                                32
+13     What structure is
 
 Draw a square, then draw it again on its corner. Should those count as the same drawing? First
 say what you allow someone to do to one to make it match the other. Before picking those
 moves, try an older question about just one of the squares.
-
-
-                                                32
-Proposition 13.1 (The diagonal). [shown] There are no positive integers p, q with p2 = 2q 2 :
+Proposition 13.1 (The diagonal). [shown] There are no positive integers p, q with p2 = 2q 2 :
 the diagonal of a square is not a ratio of whole numbers to its side.
 
 Proof. Suppose there are, and take p/q with no common factor. p2 is even, and the square of an
@@ -1724,7 +1730,6 @@ odd number is odd, so p = 2r. Then 4r2 = 2q 2 , so q 2 = 2r2 is even and q is ev
 choice of p, q.
 
 Argued in Chapter 10 of the book.
-
 Definition 13.2 (Structure, relative to a frame). [chosen (an overlay of the sources)] A pile is a
 set X. A frame on X is a set G of one-to-one maps of X onto itself (the chosen changes) that
 contains the identity and is closed under composition and inverses. Relative to G, the relations
@@ -1734,14 +1739,12 @@ one-to-one map of one onto the other carries each named relation onto the relati
 name. There is no structure of a pile without a frame.
 
 Argued in Chapter 10 of the book.
-
 Proposition 13.3 (Sameness under a frame sorts the pile). [shown] For a frame G on X,
 “g(x) = y for some g ∈ G” is an equivalence relation on X.
 
 Proof. The identity gives reflexivity, inverses give symmetry, composition gives transitivity.
 
 Argued in Chapter 10 of the book.
-
 Proposition 13.4 (Sameness and sorting are one object). [shown (a textbook fact)] On a
 set X, sending an equivalence relation ∼ to its classes {{y : y ∼ x} : x ∈ X} is a one-to-one
 correspondence between equivalence relations on X and partitions of X into nonempty blocks;
@@ -1753,7 +1756,6 @@ reflexive, symmetric and transitive because each thing lies in exactly one block
 and back returns the relation, and returns the partition.
 
 Argued in Chapter 10 of the book.
-
 Proposition 13.5 (An order is a sorting with one-way doors). [shown (a textbook fact)] Let ≤
 be a preorder on R (reflexive and transitive), and let x ≡ y when x ≤ y and y ≤ x.
 
@@ -1764,14 +1766,13 @@ be a preorder on R (reflexive and transitive), and let x ≡ y when x ≤ y and 
  (c) Between different buckets ≤ goes one way: x ≤ y and x ̸≡ y imply y ̸≤ x. So the order
      induced on buckets is a partial order.
 
- (d) Conversely, a partition of R with a partial order on its blocks gives, by x ≤ y when
+                                                33
+ (d) Conversely, a partition of R with a partial order on its blocks gives, by x ≤ y when
      block(x) ≤ block(y), a preorder whose buckets are the blocks.
 
 Removing the doors leaves the partition.
 
-
-                                                33
-Proof. (a) and (b) are reflexivity and transitivity. (c) If also y ≤ x, then x ≡ y. (d) Reflexivity and
+Proof. (a) and (b) are reflexivity and transitivity. (c) If also y ≤ x, then x ≡ y. (d) Reflexivity and
 transitivity pass from the order on blocks; x ≤ y and y ≤ x give equal blocks by antisymmetry.
 
 Argued in Chapter 10 of the book.
@@ -1816,13 +1817,13 @@ P ⊆ {NO, YES}2 when s → s′ implies (side(s), side(s′ )) ∈ P .
      with a direction (an arrow between different dots) is the walking arrow: one dot has no
      such arrow, and two dots need at least one.
 
-Proof. (a) The only pair missing from the walking arrow is (YES, NO). (b) The missing pairs
+                                                  34
+Proof. (a) The only pair missing from the walking arrow is (YES, NO). (b) The missing pairs
 are the two crossings. (c) is counting.
 
 Argued in Chapter 10 of the book.
 
-                                                  34
-Example 13.10 (Three descriptions of a row). [shown] Rows have 32 binary digits, a length
+Example 13.10 (Three descriptions of a row). [shown] Rows have 32 binary digits, a length
 both sides know. A description starts with one digit: 0 for the row written out (1 + 32 = 33 bits);
 1 for a pattern, given as five digits for the block length minus one, the block itself, five digits for
 the number e ≤ 31 of exceptions, and five digits for each exception’s place in {0, . . . , 31}, listed
@@ -1870,20 +1871,18 @@ count of the first three chapters concerns a box that starts at no and is turned
 A grouping by itself supplies neither that run nor a price.
 
 
-14     The counter
+
+
+                                                  35
+14     The counter
 
 Suppose two moves cost one and three marks. After both, a tally started at zero must read four.
 Allow a move to write some other number and a later reader can no longer add up the price
 from the tally alone.
-
-
-
-                                                  35
-Definition 14.1 (A counter kept by a price list). [chosen] A counter machine is a machine
+Definition 14.1 (A counter kept by a price list). [chosen] A counter machine is a machine
 (S, I, δ) with a start s0 , a price list c : I → N, and a counter µ : S → N in the state with
 µ(s0 ) = 0 and µ(δ(s, i)) = µ(s) + c(i) for all s and i. A state is reachable when it is run(τ, s0 )
 for some list τ .
-
 Proposition 14.2 (The total is the charges). [shown] In a counter machine, µ(run(τ, s)) =
 µ(s) + c(τ ) for every state s and list τ ; so µ never decreases along a run. For any m : S → N,
 m(run(τ, s)) = m(s) + c(τ ) for all s, τ holds if and only if m(δ(s, i)) = m(s) + c(i) for all s, i.
@@ -1891,7 +1890,6 @@ m(run(τ, s)) = m(s) + c(τ ) for all s, τ holds if and only if m(δ(s, i)) = m
 Proof. Induction on τ ; the one-step rule is the case of a list of length one.
 
 Argued in Chapter 11 of the book.
-
 Proposition 14.3 (Only one honest count). [shown] In a counter machine, let B : S → N satisfy
 B(s0 ) = 0 and B(δ(s, i)) = B(s) + c(i) for every reachable s and every i. Then B(s) = µ(s)
 for every reachable s. Both hypotheses are needed: B = µ + 1 follows the price list and agrees
@@ -1900,7 +1898,6 @@ nowhere; and a state no run reaches can carry any value.
 Proof. Induction on the run reaching s: both start at 0 and rise by c(i) on each step.
 
 Argued in Chapter 11 of the book.
-
 Proposition 14.4 (A counter in the state takes fresh states). [shown] In a counter machine:
 
  (a) if a run visits the same state twice, the moves between the two visits cost 0 in total;
@@ -1915,7 +1912,6 @@ to its value. (b) The counter after the step exceeds its value at every earlier 
 Take s with µ(s) largest; then µ(s) + c(i) = µ(δ(s, i)) ≤ µ(s).
 
 Argued in Chapter 11 of the book.
-
 Proposition 14.5 (Walking one machine into another). [cited] This is the form of Goguen’s
 realization result used in the chapter. Let M1 and M2 have the same moves, starts s1 , s2 ,
 and runs run1 , run2 . A map φ from the reachable states of M1 to the states of M2 with
@@ -1927,14 +1923,14 @@ w. Then φ(δ1 (run1 (w, s1 ), i)) = run2 (wi, s2 ) = δ2 (φ(run1 (w, s1 )), i)
 
 Argued in Chapter 11 of the book.
 
-Example 14.6 (One switch against the whole list). [shown] Let M1 have states {down, up}
+                                                  36
+Example 14.6 (One switch against the whole list). [shown] Let M1 have states {down, up}
 from down, with set 7→ up at price 1 and reset 7→ down at price 0; let M2 keep the list of moves
 made. The lists set and reset set both bring M1 to up and bring M2 to different states, so no
 map as in Proposition 14.5 exists; the map from lists into M2 exists and is unique. The toll is
 not used.
 
-                                                  36
-Argued in Chapter 11 of the book.
+Argued in Chapter 11 of the book.
 
 Proposition 14.7 (The potential method). [cited] This is the potential method of Tarjan,
 crediting Sleator. Let c : S × I → N, Φ : S → Z, and write c(τ, s) for the total price of the run
@@ -1981,15 +1977,15 @@ Argued in Chapter 11 of the book.
 Corollary 14.10 (A window that leaves out the count). [shown] If two states have different
 counters and the same picture through π, no reader recovers the counter through π.
 
-Proof. Proposition 10.1 with q = µ.
+
+                                                 37
+Proof. Proposition 10.1 with q = µ.
 
 Argued in Chapter 11 of the book.
 Remark 14.11. Given its start and its price list, the counter is arithmetic.
 
 
-
-                                                 37
-15     What a ticked box lets you lean on
+15     What a ticked box lets you lean on
 
 You saw the check pass yesterday. If somebody changed the data this morning, what can you
 lean on now? Name the object that carries the claim, what the run checked about it, and what
@@ -2034,7 +2030,11 @@ observation “is the first card a 3”, o(L′ ) = o(L) = {yes, no}, although t
 
 Argued in Chapter 12 of the book.
 
-Lemma 15.5 (Halvings and question trees). [shown] Let C be a finite set of N ≥ 1 candidates
+
+
+
+                                                38
+Lemma 15.5 (Halvings and question trees). [shown] Let C be a finite set of N ≥ 1 candidates
 and let a binary tree of yes-or-no questions of depth d send each candidate to a leaf, with at most
 M ≥ 1 candidates at each leaf. Then N ≤ 2d M , and
 
@@ -2042,23 +2042,25 @@ M ≥ 1 candidates at each leaf. Then N ≤ 2d M , and
 
 If a run has at least d steps each priced at least 1, its price is at least ⌈log2 N ⌉ − ⌈log2 M ⌉.
 
-
-
-                                                 38
-Proof. A tree of depth d has at most 2d leaves, so N ≤ 2d M ≤ 2d+⌈log2 M ⌉ , which gives
+Proof. A tree of depth d has at most 2d leaves, so N ≤ 2d M ≤ 2d+⌈log2 M ⌉ , which gives
 ⌈log2 N ⌉ ≤ d + ⌈log2 M ⌉. The last sentence follows because the price of a run is the sum of the
 prices of its steps.
+
 Example 15.6. Sorting three cards by comparisons separates 3! = 6 orders down to one, so
 M = 1 and d ≥ ⌈log2 6⌉ = 3. For twelve cards the bound is ⌈log2 12!⌉ = 29, and Wells’s computer
 search found that 30 comparisons are needed [cited]: the bound is a floor and need not be
 reached.
+
 Lemma 15.7 (Bounded share per test). [shown] Let k ≥ 0 and let a run make t tests that
 narrow a list of candidates through sizes L0 ≥ L1 ≥ · · · ≥ Lt ≥ 1, where each test keeps at least
 a share 2−k of the list: Lj−1 ≤ 2k Lj for 1 ≤ j ≤ t. Then
-                                   ⌈log2 L0 ⌉ − ⌈log2 Lt ⌉ ≤ kt.
+
+                                    ⌈log2 L0 ⌉ − ⌈log2 Lt ⌉ ≤ kt.
+
 If each test is priced at least 1, the halvings dropped are at most k times the price of the run.
 
 Proof. From Lj−1 ≤ 2k Lj follows ⌈log2 Lj−1 ⌉ ≤ k + ⌈log2 Lj ⌉. Sum over j = 1, . . . , t.
+
 Example 15.8. On a list of 8 candidates, the single test “is it this one?” can leave 1 candidate:
 three halvings for one priced step. That test keeps a share of 1/8, so it is excluded when k = 1,
 and with it the bound for k = 1 fails.
@@ -2073,20 +2075,28 @@ share a group when they have the same label. A question is a map k : X → K. Th
 is sound for k when
                           ∀x, y ∈ X : g(x) = g(y) =⇒ k(x) = k(y).
 A grouping h cuts g smaller (refines g) when h(x) = h(y) ⇒ g(x) = g(y) for all x, y ∈ X.
+
 Theorem 15.9 (Soundness transfers exactly to cuttings). [shown] Let g, h be groupings of X.
 
  (a) Soundness depends on a grouping only through which items share a group: if g(x) = g(y) ⇔
      g ′ (x) = g ′ (y) for all x, y, then g is sound for k if and only if g ′ is.
+
  (b) h is sound for every question for which g is sound if and only if h cuts g smaller.
+
  (c) If h does not cut g smaller, there is a question with two values for which g is sound and h
      is not.
 
-Proof. (a) The definition of soundness mentions g only through the relation g(x) = g(y). (b) If
+
+
+
+                                                 39
+Proof. (a) The definition of soundness mentions g only through the relation g(x) = g(y). (b) If
 h cuts g smaller and g is sound for k, then h(x) = h(y) gives g(x) = g(y) and so k(x) = k(y).
 Conversely, g is sound for the question k = g, so h is sound for g, which says that h cuts g
 smaller. (c) Take x, y with h(x) = h(y) and g(x) ̸= g(y), and let k(z) = yes when g(z) = g(x)
 and no otherwise. Each group of g has one value of k, so g is sound for k; h puts x and y
 together with k(x) ̸= k(y).
+
 Remark 15.10. A grouping that does not cut g smaller can still be sound for a particular question;
 when k is constant every grouping is sound. Theorem 15.9 says what soundness of g guarantees
 for every question. A box that records “g was found sound for k” records it for the values of k
@@ -2094,13 +2104,12 @@ at the time of the check; a later change to k is not covered.
 
 Argued in Chapter 12 of the book.
 
-                                                 39
-16     What insight is
+
+16     What insight is
 
 On the two-box board you can point to the instant when NO first becomes YES. That is what
 the price rule can pick out. An idea in someone’s head needs a reading of its own before the
 same count can be made.
-
 Definition 16.1 (Insight, as priced). [chosen] On a machine with a reading r, an insight, in the
 sense the toll prices, is a step that settles more: a step from s by i with r(δ(s, i)) ̸≤ r(s). On
 the two-point reading it is a step from no to yes. The definition says nothing about what the
@@ -2111,15 +2120,12 @@ The board is the machine with states {NO, YES}, the two-point reading r(NO) = no
 yes, and four moves: STAY, WORK and CHECK leave the state where it is, and the stamp
 STAMP sends both states to YES. Its price list charges c(STAMP) = 1; the other prices are
 free choices, and c(STAY) = c(WORK) = 0.
-
 Proposition 16.2 (The price is flat). [shown] Let c obey the toll for r (Definition 3.1).
 
  (a) Whether the toll requires c(i) ≥ 1 at a step from s depends only on the pair (r(s), r(δ(s, i))).
      A move that settles more at no state may be priced 0.
-
  (b) On the two-point reading, every run from a state reading no to a state reading yes has
      price at least 1.
-
  (c) On the board, for every property P of states that holds at YES, some run from NO ends in
      a state with P that reads yes, at price exactly 1. So no property of the end state beyond its
      reading raises the floor.
@@ -2129,13 +2135,13 @@ reading yes; that step settles more and its move is priced at least 1; prices ar
 STAMP from NO ends at YES at price 1.
 
 Argued in Chapter 13 of the book.
-
 Proposition 16.3 (Nothing makes the box wait for a check). [shown] On the board with any
 price c(CHECK) ∈ N, the run STAMP from NO ends at YES at price 1 with no CHECK in
 it, and the run CHECK STAMP from NO ends at the same state YES at price 1 + c(CHECK).
 The two prices differ by c(CHECK), and not at all when c(CHECK) = 0.
 
-Proof. CHECK leaves the state where it is, and STAMP sends every state to YES.
+                                                40
+Proof. CHECK leaves the state where it is, and STAMP sends every state to YES.
 
 Remark 16.4. A board on which the stamp raises the box only after a passing check is built by
 adding to the state a mark that a passing CHECK sets and letting STAMP move NO to YES
@@ -2144,10 +2150,7 @@ only when the mark is set. That is the established record of Definition 3.4. It 
 Argued in Chapter 13 of the book.
 
 
-
-
-                                                40
-17     A box over any machine
+17     A box over any machine
 
 Let the old machine run and put a cup beside it. Ask who is allowed to turn the cup and what
 they must have seen first. Dropping the cup from the drawing later will let us compare the two
@@ -2155,7 +2158,6 @@ runs move for move.
 A base is a machine (B, I, β) with a set B0 ⊆ B of starts and a set H ⊆ B of stopped states.
 When |I| = 1 the base has one next state; otherwise the event below may depend on the move
 as well as the state.
-
 Definition 17.1 (A box over a base). [chosen] A box machine over the base is a machine
 (X, I, µ) with starts X0 , stopped states HX , a box ρ : X → {no, yes}, a tally t : X → N, and
 a map p : X → B that runs the base faithfully: p(µ(x, i)) = β(p(x), i) for all x, i; p(X0 ) = B0 ;
@@ -2163,13 +2165,9 @@ and x ∈ HX ⇔ p(x) ∈ H. The price of a step is t(µ(x, i)) − t(x). The fi
 
 (R1) (answers only to the machine) there is F : B × I × {no, yes} → {no, yes} with ρ(µ(x, i)) =
      F (p(x), i, ρ(x)) for every x ∈ X and i ∈ I;
-
 (R2) (the tally never goes down) t(x) ≤ t(µ(x, i));
-
 (R3) (the toll) ρ(x) = no and ρ(µ(x, i)) = yes imply t(µ(x, i)) − t(x) ≥ 1;
-
 (R4) (stays up) ρ(x) = yes implies ρ(µ(x, i)) = yes;
-
 (R5) (something turns it up) some run from a start reaches a state x with ρ(x) = no and
      ρ(µ(x, i)) = yes for some i.
 
@@ -2178,17 +2176,13 @@ the base are arbitrary.
 
 For an event h : B × I → {no, yes}, the cup on h is the rule (b, r) 7→ (β(b, i), r ∨ h(b, i)): the
 cup turns up the first time the event holds and never turns back.
-
 Theorem 17.2 (A box is a cup). [shown]
 
  (a) If a box machine satisfies (R1) and (R4), then with h(b, i) = F (b, i, no),
-
             p(µ(x, i)), ρ(µ(x, i)) = β(p(x), i), ρ(x) ∨ h(p(x), i)
                                                                     
                                                                          for all x ∈ X, i ∈ I.
-
       Rules (R2), (R3) and (R5) are not used.
-
  (b) Conversely, let h : B × I → {no, yes} be an event that some run of the base from a start
      reaches: some b on such a run and some i have h(b, i) = yes. On X = B × {no, yes} × N
      let
@@ -2198,14 +2192,13 @@ Theorem 17.2 (A box is a cup). [shown]
      with X0 = B0 × {no} × {0}, ρ(b, r, n) = r, t(b, r, n) = n, p(b, r, n) = b and HX = p−1 (H).
      This machine satisfies (R1) to (R5).
 
-So the boxes over a base that satisfy the five rules are exactly the cups on events the base reaches,
+                                                41
+So the boxes over a base that satisfy the five rules are exactly the cups on events the base reaches,
 together with a tally and any extra components.
 
 Proof. (a) If ρ(x) = yes, (R4) gives ρ(µ(x, i)) = yes = ρ(x) ∨ h(p(x), i). If ρ(x) = no, (R1)
 gives ρ(µ(x, i)) = F (p(x), i, no) = h(p(x), i). The first component is faithfulness. (b) (R1) holds
-
-                                                 41
-with F (b, i, r) = r ∨ h(b, i); the tally only adds; a step that turns the cup up has r = no and
+with F (b, i, r) = r ∨ h(b, i); the tally only adds; a step that turns the cup up has r = no and
 h(b, i) = yes and adds 1; r ∨ h(b, i) = yes when r = yes. For (R5), follow a run of the base from
 a start to the first point where the event holds; the cup is down there and the next step turns it
 up.
@@ -2217,8 +2210,8 @@ on a run x0 , x1 , . . . , xn with ρ(x0 ) = no along moves i1 , . . . , in , ρ
 h(p(xj−1 ), ij ) = yes for some 1 ≤ j ≤ n. Without ρ(x0 ) = no the forward direction fails: a run
 that starts with the cup up has it up whatever the event does.
 
-Proof. By Theorem 17.2(a), ρ(xn ) = ρ(x0 ) ∨            j h(p(xj−1 ), ij ).
-                                                    W
+Proof. By Theorem 17.2(a), ρ(xn ) = ρ(x0 ) ∨         j h(p(xj−1 ), ij ).
+                                                 W
 
 
 Argued in Chapter 14 of the book.
@@ -2255,15 +2248,17 @@ every earlier position of the cup, newest first. Then µ is one-to-one, the box 
 on h, and the strip grows by one entry each step, so no run visits a state twice. If instead X is
 finite and the box stays up, a move that turns the box up makes two arrows meet (Lemma 17.5).
 
-Proof. If µ(b, r, σ) = µ(b′ , r′ , σ ′ ), then rσ = r′ σ ′ gives r = r′ and σ = σ ′ , and f (b) = f (b′ ) gives
+
+
+                                                  42
+Proof. If µ(b, r, σ) = µ(b′ , r′ , σ ′ ), then rσ = r′ σ ′ gives r = r′ and σ = σ ′ , and f (b) = f (b′ ) gives
 b = b′ . The length of the strip is the number of steps taken.
 
 Argued in Chapter 14 of the book.
 
 Proposition 17.7 (Two choices nobody forces). [shown]
 
-                                                      42
- (a) (The price list) Let a box machine satisfy (R1) to (R5). On X × N let µ′ ((x, m), i) =
+ (a) (The price list) Let a box machine satisfy (R1) to (R5). On X × N let µ′ ((x, m), i) =
      (µ(x, i), m + t(µ(x, i)) − t(x) + 1), with box ρ(x), tally m, map p(x), and starts X0 × {0}.
      This machine satisfies (R1) to (R5), its box evolves exactly as before, and every one of its
      steps is priced one more than the same step of the original.
@@ -2306,20 +2301,19 @@ single cup can record that an event happened and cannot record that it did not.
 Argued in Chapter 14 of the book.
 
 
-18     The machine with the record dropped
+
+
+                                                      43
+18     The machine with the record dropped
 
 Cover the cup with your hand. Copy every step still visible onto a second sheet. If two runs
 give exactly the same sheet, anything a reader works out from it must agree on the two runs.
 The missing charge needn’t agree.
 Let (S, I, δ) carry a reading r : S → (R, ≤) that never goes back: r(s) ≤ r(δ(s, i)). A step
 turns up a cup when it settles more; for a reading into a chain or a checklist these are the steps
-
-
-
-                                                43
-that turn up some cup of the row. Let π : S → C be the covering map onto the bare machine
+that turn up some cup of the row. Let π : S → C be the covering map onto the bare machine
 (C, I, γ), with
-                       π(δ(s, i)) = γ(π(s), i)  for all s ∈ S, i ∈ I.
+                          π(δ(s, i)) = γ(π(s), i)   for all s ∈ S, i ∈ I.
 This equation is the condition that nothing in how the rest of the machine moves depends on
 the cups or the tally. The pile over c ∈ C is π −1 (c). The landing pile of a move i at y ∈ S is
 {x ∈ S : δ(x, i) = y}. The bare machine forgets nothing at i when γ(·, i) is one-to-one.
@@ -2359,7 +2353,9 @@ never misses when c(s, i) ≥ 1 at every step that turns up a cup, and it is exa
 c(s, i) = 0 at every step that turns up no cup. A clash is a pair of steps from s by i and from
 s′ by i′ with π(s) = π(s′ ) and π(δ(s, i)) = π(δ(s′ , i′ )), where the first turns up a cup and the
 second does not.
-Proposition 18.3 (A clash forbids an exact price). [shown] If the window has a clash, no price
+
+                                                  44
+Proposition 18.3 (A clash forbids an exact price). [shown] If the window has a clash, no price
 from the window is exact.
 
 Proof. A price that never misses charges q(π(s), π(δ(s, i))) ≥ 1, and the same value is charged
@@ -2367,15 +2363,14 @@ at the second step of the clash, which turns up no cup.
 
 Argued in Chapter 15 of the book.
 
-                                                  44
-Proposition 18.4 (Showing the cups move). [shown] Let S = N with the usual order as the
+Proposition 18.4 (Showing the cups move). [shown] Let S = N with the usual order as the
 reading (the cup j ≥ 1 is “at least j”), and two moves: add(n) = n + 1 and stay(n) = n.
 
  (a) The window π(n) = [n ≥ 1], which shows only the first cup, has a clash: from n = 1, add
      turns up a cup and stay does not, and both are seen as (yes, yes).
 
-  (b) The window π(n) = n mod 2 has no clash. The price q(a, b) = [a ̸= b], one exactly when the
-      parity changed, is exact. No constant price is exact, and no function of n mod 2 returns n.
+ (b) The window π(n) = n mod 2 has no clash. The price q(a, b) = [a ̸= b], one exactly when the
+     parity changed, is exact. No constant price is exact, and no function of n mod 2 returns n.
 
 Proof. (a) is direct. (b) add turns up a cup at every n and changes the parity; stay turns up
 none and keeps it. A constant price 0 misses add and a constant price ≥ 1 charges stay. The
@@ -2414,29 +2409,27 @@ write moves to an edition never used before: this is the second door.
 Theorem 19.2 (Fresh editions are never wrong). [shown] For every list of moves τ and every
 x0 ∈ V , if the shortcut fires at run(τ, (x0 , 0, ∅)) = (x, e, U ), then x ∈ P .
 
-Proof. The property “every e′ ∈ U has e′ ≤ e, and e ∈ U implies x ∈ P ” holds at the clean
+
+
+                                                    45
+Proof. The property “every e′ ∈ U has e′ ≤ e, and e ∈ U implies x ∈ P ” holds at the clean
 start and is kept by every move. A write sets e to e + 1, which exceeds every element of U , so
 e+1∈  / U . A passing check adds e and has x ∈ P ; a failing check and ask change nothing.
 
 Argued in Chapter 16 of the book.
-
 Proposition 19.3 (Editions that wrap around). [shown] (The first door.) Replace e + 1 by
 (e + 1) mod 2 in writea , and let V = N and P the even numbers. From (0, 0, ∅) the four moves
 check, write1 , write3 , ask reach (3, 0, {0}), where the shortcut fires and 3 ∈
                                                                                / P : a wrong answer.
 
-                                                    45
-Proof. (0, 0, ∅) 7→ (0, 0, {0}) 7→ (1, 1, {0}) 7→ (3, 0, {0}) 7→ (3, 0, {0}).
+Proof. (0, 0, ∅) 7→ (0, 0, {0}) 7→ (1, 1, {0}) 7→ (3, 0, {0}) 7→ (3, 0, {0}).
 
 Argued in Chapter 16 of the book.
-
 Proposition 19.4 (A box that comes down merges twice). [shown] (The third door.) Let
 V = {0, 1} with P = {1}, states (x, b) ∈ V × {no, yes}, the passing check check(x, b) = (x, yes)
 if x = 1 and (x, b) otherwise, and the write that flips the data and knocks the box down,
 write(x, b) = (1 − x, no). Then x 7→ 1 − x is one-to-one, and still
-
                    write(0, no) = write(0, yes),         check(1, no) = check(1, yes) :
-
 two arrows meet at the wipe and at the check. The box comes down, so it is not a reading that
 never goes back.
 
@@ -2452,12 +2445,10 @@ edition (the fourth). The guard is the test that decides whether the shortcut ma
 says yes the shortcut is unlocked. The guard reads a memory of E boxes, {no, yes}E , ordered
 coordinatewise; |m| is the number of boxes up in m. A round is: write a passing value, check it,
 ask; then write a failing value, and ask again.
-
 Theorem 19.5 (Four doors). [shown] Assume:
 
 (C1) the guard’s glance cannot tell a passing value from a failing one: whether the shortcut is
      unlocked is g(m) for a fixed g : {no, yes}E → {no, yes} of the memory m alone;
-
 (C2) the memory is made only of boxes that go up and never come down: each move takes the
      memory m to some m′ ≥ m.
 
@@ -2472,16 +2463,15 @@ So under (C1) and (C2), on any number of rounds, either the shortcut answers wro
 door), or it unlocks on at most (E + 1)/2 rounds and takes the long way on every round after
 those (a budget: the second door).
 
-Proof. Suppose g(bj ) = no for 1 ≤ j ≤ n. If round j unlocks, then aj ̸= bj and aj ≤ bj , so
+                                                    46
+Proof. Suppose g(bj ) = no for 1 ≤ j ≤ n. If round j unlocks, then aj ̸= bj and aj ≤ bj , so
 |bj | ≥ |aj | + 1. If also g(bj−1 ) = no, then bj−1 ̸= aj and |aj | ≥ |bj−1 | + 1; this holds for every
 j ≥ 2, and for j = 1 unless g(b0 ) = yes. The intervals from bj−1 to aj and from aj to bj for
 the unlocking rounds are disjoint pieces of the chain b0 ≤ a1 ≤ · · · ≤ bn , along which | · | never
 decreases. So
                           E ≥ |bn | − |b0 | ≥ 2u − [ g(b0 ) = yes ] ≥ 2u − 1.
 
-
-                                                    46
-Remark 19.6 (Outside the two conditions are the other two doors). [shown for the examples;
+Remark 19.6 (Outside the two conditions are the other two doors). [shown for the examples;
 sorting what lies outside the two conditions into these two doors is chosen (how the doors are
 named)] If (C2) fails, a box that a write takes down unlocks every round with no wrong answer:
 with E = 1, the check setting the box up, the failing write setting it down, and g the identity,
@@ -2525,15 +2515,16 @@ once. You could write a program for both possible stories, or give it an extra i
 which story happened. Where in the tape list would that extra input come from? The two lists
 match down to the last letter. A program that takes that list as its input gets the very same
 input twice. Which line of the program could tell it to give two different answers?
-Somebody in the room can read the edge. It can rise from an allowed start, it stays shut, and
+
+
+                                                  47
+Somebody in the room can read the edge. It can rise from an allowed start, it stays shut, and
 the move that shut it paid. So the room with the tape in it is itself a Thiele machine. Make
 that whole thing the machine underneath. Give its room one edge of its own.
 There’s the next Flatland. It works again because the construction only needs a machine and a
 place to start it. It works above any run because crossing out a room-only step leaves the lower
 state untouched, and every other step is a legal lower step. Do it twice and you can read the
-
-                                                 47
-bottom run by dropping the two outside records in order. Pick any finite number of levels and
+bottom run by dropping the two outside records in order. Pick any finite number of levels and
 the same argument gets you there. Taking a single step on an already infinite stack would need
 rules for that stack.
 
@@ -2549,10 +2540,8 @@ for every ϕ ∈ R there is p ∈ P with p ≈ ϕ(p). A question A ⊆ P (“has
 behavior when p ≈ q implies p ∈ A ⇔ q ∈ A, and it is not trivial when there are pyes ∈ A and
 pno ∈/ A. For d : P → {no, yes}, the flip of d is ϕd (p) = pno if d(p) = yes and ϕd (p) = pyes if
 d(p) = no.
-
 Theorem 20.1 (No inside autopilot). [shown] Let the machine have Kleene’s trick for R, and
 let A be about behavior and not trivial. There is no d : P → {no, yes} with ϕd ∈ R and
-
                                ∀p ∈ P :    d(p) = yes ⇐⇒ p ∈ A.
 
 Proof. Suppose d is one. Kleene’s trick gives p with p ≈ ϕd (p). If d(p) = yes, then p ∈ A and
@@ -2560,7 +2549,6 @@ p ≈ pno , so pno ∈ A, which is false. If d(p) = no, then p ∈
                                                            / A and p ≈ pyes , so pyes ∈
                                                                                       / A, which is
 false.
-
 Remark 20.2. The argument uses only Kleene’s trick, that the flip can be run, the two examples
 pyes and pno , and that A is about behavior. Whether a particular question about shortcuts is
 about behavior and not trivial is a separate fact about that machine. The theorem rules out
@@ -2572,7 +2560,6 @@ Remark 20.3. For each single program p, one of the two constant procedures “sa
 no” is right on p. Theorem 20.1 rules out one inside procedure that is right on every program.
 
 Argued in Chapter 17 of the book.
-
 Proposition 20.4 (An established box does not rest on itself). [shown] Let the box be established
 for a claim κ (Definition 3.4) and never come down. On any run from a clean start, the box
 goes up at most once, and the passing check of κ that precedes the raise is made from a state
@@ -2583,13 +2570,9 @@ Proof. Let the run be s0 , s1 , . . . with the box down at s0 , and let the rais
 to sj+1 . Since the box never comes down, it is down at s0 , . . . , sj and up from sj+1 on, so there
 is no second raise. The passing check is a step from sk to sk+1 with k < j, and k + 1 ≤ j.
 
-Argued in Chapter 17 of the book.
-
-
-
-
                                                  48
-Remark 20.5. Two limits stay apart. Theorem 20.1 is about what no inside procedure can decide.
+Argued in Chapter 17 of the book.
+Remark 20.5. Two limits stay apart. Theorem 20.1 is about what no inside procedure can decide.
 The window of Chapter 7 of the book is about what no outside watcher can see: two states
 with different boxes and the same view cannot be told apart through that view, on small finite
 machines with nothing to compute.
@@ -2607,6 +2590,7 @@ r(s) = yes and down when r(s) = no. A step from s by i raises the box when r(s) 
 r(δ(s, i)) = yes. For a list of moves τ = i1 · · · in and a start s, raises(τ, s) is the number of k
 such that the step from sk−1 by ik raises the box. A machine with one next state f makes two
 arrows meet on a set D when f (x) = f (y) for some x ̸= y in D.
+
 Definition 21.1 (Fee, bond, budget). [chosen] A system prices an event when it attaches to it
 one of three costs. A fee: something taken at the event itself, whatever happens afterwards. A
 bond: something put at risk by the event and lost only if some stated later event happens. A
@@ -2634,6 +2618,7 @@ whenever s is justified and s → t is a supermajority link. A checkpoint s is f
 justified and there is a supermajority link from s to a child c of s. A validator is slashable
 when it cast two votes (s1 , t1 ), (s2 , t2 ) with either t1 ̸= t2 and h(t1 ) = h(t2 ) (a double vote), or
 h(s1 ) < h(s2 ) < h(t2 ) < h(t1 ) (a surround vote).
+
 Theorem 21.3 (Accountable safety). [shown on the copy] In the setting of Definition 21.2, if
 two conflicting checkpoints are both final, then the slashable validators have stake at least W/3.
 
@@ -2641,11 +2626,12 @@ Proof. Two sets U1 , U2 ⊆ V with w(U1 ), w(U2 ) ≥ 2W/3 satisfy w(U1 ∩ U2 )
 W ≥ W/3. Every justified t ̸= g has a supermajority link into it from a justified checkpoint, and
 g ⪯ x for every x, so neither final checkpoint is g. Let f1 , f2 be the two, with v = h(f1 ) ≤ h(f2 ),
 and let f1 → c be a finalizing link, h(c) = v + 1. If h(f2 ) = v, the links into f1 and f2 land in
-round v on different checkpoints, and their voter sets share stake at least W/3, all of it double
-votes. If h(f2 ) > v, take a chain of supermajority links g = j0 → j1 → · · · → jn = f2 with every
+
 
                                                    49
-jl justified. Every jl ⪯ f2 , so no jl is f1 or below f1 (else f1 ⪯ f2 ). Rounds increase along the
+round v on different checkpoints, and their voter sets share stake at least W/3, all of it double
+votes. If h(f2 ) > v, take a chain of supermajority links g = j0 → j1 → · · · → jn = f2 with every
+jl justified. Every jl ⪯ f2 , so no jl is f1 or below f1 (else f1 ⪯ f2 ). Rounds increase along the
 chain from 0 ≤ v to h(f2 ) > v, so some l has h(jl ) ≤ v < h(jl+1 ). Let U vote jl → jl+1 and
 U ′ vote f1 → c. If h(jl+1 ) = v + 1, then jl+1 ̸= c because f1 ⪯ c, and U ∩ U ′ made double
 votes. If h(jl ) = v, then jl ̸= f1 are both justified in round v ≥ 1, and the voters shared by
@@ -2695,10 +2681,10 @@ Proposition 21.8 (An exact schedule). [shown] Let (S, I, δ) carry a box and a p
 that may depend on the state a step starts from. For a run, let c(τ, s) be the sum of the prices of
 its steps. The following are equivalent.
 
- (a) (floor and ceiling) raises(τ, s) ≤ c(τ, s) ≤ raises(τ, s) for every s ∈ S and every τ ;
-
                                                   50
- (b) c(s, i) ≥ 1 whenever the step from s by i raises the box, and c(τ, s) ≤ raises(τ, s) for every
+ (a) (floor and ceiling) raises(τ, s) ≤ c(τ, s) ≤ raises(τ, s) for every s ∈ S and every τ ;
+
+ (b) c(s, i) ≥ 1 whenever the step from s by i raises the box, and c(τ, s) ≤ raises(τ, s) for every
      s and τ ;
 
  (c) c(s, i) = 1 when the step from s by i raises the box, and c(s, i) = 0 otherwise.
@@ -2749,12 +2735,12 @@ f : S → S, and r a box with r(s) = yes ⇒ r(f (s)) = yes. Let Y be the set of
                  / Y with f (s0 ) ∈ Y . Then there are x ̸= y in Y ∪ {s0 } with f (x) = f (y) ∈ Y .
 box is up and s0 ∈
 
-Proof. f maps the |Y | + 1 states of Y ∪ {s0 } into Y ; two of them land together.
-
 
 
                                                     51
-Argued in Chapter 18 of the book.
+Proof. f maps the |Y | + 1 states of Y ∪ {s0 } into Y ; two of them land together.
+
+Argued in Chapter 18 of the book.
 Proposition 21.12 (The count). [shown on the copies] Classified by Definition 21.1, on the
 pieces copied in the book: Casper attaches a bond to the write and takes it on contradicting votes
 (it also drains it from validators that stop voting); gas attaches a fee to the write, and its gas
@@ -2802,10 +2788,10 @@ its target use g ∗ (half the block limit) and its use g. The next base fee is 
 rounded down. A full block (g = 2g ∗ ) takes 800 to 900; an empty block takes 800 to 700. Every
 copy of the chain reads the last block’s use and acts on it.
 
-Argued in Chapter 19 of the book.
-
                                                   52
-Definition 22.6 (Three states). [chosen] S = {blank, once, twice}, box up at once and twice.
+Argued in Chapter 19 of the book.
+
+Definition 22.6 (Three states). [chosen] S = {blank, once, twice}, box up at once and twice.
 Two moves: flip sends blank 7→ once and fixes once, twice; smooth sends once 7→ twice and fixes
 blank, twice. Prices c : S × I → N depend on the state a step starts from. The requirements
 that never name the reading are: (R1) δ(s, i) = s ⇒ c(s, i) = 0; (R2) if δ(·, i) is one-to-one, then
@@ -2860,16 +2846,16 @@ Assumption 23.1 (Landauer’s principle). [assumed; cited] For a chosen physical
 states are the states of S, symmetric (its states alike apart from their labels), prepared in a
 spread p, and in contact with surroundings that are a heat bath at temperature T starting
 uncorrelated with the memory, a step f hands to the surroundings an average heat, over that
-preparation, of at least kB T ln 2 · ∆f (p). This is Landauer’s principle in the general form used
-in the book; its general validity is disputed. Theorem 23.2 derives it from plainer conditions,
+
 
                                                   53
-with the memory’s actual spread after the step, p′ , in place of f∗ p. Under those conditions no
+preparation, of at least kB T ln 2 · ∆f (p). This is Landauer’s principle in the general form used
+in the book; its general validity is disputed. Theorem 23.2 derives it from plainer conditions,
+with the memory’s actual spread after the step, p′ , in place of f∗ p. Under those conditions no
 step carries out a merge exactly: p′ only approaches f∗ p, and kB T ln 2 · ∆f (p) is the limit of the
 theorem’s bound. What stays assumed, of a given device, is that it meets those conditions.
 
 Argued in Chapter 20 of the book.
-
 Theorem 23.2 (The floor from a thermal start). [cited (Reeb and Wolf, Theorem 3 and Section
 5.1); argued on the page for plain chances] Let a memory with spread p on finitely many states
 and a bath with finitely many states b of energies Eb start uncorrelated, the bath in its thermal
@@ -2879,10 +2865,8 @@ states: unitary, or more generally unital). A driver may take part: it starts un
 the memory and the bath taken together, and the step returns it exactly to its own start state
 from every joint state. Let p′ be the memory’s spread after the step and Q the bath’s gain in
 average energy. Then, with He the entropy in natural logarithms,
-
                                    Q ≥ kB T He (p) − He (p′ ) .
-                                                                
-
+                                                               
 
 If moreover p has k states of positive chance, then so does p′ , at least: a bath at T > 0 with
 finitely many states carries out no merge of states of positive chance exactly, and settles no
@@ -2921,8 +2905,6 @@ theorem of Alberti and Uhlmann’s, not cited by Reeb and Wolf for this), so if 
 rank r′ , its r′ largest eigenvalues would sum to 1 while those of ρ sum to less. The joint state’s
 rank is at most the memory’s rank times the bath’s dimension, and the start’s rank is exactly k
 times it, so the memory keeps rank at least k.
-
-
 
                                                  54
 Remark 23.3 (Each condition is needed). [cited (Vaccaro and Barnett; del Rio and four coauthors);

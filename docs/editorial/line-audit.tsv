@@ -2834,363 +2834,363 @@ page	line	decision	reading	revision	original
 102	30	retain	The complementary tick or cross checks the same rule when position 1 carries a down flag.		on 1, flag down
 102	31	revise	One finger cannot cover everything but a whole window, and the actual displayed number is to the window’s right.	Trace the two left moves first, then each sight line to the right display. Cover just the flags.	Put your finger over everything except the window. You see 1. Both moves started in the same place. Say yes
 102	32	retain	Trying both yes and no on display 1 makes the reader experience exactly why one answer must fail. Retain both questions in the new directions.		on seeing 1. Which move makes you wrong? Now say no. Which move makes you wrong this time?
-103	1	pending			7.6 People who found this on their own   103
-103	2	pending			7.6 People who found this on their own
-103	3	pending			The fact is so plain that it got found separately in every field that has to deal with
-103	4	pending			seeing part of something. Laying them side by side is the kind of evidence I trust:
-103	5	pending			people who never met kept walking into the same wall.
-103	6	pending			In 1956 Edward Moore, working on the small switching machines that became
-103	7	pending			computer hardware, asked when somebody who can only feed a machine inputs
-103	8	pending			and watch its outputs can tell two of its inside states apart. He made “can’t tell apart
-103	9	pending			from outside” precise, and found a sting: even when every pair of states can be told
-103	10	pending			apart by some experiment, there are machines where no single experiment tells you
-103	11	pending			which state you started in. What you can always do is find out which state you’re in
-103	12	pending			now.
-103	13	pending			One picture can hide a difference that the next picture gives away. What if you
-103	14	pending			got to watch as long as you liked? In 1960 Rudolf Kalman gave a test for telling
-103	15	pending			starting states apart from the readings of a system described by linear equations,
-103	16	pending			where signals add and doubling an input contribution doubles its effect. He called
-103	17	pending			this observability. Starting states belong in one pile if the same inputs give the same
-103	18	pending			whole string of readings from either start. Try it with two toy cars on identical roads,
-103	19	pending			a mile apart. Give them the same speed at every moment, and let nothing about the
-103	20	pending			road depend on the mile marker. Their speedometers tell the same story forever. No
-103	21	pending			amount of rereading that story gives you the starting position. A landmark, or a hill
-103	22	pending			at a known spot, would.
-103	23	pending			Where did Kalman’s filter go first? Toward the Moon. In the autumn of 1960
-103	24	pending			Kalman visited Stanley Schmidt at NASA’s Ames Research Center, not knowing what
-103	25	pending			Schmidt’s group was working on. They were stuck on how a spacecraft going around
-103	26	pending			the Moon could work out where it was from a few angles its crew could measure
-103	27	pending			through a sight. That’s a window problem with a capsule in it: the state is position
-103	28	pending			and speed, the view is a handful of angles, and the job is a running best guess from
-103	29	pending			a string of views. With real work, his method fit, and it went into the studies for
-103	30	pending			navigating Apollo. Leonard McGee and Schmidt, telling the story in 1985, called it
-103	31	pending			a fortunate sequence of events. The filter didn’t make the angles show more. It used
-103	32	pending			how the spacecraft moves, plus a string of noisy views, to estimate what the views
-103	33	pending			alone couldn’t pin down.
-103	34	pending			Say all you know about a number is that it’s between minus one and one. Square
-103	35	pending			it. You know the answer is between zero and one. Which square did you get? The
-103	36	pending			interval can’t tell you. In 1977 Patrick and Radhia Cousot built a way of analyzing
-103	37	pending			programs on that bargain. Run the program on rough descriptions and accept only
-103	38	pending			answers that hold for everything the description could stand for.
-103	39	pending			A database runs into the pile from the writing side. In 1970 Edgar Codd gave
-103	40	pending			users views, deliberately partial windows onto the stored data. Suppose a user
-104	1	pending			104   7 Looking through a window
-104	2	pending			changes what shows through the window. Which of the stored states behind the new
-104	3	pending			picture should the database move to? Several may do. That’s the problem François
-104	4	pending			Bancilhon and Nicolas Spyratos worked out.
-104	5	pending			Put the 2 and the 4 from a pack of cards face down. I pick one without showing
-104	6	pending			you. Can you tell whether it’s even? Yes. Can you tell whether it’s the 4? Both cards
-104	7	pending			fit what you’ve seen. The first question has the same answer on both cards and the
-104	8	pending			second doesn’t. That’s how logicians model knowing a fact: check whether it holds
-104	9	pending			in every state you can’t tell apart from this one. The economist Robert Aumann
-104	10	pending			used that in 1976 to prove that two people who start from the same beliefs, and
-104	11	pending			whose estimates are common knowledge between them—each knowing the other’s,
-104	12	pending			knowing the other knows, and so on without end—can’t agree to disagree. Ronald
-104	13	pending			Fagin and three coauthors built a whole logic on the same piles. Computer security
-104	14	pending			has it too. Joseph Goguen and José Meseguer defined noninterference: one group
-104	15	pending			of users doesn’t interfere with another when nothing the first group does changes
-104	16	pending			what the second can see. David Parnas, whose cut of a program into modules comes
-104	17	pending			up later, hid things on purpose: a module is defined by the decision it hides from
-104	18	pending			whoever uses it.
-104	19	pending			There are more. Oliver Kosut and Jörg Kliewer asked when a receiver, with a
-104	20	pending			possible attacker on the line and no shared key, can always either get the message
-104	21	pending			right or notice the attacker, and the answer turns on whether the attacker can make
-104	22	pending			what the receiver sees look exactly like an honest message. That’s the pile with
-104	23	pending			the probabilities taken out. And Anvith Thudi and three coauthors asked how a
-104	24	pending			company could prove a trained model had forgotten someone’s data, and found the
-104	25	pending			same finished model can come out of different training sets, so the model alone
-104	26	pending			can’t show whether a point was used. The only thing you can check is the procedure
-104	27	pending			that was run. Same wall: the finished state is a window, and what happened is in
-104	28	pending			the run.
-104	29	pending			7.7 Notes passed across a room
-104	30	pending			Philosophers who study being told things hit the same wall from the other side.
-104	31	pending			Read one after another they blurred together for me, until I built a picture of where
-104	32	pending			each one stands.
-104	33	pending			Somebody passes you a note across a room. It says the answer to question seven
-104	34	pending			is 42. What crossed the room? Ink. Whatever made the writer believe 42 stayed on
-104	35	pending			their side: the working-out, how careful they were, whether they knew or guessed.
-104	36	pending			Pull that apart and there are five things in play: the claim on the paper, the writer’s
-104	37	pending			head, whatever got the writer there, the trip across the room, and your head at the
-104	38	pending			other end. Every position I found puts its weight on one of those five.
-105	1	pending			7.8 Slips handed out at desks   105
-105	2	pending			The two ends are John Locke and Tyler Burge. Locke, in 1690, says believing
-105	3	pending			something because someone with authority said it isn’t knowing it: if the reason
-105	4	pending			didn’t cross the room, you don’t have it. Burge, in 1993, says you’re entitled to
-105	5	pending			accept what you’re told, if it’s presented as true and makes sense to you, unless
-105	6	pending			you have a reason not to. I get the pull of Burge; nobody could get through a
-105	7	pending			day checking every note. But a default anybody can trigger by writing something
-105	8	pending			sensible is a record nobody paid for, the thing this book keeps refusing. So on that
-105	9	pending			dial this book sits at Locke’s end, and staying there means carrying the check across
-105	10	pending			the room every time.
-105	11	pending			What if the person who taught us something didn’t believe it? The philosopher
-105	12	pending			Jennifer Lackey asks us to picture a teacher who explains a theory accurately because
-105	13	pending			it’s her job, though she rejects it herself. Can her students learn it from her? If they
-105	14	pending			can, what they know can’t depend just on what’s in their teacher’s head. Sanford
-105	15	pending			Goldberg puts the weight on the process behind the writer’s word—machinery the
-105	16	pending			reader can’t see. I’m not comfortable with that, and that discomfort is why this
-105	17	pending			book exists. Machinery you can’t see is machinery you can’t check. Christoph Jäger
-105	18	pending			and Nicholas Shackel built a model where the writer knowing is neither needed
-105	19	pending			nor enough for the reader to know, landing where Lackey’s teacher did from a
-105	20	pending			completely different direction. Wesley Holliday put trust into a logic of changing
-105	21	pending			your mind, with a graph of whose word each person takes. And Michael Burrows,
-105	22	pending			Martín Abadi and Roger Needham, in their logic of authentication, said: if I believe
-105	23	pending			an authority has the say over a statement, and I believe the authority holds it, I
-105	24	pending			believe it. That’s Burge’s default with one change. You named the authority before
-105	25	pending			the note arrived.
-105	26	pending			Kenny Easwaran, in 2009, went after what crosses the room itself. Why do
-105	27	pending			mathematicians accept a long proof, even one partly done by a computer, and turn
-105	28	pending			down a proof based on chance that can be far more certain? His answer is a property
-105	29	pending			he calls transferability. A step-by-step proof puts the reason on the paper: every step
-105	30	pending			crosses the room, so you can learn from the writer without trusting the writer. A
-105	31	pending			proof based on chance leaves the reason behind and sends only the writer’s word
-105	32	pending			about what the dice did. That’s the cleanest statement I found of what a checked
-105	33	pending			record should do: make the reason cross the room, and run the check on your own
-105	34	pending			side. That reading is mine.
-105	35	pending			7.8 Slips handed out at desks
-105	36	pending			People who build systems out of many computers hit the wall too, and one pair
-105	37	pending			measured how far it goes. Picture people at desks, working from one rulebook and
-105	38	pending			passing slips to each other. Nobody sees into anybody’s head; all anyone gets is
-106	1	pending			106   7 Looking through a window
-106	2	pending			the slips. Somebody may be cheating. What can the honest ones do about it with
-106	3	pending			nothing but slips?
-106	4	pending			Andreas Haeberlen and Petr Kuznetsov asked which kinds of cheating an outside
-106	5	pending			observer can catch at all. It depends on whether the cheating ever shows up in a
-106	6	pending			slip. A cheat who breaks the rulebook without changing any slip, or who writes a
-106	7	pending			slip an honest player could have written too, can’t be caught by anyone holding the
-106	8	pending			slips. A cheat who fails to send a slip that was due, or sends one the rulebook would
-106	9	pending			never produce, can. The first two are a pile: an honest room and a crooked one
-106	10	pending			handing out the same slips.
-106	11	pending			Their group’s PeerReview system, from 2007, is the ladder up to that wall: every
-106	12	pending			desk keeps a secure log of its slips, and a checker replays the log against a copy of
-106	13	pending			the rulebook. That’s close to “show me everything,” built for real. It’s only close,
-106	14	pending			because a log of slips stands in for a whole desk only if the rulebook can rebuild
-106	15	pending			what the desk did from them, and only if the checker’s rulebook is the right one.
-106	16	pending			Then there are the people asking what you can say once you’re at the wall. Ralf
-106	17	pending			Küsters and two colleagues defined a verdict that names who misbehaved, and
-106	18	pending			showed that being able to check a result is a weaker form of it: one says something
-106	19	pending			went wrong, the other points at a desk. Radha Jagadeesan and three coauthors
-106	20	pending			looked at systems that enforce their rules after the fact, by audit. Robert Künnemann,
-106	21	pending			with two colleagues, built a way to check that kind of verdict automatically, by
-106	22	pending			making it a property of the whole run. And Timo Treitz and Künnemann gave the
-106	23	pending			public logs of web certificates the full treatment, and found that the plain version
-106	24	pending			names a culprit only if the log itself is assumed honest. Somebody always has to be
-106	25	pending			trusted somewhere.
-106	26	pending			Turn that on me and it bites twice. A raise of the stamp that never reaches the
-106	27	pending			window is the first kind of cheating, the kind nobody outside can catch. And every
-106	28	pending			verdict in this book is “yes” or “no” about one claim; none of them points at a desk.
-106	29	pending			7.9 Moves that keep to the tabletop
-106	30	pending			Back to the two boxes. Give them two kinds of move.
-106	31	pending			Tile moves move the tiles, and only by looking at the tiles. They cost nothing and
-106	32	pending			never touch the stamp. Stamp moves leave the tiles alone and can only press the
-106	33	pending			stamp or leave it as it is. Once pressed, it stays pressed, and pressing it pays the toll.
-106	34	pending			Now take the stamped box and the unstamped box, with the same tiles, and give
-106	35	pending			them the same tile moves. After one move the tiles still agree, because each next
-106	36	pending			picture depends only on the picture before and the move. After two moves they
-106	37	pending			still agree, and after a hundred. Meanwhile one stamp stays pressed and the other
-106	38	pending			doesn’t. You can watch the tabletop for the whole run and never see the difference
-106	39	pending			you started with.
-107	1	pending			7.10 The clerk with two photographs   107
-107	2	pending			There’s one way to break that, and it’s worth seeing. Let somebody read the
-107	3	pending			stamp and choose a different tile move because of it. Now the stamp can signal
-107	4	pending			through the tiles. Here both boxes get the same moves, on purpose, to keep the
-107	5	pending			question fixed: what can come through the window, if nothing that reads the stamp
-107	6	pending			is allowed to steer the tiles?
-107	7	pending			7.10 The clerk with two photographs
-107	8	pending			Now point the camera at the price, because that’s what this chapter is really for.
-107	9	pending			Say you want to charge for pressing the stamp, exactly: at least one for every
-107	10	pending			move that presses it, nothing for a move that doesn’t. And say the person charging
-107	11	pending			is a clerk who only looks through the window: a photograph before each move and
-107	12	pending			a photograph after. The clerk’s charge can only depend on those two photographs.
-107	13	pending			Can the clerk charge exactly? Not if there’s a pair like this: two moves that give
-107	14	pending			the clerk the same before-photograph and the same after-photograph, where one
-107	15	pending			pressed the stamp and the other didn’t. Think of a stamp pressed inside a closed
-107	16	pending			drawer, next to somebody opening the drawer and shutting it again; both times the
-107	17	pending			clerk sees a shut drawer before and after. The clerk has one charge for that pair of
-107	18	pending			photographs. If it’s at least one, the move that pressed nothing gets overcharged. If
-107	19	pending			it’s zero, the press gets undercharged. Nothing read off the photographs gets both
-107	20	pending			right.
-107	21	pending			The fix is the plain one: put the stamp in the photograph. Then “one when
-107	22	pending			the stamp goes from not pressed to pressed, zero otherwise” works. Showing the
-107	23	pending			stamp isn’t the only fix. On a finite machine the clerk can check any other proposed
-107	24	pending			window by going through its moves; a later chapter has one that never shows where
-107	25	pending			the record is but always shows when it moves.
-107	26	pending			You can even find the clerk’s best careful prices. Choose a pair of photographs
-107	27	pending			that can really occur. Put all the moves that give that pair in a tray. If you never
-107	28	pending			want to miss a press, charge one whenever the tray has even one press in it. If you
-107	29	pending			never want to overcharge, charge one only when every move in the tray is a press.
-107	30	pending			When the tray is all presses or no presses, those two agree. When it’s mixed, they
-107	31	pending			can’t, and that’s the bad pair again. Those are “some member” and “every member”
-107	32	pending			applied to the same tray, which is exactly how the mathematician F. William Lawvere
-107	33	pending			described logic’s two quantifiers in 1969, and Robin Cockett and three coauthors
-107	34	pending			used the same idea to stretch measures of resources along a map.
-107	35	pending			Control engineers have hunted pairs like that for a long time. Meera Sampath and
-107	36	pending			four coauthors asked when an observer can always work out, from what it sees, that
-107	37	pending			a hidden fault has happened. Anooshiravan Saboori and Christoforos Hadjicostis
-107	38	pending			asked the question the other way round, for secrets: when can an observer never
-107	39	pending			be sure the system is in a secret state? A colliding pair like the clerk’s is one place
-108	1	pending			108   7 Looking through a window
-108	2	pending			where the observer can’t tell right away. Their versions are richer than mine. What
-108	3	pending			this chapter adds is the price.
-108	4	pending			Why can’t the clerk just watch the move itself? A clerk who sees the whole state
-108	5	pending			and the move charges exactly with no trouble. So the problem bites an observer
-108	6	pending			who doesn’t see the move, or who’s handed an account of it they can’t trust. If the
-108	7	pending			names of the moves come from a log the program wrote, the program can write
-108	8	pending			whatever names it likes, and a clerk reading that log is reading one more window,
-108	9	pending			one the program painted.
-108	10	pending			7.11 Making the clerk’s price list
-108	11	pending			Hand the clerk both pictures. Could any move with these pictures have raised the
-108	12	pending			record? Suppose the clerk can decide that for each pair. Put one on the price list
-108	13	pending			for yes and zero for no. Every raise pays, since the move itself is a way to get its
-108	14	pending			two pictures. Could a move that raises nothing pay too? Only if a raise had exactly
-108	15	pending			its pictures. In that case any clerk would have to put both zero and a positive price
-108	16	pending			beside the very same pair. So the list charges exactly when there’s no such clash.
-108	17	pending			On a finite machine you can make the list at the desk. Try every state and every
-108	18	pending			instruction, look for a raise, and file the two pictures together whenever you see one.
-108	19	pending			This takes a complete list of states and instructions and a way to recognize matching
-108	20	pending			pictures and a raise. Charge zero for a pair never filed. On an infinite machine you
-108	21	pending			can still describe the set of pairs a raise can give. Classical mathematics assigns one
-108	22	pending			to the pairs in that set and zero to the rest. It doesn’t tell the clerk how long to look
-108	23	pending			before deciding a missing pair will never turn up.
-108	24	pending			For a clerk who needs a rule they can actually run, the exact test in either size of
-108	25	pending			room is this. Can one yes-or-no rule on the two pictures give the raise answer for
-108	26	pending			every step? If so, that bit serves as the price. Conversely, given any exact price rule,
-108	27	pending			ask whether its charge is positive. That recovers the bit from the pictures.
-108	28	pending			7.12 Look before the concrete covers it
-108	29	pending			An inspector arrives after the concrete is poured, and the question is about the steel
-108	30	pending			underneath. On one job it was sound, and on the other it wasn’t. Give both jobs
-108	31	pending			exactly the same finished surface, and give the inspector only that.
-108	32	pending			There’s no amount of staring that tells those jobs apart. Hunting for a sound
-108	33	pending			arrangement that could have made this surface doesn’t do it either; a sound arrange-
-108	34	pending			ment was possible on the bad job too. What matters is which one was there. It’s the
-108	35	pending			four readers again: one input, two answers needed.
-108	36	pending			While the steel is still showing, you can inspect it and keep the answer, or keep
-108	37	pending			enough evidence to inspect later. Either way, something that tells the good job from
-109	1	pending			7.13 Three ways past the window   109
-109	2	pending			the bad one has to survive. Wiping some unrelated detail does no harm. Wiping the
-109	3	pending			last difference your question depends on leaves the next inspector with the same
-109	4	pending			surface and two possible pasts.
-109	5	pending			For one question asked again and again along a run, what you have to keep can
-109	6	pending			be tiny. Start a bit at yes, and at each check, set it to yes only if it was yes and this
-109	7	pending			check passed too. It says exactly whether every check so far passed. A later failure
-109	8	pending			turns it down for good. Put that next to a stamp that says “some check passed at
-109	9	pending			some point” and stays up, and you can see they answer different questions.
-109	10	pending			7.13 Three ways past the window
-109	11	pending			Say you’re outside, and you want to be convinced a run paid. The window you have
-109	12	pending			doesn’t show the count. How bad is that?
-109	13	pending			Take the smallest setting: two runs from the same start to the same picture, one
-109	14	pending			that presses the stamp and counts one, and one that only moves the tiles and counts
-109	15	pending			zero. Call the before-and-after photographs the transcript. Both runs leave the same
-109	16	pending			transcript. Now try to build a checker that reads the transcript and says yes exactly
-109	17	pending			when the count is one. It has to say yes to the first run’s transcript. The second run
-109	18	pending			left the very same transcript, so it says yes there too, and the count there is zero. No
-109	19	pending			checker of that transcript is both never fooled and never unfair. Dress the transcript
-109	20	pending			up with extra parts, and the same thing happens, as long as the extra parts are the
-109	21	pending			same on both.
-109	22	pending			Economists hit the same wall. Jerry Green and Jean-Jacques Laffont, and later
-109	23	pending			Jesse Bull and Joel Watson, worked out what a system can decide when people can
-109	24	pending			only claim about themselves what their evidence backs up. An audit can only tell
-109	25	pending			apart the cases the evidence on offer tells apart.
-109	26	pending			So what works? I know three things, and cryptography seems to use all three.
-109	27	pending			Each gets past the window, not past the cost: the run that pressed the stamp paid
-109	28	pending			either way. And each rests on trusting something.
-109	29	pending			You can be shown the whole state. Then there’s nothing to work out; you read
-109	30	pending			the count straight off. What you trust is that the state you were shown is the state
-109	31	pending			there was.
-109	32	pending			You can be shown a promise: the ordinary window plus one extra mark that’s set
-109	33	pending			when, and only when, the claim holds. Reading that mark works exactly when it
-109	34	pending			can’t be set falsely and is always set when it should be. What you trust is whoever
-109	35	pending			can set the mark. A mark anybody can set is just another window. Bruce Schneier
-109	36	pending			and John Kelsey worked out how to make a log that an intruder who takes over
-109	37	pending			the machine can’t quietly rewrite, and their honest limit is the honest limit here.
-109	38	pending			It protects what was written before the break-in, and nothing after. Mihir Bellare
-109	39	pending			and Bennet Yee had already named that property forward integrity. Point it at an AI
-110	1	pending			110   7 Looking through a window
-110	2	pending			agent keeping its own log, and the line moves to the very start. An agent that writes
-110	3	pending			the wrong thing from its first step is past the break-in for the whole log. Laurent
-110	4	pending			Bindschaedler and two coauthors build exactly such tamper-evident trails for agents,
-110	5	pending			in a preprint, and call it an Agent Flight Recorder.
-110	6	pending			Or you can ask. The outside party puts a question and gets an answer that pins it
-110	7	pending			down. What you trust is the honesty of whoever answers, because a liar’s answer is
-110	8	pending			another shadow. What if the person answering wants to fool you? A checker can
-110	9	pending			choose a question after the other person commits to part of an answer. Someone who
-110	10	pending			can answer one lucky question may have very poor odds of answering a fresh one.
-110	11	pending			Shafi Goldwasser, Silvio Micali and Charles Rackoff studied conversations of this
-110	12	pending			kind in 1985. A zero-knowledge proof asks for something more. The checker gets
-110	13	pending			grounds to accept a true claim while learning nothing extra from the conversation
-110	14	pending			that it couldn’t reproduce given the claim. Joseph Halpern, Yoram Moses and Mark
-110	15	pending			Tuttle gave them an analysis in terms of knowledge. My asking, in this chapter, is
-110	16	pending			one round with one fixed question, and nothing in it handles a liar. It’s a toy of the
-110	17	pending			real thing, and I’m not going to let the real thing’s reputation stand behind the toy.
-110	18	pending			The real thing even has a cave in it. In a paper presented in 1989 and printed in
-110	19	pending			1990, “How to Explain Zero-Knowledge Protocols to Your Children,” Jean-Jacques
-110	20	pending			Quisquater and Louis Guillou, with their families and Tom Berson, told it as Ali
-110	21	pending			Baba’s cave: a ring of tunnel with a magic door at the back that opens only for a
-110	22	pending			secret word.
-110	23	pending			Call the one inside Peggy and the one outside Victor, the usual names; theirs
-110	24	pending			were Ali Baba and a television crew. Peggy goes in down one side while Victor waits
-110	25	pending			outside; then Victor walks to the fork and shouts which side she should come out of.
-110	26	pending			If she knows the word, she always can. If she doesn’t, she gets away with it only
-110	27	pending			when he happens to call the side she went in.
-110	28	pending			Play it with a coin for Victor’s shout. One round, a cheat gets through half the
-110	29	pending			time. Twenty rounds, about one time in a million.
-110	30	pending			And here’s the part that belongs in this chapter: Victor ends up convinced, but a
-110	31	pending			video of the whole thing convinces nobody else, because a staged run, where the
-110	32	pending			two agreed beforehand which sides he’d call, makes exactly the same video. The
-110	33	pending			video is a window, and the real run and the fake one cast the same shadow.
-110	34	pending			What would it take to make that promise-mark binding for real, against somebody
-110	35	pending			who wants to cheat? Manuel Blum’s paper “Coin Flipping by Telephone,” presented
-110	36	pending			in 1981, is where I’d point. Alice and Bob have just divorced, they live in different
-110	37	pending			cities, and they want to flip a coin over the phone for who gets the car, with nobody
-110	38	pending			both trust to flip it. If Alice flips and announces, Bob has to take her word. If Bob
-110	39	pending			calls first, Alice can lie about how it landed. Blum’s way out is for one side to commit
-110	40	pending			first, sending something that fixes the choice without showing it, and open it after
-110	41	pending			the other side calls. What keeps that binding isn’t a promise. It’s a bet that a certain
-111	1	pending			7.14 What gets through   111
-111	2	pending			kind of big number is hard to factor. Multiply 7 by 11 and you get 77. Factoring asks
-111	3	pending			you to go the other way. The bet concerns carefully chosen numbers enormously
-111	4	pending			bigger than 77. So in Blum’s protocol, binding is earned, on that condition. In this
-111	5	pending			chapter it’s assumed. Anderson Nascimento, with Andreas Winter and Hideki Imai,
-111	6	pending			worked out how fast a noisy channel can carry promises like that, and then, with
-111	7	pending			Claude Crépeau and Rafael Dowsley, how that rate drops when the one promising
-111	8	pending			can steer the noise.
-111	9	pending			One more relative: verifiable computation. A box hands back its answer with
-111	10	pending			a short proof that the answer is right, and a checker can verify the proof without
-111	11	pending			redoing the work. Bryan Parno and three coauthors built one and called it Pinocchio.
-111	12	pending			Proof-carrying data, from Alessandro Chiesa and Eran Tromer, passes proofs like
-111	13	pending			that along a whole chain of parties who don’t trust each other. That’s the strongest
-111	14	pending			way out there is, and what it carries out is the claim. The history of which machine
-111	15	pending			ran it, and when, stays behind unless the proof is built to carry it.
-111	16	pending			Now point all three back at a stamp kept in a machine’s own state. That stamp is
-111	17	pending			bits too. Hand somebody a copy of it with a note saying “it’s pressed,” and they’re
-111	18	pending			reading a window: the run that really pressed it and a box built to print that it did
-111	19	pending			cast the same shadow. So keeping the record inside the machine answers “was this
-111	20	pending			earned?” for whoever can see the machine’s state and trusts the step that wrote it.
-111	21	pending			For anybody else, it moves the question from “did it run?” to “do I trust the box that
-111	22	pending			says it ran?” The record here lives in one machine, with nobody’s signature on it.
-111	23	pending			7.14 What gets through
-111	24	pending			Put the two boxes back under the camera. Their tops agree and their sides differ.
-111	25	pending			The photograph answers questions about the tiles, and to answer the stamp question
-111	26	pending			you have to turn the camera far enough to see the side. The whole state was there
-111	27	pending			all along. What changed was which part reached you.
-111	28	pending			Taking more photographs from the same spot only helps if something different
-111	29	pending			eventually comes into view. When the two runs give the same picture at every step,
-111	30	pending			a longer album keeps the same blind spot. That’s Kalman’s unobservable states over
-111	31	pending			a whole run.
-111	32	pending			And none of this is the famous kind of impossibility. Take a question about the
-111	33	pending			answers a program gives, counting a missing answer when it runs forever. Changing
-111	34	pending			the spelling of the instructions while keeping all those answers must leave the
-111	35	pending			answer to your question alone. Henry Rice proved in 1953 that if some programs
-111	36	pending			pass a question like that and some fail, no program can always decide which. That’s
-111	37	pending			a deep fact about computing, and a later chapter takes it up. What this chapter
-111	38	pending			shows is smaller and comes first: hand a reader one picture for two states that need
-112	1	pending			112   7 Looking through a window
-112	2	pending			two answers, and it’s finished before any question of computing comes up. One
-112	3	pending			input, two answers needed.
-112	4	pending			Which leaves the question I’ve been pushing ahead of me since the two sheets
-112	5	pending			in chapter zero. Fine: the stamp got pressed, it got paid for, and you can see it
-112	6	pending			through the right window. What does a pressed stamp actually tell you? Anybody
-112	7	pending			can write “CHECKED” on a whiteboard. What would make the stamp mean the list
-112	8	pending			was checked? That’s the next chapter.
+103	1	retain	The printed running head announces the coming historical applications.		7.6 People who found this on their own   103
+103	2	revise	“On their own” implies the author knows who had read whom.	Name the shared question and allow for different histories.	7.6 People who found this on their own
+103	3	revise	“So plain” and “every field” both put a novice in the wrong before the examples begin.	Put the reader in the friend’s next room and offer a second observation.	The fact is so plain that it got found separately in every field that has to deal with
+103	4	revise	Laying claims side by side is a helpful personal account of inquiry when I can test each one.	Tell me the author found this question in unexpected places, including a Moon-navigation study.	seeing part of something. Laying them side by side is the kind of evidence I trust:
+103	5	revise	The identical wall image hides what varied between the cases and assumes the people never met.	Ask whether I could send the box an instruction to obtain a genuinely different view.	people who never met kept walking into the same wall.
+103	6	revise	“Small switching machines” names the field without anything a reader could operate.	Put buttons and a light on a black box and give Moore the question about its starting setting.	In 1956 Edward Moore, working on the small switching machines that became
+103	7	revise	“Feed a machine inputs” is programming shorthand a beginner shouldn’t need yet.	Push a button and write down the light you actually see.	computer hardware, asked when somebody who can only feed a machine inputs
+103	8	retain	The job is to tell two possible inside states apart by collecting the outside readings.		and watch its outputs can tell two of its inside states apart. He made “can’t tell apart
+103	9	revise	Pairwise distinguishability and one universal experiment are easy to confuse at this speed.	Let the reader name two candidate settings before asking about all possible starts.	from outside” precise, and found a sting: even when every pair of states can be told
+103	10	retain	No one experiment need reveal the initial state even if every particular pair has its own test.		apart by some experiment, there are machines where no single experiment tells you
+103	11	revise	“Always” about the current state is too broad unless I keep the hypotheses from the previous sentence.	Give the mechanism by which an input could merge two starts, and restate the assumption when talking about the current state.	which state you started in. What you can always do is find out which state you’re in
+103	12	retain	The isolated “now” is the important change of time in the question. Retain its emphasis.		now.
+103	13	retain	The next observation might reveal what this one conceals. Keep this reason for taking a series.		One picture can hide a difference that the next picture gives away. What if you
+103	14	revise	The long-observation question would be easier to feel before Kalman’s name appears.	Try a whole drive with access to the speedometer alone.	got to watch as long as you liked? In 1960 Rudolf Kalman gave a test for telling
+103	15	revise	Linear equations are a genuine restriction on the cited test.	Keep it explicit alongside a simple account of what linear means.	starting states apart from the readings of a system described by linear equations,
+103	16	retain	Adding contributions and doubling their effects give the reader a testable first meaning for linearity.		where signals add and doubling an input contribution doubles its effect. He called
+103	17	revise	“The same inputs” might mean one uninformative input rather than every allowed input in a test of indistinguishability.	Specify all allowed inputs for defining that pair of indistinguishable starts.	this observability. Starting states belong in one pile if the same inputs give the same
+103	18	revise	Roads being “identical” leaves their locations and the meaning of one mile apart unclear.	Put both cars on one road with one a mile ahead of the other.	whole string of readings from either start. Try it with two toy cars on identical roads,
+103	19	revise	I’d like a speed I can actually read off either instrument.	Give both speedometers thirty miles an hour on the whole trip.	a mile apart. Give them the same speed at every moment, and let nothing about the
+103	20	retain	A speedometer can report the same speed at different places for an entire drive.		road depend on the mile marker. Their speedometers tell the same story forever. No
+103	21	revise	“A landmark ... would” needs to tell me whether the observer receives some signal of it.	Put a bell at a specific mile marker and let the observer hear when the chosen car rings it.	amount of rereading that story gives you the starting position. A landmark, or a hill
+103	22	retain	The known location matters for turning a newly observed event into evidence about position.		at a known spot, would.
+103	23	revise	“Where did it go first?” can imply a historical priority claim about deployment.	Introduce Schmidt’s actual navigation study and its date.	Where did Kalman’s filter go first? Toward the Moon. In the autumn of 1960
+103	24	retain	Kalman visited Schmidt and did not already know his group’s problem. That is the point of the encounter.		Kalman visited Stanley Schmidt at NASA’s Ames Research Center, not knowing what
+103	25	revise	“They were stuck” is easier to understand if I get to take the crew member’s place.	Give the reader the sight and a few angle readings.	Schmidt’s group was working on. They were stuck on how a spacecraft going around
+103	26	retain	The location in question is a spacecraft going around the Moon.		the Moon could work out where it was from a few angles its crew could measure
+103	27	revise	“State” and “window” bring me less information than measuring a few angles and trying to recover position.	Ask how the measurements tell me where the craft is and how fast it is moving.	through a sight. That’s a window problem with a capsule in it: the state is position
+103	28	revise	Noise has not yet been given an ordinary physical meaning.	Let the next angle be a little off and ask what to do with it.	and speed, the view is a handful of angles, and the job is a running best guess from
+103	29	revise	Saying “method fit” never tells me what a filter does.	Predict, compare the next observation with the expected one, and correct the estimate.	a string of views. With real work, his method fit, and it went into the studies for
+103	30	retain	The historical claim concerns Apollo navigation studies, with a 1985 account from McGee and Schmidt.		navigating Apollo. Leonard McGee and Schmidt, telling the story in 1985, called it
+103	31	revise	“Fortunate sequence” is an apt description, but the real educational point is what the sight supplied.	Return to a crew who can see angles but no little sign giving their whereabouts.	a fortunate sequence of events. The filter didn’t make the angles show more. It used
+103	32	retain	Motion and a string of measured views can support an estimate no one angle would provide.		how the spacecraft moves, plus a string of noisy views, to estimate what the views
+103	33	retain	One reading can leave an estimate undetermined. Preserve this scope in the Moon example.		alone couldn’t pin down.
+103	34	revise	“Square it” might demand a term a first-time reader has never used.	Ask the reader to multiply the number by itself.	Say all you know about a number is that it’s between minus one and one. Square
+103	35	revise	“Which square” doesn’t suggest a concrete pair that could give different values.	Try zero and one half as two possible starting numbers.	it. You know the answer is between zero and one. Which square did you get? The
+103	36	retain	An interval cannot in general specify which particular value a run will produce.		interval can’t tell you. In 1977 Patrick and Radhia Cousot built a way of analyzing
+103	37	revise	“On that bargain” needs a description of what is deliberately thrown away.	Give the Cousots a rough description that stands for many possible values.	programs on that bargain. Run the program on rough descriptions and accept only
+103	38	retain	Every conclusion has to hold for all represented values. That is the soundness claim.		answers that hold for everything the description could stand for.
+103	39	revise	The database reverses the question, but I need a table that could actually be updated.	Give the shop one row for each delivery and the counter a display of the apple total.	A database runs into the pile from the writing side. In 1970 Edgar Codd gave
+103	40	revise	“Users views” assumes the technical term at the very point it is being introduced.	Change the visible apple total from ten to eleven before naming it a view.	users views, deliberately partial windows onto the stored data. Suppose a user
+104	1	retain	The header keeps the window question in view across the turn into the shop example.		104   7 Looking through a window
+104	2	revise	The updated picture needs one specific change to a quantity I can follow.	Ask which delivery changed to increase the displayed apple total by one.	changes what shows through the window. Which of the stored states behind the new
+104	3	revise	“Several may do” sounds like a mistake in the database rather than ambiguity in the request.	Let different delivery rows give the same requested total.	picture should the database move to? Several may do. That’s the problem François
+104	4	retain	The two researchers enter for their work on how to update the records that a view was made from.		Bancilhon and Nicolas Spyratos worked out.
+104	5	retain	The two cards face down give me the whole menu of hidden possibilities.		Put the 2 and the 4 from a pack of cards face down. I pick one without showing
+104	6	retain	The evenness of both cards lets me answer an honest yes without knowing which card was picked.		you. Can you tell whether it’s even? Yes. Can you tell whether it’s the 4? Both cards
+104	7	retain	Both cards fit my evidence but they disagree about “is it the 4?” Keep that contrast within one example.		fit what you’ve seen. The first question has the same answer on both cards and the
+104	8	revise	Knowing is being modeled in a particular way; not every philosophical account accepts this definition.	Introduce this as one way logicians describe knowing a fact.	second doesn’t. That’s how logicians model knowing a fact: check whether it holds
+104	9	retain	“Every state you can’t tell apart” gives a usable criterion that the card example satisfies.		in every state you can’t tell apart from this one. The economist Robert Aumann
+104	10	revise	“Same beliefs” risks ruling out the differing observations at the heart of Aumann’s result.	Start with common probabilities and allow the two people different evidence.	used that in 1976 to prove that two people who start from the same beliefs, and
+104	11	revise	“Estimates” could be estimates of entirely different things.	Have each person work out a probability for the same event after their own observation.	whose estimates are common knowledge between them—each knowing the other’s,
+104	12	revise	The infinite knowing chain goes by before I can distinguish it from merely telling each other once.	Name common knowledge, walk its first few links and say what that stipulation buys.	knowing the other knows, and so on without end—can’t agree to disagree. Ronald
+104	13	revise	Fagin and coauthors get lost between two unrelated fields.	Give their logic a place beside the card model of knowledge.	Fagin and three coauthors built a whole logic on the same piles. Computer security
+104	14	revise	Noninterference needs a system with two groups whose acts and views are distinct.	Introduce the designers’ question before naming the condition.	has it too. Joseph Goguen and José Meseguer defined noninterference: one group
+104	15	retain	What one group can do while leaving the other group’s observations unchanged is the right observable criterion.		of users doesn’t interfere with another when nothing the first group does changes
+104	16	revise	“Parnas, whose cut ... comes up later” delays the actual idea with an editorial reminder.	Ask who has to change their program when a part is redesigned.	what the second can see. David Parnas, whose cut of a program into modules comes
+104	17	revise	Calling a part a module without saying why we might design it this way is unhelpful.	Hide one design decision behind operations that other parts can keep using.	up later, hid things on purpose: a module is defined by the decision it hides from
+104	18	retain	The other people using the part are the ones whose work should survive the hidden change.		whoever uses it.
+104	19	revise	“There are more” introduces two people without giving me a reason to listen.	Ask when a hidden difference would worry the recipient of a message.	There are more. Oliver Kosut and Jörg Kliewer asked when a receiver, with a
+104	20	retain	The possibility of interference and absence of a shared secret key matter to the cited setting.		possible attacker on the line and no shared key, can always either get the message
+104	21	revise	“Always” gives a stronger impression than the paper’s result about communication rate.	Give the receiver its aim and identify the result as a bound on how fast such messages can be sent.	right or notice the attacker, and the answer turns on whether the attacker can make
+104	22	retain	Imitating a different honest message at the receiver is the relevant indistinguishability.		what the receiver sees look exactly like an honest message. That’s the pile with
+104	23	revise	“Probabilities taken out” hides the role of chance in the actual research.	Turn to the question of a training example and a finished model without the sweeping claim.	the probabilities taken out. And Anvith Thudi and three coauthors asked how a
+104	24	revise	Asserting that a machine “forgot” a person’s data supposes the disputed conclusion.	Let the company be asked to remove one example and then show me the model.	company could prove a trained model had forgotten someone’s data, and found the
+104	25	retain	Different sets of training examples can give precisely the same final model.		same finished model can come out of different training sets, so the model alone
+104	26	revise	“A point” has abruptly replaced the example I wanted removed.	Ask whether my actual example was included and keep both candidate histories in view.	can’t show whether a point was used. The only thing you can check is the procedure
+104	27	revise	“The only thing you can check” dismisses records about the procedure that are the very point of the example.	Attribute the case for auditing the procedure to the paper’s authors.	that was run. Same wall: the finished state is a window, and what happened is in
+104	28	retain	The distinction is between a question about the present result and a question about the run that produced it.		the run.
+104	29	retain	Notes passed across a room give testimony a physical example the reader can work with.		7.7 Notes passed across a room
+104	30	revise	“Being told things hit the same wall” leaves me to guess what the next researchers are studying.	Ask what one can learn by taking another person’s word.	Philosophers who study being told things hit the same wall from the other side.
+104	31	retain	The author admits the positions first ran together for him, giving me permission to take them slowly.		Read one after another they blurred together for me, until I built a picture of where
+104	32	revise	“Where each one stands” needs a literal scene before the metaphor can do any work.	Put speaker and listener on opposite sides of a room with the note between.	each one stands.
+104	33	retain	Question seven and the written answer 42 give the note a definite claim to carry.		Somebody passes you a note across a room. It says the answer to question seven
+104	34	revise	Ink crossed but so did a readable assertion; I might reasonably object to “Ink” as the whole answer.	Have the narrator read 42 and ask whether it was worked out or guessed.	is 42. What crossed the room? Ink. Whatever made the writer believe 42 stayed on
+104	35	retain	Working it out versus guessing are competing histories compatible with the same written number.		their side: the working-out, how careful they were, whether they knew or guessed.
+104	36	revise	“Five things in play” is a memorization assignment before the reader needs any of them.	Let the author look first at the note and then at the writer’s beliefs.	Pull that apart and there are five things in play: the claim on the paper, the writer’s
+104	37	retain	The writer’s mind and how the writer formed a belief are distinct questions, both worth asking.		head, whatever got the writer there, the trip across the room, and your head at the
+104	38	revise	“Every position ... one” flattens theories that may address several features at once.	Present the five questions as how Devon found his own route through the arguments.	other end. Every position I found puts its weight on one of those five.
+105	1	retain	The running head identifies the new desk experiment that will start near the bottom.		7.8 Slips handed out at desks   105
+105	2	revise	Locke and Burge sound like endpoints on an unexplained scale.	Introduce two philosophers who give me different things to do with the same note.	The two ends are John Locke and Tyler Burge. Locke, in 1690, says believing
+105	3	retain	Taking a statement on authority leaves open how the speaker arrived at it. Keep the date and the distinction.		something because someone with authority said it isn’t knowing it: if the reason
+105	4	revise	“If the reason didn’t cross” feels absolute when I might work one out independently.	Limit the example to receiving someone’s answer with no working shown.	didn’t cross the room, you don’t have it. Burge, in 1993, says you’re entitled to
+105	5	retain	The entitlement depends on an intelligible statement put forward as true, a condition worth spelling out.		accept what you’re told, if it’s presented as true and makes sense to you, unless
+105	6	revise	The everyday appeal of accepting testimony deserves an occasion when I actually do it.	Think of taking directions to a station without demanding proof.	you have a reason not to. I get the pull of Burge; nobody could get through a
+105	7	revise	“A default anybody can trigger” suddenly substitutes computer terminology for a person’s note.	Ask who can write 42 and what, exactly, that writing certifies.	day checking every note. But a default anybody can trigger by writing something
+105	8	revise	Accepting the word of a neighbor need not itself create a record on a machine.	Explain why a machine that must carry a check needs more than the trusted note.	sensible is a record nobody paid for, the thing this book keeps refusing. So on that
+105	9	revise	The dial and the room compete for my attention.	Return to the person who needs enough of the check to try it on the receiving side.	dial this book sits at Locke’s end, and staying there means carrying the check across
+105	10	retain	Having a check one can try again captures the author’s specific aim.		the room every time.
+105	11	retain	The question about an unbelieving teacher gives the next citation an immediate reason to be here.		What if the person who taught us something didn’t believe it? The philosopher
+105	12	retain	Lackey’s teacher is someone whose explanation can be accurate independently of her private convictions.		Jennifer Lackey asks us to picture a teacher who explains a theory accurately because
+105	13	retain	Let me consider whether a student can learn from her before answering the question for me.		it’s her job, though she rejects it herself. Can her students learn it from her? If they
+105	14	retain	What the student learns cannot on this account be read straight off the teacher’s beliefs.		can, what they know can’t depend just on what’s in their teacher’s head. Sanford
+105	15	revise	“Machinery” makes a process that produced a reliable statement sound like a literal device.	Put Goldberg’s question behind the speaker’s desk and ask how the information was obtained.	Goldberg puts the weight on the process behind the writer’s word—machinery the
+105	16	retain	The author has a personal reason for caring whether an outsider can check the process.		reader can’t see. I’m not comfortable with that, and that discomfort is why this
+105	17	revise	Invisible machinery can sometimes be tested through its outputs, as the chapter has just shown.	Say the author wants a way to check what happened behind the desk; avoid the blanket impossibility.	book exists. Machinery you can’t see is machinery you can’t check. Christoph Jäger
+105	18	revise	“Neither needed nor enough” makes me decode two clauses at once.	Give Jäger and Shackel two explicit cases, a speaker who knows and a listener who still fails to learn, and the converse.	and Nicholas Shackel built a model where the writer knowing is neither needed
+105	19	retain	The model approaches a distinction resembling the teacher example from a different direction.		nor enough for the reader to know, landing where Lackey’s teacher did from a
+105	20	revise	Holliday appears before the question he is there to answer.	Ask who carried the note and whose word the recipient accepts.	completely different direction. Wesley Holliday put trust into a logic of changing
+105	21	revise	The graph is easier to understand if a link has a meaning before another trio of authors joins in.	Draw connections representing whose word each person takes.	your mind, with a graph of whose word each person takes. And Michael Burrows,
+105	22	revise	“Logic of authentication” assumes I already understand authentication.	Introduce the researchers’ question about messages sent between computers and use a school-office example.	Martín Abadi and Roger Needham, in their logic of authentication, said: if I believe
+105	23	revise	“Has the say over” and “holds it” are hard to keep distinct.	Separate the office’s authority to set an exam date from evidence that the office announced Friday.	an authority has the say over a statement, and I believe the authority holds it, I
+105	24	revise	Calling this exactly Burge plus one change claims an equivalence the note hasn’t established.	Keep it a related question about who is trusted for this matter.	believe it. That’s Burge’s default with one change. You named the authority before
+105	25	retain	Whether the authority was designated before the note arrived matters for believing that note.		the note arrived.
+105	26	revise	Easwaran gets a date but no introduction to the kind of question he studies.	Identify him as a philosopher of mathematics and give his question about acceptable proof.	Kenny Easwaran, in 2009, went after what crosses the room itself. Why do
+105	27	retain	Including long arguments partly checked by a computer makes the puzzle about evidence specific.		mathematicians accept a long proof, even one partly done by a computer, and turn
+105	28	revise	Questions of proof involving chance deserve more care than saying probabilistic conclusions can be more certain.	Ask why even a very convincing argument from chance can be declined as a proof.	down a proof based on chance that can be far more certain? His answer is a property
+105	29	retain	Transferability is worth naming once there is a page of reasoning the recipient can actually test.		he calls transferability. A step-by-step proof puts the reason on the paper: every step
+105	30	revise	The sweeping promise of learning without trust overstates what any printed page guarantees.	Say the recipient can go through the reasoning independently.	crosses the room, so you can learn from the writer without trusting the writer. A
+105	31	revise	Mathematics about probability can itself be rigorous and checkable.	Compare receiving full reasoning with receiving only a report of a particular roll.	proof based on chance leaves the reason behind and sends only the writer’s word
+105	32	retain	What the dice actually showed remains dependent on testimony if the report is all that crossed.		about what the dice did. That’s the cleanest statement I found of what a checked
+105	33	retain	Running a check on the receiving side gives the note exercise a concrete payoff.		record should do: make the reason cross the room, and run the check on your own
+105	34	retain	The comparison to Devon’s machine is Devon’s own reading of the philosopher. Preserve the attribution.		side. That reading is mine.
+105	35	retain	The plain heading moves from a single note to several desks exchanging slips.		7.8 Slips handed out at desks
+105	36	revise	“Hit the wall ... measured how far” tells me little about what anyone at a desk could see.	Set up several desks with the same instruction book.	People who build systems out of many computers hit the wall too, and one pair
+105	37	revise	“One pair” postpones both the people’s names and their question.	Give me one example of the messages their question is about.	measured how far it goes. Picture people at desks, working from one rulebook and
+105	38	retain	The slips are all the outside investigator can inspect. Keep that observation rule.		passing slips to each other. Nobody sees into anybody’s head; all anyone gets is
+106	1	retain	The window heading puts the slips back in the chapter’s wider experiment.		106   7 Looking through a window
+106	2	revise	“What can the honest ones do” might include replacing the equipment or interviewing witnesses.	Restrict the checker to deciding whether a desk ignored an instruction from its slips.	the slips. Somebody may be cheating. What can the honest ones do about it with
+106	3	retain	The slip-only restriction is the condition that makes the problem hard.		nothing but slips?
+106	4	retain	Haeberlen and Kuznetsov have a specific question about evidence of departures from a rulebook.		Andreas Haeberlen and Petr Kuznetsov asked which kinds of cheating an outside
+106	5	retain	What the outsider can detect depends on what the available evidence reveals.		observer can catch at all. It depends on whether the cheating ever shows up in a
+106	6	revise	One harmless-looking slip needn’t make an entire history indistinguishable.	Compare all the exchanged slips with what an honest desk could have sent.	slip. A cheat who breaks the rulebook without changing any slip, or who writes a
+106	7	revise	“Can’t be caught” needs the stated limit on what evidence the checker receives.	Ask the observer to hold up the particular slip that would distinguish the two records.	slip an honest player could have written too, can’t be caught by anyone holding the
+106	8	revise	An apparently late reply might yet be on its way.	Say when absence counts as evidence by requiring grounds for knowing when the reply was due.	slips. A cheat who fails to send a slip that was due, or sends one the rulebook would
+106	9	retain	An answer forbidden by the rulebook gives the checker evidence that no compliant run could have produced.		never produce, can. The first two are a pile: an honest room and a crooked one
+106	10	retain	Identical visible histories explain the impossibility without assigning a motive to the checker.		handing out the same slips.
+106	11	revise	“Ladder up to that wall” gives me an image unrelated to the desks.	Explain what PeerReview stores and what its checker does with the stored record.	Their group’s PeerReview system, from 2007, is the ladder up to that wall: every
+106	12	retain	Replaying the messages against the rules supplies a definite procedure to try.		desk keeps a secure log of its slips, and a checker replays the log against a copy of
+106	13	revise	“Show me everything” promises more than replaying a record can provide.	Ask why a replay would tell me anything about the inner actions.	the rulebook. That’s close to “show me everything,” built for real. It’s only close,
+106	14	retain	Reconstruction requires enough information about the relevant actions to be present in the records.		because a log of slips stands in for a whole desk only if the rulebook can rebuild
+106	15	retain	The checker needs the right rulebook too. That condition must survive.		what the desk did from them, and only if the checker’s rulebook is the right one.
+106	16	revise	“Once you’re at the wall” never names what the investigators need to decide now.	Ask whether finding a bad result also names the desk responsible.	Then there are the people asking what you can say once you’re at the wall. Ralf
+106	17	retain	Küsters and colleagues attach responsibility to a verdict, which is a new demand on the evidence.		Küsters and two colleagues defined a verdict that names who misbehaved, and
+106	18	revise	“Weaker form” is easier to understand by testing what a true or false result can actually identify.	Distinguish checking a result from assigning responsibility.	showed that being able to check a result is a weaker form of it: one says something
+106	19	retain	The desk makes responsibility tangible before the next researchers enter.		went wrong, the other points at a desk. Radha Jagadeesan and three coauthors
+106	20	retain	An audit here means inspecting a record after the events have occurred.		looked at systems that enforce their rules after the fact, by audit. Robert Künnemann,
+106	21	revise	“That kind of verdict” obscures which object was automatically checked.	Say Künnemann’s group checked claims about accountability as properties of a whole run.	with two colleagues, built a way to check that kind of verdict automatically, by
+106	22	retain	Treitz and Künnemann give an actual setting in which such a property matters.		making it a property of the whole run. And Timo Treitz and Künnemann gave the
+106	23	revise	“Full treatment” supplies no meaning for web certificates.	Explain the certificates’ purpose and the public logs studied.	public logs of web certificates the full treatment, and found that the plain version
+106	24	retain	The basic attribution depends on trusting the log itself. Keep that result local to the version studied.		names a culprit only if the log itself is assumed honest. Somebody always has to be
+106	25	revise	“Somebody always” is a universal conclusion from one case.	Ask which assumption I need before pointing to a particular desk.	trusted somewhere.
+106	26	revise	“Bites twice” sounds forceful but makes the invisible change hard to locate.	Apply the desk test directly to what the outside checker sees during a press.	Turn that on me and it bites twice. A raise of the stamp that never reaches the
+106	27	revise	Calling a legitimate stamp operation cheating conflates a hidden event with wrongdoing.	Compare two legitimate operations whose observable readings agree.	window is the first kind of cheating, the kind nobody outside can catch. And every
+106	28	retain	A verdict about one claim need not identify a responsible desk. The reader can test that on the stamp.		verdict in this book is “yes” or “no” about one claim; none of them points at a desk.
+106	29	retain	The tabletop heading promises to return to the camera and the actual boxes.		7.9 Moves that keep to the tabletop
+106	30	revise	The reader has been away from the two boxes for several pages.	Restore the three numbered tiles and say which side has a dent.	Back to the two boxes. Give them two kinds of move.
+106	31	revise	Tile moves “look” at things as if they had eyes.	Say the instruction uses only the visible tiles to determine the new lid and costs zero.	Tile moves move the tiles, and only by looking at the tiles. They cost nothing and
+106	32	retain	Stamp instructions leave the lid untouched. That is essential to the later photograph clash.		never touch the stamp. Stamp moves leave the tiles alone and can only press the
+106	33	revise	“Pressing it pays” could mean every additional press including one that creates no change.	Price the event of making the new dent explicitly for this experiment.	stamp or leave it as it is. Once pressed, it stays pressed, and pressing it pays the toll.
+106	34	retain	Starting with a marked and an unmarked box but matching lids is a useful controlled comparison.		Now take the stamped box and the unstamped box, with the same tiles, and give
+106	35	revise	“Same tile moves” needs an actual first instruction.	Swap the two end tiles on both lids and write out the new row.	them the same tile moves. After one move the tiles still agree, because each next
+106	36	retain	The next view depends only on the current tiles and the chosen instruction. Preserve the step of the proof.		picture depends only on the picture before and the move. After two moves they
+106	37	retain	Because this argument applies again after any matching pictures, it covers every finite sequence.		still agree, and after a hundred. Meanwhile one stamp stays pressed and the other
+106	38	retain	The side still differs while the camera sees matching tops throughout the run.		doesn’t. You can watch the tabletop for the whole run and never see the difference
+106	39	retain	The question is about the initial difference, which survives unchanged on the two sides.		you started with.
+107	1	retain	The original header points ahead to the clerk who will get two readings for a single act.		7.10 The clerk with two photographs   107
+107	2	retain	Letting somebody see the side is the change that can break the earlier proof.		There’s one way to break that, and it’s worth seeing. Let somebody read the
+107	3	revise	“Choose a different tile move” needs a visible signal to try on the stationary lids.	Swap the end tiles only on a box with a dent.	stamp and choose a different tile move because of it. Now the stamp can signal
+107	4	retain	The signal travels from the hidden side to the visible tiles through the choice of action.		through the tiles. Here both boxes get the same moves, on purpose, to keep the
+107	5	revise	The reader should see why holding the two instructions fixed excludes this very signal.	Print the two results 4, 3, 1 and 1, 3, 4 and let the camera stay still.	question fixed: what can come through the window, if nothing that reads the stamp
+107	6	retain	Steering the tiles by reading the stamp is exactly the extra channel being ruled out.		is allowed to steer the tiles?
+107	7	retain	The clerk with two photographs gives me a role and the evidence I will be allowed.		7.10 The clerk with two photographs
+107	8	revise	Pointing a camera “at the price” isn’t an action I can reproduce.	Make the friend from the adjacent room the clerk and hand her the ordered pictures.	Now point the camera at the price, because that’s what this chapter is really for.
+107	9	revise	“Every move that presses” might include pressing a stamp that is already down.	Price precisely the creation of a new dent this time.	Say you want to charge for pressing the stamp, exactly: at least one for every
+107	10	revise	The earlier book used fixed prices per instruction; the new demand needs explicit notice.	Contrast this experiment’s bill for a change with the chapter six button price.	move that presses it, nothing for a move that doesn’t. And say the person charging
+107	11	retain	Seeing just before and after says exactly when the clerk can look.		is a clerk who only looks through the window: a photograph before each move and
+107	12	retain	The clerk’s price is a function of the ordered pair alone. Keep that condition.		a photograph after. The clerk’s charge can only depend on those two photographs.
+107	13	revise	The pair of moves is described before a reader has a concrete example of two trials.	Start each trial from a separate smooth box with the same lid.	Can the clerk charge exactly? Not if there’s a pair like this: two moves that give
+107	14	revise	Repeated “same before ... same after” is worth showing in two aligned columns.	Write out 1, 3, 4 for both times in both trials.	the clerk the same before-photograph and the same after-photograph, where one
+107	15	revise	Pressing from inside an already closed drawer leaves me wondering who got in there.	Stamp the side of one of the boxes outside the camera’s crop.	pressed the stamp and the other didn’t. Think of a stamp pressed inside a closed
+107	16	revise	Opening a drawer and closing it might count as two moves, adding an accidental difference.	Use the single allowed act of leaving the smooth box alone.	drawer, next to somebody opening the drawer and shutting it again; both times the
+107	17	retain	Identical picture pairs get just one price even though the underlying changes differ.		clerk sees a shut drawer before and after. The clerk has one charge for that pair of
+107	18	retain	Any positive price overcharges the unchanged case. Let the reader try a concrete one.		photographs. If it’s at least one, the move that pressed nothing gets overcharged. If
+107	19	retain	Zero undercharges the new dent. Both possible kinds of charge are now exhausted.		it’s zero, the press gets undercharged. Nothing read off the photographs gets both
+107	20	retain	No price covers both requirements for this particular pair.		right.
+107	21	retain	Showing the mark in both photographs supplies one exact rule.		The fix is the plain one: put the stamp in the photograph. Then “one when
+107	22	retain	The rule charges on the first rise and zero on every other step, even when the mark was already up.		the stamp goes from not pressed to pressed, zero otherwise” works. Showing the
+107	23	retain	A finite machine permits testing other candidate windows without requiring that the stamp itself always be shown.		stamp isn’t the only fix. On a finite machine the clerk can check any other proposed
+107	24	retain	The later example matters because it separates knowing where from knowing when.		window by going through its moves; a later chapter has one that never shows where
+107	25	retain	That distinction refutes the assumption that an exact bill must display the record location.		the record is but always shows when it moves.
+107	26	revise	“Best careful” doesn’t tell me what kind of mistake I am trying to avoid.	Make one card for every move and ask which error the clerk is allowed to make.	You can even find the clerk’s best careful prices. Choose a pair of photographs
+107	27	retain	Only pairs that can actually occur belong in the trays for the some/every test.		that can really occur. Put all the moves that give that pair in a tray. If you never
+107	28	retain	One tick in the tray forces a charge when the clerk must never miss a dent.		want to miss a press, charge one whenever the tray has even one press in it. If you
+107	29	retain	Every card in the tray must be ticked for a charge guaranteed never to overcharge.		never want to overcharge, charge one only when every move in the tray is a press.
+107	30	retain	In a homogeneous tray the two rules agree. Keep both all-yes and all-no cases.		When the tray is all presses or no presses, those two agree. When it’s mixed, they
+107	31	revise	“Bad pair” needs an actual tray I can sort myself.	Hand the reader one ticked and one plain card giving identical photographs.	can’t, and that’s the bad pair again. Those are “some member” and “every member”
+107	32	revise	Lawvere’s map is opaque if I don’t know what goes in and what comes out.	Define the map in this example as taking a whole move to its picture pair.	applied to the same tray, which is exactly how the mathematician F. William Lawvere
+107	33	revise	“Quantifier” is dropped in after the historical reference.	Give “some” and “every” as the ordinary words whose job the technical term names.	described logic’s two quantifiers in 1969, and Robin Cockett and three coauthors
+107	34	revise	“Stretch measures ... along a map” doesn’t identify the change of description.	Say Cockett and colleagues carry resource measures to a less detailed description.	used the same idea to stretch measures of resources along a map.
+107	35	revise	“Hunted pairs” never gives a control engineer a working instrument.	Put a warning light in the control room and ask what sequence could have lit it.	Control engineers have hunted pairs like that for a long time. Meera Sampath and
+107	36	retain	A guarantee of recognizing a fault is a question about all compatible histories.		four coauthors asked when an observer can always work out, from what it sees, that
+107	37	retain	The two researchers asking about a protected secret deserve the contrasting direction of the question.		a hidden fault has happened. Anooshiravan Saboori and Christoforos Hadjicostis
+107	38	revise	“Other way round” alone doesn’t specify a witness that could protect a secret.	Ask whether a nonsecret state can produce each reading from a secret state.	asked the question the other way round, for secrets: when can an observer never
+107	39	retain	The clerk’s collision blocks immediate certainty. It need not block later diagnosis.		be sure the system is in a secret state? A colliding pair like the clerk’s is one place
+108	1	retain	The chapter title at the top holds the clerk’s immediate reading in context.		108   7 Looking through a window
+108	2	retain	The engineering questions extend to later observations. A pair of indistinguishable pictures is only an immediate answer.		where the observer can’t tell right away. Their versions are richer than mine. What
+108	3	revise	“Adds ... the price” sounds like a priority claim before the reader has seen the clerk’s actual list.	State what the mixed tray establishes about what she can tell now.	this chapter adds is the price.
+108	4	retain	Watching the move is a natural objection to the imposed interface. Keep the reader’s question.		Why can’t the clerk just watch the move itself? A clerk who sees the whole state
+108	5	retain	With the full state and the actual instruction the clerk can determine whether a raise occurred.		and the move charges exactly with no trouble. So the problem bites an observer
+108	6	retain	Trust matters if what the clerk gets is a report rather than direct access to the action.		who doesn’t see the move, or who’s handed an account of it they can’t trust. If the
+108	7	revise	A program supplying its own name for what it did needs one example of a misleading report.	Have the box send the words “I pressed the stamp” and ask if it could send them after leaving the box smooth.	names of the moves come from a log the program wrote, the program can write
+108	8	retain	An untrusted extra report is one more observation whose evidential value requires the same test.		whatever names it likes, and a clerk reading that log is reading one more window,
+108	9	revise	“Painted” suggests a literal pane when the actual object is a slip.	Have the clerk test the new slip as she would one more picture.	one the program painted.
+108	10	retain	Making a price list names the job and returns from the anecdotes to the proof.		7.11 Making the clerk’s price list
+108	11	revise	“Could any move” asks for a decision without showing where one can start.	Begin by enumerating a finite machine’s states and instructions with full access.	Hand the clerk both pictures. Could any move with these pictures have raised the
+108	12	revise	“Suppose ... can decide” conceals the finite construction.	Put picture pairs from actual observed rises into a folder marked ONE.	record? Suppose the clerk can decide that for each pair. Put one on the price list
+108	13	retain	Every actual rise contributes its own pair, which proves the list cannot miss one.		for yes and zero for no. Every raise pays, since the move itself is a way to get its
+108	14	retain	An ordinary move is charged only if a raise has the same evidence. That is the false-positive test.		two pictures. Could a move that raises nothing pay too? Only if a raise had exactly
+108	15	retain	For a mixed pair zero and positive are both required, so no rule on it can be exact.		its pictures. In that case any clerk would have to put both zero and a positive price
+108	16	retain	Absence of the clash makes the constructed list exact. Preserve both directions of the criterion.		beside the very same pair. So the list charges exactly when there’s no such clash.
+108	17	retain	The finite procedure covers every possible starting state and every allowed instruction.		On a finite machine you can make the list at the desk. Try every state and every
+108	18	retain	Place the two pictures in the file only for a raise, keeping their order.		instruction, look for a raise, and file the two pictures together whenever you see one.
+108	19	retain	We need the exhaustive inputs and ways to recognize rises and equal pictures.		This takes a complete list of states and instructions and a way to recognize matching
+108	20	retain	Unfiled pairs are charged zero by the construction.		pictures and a raise. Charge zero for a pair never filed. On an infinite machine you
+108	21	retain	Infinitely many states still permit a mathematical description by membership in the set of rise pairs.		can still describe the set of pairs a raise can give. Classical mathematics assigns one
+108	22	retain	Assigning one to members and zero to the rest defines a rule even before any way to run it is supplied.		to the pairs in that set and zero to the rest. It doesn’t tell the clerk how long to look
+108	23	retain	The lack of a last item makes failure to find a match inconclusive.		before deciding a missing pair will never turn up.
+108	24	retain	“Actually run” introduces an independently important effectiveness condition.		For a clerk who needs a rule they can actually run, the exact test in either size of
+108	25	revise	The pictures question has to specify that the procedure finishes and that correctness concerns realizable steps.	Ask for a terminating answer on picture pairs, correct whenever they come from an allowed step.	room is this. Can one yes-or-no rule on the two pictures give the raise answer for
+108	26	retain	Use the computed bit as the price. No additional choice is needed.		every step? If so, that bit serves as the price. Conversely, given any exact price rule,
+108	27	retain	Conversely the positivity test recovers the bit from any computable exact price.		ask whether its charge is positive. That recovers the bit from the pictures.
+108	28	retain	The concrete heading explains the time at which information is about to be lost.		7.12 Look before the concrete covers it
+108	29	revise	“The steel underneath” is too vague to supply a question an inspector could check.	Put a specified bar in a particular place on the plan.	An inspector arrives after the concrete is poured, and the question is about the steel
+108	30	revise	“Sound” could mean dozens of properties of a structure.	Compare one site with that bar to a second site missing it.	underneath. On one job it was sound, and on the other it wasn’t. Give both jobs
+108	31	retain	The inspector only gets the identical finished surface. Keep the restriction explicit.		exactly the same finished surface, and give the inspector only that.
+108	32	revise	“Hunting for a sound arrangement” would make more sense as something the inspector does on paper.	Have the inspector draw a possible good arrangement under the photographed surface.	There’s no amount of staring that tells those jobs apart. Hunting for a sound
+108	33	revise	The middle of the hyphenated phrase leaves unclear which job the imagined arrangement describes.	Let the very same drawing fit the photograph of the job missing its bar.	arrangement that could have made this surface doesn’t do it either; a sound arrange-
+108	34	retain	Possibility does not tell us what the builders actually covered. Keep that distinction.		ment was possible on the bad job too. What matters is which one was there. It’s the
+108	35	revise	“Four readers” forces a backward lookup when the slab itself supplies the complete reason.	Ask which actual arrangement the photograph would distinguish.	four readers again: one input, two answers needed.
+108	36	retain	While the steel is exposed, a person can compare it directly with the plan and record the finding.		While the steel is still showing, you can inspect it and keep the answer, or keep
+108	37	retain	Alternatively keep a view of the relevant spot good enough to perform that comparison later.		enough evidence to inspect later. Either way, something that tells the good job from
+109	1	retain	The running head anticipates the next section while the steel example finishes.		7.13 Three ways past the window   109
+109	2	retain	An irrelevant difference can disappear without harming the check. That useful limit survives.		the bad one has to survive. Wiping some unrelated detail does no harm. Wiping the
+109	3	retain	Removing the last distinguishing feature leaves the new inspector without evidence for this question.		last difference your question depends on leaves the next inspector with the same
+109	4	retain	The same exterior can fit two different histories of the covered steel.		surface and two possible pasts.
+109	5	revise	“Tiny” is an attractive promise if I can name exactly what fits into a switch.	Ask whether every inspection made so far passed, and introduce a single switch to hold that answer.	For one question asked again and again along a run, what you have to keep can
+109	6	revise	Starting at yes may sound as though a successful check had already been made.	Explain that at the start there has been no failed check and give the two update instructions.	be tiny. Start a bit at yes, and at each check, set it to yes only if it was yes and this
+109	7	revise	The claim of exactness needs a proof beyond reciting the rule.	Track what happens before the first failure and what happens forever afterward.	check passed too. It says exactly whether every check so far passed. A later failure
+109	8	revise	“A later failure” obscures why a later success cannot repair the failed history.	Work pass, fail, pass and write yes, no, no after the three checks.	turns it down for good. Put that next to a stamp that says “some check passed at
+109	9	retain	The alternative question asks whether any check passed. Keep its separate initial value and irreversible rise.		some point” and stays up, and you can see they answer different questions.
+109	10	retain	Three ways past the window introduces a choice of new evidence for the friend.		7.13 Three ways past the window
+109	11	revise	“A run paid” needs a counter that exists and a price attached to a particular event.	Put the zero-initialized counter inside the box and increment it when the side acquires a new dent.	Say you’re outside, and you want to be convinced a run paid. The window you have
+109	12	retain	The outside observer cannot read the count from the lid directly.		doesn’t show the count. How bad is that?
+109	13	revise	The distinction between same start and same final picture is easy to lose in the short setup.	Reuse the two smooth-start trials in the clerk’s table.	Take the smallest setting: two runs from the same start to the same picture, one
+109	14	revise	Moving tiles would normally change the photograph and invalidate the witness.	Use the allowed move that leaves the smooth box alone, paired with making a dent.	that presses the stamp and counts one, and one that only moves the tiles and counts
+109	15	retain	The ordered before and after pair is the complete transcript for this experiment.		zero. Call the before-and-after photographs the transcript. Both runs leave the same
+109	16	retain	Both trials have one transcript and different counts. That is the reason a checker cannot work.		transcript. Now try to build a checker that reads the transcript and says yes exactly
+109	17	retain	It must accept the first if it is to recognize every paid run.		when the count is one. It has to say yes to the first run’s transcript. The second run
+109	18	retain	On the same second input the same yes accepts a run that paid nothing.		left the very same transcript, so it says yes there too, and the count there is zero. No
+109	19	revise	“Never fooled and never unfair” names two virtues without testing them.	Let me feed each actual transcript to the checker and ask where a different answer could come from.	checker of that transcript is both never fooled and never unfair. Dress the transcript
+109	20	revise	Extra transcript parts could be new evidence; only identical additions are harmless to the proof.	Staple identical copies of each picture to both files.	up with extra parts, and the same thing happens, as long as the extra parts are the
+109	21	retain	Identical extra parts preserve the ambiguity in the original records.		same on both.
+109	22	revise	“Economists hit the same wall” is another name parade without an economic decision.	Give the reader the job of awarding credit when both people can offer identical evidence.	Economists hit the same wall. Jerry Green and Jean-Jacques Laffont, and later
+109	23	retain	The economists’ work concerns the evidence participants can use to support claims about themselves.		Jesse Bull and Joel Watson, worked out what a system can decide when people can
+109	24	revise	“Only claim ... what their evidence backs up” needs a visible object for the decision maker.	Put each person’s evidence on the same desk where the photographs were examined.	only claim about themselves what their evidence backs up. An audit can only tell
+109	25	retain	The offered evidence must differ for the audit to distinguish the cases.		apart the cases the evidence on offer tells apart.
+109	26	revise	“Cryptography seems to use all three” is too loose to explain the following contributions.	Present the three methods as particular ways of giving our friend more evidence.	So what works? I know three things, and cryptography seems to use all three.
+109	27	revise	“Gets past the cost” might imply the evidence itself changes what the run actually paid.	Leave the distinct counter values in the two boxes throughout the thought experiment.	Each gets past the window, not past the cost: the run that pressed the stamp paid
+109	28	retain	Each method needs some assumption about the source of the extra information.		either way. And each rests on trusting something.
+109	29	retain	Opening the actual box lets the reader inspect the counter directly.		You can be shown the whole state. Then there’s nothing to work out; you read
+109	30	retain	The inspected state has to belong to the run the friend is being asked about.		the count straight off. What you trust is that the state you were shown is the state
+109	31	retain	Identity of the box is a definite trust condition she can ask about.		there was.
+109	32	revise	“Promise” might mean a person’s word or a cryptographic commitment.	First give her a signal whose mark is reliably set precisely when the claim is true.	You can be shown a promise: the ordinary window plus one extra mark that’s set
+109	33	retain	Both directions of the mark’s condition matter for treating it as an answer.		when, and only when, the claim holds. Reading that mark works exactly when it
+109	34	retain	Who can set the mark is the material question, not how official the writing looks.		can’t be set falsely and is always set when it should be. What you trust is whoever
+109	35	revise	“Just another window” would be more memorable with a mark I can actually fake.	Let the narrator freely light a bulb whenever he pleases.	can set the mark. A mark anybody can set is just another window. Bruce Schneier
+109	36	retain	Schneier and Kelsey concern the protection of entries made before a machine was taken over.		and John Kelsey worked out how to make a log that an intruder who takes over
+109	37	revise	“Honest limit is the honest limit” repeats a verdict where the reader needs the date of the change.	Draw an imaginary line at the takeover time and compare the writing before and after.	the machine can’t quietly rewrite, and their honest limit is the honest limit here.
+109	38	retain	Protection of the earlier entries cannot guarantee truth of later entries.		It protects what was written before the break-in, and nothing after. Mihir Bellare
+109	39	revise	The name forward integrity benefits from the previously described compromise and two sides of the date.	Attribute the term to Bellare and Yee and explain the consequence for an agent’s first entry.	and Bennet Yee had already named that property forward integrity. Point it at an AI
+110	1	retain	The running title carries the observer’s question into the log example.		110   7 Looking through a window
+110	2	revise	“Agent” is treated as a familiar kind of writer.	Introduce a software agent as a program that takes actions for someone and keeps an account.	agent keeping its own log, and the line moves to the very start. An agent that writes
+110	3	revise	A false first entry need not mean somebody actually broke into the program.	Distinguish a false initial statement from altering an earlier truthful entry.	the wrong thing from its first step is past the break-in for the whole log. Laurent
+110	4	revise	“Exactly such” could say the recorder proves those first statements true.	Describe the cited system as tamper-evident and distinguish evidence of later change from evidence of truth.	Bindschaedler and two coauthors build exactly such tamper-evident trails for agents,
+110	5	retain	The preprint status and title tell the reader what sort of source this is.		in a preprint, and call it an Agent Flight Recorder.
+110	6	revise	“An answer that pins it down” says nothing about the actual question the friend is entitled to ask.	Ask a witness who saw the side whether a dent appeared.	Or you can ask. The outside party puts a question and gets an answer that pins it
+110	7	retain	An honest witness is an additional assumption for accepting a bare answer.		down. What you trust is the honesty of whoever answers, because a liar’s answer is
+110	8	revise	“Another shadow” repeats the cave metaphor without showing how to improve the exchange.	Ask what the checker can do if she lacks grounds to trust the witness.	another shadow. What if the person answering wants to fool you? A checker can
+110	9	retain	Choosing a fresh challenge after the other person has made a move changes what can be prepared.		choose a question after the other person commits to part of an answer. Someone who
+110	10	retain	Being able to answer one lucky question need not confer success against an unpredictable challenge.		can answer one lucky question may have very poor odds of answering a fresh one.
+110	11	retain	Goldwasser, Micali and Rackoff enter for proofs carried by question and answer.		Shafi Goldwasser, Silvio Micali and Charles Rackoff studied conversations of this
+110	12	retain	The zero-knowledge requirement is stronger than giving a checker grounds to accept.		kind in 1985. A zero-knowledge proof asks for something more. The checker gets
+110	13	retain	The checker’s view of the exchange matters for the claim about how much was disclosed.		grounds to accept a true claim while learning nothing extra from the conversation
+110	14	revise	Reproducing the view could sound like simply filming the secret holder.	Say the reproduction is possible given the true claim without knowing the secret.	that it couldn’t reproduce given the claim. Joseph Halpern, Yoram Moses and Mark
+110	15	retain	Halpern, Moses and Tuttle studied what the parties can learn in such exchanges.		Tuttle gave them an analysis in terms of knowledge. My asking, in this chapter, is
+110	16	retain	One prearranged question under a truthfulness assumption does not confer these guarantees.		one round with one fixed question, and nothing in it handles a liar. It’s a toy of the
+110	17	revise	Insisting on the toy’s lack of prestige feels defensive.	State the guarantee actually supplied by the simple clerk’s question and move to the cave.	real thing, and I’m not going to let the real thing’s reputation stand behind the toy.
+110	18	retain	The cave connection is an authorial discovery worth retaining with the presentation date.		The real thing even has a cave in it. In a paper presented in 1989 and printed in
+110	19	retain	The publication date differs from the meeting date and belongs with the title.		1990, “How to Explain Zero-Knowledge Protocols to Your Children,” Jean-Jacques
+110	20	retain	The two named families and Berson retain their credit for the teaching story.		Quisquater and Louis Guillou, with their families and Tom Berson, told it as Ali
+110	21	revise	“Ring of tunnel” wasn’t enough for me to follow the two people with certainty.	Draw a fork, two arms, one entrance and a door where the two arms meet at the back.	Baba’s cave: a ring of tunnel with a magic door at the back that opens only for a
+110	22	retain	The secret word lets its holder pass from one arm to the other.		secret word.
+110	23	retain	Peggy and Victor identify the two jobs and distinguish the adaptation from the original cast.		Call the one inside Peggy and the one outside Victor, the usual names; theirs
+110	24	retain	Victor has to be outside and unable to see which side Peggy took at the beginning.		were Ali Baba and a television crew. Peggy goes in down one side while Victor waits
+110	25	retain	Only after her path is chosen can Victor’s call constitute a fresh challenge.		outside; then Victor walks to the fork and shouts which side she should come out of.
+110	26	retain	Knowing the word permits either requested return route. Let the reader trace them.		If she knows the word, she always can. If she doesn’t, she gets away with it only
+110	27	retain	Without the word she can comply only when the call matches her own path.		when he happens to call the side she went in.
+110	28	revise	The coin must be fair for a half to follow.	Give Victor a fair toss after Peggy has gone in.	Play it with a coin for Victor’s shout. One round, a cheat gets through half the
+110	29	revise	“Twenty rounds” requires fresh independent calls.	State independence, halve twenty times, and give the exact one-in-1,048,576 chance.	time. Twenty rounds, about one time in a million.
+110	30	retain	Victor’s firsthand knowledge of when he chose matters to what he can infer.		And here’s the part that belongs in this chapter: Victor ends up convinced, but a
+110	31	revise	“Convinces nobody else” makes an unsupported claim about everybody’s reactions.	Ask a viewer how two actors could make the same film.	video of the whole thing convinces nobody else, because a staged run, where the
+110	32	retain	Advance agreement on calls gives a precise competing explanation for the observed successes.		two agreed beforehand which sides he’d call, makes exactly the same video. The
+110	33	retain	Same visible outcome, two different ways of getting it, ties the filmed demonstration to the chapter proof.		video is a window, and the real run and the fake one cast the same shadow.
+110	34	revise	“Promise-mark binding” runs together a trustworthy indicator and a choice fixed before a call.	Ask whether someone can fix an answer, keep it hidden, then show it can’t be changed.	What would it take to make that promise-mark binding for real, against somebody
+110	35	retain	Blum’s coin-over-the-telephone problem gives the question a historical setting.		who wants to cheat? Manuel Blum’s paper “Coin Flipping by Telephone,” presented
+110	36	retain	The former couple in different cities have a concrete reason to want a mutually checkable toss.		in 1981, is where I’d point. Alice and Bob have just divorced, they live in different
+110	37	retain	The car specifies the stakes while the absence of a trusted coin flipper explains the difficulty.		cities, and they want to flip a coin over the phone for who gets the car, with nobody
+110	38	retain	Bob receiving only Alice’s announcement is exactly the bare-report problem from earlier.		both trust to flip it. If Alice flips and announces, Bob has to take her word. If Bob
+110	39	retain	Having Bob call first gives Alice another way to choose what to announce.		calls first, Alice can lie about how it landed. Blum’s way out is for one side to commit
+110	40	retain	The early message must fix the choice and keep it hidden until disclosure.		first, sending something that fixes the choice without showing it, and open it after
+110	41	revise	Saying the guarantee isn’t a promise gives the reader no means of understanding the alternative.	Let the smaller multiplication show which inverse problem Blum’s security argument relies on.	the other side calls. What keeps that binding isn’t a promise. It’s a bet that a certain
+111	1	retain	What gets through is the section that will gather the chapter’s examples below.		7.14 What gets through   111
+111	2	retain	Seven times eleven giving 77 supplies an actual forward computation for factoring.		kind of big number is hard to factor. Multiply 7 by 11 and you get 77. Factoring asks
+111	3	retain	Recovering the factors is the reverse task, with the hardness assumption restricted to chosen large inputs.		you to go the other way. The bet concerns carefully chosen numbers enormously
+111	4	revise	“Binding is earned” can sound unconditional once a protocol has a name.	State the dependence on the hardness assumption in Blum’s setting.	bigger than 77. So in Blum’s protocol, binding is earned, on that condition. In this
+111	5	retain	The little paper box stipulates its trustworthy mark. It has not built a cryptographic commitment.		chapter it’s assumed. Anderson Nascimento, with Andreas Winter and Hideki Imai,
+111	6	retain	The researchers’ rate question belongs to a channel whose disturbances affect what arrives.		worked out how fast a noisy channel can carry promises like that, and then, with
+111	7	retain	Later work changes which participant can influence the disturbances during transmission.		Claude Crépeau and Rafael Dowsley, how that rate drops when the one promising
+111	8	retain	The changed rate depends on that ability to affect noise. Preserve both attribution and qualification.		can steer the noise.
+111	9	revise	“Verifiable computation” comes before a beginner knows which chore the verifier wants to avoid.	Ask a computer across town to do a lengthy calculation and send checkable working.	One more relative: verifiable computation. A box hands back its answer with
+111	10	retain	Being able to check the result without repeating the whole job is the relevant benefit.		a short proof that the answer is right, and a checker can verify the proof without
+111	11	retain	Pinocchio is the particular system built by Parno and colleagues. Introduce it after the task.		redoing the work. Bryan Parno and three coauthors built one and called it Pinocchio.
+111	12	retain	Proof-carrying data sends checkable assertions along with the data itself.		Proof-carrying data, from Alessandro Chiesa and Eran Tromer, passes proofs like
+111	13	revise	“Strongest way out” gives no criterion for ranking all the methods and may overstate the proof.	Ask which exact claim the evidence supports after the data passes through several hands.	that along a whole chain of parties who don’t trust each other. That’s the strongest
+111	14	retain	The provenance of an answer is a further claim beyond its correctness.		way out there is, and what it carries out is the claim. The history of which machine
+111	15	retain	Which computer did it, and when, need not be contained in a proof of the output.		ran it, and when, stays behind unless the proof is built to carry it.
+111	16	retain	Bringing the comparison back to the book’s stamp keeps the alternatives connected to the original question.		Now point all three back at a stamp kept in a machine’s own state. That stamp is
+111	17	retain	Reading a copy is a different observation from having access to the writer and its rules.		bits too. Hand somebody a copy of it with a note saying “it’s pressed,” and they’re
+111	18	retain	Printing “pressed” while doing nothing produces a note visually identical to a report of a press.		reading a window: the run that really pressed it and a box built to print that it did
+111	19	revise	“Was this earned?” is ambiguous about initial conditions and allowed writing rules.	Ask who could write the record and what had to occur for the mark to go up.	cast the same shadow. So keeping the record inside the machine answers “was this
+111	20	retain	Evidence about an event depends on the actual state observed and the rule that wrote it.		earned?” for whoever can see the machine’s state and trusts the step that wrote it.
+111	21	retain	Trust in the box is a specific question about a source once a claim travels outside.		For anybody else, it moves the question from “did it run?” to “do I trust the box that
+111	22	retain	The absence of a signature keeps the home-built stamp within the scope of the actual example.		says it ran?” The record here lives in one machine, with nobody’s signature on it.
+111	23	retain	The short end heading picks up a question whose meaning is now concrete.		7.14 What gets through
+111	24	retain	Both lids can agree with different sides. Restore the actual row of numbers.		Put the two boxes back under the camera. Their tops agree and their sides differ.
+111	25	retain	There are some questions the visible tiles can answer, including which digit is in the middle.		The photograph answers questions about the tiles, and to answer the stamp question
+111	26	revise	“Have to turn the camera” wrongly excludes another trusted signal of the dent.	Offer turning the box as one way to see the side with this camera.	you have to turn the camera far enough to see the side. The whole state was there
+111	27	retain	Turning the box changes what reaches the friend even when the dent stays just as it was.		all along. What changed was which part reached you.
+111	28	retain	More photographs can help if they add a new distinction. The limitation needs its same-observations condition.		Taking more photographs from the same spot only helps if something different
+111	29	retain	Two runs can give the same reading on each of their steps despite different hidden records.		eventually comes into view. When the two runs give the same picture at every step,
+111	30	revise	The return to Kalman is easy to lose after the long tour of names.	Recall the two cars reporting thirty and ask for their starting places.	a longer album keeps the same blind spot. That’s Kalman’s unobservable states over
+111	31	retain	The entire observation history can be uninformative about an initial difference.		a whole run.
+111	32	revise	“The famous kind of impossibility” assumes the reader already knows what gets called famous.	Hand the reader the whole program and ask a specific question about its behavior.	And none of this is the famous kind of impossibility. Take a question about the
+111	33	revise	“Missing answer” deserves a trial in which computation continues without finishing.	Ask if some input returns 42, and let a trial return something else or run forever.	answers a program gives, counting a missing answer when it runs forever. Changing
+111	34	retain	The property must be invariant under any change of instructions that preserves the input-to-answer behavior.		the spelling of the instructions while keeping all those answers must leave the
+111	35	retain	Henry Rice’s result is about the meaning of the program’s outputs, including nontermination.		answer to your question alone. Henry Rice proved in 1953 that if some programs
+111	36	revise	“Some ... pass ... some fail” is an abstract condition that I can check here.	Exhibit the constant-42 and constant-7 programs and apply the two requirements.	pass a question like that and some fail, no program can always decide which. That’s
+111	37	retain	A solver that always halts and gets the property right for all programs is the impossibility under discussion.		a deep fact about computing, and a later chapter takes it up. What this chapter
+111	38	revise	“Smaller and comes first” sounds like a ranking rather than a difference in the problem.	Put the whole program in Rice’s reader’s hands and put the two identical picture pairs on the friend’s desk.	shows is smaller and comes first: hand a reader one picture for two states that need
+112	1	retain	The header identifies the final sentences as the conclusion to the window chapter.		112   7 Looking through a window
+112	2	retain	The photograph problem strikes before computation starts. Even an unlimited calculation receives just the one input.		two answers, and it’s finished before any question of computing comes up. One
+112	3	retain	Requiring distinct answers on an identical input is the precise clash. Retain that reason.		input, two answers needed.
+112	4	retain	Returning to the two sheets recalls an experiment the reader has now performed.		Which leaves the question I’ve been pushing ahead of me since the two sheets
+112	5	revise	Seeing a dent now and seeing it made are different observations.	Give the friend a view of its down state before concluding she saw it rise.	in chapter zero. Fine: the stamp got pressed, it got paid for, and you can see it
+112	6	revise	“Pressed stamp” doesn't yet explain what had to precede the press.	Ask explicitly what the person with the stamp had to do to earn the mark.	through the right window. What does a pressed stamp actually tell you? Anybody
+112	7	retain	Anybody can put CHECKED on a whiteboard. The mundane act provides the next counterexample.		can write “CHECKED” on a whiteboard. What would make the stamp mean the list
+112	8	retain	What would make CHECKED evidence of an actual check is a direct question for the next chapter.		was checked? That’s the next chapter.
 113	1	pending			CHAPTER 8
 113	2	pending			Established
 113	3	pending			The last chapter ended at a whiteboard. Give a worker a whiteboard and a pen, and

@@ -26,6 +26,8 @@ When two accounts of an experiment disagree, give each observer an actual object
 
 Try to beat an example before it goes to print. If two photographs are supposed to be identical, look for a reflection, a different crop or a timestamp. Say what the friend actually receives. If a particular observation is supposed to leave two answers possible, make both objects that would produce it. A ball and a round tin can meet the same sheet in the same circle. Having that second object in hand gives the reader a reason for the limit.
 
+Keep the time of a question visible. With Moore's card box, “Which card did I start on?” and “Which card am I holding now?” can have different answers even after the same button press. Make the two possible starts, do the move from each, and see which question the lamp actually settles. For a claim covering every finite box, explain what shrinks each time the test is extended and why earlier successes survive.
+
 ## A decision for every line
 
 Use the fixed 611-page edition at commit `0cff0a61f391d6200d3b2c6305b6426f1da09616`, PDF SHA-256 `ca229fe3782d3d782a387a07057cb1e48379a056c391cb70e16be5c067a3a805`. The cover is page 1. Each row in `line-audit.tsv` quotes one nonblank line from the layout-preserving PDF extraction. Its page and line identify it even when the words repeat. Preserve that original wording as edits move the typeset lines. `visual-audit.tsv` records what the eye sees, including words baked into artwork, marks, panels and deliberately blank leaves. Add a separate entry for each image-only label as it is found.
