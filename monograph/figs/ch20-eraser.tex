@@ -1,4 +1,4 @@
-\begin{thfigure}{One eraser, fed three ways. On the even mix it produces no entropy, and on each input you already knew it produces k ln 2.}
+\begin{thfigure}{Keep the settings of the eraser fixed. Which trials go in the upper row? Where would the very same trials go if you sorted them by their starting bits?}
 \begin{tikzpicture}[x=1cm,y=1cm]
   % a card showing a bit.  \bitcard{x}{y}{turn}{what it shows}
   \def\bitcard#1#2#3#4{%
@@ -33,14 +33,14 @@
   \draw[th faint,dash pattern=on 2pt off 2pt] (0,2.42) -- (12.4,2.42);
   % ---------------- each input known ----------------
   \node[th caps,anchor=west] at (0,2.08) {each input known};
-  \node[th small,anchor=east] at (3.3,1.3) {a known 0};
+  \node[th small,anchor=east] at (3.3,1.3) {all start at 0};
   \bitcard{4.05}{1.3}{3}{0}
   \eraser{1.3}
   \node[th redlabel,anchor=west] at (9.85,1.3) {$k\ln 2$};
-  \node[th small,anchor=east] at (3.3,0.1) {a known 1};
+  \node[th small,anchor=east] at (3.3,0.1) {all start at 1};
   \bitcard{4.05}{0.1}{-3}{1}
   \eraser{0.1}
   \node[th redlabel,anchor=west] at (9.85,0.1) {$k\ln 2$};
-  \node[th label,align=center] at (6.2,-1.15) {The two known inputs average $k\ln 2$. That's the nothing the mix produced,\\plus $k\ln 2$ for not knowing which of the two it was.};
+  \node[th label,align=center] at (6.2,-1.15) {Average the two red entries. That's the production for the mix, zero,\\plus $k\ln 2$ from its initial uncertainty.};
 \end{tikzpicture}
 \end{thfigure}

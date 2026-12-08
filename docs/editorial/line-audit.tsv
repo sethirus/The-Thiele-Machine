@@ -7757,364 +7757,364 @@ page	line	decision	reading	revision	original
 248	6	retain	Include both sides and the outgoing motions, then distinguish nonzero energy.		outgoing paths. Away from zero energy the dots have a unique motion, and a patch
 248	7	retain	The area-preservation statement about neighboring motions needs more than the existence of an exceptional curve.		of them keeps its area. That last step takes a separate proof.
 248	8	revise	One dot alone cannot have its patch area tested.	Refer the reader to following a moving patch through the internal worked proof.	Follow one of those dots through the crossing on page 427.
-248	9	pending			20.5 Two meanings of reversible
-248	10	pending			Ladyman and his coauthors and Sagawa look like they disagree, but they don’t.
-248	11	pending			They use “reversible” for two different things.
-248	12	pending			Ladyman’s L-machines are devices, and a device counts as reversible only if it
-248	13	pending			produces no entropy on every input it’s fed, each one known. Their section 4 says
-248	14	pending			it: the L-machine is thermodynamically reversible if and only if every one of its
-248	15	pending			processes, one per input, produces no entropy. Sagawa’s reversible erasure is a
-248	16	pending			process on one given spread of inputs, with the device tuned to that spread. The
-248	17	pending			standard eraser is reversible in Sagawa’s sense and not in Ladyman’s: on an even
-248	18	pending			mix of 0 and 1 it produces no entropy, and on each known input it produces k ln 2.
-248	19	pending			One identity holds the two together. Take a fixed device that sends every input to
-248	20	pending			one output, and I mean one output exactly, the same physical state for every input,
-248	21	pending			not just the same reading. Take any spread of its inputs. Then the entropy produced
-248	22	pending			on each input known, averaged over the inputs, equals the entropy produced on
-248	23	pending			the spread, plus k times the Shannon entropy of the spread. Why does that hold?
-248	24	pending			The device is fixed, so the heat is the same average either way, and the output is
-248	25	pending			the same either way. The only difference is at the start. The spread’s own entropy
-248	26	pending			includes a term for not knowing which input it is, and each known input’s doesn’t.
-248	27	pending			Sagawa makes the first term on the right zero. Ladyman reads the left side, which is
-248	28	pending			then k times the spread’s entropy, more than zero. For the even mix of 0 and 1 that’s
-248	29	pending			k ln 2 on the left, and nothing plus k ln 2 on the right. If the device only lands every
-248	30	pending			input in the same well, on slightly different fine states, the equals sign turns into an
-248	31	pending			inequality, and the floor in the next paragraph has to be argued again from the fine
-248	32	pending			states.
-249	1	pending			20.6 Counting in bits   249
-249	2	pending			ONE SPREAD OF INPUTS                                                          ENTROPY PRODUCED
-249	3	pending			an even mix of 0 and 1    0 1                the eraser              0       none
-249	4	pending			EACH INPUT KNOWN
-249	5	pending			a known 0        0               the eraser              0       k ln 2
-249	6	pending			a known 1        1               the eraser              0       k ln 2
-249	7	pending			The two known inputs average k ln 2. That’s the nothing the mix produced,
-249	8	pending			plus k ln 2 for not knowing which of the two it was.
-249	9	pending			One eraser, fed three ways. On the even mix it produces no entropy, and on each input you already knew it
-249	10	pending			produces k ln 2.
-249	11	pending			That identity hands you a floor that doesn’t need anybody’s knowledge. Take
-249	12	pending			K inputs that a fixed device sends to the same output, and spread your chances
-249	13	pending			evenly over them. Same output means one state at the scale where nothing inside
-249	14	pending			the device still holds which of the K it was.
-249	15	pending			If instead the K land on K different fine states inside one well, the argument
-249	16	pending			about scales above says where the difference went: into a merge among the fine
-249	17	pending			states, out past the fence into the surroundings, or into fresh states that a memory
-249	18	pending			reset over and over can’t keep supplying. Here the identity comes in. The entropy
-249	19	pending			produced on each of the K known, averaged over them, equals what’s produced on
-249	20	pending			the even spread, plus k ln K. The second law makes what’s produced on the spread
-249	21	pending			zero or more. So the average is at least k ln K, and the worst of the K is at least the
-249	22	pending			average. On some one of them, then, the device produces at least k ln K of entropy,
-249	23	pending			and, when dissipated work is temperature times entropy produced, at least kT ln
-249	24	pending			K of dissipated work. With two inputs that’s kT ln 2 on one of them. Going slowly
-249	25	pending			doesn’t remove that. Using different controls for different known inputs changes the
-249	26	pending			device being compared; the bound is about one fixed device across them. So the
-249	27	pending			floor sits on the merging move, on its worst input, whatever anyone knows. That’s
-249	28	pending			the shape of the toll.
-249	29	pending			20.6 Counting in bits
-249	30	pending			There’s one more way to say all this, and I include it because it’s how physicists say
-249	31	pending			it, and because it says exactly when the heat floor is zero: when no two states you
-249	32	pending			might be in land on one.
-249	33	pending			Claude Shannon, in 1948, gave a number to how much you don’t know. If
-249	34	pending			something could be in any of n states and you’ve no idea which, your uncertainty
-250	1	pending			250   20 Heat
-250	2	pending			is log base two of n bits, the number of halvings from chapter three, and that’s the
-250	3	pending			most it can be for n states. Push your uncertainty through a step that forgets nothing
-250	4	pending			and it stays the same; through a step that merges two states you might have been in,
-250	5	pending			it drops.
-250	6	pending			Why does Shannon’s number share a name with the physicists’ entropy at all?
-250	7	pending			There’s a story. Shannon wanted to call it uncertainty, and the mathematician John
-250	8	pending			von Neumann told him to call it entropy instead, for two reasons: the same formula
-250	9	pending			already lived in physics under that name, and nobody really knows what entropy is,
-250	10	pending			so in an argument he’d always have the upper hand. It’s a great story. It comes from
-250	11	pending			Myron Tribus, who spent years tying information theory to thermodynamics, who
-250	12	pending			said Shannon told it to him, and who printed it with Edward McIrvine in Scientific
-250	13	pending			American in 1971. Then in 1982 an interviewer, Robert Price, asked Shannon about
-250	14	pending			it, and Shannon said he didn’t think von Neumann had told him any such thing. So
-250	15	pending			it’s a legend with one witness, and the person the witness quoted doesn’t remember
-250	16	pending			saying it. Ask me who said any given sentence in this book and you’d get a story
-250	17	pending			about as tangled. What doesn’t hang on the story: the two formulas really do have
-250	18	pending			the same shape, and it still takes Landauer’s assumption to turn a count of bits into
-250	19	pending			heat.
-250	20	pending			Here’s how the count works when the chances aren’t even. Give each state a
-250	21	pending			chance, all adding to one. Each state contributes its chance times the number of
-250	22	pending			halvings it would take to single it out, and you add those up. Try four equally likely
-250	23	pending			cards, A, B, C and D. Each has chance a quarter, and singling one out takes two
-250	24	pending			halvings, so each contributes a half, two bits in all. Now send A and B to a box
-250	25	pending			marked X, C to a box marked Y and D to a box marked Z. The boxes’ chances are a
-250	26	pending			half, a quarter, a quarter. X takes one halving to single out, Y and Z two each, so the
-250	27	pending			three contribute a half each, one and a half bits. Half a bit was lost on average. You
-250	28	pending			can see where. Half the time the box is X and leaves one question unanswered, A or
-250	29	pending			B? The other half of the time, Y or Z tells you the card exactly. An actual draw never
-250	30	pending			loses half a card; the half belongs to the average over many draws.
-251	1	pending			20.6 Counting in bits   251
-251	2	pending			A                   B                     C               D
-251	3	pending			one quarter        one quarter           one quarter      one quarter
-251	4	pending			X                               Y                Z
-251	5	pending			one half                      one quarter      one quarter
-251	6	pending			could have been A or B                 was C            was D
-251	7	pending			Half the time one question is left open; half the time the card is known.
-251	8	pending			On average, half a bit is lost.
-251	9	pending			A move that forgets nothing sends each state somewhere different, so the chances
-251	10	pending			get carried along one for one: nothing piles up, and the uncertainty is the same
-251	11	pending			number after as before. That’s why a price on bits lost can leave every reversible
-251	12	pending			move costing nothing, which is the shape the toll needs.
-251	13	pending			Now push uncertainty through a permanent raise. Say m states already read yes,
-251	14	pending			and the move turns k states that read no into yes. Before the move you might be in
-251	15	pending			any of the m + k states in play. After it, you’re in one of m. How much uncertainty
-251	16	pending			can m places hold? At most log base two of m, and only when the chance is spread
-251	17	pending			evenly. Here’s why that’s the most, in one line. The curve of the natural log never
-251	18	pending			rises above the straight line y minus one, and they touch only at one. For each place
-251	19	pending			with chance q, put y equal to the even share, 1 over m, divided by q. Then the line
-251	20	pending			says q times the log of that y is at most the even share minus q. Add over the places.
-251	21	pending			On the right the even shares total at most one and the q’s total one, so the right side
-251	22	pending			is at most zero. The left side totals the spread’s uncertainty minus log m. So the
-251	23	pending			uncertainty is at most log m, whatever the spread.
-252	1	pending			252   20 Heat
-252	2	pending			2                   the straight line, y minus one
-252	3	pending			1
-252	4	pending			the natural log of y
-252	5	pending			y
-252	6	pending			1                   2                  3
-252	7	pending			−1
-252	8	pending			they touch only at one
-252	9	pending			−2
-252	10	pending			The curve of the natural log never rises above the straight line y minus one, and the two touch only at one.
-252	11	pending			Try three equally likely starting cards and two landing places. Leave the first two
-252	12	pending			cards where they are and send the third to join the first. Ask me where I started after
-252	13	pending			you see where I landed. Two times out of three you’re looking at the double pile,
-252	14	pending			and it still leaves one fair yes-or-no question to ask. One time out of three you see
-252	15	pending			the lone card and you already know. The move lost two thirds of a bit on average.
-252	16	pending			Now use m landing places and m + k equally likely starts. Before the move there
-252	17	pending			were log2 (m + k ) bits. Afterwards there are at most log2 m. Subtract and the loss is
-252	18	pending			at least log2 ((m + k )/m). That’s one floor, and we can get it just by counting the
-252	19	pending			places.
-252	20	pending			For a second floor, look inside each pile. If s cards landed together, you see that
-252	21	pending			pile with chance s/(m + k ). Once there, you have log2 s bits’ worth of equally likely
-252	22	pending			starts to tell apart. Multiply those numbers. A pile of one contributes nothing. A
-252	23	pending			pile of two contributes 2/(m + k), exactly as it did with the three cards.
-252	24	pending			Each card after the first in any pile adds at least that much to the bound. The
-252	25	pending			arithmetic is s log2 s ≥ 2(s − 1) for positive whole s. At one and two the two
-252	26	pending			sides agree. At two or more, adding one card gives at least two more units in
-252	27	pending			the numerator. To see it without calculus, write the increase as log2 (s + 1) +
-252	28	pending			s log2 (1 + 1/s). The first term is at least one. The second is at least one too, because
-252	29	pending			multiplying s copies of 1 + 1/s gives at least 1 + s(1/s) = 2 just from choosing at
-252	30	pending			most one of the little fractions. We had m + k cards and at most m first places, so at
-252	31	pending			least k cards came after a first. The second floor is 2k/(m + k) bits.
-252	32	pending			Which floor would you use? With a thousand old yes-states and one newcomer
-252	33	pending			the first gives about 0.0014 bits and the second about 0.002. Send that one new-
-252	34	pending			comer to any old yes-state and you reach the second floor. The same construction
-253	1	pending			20.7 Where the floor comes from   253
-253	2	pending			works whenever k ≤ m by giving each newcomer a different partner. To reach
-253	3	pending			the first floor, leave each old yes-state where it is and send the same number of
-253	4	pending			newcomers to each. That’s possible whenever k is a multiple of m.
-253	5	pending			one newcomer,          a thousand states that already read yes, each staying where it is
-253	6	pending			reading no
-253	7	pending			BEFORE
-253	8	pending			AFTER
-253	9	pending			a pile of two             999 piles of one, which add nothing
-253	10	pending			You land in the pile of two with chance 2 in 1001, and then one bit is gone:
-253	11	pending			on average 2 over 1001 of a bit, about 0.002.
-253	12	pending			A thousand states already read yes and one newcomer joins them: one pile of two, and nothing else piles up.
-253	13	pending			And in the worst case it’s at least a full bit every time. A permanent raise makes
-253	14	pending			two arrows meet, by chapter two. Put half the chance on each of those two states,
-253	15	pending			and the move removes exactly one bit, however many states already read yes.
-253	16	pending			Here’s the assumption, stated the way I use it. Take a chosen physical memory
-253	17	pending			and its spread of inputs, in a heat bath at temperature T that starts apart from it.
-253	18	pending			A step that lowers the memory’s logical uncertainty by some number of bits hands
-253	19	pending			the bath at least kT ln 2 of heat per bit. That’s on average over that preparation; it
-253	20	pending			isn’t promised on every single run. It needs a physical model in which the logical
-253	21	pending			uncertainty has that meaning, and a table of arrows doesn’t supply one. And it’s for
-253	22	pending			a symmetric memory, whose two states are alike apart from their labels, as Landauer
-253	23	pending			assumed. For a memory whose states differ, the floor per logical bit changes, which
-253	24	pending			Owen Maroney worked out in 2009, and Gavrilov and Bechhoefer in 2016 measured
-253	25	pending			erasure work in a lopsided double well that came out below kT ln 2. Counted in
-253	26	pending			the memory’s physical uncertainty, in natural logs, the floor is still kT for each unit.
-253	27	pending			What changes is how much physical uncertainty one logical bit carries.
-253	28	pending			20.7 Where the floor comes from
-253	29	pending			That assumption can be taken apart. Grant three things about the world and the
-253	30	pending			floor follows from chances alone. First, the memory and what’s around it, taken
-253	31	pending			together, lose nothing. Second, what’s around it is a heat bath at a temperature
-253	32	pending			above zero. It starts out spread over its own states the way heat spreads anything
-253	33	pending			left alone, each state less likely the more energy it holds. Third, the bath starts apart
-254	1	pending			254   20 Heat
-254	2	pending			from the memory, holding nothing about which state the memory is in. And the
-254	3	pending			step works on the two of them and nothing else. Whatever runs it, call it the driver,
-254	4	pending			starts apart from the two of them taken together, holding nothing about the pair,
-254	5	pending			and ends every run exactly as it began. The argument, in this form, is David Reeb
-254	6	pending			and Michael Wolf’s, and they did it for quantum states. Its central equation was
-254	7	pending			already in a paper by Massimiliano Esposito and two coauthors, and derivations that
-254	8	pending			don’t lean on the second law go back to Kousuke Shizume and Barbara Piechocinska.
-254	9	pending			Plain chances are enough to see it, so that’s what I’ll use.
-254	10	pending			Start with the memory and the bath side by side. The bath holds nothing about
-254	11	pending			the memory, so your uncertainty about the pair is your uncertainty about the memory
-254	12	pending			plus your uncertainty about the bath. A step that loses nothing carries each chance
-254	13	pending			along to a landing spot of its own, so your uncertainty about the pair is the same
-254	14	pending			after. But after the step the two may be tied together, and then knowing one tells
-254	15	pending			you something about the other, so the pair holds at most the two counted separately.
-254	16	pending			Put those together: whatever uncertainty the memory lost, the bath gained at least
-254	17	pending			that much.
-254	18	pending			The first condition has a weaker form that does just as well. A step can lose
-254	19	pending			something, as long as it keeps the even spread, so that if the chance starts spread
-254	20	pending			evenly over every state, it’s still spread evenly after the step. Chapter twenty-one
-254	21	pending			works with steps like that. Every chance after such a step is an average of chances
-254	22	pending			before, and averaging only spreads things out, so your uncertainty about the pair
-254	23	pending			can’t go down, and the same conclusion follows. A driver that starts apart from the
-254	24	pending			pair and ends every run exactly as it began changes nothing here either. For each
-254	25	pending			way it starts, the step on the memory and the bath loses nothing, and the pair sees
-254	26	pending			the average of those steps, which keeps the even spread.
-254	27	pending			Now the bath. It gained at least the uncertainty the memory lost, so what does
-254	28	pending			that cost it? A bath that starts as spread out as its energy allows can only spread
-254	29	pending			further by taking in energy, and here’s the count behind that. Before the step, each
-254	30	pending			of the bath’s states has the chance heat gives it; call that g for the state. After the
-254	31	pending			step, call its chance p. Take the line from the last section, the curve of the log never
-254	32	pending			above y minus one, and put y equal to g over p for each state. Multiply by p and
-254	33	pending			add over the states. On the right, the p’s add to one and the g’s, counted where p
-254	34	pending			isn’t zero, add to at most one, so the total is at most zero. On the left is the bath’s
-254	35	pending			uncertainty after the step, plus the average, under p, of the log of g. For a heat
-254	36	pending			bath the log of g is minus the state’s energy over kT, less one number that’s the
-254	37	pending			same for every state. Do the same with g in place of p, where the line holds with
-254	38	pending			an equals sign because y is one everywhere, and subtract the two. What’s left says
-254	39	pending			the bath’s uncertainty went up by no more than the heat it took in, divided by kT.
-254	40	pending			The same line, with the two separate chances multiplied together where the bath’s
-255	1	pending			20.7 Where the floor comes from   255
-255	2	pending			heat chances went, proves the earlier claim too, that the pair holds at most the two
-255	3	pending			counted separately.
-255	4	pending			BEFORE                                                  AFTER
-255	5	pending			at least kT ln 2 of heat
-255	6	pending			for the bit, on average
-255	7	pending			a step on the
-255	8	pending			pair that
-255	9	pending			loses nothing
-255	10	pending			0 1                                                    0
-255	11	pending			the memory:    the bath: warm, and holding                            the bath gained at least
-255	12	pending			the memory: 0
-255	13	pending			0 or 1?      nothing about the memory                               what the memory lost
-255	14	pending			A memory beside a warm bath that holds nothing about it. If the pair loses nothing, what the memory
-255	15	pending			forgets the bath gains, and a warm bath gains it only by taking in heat.
-255	16	pending			So the heat handed to the bath is at least kT times the uncertainty the memory
-255	17	pending			lost, counted in natural logs: kT ln 2 for every bit, on average over the preparation.
-255	18	pending			That’s the floor. Under the three conditions it’s shown here for plain chances, on
-255	19	pending			finitely many states. For quantum states it’s Reeb and Wolf’s theorem, and the
-255	20	pending			same paper carries it over to quantum steps that keep the even spread. What this
-255	21	pending			page shows doesn’t reach states that vary smoothly, or a bath taken to the limit of
-255	22	pending			endlessly many states, or surroundings held together by their own gravity, which
-255	23	pending			have no spread that heat gives them to start from.
-255	24	pending			Each condition does work, and you can watch the floor fail without it. Without
-255	25	pending			the first, and without even its weaker form, a step can simply crowd the memory’s
-255	26	pending			two states into one, and nothing anywhere is owed. Without the second, the
-255	27	pending			surroundings needn’t take heat for the room. Joan Vaccaro and Stephen Barnett
-255	28	pending			showed that a bit can be erased into spins, tiny magnets that point up or down,
-255	29	pending			whose two states have the same energy, with the cost paid in their spin instead. The
-255	30	pending			simplest version of the idea is a swap. That’s my illustration, and it isn’t their setup.
-255	31	pending			Trade the memory with a spin you know points down, one whose two states have
-255	32	pending			the same energy. The memory ends down whatever it held, the spin now holds what
-255	33	pending			the memory held, and the spin’s energy is what it was. The room was paid, in a
-255	34	pending			blank spin. The energy wasn’t. And the temperature has to be above zero. A bath
-255	35	pending			with more of its chance in its higher-energy state than its lower one counts, formally,
-255	36	pending			as below zero, and there the inequality runs the other way.
-255	37	pending			Without the third, the bath may already hold the road. If one of its spins always
-255	38	pending			matches the memory, flipping the memory whenever that spin reads one resets it
-255	39	pending			for no heat at all. That’s chapter zero’s outside that already held the road. With
-255	40	pending			quantum ties it goes further, and Lídia del Rio and four coauthors showed the cost
-255	41	pending			can drop below zero, with work handed back. The driver needs the same care. It
-256	1	pending			256   20 Heat
-256	2	pending			has to start apart from the memory and the bath taken together, and two small
-256	3	pending			examples show why. Being apart from the memory alone isn’t enough. Give the bath
-256	4	pending			two states for every energy it has, and let the driver start as a copy of which state
-256	5	pending			the bath is in. Whenever the memory reads one, the driver moves the bath to the
-256	6	pending			other state of its pair and sets the memory to zero. On every state that can occur,
-256	7	pending			nothing lands two on one, the driver ends exactly as it began, the memory is reset,
-256	8	pending			and no energy moves. Being apart from each of them by itself isn’t enough either.
-256	9	pending			Let the memory be equally likely to read zero or one, give the bath a spin whose two
-256	10	pending			states have one energy, and let the driver start at one exactly when the memory and
-256	11	pending			the spin disagree. It holds nothing about the memory alone or the spin alone, and
-256	12	pending			flipping the memory whenever the driver and the spin disagree resets it for no heat.
-256	13	pending			W I T H O U T T H E S E C O N D C O N D I T I O N : N O H E AT B AT H
-256	14	pending			Trade the memory with a spin you know points down,
-256	15	pending			whose two states have the same energy.
-256	16	pending			if the memory held up                                            if the memory held down
-256	17	pending			memory spin
-256	18	pending			the spin now holds what the memory held
-256	19	pending			The memory ends down either way.
-256	20	pending			The room was paid, in a blank spin. The energy wasn’t.
-256	21	pending			W I T H O U T T H E T H I R D C O N D I T I O N : T H E B AT H D O E S N ’ T S TA RT A PA RT
-256	22	pending			One of the bath’s spins always matches the memory.
-256	23	pending			Flip the memory whenever that spin reads one.
-256	24	pending			if the memory read one                                             if the memory read zero
-256	25	pending			1         1                      0         1                         0       0                0      0
-256	26	pending			memory spin
-256	27	pending			the spin held it all along
-256	28	pending			The memory ends at zero either way, and no heat is handed over.
-256	29	pending			Two resets that owe no heat: a spin that’s no heat bath, and a bath spin that didn’t start apart.
-256	30	pending			One more thing falls out, and it’s chapter two’s chairs. A heat bath at a tempera-
-256	31	pending			ture above zero puts some chance on every one of its states, so it has no empty ones.
-256	32	pending			Say it has finitely many states. Settling a memory exactly, from both roads, needs a
-256	33	pending			fresh place outside for the second road, and a bath with no empty states has none
-256	34	pending			to give. A step that keeps the even spread can’t do it either, since it never leaves
-256	35	pending			fewer states with a chance than it found, as chapter twenty-three counts. Picture
-256	36	pending			the least likely starting state in one particular finite bath. Even that state has some
-257	1	pending			20.8 How big is that   257
-257	2	pending			chance. To drive the error as close to zero as you please, you need a choice of baths
-257	3	pending			or energy levels that lets that chance shrink. Reeb and Wolf have this too: closer
-257	4	pending			takes a bath with a wider spread of energies, and all the way takes a bath at zero
-257	5	pending			temperature, or endlessly many states with no chance on them. A real erasure into
-257	6	pending			a warm bath loses a little less than a full bit, so its floor sits a little under kT ln 2. In
-257	7	pending			the limit, the floor is kT ln 2.
-257	8	pending			So here’s where the named assumption stands. Under those three conditions it
-257	9	pending			isn’t one; it’s shown, for whatever uncertainty the memory actually loses. What’s
-257	10	pending			still assumed, whenever I say a device owes heat, is that the device meets all three.
-257	11	pending			Norton pushes on one step in particular. Treating your uncertainty about which state
-257	12	pending			a memory is in as the memory’s entropy is what Norton, in “The Simply Uninformed
-257	13	pending			Thermodynamics of Erasure,” calls the fallacy, and the first step above does exactly
-257	14	pending			that. So the argument moves his objection onto that one step. It doesn’t answer it.
-257	15	pending			And it sits on the sound horn, by Norton’s own count. Derivations that don’t invoke
-257	16	pending			the second law outright, he wrote in “Eaters of the Lotus,” “still fall squarely within
-257	17	pending			the sound horn since they all assume that the systems examined exhibit canonical
-257	18	pending			thermal behavior.” A bath that starts the way heat spreads it is that kind of system.
-257	19	pending			20.8 How big is that
-257	20	pending			Take the case where one state flips in beside one that was already yes. The floor
-257	21	pending			is kT ln 2, in the limit where the erasure is complete. At room temperature, about
-257	22	pending			300 kelvin, that’s roughly three zeptojoules: three thousandths of a billionth of a
-257	23	pending			billionth of a joule. That’s the biggest floor a one-state raise gets from the even
-257	24	pending			spread. With one newcomer the floor shrinks as more states already read yes,
-257	25	pending			because the squeeze gets thinner: with a thousand of them it’s 2 ln 2 over 1001 of
-257	26	pending			kT, about a seven-hundred-and-twentieth, some five hundred times less than the
-257	27	pending			case of two.
-257	28	pending			So for the even spread, one unit of cost isn’t one halving. It’s one halving exactly
-257	29	pending			when the squeeze is two. For any thinner squeeze the physics asks for less, and
-257	30	pending			the toll still charges a whole unit, because the cost comes in whole numbers. Read
-257	31	pending			the move the way chapter three’s halving rule reads it, at the worst over what the
-257	32	pending			machine might be holding, and it’s at least a full bit every time. So the gap between
-257	33	pending			the unit and the bits is a fact about the even spread.
-257	34	pending			For comparison, a tally of the limits of ordinary chips by Anson Ho and two
-257	35	pending			coauthors puts switching a single gate at a hundred attojoules at the low end, over
-257	36	pending			thirty thousand times this floor. The point of the number isn’t that a permanent raise
-257	37	pending			is expensive. It’s that, on the assumption, it isn’t zero.
-257	38	pending			The same logarithm turns up in a different physical question, and I want to keep
-257	39	pending			the two apart. Yûto Murashita, Ken Funo and Masahito Ueda studied processes
-258	1	pending			258   20 Heat
-258	2	pending			that, run in reverse, have some histories with no forward partner at all, which they
-258	3	pending			call absolute irreversibility. Their bound on average entropy produced picks up the
-258	4	pending			logarithm of one over the share that’s left. Their example is gas that starts in one
-258	5	pending			part of a box split into two, the parts in the ratio l to 1 minus l, and spreads out
-258	6	pending			through the whole box; the logarithm is of one over l. (Take l to be a tenth and
-258	7	pending			you get the logarithm of ten; that number is my illustration, not theirs.) Make l the
-258	8	pending			old yes-states’ share of the pile, and out comes the same logarithm as the squeeze.
-258	9	pending			That’s a match of numbers. The processes behind them don’t match. My arrows
-258	10	pending			don’t say what the reverse experiment is or how likely its histories are, so they don’t
-258	11	pending			determine that share. Gonzalo Manzano and three coauthors, David Wolpert among
-258	12	pending			them, studied questions like that for computations with one-way steps and random
-258	13	pending			stopping times. Their physical assumptions are on top of my counting.
-258	14	pending			The even spread is the easy case, and it’s fair to worry that the heat depends
-258	15	pending			on picking it. It doesn’t. Take any spread that gives a real chance to the state that
-258	16	pending			flips and to every yes-state. After the move, they all land among the yes-states, and
-258	17	pending			there’s one more of them than there are yes-states, so two of them with real chances
-258	18	pending			land together. Count bits state by state: each state carries its chance to where it
-258	19	pending			lands and finds whatever else landed there, and its share of the loss is how much
-258	20	pending			more crowded its landing spot is than what it brought. Nobody’s spot holds less than
-258	21	pending			they brought, so every share is zero or more, and the two that landed together each
-258	22	pending			find a spot holding more than they brought, so their shares are more than zero. A
-258	23	pending			positive number of bits, handed to a heat bath at a positive temperature, is positive
-258	24	pending			heat.
+248	9	retain	The heading prepares us for two different tests both called reversible.		20.5 Two meanings of reversible
+248	10	revise	Look like they disagree presumes the reader can remember both statements.	Give them two lines to put in their own notebook.	Ladyman and his coauthors and Sagawa look like they disagree, but they don’t.
+248	11	retain	Resolve the tension by specifying what the same word applies to in each test.		They use “reversible” for two different things.
+248	12	retain	For Ladyman the subject is a fixed device across all its possible inputs.		Ladyman’s L-machines are devices, and a device counts as reversible only if it
+248	13	revise	Each one known can sound like paying for awareness.	Sort the actual trials according to which bit was supplied.	produces no entropy on every input it’s fed, each one known. Their section 4 says
+248	14	retain	Section 4 states a condition on every input process.		it: the L-machine is thermodynamically reversible if and only if every one of its
+248	15	retain	Zero entropy production per such process is stronger than a statement about a mixture.		processes, one per input, produces no entropy. Sagawa’s reversible erasure is a
+248	16	retain	The spread and the tuning of Sagawa's process are specified.		process on one given spread of inputs, with the device tuned to that spread. The
+248	17	revise	Standard eraser requires a symmetric ideal experiment and no change of settings.	Give both accounts the same symmetric slow-limit device.	standard eraser is reversible in Sagawa’s sense and not in Ladyman’s: on an even
+248	18	retain	Keep the zero on the mixture and k ln 2 on each individual bit in that example.		mix of 0 and 1 it produces no entropy, and on each known input it produces k ln 2.
+248	19	revise	One identity before either pile is visible makes the reconciliation dense.	First draw the two piles formed from a long run of equal numbers of zeros and ones.	One identity holds the two together. Take a fixed device that sends every input to
+248	20	retain	The final state must be identical in the actual device across all these inputs.		one output, and I mean one output exactly, the same physical state for every input,
+248	21	retain	Sharing a label alone doesn't suffice for the identity.		not just the same reading. Take any spread of its inputs. Then the entropy produced
+248	22	retain	State the individual-input mean and the mixture production as two different totals.		on each input known, averaged over the inputs, equals the entropy produced on
+248	23	revise	Plus k times Shannon entropy must specify the logarithm convention.	Give H in natural-log units, then work the fair pair.	the spread, plus k times the Shannon entropy of the spread. Why does that hold?
+248	24	retain	Splitting the same trials into piles doesn't change the heat transferred on any trial.		The device is fixed, so the heat is the same average either way, and the output is
+248	25	retain	An exactly identical output leaves the starting term as the only difference.		the same either way. The only difference is at the start. The spread’s own entropy
+248	26	retain	The spread has uncertainty over the distinct starting preparations.		includes a term for not knowing which input it is, and each known input’s doesn’t.
+248	27	revise	Sagawa makes the first term zero sounds true for every realization of a device.	Take the ideal reversible limit for the chosen mixture in the example.	Sagawa makes the first term on the right zero. Ladyman reads the left side, which is
+248	28	retain	Ladyman's test concerns the individual-input values whose mean we have computed.		then k times the spread’s entropy, more than zero. For the even mix of 0 and 1 that’s
+248	29	retain	The balanced-input numerical example checks the signs.		k ln 2 on the left, and nothing plus k ln 2 on the right. If the device only lands every
+248	30	retain	Output states distinguishable inside one well break the common-output assumption.		input in the same well, on slightly different fine states, the equals sign turns into an
+248	31	revise	An inequality by itself gives no sense why the bound weakens.	Point to scratches keeping some input information in the final device.	inequality, and the floor in the next paragraph has to be argued again from the fine
+248	32	retain	The worst-case floor must then be justified at the finer scale before using it.		states.
+249	1	retain	The running header refers to the following counting-in-bits section beginning below.		20.6 Counting in bits   249
+249	2	retain	The two column headings identify which inputs we prepared and what total is being counted.		ONE SPREAD OF INPUTS                                                          ENTROPY PRODUCED
+249	3	retain	The upper row sends both equally likely starting cards through one eraser to zero and has zero entropy production.		an even mix of 0 and 1    0 1                the eraser              0       none
+249	4	retain	The lower group asks about each individual input preparation.		EACH INPUT KNOWN
+249	5	retain	The known-zero row ends at zero but has the stated positive total entropy production.		a known 0        0               the eraser              0       k ln 2
+249	6	retain	The known-one row ends at that same reset state with the same production in this symmetric example.		a known 1        1               the eraser              0       k ln 2
+249	7	revise	The two inputs average the entropy sounds like averaging the bit values themselves.	Say which two entries to average and which line shows the mixture production.	The two known inputs average k ln 2. That’s the nothing the mix produced,
+249	8	revise	For not knowing can make the difference look like a charge for someone's ignorance.	Refer to the uncertainty present in the mixed preparation.	plus k ln 2 for not knowing which of the two it was.
+249	9	revise	You already knew it echoes the ambiguity about personal beliefs in the caption.	Ask what is fixed when the very same trials are sorted by starting bit.	One eraser, fed three ways. On the even mix it produces no entropy, and on each input you already knew it
+249	10	retain	The unit of entropy production on the known inputs is k times the natural logarithm of two.		produces k ln 2.
+249	11	revise	Doesn't need anybody's knowledge sounds mysterious after a picture about knowing.	Prepare K equally likely distinguishable inputs for the same device.	That identity hands you a floor that doesn’t need anybody’s knowledge. Take
+249	12	retain	K distinct inputs with the same complete reset output is the condition on the device.		K inputs that a fixed device sends to the same output, and spread your chances
+249	13	retain	An even input spread is chosen to get the worst-input bound.		evenly over them. Same output means one state at the scale where nothing inside
+249	14	retain	The ideal output retains no record of which input among the K was supplied.		the device still holds which of the K it was.
+249	15	retain	Different fine outcomes carrying a common reading are a separate case.		If instead the K land on K different fine states inside one well, the argument
+249	16	revise	The scale alternatives do not make the exact reset identity true for merely coarsened outputs.	Inspect the device for surviving information before applying the identity.	about scales above says where the difference went: into a merge among the fine
+249	17	retain	Leaving the prepared subsystem or storing elsewhere can account for the missing difference.		states, out past the fence into the surroundings, or into fresh states that a memory
+249	18	revise	Here the identity comes in must return explicitly to exactly equal outputs.	Start a new paragraph stating the full reset condition.	reset over and over can’t keep supplying. Here the identity comes in. The entropy
+249	19	retain	The left side is the average of the entropy productions on the separate input preparations.		produced on each of the K known, averaged over them, equals what’s produced on
+249	20	retain	The right side includes k ln K over the mixture because all K were equally likely.		the even spread, plus k ln K. The second law makes what’s produced on the spread
+249	21	retain	Nonnegative mixture production bounds that known-input mean from below.		zero or more. So the average is at least k ln K, and the worst of the K is at least the
+249	22	retain	At least one individual production is at least the average by an elementary count.		average. On some one of them, then, the device produces at least k ln K of entropy,
+249	23	retain	Converting entropy production to dissipated work needs the stated physical relation.		and, when dissipated work is temperature times entropy produced, at least kT ln
+249	24	retain	For two inputs the worst-input lower bound becomes kT ln 2 of dissipated work.		K of dissipated work. With two inputs that’s kT ln 2 on one of them. Going slowly
+249	25	retain	Slowing the device cannot evade a bound derived for that same fixed device.		doesn’t remove that. Using different controls for different known inputs changes the
+249	26	retain	Allowing input-dependent controls changes the device being compared.		device being compared; the bound is about one fixed device across them. So the
+249	27	revise	Whatever anyone knows can obscure why sorting on the input did not pay a physical fee.	Emphasize one fixed instruction required to handle all of those starts.	floor sits on the merging move, on its worst input, whatever anyone knows. That’s
+249	28	retain	The structural toll concerns the worst possibility a move is required to accommodate.		the shape of the toll.
+249	29	retain	Counting in bits signals the change from entropy produced to an information measure.		20.6 Counting in bits
+249	30	revise	How physicists say doesn't give readers a reason to use the unit.	Ask two yes-or-no questions about one of four cards.	There’s one more way to say all this, and I include it because it’s how physicists say
+249	31	revise	When the heat floor is zero requires the physical assumptions; establish the mathematical loss first.	Work from distinguishable positive-chance inputs and state the thermal conditions later.	it, and because it says exactly when the heat floor is zero: when no two states you
+249	32	retain	Only a pair that actually can occur can contribute to the loss calculation.		might be in land on one.
+249	33	retain	Introduce Shannon and 1948 for the particular uncertainty measure he gave.		Claude Shannon, in 1948, gave a number to how much you don’t know. If
+249	34	revise	No idea which does not by itself impose equal probabilities.	Explicitly shuffle equally likely cards before using the logarithm of their number.	something could be in any of n states and you’ve no idea which, your uncertainty
+250	1	retain	The running header carries the uncertainty calculation into the heat chapter.		250   20 Heat
+250	2	revise	The number of halvings is exact on a fair power-of-two example; general n needn't be halved an integer number of times.	Show four and eight first and define the logarithm as an exponent.	is log base two of n bits, the number of halvings from chapter three, and that’s the
+250	3	retain	The upper bound for n distinct outcomes needs its later proof.		most it can be for n states. Push your uncertainty through a step that forgets nothing
+250	4	retain	One-to-one relabeling of possible inputs carries their probabilities unchanged.		and it stays the same; through a step that merges two states you might have been in,
+250	5	retain	A deterministic merge of two positive-chance inputs strictly reduces uncertainty.		it drops.
+250	6	retain	The shared name entropy gives the reader a historical question about two formulas.		Why does Shannon’s number share a name with the physicists’ entropy at all?
+250	7	revise	Say who told the story before attributing an unverified conversation.	Introduce Tribus and his 1971 account at the start.	There’s a story. Shannon wanted to call it uncertainty, and the mathematician John
+250	8	retain	Keep the suggestion attributed to von Neumann as indirect testimony.		von Neumann told him to call it entropy instead, for two reasons: the same formula
+250	9	retain	The existence of the related physics formula is one reported reason.		already lived in physics under that name, and nobody really knows what entropy is,
+250	10	retain	The other reason is the memorable joke about winning an argument.		so in an argument he’d always have the upper hand. It’s a great story. It comes from
+250	11	retain	Tribus's work connecting information and thermodynamics grounds his interest.		Myron Tribus, who spent years tying information theory to thermodynamics, who
+250	12	retain	Retain his statement of the source and McIrvine's jointly published account.		said Shannon told it to him, and who printed it with Edward McIrvine in Scientific
+250	13	retain	Both publication and interview dates belong in the chain of testimony.		American in 1971. Then in 1982 an interviewer, Robert Price, asked Shannon about
+250	14	retain	Shannon's disagreement with the report is an essential qualification.		it, and Shannon said he didn’t think von Neumann had told him any such thing. So
+250	15	revise	Legend with one witness can imply Tribus heard von Neumann speak.	Specify that Tribus reported what he recalled hearing from Shannon.	it’s a legend with one witness, and the person the witness quoted doesn’t remember
+250	16	revise	The narrator's own remembered sentences should not decide which report is right.	Let him say what provenance he can and cannot establish.	saying it. Ask me who said any given sentence in this book and you’d get a story
+250	17	retain	The mathematical resemblance survives the historical disagreement.		about as tangled. What doesn’t hang on the story: the two formulas really do have
+250	18	retain	Turning the uncertainty into a heat bound still needs the stated physical assumptions.		the same shape, and it still takes Landauer’s assumption to turn a count of bits into
+250	19	retain	Heat is the separate quantity at issue, finishing that distinction.		heat.
+250	20	retain	Each possible state gets a probability from the preparation.		Here’s how the count works when the chances aren’t even. Give each state a
+250	21	retain	The probabilities sum to one and weight the information on individual outcomes.		chance, all adding to one. Each state contributes its chance times the number of
+250	22	revise	Number of halvings could be mistaken for a literal integer count on every draw.	Define log base two of the reciprocal probability, allowing fractional values.	halvings it would take to single it out, and you add those up. Try four equally likely
+250	23	retain	Four labeled cards with quarter probabilities allow a complete numerical check.		cards, A, B, C and D. Each has chance a quarter, and singling one out takes two
+250	24	retain	Each of the four quarter-chance contributions is one half bit.		halvings, so each contributes a half, two bits in all. Now send A and B to a box
+250	25	retain	Mapping the two first cards to X and the others to Y and Z gives the required new distribution.		marked X, C to a box marked Y and D to a box marked Z. The boxes’ chances are a
+250	26	retain	The destination probabilities can be read straight off the two red and two black arrows.		half, a quarter, a quarter. X takes one halving to single out, Y and Z two each, so the
+250	27	retain	Three half-bit contributions make one and a half bits after the move.		three contribute a half each, one and a half bits. Half a bit was lost on average. You
+250	28	retain	Receiving X is the only case in which the original input is still ambiguous.		can see where. Half the time the box is X and leaves one question unanswered, A or
+250	29	retain	Y and Z each tell the reader the drawn card uniquely.		B? The other half of the time, Y or Z tells you the card exactly. An actual draw never
+250	30	retain	The half bit is an average over trials with no fractional card in any trial.		loses half a card; the half belongs to the average over many draws.
+251	1	retain	The heading keeps the units visible above the card diagram.		20.6 Counting in bits   251
+251	2	retain	A through D label four distinct starting cards.		A                   B                     C               D
+251	3	retain	The repeated one-quarter labels assign equal chances to all four starts.		one quarter        one quarter           one quarter      one quarter
+251	4	retain	X, Y and Z identify destinations rather than new cards drawn independently.		X                               Y                Z
+251	5	retain	The two incoming arrows give X half the mass; Y and Z each keep a quarter.		one half                      one quarter      one quarter
+251	6	retain	Only the first box leaves a question about the original letter open.		could have been A or B                 was C            was D
+251	7	retain	Half the paths give the double pile, half one of the two singletons.		Half the time one question is left open; half the time the card is known.
+251	8	revise	The caption supplies the average already given in the plate.	Ask which box leaves the reader with another question and how often that happens.	On average, half a bit is lost.
+251	9	retain	If every input has a different destination then no box has multiple candidates.		A move that forgets nothing sends each state somewhere different, so the chances
+251	10	retain	Carrying probabilities one-to-one preserves their contributions to uncertainty.		get carried along one for one: nothing piles up, and the uncertainty is the same
+251	11	retain	Loss zero on reversible moves follows from the finer deterministic count.		number after as before. That’s why a price on bits lost can leave every reversible
+251	12	retain	The connection to the structural toll should follow rather than precede that reason.		move costing nothing, which is the shape the toll needs.
+251	13	retain	Use m as a count of old yes positions and k to count incoming no positions.		Now push uncertainty through a permanent raise. Say m states already read yes,
+251	14	retain	Every one of those extra inputs goes to a yes position under the update.		and the move turns k states that read no into yes. Before the move you might be in
+251	15	retain	Exactly m+k equally likely starts are compared with at most m possible finishes.		any of the m + k states in play. After it, you’re in one of m. How much uncertainty
+251	16	retain	An even distribution over all m finishes is the candidate largest uncertainty.		can m places hold? At most log base two of m, and only when the chance is spread
+251	17	revise	In one line undersells a proof requiring several substitutions.	Put the graph inequality on the page before inserting probabilities.	evenly. Here’s why that’s the most, in one line. The curve of the natural log never
+251	18	retain	The natural logarithm meets y minus one only at one and lies below elsewhere.		rises above the straight line y minus one, and they touch only at one. For each place
+251	19	revise	Some destinations can have zero chance, so dividing by q needs a restriction.	Sum only over occupied outputs with positive chance.	with chance q, put y equal to the even share, 1 over m, divided by q. Then the line
+251	20	retain	Multiplication by the positive q preserves the inequality sign.		says q times the log of that y is at most the even share minus q. Add over the places.
+251	21	retain	The occupied even shares total at most one and the actual chances total exactly one.		On the right the even shares total at most one and the q’s total one, so the right side
+251	22	retain	The resulting comparison bounds the natural-log entropy relative to ln m.		is at most zero. The left side totals the spread’s uncertainty minus log m. So the
+251	23	revise	Use the same logarithm base before concluding the comparison in bits.	Divide the natural-log result by positive ln 2 and explain when equality holds.	uncertainty is at most log m, whatever the spread.
+252	1	retain	The running header leaves the graph with the proof about the heat bound.		252   20 Heat
+252	2	retain	The upper tick 2 and the straight-line label are visibly separate elements.		2                   the straight line, y minus one
+252	3	retain	The vertical tick 1 is one unit above the crossing level.		1
+252	4	retain	The lower curve is explicitly the natural logarithm of y.		the natural log of y
+252	5	retain	The horizontal axis is labeled y, the positive argument of the logarithm.		y
+252	6	retain	The marks 1, 2, 3 show where we compare the two heights.		1                   2                  3
+252	7	retain	The negative-one vertical tick is below the common point.		−1
+252	8	retain	The red leader ends exactly where the two y-values agree.		they touch only at one
+252	9	retain	The minus-two tick gives scale to the rapidly falling logarithm near zero.		−2
+252	10	revise	The caption simply repeats the assertion used in the proof.	Ask the reader to trace both curves outwards from their single shared point.	The curve of the natural log never rises above the straight line y minus one, and the two touch only at one.
+252	11	retain	Three equally likely cards give an easier first loss calculation.		Try three equally likely starting cards and two landing places. Leave the first two
+252	12	retain	The newcomer goes to the first old position, with the other old position fixed.		cards where they are and send the third to join the first. Ask me where I started after
+252	13	retain	Two of three possible starts lead to the double pile.		you see where I landed. Two times out of three you’re looking at the double pile,
+252	14	retain	One fair question remains there and none remains on the singleton.		and it still leaves one fair yes-or-no question to ask. One time out of three you see
+252	15	retain	The average over the three equally weighted trials is two thirds of a bit.		the lone card and you already know. The move lost two thirds of a bit on average.
+252	16	retain	The general comparison again needs equal probabilities for all m+k starts.		Now use m landing places and m + k equally likely starts. Before the move there
+252	17	retain	Use the maximum attainable output uncertainty when bounding loss from below.		were log2 (m + k ) bits. Afterwards there are at most log2 m. Subtract and the loss is
+252	18	retain	Subtracting the logarithms gives the logarithm of their ratio.		at least log2 ((m + k )/m). That’s one floor, and we can get it just by counting the
+252	19	retain	The first lower bound uses just the number of available places.		places.
+252	20	retain	A second count can exploit actual pile sizes rather than total room.		For a second floor, look inside each pile. If s cards landed together, you see that
+252	21	retain	Chance s over total and the uncertainty within a reached pile play different roles.		pile with chance s/(m + k ). Once there, you have log2 s bits’ worth of equally likely
+252	22	retain	The contribution is a weighted uncertainty and vanishes for a pile of one.		starts to tell apart. Multiply those numbers. A pile of one contributes nothing. A
+252	23	retain	A two-card pile contributes exactly two divided by m+k.		pile of two contributes 2/(m + k), exactly as it did with the three cards.
+252	24	retain	The next claim is per card after a first in each pile.		Each card after the first in any pile adds at least that much to the bound. The
+252	25	retain	The proposed inequality applies only to positive whole pile sizes.		arithmetic is s log2 s ≥ 2(s − 1) for positive whole s. At one and two the two
+252	26	retain	Substitution of sizes one and two verifies the initial equality cases.		sides agree. At two or more, adding one card gives at least two more units in
+252	27	retain	We need the increase of the numerator for the move from s to s+1.		the numerator. To see it without calculus, write the increase as log2 (s + 1) +
+252	28	revise	The bare expression omits how the difference of successive numerators was formed.	Print both large terms and the equivalent pair of logarithms on their own line.	s log2 (1 + 1/s). The first term is at least one. The second is at least one too, because
+252	29	retain	The product argument shows why the second term is at least one.		multiplying s copies of 1 + 1/s gives at least 1 + s(1/s) = 2 just from choosing at
+252	30	revise	Choosing at most one little fraction needs an actual expansion count.	Choose all ones, then one fraction from each possible factor and count the s choices.	most one of the little fractions. We had m + k cards and at most m first places, so at
+252	31	retain	At most m occupied piles give at least k cards beyond the firsts.		least k cards came after a first. The second floor is 2k/(m + k) bits.
+252	32	retain	The probability denominator turns the numerator into a lower bound in bits.		Which floor would you use? With a thousand old yes-states and one newcomer
+252	33	retain	Both approximations use a thousand old yes positions and one incoming card.		the first gives about 0.0014 bits and the second about 0.002. Send that one new-
+252	34	retain	Splitting newcomer across the line in print is harmless but the example earns an explicit exact value as well.		comer to any old yes-state and you reach the second floor. The same construction
+253	1	retain	The running title anticipates the next subsection below the thermal comparison.		20.7 Where the floor comes from   253
+253	2	retain	Distinct old partners for each newcomer require k no larger than m.		works whenever k ≤ m by giving each newcomer a different partner. To reach
+253	3	retain	Equal-sized occupied piles are required to meet the first bound.		the first floor, leave each old yes-state where it is and send the same number of
+253	4	retain	When k is a multiple of m we can actually distribute exactly that many newcomers evenly.		newcomers to each. That’s possible whenever k is a multiple of m.
+253	5	retain	The left label names the incoming no and the right label covers the thousand fixed yes starts.		one newcomer,          a thousand states that already read yes, each staying where it is
+253	6	retain	Reading no distinguishes the newcomer's initial condition.		reading no
+253	7	retain	Before is the row of possible starting positions.		BEFORE
+253	8	retain	After contains the destinations once all arrows are followed.		AFTER
+253	9	retain	The red double pile and the 999 singletons account for all 1001 starts.		a pile of two             999 piles of one, which add nothing
+253	10	retain	The chance of observing the double pile is two out of 1001 and it leaves one bit.		You land in the pile of two with chance 2 in 1001, and then one bit is gone:
+253	11	retain	The exact average and its approximation agree.		on average 2 over 1001 of a bit, about 0.002.
+253	12	revise	The caption repeats the pile count already written beneath the figure.	Ask which two starts could be hidden when you see the red destination.	A thousand states already read yes and one newcomer joins them: one pile of two, and nothing else piles up.
+253	13	revise	Worst case every time can sound like a bound for any preparation.	Deliberately choose a new input distribution supported on one merging pair.	And in the worst case it’s at least a full bit every time. A permanent raise makes
+253	14	retain	The finite-machine result forces at least one merging pair on the update.		two arrows meet, by chapter two. Put half the chance on each of those two states,
+253	15	retain	With half the probability on each of those two states a single common finish removes one bit.		and the move removes exactly one bit, however many states already read yes.
+253	16	retain	Identify the step at which the physical assumption about heat enters.		Here’s the assumption, stated the way I use it. Take a chosen physical memory
+253	17	revise	Starts apart means initial independence and equilibrium at an absolute temperature.	Put both conditions in the thermal setup.	and its spread of inputs, in a heat bath at temperature T that starts apart from it.
+253	18	retain	Specify exactly whose uncertainty is reduced and by how many bits.		A step that lowers the memory’s logical uncertainty by some number of bits hands
+253	19	revise	The symbol k changes meaning from the newcomer count to Boltzmann's constant.	Point out that change next to the thermal unit.	the bath at least kT ln 2 of heat per bit. That’s on average over that preparation; it
+253	20	retain	The thermal lower bound is over preparations and trials in the stated model.		isn’t promised on every single run. It needs a physical model in which the logical
+253	21	retain	A bare arrow table cannot establish that a physical memory fulfills these conditions.		uncertainty has that meaning, and a table of arrows doesn’t supply one. And it’s for
+253	22	retain	Symmetric alternatives must represent comparable physical regions besides having different labels.		a symmetric memory, whose two states are alike apart from their labels, as Landauer
+253	23	retain	Asymmetric alternatives can change the cost per lost logical bit.		assumed. For a memory whose states differ, the floor per logical bit changes, which
+253	24	retain	Credit Maroney for the analysis and Gavrilov and Bechhoefer for their subsequent experiment.		Owen Maroney worked out in 2009, and Gavrilov and Bechhoefer in 2016 measured
+253	25	retain	The asymmetric trap experiment measured work, which needs distinguishing from heat.		erasure work in a lopsided double well that came out below kT ln 2. Counted in
+253	26	retain	Under the thermal assumptions the bound in natural-log units uses the actual physical entropy decrease.		the memory’s physical uncertainty, in natural logs, the floor is still kT for each unit.
+253	27	retain	The logical-to-physical conversion depends on the memory's realization.		What changes is how much physical uncertainty one logical bit carries.
+253	28	retain	The heading asks why the thermal lower bound follows from particular conditions.		20.7 Where the floor comes from
+253	29	revise	Assumption can be taken apart doesn't specify what a reader gets to inspect.	Put one memory state and one surroundings state in the two columns of each trial.	That assumption can be taken apart. Grant three things about the world and the
+253	30	revise	Chances alone obscures the physical inputs needed to set those probabilities.	Introduce the three conditions as physical before multiplying or adding chances.	floor follows from chances alone. First, the memory and what’s around it, taken
+253	31	retain	Distinct starting pairs keeping distinct finishes is the hypothesis on the whole update.		together, lose nothing. Second, what’s around it is a heat bath at a temperature
+253	32	retain	Positive absolute temperature and an equilibrium preparation belong to the definition of this bath.		above zero. It starts out spread over its own states the way heat spreads anything
+253	33	revise	Heat spreads anything left alone is too broad and doesn't give the actual distribution.	Use explicit thermal weights for the bath states and state initial statistical independence.	left alone, each state less likely the more energy it holds. Third, the bath starts apart
+254	1	retain	The chapter header locates the first half of the heat proof.		254   20 Heat
+254	2	retain	Initial knowledge of the memory must not improve prediction of the bath state.		from the memory, holding nothing about which state the memory is in. And the
+254	3	retain	An external driver is another place a record could be concealed.		step works on the two of them and nothing else. Whatever runs it, call it the driver,
+254	4	retain	It must begin independent of memory and bath together, not just of either alone.		starts apart from the two of them taken together, holding nothing about the pair,
+254	5	retain	It must return to its own exact starting state each run.		and ends every run exactly as it began. The argument, in this form, is David Reeb
+254	6	retain	Reeb and Wolf are cited for the quantum form of the argument.		and Michael Wolf’s, and they did it for quantum states. Its central equation was
+254	7	revise	Two coauthors leaves the earlier equation detached from its makers.	Credit Esposito, Lindenberg and Van den Broeck as identified by Reeb and Wolf.	already in a paper by Massimiliano Esposito and two coauthors, and derivations that
+254	8	retain	Shizume and Piechocinska are credited for the earlier style of derivation.		don’t lean on the second law go back to Kousuke Shizume and Barbara Piechocinska.
+254	9	retain	The author restricts this proof to ordinary probabilities.		Plain chances are enough to see it, so that’s what I’ll use.
+254	10	retain	Begin with two columns for the memory and bath.		Start with the memory and the bath side by side. The bath holds nothing about
+254	11	revise	The equality of uncertainties under independence needs a usable reason.	Multiply independent chances, then take logs to add their information.	the memory, so your uncertainty about the pair is your uncertainty about the memory
+254	12	retain	Joint uncertainty initially adds and each possible pair then gets a distinct destination.		plus your uncertainty about the bath. A step that loses nothing carries each chance
+254	13	retain	Moving a probability unchanged from one row to another preserves the joint entropy.		along to a landing spot of its own, so your uncertainty about the pair is the same
+254	14	retain	The two final columns can become correlated even if they started independently.		after. But after the step the two may be tied together, and then knowing one tells
+254	15	revise	At most needs a reason for the direction of the inequality.	Try a pair of matching fair bits and then prove the general bound from the log inequality.	you something about the other, so the pair holds at most the two counted separately.
+254	16	retain	The direction says the increase in bath uncertainty is at least the decrease in memory uncertainty.		Put those together: whatever uncertainty the memory lost, the bath gained at least
+254	17	retain	That much refers to an amount of information, still without a heat unit.		that much.
+254	18	retain	The conclusion can survive a weaker assumption than one-to-one evolution.		The first condition has a weaker form that does just as well. A step can lose
+254	19	retain	An even starting distribution must remain even under this weaker update.		something, as long as it keeps the even spread, so that if the chance starts spread
+254	20	retain	Use a finite table so incoming and outgoing probability totals can be counted.		evenly over every state, it’s still spread evenly after the step. Chapter twenty-one
+254	21	revise	Every chance is an average doesn't explain why the incoming weights add to one.	Derive the unit incoming sums from preservation of a uniform distribution.	works with steps like that. Every chance after such a step is an average of chances
+254	22	revise	Averaging only spreads things out omits the key entropy inequality.	Apply concavity to minus x times ln x and sum over the outputs.	before, and averaging only spreads things out, so your uncertainty about the pair
+254	23	retain	The weaker hypothesis still prevents a decrease in joint uncertainty.		can’t go down, and the same conclusion follows. A driver that starts apart from the
+254	24	retain	The driver returns to the same individual state in which it started.		pair and ends every run exactly as it began changes nothing here either. For each
+254	25	revise	For each way it starts needs the proof that fixing that state prevents a collision on the pair.	Explain why identical final pairs would be identical whole finishes.	way it starts, the step on the memory and the bath loses nothing, and the pair sees
+254	26	retain	Independence gives the same mixture weights for every input pair.		the average of those steps, which keeps the even spread.
+254	27	retain	The bath calculation starts after establishing the lower bound on gained uncertainty.		Now the bath. It gained at least the uncertainty the memory lost, so what does
+254	28	revise	As spread out as its energy allows is a conclusion unless the thermal preparation is stated.	Give the actual initial probabilities at positive temperature.	that cost it? A bath that starts as spread out as its energy allows can only spread
+254	29	retain	Energy gain is the quantity to relate to the entropy difference.		further by taking in energy, and here’s the count behind that. Before the step, each
+254	30	revise	Chance heat gives it is not a mathematical definition of g.	Divide each Boltzmann weight by their sum Z.	of the bath’s states has the chance heat gives it; call that g for the state. After the
+254	31	retain	Use p for the final probabilities, which need not still be thermal.		step, call its chance p. Take the line from the last section, the curve of the log never
+254	32	retain	Apply the previously proved log inequality only on states of positive final chance.		above y minus one, and put y equal to g over p for each state. Multiply by p and
+254	33	retain	The p probabilities sum to one and the partial sum of g need not.		add over the states. On the right, the p’s add to one and the g’s, counted where p
+254	34	retain	Consequently the sum on the right is at most zero.		isn’t zero, add to at most one, so the total is at most zero. On the left is the bath’s
+254	35	revise	Average under p of log g is hard to reconstruct from the text alone.	Write the minus-sum expressions with their signs in a displayed calculation.	uncertainty after the step, plus the average, under p, of the log of g. For a heat
+254	36	retain	The energy-dependent term in log g has the minus sign.		bath the log of g is minus the state’s energy over kT, less one number that’s the
+254	37	revise	One number same for every state should be named to explain why it disappears.	Use the log of the common normalizing sum Z.	same for every state. Do the same with g in place of p, where the line holds with
+254	38	retain	At the initial thermal distribution each ratio is one, so subtraction starts from an equality.		an equals sign because y is one everywhere, and subtract the two. What’s left says
+254	39	retain	The resulting bound uses the increase in bath energy and its positive starting temperature.		the bath’s uncertainty went up by no more than the heat it took in, divided by kT.
+254	40	revise	The same line with marginal probabilities needs its own substitution to prove joint subadditivity.	Apply the log inequality to joint chances and the product of their one-column marginals.	The same line, with the two separate chances multiplied together where the bath’s
+255	1	retain	The section header stays with the worked thermal bound.		20.7 Where the floor comes from   255
+255	2	retain	The product of the two component chances replaces the initial thermal distribution in the second application.		heat chances went, proves the earlier claim too, that the pair holds at most the two
+255	3	retain	The goal of that substitution is the sum of the separately counted final entropies.		counted separately.
+255	4	retain	Before and after labels distinguish two stages of the same trial.		BEFORE                                                  AFTER
+255	5	revise	The red arrow's kT ln 2 needs the condition of a full fair bit removed.	Label the pictured full bit explicitly as the ideal limit.	at least kT ln 2 of heat
+255	6	retain	On average is essential to interpreting the red heat arrow.		for the bit, on average
+255	7	retain	A step on the begins the description of the whole transition.		a step on the
+255	8	retain	Pair means memory and bath considered together.		pair that
+255	9	retain	Loses nothing says precisely which map is injective in the figure.		loses nothing
+255	10	retain	The pair of possible input cards and single reset output are separate trials, not three simultaneous cards.		0 1                                                    0
+255	11	revise	Warm alone doesn't say thermal equilibrium or independence.	Name the bath's equilibrium start and lack of a memory record in the caption and label.	the memory:    the bath: warm, and holding                            the bath gained at least
+255	12	retain	The output memory reads zero in the idealized pictured reset.		the memory: 0
+255	13	retain	The left-hand uncertainty, absent correlation, and right-hand gain are distinct in these printed columns.		0 or 1?      nothing about the memory                               what the memory lost
+255	14	revise	The caption needs to direct the reader to both columns and state the physical conditions.	Ask what was held in the initial bath and where lost uncertainty has to appear.	A memory beside a warm bath that holds nothing about it. If the pair loses nothing, what the memory
+255	15	revise	Warm gains it only by taking heat lacks the equilibrium reference for that specific initial bath.	Tie the red arrow to the fixed-energy thermal model and actual uncertainty removed.	forgets the bath gains, and a warm bath gains it only by taking in heat.
+255	16	retain	The conversion uses positive kT per natural-logarithm unit the memory loses.		So the heat handed to the bath is at least kT times the uncertainty the memory
+255	17	retain	The change of units is ln 2 per bit and the bound is averaged.		lost, counted in natural logs: kT ln 2 for every bit, on average over the preparation.
+255	18	retain	The finite classical statement is a conditional result under the named assumptions.		That’s the floor. Under the three conditions it’s shown here for plain chances, on
+255	19	retain	Keep Reeb and Wolf as the source of the quantum version.		finitely many states. For quantum states it’s Reeb and Wolf’s theorem, and the
+255	20	retain	The finite calculation need not take over the additional proof for uniform-preserving quantum steps.		same paper carries it over to quantum steps that keep the even spread. What this
+255	21	retain	Continuous state spaces require a separate passage from finite sums.		page shows doesn’t reach states that vary smoothly, or a bath taken to the limit of
+255	22	retain	An infinite bath or a gravitating system can challenge the assumed thermal distribution.		endlessly many states, or surroundings held together by their own gravity, which
+255	23	revise	Which have no spread makes a universal statement about every gravitating system.	Restrict the boundary to systems without the required normalizable equilibrium distribution.	have no spread that heat gives them to start from.
+255	24	retain	Taking away each assumption in turn tests why it is there.		Each condition does work, and you can watch the floor fail without it. Without
+255	25	retain	A direct many-to-one replacement violates even preservation of the even distribution.		the first, and without even its weaker form, a step can simply crowd the memory’s
+255	26	retain	Without the structure assumption the two-column count alone imposes no energy bill.		two states into one, and nothing anywhere is owed. Without the second, the
+255	27	retain	Vaccaro and Barnett asked what happens when another conserved quantity bears the cost.		surroundings needn’t take heat for the room. Joan Vaccaro and Stephen Barnett
+255	28	retain	The two spin values give an example of distinguishable states at one energy.		showed that a bit can be erased into spins, tiny magnets that point up or down,
+255	29	retain	Keep the difference between paying in angular momentum and paying energy.		whose two states have the same energy, with the cost paid in their spin instead. The
+255	30	retain	The simple swap is identified as the author's illustration, not a reproduction of the published setup.		simplest version of the idea is a swap. That’s my illustration, and it isn’t their setup.
+255	31	retain	Initialize the auxiliary spin down before swapping.		Trade the memory with a spin you know points down, one whose two states have
+255	32	retain	The memory ends down while the spin's new value reveals the old bit.		the same energy. The memory ends down whatever it held, the spin now holds what
+255	33	retain	Equal spin energies explain why energy can remain unchanged despite a new stored distinction.		the memory held, and the spin’s energy is what it was. The room was paid, in a
+255	34	revise	Paid in a blank spin gets more concrete if the next independent trial is attempted.	Ask where to get a second blank without erasing the first.	blank spin. The energy wasn’t. And the temperature has to be above zero. A bath
+255	35	retain	An inverted population can correspond to a negative absolute temperature in a suitable bounded spectrum.		with more of its chance in its higher-energy state than its lower one counts, formally,
+255	36	retain	Multiplying by negative kT reverses the inequality.		as below zero, and there the inequality runs the other way.
+255	37	revise	Holding the road is figurative until the two correlated inputs are listed.	Work out 00 and 11 with the memory written first.	Without the third, the bath may already hold the road. If one of its spins always
+255	38	retain	Flipping the memory conditional on the matching spin resets both possible inputs.		matches the memory, flipping the memory whenever that spin reads one resets it
+255	39	retain	The unchanged bath bit still distinguishes them as in the original Chapter 0 case.		for no heat at all. That’s chapter zero’s outside that already held the road. With
+255	40	retain	Del Rio and colleagues are cited for the further case of quantum correlations.		quantum ties it goes further, and Lídia del Rio and four coauthors showed the cost
+255	41	retain	Under their conditions it is work that can be returned; the separate driver still needs examination.		can drop below zero, with work handed back. The driver needs the same care. It
+256	1	retain	The header carries the driver counterexample into a page with two further pictures.		256   20 Heat
+256	2	retain	Independence from the pair is the condition being tested in both examples.		has to start apart from the memory and the bath taken together, and two small
+256	3	retain	Independence from the memory by itself can coexist with a driver record about the bath.		examples show why. Being apart from the memory alone isn’t enough. Give the bath
+256	4	revise	Copy of which state needs only the within-energy slot for this construction.	Give each energy two slots and have the driver remember its original slot label.	two states for every energy it has, and let the driver start as a copy of which state
+256	5	retain	The two cases are specified by the memory input bit.		the bath is in. Whenever the memory reads one, the driver moves the bath to the
+256	6	retain	Changing slots only at fixed energy preserves the energy of the bath.		other state of its pair and sets the memory to zero. On every state that can occur,
+256	7	revise	Nothing lands two on one deserves a decoding rule for the permitted inputs.	Compare the final slot with the driver's original label to recover the memory bit.	nothing lands two on one, the driver ends exactly as it began, the memory is reset,
+256	8	retain	Independence from each component alone is still insufficient for independence from the pair.		and no energy moves. Being apart from each of them by itself isn’t enough either.
+256	9	retain	Prepare a genuinely independent fair bit in each of the memory and bath columns.		Let the memory be equally likely to read zero or one, give the bath a spin whose two
+256	10	retain	The auxiliary spin has equal-energy states and the driver bit records disagreement.		states have one energy, and let the driver start at one exactly when the memory and
+256	11	retain	For a fixed parity value each input bit remains fair when considered alone.		the spin disagree. It holds nothing about the memory alone or the spin alone, and
+256	12	revise	The conditional flip resets the memory because the other two bits together determine it.	Ask for the memory first with just driver, then driver and spin.	flipping the memory whenever the driver and the spin disagree resets it for no heat.
+256	13	retain	The upper panel explicitly removes the thermal-bath condition.		W I T H O U T T H E S E C O N D C O N D I T I O N : N O H E AT B AT H
+256	14	retain	The known-down spin gives the swap a ready destination state.		Trade the memory with a spin you know points down,
+256	15	retain	The two spin values are at the same energy in this example.		whose two states have the same energy.
+256	16	retain	The two cases in the upper panel exhaust whether the memory began up or down.		if the memory held up                                            if the memory held down
+256	17	retain	Memory and spin identify the left and right objects in each pair.		memory spin
+256	18	retain	The upper red label points to the spin holding the old memory value at the end.		the spin now holds what the memory held
+256	19	retain	Both upper outputs of the memory have the same downward arrow.		The memory ends down either way.
+256	20	revise	The energy wasn't may suggest no resources were used at all.	Use a blank spin as the named resource and note that neither spin energy changed.	The room was paid, in a blank spin. The energy wasn’t.
+256	21	retain	The lower panel tests initial correlations, a different condition.		W I T H O U T T H E T H I R D C O N D I T I O N : T H E B AT H D O E S N ’ T S TA RT A PA RT
+256	22	retain	The spin in the bath begins as a perfect copy of the bit.		One of the bath’s spins always matches the memory.
+256	23	retain	An unchanged control spin decides when to flip the memory.		Flip the memory whenever that spin reads one.
+256	24	retain	The two lower cases use initial memory one and zero.		if the memory read one                                             if the memory read zero
+256	25	retain	Following the pairs gives 11 to 01 and 00 to 00, with memory in the first slot.		1         1                      0         1                         0       0                0      0
+256	26	retain	The memory and spin names specify the order of these two digits.		memory spin
+256	27	retain	The circled spin never lost its record in the second experiment.		the spin held it all along
+256	28	retain	Resetting without a heat flow here relies on that pre-existing correlation.		The memory ends at zero either way, and no heat is handed over.
+256	29	revise	The caption says two resets without pointing out how to distinguish them.	Ask which spin gets a new record and which already has it.	Two resets that owe no heat: a spin that’s no heat bath, and a bath spin that didn’t start apart.
+256	30	retain	The chair argument is the right one for an exact reset in finite room.		One more thing falls out, and it’s chapter two’s chairs. A heat bath at a tempera-
+256	31	retain	At finite energies and positive temperature all bath states have positive chance.		ture above zero puts some chance on every one of its states, so it has no empty ones.
+256	32	retain	Require both memory inputs genuinely possible and independent of the initial bath.		Say it has finitely many states. Settling a memory exactly, from both roads, needs a
+256	33	revise	No fresh place can be checked directly rather than taken on trust.	Count 2b admissible starts and only b zero-memory finishes.	fresh place outside for the second road, and a bath with no empty states has none
+256	34	retain	Uniform-preserving stochastic updates cannot shrink the number of occupied states.		to give. A step that keeps the even spread can’t do it either, since it never leaves
+256	35	revise	An internal reference alone leaves the reader without the counting reason.	Add outgoing transition weights and use the unit capacity of each output column.	fewer states with a chance than it found, as chapter twenty-three counts. Picture
+256	36	retain	The least starting probability in this one finite preparation is positive.		the least likely starting state in one particular finite bath. Even that state has some
+257	1	retain	The running head refers to the order-of-magnitude section beginning later on this page.		20.8 How big is that   257
+257	2	retain	A fixed finite full-support preparation has a positive minimum starting probability.		chance. To drive the error as close to zero as you please, you need a choice of baths
+257	3	retain	Changing allowed baths or their energy spectra changes the applicable lower bound on reset error.		or energy levels that lets that chance shrink. Reeb and Wolf have this too: closer
+257	4	revise	Closer takes a wider spread needs its finite-bath qualification.	Attribute the spectral accuracy restrictions to Reeb and Wolf under their bath model.	takes a bath with a wider spread of energies, and all the way takes a bath at zero
+257	5	revise	The original either-or can be read as exhausting all realizations of exact erasure.	Explain precisely which full-support finite counting argument denies room and which changes evade it.	temperature, or endlessly many states with no chance on them. A real erasure into
+257	6	revise	Every real erasure into a warm bath is broader than the finite symmetric model.	Use an imperfect reset of a fair bit and its actual residual uncertainty.	a warm bath loses a little less than a full bit, so its floor sits a little under kT ln 2. In
+257	7	retain	In the perfect-reset limit the one-bit bound tends to kT ln 2 under the stated conditions.		the limit, the floor is kT ln 2.
+257	8	retain	State what a proved inequality does for the standing physical assumption.		So here’s where the named assumption stands. Under those three conditions it
+257	9	retain	The derived bound uses the actual loss under specified probabilities.		isn’t one; it’s shown, for whatever uncertainty the memory actually loses. What’s
+257	10	retain	The physical device must fulfill the conditions before the derivation can be applied.		still assumed, whenever I say a device owes heat, is that the device meets all three.
+257	11	retain	Norton's objection singles out the interpretation of a probability distribution as physical entropy.		Norton pushes on one step in particular. Treating your uncertainty about which state
+257	12	retain	Keep his paper's title with the step he questions.		a memory is in as the memory’s entropy is what Norton, in “The Simply Uninformed
+257	13	revise	First step does exactly that needs to distinguish mathematical probabilities from a human observer's ignorance.	Ask how the specified empirical preparation realizes the entropy being counted.	Thermodynamics of Erasure,” calls the fallacy, and the first step above does exactly
+257	14	retain	Locating a contested assumption is not itself an answer to the objection.		that. So the argument moves his objection onto that one step. It doesn’t answer it.
+257	15	retain	Connect the argument back to the author's earlier choice of the sound horn.		And it sits on the sound horn, by Norton’s own count. Derivations that don’t invoke
+257	16	retain	Keep the quoted statement from Eaters of the Lotus intact.		the second law outright, he wrote in “Eaters of the Lotus,” “still fall squarely within
+257	17	retain	Canonical thermal behavior needs its concrete counterpart in the calculation.		the sound horn since they all assume that the systems examined exhibit canonical
+257	18	retain	Identifying the normalized equilibrium weights shows exactly which physical assumption was used.		thermal behavior.” A bath that starts the way heat spreads it is that kind of system.
+257	19	retain	The heading asks for the magnitude after the conditions of the bound are known.		20.8 How big is that
+257	20	retain	One original yes and one arriving no give the ordinary fair-bit case.		Take the case where one state flips in beside one that was already yes. The floor
+257	21	retain	Use room temperature and the limiting complete reset rather than asserting exact finite-bath erasure.		is kT ln 2, in the limit where the erasure is complete. At room temperature, about
+257	22	revise	Three zeptojoules arrives without the conversion a beginner needs.	Substitute Boltzmann's constant, 300 kelvins and ln 2 before naming the unit.	300 kelvin, that’s roughly three zeptojoules: three thousandths of a billionth of a
+257	23	revise	Biggest floor needs the equal preparation and the number of old positions fixed.	Compare the fair pair and a single newcomer among a thousand explicitly.	billionth of a joule. That’s the biggest floor a one-state raise gets from the even
+257	24	retain	Keep the qualification that these weaker bounds are for the equal spread on all starts.		spread. With one newcomer the floor shrinks as more states already read yes,
+257	25	revise	Squeeze gets thinner has no numerical referent until the reader follows the double pile.	Recover the 2/1001 loss by pointing to the one merged pair.	because the squeeze gets thinner: with a thousand of them it’s 2 ln 2 over 1001 of
+257	26	revise	Seven-hundred-and-twentieth is hard to compare with five hundred times less unless the denominators are specified.	Give the amount relative to kT, then divide the two heat bounds directly.	kT, about a seven-hundred-and-twentieth, some five hundred times less than the
+257	27	retain	The comparison case has only two equiprobable starts.		case of two.
+257	28	retain	The whole-number charge is fixed even when the average loss for the even preparation changes.		So for the even spread, one unit of cost isn’t one halving. It’s one halving exactly
+257	29	revise	Squeeze is two doesn't identify which two states merge.	Put probability one half on each card in the actual double pile.	when the squeeze is two. For any thinner squeeze the physics asks for less, and
+257	30	retain	An integer-valued toll can charge one on either of the exhibited moves.		the toll still charges a whole unit, because the cost comes in whole numbers. Read
+257	31	retain	Worst over preparations is a different question from the particular even spread.		the move the way chapter three’s halving rule reads it, at the worst over what the
+257	32	retain	One fair merging pair can lose a full bit however many other states exist.		machine might be holding, and it’s at least a full bit every time. So the gap between
+257	33	retain	Same move and different preparations explain where the apparent discrepancy came from.		the unit and the bits is a fact about the even spread.
+257	34	retain	Credit the chip survey rather than implying the author measured a gate.		For comparison, a tally of the limits of ordinary chips by Anson Ho and two
+257	35	revise	Attojoules enter ahead of their conversion to zeptojoules.	Translate 100 attojoules to 100,000 zeptojoules before dividing.	coauthors puts switching a single gate at a hundred attojoules at the low end, over
+257	36	retain	The comparison is over thirty thousand times the calculated room-temperature single-bit bound.		thirty thousand times this floor. The point of the number isn’t that a permanent raise
+257	37	revise	A strictly positive bound on one physical preparation is different from explaining all chip dissipation.	State explicitly what comparing the two energy scales answers.	is expensive. It’s that, on the assumption, it isn’t zero.
+257	38	retain	The similar logarithm in the next physical example is a different question.		The same logarithm turns up in a different physical question, and I want to keep
+257	39	retain	Introduce Murashita, Funo and Ueda through the experiment they run in reverse.		the two apart. Yûto Murashita, Ken Funo and Masahito Ueda studied processes
+258	1	retain	The header returns to heat above the reverse-experiment continuation.		258   20 Heat
+258	2	retain	Reverse histories may lack any permitted forward partner.		that, run in reverse, have some histories with no forward partner at all, which they
+258	3	retain	Define absolute irreversibility before connecting it to the authors' bound.		call absolute irreversibility. Their bound on average entropy produced picks up the
+258	4	revise	Share that's left needs to say which experiment supplies the share.	Imagine a reverse trial starting with access to the full box.	logarithm of one over the share that’s left. Their example is gas that starts in one
+258	5	revise	Ratio l to one minus l is easier to use as a fraction of the total box.	Name l as the initially available share.	part of a box split into two, the parts in the ratio l to 1 minus l, and spreads out
+258	6	retain	The logarithm of one over l is the physical term being compared.		through the whole box; the logarithm is of one over l. (Take l to be a tenth and
+258	7	retain	The tenth yielding ln 10 is explicitly the author's substitution.		you get the logarithm of ten; that number is my illustration, not theirs.) Make l the
+258	8	retain	The old-YES share m/(m+k) supplies the matching logarithm in natural-log units.		old yes-states’ share of the pile, and out comes the same logarithm as the squeeze.
+258	9	retain	The algebraic agreement doesn't establish identical physical dynamics.		That’s a match of numbers. The processes behind them don’t match. My arrows
+258	10	retain	The arrows specify neither the reverse experiment nor its history probabilities.		don’t say what the reverse experiment is or how likely its histories are, so they don’t
+258	11	retain	Retain Manzano and Wolpert for work extending these questions to physical computations.		determine that share. Gonzalo Manzano and three coauthors, David Wolpert among
+258	12	revise	Random stopping times needs a literal meaning.	Explain that their trials can stop at different times.	them, studied questions like that for computations with one-way steps and random
+258	13	retain	The probabilities for reverse paths are extra information beyond these arrows.		stopping times. Their physical assumptions are on top of my counting.
+258	14	retain	It is worth testing positivity with an uneven preparation.		The even spread is the easy case, and it’s fair to worry that the heat depends
+258	15	revise	It doesn't can suggest heat is independent of every preparation.	Ask whether a positive bound remains for each particular full-support preparation.	on picking it. It doesn’t. Take any spread that gives a real chance to the state that
+258	16	retain	Require positive chance at every old YES and the incoming NO.		flips and to every yes-state. After the move, they all land among the yes-states, and
+258	17	retain	One more starting state than YES destinations forces a meeting.		there’s one more of them than there are yes-states, so two of them with real chances
+258	18	retain	Both states in the forced pair have positive chance by construction.		land together. Count bits state by state: each state carries its chance to where it
+258	19	revise	More crowded is easier to check by looking in the occupied box.	Use the remaining conditional uncertainty in that particular box.	lands and finds whatever else landed there, and its share of the loss is how much
+258	20	retain	The chance of a destination is at least the starting chance of any one card reaching it.		more crowded its landing spot is than what it brought. Nobody’s spot holds less than
+258	21	retain	Every conditional uncertainty contributes a nonnegative amount.		they brought, so every share is zero or more, and the two that landed together each
+258	22	retain	The ambiguous box has both positive conditional uncertainty and positive probability.		find a spot holding more than they brought, so their shares are more than zero. A
+258	23	revise	Positive heat must stay conditional on the thermal model.	Carry the symmetric memory and positive-temperature assumptions to the concluding sentence.	positive number of bits, handed to a heat bath at a positive temperature, is positive
+258	24	revise	Heat alone hides the absence of a uniform positive bound across uneven preparations.	Make one starting card rarer and watch the separate lower bounds tend to zero.	heat.
 258	25	pending			20.9 Three roads, two strengths
 258	26	pending			There are three ways to charge for forgetting, and they come in two strengths. The
 258	27	pending			first charges the bits a move removes, on every spread; that’s entropy pricing. The
