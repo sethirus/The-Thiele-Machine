@@ -1,4 +1,4 @@
-\begin{thfigure}{The smallest machine, three times: what I found, what I chose, what I assumed.}
+\begin{thfigure}{Follow both arrows into YES. Write a price on the instruction. Now look outside: if the outside started alike in both trials and the whole keeps them apart, could the two red dots be a single finish?}
 \begin{tikzpicture}[x=1cm,y=1cm]
   \newcommand{\latch}[1]{\begin{scope}[shift={(#1,0)}]
       \thdot{0}{1.1}{0.36} \node[th small,anchor=south] at (0,1.5) {no};
@@ -8,22 +8,25 @@
   \thline[th red,th tip]{(0,0.72) -- (0,-0.5)}
   \thline[th red,th tip]{(0.38,-0.95) .. controls (1.25,-0.55) and (1.05,-1.75) .. (0.3,-1.22)}
   \node[th caps,anchor=north] at (0,-1.85) {found};
-  \node[th small,text=th-faint,anchor=north,align=center] at (0,-2.2) {the merge: two states on one,\\which nobody chose};
+  \node[th small,text=th-ink,anchor=north,align=center] at (0,-2.2) {two different starts,\\one landing};
   \latch{4.3}
   \thline[th pen,th tip]{(4.3,0.72) -- (4.3,-0.5)}
   \thline[th pen,th tip]{(4.68,-0.95) .. controls (5.55,-0.55) and (5.35,-1.75) .. (4.6,-1.22)}
   \draw[th-red,line width=1.2pt,line cap=round] (5.05,0.35) -- (5.0,-0.3);
   \node[th redlabel,anchor=west] at (5.2,0.02) {1};
   \node[th caps,anchor=north] at (4.3,-1.85) {chosen};
-  \node[th small,text=th-faint,anchor=north,align=center] at (4.3,-2.2) {the price on the move,\\one unit, written down};
-  \fill[th lighthatch,opacity=0.5] (7.2,-1.75) rectangle (10.4,1.95);
-  \thline[th faint]{(7.2,-1.75) rectangle (10.4,1.95)}
+  \node[th small,text=th-ink,anchor=north,align=center] at (4.3,-2.2) {the price on the move,\\one unit, written down};
+  \fill[th lighthatch,opacity=0.5] (7.2,-1.75) rectangle (11.7,1.95);
+  \thline[th faint]{(7.2,-1.75) rectangle (11.7,1.95)}
   \latch{8.6}
   \thline[th pen,th tip]{(8.6,0.72) -- (8.6,-0.5)}
   \thline[th pen,th tip]{(8.98,-0.95) .. controls (9.85,-0.55) and (9.65,-1.75) .. (8.9,-1.22)}
-  \fill[th-red] (9.85,1.35) circle (0.07); \fill[th-red] (9.85,0.95) circle (0.07);
-  \node[th redlabel,anchor=west,font=\itshape\footnotesize] at (9.95,1.15) {the road};
+  \node[th small,anchor=west] at (9.3,0.55) {outside finishes};
+  \fill[th-red] (9.55,0.03) circle (0.07);
+  \fill[th-red] (9.55,-0.46) circle (0.07);
+  \node[th small,anchor=west] at (9.72,0.03) {from no};
+  \node[th small,anchor=west] at (9.72,-0.46) {from yes};
   \node[th caps,anchor=north] at (8.6,-1.85) {assumed};
-  \node[th small,text=th-faint,anchor=north,align=center] at (8.6,-2.2) {nothing is ever lost, so the\\merge costs room outside};
+  \node[th small,text=th-ink,anchor=north,align=center] at (8.6,-2.2) {the whole must keep\\the two starts apart};
 \end{tikzpicture}
 \end{thfigure}
