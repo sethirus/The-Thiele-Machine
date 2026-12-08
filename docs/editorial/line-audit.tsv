@@ -8929,136 +8929,136 @@ page	line	decision	reading	revision	original
 282	13	retain	The initial rings must be counted as reachable before any pull.		themselves. The grid gives rows of 1, 2, 3 and 4. With the blank, that’s eleven.
 282	14	revise	All those counts are checked by exhaustive search is too broad for the forever boxes.	Identify the small finite cases the enumeration actually checks.	All of those counts are checked by exhaustive search on the small horizons, where
 282	15	retain	Trying every small candidate is a useful check beside the general proof.		a computer can try every box.
-282	16	pending			21.7 Keeping every history
-282	17	pending			There’s one way to make every step merge nothing, and it’s the first way out of
-282	18	pending			chapter two, put inside a machine. Keep the previous state on a list: each step, push
-282	19	pending			where you were onto the front of the list. The step you can see is the same as before,
-282	20	pending			but the whole state now carries its past. Two different whole states can’t land on
-282	21	pending			the same one, because popping the list takes you back. And the list gets one longer
-282	22	pending			every step, so the run never comes back to a whole state it’s been in. That’s the
-282	23	pending			fresh-state way of keeping, and on any memory you can build, the list fills it, and
-282	24	pending			then the merge is back.
-282	25	pending			where you
-282	26	pending			just were
-282	27	pending			the oldest
-282	28	pending			after one step          after two                  after three                   full: the next step
-282	29	pending			has to merge
-282	30	pending			Push where you were onto the front of the list at every step and nothing merges, because popping the list
-282	31	pending			takes you back. But the list is one longer every step, and any memory you can build fills up.
-282	32	pending			So “this step merged, so it gave off heat” can’t be said of the step you can see by
-282	33	pending			itself. It’s a sentence about the whole state, including whatever history is kept, and
-282	34	pending			a physical model has to say what’s kept.
-283	1	pending			21.8 The inside as a space   283
-283	2	pending			21.8 The inside as a space
-283	3	pending			The last section kept one history. Now lay out all of them. Take a record, say chapter
-283	4	pending			five’s row of cups, and write down where it stands at every tick, forever. That’s one
-283	5	pending			history: on each tick the row stays as it is or climbs. Put every history the row could
-283	6	pending			have on the table, and call two of them close when they agree for a long time. What
-283	7	pending			does the table look like?
-283	8	pending			With one cup you can see all of it. The cup goes up on the first tick, or the second,
-283	9	pending			or the third, and so on, and there’s one more history where it never goes up. The
-283	10	pending			one that turns at tick one thousand agrees with the one that never turns at every
-283	11	pending			look before tick one thousand. So the turning histories run in toward that one, a
-283	12	pending			line of dots running in to one dot.
-283	13	pending			TICK     1    2     3    4     5    6
-283	14	pending			turns at tick one
-283	15	pending			turns at tick two
-283	16	pending			the later it turns,
-283	17	pending			turns at tick three
-283	18	pending			the longer it agrees
-283	19	pending			turns at tick four                                                with the one that
-283	20	pending			never does
-283	21	pending			never turns
-283	22	pending			THE SAME HISTORIES AS DOTS
-283	23	pending			tick one                     tick two          tick three tick four        never turns
-283	24	pending			Every history one cup can have. The later the cup goes up, the longer its history agrees with the one where it
-283	25	pending			never does, so as dots they run in to that one.
-283	26	pending			Which of them stand alone? Say a history stands alone when some stretch of it,
-283	27	pending			from the start to some tick, belongs to no other history. “Turns at tick three” does,
-283	28	pending			because by then the cup is up and nothing more can happen. “Never turns” doesn’t,
-283	29	pending			since any stretch of it is shared by “turns one tick later.” The rule is general. Take
-283	30	pending			any record where every place has a longest climb still above it, some whole number
-283	31	pending			of steps. A history stands alone exactly when it reaches a place with nothing above
-283	32	pending			it. If it reaches one, any history that agrees with it up to that tick is at that place
-283	33	pending			too, with nowhere to go, so it’s the same history. If it never does, there’s always
-283	34	pending			somewhere higher to go, and chapter seventeen’s cups showed a different history
-283	35	pending			that agrees with it that far.
-283	36	pending			Now take away every history that stands alone. Then do it again among the ones
-283	37	pending			left, taking each one with a stretch that no other one left shares. Call each pass a
-284	1	pending			284   21 Keeping without the heat
-284	2	pending			round. With one cup, round one takes every turning history and leaves “never turns”
-284	3	pending			by itself, so round two takes that, and the table is empty.
-284	4	pending			In general, what’s left after some number of rounds is exactly the histories that
-284	5	pending			at every tick still have at least that many steps left to climb.
-284	6	pending			Go a round at a time. Say what’s left is the histories that always have at least so
-284	7	pending			many steps left. One that ever gets down to exactly that many can’t climb again
-284	8	pending			without going under, and neither can anything left that agrees with it up to that tick,
-284	9	pending			so that stretch is its alone and it goes. One that always has a step to spare has, past
-284	10	pending			any stretch, a different history still on the table that agrees that far and then spends
-284	11	pending			the spare. So a history that has come to rest, sitting at one place from some tick
-284	12	pending			on, goes in the round one past the steps left to climb where it sits. And from a start
-284	13	pending			with some number of steps to climb, that many rounds leave the history that never
-284	14	pending			moves, and one more leaves nothing. Two cups take three rounds.
-284	15	pending			What does a second cup add? Wait some number of ticks with both cups down,
-284	16	pending			turn one, and from there on you’re living a history of the one-cup row. Every history
-284	17	pending			of the one-cup row turns up that way, once for each wait, and the longer the wait,
-284	18	pending			the longer the copy agrees with the history where nothing ever moves. It’s the same
-284	19	pending			from any row, wherever you stand. With at most one new cup per tick, the row with
-284	20	pending			one more cup holds a copy of yours for every wait, running in to the history that
-284	21	pending			never moves.
-284	22	pending			the first cup goes up at tick one   at tick two   at tick three
-284	23	pending			every history
-284	24	pending			after round one
-284	25	pending			after round two
-284	26	pending			round three takes this one
-284	27	pending			both cups up             one up, the other never            nothing ever moves
-284	28	pending			Two cups, one going up at a time. For every wait there’s a copy of the one-cup line, and the copies run in to
-284	29	pending			the history where nothing ever moves. Round one takes the dots that stand alone, round two takes the dots
-284	30	pending			they ran in to, and round three takes the last.
-284	31	pending			How many histories is that? Endlessly many, so count beginnings: watch for a set
-284	32	pending			number of ticks and count the stretches you could see. What do we read here? The
-284	33	pending			number of cups up. You can show that count by turning the cups in order from the
-284	34	pending			left. Allow a wait or one new cup each tick. The tick numbers at which the count
-284	35	pending			rose now tell you the whole beginning. With two cups and three ticks that’s one
-284	36	pending			with nothing turned, three with one cup turned and three with both, seven in all.
-284	37	pending			For any number of cups and ticks, it’s the number of ways to pick, out of the ticks,
-285	1	pending			21.8 The inside as a space   285
-285	2	pending			at most as many as there are cups. If several cups may go up on one tick, write a
-285	3	pending			beginning as a line of tick marks with each cup’s mark slotted in before the tick it
-285	4	pending			went up on, and the cups still down at the end. Different beginnings give different
-285	5	pending			lines, so there are at most as many as ways to say which marks are the cups, ten for
-285	6	pending			two cups and three ticks.
-285	7	pending			Now a memory you can write over. A cell that may hold 0 or 1 on any tick has
-285	8	pending			every endless list of 0s and 1s for a history. Take any stretch of any list, and the list
-285	9	pending			that agrees that far and differs on the next tick is another one. So nothing stands
-285	10	pending			alone, and no round takes anything away. A record’s histories are gone in one round
-285	11	pending			more than it has steps to climb. A cell’s are never touched.
-285	12	pending			Now stand a machine on a record like that, the way the last section of chapter
-285	13	pending			sixteen did. Give the record one move, which takes the next place up if there is
-285	14	pending			one and stays put if there isn’t, and let the reading the upper machine waits on be
-285	15	pending			“nothing left to climb.” Three things that could each be called settled then fall on
-285	16	pending			the same tick. The reading has come true and can’t go back. The record is at a
-285	17	pending			place with nothing above it. And its history has come to rest, a point standing alone
-285	18	pending			among all the histories the record could have had. So in that pair, by the time the
-285	19	pending			upper record has risen, the history below stands alone. With a weaker reading the
-285	20	pending			three come apart. Wait on the first cup of four, and the reading says yes while the
-285	21	pending			row can still climb and its history still has company.
-285	22	pending			All of this counts the histories a record could have. The room a memory needs
-285	23	pending			to hold off a merge is a different count, the one for the reset earlier in this chapter.
-285	24	pending			A coin you may flip or leave alone on any tick owes no room at all, since nothing
-285	25	pending			merges, and its histories are every list of 0s and 1s. And the round a history goes in
-285	26	pending			was worked out for a history that has come to rest, one handed over with the tick it
-285	27	pending			rests from. That every history gets there isn’t shown here. Chapter seventeen’s cups
-285	28	pending			are why it can’t be read off: at any tick short of a place with nothing above it, the
-285	29	pending			stretch so far is shared with a history that moves next.
-285	30	pending			Taking away the points that stand alone, round after round, is Georg Cantor’s and
-285	31	pending			Ivar Bendixson’s. I have it from Anush Tserunyan’s lecture notes and haven’t read
-285	32	pending			theirs. That the rounds for histories like these come to one more than the steps there
-285	33	pending			are to climb has the same shape as a lemma of Ville Salo and Ilkka Törmä’s about
-285	34	pending			lists that run on in both directions. What I haven’t found in print is the statement
-285	35	pending			for a record’s histories: that one stands alone exactly when it reaches a place with
-285	36	pending			nothing above it, and that the round it goes in is one past the steps left to climb
-285	37	pending			where it rests.
+282	16	retain	Keeping every history is a natural next price in room.		21.7 Keeping every history
+282	17	revise	First way out requires remembering which of two exits the author numbered.	Give the reader a reset box showing 1 and a slip of paper.	There’s one way to make every step merge nothing, and it’s the first way out of
+282	18	revise	Previous state on a list could mean copying the whole list at every tick.	Write down the old original state and keep the rest of the pile.	chapter two, put inside a machine. Keep the previous state on a list: each step, push
+282	19	retain	The visible action can be identical after we add a record.		where you were onto the front of the list. The step you can see is the same as before,
+282	20	retain	Carrying the past in the whole state changes the inverse question.		but the whole state now carries its past. Two different whole states can’t land on
+282	21	revise	Popping takes you back needs both the removed entry and the remaining pile.	Show how to reconstruct the window and the pile separately.	the same one, because popping the list takes you back. And the list gets one longer
+282	22	retain	Growing list length prevents an exact repeated whole state.		every step, so the run never comes back to a whole state it’s been in. That’s the
+282	23	revise	Any memory you can build brings in an unmeasured physical ceiling.	Give the spike a fixed capacity as part of the example.	fresh-state way of keeping, and on any memory you can build, the list fills it, and
+282	24	revise	Full does not force a merge on the very next step if the run can stop or obtain space.	Try stopping, extending the spike or throwing out the oldest slip.	then the merge is back.
+282	25	retain	Where you points to the entry at the top of the stack.		where you
+282	26	retain	Just were distinguishes the previous state from the current reading.		just were
+282	27	retain	The oldest entry is the one at the foot of the spike.		the oldest
+282	28	retain	The picture counts one new slip per press.		after one step          after two                  after three                   full: the next step
+282	29	revise	Has to merge overstates what a full spike alone proves.	Label it full and ask where the next slip can go.	has to merge
+282	30	revise	Push and pop are two instructions whose objects need naming.	Use the top slip to restore the old state and the remaining stack for the old history.	Push where you were onto the front of the list at every step and nothing merges, because popping the list
+282	31	revise	The caption moves from the growing list to all physical memories.	Limit the question to the spike drawn on this page.	takes you back. But the list is one longer every step, and any memory you can build fills up.
+282	32	retain	The observer at the window hasn't seen the fate of the old bit.		So “this step merged, so it gave off heat” can’t be said of the step you can see by
+282	33	revise	Knowing the whole state alone still would not give a heat measurement.	Recall the preparation and the physical resetting procedure.	itself. It’s a sentence about the whole state, including whatever history is kept, and
+282	34	retain	What the apparatus keeps matters to the physical question.		a physical model has to say what’s kept.
+283	1	retain	The running head names the section on the histories' space.		21.8 The inside as a space   283
+283	2	retain	The inside as a space is an invitation to define which things count as points.		21.8 The inside as a space
+283	3	revise	Laying out all endless histories on a literal table needs a drawing convention.	Start with six tick boxes that can be extended.	The last section kept one history. Now lay out all of them. Take a record, say chapter
+283	4	retain	Writing down the cup at every tick describes one possible history.		five’s row of cups, and write down where it stands at every tick, forever. That’s one
+283	5	retain	Waiting or turning is the permitted choice at each tick.		history: on each tick the row stays as it is or climbs. Put every history the row could
+283	6	revise	Close needs to depend on agreement from the very start.	Cover all but the beginning of the illustrated strips.	have on the table, and call two of them close when they agree for a long time. What
+283	7	retain	Asking how the table looks earns a particular picture of a limit point.		does the table look like?
+283	8	retain	One cup can turn on the first tick or any specified later tick.		With one cup you can see all of it. The cup goes up on the first tick, or the second,
+283	9	retain	Never turning is a separate possible history.		or the third, and so on, and there’s one more history where it never goes up. The
+283	10	retain	Tick one thousand is a concrete way to challenge the eye.		one that turns at tick one thousand agrees with the one that never turns at every
+283	11	retain	Until tick 999 the concealed ends could conceal either history.		look before tick one thousand. So the turning histories run in toward that one, a
+283	12	revise	One dot for the entire strip should be said explicitly.	Compare the thousandth-turn dot with never without merging them.	line of dots running in to one dot.
+283	13	retain	The six numbered columns provide the visible beginning of each strip.		TICK     1    2     3    4     5    6
+283	14	retain	The first row is already upright on tick one.		turns at tick one
+283	15	retain	The second row flips on tick two.		turns at tick two
+283	16	retain	Later first turns produce a longer initial run of downs.		the later it turns,
+283	17	retain	The third row has two initial downs.		turns at tick three
+283	18	retain	Longer agreement is measured from the first tick.		the longer it agrees
+283	19	retain	The fourth visible turn can be located in its own column.		turns at tick four                                                with the one that
+283	20	retain	The marginal sentence ends at the never-turning comparison.		never does
+283	21	retain	Never turns labels a whole history despite the finite ink.		never turns
+283	22	retain	The second panel displays precisely the same objects in a compact picture.		THE SAME HISTORIES AS DOTS
+283	23	retain	The successive first-turn dots approach the never-turns dot at right.		tick one                     tick two          tick three tick four        never turns
+283	24	revise	The caption describes an infinite collection while showing only a sample.	Ask what covering the future leaves indistinguishable.	Every history one cup can have. The later the cup goes up, the longer its history agrees with the one where it
+283	25	retain	Distance in the lower picture expresses length of initial agreement.		never does, so as dots they run in to that one.
+283	26	retain	Which strips stand alone is an observable question about a finite beginning.		Which of them stand alone? Say a history stands alone when some stretch of it,
+283	27	revise	Turns at tick three can be tried as three actual readings.	Have the reader inspect down, down, up.	from the start to some tick, belongs to no other history. “Turns at tick three” does,
+283	28	retain	Once upright there is exactly one legal continuation.		because by then the cup is up and nothing more can happen. “Never turns” doesn’t,
+283	29	retain	Waiting one more tick can fool any all-down prefix.		since any stretch of it is shared by “turns one tick later.” The rule is general. Take
+283	30	revise	Longest climb should name moves, not time spent waiting.	Define remaining height and say how moving or waiting changes it.	any record where every place has a longest climb still above it, some whole number
+283	31	retain	The height-zero characterization is the proposition to explain.		of steps. A history stands alone exactly when it reaches a place with nothing above
+283	32	retain	Agreement through the terminal tick fixes the remaining location.		it. If it reaches one, any history that agrees with it up to that tick is at that place
+283	33	retain	Waiting at the terminal state is its only continuation.		too, with nowhere to go, so it’s the same history. If it never does, there’s always
+283	34	revise	Invoking earlier cups leaves the branching argument off this page.	Build a waiting and a climbing continuation at the same positive height.	somewhere higher to go, and chapter seventeen’s cups showed a different history
+283	35	retain	Both histories share the precise beginning being examined.		that agrees with it that far.
+283	36	retain	Removal is simultaneous among all the histories now on the table.		Now take away every history that stands alone. Then do it again among the ones
+283	37	retain	The second pass must compare only the survivors of the first.		left, taking each one with a stretch that no other one left shares. Call each pass a
+284	1	retain	Chapter head precedes the rest of the one-cup calculation.		284   21 Keeping without the heat
+284	2	retain	The first pass removes every turning history.		round. With one cup, round one takes every turning history and leaves “never turns”
+284	3	retain	With no neighbors left, round two removes the last strip.		by itself, so round two takes that, and the table is empty.
+284	4	retain	The general statement describes exactly which strips survive a given round.		In general, what’s left after some number of rounds is exactly the histories that
+284	5	retain	At every tick is essential to the height floor.		at every tick still have at least that many steps left to climb.
+284	6	revise	So many steps blurs the current round number.	Call the round k and start the induction with zero.	Go a round at a time. Say what’s left is the histories that always have at least so
+284	7	retain	At height k a surviving strip can no longer move while remaining eligible.		many steps left. One that ever gets down to exactly that many can’t climb again
+284	8	retain	Every survivor with that same prefix has the same restriction.		without going under, and neither can anything left that agrees with it up to that tick,
+284	9	retain	This strip goes precisely because all its eligible continuations coincide.		so that stretch is its alone and it goes. One that always has a step to spare has, past
+284	10	revise	Spends the spare is insufficient if the alternative climb could still copy the given strip.	Extend along a longest climb until exactly k moves remain.	any stretch, a different history still on the table that agrees that far and then spends
+284	11	retain	The alternative strip can wait at height k forever and still survive that round.		the spare. So a history that has come to rest, sitting at one place from some tick
+284	12	retain	The removal round is one past the eventual remaining height.		on, goes in the round one past the steps left to climb where it sits. And from a start
+284	13	retain	The constant strip reaches the final nonempty stage.		with some number of steps to climb, that many rounds leave the history that never
+284	14	retain	Two cups require three removals when viewed from both initially down.		moves, and one more leaves nothing. Two cups take three rounds.
+284	15	retain	Waiting before turning the first cup indexes copies of the one-cup case.		What does a second cup add? Wait some number of ticks with both cups down,
+284	16	retain	After the first turn the other cup still has all its choices.		turn one, and from there on you’re living a history of the one-cup row. Every history
+284	17	retain	Each possible first-turn tick supplies an entire copy.		of the one-cup row turns up that way, once for each wait, and the longer the wait,
+284	18	retain	Later groups share more initial pictures with the still row.		the longer the copy agrees with the history where nothing ever moves. It’s the same
+284	19	retain	At most one new cup per tick is the condition for the copy construction.		from any row, wherever you stand. With at most one new cup per tick, the row with
+284	20	retain	One extra cup permits all the old histories as suffixes.		one more cup holds a copy of yours for every wait, running in to the history that
+284	21	retain	Never moving is the point the copy groups approach.		never moves.
+284	22	retain	The brackets label three possible times of the first turn.		the first cup goes up at tick one   at tick two   at tick three
+284	23	retain	Every history names the row before any removal.		every history
+284	24	retain	After round one only the incompletely turned strips remain.		after round one
+284	25	retain	After round two just the never-moving strip remains.		after round two
+284	26	retain	The red note names the final deletion.		round three takes this one
+284	27	retain	The legend distinguishes two up, one up, and neither.		both cups up             one up, the other never            nothing ever moves
+284	28	revise	The caption conflates the time a cup turns with the round that removes a strip.	Have the eye choose one first-turn bracket and follow it down the three rows.	Two cups, one going up at a time. For every wait there’s a copy of the one-cup line, and the copies run in to
+284	29	retain	The round-one dots have no surviving alternatives once both turns were seen.		the history where nothing ever moves. Round one takes the dots that stand alone, round two takes the dots
+284	30	retain	The second and third passes remove the limits in order.		they ran in to, and round three takes the last.
+284	31	retain	Counting finite beginnings is a question one could work out on paper.		How many histories is that? Endlessly many, so count beginnings: watch for a set
+284	32	retain	Observation length must be fixed to produce a finite count.		number of ticks and count the stretches you could see. What do we read here? The
+284	33	retain	The number upright is the interface, rather than the identity of each turned cup.		number of cups up. You can show that count by turning the cups in order from the
+284	34	retain	Turning in a specified order realizes the observed counts.		left. Allow a wait or one new cup each tick. The tick numbers at which the count
+284	35	revise	Seven can be shown one short list at a time.	List all pairs of turn ticks as well as the single ticks.	rose now tell you the whole beginning. With two cups and three ticks that’s one
+284	36	retain	One empty list, three singletons and three pairs sum to seven.		with nothing turned, three with one cup turned and three with both, seven in all.
+284	37	retain	Choosing the rising tick set gives the general correspondence.		For any number of cups and ticks, it’s the number of ways to pick, out of the ticks,
+285	1	retain	The header keeps the finite counting example in the same section.		21.8 The inside as a space   285
+285	2	retain	No more selected ticks than available cups is the correct limit.		at most as many as there are cups. If several cups may go up on one tick, write a
+285	3	revise	Marks slotted into marks need two distinguishable objects.	Use buttons for turns and three strokes for ticks.	beginning as a line of tick marks with each cup’s mark slotted in before the tick it
+285	4	retain	Unused cups live after the last stroke in the arrangement.		went up on, and the cups still down at the end. Different beginnings give different
+285	5	revise	Ten deserves a count that does not require combinatorics vocabulary.	Sum four, three, two and one choices for the second button.	lines, so there are at most as many as ways to say which marks are the cups, ten for
+285	6	retain	Two cups and three ticks define this ten-pattern example.		two cups and three ticks.
+285	7	retain	The rewritable cell opens a different set of allowable futures.		Now a memory you can write over. A cell that may hold 0 or 1 on any tick has
+285	8	retain	An arbitrary binary prefix can be continued in at least two ways.		every endless list of 0s and 1s for a history. Take any stretch of any list, and the list
+285	9	retain	Changing the next bit constructs the neighboring history.		that agrees that far and differs on the next tick is another one. So nothing stands
+285	10	retain	No isolated histories means even the first round removes nothing.		alone, and no round takes anything away. A record’s histories are gone in one round
+285	11	revise	The finite number of removal rounds needs the fixed start's remaining height.	State the height d bound at that start.	more than it has steps to climb. A cell’s are never touched.
+285	12	retain	The upstairs machine asks a question about the lower one's record.		Now stand a machine on a record like that, the way the last section of chapter
+285	13	retain	Its deterministic climb should be distinguished from all legal waiting histories.		sixteen did. Give the record one move, which takes the next place up if there is
+285	14	retain	Staying put at the top makes the upstairs reading permanent.		one and stays put if there isn’t, and let the reading the upper machine waits on be
+285	15	revise	Three meanings of settled could obscure when an observer has enough evidence.	Identify the first tick whose prefix pins down the strip.	“nothing left to climb.” Three things that could each be called settled then fall on
+285	16	retain	The reading stays true once the terminal place is reached.		the same tick. The reading has come true and can’t go back. The record is at a
+285	17	retain	The prefix through that place determines the entire legal history.		place with nothing above it. And its history has come to rest, a point standing alone
+285	18	retain	The comparison uses every possible lower history, even ones this driver did not select.		among all the histories the record could have had. So in that pair, by the time the
+285	19	retain	By the upper move the lower path is identifiable from its past.		upper record has risen, the history below stands alone. With a weaker reading the
+285	20	retain	A weaker guard can fire at a nonterminal state.		three come apart. Wait on the first cup of four, and the reading says yes while the
+285	21	retain	Three still-down cups retain available moves.		row can still climb and its history still has company.
+285	22	retain	Counting allowed histories is a different task from counting hidden places.		All of this counts the histories a record could have. The room a memory needs
+285	23	retain	The previous reset count required undoing a named move.		to hold off a merge is a different count, the one for the reset earlier in this chapter.
+285	24	revise	Owes no room at all could imply the two faces require no states.	Show that neither named instruction needs an extra state for undoing it.	A coin you may flip or leave alone on any tick owes no room at all, since nothing
+285	25	retain	Every binary strip occurs given the choice of start and instructions.		merges, and its histories are every list of 0s and 1s. And the round a history goes in
+285	26	retain	Using an eventual resting tick requires information about the whole future.		was worked out for a history that has come to rest, one handed over with the tick it
+285	27	revise	Every history gets there mixes ever reaching the top with eventually ceasing to move.	Separate the maximum number of turns from knowing the last tick.	rests from. That every history gets there isn’t shown here. Chapter seventeen’s cups
+285	28	retain	Before the top a finite prefix cannot certify permanent waiting.		are why it can’t be read off: at any tick short of a place with nothing above it, the
+285	29	retain	A continuation which turns next tick defeats such a certificate.		stretch so far is shared with a history that moves next.
+285	30	retain	The successive removals have a mathematical history of their own.		Taking away the points that stand alone, round after round, is Georg Cantor’s and
+285	31	retain	Tserunyan's notes are the author's actual source for the earlier mathematicians.		Ivar Bendixson’s. I have it from Anush Tserunyan’s lecture notes and haven’t read
+285	32	retain	The author preserves the limit of firsthand reading.		theirs. That the rounds for histories like these come to one more than the steps there
+285	33	retain	Salo and Törmä enter with a related result on two-sided sequences.		are to climb has the same shape as a lemma of Ville Salo and Ilkka Törmä’s about
+285	34	retain	Both directions distinguishes those lists from records with an initial tick.		lists that run on in both directions. What I haven’t found in print is the statement
+285	35	retain	The claim about what the author has found in print is explicitly personal.		for a record’s histories: that one stands alone exactly when it reaches a place with
+285	36	retain	Reaching a maximal place and having stopped below one lead to different rounds.		nothing above it, and that the round it goes in is one past the steps left to climb
+285	37	retain	The remaining climb height at the resting place completes the count.		where it rests.
 286	1	pending			286   21 Keeping without the heat
 286	2	pending			21.9 The counter and the heat
 286	3	pending			Does a machine’s counter track heat? Here’s the one test I think is good discipline,

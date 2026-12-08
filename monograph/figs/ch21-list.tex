@@ -1,4 +1,4 @@
-\begin{thfigure}{Push where you were onto the front of the list at every step and nothing merges, because popping the list takes you back. But the list is one longer every step, and any memory you can build fills up.}
+\begin{thfigure}{Try the picture with three slips. Lift the top one: what was the old state, and what was the old pile? When the spike fills up, where will the next slip go?}
 \begin{tikzpicture}[x=1cm,y=1cm]
   \definecolor{th-sheet}{RGB}{252,250,245}
   % a spike standing on its foot at #1, with #2 slips pushed onto it; #3 is the pen for the top slip
@@ -33,7 +33,7 @@
   \node[th small] at (1.0,-0.7) {after one step};
   \node[th small] at (3.6,-0.7) {after two};
   \node[th small] at (6.6,-0.7) {after three};
-  \node[th redlabel,align=center] at (10.6,-0.88) {full: the next step\\has to merge};
+  \node[th redlabel,align=center] at (10.6,-0.88) {full: where does\\the next slip go?};
   % which end is which
   \node[th small,anchor=west,align=left] at (7.5,1.4) {where you\\just were};
   \draw[th faint,line width=0.5pt] (7.55,1.12) -- (7.22,0.84);
