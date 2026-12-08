@@ -1,0 +1,7 @@
+\subsection{Making the clerk's price list}
+
+Hand the clerk both pictures. Could any move with these pictures have raised the record? Suppose the clerk can decide that for each pair. Put one on the price list for yes and zero for no. Every raise pays, since the move itself is a way to get its two pictures. Could a move that raises nothing pay too? Only if a raise had exactly its pictures. In that case any clerk would have to put both zero and a positive price beside the very same pair. So the list charges exactly when there's no such clash.
+
+On a finite machine you can make the list at the desk. Try every state and every instruction, look for a raise, and file the two pictures together whenever you see one. This takes a complete list of states and instructions and a way to recognize matching pictures and a raise. Charge zero for a pair never filed. On an infinite machine you can still describe the set of pairs a raise can give. Classical mathematics assigns one to the pairs in that set and zero to the rest. It doesn't tell the clerk how long to look before deciding a missing pair will never turn up.
+
+For a clerk who needs a rule they can actually run, the exact test in either size of room is this. Can one yes-or-no rule on the two pictures give the raise answer for every step? If so, that bit serves as the price. Conversely, given any exact price rule, ask whether its charge is positive. That recovers the bit from the pictures.

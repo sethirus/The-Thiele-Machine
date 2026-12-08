@@ -1,0 +1,42 @@
+# Lean checks for the book
+
+From this directory, use the version of Lean in `lean-toolchain` and run
+`lake build`. The manifest pins the library revisions. For each audited book theorem the build checks the complete list of assumptions
+used by its proof. Lean reports propositional extensionality, classical choice
+and quotient soundness. The pinned quantum library also emits warnings about
+unfinished lemmas elsewhere in that library. If a book theorem relied on one
+of those lemmas, its assumption list would include `sorryAx` and the check
+would fail.
+
+`DomeArea.completed_patch` extends area preservation from Borel sets to the
+Lebesgue completion. `DomeArea.join_patches` joins disjoint invariant branches
+along a measurable partition. Both lemmas apply to an arbitrary measure.
+
+For Norton’s dome, `DomeArea.covered` proves that the four coordinate branches
+cover every nonzero-energy state. The two separation lemmas prove disjointness.
+`DomeArea.energy_slices` gives the Tonelli calculation for measurable patches.
+
+`DomeArea.by_energy` combines scalar substitution with Tonelli.
+`DomeArea.flow_patch` transfers translation back to the physical patch.
+`DomeArea.flow_image_measurable` also proves that its image is measurable in
+the Lebesgue completion, including for infinite-area patches.
+
+`DomeArea.dome_flow_area` applies both substitutions to the signed-clock
+trajectories of the dome, covers all nonzero-energy states, and proves
+ordinary planar area equality at every time.
+
+`PhaseKraus.complete` and `PhaseKraus.entries` check the two Kraus operators
+for a dephasing tick, including its action on off-diagonal entries.
+
+For row 91b, `QuantumMemory.every_bit` identifies bit-by-bit pinching with
+the complete memory record, including an untouched reference.
+`QuantumMemory.decoded_ensemble` gives the normalized product states and
+their weights after an arbitrary local decoder.
+`QuantumMemory.entanglement_after_decoder` takes the infimum over all finite
+product ensembles to give the entanglement bound. `QuantumMemory.other_site`
+and `QuantumMemory.local_control` give the entropy comparisons used in the
+matrix tick count. `QuantumMemory.comparison_after_decoder` uses the same
+separable comparison for the decoded state and its binary measurement.
+`QuantumMemory.sign_readout` gives the exact trace-distance readout.
+The project uses the proved data-processing result in the pinned
+[Lean-QuantumInfo library](https://github.com/Timeroot/Lean-QuantumInfo/tree/56e83a9288a3c616285038748e273b3c0e1a36bf).

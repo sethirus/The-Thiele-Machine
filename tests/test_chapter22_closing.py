@@ -1,35 +1,31 @@
-"""Chapter twenty-two's ledger rows are closed, or listed here as not yet closed.
+"""Check the Chapter 22 ledger rows against the Reader's Index Tier 1 queue.
 
-A row is closed when its whole claim is proved in Coq and its kind says shown,
-or when it is someone else's theorem and says cited, or when it is a choice and
-says chosen.  The rows below are the ones that are not closed yet: part of the
-claim is argued on the page, or computed, or proved for some sizes only.
-
-The list may only shrink.  When a row is closed, take it off the list in the
-same change.  A row that is not on the list must be shown, cited or chosen, and
-a shown row must name the theorems that prove it.  The list ends empty.
+The index owns the outstanding work and its exit criteria. This gate covers
+the remaining ledger rows and the register and tree distance certificates.
+The chapter's open sharpenings have separate entries in the same queue.
 """
 from __future__ import annotations
 
 import re
+import shutil
+import subprocess
+import sys
+
+import pytest
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
 MAP = ROOT / "monograph" / "checks" / "proof_map.md"
 
-# The rows that were not closed when this test was written.  Nothing may be added.
-AT_THE_START = frozenset({"T12", "T15", "T16", "T20", "T22", "T23", "T25", "T26", "T27", "T30"})
+INDEX = ROOT / "PROJECT_INDEX.md"
+# Rows still eligible for a ledger exception after the clock and tree certificates.
+OPEN_EXCEPTIONS: frozenset[str] = frozenset()
 
-# The rows not closed now, with what is missing from each.
-NOT_YET_CLOSED = {
-    "T12": "the game on the transform's graph and the transform modulo a prime are searched, not proved",
-    "T20": "the square table, the plays at exactly 2N - S ticks, the fold and the triangle's floor are not in Coq",
-    "T22": "the numbers come from a search Coq has not checked",
-    "T25": "Coq stops at height 133 and uses 4 where the claim says 3.29",
-    "T26": "the cost of the last penny is argued and rests on a searched base case",
-    "T27": "the pennies and marks at the fastest pace come from a search Coq has not checked",
-    "T30": "the mixing machine's clock is searched for two, three and four registers, and open beyond",
-}
+
+def open_ledger_rows() -> set[str]:
+    section = INDEX.read_text(encoding="utf-8").split("### Chapter 22 ledger rows\n", 1)[1]
+    section = section.split("\n#", 1)[0]
+    return set(re.findall(r"^\| (T[0-9]+) \|", section, re.MULTILINE))
 
 
 def chapter22_rows() -> dict[str, dict[str, str]]:
@@ -45,21 +41,23 @@ def chapter22_rows() -> dict[str, dict[str, str]]:
 
 
 def test_the_list_only_shrinks() -> None:
-    extra = sorted(set(NOT_YET_CLOSED) - AT_THE_START)
+    extra = sorted(open_ledger_rows() - OPEN_EXCEPTIONS)
     assert not extra, f"rows added to the list of rows not yet closed: {extra}"
 
 
 def test_every_listed_row_is_a_row_of_the_chapter() -> None:
     rows = chapter22_rows()
     assert len(rows) >= 30, "chapter twenty-two's rows not found in the proof map"
-    missing = sorted(set(NOT_YET_CLOSED) - set(rows))
-    assert not missing, f"listed rows that are not rows of chapter twenty-two: {missing}"
+    marked_open = {row_id for row_id, row in rows.items()
+                   if row["status"].startswith("[Open ledger row](../../PROJECT_INDEX.md#tier-1)")}
+    assert open_ledger_rows() == marked_open, "Tier 1 and the proof map disagree on open Chapter 22 rows"
 
 
 def test_every_other_row_is_shown_cited_or_chosen() -> None:
     bad = []
+    open_rows = open_ledger_rows()
     for row_id, row in sorted(chapter22_rows().items()):
-        if row_id in NOT_YET_CLOSED:
+        if row_id in open_rows:
             continue
         kind = row["kind"].lower()
         if not kind.startswith(("shown", "cited", "chosen")):
@@ -67,3 +65,20 @@ def test_every_other_row_is_shown_cited_or_chosen() -> None:
         elif kind.startswith("shown") and not re.search(r"\([^()]*\.v\)", row["gallina"]):
             bad.append(f"{row_id}: shown, but names no theorem")
     assert not bad, "\n".join(bad)
+
+
+@pytest.mark.coq
+@pytest.mark.parametrize("game", ["four", pytest.param("five", marks=pytest.mark.per_test_timeout(1860)), "tree"])
+def test_distance_certificate_is_accepted(game: str) -> None:
+    if not shutil.which("coqc") or not shutil.which("ocamlopt"):
+        pytest.skip("requires Coq and the native OCaml compiler")
+    subprocess.run([sys.executable, str(ROOT / "scripts" / "check_ch22_layers.py"), game],
+                   cwd=ROOT, check=True, timeout=1800 if game == "five" else 900)
+
+
+@pytest.mark.per_test_timeout(240)
+@pytest.mark.parametrize("options", [["--marks", "1"], ["--marks", "2"], ["--residue"]])
+def test_last_penny_stem_certificate(options):
+    native = ["--coq"] if shutil.which("coqc") and shutil.which("ocamlopt") else []
+    subprocess.run([sys.executable, str(ROOT / "scripts" / "check_ch22_stem.py"), *options, *native],
+                   cwd=ROOT, check=True, timeout=225)

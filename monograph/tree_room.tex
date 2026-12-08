@@ -1,0 +1,377 @@
+\subsection{Reaching the root with the last penny}
+\label{last-penny-construction}
+
+Keep the number of pennies fixed at the least room for this tree. Each time you lift a penny, look down. If a required child is missing, make a mark. The question is how few marks you can finish with when the root first gets a penny. At height 35 you can do it for 30 marks. Add one level and the price goes up to 32. Going from height 66 to 67 it jumps by two again. To see why, watch the pennies that have to stay down while you work somewhere else.
+
+With $h+2$ pennies one can reach the root of the full binary tree of height
+$h$ using at most $h-5$ marks for $6\le h\le35$, and at most $h-4$ for
+$36\le h\le51$. A mark pays for lifting a penny when a required child
+is missing. A clean lift costs no mark.
+
+Trace one path up the tree. The penny under its first square is its foot. Along the way up, keep a penny on the other child at every fork. You can now play the strip game on that path because each sideways input is already there. First count what the spare pennies can do on this chain. With $p>0$
+free pennies one can reach any of its first $2^p-1$ nodes. For
+$n\le2^{p-1}$ use the clean midpoint construction. It reaches the endpoint
+alone by splitting the chain in two, cleaning the first part, cleaning the
+second while holding the midpoint, and reversing the first part. For one
+node this is a placement. The two parts have length at most $2^{p-2}$ when
+$p\ge2$. For $2^{p-1}<n<2^p$, clean the first $2^{p-1}$ nodes, hold their
+endpoint and reach the remaining $n-2^{p-1}$ with $p-1$ pennies.
+The final checkpoints depend only on $p,n$ and the chain. They use at most
+$p$ slots, and strictly fewer if $n<2^p-1$. Indeed the clean case leaves
+one (zero for the empty chain), and the recursive case adds one to the
+shorter chain's count.
+
+Here is how to clean a subtree for one mark. Clean its left child. Reach its
+right child without marks, with one slot still free. Place the parent, lift
+the left child, then undo the right-hand play while holding the parent.
+To justify this reversal, perform the right-hand construction on paper a
+second time with the parent held in place of the left child. Both lie outside
+that subtree, take one slot and give the same final checkpoints inside it.
+Reversing this second play clears exactly the pennies left on the right.
+
+For a parent of height $4$, the left subtree of height $3$ cleans with six
+pennies. On the right prepare the two left children along the right edge
+and its height-one foot, then climb two chain nodes with two spare pennies.
+This leaves a slot free in its allowance of five. For a parent of height
+$j$ with $6\le j\le132$, the clean tree construction gives its left child
+$j+3$ pennies. On the right prepare the left children along the right edge
+down to a clean height-five foot. A left subtree of height $i\ge5$ gets
+$i+4$ pennies and the foot gets eight, by the clean tree construction.
+There are $m=j-6\le126$ nodes above the foot. Its penny and the $m$ left
+children leave seven pennies for the chain out of $j+2$. Since $m<127$,
+there is a free slot at the end. This proves the one-mark cleanup in each
+of the claimed rooms.
+
+Finally follow the right edge of the height-$h$ tree. At each level
+$j=h,\ldots,7$ clean the left child with one mark, holding the previously
+cleaned children above it. Its allowance is $j+2$ pennies. At levels 6
+and 5 the left children clean without marks with eight and seven pennies,
+respectively. Clean the height-four foot for one mark with six pennies.
+Exactly five pennies remain available above this board. Preparation has
+used at most $(h-6)+1=h-5$ marks. The chain above the foot has length
+$h-4$. Up to height 35 the free climb suffices. For heights 36 through
+51 first climb 16 chain nodes with five pennies and clear all 16 except
+their endpoint. Lift the original height-four foot, paying at most one
+mark. The endpoint takes its place in the count. There are again five
+free pennies, and every required left child of the remaining chain is
+still held. The remaining $h-20$ nodes number at most 31 and can be
+climbed for free. Thus the extra mark suffices through height 51.
+
+The same extra mark reaches height 66 if it releases a different penny.
+Let the chain above the prepared height-four foot have length $m=h-4$.
+For $32\le m\le62$, use its five spare pennies to reach chain position 30.
+The preceding checkpoint count leaves a slot at 30 since $30<31$.
+Place position 31, paying nothing since both its working inputs are held.
+Now discard its left child, the sibling root that was held to support this
+one placement. This costs at most one mark, and its slot now holds
+position 31. Every move of the play to 30 involved only positions 1
+through 30. Replay that same play backwards, with position 31 held
+in place of its discarded left child. The number of free slots throughout
+the reversal is unchanged, and every required lower predecessor is
+still available. Only position 31 of the chain remains. Five pennies
+are free again. Its remaining $m-31\le31$ positions have all their
+original left inputs held, so the free climb finishes. The total is
+$h-4$ marks, including the $h-5$ spent in preparation.
+The Coq construction is \texttt{ReleasedCheckpoint.construction}.
+
+\paragraph{Why one additional level eventually costs another mark.}
+Cover the left half with your hand while the right is being worked. The covered pennies still take room. So if even one has to stay there, the right half has to get by with one fewer. To use that simple count on a whole play, we need to know exactly where to start watching.
+
+Use the binary address of each node, starting with 1 at the root. To read a child subtree as a tree in its own right, remove the first direction after that initial 1. This sends the child to 1, its two children to 2 and 3, and every further pair of children to the corresponding pair. A leaf still has the free source as predecessor. Discard moves outside the selected subtree. The remaining placements have at least as many free slots as before, and a lift sees the same required children. If another branch keeps a penny through the selected placements, the restricted play fits with one fewer penny.
+
+Immediately before a parent root is first placed both its children are held. Look back to the last board on which either child subtree was empty. The empty side, $R$, climbs from nothing to its root while the other side, $L$, stays occupied. The move out of that last board changes only $R$, so $L$ is already occupied there. Thus a lower bound for reaching a tree of height $h$ with $h+2$ pennies carries over to height $h+1$ with $h+3$. In particular the certified height-five exclusion of zero marks holds at every larger height.
+
+Two consequences will be used. First, if an unmarked play with $h+3$ pennies left a height-$h$ root alone, run it backward to the first lift of that root. Immediately before the lift both child roots are down. Apply the last-empty argument while retaining the parent as well as the other branch. One child of height $h-1$ would be reached without a mark in $h+1$ pennies. This is impossible for $h\ge6$. Second, a height-$h$ tree with $h+2$ pennies cannot reach its root unmarked from a single nonroot penny, or from nothing, for $h\ge6$. Initially one of its child subtrees is empty. Immediately before the root is placed both child roots are held, so the last-empty argument again gives a zero-mark play from nothing at height $h-1$ with $h+1$ pennies.
+
+Now let $h\ge6$ and let $d$ be any lower bound at height $h$ with $h+2$ pennies. In a height-$(h+1)$ play with $h+3$ pennies, the branch $R$ above spends at least $d$ marks. If the whole play used at most $d$, there would be no marked move anywhere in $L$. During the climb there is a board on which $R$ holds $h+2$ pennies. Otherwise its whole play fits with $h+1$, contradicting the room lower bound for a height-$h$ tree. At this board $L$ holds exactly one penny. If that penny is its root, the unmarked prefix in $L$ contradicts the first consequence. Otherwise the suffix must reach the root of $L$ from that one nonroot penny. During the suffix $R$ remains occupied, so $L$ has at most $h+2$ slots, contradicting the second consequence. Hence the height-$(h+1)$ play needs at least $d+1$. Starting from one mark at height six proves the all-height floor. Combined with the constructions, this gives the exact minimum through 35 and the upper construction through 66.
+
+Reaching the root with your last penny and reaching it with one penny still in hand are different jobs. One level up, you're going to need that spare penny to place the parent. Write $\mu(h)$ for the fewest marks to reach the root in $h+2$ pennies,
+and $\mu_s(h)$ for the fewest when the last board has a free slot.
+Immediately before a parent placement one penny is reserved for the
+parent and at least one is down on the sibling side. Hence the selected
+right branch finishes with a free slot in its own allowance. The lower
+bound just proved applies with $d=\mu_s(h)$.
+Conversely, clean the left branch in $h+3$ pennies for one mark, run a
+spare-slot optimum in the right with the remaining $h+2$ pennies, and
+place the parent. Thus $\mu(h+1)=1+\mu_s(h)$ for $6\le h\le132$.
+After any cheapest finish with all slots full, lifting a nonroot penny
+frees one slot for at most one mark. Hence $\mu(h)\le\mu_s(h)\le\mu(h)+1$.
+The excess $\mu(h)-(h-5)$ increases by one at the next height exactly
+when every cheapest finish needs all slots. It is zero at 35, at most
+one through 66, and at most two through 133.
+
+\paragraph{Why the first extra mark is forced at height 36.}
+Why does the extra mark wait until 36? On the way up, a sibling root held off to one side supplies one of the two children needed for each placement. Cover all those siblings. What's visible is a short tree at the bottom and a strip running up from it. We need to know which savings on that easier drawing could also be made on the real tree.
+
+Attach a chain of $H-5$ vertices above a height-five tree. Each chain
+vertex requires only the preceding vertex, with the tree root preceding
+the first. For $6\le H\le133$, the full tree reaches its root in $H+2$
+pennies for $H-5$ marks exactly when the smaller graph reaches its top
+in seven pennies for at most one mark.
+
+To see this, consider one reduction with a height-$(h+1)$ tree and any
+chain already attached. Ignore the chain to find the last-empty cut
+before the first placement of the tree root, as above. For $h\ge6$,
+the sibling $L$ spends at least one mark before that placement. Indeed,
+at the peak of $R$ it holds a singleton. If this is the root, its
+prefix paid a mark by the unmarked cleanup exclusion. Otherwise its
+suffix up to its root paid a mark by the singleton-start exclusion.
+This argument charges a move in $L$ itself. For $h=5$ we need no
+charge on $L$.
+
+The prefix up to the first root already costs the whole allowed floor
+$(h+1)-5$, so all subsequent moves are unmarked. Both child roots are
+held at that placement. If either subtree later became empty, take the
+first such board. The other subtree has stayed occupied throughout
+and is still occupied at the final lift. Project this segment onto the
+subtree that empties, with room reduced to $h+2$. Its initial board
+also fits, since the other side held a penny. Running the segment
+backwards gives an unmarked reach from empty to a board holding its
+height-$h$ root, impossible for every $h\ge5$. Hence $L$ stays occupied
+from the last-empty cut to the end, even during work on the chain.
+
+Start at the cut, omit $L$, and keep the parent as a unary vertex above
+$R$. The remaining board starts empty. The parent has never been placed,
+and no old chain vertex could precede its first placement. At each
+retained placement one slot was occupied on the omitted side. All
+required predecessors still hold after projection, except that the
+parent now has one fewer requirement, which can only lower a lift's
+cost. The discarded prefix and the omitted moves account for the mark
+charged to $L$, wherever that mark fell. Thus the result has room $h+2$
+and at most $h-5$ marks for $h\ge6$, or seven pennies and one mark at
+$h=5$. Repeating gives the stated small graph. Conversely, clean the
+omitted siblings from the top down, paying one mark apiece for heights
+at least six and zero for the height-five sibling. Hold these $H-5$
+roots. Seven slots and one mark remain, and each omitted predecessor is
+held throughout the replay.
+
+Why does the climb fail at height 36? Give yourself an easier board. At the bottom, two addresses with the same length and the same number of right turns will share a square. A penny at either address will do. If even this board keeps the last square out of reach, so does the tree. Fold the bottom tree by sending
+a node to the pair $(d,i)$ of its depth and the number of right turns
+in its address. For instance, go left then right. Now start over and go right then left. You end at different nodes, but both addresses have length two and one right turn. Put a penny at either one and the folded board shows a single penny on $(2,1)$. Lift the first while the second stays down and the folded board doesn't move. That's one reason you can get a lower bound from this board without claiming that every folded play could be played on the tree. In general the two children of $(d,i)$ go to $(d+1,i)$ and
+$(d+1,i+1)$. A folded cell is occupied when any representative is
+occupied. Ignore moves leaving that status unchanged. A placement
+projects to a legal placement, a free lift of the last representative
+projects to a free lift, and a paid lift projects to a lift costing at
+most one. Leaves are freely toggleable subject to room. Keep the 31
+chain positions distinct. This relaxed graph has 21 triangle cells and
+31 chain vertices.
+
+Number $(d,i)$ by $d(d+1)/2+i$ and the chain by $21,\ldots,51$.
+Represent a board by the binary integer whose set bits are its pennies.
+The certificate assigns a label $c(B)$ to 279,411 boards. It labels
+97,675 boards zero and 181,736 boards one. The following are all the
+obligations, so the table can be checked in any order.
+\begin{enumerate}
+\item Check that the empty board has label zero. Every listed board
+has at most seven set bits and bit 51 clear.
+\item For every board and vertex, allow placement when absent, with
+space and every child present. Allow a lift whenever present. Charge
+one for a lift missing a child and zero for every other allowed move.
+For each allowed toggle from $B$ to $D$ of charge $a$ with
+$c(B)+a\le1$, check that $D$ occurs and $c(D)\le c(B)+a$.
+\end{enumerate}
+Induction on moves now gives a listed board of label at most the
+accumulated charge at every prefix of a play spending at most one mark.
+Thus chain position 31 cannot be reached. To reproduce the count, give the empty board label zero and put it on a list of boards still to visit. Take one board off the list. Try every toggle allowed above and add its mark cost to the board's label. Discard totals above one. When the resulting board is new, or the total improves its old label, write down the total and put that board on the list. Stop when the list is empty. There are finitely many boards and each old label can only decrease, so this process ends. Every label comes from a play. The closure check shows that every play within the budget is covered. Counting the boards by their final labels gives the two totals above.
+
+Consequently $\mu(36)\ge32$. The all-height increase of at least one
+per level gives $\mu(h)\ge h-4$ at every $h\ge36$. With the released-checkpoint
+construction this gives $\mu(h)=h-4$ for $36\le h\le66$.
+For $67\le h\le133$, these bounds give two possible values, $h-4$ and $h-3$,
+with at most one transition between them. At the higher budget a mark
+can remain after the first placement, so the unmarked reversal used
+in the reduction needs a new argument there.
+
+There is still an exact finite reduction for the second jump. For
+$36\le H\le133$, a play for $H-4$ marks exists exactly when a
+height-35 tree with a chain of length $H-35$ can be topped in 37
+pennies and at most 31 marks. Repeat the forward reduction only at
+parent heights $j\ge36$. At each such height the newly proved floor
+$j-4$ exhausts the budget by the first placement. The unmarked
+reversal therefore applies and the sibling has paid at least one
+mark. After $H-35$ cuts the room and budget are as stated.
+Conversely, leave each omitted sibling root alone for one mark and
+keep it held while replaying the small graph. This reduces all remaining
+heights to the maximum attainable chain length for a single fixed tree.
+At height 35 the floor is 30, so a 31-mark budget can leave one move
+paid after the first root. The same reduction cannot simply be iterated
+at that step.
+
+A second certificate gives a necessary feature of any $H-4$ play at
+heights $52$ through $133$. Try the same cuts below height 36, always
+choosing the last-empty side before the first tree-root placement. If
+its sibling stays occupied to the end, the projection still works and
+removes at least one mark at child heights six or more. If all siblings
+stayed occupied, the result would be a height-five foot with at least
+47 chain positions, seven pennies and at most two marks.
+
+To exclude this, fold the foot as before and omit its bottom row of
+six leaves. For each of the five vertices immediately above that row,
+a placement needs room for two leaves and the new penny. A free lift
+needs room for the two leaves alongside the current board. With $n$
+visible pennies these requirements are $n+3\le7$ and $n+2\le7$,
+respectively. Allow a lift at a cost of one if the latter fails.
+Every original move projects to a move of no greater cost, or leaves
+the visible board unchanged. All other visible vertices retain their
+former requirements. Number the 15 surviving triangle cells first and
+the 47 chain positions next. The same two closure checks as before,
+with mark budget two, accept 4,137 rows at label zero, 36,508 at one
+and 1,153,555 at two. Bit 61 is clear on every row. Start again from the empty board with budget two and the new placement and lift rules. The same list procedure produces these three totals.
+
+Thus at some parent height $j$ from 6 through 35 the chosen sibling
+must become empty after the first parent placement. In this projected
+play the prefix reaching that parent already needs $j-5$ marks. The
+two-child reversal proves that at least one later mark is necessary
+for either side to empty. Since the budget here is at most $j-4$,
+the prefix attains its floor exactly and the rest spends exactly one
+mark. This is a necessary condition on any cheaper play above height 51.
+The construction through height 66 gives one way to use such a release.
+
+There is also a restriction after the sibling first empties. For any
+height-$h$ children with $h\ge5$, starting with one child empty,
+an unmarked play in $h+3$ slots can never again hold both child roots.
+If it did, the last-empty argument would give an unmarked reach from
+empty to one height-$h$ root in $h+2$ slots. Since a free placement
+or lift of the parent needs both child roots, the state of the parent
+is fixed after the release. The new height-66 construction realizes
+this condition by keeping position 31 held. The theorem
+\texttt{ReleasedSide.frozen\_parent} also covers a parent that was
+absent when the sibling became empty.
+
+\paragraph{Why the second extra mark is forced at height 67.}
+Follow the last mark. After it is spent, every remaining lift needs its children on the board. A penny whose child can never be put back is stuck there for the rest of the play. We'll find such a penny above the foot and count what room is left to climb.
+
+Suppose a height-67 play in 69 slots reached its root for 63 marks
+($H-4$). Apply the cuts just proved until the first sibling $L$ that
+subsequently empties. Such a cut must occur, by the 47-position
+certificate. We are now playing on a height-$j$ tree with a chain above
+it, in $j+2$ slots, with at most $j-4$ marks, for some $6\le j\le35$.
+Write $R$ for the side empty at the last-empty cut and put $h=j-1$.
+Positions on the chain, including positions exposed by later cuts, are
+numbered upwards from the height-five foot. In this numbering the
+height-$j$ parent is position $j-5$ and the target is position 62.
+
+Take the first board $t$ after the first parent placement on which
+either child subtree is empty. The prefix through the parent already
+costs at least $j-5$. The side first emptied has spent a mark since
+that placement: otherwise its moves on this segment reverse from
+empty to a board holding its height-$h$ root in $h+2$ slots. The other
+side occupied a slot at every board of the segment. This accounts
+for the last available mark. From $t$ on the parent is fixed by the
+previous lemma. If it is held, take it as an anchor. If it is absent,
+some upper chain position must be held at $t$, since the target is
+above the parent and no first upper placement could start from nothing.
+The lowest such position is fixed. Its predecessor and all positions
+between it and the absent parent stay empty, and its removal would cost
+a mark. In either case one fixed anchor is present from $t$ to the end.
+
+The other child can never empty. Its segment starting at the parent
+placement is entirely unmarked. Until $t$ a penny in the first child
+reserves one slot, and thereafter the anchor reserves one. If the
+other child emptied, reversing its own segment would again reach a
+height-$h$ root unmarked in $h+2$ slots. Since $L$ does empty by its
+selection, $L$ was the first side emptied and the last mark was spent
+in $L$.
+
+Project onto $R$ from its last-empty cut to the very end. $L$ reserves
+a slot up to $t$, the anchor reserves it after $t$, and $R$ starts empty.
+For $h\ge6$ the earlier peak argument charges $L$ once before the first
+parent placement as well as once afterwards. This leaves at most
+$j-6=h-5$ marks on $R$. For $h=5$ the final mark on $L$ alone leaves
+at most one. Thus $R$ is a play at its own minimum floor and in its
+own minimum room. It has already reached its root before $t$. The
+ordinary floor cuts within $R$ identify $h-5=j-6$ disjoint sibling
+subtrees which each stay occupied through the end. All their cuts
+occur before the first root of $R$, working successively down to the
+height-five foot. The restricted foot play fits in seven slots, spends
+at most one mark, and reaches its root before $t$.
+
+Two finite facts finish the count. First, in the prefix through $t$,
+project out $L$ but keep the upper chain. At the move making $L$ empty
+the retained board does not change. The prefix therefore fits with one
+fewer slot and the same floor budget just proved for $R$: any upper
+chain moves followed the first parent placement and the only remaining
+mark was in $L$. Apply the ordinary floor cuts to this prefix. The first
+certificate excludes position 31, so the anchor has index at most 30
+and all positions beyond 30 are empty at $t$.
+
+Second, the height-five foot retains at least two pennies on every
+board after its first root placement. To check this, use the full
+21-cell triangle with seven slots and one mark. Add a flag in bit 21,
+initially zero, set it whenever the root is present on a successor,
+and retain it thereafter. The flag occupies no slot. The certificate
+has 97,675 rows with label zero and 37,724 with label one. Check
+closure under every toggle as above and check that every flagged row
+has at least two occupied cells. Tree folding preserves the root flag
+since the root is its cell's only representative. This proves the
+claim for the actual foot. In this count the flag is part of the board key, so two otherwise identical boards with different flags are both kept.
+
+From $t$ on, the $j-6$ occupied siblings, two foot pennies and the fixed
+anchor occupy distinct slots outside positions 31 and above. At most
+$(j+2)-(j-6)-2-1=5$ slots remain for those positions. Project the
+suffix onto them, allow position 30 as a permanent source, and ignore
+all other moves. This gives an unmarked five-penny strip play from
+empty. Its last possible square is $2^5-1=31$, so the original play
+can reach at most position $30+31=61$. This contradicts the target
+62. Hence $\mu(67)\ge64$. The all-height increment carries the lower
+bound $\mu(h)\ge h-3$ to every $h\ge67$. The three-mark foot construction
+below attains it through height 133. Together the exact minima are
+\[
+ \mu(h)=\begin{cases}
+ 0&1\le h\le4,\\
+ 1&h=5,\\
+ h-5&6\le h\le35,\\
+ h-4&36\le h\le66,\\
+ h-3&67\le h\le133 .
+ \end{cases}
+\]
+
+Here is a play for the height-six foot used for the $h-3$ ceiling.
+First clean its left child with the unmarked height-five construction
+and eight pennies. Number the right subtree locally from 1, with
+children $2v,2v+1$. Starting with its board empty, toggle the following
+vertices in order. Each number tells you where to put a penny down if
+the spot is bare, or where to take one back if the spot is covered.
+Try just eight ticks. The first four cover leaves 32, 34, 33 and 35.
+Now both children of 16 are covered (32 and 33), so tick five covers 16.
+The other two leaves let tick six cover 17. The pennies on 16 and 17
+let tick seven cover their parent, 8. Why does 16 turn up again at
+tick eight? Its children are still there. You can take the penny on
+16 back for free, and the penny on 8 stays put. Read the rest of the
+list with that same rule, charging a mark for a removal when the
+children it needs are missing.
+\begin{verbatim}
+32 34 33 35 16 17 8 16 36 32 38 33 37 34 35 39 18 36 37 19
+9 38 4 9 38 19 40 38 36 39 37 18 32 36 37 33 16 8 42 16
+41 32 34 33 35 17 34 35 43 20 21 40 10 21 44 42 46 43 40 20
+45 40 41 47 22 44 45 23 11 46 5 47 2 5 11 44 45 22 40 44
+41 45 20 40 46 41 47 23 42 46 47 43 21 10 32 21 34 42 40 43
+41 20 33 40 41 35 16 32 33 17 8 17 36 34 37 35 18 36 32 37
+33 16 38 32 33 39 19 38 9 4 32 9 38 19 34 38 36 39 37 18
+33 36 37 35 16 32 17 8 48 17 50 34 49 35 32 16 32 33 51 24
+25 48 12 25 52 50 54 51 48 24 53 48 49 55 26 52 53 27 13 54
+6 13 54 27 48 54 49 55 24 48 52 49 53 26 50 52 53 51 25 12
+56 25 58 50 48 51 49 24 57 48 49 59 28 56 57 29 14 29 60 58
+61 59 30 60 56 61 57 28 62 56 57 63 31 62 15 63 7 15 3 30
+1 3
+\end{verbatim}
+The right root is now held and at most six pennies are on the right.
+Place the height-six root and lift the left child. Finish the right
+subtree by toggling these vertices.
+\begin{verbatim}
+3 1 2 3 60 61 30 60 15 7 56 15 60 30 58 60 62 61 63 31
+57 62 63 59 28 56 29 14 48 29 52 58 50 59 56 28 54 56 57 49
+24 48 53 49 26 52 51 53 25 50 55 51 27 54 12 55 13 6 12 48
+13 52 49 24 54 48 50 49 51 25 53 50 51 55 26 52 53 27 54 55
+\end{verbatim}
+For a direct check, start with an empty set and toggle each listed
+vertex. Before a placement below 32 both its children must be in the
+set. A lift below 32 costs one if either child is missing. The first
+list spends one mark and the second spends one. The intervening lift
+of the left child is the third. Including the left construction, the
+full play takes 923 moves, never exceeds eight pennies and ends with
+only the height-six root. At height $h$, clean the left sibling at each
+level down to this foot for $h-6$ marks. With these $h-6$ siblings and
+the foot held, seven pennies remain. The last $h-6\le127$ chain nodes
+can all be reached without another mark. This proves the ceiling through
+height 133.

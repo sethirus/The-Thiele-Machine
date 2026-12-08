@@ -1,0 +1,75 @@
+\subsection{How soon can a register show the answer?}
+\label{sec:plain-clock-bound}
+
+Take one empty register and watch it the first time it holds answer three all by itself. Now suppose the next whole answer it shows is five. Two things have to happen inside that same register. Three has to go and five has to come in. Even if they happen the other way round, that's two ticks. Only the first whole answer in a register gets away with one tick. Count those first answers and you've got a floor for the clock.
+
+Say you have four registers and want to see answer ten. The machine had to show one through nine along the way to unlock the following moves. At most four answers can be firsts in their registers. Even if all four cost just one tick, the other six cost at least two apiece. That's sixteen ticks before we ask whether the rest of the play can be made to fit. Here is the count with any number of registers.
+
+Start $S$ labelled registers at zero. A tick toggles one answer bit $j$ in one register. For $j>1$ another register must hold the whole answer $j-1$. A whole answer has just its own bit set. Erasure and adding entire registers are outside this move rule. If some register holds whole answer $k$ after $t$ ticks, then
+\[
+                  t\ \ge\ \max(k,2k-S).
+\]
+
+\begin{proof}
+Before bit $k>1$ first appears anywhere, another register must hold the preceding answer $k-1$ by itself at the tick that introduces bit $k$. Following this argument down shows that all $k$ whole answers $1,\ldots,k$ have appeared by time $t$. Assign each its first appearance, in the register that holds it then. The first whole answer assigned to a register takes at least one change from zero. Between one assigned answer and the next in the same register, the first answer's bit goes out and the next one's bit comes in. Working on the other registers can't do either job. If $d$ answers were assigned to it, it accounts for at least $2d-1$ ticks when $d>0$. With $u$ used registers, summing gives $t\ge2k-u$, and $u\le\min(k,S)$ gives both bounds. The changes counted for different registers are disjoint because a tick changes only one register.
+\end{proof}
+
+A penny placement is a legal toggle into an empty register. A clean lift is a toggle out of the register holding that answer. Each uses exactly one tick under the same guard. To see explicitly where the lower bound is sharp, place $1,\ldots,S$ in order. Keep square $S$ as an anchor. Remove $S-1,\ldots,1$ in descending order, placing the next new square after each removal. Every removal has its predecessor or the free source. The new block to the right of the anchor has length $S-1$. Keep its right endpoint as the next anchor and repeat within the block, whose length decreases by one each time. The successive numbers of new squares are $S,S-1,\ldots,1$. Stopping when $k$ first appears takes $k$ ticks up to $S$, and $2k-S$ ticks thereafter, through $S(S+1)/2$. This proves equality on that whole interval for every positive $S$.
+
+For four registers this proves the first ten times, ending in $12,14,16$ for answers eight to ten. For five it proves the first fifteen, ending at $25$ ticks. These are the exact times for the remaining answers. The four-register certificate below and the five-register proof in Section~\ref{sec:five-mix-clock} establish the lower bounds.
+\[
+\begin{array}{c|c|l}
+ S & \text{answers} & \text{minimum ticks}\\ \hline
+ 4 & 11\text{--}15 & 20,\ 24,\ 28,\ 32,\ 38\\
+ 5 & 16\text{--}23 & 29,\ 33,\ 37,\ 41,\ 45,\ 49,\ 53,\ 57\\
+ 5 & 24\text{--}31 & 61,\ 65,\ 71,\ 77,\ 83,\ 89,\ 97,\ 105
+\end{array}
+\]
+All four-register schedules and the five-register schedules through answer 28 can be reconstructed from pennies as follows. Start at the empty set and queue each new penny board once, in order of discovery. From a board try each square in increasing order up to the target, toggling it when its predecessor is present or the square is one, and rejecting any board larger than $S$. Store the predecessor of each newly queued board. Stop upon discovering a board holding the target and follow the stored predecessors back to the empty board. Each toggle in the resulting list translates to the one-register move above. The book check reads the proposed lists, checks that each new register board is a legal successor of its predecessor, counts the list and tests for the requested whole answer at the end.
+
+\subsection{What four registers can do after answer ten}
+\label{four-register-certificate}
+
+With four registers and no erasures, the first ticks for whole answers
+11 through 15 are respectively $20,24,28,32,38$. Here is a finite proof
+of the lower bounds. Encode a board as the sorted list of its four
+register values. Sorting preserves every move: a permutation takes the
+register being changed to its new position and sends a distinct guard
+register to a distinct guard position. Equal copies cause no ambiguity.
+Picking either equal copy as the target leaves the same multiset of
+possible guards among the other three.
+
+Let $L_0$ consist of the four zeroes. To form $L_{t+1}$, take each board
+of $L_t$, choose a target register, and toggle either answer one or the
+bit immediately above any whole answer in the other three registers.
+Sort each result, discard duplicates and discard boards in earlier layers.
+Stop after $L_{37}$. Every first arrival at tick $t+1$ extends a board
+first reached at tick $t$, since a shorter prefix with the same register
+values could be substituted. This proves the recurrence by induction.
+For reproduction, the numbers of new boards, read from left to right
+in consecutive lines starting at tick zero, are
+\[
+\begin{gathered}
+1,1,2,7,22,64,183,469,1046,2083,\\
+3899,6828,11229,17532,26082,36998,50439,66483,84841,104813,\\
+125611,146719,167898,188828,208826,226831,242191,255439,\\
+267311,277839,287202,295631,302240,306113,307765,307525,\\
+303925,295388.
+\end{gathered}
+\]
+
+How could you check the bottom of a price without trusting the search that wrote it down? Start your own clock at zero. Suppose the number beside your board is at most what your clock says. If every move leads to a number at most one higher, your clock can never fall behind the number on the board. A board marked 20 is out of reach on tick 19. Here are the exact checks for those numbers.
+
+The certificate gives each listed board a label $d$. To verify it
+independently, check that the empty board has label zero. For each row
+with $d<37$, enumerate all legal toggles and find a row with the resulting
+four values and label at most $d+1$. For each of the five answers, check
+that any row holding it has label at least the claimed time.
+These tests imply the lower bounds even if the generator assigned smaller
+labels than the true distances: induction on the actual play gives a
+matching row with label at most its elapsed time for every prefix through
+tick 37. A first arrival below its claimed time would give incompatible
+inequalities on that row. The checked penny plays attain all five times.
+Permitting mixing therefore gives exactly the penny times at four registers.
+
+The finite check used 4,926,304 rows. To obtain the numbers starting with a blank sheet, keep the first tick at which each requested whole answer occurs in a layer. For the last answer, generate the successors of layer 37 as well. The first landing with answer 15 is at tick 38. A computer checked all the rows against the move rule above.

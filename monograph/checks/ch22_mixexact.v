@@ -3651,3 +3651,1807 @@ Print Assumptions one_register_holds_only_the_first_answer.
 Print Assumptions with_nothing_erased_the_wall_is_bennetts.
 Print Assumptions a_cruder_ceiling_for_every_number_of_registers.
 Print Assumptions ten_moves_reach_the_wall_with_two_registers.
+
+(* Exact first-arrival times for guarded queries with no erasure. *)
+From Coq Require Import List Arith Bool Lia NArith PArith MSets.MSetPositive.
+Import ListNotations.
+Module TickCount.
+Open Scope nat_scope.
+Inductive timed (s : nat) : nat -> list N -> Prop :=
+| start : timed s 0 (repeat 0%N s)
+| tick t A B : timed s t A -> pstep A B 0 -> timed s (S t) B.
+
+Definition choices (other : list N) :=
+  e 1 :: map (fun x => e (S (lead x))) (filter is_unit other).
+Fixpoint moves (before after : list N) :=
+  match after with [] => [] | r::tail =>
+  map (fun bit => rev before ++ N.lxor r bit :: tail) (choices (rev before ++ tail))
+    ++ moves (r::before) tail end.
+
+Lemma choices_spec other bit : In bit (choices other) <->
+  bit=e 1 \/ exists k, 2<=k /\ In (e (k-1)) other /\ bit=e k.
+Proof.
+  unfold choices; simpl; rewrite in_map_iff. split.
+  - intros [<-|(z & <- & Z)]; [auto|]. apply filter_In in Z as [I U].
+    destruct (Nat.eq_dec (lead z) 0) as [E|E]; [left; rewrite E; reflexivity|right].
+    exists (S (lead z)); replace (S (lead z)-1) with (lead z) by lia.
+    apply is_unit_spec in U. repeat split; try lia; congruence.
+  - intros [->|(k & K & I & ->)]; [auto|right]. exists (e (k-1)).
+    rewrite lead_e. split; [f_equal; lia|apply filter_In; auto using is_unit_e].
+Qed.
+Lemma move_parts A r B Q : In Q (map (fun bit => A ++ N.lxor r bit :: B) (choices (A++B))) <->
+  exists bit, (bit=e 1 \/ exists k, 2<=k /\ In (e (k-1)) (A++B) /\ bit=e k) /\ Q=A++N.lxor r bit::B.
+Proof. rewrite in_map_iff. split; intros (x & H & J); exists x; pose proof (choices_spec (A++B) x); intuition congruence. Qed.
+
+Lemma moves_parts before tail Q : In Q (moves before tail) <->
+  exists a r b bit, tail=a++r::b /\ Q=(rev before++a)++N.lxor r bit::b /\
+    (bit=e 1 \/ exists k, 2<=k /\ In (e (k-1)) ((rev before++a)++b) /\ bit=e k).
+Proof.
+  revert before. induction tail as [|v tail IH]; intros before; cbn [moves].
+  - split; [contradiction|intros (a & r & b & bit & E & _); destruct a; discriminate].
+  - rewrite in_app_iff,move_parts,IH. split.
+    + intros [(bit & T & Q')|(a & r & b & bit & A & Q' & T)].
+      * exists [],v,tail,bit. rewrite app_nil_r; auto.
+      * exists (v::a),r,b,bit. cbn [rev] in *. replace ((rev before ++ [v]) ++ a) with (rev before ++ v::a) in Q',T by (rewrite <- app_assoc; reflexivity). subst tail; auto.
+    + intros ([|x a] & r & b & bit & E & Q' & T).
+      * simpl in E; inversion E; subst. rewrite app_nil_r in *. left; eauto.
+      * simpl in E; inversion E; subst. right. exists a,r,b,bit. cbn [rev]; replace ((rev before ++ [x]) ++ a) with (rev before ++ x::a) by (rewrite <- app_assoc; reflexivity); auto.
+Qed.
+
+Lemma moves_exact R Q : In Q (moves [] R) <-> pstep R Q 0.
+Proof.
+  rewrite moves_parts. simpl. split.
+  - intros (a & r & b & bit & -> & -> & [->|(k & K & I & ->)]); constructor; auto.
+  - intro P. inversion P; subst.
+    + exists A,r,B,(e 1); auto.
+    + exists A,r,B,(e k); repeat split; auto; right; exists k; auto.
+Qed.
+
+(* A prefix code for a list of registers lets the search discard
+   duplicate boards while keeping the registers in their actual order. *)
+Fixpoint pack (v rest : positive) :=
+  match v with xH => xO rest | xO t => xI (xO (pack t rest))
+  | xI t => xI (xI (pack t rest)) end.
+Lemma pack_inj a : forall b q r, pack a q = pack b r -> a=b /\ q=r.
+Proof.
+  induction a; destruct b; simpl; intros; try discriminate;
+  repeat match goal with H : xI _ = xI _ |- _ => injection H; clear H; intro H
+                       | H : xO _ = xO _ |- _ => injection H; clear H; intro H end;
+  try (apply IHa in H); intuition congruence.
+Qed.
+Fixpoint key (R : list N) : positive :=
+  match R with [] => xH | x::t => xI (pack (N.succ_pos x) (key t)) end.
+Lemma key_inj A : forall B, key A=key B -> A=B.
+Proof.
+  induction A; destruct B; simpl; intros; try congruence.
+  injection H as H. apply pack_inj in H as [E F].
+  apply (f_equal N.pos) in E; rewrite !N.succ_pos_spec in E; apply N.succ_inj in E.
+  f_equal; auto.
+Qed.
+Definition unique := pair PositiveSet.empty (@nil (list N)).
+Definition insert R (p : PositiveSet.t * list (list N)) :=
+  if PositiveSet.mem (key R) (fst p) then p else (PositiveSet.add (key R) (fst p), R::snd p).
+Definition compact rows := fold_right insert unique rows.
+
+Lemma compact_ok rows : forall R,
+  (PositiveSet.In (key R) (fst (compact rows)) <-> In R rows) /\
+  (In R (snd (compact rows)) <-> In R rows).
+Proof.
+  induction rows as [|x xs IH]; intros R.
+  - simpl. split; [split; [apply PositiveSet.empty_spec|contradiction]|tauto].
+  - change (compact (x::xs)) with (insert x (compact xs)).
+    unfold insert. destruct (PositiveSet.mem (key x) (fst (compact xs))) eqn:E.
+    + apply PositiveSet.mem_spec in E. apply (proj1 (IH x)) in E. simpl In.
+      destruct (IH R) as [A B]. rewrite A,B. intuition congruence.
+    + cbn [fst snd In]. rewrite PositiveSet.add_spec. destruct (IH R) as [A B].
+      rewrite A, B. unfold PositiveSet.E.eq.
+      assert (F : key R = key x <-> x = R).
+      { split; intro G; [symmetry; apply key_inj|]; congruence. }
+      rewrite F. tauto.
+Qed.
+
+Fixpoint layer s t :=
+  match t with 0 => [repeat 0%N s] | S u => snd (compact (flat_map (moves []) (layer s u))) end.
+Lemma layer_exact s t : forall R, In R (layer s t) <-> timed s t R.
+Proof.
+  induction t; intros R.
+  - simpl; split; [intros [<-|[]]; constructor|intros P; inversion P; auto].
+  - cbn [layer]. rewrite (proj2 (compact_ok _ R)), in_flat_map.
+    split; [intros (A & X & Y); exact (tick s t A R (proj1 (IHt A) X) (proj1 (moves_exact A R) Y))|].
+    intro P. inversion P; subst. eexists; split; [apply IHt|apply moves_exact]; eassumption.
+Qed.
+
+Definition hit k rows := existsb (fun R => existsb (N.eqb (e k)) R) rows.
+Lemma hit_layer s t k : hit k (layer s t) = true <->
+  exists R, timed s t R /\ In (e k) R.
+Proof.
+  unfold hit. rewrite existsb_exists. split.
+  - intros (R & I & E). apply existsb_exists in E as (z & Z & E).
+    apply N.eqb_eq in E; subst. exists R; split; [apply layer_exact|]; assumption.
+  - intros (R & T & I). exists R; split; [apply layer_exact; assumption|].
+    apply existsb_exists. exists (e k); split; [assumption|apply N.eqb_refl].
+Qed.
+
+(* Check all first-arrival times in one traversal of successive time layers.
+   Entry k in the table is the first time that answer k+1 is present. *)
+Definition entry_ok now rows (p : nat * nat) :=
+  match Nat.compare now (snd p) with
+  | Lt => negb (hit (fst p) rows) | Eq => hit (fst p) rows | Gt => true end.
+Definition advance rows := snd (compact (flat_map (moves []) rows)).
+Fixpoint verify (count now : nat) rows table :=
+  forallb (entry_ok now rows) table &&
+  match count with 0 => true | S n => verify n (S now) (advance rows) table end.
+Lemma verify_at s count now table : verify count now (layer s now) table = true ->
+  forall u k t, now <= u <= now+count -> In (k,t) table ->
+  entry_ok u (layer s u) (k,t) = true.
+Proof.
+  revert now. induction count; intros now V u k t B I; apply andb_true_iff in V as [H V].
+  - replace u with now by lia. apply forallb_forall with (x:=(k,t)) in H; auto.
+  - destruct (Nat.eq_dec u now) as [->|D].
+    + apply forallb_forall with (x:=(k,t)) in H; auto.
+    + apply (IHcount (S now)); try assumption; lia.
+Qed.
+Definition first_arrival s k t :=
+  (exists R, timed s t R /\ In (e k) R) /\
+  forall u R, timed s u R -> In (e k) R -> t<=u.
+Lemma verified_times s count table :
+  verify count 0 (layer s 0) table = true -> forall k t, In (k,t) table ->
+  t <= count -> first_arrival s k t.
+Proof.
+  intros H k t E B; split.
+  - apply hit_layer. pose proof (verify_at s count 0 table H t k t ltac:(lia) E) as V.
+    unfold entry_ok in V; simpl in V; rewrite Nat.compare_refl in V; exact V.
+  - intros u R P I. destruct (le_gt_dec t u) as [L|G]; [exact L|].
+    pose proof (verify_at s count 0 table H u k t ltac:(lia) E) as V.
+    unfold entry_ok in V; simpl in V. rewrite (proj2 (Nat.compare_lt_iff _ _) G) in V.
+    apply negb_true_iff in V. assert (hit k (layer s u)=true) by (apply hit_layer; eauto).
+    congruence.
+Qed.
+Definition indexed (times : list nat) := combine (seq 1 (length times)) times.
+Theorem first_arrivals_for_two_registers : forall k t,
+  In (k,t) (indexed [1;2;4]) -> first_arrival 2 k t.
+Proof.
+  intros k t I; eapply (verified_times 2 4 (indexed [1;2;4])); [vm_compute; reflexivity|exact I|].
+  simpl in I; repeat (destruct I as [I|I]; [inversion I; lia|]); contradiction.
+Qed.
+Theorem first_arrivals_for_three_registers : forall k t,
+  In (k,t) (indexed [1;2;3;5;7;9;13]) -> first_arrival 3 k t.
+Proof.
+  intros k t I; eapply (verified_times 3 13 (indexed [1;2;3;5;7;9;13])); [vm_compute; reflexivity|exact I|].
+  simpl in I; repeat (destruct I as [I|I]; [inversion I; lia|]); contradiction.
+Qed.
+Theorem first_arrivals_for_four_registers_through_seven : forall k t,
+  In (k,t) (indexed [1;2;3;4;6;8;10]) -> first_arrival 4 k t.
+Proof.
+  intros k t I; eapply (verified_times 4 10 (indexed [1;2;3;4;6;8;10])); [vm_compute; reflexivity|exact I|].
+  simpl in I; repeat (destruct I as [I|I]; [inversion I; lia|]); contradiction.
+Qed.
+End TickCount.
+Print Assumptions TickCount.first_arrivals_for_two_registers.
+Print Assumptions TickCount.first_arrivals_for_three_registers.
+Print Assumptions TickCount.first_arrivals_for_four_registers_through_seven.
+
+Module WholeClock.
+Import TickCount.
+Definition count_units (R:list N) := length (filter is_unit R).
+Definition frontier m (R:list N) :=
+  (forall k, In (e k) R -> k<=m) /\
+  (forall x, In x R -> forall i, m+1<i -> tb x i=false).
+Lemma units_parts A x B : count_units (A++x::B) =
+  count_units A + (if is_unit x then 1 else 0) + count_units B.
+Proof. unfold count_units. rewrite filter_app,app_length; simpl.
+  destruct (is_unit x); simpl; lia.
+Qed.
+Lemma one_flip_between_units i j k : N.lxor (e i) (e j) <> e k.
+Proof.
+  intro H. destruct (Nat.eq_dec i j) as [->|D].
+  - rewrite N.lxor_nilpotent in H. exact (e_nonzero k (eq_sym H)).
+  - assert (T : forall l, xorb (l=?i) (l=?j)=(l=?k)).
+    { intro l. apply (f_equal (fun x=>tb x l)) in H. now rewrite tb_xor,!tb_e in H. }
+    pose proof (T i) as A. pose proof (T j) as B.
+    rewrite Nat.eqb_refl, (proj2 (Nat.eqb_neq _ _) D) in A.
+    rewrite Nat.eqb_refl, (proj2 (Nat.eqb_neq _ _) (not_eq_sym D)) in B.
+    simpl in A,B. symmetry in A,B. apply Nat.eqb_eq in A,B. lia.
+Qed.
+
+Lemma tick_bound A r B k m t :
+  k<=m+1 -> frontier m (A++r::B) ->
+  2*m<=t+count_units (A++r::B) -> m<=t ->
+  let y:=N.lxor r (e k) in
+  exists n, frontier n (A++y::B) /\ 2*n<=S t+count_units (A++y::B) /\ n<=S t.
+Proof.
+  intros K [units bits] budget time y.
+  assert (old : forall x, In x (A++B) -> In x (A++r::B)).
+  { intro x; rewrite !in_app_iff; simpl; tauto. }
+  assert (fresh_bits : forall x, In x (A++y::B) -> forall i,m+1<i -> tb x i=false).
+  { intros x X i I. rewrite in_app_iff in X. simpl in X.
+    destruct X as [L|[<-|R]].
+    - apply bits; auto using in_or_app.
+    - unfold y. rewrite tb_xor,tb_e. rewrite (bits r ltac:(apply in_or_app; right; left; reflexivity) i I).
+      rewrite (proj2 (Nat.eqb_neq i k) ltac:(lia)). reflexivity.
+    - apply bits; [apply old,in_or_app; auto|auto]. }
+  assert (UY : is_unit y=true -> r <> e (lead r)).
+  { intros Y R. apply is_unit_spec in Y. unfold y in Y. rewrite R in Y at 1.
+    eapply one_flip_between_units; eauto. }
+  assert (Next: forall j, y=e j -> j<=m+1).
+  { intros j ->. destruct (Nat.le_gt_cases j (m+1)); auto.
+    specialize (fresh_bits (e j) ltac:(apply in_or_app; right; left; reflexivity) j ltac:(lia)).
+    rewrite tb_e,Nat.eqb_refl in fresh_bits. discriminate. }
+  rewrite units_parts in budget.
+  destruct (is_unit y) eqn:Y.
+  - assert (R : is_unit r=false).
+    { destruct (is_unit r) eqn:R; auto. exfalso. apply (UY eq_refl),is_unit_spec; auto. }
+    pose proof (proj1 (is_unit_spec y) Y) as shape.
+    exists (Nat.max m (lead y)).
+    assert (J:=Next _ shape).
+    split.
+    + split.
+      * intros j X. rewrite in_app_iff in X. simpl in X.
+        destruct X as [L|[E|L]].
+        -- assert (j<=m) by (apply units,old,in_or_app; auto); lia.
+        -- assert (lead y=j) by (rewrite E; apply lead_e). lia.
+        -- assert (j<=m) by (apply units,old,in_or_app; auto); lia.
+      * intros x X i I. apply fresh_bits; auto; lia.
+    + rewrite units_parts,R in *. rewrite Y; lia.
+  - exists m. split.
+    + split; [|exact fresh_bits]. intros j X. rewrite in_app_iff in X. simpl in X.
+      destruct X as [L|[E|L]]; try (apply units,old,in_or_app; auto; fail).
+      rewrite E,is_unit_e in Y; discriminate.
+    + rewrite units_parts,Y. destruct (is_unit r); lia.
+Qed.
+
+Lemma progress_invariant s t R : timed s t R ->
+  length R=s /\ exists m, frontier m R /\ 2*m<=t+count_units R /\ m<=t.
+Proof.
+  intro play. induction play as [|t A B path [len [m [F [budget time]]]] step].
+  - split; [apply repeat_length|]. exists 0. split; [split|lia].
+    + intros k X. apply repeat_spec in X. exfalso; exact (e_nonzero k X).
+    + intros x X i _. apply repeat_spec in X. subst. apply tb_0.
+  - inversion step; subst; split; try (rewrite !app_length; simpl; reflexivity).
+    + eapply tick_bound; eauto; lia.
+    + eapply tick_bound; eauto. destruct F as [units bits].
+      assert (k-1<=m) by (apply units; rewrite in_app_iff in *; simpl; tauto). lia.
+Qed.
+Theorem plain_tick_floor s t R k : timed s t R -> In (e k) R ->
+  k<=t /\ 2*k<=t+s.
+Proof.
+  intros P I. destruct (progress_invariant _ _ _ P) as [len [m [[U _] [budget T]]]].
+  specialize (U _ I). pose proof (filter_length_le is_unit R). unfold count_units in *. lia.
+Qed.
+End WholeClock.
+Print Assumptions WholeClock.plain_tick_floor.
+
+Module ClockWitness.
+Import TickCount.
+Fixpoint toggle_first (old new:N) (R:list N) :=
+  match R with []=>[] | r::rest => if N.eqb r old then new::rest else r::toggle_first old new rest end.
+Definition proposed (R:list N) k :=
+  if existsb (N.eqb (e k)) R then toggle_first (e k) 0%N R
+  else toggle_first 0%N (e k) R.
+Fixpoint same_board (R Q:list N) : bool :=
+  match R,Q with [],[]=>true | x::xs,y::ys=>N.eqb x y && same_board xs ys | _,_=>false end.
+Lemma same_board_ok R Q : same_board R Q=true <-> R=Q.
+Proof. revert Q; induction R; destruct Q; simpl; try (intuition discriminate).
+  rewrite andb_true_iff,N.eqb_eq,IHR. intuition congruence.
+Qed.
+Fixpoint check target R (path:list nat) :=
+  match path with
+  | []=>existsb (N.eqb (e target)) R
+  | k::rest=>let Q:=proposed R k in
+    existsb (same_board Q) (moves [] R) && check target Q rest end.
+Lemma checked_path s path target : forall t R, timed s t R -> check target R path=true ->
+  exists B,timed s (t+length path) B /\ In (e target) B.
+Proof.
+  induction path as [|k path IH]; intros t R T H; simpl in H |- *.
+  - apply existsb_exists in H as [v [V Eq]]. apply N.eqb_eq in Eq. subst.
+    exists R. now rewrite Nat.add_0_r.
+  - apply andb_true_iff in H as [H W]. apply existsb_exists in H as [B [M E]].
+    apply same_board_ok in E. subst. apply moves_exact in M.
+    replace (t+S (length path)) with (S t+length path) by lia. eapply IH; [econstructor; eauto|exact W].
+Qed.
+Definition witnesses4 : list (list nat) := [
+[1];
+[1;2];
+[1;2;3];
+[1;2;3;4];
+[1;2;1;3;4;5];
+[1;2;1;3;4;3;5;6];
+[1;2;1;3;4;3;5;6;5;7];
+[1;2;1;3;4;5;4;3;6;7;6;8];
+[1;2;3;2;1;4;5;6;5;4;7;8;7;9];
+[1;2;3;4;3;2;1;5;6;7;6;5;8;9;8;10];
+[1;2;1;3;4;5;4;1;3;2;1;6;7;8;7;6;9;10;9;11];
+[1;2;1;3;4;3;5;6;5;3;4;1;3;2;1;7;8;9;8;7;10;11;10;12];
+[1;2;1;3;4;3;5;6;5;3;4;1;3;2;1;7;8;7;9;10;9;7;8;7;11;12;11;13];
+[1;2;3;2;1;4;5;4;6;7;6;4;5;1;4;2;3;2;1;8;9;8;10;11;10;8;9;8;12;13;12;14];
+[1;2;3;4;3;2;1;5;6;5;7;8;7;5;6;1;5;2;1;3;4;1;3;2;1;9;10;9;11;12;11;9;10;9;13;14;13;15]].
+Definition witnesses5 : list (list nat) := [
+[1];
+[1;2];
+[1;2;3];
+[1;2;3;4];
+[1;2;3;4;5];
+[1;2;1;3;4;5;6];
+[1;2;1;3;4;3;5;6;7];
+[1;2;1;3;4;3;5;6;5;7;8];
+[1;2;1;3;4;3;5;6;5;7;8;7;9];
+[1;2;1;3;4;3;5;6;7;6;5;8;9;8;10];
+[1;2;1;3;4;5;4;3;6;7;8;7;6;9;10;9;11];
+[1;2;1;3;4;5;6;5;4;3;7;8;9;8;7;10;11;10;12];
+[1;2;3;2;1;4;5;6;7;6;5;4;8;9;10;9;8;11;12;11;13];
+[1;2;3;4;3;2;1;5;6;7;8;7;6;5;9;10;11;10;9;12;13;12;14];
+[1;2;3;4;5;4;3;2;1;6;7;8;9;8;7;6;10;11;12;11;10;13;14;13;15];
+[1;2;1;3;4;5;6;5;1;4;3;2;1;7;8;9;10;9;8;7;11;12;13;12;11;14;15;14;16];
+[1;2;1;3;4;3;5;6;7;6;1;5;3;4;3;2;1;8;9;10;11;10;9;8;12;13;14;13;12;15;16;15;17];
+[1;2;1;3;4;3;5;6;5;7;8;7;5;6;1;5;3;4;3;2;1;9;10;11;12;11;10;9;13;14;15;14;13;16;17;16;18];
+[1;2;1;3;4;3;5;6;5;7;8;7;5;6;1;5;3;4;3;2;1;9;10;9;11;12;13;12;9;11;10;9;14;15;16;15;14;17;18;17;19];
+[1;2;1;3;4;3;5;6;5;7;8;7;5;6;1;5;3;4;3;2;1;9;10;9;11;12;11;13;14;13;11;12;9;11;10;9;15;16;17;16;15;18;19;18;20];
+[1;2;1;3;4;3;5;6;5;7;8;7;5;6;1;5;3;4;3;2;1;9;10;9;11;12;11;13;14;13;11;12;9;11;10;9;15;16;15;17;18;17;15;16;15;19;20;19;21];
+[1;2;1;3;4;3;5;6;5;7;8;7;5;6;1;5;3;4;3;2;1;9;10;11;10;9;12;13;12;14;15;14;12;13;9;12;10;11;10;9;16;17;16;18;19;18;16;17;16;20;21;20;22];
+[1;2;1;3;4;5;4;3;6;7;6;8;9;8;6;7;3;6;4;5;1;4;3;2;1;10;11;12;11;10;13;14;13;15;16;15;13;14;10;13;11;12;11;10;17;18;17;19;20;19;17;18;17;21;22;21;23];
+[1;2;3;2;1;4;5;6;5;4;7;8;7;9;10;9;7;8;4;7;5;6;1;5;2;4;3;2;1;11;12;13;12;11;14;15;14;16;17;16;14;15;11;14;12;13;12;11;18;19;18;20;21;20;18;19;18;22;23;22;24];
+[1;2;3;4;3;2;1;5;6;7;6;5;8;9;8;10;11;10;8;9;5;8;6;7;1;6;2;5;3;4;3;2;1;12;13;14;13;12;15;16;15;17;18;17;15;16;12;15;13;14;13;12;19;20;19;21;22;21;19;20;19;23;24;23;25];
+[1;2;3;4;3;2;1;5;6;7;6;5;8;9;8;10;11;10;8;9;5;8;6;7;1;6;2;5;3;4;3;2;1;12;13;14;15;14;13;12;16;17;16;18;19;18;16;17;12;16;13;12;14;15;12;14;13;12;20;21;20;22;23;22;20;21;20;24;25;24;26];
+[1;2;3;4;3;2;1;5;6;7;8;7;6;5;9;10;9;11;12;11;9;10;5;9;6;5;7;8;1;7;5;6;2;5;3;4;3;2;1;13;14;15;16;15;14;13;17;18;17;19;20;19;17;18;13;17;14;13;15;16;13;15;14;13;21;22;21;23;24;23;21;22;21;25;26;25;27];
+[1;2;3;4;5;4;3;2;1;6;7;8;9;8;7;6;10;11;10;12;13;12;10;11;6;10;7;6;8;9;1;8;2;1;6;7;3;6;4;5;1;4;3;2;1;14;15;16;17;16;15;14;18;19;18;20;21;20;18;19;14;18;15;14;16;17;14;16;15;14;22;23;22;24;25;24;22;23;22;26;27;26;28];
+[1;2;1;3;4;5;6;5;1;4;3;2;1;7;8;9;10;9;8;7;11;12;11;13;14;13;11;12;7;11;8;7;9;10;1;9;2;1;7;8;3;7;4;3;5;6;1;5;3;4;3;2;1;15;16;17;18;17;16;15;19;20;19;21;22;21;19;20;15;19;16;15;17;18;15;17;16;15;23;24;23;25;26;25;23;24;23;27;28;27;29];
+[1;2;1;3;4;3;5;6;7;6;1;5;3;4;3;2;1;8;9;10;11;10;9;8;12;13;12;14;15;14;12;13;8;12;9;8;10;11;1;10;8;9;2;8;3;2;1;4;5;4;6;7;1;6;4;5;2;4;3;2;1;16;17;18;19;18;17;16;20;21;20;22;23;22;20;21;16;20;17;16;18;19;16;18;17;16;24;25;24;26;27;26;24;25;24;28;29;28;30];
+[1;2;1;3;4;3;5;6;5;7;8;7;5;6;1;5;3;4;3;2;1;9;10;11;12;11;10;9;13;14;13;15;16;15;13;14;9;13;10;9;11;12;1;11;2;1;9;10;3;9;4;3;1;2;1;5;6;5;7;8;1;7;5;6;2;5;3;4;3;2;1;17;18;19;20;19;18;17;21;22;21;23;24;23;21;22;17;21;18;17;19;20;17;19;18;17;25;26;25;27;28;27;25;26;25;29;30;29;31]].
+
+Definition table4 := indexed [1;2;3;4;6;8;10;12;14;16;20;24;28;32;38].
+Definition table5 := indexed [1;2;3;4;5;7;9;11;13;15;17;19;21;23;25;29;33;37;41;45;49;53;57;61;65;71;77;83;91;99;109].
+Fixpoint accepts s (table:list (nat*nat)) paths :=
+  match table,paths with
+  | [],[]=>true
+  | (k,t)::rows,path::rest=>
+      (length path=?t) && check k (repeat 0%N s) path && accepts s rows rest
+  | _,_=>false end.
+Lemma accepted s table paths k t : accepts s table paths=true -> In (k,t) table ->
+  exists B,timed s t B /\ In (e k) B.
+Proof.
+  revert paths; induction table as [|[i u] rows IH]; intros [|path rest] A I; try discriminate; try contradiction.
+  simpl in A,I. apply andb_true_iff in A as [H A]. apply andb_true_iff in H as [N H].
+  destruct I as [I|I]; [|eapply IH; eauto]. inversion I; subst. apply Nat.eqb_eq in N.
+  subst. apply (checked_path s path k 0 _ (start s) H).
+Qed.
+Lemma accepts_four : accepts 4 table4 witnesses4=true.
+Proof. vm_compute; reflexivity. Qed.
+Lemma accepts_five : accepts 5 table5 witnesses5=true.
+Proof. vm_compute; reflexivity. Qed.
+Theorem attained_four k t : In (k,t) table4 -> exists B,timed 4 t B /\ In (e k) B.
+Proof. apply (accepted _ _ _ _ _ accepts_four). Qed.
+Theorem attained_five k t : In (k,t) table5 -> exists B,timed 5 t B /\ In (e k) B.
+Proof. apply (accepted _ _ _ _ _ accepts_five). Qed.
+Lemma tight s k t : (exists B,timed s t B /\ In (e k) B) ->
+  t=Nat.max k (2*k-s) -> first_arrival s k t.
+Proof. intros U ->. split; auto. intros u R P I. pose proof (WholeClock.plain_tick_floor _ _ _ _ P I); lia. Qed.
+Lemma early_four : forallb (fun row=> (10 <? fst row) || (snd row =? Nat.max (fst row) (2*fst row-4))) table4=true.
+Proof. reflexivity. Qed.
+Lemma early_five : forallb (fun row=> (15 <? fst row) || (snd row =? Nat.max (fst row) (2*fst row-5))) table5=true.
+Proof. reflexivity. Qed.
+Theorem exact_four_through_ten k t : In (k,t) table4 -> k<=10 -> first_arrival 4 k t.
+Proof. intros I K. apply tight; [auto using attained_four|].
+  pose proof early_four as H. apply forallb_forall with (x:=(k,t)) in H; auto.
+  apply orb_true_iff in H as [H|H]; [apply Nat.ltb_lt in H; simpl in *; lia|now apply Nat.eqb_eq in H].
+Qed.
+Theorem exact_five_through_fifteen k t : In (k,t) table5 -> k<=15 -> first_arrival 5 k t.
+Proof. intros I K. apply tight; [auto using attained_five|].
+  pose proof early_five as H. apply forallb_forall with (x:=(k,t)) in H; auto.
+  apply orb_true_iff in H as [H|H]; [apply Nat.ltb_lt in H; simpl in *; lia|now apply Nat.eqb_eq in H].
+Qed.
+End ClockWitness.
+Print Assumptions ClockWitness.attained_four.
+Print Assumptions ClockWitness.attained_five.
+Print Assumptions ClockWitness.exact_four_through_ten.
+Print Assumptions ClockWitness.exact_five_through_fifteen.
+
+Module TableCoordinates.
+Section Table.
+Variable row : nat -> N.
+Fixpoint rebuild (pennies:list nat) (v:N) : N :=
+  match pennies with
+  | [] => 0%N
+  | p::rest => let tail:=rebuild rest v in
+      if tb v p then N.lxor (row p) tail else tail
+  end.
+
+Lemma rebuild_zero P : rebuild P 0=0%N.
+Proof. induction P; simpl; auto. Qed.
+Lemma rebuild_xor P x y : rebuild P (N.lxor x y)=N.lxor (rebuild P x) (rebuild P y).
+Proof.
+  induction P as [|p rest IH]; simpl; auto. rewrite tb_xor,IH.
+  destruct (tb x p),(tb y p); simpl; xsolve.
+Qed.
+Lemma rebuild_from_pennies P x y :
+  (forall p, In p P -> tb x p=tb y p) -> rebuild P x=rebuild P y.
+Proof.
+  induction P as [|p rest IH]; simpl; intro H; auto.
+  rewrite (H p ltac:(auto)),IH; auto.
+Qed.
+Lemma rebuild_basis P p :
+  NoDup P -> (forall j, In j P -> tb (row p) j=(j=?p)) ->
+  rebuild P (row p)=(if existsb (Nat.eqb p) P then row p else 0%N).
+Proof.
+  intros nd; induction nd as [|j rest absent nd IH]; intro tags; simpl; auto.
+  rewrite tags by (left; reflexivity).
+  rewrite IH by (intros; apply tags; right; auto).
+  destruct (Nat.eq_dec p j) as [->|D].
+  - rewrite Nat.eqb_refl. simpl.
+    assert (existsb (Nat.eqb j) rest=false).
+    { destruct (existsb (Nat.eqb j) rest) eqn:E; auto.
+      apply existsb_exists in E as [x [I Y]]. apply Nat.eqb_eq in Y; congruence. }
+    rewrite H. apply N.lxor_0_r.
+  - rewrite (proj2 (Nat.eqb_neq p j) D),(proj2 (Nat.eqb_neq j p) (not_eq_sym D)). reflexivity.
+Qed.
+Variable P : list nat.
+Hypothesis distinct : NoDup P.
+Hypothesis tags : forall p j, In p P -> In j P -> tb (row p) j=(j=?p).
+Theorem rebuild_span v : span (map row P) v -> rebuild P v=v.
+Proof.
+  induction 1 as [|r x member X IH]; [apply rebuild_zero|].
+  apply in_map_iff in member as [p [<- Pin]].
+  rewrite rebuild_xor,IH,rebuild_basis by auto.
+  assert (existsb (Nat.eqb p) P=true).
+  { apply existsb_exists. exists p. split; auto using Nat.eqb_refl. }
+  now rewrite H.
+Qed.
+Theorem projection_one_to_one x y : span (map row P) x -> span (map row P) y ->
+  (forall p, In p P -> tb x p=tb y p) -> x=y.
+Proof.
+  intros X Y E. rewrite <- (rebuild_span x X), <- (rebuild_span y Y).
+  exact (rebuild_from_pennies _ _ _ E).
+Qed.
+Theorem every_whole_on_table_is_a_penny k : span (map row P) (e k) -> In k P.
+Proof.
+  intro X. destruct (in_dec Nat.eq_dec k P) as [Y|N]; auto.
+  exfalso. apply (e_nonzero k). apply projection_one_to_one; auto using span_0.
+  intros p I. rewrite tb_e,tb_0. apply Nat.eqb_neq. congruence.
+Qed.
+End Table.
+End TableCoordinates.
+Print Assumptions TableCoordinates.rebuild_span.
+Print Assumptions TableCoordinates.projection_one_to_one.
+Print Assumptions TableCoordinates.every_whole_on_table_is_a_penny.
+
+Module TurnCoordinates.
+Section Pivot.
+Variable P:list nat.
+Variable row:nat->N.
+Variables k b:nat.
+Hypothesis k_in : In k P.
+Hypothesis b_out : ~In b P.
+Hypothesis tags : forall p j, In p P -> In j P -> tb (row p) j=(j=?p).
+Hypothesis ghost_bit : tb (row k) b=true.
+Definition clear_k v := N.ldiff v (e k).
+Definition rename p := if p=?k then b else p.
+Definition pivot := clear_k (row k).
+Definition turned p := if p=?k then pivot else
+  if tb (row p) b then N.lxor (row p) pivot else row p.
+
+Lemma clear_bit v j : tb (clear_k v) j = (tb v j && negb (j=?k)).
+Proof. unfold clear_k. now rewrite tb_ldiff,tb_e. Qed.
+Lemma clear_other p : In p P -> p<>k -> clear_k (row p)=row p.
+Proof. intros I D. apply vext. intro j. rewrite clear_bit.
+  destruct (Nat.eq_dec j k) as [->|J].
+  - rewrite tags by auto. rewrite Nat.eqb_refl,(proj2 (Nat.eqb_neq k p) (not_eq_sym D)); reflexivity.
+  - rewrite (proj2 (Nat.eqb_neq j k) J),andb_true_r. reflexivity.
+Qed.
+Lemma pivot_on_old j : In j P -> tb pivot j=false.
+Proof. intro J. unfold pivot. rewrite clear_bit,tags by auto. destruct (j=?k); reflexivity. Qed.
+Lemma pivot_on_new : tb pivot b=true.
+Proof. unfold pivot. rewrite clear_bit,ghost_bit. rewrite (proj2 (Nat.eqb_neq b k) ltac:(congruence)); reflexivity. Qed.
+Theorem turned_tags p j : In p P -> In j P -> tb (turned p) (rename j)=(j=?p).
+Proof.
+  intros I J. unfold turned,rename.
+  destruct (Nat.eq_dec p k) as [->|Z],(Nat.eq_dec j k) as [->|D];
+  rewrite ?Nat.eqb_refl, ?(proj2 (Nat.eqb_neq p k) Z), ?(proj2 (Nat.eqb_neq j k) D).
+  - apply pivot_on_new.
+  - now apply pivot_on_old.
+  - rewrite (proj2 (Nat.eqb_neq k p) (not_eq_sym Z)).
+    destruct (tb (row p) b) eqn:R; auto. rewrite tb_xor,R,pivot_on_new. reflexivity.
+  - destruct (tb (row p) b); [rewrite tb_xor,pivot_on_old,xorb_false_r by auto|]; auto.
+Qed.
+Lemma pivot_in_both :
+  span (map (fun p=>clear_k (row p)) P) pivot /\ span (map turned P) pivot.
+Proof.
+  split; apply span_in,in_map_iff; exists k; split; auto.
+  unfold turned. now rewrite Nat.eqb_refl.
+Qed.
+Theorem turn_preserves_cleared_span :
+  same (map turned P) (map (fun p=>clear_k (row p)) P).
+Proof.
+  pose proof pivot_in_both as [old new]. intro v. split; apply span_incl;
+  intros z Z; apply in_map_iff in Z as [p [<- Ip]].
+  - unfold turned. destruct (Nat.eq_dec p k) as [->|D].
+    + now rewrite Nat.eqb_refl.
+    + rewrite (proj2 (Nat.eqb_neq _ _) D).
+      assert (R:span (map (fun j=>clear_k (row j)) P) (row p)).
+      { apply span_in,in_map_iff. exists p; split; auto using clear_other. }
+      destruct (tb (row p) b); auto using span_xor.
+  - destruct (Nat.eq_dec p k) as [->|D]; [exact new|]. rewrite clear_other by auto.
+    assert (R:span (map turned P) (turned p)) by (apply span_in,in_map; auto).
+    unfold turned in R. rewrite (proj2 (Nat.eqb_neq _ _) D) in R.
+    destruct (tb (row p) b); auto. rewrite <- (xor_cancel (row p) pivot).
+    now apply span_xor.
+Qed.
+End Pivot.
+End TurnCoordinates.
+Print Assumptions TurnCoordinates.turned_tags.
+Print Assumptions TurnCoordinates.turn_preserves_cleared_span.
+
+From Coq Require Import List Arith Lia NArith Sorting.Permutation Bool.
+Import ListNotations.
+Module ClockLayers.
+Import TickCount.
+Local Open Scope nat_scope.
+Lemma move_up_to_order R Q U :
+  Permutation R U -> pstep R Q 0 ->
+  exists V, In V (moves [] U) /\ Permutation Q V.
+Proof.
+  intros P T. apply moves_exact in T. apply moves_parts in T.
+  destruct T as (a&r&b&bit&->&->&gate). cbn in gate |- *.
+  assert (I:In r U) by (eapply Permutation_in; [exact P|apply in_or_app;right;left;auto]).
+  destruct (in_split _ _ I) as (c&d&->).
+  assert (rest:Permutation (a++b) (c++d)).
+  { apply (@Permutation_cons_app_inv N _ _ _ r). eapply Permutation_trans; [apply Permutation_middle|exact P]. }
+  exists (c++N.lxor r bit::d). split.
+  - apply moves_parts. exists c,r,d,bit. cbn. repeat split; auto.
+    destruct gate as [E|(k&K&I'&E)]; [auto|right;exists k;repeat split;auto].
+    eapply Permutation_in; eauto.
+  - eapply Permutation_trans; [symmetry;apply Permutation_middle|].
+    eapply Permutation_trans; [apply perm_skip;exact rest|apply Permutation_middle].
+Qed.
+
+Fixpoint insert_reg (x:N) R := match R with
+ | []=>[x] | y::ys=>if N.leb x y then x::R else y::insert_reg x ys end.
+Fixpoint ordered (R:list N) := match R with []=>[] | x::xs=>insert_reg x (ordered xs) end.
+Lemma insert_perm x R : Permutation (x::R) (insert_reg x R).
+Proof. induction R as [|y ys IH]; simpl;auto. destruct (x<=?y)%N; [auto|].
+  eapply Permutation_trans; [apply perm_swap|apply perm_skip;exact IH].
+Qed.
+Lemma ordered_perm R : Permutation R (ordered R).
+Proof. induction R; simpl;auto. eapply Permutation_trans;[apply perm_skip;exact IHR|apply insert_perm]. Qed.
+
+Section FiniteCertificate.
+Variable cap size:nat.
+Variable row:nat -> list N * nat.
+Variable find:list N -> nat.
+Variable goals:list (nat*nat).
+Definition covered_at ticks R :=
+  let Q:=ordered R in let i:=find Q in let '(V,d):=row i in
+  (i<?size) && ClockWitness.same_board Q V && (d<=?ticks).
+Definition safe_goals R d := forallb (fun kt=>
+  (snd kt<=?d) || negb (existsb (N.eqb (e (fst kt))) R)) goals.
+Definition sound_row i := let '(R,d):=row i in safe_goals R d &&
+  (if S d<?cap then forallb (covered_at (S d)) (moves [] R) else true).
+Fixpoint check_rows n := match n with 0=>true | S j=>sound_row j && check_rows j end.
+Definition check s := covered_at 0 (repeat 0%N s) && check_rows size.
+
+Lemma covered_ok t R : covered_at t R=true ->
+  exists i V d, i<size /\ row i=(V,d) /\ Permutation R V /\ d<=t.
+Proof.
+  unfold covered_at. remember (find (ordered R)) as i.
+  destruct (row i) as [V d] eqn:E. rewrite !andb_true_iff, Nat.ltb_lt,Nat.leb_le,ClockWitness.same_board_ok.
+  intros [[I F] B]. exists i,V,d. subst V. auto using ordered_perm.
+Qed.
+Lemma rows_ok n i : check_rows n=true -> i<n -> sound_row i=true.
+Proof. induction n; [lia|]. cbn [check_rows]. rewrite andb_true_iff.
+  intros [A B] I. destruct (Nat.eq_dec i n); [congruence|apply IHn;auto;lia].
+Qed.
+Lemma coverage s t R : check s=true -> timed s t R -> t<cap ->
+  exists i V d, i<size /\ row i=(V,d) /\ Permutation R V /\ d<=t.
+Proof.
+  unfold check; rewrite andb_true_iff. intros [start all] path. induction path as [|t A B path IHpath edge];intro T.
+  - apply covered_ok;exact start.
+  - destruct (IHpath ltac:(lia)) as (i&V&d&I&E&O&D).
+    pose proof (rows_ok size i all I) as H. unfold sound_row in H. rewrite E in H.
+    apply andb_true_iff in H as [_ H]. rewrite (proj2 (Nat.ltb_lt (S d) cap) ltac:(lia)) in H.
+    destruct (move_up_to_order _ _ _ O edge) as (U&next&perm).
+    apply forallb_forall with (x:=U) in H; auto.
+    destruct (covered_ok _ _ H) as (j&W&z&J&F&Z&N).
+    exists j,W,z. repeat split; auto; [etransitivity;eassumption|lia].
+Qed.
+Theorem certificate_excludes s : check s=true -> forall k limit,
+  In (k,limit) goals -> limit<=cap -> forall t R, timed s t R -> In (e k) R -> limit<=t.
+Proof.
+  intros C k limit entry L t R run hit. destruct (le_lt_dec limit t);auto.
+  destruct (coverage _ _ _ C run ltac:(lia)) as (i&V&d&I&E&O&D).
+  assert (U:In (e k) V) by (eapply Permutation_in;eauto).
+  unfold check in C;apply andb_true_iff in C as [_ A].
+  pose proof (rows_ok _ _ A I) as H. unfold sound_row in H. rewrite E in H.
+  apply andb_true_iff in H as [safe _]. unfold safe_goals in safe.
+  apply forallb_forall with (x:=(k,limit)) in safe;auto.
+  cbn [fst snd] in safe. apply orb_true_iff in safe as [S|S]; [apply Nat.leb_le in S;lia|].
+  apply negb_true_iff in S. assert (existsb (N.eqb (e k)) V=true).
+  { apply existsb_exists. exists (e k);auto using N.eqb_refl. } congruence.
+Qed.
+End FiniteCertificate.
+Definition late_four := filter (fun kt => 10 <? fst kt) ClockWitness.table4.
+Definition check_four size row find := check 38 size row find late_four 4.
+Theorem four_clock_exact size row find : check_four size row find=true ->
+  forall k t, In (k,t) ClockWitness.table4 -> first_arrival 4 k t.
+Proof.
+  intros C k t I. destruct (le_lt_dec k 10) as [K|K].
+  - now apply ClockWitness.exact_four_through_ten.
+  - split; [now apply ClockWitness.attained_four|].
+    apply (certificate_excludes _ _ _ _ _ _ C); [apply filter_In;split;auto;apply Nat.ltb_lt;exact K|].
+    assert (F:forallb (fun p=>snd p<=?38) ClockWitness.table4=true) by reflexivity.
+    apply forallb_forall with (x:=(k,t)) in F;auto. now apply Nat.leb_le.
+Qed.
+End ClockLayers.
+Print Assumptions ClockLayers.certificate_excludes.
+Print Assumptions ClockLayers.four_clock_exact.
+
+From Coq Require Import List Arith Lia NArith Bool.
+Import ListNotations.
+Module FiveMixWitness.
+Import TickCount.
+Local Open Scope nat_scope.
+Definition flip (R:list N) (ij:nat*nat) :=
+ let '(i,k):=ij in firstn i R++ N.lxor (nth i R 0%N) (e k)::skipn (S i) R.
+Fixpoint verify target R (moves0:list (nat*nat)) := match moves0 with
+| []=>existsb (N.eqb (e target)) R
+| ij::tail=>let Q:=flip R ij in existsb (ClockWitness.same_board Q) (moves [] R) && verify target Q tail end.
+Lemma correct s path k : forall R t,timed s t R -> verify k R path=true ->
+ exists Q,timed s (t+length path) Q /\ In (e k) Q.
+Proof. induction path as [|ij tail IH];intros R t T V;cbn [verify] in V.
+- apply existsb_exists in V as [v [I E]]. apply N.eqb_eq in E;subst. exists R;rewrite Nat.add_0_r;auto.
+- apply andb_true_iff in V as [M V]. apply existsb_exists in M as [Q [move E]].
+  apply ClockWitness.same_board_ok in E;subst Q. apply moves_exact in move.
+  replace (t+length(ij::tail)) with (S t+length tail) by (simpl;lia).
+  eapply IH;[eapply tick;eauto|exact V].
+Qed.
+Definition path_29 := [
+  (0,1);(1,2);(2,3);(3,4);(4,5);(1,6);(1,2);(0,7);(0,1);(1,8);
+  (1,6);(4,9);(4,5);(3,10);(3,4);(4,11);(4,9);(1,12);(1,8);(4,13);
+  (4,11);(2,14);(4,13);(4,11);(1,12);(1,8);(4,11);(4,9);(3,10);(3,1);
+  (4,9);(4,2);(2,3);(1,8);(0,15);(1,3);(4,4);(4,2);(3,5);(3,1);
+  (4,6);(4,4);(0,7);(4,6);(3,16);(4,4);(3,5);(4,17);(4,4);(1,18);
+  (4,17);(4,1);(3,16);(3,2);(1,3);(0,19);(0,15);(3,20);(3,2);(0,21);
+  (0,19);(4,22);(4,1);(0,23);(0,21);(3,24);(0,23);(0,19);(3,20);(0,25);
+  (0,19);(1,26);(0,25);(0,23);(3,24);(3,15);(0,23);(0,16);(3,17);(3,15);
+  (1,18);(3,27);(3,17);(0,28);(3,27);(3,15);(0,16);(3,29);(3,15)].
+Theorem reached_29 : exists R,timed 5 89 R /\ In (e 29) R.
+Proof. apply (correct 5 path_29 29 _ 0 (start 5));vm_compute;reflexivity. Qed.
+Definition path_30 := [
+  (0,1);(1,2);(2,3);(3,4);(4,5);(2,6);(2,3);(1,7);(1,2);(0,8);
+  (0,1);(1,9);(1,7);(2,10);(2,6);(4,11);(4,5);(2,12);(2,10);(1,13);
+  (1,9);(2,14);(2,12);(3,15);(2,14);(2,12);(1,13);(1,9);(2,12);(2,10);
+  (4,11);(4,1);(2,10);(2,2);(1,9);(1,3);(3,4);(0,16);(4,4);(4,1);
+  (1,5);(1,3);(2,6);(1,5);(1,1);(2,2);(1,7);(1,1);(0,8);(1,7);
+  (2,17);(1,5);(2,6);(1,18);(1,5);(4,19);(1,18);(1,1);(2,17);(2,2);
+  (0,16);(0,3);(4,4);(0,20);(0,3);(2,21);(2,2);(0,22);(0,20);(1,23);
+  (1,1);(0,24);(0,22);(2,25);(0,24);(0,20);(2,21);(0,26);(0,20);(4,27);
+  (0,26);(0,24);(2,25);(2,16);(0,24);(0,17);(2,18);(2,16);(4,19);(2,28);
+  (2,18);(0,29);(2,28);(2,16);(0,17);(2,30);(2,16)].
+Theorem reached_30 : exists R,timed 5 97 R /\ In (e 30) R.
+Proof. apply (correct 5 path_30 30 _ 0 (start 5));vm_compute;reflexivity. Qed.
+Definition path_31 := [
+  (0,1);(1,2);(2,3);(3,4);(4,5);(2,6);(2,3);(1,7);(1,2);(0,8);
+  (0,1);(1,9);(1,7);(2,10);(2,6);(1,11);(1,9);(4,12);(4,5);(1,13);
+  (1,11);(2,14);(1,13);(1,9);(2,10);(1,15);(1,9);(3,16);(1,15);(1,13);
+  (2,14);(2,9);(1,13);(1,10);(2,11);(2,9);(4,12);(4,9);(2,11);(2,1);
+  (1,10);(1,2);(4,9);(4,3);(3,4);(0,17);(2,4);(2,1);(4,5);(4,3);
+  (1,6);(4,5);(4,1);(1,2);(4,7);(4,1);(0,8);(4,7);(1,18);(4,5);
+  (1,6);(4,19);(4,5);(2,20);(4,19);(4,1);(1,18);(1,2);(0,17);(0,3);
+  (2,4);(0,21);(0,3);(1,22);(1,2);(0,23);(0,21);(4,24);(4,1);(0,25);
+  (0,23);(1,26);(0,25);(0,21);(1,22);(0,27);(0,21);(2,28);(0,27);(0,25);
+  (1,26);(1,17);(0,25);(0,18);(1,19);(1,17);(2,20);(1,29);(1,19);(0,30);
+  (1,29);(1,17);(0,18);(1,31);(1,17)].
+Theorem reached_31 : exists R,timed 5 105 R /\ In (e 31) R.
+Proof. apply (correct 5 path_31 31 _ 0 (start 5));vm_compute;reflexivity. Qed.
+End FiveMixWitness.
+Print Assumptions FiveMixWitness.reached_29.
+Print Assumptions FiveMixWitness.reached_30.
+Print Assumptions FiveMixWitness.reached_31.
+
+From Coq Require Import List Arith Lia NArith Bool Sorting.Permutation.
+Import ListNotations.
+Module PairReduction.
+Import TickCount.
+Local Open Scope nat_scope.
+Definition simple x := N.eqb x 0 || is_unit x.
+Definition thin x := simple x || simple (N.ldiff x (e (lead x))).
+Lemma simple_zero : simple 0=true. Proof. reflexivity. Qed.
+Lemma simple_e k : simple (e k)=true.
+Proof. unfold simple;rewrite is_unit_e,orb_true_r;auto. Qed.
+Lemma simple_cases x : simple x=true -> x=0%N \/ exists i,x=e i.
+Proof. unfold simple;rewrite orb_true_iff,N.eqb_eq,is_unit_spec;intros [H|H];eauto. Qed.
+Lemma overlaps x k : N.land x (e k)=(if tb x k then e k else 0%N).
+Proof. apply vext;intro j;rewrite tb_land,tb_e. destruct (Nat.eq_dec j k) as [->|D].
+  - rewrite Nat.eqb_refl. destruct (tb x k); [rewrite tb_e,Nat.eqb_refl|rewrite tb_0];reflexivity.
+  - rewrite (proj2 (Nat.eqb_neq j k) D),andb_false_r.
+    destruct (tb x k);[rewrite tb_e;(symmetry;apply Nat.eqb_neq);auto|rewrite tb_0;auto].
+Qed.
+Lemma project_simple x a : simple a=true -> simple (N.land x a)=true.
+Proof. intro A;destruct (simple_cases a A) as [->|[j ->]].
+  - rewrite N.land_0_r;reflexivity.
+  - rewrite overlaps;destruct (tb x j);auto using simple_e.
+Qed.
+Lemma pair_is_thin a b : simple a=true -> simple b=true -> thin (N.lor a b)=true.
+Proof.
+  intros A B;destruct (simple_cases a A) as [->|[i ->]];[rewrite N.lor_0_l;unfold thin;now rewrite B|].
+  destruct (simple_cases b B) as [->|[j ->]];[rewrite N.lor_0_r;unfold thin;now rewrite A|].
+  destruct (Nat.eq_dec i j) as [->|D];[rewrite N.lor_diag;unfold thin;now rewrite simple_e|].
+  assert (top:lead (N.lor (e i) (e j))=Nat.max i j).
+  { unfold lead;rewrite N.log2_lor,N2Nat.inj_max;change (Nat.max (lead (e i)) (lead (e j))=Nat.max i j).
+    now rewrite !lead_e. }
+  unfold thin;apply orb_true_iff;right;rewrite top.
+  assert (strip:forall lo hi,lo<hi -> N.ldiff (N.lor (e lo) (e hi)) (e hi)=e lo).
+  { intros lo hi L;apply vext;intro n;rewrite tb_ldiff,tb_lor,!tb_e.
+    destruct (n=?lo) eqn:E,(n=?hi) eqn:F;try reflexivity.
+    apply Nat.eqb_eq in E,F;lia. }
+  destruct (le_dec i j);[rewrite Nat.max_r,strip by lia|rewrite Nat.max_l,N.lor_comm,strip by lia];apply simple_e.
+Qed.
+Lemma project_thin x a b : simple a=true -> simple b=true -> thin (N.land x (N.lor a b))=true.
+Proof. intros A B. rewrite N.land_lor_distr_r. apply pair_is_thin;auto using project_simple. Qed.
+
+Definition reading (R:list N) i := nth i R 0%N.
+Definition remembered R (old:nat->N) i :=
+  let x:=reading R i in if simple x then x else old i.
+Definition masks (a b:nat->N) i := N.lor (a i) (b i).
+Fixpoint cut (f:nat->N) i (R:list N) := match R with
+  | []=>[] | x::xs=> N.land x (f i)::cut f (S i) xs end.
+Lemma cut_app f A : forall i B, cut f i (A++B)=cut f i A++cut f (i+length A) B.
+Proof. induction A;intros i B;cbn [cut length app];[now rewrite Nat.add_0_r|].
+  rewrite IHA; replace (S i+length A) with (i+S(length A)) by lia;reflexivity. Qed.
+Lemma cut_len f i R : length(cut f i R)=length R.
+Proof. revert i;induction R;intro i;cbn;auto. Qed.
+Lemma cut_read f R : forall i j, reading (cut f i R) j=N.land (reading R j) (f (i+j)).
+Proof.
+  induction R as [|x R IH];intros i [|j];cbn [reading cut nth];rewrite ?N.land_0_l;try reflexivity.
+  - now rewrite Nat.add_0_r.
+  - change (reading (cut f (S i) R) j=N.land (reading R j) (f (i+S j))).
+    rewrite IH. replace (S i+j) with (i+S j) by lia;reflexivity.
+Qed.
+Lemma absorb_r x y : N.land x (N.lor x y)=x.
+Proof. apply vext;intro j;rewrite tb_land,tb_lor;destruct (tb x j);reflexivity. Qed.
+Lemma absorb_l x y : N.land x (N.lor y x)=x.
+Proof. rewrite N.lor_comm;apply absorb_r. Qed.
+Lemma cut_same f g R : (forall i, N.land (reading R i) (f i)=N.land (reading R i) (g i)) ->
+ cut f 0 R=cut g 0 R.
+Proof. intro F;apply nth_ext with (d:=0%N) (d':=0%N);[now rewrite !cut_len|].
+  intros i _. change (reading (cut f 0 R) i=reading (cut g 0 R) i). now rewrite !cut_read. Qed.
+Lemma remember_simple R old : (forall i,simple (old i)=true) ->
+  forall i,simple (remembered R old i)=true.
+Proof. unfold remembered;intros base i;destruct (simple (reading R i)) eqn:E;auto. Qed.
+Lemma cut_is_thin a b R i : (forall n,simple (a n)=true) -> (forall n,simple (b n)=true) ->
+  Forall (fun x=>thin x=true) (cut (masks a b) i R).
+Proof. intros A B;revert i;induction R;intro i;cbn [cut];constructor;auto;apply project_thin;auto. Qed.
+Lemma subset_bit x k : N.land (e k) x=(if tb x k then e k else 0%N).
+Proof. rewrite N.land_comm;apply overlaps. Qed.
+Lemma cut_flip r bit f :
+ N.land (N.lxor r (e bit)) f =
+ if tb f bit then N.lxor (N.land r f) (e bit) else N.land r f.
+Proof.
+  destruct (tb f bit) eqn:E;apply vext;intro j;rewrite !tb_land,!tb_xor,?tb_land,!tb_e.
+  all: destruct (Nat.eq_dec j bit) as [->|D].
+  all: try rewrite Nat.eqb_refl,E;try rewrite (proj2 (Nat.eqb_neq _ _) D).
+  all: repeat match goal with |-context[tb ?a ?b]=>destruct (tb a b) end;reflexivity.
+Qed.
+Lemma guard_in_cut f R A r B v :
+ R=A++r::B -> (forall i,simple (reading R i)=true -> N.land (reading R i) (f i)=reading R i) ->
+ simple v=true -> In v (A++B) -> In v (cut f 0 A++cut f (S(length A)) B).
+Proof.
+  intros -> F simplev I. apply in_app_iff in I as [I|I];apply in_or_app.
+  - left. destruct (In_nth _ _ 0%N I) as [n [N E]].
+    assert (W:reading (A++r::B) n=v) by (unfold reading;rewrite app_nth1;auto).
+    specialize (F n ltac:(now rewrite W)). rewrite W in F.
+    replace v with (reading (cut f 0 A) n); [apply nth_In;now rewrite cut_len|].
+    rewrite cut_read. unfold reading;now rewrite E.
+  - right. destruct (In_nth _ _ 0%N I) as [n [N E]].
+    assert (W:reading (A++r::B) (S(length A)+n)=v).
+    { unfold reading;rewrite app_nth2 by lia. replace (S(length A)+n-length A) with (S n) by lia;auto. }
+    specialize (F _ ltac:(now rewrite W));rewrite W in F.
+    replace v with (reading (cut f (S(length A)) B) n);[apply nth_In;now rewrite cut_len|].
+    rewrite cut_read. unfold reading;now rewrite E.
+Qed.
+
+Lemma project_step f R Q : pstep R Q 0 ->
+ (forall i,simple (reading R i)=true -> N.land (reading R i) (f i)=reading R i) ->
+ cut f 0 R=cut f 0 Q \/ pstep (cut f 0 R) (cut f 0 Q) 0.
+Proof.
+  intros step keep. apply moves_exact,moves_parts in step.
+  destruct step as (A&r&B&bit&->&->&gate). cbn [rev app] in gate |- *.
+  assert (G:exists k,bit=e k /\ (k=1 \/ 2<=k /\ In (e (k-1)) (A++B))).
+  { destruct gate as [E|(k&K&I&E)];[exists 1|exists k];auto. }
+  destruct G as (k&->&G). rewrite !cut_app;cbn [cut Nat.add]. rewrite cut_flip.
+  destruct (tb (f (length A)) k); [right|left;reflexivity].
+  destruct G as [->|[K I]];[constructor|].
+  apply ps_next;auto. eapply (guard_in_cut _ _ _ _ _ _ eq_refl keep);auto using simple_e.
+Qed.
+Inductive path (R:list N) : nat -> list N -> Prop :=
+ | nil_path : path R 0 R
+ | cons_path Q t F : pstep R Q 0 -> path Q t F -> path R (S t) F.
+Lemma append_tick R t Q : path R t Q -> forall F,pstep Q F 0 -> path R (S t) F.
+Proof. induction 1;intros;[econstructor;[eassumption|constructor]|econstructor;eauto]. Qed.
+Lemma from_timed s t R : timed s t R -> path (repeat 0%N s) t R.
+Proof. induction 1;[constructor|eapply append_tick;eauto]. Qed.
+Inductive short_path (R:list N) : nat -> list N -> Prop :=
+ | short_end : short_path R 0 R
+ | short_cons Q t F : pstep R Q 0 -> Forall (fun x=>thin x=true) Q ->
+      short_path Q t F -> short_path R (S t) F.
+Theorem compress R t F : path R t F ->
+ exists future, (forall i,simple (future i)=true) /\
+    (forall i,simple (reading R i)=true -> future i=reading R i) /\
+ forall past, (forall i,simple (past i)=true) ->
+ exists u D, u<=t /\ short_path (cut (masks (remembered R past) future) 0 R) u D /\
+      (forall k,In (e k) F -> In (e k) D).
+Proof.
+  induction 1 as [R|R Q t F step tail [next [simple_next [remember_next IH]]]].
+  - exists (remembered R (fun _=>0%N)). split;[apply remember_simple;reflexivity|].
+    split;[intros i E;unfold remembered;now rewrite E|].
+    intros past P. exists 0,(cut (masks (remembered R past) (remembered R (fun _=>0%N))) 0 R).
+    repeat split;try constructor. intros k I. destruct (In_nth _ _ 0%N I) as (i&bound&E).
+    assert (W:reading R i=e k) by exact E.
+    assert (V:reading (cut (masks (remembered R past) (remembered R (fun _=>0%N))) 0 R) i=e k).
+    { rewrite cut_read. unfold masks,remembered. cbn [Nat.add]. rewrite W,simple_e,absorb_r;reflexivity. }
+    rewrite <- V. apply nth_In;now rewrite cut_len.
+  - exists (remembered R next). split;[now apply remember_simple|].
+    split;[intros i E;unfold remembered;now rewrite E|]. intros past P.
+    set (last:=remembered R past). assert (SL:forall i,simple(last i)=true) by (apply remember_simple;auto).
+    destruct (IH last SL) as (u&D&U&run&endok).
+    set (mask:=masks last next).
+    assert (start:cut (masks last (remembered R next)) 0 R=cut mask 0 R).
+    { apply cut_same;intro i. unfold mask,masks,last,remembered.
+      destruct (simple (reading R i)); [now rewrite !absorb_r|reflexivity]. }
+    assert (finish:cut (masks (remembered Q last) next) 0 Q=cut mask 0 Q).
+    { apply cut_same;intro i. unfold mask,masks,remembered. destruct (simple (reading Q i)) eqn:E;auto.
+      rewrite (remember_next _ E),absorb_r,absorb_l;auto. }
+    assert (preserve:forall i,simple (reading R i)=true -> N.land (reading R i) (mask i)=reading R i).
+    { unfold mask,masks,last,remembered. intros i E;rewrite E;apply absorb_r. }
+    rewrite finish in run. change (exists u D,u<=S t /\ short_path (cut (masks last (remembered R next)) 0 R) u D /\ (forall k,In (e k) F -> In (e k) D)).
+    rewrite start. destruct (project_step _ _ _ step preserve) as [same|move].
+    + exists u,D. rewrite same. repeat split;auto;lia.
+    + exists (S u),D. split;[lia|]. split;auto. econstructor;[exact move|apply cut_is_thin;auto|exact run].
+Qed.
+
+Lemma cut_zero s f i : cut f i (repeat 0%N s)=repeat 0%N s.
+Proof. revert i;induction s;intro i;cbn;[reflexivity|now rewrite IHs]. Qed.
+Theorem whole_answer_with_two_bits s t R k : timed s t R -> In (e k) R ->
+ exists u D, u<=t /\ short_path (repeat 0%N s) u D /\ In (e k) D.
+Proof.
+  intros T I. destruct (compress _ _ _ (from_timed _ _ _ T)) as (future&_&_&F).
+  destruct (F (fun _=>0%N) ltac:(reflexivity)) as (u&D&U&P&K).
+  rewrite cut_zero in P. exists u,D;auto.
+Qed.
+
+Definition five_times := indexed [1;2;3;4;5;7;9;11;13;15;17;19;21;23;25;
+  29;33;37;41;45;49;53;57;61;65;71;77;83;89;97;105].
+Definition late_times := filter (fun kt=>15<?fst kt) five_times.
+Definition all_thin := forallb thin.
+Section Certificate.
+Variable size:nat.
+Variable row:nat -> list N * nat.
+Variable find:list N -> nat.
+Definition local i := let '(R,d):=row i in ClockLayers.safe_goals late_times R d &&
+  (if S d<?105 then forallb (fun Q=>negb (all_thin Q) || ClockLayers.covered_at size row find (S d) Q)
+  (moves [] R) else true).
+Fixpoint check_rows n := match n with 0=>true | S j=>local j && check_rows j end.
+Definition check_five := ClockLayers.covered_at size row find 0 (repeat 0%N 5) && check_rows size.
+Lemma rows_ok n i : check_rows n=true -> i<n -> local i=true.
+Proof. induction n;[lia|]. cbn [check_rows];rewrite andb_true_iff.
+  intros [A B] J;destruct (Nat.eq_dec i n);[congruence|apply IHn;auto;lia]. Qed.
+Lemma final_covered R u F : short_path R u F -> check_rows size=true ->
+ forall i V d t, i<size -> row i=(V,d) -> Permutation R V -> d<=t -> t+u<105 ->
+ exists j W z,j<size /\ row j=(W,z) /\ Permutation F W /\ z<=t+u.
+Proof.
+  induction 1 as [R|R Q u F move T tail IH];intros all i V d t I E O D H.
+  - exists i,V,d;rewrite Nat.add_0_r;auto.
+  - pose proof (rows_ok _ _ all I) as L. unfold local in L;rewrite E in L.
+    apply andb_true_iff in L as [_ L]. rewrite (proj2 (Nat.ltb_lt (S d) 105) ltac:(lia)) in L.
+    destruct (ClockLayers.move_up_to_order _ _ _ O move) as (U&next&P).
+    apply forallb_forall with (x:=U) in L;auto.
+    assert (A:all_thin U=true).
+    { unfold all_thin;apply forallb_forall;intros x X. eapply Forall_forall in T;[exact T|].
+      eapply Permutation_in;[symmetry;exact P|exact X]. }
+    rewrite A in L. cbn [negb orb] in L.
+    destruct (ClockLayers.covered_ok _ _ _ _ _ L) as (j&W&z&J&G&PW&Z).
+    replace (t+S u) with (S t+u) by lia. eapply (IH all j W z (S t));eauto;try lia.
+    etransitivity;eassumption.
+Qed.
+Theorem five_lower : check_five=true -> forall k bound, In (k,bound) late_times ->
+  forall t R,timed 5 t R -> In (e k) R -> bound<=t.
+Proof.
+  intros C k bound entry t R run hit. destruct (le_lt_dec bound t);auto.
+  assert (B:bound<=105).
+  { assert (A:forallb (fun p=>snd p<=?105) late_times=true) by reflexivity.
+    apply forallb_forall with (x:=(k,bound)) in A;auto. now apply Nat.leb_le. }
+  unfold check_five in C;apply andb_true_iff in C as [start all].
+  destruct (ClockLayers.covered_ok _ _ _ _ _ start) as (i&V&d&I&E&O&D).
+  destruct (whole_answer_with_two_bits _ _ _ _ run hit) as (u&F&U&P&H).
+  destruct (final_covered _ _ _ P all i V d 0 I E O D ltac:(lia)) as (j&W&z&J&G&OW&Z).
+  pose proof (rows_ok _ _ all J) as L; unfold local in L;rewrite G in L.
+  apply andb_true_iff in L as [S _];unfold ClockLayers.safe_goals in S.
+  apply forallb_forall with (x:=(k,bound)) in S;auto. cbn [fst snd] in S.
+  apply orb_true_iff in S as [S|S];[apply Nat.leb_le in S;lia|].
+  apply negb_true_iff in S. assert (existsb (N.eqb (e k)) W=true).
+  { apply existsb_exists;exists (e k);split;[eapply Permutation_in;eauto|apply N.eqb_refl]. } congruence.
+Qed.
+End Certificate.
+
+Lemma common_rows k t : In (k,t) five_times -> k<=28 -> In (k,t) ClockWitness.table5.
+Proof.
+  assert (E:five_times=firstn 28 ClockWitness.table5 ++ [(29,89);(30,97);(31,105)]) by reflexivity.
+  rewrite E,in_app_iff;intros [I|I] K.
+  - rewrite <- (firstn_skipn 28 ClockWitness.table5);apply in_or_app;auto.
+  - cbn [In] in I; destruct I as [I|[I|[I|[]]]];inversion I;lia.
+Qed.
+Theorem five_exact size row find : check_five size row find=true -> forall k t,
+ In (k,t) five_times -> first_arrival 5 k t.
+Proof.
+  intros C k t I. destruct (le_lt_dec k 15) as [K|K].
+  - apply ClockWitness.exact_five_through_fifteen;auto. apply common_rows;auto;lia.
+  - split.
+    + destruct (le_lt_dec k 28) as [J|J];[apply ClockWitness.attained_five,common_rows;auto|].
+      assert (L:filter (fun kt=>28<?fst kt) five_times=[(29,89);(30,97);(31,105)]) by reflexivity.
+      assert (F:In (k,t) (filter (fun kt=>28<?fst kt) five_times)) by (apply filter_In;split;auto;apply Nat.ltb_lt;auto).
+      rewrite L in F;cbn [In] in F;destruct F as [E|[E|[E|[]]]];inversion E;subst;
+        auto using FiveMixWitness.reached_29, FiveMixWitness.reached_30, FiveMixWitness.reached_31.
+    + eapply five_lower;[exact C|]. unfold late_times;apply filter_In;split;auto;apply Nat.ltb_lt;auto.
+Qed.
+End PairReduction.
+Print Assumptions PairReduction.whole_answer_with_two_bits.
+Print Assumptions PairReduction.five_exact.
+
+(* A table records the penny coordinates and one support list for each ghost.
+   A remove is the reverse of a legal place at a whole penny. Join adds one
+   fresh ghost. The order in which a board lists its pennies is immaterial. *)
+Module TableReplay.
+Definition ghosts := list (nat*list nat).
+Definition named (G:ghosts) k := exists A, In (k,A) G.
+Definition ridden (G:ghosts) p := exists k A, In (k,A) G /\ In p A.
+Definition absent (P:list nat) G k := ~In k P /\ ~named G k.
+Definition open_gate (P:list nat) G k :=
+  k=1 \/ (1<k /\ In (k-1) P /\ ~ridden G (k-1)).
+Definition can_place room P G k :=
+  absent P G k /\ open_gate P G k /\ length P<room.
+Inductive step room : list nat -> ghosts -> list nat -> ghosts -> Prop :=
+| place P Q G k : can_place room P G k -> Permutation Q (k::P) -> step room P G Q G
+| remove P Q G k : can_place room P G k -> ~ridden G k ->
+    Permutation Q (k::P) -> step room Q G P G
+| join P G k A : absent P G k -> open_gate P G k -> A<>[] -> incl A P ->
+    ~In (k-1) A -> step room P G P ((k,A)::G).
+Inductive path room P G : list nat -> ghosts -> Prop :=
+| here : path room P G P G
+| next Q H R J : path room P G Q H -> step room Q H R J -> path room P G R J.
+Arguments here {room P G}.
+Arguments next {room P G Q H R J}.
+Lemma append room P G Q H R J : path room P G Q H -> path room Q H R J -> path room P G R J.
+Proof. intros X Y;induction Y;eauto using next. Qed.
+
+Definition keep (f:nat->bool) (G:ghosts) := filter (fun a=>f (fst a)) G.
+Lemma fewer_named f G k : named (keep f G) k -> named G k.
+Proof. intros [A I];exists A;apply filter_In in I;tauto. Qed.
+Lemma fewer_ridden f G p : ridden (keep f G) p -> ridden G p.
+Proof. intros [k [A [I X]]];exists k,A;apply filter_In in I;tauto. Qed.
+Lemma stays_absent f P G k : absent P G k -> absent P (keep f G) k.
+Proof. unfold absent;intros [X Y];split;auto;intro H;apply Y;eapply fewer_named;eassumption. Qed.
+Lemma stays_open f P G k : open_gate P G k -> open_gate P (keep f G) k.
+Proof. unfold open_gate; intros [->|[K [I X]]];[auto|right;repeat split;auto;intro H;apply X;eapply fewer_ridden;eassumption]. Qed.
+Lemma stays_place f room P G k : can_place room P G k -> can_place room P (keep f G) k.
+Proof. unfold can_place;intros [A [B C]];auto using stays_absent,stays_open. Qed.
+Theorem omit_joins f room P G Q H : path room P G Q H ->
+  path room P (keep f G) Q (keep f H).
+Proof.
+  intro run;induction run;[apply here|]. destruct H0 as [P' Q' G' k D B|P' Q' G' k D R B|P' G' k A X O NE I E].
+  - eapply next;[exact IHrun|eapply place;eauto using stays_place].
+  - eapply next;[exact IHrun|eapply remove;[eapply stays_place;exact D|intro H;apply R;eapply fewer_ridden;exact H|exact B]].
+  - cbn [keep filter fst]. destruct (f k);auto.
+    eapply next;[exact IHrun|apply join;auto using stays_absent,stays_open].
+    + exact (stays_absent f _ _ _ X).
+    + exact (stays_open f _ _ _ O).
+Qed.
+
+Definition labels G p := fold_right (fun a v=>if existsb (Nat.eqb p) (snd a)
+  then N.lxor (e (fst a)) v else v) (e p) (G:ghosts).
+Definition board P G := map (labels G) P.
+Lemma mask_unit k j : N.ldiff (e j) (e k) = if j=?k then 0%N else e j.
+Proof.
+  destruct (Nat.eqb_spec j k) as [->|D];apply vext;intro i;tbs.
+  - destruct (i=?k);reflexivity.
+  - destruct (Nat.eqb_spec i j), (Nat.eqb_spec i k);subst;try congruence;reflexivity.
+Qed.
+Lemma omit_coordinate k G p : p<>k -> labels (keep (fun j=>negb(j=?k)) G) p =
+  N.ldiff (labels G p) (e k).
+Proof.
+  intro D;induction G as [|[j A] G IH].
+  - cbn [keep filter labels fold_right];rewrite mask_unit, (proj2 (Nat.eqb_neq _ _) D);reflexivity.
+  - change (labels (if negb (j=?k) then (j,A)::keep (fun i=>negb(i=?k)) G
+      else keep (fun i=>negb(i=?k)) G) p = N.ldiff (labels ((j,A)::G) p) (e k)).
+    unfold labels in IH.
+    destruct (Nat.eqb_spec j k) as [->|N];cbn [negb labels fold_right fst snd] in *;
+    destruct (existsb (Nat.eqb p) A);rewrite ?ldiff_xor,?mask_unit,?Nat.eqb_refl,?N.lxor_0_l,?IH;
+    try rewrite (proj2 (Nat.eqb_neq _ _) N);reflexivity.
+Qed.
+Theorem clear_ghost room P G k : path room [] [] P G -> ~In k P ->
+  exists H, path room [] [] P H /\ board P H=map (fun v=>N.ldiff v (e k)) (board P G).
+Proof.
+  intros R X. exists (keep (fun i=>negb(i=?k)) G). split;[exact (omit_joins _ _ _ _ _ _ R)|].
+  unfold board;rewrite map_map;apply map_ext_in;intros p I;apply omit_coordinate;intro E;subst;contradiction.
+Qed.
+Definition well_formed P G :=
+  NoDup P /\ (forall p, In p P -> ~named G p) /\
+  (forall c A, In (c,A) G -> incl A P).
+Lemma step_keeps_table room P G Q H : step room P G Q H ->
+  well_formed P G -> well_formed Q H.
+Proof.
+  intros S0 [distinct [apart supports]].
+  destruct S0 as [P Q G k [[fresh ghost] [gate roomok]] perm|
+    P Q G k [[fresh ghost] [gate roomok]] loose perm|P G k A [fresh ghost] gate NE I E].
+  - assert (members:forall x,In x Q <-> In x (k::P)).
+    { intro x;split;apply Permutation_in;auto using Permutation_sym. }
+    split;[eapply Permutation_NoDup;[apply Permutation_sym;exact perm|constructor;auto]|].
+    split.
+    + intros p X;apply members in X;destruct X as [<-|X];auto.
+    + intros c A old p X. apply members;right;eapply supports;eauto.
+  - assert (members:forall x,In x (k::P) <-> In x Q).
+    { intro x;split;apply Permutation_in;auto using Permutation_sym. }
+    split.
+    + apply (Permutation_NoDup perm) in distinct;inversion distinct;assumption.
+    + split.
+      * intros p X;apply apart,members;right;auto.
+      * intros c A old p X;specialize (supports c A old p X).
+        apply members in supports;destruct supports as [<-|I];auto.
+        exfalso;apply loose;exists c,A;auto.
+  - split;auto;split.
+    + intros p X [B [EQ|old]];[inversion EQ;subst;contradiction|apply (apart p X);exists B;assumption].
+    + intros c B [EQ|old];[inversion EQ;subst;assumption|eapply supports;eauto].
+Qed.
+Lemma reached_table room P G : path room [] [] P G -> well_formed P G.
+Proof.
+  intro R;induction R;[|eapply step_keeps_table;eassumption].
+  split;[constructor|];split;intros;contradiction.
+Qed.
+Lemma tags G p j : ~named G j -> tb (labels G p) j=(j=?p).
+Proof.
+  induction G as [|[k A] G IH];intro N;[apply tb_e|].
+  assert (K:j<>k) by (intro Q;apply N;subst;exists A;left;auto).
+  assert (T:~named G j) by (intros [B X];apply N;exists B;right;auto).
+  change (tb (if existsb (Nat.eqb p) A then N.lxor (e k) (labels G p) else labels G p) j=(j=?p)).
+  destruct (existsb (Nat.eqb p) A);rewrite ?tb_xor,?tb_e,?(proj2 (Nat.eqb_neq _ _) K);
+    apply IH;exact T.
+Qed.
+
+(** A penny place and its reverse use the same predecessor and the same room. *)
+Inductive pennies room : list nat->Prop :=
+| start : pennies room []
+| put P Q k : pennies room P -> ~In k P -> (k=1 \/ (1<k /\ In (k-1) P)) ->
+   length P<room -> Permutation Q (k::P) -> pennies room Q
+| lift P Q k : pennies room Q -> (k=1 \/ (1<k /\ In (k-1) P)) ->
+   Permutation Q (k::P) -> pennies room P.
+Lemma read_pennies room P G Q H : path room P G Q H -> pennies room P -> pennies room Q.
+Proof.
+  intro R;induction R;intro X;auto;specialize (IHR X).
+  destruct H0 as [P' Q' G' k [[fresh ghost] [open space]] perm|
+    P' Q' G' k [[fresh ghost] [open space]] loose perm|P' G' k A X0 O N I E];auto.
+  - eapply put;[exact IHR|exact fresh|unfold open_gate in open;tauto|exact space|exact perm].
+  - eapply lift with (k:=k);[exact IHR|unfold open_gate in open;tauto|exact perm].
+Qed.
+Theorem leave_free_board room P G : path room [] [] P G ->
+  pennies room P /\ forall k, span (board P G) (e k) -> In k P.
+Proof.
+  intro R. split;[eapply read_pennies;[exact R|constructor]|].
+  destruct (reached_table _ _ _ R) as [D [A S0]]. intros k H.
+  apply (TableCoordinates.every_whole_on_table_is_a_penny (labels G) P D);auto.
+  intros p j I J;apply tags,A,J.
+Qed.
+Theorem any_ghost_leave room P G k : path room [] [] P G -> named G k ->
+  exists H, path room [] [] P H /\ board P H=map (fun v=>N.ldiff v (e k)) (board P G).
+Proof.
+  intros R X. apply clear_ghost;auto. destruct (reached_table _ _ _ R) as [_ [A _]];firstorder.
+Qed.
+End TableReplay.
+Print Assumptions TableReplay.omit_joins.
+Print Assumptions TableReplay.clear_ghost.
+Print Assumptions TableReplay.any_ghost_leave.
+Print Assumptions TableReplay.leave_free_board.
+
+(* To clear a mixed penny, take the first ghost it supported. Remove the
+   suffix joins, rewind with that penny removed, and turn every subsequent
+   support about the pivot. Projection of the rows proves the final span. *)
+Module PivotPath.
+Import TableReplay.
+Definition drop k := filter (fun p=>negb(p=?k)).
+Lemma in_drop k P p : In p (drop k P) <-> In p P /\ p<>k.
+Proof. unfold drop;rewrite filter_In,negb_true_iff,Nat.eqb_neq;tauto. Qed.
+Lemma named_in G H k : incl G H -> named G k -> named H k.
+Proof. intros I [A X];exists A;auto. Qed.
+Lemma ridden_in G H p : incl G H -> ridden G p -> ridden H p.
+Proof. intros I [c [A [X Y]]];exists c,A;auto. Qed.
+Lemma weak_place room P G H k : incl G H -> can_place room P H k -> can_place room P G k.
+Proof. unfold can_place,absent,open_gate. intros I [[N X] [O C]].
+ split;[split;auto;intro Y;apply X;eauto using named_in|]. split;auto.
+ destruct O as [O|[O [J R]]];[auto|right;repeat split;auto;intro Y;apply R;eauto using ridden_in].
+Qed.
+Lemma drop_room k P : length (drop k P)<=length P.
+Proof. induction P as [|p P IH];[reflexivity|]. cbn [drop filter];destruct (negb(p=?k));simpl in *;lia. Qed.
+Lemma smaller_place room P G H k v : incl G H -> ridden H k -> can_place room P H v ->
+  can_place room (drop k P) G v.
+Proof.
+ intros I K [[N X] [O C]]. split.
+ - split;[rewrite in_drop;tauto|intro Y;apply X;eauto using named_in].
+ - split;[|pose proof (drop_room k P);lia].
+   destruct O as [->|[L [J U]]];[left;auto|right;split;auto;split].
+   + apply in_drop;split;auto;intro E;rewrite E in U;contradiction.
+   + intro Y;apply U;eauto using ridden_in.
+Qed.
+Lemma perm_drop k P Q : Permutation P Q -> Permutation (drop k P) (drop k Q).
+Proof. induction 1;cbn [drop filter];auto using Permutation_refl.
+ - destruct (negb (x=?k));auto using perm_skip.
+ - destruct (negb(x=?k)),(negb(y=?k));auto using perm_swap,Permutation_refl.
+ - etransitivity;eassumption.
+Qed.
+Lemma drop_put k v Q P : k<>v -> Permutation Q (v::P) -> Permutation (drop k Q) (v::drop k P).
+Proof. intros D E;apply (perm_drop k) in E;cbn [drop filter] in E.
+ rewrite (proj2 (Nat.eqb_neq v k) ltac:(congruence)) in E;exact E. Qed.
+Lemma reduced_step room P H Q J G k : well_formed P H -> incl G H -> In k P -> ridden H k ->
+ step room P H Q J -> path room P G Q G /\ path room (drop k Q) G (drop k P) G.
+Proof.
+ intros W I K R M. destruct M as [P Q H x F perm|P Q H x F loose perm|P H x B F O NE S0 U].
+ - assert (D:k<>x) by (destruct F as [[N _] _];congruence).
+   assert (clean:~ridden G x).
+   { intros [c [A [A0 Y]]]. destruct W as [_ [_ S0]];destruct F as [[N _] _].
+     apply N;eapply S0;[apply I;exact A0|exact Y]. }
+   split;eapply next;try apply here.
+   + eapply place;[eapply weak_place;eassumption|exact perm].
+   + eapply remove;[eapply smaller_place;eassumption|exact clean|eapply drop_put;eassumption].
+ - assert (D:k<>x) by congruence.
+   split;eapply next;try apply here.
+   + eapply remove;[eapply weak_place;eassumption|intro Y;apply loose;eapply ridden_in;eassumption|exact perm].
+   + eapply place;[eapply smaller_place;eassumption|eapply drop_put;eassumption].
+ - split;apply here.
+Qed.
+Lemma step_ghosts room P G Q H : step room P G Q H -> incl G H.
+Proof. destruct 1;unfold incl;cbn;auto. Qed.
+Lemma path_ghosts room P G Q H : path room P G Q H -> incl G H.
+Proof. induction 1;[apply incl_refl|eapply incl_tran;[exact IHpath|eapply step_ghosts;eassumption]]. Qed.
+Lemma path_well room P G Q H : path room P G Q H -> well_formed P G -> well_formed Q H.
+Proof. induction 1;eauto using step_keeps_table. Qed.
+Theorem rewind_around_penny room P G b A k Q H :
+  well_formed P ((b,A)::G) -> In k A -> path room P ((b,A)::G) Q H ->
+  path room P G Q G /\ path room (drop k Q) G (drop k P) G.
+Proof.
+ intros W K run. remember ((b,A)::G) as first eqn:E in run,W.
+ induction run as [|Q H V J pre IH move];[split;apply here|]. subst first. destruct IH as [out back].
+ pose proof (path_well _ _ _ _ _ pre W) as WQ.
+ assert (I:incl ((b,A)::G) H) by (eapply path_ghosts;exact pre).
+ assert (Old:incl G H) by (intros x X;apply I;right;auto).
+ assert (New:In (b,A) H) by (apply I;left;auto).
+ assert (KQ:In k Q) by (destruct WQ as [_ [_ sup]];exact (sup _ _ New _ K)).
+ assert (RD:ridden H k) by (exists b,A;auto).
+ destruct (reduced_step _ _ _ _ _ G k WQ Old KQ RD move) as [F B].
+ split;eapply append;eassumption.
+Qed.
+Section Turn.
+Variables k b:nat.
+Variable A:list nat.
+Definition turned P := b::drop k P.
+Definition has p P := existsb (Nat.eqb p) P.
+Lemma has_yes p P : has p P=true <-> In p P.
+Proof. unfold has;rewrite existsb_exists;split;[intros [x [I E]];apply Nat.eqb_eq in E;congruence|intro I;exists p;auto using Nat.eqb_refl]. Qed.
+Lemma has_no p P : has p P=false <-> ~In p P.
+Proof. rewrite <-has_yes;destruct (has p P);intuition discriminate. Qed.
+Definition minus X Y := filter (fun p=>negb(has p Y)) X.
+Definition replace_support B := if has k B then b::(minus B A ++ minus A B) else B.
+Fixpoint turned_ghosts (H:ghosts) : ghosts :=
+ match H with []=>[] | (c,B)::rest=>if c=?b then turned_ghosts rest else
+   (c,replace_support B)::turned_ghosts rest end.
+Lemma minus_in X Y p : In p (minus X Y) <-> In p X /\ ~In p Y.
+Proof. unfold minus;rewrite filter_In,negb_true_iff,has_no;tauto. Qed.
+Lemma changed_in p B : In p (replace_support B) <->
+  (has k B=true /\ (p=b \/ (In p B /\ ~In p A) \/ (In p A /\ ~In p B))) \/
+  (has k B=false /\ In p B).
+Proof. unfold replace_support;destruct (has k B);simpl;rewrite ?in_app_iff,?minus_in;intuition congruence. Qed.
+Lemma turned_member p P : In p (turned P) <-> p=b \/ (In p P /\ p<>k).
+Proof. unfold turned;cbn [In];rewrite in_drop;intuition congruence. Qed.
+Lemma entries c B H : In (c,B) (turned_ghosts H) <->
+  c<>b /\ exists X, In (c,X) H /\ B=replace_support X.
+Proof. induction H as [|[j Y] H IH];cbn [turned_ghosts];[firstorder|].
+ destruct (Nat.eqb_spec j b) as [->|D].
+ - rewrite IH;cbn [In];split.
+   + intros [N [X [X0 E]]];split;auto;exists X;tauto.
+   + intros [N [X [[E|X0] EQ]]];[congruence|split;auto;exists X;auto].
+ - cbn [In];rewrite IH;split.
+   + intros [E|[N [X [X0 EQ]]]];[inversion E;subst;split;auto;exists Y;auto|split;auto;exists X;tauto].
+   + intros [N [X [[E|X0] EQ]]];[inversion E;subst;auto|right;split;auto;exists X;auto].
+Qed.
+Lemma pivot_clean H v : In (b,A) H -> ~ridden H v -> v<>b ->
+  ~ridden (turned_ghosts H) v.
+Proof.
+ intros BA clean D [j [B [J V]]]. apply entries in J as [_ [X [I ->]]].
+ apply changed_in in V. assert (U:~In v A) by (intro Y;apply clean;exists b,A;auto).
+ assert (N:~In v X) by (intro Y;apply clean;exists j,X;auto). tauto.
+Qed.
+Lemma enough_space P : NoDup P -> In k P -> length (turned P)=length P.
+Proof.
+ unfold turned;induction 1 as [|v P V D IH];intro X;[contradiction|].
+ cbn [drop filter];destruct (Nat.eqb_spec v k) as [->|N].
+ - assert (T:drop k P=P).
+   { clear X IH D. induction P as [|x P IH];auto. cbn [drop filter];rewrite (proj2 (Nat.eqb_neq x k) ltac:(intro E;apply V;left;auto));cbn [negb];f_equal;apply IH;intro I;apply V;right;auto. }
+   cbn [negb];rewrite T;reflexivity.
+ - cbn [negb length];change (S (S (length (drop k P)))=S (length P)).
+   f_equal;apply IH;destruct X;congruence.
+Qed.
+Lemma turned_absent P H v : absent P H v -> In (b,A) H -> absent (turned P) (turned_ghosts H) v.
+Proof.
+ intros [F N] BA. split.
+ - rewrite turned_member;intros [->|[X D]];[apply N;exists A;auto|auto].
+ - intros [B J];apply entries in J as [D [X [I E]]];apply N;exists X;auto.
+Qed.
+Lemma turned_gate P H v : In (b,A) H -> In k A -> ~In b P ->
+  open_gate P H v -> open_gate (turned P) (turned_ghosts H) v.
+Proof.
+ intros BA KA B [O|[L [I V]]];[left;auto|right;split;auto;split].
+ - apply turned_member;right;split;auto. intro E;apply V;exists b,A;rewrite E;auto.
+ - apply pivot_clean;auto;congruence.
+Qed.
+Lemma turned_perm P Q v : v<>k -> Permutation Q (v::P) ->
+ Permutation (turned Q) (v::turned P).
+Proof. intros V T;unfold turned;transitivity (b::v::drop k P);[apply perm_skip;apply drop_put;[congruence|exact T]|apply perm_swap]. Qed.
+Lemma changed_support P H v B : In (b,A) H -> In k A -> incl A P ->
+  incl B P -> B<>[] -> ~In (v-1) B -> open_gate P H v -> ~In b P ->
+  0<b -> (forall p,In p P -> 0<p) ->
+  replace_support B<>[] /\ incl (replace_support B) (turned P) /\ ~In (v-1) (replace_support B).
+Proof.
+ intros BA KA AP BP NE NG gate bfree bpos pos.
+ assert (guard_free: v-1<>b /\ ~In (v-1) A).
+ { destruct gate as [->|[L [I X]]].
+   - cbn;split;[lia|intro Z;specialize (pos 0 (AP _ Z));lia].
+   - split;[congruence|intro Z;apply X;exists b,A;auto]. }
+ destruct guard_free as [gb gA]. split.
+ - unfold replace_support;destruct (has k B);congruence.
+ - split.
+   + intros p J;apply changed_in in J;apply turned_member.
+     destruct J as [[K [->|[[I N]|[I N]]]]|[K I]];auto.
+     * right;split;[auto|congruence].
+     * right;split;[auto|intro E;subst;apply N,has_yes,K].
+     * right;split;[auto|apply has_no in K;congruence].
+   + rewrite changed_in;tauto.
+Qed.
+Definition positive_pennies (P:list nat) := forall p,In p P -> 0<p.
+Lemma positive_step room P G Q H : step room P G Q H -> positive_pennies P -> positive_pennies Q.
+Proof. destruct 1 as [P Q G v [[_ _] [gate space]] perm|P Q G v F clean perm|];unfold positive_pennies;intros pos p I;auto.
+ - apply (Permutation_in _ perm) in I;destruct I as [<-|I];[destruct gate as [->|[L _]];lia|auto].
+ - apply pos;apply (Permutation_in _ (Permutation_sym perm));right;auto.
+Qed.
+Lemma positive_path room P G Q H : path room P G Q H -> positive_pennies P -> positive_pennies Q.
+Proof. induction 1;eauto using positive_step. Qed.
+Lemma can_turn room P H v : In (b,A) H -> In k A -> well_formed P H -> can_place room P H v ->
+ can_place room (turned P) (turned_ghosts H) v.
+Proof. intros BA KA [nd [sep sup]] [F [O space]].
+ assert (B:~In b P) by (intro I;apply (sep b I);exists A;auto).
+ split;[apply turned_absent;auto|split;[apply turned_gate;auto|]].
+ rewrite enough_space;auto;eapply sup;eassumption.
+Qed.
+Lemma turn_step room P H Q J : step room P H Q J -> well_formed P H -> positive_pennies P ->
+ In (b,A) H -> In k A -> 0<b ->
+ step room (turned P) (turned_ghosts H) (turned Q) (turned_ghosts J).
+Proof.
+ intros S0 W pos BA KA B;pose proof (step_keeps_table _ _ _ _ _ S0 W) as W'.
+ destruct S0 as [P Q H v F perm|P Q H v F clean perm|P H v X absent0 gate NE I U].
+ - assert (KP:In k P) by (destruct W as [_ [_ sup]];exact (sup _ _ BA _ KA)).
+   eapply place;[eapply can_turn;eassumption|apply turned_perm;auto;destruct F as [[N _] _];congruence].
+ - assert (K:ridden H k) by (exists b,A;auto).
+   assert (V:v<>b).
+   { intro E;subst. destruct F as [[_ N] _]. apply N;exists A;auto. }
+   eapply remove;[eapply can_turn;eassumption|eapply pivot_clean;eassumption|apply turned_perm;auto;congruence].
+ - assert (D:v<>b) by (intro E;subst;destruct absent0 as [_ N];apply N;exists A;auto).
+   cbn [turned_ghosts];rewrite (proj2 (Nat.eqb_neq _ _) D).
+   destruct W as [nd [sep sup]].
+   assert (BP:~In b P) by (intro Y;apply (sep _ Y);exists A;auto).
+   destruct (changed_support _ _ _ _ BA KA (sup _ _ BA) I NE U gate BP B pos) as [N [S0 X0]].
+   eapply join;auto using turned_absent,turned_gate.
+Qed.
+Lemma turn_suffix room P G Q H : path room P G Q H -> well_formed P G -> positive_pennies P ->
+ In (b,A) G -> In k A -> 0<b -> path room (turned P) (turned_ghosts G) (turned Q) (turned_ghosts H).
+Proof. intro R;induction R as [|U V L J pre IH move];intros W pos I K B;[apply here|].
+ eapply next;[apply IH;auto|apply turn_step;auto;eauto using path_well,positive_path].
+ eapply (path_ghosts _ _ _ _ _ pre);exact I.
+Qed.
+Lemma untouched_base G : ~named G b -> ~ridden G k -> turned_ghosts G=G.
+Proof. induction G as [|[c X] G IH];auto. intros N U.
+ assert (D:c<>b) by (intro E;apply N;subst;exists X;left;auto).
+ assert (K:~In k X) by (intro I;apply U;exists c,X;split;auto;left;auto).
+ cbn [turned_ghosts];rewrite (proj2 (Nat.eqb_neq _ _) D). unfold replace_support;rewrite (proj2 (has_no _ _) K).
+ rewrite IH;auto.
+ - intros [Y I];apply N;exists Y;right;auto.
+ - intros [j [Y [I Z]]];apply U;exists j,Y;split;auto;right;auto.
+Qed.
+Lemma remove_present P : NoDup P -> In k P -> Permutation P (k::drop k P).
+Proof. induction 1 as [|p P N D IH];intro I;[contradiction|].
+ cbn [drop filter];destruct (Nat.eqb_spec p k) as [->|E].
+ - apply perm_skip. assert (T:drop k P=P).
+   { clear I IH D. induction P as [|x P IH];auto. cbn [drop filter];rewrite (proj2 (Nat.eqb_neq x k) ltac:(intro E;apply N;left;auto));cbn [negb];f_equal;apply IH;intro Y;apply N;right;auto. }
+   rewrite T;reflexivity.
+ - cbn [negb]. transitivity (p::k::drop k P);[apply perm_skip,IH;destruct I;congruence|apply perm_swap].
+Qed.
+Lemma room_bound room P G Q H : path room P G Q H -> length P<=room -> length Q<=room.
+Proof. induction 1 as [|P' H' Q' J' run IH move];intro space;auto.
+ destruct move as [L L' J v [_ [_ size]] perm|L L' J v X clean0 perm|];auto;
+ apply Permutation_length in perm;specialize (IH space);cbn [length] in perm;lia.
+Qed.
+Theorem exchange_reaches_turn room P G Q H :
+ path room [] [] P G -> ~ridden G k -> absent P G b -> open_gate P G b ->
+ A<>[] -> incl A P -> ~In (b-1) A -> In k A ->
+ path room P ((b,A)::G) Q H -> open_gate Q H k ->
+ path room [] [] (turned Q) (turned_ghosts H).
+Proof.
+ intros pre clear F O NE AP NG KA tail final_gate.
+ assert (join0:step room P G P ((b,A)::G)) by (apply join;auto).
+ pose proof (reached_table _ _ _ pre) as W.
+ pose proof (step_keeps_table _ _ _ _ _ join0 W) as W0.
+ pose proof (path_well _ _ _ _ _ tail W0) as WQ.
+ pose proof (path_ghosts _ _ _ _ _ tail) as I.
+ assert (BA:In (b,A) H) by (apply I;left;auto).
+ assert (KQ:In k Q) by (destruct WQ as [_ [_ sup]];exact (sup _ _ BA _ KA)).
+ pose proof (room_bound _ _ _ _ _ (append _ _ _ _ _ _ _ (next pre join0) tail) ltac:(simpl;lia)) as sizeQ.
+ pose proof (room_bound _ _ _ _ _ pre ltac:(simpl;lia)) as sizeP.
+ destruct (rewind_around_penny _ _ _ _ _ _ _ _ W0 KA tail) as [out back].
+ assert (smallerQ:length (drop k Q)<room) by
+  (pose proof (enough_space Q (proj1 WQ) KQ);unfold turned in H0;cbn [length] in H0;lia).
+ assert (smallerP:length (drop k P)<room) by
+  (pose proof (enough_space P (proj1 W) (AP _ KA));unfold turned in H0;cbn [length] in H0;lia).
+ assert (cut:step room Q G (drop k Q) G).
+ { eapply remove with (k:=k);[|exact clear|apply remove_present;auto;apply WQ].
+   split;[split;[rewrite in_drop;tauto|idtac]|].
+   - intro N;apply (proj1 (proj2 WQ) _ KQ);eapply named_in;[|exact N];intros x X;apply I;right;auto.
+   - split;auto;destruct final_gate as [T|[L [J U]]];[left;auto|right;split;auto;split].
+     + apply in_drop;split;auto;lia.
+     + intro X;apply U;eapply ridden_in;[|exact X];intros z Z;apply I;right;auto. }
+ assert (putb:step room (drop k P) G (turned P) G).
+ { eapply place with (k:=b);[|reflexivity]. split;[destruct F as [X Y];split;[rewrite in_drop;tauto|auto]|].
+   split;auto. destruct O as [T|[L [J U]]];[left;auto|right;split;auto;split;auto].
+   apply in_drop;split;auto;congruence. }
+ pose proof (next (append _ _ _ _ _ _ _ (next (append _ _ _ _ _ _ _ pre out) cut) back) putb) as start0.
+ assert (pos:positive_pennies P) by (eapply positive_path;[exact pre|intros p X;contradiction]).
+ assert (B:0<b) by (destruct O as [->|[L _]];lia).
+ pose proof (turn_suffix _ _ _ _ _ tail W0 pos ltac:(left;auto) KA B) as finish.
+ cbn [turned_ghosts] in finish;rewrite Nat.eqb_refl,untouched_base in finish;[|apply F|exact clear].
+ eapply append;eassumption.
+Qed.
+Lemma first_rider room Q H :
+ path room [] [] Q H -> ridden H k ->
+ exists P G b0 A0, path room [] [] P G /\ ~ridden G k /\
+ absent P G b0 /\ open_gate P G b0 /\ A0<>[] /\ incl A0 P /\
+ ~In (b0-1) A0 /\ In k A0 /\ path room P ((b0,A0)::G) Q H.
+Proof.
+ intros run;induction run as [|P G Q H pre IH move];intro RD;[destruct RD as [c [X [[] _]]]|].
+ destruct (existsb (fun ax=>has k (snd ax)) G) eqn:E.
+ - apply existsb_exists in E as [[c X] [Y Z]];apply has_yes in Z.
+   destruct (IH ltac:(exists c,X;auto)) as (P0&G0&b'&A'&r&rest).
+   destruct rest as (cl&f&o&ne&inc&ng&kk&tail). exists P0,G0,b',A'.
+   repeat (split;[assumption|]);eapply next;eassumption.
+ - assert (free:~ridden G k).
+   { intros [c [X [Y Z]]];assert (T:existsb (fun ax:nat*list nat=>has k (snd ax)) G=true).
+     { apply existsb_exists;exists (c,X);split;auto;apply has_yes;auto. } congruence. }
+   destruct move as [P Q G v C perm|P Q G v C U perm|P G v X F O NE I NG];try contradiction.
+   destruct RD as [c [Y [[eq|J] K]]];[inversion eq;subst|exfalso;apply free;exists c,Y;auto].
+   exists P,G,c,Y;repeat (split;[assumption|]);apply here.
+Qed.
+Lemma suffix_ghosts room P G Q H : path room P G Q H -> exists new, H=new++G.
+Proof. induction 1 as [|U T V W prefix IH last];[exists [];auto|]. destruct IH as [new E]. destruct last as [P1 Q1 G1 v F order|P1 Q1 G1 v F U order|P1 G1 v X F O NE AP NG];subst;eauto.
+ exists ((v,X)::new);reflexivity. Qed.
+Lemma no_duplicate_names room P G Q H : path room P G Q H ->
+ NoDup(map fst G) -> NoDup(map fst H).
+Proof.
+ induction 1 as [|U T V W prefix IH last];auto;intro N;apply IH in N. destruct last as [| |P0 G0 c0 B0 F0 O0 NE0 I0 Z0];auto.
+ cbn [map fst];constructor;auto. intro I;apply in_map_iff in I as [[v B] [E J]].
+ cbn [fst] in E;subst;destruct F0 as [_ F];apply F;exists B;auto.
+Qed.
+Lemma labels_cons c B G p : labels ((c,B)::G) p =
+ if has p B then N.lxor (e c) (labels G p) else labels G p.
+Proof. reflexivity. Qed.
+Lemma labels_plain G p : ~ridden G p -> labels G p=e p.
+Proof.
+ induction G as [|[c B] G IH];auto;intro R;rewrite labels_cons.
+ assert (K:~In p B) by (intro X;apply R;exists c,B;split;auto;left;auto).
+ rewrite (proj2 (has_no _ _) K);apply IH. intros [v [Y [J I]]];apply R;exists v,Y;split;auto;right;auto.
+Qed.
+Lemma switched_bit B p : p<>b -> has p (replace_support B) =
+ xorb (has p B) (has k B && has p A).
+Proof.
+ intro D;apply eq_true_iff_eq;rewrite has_yes,changed_in.
+ destruct (has k B) eqn:K,(has p A) eqn:X,(has p B) eqn:Y;
+ apply has_yes in X || apply has_no in X;apply has_yes in Y || apply has_no in Y;
+ simpl;intuition discriminate.
+Qed.
+Lemma head_bit B : ~In b B -> has b (replace_support B)=has k B.
+Proof. intro N;apply eq_true_iff_eq;rewrite has_yes,changed_in;intuition congruence. Qed.
+Definition plus_if (flag:bool) (x y:N) := if flag then N.lxor x y else y.
+Lemma switched_sums f g m x z y :
+ plus_if (xorb g (f && m)) x (plus_if m z y) =
+ plus_if m (plus_if f x z) (plus_if g x y).
+Proof. destruct f,g,m;cbn [plus_if xorb andb];try reflexivity;xsolve. Qed.
+Lemma clear_plus c f x : c<>k ->
+ N.ldiff (plus_if f (e c) x) (e k) = plus_if f (e c) (N.ldiff x (e k)).
+Proof. intro D;destruct f;auto;cbn [plus_if];rewrite ldiff_xor,mask_unit,(proj2 (Nat.eqb_neq _ _) D);reflexivity. Qed.
+Lemma base_not_ridden P G : well_formed P G -> ~In b P -> ~ridden G b.
+Proof. intros [_ [_ S0]] N [c [Y [I Z]]];apply N;eapply S0;eassumption. Qed.
+Lemma rows_of_exchange new base :
+ ~named base b -> ~ridden base k -> ~ridden base b -> k<>b -> In k A ->
+ (forall c B,In (c,B) new -> c<>k /\ c<>b /\ ~In b B) ->
+ let H:=new++(b,A)::base in
+ labels (turned_ghosts H) b=N.ldiff (labels H k) (e k) /\
+ (forall p,p<>k -> p<>b -> labels (turned_ghosts H) p =
+ plus_if (has p A) (N.ldiff (labels H k) (e k)) (labels H p)).
+Proof.
+ intros NB RK RB D KA;induction new as [|[c B] new IH];intros valid;cbn [app].
+ - cbn [turned_ghosts];rewrite Nat.eqb_refl,untouched_base by assumption.
+   rewrite !labels_cons,(proj2 (has_yes _ _) KA),labels_plain by assumption.
+   rewrite ldiff_xor,!mask_unit,?Nat.eqb_refl,(proj2 (Nat.eqb_neq b k) ltac:(congruence)). rewrite (labels_plain base k RK),mask_unit,Nat.eqb_refl,N.lxor_0_r.
+   split;[reflexivity|intros p X Y;rewrite labels_cons;destruct (has p A);cbn [plus_if];auto].
+   rewrite <-N.lxor_assoc,N.lxor_nilpotent,N.lxor_0_l;reflexivity.
+ - destruct (valid c B ltac:(left;auto)) as [C [B0 R]].
+   destruct (IH ltac:(intros x Z I;apply valid;right;auto)) as [pivot rows].
+   cbn [turned_ghosts];rewrite (proj2 (Nat.eqb_neq _ _) B0);rewrite !labels_cons,head_bit by auto.
+   split.
+   + change (plus_if (has k B) (e c) (labels (turned_ghosts (new++(b,A)::base)) b)=
+     N.ldiff (plus_if (has k B) (e c) (labels (new++(b,A)::base) k)) (e k)).
+   rewrite clear_plus by auto;rewrite pivot;reflexivity.
+   + intros p X Y.
+   rewrite !labels_cons,switched_bit by auto. rewrite rows by auto.
+   set (H:=new++(b,A)::base) in *.
+   change (plus_if (xorb (has p B) (has k B && has p A)) (e c) (plus_if (has p A) (N.ldiff (labels H k) (e k)) (labels H p)) =
+      plus_if (has p A) (N.ldiff (plus_if (has k B) (e c) (labels H k)) (e k)) (plus_if (has p B) (e c) (labels H p))).
+   rewrite clear_plus by auto;apply switched_sums.
+Qed.
+Lemma pivot_column new G p :
+ ~named G b -> p<>b -> (forall j B,In (j,B) new -> j<>b) ->
+ tb (labels (new++(b,A)::G) p) b=has p A.
+Proof.
+ intros N D. induction new as [|[c X] new IH];cbn [app];intro J;rewrite labels_cons.
+ - assert (T:tb (labels G p) b=false) by (rewrite tags by auto;apply Nat.eqb_neq;congruence).
+   destruct (has p A);rewrite ?tb_xor,?tb_e,?Nat.eqb_refl,T;reflexivity.
+ - assert (C:c<>b) by (eapply J;left;reflexivity).
+   destruct (has p X);rewrite ?tb_xor,?tb_e,?(proj2 (Nat.eqb_neq b c) ltac:(congruence));cbn [xorb];
+   apply IH;intros j B I;eapply J;right;exact I.
+Qed.
+Theorem exchange_board room P G Q H :
+ path room [] [] P G -> ~ridden G k -> absent P G b -> open_gate P G b ->
+ A<>[] -> incl A P -> ~In (b-1) A -> In k A ->
+ path room P ((b,A)::G) Q H ->
+ same (board (turned Q) (turned_ghosts H)) (map (fun v=>N.ldiff v (e k)) (board Q H)).
+Proof.
+ intros pre RK F O NE AP NG KA tail.
+ pose proof (reached_table _ _ _ pre) as W.
+ assert (J:step room P G P ((b,A)::G)) by (apply join;auto).
+ pose proof (append _ _ _ _ _ _ _ (next pre J) tail) as all.
+ destruct (suffix_ghosts _ _ _ _ _ tail) as [new ->].
+ set (H:=new++(b,A)::G) in *.
+ destruct (reached_table _ _ _ all) as [D [apart sup]].
+ assert (BA:In (b,A) H) by (unfold H;apply in_or_app;right;left;auto).
+ assert (K:In k Q) by (exact (sup _ _ BA _ KA)).
+ assert (BQ:~In b Q) by (intro I;apply (apart _ I);exists A;auto).
+ assert (uniq:NoDup(map fst H)) by (eapply no_duplicate_names;[exact all|constructor]).
+ assert (valid:forall j X,In (j,X) new -> j<>k /\ j<>b /\ ~In b X).
+ { intros j X I. assert (Y:In (j,X) H) by (apply in_or_app;auto).
+   split;[intro T;subst;apply (apart _ K);exists X;auto|]. split.
+   - unfold H in uniq;rewrite map_app in uniq;cbn [map fst] in uniq.
+     pose proof (NoDup_remove_2 _ _ _ uniq) as miss. intro E;subst.
+     apply miss,in_or_app;left;apply in_map_iff;exists (b,X);auto.
+   - intro Z;apply BQ;eapply sup;eassumption. }
+ destruct (rows_of_exchange new G (proj2 F) RK (base_not_ridden _ _ W (proj1 F))
+   ltac:(congruence) KA valid) as [pivot rows]. fold H in pivot,rows.
+ assert (col:forall p,p<>b -> tb (labels H p) b=has p A).
+ { intros p N;unfold H;apply pivot_column;[apply F|auto|intros j X I;apply (proj1 (proj2 (valid _ _ I)))]. }
+ assert (T:forall p, In p Q -> labels (turned_ghosts H) (TurnCoordinates.rename k b p) =
+   TurnCoordinates.turned (labels H) k b p).
+ { intros p I;unfold TurnCoordinates.rename,TurnCoordinates.turned,TurnCoordinates.pivot,TurnCoordinates.clear_k.
+   destruct (Nat.eqb_spec p k) as [->|E];auto. rewrite rows,col by congruence.
+   unfold plus_if;destruct (has p A);auto using N.lxor_comm. }
+ assert (samekeys:forall x, In x (turned Q) <-> In x (map (TurnCoordinates.rename k b) Q)).
+ { intro x;rewrite turned_member,in_map_iff;split.
+   - intros [->|[I N]];[exists k|exists x];unfold TurnCoordinates.rename;
+     rewrite ?Nat.eqb_refl,?(proj2 (Nat.eqb_neq _ _) N);auto.
+   - intros [p [<- I]];unfold TurnCoordinates.rename;destruct (Nat.eqb_spec p k);auto. }
+ assert (S0:same (board (turned Q) (turned_ghosts H)) (map (TurnCoordinates.turned (labels H) k b) Q)).
+ { intro v;split;apply span_incl;intros y Y;apply span_in,in_map_iff;apply in_map_iff in Y as [p [<- I]].
+   - apply samekeys,in_map_iff in I as [q [<- V]];exists q;split;auto;symmetry;apply T;auto.
+   - exists (TurnCoordinates.rename k b p);split;[apply T;auto|apply samekeys,in_map;auto]. }
+ unfold board at 2;rewrite map_map. intros v;rewrite (S0 v).
+ apply TurnCoordinates.turn_preserves_cleared_span;auto. intros p j I Z;apply tags,apart,Z.
+Qed.
+End Turn.
+Lemma supported_bit room P G p c A :
+ path room [] [] P G -> In p P -> In (c,A) G -> tb (labels G p) c=has p A.
+Proof.
+ intros R I J. apply in_split in J as [pre [post ->]].
+ pose proof (no_duplicate_names _ _ _ _ _ R (NoDup_nil _)) as D.
+ rewrite map_app in D;cbn [map fst] in D;apply NoDup_remove_2 in D.
+ apply pivot_column.
+ - intros [B E];apply D,in_or_app;right;apply in_map_iff;exists (c,B);auto.
+ - intro E;subst;destruct (reached_table _ _ _ R) as [_ [F _]];apply (F _ I).
+   exists A;apply in_or_app;right;left;auto.
+ - intros j B X E;subst;apply D,in_or_app;left;apply in_map_iff;exists (c,B);auto.
+Qed.
+Lemma whole_penny room P G j : path room [] [] P G -> span (board P G) (e j) ->
+ In j P /\ ~ridden G j.
+Proof.
+ intros R H. destruct (leave_free_board _ _ _ R) as [_ all]. pose proof (all _ H) as J.
+ destruct (reached_table _ _ _ R) as [D [sep sup]].
+ assert (T:forall p q, In p P -> In q P -> tb (labels G p) q=(q=?p)) by (intros;apply tags,sep;auto).
+ assert (L:labels G j=e j).
+ { eapply TableCoordinates.projection_one_to_one;[exact D|exact T|apply span_in,in_map,J|exact H|].
+   intros p I;rewrite T,tb_e;auto. }
+ split;auto. intros [c [A [E I]]]. pose proof (supported_bit _ _ _ _ _ _ R J E) as X.
+ rewrite L,tb_e,(proj2 (has_yes _ _) I) in X. apply Nat.eqb_eq in X;subst.
+ apply (sep _ J);exists A;auto.
+Qed.
+Lemma legal_gate room P G k : path room [] [] P G -> 1<=k ->
+ (2<=k -> span (board P G) (e (k-1))) -> open_gate P G k.
+Proof. intros R K F;destruct (Nat.eq_dec k 1);[left;auto|right;split;[lia|]].
+ apply (whole_penny room);auto;apply F;lia.
+Qed.
+Lemma clear_clean room P G k : path room [] [] P G -> In k P -> ~ridden G k ->
+ open_gate P G k -> path room [] [] (drop k P) G /\
+ same (board (drop k P) G) (map (clr k) (board P G)).
+Proof.
+ intros R K U O. destruct (reached_table _ _ _ R) as [D [sep sup]].
+ pose proof (remove_present _ _ D K) as perm.
+ split.
+ - eapply next;[exact R|eapply remove with (k:=k);[|exact U|exact perm]].
+   split;[split;[rewrite in_drop;tauto|apply sep;auto]|]. split.
+   + destruct O as [O|[L [J N]]];[left;auto|right;split;auto;split;auto;apply in_drop;split;auto;lia].
+   + pose proof (room_bound _ _ _ _ _ R ltac:(simpl;lia)) as space.
+     apply Permutation_length in perm;cbn [length] in perm;lia.
+ - assert (other:forall p,In p P -> p<>k -> clr k (labels G p)=labels G p).
+   { intros p I N;apply vext;intro j;rewrite tb_clr.
+     destruct (Nat.eqb_spec j k) as [->|Y];[rewrite tags by (apply sep;auto);
+       rewrite (proj2 (Nat.eqb_neq k p) ltac:(congruence));auto|apply andb_true_r]. }
+   unfold board;rewrite map_map;intro v;split;apply span_incl;intros x I;apply in_map_iff in I as [p [<- I]].
+   + apply in_drop in I as [I N];apply span_in,in_map_iff;exists p;auto.
+   + destruct (Nat.eq_dec p k) as [->|N].
+     * rewrite labels_plain by auto;unfold clr;rewrite mask_unit,Nat.eqb_refl;apply span_0.
+     * rewrite other by auto;apply span_in,in_map,in_drop;auto.
+Qed.
+Theorem eliminate_leave room P G k : path room [] [] P G -> open_gate P G k ->
+ exists Q H, path room [] [] Q H /\ same (board Q H) (map (clr k) (board P G)).
+Proof.
+ intros R O. destruct (in_dec Nat.eq_dec k P) as [K|N].
+ - destruct (existsb (fun ax=>has k (snd ax)) G) eqn:E.
+   + apply existsb_exists in E as [[c A] [I Y]];apply has_yes in Y.
+     destruct (first_rider k _ _ _ R ltac:(exists c,A;auto)) as (L&J&b&B&pre&rk&f&o&ne&i&gd&kb&tail).
+     exists (turned k b P),(turned_ghosts k b B G);split.
+     * eapply exchange_reaches_turn;eassumption.
+     * eapply exchange_board;eassumption.
+   + assert (F:~ridden G k).
+     { intros [c [B [X I]]];assert (T:existsb (fun ax:nat*list nat=>has k (snd ax)) G=true).
+       { apply existsb_exists;exists (c,B);split;auto;apply has_yes;auto. } congruence. }
+     exists (drop k P),G;eapply clear_clean;eassumption.
+ - destruct (clear_ghost _ _ _ _ R N) as [H [T E]];exists P,H;split;auto;rewrite E;intro v;reflexivity.
+Qed.
+Print Assumptions eliminate_leave.
+End PivotPath.
+
+(* A physical query factors through the board with its queried bit cleared.
+   Reconstruct the outgoing table by lifting its rows back to the new span. *)
+Module QueryTables.
+Import TableReplay PivotPath.
+Lemma touches_named room P G k : path room [] [] P G -> named G k -> touch (board P G) k.
+Proof.
+ intro R;intros [A I].
+ assert (nonempty:forall J H Q L, path room J H Q L ->
+   (forall c B, In (c,B) H -> B<>[]) -> forall c B,In (c,B) L -> B<>[]).
+ { intros J H Q L run;induction run as [|U V T W pre IH mov];auto;intro N;specialize (IH N).
+   destruct mov;auto;intros c B [E|E];[inversion E;subst;auto|eauto]. }
+ destruct A as [|p A];[exfalso;apply (nonempty _ _ _ _ R ltac:(intros c B Z;contradiction) _ _ I);auto|].
+ destruct (reached_table _ _ _ R) as [_ [_ sup]]. assert (Pp:In p P) by (apply (sup _ _ I);left;auto).
+ exists (labels G p);split;[apply span_in,in_map;auto|].
+ rewrite (supported_bit _ _ _ _ _ _ R Pp I);apply has_yes;left;auto.
+Qed.
+Lemma cleared_absent room P G k Y : path room [] [] P G ->
+ same (board P G) (map (clr k) Y) -> absent P G k.
+Proof.
+ intros R E. assert (off:~touch (board P G) k).
+ { intros [v [V B]];apply E in V;apply span_map in V as [x [J ->]];[|apply linear_clr].
+   rewrite tb_clr,Nat.eqb_refl,andb_false_r in B;discriminate. }
+ split.
+ - intro I;apply off;exists (labels G k);split;[apply span_in,in_map;auto|].
+   destruct (reached_table _ _ _ R) as [_ [sep _]];rewrite tags by (apply sep;auto);apply Nat.eqb_refl.
+ - intro N;apply off;eapply touches_named;eassumption.
+Qed.
+Lemma inverse_clear k x : x=clr k x \/ x=N.lxor (clr k x) (e k).
+Proof. destruct (tb x k) eqn:E;[right;rewrite clr_as_xor,xor_cancel by auto|left;rewrite clr_keep by auto];auto. Qed.
+Lemma clear_toggle k x : clr k (N.lxor x (e k))=clr k x.
+Proof. rewrite clr_xor,clr_e_same,N.lxor_0_r;auto. Qed.
+Lemma same_clear k X Y : same (ins (e k) X) (ins (e k) Y) ->
+ same (map (clr k) X) (map (clr k) Y).
+Proof.
+ intro both. assert (one:forall A B,same (ins (e k) A) (ins (e k) B) ->
+   sub (map (clr k) A) (map (clr k) B)).
+ { intros A B H v V;apply span_map in V as [x [I ->]];[|apply linear_clr].
+   assert (span (ins (e k) B) x) by (apply H,span_ins;auto).
+   apply span_map;[apply linear_clr|]. apply span_ins in H0 as [T|T];[exists x;auto|].
+   exists (N.lxor x (e k));rewrite clear_toggle;auto. }
+ intro v;split;apply one;auto;intro u;symmetry;auto.
+Qed.
+Lemma rank_table row P : NoDup P -> (forall p j,In p P -> In j P -> tb (row p) j=(j=?p)) ->
+ length (canon (map row P))=length P.
+Proof.
+ induction 1 as [|p P N D IH];intro T;[auto|].
+ cbn [map canon fold_right length]. change (length (ins (row p) (canon (map row P)))=S (length P)).
+ rewrite length_ins_out;[f_equal;apply IH;intros;apply T;right;auto|apply canonical_canon|].
+ intro I;apply (proj1 (span_canon _ _)) in I.
+ assert (Z:tb (row p) p=false).
+ { eapply span_bit_false;[|exact I]. intros y Y;apply in_map_iff in Y as [q [<- J]].
+   rewrite T by (simpl;auto);apply Nat.eqb_neq;congruence. }
+ rewrite T,Nat.eqb_refl in Z by (left;auto);discriminate.
+Qed.
+Lemma insert_room room P G k Y : path room [] [] P G -> same (board P G) (map (clr k) Y) ->
+ canonical Y -> length Y<=room -> span Y (e k) -> length P<room.
+Proof.
+ intros R S0 canonY size EK. destruct (reached_table _ _ _ R) as [D [sep sup]].
+ assert (r:length (canon (board P G))=length P) by (apply rank_table;auto;intros;apply tags,sep;auto).
+ assert (out:~span (canon (board P G)) (e k)).
+ { intro T;apply (proj1 (span_canon _ _)),S0 in T;apply span_map in T as [x [V E]];[|apply linear_clr].
+   assert (tb (e k) k=false) by (rewrite E,tb_clr,Nat.eqb_refl,andb_false_r;auto).
+   rewrite tb_e,Nat.eqb_refl in H;discriminate. }
+ assert (sub0:sub (board P G) Y).
+ { intros v V;apply S0 in V;apply span_map in V as [x [I ->]];[|apply linear_clr].
+   destruct (tb x k) eqn:B;[rewrite clr_as_xor by auto;apply span_xor;auto|rewrite clr_keep by auto;auto]. }
+ assert (bound:length (ins (e k) (canon (board P G)))<=length Y).
+ { apply sub_length;auto using canonical_ins,canonical_canon.
+   intros v V;apply span_ins in V as [I|I];apply (proj1 (span_canon _ _)),sub0 in I;auto.
+   rewrite <- (xor_cancel v (e k));auto using span_xor. }
+ rewrite length_ins_out,r in bound by auto using canonical_canon;lia.
+Qed.
+Lemma clear_image k v : clr k (clr k v)=clr k v.
+Proof. apply clr_keep;rewrite tb_clr,Nat.eqb_refl,andb_false_r;reflexivity. Qed.
+Lemma shared_guard room P G k Y : path room [] [] P G ->
+ same (board P G) (map (clr k) Y) -> 1<=k -> (2<=k -> span Y (e (k-1))) -> open_gate P G k.
+Proof. intros R E K W;apply (legal_gate room);auto;intro B;apply E,span_map;[apply linear_clr|].
+ exists (e (k-1));split;auto;rewrite clr_e_other by lia;auto.
+Qed.
+Lemma read_in_cleared P G k Y : same (board P G) (map (clr k) Y) -> forall p,In p P ->
+ exists y,span Y y /\ labels G p=clr k y.
+Proof. intros E p I;apply (span_map (clr k) Y _ (linear_clr k)),E,span_in,in_map;auto. Qed.
+Definition member X v := if span_dec (canon X) v (canonical_canon _) then true else false.
+Lemma member_yes X v : member X v=true <-> span X v.
+Proof. unfold member;destruct span_dec as [I|I];rewrite <-span_canon;intuition discriminate. Qed.
+Lemma member_no X v : member X v=false <-> ~span X v.
+Proof. rewrite <-member_yes;destruct (member X v);intuition discriminate. Qed.
+Definition lifted X k v := if member X v then v else N.lxor (e k) v.
+Lemma lift_rows P G k Y : same (board P G) (map (clr k) Y) ->
+ forall p,In p P -> span Y (lifted Y k (labels G p)) /\ clr k (lifted Y k (labels G p))=labels G p.
+Proof.
+ intros E p I;destruct (read_in_cleared _ _ _ _ E p I) as [y [V C]].
+ unfold lifted;destruct (member Y (labels G p)) eqn:M.
+ - apply member_yes in M;rewrite C;split;auto using clear_image;congruence.
+ - apply member_no in M;destruct (inverse_clear k y) as [F|F];[rewrite <-C in F;congruence|].
+   rewrite <-C in F;rewrite N.lxor_comm;split;[congruence|rewrite clear_toggle,C;apply clear_image].
+Qed.
+Lemma no_kernel k X Y : sub X Y -> ~span Y (e k) -> sub (map (clr k) Y) (map (clr k) X) -> same X Y.
+Proof.
+ intros sub0 N proj;intro w;split;[apply sub0|intro V].
+ assert (H:span (map (clr k) X) (clr k w)) by
+   (apply proj,span_map;[apply linear_clr|exists w;auto]).
+ apply span_map in H as [z [Z E]];[|apply linear_clr]. assert (ZY:=sub0 _ Z).
+ destruct (inverse_clear k w) as [W|W],(inverse_clear k z) as [F|F];try (assert (w=z) by congruence;congruence).
+ all:exfalso;apply N;assert (sum:span Y (N.lxor w z)) by auto using span_xor.
+ - assert (E0:z=N.lxor w (e k)) by (rewrite F;f_equal;congruence).
+   rewrite E0,<-N.lxor_assoc,N.lxor_nilpotent,N.lxor_0_l in sum;exact sum.
+ - assert (E0:w=N.lxor z (e k)) by (rewrite W;f_equal;congruence).
+   rewrite N.lxor_comm,E0,<-N.lxor_assoc,N.lxor_nilpotent,N.lxor_0_l in sum;exact sum.
+Qed.
+Lemma restore room P G k Y : canonical Y -> length Y<=room ->
+ path room [] [] P G -> same (board P G) (map (clr k) Y) ->
+ 1<=k -> (2<=k -> span Y (e (k-1))) ->
+ exists Q H,path room [] [] Q H /\ same (board Q H) Y.
+Proof.
+ intros CY size R E K guard. pose proof (cleared_absent _ _ _ _ _ R E) as F.
+ pose proof (shared_guard _ _ _ _ _ R E K guard) as O.
+ destruct (span_dec Y (e k) CY) as [EK|no].
+ - exists (k::P),G;split.
+   + eapply next;[exact R|eapply place with (k:=k);[split;[exact F|split;[exact O|eapply insert_room;eassumption]]|reflexivity]].
+   + assert (clean:~ridden G k).
+     { intros [c [A [I X]]];destruct (reached_table _ _ _ R) as [_ [_ sup]];apply (proj1 F);eapply sup;eassumption. }
+     change (same (labels G k::board P G) Y);rewrite labels_plain by auto.
+     assert (sub0:sub (board P G) Y).
+     { intros v V;apply E in V;apply span_map in V as [x [I ->]];[|apply linear_clr].
+       destruct (tb x k) eqn:B;[rewrite clr_as_xor by auto;apply span_xor;auto|rewrite clr_keep by auto;auto]. }
+     intro v;split.
+     * apply span_incl;intros x [<-|X];auto;apply sub0,span_in;auto.
+     * intro V;assert (C:span (board P G) (clr k v)) by (apply E,span_map;[apply linear_clr|exists v;auto]).
+       apply span_cons;destruct (tb v k) eqn:B;
+       [right;rewrite <-clr_as_xor by auto|left;rewrite clr_keep in C by auto];auto.
+ - set (rs:=map (fun p=>lifted Y k (labels G p)) P).
+   assert (S0:same rs Y).
+   { apply (no_kernel k);auto.
+     - intros v;apply span_incl;intros x X;apply in_map_iff in X as [p [<- I]];apply (proj1 (lift_rows _ _ _ _ E p I)).
+     - assert (M:map (clr k) rs=board P G).
+       { unfold rs,board;rewrite map_map;apply map_ext_in;intros p I;apply (proj2 (lift_rows _ _ _ _ E p I)). }
+       rewrite M;intro v;apply E. }
+   set (B:=filter (fun p=>negb(member Y (labels G p))) P).
+   assert (supp:forall p,In p P -> has p B=negb(member Y (labels G p))).
+   { intros p I;apply eq_true_iff_eq;rewrite has_yes;unfold B;rewrite filter_In;tauto. }
+   destruct B as [|q bs] eqn:Bform.
+   + exists P,G;split;auto. assert (same_rows:board P G=rs).
+     { unfold rs,board;apply map_ext_in;intros p I;specialize (supp p I).
+       change (false=negb(member Y (labels G p))) in supp;unfold lifted.
+       destruct (member Y (labels G p));simpl in supp;congruence. }
+     rewrite same_rows;exact S0.
+   + assert (inside:incl (q::bs) P).
+     { intros x X;rewrite <-Bform in X;apply filter_In in X;tauto. }
+     assert (safe:~In (k-1) (q::bs)).
+     { intro X;assert (I:=inside _ X);apply (proj2 (has_yes _ _)) in X;rewrite supp in X by auto.
+       apply negb_true_iff,member_no in X.
+       destruct O as [->|[L [J U]]].
+       - pose proof (positive_path _ _ _ _ _ R ltac:(intros p Z;contradiction) 0 I);lia.
+       - rewrite labels_plain in X by auto;apply X,guard;lia. }
+     exists P,((k,q::bs)::G);split.
+     * eapply next;[exact R|apply join;auto;discriminate].
+     * assert (M:board P ((k,q::bs)::G)=rs).
+       { unfold board,rs;apply map_ext_in;intros p I;rewrite labels_cons,supp by auto.
+         unfold lifted;destruct (member Y (labels G p));reflexivity. }
+       rewrite M;exact S0.
+Qed.
+Definition represented room X := exists P G,path room [] [] P G /\ same (board P G) X.
+Lemma next_query room X Y k : represented room X -> query_at k X Y -> canonical Y ->
+ length Y<=room -> represented room Y.
+Proof.
+ intros [P [G [pre S0]]] [K [aug guards]] CY roomY.
+ assert (O:open_gate P G k) by
+ (apply (legal_gate room);auto;intro L;apply S0,(proj1 (guards L))).
+ destruct (eliminate_leave _ _ _ _ pre O) as [P' [G' [replay clear]]].
+ apply (restore _ _ _ k _ CY roomY replay);auto;[|intro L;apply (proj2 (guards L))].
+ intro v;rewrite (clear v),<-(same_clear _ _ _ aug v);rewrite !span_map by apply linear_clr.
+ split;intros [x [I V]];exists x;split;auto;apply S0;auto.
+Qed.
+Theorem mixing_boards_have_pennies s m X : play s m X -> m=0 ->
+ exists P G,path (S(S s)) [] [] P G /\ same (board P G) X /\ pennies (S(S s)) P /\
+ (forall k,span X (e k) -> In k P).
+Proof.
+ intros run;assert (rep:m=0 -> represented (S(S s)) X).
+ { induction run;intro zero.
+   - exists [],[];split;[apply here|intro v;reflexivity].
+   - eapply next_query;eauto.
+   - discriminate. }
+ intro zero;destruct (rep zero) as [P [G [R E]]];destruct (leave_free_board _ _ _ R) as [P0 all].
+ exists P,G;repeat (split;[assumption|]);intros k I;apply all,E;auto.
+Qed.
+Print Assumptions mixing_boards_have_pennies.
+Lemma query_tick A r B k : 1<=k -> (2<=k -> In (e(k-1)) (A++B)) ->
+ query_at k (canon (A++r::B)) (canon (A++N.lxor r (e k)::B)).
+Proof. intros K G;split;auto;split;[rewrite !canon_mid;apply same_query|].
+ intro L;specialize (G L);unfold whole;rewrite !span_canon;split;apply span_in;
+ rewrite in_app_iff in *;cbn [In];tauto.
+Qed.
+Theorem tables_for_machine_runs n m R : run n m R -> m=0 -> represented n (canon R).
+Proof.
+ intro run0;assert (size:length R=n).
+ { induction run0;[apply repeat_length|destruct H;rewrite length_mid with (r:=r);auto]. }
+ revert size;induction run0 as [|m w a z pre IH move];intros size zero.
+ - rewrite canon_zeros;exists [],[];split;[apply here|intro v;reflexivity].
+ - assert (before:length a=n) by (destruct move;rewrite !app_length in *;simpl in *;lia).
+   specialize (IH before ltac:(lia)).
+   destruct move as [A r B|A r B k K G|A r B y Y|A r B];try lia.
+   + eapply next_query;[exact IH|apply query_tick;intros;lia|apply canonical_canon|].
+     rewrite <-size;apply length_canon.
+   + eapply next_query;[exact IH|apply query_tick;auto;lia|apply canonical_canon|].
+     rewrite <-size;apply length_canon.
+   + rewrite !canon_mid in *. assert (E:ins (N.lxor r y) (canon (A++B))=ins r (canon (A++B))).
+     { apply ins_cong;[apply canonical_canon|].
+       replace (N.lxor (N.lxor r y) r) with y by xs;apply span_canon,span_in;auto. }
+     rewrite E;auto.
+Qed.
+Theorem machine_board_reconstruction n R : run n 0 R -> exists P G,
+ path n [] [] P G /\ pennies n P /\ same (board P G) R /\ length P=length (canon R) /\
+ (forall k,span R (e k) -> In k P) /\
+ (forall x y,span R x -> span R y -> (forall p,In p P -> tb x p=tb y p) -> x=y).
+Proof.
+ intro r;destruct (tables_for_machine_runs n 0 R r eq_refl) as [P [G [run0 eq]]].
+ assert (E:same (board P G) R) by (intro v;rewrite (eq v),span_canon;reflexivity).
+ destruct (reached_table _ _ _ run0) as [D [sep sup]].
+ assert (T:forall p j,In p P -> In j P -> tb (labels G p) j=(j=?p)) by (intros;apply tags,sep;auto).
+ assert (basis:canon (board P G)=canon R) by
+   (apply sp_ext;auto using canonical_canon;intro v;rewrite !span_canon;apply E).
+ exists P,G;split;auto;split;[apply (proj1 (leave_free_board _ _ _ run0))|];split;auto;split.
+ - rewrite <-basis;symmetry;apply rank_table;auto.
+ - split.
+   + intros k I;apply (proj2 (leave_free_board _ _ _ run0)),E,I.
+   + intros x y X Y readings;eapply TableCoordinates.projection_one_to_one;
+      [exact D|exact T|apply E,X|apply E,Y|exact readings].
+Qed.
+Print Assumptions machine_board_reconstruction.
+End QueryTables.

@@ -1,6 +1,6 @@
-"""The ledger in chapter twenty-three, the proof map and the proofs must agree.
+"""The printed claim ledger, the proof map and the proofs must agree.
 
-Every ledger row has a proof-map row with the same claim and the same kind;
+Every ledger row has a proof-map row with the same unique ID, claim and kind;
 every proof-map row has a ledger row; every Gallina name a proof-map row cites
 is declared in the file it names.  A row marked shown must cite at least one
 Gallina name.
@@ -35,9 +35,9 @@ def _norm(s: str) -> str:
     return re.sub(r"\s+", " ", s).strip().rstrip(".")
 
 
-def ledger_rows() -> list[tuple[str, str, str]]:
+def ledger_rows() -> list[tuple[str, str, str, str]]:
     text = TEX.read_text(encoding="utf-8")
-    start = text.index("\\section{What's shown, what's chosen, what's argued}")
+    start = text.index(r"\label{read:ledger}")
     block = text[start:]
     block = block[block.index("\\begin{longtable}"): block.index("\\end{longtable}")]
     rows = []
@@ -48,7 +48,9 @@ def ledger_rows() -> list[tuple[str, str, str]]:
         cells = [c.strip() for c in line[:-2].split(" & ")]
         if len(cells) != 3:
             continue
-        rows.append(tuple(_norm(c) for c in cells))  # type: ignore[arg-type]
+        row_id, sep, claim = cells[0].partition(r".\enspace ")
+        assert sep and re.fullmatch(r"[A-Za-z0-9]+", row_id), f"missing ledger ID: {cells[0][:90]}"
+        rows.append((row_id, _norm(claim), _norm(cells[1]), _norm(cells[2])))
     return rows
 
 
@@ -68,17 +70,14 @@ def test_ledger_and_map_have_the_same_rows() -> None:
     ledger = ledger_rows()
     themap = map_rows()
     assert len(ledger) > 100, "ledger table not found or too small"
-    ledger_set = {(c, k) for c, k, _ in ledger}
-    map_set = {(_norm(r["claim"]), _norm(r["kind"])) for r in themap}
-    missing_in_map = sorted(ledger_set - map_set)
-    missing_in_ledger = sorted(map_set - ledger_set)
-    msg = []
-    for c, k in missing_in_map:
-        msg.append(f"ledger row has no proof-map row with same claim and kind: [{k}] {c[:90]}")
-    for c, k in missing_in_ledger:
-        msg.append(f"proof-map row has no ledger row with same claim and kind: [{k}] {c[:90]}")
-    assert not msg, "\n".join(msg)
-    assert len(ledger) == len(themap), f"{len(ledger)} ledger rows vs {len(themap)} proof-map rows"
+    for name, ids in (("manuscript", [row[0] for row in ledger]),
+                      ("proof map", [row["id"] for row in themap])):
+        seen = set()
+        for row_id in ids:
+            assert row_id not in seen, f"duplicate ID {row_id} in {name}"
+            seen.add(row_id)
+    by_id = {r["id"]: (_norm(r["claim"]), _norm(r["kind"]), _norm(r["ch"])) for r in themap}
+    assert {row_id: (claim, kind, chapter) for row_id, claim, kind, chapter in ledger} == by_id
 
 
 def _cited(gallina: str) -> list[tuple[list[str], str]]:

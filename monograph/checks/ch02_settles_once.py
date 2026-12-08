@@ -82,6 +82,6 @@ for N in (1024, 2048):
     if abs((H[2 * N] - H[N]) / N - 1.0) > 0.01: fails.append(('a bit per letter', N, (H[2 * N] - H[N]) / N))
 
 print('has not seen a b: floor at 1024 letters %.3f bits, at 4096 %.3f; minus log2: %.3f' % (F[1024], F[4096], const))
-print('with a counter: %.3f bits at any length' % G[4096])
+print('with a counter: %.3f bits at 4096 letters' % G[4096])
 print('last letter was an a: %.1f bits at 4096 letters' % H[4096])
 print('failures:', len(fails), fails[:5])

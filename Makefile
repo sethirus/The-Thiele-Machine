@@ -41,7 +41,7 @@ help:
 # Install dependencies
 install_deps:
 	@echo "Installing dependencies..."
-	@sudo apt-get update -qq && sudo apt-get install -y -qq coq coinor-csdp libcoq-mathcomp-field
+	@sudo apt-get update -qq && sudo apt-get install -y -qq coq coinor-csdp libcoq-mathcomp-field libcoq-mathcomp-analysis
 	@pip install -r requirements.txt --quiet
 	@echo "✓ Dependencies installed"
 

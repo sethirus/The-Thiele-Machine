@@ -6,6 +6,24 @@ The repository supports a source-only native rebuild of the formal project. It u
 
 Install the native tools used by the gate: Python 3, GNU make, Coq 8.18 with the standard library, and CSDP.
 
+## Book checks
+
+The manuscript and math spec have separate checks in `monograph/checks`.
+On Ubuntu 24.04 the Hermitian-matrix proofs use Coq 8.18 with
+`libcoq-mathcomp-field` and `libcoq-mathcomp-analysis`. The test builds the
+pinned spectral theorem and the book proofs from source, then checks their
+reported assumptions.
+
+```sh
+python3 -m pytest -q tests/test_book_ledger.py tests/test_book_checks.py tests/test_chapter22_closing.py
+cd monograph/checks/lean
+lake build
+```
+
+Use the Lean version in `lean-toolchain`. Lake resolves the pinned package
+revisions and checks the reported assumptions of the named book theorems.
+The tree and clock certificates replay through the Chapter 22 tests. [Reader’s Index](../PROJECT_INDEX.md) · [Proof ledger](../monograph/checks/proof_map.md)
+
 ## Fresh source-only run
 
 From the repository root:

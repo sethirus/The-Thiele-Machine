@@ -907,3 +907,461 @@ Print Assumptions whatever_a_point_is_it_is_one_of_three.
 Print Assumptions with_its_edge_open_a_point_reads_as_nothing.
 Print Assumptions shut_it_can_be_told_from_nothing.
 Print Assumptions a_finite_part_leaves_the_endlessness_outside.
+
+(** Both sides use the edge already defined in this chapter. *)
+Module Cut.
+Section Side.
+Variable B : Type.
+Definition state := (B * latch_state)%type.
+Definition command := ((B -> B) + closing)%type.
+Definition move (s : state) (i : command) : state :=
+  match i with inl f => (f (fst s), snd s) | inr c => (fst s, close (snd s) c) end.
+Definition system := mk_axsys bool two_pre state command move
+  (fun i => match i with inl _ => 0 | inr _ => 1 end)
+  (fun s => is_closed (snd s)).
+Definition starts (s : state) := snd s = open_both.
+Theorem side_member_iff_place : ax_thiele system starts <-> inhabited B.
+Proof.
+  split.
+  - intros [_ [_ [[u e] _]]]. exact (inhabits u).
+  - intros [u]. split; [|split].
+    + intros [v e] [f|c] H.
+      * exfalso. apply H. apply bp_le_refl.
+      * simpl. lia.
+    + intros [v e] [f|c]; destruct e; try destruct c; reflexivity.
+    + exists (u,open_both), [inr close_is]. split; [reflexivity|discriminate].
+Qed.
+End Side.
+
+Theorem both_sides (U : Type) (D : U -> Prop) :
+  (ax_thiele (system {u | D u}) (starts _) /\
+   ax_thiele (system {u | ~ D u}) (starts _)) <->
+  ((exists u, D u) /\ (exists u, ~ D u)).
+Proof.
+  rewrite !side_member_iff_place. split.
+  - intros [[[u Hu]] [[v Hv]]]. eauto.
+  - intros [[u Hu] [v Hv]]. split; constructor; eauto.
+Qed.
+
+Definition guarded {U} {D : U -> Prop} (dec : forall u, {D u}+{~D u})
+    (f : U -> U) (s : {u | D u}) : {u | D u} :=
+  match dec (f (proj1_sig s)) with
+  | left H => exist _ _ H | right _ => s end.
+Lemma rejected_crossing {U D} dec f (s : {u : U | D u}) :
+  ~ D (f (proj1_sig s)) -> guarded dec f s = s.
+Proof. unfold guarded. destruct (dec _); tauto. Qed.
+
+Example vertical_point_outside_plane :
+  (0,0,1) <> (0,0,0) /\ forall x y : nat, (x,y,0) <> (0,0,1).
+Proof. split; congruence. Qed.
+End Cut.
+
+(** The point projection and its strict extensions through every finite level. *)
+Module RelativePoint.
+Section Projection.
+Variables L C : Type.
+Definition same_place (a b : L * C) := fst a = fst b.
+Theorem at_one_place p (c d : C) : same_place (p,c) (p,d).
+Proof. reflexivity. Qed.
+Theorem ambiguous_contents (legal : L -> C -> Prop) p q c :
+  legal p c -> legal q c -> p <> q ->
+  ~ exists decode : C -> L, forall l x, legal l x -> decode x = l.
+Proof. intros Hp Hq Hne [f H]. apply Hne. transitivity (f c); [symmetry; exact (H p c Hp) | exact (H q c Hq)]. Qed.
+End Projection.
+
+Definition machine := AxSys bool two_pre.
+Definition state (X : machine) := ax_state bool two_pre X.
+Definition instr (X : machine) := ax_instr bool two_pre X.
+Definition outer (X : machine) : machine :=
+  mk_axsys bool two_pre (state X * bool) (option (instr X))
+    (fun s cmd => match cmd with
+       | Some i => (ax_step bool two_pre X (fst s) i,snd s)
+       | None => (fst s,true) end)
+    (fun cmd => match cmd with Some i => ax_cost bool two_pre X i | None => 1 end)
+    snd.
+Theorem outer_member X (x : state X) :
+  ax_thiele (outer X) (fun s => s = (x,false)).
+Proof.
+  split; [|split].
+  - intros [u b] [i|] H. exfalso; apply H; apply bp_le_refl. simpl; lia.
+  - intros [u []] [i|]; reflexivity.
+  - exists (x,false), [None]. split; [reflexivity|discriminate].
+Qed.
+Fixpoint shadow {I} (tr : list (option I)) : list I :=
+  match tr with [] => [] | Some i :: rest => i :: shadow rest
+                         | None :: rest => shadow rest end.
+Lemma run_projects X tr (s : state (outer X)) :
+  fst (ax_run (X:=outer X) tr s) = ax_run (X:=X) (shadow tr) (fst s).
+Proof. revert s. induction tr as [|[i|] rest IH]; intros [u b]; simpl; auto. Qed.
+Lemma lifted_run X tr (x : state X) b :
+  ax_run (X:=outer X) (map (@Some _) tr) (x,b) = (ax_run (X:=X) tr x,b).
+Proof. revert x. induction tr; simpl; auto. Qed.
+Theorem strict_history_extension X tr (x : state X) :
+  exists a b, shadow a = tr /\ shadow b = tr /\
+    ax_run (X:=outer X) a (x,false) = (ax_run (X:=X) tr x,false) /\
+    ax_run (X:=outer X) b (x,false) = (ax_run (X:=X) tr x,true).
+Proof.
+  exists (map (@Some _) tr), (None :: map (@Some _) tr).
+  assert (E : shadow (map (@Some _) tr) = tr) by (induction tr; simpl; congruence).
+  split; [exact E|]. split; [exact E|]. split.
+  - apply lifted_run.
+  - change (ax_run (X:=outer X) (map (@Some _) tr) (x,true) = (ax_run (X:=X) tr x,true)). apply lifted_run.
+Qed.
+Fixpoint level n : machine := match n with 0 => latch_sys | S k => outer (level k) end.
+Fixpoint origin n : state (level n) :=
+  match n as k return state (level k) with
+  | 0 => false | S k => (origin k,false) end.
+Theorem every_level_is_a_machine n : ax_thiele (level n) (fun s => s = origin n).
+Proof. destruct n; [exact latch_is_thiele | apply outer_member]. Qed.
+End RelativePoint.
+Print Assumptions Cut.both_sides.
+Print Assumptions RelativePoint.ambiguous_contents.
+Print Assumptions RelativePoint.run_projects.
+Print Assumptions RelativePoint.strict_history_extension.
+Print Assumptions RelativePoint.every_level_is_a_machine.
+
+(** Restriction without adding an edge, a move, or a price. *)
+Module InheritedCut.
+Section Ambient.
+Variables (A : Type) (P : BPre A) (X : AxSys A P).
+Local Notation S := (ax_state A P X).
+Local Notation I := (ax_instr A P X).
+Local Notation step := (ax_step A P X).
+Local Notation read := (ax_rec A P X).
+Variable B : S -> Prop.
+Variable decide : forall s, {B s}+{~ B s}.
+Definition local_state := {s : S | B s}.
+Definition local_step (s : local_state) (i : I) :=
+  Cut.guarded decide (fun x => step x i) s.
+Definition local := mk_axsys A P local_state I local_step (ax_cost A P X)
+  (fun s => read (proj1_sig s)).
+Variable starts : S -> Prop.
+Definition local_starts (s : local_state) := starts (proj1_sig s).
+Inductive inside : S -> S -> Prop :=
+| at_state x : B x -> inside x x
+| follow x i y : B x -> inside (step x i) y -> inside x y.
+Lemma inside_start x y : inside x y -> B x.
+Proof. intros H; destruct H; auto. Qed.
+Lemma erase_rejections tr s : inside (proj1_sig s) (proj1_sig (ax_run (X:=local) tr s)).
+Proof.
+  revert s. induction tr as [|i rest IH]; intros [x Hx].
+  - apply at_state; auto.
+  - change (inside x (proj1_sig (ax_run (X:=local) rest (local_step (exist B x Hx) i)))).
+    unfold local_step,Cut.guarded; cbn [proj1_sig].
+    destruct (decide (step x i)) as [Hy|N].
+    + apply (follow _ i); [exact Hx|exact (IH (exist B _ Hy))].
+    + exact (IH (exist B x Hx)).
+Qed.
+Lemma replay_inside x y (H : inside x y) : forall Hx : B x,
+  exists tr, proj1_sig (ax_run (X:=local) tr (exist B x Hx)) = y.
+Proof.
+  induction H as [x Bx|x i y Bx H IH]; intro Hx.
+  - exists []; reflexivity.
+  - destruct (decide (step x i)) as [Hy|N] eqn:E.
+    + destruct (IH Hy) as [tr R]. exists (i::tr).
+      change (proj1_sig (ax_run (X:=local) tr (local_step (exist B x Hx) i)) = y).
+      unfold local_step,Cut.guarded.
+      cbn [proj1_sig]. rewrite E. exact R.
+    + exfalso. apply N. eapply inside_start; exact H.
+Qed.
+Theorem inherited_membership (floor : ax_a2 (X:=X)) (grow : ax_grows (X:=X)) :
+  ax_thiele local local_starts <->
+  exists x y, starts x /\ inside x y /\ ~ bp_le P (read y) (read x).
+Proof.
+  split.
+  - intros [_ [_ [s [tr [Hs R]]]]]. exists (proj1_sig s),(proj1_sig (ax_run (X:=local) tr s)).
+    split; [exact Hs|]. split; [apply erase_rejections|exact R].
+  - intros (x & y & Hstart & Hpath & Hraise). split; [|split].
+    + intros [u Bu] i H. unfold ax_exits,local,local_step,Cut.guarded in H.
+      cbn in H. destruct (decide (step u i)); cbn in H.
+      * exact (floor u i H).
+      * exfalso; apply H; apply bp_le_refl.
+    + intros [u Bu] i. unfold local,local_step,Cut.guarded; cbn.
+      destruct (decide (step u i)); cbn; [apply grow|apply bp_le_refl].
+    + pose proof (inside_start _ _ Hpath) as Bx. destruct (replay_inside _ _ Hpath Bx) as [tr E].
+      exists (exist B x Bx),tr. split; [exact Hstart|].
+      change (~ bp_le P (read (proj1_sig (ax_run (X:=local) tr (exist B x Bx)))) (read x)).
+      now rewrite E.
+Qed.
+End Ambient.
+End InheritedCut.
+Print Assumptions InheritedCut.inherited_membership.
+
+Corollary latch_cut_has_no_local_raise (side : bool) :
+  ~ ax_thiele
+    (InheritedCut.local bool two_pre latch_sys
+      (fun b => b = side) (fun b => Bool.bool_dec b side))
+    (fun _ => True).
+Proof.
+  intros [_ [_ [[b B] [tr [_ R]]]]].
+  set (t := ax_run (X:=InheritedCut.local bool two_pre latch_sys
+    (fun b => b = side) (fun b => Bool.bool_dec b side)) tr
+    (exist (fun u => u = side) b B)).
+  change (~ bp_le two_pre (proj1_sig t) b) in R.
+  apply R. rewrite (proj2_sig t), B. apply bp_le_refl.
+Qed.
+Print Assumptions latch_cut_has_no_local_raise.
+
+(** Chapter zero's product dynamics.  The restrictions of F determine g
+    and the missing image point b while the inside remains at q. *)
+Module CoupledOutside.
+Section Coupled.
+Variables (P E : Type) (F : P * E -> P * E) (g : E -> E).
+Variables (p q : P) (a b : E).
+Hypothesis lossless : forall x y, F x = F y -> x = y.
+Hypothesis fixed : forall e, F (q,e) = (q,g e).
+Hypothesis entry : F (p,a) = (q,b).
+Hypothesis different : p <> q.
+
+Lemma outside_inj x y : g x = g y -> x = y.
+Proof.
+  intro H. assert (K : F (q,x) = F (q,y)) by (rewrite !fixed,H; reflexivity).
+  now injection (lossless _ _ K).
+Qed.
+Lemma hole x : g x <> b.
+Proof.
+  intro H. assert (K : F (p,a) = F (q,x)) by (rewrite entry,fixed,H; reflexivity).
+  apply different. now injection (lossless _ _ K).
+Qed.
+Definition layer n x := exists z, Nat.iter n g z = x.
+Lemma shift n x : Nat.iter n g (g x) = g (Nat.iter n g x).
+Proof. induction n; simpl; congruence. Qed.
+Lemma cancel n x y : Nat.iter n g x = Nat.iter n g y -> x = y.
+Proof. induction n; simpl; auto using outside_inj. Qed.
+Lemma kept n x : layer n x -> layer n (g x).
+Proof. intros [z <-]. exists (g z). apply shift. Qed.
+Lemma nested n x : layer (S n) x -> layer n x.
+Proof. intros [z <-]. exists (g z). apply shift. Qed.
+Theorem exact_layer n : layer n (Nat.iter n g b) /\ ~layer (S n) (Nat.iter n g b).
+Proof.
+  split; [exists b; reflexivity|]. intros [z H]. simpl in H. rewrite <- shift in H.
+  exact (hole _ (cancel _ _ _ H)).
+Qed.
+
+Lemma distinct_ticks n m : Nat.iter n g b = Nat.iter m g b -> n = m.
+Proof.
+  revert m. induction n as [|n IH]; intros [|m] H; simpl in H; auto.
+  - exfalso; exact (hole _ (eq_sym H)).
+  - exfalso; exact (hole _ H).
+  - apply outside_inj in H. f_equal. now apply IH.
+Qed.
+
+(** A computable threshold on all outside states needs only equality
+    against the finite initial orbit segment, even if the image of g
+    has no supplied membership test. *)
+Variable eqE : forall x y : E, {x=y}+{x<>y}.
+Fixpoint seen (n : nat) (x : E) :=
+  match n with
+  | 0 => false
+  | S k => if eqE x (Nat.iter k g b) then true else seen k x
+  end.
+Lemma seen_spec n x : seen n x = true <-> exists k, k < n /\ x = Nat.iter k g b.
+Proof.
+  induction n as [|n IH]; simpl.
+  - split; [discriminate|intros [k [H _]]; lia].
+  - destruct (eqE x (Nat.iter n g b)) as [Y|N].
+    + split; [intros _; exists n; auto|auto].
+    + rewrite IH. split; intros [k [H E0]]; exists k; split; auto; try lia.
+      assert (k<>n) by congruence. lia.
+Qed.
+Definition passed n x := negb (seen n x).
+Lemma passed_kept n x : passed n x = true -> passed n (g x) = true.
+Proof.
+  unfold passed. rewrite !negb_true_iff. intros old.
+  destruct (seen n (g x)) eqn:G; [|reflexivity].
+  apply seen_spec in G as [[|j] [J Same]].
+  - exfalso; exact (hole x Same).
+  - simpl in Same. apply outside_inj in Same.
+    assert (seen n x = true) by (apply seen_spec; exists j; split; [lia|exact Same]).
+    congruence.
+Qed.
+Lemma passed_on_orbit n j : passed n (Nat.iter j g b) = true <-> n <= j.
+Proof.
+  unfold passed. rewrite negb_true_iff. split.
+  - intro H. destruct (Nat.le_gt_cases n j); auto.
+    assert (seen n (Nat.iter j g b) = true) by (apply seen_spec; exists j; auto).
+    congruence.
+  - intro J. destruct (seen n (Nat.iter j g b)) eqn:X; auto.
+    apply seen_spec in X as [k [K E0]]. apply distinct_ticks in E0. lia.
+Qed.
+Definition outside_sys n := mk_axsys bool two_pre E unit
+  (fun x _ => g x) (fun _ => 1) (passed n).
+Lemma outside_run n j x : ax_run (X:=outside_sys n) (repeat tt j) x = Nat.iter j g x.
+Proof. revert x. induction j; intro x; simpl; auto. rewrite IHj. apply shift. Qed.
+Theorem outside_is_thiele n : ax_thiele (outside_sys (S n)) (fun x => x=b).
+Proof.
+  split; [|split].
+  - intros x u _; simpl; lia.
+  - intros x u; apply two_le; apply passed_kept.
+  - exists b,(repeat tt (S n)). split; [reflexivity|].
+    change (~ bp_le two_pre (passed (S n) (ax_run (X:=outside_sys (S n)) (repeat tt (S n)) b)) (passed (S n) b)).
+    rewrite outside_run.
+    assert (Y : passed (S n) (Nat.iter (S n) g b) = true) by (apply passed_on_orbit; lia).
+    assert (N : passed (S n) b = false).
+    { destruct (passed (S n) b) eqn:Z; auto.
+      change (passed (S n) (Nat.iter 0 g b) = true) in Z. apply passed_on_orbit in Z. lia. }
+    rewrite Y,N; discriminate.
+Qed.
+End Coupled.
+End CoupledOutside.
+Print Assumptions CoupledOutside.kept.
+Print Assumptions CoupledOutside.nested.
+Print Assumptions CoupledOutside.exact_layer.
+Print Assumptions CoupledOutside.distinct_ticks.
+Print Assumptions CoupledOutside.outside_is_thiele.
+
+(** The inside may depend on the surroundings before it shuts. Its projected
+    instruction for a given outside value is the corresponding slice of F. *)
+Module CoupledInside.
+Section Inside.
+Variables (P E:Type) (F:P*E->P*E) (p q:P) (a b:E).
+Hypothesis fixed : forall e, fst (F (q,e))=q.
+Hypothesis entry : F (p,a)=(q,b).
+Hypothesis different : p<>q.
+Variable shut_test : forall x:P, {x=q}+{x<>q}.
+Definition shut x := if shut_test x then true else false.
+Definition inside := mk_axsys bool two_pre P E
+  (fun x e=>fst (F (x,e))) (fun _=>1) shut.
+Lemma projected_merge : fst (F (p,a))=fst (F (q,a)) /\ p<>q.
+Proof. rewrite entry,fixed. auto. Qed.
+Lemma shut_spec x : shut x=true <-> x=q.
+Proof. unfold shut. destruct (shut_test x); intuition discriminate. Qed.
+Theorem inside_is_thiele : ax_thiele inside (fun x=>x=p).
+Proof.
+  split; [|split].
+  - intros x e _. simpl; lia.
+  - intros x e. apply two_le. change (shut x=true -> shut (fst (F (x,e)))=true).
+    rewrite !shut_spec. intros ->. apply fixed.
+  - exists p,[a]. split; auto. change (~bp_le two_pre (shut (fst (F (p,a)))) (shut p)).
+    rewrite entry. simpl fst. rewrite two_le. intro H. apply different,shut_spec,H,shut_spec. reflexivity.
+Qed.
+End Inside.
+End CoupledInside.
+Print Assumptions CoupledInside.inside_is_thiele.
+
+Module SettledRegion.
+Section Region.
+Variables (X:Type) (step:X->X) (Y:X->Prop) (a:X).
+Hypothesis inj : forall x y, step x=step y -> x=y.
+Hypothesis kept : forall x, Y x -> Y (step x).
+Hypothesis crossing : ~Y a /\ Y (step a).
+Definition image_at n x := exists z, Y z /\ Nat.iter n step z=x.
+Lemma commute n x : Nat.iter n step (step x)=step (Nat.iter n step x).
+Proof. induction n; simpl; congruence. Qed.
+Lemma cancel n x y : Nat.iter n step x=Nat.iter n step y -> x=y.
+Proof. induction n; simpl; auto using inj. Qed.
+Theorem region_layers n :
+  (forall x, image_at (S n) x -> image_at n x) /\
+  (forall x, image_at n x -> image_at n (step x)) /\
+  (image_at n (Nat.iter n step (step a)) /\
+   ~ image_at (S n) (Nat.iter n step (step a))).
+Proof.
+  split.
+  - intros x [z [Z <-]]. exists (step z); split; auto using commute.
+  - split.
+    + intros x [z [Z <-]]. exists (step z); split; auto using commute.
+    + split.
+      * exists (step a). tauto.
+      * intros [z [Z H]]. simpl in H. rewrite <- commute in H.
+        apply cancel,inj in H. subst. tauto.
+Qed.
+End Region.
+
+Inductive phase := opened | left_shut | right_shut.
+Definition tick (s:phase*nat) :=
+  match s with
+  | (opened,O) => (right_shut,O)
+  | (opened,S n) => (opened,n)
+  | (left_shut,n) => (left_shut,n)
+  | (right_shut,n) => (right_shut,S n)
+  end.
+Definition backward (s:phase*nat) :=
+  match s with
+  | (opened,n) => (opened,S n)
+  | (left_shut,n) => (left_shut,n)
+  | (right_shut,O) => (opened,O)
+  | (right_shut,S n) => (right_shut,n)
+  end.
+Lemma tick_bijection s : backward (tick s)=s /\ tick (backward s)=s.
+Proof. destruct s as [[] []]; split; reflexivity. Qed.
+Definition settled (s:phase*nat) := fst s<>opened.
+Theorem projection_hides_hole :
+  tick (opened,0)=(right_shut,0) /\
+  (forall z, settled z -> settled (tick z)) /\
+  ~image_at _ tick settled 1 (right_shut,0) /\
+  (forall n, exists s, image_at _ tick settled 1 s /\ snd s=n).
+Proof.
+  split; [reflexivity|]. split; [intros [[] []]; simpl; unfold settled; simpl; congruence|].
+  split.
+  - intros [[[] []] [H E]]; simpl in *; try discriminate; now apply H.
+  - intro n. exists (left_shut,n). split; [exists (left_shut,n); split|]; try reflexivity.
+    unfold settled; discriminate.
+Qed.
+End SettledRegion.
+Print Assumptions SettledRegion.region_layers.
+Print Assumptions SettledRegion.projection_hides_hole.
+
+Module FiniteSettledOutside.
+Section Coupled.
+Variables (P E:Type) (F:P*E->P*E).
+Variables (ys:list P) (next:P->E->P) (g:E->E) (p q:P) (a b:E).
+Hypothesis distinct : NoDup ys.
+Hypothesis entry : F (p,a)=(q,b).
+Hypothesis crossing : ~In p ys /\ In q ys.
+Hypothesis inj : forall x z,F x=F z -> x=z.
+Hypothesis stay : forall y e, In y ys -> In (next y e) ys.
+Hypothesis common : forall y e, In y ys -> F (y,e)=(next y e,g e).
+
+Lemma onto_fiber e y : In y ys -> exists z, In z ys /\ next z e=y.
+Proof.
+  set (h:=fun z=>next z e).
+  assert (injY:forall x z,In x ys->In z ys->h x=h z->x=z).
+  { intros x z X Z I. assert (H:F (x,e)=F (z,e)) by (rewrite !common by auto; now rewrite I || f_equal).
+    now injection (inj _ _ H). }
+  assert (nd:forall l, incl l ys -> NoDup l -> NoDup (map h l)).
+  { intros l L D; induction D as [|x xs absent D IH]; simpl; constructor.
+    - intro H. apply in_map_iff in H as [z [E0 Z]].
+      assert (z=x) by (apply injY; [apply L; right|apply L; left|]; auto).
+      congruence.
+    - apply IH. intros z Z. apply L. now right. }
+  assert (forward:incl (map h ys) ys).
+  { intros z Z. apply in_map_iff in Z as [x [<- X]]. apply stay,X. }
+  assert (back:incl ys (map h ys)).
+  { apply NoDup_length_incl; [apply nd; auto using incl_refl|rewrite map_length; lia|exact forward]. }
+  intro Y. specialize (back _ Y). apply in_map_iff in back as [z [H Z]]. exists z; auto.
+Qed.
+Theorem outside_after_finite_settlement :
+  (forall x z,g x=g z -> x=z) /\ forall x, g x<>b.
+Proof.
+  destruct crossing as [out Q]. split.
+  - intros x z H. destruct (onto_fiber x q Q) as [u [U A]].
+    destruct (onto_fiber z q Q) as [v [V B]].
+    assert (K:F (u,x)=F (v,z)) by (rewrite !common by auto; now rewrite A,B,H).
+    now injection (inj _ _ K).
+  - intros x H. destruct (onto_fiber x q Q) as [u [U A]].
+    assert (K:F (u,x)=F (p,a)) by (rewrite common,entry by auto; now rewrite A,H).
+    apply inj in K. injection K; intros; subst; contradiction.
+Qed.
+End Coupled.
+End FiniteSettledOutside.
+Print Assumptions FiniteSettledOutside.outside_after_finite_settlement.
+
+(** An infinite settled set can absorb the entire new distinction itself. *)
+Definition phase_advance (s:option nat*unit) : option nat*unit :=
+  match fst s with None=>(Some 0,tt) | Some n=>(Some (S n),tt) end.
+Definition in_settled (s:option nat*unit) := exists n, fst s=Some n.
+Theorem singleton_outside_with_infinite_settled_region :
+  (forall x z, phase_advance x=phase_advance z -> x=z) /\
+  (forall s,in_settled s -> in_settled (phase_advance s)) /\
+  (~in_settled (None,tt) /\ in_settled (phase_advance (None,tt))) /\
+  (forall s,snd (phase_advance s)=snd s).
+Proof.
+  split.
+  - intros [[n|] []] [[m|] []] H; cbv [phase_advance fst] in H; congruence.
+  - split.
+    + intros [[n|] []] H; simpl; unfold in_settled; simpl; eauto.
+    + split.
+      * split; [intros [n E]; discriminate|exists 0; reflexivity].
+      * intros [[n|] []]; reflexivity.
+Qed.
+Print Assumptions singleton_outside_with_infinite_settled_region.

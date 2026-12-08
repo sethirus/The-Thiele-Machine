@@ -66,6 +66,9 @@ def _get_timeout(item) -> int:
     cli = cfg.getoption("--per-test-timeout")
     if cli is not None:
         return int(cli)
+    override = item.get_closest_marker("per_test_timeout")
+    if override is not None:
+        return int(override.args[0])
     # coq-marked tests may trigger Coq compilation which can take minutes.
     if item.get_closest_marker("coq") is not None:
         return 600

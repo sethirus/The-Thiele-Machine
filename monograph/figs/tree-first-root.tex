@@ -1,0 +1,15 @@
+\begin{thfigure}{The empty tree, then one occupied leaf, then both. Only now can a penny go on the root. Flip the middle drawing like a page. Picking the other leaf first takes the same three ticks.}
+\begin{tikzpicture}[x=1cm,y=1cm]
+  \foreach \i in {0,1,2,3}{
+    \begin{scope}[shift={({2.7*\i},0)}]
+      \draw[th pen] (-.78,0)--(0,1.05)--(.78,0);
+      \foreach \x/\y/\first in {-.78/0/1,.78/0/2,0/1.05/3}{
+        \ifnum\i<\first\relax
+          \draw[fill=th-paper,th pen] (\x,\y) circle (.19);
+        \else
+          \filldraw[th pen,fill=th-ink] (\x,\y) circle (.19);
+        \fi}
+      \node[th small] at (0,-.57) {tick \i};
+    \end{scope}}
+\end{tikzpicture}
+\end{thfigure}

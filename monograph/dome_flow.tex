@@ -1,0 +1,133 @@
+\subsection{Crossing the top of Norton's dome}
+\label{dome-crossing-proof}
+
+Give the ball a push just big enough to reach the top and come to rest. Newton's rule on this particular dome lets it wait there and then roll away. Now give it a harder push. Does the trouble spread to a whole patch of starting places and speeds, or can you still tell where each of those balls came from? Put a dot on a sheet for every trial. Mark the starting place across the sheet, the speed up it, with a minus sign for the other direction. The question about crowding is whether a patch of these dots can shrink in area.
+
+Let $q$ be signed distance along the dome and $p$ its velocity. Write
+$V(q)=\tfrac23|q|^{3/2}$ and $H(q,p)=p^2/2-V(q)$. The equations are
+$\dot q=p$ and $\dot p=V'(q)$. A dot over a letter means how fast that quantity changes at this instant. So the first equation says velocity is how fast position changes. The second says how the slope of $V$ changes the velocity. Why take a slope? Over a short stretch the change in $V$ is about the slope times the distance covered. Per second, that gives the slope times velocity. The kinetic part, $p^2/2$, gains at precisely that same rate. Subtract and the gains cancel.
+
+The derivative $V'$ is continuous even at
+zero, where the difference quotient tends to zero. The chain rule gives
+$\dot H=p\dot p-V'(q)\dot q=0$ along every solution. A visit to the top
+\emph{at rest} therefore requires zero energy. A visit with nonzero speed
+has positive energy.
+
+\paragraph{Which dots can stop at the top?} Measure energy from a ball resting at the top. A ball that gets there at rest has energy zero all the way, since the motion keeps its energy. Draw all the dots with that energy. There are endlessly many, but how much of the sheet do they cover?
+
+The zero-energy states satisfy $|p|=f(|q|)$, where
+$f(x)=\sqrt{(4/3)x\sqrt{x}}$ for $x\ge0$. These are four reflected
+graphs meeting at the origin. To see their area, divide $[0,A]$ into $n$
+intervals of width $d=A/n$. On $[id,(i+1)d]$ the increasing function $f$
+lies between its two endpoint values. The four reflected rectangles over
+that interval have total area $4d(f((i+1)d)-f(id))$. Summing gives
+$4Af(A)/n$, arbitrarily small. Integer values of $A$ exhaust the four
+graphs. Give the first piece half of any tiny area allowance, the second a quarter, the third an eighth, and keep halving. All the pieces fit inside the allowance, however small you made it. That is zero area on the whole plane.
+
+\paragraph{Put a clock on the crossing.} For a ball that goes over the top with speed to spare, mark the time at which it passes each place. Two balls on the same road a second apart are still a second apart a second later. Time since crossing and energy turn out to be good coordinates even where the slope of the force gives trouble.
+
+Fix a state of energy $E\ne0$. Near a point with $q\ne0$ the force is
+smooth. Near a crossing with $q=0$ the force varies by $\sqrt{|q|}$
+and has no finite Lipschitz bound there, even if $p\ne0$.
+Instead take $s$ to be the sign of the crossing velocity and put
+\[
+ P(u,E)=s\sqrt{2(E+V(u))},\qquad
+ \tau(q,E)=\int_0^q\frac{du}{P(u,E)} .
+\]
+In a neighborhood of the crossing the radicand stays positive. Both the
+integrand and its derivative in $E$ are continuous there. In the
+coordinates $(q,E)$ one has $\partial_q\tau=1/P$. Draw a tiny square on one sheet and translate its corners onto the other. The factor by which its area changes, in the limit as the square shrinks, is the absolute value of the Jacobian determinant. Here the determinant
+of $(q,p)\mapsto(\tau,H)$ is $(1/P)p=1$, since $p=P(q,H)$ on this
+branch. The inverse function theorem gives a local coordinate chart.
+Every solution in it satisfies $\dot\tau=1$, $\dot H=0$. Conversely,
+translating $\tau$ by time gives a solution: differentiating the inverse
+yields $\dot q=P=p$, and differentiating $p^2/2=H+V(q)$ gives
+$\dot p=V'(q)$ since $p\ne0$. This proves existence and uniqueness even
+at the crossing.
+
+The estimate $|\dot q|+|\dot p|\le1+|q|+|p|$ bounds every solution on
+each bounded time interval in either direction by exponential growth.
+At a finite endpoint the derivatives would then be bounded, giving a
+limit state of the same nonzero energy. Local existence there extends
+the solution. Thus the flow exists for all time and running it backward
+gives its inverse.
+
+Having a way back proves that two dots never land on top of each other. Does that prove a patch keeps its area? Try sending $(q,p)$ to $(q/2,p)$. You can get every dot back by doubling the first coordinate. A rectangle still loses half its area. So there is one more thing to check on the dome.
+
+In each crossing chart the flow is a translation in $(\tau,H)$, and the
+unit Jacobian gives area preservation in $(q,p)$ by change of variables.
+On a smooth patch the derivative of the flow satisfies the variational
+equation. Its Jacobian determinant starts at one and its derivative is the
+determinant times the divergence, here
+$\partial_q p+\partial_p V'(q)=0$. It stays one. For a fixed finite time,
+each trajectory segment is compact and can be split into finitely many
+such patches. The same split works for a neighborhood of its start by
+continuity of the local flows. The composite has unit Jacobian there.
+The global time map is therefore a one-to-one, locally continuously
+differentiable change of variables with determinant one throughout
+$H\ne0$, and preserves the area of every measurable patch in that set.
+
+\paragraph{Where can you read that clock?} A ball with positive energy keeps moving in one direction. Its place tells you where it is on the trip. Below zero it can turn round and go through the same place twice. On that side of the dome its velocity keeps changing in one direction, right through zero at the turn. Read the clock from that instead. These are the two clocks needed to follow the motion for its whole life. At
+positive energy the velocity has a fixed sign $s$, and
+$\dot q=s v(q)$ with $v(z)=\sqrt{2(E+V(z))}>0$. At negative energy the
+position has a fixed sign $s$. Use $p$ as coordinate instead and put
+$y(z)=[(3/2)(z^2/2-E)]^{1/3}$. Then $y>0$, $\dot p=s y(p)$ and
+$q=s y(p)^2$. This coordinate works at a turning point where $p=0$.
+
+For either positive speed $v$ form $T(b)=\int_0^b du/v(u)$. It is
+strictly increasing since $T'=1/v>0$. It takes every real value.
+Indeed $v(u)\le K(1+|u|)$ for a fixed $K>0$. For the positive-energy
+speed this follows by squaring, using
+$\sqrt{|u|}\le1+|u|$ and taking $K=2+2E$. For the negative-energy
+speed use $K=3-3E$: $D=K(1+|u|)$ satisfies $D\ge3$, $D\ge |u|$ and
+$D^2\ge -E$, so $y^3=(3/2)(u^2/2-E)\le3D^2\le D^3$.
+On $[2^j,2^{j+1}]$ the integral of $1/v$ is at least $1/(3K)$,
+for $j=0,1,2,\ldots$. Why can't the ball run through all those intervals in finite time? The interval from $2^j$ to $2^{j+1}$ has length $2^j$. Even its fastest allowed speed there is at most $K(1+2^{j+1})\le 3K2^j$. Divide the length by that speed. Every stretch takes at least $1/(3K)$ units of time, however far out you start. The same count works on the negative side. Add up as many stretches as you please. Starting with scalar
+coordinate $b$ at time $a$, the solution is therefore defined at every
+real $t$ by $T^{-1}(T(b)+s(t-a))$. Every solution gives this same
+formula by the chain rule. At positive energy recover $p=s v(q)$ and
+differentiate using $v'=V'/v$. At negative energy recover $q=s y(p)^2$
+and use $y'(p)=p/(2y(p)^2)$. These derivatives give both original
+equations and the specified initial state in each case. The Coq proof
+checks this construction, including the surjectivity and derivative of
+the inverse clock.
+
+The same clocks describe exactly which one-dimensional measure a time
+step preserves on each nonzero energy branch. Use $u=q$ at positive
+energy, $u=p$ at negative energy, and let $v_E$ be the corresponding
+positive speed above. The weight of an interval $(a,b)$ is
+$T_E(b)-T_E(a)=\int_a^b du/v_E(u)$. Under a time step the clock of
+both endpoints changes by the same signed time. Their difference is
+unchanged. The time map is strictly increasing in $u$ and has inverse
+given by the opposite time. Hence every countable interval cover of
+an arbitrary subset on the branch gives a cover of its image with
+identical partial sums of weights. Applying the inverse gives the
+converse. The sets of possible covering budgets, and therefore their
+infima, coincide even if the subset is not measurable. Coq proves
+this statement for the scalar flow used in both branches.
+
+\paragraph{Back to the sheet of dots.} An interval of places crossed slowly counts for more time than one of the same length crossed quickly. Why should that time weight tell us the area of the original patch of places and speeds? Cut the patch into thin energy slices and look at the width of one slice on the original axes.
+
+To identify this weight in ordinary planar area, at positive energy
+hold $q$ fixed and change variables from $p$ to $E=p^2/2-V(q)$ on
+one sign branch. Then $|dp/dE|=1/|p|=1/v_E(q)$. At negative energy
+hold $p$ fixed and change from $q$ to $E$. Here
+$|dq/dE|=1/|V'(q)|=1/v_E(p)$. One-dimensional substitution and
+Tonelli's theorem now let us add up the weighted slices to get the area. Think of counting the inked squares on graph paper. Write one for an inked square and zero for a bare one. Counting by rows or by columns gives the same total. Here the grid can get arbitrarily fine. The zero-or-one reading is called the indicator of the patch. Tonelli permits that change of counting order for a measurable, nonnegative reading, even if the total is infinite.
+The inverse time map gives the same equality for images. On the
+Lebesgue completion we also count patches that differ from a Borel patch only on a set of area zero. A Borel patch is one made from open sets by repeatedly taking complements and countable unions. Cover the exceptional dots by a Borel set of area zero. Whether we include those dots makes no difference to the area before or after the motion, as the covering argument showed. The identification with planar
+Lebesgue measure uses two further steps. First, if $L\subseteq A\subseteq U$
+are Borel sets within a branch and the gap $U\setminus L$ has area zero, inclusion puts the
+image of $A$ between the images of $L$ and $U$. Their gap is the image of the original gap, since the time map is one-to-one. It still has area zero. This also works for a patch of infinite area. Second, disjoint
+invariant branches can be joined by splitting both the patch and its
+image along the same measurable branch. Now put a pencil loop around any patch away from zero energy. Follow
+every start in the loop for the same amount of time. The outline can
+stretch or bend. Add up the area of the pieces on the other side and
+you recover the area you started with. The argument also covers a
+patch with no pencil-drawn outline, provided its area is defined.
+
+The line-by-line checks follow those same steps. Coq checks how far
+the two clocks advance under the physical motion. Lean checks the
+four charts fit together, the substitutions on each slice, and the
+sum of their areas. Together these give the area equality for every
+Lebesgue-measurable patch of nonzero energy at every real time.

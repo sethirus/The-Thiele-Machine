@@ -1,0 +1,14 @@
+Write down just the occupied square numbers, leaving out the fixed input penny.
+Here are all the boards you can visit without a mark. Each arrow goes both ways.
+\begin{center}
+\small
+$\boxed{\text{empty}}\ \longleftrightarrow\ \boxed{1}\ \longleftrightarrow\ \boxed{1,2}\
+ \longleftrightarrow\ \boxed{2}\ \longleftrightarrow\ \boxed{2,3}$
+\end{center}
+Put your finger on 2 alone. You have a spare penny. You can put it on 1
+beside the input, or on 3 beside 2. Try taking 2 off. Its left neighbor
+is missing. Those are all your choices there. At $1,2$ both pennies are
+down and either can come off. At 1 alone you can pick it up or cover 2.
+At the two ends there is only the arrow back into the row.
+Now start at empty. Each legal move keeps your finger on this drawing,
+however many times you go back. Look for a 4 anywhere on it.

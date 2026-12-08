@@ -613,3 +613,93 @@ Print Assumptions a_run_that_stops_later_than_it_starts_raised_the_box.
 Print Assumptions a_figure_once_printed_is_kept.
 Print Assumptions what_turings_machine_computes_is_boxes_that_stay.
 Print Assumptions the_limit_definition_is_a_box_that_goes_up_and_stays.
+
+Module DeclaredInterface.
+Section Outcomes.
+Variable O : Type.
+Definition guarantee (possible correct : O -> Prop) := forall o, possible o -> correct o.
+Definition newly (before after correct : O -> Prop) :=
+  (exists o, before o /\ ~ correct o) /\ guarantee after correct.
+Theorem same_guarantees_iff_same_outcomes (a b : O -> Prop) :
+  (forall C, guarantee a C <-> guarantee b C) <-> (forall o, a o <-> b o).
+Proof.
+  unfold guarantee. split.
+  - intros H o. split; [apply (proj2 (H b)) | apply (proj1 (H a))]; auto.
+  - intros H C. split; intros G o Ho; apply G; apply H; assumption.
+Qed.
+Theorem newly_invariant (a b a' b' C : O -> Prop) :
+  (forall o, a o <-> a' o) -> (forall o, b o <-> b' o) ->
+  (newly a b C <-> newly a' b' C).
+Proof.
+  intros A B. unfold newly. rewrite (proj2 (same_guarantees_iff_same_outcomes b b') B C).
+  split; intros [[o [Ho Hbad]] G]; split; auto; exists o; split; auto; apply A; auto.
+Qed.
+End Outcomes.
+
+Section Histories.
+Variables X Y I O : Type.
+Variable step : X -> I -> X.
+Variable next : Y -> I -> Y.
+Variable read : X -> O.
+Variable look : Y -> O.
+Variable project : Y -> X.
+Hypothesis moves_commute : forall y i, project (next y i) = step (project y) i.
+Hypothesis reads_commute : forall y, look y = read (project y).
+
+Fixpoint run {S} (f : S -> I -> S) s (moves : list I) :=
+  match moves with [] => s | i :: rest => run f (f s i) rest end.
+Lemma project_run y moves : project (run next y moves) = run step (project y) moves.
+Proof. revert y. induction moves; intros; simpl; auto. rewrite IHmoves, moves_commute. reflexivity. Qed.
+Theorem same_reads_on_every_continuation y moves :
+  look (run next y moves) = read (run step (project y) moves).
+Proof. rewrite reads_commute, project_run. reflexivity. Qed.
+Theorem permitted_observations_agree y (allowed : list I -> Prop) o :
+  (exists tr, allowed tr /\ look (run next y tr) = o) <->
+  (exists tr, allowed tr /\ read (run step (project y) tr) = o).
+Proof. split; intros [tr [H E]]; exists tr; split; auto;
+  rewrite same_reads_on_every_continuation in *; auto. Qed.
+End Histories.
+
+Section Memory.
+Variables X H I O : Type.
+Variable step : X -> I -> X.
+Variable update : X -> H -> I -> H.
+Variable read : X -> O.
+Definition paired (s : X*H) i := (step (fst s) i, update (fst s) (snd s) i).
+Theorem unused_memory (s : X*H) allowed o :
+  (exists tr, allowed tr /\ read (fst (run _ paired s tr)) = o) <->
+  (exists tr, allowed tr /\ read (run _ step (fst s) tr) = o).
+Proof. apply (@permitted_observations_agree X (X*H) I O step paired read
+  (fun s => read (fst s)) fst); reflexivity. Qed.
+End Memory.
+
+Definition sample (s : bool * option bool) :=
+  (negb (fst s), match snd s with Some v => Some v | None => Some (negb (fst s)) end).
+Theorem timed_gate b :
+  fst (sample (b,None)) = negb b /\ fst (sample (sample (b,None))) = b /\
+  forall n, snd (Nat.iter (S n) sample (b,None)) = Some (negb b).
+Proof.
+  split; [reflexivity|]. split; [destruct b; reflexivity|].
+  intro n. induction n; [reflexivity|].
+  change (snd (sample (Nat.iter (S n) sample (b,None))) = Some (negb b)).
+  change ((match snd (Nat.iter (S n) sample (b,None)) with Some v => Some v | None => Some (negb (fst (Nat.iter (S n) sample (b,None)))) end) = Some (negb b)).
+  rewrite IHn. reflexivity.
+Qed.
+
+Theorem prefix_read {A} (p later : list A) : firstn (length p) (p ++ later) = p.
+Proof. induction p; simpl; congruence. Qed.
+Definition eventually (x : nat -> bool) b := exists n, forall k, n <= k -> x k = b.
+Theorem no_finite_zero_prefix_guarantees_the_limit n :
+  exists x y, (forall k, k < n -> x k = y k) /\ eventually x false /\ eventually y true.
+Proof.
+  exists (fun _ => false), (fun k => Nat.leb n k). split.
+  - intros k Hk. symmetry. now apply Nat.leb_gt.
+  - split; exists n; intros; [reflexivity | now apply Nat.leb_le].
+Qed.
+End DeclaredInterface.
+Print Assumptions DeclaredInterface.same_guarantees_iff_same_outcomes.
+Print Assumptions DeclaredInterface.newly_invariant.
+Print Assumptions DeclaredInterface.unused_memory.
+Print Assumptions DeclaredInterface.timed_gate.
+Print Assumptions DeclaredInterface.prefix_read.
+Print Assumptions DeclaredInterface.no_finite_zero_prefix_guarantees_the_limit.

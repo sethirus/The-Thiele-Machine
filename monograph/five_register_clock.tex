@@ -1,0 +1,53 @@
+\subsection{Five registers reach answer 29 before five pennies}
+\label{sec:five-mix-clock}
+
+Look at register four on tick 88. It's holding 29, but 15 is mixed in with it. Another register holds 14 by itself. That makes it legal to take 15 out. One tick later you can read 29 alone. Five pennies need 91 ticks to get a penny onto square 29. That's the first place the two clocks part company.
+
+Both runs start empty. Stop the clock the instant the requested answer stands alone. You may toggle one bit per tick. For a bit above one you need the preceding answer whole in a different register. There's no erasure and no adding one whole register to another. Through answer 28 the two games take exactly the same time. Here are the last three readings.
+\[
+\begin{array}{c|rrr}
+\text{whole answer}&29&30&31\\\hline
+\text{five registers}&89&97&105\\
+\text{five pennies}&91&99&109
+\end{array}
+\]
+
+Make five piles of slips on the table and number the piles. The first five instructions below put a 1 in the first pile, a 2 in the second, and so on through 5. Try the next instruction, $(2,6)$. There's a 5 by itself in pile five, so you may put a 6 in pile two. That pile now holds both 2 and 6. Who lets you take the 2 away? The 1 by itself in pile one. That's the seventh tick, $(2,2)$. You can check the rest of the play with those same two questions. Who gave permission? What is in the changed pile now?
+
+Here is the 89-tick play. Each pair gives the register (numbered from one) and the bit to toggle. Read across each line, then down. To check a pair $(r,j)$, find the singleton $j-1$ in another register if $j>1$, then toggle $j$ in register $r$.
+\[
+\begin{array}{r|l}
+\text{first tick}&\text{successive pairs}\\\hline
+1 & (1,1)\;(2,2)\;(3,3)\;(4,4)\;(5,5)\;(2,6)\;(2,2)\;(1,7) \\
+9 & (1,1)\;(2,8)\;(2,6)\;(5,9)\;(5,5)\;(4,10)\;(4,4)\;(5,11) \\
+17 & (5,9)\;(2,12)\;(2,8)\;(5,13)\;(5,11)\;(3,14)\;(5,13)\;(5,11) \\
+25 & (2,12)\;(2,8)\;(5,11)\;(5,9)\;(4,10)\;(4,1)\;(5,9)\;(5,2) \\
+33 & (3,3)\;(2,8)\;(1,15)\;(2,3)\;(5,4)\;(5,2)\;(4,5)\;(4,1) \\
+41 & (5,6)\;(5,4)\;(1,7)\;(5,6)\;(4,16)\;(5,4)\;(4,5)\;(5,17) \\
+49 & (5,4)\;(2,18)\;(5,17)\;(5,1)\;(4,16)\;(4,2)\;(2,3)\;(1,19) \\
+57 & (1,15)\;(4,20)\;(4,2)\;(1,21)\;(1,19)\;(5,22)\;(5,1)\;(1,23) \\
+65 & (1,21)\;(4,24)\;(1,23)\;(1,19)\;(4,20)\;(1,25)\;(1,19)\;(2,26) \\
+73 & (1,25)\;(1,23)\;(4,24)\;(4,15)\;(1,23)\;(1,16)\;(4,17)\;(4,15) \\
+81 & (2,18)\;(4,27)\;(4,17)\;(1,28)\;(4,27)\;(4,15)\;(1,16)\;(4,29) \\
+89 & (4,15) \\
+\end{array}
+\]
+The last two pairs in the list are the move that mixes in 29 and the move that uncovers it. The penny minima follow by summing the strip's marginal prices for five pennies and zero marks. Thus this one play suffices to disprove the proposed equality for every register count. Both machines still reach exactly as far as answer 31 with five registers.
+
+\paragraph{Why two bits in a register are enough for the clock.}
+Follow just one register. Circle the times it's empty or holds one answer alone. Between two circles, what does any other register need from this one? A move needing it as a key needs a whole answer, and neither end of that stretch can be lost. Keep the bit at each end and see what happens to the moves between them.
+
+Fix any finite labelled play with $S$ registers. Call a register value simple if it is zero or a singleton. In the trace of each register, at each time keep only the bits belonging to its most recent simple value or its next simple value, looking inclusively in both directions. Use zero if an endpoint is missing. This leaves every simple value intact, and every projected value has at most two bits.
+
+For a tick from time $i$ to $i+1$, use one mask per register on both boards: take the union of its last simple value through $i$ and its next simple value from $i+1$ onward. At either end, a simple value survives intact and at a nonsimple value this is exactly the prescribed mask. All unchanged registers therefore remain unchanged. In the register toggled at this tick, masking either deletes the toggle or preserves that same one-bit toggle. Its guard, if needed, was a singleton in another register and survives. Deleting the stationary ticks gives a legal play from zero with at most the original length. Every final whole answer survives. Conversely each such restricted play is legal in the original game. Thus restricting to two bits preserves the least time to each whole answer, for every $S$.
+
+\paragraph{How to rule out an 88-tick play.}
+Start the list of layers with the empty five-register board. For each board in the current layer, try the free toggle of bit 1 and every toggle enabled by a singleton predecessor in a different register. Discard results with more than two bits in a register. Sort the five register values, keeping duplicates, and put each previously unseen board in the next layer. Sorting preserves every move up to relabelling: the permutation carries the changed register and its distinct guard together. Induction on the tick shows that the first layer containing a singleton gives its exact arrival time. For generating the table it suffices to try bits 1 through 31: clearing all higher bits carries any play to a play after stationary ticks are removed, preserves the lower whole target, and preserves every guard needed by a retained toggle.
+
+Take the first board yourself. Every register is empty. You can put 1 in any slot. Sort the slots and those five choices leave one drawing, four empties and a 1. On that drawing you can toggle the 1 back off. You can also put 2 in a different slot, because the first 1 is sitting there whole. A list that claimed to cover the first two ticks but forgot that drawing would already fail. The same test works on a far-off board without having to trust how the person making the list found it.
+
+The following check makes the lower bounds independent of the generator. Label each row of the table by its proposed distance $d$. Check that the empty board occurs with label zero. For each row, check that every whole target $k$ on it has a claimed time at most $d$ (the early targets already have the tick-floor proof). For each $d<104$, enumerate all legal one-tick successors with at most two bits per register and require a matching row up to permutation with label at most $d+1$. This check uses the original guard, including any enabled toggle beyond the generator's bit range. By induction every restricted play of length $t\le104$ ends on a row of label at most $t$. The two-bit reduction transfers the exclusion of every earlier whole target to the full game. Tick 105 needs only the attaining play.
+
+There are 96,836,498 rows. To reconstruct their keys, number the empty value zero. Give a value with high bit $j$ and low bit $i$ the number $1+j(j-1)/2+i$, taking $i=0$ for a singleton. Pack the five sorted numbers in nine bits each. The generator writes increasing keys as differences followed by their distance. The plays through 28 are obtained from shortest penny plays. For the last three, take a board reached at the indicated tick containing the target. Retrace one legal neighbor of distance one less at a time down to the empty board. Every toggle reverses under the same unchanged guard. Reversing this list yields an attaining play.
+
+The numerical exclusions here are computer-assisted. The count starts from the empty board. To recover the final arrival at 105, also take the successors of layer 104 and look for a whole 31. Keep one predecessor and the chosen register at each first visit, carrying the register names through any sorting. Following those predecessors back and reversing the list gives the moves in the original labelled game.

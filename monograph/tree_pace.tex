@@ -1,0 +1,81 @@
+\subsection{What has to stay down to run at full speed?}
+\label{pace-groups}
+A full tree with $N$ nodes and $S$ pennies can reach the root in $2N-S$
+ticks only by placing each node once and finishing with $S$ pennies.
+Draw two tally columns, one for putting down and one for taking back. Try a seven-node tree with five pennies. Covering the root requires that both its children have been covered. They in turn needed all four leaves. That's at least seven placements. If at most five pennies can still be down, at least two had to come back, making at least nine ticks. In general, if you put down $P$ pennies over the play and end with $f$ on the board, you picked up $P-f$. The clock reads $P+(P-f)=2P-f$. Since $P\ge N$ and $f\le S$, the clock reaches the proposed floor only with $P=N$ and $f=S$.
+
+Take a parent with two leaves underneath. When the parent goes on, both leaves are down. If the parent has to come off clean, the leaves must still be there then. At this pace a leaf you picked up couldn't be put back: there isn't a spare tick for a second placement. Follow that reasoning one fork further up and you start to see which pennies have to be on the board together.
+
+Call the root a head. Call any other internal node a head if its penny
+is retained to the end or removed for a mark. Partition the tree into
+groups by assigning every node to its nearest head at or above it.
+Immediately below each group is a fringe of smaller full subtrees, one
+per head cut off from the group. When a head is placed, every node of
+its group is down. In fact both children are down when their parent is
+placed. If the parent is internal to the group and is later lifted, its
+lift is clean and still requires both children. Following the path upward
+therefore keeps each such child down until the group head is placed.
+The same argument keeps the head of each fringe subtree down until
+the new group head goes on.
+
+Consider a forward schedule at the moments when heads are placed. A head is exposed while it waits for the group above it to be built. The other heads that must still take room are those
+permanently retained after their parent group has been computed. Write
+$F$ for the multiset of heights of the exposed heads and $g$ for the
+number of those retained pennies. If three waiting heads have heights one, one and two, the list for $F$ reads $1,1,2$. Both ones matter because two different pennies are waiting. That's what counting a multiset does. To compute a new group of size $c$,
+all previous exposed heads, those $g$ pennies, and all $c$ nodes of
+the new group fit together. They occupy disjoint nodes on the original
+board at the placement of that group's head. A fringe head designated
+for a paid lift can be dropped immediately after its parent group is
+computed and cleaned. This uses no more marks than the original play.
+
+These conditions suffice to build a schedule. With the fringe heads
+held, place the group from the leaves upward. After its head is placed,
+clean every other group node from parent to child. Every required child
+is still present at the time of the lift. Retain the designated fringe
+heads as permanent pennies, and lift the rest, spending at most one mark
+each. This proves both directions of the reduction and allows groups in
+different branches to be interleaved.
+
+To count the marks, read the last placement backward. Which smaller groups had to be waiting on the board just before it? For height $k$
+write $n(k)=2^{k+1}-1$. The possible fringes of a group are obtained
+recursively, independently at its two children. Include a leaf. At an
+internal child either cut there, contributing its height to the fringe,
+or include it and choose its fringe recursively. For fringe $B$ the group
+size is $c=n(k)-\sum_{j\in B}n(j)$. Let $D(F,g)$ be the minimum number
+of designated paid lifts needed to realize the indicated state. The empty
+forest has value zero for $g=0$ and infinity otherwise. To obtain its
+other entries, choose the last head $k\in F$ and one of its fringes $B$.
+The previous exposed forest was $P=(F\setminus\{k\})\uplus B$.
+If the previous number of permanently retained pennies was $u$, precisely
+$d=|B|+u-g$ fringe heads must be dropped. Minimize
+\[
+ D(P,u)+d\qquad\text{subject to}\qquad
+ u\ge0,\quad 0\le d\le |B|,\quad |P|+u+c\le S .
+\]
+An empty set of choices has value infinity. This is a terminating
+calculation since the total number of tree nodes represented in $P$ is
+smaller than in $F$ by $c\ge1$. Minimize $D(\{h\},g)$ over $0\le g<S$.
+Use a minimizing choice at each stage to recover the placements and lifts.
+Stop at the first root placement. If the final board has fewer than $S$
+pennies, skip a lift after the last full board, or any lift if no board
+was full. There is such a lift because every node was placed and $N\ge S$.
+Its penny stays to the end, cannot be placed a second time, and can only
+help later lifts. Repeat until the final board is full. The schedule
+then takes exactly $2N-S$ ticks.
+
+For $(h,S)=(4,6),(5,7),(6,8)$ the recurrence returns $5,13,27$ marks.
+For heights five and six the last rooms at which it returns one mark
+are 12 and 17, and the following rooms return zero. At height six the
+resulting plays take 246 ticks with eight pennies and 27 marks, and
+236 ticks with eighteen pennies and zero marks. Coq replays both lists
+on the numbered tree. At heights four and five a separate physical
+board certificate, using the preceding section's move test at every
+retained budget, excludes a 56-tick play with six pennies and at most
+four marks, and a 119-tick play with seven pennies and at most twelve
+marks. For the last three exclusions a smaller certificate uses only the following two necessary inequalities.
+
+Immediately before a new head is placed, let $P$ be the forest of exposed heads and $a$ the number of earlier heads. A head stays down through the placement of its enclosing group head. Its parent either is that head or must be lifted clean after that head is placed, with the child present. Consequently every head of $P$ is down. Every node of the new group is down when its head goes on, and the two sets are disjoint. Thus $c+|P|\le S$. At most $M$ of the $a$ earlier heads could already have been removed, since each such removal costs a mark. This gives $c+a\le S+M$ independently of how lifts were scheduled.
+
+Label each forest $F$ by a lower bound $L(F)$ on the number of heads already placed. Start with $L(\varnothing)=0$. Choose a last head $k$ in $F$, enumerate its possible fringes $B$ as above and form $P=(F\setminus\{k\})\uplus B$. Discard a choice if $c+|P|>S$ or $c+L(P)>S+M$. Set $L(F)$ to the minimum of $1+L(P)$ over the surviving choices, capped at $N+1$, using $N+1$ for an empty minimum. This recurses on strictly fewer nodes. Induction on the actual moves proves the bound. A placement of a head exchanges its earlier fringe for the new head. Every other move leaves the forest unchanged. Both inequalities hold at the exchange and the true number of heads increases by one. At the root the forest is $\{h\}$, and at most $N$ distinct heads have been placed. A label of $N+1$ rules out the proposed budget.
+
+For $(h,S,M)=(5,12,0),(6,17,0),(6,8,26)$ the root labels are respectively $64,128,128$. The tables contain 183, 1430 and 386 nonempty forests. The accompanying Coq proof derives the forest transition from the numbered game, checks every possible last head and fringe in each table and verifies all three exclusions in the kernel. The two zero-mark floors also exclude every smaller room, since the same inequalities hold there. Together with the attaining plays this proves all the minima in row T27.

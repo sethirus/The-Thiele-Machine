@@ -391,3 +391,78 @@ Print Assumptions one_more_dot_every_tick.
 Print Assumptions sliding_reaches_every_way.
 Print Assumptions sliding_loses_nothing.
 Print Assumptions after_k_ticks_the_dot_is_what_sat_k_places_out.
+
+(** Decode a run from the open point without being given its age. *)
+Module OpenOrigin.
+Fixpoint walk (moves : list closing) (x : whole latch_state) :=
+  match moves with [] => x | c::rest => walk rest (point_goes_in c x) end.
+
+Lemma prefix_shut moves x :
+  (forall j, j < length moves -> walk moves x j <> open_both) /\
+  (forall n, walk moves x (length moves + n) = x n).
+Proof.
+  revert x. induction moves as [|c rest IH]; intro x.
+  - simpl. split; [lia|reflexivity].
+  - destruct (IH (point_goes_in c x)) as [Hprefix Htail]. split.
+    + intros j Hj. simpl in Hj. destruct (Nat.lt_ge_cases j (length rest)) as [H|H].
+      * apply Hprefix; assumption.
+      * assert (E : j = length rest + 0) by lia. rewrite E. simpl walk.
+        rewrite Htail. change (close (x 0) c <> open_both). destruct (x 0), c; discriminate.
+    + intro n. simpl length. replace (S (length rest) + n) with (length rest + S n) by lia.
+      simpl walk. rewrite Htail. reflexivity.
+Qed.
+
+Theorem open_origin_is_unique a b x y :
+  edge x = open_both -> edge y = open_both ->
+  (forall n, walk a x n = walk b y n) ->
+  length a = length b /\ forall n, x n = y n.
+Proof.
+  intros X Y E. destruct (prefix_shut a x) as [PA TA].
+  destruct (prefix_shut b y) as [PB TB].
+  assert (OA : walk a x (length a) = open_both)
+    by (replace (length a) with (length a + 0) by lia; rewrite TA; exact X).
+  assert (OB : walk b y (length b) = open_both)
+    by (replace (length b) with (length b + 0) by lia; rewrite TB; exact Y).
+  assert (L : length a = length b).
+  { destruct (Nat.lt_trichotomy (length a) (length b)) as [L|[L|L]]; auto.
+    - exfalso. apply (PB _ L). rewrite <- E. exact OA.
+    - exfalso. apply (PA _ L). rewrite E. exact OB. }
+  split; [exact L|]. intro n. rewrite <- TA, <- TB, L. apply E.
+Qed.
+End OpenOrigin.
+Print Assumptions OpenOrigin.prefix_shut.
+Print Assumptions OpenOrigin.open_origin_is_unique.
+
+From Coq Require Import ConstructiveEpsilon.
+Definition open_at_dec (w : whole latch_state) n : {w n = open_both}+{w n <> open_both}.
+Proof. destruct (w n); [left|right|right]; congruence. Defined.
+
+Definition first_open w (terminates : exists n, w n = open_both) :=
+  epsilon_smallest (fun n => w n = open_both) (open_at_dec w) terminates.
+
+Lemma open_start_supplies_termination moves x :
+  edge x = open_both -> exists n, OpenOrigin.walk moves x n = open_both.
+Proof.
+  intro H. exists (length moves + 0).
+  rewrite (proj2 (OpenOrigin.prefix_shut moves x) 0). exact H.
+Qed.
+
+Theorem scan_recovers_origin moves x (open_start : edge x = open_both) :
+  let w := OpenOrigin.walk moves x in
+  let depth := proj1_sig (first_open w (open_start_supplies_termination moves x open_start)) in
+  depth = length moves /\ forall n, w (depth + n) = x n.
+Proof.
+  cbv zeta. destruct (first_open _ _) as [d [Hopen Hleast]]. simpl.
+  destruct (OpenOrigin.prefix_shut moves x) as [P T].
+  assert (L : d <= length moves).
+  { apply Hleast. replace (length moves) with (length moves + 0) by lia. rewrite T. exact open_start. }
+  assert (E : d = length moves).
+  { destruct (Nat.eq_dec d (length moves)); auto. exfalso. apply (P d ltac:(lia)); exact Hopen. }
+  subst d. auto.
+Qed.
+Example shut_start_hides_its_age :
+  forall n, OpenOrigin.walk [close_is] (fun _ => closed_is) n =
+            OpenOrigin.walk [] (fun _ => closed_is) n.
+Proof. intros []; reflexivity. Qed.
+Print Assumptions scan_recovers_origin.
+Print Assumptions shut_start_hides_its_age.

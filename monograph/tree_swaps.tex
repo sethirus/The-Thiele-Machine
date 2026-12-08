@@ -1,0 +1,29 @@
+\subsection{Turn the tree around}
+
+Put a penny on the left leaf and leave the right leaf empty. Turn the drawing over. If you can make a move on the first drawing, make the mirror move on the second. You pay the same mark and the same tick. You can do this to just one fork deep inside the tree too. That's why a table of fastest plays can keep one drawing for both.
+
+Number the root 1 and the two children of $v$ by $2v$ and $2v+1$. Try finding 5. Go from 1 to its left child 2, then to 2's right child 5. Write 1 for the root, then a 0 for a left turn and a 1 for a right turn. That gives 101. Read it in twos: one four, no twos, one unit, which is five. Mirror just the fork at 2. The last turn changes to left, and 100 names 4. This works at any depth because doubling a number appends a zero in this notation and adding one switches that last zero to one. The bits after the leading one in an address describe a path from the root. Swapping the children of a node $r$ flips the first direction taken below $r$ and keeps the remaining directions. All other addresses stay fixed. Performing the same swap twice restores each address. It fixes the root, preserves depth and sends each pair of child addresses to the pair belonging to the new parent. In particular it preserves the predecessors needed for a placement or a clean lift, including the free input of a leaf.
+
+Apply the swap to every held address and to the address named by each move. The board retains its size. A free slot before a placement remains free, all required predecessors are present exactly when their images are present, and a missing predecessor for a marked lift remains missing. Induction over a play therefore carries it to a play of exactly the same length and mark cost. Its inverse is the same swap. The root goal and the goal of leaving just the root are preserved in both directions. Composing swaps gives this result for every board obtained by a sequence of them. Thus a distance certificate may store one board per such class, provided it still covers every legal successor of the representative. The book check verifies each internal swap on the numbered graphs of heights five and six, the instances required for rows T22 and T27.
+
+At height three the fastest pace has two further exact budgets. With zero marks the least room at that pace is six. In least room (five pennies), the least number of marks at that pace is one. Here is a finite lower-bound calculation with all its rules. Write a board as a subset of $\{1,\ldots,15\}$. From a board of size at most five, toggle node $v$ when $v\ge8$ or both $2v$ and $2v+1$ are present, keeping the result only when its size is at most five. These are exactly the placements and unmarked lifts. Put $L_0=\{\varnothing\}$. Obtain $L_{j+1}$ by taking all these neighbors of $L_j$ and subtracting $L_0\cup\cdots\cup L_j$. Induction on $j$ shows that $L_j$ contains exactly the boards first reached at tick $j$. In order from zero to 29 the numbers of new boards are
+\[
+\begin{gathered}
+1,8,28,60,102,168,144,244,116,240,\\
+114,234,96,192,92,258,84,222,104,180,\\
+52,178,68,64,4,4,8,50,10,22.
+\end{gathered}
+\]
+Counting only boards containing node 1 gives zero in each of the first 29 layers and two in the last. This calculation also has a local certificate. Label each board by its unmarked distance to any root board, clipped at 29, using 29 for an unreachable goal. The stored labels are zero with the root held and 29 at the empty board. Checking that every permitted toggle decreases the label by at most one proves the 29-tick bound by summation along a play.
+
+For 15 nodes the fastest pace with $S$ pennies is $30-S$. With fewer than five pennies the zero-mark pace wall $15\le S(S+1)/2$ fails. With five, the pace demands 25 ticks, which the 29-tick lower bound excludes without marks. For the two upper bounds the following lists give the node toggled at each tick. Read each lift lacking a predecessor as one mark.
+\[
+\begin{array}{c|l}
+ S & \text{successive toggles}\\ \hline
+ 5 & 8,10,9,11,4,8,5,9,2,5,12,10,14,\\
+   & 11,13,4,6,12,15,13,7,14,3,15,1\\
+ 6 & 8,12,10,13,9,6,12,11,13,4,8,5,9,\\
+   & 2,5,14,10,15,11,7,14,3,15,1
+\end{array}
+\]
+The first sequence uses one mark and reaches the root in 25 ticks. The second uses none and takes 24. Together with the exclusions these attain both minima.

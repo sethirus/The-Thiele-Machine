@@ -1,0 +1,11 @@
+\subsection{What can the machine underneath see?}
+
+Run a finger along a line. Bend the line into a loop. Lift part of the loop off the paper. Your finger still has the same job. Along it this way, or back along it that way. Where on that trip did your finger get to take the step you took when you lifted the paper?
+
+Try that with the tape. Let the machine write a letter and move right. In the room around it put one edge that starts open. Let the tape take all its usual steps, at the usual prices. None of them touches the edge. Give the room a step of its own that shuts the edge for one mark and leaves the tape, the head and the instruction exactly where they were.
+
+Run it twice. Write the letter and move right both times. On the second run, shut the edge too. Give somebody at the tape a list of every step the tape took. Which list has the closing in it? Neither does. Put the lists side by side. If the watcher guesses ``it shut'' on that list, point to the first run. If the watcher guesses ``it stayed open,'' point to the second. Either guess loses once. You could write a program for both possible stories, or give it an extra input telling it which story happened. Where in the tape list would that extra input come from? The two lists match down to the last letter. A program that takes that list as its input gets the very same input twice. Which line of the program could tell it to give two different answers?
+
+Somebody in the room can read the edge. It can rise from an allowed start, it stays shut, and the move that shut it paid. So the room with the tape in it is itself a Thiele machine. Make that whole thing the machine underneath. Give its room one edge of its own.
+
+There's the next Flatland. It works again because the construction only needs a machine and a place to start it. It works above any run because crossing out a room-only step leaves the lower state untouched, and every other step is a legal lower step. Do it twice and you can read the bottom run by dropping the two outside records in order. Pick any finite number of levels and the same argument gets you there. Taking a single step on an already infinite stack would need rules for that stack.

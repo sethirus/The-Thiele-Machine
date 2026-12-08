@@ -1,0 +1,294 @@
+\subsection{How much does one noisy tick take?}
+
+Put a zero in the memory and this noise can tick all night without rubbing it out. The harder job is to keep a quantum bit. Take two ways of preparing one that both give heads or tails at even chances if you read them as zero or one. They differ by the sign between the two parts. A reader who can compare the parts can tell the preparations apart every time. Flip that sign at random with chance one half and both preparations give exactly the same mixture. No choice of reader can now tell them apart from the bit alone.
+
+What if the chance of a flip is only one in a hundred? Put the chances of zero and one on the diagonal of a little square table. The entries across from that diagonal carry the phase that the reader can still use. A flip changes their sign. Averaging the two possible outcomes multiplies them by $0.99-0.01=0.98$. What we want to count is how much more uncertain the table would become if we rubbed those entries out altogether. That's the coherence counted here.
+
+Try a little table you can follow by eye. Give each diagonal entry $1/2$ and each off-diagonal entry $1/4$. A flip makes both quarters negative. After our one-in-a-hundred shake, either off-diagonal entry is $(99/100)(1/4)+(1/100)(-1/4)=0.245$. The halves haven't moved. Rub out the two entries of $0.245$ and compare the uncertainty before and after. How much smaller is that difference than when we rubbed out two whole quarters? The entries themselves kept a fraction $0.98$. The claim about uncertainty is stronger. Its surviving fraction is at most $0.98^2$. That's where the square has to be earned. At flip chance $p$, write $q=1-2p$ for the factor on the entries and $c_p=1-q^2$ for the least fraction of the coherence that the bound says a tick must use up.
+
+\ifdefined\thfigure
+\input{figs/phase-quarters.tex}
+\fi
+
+Try the count with three memory bits, one reference bit safe from the noise, and a reader who wants one perfect quantum pair back. Give each memory bit a one-in-four chance of a sign flip at each tick, independently. The square in this case is one quarter. We'll show that the same fraction bounds what survives when the whole row ticks, and that a perfect return needs at least one bit of coherence left after each tick. To have one left out of four, there had to be at least four before the tick. At least three went into uncertainty. Even starting with the whole thing perfectly prepared, three memory bits and one reference bit have room for at most four bits of uncertainty altogether. Two such ticks would need room for six. So two ticks are already out. The calculation below earns both parts of that count.
+
+Start with just one noisy bit. Keep the other half of the reader's test in a safe. Allow anything of finite size in that safe. Write the whole state as $\rho$. Call the sign flip $U=I\otimes Z$. That circled times sign joins two instructions. Leave the safe alone ($I$) and apply the sign flip ($Z$) to the exposed bit. When we join two bit labels in this way, the combined labels are 00, 01, 10 and 11. Average a flipped and an unflipped table in equal amounts to get $\sigma=(\rho+U\rho U)/2$. What that average rubbed out is $X=\rho-\sigma$. Put a fraction $s$ of it back and you have $\rho_s=\sigma+sX$. Apply the sign flip once more. The part left after rubbing out stays put, and the part you put back changes sign. In the compact notation, conjugation by $U$ exchanges
+$\rho_s$ and $\rho_{-s}$ and fixes $\sigma$. Thus their entropies are equal,
+and rubbing away all the phase in either gives $\sigma$. Write $S$ for uncertainty in bits. Read the left side below as the uncertainty gained by rubbing out the part still there at setting $s$. The brackets on the right ask how much you would have gained from the full starting table. We will show
+\[
+ S(\sigma)-S(\rho_s)\le s^2\bigl(S(\sigma)-S(\rho)\bigr)
+ \qquad(-1\le s\le1).
+\]
+
+You can read the uncertainty of the little square by hand. Give both columns the same weight, one apiece. Each row then gives you $1/2+1/4=3/4$. Give the columns opposite weights, $1$ and $-1$. The rows return $1/4$ and $-1/4$. Those two patterns come back with their shape intact, scaled by $3/4$ and $1/4$. Those scale factors are the eigenvalues. They add to one and act like the two chances when we count uncertainty. After rubbing out the quarters both chances are $1/2$. The bigger tables below use exactly that idea. Try the uncertainty count on those two chances. A half carries one bit of surprise when it turns up, a quarter carries two. For three quarters, ask what power of two gives $4/3$. It's about $0.415$, since $2^{0.415}$ is about $1.333$. That's the surprise in bits for the more common outcome. Give each outcome its chance as a weight. The average is about $(3/4)(0.415)+(1/4)(2)=0.811$ bits. After rubbing out the quarters you have two even chances, one bit. The difference, about $0.189$ bits, is the coherence this particular table had to lose. That's how you get $S$ from the table's eigenvalues. The trace of a table, written $\operatorname{Tr}$, adds the diagonal entries, and also equals the sum of the eigenvalues.
+
+Why all the inverses in the next calculation? A possible state can have probability zero. Its contribution to uncertainty is exactly zero, but taking its logarithm on its own would break the calculation. There is a way to write the whole contribution $x\ln x$ using only divisions by positive numbers.
+
+Try the arithmetic first with ordinary numbers. At $s=1/2$ and $y=1/2$, the two fractions we will average are $1/(1+1/4)=4/5$ and $1/(1-1/4)=4/3$. Their average is $16/15$, just $1/15$ above one. Repeat with $s=1$. Now you average $2/3$ and $2$, which puts you $1/3$ above one. When we halved $s$, the excess shrank to less than a quarter of what it was. If that works for every direction in the table, adding their contributions keeps the same bound. The calculation below puts the table into directions where this little division works.
+
+Think of the integral as adding up thin strips. At position $r$ the expression in brackets gives the signed height of a strip. Multiply by its tiny width and add along the row. The top limit $L$ says how far to go; the infinity sign says to see what the sum approaches as $L$ grows. For $x>0$ the sum up to $L$ is $x[\ln(1+L)-\ln(x+L)+\ln x]$. The first two logs together give the log of $(1+L)/(x+L)$, which approaches the log of one, or zero. That leaves
+$x\ln x=\int_0^\infty[x/(1+r)-x/(x+r)]\,dr$. The same formula
+holds for $x=0$ with $0\ln0=0$. Apply it to the eigenvalues of each density
+matrix. The terms with denominator $1+r$ cancel because the traces are one.
+Using $x/(x+r)=1-r/(x+r)$, the entropy difference in bits becomes
+\[
+ \frac{1}{\ln2}\int_0^\infty r\,
+ \operatorname{Tr}\bigl[(\rho_s+rI)^{-1}-(\sigma+rI)^{-1}\bigr]\,dr .
+\]
+Every inverse here is taken at $r>0$. Since the traces for $s$ and $-s$
+agree, we may average their inverses inside the trace.
+
+Fix $r>0$. Put $A=\sigma+rI$ and $Y=A^{-1/2}XA^{-1/2}$. The matrices
+$I\pm Y=A^{-1/2}(\rho_{\pm1}+rI)A^{-1/2}$ are positive definite.
+Every eigenvalue $y$ of the Hermitian matrix $Y$ therefore lies strictly
+between $-1$ and $1$. In an orthonormal eigenbasis with vectors $v_j$,
+factor $\rho_s+rI=A^{1/2}(I+sY)A^{1/2}$. Cyclicity of trace shows that
+the averaged trace difference is the sum, over that basis, of
+\[
+ \langle v_j,A^{-1}v_j\rangle
+ \left(\frac{1}{2(1+sy_j)}+\frac{1}{2(1-sy_j)}-1\right)
+ =\langle v_j,A^{-1}v_j\rangle\frac{s^2 y_j^2}{1-s^2y_j^2}.
+\]
+All weights are positive and independent of $s$. For $u=y_j^2$,
+$0\le u<1$ and $1-s^2u\ge1-u>0$. Each summand is at most $s^2$
+times its value at $s=1$. Finite summation and integration prove
+the estimate. With $s=1-2p$ the fraction of coherence removed is at
+least $1-s^2=4p(1-p)$.
+
+\paragraph{Checking the endpoints.} Here is a second way to make the last step, including a state with a zero eigenvalue. An eigenvalue here is the weight of one of the independent directions in which the table can be read. The sum over them counts every direction, even when two weights happen to agree. An inverse such as $(\rho+rI)^{-1}$ is called a resolvent. Its trace adds the numbers $1/(x+r)$ for those weights.
+
+The passage from these sums to entropy can also be checked on a closed
+interval. For a nonnegative eigenvalue $x$ put
+$f_x(t)=x[\ln x-\ln(1-t+tx)]$, assigning the zero eigenvalue the
+constant zero function. Write $F_a(t)=\sum_{x\in a}f_x(t)$ and
+$R_a(r)=\sum_{x\in a}1/(x+r)$ for a spectrum $a$. For $0<t<1$
+put $r=(1-t)/t$. Direct differentiation and division give
+\[
+ F_a'(t)=\bigl[|a|(1+r)-\textstyle\sum_{x\in a}x-r(1+r)R_a(r)\bigr]/t .
+\]
+Use the spectra $a,b,c$ of $\rho_q,\sigma,\rho$, counting all
+multiplicities. Their dimensions and traces agree. The weighted
+resolvent bound above therefore says that
+$F_a-F_b-q^2(F_c-F_b)$ has nonnegative derivative on $(0,1)$.
+Sketch that last combination as a height above a ruler marked from zero to one. A nonnegative derivative says the height never goes down as you move right. Its right-hand end has height zero. Could the left-hand end be above zero? It would have to come down somewhere. The mean value theorem makes that argument exact. The left-hand end is the signed entropy difference in natural units. This gives the inequality, and division by $\ln2$ gives it in bits. Here is the matrix identity behind the trace formula. If $A=BC$ and $X=B\,\mathrm{diag}(y_i)C$,
+multiply $B\,\mathrm{diag}(1+s y_i)C$ by
+$C^{-1}\mathrm{diag}((1+s y_i)^{-1})B^{-1}$. The product is the
+identity whenever the factors are invertible. Cycling the trace gives
+$\sum_i (B^{-1}C^{-1})_{ii}/(1+s y_i)$.
+Where do the two factors come from? Start with the state itself. Factor
+$A=LL^*$ using the positive square roots of its eigenvalues.
+Diagonalize the Hermitian matrix $L^{-1}X(L^{-1})^*=V\,\mathrm{diag}(y_i)V^*$
+and take $B=LV$, $C=B^*$. The weights are the squared row norms of
+$B^{-1}$ and are strictly positive because its rows are nonzero. Applying
+$B^{-1}$ on the left and its adjoint on the right to $A\pm X$ gives
+a diagonal positive-definite matrix with entries $1\pm y_i$. Thus
+$-1<y_i<1$. The argument works at every $r>0$ and $-1\le s\le1$ for a positive-semidefinite input and a sign flip whose square is the identity. For a chosen bit of the joint basis,
+use the diagonal gate with entry $(-1)^{b_i}$. Its square is the identity
+and conjugation multiplies the $(b,c)$ entry by $(-1)^{b_i+c_i}$. The
+noisy output thus leaves entries with equal bit indices fixed and multiplies
+the others by $s$. The entropy proof uses the real parts of scalars to
+evaluate the logarithms. It allows a reference of arbitrary finite
+dimension and handles zero eigenvalues without taking their logarithms.
+
+\paragraph{Could the square be made smaller?} Give the reader just one bit with a very faint phase difference. As that difference dwindles, the fraction of coherence that survives comes as close to the square as you please. Give the
+two diagonal entries weight $1/2$ and the two off-diagonal entries weight
+$a/2$, with $0<a<1$. Its eigenvalues are $(1+a)/2$ and $(1-a)/2$.
+The coherence in natural units is therefore
+$g(a)=((1+a)\ln(1+a)+(1-a)\ln(1-a))/2$. The noisy state has
+coherence $g(sa)$. Since $g(0)=g'(0)=0$ and $g''(a)=1/(1-a^2)$,
+you can bound the little curve without guessing its shape. From zero to $a$ its curvature $g''$ stays between $1$ and $1/(1-a^2)$. Start with zero slope and accumulate those bounds once to bound the slope, then again to bound the height. This gives $a^2/2\le g(a)\le a^2/[2(1-a^2)]$. Divide by $a^2$ and let $a$ shrink. Both ends approach one half. The ratio of the two
+coherences tends to $s^2$, including the zero ratio when $s=0$.
+
+\paragraph{Why a channel contracts the comparison used here.}\label{proof:channel-contracts}
+Give the same decoder two possible inputs. If the reader could tell the outputs apart better than the inputs, someone handed the inputs could just run that decoder and take the very same reading. To make that reasoning pay in the count above we need it for one particular measure of how far apart two states are, including when one rules out an outcome that the other allows.
+
+In natural units write $D(a\|b)=\operatorname{Tr}a(\ln a-\ln b)$
+on the support of $a$, with value $+\infty$ if that support extends
+outside the support of $b$. The support is the part of the space where the state has positive weight. We'll first show that mixing two pairs of preparations with the same chances cannot increase their average difference. To do it, give a trial matrix $X$ a score. In the two tables $a$ and $b$ each score is linear, so the best score on a mixture cannot beat the average of the separate best scores. The following formula connects that observation to the logarithms in $D$. For $t>0$ define
+\[
+ J_t(a,b)=\sup_X\bigl\{2\mathop{\rm Re}\operatorname{Tr}(aX)
+   -\operatorname{Tr}(X^*bX)-t\operatorname{Tr}(aX^*X)\bigr\}.
+\]
+Try the score with one real slot first. A score $2w-w^2$ can be written $1-(w-1)^2$. Its highest value is one because the square you subtract cannot be negative, and choosing $w=1$ attains it. The letters $\sup_X$ in the formula ask how high a score you can get by changing the whole table $X$. In the right coordinates each slot has its own square to complete. Take eigenbases $a u_i=r_i u_i$, $b v_j=s_j v_j$ and expand $X$ in the
+basis $|v_j\rangle\langle u_i|$. Completing each complex square gives
+$J_t=\sum_{i,j}r_i^2|\langle v_j,u_i\rangle|^2/(s_j+t r_i)$, with
+zero contribution for $r_i=0$. Since
+$\int_0^\infty[(z+t)^{-1}-(1+t)^{-1}]\,dt=-\ln z$ for $z>0$,
+\[
+ D(a\|b)=\int_0^\infty
+       [J_t(a,b)-\operatorname{Tr}(a)/(1+t)]\,dt .
+\]
+If $s_j=0$ overlaps a positive $r_i$, its integral diverges at zero.
+All other nonzero summands have finite integrals. This proves the formula
+also for singular states. For fixed $X$ the expression in braces is
+linear in the pair $(a,b)$. Taking its supremum and integrating on
+truncated intervals, then taking limits, proves joint convexity of $D$.
+
+Picture a row label that can be 0 or 1. To hide that label, you want to keep what both rows contribute while losing every clue that depends on their names. Average the two sign choices first. Any entry coupling 0 to 1 comes once with a plus and once with a minus, so it cancels. Now average the table with a copy whose labels have been swapped. Either label carries half the pooled result. Put the two preparations through the very same averaging. The mixing inequality just proved says their difference cannot grow. Here is the same trick for any number of labels.
+
+Relative entropy is unchanged by a common unitary or isometric embedding,
+as the eigenbasis formula shows. For a factor of dimension $m$, conjugate
+by each of the $m^2$ products of the cyclic basis shift and the diagonal
+phase $|j\rangle\mapsto e^{2\pi i j/m}|j\rangle$, on this factor alone.
+Averaging the phases kills off-diagonal blocks. Averaging the shifts
+distributes the sum of diagonal blocks evenly. The result is
+$\operatorname{Tr}_2(a)\otimes I/m$, and likewise for $b$.
+The eigenbasis formula cancels the common tensor factor $I/m$.
+Joint convexity therefore gives contraction under partial trace.
+Here $I/m$ supplies an independent label with $m$ equally likely values. It gives neither preparation an advantage in the comparison.
+
+Finally, if $\Lambda(X)=\sum_l K_l X K_l^*$ with
+$\sum_l K_l^*K_l=I$, then $Vx=\sum_l K_l x\otimes|l\rangle$ is an
+isometry and $\Lambda(X)=\operatorname{Tr}_2(VXV^*)$. Every finite
+channel has this form: complete positivity makes its block matrix
+$[\Lambda(|i\rangle\langle j|)]_{ij}$ positive by applying the channel
+to one half of $\sum_{ij}|i,i\rangle\langle j,j|$.
+Factor that matrix as a sum of outer products and read the $i$-th block
+of each vector as the $i$-th column of $K_l$. Trace preservation gives
+the displayed identity. This proves $D(\Lambda a\|\Lambda b)\le D(a\|b)$,
+including local decoders and two-outcome measurements. Applying it to
+the trace channel gives $D\ge0$. For $b=I/m$,
+$D(a\|I/m)=\ln m-S(a)$ in natural units. This gives both the entropy
+ceiling and the entropy increase under a channel fixing $I/m$.
+
+\paragraph{Now tick the whole memory.} Watch two bits first. Noise on the first can use up its own phase difference. Noise on the second can only make the first comparison harder for the reader, since both sides undergo the same operation. For a whole row we'll count one bit and pass the remaining row to the same argument. Write $E_i$ for complete dephasing, $D_i$ for noisy
+dephasing and $c_i(x)=S(E_i x)-S(x)$. The single-site estimate gives
+$c_i(D_i x)\le q^2 c_i(x)$, and data processing on a different site
+gives $c_i(D_j x)\le c_i(x)$. On entries, $D_i$ multiplies an entry by
+$q$ when its two bit indices disagree and by one otherwise. Thus
+$E_iD_i=E_i$ and $E_iD_j=D_jE_i$. For a list starting with $i$, let
+$y$ be the result of the remaining noise maps. The coherence left after
+the layer is the sum of $c_i(D_i y)$ and the remaining-site coherence
+of $E_i y$. The first term is at most $q^2 c_i(x)$ by the two inputs.
+For the second, commute $E_i$ through the remaining sites and apply
+induction to $E_i x$. The two bounds sum to $q^2$ times the initial
+coherence by cancellation of $S(E_i x)$. The empty list has zero
+coherence. Since full dephasing gives the same diagonal before and
+after the layer, subtracting gives the entropy gain. Applying complete dephasing bit by bit leaves precisely the blocks whose memory strings agree.
+The unital control fixes the joint uniform state, so contracting the relative
+entropy to that state proves that the control preserves the entropy floor.
+\paragraph{How many ticks will the room buy?} If the reader can still pass the final test, there had to be enough phase left just after each earlier tick. That tick has already swallowed part of what was there. Add what each tick swallowed and compare it with the total room for uncertainty in the sealed machine. Put $a=q^2$. If the post-noise coherence $C'$ still exceeds
+the required readout $\ell$, then $(1-a)\ell\le a(C-C')$ follows
+by multiplying $\ell\le C'$ by $1-a$ and using $C'\le aC$.
+The diagonal is fixed, so $C-C'$ equals the entropy gain. Sum over
+ticks and use the final entropy ceiling. For $n$ memory bits and a reference with $d_R$ possible basis states, the joint entropy can reach at most $n+\log_2 d_R$ bits. Subtract its starting entropy $S_0$ to get the most that all the ticks together can use up. The final test below tells us how large $\ell$ must be.
+
+At $p=1/2$ every qubit is completely dephased in one layer. The joint
+state is then a mixture of products of reference states and classical
+basis states. Further operations on the computer, including adding
+independent blank qubits, preserve separability from the reference.
+There is a quick way to see the limit on the final test. Imagine that the sealed machine and the safe share only an ordinary random label. Even if that label matches perfectly on both sides, no later operation inside the machine can turn it into a fresh shared quantum pair. Here is the best such a preparation can do when the test asks for several pairs at once.
+
+Let the reference and decoded register each have dimension
+$d=2^k$. For an input pure state, write $a_j(i)$ for the amplitude at
+reference index $i$ and computer basis index $j$. After complete
+dephasing, different $j$ contribute incoherently. For a decoder with
+several possible ways to produce the output, label the ways by $l$. Each has a table of amplitudes $K_l$, called a Kraus operator. The reader sees the combined output, with the branch label gone. Let $b_{jl}(i)=\langle i|K_l|j\rangle$. The
+output overlap with $d^{-1/2}\sum_i|i,i\rangle$ is
+\[
+ \frac1d\sum_{j,l}\left|\sum_i a_j(i)b_{jl}(i)\right|^2
+ \le \frac1d\sum_j\|a_j\|^2\sum_l\|b_{jl}\|^2
+ =\frac1d.
+\]
+The inequality is complex Cauchy--Schwarz. The last equality uses
+$\sum_l K_l^*K_l=I$ on each basis vector and trace one for the input.
+Summing over a pure-state ensemble gives the same bound for every mixed
+input. Independent blanks and subsequent local operations are included
+in the decoder. For one pair, fidelity above $1/2$ therefore requires
+zero noise layers at this endpoint. The rate involving division by
+$(1-2p)^2$ applies away from $p=1/2$.
+
+For general noise, the binary measurement used in the main proof has
+success probabilities $F$ for the output and $s\le 2^{-k}$ for a
+separable comparison state. For $0<s<1$, its relative entropy in bits
+uses $h(F)$, the uncertainty in bits of a coin that comes up heads with chance $F$. In bits the result is $-h(F)-[F\ln s+(1-F)\ln(1-s)]/\ln2$. Since
+$\ln s\le-k\ln2$ and $\ln(1-s)\le0$, this is at least $kF-h(F)$.
+When $k=1$ and $F\ge1/2$, the tangent inequality
+$\ln z\le z-1$ gives
+\[
+ F\ln(2s)+(1-F)\ln(2(1-s))\le(2F-1)(2s-1)\le0.
+\]
+The lower bound becomes $1-h(F)$. At $s=0$ a positive $F$ has infinite
+relative entropy; if $F=0$ the bound $kF-h(F)$ is zero. With $k=0$ the
+bound is immediate from nonnegativity of relative entropy.
+
+For a separable comparison state, diagonalize each factor of each product
+in its finite convex decomposition. Distributing the tensor products gives
+an ensemble of product vectors $(w_i,a_i,b_i)$, since the new weights are
+the original probabilities times the two eigenvalues. Its trace is $\sum_iw_i\|a_i\|^2\|b_i\|^2=1$,
+including when the vectors are subnormalised. The same complex
+Cauchy--Schwarz inequality bounds its test probability by this sum
+divided by $2^k$. Substitution in the binary measurement inequality
+above gives the measured lower bound directly for every such ensemble.
+
+\paragraph{Which tick supplies the comparison?} Stop the film at a tick, rub out all the phase in that frame, then let the decoder finish just as before. That gives a particular state to put beside the actual output. Do the same at each tick. If the sum of the differences is small, at least one of these actual frames must give a small difference.
+For each layer, take the completely dephased state at that layer and
+apply the remaining local decoder. Call the result $\sigma_t$. The
+data-processing and entropy-sum argument bounds the sum of
+$D(\omega\|\sigma_t)$ by $q^2(n+\log_2 d_R-S_0)/c_p$.
+For $T>0$, at least one term is no larger than the average. The comparison
+stays separable through the decoder for the following entrywise reason.
+Writing $B_j(i,i')=\rho_t((i,j),(i',j))$, the completely dephased state
+is $\sum_j B_j\otimes |j\rangle\langle j|$. Each $B_j$ is positive
+because its quadratic form is the input quadratic form on vectors supported
+at $j$. Its trace $w_j$ is nonnegative and $\sum_jw_j=1$. A block
+with $w_j=0$ vanishes since all its eigenvalues are nonnegative. After
+the decoder $\Lambda$, every remaining term is the product of the states
+$B_j/w_j$ and $\Lambda(|j\rangle\langle j|)$ with weight $w_j$.
+
+To pass from this chosen term to trace distance, diagonalize
+$\omega-\sigma_t$ and measure the projection onto its nonnegative
+eigenvalues. If the two probabilities are $a$ and $b$, then
+$\|\omega-\sigma_t\|_1=2(a-b)$: the eigenvalues sum to zero, so
+the positive and negative parts have the same total size. In natural
+units the two-outcome relative entropy is at least $2(a-b)^2$.
+For a count you can see, suppose the differences in three diagonal entries are $+0.2,+0.1,-0.3$. Ask whether you landed on one of the first two. Its probability changed by $0.3$. Add up the sizes of all three differences and you get $0.6$, twice that change. In the directions that diagonalize the difference, exactly the same counting works for the quantum tables. To get the logarithmic inequality, subtract $2(z-a)^2$ from
+$a\ln(a/z)+(1-a)\ln((1-a)/(1-z))$. At $z=a$ the result is zero.
+Its derivative for $0<z<1$ is
+$(z-a)(1-2z)^2/[z(1-z)]$. The mean value theorem on the interval
+between $a$ and $b$ gives the bound, including $a=0,1$ by dropping the
+zero-mass term. For $b=0,1$ finite relative entropy forces $a=b$.
+Data processing on this projection and conversion back to bits give
+$\|\omega-\sigma_t\|_1^2\le2\ln(2)D(\omega\|\sigma_t)$.
+Choose a tick with the smallest squared distance. Even if several tie, any one of them supplies the required comparison. After the decoder the same mixture of products gives both the relative-entropy bound and the bound on the final test. Taking the infimum over all such mixtures can only lower the relative entropy. The logarithms in the measurement calculation were natural, so divide by $\ln2$ to get bits. The claim ledger records this bound in row 91b.
+
+\paragraph{Handing in a blank.} Put tomorrow's clean bit in the box today, marked as waiting. A waiting zero is safe under this noise. When a bit needs wiping, swap it with that waiting bit and set the old one aside forever. The question is whether a reader can tell this arrangement from a real wipe, even when the old bit was tied to the half in the safe. We can follow the entries that the reader gets to see.
+First try it with a bit you can see. Slide two slips past each other.
+\begin{center}
+\begin{tabular}{lcc}
+ & live slot & other slot \\
+before & old bit & waiting zero \\
+after & zero & old bit, retired
+\end{tabular}
+\end{center}
+Imagine the old bit matched a slip locked in the safe. That match has
+moved to the retired slot. Anyone allowed to open only the live slot
+will always find zero. For a quantum bit we need to check every
+possible reading of the live slots together with the safe. To
+\emph{trace out} the retired slot means to calculate those readings
+while ignoring its label. Here is the calculation. Write $A_z$ for the active matrix block when both
+indices of the retired register are $z$. The live state is
+$\sum_z A_z$. A channel on the live system has each output entry a
+finite linear combination of input entries (with real and imaginary
+parts taken separately). It therefore commutes with this sum. Noise on
+a retired bit multiplies its $(r,c)$ entry by $1$ for $r=c$ and by
+$1-2p$ otherwise, so all the diagonal blocks used in the sum are fixed.
+A blank still waiting for use has its only entry at $(0,0)$, which is
+also fixed. Handing out this bit tensors the active matrix with its
+pure zero state.
+
+For a reset, fix both indices of every other live system, including the
+reference. Call the resulting two-by-two array $A(u,v)$. After swapping
+the reset bit with a waiting blank, the entry with new live indices
+$(r,c)$ and retired indices $(i,j)$ equals
+$\mathbf{1}_{r=c=0} A(i,j)$. Summing the two diagonal retired entries
+gives $\mathbf{1}_{r=c=0}[A(0,0)+A(1,1)]$, the reset channel, even when
+the old bit was entangled with the reference. Each old block $A_z$
+now contributes two diagonal blocks. Thus the sum still gives the
+specified live state after every event, by induction from the one
+initial block. Each hand or reset consumes exactly one waiting blank.
+At the final read the enlarged computer has used $a$ additional slots
+and has the same output. The entropy budget consequently has $n+a$
+in place of $n$. For $q=1-2p\ne0$ division by $q^2>0$ yields the
+stated rate. The schedule induction, swap identity and rate
+rearrangement are checked in \texttt{ch21\_blank\_supply.v}.

@@ -1,0 +1,13 @@
+\begin{thfigure}{At the same starting place, a faster ball makes a higher dot. Only the curved lines have the energy of a ball resting at the top.}
+\begin{tikzpicture}[x=1cm,y=1cm]
+\draw[th faint,th tip] (-3.4,0)--(3.9,0) node[right,th small]{place};
+  \draw[th faint,th tip] (0,-2.25)--(0,2.5) node[above,th small]{velocity};
+  \foreach \h in {-1,1}{\foreach \v in {-1,1}{
+    \draw[th pen] plot[domain=0:2.8,samples=46,variable=\t] ({\h*\t},{\v*.85*pow(\t,.75)});}}
+  \fill[th-ink] (0,0) circle (2pt);
+  \draw[th red] (1.25,{.85*pow(1.25,.75)}) circle (2.1pt);
+  \fill[th-ink] (1.25,1.89) circle (2pt);
+  \draw[th faint,dashed] (1.25,.04)--(1.25,1.89);
+  \node[th small,anchor=west] at (1.45,2.05) {speed to spare};
+\end{tikzpicture}
+\end{thfigure}

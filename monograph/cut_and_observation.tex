@@ -1,0 +1,68 @@
+\subsection{The two sides of a cut}
+
+Draw a line in a plane. Its outside is everything in that plane off the line. Put the same line in space and a point directly above the plane belongs to its outside too. What makes either side a machine? We must say what a move can change there and what survives it.
+
+\begin{proposition}[A cut carrying the point's edge]
+Fix a space of places $U$ and any subset $D$. For each side $B$, taking $B=D$ or $B=U\setminus D$, form states $(u,e)$ with $u\in B$. Here $e$ is the edge from chapter zero, open or shut with answer yes or no. Start with the edge open at any place of $B$. A local motion is a specified map from $B$ to itself. It costs zero and carries the edge unchanged. A closing move costs one, selects yes or no when open, and preserves an already shut answer. Read whether the edge is shut. This system is a Thiele machine exactly when $B$ has a place. Thus both sides are machines exactly when the cut has a place on each side.
+\end{proposition}
+
+\begin{proof}
+A motion leaves the reading alone. A closing move keeps every shut answer and pays one even when issued again. These facts give permanence and the toll for every move. Given a place, start there with the edge open and close it in one move. Conversely, a run witnessing a raise has a starting state, whose first component is a place on that side. An empty side has no such witness. This proves both directions for each side independently.
+\end{proof}
+
+A proposed move across the cut is an ambient move. Its target has no local state on the departing side. To model an attempted crossing as a local command when membership can be tested, keep the place fixed on rejection and carry the edge as usual. This defines a total local motion. Executing the crossing in the ambient space instead changes which side contains the place.
+
+For the origin in a plane, the origin witnesses the distinguished side and $(1,0)$ witnesses the other. For the horizontal axis take $(0,0)$ on it and $(0,1)$ off it. Embed the plane as $z=0$ in three dimensions. Every off-axis plane point embeds off the axis, and $(0,0,1)$ is off the axis outside that entire image. The same point example works with the origin and $(1,0,0)$ in space. A singleton place supports the construction because its edge can close. If its entire state is one place with a constant reading, every run finishes with its starting reading and a raise is impossible at any price. The theorem identifies what the specified edge dynamics supply. The choice of a unit toll is part of the construction.
+
+There is also a test for what each side inherits when the ambient machine is already specified. This test introduces no new edge. Fix a cut whose membership can be decided. On a side, use the ambient states in that side, the ambient starts among those states, the same instructions, reading and prices. If a step would leave the side, its local action holds still and its instruction retains its price. A confined path is an ordinary ambient path all of whose states lie on the side.
+
+\begin{proposition}[Inherited machine on a side]
+If the ambient reading never falls and every ambient raise pays, then the restricted system is a Thiele machine exactly when some confined path from an ambient start finishes with a reading outside the down-set of its starting reading. Here the down-set comprises readings less than or equal to the starting one. Apply the test separately to both sides.
+\end{proposition}
+
+\begin{proof}
+For an accepted instruction, permanence and the toll follow immediately from the ambient step. A rejected instruction preserves the state, hence cannot lower or raise its reading. Given a raising local run, discard its rejected instructions. At every deletion the state stays the same, so induction on the remaining list gives an ambient confined path with the original endpoints. Conversely, take a confined path. Each step lands on the same side, hence the local machine accepts it. It reaches the same final reading from the same designated start. This proves necessity and sufficiency.
+
+For a counterexample to unconditional inheritance, take the two-state latch, open and shut, with a unit-priced instruction sending both states to shut. Start open. This ambient machine has a permanent paid raise. Cut it into its two singleton states. Each side has constant reading, so neither admits a raising run, even if every local state is allowed as a start. The ambient raise crosses the cut. The same cut into geometric places can instead carry a closing edge at each place, as in the preceding construction. Thus a partition alone cannot force which of these dynamics obtains.
+\end{proof}
+
+\subsection{What closing the point forces outside}
+
+In chapter zero a state of the whole specifies both the point and its surroundings. Think of two photographs: in one the point was already shut, and in the other it has just shut. Both photographs show the same point. If the whole evolution loses nothing, what must differ outside?
+
+\input{figs/room-at-closing.tex}
+
+\begin{proposition}[Kept questions forced on the outside]
+Let $F:P\times E\longrightarrow P\times E$ be injective. Fix a shut point state $q$ which stays $q$ for every outside state. Write $F(q,e)=(q,g(e))$. Suppose that some actual closing gives $F(p,a)=(q,b)$ with $p\ne q$. Call the room at entry $b$. Write $b_n$ for where that room will be $n$ shut ticks later. Put $L_n=g^n(E)$ for all the rooms you could land in after $n$ shut ticks from any room at all. The little $n$ on $g$ means ``do that update $n$ times.'' Zero updates leave the room as it was. Then each $L_n$ is preserved by $g$, and $b_n$ belongs to $L_n$ but lies outside $L_{n+1}$. In particular $E=L_0\supsetneq L_1\supsetneq L_2\supsetneq\cdots$.
+\end{proposition}
+
+\begin{proof}
+If $g(x)=g(y)$, the images of $(q,x)$ and $(q,y)$ agree, so $x=y$. If $g(x)=b$, then $(q,x)$ and $(p,a)$ have the same image even though their first coordinates differ. Hence $b$ has no predecessor under $g$. Each $L_{n+1}$ lies in $L_n$ since $g^{n+1}(x)=g^n(g(x))$, and applying $g$ takes $L_n$ into $L_{n+1}$. Now $b_n$ belongs to $L_n$. If it belonged to $L_{n+1}$, cancelling $n$ applications of the injective $g$ would give $b=g(x)$ for some $x$. This contradicts the missing predecessor. In particular the $b_n$ are all different. The closing places the outside at $b_0$. Its next tick enters $L_1$, and after $n$ ticks it has entered precisely the first $n$ positive-index layers. The point can show the same shut face throughout.
+\end{proof}
+
+The inside merge can also be located exactly. Hold the incoming outside value at $a$ and send an inside state $x$ to the first coordinate of $F(x,a)$. Both $p$ and $q$ land on $q$. More generally, each outside value supplies one such projected instruction. If the inside can test equality with $q$, its reading is yes exactly at $q$. Every projected instruction preserves yes, and the instruction indexed by $a$ raises the reading from $p$. Pricing these instructions at one gives the inside a Thiele machine as well. The lossless joint step keeps the two arrivals distinct in their outside coordinates.
+
+These kept questions are properties of the outside dynamics. To implement a Boolean reading on every outside state, suppose equality of outside states can be tested. For any positive integer $n$, list $b_0,\ldots,b_{n-1}$ and read yes exactly when the current outside state is absent from that list. This takes at most $n$ equality tests after the list is prepared. Once yes, it stays yes: landing at $b_0$ is impossible, and landing at $b_{j+1}$ requires starting at $b_j$ by injectivity. Starting at $b_0$ the reading first turns yes at tick $n$. With the sole instruction $g$ priced at one, it satisfies permanence, a reachable raise and the toll, exactly the book's definition of a Thiele machine. This finite-list reading can differ from membership in $L_n$ away from the entry orbit. Deciding the entire image of an arbitrary injection is a separate requirement. The choice of price still belongs to the model.
+
+More generally, suppose the point enters an invariant set $Y$ across its boundary. Restrict $F$ to $Y\times E$. The restriction is an injective self-map, and the state at entry has no predecessor in that set because it already has one outside it. The same image and cancellation proof works on $Y\times E$ for any size of $Y$. Projection to $E$ can hide the distinction even for two settled states. For example let $E$ be the natural numbers, let $Y$ consist of a left and a right state, leave every left pair fixed, and advance every right pair by one. Send $(\mathrm{open},0)$ to $(\mathrm{right},0)$ and $(\mathrm{open},j+1)$ to $(\mathrm{open},j)$. Each output has exactly one predecessor. The image of the settled region omits $(\mathrm{right},0)$, yet its projection contains every outside number through the left pairs. Thus the forced distinction lives on the joint region unless further structure makes it observable outside alone.
+
+
+There is an exact positive result for a finite settled set whose outside motion is independent of the inside phase. Write $F(y,e)=(h_e(y),g(e))$ for $y\in Y$, with $h_e(y)\in Y$. Suppose an entry from outside $Y$ lands at $(q,b)$ with $q\in Y$. For each fixed $e$ the map $h_e$ is injective on $Y$, since equal first outputs also have the same second output $g(e)$. Counting the elements of the finite set $Y$ makes $h_e$ onto. If $g(x)=g(z)$, take a preimage of $q$ in each of these two fibers. Their joint images agree, so injectivity gives $x=z$. And if $g(x)=b$, a preimage of $q$ in that fiber would collide with the entry from outside $Y$. Thus $b$ has no predecessor under $g$, and the same outside-layer proof applies. No test for equality of outside states enters this argument.
+
+Finiteness matters even with independent outside motion. Take a single outside state and inside phases consisting of an open state and all natural numbers. Send open to zero and each number to its successor. This joint step is injective, and the numbers form an invariant region entered from open. The outside stays at its only state. All the room for this closing is in the infinitely many settled inside phases.
+
+\subsection{What returns to a point}
+
+Write $p$ for a location and $x$ for the structure carried there. Identify two settled pairs when they have the same location. This is an equivalence relation by equality of locations. Each class corresponds to precisely one point in the image of the location map: reading the first component gives the same answer for every representative, and equal answers are exactly the definition of the class. If an evolution changes the structure at a fixed location, its class is the very point $p$ it started at. This return also holds when the two structures differ. Requiring the entire state to return after a permanent raise would contradict equality of readings at equal states.
+
+If only $x$ survives, can the reader recover the original location from $x$? If both $(p,x)$ and $(q,x)$ are permitted with $p\ne q$, a decoder would have to give two different answers on the same input. Conversely, a specified location map on contents recovers the starting point exactly when it agrees with the first component on every permitted pair. Merely collecting settled structures as points of another space supplies no such map.
+
+Chapter zero already gives a way to recover the starting whole from the contents alone. A whole is a sequence $x(0),x(1),\ldots$ of edges. Its outside edge is $x(0)$. A closing instruction prepends the resulting shut edge to the old sequence. Reading one level in discards that new head.
+
+\begin{proposition}[Finding the original point without a clock]
+After any finite sequence of closings from an open outside edge, the first open edge occurs exactly at the depth of the original whole. The tail beginning there is that original whole, equal at every level. A reader of the resulting whole can recover both its age and its starting whole without a separate location label.
+\end{proposition}
+
+\begin{proof}
+Before the first move the prefix has length zero and the whole is its own tail. Each closing prepends one shut edge, whether the preceding edge was open or shut. It leaves all earlier entries in their original order one place deeper. Induction gives a prefix of exactly $k$ shut edges after $k$ moves, followed by every entry of the original whole. The next entry is open because the run began open. Scan inward until the first open edge. The scan terminates after $k$ moves inward, and reading onward recovers the initial sequence entry for entry. Two open-start histories giving the same whole therefore have the same length and the same starting whole. The individual choices of closing need not be recoverable. The domain matters: a whole with every edge shut the same way stays equal to itself after a closing, so its age cannot be recovered on that larger domain.
+\end{proof}

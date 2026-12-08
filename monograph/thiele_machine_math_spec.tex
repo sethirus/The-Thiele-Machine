@@ -57,14 +57,10 @@
 \maketitle
 
 \begin{abstract}
-The book, \emph{The Thiele Machine: No Free Insight}, argues everything in plain words, with the reader, and
-leaves out theorem statements. This companion gives the exact statements: the definitions with
-every quantifier written out, and each result the book shows, with its hypotheses, in the book's order.
-Each result is tagged with its kind from the ledger of Chapter~\ref{B-sec:shown-chosen}: \kind{shown} for
-an argument, \kind{chosen} for a definition or a price, \kind{assumed} for a claim about the world that an
-argument leans on, \kind{cited} for somebody else's result, \kind{thesis} for a claim no argument can
-settle, and \kind{belief} for a conviction of the author's, kept out of the arguments. Where a proof is short
-it is printed; otherwise the pointer says where the book argues it.
+Lay two sorted lists beside each other. You can check either list now. Can you find out which one somebody checked yesterday? To write that question down exactly you need to say what survived yesterday and what you can look at today. This volume gives the rules and the proofs.
+
+The contents give the book's chapter number beside each title. Theorem numbers belong to this volume. A tag beside a statement tells you whether the author chose a rule, assumed something about the world, cited a source or proved the result. The book's claim ledger is on page~\pageref{B-read:ledger} of the manuscript.
+
 \end{abstract}
 
 \tableofcontents
@@ -72,31 +68,37 @@ it is printed; otherwise the pointer says where the book argues it.
 %=============================================================================
 \section{Notation}\label{spec:notation}
 
-$\N=\{0,1,2,\dots\}$. For a finite set $X$, $|X|$ is its size. $\log_2$ is the logarithm base two and
-$\ln$ the natural logarithm.
+Put a coin on a sheet marked NO and YES. Those are the two places it can be. Give yourself one instruction, press. Press takes NO to YES. Press it at YES and the coin stays there.
 
-A \emph{machine} is a triple $(S,I,\step)$: a set $S$ of states, a set $I$ of moves, and a step
-$\step:S\times I\to S$. A machine with \emph{one next state} is the case $|I|=1$, written as a function
-$f:S\to S$. A \emph{run} from $s$ along a list of moves $\tau=i_1\cdots i_n$ is the list of states
-$s_0=s$, $s_{k}=\step(s_{k-1},i_k)$; $\run(\tau,s)=s_n$.
+\begin{center}
+\begin{tabular}{lcc}
+\toprule
+Where is the coin? & Where does press leave it? & What did it cost?\\
+\midrule
+NO & YES & 1\\
+YES & YES & 1\\
+\bottomrule
+\end{tabular}
+\end{center}
 
-Two arrows \emph{meet} at a move $i$ when there are $s\ne s'$ with $\step(s,i)=\step(s',i)$; the usual
-word is a \emph{merge}. For $f:S\to S$, two arrows meet when $f(s)=f(s')$ for some $s\ne s'$, that is,
-when $f$ is not one-to-one.
+Read down the middle column. Both rows leave the coin at YES. If you only see where it ended, which row did you use? That's a \emph{merge}. Now press twice from NO. The coin went up once. The two presses cost two. The coin alone doesn't tell you the bill.
 
-A \emph{reading} is a function $\rd:S\to R$ into a preorder $(R,\le)$: a reflexive, transitive relation.
-The \emph{two-point} reading takes values in $\Bool$ with $\mathrm{no}<\mathrm{yes}$. A move $i$
-\emph{settles more} at $s$ when $\rd(\step(s,i))\not\le\rd(s)$. On the two-point reading that is exactly
-$\rd(s)=\mathrm{no}$ and $\rd(\step(s,i))=\mathrm{yes}$.
+Here is how to read the same drawing when the states and moves have letters for names.
 
-A \emph{price list} is $\cost:I\to\N$. Where a result lets the price depend on the state a step starts
-from, it says so and writes $\cost:S\times I\to\N$. The price of a run is the sum of the prices of its
-moves.
+\paragraph{Taking a step.} $S$ is the set of states and $I$ the set of instructions. Given $s\in S$ and $i\in I$, the table entry $\step(s,i)$ is where you land. The machine is $(S,I,\step)$, with $\step:S\times I\to S$. With just one instruction we write $f(s)$ for its entry. Distinct states $s,s'$ merge under $i$ when $\step(s,i)=\step(s',i)$.
 
-A \emph{window} is a function $\pi:S\to B$. The \emph{pile} behind a picture $b\in B$ is $\pi\inv(b)$.
+\paragraph{Taking a walk.} Give the machine the list $\tau=i_1\cdots i_n$. Start at $s_0=s$ and look up one entry at a time, $s_k=\step(s_{k-1},i_k)$. The final state is $\run(\tau,s)=s_n$. An empty list leaves you at $s$.
+
+\paragraph{Reading what happened.} For the coin you can ask whether it's at YES. For a row of boxes you might have several answers up at once. Write $\rd:S\to R$ for the reading. The comparison $a\le b$ means that $b$ includes at least as much as $a$. We require $a\le a$ and that $a\le b\le c$ implies $a\le c$. That's a preorder. A move settles more at $s$ when $\rd(\step(s,i))\not\le\rd(s)$. For $\Bool$ with $\mathrm{no}<\mathrm{yes}$, that's precisely a move from no to yes.
+
+\paragraph{Paying and looking.} A list $\cost:I\to\N$ gives each instruction a price. Add the prices of the instructions you took to get the bill. A price allowed to depend on the starting state too is written $\cost:S\times I\to\N$. A window $\pi:S\to B$ gives you a picture $b$. All states giving that picture form its pile, $\pi\inv(b)$.
+
+We count from zero, $\N=\{0,1,2,\ldots\}$. For a finite set $X$, $|X|$ counts its elements. $\log_2$ is the logarithm to base two and $\ln$ the natural logarithm.
 
 %=============================================================================
-\section{The point}\label{spec:point}
+\section[The point (book chapter 0)]{The point}\label{spec:point}
+
+Put a dot on the page. Its address tells you where to look. It doesn't tell you whether the edge at that address is open, shut as the point, or shut the other way. We need three signs for those three answers.
 
 Throughout this section $W=\{\circ,+,-\}$: $\circ$ is the open edge, $+$ is shut as the point, and $-$ is
 shut as not the point. The \emph{shut-or-not} reading is $\rd:W\to\Bool$ with $\rd(\circ)=\mathrm{no}$ and
@@ -385,8 +387,12 @@ is Lecerf's and Bennett's history, and Toffoli's lossless realization of finite 
 lines carried in and out, is a whole step in which the outside keeps the road.
 \end{remark}
 
+\input{cut_and_observation.tex}
+
 %=============================================================================
 \section{The definition}\label{spec:definition}
+
+Stamp an open box shut and put a mark beside it. A box that has never been open could stay shut forever without settling anything. That is why the definition asks both what all moves preserve and what some run can actually change.
 
 \begin{definition}[The toll]\label{def:toll} \kind{chosen}
 A price list $\cost$ \emph{obeys the toll} for a reading $\rd$ on a machine $(S,I,\step)$ when
@@ -429,7 +435,9 @@ and could have failed is a fact about the checker, not a condition on the machin
 
 \argued{sec:established}
 %=============================================================================
-\section{Any machine that steps}\label{spec:ch01}
+\section[Any machine that steps (book chapter 1)]{Any machine that steps}\label{spec:ch01}
+
+Tell the pencil to write the next number up. It has one next state at each tick. Now tell it to stop at 5, so that both 4 and 5 go to 5. Watch where the two arrows meet and which questions stay answered afterward.
 
 Throughout this section $f:S\to S$ is a machine with one next state and $x_0\in S$ is a start. The run
 from $x_0$ is $x_n=f^n(x_0)$ for $n\in\N$.
@@ -566,7 +574,9 @@ $\tau'$ is one, and the step rule of Definition~\ref{spec:turing} writes $\sigma
 \argued{sec:shown-chosen}
 
 %=============================================================================
-\section{Running out of room}\label{spec:ch02}
+\section[Running out of room (book chapter 2)]{Running out of room}\label{spec:ch02}
+
+Seat every done state on a chair. They must all land on done chairs on the next move. Where can a newcomer land if every chair already has someone coming to it?
 
 For a two-point reading $\rd$ write $Y=\rd\inv(\mathrm{yes})$, the \emph{done} states. For a move $i$
 write $\step_i=\step(\cdot,i)$. A move $i$ is \emph{one-to-one} when $\step_i$ is; otherwise two arrows
@@ -693,8 +703,12 @@ Whether a move is one-to-one is a fact about the move on a stated set of states.
 document is counted on the whole state set the machine is given, and on nothing outside it.
 \end{remark}
 
+\input{repeated_letter_cost.tex}
+
 %=============================================================================
-\section{Why charge for it}\label{spec:ch03}
+\section[Why charge for it (book chapter 3)]{Why charge for it}\label{spec:ch03}
+
+Two arrows have met. What should go on the bill? One rule charges for any such meeting. Another asks which meeting raised a record. We can try both prices on the same drawing.
 
 The notation of Section~\ref{spec:ch02} is kept: $Y=\rd\inv(\mathrm{yes})$ and $\step_i=\step(\cdot,i)$.
 
@@ -859,7 +873,9 @@ that a machine starts clean. Which reading counts as settling, and what the pric
 \end{remark}
 
 %=============================================================================
-\section{The smallest one}\label{spec:ch04}
+\section[The smallest one (book chapter 4)]{The smallest one}\label{spec:ch04}
+
+Draw NO and YES. One stamp sends either box to YES. Try the stamp from each box and you can check every clause below, including the one that requires a start from which something really changes.
 
 \begin{definition}[The latch]\label{spec:latch} \kind{chosen}
 The \emph{latch} is the machine with $S=\Bool$, one move $\mathrm{stamp}$ with
@@ -978,7 +994,9 @@ stamp costs one even when applied to $\mathrm{yes}$.
 \end{remark}
 
 %=============================================================================
-\section{More settled}\label{spec:ch05}
+\section[More settled (book chapter 5)]{More settled}\label{spec:ch05}
+
+Tick two boxes on a checklist. Someone who asks only whether the first is ticked gets one yes or no. The whole sheet can tell them more. A cup is the book's name for one such question whose yes is safe as the record grows.
 
 Let $(R,\le)$ be a preorder. A \emph{cup} on $R$ is a map $u:R\to\Bool$ with $x\le y\Rightarrow
 u(x)\le u(y)$: once up, climbing never turns it down. The \emph{cup at} $a\in R$ is
@@ -1150,7 +1168,9 @@ condition is needed for places that are not comparable: every cup has its own se
 % Part B of the exact statements: chapters 6 to 11 of the book.
 
 %=============================================================================
-\section{Looking isn't keeping}\label{spec:ch06}
+\section[Looking isn't keeping (book chapter 6)]{Looking isn't keeping}\label{spec:ch06}
+
+Turn over a card and cross the impossible cards off your list. You have learned something. To find out what the machine itself has kept, follow what its move did to every card that could have been there.
 
 For a move $i$ and a set $D\subseteq S$, write $\step(D,i)=\{\step(s,i): s\in D\}$, and for a list of moves
 $\tau$, $\run(\tau,D)=\{\run(\tau,s): s\in D\}$. The \emph{pile} of $i$ over $y\in S$ is
@@ -1269,10 +1289,12 @@ Proposition~\ref{spec:certainty} gives no floor.
 \end{remark}
 
 %=============================================================================
-\section{Looking through a window}\label{spec:ch07}
+\section[Looking through a window (book chapter 7)]{Looking through a window}\label{spec:ch07}
+
+Take the same overhead photograph of two boxes, one with a stamp on its side and one without. A reader of that photograph has to give both boxes the same answer. That one requirement does the work in the first proof.
 
 Fix a window $\pi:S\to B$. A \emph{question} is a function $q:S\to A$. A \emph{reader} for $q$ through $\pi$
-is a function $g:B\to A$ with $g(\pi(s))=q(s)$ for every $s\in S$.
+is a function $g:B\to A$ with $g(\pi(s))=q(s)$ for every $s\in S$. For a reader defined even on pictures that never occur, take $A$ to contain a default answer. A reader defined only on actual pictures needs no default.
 
 \begin{proposition}[A reader exists exactly when the question is constant on piles]\label{spec:reader}
 \kind{shown}
@@ -1287,7 +1309,7 @@ arbitrary off the image.
 
 \begin{remark}
 The reader is an existence statement. Evaluating $g(b)$ may need a state behind $b$,
-and finding one may be hard or impossible to carry out.
+and finding one may be hard or impossible to carry out. For a verifier that reads a transcript, the negative test needs two supplied colliding transcripts. Check that both could actually have come from the runs in question, that their visible parts agree, and that the claim is true on one run and false on the other. A verifier that always accepts true claims and rejects false ones would then have to answer the same picture both ways. The argument uses the pair you supplied. Finding such a pair for a given window is a separate job.
 \end{remark}
 
 \begin{example}[Four readers]\label{spec:four-readers} \kind{shown}
@@ -1387,6 +1409,8 @@ $p$ charges it at least $1$; sum along the run. (e) and (f) follow from the defi
 \end{proof}
 \argued{sec:window}
 
+\input{price_from_photographs.tex}
+
 \begin{remark}\label{spec:window-not-claimed}
 Seeing the whole state and the move prices exactly. A window with no collision prices exactly without
 showing the reading; a later chapter has one that shows when the record moves and not where it is. Three ways past a window are named in the chapter (the whole state, a promise mark, a question
@@ -1394,7 +1418,9 @@ answered); each rests on trusting something.
 \end{remark}
 
 %=============================================================================
-\section{Established}\label{spec:ch08}
+\section[Established (book chapter 8)]{Established}\label{spec:ch08}
+
+Two computers print the same answer and light the same green lamp. On one, the lamp can come on only after a check passes. To see what the lamp establishes, try to reach it along a run where the check failed.
 
 The condition of Definition~\ref{def:established} is used throughout.
 
@@ -1516,7 +1542,9 @@ machine's own step; a start that is not clean, or a change made outside the step
 \end{remark}
 
 %=============================================================================
-\section{Settled}\label{spec:ch09}
+\section[Settled (book chapter 9)]{Settled}\label{spec:ch09}
+
+A mark can stay on paper for good even when what it says is wrong. Pick the question the mark answers and follow the allowed moves. That settles permanence. Whether a passing check earned it was the previous chapter's question.
 
 \begin{definition}[A settled question]\label{spec:settled-def} \kind{chosen}
 A \emph{question} on the states is a function $Q:S\to\Bool$. It \emph{sorts} $S$ when it is not constant:
@@ -1572,7 +1600,9 @@ has no infinite sequence of distinct elements.
 \argued{sec:settled}
 
 %=============================================================================
-\section{What structure is}\label{spec:ch10}
+\section[What structure is (book chapter 10)]{What structure is}\label{spec:ch10}
+
+Draw a square, then draw it again on its corner. Should those count as the same drawing? First say what you allow someone to do to one to make it match the other. Before picking those moves, try an older question about just one of the squares.
 
 \begin{proposition}[The diagonal]\label{spec:diagonal} \kind{shown}
 There are no positive integers $p,q$ with $p^2=2q^2$: the diagonal of a square is not a ratio of whole
@@ -1734,7 +1764,9 @@ supplies neither that run nor a price.
 
 
 %=============================================================================
-\section{The counter}\label{spec:ch11}
+\section[The counter (book chapter 11)]{The counter}\label{spec:ch11}
+
+Suppose two moves cost one and three marks. After both, a tally started at zero must read four. Allow a move to write some other number and a later reader can no longer add up the price from the tally alone.
 
 \begin{definition}[A counter kept by a price list]\label{spec:counter-def} \kind{chosen}
 A \emph{counter machine} is a machine $(S,I,\step)$ with a start $s_0$, a price list $\cost:I\to\N$, and a
@@ -1856,7 +1888,9 @@ Proposition~\ref{spec:reader} with $q=\mu$.
 Given its start and its price list, the counter is arithmetic.
 \end{remark}
 %=============================================================================
-\section{What a ticked box lets you lean on}\label{spec:ch12}
+\section[What a ticked box lets you lean on (book chapter 12)]{What a ticked box lets you lean on}\label{spec:ch12}
+
+You saw the check pass yesterday. If somebody changed the data this morning, what can you lean on now? Name the object that carries the claim, what the run checked about it, and what each allowed move since then could do to it.
 
 \begin{definition}[Entitlement]\label{spec:entitlement} \kind{chosen}
 A run is \emph{entitled to lean on} a claim $\kappa$ when three things are on hand:
@@ -1993,7 +2027,9 @@ time of the check; a later change to $k$ is not covered.
 \argued{sec:lean-on}
 
 %=============================================================================
-\section{What insight is}\label{spec:ch13}
+\section[What insight is (book chapter 13)]{What insight is}\label{spec:ch13}
+
+On the two-box board you can point to the instant when NO first becomes YES. That is what the price rule can pick out. An idea in someone's head needs a reading of its own before the same count can be made.
 
 \begin{definition}[Insight, as priced]\label{spec:insight} \kind{chosen}
 On a machine with a reading $\rd$, an \emph{insight}, in the sense the toll prices, is a step that settles
@@ -2051,7 +2087,9 @@ It is a design choice.
 \argued{sec:insight}
 
 %=============================================================================
-\section{A box over any machine}\label{spec:ch14}
+\section[A box over any machine (book chapter 14)]{A box over any machine}\label{spec:ch14}
+
+Let the old machine run and put a cup beside it. Ask who is allowed to turn the cup and what they must have seen first. Dropping the cup from the drawing later will let us compare the two runs move for move.
 
 A \emph{base} is a machine $(B,I,\beta)$ with a set $B_0\subseteq B$ of starts and a set $H\subseteq B$ of
 stopped states. When $|I|=1$ the base has one next state; otherwise the event below may depend on the move
@@ -2227,7 +2265,9 @@ cup can record that an event happened and cannot record that it did not.
 \argued{sec:any-machine}
 
 %=============================================================================
-\section{The machine with the record dropped}\label{spec:ch15}
+\section[The machine with the record dropped (book chapter 15)]{The machine with the record dropped}\label{spec:ch15}
+
+Cover the cup with your hand. Copy every step still visible onto a second sheet. If two runs give exactly the same sheet, anything a reader works out from it must agree on the two runs. The missing charge needn't agree.
 
 Let $(S,I,\step)$ carry a reading $\rd:S\to(R,\le)$ that never goes back: $\rd(s)\le\rd(\step(s,i))$. A
 step \emph{turns up a cup} when it settles more; for a reading into a chain or a checklist these are the
@@ -2322,7 +2362,9 @@ exact price exists.
 \argued{sec:dropped}
 
 %=============================================================================
-\section{Reading the box}\label{spec:ch16}
+\section[Reading the box (book chapter 16)]{Reading the box}\label{spec:ch16}
+
+A check yesterday can save work today if the data is still the same. Write a number beside it that changes at every edit. Can that number come round to where it started while the checker is away?
 
 A \emph{shortcut} is a move that answers a question about the data by a glance at the state instead of
 working it out the long way. It is \emph{sound} when it gives the answer the long way gives.
@@ -2451,8 +2493,12 @@ way gives too. What reading the box saves is steps, the way a cache does.
 
 \argued{sec:reading-box}
 
+\input{surrounding_levels.tex}
+
 %=============================================================================
-\section{What a machine can't decide about itself}\label{spec:ch17}
+\section[What a machine can't decide about itself (book chapter 17)]{What a machine can't decide about itself}\label{spec:ch17}
+
+Let a program read another program's instructions. Now give it its own. The following conditions spell out exactly when a machine can arrange that trick and why some yes-or-no questions then escape it.
 
 Let $\mathcal P$ be a set of programs with an equivalence $\approx$, ``behaves alike''. Let $\mathcal R$ be a
 set of maps $\mathcal P\to\mathcal P$, the transformations the machine can run. The machine has
@@ -2518,7 +2564,9 @@ compute.
 
 \argued{sec:diagonal}
 %=============================================================================
-\section{Five real systems}\label{spec:ch18}
+\section[Five real systems (book chapter 18)]{Five real systems}\label{spec:ch18}
+
+Watch one event in each system. Who can write the mark? What would it take to go back on it? Who pays, and at which move? Keeping those questions apart lets us use the same two-box drawing five times.
 
 Throughout Sections~\ref{spec:ch18} to~\ref{spec:ch23}, a two-point reading is called a \emph{box}. The box
 is \emph{up} at $s$ when $\rd(s)=\mathrm{yes}$ and \emph{down} when $\rd(s)=\mathrm{no}$. A step from $s$ by
@@ -2710,7 +2758,9 @@ Each statement above is about the piece as stated.
 
 
 %=============================================================================
-\section{Which box is worth keeping}\label{spec:ch19}
+\section[Which box is worth keeping (book chapter 19)]{Which box is worth keeping}\label{spec:ch19}
+
+Three people looking at one switch can agree perfectly. For the pointer claim, ask what each could read from a separate copy and which copy they actually use. Agreement alone leaves both questions open.
 
 \begin{definition}[Pointer]\label{spec:pointer-def} \kind{chosen}
 Fix a machine, its set $\mathrm{Reach}$ of reachable states, and a set $\mathcal E$ of \emph{events}, each
@@ -2807,7 +2857,9 @@ $(\mathsf{once},\mathsf{smooth})$ raises nothing and costs $n$.
 \argued{sec:worth-keeping}
 
 %=============================================================================
-\section{Heat}\label{spec:ch20}
+\section[Heat (book chapter 20)]{Heat}\label{spec:ch20}
+
+Put two preparations into one memory state. With two equally likely preparations the memory carried one bit of uncertainty before the move and none afterward. With a certain input it carried none either time. The distribution matters before any heat can be counted.
 
 Let $S$ be finite. A \emph{spread} is a function $p:S\to[0,1]$ with $\sum_s p(s)=1$. Its uncertainty is
 $H(p)=-\sum_s p(s)\log_2 p(s)$, with $0\log_2 0=0$. For $f:S\to S$, the spread after the step is
@@ -3081,8 +3133,12 @@ $\frac2{1-v^2}-2\ge0$. (c) Multiply: $N\ln\frac{1+v}{1-v}\cdot\frac Nv\ge2N^2$.
 
 \argued{sec:heat}
 
+\input{dome_flow.tex}
+
 %=============================================================================
-\section{Keeping without the heat}\label{spec:ch21}
+\section[Keeping without the heat (book chapter 21)]{Keeping without the heat}\label{spec:ch21}
+
+Seal up a memory and make it run another tick. Which part of yesterday's answer can the reader still get back? In the quantum example the reader keeps the other half of a pair outside the box. Only the half inside is exposed to the noise.
 
 A run \emph{takes fresh states forever} when it visits infinitely many distinct states.
 
@@ -3166,7 +3222,7 @@ $\Phi(\rho)\ge0$, $\Phi(\rho)P_Y=0$.
 
 \argued{sec:keeping}
 
-\begin{theorem}[A quantum memory with no fresh paper]\label{spec:dephasing} \kind{argued on the page from standard facts about entropy named in the proof; the share per tick also cited (Wirth and Zhang); the even-and-convex step and the counting steps shown}
+\begin{theorem}[A quantum memory with no fresh paper]\label{spec:dephasing} \kind{proved on the page by the matrix entropy estimate, contraction under a channel, and counting on the enlarged closed memory}
 Let $R$ be a reference system of dimension $d_R$ that is never touched and $A$ a computer of $n$ qubits. Let
 $\rho_0$ be any state on $R\otimes A$, with von Neumann entropy $S_0$ in bits. Fix $0<p<1$ and write
 $c_p=4p(1-p)$. For $t=1,\dots,T$ apply a unital channel on $A$ (for example any unitary or mixture of unitaries; it
@@ -3178,7 +3234,7 @@ for the least relative entropy $D(\omega\|\sigma)$ over states $\sigma$ separabl
 \item[(b)] If $d_R=2^k$, $B$ is $k$ qubits and $F=\langle\Phi|\omega|\Phi\rangle$ is the overlap of $\omega$ with the maximally entangled
 state $\Phi$ of $R$ and $B$, then $c_p\,T\,(kF-h(F))\le (1-2p)^2\,(n+k-S_0)$, with $h$ the binary entropy. For $k=1$ and
 $F>1/2$, $T\le (1-2p)^2\,(n+1-S_0)/(c_p(1-h(F)))$.
-\item[(c)] Some $\sigma$ separable between $R$ and $B$ has
+\item[(c)] For $T>0$, some $\sigma$ separable between $R$ and $B$ has
 \[\|\omega-\sigma\|_1\le\sqrt{2(\ln 2)(1-2p)^2(n+\log_2 d_R-S_0)/(c_pT)}\,.\]
 \end{enumerate}
 \end{theorem}
@@ -3192,7 +3248,7 @@ $\rho_1=\rho$, $\rho_{-1}=U\rho U$ and $D_p\rho=\rho_q$. For $|s|<1$, $\rho_s$ h
 $\rho\le2\sigma$; restrict to it. Because $\log\sigma$ commutes with $U$ and $X$ anticommutes with it,
 $\operatorname{Tr}X\log\sigma=0$, so $f(s)=D(\rho_s\|\sigma)=S(\sigma)-S(\rho_s)$, with $f(0)=f'(0)=0$ and
 \[
-f''(s)=k(s)=\int_0^\infty\operatorname{Tr}\big[X(\rho_s+r)^{-1}X(\rho_s+r)^{-1}\big]\,dr\ \ge0 .
+f''(s)=k(s)=\frac{1}{\ln 2}\int_0^\infty\operatorname{Tr}\big[X(\rho_s+r)^{-1}X(\rho_s+r)^{-1}\big]\,dr\ \ge0 .
 \]
 Conjugating by $U$ gives $k(-s)=k(s)$. For fixed $r$, along $\rho_s$ the integrand has second derivative
 $6\operatorname{Tr}Y^4\ge0$ with $Y=(\rho_s+r)^{-1/2}X(\rho_s+r)^{-1/2}$, so $k$ is convex on $(-1,1)$. An even
@@ -3209,10 +3265,10 @@ $D(N_p\rho\|\Pi\rho)\le q^2C(\rho)$.
 
 \emph{Each noise layer adds at least $c_p\,C$.} Since $\Pi N_p=\Pi$ and $\log\Pi\rho$ is fixed by $\Pi$,
 $D(N_p\rho\|\Pi\rho)=S(\Pi\rho)-S(N_p\rho)$, so $S(N_p\rho)-S(\rho)=C(\rho)-D(N_p\rho\|\Pi\rho)\ge(1-q^2)C(\rho)=c_p\,C(\rho)$.
-No smaller constant works: for $\rho=(1-a)\tfrac12+a|{+}\rangle\langle{+}|$ on one qubit the ratio
+The gain coefficient cannot be increased: for $\rho=(1-a)\tfrac12+a|{+}\rangle\langle{+}|$ on one qubit the ratio
 $D(D_p\rho\|\Pi\rho)/D(\rho\|\Pi\rho)$ tends to $q^2$ as $a\to0$. The same per-layer bound follows from Wirth
 and Zhang's complete gradient estimate for semigroups generated by commuting projections (their Theorem~5.1
-with Corollary~2.9), through Gao, Junge and LaRacuente's Proposition~2.7, which turns the modified logarithmic Sobolev inequality of constant 2 into the decay $D(P_t\rho\|\Pi\rho)\le e^{-2t}D(\rho\|\Pi\rho)$, with $e^{-t}=1-2p$. Strong subadditivity
+with Corollary~2.9), through Gao, Junge and LaRacuente's Proposition~2.7, which turns the modified logarithmic Sobolev inequality of constant 2 into the decay $D(P_t\rho\|\Pi\rho)\le e^{-2t}D(\rho\|\Pi\rho)$, with $e^{-t}=|1-2p|$ for $p\ne1/2$. For $p>1/2$ the extra conjugation by $Z$ preserves entropy. At $p=1/2$ the layer completely dephases. Strong subadditivity
 gives the weaker $2\min(p,1-p)\,C$ by averaging over the qubits each layer dephases completely.
 
 \emph{A state that can still be decoded has coherence, after the noise as well.} Let $\rho_t$ be the state just
@@ -3224,17 +3280,27 @@ $C(N_p\rho_t)=D(N_p\rho_t\|\Pi\rho_t)\ge D(\omega\|(\mathrm{id}\otimes\Phi_t)\Pi
 \emph{The sum.} The entropy of $R\otimes A$ is at most $n+\log_2 d_R$, and unital channels on $A$ do not
 lower it. So the $T$ noise layers add at most $n+\log_2 d_R-S_0$ in all. The $t$-th adds
 $S(N_p\rho_t)-S(\rho_t)=C(\rho_t)-C(N_p\rho_t)$, and $q^2C(\rho_t)\ge C(N_p\rho_t)$, so $q^2$ times what it adds
-is at least $(1-q^2)\,C(N_p\rho_t)\ge c_p\,E_R(\omega)$; summing over the layers gives (a). A separable state has overlap $s\le 2^{-k}$ with the maximally entangled
-state, so monotonicity onto that two-outcome test gives
-$E_R(\omega)\ge -h(F)-F\log_2 s-(1-F)\log_2(1-s)\ge kF-h(F)$, and $\ge 1-h(F)$ when $k=1$, $F\ge 1/2$, since the middle expression decreases in $s$ for $s\le 1/2\le F$; this
-gives (b). Pinsker's inequality, $\|\omega-\sigma\|_1^2\le(2\ln 2)D(\omega\|\sigma)$, gives (c).
+is at least $(1-q^2)\,C(N_p\rho_t)\ge c_p\,E_R(\omega)$; summing over the layers gives (a).
+For every separable $\sigma$, its overlap $s$ with the maximally entangled state satisfies
+$s\le 2^{-k}$. Monotonicity under the two-outcome test gives
+$D(\omega\|\sigma)\ge -h(F)-F\log_2 s-(1-F)\log_2(1-s)\ge kF-h(F)$.
+For $k=1$ and $F\ge1/2$ the last lower bound improves to $1-h(F)$,
+since the binary divergence decreases in $s$ for $s\le1/2\le F$.
+These bounds hold for the infimum over $\sigma$, which gives (b).
+For (c), choose among the $T$ actual decoded comparisons a layer with least
+divergence. Its divergence is at most the sum of the $T$ post-noise coherences
+divided by $T$. The preceding gain bound controls that sum.
+Applying $\|\omega-\sigma\|_1^2\le(2\ln 2)D(\omega\|\sigma)$ gives (c).
+The proofs for singular states, the binary endpoints, the trace-distance
+inequality and general channels are given on page~\pageref{proof:channel-contracts}
+and in the calculations following it.
 \end{proof}
 
 \begin{corollary}[Fresh paper at a rate]\label{spec:dephasing-rate} \kind{shown from Theorem~\ref{spec:dephasing}}
 In the setting of Theorem~\ref{spec:dephasing}(b) with $k=1$ and $F>1/2$, suppose that during the run the
 computer is also handed fresh qubits, each in the state $|0\rangle$ and each joining $A$ at a tick of the
 computer's choosing, and resets qubits of its own to $|0\rangle$; let $a$ be the number of handings and resets
-together. Then
+together. For $p\ne1/2$,
 \[
 a\ \ge\ \frac{c_p\,(1-h(F))}{(1-2p)^2}\;T\;-\;(n+1-S_0).
 \]
@@ -3246,8 +3312,10 @@ is not used again; a swap is unitary. A further qubit not yet used is in the sta
 which $D_p$ fixes, and the channel at each tick acts on it as the identity, so that channel stays unital. A
 qubit that is no longer used is left out by the final channel from $A'$ to $B$, and the noise on it does not
 change the state of the rest. So the run is a run of Theorem~\ref{spec:dephasing} on the $n+a$ qubits of $A'$
-with the same $\omega$, and (b) gives $T\le(1-2p)^2\,(n+a+1-S_0)/(c_p(1-h(F)))$, which is the claim.
+with the same $\omega$. At $p=1/2$ one layer gives a separable state, so $F>1/2$ requires $T=0$. For the remaining $p$, (b) gives $T\le(1-2p)^2\,(n+a+1-S_0)/(c_p(1-h(F)))$, which is the claim.
 \end{proof}
+
+\input{dephasing_resolvent.tex}
 
 \begin{theorem}[How much room keeping takes]\label{spec:room} \kind{shown}
 Let $F:S\to S$ and let $Z\subseteq S$ be the states holding the fixed value, with $F(x)\in Z$ for every $x$.
@@ -3530,7 +3598,9 @@ assumptions it names can hold together.
 \end{remark}
 
 %=============================================================================
-\section{Time, space and the toll}\label{spec:ch22}
+\section[Time, space and the toll (book chapter 22)]{Time, space and the toll}\label{spec:ch22}
+
+Put a penny on square one. With it there, you may place a penny on square two. Later, if you want that second penny back without a mark, square one must still be occupied. That's how the same strip can charge differently for room, time and what you throw away.
 
 \begin{definition}[The strip game]\label{spec:strip} \kind{chosen}
 Fix $S\ge1$. Squares are the positive integers; square $0$ is permanently held and counts for nothing. A
@@ -3973,6 +4043,8 @@ same for the mixing game, where it also finds a strip configuration under every 
 \texttt{ch22\_mixwall\_search.cpp} covers $S=4$. A search bounded at answer $n$ loses nothing below $n$:
 clearing the coordinates above $n$ carries plays to plays.
 \end{remark}
+
+\input{mixing_penny_table.tex}
 
 \begin{proposition}[A ceiling with marks]\label{spec:mixing-ceiling} \kind{shown}
 An answer whole on a board reached by a play of the mixing game with at most $M$ marks is at most
@@ -4508,10 +4580,13 @@ one kind.
 Theorem~\ref{spec:mixing-wall} says how far and not how soon; its rewriting makes plays longer. Count one
 tick for each query. For the machine of Remark~\ref{spec:mixing-book} with no erasure, an exhaustive search
 (\texttt{monograph/checks/ch22\_mixclock.py}) finds the fewest ticks to hold $h_N$ alone equal to
-$T_{\min}(N,S,0)$ of the strip game for $S=2,3,4$ and every $N\le2^S-1$. This is not proved. If registers
+$T_{\min}(N,S,0)$ of the strip game for $S=2,3,4$ and every $N\le2^S-1$. Coq checks the exact first-arrival times for every answer when $S=2,3$ and through $N=10$ when $S=4$ (\texttt{ch22\_mixexact.v}). For the last five four-register answers a distance certificate checked by the verifier extracted from Coq gives the lower bounds, and Coq checks the attaining plays. At five registers the minima agree through $N=28$. At $N=29,30,31$ mixing takes $89,97,105$ ticks and pennies take $91,99,109$. Section~\ref{sec:five-mix-clock} proves the reduction to two bits per register, gives the finite distance calculation and exhibits the first faster play. If registers
 may be added into one another at no cost, the same search finds fewer ticks past $N=S(S+1)/2$: $12$ against
 $13$ for $S=3$, $N=7$.
 \end{remark}
+
+\input{plain_clock_bound.tex}
+\input{five_register_clock.tex}
 
 \begin{proposition}[Turing's pace]\label{spec:pace} \kind{shown}
 Every play that reaches $N$ has at least $N$ placements and at least $N-S$ removals, so $T\ge 2N-S$. A play
@@ -4859,7 +4934,7 @@ chapter proves (c) in Coq for every $n$, with the $n!$ orders built and counted,
 butterfly over $\Z$ is one-to-one and that the wrapping butterfly sends two pairs to one. The count in (b)
 is proved in Coq as well, in \texttt{monograph/checks/ch22\_transform.v}, for every $n=2^d$ and every
 $2^k\ge n$, by another road than the one above: with $K(d,j)$ the number of inputs on $2^d$ registers that
-the transform sends to zero modulo $2^j$, $K(d+1,j)=2^{2^d}K(d,j)K(d,j-1)$. It runs (a) for
+the transform sends to zero modulo $2^j$, $K(d+1,j)=2^{2^d}K(d,j)K(d,j-1)$. For the eight-point graph it also checks the four- and ten-penny plays and the matching room floors, and proves that the twelve in-place butterflies preserve distinct residue vectors. It runs (a) for
 $n=4,8,16$ against the definition of the transform, counts (b) for $n\le8$, and runs networks of five and six
 comparators on every order of four keys and of nineteen and twenty-four on every order of eight.
 \end{remark}
@@ -4922,7 +4997,7 @@ $i+j=n-1$ are its row 0, which may be placed and lifted at any time in $\Pi_{n-1
 \end{proof}
 
 \begin{theorem}[The room a tree and a table take]\label{spec:wide-room}
-\kind{shown, and the floor for the tree in (i) machine-checked; the floors in (i) are Cook's and the
+\kind{shown, with the floors and the exact-time plays of (i) and (ii) machine-checked; the floors in (i) are Cook's and the
 classical one for trees, and (iii) is cited}
 Let $h\ge1$ and $n\ge2$, and write $N$ for the number of nodes of the graph in hand.
 \begin{enumerate}
@@ -4984,7 +5059,7 @@ and the value in (iii).
 \end{proof}
 
 \begin{theorem}[A tree in its least room, without a mark, in about $3^h$ ticks]\label{spec:tree-poly}
-\kind{shown, and machine-checked for $h\le133$ with the constant 4; the play is Chan, Lauria, Nordstr\"om
+\kind{shown; Coq checks the bound $3.29\cdot3^h$ through height 133 and the quadratic bound at every height; the play is Chan, Lauria, Nordstr\"om
 and Vinyals's (their Lemma 5.5) and the count is done here; that the room is the least is cited}
 Let $g$ be as in Theorem~\ref{spec:wide-room}(iii), $\Delta(0)=1$ and $\Delta(h)=g^{-1}(h)$ for $h\ge1$.
 Let $s(1)=1$ and $s(n)=2s(2^{q-1})+s(n-2^{q-1})$ for $2^{q-1}<n\le2^q$, $q\ge1$. Let $t(0)=1$ and for
@@ -5098,7 +5173,7 @@ move for heights up to 9 and referees every move, and evaluates the recursion an
 \end{remark}
 
 \begin{proposition}[What the last penny costs]\label{spec:last-penny}
-\kind{shown; (i) rests on a search of the tree of height five}
+\kind{shown; Coq checks the all-height lower bound and constructions through height 133}
 For $h\ge1$ let $\mu(h)$ be the fewest marks of a play that puts a penny on the root of $T_h$ with $h+2$
 pennies, and $\pi(h)$ the fewest marks of a play that leaves the root of $T_h$ alone with $h+3$.
 \begin{enumerate}
@@ -5107,15 +5182,17 @@ pennies, and $\pi(h)$ the fewest marks of a play that leaves the root of $T_h$ a
 every $h\ge6$.
 \item[(iii)] $\pi(h)=1$ for $6\le h\le132$.
 \item[(iv)] $\mu(h)=h-5$ for $6\le h\le35$.
-\item[(v)] $h-5\le\mu(h)\le h-5+\lceil(h-35)/8\rceil$ for $36\le h\le133$.
+\item[(v)] $\mu(h)=h-4$ for $36\le h\le66$. At every $h\ge36$, $\mu(h)\ge h-4$. At every $h\ge67$, $\mu(h)\ge h-3$. For $67\le h\le133$, $\mu(h)=h-3$.
 \end{enumerate}
 \end{proposition}
 
 \begin{proof}
 As in the last proof, the moves a play makes inside the subtree below a node are a play of that subtree,
-each of the kind it had, and a play without marks runs backwards. Let $\mu_s(h)$ be the fewest marks of a
+each of the kind it had, and a play without marks runs backwards. For this restriction, filter each board and the move list to the branch. Every working predecessor of a retained node is retained, except sources which are free. Placement and the two kinds of lift thus preserve their legality and cost, and removing an outside move leaves the filtered board unchanged. Induction on the list proves the restricted play is legal and spends exactly the retained marks. The counts on disjoint branches sum to at most the full mark count. The filtered play can be replayed at any smaller budget with a free slot at each retained placement, by the same induction. For $k$ pennies held outside a branch at each of its placements, the filtered board has at least $k$ fewer pennies at those instants, so the restricted trace fits with room reduced by $k$. To locate a last empty branch in a finite play ending with both branches occupied, test both branches on each board and take the last failure. It exists when both branches start empty. The next move crosses the cut, every board after it passes the test, and splitting the trace into prefix, crossing move and suffix preserves the sum of their actual charges. Let $\mu_s(h)$ be the fewest marks of a
 play with $h+2$ pennies that comes to a board with a penny on the root and at most $h+1$ pennies down; then
 $\mu(h)\le\mu_s(h)$.
+
+At height five the triangle also has a checked time bound. A potential on boards with seven pennies starts at 45 and is zero on every board holding the root. A free move reduces it by at most one and a marked lift by at most five. Coq checks these inequalities on the decision diagram in \texttt{ch22\_toll.v}. Hence $T+4M\ge45$. Together with $T\ge35$ and the checked plays, the minima for one, two and three marks are 41, 37 and 35 ticks.
 
 \emph{(a) For $h\ge3$, $\mu(h)\ge\mu_s(h-1)+\min\bigl(\pi(h-1),\mu_s(h-2)\bigr)$.} Take a play with $h+2$
 pennies and let $t_0$ be the first moment its root is placed, so the board just before holds both children
@@ -5145,8 +5222,8 @@ $\pi(n)\ge1$.
 reach the root of the right with $h+1$, ending with at most $h$ there; the board holds at most $h+1$, and
 the root goes on.
 
-\emph{(i).} With $h+2$ pennies and no marks the search finds a play for $h\le4$ and none for $h=5$, as
-Theorem~\ref{spec:wide-room}(iii) says, and the play of (iv) below does $h=5$ with one mark.
+\emph{(i).} With $h+2$ pennies and no marks the search finds a play for $h\le4$. For $h=5$ Coq checks that the boards of the triangle reachable with seven pennies and no marks exclude its root, by checking an invariant under every legal move. The tree folds onto this triangle, so its root is unreachable too, as
+Theorem~\ref{spec:wide-room}(iii) says, and the play of (iv) below does $h=5$ with one mark. At height six a second checked triangle invariant rules out zero marks with eight pennies, and a checked one-mark tree play attains the bound.
 
 \emph{(ii).} By (a), $\mu(h)\ge\mu_s(h-1)\ge\mu(h-1)$. So $\mu(h)\ge1$ for $h\ge5$, hence $\pi(n)\ge1$ for
 $n\ge6$ by (b), hence $\mu(h)\ge\mu_s(h-1)+1\ge\mu(h-1)+1$ for $h\ge7$ by (a).
@@ -5166,7 +5243,7 @@ subtree with 6, the right reached with 5 and a slot to spare, the root, the mark
 $x_5,\dots,x_h$ is a chain of $h-4$ nodes resting on $x_4$ with the $y_j$ held, and 5 pennies are left for
 it. For $h\le35$ that is at most 31 nodes and the chain is climbed without a mark, for $h-5$ marks in all.
 For longer chains climb it as a strip with 5 pennies and marks: by Theorem~\ref{spec:wall} $M$ marks reach
-its square $31+8M$, and a lift that costs nothing on the strip costs nothing here.
+its square $31+8M$, and a lift that costs nothing on the strip costs nothing here. For the matching lower bound at height 36 and the sharper constructions of (v), see the reduction and finite invariant in Section~\ref{last-penny-construction}.
 \end{proof}
 
 \begin{remark}\label{spec:last-penny-reading}
@@ -5176,9 +5253,11 @@ pennies and one mark can come to was listed, and the root goes on from none of t
 with 8 pennies; and $\pi(6)=1$. They also found a play that leaves the root of $T_6$ alone with 8 pennies
 and three marks, which, put at $x_6$ under a chain climbed with 7 pennies, gives $\mu(h)\le h-3$ up to
 $h=133$. The check beside the chapter writes the play of (iii) out move by move for heights 6 to 9 and the play
-of (iv) for heights 5 to 10 and counts their marks, and adds up the room of the play of (iv) part by part for every height to 35.
-Between $h-5$ and these ceilings the exact count past height 35 is not settled here.
+of (iv) for heights 5 to 10 and counts their marks, and Coq constructs legal plays for (iii) throughout its stated range and for the constructions of (iv) and (v) through height 43. The released foot gives the stronger ceiling $h-4$ through height 51, and the explicit height-six foot gives $h-3$ through height 133. Both constructions are checked in Coq; see the complete plays in Section~\ref{last-penny-construction}.
+The stem certificate excludes the lower floor at height 36. Releasing the side input of the held checkpoint attains the lower bound through 66. The fixed checkpoint and the two retained foot pennies force the second jump at height 67. The height-six foot attains the new price through 133.
 \end{remark}
+
+\input{tree_room.tex}
 
 \begin{proposition}[The wall at the fastest pace, on a tree]\label{spec:tree-pace} \kind{shown}
 A play on $T_h$ that places every node once, never has more than $S$ pennies down and spends $M$ marks has
@@ -5215,6 +5294,7 @@ $q=1$ and at most $S-\max(1,q-1-M)$ for $q\ge2$. Clumps are not empty, so adding
 \end{proof}
 
 \begin{remark}\label{spec:tree-pace-reading}
+
 This is the count of Theorem~\ref{spec:pacewall}, the strip's wall at Turing's pace, and there it is
 reached. The proposition is proved in Coq, by the clumps, in \texttt{monograph/checks/ch22\_toll.v}. On a tree it is a floor only, because a clump is a piece of the tree and cannot be any size.
 Write $F(h,S)$ for the fewest marks at $2N-S$ ticks. Searches of the whole game run while writing give
@@ -5250,8 +5330,12 @@ Theorem~\ref{spec:wide-room}(i) for the tree $T_h$ at every height, there by kee
 every board a play with $h+1$ pennies can reach: either some path from the root down to a leaf holds no
 penny, or the board is full and lifting any one penny opens such a path. No formula is offered here for the fewest
 ticks between the two floors; with no marks and the least room Theorem~\ref{spec:tree-poly} puts it
-between $2N-1$ and about $1.1\,N^{\log_23}$.
+between $2N-1$ and $1.1\,(N+1)^{\log_23}$ through height 133; the upper bound $N^2$ holds at every height.
 \end{remark}
+
+\input{tree_swaps.tex}
+\input{tree_times.tex}
+\input{tree_pace.tex}
 
 \begin{proposition}[The butterfly in rounded arithmetic]\label{spec:rounding} \kind{shown}
 Let $\mathrm{fl}$ round to $p\ge3$ leading binary digits, ties to the even neighbour, and let
@@ -5343,7 +5427,10 @@ Proposition~\ref{spec:wide} gives the count instead: nothing for the transform i
 $\log_2n!$ bits for a sorter.
 \end{remark}
 
-\section{What's shown, what's chosen, what's argued}\label{spec:ch23}
+
+\section[What's shown, what's chosen, what's argued (book chapter 23)]{What's shown, what's chosen, what's argued}\label{spec:ch23}
+
+A clock charges every move. Give it to someone who wants a receipt for each time a box was raised. It can never undercharge for the raises. Can it tell the reader how many there were?
 
 \begin{proposition}[A clock passes the floor and fails the ceiling]\label{spec:clock} \kind{shown}
 (a) On any machine, the price list $\cost\equiv1$ obeys the toll for every reading.
@@ -5429,15 +5516,14 @@ lost, which asks every step to be one-to-one; on countably infinitely many, a on
 exactly when it is also onto. On a continuum the two are independent (Remark~\ref{spec:continuum}).
 \end{thesis}
 
-\begin{remark}[On a continuum]\label{spec:continuum} \kind{shown; the dome's flow argued by hand and tested by simulation}
+\begin{remark}[On a continuum]\label{spec:continuum} \kind{proved on the page, with the motion checked in Coq and planar area preservation checked in Lean}
 On $\mathbb R$ with Lebesgue measure, $x\mapsto x/2$ is one-to-one and onto and sends a set of measure $m$ to one of measure
 $m/2$; on $[0,1)$, $x\mapsto 2x \bmod 1$ keeps Lebesgue measure and is two-to-one; and a map equal to the identity off
 one point can merge two points and keep the measure. For Norton's dome on a line through the top, $\ddot q=\operatorname{sgn}(q)|q|^{1/2}$,
 with $H=\tfrac12p^2-\tfrac23|q|^{3/2}$: a motion reaches or leaves $q=0$ at rest only if $H=0$, a set of Lebesgue measure zero
 made of four curves and the origin; off it every state has exactly one motion for all time, the flow is one-to-one and keeps
-Lebesgue measure (the field has divergence zero and is Lipschitz away from $H=0$); on it Newton's law fixes no single next
-state, and any choice of one merges states, for example two states at equal distance on opposite sides moving up with
-$H=0$, which reach the top together at rest after time $2\sqrt3\,|q|^{1/4}$.
+Lebesgue measure by the energy and time coordinates of Section~\ref{dome-crossing-proof}. At the resting top Newton's law admits several continuations. Two states at equal distance on opposite sides moving up with
+$H=0$, reach the top together at rest after time $2\sqrt3\,|q|^{1/4}$.
 \end{remark}
 
 \begin{proposition}[Room outside a merge, where nothing is lost]\label{spec:outside-room} \kind{shown}
@@ -5609,22 +5695,18 @@ $s_0\rightsquigarrow t$ and $t\not\rightsquigarrow s_0$. With $\cost\equiv0$ and
 \end{theorem}
 
 \begin{proof}
-(a) If $\step(s,i)\rightsquigarrow t$ then $s\rightsquigarrow t$, so $t$ and $\step(s,i)$ both answer as
-$s$ does. (b) Forward, both agree with $s$; back, take $u=s$. (c) If $t\rightsquigarrow s$ and $Q\in K(t)$,
-every $u$ with $s\rightsquigarrow u$ has $t\rightsquigarrow u$, so $u$ and $s$ both answer as $t$ does, and
-$Q\in K(s)$. Conversely let $Q=\{z: t\rightsquigarrow z\}$. Every $z$ with $t\rightsquigarrow z$ is in $Q$,
-so $Q\in K(t)$; if $K(t)\subseteq K(s)$ then $Q\in K(s)$, and since $s\rightsquigarrow t$ and $t\in Q$ this
-gives $s\in Q$, which is $t\rightsquigarrow s$. For the second half, if $Q$ is open at $s$ and kept at $t$
-and $t\rightsquigarrow s$, the first half puts $Q$ in $K(s)$, a contradiction; and if
-$t\not\rightsquigarrow s$, the question $\{z: z\rightsquigarrow s\}$ holds at $s$ and fails at $t$, so it
-is open at $s$, and it fails at every $z$ with $t\rightsquigarrow z$, so it is kept at $t$. The last
-sentence is the case $t=\step(s,i)$. (d) Clause (i) along a run gives $\rd(s)\le\rd(t)$ whenever
-$s\rightsquigarrow t$; so $t\rightsquigarrow s$ would give $\rd(t)\le\rd(s)$. If $a\le\rd(s)$ and
-$s\rightsquigarrow z$ then $a\le\rd(s)\le\rd(z)$. (e) Clause (i) is (a). By (c),
-$K(\step(s,i))\not\subseteq K(s)$ exactly when $\step(s,i)\not\rightsquigarrow s$, which turns clauses (ii)
-and (iii) into the two conditions stated. With $\cost\equiv0$ the toll would give
-$\step(s,i)\rightsquigarrow s$ for every $s$ and $i$, hence $t\rightsquigarrow s_0$ for every $t$ with
-$s_0\rightsquigarrow t$ by induction along the run, against the choice of $s_0$.
+Draw the run from $s$ to $t$. From $t$ you can carry on along any legal path. Every place you could then see was already somewhere you could reach from $s$, by taking the drawn run first.
+
+\emph{(a) and (b).} A question kept at $s$ has the same answer everywhere you can reach from $s$. The first step can only take possible futures off that list. The question therefore stays kept. Any two looks from $s$ on agree. Conversely, if any two looks agree, take the first look right now at $s$. Every later one agrees with it. That's the definition of kept.
+
+\emph{(c).} Can you walk back from $t$ to $s$? If you can, the two places have exactly the same futures. A question kept at either is kept at both.
+
+If you can't, put a pencil ring round every place from which you can get back to $s$. State $s$ is inside its own ring by the empty walk. State $t$ is outside. Could any future of $t$ lie inside? Walk there, then back to $s$, and you'd have a way back from $t$. So the question \emph{Am I inside the ring?} is open at $s$ and permanently no at $t$. This gives an actual member of $K(t)$ missing from $K(s)$. Taking $t=\step(s,i)$ gives the one-step assertion.
+
+\emph{(d).} If the reading never goes down, following the run gives $\rd(s)\le\rd(t)$. A return walk would also give $\rd(t)\le\rd(s)$, which a strict raise rules out. Once $a\le\rd(s)$, every later $z$ still has $a\le\rd(s)\le\rd(z)$. That particular question stays yes.
+
+\emph{(e).} Read the set $K(s)$ itself. Part (a) keeps everything already there. Part (c) tells you exactly when one move adds something, namely when you can't walk back from its landing place. Charging all such moves meets the toll. A run from an allowed start with no way back supplies the required actual rise, and any actual rise supplies such a run. Price every move at zero and that same run still rises, but its raising move goes unpaid.
+
 \end{proof}
 
 \begin{theorem}[One rule: the late look]\label{spec:late-look} \kind{shown}
@@ -5722,6 +5804,8 @@ with whoever keeps the reply has. A one-to-one machine on infinitely many states
 repeating a state (Proposition~\ref{spec:keeping-run}).
 \end{remark}
 
+\input{permitted_readings.tex}
+
 \begin{remark}[Whose the pieces are]\label{spec:computes-credits} \kind{cited}
 A question kept from a state on is Chandy and Lamport's stable property, taken at the state where it
 becomes fixed either way. The relation $s\rightsquigarrow t$ with $t\rightsquigarrow s$ sorts the states into the
@@ -5743,7 +5827,7 @@ never comes back;
 \item every reading that never goes back rises only on such a run and is made of kept questions, and the
 machine read through what is kept is a Thiele machine exactly when the moves with no way back are priced
 and some run from a start has no way back;
-\item with every price set to zero it meets every clause of Definition~\ref{def:thiele} but the toll;
+\item if some run from a designated start has no way back, setting every price to zero preserves the kept reading and its reachable rise, and the move that raises it fails the toll;
 \item on finitely many states with no two arrows meeting, no run computes anything, and a move that
 settles anything lands two states on one;
 \item every machine with a run that leaves its start is what remains of a Thiele machine when its box is
@@ -5756,6 +5840,7 @@ covered and every price is set to zero.
 (e). (c) Theorem~\ref{spec:settles}(e). (d) Theorem~\ref{spec:late-look}(c), (d). (e)
 Theorem~\ref{spec:blindfold}.
 \end{proof}
+
 
 \argued{sec:shown-chosen}
 

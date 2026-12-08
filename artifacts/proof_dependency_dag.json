@@ -4,13 +4,13 @@
       "coq",
       "minimal"
     ],
-    "nodeCount": 3323,
-    "edgeCount": 17580,
+    "nodeCount": 3325,
+    "edgeCount": 17604,
     "note": "Edges are symbol-reference dependencies inferred from theorem statements and proof bodies.",
     "buildStats": {
-      "ambiguous_token_hits": 1371,
-      "self_token_hits_skipped": 3323,
-      "multi_target_token_edges": 3848
+      "ambiguous_token_hits": 1373,
+      "self_token_hits_skipped": 3325,
+      "multi_target_token_edges": 3858
     }
   },
   "nodes": [
@@ -2612,60 +2612,74 @@
       "line": 136
     },
     {
-      "id": "coq/kernel/foundation/AxWindow.v:188:definition:ax_shadowed",
+      "id": "coq/kernel/foundation/AxWindow.v:186:definition:ax_observed_raise",
+      "name": "ax_observed_raise",
+      "kind": "Definition",
+      "file": "coq/kernel/foundation/AxWindow.v",
+      "line": 186
+    },
+    {
+      "id": "coq/kernel/foundation/AxWindow.v:189:theorem:ax_exact_under_observed_raise_decision",
+      "name": "ax_exact_under_observed_raise_decision",
+      "kind": "Theorem",
+      "file": "coq/kernel/foundation/AxWindow.v",
+      "line": 189
+    },
+    {
+      "id": "coq/kernel/foundation/AxWindow.v:207:definition:ax_shadowed",
       "name": "ax_shadowed",
       "kind": "Definition",
       "file": "coq/kernel/foundation/AxWindow.v",
-      "line": 188
+      "line": 207
     },
     {
-      "id": "coq/kernel/foundation/AxWindow.v:192:fixpoint:ax_shadowed_count",
+      "id": "coq/kernel/foundation/AxWindow.v:211:fixpoint:ax_shadowed_count",
       "name": "ax_shadowed_count",
       "kind": "Fixpoint",
       "file": "coq/kernel/foundation/AxWindow.v",
-      "line": 192
+      "line": 211
     },
     {
-      "id": "coq/kernel/foundation/AxWindow.v:204:theorem:ax_overcharge_lower",
+      "id": "coq/kernel/foundation/AxWindow.v:223:theorem:ax_overcharge_lower",
       "name": "ax_overcharge_lower",
       "kind": "Theorem",
       "file": "coq/kernel/foundation/AxWindow.v",
-      "line": 204
+      "line": 223
     },
     {
-      "id": "coq/kernel/foundation/AxWindow.v:225:theorem:ax_overcharge_tight",
+      "id": "coq/kernel/foundation/AxWindow.v:244:theorem:ax_overcharge_tight",
       "name": "ax_overcharge_tight",
       "kind": "Theorem",
       "file": "coq/kernel/foundation/AxWindow.v",
-      "line": 225
+      "line": 244
     },
     {
-      "id": "coq/kernel/foundation/AxWindow.v:269:definition:parity_sys",
+      "id": "coq/kernel/foundation/AxWindow.v:288:definition:parity_sys",
       "name": "parity_sys",
       "kind": "Definition",
       "file": "coq/kernel/foundation/AxWindow.v",
-      "line": 269
+      "line": 288
     },
     {
-      "id": "coq/kernel/foundation/AxWindow.v:273:theorem:ax_exact_without_position",
+      "id": "coq/kernel/foundation/AxWindow.v:292:theorem:ax_exact_without_position",
       "name": "ax_exact_without_position",
       "kind": "Theorem",
       "file": "coq/kernel/foundation/AxWindow.v",
-      "line": 273
+      "line": 292
     },
     {
-      "id": "coq/kernel/foundation/AxWindow.v:319:theorem:ax_threshold_window_blind",
+      "id": "coq/kernel/foundation/AxWindow.v:338:theorem:ax_threshold_window_blind",
       "name": "ax_threshold_window_blind",
       "kind": "Theorem",
       "file": "coq/kernel/foundation/AxWindow.v",
-      "line": 319
+      "line": 338
     },
     {
-      "id": "coq/kernel/foundation/AxWindow.v:334:theorem:two_point_shadow_cannot_price_exactly",
+      "id": "coq/kernel/foundation/AxWindow.v:353:theorem:two_point_shadow_cannot_price_exactly",
       "name": "two_point_shadow_cannot_price_exactly",
       "kind": "Theorem",
       "file": "coq/kernel/foundation/AxWindow.v",
-      "line": 334
+      "line": 353
     },
     {
       "id": "coq/kernel/foundation/CrossBaseGranularity.v:7:theorem:weak_base_equiv_refl_holds",
@@ -39590,9 +39604,201 @@
       "toFile": "minimal/Task.v"
     },
     {
+      "from": "ax_observed_raise",
+      "to": "step",
+      "fromId": "coq/kernel/foundation/AxWindow.v:186:definition:ax_observed_raise",
+      "toId": "coq/audit/PricingBoundary.v:9:definition:step",
+      "fromFile": "coq/kernel/foundation/AxWindow.v",
+      "toFile": "coq/audit/PricingBoundary.v"
+    },
+    {
+      "from": "ax_observed_raise",
+      "to": "step",
+      "fromId": "coq/kernel/foundation/AxWindow.v:186:definition:ax_observed_raise",
+      "toId": "coq/audit/ValuationBoundary.v:9:definition:step",
+      "fromFile": "coq/kernel/foundation/AxWindow.v",
+      "toFile": "coq/audit/ValuationBoundary.v"
+    },
+    {
+      "from": "ax_observed_raise",
+      "to": "ax_exits",
+      "fromId": "coq/kernel/foundation/AxWindow.v:186:definition:ax_observed_raise",
+      "toId": "coq/kernel/foundation/AxCore.v:133:definition:ax_exits",
+      "fromFile": "coq/kernel/foundation/AxWindow.v",
+      "toFile": "coq/kernel/foundation/AxCore.v"
+    },
+    {
+      "from": "ax_observed_raise",
+      "to": "step",
+      "fromId": "coq/kernel/foundation/AxWindow.v:186:definition:ax_observed_raise",
+      "toId": "coq/kernel/foundation/LRecursion.v:105:inductive:step",
+      "fromFile": "coq/kernel/foundation/AxWindow.v",
+      "toFile": "coq/kernel/foundation/LRecursion.v"
+    },
+    {
+      "from": "ax_observed_raise",
+      "to": "a",
+      "fromId": "coq/kernel/foundation/AxWindow.v:186:definition:ax_observed_raise",
+      "toId": "coq/kernel/reductions/RFC9162Merkle.v:51:definition:a",
+      "fromFile": "coq/kernel/foundation/AxWindow.v",
+      "toFile": "coq/kernel/reductions/RFC9162Merkle.v"
+    },
+    {
+      "from": "ax_observed_raise",
+      "to": "b",
+      "fromId": "coq/kernel/foundation/AxWindow.v:186:definition:ax_observed_raise",
+      "toId": "coq/kernel/reductions/RFC9162Merkle.v:52:definition:b",
+      "fromFile": "coq/kernel/foundation/AxWindow.v",
+      "toFile": "coq/kernel/reductions/RFC9162Merkle.v"
+    },
+    {
+      "from": "ax_observed_raise",
+      "to": "i",
+      "fromId": "coq/kernel/foundation/AxWindow.v:186:definition:ax_observed_raise",
+      "toId": "coq/kernel/reductions/RFC9162Merkle.v:60:definition:i",
+      "fromFile": "coq/kernel/foundation/AxWindow.v",
+      "toFile": "coq/kernel/reductions/RFC9162Merkle.v"
+    },
+    {
+      "from": "ax_observed_raise",
+      "to": "step",
+      "fromId": "coq/kernel/foundation/AxWindow.v:186:definition:ax_observed_raise",
+      "toId": "minimal/EditionCapacity.v:14:definition:step",
+      "fromFile": "coq/kernel/foundation/AxWindow.v",
+      "toFile": "minimal/EditionCapacity.v"
+    },
+    {
+      "from": "ax_observed_raise",
+      "to": "step",
+      "fromId": "coq/kernel/foundation/AxWindow.v:186:definition:ax_observed_raise",
+      "toId": "minimal/Monitor.v:11:definition:step",
+      "fromFile": "coq/kernel/foundation/AxWindow.v",
+      "toFile": "minimal/Monitor.v"
+    },
+    {
+      "from": "ax_observed_raise",
+      "to": "step",
+      "fromId": "coq/kernel/foundation/AxWindow.v:186:definition:ax_observed_raise",
+      "toId": "minimal/MuCore.v:103:definition:step",
+      "fromFile": "coq/kernel/foundation/AxWindow.v",
+      "toFile": "minimal/MuCore.v"
+    },
+    {
+      "from": "ax_observed_raise",
+      "to": "step",
+      "fromId": "coq/kernel/foundation/AxWindow.v:186:definition:ax_observed_raise",
+      "toId": "minimal/SharpHost.v:37:definition:step",
+      "fromFile": "coq/kernel/foundation/AxWindow.v",
+      "toFile": "minimal/SharpHost.v"
+    },
+    {
+      "from": "ax_observed_raise",
+      "to": "step",
+      "fromId": "coq/kernel/foundation/AxWindow.v:186:definition:ax_observed_raise",
+      "toId": "minimal/Task.v:30:definition:step",
+      "fromFile": "coq/kernel/foundation/AxWindow.v",
+      "toFile": "minimal/Task.v"
+    },
+    {
+      "from": "ax_exact_under_observed_raise_decision",
+      "to": "price",
+      "fromId": "coq/kernel/foundation/AxWindow.v:189:theorem:ax_exact_under_observed_raise_decision",
+      "toId": "coq/audit/ValuationBoundary.v:13:definition:price",
+      "fromFile": "coq/kernel/foundation/AxWindow.v",
+      "toFile": "coq/audit/ValuationBoundary.v"
+    },
+    {
+      "from": "ax_exact_under_observed_raise_decision",
+      "to": "ax_observed_raise",
+      "fromId": "coq/kernel/foundation/AxWindow.v:189:theorem:ax_exact_under_observed_raise_decision",
+      "toId": "coq/kernel/foundation/AxWindow.v:186:definition:ax_observed_raise",
+      "fromFile": "coq/kernel/foundation/AxWindow.v",
+      "toFile": "coq/kernel/foundation/AxWindow.v"
+    },
+    {
+      "from": "ax_exact_under_observed_raise_decision",
+      "to": "ax_shadow_cost",
+      "fromId": "coq/kernel/foundation/AxWindow.v:189:theorem:ax_exact_under_observed_raise_decision",
+      "toId": "coq/kernel/foundation/AxWindow.v:59:definition:ax_shadow_cost",
+      "fromFile": "coq/kernel/foundation/AxWindow.v",
+      "toFile": "coq/kernel/foundation/AxWindow.v"
+    },
+    {
+      "from": "ax_exact_under_observed_raise_decision",
+      "to": "ax_meets_floor",
+      "fromId": "coq/kernel/foundation/AxWindow.v:189:theorem:ax_exact_under_observed_raise_decision",
+      "toId": "coq/kernel/foundation/AxWindow.v:62:definition:ax_meets_floor",
+      "fromFile": "coq/kernel/foundation/AxWindow.v",
+      "toFile": "coq/kernel/foundation/AxWindow.v"
+    },
+    {
+      "from": "ax_exact_under_observed_raise_decision",
+      "to": "ax_never_overcharges",
+      "fromId": "coq/kernel/foundation/AxWindow.v:189:theorem:ax_exact_under_observed_raise_decision",
+      "toId": "coq/kernel/foundation/AxWindow.v:65:definition:ax_never_overcharges",
+      "fromFile": "coq/kernel/foundation/AxWindow.v",
+      "toFile": "coq/kernel/foundation/AxWindow.v"
+    },
+    {
+      "from": "ax_exact_under_observed_raise_decision",
+      "to": "ax_window_collision",
+      "fromId": "coq/kernel/foundation/AxWindow.v:189:theorem:ax_exact_under_observed_raise_decision",
+      "toId": "coq/kernel/foundation/AxWindow.v:68:definition:ax_window_collision",
+      "fromFile": "coq/kernel/foundation/AxWindow.v",
+      "toFile": "coq/kernel/foundation/AxWindow.v"
+    },
+    {
+      "from": "ax_exact_under_observed_raise_decision",
+      "to": "a",
+      "fromId": "coq/kernel/foundation/AxWindow.v:189:theorem:ax_exact_under_observed_raise_decision",
+      "toId": "coq/kernel/reductions/RFC9162Merkle.v:51:definition:a",
+      "fromFile": "coq/kernel/foundation/AxWindow.v",
+      "toFile": "coq/kernel/reductions/RFC9162Merkle.v"
+    },
+    {
+      "from": "ax_exact_under_observed_raise_decision",
+      "to": "b",
+      "fromId": "coq/kernel/foundation/AxWindow.v:189:theorem:ax_exact_under_observed_raise_decision",
+      "toId": "coq/kernel/reductions/RFC9162Merkle.v:52:definition:b",
+      "fromFile": "coq/kernel/foundation/AxWindow.v",
+      "toFile": "coq/kernel/reductions/RFC9162Merkle.v"
+    },
+    {
+      "from": "ax_exact_under_observed_raise_decision",
+      "to": "j",
+      "fromId": "coq/kernel/foundation/AxWindow.v:189:theorem:ax_exact_under_observed_raise_decision",
+      "toId": "coq/kernel/reductions/RFC9162Merkle.v:57:definition:j",
+      "fromFile": "coq/kernel/foundation/AxWindow.v",
+      "toFile": "coq/kernel/reductions/RFC9162Merkle.v"
+    },
+    {
+      "from": "ax_exact_under_observed_raise_decision",
+      "to": "i",
+      "fromId": "coq/kernel/foundation/AxWindow.v:189:theorem:ax_exact_under_observed_raise_decision",
+      "toId": "coq/kernel/reductions/RFC9162Merkle.v:60:definition:i",
+      "fromFile": "coq/kernel/foundation/AxWindow.v",
+      "toFile": "coq/kernel/reductions/RFC9162Merkle.v"
+    },
+    {
+      "from": "ax_exact_under_observed_raise_decision",
+      "to": "H",
+      "fromId": "coq/kernel/foundation/AxWindow.v:189:theorem:ax_exact_under_observed_raise_decision",
+      "toId": "minimal/GibbsGap.v:100:definition:H",
+      "fromFile": "coq/kernel/foundation/AxWindow.v",
+      "toFile": "minimal/GibbsGap.v"
+    },
+    {
+      "from": "ax_exact_under_observed_raise_decision",
+      "to": "price",
+      "fromId": "coq/kernel/foundation/AxWindow.v:189:theorem:ax_exact_under_observed_raise_decision",
+      "toId": "minimal/SlicedEstablishment.v:42:definition:price",
+      "fromFile": "coq/kernel/foundation/AxWindow.v",
+      "toFile": "minimal/SlicedEstablishment.v"
+    },
+    {
       "from": "ax_shadowed",
       "to": "step",
-      "fromId": "coq/kernel/foundation/AxWindow.v:188:definition:ax_shadowed",
+      "fromId": "coq/kernel/foundation/AxWindow.v:207:definition:ax_shadowed",
       "toId": "coq/audit/PricingBoundary.v:9:definition:step",
       "fromFile": "coq/kernel/foundation/AxWindow.v",
       "toFile": "coq/audit/PricingBoundary.v"
@@ -39600,7 +39806,7 @@
     {
       "from": "ax_shadowed",
       "to": "step",
-      "fromId": "coq/kernel/foundation/AxWindow.v:188:definition:ax_shadowed",
+      "fromId": "coq/kernel/foundation/AxWindow.v:207:definition:ax_shadowed",
       "toId": "coq/audit/ValuationBoundary.v:9:definition:step",
       "fromFile": "coq/kernel/foundation/AxWindow.v",
       "toFile": "coq/audit/ValuationBoundary.v"
@@ -39608,7 +39814,7 @@
     {
       "from": "ax_shadowed",
       "to": "ax_exits",
-      "fromId": "coq/kernel/foundation/AxWindow.v:188:definition:ax_shadowed",
+      "fromId": "coq/kernel/foundation/AxWindow.v:207:definition:ax_shadowed",
       "toId": "coq/kernel/foundation/AxCore.v:133:definition:ax_exits",
       "fromFile": "coq/kernel/foundation/AxWindow.v",
       "toFile": "coq/kernel/foundation/AxCore.v"
@@ -39616,7 +39822,7 @@
     {
       "from": "ax_shadowed",
       "to": "step",
-      "fromId": "coq/kernel/foundation/AxWindow.v:188:definition:ax_shadowed",
+      "fromId": "coq/kernel/foundation/AxWindow.v:207:definition:ax_shadowed",
       "toId": "coq/kernel/foundation/LRecursion.v:105:inductive:step",
       "fromFile": "coq/kernel/foundation/AxWindow.v",
       "toFile": "coq/kernel/foundation/LRecursion.v"
@@ -39624,7 +39830,7 @@
     {
       "from": "ax_shadowed",
       "to": "i",
-      "fromId": "coq/kernel/foundation/AxWindow.v:188:definition:ax_shadowed",
+      "fromId": "coq/kernel/foundation/AxWindow.v:207:definition:ax_shadowed",
       "toId": "coq/kernel/reductions/RFC9162Merkle.v:60:definition:i",
       "fromFile": "coq/kernel/foundation/AxWindow.v",
       "toFile": "coq/kernel/reductions/RFC9162Merkle.v"
@@ -39632,7 +39838,7 @@
     {
       "from": "ax_shadowed",
       "to": "step",
-      "fromId": "coq/kernel/foundation/AxWindow.v:188:definition:ax_shadowed",
+      "fromId": "coq/kernel/foundation/AxWindow.v:207:definition:ax_shadowed",
       "toId": "minimal/EditionCapacity.v:14:definition:step",
       "fromFile": "coq/kernel/foundation/AxWindow.v",
       "toFile": "minimal/EditionCapacity.v"
@@ -39640,7 +39846,7 @@
     {
       "from": "ax_shadowed",
       "to": "step",
-      "fromId": "coq/kernel/foundation/AxWindow.v:188:definition:ax_shadowed",
+      "fromId": "coq/kernel/foundation/AxWindow.v:207:definition:ax_shadowed",
       "toId": "minimal/Monitor.v:11:definition:step",
       "fromFile": "coq/kernel/foundation/AxWindow.v",
       "toFile": "minimal/Monitor.v"
@@ -39648,7 +39854,7 @@
     {
       "from": "ax_shadowed",
       "to": "step",
-      "fromId": "coq/kernel/foundation/AxWindow.v:188:definition:ax_shadowed",
+      "fromId": "coq/kernel/foundation/AxWindow.v:207:definition:ax_shadowed",
       "toId": "minimal/MuCore.v:103:definition:step",
       "fromFile": "coq/kernel/foundation/AxWindow.v",
       "toFile": "minimal/MuCore.v"
@@ -39656,7 +39862,7 @@
     {
       "from": "ax_shadowed",
       "to": "step",
-      "fromId": "coq/kernel/foundation/AxWindow.v:188:definition:ax_shadowed",
+      "fromId": "coq/kernel/foundation/AxWindow.v:207:definition:ax_shadowed",
       "toId": "minimal/SharpHost.v:37:definition:step",
       "fromFile": "coq/kernel/foundation/AxWindow.v",
       "toFile": "minimal/SharpHost.v"
@@ -39664,7 +39870,7 @@
     {
       "from": "ax_shadowed",
       "to": "step",
-      "fromId": "coq/kernel/foundation/AxWindow.v:188:definition:ax_shadowed",
+      "fromId": "coq/kernel/foundation/AxWindow.v:207:definition:ax_shadowed",
       "toId": "minimal/Task.v:30:definition:step",
       "fromFile": "coq/kernel/foundation/AxWindow.v",
       "toFile": "minimal/Task.v"
@@ -39672,7 +39878,7 @@
     {
       "from": "ax_shadowed_count",
       "to": "step",
-      "fromId": "coq/kernel/foundation/AxWindow.v:192:fixpoint:ax_shadowed_count",
+      "fromId": "coq/kernel/foundation/AxWindow.v:211:fixpoint:ax_shadowed_count",
       "toId": "coq/audit/PricingBoundary.v:9:definition:step",
       "fromFile": "coq/kernel/foundation/AxWindow.v",
       "toFile": "coq/audit/PricingBoundary.v"
@@ -39680,7 +39886,7 @@
     {
       "from": "ax_shadowed_count",
       "to": "step",
-      "fromId": "coq/kernel/foundation/AxWindow.v:192:fixpoint:ax_shadowed_count",
+      "fromId": "coq/kernel/foundation/AxWindow.v:211:fixpoint:ax_shadowed_count",
       "toId": "coq/audit/ValuationBoundary.v:9:definition:step",
       "fromFile": "coq/kernel/foundation/AxWindow.v",
       "toFile": "coq/audit/ValuationBoundary.v"
@@ -39688,7 +39894,7 @@
     {
       "from": "ax_shadowed_count",
       "to": "ax_exits",
-      "fromId": "coq/kernel/foundation/AxWindow.v:192:fixpoint:ax_shadowed_count",
+      "fromId": "coq/kernel/foundation/AxWindow.v:211:fixpoint:ax_shadowed_count",
       "toId": "coq/kernel/foundation/AxCore.v:133:definition:ax_exits",
       "fromFile": "coq/kernel/foundation/AxWindow.v",
       "toFile": "coq/kernel/foundation/AxCore.v"
@@ -39696,15 +39902,15 @@
     {
       "from": "ax_shadowed_count",
       "to": "ax_shadowed",
-      "fromId": "coq/kernel/foundation/AxWindow.v:192:fixpoint:ax_shadowed_count",
-      "toId": "coq/kernel/foundation/AxWindow.v:188:definition:ax_shadowed",
+      "fromId": "coq/kernel/foundation/AxWindow.v:211:fixpoint:ax_shadowed_count",
+      "toId": "coq/kernel/foundation/AxWindow.v:207:definition:ax_shadowed",
       "fromFile": "coq/kernel/foundation/AxWindow.v",
       "toFile": "coq/kernel/foundation/AxWindow.v"
     },
     {
       "from": "ax_shadowed_count",
       "to": "step",
-      "fromId": "coq/kernel/foundation/AxWindow.v:192:fixpoint:ax_shadowed_count",
+      "fromId": "coq/kernel/foundation/AxWindow.v:211:fixpoint:ax_shadowed_count",
       "toId": "coq/kernel/foundation/LRecursion.v:105:inductive:step",
       "fromFile": "coq/kernel/foundation/AxWindow.v",
       "toFile": "coq/kernel/foundation/LRecursion.v"
@@ -39712,7 +39918,7 @@
     {
       "from": "ax_shadowed_count",
       "to": "i",
-      "fromId": "coq/kernel/foundation/AxWindow.v:192:fixpoint:ax_shadowed_count",
+      "fromId": "coq/kernel/foundation/AxWindow.v:211:fixpoint:ax_shadowed_count",
       "toId": "coq/kernel/reductions/RFC9162Merkle.v:60:definition:i",
       "fromFile": "coq/kernel/foundation/AxWindow.v",
       "toFile": "coq/kernel/reductions/RFC9162Merkle.v"
@@ -39720,7 +39926,7 @@
     {
       "from": "ax_shadowed_count",
       "to": "step",
-      "fromId": "coq/kernel/foundation/AxWindow.v:192:fixpoint:ax_shadowed_count",
+      "fromId": "coq/kernel/foundation/AxWindow.v:211:fixpoint:ax_shadowed_count",
       "toId": "minimal/EditionCapacity.v:14:definition:step",
       "fromFile": "coq/kernel/foundation/AxWindow.v",
       "toFile": "minimal/EditionCapacity.v"
@@ -39728,7 +39934,7 @@
     {
       "from": "ax_shadowed_count",
       "to": "step",
-      "fromId": "coq/kernel/foundation/AxWindow.v:192:fixpoint:ax_shadowed_count",
+      "fromId": "coq/kernel/foundation/AxWindow.v:211:fixpoint:ax_shadowed_count",
       "toId": "minimal/Monitor.v:11:definition:step",
       "fromFile": "coq/kernel/foundation/AxWindow.v",
       "toFile": "minimal/Monitor.v"
@@ -39736,7 +39942,7 @@
     {
       "from": "ax_shadowed_count",
       "to": "step",
-      "fromId": "coq/kernel/foundation/AxWindow.v:192:fixpoint:ax_shadowed_count",
+      "fromId": "coq/kernel/foundation/AxWindow.v:211:fixpoint:ax_shadowed_count",
       "toId": "minimal/MuCore.v:103:definition:step",
       "fromFile": "coq/kernel/foundation/AxWindow.v",
       "toFile": "minimal/MuCore.v"
@@ -39744,7 +39950,7 @@
     {
       "from": "ax_shadowed_count",
       "to": "step",
-      "fromId": "coq/kernel/foundation/AxWindow.v:192:fixpoint:ax_shadowed_count",
+      "fromId": "coq/kernel/foundation/AxWindow.v:211:fixpoint:ax_shadowed_count",
       "toId": "minimal/SharpHost.v:37:definition:step",
       "fromFile": "coq/kernel/foundation/AxWindow.v",
       "toFile": "minimal/SharpHost.v"
@@ -39752,7 +39958,7 @@
     {
       "from": "ax_shadowed_count",
       "to": "step",
-      "fromId": "coq/kernel/foundation/AxWindow.v:192:fixpoint:ax_shadowed_count",
+      "fromId": "coq/kernel/foundation/AxWindow.v:211:fixpoint:ax_shadowed_count",
       "toId": "minimal/Task.v:30:definition:step",
       "fromFile": "coq/kernel/foundation/AxWindow.v",
       "toFile": "minimal/Task.v"
@@ -39760,7 +39966,7 @@
     {
       "from": "ax_overcharge_lower",
       "to": "step",
-      "fromId": "coq/kernel/foundation/AxWindow.v:204:theorem:ax_overcharge_lower",
+      "fromId": "coq/kernel/foundation/AxWindow.v:223:theorem:ax_overcharge_lower",
       "toId": "coq/audit/PricingBoundary.v:9:definition:step",
       "fromFile": "coq/kernel/foundation/AxWindow.v",
       "toFile": "coq/audit/PricingBoundary.v"
@@ -39768,7 +39974,7 @@
     {
       "from": "ax_overcharge_lower",
       "to": "price",
-      "fromId": "coq/kernel/foundation/AxWindow.v:204:theorem:ax_overcharge_lower",
+      "fromId": "coq/kernel/foundation/AxWindow.v:223:theorem:ax_overcharge_lower",
       "toId": "coq/audit/ValuationBoundary.v:13:definition:price",
       "fromFile": "coq/kernel/foundation/AxWindow.v",
       "toFile": "coq/audit/ValuationBoundary.v"
@@ -39776,7 +39982,7 @@
     {
       "from": "ax_overcharge_lower",
       "to": "step",
-      "fromId": "coq/kernel/foundation/AxWindow.v:204:theorem:ax_overcharge_lower",
+      "fromId": "coq/kernel/foundation/AxWindow.v:223:theorem:ax_overcharge_lower",
       "toId": "coq/audit/ValuationBoundary.v:9:definition:step",
       "fromFile": "coq/kernel/foundation/AxWindow.v",
       "toFile": "coq/audit/ValuationBoundary.v"
@@ -39784,7 +39990,7 @@
     {
       "from": "ax_overcharge_lower",
       "to": "ax_exits",
-      "fromId": "coq/kernel/foundation/AxWindow.v:204:theorem:ax_overcharge_lower",
+      "fromId": "coq/kernel/foundation/AxWindow.v:223:theorem:ax_overcharge_lower",
       "toId": "coq/kernel/foundation/AxCore.v:133:definition:ax_exits",
       "fromFile": "coq/kernel/foundation/AxWindow.v",
       "toFile": "coq/kernel/foundation/AxCore.v"
@@ -39792,23 +39998,23 @@
     {
       "from": "ax_overcharge_lower",
       "to": "ax_shadowed",
-      "fromId": "coq/kernel/foundation/AxWindow.v:204:theorem:ax_overcharge_lower",
-      "toId": "coq/kernel/foundation/AxWindow.v:188:definition:ax_shadowed",
+      "fromId": "coq/kernel/foundation/AxWindow.v:223:theorem:ax_overcharge_lower",
+      "toId": "coq/kernel/foundation/AxWindow.v:207:definition:ax_shadowed",
       "fromFile": "coq/kernel/foundation/AxWindow.v",
       "toFile": "coq/kernel/foundation/AxWindow.v"
     },
     {
       "from": "ax_overcharge_lower",
       "to": "ax_shadowed_count",
-      "fromId": "coq/kernel/foundation/AxWindow.v:204:theorem:ax_overcharge_lower",
-      "toId": "coq/kernel/foundation/AxWindow.v:192:fixpoint:ax_shadowed_count",
+      "fromId": "coq/kernel/foundation/AxWindow.v:223:theorem:ax_overcharge_lower",
+      "toId": "coq/kernel/foundation/AxWindow.v:211:fixpoint:ax_shadowed_count",
       "fromFile": "coq/kernel/foundation/AxWindow.v",
       "toFile": "coq/kernel/foundation/AxWindow.v"
     },
     {
       "from": "ax_overcharge_lower",
       "to": "ax_shadow_cost",
-      "fromId": "coq/kernel/foundation/AxWindow.v:204:theorem:ax_overcharge_lower",
+      "fromId": "coq/kernel/foundation/AxWindow.v:223:theorem:ax_overcharge_lower",
       "toId": "coq/kernel/foundation/AxWindow.v:59:definition:ax_shadow_cost",
       "fromFile": "coq/kernel/foundation/AxWindow.v",
       "toFile": "coq/kernel/foundation/AxWindow.v"
@@ -39816,7 +40022,7 @@
     {
       "from": "ax_overcharge_lower",
       "to": "ax_meets_floor",
-      "fromId": "coq/kernel/foundation/AxWindow.v:204:theorem:ax_overcharge_lower",
+      "fromId": "coq/kernel/foundation/AxWindow.v:223:theorem:ax_overcharge_lower",
       "toId": "coq/kernel/foundation/AxWindow.v:62:definition:ax_meets_floor",
       "fromFile": "coq/kernel/foundation/AxWindow.v",
       "toFile": "coq/kernel/foundation/AxWindow.v"
@@ -39824,7 +40030,7 @@
     {
       "from": "ax_overcharge_lower",
       "to": "step",
-      "fromId": "coq/kernel/foundation/AxWindow.v:204:theorem:ax_overcharge_lower",
+      "fromId": "coq/kernel/foundation/AxWindow.v:223:theorem:ax_overcharge_lower",
       "toId": "coq/kernel/foundation/LRecursion.v:105:inductive:step",
       "fromFile": "coq/kernel/foundation/AxWindow.v",
       "toFile": "coq/kernel/foundation/LRecursion.v"
@@ -39832,7 +40038,7 @@
     {
       "from": "ax_overcharge_lower",
       "to": "total",
-      "fromId": "coq/kernel/foundation/AxWindow.v:204:theorem:ax_overcharge_lower",
+      "fromId": "coq/kernel/foundation/AxWindow.v:223:theorem:ax_overcharge_lower",
       "toId": "coq/kernel/nfi/CostFrameworks.v:47:fixpoint:total",
       "fromFile": "coq/kernel/foundation/AxWindow.v",
       "toFile": "coq/kernel/nfi/CostFrameworks.v"
@@ -39840,7 +40046,7 @@
     {
       "from": "ax_overcharge_lower",
       "to": "total",
-      "fromId": "coq/kernel/foundation/AxWindow.v:204:theorem:ax_overcharge_lower",
+      "fromId": "coq/kernel/foundation/AxWindow.v:223:theorem:ax_overcharge_lower",
       "toId": "coq/kernel/nfi/CostSemanticsComparison.v:87:fixpoint:total",
       "fromFile": "coq/kernel/foundation/AxWindow.v",
       "toFile": "coq/kernel/nfi/CostSemanticsComparison.v"
@@ -39848,7 +40054,7 @@
     {
       "from": "ax_overcharge_lower",
       "to": "i",
-      "fromId": "coq/kernel/foundation/AxWindow.v:204:theorem:ax_overcharge_lower",
+      "fromId": "coq/kernel/foundation/AxWindow.v:223:theorem:ax_overcharge_lower",
       "toId": "coq/kernel/reductions/RFC9162Merkle.v:60:definition:i",
       "fromFile": "coq/kernel/foundation/AxWindow.v",
       "toFile": "coq/kernel/reductions/RFC9162Merkle.v"
@@ -39856,7 +40062,7 @@
     {
       "from": "ax_overcharge_lower",
       "to": "l",
-      "fromId": "coq/kernel/foundation/AxWindow.v:204:theorem:ax_overcharge_lower",
+      "fromId": "coq/kernel/foundation/AxWindow.v:223:theorem:ax_overcharge_lower",
       "toId": "coq/kernel/reductions/RFC9162Merkle.v:62:definition:l",
       "fromFile": "coq/kernel/foundation/AxWindow.v",
       "toFile": "coq/kernel/reductions/RFC9162Merkle.v"
@@ -39864,7 +40070,7 @@
     {
       "from": "ax_overcharge_lower",
       "to": "step",
-      "fromId": "coq/kernel/foundation/AxWindow.v:204:theorem:ax_overcharge_lower",
+      "fromId": "coq/kernel/foundation/AxWindow.v:223:theorem:ax_overcharge_lower",
       "toId": "minimal/EditionCapacity.v:14:definition:step",
       "fromFile": "coq/kernel/foundation/AxWindow.v",
       "toFile": "minimal/EditionCapacity.v"
@@ -39872,7 +40078,7 @@
     {
       "from": "ax_overcharge_lower",
       "to": "step",
-      "fromId": "coq/kernel/foundation/AxWindow.v:204:theorem:ax_overcharge_lower",
+      "fromId": "coq/kernel/foundation/AxWindow.v:223:theorem:ax_overcharge_lower",
       "toId": "minimal/Monitor.v:11:definition:step",
       "fromFile": "coq/kernel/foundation/AxWindow.v",
       "toFile": "minimal/Monitor.v"
@@ -39880,7 +40086,7 @@
     {
       "from": "ax_overcharge_lower",
       "to": "step",
-      "fromId": "coq/kernel/foundation/AxWindow.v:204:theorem:ax_overcharge_lower",
+      "fromId": "coq/kernel/foundation/AxWindow.v:223:theorem:ax_overcharge_lower",
       "toId": "minimal/MuCore.v:103:definition:step",
       "fromFile": "coq/kernel/foundation/AxWindow.v",
       "toFile": "minimal/MuCore.v"
@@ -39888,7 +40094,7 @@
     {
       "from": "ax_overcharge_lower",
       "to": "step",
-      "fromId": "coq/kernel/foundation/AxWindow.v:204:theorem:ax_overcharge_lower",
+      "fromId": "coq/kernel/foundation/AxWindow.v:223:theorem:ax_overcharge_lower",
       "toId": "minimal/SharpHost.v:37:definition:step",
       "fromFile": "coq/kernel/foundation/AxWindow.v",
       "toFile": "minimal/SharpHost.v"
@@ -39896,7 +40102,7 @@
     {
       "from": "ax_overcharge_lower",
       "to": "price",
-      "fromId": "coq/kernel/foundation/AxWindow.v:204:theorem:ax_overcharge_lower",
+      "fromId": "coq/kernel/foundation/AxWindow.v:223:theorem:ax_overcharge_lower",
       "toId": "minimal/SlicedEstablishment.v:42:definition:price",
       "fromFile": "coq/kernel/foundation/AxWindow.v",
       "toFile": "minimal/SlicedEstablishment.v"
@@ -39904,7 +40110,7 @@
     {
       "from": "ax_overcharge_lower",
       "to": "step",
-      "fromId": "coq/kernel/foundation/AxWindow.v:204:theorem:ax_overcharge_lower",
+      "fromId": "coq/kernel/foundation/AxWindow.v:223:theorem:ax_overcharge_lower",
       "toId": "minimal/Task.v:30:definition:step",
       "fromFile": "coq/kernel/foundation/AxWindow.v",
       "toFile": "minimal/Task.v"
@@ -39912,7 +40118,7 @@
     {
       "from": "ax_overcharge_tight",
       "to": "step",
-      "fromId": "coq/kernel/foundation/AxWindow.v:225:theorem:ax_overcharge_tight",
+      "fromId": "coq/kernel/foundation/AxWindow.v:244:theorem:ax_overcharge_tight",
       "toId": "coq/audit/PricingBoundary.v:9:definition:step",
       "fromFile": "coq/kernel/foundation/AxWindow.v",
       "toFile": "coq/audit/PricingBoundary.v"
@@ -39920,7 +40126,7 @@
     {
       "from": "ax_overcharge_tight",
       "to": "price",
-      "fromId": "coq/kernel/foundation/AxWindow.v:225:theorem:ax_overcharge_tight",
+      "fromId": "coq/kernel/foundation/AxWindow.v:244:theorem:ax_overcharge_tight",
       "toId": "coq/audit/ValuationBoundary.v:13:definition:price",
       "fromFile": "coq/kernel/foundation/AxWindow.v",
       "toFile": "coq/audit/ValuationBoundary.v"
@@ -39928,7 +40134,7 @@
     {
       "from": "ax_overcharge_tight",
       "to": "step",
-      "fromId": "coq/kernel/foundation/AxWindow.v:225:theorem:ax_overcharge_tight",
+      "fromId": "coq/kernel/foundation/AxWindow.v:244:theorem:ax_overcharge_tight",
       "toId": "coq/audit/ValuationBoundary.v:9:definition:step",
       "fromFile": "coq/kernel/foundation/AxWindow.v",
       "toFile": "coq/audit/ValuationBoundary.v"
@@ -39936,7 +40142,7 @@
     {
       "from": "ax_overcharge_tight",
       "to": "ax_exits",
-      "fromId": "coq/kernel/foundation/AxWindow.v:225:theorem:ax_overcharge_tight",
+      "fromId": "coq/kernel/foundation/AxWindow.v:244:theorem:ax_overcharge_tight",
       "toId": "coq/kernel/foundation/AxCore.v:133:definition:ax_exits",
       "fromFile": "coq/kernel/foundation/AxWindow.v",
       "toFile": "coq/kernel/foundation/AxCore.v"
@@ -39944,15 +40150,15 @@
     {
       "from": "ax_overcharge_tight",
       "to": "ax_shadowed",
-      "fromId": "coq/kernel/foundation/AxWindow.v:225:theorem:ax_overcharge_tight",
-      "toId": "coq/kernel/foundation/AxWindow.v:188:definition:ax_shadowed",
+      "fromId": "coq/kernel/foundation/AxWindow.v:244:theorem:ax_overcharge_tight",
+      "toId": "coq/kernel/foundation/AxWindow.v:207:definition:ax_shadowed",
       "fromFile": "coq/kernel/foundation/AxWindow.v",
       "toFile": "coq/kernel/foundation/AxWindow.v"
     },
     {
       "from": "ax_overcharge_tight",
       "to": "ax_shadow_cost",
-      "fromId": "coq/kernel/foundation/AxWindow.v:225:theorem:ax_overcharge_tight",
+      "fromId": "coq/kernel/foundation/AxWindow.v:244:theorem:ax_overcharge_tight",
       "toId": "coq/kernel/foundation/AxWindow.v:59:definition:ax_shadow_cost",
       "fromFile": "coq/kernel/foundation/AxWindow.v",
       "toFile": "coq/kernel/foundation/AxWindow.v"
@@ -39960,7 +40166,7 @@
     {
       "from": "ax_overcharge_tight",
       "to": "ax_meets_floor",
-      "fromId": "coq/kernel/foundation/AxWindow.v:225:theorem:ax_overcharge_tight",
+      "fromId": "coq/kernel/foundation/AxWindow.v:244:theorem:ax_overcharge_tight",
       "toId": "coq/kernel/foundation/AxWindow.v:62:definition:ax_meets_floor",
       "fromFile": "coq/kernel/foundation/AxWindow.v",
       "toFile": "coq/kernel/foundation/AxWindow.v"
@@ -39968,7 +40174,7 @@
     {
       "from": "ax_overcharge_tight",
       "to": "step",
-      "fromId": "coq/kernel/foundation/AxWindow.v:225:theorem:ax_overcharge_tight",
+      "fromId": "coq/kernel/foundation/AxWindow.v:244:theorem:ax_overcharge_tight",
       "toId": "coq/kernel/foundation/LRecursion.v:105:inductive:step",
       "fromFile": "coq/kernel/foundation/AxWindow.v",
       "toFile": "coq/kernel/foundation/LRecursion.v"
@@ -39976,7 +40182,7 @@
     {
       "from": "ax_overcharge_tight",
       "to": "i",
-      "fromId": "coq/kernel/foundation/AxWindow.v:225:theorem:ax_overcharge_tight",
+      "fromId": "coq/kernel/foundation/AxWindow.v:244:theorem:ax_overcharge_tight",
       "toId": "coq/kernel/reductions/RFC9162Merkle.v:60:definition:i",
       "fromFile": "coq/kernel/foundation/AxWindow.v",
       "toFile": "coq/kernel/reductions/RFC9162Merkle.v"
@@ -39984,7 +40190,7 @@
     {
       "from": "ax_overcharge_tight",
       "to": "step",
-      "fromId": "coq/kernel/foundation/AxWindow.v:225:theorem:ax_overcharge_tight",
+      "fromId": "coq/kernel/foundation/AxWindow.v:244:theorem:ax_overcharge_tight",
       "toId": "minimal/EditionCapacity.v:14:definition:step",
       "fromFile": "coq/kernel/foundation/AxWindow.v",
       "toFile": "minimal/EditionCapacity.v"
@@ -39992,7 +40198,7 @@
     {
       "from": "ax_overcharge_tight",
       "to": "H",
-      "fromId": "coq/kernel/foundation/AxWindow.v:225:theorem:ax_overcharge_tight",
+      "fromId": "coq/kernel/foundation/AxWindow.v:244:theorem:ax_overcharge_tight",
       "toId": "minimal/GibbsGap.v:100:definition:H",
       "fromFile": "coq/kernel/foundation/AxWindow.v",
       "toFile": "minimal/GibbsGap.v"
@@ -40000,7 +40206,7 @@
     {
       "from": "ax_overcharge_tight",
       "to": "step",
-      "fromId": "coq/kernel/foundation/AxWindow.v:225:theorem:ax_overcharge_tight",
+      "fromId": "coq/kernel/foundation/AxWindow.v:244:theorem:ax_overcharge_tight",
       "toId": "minimal/Monitor.v:11:definition:step",
       "fromFile": "coq/kernel/foundation/AxWindow.v",
       "toFile": "minimal/Monitor.v"
@@ -40008,7 +40214,7 @@
     {
       "from": "ax_overcharge_tight",
       "to": "step",
-      "fromId": "coq/kernel/foundation/AxWindow.v:225:theorem:ax_overcharge_tight",
+      "fromId": "coq/kernel/foundation/AxWindow.v:244:theorem:ax_overcharge_tight",
       "toId": "minimal/MuCore.v:103:definition:step",
       "fromFile": "coq/kernel/foundation/AxWindow.v",
       "toFile": "minimal/MuCore.v"
@@ -40016,7 +40222,7 @@
     {
       "from": "ax_overcharge_tight",
       "to": "step",
-      "fromId": "coq/kernel/foundation/AxWindow.v:225:theorem:ax_overcharge_tight",
+      "fromId": "coq/kernel/foundation/AxWindow.v:244:theorem:ax_overcharge_tight",
       "toId": "minimal/SharpHost.v:37:definition:step",
       "fromFile": "coq/kernel/foundation/AxWindow.v",
       "toFile": "minimal/SharpHost.v"
@@ -40024,7 +40230,7 @@
     {
       "from": "ax_overcharge_tight",
       "to": "price",
-      "fromId": "coq/kernel/foundation/AxWindow.v:225:theorem:ax_overcharge_tight",
+      "fromId": "coq/kernel/foundation/AxWindow.v:244:theorem:ax_overcharge_tight",
       "toId": "minimal/SlicedEstablishment.v:42:definition:price",
       "fromFile": "coq/kernel/foundation/AxWindow.v",
       "toFile": "minimal/SlicedEstablishment.v"
@@ -40032,7 +40238,7 @@
     {
       "from": "ax_overcharge_tight",
       "to": "step",
-      "fromId": "coq/kernel/foundation/AxWindow.v:225:theorem:ax_overcharge_tight",
+      "fromId": "coq/kernel/foundation/AxWindow.v:244:theorem:ax_overcharge_tight",
       "toId": "minimal/Task.v:30:definition:step",
       "fromFile": "coq/kernel/foundation/AxWindow.v",
       "toFile": "minimal/Task.v"
@@ -40040,7 +40246,7 @@
     {
       "from": "parity_sys",
       "to": "AxSys",
-      "fromId": "coq/kernel/foundation/AxWindow.v:269:definition:parity_sys",
+      "fromId": "coq/kernel/foundation/AxWindow.v:288:definition:parity_sys",
       "toId": "coq/kernel/foundation/AxCore.v:106:record:AxSys",
       "fromFile": "coq/kernel/foundation/AxWindow.v",
       "toFile": "coq/kernel/foundation/AxCore.v"
@@ -40048,7 +40254,7 @@
     {
       "from": "parity_sys",
       "to": "nat_pre",
-      "fromId": "coq/kernel/foundation/AxWindow.v:269:definition:parity_sys",
+      "fromId": "coq/kernel/foundation/AxWindow.v:288:definition:parity_sys",
       "toId": "coq/kernel/foundation/AxCore.v:82:definition:nat_pre",
       "fromFile": "coq/kernel/foundation/AxWindow.v",
       "toFile": "coq/kernel/foundation/AxCore.v"
@@ -40056,7 +40262,7 @@
     {
       "from": "parity_sys",
       "to": "b",
-      "fromId": "coq/kernel/foundation/AxWindow.v:269:definition:parity_sys",
+      "fromId": "coq/kernel/foundation/AxWindow.v:288:definition:parity_sys",
       "toId": "coq/kernel/reductions/RFC9162Merkle.v:52:definition:b",
       "fromFile": "coq/kernel/foundation/AxWindow.v",
       "toFile": "coq/kernel/reductions/RFC9162Merkle.v"
@@ -40064,7 +40270,7 @@
     {
       "from": "ax_exact_without_position",
       "to": "price",
-      "fromId": "coq/kernel/foundation/AxWindow.v:273:theorem:ax_exact_without_position",
+      "fromId": "coq/kernel/foundation/AxWindow.v:292:theorem:ax_exact_without_position",
       "toId": "coq/audit/ValuationBoundary.v:13:definition:price",
       "fromFile": "coq/kernel/foundation/AxWindow.v",
       "toFile": "coq/audit/ValuationBoundary.v"
@@ -40072,7 +40278,7 @@
     {
       "from": "ax_exact_without_position",
       "to": "ax_exits",
-      "fromId": "coq/kernel/foundation/AxWindow.v:273:theorem:ax_exact_without_position",
+      "fromId": "coq/kernel/foundation/AxWindow.v:292:theorem:ax_exact_without_position",
       "toId": "coq/kernel/foundation/AxCore.v:133:definition:ax_exits",
       "fromFile": "coq/kernel/foundation/AxWindow.v",
       "toFile": "coq/kernel/foundation/AxCore.v"
@@ -40080,7 +40286,7 @@
     {
       "from": "ax_exact_without_position",
       "to": "nat_pre",
-      "fromId": "coq/kernel/foundation/AxWindow.v:273:theorem:ax_exact_without_position",
+      "fromId": "coq/kernel/foundation/AxWindow.v:292:theorem:ax_exact_without_position",
       "toId": "coq/kernel/foundation/AxCore.v:82:definition:nat_pre",
       "fromFile": "coq/kernel/foundation/AxWindow.v",
       "toFile": "coq/kernel/foundation/AxCore.v"
@@ -40088,7 +40294,7 @@
     {
       "from": "ax_exact_without_position",
       "to": "nat_pre_le",
-      "fromId": "coq/kernel/foundation/AxWindow.v:273:theorem:ax_exact_without_position",
+      "fromId": "coq/kernel/foundation/AxWindow.v:292:theorem:ax_exact_without_position",
       "toId": "coq/kernel/foundation/AxCore.v:89:lemma:nat_pre_le",
       "fromFile": "coq/kernel/foundation/AxWindow.v",
       "toFile": "coq/kernel/foundation/AxCore.v"
@@ -40096,15 +40302,15 @@
     {
       "from": "ax_exact_without_position",
       "to": "parity_sys",
-      "fromId": "coq/kernel/foundation/AxWindow.v:273:theorem:ax_exact_without_position",
-      "toId": "coq/kernel/foundation/AxWindow.v:269:definition:parity_sys",
+      "fromId": "coq/kernel/foundation/AxWindow.v:292:theorem:ax_exact_without_position",
+      "toId": "coq/kernel/foundation/AxWindow.v:288:definition:parity_sys",
       "fromFile": "coq/kernel/foundation/AxWindow.v",
       "toFile": "coq/kernel/foundation/AxWindow.v"
     },
     {
       "from": "ax_exact_without_position",
       "to": "ax_shadow_cost",
-      "fromId": "coq/kernel/foundation/AxWindow.v:273:theorem:ax_exact_without_position",
+      "fromId": "coq/kernel/foundation/AxWindow.v:292:theorem:ax_exact_without_position",
       "toId": "coq/kernel/foundation/AxWindow.v:59:definition:ax_shadow_cost",
       "fromFile": "coq/kernel/foundation/AxWindow.v",
       "toFile": "coq/kernel/foundation/AxWindow.v"
@@ -40112,7 +40318,7 @@
     {
       "from": "ax_exact_without_position",
       "to": "ax_meets_floor",
-      "fromId": "coq/kernel/foundation/AxWindow.v:273:theorem:ax_exact_without_position",
+      "fromId": "coq/kernel/foundation/AxWindow.v:292:theorem:ax_exact_without_position",
       "toId": "coq/kernel/foundation/AxWindow.v:62:definition:ax_meets_floor",
       "fromFile": "coq/kernel/foundation/AxWindow.v",
       "toFile": "coq/kernel/foundation/AxWindow.v"
@@ -40120,7 +40326,7 @@
     {
       "from": "ax_exact_without_position",
       "to": "ax_never_overcharges",
-      "fromId": "coq/kernel/foundation/AxWindow.v:273:theorem:ax_exact_without_position",
+      "fromId": "coq/kernel/foundation/AxWindow.v:292:theorem:ax_exact_without_position",
       "toId": "coq/kernel/foundation/AxWindow.v:65:definition:ax_never_overcharges",
       "fromFile": "coq/kernel/foundation/AxWindow.v",
       "toFile": "coq/kernel/foundation/AxWindow.v"
@@ -40128,7 +40334,7 @@
     {
       "from": "ax_exact_without_position",
       "to": "ax_window_collision",
-      "fromId": "coq/kernel/foundation/AxWindow.v:273:theorem:ax_exact_without_position",
+      "fromId": "coq/kernel/foundation/AxWindow.v:292:theorem:ax_exact_without_position",
       "toId": "coq/kernel/foundation/AxWindow.v:68:definition:ax_window_collision",
       "fromFile": "coq/kernel/foundation/AxWindow.v",
       "toFile": "coq/kernel/foundation/AxWindow.v"
@@ -40136,7 +40342,7 @@
     {
       "from": "ax_exact_without_position",
       "to": "c",
-      "fromId": "coq/kernel/foundation/AxWindow.v:273:theorem:ax_exact_without_position",
+      "fromId": "coq/kernel/foundation/AxWindow.v:292:theorem:ax_exact_without_position",
       "toId": "coq/kernel/reductions/RFC9162Merkle.v:53:definition:c",
       "fromFile": "coq/kernel/foundation/AxWindow.v",
       "toFile": "coq/kernel/reductions/RFC9162Merkle.v"
@@ -40144,7 +40350,7 @@
     {
       "from": "ax_exact_without_position",
       "to": "i",
-      "fromId": "coq/kernel/foundation/AxWindow.v:273:theorem:ax_exact_without_position",
+      "fromId": "coq/kernel/foundation/AxWindow.v:292:theorem:ax_exact_without_position",
       "toId": "coq/kernel/reductions/RFC9162Merkle.v:60:definition:i",
       "fromFile": "coq/kernel/foundation/AxWindow.v",
       "toFile": "coq/kernel/reductions/RFC9162Merkle.v"
@@ -40152,7 +40358,7 @@
     {
       "from": "ax_exact_without_position",
       "to": "H",
-      "fromId": "coq/kernel/foundation/AxWindow.v:273:theorem:ax_exact_without_position",
+      "fromId": "coq/kernel/foundation/AxWindow.v:292:theorem:ax_exact_without_position",
       "toId": "minimal/GibbsGap.v:100:definition:H",
       "fromFile": "coq/kernel/foundation/AxWindow.v",
       "toFile": "minimal/GibbsGap.v"
@@ -40160,7 +40366,7 @@
     {
       "from": "ax_exact_without_position",
       "to": "price",
-      "fromId": "coq/kernel/foundation/AxWindow.v:273:theorem:ax_exact_without_position",
+      "fromId": "coq/kernel/foundation/AxWindow.v:292:theorem:ax_exact_without_position",
       "toId": "minimal/SlicedEstablishment.v:42:definition:price",
       "fromFile": "coq/kernel/foundation/AxWindow.v",
       "toFile": "minimal/SlicedEstablishment.v"
@@ -40168,7 +40374,7 @@
     {
       "from": "ax_threshold_window_blind",
       "to": "AxSys",
-      "fromId": "coq/kernel/foundation/AxWindow.v:319:theorem:ax_threshold_window_blind",
+      "fromId": "coq/kernel/foundation/AxWindow.v:338:theorem:ax_threshold_window_blind",
       "toId": "coq/kernel/foundation/AxCore.v:106:record:AxSys",
       "fromFile": "coq/kernel/foundation/AxWindow.v",
       "toFile": "coq/kernel/foundation/AxCore.v"
@@ -40176,7 +40382,7 @@
     {
       "from": "ax_threshold_window_blind",
       "to": "ax_exits",
-      "fromId": "coq/kernel/foundation/AxWindow.v:319:theorem:ax_threshold_window_blind",
+      "fromId": "coq/kernel/foundation/AxWindow.v:338:theorem:ax_threshold_window_blind",
       "toId": "coq/kernel/foundation/AxCore.v:133:definition:ax_exits",
       "fromFile": "coq/kernel/foundation/AxWindow.v",
       "toFile": "coq/kernel/foundation/AxCore.v"
@@ -40184,7 +40390,7 @@
     {
       "from": "ax_threshold_window_blind",
       "to": "nat_pre",
-      "fromId": "coq/kernel/foundation/AxWindow.v:319:theorem:ax_threshold_window_blind",
+      "fromId": "coq/kernel/foundation/AxWindow.v:338:theorem:ax_threshold_window_blind",
       "toId": "coq/kernel/foundation/AxCore.v:82:definition:nat_pre",
       "fromFile": "coq/kernel/foundation/AxWindow.v",
       "toFile": "coq/kernel/foundation/AxCore.v"
@@ -40192,7 +40398,7 @@
     {
       "from": "ax_threshold_window_blind",
       "to": "nat_pre_le",
-      "fromId": "coq/kernel/foundation/AxWindow.v:319:theorem:ax_threshold_window_blind",
+      "fromId": "coq/kernel/foundation/AxWindow.v:338:theorem:ax_threshold_window_blind",
       "toId": "coq/kernel/foundation/AxCore.v:89:lemma:nat_pre_le",
       "fromFile": "coq/kernel/foundation/AxWindow.v",
       "toFile": "coq/kernel/foundation/AxCore.v"
@@ -40200,7 +40406,7 @@
     {
       "from": "ax_threshold_window_blind",
       "to": "ax_window_collision",
-      "fromId": "coq/kernel/foundation/AxWindow.v:319:theorem:ax_threshold_window_blind",
+      "fromId": "coq/kernel/foundation/AxWindow.v:338:theorem:ax_threshold_window_blind",
       "toId": "coq/kernel/foundation/AxWindow.v:68:definition:ax_window_collision",
       "fromFile": "coq/kernel/foundation/AxWindow.v",
       "toFile": "coq/kernel/foundation/AxWindow.v"
@@ -40208,7 +40414,7 @@
     {
       "from": "ax_threshold_window_blind",
       "to": "b",
-      "fromId": "coq/kernel/foundation/AxWindow.v:319:theorem:ax_threshold_window_blind",
+      "fromId": "coq/kernel/foundation/AxWindow.v:338:theorem:ax_threshold_window_blind",
       "toId": "coq/kernel/reductions/RFC9162Merkle.v:52:definition:b",
       "fromFile": "coq/kernel/foundation/AxWindow.v",
       "toFile": "coq/kernel/reductions/RFC9162Merkle.v"
@@ -40216,7 +40422,7 @@
     {
       "from": "two_point_shadow_cannot_price_exactly",
       "to": "step",
-      "fromId": "coq/kernel/foundation/AxWindow.v:334:theorem:two_point_shadow_cannot_price_exactly",
+      "fromId": "coq/kernel/foundation/AxWindow.v:353:theorem:two_point_shadow_cannot_price_exactly",
       "toId": "coq/audit/PricingBoundary.v:9:definition:step",
       "fromFile": "coq/kernel/foundation/AxWindow.v",
       "toFile": "coq/audit/PricingBoundary.v"
@@ -40224,7 +40430,7 @@
     {
       "from": "two_point_shadow_cannot_price_exactly",
       "to": "price",
-      "fromId": "coq/kernel/foundation/AxWindow.v:334:theorem:two_point_shadow_cannot_price_exactly",
+      "fromId": "coq/kernel/foundation/AxWindow.v:353:theorem:two_point_shadow_cannot_price_exactly",
       "toId": "coq/audit/ValuationBoundary.v:13:definition:price",
       "fromFile": "coq/kernel/foundation/AxWindow.v",
       "toFile": "coq/audit/ValuationBoundary.v"
@@ -40232,7 +40438,7 @@
     {
       "from": "two_point_shadow_cannot_price_exactly",
       "to": "step",
-      "fromId": "coq/kernel/foundation/AxWindow.v:334:theorem:two_point_shadow_cannot_price_exactly",
+      "fromId": "coq/kernel/foundation/AxWindow.v:353:theorem:two_point_shadow_cannot_price_exactly",
       "toId": "coq/audit/ValuationBoundary.v:9:definition:step",
       "fromFile": "coq/kernel/foundation/AxWindow.v",
       "toFile": "coq/audit/ValuationBoundary.v"
@@ -40240,7 +40446,7 @@
     {
       "from": "two_point_shadow_cannot_price_exactly",
       "to": "ax_exits",
-      "fromId": "coq/kernel/foundation/AxWindow.v:334:theorem:two_point_shadow_cannot_price_exactly",
+      "fromId": "coq/kernel/foundation/AxWindow.v:353:theorem:two_point_shadow_cannot_price_exactly",
       "toId": "coq/kernel/foundation/AxCore.v:133:definition:ax_exits",
       "fromFile": "coq/kernel/foundation/AxWindow.v",
       "toFile": "coq/kernel/foundation/AxCore.v"
@@ -40248,7 +40454,7 @@
     {
       "from": "two_point_shadow_cannot_price_exactly",
       "to": "bp_le",
-      "fromId": "coq/kernel/foundation/AxWindow.v:334:theorem:two_point_shadow_cannot_price_exactly",
+      "fromId": "coq/kernel/foundation/AxWindow.v:353:theorem:two_point_shadow_cannot_price_exactly",
       "toId": "coq/kernel/foundation/AxCore.v:47:definition:bp_le",
       "fromFile": "coq/kernel/foundation/AxWindow.v",
       "toFile": "coq/kernel/foundation/AxCore.v"
@@ -40256,7 +40462,7 @@
     {
       "from": "two_point_shadow_cannot_price_exactly",
       "to": "two_pre",
-      "fromId": "coq/kernel/foundation/AxWindow.v:334:theorem:two_point_shadow_cannot_price_exactly",
+      "fromId": "coq/kernel/foundation/AxWindow.v:353:theorem:two_point_shadow_cannot_price_exactly",
       "toId": "coq/kernel/foundation/AxCore.v:62:definition:two_pre",
       "fromFile": "coq/kernel/foundation/AxWindow.v",
       "toFile": "coq/kernel/foundation/AxCore.v"
@@ -40264,7 +40470,7 @@
     {
       "from": "two_point_shadow_cannot_price_exactly",
       "to": "ax_window_collision",
-      "fromId": "coq/kernel/foundation/AxWindow.v:334:theorem:two_point_shadow_cannot_price_exactly",
+      "fromId": "coq/kernel/foundation/AxWindow.v:353:theorem:two_point_shadow_cannot_price_exactly",
       "toId": "coq/kernel/foundation/AxWindow.v:68:definition:ax_window_collision",
       "fromFile": "coq/kernel/foundation/AxWindow.v",
       "toFile": "coq/kernel/foundation/AxWindow.v"
@@ -40272,7 +40478,7 @@
     {
       "from": "two_point_shadow_cannot_price_exactly",
       "to": "ax_window_no_exact_price",
-      "fromId": "coq/kernel/foundation/AxWindow.v:334:theorem:two_point_shadow_cannot_price_exactly",
+      "fromId": "coq/kernel/foundation/AxWindow.v:353:theorem:two_point_shadow_cannot_price_exactly",
       "toId": "coq/kernel/foundation/AxWindow.v:83:theorem:ax_window_no_exact_price",
       "fromFile": "coq/kernel/foundation/AxWindow.v",
       "toFile": "coq/kernel/foundation/AxWindow.v"
@@ -40280,7 +40486,7 @@
     {
       "from": "two_point_shadow_cannot_price_exactly",
       "to": "step",
-      "fromId": "coq/kernel/foundation/AxWindow.v:334:theorem:two_point_shadow_cannot_price_exactly",
+      "fromId": "coq/kernel/foundation/AxWindow.v:353:theorem:two_point_shadow_cannot_price_exactly",
       "toId": "coq/kernel/foundation/LRecursion.v:105:inductive:step",
       "fromFile": "coq/kernel/foundation/AxWindow.v",
       "toFile": "coq/kernel/foundation/LRecursion.v"
@@ -40288,7 +40494,7 @@
     {
       "from": "two_point_shadow_cannot_price_exactly",
       "to": "flips",
-      "fromId": "coq/kernel/foundation/AxWindow.v:334:theorem:two_point_shadow_cannot_price_exactly",
+      "fromId": "coq/kernel/foundation/AxWindow.v:353:theorem:two_point_shadow_cannot_price_exactly",
       "toId": "coq/kernel/nfi/CostFrameworks.v:74:definition:flips",
       "fromFile": "coq/kernel/foundation/AxWindow.v",
       "toFile": "coq/kernel/nfi/CostFrameworks.v"
@@ -40296,7 +40502,7 @@
     {
       "from": "two_point_shadow_cannot_price_exactly",
       "to": "flips",
-      "fromId": "coq/kernel/foundation/AxWindow.v:334:theorem:two_point_shadow_cannot_price_exactly",
+      "fromId": "coq/kernel/foundation/AxWindow.v:353:theorem:two_point_shadow_cannot_price_exactly",
       "toId": "coq/kernel/nfi/ShadowPricing.v:39:definition:flips",
       "fromFile": "coq/kernel/foundation/AxWindow.v",
       "toFile": "coq/kernel/nfi/ShadowPricing.v"
@@ -40304,7 +40510,7 @@
     {
       "from": "two_point_shadow_cannot_price_exactly",
       "to": "shadow_cost",
-      "fromId": "coq/kernel/foundation/AxWindow.v:334:theorem:two_point_shadow_cannot_price_exactly",
+      "fromId": "coq/kernel/foundation/AxWindow.v:353:theorem:two_point_shadow_cannot_price_exactly",
       "toId": "coq/kernel/nfi/ShadowPricing.v:43:definition:shadow_cost",
       "fromFile": "coq/kernel/foundation/AxWindow.v",
       "toFile": "coq/kernel/nfi/ShadowPricing.v"
@@ -40312,7 +40518,7 @@
     {
       "from": "two_point_shadow_cannot_price_exactly",
       "to": "meets_floor",
-      "fromId": "coq/kernel/foundation/AxWindow.v:334:theorem:two_point_shadow_cannot_price_exactly",
+      "fromId": "coq/kernel/foundation/AxWindow.v:353:theorem:two_point_shadow_cannot_price_exactly",
       "toId": "coq/kernel/nfi/ShadowPricing.v:46:definition:meets_floor",
       "fromFile": "coq/kernel/foundation/AxWindow.v",
       "toFile": "coq/kernel/nfi/ShadowPricing.v"
@@ -40320,7 +40526,7 @@
     {
       "from": "two_point_shadow_cannot_price_exactly",
       "to": "never_overcharges",
-      "fromId": "coq/kernel/foundation/AxWindow.v:334:theorem:two_point_shadow_cannot_price_exactly",
+      "fromId": "coq/kernel/foundation/AxWindow.v:353:theorem:two_point_shadow_cannot_price_exactly",
       "toId": "coq/kernel/nfi/ShadowPricing.v:49:definition:never_overcharges",
       "fromFile": "coq/kernel/foundation/AxWindow.v",
       "toFile": "coq/kernel/nfi/ShadowPricing.v"
@@ -40328,7 +40534,7 @@
     {
       "from": "two_point_shadow_cannot_price_exactly",
       "to": "shadow_collision",
-      "fromId": "coq/kernel/foundation/AxWindow.v:334:theorem:two_point_shadow_cannot_price_exactly",
+      "fromId": "coq/kernel/foundation/AxWindow.v:353:theorem:two_point_shadow_cannot_price_exactly",
       "toId": "coq/kernel/nfi/ShadowPricing.v:54:definition:shadow_collision",
       "fromFile": "coq/kernel/foundation/AxWindow.v",
       "toFile": "coq/kernel/nfi/ShadowPricing.v"
@@ -40336,7 +40542,7 @@
     {
       "from": "two_point_shadow_cannot_price_exactly",
       "to": "i",
-      "fromId": "coq/kernel/foundation/AxWindow.v:334:theorem:two_point_shadow_cannot_price_exactly",
+      "fromId": "coq/kernel/foundation/AxWindow.v:353:theorem:two_point_shadow_cannot_price_exactly",
       "toId": "coq/kernel/reductions/RFC9162Merkle.v:60:definition:i",
       "fromFile": "coq/kernel/foundation/AxWindow.v",
       "toFile": "coq/kernel/reductions/RFC9162Merkle.v"
@@ -40344,7 +40550,7 @@
     {
       "from": "two_point_shadow_cannot_price_exactly",
       "to": "step",
-      "fromId": "coq/kernel/foundation/AxWindow.v:334:theorem:two_point_shadow_cannot_price_exactly",
+      "fromId": "coq/kernel/foundation/AxWindow.v:353:theorem:two_point_shadow_cannot_price_exactly",
       "toId": "minimal/EditionCapacity.v:14:definition:step",
       "fromFile": "coq/kernel/foundation/AxWindow.v",
       "toFile": "minimal/EditionCapacity.v"
@@ -40352,7 +40558,7 @@
     {
       "from": "two_point_shadow_cannot_price_exactly",
       "to": "H",
-      "fromId": "coq/kernel/foundation/AxWindow.v:334:theorem:two_point_shadow_cannot_price_exactly",
+      "fromId": "coq/kernel/foundation/AxWindow.v:353:theorem:two_point_shadow_cannot_price_exactly",
       "toId": "minimal/GibbsGap.v:100:definition:H",
       "fromFile": "coq/kernel/foundation/AxWindow.v",
       "toFile": "minimal/GibbsGap.v"
@@ -40360,7 +40566,7 @@
     {
       "from": "two_point_shadow_cannot_price_exactly",
       "to": "step",
-      "fromId": "coq/kernel/foundation/AxWindow.v:334:theorem:two_point_shadow_cannot_price_exactly",
+      "fromId": "coq/kernel/foundation/AxWindow.v:353:theorem:two_point_shadow_cannot_price_exactly",
       "toId": "minimal/Monitor.v:11:definition:step",
       "fromFile": "coq/kernel/foundation/AxWindow.v",
       "toFile": "minimal/Monitor.v"
@@ -40368,7 +40574,7 @@
     {
       "from": "two_point_shadow_cannot_price_exactly",
       "to": "step",
-      "fromId": "coq/kernel/foundation/AxWindow.v:334:theorem:two_point_shadow_cannot_price_exactly",
+      "fromId": "coq/kernel/foundation/AxWindow.v:353:theorem:two_point_shadow_cannot_price_exactly",
       "toId": "minimal/MuCore.v:103:definition:step",
       "fromFile": "coq/kernel/foundation/AxWindow.v",
       "toFile": "minimal/MuCore.v"
@@ -40376,7 +40582,7 @@
     {
       "from": "two_point_shadow_cannot_price_exactly",
       "to": "set",
-      "fromId": "coq/kernel/foundation/AxWindow.v:334:theorem:two_point_shadow_cannot_price_exactly",
+      "fromId": "coq/kernel/foundation/AxWindow.v:353:theorem:two_point_shadow_cannot_price_exactly",
       "toId": "minimal/NecTPartition.v:35:definition:set",
       "fromFile": "coq/kernel/foundation/AxWindow.v",
       "toFile": "minimal/NecTPartition.v"
@@ -40384,7 +40590,7 @@
     {
       "from": "two_point_shadow_cannot_price_exactly",
       "to": "step",
-      "fromId": "coq/kernel/foundation/AxWindow.v:334:theorem:two_point_shadow_cannot_price_exactly",
+      "fromId": "coq/kernel/foundation/AxWindow.v:353:theorem:two_point_shadow_cannot_price_exactly",
       "toId": "minimal/SharpHost.v:37:definition:step",
       "fromFile": "coq/kernel/foundation/AxWindow.v",
       "toFile": "minimal/SharpHost.v"
@@ -40392,7 +40598,7 @@
     {
       "from": "two_point_shadow_cannot_price_exactly",
       "to": "price",
-      "fromId": "coq/kernel/foundation/AxWindow.v:334:theorem:two_point_shadow_cannot_price_exactly",
+      "fromId": "coq/kernel/foundation/AxWindow.v:353:theorem:two_point_shadow_cannot_price_exactly",
       "toId": "minimal/SlicedEstablishment.v:42:definition:price",
       "fromFile": "coq/kernel/foundation/AxWindow.v",
       "toFile": "minimal/SlicedEstablishment.v"
@@ -40400,7 +40606,7 @@
     {
       "from": "two_point_shadow_cannot_price_exactly",
       "to": "step",
-      "fromId": "coq/kernel/foundation/AxWindow.v:334:theorem:two_point_shadow_cannot_price_exactly",
+      "fromId": "coq/kernel/foundation/AxWindow.v:353:theorem:two_point_shadow_cannot_price_exactly",
       "toId": "minimal/Task.v:30:definition:step",
       "fromFile": "coq/kernel/foundation/AxWindow.v",
       "toFile": "minimal/Task.v"
@@ -164938,8 +165144,11 @@
     "ax_eqb_spec": [
       "coq/kernel/foundation/AxShadow.v:191:lemma:ax_eqb_spec"
     ],
+    "ax_exact_under_observed_raise_decision": [
+      "coq/kernel/foundation/AxWindow.v:189:theorem:ax_exact_under_observed_raise_decision"
+    ],
     "ax_exact_without_position": [
-      "coq/kernel/foundation/AxWindow.v:273:theorem:ax_exact_without_position"
+      "coq/kernel/foundation/AxWindow.v:292:theorem:ax_exact_without_position"
     ],
     "ax_exit_collision": [
       "coq/kernel/foundation/AxShadow.v:120:theorem:ax_exit_collision"
@@ -165142,11 +165351,14 @@
     "ax_nodup_map_collision": [
       "coq/kernel/foundation/AxShadow.v:47:lemma:ax_nodup_map_collision"
     ],
+    "ax_observed_raise": [
+      "coq/kernel/foundation/AxWindow.v:186:definition:ax_observed_raise"
+    ],
     "ax_overcharge_lower": [
-      "coq/kernel/foundation/AxWindow.v:204:theorem:ax_overcharge_lower"
+      "coq/kernel/foundation/AxWindow.v:223:theorem:ax_overcharge_lower"
     ],
     "ax_overcharge_tight": [
-      "coq/kernel/foundation/AxWindow.v:225:theorem:ax_overcharge_tight"
+      "coq/kernel/foundation/AxWindow.v:244:theorem:ax_overcharge_tight"
     ],
     "ax_pb": [
       "coq/kernel/foundation/AxInfinite.v:585:definition:ax_pb"
@@ -165239,10 +165451,10 @@
       "coq/kernel/foundation/AxWindow.v:59:definition:ax_shadow_cost"
     ],
     "ax_shadowed": [
-      "coq/kernel/foundation/AxWindow.v:188:definition:ax_shadowed"
+      "coq/kernel/foundation/AxWindow.v:207:definition:ax_shadowed"
     ],
     "ax_shadowed_count": [
-      "coq/kernel/foundation/AxWindow.v:192:fixpoint:ax_shadowed_count"
+      "coq/kernel/foundation/AxWindow.v:211:fixpoint:ax_shadowed_count"
     ],
     "ax_spots_bounded": [
       "coq/kernel/foundation/AxInfinite.v:76:definition:ax_spots_bounded"
@@ -165275,7 +165487,7 @@
       "coq/kernel/foundation/AxShadow.v:272:theorem:ax_threshold_view_separates"
     ],
     "ax_threshold_window_blind": [
-      "coq/kernel/foundation/AxWindow.v:319:theorem:ax_threshold_window_blind"
+      "coq/kernel/foundation/AxWindow.v:338:theorem:ax_threshold_window_blind"
     ],
     "ax_thresholds_separate": [
       "coq/kernel/foundation/AxShadow.v:260:theorem:ax_thresholds_separate"
@@ -170408,7 +170620,7 @@
       "coq/kernel/reductions/CasperForkWitness.v:118:definition:parent_of"
     ],
     "parity_sys": [
-      "coq/kernel/foundation/AxWindow.v:269:definition:parity_sys"
+      "coq/kernel/foundation/AxWindow.v:288:definition:parity_sys"
     ],
     "part": [
       "coq/kernel/frontier/PointerObservable.v:352:definition:part"
@@ -173294,7 +173506,7 @@
       "coq/kernel/foundation/AxThiele.v:158:lemma:two_point_run_crosses"
     ],
     "two_point_shadow_cannot_price_exactly": [
-      "coq/kernel/foundation/AxWindow.v:334:theorem:two_point_shadow_cannot_price_exactly"
+      "coq/kernel/foundation/AxWindow.v:353:theorem:two_point_shadow_cannot_price_exactly"
     ],
     "two_pre": [
       "coq/kernel/foundation/AxCore.v:62:definition:two_pre"
@@ -173726,7 +173938,7 @@
     ]
   },
   "rank": {
-    "rootCount": 832,
+    "rootCount": 833,
     "leafCount": 219,
     "isolatedCount": 10,
     "roots": [
@@ -173839,11 +174051,12 @@
       "coq/kernel/foundation/AxThiele.v:97:theorem:flat_obeys_toll",
       "coq/kernel/foundation/AxWindow.v:111:theorem:ax_window_sees_record_exact",
       "coq/kernel/foundation/AxWindow.v:136:theorem:ax_window_exact_iff_no_collision",
-      "coq/kernel/foundation/AxWindow.v:204:theorem:ax_overcharge_lower",
-      "coq/kernel/foundation/AxWindow.v:225:theorem:ax_overcharge_tight",
-      "coq/kernel/foundation/AxWindow.v:273:theorem:ax_exact_without_position",
-      "coq/kernel/foundation/AxWindow.v:319:theorem:ax_threshold_window_blind",
-      "coq/kernel/foundation/AxWindow.v:334:theorem:two_point_shadow_cannot_price_exactly",
+      "coq/kernel/foundation/AxWindow.v:189:theorem:ax_exact_under_observed_raise_decision",
+      "coq/kernel/foundation/AxWindow.v:223:theorem:ax_overcharge_lower",
+      "coq/kernel/foundation/AxWindow.v:244:theorem:ax_overcharge_tight",
+      "coq/kernel/foundation/AxWindow.v:292:theorem:ax_exact_without_position",
+      "coq/kernel/foundation/AxWindow.v:338:theorem:ax_threshold_window_blind",
+      "coq/kernel/foundation/AxWindow.v:353:theorem:two_point_shadow_cannot_price_exactly",
       "coq/kernel/foundation/CrossBaseGranularity.v:105:theorem:record_axis_is_latch_on_tm_holds",
       "coq/kernel/foundation/CrossBaseGranularity.v:18:theorem:weak_base_equiv_sym_holds",
       "coq/kernel/foundation/CrossBaseGranularity.v:60:theorem:weak_base_equiv_trans_holds",
@@ -174866,7 +175079,7 @@
         "out": 25
       },
       {
-        "id": "coq/kernel/foundation/AxWindow.v:334:theorem:two_point_shadow_cannot_price_exactly",
+        "id": "coq/kernel/foundation/AxWindow.v:353:theorem:two_point_shadow_cannot_price_exactly",
         "out": 24
       },
       {
@@ -174901,55 +175114,55 @@
     "topInDegree": [
       {
         "id": "coq/kernel/reductions/RFC9162Merkle.v:60:definition:i",
-        "in": 639
+        "in": 641
       },
       {
         "id": "minimal/GibbsGap.v:100:definition:H",
-        "in": 585
+        "in": 586
       },
       {
         "id": "coq/kernel/reductions/RFC9162Merkle.v:52:definition:b",
-        "in": 457
+        "in": 459
       },
       {
         "id": "coq/kernel/reductions/RFC9162Merkle.v:51:definition:a",
-        "in": 436
+        "in": 438
       },
       {
         "id": "minimal/SharpHost.v:37:definition:step",
-        "in": 255
+        "in": 256
       },
       {
         "id": "minimal/MuCore.v:103:definition:step",
-        "in": 248
+        "in": 249
       },
       {
         "id": "minimal/Monitor.v:11:definition:step",
-        "in": 247
+        "in": 248
       },
       {
         "id": "minimal/Task.v:30:definition:step",
-        "in": 247
+        "in": 248
+      },
+      {
+        "id": "coq/audit/PricingBoundary.v:9:definition:step",
+        "in": 246
+      },
+      {
+        "id": "coq/kernel/foundation/LRecursion.v:105:inductive:step",
+        "in": 246
       },
       {
         "id": "coq/kernel/reductions/RFC9162Merkle.v:53:definition:c",
         "in": 246
       },
       {
-        "id": "coq/audit/PricingBoundary.v:9:definition:step",
-        "in": 245
-      },
-      {
-        "id": "coq/kernel/foundation/LRecursion.v:105:inductive:step",
-        "in": 245
-      },
-      {
         "id": "minimal/EditionCapacity.v:14:definition:step",
-        "in": 243
+        "in": 244
       },
       {
         "id": "coq/audit/ValuationBoundary.v:9:definition:step",
-        "in": 242
+        "in": 243
       },
       {
         "id": "coq/kernel/reductions/RFC9162Merkle.v:62:definition:l",
@@ -174992,12 +175205,12 @@
         "in": 116
       },
       {
-        "id": "minimal/MuCore.v:199:definition:s0",
+        "id": "coq/kernel/reductions/RFC9162Merkle.v:57:definition:j",
         "in": 114
       },
       {
-        "id": "coq/kernel/reductions/RFC9162Merkle.v:57:definition:j",
-        "in": 113
+        "id": "minimal/MuCore.v:199:definition:s0",
+        "in": 114
       }
     ],
     "topFilesByDecl": [
@@ -175106,7 +175319,7 @@
       "count": 18,
       "largest": [
         {
-          "size": 3290,
+          "size": 3292,
           "sample": [
             "coq/audit/AdaptiveBlindness.v:17:fixpoint:probe",
             "coq/audit/AdaptiveBlindness.v:25:definition:visible",

@@ -279,7 +279,7 @@ jobs:
         # pytest collects can run, with no toolchain-missing skips.
         uses: ./.github/actions/apt-install
         with:
-          packages: coq coinor-csdp libcoq-mathcomp-field ocaml ocaml-findlib
+          packages: coq coinor-csdp libcoq-mathcomp-field libcoq-mathcomp-analysis ocaml ocaml-findlib
 
       - name: Capture toolchain version
         # Match the cache-key construction used by build-coq so both jobs
@@ -387,6 +387,17 @@ jobs:
           if-no-files-found: ignore
           retention-days: 7
 
+  book-lean:
+    name: Book proofs (Lean)
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+      - uses: leanprover/lean-action@v1
+        with:
+          lake-package-directory: monograph/checks/lean
+          build: "true"
+          use-mathlib-cache: "true"
+
   # Dependency audit (independent)
   dependencies:
     name: Dependency security scan
@@ -413,7 +424,7 @@ jobs:
   verify-summary:
     name: Verification Summary
     runs-on: ubuntu-24.04
-    needs: [build-coq, proof-check, proof-repro-gate, python-tests, book-build, dependencies]
+    needs: [build-coq, proof-check, proof-repro-gate, python-tests, book-build, book-lean, dependencies]
     if: always()
     steps:
       - name: Check job results
@@ -427,11 +438,12 @@ jobs:
           | Proof verification (inquisitor + bedrock gate + assumption receipt) | ${{ needs.proof-check.result }} |
           | Proof reproducibility gate (clean rebuild + coqchk) | ${{ needs.proof-repro-gate.result }} |
           | Python Tests | ${{ needs.python-tests.result }} |
+          | Book proofs (Lean) | ${{ needs.book-lean.result }} |
           | Book build | ${{ needs.book-build.result }} |
           | Dependency Scan | ${{ needs.dependencies.result }} |
 
           Critical path: build-coq → proof-check, in parallel with
-          proof-repro-gate, python-tests, book-build, dependencies.
+          proof-repro-gate, python-tests, book-build, book-lean, dependencies.
 
           The nightly CI (Full) adds the full kernel-conversion vacuity sweep.
           EOF
