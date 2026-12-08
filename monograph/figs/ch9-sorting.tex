@@ -1,4 +1,4 @@
-\begin{thfigure}{Find the false claim on the YES side. How did it get there? The door can keep a decision in place even when the person who made it got it wrong.}
+\begin{thfigure}{The red arc shows how the door swings. Follow the two black arrows that cross the wall. Which label changes as you cross: the reading above the wall, or the truth of the claim beside your dot? On the right, look for an arrow that would take you home again.}
 \begin{tikzpicture}[x=1cm,y=1cm]
   % light from the upper left: the floor of the field darkens toward the lower right
   \def\pip#1#2{\fill[th-ink] (#1,#2) circle (0.05);}
@@ -23,7 +23,7 @@
   \draw[th pen,step tip] (8.7,3.53) .. controls (9.1,3.65) and (9.5,3.55) .. (9.8,3.33);
   \draw[th pen,step tip] (6.66,0.42) .. controls (6.45,0.8) and (6.5,1.1) .. (6.8,1.22);
   \draw[th pen,step tip] (9.58,1.17) .. controls (9.8,1.1) and (10.0,1.25) .. (10.08,1.44);
-  \node[th small,align=left,anchor=north west] at (7.05,0.98) {no step leads\\back out};
+  \node[th small,align=left,anchor=north west] at (7.05,1.23) {no step leads\\back out};
   % ---------------- the wall, with its doorway ----------------
   \fill[th lighthatch] (5.6,-0.6) -- (5.75,-0.67) -- (5.75,1.72) -- (5.6,1.8) -- cycle;
   \fill[th lighthatch] (5.6,2.9) -- (5.75,2.82) -- (5.75,5.0) -- (5.6,5.07) -- cycle;
@@ -48,8 +48,8 @@
   \thline[th pen,th tip]{(3.6,1.85) .. controls (4.5,1.9) and (5.0,2.08) .. (5.45,2.1) .. controls (6.1,2.12) and (6.8,1.9) .. (7.25,1.78)}
   \thshut{7.4}{2.44}{0.11}
   \thshut{7.45}{1.76}{0.11}
-  \node[th small,anchor=west,text=th-faint] at (7.6,2.48) {claim true};
-  \node[th small,anchor=west,text=th-faint] at (7.65,1.74) {claim false};
+  \node[th small,anchor=west] at (7.6,2.48) {claim true};
+  \node[th small,anchor=west] at (7.65,1.74) {claim false};
   \node[th small,align=left,anchor=west] at (8.95,2.12) {settled,\\either way};
   % ---------------- the door: hinged at the top of the doorway, swung wide into yes ----------------
   \draw[th red,line width=0.7pt,dash pattern=on 2pt off 1.5pt] (5.45,1.8) arc[start angle=-90,end angle=-16,radius=1.1];
