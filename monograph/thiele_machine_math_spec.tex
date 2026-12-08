@@ -2463,10 +2463,11 @@ E\ \ge\ |b_n|-|b_0|\ \ge\ 2u-[\,g(b_0)=\mathrm{yes}\,]\ \ge\ 2u-1 .\qedhere
 \begin{remark}[Outside the two conditions are the other two doors]\label{spec:other-doors} \kind{shown for the examples; sorting what lies outside the two conditions into these two doors is chosen (how the doors are named)}
 If (C2) fails, a box that a write takes down unlocks every round with no wrong answer: with $E=1$, the check
 setting the box up, the failing write setting it down, and $g$ the identity, every round unlocks. That is the
-third door, and by Proposition~\ref{spec:toggle-merges} it merges at the wipe and at the check. If (C1) fails,
-the glance reads enough of the value to tell passing from failing; either it repeats the check, which is no
-shortcut, or it ties a box to the value, which is the fourth door, priced in room by
-Proposition~\ref{spec:value-room}.
+third door, and by Proposition~\ref{spec:toggle-merges} it merges at the wipe and at the check. If (C1) fails, the guard can use information beyond the box memory. For example, it may repeat the
+check or consult a box keyed to the current value. Even a single observed bit of the value can affect its
+decision. Failure of (C1) alone implies neither that the whole value is read nor that the shortcut is sound.
+The room bound in Proposition~\ref{spec:value-room} uses the additional requirement of answering exact
+membership for every set of previously checked passing values.
 \end{remark}
 
 \argued{sec:reading-box}

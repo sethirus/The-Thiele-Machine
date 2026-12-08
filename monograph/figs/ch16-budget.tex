@@ -1,4 +1,4 @@
-\begin{thfigure}{Read down. Every lock and every unlock after the first has to raise a box, and boxes only go up, so five boxes buy three unlocked rounds and then the long way for good.}
+\begin{thfigure}{Start at the top with permission already granted. Each new red cup changes the guard's answer. Find the three rows where the guard says yes. How many cups would a fourth yes and its following no need?}
 \begin{tikzpicture}[x=1cm,y=1cm]
   % a small cup: \cupdown{x}{y}{colour} upside down, \cupup{x}{y}{colour} right side up
   \def\cupdown#1#2#3{%
@@ -26,8 +26,8 @@
       \ifnum\c<\k \cupup{0.9*\c-0.9}{\y}{th-ink}\fi
       \ifnum\c=\k \cupup{0.9*\c-0.9}{\y}{th-red}\fi
       \ifnum\c>\k \cupdown{0.9*\c-0.9}{\y}{th-ink}\fi}
-    \ifodd\k \node[th label,anchor=base east,text=th-faint] at (-0.85,\y+0.12) {\lock};
-      \node[th small,anchor=base west,text=th-faint] at (4.45,\y+0.12) {\what};
+    \ifodd\k \node[th label,anchor=base east,text=th-ink] at (-0.85,\y+0.12) {\lock};
+      \node[th small,anchor=base west,text=th-ink] at (4.45,\y+0.12) {\what};
     \else \node[th label,anchor=base east] at (-0.85,\y+0.12) {\lock};
       \node[th label,anchor=base west] at (4.45,\y+0.12) {\what};\fi}
 \end{tikzpicture}

@@ -1,4 +1,4 @@
-\begin{thfigure}{Read the number on the last edition 0. It's 3. The box is still up from the first edition 0, when the number was even. What would the shortcut say about 3?}
+\begin{thfigure}{Follow the edition-zero cup across the four columns. At ASK the holder contains 3. Compare the quick button's answer with three times three.}
 \begin{tikzpicture}[x=1cm,y=1cm]
   % a small cup: \cupdown{x}{y}{colour} upside down, \cupup{x}{y}{colour} right side up
   \def\cupdown#1#2#3{%
@@ -20,7 +20,7 @@
     \end{scope}}
   \def\dx{2.45}\def\xo{3.9}
   % the four moves, read across
-  \foreach \m [count=\i from 0] in {check,write 1,write 3,ask}{\node[th caps] at (\xo+\i*\dx,3.75) {\m};}
+  \foreach \m [count=\i from 0] in {check,write 1,write 3,ask}{\node[th caps,text=th-ink] at (\xo+\i*\dx,3.75) {\m};}
   \foreach \i in {0,1,2}{\thline[th pen,th tip,line width=0.6pt]{(\xo+\i*\dx+0.75,2.75) -- (\xo+\i*\dx+\dx-0.75,2.75)}}
   % the number in the slot
   \node[th label,anchor=east] at (\xo-1.1,2.75) {the number};
@@ -32,7 +32,7 @@
   % its edition: two of them, and after 1 comes 0 again
   \node[th label,anchor=east] at (\xo-1.1,1.75) {its edition};
   \foreach \e [count=\i from 0] in {0,1,0,0}{\node[th label] at (\xo+\i*\dx,1.75) {\e};}
-  \node[th small,text=th-faint,anchor=north] at (\xo+2*\dx,1.55) {round again};
+  \node[th small,text=th-ink,anchor=north] at (\xo+2*\dx,1.55) {round again};
   % the box for each edition
   \node[th label,anchor=east] at (\xo-1.1,0.55) {the box for edition 0};
   \node[th label,anchor=east] at (\xo-1.1,-0.55) {the box for edition 1};

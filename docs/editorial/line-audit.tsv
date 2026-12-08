@@ -5774,248 +5774,248 @@ page	line	decision	reading	revision	original
 185	30	retain	Let the machine consult its saved answer before deciding to skip a check.		nothing in the machine read it. A machine that reads its box to take a shortcut isn’t
 185	31	retain	Covering the deciding card can remove the information needed for the next move.		the machine this chapter studied: cover the box and the steps change. So what
 185	32	retain	Ask what earns a shortcut and what could invalidate it before Chapter 16.		happens when the machine actually reads its box? That’s the next chapter.
-186	1	pending			CHAPTER 16
-186	2	pending			Reading the box
-186	3	pending			Leave the cup where the machine can see it. If it’s up, let the machine go straight
-186	4	pending			through a door. If it’s down, make it do the check. The cup just made a difference to
-186	5	pending			what the next step was. Cover it this time. What rule will you give the machine for
-186	6	pending			choosing the door?
-186	7	pending			Reading a mark can save doing the job over. Now change the thing you checked
-186	8	pending			and leave the mark alone. Which door opens?
-186	9	pending			16.1 The shortcut
-186	10	pending			Put 4 in the box. There’s a quick way to do the next job when the number is even.
-186	11	pending			Otherwise you have to go the long way, a thousand steps that work on any number.
-186	12	pending			Check the 4. It’s even. Turn up the cup and go the quick way.
-186	13	pending			Somebody writes 5 over the 4. Would you trust the cup now? Give each new
-186	14	pending			writing a fresh number of its own, its edition. A check of the 4 turns up the cup for
-186	15	pending			that edition. To take the shortcut, you have to find a cup turned up for what’s in the
-186	16	pending			box now.
-186	17	pending			From a clean start, does the shortcut ever give a wrong answer? Walk it. The
-186	18	pending			shortcut runs, so the box for the current edition is up. That box went up only right
-186	19	pending			after a check passed on that edition. Nothing has written to the number since,
-186	20	pending			because any write would have moved it to a new edition. So the number is the one
-186	21	pending			that passed, the property still holds, and the shortcut is right. That’s chapter eight’s
-186	22	pending			four conditions, doing a job: same property, same thing, same edition, honest check.
-186	23	pending			And look at what it does to covering the box. Cover it with your hand and you
-186	24	pending			no longer get the same run step for step, because the machine with the box takes
-186	25	pending			the one-step road where the machine without it takes the thousand-step one. You
-186	26	pending			get the same answers, by a different number of steps. So this isn’t chapter fifteen’s
-186	27	pending			machine. The box has stopped being a passenger.
-186	28	pending			Say you ask me for seven times eight twice. The second time I can give you the 56
-186	29	pending			I wrote down the first time. A computer can keep answers for reuse too. The place it
-186	30	pending			keeps them is called a cache. What I want to show you is what keeping the shortcut
-186	31	pending			honest costs, because it’s chapter two’s bill again, in four different currencies.
-186	32	pending			186
-187	1	pending			16.2 Four doors   187
-187	2	pending			16.2 Four doors
-187	3	pending			The weak spot is the edition. It’s a counter, and on a finite machine a counter can’t
-187	4	pending			climb forever. So what do you do? There are four doors, and I’ll walk through each
-187	5	pending			one with the machine that walks through it, the way chapter three did.
-187	6	pending			The first door: let the editions wrap around. Say there are two editions, 0 and 1,
-187	7	pending			and after 1 comes 0 again. Four moves are enough to break it. Check the number 0.
-187	8	pending			It’s even, so the box for edition 0 goes up. Write 1, and you’re on edition 1. Write
-187	9	pending			3, and you’re on edition 0 again. Now ask. The box for edition 0 is still up, so the
-187	10	pending			shortcut runs on 3, which is odd, and gives the wrong answer. The box was about
-187	11	pending			the first edition 0, and the shortcut is looking at the second. That’s chapter twelve’s
-187	12	pending			coin that moved, with a bad coin. And it’s chapter eleven’s lesson too: a counter
-187	13	pending			that goes back down gets leaned on at exactly the place where it goes down.
-187	14	pending			CHECK              WRITE 1             WRITE 3                ASK
-187	15	pending			the number             0                   1                   3                   3
-187	16	pending			its edition          0                   1                   0                   0
-187	17	pending			round again
-187	18	pending			the box for edition 0
-187	19	pending			the box for edition 1
-187	20	pending			0 is even: up it goes                                  still up, so the shortcut
-187	21	pending			runs on 3, and 3 is odd
-187	22	pending			Read the number on the last edition 0. It’s 3. The box is still up from the first edition 0, when the number
-187	23	pending			was even. What would the shortcut say about 3?
-187	24	pending			Programmers know this one. IBM’s manual for its System/370 computers, in
-187	25	pending			the edition of 1974 as revised in 1975, warns about it in a note on an instruction
-187	26	pending			called Compare Double and Swap. One program reads the head of a list; meanwhile
-187	27	pending			another program “removes the first two messages and then adds the first message
-187	28	pending			back into the chain,” and the first program, on continuing, “is not aware that the
-187	29	pending			list is changed.” The fix in the note is a change number in the word next door,
-187	30	pending			“incremented for each modification of the list.” That brings the risk down “to a
-187	31	pending			negligible level.” For the trap to spring now, the first program has to be held up for a
-187	32	pending			whole multiple of 2 to the 32nd changes. That’s the first door with a very big wheel.
-187	33	pending			R. Kent Treiber, at IBM, drew the same accident in a 1986 report and fixed it with a
-187	34	pending			counter. The name came later: “the ABA problem,” a value that goes from A to B
-187	35	pending			and back to A, so a check that only looks at the value is fooled. The earliest I can
-187	36	pending			find it is in Maged Michael and Michael Scott’s reports, dated December 1995, and
-188	1	pending			188   16 Reading the box
-188	2	pending			their 1996 paper, and one of the reports already puts it in quotation marks, so it
-188	3	pending			may be older.
-188	4	pending			The second door: never reuse an edition. Each edition gets its own box, and a
-188	5	pending			write moves to an edition that’s never been used. Every box stays up for good, so
-188	6	pending			this is still a Thiele machine, and the shortcut is never wrong. But it pays in chapter
-188	7	pending			two’s second column: fresh paper, a new edition on every write. On a finite machine
-188	8	pending			that’s a budget. Once the editions run out, the honest move is a mark that goes up
-188	9	pending			for good and says “spent,” and from then on the machine takes the long way. That’s
-188	10	pending			chapter eighteen’s bank of fuses, one blown per update, with a design rule to make
-188	11	pending			sure there are enough.
-188	12	pending			The third door: keep one box and knock it down on every write. Imagine a
-188	13	pending			penciled answer beside a sum. When somebody changes a number in the sum, erase
-188	14	pending			the penciled answer. Next time you have to do the sum again. Programmers call the
-188	15	pending			saved answer a cache and the erasing an invalidation. Under this rule the shortcut
-188	16	pending			is never wrong. But the box comes down, so it isn’t a Thiele record any more; it’s
-188	17	pending			chapter fourteen’s toggle. And it doesn’t get out of chapter two either. Make the
-188	18	pending			write as gentle as you like, even one that just flips the number between 0 and 1, so
-188	19	pending			that on the number alone no two starts ever land in the same place. Knocking the
-188	20	pending			box down still merges. The number with its box up and the same number with its
-188	21	pending			box down both end up at the flipped number with its box down. Two arrows meet.
-188	22	pending			That’s chapter six’s WIPE. And the passing check that put the box up merged two
-188	23	pending			states too: the number with its box down and the same number with its box already
-188	24	pending			up both land on box up. The toggle pays twice.
-188	25	pending			The fourth door: don’t tie the box to the edition at all. Tie it to the value that
-188	26	pending			was checked. “6 is even” never goes stale. Write a different number, and the box for
-188	27	pending			6 is still true, because it’s about 6, not about whatever’s in the slot. Come back to
-188	28	pending			6 later and the box is waiting. No editions, nothing wraps, nothing gets knocked
-188	29	pending			down, and every box stays up for good, so it’s a Thiele machine and the shortcut is
-188	30	pending			never wrong. It pays in room: one box for every different value that ever passed.
-188	31	pending			The proof of the doors, further on, counts it. When the values are few, it’s few boxes.
-188	32	pending			This door has an inventor. Donald Michie, at the University of Edinburgh, wrote
-188	33	pending			in Nature in April 1968 about what he called memo functions. Give a function two
-188	34	pending			parts, he said, a “rule part,” the procedure that works the answer out, and a “rote
-188	35	pending			part,” a look-up table, and let the machine use whichever suits the moment, so that
-188	36	pending			“each evaluation by rule adds a fresh entry to the rote.” The word programmers use
-188	37	pending			now, memoization, grew out of his; it isn’t in the paper. His rote is a box tied to the
-188	38	pending			value: once an input has been worked out, it never needs working out again.
-189	1	pending			16.3 Running all four   189
-189	2	pending			16.3 Running all four
-189	3	pending			I ran all four on the same twenty thousand programs, forty moves each, on a number
-189	4	pending			from 0 to 5, with the long way at a thousand steps and the shortcut at one. Each
-189	5	pending			move is drawn at random: one time in five it writes a number picked evenly from
-189	6	pending			the six, fifteen times in a hundred it checks whether the number is even and raises
-189	7	pending			the box if it is, and the rest of the time it asks for the answer. The doors that never
-189	8	pending			reuse an edition get four editions to spend, 0 to 3, the same four the first door wraps
-189	9	pending			around in.
-189	10	pending			Door                                    Wrong answers       Average steps     A Thiele
-189	11	pending			machine?
-189	12	pending			No shortcut at all, the long way ev-                   0           25,992
-189	13	pending			ery time
-189	14	pending			1. Box stays up, editions wrap                   37,564            17,027     yes, and wrong
-189	15	pending			around
-189	16	pending			2. Box stays up, editions never                        0           22,529     yes
-189	17	pending			reused (four to spend)
-189	18	pending			3. One box, knocked down by every                      0           20,082     no: a toggle
-189	19	pending			write
-189	20	pending			4. Box tied to the value checked                       0           17,997     yes
-189	21	pending			Twenty thousand programs of forty moves each, on a number from 0 to 5; the long way costs a
-189	22	pending			thousand steps and the shortcut one. The wrong-answer column adds up the errors in all twenty
-189	23	pending			thousand runs. The steps column is the average for one run.
-189	24	pending			The first door is the fastest, and it’s fast because it’s wrong, like some first drafts
-189	25	pending			I’ve been handed. The other three are never wrong. On these small numbers the
-189	26	pending			fourth door saves the most, and never needed more than three boxes, because only
-189	27	pending			0, 2 and 4 are even.
-189	28	pending			16.4 Why the other doors exist
-189	29	pending			If the fourth door is that good, why doesn’t everyone always tie the box to the value?
-189	30	pending			Ask chapter eight’s warehouse question. In the run above, the data is one small
-189	31	pending			number, and finding its box takes one look. Make the data chapter eight’s list of
-189	32	pending			a thousand numbers. A box tied to the value of the whole list can only be found
-189	33	pending			by reading the whole list, to know which list you’re holding. Reading a thousand
-189	34	pending			numbers takes about as long as checking whether they’re sorted, which was the
-189	35	pending			check you wanted to skip.
-189	36	pending			So on big data the fourth door has three ways forward, and each one is a bill
-189	37	pending			you’ve already seen. You can tie the box to a short fingerprint of the list instead. Then
-189	38	pending			two different lists can share a fingerprint, and so a box. That’s chapter eighteen’s
-189	39	pending			wall, scrambling functions that make that hard but not impossible, and when it
-189	40	pending			happens it’s the first door’s wrong answer again. Or you can never change a list at
-190	1	pending			190   16 Reading the box
-190	2	pending			all. Keep exactly one copy of each different list and hand around a pointer to it, so
-190	3	pending			the box can sit on the pointer and be found in one glance; that’s fresh memory for
-190	4	pending			every new list. Or you can go back to the second or third door. Put the box on the
-190	5	pending			container instead of the value, and let a write move the edition or knock the box
-190	6	pending			down, so a later step can find it in one glance.
-190	7	pending			Keeping one copy of each value is old too. Andrei Ershov, in a paper printed
-190	8	pending			in Russian in 1958 and translated into English the same year in the first volume
-190	9	pending			of the Communications of the ACM, gave a program that writes programs a way
-190	10	pending			never to work out the same expression twice. It scrambled each instruction into a
-190	11	pending			number that said where to look, checked whether that place already held the same
-190	12	pending			instruction, and reused it if so, in time that grows with the number of instructions
-190	13	pending			instead of its square. Donald Knuth credits him, along with Gene Amdahl, as an
-190	14	pending			independent discoverer of that kind of table. In 1974 Eiichi Goto, at the University
-190	15	pending			of Tokyo, built the idea into a version of Lisp, from a proposal he’d made with three
-190	16	pending			colleagues the year before, and called it monocopy: no two copies of the same
-190	17	pending			structure, so that checking whether two are equal becomes checking whether they’re
-190	18	pending			the same one. (This is Andrei Ershov, the programmer. The Ershov whose ladder
-190	19	pending			came up in chapter fourteen is Yuri, a logician.)
-190	20	pending			16.5 What the doors say
-190	21	pending			Every time a box goes up, it pays the toll, because on a finite machine that’s two
-190	22	pending			arrows meeting, and that’s chapter two and chapter three. That part was already
-190	23	pending			in the book. What this chapter adds is the second bill. Keeping a shortcut honest
-190	24	pending			after the data changes costs one more thing, and there are four ways to pay it: fresh
-190	25	pending			editions, which is fresh paper or a fuse budget; a box that comes down, which leaves
-190	26	pending			the definition and merges at the wipe; room for every value checked; or nothing,
-190	27	pending			and wrong answers.
-191	1	pending			16.5 What the doors say   191
-191	2	pending			1                   2                     3                 4
-191	3	pending			0                up       down
-191	4	pending			0
-191	5	pending			1
-191	6	pending			2
-191	7	pending			3                                   0   2   4
-191	8	pending			1
-191	9	pending			SPENT                 down
-191	10	pending			editions           editions            one box,           box tied to
-191	11	pending			wrap around        never reused        knocked down          the value
-191	12	pending			nothing, and       fresh paper,       comes down,         room for every
-191	13	pending			wrong answers      a fuse budget     merges at the wipe     value checked
-191	14	pending			The four doors, and what each one pays.
-191	15	pending			Programmers have used all four for decades, often more than one at once. What
-191	16	pending			this chapter adds is that they’re four ways of paying chapter two’s bill, and that
-191	17	pending			under two conditions there’s no fifth. Here’s the proof.
-191	18	pending			Start with what the guard is allowed to see. The guard is whatever decides, when
-191	19	pending			you ask, whether the shortcut may run, like the rule at the start of this chapter. The
-191	20	pending			first condition is that its glance can’t tell a passing value from a failing one. If it
-191	21	pending			can, then either it’s doing the check over again, which is no shortcut, or it’s reading
-191	22	pending			the value. Reading all of it is the fourth door, with its bill of room and, on big data,
-191	23	pending			the time the reading takes. If it reads only a fingerprint, two values can share a
-191	24	pending			fingerprint, which is the first door’s wrong answer again. The second condition is
-191	25	pending			that the memory the guard reads is made only of boxes that go up and never come
-191	26	pending			down. If some of it can come back down, that’s the third door.
-191	27	pending			Under those two conditions, run the same moves over and over. Write a passing
-191	28	pending			value, check it, and ask. Then write a failing value, and ask again. The glance can’t
-191	29	pending			tell the two values apart, so whether the shortcut is unlocked depends only on the
-191	30	pending			boxes. If it’s still unlocked after the failing write, it answers wrong, and that’s the
-191	31	pending			first door.
-191	32	pending			So say it never answers wrong. Then every round that unlocks needs the boxes
-191	33	pending			in an unlocked state after the check and in a locked state after the failing write. The
-191	34	pending			boxes have to change between those two moments, and they have to change again
-191	35	pending			before the next round can unlock. A number of unlocked rounds needs at least twice
-191	36	pending			that many changes, less one, so three rounds need five.
-191	37	pending			But boxes only go up. Each change raises at least one box and none ever comes
-191	38	pending			back, so with E boxes there are at most E changes in the whole run. That makes
-191	39	pending			twice the number of unlocked rounds at most E plus one. Five boxes buy three
-192	1	pending			192   16 Reading the box
-192	2	pending			unlocked rounds at most. That count lets the boxes start out unlocked, with a raised
-192	3	pending			box meaning spent. If a clean start with every box down has to be locked as well,
-192	4	pending			the first unlocking is one more change, and twice the unlocked rounds is at most E.
-192	5	pending			After that the shortcut never unlocks again, and the machine takes the long way for
-192	6	pending			good.
-192	7	pending			That’s a budget, the second door. It’s chapter two’s chairs once more, more
-192	8	pending			changes needed than boxes to spend them on. The count is in print as a fact about
-192	9	pending			memory. Ronald Rivest and Adi Shamir, asking in 1982 how to reuse a memory
-192	10	pending			whose bits can only go from 0 to 1, note in passing that writing one bit of news t
-192	11	pending			times takes t of them. The guard’s lock is that one bit, written twice a round.
-192	12	pending			unlocked                                               round one: the shortcut runs
-192	13	pending			locked                                              a failing value is written
-192	14	pending			unlocked                                               round two
-192	15	pending			locked                                              a failing value is written
-192	16	pending			unlocked                                               round three
-192	17	pending			locked                                              no box left to raise: the long way from here on
-192	18	pending			Read down. Every lock and every unlock after the first has to raise a box, and boxes only go up, so five
-192	19	pending			boxes buy three unlocked rounds and then the long way for good.
-192	20	pending			The fourth door’s room is a count of its own. Say every value that’s been checked
-192	21	pending			has to stay unlocked, all at once, through any writes. Take two different sets of
-192	22	pending			checked values. Some value is in one set and not the other, and the guard has to
-192	23	pending			unlock it for one and not for the other, so the memory has to be in two different
-192	24	pending			states. With k passing values there are 2 to the k sets, so the memory needs 2 to
-192	25	pending			the k states, which takes k boxes, one for each value. In the run above the passing
-192	26	pending			values were 0, 2 and 4, so that’s eight sets, eight states and three boxes.
-192	27	pending			So under the two conditions, wrong answers or a budget are the only outcomes.
-192	28	pending			Step outside them and you’ve gone through one of the other two doors, but that
-192	29	pending			part I didn’t prove. It’s how I named the doors. Whatever drops the first condition I
-192	30	pending			call the fourth door or a re-check, and whatever drops the second I call the third.
+186	1	retain	Chapter number follows the record-cover experiment directly.		CHAPTER 16
+186	2	retain	Reading the box sets the opposite experiment to covering it.		Reading the box
+186	3	revise	The machine going through a door leaves us guessing what it's trying to do.	Put a numbered card in the holder and ask for triple its value.	Leave the cup where the machine can see it. If it’s up, let the machine go straight
+186	4	revise	Down actually sends ASK to the reliable long calculation; CHECK is a separate operation.	Separate ASK, CHECK and the two ways to answer.	through a door. If it’s down, make it do the check. The cup just made a difference to
+186	5	revise	Cover test needs an observable difference in the two runs.	Compare 12 in one step with 12 in a thousand after checking 4.	what the next step was. Cover it this time. What rule will you give the machine for
+186	6	revise	Choosing which door means little before we know where the doors go.	Put the arithmetic job before the choice.	choosing the door?
+186	7	revise	We need an actual check to tell what its mark remembers.	Let the reader check the 4 for evenness.	Reading a mark can save doing the job over. Now change the thing you checked
+186	8	revise	The question can be tested more sharply than opening a door.	Replace 4 with 5 and work both candidate answers.	and leave the mark alone. Which door opens?
+186	9	retain	The shortcut heading names the device we are about to try.		16.1 The shortcut
+186	10	revise	The next job is unspecified even though there is a definite one in the example.	Give both buttons their answer rule before the first use.	Put 4 in the box. There’s a quick way to do the next job when the number is even.
+186	11	revise	Separate invented answer-work units from the difficulty of multiplying.	Name one step for quick and a thousand for long as the game's scoring.	Otherwise you have to go the long way, a thousand steps that work on any number.
+186	12	revise	The statement that four is even can be verified at the desk.	Split four into two pairs and turn up the initially down cup.	Check the 4. It’s even. Turn up the cup and go the quick way.
+186	13	revise	Trust now has a test in the reader's hands.	Look at the visible up cup and compare minus one with fifteen.	Somebody writes 5 over the 4. Would you trust the cup now? Give each new
+186	14	retain	An edition as a number for this particular writing is worth preserving.		writing a fresh number of its own, its edition. A check of the 4 turns up the cup for
+186	15	revise	Which cup licenses which writing needs a label the reader could actually make.	Label edition zero checked even and leave the new edition's cup down.	that edition. To take the shortcut, you have to find a cup turned up for what’s in the
+186	16	revise	The word now is doing nearly all the work.	Specify that ASK reads the current edition's own cup.	box now.
+186	17	revise	Clean start must have a concrete meaning in the proof.	State that every cup started down.	From a clean start, does the shortcut ever give a wrong answer? Walk it. The
+186	18	retain	From a quick answer we can work backward to an up current cup.		shortcut runs, so the box for the current edition is up. That box went up only right
+186	19	retain	Only a passing check at this edition could have raised that cup.		after a check passed on that edition. Nothing has written to the number since,
+186	20	retain	A new edition on every write rules out a change since the check.		because any write would have moved it to a new edition. So the number is the one
+186	21	retain	Carrying the evenness fact across that interval proves the answer valid.		that passed, the property still holds, and the shortcut is right. That’s chapter eight’s
+186	22	revise	The checklist reads as a chapter reference before a demonstration.	Restate the four matches after proving them on the holder.	four conditions, doing a job: same property, same thing, same edition, honest check.
+186	23	revise	Anyone concealing the cup should know what the other player does.	Give the player without the cup the always-long strategy.	And look at what it does to covering the box. Cover it with your hand and you
+186	24	retain	Step-by-step replay is exactly the question inherited from Chapter 15.		no longer get the same run step for step, because the machine with the box takes
+186	25	retain	One and a thousand are the costs of two answers to the very same ASK.		the one-step road where the machine without it takes the thousand-step one. You
+186	26	revise	Two answers ought to be directly comparable by a newcomer.	Put 12 beside both action counts.	get the same answers, by a different number of steps. So this isn’t chapter fifteen’s
+186	27	revise	Passenger makes the claim too broad about the entire machine.	Focus on the timing of moves that now depend on the cup.	machine. The box has stopped being a passenger.
+186	28	retain	Seven times eight twice gives a plausible reason to reuse work.		Say you ask me for seven times eight twice. The second time I can give you the 56
+186	29	retain	Fifty-six written on paper exhibits the saved result.		I wrote down the first time. A computer can keep answers for reuse too. The place it
+186	30	revise	The cup so far has stored permission rather than 56.	Define cache and compare the slip and cup explicitly.	keeps them is called a cache. What I want to show you is what keeping the shortcut
+186	31	revise	Four currencies before seeing even one cost asks the reader to memorize a slogan.	End on when the saved result can safely be used.	honest costs, because it’s chapter two’s bill again, in four different currencies.
+186	32	retain	Folio closes the original chapter-opening page.		186
+187	1	retain	Running head places the first comparison in Four doors.		16.2 Four doors   187
+187	2	retain	Four doors is an established name here for the choice of designs.		16.2 Four doors
+187	3	revise	Counter exhaustion calls for something physical to run out of.	Give the shop exactly two edition labels.	The weak spot is the edition. It’s a counter, and on a finite machine a counter can’t
+187	4	revise	The reader can make the decision once both labels have been used.	Ask what to do after using 0 and 1.	climb forever. So what do you do? There are four doors, and I’ll walk through each
+187	5	revise	Walking through a door with a machine doesn't specify an action.	Invite the reader to play each design with the same cards.	one with the machine that walks through it, the way chapter three did.
+187	6	retain	Two labels are enough to show exactly where reuse goes wrong.		The first door: let the editions wrap around. Say there are two editions, 0 and 1,
+187	7	revise	The two zeros have distinct jobs from the start.	Specify number 0 at edition 0 before CHECK.	and after 1 comes 0 again. Four moves are enough to break it. Check the number 0.
+187	8	retain	Follow the move that raises the first cup then advances to edition 1.		It’s even, so the box for edition 0 goes up. Write 1, and you’re on edition 1. Write
+187	9	retain	Writing 3 returns to edition 0 with the stale cup still up.		3, and you’re on edition 0 again. Now ask. The box for edition 0 is still up, so the
+187	10	revise	Give the wrong answer a value the reader can check.	Compare minus one with nine.	shortcut runs on 3, which is odd, and gives the wrong answer. The box was about
+187	11	retain	The two appearances of the label are the heart of the mistake.		the first edition 0, and the shortcut is looking at the second. That’s chapter twelve’s
+187	12	revise	Bad coin requires recalling a second story to finish this one.	Contrast the checked first use with the unchecked new writing.	coin that moved, with a bad coin. And it’s chapter eleven’s lesson too: a counter
+187	13	revise	Where the counter goes down obscures which check is misused.	Leave the stale permission under ASK in view.	that goes back down gets leaned on at exactly the place where it goes down.
+187	14	revise	Button row correctly records four actual instructions but its small lettering is pale.	Keep the sequence and darken the heading ink.	CHECK              WRITE 1             WRITE 3                ASK
+187	15	retain	Numerals zero, one, three, three agree with CHECK and the two writes.		the number             0                   1                   3                   3
+187	16	retain	Edition row wraps while the value in the holder changes.		its edition          0                   1                   0                   0
+187	17	revise	Round again points at the right column but is faint.	Darken the wrap label.	round again
+187	18	retain	First cup row follows the edition-zero mark all the way to ASK.		the box for edition 0
+187	19	retain	Second cup row is down throughout because edition one was never checked.		the box for edition 1
+187	20	retain	Evenness explains why the first drawing already has the first cup up.		0 is even: up it goes                                  still up, so the shortcut
+187	21	retain	Final callout says exactly which odd value got the shortcut.		runs on 3, and 3 is odd
+187	22	revise	Caption should give the reader a job alongside the successive states.	Ask them to track the edition-zero cup across the four columns.	Read the number on the last edition 0. It’s 3. The box is still up from the first edition 0, when the number
+187	23	revise	Asking what it says about three can be mistaken for a yes/no query.	Compare the quick button's numerical answer with three times three.	was even. What would the shortcut say about 3?
+187	24	revise	Programmers know this one presumes the reader's membership in a club.	Introduce ABA by a small list with a visible first item.	Programmers know this one. IBM’s manual for its System/370 computers, in
+187	25	retain	Retain the 1974 manual and its 1975 revision as the source.		the edition of 1974 as revised in 1975, warns about it in a note on an instruction
+187	26	revise	Instruction name and head of a list arrive together before the reader has a list.	Put A first, leave and return to A.	called Compare Double and Swap. One program reads the head of a list; meanwhile
+187	27	revise	Two-message quotation is harder to act out than the underlying observation.	Use the A to B to A sequence.	another program “removes the first two messages and then adds the first message
+187	28	revise	Returning the first item can fool the observer who only saw the ends.	Ask whether seeing A twice shows the list was left alone.	back into the chain,” and the first program, on continuing, “is not aware that the
+187	29	retain	The manual's extra change number is evidence for the historical connection.		list is changed.” The fix in the note is a change number in the word next door,
+187	30	revise	Explain what incrementing buys before quoting the historical risk judgment.	Count the readings of the 32-bit number.	“incremented for each modification of the list.” That brings the risk down “to a
+187	31	retain	Keep the manual's negligible as its judgment of risk.		negligible level.” For the trap to spring now, the first program has to be held up for a
+187	32	revise	Two to the thirty-second is a lot to translate in one's head.	Print 4,294,967,296 and compare reuse with the fresh-edition rule.	whole multiple of 2 to the 32nd changes. That’s the first door with a very big wheel.
+187	33	revise	Fixed suggests a finite counter completely eliminates the possibility.	Credit Treiber's 1986 IBM discussion of a counter.	R. Kent Treiber, at IBM, drew the same accident in a 1986 report and fixed it with a
+187	34	retain	ABA names the apparent return to the earlier value.		counter. The name came later: “the ABA problem,” a value that goes from A to B
+187	35	retain	Seeing A again cannot distinguish an intervening B from no change.		and back to A, so a check that only looks at the value is fooled. The earliest I can
+187	36	retain	Credit Michael and Scott's December 1995 reports with the author's search qualification.		find it is in Maged Michael and Michael Scott’s reports, dated December 1995, and
+188	1	retain	Running head keeps the historical continuation within Chapter 16.		188   16 Reading the box
+188	2	retain	Quotation marks in one report are a reason to avoid claiming it coined ABA.		their 1996 paper, and one of the reports already puts it in quotation marks, so it
+188	3	retain	Keep the uncertainty about when the name was first used.		may be older.
+188	4	retain	Every new writing uses a different label under the second design.		The second door: never reuse an edition. Each edition gets its own box, and a
+188	5	revise	Every box stays up sounds as if even the unchecked boxes are already up.	Say earlier checked cups stay up for good.	write moves to an edition that’s never been used. Every box stays up for good, so
+188	6	revise	Readers should see one correct answer before trusting the classification.	Run ASK on 3 after exhausting the two labels.	this is still a Thiele machine, and the shortcut is never wrong. But it pays in chapter
+188	7	retain	Fresh paper pays for a different label at each write.		two’s second column: fresh paper, a new edition on every write. On a finite machine
+188	8	revise	Budget needs a precise last usable step.	Use edition 1 on the write of 1 and hit SPENT on the write of 3.	that’s a budget. Once the editions run out, the honest move is a mark that goes up
+188	9	retain	After the permanent SPENT mark every answer uses the long rule.		for good and says “spent,” and from then on the machine takes the long way. That’s
+188	10	revise	Let the fuse reference follow the illustration rather than explain exhaustion itself.	Show the correct nine before mentioning the fuse bank.	chapter eighteen’s bank of fuses, one blown per update, with a design rule to make
+188	11	revise	Enough for what needs a sequence of writes behind it.	Describe a fixed supply of fresh labels as a budget.	sure there are enough.
+188	12	retain	Third design clears the mark on every write.		The third door: keep one box and knock it down on every write. Imagine a
+188	13	revise	The pencil should remember the same fact as the old cup.	Draw a tick for a successful evenness check beside the holder.	penciled answer beside a sum. When somebody changes a number in the sum, erase
+188	14	revise	Erasing permission is different from erasing the numerical answer.	Change 4 to 5 and follow the now-blank slip.	the penciled answer. Next time you have to do the sum again. Programmers call the
+188	15	revise	Invalidation names making an old result unusable even if an implementation retains its bits.	Define the term after the eraser experiment.	saved answer a cache and the erasing an invalidation. Under this rule the shortcut
+188	16	retain	Correct answers can survive even though the tick comes back down.		is never wrong. But the box comes down, so it isn’t a Thiele record any more; it’s
+188	17	revise	The second bill is unclear without locating the two histories.	Start a separate experiment with a blank slip and a ticked slip.	chapter fourteen’s toggle. And it doesn’t get out of chapter two either. Make the
+188	18	retain	Flipping zero and one makes a write which preserves the value distinction.		write as gentle as you like, even one that just flips the number between 0 and 1, so
+188	19	retain	Value-only starts 0 and 1 still end in different values.		that on the number alone no two starts ever land in the same place. Knocking the
+188	20	revise	Spell out the starts to let someone replay the merge.	Use the number 0 twice with distinct slips.	box down still merges. The number with its box up and the same number with its
+188	21	retain	Either start finishes at 1 with a blank slip.		box down both end up at the flipped number with its box down. Two arrows meet.
+188	22	revise	Check the second merge rather than trusting a chapter mnemonic.	Ask for the two starts just before a successful CHECK.	That’s chapter six’s WIPE. And the passing check that put the box up merged two
+188	23	retain	At the same even number the marked and unmarked starts differ.		states too: the number with its box down and the same number with its box already
+188	24	revise	Pays twice can sound like a charge at every occurrence regardless of price rule.	Name the instruction-merge price and tell which two instructions incur it.	up both land on box up. The toggle pays twice.
+188	25	retain	Fourth design attaches the slip to the checked value.		The fourth door: don’t tie the box to the edition at all. Tie it to the value that
+188	26	retain	Six remains even when the table holds another number.		was checked. “6 is even” never goes stale. Write a different number, and the box for
+188	27	revise	Make the attempted misuse of the proof visible.	On 5, disallow borrowing the 6 cup.	6 is still true, because it’s about 6, not about whatever’s in the slot. Come back to
+188	28	retain	Returning to 6 allows the old mark to work again.		6 later and the box is waiting. No editions, nothing wraps, nothing gets knocked
+188	29	revise	There should be an operational guard behind the claim of safety.	ASK must find a label matching the current value.	down, and every box stays up for good, so it’s a Thiele machine and the shortcut is
+188	30	retain	Distinct values with passing checks require room for their distinct marks.		never wrong. It pays in room: one box for every different value that ever passed.
+188	31	revise	Few boxes is vague here.	Let the following trial give the actual maximum of three.	The proof of the doors, further on, counts it. When the values are few, it’s few boxes.
+188	32	revise	Claiming an inventor for the entire design goes beyond the historical example.	Credit Michie with his related 1968 arrangement.	This door has an inventor. Donald Michie, at the University of Edinburgh, wrote
+188	33	retain	Preserve Nature, the month and the historical term memo function.		in Nature in April 1968 about what he called memo functions. Give a function two
+188	34	retain	Rule part evaluates a function on the inputs at hand.		parts, he said, a “rule part,” the procedure that works the answer out, and a “rote
+188	35	retain	Rote part is the table of earlier results.		part,” a look-up table, and let the machine use whichever suits the moment, so that
+188	36	revise	Describe the actual table entry a reader might write.	Put the input alongside its answer.	“each evaluation by rule adds a fresh entry to the rote.” The word programmers use
+188	37	revise	Modern term deserves a spelling and an explanation of its connection to Michie.	Name memoization after describing the saved table entries.	now, memoization, grew out of his; it isn’t in the paper. His rote is a box tied to the
+188	38	revise	Once an input has been worked out assumes a stable calculation.	Reuse seven times eight because the same inputs give the same answer.	value: once an input has been worked out, it never needs working out again.
+189	1	retain	Running head locates the trial above its data.		16.3 Running all four   189
+189	2	retain	Running all four promises a shared test of the four designs.		16.3 Running all four
+189	3	revise	Shared programs prevent a lucky draw from favoring one design.	Explain their purpose and that each of the 20,000 starts at zero.	I ran all four on the same twenty thousand programs, forty moves each, on a number
+189	4	revise	Set the unit explicitly to steps to answer ASK.	Give prices for quick and long answers in the accounting paragraph.	from 0 to 5, with the long way at a thousand steps and the shortcut at one. Each
+189	5	retain	One fifth of instructions write, choosing among six equally likely numbers.		move is drawn at random: one time in five it writes a number picked evenly from
+189	6	retain	Fifteen checks per hundred is a probability for each draw.		the six, fifteen times in a hundred it checks whether the number is even and raises
+189	7	revise	The remaining probability can be counted directly.	Say sixty-five in a hundred ask for an answer.	the box if it is, and the rest of the time it asks for the answer. The doors that never
+189	8	retain	Four labels for both edition schemes makes their available stock comparable.		reuse an edition get four editions to spend, 0 to 3, the same four the first door wraps
+189	9	retain	Reuse belongs to the first machine in the comparison.		around in.
+189	10	revise	Wrong-answer counts and averages use distinct denominators.	Label column for answer work and spell out both units below the table.	Door                                    Wrong answers       Average steps     A Thiele
+189	11	revise	Entire-machine judgment cannot be inferred solely from whether a specific cup toggles.	Ask whether checked marks stay up.	machine?
+189	12	revise	Baseline has zero errors and its mean costs 25,992.	Print both values and identify its lack of marks.	No shortcut at all, the long way ev-                   0           25,992
+189	13	revise	Broken label needs a short complete baseline name.	Call this row Long answer every time.	ery time
+189	14	retain	Keep 37,564 errors and 17,027 answer steps as the wrapping result.		1. Box stays up, editions wrap                   37,564            17,027     yes, and wrong
+189	15	retain	Wrapping means labels return even though the previous check mark stays.		around
+189	16	retain	Unreused labels yield zero and 22,529 in this trial.		2. Box stays up, editions never                        0           22,529     yes
+189	17	retain	The four-label budget belongs with the never-reuse row.		reused (four to spend)
+189	18	revise	Numerals are 0 and 20,082; the toggle verdict is about this mark.	Put no in the column that asks whether a checked mark stays up.	3. One box, knocked down by every                      0           20,082     no: a toggle
+189	19	retain	Every write clears the slip including a write of the same number.		write
+189	20	retain	The checked value selects the mark in the last row, with zero errors and 17,997.		4. Box tied to the value checked                       0           17,997     yes
+189	21	revise	Repeating all sampling parameters in small print hides the needed denominator.	Caption starts with what is totaled over all twenty thousand runs.	Twenty thousand programs of forty moves each, on a number from 0 to 5; the long way costs a
+189	22	revise	The answering costs mustn't be mistaken for the cost of a write or lookup.	Explain exactly which instruction earns the counted steps.	thousand steps and the shortcut one. The wrong-answer column adds up the errors in all twenty
+189	23	revise	Average here discards a fractional remainder in the program.	Specify rounded down to a whole step per run.	thousand runs. The steps column is the average for one run.
+189	24	revise	Fastest would read like a timing measurement; the joke distracts from what was counted.	Say wrong quick answers also count as one step here.	The first door is the fastest, and it’s fast because it’s wrong, like some first drafts
+189	25	revise	Observed zeros and a universal accuracy claim have different evidence.	Compare the three sound designs on this particular trial.	I’ve been handed. The other three are never wrong. On these small numbers the
+189	26	retain	At most three marked values explains the space use for the fourth machine.		fourth door saves the most, and never needed more than three boxes, because only
+189	27	retain	Zero, two and four exhaust the passing test values.		0, 2 and 4 are even.
+189	28	retain	The opening question follows naturally from the cheapest correct entry in the trial.		16.4 Why the other doors exist
+189	29	retain	Ask why the value-keyed choice doesn't always win.		If the fourth door is that good, why doesn’t everyone always tie the box to the value?
+189	30	revise	Warehouse allusion asks the reader to retrieve the very example this paragraph needs.	Hand them a thousand-number list and a stored tick.	Ask chapter eight’s warehouse question. In the run above, the data is one small
+189	31	revise	Finding its box is free only in the trial's accounting.	Unprice the saved lookup by trying to identify a thousand-entry key.	number, and finding its box takes one look. Make the data chapter eight’s list of
+189	32	revise	A worst-case key comparison needs a pair that agrees on almost everything.	Put 1 through 999 at the start of both lists.	a thousand numbers. A box tied to the value of the whole list can only be found
+189	33	revise	Could have ended in 0 should actually change the answer.	Use 1000 as the checked last value and 0 as the possible replacement.	by reading the whole list, to know which list you’re holding. Reading a thousand
+189	34	revise	About as long hides that we are counting different operations.	Compare a thousand entry reads with 999 adjacent comparisons.	numbers takes about as long as checking whether they’re sorted, which was the
+189	35	retain	Sorting test here means deciding whether the given order is already sorted.		check you wanted to skip.
+189	36	revise	Large data deserve an example before three general remedies.	Start with two tiny lists and an actual filing number.	So on big data the fourth door has three ways forward, and each one is a bill
+189	37	revise	Short fingerprint needs an operation the reader can try.	Sum the entries and take the remainder modulo seven.	you’ve already seen. You can tie the box to a short fingerprint of the list instead. Then
+189	38	revise	Show the shared key on one sorted and one unsorted list.	Both 1,2,3 and 3,2,1 give six.	two different lists can share a fingerprint, and so a box. That’s chapter eighteen’s
+189	39	revise	Hard but not impossible does not imply a wrong answer if we verify the actual contents.	State the error requires trusting the matching number alone.	wall, scrambling functions that make that hard but not impossible, and when it
+189	40	revise	Immutability needs an explanation of how an address earns its status.	Introduce the single-copy arrangement in its own paragraph.	happens it’s the first door’s wrong answer again. Or you can never change a list at
+190	1	retain	Header keeps the page-turn continuation in Reading the box.		190   16 Reading the box
+190	2	revise	The reader needs to hold something that identifies the only copy.	Put its address on a slip and name it a pointer.	all. Keep exactly one copy of each different list and hand around a pointer to it, so
+190	3	revise	One glance conceals work done by the keeper of the list.	Describe matching a list when somebody first hands it in.	the box can sit on the pointer and be found in one glance; that’s fresh memory for
+190	4	retain	New lists need new storage; the two container designs can still be used.		every new list. Or you can go back to the second or third door. Put the box on the
+190	5	retain	Write can advance the edition or clear the mark on the same holder.		container instead of the value, and let a write move the edition or knock the box
+190	6	revise	Later one-glance lookups need maintenance on every write.	Put responsibility on whoever changes the contents.	down, so a later step can find it in one glance.
+190	7	revise	Introduce Ershov by the calculation he wanted to avoid repeating.	Start with the programmer's translation problem.	Keeping one copy of each value is old too. Andrei Ershov, in a paper printed
+190	8	retain	1958 Russian publication and English translation identify the source.		in Russian in 1958 and translated into English the same year in the first volume
+190	9	revise	Program that writes programs needs a concrete input and output.	Say calculations go in and machine instructions come out.	of the Communications of the ACM, gave a program that writes programs a way
+190	10	revise	Never doing a calculation twice hides when reuse is valid.	Ask about encountering the same calculation during translation.	never to work out the same expression twice. It scrambled each instruction into a
+190	11	retain	Calculated filing number gives a place to look and the candidate still needs comparison.		number that said where to look, checked whether that place already held the same
+190	12	revise	Unqualified linear time makes a promise about every possible crowd of collisions.	Explain saving comparisons with earlier instructions by examining a candidate group.	instruction, and reused it if so, in time that grows with the number of instructions
+190	13	revise	Knuth should come with his role when being quoted on priority.	Identify the computer scientist writing the history of these tables and preserve Amdahl's credit.	instead of its square. Donald Knuth credits him, along with Gene Amdahl, as an
+190	14	retain	Keep Goto and 1974 anchored to his building the one-copy design.		independent discoverer of that kind of table. In 1974 Eiichi Goto, at the University
+190	15	revise	Lisp should say what kind of thing the version belongs to.	Call it a programming language and retain the three colleagues' prior proposal.	of Tokyo, built the idea into a version of Lisp, from a proposal he’d made with three
+190	16	retain	Monocopy names the one-copy rule after it has been put to use.		colleagues the year before, and called it monocopy: no two copies of the same
+190	17	revise	Two equal structures need the same address by construction.	Give the condition under which comparing the slips settles equality.	structure, so that checking whether two are equal becomes checking whether they’re
+190	18	retain	Distinguish Andrei the programmer from the Ershov in the earlier chapter.		the same one. (This is Andrei Ershov, the programmer. The Ershov whose ladder
+190	19	retain	Yuri Ershov's ladder identifies the earlier logician.		came up in chapter fourteen is Yuri, a logician.)
+190	20	retain	Heading asks what conclusions the four experiments warrant.		16.5 What the doors say
+190	21	revise	A lasting raise needn't itself be the spot where two particular arrows meet.	Price the instruction that can bring distinct starts together.	Every time a box goes up, it pays the toll, because on a finite machine that’s two
+190	22	revise	Which price rule matters to the claim.	Name the finite-room rule and distinguish the cost of maintaining permission.	arrows meeting, and that’s chapter two and chapter three. That part was already
+190	23	revise	Keep two bills concrete after the timer experiment.	Ask what today's checked tick entitles its holder to tomorrow.	in the book. What this chapter adds is the second bill. Keeping a shortcut honest
+190	24	revise	Four ways to pay risks sounding like a classification of all hardware.	Set out the constructions and then prove the narrower guard bound.	after the data changes costs one more thing, and there are four ways to pay it: fresh
+190	25	retain	Edition supply and erased marks have distinct costs on these constructions.		editions, which is fresh paper or a fuse budget; a box that comes down, which leaves
+190	26	revise	Nothing as the first design's price hides its existing cups.	Name the stale check and the possible wrong answer at that door.	the definition and merges at the wipe; room for every value checked; or nothing,
+190	27	retain	Wrong answers are an actual cost witnessed by minus one.		and wrong answers.
+191	1	retain	The running title of the theorem passage sits over the picture.		16.5 What the doors say   191
+191	2	retain	Four numbered keystones organize the designs in order of introduction.		1                   2                     3                 4
+191	3	retain	Read 0 on the label wheel separately from the up and down starts of the third doorway.		0                up       down
+191	4	retain	The 0 at the top of the fresh-label stack is a different zero from the wrapping label.		0
+191	5	retain	Label 1 in the stack is used only once.		1
+191	6	retain	Label 2 belongs to the same finite budget.		2
+191	7	retain	Last fresh label is 3 while the nearby 0, 2 and 4 are passing values.		3                                   0   2   4
+191	8	retain	Wheel's other label is 1 and its two arrows show the reuse.		1
+191	9	retain	SPENT exhausts the labels; down is the common finish in the neighboring arch.		SPENT                 down
+191	10	retain	Read the top of each two-line descriptor across all four arches.		editions           editions            one box,           box tied to
+191	11	retain	Wrapping and never reused distinguish the first two schemes from clearing and value-keying.		wrap around        never reused        knocked down          the value
+191	12	revise	Nothing misdescribes the first door which already uses an edition wheel and marks.	Change its bill to a stale check followed by a wrong answer.	nothing, and       fresh paper,       comes down,         room for every
+191	13	retain	Fresh budget, merge and value storage match what the other three arches show.		wrong answers      a fuse budget     merges at the wipe     value checked
+191	14	revise	Caption repeats the heading even though there are four operations to find.	Ask the reader to find the returning label, SPENT, meeting arrows and value cups.	The four doors, and what each one pays.
+191	15	revise	The historical blanket claim needn't bear the weight of the following theorem.	Keep historical examples where they were actually introduced.	Programmers have used all four for decades, often more than one at once. What
+191	16	revise	Chapter two's bill alone gives no bound on the number of unlocked rounds.	Run a five-cup guard with a simple goal.	this chapter adds is that they’re four ways of paying chapter two’s bill, and that
+191	17	revise	No fifth is stronger than the two-condition theorem.	State which two rules the proof actually needs.	under two conditions there’s no fifth. Here’s the proof.
+191	18	revise	The guard can be played by a person reading just the cups.	Put the author in that seat and hide the holder.	Start with what the guard is allowed to see. The guard is whatever decides, when
+191	19	retain	Guard decides whether ASK can take the quick route.		you ask, whether the shortcut may run, like the rule at the start of this chapter. The
+191	20	revise	Not distinguishing values at a glance is weaker than saying the decision is fixed by memory alone.	Give the guard one fixed rule on the cup arrangement.	first condition is that its glance can’t tell a passing value from a failing one. If it
+191	21	revise	Seeing any information about a value doesn't imply it did the whole check.	Explain at proof's end which inference used the fixed cup-only rule.	can, then either it’s doing the check over again, which is no shortcut, or it’s reading
+191	22	revise	Reading all of a value also doesn't imply storing one mark per value.	Reserve the storage bound for exact membership in the checked set.	the value. Reading all of it is the fourth door, with its bill of room and, on big data,
+191	23	revise	A fingerprint collision need not cause an error.	Put the actual unsafe shortcut in the fingerprint example with its trust assumption.	the time the reading takes. If it reads only a fingerprint, two values can share a
+191	24	revise	A shared fingerprint creates potential ambiguity rather than forcing a specific decision.	Use the definite guard rule for this separate budget proof.	fingerprint, which is the first door’s wrong answer again. The second condition is
+191	25	retain	The finite supply of irreversible cups is the second essential condition.		that the memory the guard reads is made only of boxes that go up and never come
+191	26	retain	An erasable mark falls outside the rule used for this count.		down. If some of it can come back down, that’s the third door.
+191	27	revise	Repeating moves should mean a sequence the reader can perform.	Write and check the four first.	Under those two conditions, run the same moves over and over. Write a passing
+191	28	revise	Play both asks in each proposed round.	Ask on four, write five, ask again.	value, check it, and ask. Then write a failing value, and ask again. The glance can’t
+191	29	retain	Whether permission is given depends on the observed cups alone.		tell the two values apart, so whether the shortcut is unlocked depends only on the
+191	30	revise	Why wrong can be tested at the second ASK.	Compare minus one with fifteen.	boxes. If it’s still unlocked after the failing write, it answers wrong, and that’s the
+191	31	retain	An erroneous shortcut is exemplified by the first design.		first door.
+191	32	revise	Never wrong and getting a shortcut are logically separate.	Define a success as getting the quick button on the four.	So say it never answers wrong. Then every round that unlocks needs the boxes
+191	33	retain	Opposite decisions inside the same successful round require distinct patterns.		in an unlocked state after the check and in a locked state after the failing write. The
+191	34	retain	Reopening for any later success costs another change somewhere in between.		boxes have to change between those two moments, and they have to change again
+191	35	revise	Changes across skipped rounds deserve an explicit explanation.	Allow unsuccessful intervening rounds and note they restore no cups.	before the next round can unlock. A number of unlocked rounds needs at least twice
+191	36	revise	Three rounds need five only if all three unlock.	Speak the decisions in three yes/no pairs on successful rounds.	that many changes, less one, so three rounds need five.
+191	37	retain	At least one more cup goes up for each required change.		But boxes only go up. Each change raises at least one box and none ever comes
+191	38	revise	Introduce the letter with the thing counted.	Call E the number of entries on this checklist.	back, so with E boxes there are at most E changes in the whole run. That makes
+191	39	revise	Show the concrete failed attempt as well as the inequality.	Seven rises would be needed for a fourth success with five cups.	twice the number of unlocked rounds at most E plus one. Five boxes buy three
+192	1	retain	Running head returns the reader to the chapter after the page turn.		192   16 Reading the box
+192	2	revise	What is permitted at the start is an assumption about the guard's answer.	Give the first yes for free when deriving the larger bound.	unlocked rounds at most. That count lets the boxes start out unlocked, with a raised
+192	3	revise	A raised cup may mean spent but the bound needs only permission initially locked.	State the stronger count whenever the initial arrangement says no.	box meaning spent. If a clean start with every box down has to be locked as well,
+192	4	retain	The first unlock requires its own change from an initially locked pattern.		the first unlocking is one more change, and twice the unlocked rounds is at most E.
+192	5	revise	After that could be misread as an exact deadline measured in rounds played.	Distinguish a limit on successes from a limit on their round numbers.	After that the shortcut never unlocks again, and the machine takes the long way for
+192	6	retain	If successes have ceased every subsequent request in this repeated game uses the long way.		good.
+192	7	revise	Chairs recall a different proof just as we need to count changes.	Carry the five-cup example straight through the budget and then connect to memory.	That’s a budget, the second door. It’s chapter two’s chairs once more, more
+192	8	retain	More changes than boxes defeats any fixed arrangement rule that tries to keep unlocking.		changes needed than boxes to spend them on. The count is in print as a fact about
+192	9	revise	The writers' actual question should precede their technical vocabulary.	Introduce Rivest and Shamir's 1982 question about changing a one-way bit.	memory. Ronald Rivest and Adi Shamir, asking in 1982 how to reuse a memory
+192	10	retain	A bit that only goes from zero to one is directly comparable to one cup.		whose bits can only go from 0 to 1, note in passing that writing one bit of news t
+192	11	revise	One bit written twice a round can suggest each physical bit can be raised twice.	Say each guard change requires a different unused bit.	times takes t of them. The guard’s lock is that one bit, written twice a round.
+192	12	retain	First unlocked row starts with permission despite all five cups being down.		unlocked                                               round one: the shortcut runs
+192	13	revise	Faint locked row matters as much as the dark one.	Darken the labels for the first refusal after the failing write.	locked                                              a failing value is written
+192	14	retain	Second unlocked row now has two irreversible rises.		unlocked                                               round two
+192	15	revise	Second refusal must stay readable beside its newly raised cup.	Use the same dark ink as the open rows.	locked                                              a failing value is written
+192	16	retain	Third yes occurs with four cups already spent.		unlocked                                               round three
+192	17	revise	Last label is justified only along this repeated sound-guard test.	Keep its arrow-free last row and explain the repeated round in the prose.	locked                                              no box left to raise: the long way from here on
+192	18	revise	Read down should give the reader an actual way to count.	Caption asks for the three granted rows and the cost of a fourth.	Read down. Every lock and every unlock after the first has to raise a box, and boxes only go up, so five
+192	19	revise	Three granted rounds requires permission already available in the first pictured row.	State the starting permission in the caption.	boxes buy three unlocked rounds and then the long way for good.
+192	20	revise	Every checked value stays unlocked alone doesn't forbid granting unearned permission.	Promise to remember exactly which passing values have been checked.	The fourth door’s room is a count of its own. Say every value that’s been checked
+192	21	retain	Allow the held value to change when comparing the saved sets.		has to stay unlocked, all at once, through any writes. Take two different sets of
+192	22	revise	Two sets should come with an actual distinguishing test value.	Try checks of 0 and 4 versus 0 and 2, then ask on 4.	checked values. Some value is in one set and not the other, and the guard has to
+192	23	retain	An identical saved state on the same queried value can't give opposite permissions.		unlock it for one and not for the other, so the memory has to be in two different
+192	24	revise	Count a small case before exponentiation.	Double three times for 0, 2 and 4.	states. With k passing values there are 2 to the k sets, so the memory needs 2 to
+192	25	revise	One box per value achieves the lower bound; other encodings might too.	Separate required number of states from the cup arrangement that attains it.	the k states, which takes k boxes, one for each value. In the run above the passing
+192	26	retain	Eight states for the three passing values is a number the reader can check.		values were 0, 2 and 4, so that’s eight sets, eight states and three boxes.
+192	27	retain	Give the conclusion only under the specified guard and monotone-memory rules.		So under the two conditions, wrong answers or a budget are the only outcomes.
+192	28	revise	Going outside a premise doesn't prove someone used one particular implementation.	End with what the guard could see and spend and why those mattered.	Step outside them and you’ve gone through one of the other two doors, but that
+192	29	revise	Named doors are illustrative designs beyond the proof.	Explicitly limit the formal count to the guard who follows the two rules.	part I didn’t prove. It’s how I named the doors. Whatever drops the first condition I
+192	30	revise	Partial information can influence a guard without fully rechecking or indexing every value.	Correct the scope in manuscript and the companion math-spec remark.	call the fourth door or a re-check, and whatever drops the second I call the third.
 192	31	pending			16.6 Standing on the box
 192	32	pending			Everything in this chapter so far had one machine reading its own box. Now put a
 192	33	pending			second machine behind it, one whose moves wait on the first machine’s box.
