@@ -10347,425 +10347,425 @@ page	line	decision	reading	revision	original
 324	6	retain	Edition rollover can admit an old permission as if it were current.		that chapter names, in its order: wrong answers once the editions wrap around,
 324	7	retain	Fresh editions and lowering the permission mark are two other choices.		fresh editions until they run out, a box that comes down and makes two arrows
 324	8	retain	Remembering each checked value requires distinguishable storage for its history.		meet twice, or room for every value checked.
-324	9	pending			23.14 What a run computes
-324	10	pending			Give somebody the slip from the front of the book. Ask for the numbers in order
-324	11	pending			and they can hand you the front. Ask whether the check took place and you need
-324	12	pending			more from them. Before we say what a run computed, what answer did we ask it to
-324	13	pending			deliver, and when are we allowed to read it? Try that on a machine small enough to
-324	14	pending			follow all the way home.
-324	15	pending			Go back to the pencil computer: 3 goes to 4, 4 goes to 5, and 5 goes to 5. Ask
-324	16	pending			it any yes-or-no question about where it is. Is it at 3? Is it past 4? Is it on an odd
-324	17	pending			number? Look once and you get an answer. The thing to watch is whether a later
-324	18	pending			look could give a different one.
-324	19	pending			Say an answer is kept from a place when every look from there on gives the same
-324	20	pending			answer as the look now, whatever run the machine takes. At 5 every answer is kept,
-324	21	pending			because there’s nowhere else to go. At 3, “is it at 3?” isn’t kept: look now and it’s
-324	22	pending			yes, look a tick later and it’s no. Step to 4 and that one is kept, at no, for good. So
-324	23	pending			the step from 3 to 4 settled something. The step from 5 to 5 settled nothing.
-324	24	pending			Two things about kept, and you can check both on any drawing of dots and
-324	25	pending			arrows. A kept answer stays kept: if every look from here on agrees, so does every
-324	26	pending			look from one step further on. And with one rule, somebody who looks late enough
-324	27	pending			can rely on an answer exactly when it’s kept from some tick on. An answer that isn’t
-324	28	pending			kept from any tick is one some later look contradicts, however long you wait.
-324	29	pending			Now the question that matters. Which steps settle something? Try a loop first: 1
-324	30	pending			goes to 2 and 2 goes back to 1. Every look from 1 sees both places and every look
-324	31	pending			from 2 sees both places, so whatever is kept at one is kept at the other. Nothing is
-324	32	pending			ever settled there. Then look again at the step from 3 to 4. What’s different is that
-324	33	pending			there’s no way back to 3.
-325	1	pending			23.14 What a run computes   325
-325	2	pending			no way back
-325	3	pending			3                   4                 5                         1          2
-325	4	pending			is it at 3?     yes                 no                no
-325	5	pending			not kept                                                      a way back, both ways:
-325	6	pending			kept, at no, for good
-325	7	pending			nothing is ever settled
-325	8	pending			the step from 3 to 4 settled something; the step from 5 to 5 settled nothing
-325	9	pending			Ask the pencil computer whether it’s at 3. The step from 3 to 4 closes that question for good because there’s
-325	10	pending			no way back, and round the loop there’s always a way back, so nothing closes.
-325	11	pending			That’s the whole rule, and it holds for any machine with any moves, whoever
-325	12	pending			picks them. A step settles something that was open exactly when there’s no way
-325	13	pending			back from where it lands to where it left, no run at all that leads there. If there is a
-325	14	pending			way back, then anything a later look could still change from the old place it could
-325	15	pending			still change from the new one, by going back first. If there’s no way back, here’s a
-325	16	pending			question that just closed: can it still get to where it was? A moment ago, yes. From
-325	17	pending			here on, no, and no later look will say otherwise.
-325	18	pending			So every machine carries a record nobody had to add: what’s kept. It’s fixed by
-325	19	pending			the steps. It never goes back. It rises on exactly the steps with no way back. And it
-325	20	pending			sits under every other record. Read any record you like off the machine, a checklist,
-325	21	pending			a count, places in any order, and ask only that no move lowers it. Then it can rise
-325	22	pending			only on a run with no way back, and each level it reaches is itself a kept answer, to
-325	23	pending			the question of whether the record is at least that high. A record kept beside the
-325	24	pending			machine, like the cups a few pages back, makes one bigger machine out of the two,
-325	25	pending			and the rule holds for that one: the check that turns a cup up is a step with no way
-325	26	pending			back.
-325	27	pending			Now hold that against what people mean when they say a machine computes
-325	28	pending			something. I know three definitions in print. The first is Turing’s, from 1936: what a
-325	29	pending			machine computes is the figures it prints, in order, and no later step unprints one.
-325	30	pending			So “the sequence begins 0, 1, 0” is an answer that turns to yes and is kept. The
-325	31	pending			second is the one people learned afterwards, the machine that stops, which chapter
-325	32	pending			one traced to Kleene’s book of 1952 and Davis’s of 1958: what it computed is what
-325	33	pending			it’s showing when it stops. A stopped machine stays where it is, so “stopped, and
-325	34	pending			showing 42” turns to yes and is kept. The third is Putnam’s and Gold’s from chapter
-325	35	pending			fourteen, the loosest of the three: the machine may change its mind, and what it
-325	36	pending			computes is whatever its guess finally stays on. “The guess is 42” turns to yes and,
-325	37	pending			from some tick on, is kept. In all three, to compute an answer is for a box to go up
-325	38	pending			and stay up.
-326	1	pending			326   23 What’s shown, what’s chosen, what’s argued
-326	2	pending			W H AT I T P R I N T S            W H AT I T S T O P S O N       W H AT I T S G U E S S S TAY S O N
-326	3	pending			0         1            0                    42                                      42 42 42
-326	4	pending			a figure on every other square,                                           it may change its mind,
-326	5	pending			a stopped machine
-326	6	pending			and none ever unprinted                                                  and then it doesn’t
-326	7	pending			stays where it is
-326	8	pending			“the sequence begins 0, 1, 0”       “stopped, and showing 42”                 “the guess is 42”
-326	9	pending			no           yes                   no           yes                    no           yes
-326	10	pending			up, and up at every look from then on
-326	11	pending			When can you keep what you read? Follow one answer digit on the left, the number at STOP in the middle,
-326	12	pending			and the last change of guess on the right. The cup pictures the part that stays settled. In the last case the
-326	13	pending			reader may have no way to tell when the last change has come.
-326	14	pending			Each of those goes both ways, and you can check each in a line or two. Take
-326	15	pending			stopping. If the machine has stopped and is showing 42, every look from then on
-326	16	pending			finds it stopped and showing 42, because a stopped machine doesn’t move. So the
-326	17	pending			box is up and kept. The other way, if “stopped, and showing 42” is ever yes, the
-326	18	pending			machine has stopped with 42 still on display, and that’s all the definition asks.
-326	19	pending			Take Turing’s. Printing only ever adds a figure on the end. So if the figures so far
-326	20	pending			begin 0, 1, 0, the figures at every later look begin 0, 1, 0, and the box is up and kept.
-326	21	pending			The other way, the sequence the machine computes is the one its printed figures
-326	22	pending			grow into, so it begins 0, 1, 0 exactly when at some tick the printed figures do.
-326	23	pending			Take the guess. “Its guess finally stays on 42” says there’s a tick after which every
-326	24	pending			look finds the guess at 42. With one rule, the places a run can still get to from a tick
-326	25	pending			are exactly the places it’ll be at from that tick on. So that sentence says, word for
-326	26	pending			word, that “the guess is 42” is yes and kept from that tick. Nothing was added to
-326	27	pending			any of the three. Each one already said it.
-326	28	pending			So here is what I take the word to mean, and it’s a choice, the kind the ledger
-326	29	pending			files as chosen: what a run computes is what it comes to keep that it didn’t keep at
-326	30	pending			its start. All three give us something a later reader can rely on. But suppose I ask
-326	31	pending			you to show me a bit on the third tick. You can do that job even if the bit flips back
-326	32	pending			on the fourth. We’ll try both instructions on the same machine and look for where,
-326	33	pending			if anywhere, an answer stays.
-326	34	pending			With that meaning, the line is a theorem. A run computes something exactly
-326	35	pending			when its record of what’s kept rises, and that’s exactly when there’s no way back
-326	36	pending			from where it ends to where it began. With one rule, it’s exactly when its start never
-326	37	pending			comes round again. Take a machine with a run like that, put a price on the moves
-327	1	pending			23.14 What a run computes   327
-327	2	pending			with no way back, and it’s a Thiele machine with nothing added to it. Leave the
-327	3	pending			price off and it meets every line of the definition but the toll. On finitely many states
-327	4	pending			with no two arrows meeting there’s always a way back, so nothing is computed at all.
-327	5	pending			A machine like that with one rule is back at its start again and again, and whatever
-327	6	pending			changed on the way round has changed back. And on finitely many states, a move
-327	7	pending			that takes a step with no way back lands two states on one somewhere, which is
-327	8	pending			where chapter two came in.
-327	9	pending			What can we ask of a machine on a loop? Read it at the same spot on two
-327	10	pending			successive laps and you’ll see the same thing. Read it halfway round instead and
-327	11	pending			you may see a different answer. So it matters whether the person asking gets to
-327	12	pending			choose the moment.
-327	13	pending			Try flipping a bit like a light switch. Start at zero. One flip and you can read
-327	14	pending			one. Your friend says, “Give me the answer after exactly one flip.” Have you done
-327	15	pending			the job? Yes. Now leave your friend outside and allow the switch to go on flipping.
-327	16	pending			Have you made the answer stay? Try the second flip.
-327	17	pending			Bennett’s reversible machine from chapter two has one rule. On a finite set of
-327	18	pending			states with no two arrows meeting, you can always come round again. A quantum
-327	19	pending			gate has a gate that undoes it. In either example, when the machine is allowed a
-327	20	pending			way back from everywhere it goes, it can never acquire a yes that every later move
-327	21	pending			must keep. That’s a claim about the machine left to move. A job that specifies when
-327	22	pending			to read the gate can still get its answer on time.
-327	23	pending			Could the machine simply stop and stay put? Trace the last move into the stopped
-327	24	pending			state. Trace the next tick, where it stays there. Both arrows land on the same dot. If
-327	25	pending			instead your friend writes down the first reading and leaves the slip alone, it’s the
-327	26	pending			machine and the reader together that now hold an answer you can come back to.
-327	27	pending			Under the book’s meaning of settling, that’s where this answer took hold.
-327	28	pending			One more case, so nothing’s hidden. A machine with one rule and no two arrows
-327	29	pending			meeting can still settle things if it has room that never runs out: a counter that only
-327	30	pending			goes up never comes back to where it was. That’s no exception. It has no way back,
-327	31	pending			so it settles, and what it pays in is fresh room, which chapter twenty-one counted.
-327	32	pending			The second is a machine whose job isn’t to finish: a server that answers a request
-327	33	pending			and goes back to waiting. Suppose it really does go back, to the very state it was
-327	34	pending			in, with no log and no count of what it served. Then the server alone has settled
-327	35	pending			nothing, and the meaning says the computing isn’t in it. So where is it? In whoever
-327	36	pending			got the reply and kept it. Give the asker a blank slip for this reply. The rule is to
-327	37	pending			write it once and keep it. Could server and asker together return to the start? Look
-327	38	pending			for the blank slip. As long as the writing stays, you can’t get that starting picture
-327	39	pending			back. Let the asker erase it, though, and this argument ends. An append-only log
-327	40	pending			works for exactly the same reason: find the line that the starting log lacked and ask
-327	41	pending			whether any later move may remove it.
-328	1	pending			328   23 What’s shown, what’s chosen, what’s argued
-328	2	pending			waiting
-328	3	pending			the answer, in its registers                       back to the very
-328	4	pending			state it was in
-328	5	pending			every step
-328	6	pending			can be undone
-328	7	pending			answering
-328	8	pending			THE MACHINE ALONE                 looked at,          T H E S E RV E R A L O N E    the reply, kept
-328	9	pending			written down,                                      by whoever asked
-328	10	pending			and left alone
-328	11	pending			Two machines that only pass through their answers, each with a way back when it’s alone. The step with no
-328	12	pending			way back is the one where somebody outside writes the answer down and keeps it.
-328	13	pending			So the meaning doesn’t call those machines idle. It says where the computing
-328	14	pending			is: at the step where something comes to hold an answer that stays. A machine
-328	15	pending			that only passes through its answers is running. What it computes, it computes for
-328	16	pending			whoever keeps it.
-328	17	pending			23.15 What did the reader get?
-328	18	pending			Put two boxes on the table. Press either button and the box prints zero. One of them
-328	19	pending			also adds one to a counter inside. After the first press that counter will never again
-328	20	pending			read zero. If all you can ask for is the next printed answer, what did the second box
-328	21	pending			do for you that the first one didn’t? Now give the job to someone who’s asked to
-328	22	pending			count presses and let them read the counter. The very same counter is where their
-328	23	pending			answer lives.
-328	24	pending			What are you allowed to do after the first press? If the only thing you can do is
-328	25	pending			press again and read what comes out, both boxes give you zero. They did before
-328	26	pending			you pressed the first time, too. You gained no new guarantee about the next printed
-328	27	pending			number. Open a little window onto the counter. Now ask if it will ever read zero
-328	28	pending			again. On the counting box you gained an answer to that question on the first press.
-328	29	pending			Somebody who wanted a count had a reason to ask for the window.
-328	30	pending			Here’s how to try the same test on any box. Give it its input. Say when you may
-328	31	pending			look, which buttons you may press on the way, and what would count as getting
-328	32	pending			your answer right. Collect everything those allowed trials could show you from here.
-328	33	pending			If even one would fail, the answer is still in doubt. If they all pass, it’s guaranteed.
-328	34	pending			To have gained the guarantee, there had to be a possible failure before the run and
-328	35	pending			none left after it. A later step that only takes possibilities away keeps that guarantee.
-328	36	pending			Suppose two boxes can show different things. Can you always find a test that
-328	37	pending			tells their guarantees apart? If the first box can show a four and the second can’t,
-328	38	pending			accept anything except four. The second box is sure to pass. The first might fail. Pick
-329	1	pending			23.15 What did the reader get?   329
-329	2	pending			any reading that belongs to just one box and that trick works. It takes permission to
-329	3	pending			choose the test. If the only question allowed is whether the number is even, a box
-329	4	pending			that always shows two and one that always shows four both pass.
-329	5	pending			So for all choices of what counts as a right answer, two boxes give the same
-329	6	pending			guarantees exactly when the same readings are possible. Identical possibilities at
-329	7	pending			both ends of two runs mean they gained the same guarantees. In symbols, if O(s)
-329	8	pending			collects the possible readings at s and C collects the ones you accept, the whole
-329	9	pending			test is O(s) ⊆ C. Draw a circle for the answers you’ll accept and write the possible
-329	10	pending			answers on scraps. Can you put every scrap inside the circle? That’s how to read the
-329	11	pending			little sign between the letters. With 2 and 4 on the scraps and “even” on the circle,
-329	12	pending			both fit. Add a scrap marked 3. One scrap outside is enough to spoil the guarantee.
-329	13	pending			Rename every state inside a box and carry its start, moves and permitted reads to
-329	14	pending			the new names. Follow the commands forward under the renaming and back under
-329	15	pending			its inverse. You get the same answers. Bolt on a counter and you can argue it just
-329	16	pending			as directly. Give both boxes the same commands from matching starts. After each
-329	17	pending			command their visible parts still match, provided the hidden part always has a next
-329	18	pending			state and never changes a command, an answer or permission to look. This gives
-329	19	pending			matching runs in both directions. It works tick by tick for an endless stream too,
-329	20	pending			provided the hidden part doesn’t decide which endless runs are allowed. A counter
-329	21	pending			that locks the button after ten presses would give a different experiment.
-329	22	pending			Flip a bit once. Start at zero and the first look sees one. Start at one and it sees
-329	23	pending			zero. Look one tick later, after another flip, and you’re back where you began. A
-329	24	pending			clock telling you when to look is part of the job. Or let a reader copy the first answer
-329	25	pending			into an empty cell that nobody can overwrite. Any later look at that cell gives the
-329	26	pending			same answer. If looking before the copy could have shown an empty cell, the copy
-329	27	pending			is where the reader first gained that guarantee.
-329	28	pending			Read a stream instead. Once its first ten letters are out, appending more can
-329	29	pending			never change those ten. Now ask whether a stream of zeros will stay zero forever.
-329	30	pending			After any finite number of zeros it could still start printing ones and carry on doing
-329	31	pending			that. The stream that prints only zeros does have limit zero. No finite look so far
-329	32	pending			guarantees that limit while the other continuation is allowed. What you ask to read
-329	33	pending			decides which of those two answers you have.
-329	34	pending			The blindfold turns out to be the right word in one more way. The record of
-329	35	pending			what’s kept is fixed by the machine’s own steps, and the machine can’t in general
-329	36	pending			read it. For a Turing machine, asking whether “stopped” is kept at no is asking
-329	37	pending			whether it never stops, and chapter seventeen showed nothing decides that. The
-329	38	pending			record is there, and nothing inside can always see it.
-329	39	pending			The pieces are old. An answer that stays once it’s so is Chandy and Lamport’s
-329	40	pending			stable property, the one chapter sixteen leaned on. Places you can get back to from
-329	41	pending			each other make up what graph theory calls a strongly connected component, and
-330	1	pending			330   23 What’s shown, what’s chosen, what’s argued
-330	2	pending			a step with no way back is a step out of one. Coming back to the start on finitely
-330	3	pending			many states is Zermelo’s point from chapter two. What’s here is putting those next
-330	4	pending			to the definitions of computing and reading off what they say together.
-330	5	pending			Turing’s machine is the case where the blindfold stays on and settling is free.
-330	6	pending			This book takes the blindfold off, and that’s the right way round. Settling is what
-330	7	pending			computing is, and the computers we build are its shadow, settling with the blindfold
-330	8	pending			on and its price set to zero. Both halves are shown. What’s chosen is one meaning
-330	9	pending			for one word, and you’ve seen why I chose it.
-331	1	pending			Afterword: how I got here
-331	2	pending			What I am is curious, past the point of good sense.
-331	3	pending			I pick a thing up and cannot set it down until I have turned it over enough times
-331	4	pending			to see how it holds together, and this time it did not let go.
-331	5	pending			I’ve used computers my whole life, and I was never formally taught computer
-331	6	pending			science.
-331	7	pending			I was not trying to build a new model of computation.
-331	8	pending			I would not have known what one was if it bit me.
-331	9	pending			I was trying to build a 3D renderer.
-331	10	pending			There was no plan behind it.
-331	11	pending			Just a pull to make something real with my own hands, and the kind of stubborn-
-331	12	pending			ness that will not let a thing go until it stands up on its own.
-331	13	pending			I have worked on it in off hours every day since.
-331	14	pending			Once I started digging in, two things came clear fast. The theory was all new to
-331	15	pending			me, and the field was already saturated, every obvious road paved and crowded.
-331	16	pending			So I needed an angle nobody else was standing on, and the angle I had wasn’t a
-331	17	pending			strategy. It was just the only way my head works. I did not know what compositional
-331	18	pending			meant. I had never heard of category theory. I called the thing I was building digital
-331	19	pending			DNA, because that’s what it felt like in my hands, and I thought about it in the only
-331	20	pending			language I had: gravity pipes and directions and vectors, things that were linear and
-331	21	pending			somehow not linear at the same time, structure that flowed and joined and came
-331	22	pending			apart without my owning one proper word for any of it. I built a custom rendering
-331	23	pending			pipeline out of those intuitions, with a model typing for me, by feel, throwing out
-331	24	pending			pieces that didn’t sit right even when I couldn’t have told you the rule they were
-331	25	pending			breaking. And then, the way I always do, I went looking for what I was actually
-331	26	pending			doing, and found out it already had a name. An old one. A deep one. What I had
-331	27	pending			been reaching for in the dark was composition. It was category theory, a whole
-331	28	pending			field I had never once heard of, sitting there describing the exact shapes I had been
-331	29	pending			shoving around. The moment that landed, the rendering pipeline stopped being
-331	30	pending			a rendering pipeline and started turning into a categorical engine, and I started
-331	31	pending			swallowing the real theory as fast as I could find the words for things I had already
-331	32	pending			built.
-331	33	pending			I took it one concept at a time, and I would not move to the next until I could
-331	34	pending			watch the current one actually run. Draw three places and an arrow from the first
-331	35	pending			to the second and from the second to the third. You can follow the two as a single
-331	36	pending			331
-332	1	pending			332   Afterword: how I got here
-332	2	pending			trip. A category gives you places (objects), arrows (morphisms), and a rule for
-332	3	pending			joining trips, including staying put. Suppose I translate the drawing into directions
-332	4	pending			for somebody else. Would following my translated arrows one at a time take them
-332	5	pending			on the same trip as translating the joined arrow? If the translation always keeps
-332	6	pending			those joins and the instruction to stay put, it’s called a functor. I could also set two
-332	7	pending			drawings beside each other and run a pair of trips together. A rule for doing that
-332	8	pending			consistently, with an empty partner that adds nothing, is called a monoidal product.
-332	9	pending			It came together in pieces and never in chapters, the way a picture resolves out of
-332	10	pending			static. One result in that subject made the rest snap into place for me. It’s named for
-332	11	pending			the mathematician Nobuo Yoneda. A lemma is a result you can prove and use in the
-332	12	pending			next argument. Here’s what I took from his. Imagine trying to recognize a place by
-332	13	pending			all the routes into it. You get to see where each route starts and what happens if
-332	14	pending			you tack an earlier leg onto it. If all those tests match in both directions, the two
-332	15	pending			places match by arrows that undo each other.
-332	16	pending			Then within weeks I found out the engine I had built to draw pictures was
-332	17	pending			general enough to run a physics simulation on the exact same primitives, without my
-332	18	pending			rewriting any of it. I had Newton’s laws written into it as a program, half expecting
-332	19	pending			nothing, and it ran. It was the compositional structure being general enough to
-332	20	pending			express a physics simulation the same way it had expressed a renderer, and that
-332	21	pending			generality is what told me the structure was the point and the pixels never were.
-332	22	pending			Somewhere in those weeks I crossed from debugging why one pixel wouldn’t show
-332	23	pending			up to understanding that I had quietly built a categorical computing engine, and
-332	24	pending			that the rendering had only ever been the first thing I aimed it at. The pixel did
-332	25	pending			eventually show up, for what it’s worth.
-332	26	pending			I kept going, because by then I could not not keep going. The night the engine
-332	27	pending			first ran a program declaratively, meaning I told it what should happen and let it
-332	28	pending			work out the how without my spelling out each step, I told my wife, Julie, I thought
-332	29	pending			I was onto something. She said okay.
-333	1	pending			How does a Square prove a sphere exists? He can’t see it. He’d have to measure every slice as it passed
-333	2	pending			through his world.
-334	1	pending			Over every state you can see sits a pile of states that differ only in what was kept, and no amount of staring
-334	2	pending			at the surface tells them apart.
-335	1	pending			Afterword: how I got here   335
-335	2	pending			Then I hit a wall, and it’s the wall this whole book is about. Every tool I had for
-335	3	pending			settling questions about what I’d built could settle the small ones and fell over on
-335	4	pending			the exact ones I needed answered, which left me staring down an infinite hallway of
-335	5	pending			guess-and-test with no proof waiting at the end of it, ever.
-335	6	pending			One night, not even working, I was watching a video about Flatland, the old
-335	7	pending			story about a creature living in two dimensions who cannot so much as picture a
-335	8	pending			third. And a question stopped me. How does a Square prove a sphere exists? He
-335	9	pending			can’t see it. He’d have to measure every slice as it passed through his world, a circle
-335	10	pending			growing and shrinking, and do the math on each one, back and forth, back and
-335	11	pending			forth. That’s how a Turing machine works. And it landed on me all at once, the
-335	12	pending			way the real ones always do. I said it out loud: I get it now. There’s another axis.
-335	13	pending			Classical computation only ever sees what it can read and write off its own surface,
-335	14	pending			and there’s a whole dimension it’s blind to. It’s not broken. It was just never built
-335	15	pending			with an eye that points that way.
-335	16	pending			That’s how it landed that night. I didn’t trust it. A thought that arrives like that is
-335	17	pending			exactly the kind I most want to believe, so it went into the pile with everything else I
-335	18	pending			refuse until it holds. It held. The rules of ordinary computing know states and steps,
-335	19	pending			and nothing else. A computer can write “checked” on its tape, but that’s only a mark.
-335	20	pending			Nothing in the rules stops the next step from rubbing it out or printing it without
-335	21	pending			the check, and nothing charges for settling it. The rules themselves hold one thing
-335	22	pending			for good, whether the machine has stopped, and even that comes with no price.
-335	23	pending			Turing kept the figures his machines printed as well, by how he wrote his tables,
-335	24	pending			and that came with no price either. Settling something for good, held by the step
-335	25	pending			itself and paid for in the step. That’s the dimension, and ordinary computing doesn’t
-335	26	pending			have it. Cover it and set its price to zero, and what’s left is the ordinary computer, a
-335	27	pending			Thiele machine with a blindfold on. A view that drops the record is blind to it the
-335	28	pending			same way. Over every state you can see sits a pile of states that differ only in what
-335	29	pending			was kept, and no amount of staring at the surface tells them apart.
-335	30	pending			I believe the world itself keeps a dimension like this. The blindfold at the end of
-335	31	pending			chapter zero says where the axis ended up, and chapter fifteen says how much of that
-335	32	pending			night held when I pushed. The two sheets in chapter zero, and the two computers
-335	33	pending			in chapter eight, are my attempt to show you that blindness with something you can
-335	34	pending			hold.
-335	35	pending			That same night I gave the idea a name, and it wasn’t this one. I meant to call it
-335	36	pending			the meta machine; the note at the end of this afterword says how it ended up with
-335	37	pending			mine. It carries the larger claim plainly: the machine treats structural state as part
-335	38	pending			of computation.
-335	39	pending			What survived the whole trip from there to here is not the renderer. Not one
-335	40	pending			piece of it, and good riddance. What survived was a single commitment I made early
-335	41	pending			and never once let anyone talk me out of: structure is the state itself, the actual
-336	1	pending			336   Afterword: how I got here
-336	2	pending			thing the machine runs on. It is no metaphor laid over some realer state underneath.
-336	3	pending			Category theory was the first language I found for that structure. It is not what
-336	4	pending			the model is. The basic model asks for states, moves, a step, prices and a reading.
-336	5	pending			The counter and the window are further structure the constructions use. None of
-336	6	pending			that needs category theory. The morphisms in that first engine, the night they first
-336	7	pending			worked, at two in the morning, were objects that remembered where they came
-336	8	pending			from; an established record remembers where it came from too, and you can walk
-336	9	pending			up to one and challenge it. The receipt grew teeth. But the shape itself never moved.
-336	10	pending			The shape was the substrate the entire time, and everything else, every renderer and
-336	11	pending			every proof, was me slowly learning to see what I had already built. By the shape I
-336	12	pending			mean structure held as state. Not category theory. Category theory was just the first
-336	13	pending			language I had for it.
-336	14	pending			Every step pulled back to show another layer underneath. I learned each piece
-336	15	pending			when the work needed it: I’d hit a wall, find out what it was called and who had
-336	16	pending			been there first, and not move on until I had it. The needing always came first. The
-336	17	pending			learning came after, dragged along behind the needing because it had no say in the
-336	18	pending			matter.
-336	19	pending			Large language models were my hands the whole way through, and I want the
-336	20	pending			division of labor exact. The hands had nothing like this to draw on: no reference
-336	21	pending			implementation, no prior project to point at. The ideas, the architecture, the
-336	22	pending			direction, the demand that the thing be true: those are mine, all of them, no asterisk.
-336	23	pending			The symbol-pushing, the code, the formal derivations, and the drafting and revision
-336	24	pending			of the prose under my rules, the models produced. So I read and pushed back on
-336	25	pending			every statement. A derivation can settle an empty question, and a sentence can
-336	26	pending			claim more than its proof earned, and I had to refuse both. However the words and
-336	27	pending			symbols got onto the page, the argument on it is checkable by reading, and it would
-336	28	pending			be exactly as right or as wrong if a million monkeys had typed it. The monkeys
-336	29	pending			could not have refused.
-336	30	pending			A word on what I actually do, because it runs under everything after it. I do not
-336	31	pending			write code or math by hand. It’s a waste of my time when a model can type it. I
-336	32	pending			do not pick constants. I do not grind through derivations. What I do is see, and
-336	33	pending			direct, and refuse. When I take hold of an idea it doesn’t stay a point. It opens up.
-336	34	pending			It becomes a shape I can blow up and turn over and take apart, lay across another
-336	35	pending			shape to find where the two of them touch, run forward and then back to where
-336	36	pending			it started, zoom into until it’s the only thing in the world and pull back until it is
-336	37	pending			one dot in a field of other dots, and the whole time it stays wired to everything I
-336	38	pending			have ever connected it to, the right connections and the wrong ones both, all of
-336	39	pending			them live at once. I am not reading that field neutrally, the way a search would.
-336	40	pending			The thing doing the looking is me, the whole of me, my gut and my mood and my
-336	41	pending			stubbornness picking what lights up and which way I move through it, and that’s
-337	1	pending			Afterword: how I got here   337
-337	2	pending			the part you can’t lift out without turning me back into a search engine. So I see
-337	3	pending			where a thing has to fit, the shape it is obligated to have, usually well before I could
-337	4	pending			write it down in a single symbol. Then the model gives me the symbols, and I refuse
-337	5	pending			anything whose argument does not hold or does not match the shape I am holding.
-337	6	pending			That refusal is the one thing in this entire book that is mine and only mine: the
-337	7	pending			demand that it be true, and the throwing-out of everything that wasn’t.
-337	8	pending			I am telling you all of this because it’s the engine. I did not come up through
-337	9	pending			anywhere that hands you a foundation and says trust us, this part is settled. No
-337	10	pending			professors, no colleagues, no field full of authority to lean back on when a claim got
-337	11	pending			heavy. From the outside that is a deficit. From the inside it is the whole reason any
-337	12	pending			of this is solid: when I meet a claim I either find the proof or I do not believe it, and
-337	13	pending			that goes double for my own, because my own are the ones I most want to wave
-337	14	pending			through. It is how I am built. It is the only way I know to hold a thing and actually
-337	15	pending			trust that I am holding it.
-337	16	pending			So everything in here gets built from the ground up. It isn’t a courtesy to you. I
-337	17	pending			build it because I do not believe I understand a thing until I have built it with my
-337	18	pending			own hands, watched it stand up on its own, and tried to knock it over. I built this
-337	19	pending			book the exact way I built the machine, brick by brick, refusing each brick until it
-337	20	pending			held weight. That includes the parts you already knew cold before you opened this.
-337	21	pending			I did not skip them for you, and I could not skip them for me.
-337	22	pending			At the back I’ve kept the little examples that helped me learn the words. I still
-337	23	pending			like being able to put two squares side by side and count the four ways to fill them
-337	24	pending			when I forget what two bits buy me. But if you catch something in the basics that is
-337	25	pending			wrong, I want to know, and I mean that as a real ask. It isn’t politeness. Nothing in
-337	26	pending			here is correct just because I wrote it. Especially the parts I wrote.
-337	27	pending			On the name
-337	28	pending			I wanted to call it the meta machine, because that’s what it is: a machine that keeps
-337	29	pending			track of what it has settled, and pays for the keeping. Facebook had renamed itself
-337	30	pending			Meta by then, and I didn’t care. Then I thought about it. Calling it the meta machine
-337	31	pending			would park this next to that company in every search result, and somewhere down
-337	32	pending			the line there’d be lawyers at the door, or angry letters, or both. That was probably
-337	33	pending			a bad idea. Part of me still wanted the word back, though, by making something
-337	34	pending			that actually is meta, and a machine whose own state includes what it has settled
-337	35	pending			about its state, with a price on it, is as meta as I know how to get honestly. Chapter
-337	36	pending			seventeen says where that stops: it doesn’t reason about its own reasoning, and
-337	37	pending			it doesn’t get around Gödel. So I needed another name, and I’m not clever about
-337	38	pending			names, and the one I had was mine. It happens to be my dad’s name too, and my
-337	39	pending			wife’s now. So I asked them before I used it. They said go ahead.
+324	9	retain	The heading asks the question the visible and hidden slips raise.		23.14 What a run computes
+324	10	retain	Giving the reader the slip makes the job concrete.		Give somebody the slip from the front of the book. Ask for the numbers in order
+324	11	retain	Reading ordered numbers and reading evidence of a check require different observations.		and they can hand you the front. Ask whether the check took place and you need
+324	12	retain	Declaring which answer was requested starts the comparison.		more from them. Before we say what a run computed, what answer did we ask it to
+324	13	retain	When a reader may look belongs to the question.		deliver, and when are we allowed to read it? Try that on a machine small enough to
+324	14	retain	The suggestion of following the machine home earns its place in the return proof.		follow all the way home.
+324	15	retain	Three pencil positions and the self-loop define the whole experiment.		Go back to the pencil computer: 3 goes to 4, 4 goes to 5, and 5 goes to 5. Ask
+324	16	retain	Each proposed question can be answered just by looking at the pencil's current position.		it any yes-or-no question about where it is. Is it at 3? Is it past 4? Is it on an odd
+324	17	retain	The current answer and the possibility of a later change are different tests.		number? Look once and you get an answer. The thing to watch is whether a later
+324	18	retain	A later look is precisely what would defeat permanence.		look could give a different one.
+324	19	revise	The definition precedes the reader's first chance to discover kept NO.	Start at 3, step and try to get a YES there again.	Say an answer is kept from a place when every look from there on gives the same
+324	20	retain	The kept answer must agree on every allowed continuation.		answer as the look now, whatever run the machine takes. At 5 every answer is kept,
+324	21	retain	At 5 every positional question already has a permanent answer.		because there’s nowhere else to go. At 3, “is it at 3?” isn’t kept: look now and it’s
+324	22	retain	It is NO that becomes permanent after leaving 3.		yes, look a tick later and it’s no. Step to 4 and that one is kept, at no, for good. So
+324	23	retain	The self-loop at 5 adds nothing new.		the step from 3 to 4 settled something. The step from 5 to 5 settled nothing.
+324	24	revise	Two things about kept starts with a list instead of a test.	Ask the reader to produce a continuation on which an already-kept answer changes.	Two things about kept, and you can check both on any drawing of dots and
+324	25	retain	Persistence follows by joining the initial step to the purported counterexample.		arrows. A kept answer stays kept: if every look from here on agrees, so does every
+324	26	retain	The later observation argument requires exactly one possible next state.		look from one step further on. And with one rule, somebody who looks late enough
+324	27	revise	Can rely on doesn't mean there is a signal telling the reader when they can stop waiting.	Distinguish eventual agreement from a displayed announcement of the last change.	can rely on an answer exactly when it’s kept from some tick on. An answer that isn’t
+324	28	retain	If no tick keeps the answer, each candidate tick admits a later contrary observation.		kept from any tick is one some later look contradicts, however long you wait.
+324	29	retain	The two-dot loop can be traced without notation.		Now the question that matters. Which steps settle something? Try a loop first: 1
+324	30	revise	Every look from 1 sees both conflates a single observation with an available walk.	Say either place can be visited from either start.	goes to 2 and 2 goes back to 1. Every look from 1 sees both places and every look
+324	31	revise	Nothing settled might suggest the loop cannot already keep an answer.	Compare Am I at 1 with Am I in the loop.	from 2 sees both places, so whatever is kept at one is kept at the other. Nothing is
+324	32	retain	The 3 to 4 comparison isolates precisely what the loop lacks.		ever settled there. Then look again at the step from 3 to 4. What’s different is that
+324	33	retain	Home becoming unreachable is something a future observation cannot undo.		there’s no way back to 3.
+325	1	retain	The running title keeps the diagram within the run question.		23.14 What a run computes   325
+325	2	retain	No way back is marked specifically on the first forward edge.		no way back
+325	3	retain	The two separate diagrams use disjoint number labels to distinguish their walks.		3                   4                 5                         1          2
+325	4	revise	The question under 3, 4 and 5 is too pale.	Give the question the same ink used for the answers.	is it at 3?     yes                 no                no
+325	5	revise	Not kept should be as legible as the printed YES above it.	Darken the initial status label.	not kept                                                      a way back, both ways:
+325	6	retain	The long bracket spans both permanent NO positions.		kept, at no, for good
+325	7	revise	Nothing is ever settled beneath the loop can obscure already-kept answers.	Label it nothing newly settles.	nothing is ever settled
+325	8	retain	There is a nontrivial first step and an idle last step in the same diagram.		the step from 3 to 4 settled something; the step from 5 to 5 settled nothing
+325	9	retain	The caption gives a definite question to hold fixed across both looks.		Ask the pencil computer whether it’s at 3. The step from 3 to 4 closes that question for good because there’s
+325	10	retain	The return loop prevents a new closure.		no way back, and round the loop there’s always a way back, so nothing closes.
+325	11	revise	From a particular press to a general run needs an explicit argument.	Trace any walk and call the initial position home.	That’s the whole rule, and it holds for any machine with any moves, whoever
+325	12	retain	The existence of some newly kept question is the claim.		picks them. A step settles something that was open exactly when there’s no way
+325	13	retain	The missing return must be impossible by every permitted route.		back from where it lands to where it left, no run at all that leads there. If there is a
+325	14	retain	Returning home would restore access to every old continuation.		way back, then anything a later look could still change from the old place it could
+325	15	retain	The easy direction follows by taking the return trip first.		still change from the new one, by going back first. If there’s no way back, here’s a
+325	16	revise	The witnessing question needs its answer both before and after.	Let the reader stand at home before walking away.	question that just closed: can it still get to where it was? A moment ago, yes. From
+325	17	revise	The permanence of the new NO requires one more short argument.	A later route back would already be a route from the finish.	here on, no, and no later look will say otherwise.
+325	18	revise	Carries a record might sound as though a printer for every question is supplied.	Imagine a list fixed by the rules without assuming an algorithm for it.	So every machine carries a record nobody had to add: what’s kept. It’s fixed by
+325	19	retain	The set of kept questions cannot shrink on a legal move.		the steps. It never goes back. It rises on exactly the steps with no way back. And it
+325	20	revise	Sits under every other record needs a concrete sense of under.	Put three marks on a checklist and ask whether it reached at least three.	sits under every other record. Read any record you like off the machine, a checklist,
+325	21	retain	The other record must obey its specified nondecreasing order.		a count, places in any order, and ask only that no move lowers it. Then it can rise
+325	22	retain	Returning to a lower level would take back a genuine gain.		only on a run with no way back, and each level it reaches is itself a kept answer, to
+325	23	retain	A threshold already attained provides a permanent yes-or-no answer.		the question of whether the record is at least that high. A record kept beside the
+325	24	retain	The component beside the machine belongs to the larger state in this argument.		machine, like the cups a few pages back, makes one bigger machine out of the two,
+325	25	retain	Returning the pencil alone needn't restore the pair.		and the rule holds for that one: the check that turns a cup up is a step with no way
+325	26	retain	Putting the previously down cup back down would undo the supposed rise.		back.
+325	27	retain	The transition to other meanings of computation follows the proof.		Now hold that against what people mean when they say a machine computes
+325	28	revise	The three definitions form a dense run of possessive names.	Introduce three jobs, with a question for each author.	something. I know three definitions in print. The first is Turing’s, from 1936: what a
+325	29	retain	Turing's job concerns the output digits in order.		machine computes is the figures it prints, in order, and no later step unprints one.
+325	30	revise	An answer can already have a given prefix when observation begins.	Distinguish holding it from first acquiring it.	So “the sequence begins 0, 1, 0” is an answer that turns to yes and is kept. The
+325	31	retain	The stopping convention gives a different reading time.		second is the one people learned afterwards, the machine that stops, which chapter
+325	32	revise	Kleene and Davis need the actual convention attached to their names.	Name them with the job of reading the value displayed at a stop.	one traced to Kleene’s book of 1952 and Davis’s of 1958: what it computed is what
+325	33	retain	Showing 42 alone needn't establish the machine has stopped.		it’s showing when it stops. A stopped machine stays where it is, so “stopped, and
+325	34	retain	Stopping and guessing answer different questions about a displayed 42.		showing 42” turns to yes and is kept. The third is Putnam’s and Gold’s from chapter
+325	35	retain	A guess is allowed to change any finite number of times before settling.		fourteen, the loosest of the three: the machine may change its mind, and what it
+325	36	revise	Turns to yes supposes it was NO at some earlier tick.	Try a machine whose guess is already 42 and stays there.	computes is whatever its guess finally stays on. “The guess is 42” turns to yes and,
+325	37	revise	Broad equivalence can obscure the distinction between a kept YES and one newly gained.	State that distinction explicitly before choosing the book's definition.	from some tick on, is kept. In all three, to compute an answer is for a box to go up
+325	38	retain	The lasting answer belongs to a named observation in each example.		and stay up.
+326	1	retain	The running title situates the three illustrated jobs.		326   23 What’s shown, what’s chosen, what’s argued
+326	2	retain	The panel headings name output digits, halted value and eventual guess.		W H AT I T P R I N T S            W H AT I T S T O P S O N       W H AT I T S G U E S S S TAY S O N
+326	3	retain	The figures and the repeated guesses occupy different kinds of displays.		0         1            0                    42                                      42 42 42
+326	4	revise	Pale captions below the display are hard to read.	Use dark ink for each description.	a figure on every other square,                                           it may change its mind,
+326	5	retain	The middle board shows a number with a self-return after stopping.		a stopped machine
+326	6	revise	Unprinted can suggest the ink can't be erased even as scratch work changes.	Describe the appending of new digits in the alternate-square diagram.	and none ever unprinted                                                  and then it doesn’t
+326	7	retain	The stopped-state convention means there are no different later displays.		stays where it is
+326	8	retain	Each panel asks a different question in words.		“the sequence begins 0, 1, 0”       “stopped, and showing 42”                 “the guess is 42”
+326	9	retain	The down and up positions show a particular example's change.		no           yes                   no           yes                    no           yes
+326	10	retain	The red later looks indicate permanence from the relevant time.		up, and up at every look from then on
+326	11	retain	The caption tells where to look in each panel.		When can you keep what you read? Follow one answer digit on the left, the number at STOP in the middle,
+326	12	retain	The guess image is about what persists after the last change.		and the last change of guess on the right. The cup pictures the part that stays settled. In the last case the
+326	13	retain	An observer receives no general announcement that the last change has happened.		reader may have no way to tell when the last change has come.
+326	14	revise	Each goes both ways is easier to follow by reading the central panel first.	Start with the two-part STOP-and-42 question.	Each of those goes both ways, and you can check each in a line or two. Take
+326	15	retain	An already halted display of 42 must remain 42.		stopping. If the machine has stopped and is showing 42, every look from then on
+326	16	retain	Staying at the same stopped state is the premise for the kept answer.		finds it stopped and showing 42, because a stopped machine doesn’t move. So the
+326	17	retain	If the conjunctive question is YES, both parts actually hold.		box is up and kept. The other way, if “stopped, and showing 42” is ever yes, the
+326	18	revise	The start could already be stopped.	Contrast an incoming stop with a kept answer that predated the observation.	machine has stopped with 42 still on display, and that’s all the definition asks.
+326	19	retain	Successive printings extend a single output rather than replacing its beginning.		Take Turing’s. Printing only ever adds a figure on the end. So if the figures so far
+326	20	retain	Once the three matching digits appear, later appends preserve them.		begin 0, 1, 0, the figures at every later look begin 0, 1, 0, and the box is up and kept.
+326	21	retain	The converse needs only the finite length of the chosen prefix.		The other way, the sequence the machine computes is the one its printed figures
+326	22	retain	The third printing witnesses the complete prefix at a finite time.		grow into, so it begins 0, 1, 0 exactly when at some tick the printed figures do.
+326	23	retain	The guess criterion is eventual constancy.		Take the guess. “Its guess finally stays on 42” says there’s a tick after which every
+326	24	retain	One next step makes the future continuation unique.		look finds the guess at 42. With one rule, the places a run can still get to from a tick
+326	25	retain	All possible looks from a tick are on that same future trajectory.		are exactly the places it’ll be at from that tick on. So that sentence says, word for
+326	26	retain	Eventual kept YES on this question gives exactly the eventual guess.		word, that “the guess is 42” is yes and kept from that tick. Nothing was added to
+326	27	revise	The equivalence alone doesn't supply a stopping test.	Try three successive 42s and ask what the fourth guess could be.	any of the three. Each one already said it.
+326	28	retain	The author flags a choice of meaning.		So here is what I take the word to mean, and it’s a choice, the kind the ledger
+326	29	retain	What is new is measured against the starting state.		files as chosen: what a run computes is what it comes to keep that it didn’t keep at
+326	30	revise	An already-stamped slip can provide an answer without earning another stamp.	Give the reader that slip to isolate what didn't keep requires.	its start. All three give us something a later reader can rely on. But suppose I ask
+326	31	retain	Reading a bit at a specified tick can be a successfully completed job.		you to show me a bit on the third tick. You can do that job even if the bit flips back
+326	32	retain	The same bit can flip on the next tick.		on the fourth. We’ll try both instructions on the same machine and look for where,
+326	33	retain	Both jobs can be tested on one physical switch.		if anywhere, an answer stays.
+326	34	retain	The equivalence that follows is conditional on the chosen meaning.		With that meaning, the line is a theorem. A run computes something exactly
+326	35	retain	The kept-question set grows precisely when a return is impossible.		when its record of what’s kept rises, and that’s exactly when there’s no way back
+326	36	revise	The finite endpoint test and an entire one-rule future are being bundled together.	Check the empty walk separately before discussing any positive tick.	from where it ends to where it began. With one rule, it’s exactly when its start never
+326	37	revise	Comes round again needs the proof for arbitrary later ticks.	If a start repeats it repeats every lap; if not, the first tick has no return.	comes round again. Take a machine with a run like that, put a price on the moves
+327	1	retain	The folio introduces the finite-machine continuation.		23.14 What a run computes   327
+327	2	revise	With nothing added can sound as though the price just prescribed was free.	Identify kept reading, witnessed rise and posted price separately.	with no way back, and it’s a Thiele machine with nothing added to it. Leave the
+327	3	retain	All-zero prices leave the genuine raise underpriced.		price off and it meets every line of the definition but the toll. On finitely many states
+327	4	revise	Nothing computed at all suppresses the author's declared meaning.	State exactly that no new question is kept during the walk.	with no two arrows meeting there’s always a way back, so nothing is computed at all.
+327	5	retain	Injective finite motion returns by repeating the same instruction.		A machine like that with one rule is back at its start again and again, and whatever
+327	6	revise	For several instructions the route back may use different repeats.	Undo the last press first, then work backward.	changed on the way round has changed back. And on finitely many states, a move
+327	7	retain	The contrapositive puts a meeting somewhere in the offending finite instruction.		that takes a step with no way back lands two states on one somewhere, which is
+327	8	retain	The return proof is the counting argument met earlier.		where chapter two came in.
+327	9	retain	The observation point on a loop can be selected independently of persistence.		What can we ask of a machine on a loop? Read it at the same spot on two
+327	10	retain	Different laps and different places on one lap are different comparisons.		successive laps and you’ll see the same thing. Read it halfway round instead and
+327	11	retain	The agreed read time is part of the task.		you may see a different answer. So it matters whether the person asking gets to
+327	12	retain	The flip example immediately supplies that time.		choose the moment.
+327	13	retain	Flipping from zero makes the first output easy to check.		Try flipping a bit like a light switch. Start at zero. One flip and you can read
+327	14	retain	One flip fulfills the friend's exact request.		one. Your friend says, “Give me the answer after exactly one flip.” Have you done
+327	15	retain	Leaving the switch running permits further changes.		the job? Yes. Now leave your friend outside and allow the switch to go on flipping.
+327	16	retain	The second flip is an immediate counterexample to a newly permanent answer.		Have you made the answer stay? Try the second flip.
+327	17	retain	Bennett's reversible work motivates the return question.		Bennett’s reversible machine from chapter two has one rule. On a finite set of
+327	18	retain	Finite classical distinct landings force an eventual exact return.		states with no two arrows meeting, you can always come round again. A quantum
+327	19	revise	The existence of an inverse quantum gate does not guarantee the inverse is permitted.	State that the allowed instructions must include it to justify deliberately going back.	gate has a gate that undoes it. In either example, when the machine is allowed a
+327	20	revise	Undoing a gate and repeatedly waiting can give different behavior.	Explicitly distinguish a permitted inverse from another application of the original gate.	way back from everywhere it goes, it can never acquire a yes that every later move
+327	21	retain	No genuine permanent gain occurs on a step that can be undone.		must keep. That’s a claim about the machine left to move. A job that specifies when
+327	22	retain	A timed read can still fulfill its contract.		to read the gate can still get its answer on time.
+327	23	retain	Stopping with a self-loop is a specific alternative update.		Could the machine simply stop and stay put? Trace the last move into the stopped
+327	24	retain	The incoming step and the self-loop have the same destination.		state. Trace the next tick, where it stays there. Both arrows land on the same dot. If
+327	25	retain	Writing on the slip gives the reader a new state of their own.		instead your friend writes down the first reading and leaves the slip alone, it’s the
+327	26	retain	The relevant system becomes the machine together with that reader.		machine and the reader together that now hold an answer you can come back to.
+327	27	retain	Keeping the ink makes the original blank joint start inaccessible.		Under the book’s meaning of settling, that’s where this answer took hold.
+327	28	retain	The endless example is a genuine boundary of the finite-return proof.		One more case, so nothing’s hidden. A machine with one rule and no two arrows
+327	29	retain	An increasing counter is injective on nonnegative integers.		meeting can still settle things if it has room that never runs out: a counter that only
+327	30	retain	No subsequent tick restores the counter's start.		goes up never comes back to where it was. That’s no exception. It has no way back,
+327	31	retain	The succession of different states consumes fresh room.		so it settles, and what it pays in is fresh room, which chapter twenty-one counted.
+327	32	revise	The second is a machine is detached from any numbered first case.	Introduce the server as the last experiment and say what it does.	The second is a machine whose job isn’t to finish: a server that answers a request
+327	33	retain	An exact return to the waiting state is an assumption.		and goes back to waiting. Suppose it really does go back, to the very state it was
+327	34	retain	Any log or service counter would invalidate that assumption.		in, with no log and no count of what it served. Then the server alone has settled
+327	35	revise	Nothing computed needs the scope of the full server trip.	Say the server acquired no newly kept answer across that trip.	nothing, and the meaning says the computing isn’t in it. So where is it? In whoever
+327	36	retain	An external recipient can keep what the server sends.		got the reply and kept it. Give the asker a blank slip for this reply. The rule is to
+327	37	retain	The blank reply slip is an actual initial state.		write it once and keep it. Could server and asker together return to the start? Look
+327	38	retain	The one-write permission rule prevents returning the joint system to its start.		for the blank slip. As long as the writing stays, you can’t get that starting picture
+327	39	retain	An erasable slip breaks that argument.		back. Let the asker erase it, though, and this argument ends. An append-only log
+327	40	retain	An append-only log supplies a corresponding irreducible change.		works for exactly the same reason: find the line that the starting log lacked and ask
+327	41	retain	Whether deletion is permitted decides whether this proof applies.		whether any later move may remove it.
+328	1	retain	The running head makes space for the two-way diagram.		328   23 What’s shown, what’s chosen, what’s argued
+328	2	retain	Waiting names the top state of the right-hand server loop.		waiting
+328	3	retain	Register answer and waiting server are separate panels.		the answer, in its registers                       back to the very
+328	4	retain	The server reaches precisely its earlier internal configuration.		state it was in
+328	5	retain	The left loop represents allowed undo steps.		every step
+328	6	retain	Undoing applies to the internal state shown on its loop.		can be undone
+328	7	retain	Answering is the other state in the server's drawn cycle.		answering
+328	8	retain	Two different readers can observe the internal results.		THE MACHINE ALONE                 looked at,          T H E S E RV E R A L O N E    the reply, kept
+328	9	retain	Writing down a reply produces a state outside the original machine.		written down,                                      by whoever asked
+328	10	retain	The marks on the slips persist under the reader's assumed rules.		and left alone
+328	11	retain	Both illustrated machines have internal routes back.		Two machines that only pass through their answers, each with a way back when it’s alone. The step with no
+328	12	retain	The recorded outside answer prevents a joint return.		way back is the one where somebody outside writes the answer down and keeps it.
+328	13	revise	Calling idle or running can obscure that the delivered reply met the job.	Say explicitly that the waiting reader received the requested reply.	So the meaning doesn’t call those machines idle. It says where the computing
+328	14	retain	The new permanent answer belongs wherever it can later be found.		is: at the step where something comes to hold an answer that stays. A machine
+328	15	revise	What it computes for whoever keeps it sounds as if all jobs required a stored slip.	Let the reader choose which observable answer the next experiment asks for.	that only passes through its answers is running. What it computes, it computes for
+328	16	retain	The recipient's declared question connects the two sections.		whoever keeps it.
+328	17	retain	The heading puts the observable job in the reader's hands.		23.15 What did the reader get?
+328	18	retain	Both boxes expose the same button and identical zero outputs.		Put two boxes on the table. Press either button and the box prints zero. One of them
+328	19	revise	The statement that the counter never again reads zero needs a start.	Specify that the hidden counter initially reads zero.	also adds one to a counter inside. After the first press that counter will never again
+328	20	retain	Asking only about printed answers prevents the hidden count from affecting the job.		read zero. If all you can ask for is the next printed answer, what did the second box
+328	21	retain	Someone tasked with counting presses might need a different observation.		do for you that the first one didn’t? Now give the job to someone who’s asked to
+328	22	retain	Opening a window onto the stored count changes its status in the job.		count presses and let them read the counter. The very same counter is where their
+328	23	retain	The same state entry can be irrelevant to one contract and vital to another.		answer lives.
+328	24	retain	The possible continuation after the first press is a concrete operation.		What are you allowed to do after the first press? If the only thing you can do is
+328	25	retain	Repeated presses reveal zeros in both boxes.		press again and read what comes out, both boxes give you zero. They did before
+328	26	retain	The same guarantee already held before the first press.		you pressed the first time, too. You gained no new guarantee about the next printed
+328	27	revise	Will it ever read zero again leaves open whether looking now is allowed.	Allow an immediate read as well as a read after any number of presses.	number. Open a little window onto the counter. Now ask if it will ever read zero
+328	28	revise	The new guarantee needs an explicit possible failure at the earlier state.	Read zero before pressing and at least one on every permitted later look.	again. On the counting box you gained an answer to that question on the first press.
+328	29	retain	The reader who needs a count has a reason to inspect that window.		Somebody who wanted a count had a reason to ask for the window.
+328	30	retain	The test begins with an explicit input.		Here’s how to try the same test on any box. Give it its input. Say when you may
+328	31	retain	Look times, permitted commands and accepted answers define the observable job.		look, which buttons you may press on the way, and what would count as getting
+328	32	retain	The collection includes every reading those trials permit.		your answer right. Collect everything those allowed trials could show you from here.
+328	33	revise	One failing outcome rules out a guarantee even when the trial is certain to fail.	Say the box can't guarantee a pass and give the experiment a possible look.	If even one would fail, the answer is still in doubt. If they all pass, it’s guaranteed.
+328	34	retain	A gained guarantee needs a previously possible failure.		To have gained the guarantee, there had to be a possible failure before the run and
+328	35	retain	Subsequent restriction to a smaller collection preserves a universal guarantee.		none left after it. A later step that only takes possibilities away keeps that guarantee.
+328	36	retain	Different possibilities invite a separating acceptance test.		Suppose two boxes can show different things. Can you always find a test that
+328	37	retain	Accepting every reading except the distinctive four separates the two sets.		tells their guarantees apart? If the first box can show a four and the second can’t,
+328	38	retain	There is an actual possible failure only for the box that can show four.		accept anything except four. The second box is sure to pass. The first might fail. Pick
+329	1	retain	Running head continues the comparison across the turn.		23.15 What did the reader get?   329
+329	2	retain	The excluded value can come from either set difference.		any reading that belongs to just one box and that trick works. It takes permission to
+329	3	retain	A limited supply of acceptance tests may be unable to distinguish the boxes.		choose the test. If the only question allowed is whether the number is even, a box
+329	4	retain	Both two and four pass an even-only test.		that always shows two and one that always shows four both pass.
+329	5	retain	The quantifier ranges over all choices of accepted readings.		So for all choices of what counts as a right answer, two boxes give the same
+329	6	retain	Equality of the reading collections is proved in both directions.		guarantees exactly when the same readings are possible. Identical possibilities at
+329	7	revise	Both ends matching might mean each run's beginning matches its own finish.	Compare the two starts with each other and then the two finishes with each other.	both ends of two runs mean they gained the same guarantees. In symbols, if O(s)
+329	8	retain	O is defined as possible readings and C as the accepted set.		collects the possible readings at s and C collects the ones you accept, the whole
+329	9	retain	The inclusion sign is followed immediately by an action with scraps.		test is O(s) ⊆ C. Draw a circle for the answers you’ll accept and write the possible
+329	10	retain	All scraps inside the circle is the entire universal condition.		answers on scraps. Can you put every scrap inside the circle? That’s how to read the
+329	11	retain	Two and four lie inside the even-answers circle.		little sign between the letters. With 2 and 4 on the scraps and “even” on the circle,
+329	12	retain	One odd scrap is a counterexample to the guarantee.		both fit. Add a scrap marked 3. One scrap outside is enough to spoil the guarantee.
+329	13	retain	Renaming includes moves, starting position and permitted observations.		Rename every state inside a box and carry its start, moves and permitted reads to
+329	14	retain	Forward and inverse relabelling supply the two required directions.		the new names. Follow the commands forward under the renaming and back under
+329	15	retain	Matching answers hold across the relabelling.		its inverse. You get the same answers. Bolt on a counter and you can argue it just
+329	16	retain	Hidden memory is tested by replaying the same commands on both machines.		as directly. Give both boxes the same commands from matching starts. After each
+329	17	retain	A hidden component must be able to keep stepping.		command their visible parts still match, provided the hidden part always has a next
+329	18	retain	The component mustn't alter permissions or visible answers.		state and never changes a command, an answer or permission to look. This gives
+329	19	retain	Matching runs in both directions are needed, including endless ones for a stream.		matching runs in both directions. It works tick by tick for an endless stream too,
+329	20	retain	The allowed infinite continuations are part of the contract.		provided the hidden part doesn’t decide which endless runs are allowed. A counter
+329	21	retain	A button locking after ten presses fails the hidden-state assumption.		that locks the button after ten presses would give a different experiment.
+329	22	revise	The first look must occur after the promised gate rather than before it.	Tell the reader explicitly to look immediately after the flip.	Flip a bit once. Start at zero and the first look sees one. Start at one and it sees
+329	23	retain	Starting at one gives the opposite scheduled output.		zero. Look one tick later, after another flip, and you’re back where you began. A
+329	24	retain	Waiting another flip is a different observation time.		clock telling you when to look is part of the job. Or let a reader copy the first answer
+329	25	retain	A write-once cell makes a dated read persist for later readers.		into an empty cell that nobody can overwrite. Any later look at that cell gives the
+329	26	retain	The written cell supplies the same value on later permitted reads.		same answer. If looking before the copy could have shown an empty cell, the copy
+329	27	retain	The initially allowed blank result witnesses acquisition of a guarantee.		is where the reader first gained that guarantee.
+329	28	retain	A finite prefix of an append-only stream survives all extensions.		Read a stream instead. Once its first ten letters are out, appending more can
+329	29	revise	A stream of zeros can mean a completed infinite stream rather than the visible prefix.	Begin with ten already printed zeros and ask what later output can do.	never change those ten. Now ask whether a stream of zeros will stay zero forever.
+329	30	retain	Arbitrarily many visible zeros can still precede an all-ones tail.		After any finite number of zeros it could still start printing ones and carry on doing
+329	31	retain	The all-zero stream itself does have limit zero.		that. The stream that prints only zeros does have limit zero. No finite look so far
+329	32	retain	Allowed continuations with the other tail rule out a finite guarantee.		guarantees that limit while the other continuation is allowed. What you ask to read
+329	33	retain	Different observations of a stream give different jobs.		decides which of those two answers you have.
+329	34	revise	The blindfold describes a second limitation that needs a definite question.	Ask whether a program could decide membership in its own kept-question list in general.	The blindfold turns out to be the right word in one more way. The record of
+329	35	retain	The rules determine what futures are reachable.		what’s kept is fixed by the machine’s own steps, and the machine can’t in general
+329	36	retain	For a running tape program, permanently NO on stopped means never stopping.		read it. For a Turing machine, asking whether “stopped” is kept at no is asking
+329	37	retain	The stopping problem rules out a general decision method.		whether it never stops, and chapter seventeen showed nothing decides that. The
+329	38	revise	Nothing inside can always see it overstates the result for particular programs.	State the impossibility for one general procedure covering arbitrary inputs.	record is there, and nothing inside can always see it.
+329	39	retain	Chandy and Lamport's stable property supplies the earlier name for a persistent YES.		The pieces are old. An answer that stays once it’s so is Chandy and Lamport’s
+329	40	revise	Strongly connected component needs a way to draw its maximal collection.	Pick one dot and circle every reachable place from which it can be reached again.	stable property, the one chapter sixteen leaned on. Places you can get back to from
+329	41	retain	Two-way reachability is the relation defining the circle.		each other make up what graph theory calls a strongly connected component, and
+330	1	retain	The running head leaves room for the closing paragraphs.		330   23 What’s shown, what’s chosen, what’s argued
+330	2	retain	Leaving a component on a move rules out any way back.		a step with no way back is a step out of one. Coming back to the start on finitely
+330	3	revise	Finite return needs distinct landings, not just finitely many states.	State the finite distinct-landing condition when crediting Zermelo.	many states is Zermelo’s point from chapter two. What’s here is putting those next
+330	4	retain	The author's contribution here is relating the results to a chosen meaning of computing.		to the definitions of computing and reading off what they say together.
+330	5	retain	The blindfold and zero-price closing line is the author's formulation.		Turing’s machine is the case where the blindfold stays on and settling is free.
+330	6	revise	Both implications are worth restating in the warehouse.	Remove the slip to recover the sorter and try to reconstruct a tick from two equal sorter histories.	This book takes the blindfold off, and that’s the right way round. Settling is what
+330	7	retain	The claim about settling as computing is the author's position.		computing is, and the computers we build are its shadow, settling with the blindfold
+330	8	revise	Both halves are shown should name the evidence without treating the word choice as a theorem.	Point to what can be shown on the actual slips, then state the author's choice.	on and its price set to zero. Both halves are shown. What’s chosen is one meaning
+330	9	retain	Inviting the reader to cover the slip returns to the founding experiment.		for one word, and you’ve seen why I chose it.
+331	1	retain	The title hands the account back to the person who did the work.		Afterword: how I got here
+331	2	retain	Past good sense gives the reader Devon before any credentials.		What I am is curious, past the point of good sense.
+331	3	retain	Turning the thing over makes curiosity something his hands do.		I pick a thing up and cannot set it down until I have turned it over enough times
+331	4	retain	It did not let go reverses who was doing the holding.		to see how it holds together, and this time it did not let go.
+331	5	retain	Using computers all his life matters alongside learning the theory later.		I’ve used computers my whole life, and I was never formally taught computer
+331	6	retain	Science completes the field he says he did not study formally.		science.
+331	7	retain	His original intention sets up the entirely different job he started.		I was not trying to build a new model of computation.
+331	8	retain	The bite earns its laugh from the preceding admission.		I would not have known what one was if it bit me.
+331	9	revise	Readers know what a picture is but may never have met the program that draws it.	Give the scene, light, viewpoint and squares of color beside renderer.	I was trying to build a 3D renderer.
+331	10	retain	No plan is a beat in the remembered story.		There was no plan behind it.
+331	11	retain	Making something real names the motive he actually reports.		Just a pull to make something real with my own hands, and the kind of stubborn-
+331	12	retain	Standing up on its own will come back when he tries the proofs.		ness that will not let a thing go until it stands up on its own.
+331	13	retain	Off hours gives the work a place in an ordinary week.		I have worked on it in off hours every day since.
+331	14	retain	The two discoveries are his assessment of the field as he entered.		Once I started digging in, two things came clear fast. The theory was all new to
+331	15	retain	Paved roads puts his sense of arriving late in familiar terms.		me, and the field was already saturated, every obvious road paved and crowded.
+331	16	retain	Standing on an angle keeps the author's way of talking about ideas.		So I needed an angle nobody else was standing on, and the angle I had wasn’t a
+331	17	retain	Only way my head works earns its own breath before the terms he lacked.		strategy. It was just the only way my head works. I did not know what compositional
+331	18	retain	Digital DNA belongs to his memory and comes with what the name meant to him.		meant. I had never heard of category theory. I called the thing I was building digital
+331	19	retain	His hands signal an analogy from experience.		DNA, because that’s what it felt like in my hands, and I thought about it in the only
+331	20	retain	Gravity pipes and vectors belong to his own vocabulary at the time.		language I had: gravity pipes and directions and vectors, things that were linear and
+331	21	retain	Flowing and joining prepare the joins the reader will actually try.		somehow not linear at the same time, structure that flowed and joined and came
+331	22	revise	Rendering pipeline needs a job the reader can follow between pieces.	Describe one stage handing its work to the next.	apart without my owning one proper word for any of it. I built a custom rendering
+331	23	revise	The construction and the model typing belong here once the pipeline has a meaning.	Name the pipeline after showing how its stages work.	pipeline out of those intuitions, with a model typing for me, by feel, throwing out
+331	24	retain	Refusing an awkward piece is important to the order he learned the theory.		pieces that didn’t sit right even when I couldn’t have told you the rule they were
+331	25	retain	Looking for the name happened after he had tried building the thing.		breaking. And then, the way I always do, I went looking for what I was actually
+331	26	retain	The clipped old and deep beats sound like a discovery he made.		doing, and found out it already had a name. An old one. A deep one. What I had
+331	27	retain	Composition gets a name before the three-place demonstration.		been reaching for in the dark was composition. It was category theory, a whole
+331	28	revise	Exact shapes implies his particular software already appears in the mathematical theory.	Identify the question about joining pieces that the two share.	field I had never once heard of, sitting there describing the exact shapes I had been
+331	29	retain	The discovery really did change what he wanted to use the engine for.		shoving around. The moment that landed, the rendering pipeline stopped being
+331	30	retain	The engine comes out of the renderer in his own account.		a rendering pipeline and started turning into a categorical engine, and I started
+331	31	retain	Learning the words for existing work explains the direction of travel.		swallowing the real theory as fast as I could find the words for things I had already
+331	32	retain	Built ends the thought on something he had made.		built.
+331	33	retain	His one-concept rule sets up a demonstration rather than a list of definitions.		I took it one concept at a time, and I would not move to the next until I could
+331	34	retain	Three places and an arrow give a reader something to draw.		watch the current one actually run. Draw three places and an arrow from the first
+331	35	retain	The two trips meet at the second place so their join is legitimate.		to the second and from the second to the third. You can follow the two as a single
+331	36	retain	The opening page number sits below the trip that continues overleaf.		331
+332	1	retain	The folio and running head belong to the continuing afterword.		332   Afterword: how I got here
+332	2	retain	Readers can put the place and arrow names on the drawing they made.		trip. A category gives you places (objects), arrows (morphisms), and a rule for
+332	3	revise	Staying put alone leaves out what makes the join rule a category.	Show matching ends, the three-leg grouping test and the two harmless stays.	joining trips, including staying put. Suppose I translate the drawing into directions
+332	4	retain	The translated arrows give a second set of directions to compare.		for somebody else. Would following my translated arrows one at a time take them
+332	5	retain	The alternative joins the directions before translating.		on the same trip as translating the joined arrow? If the translation always keeps
+332	6	retain	Both orders agree and staying put is preserved, as the functor requires.		those joins and the instruction to stay put, it’s called a functor. I could also set two
+332	7	revise	Consistently hides the test that distinguishes a paired trip from two unrelated drawings.	Compare pairing each leg then joining with joining each runner's legs then pairing.	drawings beside each other and run a pair of trips together. A rule for doing that
+332	8	revise	An empty partner is only part of what the reader needs.	Give the paired-trip comparison and explain consistent regrouping.	consistently, with an empty partner that adds nothing, is called a monoidal product.
+332	9	retain	Static resolving into a picture carries the renderer's voice across the new terms.		It came together in pieces and never in chapters, the way a picture resolves out of
+332	10	retain	One result singles out why the mathematician is about to appear.		static. One result in that subject made the rest snap into place for me. It’s named for
+332	11	retain	Yoneda gets his name and lemma gets its job before the claim.		the mathematician Nobuo Yoneda. A lemma is a result you can prove and use in the
+332	12	retain	Looking for a place by its incoming routes sets the direction correctly.		next argument. Here’s what I took from his. Imagine trying to recognize a place by
+332	13	retain	Starting places and adding earlier legs are precisely the data used next.		all the routes into it. You get to see where each route starts and what happens if
+332	14	revise	Tests matching in both directions is too loose to reconstruct the arrows.	Pair the lists bijectively for each start and require the pairing to carry each added leg unchanged.	you tack an earlier leg onto it. If all those tests match in both directions, the two
+332	15	revise	Undoing arrows was asserted but a beginner can find both in the lists.	Pair the two staying routes, prepend the trip back and read the same argument in reverse.	places match by arrows that undo each other.
+332	16	retain	Within weeks locates the engine's next job in time.		Then within weeks I found out the engine I had built to draw pictures was
+332	17	revise	Primitives asks for another technical word when the point is reuse of the pieces.	Say that the same pieces ran the simulation without rewriting the engine.	general enough to run a physics simulation on the exact same primitives, without my
+332	18	retain	Newton's laws name what the new program represented.		rewriting any of it. I had Newton’s laws written into it as a program, half expecting
+332	19	retain	Half expecting nothing is Devon's recollection of trying the program.		nothing, and it ran. It was the compositional structure being general enough to
+332	20	retain	Using the same joins for a different job sets up the pixel payoff.		express a physics simulation the same way it had expressed a renderer, and that
+332	21	retain	His conclusion about where the generality lay stays clearly personal.		generality is what told me the structure was the point and the pixels never were.
+332	22	retain	The missing pixel is now recognizable as one little square in the introduction.		Somewhere in those weeks I crossed from debugging why one pixel wouldn’t show
+332	23	retain	Debugging one square grew into a question about the engine.		up to understanding that I had quietly built a categorical computing engine, and
+332	24	retain	Rendering as its first use gives the missing square a second appearance.		that the rendering had only ever been the first thing I aimed it at. The pixel did
+332	25	retain	The pixel did eventually show up is worth the wait.		eventually show up, for what it’s worth.
+332	26	retain	Could not not is exactly the sound of his reason for continuing.		I kept going, because by then I could not not keep going. The night the engine
+332	27	retain	Declaratively gets its plain meaning in the same sentence.		first ran a program declaratively, meaning I told it what should happen and let it
+332	28	retain	Julie enters as his wife, just where he tells her the news.		work out the how without my spelling out each step, I told my wife, Julie, I thought
+332	29	retain	She said okay carries more of the occasion than an explanation could.		I was onto something. She said okay.
+333	1	revise	Measuring every slice fails to distinguish an object from someone drawing the same circles.	Ask whether a circle on the sheet could look the same.	How does a Square prove a sphere exists? He can’t see it. He’d have to measure every slice as it passed
+333	2	revise	Passing through is the sphere's proposed motion, unavailable to the Square as direct evidence.	Put the Square's observation on the screen in the caption.	through his world.
+334	1	revise	Every state promises multiple underlying records even where there is only one.	Ask which floor one could identify by what its screen displays.	Over every state you can see sits a pile of states that differ only in what was kept, and no amount of staring
+334	2	revise	Surface is hard to locate in a cutaway library.	Direct attention to shelves and screens in the actual illustration.	at the surface tells them apart.
+335	1	retain	The right-hand header returns from the plates to Devon's account.		Afterword: how I got here   335
+335	2	retain	Every tool I had makes the difficulty personal and specific.		Then I hit a wall, and it’s the wall this whole book is about. Every tool I had for
+335	3	retain	Small questions succeeding makes the later frustration intelligible.		settling questions about what I’d built could settle the small ones and fell over on
+335	4	retain	The infinite hallway is what repeated unsuccessful testing felt like.		the exact ones I needed answered, which left me staring down an infinite hallway of
+335	5	revise	Ever turns trouble with the tools at hand into a universal impossibility.	Say another guess would not supply the proof he needed.	guess-and-test with no proof waiting at the end of it, ever.
+335	6	retain	The night and the video identify how Flatland came back to him.		One night, not even working, I was watching a video about Flatland, the old
+335	7	retain	A creature living in two dimensions supplies the context of the film.		story about a creature living in two dimensions who cannot so much as picture a
+335	8	retain	How does a Square prove it is the question that stopped the author.		third. And a question stopped me. How does a Square prove a sphere exists? He
+335	9	revise	Every slice hints that enough measurements would identify the sphere uniquely.	Let someone on the sheet draw exactly those circles.	can’t see it. He’d have to measure every slice as it passed through his world, a circle
+335	10	revise	Growing and shrinking are the observations both accounts can reproduce.	Give the same radius at every tick in the alternative account.	growing and shrinking, and do the math on each one, back and forth, back and
+335	11	revise	Going back and forth is no definition of a Turing machine.	Put the observations on the tape and ask which one tells who made them.	forth. That’s how a Turing machine works. And it landed on me all at once, the
+335	12	retain	I get it now belongs to the night he said it, before the tests.		way the real ones always do. I said it out loud: I get it now. There’s another axis.
+335	13	retain	Reading and writing the surface connects the remembered insight to tape.		Classical computation only ever sees what it can read and write off its own surface,
+335	14	retain	Blindness is relative to what is on that surface.		and there’s a whole dimension it’s blind to. It’s not broken. It was just never built
+335	15	retain	The eye that points that way is his image for the missing view.		with an eye that points that way.
+335	16	retain	He explicitly separates the excitement of the night from trusting it.		That’s how it landed that night. I didn’t trust it. A thought that arrives like that is
+335	17	retain	Being tempted to believe a thought is why he put it to a test.		exactly the kind I most want to believe, so it went into the pile with everything else I
+335	18	retain	The rules for states and steps prepare a concrete example of that test.		refuse until it holds. It held. The rules of ordinary computing know states and steps,
+335	19	retain	The word checked can actually be written on the tape.		and nothing else. A computer can write “checked” on its tape, but that’s only a mark.
+335	20	retain	The step rules allow erasing or forging that word unless one specifies otherwise.		Nothing in the rules stops the next step from rubbing it out or printing it without
+335	21	retain	A charge is a separate part of the rules and not a property of the ink.		the check, and nothing charges for settling it. The rules themselves hold one thing
+335	22	retain	Stopping answers the one question distinguished in the formal account.		for good, whether the machine has stopped, and even that comes with no price.
+335	23	revise	Tables could be mistaken for a table of output digits.	Call them Turing's instruction tables.	Turing kept the figures his machines printed as well, by how he wrote his tables,
+335	24	retain	The printed figures could be preserved at no stipulated charge.		and that came with no price either. Settling something for good, held by the step
+335	25	retain	Held and paid in the step identifies the additional structure he means.		itself and paid for in the step. That’s the dimension, and ordinary computing doesn’t
+335	26	retain	Covering the extra record and setting the price gives the stated special case.		have it. Cover it and set its price to zero, and what’s left is the ordinary computer, a
+335	27	retain	The blindfold is a view a reader has already tried on the warehouse slips.		Thiele machine with a blindfold on. A view that drops the record is blind to it the
+335	28	revise	Over every visible state claims multiple alternatives without constructing them.	Return to the pair of sorts whose tapes actually agree.	same way. Over every state you can see sits a pile of states that differ only in what
+335	29	revise	The reader can locate the missing information more precisely than on a surface.	Identify the tick on the other slip.	was kept, and no amount of staring at the surface tells them apart.
+335	30	retain	I believe marks the point where his conviction about the world enters.		I believe the world itself keeps a dimension like this. The blindfold at the end of
+335	31	retain	The chapter numbers take the reader to his mathematical account inside the book.		chapter zero says where the axis ended up, and chapter fifteen says how much of that
+335	32	retain	The two sheets and the two computers recall experiments already performed.		night held when I pushed. The two sheets in chapter zero, and the two computers
+335	33	retain	Something you can hold is a fair description of both demonstrations.		in chapter eight, are my attempt to show you that blindness with something you can
+335	34	retain	Hold finishes the purpose of the two examples.		hold.
+335	35	retain	The date of the naming is given relative to the moment of insight.		That same night I gave the idea a name, and it wasn’t this one. I meant to call it
+335	36	retain	Meta machine prepares the fuller story at the end of this afterword.		the meta machine; the note at the end of this afterword says how it ended up with
+335	37	retain	The larger claim is his own reading of what the model takes as state.		mine. It carries the larger claim plainly: the machine treats structural state as part
+335	38	retain	Computation completes that claim without attaching a physical proof to it.		of computation.
+335	39	retain	What survived changes the question from naming to the fate of his code.		What survived the whole trip from there to here is not the renderer. Not one
+335	40	retain	Good riddance is his judgment on a project he built.		piece of it, and good riddance. What survived was a single commitment I made early
+335	41	retain	Structure as the actual state states the commitment he carried forward.		and never once let anyone talk me out of: structure is the state itself, the actual
+336	1	retain	The even running header correctly identifies the continuing recollection.		336   Afterword: how I got here
+336	2	retain	Actual thing the machine runs on completes the definition across the turn.		thing the machine runs on. It is no metaphor laid over some realer state underneath.
+336	3	retain	Category theory was the first language in his individual history.		Category theory was the first language I found for that structure. It is not what
+336	4	retain	States, moves, update, prices and reading recall the book's ingredients.		the model is. The basic model asks for states, moves, a step, prices and a reading.
+336	5	revise	Counter and window arrive as bare names while the rest of the passage talks about jobs.	Say what gets counted and what a window lets you see.	The counter and the window are further structure the constructions use. None of
+336	6	revise	Morphisms reintroduces the technical term where the reader already drew arrows.	Use arrows in the remembered first engine.	that needs category theory. The morphisms in that first engine, the night they first
+336	7	retain	Two in the morning belongs to the actual memory, not to the theorem.		worked, at two in the morning, were objects that remembered where they came
+336	8	retain	The comparison concerns the origin preserved in the record.		from; an established record remembers where it came from too, and you can walk
+336	9	retain	The receipt grew teeth is earned by the possibility of a challenge.		up to one and challenge it. The receipt grew teeth. But the shape itself never moved.
+336	10	retain	Substrate gets its plain meaning just below in the author's own wording.		The shape was the substrate the entire time, and everything else, every renderer and
+336	11	retain	Slowly learning to see the engine's shape is the memoir's account of discovery.		every proof, was me slowly learning to see what I had already built. By the shape I
+336	12	retain	Structure held as state spells out the shape referred to above.		mean structure held as state. Not category theory. Category theory was just the first
+336	13	retain	His first language for it finishes the distinction from the model itself.		language I had for it.
+336	14	retain	Pulling back a layer describes his order of learning.		Every step pulled back to show another layer underneath. I learned each piece
+336	15	retain	Finding others who had reached the wall gives past researchers their place.		when the work needed it: I’d hit a wall, find out what it was called and who had
+336	16	retain	The needing came first is a point of cadence worth preserving.		been there first, and not move on until I had it. The needing always came first. The
+336	17	retain	Dragging the learning behind gives the idea a little life.		learning came after, dragged along behind the needing because it had no say in the
+336	18	retain	Matter closes the thought before he tells us about his tools.		matter.
+336	19	retain	The hands are introduced by their actual name here.		Large language models were my hands the whole way through, and I want the
+336	20	retain	The distinction in labor is explicitly the author's own account.		division of labor exact. The hands had nothing like this to draw on: no reference
+336	21	retain	No reference implementation identifies what he had to supply.		implementation, no prior project to point at. The ideas, the architecture, the
+336	22	retain	No asterisk matters to his statement of ownership.		direction, the demand that the thing be true: those are mine, all of them, no asterisk.
+336	23	retain	The list identifies which parts he says the tools produced.		The symbol-pushing, the code, the formal derivations, and the drafting and revision
+336	24	retain	Drafting under his rules is followed immediately by his own review.		of the prose under my rules, the models produced. So I read and pushed back on
+336	25	retain	A derivation can answer the wrong question even when it is valid.		every statement. A derivation can settle an empty question, and a sentence can
+336	26	retain	Refusing an overclaim is his second example of that review.		claim more than its proof earned, and I had to refuse both. However the words and
+336	27	retain	Reading the argument is an independent way to check it.		symbols got onto the page, the argument on it is checkable by reading, and it would
+336	28	retain	The monkeys give a memorable contrast in who picked the argument.		be exactly as right or as wrong if a million monkeys had typed it. The monkeys
+336	29	retain	Could not have refused is the payoff and deserves its own beat.		could not have refused.
+336	30	retain	His job is the subject of the paragraph from the first words.		A word on what I actually do, because it runs under everything after it. I do not
+336	31	retain	The choice not to type code by hand is Devon's stated practice.		write code or math by hand. It’s a waste of my time when a model can type it. I
+336	32	retain	Seeing, directing and refusing follow the concrete things he delegates.		do not pick constants. I do not grind through derivations. What I do is see, and
+336	33	retain	An idea opening up introduces an image of his own thinking.		direct, and refuse. When I take hold of an idea it doesn’t stay a point. It opens up.
+336	34	retain	Turning it lets him put two shapes in relation.		It becomes a shape I can blow up and turn over and take apart, lay across another
+336	35	retain	Finding the touch point makes the comparison palpable.		shape to find where the two of them touch, run forward and then back to where
+336	36	retain	Zooming in and pulling back are motions the reader can picture.		it started, zoom into until it’s the only thing in the world and pull back until it is
+336	37	retain	The dot stays linked to its surroundings even as its scale changes.		one dot in a field of other dots, and the whole time it stays wired to everything I
+336	38	retain	Wrong connections remain present alongside right ones in this description.		have ever connected it to, the right connections and the wrong ones both, all of
+336	39	retain	He distinguishes his own attention from a search through the field.		them live at once. I am not reading that field neutrally, the way a search would.
+336	40	retain	Gut and mood give that attention a person.		The thing doing the looking is me, the whole of me, my gut and my mood and my
+336	41	retain	What lights up leads into what the next page says one cannot take away.		stubbornness picking what lights up and which way I move through it, and that’s
+337	1	retain	The right-hand header guides the reader across the interrupted sentence.		Afterword: how I got here   337
+337	2	retain	The search-engine line completes the comparison on the preceding page.		the part you can’t lift out without turning me back into a search engine. So I see
+337	3	retain	Seeing the fit precedes the symbols in his reported experience.		where a thing has to fit, the shape it is obligated to have, usually well before I could
+337	4	retain	The model's role begins when he asks for symbols.		write it down in a single symbol. Then the model gives me the symbols, and I refuse
+337	5	retain	Both correctness and faithfulness to the intended shape enter the refusal.		anything whose argument does not hold or does not match the shape I am holding.
+337	6	retain	The one thing names his own demand that the argument hold.		That refusal is the one thing in this entire book that is mine and only mine: the
+337	7	retain	Throwing the rest out turns that demand into an action.		demand that it be true, and the throwing-out of everything that wasn’t.
+337	8	retain	Calling it the engine ties the method back to his first project.		I am telling you all of this because it’s the engine. I did not come up through
+337	9	retain	He tells where a received foundation would otherwise have come from.		anywhere that hands you a foundation and says trust us, this part is settled. No
+337	10	retain	The lack of institutional backing is part of his personal history.		professors, no colleagues, no field full of authority to lean back on when a claim got
+337	11	retain	The outside and inside perspectives explain how he experiences that absence.		heavy. From the outside that is a deficit. From the inside it is the whole reason any
+337	12	retain	Finding a proof is how he says he comes to believe a claim.		of this is solid: when I meet a claim I either find the proof or I do not believe it, and
+337	13	retain	His own claims get the hardest test because he cares about them most.		that goes double for my own, because my own are the ones I most want to wave
+337	14	retain	How I am built keeps this a statement about his practice.		through. It is how I am built. It is the only way I know to hold a thing and actually
+337	15	retain	Trusting his hold recalls the shape in his hands.		trust that I am holding it.
+337	16	retain	Building from the ground up gets a reason of his own.		So everything in here gets built from the ground up. It isn’t a courtesy to you. I
+337	17	retain	Understanding is tested by building the thing himself.		build it because I do not believe I understand a thing until I have built it with my
+337	18	retain	Trying to knock it over is a memorable test a reader can imagine.		own hands, watched it stand up on its own, and tried to knock it over. I built this
+337	19	retain	The bricks carry the physical experiment into writing the book.		book the exact way I built the machine, brick by brick, refusing each brick until it
+337	20	retain	What an experienced reader already knew belongs in his own route through it.		held weight. That includes the parts you already knew cold before you opened this.
+337	21	retain	Could not skip them for me explains why basics belong in a serious book.		I did not skip them for you, and I could not skip them for me.
+337	22	retain	The examples are explicitly at the back of this volume.		At the back I’ve kept the little examples that helped me learn the words. I still
+337	23	retain	Two squares make the count of four assignments easy to recover.		like being able to put two squares side by side and count the four ways to fill them
+337	24	retain	Two bits gets a memory aid before the invitation to correct him.		when I forget what two bits buy me. But if you catch something in the basics that is
+337	25	retain	Real ask makes the invitation plainly sincere.		wrong, I want to know, and I mean that as a real ask. It isn’t politeness. Nothing in
+337	26	retain	Especially the parts I wrote is a strong place to end his request.		here is correct just because I wrote it. Especially the parts I wrote.
+337	27	retain	On the name returns to the promise he made earlier.		On the name
+337	28	retain	Meta names a machine able to keep something about its own state.		I wanted to call it the meta machine, because that’s what it is: a machine that keeps
+337	29	retain	Pricing the keeping is distinguished from the history of the company name.		track of what it has settled, and pays for the keeping. Facebook had renamed itself
+337	30	retain	His change of mind is shown in real time.		Meta by then, and I didn’t care. Then I thought about it. Calling it the meta machine
+337	31	retain	The search result gives a reader a practical reason for choosing another word.		would park this next to that company in every search result, and somewhere down
+337	32	retain	The imagined letters and lawyers stay properly framed as his worry.		the line there’d be lawyers at the door, or angry letters, or both. That was probably
+337	33	retain	Wanting the word back explains why the choice stayed with him.		a bad idea. Part of me still wanted the word back, though, by making something
+337	34	retain	Own state includes what it has settled gives meta a concrete use.		that actually is meta, and a machine whose own state includes what it has settled
+337	35	retain	The price still matters in the formulation he wanted to name.		about its state, with a price on it, is as meta as I know how to get honestly. Chapter
+337	36	retain	Chapter seventeen supplies the earlier discussion of self-reference.		seventeen says where that stops: it doesn’t reason about its own reasoning, and
+337	37	revise	Getting around Gödel relies on a proper name at the moment the claim needs its meaning.	Say what the receipt does not give: proofs of every truth about the counting numbers.	it doesn’t get around Gödel. So I needed another name, and I’m not clever about
+337	38	retain	His father's and his own name bring the abstract discussion home.		names, and the one I had was mine. It happens to be my dad’s name too, and my
+337	39	retain	Asking his wife and father ends in their own answer.		wife’s now. So I asked them before I used it. They said go ahead.
 338	1	pending			The claim ledger
 338	2	pending			Each row gives a claim, what kind of claim it is, and the chapter that makes it. If
 338	3	pending			a row ever says more than its chapter proves, the chapter is right and the row is

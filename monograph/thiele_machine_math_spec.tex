@@ -5812,13 +5812,12 @@ $t$ has computed is the set of questions open at $s$ and kept at $t$.
 \kind{shown that the three definitions fit it; the choice of the word is the author's}
 By Proposition~\ref{spec:three-definitions}, under the stopping definition, under Turing's and under the
 limit definition, ``the run computes $a$'' says that a named question holds and is kept from some tick on;
-when the run does any work to get there, in (a) when it does not start stopped, that question is among
+when that particular question was open at the start (in (a), when the run starts running and later stops with $a$ on its display), it is among
 those of Definition~\ref{spec:computes}. By Theorem~\ref{spec:late-look}(a), a question is kept from some
 tick on exactly when whoever looks at any later tick gets the same answer. For a question that no tick
 keeps, the same clause gives, in classical logic, a later look that disagrees after every tick, and by
 clause (c) a machine of finitely many states on which no two arrows meet is back at its start again and
-again. So a meaning of ``computes'' that asks for less than a kept answer adds only answers that are taken
-back without end.
+again. A read scheduled at a particular tick is a different criterion: it can succeed on such a cycle even when the displayed answer changes afterward.
 \end{remark}
 
 \begin{proposition}[Two cases that press on that meaning]\label{spec:computes-pressed} \kind{shown}
@@ -5867,8 +5866,8 @@ Proposition~\ref{spec:diagonal}).
 Settling is what computing is, and every computer is its shadow. Precisely, for every machine:
 \begin{enumerate}[label=(\alph*)]
 \item a run from $s$ to $t$ has computed something exactly when $K(t)\not\subseteq K(s)$, which is exactly
-when $t\not\rightsquigarrow s$; with one rule, the run from $x_0$ computes something exactly when its start
-never comes back;
+when $t\not\rightsquigarrow s$; with one rule, some finite prefix of the run from $x_0$ computes something exactly when its start
+never comes back at a positive tick;
 \item every reading that never goes back rises only on such a run and is made of kept questions, and the
 machine read through what is kept is a Thiele machine exactly when the moves with no way back are priced
 and some run from a start has no way back;
