@@ -8243,218 +8243,218 @@ page	line	decision	reading	revision	original
 262	14	retain	The ledger price is set on a move and can stay fixed across preparations.		And the ledger charges the merging move whatever the preparation, because my
 262	15	retain	The structural proof only identifies a possible collision; probabilities determine the loss.		rule says so. The counting proves a collision; the preparation decides how much
 262	16	retain	Physics then relates that loss to energy transferred as heat on average.		uncertainty is removed; and the physics connects that to heat.
-262	17	pending			20.11 Going faster gives off more heat
-262	18	pending			Everything so far is about the floor, the least heat as you go slower and slower. Going
-262	19	pending			at a speed costs on top of that, and here there’s a small model I can work all the
-262	20	pending			way through.
-262	21	pending			Charles Bennett’s Brownian computer, from his 1982 review, is a walker on a
-262	22	pending			line that’s pushed forward a little. At each tick it steps forward with some chance
-262	23	pending			p and back with the rest. Its speed, on average, is the difference between the
-262	24	pending			two, 2p minus 1. How much heat does it give off? For that you have to grant the
-262	25	pending			standard assumption of this corner of physics, called local detailed balance, which
-262	26	pending			Udo Seifert’s review sets out. A forward step hands the surroundings kT times the
-262	27	pending			log of p over 1 minus p in heat, and a backward step takes the same amount back.
-262	28	pending			Then the average heat per tick, in units of kT, is the speed times that log. Say it steps
-262	29	pending			forward with chance six in ten. Its speed is a fifth of a step per tick, each forward
-262	30	pending			step hands over about 0.41 kT, and the heat comes to about 0.08 kT a tick. When p
-262	31	pending			is more than a half, the speed and the log are both positive; when it’s less, both are
-262	32	pending			negative; either way the product is positive. Only at exactly a half, no drift at all, is
-262	33	pending			it zero. And no drift doesn’t mean a walker standing still. It still jumps about, and it
-262	34	pending			can reach a nearby spot on the first tick. It just doesn’t get anywhere on average.
-263	1	pending			20.11 Going faster gives off more heat   263
-263	2	pending			back, four times in ten            forward, six times in ten
-263	3	pending			takes the same back            hands over about 0.41 kT of heat
-263	4	pending			ONE STEP                                          on average, a fifth of a step a tick
-263	5	pending			and about 0.08 kT of heat a tick
-263	6	pending			The walker steps forward six times in ten and back four. On average it gains a fifth of a step a tick and gives
-263	7	pending			off about 0.08 kT.
-263	8	pending			How much heat to get somewhere? Per step forward on average, the heat is
-263	9	pending			the log of 1 plus v over 1 minus v, where v is the speed. Call the direction of the
-263	10	pending			drift forward, so the speed v is zero or positive. In those units the log is at least 2v.
-263	11	pending			The two are equal at zero drift speed, and from there the log climbs at least as fast,
-263	12	pending			because its slope, 2 over (1 minus v squared), is never less than 2. For the walker at
-263	13	pending			six in ten, the log is about 0.41 and 2v is 0.4. So walking a distance N costs at least
-263	14	pending			2N times v in heat and takes N over v in time, and heat times time is at least twice
-263	15	pending			N squared. Halve the speed and the heat about halves while the time doubles; the
-263	16	pending			product never drops below twice the distance squared. Going slowly makes the heat
-263	17	pending			for a given distance smaller and the time longer. These are averages.
-263	18	pending			The walker is the case I can work by hand. Others have worked other models.
-263	19	pending			Tim Schmiedl and Udo Seifert found the best way to drag a bead in a spring-like
-263	20	pending			trap through water from one place to another in a set time. The least work you can
-263	21	pending			get away with is the drag times the distance squared, divided by the time plus twice
-263	22	pending			the drag over the stiffness, and at long times that’s drag times distance squared over
-263	23	pending			time. It’s the walker’s trade again: take twice as long and the work about halves.
-263	24	pending			Erik Aurell and two coauthors looked at a bead that drifts, and Naoto Shiraishi
-263	25	pending			and two coauthors at states that jump. They showed that changing one spread of
-263	26	pending			chances into another in a set time produces at least a fixed fraction of the square of
-263	27	pending			how far apart the two spreads are, divided by the time and by how lively the motion
-263	28	pending			is. Those bounds are about entropy produced. They don’t promise positive heat on
-263	29	pending			every step: a step that leaves the spread exactly as it was owes nothing on them,
-263	30	pending			and a single step’s heat can be negative when the device’s own entropy goes up.
-263	31	pending			And there’s a machine that, in principle, owes nothing at all. Edward Fredkin and
-263	32	pending			Tommaso Toffoli, whose gates that lose nothing were in chapter two, also described
-263	33	pending			in 1982 a computer made of perfect billiard balls bouncing their way through a
-263	34	pending			computation, and in principle it could run without wasting anything. Bennett wrote
-263	35	pending			in 2003 that such ballistic machines compute at constant velocity without dissipating
-263	36	pending			any energy, and that they must be kept isolated from heat baths and noise. Keeping
-264	1	pending			264   20 Heat
-264	2	pending			one on course against noise means correcting its errors, and whether that brings the
-264	3	pending			waste back I don’t settle here; in 2003 Bennett called the thermodynamics of error
-264	4	pending			correction a subject that appears to be in its infancy.
-264	5	pending			The bead of Jun, Gavrilov and Bechhoefer shows the other half. Put through the
-264	6	pending			same moves as an erasure but with no tilt, so nothing is squashed, its work, carried
-264	7	pending			out to the slow limit, came out at 0.05 kT, give or take 0.03: within two error bars
-264	8	pending			of zero. No floor under it, which is what the assumption says. With the tilt, so two
-264	9	pending			wells really do become one, the work came out at 0.71 kT, give or take 0.03, against
-264	10	pending			ln 2, which is 0.693.
-264	11	pending			lower the                                   take the             raise it
-264	12	pending			barrier                tilt               tilt away              again
-264	13	pending			either well                         two wells become one
-264	14	pending			work in the slow limit: 0.71 kT, give or take 0.03, against ln 2, which is 0.693
-264	15	pending			lower the                                  nothing to            raise it
-264	16	pending			barrier               no tilt             take away              again
-264	17	pending			either well                              nothing is squashed
-264	18	pending			work in the slow limit: 0.05 kT, give or take 0.03
-264	19	pending			Jun, Gavrilov and Bechhoefer’s bead, put through the same moves with the tilt and without.
-264	20	pending			So, on top of whatever going at a speed costs, keeping something costs one of
-264	21	pending			two things. One is a merge, which on Landauer’s assumption owes kT ln 2 per bit,
-264	22	pending			and no slowness removes that. The other is a state the device has never used before,
-264	23	pending			on every tick the thing is kept. Taking a fresh state escapes the floor. And a finite set
-264	24	pending			of states, where every state has a next one, forces the merge.
-264	25	pending			20.12 A simulation in code
-264	26	pending			I wanted to see those steps, so I ran a simulation in code. It models a bead in a
-264	27	pending			double well shaped like a quartic curve, and follows the experiment’s sequence:
-264	28	pending			lower the barrier for one second, ramp a tilt, take the tilt away, raise the barrier for
-264	29	pending			one second. The well is a shape I chose and the motion is a numerical approximation;
-264	30	pending			it isn’t the measured trap, and nothing in it was measured. The modeled bead starts
-264	31	pending			from the thermal spread in that well, equally likely on either side.
-264	32	pending			Keep three accounts as it moves. Changing the trap while the bead holds still
-264	33	pending			does work on it. The bead moving in a fixed trap hands heat to the water around it.
-264	34	pending			Whatever’s left changes the bead’s stored energy.
-265	1	pending			20.12 A simulation in code   265
-265	2	pending			work in                            heat out
-265	3	pending			Old trap                        Changed trap                     Same changed trap
-265	4	pending			bead where it was               bead in the same place                  bead moved
-265	5	pending			Work in minus heat out is the change in stored energy.
-265	6	pending			Either one can be negative on a single step.
-265	7	pending			Work in minus heat out is the change in stored energy, on every simulated path,
-265	8	pending			to rounding. That checks the bookkeeping. It doesn’t show the time steps are small
-265	9	pending			enough to copy continuous motion exactly.
-265	10	pending			Here’s what came out, with 3,000 paths at each setting and a time step of half
-265	11	pending			a millisecond. Each setting uses a tilt picked to make roughly nine erasures in ten
-265	12	pending			work, and success means ending in the right well. The last two columns average only
-265	13	pending			the successes, in units of kT. The time column is the tilt ramp; the two one-second
-265	14	pending			barrier ramps come on top.
-265	15	pending			Tilt time (s)      Success rate    Heat out on success        Work in on success
-265	16	pending			2             0.909                      2.517                    2.501
-265	17	pending			5             0.916                      1.466                    1.490
-265	18	pending			10             0.913                      1.073                    1.095
-265	19	pending			20             0.899                      0.830                    0.907
-265	20	pending			40             0.893                      0.773                    0.782
-265	21	pending			80             0.869                      0.693                    0.719
-265	22	pending			At the slowest setting the sampling errors are about 0.023 kT for heat and 0.011 kT for work. They
-265	23	pending			leave out error from the time step and from the model.
-265	24	pending			Heat and work are close in some rows and less close in others; the difference
-265	25	pending			is measured by the simulation, not put in by hand. Now try to make a floor out
-265	26	pending			of those six points. Fit the successful heat to a constant plus a number divided by
-265	27	pending			the tilt time, and the constant comes out at 0.674 kT, give or take 0.015, near ln
-265	28	pending			2. Halve the time step and run the six settings again, and it comes out at 0.732
-265	29	pending			kT, give or take 0.016: it moved by nearly four of its own error bars. The second
-265	30	pending			run also samples different paths, so that comparison mixes sampling error with
-265	31	pending			numerical error. Still, it’s enough to stop me treating a fitted constant near ln 2 as a
-265	32	pending			confirmation. The barrier ramps are still one second long, the tilt changes between
-265	33	pending			settings, and the fit doesn’t take the whole procedure to a slow limit.
-265	34	pending			There’s a theoretical comparison, and it’s a comparison with work. For the
-265	35	pending			continuous thermal model, starting in equilibrium and ending in the same symmetric
-265	36	pending			trap, there are two bounds, both written in terms of the success rate p. The first
-265	37	pending			averages over successes and failures together, and says the average work, measured
-266	1	pending			266   20 Heat
-266	2	pending			in units of kT, is at least ln 2 + p ln p + (1 − p) ln(1 − p). Nine successes out of
-266	3	pending			ten means you put 0.9 in place of p and 0.1 in place of 1 − p. That’s the formula
-266	4	pending			in Bérut and his coauthors’ 2015 paper, written for the 2012 experiment, the one
-266	5	pending			that drops to zero at half. The second looks only at the successful paths, and says
-266	6	pending			the work is at least kT times the log of 2p. Bérut, Artyom Petrosyan and Ciliberto
-266	7	pending			worked that one out, from a version of Christopher Jarzynski’s 1997 equality that
-266	8	pending			sorts paths by how they end. Two groups found that version separately, one of them
-266	9	pending			with Jarzynski in it, and the sources at the back have both. At nine successes in
-266	10	pending			ten the two come to about 0.368 kT and 0.588 kT. Neither is a heat bound for the
-266	11	pending			simulation without also counting its change in stored energy.
-266	12	pending			If you want to run it yourself, here’s everything I chose. Measure energy in kT,
-266	13	pending			distance in micrometres and time in seconds. The bead’s energy at position x is the
-266	14	pending			barrier height times (( x/0.45)2 − 1)2 , less the tilt times x, so the two wells sit 0.45
-266	15	pending			micrometres either side of the middle and the tilt favours the right-hand one. The
-266	16	pending			barrier starts at 8 kT, comes down evenly to 2.2 over the first second, stays there
-266	17	pending			while the tilt ramps up evenly from nothing, and goes evenly back to 8 over the last
-266	18	pending			second, with the tilt taken away all at once as that second begins. The full tilts for
-266	19	pending			the six times in the table are 9, 6, 4.6, 4, 3.5 and 3.1 kT per micrometre.
-266	20	pending			The bead slides downhill at 0.22 micrometres a second for every kT per mi-
-266	21	pending			crometre of slope, and the water jostles it with a diffusion constant of 0.22 square
-266	22	pending			micrometres a second.
-266	23	pending			Each small step of time does two things in order. It changes the trap with the
-266	24	pending			bead held still, and the change in the bead’s energy is counted as work. Then it
-266	25	pending			moves the bead with the trap held still, the slide plus a random kick drawn from a
-266	26	pending			bell curve whose spread is the square root of twice 0.22 times the length of the step,
-266	27	pending			and the drop in the bead’s energy is counted as heat.
-266	28	pending			Success is ending right of the middle. What it shows is that the slower settings
-266	29	pending			use less work and give off less heat on average. It doesn’t find a universal floor, and
-266	30	pending			it doesn’t reproduce the laboratory’s fitted constant.
-266	31	pending			20.13 What’s been measured
-266	32	pending			Here’s the laboratory side in one place, so you can see how near it has come to each
-266	33	pending			piece.
-267	1	pending			20.13 What’s been measured   267
-267	2	pending			A merge, the floor          Jun, Gavrilov and Bechhoefer (2014): one bead in a feed-
-267	3	pending			back trap. Squash two wells into one: 0.71 ± 0.03 kT of
-267	4	pending			work, in the slow limit. Run the same moves without the
-267	5	pending			tilt, so nothing is squashed: 0.05 ± 0.03 kT, also in the slow
-267	6	pending			limit, within two error bars of zero. ln 2 is 0.693. Same
-267	7	pending			trap.
-267	8	pending			The floor, three more Bérut and others (2012), a glass bead; Hong, Lambson,
-267	9	pending			ways                        Dhuey and Bokor (2016), tiny magnetic memory bits:
-267	10	pending			1.45 ± 0.35 kT, their five-trial average, which they report
-267	11	pending			as within two standard deviations of Landauer’s limit; Gau-
-267	12	pending			denzi, Burzurí, Maegawa, van der Zant and Luis (2018),
-267	13	pending			molecular spins at one kelvin.
-267	14	pending			Lopsided wells              Gavrilov and Bechhoefer (2016), the feedback trap of Jun
-267	15	pending			and others with a lopsided double well: the average work
-267	16	pending			to erase came out below kT ln 2. The floor as stated is for a
-267	17	pending			symmetric memory.
-267	18	pending			Under the floor, with a de- Dago and Bellon (2026): a symmetric memory erased in
-267	19	pending			mon                         full for 0.53 ± 0.005 kT of work on average, well under
-267	20	pending			ln 2. In their words, “the apparent violation observed here
-267	21	pending			originates from a Maxwell demon effectively embedded
-267	22	pending			in the feedback loop.” The loop keeps a record of the
-267	23	pending			memory, so what runs the step doesn’t start apart from it,
-267	24	pending			and the third condition fails. Measured against the effective
-267	25	pending			temperature the loop sets, 0.78 of the room’s, the cost sits
-267	26	pending			at the floor.
-267	27	pending			Paid in something other I found no laboratory erasure paid in something other than
-267	28	pending			than energy                 heat or work. Vaccaro and Barnett’s spins are still theory.
-267	29	pending			Time against heat           Bérut, Petrosyan and Ciliberto (2015), on the 2012 bead:
-267	30	pending			heat = kT ln 2 + B/τ fits with B = 8.15 kT · s; here τ is
-267	31	pending			the time allowed for the erasure, in seconds. Double that
-267	32	pending			time and the extra heat B/τ halves. Let the measurements
-267	33	pending			determine the floor too and the fit gives 0.72 kT. The floor
-267	34	pending			is reached only as the time goes to infinity.
-267	35	pending			How long a bit stays put The same paper, on the same bead, estimates a typical time
-267	36	pending			to hop the barrier of about 3,000 seconds when the barrier
-267	37	pending			is more than 8 kT, and about ten seconds at 2.2 kT. Those
-267	38	pending			are statistical time scales. The barrier height sets how long
-267	39	pending			the bit is kept; it isn’t itself a measured heat payment.
-267	40	pending			These experiments test particular memories and procedures, including the
-267	41	pending			symmetric-memory floor and heat against time.
-268	1	pending			268   20 Heat
-268	2	pending			20.14 Why the rule sits on the raise
-268	3	pending			So here’s how the heat and the toll fit. The toll charges for what’s kept, whichever
-268	4	pending			way it’s paid, merge or fresh paper. A price on merges alone charges only the merge,
-268	5	pending			so it misses something kept by taking fresh paper: the machine that keeps every
-268	6	pending			history, chapter two’s endless strip, raises its box at zero cost under it. And it charges
-268	7	pending			merges that keep nothing, like a reset that takes a box down. The toll doesn’t ask
-268	8	pending			that reset for a unit, and it still merges two states, so on Landauer’s assumption a
-268	9	pending			real device owes his floor there whenever the bit it lowered was really unknown.
-268	10	pending			The ledger leaves that to physics, along with the waste of going at a speed.
-268	11	pending			That’s the heat. What none of this touched is what keeping takes when the steps
-268	12	pending			themselves are noisy, or quantum, and how much room a memory needs to keep its
-268	13	pending			history without any merge at all. That’s the next chapter.
+262	17	revise	The unqualified heading would include the ideal billiard machine on the next page.	Ask what it costs to push a random walk forward.	20.11 Going faster gives off more heat
+262	18	revise	The floor does not universally describe a limit attained just by waiting.	Start with a penny moving on a ruled sheet.	Everything so far is about the floor, the least heat as you go slower and slower. Going
+262	19	revise	Every speed incurring a surcharge contradicts the later ballistic example.	Make the random walk and its bath condition explicit.	at a speed costs on top of that, and here there’s a small model I can work all the
+262	20	retain	The author's invitation to work the small model by hand belongs beside the penny.		way through.
+262	21	retain	Bennett and his 1982 account explain why a walker is a model for a computation.		Charles Bennett’s Brownian computer, from his 1982 review, is a walker on a
+262	22	revise	Pushed forward sounds like a deterministic shove.	Give each tick a six-in-ten chance of moving right.	line that’s pushed forward a little. At each tick it steps forward with some chance
+262	23	revise	Ordinary speed counts every square; the claimed number measures directed progress.	Ask separately for distance traveled and net displacement.	p and back with the rest. Its speed, on average, is the difference between the
+262	24	retain	Subtracting the two directional chances gives the correct drift per tick.		two, 2p minus 1. How much heat does it give off? For that you have to grant the
+262	25	revise	Standard assumption makes a new reader take the heat rule on authority without knowing what it relates.	Explain odds for a move and its reverse first.	standard assumption of this corner of physics, called local detailed balance, which
+262	26	retain	Credit Seifert's account of the condition used to price a forward move.		Udo Seifert’s review sets out. A forward step hands the surroundings kT times the
+262	27	revise	The spoken quotient is ambiguous about what the logarithm contains.	Show p divided by the whole backward chance in parentheses.	log of p over 1 minus p in heat, and a backward step takes the same amount back.
+262	28	retain	Mean heat per tick is drift times the signed forward payment.		Then the average heat per tick, in units of kT, is the speed times that log. Say it steps
+262	29	revise	Six in ten can sound like an exact promise for each batch of ten steps.	Count expected payments and refunds over repeated runs.	forward with chance six in ten. Its speed is a fifth of a step per tick, each forward
+262	30	retain	At six-to-four odds the rounded per-step and per-tick heats check numerically.		step hands over about 0.41 kT, and the heat comes to about 0.08 kT a tick. When p
+262	31	retain	Reversing the bias changes the signs of both factors.		is more than a half, the speed and the log are both positive; when it’s less, both are
+262	32	retain	The product stays positive until the unbiased case where both factors vanish.		negative; either way the product is positive. Only at exactly a half, no drift at all, is
+262	33	retain	Zero drift still allows a real jump on every tick.		it zero. And no drift doesn’t mean a walker standing still. It still jumps about, and it
+262	34	retain	The first-tick visit explains why zero average progress is not being stationary.		can reach a nearby spot on the first tick. It just doesn’t get anywhere on average.
+263	1	revise	The header would repeat the universal heat claim.	Use the random walk question in the heading.	20.11 Going faster gives off more heat   263
+263	2	revise	The directional labels sound like an arranged sequence rather than probabilities.	Use four-in-ten and six-in-ten chance on the two arrows.	back, four times in ten            forward, six times in ten
+263	3	retain	Heat returned on a reverse step matches the forward payment under the stated physical condition.		takes the same back            hands over about 0.41 kT of heat
+263	4	retain	One full step and the fifth-step mean have their own scales below the rail.		ONE STEP                                          on average, a fifth of a step a tick
+263	5	retain	The heat-per-tick annotation belongs to the average, as its position shows.		and about 0.08 kT of heat a tick
+263	6	revise	The caption repeats the labels and invites a deterministic reading.	Ask which drawn endpoint one trial reaches and where the average lies.	The walker steps forward six times in ten and back four. On average it gains a fifth of a step a tick and gives
+263	7	revise	The wrapped numerical answer gives the reader nothing to try.	Let the reader count payments and refunds in the adjoining text.	off about 0.08 kT.
+263	8	revise	Per step forward could mean a single positive jump.	Divide mean heat by mean net progress, both per tick.	How much heat to get somewhere? Per step forward on average, the heat is
+263	9	revise	The expression read aloud obscures the fraction and the choice of units.	Typeset h(v) with a parenthesized numerator and denominator and give heat units.	the log of 1 plus v over 1 minus v, where v is the speed. Call the direction of the
+263	10	revise	Division by mean progress at zero speed would be undefined.	Derive for positive drift less than one and use the continuous value at zero for the bound.	drift forward, so the speed v is zero or positive. In those units the log is at least 2v.
+263	11	retain	The lower line and the curve start together at zero.		The two are equal at zero drift speed, and from there the log climbs at least as fast,
+263	12	revise	The slope arrives fully formed.	Show the two reciprocal slopes and combine their denominators.	because its slope, 2 over (1 minus v squared), is never less than 2. For the walker at
+263	13	retain	The six-in-ten numerical check distinguishes the exact value from its lower estimate.		six in ten, the log is about 0.41 and 2v is 0.4. So walking a distance N costs at least
+263	14	revise	Time to reach a point could be a random stopping time.	Choose elapsed t and set mean displacement N equal to tv before multiplying.	2N times v in heat and takes N over v in time, and heat times time is at least twice
+263	15	revise	Halving heat is an approximation at small drift.	Connect it to the slope at zero.	N squared. Halve the speed and the heat about halves while the time doubles; the
+263	16	retain	The product bound stays valid for the chosen finite duration and displacement units.		product never drops below twice the distance squared. Going slowly makes the heat
+263	17	revise	The final averages warning comes too late to tell what was averaged.	Contrast a collection of final penny positions with one penny finishing left of its start.	for a given distance smaller and the time longer. These are averages.
+263	18	retain	The transition keeps the hand-checkable walker distinct from other models.		The walker is the case I can work by hand. Others have worked other models.
+263	19	retain	Schmiedl and Seifert earn their introduction with a question about dragging a small bead.		Tim Schmiedl and Udo Seifert found the best way to drag a bead in a spring-like
+263	20	retain	The endpoints and allotted time specify the task before asking for least work.		trap through water from one place to another in a set time. The least work you can
+263	21	revise	The spoken quotient is hard to reconstruct and the drag lacks an everyday meaning.	Define c by how hard the water resists motion and display the fraction.	get away with is the drag times the distance squared, divided by the time plus twice
+263	22	revise	Stiffness and the time scale appear together unintroduced.	Define stiffness by the pull back and compare t with 2c/s.	the drag over the stiffness, and at long times that’s drag times distance squared over
+263	23	retain	The doubling comparison is limited to long times in the bead experiment.		time. It’s the walker’s trade again: take twice as long and the work about halves.
+263	24	retain	Aurell's group's continuously moving bead is distinguished from Shiraishi's jump process.		Erik Aurell and two coauthors looked at a bead that drifts, and Naoto Shiraishi
+263	25	revise	Changing one spread into another needs an operation the reader can picture.	Count a collection of beads by position twice.	and two coauthors at states that jump. They showed that changing one spread of
+263	26	revise	The reader loses what the fixed fraction and squared distance describe.	Put the distance-squared dependence next to a pair of distributions.	chances into another in a set time produces at least a fixed fraction of the square of
+263	27	revise	How lively is too vague to use.	Explain activity in the jump model as the expected number of jumps with model-specific coefficients.	how far apart the two spreads are, divided by the time and by how lively the motion
+263	28	retain	The speed limits concern entropy produced over the operation.		is. Those bounds are about entropy produced. They don’t promise positive heat on
+263	29	revise	Owes nothing reads as if a zero lower bound proves the actual cost zero.	Say that the distance term is zero for identical distributions.	every step: a step that leaves the spread exactly as it was owes nothing on them,
+263	30	retain	A single trial can take heat from the bath without contradicting an entropy-production bound.		and a single step’s heat can be negative when the device’s own entropy goes up.
+263	31	revise	Owes nothing at all hides a radical change in the physical conditions.	Introduce the ideal isolated billiard computer as a test of the speed claim.	And there’s a machine that, in principle, owes nothing at all. Edward Fredkin and
+263	32	retain	Fredkin and Toffoli are linked to the reversible gates the reader has encountered.		Tommaso Toffoli, whose gates that lose nothing were in chapter two, also described
+263	33	retain	The 1982 computer computes by ideal elastic collisions between balls.		in 1982 a computer made of perfect billiard balls bouncing their way through a
+263	34	retain	The idealized no-waste claim belongs to that model, alongside Bennett's later discussion.		computation, and in principle it could run without wasting anything. Bennett wrote
+263	35	retain	The 2003 ballistic description is specifically about computation in isolation.		in 2003 that such ballistic machines compute at constant velocity without dissipating
+263	36	retain	Keeping noise and a thermal bath away is a physical assumption that could fail in a real build.		any energy, and that they must be kept isolated from heat baths and noise. Keeping
+264	1	retain	The running folio carries the reader back into Chapter 20.		264   20 Heat
+264	2	retain	An off-course machine gives error correction a concrete job.		one on course against noise means correcting its errors, and whether that brings the
+264	3	retain	The claim about the field belongs to Bennett in 2003.		waste back I don’t settle here; in 2003 Bennett called the thermodynamics of error
+264	4	retain	His assessment in its infancy is kept as a historical observation about the question.		correction a subject that appears to be in its infancy.
+264	5	revise	The other half leaves the reader guessing what the experiment compares.	Ask the reader to inspect the two final traps in the plate.	The bead of Jun, Gavrilov and Bechhoefer shows the other half. Put through the
+264	6	revise	Nothing is squashed hides which state the experiment reads.	State that the control uses no tilt favoring one final side.	same moves as an erasure but with no tilt, so nothing is squashed, its work, carried
+264	7	retain	The control work extrapolated to the slow limit is 0.05 kT with quoted uncertainty 0.03 kT.		out to the slow limit, came out at 0.05 kT, give or take 0.03: within two error bars
+264	8	revise	An interval covering zero cannot prove there is no floor.	Say explicitly that two quoted errors around the estimate include zero.	of zero. No floor under it, which is what the assumption says. With the tilt, so two
+264	9	revise	Two wells really become one disagrees with the visible final two-well trap.	Identify the thing brought together as the possible logical outcomes.	wells really do become one, the work came out at 0.71 kT, give or take 0.03, against
+264	10	retain	The reset work is compared with the physical unit kT times ln 2.		ln 2, which is 0.693.
+264	11	retain	The top row labels identify the changes of the barrier and the tilt at the correct times.		lower the                                   take the             raise it
+264	12	retain	The lower lines of the upper arrows distinguish removing the tilt from raising the barrier.		barrier                tilt               tilt away              again
+264	13	revise	The starting alternative is visible, but the middle annotation conflates occupation with geometry.	Label the tilt as favoring one side.	either well                         two wells become one
+264	14	revise	The numerical comparison alone can be read as work against a dimensionless number.	Give 0.693 its kT unit.	work in the slow limit: 0.71 kT, give or take 0.03, against ln 2, which is 0.693
+264	15	retain	Lowering and restoring the same barrier makes the control comparable to the tilted procedure.		lower the                                  nothing to            raise it
+264	16	retain	No tilt leaves nothing to undo during the third control arrow.		barrier               no tilt             take away              again
+264	17	revise	Nothing is squashed is too vague to compare the two final pairs of dots.	Label the control as retaining two possible sides.	either well                              nothing is squashed
+264	18	retain	The separate slow-limit control-work estimate is accurately stated below its own row.		work in the slow limit: 0.05 kT, give or take 0.03
+264	19	revise	The existing caption says only what the artwork is called.	Ask the reader to count final wells and see which side can still hold the bead.	Jun, Gavrilov and Bechhoefer’s bead, put through the same moves with the tilt and without.
+264	20	revise	Keeping something could include a light that was always on.	Begin at a first permanent NO-to-YES rise on a specified orbit.	So, on top of whatever going at a speed costs, keeping something costs one of
+264	21	revise	The merge costs heat only for the uncertainty actually lost on the chosen preparation.	Prepare a colliding pair equally often before invoking the symmetric thermal floor.	two things. One is a merge, which on Landauer’s assumption owes kT ln 2 per bit,
+264	22	revise	Never used before can refer to other runs rather than this history.	Require a fresh state on each later tick along this run and explain cancellation.	and no slowness removes that. The other is a state the device has never used before,
+264	23	revise	Escapes the floor might imply borrowing memory has no physical cost.	Say that preserving the input elsewhere avoids this logical loss, with physical clearing accounted for separately.	on every tick the thing is kept. Taking a fresh state escapes the floor. And a finite set
+264	24	retain	Finite room and a total update force some merge once the persistent rise has occurred.		of states, where every state has a next one, forces the merge.
+264	25	retain	The simulation heading signals the change from measurements on actual beads.		20.12 A simulation in code
+264	26	retain	The wish to see a step is the right personal reason for writing this simulation.		I wanted to see those steps, so I ran a simulation in code. It models a bead in a
+264	27	revise	Quartic arrives before the reader knows what the curve means.	Describe energy by position and use the fourth-power formula in the recipe.	double well shaped like a quartic curve, and follows the experiment’s sequence:
+264	28	retain	Lowering the barrier, increasing the tilt, removing it and restoring the barrier give the order to follow.		lower the barrier for one second, ramp a tilt, take the tilt away, raise the barrier for
+264	29	retain	One second for each barrier ramp is vital to interpreting both the table and fit.		one second. The well is a shape I chose and the motion is a numerical approximation;
+264	30	revise	Nothing in it was measured leaves unclear which numbers are still observations of an actual program run.	Distinguish computed paths from experimental measurements.	it isn’t the measured trap, and nothing in it was measured. The modeled bead starts
+264	31	retain	The equal initial side probabilities come from the symmetric thermal preparation.		from the thermal spread in that well, equally likely on either side.
+264	32	revise	Three accounts arrive without numbers to write in them.	Put one energy unit of work in and take two out as heat.	Keep three accounts as it moves. Changing the trap while the bead holds still
+264	33	revise	Moving a bead in a fixed trap can also take heat back.	Use a downhill example and allow either sign.	does work on it. The bead moving in a fixed trap hands heat to the water around it.
+264	34	retain	Stored-energy change closes the arithmetic check on the example.		Whatever’s left changes the bead’s stored energy.
+265	1	retain	The folio returns the reader to the numerical model.		20.12 A simulation in code   265
+265	2	retain	The plate orders work in before heat out in each numerical step.		work in                            heat out
+265	3	retain	Old, changed and same-changed labels identify which curve to compare at each stage.		Old trap                        Changed trap                     Same changed trap
+265	4	retain	The dot initially has the same horizontal position in both curves and moves only at the end.		bead where it was               bead in the same place                  bead moved
+265	5	retain	Subtracting heat out from work in gives the signed change in stored energy.		Work in minus heat out is the change in stored energy.
+265	6	revise	Either one is clearer if the reader has just followed a signed example.	Ask the reader to identify where the curve changed and where the bead moved.	Either one can be negative on a single step.
+265	7	retain	Checking the first-law identity on each path is stronger than a check on table averages.		Work in minus heat out is the change in stored energy, on every simulated path,
+265	8	retain	Rounding is the scope of the bookkeeping agreement.		to rounding. That checks the bookkeeping. It doesn’t show the time steps are small
+265	9	retain	A correct identity does not show the time step approximates continuous motion well.		enough to copy continuous motion exactly.
+265	10	retain	Three thousand paths and the half-millisecond base step are needed for the table.		Here’s what came out, with 3,000 paths at each setting and a time step of half
+265	11	retain	Selecting a different tilt at each duration matters to what the trend implies.		a millisecond. Each setting uses a tilt picked to make roughly nine erasures in ten
+265	12	retain	Success means finishing right, and the conditional averages exclude failures.		work, and success means ending in the right well. The last two columns average only
+265	13	retain	Energy units and tilt duration must stay close enough to the columns to read.		the successes, in units of kT. The time column is the tilt ramp; the two one-second
+265	14	revise	Come on top hides the actual duration.	Work the 80-second row as an 82-second procedure.	barrier ramps come on top.
+265	15	retain	The explicit success conditioning on both energy columns distinguishes them from an all-trials expectation.		Tilt time (s)      Success rate    Heat out on success        Work in on success
+265	16	retain	The two-second row records the highest conditional heat and work in this set of runs.		2             0.909                      2.517                    2.501
+265	17	retain	The five-second row has 0.916 successes and slightly more work than heat.		5             0.916                      1.466                    1.490
+265	18	retain	The ten-second row keeps a conditional heat of 1.073 apart from work of 1.095.		10             0.913                      1.073                    1.095
+265	19	retain	At twenty seconds the difference 0.907 minus 0.830 is appreciable on this scale.		20             0.899                      0.830                    0.907
+265	20	retain	The forty-second row retains the increase of work over heat even at the lower tilt.		40             0.893                      0.773                    0.782
+265	21	retain	At eighty seconds the 0.693 and 0.719 entries make it possible to track the difference into stored energy.		80             0.869                      0.693                    0.719
+265	22	retain	The slowest-setting uncertainties are separately quoted for successful heat and work.		At the slowest setting the sampling errors are about 0.023 kT for heat and 0.011 kT for work. They
+265	23	revise	The errors excluded are different kinds of error.	Explain sampling variation, numerical time steps and model choice when comparing both fits.	leave out error from the time step and from the model.
+265	24	revise	Less close is vague even with the numbers adjacent.	Subtract the work and heat in the last row to find the mean stored change.	Heat and work are close in some rows and less close in others; the difference
+265	25	revise	Measured by the simulation can sound like a measurement in water.	Use computed balance and keep the experimental water for the end.	is measured by the simulation, not put in by hand. Now try to make a floor out
+265	26	retain	The proposed fit consists of a constant and an inverse-time term.		of those six points. Fit the successful heat to a constant plus a number divided by
+265	27	retain	The first intercept and its sampling standard error are preserved in kT units.		the tilt time, and the constant comes out at 0.674 kT, give or take 0.015, near ln
+265	28	retain	Taking a time step half as long changes the fitted constant to 0.732.		2. Halve the time step and run the six settings again, and it comes out at 0.732
+265	29	revise	Four of its own error bars is ambiguous about which error and whether this is a significance test.	Compare 0.058 with the first fit's error of 0.015.	kT, give or take 0.016: it moved by nearly four of its own error bars. The second
+265	30	retain	Resampling the paths prevents isolating the time-step bias from the change in intercept.		run also samples different paths, so that comparison mixes sampling error with
+265	31	retain	The model result does not confirm the physical heat limit by agreement of a single rounded value.		numerical error. Still, it’s enough to stop me treating a fitted constant near ln 2 as a
+265	32	retain	The fixed one-second ramps prevent a slow limit of the entire process.		confirmation. The barrier ramps are still one second long, the tilt changes between
+265	33	retain	Changing the tilt between settings is another reason to limit the comparison.		settings, and the fit doesn’t take the whole procedure to a slow limit.
+265	34	retain	The theoretical quantity in the comparison is work.		There’s a theoretical comparison, and it’s a comparison with work. For the
+265	35	retain	The continuum model starts in equilibrium and must end in the same symmetric trap.		continuous thermal model, starting in equilibrium and ending in the same symmetric
+265	36	retain	The probability of finishing on the desired side is the shared parameter p.		trap, there are two bounds, both written in terms of the success rate p. The first
+265	37	retain	The first of the two bounds averages over successes and failures together.		averages over successes and failures together, and says the average work, measured
+266	1	retain	The folio marks the continuation of the two work comparisons.		266   20 Heat
+266	2	revise	The dense inline mathematical expression needs its own line and a case the reader can test.	Display the all-trials work bound then substitute a half.	in units of kT, is at least ln 2 + p ln p + (1 − p) ln(1 − p). Nine successes out of
+266	3	retain	Nine in ten supplies the two probabilities for evaluating both work limits.		ten means you put 0.9 in place of p and 0.1 in place of 1 − p. That’s the formula
+266	4	retain	The later analysis concerns the earlier glass-bead experiment, so both dates matter.		in Bérut and his coauthors’ 2015 paper, written for the 2012 experiment, the one
+266	5	retain	At half success the all-trials bound vanishes, unlike the conditional comparison made next.		that drops to zero at half. The second looks only at the successful paths, and says
+266	6	retain	The mean work on a success has the different expression kT times ln(2p).		the work is at least kT times the log of 2p. Bérut, Artyom Petrosyan and Ciliberto
+266	7	retain	The authors relate the conditional bound to Jarzynski's equality.		worked that one out, from a version of Christopher Jarzynski’s 1997 equality that
+266	8	retain	Sorting by outcome is what changes the form of the result being used.		sorts paths by how they end. Two groups found that version separately, one of them
+266	9	revise	The sources at the back should not carry the explanation.	Explain the grouping and preserve independent derivation and Jarzynski's participation on the page.	with Jarzynski in it, and the sources at the back have both. At nine successes in
+266	10	retain	The two nine-in-ten values are distinct and do not directly bound the heat.		ten the two come to about 0.368 kT and 0.588 kT. Neither is a heat bound for the
+266	11	retain	Stored energy must be accounted for to pass from work to heat.		simulation without also counting its change in stored energy.
+266	12	revise	Everything I chose omits how the starting distribution is sampled.	Add the interval and grid and the use of accumulated thermal weights.	If you want to run it yourself, here’s everything I chose. Measure energy in kT,
+266	13	retain	Micrometres, seconds and kT define the model's units.		distance in micrometres and time in seconds. The bead’s energy at position x is the
+266	14	revise	The spoken formula buries the positions of the wells.	Put the energy formula on a separate line and substitute both untilted minima.	barrier height times (( x/0.45)2 − 1)2 , less the tilt times x, so the two wells sit 0.45
+266	15	revise	Wells at exactly plus and minus 0.45 requires the untilted curve.	Explicitly set f to zero before evaluating the positions.	micrometres either side of the middle and the tilt favours the right-hand one. The
+266	16	retain	The barrier starts at eight and drops evenly to 2.2 during the first second.		barrier starts at 8 kT, comes down evenly to 2.2 over the first second, stays there
+266	17	retain	The middle phase keeps the barrier low while the tilt rises, then the barrier returns.		while the tilt ramps up evenly from nothing, and goes evenly back to 8 over the last
+266	18	retain	The tilt removal is abrupt at the start of the final second.		second, with the tilt taken away all at once as that second begins. The full tilts for
+266	19	retain	Pairing the six specified tilts with the six times is necessary to repeat the protocols.		the six times in the table are 9, 6, 4.6, 4, 3.5 and 3.1 kT per micrometre.
+266	20	retain	The numerical mobility relates downhill displacement to a signed slope.		The bead slides downhill at 0.22 micrometres a second for every kT per mi-
+266	21	retain	The water kick's strength is described by the diffusion constant, a different physical quantity.		crometre of slope, and the water jostles it with a diffusion constant of 0.22 square
+266	22	retain	The square-micrometres-per-second unit distinguishes diffusion from mobility.		micrometres a second.
+266	23	retain	The trap update must precede the bead update for the reported discrete accounting.		Each small step of time does two things in order. It changes the trap with the
+266	24	retain	Holding the position fixed attributes its energy change to control work.		bead held still, and the change in the bead’s energy is counted as work. Then it
+266	25	retain	Holding the new curve fixed for motion sets the convention for heat.		moves the bead with the trap held still, the slide plus a random kick drawn from a
+266	26	revise	Spread leaves unclear whether the formula is for variance or standard deviation.	Give its zero mean and its square-root standard deviation.	bell curve whose spread is the square root of twice 0.22 times the length of the step,
+266	27	retain	The drop counts positive as heat out to the bath.		and the drop in the bead’s energy is counted as heat.
+266	28	revise	The slow trend is conditional on the successful paths used in the table.	Work the last row and identify which trials its means include.	Success is ending right of the middle. What it shows is that the slower settings
+266	29	retain	The model's finite results by themselves do not supply a universal lower bound.		use less work and give off less heat on average. It doesn’t find a universal floor, and
+266	30	retain	The numerical fit is kept separate from the experimental estimate.		it doesn’t reproduce the laboratory’s fitted constant.
+266	31	retain	The measurement heading marks the return from a numerical model to laboratory devices.		20.13 What’s been measured
+266	32	revise	Here is the side in one place gives the newcomer no question to ask of the table.	Distinguish a calculated heat, a simulated bead and measured work before reading the columns.	Here’s the laboratory side in one place, so you can see how near it has come to each
+266	33	revise	Each piece has no noun for what the rows actually compare.	Name each row by its experimental question and add column headings.	piece.
+267	1	retain	The running head announces the chapter's experimental comparison.		20.13 What’s been measured   267
+267	2	revise	The first label presupposes a merger before the reader has seen the apparatus.	Ask what the tilt changed and identify the researchers and trap.	A merge, the floor          Jun, Gavrilov and Bechhoefer (2014): one bead in a feed-
+267	3	revise	Squash two wells into one conflicts with the final two wells in the drawing.	Describe the tilted and untilted preparations with work units outside the uncertainty brackets.	back trap. Squash two wells into one: 0.71 ± 0.03 kT of
+267	4	retain	The reported value estimates work in the slow limit and the same controls permit a comparison.		work, in the slow limit. Run the same moves without the
+267	5	revise	Nothing is squashed hides the observable face of the bit.	Say the untilted control left both sides available.	tilt, so nothing is squashed: 0.05 ± 0.03 kT, also in the slow
+267	6	retain	The control interval includes zero within two quoted errors and ln 2 is about 0.693.		limit, within two error bars of zero. ln 2 is 0.693. Same
+267	7	retain	The trap staying the same is precisely what makes the choice of tilt informative.		trap.
+267	8	revise	The floor three more ways obscures the change in physical material.	Ask what the teams used to store the bit and specify glass for the 2012 experiment.	The floor, three more Bérut and others (2012), a glass bead; Hong, Lambson,
+267	9	retain	Hong, Lambson, Dhuey and Bokor's memory consisted of tiny magnetic bits.		ways                        Dhuey and Bokor (2016), tiny magnetic memory bits:
+267	10	retain	The reported five-trial numerical average belongs to the magnetic experiment alone.		1.45 ± 0.35 kT, their five-trial average, which they report
+267	11	retain	Agreement within two standard deviations is the researchers' reported assessment.		as within two standard deviations of Landauer’s limit; Gau-
+267	12	retain	Retain the full author credits for the molecular-spin experiment.		denzi, Burzurí, Maegawa, van der Zant and Luis (2018),
+267	13	retain	One kelvin is essential to the physical comparison for the spins.		molecular spins at one kelvin.
+267	14	retain	The asymmetric-well measurement comes from Gavrilov and Bechhoefer's modified trap.		Lopsided wells              Gavrilov and Bechhoefer (2016), the feedback trap of Jun
+267	15	retain	The changed room in the two wells is the relevant difference from the symmetric case.		and others with a lopsided double well: the average work
+267	16	retain	The below-floor quantity measured here is average erasure work.		to erase came out below kT ln 2. The floor as stated is for a
+267	17	retain	State symmetry qualifies the one-bit formula used for comparison.		symmetric memory.
+267	18	revise	Under the floor with a demon gives the verdict before specifying a comparison temperature.	Ask what the controller knew and give the room-temperature convention.	Under the floor, with a de- Dago and Bellon (2026): a symmetric memory erased in
+267	19	retain	The reported 0.53 with its uncertainty refers to mean work on a full symmetric reset.		mon                         full for 0.53 ± 0.005 kT of work on average, well under
+267	20	retain	The quotation must preserve the authors' description of the apparent violation.		ln 2. In their words, “the apparent violation observed here
+267	21	retain	The identification of an effectively embedded Maxwell demon is theirs.		originates from a Maxwell demon effectively embedded
+267	22	retain	The quoted feedback loop is tied to a concrete record of the observed memory.		in the feedback loop.” The loop keeps a record of the
+267	23	retain	That record participates in the decision about how to drive the memory.		memory, so what runs the step doesn’t start apart from it,
+267	24	revise	The third condition fails is hard to use alone and the two-column reading belongs to the book.	Spell out the independence test and distinguish the author's interpretation.	and the third condition fails. Measured against the effective
+267	25	retain	The ratio of effective to room temperature is about 0.78.		temperature the loop sets, 0.78 of the room’s, the cost sits
+267	26	revise	At the floor sounds exact despite the quoted finite precision and rounded temperature.	Multiply the two rounded numbers and compare 0.54 to the measured 0.53.	at the floor.
+267	27	retain	The absence claim is limited to the laboratory demonstrations found by the author.		Paid in something other I found no laboratory erasure paid in something other than
+267	28	retain	Spin angular momentum is the alternative resource in the theoretical example.		than energy                 heat or work. Vaccaro and Barnett’s spins are still theory.
+267	29	retain	The 2015 analysis uses the data from the 2012 glass bead.		Time against heat           Bérut, Petrosyan and Ciliberto (2015), on the 2012 bead:
+267	30	retain	The fitted inverse-time coefficient has units of energy times seconds.		heat = kT ln 2 + B/τ fits with B = 8.15 kT · s; here τ is
+267	31	retain	The allowed erasure time supplies the denominator and is measured in seconds.		the time allowed for the erasure, in seconds. Double that
+267	32	retain	Doubling time halves only the extra inverse-time term.		time and the extra heat B/τ halves. Let the measurements
+267	33	retain	Letting the intercept float gives the separate fitted floor of 0.72 kT.		determine the floor too and the fit gives 0.72 kT. The floor
+267	34	revise	Reached only at infinity describes the fitted curve as if it were a law tested at every time.	Say where the extra term tends on the fitted curve.	is reached only as the time goes to infinity.
+267	35	retain	The same bead provides a new question about the lifetime of its bit.		How long a bit stays put The same paper, on the same bead, estimates a typical time
+267	36	retain	The quoted 3,000 seconds is a typical waiting time for a barrier crossing.		to hop the barrier of about 3,000 seconds when the barrier
+267	37	retain	The timing at 2.2 kT is a distinct lower-barrier comparison.		is more than 8 kT, and about ten seconds at 2.2 kT. Those
+267	38	retain	These waits need to be distinguished from exact guaranteed retention times.		are statistical time scales. The barrier height sets how long
+267	39	retain	The barrier's energy height is not the bath's measured heat intake.		the bit is kept; it isn’t itself a measured heat payment.
+267	40	revise	The closing line generalizes about experiments without helping to design one.	Identify the preparation, physical memory and energy observation a test of the Thiele machine would need.	These experiments test particular memories and procedures, including the
+267	41	retain	The chapter's heat and time measurements concern specified procedures.		symmetric-memory floor and heat against time.
+268	1	retain	The folio marks the last page of the heat chapter.		268   20 Heat
+268	2	retain	The heading returns to the author's choice of a charge for a kept rise.		20.14 Why the rule sits on the raise
+268	3	revise	How heat and toll fit is too compressed for two distinct counterexamples.	Give the reader the endless strip back and follow one particular rise.	So here’s how the heat and the toll fit. The toll charges for what’s kept, whichever
+268	4	retain	Preserving the input elsewhere is the fresh-room alternative to merging it.		way it’s paid, merge or fresh paper. A price on merges alone charges only the merge,
+268	5	retain	Keeping every past history is what makes a merge-only bill zero on the strip.		so it misses something kept by taking fresh paper: the machine that keeps every
+268	6	retain	The first rise on the endless strip shows why a reader of the toll would still enter one.		history, chapter two’s endless strip, raises its box at zero cost under it. And it charges
+268	7	revise	A reset that takes a box down needs a visible value to follow.	Reset an on-or-off light to off and trace it from both starts.	merges that keep nothing, like a reset that takes a box down. The toll doesn’t ask
+268	8	retain	That reset merges two possible starts without making a permanent NO-to-YES rise.		that reset for a unit, and it still merges two states, so on Landauer’s assumption a
+268	9	revise	Really unknown can treat an observer's ignorance as a physical preparation.	Prepare the two states equally often in the symmetric thermal memory before applying the erasure limit.	real device owes his floor there whenever the bit it lowered was really unknown.
+268	10	revise	The waste of going at a speed sounds like a universal claim about all moving machines.	Ask what its actual dynamics charge at the chosen speed.	The ledger leaves that to physics, along with the waste of going at a speed.
+268	11	revise	What none of this touched obscures why the next question follows.	Jostle the stored bead across the barrier and ask what yesterday's answer can still tell us.	That’s the heat. What none of this touched is what keeping takes when the steps
+268	12	retain	Noisy and quantum steps call for a definition of what is kept across the disturbance.		themselves are noisy, or quantum, and how much room a memory needs to keep its
+268	13	retain	The final question about the room needed for the whole history carries into the following chapter.		history without any merge at all. That’s the next chapter.
 269	1	pending			CHAPTER 21
 269	2	pending			Keeping without the heat
 269	3	pending			Put the thermometer down. Imagine you can do every move cold. There’s still
