@@ -1,4 +1,4 @@
-\begin{thfigure}{Turing's rule lands a mark and a blank on one blank square, every round. Where nothing is lost, each round trades the square for a spare blank, and three spares last three rounds.}
+\begin{thfigure}{Turing's rule lands a mark and a blank on one blank square, every round. Where nothing is lost, each swap uses one spare known to be blank. Shading means a square could hold either input. After three rounds, which spare could you promise me was blank?}
 \begin{tikzpicture}[x=1cm,y=1cm]
   % one square of the tape, a paper tile with its shadow: lower left corner at (#1,#2).
   % #3 is b for a blank, m for a mark, u for whatever was dropped where the machine can't see
@@ -44,6 +44,6 @@
   \tile{9.1}{0.5}{b}
   \tile{10.3}{0.5}{u} \tile{11.0}{0.5}{u} \tile{11.7}{0.5}{u}
   \node[th small,anchor=south] at (10.75,1.3) {after three rounds};
-  \node[th redlabel,font=\itshape\footnotesize,anchor=north] at (11.35,0.3) {no blank left to trade};
+  \node[th redlabel,font=\itshape\footnotesize,anchor=north] at (11.35,0.3) {no known blank left};
 \end{tikzpicture}
 \end{thfigure}
