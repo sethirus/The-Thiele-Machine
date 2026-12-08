@@ -1963,7 +1963,7 @@ comparisons are needed \kind{cited}: the bound is a floor and need not be reache
 \end{example}
 
 \begin{lemma}[Bounded share per test]\label{spec:share} \kind{shown}
-Let $k\ge0$ and let a run make $t$ tests that narrow a list of candidates through sizes
+Let $k$ be a nonnegative integer and let a run make $t$ tests that narrow a list of candidates through sizes
 $L_0\ge L_1\ge\dots\ge L_t\ge1$, where each test keeps at least a share $2^{-k}$ of the list:
 $L_{j-1}\le 2^kL_j$ for $1\le j\le t$. Then
 \[
@@ -1973,7 +1973,7 @@ If each test is priced at least $1$, the halvings dropped are at most $k$ times 
 \end{lemma}
 
 \begin{proof}
-From $L_{j-1}\le 2^kL_j$ follows $\lceil\log_2L_{j-1}\rceil\le k+\lceil\log_2L_j\rceil$. Sum over
+Since $k$ is an integer, rounding up commutes with adding $k$. From $L_{j-1}\le 2^kL_j$ follows $\lceil\log_2L_{j-1}\rceil\le k+\lceil\log_2L_j\rceil$. Sum over
 $j=1,\dots,t$.
 \end{proof}
 

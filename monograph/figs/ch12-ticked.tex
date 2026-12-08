@@ -1,4 +1,4 @@
-\begin{thfigure}{Keep your eye on the coin they actually saw. There is still a coin under the cup at the end. Which coin makes their answer come out right?}
+\begin{thfigure}{The open door is where your friend left the room. Follow the dashed arrow from cup one on the left to cup three on the right. That's the journey of the coin your friend saw. Which coin makes the answer about cup one true now? Your friend hasn't seen the view we're giving you here.}
 \begin{tikzpicture}[x=1cm,y=1cm]
   % the room behind the table: an engraver's hatching that thins toward the open door and
   % fades out at the edges of the picture. Each short stroke is weighted on its own.
@@ -84,7 +84,7 @@
   \thline[th pen,th tip,dash pattern=on 3pt off 2pt]{(-3.3,1.85) .. controls (-2.0,3.55) and (2.0,3.55) .. (3.35,1.9)}
   \node[th label,fill=th-paper,inner sep=2pt] at (0,3.4) {moved while they were out};
   % the cups, and what is under them
-  \foreach \x/\n in {-3.6/cup one,0/cup two,3.6/cup three}{\node[th caps] at (\x,-1.25) {\n};}
+  \foreach \x/\n in {-3.6/cup one,0/cup two,3.6/cup three}{\node[th caps,text=th-ink] at (\x,-1.25) {\n};}
   \node[th redlabel] at (-3.6,-1.7) {a second coin};
   \node[th label] at (3.6,-1.7) {the coin they watched go in};
 \end{tikzpicture}

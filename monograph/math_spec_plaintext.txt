@@ -2051,15 +2051,16 @@ M = 1 and d ≥ ⌈log2 6⌉ = 3. For twelve cards the bound is ⌈log2 12!⌉ =
 search found that 30 comparisons are needed [cited]: the bound is a floor and need not be
 reached.
 
-Lemma 15.7 (Bounded share per test). [shown] Let k ≥ 0 and let a run make t tests that
-narrow a list of candidates through sizes L0 ≥ L1 ≥ · · · ≥ Lt ≥ 1, where each test keeps at least
-a share 2−k of the list: Lj−1 ≤ 2k Lj for 1 ≤ j ≤ t. Then
+Lemma 15.7 (Bounded share per test). [shown] Let k be a nonnegative integer and let a run
+make t tests that narrow a list of candidates through sizes L0 ≥ L1 ≥ · · · ≥ Lt ≥ 1, where each
+test keeps at least a share 2−k of the list: Lj−1 ≤ 2k Lj for 1 ≤ j ≤ t. Then
 
                                     ⌈log2 L0 ⌉ − ⌈log2 Lt ⌉ ≤ kt.
 
 If each test is priced at least 1, the halvings dropped are at most k times the price of the run.
 
-Proof. From Lj−1 ≤ 2k Lj follows ⌈log2 Lj−1 ⌉ ≤ k + ⌈log2 Lj ⌉. Sum over j = 1, . . . , t.
+Proof. Since k is an integer, rounding up commutes with adding k. From Lj−1 ≤ 2k Lj follows
+⌈log2 Lj−1 ⌉ ≤ k + ⌈log2 Lj ⌉. Sum over j = 1, . . . , t.
 
 Example 15.8. On a list of 8 candidates, the single test “is it this one?” can leave 1 candidate:
 three halvings for one priced step. That test keeps a share of 1/8, so it is excluded when k = 1,
@@ -2085,7 +2086,6 @@ Theorem 15.9 (Soundness transfers exactly to cuttings). [shown] Let g, h be grou
 
  (c) If h does not cut g smaller, there is a question with two values for which g is sound and h
      is not.
-
 
 
 
