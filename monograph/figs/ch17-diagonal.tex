@@ -1,4 +1,4 @@
-\begin{thfigure}{Could the bottom row be Ben's? Look at the second digit of each. Try Cal and the third digit. Each name comes with a place to catch the disagreement.}
+\begin{thfigure}{Start at Amy's circle and read the five circled digits down the sloping line. Then pick a name and compare its circled digit with the red digit in that same column. Could the red row belong to that person?}
 \begin{tikzpicture}[x=1cm,y=1cm]
   % the sheet on the table: its shadow, and a corner turned down
   \begin{scope}[rotate around={2:(3.6,3)},transform shape]
@@ -10,7 +10,7 @@
   % the table, ruled by hand
   \def\cx#1{1.98+0.74*(#1-1)}
   \def\ry#1{5.27-0.64*#1}
-  \foreach \p in {1,...,5}{\node[th caps] at ({\cx{\p}},5.5) {\p};}
+  \foreach \p in {1,...,5}{\node[th caps,text=th-ink] at ({\cx{\p}},5.5) {\p};}
   \thline[th pen,line width=0.5pt]{(0.25,5.18) -- (5.3,5.18)}
   \thline[th pen,line width=0.5pt]{(1.48,5.75) -- (1.48,1.8)}
   \foreach \n/\r [count=\i] in {Amy/{1,0,1,1,0},Ben/{0,0,1,0,1},Cal/{1,1,1,0,0},Dana/{0,1,0,1,1},Eve/{1,0,0,1,0}}{%

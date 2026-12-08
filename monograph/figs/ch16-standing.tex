@@ -1,4 +1,4 @@
-\begin{thfigure}{The back cup turns only once the front one is up, and every move costs a mark. Two cups cost two marks and five cost five, one at every level.}
+\begin{thfigure}{Read the three receipts. On the left you paid for a press and both cups are still down. In the middle, which cup had to turn first? On the right, trace back from the fifth cup and find a press for each of the five marks.}
 \begin{tikzpicture}[x=0.96cm,y=0.96cm]
   % a cup, engraved, base centred at (#1,#2), drawn at size #3
   \def\cupbody#1#2{% bottom half-width, top half-width
@@ -37,21 +37,21 @@
   \cupdown{1.25}{0.62}{0.68}
   \cupdown{0.6}{0}{0.85}
   \sheet{1.95}{-0.35}{1}
-  \node[th caps] at (1.75,2.25) {the back cup's move first};
+  \node[th caps,text=th-ink] at (1.75,2.25) {the back cup's move first};
   \node[th small,align=center,anchor=north] at (1.75,-0.75) {nothing turns,\\and there's a mark};
   % ---------------- front, then back ----------------
   \begin{scope}[shift={(4.55,0)}]
     \cupup{1.25}{0.62}{0.68}
     \cupup{0.6}{0}{0.85}
     \sheet{1.95}{-0.35}{2}
-    \node[th caps] at (1.75,2.25) {front, then back};
+    \node[th caps,text=th-ink] at (1.75,2.25) {front, then back};
     \node[th small,align=center,anchor=north] at (1.75,-0.75) {both up\\for two marks};
   \end{scope}
   % ---------------- five in a line, each waiting on the one before ----------------
   \begin{scope}[shift={(9.0,0)}]
     \foreach \k in {4,3,2,1,0}{\pgfmathsetmacro{\s}{0.85-0.085*\k}\cupup{0.55+0.5*\k}{0.31*\k}{\s}}
     \sheet{2.55}{-0.35}{5}
-    \node[th caps] at (2.1,2.25) {five in a line};
+    \node[th caps,text=th-ink] at (2.1,2.25) {five in a line};
     \node[th small,align=center,anchor=north] at (2.1,-0.75) {the last one up\\costs five};
   \end{scope}
 \end{tikzpicture}

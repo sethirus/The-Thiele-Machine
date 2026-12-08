@@ -32,6 +32,8 @@ Give a check something it ought to refuse, and then give it something surprising
 
 When sources disagree, let the reader see what each actually says. One writer dates the never-forgetting rule to a particular page in Troelstra. Another list of Kreisel's rules leaves it out. Omitting a rule does not identify the person who added it. A reader should be able to use the rule in the example while knowing exactly which historical question remains unresolved.
 
+When someone gets only part of the story, make the slip they actually receive. In Chapter 16 one run has an extra closing of the lid. A list with a blank line for that move gives the reader a clue. A list carrying only the tape instructions can be identical on both runs. Work the example again from the slip alone. When checking a shortcut, put the right and wrong answers side by side as well. A reader who can multiply three by five can catch a button returning minus one, even on their first encounter with a cache.
+
 ## A decision for every line
 
 Use the fixed 611-page edition at commit `0cff0a61f391d6200d3b2c6305b6426f1da09616`, PDF SHA-256 `ca229fe3782d3d782a387a07057cb1e48379a056c391cb70e16be5c067a3a805`. The cover is page 1. Each row in `line-audit.tsv` quotes one nonblank line from the layout-preserving PDF extraction. Its page and line identify it even when the words repeat. Preserve that original wording as edits move the typeset lines. `visual-audit.tsv` records what the eye sees, including words baked into artwork, marks, panels and deliberately blank leaves. Add a separate entry for each image-only label as it is found.
