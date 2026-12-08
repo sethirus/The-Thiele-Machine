@@ -83,7 +83,7 @@ II    The record                                  109
 III    The workbench                              267
 20      Heat                                      269
 21      Keeping without the heat                  305
-22      Time, space and the toll                  338
+22      Time, space and the toll                  339
 
                                               7
 8   CONTENTS
@@ -12682,12 +12682,12 @@ one.
               yes-or-no answer’s worth of uncertainty. If we knew its starting side already, that
               uncertainty was zero. The arrows alone can’t tell us which preparation Bérut and
               his colleagues put in the apparatus. On a larger finite machine, suppose there are
-              m YES places and k new places arriving from NO. All m + k starts land among the
-              m YES places. Two arrows must meet somewhere; a particular newcomer might
-              still have a landing all to itself. For equally likely starts the uncertainty falls by at
-              least log2 ((m + k)/m) bits: the old spread was over m + k places, and the final
-              uncertainty is largest for an even spread over those landings, and that’s only log2 m
-              bits. To turn that loss into a heat bound we still need the bath and the other
+              m YES places and k newcomers from NO, with k at least one. All m + k starts land
+              among the m YES places. Two arrows must meet somewhere; a particular newcomer
+              might still have a landing all to itself. For equally likely starts the uncertainty falls
+              by at least log2 ((m + k)/m) bits: the old spread was over m + k places, and even
+              the largest possible final uncertainty, for an even spread over those landings, is only
+              log2 m bits. To turn that loss into a heat bound we still need the bath and the other
               conditions of Chapter 20. Keeping the flag hasn’t supplied a second law of heating.
                                                                                        21.9 The counter and the heat   329
 
@@ -12739,72 +12739,86 @@ it. On the right, follow one run. Its clock tells two visits apart. Try a second
 
 
                21.10 What you’re entitled to
-              Let me total it up: what you’ve earned the right to conclude, and where there’s still
-              a way out.
-                  You’ve earned this, with nothing but one next state for every state. On any
-              machine run by one rule, finite or endless, a run that raises a reading and keeps it
-              up either merges two of its own states or never repeats one.
-                  You’ve earned this. On a finite machine, a move that raises a reading either
-              forgets something or takes a reading down somewhere else. That’s chapter three’s
-              merge or take back.
-                  You’ve earned this. On a finite machine where a reading, once up, stays up,
-              raising it makes two arrows meet, and if it raises several no-states at once, the
-              yes-states together with the newcomers land on that many fewer places than there
-              are of them. That doesn’t say each newcomer shares.
-                  And you’ve earned this. If two arrows meeting is charged, the toll follows, and if
-              it’s charged per halving, the size of the toll follows too. That’s chapter three’s rule,
-              derived, with every assumption named.
-                  And if you grant chapter zero’s world, where nothing is ever lost, you’ve earned
-              one more. What has to give then has a size, whether anyone charges for it or not.
-              Take a move’s biggest pile, and pair each state in it with each way the outside could
-              be. The machine lands on one state in every pairing, so, with nothing lost, the
-              outside has to land somewhere different in each. It needs as many times its old
-              room as the pile has states, so a pile of four needs four times the room, two binary
-              digits. Numbering the states in each pile, and writing the number outside beside
-              whatever was there, is enough. So a move that has to work whatever the outside
-              holds needs exactly the halvings of its biggest pile, rounded up to whole binary
-              digits, in room outside the machine. That’s the count chapter three credits to Dmitri
-              Maslov and Gerhard Dueck.
-                  Now what you haven’t earned, so you don’t assume it. You haven’t earned that
-              forgetting costs anything in the world; that’s Landauer, measured for beads and
-              argued over in general, and, said of any one device, it’s an assumption with a name.
-              Even granting it, it asks no heat of a run whose state is known, so what the physics
-              forces is a floor on a device that has to work whatever it’s holding.
-                  The last chapter showed where that floor comes from, and it took three things.
-              One is that nothing is lost, or at least that the even spread is kept. Another is that
-              the memory sits in a heat bath above zero. The third is that the bath starts knowing
-              nothing about it, with whatever runs the step apart from the two together and back
-              where it began. Grant those and the heat follows. None of the three is earned here.
-              And whether room has to give at all rests on a thesis that chapter twenty-three states.
+              Keep the NO and YES cards out. This time I’ll put one instruction on the table and
+              leave it there. Every place has one next place. Start at NO, get to YES, and suppose
+              that from some tick on we see only YES. Could the run ever revisit a place? If it
+              does, everything after the second visit repeats what happened after the first. We’ve
+              joined a loop. There can’t be a NO on the loop, or NO would come round again.
+              Find the very first place on the loop that we visited. It has one arrow in from the
+              place just before we joined and another from its neighbor on the loop. They come
+              from different places and we saw both arrows on our run. So either two arrows on
+              the run meet or we go somewhere new on every tick. We didn’t have to know how
+              many places there were to draw that conclusion.
+                  Now give me only finitely many cards. If the instruction sends a NO card to
+              YES, what happens on the old YES cards? Suppose it never takes a YES back to NO.
+              Spread out all the old YES cards and all the newcomers from NO. If k cards are new,
+              we’ve set out k more cards than there are YES places for them to land. Somewhere,
+              two land together. We can count at least k lost places in the pile as a whole without
+              pointing to any particular newcomer as one that collided. That’s the choice from
+              Chapter 3: two arrows meet, or the same instruction takes a YES down somewhere
+              else. Put a price on every instruction whose arrows meet and a permanent raise
+              must have a price. Say the price must cover one binary digit for each halving in the
+              biggest pile, rounded up, and we can say how big a price. Both times we had to
+              write the price rule down.
+                  What if the whole world of the machine works the way we drew it in Chapter
+              0, where you can always tell two different starts apart afterward? Take four cards
+              whose arrows all end at the same place. Put a red or a blue ticket beside each one.
+              Now there are eight starts. After the move all eight show the same card. To tell them
+              apart, the outside needs eight different finishes where it used to have two possible
+              starts. It works the same with any finite stock of tickets: multiply the number of
+              possible old tickets by the number of cards in the biggest pile. We can actually make
+              the new tickets. Number the cards separately within each pile, and write the card’s
+              number beside the old ticket. The landing tells us which pile to look in; the number
+              tells us which card to take out. We still have the ticket we began with.
+                  So if the biggest pile has four cards, adding two binary digits to the ticket is
+              enough: 00, 01, 10 or 11. One digit would leave us short. For any nonempty finite
+              pile, keep doubling the number of labels, starting at one, until you can label the
+              biggest pile. The number of doublings is exactly how many extra digits to reserve.
+              That’s the count Dmitri Maslov and Gerhard Dueck made for the extra outputs of a
+              reversible circuit. Here we’ve counted places to put information. We could do the
+              whole thing with our tickets and never once agree what to charge for a move.
                                                                      21.10 What you’re entitled to   331
 
 
-How much room rests on chapter zero’s world, where nothing is ever lost. Both are
-granted here, not earned.
-    You haven’t earned that any machine you’d want to build is of this kind, either,
-and there are two easy ways to miss. A machine that keeps its running total inside
-its own state, as a number with no ceiling, has endlessly many states, so the finite
-argument fails for it as a whole. Could you patch that with a ceiling? No. In
-finite memory a total that only climbs either stops at its top, and then two different
-histories leave the same top value, which is a merge, or it rolls over to zero, and
-then it doesn’t only climb. So any running total a finite machine keeps for itself is
-honest up to its width and no further. And a machine whose price list charges the
-raise but lets some other step merge two states for free raises its box honestly and
-still doesn’t charge for forgetting in general. Either one puts a machine outside these
-arguments as they stand, though a finite piece of it can still sit inside.
-    The smallest finite piece I could build where every condition can be seen to hold
-is this. It has four slots and one flag, so eight states, and three kinds of move. Stamp
-sets the flag and goes to the next slot, cost one. Jump goes to a chosen slot, cost two.
-Next goes to the next slot, cost zero. Check it with me; it’s small enough that nobody
-needs a machine for it, me included. It’s finite, and the flag never comes down
-on any move. Next forgets nothing, since every state lands somewhere different.
-Stamp lands at most two states together, a flag up and a flag down from the same
-slot, so one halving, and it costs one. Jump lands all four slots with the same flag
-together, two halvings, and it costs two. So every move’s price is exactly the number
-of halvings in its biggest pile. And in a world where nothing is ever lost, the room
-each move has to find outside the machine, to work whatever the outside holds,
-comes to exactly its price in binary digits, one for stamp, two for jump and none for
-next.
+    Bring the thermometer back. In Chapter 20 we specified how the memory started
+and put it beside a bath in thermal equilibrium above absolute zero. Initially the
+bath carried no information about the memory. The joint step had to preserve
+distinctions, or at least preserve an even spread over all states. If there was a driver
+operating the step, it started independent of the memory and bath together, and had
+to come back to its original state for every input. Under those conditions, removing
+uncertainty from the memory puts a floor on the heat the bath receives on average.
+A known starting bit has no uncertainty to remove. You could warm your hands on
+a sufficiently dreadful device for resetting known bits and it wouldn’t contradict that
+bound. Whether nature always provides the room a permanent record needs is the
+thesis we’ll examine in Chapter 23.
+    There’s a trap in drawing the counter inside the box. Give it an extra digit
+whenever it’s full and we’ve drawn a machine with endlessly many possible states.
+Fix the width instead. What should a two-digit counter do when it reaches 99 and I
+press again? Stop at 99, and the window now says the same thing after 99 presses
+as it does after a hundred. We have to look at the rest of the box to say whether
+those are the same whole state. Roll over to 00, and the window no longer shows a
+total that only goes up. There’s a second way to miss the price rule: charging for
+every raise of the flag still leaves the designer free to supply a different instruction
+that forgets something for nothing.
+    Try a box where we can inspect the entire price list. Draw four numbered slots
+around a ring, and give the box a flag it can hold up or down. Eight states. In the
+picture there’s an outer ring of four for up, an inner ring of four for down. Start
+with your finger on slot one, flag down. Next advances one slot clockwise on the
+same ring, for free. Wherever your finger lands, one step backward finds the start.
+Now try Stamp. It advances one slot and sets the flag up, for a charge of one even if
+it was up already. Try slot one with the flag each way. Both arrows reach slot two
+with the flag up. Those two starts are the whole pile at that landing. Every other
+occupied landing has a pair just like it.
+    For Jump, choose a slot, say two. The flag keeps its old position. On the outer
+ring alone, how many places could your finger have come from? All four, including
+slot two itself. On the inner ring the other four land together at slot two down.
+Nobody jumps across rings. A jump costs two. To save the old slot we need two
+binary digits, just as we did for the four cards. Next, Stamp and Jump have piles of
+one, two and four, so their prices of zero, one and two agree exactly with the extra
+digits. What the flag stands for is another question. If somebody tells us the flag
+means a list has been checked, which move did the checking? You can draw all eight
+states without ever asking to see the list. In Chapters 8 through 12 we asked what
+evidence would have to travel with that claim.
 332   21 Keeping without the heat
 
 
@@ -12830,85 +12844,83 @@ next.
                          somewhere different                 one halving                         two halvings
 
                Four slots and one flag, eight states. The outer ring is the four slots with the flag up, the inner ring the same
-                            slots with it down. Each move’s price is the number of halvings in its biggest pile.
-                  And you haven’t earned anything about what the flag means. Chapter two’s
-              chairs don’t know what they’re counting. The cost is for raising a flag that stays up.
-              Whether raising it ever amounts to standing behind a real fact was the subject of
-              chapters eight through twelve.
-                  One more thing, because it should nag at you. “Permanent” was chosen, by me.
-              Why should a flag stay up? Merge or take back is the start of an answer. On a finite
-              machine that charges for every merge, a flag that goes up for nothing is a flag the
-              same move takes down somewhere, and a record that can be silently taken back
-              is exactly what the clay ball, the write-once disk and the hash chain were all built
-              against. That’s durability, one of chapter four’s five jobs, and it’s the one I chose.
-                  And “permanent” is an idealization. Put a closed, finite machine on a single rule
-              that never merges two states. Start it on NO. If it ever changes to YES, can it keep
-              that new record forever? Follow it around its loop. The starting NO comes back.
-              A bit behind an energy barrier, jostled by the heat around it, leaks over it at some
-              rate, however slow, as Hendrik Kramers worked out in 1940. And a closed finite
-              system like that comes back around, which is Zermelo’s point from chapter two.
-              The arguments that start from a flag that stays up need it to stay up on every state
-              the machine can reach, including states a given run never visits, forever. Weaken
-              that to “it stays up on the states that actually turn up, for as long as anyone cares,”
-              and merge or take back says what goes wrong. The move could take the flag down
-              somewhere the machine could go and never does, and then it isn’t forced to merge
-              at all.
-                  One piece of a time-span version I can hand you. Take one move and repeat it
-              from one start, forever. On a finite machine the states that run passes through are
-                                                                21.11 The shape of the second law   333
+               slots with it down. Put your finger on slot two with the flag up. How many different starts lead there under
+                                                              each instruction?
+                  Why did I choose a flag that has to stay up? Think of the clay ball with the
+              counters sealed inside. If I can take one out and put the ball back exactly as I found
+              it, what good is the seal to you? Durability was one of the five jobs in Chapter 4. A
+              finite box that charges every merging instruction can raise its flag for free only if
+              that same instruction takes it down somewhere else. I chose a permanent reading to
+              rule out that way of silently taking the record back.
+                  Forever is a long time to ask of a seal. In a device kept warm, a bit can sit behind
+              an energy barrier for a very long time and still have a chance of getting over it. In
+              1940 the physicist Hendrik Kramers calculated escape rates for a particle jostled
+              in a well. There’s a different reason to be careful in our paper machine. A single
+              one-to-one instruction on a finite set is a shuffle. Follow it from NO and eventually
+              that very card comes round again. That’s the finite-card version of the recurrence
+              argument Ernst Zermelo used in Chapter 2. A long wait at YES on our bench doesn’t
+              tell us the flag stays up on every permitted start forever. Our finite count with all
+              the YES cards needs exactly that rule about those cards. Our earlier loop argument
+              asks less: the flag must stay up eventually on the one endless run we’re actually
+              following.
+                  Who’s choosing the instructions? Suppose there are just two, swap and wait.
+              Start at NO. I call swap once, then wait forever. NO goes to YES on my first call, YES
+              goes to YES on my next. Those two arrows in my notebook meet, but look at their
+              labels. Swap on its own is reversible. So is wait. Neither instruction has two starts
+              that land together. If you put me and my instructions inside the box and specify one
+              fixed next step for the whole arrangement, we’re back to the first paragraph. Unless
+                                                               21.11 The shape of the second law   333
 
 
-finitely many, so it falls into a loop. If the move forgot nothing on those states, it
-would just shuffle them, and a shuffle brings every one of them back around, the
-start included, where the flag was down. So if the flag goes up along that run and
-stays up from some point on, the move merges two states the run itself visits. No
-permanence is used anywhere in that.
-    Runs that mix different moves split two ways. If the moves are picked from
-outside, in any order, no single move has to merge anything. Take two states, one
-reading no and one reading yes. One move swaps them; the other does nothing.
-Run the swap once and then the do-nothing move forever: the flag goes up at the
-first step and stays up for good, and neither move merges anything anywhere. The
-swap would take the flag down from yes if it ever ran there; on this run it never
-does. The run’s own arrows still meet, though, the way chapter twenty-three counts
-a run, since no goes to yes and then yes goes to yes.
-    Count whatever picks the moves as part of the machine, and with nothing
-merging it’s somewhere new on every tick the flag stays up, endless room again.
-    But if the machine is closed, picking its next move from its own state, the run is
-one map repeated, and the single-move argument applies as it stands. And if the
-moves come in a pattern that repeats, one phrase played over and over, treat the
-whole phrase as one move at the states where each playing of it begins, as long as
-the flag was down somewhere after the repeating started. It merges two of those,
-and the first move where their paths meet merges two states the run visits.
+two arrows of the whole run meet, the whole arrangement must go somewhere new
+each tick.
+   Now try reading the calls from a repeating phrase. Suppose the run shows NO at
+some tick after the repetition has begun and eventually shows only YES. Start your
+pencil at that NO. From here to the same beat of the next repetition is one whole
+phrase, even if you started halfway through the printed line. Take a snapshot on
+that beat every time. The same sequence of instructions carries each snapshot to the
+next. On a finite box our loop argument applies to those snapshots: two different
+ones must arrive at the same place one phrase later. Lay their two copies of the
+phrase side by side. They start apart and end together. At the first beat where they
+meet, the same instruction took two different places visited by the run to one place.
+That last detail is what we couldn’t say about my one swap followed by waits. My
+NO was gone before the repeating waits began.
 
 
 21.11 The shape of the second law
 
-Here’s a comparison. It puts two drawings side by side and points at the parts that
-line up, and every paragraph says which kind it is.
-    Shown, and only about the model. A window groups states: every state gives one
-picture, and the states that give the same picture form that picture’s pile. A physicist
-calls the picture a macrostate and the states under it its microstates; the word is
-different and the drawing is the same.
-    Shown, and only about the model. A Thiele machine’s record never falls; that’s
-in the definition. And it never climbs for free: the toll charges every climb, and the
-running total of the charges never goes down either. So along every run of a Thiele
-machine two quantities only climb, the record and the running total, and the first
-can’t move without the second moving too.
-    Shown, and only about the model. Keeping something costs room or a merge.
-On finitely many states a reading that rises and stays rises by a merge, and when
-each unit of price pays for one halving, the bits a run squeezes out are bounded by
-what it paid. A noisy step that keeps the even spread can’t raise a reading that stays.
+Put your finger over the dots under the card marked 1 in the drawing. I can read
+the 1 from across the table. Can I tell which of the four dots you’ve covered is the
+actual state? They all give me the same picture. In physics a description that groups
+detailed states under one reading is called a macrostate. The individual possibilities
+it lumps together are its microstates. A thermometer reading looks much the same
+to us while the molecules in the room are doing all manner of things.
+    Now follow the staircase. That’s our machine’s record along one run. It may
+stay still and it may climb. It can’t go down. Look at the strip of tallies below it.
+Every climb costs at least one, so whenever the stair rises the total on the strip
+grows. Other paid moves may grow the total too. Both of those rules came with
+the machine. We also proved something about its arrows. A finite instruction that
+sends a NO into a permanently closed YES set must send two starts to one finish
+somewhere. Charge it for every halving in its biggest pile and you can bound the bits
+of uncertainty removed over a run by the bill, for any given starting spread and fixed
+list of instructions. Apply the one-step bound to the spread that each instruction
+receives and add: the uncertainty left after one step is just the uncertainty we start
+with on the next. Even if we allow chance in the move, a finite update that preserves
+an even spread can’t send any positive chance into a YES set that lets none back out.
+Start with the even spread and the YES share would grow.
+    Here’s what keeps catching my eye. The second law of thermodynamics says
+that the entropy of an isolated system doesn’t decrease in a thermodynamic process.
+Physics groups microscopic arrangements into descriptions we can actually measure.
+My machine groups states too, and the record has a direction you can draw with an
+arrow. I suspect the toll and the second law are telling us something about the same
 334   21 Keeping without the heat
 
 
-                  A guess, not shown. Put those beside the second law of thermodynamics and the
-               shapes line up: a coarse description, the many fine states under each coarse one, a
-               quantity that only goes one way, and a rule that the one-way change has a price. My
-               guess is that this isn’t a coincidence, and that the second law, read as a statement
-               about what a coarse description can keep, is the toll seen from the physics side.
-               I can’t prove that. The model has no temperature, no energy and no probability
-               unless an argument puts one in. The bridge from a lost bit to heat is Landauer’s.
-                           THE MODEL                                                           T H E S E C O N D L AW
+               business of keeping a result. That’s my guess. There’s no temperature on a playing
+               card, and nothing in the staircase says how much energy went where. Even the
+               tallies are there because I chose a price rule. Chapter 20 needed Landauer’s physical
+               assumptions to get from lost uncertainty to heat.
+                           THE MODEL                                                           T H E C O M PA R I S O N
 
                           the picture a                                                        a coarse description:
                           window gives            0              1                2            a macrostate
@@ -12920,126 +12932,181 @@ what it paid. A noisy step that keeps the even spread can’t raise a reading th
 
 
 
-                            the record,                                                        a quantity that only
-                       which never falls                                                       goes one way
+                           the record,                                                         entropy of an
+                      which never falls                                                        isolated system
 
 
 
-                     the running total:                                                        a price on the
-                 every climb is charged                                                        one-way change
+                     the running total:                                                        a physical price?
+                 every climb is charged                                                        our question
 
-               The model’s drawing in the middle, its own words on the left, and on the right the shapes that line up with
-                                 it on the second law’s side. That they’re the same drawing is a guess.
-                  Shown, for one corner of that guess. Take a world where nothing is ever lost,
-               and a reading of how settled a part is that goes by two counts alone, how many
-               states the part has and how many of them are still possible. Ask that nothing free
-               ever raise it, where free means reshuffling the states, bringing in something nobody
-               knows anything about, or no longer looking at a part. Ask that two parts side by
-               side read as the sum. Then the reading is fixed up to the unit you count in. It’s the
-               halvings between the two counts.
-                  The logarithm of how many ways are still possible is how Boltzmann counted
-               entropy, so this reading is how far that count sits below full. And in that world,
-               taking a part from some number of possible states down to fewer takes fully settled
-               bits from somewhere else, as many as the halvings between the two numbers,
-               rounded up to a whole bit. That’s at least one however thin the squeeze, and steps
-               that lose nothing do it for exactly that many. It counts the states still possible, so a
-               part whose state is already known takes nothing to settle, where the toll charges the
-               move whatever it’s handed.
-                                                21.12 At the bottom: what I suspect and can’t prove   335
-
-
-   And it doesn’t make the guess true. It takes for granted that the reading goes by
-the two counts alone, and that the world loses nothing, which is the assumption
-chapter zero stands on. The step from a settled bit to heat is still Landauer’s.
-   Try counting two switches, each of which can point left or right. On their own
-they give you two choices apiece. Together they give you four. If you want the bills
-to add, two choices should cost one bit and four choices two bits. The logarithm
-does that: it counts doublings. Austin Hulse, Benjamin Schumacher and Michael
-Westmoreland worked out which rules make that measure unique up to a choice
-of unit, and Gilad Gour and four coauthors show that for chances spread evenly
-every such measure is a function of that logarithm. That such a count has to be
-a logarithm comes down to a theorem of Paul Erdős’s from 1946, on functions of
-whole numbers that add up over products and never go down, and Tobias Fritz’s
-paper from chapter eleven uses it. The whole-bit floor on a machine’s settling I
-haven’t found in print.
+               Cover the right column. Count the four states that show 1, then trace the stairs and their tallies. Uncover
+                                          the right column to see the comparison I suspect.
+                   We can do one part of the comparison on paper. Put eight numbered cards on
+               the table. I tell you the hidden card is either 3 or 7. Eight places in the box, two still
+               possible. Knowing the card is among those two has narrowed the field twice over:
+               eight to four to two. Let’s call that a reading of two bits of settlement. Could some
+               other ruler give different readings? Of course, if it uses the color of the cards. What
+               if we ask it to use only the two counts?
+                   Here are the other rules for the ruler. Renaming the cards is free. Putting beside
+               them a second pack about which we know nothing is free. If we’ve been watching a
+               pair, we may cover up the second part and read just the first for free. None of those
+               operations may increase the reading. And if we place two independently specified
+               packs side by side, every possible card in one can pair with every possible card in
+               the other. We want the readings to add.
+                   First try a pack of known size whose card is already completely identified. Call
+               its reading G (n) for a pack of n cards. Two known packs of sizes n and m make one
+               known card out of nm, so G (nm) = G (n) + G (m). Also a known card out of a bigger
+               pack is worth at least as much as one out of a smaller pack. Here’s the little trick
+               that shows it. Start with one known card in a pack of eight and add a completely
+               unknown pack of three. There are three possible pairs among twenty-four. Reshuffle
+               the twenty-four labels into a rectangle with three rows and eight columns so the
+               three possible pairs lie in the first row. Cover up the columns. We now have a known
+                                                               21.11 The shape of the second law   335
 
 
-21.12 At the bottom: what I suspect and can’t prove
-
-This is underneath the arguments, so read it with the lights on. None of it is shown,
-and I’m not going to dress it up. It’s why I care, and it’s here, after the arguments
-and apart from them, so you can check that none of it got into them.
-   Physics has a word for the moment a question closes: measurement. And the
-people who thought hardest about it keep describing it in this book’s shape. They
-ran together for me until I put them on one picture. Flip a coin in a crowded room.
-Before it lands, it could go either way. After, it’s settled, somebody chalks it on a
-board, and the result gets copied out into the world, the light and the air, so many
-times that it can’t be taken back and everybody who looks agrees. Five pieces: the
-question, the landing, the chalk mark, the copies, the agreeing. Each person leans
-on a different one. Zurek, in chapter nineteen, leans on the copies. Rovelli’s coin, in
-chapter six, has to hit the ground, so his piece is the landing.
-   Niels Bohr, the Danish physicist whose institute in Copenhagen was where quan-
-tum mechanics got argued into shape, leans on the mark. In a talk at Columbia
-University’s bicentennial in October 1954, printed in his 1958 book Atomic Physics
-and Human Knowledge, he said “every atomic phenomenon is closed in the sense
-that its observation is based on registrations obtained by means of suitable amplifi-
-cation devices with irreversible functioning such as, for example, permanent marks
-on a photographic plate.” A door that swings one way. I first found that line quoted
-in a 2026 paper by Mauro Dorato and Jan Faye, and their quotation runs on into a
-clause about water drops forming in a cloud chamber that isn’t on Bohr’s page. The
-page is worth reading yourself.
+row out of three, all by free moves. Replace eight and three by any bigger and
+smaller sizes; the smaller number of possible pairs always fits across that first row.
+    Pick the unit so a known card out of two reads one. Then a known card out of
+four reads two and out of eight reads three, by adding independent pairs. What
+about three cards? Compare a row of r known three-card packs with rows of
+known two-card packs. Their combined size is 3r . Double from one until the next
+doubling would pass it. If that took j doublings, then 2 j ≤ 3r < 2 j+1 . Using the
+size comparison, the reading rG (3) lies between j and j + 1. By the meaning of a
+base-two logarithm, r log2 3 lies between those same numbers. Divide by r: the two
+answers for one pack differ by at most 1/r. We can choose r as large as we please,
+so the answers agree. Put any positive pack size in place of three and the proof still
+works. If a known card out of two reads c instead, the same two bounding readings
+become jc and ( j + 1)c. The comparison with a single known card (which adds
+nothing to any pack) gives c ≥ 0. The result is c times the logarithm, including zero
+everywhere if c = 0.
+    Go back to eight cards with two possible. Pair them with one known card out
+of a pack of two. There are sixteen pairs and two are possible. Start instead with
+one known card out of eight and a completely unknown pack of two. Same sixteen,
+same two. The ruler has to read both layouts alike. In the second it reads just what
+it read on the known card out of eight: we can add the unknown pack and cover
+it up again, both for free. In the first we added the reading for a known card out
+of two. Taking that one bit back off gives three minus one, our original two bits.
+For a possible out of n, use a pack of size a the same two ways. The reading must
+be log2 n − log2 a in our units. This ruler does obey the rules: renaming or adding
+a completely unknown pack keeps the possible fraction a/n unchanged. Covering
+the columns can only increase that fraction, since every occupied row could hold at
+most one full row of possibilities. And fractions multiply across independent packs,
+so the logarithms add. In the equal-weight counting picture Ludwig Boltzmann used,
+log a measures the entropy up to units and an additive constant. Our ruler measures
+how far that count sits below the full pack.
+    There’s a whole-bit bill we can try on the same table. Keep the pack size fixed
+and ask to cut the number of possible cards from five to two without losing any
+distinction in the whole arrangement. For help you get extra bits all prepared
+at zero. After the move the two allowed cards with one extra bit offer just four
+different finishes. Where would the fifth start go? With two extra bits there are
+eight finishes to choose from. Give each of the five starts its own finish, using both
+allowed cards. Then match the remaining starts and finishes of the whole box in any
+order; we’ve made a reversible shuffle. In general, to go from a possible cards to b
+with 1 ≤ b < a, double b until it reaches or passes a. That’s the exact number of
+prepared bits needed: fewer can’t hold all the starts, and once they fit the matching
 336   21 Keeping without the heat
 
 
-                 John Wheeler, the Princeton physicist who made the name “black hole” stick,
-              went further in a 1989 talk in Tokyo and leaned on the question: “every it,” he said,
-              “every particle, every field of force, even the spacetime continuum itself,” gets “its
-              function, its meaning, its very existence” from “the apparatus-elicited answers to
-              yes or no questions, binary choices, bits.” He boiled it down to “it from bit.” In
-              his picture, the coin has no face until something asks and something writes the
-              answer down. And Peirce, from chapter nine, long before any of them, leans on the
-              agreeing. The settling worth trusting is the kind that has to answer to everybody.
-              Laid out like that, they pair up. Bohr and Rovelli lean on a step that only goes one
-              way, in the plate and in the coin. Zurek and Peirce lean on many onlookers who
-              agree, one with light and one with people.
-                   THE QUESTION       THE LANDING         THE CHALK MARK          THE COPIES        THE AGREEING
+              constructs the move. Even five down to four needs one whole bit. If there’s only one
+              possible card already, there’s no further narrowing to buy. A posted toll may still
+              charge us for pressing the button.
+                 Austin Hulse, Benjamin Schumacher and Michael Westmoreland studied rules
+              under which a measure of information is fixed up to its unit. Gilad Gour and
+              his coauthors studied what can be done with states carrying different amounts of
+              information, including the case of evenly spread chances. The doubling argument
+              we used is an instance of Paul Erdős’s 1946 theorem about functions of whole
+              numbers that add on products and never go down; Tobias Fritz used it in the work
+              we met in Chapter 11. What I haven’t found in print is this particular whole-bit
+              count phrased as the price of settling a machine. Every card we counted had its
+              rules printed here. Whether nature is keeping such a tally is still the question that
+              brought me to the table.
+
+
+               21.12 At the bottom: what I suspect and can’t prove
+
+              This is underneath the arguments, so read it with the lights on. It’s why I care. Flip
+              a coin in a crowded room. While it’s in the air, ask somebody what to write on the
+              board. Wait for it to land: heads. Our chalk keeper draws a head. Someone near
+              the back sees it and tells the person beside them. Now wipe the board. Have you
+              taken the result away from everybody who was there?
+                  When I first read about measurement in physics I kept running together five
+              different things that happened in that room. There was the question, the landing,
+              the chalk mark, the copies and the people who could compare what they saw. Put
+              them in a row and the people I’ve been reading have different places to stand. Carlo
+              Rovelli, whose coin we tried in Chapter 6, wants the unpredictable choice to come
+              to rest where we can read it. Give him the landing. Wojciech Zurek, whose light
+              we followed in Chapter 19, asks how many different parts of the surroundings can
+              carry a readable copy. Two people can find out which face is showing from different
+              bits of the light. Give him the copies.
+                  Niels Bohr, the Danish physicist whose institute in Copenhagen was where quan-
+              tum mechanics got argued into shape, leans on the mark. In a talk at Columbia
+              University’s bicentennial in October 1954, printed in his 1958 book Atomic Physics
+              and Human Knowledge, he said “every atomic phenomenon is closed in the sense
+              that its observation is based on registrations obtained by means of suitable amplifi-
+              cation devices with irreversible functioning such as, for example, permanent marks
+              on a photographic plate.” The mark on the plate remains there when the exposure is
+              over. We can take the plate away and show somebody. A door that swings one way.
+              I first found that line quoted in a 2026 paper by Mauro Dorato and Jan Faye, and
+                                                         21.12 At the bottom: what I suspect and can’t prove   337
+
+
+their quotation runs on into a clause about water drops forming in a cloud chamber
+that isn’t on Bohr’s page. The page is worth reading yourself.
+    John Wheeler, the Princeton physicist who made the name “black hole” stick,
+went further in a 1989 talk in Tokyo and leaned on the question: “every it,” he said,
+“every particle, every field of force, even the spacetime continuum itself,” gets “its
+function, its meaning, its very existence” from “the apparatus-elicited answers to yes
+or no questions, binary choices, bits.” He boiled it down to “it from bit.” That’s why
+I’ve put him by the question in my drawing. The philosopher Charles Sanders Peirce,
+from Chapter 9, gets the people who compare their answers. For him a result worth
+trusting must stand up to further inquiry: somebody else can come along and try
+the check. Taking a vote on what the coin showed wouldn’t do that job. The room is
+my way of laying their ideas out, and already some of them won’t stand where I put
+them.
+   THE QUESTION       THE LANDING         THE CHALK MARK         THE COPIES       THE AGREEING
 
 
 
 
-                      Wheeler              Rovelli               Bohr               Zurek                Peirce
+       Wheeler             Rovelli              Bohr               Zurek               Peirce
 
-                                          a step that only goes one way             many onlookers who agree
+                            a result we can read later               more than one witness
 
-                 A coin flipped in a crowded room, in five pieces, and under each piece the name of whoever leans on it.
-                Rovelli and Bohr lean on a step that only goes one way, Zurek and Peirce on many onlookers who agree.
-                  Lay that next to everything in this book and the parts line up: a check that could
-              have come out either way, a result that’s now settled, a cost paid in forgetting or
-              in fresh states, a record that stays. I suspect that isn’t a coincidence. I suspect
-              the event this book prices on a machine is the same kind of event physics calls a
-              measurement, turning up in a different place. The forgetting is my step. Bohr only
-              says irreversible, and getting from a record that stays to a merge or to fresh states
-              is chapter two’s counting. The suspicion breaks at Zurek, for the reason chapter
-              nineteen gave. Copying onto fresh light merges nothing and uses up fresh states,
-              which is chapter six’s look that owes no floor. So physics’ own word lands on both
-              sides of the line: the chalk on the paying side, the copies on the borrowing side. The
-              landing I’d put with the chalk, and when chapter six pushed on Rovelli’s paper it
-              slid toward the borrowing side, the side of finding out. So two pieces already stick
-              out, and I’ll leave them sticking out. That’s as far as I’ll take it, a suspicion.
-                  John Bell asks for precision in those words. He was the Northern Irish physicist
-              at CERN, and in 1990 he wrote a short, furious essay called “Against ‘measurement’,”
-              with a list of words he said have no place in a physics that wants to be precise. On the
-              list: system, apparatus, environment, irreversible, information, and measurement,
-                                               21.12 At the bottom: what I suspect and can’t prove   337
+  Follow one toss from the question to the people who can compare their answers. The brackets are my
+             comparisons. Which part could you carry away? Which could you toss again?
+   Here’s my suspicion. The event this book prices, making an answer stay, is
+the same kind of event physics calls a measurement. The chalk mark looks like a
+good candidate. But Bohr says the registration is irreversible. He doesn’t say two
+particular machine states have merged or put a price on the chalk. Getting from a
+permanent reading to a merge or a supply of fresh places was our own counting
+argument, with its own assumptions.
+   Try my suspicion against the light. Give each new piece of light two distinguish-
+able finishes, one for heads and one for tails. After copying we still have the coin
+and a piece of light that tells us what the coin showed. We could keep the two
+preparations apart all the way through. Copies need somewhere fresh to go, but
+that example gives no heat floor for the act of looking. And the coin landing? I’d
+put that with the chalk. Then I tried tossing it again. Coming to rest long enough
+for someone to find out the answer is a different promise from preserving it through
+every permitted later move. That’s where the comparison with Rovelli came apart in
+Chapter 6. Two pieces already stick out, and I’ll leave them sticking out.
+338   21 Keeping without the heat
 
 
-which he called the worst of all. I used half of them in the last few paragraphs. To
-turn the suspicion into a physical claim, each of those words would need a stated
-meaning and a tie to the device.
-   That’s the whole of it: what’s counted, what’s assumed, what’s chosen, one guess,
-and one suspicion kept apart. Chapter twenty-three lays those out side by side. First
-there’s one more thing to count, and it’s the one a programmer would ask about:
-what a merge is worth in time and in room over a whole run.
+                  John Bell asks for precision in those words. He was a Northern Irish physicist
+              working at CERN, the particle-physics laboratory near Geneva, and in 1990 he wrote
+              a short, furious essay called “Against ‘measurement’,” with a list of words he said
+              have no place in a physics that wants to be precise. On the list: system, apparatus,
+              environment, irreversible, information, and measurement, which he called the worst
+              of all. I used half of them in the last few paragraphs. To turn the suspicion into a
+              physical claim, I’d have to point to the apparatus, say which two preparations it can
+              tell apart, follow the physical mark, and say what later action could test whether it
+              stayed. We did those things with paper arrows. We’d have to do them again with
+              the device.
+                  Put the coin away but leave the pennies out. If I’m halfway through a calculation
+              and every place on my desk is full, I may have to throw away an answer I’ll need
+              again. How much time will it take to get it back? That’s a price we can try paying
+              ourselves.
 CHAPTER 22
 
 
@@ -13050,77 +13117,96 @@ Time, space and the toll
 Keep one answer long enough to do the next step. Easy. Now try it with only two
 places to put things, and a thousand steps to do. When both places are full, which
 answer are you going to pick up?
-   A penny is an answer you still have. Take it off the strip and you have a place to
-work again. Sometimes you can get it back from what you kept. Sometimes you just
-threw it away. Play the two moves with a penny in your hand and you can feel why
-they’re different.
-   Keep a mark on the paper for each time you have to throw an answer away.
-Earlier we marked the move that made a record stay. Here a mark can go down for
-a piece of scratch work nobody will ever look at again. On a finite machine, take
-the instruction that brings the record up and try it from every state. Somewhere
-two starts share a landing. They can meet away from the place where you saw the
-record rise. Plenty of merges happen while you’re just clearing the desk.
+    Put two pennies in your hand. Each is a space on the desk where we can keep an
+answer. Put a penny down to say which answer is there. Pick it up and you have
+the space back. Sometimes you can clear that space by undoing the work that filled
+it. Sometimes all you can do is rub the answer out. Either way you end up with
+a penny in your hand. We’ll put a mark on the paper each time we have to rub
+something out.
+    Earlier we marked a move that made a record stay. Here we might put down a
+mark for wiping out a piece of scratch work nobody will ever ask to see again. Why
+use the same bill? On a finite machine, try an instruction that raises a permanent
+record from every possible start. Two of its arrows have to meet somewhere. A price
+on an instruction that makes arrows meet catches that raise. It can catch plenty of
+moves that do nothing grander than clear the desk.
 
 
 22.1 Pennies on a strip
-Draw a strip of squares and number them 0, 1, 2, 3 and on. Square 0 is the input: it
-holds a penny that never moves and never counts. The other squares are the steps of
-a computation in which each step needs the one before it, the way the thousandth
-link of a hash chain needs the nine hundred and ninety-ninth. A penny on a square
-means that step’s answer is in a register, held. You have S pennies. Here are the
-moves, one tick each.
-   You may put a penny on square k only while square k minus 1 holds one. That’s
-the computation: you can’t take a step until the step before it is in hand.
-   You may take the penny off square k for nothing while square k minus 1 holds one.
-That’s Bennett’s move from chapter two: with the step before it still in hand, you
-can run the step backwards and uncompute the answer, and nothing is forgotten.
-   Or you may lift the penny off square k with nothing on square k minus 1. You’ve
-freed a slot. Could you get that answer again? Yes, by working back up from an
-earlier square. Right now the answer just to its left is missing, so you can’t undo this
+
+Draw a strip of squares and number them 0, 1, 2, 3 and on. Shade square 0. It
+stands for an input we always have, like a penny glued there. It stays on the strip,
+and it never counts against the pennies in your hand. Square 1 stands for the answer
+you make from that input. Square 2 stands for the answer you make from answer 1.
+A chain of hashes works like that: to make link a thousand you feed link 999 into
+the next calculation. One movable penny stands for one register, a place that can
+hold a whole answer. Start with all the movable pennies in your hand. The letter S
+will mean how many you have.
+    A tick is one move of one penny. For a placement, take a spare penny and put it
+on an empty square whose neighbor immediately to the left is occupied. Try putting
+your first one on square 2. Where is answer 1? Now put it on 1 instead: the input at
+0 is always there.
 
 
-                                 338
-                                                                                  22.2 Two pennies, three pennies   339
+                                               339
+340   22 Time, space and the toll
 
 
-step cleanly. That’s a merge, and you put down one tally mark. The marks are the
-toll of the run, counted the way the top of this chapter said: one for every merge.
+                   For a free lift, take a penny off an occupied square while its immediate left
+               neighbor is occupied too. Suppose 1 and 2 are both covered and you want back the
+               space on 2. You have answer 1, the instructions that made answer 2 from it, and
+               answer 2 itself. Bennett’s trick in Chapter 2 was to use that information to undo the
+               writing of the new answer, leaving its place blank and answer 1 untouched. Try the
+               moves in reverse: you can put the penny on 2 right back. Free here means no mark.
+               The lift still takes a tick.
+                   For a paid lift, pick up a penny whose immediate left neighbor is empty. Keep
+               the penny and put one mark on the paper. Could you ever make that answer again?
+               Certainly. You could work forward from an earlier answer. The thing you’re missing
+               is what you’d need to undo the writing now. The game charges for clearing the
+               space that way even if you are willing to spend the afternoon getting back what was
+               in it.
+                                                                 lift it with nothing on 3: one mark
+                                                                 |                  8 goes on: 7 is there
+                  T H E I N P U T , A LWAY S T H E R E
 
-                                                  lift it with nothing on 3: one mark
-                                                  |                  8 goes on: 7 is there
-   T H E I N P U T , A LWAY S T H E R E
+
+                                                                                                                  ···
+
+                     0           1          2            3   4       5         6          7           8     9
 
 
-                                                                                                   ···
+                                                                      7 lifts free: 6 stays to its left
 
-      0           1          2            3   4       5         6         7         8        9
+               Which penny can you pick up free, 4 or 7? Look immediately to its left. Square 6 holds a penny. Square 3 is
+                empty. Removing 4 costs a mark. For a separate trial leave 7 where it is and add a spare penny on 8.
+                   Think back to Turing’s instruction card. It told the clerk which square to read,
+               what to write, and where to go next. We could count space and ticks without ever
+               putting a separate price on rubbing something out. Try that on the strip with your
+               two pennies. Put them on 1 and 2. Pick up 1 for free and put it on 3. To reach 4, pick
+               up 2. It has no penny on its left, so that’s our first paid lift. Put it on 4. From here
+               you can walk the pair as far as you please, paying one mark and taking two ticks
+               each time you advance one square. If you stop as soon as you first cover a million,
+               that’s four ticks to reach 3 and two ticks for each of the next 999,997 squares. Our
+               paper has 999,997 marks. The time-and-space bill has nowhere to enter them.
+                   That’s what I mean by the Turing version of this game. A tick on the strip can
+               take many instructions on an actual tape. Now try Bennett’s rule: allow only the
+               lifts that you can put right back with the neighbor that’s there. Can you even reach
+               square 4 with those two pennies? In the Thiele version we allow the paid lift too
+               and keep its marks as part of the bill. Same strip. We can now ask how much further
+               the next mark buys us.
+                                                                                22.2 Two pennies, three pennies   341
 
 
-                                                   7 comes off for nothing: 6 is beside it
-
-Which penny can you pick up free, 4 or 7? Look immediately to its left. Square 6 holds a penny. Square 3 is
-                                    empty. Removing 4 costs a mark.
-    Think back to the question we asked of Turing’s card. It said how to do the work.
-Where did it say what to charge for rubbing something out along the way? Try the
-strip that way first. Keep track of how many pennies you need and how many ticks
-you take. Leave the column for erasing off the bill. That’s what I’ll call the Turing
-version of this game. Lift a penny without its neighbor if you need to: two pennies
-walk a million squares at two ticks and one mark a square, and the marks aren’t on
-its bill. Bennett’s machine can take a penny off only while its left neighbor stands:
-zero marks, and as we’ll see it hits a wall. The Thiele machine is the middle, and
-it’s the only one of the three that writes the marks down. These are three ways of
-keeping the bill for this strip. A tick here moves one penny. It can stand for many
-instructions on an actual tape. The game itself isn’t mine. Charles Bennett described
-checkpoints coming and going as pebbles on a line in 1989, and Ming Li, John
-Tromp and Paul Vitányi made it exactly this game in 1998, with the fixed pebble on
-square 0 and the rule that a pebble goes on or comes off only beside a pebble to its
-left. What they did with the lift I’ll come to. What follows is what the lift buys.
-    One thing the game takes for granted, and I’d rather say it now than have you
-find it. A penny is a whole answer in a register of its own, and the step that made
-it can’t be run backward from the answer alone. A machine isn’t held to either.
-Everything from here to the section on what a machine can do that a penny can’t is
-the law of the game as it’s just been laid down. That section says how far a machine
-gets past it.
+   The game itself isn’t mine. In 1989 Charles Bennett drew the intermediate results
+a computer saves and later clears as pebbles on a line. In 1998 Ming Li, John Tromp
+and Paul Vitányi used the fixed starting pebble and the rule about the neighbor on
+the left. They also studied what happens when you allow erasures. We’ll come to
+what each of those erasures buys.
+   One thing the game takes for granted, and I’d rather say it now than have you
+find it. Each answer gets a register of its own. And if you hand me answer 17
+alone, I have no instruction on my card for recovering answer 16 from it. An actual
+machine might store a mixture of several answers in one register, or have an extra
+instruction I haven’t drawn. Later we’ll build one that does. First let’s find out how
+far these pennies can go.
 
 
 22.2 Two pennies, three pennies
@@ -13128,252 +13214,250 @@ gets past it.
 Take two pennies and no marks. Put one on 1, one on 2. Now square 3 wants a
 penny and you have none free. Take the penny off 1: square 0 is beside it, so that’s
 free. Put it on 3. Now you hold 2 and 3, and both hands are empty. To reach 4
-340   22 Time, space and the toll
-
-
-               now, leave 3 in place and find a spare penny. Can you take 2? Its left neighbor, 1, is
-               missing. You can take 3, but then what will let you put a penny on 4? That rules out
-               going straight on. How do we know a different route wouldn’t work?
-                       1 on                      2 on              1 off, beside the input            3 on
+now, leave 3 in place and find a spare penny. Can you take 2? Its left neighbor, 1, is
+missing. You can take 3, but then what will let you put a penny on 4? That rules out
+going straight on. How do we know a different route wouldn’t work?
+        1 on                      2 on              1 off, beside the input            3 on
 
 
 
-                 0    1    2    3          0    1     2    3          0    1    2     3         0    1    2     3
-                                                                                             only move: take 3 back
+  0    1    2    3          0    1     2    3          0    1    2     3         0    1    2     3
+                                                                              only move: take 3 back
 
-               Two pennies, four moves. The penny on 2 can’t come off while square 1 is empty, and taking the one off 3
-                                               only goes back. Square 3 is their wall.
-               Write down just the occupied square numbers, leaving out the fixed input penny.
-               Here are all the boards you can visit without a mark. Each arrow goes both ways.
-                                      empty ←→ 1 ←→ 1, 2 ←→ 2 ←→ 2, 3
-               Put your finger on 2 alone. You have a spare penny. You can put it on 1 beside the
-               input, or on 3 beside 2. Try taking 2 off. Its left neighbor is missing. Those are all
-               your choices there. At 1, 2 both pennies are down and either can come off. At 1
-               alone you can pick it up or cover 2. At the two ends there is only the arrow back
-               into the row. Now start at empty. Each legal move keeps your finger on this drawing,
-               however many times you go back. Look for a 4 anywhere on it.
-                   Three pennies, no marks. Put them on 1, 2, 3. Take 1 off, free. Put it on 4. Take
-               3 off, since 2 is beside it. You hold 2 and 4 with one spare. Put the spare on 1, take
-               2 off, take 1 off: you hold 4 alone, two spare. Put them on 5 and 6, take 5 off, put
-               it on 7. You hold 4, 6 and 7, and nothing can come off without going backwards.
-               Thirteen moves, and square 7 is the wall. Try as long as you like: three pennies
-               never reach 8.
-                                                                                      22.2 Two pennies, three pennies   341
-
-                 MOVE       0    1    2    3   4    5    6    7
-                      1                                             1 on
-
-                      2                                             2 on
-
-                      3                                             3 on
-
-                      4                                             1 off, beside the input
-
-                      5                                             4 on
-
-                      6                                             3 off, beside 2
-
-                      7                                             1 on
-
-                      8                                             2 off, beside 1
-
-                      9                                             1 off, beside the input
-
-                    10                                              5 on
-
-                    11                                              6 on
-
-                    12                                              5 off, beside 4
-
-                    13                                              7 on     the wall
-
-Three pennies, thirteen moves: the strip after each one. No penny comes off unless the square to its left is
-                                held. The last row is the wall, 4, 6 and 7.
-    Here is the pattern, and it’s worth holding in your head, because the whole
-chapter turns on it. At the wall, the pennies sit at 4, 6, 7: half the way, then half of
-what’s left, then half of that. With S pennies the wall is at one less than 2 to the S,
-which is 3, 7, 15 and 31 for two, three, four and five pennies, and the pennies sit
-at the halvings. That S pennies can get that far is Bennett’s trick from 1989, and
-that they can go no further is Li, Tromp and Vitányi’s theorem. Their proof, in a
-sentence: take the pennies off in some order, give each one the number of pennies
-in your hand when its turn comes, and a board you can actually reach is one where,
-for some such order, every penny finds a penny that comes off later, or the input, no
-further than 2 to its number squares to its left. Follow those witnesses leftward from
-the farthest penny and the distances add up to at most 1 plus 2 plus 4 and so on, S
-of them: one less than 2 to the S.
+Two pennies, four moves. The penny on 2 can’t come off while square 1 is empty, and taking the one off 3
+                                only goes back. Square 3 is their wall.
+Write down just the occupied square numbers, leaving out the fixed input penny.
+Here are all the boards you can visit without a mark. Each arrow goes both ways.
+                       empty ←→ 1 ←→ 1, 2 ←→ 2 ←→ 2, 3
+Put your finger on 2 alone. You have a spare penny. You can put it on 1 beside the
+input, or on 3 beside 2. Try taking 2 off. Its left neighbor is missing. Those are all
+your choices there. At 1, 2 both pennies are down and either can come off. At 1
+alone you can pick it up or cover 2. At the two ends there is only the arrow back
+into the row. Now start at empty. Each legal move keeps your finger on this drawing,
+however many times you go back. Look for a 4 anywhere on it.
+    Three pennies, no marks. Put them on 1, 2, 3. Take 1 off, free. Put it on 4. Take
+3 off, since 2 is beside it. You hold 2 and 4 with one spare. Put the spare on 1, take
+2 off, take 1 off: you hold 4 alone, two spare. Put them on 5 and 6, take 5 off, put
+it on 7. You hold 4, 6 and 7, and nothing can come off without going backwards.
 342   22 Time, space and the toll
 
-                                                                       4
-                          2         1                                                     2           1
+
+               Thirteen moves, and square 7 is the wall. Try as long as you like: three pennies
+               never reach 8.
+                                MOVE       0    1    2    3   4    5    6    7
+                                     1                                             1 on
+
+                                     2                                             2 on
+
+                                     3                                             3 on
+
+                                     4                                             1 off, beside the input
+
+                                     5                                             4 on
+
+                                     6                                             3 off, beside 2
+
+                                     7                                             1 on
+
+                                     8                                             2 off, beside 1
+
+                                     9                                             1 off, beside the input
+
+                                    10                                             5 on
+
+                                    11                                             6 on
+
+                                    12                                             5 off, beside 4
+
+                                    13                                             7 on     the wall
+
+               Three pennies, thirteen moves: the strip after each one. No penny comes off unless the square to its left is
+                                               held. The last row is the wall, 4, 6 and 7.
+                   Here is the pattern, and it’s worth holding in your head, because the whole
+               chapter turns on it. At the wall, the pennies sit at 4, 6, 7: half the way, then half of
+               what’s left, then half of that. With S pennies the wall is at one less than 2 to the S,
+               which is 3, 7, 15 and 31 for two, three, four and five pennies, and the pennies sit
+               at the halvings. That S pennies can get that far is Bennett’s trick from 1989, and
+               that they can go no further is Li, Tromp and Vitányi’s theorem. Their proof, in a
+               sentence: take the pennies off in some order, give each one the number of pennies
+               in your hand when its turn comes, and a board you can actually reach is one where,
+               for some such order, every penny finds a penny that comes off later, or the input, no
+               further than 2 to its number squares to its left. Follow those witnesses leftward from
+               the farthest penny and the distances add up to at most 1 plus 2 plus 4 and so on, S
+               of them: one less than 2 to the S.
+                                                                                      22.2 Two pennies, three pennies   343
+
+                                                        4
+           2         1                                                     2           1
 
 
 
-                    0     1     2        3                0     1      2      3     4     5      6        7
-                   TWO PENNIES                            THREE PENNIES
+    0      1     2        3                0     1      2      3     4     5      6        7
+   TWO PENNIES                             THREE PENNIES
 
-                                        8: half the way
-                                                                           4: half of what’s left
-                                                                                                          2         1
-
-
-
-                    0     1     2        3    4     5      6     7     8       9    10    11     12       13   14       15
-                   FOUR PENNIES
-
-                The pennies at the wall sit at the halvings: half the way, then half of what’s left, then half of that. Two
-                                                 pennies stop at 3, three at 7, four at 15.
-                    Bennett’s ladder begins with two pennies. Put one on 1, put the other on 2, then
-               lift the one on 1. There you stand on 2 with a penny back in your hand. With a third
-               penny, use that same three-move trick to go from 2 to 4. Leave 4 alone. Can you
-               clear away the 2? Play the first trick backwards. Put a penny back on 1, lift 2, lift 1.
-               You’ve doubled the distance and tidied the middle.
-                    Call your starting square b and the number of pennies in your hand k. The
-               squares past b are empty. The trick leaves one penny 2k−1 squares beyond b and
-               gives you back all the others. With one penny, just put it on the next square. To see
-               why the trick keeps working, suppose you can already do it with one fewer penny.
-                    Use those k − 1 pennies to build a rest 2k−2 squares out. Keep that penny still and
-               do the same trick from the rest with the k − 1 you now hold. Two equal stretches put
-               you 2k−1 squares out. Leave the far penny there and undo the first stretch. Every
-               square it used is just as you left it. That clears the rest, fits in your hand of k pennies,
-               and finishes the proof for one more penny.
-                    Now use the trick over and over, leaving each far penny down. With three pennies
-               the stretches are 4, then 2, then 1. With k pennies they’re 2k−1 , 2k−2 , . . . , 1. Add
-               them and you finish 2k − 1 squares past b, without spending a mark.
-                                                                                     22.2 Two pennies, three pennies   343
-
-       0       1       2       3   4
- 1                                         1 on
-
- 2                                         2 on        with two of them, a penny stands two squares out
-
- 3                                         1 off
+                         8: half the way
+                                                            4: half of what’s left
+                                                                                           2         1
 
 
- 4                                         3 on
 
- 5                                         4 on        the same again, standing on that penny
+    0      1     2        3    4     5      6     7     8       9    10    11     12       13   14       15
+   FOUR PENNIES
 
- 6                                         3 off
-
-
- 7                                         1 on
-
- 8                                         2 off       the first three moves, played backwards
-
- 9                                         1 off
-
-     one penny alone, four squares out, and two back in hand
-
-   One rung of Bennett’s ladder, with three pennies. Leave a penny two squares out, do the same again
-standing on it, then play the first three moves backwards. One penny stands four squares out, the other two
-                     are back in hand, and every removal had its left neighbor in place.
-    Now pay one mark. You hold 4, 6 and 7. Lift the penny off 4: nothing on 3, so
-that’s the mark. You hold 6 and 7 with one spare. Put it on 8. Take 7 off, free, since
-6 is there. Put it on 9. Three pennies and one mark reach 9. A second mark, lifted
-off 6 when you hold 6, 8 and 9: then 10, take 9 off, 11. Every mark buys exactly
-two squares.
-      0    1       2       3   4   5   6      7    8   9   10 11
-                                                                   at the wall
-
-                                                                   lift 4, nothing on 3: one mark
-                                                                   8 on
-
-                                                                   7 off, beside 6
-
-                                                                   9 on    two squares past the wall
-
-                                                                   lift 6, nothing on 5: one more
-                                                                   10 on
-
-                                                                   9 off, beside 8
-
-                                                                   11 on and two more
-
-                                   the wall with no marks
-
-What a mark buys three pennies. Lift the penny off 4 with nothing on 3, and the two that are left carry the
-      wall from 7 to 9. Lift the one off 6 and they carry it to 11. Two squares a mark, every time.
+ The pennies at the wall sit at the halvings: half the way, then half of what’s left, then half of that. Two
+                                  pennies stop at 3, three at 7, four at 15.
+     Bennett’s ladder begins with two pennies. Put one on 1, put the other on 2, then
+lift the one on 1. There you stand on 2 with a penny back in your hand. With a third
+penny, use that same three-move trick to go from 2 to 4. Leave 4 alone. Can you
+clear away the 2? Play the first trick backwards. Put a penny back on 1, lift 2, lift 1.
+You’ve doubled the distance and tidied the middle.
+     Call your starting square b and the number of pennies in your hand k. The
+squares past b are empty. The trick leaves one penny 2k−1 squares beyond b and
+gives you back all the others. With one penny, just put it on the next square. To see
+why the trick keeps working, suppose you can already do it with one fewer penny.
+     Use those k − 1 pennies to build a rest 2k−2 squares out. Keep that penny still and
+do the same trick from the rest with the k − 1 you now hold. Two equal stretches put
+you 2k−1 squares out. Leave the far penny there and undo the first stretch. Every
+square it used is just as you left it. That clears the rest, fits in your hand of k pennies,
+and finishes the proof for one more penny.
+     Now use the trick over and over, leaving each far penny down. With three pennies
+the stretches are 4, then 2, then 1. With k pennies they’re 2k−1 , 2k−2 , . . . , 1. Add
+them and you finish 2k − 1 squares past b, without spending a mark.
 344   22 Time, space and the toll
 
+                      0       1       2       3   4
+                1                                         1 on
 
-                   Do it with four pennies and the wall is 15, and every mark buys four squares: 19,
-               23, 27. Five pennies: 31, then eight a mark. Six: 63, then sixteen. I didn’t leave that
-               to my fingers. A computer played every possible game, every legal move from every
-               board it could get to, for up to five pennies and a handful of marks, and again for
-               six pennies and one mark. The wall never moved from the formula.
+                2                                         2 on        with two of them, a penny stands two squares out
 
-
-               22.3 What did the mark buy?
-               Look at the strip again. Three pennies got you to 7. One mark got you to 9. Could
-               you spend that mark somewhere cleverer and get to 10?
-                  Here’s the difficulty. Suppose the penny you want back is on 4. Square 3 is empty.
-               Could you put a penny on 3 again without disturbing the one on 4? That depends
-               on what the other pennies can still reach. A penny can be out in the open, right
-               where you can see it, and as good as nailed to the table.
-                  Start at the far end and ask that question about each penny. The ones you can
-               free give you room to work. The ones you can’t free tell you where you have to start
-               the next climb. You can put a number on a board this way. Every penny lies at or
-               below that number. Playing a free move leaves it alone. Spending one mark can
-               increase it by at most two when you have three pennies. The empty board starts at 7.
-               That’s what rules out 10. The full walk on page 495 proves those three statements
-               even for a board with several pennies stuck.
-                  With two pennies each mark buys one more square. With three it buys two. With
-               four it buys four. Each extra penny doubles what a mark buys. Here that says exactly
-               how far you can get, however long you’re willing to sit there moving pennies.
+                3                                         1 off
 
 
-               22.4 Now put a clock beside the strip
+                4                                         3 on
 
-               How did you get the penny on 4 by itself? You did some work to get there, and then
-               you went back and did some of the work again to free your other pennies. That’s
-               fine if the clock is off. Turn it on. You paid time for the penny you got back.
-                   Try for six squares with three pennies. Put them on 1, 2 and 3. Lift 2 while 1
-               is down, then lift 1. Put the two spare pennies on 4 and 5. Lift 4 while 3 is down
-               and put it on 6. Nine ticks. You had to make six placements and at least three lifts
-               to fit those placements in three slots. You used every tick that count allows. At
-               seven squares the same count asks for seven placements and four lifts, eleven ticks.
-               Three pennies can reach seven without a mark, but they can’t do it in eleven. That’s
-               what full pace means here. On the strip we can give the length, the pennies and the
-               marks, and work out the fewest ticks. Page 539 builds the list of those times.
-                   Now give a square two children. Both have to be down to place the penny above
-               them. Stand at the fork. If you leave a penny on the left while you work on the
-                                                        22.5 A register can do something a penny can’t   345
+                5                                         4 on        the same again, standing on that penny
+
+                6                                         3 off
 
 
-right, that is one penny you cannot spend on the right. If you clear the left, you
-may have to build it again. You can feel the choice with one fork. Higher up, both
-branches can be half finished at once.
-   On a tree of height five with seven pennies, one mark gets you to the root on
-tick 241. Two marks get you there on tick 183. To show that 183 is possible you
-can hand somebody a play. To rule out 182 you have to say something about every
-play. Turning the tree around helps with that. A play on its mirror costs exactly the
-same and takes exactly as long. The two boards can share a place in the count. The
-boards, the rule for checking them, and the eleven arrival times are on page 565. At
-arbitrary height I don’t have a rule giving the exact time to tidy the tree in the least
-room.
+                7                                         1 on
+
+                8                                         2 off       the first three moves, played backwards
+
+                9                                         1 off
+
+                    one penny alone, four squares out, and two back in hand
+
+                  One rung of Bennett’s ladder, with three pennies. Leave a penny two squares out, do the same again
+               standing on it, then play the first three moves backwards. One penny stands four squares out, the other two
+                                    are back in hand, and every removal had its left neighbor in place.
+                   Now pay one mark. You hold 4, 6 and 7. Lift the penny off 4: nothing on 3, so
+               that’s the mark. You hold 6 and 7 with one spare. Put it on 8. Take 7 off, free, since
+               6 is there. Put it on 9. Three pennies and one mark reach 9. A second mark, lifted
+               off 6 when you hold 6, 8 and 9: then 10, take 9 off, 11. Every mark buys exactly
+               two squares.
+                     0    1       2       3   4   5   6      7    8   9   10 11
+                                                                                  at the wall
+
+                                                                                  lift 4, nothing on 3: one mark
+                                                                                  8 on
+
+                                                                                  7 off, beside 6
+
+                                                                                  9 on    two squares past the wall
+
+                                                                                  lift 6, nothing on 5: one more
+                                                                                  10 on
+
+                                                                                  9 off, beside 8
+
+                                                                                  11 on and two more
+
+                                                  the wall with no marks
+
+               What a mark buys three pennies. Lift the penny off 4 with nothing on 3, and the two that are left carry the
+                     wall from 7 to 9. Lift the one off 6 and they carry it to 11. Two squares a mark, every time.
+                                                                    22.3 What did the mark buy?   345
 
 
-22.5 A register can do something a penny can’t
+    Do it with four pennies and the wall is 15, and every mark buys four squares: 19,
+23, 27. Five pennies: 31, then eight a mark. Six: 63, then sixteen. I didn’t leave that
+to my fingers. A computer played every possible game, every legal move from every
+board it could get to, for up to five pennies and a handful of marks, and again for
+six pennies and one mark. The wall never moved from the formula.
 
-Put two slips marked 15 and 29 in the same envelope. Here’s the rule for changing
-the contents. Call out a number. If its slip is missing, put it in. If it’s already in there,
-take it out. That’s what I’ll mean by toggling. Toggle 15. What can you now read by
-itself? Just 29. A register in this game works like the envelope. A single penny can
-only sit on one square. The part that makes this a game is who gives you permission
-to call out 15.
-    You still have to earn the move. On tick 88 of a five-register play one register
-holds that mixture. A different register holds 14 all by itself. That’s the permission
-you need to toggle 15. On tick 89 you can read 29. Set five pennies on the strip and
-the first arrival at 29 takes 91 ticks. The game didn’t predict that saving. Giving the
-register a different move did. Page 525 gives every move from the empty start and
-proves that neither clock can do better.
-    What has this to do with the machine with a tape? Take the two runs where the
-tape ended up the same. Put back the room in which they ran. Did the work fit?
-Was something thrown away to make it fit? Did one run go back and do the work
-again? On the strip you can answer those questions down to the last square and tick.
-To say the same about a computer you have to look at what its registers can actually
-do. The mixed 29 is a small enough reason to see why.
-PA RT I V
+
+22.3 What did the mark buy?
+Look at the strip again. Three pennies got you to 7. One mark got you to 9. Could
+you spend that mark somewhere cleverer and get to 10?
+   Here’s the difficulty. Suppose the penny you want back is on 4. Square 3 is empty.
+Could you put a penny on 3 again without disturbing the one on 4? That depends
+on what the other pennies can still reach. A penny can be out in the open, right
+where you can see it, and as good as nailed to the table.
+   Start at the far end and ask that question about each penny. The ones you can
+free give you room to work. The ones you can’t free tell you where you have to start
+the next climb. You can put a number on a board this way. Every penny lies at or
+below that number. Playing a free move leaves it alone. Spending one mark can
+increase it by at most two when you have three pennies. The empty board starts at 7.
+That’s what rules out 10. The full walk on page 495 proves those three statements
+even for a board with several pennies stuck.
+   With two pennies each mark buys one more square. With three it buys two. With
+four it buys four. Each extra penny doubles what a mark buys. Here that says exactly
+how far you can get, however long you’re willing to sit there moving pennies.
+
+
+22.4 Now put a clock beside the strip
+
+How did you get the penny on 4 by itself? You did some work to get there, and then
+you went back and did some of the work again to free your other pennies. That’s
+fine if the clock is off. Turn it on. You paid time for the penny you got back.
+    Try for six squares with three pennies. Put them on 1, 2 and 3. Lift 2 while 1
+is down, then lift 1. Put the two spare pennies on 4 and 5. Lift 4 while 3 is down
+and put it on 6. Nine ticks. You had to make six placements and at least three lifts
+to fit those placements in three slots. You used every tick that count allows. At
+seven squares the same count asks for seven placements and four lifts, eleven ticks.
+Three pennies can reach seven without a mark, but they can’t do it in eleven. That’s
+what full pace means here. On the strip we can give the length, the pennies and the
+marks, and work out the fewest ticks. Page 539 builds the list of those times.
+    Now give a square two children. Both have to be down to place the penny above
+them. Stand at the fork. If you leave a penny on the left while you work on the
+346   22 Time, space and the toll
+
+
+               right, that is one penny you cannot spend on the right. If you clear the left, you
+               may have to build it again. You can feel the choice with one fork. Higher up, both
+               branches can be half finished at once.
+                  On a tree of height five with seven pennies, one mark gets you to the root on
+               tick 241. Two marks get you there on tick 183. To show that 183 is possible you
+               can hand somebody a play. To rule out 182 you have to say something about every
+               play. Turning the tree around helps with that. A play on its mirror costs exactly the
+               same and takes exactly as long. The two boards can share a place in the count. The
+               boards, the rule for checking them, and the eleven arrival times are on page 565. At
+               arbitrary height I don’t have a rule giving the exact time to tidy the tree in the least
+               room.
+
+
+               22.5 A register can do something a penny can’t
+
+               Put two slips marked 15 and 29 in the same envelope. Here’s the rule for changing
+               the contents. Call out a number. If its slip is missing, put it in. If it’s already in there,
+               take it out. That’s what I’ll mean by toggling. Toggle 15. What can you now read by
+               itself? Just 29. A register in this game works like the envelope. A single penny can
+               only sit on one square. The part that makes this a game is who gives you permission
+               to call out 15.
+                   You still have to earn the move. On tick 88 of a five-register play one register
+               holds that mixture. A different register holds 14 all by itself. That’s the permission
+               you need to toggle 15. On tick 89 you can read 29. Set five pennies on the strip and
+               the first arrival at 29 takes 91 ticks. The game didn’t predict that saving. Giving the
+               register a different move did. Page 525 gives every move from the empty start and
+               proves that neither clock can do better.
+                   What has this to do with the machine with a tape? Take the two runs where the
+               tape ended up the same. Put back the room in which they ran. Did the work fit?
+               Was something thrown away to make it fit? Did one run go back and do the work
+               again? On the strip you can answer those questions down to the last square and tick.
+               To say the same about a computer you have to look at what its registers can actually
+               do. The mixed 29 is a small enough reason to see why.
+PA RT I V
 
 
 
@@ -17148,22 +17232,22 @@ Ch.   Who had it before me                               What’s mine
 440   C What’s mine, and what isn’t
 
 
-                Ch.     Who had it before me                                  What’s mine
+                Ch.     Who had it before me                                 What’s mine
                 21     Reversible machines saving room: Bennett, 1989. The exact room counts: 1 +
-                       Room that copies kept on many machines have to (T + 1)(N - 1), N + T(N - L),
-                       carry: Burckhardt and three coauthors, 2014.          T + 3 and 2T + 2 for two
-                       Precise floors for a reset: Reeb and Wolf, 2014.      levers, 2T + 3 for two
-                       Write-once memory, and what a one-way cell holds commuting levers that keep
-                       over T writes: Rivest and Shamir, 1982; Fu and        states apart forever, the grid’s
-                       Han Vinck, 1999. Noisy and unitary steps are          1 + (t + 2)(t + 3)/2;
-                       standard, and so is the collision weight. Collapse receipts covering the merges
-                       models that cool things: Carlesso and five            a run shows; a ceiling of
-                       coauthors, 2022; the XENON collaboration, 2026. about (1 - 2p) squared times
-                       A closed quantum memory under dephasing, with (n + 1) over 4p(1 - p) ticks
-                       a ceiling of n cubed ticks: Ben-Or, Gottesman and on a closed quantum memory
-                       Hassidim, 2013. The share per tick, 4p(1 - p):        under dephasing.
-                       Wirth and Zhang, 2021, with Gao, Junge and
-                       LaRacuente, 2020. That no step leaves two
+                       Room that copies kept on many machines have to (T + 1)(N - 1), N + T(N - L)
+                       carry: Burckhardt and three coauthors, 2014.          (N + 1 when there is no
+                       Precise floors for a reset: Reeb and Wolf, 2014.      resting start and no protected
+                       Write-once memory, and what a one-way cell holds press), T + 3 and 2T + 2 for
+                       over T writes: Rivest and Shamir, 1982; Fu and        two levers, 2T + 3 for two
+                       Han Vinck, 1999. Noisy and unitary steps are          commuting levers that keep
+                       standard, and so is the collision weight. Collapse states apart forever, the grid’s
+                       models that cool things: Carlesso and five            1 + (t + 2)(t + 3)/2;
+                       coauthors, 2022; the XENON collaboration, 2026. receipts covering the merges
+                       A closed quantum memory under dephasing, with a run shows; a ceiling of
+                       a ceiling of n cubed ticks: Ben-Or, Gottesman and about (1 - 2p) squared times
+                       Hassidim, 2013. The share per tick, 4p(1 - p):        (n + 1) over 4p(1 - p) ticks
+                       Wirth and Zhang, 2021, with Gao, Junge and            on a closed quantum memory
+                       LaRacuente, 2020. That no step leaves two             under dephasing.
                        quantum states further apart: Lindblad, 1975. Von
                        Neumann’s count of a quantum state’s uncertainty
                        and Born’s rule for chances are standard. Fresh
@@ -19466,7 +19550,7 @@ you can see. Slide two slips past each other.
 Working out the strip, the tree
 and the registers
 
-Back to the three pennies on the strip on page 344.
+Back to the three pennies on the strip on page 345.
 
 
 I.1 The law of room and marks

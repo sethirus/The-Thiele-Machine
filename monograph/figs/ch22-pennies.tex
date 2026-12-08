@@ -1,4 +1,4 @@
-\begin{thfigure}{Which penny can you pick up free, 4 or 7? Look immediately to its left. Square 6 holds a penny. Square 3 is empty. Removing 4 costs a mark.}
+\begin{thfigure}{Which penny can you pick up free, 4 or 7? Look immediately to its left. Square 6 holds a penny. Square 3 is empty. Removing 4 costs a mark. For a separate trial leave 7 where it is and add a spare penny on 8.}
 \begin{tikzpicture}[x=0.95cm,y=0.95cm]
   % the strip of squares, square 0 first, shaded: the input, always held
   \fill[th lighthatch] (0.1,-0.1) -- (12.6,-0.1) -- (12.6,1.0) -- (0.1,1.0) -- cycle;
@@ -18,7 +18,7 @@
   \node[th redlabel,anchor=west] at (6.1,1.9) {\textup{|}};
   % the free moves: 7 off while 6 is there; 8 on while 7 is there
   \thline[th pen,th tip]{(9.375,-0.6) .. controls (9.0,-1.1) and (8.5,-1.1) .. (8.2,-0.65)}
-  \node[th small,anchor=north] at (8.8,-1.1) {7 comes off for nothing: 6 is beside it};
+  \node[th small,anchor=north] at (8.8,-1.1) {7 lifts free: 6 stays to its left};
   \thline[th pen,th tip]{(9.6,1.3) .. controls (10.0,1.75) and (10.4,1.75) .. (10.65,1.3)}
   \node[th small,anchor=south] at (10.2,1.75) {8 goes on: 7 is there};
   \node[th small,text=th-faint,anchor=west] at (12.55,0.55) {$\cdots$};

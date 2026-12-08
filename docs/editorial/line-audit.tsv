@@ -9122,323 +9122,323 @@ page	line	decision	reading	revision	original
 287	22	retain	The caption traces both incoming arrows on the left before counting their mark.		Both drawings on the table. On the left, no and yes both lead to yes, one mark, and the receipt at no covers
 287	23	retain	The direction to try two starts changes the reader's experiment on purpose.		it. On the right, follow one run. Its clock tells two visits apart. Try a second start at the same time to check
 287	24	retain	The last caption line asks about the whole rule across starts.		whether the whole rule still merges.
-287	25	pending			21.10 What you’re entitled to
-287	26	pending			Let me total it up: what you’ve earned the right to conclude, and where there’s still
-287	27	pending			a way out.
-287	28	pending			You’ve earned this, with nothing but one next state for every state. On any
-287	29	pending			machine run by one rule, finite or endless, a run that raises a reading and keeps it
-287	30	pending			up either merges two of its own states or never repeats one.
-287	31	pending			You’ve earned this. On a finite machine, a move that raises a reading either
-287	32	pending			forgets something or takes a reading down somewhere else. That’s chapter three’s
-287	33	pending			merge or take back.
-287	34	pending			You’ve earned this. On a finite machine where a reading, once up, stays up,
-287	35	pending			raising it makes two arrows meet, and if it raises several no-states at once, the
-288	1	pending			288   21 Keeping without the heat
-288	2	pending			yes-states together with the newcomers land on that many fewer places than there
-288	3	pending			are of them. That doesn’t say each newcomer shares.
-288	4	pending			And you’ve earned this. If two arrows meeting is charged, the toll follows, and if
-288	5	pending			it’s charged per halving, the size of the toll follows too. That’s chapter three’s rule,
-288	6	pending			derived, with every assumption named.
-288	7	pending			And if you grant chapter zero’s world, where nothing is ever lost, you’ve earned
-288	8	pending			one more. What has to give then has a size, whether anyone charges for it or not.
-288	9	pending			Take a move’s biggest pile, and pair each state in it with each way the outside could
-288	10	pending			be. The machine lands on one state in every pairing, so, with nothing lost, the
-288	11	pending			outside has to land somewhere different in each. It needs as many times its old
-288	12	pending			room as the pile has states, so a pile of four needs four times the room, two binary
-288	13	pending			digits. Numbering the states in each pile, and writing the number outside beside
-288	14	pending			whatever was there, is enough. So a move that has to work whatever the outside
-288	15	pending			holds needs exactly the halvings of its biggest pile, rounded up to whole binary
-288	16	pending			digits, in room outside the machine. That’s the count chapter three credits to Dmitri
-288	17	pending			Maslov and Gerhard Dueck.
-288	18	pending			Now what you haven’t earned, so you don’t assume it. You haven’t earned that
-288	19	pending			forgetting costs anything in the world; that’s Landauer, measured for beads and
-288	20	pending			argued over in general, and, said of any one device, it’s an assumption with a name.
-288	21	pending			Even granting it, it asks no heat of a run whose state is known, so what the physics
-288	22	pending			forces is a floor on a device that has to work whatever it’s holding.
-288	23	pending			The last chapter showed where that floor comes from, and it took three things.
-288	24	pending			One is that nothing is lost, or at least that the even spread is kept. Another is that
-288	25	pending			the memory sits in a heat bath above zero. The third is that the bath starts knowing
-288	26	pending			nothing about it, with whatever runs the step apart from the two together and back
-288	27	pending			where it began. Grant those and the heat follows. None of the three is earned here.
-288	28	pending			And whether room has to give at all rests on a thesis that chapter twenty-three states.
-288	29	pending			How much room rests on chapter zero’s world, where nothing is ever lost. Both are
-288	30	pending			granted here, not earned.
-288	31	pending			You haven’t earned that any machine you’d want to build is of this kind, either,
-288	32	pending			and there are two easy ways to miss. A machine that keeps its running total inside
-288	33	pending			its own state, as a number with no ceiling, has endlessly many states, so the finite
-288	34	pending			argument fails for it as a whole. Could you patch that with a ceiling? No. In
-288	35	pending			finite memory a total that only climbs either stops at its top, and then two different
-288	36	pending			histories leave the same top value, which is a merge, or it rolls over to zero, and
-288	37	pending			then it doesn’t only climb. So any running total a finite machine keeps for itself is
-288	38	pending			honest up to its width and no further. And a machine whose price list charges the
-288	39	pending			raise but lets some other step merge two states for free raises its box honestly and
-288	40	pending			still doesn’t charge for forgetting in general. Either one puts a machine outside these
-288	41	pending			arguments as they stand, though a finite piece of it can still sit inside.
-289	1	pending			21.10 What you’re entitled to   289
-289	2	pending			The smallest finite piece I could build where every condition can be seen to hold
-289	3	pending			is this. It has four slots and one flag, so eight states, and three kinds of move. Stamp
-289	4	pending			sets the flag and goes to the next slot, cost one. Jump goes to a chosen slot, cost two.
-289	5	pending			Next goes to the next slot, cost zero. Check it with me; it’s small enough that nobody
-289	6	pending			needs a machine for it, me included. It’s finite, and the flag never comes down
-289	7	pending			on any move. Next forgets nothing, since every state lands somewhere different.
-289	8	pending			Stamp lands at most two states together, a flag up and a flag down from the same
-289	9	pending			slot, so one halving, and it costs one. Jump lands all four slots with the same flag
-289	10	pending			together, two halvings, and it costs two. So every move’s price is exactly the number
-289	11	pending			of halvings in its biggest pile. And in a world where nothing is ever lost, the room
-289	12	pending			each move has to find outside the machine, to work whatever the outside holds,
-289	13	pending			comes to exactly its price in binary digits, one for stamp, two for jump and none for
-289	14	pending			next.
-289	15	pending			NEXT                              S TA M P           J U M P, H E R E T O T H E S E C O N D S L O T
-289	16	pending			1
-289	17	pending			flag up
-289	18	pending			flag
-289	19	pending			4                              2
-289	20	pending			down
-289	21	pending			3
-289	22	pending			cost zero                       cost one                             cost two
-289	23	pending			every state lands              two land together:                  four land together:
-289	24	pending			somewhere different                 one halving                         two halvings
-289	25	pending			Four slots and one flag, eight states. The outer ring is the four slots with the flag up, the inner ring the same
-289	26	pending			slots with it down. Each move’s price is the number of halvings in its biggest pile.
-289	27	pending			And you haven’t earned anything about what the flag means. Chapter two’s
-289	28	pending			chairs don’t know what they’re counting. The cost is for raising a flag that stays up.
-289	29	pending			Whether raising it ever amounts to standing behind a real fact was the subject of
-289	30	pending			chapters eight through twelve.
-289	31	pending			One more thing, because it should nag at you. “Permanent” was chosen, by me.
-289	32	pending			Why should a flag stay up? Merge or take back is the start of an answer. On a finite
-289	33	pending			machine that charges for every merge, a flag that goes up for nothing is a flag the
-289	34	pending			same move takes down somewhere, and a record that can be silently taken back
-289	35	pending			is exactly what the clay ball, the write-once disk and the hash chain were all built
-289	36	pending			against. That’s durability, one of chapter four’s five jobs, and it’s the one I chose.
-290	1	pending			290   21 Keeping without the heat
-290	2	pending			And “permanent” is an idealization. Put a closed, finite machine on a single rule
-290	3	pending			that never merges two states. Start it on NO. If it ever changes to YES, can it keep
-290	4	pending			that new record forever? Follow it around its loop. The starting NO comes back.
-290	5	pending			A bit behind an energy barrier, jostled by the heat around it, leaks over it at some
-290	6	pending			rate, however slow, as Hendrik Kramers worked out in 1940. And a closed finite
-290	7	pending			system like that comes back around, which is Zermelo’s point from chapter two.
-290	8	pending			The arguments that start from a flag that stays up need it to stay up on every state
-290	9	pending			the machine can reach, including states a given run never visits, forever. Weaken
-290	10	pending			that to “it stays up on the states that actually turn up, for as long as anyone cares,”
-290	11	pending			and merge or take back says what goes wrong. The move could take the flag down
-290	12	pending			somewhere the machine could go and never does, and then it isn’t forced to merge
-290	13	pending			at all.
-290	14	pending			One piece of a time-span version I can hand you. Take one move and repeat it
-290	15	pending			from one start, forever. On a finite machine the states that run passes through are
-290	16	pending			finitely many, so it falls into a loop. If the move forgot nothing on those states, it
-290	17	pending			would just shuffle them, and a shuffle brings every one of them back around, the
-290	18	pending			start included, where the flag was down. So if the flag goes up along that run and
-290	19	pending			stays up from some point on, the move merges two states the run itself visits. No
-290	20	pending			permanence is used anywhere in that.
-290	21	pending			Runs that mix different moves split two ways. If the moves are picked from
-290	22	pending			outside, in any order, no single move has to merge anything. Take two states, one
-290	23	pending			reading no and one reading yes. One move swaps them; the other does nothing.
-290	24	pending			Run the swap once and then the do-nothing move forever: the flag goes up at the
-290	25	pending			first step and stays up for good, and neither move merges anything anywhere. The
-290	26	pending			swap would take the flag down from yes if it ever ran there; on this run it never
-290	27	pending			does. The run’s own arrows still meet, though, the way chapter twenty-three counts
-290	28	pending			a run, since no goes to yes and then yes goes to yes.
-290	29	pending			Count whatever picks the moves as part of the machine, and with nothing
-290	30	pending			merging it’s somewhere new on every tick the flag stays up, endless room again.
-290	31	pending			But if the machine is closed, picking its next move from its own state, the run is
-290	32	pending			one map repeated, and the single-move argument applies as it stands. And if the
-290	33	pending			moves come in a pattern that repeats, one phrase played over and over, treat the
-290	34	pending			whole phrase as one move at the states where each playing of it begins, as long as
-290	35	pending			the flag was down somewhere after the repeating started. It merges two of those,
-290	36	pending			and the first move where their paths meet merges two states the run visits.
-290	37	pending			21.11 The shape of the second law
-290	38	pending			Here’s a comparison. It puts two drawings side by side and points at the parts that
-290	39	pending			line up, and every paragraph says which kind it is.
-291	1	pending			21.11 The shape of the second law   291
-291	2	pending			Shown, and only about the model. A window groups states: every state gives one
-291	3	pending			picture, and the states that give the same picture form that picture’s pile. A physicist
-291	4	pending			calls the picture a macrostate and the states under it its microstates; the word is
-291	5	pending			different and the drawing is the same.
-291	6	pending			Shown, and only about the model. A Thiele machine’s record never falls; that’s
-291	7	pending			in the definition. And it never climbs for free: the toll charges every climb, and the
-291	8	pending			running total of the charges never goes down either. So along every run of a Thiele
-291	9	pending			machine two quantities only climb, the record and the running total, and the first
-291	10	pending			can’t move without the second moving too.
-291	11	pending			Shown, and only about the model. Keeping something costs room or a merge.
-291	12	pending			On finitely many states a reading that rises and stays rises by a merge, and when
-291	13	pending			each unit of price pays for one halving, the bits a run squeezes out are bounded by
-291	14	pending			what it paid. A noisy step that keeps the even spread can’t raise a reading that stays.
-291	15	pending			A guess, not shown. Put those beside the second law of thermodynamics and the
-291	16	pending			shapes line up: a coarse description, the many fine states under each coarse one, a
-291	17	pending			quantity that only goes one way, and a rule that the one-way change has a price. My
-291	18	pending			guess is that this isn’t a coincidence, and that the second law, read as a statement
-291	19	pending			about what a coarse description can keep, is the toll seen from the physics side.
-291	20	pending			I can’t prove that. The model has no temperature, no energy and no probability
-291	21	pending			unless an argument puts one in. The bridge from a lost bit to heat is Landauer’s.
-291	22	pending			THE MODEL                                                           T H E S E C O N D L AW
-291	23	pending			the picture a                                                        a coarse description:
-291	24	pending			window gives            0              1                2            a macrostate
-291	25	pending			its pile: the states                                                      the fine states
-291	26	pending			that give that picture                                                       under it: its microstates
-291	27	pending			the record,                                                        a quantity that only
-291	28	pending			which never falls                                                       goes one way
-291	29	pending			the running total:                                                        a price on the
-291	30	pending			every climb is charged                                                        one-way change
-291	31	pending			The model’s drawing in the middle, its own words on the left, and on the right the shapes that line up with
-291	32	pending			it on the second law’s side. That they’re the same drawing is a guess.
-291	33	pending			Shown, for one corner of that guess. Take a world where nothing is ever lost,
-291	34	pending			and a reading of how settled a part is that goes by two counts alone, how many
-291	35	pending			states the part has and how many of them are still possible. Ask that nothing free
-291	36	pending			ever raise it, where free means reshuffling the states, bringing in something nobody
-292	1	pending			292   21 Keeping without the heat
-292	2	pending			knows anything about, or no longer looking at a part. Ask that two parts side by
-292	3	pending			side read as the sum. Then the reading is fixed up to the unit you count in. It’s the
-292	4	pending			halvings between the two counts.
-292	5	pending			The logarithm of how many ways are still possible is how Boltzmann counted
-292	6	pending			entropy, so this reading is how far that count sits below full. And in that world,
-292	7	pending			taking a part from some number of possible states down to fewer takes fully settled
-292	8	pending			bits from somewhere else, as many as the halvings between the two numbers,
-292	9	pending			rounded up to a whole bit. That’s at least one however thin the squeeze, and steps
-292	10	pending			that lose nothing do it for exactly that many. It counts the states still possible, so a
-292	11	pending			part whose state is already known takes nothing to settle, where the toll charges the
-292	12	pending			move whatever it’s handed.
-292	13	pending			And it doesn’t make the guess true. It takes for granted that the reading goes by
-292	14	pending			the two counts alone, and that the world loses nothing, which is the assumption
-292	15	pending			chapter zero stands on. The step from a settled bit to heat is still Landauer’s.
-292	16	pending			Try counting two switches, each of which can point left or right. On their own
-292	17	pending			they give you two choices apiece. Together they give you four. If you want the bills
-292	18	pending			to add, two choices should cost one bit and four choices two bits. The logarithm
-292	19	pending			does that: it counts doublings. Austin Hulse, Benjamin Schumacher and Michael
-292	20	pending			Westmoreland worked out which rules make that measure unique up to a choice
-292	21	pending			of unit, and Gilad Gour and four coauthors show that for chances spread evenly
-292	22	pending			every such measure is a function of that logarithm. That such a count has to be
-292	23	pending			a logarithm comes down to a theorem of Paul Erdős’s from 1946, on functions of
-292	24	pending			whole numbers that add up over products and never go down, and Tobias Fritz’s
-292	25	pending			paper from chapter eleven uses it. The whole-bit floor on a machine’s settling I
-292	26	pending			haven’t found in print.
-292	27	pending			21.12 At the bottom: what I suspect and can’t prove
-292	28	pending			This is underneath the arguments, so read it with the lights on. None of it is shown,
-292	29	pending			and I’m not going to dress it up. It’s why I care, and it’s here, after the arguments
-292	30	pending			and apart from them, so you can check that none of it got into them.
-292	31	pending			Physics has a word for the moment a question closes: measurement. And the
-292	32	pending			people who thought hardest about it keep describing it in this book’s shape. They
-292	33	pending			ran together for me until I put them on one picture. Flip a coin in a crowded room.
-292	34	pending			Before it lands, it could go either way. After, it’s settled, somebody chalks it on a
-292	35	pending			board, and the result gets copied out into the world, the light and the air, so many
-292	36	pending			times that it can’t be taken back and everybody who looks agrees. Five pieces: the
-292	37	pending			question, the landing, the chalk mark, the copies, the agreeing. Each person leans
-292	38	pending			on a different one. Zurek, in chapter nineteen, leans on the copies. Rovelli’s coin, in
-292	39	pending			chapter six, has to hit the ground, so his piece is the landing.
-293	1	pending			21.12 At the bottom: what I suspect and can’t prove   293
-293	2	pending			Niels Bohr, the Danish physicist whose institute in Copenhagen was where quan-
-293	3	pending			tum mechanics got argued into shape, leans on the mark. In a talk at Columbia
-293	4	pending			University’s bicentennial in October 1954, printed in his 1958 book Atomic Physics
-293	5	pending			and Human Knowledge, he said “every atomic phenomenon is closed in the sense
-293	6	pending			that its observation is based on registrations obtained by means of suitable amplifi-
-293	7	pending			cation devices with irreversible functioning such as, for example, permanent marks
-293	8	pending			on a photographic plate.” A door that swings one way. I first found that line quoted
-293	9	pending			in a 2026 paper by Mauro Dorato and Jan Faye, and their quotation runs on into a
-293	10	pending			clause about water drops forming in a cloud chamber that isn’t on Bohr’s page. The
-293	11	pending			page is worth reading yourself.
-293	12	pending			John Wheeler, the Princeton physicist who made the name “black hole” stick,
-293	13	pending			went further in a 1989 talk in Tokyo and leaned on the question: “every it,” he said,
-293	14	pending			“every particle, every field of force, even the spacetime continuum itself,” gets “its
-293	15	pending			function, its meaning, its very existence” from “the apparatus-elicited answers to
-293	16	pending			yes or no questions, binary choices, bits.” He boiled it down to “it from bit.” In
-293	17	pending			his picture, the coin has no face until something asks and something writes the
-293	18	pending			answer down. And Peirce, from chapter nine, long before any of them, leans on the
-293	19	pending			agreeing. The settling worth trusting is the kind that has to answer to everybody.
-293	20	pending			Laid out like that, they pair up. Bohr and Rovelli lean on a step that only goes one
-293	21	pending			way, in the plate and in the coin. Zurek and Peirce lean on many onlookers who
-293	22	pending			agree, one with light and one with people.
-293	23	pending			THE QUESTION       THE LANDING         THE CHALK MARK          THE COPIES        THE AGREEING
-293	24	pending			Wheeler              Rovelli               Bohr               Zurek                Peirce
-293	25	pending			a step that only goes one way             many onlookers who agree
-293	26	pending			A coin flipped in a crowded room, in five pieces, and under each piece the name of whoever leans on it.
-293	27	pending			Rovelli and Bohr lean on a step that only goes one way, Zurek and Peirce on many onlookers who agree.
-293	28	pending			Lay that next to everything in this book and the parts line up: a check that could
-293	29	pending			have come out either way, a result that’s now settled, a cost paid in forgetting or
-293	30	pending			in fresh states, a record that stays. I suspect that isn’t a coincidence. I suspect
-293	31	pending			the event this book prices on a machine is the same kind of event physics calls a
-293	32	pending			measurement, turning up in a different place. The forgetting is my step. Bohr only
-293	33	pending			says irreversible, and getting from a record that stays to a merge or to fresh states
-293	34	pending			is chapter two’s counting. The suspicion breaks at Zurek, for the reason chapter
-294	1	pending			294   21 Keeping without the heat
-294	2	pending			nineteen gave. Copying onto fresh light merges nothing and uses up fresh states,
-294	3	pending			which is chapter six’s look that owes no floor. So physics’ own word lands on both
-294	4	pending			sides of the line: the chalk on the paying side, the copies on the borrowing side. The
-294	5	pending			landing I’d put with the chalk, and when chapter six pushed on Rovelli’s paper it
-294	6	pending			slid toward the borrowing side, the side of finding out. So two pieces already stick
-294	7	pending			out, and I’ll leave them sticking out. That’s as far as I’ll take it, a suspicion.
-294	8	pending			John Bell asks for precision in those words. He was the Northern Irish physicist
-294	9	pending			at CERN, and in 1990 he wrote a short, furious essay called “Against ‘measurement’,”
-294	10	pending			with a list of words he said have no place in a physics that wants to be precise. On the
-294	11	pending			list: system, apparatus, environment, irreversible, information, and measurement,
-294	12	pending			which he called the worst of all. I used half of them in the last few paragraphs. To
-294	13	pending			turn the suspicion into a physical claim, each of those words would need a stated
-294	14	pending			meaning and a tie to the device.
-294	15	pending			That’s the whole of it: what’s counted, what’s assumed, what’s chosen, one guess,
-294	16	pending			and one suspicion kept apart. Chapter twenty-three lays those out side by side. First
-294	17	pending			there’s one more thing to count, and it’s the one a programmer would ask about:
-294	18	pending			what a merge is worth in time and in room over a whole run.
-295	1	pending			CHAPTER 22
-295	2	pending			Time, space and the toll
-295	3	pending			Keep one answer long enough to do the next step. Easy. Now try it with only two
-295	4	pending			places to put things, and a thousand steps to do. When both places are full, which
-295	5	pending			answer are you going to pick up?
-295	6	pending			A penny is an answer you still have. Take it off the strip and you have a place to
-295	7	pending			work again. Sometimes you can get it back from what you kept. Sometimes you just
-295	8	pending			threw it away. Play the two moves with a penny in your hand and you can feel why
-295	9	pending			they’re different.
-295	10	pending			Keep a mark on the paper for each time you have to throw an answer away.
-295	11	pending			Earlier we marked the move that made a record stay. Here a mark can go down for
-295	12	pending			a piece of scratch work nobody will ever look at again. On a finite machine, take
-295	13	pending			the instruction that brings the record up and try it from every state. Somewhere
-295	14	pending			two starts share a landing. They can meet away from the place where you saw the
-295	15	pending			record rise. Plenty of merges happen while you’re just clearing the desk.
-295	16	pending			22.1 Pennies on a strip
-295	17	pending			Draw a strip of squares and number them 0, 1, 2, 3 and on. Square 0 is the input: it
-295	18	pending			holds a penny that never moves and never counts. The other squares are the steps of
-295	19	pending			a computation in which each step needs the one before it, the way the thousandth
-295	20	pending			link of a hash chain needs the nine hundred and ninety-ninth. A penny on a square
-295	21	pending			means that step’s answer is in a register, held. You have S pennies. Here are the
-295	22	pending			moves, one tick each.
-295	23	pending			You may put a penny on square k only while square k minus 1 holds one. That’s
-295	24	pending			the computation: you can’t take a step until the step before it is in hand.
-295	25	pending			You may take the penny off square k for nothing while square k minus 1 holds one.
-295	26	pending			That’s Bennett’s move from chapter two: with the step before it still in hand, you
-295	27	pending			can run the step backwards and uncompute the answer, and nothing is forgotten.
-295	28	pending			Or you may lift the penny off square k with nothing on square k minus 1. You’ve
-295	29	pending			freed a slot. Could you get that answer again? Yes, by working back up from an
-295	30	pending			earlier square. Right now the answer just to its left is missing, so you can’t undo this
-295	31	pending			295
-296	1	pending			296   22 Time, space and the toll
-296	2	pending			step cleanly. That’s a merge, and you put down one tally mark. The marks are the
-296	3	pending			toll of the run, counted the way the top of this chapter said: one for every merge.
-296	4	pending			lift it with nothing on 3: one mark
-296	5	pending			|                  8 goes on: 7 is there
-296	6	pending			T H E I N P U T , A LWAY S T H E R E
-296	7	pending			···
-296	8	pending			0           1          2            3   4       5         6         7         8        9
-296	9	pending			7 comes off for nothing: 6 is beside it
-296	10	pending			Which penny can you pick up free, 4 or 7? Look immediately to its left. Square 6 holds a penny. Square 3 is
-296	11	pending			empty. Removing 4 costs a mark.
-296	12	pending			Think back to the question we asked of Turing’s card. It said how to do the work.
-296	13	pending			Where did it say what to charge for rubbing something out along the way? Try the
-296	14	pending			strip that way first. Keep track of how many pennies you need and how many ticks
-296	15	pending			you take. Leave the column for erasing off the bill. That’s what I’ll call the Turing
-296	16	pending			version of this game. Lift a penny without its neighbor if you need to: two pennies
-296	17	pending			walk a million squares at two ticks and one mark a square, and the marks aren’t on
-296	18	pending			its bill. Bennett’s machine can take a penny off only while its left neighbor stands:
-296	19	pending			zero marks, and as we’ll see it hits a wall. The Thiele machine is the middle, and
-296	20	pending			it’s the only one of the three that writes the marks down. These are three ways of
-296	21	pending			keeping the bill for this strip. A tick here moves one penny. It can stand for many
-296	22	pending			instructions on an actual tape. The game itself isn’t mine. Charles Bennett described
-296	23	pending			checkpoints coming and going as pebbles on a line in 1989, and Ming Li, John
-296	24	pending			Tromp and Paul Vitányi made it exactly this game in 1998, with the fixed pebble on
-296	25	pending			square 0 and the rule that a pebble goes on or comes off only beside a pebble to its
-296	26	pending			left. What they did with the lift I’ll come to. What follows is what the lift buys.
-296	27	pending			One thing the game takes for granted, and I’d rather say it now than have you
-296	28	pending			find it. A penny is a whole answer in a register of its own, and the step that made
-296	29	pending			it can’t be run backward from the answer alone. A machine isn’t held to either.
-296	30	pending			Everything from here to the section on what a machine can do that a penny can’t is
-296	31	pending			the law of the game as it’s just been laid down. That section says how far a machine
-296	32	pending			gets past it.
+287	25	retain	The heading asks what conclusions the box can support.		21.10 What you’re entitled to
+287	26	revise	Earned the right starts a recital where a reader could draw something.	Put down one instruction and the NO and YES cards.	Let me total it up: what you’ve earned the right to conclude, and where there’s still
+287	27	revise	The way out is too vague to test yet.	Ask whether today's run can revisit a place.	a way out.
+287	28	retain	One next state per state is the essential fixed instruction.		You’ve earned this, with nothing but one next state for every state. On any
+287	29	retain	The first result covers an infinite supply of places too.		machine run by one rule, finite or endless, a run that raises a reading and keeps it
+287	30	revise	The disjunction merits its short proof in this recap.	Trace the first entry into the repeating YES loop.	up either merges two of its own states or never repeats one.
+287	31	retain	Finiteness starts a second argument about all possible cards.		You’ve earned this. On a finite machine, a move that raises a reading either
+287	32	retain	An instruction may erase a distinction or lower a reading elsewhere.		forgets something or takes a reading down somewhere else. That’s chapter three’s
+287	33	retain	Merge or take back is the name for that finite choice.		merge or take back.
+287	34	retain	Global persistence keeps all old YES cards inside the same set.		You’ve earned this. On a finite machine where a reading, once up, stays up,
+287	35	retain	Counting all entrants permits a stronger shortage than just one collision.		raising it makes two arrows meet, and if it raises several no-states at once, the
+288	1	retain	The chapter heading does not interrupt a figure.		288   21 Keeping without the heat
+288	2	revise	That many fewer has no count held still on this side of the turn.	Spread out k newcomers beside all existing YES cards.	yes-states together with the newcomers land on that many fewer places than there
+288	3	retain	The count cannot identify each newcomer as sharing.		are of them. That doesn’t say each newcomer shares.
+288	4	revise	The toll follows only if charged refers to the instruction applied in the raise.	Write a price on every instruction whose arrows meet.	And you’ve earned this. If two arrows meeting is charged, the toll follows, and if
+288	5	retain	Per-halving charging is a second, stronger price rule.		it’s charged per halving, the size of the toll follows too. That’s chapter three’s rule,
+288	6	revise	Derived lumps stipulated prices and the derived counting implication together.	Separate writing down a price rule from inferring its consequence.	derived, with every assumption named.
+288	7	retain	The Chapter 0 lossless premise is explicitly granted.		And if you grant chapter zero’s world, where nothing is ever lost, you’ve earned
+288	8	retain	Room can be counted independently of anyone setting a price.		one more. What has to give then has a size, whether anyone charges for it or not.
+288	9	revise	Biggest pile times each way the outside could be needs an actual trial.	Put red and blue tickets beside four cards.	Take a move’s biggest pile, and pair each state in it with each way the outside could
+288	10	retain	The output card is the same in all eight preparations.		be. The machine lands on one state in every pairing, so, with nothing lost, the
+288	11	retain	Each distinct start then needs a distinct outside finish.		outside has to land somewhere different in each. It needs as many times its old
+288	12	revise	Times its old room needs finite counts for a claim about added digits.	State that the old ticket stock is finite.	room as the pile has states, so a pile of four needs four times the room, two binary
+288	13	retain	Within-pile numbering provides the matching construction.		digits. Numbering the states in each pile, and writing the number outside beside
+288	14	retain	The old ticket survives beside the number.		whatever was there, is enough. So a move that has to work whatever the outside
+288	15	revise	Rounded halvings of the biggest pile sounds like rounding a group of cards.	Double the available labels until the biggest pile fits.	holds needs exactly the halvings of its biggest pile, rounded up to whole binary
+288	16	retain	Credit belongs to the two people who counted reversible-circuit outputs.		digits, in room outside the machine. That’s the count chapter three credits to Dmitri
+288	17	retain	Maslov and Dueck's names stay with the particular count they made.		Maslov and Gerhard Dueck.
+288	18	revise	Repeated unearned address postpones the physical example.	Bring the thermometer back and prepare the memory.	Now what you haven’t earned, so you don’t assume it. You haven’t earned that
+288	19	revise	Forgetting costs anything in the world exceeds the proved heat claim.	State the bound for uncertainty removed under the thermal setup.	forgetting costs anything in the world; that’s Landauer, measured for beads and
+288	20	retain	The device and its preparation determine whether the physics applies.		argued over in general, and, said of any one device, it’s an assumption with a name.
+288	21	revise	Asks no heat of a known run may be read as predicts no dissipation.	A dreadful known-bit reset may still warm your hands.	Even granting it, it asks no heat of a run whose state is known, so what the physics
+288	22	revise	Floor on a device needs the averaging distribution.	State average bath heat given the prepared memory.	forces is a floor on a device that has to work whatever it’s holding.
+288	23	retain	The preceding chapter supplied the heat calculation under assumptions.		The last chapter showed where that floor comes from, and it took three things.
+288	24	retain	Preserving the even spread suffices in place of exact losslessness.		One is that nothing is lost, or at least that the even spread is kept. Another is that
+288	25	revise	Heat bath above zero needs its equilibrium preparation and temperature scale.	Say thermal equilibrium above absolute zero.	the memory sits in a heat bath above zero. The third is that the bath starts knowing
+288	26	retain	Initial independence applies to the bath and memory, and driver vs both jointly.		nothing about it, with whatever runs the step apart from the two together and back
+288	27	revise	Back where it began omits the requirement for all allowed inputs.	Require the driver to return for every input.	where it began. Grant those and the heat follows. None of the three is earned here.
+288	28	retain	The universal claim about nature is a separately identified thesis.		And whether room has to give at all rests on a thesis that chapter twenty-three states.
+288	29	retain	The exact room calculation uses lossless distinguishability from Chapter 0.		How much room rests on chapter zero’s world, where nothing is ever lost. Both are
+288	30	revise	Earned and granted retell the distinction as a judgment of the reader.	Leave the assumption where the tickets enter.	granted here, not earned.
+288	31	revise	This kind of machine doesn't specify what to try.	Put a two-digit counter inside the box.	You haven’t earned that any machine you’d want to build is of this kind, either,
+288	32	retain	Putting an unbounded exact running total inside changes the state space.		and there are two easy ways to miss. A machine that keeps its running total inside
+288	33	retain	Endlessly many possible readings preclude a finite whole machine.		its own state, as a number with no ceiling, has endlessly many states, so the finite
+288	34	retain	Putting on a ceiling changes the question to what happens on overflow.		argument fails for it as a whole. Could you patch that with a ceiling? No. In
+288	35	retain	A counter that stops at its top has a repeat visible reading.		finite memory a total that only climbs either stops at its top, and then two different
+288	36	revise	Repeated histories displaying the same top value do not alone imply a collision of whole states.	Compare 99 and 100 presses then inspect the rest of the box.	histories leave the same top value, which is a merge, or it rolls over to zero, and
+288	37	retain	Rollover breaks monotonicity of the displayed total.		then it doesn’t only climb. So any running total a finite machine keeps for itself is
+288	38	revise	Honest up to its width sounds like a fault in the counter.	Give the reader an actual 99 to 00 rollover.	honest up to its width and no further. And a machine whose price list charges the
+288	39	retain	An instruction can be free even if a different raise always pays.		raise but lets some other step merge two states for free raises its box honestly and
+288	40	retain	Pricing some record changes does not charge every instruction that forgets.		still doesn’t charge for forgetting in general. Either one puts a machine outside these
+288	41	revise	Outside these arguments leaves both missing assumptions unspecified.	Name boundedness at the counter and the price rule at the free reset.	arguments as they stand, though a finite piece of it can still sit inside.
+289	1	retain	The running head places the example within the recap.		21.10 What you’re entitled to   289
+289	2	revise	Smallest finite piece I could build reads like an unexplained minimality result.	Invite the reader to inspect this particular complete price list.	The smallest finite piece I could build where every condition can be seen to hold
+289	3	retain	Four slots times two flag values makes eight states.		is this. It has four slots and one flag, so eight states, and three kinds of move. Stamp
+289	4	revise	Jump's description does not say what happens to the flag.	Preserve the flag when going to the chosen slot.	sets the flag and goes to the next slot, cost one. Jump goes to a chosen slot, cost two.
+289	5	retain	Next costs zero and advances to a unique slot.		Next goes to the next slot, cost zero. Check it with me; it’s small enough that nobody
+289	6	retain	Finiteness and permanence can both be seen on the drawing.		needs a machine for it, me included. It’s finite, and the flag never comes down
+289	7	retain	Next has a unique inverse for each destination.		on any move. Next forgets nothing, since every state lands somewhere different.
+289	8	retain	Two old flag values at the same slot reach one Stamp landing.		Stamp lands at most two states together, a flag up and a flag down from the same
+289	9	retain	Each four-way Jump landing is for a single fixed flag.		slot, so one halving, and it costs one. Jump lands all four slots with the same flag
+289	10	retain	The three examples realize the three stated prices.		together, two halvings, and it costs two. So every move’s price is exactly the number
+289	11	retain	The largest set of indistinguishable starts determines the number of extra digits.		of halvings in its biggest pile. And in a world where nothing is ever lost, the room
+289	12	retain	The construction has to keep whatever the outside already held.		each move has to find outside the machine, to work whatever the outside holds,
+289	13	retain	The digits are one for Stamp, two for Jump, zero for Next.		comes to exactly its price in binary digits, one for stamp, two for jump and none for
+289	14	retain	Next is the no-extra-room case.		next.
+289	15	retain	Three panel names identify the instruction in use; Jump fixes slot two.		NEXT                              S TA M P           J U M P, H E R E T O T H E S E C O N D S L O T
+289	16	retain	One is the slot at the top of the ring.		1
+289	17	retain	The external flag-up label points to the shaded ring.		flag up
+289	18	retain	Flag and down form a single label at the center.		flag
+289	19	retain	Four and two mark left and right; Next advances clockwise.		4                              2
+289	20	retain	Down identifies the open inner dots.		down
+289	21	retain	Three labels the lower slot in the first panel.		3
+289	22	retain	Prices zero, one and two are aligned with their own instructions.		cost zero                       cost one                             cost two
+289	23	retain	The three panel summaries compare preimage sizes.		every state lands              two land together:                  four land together:
+289	24	retain	The two halving labels match piles of two and four.		somewhere different                 one halving                         two halvings
+289	25	retain	The caption distinguishes outer and inner copies of the same four slots.		Four slots and one flag, eight states. The outer ring is the four slots with the flag up, the inner ring the same
+289	26	revise	Number of halvings in a pile needs a readable caption action.	Ask how many starts lead to slot two up under the three instructions.	slots with it down. Each move’s price is the number of halvings in its biggest pile.
+289	27	revise	Earned anything about meaning misses the simple test the claim needs.	Ask which move checked the list.	And you haven’t earned anything about what the flag means. Chapter two’s
+289	28	revise	Cost is for raising a flag is too narrow here: Jump costs two without raising it.	Keep the three actual instruction prices and separately ask what the flag means.	chairs don’t know what they’re counting. The cost is for raising a flag that stays up.
+289	29	retain	Standing behind a checked fact is an additional evidential question.		Whether raising it ever amounts to standing behind a real fact was the subject of
+289	30	retain	Chapters 8 through 12 locate the earlier checks.		chapters eight through twelve.
+289	31	revise	The reader needn't be told what is supposed to nag.	Ask why I chose a flag that stays up.	One more thing, because it should nag at you. “Permanent” was chosen, by me.
+289	32	retain	The finite merge-or-take-back result motivates that choice.		Why should a flag stay up? Merge or take back is the start of an answer. On a finite
+289	33	revise	A flag that goes up for nothing needs the price rule on the instruction.	Specify a finite box charging every merging instruction.	machine that charges for every merge, a flag that goes up for nothing is a flag the
+289	34	retain	Silent retraction would defeat the durability sought in a record.		same move takes down somewhere, and a record that can be silently taken back
+289	35	retain	The clay ball supplies a physical case one can test in imagination.		is exactly what the clay ball, the write-once disk and the hash chain were all built
+289	36	retain	Durability is one of the author's five chosen jobs.		against. That’s durability, one of chapter four’s five jobs, and it’s the one I chose.
+290	1	retain	The chapter head resumes the physical limit discussion.		290   21 Keeping without the heat
+290	2	retain	Permanent is an idealization that requires an explicit time horizon.		And “permanent” is an idealization. Put a closed, finite machine on a single rule
+290	3	retain	Begin at NO with a finite rule that can be undone.		that never merges two states. Start it on NO. If it ever changes to YES, can it keep
+290	4	retain	Following a finite shuffle brings this very NO back around.		that new record forever? Follow it around its loop. The starting NO comes back.
+290	5	retain	Heat can jostle a device over an energy barrier.		A bit behind an energy barrier, jostled by the heat around it, leaks over it at some
+290	6	revise	Kramers' calculation needs to be distinguished from exact finite recurrence.	Introduce escape from a well and stop that experiment there.	rate, however slow, as Hendrik Kramers worked out in 1940. And a closed finite
+290	7	revise	Like that wrongly treats thermally driven escape as the closed finite shuffle.	Return to the paper cards for Zermelo's recurrence argument.	system like that comes back around, which is Zermelo’s point from chapter two.
+290	8	retain	Global permanence is a condition on all permitted YES starts.		The arguments that start from a flag that stays up need it to stay up on every state
+290	9	retain	Some of those starts may never occur in this trial.		the machine can reach, including states a given run never visits, forever. Weaken
+290	10	retain	A long finite watch cannot establish a rule for all subsequent ticks.		that to “it stays up on the states that actually turn up, for as long as anyone cares,”
+290	11	retain	A lowering arrow elsewhere suffices to evade a forced merge.		and merge or take back says what goes wrong. The move could take the flag down
+290	12	retain	The example may obey the observer's report while violating global persistence.		somewhere the machine could go and never does, and then it isn’t forced to merge
+290	13	retain	The conclusion concerns the one instruction across possible starts.		at all.
+290	14	retain	One instruction iterated forever is the scope of the next result.		One piece of a time-span version I can hand you. Take one move and repeat it
+290	15	retain	From one start the finite trajectory must eventually repeat.		from one start, forever. On a finite machine the states that run passes through are
+290	16	retain	The visited states make a closed forward set for that instruction.		finitely many, so it falls into a loop. If the move forgot nothing on those states, it
+290	17	retain	An injective instruction on that set would permute it.		would just shuffle them, and a shuffle brings every one of them back around, the
+290	18	retain	That would bring back the original NO.		start included, where the flag was down. So if the flag goes up along that run and
+290	19	retain	Eventual YES on the actual run forces a collision if the run is finite in space.		stays up from some point on, the move merges two states the run itself visits. No
+290	20	revise	No permanence anywhere sounds like retracting the eventual YES condition.	Distinguish eventual YES on this run from a rule on all starting cards.	permanence is used anywhere in that.
+290	21	retain	Choice of the next instruction changes which collision can be inferred.		Runs that mix different moves split two ways. If the moves are picked from
+290	22	retain	An external choice need not involve any merging instruction.		outside, in any order, no single move has to merge anything. Take two states, one
+290	23	retain	Two reversible moves on the same flag suffice for the counterexample.		reading no and one reading yes. One move swaps them; the other does nothing.
+290	24	retain	Calling swap just once specifies the complete nonperiodic prefix.		Run the swap once and then the do-nothing move forever: the flag goes up at the
+290	25	retain	Waiting forever accounts for the unbroken YES tail.		first step and stays up for good, and neither move merges anything anywhere. The
+290	26	retain	Swap could lower a YES on a different call.		swap would take the flag down from yes if it ever ran there; on this run it never
+290	27	retain	Meeting of arrows observed in a run and meeting under one named rule differ.		does. The run’s own arrows still meet, though, the way chapter twenty-three counts
+290	28	retain	NO to YES uses swap; YES to YES uses wait.		a run, since no goes to yes and then yes goes to yes.
+290	29	retain	Including the chooser in the whole machine changes the counted states.		Count whatever picks the moves as part of the machine, and with nothing
+290	30	retain	Lossless eventual settlement then needs endlessly many whole places.		merging it’s somewhere new on every tick the flag stays up, endless room again.
+290	31	retain	A controller with a fixed next step restores a one-rule argument.		But if the machine is closed, picking its next move from its own state, the run is
+290	32	retain	A repeating sequence offers a different way to recover a single step.		one map repeated, and the single-move argument applies as it stands. And if the
+290	33	retain	One phrase means the list of moves repeated in the same order.		moves come in a pattern that repeats, one phrase played over and over, treat the
+290	34	revise	The start of each playing needn't be the tick at which NO occurred.	Start at that beat and rotate the phrase to return to the same beat.	whole phrase as one move at the states where each playing of it begins, as long as
+290	35	retain	Seeing NO after repetition begins is necessary; the swap-once example tests it.		the flag was down somewhere after the repeating started. It merges two of those,
+290	36	retain	Tracing two phrase-start trajectories to their first common place identifies one merging instruction.		and the first move where their paths meet merges two states the run visits.
+290	37	retain	Heading introduces the comparison to a physical law.		21.11 The shape of the second law
+290	38	revise	Which two drawings is unclear when only one is in the middle of the figure.	Cover the right column and inspect the four dots beneath 1.	Here’s a comparison. It puts two drawings side by side and points at the parts that
+290	39	revise	Promising labels for paragraphs duplicates what the experiment can show.	Uncover the comparison after reading the model.	line up, and every paragraph says which kind it is.
+291	1	retain	Running head keeps the comparison's name above the figure.		21.11 The shape of the second law   291
+291	2	revise	Every state gives a picture needs a specific output the reader can see.	Ask what I can know from the visible 1.	Shown, and only about the model. A window groups states: every state gives one
+291	3	retain	States with the same window picture make one pile.		picture, and the states that give the same picture form that picture’s pile. A physicist
+291	4	retain	Microstates and macrostate are introduced together as physical descriptions.		calls the picture a macrostate and the states under it its microstates; the word is
+291	5	revise	Same drawing skips what happens in an actual physical observation.	Compare a room thermometer that hides the many motions of molecules.	different and the drawing is the same.
+291	6	retain	The Thiele record's permanence is a design condition.		Shown, and only about the model. A Thiele machine’s record never falls; that’s
+291	7	retain	Every climb incurs at least one unit under the toll.		in the definition. And it never climbs for free: the toll charges every climb, and the
+291	8	retain	Nonnegative charges make the running bill monotone.		running total of the charges never goes down either. So along every run of a Thiele
+291	9	retain	The two drawn quantities are the record and what has been paid.		machine two quantities only climb, the record and the running total, and the first
+291	10	retain	If the record climbs, the bill must rise, though the converse is not required.		can’t move without the second moving too.
+291	11	revise	Keeping something by itself includes idle YES and so may require no change.	Consider the move newly sending NO to a closed YES set.	Shown, and only about the model. Keeping something costs room or a merge.
+291	12	revise	Rises by a merge can incorrectly place the meeting on that new arrow.	Say two starts land together somewhere.	On finitely many states a reading that rises and stays rises by a merge, and when
+291	13	revise	A run squeezes out bits needs to specify which uncertainty and instructions.	Track an initial spread through the same list of moves.	each unit of price pays for one halving, the bits a run squeezes out are bounded by
+291	14	retain	An even-spread-preserving finite transition cannot add positive inflow to a closed YES set.		what it paid. A noisy step that keeps the even spread can’t raise a reading that stays.
+291	15	retain	The physical comparison is Devon's guess.		A guess, not shown. Put those beside the second law of thermodynamics and the
+291	16	retain	Different microstates can give the same macroscopic description.		shapes line up: a coarse description, the many fine states under each coarse one, a
+291	17	revise	The rule that a one-way change has a price sounds like a general physical postulate.	Leave the physical price as a question in the figure.	quantity that only goes one way, and a rule that the one-way change has a price. My
+291	18	retain	The author suspects there is more than a visual resemblance.		guess is that this isn’t a coincidence, and that the second law, read as a statement
+291	19	retain	Keep the proposed reading of the physical law as a personal interpretation.		about what a coarse description can keep, is the toll seen from the physics side.
+291	20	retain	Temperature and energy are absent from a bare map of playing cards.		I can’t prove that. The model has no temperature, no energy and no probability
+291	21	retain	Landauer requires additional physical assumptions.		unless an argument puts one in. The bridge from a lost bit to heat is Landauer’s.
+291	22	revise	The second heading presents the whole right column as the law itself.	Head it the comparison.	THE MODEL                                                           T H E S E C O N D L AW
+291	23	retain	The left column names the window and the right gives the coarse description.		the picture a                                                        a coarse description:
+291	24	retain	Zero, one and two label the three central output cards.		window gives            0              1                2            a macrostate
+291	25	retain	The individual dots are candidate states under a single picture.		its pile: the states                                                      the fine states
+291	26	retain	Microstates gives the physical name beside those dots.		that give that picture                                                       under it: its microstates
+291	27	revise	Something that only goes one way leaves the physical quantity unidentified.	Label the comparison entropy of an isolated system.	the record,                                                        a quantity that only
+291	28	retain	Lower stair line illustrates why the formal record cannot decrease.		which never falls                                                       goes one way
+291	29	revise	Right-hand price on the one-way change asserts what the text calls a guess.	Print a physical price as a question.	the running total:                                                        a price on the
+291	30	retain	Tallies accumulate at each stair in the center.		every climb is charged                                                        one-way change
+291	31	revise	General caption does not tell a first-time reader where to begin.	Cover the comparison and count the four dots under 1.	The model’s drawing in the middle, its own words on the left, and on the right the shapes that line up with
+291	32	retain	The tentative relationship belongs to the author and stays visibly separate.		it on the second law’s side. That they’re the same drawing is a guess.
+291	33	revise	A corner of a guess is an unpromising start for a provable counting problem.	Put eight numbered cards on the table.	Shown, for one corner of that guess. Take a world where nothing is ever lost,
+291	34	retain	The ruler must use only the two counts.		and a reading of how settled a part is that goes by two counts alone, how many
+291	35	retain	Total and still-possible counts are both needed.		states the part has and how many of them are still possible. Ask that nothing free
+291	36	revise	Something nobody knows anything about needs a precisely unrestricted independent part.	Add an unknown pack with all possible cards allowed.	ever raise it, where free means reshuffling the states, bringing in something nobody
+292	1	retain	Running head sits over the second half of the ruler argument.		292   21 Keeping without the heat
+292	2	revise	No longer looking at a part needs a concrete picture of projection.	Cover up the columns and keep the row.	knows anything about, or no longer looking at a part. Ask that two parts side by
+292	3	retain	Adding readings is a requirement for independent products.		side read as the sum. Then the reading is fixed up to the unit you count in. It’s the
+292	4	revise	Halvings between two counts states the answer without the actual uniqueness argument.	Derive the logarithm by comparing packs of three with doubled packs.	halvings between the two counts.
+292	5	retain	Boltzmann's equal-weight counting connects the logarithm to entropy.		The logarithm of how many ways are still possible is how Boltzmann counted
+292	6	retain	The ruler measures the deficit relative to full uncertainty.		entropy, so this reading is how far that count sits below full. And in that world,
+292	7	revise	Fully settled bits from elsewhere does not say how to prepare them.	Give the helper bits known starting zeros.	taking a part from some number of possible states down to fewer takes fully settled
+292	8	retain	The ratio of possible counts determines the required number.		bits from somewhere else, as many as the halvings between the two numbers,
+292	9	retain	A whole number of extra bits forces rounding any positive requirement up.		rounded up to a whole bit. That’s at least one however thin the squeeze, and steps
+292	10	revise	Do it for exactly that many needs an actual lossless extension.	Assign all five starts unique slots, then match both complements.	that lose nothing do it for exactly that many. It counts the states still possible, so a
+292	11	retain	The charge for a posted instruction can exceed the uncertainty removed on a known state.		part whose state is already known takes nothing to settle, where the toll charges the
+292	12	retain	The charge may apply even when this particular input is fully known.		move whatever it’s handed.
+292	13	retain	No thermal conclusion follows from counting allowed cards.		And it doesn’t make the guess true. It takes for granted that the reading goes by
+292	14	retain	Counts alone and global preservation both enter the theorem.		the two counts alone, and that the world loses nothing, which is the assumption
+292	15	retain	The heat bridge has its own conditions.		chapter zero stands on. The step from a settled bit to heat is still Landauer’s.
+292	16	retain	Pairing independent two-way choices motivates the unit.		Try counting two switches, each of which can point left or right. On their own
+292	17	retain	Two independent two-way switches give four joint states.		they give you two choices apiece. Together they give you four. If you want the bills
+292	18	retain	The additive ruler makes the reading of the joint known pair twice that of one known switch.		to add, two choices should cost one bit and four choices two bits. The logarithm
+292	19	retain	Logarithms count the doubling units in a pack.		does that: it counts doublings. Austin Hulse, Benjamin Schumacher and Michael
+292	20	retain	Hulse, Schumacher and Westmoreland get credit for uniqueness under axioms.		Westmoreland worked out which rules make that measure unique up to a choice
+292	21	retain	Scalings correspond to choices of unit, including a trivial zero scale unless excluded.		of unit, and Gilad Gour and four coauthors show that for chances spread evenly
+292	22	retain	Gour's work concerns the measures in its own model.		every such measure is a function of that logarithm. That such a count has to be
+292	23	retain	Erdős's 1946 result identifies the ordinary integer function involved.		a logarithm comes down to a theorem of Paul Erdős’s from 1946, on functions of
+292	24	retain	Monotonicity is as important as additivity on products.		whole numbers that add up over products and never go down, and Tobias Fritz’s
+292	25	retain	Fritz's use of the theorem has an earlier place in the book.		paper from chapter eleven uses it. The whole-bit floor on a machine’s settling I
+292	26	retain	The novelty claim is limited to what the author has found in print.		haven’t found in print.
+292	27	retain	The title clearly identifies a personal suspicion.		21.12 At the bottom: what I suspect and can’t prove
+292	28	retain	Read it with the lights on fits this return to the motive behind the work.		This is underneath the arguments, so read it with the lights on. None of it is shown,
+292	29	retain	Devon's reason for caring belongs on the page with the experiment.		and I’m not going to dress it up. It’s why I care, and it’s here, after the arguments
+292	30	revise	The reason the suspicion stays separate is better demonstrated with the toss.	Go from landing to chalk, copying and wiping the board.	and apart from them, so you can check that none of it got into them.
+292	31	revise	Measurement as a universal synonym for closing a question overstates the proposed link.	Start with a toss and trace actions people compare to a measurement.	Physics has a word for the moment a question closes: measurement. And the
+292	32	revise	The people who thought hardest makes an unnecessary ranking.	Recall the different things Devon kept running together.	people who thought hardest about it keep describing it in this book’s shape. They
+292	33	retain	One coin in a busy room provides a common experiment.		ran together for me until I put them on one picture. Flip a coin in a crowded room.
+292	34	retain	The result can be chalked up after it lands.		Before it lands, it could go either way. After, it’s settled, somebody chalks it on a
+292	35	retain	Several people or pieces of light can retain a result.		board, and the result gets copied out into the world, the light and the air, so many
+292	36	revise	Many copies cannot guarantee that the result can never be taken back.	Wipe the board and ask who still knows what it said.	times that it can’t be taken back and everybody who looks agrees. Five pieces: the
+292	37	retain	The five stages are specific enough to trace across the picture.		question, the landing, the chalk mark, the copies, the agreeing. Each person leans
+292	38	revise	Bare surnames and chapter numbers don't recall what each person considered.	Reintroduce Zurek's light and Rovelli's coin by their different observations.	on a different one. Zurek, in chapter nineteen, leans on the copies. Rovelli’s coin, in
+292	39	retain	Rovelli's unpredictable outcome needs to settle long enough to read.		chapter six, has to hit the ground, so his piece is the landing.
+293	1	retain	Section running head keeps the reader aware of the status of the comparison.		21.12 At the bottom: what I suspect and can’t prove   293
+293	2	retain	Bohr enters through his role in the Copenhagen work.		Niels Bohr, the Danish physicist whose institute in Copenhagen was where quan-
+293	3	retain	He emphasizes a permanent registration, the mark in our picture.		tum mechanics got argued into shape, leans on the mark. In a talk at Columbia
+293	4	retain	1954 talk and 1958 book identify the quoted passage.		University’s bicentennial in October 1954, printed in his 1958 book Atomic Physics
+293	5	retain	The opening of Bohr's quotation is retained verbatim.		and Human Knowledge, he said “every atomic phenomenon is closed in the sense
+293	6	retain	Registration and amplification are part of the historical quotation.		that its observation is based on registrations obtained by means of suitable amplifi-
+293	7	retain	Irreversible functioning is Bohr's own terminology here.		cation devices with irreversible functioning such as, for example, permanent marks
+293	8	revise	The photographic plate deserves an operation before the door metaphor.	End the exposure, carry the developed record away and show it.	on a photographic plate.” A door that swings one way. I first found that line quoted
+293	9	retain	The source through which the author first encountered the passage stays credited.		in a 2026 paper by Mauro Dorato and Jan Faye, and their quotation runs on into a
+293	10	retain	The cloud-chamber wording distinguishes the secondary quotation.		clause about water drops forming in a cloud chamber that isn’t on Bohr’s page. The
+293	11	retain	Devon's invitation to read Bohr follows the reason the wording matters.		page is worth reading yourself.
+293	12	retain	Wheeler enters by a familiar name he helped popularize.		John Wheeler, the Princeton physicist who made the name “black hole” stick,
+293	13	retain	The Tokyo talk and its focus on questions precede the quotation.		went further in a 1989 talk in Tokyo and leaned on the question: “every it,” he said,
+293	14	retain	The range of things Wheeler discusses matters to his very broad claim.		“every particle, every field of force, even the spacetime continuum itself,” gets “its
+293	15	retain	Apparatus-elicited is part of Wheeler's quoted account of meaning.		function, its meaning, its very existence” from “the apparatus-elicited answers to
+293	16	retain	His short phrase it from bit follows the explanatory quotation.		yes or no questions, binary choices, bits.” He boiled it down to “it from bit.” In
+293	17	revise	The coin has no face presents an illustration as Wheeler's literal claim about a tossed coin.	Put Wheeler beside the question as the author's choice.	his picture, the coin has no face until something asks and something writes the
+293	18	retain	Peirce provides an inquiry-based example of people comparing findings.		answer down. And Peirce, from chapter nine, long before any of them, leans on the
+293	19	revise	Answer to everybody can sound like settling things by a vote.	Use somebody else's ability to try the check.	agreeing. The settling worth trusting is the kind that has to answer to everybody.
+293	20	revise	The first pairing attributes a single account of irreversibility to distinct writers.	Identify these brackets as the author's proposed comparisons.	Laid out like that, they pair up. Bohr and Rovelli lean on a step that only goes one
+293	21	retain	Plate and coin are distinct places to look for stabilization.		way, in the plate and in the coin. Zurek and Peirce lean on many onlookers who
+293	22	retain	Radiation carrying records and independent human checks are separate examples.		agree, one with light and one with people.
+293	23	retain	Question, landing, mark, copies and agreement label the panels in order.		THE QUESTION       THE LANDING         THE CHALK MARK          THE COPIES        THE AGREEING
+293	24	retain	The five surnames align with the five interpreted stages.		Wheeler              Rovelli               Bohr               Zurek                Peirce
+293	25	revise	Only goes one way assumes a tossed coin has the durability of registration.	Ask about a readable result and more than one witness.	a step that only goes one way             many onlookers who agree
+293	26	retain	The caption follows one toss across all five pictured actions.		A coin flipped in a crowded room, in five pieces, and under each piece the name of whoever leans on it.
+293	27	revise	The caption endorses the pairings too strongly.	Ask which result could be carried away and which could be tossed again.	Rovelli and Bohr lean on a step that only goes one way, Zurek and Peirce on many onlookers who agree.
+293	28	retain	The comparison begins from a question with two possible outcomes.		Lay that next to everything in this book and the parts line up: a check that could
+293	29	retain	The model distinguishes forgetting from supplying new states.		have come out either way, a result that’s now settled, a cost paid in forgetting or
+293	30	retain	Devon's suspicion is his own claim about the relation.		in fresh states, a record that stays. I suspect that isn’t a coincidence. I suspect
+293	31	retain	Making an answer stay is what this book prices.		the event this book prices on a machine is the same kind of event physics calls a
+293	32	retain	Bohr's account of registration is compared with the machine's event.		measurement, turning up in a different place. The forgetting is my step. Bohr only
+293	33	retain	Bohr does not derive a price rule in the quoted sentence.		says irreversible, and getting from a record that stays to a merge or to fresh states
+293	34	retain	Merge or fresh states follows from the book's earlier assumptions.		is chapter two’s counting. The suspicion breaks at Zurek, for the reason chapter
+294	1	retain	Final chapter-page heading leaves room for the conclusion.		294   21 Keeping without the heat
+294	2	retain	A fresh piece of light can keep heads and tails distinct.		nineteen gave. Copying onto fresh light merges nothing and uses up fresh states,
+294	3	retain	Looking need not imply a positive heat floor.		which is chapter six’s look that owes no floor. So physics’ own word lands on both
+294	4	revise	Putting chalk on the paying side assumes a particular physical implementation.	Treat chalk as a candidate and ask whether any two whole starts merged.	sides of the line: the chalk on the paying side, the copies on the borrowing side. The
+294	5	retain	The landing initially appealed to the author as a settled result.		landing I’d put with the chalk, and when chapter six pushed on Rovelli’s paper it
+294	6	retain	Rovelli's coin can be read for a while and tossed again.		slid toward the borrowing side, the side of finding out. So two pieces already stick
+294	7	retain	Leave the pieces sticking out preserves the author's candid uncertainty.		out, and I’ll leave them sticking out. That’s as far as I’ll take it, a suspicion.
+294	8	retain	Bell is introduced as a critic who asked for precision.		John Bell asks for precision in those words. He was the Northern Irish physicist
+294	9	revise	An unexplained acronym hides the setting of Bell's work.	Identify CERN as the particle-physics laboratory near Geneva.	at CERN, and in 1990 he wrote a short, furious essay called “Against ‘measurement’,”
+294	10	retain	The year and title identify Bell's essay.		with a list of words he said have no place in a physics that wants to be precise. On the
+294	11	retain	Bell's list is retained with its deliberately sharp vocabulary.		list: system, apparatus, environment, irreversible, information, and measurement,
+294	12	retain	The joke that Devon used half of Bell's list earns its place.		which he called the worst of all. I used half of them in the last few paragraphs. To
+294	13	revise	Tie to the device is abstract advice without an operation to try.	Identify preparations, follow the mark and try a later action.	turn the suspicion into a physical claim, each of those words would need a stated
+294	14	retain	Operational meaning matters before converting suspicion into a physical claim.		meaning and a tie to the device.
+294	15	revise	What's counted and what's assumed repeats the whole chapter as a list.	Go from the coin to the pennies on the desk.	That’s the whole of it: what’s counted, what’s assumed, what’s chosen, one guess,
+294	16	revise	Previewing Chapter 23 here interrupts the transition to the very next problem.	Keep readers with the calculation whose desk is full.	and one suspicion kept apart. Chapter twenty-three lays those out side by side. First
+294	17	retain	A programmer has to decide what intermediate answer to discard.		there’s one more thing to count, and it’s the one a programmer would ask about:
+294	18	retain	Cost in time and room over a run leads straight into the penny game.		what a merge is worth in time and in room over a whole run.
+295	1	retain	Chapter number marks the transition from heat to working memory.		CHAPTER 22
+295	2	retain	Title names the three quantities that will be counted.		Time, space and the toll
+295	3	retain	Keep one answer makes the programmer's problem concrete immediately.		Keep one answer long enough to do the next step. Easy. Now try it with only two
+295	4	retain	Two spaces and a thousand steps supply a genuine dilemma.		places to put things, and a thousand steps to do. When both places are full, which
+295	5	retain	Picking which answer to lift stays a question the reader can try.		answer are you going to pick up?
+295	6	revise	A penny on and a penny in hand have different meanings not yet given.	Start with two spaces represented by pennies in hand, then put one down.	A penny is an answer you still have. Take it off the strip and you have a place to
+295	7	retain	Picking a penny up frees a place to work.		work again. Sometimes you can get it back from what you kept. Sometimes you just
+295	8	retain	The two lifts can feel alike in the hand although the information differs.		threw it away. Play the two moves with a penny in your hand and you can feel why
+295	9	retain	The physical distinction is what motivates a tally on paper.		they’re different.
+295	10	retain	Throwing an answer away earns a lasting mark.		Keep a mark on the paper for each time you have to throw an answer away.
+295	11	retain	Marks in earlier chapters were attached to making a result stay.		Earlier we marked the move that made a record stay. Here a mark can go down for
+295	12	retain	Clearing temporary scratch work also deserves an explicit example.		a piece of scratch work nobody will ever look at again. On a finite machine, take
+295	13	revise	Trying an instruction from every state requires global permanence for the finite count.	Specify that this is a permanent record.	the instruction that brings the record up and try it from every state. Somewhere
+295	14	retain	The collision can occur elsewhere among the possible starts.		two starts share a landing. They can meet away from the place where you saw the
+295	15	retain	The desk-clearing image distinguishes forgetting from certifying a result.		record rise. Plenty of merges happen while you’re just clearing the desk.
+295	16	retain	Section name previews a playable board.		22.1 Pennies on a strip
+295	17	retain	Numbered strip and permanent starting input introduce the drawing.		Draw a strip of squares and number them 0, 1, 2, 3 and on. Square 0 is the input: it
+295	18	revise	Never counts could sound like it cannot qualify as a left neighbor.	Shade the always-available input and distinguish it from the hand budget.	holds a penny that never moves and never counts. The other squares are the steps of
+295	19	retain	Every link requires its immediate predecessor.		a computation in which each step needs the one before it, the way the thousandth
+295	20	retain	Link 999 supplies the data needed to make link a thousand.		link of a hash chain needs the nine hundred and ninety-ninth. A penny on a square
+295	21	revise	Register, held and S in one line don't say whether S includes the fixed input.	Introduce a register as a whole-answer place and count only movable pennies.	means that step’s answer is in a register, held. You have S pennies. Here are the
+295	22	retain	One move with one penny takes one tick.		moves, one tick each.
+295	23	revise	The first move uses a letter k before the reader tries one.	Try reaching 2 before 1, then place 1 beside the input.	You may put a penny on square k only while square k minus 1 holds one. That’s
+295	24	retain	The predecessor provides the data that lets the computation proceed.		the computation: you can’t take a step until the step before it is in hand.
+295	25	revise	For nothing could mean the lift consumes no time.	Make free refer to marks and count its one tick explicitly.	You may take the penny off square k for nothing while square k minus 1 holds one.
+295	26	retain	Bennett's move uses the still-present predecessor.		That’s Bennett’s move from chapter two: with the step before it still in hand, you
+295	27	revise	Run the step backwards could imply recovering its input from its output alone.	Undo the writing into the new slot with the prior answer available.	can run the step backwards and uncompute the answer, and nothing is forgotten.
+295	28	retain	Lifting without the left neighbor is the second kind of lift.		Or you may lift the penny off square k with nothing on square k minus 1. You’ve
+295	29	retain	The space becomes available even if its old contents would be useful.		freed a slot. Could you get that answer again? Yes, by working back up from an
+295	30	retain	Recomputing from earlier squares is distinct from undoing the occupied slot now.		earlier square. Right now the answer just to its left is missing, so you can’t undo this
+295	31	retain	The chapter-opener folio stays below the sentence that turns over.		295
+296	1	retain	Chapter head makes the page-turn continuation recognizable.		296   22 Time, space and the toll
+296	2	retain	One paid lift is counted by one permanent tally mark.		step cleanly. That’s a merge, and you put down one tally mark. The marks are the
+296	3	revise	Every merge reads like a claim about every possible physical implementation.	Attach the rule to clearing this slot without its predecessor in this game.	toll of the run, counted the way the top of this chapter said: one for every merge.
+296	4	retain	The red label identifies empty 3 as the reason for the charge on 4.		lift it with nothing on 3: one mark
+296	5	revise	The upper arrow can look like sliding the penny from 7 into 8.	Have the caption say to leave 7 in place and add a spare.	|                  8 goes on: 7 is there
+296	6	retain	The input is available even though the picture draws it as a shaded square.		T H E I N P U T , A LWAY S T H E R E
+296	7	retain	The ellipsis means the strip may continue after 9.		···
+296	8	retain	The input and nine working positions have distinct printed numbers.		0           1          2            3   4       5         6         7         8        9
+296	9	revise	Beside it leaves the rule sounding symmetric.	Label 6 as still on the left when 7 comes off.	7 comes off for nothing: 6 is beside it
+296	10	retain	Reader can choose the paid and free lifts by checking the two left neighbors.		Which penny can you pick up free, 4 or 7? Look immediately to its left. Square 6 holds a penny. Square 3 is
+296	11	retain	Square 3 is empty, making 4 the paid lift.		empty. Removing 4 costs a mark.
+296	12	revise	Turing's card deserves its three actual jobs on returning to it here.	Have the clerk read, write and go to the next square.	Think back to the question we asked of Turing’s card. It said how to do the work.
+296	13	retain	Erasure can be left off a time-and-space bill even when the job uses it.		Where did it say what to charge for rubbing something out along the way? Try the
+296	14	retain	The hand limit records space and penny moves record time.		strip that way first. Keep track of how many pennies you need and how many ticks
+296	15	retain	The ordinary time-and-space comparison has no separate erasure column.		you take. Leave the column for erasing off the bill. That’s what I’ll call the Turing
+296	16	revise	The million-square claim needs a first few moves and a stopping rule.	Start with 1,2 then lift 1 for free and place 3.	version of this game. Lift a penny without its neighbor if you need to: two pennies
+296	17	revise	Uniform two ticks and one mark per square miscounts the first three squares.	Count four ticks to 3 then 999,997 steady advances to a million.	walk a million squares at two ticks and one mark a square, and the marks aren’t on
+296	18	retain	Bennett's lifts require the left neighbor to be present.		its bill. Bennett’s machine can take a penny off only while its left neighbor stands:
+296	19	retain	The no-mark rule produces a wall to be tried with two pennies.		zero marks, and as we’ll see it hits a wall. The Thiele machine is the middle, and
+296	20	revise	The middle is hard to identify as an actual rule.	Permit both lifts and record every paid lift on the Thiele bill.	it’s the only one of the three that writes the marks down. These are three ways of
+296	21	retain	The comparison is local to time and space on this strip.		keeping the bill for this strip. A tick here moves one penny. It can stand for many
+296	22	retain	One tick of the game can represent several tape instructions.		instructions on an actual tape. The game itself isn’t mine. Charles Bennett described
+296	23	retain	Credit Bennett with the 1989 line of saved checkpoints.		checkpoints coming and going as pebbles on a line in 1989, and Ming Li, John
+296	24	retain	Li, Tromp and Vitányi enter through their actual pebble rules.		Tromp and Paul Vitányi made it exactly this game in 1998, with the fixed pebble on
+296	25	retain	Their fixed input and supported moves are explicit in the game's design.		square 0 and the rule that a pebble goes on or comes off only beside a pebble to its
+296	26	retain	The next question is how much an allowed erasure buys.		left. What they did with the lift I’ll come to. What follows is what the lift buys.
+296	27	retain	Devon tells the reader where the game has made an assumption.		One thing the game takes for granted, and I’d rather say it now than have you
+296	28	retain	Each kept answer occupies a whole register in this game.		find it. A penny is a whole answer in a register of its own, and the step that made
+296	29	retain	An actual machine need not share the same menu of instructions.		it can’t be run backward from the answer alone. A machine isn’t held to either.
+296	30	revise	From here to a section named in words is a long detour from playing.	Give answer 17 and try to recover 16 with the instructions on the card.	Everything from here to the section on what a machine can do that a penny can’t is
+296	31	retain	The restriction sets the scope of the claimed walls.		the law of the game as it’s just been laid down. That section says how far a machine
+296	32	retain	Later mixing of answers is announced with a concrete change of storage rules.		gets past it.
 296	33	pending			22.2 Two pennies, three pennies
 296	34	pending			Take two pennies and no marks. Put one on 1, one on 2. Now square 3 wants a
 296	35	pending			penny and you have none free. Take the penny off 1: square 0 is beside it, so that’s

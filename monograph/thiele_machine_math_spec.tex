@@ -3588,6 +3588,43 @@ each is at most $\log_2m_{\step(\cdot,i)}\le\cost(i)$ by Proposition~\ref{spec:t
 
 \argued{sec:keeping}
 
+\begin{proposition}[Counting the cards still possible]\label{spec:settlement-counts} \kind{shown}
+A finite part has $n$ states, of which $a$ are still possible, $1\leq a\leq n$.
+Let a real reading $s(n,a)$ depend only on those counts. Permuting the states,
+adjoining an independent part with every state possible, and projecting an allowed
+set of pairs onto its first coordinate may never raise the reading. Independent
+products add their readings. Then $s(n,a)=c\log_2(n/a)$ with $c=s(2,1)\geq0$.
+To reduce the possible count from $a$ to $b$, $1\leq b<a$, by a permutation
+of the joint state with $k$ extra bits initially zero and finally unrestricted,
+the least $k$ is $\lceil\log_2(a/b)\rceil$.
+\end{proposition}
+
+\begin{proof}
+Put $G(n)=s(n,1)$. Products give $G(nm)=G(n)+G(m)$, hence $G(1)=0$.
+For $u\leq v$, adjoin an unrestricted $u$-state part to a known $v$-state part.
+Relabel the $uv$ states as $u$ rows of $v$ entries. All $u$ allowed pairs fit in
+one row. Project onto rows. The resulting known row proves $G(u)\leq G(v)$.
+In particular $c\geq0$. For $r\geq1$, take $j=\lfloor r\log_2 n\rfloor$.
+From $2^j\leq n^r<2^{j+1}$ we get $jc\leq rG(n)\leq(j+1)c$.
+Division by $r$ and passage to the limit give $G(n)=c\log_2 n$, including $c=0$.
+
+Adjoining a completely unrestricted part and projecting it away gives two free
+steps in opposite directions on the counts, so $s(na,a)=s(n,1)$.
+Taking the product of $(n,a)$ with $(a,1)$ gives the very same counts. Hence
+$s(n,a)+G(a)=G(n)$. Conversely, the possible fraction is invariant under relabeling
+and adjoining an unrestricted part. Under projection it can only increase:
+$C\subseteq\pi_1(C)\times Z$ gives $|C|\leq|\pi_1(C)|\,|Z|$. The stated reading
+therefore never rises for free, and products add it.
+
+For the bit count, the $a$ distinct allowed starts must land in at most $b2^k$
+slots. Conversely, if $a\leq b2^k$, pick $a$ distinct slots meeting each of the
+$b$ allowed output states at least once (possible since $a\geq b$). Match the
+allowed starts to them and match the two finite complements by any bijection.
+This extends to a permutation of the whole box and proves sufficiency.
+\end{proof}
+
+\argued{sec:keeping}
+
 \begin{remark}[The second law as the toll]\label{spec:second-law} \kind{belief}
 The second law of thermodynamics, read as a statement about what a coarse
 description can keep, is the toll seen from the physics side.

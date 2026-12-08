@@ -1,7 +1,7 @@
-\begin{thfigure}{The model's drawing in the middle, its own words on the left, and on the right the shapes that line up with it on the second law's side. That they're the same drawing is a guess.}
+\begin{thfigure}{Cover the right column. Count the four states that show 1, then trace the stairs and their tallies. Uncover the right column to see the comparison I suspect.}
 \begin{tikzpicture}[x=1cm,y=1cm]
   \definecolor{th-sheet}{RGB}{252,250,245}
-  \tikzset{guess/.style={th small,text=th-faint,anchor=west,align=left}}
+  \tikzset{guess/.style={th small,text=th-ink,anchor=west,align=left}}
   % a picture: a small card with what the window shows
   \def\card#1#2{%
     \fill[th lighthatch] (#1-0.36,5.19) rectangle (#1+0.5,5.81);
@@ -40,10 +40,10 @@
   \node[th small,anchor=east,align=right] at (3.2,2.25) {the record,\\which never falls};
   \node[th small,anchor=east,align=right] at (3.2,0.56) {the running total:\\every climb is charged};
   % ================= the shapes on the other side =================
-  \node[th caps,anchor=west] at (9.8,6.45) {the second law};
+  \node[th caps,anchor=west] at (9.8,6.45) {the comparison};
   \node[guess] at (9.8,5.56) {a coarse description:\\a macrostate};
   \node[guess] at (9.8,4.18) {the fine states\\under it: its microstates};
-  \node[guess] at (9.8,2.25) {a quantity that only\\goes one way};
-  \node[guess] at (9.8,0.56) {a price on the\\one-way change};
+  \node[guess] at (9.8,2.25) {entropy of an\\isolated system};
+  \node[guess] at (9.8,0.56) {a physical price?\\our question};
 \end{tikzpicture}
 \end{thfigure}
