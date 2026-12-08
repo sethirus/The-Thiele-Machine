@@ -8455,154 +8455,154 @@ page	line	decision	reading	revision	original
 268	11	revise	What none of this touched obscures why the next question follows.	Jostle the stored bead across the barrier and ask what yesterday's answer can still tell us.	That’s the heat. What none of this touched is what keeping takes when the steps
 268	12	retain	Noisy and quantum steps call for a definition of what is kept across the disturbance.		themselves are noisy, or quantum, and how much room a memory needs to keep its
 268	13	retain	The final question about the room needed for the whole history carries into the following chapter.		history without any merge at all. That’s the next chapter.
-269	1	pending			CHAPTER 21
-269	2	pending			Keeping without the heat
-269	3	pending			Put the thermometer down. Imagine you can do every move cold. There’s still
-269	4	pending			a question about the room. If a box goes on keeping the answer, and something
-269	5	pending			different has to happen inside on every tick, how long before it’s been everywhere it
-269	6	pending			can go?
-269	7	pending			21.1 A cell that’s written once
-269	8	pending			Start with the smallest memory that keeps something. A cell has three states: blank,
-269	9	pending			zero and one. The question is “is the cell written?”, no on blank and yes on the other
-269	10	pending			two, and a written cell stays written. The move is “write a 0”: blank goes to zero,
-269	11	pending			and a written cell is left alone. If that looks familiar, it’s the three dots from chapter
-269	12	pending			zero, open, shut as the point and shut as not the point, with going in as the point
-269	13	pending			for the move.
-269	14	pending			Draw the arrows and you’ll see it. Blank lands on zero, and so does zero, so two
-269	15	pending			arrows meet, and writing a 0 on nothing is, by itself, a merge. The history where
-269	16	pending			the cell was blank and the history where it already held a 0 now leave the same cell
-269	17	pending			behind.
-269	18	pending			Give the machine a fourth state and write on it what we’d like to remember: “0,
-269	19	pending			and it was blank before.” Now blank lands on a state nothing else lands on. But the
-269	20	pending			remembering state has to go somewhere on the next write too, and it’s written, so it
-269	21	pending			has to stay written.
-269	22	pending			Here’s the count. There are three written states now, zero, one and the remem-
-269	23	pending			bering one. Each of them lands on a written state, and so does blank. That’s four
-269	24	pending			starting places and three places to land, so two share. It’s chapter two’s chairs, and
-269	25	pending			adding a fifth state, or a fiftieth, only moves the problem along. As long as finitely
-269	26	pending			many states are written, the written ones plus blank are one more than the room
-269	27	pending			they land in.
-269	28	pending			Cells like this are an old subject under the name write-once memory. Ronald
-269	29	pending			Rivest and Adi Shamir studied them in 1982, and Fang-Wei Fu and A. J. Han Vinck
-269	30	pending			worked out in 1999 how much a cell that only moves one way holds over T writes,
-269	31	pending			the logarithm of the number of T-step histories it can have. The room counts later in
-269	32	pending			269
-270	1	pending			270   21 Keeping without the heat
-270	2	pending			this chapter count the same histories, as states a machine has to have to keep them
-270	3	pending			apart, where theirs counts them as messages.
-270	4	pending			WRITE A 0                                F O U R P L A C E S T O S TA RT F R O M
-270	5	pending			two arrows meet
-270	6	pending			zero           one          blank
-270	7	pending			0, and it was
-270	8	pending			0                     0              1                         0     blank before
-270	9	pending			blank              zero
-270	10	pending			it has to land
-270	11	pending			on one of these
-270	12	pending			1                     0              1             0
-270	13	pending			one                   THREE PLACES TO LAND
-270	14	pending			Trace the write from blank, then trace it from zero. Both arrows end at zero. Try to give blank a landing
-270	15	pending			place of its own on the right. Where will the new remembering state land next time?
-270	16	pending			The only way to write with no merge, once every state has a next one, is a supply
-270	17	pending			of fresh states that never runs out: a new cell of an endless tape for every write,
-270	18	pending			forever. Or a tape that stretches both ways, with the machine stepping one cell along
-270	19	pending			it each tick. Every cell has one before it and one after, nothing ever shares a landing,
-270	20	pending			“past the start” goes up on the first step and never comes down, and the machine
-270	21	pending			never returns. That pays at every step by taking a cell it has never used.
-270	22	pending			The argument leans on one thing, and I want it in the open: the write is a
-270	23	pending			move defined on every state of the cell, written ones included. A write defined only
-270	24	pending			on blank, with the machine simply stopping when it meets a written cell, merges
-270	25	pending			nothing. That’s the machine that stops, from chapter one: it buys the 0 by having
-270	26	pending			no next step at all.
-270	27	pending			And notice what it takes to start. A blank handed to you is a starting condition,
-270	28	pending			not proof that somebody paid heat to make it blank. If a device has to reset an
-270	29	pending			unknown cell so it can be used again, the last chapter’s floor can apply to that reset.
-270	30	pending			21.2 Noisy steps
-270	31	pending			Real states are noisy: the bead hops on its own. So take the step to be a table of
-270	32	pending			chances. From each state, there’s a chance of landing on each state next, and every
-270	33	pending			row adds to one. A permanent reading is a set of states you never leave once you’re
-270	34	pending			in. And for “nothing merges” I’ll use this noisy meaning: start with the chance
-270	35	pending			spread evenly over the states, take one step, and it’s still spread evenly. In the table,
-270	36	pending			that’s every column adding to one, as well as every row.
-270	37	pending			Can a step like that raise a reading that stays? No, and the count is the chairs
-270	38	pending			again, with chances in place of people. Add up all the chance flowing into the
-270	39	pending			yes-states from everywhere, one column at a time. Each column adds to one, so the
-271	1	pending			21.2 Noisy steps   271
-271	2	pending			total is the number of yes-states. But the yes-states alone already send exactly that
-271	3	pending			much, because they never leave: each of their rows puts all of its one into the yes
-271	4	pending			side. There’s nothing left over for any outside state to send in, and chances can’t be
-271	5	pending			negative, so every outside state sends in nothing at all. Not a small chance. None.
-271	6	pending			lands outside   lands on yes    adds to
-271	7	pending			1       1                                      none, not
-271	8	pending			2       2      0       0         1             a small chance
-271	9	pending			starts outside
-271	10	pending			1       1
-271	11	pending			2       2      0       0        1
-271	12	pending			these two rows
-271	13	pending			0              3       1
-271	14	pending			0       4       4        1              already fill both
-271	15	pending			starts on yes
-271	16	pending			yes columns
-271	17	pending			0               1       3
-271	18	pending			0       4       4        1
-271	19	pending			adds to        1       1       1      1
-271	20	pending			A table of chances where every row and every column adds to one. The two yes rows never leave, so between
-271	21	pending			them they already fill the two yes columns, and the outside rows have nothing left to send in.
-271	22	pending			And it runs the other way. A step that can carry an outside state in can’t keep the
-271	23	pending			even spread, so one step from the even spread leaves the chance more bunched than
-271	24	pending			it was. Here’s a way to measure bunching. Draw a state twice, independently, using
-271	25	pending			the same chances, and ask whether the two draws match. For two equally likely
-271	26	pending			states the matching pairs have chances a quarter and a quarter, so a match comes
-271	27	pending			up half the time. Put three quarters on one and a quarter on the other, and the
-271	28	pending			matching chances are nine sixteenths and one sixteenth: ten sixteenths. Bunching
-271	29	pending			made a match likelier. Each state contributes its chance squared; add those up and
-271	30	pending			call it the collision weight. The even spread has the least of it, one over the number
-271	31	pending			of states.
-272	1	pending			272   21 Keeping without the heat
-272	2	pending			F I R S T D R AW                                                    F I R S T D R AW
-272	3	pending			1               1                                                        3              1
-272	4	pending			2               2                                                        4              4
-272	5	pending			1             1
-272	6	pending			S E C O N D D R AW
-272	7	pending			S E C O N D D R AW
-272	8	pending			2             4
-272	9	pending			3                    9
-272	10	pending			4                   16
-272	11	pending			1                             1
-272	12	pending			2                             4
-272	13	pending			1                                    1
-272	14	pending			4                                   16
-272	15	pending			T W O E Q UA L LY L I K E LY S TAT E S                            T H R E E Q UA RT E R S A N D A Q UA RT E R
-272	16	pending			a match half the time                                            a match ten times in sixteen
-272	17	pending			Draw a state twice and shade where the two draws match. Spread evenly, the shaded part is a quarter and
-272	18	pending			a quarter, a half. With three quarters on one state it’s nine sixteenths and one sixteenth, so bunching made
-272	19	pending			a match likelier.
-272	20	pending			Why does a step that lets anything in raise it? Say there are N states and column j
-272	21	pending			adds to c j . Starting even, the chance at j after the step is c j over N. The columns add
-272	22	pending			up to N, because the N rows each add to one. Now add up (c j minus one) squared
-272	23	pending			over all the columns. Multiply it out, use that total of N, and it comes to the sum of
-272	24	pending			the c j squared, minus N. The step lets something in, so at least one column isn’t one,
-272	25	pending			and that makes the sum more than zero. So the sum of the c j squared is more than
-272	26	pending			N, and dividing by N squared says the new collision weight is more than one over N.
-272	27	pending			The spread got lumpier. Shannon’s uncertainty drops too, by the line from the last
-272	28	pending			chapter: the even spread is the only one that holds the full log of N.
-272	29	pending			And a step that keeps every column at one never makes any spread lumpier. Each
-272	30	pending			new chance is an average of old chances, weighted by a column that adds to one,
-272	31	pending			and an average of squares is never less than the square of the average. Add over the
-272	32	pending			columns, and each old chance squared gets weighted by its whole row, which adds
-272	33	pending			to one. So the new collision weight is at most the old.
-272	34	pending			How much of this needs a finite machine? The column count needs only the yes
-272	35	pending			side to be finite; the rest of the machine can be as big as you like, though the check
-272	36	pending			behind it is written for finitely many states. The lumpier spread needs the even
-272	37	pending			spread, so it needs finitely many states. Never making a spread lumpier needs no
-272	38	pending			finiteness at all. A lopsided memory that keeps its own lopsided spread can’t raise
-272	39	pending			a reading that stays either, as long as that spread gives every state some chance;
-272	40	pending			weight each state by its chance and the same sum comes out. If you read “nothing
-272	41	pending			merges” instead as “no two spreads land on one,” the answer changes. A step that
-272	42	pending			sends no to yes half the time and keeps yes at yes merges nothing in that sense,
-272	43	pending			since the chance left on no is half what was there and gives back the spread you
-273	1	pending			21.3 Quantum steps   273
-273	2	pending			started from. It still raises a reading that stays, and the chance of yes climbs toward
-273	3	pending			one.
+269	1	retain	Chapter number marks the move beyond heat.		CHAPTER 21
+269	2	retain	The chapter title leaves open what room is required even when we set heat aside.		Keeping without the heat
+269	3	revise	Doing a move cold can sound like a claim about a zero-temperature device.	Put the thermometer down and hand the reader a marked card.	Put the thermometer down. Imagine you can do every move cold. There’s still
+269	4	revise	The box goes on keeping which answer is unspecified.	Ask whether this zero came from blank on the last write.	a question about the room. If a box goes on keeping the answer, and something
+269	5	revise	Something different each tick is an assumption to be explained.	Return to fresh squares after the finite-room proof.	different has to happen inside on every tick, how long before it’s been everywhere it
+269	6	revise	Everywhere it can go conflates visiting all states with repeating one.	Show the actual successive squares reached by a particular run.	can go?
+269	7	retain	The write-once heading promises a small first experiment.		21.1 A cell that’s written once
+269	8	revise	Smallest memory needs qualifications and the three states lack a concrete drawing.	Draw three possible pictures of one card.	Start with the smallest memory that keeps something. A cell has three states: blank,
+269	9	retain	Blank differs from zero, and a written reading covers both digit values.		zero and one. The question is “is the cell written?”, no on blank and yes on the other
+269	10	retain	The permitted first write sets blank to zero while preserving the written reading.		two, and a written cell stays written. The move is “write a 0”: blank goes to zero,
+269	11	retain	The ordinary digit states are fixed on subsequent writes.		and a written cell is left alone. If that looks familiar, it’s the three dots from chapter
+269	12	revise	The three Chapter 0 names come back without a way to match them to the card.	Match open with blank and the two shut answers with the two digits after drawing the moves.	zero, open, shut as the point and shut as not the point, with going in as the point
+269	13	revise	For the move leaves the analogy incomplete.	Identify the particular first-answer closing with writing zero.	for the move.
+269	14	retain	The blank arrow and the zero loop really do end at the same finish.		Draw the arrows and you’ll see it. Blank lands on zero, and so does zero, so two
+269	15	revise	Writing on nothing alone does not prove a merge without specifying the other arrow.	Trace the instruction starting on zero as well.	arrows meet, and writing a 0 on nothing is, by itself, a merge. The history where
+269	16	retain	The difference between having just written and having already held zero matters to a reader of the finished cell.		the cell was blank and the history where it already held a 0 now leave the same cell
+269	17	retain	The cell left behind supplies the evidence that is the same on both histories.		behind.
+269	18	retain	The corner note is a fourth possible way one card could look.		Give the machine a fourth state and write on it what we’d like to remember: “0,
+269	19	revise	Nothing else lands on the distinguishing state prematurely specifies a complete update.	Initially assign only the three familiar arrows, then choose the new start's destination.	and it was blank before.” Now blank lands on a state nothing else lands on. But the
+269	20	retain	What the fourth state does on a repeat is the missing instruction.		remembering state has to go somewhere on the next write too, and it’s written, so it
+269	21	retain	The requirement to stay written rules out sending the new state to blank.		has to stay written.
+269	22	retain	Name all three written states so the extra room can be counted.		Here’s the count. There are three written states now, zero, one and the remem-
+269	23	retain	Every one of those written starts plus the blank requires a written destination.		bering one. Each of them lands on a written state, and so does blank. That’s four
+269	24	retain	Four starts and three chairs give a collision independently of the last arrow choice.		starting places and three places to land, so two share. It’s chapter two’s chairs, and
+269	25	retain	Adding finite memory relocates the collision even if the desired pair is saved.		adding a fifth state, or a fiftieth, only moves the problem along. As long as finitely
+269	26	retain	One more start than the number of written places supplies the general count.		many states are written, the written ones plus blank are one more than the room
+269	27	retain	The proof counts available destinations at the end of a write.		they land in.
+269	28	revise	Write-once memory as a label alone doesn't tell why anyone studied it.	Ask how many messages permanent marks can encode before naming the authors.	Cells like this are an old subject under the name write-once memory. Ronald
+269	29	retain	Retain the attribution and date for Rivest and Shamir and the two later researchers.		Rivest and Adi Shamir studied them in 1982, and Fang-Wei Fu and A. J. Han Vinck
+269	30	retain	Fu and Han Vinck's question counts what can be encoded over a prescribed number of writes.		worked out in 1999 how much a cell that only moves one way holds over T writes,
+269	31	revise	The logarithm of a count appears without any handle on what the count measures.	Name M allowed histories and state the capacity in bits before contrasting final states.	the logarithm of the number of T-step histories it can have. The room counts later in
+269	32	retain	The chapter-opening folio locates the carryover sentence.		269
+270	1	retain	The running title reminds the reader this is a state count.		270   21 Keeping without the heat
+270	2	retain	Keeping histories apart at the finish is the book's question.		this chapter count the same histories, as states a machine has to have to keep them
+270	3	retain	Channel capacity for messages supplies a different use of the history count.		apart, where theirs counts them as messages.
+270	4	retain	The two panel headings separate the ordinary instruction from the extra-state trial.		WRITE A 0                                F O U R P L A C E S T O S TA RT F R O M
+270	5	retain	The red label points to the two arrows with destination zero.		two arrows meet
+270	6	retain	Right-hand labels name the first three starting pictures.		zero           one          blank
+270	7	retain	The little corner distinguishes the last zero from an ordinary zero.		0, and it was
+270	8	retain	The digits are drawn inside the cards, while the adjacent two-line text decodes the corner mark.		0                     0              1                         0     blank before
+270	9	retain	Blank and zero identify the two different starts on the left.		blank              zero
+270	10	retain	The dashed red arrow is an instruction the reader still has to assign.		it has to land
+270	11	retain	The three destination pictures bound every choice for its end.		on one of these
+270	12	retain	The bottom row shows ordinary zero, one, and tagged zero as the remaining capacity.		1                     0              1             0
+270	13	retain	The left-hand 1 loop and the right-hand destination count make separate points in the same figure.		one                   THREE PLACES TO LAND
+270	14	revise	The caption supplies both traces before the reader gets to try.	Ask which two initial pictures produce the plain zero in the left panel.	Trace the write from blank, then trace it from zero. Both arrows end at zero. Try to give blank a landing
+270	15	revise	On the right the blank already has a dedicated destination in the pictured partial assignment.	Ask where to put the dashed arrow from the tagged card now.	place of its own on the right. Where will the new remembering state land next time?
+270	16	revise	The only way to write with no merge is too broad without the newly permanent reading.	Follow the entering run and show why a repeated later state would force a later NO.	The only way to write with no merge, once every state has a next one, is a supply
+270	17	retain	An unlimited supply of fresh places can realize such an entering run.		of fresh states that never runs out: a new cell of an endless tape for every write,
+270	18	retain	The two-way strip gives an example with a predecessor as well as a successor for every place.		forever. Or a tape that stretches both ways, with the machine stepping one cell along
+270	19	retain	Subtracting one from the finish recovers exactly one earlier position.		it each tick. Every cell has one before it and one after, nothing ever shares a landing,
+270	20	revise	Past the start can sound like a condition that depends on a hidden history.	Mark a fixed boundary between squares 0 and 1.	“past the start” goes up on the first step and never comes down, and the machine
+270	21	retain	New room is used on every tick of this example.		never returns. That pays at every step by taking a cell it has never used.
+270	22	retain	The argument depends on an instruction for every written start.		The argument leans on one thing, and I want it in the open: the write is a
+270	23	retain	Allowing a partially defined write changes the available arrows.		move defined on every state of the cell, written ones included. A write defined only
+270	24	retain	Stopping at a written cell leaves only the arrow out of blank.		on blank, with the machine simply stopping when it meets a written cell, merges
+270	25	retain	The stopped run has stored a zero without any two defined arrows meeting.		nothing. That’s the machine that stops, from chapter one: it buys the 0 by having
+270	26	retain	Absence of a next instruction is precisely where the finite-room count no longer applies.		no next step at all.
+270	27	retain	A supplied blank is a preparation detail before the experiment starts.		And notice what it takes to start. A blank handed to you is a starting condition,
+270	28	retain	The starting blank alone gives no heat measurement of how it was prepared.		not proof that somebody paid heat to make it blank. If a device has to reset an
+270	29	retain	Clearing an uncertain used cell is a different physical operation with the conditions from Chapter 20.		unknown cell so it can be used again, the last chapter’s floor can apply to that reset.
+270	30	retain	The noisy-steps heading moves from deterministic arrows to chances.		21.2 Noisy steps
+270	31	revise	Real states are noisy generalizes across devices too hastily.	Give a bead a jostle in water and ask for the distribution of its next place.	Real states are noisy: the bead hops on its own. So take the step to be a table of
+270	32	retain	The row assigns a chance to every possible finish, including zero.		chances. From each state, there’s a chance of landing on each state next, and every
+270	33	retain	Unit row totals express that some finish occurs and a permanent YES excludes later NO.		row adds to one. A permanent reading is a set of states you never leave once you’re
+270	34	revise	Nothing merges can mean several inequivalent things in a noisy machine.	Specify the equal-input experiment first and later test recovery of the initial odds.	in. And for “nothing merges” I’ll use this noisy meaning: start with the chance
+270	35	retain	Uniformity after the move can be checked on the column totals.		spread evenly over the states, take one step, and it’s still spread evenly. In the table,
+270	36	retain	Incoming and outgoing unit totals play different roles.		that’s every column adding to one, as well as every row.
+270	37	retain	The question asks whether a permanent reading can acquire a new entrant.		Can a step like that raise a reading that stays? No, and the count is the chairs
+270	38	revise	Chance flowing into the chairs needs a normalization before adding several rows to one another.	Put a unit counter in each row, with actual uniform odds found by dividing by the number of rows.	again, with chances in place of people. Add up all the chance flowing into the
+270	39	retain	Summing the YES column capacities gives one unit for each YES place.		yes-states from everywhere, one column at a time. Each column adds to one, so the
+271	1	retain	The running heading locates the probability table.		21.2 Noisy steps   271
+271	2	retain	There are as many units of YES-column capacity as YES places.		total is the number of yes-states. But the yes-states alone already send exactly that
+271	3	retain	Every YES row sends its entire unit into those columns.		much, because they never leave: each of their rows puts all of its one into the yes
+271	4	retain	Nonnegative contributions prevent another row from canceling incoming chance.		side. There’s nothing left over for any outside state to send in, and chances can’t be
+271	5	retain	The forbidden outside-to-YES entries are exactly zero.		negative, so every outside state sends in nothing at all. Not a small chance. None.
+271	6	retain	Finish groups and total column label identify the axes of the printed table.		lands outside   lands on yes    adds to
+271	7	retain	The two numerators at the left are the halves in the first outside row.		1       1                                      none, not
+271	8	retain	The two half denominators, two zeros and unit total in that row agree with the red annotation.		2       2      0       0         1             a small chance
+271	9	retain	The starting-outside label applies to both top rows.		starts outside
+271	10	retain	The second outside row also allocates one numerator unit to each outside finish over denominator two.		1       1
+271	11	retain	Its two zeros and total one agree with permanent separation in this example.		2       2      0       0        1
+271	12	retain	The brace at the right introduces the contribution of the two YES rows together.		these two rows
+271	13	retain	The third row has no chance toward NO and three- and one-quarter numerators toward YES.		0              3       1
+271	14	retain	The denominators make the third row sum to one as its right-side label says.		0       4       4        1              already fill both
+271	15	retain	The starts-on-YES label governs both of the lower rows.		starts on yes
+271	16	retain	The two YES columns receive all their allowed weight from within.		yes columns
+271	17	retain	The fourth row swaps the quarter numerators from the previous row.		0               1       3
+271	18	retain	Those quarter denominators give a complete unit of outgoing weight again.		0       4       4        1
+271	19	retain	The four unit totals along the bottom implement the even-output condition.		adds to        1       1       1      1
+271	20	revise	The caption gives away the point before the reader tries adding.	Ask for the two contributions to the third column.	A table of chances where every row and every column adds to one. The two yes rows never leave, so between
+271	21	revise	Nothing left to send in should be something the reader can check on this actual table.	Locate the possible extra quarter and test its column sum.	them they already fill the two yes columns, and the outside rows have nothing left to send in.
+271	22	retain	Allowing entry to a closed YES precludes a uniform output from an even start.		And it runs the other way. A step that can carry an outside state in can’t keep the
+271	23	retain	Uneven finish chances need a precise way to quantify their bunching.		even spread, so one step from the even spread leaves the chance more bunched than
+271	24	retain	Drawing twice independently supplies that experiment.		it was. Here’s a way to measure bunching. Draw a state twice, independently, using
+271	25	retain	Both draws must use the same odds.		the same chances, and ask whether the two draws match. For two equally likely
+271	26	retain	Two equiprobable places give two matching pairs of probability one quarter each.		states the matching pairs have chances a quarter and a quarter, so a match comes
+271	27	retain	The change to three quarters on one place leaves one quarter on the other.		up half the time. Put three quarters on one and a quarter on the other, and the
+271	28	retain	Nine sixteenths plus one sixteenth is ten sixteenths for the second preparation.		matching chances are nine sixteenths and one sixteenth: ten sixteenths. Bunching
+271	29	retain	The square of a probability is the chance of that particular double result.		made a match likelier. Each state contributes its chance squared; add those up and
+271	30	revise	Collision weight can be mistaken for a count of instruction arrows meeting.	Name it as a match between independent draws, which need not be on the same run.	call it the collision weight. The even spread has the least of it, one over the number
+271	31	retain	The minimum for N finite places is one over their number.		of states.
+272	1	retain	The running chapter heading accompanies the illustrated match count.		272   21 Keeping without the heat
+272	2	retain	Both panels label the horizontal choice as the first draw.		F I R S T D R AW                                                    F I R S T D R AW
+272	3	retain	The top numerators show unit and triple shares before the denominators are read.		1               1                                                        3              1
+272	4	retain	The fractions above the axes are halves in the left panel and quarters in the right.		2               2                                                        4              4
+272	5	retain	The vertical fractions label the odds for each independent second draw.		1             1
+272	6	retain	The left margin identifies the second draw on the balanced panel.		S E C O N D D R AW
+272	7	retain	The other margin labels the same operation on the biased panel.		S E C O N D D R AW
+272	8	retain	The one-half edge and one-quarter cell in the balanced panel have different denominators.		2             4
+272	9	retain	The biased panel's upper shaded cell has numerator nine because both choices have numerator three.		3                    9
+272	10	retain	Its denominator sixteen comes from multiplying the two quarters' denominators.		4                   16
+272	11	retain	The other outcome on the vertical axes has unit numerator in either panel.		1                             1
+272	12	retain	The balanced second share is half while the rare biased share is a quarter.		2                             4
+272	13	retain	The lower-right shaded cells both show one as numerator.		1                                    1
+272	14	retain	The quarter and sixteenth areas give the second contribution to each match count.		4                                   16
+272	15	retain	The panel titles explicitly give the odds being compared.		T W O E Q UA L LY L I K E LY S TAT E S                            T H R E E Q UA RT E R S A N D A Q UA RT E R
+272	16	retain	The printed match frequencies agree with the sums of the two diagonal areas.		a match half the time                                            a match ten times in sixteen
+272	17	revise	The instruction says shade where the picture is already shaded.	Cover the captions and identify the two cells where the symbols match.	Draw a state twice and shade where the two draws match. Spread evenly, the shaded part is a quarter and
+272	18	retain	The balanced quarter-areas and the biased nine and one can be verified from the edge lengths.		a quarter, a half. With three quarters on one state it’s nine sixteenths and one sixteenth, so bunching made
+272	19	retain	The increase in matching pairs states what the area comparison demonstrates.		a match likelier.
+272	20	revise	Why does it raise it has two unresolved pronouns.	Ask by exactly how much uneven shares increase the probability of matching.	Why does a step that lets anything in raise it? Say there are N states and column j
+272	21	retain	Column weight divided by N is the actual finish probability from a uniform start.		adds to c j . Starting even, the chance at j after the step is c j over N. The columns add
+272	22	retain	The N row totals give N units of total column weight.		up to N, because the N rows each add to one. Now add up (c j minus one) squared
+272	23	revise	The squared column-sum expansion is too compressed to reproduce unaided.	Subtract an equal share from each actual probability before squaring.	over all the columns. Multiply it out, use that total of N, and it comes to the sum of
+272	24	retain	The squared differences vanish only if all shares are equal.		the c j squared, minus N. The step lets something in, so at least one column isn’t one,
+272	25	retain	One unequal share makes at least one square strictly positive.		and that makes the sum more than zero. So the sum of the c j squared is more than
+272	26	retain	The lower bound and strict inequality refer specifically to the match probability after a uniform start.		N, and dividing by N squared says the new collision weight is more than one over N.
+272	27	retain	The entropy claim is backed by the equal-share proof in the heat chapter.		The spread got lumpier. Shannon’s uncertainty drops too, by the line from the last
+272	28	retain	Its maximum in bits is the base-two logarithm of the number of places.		chapter: the even spread is the only one that holds the full log of N.
+272	29	retain	The next result allows an arbitrary initial distribution for a uniform-preserving table.		And a step that keeps every column at one never makes any spread lumpier. Each
+272	30	retain	Column weights sum to one, so the output chance really is a weighted average.		new chance is an average of old chances, weighted by a column that adds to one,
+272	31	revise	Average of squares dominates square of average is the missing mathematical step for a newcomer.	Expand weighted squared deviations from that column's mean.	and an average of squares is never less than the square of the average. Add over the
+272	32	retain	Summing the squared bound over finishes assigns a total row weight to each starting chance squared.		columns, and each old chance squared gets weighted by its whole row, which adds
+272	33	retain	Unit outgoing weight makes the final comparison with the initial match probability.		to one. So the new collision weight is at most the old.
+272	34	retain	Only the set of YES places need be finite in the column-capacity argument.		How much of this needs a finite machine? The column count needs only the yes
+272	35	retain	An arbitrarily large outside cannot squeeze positive weight into a full finite set of columns.		side to be finite; the rest of the machine can be as big as you like, though the check
+272	36	revise	The remark about a separate check distracts from which assumption the reasoning uses.	Give the finite YES capacity condition directly on the page.	behind it is written for finitely many states. The lumpier spread needs the even
+272	37	retain	The evenly prepared experiment requires finitely many places for a uniform probability per place.		spread, so it needs finitely many states. Never making a spread lumpier needs no
+272	38	revise	No finiteness at all needs a stated probability space.	Give the supported countable version and say why the sums can change order.	finiteness at all. A lopsided memory that keeps its own lopsided spread can’t raise
+272	39	retain	An invariant, positive weight at every place can serve in place of uniform odds.		a reading that stays either, as long as that spread gives every state some chance;
+272	40	retain	Weighting each incoming arrow by its start probability makes the closed set's total the quantity to compare.		weight each state by its chance and the same sum comes out. If you read “nothing
+272	41	retain	Recovery of a distribution is a second distinct meaning for preserving information.		merges” instead as “no two spreads land on one,” the answer changes. A step that
+272	42	retain	The example makes NO split its chances while YES stays fixed.		sends no to yes half the time and keeps yes at yes merges nothing in that sense,
+272	43	retain	Doubling the remaining NO probability recovers the original probability exactly.		since the chance left on no is half what was there and gives back the spread you
+273	1	retain	The running title correctly anticipates the quantum section even though the noisy example continues.		21.3 Quantum steps   273
+273	2	retain	Repeated halvings send the chance of YES toward one on the noisy example.		started from. It still raises a reading that stays, and the chance of yes climbs toward
+273	3	retain	The endpoint of the limit is certain YES, while a particular run can enter at a finite tick.		one.
 273	4	pending			21.3 Quantum steps
 273	5	pending			The quantum version needs a different picture. Draw a sheet through the middle of
 273	6	pending			a room. Call every direction along the sheet YES, and the direction straight through
