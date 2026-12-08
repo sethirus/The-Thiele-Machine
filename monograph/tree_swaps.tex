@@ -16,7 +16,7 @@ At height three the fastest pace has two further exact budgets. With zero marks 
 \]
 Counting only boards containing node 1 gives zero in each of the first 29 layers and two in the last. This calculation also has a local certificate. Label each board by its unmarked distance to any root board, clipped at 29, using 29 for an unreachable goal. The stored labels are zero with the root held and 29 at the empty board. Checking that every permitted toggle decreases the label by at most one proves the 29-tick bound by summation along a play.
 
-For 15 nodes the fastest pace with $S$ pennies is $30-S$. With fewer than five pennies the zero-mark pace wall $15\le S(S+1)/2$ fails. With five, the pace demands 25 ticks, which the 29-tick lower bound excludes without marks. For the two upper bounds the following lists give the node toggled at each tick. Read each lift lacking a predecessor as one mark.
+For 15 nodes the fastest pace with $S$ pennies is $30-S$. Height three already needs five pennies simply to reach the root, even with marks to spend. At one fork the two children and their parent take three slots. Each higher fork requires another, by the last-empty-half argument above. With five, the pace demands 25 ticks, which the 29-tick lower bound excludes without marks. For the two upper bounds the following lists give the node toggled at each tick. Read each lift lacking a predecessor as one mark.
 \[
 \begin{array}{c|l}
  S & \text{successive toggles}\\ \hline
