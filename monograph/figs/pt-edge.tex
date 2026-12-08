@@ -1,13 +1,11 @@
-\begin{thfigure}{The address stays the same. What we can settle there is whether the point is present.}
-\begin{tikzpicture}[x=1cm,y=1cm]
-  \thshut{0}{0}{0.42}
-  \draw[th-red,line width=1.25pt,line cap=round] (-0.62,-0.62) -- (0.62,0.62);
-  \draw[th-red,line width=0.45pt,opacity=0.5,line cap=round] (-0.58,-0.66) -- (0.66,0.58);
-  \node[th label,anchor=east,align=right] at (-1.25,-0.05) {the point,\\and the nothing};
-  \draw[th faint,dash pattern=on 1.2pt off 2.2pt] (-1.2,-0.05) -- (-0.55,-0.02);
-  \node[th redlabel,anchor=west] at (1.3,-0.05) {the edge, the question};
-  \draw[th faint,dash pattern=on 1.2pt off 2.2pt] (1.25,-0.05) -- (0.7,0.55);
-  \node[th small,text=th-faint,anchor=south] at (0,0.75) {is the point there?};
-  \node[th small,text=th-faint,anchor=north] at (0,-1.15) {yes and no both fit, because no takes no room};
+\begin{thfigure}{Your finger can stay on the same crossing while you give either answer to the question. The edge is the distinction between those answers.}
+\begin{tikzpicture}[x=0.65cm,y=0.65cm]
+  \foreach \x in {0,...,4} {\draw[th faint] (\x,0) -- (\x,3);}
+  \foreach \y in {0,...,3} {\draw[th faint] (0,\y) -- (4,\y);}
+  \draw[th-red] (3,2) circle (0.23);
+  \draw[th faint] (3.24,2.08) -- (4.7,2.45);
+  \node[th label,anchor=west] at (4.8,2.45) {look at this crossing};
+  \node[th label,anchor=west] at (4.8,1.35) {our question: is the point there?};
+  \node[th small,anchor=west] at (4.8,0.45) {the possible answers: yes or no};
 \end{tikzpicture}
 \end{thfigure}

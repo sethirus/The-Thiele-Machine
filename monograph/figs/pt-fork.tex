@@ -1,4 +1,4 @@
-\begin{thfigure}{In the first world the road is gone; in the second, the outside keeps it.}
+\begin{thfigure}{Read the top row first. Both trials finish at yes. On the bottom left the outsides match too. On the bottom right the two different outside finishes tell the trials apart.}
 \begin{tikzpicture}[x=0.82cm,y=0.82cm]
   \newcommand{\world}[3]{% x-shift, title, keeps-road (k/g)
     \begin{scope}[shift={(#1,0)}]
@@ -19,12 +19,12 @@
         \fill[th-paper] (4.0,-1.95) circle (0.2); \thdot{4.0}{-1.95}{0.2}
         \thline[th red,th tip]{(0.22,-1.3) .. controls (1.5,-1.0) and (2.6,-0.85) .. (3.76,-0.86)}
         \thline[th pen,th tip]{(0.22,-1.5) .. controls (1.5,-1.8) and (2.6,-1.95) .. (3.76,-1.94)}
-        \node[th redlabel,anchor=west,font=\itshape\footnotesize] at (4.3,-0.85) {the road, kept};
+        \node[th redlabel,anchor=north] at (2,-2.35) {two different finishes};
       \else
         \fill[th-paper] (4.0,-1.4) circle (0.2); \thdot{4.0}{-1.4}{0.2}
         \thline[th pen,th tip]{(0.22,-1.3) .. controls (1.5,-1.05) and (2.6,-1.05) .. (3.76,-1.34)}
         \thline[th pen,th tip]{(0.22,-1.5) .. controls (1.5,-1.75) and (2.6,-1.75) .. (3.76,-1.46)}
-        \node[th small,text=th-faint,anchor=west] at (4.3,-1.4) {the same both times};
+        \node[th small,text=th-faint,anchor=north] at (2,-2.35) {the same both times};
       \fi
     \end{scope}}
   \world{0}{a road can just vanish}{g}

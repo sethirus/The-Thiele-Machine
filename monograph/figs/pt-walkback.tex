@@ -1,9 +1,9 @@
-\begin{thfigure}{Beside anything with only so many ways to be, the point sits shut while the outside has to land somewhere new every tick, until it runs out.}
+\begin{thfigure}{Suppose the point first shut at tick 1 and the outside has just these six places. Trace ticks 1 through 6. Where could tick 7 go? Having to reuse one of the six rules out the proposed closing in the first place.}
 \begin{tikzpicture}[x=0.86cm,y=0.86cm]
   % the outside's six ways to be: six places drawn as a row of hollow cells on a shelf
   \foreach \i in {1,...,6} { \thdot{\i*1.5}{0}{0.3} }
   \thline[th faint]{(0.9,-0.45) -- (9.6,-0.45)}
-  \node[th caps,anchor=south] at (5.25,0.9) {the outside's places};
+  \node[th caps,anchor=south] at (5.25,1.8) {the outside's places};
   % the ticks: the point shuts at tick 1 and stays shut; the outside's way winds through the places
   \def\order{4,2,6,1,5,3}
   \foreach \p [count=\t] in \order {

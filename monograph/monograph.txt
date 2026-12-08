@@ -20,7 +20,7 @@ Copyright 2025–2026 Devon Thiele. Licensed under Creative Commons Attribution-
 BY-SA 4.0).
 The source files and companion checks are public at github.com/sethirus/The-Thiele-Machine. Archived
 at doi.org/10.5281/zenodo.17316437.
-Set in Charter. Built from its source with pdfTeX.
+The typeface is Charter. The program that arranged these pages is called pdfTeX.
 
 The cover, the part illustrations and the engraved scenes were generated with AI in the style of the
 French illustrator Gustave Doré. Look at a shadow in one of his engravings and you can see the little
@@ -34,13 +34,13 @@ something. A few months earlier I’d set out to write a program that drew pictu
 on a screen. Now it was doing things I hadn’t built it to do, and as the fellow who’d
 built it I felt I ought to be in a better position to explain what it was doing. You said
 okay.
-   I could have shown you a picture. What I couldn’t have shown you was why
-the thing that made the picture mattered to me. I could make the program run. I
-wanted to understand what one calculation left behind for the next one to use. You
-gave me the evenings after the lot closed, the weekends, and all those hours when I
-was home with you and part of me was still in the office trying to understand what
-had just happened on the screen. You never once said it was fine when it wasn’t.
-You just kept giving me the next evening.
+   I could have shown you a picture. Getting the program to draw it was the part I
+knew how to do. What kept me in the office was a question about how it got from
+one calculation to the next. When a calculation was over, what was still there for
+the next one to use? You gave me the evenings after the lot closed, the weekends,
+and all those hours when I was home with you and part of me was still in the office
+trying to understand what had just happened on the screen. You never once said it
+was fine when it wasn’t. You just kept giving me the next evening.
    This book is what I did with them. There are things in it I can stand behind
 because I finally learned how to show someone else, on a piece of paper, why they
 work. That took rather more evenings than I had any business expecting. I know
@@ -51,8 +51,7 @@ you.
 go ahead. You and Mom taught me that nothing is true just because somebody says
 it is. I wanted to make something with our name on it that you could ask me about,
 and I could sit down beside you and work it out with you as far as you wanted to go.
-    Julie carries the name now too. So the machine has it third. This is for the two
-of you who had it first.
+    Julie carries the name now too. When I see it on the cover I think of you both.
 Contents
 
 Before you start                                    9
@@ -106,44 +105,44 @@ III    The workbench                              237
                Sources                                                          539
 Before you start
 
-A pencil dot looks quite convincing from the other side of a table. Bring it up close
-to your nose and it gets rather untidy. The gray graphite from the pencil catches
-on the high spots of the paper and misses the hollows. What looked like one place
-turns out to have scenery.
+Make a pencil dot on a sheet of paper and set it at the far end of the table. From
+your chair it looks like a single spot. Bring the paper up close and the spot gets
+rather untidy. The gray graphite from the pencil catches on the high spots of the
+paper and misses the hollows. What looked like one place turns out to have scenery.
     In 1884 a schoolmaster named Edwin Abbott wrote a story called Flatland. He
-gave the job of telling it to a square. The Square can travel in any direction along his
-sheet. His house has walls and a door. From our chair we can see into a closed room
-of his without troubling the door at all. It took me a while to see why that bothered
-me. I was giving myself an excellent view of his world and then wondering why he
-couldn’t see what I saw. My chair is in a room too. To somebody looking in on my
-room the way I’m looking in on his, I might be the square.
-    Here’s a small version you can hold. Write 2, 4, 7 on the fronts of two slips of
-paper. On just one slip, check the pairs. Two comes before four, and four before
-seven. Tick its back and leave the other’s blank. Shuffle them out of sight and show
-a friend the fronts.
-                               first slip                               second slip
+gave the job of telling it to a square. Imagine drawing the walls of the Square’s
+house on the sheet and closing the door. Put a little table inside. If the Square is
+standing outside, every straight line from him to the table runs into a wall or the
+shut door. You and I can see the table. We’re looking down at the drawing from
+above the sheet. It took me a while to catch myself doing that. From my chair
+it looks as though I can see everything. I wonder how my room would look to
+somebody who could see into it as easily as I can see into his.
+    Here’s a little experiment where you can give two people different views of the
+same thing. Write 2, 4, 7 on a slip of paper and make a copy. Take one slip and check
+whether the numbers get bigger as you read from left to right. Two is less than four,
+and four is less than seven. Tick its back and leave the other’s blank. Shuffle them
+out of sight and show a friend just the numbers.
+                               first slip                              second slip
 
-                front      2       4        7           front       2       4         7
+                front      2       4        7          front       2       4         7
 
 
-                back                                    back
+                back                                   back
 
 
-The backs are ours to see. Your friend gets the two fronts, where even the handwriting could be the same.
-    Your friend can see that both lists are in order. If I ask which one you checked,
-your friend could check them both all over again and still be none the wiser about
-what you did. I find that a lovely little nuisance. Somebody did the work, and both
-fronts look exactly alike. Let your friend turn them over and the difficulty disappears.
-That tick had to go somewhere.
+Cover the bottom row with your hand. Now you see what your friend sees. Lift your hand to find the slip
+                                           you checked.
+    Your friend can see that both lists are in order. Now I’d like to know which slip
+you checked. Your friend could check both lists afresh and we’d know something
+about your friend’s afternoon. We still wouldn’t know which one you checked earlier.
+Both fronts say 2, 4, 7. Let your friend turn the slips over. There’s your tick. You left
+your friend enough to tell which slip you’d checked, even after you’d shuffled them.
     I came to this from a program that drew pictures. I want to get from a mark
 like that to a computer, slowly enough to see where the computer keeps what it has
 worked out. A good place to start seemed to be the smallest thing I could possibly
 draw. I had underestimated the dot.
 
-
-
-
-                                                                9
+                                                               9
 PA RT I
 
 
@@ -168,139 +167,145 @@ supplied a floor, some air, and a fairly good idea of where the ceiling ought to
 For this experiment even the room is more than we want. We can let the picture go
 altogether. All we need to remember is that we haven’t given ourselves any places
 yet.
-    Now let there be a single point. We can call its world Pointland. On the page you
-and I have the luxury of looking at the little spot from outside. From inside, the
-point is the whole supply of places. There’s no windowsill to sit on for a better view
-of it. I found that last bit surprisingly hard to keep straight, so let’s borrow a room
-for a moment and see what we’re gradually taking away.
+    Now give our little world exactly one place and call it Pointland. I can mark that
+place with a pencil so you can see which one I mean. Already there are two things
+to keep track of. There’s the sheet on our table, with plenty of room for other marks.
+Then there’s the world we’ve agreed to study, which consists of just the one place.
+Let’s see how a place can have an address on the sheet and have no distance to
+travel within Pointland.
     Suppose a fly is hovering in your kitchen and I’m trying to tell you where it is. I
-can measure how far it is from each of two walls that meet at a right angle. Those
-measurements put your finger over the right floor tile. Meanwhile the fly is free to
-rise all the way to the ceiling without either number changing. We owe you one
-more measurement, its height. The drawing below takes those freedoms away one
-at a time. A fly walking on a flat sheet can go across it and along it. A bead threaded
-on a taut string can only go along the string. Each direction in which the address
-can change independently counts as one dimension.
+can measure its distance from each of two walls that meet at a right angle. Those
+two distances locate the spot on the floor directly beneath the fly. The fly can still
+rise toward the ceiling without either number changing. We owe you one more
+measurement, its height. On a rectangular sheet, I can start at the bottom left corner
+and tell you how far across and how far up to put the tip of your pencil. On a taut
+string, one measurement from a fixed end locates a bead. I count one dimension for
+each number in the address that can vary independently. Under the pictures you’ll
+see the count go from three to two to one. At the far right there’s still a dot. What
+are we supposed to count there?
+
+
+
+
+                                  12
+                                                                                                              13
+
 
 
             from one wall
-                                                  across
-                          up off the floor
- from the other                                            down
-                                                                      how far along
+                                                 across
+                              up off the floor
+  from the other                                           up
+                                                                       how far along
 
 
 
-                  THREE                              TWO                      ONE                   none
+                   THREE                             TWO                        ONE                 zero
 
-A fly can change its height without moving any closer to either wall. As we go from room to sheet to string,
-                             there’s one fewer measurement to give each time.
-
-
-
-
-                                             12
-                                                                                               13
-
-
-    By the time we get down to a point, there isn’t even a length of string left to
-measure along. Imagine the fly trying to give us directions from one place inside
-the point to another. There’d have to be something in the address it could tell us to
-change, and there isn’t. That’s how a point can have zero dimensions and still give
-us one place. Zero counts how many independent measurements we need to locate
-ourselves there. One counts the place we’ve got. You could spend all afternoon
-falling into it and never be an inch farther in.
-        falling the whole way
+A fly can change its height without moving any closer to either wall. The labels count the measurements
+needed to pick a place in the room, on the sheet, on the string and finally in a world with just one place.
+   Look at the crossing marked in the grid below. If I ask you to find it anywhere on
+the sheet, you can start at the corner and count three across, two up. Now suppose
+that crossing is the only place we’re considering. Suppose I ask you to pick a place
+in Pointland. You’ve already finished. If I ask you to pick a different one, I’ve given
+you a job you can’t do. There’s no second location to measure a distance to. That’s
+what zero dimensions means here. We’ve got one place, and we need zero numbers
+to choose among the places in that little world.
+                      3
+                                                     the one place we picked
+                      2                              on the sheet: three across, two up
+                      1
 
 
+                          0      1     2     3   4
 
-
-                                    the whole way in the same spot
-
-          However long the fall goes on, every moment of it is in the one place a point has.
-    Consider the difference between pointing to the handle of a cup and pointing
-to its rim. Your finger travels a little way, and that little journey lets you show me
-which part you mean. Inside the point there is nowhere else for the finger to go.
-Around 300 BC a mathematician named Euclid began a book about geometry with a
-definition that fits what we just tried. “A point is that which has no part,” he wrote
-in the Elements. I like meeting him here, after the fly and the cup. By the time he
-says it, we have some idea what would go wrong if our point did have a handle.
-    There is one perfectly fair objection. The dot I drew plainly has parts. I can even
-tell you what color it is. So let’s see how much of that color belongs to the place it
-marks. On two sheets of graph paper mark the same crossing, once in red and once
-in blue. Suppose we’re on the phone and you tell me where to put my finger. Three
-across, two up. Those excellent directions work equally well on both sheets. I can
-find the crossing every time and have absolutely no idea which pencil you used. The
-person holding the sheet can see the ink. The address carries only the place.
+We used two numbers to find the marked crossing on the sheet. Once that crossing is the whole of Pointland,
+                                   there is only one place to choose.
+    There’s a pleasing difference between the location we just picked and the red dot
+that helps us find it. I could sharpen my pencil and make a much finer dot at the
+same crossing. Under a magnifying glass you’d see the edge of the mark move in
+toward the middle. The crossing of the grid lines would still be exactly where it was.
+Around 300 BC a mathematician named Euclid began his book about geometry, the
+Elements, with “A point is that which has no part.” The handle and the rim are two
+parts of a cup you can point to separately. There are no two different places you
+could point to in the crossing itself.
+    The same distinction works for color. Mark the same crossing on two sheets, once
+in red and once in blue. Suppose we’re on the phone and you tell me where to look.
+Three across, two up. I can find the crossing every time and have absolutely no idea
+which pencil you used. The person holding the sheet can see the ink. The address
+carries only the place.
 14   0 The point
 
 
-                                                                         the leaf beside it
+                                                                           the leaf beside it
 
 
 
 
-                                                                                              Which pencil made it?
+                                                                                                the center, copied over
 
 
 
 
-                                        the white plate under it
+                                           the white plate under it
 
-               Look at the cherry. You can see its color. Now tell a friend only where its center is. What in that address
-                                                     could tell your friend the color?
-                 Now suppose you have the pencil and I have the address. I know exactly which
-              crossing we’re talking about, but I can still ask whether you’ve put a point there.
-              There’s room for a yes and there’s room for a no, without our needing a second
-              crossing anywhere on the sheet.
-                 This is where I use the word edge in a slightly peculiar way. A table has an edge
-              you can find with your shin. The edge of our point is the question that can go either
-              way right there in the same place. We can keep the address fixed all afternoon while
-              we think about the answer.
-                                                       is the point there?
+               On the left you have a picture of a cherry. On the right all I’ve copied is the position of its center. I could
+                              color that cherry green tomorrow and put the dot in exactly the same place.
+                  So far all we’ve chosen is where to look. Here’s the extra thing I give the point
+              in this book. At that one place there’s a question to be settled, “Is the point there?”
+              Think of the difference between giving you the address of a crossing and asking you
+              to report whether it was marked. You and I can agree on the address before you’ve
+              told me whether you made the mark.
+                  I call that distinction the edge. I had to give an ordinary word a particular job
+              here. If I tell you to find the edge of the paper, you can run your finger across the
+              sheet until the paper runs out. For the point either answer, yes or no, concerns
+              the same place. The edge is what we can decide there. We’ve still to say how the
+              decision gets made and kept.
 
-                                         the point,
-                                                                             the edge, the question
-                                   and the nothing
+                                                                look at this crossing
 
+                                                                our question: is the point there?
+                                                                the possible answers: yes or no
 
-                                         yes and no both fit, because no takes no room
-
-                         The address stays the same. What we can settle there is whether the point is present.
-                 For the moment nobody has answered. I’ll call the edge open. From our side of
-              the page there’s plenty to see, including a drawing and an author making rather a
-              fuss about it. But what have we given the point itself that could tell it whether it’s
-              there? It has one place, no separate parts to compare, and no answer yet. From in
-              there, an unanswered point has nothing by which to tell itself from the nothing we
-              began with.
+                   Your finger can stay on the same crossing while you give either answer to the question. The edge is the
+                                                     distinction between those answers.
+                 For the moment the question is unanswered. I’ll call that open. Imagine keeping
+              just what the point has to show, its one possible address and whatever answer has
+              been settled there. You and I can tell two stories from outside. In one we say a
+              point has appeared and its question is still open. In the other we say nothing has
+              appeared to distinguish that place yet. What entry would differ between the two?
+              The address is the same and in both cases the answer is blank. That’s the precise
+              sense in which the open point can’t be told from the nothing we started with.
                  A German philosopher named Hegel had arrived at a difficulty like this by a much
               grander entrance. He began his Science of Logic with the idea of simply being. Leave
               out every detail that would make a thing this particular thing, and what remains
               by which you could recognize it? He wrote that “Pure Being and pure nothing are,
               therefore, the same.” Our little point gives me a way to feel the difficulty he meant.
-              The version that first came into my life had a dog in it.
-                                                                                                 0.1 The point   15
+                                                                                    0.1 The point   15
 
 
+In the story my dad and I watched, a boy runs into trouble trying to follow directions.
+He has a dog along for company.
     My dad and I watched The Point! together, plenty of times. The whole film is
 a father telling his son a story at bedtime. Down inside the story there’s a round-
 headed boy named Oblio, in a land where everyone and everything has a point. He’s
-sent off to the Pointless Forest with his dog, Arrow, and out there a man pointing
-in every direction at once, the Pointed Man, tells him, “A point in every direction
-is the same as no point at all!” At the open edge he’s exactly right. A point with
-its question unanswered has both answers in it, pointing every way at once, and
-nothing about it tells it from no point at all.
+sent off to the Pointless Forest with his dog, Arrow, and out there a man pointing in
+every direction at once, the Pointed Man, tells him, “A point in every direction is the
+same as no point at all!” As directions for finding your way that’s dead right. If he
+points down every path, which path did he pick for you? Our unanswered question
+leaves us in much the same position. Both answers are still possible and neither one
+has been given.
 
 
 0.1 The point
 
 Oblio and Arrow soon find out that even the Pointless Forest has a point. Back on
-our sheet there is a small difference the word “nothing” can hide. Suppose I ask
-you over the phone whether there’s a point at the crossing. A quiet line could mean
-you’re still looking. Hearing you say “no” tells me you’ve answered. Those are
-different things to come away with, even though neither one gives me a point I can
-see. I’ll call the answered edge shut. It can be shut as the point, if you said yes, or
-shut as not the point, if you said no.
+our sheet there’s a small difference the word “nothing” can hide. Suppose I ask you
+over the phone whether the crossing is marked. While I’m waiting, my answer box is
+empty. Then you tell me “no,” and I can write NO in the box. It would be a mistake
+to leave it blank. I know something now that I didn’t know a moment ago. I’ll call
+either answered state shut. “Shut as the point” means answered yes. “Shut as not
+the point” means answered no.
     I want to know what it takes to keep that answer. An ordinary coin makes a poor
 secretary for the job. Leave it heads up to mean yes and somebody can turn it over
 before the person who needs the answer gets back. So here’s the rule of this first
@@ -309,67 +314,67 @@ shut yes it stays yes, and if it shut no it stays no. Later we’ll meet machine
 keep adding to an answer, the way you can add another tick to a checklist. Staying
 settled there leaves room to learn a little more. For this one question there’s nothing
 left to add.
-
-
-
-
-                           over, and back
-
-
-
-
-                                                                             one way, once
-
-         A coin turned over and back all night settles nothing; the door swings one way, once.
 16   0 The point
 
 
-                  There’s a related idea you can try by drawing a circle on the floor. Walk into it,
-              remember which side you’re on, and walk out again. George Spencer-Brown made
-              a study of crossing boundaries like that in his book Laws of Form. His rule says “for
-              any boundary, to recross is not to cross.” Look at where your feet ended up and you
-              can see what he meant. Our point does something different on the second visit. It
-              still has the answer it got on the first.
+
+
+                                            over, and back
+
+
+
+
+                                                                                               one way, once
+
+              Turn the coin over twice and its first face is showing again. For the door, imagine a latch that catches when
+                            it shuts and stays caught. Our rule for keeping an answer works like that latch.
+                  There’s a related idea you can try with a circle drawn on the floor. Walk into
+              it, then walk back out. If all I can see is which side you’re on at the end, you
+              might as well have stayed outside. George Spencer-Brown made a study of crossing
+              boundaries like that in Laws of Form. His rule says “for any boundary, to recross is
+              not to cross.” With our point a second use of the rule leaves the first answer in place.
+              That difference matters when you’re asking what a later look can tell you.
                   That gives us three ways we could find the point. We could find the question
               waiting for an answer, or we could find either of its two answers settled. It’s tempting
               to add a fourth possibility for “shut twice.” I rather like that one, until I have to say
-              how a visitor is going to tell it from “shut once.” A date scratched beside the point
-              would do nicely, but now we’d be keeping a point and a little diary. For the time
-              being all we’ve allowed ourselves is its place and its edge.
-                  All three ways are at the same address. When I say the point moves, then, there’s
-              no journey across the page. The change from an open question to one with an
-              answer happens in the only place the point has, and the only thing there for it to act
-              on is itself. That’s what I mean by the point going in.
+              how a visitor is going to tell it from “shut once.” A tally mark for each visit would
+              do nicely, but now we’d be keeping a point and a little diary. For the time being all
+              we’ve allowed ourselves is its place and its edge.
+                  In this book a move is an instruction applied once. Think of pressing the same
+              button on two answer boxes. On a waiting box it settles an answer. On a box
+              that’s already answered it leaves the answer alone. Both count as one use of the
+              instruction. My phrase for applying it to the point is going in. You can run the whole
+              experiment with your pencil resting at the same crossing.
                   Years after the cartoon, stuck on something I’d been building by feel in my off
-              hours, I was watching a video one night about Flatland, an old novel about a Square
-              in a flat world who can’t picture a third dimension, and I said it out loud. “I get it
-              now. There’s another axis.” The Square’s other axis wasn’t a direction he’d missed
-              in his own world. It was a whole dimension his world didn’t have. A point doesn’t
-              have even one, so there’s nothing for it to go along, and the only move it has is onto
-              itself.
+              hours, I was watching a video one night about Flatland, and I said it out loud. “I get
+              it now. There’s another axis.” An axis gives you a direction along which to measure.
+              The Square could measure a journey along his sheet for as many miles as he liked
+              and never measure height above it. Now we have a smaller example where we can
+              keep the two views straight. I can move my pencil from the point to the edge of the
+              page. Pointland itself still has just one place.
                   Here’s a way to see how much of the choice we’ve actually explained. Imagine
               that I mixed up the labels on my drawing. Everywhere it said “the point” it now
-              says “not the point,” and the other way round. Follow the story again. There’s still
-              one place. The question can still be open, and whichever answer it gets, that answer
-              stays. I could hand you the two drawings and there’d be nothing in our rules to tell
-              you which labels I’d switched. So the drawing can’t decide which answer comes first.
-              To run the thing we still need somebody to choose what to try.
                                                                                                       0.1 The point   17
 
 
-                                           swap the two words
-                                open                                        open
+says “not the point,” and the other way round. Follow the story again. There’s still
+one place. The question can still be open, and whichever answer it gets, that answer
+stays. I could hand you the two drawings and there’d be nothing in our rules to tell
+you which labels I’d switched. So the drawing can’t decide which answer comes first.
+To run the thing we still need somebody to choose what to try.
+                                        swap the answer labels
+                                 open                               open
 
 
 
 
-                     shut as            shut as                 shut as             shut as
-                    the point        not the point           not the point         the point
+                      shut as          shut as             shut as          shut as
+                     the point      not the point       not the point      the point
 
-                      T H E S A M E D R AW I N G , W I T H T H E T W O W O R D S T R A D E D
+                                  FOLLOW THE ARROWS FROM OPEN
 
-
-     Swap “the point” and “not the point” all the way through, and every step holds just as it did.
+Look at the loops on the two settled answers. When the answer labels trade places, which arrows need to be
+                          drawn differently? You can leave every one where it was.
    I’ll give each choice a move of its own. Going in as the point settles an open
 question as yes. Going in as not the point settles it as no. This will be handy later,
 when the choice might come from a person at a button or a message arriving. For
@@ -385,100 +390,99 @@ and lands back on the dot it left.
 
 
 
-                                                  open
+                                                        open
 
 
-                                   going in as              going in as
-                                     the point              not the point
-
-
-
-
-                                       shut as              shut as
-                                      the point          not the point
+                                        going in as               going in as
+                                          the point               not the point
 
 
 
 
-                         Three dots on the back of a hand, and two arrows that come down on one dot.
-                  Let’s take just one move, going in as the point, and try it twice from different
-              starts. Under one finger start at open. Under the other start at shut as the point.
-              Now slide both fingers along their arrows. They bump. The open question has just
-              received its yes, while the yes that was already there has stayed put. Both fingers
-              need the same dot. That’s what I’ll call a merge.
-                  It would happen however we arranged the dots on the page. The rule says the
-              open question can land on a settled answer. It also says that answer stays where it is
-              when we try the same move on it. That’s two starts and one finish. If you looked
-              away while my fingers moved and I showed you only the dot at the end, you could
-              tell me the answer. You couldn’t tell me whether it had just been settled. The answer
-              survived the trip. What became of the trip itself is the next question.
-                  The point goes in, then, and the road it came by is gone from the dot. Does that
-              cost anything? Can a point shut for free? When this question first came up, I didn’t
-              know the answer. I felt it, that telling something from nothing couldn’t come free,
-              and I asked a machine to help me find out whether I was right or wrong. My mom
-                                                                                                              0.2 Not the point   19
+                                            shut as               shut as
+                                           the point           not the point
 
 
-and dad taught me that nothing is true just because somebody says it is, and that
-goes for what I feel, too. Here’s how it got worked out, and it starts with the road.
+
+
+              Try the instruction for yes. One arrow runs down from open to the dot on the left. The little loop above that
+                                 dot takes an existing yes back to yes. Both trials finish at the same dot.
+                 Let’s choose the move that settles an open question as yes and try it from two
+              different starts. Put a fingertip on the open dot in the drawing. Follow the arrow
+              for that move and you finish on the yes dot. Now begin on the yes dot and use the
+              same move. Its arrow curls back to yes, because that answer was already settled.
+              Two different starts have given the same finish. That’s what I’ll call a merge.
+                 It would happen however we arranged the dots on the page. The rule says the
+              open question can become a settled yes. It also says a settled yes stays yes under that
+              instruction. If you come to the drawing afterward and I tell you only “the answer is
+              yes,” you know how it ended. You have no way to tell from that answer alone which
+              start I used. That’s what I mean when I say the point has lost the road it came by.
+                 Suppose I want to keep both pieces of news, that the answer is yes and whether
+              this was the tick that settled it. Where could I keep the second one? Would I have
+              to pay anything for the room? When this question first came up, I didn’t know the
+              answer. I felt it, that telling something from nothing couldn’t come free, and I asked
+              a machine to help me find out whether I was right or wrong. My mom and dad
+                                                                                                    0.2 Not the point   19
+
+
+taught me that nothing is true just because somebody says it is, and that goes for
+what I feel, too. Here’s how it got worked out, and it starts with the road.
 
 
 0.2 Not the point
-Where does the road go? It isn’t on the dot. It isn’t anywhere else in the point this
-trip has built, because there isn’t anywhere else in it, and there are no parts to keep
-it in. So either the road is gone, or it’s somewhere that isn’t the point. That splits
-things into two worlds, and each one can be worked all the way to its end. In the
-first, a road can just vanish. Then the point goes in, two arrows meet, and that’s the
-whole story. Nothing else anywhere pays. The road is simply gone, and there was
-never anywhere it had to be. It’s the world a machine lives in when it’s drawn by
-itself. Put one on a sheet of paper with nothing else on the sheet, and when two of
-its arrows meet, the sheet is all there is, so there’s nowhere for the road to be.
-    In the second world, nothing is ever lost. I mean that exactly: no two ways the
-whole of everything can be ever land on one. The whole of everything is the point
-and whatever isn’t the point, all of it, everything outside. Now follow the two roads
-again, once with the point open and once with it already shut as the point, and
-the outside the same both times. Going in, both land with the point on the same
-shut dot. If the outside landed the same both times too, two ways the whole of
-everything can be would have landed on one, and in this world that never happens.
-So the outside has to end up different depending on which road it was. This point
-can’t keep the road, so something outside it does.
-               A R O A D C A N J U S T VA N I S H                          NOTHING IS EVER LOST
 
-             before                          after                   before                   after
- THE POINT
- OUTSIDE
+Let’s give the question two different rules to live under and see what happens. In
+the first world I’m allowed to forget how I got my answer. Write OPEN on a slip,
+erase it and write YES. On a second slip start with YES and leave it alone. Imagine a
+perfect eraser, since a smudge would be a rather good clue. All our machine keeps
+is the word on the slip. Hand me either finished slip and I can read the answer. The
+slips themselves give me nothing to go on if I want to know which one you erased.
+    In the second world, nothing is ever lost. Here is the rule I mean by that. Take
+two different starting arrangements of the whole world. Apply the same instruction
+to both. Their finished arrangements must still differ somewhere. To try that rule,
+describe the point and everything outside it in each arrangement. Start the outside
+exactly alike in both trials. Start one point open and the other already yes. Give
+both the instruction for yes. Now the points match. Can the outsides match too? Lay
+the two descriptions side by side. If the point matches and the outside matches, the
+whole of one finished description matches the other. Our rule forbids that. There
+has to be a difference outside, even though we didn’t put any difference there to
+begin with.
+                      A R O A D C A N J U S T VA N I S H            NOTHING IS EVER LOST
 
+                    before                          after        before                     after
+        THE POINT
+        OUTSIDE
 
 
 
-                                                                                                      the road, kept
-                                                     the same both times
 
+                             the same both times                     two different finishes
 
-
-                         In the first world the road is gone; in the second, the outside keeps it.
-   The first thing that falls out of that is a strange one. Take the point all alone,
-with nothing outside it at all. Then there’s nowhere for the difference to go. The
-two roads land on one dot, and that dot is all of everything, so all of everything has
-landed two on one. In this world that can’t happen, so the move can’t happen, and
-the point as this trip has built it, all alone, never shuts. It stays open forever, with
-both answers still inside it, a point that can’t be told from nothing.
+Read the top row first. Both trials finish at yes. On the bottom left the outsides match too. On the bottom
+                         right the two different outside finishes tell the trials apart.
+   Now try to run that second world with the point all by itself. We have two distinct
+starts, OPEN and YES. After the instruction, both say YES. Where can you find a
+difference between the finishes? We’ve left ourselves nowhere else to look. If we
+insist on the rule that loses nothing and on a yes that stays yes, a point alone can’t
+take that first step from open to yes. The same trouble comes up if we try settling
+no. A point that starts open under those conditions stays open.
 20   0 The point
 
 
-                  Could it shut and have everything end right then, with no next tick at all? Then
-              the shut dot has nowhere to land, and nothing lands two on one. But that only
-              works while the end isn’t counted as a way to be. Count it, the way this book counts
-              a machine that has stopped as still somewhere, and draw it as a dot of its own. What
-              comes after the end is still the end, so its arrow curls back into itself, and the shut
-              dot’s arrow comes down there too, two arrows on one dot. Counted, ending is a
-              merge, and a world where anything can end is the first world after all.
-                  Give the point a coin for company. Give the whole thing one rule and use that
-              same rule every tick. Take a picture of both the point and the coin at each tick.
-              Suppose the whole step loses nothing. That means two different pictures can’t lead
-              to the very same next picture. Let the point shut. Take three more pictures. Where
-              is the difference supposed to go? The point looks exactly the same in all of them,
-              and a coin only has two faces.
+                  I wondered whether we could end the experiment at the moment the point shuts.
+              If there really is no next step, we’ve changed the rules about time. In this book we
+              let the clock keep ticking and give a stopped machine something to report, namely
+              STOPPED. Draw a dot for that report. Try one more tick on a machine that has
+              already stopped. It still says STOPPED. Now let another machine run its last step
+              into that same dot. We got there from two different starts. Treating the end this way
+              brings the merge right back.
+                  For an outside small enough to try at the kitchen table, give the point a coin.
+              We’ll count just which face is up. Give the whole thing one rule and use that same
+              rule every tick. Take a picture of both the point and the coin at each tick. Suppose
+              the whole step loses nothing. That means two different pictures can’t lead to the
+              very same next picture. Imagine we start open and the point shuts. Take three more
+              pictures. Where is the difference supposed to go? The point looks exactly the same
+              in all of them, and a coin only has two faces.
                   Try letting a picture repeat. Put the matching pictures side by side. What did
               they look like one tick earlier? They must already have matched. Two different
               yesterdays would have given you the same today. Walk the pictures back in pairs
@@ -494,23 +498,26 @@ both answers still inside it, a point that can’t be told from nothing.
               only finitely many ways to be, you run out of pictures. In a world like that, with a
               lossless step on every tick, the point could never have made the closing move in the
               first place.
-
-                                              THE OUTSIDE’S PLACES
-                          tick 4     tick 2      tick 6   tick 1     tick 5   tick 3
+                                                  THE OUTSIDE’S PLACES
 
 
 
-                                                                                             the point,
-                                                                                          shut from tick 1
-                                                     tick 7: nowhere new
 
-              Beside anything with only so many ways to be, the point sits shut while the outside has to land somewhere
-                                                 new every tick, until it runs out.
-                 That leaves one kind of company, something with room that never runs out.
-              Thread a bead on a string. Mark places 0, 1, 2 along it, and imagine there’s always
+                              tick 4     tick 2      tick 6   tick 1     tick 5    tick 3
+
+
+
+                                                                                                   the point,
+                                                                                                shut from tick 1
+                                                         tick 7: nowhere new
+
+                   Suppose the point first shut at tick 1 and the outside has just these six places. Trace ticks 1 through 6.
+                   Where could tick 7 go? Having to reuse one of the six rules out the proposed closing in the first place.
                                                                                                 0.2 Not the point   21
 
 
+    That leaves one kind of company, something with room that never runs out.
+Thread a bead on a string. Mark places 0, 1, 2 along it, and imagine there’s always
 string for the next mark. Whatever the biggest number anybody’s touched so far,
 add one, and there’s a place nobody’s used. It’s one dimension running on forever.
 
@@ -528,14 +535,16 @@ add one, and there’s a place nobody’s used. It’s one dimension running on 
 
 Count the places along the string with your finger. However far you’ve counted, there’s always one more.
     We’ve got the room. Can we use it to shut the point and still tell how it started?
-Here’s a rule you can try on the string. Shut the point on every tick. If it was open,
-double the bead’s number and add one. If it was already shut, just double the
-number. Start open on 3 and the bead lands on 7. Start shut on 3 and it lands on
-6. Now cover both starts. Looking at 7, you know the point was open because the
-number is odd. Take away one and halve what’s left to recover the 3. Looking at 6,
-you know it was shut and you can halve the 6 straight away. The same test works at
-every mark on the string. We’ve made one closing rule that loses neither starting
-picture.
+Here’s a rule you can try on the string. Choose the instruction for yes and compare
+the two starts that finish as yes, OPEN and YES. If it was open, double the bead’s
+number and add one. If it was already shut, just double the number. Start open on
+3 and the bead lands on 7. Start shut on 3 and it lands on 6. Now cover both starts.
+Looking at 7, you know the point was open because the number is odd. Take away
+one and halve what’s left to recover the 3. Looking at 6, you know it was shut and
+you can halve the 6 straight away. The same test works at every mark on the string.
+We’ve made one closing rule that loses neither starting picture. To include the third
+possible start, leave a settled NO alone, bead and all. Its final NO already tells it
+apart from both of the cases we just tried.
     How much of that room does the shutting take? Suppose the outside has plenty
 of room, but at the start we’ve narrowed it down to ten possible places, and there’s
 no telling which road the point is on, open or already shut as the point. That’s
@@ -544,8 +553,10 @@ it already shut. One tick later the point is shut as the point in all twenty, so
 outside has to be different in every one of them, and it lands on twenty ways, twice
 the ten it could be in before. It can’t be fewer, because no two of them can land
 together. It can’t be more, because each of the twenty goes to just one next way.
-Twice as many, exactly, no less and no more. That’s one bit of room, room for one
-more yes or no, and it’s what the shutting costs.
+Twice as many, exactly, no less and no more. The name for that factor of two is one
+bit. For each of the original ten positions the outside needs room to distinguish one
+more yes-or-no answer: was the point open when we gave the instruction? That’s
+the cost we’re counting here.
 22   0 The point
 
 
@@ -570,70 +581,65 @@ more yes or no, and it’s what the shutting costs.
               different count from doubling ten to twenty when the point first shut. Moving a
               bead from place 20 to place 21 uses a new place without doubling the length of the
               string. Every tick the point stays shut, the outside has to land somewhere it hasn’t
-              been since the point shut, a new place every tick for as long as it stays shut, and
-              only something that goes on and on has enough of them. Once the point has shut,
-              a clock can count how long it has stayed that way. But suppose two histories both
-              show seven just before they shut. If both show eight afterward, how would you tell
-              which history got you there? Something has to keep that difference too. So to be
-              one thing instead of everything, a point like this has to connect to something else,
-              and that something has to go on the way a line goes on.
-                  Something else, though, and where would that be? This is Pointland, where
-              there’s the point and there’s nothing, and nothing isn’t anywhere a line could run.
-              Every step since the road went missing has been about the point this trip has built,
-              its place and its edge and that’s all. Call that the bare point. A bare point had
-              nowhere to put a road. I’ve looked beside it.
-                  There’s one place I haven’t looked, and it’s where the point’s only move goes.
-              When the point goes in it lands on itself, on the point as it was a moment before,
-              open or shut already. In the first world that earlier point is simply gone, and nobody
-              has to say where. In the second it can’t be gone, it isn’t on the dot, and there’s
-              nothing beside the dot for it to be in. So either the point never goes in at all, which
-              is where this trip left it, or the point closes over what it was, and what it was is still
-              there, in behind the dot.
-                  Take the second. It’s a choice about what going in means, of the same kind as
-              the choice of what settled means: a point keeps what it closes over. Nothing so far
-              forces it, and here’s what follows from it.
-                  Take the road from open first. The point goes in as the point, and what’s there
-              afterward is a shut dot with an open dot in behind it. Now take the other road,
-              where the point was shut as the point already and goes in again, and what’s there is
-                                                                                                               0.2 Not the point   23
+              been since the point shut, a new place every tick for as long as it stays shut, and only
+              something that goes on and on has enough of them. Once the point has shut, a clock
+              can count how long it has stayed that way. But try giving the outside a clock that
+              simply adds one, whatever the point does. Start one clock at seven beside an open
+              point and another at seven beside an already settled yes. Use the instruction for yes.
+              Both clocks now say eight and both points say yes. The clock tells you a tick passed.
+              It hasn’t kept the difference between those two starts. If we keep stepping by the
+              same rule, the outside needs endlessly many distinguishable states. A numbered
+              string is one way to supply them.
+                  So far the bead has belonged to the outside. We added it to a point that, by itself,
+              could report only its present answer. I’ll call the point with just its place and its
+              question the bare point. You can check its entire report for yourself. If all it says is
+              YES, we’ve learned just as much about yesterday as we did from the word on the
+              erased slip.
+                  Now try giving the point a memory of its own. This changes the thing we’re
+              studying. The bare point could report only its present answer. This one can report
+              its present answer and keep the whole previous state as well. Its position on the
+              page stays the same in either case.
+                  That’s a choice about what going in does. I’ll call it keeping what it closes over.
+              The earlier proof tells us what a bare point loses. Here’s what happens if we build a
+              machine that saves it.
+                  Take the instruction for yes. If the point was open, write YES on a new slip and
+              keep the old OPEN slip underneath. If it was already yes, put the new YES over the
+              old YES. A reader who sees only the top slip gets the same answer either way. Lift it
+              and you can tell the two starts apart. That’s what the extra memory buys.
+                                                                                                                0.2 Not the point   23
 
 
-a shut dot with a shut dot in behind it. Those are two different things. Stand on
-either one and it’s a shut dot like the other, with nothing on it to say which road you
-came in on, so everything about the merge still holds on the dot. But look in behind
-the dot and the road is sitting right there, an open dot in the one and a shut dot in
-the other.
-    And it doesn’t stop at one. The dot in behind may have closed over something
-itself, a tick earlier, and that one over something earlier still, dot behind dot, one for
-every time the point has gone in. They sit like beads on a string that runs straight in
-from the dot, away from you, and each new going in slides every bead one further
-along and strings the dot that just was at the front.
-    So there’s something to count now that the bare point never had, which is how
-far in a thing is: one in, two in, three in. That’s a number, and by this trip’s own
-rules a number is a dimension you could be further along in, and a thing that’s kept
-somewhere is a part. So a point that keeps what it closes over isn’t a bare point any
-more.
-    On the dot it still is, one place by the room’s count, with three ways to be and
-nothing there to say which road came in. Inside, it has parts, and it has a dimension
-of its own, the one that runs in, with a spot for every count and always one more
-past the last. It’s the bead’s string again, and nobody had to lay it down next to the
-point. The point strings it by going in.
-     came in open                      was shut already                          three ticks on
+   Do it again tomorrow. Keep the whole pile, then put the new answer on top.
+One slip down now tells you what was showing one tick ago. Two slips down tells
+you what was showing two ticks ago. That’s how to read the rows of beads in the
+drawing. Each bead further down the row is one entry further back in the record.
+   There is something new to count here, namely which entry you want. That’s
+an independent direction in which you can follow the record. I call it the point’s
+internal dimension. Its unit is one earlier entry. A visitor who can read only the
+current answer has no way to move along it. A visitor allowed to read the saved
+entries can tell one from the next.
+   So from the room we still name one location. From the full state of the machine
+we can also name a place in its history, one entry back, two back, and so on. Keeping
+an entry on every tick without ever discarding one requires room for a history with
+no fixed upper limit. That’s how this construction supplies the room the bare point
+lacked.
+      came in open                      was shut already                          three ticks on
 
 
 
 
-                     the open dot it was                     the shut dot it was                   one in
+                      the open dot it was                     the shut dot it was                   one in
 
-                                                                                                      two in
-                                                                                                        three in
-
-
-
-                    T H E S A M E D O T O N T O P; T H E R O A D I S K E P T I N B E H I N D I T
+                                                                                                       two in
+                                                                                                         three in
 
 
-    On the dot it’s the same shut dot. In behind it sits the dot it was, and behind that the one before.
+
+                     T H E S A M E D O T O N T O P; T H E R O A D I S K E P T I N B E H I N D I T
+
+
+The top bead gives the answer now. Read down the string for the answer one tick ago, then two ticks ago.
+                                   This machine keeps that history.
    Does that do what the second world asks? Take any two ways the whole of
 everything can be, counting what’s inside. Somewhere they differ, on the dot or
 some way in. Let the point go in, and each of them, whole, is now one further in,
@@ -642,14 +648,14 @@ no two ever land on one. Start with an open dot. After one tick you find that op
 dot one bead in. After two you find it two beads in. That is how you tell you have
 never been here before. Try starting with nothing but shut beads stretching inward
 forever. Put another identical shut bead in front. What would look any different?
+So in the world where nothing is ever lost, a point all alone can shut after all, and
+stay shut the way it shut, if it keeps what it closes over and its string has no end.
+Which way it shuts is still not the point’s to pick, and alone there’s nothing else to
+pick it; the count takes the way as given and comes out the same for either. How
+much room the shutting takes isn’t a choice. That a point alone has the room is one.
 24   0 The point
 
 
-              So in the world where nothing is ever lost, a point all alone can shut after all, and
-              stay shut the way it shut, if it keeps what it closes over and its string has no end.
-              Which way it shuts is still not the point’s to pick, and alone there’s nothing else to
-              pick it; the count takes the way as given and comes out the same for either. How
-              much room the shutting takes isn’t a choice. That a point alone has the room is one.
                   Could the string have an end, with room on it for only so many? Then there
               are only so many ways for the inside to be, however long the string, and that’s the
               house full of things again; the walk back never asked whether the house was beside
@@ -685,13 +691,13 @@ forever. Put another identical shut bead in front. What would look any different
               if nothing outside touches it, the usual rule lets us work back to its earlier state.
               That’s the feature the atom and the flying ball have in common here. Those laws
               have a continuum of states, running into each other the way places on a line do, and
+              there a count of single states says little, since every patch of them holds endlessly
+              many. Chapter twenty-three says what to count there instead. Chapter twenty, on
+              heat, sets out the laws and names the three places people argue over whether this
+              world is ours.
                                                                                  0.2 Not the point   25
 
 
-there a count of single states says little, since every patch of them holds endlessly
-many. Chapter twenty-three says what to count there instead. Chapter twenty, on
-heat, sets out the laws and names the three places people argue over whether this
-world is ours.
     Chapter twenty-three comes back to it with a thesis that asks less wherever there
 are only so many ways: that nothing, taken with everything it touches, gets more
 crowded on its own. Under that thesis a road can blur, going on by chance to more
@@ -728,13 +734,13 @@ YES and NO. What opposite answer could they write on the blank? Leave it blank
 and you’ve just used a rule the logician Stephen Kleene worked out for reasoning
 with three values. The philosopher Saul Kripke used it to study sentences whose
 truth is still unsettled. Bring the slips back to our point. The blank can become
+either answer. Once the ink is down, you can tell which answer was given. What on
+the slip tells you how much it cost to write?
+    Could answered yes-or-no questions be what a physical thing is made of? The
+physicist John Wheeler called that idea “it from bit.” Chapter twenty-one gives his
 26   0 The point
 
 
-              either answer. Once the ink is down, you can tell which answer was given. What on
-              the slip tells you how much it cost to write?
-                  Could answered yes-or-no questions be what a physical thing is made of? The
-              physicist John Wheeler called that idea “it from bit.” Chapter twenty-one gives his
               words. Here’s a smaller question we can actually check on our dots. Start two fingers
               on different dots and move them once. Did they land together? If they did, that
               move lost a distinction. In 1989 Francis Heylighen, building on Spencer-Brown’s
@@ -769,22 +775,22 @@ truth is still unsettled. Bring the slips back to our point. The blank can becom
               Anderson and Mohamed Gouda proved a corresponding result for a model built out
               of gates and wires. Even there you can have to wait past any deadline you picked in
               advance.
+                  Those are about how long a settling can take. Chapter zero’s is counting, and
+              it says that where nothing is lost and the room is finite, a point doesn’t shut at all.
+              Working it out inside a point I haven’t found anywhere else.
+                  Here’s the whole of what a Thiele machine is, and a point is small enough to
+              hold up against all of it at once. There has to be a thing, and here it’s the point.
+              There have to be moves, and it has two, going in as the point and going in as not
                                                           0.3 The point and the room you drew it in   27
 
 
-    Those are about how long a settling can take. Chapter zero’s is counting, and
-it says that where nothing is lost and the room is finite, a point doesn’t shut at all.
-Working it out inside a point I haven’t found anywhere else.
-    Here’s the whole of what a Thiele machine is, and a point is small enough to
-hold up against all of it at once. There has to be a thing, and here it’s the point.
-There have to be moves, and it has two, going in as the point and going in as not
 the point. There has to be a way to tell how settled it is, where settled never goes
 back, and it has open and shut, with shut staying shut. There has to be some run
 that actually settles it, and there is, starting open and going in once, with the point
 drawn by itself the way every machine in this book is drawn. There has to be a price
 on every move, nothing or more, never a refund. And there’s one rule, that a move
 that settles something costs something.
-    Now write down what going in costs, a price of 1 on each of the point’s moves.
+   Now write down what going in costs, a price of 1 on each of the point’s moves.
 Where does it get kept? Not on the dot, since there’s nowhere on a dot to keep
 anything. It goes beside the drawing, a tally mark next to the three dots on the back
 of your hand, and another each time the point goes in, a row of marks that only
@@ -796,7 +802,7 @@ machine. Write 0 there instead, as if going in were free, and it meets every lin
 the rule, and at 0 it isn’t one. Look where the charge sits, too. On the dot, the move
 that settles the edge and the move where two arrows meet are the same move, so
 the charge lands right on the merge.
-    Now squint, so the two shut dots run together into one, and all you’re asking is
+   Now squint, so the two shut dots run together into one, and all you’re asking is
 whether it’s shut. Two dots, open and shut, and going in sends both of them to shut.
 That’s a latch, and chapter four draws it on a sheet of paper as two boxes, NO and
 YES, puts a coin in NO, and gives it one move, a stamp that sends NO to YES and
@@ -810,16 +816,16 @@ shut is already there.
 Draw a line down a sheet of paper. Put a dot just off the line. Now hold the tip of
 the pencil an inch above the line. Still off it? Yes. Could you have put that second
 dot anywhere on the sheet?
+   That’s what I mean by the space around the line. Take the line out of the sheet
+and there’s paper left. Take the very same line out of the room and the place your
+pencil is hanging is left too. You have to tell me where you drew the line.
+   Give each place on the line the little edge we’ve just built. Start open. Shut it
+either way for one mark. Carry it along the line if you like. Once shut it stays the
+way it shut. Can you do the same thing off the line? Pick a dot off it and try. You
+only need one place on either side to get the machine going there. If a side is empty
 28   0 The point
 
 
-                 That’s what I mean by the space around the line. Take the line out of the sheet
-              and there’s paper left. Take the very same line out of the room and the place your
-              pencil is hanging is left too. You have to tell me where you drew the line.
-                 Give each place on the line the little edge we’ve just built. Start open. Shut it
-              either way for one mark. Carry it along the line if you like. Once shut it stays the
-              way it shut. Can you do the same thing off the line? Pick a dot off it and try. You
-              only need one place on either side to get the machine going there. If a side is empty
               you can’t start there. If all you give a dot is its address, you can keep reading that
               address forever and nothing will have changed.
                  That’s one way to give both sides moves. A cut can also take a move away. Draw
@@ -829,7 +835,6 @@ dot anywhere on the sheet?
 
 
               0.4 Where did the difference go?
-
               Watch the point shut. Come back a tick later. It’s shut. Come tomorrow and it’s shut.
               Looking straight at the point, which of those looks was the first?
                   Try it with the room in the picture. Use one rule for the whole, at the closing and
@@ -853,16 +858,16 @@ dot anywhere on the sheet?
               proved there wasn’t one.
                   That’s the count. After ten ticks there can be ten shut ticks behind this room.
               There can’t be eleven, for the very same reason. Another tick and even that answer
+              changes. We didn’t put a clock in the room. We asked where the room could have
+              come from.
+                  From inside, open and already shut can both give shut. From outside, the two
+              whole pictures have to be different. Give each move a price of one and a mark that
+              stays has paid its toll on either side. To make the outside mark something a reader
+              can actually test, keep the first room picture. Is the room different from this one?
+              On the next tick it is, and no shut tick can ever land on that first picture again. This
                                                                                0.5 Which point do you get back?   29
 
 
-changes. We didn’t put a clock in the room. We asked where the room could have
-come from.
-   From inside, open and already shut can both give shut. From outside, the two
-whole pictures have to be different. Give each move a price of one and a mark that
-stays has paid its toll on either side. To make the outside mark something a reader
-can actually test, keep the first room picture. Is the room different from this one?
-On the next tick it is, and no shut tick can ever land on that first picture again. This
 takes a way of telling two rooms apart. The mark followed from the motion. The
 price was ours to write down.
    What if there are several ways to stay shut? Now the point itself might have
@@ -872,7 +877,6 @@ for every tick. In that last example one room is enough for all time.
 
 
 0.5 Which point do you get back?
-
 Put the pencil back on your dot. If you ask where all this happened, you can put
 your finger on the very point where you began. The address stayed put. Erase the
 address and hand me only what the point holds. If two places could hold exactly
@@ -897,15 +901,15 @@ Trace from the outside in. Count the unbroken edges until your finger reaches th
                                    move do to the little mark inside?
     Give me the finished drawing. I’ll go past each shut edge until my finger comes
 to the first open one. However many times you went in, that’s how many shut edges
+you laid over the starting whole. You never disturbed a thing beneath them. So
+I can tell you how old the drawing is, and there under my finger is your starting
+whole again. What I can’t always tell you is which instruction you used at each step.
+    Start shut the same way all the way in. Add one more shut edge just like the
+others. Where should my finger stop? The drawing looks exactly as it did before.
+That’s why I asked you to start open.
 30   0 The point
 
 
-              you laid over the starting whole. You never disturbed a thing beneath them. So
-              I can tell you how old the drawing is, and there under my finger is your starting
-              whole again. What I can’t always tell you is which instruction you used at each step.
-                  Start shut the same way all the way in. Add one more shut edge just like the
-              others. Where should my finger stop? The drawing looks exactly as it did before.
-              That’s why I asked you to start open.
                   Let’s go back out the way this trip came in, and watch for the same shape at
               bigger sizes. Out on the line, a counter you run with a pencil writes 3, then 4, then
               5, and stops at 5, and once it’s stopped, 5 goes to 5 and 4 goes to 5. Two arrows,
@@ -11771,8 +11775,8 @@ everything above is held.
 
                               up                     down                            up                still down
                           T W O S TA C K S , S I D E B Y S I D E                A PA I R S TA N D I N G O N A PA I R
-                               each upper cup waits                                  the upper pair waits
-                                for the cup under it                                  for both lower cups
+                               each upper cup waits                                   the upper pair waits
+                                for the cup under it                                   for both lower cups
 
                Four cups built two ways, with the lower left cup turned up. In the two stacks the upper left cup turns, and
                                 in the pair on the pair it’s held, because the lower right cup is still down.
@@ -12566,7 +12570,6 @@ whether any later move may remove it.
 
 
                23.15 What did the reader get?
-
                Put two boxes on the table. Press either button and the box prints zero. One of them
                also adds one to a counter inside. After the first press that counter will never again
                read zero. If all you can ask for is the next printed answer, what did the second box
@@ -14631,15 +14634,15 @@ names the people who hold it and the people who push back.
 
 A.5 Words this book builds
 
-The point: one place, with no dimension to be further along in and no parts, and one
-question, whether it’s there, which is its edge. Open, it can’t be told from nothing.
-Shut, as the point or as not the point, it stays shut the way it shut. That’s three dots
-on the back of a hand, and its only move, going in, lands two arrows on one of them.
+A geometric point picks out one location. Chapter zero gives it one question as well,
+whether the point is there. The question can still be open, or it can have a settled
+yes or a settled no. Those are the three dots on the back of a hand. Applying the
+instruction for yes to either open or an existing yes gives yes, so the two arrows
 380   A Things I had to learn first
 
 
-               Every Thiele machine in the book, read through the right yes-or-no question, carries
-               that shape at a bigger size. Chapter zero.
+               meet. A larger Thiele machine can show the same one-way change when you ask
+               the right yes-or-no question.
                    A thing, a move, a run, a price, and a way to tell how settled the thing is, where
                settled never goes back: chapter zero. The toll is the one rule: a move that settles
                something more than it was costs something. A Thiele machine is all of it together,
