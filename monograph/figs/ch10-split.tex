@@ -1,4 +1,4 @@
-\begin{thfigure}{Start at a dot on the NO side. Some moves can keep you there. If you cross to YES, try tracing a further arrow back to NO. That's the direction the split remembers.}
+\begin{thfigure}{Follow a black arrow through the gap between the two lower ovals. From each end of that arrow, trace the thin line up to its large dot. You've found the two ends of the red arrow. Now try a black arrow whose ends lie in the same oval. Which loop above fits that move?}
 \begin{tikzpicture}[x=1cm,y=1cm]
   \def\pip#1#2{\fill[th-ink] (#1,#2) circle (0.06);}
   \tikzset{small tip/.style={-{Stealth[length=2mm,width=1.5mm,round]}}}
@@ -16,7 +16,7 @@
   \thline[th pen,th tip]{(2.76,4.13) .. controls (1.95,5.25) and (4.05,5.25) .. (3.24,4.15)}
   \thline[th pen,th tip]{(8.76,4.13) .. controls (7.95,5.25) and (10.05,5.25) .. (9.24,4.15)}
   \thline[th red,th tip]{(3.42,3.9) -- (8.56,3.9)}
-  \node[th small,text=th-faint] at (6.0,3.55) {nothing comes back};
+  \node[th small,text=th-ink] at (6.0,3.55) {nothing comes back};
   % ---------------- a machine laid onto it: every state on one dot, every move along an arrow ----------------
   % the two buckets
   \fill[th lighthatch] (3.1,1.2) ellipse (2.2 and 1.3);

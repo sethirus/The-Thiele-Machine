@@ -4028,261 +4028,261 @@ page	line	decision	reading	revision	original
 134	33	retain	Keep withdrawn as a second dated event attached to the same version, rather than silently rubbing out the first.		turns out bad, the fix is another act on top, a second record that says “withdrawn.”
 134	34	retain	The first entry must remain after withdrawal. A later reader can inspect both acts.		The first one never quietly comes back down. So “I can lean on it right now” is three
 134	35	revise	The three conditions alone cannot certify that a defective checker tested the intended property.	Ask about version, closure and withdrawal, then ask how far down the list the clerk actually got.	things at once: closed, not withdrawn since, and the thing unchanged.
-135	1	pending			CHAPTER 10
-135	2	pending			What structure is
-135	3	pending			Put three cups together at one end of the table and two at the other. They’re five
-135	4	pending			cups. They’re also two groups. Pick up a cup and move it across. You still have five
-135	5	pending			cups. What did you just change? That’s what I want the word “structure” to be able
-135	6	pending			to tell me.
-135	7	pending			I used that word for most of my life without once looking at it, which I suspect is
-135	8	pending			true of most people and most words, and it’s fine, right up until you do something
-135	9	pending			stupid. The stupid thing I did was build a machine that charges for keeping some-
-135	10	pending			thing. You can arrange things however you like, and the machine lets you put any
-135	11	pending			price on the arranging, including none. But the moment an arrangement has to stay,
-135	12	pending			the moment you ask the machine to keep it, or to vouch for it, to put its own name
-135	13	pending			on the claim that these things belong together, there’s a charge, and it isn’t zero.
-135	14	pending			Chapters two and three showed why. What was in front of me, standing there with
-135	15	pending			the thing built, was a model that charges for keeping structure, and I could not have
-135	16	pending			told you what structure was. It didn’t care. It can’t nod along the way a person does.
-135	17	pending			It needed the word to hold still, and the word had never held still for anyone, least
-135	18	pending			of all me.
-135	19	pending			10.1 Turn the paper
-135	20	pending			Draw a square. Put a dot on its top left corner. Give the paper a quarter turn on the
-135	21	pending			table. Is the dot still at the top left as you look down? No. Now ask whether all four
-135	22	pending			sides still have the same length. Yes. Run your finger along a side before and after
-135	23	pending			the turn. The ink moved with the sheet. The line stayed the same length.
-135	24	pending			Now draw a second square twice the size. You can keep angles and lose lengths.
-135	25	pending			Pull two corners apart until you have a long rectangle. You can keep four right angles
-135	26	pending			and lose the equality of the sides. So if you and I are going to agree about which
-135	27	pending			drawings have the same structure, one of us had better say what we’re allowed to
-135	28	pending			do to them and what we’re asking to survive.
-135	29	pending			Put the five cups beside the drawing. Here there are three cups in one group
-135	30	pending			and two in the other. Swap two in the first group. The grouping survives. Move
-135	31	pending			one cup across and it changes. You can mark that grouping on the paper. You can
-135	32	pending			135
-136	1	pending			136   10 What structure is
-136	2	pending			also rub out what you drew. What would it take for the machine itself to keep the
-136	3	pending			distinction?
-136	4	pending			I came at that question through a rendering engine. Going back through what
-136	5	pending			other people meant by structure took me from a string and a square to maps between
-136	6	pending			things, and even to guessing the next letter of a word. The route through those
-136	7	pending			sources, including where they disagree, is on page 407. First try putting the groups
-136	8	pending			on Turing’s tape.
-136	9	pending			10.2 No place for a grouping
-136	10	pending			You built Turing’s machine on a table in chapter one: a tape, a head, a state, and a
-136	11	pending			card of rules. A laptop or a phone or a server differs from it in speed, space, energy
-136	12	pending			and cost. Underline that last word. Cost is where this book lives.
-136	13	pending			Now do the thing I did, and do it honestly. Look through those four parts for
-136	14	pending			a place that says “these squares belong together.” There isn’t one, and that’s not
-136	15	pending			me failing to look. Everything the machine is at any moment is which state it’s in,
-136	16	pending			where the head is, and what’s on the tape, and the table says what happens next,
-136	17	pending			and that’s the full list. So any grouping has to live in the states and the table, as a
-136	18	pending			rule, or on the tape, as symbols, which is to say as bytes like any other bytes. The
-136	19	pending			machine can hold a grouping. It just has no place where holding one is different
-136	20	pending			from holding anything else.
-136	21	pending			In 1972 David Parnas, a software engineer, wrote a short paper on how to cut
-136	22	pending			a program into modules. He took one small program and cut it two ways. Both
-136	23	pending			worked. But one was easy to change later and the other wasn’t, and the easy one
-136	24	pending			could be “much less efficient” if talking between modules cost anything. His point
-136	25	pending			was that a module is “a responsibility assignment,” a decision about who answers
-136	26	pending			for what, and how you cut decides what every later change costs. If you’ve ever
-136	27	pending			maintained someone else’s code, you’ve paid for their cut the way Parnas said you
-136	28	pending			would, probably at two in the morning. What survives the push is that a division is
-136	29	pending			a commitment: it changes what the work costs, and it is no caption, no label stuck
-136	30	pending			on afterwards. I’d like to say the thing I built understood that from the beginning. It
-136	31	pending			didn’t. I did, eventually.
-136	32	pending			10.3 The smallest piece
-136	33	pending			Now the sentence I wanted to say at the top and had no right to until here, and even
-136	34	pending			here I have to split it in two, because half of it is a textbook fact and the other half
-136	35	pending			is me. The piece of structure I’m going to start from is a cut: a pile sorted in two,
-136	36	pending			with a door between the halves that swings one way. A partition is the cut with the
-136	37	pending			door taken off, and the partition comes with a textbook fact, so I’ll do that half first.
-137	1	pending			10.3 The smallest piece   137
-137	2	pending			Can you give me the groups without naming a single group? Take the buttons
-137	3	pending			out of a drawer. If you tell me for every pair whether they belong together, I can
-137	4	pending			sort them. If you hand me the sorted piles, I can answer every question about a pair.
-137	5	pending			Paul Halmos works through this switch in his 1960 book Naive Set Theory, section
-137	6	pending			seven. He calls the piles a partition and the rule for pairs an equivalence relation.
-137	7	pending			The catch is that I can’t answer the pair questions any way I please. If I say the red
-137	8	pending			button belongs with the blue one and the blue with the white, can I put the red and
-137	9	pending			the white in different piles? Try it.
-137	10	pending			Leave those three buttons in front of you. Here’s how to tell which answers let us
-137	11	pending			make real piles. Say two things count as the same when they’re in the same group.
-137	12	pending			Is everything the same as itself? Yes, it’s in its own group. If a is with b, is b with a?
-137	13	pending			Yes. If a is with b and b is with c, is a with c? They’re all in b’s group, and b is only
-137	14	pending			in one group, so yes. Now go the other way: start with any “counts as the same”
-137	15	pending			that follows those three rules, and gather everything the same as a into one group.
-137	16	pending			Could two of those groups overlap without being the same group? If something is
-137	17	pending			the same as a and the same as b, then by the rules a is the same as b, so their groups
-137	18	pending			are one group. So the groups never half-overlap: you get a clean sorting. And doing
-137	19	pending			one and then the other lands you back where you started. That’s the whole proof,
-137	20	pending			and it’s textbook mathematics.
-137	21	pending			And the smallest structure that sorts, by my ruler, the one question, is the same
-137	22	pending			object a third time. Put a yes-or-no question to every thing in the pile. The ones that
-137	23	pending			say yes are one group and the ones that say no are the other. Going the other way, a
-137	24	pending			sorting into two groups becomes a question the moment you point at one group and
-137	25	pending			call it “yes.” The only thing a question has that the sorting doesn’t is which group
-137	26	pending			got the label. So the set theorist’s first step and the logician’s first step are the same
-137	27	pending			step, and nobody has to pick a side, which is a relief, because it’s an argument you
-137	28	pending			can lose with yourself for a long time.
-137	29	pending			Now put the door back. In chapter five you met “at or below,” with its two rules:
-137	30	pending			every place is at or below itself, and at or below carries across a third place. It
-137	31	pending			doesn’t have to go both ways. Take the places that are each at or below the other,
-137	32	pending			and put them in one group.
-137	33	pending			Does “each at or below the other” follow all three of sameness’s rules? It does.
-137	34	pending			Every place is at or below itself, the phrase reads the same from either end, and it
-137	35	pending			carries across a third place because at or below does. So it’s a clean sorting, the
-137	36	pending			buckets. And between buckets, “at or below” only goes one way: if two buckets
-137	37	pending			were each at or below the other, they’d be one bucket. So every order is a sorting
-137	38	pending			with doors between the groups, and every door swings one way.
-137	39	pending			Going the other way round takes one more thing. A sorting with one-way doors
-137	40	pending			is an order only if the doors chain, A below B and B below C giving A below C, and
-138	1	pending			138   10 What structure is
-138	2	pending			here they do, because at or below carries across a third place. Take the doors off
-138	3	pending			and a sorting is what’s left.
-138	4	pending			A yes-or-no question is the smallest case of that: two buckets, no and yes, and
-138	5	pending			one door from no to yes. The point shutting on its edge, in chapter zero, is a move
-138	6	pending			through that one door. What chapters one through three found keeping takes is
-138	7	pending			what it costs to go through it and not come back.
-138	8	pending			That’s the part we can get from the buttons. The other half is mine, so hold it
-138	9	pending			looser, because Halmos says nothing about “smallest” or “first,” and I’d be lying
-138	10	pending			if I let his page number carry my sentence. In what I build, things come in this
-138	11	pending			sequence: a pile, then a split of the pile with a door across it, then more splits at
-138	12	pending			once, which is an order. The groups come first because a question needs something
-138	13	pending			to be about, and a door needs two sides to stand between. That’s the sequence for
-138	14	pending			my construction. It isn’t a law that every account of structure has to start by sorting.
-138	15	pending			You could start with arrows between the things themselves and no groups at all, and
-138	16	pending			people do, and nothing I’ve shown you rules that out.
-138	17	pending			So try that road, and measure it with the same kind of ruler: count dots first,
-138	18	pending			and when that ties, count arrows between different dots. One dot can’t tell anything
-138	19	pending			apart. Two dots with no arrow between them is a plain split, with no door. So
-138	20	pending			the smallest picture with a direction in it has two dots, call them NO and YES, a
-138	21	pending			do-nothing loop on each so a thing is allowed to stay put, and one arrow from NO
-138	22	pending			to YES with nothing coming back. Category theorists call it the walking arrow.
-138	23	pending			Now lay any machine onto it, putting every state on one of the two dots so that
-138	24	pending			every move of the machine follows an arrow in the picture. The dots sort the states
-138	25	pending			into two buckets, the loops let a move stay where it is, and the one arrow lets a
-138	26	pending			move cross from NO to YES. There’s no arrow back, so no move goes from YES to
-138	27	pending			NO. That’s a split with a one-way door, exactly, and every split with a one-way door
-138	28	pending			lays onto the picture that way.
-139	1	pending			10.4 Buckets   139
-139	2	pending			NO                                                         YES
-139	3	pending			nothing comes back
-139	4	pending			A MACHINE LAID ONTO IT
-139	5	pending			Start at a dot on the NO side. Some moves can keep you there. If you cross to YES, try tracing a further
-139	6	pending			arrow back to NO. That’s the direction the split remembers.
-139	7	pending			So the arrow road doesn’t come out smaller, but the two rulers don’t bottom out
-139	8	pending			on the same thing either. By the names ruler the bottom is one question; by the
-139	9	pending			arrow ruler the bottom with a direction in it is the walking arrow. The question
-139	10	pending			gives you the split and the label, and the door is the one thing the toll adds. The
-139	11	pending			honest sentence is: a split with a door across it is where I chose to start, and it’s the
-139	12	pending			smallest start that can settle anything. If you have a smaller start that can settle, by
-139	13	pending			a ruler you can state, I want to see it. It would change this book.
-139	14	pending			10.4 Buckets
-139	15	pending			So I’ll do the symmetric half once, for real, because it’s the half you can do with your
-139	16	pending			hands. Take everything in front of you and sort it into buckets, with nothing in two
-139	17	pending			buckets and nothing left on the floor, and that’s the whole of the definition. A pile of
-139	18	pending			toy blocks will do. What could it possibly cost to say which ones belong together?
-139	19	pending			Take ten blocks, and put the red ones in one bucket, the square ones in another
-139	20	pending			and everything else in a third. Now a red square turns up, as they do, and you’ve
-139	21	pending			got your first crisis: it belongs in two buckets and the rule says one. So this isn’t a
-139	22	pending			partition yet, and you have to decide which bucket wins. That decision is the whole
-139	23	pending			thing, because a partition is a pile of small rulings like that one, and once you’ve
-139	24	pending			made them all, the pile is holding a fact it wasn’t holding a minute ago.
-139	25	pending			The blocks are in buckets now. What did we buy ourselves by doing the sorting?
-139	26	pending			Watch what it does to one question. Before the buckets, “are these two in the same
-139	27	pending			group?” means working it out: go find the first one, go find the second one, apply
-139	28	pending			the rule to each, and compare. After the buckets, it’s a glance. Read the first one’s
-139	29	pending			bucket, read the second one’s bucket, and you’re done. That’s two lookups whether
-139	30	pending			the pile has ten blocks or a billion, as long as you already have each block’s address
-140	1	pending			140   10 What structure is
-140	2	pending			in hand and the table retrieves a label in one operation. Those are assumptions
-140	3	pending			about access and cost. A pile with no addresses, or an index that has to be searched,
-140	4	pending			doesn’t get that same two-lookup rule.
-140	5	pending			Label each block and write its bucket number beside its name. Hand me two
-140	6	pending			names. I can now look up the two numbers and tell you whether those blocks
-140	7	pending			share a bucket. Give me only a heap of blocks, already sorted, and I may have to
-140	8	pending			search bucket after bucket to answer. The grouping is the same in both cases. What
-140	9	pending			changed is how you left it for the next person to read.
-140	10	pending			That’s why a database has an index. Somebody built the list, it takes room to
-140	11	pending			keep it, and if a block changes buckets its entry needs changing too. Some groupings
-140	12	pending			are cheap to read already. If your rule is “evens here, odds there,” the last digit of
-140	13	pending			each number answers the question on the spot.
-140	14	pending			Go back to the bucket list. Who wrote it? Where was it kept? Did anybody
-140	15	pending			check it against the blocks? When did somebody start trusting it enough to leave
-140	16	pending			the blocks alone? You can do the first job and leave the next three for somebody
-140	17	pending			else. The price I want to understand lies between the last two. Moving blocks into
-140	18	pending			buckets hasn’t shown that anyone had to pay it.
-140	19	pending			So who, in everything I read, says what has to be paid? I found three answers that
-140	20	pending			come close, and I’ll be exact about how close, because this is the edge of what I know.
-140	21	pending			Rolf Landauer, in 1961, and Charles Bennett after him, say that any step which takes
-140	22	pending			two possible situations and makes them one, like erasing a bit or merging two paths
-140	23	pending			a computation could have taken, has a floor when it removes uncertainty under
-140	24	pending			their thermodynamic assumptions. Landauer gives that floor as heat. Bennett gives
-140	25	pending			it as entropy handed to the parts of the device that don’t hold the information, or to
-140	26	pending			its surroundings, usually as heat, though it needn’t be. That’s Landauer’s principle,
-140	27	pending			and it’s a physical claim about how the device and its surroundings are prepared.
-140	28	pending			Chapter twenty works it out from what you have to grant: that nothing is lost,
-140	29	pending			that something warm around the device starts knowing nothing about it, and that
-140	30	pending			whatever runs the step knows nothing about the two together and ends where it
-140	31	pending			began. Of everything I’ve found, it’s the place where a fact about information turns
-140	32	pending			into a fact about heat, though at room temperature the amount for one bit is far too
-140	33	pending			small to show up on anybody’s electricity bill.
-140	34	pending			In 2012 a lab in Lyon erased one bit, held in a single tiny bead, and measured
-140	35	pending			the average heat it gave off coming down toward Landauer’s floor as the erasing
-140	36	pending			was slowed, and other labs have found the same since. Not everyone accepts the
-140	37	pending			principle in general, and I’ll come back to the people who don’t.
-140	38	pending			So is sending blocks to buckets a step of that kind? It depends on what you keep.
-140	39	pending			Say you keep each block and write its bucket next to it, on a spot you knew was
-140	40	pending			blank. Then you’ve merged nothing, because you can read the block right back
-140	41	pending			off the pair. You have spent something, though, the blank spot the label now sits
-141	1	pending			10.4 Buckets   141
-141	2	pending			on, which the machine hadn’t used before, and any heat from the writing depends
-141	3	pending			on how the writing is done. That was Bennett’s whole point in his 1973 paper: a
-141	4	pending			computation which keeps its inputs, and keeps enough of its working to retrace its
-141	5	pending			steps, can be run without any merging step at all, and it pays for that by taking fresh
-141	6	pending			states.
-141	7	pending			Now say you throw the block away instead and keep only the bucket label. Two
-141	8	pending			different blocks can leave the same label behind, and that’s a many-to-one step, the
-141	9	pending			kind Landauer charges for. People call both of those “sorting into buckets.” Only the
-141	10	pending			second loses a distinction. So the bucket by itself doesn’t hand you Landauer’s heat.
-141	11	pending			The forgetting does, when there is forgetting into something warm, and keeping
-141	12	pending			instead is paid for with fresh states. Whether a given machine forgets is a question
-141	13	pending			about that machine, and it has to be answered on the page, so I won’t wave at it
-141	14	pending			here.
-141	15	pending			Suppose I send you a row of a hundred alternating zeros and ones. I could save
-141	16	pending			space by sending the instruction to repeat 01 fifty times. Count the space for the
-141	17	pending			instruction too. That’s Jorma Rissanen’s idea for pricing a description. How many
-141	18	pending			digits does it take to tell you to repeat something? We have to agree on a code before
-141	19	pending			we can count them. That’s the point Peter Grünwald makes. Now suppose the code
-141	20	pending			for repeating 01 changes. How many pieces of the program will you have to open
-141	21	pending			to fix it? That’s what David Parnas’s way of drawing a boundary between pieces
-141	22	pending			buys you. The cost shows up when somebody has to make a change. Peirce, in 1879,
-141	23	pending			priced research itself: in his words, “the relations between the utility and the cost
-141	24	pending			of diminishing the probable error of our knowledge.” Abraham Wald’s sequential
-141	25	pending			tests, from 1945, are built to need fewer samples, on average, than a test of fixed
-141	26	pending			size with the same chance of being wrong. Those two price the looking and the risk
-141	27	pending			in the answer. Neither puts a price on the step that locks the answer in.
-141	28	pending			And that’s where it stops. Rovelli, back in chapter six, prices a choice that sticks,
-141	29	pending			but his choice is one nobody could predict, which that section showed is a different
-141	30	pending			act. I couldn’t find anyone who says that the moment you vouch for a grouping,
-141	31	pending			the moment you stand behind “these belong together,” has a price of its own. Just
-141	32	pending			arranging them that way is a different act. That could mean nobody says it. It could
-141	33	pending			mean I didn’t find the person who does. I honestly can’t tell you which.
-141	34	pending			So that’s where I am at the end of one word. A grouping, the act of making it,
-141	35	pending			the information kept about it, and a commitment to rely on it are four different
-141	36	pending			things, and the blocks let you separate them with your hands. Now take them down
-141	37	pending			to the smallest case there is: a bucket with two sides, one block, and a ruling that
-141	38	pending			sticks. That’s a thing settling on one side of a line and staying there, the case the first
-141	39	pending			chapters started from, where they showed what keeping it takes. What I build from
-141	40	pending			here keeps chosen distinctions in a state, and I should say which ones, because some
-141	41	pending			were there from the start and some get recorded along the way, and those aren’t
-142	1	pending			142   10 What structure is
-142	2	pending			the same case. A box that already says YES can sit there forever under a do-nothing
-142	3	pending			rule, with no merge and no fresh states. The count in chapters one through three
-142	4	pending			starts at NO and follows a new YES that stays, under one fixed rule with a move
-142	5	pending			for every state. That’s the case the merge-or-fresh conclusion covers. A grouping by
-142	6	pending			itself doesn’t hand you that run, or its price.
+135	1	retain	The chapter numeral marks a fresh investigation after the one-way door.		CHAPTER 10
+135	2	retain	Keep the plain question of what structure means. The cups make it answerable.		What structure is
+135	3	retain	Three and two are small enough to arrange at opposite ends of a table.		Put three cups together at one end of the table and two at the other. They’re five
+135	4	revise	Which cup moved matters if I want to test whether the same two objects are together.	Give them names and slide C across.	cups. They’re also two groups. Pick up a cup and move it across. You still have five
+135	5	retain	Keep asking what changed while the number of cups remained fixed. Count the groups too.		cups. What did you just change? That’s what I want the word “structure” to be able
+135	6	retain	The author wants the word to answer a question for him. Keep that personal motive.		to tell me.
+135	7	retain	Keep the author's admission that he used the word before examining it.		I used that word for most of my life without once looking at it, which I suspect is
+135	8	revise	The conjecture about most people and the mention of stupidity make the novice an unnecessary target.	Limit the admission to the author discovering what his own card required.	true of most people and most words, and it’s fine, right up until you do something
+135	9	revise	Building a machine is the reason the usual loose language stopped being enough.	Let the author sit down to write its prices.	stupid. The stupid thing I did was build a machine that charges for keeping some-
+135	10	retain	Arranging the cups can be free under the book's chosen price card.		thing. You can arrange things however you like, and the machine lets you put any
+135	11	revise	The moment an arrangement has to stay is too broad; a machine may start settled.	Require a first change to a lasting answer.	price on the arranging, including none. But the moment an arrangement has to stay,
+135	12	revise	Keeping, vouching and naming a group are not interchangeable operations.	Specify the question, a move raising the record and the permitted later moves.	the moment you ask the machine to keep it, or to vouch for it, to put its own name
+135	13	retain	Retain a positive toll on the recorded change as part of the author's machine.		on the claim that these things belong together, there’s a charge, and it isn’t zero.
+135	14	revise	A chapter reference in place of a description interrupts the immediate exercise.	Let the price card say why the condition on the move matters.	Chapters two and three showed why. What was in front of me, standing there with
+135	15	retain	Retain the author's surprise that building the model left him uncertain about the word.		the thing built, was a model that charges for keeping structure, and I could not have
+135	16	revise	The machine can't nod is vivid but still doesn't tell me what the programmer needs.	Put the author in front of the actual card with a missing rule.	told you what structure was. It didn’t care. It can’t nod along the way a person does.
+135	17	revise	Never held still for anyone is an unsupported claim about every other writer.	Let the missing specification be the speaker's own difficulty.	It needed the word to hold still, and the word had never held still for anyone, least
+135	18	retain	Keep the personal embarrassment as the end of the thought.		of all me.
+135	19	retain	Turn the paper is a literal instruction. Preserve it as the heading.		10.1 Turn the paper
+135	20	revise	Quarter turn needs a direction if I am to predict the new corner.	Turn clockwise with the reader staying put.	Draw a square. Put a dot on its top left corner. Give the paper a quarter turn on the
+135	21	revise	No as the answer stops before identifying where the corner actually went.	Name the top right and test the side against two marks.	table. Is the dot still at the top left as you look down? No. Now ask whether all four
+135	22	revise	Running my finger gives me no independent record of its length.	Mark both ends of one side on a separate strip.	sides still have the same length. Yes. Run your finger along a side before and after
+135	23	retain	The side keeps its length under the turn. Try the very same strip after turning the drawing back.		the turn. The ink moved with the sheet. The line stayed the same length.
+135	24	revise	Twice the size is ambiguous between length and area.	Draw sides twice as long.	Now draw a second square twice the size. You can keep angles and lose lengths.
+135	25	revise	Pulling two corners of ink isn't a physical way to get a rectangle.	Draw a second rectangle and test its angles with a paper corner.	Pull two corners apart until you have a long rectangle. You can keep four right angles
+135	26	retain	Four right angles survive while equality of side lengths need not. Keep both checks.		and lose the equality of the sides. So if you and I are going to agree about which
+135	27	retain	Which change we allow matters to deciding which drawings have the same structure.		drawings have the same structure, one of us had better say what we’re allowed to
+135	28	retain	Keep the request to specify what we want to survive, in the reader's language of corners and lengths.		do to them and what we’re asking to survive.
+135	29	retain	Put the cups back beside the drawing as a second test of what survives.		Put the five cups beside the drawing. Here there are three cups in one group
+135	30	retain	Swapping A and B on the same side preserves co-membership with C.		and two in the other. Swap two in the first group. The grouping survives. Move
+135	31	retain	Moving C across changes a particular answer. The ring drawn on paper can then be rubbed out.		one cup across and it changes. You can mark that grouping on the paper. You can
+135	32	retain	The centered page number belongs to the chapter's opening leaf.		135
+136	1	retain	The running title and folio locate the paper experiment after the page turn.		136   10 What structure is
+136	2	retain	Erasing the ring makes the need for a machine record intelligible. Keep the physical action.		also rub out what you drew. What would it take for the machine itself to keep the
+136	3	retain	What the machine would need to keep matters independently of what I might remember about the cups.		distinction?
+136	4	revise	Rendering engine needs an explanation on the line where it supplies the author's route into the subject.	Use a program turning scene descriptions into pictures and rotate the view of a square.	I came at that question through a rendering engine. Going back through what
+136	5	revise	Maps between things is too abstract here to give the historical preview a purpose.	Use the corners that remain joined and leave the broader discussions at their page reference.	other people meant by structure took me from a string and a square to maps between
+136	6	retain	Guessing a letter is a specific, surprising alternative use of the idea. Retain that preview.		things, and even to guessing the next letter of a word. The route through those
+136	7	retain	Keep the internal pointer to the later survey but complete today's experiment here in the book.		sources, including where they disagree, is on page 407. First try putting the groups
+136	8	retain	Keep the transition to putting these named groups on Turing's tape.		on Turing’s tape.
+136	9	revise	No place for a grouping can sound like a claim that the tape cannot contain group labels.	Ask where the groups appear and actually write the tape.	10.2 No place for a grouping
+136	10	retain	The clerk and the paper strip from Chapter 1 give the reader an entry point to the machine.		You built Turing’s machine on a table in chapter one: a tape, a head, a state, and a
+136	11	revise	A phone differs in more than speed and energy, and listing devices gives no way to test the grouping.	Put one actual letter on a square for each of five cups.	card of rules. A laptop or a phone or a server differs from it in speed, space, energy
+136	12	revise	Cost is where this book lives announces a theme before showing what might carry a price.	Ask where a promise or a charge appears among the letters.	and cost. Underline that last word. Cost is where this book lives.
+136	13	revise	Do it honestly risks scolding a reader who doesn't see what the author sees.	Tell the reader which two squares to inspect and compare.	Now do the thing I did, and do it honestly. Look through those four parts for
+136	14	revise	There isn't one could mean a grouping cannot be stored, which the cup tape disproves.	Write L and R, then ask whether the rule allows the clerk to change them.	a place that says “these squares belong together.” There isn’t one, and that’s not
+136	15	retain	The instruction state is part of the machine's condition at this instant.		me failing to look. Everything the machine is at any moment is which state it’s in,
+136	16	retain	Keep the head position and tape alongside the instruction state; the fixed table says what happens next.		where the head is, and what’s on the tape, and the table says what happens next,
+136	17	retain	Keep the possibility that a particular grouping has been built into the states and rules.		and that’s the full list. So any grouping has to live in the states and the table, as a
+136	18	revise	Bytes implies an alphabet size this model doesn't require.	Use two individual symbols L and R.	rule, or on the tape, as symbols, which is to say as bytes like any other bytes. The
+136	19	retain	The machine can hold a grouping; the five named tape squares demonstrate exactly how.		machine can hold a grouping. It just has no place where holding one is different
+136	20	revise	Different from holding anything else says little about which behavior is missing.	Ask what rule will keep the answer permanent and where the price is specified.	from holding anything else.
+136	21	retain	Parnas enters as a software engineer in 1972 with a specific job of dividing a program.		In 1972 David Parnas, a software engineer, wrote a short paper on how to cut
+136	22	retain	Keep the same program split two ways to make the comparison fair.		a program into modules. He took one small program and cut it two ways. Both
+136	23	revise	Easy to change needs an actual proposed change.	Suppose the format storing a line of text changes and find the pieces that depend on it.	worked. But one was easy to change later and the other wasn’t, and the easy one
+136	24	retain	Keep Parnas's qualification about running less efficiently when pieces have to communicate.		could be “much less efficient” if talking between modules cost anything. His point
+136	25	retain	Keep his phrase “a responsibility assignment” and show who has the job of storing the line.		was that a module is “a responsibility assignment,” a decision about who answers
+136	26	revise	Every later change is stronger than the example supports.	Follow just the storage change through the two designs.	for what, and how you cut decides what every later change costs. If you’ve ever
+136	27	revise	Readers without maintenance experience deserve access to the joke too.	Work through the storage example first.	maintained someone else’s code, you’ve paid for their cut the way Parnas said you
+136	28	retain	Two in the morning preserves the original joke and the speaker's sympathy with the maintainer.		would, probably at two in the morning. What survives the push is that a division is
+136	29	revise	Calling any division a commitment could confuse a maintenance expense with a permanent-record toll.	Identify the work the maintainer has to do.	a commitment: it changes what the work costs, and it is no caption, no label stuck
+136	30	revise	The machine understanding a lesson hides the person's choice of rules.	Put recognition of that cost back with the author.	on afterwards. I’d like to say the thing I built understood that from the beginning. It
+136	31	retain	Keep the author's admission that it took him a while to see the cost.		didn’t. I did, eventually.
+136	32	retain	The heading opens a question about just what is being counted.		10.3 The smallest piece
+136	33	revise	The sentence about wanting to say a sentence gives a novice no object to work with.	Take three colored buttons out of a drawer.	Now the sentence I wanted to say at the top and had no right to until here, and even
+136	34	retain	Keep the distinction between the textbook fact and the author's chosen construction.		here I have to split it in two, because half of it is a textbook fact and the other half
+136	35	revise	A pile sorted in two skips the many-pile case in the textbook result.	Define a general partition before selecting two readings.	is me. The piece of structure I’m going to start from is a cut: a pile sorted in two,
+136	36	revise	Taking the door off can suggest a physical rule is part of Halmos's result.	Derive the pair rule before adding any allowed motion.	with a door between the halves that swings one way. A partition is the cut with the
+136	37	retain	Keep the correspondence about partitions first, before the door and toll.		door taken off, and the partition comes with a textbook fact, so I’ll do that half first.
+137	1	retain	The folio and section name belong above the button proof.		10.3 The smallest piece   137
+137	2	retain	Keep the question about knowing the piles without their names; a screen gives it a real use.		Can you give me the groups without naming a single group? Take the buttons
+137	3	retain	Pair answers, for all pairs, are the data one person can send the other.		out of a drawer. If you tell me for every pair whether they belong together, I can
+137	4	retain	Retain the reverse test of reading a pair from already sorted piles.		sort them. If you hand me the sorted piles, I can answer every question about a pair.
+137	5	retain	Halmos's name and book credit the argument where it enters.		Paul Halmos works through this switch in his 1960 book Naive Set Theory, section
+137	6	revise	Introducing both technical names before checking the rules burdens the reader.	Give the piles their name immediately, the relation its name after the tests.	seven. He calls the piles a partition and the rule for pairs an equivalence relation.
+137	7	retain	Use red as the start of the inconsistent set of answers.		The catch is that I can’t answer the pair questions any way I please. If I say the red
+137	8	retain	Keep the blue middle button; it is the object that would have to occupy two piles.		button belongs with the blue one and the blue with the white, can I put the red and
+137	9	revise	Try it leaves a young reader guessing how to test an answer.	Ask the other person to draw the piles and put the blue button down.	the white in different piles? Try it.
+137	10	retain	Keep the same three buttons in reach while deriving the three conditions.		Leave those three buttons in front of you. Here’s how to tell which answers let us
+137	11	retain	Same group is the actual sense in which distinct physical buttons can count as the same.		make real piles. Say two things count as the same when they’re in the same group.
+137	12	retain	Test self-membership and reversing the pair on actual named buttons.		Is everything the same as itself? Yes, it’s in its own group. If a is with b, is b with a?
+137	13	retain	Chain the two pair answers through the unique pile holding blue.		Yes. If a is with b and b is with c, is a with c? They’re all in b’s group, and b is only
+137	14	retain	Keep the reverse construction beginning from any answers that pass the three tests.		in one group, so yes. Now go the other way: start with any “counts as the same”
+137	15	retain	Gather the companions of a chosen button and explain why that pile contains the chosen button.		that follows those three rules, and gather everything the same as a into one group.
+137	16	retain	Ask about partial overlap because ruling it out is essential for a partition.		Could two of those groups overlap without being the same group? If something is
+137	17	revise	The jump from common companion to equal groups is missing the element-by-element step.	Show every companion of red belongs with blue and reverse the argument.	the same as a and the same as b, then by the rules a is the same as b, so their groups
+137	18	retain	Keep the fact that overlapping piles must coincide; repeated identical piles can then be drawn once.		are one group. So the groups never half-overlap: you get a clean sorting. And doing
+137	19	revise	Lands back where you started doesn't specify whether the recovered data are answers or sets.	Verify the original pair answers and, separately, reconstruct each original pile.	one and then the other lands you back where you started. That’s the whole proof,
+137	20	retain	Preserve attribution of the correspondence to established mathematics.		and it’s textbook mathematics.
+137	21	revise	Same object a third time gives no usable interpretation of “smallest.”	State the ruler as the number of distinguishing yes-or-no questions.	And the smallest structure that sorts, by my ruler, the one question, is the same
+137	22	retain	Put one concrete question to each button, whether it has four holes.		object a third time. Put a yes-or-no question to every thing in the pile. The ones that
+137	23	revise	The yes and no groups needn't both contain a button.	Test the drawer where every button has four holes.	say yes are one group and the ones that say no are the other. Going the other way, a
+137	24	retain	Retain the construction of a question from two piles by designating one.		sorting into two groups becomes a question the moment you point at one group and
+137	25	retain	Keep the label needed to recover exactly which answer a button gets.		call it “yes.” The only thing a question has that the sorting doesn’t is which group
+137	26	revise	Whole disciplines' first steps are too large a claim for a proof about labels.	Restrict the conclusion to the chosen test of distinguishing two possibilities.	got the label. So the set theorist’s first step and the logician’s first step are the same
+137	27	revise	Picking sides in a disciplinary argument distracts from actually labeling a pile.	Ask the reader to reconstruct which side counted as yes.	step, and nobody has to pick a side, which is a relief, because it’s an argument you
+137	28	revise	The joke here ends on a dispute a new reader hasn't witnessed.	End on the constant-answer drawer and what the ruler counts.	can lose with yourself for a long time.
+137	29	retain	Reintroduce the earlier at-or-below rule at the transition to direction.		Now put the door back. In chapter five you met “at or below,” with its two rules:
+137	30	retain	Keep self-comparison and chaining, now with three places named by their order.		every place is at or below itself, and at or below carries across a third place. It
+137	31	retain	The two directions of comparison together identify level positions.		doesn’t have to go both ways. Take the places that are each at or below the other,
+137	32	retain	Retain the grouping of positions that count as level.		and put them in one group.
+137	33	retain	Reuse the three button tests for the level relation.		Does “each at or below the other” follow all three of sameness’s rules? It does.
+137	34	retain	Keep the reasons self-membership and symmetry hold for this test.		Every place is at or below itself, the phrase reads the same from either end, and it
+137	35	revise	Carries across a third place compresses two distinct paths.	Explain we can travel both ways through the middle to compare the two ends.	carries across a third place because at or below does. So it’s a clean sorting, the
+137	36	retain	Keep the argument that distinct groups cannot each be below the other.		buckets. And between buckets, “at or below” only goes one way: if two buckets
+137	37	revise	The argument also requires showing that representatives can be exchanged.	Attach a journey within each group to either end of the original comparison.	were each at or below the other, they’d be one bucket. So every order is a sorting
+137	38	revise	Doors between the groups could promise every pair has a door.	Give incomparable piles their own explicit sentence.	with doors between the groups, and every door swings one way.
+137	39	retain	Retain the converse construction of a comparison on members using their ordered piles.		Going the other way round takes one more thing. A sorting with one-way doors
+137	40	retain	Keep the chain requirement, including what it means for drawn arrows representing several steps.		is an order only if the doors chain, A below B and B below C giving A below C, and
+138	1	retain	The running header identifies the context across a mid-sentence turn.		138   10 What structure is
+138	2	retain	Keep chaining in both directions of the reconstruction, with stays included.		here they do, because at or below carries across a third place. Take the doors off
+138	3	retain	Forgetting comparisons leaves the original piles; recover them as exactly the mutual levels.		and a sorting is what’s left.
+138	4	revise	A question by itself specifies no door and may give only one answer.	Choose two nonempty piles, label them, then explicitly permit a crossing.	A yes-or-no question is the smallest case of that: two buckets, no and yes, and
+138	5	retain	Keep the Chapter 0 point shutting as the concrete example of a move from NO to YES.		one door from no to yes. The point shutting on its edge, in chapter zero, is a move
+138	6	revise	What keeping takes and the choice of a unit toll need distinct statements.	Say which move occurs and which charge the price card assigns.	through that one door. What chapters one through three found keeping takes is
+138	7	retain	Keep the crucial inability to return after a new positive answer.		what it costs to go through it and not come back.
+138	8	retain	Retain the author identifying the step that is his construction.		That’s the part we can get from the buttons. The other half is mine, so hold it
+138	9	retain	Halmos supplies no first-place ranking of possible starting structures.		looser, because Halmos says nothing about “smallest” or “first,” and I’d be lying
+138	10	retain	The author's sequence has to be seen on objects, not carried by Halmos's citation.		if I let his page number carry my sentence. In what I build, things come in this
+138	11	retain	Preserve the sequence of a collection, a split, and several recorded splits together.		sequence: a pile, then a split of the pile with a door across it, then more splits at
+138	12	revise	Which is an order leaves out the test actually comparing the records.	Recall inclusion of raised cups in the two patterns of Chapter 9.	once, which is an order. The groups come first because a question needs something
+138	13	retain	Things give the initial question its subject, two readings give a crossing its ends.		to be about, and a door needs two sides to stand between. That’s the sequence for
+138	14	retain	Choosing a construction leaves room for another starting convention.		my construction. It isn’t a law that every account of structure has to start by sorting.
+138	15	retain	Taking arrows first should be tried rather than merely mentioned.		You could start with arrows between the things themselves and no groups at all, and
+138	16	revise	People do adds a nameless authority and no reason.	Run the alternate counting argument on two dots.	people do, and nothing I’ve shown you rules that out.
+138	17	retain	Retain the explicit choice of counting dots first.		So try that road, and measure it with the same kind of ruler: count dots first,
+138	18	retain	Keep the tiebreaker counting arrows between different dots, essential to the minimum.		and when that ties, count arrows between different dots. One dot can’t tell anything
+138	19	retain	Two dots with no crossing give a distinction but no move that changes its answer.		apart. Two dots with no arrow between them is a plain split, with no door. So
+138	20	revise	Direction in it might count an arrow around a single loop.	Specify the required event as a change between two different readings.	the smallest picture with a direction in it has two dots, call them NO and YES, a
+138	21	retain	Keep the loops that represent moves leaving each answer fixed.		do-nothing loop on each so a thing is allowed to stay put, and one arrow from NO
+138	22	retain	Name the walking arrow after explaining the drawing and what category theory studies here.		to YES with nothing coming back. Category theorists call it the walking arrow.
+138	23	revise	Lay any machine onto it could assert any chosen observation fits.	Give a machine a specified NO/YES reading and test every permitted move.	Now lay any machine onto it, putting every state on one of the two dots so that
+138	24	retain	State dots and reading dots represent different things. Follow the thin lines to tell which is which.		every move of the machine follows an arrow in the picture. The dots sort the states
+138	25	retain	Same reading can persist when a move changes the underlying state; use the corresponding top loop.		into two buckets, the loops let a move stay where it is, and the one arrow lets a
+138	26	retain	The sole crossing is NO to YES.		move cross from NO to YES. There’s no arrow back, so no move goes from YES to
+138	27	retain	Absence of a return is equivalent to all moves being compatible with those three arrows.		NO. That’s a split with a one-way door, exactly, and every split with a one-way door
+138	28	revise	Lays onto the picture needn't supply an actual crossing.	Require a run crossing the door and test a machine fitting only the loops.	lays onto the picture that way.
+139	1	retain	The running title anticipates the bucket subsection later on this page.		10.4 Buckets   139
+139	2	retain	Keep both top readings next to their separate large dots.		NO                                                         YES
+139	3	revise	The light words under the red arrow nearly disappear in print.	Darken the no-return label, then test it in the PDF.	nothing comes back
+139	4	retain	A machine laid onto it labels the lower part; explain the thin assignment lines in the caption.		A MACHINE LAID ONTO IT
+139	5	revise	Start at a dot leaves two levels of dots to choose from.	Start with a black crossing between the lower ovals.	Start at a dot on the NO side. Some moves can keep you there. If you cross to YES, try tracing a further
+139	6	revise	Looking for a way back misses the point of the upper picture.	Trace both endpoints to their readings and compare a within-oval example to its loop.	arrow back to NO. That’s the direction the split remembers.
+139	7	retain	The two rulers deserve their own conclusions.		So the arrow road doesn’t come out smaller, but the two rulers don’t bottom out
+139	8	revise	Names ruler is different language from counting questions.	Use the quantity actually counted, one distinguishing question.	on the same thing either. By the names ruler the bottom is one question; by the
+139	9	retain	Keep two places and one crossing as the minimum under the arrow count.		arrow ruler the bottom with a direction in it is the walking arrow. The question
+139	10	revise	The door is the one thing the toll adds confounds the permitted moves with a price assigned to them.	Choose the door, then put a unit on its first raise by the price rule.	gives you the split and the label, and the door is the one thing the toll adds. The
+139	11	retain	Preserve the personal choice to begin here and the explicit meaning of smallest.		honest sentence is: a split with a door across it is where I chose to start, and it’s the
+139	12	retain	An alternative capable of settling ought to be tested by a stated ruler.		smallest start that can settle anything. If you have a smaller start that can settle, by
+139	13	retain	The author's invitation and willingness to change the book belong at the end of the argument.		a ruler you can state, I want to see it. It would change this book.
+139	14	retain	“Buckets” introduces physical objects the reader can actually use.		10.4 Buckets
+139	15	revise	The symmetric half sounds like an assignment for someone who already knows the formal vocabulary.	Begin with three buckets and ten blocks.	So I’ll do the symmetric half once, for real, because it’s the half you can do with your
+139	16	retain	Keep the requirement that no block is counted in two buckets.		hands. Take everything in front of you and sort it into buckets, with nothing in two
+139	17	retain	Keep the second requirement that no block is left out. Enact it by giving red priority and a place for everything else.		buckets and nothing left on the floor, and that’s the whole of the definition. A pile of
+139	18	retain	Toy blocks carry the question about what sorting might cost.		toy blocks will do. What could it possibly cost to say which ones belong together?
+139	19	retain	The overlapping red and square rules must stay as given so the experiment can fail.		Take ten blocks, and put the red ones in one bucket, the square ones in another
+139	20	retain	Retain a third bucket for everything else and the concrete red square.		and everything else in a third. Now a red square turns up, as they do, and you’ve
+139	21	retain	Keep the conflict over which of two buckets gets the square.		got your first crisis: it belongs in two buckets and the rule says one. So this isn’t a
+139	22	revise	Decide which bucket wins should actually reach a decision.	Give the red bucket first pick, then try a blue square.	partition yet, and you have to decide which bucket wins. That decision is the whole
+139	23	revise	A pile of small rulings is vague about the distinction recorded later.	State the rule that places each block uniquely.	thing, because a partition is a pile of small rulings like that one, and once you’ve
+139	24	revise	Holding a fact could attribute certification to a bare arrangement.	Put a separate label and a separate signature beside the blocks.	made them all, the pile is holding a fact it wasn’t holding a minute ago.
+139	25	retain	Keep asking which job became easier after organizing the blocks.		The blocks are in buckets now. What did we buy ourselves by doing the sorting?
+139	26	retain	Same group becomes tomorrow's question about two blocks taken out to play.		Watch what it does to one question. Before the buckets, “are these two in the same
+139	27	revise	Go find the first one assumes what form of access is available.	Give the blocks numbers 3 and 8 and say where their cards are.	group?” means working it out: go find the first one, go find the second one, apply
+139	28	revise	A glance can conceal the entire cost of finding the right two pieces.	Shuffle the numbered cards and try the same question.	the rule to each, and compare. After the buckets, it’s a glance. Read the first one’s
+139	29	retain	Two label reads are the relevant count when both addresses are given.		bucket, read the second one’s bucket, and you’re done. That’s two lookups whether
+139	30	retain	Keep direct access as a condition; the shuffled cards make the reason visible.		the pile has ten blocks or a billion, as long as you already have each block’s address
+140	1	retain	The folio keeps the second half of the lookup example in the structure chapter.		140   10 What structure is
+140	2	retain	Preserve the one-operation assumption as going straight to a numbered card in position.		in hand and the table retrieves a label in one operation. Those are assumptions
+140	3	retain	Keep the different cost when an index has to be searched; shuffle the concrete cards.		about access and cost. A pile with no addresses, or an index that has to be searched,
+140	4	retain	The count fails precisely when the lookup is no longer direct.		doesn’t get that same two-lookup rule.
+140	5	retain	Each block needs its own identifier before a bucket label can be looked up.		Label each block and write its bucket number beside its name. Hand me two
+140	6	retain	Hand the reader two known identifiers and compare their bucket numbers.		names. I can now look up the two numbers and tell you whether those blocks
+140	7	retain	Getting the blocks back without an address illustrates the work needed to find them.		share a bucket. Give me only a heap of blocks, already sorted, and I may have to
+140	8	retain	The comparison needs the same grouping on both trials; shuffle only the cards.		search bucket after bucket to answer. The grouping is the same in both cases. What
+140	9	retain	Keep the next reader's cost in view by setting the question for tomorrow.		changed is how you left it for the next person to read.
+140	10	revise	That's why a database has an index implies there is only one reason or form of index.	Introduce finding information without a search as one job it can do.	That’s why a database has an index. Somebody built the list, it takes room to
+140	11	retain	Keep the maintenance cost; change block 8 and inspect its entry.		keep it, and if a block changes buckets its entry needs changing too. Some groupings
+140	12	retain	Parity is a good case where the quantity itself can answer cheaply.		are cheap to read already. If your rule is “evens here, odds there,” the last digit of
+140	13	revise	The last digit needs a real number before the reader can try it.	Give 138 and invite the test.	each number answers the question on the spot.
+140	14	revise	Four questions in rapid succession leave nobody actually doing the jobs.	Write the cards this morning and say who wrote them.	Go back to the bucket list. Who wrote it? Where was it kept? Did anybody
+140	15	retain	Checking them against the blocks and trusting the list are separate actions.		check it against the blocks? When did somebody start trusting it enough to leave
+140	16	retain	Keep the ability to finish one job while somebody else takes responsibility for the next.		the blocks alone? You can do the first job and leave the next three for somebody
+140	17	revise	Between the last two doesn't identify the event that carries a charge.	Have the speaker sign a dated statement vouching for the checked list.	else. The price I want to understand lies between the last two. Moving blocks into
+140	18	retain	Merely moving the blocks cannot establish that a lasting assertion was made.		buckets hasn’t shown that anyone had to pay it.
+140	19	revise	Three answers that come close is an unclear count across several different writers and costs.	Ask what each actual payment is for.	So who, in everything I read, says what has to be paid? I found three answers that
+140	20	retain	Keep the author's limited claim about what his search turned up.		come close, and I’ll be exact about how close, because this is the edge of what I know.
+140	21	retain	Retain Landauer, his year and Bennett, each introduced when his contribution is used.		Rolf Landauer, in 1961, and Charles Bennett after him, say that any step which takes
+140	22	retain	Give the merge two actual possibilities and a switch movement a reader can reproduce.		two possible situations and makes them one, like erasing a bit or merging two paths
+140	23	retain	The floor requires uncertainty in the start. Retain equally likely starts in the worked case.		a computation could have taken, has a floor when it removes uncertainty under
+140	24	revise	Thermodynamic assumptions is heavy terminology for the first physical sentence.	Give the bath, switch and controls separate conditions.	their thermodynamic assumptions. Landauer gives that floor as heat. Bennett gives
+140	25	revise	Entropy handed to parts isn't yet an intelligible action.	Ask where the missing information could be and explain the physical quantity at that point.	it as entropy handed to the parts of the device that don’t hold the information, or to
+140	26	retain	Retain the distinction between entropy taken up elsewhere and heat in the specified bath.		its surroundings, usually as heat, though it needn’t be. That’s Landauer’s principle,
+140	27	retain	The preparation of a physical device is essential to the thermal claim.		and it’s a physical claim about how the device and its surroundings are prepared.
+140	28	retain	Keep the lossless overall dynamics as an assumption, rather than deriving it from erasing a reading.		Chapter twenty works it out from what you have to grant: that nothing is lost,
+140	29	retain	The initial bath must lack information about which of the two starts occurred.		that something warm around the device starts knowing nothing about it, and that
+140	30	retain	Retain independent controls and their return to the ready state.		whatever runs the step knows nothing about the two together and ends where it
+140	31	retain	Keep the author's interest in the route from information to a physical cost.		began. Of everything I’ve found, it’s the place where a fact about information turns
+140	32	retain	Room temperature and one bit set the scale of the anecdote.		into a fact about heat, though at room temperature the amount for one bit is far too
+140	33	retain	The electricity bill gives a human size comparison without inventing a measured reading.		small to show up on anybody’s electricity bill.
+140	34	retain	The 2012 Lyon bead experiment supplies a physical representation of left and right.		In 2012 a lab in Lyon erased one bit, held in a single tiny bead, and measured
+140	35	retain	Keep the average over many resets and the approach toward the bound.		the average heat it gave off coming down toward Landauer’s floor as the erasing
+140	36	retain	Keep the slower erasure setting and acknowledge later experiments.		was slowed, and other labs have found the same since. Not everyone accepts the
+140	37	retain	Retain the disagreement about generality, naming what a later reader must check.		principle in general, and I’ll come back to the people who don’t.
+140	38	retain	Bring the reader back to the same physical blocks to ask what is kept.		So is sending blocks to buckets a step of that kind? It depends on what you keep.
+140	39	retain	Both block and initially blank spot are necessary to the reversible example.		Say you keep each block and write its bucket next to it, on a spot you knew was
+140	40	retain	Retaining the block makes recovery possible by direct inspection.		blank. Then you’ve merged nothing, because you can read the block right back
+140	41	retain	The used blank space is an actual resource even though the two inputs have not merged.		off the pair. You have spent something, though, the blank spot the label now sits
+141	1	retain	The section title keeps this consequence of writing a bucket label in its example.		10.4 Buckets   141
+141	2	retain	The heat of writing is still a property of its physical implementation.		on, which the machine hadn’t used before, and any heat from the writing depends
+141	3	retain	Retain Bennett's 1973 work where the reader meets a reversible way of computing.		on how the writing is done. That was Bennett’s whole point in his 1973 paper: a
+141	4	retain	Input and enough working information are what the reader needs to retrace the steps.		computation which keeps its inputs, and keeps enough of its working to retrace its
+141	5	retain	Keep the distinction between avoiding merges and using extra room.		steps, can be run without any merging step at all, and it pays for that by taking fresh
+141	6	revise	Fresh states needs an object left in one of those states.	Say where the notes recording the moves live.	states.
+141	7	retain	Switch from giving back the block and card together to handing back only the label.		Now say you throw the block away instead and keep only the bucket label. Two
+141	8	retain	Give the two possible blocks the same bucket label and see what can be reconstructed.		different blocks can leave the same label behind, and that’s a many-to-one step, the
+141	9	revise	Landauer charges for suggests any many-to-one description has an unconditional heat bill.	Specify lost uncertainty and the physical equipment before drawing a heat conclusion.	kind Landauer charges for. People call both of those “sorting into buckets.” Only the
+141	10	retain	Keep the fact that the loss depends on which of the two operations was performed.		second loses a distinction. So the bucket by itself doesn’t hand you Landauer’s heat.
+141	11	revise	Forgetting into something warm alone doesn't specify a Landauer setup.	State the input probabilities and environmental preparation alongside the thermal case.	The forgetting does, when there is forgetting into something warm, and keeping
+141	12	retain	Keep the blank-space alternative and the need to identify a particular machine.		instead is paid for with fresh states. Whether a given machine forgets is a question
+141	13	revise	I won't wave at it spends space promising an explanation.	Let the reader actually recover one block and fail to recover the other.	about that machine, and it has to be answered on the page, so I won’t wave at it
+141	14	revise	The short carried-over word ends the promise instead of answering it.	End on what physical information a heat prediction still requires.	here.
+141	15	retain	One hundred alternating bits gives the reader a message whose proposed replacement can be tried.		Suppose I send you a row of a hundred alternating zeros and ones. I could save
+141	16	retain	Keep the fifty repetitions; the count exactly reconstructs the original hundred digits.		space by sending the instruction to repeat 01 fifty times. Count the space for the
+141	17	retain	Keep Rissanen's rule that the cost of specifying the description itself counts.		instruction too. That’s Jorma Rissanen’s idea for pricing a description. How many
+141	18	retain	The number of digits for an instruction depends on how writer and reader encode it.		digits does it take to tell you to repeat something? We have to agree on a code before
+141	19	revise	Grünwald's bare name needs a reason to enter.	Identify him as a statistician writing about this way of counting, with a “repeat” code to test.	we can count them. That’s the point Peter Grünwald makes. Now suppose the code
+141	20	retain	Changing the code supplies an actual reason to reopen a piece of the program.		for repeating 01 changes. How many pieces of the program will you have to open
+141	21	retain	Bring Parnas back for the cost of altering program pieces.		to fix it? That’s what David Parnas’s way of drawing a boundary between pieces
+141	22	retain	Keep maintenance cost separate before turning to the price of looking once more.		buys you. The cost shows up when somebody has to make a change. Peirce, in 1879,
+141	23	retain	Preserve Peirce's original words on the utility and cost of research.		priced research itself: in his words, “the relations between the utility and the cost
+141	24	revise	The quoted probable error and Wald's tests run together before I can try either.	Put another inspection before the reader and ask what the risk reduction would be worth.	of diminishing the probable error of our knowledge.” Abraham Wald’s sequential
+141	25	retain	Keep Wald's year and the average count; explain that the next action depends on evidence so far.		tests, from 1945, are built to need fewer samples, on average, than a test of fixed
+141	26	revise	Same chance of being wrong hides two error directions.	Name passing a bad batch and rejecting a good one.	size with the same chance of being wrong. Those two price the looking and the risk
+141	27	retain	The signature can remain blank even after enough observations have been collected.		in the answer. Neither puts a price on the step that locks the answer in.
+141	28	retain	Keep Rovelli's earlier discussion of a lasting choice.		And that’s where it stops. Rovelli, back in chapter six, prices a choice that sticks,
+141	29	retain	Retain unpredictability as the relevant qualification in the comparison.		but his choice is one nobody could predict, which that section showed is a different
+141	30	retain	The author's search claim is limited to what he could find.		act. I couldn’t find anyone who says that the moment you vouch for a grouping,
+141	31	retain	Standing behind these particular groups is the event the book is pricing.		the moment you stand behind “these belong together,” has a price of its own. Just
+141	32	retain	Retain the distinction between arranging a set of things and vouching on record for that arrangement.		arranging them that way is a different act. That could mean nobody says it. It could
+141	33	retain	Preserve the author's admission that an unsuccessful search can't settle priority.		mean I didn’t find the person who does. I honestly can’t tell you which.
+141	34	retain	Keep the grouping itself separate from performing the sort.		So that’s where I am at the end of one word. A grouping, the act of making it,
+141	35	retain	Keep the record of the grouping separate from committing to rely on it.		the information kept about it, and a commitment to rely on it are four different
+141	36	retain	Let the reader point to the blocks, list and signature for these distinctions.		things, and the blocks let you separate them with your hands. Now take them down
+141	37	revise	Bucket with two sides is a new apparatus just as we reach a familiar proof.	Use the single lamp starting either already at YES or at NO.	to the smallest case there is: a bucket with two sides, one block, and a ruling that
+141	38	retain	Staying on the YES side has to be tested after the first arrival.		sticks. That’s a thing settling on one side of a line and staying there, the case the first
+141	39	retain	Keep the link back to the earlier merge-or-fresh result and give the result again here.		chapters started from, where they showed what keeping it takes. What I build from
+141	40	retain	Say which distinction a state shows by giving the lamp the readings NO and YES.		here keeps chosen distinctions in a state, and I should say which ones, because some
+141	41	retain	Distinguish an inherited mark from the first mark created by the observed run.		were there from the start and some get recorded along the way, and those aren’t
+142	1	retain	The running title places the short closing paragraph in the same chapter as the blocks.		142   10 What structure is
+142	2	retain	Keep an initially YES example with a single unchanging state; the reader can run it indefinitely.		the same case. A box that already says YES can sit there forever under a do-nothing
+142	3	retain	The do-nothing rule needs neither a merge nor a succession of new states.		rule, with no merge and no fresh states. The count in chapters one through three
+142	4	retain	Keep the NO start, subsequent lasting YES, and the same rule at every tick.		starts at NO and follows a new YES that stays, under one fixed rule with a move
+142	5	retain	Every state needs a next move for the infinite-run conclusion, and the two alternatives should be stated again here.		for every state. That’s the case the merge-or-fresh conclusion covers. A grouping by
+142	6	retain	The grouping alone gives no observed crossing or charge. The closing question can now lead to the counter.		itself doesn’t hand you that run, or its price.
 143	1	pending			CHAPTER 11
 143	2	pending			The counter
 143	3	pending			Put a pencil mark beside the box each time you press the stamp. Who’s keeping
