@@ -9,6 +9,30 @@ DIRECTORY = Path(__file__).resolve().parent
 BASELINE = "0cff0a61f391d6200d3b2c6305b6426f1da09616"
 
 
+def check_revised_lines():
+    editions = {}
+    seen = set()
+    with (DIRECTORY / "revised-lines.tsv").open(newline="") as file:
+        for row in csv.DictReader(file, delimiter="\t"):
+            edition = row["edition_text_blob"]
+            if edition not in editions:
+                content = subprocess.check_output(
+                    ["git", "cat-file", "blob", edition], cwd=DIRECTORY, encoding="utf-8"
+                )
+                editions[edition] = [
+                    [line.strip() for line in page.splitlines() if line.strip()]
+                    for page in content.split("\f")
+                ]
+            page, line = int(row["page"]), int(row["line"])
+            key = (edition, page, line)
+            if page < 1 or line < 1 or key in seen or not row["reading"].strip():
+                raise ValueError(f"Invalid revised reading at {key}")
+            if editions[edition][page - 1][line - 1] != row["printed"]:
+                raise ValueError(f"Revised line differs at {key}")
+            seen.add(key)
+    return len(seen)
+
+
 def main():
     original = subprocess.check_output(
         ["git", "show", f"{BASELINE}:monograph/monograph.txt"],
@@ -39,6 +63,7 @@ def main():
     print(f"{total - counts['pending']:,} of {total:,} original lines have decisions.")
     for key in ("retain", "revise", "remove", "pending"):
         print(f"{key:>8}  {counts[key]:,}")
+    print(f"{check_revised_lines():,} lines have separate typeset rereadings.")
 
 
 if __name__ == "__main__":
