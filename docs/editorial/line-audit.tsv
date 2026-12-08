@@ -8787,148 +8787,148 @@ page	line	decision	reading	revision	original
 278	7	retain	Removable set members are the team's additional example.		allows removals. They get it by building runs that force states to be different and
 278	8	retain	Distinguishable runs give the reasoning shared by the two problems.		counting them, which is this chapter’s kind of counting. Theirs are orders of growth
 278	9	retain	The present result counts places in one particular finite-horizon box.		across n copies. The counts here are exact, for one machine.
-278	10	pending			21.6 Two levers
-278	11	pending			Now a harder version of the same question. Put two reset levers on a box. The
-278	12	pending			tabletop is the part of the box you can see, and it shows 0, 1 or 2. The first lever
-278	13	pending			wipes only 1 to 0 and leaves 2 alone. The second wipes only 2 to 0 and leaves 1
-278	14	pending			alone. On the tabletop it doesn’t matter which you pull first. Give the box three
-278	15	pending			starts, one full state above each value, and allow every sequence of at most T pulls.
-278	16	pending			Each lever has to keep different states apart through the promised horizon of T pulls.
-278	17	pending			How much room does the box need?
-278	18	pending			Count the zero states first. Each pull of the first lever takes every state already
-278	19	pending			reading zero, and the start that reads 1 as well, into zero, and keeps them all apart.
-278	20	pending			So each pull adds at least one zero state, T of them on top of the zero start, and
-278	21	pending			with the two other starts that’s at least T plus 3 states. A single line of zero states
-278	22	pending			reaches that: walk the line with either lever and stop at its end.
-279	1	pending			21.6 Two levers   279
-279	2	pending			each whole state stands
-279	3	pending			above the value it shows                          T more: every pull
-279	4	pending			adds at least one
-279	5	pending			a start                                         a start
-279	6	pending			the tabletop
-279	7	pending			the zero start
-279	8	pending			1                          0                   2
-279	9	pending			THE B OX
-279	10	pending			the first lever wipes                       the second lever wipes
-279	11	pending			1 to 0, leaves 2 alone                       2 to 0, leaves 1 alone
-279	12	pending			one above 1, one above 2, and T plus one above 0
-279	13	pending			The box with two levers. The tabletop shows a value, and the whole states stand above the value they show.
-279	14	pending			Every pull adds at least one state above 0, so within T pulls the box needs T plus 3.
-279	15	pending			But pull the levers in opposite orders on that box and the hidden states disagree.
-279	16	pending			What if you ask for more, that the order you pull them in make no difference to the
-279	17	pending			whole machine, not just to the tabletop? Levers like that commute. With even one
-279	18	pending			pull allowed we need four states, although the tabletop shows only three readings.
-279	19	pending			Allow T pulls, with T at least one, and the count comes to 2T plus 2. Take the simple
-279	20	pending			case first, where the second lever leaves the start above 1 standing still, and the first
-279	21	pending			lever leaves the start above 2 standing still.
-279	22	pending			Start above 1 and pull the first lever T times. That walks a chain of T zero states,
-279	23	pending			all different, since if two were the same, walking back would make the start above 1
-279	24	pending			equal to a later state that reads 0. What does the second lever do to a state on that
-279	25	pending			chain? Commuting says pulling it after the first lever lands where pulling it before
-279	26	pending			would, and before, you were at the start above 1, where the second lever stands still.
-279	27	pending			So the second lever holds every state on the first chain still. Swap the levers and the
-279	28	pending			same reasoning walks a second chain of T zero states from the start above 2, and
-279	29	pending			the first lever holds every one of those still.
-279	30	pending			Can the chains share a state? On the first chain, everywhere but its last state, the
-279	31	pending			first lever moves you on. On the second chain, the first lever holds you still. No state
-279	32	pending			does both, so nothing on the first chain except its end can be on the second, and the
-279	33	pending			same goes with the levers swapped. So the most they can share is their two ends, as
-279	34	pending			one state. If they don’t share it, that’s 2T zero states, and with the starts above 1 and
-279	35	pending			2 it’s 2T plus 2. If they do, that’s 2T minus 1 zero states, and now the zero start can’t
-280	1	pending			280   21 Keeping without the heat
-280	2	pending			be on either chain. If it were, pulling from it would reach the shared end within the
-280	3	pending			horizon. Then the lever that walks that chain would send both the end and the state
-280	4	pending			just before it to the end, two states landing together before the promise ran out. So
-280	5	pending			the zero start is one more, and with the starts above 1 and 2 it’s 2T plus 2 again.
-280	6	pending			What if the idle lever moves its start instead of holding it still? Then the box
-280	7	pending			needs more, and commuting has nothing to do with it. Say the second lever moves
-280	8	pending			the start above 1. Where it lands still reads 1, since the second lever leaves 1 alone,
-280	9	pending			and it’s one pull from the start. Walk the first lever T times from the start above 1, T
-280	10	pending			minus 1 times from that second state, and T times from the zero start, keeping only
-280	11	pending			where that last walk ends. That’s T and T minus 1 and one more, 2T zero states in
-280	12	pending			all. They’re all different, because if two were the same, walking back would make a
-280	13	pending			state that reads 1 equal to a state that reads 0, or make the two states that read 1
-280	14	pending			the same. With those two and the start above 2, that’s 2T plus 3 within T pulls. The
-280	15	pending			same goes with the levers swapped. So the simple case is the only way down to 2T
-280	16	pending			plus 2, and two commuting levers need at least 2T plus 2 whenever we allow one or
-280	17	pending			more pulls, whatever the idle lever does. With zero pulls we can see just the three
-280	18	pending			starts.
-280	19	pending			There’s a box that reaches it. At horizon one it has four places, and you can write
-280	20	pending			every arrow down:
-280	21	pending			Place   Tabletop   Pull the first lever   Pull the second lever   A start?
-280	22	pending			a0       1              end                       a0              yes
-280	23	pending			b0       2               b0                       b1              yes
-280	24	pending			b1       0               b1                      end              yes
-280	25	pending			end       0              end                      end               no
-280	26	pending			On the three starts each column lands on three different places. On the whole
-280	27	pending			four-place box each column has a repeat. And both orders of the levers agree on
-280	28	pending			every row. So the promise that holds through a horizon and the promise that holds
-280	29	pending			everywhere really are different promises.
-280	30	pending			What if you ask two commuting levers to keep states apart everywhere, forever?
-280	31	pending			Then the box has to be endless, by chapter two’s chairs, so what’s counted is the
-280	32	pending			places T pulls can reach, and that goes up once more, to 2T plus 3. If an idle lever
-280	33	pending			moves a start, the count above already gives 2T plus 3, since a lever that keeps states
-280	34	pending			apart everywhere keeps its promise at every horizon. So take the simple case again.
-280	35	pending			This time neither chain can stop, because a chain that stopped would have a state
-280	36	pending			landing on itself, with the state before it landing there too. So the first chain walks
-280	37	pending			on without ever repeating, the second lever still holds every state on it still, and the
-280	38	pending			same goes with the levers swapped.
-280	39	pending			Now the chains can’t share any state at all, not even an end, since the first lever
-280	40	pending			moves you on along its own chain and holds you still on the other one. That’s 2T
-280	41	pending			zero states and the two starts above 1 and 2, and the zero start makes one more. If
-281	1	pending			21.6 Two levers   281
-281	2	pending			it’s on neither chain, it’s one more state. If it’s on a chain, T pulls from it walk past
-281	3	pending			the last state of that chain counted so far, onto one more. And two separate arms
-281	4	pending			running on forever reach 2T plus 3 at every horizon. Commuting is what costs here.
-281	5	pending			Without it the forever promise costs nothing extra: one line of zero states that both
-281	6	pending			levers walk, each lever sending its own start onto the line’s first state and holding
-281	7	pending			the other start still, keeps everything apart forever with T plus 3.
-281	8	pending			Change the tabletop and the room can fit differently. Say the tabletop shows two
-281	9	pending			bits, with one lever clearing the first and the other clearing the second. Here’s a box
-281	10	pending			for it. Lay out a grid of points (i, j), with i and j whole numbers from zero up, plus
-281	11	pending			one separate blank state, which reads as both bits cleared. One lever adds one to
-281	12	pending			i, the other adds one to j, and both leave blank alone. A grid point’s first bit is set
-281	13	pending			while i is zero, and its second while j is zero. Start at blank and at the three grid
-281	14	pending			points (0, 0), (1, 0) and (0, 1).
-281	15	pending			first lever
-281	16	pending			grid (0, 0)                                                grid (1, 0)
-281	17	pending			reads both bits set                                               reads first bit cleared
-281	18	pending			second                      second
-281	19	pending			first lever
-281	20	pending			grid (0, 1)                                               grid (1, 1)
-281	21	pending			reads second bit cleared                                               reads both cleared
-281	22	pending			the very same grid point
-281	23	pending			Both orders of the levers reach the very same grid point.
-281	24	pending			Both orders reach the very same grid point, not just the same reading. Each pull
-281	25	pending			adds one to i plus j, so in at most t pulls you can reach exactly the triangle of points
-281	26	pending			with i plus j at most t plus 1. Its rows hold 1, 2, up to t plus 2 points. Add them and
-281	27	pending			the blank and you get 1 plus (t + 2)(t + 3) over 2, which at two pulls is eleven.
-281	28	pending			Can any box with this tabletop do better? No, and here’s why. Each reading with
-281	29	pending			exactly one bit cleared starts with one state. Every pull, its lever sends that reading’s
-281	30	pending			own states, plus at least one state with both bits set, into it, kept apart. So it gains
-281	31	pending			at least one state per pull, and after t pulls it holds at least t plus 1.
-281	32	pending			The reading with both bits cleared starts with one state too. At the pull after
-281	33	pending			depth j, one lever sends that reading’s own states and a whole one-cleared group
-281	34	pending			of at least j plus 1 into it, kept apart, so it gains at least j plus 1. Add those gains
-281	35	pending			from the first pull to the t-th and it holds at least 1 plus t(t + 1) over 2. Add the one
-281	36	pending			state with both bits set and the two one-cleared groups, and the total is 1 plus (t +
-281	37	pending			2)(t + 3) over 2, the grid’s own count. The three-value box needed extra room to
-281	38	pending			commute. This one fits its best count with commuting built in.
-282	1	pending			282   21 Keeping without the heat
-282	2	pending			blank                              (0, 0)
-282	3	pending			BOTH SET                  1   a start
-282	4	pending			second lever                first lever
-282	5	pending			either lever
-282	6	pending			leaves it alone                                                              2   two more starts
-282	7	pending			3   new at the first pull
-282	8	pending			4   new at the second pull
-282	9	pending			SECOND BIT                   BOTH                      FIRST BIT
-282	10	pending			CLEARED                  CLEARED                     CLEARED
-282	11	pending			1 and 2 and 3 and 4 grid points, and the blank: eleven
-282	12	pending			Start at any ring and pull either lever up to twice. Count every spot you could stop on, including the rings
-282	13	pending			themselves. The grid gives rows of 1, 2, 3 and 4. With the blank, that’s eleven.
-282	14	pending			All of those counts are checked by exhaustive search on the small horizons, where
-282	15	pending			a computer can try every box.
+278	10	retain	Two levers names the new choice of controls.		21.6 Two levers
+278	11	retain	Putting the box on the table keeps continuity with the reset experiment.		Now a harder version of the same question. Put two reset levers on a box. The
+278	12	revise	Three displayed readings need to stay separate from positions of the box.	Call its hidden starts A, B and Z.	tabletop is the part of the box you can see, and it shows 0, 1 or 2. The first lever
+278	13	retain	Each clearing lever has its own digit to erase.		wipes only 1 to 0 and leaves 2 alone. The second wipes only 2 to 0 and leaves 1
+278	14	revise	Doesn't matter which you pull first loses the intermediate visible difference.	Follow 1 through both orders and compare only their final windows.	alone. On the tabletop it doesn’t matter which you pull first. Give the box three
+278	15	retain	Three starts give one trial for each of the three digits.		starts, one full state above each value, and allow every sequence of at most T pulls.
+278	16	revise	Keeping different states apart needs a comparison using the same named lever.	State the promise on every place reachable in fewer than T pulls.	Each lever has to keep different states apart through the promised horizon of T pulls.
+278	17	retain	How much room refers to counting whole places again.		How much room does the box need?
+278	18	revise	Zero states first is a count across trials rather than one walk.	Gather finishes on the middle peg.	Count the zero states first. Each pull of the first lever takes every state already
+278	19	retain	Left maps the zero places and A to zero.		reading zero, and the start that reads 1 as well, into zero, and keeps them all apart.
+278	20	revise	Each pull adds could suggest that even a press that does nothing creates a new place.	Count places across all trials of a given depth.	So each pull adds at least one zero state, T of them on top of the zero start, and
+278	21	retain	The extra starts contribute two places beyond the zeros.		with the two other starts that’s at least T plus 3 states. A single line of zero states
+278	22	revise	Walk the line leaves out how to enter the line and where Z starts.	Put Z at its head and specify both moves at A and B.	reaches that: walk the line with either lever and stop at its end.
+279	1	retain	The running head identifies the drawing at the top.		21.6 Two levers   279
+279	2	retain	Each bead represents one complete place in the machine.		each whole state stands
+279	3	revise	Every pull in the red label could mean an action on one run.	Label the count by the permitted depth instead.	above the value it shows                          T more: every pull
+279	4	revise	Adds at least one needs a set that grows.	Name the possible zero places.	adds at least one
+279	5	retain	The two outer starts stand above their respective digits.		a start                                         a start
+279	6	retain	The tabletop label points to the visible readings.		the tabletop
+279	7	retain	The middle start stands on the zero peg.		the zero start
+279	8	retain	The order of digits on the drawing is 1, 0, 2.		1                          0                   2
+279	9	retain	The box is the whole object carrying both levers.		THE B OX
+279	10	retain	Each handle has its own clearing instruction.		the first lever wipes                       the second lever wipes
+279	11	retain	The two labels specify the unchanged nonzero digit as well.		1 to 0, leaves 2 alone                       2 to 0, leaves 1 alone
+279	12	retain	The bottom addition counts both side beads and the middle stack.		one above 1, one above 2, and T plus one above 0
+279	13	revise	The figure defines what a bead means but asks the reader to do little with it.	Try left from A and Z and find their distinct finishes.	The box with two levers. The tabletop shows a value, and the whole states stand above the value they show.
+279	14	revise	Every pull again sounds like a state made during one trial.	Name the possible places after at most T pulls.	Every pull adds at least one state above 0, so within T pulls the box needs T plus 3.
+279	15	revise	Disagree is much easier to see by tracing two specific sequences.	Start at A and end on the first or second zero.	But pull the levers in opposite orders on that box and the hidden states disagree.
+279	16	retain	Changing the promise concerns both orders on the whole box.		What if you ask for more, that the order you pull them in make no difference to the
+279	17	retain	Commuting is a useful name after seeing what agrees.		whole machine, not just to the tabletop? Levers like that commute. With even one
+279	18	retain	The fourth state is hidden even when only three starts can be prepared.		pull allowed we need four states, although the tabletop shows only three readings.
+279	19	retain	The count assumes at least one permitted pull.		Allow T pulls, with T at least one, and the count comes to 2T plus 2. Take the simple
+279	20	retain	Right holding A is the first case to consider.		case first, where the second lever leaves the start above 1 standing still, and the first
+279	21	retain	Left holding B is the symmetric second premise.		lever leaves the start above 2 standing still.
+279	22	retain	The left trail lists T different finishes that all show 0.		Start above 1 and pull the first lever T times. That walks a chain of T zero states,
+279	23	retain	Walking back rules out a repeat on that trail.		all different, since if two were the same, walking back would make the start above 1
+279	24	retain	The contradiction is between the start's 1 and a later 0.		equal to a later state that reads 0. What does the second lever do to a state on that
+279	25	revise	Sliding the other pull past several moves deserves a try on three.	Move right backwards past three left pulls.	chain? Commuting says pulling it after the first lever lands where pulling it before
+279	26	retain	At the start the idle pull changes nothing by hypothesis.		would, and before, you were at the start above 1, where the second lever stands still.
+279	27	retain	Repeating the swap fixes the whole left trail under right.		So the second lever holds every state on the first chain still. Swap the levers and the
+279	28	retain	The same reasoning exchanges 1 and 2 on the other trail.		same reasoning walks a second chain of T zero states from the start above 2, and
+279	29	retain	Left fixes every place on the right trail.		the first lever holds every one of those still.
+279	30	retain	Sharing a hidden place is the right proposed saving to test.		Can the chains share a state? On the first chain, everywhere but its last state, the
+279	31	retain	The same lever cannot both advance from a state and hold it still.		first lever moves you on. On the second chain, the first lever holds you still. No state
+279	32	retain	Only the end of the left trail avoids that immediate contradiction.		does both, so nothing on the first chain except its end can be on the second, and the
+279	33	retain	Swapping levers gives the same exception on the right.		same goes with the levers swapped. So the most they can share is their two ends, as
+279	34	retain	Disjoint ends mean two full rows of T zero places.		one state. If they don’t share it, that’s 2T zero states, and with the starts above 1 and
+279	35	retain	If the ends coincide we have to account for the original zero start too.		2 it’s 2T plus 2. If they do, that’s 2T minus 1 zero states, and now the zero start can’t
+280	1	retain	The chapter header falls inside the shared-end argument.		280   21 Keeping without the heat
+280	2	revise	Within the horizon needs the strict head start that allows a press from the end.	Show it takes at most T minus one pulls from Z to the button.	be on either chain. If it were, pulling from it would reach the shared end within the
+280	3	retain	The walking lever holds the shared end because it is idle on the other trail.		horizon. Then the lever that walks that chain would send both the end and the state
+280	4	retain	The predecessor and the button would both be eligible as departure places.		just before it to the end, two states landing together before the promise ran out. So
+280	5	retain	The extra zero start restores the count.		the zero start is one more, and with the starts above 1 and 2 it’s 2T plus 2 again.
+280	6	retain	An idle lever can change the hidden place behind the same digit.		What if the idle lever moves its start instead of holding it still? Then the box
+280	7	retain	The argument with the second 1 does not need commutation.		needs more, and commuting has nothing to do with it. Say the second lever moves
+280	8	retain	The new start is distinguishable from A but still reads 1.		the start above 1. Where it lands still reads 1, since the second lever leaves 1 alone,
+280	9	revise	Three overlapping itineraries are hard to track in one sentence.	List the walks from A, A-prime and Z separately.	and it’s one pull from the start. Walk the first lever T times from the start above 1, T
+280	10	retain	One pull has already been spent reaching A-prime.		minus 1 times from that second state, and T times from the zero start, keeping only
+280	11	retain	Only the final place from the Z walk is needed.		where that last walk ends. That’s T and T minus 1 and one more, 2T zero states in
+280	12	retain	The no-meeting condition can cancel left pulls across different trial depths.		all. They’re all different, because if two were the same, walking back would make a
+280	13	retain	After cancellation the two candidate starts have different readings or identities.		state that reads 1 equal to a state that reads 0, or make the two states that read 1
+280	14	retain	The three nonzero-reading places complete the count.		the same. With those two and the start above 2, that’s 2T plus 3 within T pulls. The
+280	15	retain	Swapping the hands tests the other idle move.		same goes with the levers swapped. So the simple case is the only way down to 2T
+280	16	retain	This case cannot lower the commuting minimum.		plus 2, and two commuting levers need at least 2T plus 2 whenever we allow one or
+280	17	revise	At zero pulls three visible starts still need a total working box.	Let the two levers act directly on the three digits.	more pulls, whatever the idle lever does. With zero pulls we can see just the three
+280	18	retain	Starts finishes the separate zero-depth case.		starts.
+280	19	revise	Horizon one doesn't supply a construction for all T.	Build the four-place table first and extend it to two rows of length T.	There’s a box that reaches it. At horizon one it has four places, and you can write
+280	20	retain	Writing down all arrows is feasible at one pull.		every arrow down:
+280	21	revise	First and second lever can be read more easily as hands.	Label the two destination columns Left and Right.	Place   Tabletop   Pull the first lever   Pull the second lever   A start?
+280	22	revise	The subscripted first start can use the familiar name.	Call it A with finish E on left.	a0       1              end                       a0              yes
+280	23	revise	Use the same B as in the trails.	Give B a right move to Z.	b0       2               b0                       b1              yes
+280	24	revise	The third start is the one showing 0.	Call its place Z and preserve both destinations.	b1       0               b1                      end              yes
+280	25	revise	End stays fixed in both columns.	Label it E and leave it outside the three starts.	end       0              end                      end               no
+280	26	retain	On the first three rows each lever has different destinations.		On the three starts each column lands on three different places. On the whole
+280	27	retain	Restoring the end row makes repeated finishes visible.		four-place box each column has a repeat. And both orders of the levers agree on
+280	28	revise	Agreement of both orders deserves a trace on an actual row.	Work B through left-right and right-left.	every row. So the promise that holds through a horizon and the promise that holds
+280	29	retain	The finite and unrestricted versions require different tests on the table.		everywhere really are different promises.
+280	30	retain	Asking for no expiry changes the problem.		What if you ask two commuting levers to keep states apart everywhere, forever?
+280	31	revise	What grows on an endless machine is the reachable set, not the total size.	State exactly which places we count up to T pulls.	Then the box has to be endless, by chapter two’s chairs, so what’s counted is the
+280	32	retain	The extra reachable place raises the floor by one.		places T pulls can reach, and that goes up once more, to 2T plus 3. If an idle lever
+280	33	retain	The moved-idle proof also applies on an everywhere-injective lever.		moves a start, the count above already gives 2T plus 3, since a lever that keeps states
+280	34	retain	The simple case again fixes the opposite starts.		apart everywhere keeps its promise at every horizon. So take the simple case again.
+280	35	retain	Every old place must keep a unique predecessor on that lever.		This time neither chain can stop, because a chain that stopped would have a state
+280	36	retain	Stopping would create the forbidden repeat.		landing on itself, with the state before it landing there too. So the first chain walks
+280	37	retain	Commutation still makes the opposite lever idle on the entire trail.		on without ever repeating, the second lever still holds every state on it still, and the
+280	38	retain	Exchanging A and B supplies the second trail.		same goes with the levers swapped.
+280	39	retain	Everywhere injectivity removes even the shared-end exception.		Now the chains can’t share any state at all, not even an end, since the first lever
+280	40	retain	At a shared place left would have to walk and stand still.		moves you on along its own chain and holds you still on the other one. That’s 2T
+280	41	retain	After counting A and B we have to locate Z.		zero states and the two starts above 1 and 2, and the zero start makes one more. If
+281	1	retain	The section header precedes the zero-start case split.		21.6 Two levers   281
+281	2	retain	If Z is outside the count it contributes its own place.		it’s on neither chain, it’s one more state. If it’s on a chain, T pulls from it walk past
+281	3	retain	If Z is inside it provides a head start beyond the counted row.		the last state of that chain counted so far, onto one more. And two separate arms
+281	4	revise	Two arms reach the count needs an actual chosen Z.	Use the first zero on B's row and count the seven places at two pulls.	running on forever reach 2T plus 3 at every horizon. Commuting is what costs here.
+281	5	retain	The single-row construction can extend forever if commuting is dropped.		Without it the forever promise costs nothing extra: one line of zero states that both
+281	6	retain	Both hands advance on zeros in that construction.		levers walk, each lever sending its own start onto the line’s first state and holding
+281	7	retain	Only one line of zeros and two side starts are reached.		the other start still, keeps everything apart forever with T plus 3.
+281	8	retain	Changing the visible display tests whether commuting always costs extra.		Change the tabletop and the room can fit differently. Say the tabletop shows two
+281	9	revise	Two bits become easier to read if one can point to them.	Give the window two lamps with left and right switches.	bits, with one lever clearing the first and the other clearing the second. Here’s a box
+281	10	revise	Introduce the numeric grid through a path before presenting every coordinate.	Trace both routes across one square.	for it. Lay out a grid of points (i, j), with i and j whole numbers from zero up, plus
+281	11	retain	Blank is an additional whole place separate from the grid origin.		one separate blank state, which reads as both bits cleared. One lever adds one to
+281	12	retain	The first lever increments the first coordinate, the other the second.		i, the other adds one to j, and both leave blank alone. A grid point’s first bit is set
+281	13	retain	Zero coordinate means the corresponding lamp is lit.		while i is zero, and its second while j is zero. Start at blank and at the three grid
+281	14	retain	The three grid starts and blank cover all four readings.		points (0, 0), (1, 0) and (0, 1).
+281	15	retain	First lever moves along the upper edge.		first lever
+281	16	retain	The upper pair of coordinates differ in the first position.		grid (0, 0)                                                grid (1, 0)
+281	17	retain	Their readings change only the first lamp.		reads both bits set                                               reads first bit cleared
+281	18	retain	Both downward arrows are moves of the second lever.		second                      second
+281	19	retain	The bottom horizontal link uses the first lever too.		first lever
+281	20	retain	The bottom pair of addresses differ in the first coordinate.		grid (0, 1)                                               grid (1, 1)
+281	21	retain	The lower-right reading has both lamps off.		reads second bit cleared                                               reads both cleared
+281	22	retain	The two paths end at the same dot in the drawing.		the very same grid point
+281	23	revise	The caption could test whether the reader sees the difference between address and reading.	Try the two routes from the upper-left corner.	Both orders of the levers reach the very same grid point.
+281	24	retain	The two orders agree even on the exact address.		Both orders reach the very same grid point, not just the same reading. Each pull
+281	25	revise	The head start of one in the coordinate sum has to come from somewhere.	Show how a start at sum one reaches any target in the last row.	adds one to i plus j, so in at most t pulls you can reach exactly the triangle of points
+281	26	revise	The triangle total calls for an addition a first-time reader can actually do.	List the four row lengths, then add a copy backwards for general t.	with i plus j at most t plus 1. Its rows hold 1, 2, up to t plus 2 points. Add them and
+281	27	retain	Ten grid places and blank make eleven at two pulls.		the blank and you get 1 plus (t + 2)(t + 3) over 2, which at two pulls is eleven.
+281	28	retain	Trying a different machine is essential before claiming optimality.		Can any box with this tabletop do better? No, and here’s why. Each reading with
+281	29	revise	Its lever is ambiguous when exactly one lamp is already off.	Name left for the first-off count and right for its mirror.	exactly one bit cleared starts with one state. Every pull, its lever sends that reading’s
+281	30	retain	All distinct sources using the same lever must reach different destinations.		own states, plus at least one state with both bits set, into it, kept apart. So it gains
+281	31	retain	The growth by one is per additional allowed depth across all trials.		at least one state per pull, and after t pulls it holds at least t plus 1.
+281	32	retain	Both-off has one starting place before any pulls.		The reading with both bits cleared starts with one state too. At the pull after
+281	33	revise	One lever and a whole group obscure which transitions are being counted.	Pull right from both-off and from just-first-off places.	depth j, one lever sends that reading’s own states and a whole one-cleared group
+281	34	retain	The new lower-bound increment after depth j is j plus one.		of at least j plus 1 into it, kept apart, so it gains at least j plus 1. Add those gains
+281	35	retain	The increments form a triangular number on top of the initial blank.		from the first pull to the t-th and it holds at least 1 plus t(t + 1) over 2. Add the one
+281	36	retain	Both-lit, two one-lamp groups and both-off exhaust the four readings.		state with both bits set and the two one-cleared groups, and the total is 1 plus (t +
+281	37	retain	Adding all four lower bounds reaches the triangle's count.		2)(t + 3) over 2, the grid’s own count. The three-value box needed extra room to
+281	38	retain	This display attains its minimum even when the levers commute.		commute. This one fits its best count with commuting built in.
+282	1	retain	The header leaves room above the triangular diagram.		282   21 Keeping without the heat
+282	2	retain	Blank at left is deliberately distinct from the origin at the top.		blank                              (0, 0)
+282	3	retain	The first row has one grid start with both lamps lit.		BOTH SET                  1   a start
+282	4	retain	The two sloping directions are labeled by lever.		second lever                first lever
+282	5	retain	Either lever loops at the separate blank.		either lever
+282	6	retain	The second row has two other grid starts.		leaves it alone                                                              2   two more starts
+282	7	retain	Three additional places first appear after one permitted pull.		3   new at the first pull
+282	8	retain	Four additional places first appear after two.		4   new at the second pull
+282	9	retain	The lower labels place the one-lamp readings at opposite edges.		SECOND BIT                   BOTH                      FIRST BIT
+282	10	retain	Both cleared belongs in the interior where both coordinates are positive.		CLEARED                  CLEARED                     CLEARED
+282	11	retain	Adding blank to the four row lengths gives eleven.		1 and 2 and 3 and 4 grid points, and the blank: eleven
+282	12	retain	Any ring can be the start for tracing up to two arrows.		Start at any ring and pull either lever up to twice. Count every spot you could stop on, including the rings
+282	13	retain	The initial rings must be counted as reachable before any pull.		themselves. The grid gives rows of 1, 2, 3 and 4. With the blank, that’s eleven.
+282	14	revise	All those counts are checked by exhaustive search is too broad for the forever boxes.	Identify the small finite cases the enumeration actually checks.	All of those counts are checked by exhaustive search on the small horizons, where
+282	15	retain	Trying every small candidate is a useful check beside the general proof.		a computer can try every box.
 282	16	pending			21.7 Keeping every history
 282	17	pending			There’s one way to make every step merge nothing, and it’s the first way out of
 282	18	pending			chapter two, put inside a machine. Keep the previous state on a list: each step, push

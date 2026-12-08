@@ -1,4 +1,4 @@
-\begin{thfigure}{The box with two levers. The tabletop shows a value, and the whole states stand above the value they show. Every pull adds at least one state above 0, so within T pulls the box needs T plus 3.}
+\begin{thfigure}{Pull left from the start showing 1, then try left from the start showing 0. Find the peg for both finishes. How many beads must it have to tell those finishes apart?}
 \begin{tikzpicture}[x=1cm,y=1cm]
   \definecolor{th-sheet}{RGB}{252,250,245}
   % a bead on a spindle, lit from the upper left: #3 is the colour of its outline
@@ -65,7 +65,7 @@
   \node[th small] at (8.6,3.55) {a start};
   \node[th small,anchor=east] at (5.12,2.72) {the zero start};
   \draw[th red,line width=0.7pt] (6.12,3.12) -- (6.26,3.12) -- (6.26,5.7) -- (6.12,5.7);
-  \node[th redlabel,anchor=west,align=left] at (6.42,4.45) {T more: every pull\\adds at least one};
+  \node[th redlabel,anchor=west,align=left] at (6.42,4.45) {at least $T$ more places\\in reach by $T$ pulls};
   \node[th small,anchor=west,align=left] at (0.1,4.85) {each whole state stands\\above the value it shows};
   \node[th small,anchor=west] at (0.1,3.3) {the tabletop};
   \draw[th faint,line width=0.5pt] (0.75,3.1) -- (1.0,2.2);

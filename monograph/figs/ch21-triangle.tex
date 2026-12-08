@@ -1,4 +1,4 @@
-\begin{thfigure}{Start at any ring and pull either lever up to twice. Count every spot you could stop on, including the rings themselves. The grid gives rows of 1, 2, 3 and 4. With the blank, that's eleven.}
+\begin{thfigure}{Put a finger on each starting ring in turn. Follow at most two arrows from it. Count every place you can stop, including where you began. Did you count the blank?}
 \begin{tikzpicture}[x=1cm,y=1cm]
   % grid point (i, j) sits at 0.95(i - j) across and 1.1(i + j) down: the first lever steps down to the right, the second down to the left
   % ---------------- the levers' arrows, from every point two pulls can leave ----------------
@@ -23,8 +23,8 @@
   % the starts, ringed: three grid points and the blank
   \foreach \x/\y in {0/0,0.95/-1.1,-0.95/-1.1,-4.0/0}{\thring[th pen,line width=0.5pt]{\x}{\y}{0.32}}
   \node[th small,anchor=south] at (0,0.38) {$(0,0)$};
-  \node[th small,anchor=west] at (0.62,-0.42) {first lever};
-  \node[th small,anchor=east] at (-0.62,-0.42) {second lever};
+  \node[th small,anchor=west] at (0.62,-0.42) {left lever};
+  \node[th small,anchor=east] at (-0.62,-0.42) {right lever};
   % ---------------- the blank, off to one side: both levers leave it alone ----------------
   \fill[th-paper] (-4.0,0) circle (0.19); \thshut{-4.0}{0}{0.19}
   \thline[th pen,line width=0.55pt,-{Stealth[length=2.2mm,width=1.7mm,round]}]{(-4.3,0.22) .. controls (-5.25,0.85) and (-5.25,-0.85) .. (-4.31,-0.2)}
