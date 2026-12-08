@@ -1,4 +1,4 @@
-\begin{thfigure}{The three machines on one strip. Turing's lifts a penny every square and counts none of it. Bennett's never lifts and stops at its wall. The Thiele machine lifts, and writes each lift down.}
+\begin{thfigure}{Look just left of a penny you want to take off. If that square is empty, what happens? On the top strip you can take the penny without a mark on the bill. On the middle strip you have to leave it there. On the bottom strip you can take it and make a mark.}
 \begin{tikzpicture}[x=1cm,y=1cm]
   \renewcommand{\thcw}{0.9}\renewcommand{\thch}{0.66}\renewcommand{\thpr}{0.23}
   % Turing: two pennies, a lift a square, nothing written
@@ -16,14 +16,14 @@
     \fill[th hatch] (7.1,-0.12) rectangle (7.3,1.0);\fill[th xhatch] (7.1,-0.12) rectangle (7.3,1.0);
     \thline{(7.1,-0.12) rectangle (7.3,1.0)}
     \node[th caps,anchor=south west] at (0,0.82) {bennett's machine};
-    \node[th small,anchor=south west] at (3.75,0.8) {three pennies, no lifts,};
-    \node[th small,anchor=south west] at (7.4,0.8) {and a wall at 7};
+    \node[th small,anchor=south west] at (3.75,0.8) {three pennies, no marks};
+    \node[th small,anchor=south west] at (7.4,0.8) {wall at 7};
   \end{scope}
   % Thiele: two lifts, two marks
   \thstripon{0}{12}\thnums{0}{12}\thpenny{0}{8}\thpenny{0}{10}\thpenny{0}{11}
   \thlifted{0}{4}\thlifted{0}{6}
   \thtally{4.05}{0.98}\thtally{5.85}{0.98}
   \node[th caps,anchor=south west] at (0,0.82) {the thiele machine};
-  \node[th redlabel,anchor=south west] at (6.4,0.74) {two lifts, two marks written down: 11};
+  \node[th redlabel,anchor=south west] at (6.4,0.74) {two paid lifts reach square 11};
 \end{tikzpicture}
 \end{thfigure}
