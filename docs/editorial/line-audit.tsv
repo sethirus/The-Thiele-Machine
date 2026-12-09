@@ -15821,182 +15821,182 @@ page	line	decision	reading	revision	original
 472	25	revise	The baseline lower reach was already b−1 or better or b wouldn't be loose.	Place the starting reach beside the increase.	with p it reaches b − 1 or beyond, because b is loose. So the reach is b − 1 + 2 f or
 472	26	revise	A reach of b−1+2^f puts the last free square at b+2^f or beyond.	Use the interval starting from the highest remaining circle.	more. Nothing frozen there is as far out as b. So every square from b to b + 2 f is
 472	27	revise	The old upper interval therefore survives even with its penny gone.	End by identifying the entire recovered interval.	past the frozen pennies and no more than one past the reach. It’s free.
-472	28	pending			A thing of free squares, earned. The old board is walked with p, the thing is made
-472	29	pending			of answers on its free squares, and the new board is walked with p + 1, far square b.
-472	30	pending			If the old board already makes the thing there’s nothing to show.
-472	31	pending			Say the old board doesn’t touch b. Then the thing does, so b is a free square of
-472	32	pending			the old board, no more than one past its reach. The board behind b on the new
-472	33	pending			board is the old board, walked with p, and it reaches b − 1. Loose. The new board
-472	34	pending			reads as the old board and the thing with b struck out, which is nearer and still
-472	35	pending			made of free squares.
-472	36	pending			Say b is the old board’s far square and is loose there with p in hand. A register
-472	37	pending			more doesn’t lower a reach, and neither does a thing more with it. So with p + 1 in
-472	38	pending			hand b is loose on the old board and on the new, and both read with b struck out.
-472	39	pending			The struck old board has the old board’s free squares, the thing with b struck out is
-472	40	pending			made of them, and both boards are nearer.
-473	1	pending			I.4 What a machine can do that a penny can’t   473
-473	2	pending			Say b is the old board’s far square and is pinned there with p in hand. The frozen
-473	3	pending			part touches b and touches no free square, so b isn’t free and the thing doesn’t touch
-473	4	pending			it. The thing touches nothing past b, so its squares are free squares of the old board
-473	5	pending			behind. So the new board behind is the old board behind and the thing, and by this
-473	6	pending			fact one size down the two freeze the same with p in hand. Then with p + 1 the
-473	7	pending			walk gets the same answer for b on both boards. If b is pinned on both, the same
-473	8	pending			thing is struck the same way and kept, and the frozen parts are the same. If b is
-473	9	pending			loose on both, the old board reads as its board behind and one thing more, and the
-473	10	pending			new board reads as that with the thing on it. The thing’s squares were free on the
-473	11	pending			old board behind with p − 1, so they’re free on that with p, because free stays free.
-473	12	pending			So this fact one size down finishes it.
-473	13	pending			One more in hand, earned. Far square b, and say the board behind freezes t things
-473	14	pending			with p − 1 in hand. By what’s settled, with p in hand it freezes t at most and reaches
-473	15	pending			at least 2 p−1−t further. With p in hand the walk asks the board behind with p − 1,
-473	16	pending			and with p + 1 it asks it with p, so a square that was loose stays loose. Three ways
-473	17	pending			again.
-473	18	pending			Loose both times. Both walks read the board with b struck out. Nearer, and
-473	19	pending			settled.
-473	20	pending			Pinned both times. With p the board freezes t + 1, so p − 1 − t are free and the
-473	21	pending			lift I owe is 2 p−1−t . If there’s a frozen penny on b with p there’s one with p + 1, by
-473	22	pending			its receipt, as before. At least p − t registers are free now, so the reach goes from
-473	23	pending			b + 2 p−1−t − 1 to at least b + 2 p−t − 1, which is 2 p−1−t more. If the kept thing is
-473	24	pending			dead weight with p, the reach was the board behind’s with p − 1, and with p + 1
-473	25	pending			it’s at least the board behind’s with p.
-473	26	pending			Pinned with p and loose with p + 1. The board behind falls short of b − 1 with
-473	27	pending			p − 1 and makes it with p. With p + 1 the board reads as the board behind and one
-473	28	pending			thing more, the thing that touched b with b struck out. If there was a frozen penny
-473	29	pending			on b, its receipt says the one thing more is a thing of the board behind plus answers
-473	30	pending			on squares that were free behind with p − 1. Free stays free, so they’re free behind
-473	31	pending			with p, and by the third fact the reach is the board behind’s with p + 1. That’s at
-473	32	pending			least its reach with p, which is b − 1 or more, plus 2 p−t or more. The old reach was
-473	33	pending			b + 2 p−1−t − 1, and b − 1 + 2 p−t is exactly 2 p−1−t more than that. If the kept thing
-473	34	pending			was dead weight, the old reach was the board behind’s with p − 1, and the new one
-473	35	pending			is at least the board behind’s with p, since a thing more and a register more don’t
-473	36	pending			lower a reach.
-473	37	pending			That’s the four facts. Now the three things.
-473	38	pending			No whole answer is past the reach, and the square after a whole answer is free.
-473	39	pending			Square 1 is always free, being the first square after the input. Say the board makes
-473	40	pending			the answer to k whole, and let a be its far square. If k is a, take that answer for the
-473	41	pending			thing that touches a. If a is pinned, nothing is struck out of it, so it’s kept as it is, a
-474	1	pending			474   I Working out the strip, the tree and the registers
-474	2	pending			frozen penny: the reach is a or more, and a + 1 is free, the first square after it. If a
-474	3	pending			is loose, striking a out leaves the board behind, read with p. It reached a − 1 with
-474	4	pending			p − 1, and one more in hand lifts a reach, so it reaches a. Its frozen pennies are
-474	5	pending			short of a, so a + 1 is free. If k is short of a, the answer to k is on the board behind
-474	6	pending			and on the board with a struck out. If a is pinned, the board reaches at least as far
-474	7	pending			as the board behind and has its free squares. If a is loose, the board reads as the
-474	8	pending			struck board. Either way it’s settled one size down.
-474	9	pending			A step changes nothing. On boards a step is this. Part of the board, call it the rest,
-474	10	pending			makes the answer to k − 1 whole, or else k is 1. The board is the rest and one thing
-474	11	pending			more, and the step adds the answer to k into that thing. If the rest already makes k
-474	12	pending			whole, the board doesn’t change. Otherwise I say the board before and the board
-474	13	pending			after freeze the same, with any number in hand that covers both. The thing can be
-474	14	pending			traded for itself plus anything the rest makes, and the two boards are what they
-474	15	pending			were. Measure a step by whichever is farther out, its k or the far square of the board
-474	16	pending			before, and suppose the claim is settled for every step that measures less.
-474	17	pending			Say k is past everything the board before touches. On the board after, k is the far
-474	18	pending			square and the board behind it is the rest. The rest reaches k − 1 with one fewer
-474	19	pending			in hand, because it makes k − 1 whole and no whole answer is past the reach, or
-474	20	pending			because k is 1. So k is loose, and striking it out gives back the board before.
-474	21	pending			Say k is the far square of the board before. If the rest touches k, trade the thing
-474	22	pending			for one that doesn’t. Here k isn’t 1, or the rest would make it whole. Then both
-474	23	pending			boards have far square k, and the answer to k − 1 is on the board behind in both, so
-474	24	pending			k is loose on both. With k struck out they’re one board. If the rest doesn’t touch k,
-474	25	pending			the thing does, and the board after is the board before with k struck out. And k is
-474	26	pending			loose on the board before, for the reason given when k was past the board: the rest
-474	27	pending			reaches k − 1 with one fewer in hand.
-474	28	pending			Say k is short of the far square, a. Then a is the far square after the step too. If
-474	29	pending			the rest touches a, trade the thing for one that doesn’t. Then the boards behind
-474	30	pending			a, before and after, are a step apart themselves, since the rest behind a still makes
-474	31	pending			k − 1 whole. They’re nearer, so they freeze the same, and a is loose on both boards
-474	32	pending			or pinned on both. Pinned, the walk keeps the same thing of the rest on both. Loose,
-474	33	pending			the two struck boards are a step apart, and nearer. If the rest doesn’t touch a, the
-474	34	pending			thing does, and the board behind a is the rest, before and after. So again a is loose
-474	35	pending			on both or pinned on both. Pinned, the kept things are the thing before the step and
-474	36	pending			the thing after it, each with the rest’s free squares struck out. Square k is one of
-474	37	pending			those, being the square after a whole answer, or square 1. So the kept things are the
-474	38	pending			same. Loose, the struck boards are a step apart, and nearer.
-474	39	pending			Every board plays down to its frozen part, and from there up to its reach. With no
-474	40	pending			mark, and with the p registers in hand. Take the way up first. Say f registers are
-474	41	pending			free, and take a free square k other than square 1. The square before it is a frozen
-475	1	pending			I.5 Why the penny coordinates determine a mixing table   475
-475	2	pending			penny, or it’s on the ladder after one, or on the ladder after the input. If it’s a frozen
-475	3	pending			penny its answer is whole already. If not, the ladder’s squares are free, so nothing
-475	4	pending			frozen touches them, and the free registers climb Bennett’s ladder there the way
-475	5	pending			pennies climb it, every move a step of the machine, with the frozen registers sitting
-475	6	pending			still. That makes k − 1 whole, and at the top of the highest ladder it makes the reach
-475	7	pending			whole. Whatever was climbed can be climbed back down.
-475	8	pending			Now the way down, by the far square a. The board is the board behind and one
-475	9	pending			thing more. Hold the one thing more in a register of its own and play the board
-475	10	pending			behind down to its frozen part with the other p − 1. That’s settled, and it never calls
-475	11	pending			on the extra register. Say a is pinned. Take each free square k of the board behind
-475	12	pending			whose answer is in the one thing more. Climb until k − 1 is whole, add k in, which
-475	13	pending			takes it out, and climb back down. Square 1 needs no climb. At the end the register
-475	14	pending			holds the kept thing, and the registers together hold the frozen part. Say a is loose.
-475	15	pending			Then a − 1 is a frozen penny behind, or it’s the input, or it’s past every frozen penny
-475	16	pending			behind and no further than the reach behind. In the last case a is free behind, and a
-475	17	pending			climb makes a − 1 whole. Add a into the one thing more, which takes it out. Then
-475	18	pending			make every step that came before that one over again, in the opposite order. The
-475	19	pending			registers hold the board with a struck out, which is nearer and plays down to its
-475	20	pending			frozen part, and that’s the board’s frozen part.
-475	21	pending			So a board is joined to its frozen part by steps that never need more than p
-475	22	pending			registers. Take one register more in hand. Each of those is still a step, and a step
-475	23	pending			changes nothing. So with one more in hand a board freezes what its frozen part
-475	24	pending			freezes.
-475	25	pending			That’s the three things. A step changes nothing, which is the first. No whole
-475	26	pending			answer is past the reach, and by the first of the four facts every square a board
-475	27	pending			touches is free or touched by its frozen part, which is the second. The way down
-475	28	pending			and the way up, with the third of the four facts, are the third. On a board of pennies
-475	29	pending			the walk can take the penny on a for its thing every time. Nothing is struck out of
-475	30	pending			it, so every kept thing is a penny, the cases with dead weight never come up, and
-475	31	pending			what’s left is the walk of the last two sections.
-475	32	pending			I.5 Why the penny coordinates determine a mixing table
-475	33	pending			Take two rows. The first carries answers 1 and 3 mixed together; the second carries
-475	34	pending			2 and 3. Add the rows in the game’s arithmetic. The two threes cancel, leaving 1
-475	35	pending			and 2. Lay it out on paper. Put a 1 in a column when that answer is present and a 0
-475	36	pending			when it is absent.
-476	1	pending			476   I Working out the strip, the tree and the registers
-476	2	pending			answer 1 answer 2 answer 3
-476	3	pending			first row              1           0           1
-476	4	pending			second row             0           1           1
-476	5	pending			both rows added        1           1           0
-476	6	pending			Cover the third column. Can you still tell which rows were used? The first column
-476	7	pending			tells you whether the first row was picked and the second tells you about the second
-476	8	pending			row. Try to make 3 alone. You’d have to leave out both rows to get zeros in the first
-476	9	pending			two columns, and that gives you zero in the third as well. That’s the job of a penny
-476	10	pending			in this table. Each penny names just one row, however much else that row carries.
-476	11	pending			There are two things to earn. Reading the table must tell you everything the
-476	12	pending			registers can make. And you must be able to put its pennies there from an empty
-476	13	pending			strip by legal moves. Let P be the distinct penny coordinates. Give each p ∈ P a
-476	14	pending			binary row r p whose coordinate at j ∈ P is one exactly when j = p. Which answers
-476	15	pending			can you make from the rows you have? Pick any rows, including none. In each
-476	16	pending			column put a one if you picked an odd number of ones there, a zero if you picked an
-476	17	pending			even number. That’s addition by exclusive-or. The set of all rows you can make that
-476	18	pending			way is their span, V. Every v ∈ V can be recovered from its penny coordinates by
-476	19	pending			v = ∑ vp rp.
-476	20	pending			p∈ P
-476	21	pending			Look at penny column p in the sum. Which row could have put a one there? Only
-476	22	pending			r p . So the bit v p tells you whether to include that row. Make that choice at every
-476	23	pending			penny and you have rebuilt the very combination that produced v. Keeping just the
-476	24	pending			penny columns is called projection to P. It never confuses two different rows of V:
-476	25	pending			we just rebuilt the entire row from the bits it keeps. That’s what injective means
-476	26	pending			here. In those columns each penny can be switched on independently by picking its
-476	27	pending			row. There are | P| independent choices, so the rank is | P|. Now try to make a whole
-476	28	pending			answer ek with its sole one outside P. Its penny columns would all read zero. We
-476	29	pending			already know what those bits rebuild: the empty sum, with zeros everywhere. So
-476	30	pending			every whole answer has its one at a penny.
-476	31	pending			Suppose a name has to come off while its row still carries another bit. In the
-476	32	pending			little table, strike out 1. The first row now holds 3 alone. Put its name at 3 and add
-476	33	pending			it to the second row to clear the second row’s 3. Now the rows are 3 and 2. They
-476	34	pending			still make everything the old rows made with 1 struck out.
-476	35	pending			Column 3 started as a ghost. Its bit was present in the rows, but there was no
-476	36	pending			penny naming a row at 3. Here is the same trade when a mixed penny k ∈ P is
-476	37	pending			replaced by a ghost coordinate b ∈      / P with (rk )b = 1. Clear coordinate k and call
-476	38	pending			the cleared rk the pivot w. Its b coordinate is one and all its old penny coordinates
-476	39	pending			are zero. Use w as the new row labelled b. Each other row r p already has zero at k.
-476	40	pending			Replace it by r p + (r p )b w. At the other old penny coordinates it retains its label, and
-477	1	pending			I.5 Why the penny coordinates determine a mixing table   477
-477	2	pending			at b it now reads zero. The new rows thus have the required unit coordinates on
-477	3	pending			the new penny set. They span exactly the cleared board, since adding w to a row
-477	4	pending			a second time recovers the old cleared row and w is present on both sides. That
-477	5	pending			settles what the rows can make. We still owe a play that gets the pennies there.
+472	28	revise	“The thing” arrives before I can see which contents are allowed.	Give the new row a 5 and a 9 with their old underlines in sight.	A thing of free squares, earned. The old board is walked with p, the thing is made
+472	29	revise	The carried bits must lie on squares free at the old allowance.	Put the new word above the original underlines and check each one.	of answers on its free squares, and the new board is walked with p + 1, far square b.
+472	30	revise	If the original list already contains that word its addition doesn't enlarge the list.	State the equality with both budgets at p+1.	If the old board already makes the thing there’s nothing to show.
+472	31	revise	A new top on the offered word has to be one of the old free squares.	Use the end of the original underline to get its predecessor.	Say the old board doesn’t touch b. Then the thing does, so b is a free square of
+472	32	revise	The top being free bounds its position by one past old reach.	Connect this immediately to the support test.	the old board, no more than one past its reach. The board behind b on the new
+472	33	revise	The support list on the new board is exactly the old one if only the new word has the new top.	Show why a sum using that word can't have b off.	board is the old board, walked with p, and it reaches b − 1. Loose. The new board
+472	34	revise	The smaller comparison drops b even from the offered word.	Explain that its surviving ones are still on old free positions.	reads as the old board and the thing with b struck out, which is nearer and still
+472	35	revise	The induction measures the larger of those two shortened lists.	State the resulting equality at the common allowance.	made of free squares.
+472	36	revise	An originally loose shared b requires a support test on each enlarged board.	Give the old lower allowance before raising it.	Say b is the old board’s far square and is loose there with p in hand. A register
+472	37	revise	Adding the blank place or the lower word with the place cannot reduce lower reach.	Separate the blank and filled tests explicitly.	more doesn’t lower a reach, and neither does a thing more with it. So with p + 1 in
+472	38	revise	Both at p+1 therefore clear b.	Keep the common budget beside this agreement.	hand b is loose on the old board and on the new, and both read with b struck out.
+472	39	revise	To reuse the filled-row rule I need the old underlines on the cleared board.	Use the original loose rule to identify them.	The struck old board has the old board’s free squares, the thing with b struck out is
+472	40	revise	The shortened word still uses only those positions.	Apply the smaller equality to the two actual trials.	made of them, and both boards are nearer.
+473	1	retain	The running section name locates a reader following the cases across pages.		I.4 What a machine can do that a penny can’t   473
+473	2	revise	A pinned b survives in at least one old frozen word.	Use the covering identity to exclude b from the old free positions.	Say b is the old board’s far square and is pinned there with p in hand. The frozen
+473	3	revise	An offered free-bit word therefore has b off.	Identify it as an admissible lower-slip word.	part touches b and touches no free square, so b isn’t free and the thing doesn’t touch
+473	4	revise	Why must all of its ones have lower underlines?	The only extra intervals supplied upstairs begin after b.	it. The thing touches nothing past b, so its squares are free squares of the old board
+473	5	revise	The new lower list is the old lower list plus the offered word.	Have the reader make both slips by filtering for b off.	behind. So the new board behind is the old board behind and the thing, and by this
+473	6	revise	The smaller filled-row trial gets p places in both tests.	Bring its equality upstairs to the shared support decision.	fact one size down the two freeze the same with p in hand. Then with p + 1 the
+473	7	revise	Pinning b in both trials lets me make identical choices.	Choose the same old b-on word in both.	walk gets the same answer for b on both boards. If b is pinned on both, the same
+473	8	revise	Which part of that word is covered also agrees.	Combine equal lower cover and equal lower frozen list.	thing is struck the same way and kept, and the frozen parts are the same. If b is
+473	9	revise	The two loose trials instead need a comparison on the cleared old board.	Name that board Y so it can't be confused with the lower slip.	loose on both, the old board reads as its board behind and one thing more, and the
+473	10	revise	Adding the cleared old high word may enlarge the lower board.	Keep that word distinct from the offered word z.	new board reads as that with the thing on it. The thing’s squares were free on the
+473	11	revise	The step from p−1 to p specifically applies to the lower slip plus the cleared old word.	Show that z's original positions survive on Y.	old board behind with p − 1, so they’re free on that with p, because free stays free.
+473	12	revise	The final two cases have budget p+1 and lie below b.	Say which smaller pair the induction now compares.	So this fact one size down finishes it.
+473	13	revise	The reach increase depends on how many lower independent rows were already occupied.	Introduce g for the old spares downstairs.	One more in hand, earned. Far square b, and say the board behind freezes t things
+473	14	revise	Increasing the lower allowance can only decrease the count of necessary frozen generators.	Use the prior inclusion with an empty extra row.	with p − 1 in hand. By what’s settled, with p in hand it freezes t at most and reaches
+473	15	revise	The exponential gain is computed from the old spare count.	Use 2^g and name which smaller trial gives it.	at least 2 p−1−t further. With p in hand the walk asks the board behind with p − 1,
+473	16	revise	A formerly loose b cannot become pinned because its lower reach cannot fall.	Put that conclusion before the case split.	and with p + 1 it asks it with p, so a square that was loose stays loose. Three ways
+473	17	revise	The three possibilities now have explicit high-bit outcomes.	Lay them out as three separate print bullets.	again.
+473	18	revise	Loose in both means both full reaches come from the same shorter starting list.	Clear the column under both allowances.	Loose both times. Both walks read the board with b struck out. Nearer, and
+473	19	revise	The old spare count agrees with the shorter board's as well.	Explain why the smaller gain has the right exponent.	settled.
+473	20	revise	Pinned in both consumes one higher row at both budgets.	Link the old upstream spare count to g.	Pinned both times. With p the board freezes t + 1, so p − 1 − t are free and the
+473	21	revise	A pure high bit staying pinned stays whole by the saved lower cancellation.	Use the receipt in the whole-penny case.	lift I owe is 2 p−1−t . If there’s a frozen penny on b with p there’s one with p + 1, by
+473	22	revise	The new spare count is at least one more than g.	Double the length of the climb from b.	its receipt, as before. At least p − t registers are free now, so the reach goes from
+473	23	revise	The exponent subtraction is easier in units of the old climb.	Give the old and new climb distances before their difference.	b + 2 p−1−t − 1 to at least b + 2 p−t − 1, which is 2 p−1−t more. If the kept thing is
+473	24	revise	If the old pin is mixed, lower reach governs the old full board.	Keep this alternative next to the whole-penny case.	dead weight with p, the reach was the board behind’s with p − 1, and with p + 1
+473	25	revise	The new full reach bounds the new lower reach whether or not a whole penny has appeared.	Transfer the lower bound already proved downstairs.	it’s at least the board behind’s with p.
+473	26	revise	The last case changes the support from just too short to long enough.	Show which budget first reaches b−1.	Pinned with p and loose with p + 1. The board behind falls short of b − 1 with
+473	27	revise	Clearing b leaves the lower board plus at most one further word.	Account for the additional place as well as that word.	p − 1 and makes it with p. With p + 1 the board reads as the board behind and one
+473	28	revise	The general free word preserved only reach; the special penny receipt gives equality with blank.	Make the weaker mixed and stronger pure bounds separate.	thing more, the thing that touched b with b struck out. If there was a frozen penny
+473	29	revise	The saved decomposition removes an already available lower word from the further word.	Keep only the part whose bits lie under the original lower cover.	on b, its receipt says the one thing more is a thing of the board behind plus answers
+473	30	revise	Those old underlines are still present one budget later.	State the comparison at p before applying the filled-row result.	on squares that were free behind with p − 1. Free stays free, so they’re free behind
+473	31	revise	The further blank place acts at p+1.	Apply the fourth statement to the shorter board growing from p.	with p, and by the third fact the reach is the board behind’s with p + 1. That’s at
+473	32	revise	The new lower gain uses g+1 or more spares, unlike the gain from the earlier budget.	Write 2^(g+1) next to b−1.	least its reach with p, which is b − 1 or more, plus 2 p−t or more. The old reach was
+473	33	revise	The claim concerns the difference from the original whole penny's reach.	Subtract the two quantities and check with 5 and 7.	b + 2 p−1−t − 1, and b − 1 + 2 p−t is exactly 2 p−1−t more than that. If the kept thing
+473	34	revise	An old pinned mixture supplied no extra starting square.	Resolve this case with the lower slip's old reach.	was dead weight, the old reach was the board behind’s with p − 1, and the new one
+473	35	revise	The comparison for that mixture needs only preservation of the lower slip's improved reach.	Use the second statement before taking the pure case.	is at least the board behind’s with p, since a thing more and a register more don’t
+473	36	revise	The original “lower a reach” leaves the amount of gain implicit.	Carry forward the at-least-2^g smaller-board gain.	lower a reach.
+473	37	revise	The transition from four facts to “three things” still asks me to remember two lists.	Turn to a whole answer a player could actually produce.	That’s the four facts. Now the three things.
+473	38	revise	The conclusion involves k and its neighbor, not just the maximum.	State both things I can find once k is whole.	No whole answer is past the reach, and the square after a whole answer is free.
+473	39	revise	The input ensures a first free square even with zero spares.	Keep that base case separate from a whole answer on the board.	Square 1 is always free, being the first square after the input. Say the board makes
+473	40	revise	In the top case I am entitled to use the witnessed whole word for the chosen word.	Make that the actual word tested.	the answer to k whole, and let a be its far square. If k is a, take that answer for the
+473	41	revise	A single bit can survive a lower mask even when there is no spare.	Follow the pinned case with the zero-spare endpoint.	thing that touches a. If a is pinned, nothing is struck out of it, so it’s kept as it is, a
+474	1	retain	The appendix heading remains clear above the second half of the whole-answer test.		474   I Working out the strip, the tree and the registers
+474	2	revise	The circle at a supplies an underline at a+1 even with a zero-length climb.	Relate that directly to zero spares.	frozen penny: the reach is a or more, and a + 1 is free, the first square after it. If a
+474	3	revise	In the loose case the extra word vanishes completely when cleared because it was a alone.	Identify the exact board that remains.	is loose, striking a out leaves the board behind, read with p. It reached a − 1 with
+474	4	revise	Returning the last place lifts reach by at least one.	Make the previous reach a−1 explicit before lifting.	p − 1, and one more in hand lifts a reach, so it reaches a. Its frozen pennies are
+474	5	revise	All surviving circles are lower, so the last underline includes a+1.	Show why this endpoint cannot be in a gap.	short of a, so a + 1 is free. If k is short of a, the answer to k is on the board behind
+474	6	revise	A lower whole k survives both filtering for a-off and clearing a.	Give the reader both shorter lists to use.	and on the board with a struck out. If a is pinned, the board reaches at least as far
+474	7	revise	The pinned case carries forward the lower intervals and at least the lower reach.	Point to that lower trial for the two conclusions.	as the board behind and has its free squares. If a is loose, the board reads as the
+474	8	revise	The loose case reads the cleared board as it stands.	Identify the shorter witness for k in that case too.	struck board. Either way it’s settled one size down.
+474	9	revise	“A step changes nothing” overstates what survives: the mask can agree on different word lists.	Start with a physical flip at 5 that visibly changes B.	A step changes nothing. On boards a step is this. Part of the board, call it the rest,
+474	10	revise	The guard k−1 must be obtainable on the other rows.	Keep the destination on its own slip and identify the unaltered rest.	makes the answer to k − 1 whole, or else k is 1. The board is the rest and one thing
+474	11	revise	If the rest also supplies k, the flipped word was already an obtainable sum.	Explain the reversible addition back.	more, and the step adds the answer to k into that thing. If the rest already makes k
+474	12	revise	The general claim equates the before and after frozen lists only.	Name the two lists and permit any p covering both boards.	whole, the board doesn’t change. Otherwise I say the board before and the board
+474	13	revise	The ability to change representatives is about sums, not freely editing the destination during a paid play.	Explain the liberty as describing the same board before comparison.	after freeze the same, with any number in hand that covers both. The thing can be
+474	14	revise	It applies before and after the flip because addition commutes.	Use the same rest word in both descriptions.	traded for itself plus anything the rest makes, and the two boards are what they
+474	15	revise	The induction must count the furthest bit even if the move just introduced it.	Take the farther of k and the old top.	were. Measure a step by whichever is farther out, its k or the far square of the board
+474	16	revise	The test for being a smaller flip needs this common measure.	Explain why a step outside the old top has a size too.	before, and suppose the claim is settled for every step that measures less.
+474	17	revise	If k is newly highest only the destination can hold it among the starting row descriptions.	Name the k-off space as the rest.	Say k is past everything the board before touches. On the board after, k is the far
+474	18	revise	The rest fits in one fewer place since k contributes a new independent row.	Give this dimension reason before invoking lower reach.	square and the board behind it is the rest. The rest reaches k − 1 with one fewer
+474	19	revise	A whole k−1 in the rest gives the required support for k>1.	Use the preceding whole-answer result and treat 1 separately.	in hand, because it makes k − 1 whole and no whole answer is past the reach, or
+474	20	revise	Inserting a new last bit therefore clears back to the original list.	Make that the first case's proof of equal frozen lists.	because k is 1. So k is loose, and striking it out gives back the board before.
+474	21	revise	When k was already top the rest might touch it in a mixture.	Choose a k-off representative from the same old list.	Say k is the far square of the board before. If the rest touches k, trade the thing
+474	22	revise	At k=1 the assumption that the rest touches the top would give a whole 1.	Spell out why this forces k>1 in the remaining case.	for one that doesn’t. Here k isn’t 1, or the rest would make it whole. Then both
+474	23	revise	The lower lists both admit the support k−1 regardless of whether they are equal.	Use their supports to loosen k separately.	boards have far square k, and the answer to k − 1 is on the board behind in both, so
+474	24	revise	Clearing the only difference gives equal lists.	Distinguish that equality from equality before clearing.	k is loose on both. With k struck out they’re one board. If the rest doesn’t touch k,
+474	25	revise	If the destination alone had the highest bit, the move deletes it.	Run the just-proved newly-highest case backward.	the thing does, and the board after is the board before with k struck out. And k is
+474	26	revise	The rest still supplies the predecessor when the direction is reversed.	Let the reader use the same argument as for insertion.	loose on the board before, for the reason given when k was past the board: the rest
+474	27	revise	The allowed lower budget is the one already accounted for in the insertion proof.	Close the reverse case there rather than restating an ambiguous “hand”.	reaches k − 1 with one fewer in hand.
+474	28	revise	Below the top the flipped bit cannot remove a from the board.	Keep a as the common top on both sides.	Say k is short of the far square, a. Then a is the far square after the step too. If
+474	29	revise	If a is available in the rest, move the destination's representative to the a-off side.	Use an old a-on word for the change.	the rest touches a, trade the thing for one that doesn’t. Then the boards behind
+474	30	revise	The k change is now wholly visible on the two a-off slips.	Mention that the shared rest still supplies the guard unless k=1.	a, before and after, are a step apart themselves, since the rest behind a still makes
+474	31	revise	A smaller flip guarantees the same lower frozen list.	Use that to determine the same support outcome for a.	k − 1 whole. They’re nearer, so they freeze the same, and a is loose on both boards
+474	32	revise	The two pinned trials can pick an unchanged a-on word of the rest.	Give both the same lower cover; if loose clear a first.	or pinned on both. Pinned, the walk keeps the same thing of the rest on both. Loose,
+474	33	revise	If the rest has no a, the destination must have it.	Identify the lower slip in both trials directly with the unchanged rest.	the two struck boards are a step apart, and nearer. If the rest doesn’t touch a, the
+474	34	revise	So both support decisions agree even though the high word changed.	Test that actual word before and after.	thing does, and the board behind a is the rest, before and after. So again a is loose
+474	35	revise	Only in the pinned case do I keep the changed representative at this point.	Distinguish choosing the before and after destination words from clearing the top on both boards.	on both or pinned on both. Pinned, the kept things are the thing before the step and
+474	36	revise	The single changed bit k lies under the lower mask.	Justify this by the next-box result or the unconditional first box.	the thing after it, each with the rest’s free squares struck out. Square k is one of
+474	37	revise	This is exactly the reason 5 vanished in the example with 4 and 8.	Bring back the two B words under the cover.	those, being the square after a whole answer, or square 1. So the kept things are the
+474	38	revise	A loose high box gives a smaller flip after clearing; some projected boards can coincide.	Allow equality without requiring a further move.	same. Loose, the struck boards are a step apart, and nearer.
+474	39	revise	A calculated reach needs an achievable play in the given space.	Ask for the trip from the frozen list and its return.	Every board plays down to its frozen part, and from there up to its reach. With no
+474	40	revise	No additional registers are available except the f spares already counted.	Show the climb takes only these rows.	mark, and with the p registers in hand. Take the way up first. Say f registers are
+474	41	revise	The predecessor of a free box lies within one of the allowed climbs.	State its distance from the circle or input explicitly.	free, and take a free square k other than square 1. The square before it is a frozen
+475	1	retain	The running head previews the next subsection because it begins at the bottom of this page.		I.5 Why the penny coordinates determine a mixing table   475
+475	2	revise	If the predecessor is already the circled penny no climb is needed.	Use that as the first zero-distance case.	penny, or it’s on the ladder after one, or on the ladder after the input. If it’s a frozen
+475	3	revise	Otherwise no frozen word touches a column in the free interval.	Explain why the lower climb leaves all frozen rows still.	penny its answer is whole already. If not, the ladder’s squares are free, so nothing
+475	4	revise	The familiar reversible ladder is an actual legal register game on those blank positions.	Use free rows exactly as ordinary pennies.	frozen touches them, and the free registers climb Bennett’s ladder there the way
+475	5	revise	The highest square a climb needs is relevant on a finite strip.	Stop at the first appearance of the desired predecessor.	pennies climb it, every move a step of the machine, with the frozen registers sitting
+475	6	revise	The far endpoint is obtainable only if that square exists on this paper.	Handle a shorter strip and zero reach explicitly.	still. That makes k − 1 whole, and at the top of the highest ladder it makes the reach
+475	7	revise	Climb moves can be undone while leaving frozen bits alone.	Keep the backwards trip for later use in cleaning a word.	whole. Whatever was climbed can be climbed back down.
+475	8	revise	Moving from actual board to frozen list needs a separate induction on its top.	Take a highest touched box a and identify an a-on word.	Now the way down, by the far square a. The board is the board behind and one
+475	9	revise	Why can a word on the list be held separately from the lower generators?	Make the whole-row button available for this proof.	thing more. Hold the one thing more in a register of its own and play the board
+475	10	revise	The lower subgame uses p−1 places and cannot consult the set-aside row.	State the blank base and keep the supporting lower rows.	behind down to its frozen part with the other p − 1. That’s settled, and it never calls
+475	11	revise	In the pinned case I must act on precisely those bits of that word under a lower underline.	Identify the target bits before climbing.	on the extra register. Say a is pinned. Take each free square k of the board behind
+475	12	revise	To cancel a selected k I need the whole predecessor on a different row.	Climb downstairs, flip the destination, then undo only that climb.	whose answer is in the one thing more. Climb until k − 1 is whole, add k in, which
+475	13	revise	The change to the high word must survive uncomputing the lower moves.	Say where the new word sits and handle k=1.	takes it out, and climb back down. Square 1 needs no climb. At the end the register
+475	14	revise	At the end both lower list and masked word are physically available.	Identify that pair with the pinned rule's output.	holds the kept thing, and the registers together hold the frozen part. Say a is loose.
+475	15	revise	In the loose case a−1 may already be the highest lower penny or else lie beyond all of them.	Name the possible starts for the needed climb.	Then a − 1 is a frozen penny behind, or it’s the input, or it’s past every frozen penny
+475	16	revise	If a=1 its predecessor is the permanent input.	Give the direct flip with blank lower list as its own boundary.	behind and no further than the reach behind. In the last case a is free behind, and a
+475	17	revise	The recipe turns only a itself off in the protected word.	Keep that row aside while reversing other work.	climb makes a − 1 whole. Add a into the one thing more, which takes it out. Then
+475	18	revise	“Every step” could suggest undoing the very flip one wants to preserve.	Retrace all lower moves, including the original trip to their frozen list.	make every step that came before that one over again, in the opposite order. The
+475	19	revise	This reconstructs the original lower words alongside the modified high word.	Identify the full list as the old board with the a column cleared.	registers hold the board with a struck out, which is nearer and plays down to its
+475	20	revise	That board is shorter so its own trip completes the induction.	Use the loose rule to identify the final frozen lists.	frozen part, and that’s the board’s frozen part.
+475	21	revise	A free path to the frozen list also characterizes when two boards communicate.	Put two actual boards at opposite ends of the path question.	So a board is joined to its frozen part by steps that never need more than p
+475	22	revise	An extra place keeps every move of that path legal.	Read the entire path with p+1 without changing it.	registers. Take one register more in hand. Each of those is still a step, and a step
+475	23	revise	What the old board freezes to under p+1 agrees with what its old frozen list freezes to there.	Compare the two endpoints at that same larger allowance.	changes nothing. So with one more in hand a board freezes what its frozen part
+475	24	revise	“Freezes” alone could be mistaken for equality between the two budgets.	Say that results at p and p+1 can differ.	freezes.
+475	25	revise	The triple recap reduces the significance of invariance to a list number.	Use invariance to rule out a trip between different frozen lists.	That’s the three things. A step changes nothing, which is the first. No whole
+475	26	revise	The reach ceiling concerns whole answers and comes with physical attainment.	Conclude with the calculated last answer one can actually hold.	answer is past the reach, and by the first of the four facts every square a board
+475	27	revise	The rule for touched bits has already been shown in the cover test.	Use the additional space to show how to join two equal frozen lists.	touches is free or touched by its frozen part, which is the second. The way down
+475	28	revise	The reverse trip needs the row representations to meet at the common frozen list.	Use the whole-row button to arrange the generators at the meeting point.	and the way up, with the third of the four facts, are the third. On a board of pennies
+475	29	revise	On a penny board each high member can be chosen whole.	State that choice explicitly.	the walk can take the penny on a for its thing every time. Nothing is struck out of
+475	30	revise	Nothing in the lower cover can clear a pinned single high bit.	Conclude why a pinned mixture never has to be considered there.	it, so every kept thing is a penny, the cases with dead weight never come up, and
+475	31	revise	Reaching the old penny calculation is the right final check on the broader rule.	Return the reader to the strip before changing to the table of coordinates.	what’s left is the walk of the last two sections.
+475	32	revise	The section title asks about coordinates before saying what the reader can discover.	Ask which pennies reveal the whole word.	I.5 Why the penny coordinates determine a mixing table
+475	33	revise	The two starting rows are given ready-made; I haven't seen whether they can be produced from blank.	Make 2 and 3 legally, then tap 1 into both rows from the permanent input.	Take two rows. The first carries answers 1 and 3 mixed together; the second carries
+475	34	revise	I can check cancellation, but the shared 3 in the original two rows cannot be joined to the 2 row by using 2 as the unchanged support.	Use the shared input bit 1 and visible independent labels 2 and 3.	2 and 3. Add the rows in the game’s arithmetic. The two threes cancel, leaving 1
+475	35	revise	Binary columns can show both choices and the empty choice.	Let the reader make a secret selection and draw all four results.	and 2. Lay it out on paper. Put a 1 in a column when that answer is present and a 0
+475	36	revise	Zero is the absence of that word's bit at the position.	Show the all-zero row for picking neither.	when it is absent.
+476	1	retain	The running title leaves the left edge of the numerical table clear.		476   I Working out the strip, the tree and the registers
+476	2	revise	The headings describe answers but do not show which columns may be exposed.	Name the two penny columns for the two people who choose rows.	answer 1 answer 2 answer 3
+476	3	revise	A reader should be able to recover the first selection just from the two visible bits.	Show the word 1 mixed with 2 for the reader's row.	first row              1           0           1
+476	4	revise	The second selection must set only the other penny bit.	Give the narrator the row with 1 and 3.	second row             0           1           1
+476	5	revise	Adding both must cancel the shared bit.	Show zero in box 1 and ones under both pennies.	both rows added        1           1           0
+476	6	revise	The cover test works best as a question asked before reading off the result.	Make a secret choice and cover box 1.	Cover the third column. Can you still tell which rows were used? The first column
+476	7	revise	Each visible bit singles out exactly one of the two original rows.	Let the two participants identify their own bit.	tells you whether the first row was picked and the second tells you about the second
+476	8	revise	I should try to construct the whole hidden answer, not just notice a repeated bit.	Try to make 1 with zeros under both pennies.	row. Try to make 3 alone. You’d have to leave out both rows to get zeros in the first
+476	9	revise	Both named bits off forces selecting neither row.	Compare with the blank selection printed in the table.	two columns, and that gives you zero in the third as well. That’s the job of a penny
+476	10	revise	A penny names its row even when the named answer itself is not whole.	Use the failed attempt at 2 as an explicit converse check.	in this table. Each penny names just one row, however much else that row carries.
+476	11	revise	What the table can make and how to reach it are distinct questions.	Begin with an actual playable table and end the algebra by testing a blocked move.	There are two things to earn. Reading the table must tell you everything the
+476	12	revise	A construction from blank needs legal steps and the same room.	Give a six-toggle two-row construction that spends no mark.	registers can make. And you must be able to put its pennies there from an empty
+476	13	revise	The general P labels columns where each row is uniquely identifiable.	Define the set only after the two real pennies are placed.	strip by legal moves. Let P be the distinct penny coordinates. Give each p ∈ P a
+476	14	revise	The defining bits are ones in their own labeled column and zeros at other penny columns.	Describe that rule before abbreviating the row as r_p.	binary row r p whose coordinate at j ∈ P is one exactly when j = p. Which answers
+476	15	revise	Picking rows including none is the right action for enumerating a span.	Connect it to the printed table's four selections.	can you make from the rows you have? Pick any rows, including none. In each
+476	16	revise	An odd count in a column is the rule for adding all selected words.	Say what both even and odd counts do in the general case.	column put a one if you picked an odd number of ones there, a zero if you picked an
+476	17	revise	The span is a list of every possible sum.	Name V only after the reader has made at least one list.	even number. That’s addition by exclusive-or. The set of all rows you can make that
+476	18	revise	The bit at a penny recovers which row was selected.	Read its value before displaying the reconstruction.	way is their span, V. Every v ∈ V can be recovered from its penny coordinates by
+476	19	retain	The sum rebuilds the entire word, a useful formula once the operands are named.		v = ∑ vp rp.
+476	20	retain	The printed subscript runs over the penny positions, each with an independently readable bit.		p∈ P
+476	21	revise	Only row r_p can produce a one in its own penny column.	Tell the reader directly to keep the row when seeing a one.	Look at penny column p in the sum. Which row could have put a one there? Only
+476	22	revise	Doing so at all penny columns recovers the selection that was originally hidden.	Read the formula back as instructions.	r p . So the bit v p tells you whether to include that row. Make that choice at every
+476	23	revise	This inference assumes that the table of possible rows is already given.	State that condition when introducing projection.	penny and you have rebuilt the very combination that produced v. Keeping just the
+476	24	revise	“Two different rows of V” conflates possible words with the physical rows.	Call these two different obtainable words.	penny columns is called projection to P. It never confuses two different rows of V:
+476	25	retain	Reconstruction gives a concrete reason that projection here is injective.		we just rebuilt the entire row from the bits it keeps. That’s what injective means
+476	26	retain	Selecting a row freely means its penny bit can be chosen without disturbing the others.		here. In those columns each penny can be switched on independently by picking its
+476	27	revise	Rank counts independent rows; the whole answer e_k needs a bit away from the pennies in this attempt.	State the all-zero observation without requiring the e symbol.	row. There are | P| independent choices, so the rank is | P|. Now try to make a whole
+476	28	revise	A one outside P with zeros on all pennies looks identical to blank under the projection.	Use the already proved reconstruction to rule it out.	answer ek with its sole one outside P. Its penny columns would all read zero. We
+476	29	retain	The empty sum really does give zeros everywhere, including under the cover.		already know what those bits rebuild: the empty sum, with zeros everywhere. So
+476	30	revise	This only proves that a whole answer must occur at a penny.	Test whether the penny at 2 guarantees a whole 2.	every whole answer has its one at a penny.
+476	31	revise	A removed name need not correspond to a legal immediate flip.	Signal a calculation on paper, then test the actual predecessor.	Suppose a name has to come off while its row still carries another bit. In the
+476	32	revise	After clearing the old penny coordinate, the chosen word becomes a whole hidden answer.	Clear 2, making the row named 2 equal to 1 alone.	little table, strike out 1. The first row now holds 3 alone. Put its name at 3 and add
+476	33	revise	The other row still carries the proposed new penny bit and must be changed.	Add 1 to 1 mixed with 3 to leave 3 alone.	it to the second row to clear the second row’s 3. Now the rows are 3 and 2. They
+476	34	revise	The stretch about preserving everything is concrete enough to check by listing four words.	Spell out the common cleared list.	still make everything the old rows made with 1 struck out.
+476	35	revise	A ghost is touched but has no penny above its column.	Name the earlier hidden 1 as the first example.	Column 3 started as a ghost. Its bit was present in the rows, but there was no
+476	36	revise	The additional bit b cannot be another penny position because all such bits were zero in r_k.	Connect the example's relabeling to a general mixed k.	penny naming a row at 3. Here is the same trade when a mixed penny k ∈ P is
+476	37	revise	The old name is cleared from the entire board before changing names.	State that k is cleared, then identify the chosen row.	replaced by a ghost coordinate b ∈      / P with (rk )b = 1. Clear coordinate k and call
+476	38	revise	The surviving bit b makes that row a pivot that can cancel the same bit elsewhere.	Say what operation the pivot is for.	the cleared rk the pivot w. Its b coordinate is one and all its old penny coordinates
+476	39	revise	After moving its penny to b the pivot has zeros in every old penny column.	Explain why adding it will not damage other old names.	are zero. Use w as the new row labelled b. Each other row r p already has zero at k.
+476	40	revise	The row formula is an instruction conditional on that row's bit at b.	Give the two executable cases before the expression.	Replace it by r p + (r p )b w. At the other old penny coordinates it retains its label, and
+477	1	revise	This running head repeats the old coordinate title.	Let it inherit the new question once the book is built.	I.5 Why the penny coordinates determine a mixing table   477
+477	2	revise	Only the relabeled pivot is left with a one at b.	Connect the one-hot column to the ability to tell which row was selected.	at b it now reads zero. The new rows thus have the required unit coordinates on
+477	3	revise	The new basis spans the cleared words because the row operations can be undone.	Keep the same pivot available when recovering the originals.	the new penny set. They span exactly the cleared board, since adding w to a row
+477	4	revise	Adding the same pivot twice cancels, which proves the reverse inclusion.	Ask the reader to undo exactly those additions.	a second time recovers the old cleared row and w is present on both sides. That
+477	5	revise	An algebraic basis exchange supplies no permission to flip its old bit.	Try flipping 2 next in the worked position; it would require an unavailable whole 1.	settles what the rows can make. We still owe a play that gets the pennies there.
 477	6	pending			Reaching the table. Start with no pennies and no ghosts. A ghost is an absent
 477	7	pending			penny coordinate c that has been joined to a nonempty set Ac of the rows. A place
 477	8	pending			introduces a fresh penny whose row is its unit vector. Its reverse removes a whole
