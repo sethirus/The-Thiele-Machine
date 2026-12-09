@@ -16151,217 +16151,217 @@ page	line	decision	reading	revision	original
 481	2	revise	Generating successors of tick 37 for detection differs from verifying their blanket coverage.	Test for a whole 15 at 38 after proving its exclusion through 37.	layer. For the last answer, generate the successors of layer 37 as well. The first
 481	3	revise	The verification applies to the actual sorted boards, not the mere list of layer counts.	Say which checks passed on the full cards.	landing with answer 15 is at tick 38. A computer checked all the rows against the
 481	4	revise	The attainable penny plays close the proof under the one-toggle move rule.	End with the matching times before starting a different register stock.	move rule above.
-481	5	pending			I.8 Five registers reach answer 29 before five pennies
-481	6	pending			Look at register four on tick 88. Picture two slips in its pile, marked 29 and 15.
-481	7	pending			Those are the names of two answers sharing one register. We want the 29 on its
-481	8	pending			own. Another register holds 14 by itself. That makes it legal to take 15 out. One tick
-481	9	pending			later you can read 29 alone. Five pennies need 91 ticks to get a penny onto square
-481	10	pending			29. That’s the first place the two clocks part company.
-481	11	pending			Both runs start empty. Stop the clock the instant the requested answer stands
-481	12	pending			alone. You may toggle one bit per tick. For a bit above one you need the preceding
-481	13	pending			answer whole in a different register. There’s no erasure and no adding one whole
-481	14	pending			register to another. Through answer 28 the two games take exactly the same time.
-481	15	pending			Here are the last three readings.
-481	16	pending			whole answer 29 30    31
-481	17	pending			five registers 89 97 105
-481	18	pending			five pennies 91 99 109
-481	19	pending			Make five piles of slips on the table and number the piles. The first five instruc-
-481	20	pending			tions below put a 1 in the first pile, a 2 in the second, and so on through 5. Try the
-481	21	pending			next instruction, (2, 6). There’s a 5 by itself in pile five, so you may put a 6 in pile
-481	22	pending			two. That pile now holds both 2 and 6. Who lets you take the 2 away? The 1 by
-481	23	pending			itself in pile one. That’s the seventh tick, (2, 2). You can check the rest of the play
-481	24	pending			with those same two questions. Who gave permission? What is in the changed pile
-481	25	pending			now?
-481	26	pending			Here is the 89-tick play. Each pair gives the register (numbered from one) and
-481	27	pending			the bit to toggle. Read across each line, then down. To check a pair (r, j), find the
-482	1	pending			482   I Working out the strip, the tree and the registers
-482	2	pending			singleton j − 1 in another register if j > 1, then toggle j in register r.
-482	3	pending			first tick successive pairs
-482	4	pending			1 (1, 1) (2, 2) (3, 3) (4, 4) (5, 5) (2, 6) (2, 2) (1, 7)
-482	5	pending			9 (1, 1) (2, 8) (2, 6) (5, 9) (5, 5) (4, 10) (4, 4) (5, 11)
-482	6	pending			17 (5, 9) (2, 12) (2, 8) (5, 13) (5, 11) (3, 14) (5, 13) (5, 11)
-482	7	pending			25 (2, 12) (2, 8) (5, 11) (5, 9) (4, 10) (4, 1) (5, 9) (5, 2)
-482	8	pending			33 (3, 3) (2, 8) (1, 15) (2, 3) (5, 4) (5, 2) (4, 5) (4, 1)
-482	9	pending			41 (5, 6) (5, 4) (1, 7) (5, 6) (4, 16) (5, 4) (4, 5) (5, 17)
-482	10	pending			49 (5, 4) (2, 18) (5, 17) (5, 1) (4, 16) (4, 2) (2, 3) (1, 19)
-482	11	pending			57 (1, 15) (4, 20) (4, 2) (1, 21) (1, 19) (5, 22) (5, 1) (1, 23)
-482	12	pending			65 (1, 21) (4, 24) (1, 23) (1, 19) (4, 20) (1, 25) (1, 19) (2, 26)
-482	13	pending			73 (1, 25) (1, 23) (4, 24) (4, 15) (1, 23) (1, 16) (4, 17) (4, 15)
-482	14	pending			81 (2, 18) (4, 27) (4, 17) (1, 28) (4, 27) (4, 15) (1, 16) (4, 29)
-482	15	pending			89 (4, 15)
-482	16	pending			The last two pairs in the list are the move that mixes in 29 and the move that
-482	17	pending			uncovers it. The penny minima follow by summing the strip’s marginal prices for
-482	18	pending			five pennies and zero marks. Thus this one play suffices to disprove the proposed
-482	19	pending			equality for every register count. Both machines still reach exactly as far as answer
-482	20	pending			31 with five registers.
-482	21	pending			Why two bits in a register are enough for the clock. Follow just one register.
-482	22	pending			Circle the times it’s empty or holds one answer alone. Between two circles, what
-482	23	pending			does any other register need from this one? A move needing it as a key needs a
-482	24	pending			whole answer, and neither end of that stretch can be lost. Keep the bit at each end
-482	25	pending			and see what happens to the moves between them.
-482	26	pending			Fix any finite labelled play with S registers. Call a pile of slips simple when it is
-482	27	pending			empty or contains just one slip (a singleton). In the trace of each register, at each
-482	28	pending			time keep only the bits belonging to its most recent simple value or its next simple
-482	29	pending			value, looking inclusively in both directions. Use zero if an endpoint is missing. This
-482	30	pending			leaves every simple value intact, and every projected value has at most two bits.
-482	31	pending			For a tick from time i to i + 1, use the same mask on both drawings of a register.
-482	32	pending			A mask is a list of which bits to keep. Take the union of its last simple value through
-482	33	pending			i and its next simple value from i + 1 onward. At either end, a simple value survives
-482	34	pending			intact and at a nonsimple value this is exactly the prescribed mask. All unchanged
-482	35	pending			registers therefore remain unchanged. In the register toggled at this tick, masking
-482	36	pending			either deletes the toggle or preserves that same one-bit toggle. Its guard, if needed,
-482	37	pending			was a singleton in another register and survives. Deleting the stationary ticks gives
-482	38	pending			a legal play from zero with at most the original length. Every final whole answer
-483	1	pending			I.8 Five registers reach answer 29 before five pennies   483
-483	2	pending			survives. Conversely each such restricted play is legal in the original game. Thus
-483	3	pending			restricting to two bits preserves the least time to each whole answer, for every S.
-483	4	pending			How to rule out an 88-tick play. Start the list of layers with the empty five-register
-483	5	pending			board. For each board in the current layer, try the free toggle of bit 1 and every
-483	6	pending			toggle enabled by a singleton predecessor in a different register. Discard results with
-483	7	pending			more than two bits in a register. Sort the five register values, keeping duplicates, and
-483	8	pending			put each previously unseen board in the next layer. Sorting preserves every move
-483	9	pending			up to relabelling: the permutation carries the changed register and its distinct guard
-483	10	pending			together. Induction on the tick shows that the first layer containing a singleton gives
-483	11	pending			its exact arrival time. For generating the table it suffices to try bits 1 through 31:
-483	12	pending			clearing all higher bits carries any play to a play after stationary ticks are removed,
-483	13	pending			preserves the lower whole target, and preserves every guard needed by a retained
-483	14	pending			toggle.
-483	15	pending			Take the first board yourself. Every register is empty. You can put 1 in any slot.
-483	16	pending			Sort the slots and those five choices leave one drawing, four empties and a 1. On
-483	17	pending			that drawing you can toggle the 1 back off. You can also put 2 in a different slot,
-483	18	pending			because the first 1 is sitting there whole. A list that claimed to cover the first two
-483	19	pending			ticks but forgot that drawing would already fail. The same test works on a far-off
-483	20	pending			board without having to trust how the person making the list found it.
-483	21	pending			The following check makes the lower bounds independent of the generator. Label
-483	22	pending			each row of the table by its proposed distance d. Check that the empty board occurs
-483	23	pending			with label zero. For each row, check that every whole target k on it has a claimed
-483	24	pending			time at most d (the early targets already have the tick-floor proof). For each d < 104,
-483	25	pending			enumerate all legal one-tick successors with at most two bits per register and require
-483	26	pending			a matching row up to permutation with label at most d + 1. This check uses the
-483	27	pending			original guard, including any enabled toggle beyond the generator’s bit range. By
-483	28	pending			induction every restricted play of length t ≤ 104 ends on a row of label at most t.
-483	29	pending			The two-bit reduction transfers the exclusion of every earlier whole target to the full
-483	30	pending			game. Tick 105 needs only the attaining play.
-483	31	pending			There are 96,836,498 rows. To reconstruct their keys, number the empty value
-483	32	pending			zero. Give a value with high bit j and low bit i the number 1 + j( j − 1)/2 + i, taking
-483	33	pending			i = 0 for a singleton. Pack the five sorted numbers in nine bits each. The generator
-483	34	pending			writes increasing keys as differences followed by their distance. The plays through
-483	35	pending			28 are obtained from shortest penny plays. For the last three, take a board reached
-483	36	pending			at the indicated tick containing the target. Retrace one legal neighbor of distance
-483	37	pending			one less at a time down to the empty board. Every toggle reverses under the same
-483	38	pending			unchanged guard. Reversing this list yields an attaining play.
-483	39	pending			The numerical exclusions here are computer-assisted. The count starts from the
-483	40	pending			empty board. To recover the final arrival at 105, also take the successors of layer 104
-484	1	pending			484   I Working out the strip, the tree and the registers
-484	2	pending			and look for a whole 31. Keep one predecessor and the chosen register at each first
-484	3	pending			visit, carrying the register names through any sorting. Following those predecessors
-484	4	pending			back and reversing the list gives the moves in the original labelled game.
-484	5	pending			So here is what the law of room and marks is, said as carefully as I can. For
-484	6	pending			pennies it’s exact, and proved. For a machine that mixes and throws nothing away
-484	7	pending			it’s the same law, Bennett’s wall for any number of registers, and that’s proved too.
-484	8	pending			For a machine that mixes and does throw things away it’s the same law one mark
-484	9	pending			ahead: with M marks it gets exactly as far as pennies get with M + 1, by the play
-484	10	pending			further up and the walk just made. So a chain of N steps that runs past Bennett’s
-484	11	pending			wall costs it one mark less than it costs pennies, and never less than one. A mark
-484	12	pending			is worth to it what it’s worth to pennies, with one mark thrown in. With nothing
-484	13	pending			thrown away, this machine was never a tick faster than pennies to any square, for
-484	14	pending			two, three and four registers.
-484	15	pending			With five registers the clocks agree up to answer 28. At 29 they part. Five pennies
-484	16	pending			need 91 ticks. In 89 ticks a mixing machine leaves 29 alone in a register. Section I.8
-484	17	pending			gives the play and proves where the clocks first differ.
-484	18	pending			And mixing isn’t the end of what a machine can do. A register can hold anything
-484	19	pending			that can be worked back out, and I don’t know that nothing beats this.
-484	20	pending			Two more things the game supposes, and both are real. The first is that a step
-484	21	pending			can’t be run backward from its answer alone. A step that can, the next number in
-484	22	pending			a count, needs none of this: one register does it and nothing is thrown away. The
-484	23	pending			section on where the toll comes from the job has a step like that. The second is
-484	24	pending			time. Klaus-Jörn Lange, Pierre McKenzie and Alain Tapp showed in 2000 that a
-484	25	pending			machine built never to merge needs hardly any more room than one that merges
-484	26	pending			freely, at the price of a run that takes exponentially long. Nobody will run a chain
-484	27	pending			that way, but it means no wall of this kind holds for a machine with all the time in
-484	28	pending			the world. Whether Bennett’s way is the best any machine can do in reasonable time
-484	29	pending			is a question in print. Michael Frank and Josephine Ammer conjectured that it is, for
-484	30	pending			exactly this job, a chain of steps that can’t be run backward, and proved part of it for
-484	31	pending			a machine handed the step as a sealed box. As far as I know it’s still a conjecture.
-484	32	pending			Everything else in this chapter is about pennies. Where it says registers, read one
-484	33	pending			answer to a register.
-484	34	pending			I.9 What the law says about the blindfold
-484	35	pending			Put the three machines back on the strip. Bennett’s is M = 0: a wall at 2S − 1, so
-484	36	pending			a run of N steps needs enough registers that 2S is more than N and, as the next
-484	37	pending			section shows, a crawl. Turing’s is M unbounded: two registers, a mark a square,
-484	38	pending			and a bill that reads zero because the marks aren’t counted. In between each extra
-484	39	pending			register doubles the stretch one mark buys and moves the free wall farther out, and
-485	1	pending			I.10 Put time on the clock   485
-485	2	pending			every mark you pay buys a fixed stretch of road. What would change if we charged
-485	3	pending			one for every tick, as we tried in chapter twenty-three? Putting a penny down and
-485	4	pending			lifting it beside its neighbour would both cost one. Here both moves are free. The
-485	5	pending			mark goes beside a lift whose required neighbour is missing. More room lets you
-485	6	pending			keep that neighbour longer. And it isn’t optional ghost state either, some extra ledger
-485	7	pending			you could choose not to keep. The marks are forced by the room. Give the game
-485	8	pending			S pennies and N squares and the number of marks has a floor you can compute,
-485	9	pending			whatever schedule you play. A machine that mixes moves that floor by one mark
-485	10	pending			and doesn’t take it away.
-485	11	pending			TURING’S MACHINE              two pennies, a lift a square, and no mark on the bill
-485	12	pending			0      1      2       3      4      5      6       7      8      9      10     11     12
-485	13	pending			BENNETT’S MACHINE             three pennies, no marks       wall at 7
-485	14	pending			0      1      2       3      4      5      6       7      8      9      10     11     12
-485	15	pending			THE THIELE MACHINE                                 two paid lifts reach square 11
-485	16	pending			0      1      2       3      4      5      6       7      8      9      10     11     12
-485	17	pending			Look just left of a penny you want to take off. If that square is empty, what happens? On the top strip you
-485	18	pending			can take the penny without a mark on the bill. On the middle strip you have to leave it there. On the
-485	19	pending			bottom strip you can take it and make a mark.
-485	20	pending			I.10 Put time on the clock
-485	21	pending			Everything so far let a run take as long as it liked. Now count ticks: every move, on
-485	22	pending			or off, is one, and a merge is a move like any other. What does fast cost?
-485	23	pending			Start with a floor that holds for every game. To reach square N you put a penny
-485	24	pending			on every square from 1 to N at least once, because each square needs a penny on
-485	25	pending			the one before it. At the end at most S of them are still on, so at least N − S came
-485	26	pending			off. Any run that reaches N takes at least 2N − S ticks. Call that pace, two ticks a
-485	27	pending			square, Turing’s pace: it’s what his machine does with two pennies and a mark a
-485	28	pending			square.
-485	29	pending			Can you keep Turing’s pace with Bennett’s rules? For a while. Three pennies, no
-485	30	pending			marks: on 1, 2, 3. Take 2 off, put it on 4. Take 1 off, put it on 5. Take 4 off, put it on
-485	31	pending			6. Now you hold 3, 5 and 6. The pennies on 3 and 5 each have an empty square
-485	32	pending			to their left, and taking 6 off would only be going backwards. Six squares at full
-486	1	pending			486   I Working out the strip, the tree and the registers
-486	2	pending			pace, one short of the room wall, and the two walls fly apart as the pennies multiply:
-486	3	pending			five pennies stop at 15 at this pace and reach 31 given time. With S pennies the
-486	4	pending			pace-two wall is 1 + 2 + · · · + S, which is S(S + 1)/2: 3, 6, 10, 15, 21.
-486	5	pending			Here’s why, and it’s the chairs again. Take any run that reaches square N at full
-486	6	pending			pace, 2N − S ticks, and stop it the moment N gets its penny. The floor came out
-486	7	pending			exact, so nothing was wasted: every square from 1 to N got its penny exactly once,
-486	8	pending			in order, and a penny that came off never went back. Exactly N − S came off, so
-486	9	pending			exactly S are on the strip at the end. Three things follow from that, and the rest is
-486	10	pending			counting.
-486	11	pending			One. Call the farthest square that has had its penny so far the front. The front
-486	12	pending			penny is always on the strip. If it came off, the next square could never get its penny:
-486	13	pending			it needs the front beside it, and the front has had its one turn.
-486	14	pending			Two. Call the S pennies on the strip at the end the survivors, and write their
-486	15	pending			squares in order, q1 < q2 < · · · < qS , with the last of them on square N. A survivor
-486	16	pending			sits where it is from the moment it goes on, because nothing that comes off comes
-486	17	pending			back.
-486	18	pending			Three. Every other square loses its penny once. If it comes off for free, the square
-486	19	pending			to its left was the input or held a penny at that moment, and such a penny comes
-486	20	pending			off later or is a survivor. So wherever a stretch of neighbouring squares all come off
-486	21	pending			for free, the rightmost goes first and the rest follow from the right.
-486	22	pending			Now take the gap behind a survivor, the squares between one survivor and the
-486	23	pending			next. Let i count the survivors to the left of the gap, so the first gap, from the input
-486	24	pending			up to q1 , has i = 0. With no marks every square in the gap comes off free, so the
-486	25	pending			gap’s rightmost square goes first. Look at the strip at that moment. The whole gap
-486	26	pending			is on it: every square of the gap had its penny before the rightmost did, and none
-486	27	pending			has come off yet. The i survivors to its left are on it. And the front penny is on it,
-486	28	pending			somewhere to the right, since the penny coming off can’t be the front. That’s the
-486	29	pending			gap, i survivors and one more, all at once, in S pennies. So the gap with i survivors
-486	30	pending			to its left holds at most S − i − 1 squares. Count each gap together with the survivor
-486	31	pending			that closes it: at most S, then S − 1, and so on down to 1. They add to S(S + 1)/2.
-486	32	pending			4                         3                  2          1
-486	33	pending			0      1       2       3      4       5      6       7      8       9      10
-486	34	pending			4 and 3 and 2 and 1 make 10, and that’s as far as four pennies get at this pace
-486	35	pending			Four pennies at two ticks a square, with no marks. A faint ring is a square that has had its penny and lost
-486	36	pending			it. The pennies left at the end sit on 4, 7, 9 and 10, and the gaps, each counted with the penny that closes it,
-486	37	pending			run 4, 3, 2, 1.
-486	38	pending			And a run with exactly those gaps exists. Lay the pennies on squares 1 to S. Take
-486	39	pending			off S − 1, then S − 2, down to 1, and each time put the freed penny on the next
+481	5	retain	The heading identifies the stock, target, and comparison whose outcome the section explains.		I.8 Five registers reach answer 29 before five pennies
+481	6	retain	Two slips in register four at tick 88 make an otherwise large search tangible immediately.		Look at register four on tick 88. Picture two slips in its pile, marked 29 and 15.
+481	7	retain	Calling 29 and 15 names prevents me from interpreting the mixture as the number 44.		Those are the names of two answers sharing one register. We want the 29 on its
+481	8	retain	The whole 14 in another register supplies precisely the key for removing slip 15.		own. Another register holds 14 by itself. That makes it legal to take 15 out. One tick
+481	9	retain	One flip isolates 29; the comparison with 91 uses the same single-target finish.		later you can read 29 alone. Five pennies need 91 ticks to get a penny onto square
+481	10	retain	“Part company” names the first clock difference at five registers plainly.		29. That’s the first place the two clocks part company.
+481	11	retain	Starting empty and stopping at the target fixes what the clocks measure in both games.		Both runs start empty. Stop the clock the instant the requested answer stands
+481	12	retain	Charging a tick for a single bit flip rules out silently clearing a pile.		alone. You may toggle one bit per tick. For a bit above one you need the preceding
+481	13	retain	The predecessor must be whole and elsewhere, even when the target pile holds two slips.		answer whole in a different register. There’s no erasure and no adding one whole
+481	14	retain	Disallowing the whole-register operation preserves the agreed game through answer 28.		register to another. Through answer 28 the two games take exactly the same time.
+481	15	retain	The three readings are the three remaining reachable targets at this stock.		Here are the last three readings.
+481	16	retain	The header names whole targets 29, 30 and 31, aligned above both sets of times.		whole answer 29 30    31
+481	17	retain	The register times 89, 97 and 105 can be compared vertically to penny times.		five registers 89 97 105
+481	18	retain	The penny times 91, 99 and 109 separate the first gap of two from the final gap of four.		five pennies 91 99 109
+481	19	retain	Five numbered piles let me follow the actual labels notwithstanding the sorted search later.		Make five piles of slips on the table and number the piles. The first five instruc-
+481	20	retain	The opening five moves really create the five consecutive keys in the indicated piles.		tions below put a 1 in the first pile, a 2 in the second, and so on through 5. Try the
+481	21	retain	The example explicitly names the whole 5 outside destination two for the sixth flip.		next instruction, (2, 6). There’s a 5 by itself in pile five, so you may put a 6 in pile
+481	22	retain	Holding 2 and 6 together makes removal of 2 a real question about the current position.		two. That pile now holds both 2 and 6. Who lets you take the 2 away? The 1 by
+481	23	retain	The whole 1 in pile one licenses tick seven while the 6 survives alone.		itself in pile one. That’s the seventh tick, (2, 2). You can check the rest of the play
+481	24	retain	The questions about the guard and the new contents suffice to replay subsequent moves.		with those same two questions. Who gave permission? What is in the changed pile
+481	25	retain	The isolated last word completes the practical check on each pair.		now?
+481	26	retain	The register comes first in each pair and the numbering matches the physical pile exercise.		Here is the 89-tick play. Each pair gives the register (numbered from one) and
+481	27	retain	Reading left to right across each row makes the page break before the table manageable.		the bit to toggle. Read across each line, then down. To check a pair (r, j), find the
+482	1	retain	The running head separates the top of the page from the continuation of the guard rule.		482   I Working out the strip, the tree and the registers
+482	2	retain	The landing line completes both the exceptional input case and the named destination.		singleton j − 1 in another register if j > 1, then toggle j in register r.
+482	3	retain	The first-tick column makes the long play resumable in groups of eight.		first tick successive pairs
+482	4	retain	The first eight verified flips leave 1 and 7 together on pile one with whole 6 in pile two.		1 (1, 1) (2, 2) (3, 3) (4, 4) (5, 5) (2, 6) (2, 2) (1, 7)
+482	5	retain	By tick 16 pile four shows 10 and pile five mixes 9 and 11; the row can be replayed as printed.		9 (1, 1) (2, 8) (2, 6) (5, 9) (5, 5) (4, 10) (4, 4) (5, 11)
+482	6	retain	Tick 24 ends with pile three holding 3 and 14 and pile two holding the whole 12.		17 (5, 9) (2, 12) (2, 8) (5, 13) (5, 11) (3, 14) (5, 13) (5, 11)
+482	7	retain	Tick 32 leaves a whole 1 in pile four and 2 in pile five, ready to provide low keys again.		25 (2, 12) (2, 8) (5, 11) (5, 9) (4, 10) (4, 1) (5, 9) (5, 2)
+482	8	retain	At tick 40 the 14 has become whole and stays available until the end of the play.		33 (3, 3) (2, 8) (1, 15) (2, 3) (5, 4) (5, 2) (4, 5) (4, 1)
+482	9	retain	The 48th flip leaves 4 and 17 together in the last pile while pile one is whole 15.		41 (5, 6) (5, 4) (1, 7) (5, 6) (4, 16) (5, 4) (4, 5) (5, 17)
+482	10	retain	The row ending at 56 holds 15 mixed with 19 on pile one and 18 on pile two.		49 (5, 4) (2, 18) (5, 17) (5, 1) (4, 16) (4, 2) (2, 3) (1, 19)
+482	11	retain	Eight more legal flips leave whole 20 in pile four and whole 22 in pile five.		57 (1, 15) (4, 20) (4, 2) (1, 21) (1, 19) (5, 22) (5, 1) (1, 23)
+482	12	retain	At tick 72 pile two carries 18 and 26 while 25 is whole in the first.		65 (1, 21) (4, 24) (1, 23) (1, 19) (4, 20) (1, 25) (1, 19) (2, 26)
+482	13	retain	Tick 80 has the whole 17 in pile four, with 14 still in pile three.		73 (1, 25) (1, 23) (4, 24) (4, 15) (1, 23) (1, 16) (4, 17) (4, 15)
+482	14	retain	Tick 88 puts 29 in with 15, matching the section's opening picture.		81 (2, 18) (4, 27) (4, 17) (1, 28) (4, 27) (4, 15) (1, 16) (4, 29)
+482	15	retain	The separate 89th pair clears only 15; the whole 29 remains in pile four.		89 (4, 15)
+482	16	revise	The line singles out the right pair of moves but supplies no checkpoint for replaying the 89 flips.	Give all five piles at tick 88 in five_register_clock.tex.	The last two pairs in the list are the move that mixes in 29 and the move that
+482	17	retain	The marginal price list supplies independent penny minima against which to test this play.		uncovers it. The penny minima follow by summing the strip’s marginal prices for
+482	18	revise	Five pennies without marks is the correct comparison, but the phrase that follows could deny equality at every stock.	Ask whether the clocks agree for every stock and keep the proven ties visible.	five pennies and zero marks. Thus this one play suffices to disprove the proposed
+482	19	revise	“Equality for every register count” can sound like separate counterexamples at all stocks.	Name two, three and four as ties and five as the stock disproving the universal claim.	equality for every register count. Both machines still reach exactly as far as answer
+482	20	retain	Reaching 31 is a statement about range, a separate question from time.		31 with five registers.
+482	21	retain	The heading already poses the right resource question: how many slips per register on a fastest play?		Why two bits in a register are enough for the clock. Follow just one register.
+482	22	revise	Circling single slips is hard to try without a segment in which the row actually holds three.	Work the middle pile between whole 2 and whole 4, then circle simple pictures.	Circle the times it’s empty or holds one answer alone. Between two circles, what
+482	23	revise	Why another row might ask for a key in this interval needs an actual pair of unchanged guards.	Keep whole 1 and whole 3 in sight throughout the example.	does any other register need from this one? A move needing it as a key needs a
+482	24	revise	“Neither end ... can be lost” assumes the reader sees how the copy works.	Print the five successive middle piles beside their copies, conserving both whole ends.	whole answer, and neither end of that stretch can be lost. Keep the bit at each end
+482	25	revise	Keeping the endpoint bits is the right rule but its effect on intervening flips is unshown.	Let the reader omit the two stationary flips and try both surviving guards.	and see what happens to the moves between them.
+482	26	retain	A named finite run is exactly what permits looking forwards to the next whole answer.		Fix any finite labelled play with S registers. Call a pile of slips simple when it is
+482	27	retain	A simple picture is either blank or holds a single slip, consistent with the latch on the guard.		empty or contains just one slip (a singleton). In the trace of each register, at each
+482	28	revise	“Inclusively” makes the reader manage a time convention before seeing the picture.	At a circle copy exactly its current slip or blank; between circles copy only named slips.	time keep only the bits belonging to its most recent simple value or its next simple
+482	29	revise	The absent endpoint is legitimate at the tail of the run; the start is always blank.	Give the tail rule separately and account explicitly for the first circle.	value, looking inclusively in both directions. Use zero if an endpoint is missing. This
+482	30	retain	Two endpoint slips bound the number of bits on every copied row.		leaves every simple value intact, and every projected value has at most two bits.
+482	31	retain	One common list on both sides of a tick is essential to proving the projected step is legal.		For a tick from time i to i + 1, use the same mask on both drawings of a register.
+482	32	revise	“Mask” arrives as another name for the list of slips already being used.	Use the slips named by the surrounding two circles on both consecutive pictures.	A mask is a list of which bits to keep. Take the union of its last simple value through
+482	33	retain	The lower and upper time limits must include their respective pictures even if one is simple.		i and its next simple value from i + 1 onward. At either end, a simple value survives
+482	34	retain	A simple endpoint contributes its own exact contents; a mixed one uses the same two circles.		intact and at a nonsimple value this is exactly the prescribed mask. All unchanged
+482	35	retain	An untoggled register must stay fixed to prevent a spurious second action in one tick.		registers therefore remain unchanged. In the register toggled at this tick, masking
+482	36	retain	The destination either keeps the original toggle or never shows it.		either deletes the toggle or preserves that same one-bit toggle. Its guard, if needed,
+482	37	retain	Every needed guard was an original whole answer in a different row; it thus survives.		was a singleton in another register and survives. Deleting the stationary ticks gives
+482	38	retain	The copied run may save ticks by dropping stationary boards, sufficient for an earliest arrival.		a legal play from zero with at most the original length. Every final whole answer
+483	1	retain	The running title identifies the five-register example while the proof immediately below covers all S.		I.8 Five registers reach answer 29 before five pennies   483
+483	2	retain	Any restricted play is already a permitted full play, supplying the converse inequality.		survives. Conversely each such restricted play is legal in the original game. Thus
+483	3	retain	Equality concerns the least time to a whole answer, not keeping every pile the same.		restricting to two bits preserves the least time to each whole answer, for every S.
+483	4	retain	Beginning again from five blank registers ties the lower bound to the witness's starting state.		How to rule out an 88-tick play. Start the list of layers with the empty five-register
+483	5	revise	“Free toggle” sounds like a zero-tick move in a proof whose subject is time.	Say the input authorizes the flip of bit 1.	board. For each board in the current layer, try the free toggle of bit 1 and every
+483	6	retain	A singleton predecessor in a different register gives every allowed noninput flip.		toggle enabled by a singleton predecessor in a different register. Discard results with
+483	7	retain	Discarding three-slip rows is now justified by the two-bit reduction and sorting keeps multiplicities.		more than two bits in a register. Sort the five register values, keeping duplicates, and
+483	8	retain	Keeping unseen boards only creates genuine layers of first discovery.		put each previously unseen board in the next layer. Sorting preserves every move
+483	9	retain	The permutation acts on both distinct positions, preserving the guard.		up to relabelling: the permutation carries the changed register and its distinct guard
+483	10	retain	The first layer with the requested singleton establishes its arrival time by the shortest-prefix argument.		together. Induction on the tick shows that the first layer containing a singleton gives
+483	11	retain	A cutoff at 31 matters because a generator trying only those bits might otherwise miss a faster play.		its exact arrival time. For generating the table it suffices to try bits 1 through 31:
+483	12	revise	Clearing high bits needs to explain why every remaining legal flip keeps its permission.	Cover higher slips and note explicitly that the largest key still needed is 30.	clearing all higher bits carries any play to a play after stationary ticks are removed,
+483	13	retain	The lower target stays whole and high flips may disappear on the covered pictures.		preserves the lower whole target, and preserves every guard needed by a retained
+483	14	revise	The final “toggle” completes the old proof but leaves its timing implicit.	State the projected arrival occurs on time or earlier.	toggle.
+483	15	retain	From five blanks, putting a 1 in any slot tries every possible first action.		Take the first board yourself. Every register is empty. You can put 1 in any slot.
+483	16	retain	After sorting all five choices really give four blank rows and one 1.		Sort the slots and those five choices leave one drawing, four empties and a 1. On
+483	17	revise	The second tick has another new board: two whole 1s.	Include putting 1 in a second slot as well as removing the first or placing a 2.	that drawing you can toggle the 1 back off. You can also put 2 in a different slot,
+483	18	retain	A whole 1 permits putting 2 in another place, which the certificate must cover.		because the first 1 is sitting there whole. A list that claimed to cover the first two
+483	19	retain	An omission in a tiny first layer illustrates a failure the reader can detect by hand.		ticks but forgot that drawing would already fail. The same test works on a far-off
+483	20	retain	Checking a far-off board locally is the reason to examine the certificate independently.		board without having to trust how the person making the list found it.
+483	21	retain	The label is a proposed distance which can be checked regardless of how the generator chose it.		The following check makes the lower bounds independent of the generator. Label
+483	22	retain	The all-empty key at zero fixes the argument's base.		each row of the table by its proposed distance d. Check that the empty board occurs
+483	23	retain	A goal on any card requires its label to meet the claimed threshold.		with label zero. For each row, check that every whole target k on it has a claimed
+483	24	retain	The cutoff 104 is one below the largest claimed first-arrival time of 105.		time at most d (the early targets already have the tick-floor proof). For each d < 104,
+483	25	retain	Below that cutoff every legal restricted successor must have a matching card.		enumerate all legal one-tick successors with at most two bits per register and require
+483	26	retain	Allowing the next label to be smaller than d+1 still proves a lower bound on time.		a matching row up to permutation with label at most d + 1. This check uses the
+483	27	retain	The check uses all enabled successors including high bits, which the generator had bounded.		original guard, including any enabled toggle beyond the generator’s bit range. By
+483	28	retain	Induction bounds the certified label by elapsed time for the entire range through tick 104.		induction every restricted play of length t ≤ 104 ends on a row of label at most t.
+483	29	retain	The two-bit result transfers the exclusion of a faster restricted play to unrestricted registers.		The two-bit reduction transfers the exclusion of every earlier whole target to the full
+483	30	retain	For tick 105 an attaining play together with exclusion through 104 suffices.		game. Tick 105 needs only the attaining play.
+483	31	revise	The nearly 97 million rows count boards but “keys” could be confused with singleton guards.	Call the packed numbers board addresses in the file.	There are 96,836,498 rows. To reconstruct their keys, number the empty value
+483	32	revise	The numbering formula lacks a worked small pile to distinguish j and i.	Number whole 2 and its only mixed pair consecutively.	zero. Give a value with high bit j and low bit i the number 1 + j( j − 1)/2 + i, taking
+483	33	revise	Nine bits per pile deserves a check at the actual largest pair.	Work the 30-and-31 code of 496 and the nine-place maximum 511.	i = 0 for a singleton. Pack the five sorted numbers in nine bits each. The generator
+483	34	revise	The generator's differences apply to addresses and its labels to ticks; “their distance” obscures which.	Say exactly what gets recorded for each board.	writes increasing keys as differences followed by their distance. The plays through
+483	35	retain	The penny path attains the five-register times through 28, with the three final cases needing mixed paths.		28 are obtained from shortest penny plays. For the last three, take a board reached
+483	36	revise	Looking in the “indicated” layer for all three targets would ask for an unstored layer 105.	Separate the two stored target layers from taking one successor of layer 104.	at the indicated tick containing the target. Retrace one legal neighbor of distance
+483	37	retain	A guard lives outside the toggled row, so reversing this move keeps its key.		one less at a time down to the empty board. Every toggle reverses under the same
+483	38	retain	Reading the descending sequence in reverse produces a playable ascending sequence.		unchanged guard. Reversing this list yields an attaining play.
+483	39	retain	A computer supplied the numerical exclusions, important to say beside the file format.		The numerical exclusions here are computer-assisted. The count starts from the
+483	40	retain	Tick 105 must be read off successors of the final stored boards rather than a fictitious stored row.		empty board. To recover the final arrival at 105, also take the successors of layer 104
+484	1	retain	The new page's top line resumes the account of the final whole 31.		484   I Working out the strip, the tree and the registers
+484	2	revise	Keeping a predecessor's “chosen register” gets tricky once the cards are sorted.	Keep the five piles named on replay, sorting a copy for each lookup.	and look for a whole 31. Keep one predecessor and the chosen register at each first
+484	3	revise	Carrying names need not require remembering a permutation through the entire search.	Try backwards moves on the named board and consult the sorted copy only for its tick.	visit, carrying the register names through any sorting. Following those predecessors
+484	4	retain	Reversing these named flips gives a play directly usable on the original physical piles.		back and reversing the list gives the moves in the original labelled game.
+484	5	revise	The announced care delays the result when a three-place example can give it directly.	Start with the two games at 7 and give the reader one mark in each.	So here is what the law of room and marks is, said as carefully as I can. For
+484	6	revise	The penny law and no-erasure case are proved; name the actual limit again.	Put both maxima together at 7, then give the general unmarked wall.	pennies it’s exact, and proved. For a machine that mixes and throws nothing away
+484	7	retain	Bennett's wall has already been derived and applies to any positive stock in the unmarked game.		it’s the same law, Bennett’s wall for any number of registers, and that’s proved too.
+484	8	revise	“One mark ahead” needs a before-and-after example and an explicit positive mark budget.	Give 9 versus 11 at stock three and say what the first mark buys.	For a machine that mixes and does throw things away it’s the same law one mark
+484	9	retain	Comparison to M+1 is correct for positive M and stock at least two.		ahead: with M marks it gets exactly as far as pennies get with M + 1, by the play
+484	10	revise	The relative pointer to an earlier “walk” cannot show when mixing actually saves a mark.	Compare the two different target squares 8 and 10 at the same stock.	further up and the walk just made. So a chain of N steps that runs past Bennett’s
+484	11	revise	“One mark less ... never less than one” masks the tie at the first square beyond the wall.	Ask how both games reach 8 when even one mark is needed.	wall costs it one mark less than it costs pennies, and never less than one. A mark
+484	12	revise	“One mark thrown in” can sound like a gift at zero marks.	Explain that the first spent mark buys two stretches and only later ones buy one.	is worth to it what it’s worth to pennies, with one mark thrown in. With nothing
+484	13	retain	The old comparison is about earliest arrivals with no paid erasures, unlike the reach claim.		thrown away, this machine was never a tick faster than pennies to any square, for
+484	14	retain	Naming stocks two, three and four gives the exact scope of the equal clocks.		two, three and four registers.
+484	15	retain	Agreeing through 28 at five rows sets up the exceptional target 29.		With five registers the clocks agree up to answer 28. At 29 they part. Five pennies
+484	16	revise	The stated 91 versus 89 is exact, but the immediately preceding show-and-tell already supplied the numbers.	Refer back to what came in two ticks early at 29.	need 91 ticks. In 89 ticks a mixing machine leaves 29 alone in a register. Section I.8
+484	17	revise	Pointing the reader to the very section they just read restarts the account.	Let the mention of their own 29 play close this comparison.	gives the play and proves where the clocks first differ.
+484	18	retain	More general storage is a legitimate limit on the result.		And mixing isn’t the end of what a machine can do. A register can hold anything
+484	19	revise	“I don't know that nothing beats this” asks a novice to untangle two negatives.	Give the open question in terms of a different way to store answers.	that can be worked back out, and I don’t know that nothing beats this.
+484	20	revise	“Both are real” says little about which jobs meet the first condition.	Let the reader recover the old register value from 17 and the known add-one move.	Two more things the game supposes, and both are real. The first is that a step
+484	21	retain	Going backwards from the answer alone is possible for the next-number rule.		can’t be run backward from its answer alone. A step that can, the next number in
+484	22	retain	One register suffices for an invertible counter step without losing its prior value.		a count, needs none of this: one register does it and nothing is thrown away. The
+484	23	revise	The vague section referral asks the reader to leave this test to make sense of it.	Let the add-one example supply the difference from a forward-only box on the page.	section on where the toll comes from the job has a step like that. The second is
+484	24	retain	The named researchers and 2000 date belong beside the simulation question they answered.		time. Klaus-Jörn Lange, Pierre McKenzie and Alain Tapp showed in 2000 that a
+484	25	revise	“Hardly any more room” can sound like an additive constant.	Use the same order of space for the reversible simulation.	machine built never to merge needs hardly any more room than one that merges
+484	26	retain	The exponential time price is a genuine exclusion from fast-schedule claims.		freely, at the price of a run that takes exponentially long. Nobody will run a chain
+484	27	revise	“Nobody will run a chain that way” is an assertion about readers and machines.	Explain why the simulation matters even when this strip forbids its tricks.	that way, but it means no wall of this kind holds for a machine with all the time in
+484	28	retain	The surviving question concerns arbitrary reversible machines within a time restriction.		the world. Whether Bennett’s way is the best any machine can do in reasonable time
+484	29	retain	Frank and Ammer are credited with the conjecture, separately from the open status.		is a question in print. Michael Frank and Josephine Ammer conjectured that it is, for
+484	30	retain	The chain and forward-only access delimit the job being compared.		exactly this job, a chain of steps that can’t be run backward, and proved part of it for
+484	31	retain	The sealed-box result is partial evidence, with general optimality still an open conjecture.		a machine handed the step as a sealed box. As far as I know it’s still a conjecture.
+484	32	revise	“Everything else in this chapter” promises one model even after later examples change it.	Limit the instruction to the strip calculation that follows.	Everything else in this chapter is about pennies. Where it says registers, read one
+484	33	retain	Giving one whole answer to each occupied square restores the penny rule.		answer to a register.
+484	34	retain	The blindfold heading now asks what can be inferred even when the receipt is covered.		I.9 What the law says about the blindfold
+484	35	revise	Calling the abstract penny pictures three machines risks applying strip bounds to arbitrary Turing tapes.	Explain which tape convention the top strip models and which forward rule still belongs to this game.	Put the three machines back on the strip. Bennett’s is M = 0: a wall at 2S − 1, so
+484	36	revise	The power-of-two reach wall is a room fact; the blanket claim of a crawl would be false for small targets.	Show 7 at three pennies and return to the time question separately.	a run of N steps needs enough registers that 2S is more than N and, as the next
+484	37	revise	Unbounded M means missing-neighbor lifts are allowed; “a mark a square” is not an exact tally at the endpoints.	Explain overwriting and use an actual missing-neighbor lift on square 2.	section shows, a crawl. Turing’s is M unbounded: two registers, a mark a square,
+484	38	revise	Zero on the bill and zero lifts in the history are two different claims.	Let the reader cover the receipt and deduce at least one lift from seeing square 4.	and a bill that reads zero because the marks aren’t counted. In between each extra
+484	39	retain	The doubling of a mark's reach with each extra register follows from the stated power of two.		register doubles the stretch one mark buys and moves the free wall farther out, and
+485	1	retain	The running head announces the later clock discussion while the upper text still explains the figure.		I.10 Put time on the clock   485
+485	2	retain	The fixed stretch is known at a given stock; the price of a tick is a separate experiment.		every mark you pay buys a fixed stretch of road. What would change if we charged
+485	3	retain	Charging for every tick gives a concrete alternative convention.		one for every tick, as we tried in chapter twenty-three? Putting a penny down and
+485	4	retain	A legal placement and a guarded removal are both free of marks yet both take a tick.		lifting it beside its neighbour would both cost one. Here both moves are free. The
+485	5	retain	The missing-neighbor condition identifies exactly which removals receive a mark on the lower strip.		mark goes beside a lift whose required neighbour is missing. More room lets you
+485	6	revise	Keeping the predecessor as a key buys an undo step, but “ghost state” asks for specialist vocabulary.	Show the missing key on the named board and infer a counted event with the score sheet covered.	keep that neighbour longer. And it isn’t optional ghost state either, some extra ledger
+485	7	revise	The reader should be allowed to try ignoring the receipts and see what is still forced.	Reach square 4 with two pennies and square 11 with three.	you could choose not to keep. The marks are forced by the room. Give the game
+485	8	retain	The room and target produce a lower bound on lifts independent of the prices on the slips.		S pennies and N squares and the number of marks has a floor you can compute,
+485	9	retain	The schedule can vary, so the end board needn't reveal the exact earlier lift location.		whatever schedule you play. A machine that mixes moves that floor by one mark
+485	10	revise	A one-mark improvement is not universal for every target.	Compare 8 and 10 above the three-place wall, including the tie.	and doesn’t take it away.
+485	11	revise	The top strip says one lift per square, which wrongly suggests a precise count even at the first two and blurs moves and fees.	Label two pennies and unpriced lifts; darken the local title.	TURING’S MACHINE              two pennies, a lift a square, and no mark on the bill
+485	12	retain	Square 0 is the fixed input and twelve numbered cells place the two filled pennies at 11 and 12.		0      1      2       3      4      5      6       7      8      9      10     11     12
+485	13	revise	The Bennett label and the wall at seven agree with the three drawn pennies; contrast needs improving.	Set the machine labels in ink while preserving the wall annotation.	BENNETT’S MACHINE             three pennies, no marks       wall at 7
+485	14	retain	The middle numbering puts the fence just past 7 and leaves 5 empty left of 6.		0      1      2       3      4      5      6       7      8      9      10     11     12
+485	15	revise	The lower strip's two paid lifts and square 11 match a three-penny play; the pale title is hard to read.	Use the same ink for its title as on both other strips.	THE THIELE MACHINE                                 two paid lifts reach square 11
+485	16	retain	The marked empty boxes are 4 and 6; three full coins actually sit on 8, 10 and 11.		0      1      2       3      4      5      6       7      8      9      10     11     12
+485	17	revise	The old caption asks about an unspecified penny and never identifies the thin empty rings.	Explain filled pennies and cleared positions on the upper strip.	Look just left of a penny you want to take off. If that square is empty, what happens? On the top strip you
+485	18	revise	Applying the general instruction to the middle picture requires finding an actual missing key.	Point to 6 and its empty left neighbor 5.	can take the penny without a mark on the bill. On the middle strip you have to leave it there. On the
+485	19	revise	The bottom picture marks completed lifts, not ones still to be acted out.	Read the strokes over 4 and 6 as events in this run.	bottom strip you can take it and make a mark.
+485	20	retain	The clock heading introduces the time-and-marks question for the strip.		I.10 Put time on the clock
+485	21	revise	“Everything so far” conflicts with the just-completed section proving exact clock separations.	Put the clock back on the strip and explicitly allow marks this time.	Everything so far let a run take as long as it liked. Now count ticks: every move, on
+485	22	revise	A merge is a move on this board with both a tick and a mark to count.	Name a missing-neighbor lift and ask what keeping the fastest pace costs.	or off, is one, and a merge is a move like any other. What does fast cost?
+485	23	revise	“Every game” is too broad for a bound proved by counting ordinary penny positions.	Specify the S-penny strip and stop at the first arrival on N.	Start with a floor that holds for every game. To reach square N you put a penny
+485	24	retain	Every predecessor is necessary for the next placement, giving N distinct occupied squares.		on every square from 1 to N at least once, because each square needs a penny on
+485	25	revise	The last board has at most S occupied squares; the lower count is informative only for N at least S.	Show the other case explicitly by placing one penny on each square.	the one before it. At the end at most S of them are still on, so at least N − S came
+485	26	revise	The exact pace claim needs to keep the N placements when S is larger than N.	Give that small-target case its own sentence and restrict full pace to N at least S.	off. Any run that reaches N takes at least 2N − S ticks. Call that pace, two ticks a
+485	27	revise	“Turing's pace” could sound like a theorem about the runtime of any Turing computation.	Follow two actual pennies with unpriced lifts, then name this strip convention.	square, Turing’s pace: it’s what his machine does with two pennies and a mark a
+485	28	revise	“A mark a square” obscures the initially free placements and first guarded lift.	Work 1, 2, lift 1, place 3, and then move the rear penny one beyond the front.	square.
+485	29	retain	Asking whether Bennett's rule permits the same pace introduces the correct trade.		Can you keep Turing’s pace with Bennett’s rules? For a while. Three pennies, no
+485	30	retain	The initial three pennies and the legal lift of 2 let me make the first new square.		marks: on 1, 2, 3. Take 2 off, put it on 4. Take 1 off, put it on 5. Take 4 off, put it on
+485	31	retain	The input lets 1 come off, then the penny at 3 lets 4 come off; the listed positions are right.		6. Now you hold 3, 5 and 6. The pennies on 3 and 5 each have an empty square
+485	32	revise	Being stuck on this particular play does not exclude every other full-pace play.	Explain why lifting 6 entails revisiting it, then explicitly ask whether another route does better.	to their left, and taking 6 off would only be going backwards. Six squares at full
+486	1	retain	The running appendix title sits above the continuation of the clock comparison.		486   I Working out the strip, the tree and the registers
+486	2	revise	Saying six is one short of the unmarked wall is correct; the evidence so far applies to a particular play.	Explicitly ask whether some other route reaches 7 at full pace and begin the general proof.	pace, one short of the room wall, and the two walls fly apart as the pennies multiply:
+486	3	retain	The distinction between targets 15 and 31 with five places holds only under the unmarked rules.		five pennies stop at 15 at this pace and reach 31 given time. With S pennies the
+486	4	retain	Writing the triangular sum makes the numerical walls checkable; the four-register exercise already attains 10.		pace-two wall is 1 + 2 + · · · + S, which is S(S + 1)/2: 3, 6, 10, 15, 21.
+486	5	retain	The chairs comparison means counting simultaneous occupants of a fixed number of places.		Here’s why, and it’s the chairs again. Take any run that reaches square N at full
+486	6	retain	Stopping at the first visit to N makes wasted visits detectable in the equality case.		pace, 2N − S ticks, and stop it the moment N gets its penny. The floor came out
+486	7	retain	Hitting the lower bound forces the N placements to be distinct and prevents any extra placements.		exact, so nothing was wasted: every square from 1 to N got its penny exactly once,
+486	8	retain	The predecessor rule orders those placements, hence any removed penny's square cannot be revisited.		in order, and a penny that came off never went back. Exactly N − S came off, so
+486	9	retain	N placements minus N minus S removals leaves exactly S occupied squares.		exactly S are on the strip at the end. Three things follow from that, and the rest is
+486	10	retain	The promise of three observations leads directly to three named paragraphs in print.		counting.
+486	11	retain	The “front” is the farthest square ever reached by the current time in this run.		One. Call the farthest square that has had its penny so far the front. The front
+486	12	retain	Removing its penny before advancing would deprive the next square of its required predecessor.		penny is always on the strip. If it came off, the next square could never get its penny:
+486	13	retain	Because re-placement is forbidden at full pace, the effect of losing the front would be permanent for this run.		it needs the front beside it, and the front has had its one turn.
+486	14	retain	The survivors are exactly the final occupied squares; they need not be named register identities.		Two. Call the S pennies on the strip at the end the survivors, and write their
+486	15	retain	Ordering their square numbers fixes both the direction of the future gaps and the last endpoint N.		squares in order, q1 < q2 < · · · < qS , with the last of them on square N. A survivor
+486	16	retain	Each survivor remained in place once placed since returning to its square would be an extra placement.		sits where it is from the moment it goes on, because nothing that comes off comes
+486	17	retain	The last word completes the no-revisit justification from the preceding line.		back.
+486	18	retain	Every position before N that failed to survive requires just one removal at full pace.		Three. Every other square loses its penny once. If it comes off for free, the square
+486	19	retain	For a guarded removal the left key must still be present at that instant, apart from the external input.		to its left was the input or held a penny at that moment, and such a penny comes
+486	20	retain	If that left neighbor ever comes off, its removal is strictly later than the one it enabled.		off later or is a survivor. So wherever a stretch of neighbouring squares all come off
+486	21	retain	Chaining adjacent removal orders gives a checkable right-to-left sweep along a free stretch.		for free, the rightmost goes first and the rest follow from the right.
+486	22	retain	A gap consists of nonsurviving intervening squares; the endpoints are named survivors.		Now take the gap behind a survivor, the squares between one survivor and the
+486	23	retain	The first gap is measured from the input and has no survivor behind it, so i is zero.		next. Let i count the survivors to the left of the gap, so the first gap, from the input
+486	24	retain	At zero marks every removal in a gap must have had its left neighbor.		up to q1 , has i = 0. With no marks every square in the gap comes off free, so the
+486	25	retain	Watching the first removal in the gap gives a specific instant for the space count.		gap’s rightmost square goes first. Look at the strip at that moment. The whole gap
+486	26	retain	Every square farther left in that gap had to be placed before its rightmost square.		is on it: every square of the gap had its penny before the rightmost did, and none
+486	27	retain	The i earlier survivors remain and the moving front is another occupied square.		has come off yet. The i survivors to its left are on it. And the front penny is on it,
+486	28	retain	The front must lie strictly ahead of the removed square because it cannot itself come off.		somewhere to the right, since the penny coming off can’t be the front. That’s the
+486	29	retain	Counting the entire gap plus i survivors plus one front uses disjoint room on that board.		gap, i survivors and one more, all at once, in S pennies. So the gap with i survivors
+486	30	retain	Adding the closing survivor to the gap size raises each allowance by exactly one.		to its left holds at most S − i − 1 squares. Count each gap together with the survivor
+486	31	retain	The successive allowances sum to the triangular upper bound independently of the construction.		that closes it: at most S, then S − 1, and so on down to 1. They add to S(S + 1)/2.
+486	32	retain	The four brackets include their right endpoints; their lengths are 4, 3, 2 and 1.		4                         3                  2          1
+486	33	retain	The strip labels cover input 0 through 10, ending with the visibly adjacent survivors 9 and 10.		0      1       2       3      4       5      6       7      8       9      10
+486	34	retain	The short line below the strip gives the cumulative reach for the pictured stock and pace.		4 and 3 and 2 and 1 make 10, and that’s as far as four pennies get at this pace
+486	35	revise	“Two ticks a square” can yield a total of twenty if applied to the opening block of four.	Give the four initial placement ticks and the resulting total of sixteen in the caption to ch22-gaps.tex.	Four pennies at two ticks a square, with no marks. A faint ring is a square that has had its penny and lost
+486	36	retain	The final positions printed in the caption match the four filled coins and close the four brackets.		it. The pennies left at the end sit on 4, 7, 9 and 10, and the gaps, each counted with the penny that closes it,
+486	37	retain	The last numerals read off the drawing and add to 10 just as in the earlier attaining table.		run 4, 3, 2, 1.
+486	38	retain	The construction starts from the contiguous block just used in the earlier four-register example.		And a run with exactly those gaps exists. Lay the pennies on squares 1 to S. Take
+486	39	retain	Lifting S minus one down to one keeps its left neighbor for each lift and frees a penny for every placement.		off S − 1, then S − 2, down to 1, and each time put the freed penny on the next
 487	1	pending			I.10 Put time on the clock   487
 487	2	pending			empty square ahead. Each one comes off free, because its left neighbour is still there,
 487	3	pending			and square 1 has the input beside it. Now you hold a row of S pennies, on S to

@@ -4691,7 +4691,7 @@ h(S,M)\;=\;2^S-1+(M+1)\,2^{S-2}\;=\;N_{\max}(S,M+1) .
 \]
 So a mark buys the mixing game what it buys the strip game, $2^{S-2}$ answers, except the first, which buys
 twice that. A play that holds an answer $N>2^S-1$ whole has at least $\max(1,m-1)$ marks, where
-$m=\lceil(N+1-2^S)/2^{S-2}\rceil$ is the number the strip game needs, and that many are enough. An exhaustive
+$m=\lceil(N+1-2^S)/2^{S-2}\rceil$ is the number the strip game needs. The mixing construction attains that maximum of $1$ and $m-1$. For $S=3$, both games need one mark to reach 8, whereas pennies need two and mixing needs just one to reach 10. An exhaustive
 search (\texttt{monograph/checks/ch22\_xor.py}, and for four registers \texttt{ch22\_xor\_search.cpp}) had found
 these values for $S=2$ and $M\le6$, $S=3$ and $M\le5$, and $S=4$ and $M=1$. Nothing is claimed for a machine
 whose registers hold anything other than sums of answers. That a reversible machine needs hardly more space
@@ -4714,7 +4714,7 @@ $13$ for $S=3$, $N=7$.
 \input{five_register_clock.tex}
 
 \begin{proposition}[Turing's pace]\label{spec:pace} \kind{shown}
-Every play that reaches $N$ has at least $N$ placements and at least $N-S$ removals, so $T\ge 2N-S$. A play
+Every play that reaches $N$ has at least $N$ placements and at least $N-S$ removals, so $T\ge\max(N,2N-S)$. For $N<S$ the $N$ placements alone attain the minimum. For $N\ge S$ call $2N-S$ ticks full pace. A play
 with exactly $2N-S$ ticks places every square from $1$ to $N$ exactly once, in increasing order, and removes
 exactly $N-S$ pennies; the $S$ pennies held when $N$ is placed are its \emph{survivors}.
 \end{proposition}
