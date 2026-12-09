@@ -1,4 +1,4 @@
-\begin{thfigure}{Any tangle of steps has chains in it. Follow one path and look at nothing else: what the pennies do on it is a game on a strip, with no more pennies than the whole game had and no more marks.}
+\begin{thfigure}{The dashed lines put the numbered path down on the strip. Upstairs there are four pennies. Downstairs you can see three. Square 6 needs only 5 downstairs. Trace both arrows into its circle upstairs.}
 \begin{tikzpicture}[x=1cm,y=1cm]
   \def\penny#1#2{\fill[th lighthatch] (#1+0.06,#2-0.07) circle (0.31);\thshut{#1}{#2}{0.29}}
   \tikzset{dep/.style={th pen,line width=0.6pt,-{Stealth[length=2.2mm,width=1.7mm,round]}},
@@ -46,7 +46,7 @@
   \node[th redlabel] at (6.85,2.5) {one path};
   \node[th small] at (5.9,6.5) {a penny off the path};
   \draw[th faint,line width=0.45pt] (5.9,6.3) -- (5.9,5.88);
-  \node[th caps,anchor=north west] at (0.05,-0.55) {the input, always there};
-  \node[th caps,anchor=north east] at (11.95,-0.55) {the path, as a strip};
+  \node[th caps,text=black!76,anchor=north west] at (0.05,-0.55) {the input, always there};
+  \node[th caps,text=black!76,anchor=north east] at (11.95,-0.55) {the path, as a strip};
 \end{tikzpicture}
 \end{thfigure}

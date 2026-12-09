@@ -5004,14 +5004,11 @@ game on $G$ with $S$ pennies: place $v$ while every predecessor of $v$ is held, 
 every predecessor is held, and otherwise lift $v$ for a mark. If $v_1\to v_2\to\dots\to v_N$ is a directed
 path from a source $v_0$, then the restriction of any play to $\{v_1,\dots,v_N\}$, with $v_j$ read as square
 $j$, is a play of the strip game with $S$ pennies and no more marks. Hence a play on $G$ reaching $v_N$ has at
-least $\lceil (N-2^S+1)/2^{S-2}\rceil$ marks, one at Turing's pace at least
-$\lceil (N-S(S+1)/2)/(S-1)\rceil$, and one with $M$ marks takes at least $T_{\min}(N,S,M)$ ticks.
+least $T_{\min}(N,S,M)$ ticks if its mark budget is $M$. An infinite minimum means the endpoint cannot be reached. Take every non-source empty at the start. For $S\ge2$, the mark floor is $\max(0,\lceil (N-2^S+1)/2^{S-2}\rceil)$. If the \emph{whole} play takes at most $2N-S$ ticks with $N\ge S$, it also needs at least $\max(0,\lceil(N-S(S+1)/2)/(S-1)\rceil)$ marks.
 \end{proposition}
 
 \begin{proof}
-A placement of $v_j$ needs $v_{j-1}$ held; a free removal of $v_j$ needs $v_{j-1}$ held; a lift of $v_j$
-with $v_{j-1}$ held is a free move on the strip; the pennies on the path never exceed $S$; and moves off the
-path are dropped. Ticks only fall, so a pace of two ticks a square on $G$ is at most that on the strip.
+Drop off-path moves. Each remaining placement or free lift has the preceding path vertex held, including the permanent source for the first vertex. A paid lift is legal on the strip and becomes free if the preceding vertex is held. The restricted play reaches square $N$ using at most the original stock, marks and elapsed ticks. Apply the strip time and reach laws. For the deadline, the strip needs at least $2N-S$ ticks, and the projection can use at most that many. It therefore attains full pace and its full-pace wall applies. A deadline measured per node of a larger graph need not put its path at full pace. This argument requires a penny for each available whole answer and the stated predecessor rules. An implementation that encodes several answers together need not project to such a play.
 \end{proof}
 
 \begin{proposition}[Two graphs without a long path]\label{spec:wide} \kind{shown}

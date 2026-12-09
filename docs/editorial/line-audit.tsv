@@ -16851,58 +16851,58 @@ page	line	decision	reading	revision	original
 499	30	retain	The quoted growth exponents compare optimized and fixed choices in the same unmarked game.		Bennett’s N 1.58 , was pinned down by Tetsuo Yokoyama in 2026. So when this
 499	31	retain	The final explanation fixes exactly what “Bennett's machine crawls” referred to.		book has said that Bennett’s machine crawls, you can speed up Bennett’s particular
 499	32	retain	The permission rule survives the improvement; only the schedule changes.		schedule while keeping his rule about every removal.
-499	33	pending			I.13 A chain inside any computation
-499	34	pending			The strip is a chain, and most computations aren’t. But every computation has
-499	35	pending			chains in it, and the game’s law reaches every one of them. Take any dependency
-499	36	pending			graph: steps, each needing some earlier steps. Play the penny game on it with the
-499	37	pending			natural rules: a step’s penny goes on only while all its inputs hold pennies, comes
-499	38	pending			off free while they all do, and otherwise is lifted for a mark. Now look only at the
-499	39	pending			squares of one directed path through the graph. Every move the full game makes on
-500	1	pending			500   I Working out the strip, the tree and the registers
-500	2	pending			those squares is a legal move of the strip game on that path, with no more pennies
-500	3	pending			on the path than the game had in all, and a lift that was a mark on the graph is at
-500	4	pending			worst a mark on the path. So a play on a graph that has a path of N steps obeys
-500	5	pending			both walls above, with S the total number of pennies: at least ⌈( N − 2S + 1)/2S−2 ⌉
-500	6	pending			merges however slow it runs, and one merge per S − 1 steps at Turing’s pace. It
-500	7	pending			obeys the price list too: with M merges it takes at least the N cheapest prices on the
-500	8	pending			list for S and M.
-500	9	pending			a penny off the path
-500	10	pending			one path
-500	11	pending			0               1                2             3              4         5              6
-500	12	pending			T H E I N P U T , A LWAY S T H E R E                                    T H E PAT H , A S A S T R I P
-500	13	pending			Any tangle of steps has chains in it. Follow one path and look at nothing else: what the pennies do on it is a
-500	14	pending			game on a strip, with no more pennies than the whole game had and no more marks.
-500	15	pending			That covers any chain whose steps can’t be run backward from their answers,
-500	16	pending			played one answer to a register: a hash chain, or a chain of blocks each of which
-500	17	pending			names the one before it. It doesn’t cover a counter, whose step runs backward as
-500	18	pending			easily as forward and needs one register and no marks. A million-link hash chain
-500	19	pending			played with ten pennies pays at least 3,903 marks however long it takes, and at full
-500	20	pending			pace at least 111,105, one every nine links. The price list fills in the rest:
-500	21	pending			ticks allowed for each link         fewest merges
-500	22	pending			2                                        111,105
-500	23	pending			3                                          55,549
-500	24	pending			4                                          22,467
-500	25	pending			6                                          11,232
-500	26	pending			10                                          5,646
-500	27	pending			any number                                  3,903
-500	28	pending			and with only the 3,903 it can’t run faster than about fifteen ticks a link. Erik
-500	29	pending			Demaine, Jayson Lynch, Geronimo Mirano and Nirvan Tyagi asked in 2016 for lower
-500	30	pending			bounds in exactly this kind of model, where an instruction is charged the bits it
-501	1	pending			I.14 Trees and tables   501
-501	2	pending			destroys and nothing else; they called it the major open direction. This isn’t the
-501	3	pending			bound they asked for, which would hold for every program, and the machine that
-501	4	pending			mixes shows why: it gets under the game’s floor. What the game gives is the floor
-501	5	pending			for a chain played with pennies. Say each paid lift wipes a whole w-bit word. In
-501	6	pending			the instruction model that counts w bits per lift. To put a thermometer beside that
-501	7	pending			number, ask what went into each wipe. A register known to hold 256 zeros has
-501	8	pending			the same width as one holding 256 independent fair bits. Wiping the first removes
-501	9	pending			no uncertainty. If every wipe really removes 256 bits even given the information
-501	10	pending			still available, chapter twenty’s bath assumptions give a floor of kT ln 2 per bit on
-501	11	pending			average. For the million-link penny game that makes 3,903 × 256 = 999,168 bits,
-501	12	pending			about three femtojoules at room temperature under that preparation. The mixing
-501	13	pending			wall proved above applies at ten registers too: here it saves one paid lift. That isn’t
-501	14	pending			much. It is the first floor in this book that stands on a whole run rather than one
-501	15	pending			reset, and it grows with the run.
+499	33	revise	The heading grants the result to arbitrary computation before specifying any moves.	Ask which computations inherit the bill.	I.13 A chain inside any computation
+499	34	revise	The chance to try the drawing should come before deciding that every computation has chains.	Ask whether 6 can take a spare penny on the visible strip.	The strip is a chain, and most computations aren’t. But every computation has
+499	35	revise	A path in a program's dependency graph alone specifies no storage policy.	Uncover the other input to 6.	chains in it, and the game’s law reaches every one of them. Take any dependency
+499	36	revise	A step can depend on several earlier answers.	Define a circle as a particular intermediate answer.	graph: steps, each needing some earlier steps. Play the penny game on it with the
+499	37	revise	Whether all parents must be present is the crucial model choice.	Declare whole answers and the placement and lifting agreement.	natural rules: a step’s penny goes on only while all its inputs hold pennies, comes
+499	38	revise	The cost of a lift may change when we ignore a parent.	Do such a lift on the printed four-penny board.	off free while they all do, and otherwise is lifted for a mark. Now look only at the
+499	39	revise	A path restricts where the spectator looks.	Use the numbered path and specify the always-available input at 0.	squares of one directed path through the graph. Every move the full game makes on
+500	1	retain	The running head locates this example inside the strip and register appendix.		500   I Working out the strip, the tree and the registers
+500	2	revise	Moves that survive restriction have to satisfy the strip rule.	Check the preceding vertex for a placement and a free lift.	those squares is a legal move of the strip game on that path, with no more pennies
+500	3	revise	The small board can need fewer marks than upstairs.	Pick up the off-path parent and move its penny to 3.	on the path than the game had in all, and a lift that was a mark on the graph is at
+500	4	revise	Existence of a path alone incurs no bill if the run never visits its end.	Require a play from empty reaching the endpoint.	worst a mark on the path. So a play on a graph that has a path of N steps obeys
+500	5	revise	The denominator's stretch assumes two or more pennies.	Specify S at least two and explain rounding above the free wall.	both walls above, with S the total number of pennies: at least ⌈( N − 2S + 1)/2S−2 ⌉
+500	6	revise	One mark per S minus one steps gives a slope and hides the free startup distance.	Start the fast bill at the triangular wall and name the path's deadline.	merges however slow it runs, and one merge per S − 1 steps at Turing’s pace. It
+500	7	revise	The list supplies a lower bound for this graph play.	Give the path the entire graph budget.	obeys the price list too: with M merges it takes at least the N cheapest prices on the
+500	8	revise	An empty supply of N tags also has a consequence.	Spell out what the list running out tells us.	list for S and M.
+500	9	retain	The label picks out the penny whose removal I can hide from the strip.		a penny off the path
+500	10	retain	The coloured route has dashed links to numbered positions even on a grey print.		one path
+500	11	retain	Numbers 0 through 6 locate the same steps on both boards.		0               1                2             3              4         5              6
+500	12	revise	The input and strip labels are pale against the paper.	Increase their contrast.	T H E I N P U T , A LWAY S T H E R E                                    T H E PAT H , A S A S T R I P
+500	13	revise	A graph alone does not prescribe how its answers will be represented.	Use the caption to compare square 6 with both of its parents upstairs.	Any tangle of steps has chains in it. Follow one path and look at nothing else: what the pennies do on it is a
+500	14	revise	I count three pennies on the strip and four upstairs.	Give both counts in the caption and show the paid lift becoming free in the prose.	game on a strip, with no more pennies than the whole game had and no more marks.
+500	15	revise	Difficulty of going backwards is weaker than the model hypothesis.	Specify the previous whole answer as the allowed input to the hash rule.	That covers any chain whose steps can’t be run backward from their answers,
+500	16	revise	One answer to a register is part of the storage agreement.	State the rule before the million-link count.	played one answer to a register: a hash chain, or a chain of blocks each of which
+500	17	revise	The counter provides an alternative transition on the actual program state.	Have the reader undo a single addition.	names the one before it. It doesn’t cover a counter, whose step runs backward as
+500	18	revise	The large example needs a particular room limit before it gets a bill.	Set room at ten whole answers and name the unmarked endpoint 1,023.	easily as forward and needs one register and no marks. A million-link hash chain
+500	19	revise	The no-deadline mark count rounds up the excess distance.	Give the extra 256 squares per mark.	played with ten pennies pays at least 3,903 marks however long it takes, and at full
+500	20	revise	At full pace nine more links can be bought after the first 55.	Work those two numbers before reading the deadline column.	pace at least 111,105, one every nine links. The price list fills in the rest:
+500	21	revise	The reader cannot tell if the deadline is per move or averaged over the trip.	Print whole-trip tick budgets in the first column.	ticks allowed for each link         fewest merges
+500	22	revise	Pace two in the text stands for a floor ten ticks below two million.	Show the 1,999,990 deadline used in the check.	2                                        111,105
+500	23	revise	Three ticks per link means three million total for this fixed chain.	Print the total beside the 55,549 mark floor.	3                                          55,549
+500	24	revise	The four-tick row is a looser deadline on the same trip.	Use 4,000,000 beside 22,467.	4                                          22,467
+500	25	revise	The six-tick row still assumes ten whole-answer slots.	Show 6,000,000 opposite 11,232.	6                                          11,232
+500	26	revise	The ten-tick row is yet another ceiling for that whole run.	Use 10,000,000 opposite 5,646.	10                                          5,646
+500	27	revise	The last row allows as long as it takes.	Name the budget no deadline and keep 3,903.	any number                                  3,903
+500	28	revise	Fifteen ticks per link is an average at the smallest mark budget.	Print the actual optimum of 14,979,728 ticks.	and with only the 3,903 it can’t run faster than about fifteen ticks a link. Erik
+500	29	revise	The four researchers raised a broader question about bit destruction.	Keep their names together after showing a different operation.	Demaine, Jayson Lynch, Geronimo Mirano and Nirvan Tyagi asked in 2016 for lower
+500	30	revise	Calling the models exactly alike blurs the question the authors left open.	Describe the instruction-level charge and contrast its allowed programs with the game's.	bounds in exactly this kind of model, where an instruction is charged the bits it
+501	1	retain	The running head anticipates the next section lower on the page.		I.14 Trees and tables   501
+501	2	revise	The general problem is about charged bits across programs.	Give the researchers' actual scope without attributing the strip answer to them.	destroys and nothing else; they called it the major open direction. This isn’t the
+501	3	revise	The objection calls for a concrete reason the new program might escape.	Try the reversible counter and the five-register race.	bound they asked for, which would hold for every program, and the machine that
+501	4	revise	Getting under the game's floor needs a stated task and measure.	Use answer 29 with clocks 89 and 91.	mixes shows why: it gets under the game’s floor. What the game gives is the floor
+501	5	revise	The program's bill rests on the representation agreed before the proof.	Say explicitly what changes when several answers can share a register.	for a chain played with pennies. Say each paid lift wipes a whole w-bit word. In
+501	6	revise	A word-width instruction charge and heat require different inputs.	Ask what was known about the 256-bit word.	the instruction model that counts w bits per lift. To put a thermometer beside that
+501	7	retain	The thermometer question works because the zero register is an admissible preparation.		number, ask what went into each wipe. A register known to hold 256 zeros has
+501	8	retain	The equally wide random register supplies the second physical preparation.		the same width as one holding 256 independent fair bits. Wiping the first removes
+501	9	retain	Side information changes the lost physical uncertainty and must enter the condition.		no uncertainty. If every wipe really removes 256 bits even given the information
+501	10	retain	The bath conditions license an average heat floor for each actually lost bit.		still available, chapter twenty’s bath assumptions give a floor of kT ln 2 per bit on
+501	11	retain	The multiplication by 256 gives 999,168 bits before invoking temperature.		average. For the million-link penny game that makes 3,903 × 256 = 999,168 bits,
+501	12	retain	Three femtojoules has meaning only under the stated room-temperature preparation.		about three femtojoules at room temperature under that preparation. The mixing
+501	13	retain	One fewer paid lift for ten mixing registers is small but exact.		wall proved above applies at ten registers too: here it saves one paid lift. That isn’t
+501	14	revise	The point of a growing whole-run bound turns on the move rules.	Tie the final observation to the two different bills.	much. It is the first floor in this book that stands on a whole run rather than one
+501	15	revise	Individual resets do not specify what a whole algorithm costs.	End with the saving for this same reach under mixing.	reset, and it grows with the run.
 501	16	pending			I.14 Trees and tables
 501	17	pending			A chain is the thinnest shape a computation can have. Two fatter ones turn up
 501	18	pending			everywhere. One is a tree of hashes: every node is the hash of the two below it, and

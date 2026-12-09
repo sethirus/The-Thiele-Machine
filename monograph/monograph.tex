@@ -6455,26 +6455,38 @@ One thing in the numbers I'd have bet against. Bennett's thirteen moves for thre
 
 Knill saw this in 1995; the growth rate of the cheapest crawl, about $N^{1.33}$ against Bennett's $N^{1.58}$, was pinned down by Tetsuo Yokoyama in 2026. So when this book has said that Bennett's machine crawls, you can speed up Bennett's particular schedule while keeping his rule about every removal.
 
-\subsection{A chain inside any computation}
+\subsection{Which computations inherit the strip's bill?}
 
-The strip is a chain, and most computations aren't. But every computation has chains in it, and the game's law reaches every one of them. Take any dependency graph: steps, each needing some earlier steps. Play the penny game on it with the natural rules: a step's penny goes on only while all its inputs hold pennies, comes off free while they all do, and otherwise is lifted for a mark. Now look only at the squares of one directed path through the graph. Every move the full game makes on those squares is a legal move of the strip game on that path, with no more pennies on the path than the game had in all, and a lift that was a mark on the graph is at worst a mark on the path. So a play on a graph that has a path of $N$ steps obeys both walls above, with $S$ the total number of pennies: at least $\lceil (N-2^S+1)/2^{S-2}\rceil$ merges however slow it runs, and one merge per $S-1$ steps at Turing's pace. It obeys the price list too: with $M$ merges it takes at least the $N$ cheapest prices on the list for $S$ and $M$.
+Cover the top half of the drawing. You can see pennies on 2, 4 and 5. Can you put a spare penny on 6? On the strip you can. Uncover the drawing. Follow the two arrows into the place above 6. One comes from 5. The other comes from an empty circle. Up here the move has to wait.
 
 \input{figs/ch22-path.tex}
 
-That covers any chain whose steps can't be run backward from their answers, played one answer to a register: a hash chain, or a chain of blocks each of which names the one before it. It doesn't cover a counter, whose step runs backward as easily as forward and needs one register and no marks. A million-link hash chain played with ten pennies pays at least 3{,}903 marks however long it takes, and at full pace at least 111{,}105, one every nine links. The price list fills in the rest:
+Here's the agreement behind that picture. Each circle stands for a particular intermediate answer. A penny on the circle says we have that answer available whole. To place its penny, or to take it off for free, we need every answer with an arrow into that circle. We can always pick a penny up for a mark. The starting input at 0 stays available for free. Someone watching just the numbered path sees fewer conditions on each move.
+
+Try it with the four pennies in the drawing. Lift the one labelled \emph{off the path}. A parent is missing, so spend a mark. Downstairs nothing moved. Put that penny above 3, using the penny above 2. Now lift the penny above 4. Upstairs that costs a mark because you took its other parent away. Downstairs 3 is occupied, so the very same lift is free. This works along any such path. A legal placement has its preceding penny down. So does a free lift. A paid lift can still be made, and sometimes we can rub its mark off the path's bill. Moves elsewhere disappear altogether.
+
+Start empty except for the inputs. If the full play reaches the end of a path of $N$ steps, we've just watched a strip play reach $N$ with at most the same room, marks and ticks. Give the strip all $S$ pennies and the entire budget of $M$ marks. Even with those advantages it takes at least the sum of its $N$ cheapest tags. If the list runs out before $N$, the full play couldn't have got there either.
+
+With $S\ge2$, the strip's free reach ends at $2^S-1$. Beyond it, divide the remaining distance by $2^{S-2}$ and round up to get a floor on marks for the whole play. The faster wall has a different starting point. Suppose the whole play must finish within the strip's quickest possible pace, $2N-S$ ticks for $N\ge S$. The path gets at most that many ticks too. Its unmarked full-pace reach ends at $S(S+1)/2$. Beyond \emph{that} square each mark buys at most $S-1$ more. A deadline for a branching job measured per node needn't be this tight for any one path.
+
+Take a chain of a million links, with room for ten whole answers. Imagine a hash chain: the only way we allow ourselves to get the next answer is to give the previous one to the hash rule. We store and remove answers by the penny rules above. Ten pennies reach 1,023 for free, then each mark buys up to 256 more squares. Even with all afternoon to play we need 3,903 marks. At full pace the first 55 squares are free of marks and each mark buys nine more. That takes 111,105 marks. Here are the deadlines in ticks for the whole trip:
 \begin{center}
 \small
 \begin{tabular}{@{}lr@{}}
-ticks allowed for each link & fewest merges\\
-2 & 111{,}105\\
-3 & 55{,}549\\
-4 & 22{,}467\\
-6 & 11{,}232\\
-10 & 5{,}646\\
-any number & 3{,}903
+ticks allowed in all & fewest marks\\
+1{,}999{,}990 (full pace) & 111{,}105\\
+3{,}000{,}000 & 55{,}549\\
+4{,}000{,}000 & 22{,}467\\
+6{,}000{,}000 & 11{,}232\\
+10{,}000{,}000 & 5{,}646\\
+no deadline & 3{,}903
 \end{tabular}
 \end{center}
-and with only the 3{,}903 it can't run faster than about fifteen ticks a link. Erik Demaine, Jayson Lynch, Geronimo Mirano and Nirvan Tyagi asked in 2016 for lower bounds in exactly this kind of model, where an instruction is charged the bits it destroys and nothing else; they called it the major open direction. This isn't the bound they asked for, which would hold for every program, and the machine that mixes shows why: it gets under the game's floor. What the game gives is the floor for a chain played with pennies. Say each paid lift wipes a whole $w$-bit word. In the instruction model that counts $w$ bits per lift. To put a thermometer beside that number, ask what went into each wipe. A register known to hold 256 zeros has the same width as one holding 256 independent fair bits. Wiping the first removes no uncertainty. If every wipe really removes 256 bits even given the information still available, chapter twenty's bath assumptions give a floor of $kT\ln 2$ per bit on average. For the million-link penny game that makes $3{,}903\times256=999{,}168$ bits, about three femtojoules at room temperature under that preparation. The mixing wall proved above applies at ten registers too: here it saves one paid lift. That isn't much. It is the first floor in this book that stands on a whole run rather than one reset, and it grows with the run.
+Spend just those 3,903 marks and the quickest play takes 14,979,728 ticks, nearly fifteen per link.
+
+Can you hand that bill to anybody who writes a million-step program? Try a counter. Add one to a register a million times. Subtract one and you get the previous answer straight back. Or try our five mixing registers: at square 29 they take 89 ticks where the pennies need 91. Change what a register can hold or what one tick can do and you owe the reader a new lower bound. In 2016 Erik Demaine, Jayson Lynch, Geronimo Mirano and Nirvan Tyagi asked for lower bounds in a more general instruction model that charges for the bits an instruction destroys. The projection proof here tells us exactly when we can send somebody the penny bill.
+
+What about sending them a heat bill? Suppose each paid lift wipes a 256-bit register. A register known to hold 256 zeros is just as wide as one holding 256 independent fair bits. Wiping the zeros removes no uncertainty. If every wipe really removes 256 bits of physical uncertainty even given the information still available, the million-link floor becomes $3{,}903\times256=999{,}168$ bits. Under chapter twenty's heat-bath assumptions each bit costs at least $kT\ln 2$ of heat on average. At room temperature that's about three femtojoules in all. Word width gives the instruction bill. The preparation of the words and the bath give that bill its heat interpretation. The mixing wall at ten registers saves one paid lift on this same reach. A small saving, but it tells us whose bill we're holding.
 
 \subsection{Trees and tables}
 
@@ -6492,7 +6504,7 @@ The third is folding. Lay a tree over a triangle of the same height, root on the
 
 Now read any play on the tree through the fold, counting a cell as held while any node lying on it holds a penny. A node goes onto the tree only with its two children held, and they lie on the two cells under its cell, so the cell may go on too. A node that comes off the tree free has its two children held, so if that empties its cell, the cell comes off free as well. What you see on the triangle is a legal play, with no more pennies, marks or ticks than the tree play had. So whatever bill pays for a tree of hashes pays for the triangle of that height.
 
-A square table has a triangle inside it: the cells from the long diagonal to the far corner, with the diagonal for a bottom row. Watch only those cells while the square is played. A cell past the diagonal is worked out from two cells that are in the triangle too, and the bottom row of a triangle, like the leaves of a tree, may go on and come off whenever you like. So what you're watching is a play on that triangle, and a square table costs at least what the triangle in its far corner costs. The chain inside any computation, one section back, was a fold too.
+A square table has a triangle inside it: the cells from the long diagonal to the far corner, with the diagonal for a bottom row. Watch only those cells while the square is played. A cell past the diagonal is worked out from two cells that are in the triangle too, and the bottom row of a triangle, like the leaves of a tree, may go on and come off whenever you like. So what you're watching is a play on that triangle, and a square table costs at least what the triangle in its far corner costs. Keeping just one path through a penny play, one section back, was a fold too.
 
 \input{figs/ch22-fold.tex}
 
