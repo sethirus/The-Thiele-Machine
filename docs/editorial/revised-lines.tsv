@@ -18828,3 +18828,118 @@ f76d12b56745570b0e2017d1be7cdb703cebb88b	563	41	The requested upper bound concer
 f76d12b56745570b0e2017d1be7cdb703cebb88b	564	1	The new folio does not interrupt any of the experimental instructions or table labels.	564   I Working out the strip, the tree and the registers
 f76d12b56745570b0e2017d1be7cdb703cebb88b	564	2	Whole-answer distance is identified as the quantity to be bounded in the following proof.	everything is reversible. Count the farthest whole answer for now. Two routes to it
 f76d12b56745570b0e2017d1be7cdb703cebb88b	564	3	Distinct move counts can lead to that same square, so the clock question stays separate.	can still take different numbers of ticks.
+80e1f3b299de26fbbb9415aef2f1af3e2ddfc8fb	564	4	Putting wipes away is a physical instruction that defines the zero-mark run.	Start with the smaller machine, the one we played by hand. Put the wipes away.
+80e1f3b299de26fbbb9415aef2f1af3e2ddfc8fb	564	5	The whole-row button is explicitly set aside before the reader infers the wrong move set.	Leave the button that flips one whole register into another for later too. We have S
+80e1f3b299de26fbbb9415aef2f1af3e2ddfc8fb	564	6	All rows start blank but the input can already supply the first bit.	blank rows and the input. We can flip answer 1 into any row. To flip answer k into
+80e1f3b299de26fbbb9415aef2f1af3e2ddfc8fb	564	7	Pointing to a different row holding exactly the predecessor checks both required gate conditions.	a row for k > 1, point to a different row holding k − 1 alone. It’s the same move
+80e1f3b299de26fbbb9415aef2f1af3e2ddfc8fb	564	8	The direction of the destination flip does not change its gate.	whether the bit at k goes on or off.
+80e1f3b299de26fbbb9415aef2f1af3e2ddfc8fb	564	9	The example starts with a truly blank destination and the label two.	Watch just the row your pencil writes in. When it’s blank and you switch on 2,
+80e1f3b299de26fbbb9415aef2f1af3e2ddfc8fb	564	10	Drawing and removing one penny mirrors exactly the two singleton moves.	draw a penny on square 2 for that row. Switch off its only bit and you can take the
+80e1f3b299de26fbbb9415aef2f1af3e2ddfc8fb	564	11	The familiar two moves are physically available before the additional alternatives appear.	penny away. Those are the two old moves. There are two new ones. You can mix 4
+80e1f3b299de26fbbb9415aef2f1af3e2ddfc8fb	564	12	The two-bit example lets me try removing either component.	into the row that already holds 2. You can also take either bit out of the resulting
+80e1f3b299de26fbbb9415aef2f1af3e2ddfc8fb	564	13	Taking out names only the move whose starting row is mixed.	mixture, leaving the other. I’ll call that last move taking out. Turning a row with one
+80e1f3b299de26fbbb9415aef2f1af3e2ddfc8fb	564	14	The ordinary supported lift can still clear a singleton during the proof.	bit back to blank is still an ordinary penny lift. Keep the penny on the square of the
+80e1f3b299de26fbbb9415aef2f1af3e2ddfc8fb	564	15	The penny label belongs to the first bit for as long as that bit is present.	first bit as long as that bit stays in its row.
+80e1f3b299de26fbbb9415aef2f1af3e2ddfc8fb	564	16	Forbidding only mixed cancellations still permits adding bits to a mixed word.	First try a run with no taking out. Once a row holds a mixture, it can collect
+80e1f3b299de26fbbb9415aef2f1af3e2ddfc8fb	564	17	With no way to shrink that mixture to a singleton it cannot be named as a whole source.	more bits but it can never get back to a single bit. Nobody can point to it as the
+80e1f3b299de26fbbb9415aef2f1af3e2ddfc8fb	564	18	The instruction to replay the run now has a concrete list of skipped edits.	whole answer needed for the next step. Go through the run again with your pencil,
+80e1f3b299de26fbbb9415aef2f1af3e2ddfc8fb	564	19	Keeping the ordinary moves requires verifying that their supporting sources survive the replay.	skipping every move that mixes a bit in. Each ordinary placement or lift still has its
+80e1f3b299de26fbbb9415aef2f1af3e2ddfc8fb	564	20	A singleton in the old run could not have been through an intervening mixture.	support: a row holding a single bit in the old run had received no additions since
+80e1f3b299de26fbbb9415aef2f1af3e2ddfc8fb	564	21	The same reasoning applies to an ordinary move's destination as well as its source.	that bit went on. The destination of an ordinary move is likewise blank or holds
+80e1f3b299de26fbbb9415aef2f1af3e2ddfc8fb	564	22	Both kinds of ordinary step consequently remain playable.	precisely its original single bit. So every ordinary move can be repeated.
+80e1f3b299de26fbbb9415aef2f1af3e2ddfc8fb	564	23	The strip now has a specific rule even if different rows hold the same label.	If two rows hold the same penny label, put just one penny on that square of
+80e1f3b299de26fbbb9415aef2f1af3e2ddfc8fb	564	24	First arrival and last departure are the two events that alter actual strip occupancy.	your strip. Place it when the first copy arrives; lift it when the last copy leaves.
+80e1f3b299de26fbbb9415aef2f1af3e2ddfc8fb	564	25	An intermediate duplicate can change a row without requiring a new strip move.	Ignore changes in the number of copies between those two events. At either end the
+80e1f3b299de26fbbb9415aef2f1af3e2ddfc8fb	564	26	The support is occupied when it is needed and the row stock bounds the piece count.	support is there and you never need more pieces than rows. Every answer that was
+80e1f3b299de26fbbb9415aef2f1af3e2ddfc8fb	564	27	This gives the comparison for every answer whole at the selected finish.	whole at the end of the old run has a penny on its square in this new one.
+80e1f3b299de26fbbb9415aef2f1af3e2ddfc8fb	564	28	Turning cancellation back on sets up the choice the drawing is meant to resolve.	What about a run that does take a bit out of a mixture? Here’s the example in the
+80e1f3b299de26fbbb9415aef2f1af3e2ddfc8fb	564	29	A, B and C supply the identity of every row at the shared start.	drawing. With three rows, get 2 in A, 3 in B, and leave C blank. You can make this
+80e1f3b299de26fbbb9415aef2f1af3e2ddfc8fb	564	30	Each starting placement has its predecessor in a different row.	start: put 1 in C, use it to put 2 in A, use A to put 3 in B, then cancel 1 in C from
+80e1f3b299de26fbbb9415aef2f1af3e2ddfc8fb	564	31	Clearing C is legal from the input and frees it before the depicted moves.	the input. In the left column, use B to mix 4 into A. Put 1 back in C. Now use C to
+80e1f3b299de26fbbb9415aef2f1af3e2ddfc8fb	564	32	The three named final values let me check a proposed replacement without matching times.	cancel 2 from A. Look at the finish: A holds 4, B holds 3, C holds 1. Can you get
+80e1f3b299de26fbbb9415aef2f1af3e2ddfc8fb	564	33	The question at the page foot leaves an actual board to try in the facing picture.	that exact finish with whole answers alone?
+80e1f3b299de26fbbb9415aef2f1af3e2ddfc8fb	565	1	The running section name sits clear of the two headings on the strips.	I.4 What a machine can do that a penny can’t   565
+80e1f3b299de26fbbb9415aef2f1af3e2ddfc8fb	565	2	The column names identify which route keeps its answers whole.	WITH THE MIX                                     P E N N I E S O N LY
+80e1f3b299de26fbbb9415aef2f1af3e2ddfc8fb	565	3	I traced both sets of square labels from the input through the common target four.	0    1    2   3    4                              0    1      2     3   4
+80e1f3b299de26fbbb9415aef2f1af3e2ddfc8fb	565	4	The two start labels now sit beside identical occupied twos and threes.	start                                               start
+80e1f3b299de26fbbb9415aef2f1af3e2ddfc8fb	565	5	The first change puts a tie on the left while the right puts its spare on one.	4 mixed in with 2                                   1 on
+80e1f3b299de26fbbb9415aef2f1af3e2ddfc8fb	565	6	The second change on the right lifts two with the newly occupied one for support.	1 on                                                2 off, beside 1
+80e1f3b299de26fbbb9415aef2f1af3e2ddfc8fb	565	7	The left conclusion is correctly aligned with its fourth strip; the right trip continues.	2 out: 4 whole                                      backward: 1 off
+80e1f3b299de26fbbb9415aef2f1af3e2ddfc8fb	565	8	Only the right needs a later placement of four beside the three that stayed there.	4 on, beside 3
+80e1f3b299de26fbbb9415aef2f1af3e2ddfc8fb	565	9	The last right placement on one produces the same occupied squares as the left finish.	forward again: 1 on
+80e1f3b299de26fbbb9415aef2f1af3e2ddfc8fb	565	10	The caption gives the row assignments and a top-to-bottom reading direction.	Start both columns with 2 in A, 3 in B and C blank. Read each column from top to bottom. The tied halves
+80e1f3b299de26fbbb9415aef2f1af3e2ddfc8fb	565	11	At the bottom of each route, four is in A, three in B and one in C.	are the two bits in A. In the last strip of either column, A holds 4, B holds 3 and C holds 1.
+80e1f3b299de26fbbb9415aef2f1af3e2ddfc8fb	565	12	Using C as support permits A to be cleared in the replacement.	Try the right column from the same start. Put 1 in C and use it to lift 2 from A.
+80e1f3b299de26fbbb9415aef2f1af3e2ddfc8fb	565	13	Undoing the placement on one uses the still available input.	Now undo the placement on 1. You’re back where you were before the mix, with one
+80e1f3b299de26fbbb9415aef2f1af3e2ddfc8fb	565	14	Restored three in B can put four into A while A is blank.	handy difference: A is blank. Use the 3 in B to put 4 straight into A, then put 1 back
+80e1f3b299de26fbbb9415aef2f1af3e2ddfc8fb	565	15	Putting one back in C also restores the row the reader might have treated as scratch.	in C. Both trips leave the very same answer in each named row. Count the moves
+80e1f3b299de26fbbb9415aef2f1af3e2ddfc8fb	565	16	I counted changes between boards, excluding the duplicated start in each column.	below the starting boards: three on the left, five on the right. We’re comparing
+80e1f3b299de26fbbb9415aef2f1af3e2ddfc8fb	565	17	Different move counts do not alter agreement at the two named finishes.	where you can get, so a longer trip is allowed.
+80e1f3b299de26fbbb9415aef2f1af3e2ddfc8fb	565	18	Underlining the first offending move identifies a finite prefix to replace.	Here’s how to do that with any finite run. Underline the first move that takes a
+80e1f3b299de26fbbb9415aef2f1af3e2ddfc8fb	565	19	Looking back only as far as the last blank fixes which bit is the first occupant.	bit out of a mixture. Every earlier change to that row since it last became occupied
+80e1f3b299de26fbbb9415aef2f1af3e2ddfc8fb	565	20	The two cases classify that one canceled bit, not every mixture in the program.	was either the original placement or a mix in. Which bit did the underlined move
+80e1f3b299de26fbbb9415aef2f1af3e2ddfc8fb	565	21	The short question completes immediately before the two italic answers.	take out?
+80e1f3b299de26fbbb9415aef2f1af3e2ddfc8fb	565	22	If a later-added bit is removed its addition can be crossed out along with its removal.	It took out a bit that had been mixed in. Cross out the move that added that bit
+80e1f3b299de26fbbb9415aef2f1af3e2ddfc8fb	565	23	Between those endpoints the original occupant stays in the row.	and the underlined move that removed it. Between them the old row always held
+80e1f3b299de26fbbb9415aef2f1af3e2ddfc8fb	565	24	The absence of any read from that mixture justifies changing its intermediate value.	the original bit as well. Nobody needed the mixed row as a source. Any other bit
+80e1f3b299de26fbbb9415aef2f1af3e2ddfc8fb	565	25	Other additions still encounter the original bit and end with the correct old value.	added to it in that interval still goes in beside the original bit. Once you pass the
+80e1f3b299de26fbbb9415aef2f1af3e2ddfc8fb	565	26	After the second omitted flip even this row agrees with its original history again.	two crossed-out moves, every row reads exactly as before.
+80e1f3b299de26fbbb9415aef2f1af3e2ddfc8fb	565	27	When the original bit is removed we name the first arriving companion as well.	It took out the original bit. Call that bit a, and call the first bit mixed in with it b.
+80e1f3b299de26fbbb9415aef2f1af3e2ddfc8fb	565	28	Two and four return the reader to the already played specific case.	In the drawing these were 2 and 4. Keep the run up to the moment just before b
+80e1f3b299de26fbbb9415aef2f1af3e2ddfc8fb	565	29	Marking strictly between keeps both special endpoint operations off the temporary list.	went in. Write down the moves strictly between that mix and the underlined removal
+80e1f3b299de26fbbb9415aef2f1af3e2ddfc8fb	565	30	One written list marks the scope of all three replacement trips.	of a. We’ll use that little list three times.
+80e1f3b299de26fbbb9415aef2f1af3e2ddfc8fb	565	31	The first trip replays only the ordinary moves and omits the initial addition of b.	First, follow only the ordinary placements and lifts on the list. Skip the mix of b
+80e1f3b299de26fbbb9415aef2f1af3e2ddfc8fb	565	32	Skipping the mixes preserves every source needed by the retained instructions.	and all the other mixes. Any row that supplied a whole answer in the old interval
+80e1f3b299de26fbbb9415aef2f1af3e2ddfc8fb	565	33	The support could never have emerged from a mixture before this first cancellation.	still supplies it: a row that acquired a mixture couldn’t have gone back to a single
+80e1f3b299de26fbbb9415aef2f1af3e2ddfc8fb	565	34	Our target still has only a, so it is now eligible for an ordinary lift.	bit before the first taking out. Our chosen row has sat there holding a alone. At the
+80e1f3b299de26fbbb9415aef2f1af3e2ddfc8fb	565	35	At this tick the original run already supplied the predecessor of a.	end of the list the support for canceling a is ready, since it was ready in the original
+80e1f3b299de26fbbb9415aef2f1af3e2ddfc8fb	565	36	When a is one, the printed text correctly dispenses with an additional occupied row.	run at the underlined move. Lift a as an ordinary single bit. For a = 1 the input
+80e1f3b299de26fbbb9415aef2f1af3e2ddfc8fb	565	37	The permanent input closes that boundary case before the page turn.	itself supplies the support.
+80e1f3b299de26fbbb9415aef2f1af3e2ddfc8fb	566	1	The new page resumes with the second trip and the same intervening list.	566   I Working out the strip, the tree and the registers
+80e1f3b299de26fbbb9415aef2f1af3e2ddfc8fb	566	2	Reversing the ordinary subsequence puts its instructions in the needed order.	Second, undo those ordinary placements and lifts in reverse order. None of them
+80e1f3b299de26fbbb9415aef2f1af3e2ddfc8fb	566	3	Those writes go to other rows since the chosen one stayed mixed in the old run.	wrote to our chosen row, which was mixed throughout the old interval. None needed
+80e1f3b299de26fbbb9415aef2f1af3e2ddfc8fb	566	4	No source for a kept step comes from the row that now stands blank.	it as a source either. So they still run backward with that row blank. Everything else
+80e1f3b299de26fbbb9415aef2f1af3e2ddfc8fb	566	5	The other rows return to the instant when b's original gate was open.	is back where it was just before b went in. The support for b is there again, or it’s
+80e1f3b299de26fbbb9415aef2f1af3e2ddfc8fb	566	6	The input also handles b equal to one when we place it into the blank row.	the input if b = 1. Put b into the blank row.
+80e1f3b299de26fbbb9415aef2f1af3e2ddfc8fb	566	7	The third trip restores the mixes that were omitted in the first trip.	Third, replay the whole intervening list, mixes and all. The other rows follow
+80e1f3b299de26fbbb9415aef2f1af3e2ddfc8fb	566	8	The named row carries just b where the old state had both a and b.	their old histories. Our row started this replay with b instead of a mixed with b.
+80e1f3b299de26fbbb9415aef2f1af3e2ddfc8fb	566	9	Toggling either already present bit in that interval would contradict the chosen first cancellation.	Every bit subsequently added to it is different from a and b, since the underlined
+80e1f3b299de26fbbb9415aef2f1af3e2ddfc8fb	566	10	No instruction in that interval can demand the old mixed word as a whole source.	move was the first taking out. No old instruction reads its mixture as a whole answer.
+80e1f3b299de26fbbb9415aef2f1af3e2ddfc8fb	566	11	The state obtained already includes the effect of removing a.	At the end it holds exactly what the underlined cancellation would have left. Skip
+80e1f3b299de26fbbb9415aef2f1af3e2ddfc8fb	566	12	Skipping the underlined step now allows the original suffix to resume exactly.	that cancellation and carry on with the original ending.
+80e1f3b299de26fbbb9415aef2f1af3e2ddfc8fb	566	13	Each replacement removes one offending step and introduces none in its substitute.	In both cases we have removed one taking out and introduced none. The new
+80e1f3b299de26fbbb9415aef2f1af3e2ddfc8fb	566	14	Counting those steps instead of ticks makes a longer substitute harmless.	run can be longer, but the number of underlined moves still to fix has gone down by
+80e1f3b299de26fbbb9415aef2f1af3e2ddfc8fb	566	15	A finite count decreasing by one ends and still leaves matching final rows.	one. Repeat until there are none left. The result agrees with the original in every
+80e1f3b299de26fbbb9415aef2f1af3e2ddfc8fb	566	16	The second simplification is the earlier omission of mix-ins after all cancellations have gone.	row. Now skip the mixing-in moves as we did at the start. Every answer the original
+80e1f3b299de26fbbb9415aef2f1af3e2ddfc8fb	566	17	The resulting strip contains the observed answer at the finish of any selected prefix.	run held whole at its finish is on the resulting penny strip. You can stop any run on
+80e1f3b299de26fbbb9415aef2f1af3e2ddfc8fb	566	18	Choosing the observation tick as a finish gives a bound throughout play.	the tick you’re interested in and call that its finish. So the farthest whole answer
+80e1f3b299de26fbbb9415aef2f1af3e2ddfc8fb	566	19	The penny construction attains the stated power-of-two limit.	with zero marks is exactly 2S − 1: the pennies get there, and this machine can’t get
+80e1f3b299de26fbbb9415aef2f1af3e2ddfc8fb	566	20	The closing words finish the impossibility of farther travel before changing the rules.	beyond them.
+80e1f3b299de26fbbb9415aef2f1af3e2ddfc8fb	566	21	The ten-step marked play supplies an actual reverse instruction to test.	Where would a wipe spoil that argument? Look at the ten-move play that reached
+80e1f3b299de26fbbb9415aef2f1af3e2ddfc8fb	566	22	The wipe comes strictly between the two flips we needed to rearrange.	5. Between mixing 4 into the row with 2 and taking 2 out again, it wiped the row
+80e1f3b299de26fbbb9415aef2f1af3e2ddfc8fb	566	23	Starting from the blank row I cannot identify its old contents using that instruction.	with 3. Try to read that instruction backward from a blank row. Which word goes
+80e1f3b299de26fbbb9415aef2f1af3e2ddfc8fb	566	24	Comparing to the reversible route in the figure locates the failed hypothesis.	back? The wipe doesn’t tell you. The right-hand route in the new drawing works
+80e1f3b299de26fbbb9415aef2f1af3e2ddfc8fb	566	25	Each of the retained moves there has a known inverse with an available source.	because each move it undoes can be undone from the rows and the same instruction.
+80e1f3b299de26fbbb9415aef2f1af3e2ddfc8fb	566	26	The four hundred checks are sample runs across two through six rows.	I tried the rewriting on four hundred sample runs with two to six rows. A separate
+80e1f3b299de26fbbb9415aef2f1af3e2ddfc8fb	566	27	The referee checks the support through the trace before comparing final contents.	checker followed each rewritten move, checked its support and compared the rows
+80e1f3b299de26fbbb9415aef2f1af3e2ddfc8fb	566	28	Named positions in this comparison matter, just as they did in the diagram.	at the finish, A with A, B with B. I also searched the reachable settings with taking
+80e1f3b299de26fbbb9415aef2f1af3e2ddfc8fb	566	29	For the exhaustive counts the text now declares the equivalence under row permutations.	out allowed and then forbidden. For this count, swapping two entire rows counts as
+80e1f3b299de26fbbb9415aef2f1af3e2ddfc8fb	566	30	Fifteen counts two-row settings under that counting convention.	the same setting. The two searches gave the same sets: 15 settings with two rows,
+80e1f3b299de26fbbb9415aef2f1af3e2ddfc8fb	566	31	The three- and four-row counts finish the same comparison of sets in the two searches.	1,620 with three, and 7,058,242 with four.
+80e1f3b299de26fbbb9415aef2f1af3e2ddfc8fb	566	32	An interim upper estimate gives a reason to keep the marked example nearby.	We can already put a ceiling on plays with wipes, though the three-row example
+80e1f3b299de26fbbb9415aef2f1af3e2ddfc8fb	566	33	Before the first wipe the preceding no-mark theorem is applicable.	will show how much room it leaves. Before the first wipe no whole answer lies past
+80e1f3b299de26fbbb9415aef2f1af3e2ddfc8fb	566	34	A mixed coordinate can occur one label later than a whole answer.	2S − 1. Even inside a mixture, no bit past 2S can have gone on: to put it there would
+80e1f3b299de26fbbb9415aef2f1af3e2ddfc8fb	566	35	The predecessor gate prevents anything farther being added; a wipe cannot create it.	have needed a whole predecessor past the free limit. A wipe can only clear a row.
+80e1f3b299de26fbbb9415aef2f1af3e2ddfc8fb	566	36	The cutoff line now exists on a copy of the rows the reader can draw.	Draw a line after bit 2S in every row. From the first wipe onward, copy only the
+80e1f3b299de26fbbb9415aef2f1af3e2ddfc8fb	566	37	Naming the first copied bit one specifies the relabeling and the blank start.	bits to the right of that line. Your copy starts entirely blank. Call its first bit 1. A
+80e1f3b299de26fbbb9415aef2f1af3e2ddfc8fb	566	38	Changes to the dropped low bits do not change what the copy shows.	move on the discarded side does nothing to the copy. A move on its first bit is now
+80e1f3b299de26fbbb9415aef2f1af3e2ddfc8fb	566	39	The first surviving query has the input gate of the relabeled game.	allowed from the input. Farther right a whole predecessor on the real machine is
+80e1f3b299de26fbbb9415aef2f1af3e2ddfc8fb	566	40	Higher gates retain their distinct supporting row even after projection.	still a whole predecessor on the copy, in its same separate row. Copy the later wipes
+80e1f3b299de26fbbb9415aef2f1af3e2ddfc8fb	566	41	Omitting ineffectual wipes can only reduce the number of marks carried over the turn.	too, skipping any that do nothing. You’ve built a legal run from blank with at most
+80e1f3b299de26fbbb9415aef2f1af3e2ddfc8fb	567	1	The running title leaves the end of the copied-run argument readable at the top.	I.4 What a machine can do that a penny can’t   567
+80e1f3b299de26fbbb9415aef2f1af3e2ddfc8fb	567	2	Spending the original first mark leaves at most M minus one subsequent charges.	M − 1 marks left. Every whole answer beyond the line in the original appears on
+80e1f3b299de26fbbb9415aef2f1af3e2ddfc8fb	567	3	Subtracting the cut width gives the new label for a surviving whole answer.	the copy with its label reduced by 2S .
+80e1f3b299de26fbbb9415aef2f1af3e2ddfc8fb	567	4	The known free ceiling starts the induction and one cutoff width bounds each increase.	With no marks the ceiling was 2S − 1. The copying argument adds at most 2S to
+80e1f3b299de26fbbb9415aef2f1af3e2ddfc8fb	567	5	The resulting expression has the same units of square number for every budget.	that ceiling per mark, so M marks give a ceiling of ( M + 1)2S − 1. Try three rows
+80e1f3b299de26fbbb9415aef2f1af3e2ddfc8fb	567	6	A stock of three gives fifteen while the known construction hits eleven.	and one mark: that says at most 15. Our play got to 11. What’s going on in those
+80e1f3b299de26fbbb9415aef2f1af3e2ddfc8fb	567	7	There are indeed four squares to investigate beyond eleven and through fifteen.	four squares in between?

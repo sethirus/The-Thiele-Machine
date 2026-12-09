@@ -4116,17 +4116,37 @@ which are $|B|$ in number and lie in $B$.
 \end{proof}
 
 \begin{remark}[The book's machine]\label{spec:mixing-book}
-The book argues Theorem~\ref{spec:mixing-wall} for the machine that never adds one register into another:
-each query adds $h_k$ into one register while another register holds $h_{k-1}$ alone. There the registers
-themselves serve as the table, a register's penny being the answer that entered it when it was zero, and
-the argument is the one above with the turn left out: for a leave of a penny $k$ whose first rider is $b$,
-play $\Pi_0\cdot\Pi_1^-\cdot\mathrm{remove}\ k\cdot(\Pi_1^-)^{-1}\cdot\mathrm{place}\ b$ and then the moves of
-$\Pi_1$ unchanged. Every play of that machine is a play of the mixing game, so the theorem covers it.
-\texttt{monograph/checks/ch22\_mixwall.py} searches that machine to the end with and without leaves for $S=2$
-and $3$ and runs the book's rewriting on random plays for $S\le6$; \texttt{ch22\_mixwall\_boards.py} does the
-same for the mixing game, where it also finds a strip configuration under every board, and
-\texttt{ch22\_mixwall\_search.cpp} covers $S=4$. A search bounded at answer $n$ loses nothing below $n$:
-clearing the coordinates above $n$ carries plays to plays.
+Consider the restricted model with named registers and independent answer labels. The only updates
+are queries: flip $e_1$ into any row, or flip $e_k$ into a row distinct from a source holding
+$e_{k-1}$ alone. There are no wipes or row additions in this paragraph. Every finite run from blank
+has another run from blank with the same final value in \emph{each named register}, in which no
+query cancels a bit out of a mixture. A query taking a singleton to zero remains permitted.
+
+To see this, take the first cancellation from a mixture and call the bit removed $a$.
+If $a$ was not the first occupant of this row since its last blank, omit its addition and removal.
+Between them the first occupant persisted, the row supplied no gate, and any later addition to it
+stays an addition. If $a$ was the first occupant, let $b$ be the first bit added beside it. Keep
+the prefix up to that addition. Write $T$ for the moves strictly between the addition of $b$ and
+the removal of $a$, and $P$ for the subsequence of $T$ placing or removing singletons. Execute
+$P$ without first adding $b$. Each original whole source is still whole: once mixed, no row could
+become a singleton within this interval. The ordinary destinations of $P$ likewise retain their
+old values. Now remove the singleton $a$ using its original gate, and undo $P$ in reverse order.
+These moves neither read nor wrote the distinguished row in the original interval. The other rows
+are restored and the distinguished row is blank. Place $b$ using its original gate and execute all
+of $T$. The other rows follow the old run while the distinguished row lacks exactly $a$. Every
+addition to that row remains an addition. The input supplies the gate if $a=1$ or $b=1$.
+The result is the old state after the cancellation, so its suffix can be kept verbatim.
+Each replacement decreases the number of mixture cancellations by one.
+
+Omit the remaining mix-ins from a cancellation-free run. The singleton moves remain legal by the
+same gate argument, and give each nonempty row its first occupant as a penny. On the strip place
+a penny at the first copy of a label and remove it at the last. Dropping intermediate copy changes
+preserves the occupied squares and the required supports. Thus every whole answer in the original
+final state is present on a legal strip of at most $S$ pennies. Applying this to every prefix proves
+the zero-mark reach bound. The stronger model allowing row addition is covered by
+Theorem~\ref{spec:mixing-wall}. For a search bounded at coordinate $n$, projecting onto coordinates
+$1,\dots,n$ preserves lower queries and drops higher ones, so every lower whole answer of the
+original run stays whole on its projection.
 \end{remark}
 
 \input{mixing_penny_table.tex}

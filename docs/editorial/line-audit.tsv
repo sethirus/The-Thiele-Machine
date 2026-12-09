@@ -15452,91 +15452,91 @@ page	line	decision	reading	revision	original
 463	18	retain	The first test of that claim concerns the case with no erasures allowed.		one that matters. With nothing thrown away, mixing leaves the farthest reachable
 463	19	retain	A bound on farthest whole answer says nothing by itself about time taken.		square where it was. Keep a separate eye on the clock. A faster route to that square
 463	20	retain	Different clock totals are compatible with identical reach and price.		is still possible.
-463	21	pending			Here is the machine exactly. It has S registers, blank at the start. A step adds the
-463	22	pending			answer to square k into one register, and it may do that while some other register
-463	23	pending			holds the answer to k − 1 and nothing else, or at any time if k is 1. Adding an answer
-463	24	pending			into a register that already has it takes it out. Nothing is thrown away. Sort the steps
-463	25	pending			by what the register held before. If it was blank, the answer goes on whole, and I’ll
-463	26	pending			call it that register’s penny for as long as the register isn’t blank again. If it held that
-463	27	pending			answer and nothing else, the penny comes off. Those two are the game. If it held
-463	28	pending			other things and not this answer, the answer is mixed in. If it held this answer along
-463	29	pending			with other things, the answer is taken out. The game has neither of those.
-463	30	pending			Mixing in gets you nothing by itself. Take a play with no taking out in it. A
-463	31	pending			register that isn’t blank holds its penny and, on top of it, whatever has been mixed
-463	32	pending			in since, and none of that ever leaves. A step can only be taken from a register that
-463	33	pending			holds one answer and nothing else, so it’s taken from a penny with nothing mixed
-463	34	pending			in. A penny comes off only when it’s alone. So strike every mixing in out of the
-463	35	pending			play. Each step that’s left still has what it needed, and what’s left is a play of the
-463	36	pending			penny game, with the same penny in the same register at every moment. If two
-463	37	pending			registers have the same penny, that’s one penny on the strip and a register wasted.
-463	38	pending			Any answer the machine holds whole is one of those pennies. So a play with no
-463	39	pending			taking out gets no further than the game.
-463	40	pending			Taking out is the move that looks like something for nothing. A register holds a
-463	41	pending			with b mixed in. Take a out and it holds b, and no penny was ever put on b. That’s
-464	1	pending			464   I Working out the strip, the tree and the registers
-464	2	pending			how 4 came to stand alone in the play above. But whatever a play with taking out
-464	3	pending			in it ends on, a play without any ends on too. Find the first taking out in the play,
-464	4	pending			and do without it like this.
-464	5	pending			If the answer taken out was one that had been mixed in, strike out both steps,
-464	6	pending			the mixing in and the taking out. Nothing between them leaned on that answer.
-464	7	pending			While it was there its register held more than one thing, so no step was taken from
-464	8	pending			that register, and every other step into that register was a mixing in and still is.
-464	9	pending			If the answer taken out was the register’s penny, call it a, and call b the first
-464	10	pending			answer mixed into that register after a went on. From the moment b went in, the
-464	11	pending			register held more than one thing, so no step was taken from it. Play it again like
-464	12	pending			this. Up to the moment before b went in, the same. From there make only the on
-464	13	pending			and off steps of the old play, with every mixing in struck out, which is legal for the
-464	14	pending			reason just given. None of them is a step into our register, so at the end it holds
-464	15	pending			a and nothing else. The answer before a is whole in some other register, because
-464	16	pending			it was whole there when a was taken out. So take a off, the way the game takes a
-464	17	pending			penny off. Now make those on and off steps again in the opposite order. Each one
-464	18	pending			undoes itself, so the registers go back to what they held before b went in, except
-464	19	pending			that ours is blank. That works because nothing was thrown away, and because none
-464	20	pending			of those steps was taken from our register. The answer before b is whole again, as it
-464	21	pending			was when b went in. Put b on the blank register. Then make every step of the old
-464	22	pending			play from there on, just as it was made, mixing in and all. Each is legal as it was
-464	23	pending			before, since the one difference is that our register holds b where it used to hold a
-464	24	pending			and b. At the end it holds what it held in the old play once a was taken out, and
-464	25	pending			every other register holds what it held. No answer was taken out of anything.
-464	26	pending			WITH THE MIX                                        P E N N I E S O N LY
-464	27	pending			0    1    2    3   4                               0     1      2     3   4
-464	28	pending			4 mixed in with 2                                    before 4 got on
-464	29	pending			1 on                                                 1 on, mixing struck out
-464	30	pending			2 out: 4 whole                                       2 off, beside 1
-464	31	pending			backward: 1 off
-464	32	pending			4 on, beside 3
-464	33	pending			forward again: 1 on
-464	34	pending			Doing without the taking out, with three registers. On the left a register holds 2 and 4 mixed; a penny goes
-464	35	pending			on 1 and the 2 is taken out of the mix, which leaves 4 whole though no penny was ever put on it. On the
-464	36	pending			right pennies alone come to the same board: the same moves with the mixing struck out, then 2 off, then
-464	37	pending			those moves backward, then 4 on beside 3, then the moves forward again.
-465	1	pending			I.4 What a machine can do that a penny can’t   465
-465	2	pending			So the first taking out can be done without, and then the next, and any play that
-465	3	pending			throws nothing away turns into a play with no taking out that leaves the same thing
-465	4	pending			in every register. That’s a penny play with mixing laid over it. With nothing thrown
-465	5	pending			away, a machine that mixes holds no answer whole that pennies couldn’t hold, and
-465	6	pending			its wall is Bennett’s, 2S − 1, for every S.
-465	7	pending			Look at where that argument would break. It ran a stretch of the play backward.
-465	8	pending			Put a mark in that stretch and it won’t run backward, and that is exactly where
-465	9	pending			mixing found its extra mark: the play above mixed 4 in with 2, threw the 3 away,
-465	10	pending			and only then took the 2 out. A mark is what stops you going back. I had a computer
-465	11	pending			check the argument. It played this machine to the end with taking out allowed and
-465	12	pending			with taking out forbidden, for two, three and four registers, and the same settings
-465	13	pending			of the registers came up either way: fifteen of them, 1,620, and 7,058,242. And it
-465	14	pending			took four hundred plays made at random, with up to six registers, rewrote each by
-465	15	pending			the recipe above, and had a referee that knows nothing but the machine’s rule pass
-465	16	pending			every step.
-465	17	pending			The second thing is a wall with marks. It isn’t the wall the search found, but it is
-465	18	pending			a wall, and it takes one paragraph. Before the first mark nothing in any register is
-465	19	pending			past 2S . Nothing whole is past 2S − 1, by the argument just made, and an answer
-465	20	pending			goes into a register only while the one before it is whole. Now take the first mark,
-465	21	pending			and from then on strike every answer up to 2S out of every register. What’s left is a
-465	22	pending			play of the same machine. An answer past 2S still goes in only while the one before
-465	23	pending			it is whole, except the first one past 2S , which now needs nothing, and that only
-465	24	pending			makes things easier. It starts from blank registers, because nothing past 2S had gone
-465	25	pending			in yet. And it has one mark fewer. So whatever M − 1 marks reach from nothing,
-465	26	pending			M marks reach at most 2S squares beyond, and with M marks no answer is whole
-465	27	pending			past ( M + 1) · 2S − 1.
+463	21	revise	Here is the machine exactly sounds as if the whole-register addition from the preceding search is still allowed.	Set aside both that addition and wipes for this proof.	Here is the machine exactly. It has S registers, blank at the start. A step adds the
+463	22	retain	A query must have a separate destination so it can be undone with the same source.		answer to square k into one register, and it may do that while some other register
+463	23	retain	Answer one is available from the input whatever the other rows contain.		holds the answer to k − 1 and nothing else, or at any time if k is 1. Adding an answer
+463	24	revise	Taking it out in the ordinary sense includes two different move types here.	Reserve taking out for cancellation from a mixture; flipping a singleton to blank is a lift.	into a register that already has it takes it out. Nothing is thrown away. Sort the steps
+463	25	retain	The blank destination receives a whole labeled answer.		by what the register held before. If it was blank, the answer goes on whole, and I’ll
+463	26	revise	Its first bit gives the row a penny label while that original bit stays there.	Make the duration of the label explicit when the first bit itself is canceled.	call it that register’s penny for as long as the register isn’t blank again. If it held that
+463	27	retain	Turning off the only bit can be followed with an ordinary penny on the strip.		answer and nothing else, the penny comes off. Those two are the game. If it held
+463	28	retain	A new bit added beside the first gives a mixture without clearing the first.		other things and not this answer, the answer is mixed in. If it held this answer along
+463	29	retain	Canceling one of a pair is the extra move this proof will try to eliminate.		with other things, the answer is taken out. The game has neither of those.
+463	30	retain	The no-taking-out case still allows ordinary supported lifts.		Mixing in gets you nothing by itself. Take a play with no taking out in it. A
+463	31	retain	Once mixed a row can accumulate other bits but can't become whole again under these restrictions.		register that isn’t blank holds its penny and, on top of it, whatever has been mixed
+463	32	retain	A whole predecessor is needed for steps other than the permanently available first answer.		in since, and none of that ever leaves. A step can only be taken from a register that
+463	33	retain	Consequently a mixed row is never required as the source of a query.		holds one answer and nothing else, so it’s taken from a penny with nothing mixed
+463	34	retain	The nonmixed on/off moves may be replayed with all intermediate mix-ins skipped.		in. A penny comes off only when it’s alone. So strike every mixing in out of the
+463	35	revise	The destinations as well as the source gates must permit these replayed moves.	Explain why an ordinary move still has a blank destination or its original singleton.	play. Each step that’s left still has what it needed, and what’s left is a play of the
+463	36	revise	Duplicate penny labels need an actual projection onto an ordinary strip.	Occupy the square at the first arrival and keep it there until the last copy leaves.	penny game, with the same penny in the same register at every moment. If two
+463	37	retain	A second row being used for an occupied square need not consume a physical penny on that square.		registers have the same penny, that’s one penny on the strip and a register wasted.
+463	38	retain	A whole answer at the end of the written play is still present after skipping the mix-ins.		Any answer the machine holds whole is one of those pennies. So a play with no
+463	39	retain	This bounds this restricted class of runs before the harder case begins.		taking out gets no further than the game.
+463	40	revise	An a/b mixture is easier to inspect using the two known words from the previous drawing.	Start from the actual three named registers in the new figure.	Taking out is the move that looks like something for nothing. A register holds a
+463	41	retain	The single remaining bit was never placed whole, which is what makes cancellation look powerful.		with b mixed in. Take a out and it holds b, and no penny was ever put on b. That’s
+464	1	retain	The running appendix title carries the cancellation question into the drawing example.		464   I Working out the strip, the tree and the registers
+464	2	revise	The preceding two-register example contains a wipe, while the proof about to start forbids wipes.	Build the no-wipe three-register start from blank before comparing the two routes.	how 4 came to stand alone in the play above. But whatever a play with taking out
+464	3	retain	The replacement must agree with the original in each named row, including the other rows.		in it ends on, a play without any ends on too. Find the first taking out in the play,
+464	4	retain	Choosing the first cancellation means there are no earlier cancellations hidden inside the segment to be replayed.		and do without it like this.
+464	5	retain	When the removed bit was added later the two flips cancel each other.		If the answer taken out was one that had been mixed in, strike out both steps,
+464	6	retain	The original bit stayed present until the later-added bit was removed.		the mixing in and the taking out. Nothing between them leaned on that answer.
+464	7	retain	No earlier instruction could require the mixed destination as its whole source.		While it was there its register held more than one thing, so no step was taken from
+464	8	retain	The other additions remain additions when the canceled pair is skipped.		that register, and every other step into that register was a mixing in and still is.
+464	9	retain	When the removed bit was the first occupant the easy two-flip deletion no longer works.		If the answer taken out was the register’s penny, call it a, and call b the first
+464	10	retain	Choosing the first bit mixed in fixes the starting point to which the replay needs to return.		answer mixed into that register after a went on. From the moment b went in, the
+464	11	retain	From that mix onward every old source lies outside the mixed row, except for the independent input.		register held more than one thing, so no step was taken from it. Play it again like
+464	12	retain	Up to the moment before b went in the replacement follows the original exactly.		this. Up to the moment before b went in, the same. From there make only the on
+464	13	revise	The reader needs to know which moves lie within the interval and which are the endpoints.	Write down only the moves strictly between the first mix and the underlined cancellation.	and off steps of the old play, with every mixing in struck out, which is legal for the
+464	14	retain	After ordinary moves alone the target row holds just its original bit.		reason just given. None of them is a step into our register, so at the end it holds
+464	15	revise	The predecessor for a must be supplied even if a is one.	Identify the input exception as well as the separate whole source.	a and nothing else. The answer before a is whole in some other register, because
+464	16	retain	The replacement can now lift a by a supported ordinary move.		it was whole there when a was taken out. So take a off, the way the game takes a
+464	17	revise	Reversing only the ordinary moves is the middle trip in the construction.	Use the three numbered passes over one written list.	penny off. Now make those on and off steps again in the opposite order. Each one
+464	18	retain	The other rows return exactly to their values immediately before b was added.		undoes itself, so the registers go back to what they held before b went in, except
+464	19	retain	Leaving the target blank during the reverse trip is legal because the kept moves neither read nor wrote it.		that ours is blank. That works because nothing was thrown away, and because none
+464	20	revise	The source for b has been restored but b can also equal one.	Give the corresponding input exception when b is placed.	of those steps was taken from our register. The answer before b is whole again, as it
+464	21	retain	Putting b on the blank row is a placement that replaces the first mixing-in operation.		was when b went in. Put b on the blank register. Then make every step of the old
+464	22	revise	Replay every intervening move rather than accidentally replaying the mix of b or the removal at the end.	Specify that the full list excludes both endpoints.	play from there on, just as it was made, mixing in and all. Each is legal as it was
+464	23	retain	Only the designated row differs during this last replay; it lacks a throughout.		before, since the one difference is that our register holds b where it used to hold a
+464	24	retain	The final replay agrees exactly with what that row held after the original cancellation.		and b. At the end it holds what it held in the old play once a was taken out, and
+464	25	revise	No answer was taken out of anything means no cancellation from a mixture in the replacement segment.	Allow ordinary supported lifts and leave the remainder of the old run intact.	every other register holds what it held. No answer was taken out of anything.
+464	26	retain	The two diagram headings distinguish the rules used by each column.		WITH THE MIX                                        P E N N I E S O N LY
+464	27	revise	The square numbers correspond in the two columns but the top boards shown are at different times.	Draw the same starting position as the first board in both columns.	0    1    2    3   4                               0     1      2     3   4
+464	28	revise	The old first row has the tie already present, while the other has not yet mixed.	Show the act that first tied 2 and 4 on a row after the shared start.	4 mixed in with 2                                    before 4 got on
+464	29	retain	The input is available for putting on 1 in either trial.		1 on                                                 1 on, mixing struck out
+464	30	revise	The red left conclusion and black right intermediate move are on different clocks.	Ask the reader to read each column down and compare their ends.	2 out: 4 whole                                       2 off, beside 1
+464	31	retain	On the right the move called backward removes 1 with the input again supplying the support.		backward: 1 off
+464	32	retain	The newly blank destination receives 4 because 3 is still whole.		4 on, beside 3
+464	33	retain	Putting 1 back in the third row finishes at the same three contents.		forward again: 1 on
+464	34	revise	The original caption gives a configuration but does not assign words to all three named rows.	Give A, B and C at the start so equality can be checked register by register.	Doing without the taking out, with three registers. On the left a register holds 2 and 4 mixed; a penny goes
+464	35	retain	Four appearing whole on the left is the very cancellation that the right play eliminates.		on 1 and the 2 is taken out of the mix, which leaves 4 whole though no penny was ever put on it. On the
+464	36	revise	Same board might mean equal up to a row swap, weaker than what the construction proves.	Identify the final word in each of the three named rows.	right pennies alone come to the same board: the same moves with the mixing struck out, then 2 off, then
+464	37	revise	The three trips through the move list occur over differing numbers of ticks.	Count three changes on one side and five on the other below their matched starts.	those moves backward, then 4 on beside 3, then the moves forward again.
+465	1	retain	The running section title resumes the unmarked-register proof after the drawing.		I.4 What a machine can do that a penny can’t   465
+465	2	revise	Fixing the first taking out then the next needs a reason it terminates even with a longer replacement.	Count cancellations still to eliminate rather than total moves.	So the first taking out can be done without, and then the next, and any play that
+465	3	retain	Named registers remain equal at the end of each replacement so the old suffix is legal.		throws nothing away turns into a play with no taking out that leaves the same thing
+465	4	retain	Omitting the harmless mixes gives a penny play preserving the whole answers of interest.		in every register. That’s a penny play with mixing laid over it. With nothing thrown
+465	5	revise	To infer a bound at any time rather than only at the last tick, stop the original run at the chosen observation.	State that a finite prefix can be used as the run.	away, a machine that mixes holds no answer whole that pennies couldn’t hold, and
+465	6	retain	The free wall is attained by ordinary penny moves as well as bounding the whole answers from above.		its wall is Bennett’s, 2S − 1, for every S.
+465	7	retain	Retracing the interval is indispensable when canceling the original bit in a mixture.		Look at where that argument would break. It ran a stretch of the play backward.
+465	8	retain	A wipe is many-to-one, so a blank destination does not prescribe its own former word.		Put a mark in that stretch and it won’t run backward, and that is exactly where
+465	9	retain	The earlier ten-move route genuinely has a wipe between the mix and the cancellation.		mixing found its extra mark: the play above mixed 4 in with 2, threw the 3 away,
+465	10	revise	The claim about going back needs the reader to attempt the reverse operation on the blank row.	Ask which old word to restore from the wipe instruction.	and only then took the 2 out. A mark is what stops you going back. I had a computer
+465	11	retain	A reachable-settings search and a check of a specific rewritten trace establish different facts.		check the argument. It played this machine to the end with taking out allowed and
+465	12	revise	The enumeration identifies states modulo reordering register rows, whereas the replay checks named rows.	State how swapped rows are counted before reporting the three cardinalities.	with taking out forbidden, for two, three and four registers, and the same settings
+465	13	retain	Fifteen, 1620 and 7058242 count unordered settings at the respective register budgets.		of the registers came up either way: fifteen of them, 1,620, and 7,058,242. And it
+465	14	retain	Four hundred trials were sampled across the stated stock sizes.		took four hundred plays made at random, with up to six registers, rewrote each by
+465	15	retain	The independent referee checks predecessor gates and final row contents, not only the final square.		the recipe above, and had a referee that knows nothing but the machine’s rule pass
+465	16	retain	Every intermediate move of those rewritten traces is part of the check.		every step.
+465	17	revise	The first ceiling for positive marks is looser than the target optimum.	Show the reader what numerical gap it leaves at three registers.	The second thing is a wall with marks. It isn’t the wall the search found, but it is
+465	18	retain	Before the first mark the farthest mixed coordinate may be one above the farthest whole answer.		a wall, and it takes one paragraph. Before the first mark nothing in any register is
+465	19	retain	A label beyond the free wall plus one could never have had its required predecessor whole.		past 2S . Nothing whole is past 2S − 1, by the argument just made, and an answer
+465	20	retain	Taking the first wipe cannot create a high bit that was absent.		goes into a register only while the one before it is whole. Now take the first mark,
+465	21	revise	The deletion of low coordinates is a construction on a copy, not an instruction to erase more of the real machine.	Draw a line in the rows and copy only their tails.	and from then on strike every answer up to 2S out of every register. What’s left is a
+465	22	retain	The surviving gates above the first copied bit still have the same separate whole source.		play of the same machine. An answer past 2S still goes in only while the one before
+465	23	retain	The first copied bit can be treated as a new input-supported query.		it is whole, except the first one past 2S , which now needs nothing, and that only
+465	24	retain	Immediately after the first wipe every copied tail is blank.		makes things easier. It starts from blank registers, because nothing past 2S had gone
+465	25	retain	Discarding ineffective wipes leaves at most one fewer mark, including when the original used less than its budget.		in yet. And it has one mark fewer. So whatever M − 1 marks reach from nothing,
+465	26	retain	A whole answer in the tail survives reindexing, giving a recurrence for an upper bound.		M marks reach at most 2S squares beyond, and with M marks no answer is whole
+465	27	revise	Starting at the zero-mark bound and adding the cut width per mark yields the displayed expression.	Test the resulting 15 against the achieved 11 for three registers.	past ( M + 1) · 2S − 1.
 465	28	pending			The third thing is the wall the search found: with two registers or more and M
 465	29	pending			marks, one or more, nothing is whole past (2S − 1) + ( M + 1) · 2S−2 . It’s the walk
 465	30	pending			again, and first the walk has to learn to read a machine.
