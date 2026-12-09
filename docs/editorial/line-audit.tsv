@@ -17073,133 +17073,133 @@ page	line	decision	reading	revision	original
 506	18	revise	At n=1 the square takes one, so n+1 needs a condition.	Specify n at least two and give the single-cell exception.	table of side n takes n + 1: no fewer because of the triangle in its far corner, which
 506	19	retain	The lower bound uses the far triangle of height n-1.		has height n − 1, and no more because, done row by row, it never needs more than
 506	20	revise	One whole row's worth is what must stay before placement, not the peak itself.	At the third column of a four-column row count four retained values and one placement.	one row’s worth at a time.
-506	21	pending			What does that one penny cost? Give a tree its bare h + 2 pennies, the room it
-506	22	pending			takes with marks to burn, and ask how few marks get a penny onto the root. Up to
-506	23	pending			height four, none: that’s reaching the root with no marks, in h + 2. At heights five
-506	24	pending			and six, one. From there it’s one more mark for every level: at least h − 5 marks at
-506	25	pending			every height from six up, and exactly h − 5 as far as height 35.
-506	26	pending			The floor stands on one fact a computer supplied and three steps you can follow.
-506	27	pending			The fact is about the tree of height five with seven pennies and no marks: none of
-506	28	pending			the games reaches the root. Coq checks a set of boards on the triangle that contains
-506	29	pending			the empty board and stays closed after every legal move. None holds the root.
-506	30	pending			Folding the tree onto the triangle gives the same result for the tree. It’s what the
-506	31	pending			count above says too, since five is where h + 3 begins.
-506	32	pending			Step one: in its bare room a taller tree never gets by on fewer marks than a
-506	33	pending			shorter one. Take a play that reaches the root of a tree of height h with h + 2 pennies,
-506	34	pending			and look back from the root, as before, to the last moment one of its halves was
-506	35	pending			empty. Call that the late half and the other the early half. The late half is done from
-506	36	pending			nothing while the early half holds at least one penny. So it’s done with at most h + 1,
-506	37	pending			which is its own bare room, and the moves inside it are a play on the tree one level
-506	38	pending			shorter. Whatever marks such a play must pay, this one paid inside its late half. So
-506	39	pending			every tree from height five up needs at least one mark in its bare room.
-506	40	pending			Step two: from height six up, a tree can’t be reached and tidied without a mark
-506	41	pending			in one penny more than its bare room, h + 3. Suppose it could. Watch the end of
-507	1	pending			I.14 Trees and tables   507
-507	2	pending			that play, from the last time the root goes on to the finish. The root holds its penny
-507	3	pending			all that while. When it went on, both halves held pennies, and at the finish both are
-507	4	pending			empty. Take the half that empties first. While it’s emptying, the other half still holds
-507	5	pending			a penny and so does the root, so this half never has more than h + 1 down. Nothing
-507	6	pending			was lifted for a mark, so run the emptying backwards. It’s a play that does that half
-507	7	pending			from nothing, up to a penny on its root, in h + 1 pennies with no mark. But that
-507	8	pending			half is a tree of height h − 1, which is five or more, and h + 1 is its bare room. Step
-507	9	pending			one says it can’t be done.
-507	10	pending			Step three: from height seven up, the early half owes a mark of its own. Go back
-507	11	pending			to the play of step one. The late half is a tree of height h − 1 done from nothing,
-507	12	pending			and you’ve seen that such a tree has h + 1 pennies down at some moment. The play
-507	13	pending			has only h + 2 and the early half is never empty, so at that moment the early half
-507	14	pending			holds exactly one penny.
-507	15	pending			Where is it? Say it’s on the early half’s root. Then the early half has been reached
-507	16	pending			and tidied with at most h + 2 pennies, one more than its bare room, and it’s six or
-507	17	pending			more high, so by step two it has paid a mark.
-507	18	pending			Say it’s anywhere else. Then the early half’s root is bare, and it has to hold a
-507	19	pending			penny before the root of the whole tree can go on. When it gets one, the two smaller
-507	20	pending			trees under it both hold pennies, and at the moment of the single penny one of them
-507	21	pending			was empty.
-507	22	pending			So look back from the early half’s root going on to the last moment one of those
-507	23	pending			two was empty. Since that moment it has been done from nothing, up to a penny
-507	24	pending			on its own root, while its partner held a penny and the late half held one too. That
-507	25	pending			leaves it h pennies at most, which is the bare room of a tree of height h − 2, and
-507	26	pending			h − 2 is five or more. By step one it has paid a mark. Either way there’s a marked
-507	27	pending			lift inside the early half, and the late half’s are different lifts.
-507	28	pending			Add it up. The late half is a tree one level shorter done in its bare room, and it
-507	29	pending			pays what such a tree must. The early half pays at least one more. So from height
-507	30	pending			seven on, every level adds at least a mark to the one that height six owes, and
-507	31	pending			that’s h − 5. To check the branch count move by move, cross out the moves outside
-507	32	pending			the chosen branch and keep only its pennies on each board. An inside node has
-507	33	pending			all its working inputs inside, apart from sources available for free. Every retained
-507	34	pending			placement therefore has its inputs, and a retained lift has exactly the same missing
-507	35	pending			inputs as before. Deleting an outside move leaves the inside board unchanged.
-507	36	pending			Induction gives a legal branch play with exactly its own marked lifts. Two disjoint
-507	37	pending			branches spend different marks. A smaller room budget also works if every retained
-507	38	pending			placement has a free slot in that budget, since lifts require no free slot.
-507	39	pending			Now the play that meets the floor. It needs a smaller job first, the one step two
-507	40	pending			said can’t be had for nothing: reaching and tidying a tree in h + 3 pennies. From
-507	41	pending			height six to 132, one mark does it.
-508	1	pending			508   I Working out the strip, the tree and the registers
-508	2	pending			Reach and tidy the left half with no mark. It’s a level shorter, so h + 3 pennies
-508	3	pending			are enough for it. Holding the one penny on its root, reach the root of the right half
-508	4	pending			with no mark, which takes h + 2 and makes h + 3 with the one you hold.
-508	5	pending			Now you need a penny for the root, and there is one, because a climb that doesn’t
-508	6	pending			come back ends with a penny in hand unless its edge is as long as its pennies can
-508	7	pending			go. Seven pennies reach square 127 by standing on 64, 96, 112, 120, 124, 126 and
-508	8	pending			127, all seven down. To stop at 100 they stand on 64, 96 and 100, and four are in
-508	9	pending			your hand. The right half’s edge is 127 squares long only when the whole tree is
-508	10	pending			133 high.
-508	11	pending			So put the penny on the root. Lift the penny off the root of the left half: there’s
-508	12	pending			nothing under it, so that’s the mark. Then undo the right half, which was done with
-508	13	pending			no mark and runs backwards for nothing. The root stands alone.
-508	14	pending			124
-508	15	pending			120         126
-508	16	pending			64                     96     112                     127
-508	17	pending			SEVEN PENNIES, ALL SEVEN DOWN
-508	18	pending			0                           32                64                     96                       127
-508	19	pending			64                   96     100     four in your hand
-508	20	pending			S T O P P I N G AT S Q UA R E 1 0 0
-508	21	pending			0                           32                64                     96                       127
-508	22	pending			Seven pennies that needn’t come back reach square 127 standing on 64, 96, 112, 120, 124, 126 and 127,
-508	23	pending			each step half the one before. To stop at 100 they stand on 64, 96 and 100, with four still in hand.
-509	1	pending			I.14 Trees and tables   509
-509	2	pending			T H E R O O T, D O W N
-509	3	pending			lifted, with nothing
-509	4	pending			under it: the mark
-509	5	pending			empty
-509	6	pending			the left half, reached and tidied            the right half, reached with no mark:
-509	7	pending			it runs backwards for nothing
-509	8	pending			With the root down, the penny on the left half’s root has nothing under it, and lifting it is the one mark.
-509	9	pending			The right half was done with no mark, so it’s undone for nothing.
-509	10	pending			Now the tree itself, six or more high, in its bare h + 2. Walk down the right-hand
-509	11	pending			edge from the root once more. Each left-hand branch that’s six or more high, reach
-509	12	pending			and tidy by the job just described, a mark apiece, and leave a penny on its root. The
-509	13	pending			branch i steps down has height h − i and takes h − i + 3, and with the i − 1 pennies
-509	14	pending			behind you that’s exactly h + 2. The next two branches, of heights five and four, are
-509	15	pending			reached and tidied with no mark in 8 pennies and 7, and those fit too. Stop there.
-509	16	pending			The tree below you has height four, and you have six pennies left. Reach and tidy it
-509	17	pending			with one mark, the same job one size down: its left half in 6 pennies, its right half
-509	18	pending			reached in 5 beside the one you’re holding, its root, the marked lift, and the right
-509	19	pending			half undone. Count the marks: one for each branch six or more high, which is h − 6
-509	20	pending			of them, and one for the bottom tree. That’s h − 5. What’s left is the edge, h − 4
-509	21	pending			squares from just above the bottom tree to the root, with every left-hand penny in
-509	22	pending			place, and five pennies to climb it. Five pennies reach square 31 with no mark. So
-509	23	pending			up to height 35 the root goes on with nothing more to pay, and h − 5 is exact. At
-509	24	pending			height five there’s only the branch of height four, and the one mark is the bottom
-509	25	pending			tree’s.
-509	26	pending			Above height 35, climb sixteen nodes and tidy them down to their endpoint. Lift
-509	27	pending			the original foot for one mark. Five pennies are free again, enough to climb another
-509	28	pending			31 nodes. So h − 4 marks suffice through height 51.
-509	29	pending			For taller trees there is another start, a play that reaches and tidies the tree of
-509	30	pending			height six in eight pennies with three marks. Stop the walk at a bottom tree of
-509	31	pending			height six and use it there. That’s h − 6 marks for the branches and three for the
-509	32	pending			bottom tree, and seven pennies are left for an edge of h − 6 squares. Seven reach
-509	33	pending			127, so h − 3 marks are enough at every height up to 133.
-510	1	pending			510   I Working out the strip, the tree and the registers
-510	2	pending			The extra mark first becomes necessary at height 36. Releasing the left input to
-510	3	pending			the 31st chain position gives room to undo its approach and climb 31 more. The
-510	4	pending			answer is exactly h − 4 through 66.
-510	5	pending			At height 67 a second extra mark becomes necessary, and the answer is exactly
-510	6	pending			h − 3 through 133. After the last paid release a fixed checkpoint and two pennies
-510	7	pending			trapped below it leave only five pennies for the final climb. The smaller board that
-510	8	pending			forces the first jump is worked out in Section I.15. On a tree, then, a penny of room
-510	9	pending			is worth about a mark a level. On the strip it was worth every square there is.
+506	21	revise	Which penny is missing needs the immediately preceding comparison with a free reach.	Put away the extra penny and fix the bare h+2 stock.	What does that one penny cost? Give a tree its bare h + 2 pennies, the room it
+506	22	revise	The price counts lifts before the first root placement, not cleanup at the end.	Specify the stopping time before listing any mark floors.	takes with marks to burn, and ask how few marks get a penny onto the root. Up to
+506	23	retain	Zero through height four already follows from the unmarked room construction.		height four, none: that’s reaching the root with no marks, in h + 2. At heights five
+506	24	revise	The extra cost is at least one per later level and sometimes larger.	Give the lower bound and work both two-mark jumps.	and six, one. From there it’s one more mark for every level: at least h − 5 marks at
+506	25	retain	The exact h-5 range ends at 35 and needs a play meeting the floor.		every height from six up, and exactly h − 5 as far as height 35.
+506	26	revise	A computer supplying a fact is less informative than what it checks.	Explain the initial, closure and target tests for the finite set.	The floor stands on one fact a computer supplied and three steps you can follow.
+506	27	retain	The base experiment is height five with seven slots and a zero mark budget.		The fact is about the tree of height five with seven pennies and no marks: none of
+506	28	revise	The closure set need only contain every board a legal play can reach.	Walk the reader through induction from the empty board.	the games reaches the root. Coq checks a set of boards on the triangle that contains
+506	29	revise	On the triangle the forbidden cell is the top, corresponding to the tree root.	Name the cell in each picture so the exclusion travels in the right direction.	the empty board and stays closed after every legal move. None holds the root.
+506	30	retain	Folding a successful tree path would exhibit a forbidden triangle path.		Folding the tree onto the triangle gives the same result for the tree. It’s what the
+506	31	retain	The earlier eight-penny result is consistent with the failed seven-slot game.		count above says too, since five is where h + 3 begins.
+506	32	revise	The words taller and shorter require comparing the two heights at their own minimum stocks.	Call the selected half late and give it a column for its own paid lifts.	Step one: in its bare room a taller tree never gets by on fewer marks than a
+506	33	retain	The original stock is h+2 and reaching is the required finish.		shorter one. Take a play that reaches the root of a tree of height h with h + 2 pennies,
+506	34	retain	Choose the last empty-half board before the first whole root goes on.		and look back from the root, as before, to the last moment one of its halves was
+506	35	retain	The early side stays occupied during the late climb, not necessarily for the entire history.		empty. Call that the late half and the other the early half. The late half is done from
+506	36	retain	From that board the late half is a smaller reach from empty.		nothing while the early half holds at least one penny. So it’s done with at most h + 1,
+506	37	retain	Height h-1 has bare stock h+1.		which is its own bare room, and the moves inside it are a play on the tree one level
+506	38	retain	The shorter play's marks all occur in the late column.		shorter. Whatever marks such a play must pay, this one paid inside its late half. So
+506	39	retain	The one-mark base propagates up the heights under this comparison.		every tree from height five up needs at least one mark in its bare room.
+506	40	revise	One extra penny refers to a different clean-finish job.	Work it first on height six with nine instead of eight.	Step two: from height six up, a tree can’t be reached and tidied without a mark
+506	41	retain	The contradiction supposes an entire clean play with zero marked lifts.		in one penny more than its bare room, h + 3. Suppose it could. Watch the end of
+507	1	retain	The running head stays within trees and tables on the continued proof.		I.14 Trees and tables   507
+507	2	retain	The last root placement is the one that survives to the clean finish.		that play, from the last time the root goes on to the finish. The root holds its penny
+507	3	retain	At that placement both child roots are down and at the clean finish neither remains.		all that while. When it went on, both halves held pennies, and at the finish both are
+507	4	retain	Taking the first side to empty leaves an occupied sibling throughout.		empty. Take the half that empties first. While it’s emptying, the other half still holds
+507	5	revise	Reserving a sibling and the whole root reduces the working stock by two.	Show the seven slots left from nine in the concrete height-six case.	a penny and so does the root, so this half never has more than h + 1 down. Nothing
+507	6	revise	Reverse only in the half being emptied, after the last root placement.	Give the start and end boards of that reversed segment.	was lifted for a mark, so run the emptying backwards. It’s a play that does that half
+507	7	retain	The reversed play reaches a child root; it need not tidy it.		from nothing, up to a penny on its root, in h + 1 pennies with no mark. But that
+507	8	revise	For h six the child has height five in its seven-slot bare room.	Use the certified base before generalizing by subtraction.	half is a tree of height h − 1, which is five or more, and h + 1 is its bare room. Step
+507	9	retain	The contradiction uses the height-five bound extended to later heights.		one says it can’t be done.
+507	10	revise	This second fee must arise in the branch not already charged.	Use the early scorecard column and nine pennies at height seven.	Step three: from height seven up, the early half owes a mark of its own. Go back
+507	11	retain	A late half done from nothing supplies its own lower bound even if the rest interleaves.		to the play of step one. The late half is a tree of height h − 1 done from nothing,
+507	12	retain	The peak belongs to the room lower bound, independent of how many marks were spent.		and you’ve seen that such a tree has h + 1 pennies down at some moment. The play
+507	13	revise	At the peak every penny but one has to be in that half.	Work eight on the late side out of nine overall.	has only h + 2 and the early half is never empty, so at that moment the early half
+507	14	retain	The early half is known occupied, so exactly one remains for it.		holds exactly one penny.
+507	15	revise	A lone root makes that earlier branch's retained history a clean finish.	Follow the early column from the original empty board.	Where is it? Say it’s on the early half’s root. Then the early half has been reached
+507	16	retain	That clean play uses one more than its own bare stock, even before the last-empty cut.		and tidied with at most h + 2 pennies, one more than its bare room, and it’s six or
+507	17	retain	Height at least six is the hypothesis behind the clean-finish mark.		more high, so by step two it has paid a mark.
+507	18	retain	A nonroot singleton cannot already be the required child answer.		Say it’s anywhere else. Then the early half’s root is bare, and it has to hold a
+507	19	revise	Use the next placement of the early root after the singleton peak.	Specify this time so the two reserves really do overlap.	penny before the root of the whole tree can go on. When it gets one, the two smaller
+507	20	retain	At least one smaller branch is empty with only one nonroot penny on the whole side.		trees under it both hold pennies, and at the moment of the single penny one of them
+507	21	retain	The other small branch might be occupied at the peak; the proof needs just one empty.		was empty.
+507	22	revise	The last-empty search must stay between the selected peak and that next placement.	State both endpoints.	So look back from the early half’s root going on to the last moment one of those
+507	23	retain	The later-loaded smaller branch then runs from an empty board.		two was empty. Since that moment it has been done from nothing, up to a penny
+507	24	retain	Its partner and the original late half supply two distinct simultaneous reserves.		on its own root, while its partner held a penny and the late half held one too. That
+507	25	retain	The spare budget for that small tree is its bare room at height h-2.		leaves it h pennies at most, which is the bare room of a tree of height h − 2, and
+507	26	retain	Height seven is the first at which this grandchild is height five.		h − 2 is five or more. By step one it has paid a mark. Either way there’s a marked
+507	27	retain	The early and late charges are on different lifts.		lift inside the early half, and the late half’s are different lifts.
+507	28	retain	The inherited late payment is the minimum for a smaller reach.		Add it up. The late half is a tree one level shorter done in its bare room, and it
+507	29	retain	Adding one per early half gives a recurrence in height.		pays what such a tree must. The early half pays at least one more. So from height
+507	30	retain	Starting at height six yields one there and at least two at seven.		seven on, every level adds at least a mark to the one that height six owes, and
+507	31	revise	The restriction proof belongs before it is needed in three different cases.	Give each side its own scorecard before the lower-bound argument.	that’s h − 5. To check the branch count move by move, cross out the moves outside
+507	32	retain	Only moves inside the chosen half belong in its column.		the chosen branch and keep only its pennies on each board. An inside node has
+507	33	retain	The inputs to branch jobs are internal except for permanent sources.		all its working inputs inside, apart from sources available for free. Every retained
+507	34	retain	The paid rate of a retained lift is unchanged; no external child is forgotten.		placement therefore has its inputs, and a retained lift has exactly the same missing
+507	35	retain	An outside move produces no new board entry on that half.		inputs as before. Deleting an outside move leaves the inside board unchanged.
+507	36	retain	The legal restricted play follows move by move in order.		Induction gives a legal branch play with exactly its own marked lifts. Two disjoint
+507	37	retain	Two columns cannot bill the very same lift.		branches spend different marks. A smaller room budget also works if every retained
+507	38	revise	Counting peak occupancy suffices to justify the smaller stock.	Say why the new penny of every retained placement still fits there.	placement has a free slot in that budget, since lifts require no free slot.
+507	39	revise	The forthcoming construction attains the floor only over its stated range.	Introduce it as a play that will tell us when the floor is attained.	Now the play that meets the floor. It needs a smaller job first, the one step two
+507	40	revise	A clean branch in h+3 slots is an ingredient, not the main bare-room reach.	Temporarily return one extra penny to the working stock.	said can’t be had for nothing: reaching and tidying a tree in h + 3 pennies. From
+507	41	retain	For height six through 132 one marked lift achieves that branch cleanup.		height six to 132, one mark does it.
+508	1	retain	The appendix running head precedes the one-mark construction.		508   I Working out the strip, the tree and the registers
+508	2	retain	Clean the left child before asking the right child to reach.		Reach and tidy the left half with no mark. It’s a level shorter, so h + 3 pennies
+508	3	retain	The left root is the slot unavailable during the right-hand play.		are enough for it. Holding the one penny on its root, reach the root of the right half
+508	4	revise	One must distinguish peak right-hand room from slots free on the final right-hand board.	Ask which play leaves a penny still in hand for the parent.	with no mark, which takes h + 2 and makes h + 3 with the one you hold.
+508	5	retain	A spare penny is needed at the instant the parent goes down.		Now you need a penny for the root, and there is one, because a climb that doesn’t
+508	6	revise	The endpoint occupancy assertion applies to the specified climb strategy.	Describe the clean or split choice used for that climb.	come back ends with a penny in hand unless its edge is as long as its pennies can
+508	7	retain	Seven checkpoints on the way to 127 are a full seven-penny board.		go. Seven pennies reach square 127 by standing on 64, 96, 112, 120, 124, 126 and
+508	8	revise	One can stop at 100 with only three checkpoints.	Read the gaps 64,32,4 and clean the last four.	127, all seven down. To stop at 100 they stand on 64, 96 and 100, and four are in
+508	9	revise	The right child's edge length differs by one from the whole tree's edge.	Write h-6 explicitly.	your hand. The right half’s edge is 127 squares long only when the whole tree is
+508	10	retain	At whole height 133 the argument would ask a seven-penny climb for a spare at its limit.		133 high.
+508	11	retain	The parent penny must go on before the left root comes off.		So put the penny on the root. Lift the penny off the root of the left half: there’s
+508	12	retain	The left root was held alone, so lifting it misses both of its required children.		nothing under it, so that’s the mark. Then undo the right half, which was done with
+508	13	revise	Reversing the right side needs the same stock after placing the parent.	Show which outside root now occupies the formerly reserved slot.	no mark and runs backwards for nothing. The root stands alone.
+508	14	retain	The 124 label belongs to the upper ruler's five-bit partial sum.		124
+508	15	retain	The 120 and 126 labels stand off the ruler to keep close ticks distinguishable.		120         126
+508	16	retain	All seven labelled high checkpoints can be traced to their actual positions by leaders.		64                     96     112                     127
+508	17	revise	The all-seven-down legend is pale on the first ruler.	Raise its contrast.	SEVEN PENNIES, ALL SEVEN DOWN
+508	18	retain	The first scale's 0,32,64,96,127 labels check the uneven final gap.		0                           32                64                     96                       127
+508	19	retain	Three held checkpoints plus four pennies in hand account for the second run.		64                   96     100     four in your hand
+508	20	revise	The 100-stop legend has the same faint ink as the first.	Darken it at the same time.	S T O P P I N G AT S Q UA R E 1 0 0
+508	21	retain	The second scale still extends to 127 despite the earlier stop.		0                           32                64                     96                       127
+508	22	retain	The upper caption's halving stretches agree with the difference between consecutive supports.		Seven pennies that needn’t come back reach square 127 standing on 64, 96, 112, 120, 124, 126 and 127,
+508	23	retain	The count of four unused pennies belongs to the finish at 100, not the entire trip.		each step half the one before. To stop at 100 they stand on 64, 96 and 100, with four still in hand.
+509	1	retain	The trees-and-tables title remains above the cleanup witness.		I.14 Trees and tables   509
+509	2	revise	The whole-root label is pale over the newly occupied position.	Darken the legend identifying the held parent.	T H E R O O T, D O W N
+509	3	retain	The outlined airborne penny indicates a lift from the left subtree.		lifted, with nothing
+509	4	retain	Having no children under that penny makes the lift cost one mark.		under it: the mark
+509	5	retain	Empty describes the left subtree after the lift.		empty
+509	6	revise	The left caption describes its earlier clean state while the right is a loose reach.	Use the main caption to fix exactly when the board is shown.	the left half, reached and tidied            the right half, reached with no mark:
+509	7	revise	Running backwards for nothing can sound as though undoing takes no ticks.	Label the reversal as requiring no further mark.	it runs backwards for nothing
+509	8	revise	The paid lift has already happened on the depicted board.	Use the caption to say why the left region is now empty.	With the root down, the penny on the left half’s root has nothing under it, and lifting it is the one mark.
+509	9	revise	The retained whole root now occupies the external slot the right-hand replay needs.	Explain the slot exchange in both picture and text.	The right half was done with no mark, so it’s undone for nothing.
+509	10	revise	Returning to bare room changes both stock and goal.	Work height eight with ten pennies before the general count.	Now the tree itself, six or more high, in its bare h + 2. Walk down the right-hand
+509	11	retain	The right edge of the full tree contains several different-height left branches.		edge from the root once more. Each left-hand branch that’s six or more high, reach
+509	12	retain	Each left branch of height at least six can be tidied by spending one mark.		and tidy by the job just described, a mark apiece, and leave a penny on its root. The
+509	13	retain	The index i counts branches from the whole root down.		branch i steps down has height h − i and takes h − i + 3, and with the i − 1 pennies
+509	14	retain	Room for that branch plus held roots totals h+2.		behind you that’s exactly h + 2. The next two branches, of heights five and four, are
+509	15	retain	Heights five and four have separate free cleanup prices of eight and seven.		reached and tidied with no mark in 8 pennies and 7, and those fit too. Stop there.
+509	16	retain	The remaining height-four tree needs its own six-slot cleanup.		The tree below you has height four, and you have six pennies left. Reach and tidy it
+509	17	revise	One size down does not tell me how to find the spare on its right side.	Prepare the height-three right half's two left roots and one bottom root.	with one mark, the same job one size down: its left half in 6 pennies, its right half
+509	18	revise	The right-hand reach can leave a slot for the parent.	Play the two-square climb before the paid lift and reversal.	reached in 5 beside the one you’re holding, its root, the marked lift, and the right
+509	19	retain	There are h-6 charged upper branches and one charged foot.		half undone. Count the marks: one for each branch six or more high, which is h − 6
+509	20	retain	Five pennies remain for a reach above the cleaned foot.		of them, and one for the bottom tree. That’s h − 5. What’s left is the edge, h − 4
+509	21	retain	The edge starts just above the foot and has h-4 nodes.		squares from just above the bottom tree to the root, with every left-hand penny in
+509	22	retain	The five-penny unmarked reach ends at its 31st node.		place, and five pennies to climb it. Five pennies reach square 31 with no mark. So
+509	23	retain	Height 35 is the last instance to fit that particular climb.		up to height 35 the root goes on with nothing more to pay, and h − 5 is exact. At
+509	24	retain	At height five there is a height-four left branch and a height-four bottom.		height five there’s only the branch of height four, and the one mark is the bottom
+509	25	retain	Only the bottom tree needs a paid lift in that base construction.		tree’s.
+509	26	revise	Sixteen is the five-penny clean limit; this intermediate job must end alone.	Start at the first failing edge of length 32.	Above height 35, climb sixteen nodes and tidy them down to their endpoint. Lift
+509	27	retain	Moving the foot to the endpoint frees the fifth climbing penny again.		the original foot for one mark. Five pennies are free again, enough to climb another
+509	28	retain	Sixteen plus 31 additional nodes carries the construction through height 51.		31 nodes. So h − 4 marks suffice through height 51.
+509	29	revise	The taller solution uses a different foot and a different budget.	Bring it in after the height-66 construction so the jumps come in order.	For taller trees there is another start, a play that reaches and tidies the tree of
+509	30	revise	The three-mark foot play itself still has to be exhibited.	Point to its actual play in the following section.	height six in eight pennies with three marks. Stop the walk at a bottom tree of
+509	31	retain	All h-6 upper siblings for this construction have height at least six.		height six and use it there. That’s h − 6 marks for the branches and three for the
+509	32	retain	Holding their roots and that of the foot leaves seven climbing pennies.		bottom tree, and seven pennies are left for an edge of h − 6 squares. Seven reach
+509	33	retain	The 127-node reach gives the stated upper bound for the tall range.		127, so h − 3 marks are enough at every height up to 133.
+510	1	retain	The continued appendix header stands above the two concluding height thresholds.		510   I Working out the strip, the tree and the registers
+510	2	revise	The word necessary needs the finite exclusion proved later.	Distinguish spending the extra mark from proving it is unavoidable.	The extra mark first becomes necessary at height 36. Releasing the left input to
+510	3	revise	The left input to 31 can go only after 31 is held.	Reach 30 with a spare, place 31, release the left input, then reverse the earlier moves.	the 31st chain position gives room to undo its approach and climb 31 more. The
+510	4	retain	Another 31 above that retained square explains the endpoint height 66.		answer is exactly h − 4 through 66.
+510	5	revise	The second jump has an explicit cost on either side.	Give 62 at 66 and 64 at 67.	At height 67 a second extra mark becomes necessary, and the answer is exactly
+510	6	revise	Upper and lower directions need different arguments at this higher budget.	Put the three-mark foot construction before the last-mark lower-bound question.	h − 3 through 133. After the last paid release a fixed checkpoint and two pennies
+510	7	revise	The fixed anchor and trapped pennies require proof; they are not evident in this sketch.	Ask which pennies get stuck after the last mark and take that question into the proof.	trapped below it leave only five pennies for the final climb. The smaller board that
+510	8	retain	The next section is where the small certificate and the last-mark argument belong.		forces the first jump is worked out in Section I.15. On a tree, then, a penny of room
+510	9	revise	A room saving of one penny had only a finite range of heights.	Close on the two exact jumps instead of a universal-sounding analogy.	is worth about a mark a level. On the strip it was worth every square there is.
 510	10	pending			I.15 Reaching the root with the last penny
 510	11	pending			Keep the number of pennies fixed at the least room for this tree. Each time you lift a
 510	12	pending			penny, look down. If a required child is missing, make a mark. The question is how

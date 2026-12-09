@@ -1,4 +1,4 @@
-\begin{thfigure}{With the root down, the penny on the left half's root has nothing under it, and lifting it is the one mark. The right half was done with no mark, so it's undone for nothing.}
+\begin{thfigure}{The board just after the paid lift. The left side is empty. The whole root now occupies the slot formerly reserved for the left root, so we have room to run the right side backwards without another mark.}
 \begin{tikzpicture}[x=1cm,y=1cm]
   \def\penny#1#2{\fill[th lighthatch] (#1+0.05,#2-0.06) circle (0.25);\thshut{#1}{#2}{0.23}}
   \def\half#1#2{%
@@ -11,11 +11,11 @@
   \thline[th pen,line width=0.65pt]{(6.0,5.1) -- (8.8,3.7)}
   % the root, down
   \penny{6.0}{5.1}
-  \node[th caps,anchor=south] at (6.0,5.45) {the root, down};
+  \node[th caps,text=black!78,anchor=south] at (6.0,5.45) {the root, down};
   % the right half, its pennies wherever they've got to
   \penny{8.8}{3.7}
   \foreach \x/\y in {8.45/2.75,9.2/2.75,8.95/1.9,9.85/1.85,9.55/1.0} { \penny{\x}{\y} }
-  \node[th small,anchor=north,align=center] at (8.8,0.3) {the right half, reached with no mark:\\it runs backwards for nothing};
+  \node[th small,anchor=north,align=center] at (8.8,0.3) {the right half, reached with no mark:\\undo it without another mark};
   % the left half: empty, and the one penny on its root being lifted
   \fill[th-paper] (3.2,3.7) circle (0.23);
   \thdot{3.2}{3.7}{0.23}
