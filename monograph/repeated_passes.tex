@@ -1,0 +1,24 @@
+\subsection{What if you get to read the row again?}
+
+Try three bits with just three places to stand, called 0, 1 and 2. Start on 0. You're to tell me whether any bit was 1. Reading once, the last counting argument lets you handle only two bits for free. Let's put the very same row back on the table. Carry your place with you from the end of the first pass to the start of the second. Read left to right both times. No looking ahead and no spare pencil.
+
+On a zero, stay put. On a one, use the entry in this table. A triple gives the destinations from 0, 1 and 2 in that order. Each triple contains all three places, so none of the six instructions merges a pair.
+\begin{center}
+\begin{tabular}{lccc}
+ & first bit & second bit & third bit \\
+First pass & $(0,1,2)$ & $(0,1,2)$ & $(1,0,2)$ \\
+Second pass & $(2,0,1)$ & $(1,0,2)$ & $(1,2,0)$
+\end{tabular}
+\end{center}
+Try 001. The last bit on the first pass takes you from 0 to 1. The very same bit on the second pass takes you from 1 to 2. Try all eight inputs, from 000 up to 111 in binary order. The finishes are $0,2,1,1,2,1,2,2$. Only a row of zeros ends on 0. The one-pass free wall really can break on a second reading.
+
+There is still a limit for any fixed number of passes. Give the machine $W\geq1$ possible states and $r\geq1$ complete left-to-right passes over the same $n$ bits. Each pass and position has two fixed, total update tables on those states. Pass one has a fixed start. Each later pass starts where the preceding pass finished. Decode the answer from the last state. At every visit take the largest number of starts that either table sends to a single destination and charge its base-two logarithm. Add those charges across all visits to get $B$. Then
+\[
+              n\ \leq\ W^r-1+\frac{W^r}{2}\,B .
+\]
+
+To see why, give the machine a row of zeros first. Write down where it starts each of the $r$ passes and where it finishes each one. These are fixed reference states for this length. Now imagine $r$ clerks sitting side by side. Clerk number $j$ begins at the reference start of pass $j$ and uses the tables for that pass. Hand them the first bit together, then the second, and so on. Between them they read the actual input just once. They have $W^r$ possible joint states.
+
+Ask whether every clerk finished at the reference finish on their card. Zeros do that. Could any other row do it? The first clerk started at the real start, so the real first pass would finish where that clerk finished. That puts the real second pass exactly at the second clerk's start. Carry on down the line. If every finish matched, the real machine would end exactly where it ended on zeros and give the same answer. It computes OR, so a row containing a one can't do that. The clerks together can therefore recognize OR. They needn't reproduce the actual later pass states on a row that already fails their test.
+
+What do the clerks spend? Fix a position, an input bit and a joint destination. For each clerk, list the starts that land at its part of that destination. Choosing one start from each list gives exactly the joint starts that land there. The sizes multiply. Taking the larger pile over the two bit choices gives at most the product of the $r$ separate maximum pile sizes. The base-two logarithm turns that product into their sum. Thus the one-pass clerks' bill is at most $B$. Apply the one-pass count just proved, now with $W^r$ places. This proves the displayed inequality. It recovers the original bound at $r=1$. The three-bit play establishes a separation; it leaves the sharp general many-pass wall open.

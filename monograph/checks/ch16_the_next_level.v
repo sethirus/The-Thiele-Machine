@@ -2027,3 +2027,75 @@ Print Assumptions same_total.
 Print Assumptions the_point_stays_in_a_stack.
 Print Assumptions two_tolls_in_a_stack.
 End ComposeBridge.
+
+Module Handoff.
+Section ObservedPair.
+(* D is the nonempty, forward-closed family under study. A records the action
+   and its visible result, including any visible price or elapsed time. *)
+Context {D U A O : Type}.
+Variable sample : D.
+Variable step : D * U -> A -> D * U -> Prop.
+Variable observe : D * U -> O.
+Variable upper : U -> A -> U -> Prop.
+Variable read_upper : U -> O.
+Definition fibre (s t : D * U) := snd s = snd t.
+Definition matches_buttons := forall d u a v,
+  (exists e, step (d,u) a (e,v)) <-> upper u a v.
+Definition matches_readings := forall d u, observe (d,u) = read_upper u.
+Definition bisimulation (rel : D * U -> D * U -> Prop) :=
+  forall s t, rel s t ->
+    observe s = observe t /\
+    (forall a s', step s a s' -> exists t', step t a t' /\ rel s' t') /\
+    (forall a t', step t a t' -> exists s', step s a s' /\ rel s' t').
+
+Theorem one_upstairs_point : matches_readings -> matches_buttons ->
+  bisimulation fibre.
+Proof.
+  intros Hread Hstep [d u] [e v] Heq. unfold fibre in Heq; simpl in Heq; subst v.
+  split; [now rewrite !Hread|]. split.
+  - intros a [f w] H. destruct (proj2 (Hstep e u a w)) as [g Hmatch].
+    + apply (proj1 (Hstep d u a w)). now exists f.
+    + exists (g,w). split; [assumption|reflexivity].
+  - intros a [f w] H. destruct (proj2 (Hstep d u a w)) as [g Hmatch].
+    + apply (proj1 (Hstep e u a w)). now exists f.
+    + exists (g,w). split; [assumption|reflexivity].
+Qed.
+
+Theorem every_upper_name_occurs : forall u : U, exists s : D * U, snd s = u.
+Proof. intro u. now exists (sample,u). Qed.
+
+(* Conversely a matching on the fibres forces equality of projected moves. *)
+Theorem a_visible_landing_cannot_differ : bisimulation fibre ->
+  forall d e u a v, (exists f, step (d,u) a (f,v)) -> exists g, step (e,u) a (g,v).
+Proof.
+  intros H d e u a v [f Hmove].
+  destruct (H (d,u) (e,u) eq_refl) as [_ [forth _]].
+  destruct (forth a (f,v) Hmove) as [[g w] [Hm Heq]].
+  unfold fibre in Heq; simpl in Heq; subst w. now exists g.
+Qed.
+End ObservedPair.
+
+Section Clean.
+Context {D E : Type}.
+Variable reset : D -> D * E.
+Hypothesis lossless : forall x y, reset x = reset y -> x = y.
+Variable blank : D.
+Hypothesis cleaned : forall x, fst (reset x) = blank.
+Theorem outside_recovers_card : forall x y,
+  snd (reset x) = snd (reset y) -> x = y.
+Proof.
+  intros x y H. apply lossless. specialize (cleaned x) as Hx.
+  specialize (cleaned y) as Hy. destruct (reset x), (reset y). simpl in *. congruence.
+Qed.
+
+Theorem clean_handoff_needs_every_finish : forall cards : list D, NoDup cards ->
+  NoDup (map (fun d => snd (reset d)) cards) /\
+  length (map (fun d => snd (reset d)) cards) = length cards.
+Proof.
+  intros cards H. split; [|apply map_length].
+  induction H; simpl; constructor; auto.
+  intro Hin. apply in_map_iff in Hin as [y [Heq Hy]].
+  apply outside_recovers_card in Heq. now subst.
+Qed.
+End Clean.
+End Handoff.

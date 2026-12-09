@@ -341,3 +341,196 @@ Qed.
 Print Assumptions a_row_read_once_pays_to_say_whether_any_is_one.
 Print Assumptions with_two_to_the_S_states.
 Print Assumptions two_states_say_whether_the_ones_are_odd_for_nothing.
+
+Module RepeatedPass.
+Definition table := nat -> bool -> nat -> nat.
+Definition stays (w : nat) (f : table) :=
+  forall t b q, q < w -> f t b q < w.
+Definition join_step w (f g : table) : table :=
+  fun t b q => g t b (q / w) * w + f t b (q mod w).
+Lemma unpack w x y : 0 < w -> x < w ->
+  ((y*w+x)/w, (y*w+x) mod w) = (y,x).
+Proof.
+  intros H Hx. rewrite Nat.div_add_l, Nat.div_small by lia.
+  replace (y*w+x) with (x+y*w) by lia.
+  rewrite Nat.mod_add, Nat.mod_small by lia. f_equal; lia.
+Qed.
+Lemma join_at w f g t b x y : 0<w -> x<w ->
+  join_step w f g t b (y*w+x) = g t b y*w+f t b x.
+Proof. intros H Hx. pose proof (unpack w x y H Hx) as E.
+  unfold join_step. injection E as Ediv Emod. now rewrite Ediv, Emod. Qed.
+Lemma joined_stays w k f g : 0<w -> stays w f -> stays k g ->
+  stays (k*w) (join_step w f g).
+Proof.
+  intros Hw Hf Hg t b q Hq. unfold join_step.
+  assert (Hdiv : q/w < k) by (apply Nat.div_lt_upper_bound; nia).
+  pose proof (Hg t b _ Hdiv). pose proof (Hf t b _ (Nat.mod_upper_bound q w ltac:(lia))). nia.
+Qed.
+
+Lemma joined_run w f g t x y row : 0<w -> stays w f -> x<w ->
+  read_from (join_step w f g) t (y*w+x) row =
+  read_from g t y row*w + read_from f t x row.
+Proof.
+  intros Hw Hf. revert t x y. induction row as [|b row IH]; intros t x y Hx; simpl; auto.
+  rewrite join_at by lia. apply IH, Hf, Hx.
+Qed.
+Lemma results_stay w f : stays w f -> forall row t x,
+  x<w -> read_from f t x row<w.
+Proof. intros H row. induction row; intros; simpl; auto. Qed.
+Definition table_pile size (h : nat -> nat) v :=
+  length (filter (fun q => h q =? v) (seq 0 size)).
+Lemma row_shift n start :
+  map (fun x => start+x) (seq 0 n) = seq start n.
+Proof. revert start. induction n; intros start; [reflexivity|].
+  rewrite !seq_S, map_app, IHn. simpl. f_equal. Qed.
+Lemma filtered_shift {A B} (pred:B->bool) (f:A->B) l :
+  length (filter pred (map f l)) = length (filter (fun x => pred (f x)) l).
+Proof. induction l; simpl; auto. destruct (pred (f a)); simpl; congruence. Qed.
+Lemma pile_product w k f g t b tx ty : 0<w -> tx<w -> stays w f ->
+  table_pile (k*w) (join_step w f g t b) (ty*w+tx) =
+  table_pile k (g t b) ty * table_pile w (f t b) tx.
+Proof.
+  intros Hw Htx Hf. induction k as [|k IH]; [reflexivity|].
+  unfold table_pile in *. replace (S k*w) with (k*w+w) by lia.
+  rewrite seq_app, filter_app, app_length, IH. clear IH.
+  rewrite (seq_S k 0), filter_app, app_length. simpl Nat.add.
+  rewrite <- (row_shift w (k*w)), filtered_shift.
+  assert (E: filter (fun x => join_step w f g t b (k*w+x) =? ty*w+tx) (seq 0 w) =
+    filter (fun x => (g t b k =? ty) && (f t b x =? tx)) (seq 0 w)).
+  { apply filter_ext_in. intros x Hx. apply in_seq in Hx.
+    rewrite join_at by lia. destruct (g t b k =? ty) eqn:E; simpl.
+    - apply Nat.eqb_eq in E. rewrite E. destruct (f t b x =? tx) eqn:Ex; [apply Nat.eqb_eq in Ex; subst; apply Nat.eqb_refl | apply Nat.eqb_neq in Ex; apply Nat.eqb_neq; lia].
+    - apply Nat.eqb_neq in E. apply Nat.eqb_neq. pose proof (Hf t b x ltac:(lia)). nia. }
+  rewrite E. clear E. destruct (g t b k =? ty) eqn:E; simpl.
+  - lia.
+  - assert (Z: forall l : list nat, filter (fun _ => false) l = []) by (induction l; simpl; auto). rewrite Z. simpl. lia.
+Qed.
+Lemma max_bounded l m : (forall a, In a l -> a <= m) -> fold_right Nat.max 0 l <= m.
+Proof. induction l; simpl; intros H; [lia|].
+  apply Nat.max_lub; [apply H; auto|apply IHl; intros; apply H; auto]. Qed.
+
+Lemma joined_pile w k f g t : 0<w -> 0<k -> stays w f -> stays k g ->
+  biggest_pile (k*w) (join_step w f g) t <= biggest_pile k g t * biggest_pile w f t.
+Proof.
+  intros Hw Hk Hf Hg. assert (Hb: forall b v,
+    pile (k*w) (join_step w f g) t b v <= biggest_pile k g t * biggest_pile w f t).
+  { intros b v. unfold pile. fold (table_pile (k*w) (join_step w f g t b) v).
+    pose proof (Nat.div_mod v w ltac:(lia)) as E.
+    replace v with (v/w*w+v mod w) at 1 by nia.
+    rewrite pile_product by (try assumption; try apply Nat.mod_upper_bound; lia).
+    apply Nat.mul_le_mono; apply (pile_le_biggest _ 0); auto. }
+  unfold biggest_pile at 1. apply max_bounded. intros a Ha.
+  apply in_app_or in Ha as [Ha|Ha]; apply in_map_iff in Ha as [v [<- _]]; apply Hb.
+Qed.
+
+Lemma joined_charge w k f g t : 0<w -> 0<k -> stays w f -> stays k g ->
+  (charge (k*w) (join_step w f g) t <= charge k g t + charge w f t)%R.
+Proof.
+  intros Hw Hk Hf Hg. pose proof (joined_pile w k f g t Hw Hk Hf Hg) as H.
+  apply le_INR in H. rewrite mult_INR in H.
+  pose proof (biggest_pile_is_one_or_more w 0 f Hw Hf t) as H1.
+  pose proof (biggest_pile_is_one_or_more k 0 g Hk Hg t) as H2.
+  pose proof (biggest_pile_is_one_or_more (k*w) 0 _ ltac:(nia) (joined_stays w k f g Hw Hf Hg) t) as H3.
+  apply le_INR in H1,H2,H3. simpl INR in H1,H2,H3.
+  unfold charge, Rdiv. rewrite <- Rmult_plus_distr_r.
+  apply Rmult_le_compat_r; [left; apply Rinv_0_lt_compat; pose proof ln_lt_2; lra|].
+  rewrite <- ln_mult by lra. destruct H as [H|H]; [left; apply ln_increasing; lra|right; now rewrite H].
+Qed.
+Lemma joined_toll w k f g n : 0<w -> 0<k -> stays w f -> stays k g ->
+  (toll (k*w) (join_step w f g) n <= toll k g n + toll w f n)%R.
+Proof. intros. induction n; simpl; [lra|].
+  pose proof (joined_charge w k f g (S n) H H0 H1 H2); lra. Qed.
+
+Section Rounds.
+Variable w : nat.
+Hypothesis room : 0 < w.
+
+Fixpoint seats (ps:list table) := match ps with []=>1 | _::rest=>seats rest*w end.
+Fixpoint parallel (ps:list table) : table :=
+  match ps with []=>fun _ _ _ => 0 | f::rest=>join_step w f (parallel rest) end.
+Fixpoint bill (ps:list table) n : R :=
+  match ps with []=>0%R | f::rest=>(toll w f n + bill rest n)%R end.
+Fixpoint serial (ps:list table) q x :=
+  match ps with []=>q | f::rest=>serial rest (ends q f x) x end.
+Fixpoint reference_starts (ps:list table) q z :=
+  match ps with []=>0 | f::rest=>reference_starts rest (ends q f z) z*w+q end.
+
+Lemma seat_count ps : seats ps = w^(length ps).
+Proof. induction ps; simpl; [auto|rewrite IHps; lia]. Qed.
+Lemma seats_positive ps : 0 < seats ps.
+Proof. induction ps; simpl; nia. Qed.
+Lemma legal_parallel ps : Forall (stays w) ps -> stays (seats ps) (parallel ps).
+Proof. intros H. induction H; simpl; [unfold stays; intros; lia|apply joined_stays; auto]. Qed.
+Lemma legal_start ps q z : Forall (stays w) ps -> q<w -> reference_starts ps q z < seats ps.
+Proof. intros H. revert q. induction H; intros q Hq; simpl; [lia|].
+  pose proof (IHForall _ (results_stay w x H z 0 q Hq)). unfold ends. nia. Qed.
+Lemma parallel_cost ps n : Forall (stays w) ps ->
+  (toll (seats ps) (parallel ps) n <= bill ps n)%R.
+Proof. intros H. induction H; simpl.
+  - induction n; simpl; [lra|]. unfold charge at 1. change (biggest_pile 1 (fun _ _ _ => 0) (S n)) with 1.
+    simpl INR. rewrite ln_1. unfold Rdiv. lra.
+  - pose proof (joined_toll w (seats l) x (parallel l) n room (seats_positive l) H (legal_parallel l H0)); lra.
+Qed.
+
+Lemma equal_finish_forces_serial ps q z x : Forall (stays w) ps -> q<w ->
+  ends (reference_starts ps q z) (parallel ps) x =
+  ends (reference_starts ps q z) (parallel ps) z ->
+  serial ps q x = serial ps q z.
+Proof.
+  intros H. revert q. induction H as [|f ps Hf Hp IH]; intros q Hq E; [reflexivity|].
+  simpl in E. unfold ends at 1 3 in E. rewrite !joined_run in E by auto.
+  pose proof (results_stay w f Hf x 0 q Hq) as Hx.
+  pose proof (results_stay w f Hf z 0 q Hq) as Hz.
+  match type of E with ?l = ?r =>
+    pose proof (f_equal (fun v=>v mod w) E) as Low;
+    pose proof (f_equal (fun v=>v/w) E) as High end.
+  cbn beta in Low,High.
+  rewrite !(Nat.add_comm (_*w)), !Nat.mod_add, !Nat.mod_small in Low by lia.
+  rewrite !Nat.div_add_l, !Nat.div_small, !Nat.add_0_r in High by lia.
+  simpl. unfold ends at 1 2. rewrite Low. apply IH; auto.
+Qed.
+
+Lemma false_is_zeros x : any_one x = false -> x = repeat false (length x).
+Proof. induction x as [|b x IH]; [auto|]. destruct b; simpl; [discriminate|].
+  intro H. f_equal. now apply IH. Qed.
+
+Theorem repeated_scan_room_and_toll ps q n : Forall (stays w) ps -> q<w ->
+  (forall x y, length x=n -> length y=n -> any_one x <> any_one y ->
+    serial ps q x <> serial ps q y) ->
+  (INR n <= INR (w^(length ps)) - 1 + INR (w^(length ps))/2 * bill ps n)%R.
+Proof.
+  intros Hp Hq Hor. set (z:=repeat false n).
+  assert (Hz : length z=n) by apply repeat_length.
+  assert (Hdiff : forall x, length x=n -> any_one x=true ->
+    ends (reference_starts ps q z) (parallel ps) x <> ends (reference_starts ps q z) (parallel ps) z).
+  { intros x Hx Ho E. apply (Hor x z Hx Hz); [rewrite Ho; unfold z; rewrite any_one_zeros; discriminate|].
+    now apply equal_finish_forces_serial. }
+  assert (Hsep : says_whether_any_is_one (reference_starts ps q z) (parallel ps) n).
+  { intros x y Hx Hy Hne. destruct (any_one x) eqn:Ex, (any_one y) eqn:Ey; try congruence.
+    - apply false_is_zeros in Ey. rewrite Hy in Ey. subst y. now apply Hdiff.
+    - apply false_is_zeros in Ex. rewrite Hx in Ex. subst x. intro E. apply (Hdiff y Hy Ey). symmetry; exact E. }
+  pose proof (a_row_read_once_pays_to_say_whether_any_is_one (seats ps) _ _
+    (legal_start ps q z Hp Hq) (legal_parallel ps Hp) n Hsep) as Hbound.
+  rewrite <- seat_count. pose proof (parallel_cost ps n Hp).
+  pose proof (pos_INR (seats ps)). nra.
+Qed.
+End Rounds.
+
+Definition three_way (a b c q:nat) :=
+  match q with 0=>a | 1=>b | 2=>c | _=>q end.
+Definition first_scan : table := fun t bit q =>
+  if bit then match t with 3=>three_way 1 0 2 q | _=>q end else q.
+Definition second_scan : table := fun t bit q =>
+  if bit then match t with 1=>three_way 2 0 1 q | 2=>three_way 1 0 2 q |
+                            3=>three_way 1 2 0 q | _=>q end else q.
+Theorem three_bits_in_three_states : forall a b c,
+  negb (serial [first_scan;second_scan] 0 [a;b;c] =? 0) = any_one [a;b;c].
+Proof. intros [] [] []; reflexivity. Qed.
+Theorem six_visits_have_unit_piles :
+  map (biggest_pile 3 first_scan) [1;2;3] = [1;1;1] /\
+  map (biggest_pile 3 second_scan) [1;2;3] = [1;1;1].
+Proof. split; reflexivity. Qed.
+End RepeatedPass.
+
+Print Assumptions RepeatedPass.repeated_scan_room_and_toll.
+Print Assumptions RepeatedPass.three_bits_in_three_states.
