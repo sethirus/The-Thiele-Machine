@@ -3985,7 +3985,7 @@ anchor and the last penny each move $2^{S-2}$ further.
 
 \begin{definition}[The mixing game]\label{spec:mixing-game} \kind{chosen}
 Fix $S\ge1$ and $n$. A \emph{board} is a subspace $V\subseteq\mathbb{F}_2^{\,n}$ of dimension at most $S$:
-the span of what $S$ registers hold, with $e_k$ standing for $h_k$. Answer $k$ is \emph{whole} on $V$ when
+the span of the register contents in independent answer coordinates $e_1,\ldots,e_n$. These coordinates distinguish successive answers even when a particular function $h$ would give them equal bit strings. For example, if $h$ is constantly zero, the value $h_5$ is present in a blank register at time zero. The concrete schedule above works for this $h$ too. A bound on recovering the formal coordinate $e_5$ measures a different observation. Answer $k$ is \emph{whole} on $V$ when
 $e_k\in V$, \emph{absent} when every vector of $V$ has $k$th coordinate $0$, and \emph{mixed} otherwise. A
 \emph{query at $k$} replaces a board $V$ by a board $V'$ with
 \[
@@ -4000,14 +4000,16 @@ $V=W+\langle u\rangle$ with $e_{k-1}\in W$ when $k\ge2$ and passing
 to $V'=W+\langle u+e_k\rangle$: given such $W$ and $u$ the two displayed conditions hold, and given the
 conditions with $V'\ne V$ take $W=V\cap V'$ and for $u$ take $0$ if $V\subsetneq V'$, $e_k$ if
 $V'\subsetneq V$, and otherwise any vector of $V$ outside $V'$. In the last case neither board contains
-$e_k$, so $u=v'+e_k$ with $v'\in V'$, and $u+e_k=v'$ lies in $V'$ and outside $V$. So let the machine of
-Proposition~\ref{spec:mixing} have $S$ registers and be allowed, besides its own moves, to add one register
-into another. Adding a register into another leaves the span alone; $r_i\leftarrow r_i\oplus h(r_j)$ with
-$r_j=h_{k-1}$ is a query at $k$, with $W$ the span of the other registers and $u=r_i$; and an erasure passes
-to the span of the other registers, a hyperplane or the same board. So every sequence of the machine's moves
-in which $h$ is applied only to $x_0$ or to a register that holds a single $h_{k-1}$
-is a play of the mixing game, with as many marks as it has erasures or fewer, and a register holding
-$h_k$ alone makes $k$ whole. The strip game of Definition~\ref{spec:strip} is the mixing game on boards
+$e_k$, so $u=v'+e_k$ with $v'\in V'$, and $u+e_k=v'$ lies in $V'$ and outside $V$. For the correspondence, attach a formal label to each query answer in the restricted register model of
+Proposition~\ref{spec:mixing}. The input supplies $e_1$. For $k\ge2$ a query for $e_k$ must use
+a different register holding $e_{k-1}$ alone. Represent each register by the sum of labels added to it,
+canceling equal labels in pairs. An addition of one register into another preserves their span. A query
+is the update above with $W$ the span of the unchanged registers and $u$ the old destination. Erasing
+the destination gives $W$, a hyperplane or the same board. Thus a labeled run gives a mixing play with
+at most as many marks as erasures. If a register ends with label $e_k$ alone then $k$ is whole.
+Evaluating the labels at actual strings $h_j$ preserves each of these updates. Inferring a label from
+equality of evaluated strings additionally requires ruling out coincidences among the allowed sums.
+The strip game of Definition~\ref{spec:strip} is the mixing game on boards
 spanned by unit vectors.
 
 \begin{theorem}[With nothing erased, mixing reaches no further]\label{spec:mixing-wall} \kind{shown}

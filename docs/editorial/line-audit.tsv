@@ -15379,79 +15379,79 @@ page	line	decision	reading	revision	original
 461	18	retain	The separate weighted scheduling problem asks for the minimum cost of a clean finish.		price on each erasure and found the cheapest schedule to a clean finish, a different
 461	19	retain	The marked strip theorem itself asks what each fixed mark budget can reach.		question with a different answer. The exact count of what a mark buys, and that
 461	20	retain	Its novelty statement should retain the force of the proof and the limits of the literature search.		nothing buys more, is this chapter’s.
-461	21	pending			I.4 What a machine can do that a penny can’t
-461	22	pending			The law is a law about pennies. Before I say what it means for a machine, here’s the
-461	23	pending			place where a machine isn’t a penny. I found it by trying to break the law, and it
-461	24	pending			broke.
-461	25	pending			A penny is a whole answer in a register of its own. But look at how a machine
-461	26	pending			that never merges takes a step. It can’t write the answer over whatever the register
-461	27	pending			held, because that’s two arrows on one spot. What it does is add the answer in, bit
-461	28	pending			by bit with no carrying, so that adding the same answer in again takes it back out.
-461	29	pending			Add an answer into a blank register and the register holds the answer: a penny goes
-461	30	pending			on. Add it in again and the two cancel: the penny comes off. The game has both of
-461	31	pending			those. The adding can do a third thing, and the game has no move for it. Add an
-461	32	pending			answer into a register that’s holding a different one, and the register holds the two
-461	33	pending			mixed, half a penny on each of two squares.
-461	34	pending			It matters. Take two registers and one mark. The game says square 4 and no
-461	35	pending			further. Now play it on a machine. Put 1 in the first register and 2 in the second,
-461	36	pending			take 1 off beside the input, and put 3 in the first. That’s the game so far, and it’s at
-461	37	pending			the wall, holding 2 and 3. Now add 4 into the register that holds 2. That’s allowed,
-461	38	pending			because 3 is in hand. The second register holds 2 and 4 mixed. Throw away the 3.
-461	39	pending			That’s the mark. There’s a blank register now, so walk up from the input again: put
-462	1	pending			462   I Working out the strip, the tree and the registers
-462	2	pending			1 in it, and add 2 into the mixed register, where it cancels the 2 that was there and
-462	3	pending			leaves 4 by itself. Take the 1 off. You hold 4 alone with a register to spare, for one
-462	4	pending			mark. Put 5 on.
-462	5	pending			0     1    2     3    4     5
-462	6	pending			1                                        1 on
-462	7	pending			2                                        2 on
-462	8	pending			3                                        1 off, beside the input
-462	9	pending			4                                        3 on: the game’s wall for two pennies
-462	10	pending			5                                        4 added into the register that holds 2
-462	11	pending			6                                        3 thrown away: the one mark
-462	12	pending			7                                        1 on again, in the blank register
-462	13	pending			8                                        2 added into the mix, where it cancels: 4 alone
-462	14	pending			9                                        1 off
-462	15	pending			10                                         5 on, one square past the game’s wall
-462	16	pending			Two registers, one mark, ten moves. The two half pennies tied together are one register holding the answers
-462	17	pending			to 2 and 4 mixed. The game has no such penny. With it, two registers get to square 5, where two pennies
-462	18	pending			and a mark stop at 4.
-462	19	pending			Two registers and one mark reach square 5, and the law said 4. Nothing in the
-462	20	pending			law’s proof was wrong. It counted pennies, and half a penny isn’t one. In the game
-462	21	pending			the mark at the wall lifts the penny off 2 and leaves 3 and 4 stuck. Here the mark
-462	22	pending			threw away the 3, and the 2 came off later for nothing, because by then it was only
-462	23	pending			half of what its register held and the other half was the one worth keeping.
-462	24	pending			So I had a computer play this machine the way it played the game, every legal
-462	25	pending			move from every board. I gave it one freedom the machine above doesn’t have, to
-462	26	pending			add one whole register into another, which can only help it. With no marks the wall
-462	27	pending			didn’t move: 3, 7 and 15 for two, three and four registers, Bennett’s wall to the
-462	28	pending			square. With marks it did. Two registers reach 5 with one mark, then 6, 7, 8, one
-462	29	pending			more a mark. Three reach 11, then 13 and 15. Four reach 23 with one. In every
-462	30	pending			case it tried, that’s the game’s wall for one more mark than was paid,
-462	31	pending			(2S − 1 ) + ( M + 1 ) · 2S −2             with one mark or more.
-462	32	pending			The first mark buys double and the rest buy what they bought before.
-462	33	pending			That much can be had with any number of registers, and here’s the play. Climb
-462	34	pending			to the game’s wall, the pennies on the halvings, the lowest on 2S−1 and the highest
-463	1	pending			I.4 What a machine can do that a penny can’t   463
-463	2	pending			on 2S − 1. Add 2S into the register that holds 2S−1 ; the penny on 2S − 1 is in
-463	3	pending			hand, so that’s allowed. Take the top S − 2 pennies back off the way they went on,
-463	4	pending			which leaves the mixed register and the penny on 2S−1 + 2S−2 . Throw that penny
-463	5	pending			away. That’s the one mark, and now S − 1 registers are blank. Walk them up from
-463	6	pending			the input to 2S−1 − 1, which is exactly as far as S − 1 pennies go, add 2S−1 into
-463	7	pending			the mixed register, where it cancels, and walk back down. One register holds 2S
-463	8	pending			alone and the rest are blank. From there S − 1 pennies climb 2S−1 − 1 further, to
-463	9	pending			(2S − 1) + 2 · 2S−2 . Every mark after that is the game’s own mark and buys the
-463	10	pending			game’s 2S−2 . So a machine that mixes reaches at least (2S − 1) + ( M + 1) · 2S−2 ,
-463	11	pending			for any number of registers from two up and any number of marks from one up.
-463	12	pending			Why does only the first mark buy double? The trick needs the blank registers
-463	13	pending			to get from the input to the square just before the one being cancelled. S − 1 of
-463	14	pending			them reach 2S−1 − 1 and no further, and the game’s lowest penny sits right there,
-463	15	pending			on 2S−1 . After the first mark the lowest penny is on 2S or beyond, out of their reach.
-463	16	pending			So a mark is worth more to this machine than to pennies, by one mark at least.
-463	17	pending			Is it worth more than that? It isn’t, and it takes three things to see it. The first is the
-463	18	pending			one that matters. With nothing thrown away, mixing leaves the farthest reachable
-463	19	pending			square where it was. Keep a separate eye on the clock. A faster route to that square
-463	20	pending			is still possible.
+461	21	retain	The section question connects two games whose legal moves the reader will now compare.		I.4 What a machine can do that a penny can’t
+461	22	revise	The law is about pennies has the right starting object, but the next machine has no physical picture yet.	Draw two rows of switches before asking what new move they permit.	The law is a law about pennies. Before I say what it means for a machine, here’s the
+461	23	retain	Trying to break a law is the author's real motivation and belongs in this experiment.		place where a machine isn’t a penny. I found it by trying to break the law, and it
+461	24	revise	It broke sounds like a counterexample in the exact game just proved optimal.	Let the extra move be the surprise, with the same penny budget beside it for comparison.	broke.
+461	25	revise	A beginner needs to know what a whole answer in a register could look like.	Make a register a row of five boxes holding a single word.	A penny is a whole answer in a register of its own. But look at how a machine
+461	26	revise	A machine that never merges need not use the particular update chosen here.	Present bit flips as a reversible choice and say what destination we want to preserve.	that never merges takes a step. It can’t write the answer over whatever the register
+461	27	retain	Two arrows meet if different destination words are overwritten with the same new word while the source is fixed.		held, because that’s two arrows on one spot. What it does is add the answer in, bit
+461	28	revise	No carrying is insufficient instruction for someone who hasn't added bit strings before.	Tell the reader which boxes to flip and actually repeat the flips.	by bit with no carrying, so that adding the same answer in again takes it back out.
+461	29	retain	A blank word receives the incoming word exactly by this operation.		Add an answer into a blank register and the register holds the answer: a penny goes
+461	30	retain	Applying the same word twice restores the blank, explaining the correspondence with a lift.		on. Add it in again and the two cancel: the penny comes off. The game has both of
+461	31	retain	A nonblank destination can be used while it still holds a different old word.		those. The adding can do a third thing, and the game has no move for it. Add an
+461	32	revise	What mixed looks like needs an actual example before the picture of a split coin.	Combine 01000 and 00010 and let the reader read 01010.	answer into a register that’s holding a different one, and the register holds the two
+461	33	revise	Half a penny can suggest half of the bits or permission to use either half alone.	Make the tie stand for one register and say when a predecessor is whole enough to use.	mixed, half a penny on each of two squares.
+461	34	retain	Two places and a single charged wipe give the games the same resource counts.		It matters. Take two registers and one mark. The game says square 4 and no
+461	35	revise	Put 1 in the first register can mean store the numeral one instead of the first answer.	Identify 1 and 2 as step labels and call the actual destinations A and B.	further. Now play it on a machine. Put 1 in the first register and 2 in the second,
+461	36	retain	Keeping the permanent input makes cancellation of the first answer a genuinely legal step.		take 1 off beside the input, and put 3 in the first. That’s the game so far, and it’s at
+461	37	revise	The free wall is three even though the wall with one mark is four.	Make the budget explicit each time a different limit is used.	the wall, holding 2 and 3. Now add 4 into the register that holds 2. That’s allowed,
+461	38	revise	In hand masks which register supplies the whole predecessor and which is overwritten.	Use the 3 in A to mix the next answer into B and wipe A explicitly.	because 3 is in hand. The second register holds 2 and 4 mixed. Throw away the 3.
+461	39	retain	After the mark A is the blank row available to recompute from the input.		That’s the mark. There’s a blank register now, so walk up from the input again: put
+462	1	retain	The running appendix title sits above the last three moves and their ten-strip diagram.		462   I Working out the strip, the tree and the registers
+462	2	revise	The new 1 supplies 2 again, which cancels the second answer in B and no other part.	Let the reader do this cancellation on the same five boxes as the first mix.	1 in it, and add 2 into the mixed register, where it cancels the 2 that was there and
+462	3	retain	B alone retains a whole 4 as A is emptied by the reversible input move.		leaves 4 by itself. Take the 1 off. You hold 4 alone with a register to spare, for one
+462	4	retain	Putting on 5 now has both the required whole predecessor and a blank destination.		mark. Put 5 on.
+462	5	retain	The six axis labels put the fixed input on square 0 and the final answer on square 5.		0     1    2     3    4     5
+462	6	retain	Diagram step one leaves the first whole answer on square one.		1                                        1 on
+462	7	retain	Diagram step two leaves two whole answers, in the two occupied rows.		2                                        2 on
+462	8	retain	The third strip reverses the input addition and leaves only the answer to step two.		3                                        1 off, beside the input
+462	9	revise	The diagram calls three the wall for two pennies without specifying the unused mark.	Label three as the free limit.	4                                        3 on: the game’s wall for two pennies
+462	10	retain	Step five shows the two half coins linked while the whole penny on three still supplies the query.		5                                        4 added into the register that holds 2
+462	11	retain	The red stroke on row six is precisely the one paid wipe as the mix stays tied.		6                                        3 thrown away: the one mark
+462	12	retain	The seventh strip places one in the newly cleared register.		7                                        1 on again, in the blank register
+462	13	retain	The eighth strip explicitly cancels two from B while the whole one remains in A.		8                                        2 added into the mix, where it cancels: 4 alone
+462	14	retain	The ninth strip clears A using the input and keeps the whole four in B.		9                                        1 off
+462	15	revise	The final row's wall reference is easy to confuse with the free wall on row four.	Label the reference as the one-mark penny limit.	10                                         5 on, one square past the game’s wall
+462	16	revise	The caption should tell a first reader which direction is time and what to track.	Read down ten strips and follow register B.	Two registers, one mark, ten moves. The two half pennies tied together are one register holding the answers
+462	17	retain	The tied halves occupy one register in rows five through seven despite appearing under different square numbers.		to 2 and 4 mixed. The game has no such penny. With it, two registers get to square 5, where two pennies
+462	18	revise	The relation of row six to row eight matters more than restating the endpoint.	Ask the reader to find the wipe of A then the surviving four in B.	and a mark stop at 4.
+462	19	retain	Comparing the final distances requires the same two-place, one-mark allowance.		Two registers and one mark reach square 5, and the law said 4. Nothing in the
+462	20	revise	Saying the law's proof wasn't wrong has less force than trying to make the new move with actual pennies.	Put two pennies on 2 and 3 and try placing 4 without picking up either.	law’s proof was wrong. It counted pennies, and half a penny isn’t one. In the game
+462	21	revise	The coins are on 3 and 4 only after making the paid lift and placing a coin on 4.	Give both moves and point to the lack of a spare for 5.	the mark at the wall lifts the penny off 2 and leaves 3 and 4 stuck. Here the mark
+462	22	retain	The register run keeps a mixture through the wipe, where the penny run had to lose one whole position.		threw away the 3, and the 2 came off later for nothing, because by then it was only
+462	23	retain	The other half becomes usable only when its partner is canceled in row eight.		half of what its register held and the other half was the one worth keeping.
+462	24	revise	The computer search needs an observable that tells me what counts as a distinct square.	Give each answer its own bit position and contrast a constant rule whose answers happen to coincide.	So I had a computer play this machine the way it played the game, every legal
+462	25	revise	Every legal move from every board can suggest an exhaustive search over arbitrary bit strings and functions.	Specify what the searched answer labels and register budget count.	move from every board. I gave it one freedom the machine above doesn’t have, to
+462	26	revise	The extra register-addition step needs both its direction and why it's reversible.	Keep its source fixed and flip its contents into the destination a second time.	add one whole register into another, which can only help it. With no marks the wall
+462	27	retain	Zero-mark observations 3, 7 and 15 refer to stock sizes two, three and four in that order.		didn’t move: 3, 7 and 15 for two, three and four registers, Bennett’s wall to the
+462	28	retain	The following two-register maxima belong to four different positive mark budgets.		square. With marks it did. Two registers reach 5 with one mark, then 6, 7, 8, one
+462	29	retain	The three-register results vary the number of marks while the four-register example uses one.		more a mark. Three reach 11, then 13 and 15. Four reach 23 with one. In every
+462	30	retain	One more mark than was paid compares the register result with the penny game, under a changed budget.		case it tried, that’s the game’s wall for one more mark than was paid,
+462	31	revise	The display lacks the lower boundary on the number of registers.	Put S at least two alongside M at least one.	(2S − 1 ) + ( M + 1 ) · 2S −2             with one mark or more.
+462	32	revise	Buying double refers to the increase beyond the free limit, not twice the distance from zero.	Read off 7, 9 and 11 before giving the formula.	The first mark buys double and the rest buy what they bought before.
+462	33	revise	Any number of registers would include one, which does not admit this construction.	Handle the three-register trial first, then explicitly take S at least two.	That much can be had with any number of registers, and here’s the play. Climb
+462	34	revise	Knowing where the lowest penny stands is only useful if the reader knows what will be mixed into it.	Let four and eight share the row in the actual three-register trial.	to the game’s wall, the pennies on the halvings, the lowest on 2S−1 and the highest
+463	1	retain	The section header continues the passage from a concrete row to the all-stock construction.		I.4 What a machine can do that a penny can’t   463
+463	2	retain	The top whole answer supplies its immediate successor to the row at the lowest square.		on 2S − 1. Add 2S into the register that holds 2S−1 ; the penny on 2S − 1 is in
+463	3	revise	Top pennies can take many legal moves to clear; simply picking them up can cost marks.	Reverse the free climb from the second occupied square and include the empty tail when S equals two.	hand, so that’s allowed. Take the top S − 2 pennies back off the way they went on,
+463	4	retain	That reversal leaves the mix and a whole answer at the second anchor.		which leaves the mixed register and the penny on 2S−1 + 2S−2 . Throw that penny
+463	5	retain	Wiping that anchor is the single charged action that restores all but one row to blank.		away. That’s the one mark, and now S − 1 registers are blank. Walk them up from
+463	6	retain	The shorter climb from the permanent input reaches exactly the support needed to cancel the low term.		the input to 2S−1 − 1, which is exactly as far as S − 1 pennies go, add 2S−1 into
+463	7	retain	Running the shorter climb backwards returns its work rows without touching the answer just recovered.		the mixed register, where it cancels, and walk back down. One register holds 2S
+463	8	retain	From the new whole anchor the blank places can repeat the free construction.		alone and the rest are blank. From there S − 1 pennies climb 2S−1 − 1 further, to
+463	9	revise	The endpoint formula is arithmetic that the reader can check against the empty-strip limit.	Subtract the free limit to show precisely where the doubled first increment came from.	(2S − 1) + 2 · 2S−2 . Every mark after that is the game’s own mark and buys the
+463	10	retain	The later increments use an ordinary penny slide because the translated pattern again has all the required gaps.		game’s 2S−2 . So a machine that mixes reaches at least (2S − 1) + ( M + 1) · 2S−2 ,
+463	11	retain	This is an existence proof for every stated budget, not yet a proof against faster-reaching plays.		for any number of registers from two up and any number of marks from one up.
+463	12	revise	Why does only the first mark buy double sounds like an upper bound already proved.	Ask whether this particular cancellation route can be repeated.	Why does only the first mark buy double? The trick needs the blank registers
+463	13	retain	The comparison needs the predecessor of the canceled answer, not the answer itself.		to get from the input to the square just before the one being cancelled. S − 1 of
+463	14	retain	The small reach with S minus one spares can be seen with just two spares reaching three.		them reach 2S−1 − 1 and no further, and the game’s lowest penny sits right there,
+463	15	retain	A higher stored answer cannot be canceled by repeating that from-input climb, but this does not exclude other routes.		on 2S−1 . After the first mark the lowest penny is on 2S or beyond, out of their reach.
+463	16	retain	The construction is a lower bound on how far registers can go at a given price.		So a mark is worth more to this machine than to pennies, by one mark at least.
+463	17	retain	Ruling out a better play is a separate universal claim requiring its own proof.		Is it worth more than that? It isn’t, and it takes three things to see it. The first is the
+463	18	retain	The first test of that claim concerns the case with no erasures allowed.		one that matters. With nothing thrown away, mixing leaves the farthest reachable
+463	19	retain	A bound on farthest whole answer says nothing by itself about time taken.		square where it was. Keep a separate eye on the clock. A faster route to that square
+463	20	retain	Different clock totals are compatible with identical reach and price.		is still possible.
 463	21	pending			Here is the machine exactly. It has S registers, blank at the start. A step adds the
 463	22	pending			answer to square k into one register, and it may do that while some other register
 463	23	pending			holds the answer to k − 1 and nothing else, or at any time if k is 1. Adding an answer

@@ -1,4 +1,4 @@
-\begin{thfigure}{Two registers, one mark, ten moves. The two half pennies tied together are one register holding the answers to 2 and 4 mixed. The game has no such penny. With it, two registers get to square 5, where two pennies and a mark stop at 4.}
+\begin{thfigure}{Read downward, one move per strip. The tied halves on 2 and 4 are register B holding one mixed word. In row 6 the mark wipes A while B keeps that word. Follow B to row 8, where only 4 is left in it.}
 \begin{tikzpicture}[x=1cm,y=1cm]
   \renewcommand{\thcw}{0.7}\renewcommand{\thch}{0.46}\renewcommand{\thpr}{0.155}
   \foreach \k in {0,...,5}{\node[th small,inner sep=0pt] at ({(\k+0.5)*\thcw},0.0) {\k};}
@@ -18,7 +18,7 @@
       {1}/0/{1 on},
       {1,2}/0/{2 on},
       {2}/0/{1 off, beside the input},
-      {2,3}/0/{3 on: the game's wall for two pennies},
+      {2,3}/0/{3 on: the free limit for two pennies},
       {3}/1/{},
       {}/1/{},
       {1}/1/{1 on again, in the blank register},
@@ -35,6 +35,6 @@
   \node[th redlabel,anchor=west] at (4.45,-4.67) {3 thrown away: the one mark};
   \thtally{9.25}{-4.67}
   \node[th redlabel,anchor=west] at (4.45,-6.27) {2 added into the mix, where it cancels: 4 alone};
-  \node[th redlabel,anchor=west] at (4.45,-7.87) {5 on, one square past the game's wall};
+  \node[th redlabel,anchor=west] at (4.45,-7.87) {5 on, one past the one-mark penny limit};
 \end{tikzpicture}
 \end{thfigure}
