@@ -17324,132 +17324,132 @@ page	line	decision	reading	revision	original
 513	13	retain	The extra price of the spare is either zero or one whole mark.		µ(h) − (h − 5) increases by one at the next height exactly when every cheapest
 513	14	revise	The word every in the full-finish criterion is essential.	Ask whether any optimal finish can have a spare, and test why one full example is insufficient.	finish needs all slots. It is zero at 35, at most one through 66, and at most two
 513	15	revise	The successive upper ranges refer to excess above h-5.	Give the two upper bounds before explaining what exclusions still need proof.	through 133.
-513	16	pending			Why the first extra mark is forced at height 36. Why does the extra mark wait
-513	17	pending			until 36? On the way up, a sibling root held off to one side supplies one of the two
-513	18	pending			children needed for each placement. Cover all those siblings. What’s visible is a
-513	19	pending			short tree at the bottom and a strip running up from it. We need to know which
-513	20	pending			savings on that easier drawing could also be made on the real tree.
-513	21	pending			Attach a chain of H − 5 vertices above a height-five tree. Each chain vertex
-513	22	pending			requires only the preceding vertex, with the tree root preceding the first. For
-513	23	pending			6 ≤ H ≤ 133, the full tree reaches its root in H + 2 pennies for H − 5 marks exactly
-513	24	pending			when the smaller graph reaches its top in seven pennies for at most one mark.
-513	25	pending			To see this, consider one reduction with a height-(h + 1) tree and any chain al-
-513	26	pending			ready attached. Ignore the chain to find the last-empty cut before the first placement
-513	27	pending			of the tree root, as above. For h ≥ 6, the sibling L spends at least one mark before
-513	28	pending			that placement. Indeed, at the peak of R it holds a singleton. If this is the root, its
-513	29	pending			prefix paid a mark by the unmarked cleanup exclusion. Otherwise its suffix up to its
-513	30	pending			root paid a mark by the singleton-start exclusion. This argument charges a move in
-513	31	pending			L itself. For h = 5 we need no charge on L.
-513	32	pending			The prefix up to the first root already costs the whole allowed floor (h + 1) − 5,
-513	33	pending			so all subsequent moves are unmarked. Both child roots are held at that placement.
-513	34	pending			If either subtree later became empty, take the first such board. The other subtree
-513	35	pending			has stayed occupied throughout and is still occupied at the final lift. Project this
-513	36	pending			segment onto the subtree that empties, with room reduced to h + 2. Its initial board
-513	37	pending			also fits, since the other side held a penny. Running the segment backwards gives
-513	38	pending			an unmarked reach from empty to a board holding its height-h root, impossible for
-513	39	pending			every h ≥ 5. Hence L stays occupied from the last-empty cut to the end, even during
-513	40	pending			work on the chain.
-514	1	pending			514   I Working out the strip, the tree and the registers
-514	2	pending			Start at the cut, omit L, and keep the parent as a unary vertex above R. The
-514	3	pending			remaining board starts empty. The parent has never been placed, and no old chain
-514	4	pending			vertex could precede its first placement. At each retained placement one slot was
-514	5	pending			occupied on the omitted side. All required predecessors still hold after projection,
-514	6	pending			except that the parent now has one fewer requirement, which can only lower a lift’s
-514	7	pending			cost. The discarded prefix and the omitted moves account for the mark charged to
-514	8	pending			L, wherever that mark fell. Thus the result has room h + 2 and at most h − 5 marks
-514	9	pending			for h ≥ 6, or seven pennies and one mark at h = 5. Repeating gives the stated
-514	10	pending			small graph. Conversely, clean the omitted siblings from the top down, paying one
-514	11	pending			mark apiece for heights at least six and zero for the height-five sibling. Hold these
-514	12	pending			H − 5 roots. Seven slots and one mark remain, and each omitted predecessor is
-514	13	pending			held throughout the replay.
-514	14	pending			Why does the climb fail at height 36? Give yourself an easier board. At the
-514	15	pending			bottom, two addresses with the same length and the same number of right turns will
-514	16	pending			share a square. A penny at either address will do. If even this board keeps the last
-514	17	pending			square out of reach, so does the tree. Fold the bottom tree by sending a node to the
-514	18	pending			pair (d, i ) of its depth and the number of right turns in its address. For instance, go
-514	19	pending			left then right. Now start over and go right then left. You end at different nodes, but
-514	20	pending			both addresses have length two and one right turn. Put a penny at either one and
-514	21	pending			the folded board shows a single penny on (2, 1). Lift the first while the second stays
-514	22	pending			down and the folded board doesn’t move. That’s one reason you can get a lower
-514	23	pending			bound from this board without claiming that every folded play could be played on
-514	24	pending			the tree. In general the two children of (d, i ) go to (d + 1, i ) and (d + 1, i + 1). A
-514	25	pending			folded cell is occupied when any representative is occupied. Ignore moves leaving
-514	26	pending			that status unchanged. A placement projects to a legal placement, a free lift of the
-514	27	pending			last representative projects to a free lift, and a paid lift projects to a lift costing at
-514	28	pending			most one. Leaves are freely toggleable subject to room. Keep the 31 chain positions
-514	29	pending			distinct. This relaxed graph has 21 triangle cells and 31 chain vertices.
-514	30	pending			Number (d, i ) by d(d + 1)/2 + i and the chain by 21, . . . , 51. Represent a board
-514	31	pending			by the binary integer whose set bits are its pennies. The certificate assigns a label
-514	32	pending			c( B) to 279,411 boards. It labels 97,675 boards zero and 181,736 boards one. The
-514	33	pending			following are all the obligations, so the table can be checked in any order.
-514	34	pending			1. Check that the empty board has label zero. Every listed board has at most seven
-514	35	pending			set bits and bit 51 clear.
-514	36	pending			2. For every board and vertex, allow placement when absent, with space and every
-514	37	pending			child present. Allow a lift whenever present. Charge one for a lift missing a child
-514	38	pending			and zero for every other allowed move. For each allowed toggle from B to D of
-514	39	pending			charge a with c( B) + a ≤ 1, check that D occurs and c( D ) ≤ c( B) + a.
-515	1	pending			I.15 Reaching the root with the last penny   515
-515	2	pending			Induction on moves now gives a listed board of label at most the accumulated charge
-515	3	pending			at every prefix of a play spending at most one mark. Thus chain position 31 cannot
-515	4	pending			be reached. To reproduce the count, give the empty board label zero and put it on
-515	5	pending			a list of boards still to visit. Take one board off the list. Try every toggle allowed
-515	6	pending			above and add its mark cost to the board’s label. Discard totals above one. When
-515	7	pending			the resulting board is new, or the total improves its old label, write down the total
-515	8	pending			and put that board on the list. Stop when the list is empty. There are finitely many
-515	9	pending			boards and each old label can only decrease, so this process ends. Every label comes
-515	10	pending			from a play. The closure check shows that every play within the budget is covered.
-515	11	pending			Counting the boards by their final labels gives the two totals above.
-515	12	pending			Consequently µ(36) ≥ 32. The all-height increase of at least one per level gives
-515	13	pending			µ(h) ≥ h − 4 at every h ≥ 36. With the released-checkpoint construction this gives
-515	14	pending			µ(h) = h − 4 for 36 ≤ h ≤ 66. For 67 ≤ h ≤ 133, these bounds give two possible
-515	15	pending			values, h − 4 and h − 3, with at most one transition between them. At the higher
-515	16	pending			budget a mark can remain after the first placement, so the unmarked reversal used
-515	17	pending			in the reduction needs a new argument there.
-515	18	pending			There is still an exact finite reduction for the second jump. For 36 ≤ H ≤ 133,
-515	19	pending			a play for H − 4 marks exists exactly when a height-35 tree with a chain of length
-515	20	pending			H − 35 can be topped in 37 pennies and at most 31 marks. Repeat the forward
-515	21	pending			reduction only at parent heights j ≥ 36. At each such height the newly proved floor
-515	22	pending			j − 4 exhausts the budget by the first placement. The unmarked reversal therefore
-515	23	pending			applies and the sibling has paid at least one mark. After H − 35 cuts the room and
-515	24	pending			budget are as stated. Conversely, leave each omitted sibling root alone for one mark
-515	25	pending			and keep it held while replaying the small graph. This reduces all remaining heights
-515	26	pending			to the maximum attainable chain length for a single fixed tree. At height 35 the
-515	27	pending			floor is 30, so a 31-mark budget can leave one move paid after the first root. The
-515	28	pending			same reduction cannot simply be iterated at that step.
-515	29	pending			A second certificate gives a necessary feature of any H − 4 play at heights 52
-515	30	pending			through 133. Try the same cuts below height 36, always choosing the last-empty
-515	31	pending			side before the first tree-root placement. If its sibling stays occupied to the end, the
-515	32	pending			projection still works and removes at least one mark at child heights six or more. If
-515	33	pending			all siblings stayed occupied, the result would be a height-five foot with at least 47
-515	34	pending			chain positions, seven pennies and at most two marks.
-515	35	pending			To exclude this, fold the foot as before and omit its bottom row of six leaves. For
-515	36	pending			each of the five vertices immediately above that row, a placement needs room for
-515	37	pending			two leaves and the new penny. A free lift needs room for the two leaves alongside
-515	38	pending			the current board. With n visible pennies these requirements are n + 3 ≤ 7 and
-515	39	pending			n + 2 ≤ 7, respectively. Allow a lift at a cost of one if the latter fails. Every original
-515	40	pending			move projects to a move of no greater cost, or leaves the visible board unchanged.
-515	41	pending			All other visible vertices retain their former requirements. Number the 15 surviving
-516	1	pending			516   I Working out the strip, the tree and the registers
-516	2	pending			triangle cells first and the 47 chain positions next. The same two closure checks as
-516	3	pending			before, with mark budget two, accept 4,137 rows at label zero, 36,508 at one and
-516	4	pending			1,153,555 at two. Bit 61 is clear on every row. Start again from the empty board
-516	5	pending			with budget two and the new placement and lift rules. The same list procedure
-516	6	pending			produces these three totals.
-516	7	pending			Thus at some parent height j from 6 through 35 the chosen sibling must become
-516	8	pending			empty after the first parent placement. In this projected play the prefix reaching
-516	9	pending			that parent already needs j − 5 marks. The two-child reversal proves that at least
-516	10	pending			one later mark is necessary for either side to empty. Since the budget here is at most
-516	11	pending			j − 4, the prefix attains its floor exactly and the rest spends exactly one mark. This
-516	12	pending			is a necessary condition on any cheaper play above height 51. The construction
-516	13	pending			through height 66 gives one way to use such a release.
-516	14	pending			There is also a restriction after the sibling first empties. For any height-h children
-516	15	pending			with h ≥ 5, starting with one child empty, an unmarked play in h + 3 slots can
-516	16	pending			never again hold both child roots. If it did, the last-empty argument would give
-516	17	pending			an unmarked reach from empty to one height-h root in h + 2 slots. Since a free
-516	18	pending			placement or lift of the parent needs both child roots, the state of the parent is fixed
-516	19	pending			after the release. The new height-66 construction realizes this condition by keeping
-516	20	pending			position 31 held. The theorem ReleasedSide.frozen_parent also covers a parent
-516	21	pending			that was absent when the sibling became empty.
+513	16	revise	The title and opening ask the same question without setting up the test.	Hand the reader the 38 pennies and the proposed budget of 31 marks.	Why the first extra mark is forced at height 36. Why does the extra mark wait
+513	17	revise	An off-path branch is doing real work while its penny is held.	Count the 31 forks above the height-five foot in this particular tree.	until 36? On the way up, a sibling root held off to one side supplies one of the two
+513	18	revise	Covering the siblings is easy to imagine but needs a reason they can stay covered.	Raise the objection that a player could lift the hidden penny and reuse the room.	children needed for each placement. Cover all those siblings. What’s visible is a
+513	19	revise	A strip above a foot is the part still visible.	Count seven free pennies after covering 31 of the original 38.	short tree at the bottom and a strip running up from it. We need to know which
+513	20	revise	The easier drawing will soon be made easier in two different ways.	Distinguish the equivalent tree-and-strip problem from the later one-way fold.	savings on that easier drawing could also be made on the real tree.
+513	21	retain	The strip length is one per removed fork.		Attach a chain of H − 5 vertices above a height-five tree. Each chain vertex
+513	22	retain	The bottom end of the strip depends on the root of the foot.		requires only the preceding vertex, with the tree root preceding the first. For
+513	23	retain	The general height interval matters because the cleanup construction has only been supplied there.		6 ≤ H ≤ 133, the full tree reaches its root in H + 2 pennies for H − 5 marks exactly
+513	24	retain	The cap of one mark is for the entire reduced play.		when the smaller graph reaches its top in seven pennies for at most one mark.
+513	25	retain	One reduction must work when earlier cuts have already lengthened the strip.		To see this, consider one reduction with a height-(h + 1) tree and any chain al-
+513	26	revise	Ignoring a possibly occupied strip is not needed before first placement.	Say why its squares are still empty until the tree root goes down.	ready attached. Ignore the chain to find the last-empty cut before the first placement
+513	27	retain	The sibling charge must occur by first parent placement.		of the tree root, as above. For h ≥ 6, the sibling L spends at least one mark before
+513	28	retain	At peak occupancy in the chosen side, only one penny fits in its sibling.		that placement. Indeed, at the peak of R it holds a singleton. If this is the root, its
+513	29	retain	The earlier clean or later singleton-start exclusion accounts for either position of that penny.		prefix paid a mark by the unmarked cleanup exclusion. Otherwise its suffix up to its
+513	30	retain	The charged move must vanish when the sibling is omitted.		root paid a mark by the singleton-start exclusion. This argument charges a move in
+513	31	retain	Height five is the final exception and only its occupied slot is charged.		L itself. For h = 5 we need no charge on L.
+513	32	retain	The lower bound uses the budget up at the first tree-root visit.		The prefix up to the first root already costs the whole allowed floor (h + 1) − 5,
+513	33	retain	Both sides are occupied then, even if that root subsequently goes away.		so all subsequent moves are unmarked. Both child roots are held at that placement.
+513	34	retain	Taking the first empty side is what guarantees the opposite side stays occupied.		If either subtree later became empty, take the first such board. The other subtree
+513	35	retain	The final lift acts only in the emptying side.		has stayed occupied throughout and is still occupied at the final lift. Project this
+513	36	retain	Dropping outside moves leaves at most h plus two slots throughout the segment.		segment onto the subtree that empties, with room reduced to h + 2. Its initial board
+513	37	retain	The reverse proof starts at the empty finish.		also fits, since the other side held a penny. Running the segment backwards gives
+513	38	retain	An unmarked reach contradicts the bare-room exclusion already given.		an unmarked reach from empty to a board holding its height-h root, impossible for
+513	39	revise	The sibling must remain occupied even after the parent is first reached.	Say explicitly that the actual penny need not be the same penny.	every h ≥ 5. Hence L stays occupied from the last-empty cut to the end, even during
+513	40	retain	Work farther along the chain cannot free that final occupied slot.		work on the chain.
+514	1	retain	Appendix running title covers the reduction carried from the previous page.		514   I Working out the strip, the tree and the registers
+514	2	revise	The unary parent loses one support requirement.	Ask the reader to cover L and keep the moves still visible.	Start at the cut, omit L, and keep the parent as a unary vertex above R. The
+514	3	retain	The initial visible board really is empty because R is empty at the cut.		remaining board starts empty. The parent has never been placed, and no old chain
+514	4	retain	A chain placement requires prior access to the tree root.		vertex could precede its first placement. At each retained placement one slot was
+514	5	retain	Omitting the sibling recovers a smaller room bound on every visible board.		occupied on the omitted side. All required predecessors still hold after projection,
+514	6	retain	Dropping one requirement can reduce the price of a lift but cannot raise it.		except that the parent now has one fewer requirement, which can only lower a lift’s
+514	7	retain	The paid move in the deleted work may predate the cut.		cost. The discarded prefix and the omitted moves account for the mark charged to
+514	8	retain	The reduced budget for height h is exactly the floor to run the reduction again.		L, wherever that mark fell. Thus the result has room h + 2 and at most h − 5 marks
+514	9	retain	At the final cut height five retains its one-mark budget.		for h ≥ 6, or seven pennies and one mark at h = 5. Repeating gives the stated
+514	10	revise	Reconstructing omitted siblings is a separate direction of the equivalence.	Show the remaining room for cleaning each one in top-down order.	small graph. Conversely, clean the omitted siblings from the top down, paying one
+514	11	retain	The final height-five sibling has a free clean construction in eight slots.		mark apiece for heights at least six and zero for the height-five sibling. Hold these
+514	12	revise	H minus five occupied slots leave seven free.	Count the held roots and marks spent first for the actual height of 36.	H − 5 roots. Seven slots and one mark remain, and each omitted predecessor is
+514	13	retain	Every previously omitted input has to be held during replay.		held throughout the replay.
+514	14	revise	The second reduction can make formerly impossible moves possible.	Mark the switch to a drawing that need only prove an exclusion.	Why does the climb fail at height 36? Give yourself an easier board. At the
+514	15	retain	The right-turn and distance counts label the fold unambiguously.		bottom, two addresses with the same length and the same number of right turns will
+514	16	retain	A shared square only records whether at least one of its places is occupied.		share a square. A penny at either address will do. If even this board keeps the last
+514	17	retain	Failure on an easier board is enough to exclude success on the original.		square out of reach, so does the tree. Fold the bottom tree by sending a node to the
+514	18	revise	A numbered example should connect this pair to an actual image.	Put the two-turn example on cell 4 of a numbered triangle.	pair (d, i ) of its depth and the number of right turns in its address. For instance, go
+514	19	retain	Left-right and right-left lead to two distinct original places.		left then right. Now start over and go right then left. You end at different nodes, but
+514	20	retain	Either representative can cause the same folded penny to appear.		both addresses have length two and one right turn. Put a penny at either one and
+514	21	retain	A lift that leaves another representative does nothing on the folded board.		the folded board shows a single penny on (2, 1). Lift the first while the second stays
+514	22	retain	Keeping that projected board unchanged is allowed by dropping the move.		down and the folded board doesn’t move. That’s one reason you can get a lower
+514	23	retain	Feasibility in the reverse direction is unnecessary here.		bound from this board without claiming that every folded play could be played on
+514	24	retain	Increasing depth and optionally the right-turn count gives the two child addresses.		the tree. In general the two children of (d, i ) go to (d + 1, i ) and (d + 1, i + 1). A
+514	25	retain	Occupancy of a cell is the union of all its representatives.		folded cell is occupied when any representative is occupied. Ignore moves leaving
+514	26	retain	A newly visible placement inherits both required child cells.		that status unchanged. A placement projects to a legal placement, a free lift of the
+514	27	retain	Lifting the last representative with both children available stays free.		last representative projects to a free lift, and a paid lift projects to a lift costing at
+514	28	retain	The cost upper bound survives a paid removal, and the chain itself is never folded.		most one. Leaves are freely toggleable subject to room. Keep the 31 chain positions
+514	29	revise	Twenty-one cells are the six rows of the foot.	Draw the cells and a compressed strip with the last numbered square still visible.	distinct. This relaxed graph has 21 triangle cells and 31 chain vertices.
+514	30	revise	The two numbering systems can make the target ambiguous.	Mark positions 1, 2, 30 and 31 above squares 21, 22, 50 and 51.	Number (d, i ) by d(d + 1)/2 + i and the chain by 21, . . . , 51. Represent a board
+514	31	revise	A bit mask identifies a board while its price belongs in a separate field.	Explain what a set bit represents before assigning a price to the board.	by the binary integer whose set bits are its pennies. The certificate assigns a label
+514	32	retain	The two totals partition all 279,411 listed boards.		c( B) to 279,411 boards. It labels 97,675 boards zero and 181,736 boards one. The
+514	33	revise	Local checks do not require visiting rows in play order.	Demonstrate an expensive route to a cheaply reachable board before the closure test.	following are all the obligations, so the table can be checked in any order.
+514	34	retain	An empty start and seven-penny cap are the two elementary table checks.		1. Check that the empty board has label zero. Every listed board has at most seven
+514	35	revise	Bit 51 clear means the target is physically bare in every row.	Use the printed square number in the check.	set bits and bit 51 clear.
+514	36	retain	A placement needs both a vacant supply slot and each required child.		2. For every board and vertex, allow placement when absent, with space and every
+514	37	retain	A lift can proceed with a missing child at the stated one-mark charge.		child present. Allow a lift whenever present. Charge one for a lift missing a child
+514	38	retain	The addition is of a move's own cost to the cheapest price for its start board.		and zero for every other allowed move. For each allowed toggle from B to D of
+514	39	revise	A successor can have a strictly cheaper label than that route pays.	Play the lift of 10 to leave only 16 and compare direct placement.	charge a with c( B) + a ≤ 1, check that D occurs and c( D ) ≤ c( B) + a.
+515	1	retain	Running heading still names the question of a last penny as the certificate ends.		I.15 Reaching the root with the last penny   515
+515	2	revise	Closure is an induction on the actual moves of any budgeted play.	Unpack the induction with the starting label and the next running total.	Induction on moves now gives a listed board of label at most the accumulated charge
+515	3	revise	The forbidden position is square 51, numbered 31 on the strip.	Refer to the square number the reader can find in the new drawing.	at every prefix of a play spending at most one mark. Thus chain position 31 cannot
+515	4	retain	Initializing a work list provides a reproducible count.		be reached. To reproduce the count, give the empty board label zero and put it on
+515	5	retain	Every legal move must be tried from a dequeued board.		a list of boards still to visit. Take one board off the list. Try every toggle allowed
+515	6	retain	The one-mark cap bounds costs, not the number of free moves.		above and add its mark cost to the board’s label. Discard totals above one. When
+515	7	retain	A later improvement has to replace a previous label.		the resulting board is new, or the total improves its old label, write down the total
+515	8	retain	An improved board goes back onto the work list to propagate its better routes.		and put that board on the list. Stop when the list is empty. There are finitely many
+515	9	revise	Finite termination needs both finitely many boards and finitely many improvements.	Say the only improvement on an old board is from one to zero.	boards and each old label can only decrease, so this process ends. Every label comes
+515	10	retain	Every generated price has a witness play and closure covers all cheaper possibilities.		from a play. The closure check shows that every play within the budget is covered.
+515	11	retain	Counting the final labels, rather than the work-list visits, produces the printed totals.		Counting the boards by their final labels gives the two totals above.
+515	12	revise	Failure with 31 gives at least 32.	Immediately pair the exclusion with the successful 32-mark side-branch play.	Consequently µ(36) ≥ 32. The all-height increase of at least one per level gives
+515	13	retain	The increase bound propagates the lower bound to every higher tree.		µ(h) ≥ h − 4 at every h ≥ 36. With the released-checkpoint construction this gives
+515	14	retain	Through 66 construction and exclusion agree. Beyond that retain both bounds for now.		µ(h) = h − 4 for 36 ≤ h ≤ 66. For 67 ≤ h ≤ 133, these bounds give two possible
+515	15	revise	At most one transition needs a reason.	Use the increase by at least one at each subsequent height.	values, h − 4 and h − 3, with at most one transition between them. At the higher
+515	16	retain	A mark left after first placement breaks the earlier no-paid-move suffix.		budget a mark can remain after the first placement, so the unmarked reversal used
+515	17	revise	The old reversal fails exactly when the emptying side paid for a lift.	Close on the missing step that the second jump proof will have to supply.	in the reduction needs a new argument there.
+515	18	revise	A finite reduction sounds remote before the reader knows the job.	Put the price and stock of the actual height-67 tree first.	There is still an exact finite reduction for the second jump. For 36 ≤ H ≤ 133,
+515	19	retain	The equivalent board still contains a tree of height 35.		a play for H − 4 marks exists exactly when a height-35 tree with a chain of length
+515	20	revise	The two fixed numbers for stock and marks are surprising.	Subtract the 32 cuts at 67 and show they leave 37 pennies and 31 marks.	H − 35 can be topped in 37 pennies and at most 31 marks. Repeat the forward
+515	21	retain	Stopping at parent height 36 uses the recently established floor.		reduction only at parent heights j ≥ 36. At each such height the newly proved floor
+515	22	retain	The whole budget has already gone when that parent is reached.		j − 4 exhausts the budget by the first placement. The unmarked reversal therefore
+515	23	retain	A retained occupied side is what allows a smaller stock after projection.		applies and the sibling has paid at least one mark. After H − 35 cuts the room and
+515	24	retain	Reversing the construction requires preparing each omitted root clean for one mark.		budget are as stated. Conversely, leave each omitted sibling root alone for one mark
+515	25	retain	The direction back works because its root can stay down through replay.		and keep it held while replaying the small graph. This reduces all remaining heights
+515	26	retain	The same reduced stock and budget apply for every height in the stated interval.		to the maximum attainable chain length for a single fixed tree. At height 35 the
+515	27	retain	At 35 the first root costs 30, leaving one mark to spend later.		floor is 30, so a 31-mark budget can leave one move paid after the first root. The
+515	28	revise	Iteration without ensuring sibling occupancy would lose the room argument.	Let the unspent mark explain where the earlier proof runs out.	same reduction cannot simply be iterated at that step.
+515	29	retain	The second table is detecting the necessary release of a side branch.		A second certificate gives a necessary feature of any H − 4 play at heights 52
+515	30	retain	The cuts below 36 now have a condition to check.		through 133. Try the same cuts below height 36, always choosing the last-empty
+515	31	retain	A sibling may only be dropped from the room count while it stays occupied.		side before the first tree-root placement. If its sibling stays occupied to the end, the
+515	32	retain	The sibling's earlier cost is deducted for children of height at least six.		projection still works and removes at least one mark at child heights six or more. If
+515	33	revise	At height 52 the first excluded chain already has 47 squares.	Take the prefix through position 47 to cover longer chains as well.	all siblings stayed occupied, the result would be a height-five foot with at least 47
+515	34	retain	Two marks are the allowance after cutting to the five-high foot.		chain positions, seven pennies and at most two marks.
+515	35	revise	The hidden row really has six leaves.	Cover numbered circles 15 through 20 on the preceding drawing.	To exclude this, fold the foot as before and omit its bottom row of six leaves. For
+515	36	revise	These five parents retain placement prerequisites despite covering the leaves.	Use 10 with children 15 and 16 as an actual move.	each of the five vertices immediately above that row, a placement needs room for
+515	37	retain	The penny being placed is additional, whereas one being lifted has already been counted.		two leaves and the new penny. A free lift needs room for the two leaves alongside
+515	38	revise	The three-place inequality includes two hidden supports.	Compare four visible pennies with five for placing a new 10.	the current board. With n visible pennies these requirements are n + 3 ≤ 7 and
+515	39	revise	The two-place inequality includes 10 among the visible pennies.	Compare the cost of lifting it with five down and with six.	n + 2 ≤ 7, respectively. Allow a lift at a cost of one if the latter fails. Every original
+515	40	retain	Forgetting the status of the leaves permits extra plays, so failure still suffices.		move projects to a move of no greater cost, or leaves the visible board unchanged.
+515	41	revise	The other cells keep their old rules, but the chain gets new numbers.	Number the surviving circles from 0 through 14 before attaching the chain.	All other visible vertices retain their former requirements. Number the 15 surviving
+516	1	retain	Running appendix heading continues the proof across the page turn.		516   I Working out the strip, the tree and the registers
+516	2	revise	After row removal the 47th strip position is no longer the earlier target square 51.	Calculate its new square number from the strip's new start at 15.	triangle cells first and the 47 chain positions next. The same two closure checks as
+516	3	retain	The first two counts concern minimal costs zero and one, not previous totals.		before, with mark budget two, accept 4,137 rows at label zero, 36,508 at one and
+516	4	revise	Bit 61 clear is the whole point of the inspection.	Translate it to the printed picture as a bare 47th square.	1,153,555 at two. Bit 61 is clear on every row. Start again from the empty board
+516	5	retain	Reproduction uses the changed budget and the two new hidden-support rules.		with budget two and the new placement and lift rules. The same list procedure
+516	6	retain	The old work-list recipe can be used unchanged after these substitutions.		produces these three totals.
+516	7	retain	Some chosen sibling has to empty or the impossible 47-square play would follow.		Thus at some parent height j from 6 through 35 the chosen sibling must become
+516	8	retain	Its parent has already been reached before that empty board.		empty after the first parent placement. In this projected play the prefix reaching
+516	9	retain	The price floor fixes how much of the budget could be left.		that parent already needs j − 5 marks. The two-child reversal proves that at least
+516	10	retain	The reversal forces the later extra mark on the first side to empty.		one later mark is necessary for either side to empty. Since the budget here is at most
+516	11	retain	Both inequalities must then be equalities because the total is capped.		j − 4, the prefix attains its floor exactly and the rest spends exactly one mark. This
+516	12	revise	The feature is necessary only for the range of plays this argument covered.	Give the tested range 52 through 133 explicitly.	is a necessary condition on any cheaper play above height 51. The construction
+516	13	revise	The height-66 construction is an instance of that release.	Name its concrete lift, the left input beside square 31.	through height 66 gives one way to use such a release.
+516	14	retain	An emptied side changes what can happen to the parent after the final charge.		There is also a restriction after the sibling first empties. For any height-h children
+516	15	retain	The argument is in the parent's h plus three slots.		with h ≥ 5, starting with one child empty, an unmarked play in h + 3 slots can
+516	16	retain	Holding both child roots again would recreate the already forbidden free reach.		never again hold both child roots. If it did, the last-empty argument would give
+516	17	retain	The constantly occupied other side removes at least one slot from the active child.		an unmarked reach from empty to one height-h root in h + 2 slots. Since a free
+516	18	retain	Both ways of changing the parent require both inputs when no marks remain.		placement or lift of the parent needs both child roots, the state of the parent is fixed
+516	19	retain	Keeping 31 illustrates the occupied case.		after the release. The new height-66 construction realizes this condition by keeping
+516	20	revise	A code identifier at the mathematical payoff interrupts the board picture.	Explain in the text that both an occupied and a bare parent are frozen.	position 31 held. The theorem ReleasedSide.frozen_parent also covers a parent
+516	21	retain	The other case is a permanently bare parent once the last mark is gone.		that was absent when the sibling became empty.
 516	22	pending			Why the second extra mark is forced at height 67. Follow the last mark. After it
 516	23	pending			is spent, every remaining lift needs its children on the board. A penny whose child
 516	24	pending			can never be put back is stuck there for the rest of the play. We’ll find such a penny
