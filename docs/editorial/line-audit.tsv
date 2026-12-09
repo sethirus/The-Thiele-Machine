@@ -14295,161 +14295,161 @@ page	line	decision	reading	revision	original
 431	26	retain	The slice contributions recover the plane-area claim for the actual dynamics.		the substitutions on each slice, and the sum of their areas. Together these give the
 431	27	retain	The result excludes zero energy, precisely where the exceptional resting trajectories were found.		area equality for every Lebesgue-measurable patch of nonzero energy at every real
 431	28	retain	“All real time” permits both inverse and forward motion; there is no bound on the elapsed time.		time.
-432	1	pending			APPENDIX H
-432	2	pending			The count for a sealed quantum
-432	3	pending			memory
-432	4	pending			Back to the pair in the safe on page 275.
-432	5	pending			H.1 A quantum memory with no fresh paper
-432	6	pending			Suppose you shut the lid on a noisy memory. Can it keep rescuing its own message
-432	7	pending			by moving the damage onto some other part inside? That sounds a lot like moving
-432	8	pending			an old mark onto a fresh square. We need to know what kind of message would
-432	9	pending			have to survive. Take one quantum bit. It’s the smallest quantum memory there is,
-432	10	pending			an arrow built out of two directions you can call 0 and 1, and what makes it more
-432	11	pending			than a coin is its phase, the part from chapter nineteen that only shows up when
-432	12	pending			things interfere.
-432	13	pending			In 2013 Michael Ben-Or, Daniel Gottesman and Avinatan Hassidim wrote a paper
-432	14	pending			called “Quantum Refrigerator” about a quantum computer sealed up tight. It has
-432	15	pending			n quantum bits. Between ticks it can do anything reversible it likes, but nobody
-432	16	pending			ever hands it a fresh bit, and nothing gets measured and fixed from outside; in their
-432	17	pending			words, “it is not possible to measure error syndromes and perform corrections based
-432	18	pending			on classical processing of the outcome.” And every tick, each bit takes a little noise:
-432	19	pending			with some chance p its phase gets flipped, while its 0 or 1 is left alone. Physicists
-432	20	pending			call that dephasing. An ordinary bit is never touched by it. The trouble is keeping a
-432	21	pending			quantum one.
-432	22	pending			So how long can a machine like that hold on to a quantum bit? Here’s the test
-432	23	pending			they used. Make two quantum bits that agree with each other in a way no pair
-432	24	pending			of coins can, an entangled pair, keep one of them somewhere safe, and hand the
-432	25	pending			other to the machine. Then wait, and see how many ticks later the machine can still
-432	26	pending			hand its half back with the pair agreeing the way it did. They proved it can’t last
-432	27	pending			much past about n cubed ticks, they figured a good error-correcting code, a way of
-432	28	pending			spreading one bit over many so that damage can be undone, gets about n over the
-432	29	pending			log of n, and they asked whether that ceiling could come down.
-432	30	pending			432
-433	1	pending			H.1 A quantum memory with no fresh paper   433
-433	2	pending			It can. But try counting the possible states of even one quantum bit and you’ll
-433	3	pending			never finish. What runs out in this box? Each noisy tick uses up some of the phase
-433	4	pending			difference the reader needs and increases uncertainty. A box with a fixed number of
-433	5	pending			bits can take only so much uncertainty. Let’s put a number on both sides of that bill.
-433	6	pending			Here’s where it comes out, so you know where the walk is going. A machine like
-433	7	pending			theirs hands its half back perfectly for no more than (1 minus 2p) squared times
-433	8	pending			(n + 1) over 4p(1 minus p) ticks, and for a little longer if you’ll settle for nearly.
-433	9	pending			That grows in step with n, where their ceiling grew with its cube. The walk has four
-433	10	pending			steps: how much room the machine has, how much of it a tick uses, how much a
-433	11	pending			machine has to be holding to pass the test, and the division at the end.
-433	12	pending			The room. How many places does it have? Count room the way chapter twenty
-433	13	pending			counted it, in uncertainty. For a quantum state the count is John von Neumann’s,
-433	14	pending			and it comes to this. Of all the questions you could put to the state that have a full
-433	15	pending			set of answers ruling each other out, take the one whose answer you’re least unsure
-433	16	pending			of, and count Shannon’s uncertainty of that answer. The machine’s n quantum bits
-433	17	pending			and the half in the safe make n plus one. A question like that has 2 to the n plus one
-433	18	pending			answers, so the most uncertainty they can hold is n plus one bits, and they hold that
-433	19	pending			much only when every answer to every such question is as likely as every other. Call
-433	20	pending			that the even spread, as before. That’s all the room there is.
-433	21	pending			And the uncertainty in there never goes down, because every step the machine
-433	22	pending			takes keeps the even spread, the reversible ones and the noise both. For ordinary
-433	23	pending			chances chapter twenty showed that in a line: every chance after such a step is an
-433	24	pending			average of chances before, and averaging only spreads things out.
-433	25	pending			For quantum states I’ll use the same theorem three times. The proof for finite
-433	26	pending			machines is on page 445. Here’s what it says. It’s about how far one state sits from
-433	27	pending			another, counted in bits. With ordinary chances the count goes like this. Chapter
-433	28	pending			twenty charged each state the number of halvings it takes to single it out, and a
-433	29	pending			spread’s uncertainty is the average charge. Now plan your halvings for one spread
-433	30	pending			while the cards are dealt from another. You’ll pay more on average than if you’d
-433	31	pending			planned for the spread you got, and the extra is the gap from the spread you got to
-433	32	pending			the one you planned for. Quantum states have the same count, with von Neumann’s
-433	33	pending			uncertainty in Shannon’s place. The theorem is Göran Lindblad’s, from 1975: put
-433	34	pending			two states through the same step, any step a machine or its noise can take, and the
-433	35	pending			gap between them never grows.
-433	36	pending			Here’s the first use. Plan for the even spread and every answer is charged the full
-433	37	pending			n plus one halvings, so the gap from any state to the even spread is n plus one, less
-433	38	pending			that state’s uncertainty. A step that keeps the even spread sends the even spread to
-433	39	pending			itself. So the gap can’t grow, and that says the uncertainty can’t fall.
-433	40	pending			What a tick uses. How much does a tick use? Look at the part of the machine’s
-433	41	pending			state that ties a 0 to a 1 on the same bit. That’s where the phase lives, and it’s what
-434	1	pending			434   H The count for a sealed quantum memory
-434	2	pending			the noise eats. Call how much of it is left the coherence, and measure it the way
-434	3	pending			the room was measured, by how far the uncertainty would rise if every phase were
-434	4	pending			washed out. That rise is a gap too, from the state to its washed-out twin. A plan
-434	5	pending			made for the twin takes no notice of phase, so it costs the same on average whether
-434	6	pending			the phases are there or not, and with them gone it costs the twin’s own uncertainty.
-434	7	pending			The extra over the state’s own uncertainty is the rise.
-434	8	pending			Each tick multiplies each of those ties by 1 minus 2p, once for every bit it spans.
-434	9	pending			With chance 1 minus p a bit’s tie is left alone and with chance p its sign is flipped,
-434	10	pending			and 1 minus p of it less p of it is 1 minus 2p of it. If you measure the ties by their
-434	11	pending			squares, the way the collision weight did back in the noisy steps, every square gets
-434	12	pending			multiplied by (1 minus 2p) squared at least once. So a tick leaves at most (1 minus
-434	13	pending			2p) squared of them and takes at least the rest, 1 minus (1 minus 2p) squared,
-434	14	pending			which is 4p(1 minus p).
-434	15	pending			Measured in uncertainty the share comes out the same: a tick leaves at most (1
-434	16	pending			minus 2p) squared of the coherence it finds, whatever’s in the safe and however
-434	17	pending			many bits the machine has. That takes more than squaring. Here’s the road, one bit
-434	18	pending			first.
-434	19	pending			One bit, on a dial. Take one bit of the machine and let everything else ride along
-434	20	pending			untouched, the other bits and the half in the safe. Split the state into two parts: the
-434	21	pending			part that stays the same when this bit’s phase is flipped, and the part that changes
-434	22	pending			sign. The first part is the state with this bit’s phase washed out. The second is this
-434	23	pending			bit’s ties. So the state is the washed-out part plus the ties. Flip this bit’s phase and
-434	24	pending			you get its mirror, the washed-out part minus the ties. The noise hands you the
-434	25	pending			state with chance 1 minus p and its mirror with chance p, and on average that’s the
-434	26	pending			washed-out part plus 1 minus 2p of the ties. Put that on a dial. At setting s you have
-434	27	pending			the washed-out part plus s times the ties. At 1 it’s the state you started with, at 0
-434	28	pending			the phase is gone, at minus 1 it’s the mirror, and a tick turns the dial from 1 down
-434	29	pending			to 1 minus 2p.
-434	30	pending			Now watch this bit’s coherence as the dial turns. That’s how far the uncertainty
-434	31	pending			at setting s sits below the uncertainty at zero. It’s nothing at zero. It’s the same at s
-434	32	pending			as at minus s, because those two settings are each other’s mirrors, flipping a phase is
-434	33	pending			a reversible step, and a reversible step leaves uncertainty where it was. And it bends
-434	34	pending			upward, harder the further the dial is from zero.
-434	35	pending			That last one is the one step in this chapter that isn’t kitchen arithmetic. It’s a
-434	36	pending			calculation with the state’s whole table of numbers, the algebra of matrices, and it
-434	37	pending			borrows nothing. I’ll say what it gives, and then write it out for anyone who wants
-434	38	pending			to check it. How hard the curve bends at a setting comes out as squares added up, so
-434	39	pending			the bend is never negative. How the bend itself curves comes out as fourth powers
-434	40	pending			added up, and that’s never negative either, so the bend, drawn against the dial, is a
-435	1	pending			H.1 A quantum memory with no fresh paper   435
-435	2	pending			bowl. It’s the same on both sides of zero, like the coherence, and a bowl like that is
-435	3	pending			lowest at zero and climbs both ways.
-435	4	pending			Here is that calculation, in the shorthand of matrices. Think of a table acting on
-435	5	pending			an arrow. A table that doubles horizontal lengths and leaves vertical lengths alone
-435	6	pending			stretches a horizontal arrow by two and a vertical one by one. Those scale factors are
-435	7	pending			called eigenvalues. For a quantum state, the scale factors of its table give the weights
-435	8	pending			that enter the uncertainty count. Write ρs = σ + sX for the state at setting s, with σ
-435	9	pending			the washed-out part and X the ties, and count uncertainty in natural logs, which
-435	10	pending			only changes the unit. The coherence at setting s is c(s) = U (σ) − U (ρs ), where
-435	11	pending			U (ρ) = −Tr ρ ln ρ and Tr adds up a table’s diagonal. If ρs has zero eigenvalues, do
-435	12	pending			the sums on the part of the table that isn’t empty, and let the setting run up to 1 at
-435	13	pending			R∞
-435	14	pending			the end. The rate of change of ln ρs is 0 (ρs + r )−1 X (ρs + r )−1 dr, and from it
-435	15	pending			Z ∞
-435	16	pending			c′′ (s) =         Tr Yr2 dr,   Yr = (ρs + r )−1/2 X (ρs + r )−1/2 .
-435	17	pending			0
-435	18	pending			Each Yr has real numbers for its eigenvalues, and Tr Yr2 is the sum of their squares.
-435	19	pending			Differentiate Tr Yr2 twice more in s, using that the rate of change of (ρs + r )−1 is
-435	20	pending			−(ρs + r )−1 X (ρs + r )−1 , and it comes to 6 Tr Yr4 , six times the sum of their fourth
-435	21	pending			powers. Those are the squares and the fourth powers.
-435	22	pending			The rest is a car pulling away from a stop. Let the dial setting be the time, the
-435	23	pending			coherence the distance covered, and the bend how hard the car is speeding up. It
-435	24	pending			starts at zero, and it starts standing still, since a curve that’s the same on both sides
-435	25	pending			of zero is flat there. If a car speeds up at a steady rate, the distance goes as the
-435	26	pending			square of the time: in the first half of the trip it covers a quarter of the road. If it
-435	27	pending			speeds up harder and harder, the early part of the trip gets less than that. So with
-435	28	pending			the dial at 1 minus 2p, the coherence on this bit is at most (1 minus 2p) squared of
-435	29	pending			what it is with the dial at 1. One bit’s noise leaves at most (1 minus 2p) squared of
-435	30	pending			that bit’s coherence, whatever is riding along.
-436	1	pending			436   H The count for a sealed quantum memory
-436	2	pending			a car that speeds
-436	3	pending			up steadily
-436	4	pending			what the
-436	5	pending			the coherence                         (1 − 2p)2 of what
-436	6	pending			tick found
-436	7	pending			the tick found
-436	8	pending			what it left             one tick
-436	9	pending			the dial
-436	10	pending			−1                                 0              1 − 2p           1
-436	11	pending			THE MIRROR                      PHASE GONE                        T H E S TAT E
-436	12	pending			One bit on the dial. The coherence is nothing at zero and the same on both sides, and it bends harder the
-436	13	pending			further out the dial goes. So it stays under the dashed curve, the road of a car that speeds up steadily, and
-436	14	pending			at 1 − 2p it’s at most (1 − 2p)2 of what it is at 1.
+432	1	retain	H identifies the appendix that carries the quantitative proof after the dome calculation.		APPENDIX H
+432	2	retain	The title tells me what is being counted around before any noise model is chosen.		The count for a sealed quantum
+432	3	retain	“Memory” completes the object across the title wrap. The lid matters throughout the proof.		memory
+432	4	revise	A page number alone leaves me without a job when I get there.	Open with lending one bit, locking its partner away and asking how to check what comes back.	Back to the pair in the safe on page 275.
+432	5	retain	Fresh paper names the spare clean bits whose absence the experiment will enforce.		H.1 A quantum memory with no fresh paper
+432	6	revise	I can shut the lid, but can't yet tell what a successful rescue would look like.	Give the joint YES test a score before introducing the box.	Suppose you shut the lid on a noisy memory. Can it keep rescuing its own message
+432	7	revise	Moving damage between parts is possible inside, but what can I move and when?	Allow a reversible operation on the box between noisy ticks.	by moving the damage onto some other part inside? That sounds a lot like moving
+432	8	revise	The old-mark comparison doesn't specify who receives the message or how to check it.	Give the lender one partner and the machine the other.	an old mark onto a fresh square. We need to know what kind of message would
+432	9	retain	One quantum bit is the thing lent. The examiner needs the partner too.		have to survive. Take one quantum bit. It’s the smallest quantum memory there is,
+432	10	revise	Two directions alone also describe the faces of my coin. I need something to do with the arrows.	Give the two pair amplitudes the same sign, then reverse just one.	an arrow built out of two directions you can call 0 and 1, and what makes it more
+432	11	revise	Phase needs an observation other than an earlier chapter number.	Compare the two sign choices with the joint reader.	than a coin is its phase, the part from chapter nineteen that only shows up when
+432	12	revise	Interference ends the sentence without telling me how to recognize it.	Explain which contributions add to a YES and which cancel.	things interfere.
+432	13	retain	All three named researchers get credit for the sealed-box question and its date.		In 2013 Michael Ben-Or, Daniel Gottesman and Avinatan Hassidim wrote a paper
+432	14	retain	The title Quantum Refrigerator identifies the paper and suggests why an outside supply matters.		called “Quantum Refrigerator” about a quantum computer sealed up tight. It has
+432	15	retain	The n counts the bit lent as well as the spares. Reversible work is between ticks.		n quantum bits. Between ticks it can do anything reversible it likes, but nobody
+432	16	retain	Nobody can supply clean bits or send a correction into the box during the trial.		ever hands it a fresh bit, and nothing gets measured and fixed from outside; in their
+432	17	revise	“Error syndromes” in a quotation presupposes a piece of equipment the reader hasn't seen.	Describe somebody peeking at an error reading.	words, “it is not possible to measure error syndromes and perform corrections based
+432	18	revise	Classical processing is a restriction on the outside correction route, not a ban on the machine doing reversible work.	Say who can't send instructions back and when each noise coin is tossed.	on classical processing of the outcome.” And every tick, each bit takes a little noise:
+432	19	revise	Flipping “its phase” can sound like reversing the entire arrow, which leaves its state unchanged.	Reverse the sign on the 1 contribution; the 00 part of the pair stays put.	with some chance p its phase gets flipped, while its 0 or 1 is left alone. Physicists
+432	20	retain	An ordinary bit survives this particular noise. Trying a definite zero and a definite one tests that claim.		call that dephasing. An ordinary bit is never touched by it. The trouble is keeping a
+432	21	retain	The endangered object is the quantum relationship to the partner. A returned matching number alone won't do.		quantum one.
+432	22	retain	Counting ticks requires a pass condition; I can now take the final reader's YES frequency.		So how long can a machine like that hold on to a quantum bit? Here’s the test
+432	23	revise	Coins can certainly agree. That property on its own cannot be the advertised test.	A coin copied onto a second coin gives the same number readings, even though the two phase preparations differ.	they used. Make two quantum bits that agree with each other in a way no pair
+432	24	retain	The bit in the safe is the one outside the noisy machine for the whole wait.		of coins can, an entangled pair, keep one of them somewhere safe, and hand the
+432	25	retain	The returned bit can be any physical bit so long as it passes the specified test with its partner.		other to the machine. Then wait, and see how many ticks later the machine can still
+432	26	revise	“Agreeing the way it did” leaves me guessing which test they ran.	Give the original and sign-reversed preparations to the same joint test.	hand its half back with the pair agreeing the way it did. They proved it can’t last
+432	27	revise	The cubic ceiling and the authors' proposal play different parts in the argument.	Give the ceiling its own sentence, followed by what a code might achieve.	much past about n cubed ticks, they figured a good error-correcting code, a way of
+432	28	retain	Spreading the one bit over many already draws from the sealed supply.		spreading one bit over many so that damage can be undone, gets about n over the
+432	29	retain	The question is about the gap between an upper limit and a proposed storage time.		log of n, and they asked whether that ceiling could come down.
+432	30	retain	The bottom folio locates the first appendix leaf without adding a step to the test.		432
+433	1	retain	The running head repeats the question about clean supplies after the opener.		H.1 A quantum memory with no fresh paper   433
+433	2	retain	Counting every possible preparation won't terminate even for one bit. This is why a different count is needed.		It can. But try counting the possible states of even one quantum bit and you’ll
+433	3	revise	Saying each tick uses phase silently assumes there is phase present to lose.	Start with the certainty of one joint reading and later count what a wash can actually remove.	never finish. What runs out in this box? Each noisy tick uses up some of the phase
+433	4	revise	The relevant uncertainty belongs to box and safe together.	Count directions for all n box bits and the safe bit.	difference the reader needs and increases uncertainty. A box with a fixed number of
+433	5	retain	The finite ceiling belongs to entropy in bits. It can be compared to a per-tick increase in the same unit.		bits can take only so much uncertainty. Let’s put a number on both sides of that bill.
+433	6	revise	A roadmap should tell me which experiment this limit could rule out.	Fix the noise and a score such as nine passes in ten.	Here’s where it comes out, so you know where the walk is going. A machine like
+433	7	revise	Perfect return sounds as if it is achievable for many ticks under the displayed upper bound.	Explain the first-tick chance of complete washout.	theirs hands its half back perfectly for no more than (1 minus 2p) squared times
+433	8	revise	“For a little longer” has no fixed meaning when the target score approaches a half.	Compare lifetimes at a fixed imperfect score.	(n + 1) over 4p(1 minus p) ticks, and for a little longer if you’ll settle for nearly.
+433	9	retain	The contrast of linear and cubic growth can be tried by doubling n.		That grows in step with n, where their ceiling grew with its cube. The walk has four
+433	10	revise	“How much of it” is unclear until I know whether I'm losing coherence or filling entropy room.	Ask a separate question about the room and then about what a tick takes.	steps: how much room the machine has, how much of it a tick uses, how much a
+433	11	retain	The final comparison still needs both enough coherence to pass and a finite amount of entropy room.		machine has to be holding to pass the test, and the division at the end.
+433	12	revise	Asking for a number of places repeats the count that just failed for a single bit.	Put one pair through alternative readings before counting uncertainty.	The room. How many places does it have? Count room the way chapter twenty
+433	13	retain	Von Neumann receives credit for the state's entropy. The quantity is a minimum over allowed complete readings.		counted it, in uncertainty. For a quantum state the count is John von Neumann’s,
+433	14	revise	“A full set of answers” could include one coarse answer lumping all outcomes together.	Require a separate answer for every direction of a perpendicular basis.	and it comes to this. Of all the questions you could put to the state that have a full
+433	15	retain	Which question is least uncertain depends on what I prepared. The original pair has a certain joint reading.		set of answers ruling each other out, take the one whose answer you’re least unsure
+433	16	retain	Shannon's uncertainty belongs to the answer distribution of each reading.		of, and count Shannon’s uncertainty of that answer. The machine’s n quantum bits
+433	17	revise	“Two to the n plus one” can be heard two different ways.	Write the exponent and count one factor of two for each bit including the safe.	and the half in the safe make n plus one. A question like that has 2 to the n plus one
+433	18	retain	Equal odds across all possible answers attain the largest uncertainty.		answers, so the most uncertainty they can hold is n plus one bits, and they hold that
+433	19	retain	For maximum state entropy the even chances must survive the choice of complete basis.		much only when every answer to every such question is as likely as every other. Call
+433	20	retain	The even spread supplies a specific state to compare against later.		that the even spread, as before. That’s all the room there is.
+433	21	revise	The monotone quantity is the joint uncertainty; a part can get tidier by dumping disorder on another part.	Say explicitly that it's the joint state's entropy.	And the uncertainty in there never goes down, because every step the machine
+433	22	retain	Both reversible box moves and the noise fix the even state.		takes keeps the even spread, the reversible ones and the noise both. For ordinary
+433	23	revise	An ordinary averaging argument doesn't yet cover quantum states.	Give the fair-coin cost as the route into the quantum contraction theorem.	chances chapter twenty showed that in a line: every chance after such a step is an
+433	24	revise	An averaging step may leave an already even spread unchanged.	Include the option that the entropy stays put.	average of chances before, and averaging only spreads things out.
+433	25	retain	Three uses of the same comparison let me recognize it again at the later test.		For quantum states I’ll use the same theorem three times. The proof for finite
+433	26	retain	The internal page reference leads to the actual finite-dimensional proof.		machines is on page 445. Here’s what it says. It’s about how far one state sits from
+433	27	revise	I need the order of the two states in this gap; “how far” alone sounds symmetric.	Plan for the fair coin, then receive the always-heads coin.	another, counted in bits. With ordinary chances the count goes like this. Chapter
+433	28	retain	The price of an outcome is in bits of surprise, so a fair head costs one.		twenty charged each state the number of halvings it takes to single it out, and a
+433	29	retain	The spread used to plan my prices need not be the one that supplies the outcome.		spread’s uncertainty is the average charge. Now plan your halvings for one spread
+433	30	revise	A mistaken plan can tie the right one if the distributions agree.	Compare specific incompatible plans with known costs.	while the cards are dealt from another. You’ll pay more on average than if you’d
+433	31	retain	The extra charge is an average over the coin actually tossed.		planned for the spread you got, and the extra is the gap from the spread you got to
+433	32	revise	Simply replacing Shannon's name doesn't construct a quantum relative entropy.	Name the directed quantum quantity and then evaluate it for the even plan.	the one you planned for. Quantum states have the same count, with von Neumann’s
+433	33	retain	Lindblad receives credit with his 1975 result attached to the actual same-operation claim.		uncertainty in Shannon’s place. The theorem is Göran Lindblad’s, from 1975: put
+433	34	retain	Both inputs go through one physical operation for the comparison to apply.		two states through the same step, any step a machine or its noise can take, and the
+433	35	retain	“Never grows” includes equality for reversible operations.		gap between them never grows.
+433	36	retain	The even plan charges the same number of bits in every direction.		Here’s the first use. Plan for the even spread and every answer is charged the full
+433	37	retain	Subtracting the state's actual entropy from n+1 measures the excess cost.		n plus one halvings, so the gap from any state to the even spread is n plus one, less
+433	38	retain	The comparison plan has to be fixed by this operation. General quantum operations need not fix it.		that state’s uncertainty. A step that keeps the even spread sends the even spread to
+433	39	retain	A nonincreasing gap to that fixed state gives the thermostat-like conclusion without outside cooling.		itself. So the gap can’t grow, and that says the uncertainty can’t fall.
+433	40	revise	A tie “on the same bit” doesn't tell me what the other bits of the table are doing.	Name two box strings which differ in just one position.	What a tick uses. How much does a tick use? Look at the part of the machine’s
+433	41	revise	“This” runs past the page turn before I know which part of the state the noise changes.	Make two sets of experimental instructions and wash out just the box in the second.	state that ties a 0 to a 1 on the same bit. That’s where the phase lives, and it’s what
+434	1	retain	The left folio and appendix title bring back the object of the count at the turn.		434   H The count for a sealed quantum memory
+434	2	retain	Coherence needs an operational unit. The count here is an entropy difference in bits.		the noise eats. Call how much of it is left the coherence, and measure it the way
+434	3	revise	Washing “every phase” might erase the half in the safe as well.	Toss the fair sign-flip coins on box bits only.	the room was measured, by how far the uncertainty would rise if every phase were
+434	4	retain	The reference twin in the directed gap is the fully washed joint state.		washed out. That rise is a gap too, from the state to its washed-out twin. A plan
+434	5	revise	A plan can “take no notice” only after I know which table entries its reading uses.	Break the twin into blocks by box string.	made for the twin takes no notice of phase, so it costs the same on average whether
+434	6	retain	The chance of an answer in a twin eigenbasis is the same in the two preparations because the retained blocks agree.		the phases are there or not, and with them gone it costs the twin’s own uncertainty.
+434	7	retain	Subtracting the original entropy now gives precisely the rise caused by the full wash.		The extra over the state’s own uncertainty is the rise.
+434	8	revise	Which bits a tie “spans” needs a test I can perform on a pair of strings.	Put 00 beside 01 and then 00 beside 11.	Each tick multiplies each of those ties by 1 minus 2p, once for every bit it spans.
+434	9	retain	The hidden choice is between preserving the sign and reversing it, with probabilities summing to one.		With chance 1 minus p a bit’s tie is left alone and with chance p its sign is flipped,
+434	10	retain	Subtracting p from 1-p gives the mean multiplier on this single distinguishing bit.		and 1 minus p of it less p of it is 1 minus 2p of it. If you measure the ties by their
+434	11	retain	The square in this easy comparison is the square of a magnitude; an amplitude may be complex.		squares, the way the collision weight did back in the noisy steps, every square gets
+434	12	retain	At least one distinguishing position is needed before the q-squared bound applies to an entry.		multiplied by (1 minus 2p) squared at least once. So a tick leaves at most (1 minus
+434	13	revise	The fraction left refers to the sum of squared off-block magnitudes, not the number of ties.	State exactly which magnitudes are squared and added; the fraction taken is the complement.	2p) squared of them and takes at least the rest, 1 minus (1 minus 2p) squared,
+434	14	retain	Expanding the complement gives four p times one minus p. The later entropy bound uses that same number.		which is 4p(1 minus p).
+434	15	retain	Getting the same fraction in entropy needs its own proof; the two counts need not agree on a state.		Measured in uncertainty the share comes out the same: a tick leaves at most (1
+434	16	retain	No condition is placed on the phase or size of the safe in the one-bit proof.		minus 2p) squared of the coherence it finds, whatever’s in the safe and however
+434	17	retain	It's legitimate to start with just one bit because everything else rides along.		many bits the machine has. That takes more than squaring. Here’s the road, one bit
+434	18	retain	“First” completes the order of the calculation; a later stage has to put the bits back together.		first.
+434	19	retain	Only the chosen box bit takes noise while all other coordinates remain in the state.		One bit, on a dial. Take one bit of the machine and let everything else ride along
+434	20	retain	Leave the safe untouched, even if the chosen bit is entangled with it.		untouched, the other bits and the half in the safe. Split the state into two parts: the
+434	21	retain	Sign flip splits the table into the unchanged blocks and the reversing ties.		part that stays the same when this bit’s phase is flipped, and the part that changes
+434	22	retain	The washed-out state is made by an equal mixture of a state and its mirror.		sign. The first part is the state with this bit’s phase washed out. The second is this
+434	23	retain	The original is recovered by adding the removed ties back to that average.		bit’s ties. So the state is the washed-out part plus the ties. Flip this bit’s phase and
+434	24	retain	Flipping changes the sign in front of the ties and leaves the average alone.		you get its mirror, the washed-out part minus the ties. The noise hands you the
+434	25	retain	The two mixture weights describe actual alternative preparations.		state with chance 1 minus p and its mirror with chance p, and on average that’s the
+434	26	retain	The dial value after the tick is the difference of those weights.		washed-out part plus 1 minus 2p of the ties. Put that on a dial. At setting s you have
+434	27	retain	The zero setting averages both preparations evenly; one restores the original.		the washed-out part plus s times the ties. At 1 it’s the state you started with, at 0
+434	28	retain	“Down” still allows crossing zero when a flip is more likely than no flip.		the phase is gone, at minus 1 it’s the mirror, and a tick turns the dial from 1 down
+434	29	revise	The bare formula at the end of the paragraph could use a setting I can find on the picture.	Work p=1/5 and move the pointer to 3/5.	to 1 minus 2p.
+434	30	retain	The height measured is the uncertainty lost relative to the zero setting.		Now watch this bit’s coherence as the dial turns. That’s how far the uncertainty
+434	31	retain	The coherence is zero at zero because the state already equals its washed twin.		at setting s sits below the uncertainty at zero. It’s nothing at zero. It’s the same at s
+434	32	retain	The two opposite settings are related by a phase flip.		as at minus s, because those two settings are each other’s mirrors, flipping a phase is
+434	33	retain	A reversible change of basis preserves entropy, which proves evenness of the height.		a reversible step, and a reversible step leaves uncertainty where it was. And it bends
+434	34	revise	“Harder” does the work of a derivative in the next argument.	Say which second derivative must be nondecreasing.	upward, harder the further the dial is from zero.
+434	35	revise	Telling me the arithmetic isn't kitchen arithmetic doesn't tell me where to begin.	Start the calculation with the scale factors and entropy of one state.	That last one is the one step in this chapter that isn’t kitchen arithmetic. It’s a
+434	36	retain	The table is of the joint state. Its positive directions determine which logarithms exist.		calculation with the state’s whole table of numbers, the algebra of matrices, and it
+434	37	revise	“Borrows nothing” doesn't supply the missing logarithm derivative.	Derive the logarithm formula from an integral checked one direction at a time.	borrows nothing. I’ll say what it gives, and then write it out for anyone who wants
+434	38	retain	Squares of real eigenvalues explain why the height's second derivative is nonnegative.		to check it. How hard the curve bends at a setting comes out as squares added up, so
+434	39	retain	Fourth powers are a claim about how the second derivative itself changes.		the bend is never negative. How the bend itself curves comes out as fourth powers
+434	40	retain	The sum of fourth powers implies convexity of the bend, with the endpoint limit still to check.		added up, and that’s never negative either, so the bend, drawn against the dial, is a
+435	1	retain	The H.1 running head and outer folio are clear above the continuation of the sentence.		H.1 A quantum memory with no fresh paper   435
+435	2	retain	The bowl has its center at zero because the original height is even.		bowl. It’s the same on both sides of zero, like the coherence, and a bowl like that is
+435	3	retain	From convexity and evenness I only need nondecreasing curvature on the positive half.		lowest at zero and climbs both ways.
+435	4	retain	An arrow is helpful if I know what multiplication by a table does to it.		Here is that calculation, in the shorthand of matrices. Think of a table acting on
+435	5	retain	Stretching along an axis introduces the special directions without needing a machine yet.		an arrow. A table that doubles horizontal lengths and leaves vertical lengths alone
+435	6	retain	The scale factors belong to those directions, not to an arbitrary arrow.		stretches a horizontal arrow by two and a vertical one by one. Those scale factors are
+435	7	retain	Eigenvalues of a state are nonnegative probabilities; the story needs the zero case for the log.		called eigenvalues. For a quantum state, the scale factors of its table give the weights
+435	8	retain	Rho with subscript s is the state after mixing at the indicated setting.		that enter the uncertainty count. Write ρs = σ + sX for the state at setting s, with σ
+435	9	retain	Sigma survives the wash; X contains the ties. Natural logs rescale the vertical units.		the washed-out part and X the ties, and count uncertainty in natural logs, which
+435	10	retain	The height is the entropy at the center less the entropy at the indicated setting.		only changes the unit. The coherence at setting s is c(s) = U (σ) − U (ρs ), where
+435	11	retain	The trace adds the diagonal and x log x needs its continuous value at zero.		U (ρ) = −Tr ρ ln ρ and Tr adds up a table’s diagonal. If ρs has zero eigenvalues, do
+435	12	revise	“The part ... that isn't empty” might vary as I turn the dial.	Work on the fixed support of sigma and explain why both mixture weights stay positive in the interior.	the sums on the part of the table that isn’t empty, and let the setting run up to 1 at
+435	13	revise	The integral sign stranded by text extraction belongs to the log derivative below.	Give the scalar log identity a separate full display and derive its matrix use.	R∞
+435	14	revise	The derivative of log rho is written down without enough to verify the ordering of factors.	Differentiate the inverse identity and insert the two inverses on either side of X.	the end. The rate of change of ln ρs is 0 (ρs + r )−1 X (ρs + r )−1 dr, and from it
+435	15	retain	The second integral is the curvature integral; r runs from zero to infinity.		Z ∞
+435	16	retain	Symmetrizing with the inverse square roots gives a Hermitian table with real spectrum.		c′′ (s) =         Tr Yr2 dr,   Yr = (ρs + r )−1/2 X (ρs + r )−1/2 .
+435	17	retain	The lower limit belongs beneath the printed integral even though extraction put it on another line.		0
+435	18	retain	Adding squares over its real eigenvalues gives a nonnegative trace.		Each Yr has real numbers for its eigenvalues, and Tr Yr2 is the sum of their squares.
+435	19	retain	Differentiating the squared trace must also account for all occurrences of the inverse.		Differentiate Tr Yr2 twice more in s, using that the rate of change of (ρs + r )−1 is
+435	20	retain	The factor of six follows by cycling the factors in the trace after two inverse differentiations.		−(ρs + r )−1 X (ρs + r )−1 , and it comes to 6 Tr Yr4 , six times the sum of their fourth
+435	21	retain	Fourth powers cannot be negative. That proves convexity of the second derivative.		powers. Those are the squares and the fourth powers.
+435	22	retain	A car pulling away from rest makes the two derivatives physically distinguishable.		The rest is a car pulling away from a stop. Let the dial setting be the time, the
+435	23	retain	Distance stands for coherence and acceleration for its second derivative.		coherence the distance covered, and the bend how hard the car is speeding up. It
+435	24	retain	Flatness at zero follows from evenness and differentiability there.		starts at zero, and it starts standing still, since a curve that’s the same on both sides
+435	25	retain	Steady acceleration is the comparison case for the dashed curve.		of zero is flat there. If a car speeds up at a steady rate, the distance goes as the
+435	26	revise	“Half of the trip” can mean half the distance by definition.	Say the first half of the time and one quarter of the final distance.	square of the time: in the first half of the trip it covers a quarter of the road. If it
+435	27	revise	The intuitive car comparison still needs to apply to a curve that only weakly increases its acceleration.	Integrate the acceleration twice and factor out s squared.	speeds up harder and harder, the early part of the trip gets less than that. So with
+435	28	retain	At the tick setting the bound compares a height to that same state's full height.		the dial at 1 minus 2p, the coherence on this bit is at most (1 minus 2p) squared of
+435	29	retain	The starting height can change with the other bits; the factor does not.		what it is with the dial at 1. One bit’s noise leaves at most (1 minus 2p) squared of
+435	30	retain	Anything carried along stays inside the state used to prove the inequality.		that bit’s coherence, whatever is riding along.
+436	1	retain	The appendix title and even folio precede the dial drawing.		436   H The count for a sealed quantum memory
+436	2	revise	The first half of the car label sits over the dashed comparison curve.	Label it steady acceleration so the distance-vs-time comparison has a precise name.	a car that speeds
+436	3	revise	“Up steadily” could also sound like steady speed.	Complete the new label with acceleration.	up steadily
+436	4	retain	The start-of-tick label is beside the right edge at full height.		what the
+436	5	retain	The label on the solid curve names the quantity, while the separate upper dot is a fraction of the starting height.		the coherence                         (1 − 2p)2 of what
+436	6	retain	“Tick found” belongs beside the full-height guide, not the red stop.		tick found
+436	7	retain	The second “tick found” finishes the squared-fraction label on the comparison guide.		the tick found
+436	8	retain	The red line and arrow give the height left and the change in setting respectively.		what it left             one tick
+436	9	retain	The dial label identifies the horizontal slot, not the plotted height.		the dial
+436	10	retain	All four tick marks correspond to mirror, complete wash, noisy mix and original.		−1                                 0              1 − 2p           1
+436	11	retain	The three endpoint/center labels agree with the sign choices in the text.		THE MIRROR                      PHASE GONE                        T H E S TAT E
+436	12	revise	The caption described a generic curve where a quantitative example can be checked.	Plot the actual one-bit plus preparation and say what state was used.	One bit on the dial. The coherence is nothing at zero and the same on both sides, and it bends harder the
+436	13	revise	The dashed path represents normalized constant acceleration.	Give its equation and set the flip chance to one fifth.	further out the dial goes. So it stays under the dashed curve, the road of a car that speeds up steadily, and
+436	14	revise	I can now check the indicated inequality with two numbers instead of judging it by eye.	Label the example's 0.278 remaining bits versus the 0.36-bit upper limit.	at 1 − 2p it’s at most (1 − 2p)2 of what it is at 1.
 436	15	pending			All n bits. Wash them out one at a time, bit one, then bit two as well, and on
 436	16	pending			down the row. The uncertainty climbs in n stages, and the coherence, which is the
 436	17	pending			whole climb, is the stages added up. Stage i is the coherence on bit i alone, in the
