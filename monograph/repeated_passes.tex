@@ -12,7 +12,7 @@ Second pass & $(2,0,1)$ & $(1,0,2)$ & $(1,2,0)$
 \end{center}
 Try 001. The last bit on the first pass takes you from 0 to 1. The very same bit on the second pass takes you from 1 to 2. Try all eight inputs, from 000 up to 111 in binary order. The finishes are $0,2,1,1,2,1,2,2$. Only a row of zeros ends on 0. The one-pass free wall really can break on a second reading.
 
-There is still a limit for any fixed number of passes. Give the machine $W\geq1$ possible states and $r\geq1$ complete left-to-right passes over the same $n$ bits. Each pass and position has two fixed, total update tables on those states. Pass one has a fixed start. Each later pass starts where the preceding pass finished. Decode the answer from the last state. At every visit take the largest number of starts that either table sends to a single destination and charge its base-two logarithm. Add those charges across all visits to get $B$. Then
+There is still a limit for any fixed number of passes. Give the machine $W\geq1$ possible states and $r\geq1$ complete left-to-right passes over the same $n$ bits. Each pass and position has two fixed, total update tables on those states. Pass one has a fixed start. Each later pass starts where the preceding pass finished. The last state must tell us correctly whether any input bit was one. At every visit take the largest number of starts that either table sends to a single destination and charge its base-two logarithm. Add those charges across all visits to get $B$. Then
 \[
               n\ \leq\ W^r-1+\frac{W^r}{2}\,B .
 \]

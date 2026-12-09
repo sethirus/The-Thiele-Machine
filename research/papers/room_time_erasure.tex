@@ -8,7 +8,7 @@
 \begin{document}
 \maketitle
 \begin{abstract}
-A clean endpoint, a first visit and an input/output trace impose different storage obligations. We give the exact marginal time list for an erasure-priced chain, the first five-register separation between singleton and XOR storage, and the complete-tree mark jumps at heights 36 and 67. Counting a known minimum-space clean construction gives a quadratic upper bound at every height. For branching programs we give a reduction from $r$ left-to-right scans on $W$ states to one scan on $W^r$ states which does not increase the total worst-fibre log charge. In particular OR on $n$ bits requires $n\le W^r-1+(W^r/2)B$ under charge budget $B$. A three-state permutation program shows that the free one-pass length bound already fails for two scans. We distinguish constructions, imported lower bounds, finite certificates and the scope of the instruction sets.
+A clean endpoint, a first visit and an input/output trace impose different storage obligations. We give the exact marginal time list for an erasure-priced chain, the first five-register separation between singleton and XOR storage, and the complete-tree mark jumps at heights 36 and 67. Counting a known minimum-space clean construction gives a quadratic upper bound at every height. For branching programs recognizing OR we give a reduction from $r$ left-to-right scans on $W$ states to one scan on $W^r$ states which does not increase the total worst-fibre log charge. In particular OR on $n$ bits requires $n\le W^r-1+(W^r/2)B$ under charge budget $B$. A three-state permutation program shows that the free one-pass length bound already fails for two scans. We distinguish constructions, imported lower bounds, finite certificates and the scope of the instruction sets.
 \end{abstract}
 
 \section{What is paid for?}
@@ -31,7 +31,7 @@ For example $c^2=(1,2)$ and $c^3=(1,2,2,4)$. The seven unmarked reach prices wit
  N_{\rm clean}&=2^{S-1}+M2^{S-2},\\
  N_{\rm pace\ 2}&=S(S+1)/2+(S-1)M.
 \end{align*}
-The last expression counts all entries at most two. There are $S$ ones and $\binom S2+(S-1)M$ twos, giving the fastest placement/lift pace through that endpoint. For $S=1$ only square 1 can be reached. The clean and reach walls differ even though both final boards display the requested answer.
+Yokoyama also derives the clean distance as $(M+2)2^{S-2}$ for $S\ge 2$ and gives a saturation threshold for the clean $2N-1$ tick floor \cite{yoko}. The last expression counts all entries at most two. There are $S$ ones and $\binom S2+(S-1)M$ twos, giving the fastest placement/lift pace through that endpoint. For $S=1$ only square 1 can be reached. The clean and reach walls differ even though both final boards display the requested answer.
 
 \section{An instruction-set separation}
 Now use $S$ registers holding binary vectors. One tick toggles coordinate $j$ in any register, provided another register holds coordinate $j-1$ alone, with $j=1$ unconditionally enabled. A whole answer means that its singleton vector occurs. A paid register wipe is available only in the marked comparison. At zero marks the reach wall is $2^S-1$ for both representations. For $S\ge2$ and $M\ge1$ the mixing wall is $2^S-1+(M+1)2^{S-2}$. Thus the gain over pennies is one additional mark's reach at the same positive budget. These are the matched construction and lower bound of T29 and T33.
@@ -85,6 +85,7 @@ The general repeated-scan reduction, the fibre count for the product update, its
 
 \begin{thebibliography}{9}
 \bibitem{thiele} D. Thiele, \emph{The Thiele Machine}, Chapters 16 and 22, Appendix I and mathematical specification. \href{https://github.com/sethirus/The-Thiele-Machine/tree/work/thesis}{Manuscript, proofs and finite certificates}.
+\bibitem{yoko} T. Yokoyama, \emph{Erasure-budgeted clean reversible pebbling}, November 2026. \href{https://github.com/yokoyama-lab/reversible-pebbling/tree/6ee99d6b692ebb57702f49697058593b6686d2d9/ErasurePebbling}{Theorem A and Compression.conjB2}.
 \bibitem{knill} E. Knill, An analysis of Bennett's pebble game (1995), \href{https://arxiv.org/abs/math/9508218}{math/9508218}.
 \bibitem{ltv} M. Li, J. Tromp and P. Vitányi, Reversible simulation of irreversible computation, \emph{Physica D} 120 (1998), 168--176.
 \bibitem{chan} S. M. Chan, M. Lauria, J. Nordstr\"om and M. Vinyals, Hardness of approximation in PSPACE and separation results for pebble games, FOCS (2015), 466--485, Lemma 5.5.
