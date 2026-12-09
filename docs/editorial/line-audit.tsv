@@ -16668,189 +16668,189 @@ page	line	decision	reading	revision	original
 494	39	retain	A separate attribution is due for the original no-mark result with clean final board.		turns any play that gets there into a recipe that gets there. For one penny left alone
 494	40	retain	Knill supplied the theorem and proof idea for a lone target without marks.		with no marks, the theorem and the idea of its proof are Knill’s. The reach and the
 494	41	retain	The extension concerns both just reaching a target and counting paid erasures.		marks are what I’ve added.
-495	1	pending			I.12 The price list   495
-495	2	pending			I.12 The price list
-495	3	pending			Work the recipe out for three pennies and no marks. The fewest ticks to reach
-495	4	pending			squares 1 to 7 come to 1, 2, 3, 5, 7, 9 and 13. Look at what each new square added:
-495	5	pending			1, 1, 1, 2, 2, 2, 4. Every square has a price, the prices never go down, and a run that
-495	6	pending			reaches square N pays the N cheapest.
-495	7	pending			That isn’t an accident of three pennies. Each number of pennies has a list of
-495	8	pending			its own, for the job of leaving one penny alone, and each list is built from the one
-495	9	pending			before it:
-495	10	pending			one penny        1
-495	11	pending			two              1, 2
-495	12	pending			three            1, 2, 2, 4
-495	13	pending			four             1, 2, 2, 2, 4, 4, 4, 6
-495	14	pending			five             1, 2, 2, 2, 2, 4, 4, 4, 4, 4, 4, 6, 6, 8, 8, 10
-495	15	pending			To make a list, copy the one above it. Then make a second batch of prices, as many
-495	16	pending			again: the first is the first price of the list you’re making plus the first price of the list
-495	17	pending			above, the second is the second plus the second, and so on. Sort the two batches
-495	18	pending			together. It sounds as if you need the list before you can make it, and you don’t. Fill
-495	19	pending			it in from the cheap end. The cheapest price is the 1 you copied, since every price in
-495	20	pending			the second batch is two prices added together. From then on the list always has at
-495	21	pending			least one more price in place than you’ve used from the second batch, so the next
-495	22	pending			price in that batch is made from one that’s already there. Three pennies, from 1, 2:
-495	23	pending			the second batch starts with 1 plus 1, so the list begins 1, 2, 2, and the batch goes
-495	24	pending			on with 2 plus 2, so it ends with 4.
-495	25	pending			ONE PENNY           1                                  copied from the list above
-495	26	pending			1+1                    the second batch: first plus first,
-495	27	pending			TWO                 1          2                    second plus second, and so on
-495	28	pending			1+1        2+2
-495	29	pending			THREE               1          2           2         4
-495	30	pending			1+1                   2+2         2+2      2+4
-495	31	pending			FOUR                1          2           2         2          4          4          4          6
-495	32	pending			Four lists, each made from the one above. Some tags are copied straight down, and each of the others is two
-495	33	pending			prices added, one from its own list and one from the list above, place for place.
-495	34	pending			Two things about the lists can be read straight off that rule. The prices in the
-495	35	pending			second batch never go down, because they add up two lists whose prices never go
-496	1	pending			496   I Working out the strip, the tree and the registers
-496	2	pending			down. And every list has a single 1, the one at its head, with every other price 2 or
-496	3	pending			more.
-496	4	pending			Now what a list is for. With that many pennies, leaving one penny alone on
-496	5	pending			square n takes the first n prices of the list added up, and past the end of the list it
-496	6	pending			can’t be done. For one penny that’s plain: square 1 for one tick, and no square 2.
-496	7	pending			Say it’s so for the list above, and for your own list on every square short of n, and
-496	8	pending			look at three legs to square n with the halfway penny on m. The second leg leaves
-496	9	pending			a penny alone n − m squares up with one penny fewer, so it costs the first n − m
-496	10	pending			prices of the list above, which is the first n − m prices of the copied batch. The first
-496	11	pending			leg goes to m on your own list and the third comes back from m on the list above,
-496	12	pending			so the two together cost the first m prices of the one plus the first m prices of the
-496	13	pending			other, and that’s the first m prices of the second batch. So choosing m is choosing
-496	14	pending			how many prices to take off the front of each batch, n of them in all and at least one
-496	15	pending			from each.
-496	16	pending			Here’s the fact that settles it, and it’s a fact about any piles of price tags. Say you
-496	17	pending			have a few piles, and in each one the prices never go down as you work through it.
-496	18	pending			You’re to take n tags in all, and from each pile only off the front. Then the least you
-496	19	pending			can pay is the n cheapest tags of all the piles together. You can’t pay less than that
-496	20	pending			for any n tags. And you can pay exactly that: pick the tags cheapest first, and when
-496	21	pending			two cost the same pick the one nearer the front of its pile. A tag is never cheaper
-496	22	pending			than the ones in front of it, so those are always picked before it, and what you end
-496	23	pending			up holding is a run off the front of each pile.
-496	24	pending			The two batches are two such piles. Having to take at least one from each costs
-496	25	pending			nothing: the copied 1 is the cheapest tag there is, so it’s picked first, and the second
-496	26	pending			batch opens with 1 plus 1, and since nothing but that 1 is cheaper than 2 it can be
-496	27	pending			picked second. So the cheapest three legs to square n cost the n cheapest prices
-496	28	pending			of the two batches, which are the first n prices of the sorted list. If n is more than
-496	29	pending			the two batches hold, no halfway square works and the job can’t be done. That
-496	30	pending			the cheapest three legs come out as the cheapest prices of the two batches is Knill’s
-496	31	pending			lemma. It’s also why every square has a price of its own: the n-th price on the list is
-496	32	pending			exactly what square n adds to the bill.
-496	33	pending			A run that only has to reach its square gets every list at once: its own, for the
-496	34	pending			penny left alone, then the list above for the reach from there, then the one above
-496	35	pending			that, all the way up to the single 1. The reason is the piles again. The reach is two
-496	36	pending			legs: a penny left alone on m, which costs the first m prices of your own list, and
-496	37	pending			then the reach from there with one penny fewer. With one penny the reach is square
-496	38	pending			1 for one tick, which is the list 1. And if the reach with one penny fewer costs the
-496	39	pending			cheapest prices of all the lists above yours, sorted into one pile, then choosing m is
-496	40	pending			taking tags off the front of two piles, your own list and that one, and the least you
-496	41	pending			can pay is the cheapest of the lot. The one tag you must take from your own list is
-497	1	pending			I.12 The price list   497
-497	2	pending			its 1, and nothing is cheaper. For three pennies that’s 1, 2, 2, 4 and 1, 2 and 1: the
-497	3	pending			seven prices from before.
-497	4	pending			And each mark adds one more copy of the list above, with its 1 raised to 2 for
-497	5	pending			the tick the lift takes. A round leaves a second penny alone some way up, g squares
-497	6	pending			say, with the S − 1 spares, and then lifts the first. The climb costs the first g prices
-497	7	pending			of the list above, and the lift costs one tick more. Charge that tick to the round’s
-497	8	pending			first square, and a round of g squares costs the first g prices of the list above with its
-497	9	pending			1 raised to 2. That’s still a pile whose prices never go down, since the price after the
-497	10	pending			1 was already a 2. So a run with M marks to spend takes tags off the front of its
-497	11	pending			own list, off the front of M copies of the raised list, one for each round it might play,
-497	12	pending			and off the front of the pile for the reach, which is the lists above sorted together. A
-497	13	pending			round it doesn’t play is a copy it takes nothing from, and the one tag it must take
-497	14	pending			from its own list is still the 1. By the fact about piles, the least the recipe can charge
-497	15	pending			for N squares is the N cheapest prices of all those lists together, and by the law of
-497	16	pending			the last section no play does it in less. For three pennies a mark adds 2, 2. So three
-497	17	pending			pennies and one mark have nine prices, 1, 1, 1, 2, 2, 2, 2, 2, 4: nine squares for
-497	18	pending			seventeen ticks, the first eight of them at Turing’s pace.
-497	19	pending			the front: tags come off here
-497	20	pending			2       4
-497	21	pending			1     2                            1       2                        1                     2         2
-497	22	pending			three pennies’ own list             the list above           the one above that       the mark’s pile: the list
-497	23	pending			above, its 1 raised to 2
-497	24	pending			S Q UA R E       1           2            3           4            5           6        7          8              9
-497	25	pending			ITS PRICE              1           1            1           2            2           2        2          2              4
-497	26	pending			TICKS SO FAR            1           2            3           5            7           9        11        13             17
-497	27	pending			Three pennies and one mark: every list is a pile, and the mark brings a pile of its own. Take tags off the
-497	28	pending			fronts, cheapest first, and nine of them come to seventeen ticks, the price of nine squares.
-497	29	pending			Now look at what the two walls were. The wall of room is the length of the list.
-497	30	pending			Each list is twice as long as the one above it, a copy and a second batch as long
-497	31	pending			again, so the lists for one penny, for two, for three and on up to S have 1, 2, 4 and
-497	32	pending			on up to 2S−1 prices. Together that’s 2S − 1, and each mark adds a copy of the list
-497	33	pending			above, 2S−2 more. A square past the end of the list has no price because the recipe
-497	34	pending			has no way to it, and then, by the law, neither has any play.
-497	35	pending			The wall at Turing’s pace is the number of prices that are 1 or 2. Count them.
-497	36	pending			Each list has its single 1. And each list has one more 2 than the list above: the 2s it
-497	37	pending			copied, and from the second batch only the opener, 1 plus 1, since every later price
-497	38	pending			there adds two prices that are each 2 or more. So the list for one penny has no 2s,
-498	1	pending			498   I Working out the strip, the tree and the registers
-498	2	pending			the list for two has one, the list for three has two, and the list for S has S − 1. All
-498	3	pending			the lists together hold S ones and 0 + 1 + · · · + (S − 1) twos, which is S(S − 1)/2
-498	4	pending			of them, and that makes S(S + 1)/2 prices of 1 or 2. A mark’s copy of the list above
-498	5	pending			holds S − 2 twos of its own and the 1 that was raised to 2: S − 1 more. Now, Turing’s
-498	6	pending			pace to square N is 2N − S ticks, and that’s S squares at one tick and every other
-498	7	pending			square at two. So a run keeps that pace exactly as far as the list’s 1s and 2s go, and
-498	8	pending			no farther. I proved those two laws separately, by two arguments that have nothing
-498	9	pending			to do with each other, one with a potential and one with chairs. They’re the two
-498	10	pending			ends of one list, and everything between is the middle of it.
-498	11	pending			After the twos come the fours. Every price but the 1 is even, since the second
-498	12	pending			batch opens with 2 and after that adds even prices to even prices. So a price in the
-498	13	pending			second batch is 4 only as 2 plus 2. Your own list has its 2s in places 2 to S and the
-498	14	pending			list above has its 2s in places 2 to S − 1, so that happens S − 2 times, and each list
-498	15	pending			has S − 2 more fours than the list above: none, none, 1, 3, 6 and 10 for one penny
-498	16	pending			up to six. Add the lists up and that’s 1, 4, 10 and 20 fours for three pennies up to
-498	17	pending			six, which is S(S − 1)(S − 2)/6. A mark’s copy of the list above brings that list’s
-498	18	pending			fours with it, (S − 2)(S − 3)/2 more for each mark, since raising its 1 doesn’t touch
-498	19	pending			them. Then the sixes, and on up. For five pennies and no marks: two ticks a square
-498	20	pending			to 15, four to 25, six to 28, eight to 30, ten for 31. For six: two to 21, four to 41,
-498	21	pending			six to 47, eight to 56, ten to 60, twelve to 62, fourteen for 63. For seven the prices
-498	22	pending			are 1, 2, 4, 6, 8, 10, 12, 14, 18, 20 and 22, with no 16, and the last square, the wall
-498	23	pending			itself, costs 4, 6, 10, 14 and 22 ticks for three, four, five, six and seven pennies.
-498	24	pending			square 31, the wall: ten ticks
-498	25	pending			8
-498	26	pending			6
-498	27	pending			4
-498	28	pending			T I C K S A S Q UA R E
-498	29	pending			2
-498	30	pending			1
-498	31	pending			1              5                               15                                 25         28    30 31
-498	32	pending			S Q UA R E
-498	33	pending			Five pennies and no marks. A square’s price is the height of its step: one tick for each of the first five, two as
-498	34	pending			far as square 15, four to 25, six to 28, eight to 30, and ten for the wall.
-498	35	pending			If the strip has to be clean at the end, one penny on its square and the rest back
-498	36	pending			in your hand, marks work the same way, and for the same reason. That job is the
-498	37	pending			penny left alone with its rounds and no reach after, and the last section showed
-499	1	pending			I.13 A chain inside any computation   499
-499	2	pending			that no play does it quicker than the recipe. So its list is your own and, for each
-499	3	pending			mark, one more copy of the list above with its 1 raised to 2, and the lists above for
-499	4	pending			the reach aren’t in it. For three pennies and one mark that’s 1, 2, 2, 2, 2, 4. So a
-499	5	pending			clean play goes 2S−1 squares, and 2S−2 more for every mark, and no farther. A mark
-499	6	pending			is worth the same number of squares whether you tidy up or not. Li, Tromp and
-499	7	pending			Vitányi’s strategy, at ( M + 1) · 2S−2 , stops 2S−2 squares short of that.
-499	8	pending			Read the list the other way and it prices a deadline. Say six pennies have to reach
-499	9	pending			square 60. With no marks the fewest ticks are 264. One mark brings that down to
-499	10	pending			198, two to 172, three to 162, and each of the next four saves ten more, to 122. The
-499	11	pending			eighth reaches Turing’s pace at 114, and a ninth buys nothing. Time, room and toll,
-499	12	pending			and the rate of exchange between any two of them is on the list.
-499	13	pending			I didn’t leave any of this to the argument alone. I had a computer work the recipe
-499	14	pending			out by its rule and build the lists by theirs, and the two agree on every square, for
-499	15	pending			every number of pennies up to eight with up to three marks. It played the recipe’s
-499	16	pending			moves out on a board one at a time, for up to six pennies and two marks, and every
-499	17	pending			move was legal and the penny landed where the recipe said, in the ticks it said. And
-499	18	pending			it tried every possible game, every board that can be reached and the quickest way
-499	19	pending			to each, for up to four pennies with a handful of marks and for five pennies with
-499	20	pending			one. The fewest ticks any game took to reach a square, or to leave a penny alone on
-499	21	pending			one, were the list’s every time, and no game got past the end of the list.
-499	22	pending			Two bigger searches, six pennies with two marks and seven pennies with none,
-499	23	pending			which is 427,562,462 boards, agreed square for square.
-499	24	pending			One thing in the numbers I’d have bet against. Bennett’s thirteen moves for three
-499	25	pending			pennies are the fewest. His schedule for S pennies takes (3S − 1)/2 moves to reach
-499	26	pending			the wall, and from four pennies on that is no longer the fewest: 38 beats 40, 109
-499	27	pending			beats 121, 302 beats 364, 833 beats 1,093. Halfway is the right place to cut only
-499	28	pending			some of the time.
-499	29	pending			Knill saw this in 1995; the growth rate of the cheapest crawl, about N 1.33 against
-499	30	pending			Bennett’s N 1.58 , was pinned down by Tetsuo Yokoyama in 2026. So when this
-499	31	pending			book has said that Bennett’s machine crawls, you can speed up Bennett’s particular
-499	32	pending			schedule while keeping his rule about every removal.
+495	1	retain	The running title names the next section at its first page.		I.12 The price list   495
+495	2	retain	The short title introduces a literal table of marginal times.		I.12 The price list
+495	3	revise	“Work the recipe out” asks for an entire computation before explaining what the tags will mean.	Compare the nine-tick target 6 with the thirteen-tick target 7 first.	Work the recipe out for three pennies and no marks. The fewest ticks to reach
+495	4	retain	The seven clock minima give a reader numbers from which to derive the increments.		squares 1 to 7 come to 1, 2, 3, 5, 7, 9 and 13. Look at what each new square added:
+495	5	revise	“A run ... pays the N cheapest” could suggest any run or a fixed path advancing at these times.	Define the tag as a difference between separate optimal target times.	1, 1, 1, 2, 2, 2, 4. Every square has a price, the prices never go down, and a run that
+495	6	revise	The exact price is the optimum after summing N tags; a slower play need not pay only that much.	Contrast the board at 6 with the choice of a route planned for 7.	reaches square N pays the N cheapest.
+495	7	revise	The switch from reach prices to the job of leaving a whole penny alone needs a sign at the change.	Use its nine-tick target 4 as the test for the new list.	That isn’t an accident of three pennies. Each number of pennies has a list of
+495	8	retain	Every stock has a lone-penny list, separate from the eventual combined reach list.		its own, for the job of leaving one penny alone, and each list is built from the one
+495	9	retain	“Before it” means one fewer penny, as the order of the stock rows confirms.		before it:
+495	10	retain	The one-penny row has a single tag of 1 because it can only place square 1.		one penny        1
+495	11	retain	The stock-two lone tags sum to three ticks for the clean finish at 2.		two              1, 2
+495	12	retain	The third row gives 1, 2, 2, 4, whose sum nine checks the worked clean target 4.		three            1, 2, 2, 4
+495	13	retain	The fourth row has eight prices and ends in 6, as the diagram below constructs.		four             1, 2, 2, 2, 4, 4, 4, 6
+495	14	retain	Sixteen entries in the last row end with 10, matching the computed five-penny list.		five             1, 2, 2, 2, 2, 4, 4, 4, 4, 4, 4, 6, 6, 8, 8, 10
+495	15	revise	The instruction to make two batches can be tried with an actual covered row.	Hide the three-penny row and start with a copy of the two-penny row.	To make a list, copy the one above it. Then make a second batch of prices, as many
+495	16	revise	Asking for the row currently under construction makes the definition look circular.	Work the first sum after proving the copied 1 has to come first.	again: the first is the first price of the list you’re making plus the first price of the list
+495	17	retain	The sum pairs entries by position even when their tags end at different positions after sorting.		above, the second is the second plus the second, and so on. Sort the two batches
+495	18	retain	Taking the cheapest available front gives a precise way to merge before the entire second batch exists.		together. It sounds as if you need the list before you can make it, and you don’t. Fill
+495	19	retain	The initial copied 1 beats every possible positive sum.		it in from the cheap end. The cheapest price is the 1 you copied, since every price in
+495	20	revise	“From then on” needs an invariant that identifies the next known entry.	After j sum tags the row contains at least j+1 entries because one copy was taken first.	the second batch is two prices added together. From then on the list always has at
+495	21	retain	This spare known entry suffices to compute the next sum in order.		least one more price in place than you’ve used from the second batch, so the next
+495	22	retain	The construction's stock-three example can be reproduced using a reader's two old tags.		price in that batch is made from one that’s already there. Three pennies, from 1, 2:
+495	23	retain	The tied twos can be picked in either order without affecting the new row.		the second batch starts with 1 plus 1, so the list begins 1, 2, 2, and the batch goes
+495	24	retain	The second sum of two plus two accounts for the final tag of four.		on with 2 plus 2, so it ends with 4.
+495	25	revise	The small stock label and copy-arrow legend supply different information; the pale stock text is harder to read.	Use ink for the four stock labels.	ONE PENNY           1                                  copied from the list above
+495	26	retain	The annotation 1+1 belongs to the new tag of 2 in the next row.		1+1                    the second batch: first plus first,
+495	27	retain	The second row has two tags and the adjacent legend describes pairing by positions.		TWO                 1          2                    second plus second, and so on
+495	28	retain	The third-row labels show which of its two 2s is copied and which is a sum.		1+1        2+2
+495	29	retain	The stock-three row reads 1,2,2,4 and gives inputs for the next copy.		THREE               1          2           2         4
+495	30	retain	The four sums for the fourth row read 2,4,4,6 as the printed addends indicate.		1+1                   2+2         2+2      2+4
+495	31	retain	The eight four-penny tags match the separate table above even though copies and sums interleave.		FOUR                1          2           2         2          4          4          4          6
+495	32	revise	“Copied straight down” is geometrically false for the 4 whose arrow runs diagonally to fifth place.	Name that exact arrow in the caption.	Four lists, each made from the one above. Some tags are copied straight down, and each of the others is two
+495	33	retain	“Place for place” refers to the source rows' indices, not where the sum finally sits.		prices added, one from its own list and one from the list above, place for place.
+495	34	revise	The nondecreasing-sum claim depends on the new row still being constructed.	Explain the simultaneous ordering of fronts and output prefixes.	Two things about the lists can be read straight off that rule. The prices in the
+495	35	retain	The copied entries are ordered and the next sum uses entries known to be at least the preceding ones.		second batch never go down, because they add up two lists whose prices never go
+496	1	retain	The running appendix title resumes the properties of the newly made prices.		496   I Working out the strip, the tree and the registers
+496	2	retain	The unique 1 comes from the copy, since every sum has at least two positive units.		down. And every list has a single 1, the one at its head, with every other price 2 or
+496	3	retain	The short last word closes the minimum-value condition for noninitial entries.		more.
+496	4	retain	The leading sentence turns from computing the list to proving what alone means in the game.		Now what a list is for. With that many pennies, leaving one penny alone on
+496	5	retain	A prefix sum is the optimal time for a lone square only up to the list length.		square n takes the first n prices of the list added up, and past the end of the list it
+496	6	retain	One penny with no place for its successor is the base case for infeasibility.		can’t be done. For one penny that’s plain: square 1 for one tick, and no square 2.
+496	7	retain	Induction over both stocks and smaller targets is necessary when a row helps define its own next price.		Say it’s so for the list above, and for your own list on every square short of n, and
+496	8	revise	“Halfway penny” can misstate the optimization over every internal square.	Use “split at m” and identify the upper climb first.	look at three legs to square n with the halfway penny on m. The second leg leaves
+496	9	retain	The climb above m has displacement n minus m and one fewer working penny.		a penny alone n − m squares up with one penny fewer, so it costs the first n − m
+496	10	retain	The upper climb therefore uses a prefix of the copy pile.		prices of the list above, which is the first n − m prices of the copied batch. The first
+496	11	retain	The outward lower preparation and its eventual reverse use the distinct full and smaller stocks.		leg goes to m on your own list and the third comes back from m on the list above,
+496	12	retain	Taking both m-tag prefixes pairs their entries by index.		so the two together cost the first m prices of the one plus the first m prices of the
+496	13	retain	Each of those paired costs appears in the sum pile, whereas the upper climb uses the copied tags.		other, and that’s the first m prices of the second batch. So choosing m is choosing
+496	14	retain	Exactly n tags with both groups represented encode the required positive split distances.		how many prices to take off the front of each batch, n of them in all and at least one
+496	15	revise	The proof must restrict the two nonempty groups to n at least two.	State the size restriction as the shopping problem begins.	from each.
+496	16	retain	Calling the next argument about piles invites the reader to perform a selection rather than take a formula on trust.		Here’s the fact that settles it, and it’s a fact about any piles of price tags. Say you
+496	17	retain	Each pile must be nondecreasing when read from its accessible front.		have a few piles, and in each one the prices never go down as you work through it.
+496	18	retain	Selecting n tags as prefixes is precisely what the split optimization permits.		You’re to take n tags in all, and from each pile only off the front. Then the least you
+496	19	retain	No unconstrained selection of n prices can beat the n lowest values.		can pay is the n cheapest tags of all the piles together. You can’t pay less than that
+496	20	retain	A construction from the pile fronts is needed to show this lower bound is attainable.		for any n tags. And you can pay exactly that: pick the tags cheapest first, and when
+496	21	revise	“The one nearer the front” can be ambiguous across distinct piles; their accessible fronts already settle it.	Pick a cheapest exposed front each time and explicitly allow mixed-pile ties.	two cost the same pick the one nearer the front of its pile. A tag is never cheaper
+496	22	retain	No hidden item is cheaper than its own front, which makes the choice globally safe.		than the ones in front of it, so those are always picked before it, and what you end
+496	23	retain	The chosen elements therefore form a prefix in each pile.		up holding is a run off the front of each pile.
+496	24	retain	A split requiring an item from each pile needs separate handling from the unconstrained rule.		The two batches are two such piles. Having to take at least one from each costs
+496	25	retain	The copied 1 is the unique cheapest element across the two piles.		nothing: the copied 1 is the cheapest tag there is, so it’s picked first, and the second
+496	26	retain	The sum pile begins at 2, tied at worst after the copied 1.		batch opens with 1 plus 1, and since nothing but that 1 is cheaper than 2 it can be
+496	27	retain	Taking that sum second establishes feasibility of both positive distances.		picked second. So the cheapest three legs to square n cost the n cheapest prices
+496	28	retain	Once both groups have contributed, ordinary cheapest-front selection supplies the rest.		of the two batches, which are the first n prices of the sorted list. If n is more than
+496	29	revise	The number chosen from the sum pile is the actual split m, not necessarily halfway.	Make the conversion from a tag selection back to a legal split explicit.	the two batches hold, no halfway square works and the job can’t be done. That
+496	30	retain	A lack of enough tags implies no choice satisfies the recursive times and room.		the cheapest three legs come out as the cheapest prices of the two batches is Knill’s
+496	31	retain	Knill is credited at the point where his cost result has been derived.		lemma. It’s also why every square has a price of its own: the n-th price on the list is
+496	32	retain	The nth price measures a marginal change between two optimum costs.		exactly what square n adds to the bill.
+496	33	retain	The reach-only task allows earlier answers to remain after stopping.		A run that only has to reach its square gets every list at once: its own, for the
+496	34	retain	The lone-penny row supplies the first part of a reach calculation at a new stock.		penny left alone, then the list above for the reach from there, then the one above
+496	35	retain	Each further stock reduction adds the smaller-stock reach prices until the base.		that, all the way up to the single 1. The reason is the piles again. The reach is two
+496	36	retain	The first leg selects m lone-penny tags and sets the anchor for the second.		legs: a penny left alone on m, which costs the first m prices of your own list, and
+496	37	retain	Single-penny reach has only one legal advance and costs one tick.		then the reach from there with one penny fewer. With one penny the reach is square
+496	38	retain	Inductively the smaller-stock reach pile already combines all its lower-stock rows.		1 for one tick, which is the list 1. And if the reach with one penny fewer costs the
+496	39	retain	Choosing m determines the number of tags from the first pile and the remainder from the second.		cheapest prices of all the lists above yours, sorted into one pile, then choosing m is
+496	40	retain	Taking fronts works because all of the lower reach prices are sorted.		taking tags off the front of two piles, your own list and that one, and the least you
+496	41	retain	The mandatory first tag from the current stock can be chosen among the tied ones.		can pay is the cheapest of the lot. The one tag you must take from your own list is
+497	1	retain	The price-list header identifies the continuation of the reach proof.		I.12 The price list   497
+497	2	retain	The three component lists 1,2,2,4 and 1,2 and 1 combine to the seven stated reach increments.		its 1, and nothing is cheaper. For three pennies that’s 1, 2, 2, 4 and 1, 2 and 1: the
+497	3	retain	Seven entries here are all available without paying any mark.		seven prices from before.
+497	4	retain	Raising the first tag by a tick needs a physical explanation to separate times from mark counts.		And each mark adds one more copy of the list above, with its 1 raised to 2 for
+497	5	retain	The added list corresponds to a single round whose total displacement is g.		the tick the lift takes. A round leaves a second penny alone some way up, g squares
+497	6	retain	The upper construction uses one fewer penny because the old anchor stays till its last move.		say, with the S − 1 spares, and then lifts the first. The climb costs the first g prices
+497	7	retain	Removing the old anchor takes one tick independent of how far its temporary upper climb went.		of the list above, and the lift costs one tick more. Charge that tick to the round’s
+497	8	retain	Adding that tick to the first tag ensures it occurs exactly once whenever a round is used.		first square, and a round of g squares costs the first g prices of the list above with its
+497	9	revise	A one-entry smaller list has no second price, so “the price after the 1” needs qualification.	Say that any tag after the original 1 was already at least 2.	1 raised to 2. That’s still a pile whose prices never go down, since the price after the
+497	10	retain	An unused round must not carry a compulsory cost simply for having permission to spend its mark.		1 was already a 2. So a run with M marks to spend takes tags off the front of its
+497	11	retain	Each potential round supplies its own independently selectable prefix.		own list, off the front of M copies of the raised list, one for each round it might play,
+497	12	retain	The final unmarked reach draws on the lower-stock lists after fixing its anchor.		and off the front of the pile for the reach, which is the lists above sorted together. A
+497	13	retain	Choosing no tags corresponds to skipping a round altogether.		round it doesn’t play is a copy it takes nothing from, and the one tag it must take
+497	14	retain	The initial anchor costs at least one tag from the current row, available at the globally lowest price.		from its own list is still the 1. By the fact about piles, the least the recipe can charge
+497	15	retain	Using the prior optimality theorem is what turns the price list into a lower bound for all plays.		for N squares is the N cheapest prices of all those lists together, and by the law of
+497	16	revise	For stock three and one mark, “a mark adds 2,2” can sound like two separately paid events.	Say that both tags belong to one round, with one-square and two-square choices.	the last section no play does it in less. For three pennies a mark adds 2, 2. So three
+497	17	retain	The nine sorted tags sum to seventeen ticks at the one-mark stock-three wall.		pennies and one mark have nine prices, 1, 1, 1, 2, 2, 2, 2, 2, 4: nine squares for
+497	18	revise	“The first eight of them” could suggest first-arrival times of one particular trip.	Work the minimum totals for 8 and 9 separately and connect 8 to its thirteen-tick witness.	seventeen ticks, the first eight of them at Turing’s pace.
+497	19	retain	The arrow identifies the front of each fanned pile where the cheaper tags are accessible.		the front: tags come off here
+497	20	retain	The 2 and the 4 partly behind the front tags are still separate prices on the stock-three pile.		2       4
+497	21	retain	The four piles show the three stocks and the additional pair whose time is funded by one round.		1     2                            1       2                        1                     2         2
+497	22	revise	“The list above” and “the one above that” make the figure depend on a different page.	Label the stock-two and stock-one piles by penny count.	three pennies’ own list             the list above           the one above that       the mark’s pile: the list
+497	23	retain	The mark pile is the stock-two list with the first entry raised from one to two.		above, its 1 raised to 2
+497	24	retain	The square indices 1 to 9 distinguish targets from the other two horizontal rows.		S Q UA R E       1           2            3           4            5           6        7          8              9
+497	25	retain	The nine marginal tag prices are 1,1,1,2,2,2,2,2,4 and the red entries identify one extra pile.		ITS PRICE              1           1            1           2            2           2        2          2              4
+497	26	retain	The cumulative row adds the increments, giving 13 at 8 and 17 at 9.		TICKS SO FAR            1           2            3           5            7           9        11        13             17
+497	27	revise	The caption says each mark brings a pile but doesn't explain why it has two colored tags.	Name both as two squares within one round.	Three pennies and one mark: every list is a pile, and the mark brings a pile of its own. Take tags off the
+497	28	retain	Summing all nine prices counts the ticks to the furthest affordable target for this stock.		fronts, cheapest first, and nine of them come to seventeen ticks, the price of nine squares.
+497	29	retain	The room wall is the list length only for the stated finish and budget.		Now look at what the two walls were. The wall of room is the length of the list.
+497	30	retain	Copying all the old entries and generating just as many sums doubles each stock's lone list.		Each list is twice as long as the one above it, a copy and a second batch as long
+497	31	retain	The sequence of lengths 1, 2, 4 accounts for successively wider stocks.		again, so the lists for one penny, for two, for three and on up to S have 1, 2, 4 and
+497	32	retain	The combined reach count is the sum of those powers of two.		on up to 2S−1 prices. Together that’s 2S − 1, and each mark adds a copy of the list
+497	33	revise	The formula for a mark pile's length uses S minus two in the exponent.	State S at least two and handle the stock-one exception explicitly.	above, 2S−2 more. A square past the end of the list has no price because the recipe
+497	34	retain	The earlier replacement proof justifies impossibility when no price tag remains.		has no way to it, and then, by the law, neither has any play.
+497	35	retain	The last target at full pace has a different signature in the same list from absolute reach.		The wall at Turing’s pace is the number of prices that are 1 or 2. Count them.
+497	36	retain	Each stock contributes a single 1 and carries over the older stock's twos.		Each list has its single 1. And each list has one more 2 than the list above: the 2s it
+497	37	retain	Only the very first sum can add a new two, since later entries in both rows are at least two.		copied, and from the second batch only the opener, 1 plus 1, since every later price
+497	38	retain	Starting with no twos at stock one initializes the count for larger stocks.		there adds two prices that are each 2 or more. So the list for one penny has no 2s,
+498	1	retain	The running head resumes the count of entries for the pace-preserving range.		498   I Working out the strip, the tree and the registers
+498	2	retain	At stock S there are S minus one twos in the single lone-target list.		the list for two has one, the list for three has two, and the list for S has S − 1. All
+498	3	retain	Merging stocks yields S ones and a triangular count of twos.		the lists together hold S ones and 0 + 1 + · · · + (S − 1) twos, which is S(S − 1)/2
+498	4	retain	The unmarked tally S(S+1)/2 counts all increments allowing the full-pace slope.		of them, and that makes S(S + 1)/2 prices of 1 or 2. A mark’s copy of the list above
+498	5	retain	A raised list has S minus one twos because the previous row's single 1 joins its existing twos.		holds S − 2 twos of its own and the 1 that was raised to 2: S − 1 more. Now, Turing’s
+498	6	retain	At targets at least S the startup cost must count those first S single ticks.		pace to square N is 2N − S ticks, and that’s S squares at one tick and every other
+498	7	retain	The next tag above two ends the range where total elapsed time equals the full-pace floor.		square at two. So a run keeps that pace exactly as far as the list’s 1s and 2s go, and
+498	8	retain	The old independent counting proofs aren't needed to extract either wall from the new price list.		no farther. I proved those two laws separately, by two arguments that have nothing
+498	9	revise	“Potential” and “chairs” are abbreviated references; the reader should recall the actual two operations.	Say we tested which pennies could move and counted how many must fit simultaneously.	to do with each other, one with a potential and one with chairs. They’re the two
+498	10	retain	Calling the two bounds ends of the same list now follows from two different readings of actual tags.		ends of one list, and everything between is the middle of it.
+498	11	retain	Apart from the copied 1, all prices are even by the construction.		After the twos come the fours. Every price but the 1 is even, since the second
+498	12	retain	Sums after the first combine two even entries because both lists contain their sole 1 at the beginning.		batch opens with 2 and after that adds even prices to even prices. So a price in the
+498	13	retain	Two plus two is the only way an even-position sum produces a fresh four.		second batch is 4 only as 2 plus 2. Your own list has its 2s in places 2 to S and the
+498	14	retain	The shared region of twos runs from index two through S minus one in both lists.		list above has its 2s in places 2 to S − 1, so that happens S − 2 times, and each list
+498	15	retain	Adding S minus two new fours to those copied gives the sequence 0,0,1,3,6,10.		has S − 2 more fours than the list above: none, none, 1, 3, 6 and 10 for one penny
+498	16	retain	Totaling those stock counts supplies the fours in a reach list.		up to six. Add the lists up and that’s 1, 4, 10 and 20 fours for three pennies up to
+498	17	revise	The cubic coefficient deserves the missing summation step.	Count triples of positions by choosing their largest and then the two smaller ones.	six, which is S(S − 1)(S − 2)/6. A mark’s copy of the list above brings that list’s
+498	18	retain	The first-tag increase leaves every four tag in a marked pile unchanged.		fours with it, (S − 2)(S − 3)/2 more for each mark, since raising its 1 doesn’t touch
+498	19	revise	“Two ticks a square to 15” risks charging two even on the initial five squares.	Work the five-penny total as the area of the staircase using the first five ones.	them. Then the sixes, and on up. For five pennies and no marks: two ticks a square
+498	20	retain	The change in price past each numbered endpoint concerns optimal times for successive targets.		to 15, four to 25, six to 28, eight to 30, ten for 31. For six: two to 21, four to 41,
+498	21	revise	“Two to 21” again conceals startup for the six-penny stock.	Spell out six ones before twos through 21.	six to 47, eight to 56, ten to 60, twelve to 62, fourteen for 63. For seven the prices
+498	22	retain	The missing price sixteen at stock seven is a real feature of the computed list.		are 1, 2, 4, 6, 8, 10, 12, 14, 18, 20 and 22, with no 16, and the last square, the wall
+498	23	revise	The last-square prices 4,6,10,14,22 are increments, not total wall times.	Say the last square adds this number of ticks at each indicated stock.	itself, costs 4, 6, 10, 14 and 22 ticks for three, four, five, six and seven pennies.
+498	24	revise	“Square 31, the wall: ten ticks” reads like ten ticks for the entire trip.	Change the graph label to “square 31 adds ten ticks.”	square 31, the wall: ten ticks
+498	25	retain	The label 8 belongs to squares 29 and 30, just before the last rise.		8
+498	26	retain	The plateau labelled 6 spans 26, 27 and 28.		6
+498	27	retain	The broad height-four plateau spans ten squares, 16 through 25.		4
+498	28	revise	The ticks-a-square axis heading is small and faint beside the graph.	Darken this local label for printing.	T I C K S A S Q UA R E
+498	29	retain	The height-two step covers 6 through 15 after the five startup placements.		2
+498	30	retain	The unit-height first step ends over square five.		1
+498	31	retain	The printed endpoints 5,15,25,28,30,31 match the plateau widths in the clock sum.		1              5                               15                                 25         28    30 31
+498	32	revise	The small horizontal axis caption identifies square numbers.	Set the local axis title in ink as well.	S Q UA R E
+498	33	retain	“A square's price is the height” is the correct way to read the vertical scale.		Five pennies and no marks. A square’s price is the height of its step: one tick for each of the first five, two as
+498	34	retain	The caption's intervals 2 to 15, 4 to 25, 6 to 28, 8 to 30 and 10 for the wall agree with the depicted steps.		far as square 15, four to 25, six to 28, eight to 30, and ten for the wall.
+498	35	retain	A clean ending requires the target alone and all spare pennies physically available.		If the strip has to be clean at the end, one penny on its square and the rest back
+498	36	retain	Paid rounds behave exactly as for a reach, but there are no extra reach stages.		in your hand, marks work the same way, and for the same reason. That job is the
+498	37	retain	The earlier shortest-play proof supplied optimality for that lone-target job.		penny left alone with its rounds and no reach after, and the last section showed
+499	1	retain	The running head anticipates the later path projection while the price calculations continue first.		I.13 A chain inside any computation   499
+499	2	retain	For clean final state one uses the stock's own list and one modified smaller list per allowed mark.		that no play does it quicker than the recipe. So its list is your own and, for each
+499	3	retain	There is no unmarked tail reaching with smaller stock after the final lone penny.		mark, one more copy of the list above with its 1 raised to 2, and the lists above for
+499	4	retain	The three-penny example has six entries after a single mark, in the displayed sorted order.		the reach aren’t in it. For three pennies and one mark that’s 1, 2, 2, 2, 2, 4. So a
+499	5	revise	The power-of-two clean formula with a marked increment doesn't apply unchanged at one penny.	State S at least two for the formula and give the sole target at stock one.	clean play goes 2S−1 squares, and 2S−2 more for every mark, and no farther. A mark
+499	6	retain	The absolute gain per allowed mark agrees for clean and reach finishes while their base walls differ.		is worth the same number of squares whether you tidy up or not. Li, Tromp and
+499	7	retain	The comparison with Li, Tromp and Vitányi is kept with its concrete shorter distance.		Vitányi’s strategy, at ( M + 1) · 2S−2 , stops 2S−2 squares short of that.
+499	8	retain	Pricing a deadline changes which unknown is solved for while holding stock and target fixed.		Read the list the other way and it prices a deadline. Say six pennies have to reach
+499	9	retain	The zero-mark time 264 and the one-mark time 198 for target 60 agree with the independent sums.		square 60. With no marks the fewest ticks are 264. One mark brings that down to
+499	10	retain	Two and three marks cost 172 and 162 ticks; four more saved tens reach 122.		198, two to 172, three to 162, and each of the next four saves ten more, to 122. The
+499	11	revise	The eighth mark attains the 114-tick floor; invert the list at a concrete deadline too.	Use 130 ticks and compare six marks at 132 with seven at 122.	eighth reaches Turing’s pace at 114, and a ninth buys nothing. Time, room and toll,
+499	12	retain	The three resources are now linked by the computed minimum deadline budget.		and the rate of exchange between any two of them is on the list.
+499	13	retain	Using arithmetic and physical-play checks alongside the argument gives the reader different ways to challenge it.		I didn’t leave any of this to the argument alone. I had a computer work the recipe
+499	14	retain	Computing the recurrence and building the tag lists independently tests the claimed equality.		out by its rule and build the lists by theirs, and the two agree on every square, for
+499	15	retain	The stated scope through eight pennies and three marks belongs to the price-list comparison.		every number of pennies up to eight with up to three marks. It played the recipe’s
+499	16	retain	Physical replay uses the narrower six-penny, two-mark range.		moves out on a board one at a time, for up to six pennies and two marks, and every
+499	17	retain	Testing each action's legality checks more than just the numerical tick result.		move was legal and the penny landed where the recipe said, in the ticks it said. And
+499	18	retain	Enumerating reachable boards establishes minima within the specified finite search ranges.		it tried every possible game, every board that can be reached and the quickest way
+499	19	revise	“A handful of marks” leaves the scope of the independent search vague.	Read the checked budgets from ch22_toll.py and name six, five, four and one for stocks two through five.	to each, for up to four pennies with a handful of marks and for five pennies with
+499	20	retain	The script tested both a first arrival and a lone answer at the destination.		one. The fewest ticks any game took to reach a square, or to leave a penny alone on
+499	21	retain	The equality with list minima and failure past the last tag were checked separately.		one, were the list’s every time, and no game got past the end of the list.
+499	22	retain	The two larger historical searches have distinct stocks and budgets.		Two bigger searches, six pennies with two marks and seven pennies with none,
+499	23	revise	“Which is 427,562,462 boards” could describe their combined total.	Assign the count explicitly to the seven-penny unmarked search.	which is 427,562,462 boards, agreed square for square.
+499	24	retain	The surprise about Bennett's thirteen-move play can stand in the author's own words.		One thing in the numbers I’d have bet against. Bennett’s thirteen moves for three
+499	25	retain	Bennett's particular halfway schedule is what's being timed by this formula.		pennies are the fewest. His schedule for S pennies takes (3S − 1)/2 moves to reach
+499	26	retain	At four pennies the more flexible split saves two ticks over always bisecting.		the wall, and from four pennies on that is no longer the fewest: 38 beats 40, 109
+499	27	retain	The next three comparisons give concrete saving margins rather than an unquantified speedup.		beats 121, 302 beats 364, 833 beats 1,093. Halfway is the right place to cut only
+499	28	retain	“Some of the time” correctly retains the cases where halfway is optimal.		some of the time.
+499	29	retain	Knill's early observation is credited separately from the later asymptotic result.		Knill saw this in 1995; the growth rate of the cheapest crawl, about N 1.33 against
+499	30	retain	The quoted growth exponents compare optimized and fixed choices in the same unmarked game.		Bennett’s N 1.58 , was pinned down by Tetsuo Yokoyama in 2026. So when this
+499	31	retain	The final explanation fixes exactly what “Bennett's machine crawls” referred to.		book has said that Bennett’s machine crawls, you can speed up Bennett’s particular
+499	32	retain	The permission rule survives the improvement; only the schedule changes.		schedule while keeping his rule about every removal.
 499	33	pending			I.13 A chain inside any computation
 499	34	pending			The strip is a chain, and most computations aren’t. But every computation has
 499	35	pending			chains in it, and the game’s law reaches every one of them. Take any dependency

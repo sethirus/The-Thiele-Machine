@@ -15,15 +15,15 @@
   \thline{\stair}
   % the price on each tread
   \foreach \x/\y/\p in {2.5/1/1,10/2/2,20/4/4,26.5/6/6,29/8/8} { \node[th label,anchor=south] at (\x,\y+0.05) {\p}; }
-  \node[th caps,anchor=south west] at (0,2.3) {ticks a square};
+  \node[th caps,text=th-ink,anchor=south west] at (0,2.3) {ticks a square};
   % the squares along the bottom
   \foreach \x/\n in {1/1,5/5,15/15,25/25} { \node[th small,anchor=north] at (\x-0.5,-0.55) {\n}; }
   \node[th small,anchor=north] at (27.4,-0.55) {28};
   \node[th small,anchor=north] at (29.4,-0.55) {30};
-  \node[th caps,anchor=north west] at (0,-1.75) {square};
+  \node[th caps,text=th-ink,anchor=north west] at (0,-1.75) {square};
   % the wall, in crimson
   \draw[th red,line width=1pt] (30,0) rectangle (31,10);
-  \node[th redlabel,anchor=south east] at (30.6,10.35) {square 31, the wall: ten ticks};
+  \node[th redlabel,anchor=south east] at (30.6,10.35) {square 31 adds ten ticks};
   \node[th redlabel,font=\itshape\footnotesize,anchor=north] at (30.6,-0.55) {31};
 \end{tikzpicture}
 \end{thfigure}

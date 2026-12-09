@@ -4919,26 +4919,24 @@ Let $c^1=(1)$ and, for $S\ge2$, let $c^S_1\le c^S_2\le\dots\le c^S_{2^{S-1}}$ be
 \[
 c^{S-1}_i\quad\text{and}\quad c^S_i+c^{S-1}_i\qquad(1\le i\le 2^{S-2})
 \]
-in non-decreasing order. Let $\hat c^{\,S-1}$ be $c^{S-1}$ with its first entry raised from 1 to 2, and let
+in non-decreasing order. At $S=1$ put $P(1,M)=(1)$ for every $M$: there is no spare penny for a round. For $S\ge2$ let $\hat c^{\,S-1}$ be $c^{S-1}$ with its first entry raised from 1 to 2, and let
 $P(S,M)$ be the list of all entries of $c^S,c^{S-1},\dots,c^1$ and of $M$ copies of $\hat c^{\,S-1}$.
 \begin{enumerate}
 \item[(i)] $F(n,S)=c^S_1+\dots+c^S_n$ for $n\le2^{S-1}$, and $F(n,S)=\infty$ beyond.
 \item[(ii)] For $S\ge2$, $K(a,S,M)$ is the sum of the $a$ smallest entries of $c^S$ and $M$ copies of
 $\hat c^{\,S-1}$, a list of $2^{S-1}+M2^{S-2}$ entries, and $K(a,S,M)=\infty$ beyond; and
 $T_{\min}(N,S,M)$ is the sum of the $N$ smallest entries of $P(S,M)$.
-\item[(iii)] $P(S,M)$ has $2^S-1+M2^{S-2}$ entries; $S$ of them are 1, $\binom S2+(S-1)M$ are 2, and
+\item[(iii)] For $S\ge2$, $P(S,M)$ has $2^S-1+M2^{S-2}$ entries; $S$ of them are 1, $\binom S2+(S-1)M$ are 2, and
 $\binom S3+\binom{S-2}2M$ are 4.
 \end{enumerate}
 So $N_{\max}$ is the length of the list, $N_{\mathrm{lin}}$ is the number of its entries at most 2, and the
-$N$-th smallest entry is what square $N$ adds to the fewest ticks. A play that must end with one penny
+$N$-th smallest entry is what square $N$ adds to the fewest ticks. For $S\ge2$ a play that must end with one penny
 alone reaches square $2^{S-1}+M2^{S-2}$ and no farther, so a mark is worth $2^{S-2}$ squares to it as
-well.
+well. For instance, $T_{\min}(7,3,0)-T_{\min}(6,3,0)=13-9=4$. The difference compares minima for separate targets. It is not a guarantee about continuing a particular nine-tick route to 6.
 \end{proposition}
 
 \begin{proof}
-The definition of $c^S$ refers to itself, and it is sound: $c^S_1=1$ is the first entry of $c^{S-1}$, every
-sum $c^S_i+c^{S-1}_i$ exceeds $c^S_i$, and the sums do not fall as $i$ grows, so the $n$ smallest of the
-$2^{S-1}$ numbers involve only the sums with $i<n$.
+To construct the row, merge the fronts of the copy pile and the sum pile. Write the copied 1 first: no sum of two positive entries can be as small. Once $j$ sums have been used, the row already has at least $j+1$ entries. Thus if there is another sum to compute, both $c^S_{j+1}$ and $c^{S-1}_{j+1}$ are known. Choose the smaller available front, ignoring an exhausted pile. The copy pile is sorted by induction on stock. The next sum cannot undercut the sum just used, since both entries being added are nondecreasing along the portion already written. Inductively, neither available front falls below the last value written, so the merge stays sorted through exhaustion. The first entry is the unique 1. This procedure is forced up to the order of equal prices and gives exactly the stated multiset.
 
 Call $f$ on $\{0,\dots,L\}$ with $f(0)=0$ \emph{convex} when its steps $f(i)-f(i-1)$ do not fall, and put
 $f=\infty$ past $L$. For convex $f_1,\dots,f_r$ the minimum of $\sum_if_i(n_i)$ over $n_1+\dots+n_r=n$ is
