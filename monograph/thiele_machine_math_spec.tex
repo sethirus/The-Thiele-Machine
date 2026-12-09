@@ -4843,6 +4843,8 @@ pennies, no more marks and fewer ticks exists; for a reducible play the inductio
 So suppose it is not reducible. Then no move is on a square above $a$, since by Lemma~\ref{spec:cut}(i) those
 moves can be dropped, and no board after $B_0$ is empty, since the play up to an empty board can be dropped.
 
+One way to find the cut is to list the least occupied square on each intermediate board and take the maximum of that list. For the nine-tick play to square 4 above, omitting the empty start and final $\{4\}$ gives $1,1,2,2,2,2,1,1$. Its maximum is 2. The last occurrence is $B_6=\{2,4\}$; only $2$ remains on the low side.
+
 Let $m$ be the least $j$ such that every board $B_t$, $0<t\le T$, other than $\{a\}$ has a penny at or below
 $j$. Every such board has a penny below $a$, and $B_1=\{1\}$, so $1\le m<a$; and since $m$ is least, some
 board other than $\{a\}$ has no penny below $m$, so that its part at or below $m$ is $\{m\}$. Let $t_m$ be the

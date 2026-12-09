@@ -16524,150 +16524,150 @@ page	line	decision	reading	revision	original
 491	18	retain	A removal at 1 costs a tick but consumes no mark, while elsewhere the round budgets one mark.		old one comes off in a single tick: for a mark, or for nothing if it stood on square 1.
 491	19	revise	“One penny down” is ambiguous between a penny on the board and one fewer penny available.	Say the lower penny stays in place while the spares perform the reach.	The reach is a penny left alone and then the same job above it, one penny down. So
 491	20	revise	The end of feasibility should lead into the proof everyone else's schedules take at least as long.	Ask whether interleaving the pieces could let someone play faster.	every recipe can be played, and it takes the ticks it says.
-491	21	pending			No play is quicker: one penny left alone. Say a play beats the recipe if it leaves
-491	22	pending			one penny alone on a square in fewer ticks than the recipe charges for that square,
-491	23	pending			or on a square the recipe can’t get to at all, with the same number of pennies and
-491	24	pending			with as many rounds allowed as the play paid marks. A play that doesn’t beat the
-491	25	pending			recipe obeys the law. Suppose some plays did beat it. Of all of them, on any square,
-491	26	pending			with any number of pennies and marks, pick one with the fewest ticks. Say it leaves
-491	27	pending			its penny on square n, with S pennies. Two things are true of it. Every play shorter
-491	28	pending			than it obeys the law, since it’s the shortest that doesn’t. And it wastes nothing: if a
-491	29	pending			shorter play did the same job with the same pennies and no more marks, that one
-491	30	pending			would beat the recipe too, since the recipe gets no cheaper for being allowed fewer
-491	31	pending			rounds.
-491	32	pending			Now, square n isn’t square 1, where the recipe takes one tick and nothing takes
-491	33	pending			fewer. So there are at least two pennies, because one penny alone never leaves
-491	34	pending			square 1. And because the play wastes nothing, it never puts a penny above n, since
-491	35	pending			by cutting the moves at or below n do the job by themselves, and between its first
-491	36	pending			move and its last the board is never empty and never the lone penny on n, since the
-491	37	pending			play could have started, or stopped, right there.
-491	38	pending			Now watch the lowest penny. From the first move until the last there’s always
-491	39	pending			a penny somewhere below n. So there’s a lowest square m, below n, of which this
-491	40	pending			is true: until the last move, there is always a penny at or below it. Because it’s
-491	41	pending			the lowest such square, at some moment the only penny at or below m is the one
-492	1	pending			492   I Working out the strip, the tree and the registers
-492	2	pending			standing on m. If m is square 1 that’s the moment after the first move. If it isn’t, it’s
-492	3	pending			a moment when every square under m is empty, and one has to come, or square
-492	4	pending			m − 1 would have done as well as m. Take the last such moment and call it the turn.
-492	5	pending			Draw the line just above m. That sorts the moves three ways.
-492	6	pending			The moves above the line are a legal play by themselves, standing on m as their
-492	7	pending			input. Call it the upper play. It ends with one penny alone, n − m squares up. Until
-492	8	pending			the last move there was a penny below the line, and after the last move there’s one
-492	9	pending			penny in all, so the upper play never had more than S − 1 down. It’s shorter than
-492	10	pending			the whole play, whose first move is below the line. So it obeys the law: it took at
-492	11	pending			least what the recipe charges to leave a penny alone n − m squares up, with S − 1
-492	12	pending			pennies and as many rounds as the upper play paid marks. Spell that charge out.
-492	13	pending			It’s three legs to a lone penny some way up, b squares say, with S − 1 pennies, and
-492	14	pending			then some rounds, no more of them than the upper play’s marks, each played with
-492	15	pending			S − 2 spares.
-492	16	pending			The moves below the line up to the turn are a legal play that leaves one penny
-492	17	pending			alone on m, with S pennies. Call it the lower play. It’s shorter than the whole play
-492	18	pending			too, so it took at least what the recipe charges for that, with as many rounds as it
-492	19	pending			paid marks.
-492	20	pending			The moves below the line after the turn start with the penny on m alone down
-492	21	pending			there and end with nothing below the line. Call them the clearing, since they clear
-492	22	pending			the penny off m. There’s at least one of them.
-492	23	pending			m           n
-492	24	pending			0     1     2    3     4
-492	25	pending			1 on
-492	26	pending			the lower play:
-492	27	pending			a penny left                                      2 on
-492	28	pending			alone on m                                       1 off
-492	29	pending			3 on
-492	30	pending			the upper play, standing on m:
-492	31	pending			4 on       a penny left alone
-492	32	pending			n − m squares up
-492	33	pending			3 off
-492	34	pending			the turn
-492	35	pending			1 on
-492	36	pending			the clearing:
-492	37	pending			the penny on m                                       2 off
-492	38	pending			comes off again
-492	39	pending			1 off
-492	40	pending			the line
-492	41	pending			The line sorts a play three ways. Here the play is the nine moves that leave a penny alone on 4, and m is 2.
-492	42	pending			In a longer play the three lots are shuffled together, and the line sorts them just the same.
-493	1	pending			I.11 Every speed in between   493
-493	2	pending			Those three lots are all the play’s moves, so their ticks add up to the play’s, and
-493	3	pending			their marks come to no more than the play’s, since cutting never turns a free move
-493	4	pending			into a lift. One more plain fact is wanted before adding up: a recipe never charges
-493	5	pending			more for having an extra penny in hand, because it can make the same choices, and
-493	6	pending			every leg in it is then the same job with one more penny. So each round that the
-493	7	pending			upper play’s recipe played with S − 2 spares can be played for no more with S − 1.
-493	8	pending			Now there are four ways things can stand. In each of the first three I’ll name a recipe
-493	9	pending			for the whole job that costs no more ticks than the three lots together and is allowed
-493	10	pending			no more rounds than the play paid marks. The fourth can’t happen.
-493	11	pending			One of the clearing moves is a lift. Then the play paid a mark there, and at least a
-493	12	pending			tick. Take the recipe for the lower play, just as it is. Add a round: with the S − 1
-493	13	pending			spares leave a penny alone b squares above m, and lift the penny on m. The climb is
-493	14	pending			on the upper play’s bill, and the lift’s one tick is paid for by the clearing. Then add
-493	15	pending			the upper play’s rounds. Count the rounds: the lower play’s, one for the lift in the
-493	16	pending			clearing, and the upper play’s, and the play paid a mark for each.
-493	17	pending			No clearing move is a lift, but the lower play paid a mark. Run the clearing
-493	18	pending			backwards. It’s a play with no lifts that leaves one penny alone on m with S pennies,
-493	19	pending			and it’s shorter than the whole play, so it obeys the law: it took at least what the
-493	20	pending			recipe charges for three legs to m. The lower play took at least a tick. So here’s the
-493	21	pending			recipe: three legs to m; then the same round as before, its climb on the upper play’s
-493	22	pending			bill and its one tick paid for by the lower play; then the upper play’s rounds. That’s
-493	23	pending			one round more than the upper play’s marks, and the play paid those marks and at
-493	24	pending			least one more, in the lower play.
-493	25	pending			No lift below the line at all, and at every moment after the turn there’s a penny
-493	26	pending			above the line. Then after the turn there were never more than S − 1 pennies below
-493	27	pending			the line, and at the turn there was one. Run the clearing backwards: a play with no
-493	28	pending			lifts that leaves one penny alone on m with S − 1 pennies, shorter than the whole
-493	29	pending			play, so it took at least what the recipe charges for a third leg. The lower play, having
-493	30	pending			no marks, took at least a first leg to m. The upper play’s lone penny b squares up is
-493	31	pending			a second leg. Those are three legs with the halfway penny on m, and they leave a
-493	32	pending			penny alone on square m + b. The recipe for square m + b picks its halfway square
-493	33	pending			best, so it charges no more. Then come the upper play’s rounds, as many as before.
-493	34	pending			No lift below the line at all, and at some moment after the turn there’s nothing
-493	35	pending			above the line. This is the play that wastes moves. At that moment the whole board
-493	36	pending			is below the line, so by cutting the moves below the line would have brought it
-493	37	pending			there by themselves, and any move above the line before then was wasted. So there
-493	38	pending			weren’t any. Then at the turn the whole board was the one penny on m, and the
-493	39	pending			move just before the turn and the move just after it were both below the line, and
-493	40	pending			neither was a lift.
-494	1	pending			494   I Working out the strip, the tree and the registers
-494	2	pending			Take the move after. It can’t take the penny off m: from square 1 that would
-494	3	pending			empty the board, and from anywhere else it would be a lift. So it puts a penny on
-494	4	pending			below m, and with nothing down there to stand beside, it puts it on square 1. So m
-494	5	pending			isn’t square 1. Now the move before. It didn’t put the penny on m, since that would
-494	6	pending			have been onto an empty board, where a penny goes only on square 1. So it took
-494	7	pending			a penny off, from below m, for nothing. A penny comes off for nothing only from
-494	8	pending			square 1 or from beside a left neighbour, and a neighbour would still be standing
-494	9	pending			afterwards, where only the penny on m is. So it came off square 1. The play took a
-494	10	pending			penny off square 1 and on the very next tick put it back. Leave both moves out and
-494	11	pending			the play is two ticks shorter, and it was supposed to waste nothing.
-494	12	pending			So the play that beat the recipe didn’t beat it, and there is no such play. Whenever
-494	13	pending			a play leaves one penny alone, the recipe does it in no more ticks, with no more
-494	14	pending			rounds than the play paid marks.
-494	15	pending			No play is quicker: reaching a square. Go up through the numbers of pennies,
-494	16	pending			each leaning on the one before. With one penny the only square is square 1, for
-494	17	pending			one tick, and that’s the recipe. Say the law holds for S − 1 pennies, and take any
-494	18	pending			play at all with S pennies that reaches square N. Stop it as the penny lands on
-494	19	pending			N, and by cutting leave out any moves above N. Watch the lowest penny again:
-494	20	pending			let m be the lowest square of which it’s true that whenever the board isn’t empty
-494	21	pending			there’s a penny at or below it. It’s no higher than N, and as before there’s a moment
-494	22	pending			when the only penny at or below m is the one on m. Draw the line just above m.
-494	23	pending			The moves below the line up to that moment leave one penny alone on m with S
-494	24	pending			pennies, so by what’s just been shown they took at least what the recipe charges for
-494	25	pending			that: three legs and some rounds, no more rounds than their marks. If m is N itself,
-494	26	pending			that’s the whole job. If it isn’t, the moves above the line are a legal play, standing on
-494	27	pending			m, that reaches N − m squares up, and it never has more than S − 1 pennies down,
-494	28	pending			because whenever there’s a penny above the line there’s one below. By the law for
-494	29	pending			S − 1 pennies it took at least what that recipe charges: three legs to a lone penny b
-494	30	pending			squares up with S − 1 pennies, some rounds with S − 2 spares, and a reach of the
-494	31	pending			rest of the way with S − 2.
-494	32	pending			Put the pieces in the recipe’s order. First the lone penny on m and its rounds.
-494	33	pending			Then the upper play’s rounds, played on top of those with S − 1 spares, for no more.
-494	34	pending			Then the lone penny b squares up with S − 1 pennies and the reach from it with
-494	35	pending			S − 2, which are the two legs of a reach with S − 1 pennies. That’s a recipe for
-494	36	pending			reaching N with S pennies. It’s allowed no more rounds than the play paid marks,
-494	37	pending			and it costs no more ticks than the play took.
-494	38	pending			And where the recipe has no way to a square, nothing has, because the argument
-494	39	pending			turns any play that gets there into a recipe that gets there. For one penny left alone
-494	40	pending			with no marks, the theorem and the idea of its proof are Knill’s. The reach and the
-494	41	pending			marks are what I’ve added.
+491	21	retain	“Beats the recipe” needs a fair contest with matching space and mark allowances.		No play is quicker: one penny left alone. Say a play beats the recipe if it leaves
+491	22	retain	The challenged finishing requirement is a single occupied square and every earlier square cleared.		one penny alone on a square in fewer ticks than the recipe charges for that square,
+491	23	retain	An unreachable recipe target reached by an actual play also counts as a counterexample.		or on a square the recipe can’t get to at all, with the same number of pennies and
+491	24	retain	A challenger with M paid marks gives the recipe up to M rounds.		with as many rounds allowed as the play paid marks. A play that doesn’t beat the
+491	25	revise	“A play ... obeys the law” introduces another name just as the reader needs to compare times.	Use a shorter challenge to explain directly which plays already have recipes.	recipe obeys the law. Suppose some plays did beat it. Of all of them, on any square,
+491	26	retain	Minimizing over all stocks and targets permits induction after a cut changes those quantities.		with any number of pennies and marks, pick one with the fewest ticks. Say it leaves
+491	27	retain	The shortest bad play with lone target n makes every shorter lone-target job available to the proof.		its penny on square n, with S pennies. Two things are true of it. Every play shorter
+491	28	retain	The no-waste claim is important enough to demonstrate instead of asserting it.		than it obeys the law, since it’s the shortest that doesn’t. And it wastes nothing: if a
+491	29	retain	A shorter path to the same lone target using no extra resources would also beat the recipe.		shorter play did the same job with the same pennies and no more marks, that one
+491	30	retain	Allowing fewer rounds cannot lower the minimum since every restricted choice was already available.		would beat the recipe too, since the recipe gets no cheaper for being allowed fewer
+491	31	retain	The short last word closes the argument about reducing the mark allowance.		rounds.
+491	32	retain	A single tick to square 1 is unbeatable, excluding that target from the challenge.		Now, square n isn’t square 1, where the recipe takes one tick and nothing takes
+491	33	retain	One penny cannot place 2 even if removals can be paid, so two places are necessary.		fewer. So there are at least two pennies, because one penny alone never leaves
+491	34	retain	Cutting at n discards higher moves that cannot affect a lower guard.		square 1. And because the play wastes nothing, it never puts a penny above n, since
+491	35	retain	Discarding higher moves would strictly shorten the full play if any such move existed.		by cutting the moves at or below n do the job by themselves, and between its first
+491	36	retain	An intermediate empty board permits restarting, and an early lone n permits stopping.		move and its last the board is never empty and never the lone penny on n, since the
+491	37	retain	Either removed prefix or suffix would contradict the choice of shortest challenge.		play could have started, or stopped, right there.
+491	38	revise	“Watch the lowest penny” gives no actual way to choose the useful cut from a sequence of boards.	Write the lowest occupied square after each intermediate move of the nine-tick example.	Now watch the lowest penny. From the first move until the last there’s always
+491	39	revise	“A lowest square m ... of which this is true” needs two nested comparisons.	Take the largest number on the slip of lowest occupied squares.	a penny somewhere below n. So there’s a lowest square m, below n, of which this
+491	40	revise	Before the last board there really is always a low penny; including the blank start would break the rule.	Explicitly omit the empty start and the lone final target.	is true: until the last move, there is always a penny at or below it. Because it’s
+491	41	revise	“Only penny at or below m” refers just to one side of the cut, not the whole board.	Show 2 and 4 together at the last occurrence of low value 2.	the lowest such square, at some moment the only penny at or below m is the one
+492	1	retain	The running title sits above the continuation of the selection rule for the turn.		492   I Working out the strip, the tree and the registers
+492	2	revise	The first move gives an occurrence when m is 1 but need not give the last occurrence.	Use the last occurrence on the slip even if its maximum is 1.	standing on m. If m is square 1 that’s the moment after the first move. If it isn’t, it’s
+492	3	retain	The prior choice m minus one fails on a board where the lowest occupied square is m.		a moment when every square under m is empty, and one has to come, or square
+492	4	retain	Taking the last admissible moment determines when to split the low moves into two groups.		m − 1 would have done as well as m. Take the last such moment and call it the turn.
+492	5	retain	The line sorts positions and the turn sorts low moves by time; both are needed.		Draw the line just above m. That sorts the moves three ways.
+492	6	retain	The upper sequence includes all moves above m, even ones on either side of the turn.		The moves above the line are a legal play by themselves, standing on m as their
+492	7	retain	Renaming the fixed input gives a target n minus m squares above it.		input. Call it the upper play. It ends with one penny alone, n − m squares up. Until
+492	8	retain	All intermediate upper boards have S minus one places because some lower penny remains.		the last move there was a penny below the line, and after the last move there’s one
+492	9	retain	The last board is an exception to the reservation of a low penny, but holds just one high penny.		penny in all, so the upper play never had more than S − 1 down. It’s shorter than
+492	10	retain	Omission of the first move proves that the upper play is genuinely shorter.		the whole play, whose first move is below the line. So it obeys the law: it took at
+492	11	retain	The short-play result gives a cost bound for a lone target with the smaller stock.		least what the recipe charges to leave a penny alone n − m squares up, with S − 1
+492	12	retain	Use the marks that survive cutting when budgeting the upper recipe.		pennies and as many rounds as the upper play paid marks. Spell that charge out.
+492	13	revise	“b squares say” appears before the reader knows what distance b measures.	Identify b as the first unmarked lone-penny distance in the upper recipe.	It’s three legs to a lone penny some way up, b squares say, with S − 1 pennies, and
+492	14	retain	The upper preparation has S minus one places followed by rounds with S minus two spares.		then some rounds, no more of them than the upper play’s marks, each played with
+492	15	retain	The isolated last phrase completes the count of available upper-round spares.		S − 2 spares.
+492	16	retain	The low prefix is a legal play from blank because all its dependencies stayed below the cut.		The moves below the line up to the turn are a legal play that leaves one penny
+492	17	retain	It ends with m alone on its own side even if some high position is occupied.		alone on m, with S pennies. Call it the lower play. It’s shorter than the whole play
+492	18	revise	“Shorter than the whole play too” needs its own strictness reason.	Identify the high move needed for the original higher target n as an omitted tick.	too, so it took at least what the recipe charges for that, with as many rounds as it
+492	19	retain	The number of marks in the low prefix controls the budget for its own recipe.		paid marks.
+492	20	retain	The low suffix begins with a lone m below the cut when the turn is chosen.		The moves below the line after the turn start with the penny on m alone down
+492	21	retain	The clearing ends with no low pennies, since the final whole target lies above m.		there and end with nothing below the line. Call them the clearing, since they clear
+492	22	retain	At least one low tick is necessary to take the penny on m off.		the penny off m. There’s at least one of them.
+492	23	retain	The roles m and n line up with columns 2 and 4 above the nine board rows.		m           n
+492	24	retain	The five column numbers include input zero and both working regions.		0     1     2    3     4
+492	25	retain	A single 1 in the first row matches the first lowest-square entry.		1 on
+492	26	retain	The left brace marks the low prefix and refers to the low-side state at its finish.		the lower play:
+492	27	retain	Adding 2 on the second tick is allowed while the low-prefix caption continues.		a penny left                                      2 on
+492	28	retain	Removing 1 on tick three leaves 2 alone on the low side as advertised.		alone on m                                       1 off
+492	29	retain	Placing 3 begins the upper sequence while 2 provides the initial key.		3 on
+492	30	retain	The right brace describes only upper moves and treats m as their fixed input.		the upper play, standing on m:
+492	31	retain	Placing 4 beside 3 continues that upper trip; no global lone answer is claimed yet.		4 on       a penny left alone
+492	32	retain	The distance n minus m is two squares on the upper copy.		n − m squares up
+492	33	retain	The tick-six lift of 3 beside 2 ends the upper play with 4 alone on that side.		3 off
+492	34	retain	The horizontal turn marker sits immediately after the board with 2 and 4.		the turn
+492	35	retain	The seventh board puts 1 back to prepare for a clean lift of 2.		1 on
+492	36	retain	The final brace identifies the three low moves after the turn as clearing.		the clearing:
+492	37	retain	Tick eight takes 2 off beside 1 while the kept upper 4 remains.		the penny on m                                       2 off
+492	38	retain	The lower caption means that m comes off even though n never does.		comes off again
+492	39	retain	The ninth move clears 1 beside the input, leaving the promised lone 4.		1 off
+492	40	retain	The red dashed line separates square 2 on the left from 3 on the right.		the line
+492	41	revise	The caption should distinguish the horizontal time boundary from the vertical spatial cut.	Name tick 6 and the two pennies on their respective sides.	The line sorts a play three ways. Here the play is the nine moves that leave a penny alone on 4, and m is 2.
+492	42	retain	Interleaving can separate the groups in time without altering which move goes in which pile.		In a longer play the three lots are shuffled together, and the line sorts them just the same.
+493	1	retain	The running heading resumes the proof's count of the three sets of moves.		I.11 Every speed in between   493
+493	2	retain	Partitioning by side and then turn makes the tick sum exact.		Those three lots are all the play’s moves, so their ticks add up to the play’s, and
+493	3	retain	Cutting can reduce the original marks, so only an inequality on the sum is justified.		their marks come to no more than the play’s, since cutting never turns a free move
+493	4	retain	A guarded move never gains a mark on either copy.		into a lift. One more plain fact is wanted before adding up: a recipe never charges
+493	5	retain	Giving a play an extra unused penny always preserves its legality.		more for having an extra penny in hand, because it can make the same choices, and
+493	6	retain	Leaving the extra penny in hand makes stock monotonicity checkable without symbolic recurrence.		every leg in it is then the same job with one more penny. So each round that the
+493	7	retain	The stock change from S minus two spares to S minus one cannot cost more ticks.		upper play’s recipe played with S − 2 spares can be played for no more with S − 1.
+493	8	revise	The four-way split could be more informative by naming what is actually being tested.	Ask first where the low side spent a mark, then whether a high penny stayed.	Now there are four ways things can stand. In each of the first three I’ll name a recipe
+493	9	retain	A recipe in each viable case must fit the sum of all three tick counts.		for the whole job that costs no more ticks than the three lots together and is allowed
+493	10	retain	There is also a mark obligation; the fourth possibility must contradict minimality.		no more rounds than the play paid marks. The fourth can’t happen.
+493	11	revise	The first case is a genuinely paid clearance; “lift” alone is ambiguous in ordinary speech.	Show the final paid removal at 2 in the seven-tick play.	One of the clearing moves is a lift. Then the play paid a mark there, and at least a
+493	12	retain	The lower recipe is reused unchanged when the clearing can fund a round.		tick. Take the recipe for the lower play, just as it is. Add a round: with the S − 1
+493	13	retain	The upper climb leaves a whole penny b squares above m within S minus one spares.		spares leave a penny alone b squares above m, and lift the penny on m. The climb is
+493	14	retain	The clearing's tick pays for this removal and its mark supplies one allowed round.		on the upper play’s bill, and the lift’s one tick is paid for by the clearing. Then add
+493	15	retain	The upper rounds remain affordable by stock monotonicity once moved down a level.		the upper play’s rounds. Count the rounds: the lower play’s, one for the lift in the
+493	16	retain	Summing lower rounds, one new round and upper rounds stays within the original budget.		clearing, and the upper play’s, and the play paid a mark for each.
+493	17	retain	The second case requires a free clearing and a marked low prefix specifically.		No clearing move is a lift, but the lower play paid a mark. Run the clearing
+493	18	retain	The reversed free clearing is a legal unmarked route to m alone with stock S.		backwards. It’s a play with no lifts that leaves one penny alone on m with S pennies,
+493	19	retain	That reversed route is shorter than the original and hence has a no-slower unmarked recipe.		and it’s shorter than the whole play, so it obeys the law: it took at least what the
+493	20	retain	The positive lower prefix provides at least one unused tick once preparation was charged elsewhere.		recipe charges for three legs to m. The lower play took at least a tick. So here’s the
+493	21	retain	The climb from the upper recipe and the initial unmarked leg now have distinct sources of ticks.		recipe: three legs to m; then the same round as before, its climb on the upper play’s
+493	22	revise	“Paid for by the lower play” could sound like counting the low preparation twice.	Explain that the reversed clearing already paid the cost of building m.	bill and its one tick paid for by the lower play; then the upper play’s rounds. That’s
+493	23	retain	One round beyond the upper rounds is affordable if and only if its own mark is available here.		one round more than the upper play’s marks, and the play paid those marks and at
+493	24	retain	The low prefix has such a mark by this case's hypothesis.		least one more, in the lower play.
+493	25	retain	The third case has no low marks and a high penny on every board strictly after the turn.		No lift below the line at all, and at every moment after the turn there’s a penny
+493	26	retain	A reserved high place then limits every later low board to at most S minus one pennies.		above the line. Then after the turn there were never more than S − 1 pennies below
+493	27	retain	At the turn there is exactly one low penny, which fits too since S is at least two.		the line, and at the turn there was one. Run the clearing backwards: a play with no
+493	28	retain	Running the free low suffix backwards with that smaller stock prepares m without marks.		lifts that leaves one penny alone on m with S − 1 pennies, shorter than the whole
+493	29	retain	The no-mark low prefix supplies the full-stock first leg, distinct from the return leg.		play, so it took at least what the recipe charges for a third leg. The lower play, having
+493	30	retain	The unmarked b-square upper preparation can serve as the second leg.		no marks, took at least a first leg to m. The upper play’s lone penny b squares up is
+493	31	revise	The pictured nine-tick play makes the three legs concrete; “halfway penny” could impose a false midpoint.	Use m as an available split, with no claim it bisects m+b.	a second leg. Those are three legs with the halfway penny on m, and they leave a
+493	32	retain	The three legs end with a lone penny m plus b squares from the input.		penny alone on square m + b. The recipe for square m + b picks its halfway square
+493	33	retain	Optimizing over other splits cannot make the recipe more expensive than this split.		best, so it charges no more. Then come the upper play’s rounds, as many as before.
+493	34	retain	For the last case all low moves were free and some later board has no high penny.		No lift below the line at all, and at some moment after the turn there’s nothing
+493	35	retain	At that board the entire high region can be ignored without changing the low state.		above the line. This is the play that wastes moves. At that moment the whole board
+493	36	retain	Cutting the prefix leaves the exact whole board needed to continue the same suffix.		is below the line, so by cutting the moves below the line would have brought it
+493	37	retain	Dropping even one earlier high move would shorten the challenge without adding marks.		there by themselves, and any move above the line before then was wasted. So there
+493	38	retain	The board at the turn is therefore globally just m, not merely m alone on the low side.		weren’t any. Then at the turn the whole board was the one penny on m, and the
+493	39	retain	The two moves adjacent to the turn must be low since both precede the high-empty stop or land on it.		move just before the turn and the move just after it were both below the line, and
+493	40	retain	No low marks by hypothesis means both adjacent actions are guarded.		neither was a lift.
+494	1	retain	The appendix heading comes between establishing the neighbors of the turn and testing those moves.		494   I Working out the strip, the tree and the registers
+494	2	retain	With only m present, removing m either empties the board or requires a forbidden mark.		Take the move after. It can’t take the penny off m: from square 1 that would
+494	3	retain	At m greater than one the lower region cannot supply a guard from an empty lower square.		empty the board, and from anywhere else it would be a lift. So it puts a penny on
+494	4	retain	The input allows placing 1, while placing next to m would go outside the low region.		below m, and with nothing down there to stand beside, it puts it on square 1. So m
+494	5	retain	The next board must be 1 and m; m cannot be 1 if that placement is to be legal.		isn’t square 1. Now the move before. It didn’t put the penny on m, since that would
+494	6	retain	Immediately before the turn, a placement of m onto blank would be legal only for m equal to 1.		have been onto an empty board, where a penny goes only on square 1. So it took
+494	7	retain	A guarded removal from a lower square therefore produced the lone m.		a penny off, from below m, for nothing. A penny comes off for nothing only from
+494	8	retain	If that removal used a penny as key, the key would still need to be present after it.		square 1 or from beside a left neighbour, and a neighbour would still be standing
+494	9	retain	The only penny that survived is m on the wrong side of the removed square to serve as its left key.		afterwards, where only the penny on m is. So it came off square 1. The play took a
+494	10	retain	The removal from 1 can now be paired with the next placement of 1.		penny off square 1 and on the very next tick put it back. Leave both moves out and
+494	11	retain	Dropping both moves connects identical boards, saves two ticks and preserves the end job.		the play is two ticks shorter, and it was supposed to waste nothing.
+494	12	retain	The contradiction rules out the last case for a shortest faster-than-recipe play.		So the play that beat the recipe didn’t beat it, and there is no such play. Whenever
+494	13	retain	The remaining cases each build a feasible recipe for a lone target no slower than the alleged counterexample.		a play leaves one penny alone, the recipe does it in no more ticks, with no more
+494	14	retain	The allowed round budget is controlled by the actual marks paid.		rounds than the play paid marks.
+494	15	retain	The reach proof needs a new induction since the final board may have other occupied squares.		No play is quicker: reaching a square. Go up through the numbers of pennies,
+494	16	retain	The one-penny base permits only square 1 and costs a tick.		each leaning on the one before. With one penny the only square is square 1, for
+494	17	retain	Assuming the result for one fewer penny is the correct induction hypothesis for the high side.		one tick, and that’s the recipe. Say the law holds for S − 1 pennies, and take any
+494	18	retain	Stopping at first arrival fixes the end board; no higher placement was possible before it.		play at all with S pennies that reaches square N. Stop it as the penny lands on
+494	19	revise	The lowest-square rule for a reach target must treat the final board differently from the previous theorem.	Tell the reader explicitly to include the last board this time.	N, and by cutting leave out any moves above N. Watch the lowest penny again:
+494	20	retain	As before m is the maximum of the least occupied squares over nonempty boards.		let m be the lowest square of which it’s true that whenever the board isn’t empty
+494	21	retain	The first-arrival condition bounds m by N, with equality now possible.		there’s a penny at or below it. It’s no higher than N, and as before there’s a moment
+494	22	retain	A board attaining the maximum has just m occupied on the low side.		when the only penny at or below m is the one on m. Draw the line just above m.
+494	23	retain	All low moves through that board give a legal lone-answer job with stock S.		The moves below the line up to that moment leave one penny alone on m with S
+494	24	retain	The theorem just proved supplies the required tick floor and mark allowance on that prefix.		pennies, so by what’s just been shown they took at least what the recipe charges for
+494	25	retain	If m equals N we are done with just the low recipe; other moves need not be charged.		that: three legs and some rounds, no more rounds than their marks. If m is N itself,
+494	26	retain	For m less than N the upper sequence still has its own valid input after cutting.		that’s the whole job. If it isn’t, the moves above the line are a legal play, standing on
+494	27	retain	Its end holding N minus m is a reach target rather than a lone-answer promise.		m, that reaches N − m squares up, and it never has more than S − 1 pennies down,
+494	28	retain	Every high occupancy leaves room for a low penny on the same board.		because whenever there’s a penny above the line there’s one below. By the law for
+494	29	retain	The smaller-stock reach result supplies the high recipe and its first unmarked climb.		S − 1 pennies it took at least what that recipe charges: three legs to a lone penny b
+494	30	retain	Each of its later marked rounds only needed S minus two spare pennies.		squares up with S − 1 pennies, some rounds with S − 2 spares, and a reach of the
+494	31	retain	The unmarked final reach with the same smaller stock accounts for any residual distance.		rest of the way with S − 2.
+494	32	retain	The low prefix gives a single anchor m after completing all its own rounds.		Put the pieces in the recipe’s order. First the lone penny on m and its rounds.
+494	33	revise	Moving the high rounds earlier is not an arbitrary interchange of machine instructions.	Translate each isolated-penny round to the current anchor and justify keys, room and price.	Then the upper play’s rounds, played on top of those with S − 1 spares, for no more.
+494	34	retain	The delayed upper climb of b squares must retain its original unmarked permission structure.		Then the lone penny b squares up with S − 1 pennies and the reach from it with
+494	35	retain	That climb and the final reach are two legal pieces of a single unmarked reach.		S − 2, which are the two legs of a reach with S − 1 pennies. That’s a recipe for
+494	36	retain	At no time does the argument spend more rounds than the original moves' actual mark count.		reaching N with S pennies. It’s allowed no more rounds than the play paid marks,
+494	37	revise	Reordering preserves total distance as well as time and space; spell that out.	Observe that the translated advances, climb and tail still add to N.	and it costs no more ticks than the play took.
+494	38	retain	Constructing some recipe from every play establishes infeasibility when no recipe exists.		And where the recipe has no way to a square, nothing has, because the argument
+494	39	retain	A separate attribution is due for the original no-mark result with clean final board.		turns any play that gets there into a recipe that gets there. For one penny left alone
+494	40	retain	Knill supplied the theorem and proof idea for a lone target without marks.		with no marks, the theorem and the idea of its proof are Knill’s. The reach and the
+494	41	retain	The extension concerns both just reaching a target and counting paid erasures.		marks are what I’ve added.
 495	1	pending			I.12 The price list   495
 495	2	pending			I.12 The price list
 495	3	pending			Work the recipe out for three pennies and no marks. The fewest ticks to reach
