@@ -1651,7 +1651,6 @@ Two computers print the same answer and light the same green lamp. On one, the l
 come on only after a check passes. To see what the lamp establishes, try to reach it along a run
 where the check failed.
 The condition of Definition 3.6 is used throughout.
-
 Proposition 11.1 (Two computers, one answer). [shown] Let S =           ̸ ∅, let flag : S → {no, yes},
 and let set : S × {no, yes} → S satisfy flag(set(s, b)) = b and π(set(s, b)) = π(s) for all s, b: the
 flag can be set on its own, and the window drops it. Then there is no reader g : B → {no, yes}
@@ -1661,16 +1660,14 @@ same picture and differ only in the flag.
 Proof. For any s0 , g(π(s0 )) = g(π(set(s0 , yes))) = yes and likewise g(π(s0 )) = no.
 
 Argued in Chapter 8 of the book.
-
 Proposition 11.2 (Room for the sheet). [shown] Let V be a finite set of values, C a set of
 checks, and for v ∈ V let P (v) ⊆ C be the finite set of checks that pass on v, m(v) = |P (v)|.
 Suppose a machine has readings val : S → V and tickκ : S → {no, yes} for κ ∈ C, and for every
 v and every X ⊆ P (v) a state s with val(s) = v and {κ : tickκ (s) = yes} = X. Then
-
-                                                         2m(v) .
+                                                        2m(v) .
                                                    X
                                           |S| ≥
-                                                   v∈V
+                                                  v∈V
 
 The machine whose states are the pairs (v, X) with X ⊆ P (v), with a move writing w that goes
 to (w, ∅) and a move checking κ that goes from (v, X) to (v, X ∪ {κ}) when κ ∈ P (v) and stays
@@ -1680,40 +1677,41 @@ Proof. Two pairs (v, X) ̸= (v ′ , X ′ ) differ in val or in some tickκ , s
 differ.
 
 Argued in Chapter 8 of the book.
-
-Example 11.3 (The check is a merge). [shown] Take one claim and three states: F (false), T U
+Remark 11.3. At fixed v the 2m(v) profiles count required room. For each independent run-or-skip
+choice b take a fresh bit x = 0 and use (b, x) 7→ (b, x xor b). Applying the same map twice returns
+the pair, so this recording operation merges no complete states. The new bit reads b and may be
+kept for later. On a register of k such bits alone, the reset x 7→ 0k instead sends all 2k possible
+old words to one. If another component still distinguishes the words, the collision is only on the
+reset register. A posted charge for an instruction capable of raising the reading is a separate
+rule.
+Example 11.4 (The check is a merge). [shown] Take one claim and three states: F (false), T U
 (true, unchecked), T C (true, checked). The check sends F 7→ F , T U 7→ T C, T C 7→ T C. Two
 arrows meet at the check, above the same value “true”, so every price list obeying Bennett’s
 rule charges the check at least 1.
 
-Argued in Chapter 8 of the book.
-
-Proposition 11.4 (A file of answers needs endless room). [shown] Suppose that after n rounds,
+                                                  32
+Argued in Chapter 8 of the book.
+Proposition 11.5 (A file of answers needs endless room). [shown] Suppose that after n rounds,
 for every history h ∈ {0, 1}n (round k checked or not), a machine has a run ending in a state
 sh , all with the same list value, and readings r1 , . . . , rn : S → {no, yes} with rk (sh ) = hk . Then
-
-                                                   32
-the 2n states sh are pairwise distinct. If this holds for every n, S is infinite. A machine that
+the 2n states sh are pairwise distinct. If this holds for every n, S is infinite. A machine that
 files each round’s answer and resets its page and marker meets this for every n, with 2n distinct
 end states above one final list.
 
 Proof. Histories h ̸= h′ differ at some k, so rk (sh ) ̸= rk (sh′ ).
 
 Argued in Chapter 8 of the book.
-Remark 11.5. The question “was anything ever checked” is the disjunction of the file. As a
+Remark 11.6. The question “was anything ever checked” is the disjunction of the file. As a
 reading it is a single box that only goes up, which is a reading of a Thiele machine.
-
-Example 11.6 (The sorter and the copier). [shown] Let L be a set of lists and ok : L → {no, yes}
+Example 11.7 (The sorter and the copier). [shown] Let L be a set of lists and ok : L → {no, yes}
 the claim “in order”. States are triples (v, m, b) with v ∈ L, a mark m ∈ {0, 1} and a box
 b ∈ {no, yes}; the reading is b; the starts are the states (v, 0, no). Moves and prices: WRITEw
 sends (v, m, b) to (w, 0, b) at price 0 (ordinary work; it touches the list); CHECK sends (v, m, b)
 to (v, 1, b) if ok(v) and leaves it otherwise, at price 1, and passes at (v, m, b) exactly when ok(v);
 RAISE sends (v, 1, b) to (v, 1, yes) and leaves (v, 0, b), at price 1. Suppose some list is in order.
 
- (a) This is a Thiele machine, and the box is established for “in order”.
-
+  (a) This is a Thiele machine, and the box is established for “in order”.
  (b) CHECK makes two arrows meet: (v, 0, b) and (v, 1, b) both go to (v, 1, b) when ok(v).
-
   (c) Let u ∈ L and w ∈ L with ok(w). The sorter’s run WRITEw , CHECK, RAISE from
       (u, 0, no) ends at (w, 1, yes) at total price 2. The copier’s run WRITEw , RAISE from
       (u, 0, no) ends at (w, 0, no) at total price 1. The lists agree; the box and the count differ.
@@ -1725,8 +1723,7 @@ returns to 0 at every WRITE, so every raising RAISE is preceded by a passing che
 write between. (b) and (c) are read off the moves.
 
 Argued in Chapter 8 of the book.
-
-Proposition 11.7 (The toll alone does not establish). [shown] There is a Thiele machine whose
+Proposition 11.8 (The toll alone does not establish). [shown] There is a Thiele machine whose
 box is not established for any claim: states (v, b) with v ∈ L, reading b, starts (v, no), and one
 move RAISE that sends (v, b) to (v, yes) at price 1, besides price-0 writes of the list. From a
 clean start the run RAISE turns the box up with no check before it, and the toll is paid.
@@ -1735,25 +1732,21 @@ Proof. Clauses (i) to (iii) of Definition 3.2 hold by inspection. The raise in t
 preceded by no step at all.
 
 Argued in Chapter 8 of the book.
-
-Proposition 11.8 (What a raised established box tells). [shown] Let the box be established for
+Proposition 11.9 (What a raised established box tells). [shown] Let the box be established for
 κ. On every run from a clean start that reaches a state with the box up, some step earlier in the
 run is a passing check of κ, followed by no move that touches what κ is about until a step that
 turns the box up. If moreover a passing check of κ at a state implies a predicate P there, and the
 check moves and every move that does not touch what κ is about keep P true, then P holds at
 the state from which that step turns the box up. Nothing follows about P at later states.
 
-
-
-
                                                     33
 Proof. The box is down at the clean start and up later, so some step turns it up; the definition
 gives the check before it. P holds after the check and is kept by every step up to the raise. In
-Example 11.6, a WRITE of a list not in order after the raise leaves the box up and the claim
+Example 11.7, a WRITE of a list not in order after the raise leaves the box up and the claim
 false.
 
 Argued in Chapter 8 of the book.
-Remark 11.9. That a check means what it says and could have failed is a fact about the checker,
+Remark 11.10. That a check means what it says and could have failed is a fact about the checker,
 not a condition on the machine (Definition 3.6). The guarantee covers runs from a clean start
 along the machine’s own step; a start that is not clean, or a change made outside the step, is
 outside it.
@@ -1774,18 +1767,18 @@ reading is mine]
  (a) A question Q has a one-way door if and only if Q, as a two-point reading, meets clause (i)
      of Definition 3.2; the yes side is closed under every move.
 
- (b) The door places no condition linking the yes side to any claim. In Example 11.6, replace
+ (b) The door places no condition linking the yes side to any claim. In Example 11.7, replace
      CHECK by a check that passes at every state and sets the mark. The result is a Thiele
      machine whose box is established, in the sense of Definition 3.6, for the claim “in order”,
      and the run WRITEu , CHECK, RAISE with ok(u) = no ends with the box up and the claim
      false.
 
 Proof. (a) On {no, yes} with no < yes, Q(s) ≤ Q(δ(s, i)) fails exactly when Q(s) = yes and
-Q(δ(s, i)) = no. (b) The argument of Example 11.6(a) uses nothing about when the check
+Q(δ(s, i)) = no. (b) The argument of Example 11.7(a) uses nothing about when the check
 passes.
 
 Argued in Chapter 9 of the book.
-Remark 12.3. Proposition 11.8 says how far a closed question reaches toward truth: through a
+Remark 12.3. Proposition 11.9 says how far a closed question reaches toward truth: through a
 check that passes only when the claim holds, and no further. After a raise the record stays up
 about the version checked; a later change of the thing, or a second record of withdrawal, does
 not bring it down.

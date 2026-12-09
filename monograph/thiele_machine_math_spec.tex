@@ -1478,6 +1478,10 @@ realize them differ.
 \end{proof}
 \argued{sec:established}
 
+\begin{remark}
+At fixed $v$ the $2^{m(v)}$ profiles count required room. For each independent run-or-skip choice $b$ take a fresh bit $x=0$ and use $(b,x)\mapsto(b,x\mathbin{\mathrm{xor}} b)$. Applying the same map twice returns the pair, so this recording operation merges no complete states. The new bit reads $b$ and may be kept for later. On a register of $k$ such bits alone, the reset $x\mapsto 0^k$ instead sends all $2^k$ possible old words to one. If another component still distinguishes the words, the collision is only on the reset register. A posted charge for an instruction capable of raising the reading is a separate rule.
+\end{remark}
+
 \begin{example}[The check is a merge]\label{spec:check-merge} \kind{shown}
 Take one claim and three states: $F$ (false), $TU$ (true, unchecked), $TC$ (true, checked). The check
 sends $F\mapsto F$, $TU\mapsto TC$, $TC\mapsto TC$. Two arrows meet at the check, above the same value
