@@ -15245,140 +15245,140 @@ page	line	decision	reading	revision	original
 457	26	retain	Twice and four times the unit, minus one in the latter case, recover four and seven.		the halfway square 2S−1 is 2u, and Bennett’s wall is 4u − 1. I have to show that the
 457	27	retain	The three cases are distinguished by the pins that survive the lift.		wall number after is no more than the wall number before plus u. Go by how many
 457	28	revise	All S in hand can mean the board has been emptied before the classification.	Keep the pieces where they ended up and use the full allowance to read that board.	pennies are pinned after the penny comes off, with all S in hand.
-458	1	pending			458   I Working out the strip, the tree and the registers
-458	2	pending			One penny comes off, from square x. How many are pinned afterwards?
-458	3	pending			None. The wall number is Bennett’s wall, and none is ever below that.
-458	4	pending			Two or more, the highest on c. That penny was on the board before.
-458	5	pending			Exactly one, on c. Enough: the old wall number was c + u − 1 or more.
-458	6	pending			x beyond c. The easy way out.
-458	7	pending			x behind c. Did the pennies behind c reach c − 1 before?
-458	8	pending			No. The easy way out.
-458	9	pending			Yes, and x at halfway or short. Then c is at most 3u.
-458	10	pending			Yes, and x past halfway. Then x is at least c − u.
-458	11	pending			The third thing as a map. One penny comes off, and every branch ends with the wall number up by no more
-458	12	pending			than u, which is 2S−2 . The easy way out is a penny that was already pinned on c or beyond before the lift.
-458	13	pending			None pinned after. The wall number after is Bennett’s wall, and no wall number
-458	14	pending			is below that. It didn’t go up at all.
-458	15	pending			Two or more pinned after, the highest on c. The wall number after is the larger of
-458	16	pending			Bennett’s wall and c + u − 1. Bennett’s wall is no more than the wall number before.
-458	17	pending			And the penny on c was on the board before as well, where no penny stands past
-458	18	pending			the wall number, so c + u − 1 is less than the wall number before plus u.
-458	19	pending			Exactly one pinned after, on c. This is the case with the work in it. The wall
-458	20	pending			number after is c + 2u − 1, so what I need is that the wall number before was at
-458	21	pending			least c + u − 1. There’s one easy way for that to be so. If the board before had a
-458	22	pending			pinned penny on c or beyond, its wall number was at least that penny’s square plus
-458	23	pending			u − 1, by the first thing, and that’s at least c + u − 1. Call that the easy way out.
-458	24	pending			Most of what’s left is finding it.
-458	25	pending			Here is what one pinned penny tells us about the board after. Call the pennies
-458	26	pending			behind c on that board the low pennies. The walk came to the penny on c with all
-458	27	pending			S in hand and found the low pennies short of c − 1 with S − 1. None of the low
-458	28	pending			pennies is pinned with S − 1 in hand, since the penny on c is the only pinned one,
-458	29	pending			so their reach with S − 1 is 2S−1 − 1, which is 2u − 1. Two things follow. Square
-458	30	pending			c is past 2u. And since no penny is past the reach, every low penny sits below 2u,
-458	31	pending			short of halfway.
-458	32	pending			Now, was the penny that came off beyond c or behind it?
-458	33	pending			Beyond c. Then from c back, the board before is what it is after: the low pennies
-458	34	pending			and the penny on c, which the walk pins. The board before only has more pennies
-459	1	pending			I.2 Why no mark buys more   459
-459	2	pending			stacked beyond. By stacking, its highest pinned penny is on c or beyond. The easy
-459	3	pending			way out.
-459	4	pending			Behind c. Then before it came off, the pennies behind c were the low pennies
-459	5	pending			and the one on x. Put the walk’s question for the penny on c to them: with S − 1 in
-459	6	pending			hand, do they reach c − 1?
-459	7	pending			If they don’t, the penny on c is pinned on top of them, and by stacking the board
-459	8	pending			before has its highest pinned penny on c or beyond. The easy way out again. The
-459	9	pending			board 2, 4, 6 from a page back is this case. Lift the penny off 4 and one penny is
-459	10	pending			pinned after, on 6. Before the lift, the pennies on 2 and 4 with two in hand reach 4,
-459	11	pending			short of 5. So the penny on 6 was pinned before the lift too, and the wall number
-459	12	pending			was already 6 + 2 − 1, which is the 7 we found.
-459	13	pending			If they do reach c − 1, split once more, by where x was.
-459	14	pending			Say x was at halfway or short of it, no higher than 2u. Then every penny behind c
-459	15	pending			before the lift was on 2u or lower. With S − 1 in hand at least one of them is pinned,
-459	16	pending			because with none pinned their reach would be 2u − 1, short of c − 1. With at least
-459	17	pending			one pinned out of S − 1 in hand, at most S − 2 aren’t, so their reach is the highest
-459	18	pending			pinned square plus at most 2S−2 − 1: at most 2u plus u − 1. They reach c − 1, so
-459	19	pending			c is at most 3u. Then the wall number after, c + 2u − 1, is at most 5u − 1. That is
-459	20	pending			Bennett’s wall plus u, and the wall number before was at least Bennett’s wall.
-459	21	pending			Say x was past halfway. Then it stood beyond every low penny. Walk the pennies
-459	22	pending			behind c with all S in hand. The farthest is the one on x. The low pennies behind
-459	23	pending			it reach only 2u − 1 with S − 1, short of x − 1, so it’s pinned, and it’s the only one
-459	24	pending			pinned, since no low penny is pinned with S − 1 in hand. Walk the same pennies
-459	25	pending			with S − 1 in hand. There are at most S − 2 low pennies, because the board held at
-459	26	pending			most S and two of those were on x and on c, so S − 2 in hand covers them. One
-459	27	pending			more penny in hand lifts a reach, so the low pennies reach less with S − 2 than
-459	28	pending			with S − 1, so they fall short of x − 1 again and the penny on x is pinned again, the
-459	29	pending			highest. At least one pinned out of S − 1, so their reach is at most x + u − 1. They
-459	30	pending			reach c − 1, so c is at most x + u: the penny that came off stood no more than u
-459	31	pending			short of c.
-459	32	pending			Now walk the whole board before, with all S. If it pins any penny beyond c,
-459	33	pending			that’s the easy way out. If it doesn’t, it drops them all and comes to the penny on c
-459	34	pending			with S in hand. The pennies behind it reach c − 1 with S − 1, so it drops that one
-459	35	pending			too. It’s left with the low pennies and the one on x and all S in hand, and we just
-459	36	pending			walked those: one pinned, on x. So the board before had exactly one pinned penny,
-459	37	pending			on x, and its wall number was x + 2u − 1. Since x is at least c − u, that’s at least
-459	38	pending			c + u − 1.
-459	39	pending			That’s every case. No penny taken off a board raises its wall number by more
-459	40	pending			than 2S−2 , and the third thing is earned.
-460	1	pending			460   I Working out the strip, the tree and the registers
-460	2	pending			I.3 The walk tells the truth
-460	3	pending			Now the promise. I’ve been calling pennies pinned and loose, and calling a square
-460	4	pending			the reach, as if the walk knew what free play can and can’t do. It does, exactly, and
-460	5	pending			with the three things in hand it doesn’t take long to see. A free play here is any run
-460	6	pending			of moves with no lift in it.
-460	7	pending			Free play never changes which pennies are pinned, and never gets past the reach. A
-460	8	pending			free move puts a penny on beside its neighbour or takes one off beside its neighbour,
-460	9	pending			and the second thing says the walk reads the board the same before and after: the
-460	10	pending			same pennies pinned, the same reach. So all through a free play the reach stays
-460	11	pending			where it started. No penny on a board is past that board’s reach. So no free play
-460	12	pending			ever gets a penny past the reach of the board it started from, with however many
-460	13	pending			pennies you play it.
-460	14	pending			Every board plays down to its pinned pennies, and from there up to its reach. Both
-460	15	pending			for free. Take a board with p in hand, and suppose both are settled for every board
-460	16	pending			with fewer pennies, whatever is in hand. For the empty board there’s nothing to play
-460	17	pending			down, and the ladder from the input gets to 2 p − 1. Otherwise look at the farthest
-460	18	pending			penny, on a.
-460	19	pending			Say the walk pins it. Then the pennies behind it, with p − 1 in hand, have a
-460	20	pending			reach short of a − 1, and no free play of theirs gets past their reach. So let them play
-460	21	pending			with p − 1 as if the penny on a weren’t there. They never put a penny on a − 1, let
-460	22	pending			alone on a, so every move is as legal with that penny sitting there as without it, and
-460	23	pending			it’s the one penny of your p they don’t use. They play down to their own pinned
-460	24	pending			pennies. What stands then is those and the penny on a, and that’s what the walk
-460	25	pending			pinned on the whole board.
-460	26	pending			Say the walk calls it loose. Then the pennies behind it reach a − 1 or beyond
-460	27	pending			with p − 1 in hand. If square a − 1 is the input or already has a penny, take the
-460	28	pending			penny off a. If not, the pennies behind have a free play with p − 1 that gets to their
-460	29	pending			reach: down to their pinned pennies and up the ladder. A penny only goes on next
-460	30	pending			to a held square, so that play can’t get a penny past a − 1 without first putting one
-460	31	pending			on a − 1. Play it just until that penny goes on. Up to there it has touched nothing
-460	32	pending			beyond a − 1, so the penny sitting on a was never in its way. Now take the penny
-460	33	pending			off a, free, with its neighbour there. Then play those same moves backwards. You’re
-460	34	pending			back to the pennies behind, with the penny from a in your hand. Either way the
-460	35	pending			board is one penny smaller, with p in hand, and it plays down to its pinned pennies.
-460	36	pending			Those are the whole board’s pinned pennies, because the walk dropped the loose
-460	37	pending			penny and went on with p.
-460	38	pending			So the board is down to its pinned pennies, q of them, the highest on c. You hold
-460	39	pending			p − q and nothing stands beyond c. Climb the ladder from c, or from the input if
-460	40	pending			nothing is pinned. It ends on c + 2 p−q − 1, and that square is the reach.
-461	1	pending			I.4 What a machine can do that a penny can’t   461
-461	2	pending			So the walk tells the truth. The reach is exactly as far as free play can take a
-461	3	pending			board: you can get there and you can’t get past. The pinned pennies are exactly
-461	4	pending			what’s left standing when everything that can come off for free has come off. And
-461	5	pending			two boards can be turned into each other without a mark exactly when the same
-461	6	pending			pennies are pinned on both. If the same are pinned, play the first board down to
-461	7	pending			them, then play the second board’s way down backwards. If they differ, no free play
-461	8	pending			joins the two, because free play never changes what’s pinned. Take the empty board
-461	9	pending			for one of them and you have a second description of the boards Bennett’s rules can
-461	10	pending			reach, the ones Li, Tromp and Vitányi’s first theorem describes by its numbering:
-461	11	pending			they’re the boards with nothing pinned.
-461	12	pending			That’s the whole law, with both halves proved. I haven’t found it in print. Li and
-461	13	pending			Vitányi, in 1996, and Li, Tromp and Vitányi again in 1998, did allow a budget of
-461	14	pending			erasures in this very game and built a strategy for it; theirs, which also has to clean
-461	15	pending			up after itself, ending with one penny on its square and the rest back in your hand,
-461	16	pending			reaches ( M + 1) · 2S−2 , which is 3 · 2S−2 − 1 squares short of the wall for every M,
-461	17	pending			and they proved no ceiling. In 2026 Michael Thumann and David Soloveichik put a
-461	18	pending			price on each erasure and found the cheapest schedule to a clean finish, a different
-461	19	pending			question with a different answer. The exact count of what a mark buys, and that
-461	20	pending			nothing buys more, is this chapter’s.
+458	1	retain	The running appendix title leaves the facing-page diagram as the continuation of the lift question.		458   I Working out the strip, the tree and the registers
+458	2	retain	Reading the top branch label first correctly directs the count to the board after removal.		One penny comes off, from square x. How many are pinned afterwards?
+458	3	revise	None is ever below that could mean a pin rather than a wall.	Say where the new flag stands in this branch.	None. The wall number is Bennett’s wall, and none is ever below that.
+458	4	retain	The high penny had to be on the old board too, even if its pin status changed.		Two or more, the highest on c. That penny was on the board before.
+458	5	revise	Enough is followed by what sounds like an established fact rather than the goal for this row.	Use show to introduce the required old-wall bound.	Exactly one, on c. Enough: the old wall number was c + u − 1 or more.
+458	6	revise	The red easy way out leaves me looking down to the caption to learn what to look for.	Name the required old pin at c or beyond.	x beyond c. The easy way out.
+458	7	revise	The question about reaching support depends on the allowance on the smaller board.	Print S minus one beside the old lower list.	x behind c. Did the pennies behind c reach c − 1 before?
+458	8	revise	No directs the eye straight to the same unexplained red phrase.	Write the conclusion about the old pin at the end of the branch.	No. The easy way out.
+458	9	retain	At or below halfway and a high pin at most three units out are the correct inclusive boundaries.		Yes, and x at halfway or short. Then c is at most 3u.
+458	10	retain	In the last branch the removed square must lie within one unit of the new pin.		Yes, and x past halfway. Then x is at least c − u.
+458	11	revise	Every branch in the drawing compares an old wall and a new wall.	Tell the reader when to put the missing square back on the scrap.	The third thing as a map. One penny comes off, and every branch ends with the wall number up by no more
+458	12	revise	The definition of a unit is useful, but the cases also need a local definition of halfway.	Give u and twice u together in the caption.	than u, which is 2S−2 . The easy way out is a penny that was already pinned on c or beyond before the lift.
+458	13	retain	With no pins after the lift the wall returns to the free limit.		None pinned after. The wall number after is Bennett’s wall, and no wall number
+458	14	retain	It didn't go up includes a possible fall as well as a tie.		is below that. It didn’t go up at all.
+458	15	retain	In the two-pin case the new wall has two candidates to compare with the old one.		Two or more pinned after, the highest on c. The wall number after is the larger of
+458	16	retain	The free limit is covered by every possible old wall.		Bennett’s wall and c + u − 1. Bennett’s wall is no more than the wall number before.
+458	17	retain	Coverage of the old board includes the particular penny that remained at c.		And the penny on c was on the board before as well, where no penny stands past
+458	18	retain	Adding u minus one to that covered square stays below the old wall plus u.		the wall number, so c + u − 1 is less than the wall number before plus u.
+458	19	retain	This is the difficult case because the one-pin rule has twice the unit beyond the pin.		Exactly one pinned after, on c. This is the case with the work in it. The wall
+458	20	revise	The width of the gap between the two needed flags can be shown with a finger.	Place a finger one unit left of the new wall and see what the old wall had to cover.	number after is c + 2u − 1, so what I need is that the wall number before was at
+458	21	retain	Finding just one old pin at c or beyond is sufficient even if others were pinned higher.		least c + u − 1. There’s one easy way for that to be so. If the board before had a
+458	22	retain	The earlier high-pin bound applies at the highest old pin and hence at each lower one.		pinned penny on c or beyond, its wall number was at least that penny’s square plus
+458	23	retain	Taking its square plus u minus one supplies exactly the desired lower bound.		u − 1, by the first thing, and that’s at least c + u − 1. Call that the easy way out.
+458	24	revise	The label for an easy shortcut previously asked the reader to remember an unnamed outcome.	Return to the old pin on the map in the following cases.	Most of what’s left is finding it.
+458	25	retain	Low pennies means the ones strictly below the new board's lone pin.		Here is what one pinned penny tells us about the board after. Call the pennies
+458	26	retain	The high loose squares must all have been dropped before testing that new pin.		behind c on that board the low pennies. The walk came to the penny on c with all
+458	27	revise	The full S is not a fresh handful alongside the remaining occupied board.	Give the lower list S minus one places out of the full allowance.	S in hand and found the low pennies short of c − 1 with S − 1. None of the low
+458	28	retain	Keeping a lower pin would have contradicted the lone-pin case.		pennies is pinned with S − 1 in hand, since the penny on c is the only pinned one,
+458	29	retain	No pins on the lower list gives free reach two units minus one immediately.		so their reach with S − 1 is 2S−1 − 1, which is 2u − 1. Two things follow. Square
+458	30	retain	No occupied lower square can pass that reach, while c itself is past halfway.		c is past 2u. And since no penny is past the reach, every low penny sits below 2u,
+458	31	retain	Short of halfway includes the largest possible low square two units minus one.		short of halfway.
+458	32	retain	Since the lifted square and a remaining pin cannot be the same, the split covers both possibilities.		Now, was the penny that came off beyond c or behind it?
+458	33	retain	Beyond c refers to the removed square's position relative to the pin that remains.		Beyond c. Then from c back, the board before is what it is after: the low pennies
+458	34	revise	Above and below can change orientation in the diagram.	Describe matching the two lists through c and restoring their high entries.	and the penny on c, which the walk pins. The board before only has more pennies
+459	1	retain	The running heading picks up the extension-of-list case across the page break.		I.2 Why no mark buys more   459
+459	2	retain	Stacking need only preserve a pin at or beyond c, not the identity of that old pin.		stacked beyond. By stacking, its highest pinned penny is on c or beyond. The easy
+459	3	revise	The two-word wrap finishes a shortcut with no visible referent on this page.	Use the actual conclusion about an old pin.	way out.
+459	4	retain	For a lift below c the earlier lower list can be reconstructed without moving real pennies.		Behind c. Then before it came off, the pennies behind c were the low pennies
+459	5	revise	Calling S minus one in hand again suggests unused physical stock.	Write x back on the lower list and give that list its test allowance.	and the one on x. Put the walk’s question for the penny on c to them: with S − 1 in
+459	6	retain	The test target is c minus one rather than the pin itself.		hand, do they reach c − 1?
+459	7	retain	Failure at the support target would pin c on top of the old lower list.		If they don’t, the penny on c is pinned on top of them, and by stacking the board
+459	8	retain	Stacking carries that lower-board result to the full board even if higher pieces were present.		before has its highest pinned penny on c or beyond. The easy way out again. The
+459	9	revise	The 2, 4, 6 board is a useful earlier example that can be reproduced independent of pagination.	Give the old board and move directly.	board 2, 4, 6 from a page back is this case. Lift the penny off 4 and one penny is
+459	10	retain	Two places on the pair 2 and 4 indeed have reach 4 by the pin rule.		pinned after, on 6. Before the lift, the pennies on 2 and 4 with two in hand reach 4,
+459	11	retain	Missing five makes six an old pin, just what the shortcut needed.		short of 5. So the penny on 6 was pinned before the lift too, and the wall number
+459	12	retain	The actual wall of seven can be checked against the new wall nine from the earlier played example.		was already 6 + 2 − 1, which is the 7 we found.
+459	13	revise	Success of the lower support test is the fork where the old pin may genuinely move.	Put two small boards on opposite sides of the halfway fork.	If they do reach c − 1, split once more, by where x was.
+459	14	revise	The lifted square can lie exactly at halfway in the first branch.	Use 4 and 6 with three pennies to realize the equality case.	Say x was at halfway or short of it, no higher than 2u. Then every penny behind c
+459	15	retain	The lows were already below halfway, so inserting x at or below it cannot move their highest beyond it.		before the lift was on 2u or lower. With S − 1 in hand at least one of them is pinned,
+459	16	retain	With no pins the reach of S minus one places would fail the successful test.		because with none pinned their reach would be 2u − 1, short of c − 1. With at least
+459	17	retain	At least one pin reduces the exponent to at most S minus two.		one pinned out of S − 1 in hand, at most S − 2 aren’t, so their reach is the highest
+459	18	retain	Adding at most u minus one to a highest square at most two units out bounds the lower reach.		pinned square plus at most 2S−2 − 1: at most 2u plus u − 1. They reach c − 1, so
+459	19	retain	The bound for c minus one implies c is at most three units.		c is at most 3u. Then the wall number after, c + 2u − 1, is at most 5u − 1. That is
+459	20	retain	Even if the old wall equals the free limit this bounds the increase by one unit.		Bennett’s wall plus u, and the wall number before was at least Bennett’s wall.
+459	21	retain	When the lifted square is past halfway it exceeds every surviving low square.		Say x was past halfway. Then it stood beyond every low penny. Walk the pennies
+459	22	retain	The first count on the lower board uses the full stock and reserves one place for x.		behind c with all S in hand. The farthest is the one on x. The low pennies behind
+459	23	retain	The known low reach falls short of the support under x because x is strictly past two units.		it reach only 2u − 1 with S − 1, short of x − 1, so it’s pinned, and it’s the only one
+459	24	retain	The first count leaves exactly the pin on x; the second will only need it to be the highest.		pinned, since no low penny is pinned with S − 1 in hand. Walk the same pennies
+459	25	retain	Keeping two squares in the full old board leaves no more than S minus two lower pieces.		with S − 1 in hand. There are at most S − 2 low pennies, because the board held at
+459	26	retain	That observation justifies using the smaller allowance in the second support test.		most S and two of those were on x and on c, so S − 2 in hand covers them. One
+459	27	retain	A smaller budget on this same low list gives a strictly smaller reach.		more penny in hand lifts a reach, so the low pennies reach less with S − 2 than
+459	28	retain	The shortage of support for x persists in the second test too.		with S − 1, so they fall short of x − 1 again and the penny on x is pinned again, the
+459	29	retain	At least one pin and a high square x bound the smaller-budget reach by x plus u minus one.		highest. At least one pinned out of S − 1, so their reach is at most x + u − 1. They
+459	30	retain	Combining that ceiling with the successful support test gives a distance between c and x.		reach c − 1, so c is at most x + u: the penny that came off stood no more than u
+459	31	retain	The phrase short of c now has an actual length, no more than a mark's stretch.		short of c.
+459	32	retain	The last comparison restores any old pieces that had been to the right of c.		Now walk the whole board before, with all S. If it pins any penny beyond c,
+459	33	retain	An old pin beyond c ends the case by the high-pin shortcut.		that’s the easy way out. If it doesn’t, it drops them all and comes to the penny on c
+459	34	retain	Otherwise every higher square and then c come out loose in the old count.		with S in hand. The pennies behind it reach c − 1 with S − 1, so it drops that one
+459	35	retain	The remaining old list with the full allowance is the first calculation on x and the low pieces.		too. It’s left with the low pennies and the one on x and all S in hand, and we just
+459	36	retain	Its only pin was x, so this really is the one-pin wall rule.		walked those: one pinned, on x. So the board before had exactly one pinned penny,
+459	37	retain	The lower bound on x can now be substituted into the old wall expression.		on x, and its wall number was x + 2u − 1. Since x is at least c − u, that’s at least
+459	38	retain	The resulting expression puts the old wall far enough out for this branch as well.		c + u − 1.
+459	39	retain	Completing the branches proves a per-lift bound rather than an actual run distance by itself.		That’s every case. No penny taken off a board raises its wall number by more
+459	40	revise	The claimed upper distance needs the move results assembled from the empty start.	Add the initial wall, the unchanged free moves and the maximum advance per mark.	than 2S−2 , and the third thing is earned.
+460	1	retain	The running title remains the strip appendix as the calculation turns back into a game.		460   I Working out the strip, the tree and the registers
+460	2	retain	The walk tells the truth is a lively heading whose promise the next two constructions can test.		I.3 The walk tells the truth
+460	3	revise	The promised identification concerns a written result and a possible physical play.	Put the scrap away and play the smallest loose board again.	Now the promise. I’ve been calling pennies pinned and loose, and calling a square
+460	4	retain	Exactly covers both an upper limit and being able to attain it.		the reach, as if the walk knew what free play can and can’t do. It does, exactly, and
+460	5	revise	The three things in hand may imply at this point that lifts are disallowed.	Start with a legal supported lift and count its marks.	with the three things in hand it doesn’t take long to see. A free play here is any run
+460	6	revise	No lift is false; paid lifts alone are forbidden in free play.	State that free means the scorecard receives no marks.	of moves with no lift in it.
+460	7	retain	The invariant bound needs the initial reach and the initial pins.		Free play never changes which pennies are pinned, and never gets past the reach. A
+460	8	retain	Both directions of a supported move preserve the written quantities.		free move puts a penny on beside its neighbour or takes one off beside its neighbour,
+460	9	retain	The just-proved free-move result applies at each step of an entire play.		and the second thing says the walk reads the board the same before and after: the
+460	10	retain	Repeating the preservation means the final reach is still the initial one.		same pennies pinned, the same reach. So all through a free play the reach stays
+460	11	retain	Covering the pieces at each intermediate board bounds every visited square.		where it started. No penny on a board is past that board’s reach. So no free play
+460	12	retain	This identifies the board whose reach is being treated as a ceiling.		ever gets a penny past the reach of the board it started from, with however many
+460	13	revise	With however many pennies you play it must mean a single fixed stock throughout.	Keep the same allowance through each comparison.	pennies you play it.
+460	14	retain	Coming down to the pins and then up to the reach solves the other half.		Every board plays down to its pinned pennies, and from there up to its reach. Both
+460	15	revise	Calling p the pennies in hand risks counting those on the board twice.	Use a total allowance large enough for the occupied squares.	for free. Take a board with p in hand, and suppose both are settled for every board
+460	16	retain	Both parts of the induction are needed for the later loose case.		with fewer pennies, whatever is in hand. For the empty board there’s nothing to play
+460	17	revise	From an empty board the already built free ladder reaches the asserted square.	Include zero stock where the input is the visible square zero.	down, and the ladder from the input gets to 2 p − 1. Otherwise look at the farthest
+460	18	retain	The rightmost penny is a natural first piece to try leaving or lifting.		penny, on a.
+460	19	retain	In the pinned case its reserved place belongs to that occupied piece.		Say the walk pins it. Then the pennies behind it, with p − 1 in hand, have a
+460	20	retain	The previously proved ceiling rules out any visit to its left support by the lower board.		reach short of a − 1, and no free play of theirs gets past their reach. So let them play
+460	21	retain	A collision with the held penny would require reaching its support first.		with p − 1 as if the penny on a weren’t there. They never put a penny on a − 1, let
+460	22	retain	The restricted smaller-board play is still legal with that upper piece left in place.		alone on a, so every move is as legal with that penny sitting there as without it, and
+460	23	retain	Clearing the lower pieces uses just their allowed stock and preserves the anchored penny.		it’s the one penny of your p they don’t use. They play down to their own pinned
+460	24	retain	The union of the lower pins and a agrees with the written pinned-case rule.		pennies. What stands then is those and the penny on a, and that’s what the walk
+460	25	retain	That union identifies exactly the remaining physical board.		pinned on the whole board.
+460	26	retain	A loose verdict provides the target-reaching play on a shorter board.		Say the walk calls it loose. Then the pennies behind it reach a − 1 or beyond
+460	27	retain	An already present support or the permanent input permits an immediate lift.		with p − 1 in hand. If square a − 1 is the input or already has a penny, take the
+460	28	retain	Otherwise the inductive construction supplies the path on the lower board.		penny off a. If not, the pennies behind have a free play with p − 1 that gets to their
+460	29	retain	The free placement rule prevents jumping over a missing left support.		reach: down to their pinned pennies and up the ladder. A penny only goes on next
+460	30	revise	No lower square starts beyond the missing support in this case.	State that all lower pieces started strictly left of the empty square.	to a held square, so that play can’t get a penny past a − 1 without first putting one
+460	31	retain	The first visit provides the stopping time before the higher piece could interfere.		on a − 1. Play it just until that penny goes on. Up to there it has touched nothing
+460	32	retain	With that check I can perform the supported physical lift of a.		beyond a − 1, so the penny sitting on a was never in its way. Now take the penny
+460	33	retain	Reverse the lower-board moves only, leaving the now-free upper penny in hand.		off a, free, with its neighbour there. Then play those same moves backwards. You’re
+460	34	retain	Retracing gives the original lower configuration under either route to the support.		back to the pennies behind, with the penny from a in your hand. Either way the
+460	35	revise	The smaller final problem regains the full total allowance.	Describe the missing upper piece as the only difference on the strip.	board is one penny smaller, with p in hand, and it plays down to its pinned pennies.
+460	36	retain	The written count also discarded a and used that same total on its lower list.		Those are the whole board’s pinned pennies, because the walk dropped the loose
+460	37	retain	The two smaller results agree, so no separate physical instruction is needed for the word loose.		penny and went on with p.
+460	38	retain	The last step must account for q equal to zero when there is no highest actual pin.		So the board is down to its pinned pennies, q of them, the highest on c. You hold
+460	39	retain	The input supplies the needed anchor when there are no pins.		p − q and nothing stands beyond c. Climb the ladder from c, or from the input if
+460	40	revise	With no spare the predicted reach is the anchor itself.	Make explicit that reaching this last square can require zero further moves.	nothing is pinned. It ends on c + 2 p−q − 1, and that square is the reach.
+461	1	retain	The running title already names the next section though this page first closes the strip proof.		I.4 What a machine can do that a penny can’t   461
+461	2	retain	The reach claim now has both a construction and a matching upper bound.		So the walk tells the truth. The reach is exactly as far as free play can take a
+461	3	retain	Their combination distinguishes maximum reach from a single good example.		board: you can get there and you can’t get past. The pinned pennies are exactly
+461	4	revise	Everything that can come off might suggest removing pieces greedily with no rearrangement.	Use the actual play down to the common pinned board.	what’s left standing when everything that can come off for free has come off. And
+461	5	revise	Equivalence of two boards requires using the same total allowance throughout.	State the stock before comparing the two scraps.	two boards can be turned into each other without a mark exactly when the same
+461	6	retain	If the pictures match they give the same intermediate board for both legal paths.		pennies are pinned on both. If the same are pinned, play the first board down to
+461	7	revise	Reversing the second board's route requires knowing its moves.	Write down the moves on the second strip then read the list backward.	them, then play the second board’s way down backwards. If they differ, no free play
+461	8	retain	If the pin pictures differ the free invariant rules out every connecting path.		joins the two, because free play never changes what’s pinned. Take the empty board
+461	9	retain	Using the empty board in the equivalence gives the no-pins criterion for ordinary play.		for one of them and you have a second description of the boards Bennett’s rules can
+461	10	retain	The attribution belongs to the earlier authors' characterization by numbering.		reach, the ones Li, Tromp and Vitányi’s first theorem describes by its numbering:
+461	11	retain	A no-pin test is the local way to identify that same class.		they’re the boards with nothing pinned.
+461	12	revise	Priority belongs to precisely the first-visit result under the chosen move rules.	Say what comparison was made and state the scope of the author's search.	That’s the whole law, with both halves proved. I haven’t found it in print. Li and
+461	13	retain	Both earlier treatments already allowed erasures and should be credited for that question.		Vitányi, in 1996, and Li, Tromp and Vitányi again in 1998, did allow a budget of
+461	14	retain	Their strategy's guarantee and an upper bound for arbitrary first visits are very different evidence.		erasures in this very game and built a strategy for it; theirs, which also has to clean
+461	15	revise	The two editions had assigned different final boards to the earlier cleanup task.	Keep the earlier stated construction and its cleanup requirement distinct from the new first-visit target.	up after itself, ending with one penny on its square and the rest back in your hand,
+461	16	retain	The constant difference follows by subtracting the two expressions, independently of the mark count.		reaches ( M + 1) · 2S−2 , which is 3 · 2S−2 − 1 squares short of the wall for every M,
+461	17	revise	They proved no ceiling is too broad in light of their cited zero-mark upper bound.	Compare the guaranteed erasure construction with the particular first-visit bound.	and they proved no ceiling. In 2026 Michael Thumann and David Soloveichik put a
+461	18	retain	The separate weighted scheduling problem asks for the minimum cost of a clean finish.		price on each erasure and found the cheapest schedule to a clean finish, a different
+461	19	retain	The marked strip theorem itself asks what each fixed mark budget can reach.		question with a different answer. The exact count of what a mark buys, and that
+461	20	retain	Its novelty statement should retain the force of the proof and the limits of the literature search.		nothing buys more, is this chapter’s.
 461	21	pending			I.4 What a machine can do that a penny can’t
 461	22	pending			The law is a law about pennies. Before I say what it means for a machine, here’s the
 461	23	pending			place where a machine isn’t a penny. I found it by trying to break the law, and it

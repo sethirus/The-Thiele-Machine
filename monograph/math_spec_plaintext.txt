@@ -81,7 +81,7 @@ Contents
   24.1 How much does one noisy tick take? . . . . . . . . . . . . . . . . . . . . . . . . . 69
 
 25 Time, space and the toll (book chapter 22)                                                   84
-  25.1 Why the penny coordinates determine a mixing table . . . . . . . . . . . . . . . . 91
+  25.1 Why the penny coordinates determine a mixing table . . . . . . . . . . . . . . . . 92
   25.2 How soon can a register show the answer? . . . . . . . . . . . . . . . . . . . . . . 102
   25.3 What four registers can do after answer ten . . . . . . . . . . . . . . . . . . . . . 103
   25.4 Five registers reach answer 29 before five pennies . . . . . . . . . . . . . . . . . . 104
@@ -4833,8 +4833,9 @@ minimum.
 
 Argued in Chapter 22 of the book.
 
-Proposition 25.8 (The pinned pennies are a normal form). [shown] Call a play without marks
-free, and let |C| ≤ S with S ≥ 1.
+Proposition 25.8 (The pinned pennies are a normal form). [shown] Call a play with zero marks
+free. Both placement and removal beside a held left neighbor are free. Fix one total allowance
+S ≥ 1 throughout, with |C| ≤ S.
 
   (i) A free play from C to C ′ has pinS (C ′ ) = pinS (C).
 
@@ -4847,7 +4848,6 @@ free, and let |C| ≤ S with S ≥ 1.
 
 
 
-
                                                     87
 Proof. (i) is Lemma 25.5 at every move. It gives the upper half of (iv): along a free play φS is
 constant by Lemma 25.3(i), and by Lemma 25.4 it is at least every square held.
@@ -4855,15 +4855,17 @@ For (ii) and the lower half of (iv), induct on |C| for every budget p ≥ |C| at
 free play with p pennies leads from C to P = pinp (C), and let q = |P |. From P the p − q free
 pennies play the ladder L(p − q, max P ) of Theorem 25.7, or L(p, 0) if P = ∅, and hold φp (C) at
 its end. So the lower half of (iv) follows from (ii) for the same C and p.
-Now (ii). Let a = max C and C ′ = C \ {a}. If a is pinned, then φp−1 (C ′ ) < a − 1, so by the
-upper half of (iv) a free play from C ′ with p − 1 pennies never holds a − 1 or any square above
-it. The play from C ′ to pinp−1 (C ′ ) given by induction is therefore a free play from C with a
-left where it is, and it ends on pinp−1 (C ′ ) ∪ {a} = pinp (C). If a is loose, then a − 1 ≤ φp−1 (C ′ ).
-If a − 1 is 0 or belongs to C ′ , unplace a. Otherwise, by induction some free play from C ′ with
-p − 1 pennies holds φp−1 (C ′ ) ≥ a − 1; a square is placed only beside a held square, so the play
-holds a − 1 at some moment before it holds anything larger. Run it to that moment with a in
-place, unplace a, and run it backwards: this is a free play from C to C ′ with p pennies. The
-induction hypothesis for C ′ with p pennies then leads to pinp (C ′ ) = pinp (C).
+For (ii) the empty board is its own pinned set, reached in zero moves. The permanent input
+supplies square 0 if the lower-list budget is zero. For a nonempty board, let a = max C and
+C ′ = C \ {a}. If a is pinned, then φp−1 (C ′ ) < a − 1, so by the upper half of (iv) a free play
+from C ′ with p − 1 pennies never holds a − 1 or any square above it. The play from C ′ to
+pinp−1 (C ′ ) given by induction is therefore a free play from C with a left where it is, and it ends
+on pinp−1 (C ′ ) ∪ {a} = pinp (C). If a is loose, then a − 1 ≤ φp−1 (C ′ ). If a − 1 is 0 or belongs
+to C ′ , unplace a. Otherwise, by induction some free play from C ′ with p − 1 pennies holds
+φp−1 (C ′ ) ≥ a − 1; a square is placed only beside a held square, so the play holds a − 1 at some
+moment before it holds anything larger. Run it to that moment with a in place, unplace a, and
+run it backwards: this is a free play from C to C ′ with p pennies. The induction hypothesis for
+C ′ with p pennies then leads to pinp (C ′ ) = pinp (C).
 (iii) By (ii) and reversibility each configuration is joined to its pinned set, and by (i) no free play
 changes it.
 
@@ -4896,13 +4898,13 @@ use one erasure and end in (h5 , h4 ); after the fifth the registers hold (h3 , 
 Proof. The registers pass through (h1 , 0), (h1 , h2 ), (0, h2 ), (h3 , h2 ), (h3 , h2 ⊕ h4 ), (0, h2 ⊕ h4 ),
 (h1 , h2 ⊕ h4 ), (h1 , h4 ), (0, h4 ), (h5 , h4 ), using a ⊕ a = 0.
 
-Proposition 25.12 (The mixing play for every S). [shown] Let the machine of Proposition 25.11
-have S ≥ 2 registers. For every M ≥ 1 some sequence of its moves with M erasures holds hN
 
 
                                                      88
-alone in a register for
-                                  N = (2S − 1) + (M + 1) 2S−2 .
+Proposition 25.12 (The mixing play for every S). [shown] Let the machine of Proposition 25.11
+have S ≥ 2 registers. For every M ≥ 1 some sequence of its moves with M erasures holds hN
+alone in a register for
+                               N = (2S − 1) + (M + 1) 2S−2 .
 
 Proof. A register holding a single hk is a penny on k, and a move ri ← ri ⊕ h(rj ) with rj = hk−1
 and ri ∈ {0, hk } is a place or unplace of Definition 25.1; so every play of the strip game is a
@@ -4943,6 +4945,7 @@ the machine’s moves in which h is applied only to x0 or to a register that hol
 is a play of the mixing game, with as many marks as it has erasures or fewer, and a register
 holding hk alone makes k whole. The strip game of Definition 25.1 is the mixing game on boards
 spanned by unit vectors.
+
 Theorem 25.14 (With nothing erased, mixing reaches no further). [shown] Let V be a board
 reached by a play of the mixing game with no marks. Then there is a set B ⊆ {1, . . . , n} with
 |B| = dim V such that the projection of V onto the coordinates in B is one to one and B is a
@@ -4951,11 +4954,12 @@ whole on V belongs to B. Hence:
 
   (i) an answer whole on V is at most 2S − 1;
 
- (ii) if V is spanned by unit vectors, then V = ⟨ek : k ∈ B⟩, a configuration of the strip game
-      reached without a merge.
 
                                                   89
-Proof. Tables. A table is a set P of at most S squares, its pennies, with a vector rp ∈ F2n for each
+ (ii) if V is spanned by unit vectors, then V = ⟨ek : k ∈ B⟩, a configuration of the strip game
+      reached without a merge.
+
+Proof. Tables. A table is a set P of at most S squares, its pennies, with a vector rp ∈ F2n for each
 p ∈ P , the register of p, such that (rp )q = 1 if q = p and 0 otherwise, for all p, q ∈ P . Its board is
 the span of its registers, which has dimension |P | and projects one to one onto the coordinates
 in P . A square c ∈ / P with (rp )c = 1 for some p is a ghost, and Ac = {p ∈ P : (rp )c = 1} is its
@@ -4966,7 +4970,9 @@ is a penny. Say the gate at k is open when k = 1 or k − 1 is a whole penny. Th
 moves on tables, each needing the gate at k open:
 
    • place k, when k is absent and |P | < S: k becomes a penny with rk = ek ;
+
    • remove k, when k is a whole penny: it and its register are dropped;
+
    • join (k, A), when k is absent, ∅ ̸= A ⊆ P and k − 1 ∈
                                                          / A: ek is added to rp for each p ∈ A,
      so k becomes a ghost with support A.
@@ -4996,18 +5002,25 @@ reached is T with coordinate k cleared, and its board is V ′ .
 Suppose instead that k ∈ P . Since k is mixed, rk = ̸ ek , so some ghost has k in its support. Let
 b be the one that joined first, A = Ab , and split Π = Π0 · join(b, A) · Π1 . For a table with penny
 k and ghost b, k ∈ Ab , define its turn: the pennies are P \ {k} ∪ {b} and the registers are
+
                     rb′ = rk + ek ,     rp′ = rp + (rp )b (rk + ek )   (p ∈ P \ {k}).
+
 These have the right coordinates on the new pennies, because (rk )b = 1, and they span the
 board with its kth coordinate cleared, because (rp )k = 0 for p ̸= k. So the turn of T is a table
-with board V ′ . Let Π−                                     − −1
-                       1 be Π1 with its joins struck out, (Π1 )   the same moves in reverse order
-with each place made a remove and each remove a place, and Π∗1 the sequence Π1 with each join
-(c, Ac ) in which k ∈ Ac replaced by the join (c, (Ac △ A) ∪ {b}). The claim is that
-                              Π0 · Π−                − −1
-                                    1 · remove k · (Π1 )  · place b · Π∗1
+
 
                                                    90
-is a legal sequence from the empty table to the turn of T .
+with board V ′ . Let Π−                                     − −1
+                       1 be Π1 with its joins struck out, (Π1 )   the same moves in reverse order
+with each place made a remove and each remove a place, and Π1 the sequence Π1 with each join
+                                                                 ∗
+
+(c, Ac ) in which k ∈ Ac replaced by the join (c, (Ac △ A) ∪ {b}). The claim is that
+
+                             Π0 · Π−                − −1
+                                   1 · remove k · (Π1 )  · place b · Π∗1
+
+is a legal sequence from the empty table to the turn of T .
 After Π0 the square k is a penny, since k ∈ A, and whole, since b was the first ghost with k in
 its support. By (a) and (b), Π1 has no move at k or k + 1, and never removes a penny of A.
 The moves of Π−  1 are legal after Π0 : each found its gate penny whole and its own square absent
@@ -5055,17 +5068,16 @@ bounded at answer n loses nothing below n: clearing the coordinates above n carr
 plays.
 
 
-25.1    Why the penny coordinates determine a mixing table
+
+
+                                                 91
+25.1    Why the penny coordinates determine a mixing table
 
 Take two rows. The first carries answers 1 and 3 mixed together; the second carries 2 and 3.
 Add the rows in the game’s arithmetic. The two threes cancel, leaving 1 and 2. Lay it out on
 paper. Put a 1 in a column when that answer is present and a 0 when it is absent.
 
-
-
-
-                                                 91
-                                           answer 1       answer 2   answer 3
+                                           answer 1       answer 2   answer 3
                        first row              1              0          1
                        second row             0              1          1
                        both rows added        1              1          0
@@ -5112,16 +5124,15 @@ recovers the old cleared row and w is present on both sides. That settles what t
 make. We still owe a play that gets the pennies there.
 
 
-Reaching the table. Start with no pennies and no ghosts. A ghost is an absent penny
+
+                                                92
+Reaching the table. Start with no pennies and no ghosts. A ghost is an absent penny
 coordinate c that has been joined to a nonempty set Ac of the rows. A place introduces a
 fresh penny whose row is its unit vector. Its reverse removes a whole penny. A join at a fresh
 coordinate c toggles that bit on rows in Ac . All three require the predecessor to be whole unless
 c = 1. A join leaves its predecessor out of its support. Throughout such a play a ghost persists,
 with the same support: a later join needs a fresh coordinate, and a penny carrying a ghost
-
-
-                                                92
-cannot be removed. Omitting any selection of joins when replaying the history therefore leaves
+cannot be removed. Omitting any selection of joins when replaying the history therefore leaves
 the other moves legal. This can only make more pennies whole and more coordinates absent.
 With every join erased, the places and removes alone reach the final penny set P in the strip
 game, in the same room.
@@ -5162,17 +5173,17 @@ A register addition preserves span, and toggling a bit under a whole predecessor
 a query. The construction thus applies to every zero-erasure machine run, including zero or one
 register. The table gives a reachable penny set with exactly dim V ′ pennies containing all its
 whole answers at once. Rewinding a suffix may take extra ticks.
+
 Proposition 25.16 (A ceiling with marks). [shown] An answer whole on a board reached by a
 play of the mixing game with at most M marks is at most (M + 1) 2S − 1.
 
-Proof. Induct on M ; the case M = 0 is Theorem 25.14. Let the first mark of the play lead from
+                                                  93
+Proof. Induct on M ; the case M = 0 is Theorem 25.14. Let the first mark of the play lead from
 Vτ −1 to Vτ , and put H = 2S . A coordinate is nonzero on a board only after a query at it, and
 a query at k ≥ 2 needs k − 1 whole; so by Theorem 25.14 every coordinate that is nonzero on
 some board up to Vτ is at most H. For t ≥ τ let Ut be Vt with the coordinates 1, . . . , H cleared.
 Then Uτ = 0. A query at k ≤ H leaves U alone. A query at k > H gives Ut + ⟨ek ⟩ = Ut+1 + ⟨ek ⟩
-
-                                                  93
-and, when k ≥ H + 2, ek−1 ∈ Ut ∩ Ut+1 . A mark sends Ut to itself or to a hyperplane of it. So,
+and, when k ≥ H + 2, ek−1 ∈ Ut ∩ Ut+1 . A mark sends Ut to itself or to a hyperplane of it. So,
 with square H + i renamed i and repeats dropped, the Ut are a play of the mixing game from
 the zero board with at most M − 1 marks. An answer N > H whole on Vt is whole on Ut , so
 N − H ≤ M 2S − 1 by induction.
@@ -5194,7 +5205,7 @@ on top X. Put frp (0) = 0. Otherwise let a = top X, X ◦ = {v ∈ X : va = 0}, 
 and R′ = Rp−1 (P ′ ). If φp−1 (P ′ ) ≥ a − 1 the square a is loose in X and frp (X) = frp (πa X).
 Otherwise a is pinned in X and
 
-                           frp (X) = P ′ + ⟨πR′ (w)⟩                   for any w ∈ X \ X ◦ ,
+                              frp (X) = P ′ + ⟨πR′ (w)⟩                for any w ∈ X \ X ◦ ,
 
 and a is pure if ea ∈ frp (X). Write dp (X), fp (X), Ap (X), Rp (X) and φp (X) for dim P , p−dim P ,
 A(P ), Rp (P ) and φp (P ) with P = frp (X). The number φp (X) is the reach of X and Rp (X) is
@@ -5211,8 +5222,11 @@ the vectors of frp (X) with ath coordinate 0 are those of P ′ , the number f =
 fp−1 (X ◦ ), and A(P ′ ) ⊆ Ap (X) ⊆ A(P ′ ) ∪ {a}. Hence, in the pinned case,
 
             Rp (X) = R′ ,                                     φp (X) = φp−1 (X ◦ )      if a is not pure,
+                          ′
                                                                                                                  (‡)
-            Rp (X) = R′ ∪ {a + 1, . . . , a + 2f }, φp (X) = a + 2f − 1 if a is pure.
+            Rp (X) = R ∪ {a + 1, . . . , a + 2 }, φp (X) = a + 2 − 1 if a is pure.
+                                                        f                        f
+
 
 In the loose case Rp (X) = Rp (πa X) and φp (X) = φp (πa X). From the formulas, no element of
 Rp (X) exceeds φp (X) + 1, and Rp (X) contains every square s with max(Ap (X) ∪ {0}) < s ≤
@@ -5223,17 +5237,14 @@ pennies and the reach is the free reach.
 Lemma 25.18 (Reading the walk). [shown] Let X and U be spaces with dim X ≤ p and
 dim U ≤ p, and let z be a vector with dim(U + ⟨z⟩) ≤ p + 1.
 
-  (i) frp (X) = πR (X) with R = Rp (X). So supp frp (X) and Rp (X) are disjoint, supp X ⊆
-      supp frp (X) ∪ Rp (X), and dp (X) ≤ dim X.
-
- (ii) Rp (U ) ⊆ Rp+1 (U + ⟨z⟩). Hence φp+1 (U + ⟨z⟩) ≥ φp (U ) and dp+1 (U + ⟨z⟩) ≤ dp (U ) + 1,
-      and with z = 0: Rp (U ) ⊆ Rp+1 (U ), φp+1 (U ) ≥ φp (U ) and dp+1 (U ) ≤ dp (U ).
 
                                                              94
-(iii) If supp z ⊆ Rp (U ) then frp+1 (U + ⟨z⟩) = frp+1 (U ).
-
+  (i) frp (X) = πR (X) with R = Rp (X). So supp frp (X) and Rp (X) are disjoint, supp X ⊆
+      supp frp (X) ∪ Rp (X), and dp (X) ≤ dim X.
+ (ii) Rp (U ) ⊆ Rp+1 (U + ⟨z⟩). Hence φp+1 (U + ⟨z⟩) ≥ φp (U ) and dp+1 (U + ⟨z⟩) ≤ dp (U ) + 1,
+      and with z = 0: Rp (U ) ⊆ Rp+1 (U ), φp+1 (U ) ≥ φp (U ) and dp+1 (U ) ≤ dp (U ).
+(iii) If supp z ⊆ Rp (U ) then frp+1 (U + ⟨z⟩) = frp+1 (U ).
  (iv) φp+1 (U ) ≥ φp (U ) + 2fp (U ) .
-
   (v) Let P = frp (X). If P = 0 then frp (π>s X) = 0 for every s, and the top square of every
       nonzero π>s X is loose in it. If P =
                                          ̸ 0 let c = top P . Then frp (π>s X) = P for every s ≥ c,
@@ -5270,26 +5281,20 @@ for U ◦ and z0 , R′′ ⊆ R′ , φ′′ ≤ φ′ and dim P ′ ≤ dim P
 
    • b loose in U . Then φ′ ≥ φ′′ ≥ b − 1, so b is loose in Z, and Rp (U ) = Rp (πb U ) ⊆
      Rp+1 (πb U + ⟨πb (z)⟩) = Rp+1 (πb Z) = Rp+1 (Z) by (ii) below m.
-
    • b pinned in U and in Z. By (‡), Rp (U ) is R′′ , with {b + 1, . . . , b + 2f } added if b is pure
                                                                     ′
      in U , and Rp+1 (Z) is R′ , with {b + 1, . . . , b + 2 p−dim P } added if b is pure in Z; and
      p − dim P ′ ≥ f . If b is pure in U , then πR′′ (w) + eb ∈ P ′′ = πR′′ (U ◦ ), that is,
-
                              w + eb = x + ρ     with x ∈ U ◦ and supp ρ ⊆ R′′ .                    (§)
-
       Then πR′ (w) + eb = πR′ (x) ∈ πR′ (Z ◦ ) = P ′ , so b is pure in Z.
 
-   • b pinned in U and loose in Z. Then Rp+1 (Z) = Rp+1 (πb Z) and πb Z = Z ◦ + ⟨πb (w)⟩ has
-     top below m, so R′′ ⊆ R′ = Rp (Z ◦ ) ⊆ Rp+1 (πb Z) by (ii). If b is not pure in U this is the
-
-
-
                                                   95
-      claim. If it is, then by (§) πb Z = Z ◦ + ⟨ρ⟩ with supp ρ ⊆ Rp (Z ◦ ), so by (iii) and (iv) below
-      m
-                                                                   ′
-                         φp+1 (πb Z) = φp+1 (Z ◦ ) ≥ φ′ + 2 p−dim P ≥ b − 1 + 2f .
+   • b pinned in U and loose in Z. Then Rp+1 (Z) = Rp+1 (πb Z) and πb Z = Z ◦ + ⟨πb (w)⟩ has
+     top below m, so R′′ ⊆ R′ = Rp (Z ◦ ) ⊆ Rp+1 (πb Z) by (ii). If b is not pure in U this is the
+     claim. If it is, then by (§) πb Z = Z ◦ + ⟨ρ⟩ with supp ρ ⊆ Rp (Z ◦ ), so by (iii) and (iv) below
+     m
+                                                                  ′
+                        φp+1 (πb Z) = φp+1 (Z ◦ ) ≥ φ′ + 2 p−dim P ≥ b − 1 + 2f .
       Every pure square of frp+1 (πb Z) is below b, so Rp+1 (πb Z) contains every square from b to
       b + 2f .
 
@@ -5303,9 +5308,7 @@ and φp (Z ◦ ) ≥ b − 1, since Z ◦ is U ◦ with a vector added. So b is 
 p + 1, and frp+1 (Z) = frp+1 (πb U + ⟨πb (z)⟩) = frp+1 (πb U ) = frp+1 (U ) by (iii) below m, because
 supp πb (z) ⊆ Rp (U ) = Rp (πb U ).
 Suppose top U = b and b is pinned in U under p. Then b ∈  / Rp (U ) by (i), so zb = 0, Z ◦ = U ◦ +⟨z⟩,
-and supp z ⊆ R by (‡), where R = Rp−1 (U ). By (iii) below m, frp (Z ◦ ) = frp (U ◦ ); call it P ′
-                 ′′                 ′′           ◦
-
+and supp z ⊆ R′′ by (‡), where R′′ = Rp−1 (U ◦ ). By (iii) below m, frp (Z ◦ ) = frp (U ◦ ); call it P ′
 and put R′ = Rp (P ′ ). So under the budget p+1 the square b is loose in both of U and Z or pinned
 in both. If pinned, a vector w ∈ U \ U ◦ serves for both and frp+1 (Z) = P ′ + ⟨πR′ (w)⟩ = frp+1 (U ).
 If loose, frp+1 (U ) = frp+1 (Y ) and frp+1 (Z) = frp+1 (Y + ⟨z⟩) with Y = U ◦ + ⟨πb (w)⟩; and
@@ -5314,11 +5317,13 @@ supp z ⊆ Rp−1 (U ◦ ) ⊆ Rp (Y ) by (ii), so the two agree by (iii) below 
 and (iv) below m, d′ ≤ t and φ′ ≥ φ′′ + 2 p−1−t .
 
    • b loose under p. Then it is loose under p + 1, and (iv) for πb U is the claim.
+
    • b pinned under p and under p + 1. Here fp (U ) = p − 1 − t. If b is pure under p it is pure
      under p + 1, by the argument for the second case under b ∈ supp U in (ii), with z = 0, and
                           ′
      φp+1 (U ) = b + 2 p−d − 1 ≥ b + 2 p−t − 1 = φp (U ) + 2 p−1−t . If it is not pure under p, then
      φp (U ) = φ′′ and φp+1 (U ) ≥ φ′ ≥ φ′′ + 2 p−1−t .
+
    • b pinned under p and loose under p + 1. Then φ′′ < b − 1 ≤ φ′ and frp+1 (U ) = frp+1 (U ◦ +
      ⟨πb (w)⟩) for w ∈ U \ U ◦ . If b is pure under p, then by (§) and (ii) the space U ◦ + ⟨πb (w)⟩
      is U ◦ + ⟨ρ⟩ with supp ρ ⊆ Rp (U ◦ ), so by (iii) and (iv) below m
@@ -5337,12 +5342,14 @@ Proof. 1 ∈ Rp (X) because 2fp (X) ≥ 1. For the rest induct on a = top X. Let
 If k = a, take w = ea . If a is pinned it is pure, so φp (X) = a + 2f − 1 ≥ a and a + 1 ∈ Rp (X) by
 (‡). If a is loose, then πa X = X ◦ and, by Lemma 25.18(iv), φp (X) = φp (X ◦ ) ≥ φp−1 (X ◦ )+1 ≥ a;
 every pure square of frp (X ◦ ) is below a, so a + 1 ∈ Rp (X ◦ ) = Rp (X).
-If k < a, then ek lies in X ◦ and in πa X. If a is pinned, φp (X) ≥ φp−1 (X ◦ ) ≥ k and
+
+
+                                                  96
+If k < a, then ek lies in X ◦ and in πa X. If a is pinned, φp (X) ≥ φp−1 (X ◦ ) ≥ k and
 Rp (X) ⊇ Rp−1 (X ◦ ) ∋ k + 1 by (‡) and induction. If a is loose, induction for πa X is the
 claim.
 
-                                                  96
-Lemma 25.20 (A query changes nothing). [shown] Let W be a space, u a vector and k a
+Lemma 25.20 (A query changes nothing). [shown] Let W be a space, u a vector and k a
 square with k = 1 or ek−1 ∈ W , and let p be at least the dimensions of X = W + ⟨u⟩ and
 X ′ = W + ⟨u + ek ⟩. Then frp (X) = frp (X ′ ). So along a play of the mixing game frS , and with it
 RS and φS , change only at marks.
@@ -5371,31 +5378,27 @@ W + ⟨u⟩ to W + ⟨u + ek ⟩ with ek−1 ∈ W when k ≥ 2, as noted after 
 With S registers and no mark this gives the first part of Theorem 25.14 a second time, by another
 road: the zero board has reach 2S − 1, queries leave the reach alone, and by Lemma 25.19 no
 whole answer is past it.
-
 Lemma 25.21 (Playing a board down). [shown] Call a sequence of queries free, and say it
 stays within (p, N ) if every space along it has dimension at most p and no square above N . Let
 dim X ≤ p and Q = frp (X).
 
   (i) If V → V ′ is a query at k and y is any vector, then V + ⟨y⟩ → V ′ + ⟨y⟩ is a query at k or
       an equality.
-
  (ii) For every k in Rp (X) with 2 ≤ k ≤ n + 1 a free sequence within (p, max(top Q, k − 1))
       leads from Q to a space that contains ek−1 . If 1 ≤ φp (X) ≤ n, one leads from Q to a space
       that contains eφp (X) .
-
 (iii) A free sequence within (p, top X) leads from X to Q.
-
  (iv) frp+1 (X) = frp+1 (Q).
 
 Proof. (i) V + ⟨y⟩ + ⟨ek ⟩ = V ′ + ⟨y⟩ + ⟨ek ⟩, and ek−1 lies in both spaces when k ≥ 2.
 (ii) Let f = fp (X). By the formula for Rp , k − 1 = j + s with j ∈ A(Q) ∪ {0} and 0 ≤ s ≤ 2f − 1.
 If s = 0 then j ≥ 1 and ek−1 ∈ Q. Otherwise the squares j + 1, . . . , j + 2f are free, so by
-Lemma 25.18(i) none is in supp Q. The ladder L(f, 0) of Theorem 25.7 is a play of the strip
-game by places and unplaces with f pennies that holds 2f − 1; a penny goes on only beside
-a held square, so it holds s at some moment and nothing above s before then. Stop it there
 
                                                  97
-and move every square up by j. Its configurations C give the spaces Q + ⟨ej+i : i ∈ C⟩, of
+Lemma 25.18(i) none is in supp Q. The ladder L(f, 0) of Theorem 25.7 is a play of the strip
+game by places and unplaces with f pennies that holds 2f − 1; a penny goes on only beside
+a held square, so it holds s at some moment and nothing above s before then. Stop it there
+and move every square up by j. Its configurations C give the spaces Q + ⟨ej+i : i ∈ C⟩, of
 dimension at most dp (X) + f = p, and a place or an unplace of i is a query at j + i: it passes
 between W and W + ⟨ej+i ⟩, where W is the space with fewer pennies, and ej+i−1 is in W
 because i − 1 ∈ C, or i = 1 and ej ∈ Q, or j + i = 1. The second claim is the case s = 2f − 1
@@ -5423,6 +5426,7 @@ mixing game with S registers.
 
   (i) A play without marks leads from V to V ′ exactly when frS (V ) = frS (V ′ ). In particular V
       is reached from the zero board without a mark exactly when frS (V ) = 0.
+
  (ii) No answer whole on a board that a play without marks reaches from V is larger than φS (V ),
       and if 1 ≤ φS (V ) ≤ n some such board holds φS (V ) whole.
 
@@ -5442,11 +5446,10 @@ most c + u − 1 otherwise. A blank space has all its squares in {1, . . . , 4u}
 Lemma 25.24 (No gap in a blank space). [shown] If a blank space has a square above 2u, its
 lowest square above 2u is at most 3u.
 
-Proof. Let X be blank and s its lowest square above 2u. The space π>s X has top s, and s is
-loose in it by Lemma 25.18(v). So φS−1 (Y ) ≥ s − 1 for Y = (π>s X)◦ , whose squares are at most
-
                                                  98
-2u. Let Q = frS−1 (Y ); its squares are squares of Y . If Q = 0 then φS−1 (Y ) = 2u − 1. Otherwise
+Proof. Let X be blank and s its lowest square above 2u. The space π>s X has top s, and s is
+loose in it by Lemma 25.18(v). So φS−1 (Y ) ≥ s − 1 for Y = (π>s X)◦ , whose squares are at most
+2u. Let Q = frS−1 (Y ); its squares are squares of Y . If Q = 0 then φS−1 (Y ) = 2u − 1. Otherwise
 φS−1 (Y ) = max(A(Q) ∪ {0}) + 2S−1−dim Q − 1 ≤ 2u + u − 1. So s ≤ 3u.
 
 Lemma 25.25 (An anchored board comes from an anchored board). [shown] Let H be a
@@ -5464,7 +5467,9 @@ The part of H below c. By Lemma 25.18(v) the space Hc = π>c H has top c, the sq
 pinned in it, and X0 = Hc◦ has frS−1 (X0 ) = L, where L = {v ∈ frS (H) : vc = 0} is blank.
 By Lemma 25.21(iv), frS (X0 ) = frS (L) = 0. Let w ∈ Hc \ X0 and R′ = RS−1 (X0 ). Since
 ec ∈ frS (H) = L + ⟨πR′ (w)⟩ and L = πR′ (X0 ),
+
                          w + ec = x + ρ        with x ∈ X0 and supp ρ ⊆ R′ .                           (¶)
+
 Put X1 = πc (Hc ) = X0 + ⟨w + ec ⟩ = X0 + ⟨ρ⟩. By Lemma 25.18(iii), frS (X1 ) = frS (X0 ) = 0. So
 X1 is blank, and its squares are at most 4u.
 The part of V below c. Let Z = π≥c V . Since c − 1 ≥ top P , Lemma 25.18(v) gives frS (Z) =
@@ -5491,13 +5496,15 @@ and Vc = X0 + ⟨y⟩ + ⟨w⟩. The square a is a square of Vc , by Lemma 25.18
 Let t = top Y . Then t ≥ a > 3u, so t is not a square of X0 and Y ◦ = X0 . Walk Y under the budget
 S − 1. Since φS−2 (X0 ) ≤ 3u − 1 < t − 1, the square t is pinned, and frS−1 (Y ) = Q′′ + ⟨πR′′ (y)⟩
 with Q′′ = frS−2 (X0 ). If t were not pure, (‡) would give φS−1 (Y ) = φS−2 (X0 ) < c − 1.
-So t is pure: πR′′ (y) + et ∈ Q′′ . The squares of Q′′ are at most 2u and those of R′′ at
-most 3u, so y has no square above 3u except t. Since ya = 1 and a > 3u, t = a. By (‡),
-                                    ′′
-c − 1 ≤ φS−1 (Y ) = a + 2 S−2−dim Q − 1 ≤ a + u − 1.
+
 
                                                    99
-Theorem 25.27 (The wall of the mixing game). [shown] Let S ≥ 2, and let h(S, M ) be the
+So t is pure: πR′′ (y) + et ∈ Q′′ . The squares of Q′′ are at most 2u and those of R′′ at
+most 3u, so y has no square above 3u except t. Since ya = 1 and a > 3u, t = a. By (‡),
+                                   ′′
+c − 1 ≤ φS−1 (Y ) = a + 2 S−2−dim Q − 1 ≤ a + u − 1.
+
+Theorem 25.27 (The wall of the mixing game). [shown] Let S ≥ 2, and let h(S, M ) be the
 largest answer whole on a board reached by a play of the mixing game with S registers and at
 most M marks, with n as large as needed. Then h(S, 0) = 2S − 1 and
 
@@ -5544,13 +5551,15 @@ a lone pin and φS (K) = c + 2u − 1 ≤ (m + 6)u − 1 = Bm+1 by (b). Otherwis
 φS (K) = max A(Q) + 2S−d − 1 ≤ (Bm + 1) + u − 1 ≤ Bm+1 , because max A(Q) is a square of Q.
 By Lemma 25.19 an answer whole on Vt is at most φS (Vt ) ≤ Bmt , and Bm grows with m. For
 M ≥ 1, BM = 2S − 1 + (M + 1)2S−2 .
-The count of marks: N ≤ BM with M ≥ 1 says (M + 1) 2S−2 ≥ N − 2S + 1. That many are
+
+
+                                               100
+The count of marks: N ≤ BM with M ≥ 1 says (M + 1) 2S−2 ≥ N − 2S + 1. That many are
 enough. A square k ≥ 2 becomes a square of the board only at a query at k, which needs k − 1
 whole, so a play that holds BM whole has held every N ≤ BM whole on the way. Stopped there
 it has at most M marks, and M is the bound when BM −1 < N ≤ BM .
 
-                                               100
-Remark 25.28 (How the wall is proved, and how it is checked). Theorem 25.7 is proved with a
+Remark 25.28 (How the wall is proved, and how it is checked). Theorem 25.7 is proved with a
 potential, the wall number. Theorem 25.27 is not. The reach is no potential here either: with
 S = 4 the board ⟨e8 + e19 , e15 ⟩ has frozen part ⟨e8 , e15 ⟩, is anchored at 15 and has reach 18, and
 its hyperplane ⟨e8 + e19 ⟩ is a lone pin at 19 with reach 26, a rise of 2u for one mark. By the
@@ -5602,14 +5611,13 @@ So a mark buys the mixing game what it buys the strip game, 2S−2 answers, exce
 which buys twice that. A play that holds an answer N > 2S − 1 whole has at least max(1, m − 1)
 marks, where m = ⌈(N + 1 − 2S )/2S−2 ⌉ is the number the strip game needs, and that many
 are enough. An exhaustive search (monograph/checks/ch22_xor.py, and for four registers
-ch22_xor_search.cpp) had found these values for S = 2 and M ≤ 6, S = 3 and M ≤ 5, and
+
+                                                101
+ch22_xor_search.cpp) had found these values for S = 2 and M ≤ 6, S = 3 and M ≤ 5, and
 S = 4 and M = 1. Nothing is claimed for a machine whose registers hold anything other
 than sums of answers. That a reversible machine needs hardly more space than an irreversible
 one given exponential time is Lange, McKenzie and Tapp’s theorem (2000); that Bennett’s
-
-
-                                                101
-schedule is optimal for iterating a one-way function is a conjecture of Frank and Ammer (2017);
+schedule is optimal for iterating a one-way function is a conjecture of Frank and Ammer (2017);
 Theorems 25.14 and 25.27 are about room alone, and about machines of this one kind.
 Remark 25.30 (The clock). Theorem 25.14 says how far and not how soon; its rewriting makes
 plays longer. Count one tick for each query. For the machine of Remark 25.15 with no erasure,
@@ -5655,14 +5663,14 @@ for different registers are disjoint because a tick changes only one register.
 
 A penny placement is a legal toggle into an empty register. A clean lift is a toggle out of the
 register holding that answer. Each uses exactly one tick under the same guard. To see explicitly
-where the lower bound is sharp, place 1, . . . , S in order. Keep square S as an anchor. Remove
-S − 1, . . . , 1 in descending order, placing the next new square after each removal. Every removal
-has its predecessor or the free source. The new block to the right of the anchor has length S − 1.
-Keep its right endpoint as the next anchor and repeat within the block, whose length decreases
 
 
                                                  102
-by one each time. The successive numbers of new squares are S, S − 1, . . . , 1. Stopping when k
+where the lower bound is sharp, place 1, . . . , S in order. Keep square S as an anchor. Remove
+S − 1, . . . , 1 in descending order, placing the next new square after each removal. Every removal
+has its predecessor or the free source. The new block to the right of the anchor has length S − 1.
+Keep its right endpoint as the next anchor and repeat within the block, whose length decreases
+by one each time. The successive numbers of new squares are S, S − 1, . . . , 1. Stopping when k
 first appears takes k ticks up to S, and 2k − S ticks thereafter, through S(S + 1)/2. This proves
 equality on that whole interval for every positive S.
 For four registers this proves the first ten times, ending in 12, 14, 16 for answers eight to ten. For
@@ -5708,13 +5716,12 @@ tick zero, are
 
 How could you check the bottom of a price without trusting the search that wrote it down?
 Start your own clock at zero. Suppose the number beside your board is at most what your clock
-says. If every move leads to a number at most one higher, your clock can never fall behind the
-number on the board. A board marked 20 is out of reach on tick 19. Here are the exact checks
-for those numbers.
-
 
                                                   103
-The certificate gives each listed board a label d. To verify it independently, check that the empty
+says. If every move leads to a number at most one higher, your clock can never fall behind the
+number on the board. A board marked 20 is out of reach on tick 19. Here are the exact checks
+for those numbers.
+The certificate gives each listed board a label d. To verify it independently, check that the empty
 board has label zero. For each row with d < 37, enumerate all legal toggles and find a row with
 the resulting four values and label at most d + 1. For each of the five answers, check that any
 row holding it has label at least the claimed time. These tests imply the lower bounds even

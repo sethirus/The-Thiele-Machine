@@ -1,4 +1,4 @@
-\begin{thfigure}{The third thing as a map. One penny comes off, and every branch ends with the wall number up by no more than u, which is $2^{S-2}$. The easy way out is a penny that was already pinned on c or beyond before the lift.}
+\begin{thfigure}{Read the top three branches with the new board in front of you. If there is one pin on $c$, put the lifted penny back on paper and follow the lower branches on the old board. Here $u=2^{S-2}$ and halfway is $2u$.}
 \begin{tikzpicture}[x=1cm,y=1cm]
   % the sheet on the table: its shadow, and a corner turned down
   \begin{scope}[rotate around={-0.9:(6.2,3.3)}]
@@ -13,16 +13,16 @@
   \def\ry#1{5.98-0.62*#1}
   \thline{(0.7,5.98) -- (0.7,{\ry{3}})}
   \foreach \i in {1,2,3}{\thline{(0.7,{\ry{\i}}) -- (1.1,{\ry{\i}})}}
-  \node[th label,anchor=west] at (1.15,{\ry{1}}) {\textup{None.} The wall number is Bennett's wall, and none is ever below that.};
+  \node[th label,anchor=west] at (1.15,{\ry{1}}) {\textup{None.} The new wall is back at the free limit.};
   \node[th label,anchor=west] at (1.15,{\ry{2}}) {\textup{Two or more,} the highest on $c$. That penny was on the board before.};
-  \node[th label,anchor=west] at (1.15,{\ry{3}}) {\textup{Exactly one,} on $c$. Enough: the old wall number was $c+u-1$ or more.};
+  \node[th label,anchor=west] at (1.15,{\ry{3}}) {\textup{Exactly one,} on $c$. Show the old wall was $c+u-1$ or more.};
   \thline{(1.75,{\ry{3}-0.24}) -- (1.75,{\ry{5}})}
   \foreach \i in {4,5}{\thline{(1.75,{\ry{\i}}) -- (2.15,{\ry{\i}})}}
-  \node[th label,anchor=west] at (2.2,{\ry{4}}) {\textup{$x$ beyond $c$.} \textcolor{th-red}{The easy way out.}};
-  \node[th label,anchor=west] at (2.2,{\ry{5}}) {\textup{$x$ behind $c$.} Did the pennies behind $c$ reach $c-1$ before?};
+  \node[th label,anchor=west] at (2.2,{\ry{4}}) {\textup{$x$ beyond $c$.} \textcolor{th-red}{An old pin stood at $c$ or beyond.}};
+  \node[th label,anchor=west] at (2.2,{\ry{5}}) {\textup{$x$ behind $c$.} Did the old lower list reach $c-1$ with $S-1$ places?};
   \thline{(2.8,{\ry{5}-0.24}) -- (2.8,{\ry{8}})}
   \foreach \i in {6,7,8}{\thline{(2.8,{\ry{\i}}) -- (3.2,{\ry{\i}})}}
-  \node[th label,anchor=west] at (3.25,{\ry{6}}) {\textup{No.} \textcolor{th-red}{The easy way out.}};
+  \node[th label,anchor=west] at (3.25,{\ry{6}}) {\textup{No.} \textcolor{th-red}{An old pin stood at $c$ or beyond.}};
   \node[th label,anchor=west] at (3.25,{\ry{7}}) {\textup{Yes, and $x$ at halfway or short.} Then $c$ is at most $3u$.};
   \node[th label,anchor=west] at (3.25,{\ry{8}}) {\textup{Yes, and $x$ past halfway.} Then $x$ is at least $c-u$.};
   \end{scope}

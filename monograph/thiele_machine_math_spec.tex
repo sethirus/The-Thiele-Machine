@@ -3885,7 +3885,7 @@ it to have already been occupied. Stopping at the first visit attains the minimu
 \argued{sec:toll-time-space}
 
 \begin{proposition}[The pinned pennies are a normal form]\label{spec:pin-normal} \kind{shown}
-Call a play without marks \emph{free}, and let $|C|\le S$ with $S\ge1$.
+Call a play with zero marks \emph{free}. Both placement and removal beside a held left neighbor are free. Fix one total allowance $S\ge1$ throughout, with $|C|\le S$.
 \begin{enumerate}
 \item[(i)] A free play from $C$ to $C'$ has $\operatorname{pin}_S(C')=\operatorname{pin}_S(C)$.
 \item[(ii)] There is a free play from $C$ to the configuration $\operatorname{pin}_S(C)$.
@@ -3905,7 +3905,7 @@ with $p$ pennies leads from $C$ to $P=\operatorname{pin}_p(C)$, and let $q=|P|$.
 play the ladder $L(p-q,\max P)$ of Theorem~\ref{spec:wall}, or $L(p,0)$ if $P=\emptyset$, and hold
 $\varphi_p(C)$ at its end. So the lower half of (iv) follows from (ii) for the same $C$ and $p$.
 
-Now (ii). Let $a=\max C$ and $C'=C\setminus\{a\}$. If $a$ is pinned, then $\varphi_{p-1}(C')<a-1$, so by the
+For (ii) the empty board is its own pinned set, reached in zero moves. The permanent input supplies square 0 if the lower-list budget is zero. For a nonempty board, let $a=\max C$ and $C'=C\setminus\{a\}$. If $a$ is pinned, then $\varphi_{p-1}(C')<a-1$, so by the
 upper half of (iv) a free play from $C'$ with $p-1$ pennies never holds $a-1$ or any square above it. The
 play from $C'$ to $\operatorname{pin}_{p-1}(C')$ given by induction is therefore a free play from $C$ with $a$
 left where it is, and it ends on $\operatorname{pin}_{p-1}(C')\cup\{a\}=\operatorname{pin}_p(C)$. If $a$ is
