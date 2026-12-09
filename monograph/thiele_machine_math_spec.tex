@@ -4731,8 +4731,8 @@ Let $N_{\mathrm{lin}}(S,M)$ be the largest $N$ with $T_{\min}(N,S,M)=2N-S$. Then
 \[
 N_{\mathrm{lin}}(S,M)\;=\;\frac{S(S+1)}2+(S-1)M .
 \]
-Hence a play at that pace that reaches $N$ has at least $\lceil (N-S(S+1)/2)/(S-1)\rceil$ marks when
-$S\ge2$, and none are needed when $S(S+1)/2\ge N$.
+For $N\ge S\ge2$ the minimum mark count at this pace is
+$\max(0,\lceil (N-S(S+1)/2)/(S-1)\rceil)$.
 \end{theorem}
 
 \begin{proof}
@@ -4754,14 +4754,12 @@ second fact the squares of a run are removed from right to left, so when the rig
 removed, the whole run is held, together with $q_1,\dots,q_i$ and the frontier, which is held and exceeds
 $c$. If the square to the left of the run is a true-merged square $x$, that square is also held then: its
 right neighbour $x+1$ is removed cleanly, hence while $x$ is held, and $x+1$ is removed last in the run. So a
-run that follows $q_i$ has at most $S-i-1$ squares and a run that follows a true-merged square at most
-$S-i-2$, and there are at most $t_i$ of the latter. Hence
-$|G_i|\le t_i+(S-i-1)+t_i(S-i-2)=(t_i+1)(S-i-1)$, that is $d_i\le (S-i)+t_i(S-i-1)$, and
+run that follows $q_i$ has at most $S-i-1$ squares. Count each true-merged square together with its following clean run. If the run is nonempty, that entire piece is held just before the run's rightmost removal. If it is empty, use the moment just before the true merge itself. In either case the $i$ earlier survivors and the frontier also occupy places, so each piece has at most $S-i-1$ squares. There are $t_i$ such pieces and at most one initial clean run. Hence $|G_i|\le(t_i+1)(S-i-1)$, that is $d_i\le (S-i)+t_i(S-i-1)$, and
 \[
 N=\sum_{i=0}^{S-1}d_i\;\le\;\sum_{i=0}^{S-1}(S-i)+(S-1)\sum_i t_i\;\le\;\frac{S(S+1)}2+(S-1)M .
 \]
 
-\emph{Schedule.} Place $1,\dots,S$. Every later round takes one penny off and places the next square, so the
+\emph{Schedule.} For $S=1$ only square 1 is reachable, as the formula says. For $S\ge2$, place $1,\dots,S$. Every later round takes one penny off and places the next square, so the
 pace is two ticks a square. First take off $S-1,S-2,\dots,1$, one a round, while placing $S+1,\dots,2S-1$:
 the pennies hold $S,\dots,2S-1$, and square $S$ has lost its left neighbour. Then, $M$ times, with the block
 $b,b+1,\dots,b+S-1$ held and $b-1$ empty: take off $b+S-2,\dots,b+1$ from the right, each beside a held square,
@@ -4773,7 +4771,7 @@ $S-i-1$ squares: when the frontier reaches $q_{i+1}$ the gap behind it is held i
 and it comes off beside held squares, one a round. The survivors are $q_1$ and the gaps $S-1,\dots,1$, so
 $N=S+(S-1)M+S(S-1)/2$. For $S=3$ and $M=1$: hold $1,2,3$; take $2$, place $4$; take $1$, place $5$; take $4$,
 place $6$; merge $3$, place $7$; take $6$, place $8$: thirteen ticks, survivors $5,7,8$. The check beside the
-chapter confirms both parts for $S\le4$ and the search went to $S=6$.
+chapter confirms both parts for $S\le4$ and the search went to $S=6$. For the mark minimum, use the smallest nonnegative budget whose wall reaches $N$. Stop its construction at the first placement on $N$: its first $S$ placements cost one tick each and every further first arrival costs two. The resulting prefix attains full pace within the stated budget. The ceiling excludes every smaller budget.
 \end{proof}
 
 \argued{sec:toll-time-space}
@@ -4799,6 +4797,12 @@ $n$ by leaving a penny alone on $m$ and holding $n$ from there with $S-1$. Each 
 leaves a penny alone $g_j$ squares above the lone penny with $S-1$ pennies and lifts the lower one for one
 tick and one mark. Two facts are used below without comment: $F(n,S)\le F(n,S-1)$, by induction on $n$ from
 the recursion, and $K(a,S,M)$ does not rise with $M$.
+
+For $S=3$ and square 4, try writing $+j$ for a placement and $-j$ for a removal. The mark-free lone-answer play
+\[
+(+1,+2,-1),\quad(+3,+4,-3),\quad(+1,-2,-1)
+\]
+has three legs of three ticks. After the second leg only squares 2 and 4 are occupied. Replacing the last leg by $-2$ costs one mark and gives a seven-tick play to the same lone 4. For the reach job $+1,+2,+3,-2,+4$ takes only five ticks, leaving 1, 3 and 4 on the strip. The two remaining pennies change which job the play has finished.
 
 \begin{lemma}[Cutting a play at a square]\label{spec:cut} \kind{shown}
 Let $B_0,\dots,B_T$ be the boards of a play with $S$ pennies and let $j\ge0$.

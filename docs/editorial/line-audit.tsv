@@ -16362,168 +16362,168 @@ page	line	decision	reading	revision	original
 486	37	retain	The last numerals read off the drawing and add to 10 just as in the earlier attaining table.		run 4, 3, 2, 1.
 486	38	retain	The construction starts from the contiguous block just used in the earlier four-register example.		And a run with exactly those gaps exists. Lay the pennies on squares 1 to S. Take
 486	39	retain	Lifting S minus one down to one keeps its left neighbor for each lift and frees a penny for every placement.		off S − 1, then S − 2, down to 1, and each time put the freed penny on the next
-487	1	pending			I.10 Put time on the clock   487
-487	2	pending			empty square ahead. Each one comes off free, because its left neighbour is still there,
-487	3	pending			and square 1 has the input beside it. Now you hold a row of S pennies, on S to
-487	4	pending			2S − 1. Leave the first of the row where it is for good. Take off the ones between it
-487	5	pending			and the last, from the right, each free beside its neighbour, and lay each ahead. Now
-487	6	pending			the old last penny heads a row of S − 1. Leave it for good, bring the ones between
-487	7	pending			it and its row’s last penny forward the same way, and keep going, each row one
-487	8	pending			shorter than the one before. After the first S squares every two ticks are one penny
-487	9	pending			off and one penny on, so the pace is full, and you’ve reached S + (S − 1) + · · · + 1.
-487	10	pending			So the count is exact. Richard Král’ovič found this number in 2004 as the length his
-487	11	pending			construction reaches at that pace, in a game where the run must also clean up after
-487	12	pending			itself; that it is exact, I haven’t seen.
-487	13	pending			Now let the pace-two run pay marks. The three things above still hold, because
-487	14	pending			none of them used the marks. What changes is that a square in a gap doesn’t have
-487	15	pending			to come off free. It can be lifted, with nothing on its left, and that’s a mark. Say t
-487	16	pending			squares in a gap are lifted. They cut the gap into pieces. First comes a stretch that
-487	17	pending			comes off free, right after the survivor. Then comes each lifted square with the free
-487	18	pending			stretch after it, which may be empty. The first stretch holds at most S − i − 1 squares,
-487	19	pending			by the count just made. Now take a lifted square and its stretch. The stretch comes
-487	20	pending			off from the right, and its leftmost square comes off last and free, so the lifted square
-487	21	pending			beside it is still on the strip all that while. So at the moment the rightmost square of
-487	22	pending			the piece comes off, the whole piece is on the strip, and so are the i survivors and
-487	23	pending			the front penny. If the stretch is empty, that moment is the lift itself, and the same
-487	24	pending			pennies are there. Either way the piece holds at most S − i − 1 squares as well.
-487	25	pending			So a gap with t lifted squares in it holds at most (t + 1)(S − i − 1): each mark
-487	26	pending			lengthens the gap with i survivors to its left by at most S − i − 1 squares. The most
-487	27	pending			a mark ever buys is in the first gap, where i = 0: that’s S − 1 squares. In the last
-487	28	pending			gap it buys none. Add the gaps and the survivors, and a run at full pace with M
-487	29	pending			marks reaches at most S(S + 1)/2 + (S − 1) M.
-487	30	pending			4 and 3 more                              3                  2         1
-487	31	pending			0      1      2        3      4      5      6      7         8   9      10     11       12    13
-487	32	pending			one lift, and this piece is what it buys
-487	33	pending			The same four pennies with one mark, spent in the first gap. The lifted square and the two after it are a
-487	34	pending			second piece as long as the first, so the gap is three squares longer and the run ends on 13.
-487	35	pending			And that many can be reached. Lay the pennies on 1 to S and bring the first
-487	36	pending			S − 1 forward as before, so you hold a row of S pennies with nothing behind it.
-487	37	pending			Spend a mark like this. Take the row’s pennies off from the right, all but its first and
-487	38	pending			its last, each free beside its neighbour, laying each ahead. Then lift the row’s first
-488	1	pending			488   I Working out the strip, the tree and the registers
-488	2	pending			penny, which has nothing on its left, and lay it ahead too. One mark, and the row
-488	3	pending			has moved S − 1 squares up the strip and looks just as it did. Do that M times and
-488	4	pending			then finish as before, with the rows that shorten. The pace-two wall with M marks
-488	5	pending			is exactly
-488	6	pending			S ( S + 1)
-488	7	pending			Nlin (S, M ) =            + (S − 1) M,
-488	8	pending			2
-488	9	pending			and the run that reaches it spends every mark in the first gap. With three pennies
-488	10	pending			and one mark: on 1, 2, 3; take 2 off, 4 on; take 1 off, 5 on; take 4 off, 6 on; lift 3,
-488	11	pending			the mark, 7 on; take 6 off, 8 on. Thirteen ticks to square 8, two a square, and the
-488	12	pending			survivors sit at 5, 7, 8.
-488	13	pending			0    1     2    3     4    5     6     7    8
-488	14	pending			1, 2 and 3 on: three ticks
-488	15	pending			2 off, 4 on
-488	16	pending			1 off, 5 on
-488	17	pending			4 off, 6 on, and nothing more comes off free
-488	18	pending			lift 3, nothing on 2: one mark. 7 on
-488	19	pending			6 off, 8 on: the survivors sit on 5, 7 and 8
-488	20	pending			Try to keep three pennies moving at the pace of a strip where erasing is free. After the first row, every row is
-488	21	pending			one penny off and one penny on, and a faint ring is a square that has had its turn. With no mark the run
-488	22	pending			sticks at 6. Lift the penny off 3 and it gets to 8 in thirteen ticks.
-488	23	pending			Turn it around and it’s the result I set out to find. A chain of N steps played at
-488	24	pending			Turing’s pace with S pennies must pay
-488	25	pending			N − S(S + 1)/2
-488	26	pending			                    
-488	27	pending			M ≥
-488	28	pending			S−1
-488	29	pending			merges: past the first few squares, one merge every S − 1 steps, whatever the
-488	30	pending			schedule. Two registers, a merge √ a step: that’s Turing. To pay nothing at full pace
-488	31	pending			you need S(S + 1)/2 ≥ N, about 2N registers: a thousand steps at full pace with
-488	32	pending			no merge takes forty-five registers, a million takes fourteen hundred and fourteen.
-488	33	pending			Král’ovič had the shape of that last fact: for each whole number k, about the k-th
-488	34	pending			root of N pebbles can keep to a fixed number of ticks a square and still tidy up; the
-488	35	pending			exact wall, and what each mark adds to it, is new here.
-488	36	pending			I.11 Every speed in between
-488	37	pending			Those are the two ends: all the time in the world, and no time to spare. Most runs
-488	38	pending			live in between, a little slow or a lot, and for them the answer turns out to be a price
-488	39	pending			list. It takes a recipe to get there.
-489	1	pending			I.11 Every speed in between   489
-489	2	pending			Start with a smaller job than reaching a square. Leave one penny alone on square
-489	3	pending			n, with every other penny back in your hand and no marks paid. Emanuel Knill
-489	4	pending			worked out in 1995 how the cheapest way has to go, and it goes in three legs. Pick a
-489	5	pending			square m part of the way up. First leg: leave a penny alone on m, with all S pennies
-489	6	pending			to work with. Second leg: standing on that penny as if it were the input, leave
-489	7	pending			another alone on n, with the S − 1 pennies you have left. For the third leg, keep the
-489	8	pending			penny on n and clear m. Imagine starting from scratch with the S − 1 pennies you
-489	9	pending			can still move. Find the quickest play that leaves one of them alone on m. Read its
-489	10	pending			moves backwards and you have your cleanup. The first leg had an extra penny to
-489	11	pending			spend, so its quickest route could have been different. Each leg is the same job again,
-489	12	pending			smaller, so the recipe feeds itself, and you pick m to make the three legs cheapest.
-489	13	pending			Bennett’s own schedule is this recipe with m always halfway.
-489	14	pending			Now the job this chapter cares about: reach square N, and never mind what’s
-489	15	pending			left lying about. That’s two legs. Leave a penny alone on some square m, and from
-489	16	pending			there reach N with the other S − 1 pennies, which is the same job one size down.
-489	17	pending			There’s no third leg, because nothing has to be picked up.
-489	18	pending			And marks. You’re standing with one penny alone on a square. Leave a second
-489	19	pending			one alone some way above it, with your S − 1 spares, and then, instead of walking
-489	20	pending			back down to pick the first one up, lift it: one tick, one mark. That’s a third leg
-489	21	pending			skipped outright, and each mark buys one such round.
-489	22	pending			THREE LEGS
-489	23	pending			first leg, with all S pennies               second leg, with S − 1
-489	24	pending			the input                                m                                           n
-489	25	pending			third leg, with S − 1: back for the penny on m
-489	26	pending			A ROUND
-489	27	pending			a penny left alone higher up, with the S − 1 spares
-489	28	pending			the input
-489	29	pending			then the old one is lifted: one tick, one mark
-489	30	pending			The recipe’s two pieces. Three legs leave one penny alone on n and lift nothing: up to m, on to n, and back
-489	31	pending			for the penny on m. A round leaves a penny alone higher up and then lifts the old one instead of walking
-489	32	pending			back for it.
-489	33	pending			So the recipe for a run with M marks is one penny alone, then up to M rounds,
-489	34	pending			then the reach. Here is the law. For every number of pennies, every number of
-490	1	pending			490   I Working out the strip, the tree and the registers
-490	2	pending			marks and every square, the fewest ticks any play can take to reach the square is
-490	3	pending			what the recipe takes with its halfway squares chosen best. Nothing beats it.
-490	4	pending			Why not? Two things have to be shown: that the recipe is a real play, and that
-490	5	pending			no play is quicker. Both lean on three plain facts about the rules, so those come
-490	6	pending			first. When I say what the recipe charges for a job, I mean its fewest ticks over every
-490	7	pending			choice of halfway squares and every way of spending its rounds. The smallest job, a
-490	8	pending			penny alone on square 1, is one tick, and everything bigger is legs. If no choice of
-490	9	pending			squares works, the recipe can’t do the job at all.
-490	10	pending			Cutting. Look at what a move asks of the board. Whether a penny may go on
-490	11	pending			a square, and whether a penny comes off free or for a mark, turns on one square
-490	12	pending			only: the one just to its left. So take any legal play and draw a line across the strip
-490	13	pending			between two squares. Keep only the moves below the line, in the order they were
-490	14	pending			made. Each one looks left at a square that’s also below the line and finds there what
-490	15	pending			it found before, so those moves are a legal play all by themselves, with the free
-490	16	pending			moves still free and the lifts still lifts. Now keep only the moves above the line, and
-490	17	pending			treat the last square below the line as the input. A move on the first square above
-490	18	pending			the line has the input beside it now, so it’s allowed and it’s free, even if in the whole
-490	19	pending			play it was a lift. Every other move above the line looks left at a square above the
-490	20	pending			line and finds what it found before. So the moves above the line are a legal play too,
-490	21	pending			with no more marks than they had. Either way you’ve only left pennies out, so there
-490	22	pending			are never more down than there were.
-490	23	pending			the line
-490	24	pending			0       1      2      3        4     5      6        7       8       9       10
-490	25	pending			0      1      2       3      4       5                 5       6       7       8        9   10
-490	26	pending			the moves below the line:                               the moves above it: a play too,
-490	27	pending			a play by themselves                                    with square 5 for its input
-490	28	pending			Cutting. Draw a line across the strip between two squares. The moves below it are a legal play by
-490	29	pending			themselves. So are the moves above it, with the last square below the line standing in for the input.
-490	30	pending			Counting. A play that never has more than q pennies down at once is a play with
-490	31	pending			q pennies.
-491	1	pending			I.11 Every speed in between   491
-491	2	pending			Backwards. A play with no lifts in it can be run backwards. Putting a penny on
-491	3	pending			beside its left neighbour and taking it off beside its left neighbour undo each other,
-491	4	pending			and each needs only that the neighbour is there.
-491	5	pending			The recipe is a real play. Three legs never lift: the smallest job is one penny put on
-491	6	pending			square 1, and everything bigger is made of smaller legs, run forwards or backwards.
-491	7	pending			And they never put a penny above the square they aim at: the first leg and the third
-491	8	pending			stay at or below m, and the second stays between m and n.
-491	9	pending			Now take the legs in turn. The first ends with one penny alone on m. The second
-491	10	pending			is played on the squares above m with that penny as its input, which is fair, because
-491	11	pending			the penny stays where it is for the whole leg, and the leg has the other S − 1 pennies
-491	12	pending			to itself. The third is the recipe for leaving a penny alone on m with S − 1 pennies,
-491	13	pending			run backwards, and the third fact says that’s legal. It stays at or below m, so it never
-491	14	pending			touches the penny waiting on n, and with that penny counted there are never more
-491	15	pending			than S down.
-491	16	pending			A round starts from one penny alone, plays three legs above it with the S − 1
-491	17	pending			spares, and ends with two pennies down, the old one and the new one. Then the
-491	18	pending			old one comes off in a single tick: for a mark, or for nothing if it stood on square 1.
-491	19	pending			The reach is a penny left alone and then the same job above it, one penny down. So
-491	20	pending			every recipe can be played, and it takes the ticks it says.
+487	1	retain	The clock heading resumes the construction immediately after the no-mark gap diagram.		I.10 Put time on the clock   487
+487	2	retain	Placing the freed penny beyond the front is legal while the next lift's left neighbor remains.		empty square ahead. Each one comes off free, because its left neighbour is still there,
+487	3	retain	The input guards the last lift in the opening sweep, leaving a solid block.		and square 1 has the input beside it. Now you hold a row of S pennies, on S to
+487	4	revise	“Leave the first of the row” swaps the reference from the old block's end to the new block's start.	Name the penny kept still as the first survivor in the no-mark construction.	2S − 1. Leave the first of the row where it is for good. Take off the ones between it
+487	5	retain	Taking pennies from the right preserves permissions and each one goes beyond the front.		and the last, from the right, each free beside its neighbour, and lay each ahead. Now
+487	6	revise	“The old last penny heads a row” requires remembering two different block boundaries.	Describe the remaining spares as a block above the survivor.	the old last penny heads a row of S − 1. Leave it for good, bring the ones between
+487	7	revise	“Between it and its row's last penny” is hard to act on without knowing which endpoint is fixed.	Repeat the same keep-the-last instruction on the smaller block.	it and its row’s last penny forward the same way, and keep going, each row one
+487	8	retain	Shrinking the active block one penny at a time says why the construction terminates.		shorter than the one before. After the first S squares every two ticks are one penny
+487	9	retain	After the initial placements each advance consumes one removal and one placement, so the triangular bound is attained.		off and one penny on, so the pace is full, and you’ve reached S + (S − 1) + · · · + 1.
+487	10	retain	The historical attribution to Richard Král'ovič names the researcher and the year with the construction.		So the count is exact. Richard Král’ovič found this number in 2004 as the length his
+487	11	retain	The tidy ending condition differs from the first-arrival question this proof solves.		construction reaches at that pace, in a game where the run must also clean up after
+487	12	revise	“That it is exact, I haven't seen” does not say what this argument actually contributes.	Identify the upper bound for first arrival even when other pennies remain.	itself; that it is exact, I haven’t seen.
+487	13	revise	The transition to marked full-pace plays needs a move the reader can try.	Start the four pennies on 4 through 7 before spending the first mark.	Now let the pace-two run pay marks. The three things above still hold, because
+487	14	retain	The one-visit argument did not use any assumption that all removals were guarded.		none of them used the marks. What changes is that a square in a gap doesn’t have
+487	15	retain	Removing a penny whose key is absent is the event the mark counts.		to come off free. It can be lifted, with nothing on its left, and that’s a mark. Say t
+487	16	revise	The gap partition works, but “lifted” can be read as every penny taken off.	Put strokes only on the squares whose removal lacked its key.	squares in a gap are lifted. They cut the gap into pieces. First comes a stretch that
+487	17	revise	Before the first survivor, the initial free stretch follows the input rather than a survivor.	Describe the initial possibly empty stretch before the first stroke.	comes off free, right after the survivor. Then comes each lifted square with the free
+487	18	retain	The free stretch after a paid removal can be empty and still belongs to a piece.		stretch after it, which may be empty. The first stretch holds at most S − i − 1 squares,
+487	19	retain	The bound on an initial unmarked stretch follows from having all of it down at its first removal.		by the count just made. Now take a lifted square and its stretch. The stretch comes
+487	20	retain	Free removals run from right to left, leaving the first square till last.		off from the right, and its leftmost square comes off last and free, so the lifted square
+487	21	retain	The paid square must still be there when its right neighbor's guarded removal occurs.		beside it is still on the strip all that while. So at the moment the rightmost square of
+487	22	retain	Counting all members of the same piece at one instant is essential to the space argument.		the piece comes off, the whole piece is on the strip, and so are the i survivors and
+487	23	retain	The single paid square with no following free stretch has an inspection time of its own.		the front penny. If the stretch is empty, that moment is the lift itself, and the same
+487	24	retain	The same space bound applies in both cases because the older survivors and the front are all distinct.		pennies are there. Either way the piece holds at most S − i − 1 squares as well.
+487	25	retain	Counting at most t+1 pieces allows the initial free stretch to be empty.		So a gap with t lifted squares in it holds at most (t + 1)(S − i − 1): each mark
+487	26	retain	Each mark can extend the gap by at most its single-piece allowance.		lengthens the gap with i survivors to its left by at most S − i − 1 squares. The most
+487	27	retain	The first gap has the largest such allowance because no earlier survivor occupies room.		a mark ever buys is in the first gap, where i = 0: that’s S − 1 squares. In the last
+487	28	retain	The last gap can have no spare place after counting the front and the S minus one earlier survivors.		gap it buys none. Add the gaps and the survivors, and a run at full pace with M
+487	29	retain	Summing the gap allowances and closing survivors yields the ceiling at full pace.		marks reaches at most S(S + 1)/2 + (S − 1) M.
+487	30	retain	The bracket text adds three to the first four-square block; the last three brackets retain their lengths.		4 and 3 more                              3                  2         1
+487	31	retain	The diagram numbers the input and every cell through 13, with four survivors in their proper cells.		0      1      2        3      4      5      6      7         8   9      10     11       12    13
+487	32	retain	The lower bracket outlines a three-square price for one missing-key lift.		one lift, and this piece is what it buys
+487	33	revise	“Second piece as long as the first” asks the reader to locate two pieces before either is named.	Name the bracket over 4 through 6 and include the survivor on 7 in the upper count.	The same four pennies with one mark, spent in the first gap. The lifted square and the two after it are a
+487	34	revise	The three-square gain is correct; the prose can use the actual last four pennies to check the picture.	Identify 7, 10, 12 and 13 in the caption.	second piece as long as the first, so the gap is three squares longer and the run ends on 13.
+487	35	retain	The construction proves attainability, the missing half after the universal ceiling.		And that many can be reached. Lay the pennies on 1 to S and bring the first
+487	36	retain	The opening sweep creates a full block with its left neighbor absent once S is at least two.		S − 1 forward as before, so you hold a row of S pennies with nothing behind it.
+487	37	revise	The two endpoints are distinct only for stocks of at least two.	State the stock condition and treat the one-penny case separately.	Spend a mark like this. Take the row’s pennies off from the right, all but its first and
+487	38	retain	Lifting the interior pennies right to left preserves their keys, leaving the first penny for the paid move.		its last, each free beside its neighbour, laying each ahead. Then lift the row’s first
+488	1	retain	The running appendix heading precedes the continuation of the marked sweep.		488   I Working out the strip, the tree and the registers
+488	2	retain	The left neighbor of the block's first penny is genuinely missing at the paid lift.		penny, which has nothing on its left, and lay it ahead too. One mark, and the row
+488	3	retain	The translated block has the same size and can be advanced again with the same permission rule.		has moved S − 1 squares up the strip and looks just as it did. Do that M times and
+488	4	retain	After the last mark the ordinary shrinking blocks attain the triangular remainder.		then finish as before, with the rows that shorten. The pace-two wall with M marks
+488	5	retain	The word “exactly” rests on both the preceding counting proof and that play.		is exactly
+488	6	retain	The numerator S times S plus one counts the sum of the unmarked block lengths when divided by two.		S ( S + 1)
+488	7	retain	The symbol for maximum full-pace reach has two arguments, the stock and mark budget.		Nlin (S, M ) =            + (S − 1) M,
+488	8	retain	The denominator belongs only to the triangular term; S minus one times M stays outside it.		2
+488	9	retain	The attaining construction spends every needed mark before fixing its first surviving penny.		and the run that reaches it spends every mark in the first gap. With three pennies
+488	10	retain	The first three-penny moves reach the guarded board 3, 5, 6 before removing 3.		and one mark: on 1, 2, 3; take 2 off, 4 on; take 1 off, 5 on; take 4 off, 6 on; lift 3,
+488	11	revise	“Two a square” would give sixteen at target eight and omits the three startup ticks.	Show the rows and identify thirteen as three initial placements and five two-tick advances.	the mark, 7 on; take 6 off, 8 on. Thirteen ticks to square 8, two a square, and the
+488	12	retain	The named final squares 5, 7 and 8 agree with the drawing.		survivors sit at 5, 7, 8.
+488	13	retain	The single shared scale runs from the fixed input to target 8 for all six rows.		0    1     2    3     4    5     6     7    8
+488	14	retain	The opening three pennies really do cost three ticks.		1, 2 and 3 on: three ticks
+488	15	retain	The second row removes 2 beside 1 and places 4 beside 3.		2 off, 4 on
+488	16	retain	The input permits the third row's removal of 1 and 4 authorizes the new 5.		1 off, 5 on
+488	17	revise	“Nothing more comes off free” is false because 6 is guarded by 5.	Change the picture label to “only 6 can come off free.”	4 off, 6 on, and nothing more comes off free
+488	18	retain	The red ring falls at 3 beside empty 2, the only paid removal in the illustrated path.		lift 3, nothing on 2: one mark. 7 on
+488	19	retain	The final placement is beside 7, with 5 left as the key for the preceding lift of 6.		6 off, 8 on: the survivors sit on 5, 7 and 8
+488	20	retain	The caption should let the reader distinguish a legal move from an advance at the required pace.		Try to keep three pennies moving at the pace of a strip where erasing is free. After the first row, every row is
+488	21	retain	After row one, each row showing two moves accounts for all ten remaining ticks.		one penny off and one penny on, and a faint ring is a square that has had its turn. With no mark the run
+488	22	revise	“Sticks at 6” could mean it is impossible to move at all, or impossible ever to reach 7.	Explain that lifting 6 is legal but revisiting it to reach 7 would spoil the pace.	sticks at 6. Lift the penny off 3 and it gets to 8 in thirteen ticks.
+488	23	retain	The inversion asks for the fewest marks when the target, stock and pace are already specified.		Turn it around and it’s the result I set out to find. A chain of N steps played at
+488	24	revise	The printed expression divides by S minus one without saying when that is allowed.	State N at least S at least two and handle stock one in the preceding theorem.	Turing’s pace with S pennies must pay
+488	25	retain	Subtracting the unmarked triangular wall leaves only the distance paid marks must buy.		N − S(S + 1)/2
+488	26	revise	The ceiling brackets are typographically clear in print but a reader needs to know what they do.	Try the half-mark calculation for three pennies going from 6 to 7.	                    
+488	27	revise	A lower bound alone doesn't say this is the actual bill at each target.	Stop an attaining play on first reaching the requested square and prove the reverse inequality.	M ≥
+488	28	retain	Dividing by S minus one uses the largest pace-preserving advance per mark rather than the time-unlimited advance.		S−1
+488	29	revise	“One merge every S−1 steps” could impose regular timing on all successful schedules.	Give the total minimum and note that a run can bunch its paid lifts.	merges: past the first few squares, one merge every S − 1 steps, whatever the
+488	30	revise	The two-penny summary needs the startup exception to avoid charging a mark on the first square.	Charge one per extra square beyond the two-penny wall of 3.	schedule. Two registers, a merge √ a step: that’s Turing. To pay nothing at full pace
+488	31	revise	The square root estimates stock but cannot settle an integer minimum by rounding it blindly.	Work the adjacent triangular walls for 1,000 and 1,000,000.	you need S(S + 1)/2 ≥ N, about 2N registers: a thousand steps at full pace with
+488	32	retain	The reported stocks of 45 and 1,414 check out at both neighboring integer stocks.		no merge takes forty-five registers, a million takes fourteen hundred and fourteen.
+488	33	retain	Král'ovič's broader result is credited for a family of constructions rather than this lower bound.		Král’ovič had the shape of that last fact: for each whole number k, about the k-th
+488	34	retain	Fixed k, a constant pace, and eventual cleanup qualify the earlier comparison.		root of N pebbles can keep to a fixed number of ticks a square and still tidy up; the
+488	35	revise	“Is new here” doesn't identify what was proved on these pages.	Name the exact first-arrival wall and the per-mark extension at full pace.	exact wall, and what each mark adds to it, is new here.
+488	36	retain	The next heading opens the question of all times between the two endpoints.		I.11 Every speed in between
+488	37	revise	“All the time in the world” refers to reach with unlimited ticks; make the trade a concrete one.	Ask what ticks we could save or spend with three pennies and target 4.	Those are the two ends: all the time in the world, and no time to spare. Most runs
+488	38	revise	The intervening trade need not be apparent from either endpoint.	Give different finish and charge conditions the reader can play.	live in between, a little slow or a lot, and for them the answer turns out to be a price
+488	39	revise	A recipe needs a purpose before its recursion begins.	Use the same small target to distinguish playing to a lone answer from merely reaching it.	list. It takes a recipe to get there.
+489	1	retain	The running title situates the transition from a single fastest pace to the entire schedule comparison.		I.11 Every speed in between   489
+489	2	revise	“Smaller job” sounds easier, but having to clear every other square may take longer.	Start by actually leaving a lone 4 in nine ticks, and compare the easier reach finish later.	Start with a smaller job than reaching a square. Leave one penny alone on square
+489	3	retain	Putting all other pennies back in the hand supplies a testable meaning for “alone.”		n, with every other penny back in your hand and no marks paid. Emanuel Knill
+489	4	retain	Knill's date and credit belong to the no-mark shortest lone-answer decomposition.		worked out in 1995 how the cheapest way has to go, and it goes in three legs. Pick a
+489	5	revise	The initial segment should have a landing a beginner can recognize.	Play first to a penny alone on 2, then name the general splitting square m.	square m part of the way up. First leg: leave a penny alone on m, with all S pennies
+489	6	revise	“Standing on that penny” might be mistaken for occupying its square with another penny.	Leave 2 fixed as input for the two spare pennies.	to work with. Second leg: standing on that penny as if it were the input, leave
+489	7	revise	“Another alone” is relative to the upper part of the strip, since m is still down.	Show the board with both 2 and 4 occupied at the end of leg two.	another alone on n, with the S − 1 pennies you have left. For the third leg, keep the
+489	8	retain	Keeping n while clearing m is the third leg; the reader now has those two pennies in view.		penny on n and clear m. Imagine starting from scratch with the S − 1 pennies you
+489	9	retain	Searching a mark-free forward path and reversing its moves correctly gives a cleanup.		can still move. Find the quickest play that leaves one of them alone on m. Read its
+489	10	retain	The return leg has one fewer working penny because the target penny is kept down.		moves backwards and you have your cleanup. The first leg had an extra penny to
+489	11	retain	Different stocks may give different shortest routes even to the same splitting square.		spend, so its quickest route could have been different. Each leg is the same job again,
+489	12	retain	Every one of the three trips uses a shorter distance, and the chosen split minimizes their sum.		smaller, so the recipe feeds itself, and you pick m to make the three legs cheapest.
+489	13	retain	Bennett's halfway schedule supplies one possible choice without restricting Knill's search to halves.		Bennett’s own schedule is this recipe with m always halfway.
+489	14	retain	The reach-only task has a distinct stopping condition from the lone-answer task.		Now the job this chapter cares about: reach square N, and never mind what’s
+489	15	revise	A concrete before-and-after board makes “never mind what's left” testable.	List 1, 3 and 4 at the five-tick reach-only finish.	left lying about. That’s two legs. Leave a penny alone on some square m, and from
+489	16	retain	With one fixed penny, the rest of the reach is on a shorter strip with S minus one spares.		there reach N with the other S − 1 pennies, which is the same job one size down.
+489	17	retain	Stopping on arrival is the reason there is no need for a third, clearing leg.		There’s no third leg, because nothing has to be picked up.
+489	18	retain	A round starts with precisely one old penny rather than a fresh empty strip.		And marks. You’re standing with one penny alone on a square. Leave a second
+489	19	revise	Leaving the second penny “alone” again refers only to the region above the old one.	Name the two occupied squares immediately before the one-tick removal.	one alone some way above it, with your S − 1 spares, and then, instead of walking
+489	20	revise	“One tick, one mark” has an exception at 1, whose neighbor is the permanent input.	Introduce that free exception with the first definition of a round.	back down to pick the first one up, lift it: one tick, one mark. That’s a third leg
+489	21	retain	Skipping the return leg is the concrete reason marks can buy time.		skipped outright, and each mark buys one such round.
+489	22	revise	The three-leg label identifies the upper picture, but the faint type is much lighter than its arrows.	Darken the figure heading.	THREE LEGS
+489	23	retain	The labels assign S to the first leg and S minus one to the second, matching the fixed penny.		first leg, with all S pennies               second leg, with S − 1
+489	24	retain	The input and two split/target labels identify the roles of the three locations.		the input                                m                                           n
+489	25	retain	The lower return arrow shows a job on the region below m with n retained.		third leg, with S − 1: back for the penny on m
+489	26	revise	The bottom heading starts a distinct kind of move rather than a fourth leg.	Darken this heading to match the first.	A ROUND
+489	27	revise	“A penny left alone higher up” doesn't say the old penny stayed while we made it.	Label the construction above the old penny using the S minus one spares.	a penny left alone higher up, with the S − 1 spares
+489	28	retain	The lower strip keeps the hatched input at the left end.		the input
+489	29	retain	Here the paid-lift label is correct because the old penny is well above the input and its neighbor is empty.		then the old one is lifted: one tick, one mark
+489	30	revise	“Lift nothing” can sound like a ban on all removals, even though the third leg clears a penny.	State that the top drawing precedes the third leg and the clearance is free.	The recipe’s two pieces. Three legs leave one penny alone on n and lift nothing: up to m, on to n, and back
+489	31	revise	The picture contains pennies at both m and n, which needs a time rather than a finished state.	Describe exactly when to look at each of the two strips.	for the penny on m. A round leaves a penny alone higher up and then lifts the old one instead of walking
+489	32	retain	The final caption word completes the distinction between walking back and spending a mark.		back for it.
+489	33	retain	The number of rounds is bounded by the allowed marks and can be zero.		So the recipe for a run with M marks is one penny alone, then up to M rounds,
+489	34	retain	After a marked part, the final reach uses the remaining spares from the last isolated penny.		then the reach. Here is the law. For every number of pennies, every number of
+490	1	retain	The running title keeps the reader in the section about choosing a price between the two limits.		490   I Working out the strip, the tree and the registers
+490	2	retain	The law concerns fewest ticks among all schedules for the same space, mark budget and target.		marks and every square, the fewest ticks any play can take to reach the square is
+490	3	revise	“Halfway squares” can wrongly force the split to lie at the middle.	Call them chosen splitting squares, and minimize over all of them.	what the recipe takes with its halfway squares chosen best. Nothing beats it.
+490	4	retain	To prove an exact optimum one must exhibit a feasible recipe and exclude a faster play.		Why not? Two things have to be shown: that the recipe is a real play, and that
+490	5	retain	The permission, stock and reverse-order facts are sufficient ingredients for the feasibility proof.		no play is quicker. Both lean on three plain facts about the rules, so those come
+490	6	revise	“Charges” is a time cost here; other pages use the same word for marks.	Call it the quickest recipe within the declared stock and mark budget.	first. When I say what the recipe charges for a job, I mean its fewest ticks over every
+490	7	retain	The all-splits search does not assume every allowed round has to be spent.		choice of halfway squares and every way of spending its rounds. The smallest job, a
+490	8	retain	Square 1 is the one-tick base for the recursive lone-answer construction.		penny alone on square 1, is one tick, and everything bigger is legs. If no choice of
+490	9	retain	An impossible target must remain impossible in the optimization rather than getting a fictitious finite time.		squares works, the recipe can’t do the job at all.
+490	10	retain	Whether a move asks for a neighbor can be tested on the actual drawn board.		Cutting. Look at what a move asks of the board. Whether a penny may go on
+490	11	revise	“Turns on one square only” omits the spare needed for a placement.	Treat the neighbor test and the stock count explicitly.	a square, and whether a penny comes off free or for a mark, turns on one square
+490	12	retain	A line between the squares separates two regions and therefore two subsequences of a play.		only: the one just to its left. So take any legal play and draw a line across the strip
+490	13	retain	The relative order of the moves on a given side is preserved throughout projection.		between two squares. Keep only the moves below the line, in the order they were
+490	14	retain	Each left-side move still sees the neighbor it needed in the full board.		made. Each one looks left at a square that’s also below the line and finds there what
+490	15	retain	The left-side sequence is legal, with every removal retaining its original cost.		it found before, so those moves are a legal play all by themselves, with the free
+490	16	retain	The upper-side sequence requires a new input condition where it meets the cut.		moves still free and the lifts still lifts. Now keep only the moves above the line, and
+490	17	retain	The last lower square is a permanent input on the right copy, even if absent in the original.		treat the last square below the line as the input. A move on the first square above
+490	18	retain	A removal immediately above the cut can lose a mark under that rule.		the line has the input beside it now, so it’s allowed and it’s free, even if in the whole
+490	19	retain	Every other upper move still sees the same predecessor at its retained tick.		play it was a lift. Every other move above the line looks left at a square above the
+490	20	retain	The right-side move sequence is legal even if an original marked lift becomes free.		line and finds what it found before. So the moves above the line are a legal play too,
+490	21	retain	Discarding lower moves and their occupants cannot raise the right side's simultaneous room usage.		with no more marks than they had. Either way you’ve only left pennies out, so there
+490	22	retain	Both players can follow their retained moves with the original stock.		are never more down than there were.
+490	23	retain	The dashed line after square 5 fixes the cut unambiguously.		the line
+490	24	retain	The upper scale and four filled coins match the board used in the revised exercise.		0       1      2      3        4     5      6        7       8       9       10
+490	25	retain	The lower diagrams duplicate the number 5 because it is an ordinary last square on one side and input on the other.		0      1      2       3      4       5                 5       6       7       8        9   10
+490	26	retain	The left strip retains lower moves while the right strip uses its own permanent input.		the moves below the line:                               the moves above it: a play too,
+490	27	retain	The final phrase explicitly assigns square 5 its special role on the right side.		a play by themselves                                    with square 5 for its input
+490	28	retain	A separate strip for each subsequence makes the cutting instruction physically readable.		Cutting. Draw a line across the strip between two squares. The moves below it are a legal play by
+490	29	retain	The right-hand input convention makes its moves legal even if the original left guard disappeared.		themselves. So are the moves above it, with the last square below the line standing in for the input.
+490	30	revise	The short stock claim overlooks the moment of placing a new penny in a seemingly full hand.	Check the board immediately after each placement to see that a spare existed beforehand.	Counting. A play that never has more than q pennies down at once is a play with
+490	31	retain	The conclusion concerns reusable indistinguishable pennies rather than the total number of placements.		q pennies.
+491	1	retain	The running title leads into facts that support the fastest-play theorem.		I.11 Every speed in between   491
+491	2	revise	“A play with no lifts” is easily read as no penny ever coming off.	Name a mark-free sequence and reverse its legal placements and removals.	Backwards. A play with no lifts in it can be run backwards. Putting a penny on
+491	3	retain	A guarded placement and a guarded removal use exactly the same unchanged neighbor.		beside its left neighbour and taking it off beside its left neighbour undo each other,
+491	4	revise	The reverse proof should also account for the number of pennies.	Note that the reverse trip visits the very same boards, so all fit.	and each needs only that the neighbour is there.
+491	5	revise	“Three legs never lift” conflicts with the explicitly required cleanup if lift means pick up a penny.	Call the three legs mark-free and start from the placement on 1.	The recipe is a real play. Three legs never lift: the smallest job is one penny put on
+491	6	retain	Shorter recipes supply legal subplays in both directions and end at the stated subgoals.		square 1, and everything bigger is made of smaller legs, run forwards or backwards.
+491	7	retain	The upper endpoint of a recursive trip is a real bound on the squares it visits.		And they never put a penny above the square they aim at: the first leg and the third
+491	8	retain	The second leg works strictly above the fixed m; the lower legs can work at m.		stay at or below m, and the second stays between m and n.
+491	9	retain	The first leg's lone penny becomes an input, and its being fixed is what justifies the second leg.		Now take the legs in turn. The first ends with one penny alone on m. The second
+491	10	retain	Keeping that penny still during the whole upper leg ensures its left boundary always permits a move.		is played on the squares above m with that penny as its input, which is fair, because
+491	11	retain	Only S minus one free places are available while m supplies the input.		the penny stays where it is for the whole leg, and the leg has the other S − 1 pennies
+491	12	retain	A backwards path to a lone m gives the third leg exactly the required starting board below n.		to itself. The third is the recipe for leaving a penny alone on m with S − 1 pennies,
+491	13	retain	The reverse trip stays below the kept n and consequently cannot alter the target.		run backwards, and the third fact says that’s legal. It stays at or below m, so it never
+491	14	retain	Accounting for the waiting penny as well as the working spares preserves the stock.		touches the penny waiting on n, and with that penny counted there are never more
+491	15	retain	The short final line completes the room inequality begun on the previous line.		than S down.
+491	16	retain	A round is feasible by the just-established three-leg construction above its fixed old penny.		A round starts from one penny alone, plays three legs above it with the S − 1
+491	17	retain	After the upper part finishes there are precisely two occupied squares, with the lower one ready to remove.		spares, and ends with two pennies down, the old one and the new one. Then the
+491	18	retain	A removal at 1 costs a tick but consumes no mark, while elsewhere the round budgets one mark.		old one comes off in a single tick: for a mark, or for nothing if it stood on square 1.
+491	19	revise	“One penny down” is ambiguous between a penny on the board and one fewer penny available.	Say the lower penny stays in place while the spares perform the reach.	The reach is a penny left alone and then the same job above it, one penny down. So
+491	20	revise	The end of feasibility should lead into the proof everyone else's schedules take at least as long.	Ask whether interleaving the pieces could let someone play faster.	every recipe can be played, and it takes the ticks it says.
 491	21	pending			No play is quicker: one penny left alone. Say a play beats the recipe if it leaves
 491	22	pending			one penny alone on a square in fewer ticks than the recipe charges for that square,
 491	23	pending			or on a square the recipe can’t get to at all, with the same number of pennies and
