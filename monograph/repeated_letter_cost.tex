@@ -1,30 +1,65 @@
-\subsection{What the first letter costs when the step cannot tell the time}
+\subsection{What it costs to remember the first $b$}
 \label{sec:repeated-letter-cost}
 
-Feed the same little box the letters $a,b,a,b$. If its job is to remember whether a $b$ has ever come, its four readings are zero, one, one, one. Look at the first $b$ and then the last. Both leave a one, although the first found a zero and the last found a one. Suppose the box must use the same guess about that missing old value every time. What guess costs it least? What would a clock buy it?
+Start the light off. It turns on at the first $b$ and stays on. Feed the box $a,b,a,b$. Write zero for off and one for on. The readings are zero, one, one, one. At the first $b$ the light had been off. At the last $b$ it had been on. Both times the box now shows one. Suppose you get a slip saying just \emph{letter $b$, new reading one}. What odds would you give that the old reading was zero?
 
-Now draw one letter at a time. Each draw gives $a$ or $b$ with equal probability, independently of every other draw. Start the cell at zero. In the local model of Ouldridge and Wolpert (equation 13), a step sees the letter and the old cell. For each observed letter and new cell it has a fixed probability guess for the possible old cells. An old cell assigned probability $q$ costs $-\ln q$ nats when it occurs. Probability zero on a possible outcome gives infinite cost. Divide by $\ln 2$ throughout to obtain bits. The following calculation uses only this cost rule.
+Here's the agreement. The letters are independent fair draws and each run begins with the light off. You know the run length, but nobody tells you which draw made your slip. Before we begin, choose the odds you'll give each possible old reading, for each letter and new reading. The shares for zero and one must add to one. Keep those odds for the whole run. I'm going to charge according to the share you gave the old reading that actually occurred. Give it one half and you pay one bit. Give it one quarter and you pay two. Give it the whole lot and you pay nothing. Give it zero and the bill is infinite if it happens.
 
-First take the cell whose one means that a $b$ has appeared. An $a$ preserves the old cell and costs zero. Before draw $j+1$ the cell is zero with probability $r_j=2^{-j}$, since exactly the all-$a$ prefix has kept it there. An incoming $b$ merges the two possibilities. Try just two draws. Across $aa,ab,ba,bb$ there are four occurrences of $b$ altogether. On $ab$ and $ba$ the one $b$ finds a zero. On $bb$ the first finds a zero and the second a one. If you had to make the same guess on every $b$, the old cell was zero three times out of four. That's where the weights in the next sum come from.
+That price rule comes from the local model of Ouldridge and Wolpert (equation 13). A share $q$ costs $-\log_2 q$ bits. You can do the same arithmetic using the natural logarithm, written $\ln$. Then the cost is $-\ln q$ and the unit is called a \emph{nat}. Divide a bill in nats by $\ln 2$ to get the bill in bits. We'll use nats for the sums.
 
-In $N$ draws the expected count of such merges is $T=N/2$. That is an average over fresh runs. With two draws, one run in four has no $b$, two have one, and one has two. Divide their four $b$'s by the four runs and the average is one. Some runs pay the price twice. The expected count arriving from zero is $A=\sum_{j=0}^{N-1}r_j/2=1-2^{-N}$. With a fixed guess $q$ for zero the total is
+\paragraph{Try two draws.}
+An $a$ leaves the light alone. Once you see the new reading and the $a$, you know the old reading exactly, so give it the whole share. The interesting slips all say $b$. Write out the four equally likely runs: $aa$, $ab$, $ba$, $bb$. The two middle runs give you one $b$ slip each. Both found zero. The last run gives two slips: the first $b$ found zero and the second found one. That's four slips, three of them from zero. Only three of the four switched the light on. We charge all four by the odds you wrote down.
+
+\paragraph{Set the odds once for a run of $N$ draws.}
+Count all the $b$ slips. Each draw contributes one with chance a half, so the average number per run is $T=N/2$. With two draws that's four slips divided among four runs. Now count just the $b$ slips that found zero. There's exactly one in any run that contains a $b$: the first. Only the all-$a$ run contains none, and its chance is $2^{-N}$. So the average number from zero is $A=1-2^{-N}$. The average from one is what's left, $T-A$.
+
+Give zero a share $q$ on a $b$ slip. One gets $1-q$. Multiply each of the two bills by the average number of times it comes due and add. The expected total, in nats per run, is
 \[
  C(q)=-A\ln q-(T-A)\ln(1-q).
 \]
-The minus signs are there because a guess below one has a negative logarithm. In bits, a guess of one costs zero, a half costs one, a quarter costs two. A very small guess carries a big bill on the day that outcome actually happens. The first term counts the bills when the old cell was zero, the second the bills when it was one.
+For two draws, $A=3/4$ and $T=1$. Try writing three quarters on the card for zero. Can anybody do better?
 
-For $N\ge2$ both weights are positive. Write $p=A/T$. Apply $\ln x\le x-1$ to $q/p$ and $(1-q)/(1-p)$, weight the inequalities by $p$ and $1-p$, and add. The right side is zero, and equality requires $q=p$. Thus the minimum is $C(p)$. For $N=1$ the old cell is certain, and $q=1$ costs zero.
-
-How far is that price from one more bit each time you double the length of the run? Keep the small terms long enough to put a number on the difference. Put $\epsilon=2^{-N}$ and $B=-(T-A)\ln(1-p)$. The same log inequality at $1-p$ and its reciprocal gives $p\le-\ln(1-p)\le p/(1-p)$, so $A-A^2/T\le B\le A$. Also $0\le-A\ln A\le1-A$. Expanding $C(p)=A\ln N-A\ln2-A\ln A+B$ gives
+For any $N\ge2$ both kinds of slip can occur, so odds of zero or one give an infinite expected bill. Among the other choices put $p=A/T$, the share from zero in the pooled count. To see why this choice wins, use $\ln x\le x-1$ for $x>0$, with equality only at one. One way to see that inequality is to draw the line of slope one touching the log curve at one. The curve's slope $1/x$ decreases as you move right, so the curve lies below the line on either side. The difference between the two bills, in the order $C(p)-C(q)$, divided by $T$, is
 \[
- \big|C(p)-(\ln N+1-\ln2)\big|\le \epsilon(N+3)+2/N .
+ p\ln(q/p)+(1-p)\ln((1-q)/(1-p)).
 \]
-Indeed $\ln N\le N$, $\ln2<1$, and $A\le1$. For $N\ge4$ one has $2^N\ge N^2$ by induction from four, since $2N^2\ge(N+1)^2$. The minimum in bits therefore differs from
+Use the inequality on the first logarithm and multiply by $p$. You get at most $q-p$. The second term gives at most $p-q$. They cancel. The bill at $p$ is therefore the smallest, with equality only when $q=p$. For a single draw, a $b$ can only have found zero. Give zero the whole share and pay nothing.
+
+\paragraph{How large can that smallest bill get?}
+Roughly one extra bit every time you double the run length. Here's a bound on the error. Write $\epsilon=2^{-N}$ for the chance of no $b$. Then $A=1-\epsilon$. Set aside $B=-(T-A)\ln(1-p)$, the part paid on $b$ slips that found one. For $N\ge2$ the log inequality we just used, applied to $1-p$ and then to $1/(1-p)$, gives
 \[
- \log_2 N+\frac{1}{\ln2}-1
+ p\le -\ln(1-p)\le p/(1-p).
 \]
-by at most $4/(N\ln2)$. This is a total over the run.
+Multiply by $T-A$ and use $p=A/T$. The result is $A-A^2/T\le B\le A$. So replacing $B$ by one can change the bill by at most $\epsilon+2/N$. Also $0\le-A\ln A\le1-A=\epsilon$, by using the same inequality on $1/A$.
 
-Give the box the draw number. Before the very first draw it knows for certain that the cell is zero. Before the third, the only way it can still be zero is to have drawn $aa$, one chance in four. After $j$ draws its guess for zero can be $q=r_j$. Its total in nats is half the sum of $-r_j\ln r_j-(1-r_j)\ln(1-r_j)$, with zero-weight terms omitted. Each summand is at most $j\,r_j\ln2+r_j$ by the same log inequality. For the first $N$ draws, $\sum r_j=2(1-2^{-N})$ and $\sum j r_j=2-2(N+1)2^{-N}$, as induction on $N$ verifies. The total is at most $1+\ln2$ nats for every length. A bound independent of length allows the actual total to increase with $N$.
+Write out the other part of the bill using $p=A/T$ and $T=N/2$. Now you can see exactly what gets left out of the estimate:
+\[
+ C(p)=A\ln N-A\ln2-A\ln A+B.
+\]
+Replacing $A$ by one in the first two terms costs at most $\epsilon\ln N+\epsilon\ln2$ in the estimate. Dropping the third and replacing $B$ by one cost at most another $2\epsilon+2/N$. Since $\ln N\le N$ and $\ln2<1$, the total error is at most $\epsilon(N+3)+2/N$. For $N\ge4$, $2^N\ge N^2$: they agree at four, and doubling $N^2$ gives at least $(N+1)^2$ from there on. Thus $\epsilon(N+3)\le2/N$. Converting the estimate from nats to bits, the expected bill for the \emph{whole run} is within $4/(N\ln2)$ bits of
+\[
+ \log_2 N+\frac{1}{\ln2}-1 .
+\]
 
-Finally take the overwrite cell, whose new value always identifies the incoming letter. After the first draw its old cell is fair and independent of the next letter. For either incoming letter any local guess therefore costs at least $\ln2$ nats on those draws by the same minimization at $p=1/2$. The first cost is nonnegative and a fixed fair guess costs $\ln2$ on every draw. The optimum lies between $N-1$ and $N$ bits, hence tends to one bit per letter after division by $N$. This argument uses a guess with access only to the local letter and cell described above. Either value of the overwrite cell can follow either other value in one step. A permanent yes-or-no reading of this cell must consequently be constant. In the first cell a $b$ takes zero to one and both letters preserve one. Its reading rises exactly at the first $b$ and stays there. On the little run we started with, the overwrite cell reads zero, one, zero, one. The first cell still remembers the first $b$ when the second $a$ comes along. That difference in what survives is what the two prices count.
+\paragraph{Let the reader see the draw number.}
+Before the first draw you know the light is off. Before the third, it can still be off only if the first two letters were $aa$, one chance in four. After $j$ draws, the chance of still being off is $r_j=2^{-j}$. The next letter is independent of those draws. So when it's a $b$, you can now give zero the share $r_j$, changing the odds as the run goes on.
+
+Try our two-draw run now. The first draw costs zero: you know where the light began. On draw two an $a$ costs zero as usual. A $b$ costs one bit, since the first letter left the old light at even odds. Half the second draws are $b$, so your whole run now averages half a bit. With the fixed three-quarter card it averaged $-(3/4)\log_2(3/4)-(1/4)\log_2(1/4)$ bits, about $0.81$. That is what knowing the draw number bought you on this little job.
+
+\begin{samepage}
+For the general run, draw $j+1$ costs nothing on $a$. On $b$ the two bills have to be weighted by $r_j$ and $1-r_j$. Since $b$ comes with chance a half, the expected total in nats is
+\[
+ \frac12\sum_{j=0}^{N-1}[-r_j\ln r_j-(1-r_j)\ln(1-r_j)].
+\]
+\end{samepage}
+
+Omit a term if its outcome has zero chance. The first part in brackets is $j r_j\ln2$ because $r_j=2^{-j}$. The second is at most $r_j$, by the bound on $-A\ln A$ above with $A=1-r_j$ (at $j=0$ this part is zero). To add them up, start with $1+1/2+1/4+\cdots$: its sum through $N$ terms is $2(1-2^{-N})<2$. The sum with each term multiplied by its position starting at zero is
+\[
+ \sum_{j=0}^{N-1}j\,2^{-j}=2-2(N+1)2^{-N}<2.
+\]
+Check the first term at $N=1$: both sides of the equality are zero. Adding $N2^{-N}$ to the right gives $2-2(N+2)2^{-(N+1)}$, exactly the next sum. Using the two bounds and the factor of a half gives at most $1+\ln2$ nats. Even if you keep extending the run, the average total stays under that one ceiling.
+
+\paragraph{What if the light only shows the latest letter?}
+This time an $a$ writes zero and a $b$ writes one, whatever was there before. After the first draw the old light tells you the previous letter, a fair draw independent of the incoming one. Knowing the new letter and the new light leaves the old light at even odds. By the same two-share calculation, no odds you write down can beat one bit on average on any of those later draws. The first draw costs at least zero. Giving both old values a half every time costs exactly one bit a draw. So the best fixed odds give a total between $N-1$ and $N$ bits. Divide by $N$ and the average per letter tends to one bit.
+
+Try our four letters again. The latest-letter light reads zero, one, zero, one. The first light reads zero, one, one, one. A lasting yes or no read from the latest-letter light would have to obey its rule on a move from zero to one \emph{and} on a move back. Whichever position gives yes, the other must give yes too. With the first light you can come back tomorrow and still see that a $b$ once came through. On that second $a$, you can already see the difference.
