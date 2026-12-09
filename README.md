@@ -1,6 +1,8 @@
 # The Thiele Machine
 
-The Thiele Machine is the machine with the price in it, and it is the general thing. The computer is what's left of it when you cover its record and set the price of settling to zero. The price sits in the step where something settles and stays settled. It can be built up from a single point.
+Wipe one square of tape. It could have been blank, or it could have held a mark. Both trials finish with the same blank square. Suppose the complete machine has to keep the two starts distinguishable. Where did the difference go? Give it a spare blank square and swap the two squares. Look under the spare and you can tell. Cover it and you see exactly the wipe the tape instruction promised.
+
+The Thiele Machine starts with the whole move. Which answers can still change? Which ones will every allowed next move preserve? It puts a price on an instruction that can make a new answer stay. In the ordinary tape description the spare and its refill bill drop out of view. Both trials can have the same tape and tick count. Keeping their old difference somewhere takes room; choosing the unit on the price card is a separate step.
 
 This repository holds the exact statements, a formal development that checks them, the tooling and tests that keep that development honest, the record of the earlier builds, and the defensive publication that keeps all of it free to use.
 
@@ -10,7 +12,7 @@ This repository holds the exact statements, a formal development that checks the
 
 The results below are stated with their conditions in the exact statements, and the [proof map](monograph/checks/proof_map.md) says of each claim whether it is shown, chosen, assumed, cited, a thesis or a belief.
 
-- **Settling costs.** On a finite machine, a reading that stays can be raised only by a step where two states become one, or by never repeating a state. Put a price on the first and the toll follows.
+- **Settling costs.** On a finite machine, take a threshold the reading can reach and can never drop below again. If an instruction takes one more start across it while keeping all the old ones inside, two starts must share a destination under that instruction. A price on such an instruction gives a toll. In a lossless implementation the old difference must survive elsewhere.
 - **Reading your own box has four prices.** A machine that skips work it has already paid for pays in fresh editions, a box that comes down, room for every value checked, or wrong answers. Under two stated conditions there is no fifth.
 - **One machine can stand on another's settled box.** The pair is again a Thiele machine, the box below stays up, and a tower pays at least one at every level. Put together in a line and side by side, machines obey the laws you would hope for but one, which holds one way only, and where it gives is shown.
 - **A closed quantum memory under dephasing has a linear ceiling.** n quantum bits keep one, close to perfectly, for at most about (1 - 2p)² (n + 1) / 4p(1 - p) ticks, where the ceiling in the paper that asked was about n cubed. Read the other way it is a rate: a machine that is handed blank quantum bits, or wipes its own, uses at least 4p(1 - p)·T / (1 - 2p)² of them, less its n + 1, to keep the bit perfectly for T ticks. It is proved in the exact statements from standard facts about entropy named there, with its counting steps checked in Coq, and the linear ceiling was not found in print.
