@@ -1,6 +1,8 @@
 # The Thiele Machine
 
-The Thiele Machine is a model of computation with a price in the step where something settles and stays settled. It computes nothing a Turing machine can't. What it adds is the price, and a way to see what keeping an answer takes.
+Wipe one square of tape. It could have been blank, or it could have held a mark. Both trials finish with the same blank square. Suppose the complete machine has to keep the two starts distinguishable. Where did the difference go? Give it a spare blank square and swap the two squares. Look under the spare and you can tell. Cover it and you see exactly the wipe the tape instruction promised.
+
+The Thiele Machine starts with the whole move. Which answers can still change? Which ones will every allowed next move preserve? It puts a price on an instruction that can make a new answer stay. In the ordinary tape description the spare and its refill bill drop out of view. Both trials can have the same tape and tick count. Keeping their old difference somewhere takes room; choosing the unit on the price card is a separate step.
 
 This repository holds the whole of it: the book that argues the model, a companion with the exact statements, a formal development that checks the same statements, the tooling and tests that keep that development honest, the record of the earlier builds, and the defensive publication that keeps all of it free to use.
 
