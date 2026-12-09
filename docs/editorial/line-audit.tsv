@@ -15000,141 +15000,141 @@ page	line	decision	reading	revision	original
 450	17	retain	Room increases by the number of extra clean slots and entropy at the start does not increase.		consequently has n + a in place of n. For q = 1 − 2p ̸= 0 division by q2 > 0 yields
 450	18	retain	The division applies only when q is nonzero.		the stated rate. The schedule induction, swap identity and rate rearrangement are
 450	19	revise	A repository filename shouldn't carry the proof of the final resource inequality.	Show the enlarged inequality and finish the rearrangement on the page, leaving the proof map to locate the check.	checked in ch21_blank_supply.v.
-451	1	pending			APPENDIX I
-451	2	pending			Working out the strip, the tree
-451	3	pending			and the registers
-451	4	pending			Back to the three pennies on the strip on page 301.
-451	5	pending			I.1 The law of room and marks
-451	6	pending			Put three pennies in your palm. With no marks you got to square 7. One mark
-451	7	pending			bought you two more squares. Suppose the job asks for square 10. The first mark
-451	8	pending			takes you to 9. You have to spend the whole second mark even though you only
-451	9	pending			need one more square. That’s what the brackets in the second line below do. The
-451	10	pending			first line answers how far your money takes you. The second works backward from
-451	11	pending			where you want to go.
-451	12	pending			Call the farthest square S pennies can reach with M marks Nmax (S, M ). Then,
-451	13	pending			for two or more pennies,
-451	14	pending			Nmax (S, M ) = (2S − 1) + M · 2S−2 .
-451	15	pending			Read it the other way and it’s the toll for a whole run of the game: a chain of N
-451	16	pending			dependent steps, played with S pennies, costs at least
-451	17	pending			N − (2S − 1 )
-451	18	pending			               
-451	19	pending			M ≥
-451	20	pending			2S −2
-451	21	pending			merges, however cleverly it’s scheduled. The half-brackets mean round up to the
-451	22	pending			next whole number. One penny is the exception: it reaches square 1 and no mark
-451	23	pending			helps it, because taking a penny off square 1 is never a merge.
-451	24	pending			451
-452	1	pending			452   I Working out the strip, the tree and the registers
-452	2	pending			a mark for every square
-452	3	pending			TWO
-452	4	pending			two squares a mark
-452	5	pending			THREE PENNIES
-452	6	pending			9        11   13    15     17     19     21     23     25     27
-452	7	pending			four squares a mark
-452	8	pending			FOUR PENNIES
-452	9	pending			19            23            27
-452	10	pending			0 1 2 3 4 5 6 7 8 9 10 11 12 13 14 15 16 17 18 19 20 21 22 23 24 25 26 27
-452	11	pending			The law, drawn. With no marks two, three and four pennies stop at 3, 7 and 15. Past that every mark is
-452	12	pending			worth one square to two pennies, two squares to three, and four squares to four.
-452	13	pending			Both halves are found, not chosen, and here is each.
-452	14	pending			That you can. The pennies at the wall sit at the halvings: 2S−1 , then 2S−1 + 2S−2 ,
-452	15	pending			and so on to 2S − 1. Lift the leftmost. What’s left is the halvings pattern of S − 2
-452	16	pending			pennies, standing on the second penny as if it were the input. Bennett’s moves are
-452	17	pending			reversible, so run that pattern backwards until the second penny stands alone with
-452	18	pending			S − 1 spares, and then play the S − 1 game forward from it: it reaches 2S−1 − 1
-452	19	pending			squares past the new anchor. The anchor moved from 2S−1 to 2S−1 + 2S−2 , so the
-452	20	pending			wall moved by 2S−2 . Do it again and again; every mark moves the anchor the same
-452	21	pending			distance.
-452	22	pending			That you can’t do better. This is the potential method of chapter eleven: give
-452	23	pending			every board a number, and watch what each move does to it. The number here I’ll
-452	24	pending			call the board’s wall number, and you read it off the pennies from the far end back.
-452	25	pending			Take the farthest penny. Your allowance for this part of the game is p pennies.
-452	26	pending			With three allowed and two on the board, there’s one in your fist. When the walk
-452	27	pending			asks what you can do “with three in hand,” count all three. You’ll get to move a
-452	28	pending			penny already on the board if you can lift it legally. Put one question to it: could
-452	29	pending			the pennies behind it, playing on their own with p − 1 pennies and no marks, get
-452	30	pending			a penny back onto the square just left of it? If they could, the penny is loose. It
-452	31	pending			can come off for nothing whenever you want it to, so forget it, and put the same
-452	32	pending			question to the next penny back, still with p in hand. If they couldn’t, the penny is
-452	33	pending			pinned: no free play will ever take it off. Leave it, count it as one penny spent, and
-452	34	pending			go on down the board with p − 1. To answer the question you need to know how far
-452	35	pending			a board gets for free, and the same walk tells you. An empty board with p pennies
-452	36	pending			gets to 2 p − 1, Bennett’s wall. A board with q pinned pennies, the highest on square
-452	37	pending			c, gets to c + 2 p−q − 1: the pennies that aren’t pinned play Bennett’s game from the
-452	38	pending			highest pinned one.
-453	1	pending			I.1 The law of room and marks   453
-453	2	pending			Now the wall number, with all S pennies in hand. If nothing is pinned it’s 2S − 1.
-453	3	pending			If one penny is pinned, on square c, it’s c + 2S−1 − 1, which is exactly how far
-453	4	pending			that board gets for free. If two or more are pinned, the highest on c, it’s 2S − 1 or
-453	5	pending			c + 2S−2 − 1, whichever is larger.
-453	6	pending			Why not just use how far the board gets for free? Because one lift can move that
-453	7	pending			by more than a mark is worth. Put three pennies on 2, 4 and 6. Nothing can move
-453	8	pending			for free, all three are pinned, and the board stops at 6. Lift the penny off 4, one
-453	9	pending			mark, and the two that are left get to 9: three squares for a mark that buys two.
-453	10	pending			The wall number doesn’t make that mistake. It gives the first board 7, not 6, and
-453	11	pending			the second 9.
-453	12	pending			nothing pinned
-453	13	pending			wall number 7
-453	14	pending			0      1      2      3       4      5       6     7       8      9
-453	15	pending			all three pinned,
-453	16	pending			and it stops at 6
-453	17	pending			0      1      2      3       4      5       6     7       8      9        wall number 7
-453	18	pending			one mark
-453	19	pending			only 6 is pinned,
-453	20	pending			and it gets to 9
-453	21	pending			0      1      2      3       4      5       6     7       8      9        wall number 9
-453	22	pending			A pinned penny is drawn with a pin through it. On 4, 6 and 7 nothing is pinned. On 2, 4 and 6 everything
-453	23	pending			is, and the board stops at 6, yet its wall number is 7. Lift the penny off 4 and the wall number is 9: two
-453	24	pending			squares for the mark, not three.
-453	25	pending			Three things are true of the wall number, and they’re all the ceiling needs.
-453	26	pending			One: no penny on a board stands past the board’s wall number.
-453	27	pending			Two: a penny put on beside a neighbour, or taken off beside one, doesn’t change
-453	28	pending			the wall number at all.
-453	29	pending			Three: taking any one penny off, neighbour or no neighbour, raises the wall
-453	30	pending			number by at most 2S−2 .
-453	31	pending			So start with the empty board: its wall number is 2S − 1. Free moves leave it
-453	32	pending			where it is. A lift takes one penny off, so each mark moves it by at most 2S−2 . After
-453	33	pending			M marks it’s at most 2S − 1 + M · 2S−2 , and no penny is past it. With no marks at
-453	34	pending			all that’s Li, Tromp and Vitányi’s theorem again, by another road.
-453	35	pending			That’s the ceiling, as soon as the three things are earned, and earning them is the
-453	36	pending			hardest counting in this chapter. So I’ll take it a step at a time and leave no case out.
-454	1	pending			454   I Working out the strip, the tree and the registers
-454	2	pending			We’ll first check what the number does when one penny moves. Then we can use
-454	3	pending			that check at every tick of a long play.
-454	4	pending			I.2 Why no mark buys more
-454	5	pending			First, be clear about what the walk is. It’s a rule for reading two things off a board:
-454	6	pending			which pennies to call pinned, and a square. I said the square is how far the board
-454	7	pending			gets for free. That’s true, but the ceiling doesn’t lean on its being true. All the ceiling
-454	8	pending			uses is the rule. So for now take the walk as bookkeeping and nothing more, and I’ll
-454	9	pending			show that it tells the truth about free play once the ceiling is up. To keep the two
-454	10	pending			apart, call the square the walk names the board’s reach. It depends on how many
-454	11	pending			pennies you say are in hand, so I’ll say the reach with p.
-454	12	pending			Here’s the rule in one place. Count the pennies on the board and the spares in
-454	13	pending			your palm together. Call that total p. When the walk says you have three in hand,
-454	14	pending			two can already be on the board and only one in your palm. Look at the farthest
-454	15	pending			penny, on square a, and find the reach of the pennies behind it with p − 1 in hand. If
-454	16	pending			that reach is a − 1 or more, the penny is loose: drop it, and walk the pennies behind
-454	17	pending			it with p. If it’s less, the penny is pinned: keep it, and walk the pennies behind it
-454	18	pending			with p − 1. When the walk runs out of pennies, say it pinned q of them, the highest
-454	19	pending			on square c. The reach is c + 2 p−q − 1. If it pinned none, read c as 0, the input, and
-454	20	pending			the reach is 2 p − 1.
-454	21	pending			The rule leans on itself: to walk a board you need the reach of a smaller board
-454	22	pending			with one penny fewer. That’s no trouble, because the smaller board leans on one
-454	23	pending			smaller still, and it ends at the board with no pennies, whose reach is 2 p − 1 and
-454	24	pending			needs no walk. And the same penny can be pinned with few pennies in hand and
-454	25	pending			loose with more. Take one penny on square 2. With one in hand, what’s behind it
-454	26	pending			is an empty board with none in hand, and that board’s reach is 20 − 1, which is 0.
-454	27	pending			That’s short of square 1, so the penny is pinned. It ought to be: your only penny is
-454	28	pending			on 2 and nothing can take it off for free. With two in hand, the reach behind it is
-454	29	pending			21 − 1, which is 1. So it’s loose, and so it ought to be: the spare goes on 1 and the
-454	30	pending			penny on 2 comes off.
-454	31	pending			ONE PENNY IN HAND                                  TWO PENNIES IN HAND
-454	32	pending			the spare
-454	33	pending			0      1      2      3                             0      1      2       3
-454	34	pending			Nothing spare. Behind it the reach is 0,           The spare goes on 1, so behind it the reach is 1,
-454	35	pending			short of square 1. Pinned.                         the square beside it, and it can come off. Loose.
-454	36	pending			The same penny on the same square, pinned with one penny in hand and loose with two. What’s in hand is
-454	37	pending			part of the question.
+451	1	retain	I locates the new strip appendix after the sealed quantum experiment.		APPENDIX I
+451	2	retain	The title promises a strip first, so the first thing the reader needs is a board.		Working out the strip, the tree
+451	3	retain	Registers and trees belong to later arguments in the same appendix.		and the registers
+451	4	revise	“Back to” supplies no playable starting position.	Give the reader a numbered strip, a colored input square and three spare pennies.	Back to the three pennies on the strip on page 301.
+451	5	retain	Room counts pennies while marks count unsupported lifts. Both units need rules beside them.		I.1 The law of room and marks
+451	6	revise	Touching seven was a result from an earlier chapter, but the reader may have forgotten the game.	Demonstrate placing two pennies and lifting the first with left support.	Put three pennies in your palm. With no marks you got to square 7. One mark
+451	7	retain	The target ten is well chosen because it separates distance from a whole-number charge.		bought you two more squares. Suppose the job asks for square 10. The first mark
+451	8	retain	One mark takes the wall to nine. It does not teleport the penny to nine.		takes you to 9. You have to spend the whole second mark even though you only
+451	9	revise	“Half-brackets” won't be clear until there's a real fractional answer to round.	Work the ratio (10-7)/2=1.5 and take the next whole mark.	need one more square. That’s what the brackets in the second line below do. The
+451	10	retain	The forward question asks for the farthest square that can actually be touched.		first line answers how far your money takes you. The second works backward from
+451	11	revise	The inverse question doesn't require cleaning up after visiting the target.	Let the reader leave the board in a mess when the visit is complete.	where you want to go.
+451	12	retain	S is a fixed total inventory whereas M is an allowance spent through a play.		Call the farthest square S pennies can reach with M marks Nmax (S, M ). Then,
+451	13	retain	The reach formula has a separate domain S at least two.		for two or more pennies,
+451	14	retain	The free wall and each paid extension contribute additively to maximum distance.		Nmax (S, M ) = (2S − 1) + M · 2S−2 .
+451	15	revise	A toll “for a whole run” risks confusing visiting with clean return.	Ask for the fewest marks for the first touch of N, including the zero-mark range.	Read it the other way and it’s the toll for a whole run of the game: a chain of N
+451	16	retain	The number N counts links visited, not a budget or a final clean state.		dependent steps, played with S pennies, costs at least
+451	17	retain	The numerator deducts the free portion before charging for the distance past it.		N − (2S − 1 )
+451	18	revise	The raised corners are ceiling brackets, with a separate maximum with zero needed for an exact minimum.	Give the clipped and rounded minimum together.	               
+451	19	revise	The displayed lower bound alone doesn't say that this many marks suffice.	Show that the constructed longer play must first visit the requested square.	M ≥
+451	20	retain	The denominator has units of extra squares per mark for S pennies.		2S −2
+451	21	retain	A mark is incurred on a merging lift while a supported lift costs no mark.		merges, however cleverly it’s scheduled. The half-brackets mean round up to the
+451	22	retain	One penny is insufficient to keep support at 1 while occupying 2.		next whole number. One penny is the exception: it reaches square 1 and no mark
+451	23	retain	Removing the penny from 1 has its permanent input support and never extends reach.		helps it, because taking a penny off square 1 is never a merge.
+451	24	retain	The centered folio is clear on the appendix opening.		451
+452	1	retain	The left header names all three subjects while the picture addresses only the strip.		452   I Working out the strip, the tree and the registers
+452	2	retain	The top rail charges one mark per extra square once its free wall is reached.		a mark for every square
+452	3	revise	“TWO” by itself doesn't identify the resource.	Name two pennies on that rail as on the other two.	TWO
+452	4	retain	On the middle rail one stroke represents a two-square change of limit.		two squares a mark
+452	5	retain	Three pennies selects the rail that contains the worked 7, 9, 11 example.		THREE PENNIES
+452	6	revise	The red labels run 9 through 27 in increments of two. Their original guides land at square edges.	Align the wall, red endpoints and their numbers with square centers.	9        11   13    15     17     19     21     23     25     27
+452	7	retain	The lowest rail pays four squares per mark past fifteen.		four squares a mark
+452	8	retain	Four pennies labels that lowest rail, not the number of marks required.		FOUR PENNIES
+452	9	retain	The three red numbers are the first three paid endpoints after square fifteen.		19            23            27
+452	10	retain	The bottom strip lists the fixed input and every numbered square used on the rails.		0 1 2 3 4 5 6 7 8 9 10 11 12 13 14 15 16 17 18 19 20 21 22 23 24 25 26 27
+452	11	revise	A reader should be able to trace a dashed guide to a particular numbered square.	Give an instruction starting from the free end of the middle rail.	The law, drawn. With no marks two, three and four pennies stop at 3, 7 and 15. Past that every mark is
+452	12	retain	The colored arcs count marks and the horizontal positions count reached squares.		worth one square to two pennies, two squares to three, and four squares to four.
+452	13	revise	“Both halves” could refer to the two prices just discussed.	Separate a play reaching the limit from a bound on all plays.	Both halves are found, not chosen, and here is each.
+452	14	revise	The powers naming the halvings come before the reader has made the three-penny position.	Build 4,6,7 by legal moves and then generalize.	That you can. The pennies at the wall sit at the halvings: 2S−1 , then 2S−1 + 2S−2 ,
+452	15	retain	The rounding proof needs an actual translated endpoint after a marked lift.		and so on to 2S − 1. Lift the leftmost. What’s left is the halvings pattern of S − 2
+452	16	retain	The second penny becomes a temporary anchor, not a newly free input.		pennies, standing on the second penny as if it were the input. Bennett’s moves are
+452	17	revise	The reversible construction used to clear the suffix must be grounded somewhere.	Build the free halving pattern recursively before running its suffix backward.	reversible, so run that pattern backwards until the second penny stands alone with
+452	18	retain	After clearing the suffix all S-1 other pennies are free to use from the new anchor.		S − 1 spares, and then play the S − 1 game forward from it: it reaches 2S−1 − 1
+452	19	retain	The two neighboring anchors differ by the second gap in the halving pattern.		squares past the new anchor. The anchor moved from 2S−1 to 2S−1 + 2S−2 , so the
+452	20	retain	The board after the construction has the right shape for the next mark.		wall moved by 2S−2 . Do it again and again; every mark moves the anchor the same
+452	21	revise	The claim about repeating requires a configuration, not just an attained distance.	Show the actual board 6,8,9 translated from 4,6,7.	distance.
+452	22	retain	A bound on every possible strategy needs a different argument from an example that reaches far.		That you can’t do better. This is the potential method of chapter eleven: give
+452	23	retain	Every board receives a number that can be tracked through each permitted move.		every board a number, and watch what each move does to it. The number here I’ll
+452	24	revise	Naming the wall number is easier once a board shows why free reach isn't enough.	Try the apparently three-square gain first.	call the board’s wall number, and you read it off the pennies from the far end back.
+452	25	retain	An allowance is the total number the test may work with.		Take the farthest penny. Your allowance for this part of the game is p pennies.
+452	26	retain	Three allowed with two on board leaves precisely one spare to place.		With three allowed and two on the board, there’s one in your fist. When the walk
+452	27	revise	“In hand” repeatedly reads as physical coins in a palm.	Say which allowance includes placed pennies and which single spot is reserved.	asks what you can do “with three in hand,” count all three. You’ll get to move a
+452	28	retain	A penny may be released later without its support being present now.		penny already on the board if you can lift it legally. Put one question to it: could
+452	29	retain	Only the lower board and the p-1 allowance participate in the support test.		the pennies behind it, playing on their own with p − 1 pennies and no marks, get
+452	30	retain	The required square is immediately left of the penny being tested.		a penny back onto the square just left of it? If they could, the penny is loose. It
+452	31	revise	“Whenever you want it” ignores moves needed to put that support in place.	Allow explicitly for rearranging pennies before a free lift.	can come off for nothing whenever you want it to, so forget it, and put the same
+452	32	revise	Forgetting a loose penny is part of a calculation, distinct from actually taking it off.	Drop it from the written count and restore the allowance.	question to the next penny back, still with p in hand. If they couldn’t, the penny is
+452	33	retain	A pin spends one slot in the remaining count below it.		pinned: no free play will ever take it off. Leave it, count it as one penny spent, and
+452	34	revise	Free reach of the lower board is itself to be justified, or the ceiling risks circular reasoning.	Make the shorter-board rule independent of its later free-play interpretation.	go on down the board with p − 1. To answer the question you need to know how far
+452	35	retain	An empty board already has a specified free reach as the base of the walk.		a board gets for free, and the same walk tells you. An empty board with p pennies
+452	36	retain	The number of pinned pennies and the highest such square are sufficient for the reach formula.		gets to 2 p − 1, Bennett’s wall. A board with q pinned pennies, the highest on square
+452	37	retain	Free play of p-q available pennies is based at c.		c, gets to c + 2 p−q − 1: the pennies that aren’t pinned play Bennett’s game from the
+452	38	retain	The highest pinned penny is held in its place throughout the free extension.		highest pinned one.
+453	1	retain	The H-to-I change is complete; the right running head identifies the marks law.		I.1 The law of room and marks   453
+453	2	retain	No pinned penny means the same wall as the empty board with S pennies.		Now the wall number, with all S pennies in hand. If nothing is pinned it’s 2S − 1.
+453	3	retain	One pin at c leaves S-1 other pennies to extend from that square.		If one penny is pinned, on square c, it’s c + 2S−1 − 1, which is exactly how far
+453	4	retain	At least two pinned uses a different expression from the free reach.		that board gets for free. If two or more are pinned, the highest on c, it’s 2S − 1 or
+453	5	retain	“Whichever is larger” compares the two possible wall allowances, not two possible boards.		c + 2S−2 − 1, whichever is larger.
+453	6	retain	The wall number exists because free reach can jump too much on a single paid move.		Why not just use how far the board gets for free? Because one lift can move that
+453	7	retain	With all three coins on separated 2,4,6 there's neither a spare for placement nor left support for a free lift.		by more than a mark is worth. Put three pennies on 2, 4 and 6. Nothing can move
+453	8	retain	Lifting the middle 4 spends precisely one mark and releases an actual spare.		for free, all three are pinned, and the board stops at 6. Lift the penny off 4, one
+453	9	revise	How 2 and 6 get to 9 is the reader's likely sticking point.	Put the spare on 1, clear 2 and 1, then play two spares from 6 to 9.	mark, and the two that are left get to 9: three squares for a mark that buys two.
+453	10	retain	The initial wall value 7 provides one square of slack over the current farthest 6.		The wall number doesn’t make that mistake. It gives the first board 7, not 6, and
+453	11	revise	The final value 9 follows from the lone pin at 6.	Test 2 and 6 separately before substituting c into the one-pin rule.	the second 9.
+453	12	retain	The unpinned pattern in the top picture is the endpoint of the free constructive run.		nothing pinned
+453	13	retain	The flag at 7 above 4,6,7 agrees with the no-pin wall.		wall number 7
+453	14	retain	The upper ruler labels the first strip through 9 and keeps the input at zero.		0      1      2      3       4      5       6     7       8      9
+453	15	retain	The middle row shows three red pins through the pennies.		all three pinned,
+453	16	retain	“Stops at 6” describes the free future of the middle row, not the flag value.		and it stops at 6
+453	17	retain	The second ruler's flag at 7 is separate from the occupied square 6.		0      1      2      3       4      5       6     7       8      9        wall number 7
+453	18	retain	The one-mark slash corresponds to removing the penny on 4.		one mark
+453	19	retain	Only the penny on 6 has a pin in the bottom row.		only 6 is pinned,
+453	20	retain	Reaching 9 requires further free placements, so 9 needn't already be occupied.		and it gets to 9
+453	21	retain	The lower rail's flag at 9 displays the wall number after paying for the lift.		0      1      2      3       4      5       6     7       8      9        wall number 9
+453	22	retain	The caption's pin convention agrees with the red centers in the middle and lower panels.		A pinned penny is drawn with a pin through it. On 4, 6 and 7 nothing is pinned. On 2, 4 and 6 everything
+453	23	retain	The board that stops at six can carry a bound of seven without contradiction.		is, and the board stops at 6, yet its wall number is 7. Lift the penny off 4 and the wall number is 9: two
+453	24	retain	Two squares is the change in wall number, while three is the change in free reach in this example.		squares for the mark, not three.
+453	25	retain	The ceiling is conditional until all three board facts are proved.		Three things are true of the wall number, and they’re all the ceiling needs.
+453	26	retain	The first fact bounds each individual occupied position.		One: no penny on a board stands past the board’s wall number.
+453	27	revise	“Beside a neighbour” could allow using support on the right.	Specify the immediate left support for both free moves.	Two: a penny put on beside a neighbour, or taken off beside one, doesn’t change
+453	28	retain	The second fact is exact invariance, permitting any number of free moves between marks.		the wall number at all.
+453	29	retain	A paid removal can raise the number by at most a fixed amount; it need not raise it.		Three: taking any one penny off, neighbour or no neighbour, raises the wall
+453	30	retain	The increment bound is two to the power S minus two, not two to S minus two squares.		number by at most 2S−2 .
+453	31	retain	Start at the empty strip so the wall value is known exactly.		So start with the empty board: its wall number is 2S − 1. Free moves leave it
+453	32	retain	Each used mark contributes at most the allowed increment.		where it is. A lift takes one penny off, so each mark moves it by at most 2S−2 . After
+453	33	retain	Any play with at most M marks stays at or below the resulting ceiling throughout.		M marks it’s at most 2S − 1 + M · 2S−2 , and no penny is past it. With no marks at
+453	34	retain	Ming Li, John Tromp and Paul Vitányi should be credited for the free-wall result where it is used.		all that’s Li, Tromp and Vitányi’s theorem again, by another road.
+453	35	retain	The argument honestly defers the proof of the three structural facts.		That’s the ceiling, as soon as the three things are earned, and earning them is the
+453	36	retain	The coming move-by-move proof has a concrete job beyond counting the example.		hardest counting in this chapter. So I’ll take it a step at a time and leave no case out.
+454	1	retain	The left folio sits above the transition from the bound's three requirements to the walk that proves them.		454   I Working out the strip, the tree and the registers
+454	2	retain	Checking one move is how the bound extends along an arbitrarily long schedule.		We’ll first check what the number does when one penny moves. Then we can use
+454	3	retain	Every tick can be checked against the same numerical rule.		that check at every tick of a long play.
+454	4	retain	I.2 explicitly asks why no paid move gives a better overall result.		I.2 Why no mark buys more
+454	5	retain	The walk reports a set of pins and a named square number.		First, be clear about what the walk is. It’s a rule for reading two things off a board:
+454	6	retain	Which pennies can actually move for free is a theorem about that rule, not its definition.		which pennies to call pinned, and a square. I said the square is how far the board
+454	7	retain	The ceiling can rely directly on the arithmetic of the walk before physical interpretation is proved.		gets for free. That’s true, but the ceiling doesn’t lean on its being true. All the ceiling
+454	8	revise	Bookkeeping is easier to separate from physical moves if the reader has a different place for it.	Give the learner a scrap for calculating the shorter lists.	uses is the rule. So for now take the walk as bookkeeping and nothing more, and I’ll
+454	9	retain	The physical free-play interpretation will be checked later, so the proof needn't assume its conclusion.		show that it tells the truth about free play once the ceiling is up. To keep the two
+454	10	retain	Reach is defined relative to an allowance, not just a set of positions.		apart, call the square the walk names the board’s reach. It depends on how many
+454	11	retain	Keep p with the particular board whose reach is currently being calculated.		pennies you say are in hand, so I’ll say the reach with p.
+454	12	retain	The spare pennies and the pieces on the board both count toward the allowance.		Here’s the rule in one place. Count the pennies on the board and the spares in
+454	13	revise	Saying coins are “in hand” contradicts a picture with some of them already placed.	Head the scrap with the occupied list and its total allowance.	your palm together. Call that total p. When the walk says you have three in hand,
+454	14	retain	Only the highest currently considered occupied square gets circled for this test.		two can already be on the board and only one in your palm. Look at the farthest
+454	15	retain	Holding a fixed leaves p-1 slots for testing the lower board's reach.		penny, on square a, and find the reach of the pennies behind it with p − 1 in hand. If
+454	16	retain	If the test succeeds, the subsequent lower-board count is a different calculation with allowance p.		that reach is a − 1 or more, the penny is loose: drop it, and walk the pennies behind
+454	17	retain	A failed support test uses the same smaller allowance to determine the remaining pins.		it with p. If it’s less, the penny is pinned: keep it, and walk the pennies behind it
+454	18	retain	The highest pinned square and the number of pins determine the reported reach.		with p − 1. When the walk runs out of pennies, say it pinned q of them, the highest
+454	19	revise	The formula's p must be the allowance at entry, or pins could be deducted twice.	Tell the reader to use the p written at the start of the current line.	on square c. The reach is c + 2 p−q − 1. If it pinned none, read c as 0, the input, and
+454	20	retain	With no pins the convention c=0 recovers the empty-board reach.		the reach is 2 p − 1.
+454	21	retain	The recursion decreases the number of occupied squares on every new test.		The rule leans on itself: to walk a board you need the reach of a smaller board
+454	22	revise	Some recursive calls restore a penny of allowance; they still use a shorter occupied list.	Identify list length as the quantity proving termination.	with one penny fewer. That’s no trouble, because the smaller board leans on one
+454	23	retain	An empty board has reach two to p minus one, even with no spare.		smaller still, and it ends at the board with no pennies, whose reach is 2 p − 1 and
+454	24	retain	Pinned or loose can change with the resource allowance at the same position.		needs no walk. And the same penny can be pinned with few pennies in hand and
+454	25	retain	Square 2 as the only occupied site lets the reader test both allowances.		loose with more. Take one penny on square 2. With one in hand, what’s behind it
+454	26	retain	Holding the sole penny leaves no coin to help on square 1.		is an empty board with none in hand, and that board’s reach is 20 − 1, which is 0.
+454	27	retain	A zero reach falls short of the target support by exactly one square.		That’s short of square 1, so the penny is pinned. It ought to be: your only penny is
+454	28	retain	With another penny the original one can remain still during the support experiment.		on 2 and nothing can take it off for free. With two in hand, the reach behind it is
+454	29	retain	The empty lower board can now place the single spare on square 1.		21 − 1, which is 1. So it’s loose, and so it ought to be: the spare goes on 1 and the
+454	30	retain	The actual free lift on 2 validates the loose outcome in this tiny case.		penny on 2 comes off.
+454	31	revise	“IN HAND” appears over pictures where the penny is already on 2.	Label the one- and two-penny totals as “altogether.”	ONE PENNY IN HAND                                  TWO PENNIES IN HAND
+454	32	retain	The curved arrow carries only the actual spare into the right-hand board.		the spare
+454	33	retain	Both rulers put the original penny on square 2, with input at zero.		0      1      2      3                             0      1      2       3
+454	34	retain	The left caption has no spare; the right one has support at 1 available.		Nothing spare. Behind it the reach is 0,           The spare goes on 1, so behind it the reach is 1,
+454	35	revise	“It can come off” follows two possible antecedents.	Name the penny on 2 as the piece that can be lifted.	short of square 1. Pinned.                         the square beside it, and it can come off. Loose.
+454	36	retain	The comparison holds the penny on 2 fixed and varies the supply.		The same penny on the same square, pinned with one penny in hand and loose with two. What’s in hand is
+454	37	revise	What changes the answer is the available spare, not its location in a hand.	End the caption by tracing the spare's placement and the consequent free lift.	part of the question.
 455	1	pending			I.2 Why no mark buys more   455
 455	2	pending			Do one with some size to it, the three-penny wall, 4, 6 and 7, with three in hand.
 455	3	pending			The penny on 7 wants the reach of 4 and 6 with two in hand. For that, the penny on

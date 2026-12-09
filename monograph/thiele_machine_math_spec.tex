@@ -3836,7 +3836,8 @@ For $S\ge2$ and $M\ge0$,
 N_{\max}(S,M)\;=\;2^S-1+M\cdot 2^{S-2},
 \]
 and $N_{\max}(1,M)=1$. Hence a play with $S\ge2$ pennies that reaches $N$ has at least
-$\lceil (N-2^S+1)/2^{S-2}\rceil$ marks.
+$\lceil (N-2^S+1)/2^{S-2}\rceil$ marks. The exact minimum for the first visit to any target $N\ge1$ is
+$\max(0,\lceil (N-2^S+1)/2^{S-2}\rceil)$.
 \end{theorem}
 
 \begin{proof}
@@ -3870,6 +3871,10 @@ pennies, and an unplacement is undone by such a placement, so by Lemma~\ref{spec
 $W_S$. A merge takes one penny off, so by Lemma~\ref{spec:pin-merge} it raises $W_S$ by at most $2^{S-2}$.
 Hence $W_S(C_t)\le 2^S-1+M\cdot2^{S-2}$ for every $t$, and by Lemmas~\ref{spec:pin-grow}
 and~\ref{spec:pin-basic}(iv) every $x\in C_t$ has $x\le\varphi_S(C_t)\le W_S(C_t)$.
+For a first visit to $N$, no negative budget is allowed. The smallest nonnegative integer $M$ for which the
+upper bound reaches $N$ is the stated maximum with zero. The constructed play at that budget reaches
+at least $N$. It must visit $N$: every first placement beyond $N$ requires the square immediately before
+it to have already been occupied. Stopping at the first visit attains the minimum.
 \end{proof}
 
 \argued{sec:toll-time-space}

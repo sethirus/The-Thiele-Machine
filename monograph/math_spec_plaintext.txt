@@ -4786,7 +4786,8 @@ Theorem 25.7 (The wall with marks). [shown] For S ≥ 2 and M ≥ 0,
                                 Nmax (S, M ) = 2S − 1 + M · 2S−2 ,
 
 and Nmax (1, M ) = 1. Hence a play with S ≥ 2 pennies that reaches N has at least ⌈(N − 2S +
-1)/2S−2 ⌉ marks.
+1)/2S−2 ⌉ marks. The exact minimum for the first visit to any target N ≥ 1 is max(0, ⌈(N −
+2S + 1)/2S−2 ⌉).
 
 Proof. One penny. Square 2 needs square 1 held and a free penny. With one penny unplacing
 square 1 is never a merge, so square 1 is the wall whatever M is.
@@ -4815,7 +4816,12 @@ The ceiling. Let ∅ = C0 , . . . , CT be a play with M marks. The empty board h
 A placement adds a square k with k − to a configuration with fewer than S pennies, and an
 unplacement is undone by such a placement, so by Lemma 25.5 neither changes WS . A merge takes
 one penny off, so by Lemma 25.6 it raises WS by at most 2S−2 . Hence WS (Ct ) ≤ 2S −1+M ·2S−2
-for every t, and by Lemmas 25.4 and 25.3(iv) every x ∈ Ct has x ≤ φS (Ct ) ≤ WS (Ct ).
+for every t, and by Lemmas 25.4 and 25.3(iv) every x ∈ Ct has x ≤ φS (Ct ) ≤ WS (Ct ). For a
+first visit to N , no negative budget is allowed. The smallest nonnegative integer M for which
+the upper bound reaches N is the stated maximum with zero. The constructed play at that
+budget reaches at least N . It must visit N : every first placement beyond N requires the square
+immediately before it to have already been occupied. Stopping at the first visit attains the
+minimum.
 
 Argued in Chapter 22 of the book.
 
@@ -4839,15 +4845,15 @@ pennies play the ladder L(p − q, max P ) of Theorem 25.7, or L(p, 0) if P = �
 its end. So the lower half of (iv) follows from (ii) for the same C and p.
 Now (ii). Let a = max C and C ′ = C \ {a}. If a is pinned, then φp−1 (C ′ ) < a − 1, so by the
 upper half of (iv) a free play from C ′ with p − 1 pennies never holds a − 1 or any square above
-it. The play from C ′ to pinp−1 (C ′ ) given by induction is therefore a free play from C with a
+
+
+                                                    87
+it. The play from C ′ to pinp−1 (C ′ ) given by induction is therefore a free play from C with a
 left where it is, and it ends on pinp−1 (C ′ ) ∪ {a} = pinp (C). If a is loose, then a − 1 ≤ φp−1 (C ′ ).
 If a − 1 is 0 or belongs to C ′ , unplace a. Otherwise, by induction some free play from C ′ with
 p − 1 pennies holds φp−1 (C ′ ) ≥ a − 1; a square is placed only beside a held square, so the play
 holds a − 1 at some moment before it holds anything larger. Run it to that moment with a in
-
-
-                                                    87
-place, unplace a, and run it backwards: this is a free play from C to C ′ with p pennies. The
+place, unplace a, and run it backwards: this is a free play from C to C ′ with p pennies. The
 induction hypothesis for C ′ with p pennies then leads to pinp (C ′ ) = pinp (C).
 (iii) By (ii) and reversibility each configuration is joined to its pinned set, and by (i) no free play
 changes it.
@@ -4892,15 +4898,15 @@ sequence of moves of the machine. Write L(k, b) for the ladder of Theorem 25.7: 
 on b, or the input if b = 0, with k free registers and nothing held beyond b, it leaves pennies on
 b + 2k−1 , b + 2k−1 + 2k−2 , . . . , b + 2k − 1 by places and unplaces, and so can be run backward.
 Play L(S, 0): pennies stand on a1 = 2S−1 , a2 = 2S−1 + 2S−2 , and so on up to 2S − 1. Add
-h(h2S −1 ) into the register holding ha1 , which now holds ha1 ⊕ h2S . The pennies above a2 are
+
+
+                                                     88
+h(h2S −1 ) into the register holding ha1 , which now holds ha1 ⊕ h2S . The pennies above a2 are
 those of L(S − 2, a2 ); run it backward, which uses only a2 and the squares above it. Erase the
 register holding ha2 : one erasure, and S − 1 registers are zero. Play L(S − 1, 0), which puts a
 penny on 2S−1 − 1 = a1 − 1; add h(ha1 −1 ) into the mixed register, which now holds h2S ; run
 L(S − 1, 0) backward. One register holds h2S and the others are zero. Play L(S − 1, 2S ): its last
-
-
-                                                     88
-penny is on 2S + 2S−1 − 1, which is N for M = 1. The pennies now stand on an anchor c = 2S
+penny is on 2S + 2S−1 − 1, which is N for M = 1. The pennies now stand on an anchor c = 2S
 and on c + 2S−2 , . . . , c + 2S−1 − 1. For each further erasure, run L(S − 2, c + 2S−2 ) backward,
 erase the register holding hc , and play L(S − 1, c + 2S−2 ); the anchor and the last penny each
 move 2S−2 further.
@@ -4909,9 +4915,7 @@ Definition 25.13 (The mixing game). [chosen] Fix S ≥ 1 and n. A board is a sub
 of dimension at most S: the span of what S registers hold, with ek standing for hk . Answer k
 is whole on V when ek ∈ V , absent when every vector of V has kth coordinate 0, and mixed
 otherwise. A query at k replaces a board V by a board V ′ with
-
                   V + ⟨ek ⟩ = V ′ + ⟨ek ⟩     and, when k ≥ 2,        ek−1 ∈ V ∩ V ′ .
-
 A mark replaces V by a hyperplane of V . A play is a finite sequence of queries and marks from
 the zero board.
 
@@ -4928,7 +4932,6 @@ the machine’s moves in which h is applied only to x0 or to a register that hol
 is a play of the mixing game, with as many marks as it has erasures or fewer, and a register
 holding hk alone makes k whole. The strip game of Definition 25.1 is the mixing game on boards
 spanned by unit vectors.
-
 Theorem 25.14 (With nothing erased, mixing reaches no further). [shown] Let V be a board
 reached by a play of the mixing game with no marks. Then there is a set B ⊆ {1, . . . , n} with
 |B| = dim V such that the projection of V onto the coordinates in B is one to one and B is a
@@ -4936,7 +4939,6 @@ configuration the strip game reaches with S pennies by places and unplaces alone
 whole on V belongs to B. Hence:
 
   (i) an answer whole on V is at most 2S − 1;
-
  (ii) if V is spanned by unit vectors, then V = ⟨ek : k ∈ B⟩, a configuration of the strip game
       reached without a merge.
 
@@ -4950,12 +4952,12 @@ mixed, since ec projects to zero on P ; and every other square is absent. So eve
 is a penny. Say the gate at k is open when k = 1 or k − 1 is a whole penny. There are three
 moves on tables, each needing the gate at k open:
 
-   • place k, when k is absent and |P | < S: k becomes a penny with rk = ek ;
+                                                   89
+   • place k, when k is absent and |P | < S: k becomes a penny with rk = ek ;
 
    • remove k, when k is a whole penny: it and its register are dropped;
 
-                                                   89
-   • join (k, A), when k is absent, ∅ ̸= A ⊆ P and k − 1 ∈
+   • join (k, A), when k is absent, ∅ ̸= A ⊆ P and k − 1 ∈
                                                          / A: ek is added to rp for each p ∈ A,
      so k becomes a ghost with support A.
 
@@ -4991,7 +4993,9 @@ These have the right coordinates on the new pennies, because (rk )b = 1, and the
 board with its kth coordinate cleared, because (rp )k = 0 for p ̸= k. So the turn of T is a table
 with board V ′ . Let Π−                                     − −1
                        1 be Π1 with its joins struck out, (Π1 )   the same moves in reverse order
-with each place made a remove and each remove a place, and Π∗1 the sequence Π1 with each join
+with each place made a remove and each remove a place, and Π1 the sequence Π1 with each join
+                                                                 ∗
+
 (c, Ac ) in which k ∈ Ac replaced by the join (c, (Ac △ A) ∪ {b}). The claim is that
 
                              Π0 · Π−                − −1
@@ -5000,19 +5004,19 @@ with each place made a remove and each remove a place, and Π∗1 the sequence �
 is a legal sequence from the empty table to the turn of T .
 After Π0 the square k is a penny, since k ∈ A, and whole, since b was the first ghost with k in
 its support. By (a) and (b), Π1 has no move at k or k + 1, and never removes a penny of A.
-The moves of Π− 1 are legal after Π0 : each found its gate penny whole and its own square absent
+The moves of Π−1 are legal after Π0 : each found its gate penny whole and its own square absent
 or whole on a table with more ghosts than it meets now. They end on the pennies P with the
 ghosts of Π0 only, so k is whole; and the gate at k is open, because ek−1 ∈ V makes k − 1 a
-whole penny of T , in no support at all. So remove k is legal. The moves of (Π−     1)
-                                                                                       −1 are legal
+whole penny of T , in no support at all. So remove k is legal. The moves of (Π−  1)
+                                                                                    −1 are legal
 
 because each undoes a place or a remove at a square other than k and k + 1, between the same
-two tables with the penny k taken away. That returns the table Π0 reached, less the penny k.
-There the gate at b is open, since it was open when b joined and the gate penny b − 1 is not k,
-which lies in A; b is absent; and a penny is missing. So place b is legal, and the table it gives is
 
                                                  90
-the turn of the table that Π0 · join(b, A) reached: in that table rk = ek + eb and the registers of
+two tables with the penny k taken away. That returns the table Π0 reached, less the penny k.
+There the gate at b is open, since it was open when b joined and the gate penny b − 1 is not k,
+which lies in A; b is absent; and a penny is missing. So place b is legal, and the table it gives is
+the turn of the table that Π0 · join(b, A) reached: in that table rk = ek + eb and the registers of
 A carry eb , so its turn has rb′ = eb and the other registers as Π0 left them.
 Last, let T1 → T2 be a move of Π1 . Then the corresponding move of Π∗1 leads from the turn of
 T1 to the turn of T2 . A gate penny or a removed penny q of the move is whole on T1 , so q ̸= k,
@@ -5061,13 +5065,15 @@ paper. Put a 1 in a column when that answer is present and a 0 when it is absent
 Cover the third column. Can you still tell which rows were used? The first column tells you
 whether the first row was picked and the second tells you about the second row. Try to make 3
 alone. You’d have to leave out both rows to get zeros in the first two columns, and that gives
-you zero in the third as well. That’s the job of a penny in this table. Each penny names just
+
+
+
+                                                 91
+you zero in the third as well. That’s the job of a penny in this table. Each penny names just
 one row, however much else that row carries.
 There are two things to earn. Reading the table must tell you everything the registers can make.
 And you must be able to put its pennies there from an empty strip by legal moves. Let P be
-
-                                                 91
-the distinct penny coordinates. Give each p ∈ P a binary row rp whose coordinate at j ∈ P is
+the distinct penny coordinates. Give each p ∈ P a binary row rp whose coordinate at j ∈ P is
 one exactly when j = p. Which answers can you make from the rows you have? Pick any rows,
 including none. In each column put a one if you picked an odd number of ones there, a zero if
 you picked an even number. That’s addition by exclusive-or. The set of all rows you can make
@@ -5116,13 +5122,13 @@ We prove by induction on the number of queries that these three kinds of move su
 table for the final board. Write V and V ′ for the spans just before and just after a query at k, and
 write C for clearing bit k. The spaces agree after adjoining ek to each, so C(V ) = C(V ′ ). The
 predecessor required by the query is whole on both sides and survives clearing. First construct a
-history ending on C(V ). If k is absent from the pennies, omit the join at k wherever it occurred.
+
+                                                 92
+history ending on C(V ). If k is absent from the pennies, omit the join at k wherever it occurred.
 This clears exactly that coordinate. If k is a whole penny, remove it.
 Otherwise k is a penny carrying a ghost. Let b be its first such ghost, with support A containing
 k. Write the original history as a prefix, this join, and a suffix. Immediately before the join, k is
-
-                                                 92
-whole. After it, every member of A stays down and k stays mixed. The suffix therefore never
+whole. After it, every member of A stays down and k stays mixed. The suffix therefore never
 changes penny k or uses it to open a gate. Replay the suffix from the prefix board with its joins
 omitted, including the join at b. This reaches the original final pennies with the prefix ghosts
 alone. Now the gate at k is open, since it was open on the final board. Remove k. Reverse the
@@ -5168,14 +5174,12 @@ N − H ≤ M 2S − 1 by induction.
 Definition 25.17 (The walk of a board). [chosen] From here through Theorem 25.27 a square is
 a coordinate, a space is a subspace of F2n , supp X is the set of squares that are nonzero on some
 vector of a space X, and top X is the largest of them, with top 0 = 0. For a set T of positive
-integers πT is the linear map that clears the coordinates in T ; πa , π>c and π≥c stand for πT
-with T = {a}, {c + 1, c + 2, . . . } and {c, c + 1, . . . }.
-
-
 
 
                                                   93
-Let P be a space and p ≥ dim P a budget. Put f = p − dim P , A(P ) = {j : ej ∈ P },
+integers πT is the linear map that clears the coordinates in T ; πa , π>c and π≥c stand for πT
+with T = {a}, {c + 1, c + 2, . . . } and {c, c + 1, . . . }.
+Let P be a space and p ≥ dim P a budget. Put f = p − dim P , A(P ) = {j : ej ∈ P },
 
   Rp (P ) = {1, . . . , 2f } ∪             {j + 1, . . . , j + 2f },       φp (P ) = max A(P ) ∪ {0} + 2f − 1.
                                    [                                                                  
@@ -5187,7 +5191,7 @@ on top X. Put frp (0) = 0. Otherwise let a = top X, X ◦ = {v ∈ X : va = 0}, 
 and R′ = Rp−1 (P ′ ). If φp−1 (P ′ ) ≥ a − 1 the square a is loose in X and frp (X) = frp (πa X).
 Otherwise a is pinned in X and
 
-                           frp (X) = P ′ + ⟨πR′ (w)⟩                   for any w ∈ X \ X ◦ ,
+                              frp (X) = P ′ + ⟨πR′ (w)⟩                for any w ∈ X \ X ◦ ,
 
 and a is pure if ea ∈ frp (X). Write dp (X), fp (X), Ap (X), Rp (X) and φp (X) for dim P , p−dim P ,
 A(P ), Rp (P ) and φp (P ) with P = frp (X). The number φp (X) is the reach of X and Rp (X) is
@@ -5204,8 +5208,11 @@ the vectors of frp (X) with ath coordinate 0 are those of P ′ , the number f =
 fp−1 (X ◦ ), and A(P ′ ) ⊆ Ap (X) ⊆ A(P ′ ) ∪ {a}. Hence, in the pinned case,
 
             Rp (X) = R′ ,                                     φp (X) = φp−1 (X ◦ )      if a is not pure,
+                          ′
                                                                                                                  (‡)
-            Rp (X) = R′ ∪ {a + 1, . . . , a + 2f }, φp (X) = a + 2f − 1 if a is pure.
+            Rp (X) = R ∪ {a + 1, . . . , a + 2 }, φp (X) = a + 2 − 1 if a is pure.
+                                                        f                        f
+
 
 In the loose case Rp (X) = Rp (πa X) and φp (X) = φp (πa X). From the formulas, no element of
 Rp (X) exceeds φp (X) + 1, and Rp (X) contains every square s with max(Ap (X) ∪ {0}) < s ≤
@@ -5231,9 +5238,6 @@ dim U ≤ p, and let z be a vector with dim(U + ⟨z⟩) ≤ p + 1.
                                         ̸ 0 let c = top P . Then frp (π>s X) = P for every s ≥ c,
      the space π>c X has top c, the square c is pinned in it, and frp−1 (π>c X)◦ = {v ∈ P : vc =
      0}.
-
-
-
 
                                                              94
 Proof. (v) is the definition read from the top. Clearing a square a removes a from the support
