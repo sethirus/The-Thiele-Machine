@@ -4223,6 +4223,16 @@ $\max(A_p(X)\cup\{0\})<s\le\varphi_p(X)+1$. On the board spanned by the $e_k$ wi
 the strip game the walk is Definition~\ref{spec:pinned}: every pinned square is pure, the frozen part is
 spanned by the pinned pennies and the reach is the free reach.
 
+For a pinned choice that really can be made two ways, take $p=2$ and
+$X=\langle e_4,e_8\rangle$. At $a=8$ the lower space $\langle e_4\rangle$ has one place,
+reach $4$ and free set $\{1,5\}$. Both $w=e_8$ and $w=e_4+e_8$ survive that lower cover
+unchanged. Together with $e_4$ either generates exactly the same frozen space $X$. The full
+free set is $\{1,5,9\}$. Raising the budget to three with a blank row gives free set
+$\{1,2,5,6,9,10\}$. Giving the third row $e_2$ instead yields three pinned pure squares
+and free set $\{1,3,5,9\}$. Each enlarged free set contains the original; the two enlarged
+sets differ. Here $2$ was outside the original free set, as required for a difference
+under clause (iii) below.
+
 \begin{lemma}[Reading the walk]\label{spec:mix-read} \kind{shown}
 Let $X$ and $U$ be spaces with $\dim X\le p$ and $\dim U\le p$, and let $z$ be a vector with
 $\dim(U+\langle z\rangle)\le p+1$.

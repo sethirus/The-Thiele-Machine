@@ -15697,130 +15697,130 @@ page	line	decision	reading	revision	original
 469	23	revise	The rough quarter million are qualifying samples rather than all generated wipes.	Give separate qualifying counts for the three stocks.	and up to four. And it tried the two counts on a quarter of a million made-up marks
 469	24	revise	The far-anchor hypothesis has two strict comparisons.	Name both thresholds used to select wipes.	that leave an anchor past 5u and past everything frozen before the mark, with three,
 469	25	revise	“Nothing failed” needs an object and a denominator.	Report exactly which comparisons the samples survived.	four and five registers. Nothing failed.
-469	26	pending			What’s left is to earn the walk’s three things for a machine. It goes the way it
-469	27	pending			went for pennies, a square at a time from the far end, and I’ll leave no case out here
-469	28	pending			either.
-469	29	pending			First the rule, said exactly. A board is everything its registers can be added up to
-469	30	pending			make. Call each of those a thing on the board, and say the board needs d registers
-469	31	pending			when d is the fewest things that all the rest can be added up from. You have p in
-469	32	pending			hand, d or more. A blank board freezes nothing. Otherwise take the farthest square
-469	33	pending			the board touches, a. The things that don’t touch a are a board too, the board behind
-469	34	pending			a. It needs one register fewer, and the whole board is the board behind and one
-469	35	pending			thing more. Any thing that touches a will do for the one thing more, because two
-469	36	pending			things that touch a add up to one that doesn’t. Walk the board behind with p − 1
-469	37	pending			in hand. If its reach is a − 1 or more, a is loose: strike a out of every thing on the
-469	38	pending			board and walk what that leaves, with p. If its reach is less, a is pinned: take a thing
-469	39	pending			that touches a, strike out of it every answer on a free square of the board behind,
-469	40	pending			and keep it. The board’s frozen part is then what’s frozen behind and the kept thing,
-469	41	pending			and all that can be added up from them.
-470	1	pending			470   I Working out the strip, the tree and the registers
-470	2	pending			Count what a pinned square does. Say the board behind froze t things with
-470	3	pending			p − 1 in hand. The walk keeps only things of the board with answers struck out of
-470	4	pending			them, and no more of them than the board needs registers. So what’s frozen behind
-470	5	pending			touches nothing as far out as a, and t is p − 1 or less. The board freezes t + 1 with p,
-470	6	pending			so the same p − 1 − t registers are free. Call that number f . The free squares after a
-470	7	pending			frozen penny, or after the input, are the 2 f squares that follow it, the ladder and
-470	8	pending			one square more, and there are as many of them as there were behind.
-470	9	pending			The free squares behind stop one past the reach behind, short of a, so the strike
-470	10	pending			left a in the kept thing. So anything frozen that doesn’t touch a is frozen behind,
-470	11	pending			and the frozen pennies short of a are the frozen pennies behind.
-470	12	pending			If the frozen part can make a’s answer by itself, there’s a frozen penny on a:
-470	13	pending			the board’s free squares are the ones behind and the 2 f after a, and its reach is
-470	14	pending			a + 2 f − 1, one short of the last of them.
-470	15	pending			If it can’t, the kept thing is dead weight, and the board’s free squares and its
-470	16	pending			reach are exactly those of the board behind with p − 1.
-470	17	pending			A loose square does nothing to the count: the board has the frozen part, the free
-470	18	pending			squares and the reach of the board with a struck out.
-470	19	pending			And two things are true of any board, from how the free squares were laid out.
-470	20	pending			No free square is more than one past the reach. And every square past the highest
-470	21	pending			frozen penny, or past the input if no penny is frozen, is free, up to one past the
-470	22	pending			reach.
-470	23	pending			Four facts carry everything.
-470	24	pending			Struck out. Strike the board’s free squares out of every thing on it, and what’s left
-470	25	pending			is exactly the frozen part. So the frozen part touches no free square, every square the
-470	26	pending			board touches is free or is touched by the frozen part, and the frozen part touches
-470	27	pending			only squares the board touched and needs no more registers than the board.
-470	28	pending			Free stays free. Put one thing more on a board and take one register more in
-470	29	pending			hand. Every square that was free is free still. Two things come with that. The reach
-470	30	pending			doesn’t fall: the square one past the old reach was free, so it’s free still, and no free
-470	31	pending			square is more than one past the reach. And at most one more thing is frozen, none
-470	32	pending			more if nothing was put on. By the first fact the new frozen part is the new board
-470	33	pending			with the new free squares struck out. Strike those out of the old board and you get
-470	34	pending			the old frozen part with more struck out of it, which needs no more registers than it
-470	35	pending			did, and the thing put on adds one at most.
-470	36	pending			A thing of free squares changes nothing. If the thing put on is made only of answers
-470	37	pending			on the board’s free squares, then the board with the thing and the board without it
-470	38	pending			freeze the same, both read with the register more.
-470	39	pending			One more in hand lifts the reach. Take one register more in hand and put nothing
-470	40	pending			on. The reach goes up by at least 2 f , if f registers were free.
-471	1	pending			I.4 What a machine can do that a penny can’t   471
-471	2	pending			In the second and third the board that counts is the bigger one, with the thing on
-471	3	pending			it. When the board that counts is blank all four are plain. Nothing is frozen, nothing
-471	4	pending			was put on, and a register more takes the reach from 2 p − 1 to 2 p+1 − 1, which is
-471	5	pending			2 p more. For any other board, suppose all four are settled whenever the board that
-471	6	pending			counts has a nearer farthest square, whatever is in hand. I’ll show the four pass up,
-471	7	pending			in that order.
-471	8	pending			Struck out, earned. Call the far square a. The board behind is nearer, so striking
-471	9	pending			its free squares out of it leaves its frozen part, which touches nothing as far out
-471	10	pending			as a and needs no more than the p − 1 registers in hand. Two things that touch a
-471	11	pending			differ by a thing of the board behind, so after the strike the two kept things differ
-471	12	pending			by something frozen behind, and it doesn’t matter which thing the walk took. Say
-471	13	pending			a is pinned. The board’s free squares are the ones behind and perhaps some past
-471	14	pending			a, where the board touches nothing. So striking them out of the board strikes the
-471	15	pending			board behind down to its frozen part and the one thing more down to the kept thing.
-471	16	pending			Say a is loose. The board reads as the board with a struck out, which is nearer, so
-471	17	pending			the frozen part is that board with the free squares struck out. Striking a and then
-471	18	pending			the free squares is the same as striking the free squares, as long as a is one of them.
-471	19	pending			It is. The board behind reaches a − 1 with p − 1 in hand and its frozen pennies are
-471	20	pending			short of a, so a is free on the board behind. The board with a struck out is the board
-471	21	pending			behind and one thing more, with one register more, and free stays free.
-471	22	pending			Free stays free, earned. Call the board the old board and the board with the thing
-471	23	pending			on it the new one. The old one is walked with p and the new one with p + 1. Let b
-471	24	pending			be the far square of the new one.
-471	25	pending			Say the old board doesn’t touch b. Then the thing does, and the board behind b
-471	26	pending			on the new board is the old board, walked with p. If b is pinned, the new board’s
-471	27	pending			free squares include the ones behind, and those are the old board’s. If b is loose, the
-471	28	pending			new board reads as the old board and the thing with b struck out. That’s nearer, and
-471	29	pending			settled.
-471	30	pending			Say the old board touches b. Then b is its far square as well. The new board
-471	31	pending			behind b is the old board behind b and at most one thing more, walked with p where
-471	32	pending			the old one is walked with p − 1. That’s this same fact one size down. So the new
-471	33	pending			board behind has every free square the old board behind had, reaches at least as far,
-471	34	pending			and freezes at most one thing more, which leaves it at least as many registers free.
-471	35	pending			There are three ways it can go.
-471	36	pending			Loose on the old board. The old board behind reaches b − 1, so the new board
-471	37	pending			behind does, and b is loose on the new board. Both boards read with b struck out,
-471	38	pending			the new one is still the old one and a thing more, and both are nearer.
-471	39	pending			Pinned on both. The old board’s free squares are those of the old board behind,
-471	40	pending			and the ones after b if there’s a frozen penny on b. The new board’s are those of the
-471	41	pending			new board behind, and the ones after b, at least as many, if there’s a frozen penny
-472	1	pending			472   I Working out the strip, the tree and the registers
-472	2	pending			on b there. So all I need is that a frozen penny on b stays one. Take a thing of the
-472	3	pending			old board that touches b. A frozen penny on b means the kept thing is b’s answer by
-472	4	pending			itself, give or take something frozen behind. The kept thing is that thing with free
-472	5	pending			squares of the old board behind struck out, and by the first fact whatever is frozen
-472	6	pending			behind is a thing of the old board behind with those same squares struck out. So the
-472	7	pending			thing, with b’s answer taken out of it, is a thing of the old board behind plus answers
-472	8	pending			on free squares of the old board behind. Call that the penny’s receipt. Now walk the
-472	9	pending			new board with the same thing. The thing of the old board behind is on the new
-472	10	pending			board behind, and those free squares are free there. So when the walk strikes the
-472	11	pending			new board behind’s free squares out, what’s left of the receipt is something frozen
-472	12	pending			behind, and what’s left of the thing is b’s answer and that. Take it off and b’s answer
-472	13	pending			stands by itself. A frozen penny.
-472	14	pending			Pinned on the old board and loose on the new. The new board reads as the new
-472	15	pending			board behind and one thing more, the old thing that touched b with b struck out,
-472	16	pending			and it’s read with p + 1. Free squares of the old board behind are free on the new
-472	17	pending			board behind and so free on this: free stays free, twice. If the kept thing was dead
-472	18	pending			weight on the old board, those are all its free squares. If there was a frozen penny on
-472	19	pending			b, the squares after b that were free have to be free as well. Say the old board had f
-472	20	pending			registers free, so those are the squares from b + 1 to b + 2 f . By the receipt, the one
-472	21	pending			thing more is a thing of the new board behind plus answers on its free squares. So
-472	22	pending			by the third fact this board freezes what the new board behind freezes with p + 1.
-472	23	pending			The new board behind has at least f registers free with p in hand, so by the fourth
-472	24	pending			fact that reaches at least 2 f further than the new board behind reaches with p. And
-472	25	pending			with p it reaches b − 1 or beyond, because b is loose. So the reach is b − 1 + 2 f or
-472	26	pending			more. Nothing frozen there is as far out as b. So every square from b to b + 2 f is
-472	27	pending			past the frozen pennies and no more than one past the reach. It’s free.
+469	26	revise	“Three things” asks me to recall a list several pages back.	Name reach, attaining it and invariance after a free move.	What’s left is to earn the walk’s three things for a machine. It goes the way it
+469	27	revise	Starting at the far end makes sense only once I know what counts as shorter.	Explain the descent by the rightmost touched box in the induction.	went for pennies, a square at a time from the far end, and I’ll leave no case out here
+469	28	revise	The trailing promise of exhaustiveness supplies no test for the reader.	Replace it with two choices the reader and author can make separately.	either.
+469	29	revise	A board is a list of sums; this repeats the rule just given.	Start the proof with the four words we get from 4 and 8.	First the rule, said exactly. A board is everything its registers can be added up to
+469	30	revise	Calling each word a “thing” loses the distinction between a physical row and one of its sums.	Give the four words and let the reader use either word with 8 on.	make. Call each of those a thing on the board, and say the board needs d registers
+469	31	revise	The minimum counts independent rows, not all nonblank things.	Count four words generated by just two rows.	when d is the fewest things that all the rest can be added up from. You have p in
+469	32	revise	The blank case is familiar, but I need to see why the lower board gets one fewer place.	Show how the a-on and a-off halves pair up.	hand, d or more. A blank board freezes nothing. Otherwise take the farthest square
+469	33	revise	“Behind” means selecting words with the final bit off.	Keep that instruction beside the count of places.	the board touches, a. The things that don’t touch a are a board too, the board behind
+469	34	revise	One fewer independent row is a conclusion about which sums can be made.	Adjoin any one yes word to the no list.	a. It needs one register fewer, and the whole board is the board behind and one
+469	35	revise	The freedom to choose the extra word is the subtle point of this proof.	Have the two readers choose 8 and 4 mixed with 8.	thing more. Any thing that touches a will do for the one thing more, because two
+469	36	revise	Adding yes words cancels their final bits.	Show that adding a chosen yes word pairs every yes with a no as well.	things that touch a add up to one that doesn’t. Walk the board behind with p − 1
+469	37	revise	The support target is the position one before a.	Keep the lower budget and its target together.	in hand. If its reach is a − 1 or more, a is loose: strike a out of every thing on the
+469	38	revise	A loose top is cleared from every word; after clearing the reader has all the places back.	State the two allowances in the order of the operations.	board and walk what that leaves, with p. If its reach is less, a is pinned: take a thing
+469	39	revise	The pinned branch covers only lower free columns on a chosen yes word.	Trace this operation on the two choices at 8.	that touches a, strike out of it every answer on a free square of the board behind,
+469	40	revise	What the rule keeps is a generating word as well as the lower frozen list.	Use both columns of results to make every sum.	and keep it. The board’s frozen part is then what’s frozen behind and the kept thing,
+469	41	revise	Seeing all sums matters if the chosen word is mixed but the high answer is present whole.	Ask the reader to find 8 in both resulting lists.	and all that can be added up from them.
+470	1	retain	The running title identifies which appendix's calculation the reader is in.		470   I Working out the strip, the tree and the registers
+470	2	revise	“Froze t things” invites counting every word on the list.	Make t count independent rows required downstairs.	Count what a pinned square does. Say the board behind froze t things with
+470	3	revise	Crossing out selected bits does not manufacture a new position.	Use the fact that no lower word reaches the chosen a.	p − 1 in hand. The walk keeps only things of the board with answers struck out of
+470	4	revise	Covering a generator can eliminate a row's contribution but cannot increase the number needed.	Move the covering argument alongside the account of independent rows.	them, and no more of them than the board needs registers. So what’s frozen behind
+470	5	revise	The reason the count rises by exactly one is that the new word has a bit no lower word carries.	Show that a remains visible after the cover.	touches nothing as far out as a, and t is p − 1 or less. The board freezes t + 1 with p,
+470	6	revise	The equality of spare counts can be checked as a subtraction.	Put downstairs and upstairs allowances beside their respective used rows.	so the same p − 1 − t registers are free. Call that number f . The free squares after a
+470	7	revise	Every pure starting square gets the same interval of free positions, including the input.	Keep the length of the underline separate from the climb.	frozen penny, or after the input, are the 2 f squares that follow it, the ladder and
+470	8	revise	The extra marked position beyond reach can matter even when no whole answer is there.	Use the end of the last underline as a bound.	one square more, and there are as many of them as there were behind.
+470	9	revise	The lower test missed a−1; the cover therefore misses a itself.	Trace that strict inequality before using the extra word.	The free squares behind stop one past the reach behind, short of a, so the strike
+470	10	revise	Using the extra word gives a-on so it cannot create any new a-off words.	State the two possible classes of sums.	left a in the kept thing. So anything frozen that doesn’t touch a is frozen behind,
+470	11	revise	Lower pennies persist because the entire list below a persists.	Explain that every lower frozen word is still available.	and the frozen pennies short of a are the frozen pennies behind.
+470	12	revise	Whether a is whole can depend on adding another lower word.	Find 8 whole starting from the kept 4 mixed with 8.	If the frozen part can make a’s answer by itself, there’s a frozen penny on a:
+470	13	revise	The circle on a is a new starting point for a climb.	Give the new interval's length in the same sentence.	the board’s free squares are the ones behind and the 2 f after a, and its reach is
+470	14	revise	The reach stops one before the new interval ends.	Write the formula just after drawing the underline.	a + 2 f − 1, one short of the last of them.
+470	15	revise	A pinned mixture needs room but does not create a starting penny.	Keep the lower reach when no sum isolates a.	If it can’t, the kept thing is dead weight, and the board’s free squares and its
+470	16	revise	The lower budget p−1 is where that comparison is read.	Place the budget next to the support calculation.	reach are exactly those of the board behind with p − 1.
+470	17	revise	A loose square is cleared before reading the resulting board.	Move the loose case to the split that defines its test.	A loose square does nothing to the count: the board has the frozen part, the free
+470	18	revise	All three reported quantities then belong to the cleared board.	Say that the smaller board supplies the entire count.	squares and the reach of the board with a struck out.
+470	19	revise	The two interval facts will be needed again when a high square loosens.	Turn them into a direction for scanning the highest underline.	And two things are true of any board, from how the free squares were laid out.
+470	20	revise	Read one past reach as a ceiling on free squares.	Follow the last run of underlines to its endpoint.	No free square is more than one past the reach. And every square past the highest
+470	21	revise	With no circled penny, the same scan starts at square zero.	Name the input as that alternative start.	frozen penny, or past the input if no penny is frozen, is free, up to one past the
+470	22	revise	The final bound on the interval is inclusive.	Keep “through one past the reach” with the interval.	reach.
+470	23	revise	Four facts appear before their proof; the reader should know how to use each.	Introduce them as four trials with different instructions.	Four facts carry everything.
+470	24	revise	The squares to cross out belong to the full board's own calculation.	Cover those columns in every original word.	Struck out. Strike the board’s free squares out of every thing on it, and what’s left
+470	25	revise	Anything surviving under the cover must be visible in the frozen list.	Explain which of the two fates each touched bit has.	is exactly the frozen part. So the frozen part touches no free square, every square the
+470	26	revise	A claim about support needs to say which bit was present on the original board.	Write the comparison using the original words.	board touches is free or is touched by the frozen part, and the frozen part touches
+470	27	revise	Why does covering not add to the required room?	Let the reader cover the rows before or after forming their sums.	only squares the board touched and needs no more registers than the board.
+470	28	revise	One more word comes with one more place.	Distinguish bringing the new row blank or already filled.	Free stays free. Put one thing more on a board and take one register more in
+470	29	revise	Preserved underlines, not equality of all new underlines, is the claim.	Give two different third rows and list both sets of underlines.	hand. Every square that was free is free still. Two things come with that. The reach
+470	30	revise	Old reach cannot exceed new reach if the underline just past it survives.	Use the endpoint inequality explicitly.	doesn’t fall: the square one past the old reach was free, so it’s free still, and no free
+470	31	revise	“Thing” being counted here again means an independent row.	State the claim as an upper bound on rows needed by the new frozen list.	square is more than one past the reach. And at most one more thing is frozen, none
+470	32	revise	Adding a blank places a tighter bound than adding arbitrary content.	Explain why only the newly supplied word could add a row.	more if nothing was put on. By the first fact the new frozen part is the new board
+470	33	revise	The cover on the new board includes all the old free columns.	Show why applying that cover to the old words works.	with the new free squares struck out. Strike those out of the old board and you get
+470	34	revise	Covering further columns of the old frozen list cannot add independent rows.	Keep the covering order visible.	the old frozen part with more struck out of it, which needs no more registers than it
+470	35	revise	One offered word adds at most one independent row, even if it makes many new sums.	Name the sole potential source of the increase.	did, and the thing put on adds one at most.
+470	36	revise	This comparison restricts what may be written in the new row.	Use old free bits only and name the alternative blank trial.	A thing of free squares changes nothing. If the thing put on is made only of answers
+470	37	revise	“Board without it” could mean keeping the same small stock.	Give both competing trials the extra place.	on the board’s free squares, then the board with the thing and the board without it
+470	38	revise	Equality here is of frozen lists under those equal budgets.	Put the equality beside the shared budget.	freeze the same, both read with the register more.
+470	39	revise	Here the stock changes but the word list stays the same.	Say to supply a blank row and compare with the original stock.	One more in hand lifts the reach. Take one register more in hand and put nothing
+470	40	revise	The increase is a floor depending on the old spare count.	Work the increase from reach 3 to reach 7.	on. The reach goes up by at least 2 f , if f registers were free.
+471	1	retain	The running head gives the section name for a proof crossing this page.		I.4 What a machine can do that a penny can’t   471
+471	2	revise	“Board that counts” is the larger of two word lists when a word was supplied.	Give the comparison an explicit rightmost-box measure.	In the second and third the board that counts is the bigger one, with the thing on
+471	3	revise	If the larger list is blank there cannot have been a nonblank new word.	Spell out what was possible to put in the extra row.	it. When the board that counts is blank all four are plain. Nothing is frozen, nothing
+471	4	revise	On blank, raising p by one doubles the underline length.	Keep this as the proof's base calculation.	was put on, and a register more takes the reach from 2 p − 1 to 2 p+1 − 1, which is
+471	5	revise	The change of reach is the old underline length.	Calculate the difference before moving to nonblank boards.	2 p more. For any other board, suppose all four are settled whenever the board that
+471	6	revise	All four assertions are available for earlier rightmost squares at any sufficient allowance.	Name exactly what can be assumed for a smaller case.	counts has a nearer farthest square, whatever is in hand. I’ll show the four pass up,
+471	7	revise	The announced order matters when the proof calls the second assertion inside the first.	Show why that particular call uses strictly shorter boards.	in that order.
+471	8	revise	The proof begins on an a-off word list with smaller maximum.	Say why the covering result is already available there.	Struck out, earned. Call the far square a. The board behind is nearer, so striking
+471	9	revise	The smaller cover returns precisely the lower frozen words.	Apply it to the sum of the two different choices.	its free squares out of it leaves its frozen part, which touches nothing as far out
+471	10	revise	Two words with a on have a sum in the a-off list.	Let me add my choice to yours.	as a and needs no more than the p − 1 registers in hand. Two things that touch a
+471	11	revise	After covering, their sum is a lower frozen word.	Use it to get either covered choice from the other.	differ by a thing of the board behind, so after the strike the two kept things differ
+471	12	revise	This proves independence of the whole span, not equality of individual choices.	Recall the different entries on the two rows of the table.	by something frozen behind, and it doesn’t matter which thing the walk took. Say
+471	13	revise	In the pinned case there may be fresh underlines beyond a.	Say what they cover in the original words.	a is pinned. The board’s free squares are the ones behind and perhaps some past
+471	14	revise	Nothing in those original words reached beyond a to begin with.	Show that a new underline in empty columns cannot change the list.	a, where the board touches nothing. So striking them out of the board strikes the
+471	15	revise	The covered lower words and the covered chosen one generate the required result.	Refer back to covering before or after taking sums.	board behind down to its frozen part and the one thing more down to the kept thing.
+471	16	revise	In the loose case clearing a first makes a strictly shorter board.	Use the first assertion on that new board.	Say a is loose. The board reads as the board with a struck out, which is nearer, so
+471	17	revise	The second application of masking covers the shorter board's own free squares.	Ask whether the first stroke clearing a was actually necessary.	the frozen part is that board with the free squares struck out. Striking a and then
+471	18	revise	It is redundant only if the final cover includes a.	Make that the question to settle.	the free squares is the same as striking the free squares, as long as a is one of them.
+471	19	revise	The lower reach need only get to a−1 to underline a.	Use the last interval, since all lower circles lie before a.	It is. The board behind reaches a − 1 with p − 1 in hand and its frozen pennies are
+471	20	revise	The support test really does put a under its cover.	Show how that underline gets onto the final shorter board.	short of a, so a is free on the board behind. The board with a struck out is the board
+471	21	revise	Invoking “free stays free” here can look circular.	Identify the two boards ending below a to which the induction applies.	behind and one thing more, with one register more, and free stays free.
+471	22	revise	The next comparison involves a row that might arrive with a nonblank word.	Try the third row blank and holding 2 first.	Free stays free, earned. Call the board the old board and the board with the thing
+471	23	revise	The budgets of the old and new test must differ by exactly one.	Follow those budgets on both lower slips.	on it the new one. The old one is walked with p and the new one with p + 1. Let b
+471	24	revise	The top to inspect is the enlarged board's b.	Start by asking whether the old board touched b.	be the far square of the new one.
+471	25	revise	If b is new, all words using the extra independent row have b on.	Identify the b-off list as the original old list.	Say the old board doesn’t touch b. Then the thing does, and the board behind b
+471	26	revise	Its p-place allowance is exactly the old one.	Keep p with the lower support test.	on the new board is the old board, walked with p. If b is pinned, the new board’s
+471	27	revise	If pinned, the lower intervals survive immediately.	Say why the original underlines are among them.	free squares include the ones behind, and those are the old board’s. If b is loose, the
+471	28	revise	If loose, the added word remains present only with its b bit cleared.	Use the inclusion on the shortened enlarged board.	new board reads as the old board and the thing with b struck out. That’s nearer, and
+471	29	revise	“Settled” points too vaguely at the induction step.	Specify the comparison ending below b.	settled.
+471	30	revise	If both touch b, I need to know what changed on the lower slip.	Ask how to make its potential new word.	Say the old board touches b. Then b is its far square as well. The new board
+471	31	revise	The raw new word might itself have b on, so cannot simply be placed downstairs.	Cancel it with an old b-on word first.	behind b is the old board behind b and at most one thing more, walked with p where
+471	32	revise	The lower allowance rises from p−1 to p.	State both budgets where the shorter-board result is applied.	the old one is walked with p − 1. That’s this same fact one size down. So the new
+471	33	revise	The lower reach and free squares cannot decrease.	Derive both from the second statement at smaller b.	board behind has every free square the old board behind had, reaches at least as far,
+471	34	revise	At most one extra lower row is spoken for while the budget rose by one.	Conclude the spare count cannot drop.	and freezes at most one thing more, which leaves it at least as many registers free.
+471	35	revise	The case split follows the old and new support decisions.	Build the cases from those two actual tests.	There are three ways it can go.
+471	36	revise	A loose old top already has the required support behind it.	Carry that reach forward to loosen it again.	Loose on the old board. The old board behind reaches b − 1, so the new board
+471	37	revise	Both larger calculations can then clear b.	Compare their cleared words under the two original budgets.	behind does, and b is loose on the new board. Both boards read with b struck out,
+471	38	revise	Clearing a bit before or after adding gives the same result.	Identify the added word on the cleared board.	the new one is still the old one and a thing more, and both are nearer.
+471	39	revise	With both tops pinned the lower underlines present no problem.	Isolate the upper interval as the only risk.	Pinned on both. The old board’s free squares are those of the old board behind,
+471	40	revise	The interval beyond b requires the old b to have been whole in the frozen list.	Use that as the next proof's premise.	and the ones after b if there’s a frozen penny on b. The new board’s are those of the
+471	41	revise	The new interval will be at least as long if whole b survives.	Supply the calculation that keeps that penny.	new board behind, and the ones after b, at least as many, if there’s a frozen penny
+472	1	retain	The appendix header is well above the completion of the two-pinned case.		472   I Working out the strip, the tree and the registers
+472	2	revise	The goal is now production of a single b on the new frozen list.	Reconstruct the old cancellation on the new board.	on b there. So all I need is that a frozen penny on b stays one. Take a thing of the
+472	3	revise	Start from a real old word with b on, not a frozen output.	Pick it before covering anything.	old board that touches b. A frozen penny on b means the kept thing is b’s answer by
+472	4	revise	Isolation of b may have used a second word from downstairs.	Name the lower frozen word used to cancel the mixture.	itself, give or take something frozen behind. The kept thing is that thing with free
+472	5	revise	A lower frozen word has an origin on the old lower slip.	Recover the original word that produces it under the same cover.	squares of the old board behind struck out, and by the first fact whatever is frozen
+472	6	revise	I need the two original words before applying the mask.	Add the originals first, using linearity of clearing.	behind is a thing of the old board behind with those same squares struck out. So the
+472	7	revise	With b removed, only a lower word and bits on free columns remain.	Describe the uncovered sum and the possible leftovers under the cover.	thing, with b’s answer taken out of it, is a thing of the old board behind plus answers
+472	8	revise	The penny's receipt is worth remembering only if I know what is written on it.	Save the lower word and the positions of surviving covered bits.	on free squares of the old board behind. Call that the penny’s receipt. Now walk the
+472	9	revise	Both saved words are still on the new board.	Use those same two under the new lower cover.	new board with the same thing. The thing of the old board behind is on the new
+472	10	revise	The extra row cannot have made an old free column unavailable below b.	Keep the inclusion from the smaller case explicit.	board behind, and those free squares are free there. So when the walk strikes the
+472	11	revise	Clearing the lower word under the new cover returns a lower frozen word.	Apply the first statement to the new lower slip.	new board behind’s free squares out, what’s left of the receipt is something frozen
+472	12	revise	We also need b not to have been covered as part of the new test.	Use the still-pinned condition to save b before taking the sum.	behind, and what’s left of the thing is b’s answer and that. Take it off and b’s answer
+472	13	revise	This reconstructs a whole high penny rather than merely preserving a touched bit.	Conclude that the new upper interval covers the old one.	stands by itself. A frozen penny.
+472	14	revise	When the top loosens, a formerly circled penny can disappear.	Work it out with 2 mixed with 4 and a blank third place.	Pinned on the old board and loose on the new. The new board reads as the new
+472	15	revise	Selecting the b-off words is a distinct operation from clearing b in the old b-on word.	Describe the post-clearing board by both pieces.	board behind and one thing more, the old thing that touched b with b struck out,
+472	16	revise	The cleared board gets p+1 places, whereas the lower slip had p.	Keep the two amounts with their actual boards.	and it’s read with p + 1. Free squares of the old board behind are free on the new
+472	17	revise	Both lower-board inclusions are needed to keep the old lower underlines.	Explain each in chronological order.	board behind and so free on this: free stays free, twice. If the kept thing was dead
+472	18	revise	A pinned mixture alone would have supplied no extra interval.	Finish that case before restoring an actual penny interval.	weight on the old board, those are all its free squares. If there was a frozen penny on
+472	19	revise	Only the old free boxes after b still need accounting for.	Exhibit the boxes at 5 and 6 even after penny 4 disappears.	b, the squares after b that were free have to be free as well. Say the old board had f
+472	20	revise	Their number is 2^f with the old spare count.	Return to those same endpoints in the general proof.	registers free, so those are the squares from b + 1 to b + 2 f . By the receipt, the one
+472	21	revise	The lower contribution in the receipt is already generatable on the new lower list.	Remove it from the added word before using the free-bit comparison.	thing more is a thing of the new board behind plus answers on its free squares. So
+472	22	revise	The equality from the third statement uses p+1 on both sides.	Compare the filled extra row with a blank one at the same allowance.	by the third fact this board freezes what the new board behind freezes with p + 1.
+472	23	revise	The new lower spare count at p bounds the growth from an empty extra row.	Reapply the fourth statement only to the shorter lower slip.	The new board behind has at least f registers free with p in hand, so by the fourth
+472	24	revise	The guaranteed increase is at least the old 2^f.	Use the old spare count as the lower bound for the exponent.	fact that reaches at least 2 f further than the new board behind reaches with p. And
+472	25	revise	The baseline lower reach was already b−1 or better or b wouldn't be loose.	Place the starting reach beside the increase.	with p it reaches b − 1 or beyond, because b is loose. So the reach is b − 1 + 2 f or
+472	26	revise	A reach of b−1+2^f puts the last free square at b+2^f or beyond.	Use the interval starting from the highest remaining circle.	more. Nothing frozen there is as far out as b. So every square from b to b + 2 f is
+472	27	revise	The old upper interval therefore survives even with its penny gone.	End by identifying the entire recovered interval.	past the frozen pennies and no more than one past the reach. It’s free.
 472	28	pending			A thing of free squares, earned. The old board is walked with p, the thing is made
 472	29	pending			of answers on its free squares, and the new board is walked with p + 1, far square b.
 472	30	pending			If the old board already makes the thing there’s nothing to show.
