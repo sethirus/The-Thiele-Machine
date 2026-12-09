@@ -18005,218 +18005,218 @@ page	line	decision	reading	revision	original
 530	9	retain	The constructed 199-tick play is a valid longer witness.		ticks where this play takes 199. To leave the root alone, every one of the N nodes
 530	10	retain	A clean one-root finish needs at least N placements and N minus one lifts.		must go on and the other N − 1 must come off, so the floor is 2N − 1 ticks. The
 530	11	retain	State the remaining question for tall trees even after proving the quadratic ceiling.		fastest is somewhere between, and that’s as near as I can put it.
-530	12	pending			I.19 Where the toll comes from the job
-530	13	pending			Where the strip law says nothing I should say so, and then say what does speak
-530	14	pending			there. Demaine and his coauthors also named the fast Fourier transform, which
-530	15	pending			takes a list of samples, such as the heights of a sound wave at regular instants, and
-530	16	pending			works out how much of each frequency is present. A sorting network does another
-530	17	pending			job in layers. It compares pairs of numbers and puts each pair in order. Both are
-530	18	pending			wide and shallow: an N-point transform is log2 N layers deep, so its longest path is
-530	19	pending			short and the strip law barely bites.
-530	20	pending			one output, and all it’s worked out from
-530	21	pending			the outputs
-530	22	pending			the input,
-530	23	pending			always there
-530	24	pending			The eight-point transform: three layers of eight nodes over the input, each worked out from two in the layer
-530	25	pending			below. Any one output is the root of a tree of height two, so four pennies reach it and three can’t.
-530	26	pending			Play the penny game on the graph of the eight-point transform anyway. Three
-530	27	pending			pennies reach none of its outputs, and four reach every output in turn without a
-530	28	pending			mark. That’s the tree again. An output is worked out from two nodes of the layer
-530	29	pending			below, and those from four of the layer below that: seven nodes, a tree of height
-530	30	pending			two with the output for its root, and a tree of height two takes four pennies, marks
-530	31	pending			or no marks, and can’t be done with three. Holding all eight outputs at once takes
-531	1	pending			I.19 Where the toll comes from the job   531
-531	2	pending			ten, marks or no marks. It can’t be fewer, because the last output goes on beside
-531	3	pending			the other seven and its own two inputs. And ten do it without a mark, because
-531	4	pending			the outputs come in pairs worked out from the same two nodes: put those two on,
-531	5	pending			which takes three pennies at a time for each, put the pair of outputs on, take the
-531	6	pending			two back off the way they went on, and move to the next pair. After the last pair
-531	7	pending			leave its two where they are: all eight outputs are down beside them, which is the
-531	8	pending			ten, and taking those two off would want two more.
-531	9	pending			But nobody computes a transform that way, and the reason shows what the penny
-531	10	pending			game takes for granted. The game treats the answer to a step as a new thing and
-531	11	pending			its inputs as things you may want again. The one step a transform is made of, the
-531	12	pending			butterfly, isn’t like that. It takes two numbers a and b and hands back two, a + wb
-531	13	pending			and a − wb, where w is a fixed multiplier that belongs to the step. Add those and
-531	14	pending			halve, and you have a. Subtract them, halve, divide by w, and you have b. Nothing
-531	15	pending			was forgotten, so a butterfly can write its two answers over its two inputs, and that
-531	16	pending			is a free move the penny game doesn’t have.
-531	17	pending			Do the eight-point transform that way and it takes eight registers, twelve butter-
-531	18	pending			flies and no marks. Eight is the fewest registers that can hold eight answers, twelve
-531	19	pending			is every butterfly in the graph done once, and none is none. All three are at the floor
-531	20	pending			together, and there’s no trade to make.
-531	21	pending			add the two and halve: a again
-531	22	pending			O N E B U T T E R F LY
-531	23	pending			a                                                a + wb
-531	24	pending			b                                                a − wb
-531	25	pending			subtract, halve, divide by w: b again
-531	26	pending			A butterfly forgets nothing. Its two answers give back the two numbers that went in, so it can write them
-531	27	pending			over its own inputs and need no more room.
-531	28	pending			That depends on being able to halve. With exact fractions you can, and in clock
-531	29	pending			arithmetic with an odd prime number of hours, which is how the transform is done
-531	30	pending			when the answers have to be exact. In a computer’s ordinary whole numbers, which
-531	31	pending			wrap around at a power of two, you can’t: add half the wrap to both a and b, and
-531	32	pending			the plain butterfly, sum and difference, gives the same two answers as before. No
-531	33	pending			third pair gives them. For two pairs to have the same sum, what’s added to a has to
-532	1	pending			532   I Working out the strip, the tree and the registers
-532	2	pending			be taken from b. To have the same difference, what’s added to a has to be added
-532	3	pending			to b as well. An amount that comes to the same added or taken away is nothing,
-532	4	pending			or half the wrap. So the plain butterfly sends exactly two pairs to one, which is a
-532	5	pending			merge of one bit.
-532	6	pending			after 7 comes 0
-532	7	pending			1 and 2 make 3; 2 from 1 wraps to 7
-532	8	pending			1        2
-532	9	pending			0                                                              SUM, DIFFERENCE
-532	10	pending			7       1
-532	11	pending			6               2                             two pairs to one              3      7
-532	12	pending			5       3
-532	13	pending			4
-532	14	pending			5        6
-532	15	pending			5 and 6 make 11, which is 3; 6 from 5 is 7
-532	16	pending			4 more on each
-532	17	pending			Numbers that wrap round at 8. Add half the wrap to both numbers going in, and the sum and the
-532	18	pending			difference come out just as before: two pairs land on one, and afterwards nobody can say which it was.
-532	19	pending			Nor can you dodge that by getting the same answers some other way. On N
-532	20	pending			registers wide enough to count to N, the transform built from plain butterflies sends
-532	21	pending			exactly 2( N/2) log2 N inputs to each output it reaches, one halving for every butterfly
-532	22	pending			in it: twelve bits for eight points, whoever computes it. It can’t be more, because the
-532	23	pending			transform is ( N/2) log2 N butterflies one after another and each sends at most two
-532	24	pending			to one. That it isn’t fewer takes a trick: run the whole transform twice. A butterfly
-532	25	pending			done twice over hands back ( a + b) + ( a − b) and ( a + b) − ( a − b), which are 2a
-532	26	pending			and 2b. And the layers of the transform can be done in any order.
-532	27	pending			Take four registers a, b, c, d, one layer that pairs the first with the second and the
-532	28	pending			third with the fourth, and another that pairs the first with the third and the second
-532	29	pending			with the fourth. Either order leaves a + b + c + d, a − b + c − d, a + b − c − d and
-532	30	pending			a − b − c + d, and any two layers of a bigger transform stand to each other like that.
-532	31	pending			So the transform run twice is every layer run twice. It doubles every register once
-532	32	pending			for each of its log2 N layers, which multiplies every register by N. Multiplying by N
-532	33	pending			pushes the top log2 N binary digits of a register off the end, so N values go to one
-532	34	pending			in each of the N registers: N N inputs to one.
-532	35	pending			Now if one run of the transform sent at most K inputs to one, two runs would
-532	36	pending			send at most K times K. So K times K is at least N N , and K is at least 2( N/2) log2 N .
-532	37	pending			Some output, then, gets exactly that many. And every output the transform reaches
-532	38	pending			gets as many as every other, because the transform is nothing but adding and
-532	39	pending			subtracting: two inputs land on the same output exactly when their difference lands
-532	40	pending			on all zeros, so each output that’s reached has as many inputs as the row of zeros
-532	41	pending			has.
-533	1	pending			I.19 Where the toll comes from the job   533
-533	2	pending			Floating point rounds, which is a third case, and what it forgets depends on the
-533	3	pending			numbers. A float keeps a fixed count of leading binary digits, 53 of them in the
-533	4	pending			usual kind. Hand the butterfly two numbers of a size, their leading digits in the
-533	5	pending			same place. The difference is smaller than either and comes out exact. The sum
-533	6	pending			needs one digit more than there’s room for. If that last digit is a zero nothing is lost.
-533	7	pending			If it’s a one it’s rounded away, and by the usual rule, which sends a tie to the even
-533	8	pending			neighbour, the sum one step above a float and the sum one step below it both come
-533	9	pending			to that float.
-533	10	pending			So how much can you get back from the two answers? The difference, exactly.
-533	11	pending			Whether the sum was odd or even, because a sum and a difference of whole numbers
-533	12	pending			are both odd or both even. An even sum is the float you’re holding. An odd one is
-533	13	pending			its neighbour on one side or the other. And a sum and a difference give back both
-533	14	pending			numbers. So at most two pairs land on one. The last digit is a one for half the pairs,
-533	15	pending			so numbers of a size cost never more than one bit a butterfly and less than half a bit
-533	16	pending			on average.
-533	17	pending			Now hand it a big number and a small one. The small one’s low digits fall off
-533	18	pending			the end of both answers, more of them the smaller it is. Once its leading digit is
-533	19	pending			fifty-five binary places below the big one’s, it’s less than a quarter of the step from
-533	20	pending			the big number up to the next float and less than half the step down to the one
-533	21	pending			before, so adding it or taking it away rounds straight back. Both answers are just
-533	22	pending			the big number, and all 52 digits that told one small number from another are gone.
-533	23	pending			So a transform in floats owes, for every butterfly, somewhere between nothing and
-533	24	pending			the whole of the smaller number that went in, and which it is depends on the data.
-533	25	pending			There’s a way to owe nothing, and it’s the butterfly’s own trick. A sum and a
-533	26	pending			difference of whole numbers are both even or both odd, so the last digit of the sum
-533	27	pending			is already in the difference and can be dropped without loss. More generally, add
-533	28	pending			to one register an amount worked out from the other and rounded however you
-533	29	pending			like. The other register hasn’t changed, so the same rounded amount can be worked
-533	30	pending			out again and subtracted, and the step is taken back exactly. A. R. Calderbank,
-533	31	pending			Ingrid Daubechies, Wim Sweldens and Boon-Lock Yeo built whole-number wavelet
-533	32	pending			transforms out of such steps, published in 1998, and a transform built that way
-533	33	pending			rounds and forgets nothing.
-533	34	pending			Sorting is the other way round, and the book has been here before. A comparator
-533	35	pending			looks at two registers and puts the smaller first. Afterwards you can’t tell whether it
-533	36	pending			swapped them: two rows have become one. That’s a merge of one bit. A network
-533	37	pending			that sorts N different numbers sends all the orders they could have come in to the
-533	38	pending			same sorted row, and there are N times N − 1 times N − 2 and so on down to 1
-533	39	pending			of those, written N!, and each comparator at most halves the number of rows still
-533	40	pending			apart, so it needs at least log2 N! comparators. For eight numbers there are 40,320
-533	41	pending			orders. Fifteen yes-or-no answers can distinguish only 32,768, so we need at least
-534	1	pending			534   I Working out the strip, the tree and the registers
-534	2	pending			sixteen. Can we sort with sixteen? Robert Floyd and Donald Knuth proved that the
-534	3	pending			fewest comparators that sort eight is nineteen. One design, called a bitonic sorter,
-534	4	pending			uses twenty-four. It builds sequences that rise and then fall before putting them in
-534	5	pending			order. This is the card game of chapter twelve, where twelve cards took at least
-534	6	pending			twenty-nine questions, read as a toll: a question whose answer you don’t keep is a
-534	7	pending			merge. No amount of room gets under it. You can keep every comparator’s answer
-534	8	pending			in a spare bit and merge nothing, but then the bits are what you’re holding, and the
-534	9	pending			bill comes when you clear them.
-534	10	pending			in order already: left alone
-534	11	pending			3      5
-534	12	pending			SMALLER FIRST
-534	13	pending			two rows to one                  3      5
-534	14	pending			5      3
-534	15	pending			out of order: swapped
-534	16	pending			A comparator puts the smaller first: one row goes through as it is, the other is swapped, and the same row
-534	17	pending			comes out both times. Two rows have become one.
-534	18	pending			There’s a job small enough to settle completely, and it shows the job and the
-534	19	pending			room at work together. A row of n bits goes by once, left to right. The machine has
-534	20	pending			a fixed number of states to remember in, W of them, and for each bit it has two
-534	21	pending			tables, one for a 0 and one for a 1, that say which state to go to from each state.
-534	22	pending			At the end the state has to tell you one thing about the row. The row stays on the
-534	23	pending			table; what’s charged is what the machine does to its own memory. A table that
-534	24	pending			sends two states to one has merged them. Count it the way chapter six does: a step
-534	25	pending			whose worst pile is two states costs one bit, four states two bits, and in general the
-534	26	pending			base-two logarithm of the pile.
-534	27	pending			Ask whether the number of 1s is odd. Two states do it for a row of any length
-534	28	pending			and nothing is ever charged: stay where you are on a 0, swap on a 1. Both tables
-534	29	pending			can be run backward.
-534	30	pending			Now ask whether there’s a 1 anywhere. With two states, “none yet” and “seen
-534	31	pending			one”, a 1 has to send both states to “seen one”. That’s a merge of one bit, and it
-534	32	pending			comes at every bit of the row after the first. More states put the charge off, and
-534	33	pending			here’s for how long.
-534	34	pending			Follow two things as the bits go by: the state the machine is in if every bit so far
-534	35	pending			was 0, and the set of states it could be in if some bit was a 1. The first can never be
-534	36	pending			in the second. If it were, a row with a 1 in it followed by nothing but 0s would end
-534	37	pending			where the row of all 0s ends, and the machine couldn’t tell them apart. So the set
-534	38	pending			never has more than W − 1 states in it.
-535	1	pending			I.19 Where the toll comes from the job   535
-535	2	pending			Now let one more bit come in, and say it’s a 1. The table for 1 sends the all-zero
-535	3	pending			state and every state of the set into the new set. That’s one more state than the set
-535	4	pending			had. If the table piles nothing up they all stay apart, and the set has grown by one.
-535	5	pending			It can do that W − 1 times, and then it’s full.
-535	6	pending			From there on every bit needs a table that piles states up to make room. A table
-535	7	pending			that piles them two to one can halve the set at best, which clears at most W/2 states
-535	8	pending			for its one bit. Four to one costs two bits and clears at most three quarters of them,
-535	9	pending			which is less than W/2 a bit, and bigger piles are a worse bargain still. So each
-535	10	pending			bit of toll makes room for at most W/2 more bits of the row, and a machine that
-535	11	pending			answers the question for n bits has
-535	12	pending			W
-535	13	pending			n ≤ (W − 1 ) +        × toll,
-535	14	pending			2
-535	15	pending			and with W = 2S states that’s n ≤ (2S − 1) + toll × 2S−1 . It’s the strip’s law over
-535	16	pending			again in shape: so far for nothing, then so many more for each bit paid. I had a
-535	17	pending			computer try every machine with two states on rows of up to eight bits and every
-535	18	pending			machine with four on rows of up to nine. The least toll is what the line above allows,
-535	19	pending			rounded up to a whole bit, every time: n − 1 for two states, and for four states
-535	20	pending			nothing up to three bits and then a bit for every two.
-535	21	pending			So the toll of a run has two sources, and this chapter is about one of them. One
-535	22	pending			is the job. If the function sends many inputs to one output, anyone who computes it
-535	23	pending			pays the halvings, by the row law of chapter six, and no schedule helps. Sorting is
-535	24	pending			all of that kind, and so is the wraparound transform, and so is a transform in floats,
-535	25	pending			by an amount that depends on its data. So is asking for a 1 in a row read once,
-535	26	pending			where room puts the charge off and can’t cancel it, and asking whether the 1s are
-535	27	pending			odd, by the same count, owes nothing.
-535	28	pending			The other is room. A job that forgets nothing, like a chain of steps each of which
-535	29	pending			could be undone, can still be made to forget along the way, because there aren’t
-535	30	pending			registers enough to hold what the undoing needs. That’s the strip, and the price list
-535	31	pending			is its exact rate. It’s the tree and the table too, at the rates of the last section. The
-535	32	pending			exact transform has neither: it’s one-to-one, and it’s shaped so that it never needs a
-535	33	pending			register it doesn’t have.
-535	34	pending			Whatever in this section was small enough to try, I had a computer try: the
-535	35	pending			penny game on the eight-point graph, the exact transform done in place and undone,
-535	36	pending			the piles of the wraparound transform for four points and for eight, four sorting
-535	37	pending			networks on every order of four and of eight numbers, the rounded butterfly on
-535	38	pending			short floats of three to eight digits, and every one-pass machine of two states and of
-535	39	pending			four. It found what the arguments say.
+530	12	retain	The job in the heading is the right question after a graph-only lower bound.		I.19 Where the toll comes from the job
+530	13	revise	Which part of the strip matters is still an empty promise.	Let the reader count a three-layer path and then double the input.	Where the strip law says nothing I should say so, and then say what does speak
+530	14	revise	The researchers' transform example needs a job one can picture.	Take eight sound samples before naming what the transform does.	there. Demaine and his coauthors also named the fast Fourier transform, which
+530	15	retain	Regular instants tell the reader exactly what counts as one sample.		takes a list of samples, such as the heights of a sound wave at regular instants, and
+530	16	retain	Frequency names the thing extracted from the samples; sorting gives a different task.		works out how much of each frequency is present. A sorting network does another
+530	17	retain	Comparing pairs tells us what the sorting network does in a layer.		job in layers. It compares pairs of numbers and puts each pair in order. Both are
+530	18	revise	The logarithmic depth depends on the choice of design and size.	Show eight and sixteen first and specify a power-of-two input.	wide and shallow: an N-point transform is log2 N layers deep, so its longest path is
+530	19	retain	The strip barely biting is about path length, not a universal time bound.		short and the strip law barely bites.
+530	20	revise	The highlighted circles leave the permanent input strip outside the highlighted tree.	Label the top output and the six other circles it needs.	one output, and all it’s worked out from
+530	21	retain	The outputs label is level with the upper row of eight circles.		the outputs
+530	22	retain	The lower label sits by the hatched strip rather than the first row of circles.		the input,
+530	23	retain	Always there is why the eight input cells cost no pennies.		always there
+530	24	retain	The three sets of eight circles can be counted directly.		The eight-point transform: three layers of eight nodes over the input, each worked out from two in the layer
+530	25	revise	The caption gives the four-penny result before showing which seven circles belong together.	Distinguish the free strip from the three rows where a penny can sit.	below. Any one output is the root of a tree of height two, so four pennies reach it and three can’t.
+530	26	revise	The rules need to tell a first-time player where to put pennies.	Start with the shaded strip and trace the upper-left output's two children.	Play the penny game on the graph of the eight-point transform anyway. Three
+530	27	revise	Reaching each separately needs a way to reuse the same four pennies.	Reverse the legal play between desired outputs.	pennies reach none of its outputs, and four reach every output in turn without a
+530	28	retain	The first of the two intermediate rows contains the output's two inputs.		mark. That’s the tree again. An output is worked out from two nodes of the layer
+530	29	retain	Four more children give seven places including the chosen output.		below, and those from four of the layer below that: seven nodes, a tree of height
+530	30	revise	The earlier tree result fits, but the three-penny obstruction can be seen here.	Stop when the two middle children are first held together and count the leaves.	two with the output for its root, and a tree of height two takes four pennies, marks
+530	31	retain	Holding all eight at once changes what success means.		or no marks, and can’t be done with three. Holding all eight outputs at once takes
+531	1	retain	The running heading still names the job after the page break.		I.19 Where the toll comes from the job   531
+531	2	retain	Ten follows at the first instant all eight are present.		ten, marks or no marks. It can’t be fewer, because the last output goes on beside
+531	3	retain	The seven occupied outputs are distinct from both of the last output's inputs.		the other seven and its own two inputs. And ten do it without a mark, because
+531	4	revise	The diagram can tell the reader exactly which two outputs share the same inputs.	Start with the first and fifth circles in the top row.	the outputs come in pairs worked out from the same two nodes: put those two on,
+531	5	revise	Building a child actually needs three pennies in addition to any earlier occupied places.	Count the largest stock during preparation and cleanup with earlier outputs still held.	which takes three pennies at a time for each, put the pair of outputs on, take the
+531	6	revise	Clearing a child needs its two supports back on the board.	Describe rebuilding the leaves before lifting it.	two back off the way they went on, and move to the next pair. After the last pair
+531	7	retain	The terminal board has eight answers and the shared input pair.		leave its two where they are: all eight outputs are down beside them, which is the
+531	8	revise	This sentence risks turning the chosen cleanup method into a global extra-room lower bound.	State the tested endpoint and leave cleaning the children as a separate job.	ten, and taking those two off would want two more.
+531	9	revise	The absolute statement about how everybody computes is unnecessary.	Play the same wires with two actual numbers in hand.	But nobody computes a transform that way, and the reason shows what the penny
+531	10	retain	Penny rules require separate visible places for inputs and output.		game takes for granted. The game treats the answer to a step as a new thing and
+531	11	revise	The named arithmetic step should follow one the reader can try.	Use 5 and 2 on the two slips and reconstruct them.	its inputs as things you may want again. The one step a transform is made of, the
+531	12	retain	The plus output and minus output use the same multiplier.		butterfly, isn’t like that. It takes two numbers a and b and hands back two, a + wb
+531	13	revise	Being fixed is insufficient if the multiplier is zero.	Say the known weight is nonzero and the needed divisions exact.	and a − wb, where w is a fixed multiplier that belongs to the step. Add those and
+531	14	retain	The order of subtraction must match the picture's upper minus lower.		halve, and you have a. Subtract them, halve, divide by w, and you have b. Nothing
+531	15	retain	Recoverability justifies overwriting if the pair is the machine's primitive move.		was forgotten, so a butterfly can write its two answers over its two inputs, and that
+531	16	revise	Free denotes no merge and should not imply an operation takes zero time.	Charge one whole butterfly step before reading the clock.	is a free move the penny game doesn’t have.
+531	17	retain	Eight registers is meaningful when each answer has a slot of its own.		Do the eight-point transform that way and it takes eight registers, twelve butter-
+531	18	retain	Twelve counts a specified graph in a stated operation set.		flies and no marks. Eight is the fewest registers that can hold eight answers, twelve
+531	19	revise	The number of butterflies is not a lower bound for every algorithm.	Tie the step count to one execution of every butterfly in this design.	is every butterfly in the graph done once, and none is none. All three are at the floor
+531	20	revise	An unrestricted claim of simultaneous optimality is stronger than the argument.	Explain which counts change when the available arithmetic changes.	together, and there’s no trade to make.
+531	21	retain	The return arrow from both output cards to a requires division by two.		add the two and halve: a again
+531	22	revise	The tiny central name is pale against the paper.	Darken the butterfly label.	O N E B U T T E R F LY
+531	23	retain	The upper input maps with b to the weighted sum on the upper output.		a                                                a + wb
+531	24	retain	The lower input maps with a to the difference on the lower output.		b                                                a − wb
+531	25	retain	The return arrow for b depends on both subtraction order and invertible w.		subtract, halve, divide by w: b again
+531	26	revise	The caption forgets the arithmetic assumptions precisely where the next picture changes them.	Name the exact divisions in the caption.	A butterfly forgets nothing. Its two answers give back the two numbers that went in, so it can write them
+531	27	retain	The two slots can be reused when the pair can be recovered.		over its own inputs and need no more room.
+531	28	revise	Fractions allow halving but a full Fourier transform needs its chosen weights too.	Give ordinary fractions for the plain step and specify where the Fourier inverses operate.	That depends on being able to halve. With exact fractions you can, and in clock
+531	29	revise	Not every odd prime supports an arbitrary transform length.	Show halving on a seven-place clock without claiming any odd prime fits every Fourier graph.	arithmetic with an odd prime number of hours, which is how the transform is done
+531	30	revise	Whole-number arithmetic can wrap, saturate, or grow depending on the rule.	Choose an eight-position clock explicitly.	when the answers have to be exact. In a computer’s ordinary whole numbers, which
+531	31	retain	Half the wrap in each input is a concrete way to build a collision.		wrap around at a power of two, you can’t: add half the wrap to both a and b, and
+531	32	revise	Plain butterfly is a change of function on the same wires, not merely implementation detail.	Name the all-weights-one Walsh--Hadamard calculation.	the plain butterfly, sum and difference, gives the same two answers as before. No
+531	33	retain	Ruling out a third pair needs the equal-sum and equal-difference conditions together.		third pair gives them. For two pairs to have the same sum, what’s added to a has to
+532	1	retain	The appendix header clears the continuation of the two-pair proof.		532   I Working out the strip, the tree and the registers
+532	2	retain	Subtracting the same input displacement preserves the sum in the cyclic group.		be taken from b. To have the same difference, what’s added to a has to be added
+532	3	retain	Keeping the difference requires equal displacements in both inputs.		to b as well. An amount that comes to the same added or taken away is nothing,
+532	4	retain	Only zero or a half turn doubles to a whole number of turns in one period.		or half the wrap. So the plain butterfly sends exactly two pairs to one, which is a
+532	5	retain	One bit here measures two possible starts for the reported pair.		merge of one bit.
+532	6	retain	The arrow across midnight matches the eight-position wrap example.		after 7 comes 0
+532	7	retain	The upper annotation evaluates one plus two and one minus two modulo eight.		1 and 2 make 3; 2 from 1 wraps to 7
+532	8	retain	The first two input cards show one and two separately from the dial.		1        2
+532	9	revise	The zero at the top of the dial and the output heading belong to different objects.	Increase the contrast of the small output heading.	0                                                              SUM, DIFFERENCE
+532	10	retain	Seven and one flank midnight on opposite sides of the circle.		7       1
+532	11	retain	The two curved arrows end at the cards 3 and 7 on the right.		6               2                             two pairs to one              3      7
+532	12	retain	Five and three are dial positions, distinct from the input and output cards.		5       3
+532	13	retain	Four at the bottom puts half a turn opposite zero.		4
+532	14	retain	The lower pair 5 and 6 differs by four in each position from the upper pair.		5        6
+532	15	retain	The lower note correctly reduces both eleven and minus one modulo eight.		5 and 6 make 11, which is 3; 6 from 5 is 7
+532	16	retain	Four more on each says how to generate the alternative starting row.		4 more on each
+532	17	retain	The caption fixes the wrap size and the transformation of both inputs.		Numbers that wrap round at 8. Add half the wrap to both numbers going in, and the sum and the
+532	18	retain	The final pair alone leaves two possible starts, as the arrows show.		difference come out just as before: two pairs land on one, and afterwards nobody can say which it was.
+532	19	revise	A claim about any implementation needs the word answers to mean exactly the specified output.	Specify that the recipient gets only the eight resulting registers.	Nor can you dodge that by getting the same answers some other way. On N
+532	20	revise	Wide enough to count to N can suggest a spare bit to store N itself.	Require a register period at least N, with N a power of two.	registers wide enough to count to N, the transform built from plain butterflies sends
+532	21	revise	The displayed power counts incoming rows for the all-weights-one calculation only.	Carry that function's name and pair-of-layers proof into the setup.	exactly 2( N/2) log2 N inputs to each output it reaches, one halving for every butterfly
+532	22	revise	Twelve bits for eight is a result about the whole mapping, not twelve independent local surprises.	Point out why not all potential collisions need survive a later stage.	in it: twelve bits for eight points, whoever computes it. It can’t be more, because the
+532	23	retain	The product of two-to-one bounds gives an upper bound however the layers interleave.		transform is ( N/2) log2 N butterflies one after another and each sends at most two
+532	24	retain	Running twice supplies the lower bound otherwise missing from the argument.		to one. That it isn’t fewer takes a trick: run the whole transform twice. A butterfly
+532	25	retain	The two cancellations produce twice a in the first coordinate.		done twice over hands back ( a + b) + ( a − b) and ( a + b) − ( a − b), which are 2a
+532	26	retain	Twice b belongs to the second coordinate; layer order still needs proof.		and 2b. And the layers of the transform can be done in any order.
+532	27	retain	Four registers suffice to test the two different pairing directions.		Take four registers a, b, c, d, one layer that pairs the first with the second and the
+532	28	retain	The first with the third pairing and the second with the fourth preserve slot order.		third with the fourth, and another that pairs the first with the third and the second
+532	29	retain	The four expanded outputs are the same in both layer orders.		with the fourth. Either order leaves a + b + c + d, a − b + c − d, a + b − c − d and
+532	30	revise	Larger layers commute because their two selected index directions form disjoint four-place blocks.	Name the separate groups of four that repeat the calculation.	a − b − c + d, and any two layers of a bigger transform stand to each other like that.
+532	31	retain	Bring equal layers together before using the doubling identity.		So the transform run twice is every layer run twice. It doubles every register once
+532	32	retain	One doubling for each of log base two N layers multiplies by N.		for each of its log2 N layers, which multiplies every register by N. Multiplying by N
+532	33	revise	Discarding the high bits is easier to check on a small clock.	Multiply by four on a clock of eight and list the four inputs giving zero.	pushes the top log2 N binary digits of a register off the end, so N values go to one
+532	34	retain	Independent coordinates give N to the N ways into the all-zero row.		in each of the N registers: N N inputs to one.
+532	35	retain	K is a maximum over outputs of a single run, so it bounds each predecessor count.		Now if one run of the transform sent at most K inputs to one, two runs would
+532	36	retain	The square root lower bound agrees with the butterfly-product upper bound.		send at most K times K. So K times K is at least N N , and K is at least 2( N/2) log2 N .
+532	37	retain	The maximum alone does not establish the same answer for every output.		Some output, then, gets exactly that many. And every output the transform reaches
+532	38	retain	Addition and subtraction allow translating between different sets of predecessors.		gets as many as every other, because the transform is nothing but adding and
+532	39	retain	The difference of two inputs giving one result has zero image.		subtracting: two inputs land on the same output exactly when their difference lands
+532	40	revise	Give the reader both directions of the pairing that proves equal pile sizes.	Add a zero input to a chosen preimage, then undo this by subtraction.	on all zeros, so each output that’s reached has as many inputs as the row of zeros
+532	41	revise	The isolated final word finishes an abstract sentence without returning to eight registers.	Finish on 4,096 starting rows for each reachable eight-register answer.	has.
+533	1	retain	The running title is still testing which rule for numbers supplies the toll.		I.19 Where the toll comes from the job   533
+533	2	revise	Rounding needs a number of kept digits and a tie rule before counting losses.	Start with a three-digit binary float the reader can enumerate.	Floating point rounds, which is a third case, and what it forgets depends on the
+533	3	revise	Fifty-three is the precision of the usual binary64 format, not the universal meaning of float.	Use it again when turning to widely separated sizes.	numbers. A float keeps a fixed count of leading binary digits, 53 of them in the
+533	4	revise	Same size here means a common fixed leading-place exponent and positive inputs.	Spell this out and list all four possibilities at precision three.	usual kind. Hand the butterfly two numbers of a size, their leading digits in the
+533	5	revise	The exact signed difference is easier to see in last-place units.	Work with integers 4 through 7 before counting digits.	same place. The difference is smaller than either and comes out exact. The sum
+533	6	retain	The low bit of an even sum can be dropped without changing its value.		needs one digit more than there’s room for. If that last digit is a zero nothing is lost.
+533	7	revise	Even neighbour refers to the last retained digit, not the value's units digit.	Put 11 and 13 on either side of 12 and show 110 kept.	If it’s a one it’s rounded away, and by the usual rule, which sends a tie to the even
+533	8	revise	One step can mean the distance to the next float rather than an input unit.	Show the adjacent odd integers on the toy scale.	neighbour, the sum one step above a float and the sum one step below it both come
+533	9	retain	They round to the same output when that float wins both ties.		to that float.
+533	10	retain	Exact difference is the first handle for reconstructing a pair.		So how much can you get back from the two answers? The difference, exactly.
+533	11	revise	The reader needs a reason sum parity remains visible.	Subtracting instead of adding changes the result by an even number of units.	Whether the sum was odd or even, because a sum and a difference of whole numbers
+533	12	retain	The even sum can be read back in full.		are both odd or both even. An even sum is the float you’re holding. An odd one is
+533	13	revise	The odd-sum alternatives each need to be tested against the allowed inputs.	Use (6,5) and (7,6), which really collide.	its neighbour on one side or the other. And a sum and a difference give back both
+533	14	retain	Pair recovery uses both reconstructed sum and exact difference.		numbers. So at most two pairs land on one. The last digit is a one for half the pairs,
+533	15	revise	An at-most-one-bit loss on half the inputs gives only a weak inequality.	Prove the strict average by exhibiting an odd-sum pair with no partner.	so numbers of a size cost never more than one bit a butterfly and less than half a bit
+533	16	revise	Average requires a distribution over pairs.	Choose the two fixed-size inputs independently and uniformly.	on average.
+533	17	retain	Relative size changes the answer even while precision stays fixed.		Now hand it a big number and a small one. The small one’s low digits fall off
+533	18	retain	Lost low digits need a quantitative condition tied to the rounding intervals.		the end of both answers, more of them the smaller it is. Once its leading digit is
+533	19	revise	Fifty-five applies specifically at precision 53.	Give the general p plus two condition as well.	fifty-five binary places below the big one’s, it’s less than a quarter of the step from
+533	20	retain	A quarter of the upward gap leaves room for the narrower downward gap.		the big number up to the next float and less than half the step down to the one
+533	21	revise	The spacing immediately below can halve at a power of two.	Mark both neighbouring floats before moving left and right.	before, so adding it or taking it away rounds straight back. Both answers are just
+533	22	retain	Only the 52 free significand digits are lost at the specified smaller size.		the big number, and all 52 digits that told one small number from another are gone.
+533	23	revise	The calculation here concerns the plain rounded sum and difference.	Keep the scope on a butterfly within exponent range.	So a transform in floats owes, for every butterfly, somewhere between nothing and
+533	24	revise	A whole smaller number can mean its unknown exponent as well.	Fix its leading-place exponent when counting incoming pairs.	the whole of the smaller number that went in, and which it is depends on the data.
+533	25	revise	Undoing rounded work deserves an example whose overwritten register can be recovered.	Round half of 3 down and add it to 5 while keeping the 3.	There’s a way to owe nothing, and it’s the butterfly’s own trick. A sum and a
+533	26	retain	Sum and difference parity has already done its job in the preceding proof.		difference of whole numbers are both even or both odd, so the last digit of the sum
+533	27	revise	Dropping a determined parity bit differs from throwing away unknown rounding information.	Use a directly reversible integer update to show the broader construction.	is already in the difference and can be dropped without loss. More generally, add
+533	28	revise	The outer addition must support exact cancellation.	Specify ordinary whole numbers or a fixed wrapping period.	to one register an amount worked out from the other and rounded however you
+533	29	retain	Keeping the second register is why the rounded amount can be reconstructed.		like. The other register hasn’t changed, so the same rounded amount can be worked
+533	30	retain	Subtracting that amount works only under the specified arithmetic.		out again and subtracted, and the step is taken back exactly. A. R. Calderbank,
+533	31	retain	The four researchers retain credit for the wavelet construction.		Ingrid Daubechies, Wim Sweldens and Boon-Lock Yeo built whole-number wavelet
+533	32	retain	The date is attached to their integer-to-integer transform.		transforms out of such steps, published in 1998, and a transform built that way
+533	33	retain	Rounding is harmless in these particular steps because their full inputs are recoverable.		rounds and forgets nothing.
+533	34	revise	The reader can try the comparator with the two cards in the picture.	Start with 3 and 5 before giving the operation its name.	Sorting is the other way round, and the book has been here before. A comparator
+533	35	retain	Putting the smaller first matches both possible input orders.		looks at two registers and puts the smaller first. Afterwards you can’t tell whether it
+533	36	revise	Not every comparator in a partly sorted reachable set loses a whole bit.	Scope the collision to the two pictured starts and use at most two to one in general.	swapped them: two rows have become one. That’s a merge of one bit. A network
+533	37	retain	Holding the individual values fixed leaves only their incoming order to vary.		that sorts N different numbers sends all the orders they could have come in to the
+533	38	retain	The falling product counts possible orders by filling one place at a time.		same sorted row, and there are N times N − 1 times N − 2 and so on down to 1
+533	39	revise	At most halves can read as an upper bound on how many remain.	Count backwards from one final order: each comparator can introduce at most two possible predecessors.	of those, written N!, and each comparator at most halves the number of rows still
+533	40	retain	Eight factorial is 40,320 under that count.		apart, so it needs at least log2 N! comparators. For eight numbers there are 40,320
+533	41	retain	Fifteen two-way comparisons cannot resolve all the starting orders.		orders. Fifteen yes-or-no answers can distinguish only 32,768, so we need at least
+534	1	retain	The running appendix title sits above the continuation of the eight-card count.		534   I Working out the strip, the tree and the registers
+534	2	revise	The name credit needs the fixed-comparison-network restriction.	Say the choice of wires is fixed before seeing the cards.	sixteen. Can we sort with sixteen? Robert Floyd and Donald Knuth proved that the
+534	3	retain	Nineteen is the minimum, whereas bitonic names one construction.		fewest comparators that sort eight is nineteen. One design, called a bitonic sorter,
+534	4	retain	Twenty-four counts comparators in that particular eight-input design.		uses twenty-four. It builds sequences that rise and then fall before putting them in
+534	5	retain	The twelve-card game is about information from comparisons and can make the log count tangible.		order. This is the card game of chapter twelve, where twelve cards took at least
+534	6	revise	Twenty-nine comparisons is a rounded counting bound, not exactly twenty-nine bits of erasure.	Distinguish the question count from losing the starting order.	twenty-nine questions, read as a toll: a question whose answer you don’t keep is a
+534	7	revise	Spare room can preserve the entire order after sorting.	Ask what is allowed to accompany the finished row.	merge. No amount of room gets under it. You can keep every comparator’s answer
+534	8	retain	Per-comparison swap decisions suffice to undo the network in reverse.		in a spare bit and merge nothing, but then the bits are what you’re holding, and the
+534	9	retain	Clearing all copies while keeping just the sorted cards is the relevant final condition.		bill comes when you clear them.
+534	10	retain	The upper curved arrow names the already ordered case.		in order already: left alone
+534	11	retain	The upper-left pair reads 3,5, matching the unchanged outcome.		3      5
+534	12	revise	The output label is pale on the original page.	Darken the smaller-first heading above the two final cards.	SMALLER FIRST
+534	13	retain	Two rows to one belongs at the junction, 3,5 are the output cards.		two rows to one                  3      5
+534	14	retain	The lower-left pair reads 5,3, reversing the first trial.		5      3
+534	15	retain	The lower curve labels exactly the case that swaps.		out of order: swapped
+534	16	retain	The caption identifies the operation and each of the two paths.		A comparator puts the smaller first: one row goes through as it is, the other is swapped, and the same row
+534	17	retain	The same output on both runs establishes a collision at the chosen interface.		comes out both times. Two rows have become one.
+534	18	retain	The one-pass job needs an observable memory and an explicit charge.		There’s a job small enough to settle completely, and it shows the job and the
+534	19	retain	Only one left-to-right reading is allowed, even though the row survives.		room at work together. A row of n bits goes by once, left to right. The machine has
+534	20	retain	W counts all memory states, not the number of binary storage cells.		a fixed number of states to remember in, W of them, and for each bit it has two
+534	21	retain	The two transition tables are chosen separately at every position.		tables, one for a 0 and one for a 1, that say which state to go to from each state.
+534	22	retain	The final memory state is all the machine uses to report its answer.		At the end the state has to tell you one thing about the row. The row stays on the
+534	23	retain	Leaving the row on the table separates memory loss from destroying input bits.		table; what’s charged is what the machine does to its own memory. A table that
+534	24	revise	To price a position a reader must examine both complete tables.	Take the maximum pile over both cards even if one run uses the cheaper table.	sends two states to one has merged them. Count it the way chapter six does: a step
+534	25	retain	Two-to-one and four-to-one supply usable examples for the logarithmic scale.		whose worst pile is two states costs one bit, four states two bits, and in general the
+534	26	revise	A total price needs a rule for combining the positions.	Add the per-position logarithms explicitly.	base-two logarithm of the pile.
+534	27	retain	Odd parity needs two possible memory answers.		Ask whether the number of 1s is odd. Two states do it for a row of any length
+534	28	revise	The two free transitions are permutations, with even as the start.	Name both states and follow the effect of seeing a 1.	and nothing is ever charged: stay where you are on a 0, swap on a 1. Both tables
+534	29	revise	Undoing the update requires knowing which input bit selected the card.	State that condition on the backwards experiment.	can be run backward.
+534	30	retain	A one-anywhere test has to keep either an all-zero or a positive history alive.		Now ask whether there’s a 1 anywhere. With two states, “none yet” and “seen
+534	31	retain	From the second bit on the two-state 1 table merges both reachable states.		one”, a 1 has to send both states to “seen one”. That’s a merge of one bit, and it
+534	32	retain	The first position differs because only the start is reachable at that moment.		comes at every bit of the row after the first. More states put the charge off, and
+534	33	revise	More room can buy later free steps as well as postponing the initial charge.	Play a five-bit row in four states and examine the fourth and fifth cards.	here’s for how long.
+534	34	revise	One distinguished zero-history state and several possible yes states need labels.	Use a cross and a set of circles on the memory drawing.	Follow two things as the bits go by: the state the machine is in if every bit so far
+534	35	retain	The two kinds are defined at the same prefix length.		was 0, and the set of states it could be in if some bit was a 1. The first can never be
+534	36	retain	An identical suffix of zeros preserves the alleged collision.		in the second. If it were, a row with a 1 in it followed by nothing but 0s would end
+534	37	retain	The final answers must differ, ruling out a crossed circle.		where the row of all 0s ends, and the machine couldn’t tell them apart. So the set
+534	38	retain	At most W minus one circles leaves the crossed state available.		never has more than W − 1 states in it.
+535	1	retain	The same job continues under the running heading before the one-bit update.		I.19 Where the toll comes from the job   535
+535	2	retain	Feeding a 1 is a hypothetical transition for every reachable start.		Now let one more bit come in, and say it’s a 1. The table for 1 sends the all-zero
+535	3	retain	The cross plus all the circles gives a distinct set of starting points.		state and every state of the set into the new set. That’s one more state than the set
+535	4	retain	The extra start does not imply an extra destination when the map merges.		had. If the table piles nothing up they all stay apart, and the set has grown by one.
+535	5	retain	An injective update extends the circled set by at least one, up to its room limit.		It can do that W − 1 times, and then it’s full.
+535	6	revise	After a paid merge the next position can be free, contradicting the literal every-bit claim.	Give an explicit fourth paid card and fifth free card, and sum savings over positions.	From there on every bit needs a table that piles states up to make room. A table
+535	7	revise	At a fresh position it is the previous circle count plus the cross that is to be divided.	Count a plus one starts, bound their destinations by (a plus one) divided by k.	that piles them two to one can halve the set at best, which clears at most W/2 states
+535	8	retain	A four-to-one pile indeed costs two bits but does not cover the missing three-to-one case.		for its one bit. Four to one costs two bits and clears at most three quarters of them,
+535	9	revise	Bigger piles needs proof for all integer sizes, particularly three.	Check 27 exceeds 16 to handle three, then bound all k of four and above together.	which is less than W/2 a bit, and bigger piles are a worse bargain still. So each
+535	10	retain	The saving per bit is an upper bound independent of the current number of circles.		bit of toll makes room for at most W/2 more bits of the row, and a machine that
+535	11	revise	The last inequality needs both its lower bound on circles and their room ceiling.	Telescope the per-position changes from the empty starting set.	answers the question for n bits has
+535	12	retain	W sits above the fraction bar and refers to all states of memory.		W
+535	13	retain	The displayed inequality is a ceiling on row length for the given total price.		n ≤ (W − 1 ) +        × toll,
+535	14	retain	The denominator two applies only to the factor multiplying toll.		2
+535	15	retain	Substituting two to the S gives the rate per bit of price.		and with W = 2S states that’s n ≤ (2S − 1) + toll × 2S−1 . It’s the strip’s law over
+535	16	retain	The strip comparison is about the shape, not identical models or paid operations.		again in shape: so far for nothing, then so many more for each bit paid. I had a
+535	17	retain	The two-state exhaustive search ends at length eight.		computer try every machine with two states on rows of up to eight bits and every
+535	18	retain	Four-state results stop at nine; the search includes position-dependent tables.		machine with four on rows of up to nine. The least toll is what the line above allows,
+535	19	revise	Rounding the general lower bound to an integer is supported at the small tested sizes only.	Give the exact finite lists instead of implying integrality of all logarithmic charges.	rounded up to a whole bit, every time: n − 1 for two states, and for four states
+535	20	retain	The four-state examples have zero price through three bits.		nothing up to three bits and then a bit for every two.
+535	21	retain	The summary should come back to what arrived on the reader's table.		So the toll of a run has two sources, and this chapter is about one of them. One
+535	22	revise	Outputs may have many original inputs even when other memory retains their differences.	Ask explicitly for output alone at the finish.	is the job. If the function sends many inputs to one output, anyone who computes it
+535	23	retain	The row law prices contraction of the full state under its stated ruler.		pays the halvings, by the row law of chapter six, and no schedule helps. Sorting is
+535	24	revise	The wrapping example refers to the sum-and-difference transform only.	Keep that name in the recap instead of treating all transforms as twelve-bit losses.	all of that kind, and so is the wraparound transform, and so is a transform in floats,
+535	25	retain	The plain float's loss depends on the input distribution and on which pair of outputs survives.		by an amount that depends on its data. So is asking for a 1 in a row read once,
+535	26	retain	One-pass OR measures the memory's obligation even with the complete input untouched.		where room puts the charge off and can’t cancel it, and asking whether the 1s are
+535	27	retain	Parity uses the two free permutations at every position.		odd, by the same count, owes nothing.
+535	28	retain	The second source of cost is the room allowed during the computation.		The other is room. A job that forgets nothing, like a chain of steps each of which
+535	29	retain	A reversible chain can require a paid game move if the available stock and deadline demand it.		could be undone, can still be made to forget along the way, because there aren’t
+535	30	retain	The exact price list is for the strip's rules, stock and pace.		registers enough to hold what the undoing needs. That’s the strip, and the price list
+535	31	retain	Tree and table results use their own schedules and constraints.		is its exact rate. It’s the tree and the table too, at the rates of the last section. The
+535	32	retain	The exact arithmetic butterfly overwrites both inputs together by a reversible primitive.		exact transform has neither: it’s one-to-one, and it’s shaped so that it never needs a
+535	33	retain	No extra register is needed in the stipulated pair-update model.		register it doesn’t have.
+535	34	retain	Machine checks are most meaningful when their settings and scope survive the summary.		Whatever in this section was small enough to try, I had a computer try: the
+535	35	retain	Reversing the arithmetic and playing the graph test two different move rules.		penny game on the eight-point graph, the exact transform done in place and undone,
+535	36	retain	The count of incoming rows was tried at four and eight places.		the piles of the wraparound transform for four points and for eight, four sorting
+535	37	retain	The sorting networks were tried at their corresponding input sizes.		networks on every order of four and of eight numbers, the rounded butterfly on
+535	38	retain	Three through eight digits describes the short-float experiments, and two/four refers to memory states.		short floats of three to eight digits, and every one-pass machine of two states and of
+535	39	retain	The machine checks support the worked examples and finite minima within their stated size ranges.		four. It found what the arguments say.
 536	1	pending			536   I Working out the strip, the tree and the registers
 536	2	pending			I.20 Found, chosen, and what’s left
 536	3	pending			Found on the strip: read the pinned pennies off the board. They tell you which

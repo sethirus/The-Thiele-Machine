@@ -5019,7 +5019,7 @@ odd prime with a root of unity of order $n=2^d$, done on $n$ registers by $\tfra
 that each overwrite the two registers they read, is a list of bijections of $(\Z/p)^n$: no step of it sends
 two states to one.
 \item[(b)] On $\Z/2^k$ the butterfly $(a,b)\mapsto(a+b,\ a-b)$ sends exactly two pairs to each pair it
-reaches. If $2^k\ge n=2^d$, the transform built from it on $n$ registers sends exactly
+reaches. If $2^k\ge n=2^d$, the Walsh--Hadamard transform built from these unweighted butterflies on $n$ registers sends exactly
 $2^{(n/2)\log_2n}$ inputs to each output it reaches.
 \item[(c)] If each of $g_1,\dots,g_c:X\to X$ sends at most two points to one, then
 $g_c\circ\dots\circ g_1$ sends at most $2^c$ points to one. A comparator, which puts the smaller of two
@@ -5050,7 +5050,7 @@ On these two graphs the marks of the penny game are not the toll. The game on a 
 as values that may be wanted again, and on the eight-point butterfly graph it finds that three pennies
 reach no output, four reach each output without a mark, and holding all eight outputs takes ten: the last
 output goes on beside the other seven and its own two inputs. By (a) the transform itself needs eight
-registers, twelve steps and no merge, each of the three at its least. By (b) and (c) what a transform on
+registers for eight separately held outputs, twelve steps when each prescribed butterfly counts as one operation, and no merge. The twelve count refers to this network. By (b) and (c) what a transform on
 wrapping integers or a sorter must merge is fixed by the function: under the halving rule
 (Definition~\ref{spec:halving}) a run that sends $2^b$ states to one costs at least $b$
 (Proposition~\ref{spec:row-shrinks}), whatever its registers and its time, so sorting $n$ keys costs at
@@ -5480,7 +5480,7 @@ written as steps of that form, with the rounding inside $r$, forgets nothing.
 exactly, and $2^p\le a+b<2^{p+1}$ has $p+1$ digits: an even sum is kept exactly, and an odd sum goes to the
 multiple of 4 beside it, the same for $4k-1$ and $4k+1$. The difference and the rounded sum give the sum
 back up to that choice, and the sum and the difference give $a$ and $b$. The sum is even for exactly half
-the pairs, and some pair with an odd sum has no partner inside the range.
+the pairs, and the odd-sum pair $(2^p-1,2^{p-1})$ is uniquely identified by its difference, the largest possible. Thus under uniform independent inputs strictly fewer than half the pairs have even one partner.
 (ii) Here $b<2^{e-d+1}\le2^{e-p-1}$, which is a quarter of the gap from $a$ to the next number above it and
 at most half the gap to the next below. So both $a+b$ and $a-b$ round to $a$.
 (iii) The inverse is $(u,y)\mapsto(u-r(y),y)$.
@@ -5523,7 +5523,7 @@ sends at most $m_t$ states to one, $|A_t|\ge(|A_{t-1}|+1)/m_t$, so
 |A_t|\;\ge\;|A_{t-1}|+1-(|A_{t-1}|+1)\Bigl(1-\frac1{m_t}\Bigr)\;\ge\;|A_{t-1}|+1-\frac W2\,b_t ,
 \]
 using $|A_{t-1}|+1\le W$ and $1-1/m\le\tfrac12\log_2m$ for every whole $m\ge1$ (equality at $m=1,2$;
-$\tfrac23<\tfrac12\log_23$ at $m=3$; and for $m\ge4$ the left side is below $1\le\tfrac12\log_2m$). Summing from $|A_0|=0$ gives $W-1\ge|A_n|\ge n-\tfrac W2B$. For
+$\tfrac23<\tfrac12\log_23$ at $m=3$, since $2^4<3^3$; and for $m\ge4$ the left side is below $1\le\tfrac12\log_2m$). Summing from $|A_0|=0$ gives $W-1\ge|A_n|\ge n-\tfrac W2B$. For
 parity take $f_{t,0}$ the identity and $f_{t,1}$ the swap of the two states.
 \end{proof}
 
@@ -5534,7 +5534,7 @@ here $2^{S-1}$ and there $2^{S-2}$ a mark. But the two tolls have different sour
 nothing and the toll is forced by the room; OR loses $n-1$ bits whoever computes it with two states, and
 room buys the toll down. A search of every machine with two states for $n\le8$ and with four states for
 $n\le9$ (\texttt{monograph/checks/ch22\_or\_stream.py}) finds the least $B$ to be the bound rounded up to a
-whole bit every time: $n-1$ for two states and $\lceil(n-3)/2\rceil$ for four. The proposition is proved
+whole bit every time: $n-1$ for two states and $\max(0,\lceil(n-3)/2\rceil)$ for four. The proposition is proved
 in Coq, on the standard library's real numbers for the logarithm, in
 \texttt{monograph/checks/ch22\_or\_stream.v}.
 \end{remark}

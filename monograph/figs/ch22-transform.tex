@@ -1,4 +1,4 @@
-\begin{thfigure}{The eight-point transform: three layers of eight nodes over the input, each worked out from two in the layer below. Any one output is the root of a tree of height two, so four pennies reach it and three can't.}
+\begin{thfigure}{The shaded strip holds the eight inputs. Pennies go on the circles. Follow the heavier lines from the top left: one output needs two circles below it, and those two need four more.}
 \begin{tikzpicture}[x=1cm,y=1cm]
   \def\cx#1{0.45+1.25*(#1)}
   % the input, always there: a strip of eight squares
@@ -27,6 +27,6 @@
   }
   \node[th small,anchor=west] at (9.75,4.5) {the outputs};
   \node[th small,anchor=west,align=left] at (9.85,0.03) {the input,\\always there};
-  \node[th redlabel,anchor=south west] at (0.25,4.85) {one output, and all it's worked out from};
+  \node[th redlabel,anchor=south west] at (0.25,4.85) {one output and the six circles it needs};
 \end{tikzpicture}
 \end{thfigure}
