@@ -1,0 +1,10 @@
+\begin{thfigure}{Cut along both diagonals on the left. On the right the four pieces fit around a second square of the same size. Follow one sloping outside edge past the middle seam.}
+\begin{tikzpicture}[x=0.90cm,y=0.90cm]
+  \draw[th pen] (0,0) rectangle (2,2);
+  \draw[th pen,dashed] (0,0)--(2,2) (0,2)--(2,0);
+  \begin{scope}[shift={(6,0)}]
+    \draw[th pen] (0,0) rectangle (2,2);
+    \draw[th pen,line width=1.3pt] (-1,1)--(1,3)--(3,1)--(1,-1)--cycle;
+  \end{scope}
+\end{tikzpicture}
+\end{thfigure}
