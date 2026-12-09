@@ -1835,12 +1835,12 @@ the side it came from. So what made one direction look inevitable?
                   In 1896 Ernst Zermelo asked an even less comfortable question. Leave the gas
               alone. Could it come back by itself? He used a result Henri Poincaré had proved
               in 1890. Imagine marking out a little range of possible starting arrangements,
-              specifying both the positions and the speeds of the molecules. As those arrangements
-              evolve, their region can stretch and change shape. Suppose its volume stays the
-              same and the total volume available to all the arrangements is finite. Under those
-              conditions, from almost every start the system eventually comes as close as you ask
-              to its starting arrangement, over and over. That’s what recurrence means here. It
-              needn’t come back exactly.
+              specifying where each molecule is and how fast and in which direction it is moving.
+              As those arrangements evolve, their region can stretch and change shape. Suppose
+              its volume stays the same and the total volume available to all the arrangements is
+              finite. Under those conditions, from almost every start the system eventually comes
+              as close as you ask to its starting arrangement, over and over. That’s what recurrence
+              means here. It needn’t come back exactly.
                   Boltzmann’s reply was about the wait. A return could take so long that nobody
               would live to see one. The historian of physics Jos Uffink describes the reply
               as drenched in sarcasm and bitterness, and Zermelo’s paper as a careful logical
@@ -14452,7 +14452,7 @@ preparation. In a finite set an instruction with a different landing for every s
 every state. The one-ended shift is why that last inference fails on an endless set.
     On a line, pouring one share into every point won’t work either. Pick a patch
 instead. In a physical model a patch might include a range of positions and a range
-of speeds. To check the even spread, choose a patch at the finish and measure
+of velocities. To check the even spread, choose a patch at the finish and measure
 the set of all the starts that land there. It must have the same size as the finish
 patch. Liouville’s theorem uses this sort of volume for positions and momenta, the
 quantities that describe motion as well as location. Try sending every number on
@@ -17824,11 +17824,11 @@ most two units, half a centimetre by at most one, and so on with the same multip
 
 
                A Lipschitz bound is a promise like that, valid near the point we’re studying. In
-               a law of motion the state might include every position and speed. If the rate of
-               change of that state has a Lipschitz bound near each state on a motion, two solutions
-               that meet there agree both forward and backward for as long as both exist on the
-               same interval. That’s the uniqueness part of the Picard–Lindelöf theorem for the
-               time-independent laws here. A continuously differentiable rate has such a local
+               a law of motion the state might include each object’s position and velocity. If the
+               rate of change of that state has a Lipschitz bound near each state on a motion, two
+               solutions that meet there agree both forward and backward for as long as both exist
+               on the same interval. That’s the uniqueness part of the Picard–Lindelöf theorem for
+               the time-independent laws here. A continuously differentiable rate has such a local
                bound. On Norton’s dome the downhill acceleration near the top grows like the
                square root of the distance from the top. Move four times closer: the distance falls
                to a quarter, but the acceleration only falls to half. Keep doing that and the ratio
