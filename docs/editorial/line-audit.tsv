@@ -15997,160 +15997,160 @@ page	line	decision	reading	revision	original
 477	3	revise	The new basis spans the cleared words because the row operations can be undone.	Keep the same pivot available when recovering the originals.	the new penny set. They span exactly the cleared board, since adding w to a row
 477	4	revise	Adding the same pivot twice cancels, which proves the reverse inclusion.	Ask the reader to undo exactly those additions.	a second time recovers the old cleared row and w is present on both sides. That
 477	5	revise	An algebraic basis exchange supplies no permission to flip its old bit.	Try flipping 2 next in the worked position; it would require an unavailable whole 1.	settles what the rows can make. We still owe a play that gets the pennies there.
-477	6	pending			Reaching the table. Start with no pennies and no ghosts. A ghost is an absent
-477	7	pending			penny coordinate c that has been joined to a nonempty set Ac of the rows. A place
-477	8	pending			introduces a fresh penny whose row is its unit vector. Its reverse removes a whole
-477	9	pending			penny. A join at a fresh coordinate c toggles that bit on rows in Ac . All three require
-477	10	pending			the predecessor to be whole unless c = 1. A join leaves its predecessor out of its
-477	11	pending			support. Throughout such a play a ghost persists, with the same support: a later
-477	12	pending			join needs a fresh coordinate, and a penny carrying a ghost cannot be removed.
-477	13	pending			Omitting any selection of joins when replaying the history therefore leaves the other
-477	14	pending			moves legal. This can only make more pennies whole and more coordinates absent.
-477	15	pending			With every join erased, the places and removes alone reach the final penny set P in
-477	16	pending			the strip game, in the same room.
-477	17	pending			We prove by induction on the number of queries that these three kinds of move
-477	18	pending			suffice to reach a table for the final board. Write V and V ′ for the spans just before
-477	19	pending			and just after a query at k, and write C for clearing bit k. The spaces agree after
-477	20	pending			adjoining ek to each, so C (V ) = C (V ′ ). The predecessor required by the query is
-477	21	pending			whole on both sides and survives clearing. First construct a history ending on C (V ).
-477	22	pending			If k is absent from the pennies, omit the join at k wherever it occurred. This clears
-477	23	pending			exactly that coordinate. If k is a whole penny, remove it.
-477	24	pending			Otherwise k is a penny carrying a ghost. Let b be its first such ghost, with
-477	25	pending			support A containing k. Write the original history as a prefix, this join, and a suffix.
-477	26	pending			Immediately before the join, k is whole. After it, every member of A stays down and
-477	27	pending			k stays mixed. The suffix therefore never changes penny k or uses it to open a gate.
-477	28	pending			Replay the suffix from the prefix board with its joins omitted, including the join at b.
-477	29	pending			This reaches the original final pennies with the prefix ghosts alone. Now the gate
-477	30	pending			at k is open, since it was open on the final board. Remove k. Reverse the replayed
-477	31	pending			places and removes: none touches k or needs it as predecessor, and removing it frees
-477	32	pending			a slot. This reaches the prefix board with k gone. Place b in the freed slot. Its gate
-477	33	pending			was open at its original join and its predecessor was outside A.
-477	34	pending			At this instant the resulting rows are exactly the turned rows above. Replay the
-477	35	pending			original suffix on the turned table. A whole gate or a whole penny being removed
-477	36	pending			has no ghost, so it is outside A and its row is unchanged. A fresh coordinate stays
-477	37	pending			absent and exchanging k for b preserves room. For a join at c with support B, use
-477	38	pending			B again if k ∈/ B. Otherwise use {b} ∪ ( A △ B), where the triangle keeps just the
-477	39	pending			names on one list or the other. A name on both drops out. In the latter case the
-477	40	pending			pivot row acquires bit c. Every other new row acquires it just when exactly one of
-478	1	pending			478   I Working out the strip, the tree and the registers
-478	2	pending			its old row or its copy of the pivot acquired it. The gate predecessor is outside this
-478	3	pending			support because it was whole. Thus each step gives the turn of the corresponding
-478	4	pending			original table, and the span calculation above gives C (V ) at the end. This explicitly
-478	5	pending			constructs the history that eliminates a mixed removal.
-478	6	pending			It remains to recover V ′ from that cleared table. Its penny coordinates form a
-478	7	pending			basis of the projection C (V ′ ). If ek ∈ V ′ , then V ′ = C (V ′ ) + ⟨ek ⟩ is a direct sum.
-478	8	pending			Read that as two independent choices. Pick a cleared row, then choose whether
-478	9	pending			to put its bit at k back in. There is room for one more penny because dim V ′ is at
-478	10	pending			most the register budget. Place k. Otherwise each basis row of C (V ′ ) has exactly
-478	11	pending			one lift to V ′ : its two possible lifts differ by ek . Join k to precisely those rows
-478	12	pending			whose lift contains bit k, doing nothing for empty support. The predecessor lifts to
-478	13	pending			its own unit vector because it is whole in V ′ , so the join is legal. The lifted rows
-478	14	pending			span V ′ since their projections span C (V ′ ) and clearing is injective on V ′ . This
-478	15	pending			completes the induction. A register addition preserves span, and toggling a bit
-478	16	pending			under a whole predecessor gives just such a query. The construction thus applies to
-478	17	pending			every zero-erasure machine run, including zero or one register. The table gives a
-478	18	pending			reachable penny set with exactly dim V ′ pennies containing all its whole answers at
-478	19	pending			once. Rewinding a suffix may take extra ticks.
-478	20	pending			I.6 How soon can a register show the answer?
-478	21	pending			Take one empty register and watch it the first time it holds answer three all by itself.
-478	22	pending			Now suppose the next whole answer it shows is five. Two things have to happen
-478	23	pending			inside that same register. Three has to go and five has to come in. Even if they
-478	24	pending			happen the other way round, that’s two ticks. Only the first whole answer in a
-478	25	pending			register gets away with one tick. Count those first answers and you’ve got a floor for
-478	26	pending			the clock.
-478	27	pending			Say you have four registers and want to see answer ten. The machine had to
-478	28	pending			show one through nine along the way to unlock the following moves. At most four
-478	29	pending			answers can be firsts in their registers. Even if all four cost just one tick, the other
-478	30	pending			six cost at least two apiece. That’s sixteen ticks before we ask whether the rest of
-478	31	pending			the play can be made to fit. Here is the count with any number of registers.
-478	32	pending			Start S labelled registers at zero. A tick toggles one answer bit j in one register.
-478	33	pending			For j > 1 another register must hold the whole answer j − 1. A whole answer has
-478	34	pending			just its own bit set. Erasure and adding entire registers are outside this move rule. If
-478	35	pending			some register holds whole answer k after t ticks, then
-478	36	pending			t ≥ max(k, 2k − S).
-479	1	pending			I.6 How soon can a register show the answer?   479
-479	2	pending			Proof. Before bit k > 1 first appears anywhere, another register must hold the
-479	3	pending			preceding answer k − 1 by itself at the tick that introduces bit k. Following this
-479	4	pending			argument down shows that all k whole answers 1, . . . , k have appeared by time t.
-479	5	pending			Assign each its first appearance, in the register that holds it then. The first whole
-479	6	pending			answer assigned to a register takes at least one change from zero. Between one
-479	7	pending			assigned answer and the next in the same register, the first answer’s bit goes out and
-479	8	pending			the next one’s bit comes in. Working on the other registers can’t do either job. If d
-479	9	pending			answers were assigned to it, it accounts for at least 2d − 1 ticks when d > 0. With
-479	10	pending			u used registers, summing gives t ≥ 2k − u, and u ≤ min(k, S) gives both bounds.
-479	11	pending			The changes counted for different registers are disjoint because a tick changes only
-479	12	pending			one register.
-479	13	pending			A penny placement is a legal toggle into an empty register. A clean lift is a toggle
-479	14	pending			out of the register holding that answer. Each uses exactly one tick under the same
-479	15	pending			guard. To see explicitly where the lower bound is sharp, place 1, . . . , S in order. Keep
-479	16	pending			square S as an anchor. Remove S − 1, . . . , 1 in descending order, placing the next
-479	17	pending			new square after each removal. Every removal has its predecessor or the free source.
-479	18	pending			The new block to the right of the anchor has length S − 1. Keep its right endpoint as
-479	19	pending			the next anchor and repeat within the block, whose length decreases by one each
-479	20	pending			time. The successive numbers of new squares are S, S − 1, . . . , 1. Stopping when k
-479	21	pending			first appears takes k ticks up to S, and 2k − S ticks thereafter, through S(S + 1)/2.
-479	22	pending			This proves equality on that whole interval for every positive S.
-479	23	pending			For four registers this proves the first ten times, ending in 12, 14, 16 for answers
-479	24	pending			eight to ten. For five it proves the first fifteen, ending at 25 ticks. These are the
-479	25	pending			exact times for the remaining answers. The four-register certificate below and the
-479	26	pending			five-register proof in Section I.8 establish the lower bounds.
-479	27	pending			S   answers    minimum ticks
-479	28	pending			4    11–15     20, 24, 28, 32, 38
-479	29	pending			5    16–23     29, 33, 37, 41, 45, 49, 53, 57
-479	30	pending			5    24–31     61, 65, 71, 77, 83, 89, 97, 105
-479	31	pending			All four-register schedules and the five-register schedules through answer 28 can
-479	32	pending			be reconstructed from pennies as follows. Start at the empty set and queue each
-479	33	pending			new penny board once, in order of discovery. From a board try each square in
-479	34	pending			increasing order up to the target, toggling it when its predecessor is present or the
-479	35	pending			square is one, and rejecting any board larger than S. Store the predecessor of each
-479	36	pending			newly queued board. Stop upon discovering a board holding the target and follow
-479	37	pending			the stored predecessors back to the empty board. Each toggle in the resulting list
-479	38	pending			translates to the one-register move above. The book check reads the proposed lists,
-479	39	pending			checks that each new register board is a legal successor of its predecessor, counts
-479	40	pending			the list and tests for the requested whole answer at the end.
-480	1	pending			480   I Working out the strip, the tree and the registers
-480	2	pending			I.7 What four registers can do after answer ten
-480	3	pending			With four registers and no erasures, the first ticks for whole answers 11 through 15
-480	4	pending			are respectively 20, 24, 28, 32, 38. Here is a finite proof of the lower bounds. Encode
-480	5	pending			a board as the sorted list of its four register values. Sorting preserves every move: a
-480	6	pending			permutation takes the register being changed to its new position and sends a distinct
-480	7	pending			guard register to a distinct guard position. Equal copies cause no ambiguity. Picking
-480	8	pending			either equal copy as the target leaves the same multiset of possible guards among
-480	9	pending			the other three.
-480	10	pending			Let L0 consist of the four zeroes. To form Lt+1 , take each board of Lt , choose a
-480	11	pending			target register, and toggle either answer one or the bit immediately above any whole
-480	12	pending			answer in the other three registers. Sort each result, discard duplicates and discard
-480	13	pending			boards in earlier layers. Stop after L37 . Every first arrival at tick t + 1 extends a
-480	14	pending			board first reached at tick t, since a shorter prefix with the same register values
-480	15	pending			could be substituted. This proves the recurrence by induction. For reproduction, the
-480	16	pending			numbers of new boards, read from left to right in consecutive lines starting at tick
-480	17	pending			zero, are
-480	18	pending			1, 1, 2, 7, 22, 64, 183, 469, 1046, 2083,
-480	19	pending			3899, 6828, 11229, 17532, 26082, 36998, 50439, 66483, 84841, 104813,
-480	20	pending			125611, 146719, 167898, 188828, 208826, 226831, 242191, 255439,
-480	21	pending			267311, 277839, 287202, 295631, 302240, 306113, 307765, 307525,
-480	22	pending			303925, 295388.
-480	23	pending			How could you check the bottom of a price without trusting the search that wrote
-480	24	pending			it down? Start your own clock at zero. Suppose the number beside your board is
-480	25	pending			at most what your clock says. If every move leads to a number at most one higher,
-480	26	pending			your clock can never fall behind the number on the board. A board marked 20 is
-480	27	pending			out of reach on tick 19. Here are the exact checks for those numbers.
-480	28	pending			The certificate gives each listed board a label d. To verify it independently, check
-480	29	pending			that the empty board has label zero. For each row with d < 37, enumerate all
-480	30	pending			legal toggles and find a row with the resulting four values and label at most d + 1.
-480	31	pending			For each of the five answers, check that any row holding it has label at least the
-480	32	pending			claimed time. These tests imply the lower bounds even if the generator assigned
-480	33	pending			smaller labels than the true distances: induction on the actual play gives a matching
-480	34	pending			row with label at most its elapsed time for every prefix through tick 37. A first
-480	35	pending			arrival below its claimed time would give incompatible inequalities on that row. The
-480	36	pending			checked penny plays attain all five times. Permitting mixing therefore gives exactly
-480	37	pending			the penny times at four registers.
-480	38	pending			The finite check used 4,926,304 rows. To obtain the numbers starting with a
-480	39	pending			blank sheet, keep the first tick at which each requested whole answer occurs in a
-481	1	pending			I.8 Five registers reach answer 29 before five pennies   481
-481	2	pending			layer. For the last answer, generate the successors of layer 37 as well. The first
-481	3	pending			landing with answer 15 is at tick 38. A computer checked all the rows against the
-481	4	pending			move rule above.
+477	6	revise	A ghost was just defined, but now the reader needs instructions for producing one legally.	Start with an empty sheet and introduce the three allowed actions in sequence.	Reaching the table. Start with no pennies and no ghosts. A ghost is an absent
+477	7	revise	The support is the set of names whose rows carry the chosen bit.	Let the player choose the nonempty set and then give it a name.	penny coordinate c that has been joined to a nonempty set Ac of the rows. A place
+477	8	revise	Placing needs free room and a box absent from every row.	Give both conditions in the instruction for a new single-bit row.	introduces a fresh penny whose row is its unit vector. Its reverse removes a whole
+477	9	revise	A join can flip several rows on paper under one shared predecessor.	Keep that predecessor out of the selected rows so it still authorizes each flip.	penny. A join at a fresh coordinate c toggles that bit on rows in Ac . All three require
+477	10	revise	The input serves as the guard at 1.	Declare this for all three moves before the list.	the predecessor to be whole unless c = 1. A join leaves its predecessor out of its
+477	11	revise	What does it mean for a ghost to persist when I keep playing?	Ask which of the three instructions could take it back out.	support. Throughout such a play a ghost persists, with the same support: a later
+477	12	revise	A row carrying a ghost can't be deleted by the whole-penny lift.	Use this together with the fresh-box condition to preserve support.	join needs a fresh coordinate, and a penny carrying a ghost cannot be removed.
+477	13	revise	Skipping joins preserves later guards as well as the surviving named rows.	Replay the opening two-row example without its final join.	Omitting any selection of joins when replaying the history therefore leaves the other
+477	14	revise	A later move that used a whole penny still finds it whole when bits have been omitted.	Show why later placements, removals and joins still have their inputs.	moves legal. This can only make more pennies whole and more coordinates absent.
+477	15	revise	Skipping every join yields the right set of pennies without changing the peak room.	Use that strip play only after building a legitimate table history.	With every join erased, the places and removes alone reach the final penny set P in
+477	16	revise	The gap here is not algebra but the existence of that history.	Tell the reader that is the next obligation.	the strip game, in the same room.
+477	17	revise	The induction starts with an empty history for the blank board.	Say which earlier history we can use before a new query.	We prove by induction on the number of queries that these three kinds of move
+477	18	revise	The two spans are related by a toggle in one destination word.	Let the reader clear that one column in both lists.	suffice to reach a table for the final board. Write V and V ′ for the spans just before
+477	19	revise	Adjoining a vector to both is unnecessary to picture why the cleared lists agree.	Observe that each generating word now reads the same before and after.	and just after a query at k, and write C for clearing bit k. The spaces agree after
+477	20	revise	The whole predecessor is unchanged by clearing k.	Preserve that premise for rebuilding the after board.	adjoining ek to each, so C (V ) = C (V ′ ). The predecessor required by the query is
+477	21	revise	The intended intermediate target is exactly the common cleared list.	Name it before the three easy cases.	whole on both sides and survives clearing. First construct a history ending on C (V ).
+477	22	revise	A coordinate absent from the pennies might be a ghost or absent from every word.	Give these two cases separate instructions.	If k is absent from the pennies, omit the join at k wherever it occurred. This clears
+477	23	revise	If k is already whole its legal removal needs the open gate.	Use the actual query to supply it before confronting a mixed penny.	exactly that coordinate. If k is a whole penny, remove it.
+477	24	revise	A mixed penny requires a specific old history, not just a crossed-out column.	Give a five-row history with the first ghost at 3 on row 1.	Otherwise k is a penny carrying a ghost. Let b be its first such ghost, with
+477	25	revise	A prefix and suffix are easier to find with a bookmark before that first join.	Let the player mark the instruction itself.	support A containing k. Write the original history as a prefix, this join, and a suffix.
+477	26	revise	All rows in the support remain on the board since they now carry a persistent ghost.	Explain why k was whole immediately beforehand.	Immediately before the join, k is whole. After it, every member of A stays down and
+477	27	revise	Later joins can still alter bits in row k, so “never changes penny k” could mislead.	State precisely that later moves neither place nor lift k nor use it as guard; the worked row gains 8.	k stays mixed. The suffix therefore never changes penny k or uses it to open a gate.
+477	28	revise	Omitting the bookmarked join and all subsequent joins is a temporary replay of only later ordinary moves.	Put on 7 first and leave both joins out.	Replay the suffix from the prefix board with its joins omitted, including the join at b.
+477	29	revise	We keep early ghosts while making k whole at its original final position.	Explain why the final query's guard remains open there.	This reaches the original final pennies with the prefix ghosts alone. Now the gate
+477	30	revise	The reverse replay begins only after removing the newly whole k.	Lift 1 and then undo 7 beside the still-whole 6.	at k is open, since it was open on the final board. Remove k. Reverse the replayed
+477	31	revise	Removal frees a slot without disabling any guard the later ordinary moves used.	Show both legality and capacity on the reversed moves.	places and removes: none touches k or needs it as predecessor, and removing it frees
+477	32	revise	At the bookmark we can actually place b beside its original whole predecessor.	Use spare room from 1 to place 3 beside 2.	a slot. This reaches the prefix board with k gone. Place b in the freed slot. Its gate
+477	33	revise	The old guard cannot have been k because k was in the joined support.	Handle the input separately when b is 1.	was open at its original join and its predecessor was outside A.
+477	34	revise	“Exactly the turned rows” needs a check at this particular instant.	Show that at the first join the old row k held only k and b.	At this instant the resulting rows are exactly the turned rows above. Replay the
+477	35	revise	A later whole guard is outside the changed support, so its row stays whole.	Trace which rows gain a pivot before replaying the original suffix.	original suffix on the turned table. A whole gate or a whole penny being removed
+477	36	revise	The old absence condition for fresh boxes survives because the trade introduces no formerly absent bit.	Keep this beside the room count.	has no ghost, so it is outside A and its row is unchanged. A fresh coordinate stays
+477	37	revise	For a later join the branch depends on whether its old support contains k.	Name B as the new instruction's old recipients.	absent and exchanging k for b preserves room. For a join at c with support B, use
+477	38	revise	The symmetric-difference formula silently changes a join affecting two rows into one affecting three.	Calculate {1,4} against {1,2} and then add 3.	B again if k ∈/ B. Otherwise use {b} ∪ ( A △ B), where the triangle keeps just the
+477	39	revise	The common names cancel and the unmatched names survive two distinct flips.	Give the two sources of a flip in a nonpivot row.	names on one list or the other. A name on both drops out. In the latter case the
+477	40	revise	The renamed pivot receives c when the old k row did.	Use the actual 8 that reaches new 3 and the old row 4 in the example.	pivot row acquires bit c. Every other new row acquires it just when exactly one of
+478	1	retain	The appendix title stays clear of the upper continuation about the join's support.		478   I Working out the strip, the tree and the registers
+478	2	revise	The outgoing guard can't be selected even on the new list.	Use its absence from both A and B and the fact that b was a ghost.	its old row or its copy of the pivot acquired it. The gate predecessor is outside this
+478	3	revise	Each single replayed move commutes with the change of labels.	Explain why this maintains the target after every instruction.	support because it was whole. Thus each step gives the turn of the corresponding
+478	4	revise	At the end the reachable table spans the cleared old list.	Check the worked old and new spans by undoing a single row addition.	original table, and the span calculation above gives C (V ) at the end. This explicitly
+478	5	revise	This is a new history, not a legal one-step removal of a mixed penny.	Return the reader to the temporary rewind and original gate.	constructs the history that eliminates a mixed removal.
+478	6	revise	The proof must still restore the correct bits of the after board.	Ask what can be written in the k column, holding all other bits fixed.	It remains to recover V ′ from that cleared table. Its penny coordinates form a
+478	7	revise	“When e_k is in V prime” means a selectable whole k at the finish.	Translate it to two independent choices for each cleared word.	basis of the projection C (V ′ ). If ek ∈ V ′ , then V ′ = C (V ′ ) + ⟨ek ⟩ is a direct sum.
+478	8	revise	A choice of cleared word can be lifted to an actual original since the list came from clearing.	Start with any such original before changing k.	Read that as two independent choices. Pick a cleared row, then choose whether
+478	9	revise	Switching k on or off is available exactly because the whole k is present.	Apply that to count one fewer independent row before placement.	to put its bit at k back in. There is room for one more penny because dim V ′ is at
+478	10	revise	The final board fits, so the independent whole-generator case has a spare place.	Use the query guard to perform the extra placement.	most the register budget. Place k. Otherwise each basis row of C (V ′ ) has exactly
+478	11	revise	Without a whole k, the two possible lifts cannot both occur.	Add two candidates to see the impossible singleton.	one lift to V ′ : its two possible lifts differ by ek . Join k to precisely those rows
+478	12	revise	A join is needed only for rows whose unique original has its k bit set.	Handle an empty selection as leaving the table alone.	whose lift contains bit k, doing nothing for empty support. The predecessor lifts to
+478	13	revise	The predecessor's own unique original is unchanged and whole so the join excludes its guard.	State this condition only when a predecessor row is required.	its own unit vector because it is whole in V ′ , so the join is legal. The lifted rows
+478	14	revise	A sum of unique lifts is on the after list and clears to the desired word.	Use uniqueness again to prove it reconstructs that whole list.	span V ′ since their projections span C (V ′ ) and clearing is injective on V ′ . This
+478	15	revise	This finishes the induction for a single new query.	Move from the base and single extension to every finite run.	completes the induction. A register addition preserves span, and toggling a bit
+478	16	revise	A full row addition preserves the set of sums, and the legal flip is precisely the query.	Give these two facts with the no-wipe restriction.	under a whole predecessor gives just such a query. The construction thus applies to
+478	17	revise	The empty table supplies the boundary for zero registers.	Leave the one-register scope explicit.	every zero-erasure machine run, including zero or one register. The table gives a
+478	18	revise	The final penny set must cover all the whole answers at the same time.	Tie its size to the number of independent rows at that moment.	reachable penny set with exactly dim V ′ pennies containing all its whole answers at
+478	19	revise	The proof preserves room and zero wipes but may replay moves.	Ask the reader to count how many times the replay put on 7.	once. Rewinding a suffix may take extra ticks.
+478	20	retain	The heading asks a time question and comes immediately after our five-row replay.		I.6 How soon can a register show the answer?
+478	21	revise	“Take one empty register” can suggest the entire machine has stock one and can itself reach 3.	Start with S named rows, keep a finger on just the one that changes.	Take one empty register and watch it the first time it holds answer three all by itself.
+478	22	revise	“The next whole answer it shows” needs two distinct readings for the two-flip inference.	Use the journey from 3 alone to 5 alone in one physical row.	Now suppose the next whole answer it shows is five. Two things have to happen
+478	23	revise	Losing 3 and gaining 5 cannot be the same tick.	Let the reader try both orders under the one-bit rule.	inside that same register. Three has to go and five has to come in. Even if they
+478	24	revise	The initial single toggle is a lower bound rather than a guaranteed duration for the first assigned answer.	Give “at least one” for the first trip from blank.	happen the other way round, that’s two ticks. Only the first whole answer in a
+478	25	revise	Firsts are global sightings assigned to particular rows, not every new-looking entry there.	Use a slip recording each whole answer's first sighting.	register gets away with one tick. Count those first answers and you’ve got a floor for
+478	26	revise	The lower bound will be on total ticks over all labelled rows.	Bring back the replay that spent extra moves before resetting the clock.	the clock.
+478	27	revise	The four-register target gives ten distinct whole answers to account for.	Ask when the first bit 10 was introduced.	Say you have four registers and want to see answer ten. The machine had to
+478	28	revise	Touching a predecessor in a mixture is insufficient to authorize the next move.	Trace the whole 9 at insertion, then the earlier whole 8.	show one through nine along the way to unlock the following moves. At most four
+478	29	revise	At most four answers can be the first assigned on their slips.	Allow fewer than four such firsts without weakening the bound.	answers can be firsts in their registers. Even if all four cost just one tick, the other
+478	30	revise	The remaining distinct answers each follow a different one on the same row.	Calculate four plus twice six and explain why other rows can't shorten the trip.	six cost at least two apiece. That’s sixteen ticks before we ask whether the rest of
+478	31	revise	The sixteen is a floor, so the reader still needs a legal play.	Set the next question as whether four pennies can attain it.	the play can be made to fit. Here is the count with any number of registers.
+478	32	revise	Zero initialization and physical row names belong before the first example.	Introduce the clock by naming all S empty rows.	Start S labelled registers at zero. A tick toggles one answer bit j in one register.
+478	33	revise	The predecessor must be whole in a different row under the clock.	Put this among the rules before starting the count.	For j > 1 another register must hold the whole answer j − 1. A whole answer has
+478	34	revise	Wiping and adding a whole row would change the cost of this proof.	Put the whole-row button away and start an erasure-free play.	just its own bit set. Erasure and adding entire registers are outside this move rule. If
+478	35	revise	The stopping event is the first legitimately whole target.	State when to stop the clock and prove the bound for any tick showing it.	some register holds whole answer k after t ticks, then
+478	36	revise	Both terms of the maximum matter when there are more rows than answers.	Derive the two inequalities from the number of assigned rows in the proof.	t ≥ max(k, 2k − S).
+479	1	retain	The running I.6 question makes it clear this proof is about time rather than room.		I.6 How soon can a register show the answer?   479
+479	2	revise	The distinction between first touch and first whole appearance is essential.	Derive the predecessor sightings before assigning first whole appearances.	Proof. Before bit k > 1 first appears anywhere, another register must hold the
+479	3	revise	At the introducing move the predecessor lives in another row.	Follow that requirement recursively in the ten-answer example.	preceding answer k − 1 by itself at the tick that introduces bit k. Following this
+479	4	revise	All k are shown whole because k itself was required whole at the finish.	State the count for answers 1 through the requested k.	argument down shows that all k whole answers 1, . . . , k have appeared by time t.
+479	5	revise	The proof assigns each distinct answer only once to the row of its first appearance.	Start a slip per assigned row and exclude later repeats from the count.	Assign each its first appearance, in the register that holds it then. The first whole
+479	6	revise	A first assignment need not be the first movement of that row.	Use a lower bound on the entire trip from zero.	answer assigned to a register takes at least one change from zero. Between one
+479	7	revise	Two assignments to the same row are of different single-bit words.	Identify the old bit lost and the new one gained.	assigned answer and the next in the same register, the first answer’s bit goes out and
+479	8	revise	Intervening mixtures might do other useful jobs but they cannot remove that two-change floor.	Count only the flips in this row.	the next one’s bit comes in. Working on the other registers can’t do either job. If d
+479	9	revise	For d positive, one first and d−1 later assignments need 1+2(d−1) ticks.	Write out the subtraction and give unassigned rows zero.	answers were assigned to it, it accounts for at least 2d − 1 ticks when d > 0. With
+479	10	revise	The two restrictions on the number of assigned rows respectively give t≥k and t≥2k−S.	Place the displayed answer after this reasoning.	u used registers, summing gives t ≥ 2k − u, and u ≤ min(k, S) gives both bounds.
+479	11	revise	There is no double counting across rows.	Move the single-destination rule to the point where the d counts are added.	The changes counted for different registers are disjoint because a tick changes only
+479	12	revise	Each tick changes one physical row, even if its guard is on another.	Finish the row-sum proof before turning to attainable schedules.	one register.
+479	13	revise	A placement has an actual empty register as destination.	Translate the penny moves into one-bit flips when recovering a play.	A penny placement is a legal toggle into an empty register. A clean lift is a toggle
+479	14	revise	A lift likewise changes only the chosen row, guarded by its whole left neighbor.	Tell the reader to check both operations in a pair.	out of the register holding that answer. Each uses exactly one tick under the same
+479	15	revise	The general construction is hard to picture with only letters.	Place the first four pennies and supply all six lift/placement pairs.	guard. To see explicitly where the lower bound is sharp, place 1, . . . , S in order. Keep
+479	16	revise	Keep the block's right end as its anchor and remove the low ones in descending order.	Track 4, then 7, then 9 on the actual play.	square S as an anchor. Remove S − 1, . . . , 1 in descending order, placing the next
+479	17	revise	Each removal must still find a left neighbor even at the start of a later block.	Show where the previous anchor authorizes the leftmost lift.	new square after each removal. Every removal has its predecessor or the free source.
+479	18	revise	The new block beyond the anchor loses exactly one square in length.	Trace the shrinking blocks before using their lengths in the proof.	The new block to the right of the anchor has length S − 1. Keep its right endpoint as
+479	19	revise	Repeating within a block doesn't remove an earlier anchor.	Name the surviving 4 when working in 5, 6, 7.	the next anchor and repeat within the block, whose length decreases by one each
+479	20	revise	The sum of successive new block lengths is triangular.	Keep S through one as the list of new contributions.	time. The successive numbers of new squares are S, S − 1, . . . , 1. Stopping when k
+479	21	revise	Stopping early after a fresh placement is how each intermediate answer attains the floor.	Give one tick per arrival at first, then a lift and a placement per answer.	first appears takes k ticks up to S, and 2k − S ticks thereafter, through S(S + 1)/2.
+479	22	revise	Stock one is a boundary with no later block.	Include S=1 and k=1 in the general conclusion.	This proves equality on that whole interval for every positive S.
+479	23	revise	Answers 8 to 10 should each be attached to their tick counts.	Put 8, 9 and 10 in the schedule alongside ticks 12, 14 and 16.	For four registers this proves the first ten times, ending in 12, 14, 16 for answers
+479	24	revise	The five-register elementary proof ends at answer 15.	Place its 25 beside the transition to the later exact values.	eight to ten. For five it proves the first fifteen, ending at 25 ticks. These are the
+479	25	revise	The later values need their own lower-bound argument as well as plays.	Distinguish the constructed upper bounds from the two later exclusion proofs.	exact times for the remaining answers. The four-register certificate below and the
+479	26	revise	The reader needs to know which argument rules out speedups under this clock.	Point to the four-row check next and the five-row result in the same book.	five-register proof in Section I.8 establish the lower bounds.
+479	27	revise	The old table requires counting into a sequence under an answer range.	Put an actual answer number directly above each minimum.	S   answers    minimum ticks
+479	28	revise	Each entry for four rows can be read vertically.	Pair the five targets 11–15 with 20, 24, 28, 32 and 38.	4    11–15     20, 24, 28, 32, 38
+479	29	revise	The eight five-row entries starting at 16 need aligned answer numbers.	Separate this interval from the final eight values.	5    16–23     29, 33, 37, 41, 45, 49, 53, 57
+479	30	revise	The last five-row group contains the key 89 at 29, easy to misindex in a comma string.	Align 29 and 89 in a shared column.	5    24–31     61, 65, 71, 77, 83, 89, 97, 105
+479	31	revise	The penny witness claim stops at five-row target 28.	Preserve that explicit range before giving the reconstruction.	All four-register schedules and the five-register schedules through answer 28 can
+479	32	revise	Queuing means exploring all boards at the next time before exploring further.	Describe the search as writing the one-tick positions, then the new two-tick positions.	be reconstructed from pennies as follows. Start at the empty set and queue each
+479	33	revise	A reproducible search needs a fixed square trial order.	Try each square in increasing order before proceeding to the next board.	new penny board once, in order of discovery. From a board try each square in
+479	34	revise	A neighbor is needed for lifts as well as placements.	Say when to flip and apply the room condition specifically to placing.	increasing order up to the target, toggling it when its predecessor is present or the
+479	35	revise	A previous board in the search path can be confused with a required left neighbor.	Use an arrow to the earlier board to distinguish them.	square is one, and rejecting any board larger than S. Store the predecessor of each
+479	36	revise	Record the arrow only when a position is first discovered.	Stop on the first appearance of the whole target.	newly queued board. Stop upon discovering a board holding the target and follow
+479	37	revise	Walking backward gives the route in reverse order.	Tell the reader to read the reconstructed moves forward before executing them.	the stored predecessors back to the empty board. Each toggle in the resulting list
+479	38	revise	A penny schedule must be realized by the same timed register moves.	Translate a placement into an empty row and a lift out of that row.	translates to the one-register move above. The book check reads the proposed lists,
+479	39	revise	Checking the play gives a time and validates a sequence, not an exclusion of earlier arrivals.	Ask separately whether any mixture can beat it.	checks that each new register board is a legal successor of its predecessor, counts
+479	40	revise	Require the requested whole answer on the final board.	Keep that check with legality and the count of ticks.	the list and tests for the requested whole answer at the end.
+480	1	retain	The running appendix title leaves a new subsection starting below it.		480   I Working out the strip, the tree and the registers
+480	2	retain	The heading identifies the remaining four-register interval after the elementary clock bound.		I.7 What four registers can do after answer ten
+480	3	revise	The five target minima have just been tabulated, so repeating them as prose doesn't tell me what to test.	Try to arrive at 11 on tick 19.	With four registers and no erasures, the first ticks for whole answers 11 through 15
+480	4	revise	Sorted registers must preserve the freedoms and the restrictions of the named-row model.	Explain why a multiset of four words represents the search state.	are respectively 20, 24, 28, 32, 38. Here is a finite proof of the lower bounds. Encode
+480	5	revise	The sort order is unspecified in the prose, though the certificate has a concrete key.	Treat words as binary numbers with bit 1 in the lowest place.	a board as the sorted list of its four register values. Sorting preserves every move: a
+480	6	revise	Relabeling the target and support must preserve their distinctness.	Carry a move and its guard together when changing names.	permutation takes the register being changed to its new position and sends a distinct
+480	7	revise	The crucial concern with equal copies is whether one guard was consumed as the destination.	Keep every duplicate on the card.	guard register to a distinct guard position. Equal copies cause no ambiguity. Picking
+480	8	revise	Choosing either equal destination leaves every other copy usable.	Compare the remaining three entries before discussing the search.	either equal copy as the target leaves the same multiset of possible guards among
+480	9	revise	The proof now needs a worked example with duplicate positions.	Start from four blanks and show both genuinely new tick-two cards.	the other three.
+480	10	revise	A numbered layer is easier to understand after seeing the first three.	Write zero on the blank card, one on the first new board.	Let L0 consist of the four zeroes. To form Lt+1 , take each board of Lt , choose a
+480	11	revise	One may flip 1 unconditionally or use an entire predecessor in the other rows.	Try holding the only 1 as a guard for another row, and reject self-guarding.	target register, and toggle either answer one or the bit immediately above any whole
+480	12	revise	Sorting and deduplicating prevents revisiting earlier cards.	Show why flipping the first 1 down produces no new tick-two card.	answer in the other three registers. Sort each result, discard duplicates and discard
+480	13	revise	The search can stop at 37 for exclusion because the last requested time is 38.	Separate this lower-bound check from finding the attaining last successor.	boards in earlier layers. Stop after L37 . Every first arrival at tick t + 1 extends a
+480	14	revise	Shortest prefixes stay substitutable under row sorting.	Allow matching the names before the final move.	board first reached at tick t, since a shorter prefix with the same register values
+480	15	revise	This proves the first-visit recurrence, independently of the card totals.	Keep the proof beside the instruction to label a new card.	could be substituted. This proves the recurrence by induction. For reproduction, the
+480	16	revise	A long run of numbers with neither tick labels nor separators between decades invites an off-by-one error.	Give each count its own tick label.	numbers of new boards, read from left to right in consecutive lines starting at tick
+480	17	revise	The counts at later positions are new at that time only.	State “new cards” above each pair of columns.	zero, are
+480	18	revise	The first decade starts with one blank board and one tick-one board.	Keep all ten values and the worked explanation for tick two.	1, 1, 2, 7, 22, 64, 183, 469, 1046, 2083,
+480	19	revise	Ticks 10 through 19 constitute the next ten counts.	Place them in a labeled second pair of columns.	3899, 6828, 11229, 17532, 26082, 36998, 50439, 66483, 84841, 104813,
+480	20	revise	The line break after 255439 splits a decade in the original.	Set tick 27 and its count in the same cell pair.	125611, 146719, 167898, 188828, 208826, 226831, 242191, 255439,
+480	21	revise	The split before tick 36 hides which positions the large values represent.	Put each of these against its time including the maximum at 34.	267311, 277839, 287202, 295631, 302240, 306113, 307765, 307525,
+480	22	revise	Tick 37 is the last fully enumerated layer.	End the fourth pair at 37.	303925, 295388.
+480	23	revise	“Bottom of a price” could refer to marks even though we're now excluding an early tick.	Ask about the time floor beside the card counts.	How could you check the bottom of a price without trusting the search that wrote
+480	24	revise	I can check a lower-bound label without trusting the search that generated it.	Try an actual play with an independent clock.	it down? Start your own clock at zero. Suppose the number beside your board is
+480	25	revise	The adjacent label constraint is one-sided.	Check that every legal successor is present with label at most d+1.	at most what your clock says. If every move leads to a number at most one higher,
+480	26	revise	The label stays no larger than actual elapsed time.	Work out the contradiction for a hypothetical nineteenth-tick arrival.	your clock can never fall behind the number on the board. A board marked 20 is
+480	27	revise	A goal-specific label test is equally necessary for that contradiction.	List all three required checks explicitly.	out of reach on tick 19. Here are the exact checks for those numbers.
+480	28	revise	The label d applies to the whole sorted four-word card.	Start by finding the actual four blanks on a zero card.	The certificate gives each listed board a label d. To verify it independently, check
+480	29	revise	Only labels strictly below 37 need all successors checked.	Preserve the strict inequality and state the horizon in the proof.	that the empty board has label zero. For each row with d < 37, enumerate all
+480	30	revise	A proposed lookup must return the correct four words as well as an admissible number.	Tell the verifier to compare the result itself.	legal toggles and find a row with the resulting four values and label at most d + 1.
+480	31	revise	Every card that already holds a target alone needs a safe label.	State the first target test and all four remaining thresholds.	For each of the five answers, check that any row holding it has label at least the
+480	32	revise	Even imperfectly low labels can't prove an incorrect floor if both coverage and goal checks pass.	Explain the two incompatible inequalities on one actual play.	claimed time. These tests imply the lower bounds even if the generator assigned
+480	33	revise	Coverage is obtained by starting at blank and following the allowed move each tick.	Derive the bound inductively for the cards that path encounters.	smaller labels than the true distances: induction on the actual play gives a matching
+480	34	revise	The last required prefix is tick 37, not the full tick-38 layer.	Specify the limit of the lower-bound walk.	row with label at most its elapsed time for every prefix through tick 37. A first
+480	35	revise	An early arrival would have a goal label higher than the permitted clock.	Use 19 and 20 as numbers readers can compare.	arrival below its claimed time would give incompatible inequalities on that row. The
+480	36	revise	Attaining plays are needed for the equality as opposed to a floor.	Combine the checked penny schedules with the certificate.	checked penny plays attain all five times. Permitting mixing therefore gives exactly
+480	37	revise	The conclusion compares penny and mixing times at the same stock without erasing.	State that the exact values still allow mixtures under the chosen clock.	the penny times at four registers.
+480	38	revise	4,926,304 counts cards across the entire search.	Keep it with the 38 labeled layer totals.	The finite check used 4,926,304 rows. To obtain the numbers starting with a
+480	39	revise	A first appearance must be taken over whole answers, not arbitrary mixed occurrences.	Use the target-row condition when extending the search to the last layer.	blank sheet, keep the first tick at which each requested whole answer occurs in a
+481	1	retain	The running heading already names the five-register section about to start below the end of the four-register proof.		I.8 Five registers reach answer 29 before five pennies   481
+481	2	revise	Generating successors of tick 37 for detection differs from verifying their blanket coverage.	Test for a whole 15 at 38 after proving its exclusion through 37.	layer. For the last answer, generate the successors of layer 37 as well. The first
+481	3	revise	The verification applies to the actual sorted boards, not the mere list of layer counts.	Say which checks passed on the full cards.	landing with answer 15 is at tick 38. A computer checked all the rows against the
+481	4	revise	The attainable penny plays close the proof under the one-toggle move rule.	End with the matching times before starting a different register stock.	move rule above.
 481	5	pending			I.8 Five registers reach answer 29 before five pennies
 481	6	pending			Look at register four on tick 88. Picture two slips in its pile, marked 29 and 15.
 481	7	pending			Those are the names of two answers sharing one register. We want the 29 on its

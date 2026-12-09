@@ -101,7 +101,7 @@ III    The workbench                                      273
                G    Which paths cross Norton’s dome?                            516
                H    The count for a sealed quantum memory                       524
                I    Working out the strip, the tree and the registers           549
-               Sources                                                          647
+               Sources                                                          649
 Before you start
 
 Make a pencil dot on a sheet of paper and set it at the far end of the table. From
@@ -13708,7 +13708,7 @@ older penny can come off any of those boards for free. Use the same test on 35 a
 you get 356. Now your hand is empty and neither 3 nor 5 has a left neighbor. To
 reach 7 for free you’ll have to place some square a second time. We already did it
 in thirteen ticks. Eleven was too optimistic. Twelve can’t do it either: with eight or
-more placements in three slots we’d need at least five lifts. Page 602 works out how
+more placements in three slots we’d need at least five lifts. Page 604 works out how
 to find the fewest ticks on a strip with any specified length, hand and mark budget.
     Now draw a fork with two ends below and one square above. You may put a
 penny on either bottom end. To place one on the square above, both children must
@@ -13725,7 +13725,7 @@ out 182 I need to account for every possible play up to that length. Turn one fo
 around, with its whole left and right branches. The names of the squares change
 but the required children move with their parent, so the reflected play uses the
 same pennies, marks and ticks. In the count, boards that differ only by such swaps
-can share an entry. Page 629 gives the boards, the checking rule and the eleven
+can share an entry. Page 631 gives the boards, the checking rule and the eleven
 first-arrival times. Asking for the root alone, in the least possible room on a tree of
 any height, is a different job. I don’t know its exact general clock.
 
@@ -13746,7 +13746,7 @@ on its own counts as a readable answer; the mixture is one stored result. A sing
                itself. That’s the permission you need to toggle 15. On tick 89 you can read 29.
                Start five pennies in hand with that same zero-mark budget. The earliest a penny
                can cover 29 is tick 91. The game didn’t predict that saving. Giving the register a
-               different move did. Page 588 gives every move from the empty start and proves that
+               different move did. Page 591 gives every move from the empty start and proves that
                neither clock can do better.
                    What has this to do with the machine with a tape? Take the two runs where the
                tape ended up the same. Put back the room in which they ran. Did the work fit?
@@ -23326,190 +23326,288 @@ has 1 mixed with 3. Move the penny that named your row from 2 to 1. Right now
                with its predecessor ready. We have to build a legal history for the corresponding
                penny positions.
 
-               Reaching the table. Start with no pennies and no ghosts. A ghost is an absent
-               penny coordinate c that has been joined to a nonempty set Ac of the rows. A place
-               introduces a fresh penny whose row is its unit vector. Its reverse removes a whole
-               penny. A join at a fresh coordinate c toggles that bit on rows in Ac . All three require
-               the predecessor to be whole unless c = 1. A join leaves its predecessor out of its
-               support. Throughout such a play a ghost persists, with the same support: a later
-               join needs a fresh coordinate, and a penny carrying a ghost cannot be removed.
-               Omitting any selection of joins when replaying the history therefore leaves the other
-               moves legal. This can only make more pennies whole and more coordinates absent.
-               With every join erased, the places and removes alone reach the final penny set P in
-               the strip game, in the same room.
-                   We prove by induction on the number of queries that these three kinds of move
-               suffice to reach a table for the final board. Write V and V ′ for the spans just before
-               and just after a query at k, and write C for clearing bit k. The spaces agree after
-               adjoining ek to each, so C (V ) = C (V ′ ). The predecessor required by the query is
-               whole on both sides and survives clearing. First construct a history ending on C (V ).
-               If k is absent from the pennies, omit the join at k wherever it occurred. This clears
-               exactly that coordinate. If k is a whole penny, remove it.
-                                                         I.6 How soon can a register show the answer?   585
+               Reaching the table. Take the pennies off and clear the page. We want to recon-
+               struct a register play using just three instructions on a penny table. In all three,
+               working at box k needs the whole answer k − 1, except that box 1 has the input for
+               a neighbor.
+                • Put a penny on a box that occurs in no row yet, using a spare row. Give that row
+                  the single bit at the new penny.
+                • Remove a whole penny. Its row held only its own bit, so the box is now absent
+                  everywhere.
+                • Pick a fresh box and a nonempty selection of rows. Switch its bit on in each of
+                  those rows; this is a join. Keep the row supplying the predecessor out of the
+                  selection, so it can still authorize the next flip. The fresh box now occurs in the
+                  selected rows but has no penny of its own. It’s a ghost, and its support is the set
+                  of row names you picked.
+               Consider our two-row history. Omit the join of 1 to both rows at the end and you
+               get two ordinary pennies sitting on 2 and 3. The same trick works with joins in
+               the middle of a history. Once a ghost bit is in a row none of the three instructions
+               can remove it. A join works only at a fresh box, and a row carrying a ghost can’t
+               be removed as a whole penny. If you skip its join when you replay the history, the
+                                                         I.5 Which pennies tell you the whole word?   585
 
 
-    Otherwise k is a penny carrying a ghost. Let b be its first such ghost, with
-support A containing k. Write the original history as a prefix, this join, and a suffix.
-Immediately before the join, k is whole. After it, every member of A stays down and
-k stays mixed. The suffix therefore never changes penny k or uses it to open a gate.
-Replay the suffix from the prefix board with its joins omitted, including the join at b.
-This reaches the original final pennies with the prefix ghosts alone. Now the gate
-at k is open, since it was open on the final board. Remove k. Reverse the replayed
-places and removes: none touches k or needs it as predecessor, and removing it frees
-a slot. This reaches the prefix board with k gone. Place b in the freed slot. Its gate
-was open at its original join and its predecessor was outside A.
-    At this instant the resulting rows are exactly the turned rows above. Replay the
-original suffix on the turned table. A whole gate or a whole penny being removed
-has no ghost, so it is outside A and its row is unchanged. A fresh coordinate stays
-absent and exchanging k for b preserves room. For a join at c with support B, use
-B again if k ∈/ B. Otherwise use {b} ∪ ( A △ B), where the triangle keeps just the
-names on one list or the other. A name on both drops out. In the latter case the
-pivot row acquires bit c. Every other new row acquires it just when exactly one of
-its old row or its copy of the pivot acquired it. The gate predecessor is outside this
-support because it was whole. Thus each step gives the turn of the corresponding
-original table, and the span calculation above gives C (V ) at the end. This explicitly
-constructs the history that eliminates a mixed removal.
-    It remains to recover V ′ from that cleared table. Its penny coordinates form a
-basis of the projection C (V ′ ). If ek ∈ V ′ , then V ′ = C (V ′ ) + ⟨ek ⟩ is a direct sum.
-Read that as two independent choices. Pick a cleared row, then choose whether
-to put its bit at k back in. There is room for one more penny because dim V ′ is at
-most the register budget. Place k. Otherwise each basis row of C (V ′ ) has exactly
-one lift to V ′ : its two possible lifts differ by ek . Join k to precisely those rows
-whose lift contains bit k, doing nothing for empty support. The predecessor lifts to
-its own unit vector because it is whole in V ′ , so the join is legal. The lifted rows
-span V ′ since their projections span C (V ′ ) and clearing is injective on V ′ . This
-completes the induction. A register addition preserves span, and toggling a bit
-under a whole predecessor gives just such a query. The construction thus applies to
-every zero-erasure machine run, including zero or one register. The table gives a
-reachable penny set with exactly dim V ′ pennies containing all its whole answers at
-once. Rewinding a suffix may take extra ticks.
-
-
-I.6 How soon can a register show the answer?
-Take one empty register and watch it the first time it holds answer three all by itself.
-Now suppose the next whole answer it shows is five. Two things have to happen
+pennies still arrive and leave at the same places. Each later move that needed a
+particular whole predecessor still has one. A box that was absent is still absent, and
+every later join still has the rows it selected. Skip all the joins and you have a legal
+strip play reaching exactly those pennies, in the same room. Now we have to earn
+the history we’re allowed to replay.
+    Work one register query at a time. From blank, the empty history does the job.
+Suppose we’ve made a table for the list before a query at k, and want a table for
+the list after it. Clear column k on both lists on paper. You get the same list: the
+query only toggled that bit in its destination, so all the generating words agree after
+clearing. The required predecessor, if there is one, is still whole. First we’ll build a
+history for that common cleared list. If k was absent there’s nothing to change. If it
+was a ghost, omit its join in the old history. If it was a whole penny, use the open
+gate to remove it. The awkward case is the penny whose own row still has another
+bit in it. You can’t just lift that penny. Here’s an actual one you can try lifting.
+    Give yourself five rows. Get ordinary pennies on 1, 2, 4 and 6. One way is to
+place 1, 2, 3 and 4, lift 3 beside 2, place 5 and 6, then lift 5 beside 4. The busiest
+moment uses all five rows. Now join bit 3 to rows 1 and 4, using whole 2 as the
+guard. Place 7 beside 6. Finally join bit 8 to rows 1 and 2, using 7 as the guard. The
+input lets the register machine flip bit 1 out of row 1. On the table, though, row 1
+is carrying 3 and 8 along with its own name. The simple remove instruction won’t
+take it.
+    Go back to the moment before the first join. Play only the later penny move for
+now: put on 7. The joins haven’t happened this time, so 1 is whole. Remove 1, then
+undo the temporary placement of 7 beside 6. You’re back with the old pennies apart
+from 1. Put a penny on 3, using 2. It fits in the place you freed. Play the later move
+again, putting 7 beside 6. What shall we do with that final join at 8?
+             Old penny Word with bit 1 cleared New penny and word
+             1              3 and 8                    3: holds 3 and 8
+             2              2 and 8                    2: holds 2 and 8
+             4              3 and 4                    4: holds 4 and 8
+             6              6                          6: holds 6
+             7              7                          7: holds 7
+Read the row for 4 across. It had bit 3, so when the pivot takes the name 3 we add
+its word, 3 mixed with 8, to that row. Its 3 cancels and an 8 appears. That’s why the
+new join at 8 goes to rows 3, 2 and 4. Its guard 7 is still whole. You can reverse the
+row addition on paper to get back the middle column. You can run the instructions
+from blank to get the right column without wiping anything. These are the two jobs
+the proof needs to do.
+    Here’s the general replay. On the original history, put a bookmark just before its
+first join that put a ghost in row k. Call the ghost b and the set of rows that took it
 586   I Working out the strip, the tree and the registers
 
 
-                inside that same register. Three has to go and five has to come in. Even if they
-                happen the other way round, that’s two ticks. Only the first whole answer in a
-                register gets away with one tick. Count those first answers and you’ve got a floor for
-                the clock.
-                   Say you have four registers and want to see answer ten. The machine had to
-                show one through nine along the way to unlock the following moves. At most four
-                answers can be firsts in their registers. Even if all four cost just one tick, the other
-                six cost at least two apiece. That’s sixteen ticks before we ask whether the rest of
-                the play can be made to fit. Here is the count with any number of registers.
-                   Start S labelled registers at zero. A tick toggles one answer bit j in one register.
-                For j > 1 another register must hold the whole answer j − 1. A whole answer has
-                just its own bit set. Erasure and adding entire registers are outside this move rule. If
-                some register holds whole answer k after t ticks, then
-
-                                                     t ≥ max(k, 2k − S).
-
-               Proof. Before bit k > 1 first appears anywhere, another register must hold the
-               preceding answer k − 1 by itself at the tick that introduces bit k. Following this
-               argument down shows that all k whole answers 1, . . . , k have appeared by time t.
-               Assign each its first appearance, in the register that holds it then. The first whole
-               answer assigned to a register takes at least one change from zero. Between one
-               assigned answer and the next in the same register, the first answer’s bit goes out and
-               the next one’s bit comes in. Working on the other registers can’t do either job. If d
-               answers were assigned to it, it accounts for at least 2d − 1 ticks when d > 0. With
-               u used registers, summing gives t ≥ 2k − u, and u ≤ min(k, S) gives both bounds.
-               The changes counted for different registers are disjoint because a tick changes only
-               one register.
-                   A penny placement is a legal toggle into an empty register. A clean lift is a toggle
-               out of the register holding that answer. Each uses exactly one tick under the same
-               guard. To see explicitly where the lower bound is sharp, place 1, . . . , S in order. Keep
-               square S as an anchor. Remove S − 1, . . . , 1 in descending order, placing the next
-               new square after each removal. Every removal has its predecessor or the free source.
-               The new block to the right of the anchor has length S − 1. Keep its right endpoint as
-               the next anchor and repeat within the block, whose length decreases by one each
-               time. The successive numbers of new squares are S, S − 1, . . . , 1. Stopping when k
-               first appears takes k ticks up to S, and 2k − S ticks thereafter, through S(S + 1)/2.
-               This proves equality on that whole interval for every positive S.
-                   For four registers this proves the first ten times, ending in 12, 14, 16 for answers
-               eight to ten. For five it proves the first fifteen, ending at 25 ticks. These are the
-                                                     I.7 What four registers can do after answer ten   587
-
-
-exact times for the remaining answers. The four-register certificate below and the
-five-register proof in Section I.8 establish the lower bounds.
-                  S   answers    minimum ticks
-                  4    11–15     20, 24, 28, 32, 38
-                  5    16–23     29, 33, 37, 41, 45, 49, 53, 57
-                  5    24–31     61, 65, 71, 77, 83, 89, 97, 105
-All four-register schedules and the five-register schedules through answer 28 can
-be reconstructed from pennies as follows. Start at the empty set and queue each
-new penny board once, in order of discovery. From a board try each square in
-increasing order up to the target, toggling it when its predecessor is present or the
-square is one, and rejecting any board larger than S. Store the predecessor of each
-newly queued board. Stop upon discovering a board holding the target and follow
-the stored predecessors back to the empty board. Each toggle in the resulting list
-translates to the one-register move above. The book check reads the proposed lists,
-checks that each new register board is a legal successor of its predecessor, counts
-the list and tests for the requested whole answer at the end.
+                A, including k. At the bookmark k is still whole. After the join, none of the rows in
+                A can be removed; they all carry b. In particular there can be no later placement or
+                removal at k, and no later move can use k as its whole predecessor.
+                    Start at the bookmark and do only the later placements and removals, skipping
+                the bookmarked join and all later joins. You arrive at the original final penny
+                positions with only the ghosts from before the bookmark. Penny k is whole now.
+                Its gate is open: the actual query was legal on the final board, and omitting joins
+                cannot spoil its whole predecessor. Remove k. Run those later placements and
+                removals backward. Each still has its guard because none used k as a guard, and
+                none touched k itself. Leaving one fewer penny on the strip can’t exhaust the
+                room. At the bookmark’s positions, with k gone, place b. Its gate was open at the
+                bookmarked join, and its predecessor wasn’t k: the join kept its guard out of A. If
+                b = 1, the input opens the gate. The slot freed by k pays for the new penny.
+                    At this point the pivot row holds b alone. Before the original join, k had only its
+                own bit. Immediately after it, row k had just k and b. So clearing k and using that
+                row as pivot would have left whole b and cleared the newly acquired b from every
+                other member of A. That’s precisely the table we now have at the bookmark. Replay
+                the later instructions once more, this time including their joins. We want the new
+                table after each instruction to be exactly the old one with the pivot trade performed.
+                    A whole guard or a whole penny to be lifted carried no b, so its row survives the
+                trade unchanged. Fresh boxes stay absent until used, and trading one penny for one
+                penny keeps the room count. A later join at c originally chose some set B of rows.
+                If k wasn’t chosen, the pivot word doesn’t acquire c and the same rows in B take it
+                as before. If k was chosen, the pivot takes c under its new name b. Now consider
+                any other row. If it was in B, the old join flipped c there. If it was in A, the trade
+                adds the pivot to it, which flips c there too. Two flips cancel. So besides b select the
+                names on exactly one of the two lists A and B. In the example the lists were {1, 4}
+                and {1, 2}. The common 1 drops out; the solitary 4 and 2 stay; the renamed pivot 3
+                goes in. This recovers the three recipients we got by hand. In general the new join
+                still leaves its guard out: the old guard was whole, outside A and B, and couldn’t
+                have been the ghost b. Each replayed move therefore implements the trade, with
+                the correct words at every step. At the end we have our common cleared list.
+                    One job remains. How do we put back exactly the k bits that belong on the board
+                after the query? If that board can make the single bit k by itself, we can choose any
+                cleared word and switch k on or off independently. To see it, start from a word that
+                cleared to the one you want and add the whole k if you want the other setting. Place
+                a penny on k. There’s room: the cleared list needs one independent row fewer than
+                that final board, which by assumption fits. The query’s predecessor still opens the
+                gate.
+                                                        I.6 How soon can a register show the answer?   587
 
 
-I.7 What four registers can do after answer ten
-With four registers and no erasures, the first ticks for whole answers 11 through 15
-are respectively 20, 24, 28, 32, 38. Here is a finite proof of the lower bounds. Encode
-a board as the sorted list of its four register values. Sorting preserves every move: a
-permutation takes the register being changed to its new position and sends a distinct
-guard register to a distinct guard position. Equal copies cause no ambiguity. Picking
-either equal copy as the target leaves the same multiset of possible guards among
-the other three.
-   Let L0 consist of the four zeroes. To form Lt+1 , take each board of Lt , choose a
-target register, and toggle either answer one or the bit immediately above any whole
-answer in the other three registers. Sort each result, discard duplicates and discard
-boards in earlier layers. Stop after L37 . Every first arrival at tick t + 1 extends a
-board first reached at tick t, since a shorter prefix with the same register values
-could be substituted. This proves the recurrence by induction. For reproduction, the
-numbers of new boards, read from left to right in consecutive lines starting at tick
+    If the final board can’t make k whole, each cleared word has exactly one possible
+original on the final list. There is at least one because we cleared that very list.
+There can’t be two: adding two that differ only at k would give the whole k. Read
+the unique originals of our named rows. Join k to just those whose originals have it
+on. If none do, leave the table alone. The gate row, when needed, already has the
+right single predecessor bit on the final list and hence has no k to restore. Every sum
+of the restored rows lies on the final list, and every final word is obtained: rebuild
+its cleared word at the pennies and take the same sum of unique originals. The
+result projects to the right word and there’s only one choice above it.
+    This finishes the construction for one query and hence for any finite play from
+blank without a wipe. Adding one whole row into another never changes the list of
+obtainable words. A guarded bit flip is the query we just handled. We end with one
+legally reachable penny per independent row, and the pennies cover all the whole
+answers present at that moment together. The empty table covers the case of no
+registers; one register needs no exception either. You may have noticed we put 7
+down twice in the replay. We’ve kept the room limit and paid no marks. We certainly
+haven’t kept the clock.
+
+
+I.6 How soon can a register show the answer?
+Remember putting 7 down twice in the table replay? Let’s count every trip this
+time. Start with S empty rows; give them names so you can follow the same row all
+afternoon. One tick flips one bit in one row. For bit j > 1, a different row must hold
+the whole predecessor j − 1. The input authorizes bit 1. No wipes this time, and put
+the whole-row button away. Stop as soon as any row holds just the bit you asked for.
+    Watch one row go from a whole 3 to a whole 5. You might put 5 in before you
+take 3 out, or take 3 out before you put 5 in. Count with a finger on that row. Either
+way it’s at least two changes in that row. Somebody else’s busy afternoon can’t turn
+off your 3. Getting from blank to your first whole word needed at least one change.
+    Suppose you want the whole 10. The first time bit 10 went into any row a
+different row had to show 9 alone. How did its 9 get there? When bit 9 first went in,
+some row had to show 8 alone. Follow that back to 1. By the time you hold up 10
+you’ve had ten different whole answers on show. Put a tick on a slip beside each
+the first time anyone showed it whole, and write down which row did it. With four
+rows at most four answers can be the first on their row’s slip. Each of the other six
+or more follows a different whole answer on the same slip, at least two flips later in
+that row. Even if all four firsts took a single tick, that’s 4 + 2 · 6 = 16 ticks.
+Proof. Let k be the requested whole answer and t the tick when we see it. The
+predecessor argument gives one first appearance for each of the k distinct whole
+answers from 1 to k. If d > 0 are assigned to one row, the trip to its first costs at least
 588   I Working out the strip, the tree and the registers
 
 
-                zero, are
-                                           1, 1, 2, 7, 22, 64, 183, 469, 1046, 2083,
-                      3899, 6828, 11229, 17532, 26082, 36998, 50439, 66483, 84841, 104813,
-                        125611, 146719, 167898, 188828, 208826, 226831, 242191, 255439,
-                        267311, 277839, 287202, 295631, 302240, 306113, 307765, 307525,
-                                                        303925, 295388.
-                    How could you check the bottom of a price without trusting the search that wrote
-                it down? Start your own clock at zero. Suppose the number beside your board is
-                at most what your clock says. If every move leads to a number at most one higher,
-                your clock can never fall behind the number on the board. A board marked 20 is
-                out of reach on tick 19. Here are the exact checks for those numbers.
-                    The certificate gives each listed board a label d. To verify it independently, check
-                that the empty board has label zero. For each row with d < 37, enumerate all
-                legal toggles and find a row with the resulting four values and label at most d + 1.
-                For each of the five answers, check that any row holding it has label at least the
-                claimed time. These tests imply the lower bounds even if the generator assigned
-                smaller labels than the true distances: induction on the actual play gives a matching
-                row with label at most its elapsed time for every prefix through tick 37. A first
-                arrival below its claimed time would give incompatible inequalities on that row. The
-                checked penny plays attain all five times. Permitting mixing therefore gives exactly
-                the penny times at four registers.
-                    The finite check used 4,926,304 rows. To obtain the numbers starting with a
-                blank sheet, keep the first tick at which each requested whole answer occurs in a
-                layer. For the last answer, generate the successors of layer 37 as well. The first
-                landing with answer 15 is at tick 38. A computer checked all the rows against the
-                move rule above.
+               one flip. Each of the d − 1 intervals between its assigned answers costs at least two.
+               A different whole word has one old bit to lose and one new bit to gain. Intervening
+               mixtures, repeated visits and changes on other rows can’t shorten that trip. This
+               row contributes at least 1 + 2(d − 1) = 2d − 1 ticks. A row with no assignment
+               contributes zero to our lower count. If u rows received assignments, the d’s sum to
+               k and we subtract one for each of those u rows. No tick has been counted in two
+               rows, so t ≥ 2k − u. Since u ≤ k and u ≤ S, both k and 2k − S are floors:
+
+                                                     t ≥ max(k, 2k − S).
 
 
-                I.8 Five registers reach answer 29 before five pennies
+                   Can we do it in sixteen? Use the four registers as pennies. Put them on 1, 2, 3
+               and 4. Hold 4 still. In the table, do the lift first and put the freed penny on the next
+               new square. A lift as well as a placement needs the left neighbor; for 1 you can
+               always use the input.
+                                    Lift Place Pennies after both moves Tick
+                                      3        5                     1, 2, 4, 5     6
+                                      2        6                     1, 4, 5, 6     8
+                                      1        7                     4, 5, 6, 7    10
+                                      6        8                     4, 5, 7, 8    12
+                                      5        9                     4, 7, 8, 9    14
+                                      8      10                     4, 7, 9, 10    16
+               The last lift can use 7 and the last placement can use 9. We’ve matched the floor.
+               In the first sweep, taking the low pennies off from right to left bought three new
+               squares beyond 4. We kept 7 next and did the same thing with the block 5, 6, 7,
+               leaving the older 4 in place to authorize the lift of 5. The block 8, 9 then bought
+               one more square beyond 9.
+                   Try any positive stock S. First fill a block of S consecutive squares after the input.
+               In a block of length r, keep the right endpoint and lift the other r − 1 pennies from
+               right to left. After each lift put the freed penny one square beyond the current
+               right end. Each lift still has its left neighbor, with the previous anchor or the input
+               standing just before the block. Each placement has the rightmost penny to build
+               from. The new block beyond the anchor has length r − 1. Stop when the block has
+               just one penny. The successive blocks have added S, S − 1, . . . , 1 squares. Up to
+               answer S there was one tick per arrival. Each further square took exactly two more
+               ticks. So the floor is attained for every 1 ≤ k ≤ S(S + 1)/2, including stock one and
+               answer one.
+                   With four rows that settles the first ten answers. With five it settles the first
+               fifteen, ending at tick 25. What do the remaining reachable answers cost? Read
+               vertically: each tick count belongs to the answer just above it.
+                                                      I.7 What four registers can do after answer ten   589
 
-               Look at register four on tick 88. Picture two slips in its pile, marked 29 and 15.
-               Those are the names of two answers sharing one register. We want the 29 on its
-               own. Another register holds 14 by itself. That makes it legal to take 15 out. One tick
-               later you can read 29 alone. Five pennies need 91 ticks to get a penny onto square
-               29. That’s the first place the two clocks part company.
-                  Both runs start empty. Stop the clock the instant the requested answer stands
-               alone. You may toggle one bit per tick. For a bit above one you need the preceding
-               answer whole in a different register. There’s no erasure and no adding one whole
-               register to another. Through answer 28 the two games take exactly the same time.
-                                                 I.8 Five registers reach answer 29 before five pennies   589
+
+               Four rows, answer 11 12 13 14 15
+               Minimum ticks       20 24 28 32 38
+               Five rows, answer 16 17 18 19 20 21 22                    23
+               Minimum ticks       29 33 37 41 45 49 53                  57
+               Five rows, answer 24 25 26 27 28 29 30                    31
+               Minimum ticks       61 65 71 77 83 89 97 105
+Here’s how to obtain a play attaining each four-row time, and each five-row time
+through answer 28. Start with an empty strip and write down all the penny positions
+you can reach in one tick, then the new ones you can reach in two, and so on. For a
+reproducible order, try the squares from 1 up to the target in order on each board.
+Flip a penny only with the required neighbor, admitting a placement only if there’s
+room. Whenever you write down a new position, put an arrow back to the board
+that gave it to you. The first time you see your target, follow the arrows back to
+empty, then read the moves forward. A placement flips one bit into a blank row. A
+lift flips it out under the same guard. Following the play checks its time and its final
+whole answer. Could a row holding a mixture have done better? That’s a separate
+lower bound: we’ll check four rows next and five in Section I.8.
 
 
+I.7 What four registers can do after answer ten
+How can we rule out a nineteenth-tick arrival at answer 11 even if every row may
+carry a mixture? Make cards for the boards. Across the top of each card put the
+words in its four rows in sorted order. You can sort by treating each bit pattern as a
+binary number, with bit 1 the lowest place. We’ve still got four rows on the card,
+including duplicates. Swapping two names carries every flip and its guard along
+to two distinct positions. If two rows read alike, choosing either as the destination
+leaves the same choices of guards in the other three. Sorting saves us from making
+a fresh card for every way to seat four identical starting blanks.
+    On the blank card write tick 0. At tick 1 the only new card has a single whole 1.
+At tick 2 there are just two new cards. You can put 1 in a second row, or let the first
+1 authorize putting 2 in a second row. Flipping the first 1 off takes you back to a
+card you’ve seen. Flipping 2 into the row holding the only 1 is out: a different row
+must supply the guard.
+    Continue the same way. From every card first reached at tick t, try each destina-
+tion. Flip bit 1, or flip the next bit after a whole answer in one of the other three
+positions. Sort the result. Write t + 1 on a new card and pass over cards already
+found. This really gives the first ticks. If the penultimate card on a shortest trip had
+a shorter way in, you could follow that shorter trip and make the very same last
+move, after matching names if necessary. You’d beat your supposed shortest trip.
+590   I Working out the strip, the tree and the registers
+
+
+                  Here’s a count to compare if you make the cards yourself. Each pair of columns
+               gives a tick and the number of new cards at that tick. There are four pairs across the
+               page.
+                     Tick     New      Tick      New       Tick       New      Tick        New
+                         0       1      10      3,899       20 125,611           30 287,202
+                         1       1      11      6,828       21 146,719           31 295,631
+                         2       2      12    11,229        22 167,898           32 302,240
+                         3       7      13    17,532        23 188,828           33 306,113
+                         4     22       14    26,082        24 208,826           34 307,765
+                         5     64       15    36,998        25 226,831           35 307,525
+                         6    183       16    50,439        26 242,191           36 303,925
+                         7    469       17    66,483        27 255,439           37 295,388
+                         8 1,046        18    84,841        28 267,311
+                         9 2,083        19 104,813          29 277,839
+                  There are 4,926,304 cards through tick 37. Their counts tell you how many to
+               expect. How could you check the claimed floor without taking the card maker’s
+               word for the tick labels? Look at three things.
+                1. Find the four blanks together on a card labelled zero.
+                2. From every card with label d < 37, try every legal flip. Find its sorted result on a
+                   card whose label is at most d + 1. Check the four words themselves.
+                3. Read each card. If one of its rows holds 11 alone its label must be at least 20. Do
+                   the same for 12, 13, 14 and 15 with limits 24, 28, 32 and 38. In particular no
+                   card through tick 37 can show a whole 15.
+               Walk an actual play with a clock in your other hand. The blank card’s label agrees at
+               zero. If your current card’s label is at most the elapsed time, the second check finds
+               a card for your next move at most one higher. Up through tick 37 you can never
+               have a card saying more ticks than you’ve actually spent. A nineteenth-tick arrival at
+               11 would therefore need a card labelled at most 19, while the third check requires
+               at least 20. The same contradiction covers the other four goals. Even labels smaller
+               than the true distances would do for this argument, provided every card passed all
+               three checks.
+                   The four-row check passed on the full cards. To obtain the first arrival at 15
+               yourself, try the moves from the tick-37 cards as well; one successor holds 15 at tick
+               38. The checked penny plays reach all five answers on their stated ticks. That’s why
+               the numbers in the four-row table are exact even with the freedom to mix.
+                                                 I.8 Five registers reach answer 29 before five pennies   591
+
+
+I.8 Five registers reach answer 29 before five pennies
+Look at register four on tick 88. Picture two slips in its pile, marked 29 and 15.
+Those are the names of two answers sharing one register. We want the 29 on its
+own. Another register holds 14 by itself. That makes it legal to take 15 out. One tick
+later you can read 29 alone. Five pennies need 91 ticks to get a penny onto square
+29. That’s the first place the two clocks part company.
+   Both runs start empty. Stop the clock the instant the requested answer stands
+alone. You may toggle one bit per tick. For a bit above one you need the preceding
+answer whole in a different register. There’s no erasure and no adding one whole
+register to another. Through answer 28 the two games take exactly the same time.
 Here are the last three readings.
                             whole answer 29 30    31
                             five registers 89 97 105
@@ -23537,20 +23635,20 @@ singleton j − 1 in another register if j > 1, then toggle j in register r.
               73 (1, 25) (1, 23) (4, 24) (4, 15) (1, 23) (1, 16) (4, 17) (4, 15)
               81 (2, 18) (4, 27) (4, 17) (1, 28) (4, 27) (4, 15) (1, 16) (4, 29)
               89 (4, 15)
-The last two pairs in the list are the move that mixes in 29 and the move that
-uncovers it. The penny minima follow by summing the strip’s marginal prices for
-five pennies and zero marks. Thus this one play suffices to disprove the proposed
-equality for every register count. Both machines still reach exactly as far as answer
-31 with five registers.
-
-Why two bits in a register are enough for the clock. Follow just one register.
-Circle the times it’s empty or holds one answer alone. Between two circles, what
-does any other register need from this one? A move needing it as a key needs a
-whole answer, and neither end of that stretch can be lost. Keep the bit at each end
-and see what happens to the moves between them.
-590   I Working out the strip, the tree and the registers
+592   I Working out the strip, the tree and the registers
 
 
+               The last two pairs in the list are the move that mixes in 29 and the move that
+               uncovers it. The penny minima follow by summing the strip’s marginal prices for
+               five pennies and zero marks. Thus this one play suffices to disprove the proposed
+               equality for every register count. Both machines still reach exactly as far as answer
+               31 with five registers.
+
+               Why two bits in a register are enough for the clock. Follow just one register.
+               Circle the times it’s empty or holds one answer alone. Between two circles, what
+               does any other register need from this one? A move needing it as a key needs a
+               whole answer, and neither end of that stretch can be lost. Keep the bit at each end
+               and see what happens to the moves between them.
                   Fix any finite labelled play with S registers. Call a pile of slips simple when it is
                empty or contains just one slip (a singleton). In the trace of each register, at each
                time keep only the bits belonging to its most recent simple value or its next simple
@@ -23567,33 +23665,33 @@ and see what happens to the moves between them.
                survives. Conversely each such restricted play is legal in the original game. Thus
                restricting to two bits preserves the least time to each whole answer, for every S.
 
-               How to rule out an 88-tick play. Start the list of layers with the empty five-register
-               board. For each board in the current layer, try the free toggle of bit 1 and every
-               toggle enabled by a singleton predecessor in a different register. Discard results with
-               more than two bits in a register. Sort the five register values, keeping duplicates, and
-               put each previously unseen board in the next layer. Sorting preserves every move
-               up to relabelling: the permutation carries the changed register and its distinct guard
-               together. Induction on the tick shows that the first layer containing a singleton gives
-               its exact arrival time. For generating the table it suffices to try bits 1 through 31:
-               clearing all higher bits carries any play to a play after stationary ticks are removed,
-               preserves the lower whole target, and preserves every guard needed by a retained
-               toggle.
-                   Take the first board yourself. Every register is empty. You can put 1 in any slot.
-               Sort the slots and those five choices leave one drawing, four empties and a 1. On
-               that drawing you can toggle the 1 back off. You can also put 2 in a different slot,
-               because the first 1 is sitting there whole. A list that claimed to cover the first two
-               ticks but forgot that drawing would already fail. The same test works on a far-off
-               board without having to trust how the person making the list found it.
-                   The following check makes the lower bounds independent of the generator. Label
-               each row of the table by its proposed distance d. Check that the empty board occurs
-               with label zero. For each row, check that every whole target k on it has a claimed
-               time at most d (the early targets already have the tick-floor proof). For each d < 104,
-               enumerate all legal one-tick successors with at most two bits per register and require
-               a matching row up to permutation with label at most d + 1. This check uses the
-               original guard, including any enabled toggle beyond the generator’s bit range. By
-                                                I.8 Five registers reach answer 29 before five pennies   591
+                How to rule out an 88-tick play. Start the list of layers with the empty five-register
+                board. For each board in the current layer, try the free toggle of bit 1 and every
+                toggle enabled by a singleton predecessor in a different register. Discard results with
+                more than two bits in a register. Sort the five register values, keeping duplicates, and
+                put each previously unseen board in the next layer. Sorting preserves every move
+                up to relabelling: the permutation carries the changed register and its distinct guard
+                together. Induction on the tick shows that the first layer containing a singleton gives
+                its exact arrival time. For generating the table it suffices to try bits 1 through 31:
+                clearing all higher bits carries any play to a play after stationary ticks are removed,
+                preserves the lower whole target, and preserves every guard needed by a retained
+                toggle.
+                    Take the first board yourself. Every register is empty. You can put 1 in any slot.
+                Sort the slots and those five choices leave one drawing, four empties and a 1. On
+                                                I.8 Five registers reach answer 29 before five pennies   593
 
 
+that drawing you can toggle the 1 back off. You can also put 2 in a different slot,
+because the first 1 is sitting there whole. A list that claimed to cover the first two
+ticks but forgot that drawing would already fail. The same test works on a far-off
+board without having to trust how the person making the list found it.
+    The following check makes the lower bounds independent of the generator. Label
+each row of the table by its proposed distance d. Check that the empty board occurs
+with label zero. For each row, check that every whole target k on it has a claimed
+time at most d (the early targets already have the tick-floor proof). For each d < 104,
+enumerate all legal one-tick successors with at most two bits per register and require
+a matching row up to permutation with label at most d + 1. This check uses the
+original guard, including any enabled toggle beyond the generator’s bit range. By
 induction every restricted play of length t ≤ 104 ends on a row of label at most t.
 The two-bit reduction transfers the exclusion of every earlier whole target to the full
 game. Tick 105 needs only the attaining play.
@@ -23623,20 +23721,20 @@ two, three and four registers.
     With five registers the clocks agree up to answer 28. At 29 they part. Five pennies
 need 91 ticks. In 89 ticks a mixing machine leaves 29 alone in a register. Section I.8
 gives the play and proves where the clocks first differ.
-    And mixing isn’t the end of what a machine can do. A register can hold anything
-that can be worked back out, and I don’t know that nothing beats this.
-    Two more things the game supposes, and both are real. The first is that a step
-can’t be run backward from its answer alone. A step that can, the next number in
-a count, needs none of this: one register does it and nothing is thrown away. The
-section on where the toll comes from the job has a step like that. The second is
-time. Klaus-Jörn Lange, Pierre McKenzie and Alain Tapp showed in 2000 that a
-machine built never to merge needs hardly any more room than one that merges
-freely, at the price of a run that takes exponentially long. Nobody will run a chain
-that way, but it means no wall of this kind holds for a machine with all the time in
-the world. Whether Bennett’s way is the best any machine can do in reasonable time
-592   I Working out the strip, the tree and the registers
+594   I Working out the strip, the tree and the registers
 
 
+                    And mixing isn’t the end of what a machine can do. A register can hold anything
+                that can be worked back out, and I don’t know that nothing beats this.
+                    Two more things the game supposes, and both are real. The first is that a step
+                can’t be run backward from its answer alone. A step that can, the next number in
+                a count, needs none of this: one register does it and nothing is thrown away. The
+                section on where the toll comes from the job has a step like that. The second is
+                time. Klaus-Jörn Lange, Pierre McKenzie and Alain Tapp showed in 2000 that a
+                machine built never to merge needs hardly any more room than one that merges
+                freely, at the price of a run that takes exponentially long. Nobody will run a chain
+                that way, but it means no wall of this kind holds for a machine with all the time in
+                the world. Whether Bennett’s way is the best any machine can do in reasonable time
                 is a question in print. Michael Frank and Josephine Ammer conjectured that it is, for
                 exactly this job, a chain of steps that can’t be run backward, and proved part of it for
                 a machine handed the step as a sealed box. As far as I know it’s still a conjecture.
@@ -23664,7 +23762,7 @@ the world. Whether Bennett’s way is the best any machine can do in reasonable 
                    Give the game S pennies and N squares and the number of marks has a floor you
                can compute, whatever schedule you play. A machine that mixes moves that floor
                by one mark and doesn’t take it away.
-                                                                                        I.10 Put time on the clock   593
+                                                                                        I.10 Put time on the clock   595
 
 
       TURING’S MACHINE              two pennies, a lift a square, and no mark on the bill
@@ -23714,7 +23812,7 @@ exact, so nothing was wasted: every square from 1 to N got its penny exactly onc
 in order, and a penny that came off never went back. Exactly N − S came off, so
 exactly S are on the strip at the end. Three things follow from that, and the rest is
 counting.
-594   I Working out the strip, the tree and the registers
+596   I Working out the strip, the tree and the registers
 
 
                     One. Call the farthest square that has had its penny so far the front. The front
@@ -23759,7 +23857,7 @@ counting.
                 shorter than the one before. After the first S squares every two ticks are one penny
                 off and one penny on, so the pace is full, and you’ve reached S + (S − 1) + · · · + 1.
                 So the count is exact. Richard Král’ovič found this number in 2004 as the length his
-                                                                                        I.10 Put time on the clock   595
+                                                                                        I.10 Put time on the clock   597
 
 
 construction reaches at that pace, in a game where the run must also clean up after
@@ -23804,7 +23902,7 @@ is exactly
                                             2
 and the run that reaches it spends every mark in the first gap. With three pennies
 and one mark: on 1, 2, 3; take 2 off, 4 on; take 1 off, 5 on; take 4 off, 6 on; lift 3,
-596   I Working out the strip, the tree and the registers
+598   I Working out the strip, the tree and the registers
 
 
                 the mark, 7 on; take 6 off, 8 on. Thirteen ticks to square 8, two a square, and the
@@ -23852,7 +23950,7 @@ and one mark: on 1, 2, 3; take 2 off, 4 on; take 1 off, 5 on; take 4 off, 6 on; 
                another alone on n, with the S − 1 pennies you have left. For the third leg, keep the
                penny on n and clear m. Imagine starting from scratch with the S − 1 pennies you
                can still move. Find the quickest play that leaves one of them alone on m. Read its
-                                                                                        I.11 Every speed in between   597
+                                                                                        I.11 Every speed in between   599
 
 
 moves backwards and you have your cleanup. The first leg had an extra penny to
@@ -23900,22 +23998,22 @@ first. When I say what the recipe charges for a job, I mean its fewest ticks ove
 choice of halfway squares and every way of spending its rounds. The smallest job, a
 penny alone on square 1, is one tick, and everything bigger is legs. If no choice of
 squares works, the recipe can’t do the job at all.
-598   I Working out the strip, the tree and the registers
+600   I Working out the strip, the tree and the registers
 
 
-                   Cutting. Look at what a move asks of the board. Whether a penny may go on
-               a square, and whether a penny comes off free or for a mark, turns on one square
-               only: the one just to its left. So take any legal play and draw a line across the strip
-               between two squares. Keep only the moves below the line, in the order they were
-               made. Each one looks left at a square that’s also below the line and finds there what
-               it found before, so those moves are a legal play all by themselves, with the free
-               moves still free and the lifts still lifts. Now keep only the moves above the line, and
-               treat the last square below the line as the input. A move on the first square above
-               the line has the input beside it now, so it’s allowed and it’s free, even if in the whole
-               play it was a lift. Every other move above the line looks left at a square above the
-               line and finds what it found before. So the moves above the line are a legal play too,
-               with no more marks than they had. Either way you’ve only left pennies out, so there
-               are never more down than there were.
+                    Cutting. Look at what a move asks of the board. Whether a penny may go on
+                a square, and whether a penny comes off free or for a mark, turns on one square
+                only: the one just to its left. So take any legal play and draw a line across the strip
+                between two squares. Keep only the moves below the line, in the order they were
+                made. Each one looks left at a square that’s also below the line and finds there what
+                it found before, so those moves are a legal play all by themselves, with the free
+                moves still free and the lifts still lifts. Now keep only the moves above the line, and
+                treat the last square below the line as the input. A move on the first square above
+                the line has the input beside it now, so it’s allowed and it’s free, even if in the whole
+                play it was a lift. Every other move above the line looks left at a square above the
+                line and finds what it found before. So the moves above the line are a legal play too,
+                with no more marks than they had. Either way you’ve only left pennies out, so there
+                are never more down than there were.
                                                                   the line
 
 
@@ -23932,19 +24030,19 @@ squares works, the recipe can’t do the job at all.
 
                     Cutting. Draw a line across the strip between two squares. The moves below it are a legal play by
                    themselves. So are the moves above it, with the last square below the line standing in for the input.
-                   Counting. A play that never has more than q pennies down at once is a play with
-               q pennies.
-                   Backwards. A play with no lifts in it can be run backwards. Putting a penny on
-               beside its left neighbour and taking it off beside its left neighbour undo each other,
-               and each needs only that the neighbour is there.
-                   The recipe is a real play. Three legs never lift: the smallest job is one penny put on
-               square 1, and everything bigger is made of smaller legs, run forwards or backwards.
-               And they never put a penny above the square they aim at: the first leg and the third
-               stay at or below m, and the second stays between m and n.
-                   Now take the legs in turn. The first ends with one penny alone on m. The second
-               is played on the squares above m with that penny as its input, which is fair, because
-               the penny stays where it is for the whole leg, and the leg has the other S − 1 pennies
-                                                                       I.11 Every speed in between   599
+                    Counting. A play that never has more than q pennies down at once is a play with
+                q pennies.
+                    Backwards. A play with no lifts in it can be run backwards. Putting a penny on
+                beside its left neighbour and taking it off beside its left neighbour undo each other,
+                and each needs only that the neighbour is there.
+                    The recipe is a real play. Three legs never lift: the smallest job is one penny put on
+                square 1, and everything bigger is made of smaller legs, run forwards or backwards.
+                And they never put a penny above the square they aim at: the first leg and the third
+                stay at or below m, and the second stays between m and n.
+                    Now take the legs in turn. The first ends with one penny alone on m. The second
+                is played on the squares above m with that penny as its input, which is fair, because
+                the penny stays where it is for the whole leg, and the leg has the other S − 1 pennies
+                                                                       I.11 Every speed in between   601
 
 
 to itself. The third is the recipe for leaving a penny alone on m with S − 1 pennies,
@@ -23987,7 +24085,7 @@ the last move there was a penny below the line, and after the last move there’
 penny in all, so the upper play never had more than S − 1 down. It’s shorter than
 the whole play, whose first move is below the line. So it obeys the law: it took at
 least what the recipe charges to leave a penny alone n − m squares up, with S − 1
-600   I Working out the strip, the tree and the registers
+602   I Working out the strip, the tree and the registers
 
 
                 pennies and as many rounds as the upper play paid marks. Spell that charge out.
@@ -24036,7 +24134,7 @@ least what the recipe charges to leave a penny alone n − m squares up, with S 
                 no more rounds than the play paid marks. The fourth can’t happen.
                    One of the clearing moves is a lift. Then the play paid a mark there, and at least a
                 tick. Take the recipe for the lower play, just as it is. Add a round: with the S − 1
-                                                                       I.11 Every speed in between   601
+                                                                       I.11 Every speed in between   603
 
 
 spares leave a penny alone b squares above m, and lift the penny on m. The climb is
@@ -24077,7 +24175,7 @@ square 1 or from beside a left neighbour, and a neighbour would still be standin
 afterwards, where only the penny on m is. So it came off square 1. The play took a
 penny off square 1 and on the very next tick put it back. Leave both moves out and
 the play is two ticks shorter, and it was supposed to waste nothing.
-602   I Working out the strip, the tree and the registers
+604   I Working out the strip, the tree and the registers
 
 
                     So the play that beat the recipe didn’t beat it, and there is no such play. Whenever
@@ -24121,7 +24219,7 @@ the play is two ticks shorter, and it was supposed to waste nothing.
                    That isn’t an accident of three pennies. Each number of pennies has a list of
                its own, for the job of leaving one penny alone, and each list is built from the one
                before it:
-                                                                                                 I.12 The price list   603
+                                                                                                 I.12 The price list   605
 
                      one penny        1
                      two              1, 2
@@ -24166,7 +24264,7 @@ look at three legs to square n with the halfway penny on m. The second leg leave
 a penny alone n − m squares up with one penny fewer, so it costs the first n − m
 prices of the list above, which is the first n − m prices of the copied batch. The first
 leg goes to m on your own list and the third comes back from m on the list above,
-604   I Working out the strip, the tree and the registers
+606   I Working out the strip, the tree and the registers
 
 
                so the two together cost the first m prices of the one plus the first m prices of the
@@ -24209,7 +24307,7 @@ leg goes to m on your own list and the third comes back from m on the list above
                1 raised to 2. That’s still a pile whose prices never go down, since the price after the
                1 was already a 2. So a run with M marks to spend takes tags off the front of its
                own list, off the front of M copies of the raised list, one for each round it might play,
-                                                                                                                      I.12 The price list   605
+                                                                                                                      I.12 The price list   607
 
 
 and off the front of the pile for the reach, which is the lists above sorted together. A
@@ -24255,7 +24353,7 @@ square at two. So a run keeps that pace exactly as far as the list’s 1s and 2s
 no farther. I proved those two laws separately, by two arguments that have nothing
 to do with each other, one with a potential and one with chairs. They’re the two
 ends of one list, and everything between is the middle of it.
-606   I Working out the strip, the tree and the registers
+608   I Working out the strip, the tree and the registers
 
 
                     After the twos come the fours. Every price but the 1 is even, since the second
@@ -24301,7 +24399,7 @@ ends of one list, and everything between is the middle of it.
                   Read the list the other way and it prices a deadline. Say six pennies have to reach
                square 60. With no marks the fewest ticks are 264. One mark brings that down to
                198, two to 172, three to 162, and each of the next four saves ten more, to 122. The
-                                                              I.13 A chain inside any computation   607
+                                                              I.13 A chain inside any computation   609
 
 
 eighth reaches Turing’s pace at 114, and a ninth buys nothing. Time, room and toll,
@@ -24342,7 +24440,7 @@ both walls above, with S the total number of pennies: at least ⌈( N − 2S + 1
 merges however slow it runs, and one merge per S − 1 steps at Turing’s pace. It
 obeys the price list too: with M merges it takes at least the N cheapest prices on the
 list for S and M.
-608   I Working out the strip, the tree and the registers
+610   I Working out the strip, the tree and the registers
 
 
                                                                  a penny off the path
@@ -24384,7 +24482,7 @@ list for S and M.
                 the instruction model that counts w bits per lift. To put a thermometer beside that
                 number, ask what went into each wipe. A register known to hold 256 zeros has
                 the same width as one holding 256 independent fair bits. Wiping the first removes
-                                                                                                  I.14 Trees and tables   609
+                                                                                                  I.14 Trees and tables   611
 
 
 no uncertainty. If every wipe really removes 256 bits even given the information
@@ -24431,7 +24529,7 @@ at least once, on everything the answer is worked out from, and all but the S yo
 end with have to come off again. So a job of N nodes takes at least 2N − S ticks,
 two ticks a node, the strip’s floor over again. A play at that pace puts every node on
 exactly once and ends with the board full.
-610   I Working out the strip, the tree and the registers
+612   I Working out the strip, the tree and the registers
 
 
                     The second is that marks only ever stand in for room or for time. Allow as many
@@ -24472,7 +24570,7 @@ exactly once and ends with the board full.
                 with marks to burn, two pennies walk as far as you like, and with none S pennies
                 stop at square 2S − 1. A mark is worth room without limit. On a tree it’s worth
                 one penny, and often not that. Count a tree’s height in levels above the leaves, so
-                                                                                              I.14 Trees and tables   611
+                                                                                              I.14 Trees and tables   613
 
 
 that height three is fifteen nodes, and call the two trees that hang under the root its
@@ -24511,7 +24609,7 @@ need? Its own two children, and for each node above it that it hangs under on th
 right-hand side, that node’s left child, waiting for its partner. That’s never more than
 h + 1. Everything else can be lifted, for a mark when it has to be, so with h + 2
 pennies there’s always a place for the node that’s due.
-612   I Working out the strip, the tree and the registers
+614   I Working out the strip, the tree and the registers
 
                                                                     THE ROOT
 
@@ -24557,7 +24655,7 @@ pennies there’s always a place for the node that’s due.
                 is a strip: each node on it needs only the node below. Climb it with the pennies
                 you have left and come back down, so that one penny stays on the root and the
                 rest of the edge is clear. The climb is Bennett’s. Leave a penny alone on the biggest
-                                                                                                I.14 Trees and tables   613
+                                                                                                I.14 Trees and tables   615
 
 
 power-of-two square short of the top, go the rest of the way from there in the same
@@ -24604,7 +24702,7 @@ shorter walk. From height two to five the walk stops at a tree of height one, wh
 three nodes and three pennies. Out of h + 3 that leaves three pennies for the climb,
 and the edge is at most four squares. At height one the walk is one step and the
 edge one square.
-614   I Working out the strip, the tree and the registers
+616   I Working out the strip, the tree and the registers
 
 
                     Reaching the root is the same play with the end left off: walk down, do the
@@ -24647,7 +24745,7 @@ edge one square.
                 in one penny more than its bare room, h + 3. Suppose it could. Watch the end of
                 that play, from the last time the root goes on to the finish. The root holds its penny
                 all that while. When it went on, both halves held pennies, and at the finish both are
-                                                                            I.14 Trees and tables   615
+                                                                            I.14 Trees and tables   617
 
 
 empty. Take the half that empties first. While it’s emptying, the other half still holds
@@ -24688,7 +24786,7 @@ placement has a free slot in that budget, since lifts require no free slot.
     Now the play that meets the floor. It needs a smaller job first, the one step two
 said can’t be had for nothing: reaching and tidying a tree in h + 3 pennies. From
 height six to 132, one mark does it.
-616   I Working out the strip, the tree and the registers
+618   I Working out the strip, the tree and the registers
 
 
                   Reach and tidy the left half with no mark. It’s a level shorter, so h + 3 pennies
@@ -24728,7 +24826,7 @@ height six to 132, one mark does it.
 
                 Seven pennies that needn’t come back reach square 127 standing on 64, 96, 112, 120, 124, 126 and 127,
                    each step half the one before. To stop at 100 they stand on 64, 96 and 100, with four still in hand.
-                                                                                                I.14 Trees and tables   617
+                                                                                                I.14 Trees and tables   619
 
                                                     T H E R O O T, D O W N
      lifted, with nothing
@@ -24771,7 +24869,7 @@ height six in eight pennies with three marks. Stop the walk at a bottom tree of
 height six and use it there. That’s h − 6 marks for the branches and three for the
 bottom tree, and seven pennies are left for an edge of h − 6 squares. Seven reach
 127, so h − 3 marks are enough at every height up to 133.
-618   I Working out the strip, the tree and the registers
+620   I Working out the strip, the tree and the registers
 
 
                    The extra mark first becomes necessary at height 36. Releasing the left input to
@@ -24815,7 +24913,7 @@ bottom tree, and seven pennies are left for an edge of h − 6 squares. Seven re
                 the left child. Both lie outside that subtree, take one slot and give the same final
                 checkpoints inside it. Reversing this second play clears exactly the pennies left on
                 the right.
-                                                            I.15 Reaching the root with the last penny   619
+                                                            I.15 Reaching the root with the last penny   621
 
 
     For a parent of height 4, the left subtree of height 3 cleans with six pennies.
@@ -24857,7 +24955,7 @@ ReleasedCheckpoint.construction.
 
 Why one additional level eventually costs another mark. Cover the left half
 with your hand while the right is being worked. The covered pennies still take room.
-620   I Working out the strip, the tree and the registers
+622   I Working out the strip, the tree and the registers
 
 
                 So if even one has to stay there, the right half has to get by with one fewer. To use
@@ -24899,7 +24997,7 @@ with your hand while the right is being worked. The covered pennies still take r
                 play needs at least d + 1. Starting from one mark at height six proves the all-height
                 floor. Combined with the constructions, this gives the exact minimum through 35
                 and the upper construction through 66.
-                                                         I.15 Reaching the root with the last penny   621
+                                                         I.15 Reaching the root with the last penny   623
 
 
     Reaching the root with your last penny and reaching it with one penny still in
@@ -24942,7 +25040,7 @@ also fits, since the other side held a penny. Running the segment backwards give
 an unmarked reach from empty to a board holding its height-h root, impossible for
 every h ≥ 5. Hence L stays occupied from the last-empty cut to the end, even during
 work on the chain.
-622   I Working out the strip, the tree and the registers
+624   I Working out the strip, the tree and the registers
 
 
                     Start at the cut, omit L, and keep the parent as a unary vertex above R. The
@@ -24983,7 +25081,7 @@ work on the chain.
                    child present. Allow a lift whenever present. Charge one for a lift missing a child
                    and zero for every other allowed move. For each allowed toggle from B to D of
                    charge a with c( B) + a ≤ 1, check that D occurs and c( D ) ≤ c( B) + a.
-                                                           I.15 Reaching the root with the last penny   623
+                                                           I.15 Reaching the root with the last penny   625
 
 
 Induction on moves now gives a listed board of label at most the accumulated charge
@@ -25026,7 +25124,7 @@ the current board. With n visible pennies these requirements are n + 3 ≤ 7 and
 n + 2 ≤ 7, respectively. Allow a lift at a cost of one if the latter fails. Every original
 move projects to a move of no greater cost, or leaves the visible board unchanged.
 All other visible vertices retain their former requirements. Number the 15 surviving
-624   I Working out the strip, the tree and the registers
+626   I Working out the strip, the tree and the registers
 
 
                triangle cells first and the 47 chain positions next. The same two closure checks as
@@ -25069,7 +25167,7 @@ All other visible vertices retain their former requirements. Number the 15 survi
                 occupied a slot at every board of the segment. This accounts for the last available
                 mark. From t on the parent is fixed by the previous lemma. If it is held, take it as
                 an anchor. If it is absent, some upper chain position must be held at t, since the
-                                                           I.15 Reaching the root with the last penny   625
+                                                           I.15 Reaching the root with the last penny   627
 
 
 target is above the parent and no first upper placement could start from nothing.
@@ -25112,7 +25210,7 @@ occupy distinct slots outside positions 31 and above. At most ( j + 2) − ( j �
 1 = 5 slots remain for those positions. Project the suffix onto them, allow position
 30 as a permanent source, and ignore all other moves. This gives an unmarked
 five-penny strip play from empty. Its last possible square is 25 − 1 = 31, so the
-626   I Working out the strip, the tree and the registers
+628   I Working out the strip, the tree and the registers
 
 
                original play can reach at most position 30 + 31 = 61. This contradicts the target 62.
@@ -25169,7 +25267,7 @@ five-penny strip play from empty. Its last possible square is 25 − 1 = 31, so 
                vertices.
                3 1 2 3 60 61 30 60 15 7 56 15 60 30 58 60 62 61 63 31
                57 62 63 59 28 56 29 14 48 29 52 58 50 59 56 28 54 56 57 49
-                                                                          I.16 Turn the tree around   627
+                                                                          I.16 Turn the tree around   629
 
 
 24 48 53 49 26 52 51 53 25 50 55 51 27 54 12 55 13 6 12 48
@@ -25213,7 +25311,7 @@ you can make a move on the first drawing, make the mirror move on the second.
 You pay the same mark and the same tick. You can do this to just one fork deep
 inside the tree too. That’s why a table of fastest plays can keep one drawing for
 both.
-628   I Working out the strip, the tree and the registers
+630   I Working out the strip, the tree and the registers
 
 
                    Number the root 1 and the two children of v by 2v and 2v + 1. Try finding 5. Go
@@ -25255,7 +25353,7 @@ both.
                 two in the last. This calculation also has a local certificate. Label each board by its
                 unmarked distance to any root board, clipped at 29, using 29 for an unreachable
                 goal. The stored labels are zero with the root held and 29 at the empty board.
-                                                               I.17 Exact times for the height-five tree   629
+                                                               I.17 Exact times for the height-five tree   631
 
 
 Checking that every permitted toggle decreases the label by at most one proves the
@@ -25296,7 +25394,7 @@ proof. It matters here that the table counts reaching the root with any final bo
 On tick one, which leaf should you fill? Either one. Hold the fork up to a mirror and
 the two choices change places. Every move you could make on the first drawing has
 its twin on the second at exactly the same price. We only need to keep one drawing
-630   I Working out the strip, the tree and the registers
+632   I Working out the strip, the tree and the registers
 
 
                 for that pair. On tick two you could go back to empty, or fill the other leaf. There is
@@ -25340,7 +25438,7 @@ its twin on the second at exactly the same price. We only need to keep one drawi
                printed there can never exceed the one you just wrote. Your final board would have
                to say at most 182. Every board with a penny at the root in that column says at least
                183. Which move could have got you there?
-                                                              I.17 Exact times for the height-five tree   631
+                                                              I.17 Exact times for the height-five tree   633
 
 
    The same induction along any play of fewer than H ticks now gives a stored board
@@ -25384,7 +25482,7 @@ a leaf has base B0 = 2 and a height-one node has base B1 = 6. At height j + 1 wi
 j ≥ 1 set Bj+1 = 2B2j . Let f be the occupancy bit and a ≤ b the sorted child codes.
 At height one store f + 2( a + b). The sum 0, 1, 2 determines the unordered leaf pair.
 Higher up store f + 2( a + Bj b). Parity recovers f . Division and remainder recover
-632   I Working out the strip, the tree and the registers
+634   I Working out the strip, the tree and the registers
 
 
                 the two child codes, so the encoding loses only their order. All height-five codes
@@ -25429,7 +25527,7 @@ Higher up store f + 2( a + Bj b). Parity recovers f . Division and remainder rec
                 already, and isn’t the new head, which is only now arriving. Is the parent in the new
                 head’s clump? No. A node of the clump comes off free, later than now, with both its
                 children down, and this child won’t be down again. So the parent is gone for good
-                                                     I.18 What has to stay down to run at full speed?   633
+                                                     I.18 What has to stay down to run at full speed?   635
 
 
 as well, and by the same reasoning its own parent has been on already. Climb like
@@ -25473,7 +25571,7 @@ node to its nearest head at or above it. Immediately below each group is a fring
 smaller full subtrees, one per head cut off from the group. When a head is placed,
 every node of its group is down. In fact both children are down when their parent is
 placed. If the parent is internal to the group and is later lifted, its lift is clean and
-634   I Working out the strip, the tree and the registers
+636   I Working out the strip, the tree and the registers
 
 
                 still requires both children. Following the path upward therefore keeps each such
@@ -25516,7 +25614,7 @@ placed. If the parent is internal to the group and is later lifted, its lift is 
                 placements and lifts. Stop at the first root placement. If the final board has fewer
                 than S pennies, skip a lift after the last full board, or any lift if no board was full.
                 There is such a lift because every node was placed and N ≥ S. Its penny stays to
-                                                    I.18 What has to stay down to run at full speed?   635
+                                                    I.18 What has to stay down to run at full speed?   637
 
 
 the end, cannot be placed a second time, and can only help later lifts. Repeat until
@@ -25559,7 +25657,7 @@ minima in row T27.
 looked. Each rule that fitted the small trees broke at height six, and the best plays
 stop being the tidy ones: among the fastest the computer turned up are plays that
 leave pennies lying in a finished branch and work two branches at once. One result
-636   I Working out the strip, the tree and the registers
+638   I Working out the strip, the tree and the registers
 
 
                 says the trouble isn’t mine alone. For a graph you’re simply handed, finding the
@@ -25602,7 +25700,7 @@ leave pennies lying in a finished branch and work two branches at once. One resu
                 taller tree has the same walk as the shorter with one more branch at the top of it,
                 and that branch is a tree of the shorter height. So the new count is the old count,
                 and twice the old count for the new branch, and whatever one more square adds to
-                                                     I.18 What has to stay down to run at full speed?   637
+                                                     I.18 What has to stay down to run at full speed?   639
 
 
 the climb: three times the old count plus a small extra. The extra is 2 ticks when the
@@ -25644,7 +25742,7 @@ climb is at most 3m−1 ticks. That’s no more than 3h−1 , and the old count 
 that. Now start from the leaf’s one tick and quadruple and add one, h times. You
 get 1 + 4 + 16 + · · · + 4h , which is (4h+1 − 1)/3. And 4h+1 is ( N + 1)2 , so that’s
 N ( N + 2)/3, which is never more than N 2 , because N + 2 is never more than 3N.
-638   I Working out the strip, the tree and the registers
+640   I Working out the strip, the tree and the registers
 
 
                 At every height whatever, the play takes no more than N 2 ticks. A fixed power is
@@ -25685,7 +25783,7 @@ N ( N + 2)/3, which is never more than N 2 , because N + 2 is never more than 3N
                 below, and those from four of the layer below that: seven nodes, a tree of height
                 two with the output for its root, and a tree of height two takes four pennies, marks
                 or no marks, and can’t be done with three. Holding all eight outputs at once takes
-                                                                         I.19 Where the toll comes from the job   639
+                                                                         I.19 Where the toll comes from the job   641
 
 
 ten, marks or no marks. It can’t be fewer, because the last output goes on beside
@@ -25730,7 +25828,7 @@ when the answers have to be exact. In a computer’s ordinary whole numbers, whi
 wrap around at a power of two, you can’t: add half the wrap to both a and b, and
 the plain butterfly, sum and difference, gives the same two answers as before. No
 third pair gives them. For two pairs to have the same sum, what’s added to a has to
-640   I Working out the strip, the tree and the registers
+642   I Working out the strip, the tree and the registers
 
 
                 be taken from b. To have the same difference, what’s added to a has to be added
@@ -25775,7 +25873,7 @@ third pair gives them. For two pairs to have the same sum, what’s added to a h
                 subtracting: two inputs land on the same output exactly when their difference lands
                 on all zeros, so each output that’s reached has as many inputs as the row of zeros
                 has.
-                                                              I.19 Where the toll comes from the job   641
+                                                              I.19 Where the toll comes from the job   643
 
 
     Floating point rounds, which is a third case, and what it forgets depends on the
@@ -25818,7 +25916,7 @@ same sorted row, and there are N times N − 1 times N − 2 and so on down to 1
 of those, written N!, and each comparator at most halves the number of rows still
 apart, so it needs at least log2 N! comparators. For eight numbers there are 40,320
 orders. Fifteen yes-or-no answers can distinguish only 32,768, so we need at least
-642   I Working out the strip, the tree and the registers
+644   I Working out the strip, the tree and the registers
 
 
                 sixteen. Can we sort with sixteen? Robert Floyd and Donald Knuth proved that the
@@ -25862,7 +25960,7 @@ orders. Fifteen yes-or-no answers can distinguish only 32,768, so we need at lea
                 in the second. If it were, a row with a 1 in it followed by nothing but 0s would end
                 where the row of all 0s ends, and the machine couldn’t tell them apart. So the set
                 never has more than W − 1 states in it.
-                                                              I.19 Where the toll comes from the job   643
+                                                              I.19 Where the toll comes from the job   645
 
 
     Now let one more bit come in, and say it’s a 1. The table for 1 sends the all-zero
@@ -25903,7 +26001,7 @@ the piles of the wraparound transform for four points and for eight, four sortin
 networks on every order of four and of eight numbers, the rounded butterfly on
 short floats of three to eight digits, and every one-pass machine of two states and of
 four. It found what the arguments say.
-644   I Working out the strip, the tree and the registers
+646   I Working out the strip, the tree and the registers
 
 
                 I.20 Found, chosen, and what’s left
@@ -25944,7 +26042,7 @@ four. It found what the arguments say.
                 the strip, Král’ovič gave a construction. If the job is to leave one penny alone with no
                 marks, Knill worked out the fastest trip and a rule for its prices. Yokoyama worked
                 out how that time grows with the distance.
-                                                                I.20 Found, chosen, and what’s left   645
+                                                                I.20 Found, chosen, and what’s left   647
 
 
     Now spread the work out on a board. Cook gave a floor on room for the triangle.
@@ -25986,7 +26084,7 @@ then wins: 89, 97 and 105 ticks against 91, 99 and 109. You can play the first w
 yourself in Section I.8. Now change the job. Hand the machine a chain of steps that
 each work only forwards. Give it a time budget for simulating the chain reversibly,
 but let it choose how to use its memory. Does it need as much room as Bennett’s
-646   I Working out the strip, the tree and the registers
+648   I Working out the strip, the tree and the registers
 
 
                 method? That’s the Frank and Ammer question. The penny counts above settle the
@@ -26027,8 +26125,8 @@ Allen and Unwin, 1969. Marxists Internet Archive, Hegel-by-HyperText, Being.
 Being, nothing and becoming open the first book; “Pure Being and pure nothing are,
 therefore, the same” is the site’s paragraph 134.
 
-                                                 647
-648   Sources
+                                                 649
+650   Sources
 
 
                 G. Spencer-Brown (1969). Laws of Form. London: George Allen and Unwin. The
@@ -26070,7 +26168,7 @@ therefore, the same” is the site’s paragraph 134.
                 information” a value carries.
                 Francis Heylighen (1989). Causality as Distinction Conservation: a theory of
                 predictability, reversibility and time order. Cybernetics and Systems 20, pp. 361–384.
-                                                                                          Sources   649
+                                                                                          Sources   651
 
 
 Author’s copy at pespmc1.vub.ac.be. The causal relation as a distinction-conserving
@@ -26109,7 +26207,7 @@ match with Church’s version. Section 1 has the figures of the answer and the r
 notes, “It will only be these rough notes which will be liable to erasure.” Section 2
 defines the sequence computed as the figures the machine prints. Section 3 puts the
 figures on alternate squares, a convention he says he’ll always use.
-650   Sources
+652   Sources
 
 
                 Chapter 1. Any machine that steps
@@ -26147,7 +26245,7 @@ figures on alternate squares, a convention he says he’ll always use.
                 Dava Sobel (2016). The Glass Universe: How the Ladies of the Harvard Observatory
                 Took the Measure of the Stars. Viking. The women who cataloged stars by hand at
                 Harvard, Henrietta Leavitt among them.
-                                                                                       Sources   651
+                                                                                       Sources   653
 
 
 Alan M. Turing (1937). Computability and λ-definability. Journal of Symbolic Logic
@@ -26187,7 +26285,7 @@ Peter Gustav Lejeune Dirichlet (1842). Recherches sur les formes quadratiques à
 coefficients et à indéterminées complexes. Journal für die reine und angewandte
 Mathematik 24, pp. 291–371. DOI: 10.1515/crll.1842.24.291. One of his two
 papers of 1842 that use the drawer principle.
-652   Sources
+654   Sources
 
 
                 Peter Gustav Lejeune Dirichlet (1842). Verallgemeinerung eines Satzes aus der
@@ -26227,7 +26325,7 @@ papers of 1842 that use the drawer principle.
                 tum systems: theory and experiment. Physical Review Letters 128, 080401. DOI:
                 10.1103/PhysRevLett.128.080401; arXiv: 2009.14649. An irreversible task built
                 from quantum bits that partly swap with each other, run with photons.
-                                                                                       Sources   653
+                                                                                       Sources   655
 
 
 Kenichi Morita (1996). Universality of a reversible two-counter machine. Theoretical
@@ -26267,7 +26365,7 @@ chon’s remark of 1622, and Dirichlet’s uses of the principle in 1842 and his
 name for it. Read in the preprint, dated 25 February 2013, not in the journal.
 Morgan Rogers (2019). Toposes of Discrete Monoid Actions. arXiv: 1905.10277.
 Morgan Rogers (2021). Toposes of Monoid Actions. arXiv: 2112.10198.
-654   Sources
+656   Sources
 
 
                 Tilman Sauer and Ulrich Majer, eds. (2009). David Hilbert’s Lectures on the Founda-
@@ -26308,7 +26406,7 @@ Morgan Rogers (2021). Toposes of Monoid Actions. arXiv: 2112.10198.
                 der mechanischen Wärmetheorie und der Wahrscheinlichkeitsrechnung respek-
                 tive den Sätzen über das Wärmegleichgewicht. Sitzungsberichte der Kaiserlichen
                 Akademie der Wissenschaften in Wien, Mathematisch-Naturwissenschaftliche Classe
-                                                                                       Sources   655
+                                                                                       Sources   657
 
 
 76, pp. 373–435. Entropy as the logarithm of the number of ways the parts could
@@ -26348,7 +26446,7 @@ government code section 27320; section 27361. Read in the text reproduced there
 from the state’s legislative site, which refused automated access: the recorder
 endorses on a document the “year, month, day, hour, and minute of its reception”
 and records it, and the fee is set by the page.
-656   Sources
+658   Sources
 
 
                 Michael T. Clanchy (1979). From Memory to Written Record: England 1066–1307.
@@ -26387,7 +26485,7 @@ and records it, and the fee is set by the page.
                 or date. Mirror of the paper. Reads Pacioli as reporting that books were taken to a
                 consul to be authenticated before use. Pacioli’s own text is seen here only through
                 this paper.
-                                                                                          Sources   657
+                                                                                          Sources   659
 
 
 Dean P. Foster and Robert A. Stine (2008). α-investing: a procedure for sequential
@@ -26425,7 +26523,7 @@ Project Gutenberg 22910. The seven seals of the Roman will as the seven people o
 the older mock sale.
 Alvaro Martinelli (1983). The Ledger of Cristianus Lomellinus and Dominicus De
 Garibaldo, Stewards of the City of Genoa (1340–41). Abacus 19(2), pp. 83–118.
-658   Sources
+660   Sources
 
 
                 DOI: 10.1111/j.1467-6281.1983.tb00242.x. The Genoa treasurers’ ledger for 1340,
@@ -26464,7 +26562,7 @@ Garibaldo, Stewards of the City of Genoa (1340–41). Abacus 19(2), pp. 83–118
                 Constantine, trans. Christopher B. Coleman, Yale University Press, 1922. Coleman
                 translation at history.hanover.edu, vallaintro. The Donation taken apart by its Latin,
                 “satraps” among the words no Roman of Constantine’s day would have used.
-                                                                                        Sources   659
+                                                                                        Sources   661
 
 
 Chapter 5. More settled
@@ -26504,7 +26602,7 @@ or the wipe gets charged is partly a choice of bookkeeping, and the total is wha
 fixed.
 Aurélien Garivier, Tor Lattimore and Emilie Kaufmann (2016). On explore-then-
 commit strategies. Advances in Neural Information Processing Systems 29 (NeurIPS
-660   Sources
+662   Sources
 
 
                 2016), pp. 784–792. arXiv: 1605.08988. Over a long run, the best strategies that
@@ -26544,7 +26642,7 @@ commit strategies. Advances in Neural Information Processing Systems 29 (NeurIPS
                 1867, printed in Cargill Gilston Knott, Life and Scientific Work of Peter Guthrie Tait,
                 Cambridge University Press, 1911, pp. 213–214 (“very observant and neat-fingered
                 being,” p. 214), with the undated note “Concerning Demons” on pp. 214–215 (“Call
-                                                                                        Sources   661
+                                                                                        Sources   663
 
 
 him no more a demon but a valve,” p. 215); and Theory of Heat, Longmans, Green,
@@ -26583,7 +26681,7 @@ near the end.
 Takahiro Sagawa and Masahito Ueda (2009). Minimal Energy Cost for Thermody-
 namic Information Processing: Measurement and Information Erasure. Physical
 Review Letters 102(25), 250602. DOI: 10.1103/PhysRevLett.102.250602; arXiv:
-662   Sources
+664   Sources
 
 
                 0809.4098v3. A bound on the total cost of measuring and erasing, with the split de-
@@ -26623,7 +26721,7 @@ Review Letters 102(25), 250602. DOI: 10.1103/PhysRevLett.102.250602; arXiv:
                 Laurent Bindschaedler, Quentin Botha and Christoph Siebenbrunner (2026). Agent
                 Flight Recorder: Tamper-Evident Audit Trails with On-Chain Anchoring for Long-
                 Horizon Tool-Using Agents. Preprint. arXiv: 2609.01931.
-                                                                                        Sources   663
+                                                                                        Sources   665
 
 
 Manuel Blum (1983). Coin Flipping by Telephone: A Protocol for Solving Impossible
@@ -26663,7 +26761,7 @@ mation Theory 66(6), pp. 3745–3752. DOI: 10.1109/TIT.2020.2967048; arXiv:
 Kenny Easwaran (2009). Probabilistic proofs and transferability. Philosophia Math-
 ematica (III) 17(3), pp. 341–362. DOI: 10.1093/philmat/nkn032. A step-by-step
 proof carries its reason across to the reader, and a proof based on chance doesn’t.
-664   Sources
+666   Sources
 
 
                 Ronald Fagin, Joseph Y. Halpern, Yoram Moses and Moshe Y. Vardi (1995). Reason-
@@ -26702,7 +26800,7 @@ proof carries its reason across to the reader, and a proof based on chance doesn
                 a theory of accountability and audit. Computer Security, ESORICS 2009, Lecture
                 Notes in Computer Science 5789, Springer, pp. 152–167. DOI: 10.1007/978-3-642-
                 04444-1_10. Systems that enforce their rules after the fact, by audit.
-                                                                                          Sources   665
+                                                                                          Sources   667
 
 
 Christoph Jäger and Nicholas Shackel (2025). Testimonial authority and
@@ -26742,7 +26840,7 @@ The paper gives the mathematical connection between both questions and changing
 the reading.
 William F. Lindgren and Thomas F. Banchoff (2009). Flatland: An Edition with
 Notes and Commentary, by Edwin A. Abbott. Cambridge University Press and
-666   Sources
+668   Sources
 
 
                 Mathematical Association of America. DOI: 10.1017/CBO9781139194921. Calls
@@ -26782,7 +26880,7 @@ Notes and Commentary, by Edwin A. Abbott. Cambridge University Press and
                 for A squared.
                 Anooshiravan Saboori and Christoforos N. Hadjicostis (2007). Notions of security
                 and opacity in discrete event systems. Proceedings of the 46th IEEE Conference on
-                                                                                      Sources   667
+                                                                                      Sources   669
 
 
 Decision and Control, pp. 5056–5061. DOI: 10.1109/CDC.2007.4434515. When an
@@ -26821,7 +26919,7 @@ manufactured aircraft.
 Arthur Azevedo de Amorim, Maxime Dénès, Nick Giannarakis, Cătălin Hriţcu,
 Benjamin C. Pierce, Antal Spector-Zabusky and Andrew Tolmach (2015). Micro-
 policies: formally verified, tag-based security monitors. Proceedings of the 2015
-668   Sources
+670   Sources
 
 
                 IEEE Symposium on Security and Privacy, pp. 813–830. DOI: 10.1109/SP.2015.55.
@@ -26860,7 +26958,7 @@ policies: formally verified, tag-based security monitors. Proceedings of the 201
                 and Blockchains. The Quarterly Journal of Economics 140(1), pp. 1–62. DOI:
                 10.1093/qje/qjae033. For Bitcoin’s kind of trust to hold, honest work has to stay
                 expensive at every moment compared with what an attacker could win.
-                                                                                         Sources   669
+                                                                                         Sources   671
 
 
 Gregory J. Chaitin (1966). On the Length of Programs for Computing Finite Binary
@@ -26899,7 +26997,7 @@ Andrei N. Kolmogorov (1965). Three approaches to the quantitative definition of
 information. Problems of Information Transmission 1(1), pp. 1–7; reprinted in
 International Journal of Computer Mathematics 2 (1968), pp. 157–168. DOI of the
 reprint: 10.1080/00207166808803030.
-670   Sources
+672   Sources
 
 
                 H. T. Kung and John T. Robinson (1981). On optimistic methods for concur-
@@ -26938,7 +27036,7 @@ reprint: 10.1080/00207166808803030.
                 Daedalus’s statues, and true opinions tied down by reasoning.
                 Fred B. Schneider (2000). Enforceable security policies. ACM Transactions on
                 Information and System Security 3(1), pp. 30–50. DOI: 10.1145/353323.353382. A
-                                                                                         Sources   671
+                                                                                         Sources   673
 
 
 monitor that watches a run as it goes can enforce only rules whose breaking shows
@@ -26978,7 +27076,7 @@ Antonutti Marfori and Mattia Petrolo (eds.), Intuitionism, Computation, and Proo
 Selected Themes from the Research of G. Kreisel, Springer. arXiv: 2104.14887. Its
 list of Kreisel’s three creating-subject axioms is decidability, Christian charity and
 soundness, with no never-forgetting axiom.
-672   Sources
+674   Sources
 
 
                 FIDE (2023). FIDE Laws of Chess taking effect from 1 January 2023, Article 9.2.3.
@@ -27017,7 +27115,7 @@ soundness, with no never-forgetting axiom.
                 Canterbury Historical and Archaeological Society (n.d.). James Six (1730–1793).
                 Web page at canterbury-archaeology.org.uk, six-james-biog. The family silk-weaving
                 business and his turn to astronomy and meteorology.
-                                                                                       Sources   673
+                                                                                       Sources   675
 
 
 Rosalie Iemhoff (2008, revised 2019). Intuitionism in the Philosophy of Mathematics.
@@ -27056,7 +27154,7 @@ Institute for Logic, Language and Computation (2019). Anne Troelstra (1939–201
 Obituary by Johan van Benthem and Dick de Jongh, University of Amsterdam.
 Obituary at illc.uva.nl, Anne Troelstra 1939–2019. His doctorate was supervised by
 Heyting.
-674   Sources
+676   Sources
 
 
                 MacTutor History of Mathematics. Arend Heyting. University of St Andrews. MacTu-
@@ -27096,7 +27194,7 @@ Heyting.
                 DOI: 10.1006/jctb.1997.1750. The cleaner computer proof.
                 Sextus Empiricus. Outlines of Pyrrhonism I.164–177. The five modes credited to
                 Agrippa.
-                                                                                          Sources   675
+                                                                                          Sources   677
 
 
 James Six (1782). Account of an improved Thermometer. Philosophical Transactions
@@ -27135,7 +27233,7 @@ Michael J. Barany (2020).        Impersonation and personification in mid-
 twentieth century mathematics. History of Science 58(4), pp. 417–436.
 DOI: 10.1177/0073275320924571. Bourbaki’s applications to the American
 Mathematical Society in 1948 and again in 1949, and the letters around them.
-676   Sources
+678   Sources
 
 
                 Paul Benacerraf (1965). What numbers could not be. The Philosophical Review
@@ -27175,7 +27273,7 @@ Mathematical Society in 1948 and again in 1949, and the letters around them.
                 Leo Corry (1992). Nicolas Bourbaki and the concept of mathematical structure.
                 Synthese 92(3), pp. 315–348. DOI: 10.1007/BF00414286. The promised chapter
                 on categories that never appeared in the treatise.
-                                                                                         Sources   677
+                                                                                         Sources   679
 
 
 Leo Corry (1996; 2nd edition 2004). Modern Algebra and the Rise of Mathematical
@@ -27215,7 +27313,7 @@ are genuine.
 Carl Huffman (2006, revised 2024). Pythagoreanism. Stanford Encyclopedia of
 Philosophy. Stanford Encyclopedia of Philosophy, entry pythagoreanism. Following
 Burkert, no ancient source connects Hippasus to the discovery of the irrational.
-678   Sources
+680   Sources
 
 
                 Aristotle. Prior Analytics. Translated by A. J. Jenkinson. Book I, chapter 23 (41a23–
@@ -27254,7 +27352,7 @@ Burkert, no ancient source connects Hippasus to the discovery of the irrational.
                 leibnizensmathe08leibgoog. English in L. E. Loemker (ed.), Philosophical Papers
                 and Letters, 2nd edition, Reidel, 1969, pp. 248–258, DOI: 10.1007/978-94-010-
                 1426-7_28.
-                                                                                          Sources   679
+                                                                                          Sources   681
 
 
 David Lewis (1983). New work for a theory of universals. Australasian Journal of
@@ -27294,7 +27392,7 @@ of the Superintendent of the United States Coast Survey for the year ending June
 1876, Appendix 14, pp. 197–201. Government Printing Office, Washington. Internet
 Archive, 1876-us-coast-survey-report. “The relations between the utility and the cost
 of diminishing the probable error of our knowledge.”
-680   Sources
+682   Sources
 
 
                 Plato. Parmenides 132a–b. Translated by H. N. Fowler. Perseus Digital Library text,
@@ -27332,7 +27430,7 @@ of diminishing the probable error of our knowledge.”
                 The game of guessing the next letter.
                 Stewart Shapiro (1997). Philosophy of Mathematics: Structure and Ontology.
                 Oxford University Press, New York. DOI: 10.1093/0195139305.001.0001.
-                                                                                          Sources   681
+                                                                                          Sources   683
 
 
 Theodore Sider (2011). Writing the Book of the World. Oxford University Press,
@@ -27372,7 +27470,7 @@ their gas limit given as reasons.
 Maurice Clint (1973). Program proving: Coroutines. Acta Informatica 2(1), pp.
 50–63. DOI: 10.1007/BF00571463. The earliest use of auxiliary variables Owicki
 and Gries had found.
-682   Sources
+684   Sources
 
 
                 Bob Coecke, Tobias Fritz and Robert W. Spekkens (2016). A mathematical
@@ -27411,7 +27509,7 @@ and Gries had found.
                 Paul R. Johnson and Robert H. Thomas (1975). The Maintenance of Duplicate
                 Databases. RFC 677, 27 January 1975. RFC 677. The timestamps Lamport started
                 from.
-                                                                                       Sources   683
+                                                                                       Sources   685
 
 
 Shin-ya Katsumata (2014). Parametric effect monads and semantics of effect systems.
@@ -27450,7 +27548,7 @@ thousand pounds down to a bare cut for a penny.
 Yue Niu, Jonathan Sterling, Harrison Grodin and Robert Harper (2022). A cost-
 aware logical framework. Proceedings of the ACM on Programming Languages
 6(POPL), article 9. DOI: 10.1145/3498670. The framework calf.
-684   Sources
+686   Sources
 
 
                 Dominic Orchard, Vilem-Benjamin Liepelt and Harley Eades III (2019). Quanti-
@@ -27490,7 +27588,7 @@ aware logical framework. Proceedings of the ACM on Programming Languages
                 Sergei N. Artemov (2001). Explicit provability and constructive semantics. Bulletin
                 of Symbolic Logic 7(1), pp. 1–36. DOI: 10.2307/2687821. The Logic of Proofs,
                 where knowing comes with the reason written out.
-                                                                                        Sources   685
+                                                                                        Sources   687
 
 
 A. J. Ayer (1956). The Problem of Knowledge. Macmillan, London, p. 34. One of
@@ -27528,7 +27626,7 @@ vard University Press, 1921. Perseus Digital Library text, Perseus:text:1999.01.
 Theaetetus carried home from the army at Corinth and Euclides’s notes corrected by
 Socrates (142a–143c), Theodorus’s square roots up to seventeen (147d–148b), and
 the three meanings of an account (201c–210b).
-686   Sources
+688   Sources
 
 
                 Peter Gärdenfors (1986). Belief revisions and the Ramsey test for conditionals. The
@@ -27568,7 +27666,7 @@ the three meanings of an account (201c–210b).
                 Donald E. Knuth (1998). The Art of Computer Programming, Volume 3: Sorting
                 and Searching, second edition. Addison-Wesley. Section 5.3.1: the counting floor
                 for sorting by comparisons, merge insertion, and Wells’s result for twelve items.
-                                                                                      Sources   687
+                                                                                      Sources   689
 
 
 Isaac Levi (1980). The Enterprise of Knowledge. MIT Press, Cambridge, Mas-
@@ -27607,7 +27705,7 @@ Quarterly 44(174), pp. 65–73. DOI: 10.2307/2220147.
 Chapter 13. What insight is
 Karl Duncker (1935; English translation 1945). Zur Psychologie des produk-
 tiven Denkens. Julius Springer, Berlin. English translation by Lynne S. Lees: On
-688   Sources
+690   Sources
 
 
                 Problem-Solving, Psychological Monographs 58(5), whole no. 270, 1945. DOI:
@@ -27644,7 +27742,7 @@ tiven Denkens. Julius Springer, Berlin. English translation by Lynne S. Lees: On
                 Vitruvius. The Ten Books on Architecture, Book IX, Introduction. Trans. Morris
                 Hicky Morgan, Harvard University Press, 1914. Passage at math.nyu.edu, Vitruvius.
                 Archimedes, Hiero’s crown and the bath.
-                                                                                      Sources   689
+                                                                                      Sources   691
 
 
 Chapter 14. What can one cup tell you about a run?
@@ -27682,7 +27780,7 @@ Vincent Danos and Jean Krivine (2005). Transactions in RCCS. CONCUR 2005, Lec-
 ture Notes in Computer Science 3653, pp. 398–412. DOI: 10.1007/11539452_31.
 David Deutsch and Chiara Marletto (2025). Constructor theory of time. Preprint.
 arXiv: 2505.08692.
-690   Sources
+692   Sources
 
 
                 Rod Downey, Carl Jockusch, Timothy H. McNicholl and Paul Schupp (2015). Asymp-
@@ -27721,7 +27819,7 @@ arXiv: 2505.08692.
                 large environment.
                 C. L. Hamblin (1962). Translation to and from Polish notation. The Computer
                 Journal 5(3), pp. 210–213. DOI: 10.1093/comjnl/5.3.210. In reverse Polish
-                                                                                       Sources   691
+                                                                                       Sources   693
 
 
 notation the operation comes after its inputs. For instance, “3 4 +” means add 3
@@ -27759,7 +27857,7 @@ The opening of p. 49 read in the publisher’s extract: “we have no procedure 
 telling whether the machine will change its mind or not,” and “even if we have
 gotten to the correct answer (the end of the finite sequence) we are never sure that
 we have the correct answer.” The rest not read.
-692   Sources
+694   Sources
 
 
                 Wayne Richter and Peter Aczel (1974). Inductive definitions and reflecting properties
@@ -27800,7 +27898,7 @@ we have the correct answer.” The rest not read.
                 Hull and Vianu, not read in the original.
                 K. Mani Chandy and Leslie Lamport (1985). Distributed Snapshots: Determining
                 Global States of Distributed Systems. ACM Transactions on Computer Systems 3(1).
-                                                                                            Sources   693
+                                                                                            Sources   695
 
 
 Author’s copy at lamport.azurewebsites.net, chandy. “A stable property is one that
@@ -27841,7 +27939,7 @@ ence Department, University of Rochester, December 1995. PDF at cs.rochester.edu
 technical report TR599, 1995. Uses the name “ABA problem.”
 Maged M. Michael and Michael L. Scott (1995). Simple, Fast, and Practical
 Non-Blocking and Blocking Concurrent Queue Algorithms. Technical Report 600,
-694   Sources
+696   Sources
 
 
                 Computer Science Department, University of Rochester, December 1995. DOI:
@@ -27881,7 +27979,7 @@ Non-Blocking and Blocking Concurrent Queue Algorithms. Technical Report 600,
                 an elementary question in the theory of manifolds, translated by Anthony Phillips,
                 translation at math.stonybrook.edu, cantor. The diagonal argument, with the
                 symbols m and w and the comparison with the 1874 proof on p. 75.
-                                                                                        Sources   695
+                                                                                        Sources   697
 
 
 Yu. L. Ershov (1968). On a hierarchy of sets. II. Algebra and Logic 7(4), pp.
@@ -27920,7 +28018,7 @@ J. R. Lucas (1961). Minds, Machines and Gödel. Philosophy 36(137), pp. 112–12
 DOI: 10.1017/S0031819100057983.
 Andrew Marks (2024). Computability theory. Lecture notes, University of California,
 Berkeley, version of 25 February 2024. PDF at math.berkeley.edu, computabil-
-696   Sources
+698   Sources
 
 
                 ity_notes_v1. Theorem 16.7, which the notes call Post’s hierarchy theorem, and
@@ -27959,7 +28057,7 @@ Berkeley, version of 25 February 2024. PDF at math.berkeley.edu, computabil-
                 University Press, 1967, pp. 142–144. His school posts are from J. J. O’Connor and
                 E. F. Robertson, “Jules Antoine Richard,” MacTutor History of Mathematics archive,
                 mathshistory.st-andrews.ac.uk.
-                                                                                            Sources   697
+                                                                                            Sources   699
 
 
 J. Barkley Rosser (1936). Extensions of some theorems of Gödel and Church. Journal
@@ -27996,7 +28094,7 @@ DOI: 10.2178/bsl/1058448677; arXiv: math/0305282.
 Eliezer Yudkowsky and Marcello Herreshoff (2013). Tiling agents for self-modifying
 AI, and the Löbian obstacle. Draft report, Machine Intelligence Research Institute.
 PDF at intelligence.org, TilingAgentsDraft.
-698   Sources
+700   Sources
 
 
                 Chapter 18. Five real systems
@@ -28035,7 +28133,7 @@ PDF at intelligence.org, TilingAgentsDraft.
                 Allen Clement, Flavio Junqueira, Aniket Kate and Rodrigo Rodrigues (2012). On
                 the (limited) power of non-equivocation. Proceedings of the 2012 ACM Sympo-
                 sium on Principles of Distributed Computing (PODC ’12), pp. 301–308. DOI:
-                                                                                         Sources   699
+                                                                                         Sources   701
 
 
 10.1145/2332432.2332490. Stopping a copy from saying two different things
@@ -28075,7 +28173,7 @@ distributed consensus with one faulty process. Journal of the ACM 32(2), pp. 374
 382. Each process’s output register has three values and is “write-once” (p. 376);
 bivalent and univalent configurations (p. 378); the single step from one to the other
 “determines the eventual decision value” (p. 379).
-700   Sources
+702   Sources
 
 
                 Shafi Goldwasser, Yael Tauman Kalai and Guy N. Rothblum (2008). One-Time
@@ -28115,7 +28213,7 @@ bivalent and univalent configurations (p. 378); the single step from one to the 
                 Sinisa Matetic, Mansoor Ahmed, Kari Kostiainen, Aritra Dhar, David Sommer, Arthur
                 Gervais, Ari Juels and Srdjan Capkun (2017). ROTE: rollback protection for trusted
                 execution. Proceedings of the 26th USENIX Security Symposium, pp. 1289–1306.
-                                                                                             Sources   701
+                                                                                             Sources   703
 
 
 USENIX page at usenix.org, matetic. Several machines vouch for each other’s
@@ -28154,7 +28252,7 @@ Runtime Verification, Inc. and The University of Texas at Austin (2018). casper-
 proofs: models and proofs of Casper FFG accountable safety and plausible liveness.
 Repository at github.com, casper-proofs. The accountable-safety argument copied
 here, built on Yoichi Hirai’s proof with the two-thirds overlap taken as a condition.
-702   Sources
+704   Sources
 
 
                 Giuliana Santos Veronese, Miguel Correia, Alysson Neves Bessani, Lau Cheuk Lung
@@ -28193,7 +28291,7 @@ here, built on Yoichi Hirai’s proof with the two-thirds overlap taken as a con
                 Experimental signature of quantum Darwinism in photonic cluster states. Physical
                 Review A 98, 020101. DOI: 10.1103/PhysRevA.98.020101. The experiment in Italy,
                 done with light.
-                                                                                          Sources   703
+                                                                                          Sources   705
 
 
 Philippe Allard Guérin, Veronika Baumann, Flavio Del Santo and Časlav Brukner
@@ -28233,7 +28331,7 @@ under Aczél: Mathematics Genealogy Project, id 102040.
 Wojciech H. Zurek (1981). Pointer basis of quantum apparatus: Into what mixture
 does the wave packet collapse? Physical Review D 24(6), pp. 1516–1525. DOI:
 10.1103/PhysRevD.24.1516.
-704   Sources
+706   Sources
 
 
                 Wojciech H. Zurek (2009). Quantum Darwinism. Nature Physics 5(3), pp. 181–188.
@@ -28274,7 +28372,7 @@ does the wave packet collapse? Physical Review D 24(6), pp. 1516–1525. DOI:
                 2198(98)00026-4. Author copies: Part I at sites.pitt.edu, Exorcist1; Part II at
                 sites.pitt.edu, Exorcist2. The dilemma with its sound and profound horns is set out
                 at the start of Part II.
-                                                                                     Sources   705
+                                                                                     Sources   707
 
 
 Massimiliano Esposito, Katja Lindenberg and Christian Van den Broeck (2010).
@@ -28314,7 +28412,7 @@ Landauer’s principle in a feedback trap. Physical Review Letters 113, 190601. 
 and the control that squashes nothing at 0.05 ± 0.03 kT, in the same trap.
 Ryoichi Kawai, Juan M. R. Parrondo and Christian Van den Broeck (2007). Dis-
 sipation: the phase-space perspective. Physical Review Letters 98, 080602. DOI:
-706   Sources
+708   Sources
 
 
                 10.1103/PhysRevLett.98.080602. The detailed version of Jarzynski’s equality for a
@@ -28355,7 +28453,7 @@ sipation: the phase-space perspective. Physical Review Letters 98, 080602. DOI:
                 of a gas from one part of a box split in the ratio l to 1 minus l.
                 John D. Norton (2005). Eaters of the Lotus: Landauer’s Principle and the Return
                 of Maxwell’s Demon. Studies in History and Philosophy of Modern Physics 36(2),
-                                                                                            Sources   707
+                                                                                            Sources   709
 
 
 pp. 375–411. DOI: 10.1016/j.shpsb.2004.12.002. Footnote 2, on page 376, puts
@@ -28395,7 +28493,7 @@ finite-size corrections. New Journal of Physics 16, 103011. DOI: 10.1088/1367-
 2630/16/10/103011; arXiv: 1306.4352. Their heat bound assumes a reservoir that
 starts thermal and uncorrelated with the memory, and a combined motion that is
 unitary. Theorem 3 is the floor chapter twenty works with plain chances; Proposition
-708   Sources
+710   Sources
 
 
                 5 is why a warm bath can’t settle a memory exactly. Proved for finitely many states,
@@ -28434,7 +28532,7 @@ unitary. Theorem 3 is the floor chapter twenty works with plain chances; Proposi
                 Review E 52(4), pp. 3495–3499. DOI: 10.1103/PhysRevE.52.3495. Not read here;
                 Reeb and Wolf name it among derivations of Landauer’s floor in which the second
                 law “has not been assumed explicitly.”
-                                                                                         Sources   709
+                                                                                         Sources   711
 
 
 Gerald Teschl (2012). Ordinary Differential Equations and Dynamical Systems.
@@ -28477,7 +28575,7 @@ Review Letters 136, 120201. DOI: 10.1103/2jm3-4976; arXiv: 2506.05507. The
 values first proposed for the CSL model “are experimentally excluded for the first
 time”; “a wider parameter range remains to be probed for colored or dissipative
 model extensions.”
-710   Sources
+712   Sources
 
 
                 M. Baumann, J. Stein and C. Linnhoff-Popien (2026). The fundamental memory
@@ -28517,7 +28615,7 @@ model extensions.”
                 drops in a cloud chamber.
                 Sebastian Burckhardt, Alexey Gotsman, Hongseok Yang and Marek Zawirski (2014).
                 Replicated Data Types: Specification, Verification, Optimality. POPL 2014. Complete
-                                                                                         Sources   711
+                                                                                         Sources   713
 
 
 version at microsoft.com/research, the one read. Lower bounds on the extra state a
@@ -28556,7 +28654,7 @@ logarithmic Sobolev inequality for matrix-valued functions. Annales Henri Poinca
 21, pp. 3409–3478. arXiv: 1807.08838. Read in the arXiv text for Lemma 1.1,
 Lemma 1.2(ii) and Proposition 2.7, which together give the per-tick share of the
 coherence with a reference system included.
-712   Sources
+714   Sources
 
 
                 Hendrik A. Kramers (1940). Brownian motion in a field of force and the diffusion
@@ -28597,7 +28695,7 @@ coherence with a reference system included.
                 McGill University. PDF at math.mcgill.ca, dst_lectures. Theorem 4.4, which the
                 notes call Cantor–Bendixson, Definition 4.6, taking away the points that stand alone
                 and doing it again, and Theorem 4.7.
-                                                                                        Sources   713
+                                                                                        Sources   715
 
 
 Andrea Vinante, Rima Mezzena, Paolo Falferi, Matteo Carlesso and Angelo
@@ -28636,7 +28734,7 @@ that inequality to the entropy shrinking at rate 2K is Gao, Junge and LaRacuente
 Proposition 2.7. With K = 1 and the semigroup run to the time where each coherence
 is multiplied by 1 - 2p, it gives the share 4p(1 - p) per tick of dephasing, with any
 reference.
-714   Sources
+716   Sources
 
 
                 Chapter 22. Time, space and the toll
@@ -28676,7 +28774,7 @@ reference.
                 pyramid of height h takes h + 2 pebbles. Cited through Chan, Lauria, Nordström
                 and Vinyals and through Nordström’s survey, not read in the original; the proof in
                 chapter twenty-two is written out from the idea of a blocked path.
-                                                                                           Sources   715
+                                                                                           Sources   717
 
 
 Robert W. Floyd and Donald E. Knuth (1973). The Bose–Nelson sorting problem. In
@@ -28717,7 +28815,7 @@ the journal’s page would not open, so the published text was not compared.
 Richard Král’ovič (2004). Time and space complexity of reversible pebbling.
 RAIRO Theoretical Informatics and Applications 38(2), pp. 137–161. DOI:
 10.1051/ita:2004008. Earlier in SOFSEM 2001, Lecture Notes in Computer Science,
-716   Sources
+718   Sources
 
 
                 pp. 292–303, DOI: 10.1007/3-540-45627-9_26. Read in the journal text for Theo-
@@ -28759,7 +28857,7 @@ RAIRO Theoretical Informatics and Applications 38(2), pp. 137–161. DOI:
                 but gives no closed form for them.
                 Tetsuo Yokoyama (2026). The exact growth rate of space-optimal reversible pebbling
                 on chains. arXiv: 2609.15062. Read in the arXiv text for Theorem 1.2, that the
-                                                                                           Sources   717
+                                                                                           Sources   719
 
 
 fewest moves to reach 2 p−1 cleanly with p pebbles grow like n1.3317... , against
@@ -28801,7 +28899,7 @@ the rule that an order kept by each of two parts is kept by the pair is conditio
 of Definition 2.2, pp. 41–42.
 Robin Gandy (1980). Church’s Thesis and Principles for Mechanisms. In The Kleene
 Symposium, Studies in Logic and the Foundations of Mathematics, North-Holland,
-718   Sources
+720   Sources
 
 
                 Amsterdam, pp. 123–148. DOI: 10.1016/S0049-237X(08)71257-6. Principles for
@@ -28842,7 +28940,7 @@ Symposium, Studies in Logic and the Foundations of Mathematics, North-Holland,
                 tonic State. POPL 2018. arXiv: 1707.02466. Read in the arXiv text. State that
                 moves only along an order, and properties that stay true as it moves; the word cost
                 isn’t in the paper.
-                                                                                           Sources   719
+                                                                                           Sources   721
 
 
 Lindsey Kuper, Aaron Turon, Neelakantan R. Krishnaswami and Ryan R. Newton
