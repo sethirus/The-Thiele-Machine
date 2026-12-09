@@ -98,10 +98,10 @@ III    The workbench                                      273
                D    What the room alone can keep                                488
                E    The cost of a repeated letter                               491
                F    Where the accounts of structure agree and where they part   495
-               G    Which paths cross Norton’s dome?                            515
-               H    The count for a sealed quantum memory                       520
-               I    Working out the strip, the tree and the registers           539
-               Sources                                                          628
+               G    Which paths cross Norton’s dome?                            517
+               H    The count for a sealed quantum memory                       522
+               I    Working out the strip, the tree and the registers           541
+               Sources                                                          630
 Before you start
 
 Make a pencil dot on a sheet of paper and set it at the far end of the table. From
@@ -10766,7 +10766,7 @@ speed. Those dots trace a curve with no area. Repeat on the other side and for
 the outgoing motions. The curves tell us which starts can meet. For the claim that
 the other motions actually keep the area of any patch away from zero energy, we
 also need to follow a moving patch through the crossing. The calculation is worked
-through on page 515.
+through on page 517.
 
 
 20.5 Two meanings of reversible
@@ -12320,7 +12320,7 @@ into uncertainty. Two such ticks would need room for at least six bits of uncert
 The three bits in the box and the one in the safe can hold only four. We already
 caught the perfect promise on the first tick. The advantage of the uncertainty count
 is that it still works when the promise allows a few misses.
-    Page 520 works out the quarter, how much coherence a particular pass rate needs,
+    Page 522 works out the quarter, how much coherence a particular pass rate needs,
 and what happens if someone can hand the box a clean bit.
 
 
@@ -13667,7 +13667,7 @@ you need are 1, 3 and 5, and every one of them is bare. You can’t make a singl
                many are still available. The ceiling worked out this way starts at 7 for the empty
                three-penny board. A free move never changes it. One paid lift can raise it by at
                most two. So after one mark our ceiling is at most 9, even if we take a million free
-               moves. There’s no square 10 under that ceiling. The full walk on page 539 proves
+               moves. There’s no square 10 under that ceiling. The full walk on page 541 proves
                those three statements even for a board with several pennies stuck.
                    With two pennies each mark buys one more square. With three it buys two. With
                four it buys four. Each extra penny doubles what a mark buys. Here that says exactly
@@ -13708,7 +13708,7 @@ older penny can come off any of those boards for free. Use the same test on 35 a
 you get 356. Now your hand is empty and neither 3 nor 5 has a left neighbor. To
 reach 7 for free you’ll have to place some square a second time. We already did it
 in thirteen ticks. Eleven was too optimistic. Twelve can’t do it either: with eight or
-more placements in three slots we’d need at least five lifts. Page 583 works out how
+more placements in three slots we’d need at least five lifts. Page 585 works out how
 to find the fewest ticks on a strip with any specified length, hand and mark budget.
     Now draw a fork with two ends below and one square above. You may put a
 penny on either bottom end. To place one on the square above, both children must
@@ -13725,7 +13725,7 @@ out 182 I need to account for every possible play up to that length. Turn one fo
 around, with its whole left and right branches. The names of the squares change
 but the required children move with their parent, so the reflected play uses the
 same pennies, marks and ticks. In the count, boards that differ only by such swaps
-can share an entry. Page 610 gives the boards, the checking rule and the eleven
+can share an entry. Page 612 gives the boards, the checking rule and the eleven
 first-arrival times. Asking for the root alone, in the least possible room on a tree of
 any height, is a different job. I don’t know its exact general clock.
 
@@ -13746,7 +13746,7 @@ on its own counts as a readable answer; the mixture is one stored result. A sing
                itself. That’s the permission you need to toggle 15. On tick 89 you can read 29.
                Start five pennies in hand with that same zero-mark budget. The earliest a penny
                can cover 29 is tick 91. The game didn’t predict that saving. Giving the register a
-               different move did. Page 569 gives every move from the empty start and proves that
+               different move did. Page 571 gives every move from the empty start and proves that
                neither clock can do better.
                    What has this to do with the machine with a tape? Take the two runs where the
                tape ended up the same. Put back the room in which they ran. Did the work fit?
@@ -19748,7 +19748,7 @@ reach. Draw a horizontal line across the middle and put a dot halfway from it to
                    Aristotle got there first, and I want to be fair to him. In Book VII, chapter 11, he
                warns against treating a living animal the way you’d treat the circle whose bronze
                can be swapped out: an animal’s parts have to be in shape to do their jobs. So the
-                                                              F.5 Where things are, without numbers   501
+                                                             F.5 Where things are, without numbers   501
 
 
 sandwich doesn’t catch him out. It just puts his own point on the table, carved in
@@ -19789,284 +19789,351 @@ a machine to be able to tell me about.
 
 F.6 Naming a thing by saying when two are the same
 
-In 1884, in a short book called The Foundations of Arithmetic, Gottlob Frege noticed
-something you can check in your head right now. “Line a is parallel to line b” and
-“the direction of a is the direction of b” say exactly the same thing. There is no fact in
-one that isn’t in the other. But the second sentence has a new object in it, a direction,
+Lay two pencils across a sheet and trace a straight line along each. Imagine both
+lines continued as far as you like. Can you slide the first sideways until it lies on the
+second, without having to turn it? Then the lines run in the same direction. Put a
 502   F Where the accounts of structure agree and where they part
 
 
-               that the first one doesn’t. Where did it come from? From the sameness. Once you
-               can say when two things count as the same, you’ve earned the right to name the
-               thing they share. Frege used exactly this move to say what a number is: the number
-               of things in a pile is whatever every pile you can match up with it, one to one, has
-               in common. Keep that, because it has teeth: a sameness relation lets you name a
-               new object.
-                   Now push, because Frege pushed too hard, and it cost him. He made the same
-               move for every property at once. In his formal system, a rule called Basic Law V
-               treated value-ranges as objects, one for each function, and called two of them the
-               same exactly when their functions agreed everywhere. The rest of his logic lets any
-               property you can state count as a concept, so by Law V every property you can state
-               gets an object of its own, and that’s the opening the self-membership construction
-               walks right in through. The set version is the one everybody tells, because it’s easier.
-                   In June of 1902 a young British philosopher and logician, Bertrand Russell, wrote
-               him a short letter.
-                   Think of the collection of all collections that are not members of themselves. Is it
-               a member of itself? If it is, then by its own rule it isn’t. If it isn’t, then it qualifies, so
-               it is. Do it in your head; it flips every time you look at it, like one of those drawings
-               that’s a vase and then two faces and then a vase. Frege’s floor had a hole in it, and
-               he knew it the day he opened the letter, and his second volume was already at the
-               printer. One repair was Zermelo’s 1908 axiom of separation: a property picks out a
-               subset of a set you were already handed. What separation took away was the right
-               to sort “everything.” You sort a pile. Our pile in chapter ten was the states of one
-               specified machine. We could ask which of those states read YES without having to
-               sort everything in the world.
-                   Frege’s reply is worth hearing, because it’s the best example I know of how to
-               lose. He wrote back within days. He didn’t hide it or argue around it. He said that
-               the basis he’d meant to build arithmetic on had been shaken, and in an appendix to
-               the volume that was about to come out he wrote that hardly anything worse can
-               happen to a scientific writer than having a foundation give way right after the work
-               is finished. Then he tried to fix it. If I’m wrong about something in this book, and I’d
-               bet I am somewhere, that’s how I’d like to take it, and I won’t be blaming the typist.
+               third line on top of the first and it passes the test too. We’re comparing straight lines
+               here, with no arrowheads to give them a front end.
+                   In 1884 the German logician Gottlob Frege asked what we’d done by putting that
+               test into words. His book was called The Foundations of Arithmetic, and he was trying
+               to get hold of a number. He started with lines because we can see what happens
+               there. I give you two lines and you decide whether they’re parallel, counting a line
+               alongside itself. Now I ask whether the direction of one equals the direction of the
+               other. You can use the very same test. We’ve acquired a noun, and we know how to
+               check an equality involving two things named by it.
+                   Now set out some cups and saucers. Put each cup on a saucer of its own. If
+               you run out of both at the same time, the number of cups equals the number of
+               saucers. Try it with spoons in place of the cups. You can settle that they have the
+               same number without first having to tell me which number it is. That’s the part of
+               Frege’s idea I’d like to keep. It gives a way to compare two numbers. Whether every
+               description we can write down must name an object is a much bigger question.
+                   Frege later adopted a rule he called Basic Law V. Give a function an input and
+               it gives you an output. In the case we need, a function with one input, the law
+               assigned the function an object, its value-range, and said two such objects were
+               equal exactly when the functions gave the same output on every input. Try this on
+               functions whose answers are YES and NO. The object now stands for everything the
+               function answers YES to. That’s the function’s extension. Two questions that pick
+               out exactly the same things get the same extension. Frege’s logic also let him form
+               a question from any condition he could express, including conditions about those
+               objects themselves. Watch what that last permission buys.
+                   In June 1902 a British logician, Bertrand Russell, wrote Frege a short letter.
+               Here’s the contradiction in the language of sets. A set is a collection; saying that
+               something is a member means it belongs to that collection. Suppose any membership
+               test we write down gives us a set of all the things that pass it. Write this test: accept
+               precisely the sets that are not members of themselves. Call the promised collection
+               R. Try R as the input.
+                   Suppose R belongs to itself. Then it fails the test for belonging to R. Suppose
+               instead it doesn’t belong to itself. Now it passes, so it belongs to R. Same question,
+               same set, and either answer breaks the rule. There’s no consistent R with that
+               membership test over all sets. Nothing went wrong with putting the cups on the
+               saucers.
+                   Here’s the link back to Frege’s own rule. Ask of an object: is it the extension
+               of a question that answers NO to this very object? Frege’s system gives that new
+               question an extension too. Hand the new question its own extension. If it answers
+               NO, we’ve found just what it asks for, so it must answer YES. If it answers YES, some
+               question with that same extension must answer NO here. But questions with the
+                                                         F.7 Choose the changes, keep what survives   503
 
 
-               F.7 Choose the changes, keep what survives
-               By 1872 there were too many geometries. Euclid’s, and ones where parallel lines
-               meet, and ones with no such thing as distance, and nobody could say what made
-               them all geometry and kept them from being a pile of unrelated hobbies. Felix Klein,
-               twenty-three years old and taking up a professorship at Erlangen, published an
-               answer in a program paper that people still call the Erlangen program. Pick a set
-                                                  F.8 An invariance comes with a conserved quantity   503
+same extension agree on every input, including this one. The new question must
+answer NO too. That’s the trouble with issuing an object to every question in a
+language that can ask about the objects it issues.
+    In 1908 the mathematician Ernst Zermelo gave a rule called separation. First
+hand me a set. Now I can pick out the members of that set which pass my test.
+Try Russell’s test on that arrangement. Anything outside the original set is already
+excluded. Only inside that set do I apply the test. If the new collection itself were
+one of those candidates, we’d get the same contradiction. That tells us it isn’t in
+the original set. In Chapter ten the set I handed you was the states of one machine.
+Picking out the states that read YES makes no promise about every object you could
+ever name.
+    Frege wrote back within days. The second volume of his book was already at
+the printer. He added an appendix explaining where the proposed foundation for
+arithmetic had given way, and he tried to fix it. That’s the bit of the story I’d like to
+live up to. If a move in this book breaks a rule I was counting on, put your finger on
+the move. I’d like to see where the argument goes next.
 
 
-of allowed changes: rotations, stretches, whatever you decide. Then a geometry is
-the study of the properties that stay the same under those changes. Pick a different
-set of changes and you get a different geometry on the very same page. Euclid’s, in
-Klein’s reading, is the one where you may slide, turn and flip a shape and scale it
-evenly, and stretching it more one way than another is off limits. And I’d underline,
-if this were my book, which it is, that in Klein’s scheme any group of changes can
-define a geometry. The choice is yours. Nobody tells you which changes to allow.
-    You can do this one at your desk. Take any drawing and do three things to it.
-Turn it upside down, and the lengths and angles are still there. Stretch it, and the
-lengths are gone, but which lines cross which is still there. Bend and crumple the
-sheet without tearing it, and which drawn paths are connected survives. Two distant
-ink marks may touch across a fold; that’s the paper touching, and it isn’t a new
-connection in the drawing. You have to say which relation you’re following. The
-three changes give three answers and three structures, all from one drawing. What
-survives the push is that structure is what survives a chosen set of changes, and
-“chosen” is doing real work in that sentence. There’s no structure of a thing from
-nowhere. You have to say what you’re allowed to do to it first. I didn’t know that
-when I started, and I’d been saying “the structure of” things for years.
-    Klein’s move has a descendant in logic, and it goes all the way. In a lecture in
-London in 1966, published only in 1986, three years after his death, the Polish-
-American logician Alfred Tarski asked what makes a notion logical. His answer was
-Klein’s recipe at its far end. Allow every one-to-one transformation of the world
-onto itself, every way of shuffling all of it onto all of it with nothing doubled up
-and nothing left out, and call logical the notions that survive all of them. The
-more changes you allow, the fewer notions are left standing, and with every change
-allowed, what’s left is logic. Tarski’s answer is the sentence above, “structure is what
-survives a chosen set of changes,” with the choice made as large as it can be.
-
-
-F.8 An invariance comes with a conserved quantity
-
-In 1918 Emmy Noether proved something that physicists still treat as close to holy.
-At the time she wasn’t allowed to qualify for a university teaching post because she
-was a woman, and for a while she taught courses advertised under David Hilbert’s
-name.
-   Here’s what she proved. Most of physics is written one particular way, as “of all
-the paths the system could take, it takes one that makes a certain total stationary”
-(the total is called the action). Draw the curve y = x2 . At its lowest point a sideways
-nudge of one tenth raises it by one hundredth. Halve the nudge and the rise falls to
-a quarter of what it was. There is no change proportional to the nudge at that point.
+F.7 Choose the changes, keep what survives
+Draw a square and both its diagonals. Put two little dots on one side, an inch apart.
+Turn the paper upside down. You can still lay your ruler between the dots and get an
+inch. Now make a copy twice the size in every direction. You still have a square and
+the diagonals still meet in the middle, but your dots are two inches apart. Widen
+the copy without making it taller. Do you still have a square? Do the diagonals still
+meet?
+    In 1872 Felix Klein, a twenty-three-year-old mathematician taking up a post
+at Erlangen in Germany, proposed a way to compare geometries. His proposal
+became known as the Erlangen program. Say what you’re allowed to do to the
+whole drawing. Include doing nothing, doing one allowed move after another, and
+undoing any allowed move. Mathematicians call such a family of changes a group.
+Now ask which statements about a drawing stay true under every move in the group.
+    If you allow slides, turns and flips, an inch stays an inch. Klein also considered
+ordinary geometry with uniform changes of scale allowed: an angle survives, and
+so does the ratio of two lengths. Our stretched copy tests what happens when
+horizontal and vertical lengths can change by different factors. You have enlarged
+the family of moves again, and square corners alone no longer guarantee that the
+image of a square has equal sides.
+    Take the sheet in both hands and bend it. Which drawn paths lead to the crossing
+in the middle? You can still trace them. Lay two corners against each other and the
+ink marks may touch. Lift a finger off the ink and hop across the fold and you’ve
 504   F Where the accounts of structure agree and where they part
 
 
-               That’s what “stationary” asks of the action as we vary the path. A minimum is one
-               way it can happen.
-                   Take a physical system whose laws can be written like that. Then every continuous
-               symmetry that leaves the action unchanged comes with a quantity that is conserved.
-               If the action doesn’t change when you shift everything in space, momentum is
-               conserved. If it doesn’t change when you shift everything in time, energy is. So a
-               symmetry isn’t decoration. It has a consequence downstream that you can measure
-               with instruments. Noether’s proof uses calculus. Here we can still check what her
-               statement asks of a law. Imagine repeating a trial tomorrow. Has the law itself
-               changed just because the start time did? That is what a shift in time tests. Structure,
-               once it’s really there and the setting is the right kind, has consequences you can
-               measure. That’s the sentence that made me think a machine could carry a cost for
-               structure in the first place. Noether makes it reasonable to ask. She doesn’t make it
-               true.
+               invented a shortcut. If the job is to follow a path on the sheet, the fold hasn’t supplied
+               that extra bit of path. I’d underline the word allowed, if this were my book, which it
+               is.
+                   The logician Alfred Tarski took the question into a different room in a 1966
+               London lecture, published in 1986. Which notions ought to count as logical? Try
+               his proposal with three cups called A, B and C. Rename A as B, B as C and C as
+               A, everywhere at once. The pair A, A becomes B, B. It still has two entries that
+               are equal. The pair A, C becomes B, A. Those entries still differ. A test that singles
+               out the original A, on the other hand, can tell the difference between A and its
+               replacement B.
+                   Tarski proposed allowing every reshuffling of the underlying objects that uses each
+               exactly once. Equality survives every shuffle like that; singling out one particular
+               cup doesn’t. A test that already fails one shuffle will still fail it when you add
+               more shuffles to the list. Calling what survives logical is his proposed answer to the
+               question.
 
 
-               F.9 All of mathematics as structures
+               F.8 When a symmetry keeps a quantity fixed
+               In 1918 Emmy Noether proved a connection between two very different questions
+               about motion. You ask what you can change in the description of a whole experiment.
+               Out comes a quantity you can follow while one experiment runs. At Göttingen she
+               taught for a time under the name of her colleague David Hilbert because the
+               university would not yet admit a woman to the usual teaching qualification.
+                  Try a bead sliding freely along a straight track. Use units in which its mass is one.
+               Start at mark zero at time zero and arrive at mark two at time two. It can coast at
+               speed one all the way. On paper I can draw another candidate trip: cover a little
+               extra distance in the first second, then slow down enough to finish on time. The
+               second trip is one I’m allowed to compare with the free motion. No hand comes
+               down to shove the real bead.
+                                            position
 
-               Starting in the 1930s, a group of young French mathematicians began publishing
-               a vast treatise under one made-up name, Nicolas Bourbaki, as if he were a single
-               person. He wasn’t. In 1948 he also applied for membership in the American
-               Mathematical Society, and the application was quietly turned down, which I find
-               comforting. (The historian Michael Barany has gone through that application, a
-               second one a year later, and the letters they set off.) Their goal was to rebuild all
-               of mathematics on one idea: a structure is a set of elements “whose nature has not
-               been specified,” together with one or more relations on them that satisfy stated
-               axioms. They believed three kinds of structure were the mothers of all the rest:
-               algebraic, order, and topological.
-                   Now test it. The historian Leo Corry went through the entire treatise looking
-               for the place where this formal definition of structure actually does any work, and
-               what he found is that it “plays no actual role in the presentation of theories within
-               the treatise.” Outside the chapter that defines it, it does work almost nowhere.
-               And I found no argument in their writing for why the mother structures number
-               three. And the chapter on category theory, which they promised their readers,
-               never appeared; Corry is where I found that too, and Ralf Krömer’s 2006 history
-               of Bourbaki and categories in the 1950s follows the attempt. That doesn’t mean
-               Bourbaki left maps out. Their Theory of Sets has sections on morphisms, derived
-               structures and universal mappings (Chapter IV, sections 2 and 3). Corry’s complaint
-               is about how much of that general apparatus ever got used. The lesson I can take
-               for my own work is smaller. Naming a structure isn’t enough; you have to show
-                                                              F.10 A set with some named relations   505
+                                             2
 
 
-which constructions and comparisons it supports. I learned that one the slow way,
-and the afterword tells it.
-   Philosophers of mathematics took the same idea further and gave it a name,
-structuralism. In 1965 the philosopher Paul Benacerraf pointed out that you can
-build the whole numbers out of sets in two equally good ways, and the two disagree
-about which set the number three is. So which one is three? He concluded that
-numbers aren’t objects at all. What arithmetic is about is the pattern, and anything
-standing in the right relations to everything else can play the part of three.
-   Then the philosophers went different ways with it. Michael Resnik and Stewart
-Shapiro made the patterns themselves what mathematics is about. Geoffrey Hellman,
-another philosopher, kept the talk of patterns and did without the patterns, reading
-each statement as a claim about what would hold in any system with the right
-structure, if there were one. The logician Steve Awodey argued that category theory
-says it best, a structure being what its maps keep, which is where this section goes
-next. And the philosopher of science James Ladyman carried the idea into physics:
-what a successful theory gets right about the world is its structure. This section’s
-thesis, that structure is the relations and the things in them don’t matter, is theirs.
+
+                                             1
 
 
-F.10 A set with some named relations
 
-What mathematical logic eventually settled on, with the logician Alfred Tarski giving
-the field its name, “the theory of models,” in 1954, is almost boring, and the boring
-ones are the ones that last. A structure is a pile of things plus whatever relations a
-chosen vocabulary names on it. Pick the vocabulary (Klein again: you choose), and
-a structure is anything that gives those names a meaning.
-    Now I want to say “the smallest one,” and “smallest” means nothing until I say
-what I’m measuring. So here’s my ruler: count the names first; when that ties, count
-how many things each name looks at at once; when that ties too, count how many
-answers each name can give. The bottom of that ruler, for anything that sorts at
-all, is one name, looking at one thing at a time, with two possible answers: one
-yes-or-no question, put to each thing in the pile.
-    A relation like “these two go together” can sort a pile too, but it looks at two
-things at once. A label for each thing can sort a pile, but it can give more than two
-answers. So the ruler puts both above one question. There are two limits to that,
-and I’ll give them to you so you don’t have to find them. A single named thing, “this
-one, here,” sits even lower on the ruler, but by itself it doesn’t sort anything. Ask “is
-it this one?” and you’ve got a split in two again, one question whose yes is a single
-thing. And a question only sorts when some things say yes and some say no. If they
-all agree, there’s one group and nothing got sorted.
+                                                                                         time
+                                             0                  1                2
+
+               Read the horizontal axis as time and the vertical one as the bead’s position on the track. Both drawings get
+                             to mark two at the same time. The dashed trip gets ahead in the first second.
+                                                               F.9 All of mathematics as structures   505
+
+
+   For the free bead a quantity called the action is easy to work out on these trips.
+Take half the speed squared on each leg, multiply by the time spent on that leg, then
+add. The steady trip scores one: half of one squared for one second, twice. Try the
+arithmetic for a smaller nudge than the one in the drawing. Suppose the bead is a
+tenth of a mark ahead at the halfway time. Its speeds would be 1.1 and 0.9. Now
+the sum is (1.12 + 0.92 )/2 = 1.01. Try half the nudge and the extra score falls to a
+quarter of what it was.
+   Call the nudge d. The two speeds are 1 + d and 1 − d. Squaring and adding gives
+1 + d2 for the action. There’s no term proportional to d: the increase in the first leg
+and the decrease in the second cancel to first order. That’s what stationary means
+when we vary a trip a little with its ends fixed. We’ve tried one family of variations.
+The physical law in this formulation requires stationarity for every allowed small
+variation. A minimum is one way that can happen.
+   Now try a different change. Slide the whole drawn trip a little way along the
+track, endpoints and all. The speeds and times are as before. The action on a
+uniform free track is unchanged wherever you put the trip, and you can vary the
+shift smoothly from zero. Noether’s first theorem connects smooth symmetries like
+that of the action with quantities that stay fixed along motions obeying the law. For
+shifts along the track the quantity is momentum along the track, mass times velocity
+for this bead. Shifting the starting time of the whole experiment, when the action is
+unchanged by that shift, gives conservation of energy. Noether’s general proof uses
+calculus. The free bead lets you check which change the theorem asks for and what
+you’d measure on the trip.
+   That’s the connection that made me wonder whether a machine could carry a
+cost for structure. Noether makes it reasonable to ask. She doesn’t make it true. For
+my price you still have to find the step where the reading rises and look at the rule
+for charging it.
+
+
+F.9 All of mathematics as structures
+
+Starting in the 1930s, a group of French mathematicians began publishing a great
+series of books under one made-up name, Nicolas Bourbaki. In 1948 he also applied
+for membership in the American Mathematical Society, and the application was
+turned down, which I find comforting. The historian Michael Barany followed that
+application, a second one the next year, and the letters they set off.
+   What did all those people want to do with one name? Among other things, build
+mathematics so the same argument could work with quite different objects. Give
+me things I can combine, with rules for how combining works: that’s the sort of
+structure they called algebraic. Give me things I can put in order, or places where I
+can tell which other places lie in a neighborhood: those were their other two big
 506   F Where the accounts of structure agree and where they part
 
 
-                   With those said: by this ruler, the smallest structure that sorts is one question. A
-               different ruler could say something different. This is the one I chose, and I’m telling
-               you so.
-                   And notice one more thing about it. A yes-or-no question carries one bit more
-               than a plain split into two groups: which group gets called yes. That bit is a direction
-               across the split, which way counts as forward. A door that only swings that way is
-               one more thing again: a rule that the machine’s moves never take anything from yes
-               back to no. The label gives the door its direction; the rule is what stops it swinging
-               back. Keep both. They’re about to turn into the whole chapter.
+               families, order and topology. They called these three the mother structures. An
+               axiom here is a rule your example has to satisfy before you can use a proof that
+               depends on it.
+                  How much work did that grand definition do in their own books? Leo Corry, a
+               historian of mathematics, went looking and concluded that the general concept of
+               structure plays no actual role in the presentation of theories within the treatise. He
+               was asking about the general definition. Open their volume on sets and you’ll find
+               sections specifically about maps that preserve structure and about building new
+               structures from old ones. I found no proof in their writing that the mother structures
+               had to number exactly three. A promised chapter on categories never appeared;
+               Corry and the historian Ralf Krömer tell that story. I get a fairly practical test for
+               myself out of that. If I say my machine keeps a structure, hand me two runs and ask
+               me to show you what I can compare.
+                  In 1965 the philosopher Paul Benacerraf tried a test on the numbers themselves.
+               Start two rows with an empty box for zero. In the first row, fill each new box with
+               copies of all the earlier boxes in that row. In the second, put in a copy of just the
+               previous box. Both rows can count: point at zero, move to the next box for one, then
+               two, then three. Now open box three in the first row. There’s zero sitting right there,
+               alongside one and two. Open box three in the second row. The only box sitting
+               directly inside it is two. Zero is wrapped up farther in.
+                  Think of the boxes as sets, and ask whether zero is a member of three. On one
+               construction yes, on the other no. Ask what comes after two and you get three
+               in both. Arithmetic gives you a reason for that second answer; it hasn’t picked a
+               winner in the box-packing contest. Benacerraf took this as a reason to understand a
+               number by its place in the pattern. That last step is a philosophical conclusion. You
+               can check the two boxes even if you disagree with him about what numbers are.
+                  The view that mathematics studies such patterns is called structuralism. Its
+               supporters don’t all mean quite the same thing. For Michael Resnik and Stewart
+               Shapiro, you can talk about the places in a pattern, such as the place three occupies
+               among the whole numbers. Geoffrey Hellman asks what would be true in any system
+               arranged that way. He doesn’t need a separate object called the pattern sitting
+               somewhere. Steve Awodey emphasizes the maps that preserve structure, which we’ll
+               try with arrows in a moment. James Ladyman asks a different question in physics:
+               when a theory gets the relationships between things right, what has it told us about
+               the world? The two rows of boxes give us a reason to ask questions like these. They
+               don’t settle all of them.
+                                                              F.10 A set with some named relations   507
+
+
+F.10 A set with some named relations
+Put three cups on a tray. Turn the middle one mouth up. My whole vocabulary for
+this tray can be one question, mouth up? Point to each cup in turn and you get
+NO, YES, NO. Now turn up the first one too. Same cups, same question, different
+answers. This is an example of what logicians mean by interpreting a vocabulary on
+a set of things. The vocabulary supplies the question; the structure supplies the cups
+and the answers. The logician Alfred Tarski used the name theory of models in 1954
+for the study of structures and the statements true in them.
+    I want to say this one question is the smallest kit that can sort anything. Here’s
+what I’m measuring. Count how many names there are for questions or operations.
+If two kits tie, take the largest number of inputs any one name needs. If they still tie,
+compare the largest number of possible answers any one name has. Try replacing
+one input cup with another while leaving any other inputs alone. If some answer
+changes, the kit tells those cups apart. That’s all I mean here by sorting a pile.
+    Suppose the pile contains at least two things. Give me no names at all and there’s
+nothing to try. Give me a name that takes no input, like a label pointing to this
+particular cup. There’s no input to swap. Give me a question about one cup that has
+only one possible answer, and swapping cups still makes no difference. Now try one
+name, one input, two possible answers. On our tray, replacing the middle upturned
+cup with the last downturned one changes YES to NO. That supplies a kit that works,
+and we’ve just tried everything cheaper on this ruler. A question about two cups
+can do useful work too, but it asks for two inputs. A question about one cup that
+can return three colors goes higher on the third count. If all the cups happen to be
+down, mouth up? sorts nothing on that tray.
+    Now give me just the two groups that a successful question made. On our original
+tray you’d hand me the middle cup in one group and the outer two in the other.
+Take away the labels. Can I tell which group used to say YES? I can put YES on the
+middle cup, or put YES on the two outer ones. Those are exactly the two ways to
+put the labels back. One bit records which way we did it.
+    Go back to reading an upturned cup as YES. Have we done anything to stop
+me turning that cup down tomorrow? For a lasting reading the machine needs
+another rule: every move allowed from YES must leave the reading at YES. To see a
+settlement we also need a start from which the reading can actually rise. Take the
+two groups out of the drawer a week later and the labels still won’t tell you which
+moves the machine allows. You have to try the rule.
+508   F Where the accounts of structure agree and where they part
 
 
                F.11 The structure is in the arrows
                I met this one first, and backwards. I’d built it by feel, in a rendering engine, as
-               “digital DNA,” and only went looking for its name after the thing already ran. In
-               1945 two mathematicians, Samuel Eilenberg and Saunders Mac Lane, published a
-               paper that founded a field now called category theory, and they said in plain words
-               that it was a continuation of Klein, which I’d have loved to know at the time. The
-               move they made was to stop asking what a thing is, and ask how it’s carried. So
-               what’s a category? It’s some objects and some arrows between them. Arrows can be
-               followed one after another, and every object has a do-nothing arrow to itself. Then
-               there are two rules that make the following dependable. Following three arrows in
-               a row gives the same result whether you pair up the first two or the last two. And
-               the do-nothing arrow really does nothing when you tack it onto either end. That’s
-               the whole definition. On the page the two rules look like nothing, and they’re the
-               part people skip, so slow down on them for a second, because each one is there for
-               a reason you can see.
-                   Picture three dots in a row, A, B and C, with an arrow f hopping from the first to
-               the second and an arrow g from the second to the third. Composition says there’s
-               an arrow taking the whole stride from A to C in one go, g after f . Without it, every
-               multi-hop path has to be named on its own, and the structure falls apart into a
-               pile of unconnected pairs, a phone book without a search function. Now put a
-               third arrow h on the end. Associativity says that pairing up the first two and then
-               adding h gives the same arrow as adding h to the last two first. Both spell the same
-               three-hop path. Try it with your paper triangle. Bracket “slide, then turn” before
-               “flip,” or bracket “turn, then flip” after “slide”: either way you still carry out the same
-               three moves in the same order. Swapping the turn and the flip would be a different
-               question. If the two bracketings came out different, two people who put the same
-               chain together in different pieces would hold two different arrows. That’s a bug,
-               because the chain is the thing and how you assembled it isn’t. The identity laws say
-               that tacking the do-nothing loop onto either end of an arrow gives back the arrow.
-                                                                 F.11 The structure is in the arrows   507
+               “digital DNA,” and only went looking for its name after the thing already ran. Here’s
+               a little piece of the idea you can try with a photograph. One instruction turns the
+               picture a quarter turn. Another trims away the top tenth of the picture. The turn
+               gives me a picture, which is just what the scissors need. I can hand you the two
+               instructions clipped together: turn the picture, then trim it. I can even draw one
+               arrow for the whole job. You’ll still have to find the scissors.
+                   In 1945 two mathematicians, Samuel Eilenberg and Saunders Mac Lane, called
+               a setup like this a category. They described their work as a continuation of Klein’s,
+               which I’d have loved to know at the time. Klein let us follow one motion with another.
+               Here the arrow can change the kind of thing you have in your hand. Suppose our
+               first arrow takes a picture and gives its width in inches. Can we follow that with the
+               scissors? Try trimming the top tenth off the number seven.
+                   The definition keeps track of where each arrow starts and where it ends. Those
+               places are called objects. In the example an object is a kind of input or output, such
+               as a picture or a length. Whenever the first arrow ends where the second starts, we
+               must have an arrow for doing the first and then the second. That’s their composite.
+               At every object we also need an identity arrow. On pictures mine is “hand back the
+               picture you were given.” Turning a picture is an arrow from pictures to pictures too.
+               Put a portrait on the table and you can tell the two arrows apart.
+                   Try the two laws with your paper triangle. Clip “slide, then turn” together and
+               follow that with “flip.” Now clip “turn, then flip” together and put “slide” in front.
+               You’ve done the same three moves in the same order. Only the paper clip moved.
+               That’s the associative law: both ways of grouping give the same arrow. For the
+               identity laws, try handing the triangle back untouched just before the slide, then try
+               it just after. Either instruction card could be shortened to “slide.” Objects, arrows,
+               those two ways of making arrows, and those laws are all the definition asks for.
+                   Following a connection through somebody in the middle is older than the name.
+               Take “is a sister of” and “is a parent of.” If Ann is a sister of Bea, and Bea is a parent
+               of Jo, I can connect Ann to Jo: Ann is a sister of a parent of Jo. The same Bea has
+               to turn up in both places. Knowing that Ann has a sister and that Jo has a parent
+               won’t do it. Around 1860 Augustus De Morgan studied how to draw conclusions by
+               joining relations this way. His fourth paper “On the Syllogism” has more dates than
+               most. He signed it in 1859, added to it and presented it in 1860, and it appeared in
+               print in 1864. That accounted for several different years I found for the same piece
+               of work.
+                   In 1870 Charles Sanders Peirce took up George Boole’s idea that you could
+               calculate with statements and worked out an algebra for relations. One of his
+                                                          F.12 Structure is the part that compresses   509
 
 
-If the loop changed things, it wouldn’t be the loop. Those six terms, objects, arrows,
-composition, identities, associativity and identity laws, are all of Eilenberg and Mac
-Lane’s definition.
-    Composing relations is older than the definition, too. Who put a name on that
-move first? I went looking. Augustus De Morgan, writing on the logic of relations
-around 1860, took the “is” out of the old syllogism, put a general relation in its place,
-and composed two relations to get the conclusion. The examples I like best from that
-tradition are Peirce’s, a decade later, with phrases like “every lover of a servant of
-all women,” which is relational composition with better gossip. De Morgan’s paper,
-his fourth “On the Syllogism,” has more dates than most. He signed it at University
-College London on 12 November 1859, added an appendix dated 15 March 1860,
-and read it to the Cambridge Philosophical Society on 23 April 1860; it was printed
-in the Society’s Transactions in a volume dated 1864, on pages 331 to 358, and
-Peter Heath’s 1966 collection of his logical writings has it on pages 208 to 246. With
-that many dates to pick from, it’s no surprise the sources I read give different years,
-which is a small reminder that history is where you start digging. Then in 1870
-Charles Sanders Peirce, an American scientist and philosopher you met in chapter
-nine, carried George Boole’s algebra of logic (the arithmetic of true and false, and
-Boole was a largely self-taught schoolmaster) over to relations, with composition
-as one of its basic operations, and he’s usually counted as the real founder of the
-theory. So following one arrow after another is older than computers, older than
-categories, older than Turing’s machine: it is a nineteenth-century logician’s product
-of relations.
-    And where did they get the word? They didn’t get it from mathematics. They
-borrowed category from the philosophers, from Aristotle and Kant, and functor (a
-map from one whole category to another) from the philosopher Rudolf Carnap,
-and then gave both words exact meanings none of those philosophers had in mind.
-So Aristotle walks back into this chapter without being asked: the man who put
-the form inside the bronze lent his word to the field that keeps track of forms by
-their arrows. That doesn’t change the laws. It’s a reminder that a word can start in
-philosophy and arrive in mathematics with a precise meaning bolted on, which is
-the thing I’ve been trying to do with established since the start of the book.
-    So what a thing is is how it maps. For now, that’s the part I needed from all this:
-structure lives in the maps. Nothing later in this book needs more category theory
-than that sentence. It does its work in Chapter 14, where we gave the die a cup.
-The maps tell us which rolls the cup records and which moves we can still see with
-a hand over it.
-508   F Where the accounts of structure agree and where they part
+examples involves “every lover of a servant of all women,” which is relational
+composition with better gossip. Start in the middle again. Find somebody who
+serves all the women in question. Now look for somebody who loves that person.
+Peirce’s “every” takes in all the lovers who fit the description.
+    The names took their own route. Mac Lane recalled Aristotle and Kant as sources
+for category, and the philosopher Rudolf Carnap for functor. A functor gives you
+a way to translate objects and arrows from one category to another. There’s a test
+for the translation. Doing two jobs and translating the whole job must give the
+same arrow as translating the jobs separately and then doing them in order. Doing
+nothing has to translate to doing nothing, too.
+    We tried one in Chapter 14. Remember the cup that goes up on the first six and
+stays up? Start with the cup down. Roll a six, then a two. If I write down the whole
+trip, I get a six with the cup up, then a two with the cup still up. Cover the cup
+entries on my slip and read it back: six, two. You’d get the same slip by covering the
+cup before we began and writing down each roll as it came. Even the empty trip
+comes across intact. Cover the cup on a trip with no rolls and you still have a trip
+with no rolls.
+    With the whole list, the starting cup and the rule, you could work out the cup
+again. How often do you actually get all that? Someone hands you a slip with just
+the last roll on it: two. Six followed by two would leave the cup up. Two followed by
+two would leave it down. Knowing how to cover a cup is a long way from knowing
+what was under the hand.
 
 
-               F.12 Structure is the part that compresses
-               Write “th” and leave a space for the next letter. What would you try? An e gives you
-               the start of “them.” An a gives you “than.” Both fit. Now try “the q.” You might have
-               more confidence in that next letter. In 1948 Claude Shannon estimated that about
-               half of written English is “determined by the structure of the language.” He meant a
-               saving over a long message. If two people know the same patterns, their code can
-               be short for a likely next letter and longer for a surprise. They can still send either
-               word exactly. That’s how a pattern can save, in Shannon’s words, “time (or channel
-               capacity).”
-                   Thirty years later Jorma Rissanen, a Finnish information theorist at IBM’s research
-               lab in San Jose, turned that saving into a price. His idea is called the minimum
-               description length principle. Say you’ve got some data and a model of it. Write the
-               model down, then write down whatever the data still has to say once the model
-               has explained what it can, and add the two lengths. The best model is the one that
-               makes that total shortest. A model is paid for in bits, and it’s worth stating only if
-               it saves more than it costs. Peter Grünwald, a statistician in the machine learning
+F.12 Structure is the part that compresses
+Write “th” and leave a space for the next letter. What would you try? An e gives you
+the start of “them.” An a gives you “than.” Both fit. Now try “the q.” You might have
+more confidence in that next letter. In 1948 Claude Shannon estimated that about
+half of written English is “determined by the structure of the language.” He meant a
+saving over a long message. If two people know the same patterns, their code can
+be short for a likely next letter and longer for a surprise. They can still send either
+word exactly. That’s how a pattern can save, in Shannon’s words, “time (or channel
+capacity).”
+    Thirty years later Jorma Rissanen, a Finnish information theorist at IBM’s research
+lab in San Jose, turned that saving into a price. His idea is called the minimum
+description length principle. Say you’ve got some data and a model of it. Write the
+model down, then write down whatever the data still has to say once the model
+has explained what it can, and add the two lengths. The best model is the one that
+makes that total shortest. A model is paid for in bits, and it’s worth stating only if
+it saves more than it costs. Peter Grünwald, a statistician in the machine learning
+510   F Where the accounts of structure agree and where they part
+
+
                group at CWI, the Dutch national institute for mathematics and computer science
                in Amsterdam, adds the footnote that keeps this honest, in a tutorial you can find
                online. The price of a model depends on the code you chose to write it in, so the
@@ -20090,26 +20157,26 @@ a hand over it.
                00000 means one digit and 11111 means thirty-two, which covers every allowed
                length. Second, the block itself, read by the rule “repeat the block, then stop at
                exactly thirty-two digits, cutting off the last repetition if necessary.” Third, five digits
-                                                                      F.12 Structure is the part that compresses   509
+               for how many places the row disagrees with the pattern, up to thirty-one, which
+               is plenty here. Fourth, five more digits for each of those places, numbered zero
+               through thirty-one and listed in increasing order without repeats. At every listed
+               place, you flip the digit the pattern predicted.
+                   Do it for the row above. The block is 01, two digits long. So the model costs 1
+               (which kind) plus 5 (the block’s length) plus 2 (the block), which makes eight bits.
+               Then comes what’s left to say about the data once the model has said its piece: the
+               row disagrees with “repeat 01” nowhere, so that’s five digits saying “zero exceptions”
+               and nothing else, five bits. The total is thirteen, against thirty-three for writing it
+               out. The pattern pays for itself, with twenty bits to spare, and Rissanen’s sentence
+               has just happened on paper: a model is worth stating when it saves more than it
+               costs.
+                   Now spoil the row. Flip two of its digits, anywhere you like. The model doesn’t
+               change, still eight bits, but now the leftover has to say “two exceptions, here and
+               here”: five plus five plus five, fifteen, for a total of twenty-three. That’s still cheaper
+               than thirty-three. The pattern still pays, it just pays less, because the data has more
+               to say that the model can’t. Flip four, and the total is 8 + 5 + 4 × 5 = 33, a dead tie,
+                                                                      F.12 Structure is the part that compresses   511
 
 
-for how many places the row disagrees with the pattern, up to thirty-one, which
-is plenty here. Fourth, five more digits for each of those places, numbered zero
-through thirty-one and listed in increasing order without repeats. At every listed
-place, you flip the digit the pattern predicted.
-    Do it for the row above. The block is 01, two digits long. So the model costs 1
-(which kind) plus 5 (the block’s length) plus 2 (the block), which makes eight bits.
-Then comes what’s left to say about the data once the model has said its piece: the
-row disagrees with “repeat 01” nowhere, so that’s five digits saying “zero exceptions”
-and nothing else, five bits. The total is thirteen, against thirty-three for writing it
-out. The pattern pays for itself, with twenty bits to spare, and Rissanen’s sentence
-has just happened on paper: a model is worth stating when it saves more than it
-costs.
-    Now spoil the row. Flip two of its digits, anywhere you like. The model doesn’t
-change, still eight bits, but now the leftover has to say “two exceptions, here and
-here”: five plus five plus five, fifteen, for a total of twenty-three. That’s still cheaper
-than thirty-three. The pattern still pays, it just pays less, because the data has more
-to say that the model can’t. Flip four, and the total is 8 + 5 + 4 × 5 = 33, a dead tie,
 and a pattern that saves nothing isn’t worth stating. Flip five and it’s thirty-eight,
 and now writing the row out is cheaper than explaining it, so this particular pattern
 has lost to writing the row out. Another pattern might still win, though. Flip places
@@ -20134,26 +20201,26 @@ out. In the five-digit code those same three cost twenty-eight, and the pattern 
 So the pattern stopped paying one spoiled digit sooner. The row is the same, the
 pattern is the same, the verdict is different, and the only thing that changed was a
 convention I chose. That’s Grünwald’s footnote, and it’s why I won’t let you take any
-510   F Where the accounts of structure agree and where they part
+of those numbers anywhere else. They’re the price of a description in one made-up
+code, a length of a written-down message, and nothing more. They are not the
+charge I opened this book with. That charge, as chapter zero states it, is on one step
+a machine takes, and how long anybody’s description is doesn’t enter it. If the two
+ever turn out to be related, that has to be shown, and both of them being counted in
+whole numbers doesn’t get to stand in for the showing.
+    Now push, because this is where “structure means information” gets born, and
+it’s wrong, and it’s an easy thing to believe. Flip a fair coin two hundred times and
+write down the string. Usually there’s no substantially shorter way to say that string
+than to say the whole thing. You can watch it happen in the little code above, cut to
+thirty-two digits. A coin-flip row disagrees with “repeat 01” in about sixteen places,
+and listing them would cost eighty-odd bits. Even the one block guaranteed to fit
+with no exceptions, the whole row used as its own block, costs 1 + 5 + 32 + 5 = 43.
+The written-out row, at thirty-three, beats both of those. Could another block do
+better? It could, because a lucky run of coins can make a pattern, so check it. But
+why do long random rows usually refuse to shrink by much? It comes down to a
+count. Put each short description beside the one row it prints, and there are too few
+512   F Where the accounts of structure agree and where they part
 
 
-               of those numbers anywhere else. They’re the price of a description in one made-up
-               code, a length of a written-down message, and nothing more. They are not the
-               charge I opened this book with. That charge, as chapter zero states it, is on one step
-               a machine takes, and how long anybody’s description is doesn’t enter it. If the two
-               ever turn out to be related, that has to be shown, and both of them being counted in
-               whole numbers doesn’t get to stand in for the showing.
-                   Now push, because this is where “structure means information” gets born, and
-               it’s wrong, and it’s an easy thing to believe. Flip a fair coin two hundred times and
-               write down the string. Usually there’s no substantially shorter way to say that string
-               than to say the whole thing. You can watch it happen in the little code above, cut to
-               thirty-two digits. A coin-flip row disagrees with “repeat 01” in about sixteen places,
-               and listing them would cost eighty-odd bits. Even the one block guaranteed to fit
-               with no exceptions, the whole row used as its own block, costs 1 + 5 + 32 + 5 = 43.
-               The written-out row, at thirty-three, beats both of those. Could another block do
-               better? It could, because a lucky run of coins can make a pattern, so check it. But
-               why do long random rows usually refuse to shrink by much? It comes down to a
-               count. Put each short description beside the one row it prints, and there are too few
                short descriptions to stand beside more than a small fraction of all the long rows.
                Nikolai Vereshchagin, a mathematician at Moscow State University, and Paul Vitányi,
                a computer scientist at CWI in Amsterdam, in a 2004 paper on exactly this question,
@@ -20163,7 +20230,7 @@ convention I chose. That’s Grünwald’s footnote, and it’s why I won’t le
                about the “e,” and most information and most structure are different things. Hold
                that one tightly, because if you built something that charged for information, you’d
                be charging for the wrong thing, and for a while I wasn’t sure which one I’d built.
-                   And now notice that the word just changed meaning on you, and on me. I’m
+                    And now notice that the word just changed meaning on you, and on me. I’m
                pointing at it so it doesn’t slide past. Shannon and Rissanen and Vereshchagin mean
                regularity, a pattern that lets you say something shorter. Tarski, a few pages back,
                and Paul Halmos, a Hungarian-American mathematician whose short textbook on
@@ -20177,26 +20244,26 @@ convention I chose. That’s Grünwald’s footnote, and it’s why I won’t le
                the little one, with the fields widened to fit a thousand, and you get the coin-flip row
                again, only longer. Now sort the same thousand by “evens in one group, odds in the
                other,” and that’s every bit as much a sorting, and it compresses to almost nothing.
-                                                                         F.13 Laying them all down   511
+               The two are the same kind of object with wildly different description lengths. So the
+               two meanings don’t even rank things the same way. Ask “is there a sorting?” and the
+               answer is yes for both. Ask “does a short rule say who went where?” and the answer
+               is yes for evens and odds and typically no for the coins. I’ll keep both meanings, and
+               I’ll try to say which one I’m using, and when I slip you’ll know what to look for.
 
 
-The two are the same kind of object with wildly different description lengths. So the
-two meanings don’t even rank things the same way. Ask “is there a sorting?” and the
-answer is yes for both. Ask “does a short rule say who went where?” and the answer
-is yes for evens and odds and typically no for the coins. I’ll keep both meanings, and
-I’ll try to say which one I’m using, and when I slip you’ll know what to look for.
+               F.13 Laying them all down
+               Now lay every one of those on top of the others and see what shows through. I
+               see seven things. They’re my overlay, the places where I see the sources agreeing.
+               The sources never proved it together; some of them never met, and some of them
+               disagree (Eilenberg and Mac Lane put maps and their composition at the center;
+               Shannon’s structure and Tarski’s are two different words, as I just showed you).
+               You’ve pushed on each source yourself by now, so you’re in a position to tell me if
+               I’m seeing things.
+                  A list of seven slogans would be easy to nod at and impossible to check, so I’m
+               going to carry one thing through all seven and let you watch each one add to the
+                                                                         F.13 Laying them all down   513
 
 
-F.13 Laying them all down
-Now lay every one of those on top of the others and see what shows through. I
-see seven things. They’re my overlay, the places where I see the sources agreeing.
-The sources never proved it together; some of them never met, and some of them
-disagree (Eilenberg and Mac Lane put maps and their composition at the center;
-Shannon’s structure and Tarski’s are two different words, as I just showed you).
-You’ve pushed on each source yourself by now, so you’re in a position to tell me if
-I’m seeing things.
-    A list of seven slogans would be easy to nod at and impossible to check, so I’m
-going to carry one thing through all seven and let you watch each one add to the
 one before it. The thing is the square you drew for the Pythagoreans, side, diagonal
 and all. Draw a few more on the same sheet: one small, one big, the small one again
 but tilted, and one stretched out into a long rectangle. You’ll want a pile.
@@ -20220,26 +20287,26 @@ sets that answer the same vocabulary the same way. The third thing is the second
 again with one more change allowed, which is to swap the material. Cut the square
 out of cardboard, or lay it out in string on the table, and if the relations survive, it’s
 the same square in every way you agreed to care about. Aristotle’s bronze is one
-512   F Where the accounts of structure agree and where they part
+more thing you agreed not to look at, and the wooden sandwich is what happens
+when the material was never on that list.
+    The first act of structure is a sameness that sorts a pile you were already given.
+It’s there in Euclid’s first common notion, Frege’s direction, Tarski’s one question,
+and Russell’s letter, with Zermelo’s repair that you must start from a pile. At this
+point the overlay stopped being a list for me and turned into a shape, so slow down
+here with me. Look at your pile of drawings and say that two of them count as the
+same when an allowed move, for now a slide or a turn, carries one exactly onto the
+other. Watch what happens to the pile. It falls into groups. The small square and
+its tilted twin go together; the big one sits on its own; the rectangle sits on its own.
+And it falls cleanly, nothing half in one group and half in another, for a reason you
+can check. Take the tilted square. Leave it alone and it covers itself. Turn it to cover
+the first square and you can turn it back. If the first square covers a third drawing
+after a slide, turn the tilted square and slide it and it covers the third one too.
+    Those are Klein’s three guarantees. Doing nothing is allowed. Every allowed
+move can be undone. Following an allowed move by another is still an allowed
+move. Put the last two together and you get Euclid’s first common notion, “things
+514   F Where the accounts of structure agree and where they part
 
 
-               more thing you agreed not to look at, and the wooden sandwich is what happens
-               when the material was never on that list.
-                   The first act of structure is a sameness that sorts a pile you were already given.
-               It’s there in Euclid’s first common notion, Frege’s direction, Tarski’s one question,
-               and Russell’s letter, with Zermelo’s repair that you must start from a pile. At this
-               point the overlay stopped being a list for me and turned into a shape, so slow down
-               here with me. Look at your pile of drawings and say that two of them count as the
-               same when an allowed move, for now a slide or a turn, carries one exactly onto the
-               other. Watch what happens to the pile. It falls into groups. The small square and
-               its tilted twin go together; the big one sits on its own; the rectangle sits on its own.
-               And it falls cleanly, nothing half in one group and half in another, for a reason you
-               can check. Take the tilted square. Leave it alone and it covers itself. Turn it to cover
-               the first square and you can turn it back. If the first square covers a third drawing
-               after a slide, turn the tilted square and slide it and it covers the third one too.
-                   Those are Klein’s three guarantees. Doing nothing is allowed. Every allowed
-               move can be undone. Following an allowed move by another is still an allowed
-               move. Put the last two together and you get Euclid’s first common notion, “things
                which are equal to the same thing are also equal to one another.” So the second
                thing, sameness under chosen moves, is a sorting of the pile the moment you ask
                which drawings it calls the same. Frege did it with lines and parallels. Tarski’s one
@@ -20263,26 +20330,26 @@ the same square in every way you agreed to care about. Aristotle’s bronze is o
                everything the group shares without getting the ruler out, the same way the row of
                01 never needed writing out. There’s one catch, and I’ll need a whole section for it:
                it only pays if you kept the sorting somewhere you can read it back.
-                                                                        F.13 Laying them all down   513
+                   And structure is always relative to a chosen frame, whether that frame is Klein’s
+               group, the vocabulary, the code you compress against, or Parnas’s criteria. Nobody
+               gets to say “the” structure of a thing without saying from where, and I do it constantly,
+               so watch me for it. On your sheet: allow stretching as one of the moves and the
+               rectangle walks over and joins the squares; allow only slides and turns and it doesn’t.
+               Same pile, same ink, different groups, because I chose different moves. The groups
+               were never in the paper. They were in the paper and the choice, together.
+                   I think the seven hang together this way. Relations are what structure is made
+               of. The chosen moves pick which relations count, and a change of material is just
+               one more move. Asking which things the moves call the same sorts the pile. The
+               sorting rules possibilities out, and what’s ruled out is what you get to skip later. And
+               because the moves were chosen, all of it is relative. Read that way, the fourth thing
+               sits in the middle: it’s where the first three turn into something you can write down,
+               and where the last three get their start.
+                   That’s my reason for starting the machine in chapter ten with a sorting and a
+               door across it, and I want to be exact about what kind of reason it is, because it’s
+               mine. None of these people said “start with a partition.” Klein would tell you to
+                                                                       F.13 Laying them all down   515
 
 
-    And structure is always relative to a chosen frame, whether that frame is Klein’s
-group, the vocabulary, the code you compress against, or Parnas’s criteria. Nobody
-gets to say “the” structure of a thing without saying from where, and I do it constantly,
-so watch me for it. On your sheet: allow stretching as one of the moves and the
-rectangle walks over and joins the squares; allow only slides and turns and it doesn’t.
-Same pile, same ink, different groups, because I chose different moves. The groups
-were never in the paper. They were in the paper and the choice, together.
-    I think the seven hang together this way. Relations are what structure is made
-of. The chosen moves pick which relations count, and a change of material is just
-one more move. Asking which things the moves call the same sorts the pile. The
-sorting rules possibilities out, and what’s ruled out is what you get to skip later. And
-because the moves were chosen, all of it is relative. Read that way, the fourth thing
-sits in the middle: it’s where the first three turn into something you can write down,
-and where the last three get their start.
-    That’s my reason for starting the machine in chapter ten with a sorting and a
-door across it, and I want to be exact about what kind of reason it is, because it’s
-mine. None of these people said “start with a partition.” Klein would tell you to
 start with the moves, Eilenberg and Mac Lane with the arrows, Shannon with the
 probabilities. What I can actually point at is narrower. In the framings about when
 two things are the same shape or the same kind (Euclid laying one triangle on
@@ -20305,27 +20372,27 @@ G. H. Merrill: some properties are natural and some aren’t, some cuts carve na
 at its joints and some are lines somebody drew, and the natural ones are the ones
 words can pick out. Sider built a whole book on it in 2011, Writing the Book of the
 World, and he uses this chapter’s word: “The world has a distinguished structure,
-514   F Where the accounts of structure agree and where they part
+a privileged description,” and “structure is a worldly, not conceptual or linguistic,
+matter.” On their view there’s a frame nobody chose.
+    Now come at it from this book’s side. Grant them their joints. A machine still
+doesn’t get handed them. Chapter fourteen shows that the event a box turns up on
+is a choice the rules don’t make for you, and the toll from chapters two and three
+charges the same whether that event is a joint of nature or a line I drew. So whether
+the world has a structure of its own is a question this book can’t settle, and what a
+machine keeps and pays for stays relative to the frame it was built with. That’s a
+narrower seventh than the one I wrote above, and it’s the one I can stand behind.
+    Draw a square on each of two slips. When I say the squares are the same, do I
+also owe you a way to lay one on the other? I could match the top edges, or turn one
+square a quarter turn first. Michael Makkai and the authors of a book on univalent
+foundations give reasons to ask which match I have in hand before sorting everything
+into piles. That’s where they part company with my fourth starting point. Makkai, in
+a paper called “Towards a Categorical Foundation of Mathematics,” doesn’t give up
+sets with members. What he gives up is one sameness that holds across everything
+at once: “there is no global equality present for all things simultaneously.” For him,
+any property worth stating about the objects of a kind has to come out the same for
+516   F Where the accounts of structure agree and where they part
 
 
-               a privileged description,” and “structure is a worldly, not conceptual or linguistic,
-               matter.” On their view there’s a frame nobody chose.
-                   Now come at it from this book’s side. Grant them their joints. A machine still
-               doesn’t get handed them. Chapter fourteen shows that the event a box turns up on
-               is a choice the rules don’t make for you, and the toll from chapters two and three
-               charges the same whether that event is a joint of nature or a line I drew. So whether
-               the world has a structure of its own is a question this book can’t settle, and what a
-               machine keeps and pays for stays relative to the frame it was built with. That’s a
-               narrower seventh than the one I wrote above, and it’s the one I can stand behind.
-                   Draw a square on each of two slips. When I say the squares are the same, do I
-               also owe you a way to lay one on the other? I could match the top edges, or turn one
-               square a quarter turn first. Michael Makkai and the authors of a book on univalent
-               foundations give reasons to ask which match I have in hand before sorting everything
-               into piles. That’s where they part company with my fourth starting point. Makkai, in
-               a paper called “Towards a Categorical Foundation of Mathematics,” doesn’t give up
-               sets with members. What he gives up is one sameness that holds across everything
-               at once: “there is no global equality present for all things simultaneously.” For him,
-               any property worth stating about the objects of a kind has to come out the same for
                two objects that match exactly in structure. The univalent foundations book makes
                that an axiom. It was written in 2013, during a year at the Institute for Advanced
                Study organized by Steve Awodey, Thierry Coquand and Vladimir Voevodsky, and its
@@ -20336,7 +20403,7 @@ World, and he uses this chapter’s word: “The world has a distinguished struc
                Benacerraf’s puzzle from earlier in this chapter, about which sets the number three
                really is? This shuts it down at the door. Nobody gets to ask a question the structure
                doesn’t answer.
-                   That one takes less away from the book than the first did, because a machine
+                  That one takes less away from the book than the first did, because a machine
                that steps still has a pile, the states it can reach. At any tick its box is down or up,
                so those states are already cut in two, whatever the foundations underneath say
                about where the pile came from. And the cut is legal on their own terms. What
@@ -20384,8 +20451,8 @@ push. Does the trouble spread to a whole patch of starting places and speeds, or
 you still tell where each of those balls came from? Put a dot on a sheet for every
 trial. Mark the starting place across the sheet, the speed up it, with a minus sign for
 
-                                                              515
-516   G Which paths cross Norton’s dome?
+                                                              517
+518   G Which paths cross Norton’s dome?
 
 
               the other direction. The question about crowding is whether a patch of these dots
@@ -20431,7 +20498,7 @@ trial. Mark the starting place across the sheet, the speed up it, with a minus s
                                           q
                                P(u, E) = s 2( E + V (u)),       τ (q, E) =               .
                                                                             0  P ( u, E)
-                                                            G.1 Crossing the top of Norton’s dome   517
+                                                            G.1 Crossing the top of Norton’s dome   519
 
 
 At a steady two metres a second, moving half a metre takes a quarter of a second.
@@ -20474,7 +20541,7 @@ one direction. Its place tells you where it is on the trip. Below zero it can tu
 round and go through the same place twice. On that side of the dome its velocity
 keeps changing in one direction, right through zero at the turn. Read the clock
 from that instead. These are the two clocks needed to follow the motion for its
-518   G Which paths cross Norton’s dome?
+520   G Which paths cross Norton’s dome?
 
 
               whole life.
@@ -20520,7 +20587,7 @@ from that instead. These are the two clocks needed to follow the motion for its
                   To identify this weight in ordinary planar area, at positive energy hold q fixed
               and change variables from p to E = p2 /2 − V (q) on one sign branch. Then
               |dp/dE| = 1/| p| = 1/v E (q). At negative energy hold p fixed and change from
-                                                            G.1 Crossing the top of Norton’s dome   519
+                                                            G.1 Crossing the top of Norton’s dome   521
 
 
 q to E. Here |dq/dE| = 1/|V ′ (q)| = 1/v E ( p). One-dimensional substitution and
@@ -20589,8 +20656,8 @@ spreading one bit over many so that damage can be undone, gets about n over the
 log of n, and they asked whether that ceiling could come down.
 
 
-                                 520
-                                                       H.1 A quantum memory with no fresh paper   521
+                                 522
+                                                       H.1 A quantum memory with no fresh paper   523
 
 
     It can. But try counting the possible states of even one quantum bit and you’ll
@@ -20617,7 +20684,7 @@ takes keeps the even spread, the reversible ones and the noise both. For ordinar
 chances chapter twenty showed that in a line: every chance after such a step is an
 average of chances before, and averaging only spreads things out.
     For quantum states I’ll use the same theorem three times. The proof for finite
-machines is on page 533. Here’s what it says. It’s about how far one state sits from
+machines is on page 535. Here’s what it says. It’s about how far one state sits from
 another, counted in bits. With ordinary chances the count goes like this. Chapter
 twenty charged each state the number of halvings it takes to single it out, and a
 spread’s uncertainty is the average charge. Now plan your halvings for one spread
@@ -20633,7 +20700,7 @@ that state’s uncertainty. A step that keeps the even spread sends the even spr
 itself. So the gap can’t grow, and that says the uncertainty can’t fall.
     What a tick uses. How much does a tick use? Look at the part of the machine’s
 state that ties a 0 to a 1 on the same bit. That’s where the phase lives, and it’s what
-522   H The count for a sealed quantum memory
+524   H The count for a sealed quantum memory
 
 
               the noise eats. Call how much of it is left the coherence, and measure it the way
@@ -20675,7 +20742,7 @@ state that ties a 0 to a 1 on the same bit. That’s where the phase lives, and 
               to check it. How hard the curve bends at a setting comes out as squares added up, so
               the bend is never negative. How the bend itself curves comes out as fourth powers
               added up, and that’s never negative either, so the bend, drawn against the dial, is a
-                                                           H.1 A quantum memory with no fresh paper   523
+                                                           H.1 A quantum memory with no fresh paper   525
 
 
 bowl. It’s the same on both sides of zero, like the coherence, and a bowl like that is
@@ -20708,7 +20775,7 @@ speeds up harder and harder, the early part of the trip gets less than that. So 
 the dial at 1 minus 2p, the coherence on this bit is at most (1 minus 2p) squared of
 what it is with the dial at 1. One bit’s noise leaves at most (1 minus 2p) squared of
 that bit’s coherence, whatever is riding along.
-524   H The count for a sealed quantum memory
+526   H The count for a sealed quantum memory
 
 
 
@@ -20751,7 +20818,7 @@ that bit’s coherence, whatever is riding along.
               raises the uncertainty by what it found less what it left, and that’s at least 4p(1
               minus p) of what it found. No bigger share holds for every state: a lone bit with
               only a faint tie loses 4p(1 minus p) of its coherence and hardly a hair more.
-                                                                         H.1 A quantum memory with no fresh paper   525
+                                                                         H.1 A quantum memory with no fresh paper   527
 
 
                                                                                        the washed-out twin
@@ -20803,7 +20870,7 @@ pass the test at most half the time.
     The pair I made is both-0 and both-1 in equal amounts. So the overlap of two
 separate arrows with it is how much both-0 they have plus how much both-1, divided
 by the square root of two, and for two arrows of length one that sum is never more
-526   H The count for a sealed quantum memory
+528   H The count for a sealed quantum memory
 
 
               than one. By Max Born’s rule, the one quantum mechanics has run on since 1926,
@@ -20850,7 +20917,7 @@ by the square root of two, and for two arrows of length one that sum is never mo
               by (1 minus 2p) squared, and it raised the uncertainty by the difference, which is
               at least 4p(1 minus p) over (1 minus 2p) squared, times 1 minus h(F). Nothing
               between the ticks brings the uncertainty back down, and there are n plus one bits of
-                                                                         H.1 A quantum memory with no fresh paper   527
+                                                                         H.1 A quantum memory with no fresh paper   529
 
 
 room. So
@@ -20900,7 +20967,7 @@ throw of dice to pick among reversible steps. The handing back can be anything a
 all the machine does to its own bits. The safe is never touched. If the machine starts
 with some uncertainty already in it, that much of the room is gone before the first
 tick, and n plus one becomes n plus one less that.
-528   H The count for a sealed quantum memory
+530   H The count for a sealed quantum memory
 
 
                  And it needn’t be one bit. Keep k quantum bits, each of them half of a pair whose
@@ -20946,7 +21013,7 @@ tick, and n plus one becomes n plus one less that.
               method, is narrowed, not settled. Fernando Pastawski and three coauthors guessed
               in 2009 that dephasing might allow “a linear survival time.” The closest rate I’ve
               found in print is M. Baumann, J. Stein and C. Linnhoff-Popien’s, from 2026. Under
-                                                           H.2 How much does one noisy tick take?   529
+                                                           H.2 How much does one noisy tick take?   531
 
 
 noise that scrambles a bit in every direction, with no measuring and correcting
@@ -20981,7 +21048,7 @@ uncertainty is stronger. Its surviving fraction is at most 0.982 . That’s wher
 square has to be earned. At flip chance p, write q = 1 − 2p for the factor on the
 entries and c p = 1 − q2 for the least fraction of the coherence that the bound says a
 tick must use up.
-530   H The count for a sealed quantum memory
+532   H The count for a sealed quantum memory
 
 
                                            before                       after averaging the shake
@@ -21027,7 +21094,7 @@ tick must use up.
               columns opposite weights, 1 and −1. The rows return 1/4 and −1/4. Those two
               patterns come back with their shape intact, scaled by 3/4 and 1/4. Those scale
               factors are the eigenvalues. They add to one and act like the two chances when we
-                                                              H.2 How much does one noisy tick take?   531
+                                                              H.2 How much does one noisy tick take?   533
 
 
 count uncertainty. After rubbing out the quarters both chances are 1/2. The bigger
@@ -21075,7 +21142,7 @@ A 1/2 (ρ±1 + rI ) A−1/2 are positive definite. Here is what that buys us. Pi
 nonzero arrow, act on it with either table, and take the inner product with the arrow
 you started with. The number you get is positive. Try an arrow whose direction
 Y preserves, with scale factor y. The two tables scale it by 1 + y and 1 − y. Both
-532   H The count for a sealed quantum memory
+534   H The count for a sealed quantum memory
 
 
               have to be positive. Every eigenvalue y of Y therefore lies strictly between −1 and 1.
@@ -21122,7 +21189,7 @@ Y preserves, with scale factor y. The two tables scale it by 1 + y and 1 − y. 
               entropy difference in natural units. This gives the inequality, and division by ln 2
               gives it in bits. Here is the matrix identity behind the trace formula. If A = BC
               and X = B diag(yi )C, multiply B diag(1 + syi )C by C −1 diag((1 + syi )−1 ) B−1 . The
-                                                             H.2 How much does one noisy tick take?   533
+                                                             H.2 How much does one noisy tick take?   535
 
 
 product is the identity whenever the factors are invertible. Cycling the trace gives
@@ -21164,7 +21231,7 @@ that the other allows.
 space where the state has positive weight. We’ll first show that mixing two pairs of
 preparations with the same chances cannot increase their average difference. To do
 it, give a trial matrix X a score. In the two tables a and b each score is linear, so the
-534   H The count for a sealed quantum memory
+536   H The count for a sealed quantum memory
 
 
               best score on a mixture cannot beat the average of the separate best scores. The
@@ -21210,7 +21277,7 @@ it, give a trial matrix X a score. In the two tables a and b each score is linea
               positivity makes its block matrix [Λ(|i ⟩⟨ j|)]ij positive by applying the channel to
               one half of ∑ij |i, i ⟩⟨ j, j|. Factor that matrix as a sum of outer products and read
               the i-th block of each vector as the i-th column of Kl . Trace preservation gives the
-                                                              H.2 How much does one noisy tick take?   535
+                                                              H.2 How much does one noisy tick take?   537
 
 
 displayed identity. This proves D (Λa∥Λb) ≤ D ( a∥b), including local decoders and
@@ -21253,7 +21320,7 @@ operations on the computer, including adding independent blank qubits, preserve
 separability from the reference. There is a quick way to see the limit on the final
 test. Imagine that the sealed machine and the safe share only an ordinary random
 label. Even if that label matches perfectly on both sides, no later operation inside
-536   H The count for a sealed quantum memory
+538   H The count for a sealed quantum memory
 
 
               the machine can turn it into a fresh shared quantum pair. Here is the best such a
@@ -21299,7 +21366,7 @@ label. Even if that label matches perfectly on both sides, no later operation in
 
               Which tick supplies the comparison? Stop the film at a tick, rub out all the phase
               in that frame, then let the decoder finish just as before. That gives a particular state
-                                                             H.2 How much does one noisy tick take?   537
+                                                             H.2 How much does one noisy tick take?   539
 
 
 to put beside the actual output. Do the same at each tick. If the sum of the differences
@@ -21341,7 +21408,7 @@ waiting bit and set the old one aside forever. The question is whether a reader 
 tell this arrangement from a real wipe, even when the old bit was tied to the half in
 the safe. We can follow the entries that the reader gets to see. First try it with a bit
 you can see. Slide two slips past each other.
-538   H The count for a sealed quantum memory
+540   H The count for a sealed quantum memory
 
 
                                                   live slot     other slot
@@ -21407,8 +21474,8 @@ helps it, because taking a penny off square 1 is never a merge.
 
 
 
-                                               539
-540   I Working out the strip, the tree and the registers
+                                               541
+542   I Working out the strip, the tree and the registers
 
 
                                   a mark for every square
@@ -21454,7 +21521,7 @@ helps it, because taking a penny off square 1 is never a merge.
                gets to 2 p − 1, Bennett’s wall. A board with q pinned pennies, the highest on square
                c, gets to c + 2 p−q − 1: the pennies that aren’t pinned play Bennett’s game from the
                highest pinned one.
-                                                                                  I.1 The law of room and marks   541
+                                                                                  I.1 The law of room and marks   543
 
 
     Now the wall number, with all S pennies in hand. If nothing is pinned it’s 2S − 1.
@@ -21499,7 +21566,7 @@ M marks it’s at most 2S − 1 + M · 2S−2 , and no penny is past it. With no
 all that’s Li, Tromp and Vitányi’s theorem again, by another road.
     That’s the ceiling, as soon as the three things are earned, and earning them is the
 hardest counting in this chapter. So I’ll take it a step at a time and leave no case out.
-542   I Working out the strip, the tree and the registers
+544   I Working out the strip, the tree and the registers
 
 
                We’ll first check what the number does when one penny moves. Then we can use
@@ -21546,7 +21613,7 @@ hardest counting in this chapter. So I’ll take it a step at a time and leave n
 
                The same penny on the same square, pinned with one penny in hand and loose with two. What’s in hand is
                                                         part of the question.
-                                                                     I.2 Why no mark buys more   543
+                                                                     I.2 Why no mark buys more   545
 
 
     Do one with some size to it, the three-penny wall, 4, 6 and 7, with three in hand.
@@ -21589,7 +21656,7 @@ board with one penny, from those to every board with two, and so on for as many
 pennies as you like.
     Look at the farthest penny, on a, and the pennies behind it. Say that with p − 1 in
 hand the walk pins t of the pennies behind. They’re a smaller board, so both things
-544   I Working out the strip, the tree and the registers
+546   I Working out the strip, the tree and the registers
 
 
                hold for them. They have no more than t pinned with p in hand, and no more than
@@ -21632,7 +21699,7 @@ hand the walk pins t of the pennies behind. They’re a smaller board, so both t
                2S−1 + 1 and the wall number is at least 2S , past Bennett’s wall. And 2S−1 is bigger
                than 2S−2 . Two or more pinned, the highest on c: the wall number is the larger of
                2S − 1 and c + 2S−2 − 1, so it’s below neither, and the reach is c + 2S−q − 1 with
-                                                                   I.2 Why no mark buys more   545
+                                                                   I.2 Why no mark buys more   547
 
 
 q at least 2, which is no bigger than the second of them. So the wall number is at
@@ -21662,7 +21729,7 @@ neighbour or without. Write u for 2S−2 , the stretch a mark is supposed to buy
 the halfway square 2S−1 is 2u, and Bennett’s wall is 4u − 1. I have to show that the
 wall number after is no more than the wall number before plus u. Go by how many
 pennies are pinned after the penny comes off, with all S in hand.
-546   I Working out the strip, the tree and the registers
+548   I Working out the strip, the tree and the registers
 
 
 
@@ -21704,7 +21771,7 @@ pennies are pinned after the penny comes off, with all S in hand.
                    Now, was the penny that came off beyond c or behind it?
                    Beyond c. Then from c back, the board before is what it is after: the low pennies
                and the penny on c, which the walk pins. The board before only has more pennies
-                                                                    I.2 Why no mark buys more   547
+                                                                    I.2 Why no mark buys more   549
 
 
 stacked beyond. By stacking, its highest pinned penny is on c or beyond. The easy
@@ -21746,7 +21813,7 @@ on x, and its wall number was x + 2u − 1. Since x is at least c − u, that’
 c + u − 1.
     That’s every case. No penny taken off a board raises its wall number by more
 than 2S−2 , and the third thing is earned.
-548   I Working out the strip, the tree and the registers
+550   I Working out the strip, the tree and the registers
 
 
                 I.3 The walk tells the truth
@@ -21788,7 +21855,7 @@ than 2S−2 , and the third thing is earned.
                    So the board is down to its pinned pennies, q of them, the highest on c. You hold
                p − q and nothing stands beyond c. Climb the ladder from c, or from the input if
                nothing is pinned. It ends on c + 2 p−q − 1, and that square is the reach.
-                                                      I.4 What a machine can do that a penny can’t   549
+                                                      I.4 What a machine can do that a penny can’t   551
 
 
    So the walk tells the truth. The reach is exactly as far as free play can take a
@@ -21831,7 +21898,7 @@ take 1 off beside the input, and put 3 in the first. That’s the game so far, a
 the wall, holding 2 and 3. Now add 4 into the register that holds 2. That’s allowed,
 because 3 is in hand. The second register holds 2 and 4 mixed. Throw away the 3.
 That’s the mark. There’s a blank register now, so walk up from the input again: put
-550   I Working out the strip, the tree and the registers
+552   I Working out the strip, the tree and the registers
 
 
                1 in it, and add 2 into the mixed register, where it cancels the 2 that was there and
@@ -21880,7 +21947,7 @@ That’s the mark. There’s a blank register now, so walk up from the input aga
                The first mark buys double and the rest buy what they bought before.
                    That much can be had with any number of registers, and here’s the play. Climb
                to the game’s wall, the pennies on the halvings, the lowest on 2S−1 and the highest
-                                                         I.4 What a machine can do that a penny can’t   551
+                                                         I.4 What a machine can do that a penny can’t   553
 
 
 on 2S − 1. Add 2S into the register that holds 2S−1 ; the penny on 2S − 1 is in
@@ -21923,7 +21990,7 @@ Any answer the machine holds whole is one of those pennies. So a play with no
 taking out gets no further than the game.
     Taking out is the move that looks like something for nothing. A register holds a
 with b mixed in. Take a out and it holds b, and no penny was ever put on b. That’s
-552   I Working out the strip, the tree and the registers
+554   I Working out the strip, the tree and the registers
 
 
                how 4 came to stand alone in the play above. But whatever a play with taking out
@@ -21969,7 +22036,7 @@ with b mixed in. Take a out and it holds b, and no penny was ever put on b. That
                 on 1 and the 2 is taken out of the mix, which leaves 4 whole though no penny was ever put on it. On the
                 right pennies alone come to the same board: the same moves with the mixing struck out, then 2 off, then
                                 those moves backward, then 4 on beside 3, then the moves forward again.
-                                                      I.4 What a machine can do that a penny can’t   553
+                                                      I.4 What a machine can do that a penny can’t   555
 
 
     So the first taking out can be done without, and then the next, and any play that
@@ -22011,7 +22078,7 @@ with p − 1 registers and no marks, reach square a − 1? If it could, the squa
 loose. Whatever has a mixed in can have it taken out for nothing, so take it out of
 everything and go on, still with p. If it couldn’t, the square is pinned: something
 on the board has a in it and no free play will take it out. Keep that thing, count a
-554   I Working out the strip, the tree and the registers
+556   I Working out the strip, the tree and the registers
 
 
                register spent, and walk what doesn’t touch a with p − 1. When the walk runs out,
@@ -22053,7 +22120,7 @@ on the board has a in it and no free play will take it out. Keep that thing, cou
                square is the anchor. A penny frozen alone is anchored, there being nothing behind
                it. The board the trick leaves after its mark is one of those. Its one register holds
                2S−1 and 2S mixed. Nothing is behind 2S , and S − 1 registers get from nothing
-                                                     I.4 What a machine can do that a penny can’t   555
+                                                     I.4 What a machine can do that a penny can’t   557
 
 
 only to 2S−1 − 1, so 2S is pinned. And 2S−1 is a free square back there, so the walk
@@ -22096,7 +22163,7 @@ What’s left that doesn’t touch c is the board behind c. Call it the low part
 walk freezes of the low part washes out with S in hand, so the low part washes out
 with S too. Two things about anything that washes out. It touches nothing past 4u,
 the blank board’s reach and one more. And it has no gap past halfway: if it touches
-556   I Working out the strip, the tree and the registers
+558   I Working out the strip, the tree and the registers
 
 
                anything past 2u, the lowest such square is no further than 3u. The walk has to find
@@ -22139,7 +22206,7 @@ the blank board’s reach and one more. And it has no gap past halfway: if it to
                put back, touches a. On the old board c is loose. So what’s behind c there, the part
                that doesn’t touch c once everything past c is struck out, reaches c − 1 with S − 1 in
                hand. The mark threw away one register’s worth, so that part is the low part and
-                                                      I.4 What a machine can do that a penny can’t   557
+                                                      I.4 What a machine can do that a penny can’t   559
 
 
 one thing more at most. The low part alone falls short of c − 1, so there is one thing
@@ -22182,7 +22249,7 @@ board and walk what that leaves, with p. If its reach is less, a is pinned: take
 that touches a, strike out of it every answer on a free square of the board behind,
 and keep it. The board’s frozen part is then what’s frozen behind and the kept thing,
 and all that can be added up from them.
-558   I Working out the strip, the tree and the registers
+560   I Working out the strip, the tree and the registers
 
 
                    Count what a pinned square does. Say the board behind froze t things with
@@ -22224,7 +22291,7 @@ and all that can be added up from them.
                freeze the same, both read with the register more.
                    One more in hand lifts the reach. Take one register more in hand and put nothing
                on. The reach goes up by at least 2 f , if f registers were free.
-                                                      I.4 What a machine can do that a penny can’t   559
+                                                      I.4 What a machine can do that a penny can’t   561
 
 
     In the second and third the board that counts is the bigger one, with the thing on
@@ -22267,7 +22334,7 @@ the new one is still the old one and a thing more, and both are nearer.
     Pinned on both. The old board’s free squares are those of the old board behind,
 and the ones after b if there’s a frozen penny on b. The new board’s are those of the
 new board behind, and the ones after b, at least as many, if there’s a frozen penny
-560   I Working out the strip, the tree and the registers
+562   I Working out the strip, the tree and the registers
 
 
                on b there. So all I need is that a frozen penny on b stays one. Take a thing of the
@@ -22309,7 +22376,7 @@ new board behind, and the ones after b, at least as many, if there’s a frozen 
                hand b is loose on the old board and on the new, and both read with b struck out.
                The struck old board has the old board’s free squares, the thing with b struck out is
                made of them, and both boards are nearer.
-                                                        I.4 What a machine can do that a penny can’t   561
+                                                        I.4 What a machine can do that a penny can’t   563
 
 
     Say b is the old board’s far square and is pinned there with p in hand. The frozen
@@ -22352,7 +22419,7 @@ lower a reach.
 Square 1 is always free, being the first square after the input. Say the board makes
 the answer to k whole, and let a be its far square. If k is a, take that answer for the
 thing that touches a. If a is pinned, nothing is struck out of it, so it’s kept as it is, a
-562   I Working out the strip, the tree and the registers
+564   I Working out the strip, the tree and the registers
 
 
                frozen penny: the reach is a or more, and a + 1 is free, the first square after it. If a
@@ -22395,7 +22462,7 @@ thing that touches a. If a is pinned, nothing is struck out of it, so it’s kep
                    Every board plays down to its frozen part, and from there up to its reach. With no
                mark, and with the p registers in hand. Take the way up first. Say f registers are
                free, and take a free square k other than square 1. The square before it is a frozen
-                                              I.5 Why the penny coordinates determine a mixing table   563
+                                              I.5 Why the penny coordinates determine a mixing table   565
 
 
 penny, or it’s on the ladder after one, or on the ladder after the input. If it’s a frozen
@@ -22436,7 +22503,7 @@ Take two rows. The first carries answers 1 and 3 mixed together; the second carr
 2 and 3. Add the rows in the game’s arithmetic. The two threes cancel, leaving 1
 and 2. Lay it out on paper. Put a 1 in a column when that answer is present and a 0
 when it is absent.
-564   I Working out the strip, the tree and the registers
+566   I Working out the strip, the tree and the registers
 
 
                                                    answer 1 answer 2 answer 3
@@ -22480,7 +22547,7 @@ when it is absent.
                the cleared rk the pivot w. Its b coordinate is one and all its old penny coordinates
                are zero. Use w as the new row labelled b. Each other row r p already has zero at k.
                Replace it by r p + (r p )b w. At the other old penny coordinates it retains its label, and
-                                             I.5 Why the penny coordinates determine a mixing table   565
+                                             I.5 Why the penny coordinates determine a mixing table   567
 
 
 at b it now reads zero. The new rows thus have the required unit coordinates on
@@ -22523,7 +22590,7 @@ absent and exchanging k for b preserves room. For a join at c with support B, us
 B again if k ∈/ B. Otherwise use {b} ∪ ( A △ B), where the triangle keeps just the
 names on one list or the other. A name on both drops out. In the latter case the
 pivot row acquires bit c. Every other new row acquires it just when exactly one of
-566   I Working out the strip, the tree and the registers
+568   I Working out the strip, the tree and the registers
 
 
                its old row or its copy of the pivot acquired it. The gate predecessor is outside this
@@ -22565,7 +22632,7 @@ pivot row acquires bit c. Every other new row acquires it just when exactly one 
                some register holds whole answer k after t ticks, then
 
                                                      t ≥ max(k, 2k − S).
-                                                        I.6 How soon can a register show the answer?   567
+                                                        I.6 How soon can a register show the answer?   569
 
 
 Proof. Before bit k > 1 first appears anywhere, another register must hold the
@@ -22607,7 +22674,7 @@ the stored predecessors back to the empty board. Each toggle in the resulting li
 translates to the one-register move above. The book check reads the proposed lists,
 checks that each new register board is a legal successor of its predecessor, counts
 the list and tests for the requested whole answer at the end.
-568   I Working out the strip, the tree and the registers
+570   I Working out the strip, the tree and the registers
 
 
                 I.7 What four registers can do after answer ten
@@ -22648,7 +22715,7 @@ the list and tests for the requested whole answer at the end.
                 the penny times at four registers.
                     The finite check used 4,926,304 rows. To obtain the numbers starting with a
                 blank sheet, keep the first tick at which each requested whole answer occurs in a
-                                                 I.8 Five registers reach answer 29 before five pennies   569
+                                                 I.8 Five registers reach answer 29 before five pennies   571
 
 
 layer. For the last answer, generate the successors of layer 37 as well. The first
@@ -22679,7 +22746,7 @@ with those same two questions. Who gave permission? What is in the changed pile
 now?
     Here is the 89-tick play. Each pair gives the register (numbered from one) and
 the bit to toggle. Read across each line, then down. To check a pair (r, j), find the
-570   I Working out the strip, the tree and the registers
+572   I Working out the strip, the tree and the registers
 
 
                 singleton j − 1 in another register if j > 1, then toggle j in register r.
@@ -22720,7 +22787,7 @@ the bit to toggle. Read across each line, then down. To check a pair (r, j), fin
                either deletes the toggle or preserves that same one-bit toggle. Its guard, if needed,
                was a singleton in another register and survives. Deleting the stationary ticks gives
                a legal play from zero with at most the original length. Every final whole answer
-                                                 I.8 Five registers reach answer 29 before five pennies   571
+                                                 I.8 Five registers reach answer 29 before five pennies   573
 
 
 survives. Conversely each such restricted play is legal in the original game. Thus
@@ -22763,7 +22830,7 @@ one less at a time down to the empty board. Every toggle reverses under the same
 unchanged guard. Reversing this list yields an attaining play.
     The numerical exclusions here are computer-assisted. The count starts from the
 empty board. To recover the final arrival at 105, also take the successors of layer 104
-572   I Working out the strip, the tree and the registers
+574   I Working out the strip, the tree and the registers
 
 
                and look for a whole 31. Keep one predecessor and the chosen register at each first
@@ -22806,7 +22873,7 @@ empty board. To recover the final arrival at 105, also take the successors of la
                 section shows, a crawl. Turing’s is M unbounded: two registers, a mark a square,
                 and a bill that reads zero because the marks aren’t counted. In between each extra
                 register doubles the stretch one mark buys and moves the free wall farther out, and
-                                                                                        I.10 Put time on the clock   573
+                                                                                        I.10 Put time on the clock   575
 
 
 every mark you pay buys a fixed stretch of road. What would change if we charged
@@ -22854,7 +22921,7 @@ or off, is one, and a merge is a move like any other. What does fast cost?
 on every square from 1 to N at least once, because each square needs a penny on
 the one before it. At the end at most S of them are still on, so at least N − S came
 off. Any run that reaches N takes at least 2N − S ticks. Call that pace, two ticks a
-574   I Working out the strip, the tree and the registers
+576   I Working out the strip, the tree and the registers
 
 
                 square, Turing’s pace: it’s what his machine does with two pennies and a mark a
@@ -22893,7 +22960,7 @@ off. Any run that reaches N takes at least 2N − S ticks. Call that pace, two t
                 gap, i survivors and one more, all at once, in S pennies. So the gap with i survivors
                 to its left holds at most S − i − 1 squares. Count each gap together with the survivor
                 that closes it: at most S, then S − 1, and so on down to 1. They add to S(S + 1)/2.
-                                                                                            I.10 Put time on the clock   575
+                                                                                            I.10 Put time on the clock   577
 
                                     4                         3                  2          1
 
@@ -22935,7 +23002,7 @@ lengthens the gap with i survivors to its left by at most S − i − 1 squares.
 a mark ever buys is in the first gap, where i = 0: that’s S − 1 squares. In the last
 gap it buys none. Add the gaps and the survivors, and a run at full pace with M
 marks reaches at most S(S + 1)/2 + (S − 1) M.
-576   I Working out the strip, the tree and the registers
+578   I Working out the strip, the tree and the registers
 
                                                 4 and 3 more                              3                   2            1
 
@@ -22984,7 +23051,7 @@ marks reaches at most S(S + 1)/2 + (S − 1) M.
                                                                       
                                             M ≥
                                                            S−1
-                                                                      I.11 Every speed in between   577
+                                                                      I.11 Every speed in between   579
 
 
 merges: past the first few squares, one merge every S − 1 steps, whatever the
@@ -23021,7 +23088,7 @@ There’s no third leg, because nothing has to be picked up.
 one alone some way above it, with your S − 1 spares, and then, instead of walking
 back down to pick the first one up, lift it: one tick, one mark. That’s a third leg
 skipped outright, and each mark buys one such round.
-578   I Working out the strip, the tree and the registers
+580   I Working out the strip, the tree and the registers
 
                        THREE LEGS
 
@@ -23067,7 +23134,7 @@ skipped outright, and each mark buys one such round.
                the line has the input beside it now, so it’s allowed and it’s free, even if in the whole
                play it was a lift. Every other move above the line looks left at a square above the
                line and finds what it found before. So the moves above the line are a legal play too,
-                                                                                          I.11 Every speed in between   579
+                                                                                          I.11 Every speed in between   581
 
 
 with no more marks than they had. Either way you’ve only left pennies out, so there
@@ -23111,7 +23178,7 @@ The reach is a penny left alone and then the same job above it, one penny down. 
 every recipe can be played, and it takes the ticks it says.
     No play is quicker: one penny left alone. Say a play beats the recipe if it leaves
 one penny alone on a square in fewer ticks than the recipe charges for that square,
-580   I Working out the strip, the tree and the registers
+582   I Working out the strip, the tree and the registers
 
 
                or on a square the recipe can’t get to at all, with the same number of pennies and
@@ -23154,7 +23221,7 @@ one penny alone on a square in fewer ticks than the recipe charges for that squa
                    The moves below the line after the turn start with the penny on m alone down
                there and end with nothing below the line. Call them the clearing, since they clear
                the penny off m. There’s at least one of them.
-                                                                                      I.11 Every speed in between   581
+                                                                                      I.11 Every speed in between   583
 
                                        m           n
                             0     1     2    3     4
@@ -23201,7 +23268,7 @@ and it’s shorter than the whole play, so it obeys the law: it took at least wh
 recipe charges for three legs to m. The lower play took at least a tick. So here’s the
 recipe: three legs to m; then the same round as before, its climb on the upper play’s
 bill and its one tick paid for by the lower play; then the upper play’s rounds. That’s
-582   I Working out the strip, the tree and the registers
+584   I Working out the strip, the tree and the registers
 
 
                one round more than the upper play’s marks, and the play paid those marks and at
@@ -23244,7 +23311,7 @@ bill and its one tick paid for by the lower play; then the upper play’s rounds
                there’s a penny at or below it. It’s no higher than N, and as before there’s a moment
                when the only penny at or below m is the one on m. Draw the line just above m.
                The moves below the line up to that moment leave one penny alone on m with S
-                                                                                     I.12 The price list   583
+                                                                                     I.12 The price list   585
 
 
 pennies, so by what’s just been shown they took at least what the recipe charges for
@@ -23289,7 +23356,7 @@ it in from the cheap end. The cheapest price is the 1 you copied, since every pr
 the second batch is two prices added together. From then on the list always has at
 least one more price in place than you’ve used from the second batch, so the next
 price in that batch is made from one that’s already there. Three pennies, from 1, 2:
-584   I Working out the strip, the tree and the registers
+586   I Working out the strip, the tree and the registers
 
 
                 the second batch starts with 1 plus 1, so the list begins 1, 2, 2, and the batch goes
@@ -23334,7 +23401,7 @@ price in that batch is made from one that’s already there. Three pennies, from
                 two cost the same pick the one nearer the front of its pile. A tag is never cheaper
                 than the ones in front of it, so those are always picked before it, and what you end
                 up holding is a run off the front of each pile.
-                                                                                 I.12 The price list   585
+                                                                                 I.12 The price list   587
 
 
     The two batches are two such piles. Having to take at least one from each costs
@@ -23372,7 +23439,7 @@ for N squares is the N cheapest prices of all those lists together, and by the l
 the last section no play does it in less. For three pennies a mark adds 2, 2. So three
 pennies and one mark have nine prices, 1, 1, 1, 2, 2, 2, 2, 2, 4: nine squares for
 seventeen ticks, the first eight of them at Turing’s pace.
-586   I Working out the strip, the tree and the registers
+588   I Working out the strip, the tree and the registers
 
 
                          the front: tags come off here
@@ -23419,7 +23486,7 @@ seventeen ticks, the first eight of them at Turing’s pace.
                 up to six. Add the lists up and that’s 1, 4, 10 and 20 fours for three pennies up to
                 six, which is S(S − 1)(S − 2)/6. A mark’s copy of the list above brings that list’s
                 fours with it, (S − 2)(S − 3)/2 more for each mark, since raising its 1 doesn’t touch
-                                                                                                        I.12 The price list   587
+                                                                                                        I.12 The price list   589
 
 
 them. Then the sixes, and on up. For five pennies and no marks: two ticks a square
@@ -23465,7 +23532,7 @@ every number of pennies up to eight with up to three marks. It played the recipe
 moves out on a board one at a time, for up to six pennies and two marks, and every
 move was legal and the penny landed where the recipe said, in the ticks it said. And
 it tried every possible game, every board that can be reached and the quickest way
-588   I Working out the strip, the tree and the registers
+590   I Working out the strip, the tree and the registers
 
 
                to each, for up to four pennies with a handful of marks and for five pennies with
@@ -23499,7 +23566,7 @@ it tried every possible game, every board that can be reached and the quickest w
                merges however slow it runs, and one merge per S − 1 steps at Turing’s pace. It
                obeys the price list too: with M merges it takes at least the N cheapest prices on the
                list for S and M.
-                                                                               I.13 A chain inside any computation   589
+                                                                               I.13 A chain inside any computation   591
 
 
                                                  a penny off the path
@@ -23541,7 +23608,7 @@ for a chain played with pennies. Say each paid lift wipes a whole w-bit word. In
 the instruction model that counts w bits per lift. To put a thermometer beside that
 number, ask what went into each wipe. A register known to hold 256 zeros has
 the same width as one holding 256 independent fair bits. Wiping the first removes
-590   I Working out the strip, the tree and the registers
+592   I Working out the strip, the tree and the registers
 
 
                no uncertainty. If every wipe really removes 256 bits even given the information
@@ -23588,7 +23655,7 @@ the same width as one holding 256 independent fair bits. Wiping the first remove
                 end with have to come off again. So a job of N nodes takes at least 2N − S ticks,
                 two ticks a node, the strip’s floor over again. A play at that pace puts every node on
                 exactly once and ends with the board full.
-                                                                                                   I.14 Trees and tables   591
+                                                                                                   I.14 Trees and tables   593
 
 
     The second is that marks only ever stand in for room or for time. Allow as many
@@ -23629,7 +23696,7 @@ A tree laid over a triangle of its height, root on the point, each node’s two 
 with marks to burn, two pennies walk as far as you like, and with none S pennies
 stop at square 2S − 1. A mark is worth room without limit. On a tree it’s worth
 one penny, and often not that. Count a tree’s height in levels above the leaves, so
-592   I Working out the strip, the tree and the registers
+594   I Working out the strip, the tree and the registers
 
 
                that height three is fifteen nodes, and call the two trees that hang under the root its
@@ -23668,7 +23735,7 @@ one penny, and often not that. Count a tree’s height in levels above the leave
                 right-hand side, that node’s left child, waiting for its partner. That’s never more than
                 h + 1. Everything else can be lifted, for a mark when it has to be, so with h + 2
                 pennies there’s always a place for the node that’s due.
-                                                                                                  I.14 Trees and tables   593
+                                                                                                  I.14 Trees and tables   595
 
                                                     THE ROOT
 
@@ -23714,7 +23781,7 @@ that one too.
 is a strip: each node on it needs only the node below. Climb it with the pennies
 you have left and come back down, so that one penny stays on the root and the
 rest of the edge is clear. The climb is Bennett’s. Leave a penny alone on the biggest
-594   I Working out the strip, the tree and the registers
+596   I Working out the strip, the tree and the registers
 
 
                 power-of-two square short of the top, go the rest of the way from there in the same
@@ -23761,7 +23828,7 @@ rest of the edge is clear. The climb is Bennett’s. Leave a penny alone on the 
                three nodes and three pennies. Out of h + 3 that leaves three pennies for the climb,
                and the edge is at most four squares. At height one the walk is one step and the
                edge one square.
-                                                                            I.14 Trees and tables   595
+                                                                            I.14 Trees and tables   597
 
 
     Reaching the root is the same play with the end left off: walk down, do the
@@ -23804,7 +23871,7 @@ every tree from height five up needs at least one mark in its bare room.
 in one penny more than its bare room, h + 3. Suppose it could. Watch the end of
 that play, from the last time the root goes on to the finish. The root holds its penny
 all that while. When it went on, both halves held pennies, and at the finish both are
-596   I Working out the strip, the tree and the registers
+598   I Working out the strip, the tree and the registers
 
 
                empty. Take the half that empties first. While it’s emptying, the other half still holds
@@ -23845,7 +23912,7 @@ all that while. When it went on, both halves held pennies, and at the finish bot
                    Now the play that meets the floor. It needs a smaller job first, the one step two
                said can’t be had for nothing: reaching and tidying a tree in h + 3 pennies. From
                height six to 132, one mark does it.
-                                                                                          I.14 Trees and tables   597
+                                                                                          I.14 Trees and tables   599
 
 
    Reach and tidy the left half with no mark. It’s a level shorter, so h + 3 pennies
@@ -23885,7 +23952,7 @@ no mark and runs backwards for nothing. The root stands alone.
 
 Seven pennies that needn’t come back reach square 127 standing on 64, 96, 112, 120, 124, 126 and 127,
    each step half the one before. To stop at 100 they stand on 64, 96 and 100, with four still in hand.
-598   I Working out the strip, the tree and the registers
+600   I Working out the strip, the tree and the registers
 
                                                                     T H E R O O T, D O W N
                      lifted, with nothing
@@ -23928,7 +23995,7 @@ Seven pennies that needn’t come back reach square 127 standing on 64, 96, 112,
                height six and use it there. That’s h − 6 marks for the branches and three for the
                bottom tree, and seven pennies are left for an edge of h − 6 squares. Seven reach
                127, so h − 3 marks are enough at every height up to 133.
-                                                           I.15 Reaching the root with the last penny   599
+                                                           I.15 Reaching the root with the last penny   601
 
 
    The extra mark first becomes necessary at height 36. Releasing the left input to
@@ -23972,7 +24039,7 @@ the right-hand construction on paper a second time with the parent held in place
 the left child. Both lie outside that subtree, take one slot and give the same final
 checkpoints inside it. Reversing this second play clears exactly the pennies left on
 the right.
-600   I Working out the strip, the tree and the registers
+602   I Working out the strip, the tree and the registers
 
 
                    For a parent of height 4, the left subtree of height 3 cleans with six pennies.
@@ -24014,7 +24081,7 @@ the right.
 
                 Why one additional level eventually costs another mark. Cover the left half
                 with your hand while the right is being worked. The covered pennies still take room.
-                                                          I.15 Reaching the root with the last penny   601
+                                                          I.15 Reaching the root with the last penny   603
 
 
 So if even one has to stay there, the right half has to get by with one fewer. To use
@@ -24056,7 +24123,7 @@ most h + 2 slots, contradicting the second consequence. Hence the height-(h + 1)
 play needs at least d + 1. Starting from one mark at height six proves the all-height
 floor. Combined with the constructions, this gives the exact minimum through 35
 and the upper construction through 66.
-602   I Working out the strip, the tree and the registers
+604   I Working out the strip, the tree and the registers
 
 
                     Reaching the root with your last penny and reaching it with one penny still in
@@ -24099,7 +24166,7 @@ and the upper construction through 66.
                 an unmarked reach from empty to a board holding its height-h root, impossible for
                 every h ≥ 5. Hence L stays occupied from the last-empty cut to the end, even during
                 work on the chain.
-                                                           I.15 Reaching the root with the last penny   603
+                                                           I.15 Reaching the root with the last penny   605
 
 
     Start at the cut, omit L, and keep the parent as a unary vertex above R. The
@@ -24140,7 +24207,7 @@ following are all the obligations, so the table can be checked in any order.
    child present. Allow a lift whenever present. Charge one for a lift missing a child
    and zero for every other allowed move. For each allowed toggle from B to D of
    charge a with c( B) + a ≤ 1, check that D occurs and c( D ) ≤ c( B) + a.
-604   I Working out the strip, the tree and the registers
+606   I Working out the strip, the tree and the registers
 
 
                 Induction on moves now gives a listed board of label at most the accumulated charge
@@ -24183,7 +24250,7 @@ following are all the obligations, so the table can be checked in any order.
                 n + 2 ≤ 7, respectively. Allow a lift at a cost of one if the latter fails. Every original
                 move projects to a move of no greater cost, or leaves the visible board unchanged.
                 All other visible vertices retain their former requirements. Number the 15 surviving
-                                                           I.15 Reaching the root with the last penny   605
+                                                           I.15 Reaching the root with the last penny   607
 
 
 triangle cells first and the 47 chain positions next. The same two closure checks as
@@ -24226,7 +24293,7 @@ reverse from empty to a board holding its height-h root in h + 2 slots. The othe
 occupied a slot at every board of the segment. This accounts for the last available
 mark. From t on the parent is fixed by the previous lemma. If it is held, take it as
 an anchor. If it is absent, some upper chain position must be held at t, since the
-606   I Working out the strip, the tree and the registers
+608   I Working out the strip, the tree and the registers
 
 
                target is above the parent and no first upper placement could start from nothing.
@@ -24269,7 +24336,7 @@ an anchor. If it is absent, some upper chain position must be held at t, since t
                1 = 5 slots remain for those positions. Project the suffix onto them, allow position
                30 as a permanent source, and ignore all other moves. This gives an unmarked
                five-penny strip play from empty. Its last possible square is 25 − 1 = 31, so the
-                                                           I.15 Reaching the root with the last penny   607
+                                                           I.15 Reaching the root with the last penny   609
 
 
 original play can reach at most position 30 + 31 = 61. This contradicts the target 62.
@@ -24326,7 +24393,7 @@ height-six root and lift the left child. Finish the right subtree by toggling th
 vertices.
 3 1 2 3 60 61 30 60 15 7 56 15 60 30 58 60 62 61 63 31
 57 62 63 59 28 56 29 14 48 29 52 58 50 59 56 28 54 56 57 49
-608   I Working out the strip, the tree and the registers
+610   I Working out the strip, the tree and the registers
 
 
                 24 48 53 49 26 52 51 53 25 50 55 51 27 54 12 55 13 6 12 48
@@ -24370,7 +24437,7 @@ vertices.
                 You pay the same mark and the same tick. You can do this to just one fork deep
                 inside the tree too. That’s why a table of fastest plays can keep one drawing for
                 both.
-                                                                           I.16 Turn the tree around   609
+                                                                           I.16 Turn the tree around   611
 
 
     Number the root 1 and the two children of v by 2v and 2v + 1. Try finding 5. Go
@@ -24412,7 +24479,7 @@ Counting only boards containing node 1 gives zero in each of the first 29 layers
 two in the last. This calculation also has a local certificate. Label each board by its
 unmarked distance to any root board, clipped at 29, using 29 for an unreachable
 goal. The stored labels are zero with the root held and 29 at the empty board.
-610   I Working out the strip, the tree and the registers
+612   I Working out the strip, the tree and the registers
 
 
                 Checking that every permitted toggle decreases the label by at most one proves the
@@ -24453,7 +24520,7 @@ goal. The stored labels are zero with the root held and 29 at the empty board.
                 On tick one, which leaf should you fill? Either one. Hold the fork up to a mirror and
                 the two choices change places. Every move you could make on the first drawing has
                 its twin on the second at exactly the same price. We only need to keep one drawing
-                                                                        I.17 Exact times for the height-five tree   611
+                                                                        I.17 Exact times for the height-five tree   613
 
 
 for that pair. On tick two you could go back to empty, or fill the other leaf. There is
@@ -24497,7 +24564,7 @@ mark changes which budget column you look in. The check says the number already
 printed there can never exceed the one you just wrote. Your final board would have
 to say at most 182. Every board with a penny at the root in that column says at least
 183. Which move could have got you there?
-612   I Working out the strip, the tree and the registers
+614   I Working out the strip, the tree and the registers
 
 
                    The same induction along any play of fewer than H ticks now gives a stored board
@@ -24541,7 +24608,7 @@ to say at most 182. Every board with a penny at the root in that column says at 
                 j ≥ 1 set Bj+1 = 2B2j . Let f be the occupancy bit and a ≤ b the sorted child codes.
                 At height one store f + 2( a + b). The sum 0, 1, 2 determines the unordered leaf pair.
                 Higher up store f + 2( a + Bj b). Parity recovers f . Division and remainder recover
-                                                                             I.17 Exact times for the height-five tree   613
+                                                                             I.17 Exact times for the height-five tree   615
 
 
 the two child codes, so the encoding loses only their order. All height-five codes
@@ -24586,7 +24653,7 @@ goes on twice. Its parent can go on only while it’s down, so the parent has be
 already, and isn’t the new head, which is only now arriving. Is the parent in the new
 head’s clump? No. A node of the clump comes off free, later than now, with both its
 children down, and this child won’t be down again. So the parent is gone for good
-614   I Working out the strip, the tree and the registers
+616   I Working out the strip, the tree and the registers
 
 
                 as well, and by the same reasoning its own parent has been on already. Climb like
@@ -24630,7 +24697,7 @@ children down, and this child won’t be down again. So the parent is gone for g
                 smaller full subtrees, one per head cut off from the group. When a head is placed,
                 every node of its group is down. In fact both children are down when their parent is
                 placed. If the parent is internal to the group and is later lifted, its lift is clean and
-                                                     I.18 What has to stay down to run at full speed?   615
+                                                     I.18 What has to stay down to run at full speed?   617
 
 
 still requires both children. Following the path upward therefore keeps each such
@@ -24673,7 +24740,7 @@ D ({h}, g) over 0 ≤ g < S. Use a minimizing choice at each stage to recover th
 placements and lifts. Stop at the first root placement. If the final board has fewer
 than S pennies, skip a lift after the last full board, or any lift if no board was full.
 There is such a lift because every node was placed and N ≥ S. Its penny stays to
-616   I Working out the strip, the tree and the registers
+618   I Working out the strip, the tree and the registers
 
 
                 the end, cannot be placed a second time, and can only help later lifts. Repeat until
@@ -24716,7 +24783,7 @@ There is such a lift because every node was placed and N ≥ S. Its penny stays 
                 looked. Each rule that fitted the small trees broke at height six, and the best plays
                 stop being the tidy ones: among the fastest the computer turned up are plays that
                 leave pennies lying in a finished branch and work two branches at once. One result
-                                                   I.18 What has to stay down to run at full speed?   617
+                                                   I.18 What has to stay down to run at full speed?   619
 
 
 says the trouble isn’t mine alone. For a graph you’re simply handed, finding the
@@ -24759,7 +24826,7 @@ five: 4 · 599 + 1 = 2,397.
 taller tree has the same walk as the shorter with one more branch at the top of it,
 and that branch is a tree of the shorter height. So the new count is the old count,
 and twice the old count for the new branch, and whatever one more square adds to
-618   I Working out the strip, the tree and the registers
+620   I Working out the strip, the tree and the registers
 
 
                 the climb: three times the old count plus a small extra. The extra is 2 ticks when the
@@ -24801,7 +24868,7 @@ and twice the old count for the new branch, and whatever one more square adds to
                 that. Now start from the leaf’s one tick and quadruple and add one, h times. You
                 get 1 + 4 + 16 + · · · + 4h , which is (4h+1 − 1)/3. And 4h+1 is ( N + 1)2 , so that’s
                 N ( N + 2)/3, which is never more than N 2 , because N + 2 is never more than 3N.
-                                                                           I.19 Where the toll comes from the job   619
+                                                                           I.19 Where the toll comes from the job   621
 
 
 At every height whatever, the play takes no more than N 2 ticks. A fixed power is
@@ -24842,7 +24909,7 @@ mark. That’s the tree again. An output is worked out from two nodes of the lay
 below, and those from four of the layer below that: seven nodes, a tree of height
 two with the output for its root, and a tree of height two takes four pennies, marks
 or no marks, and can’t be done with three. Holding all eight outputs at once takes
-620   I Working out the strip, the tree and the registers
+622   I Working out the strip, the tree and the registers
 
 
                 ten, marks or no marks. It can’t be fewer, because the last output goes on beside
@@ -24887,7 +24954,7 @@ or no marks, and can’t be done with three. Holding all eight outputs at once t
                 wrap around at a power of two, you can’t: add half the wrap to both a and b, and
                 the plain butterfly, sum and difference, gives the same two answers as before. No
                 third pair gives them. For two pairs to have the same sum, what’s added to a has to
-                                                                        I.19 Where the toll comes from the job   621
+                                                                        I.19 Where the toll comes from the job   623
 
 
 be taken from b. To have the same difference, what’s added to a has to be added
@@ -24932,7 +24999,7 @@ gets as many as every other, because the transform is nothing but adding and
 subtracting: two inputs land on the same output exactly when their difference lands
 on all zeros, so each output that’s reached has as many inputs as the row of zeros
 has.
-622   I Working out the strip, the tree and the registers
+624   I Working out the strip, the tree and the registers
 
 
                     Floating point rounds, which is a third case, and what it forgets depends on the
@@ -24975,7 +25042,7 @@ has.
                 of those, written N!, and each comparator at most halves the number of rows still
                 apart, so it needs at least log2 N! comparators. For eight numbers there are 40,320
                 orders. Fifteen yes-or-no answers can distinguish only 32,768, so we need at least
-                                                                          I.19 Where the toll comes from the job   623
+                                                                          I.19 Where the toll comes from the job   625
 
 
 sixteen. Can we sort with sixteen? Robert Floyd and Donald Knuth proved that the
@@ -25019,7 +25086,7 @@ was 0, and the set of states it could be in if some bit was a 1. The first can n
 in the second. If it were, a row with a 1 in it followed by nothing but 0s would end
 where the row of all 0s ends, and the machine couldn’t tell them apart. So the set
 never has more than W − 1 states in it.
-624   I Working out the strip, the tree and the registers
+626   I Working out the strip, the tree and the registers
 
 
                     Now let one more bit come in, and say it’s a 1. The table for 1 sends the all-zero
@@ -25060,7 +25127,7 @@ never has more than W − 1 states in it.
                 networks on every order of four and of eight numbers, the rounded butterfly on
                 short floats of three to eight digits, and every one-pass machine of two states and of
                 four. It found what the arguments say.
-                                                                 I.20 Found, chosen, and what’s left   625
+                                                                 I.20 Found, chosen, and what’s left   627
 
 
 I.20 Found, chosen, and what’s left
@@ -25101,7 +25168,7 @@ what to do with a paid lift. If you want to travel in time proportional to the l
 the strip, Král’ovič gave a construction. If the job is to leave one penny alone with no
 marks, Knill worked out the fastest trip and a rule for its prices. Yokoyama worked
 out how that time grows with the distance.
-626   I Working out the strip, the tree and the registers
+628   I Working out the strip, the tree and the registers
 
 
                    Now spread the work out on a board. Cook gave a floor on room for the triangle.
@@ -25143,7 +25210,7 @@ out how that time grows with the distance.
                yourself in Section I.8. Now change the job. Hand the machine a chain of steps that
                each work only forwards. Give it a time budget for simulating the chain reversibly,
                but let it choose how to use its memory. Does it need as much room as Bennett’s
-                                                         I.20 Found, chosen, and what’s left   627
+                                                         I.20 Found, chosen, and what’s left   629
 
 
 method? That’s the Frank and Ammer question. The penny counts above settle the
@@ -25184,8 +25251,8 @@ Allen and Unwin, 1969. Marxists Internet Archive, Hegel-by-HyperText, Being.
 Being, nothing and becoming open the first book; “Pure Being and pure nothing are,
 therefore, the same” is the site’s paragraph 134.
 
-                                 628
-                                                                                         Sources   629
+                                 630
+                                                                                         Sources   631
 
 
 G. Spencer-Brown (1969). Laws of Form. London: George Allen and Unwin. The
@@ -25227,7 +25294,7 @@ ment, “an extra element called ‘the undefined’,” with a partial ordering
 information” a value carries.
 Francis Heylighen (1989). Causality as Distinction Conservation: a theory of
 predictability, reversibility and time order. Cybernetics and Systems 20, pp. 361–384.
-630   Sources
+632   Sources
 
 
                 Author’s copy at pespmc1.vub.ac.be. The causal relation as a distinction-conserving
@@ -25266,7 +25333,7 @@ predictability, reversibility and time order. Cybernetics and Systems 20, pp. 36
                 notes, “It will only be these rough notes which will be liable to erasure.” Section 2
                 defines the sequence computed as the figures the machine prints. Section 3 puts the
                 figures on alternate squares, a convention he says he’ll always use.
-                                                                                       Sources   631
+                                                                                       Sources   633
 
 
 Chapter 1. Any machine that steps
@@ -25304,7 +25371,7 @@ with registers instead of a tape compute the same things Turing’s machine does
 Dava Sobel (2016). The Glass Universe: How the Ladies of the Harvard Observatory
 Took the Measure of the Stars. Viking. The women who cataloged stars by hand at
 Harvard, Henrietta Leavitt among them.
-632   Sources
+634   Sources
 
 
                 Alan M. Turing (1937). Computability and λ-definability. Journal of Symbolic Logic
@@ -25344,7 +25411,7 @@ Harvard, Henrietta Leavitt among them.
                 coefficients et à indéterminées complexes. Journal für die reine und angewandte
                 Mathematik 24, pp. 291–371. DOI: 10.1515/crll.1842.24.291. One of his two
                 papers of 1842 that use the drawer principle.
-                                                                                        Sources   633
+                                                                                        Sources   635
 
 
 Peter Gustav Lejeune Dirichlet (1842). Verallgemeinerung eines Satzes aus der
@@ -25384,7 +25451,7 @@ Marco Genovese (2022). Emergence of constructor-based irreversibility in quan-
 tum systems: theory and experiment. Physical Review Letters 128, 080401. DOI:
 10.1103/PhysRevLett.128.080401; arXiv: 2009.14649. An irreversible task built
 from quantum bits that partly swap with each other, run with photons.
-634   Sources
+636   Sources
 
 
                 Kenichi Morita (1996). Universality of a reversible two-counter machine. Theoretical
@@ -25424,7 +25491,7 @@ from quantum bits that partly swap with each other, run with photons.
                 name for it. Read in the preprint, dated 25 February 2013, not in the journal.
                 Morgan Rogers (2019). Toposes of Discrete Monoid Actions. arXiv: 1905.10277.
                 Morgan Rogers (2021). Toposes of Monoid Actions. arXiv: 2112.10198.
-                                                                                          Sources   635
+                                                                                          Sources   637
 
 
 Tilman Sauer and Ulrich Majer, eds. (2009). David Hilbert’s Lectures on the Founda-
@@ -25465,7 +25532,7 @@ Ludwig Boltzmann (1877). Über die Beziehung zwischen dem zweiten Hauptsatze
 der mechanischen Wärmetheorie und der Wahrscheinlichkeitsrechnung respek-
 tive den Sätzen über das Wärmegleichgewicht. Sitzungsberichte der Kaiserlichen
 Akademie der Wissenschaften in Wien, Mathematisch-Naturwissenschaftliche Classe
-636   Sources
+638   Sources
 
 
                 76, pp. 373–435. Entropy as the logarithm of the number of ways the parts could
@@ -25505,7 +25572,7 @@ Akademie der Wissenschaften in Wien, Mathematisch-Naturwissenschaftliche Classe
                 from the state’s legislative site, which refused automated access: the recorder
                 endorses on a document the “year, month, day, hour, and minute of its reception”
                 and records it, and the fee is set by the page.
-                                                                                       Sources   637
+                                                                                       Sources   639
 
 
 Michael T. Clanchy (1979). From Memory to Written Record: England 1066–1307.
@@ -25544,7 +25611,7 @@ the University of Strathclyde accounting history pages; the page gives no initia
 or date. Mirror of the paper. Reads Pacioli as reporting that books were taken to a
 consul to be authenticated before use. Pacioli’s own text is seen here only through
 this paper.
-638   Sources
+640   Sources
 
 
                 Dean P. Foster and Robert A. Stine (2008). α-investing: a procedure for sequential
@@ -25582,7 +25649,7 @@ this paper.
                 the older mock sale.
                 Alvaro Martinelli (1983). The Ledger of Cristianus Lomellinus and Dominicus De
                 Garibaldo, Stewards of the City of Genoa (1340–41). Abacus 19(2), pp. 83–118.
-                                                                                          Sources   639
+                                                                                          Sources   641
 
 
 DOI: 10.1111/j.1467-6281.1983.tb00242.x. The Genoa treasurers’ ledger for 1340,
@@ -25621,7 +25688,7 @@ matio. English translation: The Treatise of Lorenzo Valla on the Donation of
 Constantine, trans. Christopher B. Coleman, Yale University Press, 1922. Coleman
 translation at history.hanover.edu, vallaintro. The Donation taken apart by its Latin,
 “satraps” among the words no Roman of Constantine’s day would have used.
-640   Sources
+642   Sources
 
 
                 Chapter 5. More settled
@@ -25661,7 +25728,7 @@ translation at history.hanover.edu, vallaintro. The Donation taken apart by its 
                 fixed.
                 Aurélien Garivier, Tor Lattimore and Emilie Kaufmann (2016). On explore-then-
                 commit strategies. Advances in Neural Information Processing Systems 29 (NeurIPS
-                                                                                          Sources   641
+                                                                                          Sources   643
 
 
 2016), pp. 784–792. arXiv: 1605.08988. Over a long run, the best strategies that
@@ -25701,7 +25768,7 @@ James Clerk Maxwell (1867, 1871). Letter to Peter Guthrie Tait, 11 December
 1867, printed in Cargill Gilston Knott, Life and Scientific Work of Peter Guthrie Tait,
 Cambridge University Press, 1911, pp. 213–214 (“very observant and neat-fingered
 being,” p. 214), with the undated note “Concerning Demons” on pp. 214–215 (“Call
-642   Sources
+644   Sources
 
 
                 him no more a demon but a valve,” p. 215); and Theory of Heat, Longmans, Green,
@@ -25740,7 +25807,7 @@ being,” p. 214), with the undated note “Concerning Demons” on pp. 214–21
                 Takahiro Sagawa and Masahito Ueda (2009). Minimal Energy Cost for Thermody-
                 namic Information Processing: Measurement and Information Erasure. Physical
                 Review Letters 102(25), 250602. DOI: 10.1103/PhysRevLett.102.250602; arXiv:
-                                                                                       Sources   643
+                                                                                       Sources   645
 
 
 0809.4098v3. A bound on the total cost of measuring and erasing, with the split de-
@@ -25780,7 +25847,7 @@ California, San Diego. Where forward integrity gets its name.
 Laurent Bindschaedler, Quentin Botha and Christoph Siebenbrunner (2026). Agent
 Flight Recorder: Tamper-Evident Audit Trails with On-Chain Anchoring for Long-
 Horizon Tool-Using Agents. Preprint. arXiv: 2609.01931.
-644   Sources
+646   Sources
 
 
                 Manuel Blum (1983). Coin Flipping by Telephone: A Protocol for Solving Impossible
@@ -25820,7 +25887,7 @@ Horizon Tool-Using Agents. Preprint. arXiv: 2609.01931.
                 Kenny Easwaran (2009). Probabilistic proofs and transferability. Philosophia Math-
                 ematica (III) 17(3), pp. 341–362. DOI: 10.1093/philmat/nkn032. A step-by-step
                 proof carries its reason across to the reader, and a proof based on chance doesn’t.
-                                                                                        Sources   645
+                                                                                        Sources   647
 
 
 Ronald Fagin, Joseph Y. Halpern, Yoram Moses and Moshe Y. Vardi (1995). Reason-
@@ -25859,7 +25926,7 @@ Radha Jagadeesan, Alan Jeffrey, Corin Pitcher and James Riely (2009). Towards
 a theory of accountability and audit. Computer Security, ESORICS 2009, Lecture
 Notes in Computer Science 5789, Springer, pp. 152–167. DOI: 10.1007/978-3-642-
 04444-1_10. Systems that enforce their rules after the fact, by audit.
-646   Sources
+648   Sources
 
 
                 Christoph Jäger and Nicholas Shackel (2025). Testimonial authority and
@@ -25899,7 +25966,7 @@ Notes in Computer Science 5789, Springer, pp. 152–167. DOI: 10.1007/978-3-642-
                 the reading.
                 William F. Lindgren and Thomas F. Banchoff (2009). Flatland: An Edition with
                 Notes and Commentary, by Edwin A. Abbott. Cambridge University Press and
-                                                                                     Sources   647
+                                                                                     Sources   649
 
 
 Mathematical Association of America. DOI: 10.1017/CBO9781139194921. Calls
@@ -25939,7 +26006,7 @@ Houghton Mifflin, Boston. The earliest guess found that “A Square” was a nic
 for A squared.
 Anooshiravan Saboori and Christoforos N. Hadjicostis (2007). Notions of security
 and opacity in discrete event systems. Proceedings of the 46th IEEE Conference on
-648   Sources
+650   Sources
 
 
                 Decision and Control, pp. 5056–5061. DOI: 10.1109/CDC.2007.4434515. When an
@@ -25978,7 +26045,7 @@ and opacity in discrete event systems. Proceedings of the 46th IEEE Conference o
                 Arthur Azevedo de Amorim, Maxime Dénès, Nick Giannarakis, Cătălin Hriţcu,
                 Benjamin C. Pierce, Antal Spector-Zabusky and Andrew Tolmach (2015). Micro-
                 policies: formally verified, tag-based security monitors. Proceedings of the 2015
-                                                                                        Sources   649
+                                                                                        Sources   651
 
 
 IEEE Symposium on Security and Privacy, pp. 813–830. DOI: 10.1109/SP.2015.55.
@@ -26017,7 +26084,7 @@ Eric Budish (2025). Trust at Scale: The Economic Limits of Cryptocurrencies
 and Blockchains. The Quarterly Journal of Economics 140(1), pp. 1–62. DOI:
 10.1093/qje/qjae033. For Bitcoin’s kind of trust to hold, honest work has to stay
 expensive at every moment compared with what an attacker could win.
-650   Sources
+652   Sources
 
 
                 Gregory J. Chaitin (1966). On the Length of Programs for Computing Finite Binary
@@ -26056,7 +26123,7 @@ expensive at every moment compared with what an attacker could win.
                 information. Problems of Information Transmission 1(1), pp. 1–7; reprinted in
                 International Journal of Computer Mathematics 2 (1968), pp. 157–168. DOI of the
                 reprint: 10.1080/00207166808803030.
-                                                                                           Sources   651
+                                                                                           Sources   653
 
 
 H. T. Kung and John T. Robinson (1981). On optimistic methods for concur-
@@ -26095,7 +26162,7 @@ Plato. Meno 97d–98a, translated by W. R. M. Lamb, Plato in Twelve Volumes, vol
 Daedalus’s statues, and true opinions tied down by reasoning.
 Fred B. Schneider (2000). Enforceable security policies. ACM Transactions on
 Information and System Security 3(1), pp. 30–50. DOI: 10.1145/353323.353382. A
-652   Sources
+654   Sources
 
 
                 monitor that watches a run as it goes can enforce only rules whose breaking shows
@@ -26135,7 +26202,7 @@ Information and System Security 3(1), pp. 30–50. DOI: 10.1145/353323.353382. A
                 Selected Themes from the Research of G. Kreisel, Springer. arXiv: 2104.14887. Its
                 list of Kreisel’s three creating-subject axioms is decidability, Christian charity and
                 soundness, with no never-forgetting axiom.
-                                                                                     Sources   653
+                                                                                     Sources   655
 
 
 FIDE (2023). FIDE Laws of Chess taking effect from 1 January 2023, Article 9.2.3.
@@ -26174,7 +26241,7 @@ The packing question sits in the eighteenth problem.
 Canterbury Historical and Archaeological Society (n.d.). James Six (1730–1793).
 Web page at canterbury-archaeology.org.uk, six-james-biog. The family silk-weaving
 business and his turn to astronomy and meteorology.
-654   Sources
+656   Sources
 
 
                 Rosalie Iemhoff (2008, revised 2019). Intuitionism in the Philosophy of Mathematics.
@@ -26213,7 +26280,7 @@ business and his turn to astronomy and meteorology.
                 Obituary by Johan van Benthem and Dick de Jongh, University of Amsterdam.
                 Obituary at illc.uva.nl, Anne Troelstra 1939–2019. His doctorate was supervised by
                 Heyting.
-                                                                                           Sources   655
+                                                                                           Sources   657
 
 
 MacTutor History of Mathematics. Arend Heyting. University of St Andrews. MacTu-
@@ -26253,7 +26320,7 @@ Four-Colour Theorem. Journal of Combinatorial Theory, Series B 70(1), pp. 2–44
 DOI: 10.1006/jctb.1997.1750. The cleaner computer proof.
 Sextus Empiricus. Outlines of Pyrrhonism I.164–177. The five modes credited to
 Agrippa.
-656   Sources
+658   Sources
 
 
                 James Six (1782). Account of an improved Thermometer. Philosophical Transactions
@@ -26292,7 +26359,7 @@ Agrippa.
                 twentieth century mathematics. History of Science 58(4), pp. 417–436.
                 DOI: 10.1177/0073275320924571. Bourbaki’s applications to the American
                 Mathematical Society in 1948 and again in 1949, and the letters around them.
-                                                                                      Sources   657
+                                                                                      Sources   659
 
 
 Paul Benacerraf (1965). What numbers could not be. The Philosophical Review
@@ -26332,7 +26399,7 @@ through Huffman’s entry on Pythagoreanism.
 Leo Corry (1992). Nicolas Bourbaki and the concept of mathematical structure.
 Synthese 92(3), pp. 315–348. DOI: 10.1007/BF00414286. The promised chapter
 on categories that never appeared in the treatise.
-658   Sources
+660   Sources
 
 
                 Leo Corry (1996; 2nd edition 2004). Modern Algebra and the Rise of Mathematical
@@ -26372,7 +26439,7 @@ on categories that never appeared in the treatise.
                 Carl Huffman (2006, revised 2024). Pythagoreanism. Stanford Encyclopedia of
                 Philosophy. Stanford Encyclopedia of Philosophy, entry pythagoreanism. Following
                 Burkert, no ancient source connects Hippasus to the discovery of the irrational.
-                                                                                        Sources   659
+                                                                                        Sources   661
 
 
 Aristotle. Prior Analytics. Translated by A. J. Jenkinson. Book I, chapter 23 (41a23–
@@ -26411,7 +26478,7 @@ reply, which Gerhardt dates to 22 November 1679, from p. 27. Internet Archive,
 leibnizensmathe08leibgoog. English in L. E. Loemker (ed.), Philosophical Papers
 and Letters, 2nd edition, Reidel, 1969, pp. 248–258, DOI: 10.1007/978-94-010-
 1426-7_28.
-660   Sources
+662   Sources
 
 
                 David Lewis (1983). New work for a theory of universals. Australasian Journal of
@@ -26451,7 +26518,7 @@ and Letters, 2nd edition, Reidel, 1969, pp. 248–258, DOI: 10.1007/978-94-010-
                 1876, Appendix 14, pp. 197–201. Government Printing Office, Washington. Internet
                 Archive, 1876-us-coast-survey-report. “The relations between the utility and the cost
                 of diminishing the probable error of our knowledge.”
-                                                                                          Sources   661
+                                                                                          Sources   663
 
 
 Plato. Parmenides 132a–b. Translated by H. N. Fowler. Perseus Digital Library text,
@@ -26489,7 +26556,7 @@ Technical Journal 30(1), pp. 50–64. DOI: 10.1002/j.1538-7305.1951.tb01366.x.
 The game of guessing the next letter.
 Stewart Shapiro (1997). Philosophy of Mathematics: Structure and Ontology.
 Oxford University Press, New York. DOI: 10.1093/0195139305.001.0001.
-662   Sources
+664   Sources
 
 
                 Theodore Sider (2011). Writing the Book of the World. Oxford University Press,
@@ -26529,7 +26596,7 @@ Oxford University Press, New York. DOI: 10.1093/0195139305.001.0001.
                 Maurice Clint (1973). Program proving: Coroutines. Acta Informatica 2(1), pp.
                 50–63. DOI: 10.1007/BF00571463. The earliest use of auxiliary variables Owicki
                 and Gries had found.
-                                                                                     Sources   663
+                                                                                     Sources   665
 
 
 Bob Coecke, Tobias Fritz and Robert W. Spekkens (2016). A mathematical
@@ -26568,7 +26635,7 @@ for first-order functional programs. Proceedings of POPL 2003, pp. 185–197. DO
 Paul R. Johnson and Robert H. Thomas (1975). The Maintenance of Duplicate
 Databases. RFC 677, 27 January 1975. RFC 677. The timestamps Lamport started
 from.
-664   Sources
+666   Sources
 
 
                 Shin-ya Katsumata (2014). Parametric effect monads and semantics of effect systems.
@@ -26607,7 +26674,7 @@ from.
                 Yue Niu, Jonathan Sterling, Harrison Grodin and Robert Harper (2022). A cost-
                 aware logical framework. Proceedings of the ACM on Programming Languages
                 6(POPL), article 9. DOI: 10.1145/3498670. The framework calf.
-                                                                                       Sources   665
+                                                                                       Sources   667
 
 
 Dominic Orchard, Vilem-Benjamin Liepelt and Harley Eades III (2019). Quanti-
@@ -26647,7 +26714,7 @@ Chapter 12. What a ticked box lets you lean on
 Sergei N. Artemov (2001). Explicit provability and constructive semantics. Bulletin
 of Symbolic Logic 7(1), pp. 1–36. DOI: 10.2307/2687821. The Logic of Proofs,
 where knowing comes with the reason written out.
-666   Sources
+668   Sources
 
 
                 A. J. Ayer (1956). The Problem of Knowledge. Macmillan, London, p. 34. One of
@@ -26685,7 +26752,7 @@ where knowing comes with the reason written out.
                 Theaetetus carried home from the army at Corinth and Euclides’s notes corrected by
                 Socrates (142a–143c), Theodorus’s square roots up to seventeen (147d–148b), and
                 the three meanings of an account (201c–210b).
-                                                                                       Sources   667
+                                                                                       Sources   669
 
 
 Peter Gärdenfors (1986). Belief revisions and the Ramsey test for conditionals. The
@@ -26725,7 +26792,7 @@ Software Engineering SE-11(7), pp. 620–633. DOI: 10.1109/TSE.1985.232506.
 Donald E. Knuth (1998). The Art of Computer Programming, Volume 3: Sorting
 and Searching, second edition. Addison-Wesley. Section 5.3.1: the counting floor
 for sorting by comparisons, merge insertion, and Wells’s result for twelve items.
-668   Sources
+670   Sources
 
 
                 Isaac Levi (1980). The Enterprise of Knowledge. MIT Press, Cambridge, Mas-
@@ -26764,7 +26831,7 @@ for sorting by comparisons, merge insertion, and Wells’s result for twelve ite
                 Chapter 13. What insight is
                 Karl Duncker (1935; English translation 1945). Zur Psychologie des produk-
                 tiven Denkens. Julius Springer, Berlin. English translation by Lynne S. Lees: On
-                                                                                        Sources   669
+                                                                                        Sources   671
 
 
 Problem-Solving, Psychological Monographs 58(5), whole no. 270, 1945. DOI:
@@ -26801,7 +26868,7 @@ evidence add.
 Vitruvius. The Ten Books on Architecture, Book IX, Introduction. Trans. Morris
 Hicky Morgan, Harvard University Press, 1914. Passage at math.nyu.edu, Vitruvius.
 Archimedes, Hiero’s crown and the bath.
-670   Sources
+672   Sources
 
 
                 Chapter 14. What can one cup tell you about a run?
@@ -26839,7 +26906,7 @@ Archimedes, Hiero’s crown and the bath.
                 ture Notes in Computer Science 3653, pp. 398–412. DOI: 10.1007/11539452_31.
                 David Deutsch and Chiara Marletto (2025). Constructor theory of time. Preprint.
                 arXiv: 2505.08692.
-                                                                                         Sources   671
+                                                                                         Sources   673
 
 
 Rod Downey, Carl Jockusch, Timothy H. McNicholl and Paul Schupp (2015). Asymp-
@@ -26878,7 +26945,7 @@ Detector Model. Progress of Theoretical Physics 102(4), pp. 707–717. DOI:
 large environment.
 C. L. Hamblin (1962). Translation to and from Polish notation. The Computer
 Journal 5(3), pp. 210–213. DOI: 10.1093/comjnl/5.3.210. In reverse Polish
-672   Sources
+674   Sources
 
 
                 notation the operation comes after its inputs. For instance, “3 4 +” means add 3
@@ -26916,7 +26983,7 @@ Journal 5(3), pp. 210–213. DOI: 10.1093/comjnl/5.3.210. In reverse Polish
                 telling whether the machine will change its mind or not,” and “even if we have
                 gotten to the correct answer (the end of the finite sequence) we are never sure that
                 we have the correct answer.” The rest not read.
-                                                                                        Sources   673
+                                                                                        Sources   675
 
 
 Wayne Richter and Peter Aczel (1974). Inductive definitions and reflecting properties
@@ -26957,7 +27024,7 @@ and Logic Programming, Morgan Kaufmann, pp. 89–148. Cited through Abiteboul,
 Hull and Vianu, not read in the original.
 K. Mani Chandy and Leslie Lamport (1985). Distributed Snapshots: Determining
 Global States of Distributed Systems. ACM Transactions on Computer Systems 3(1).
-674   Sources
+676   Sources
 
 
                 Author’s copy at lamport.azurewebsites.net, chandy. “A stable property is one that
@@ -26998,7 +27065,7 @@ Global States of Distributed Systems. ACM Transactions on Computer Systems 3(1).
                 technical report TR599, 1995. Uses the name “ABA problem.”
                 Maged M. Michael and Michael L. Scott (1995). Simple, Fast, and Practical
                 Non-Blocking and Blocking Concurrent Queue Algorithms. Technical Report 600,
-                                                                                           Sources   675
+                                                                                           Sources   677
 
 
 Computer Science Department, University of Rochester, December 1995. DOI:
@@ -27038,7 +27105,7 @@ Jahresbericht der Deutschen Mathematiker-Vereinigung 1, pp. 75–78. English: On
 an elementary question in the theory of manifolds, translated by Anthony Phillips,
 translation at math.stonybrook.edu, cantor. The diagonal argument, with the
 symbols m and w and the comparison with the 1874 proof on p. 75.
-676   Sources
+678   Sources
 
 
                 Yu. L. Ershov (1968). On a hierarchy of sets. II. Algebra and Logic 7(4), pp.
@@ -27077,7 +27144,7 @@ symbols m and w and the comparison with the 1874 proof on p. 75.
                 DOI: 10.1017/S0031819100057983.
                 Andrew Marks (2024). Computability theory. Lecture notes, University of California,
                 Berkeley, version of 25 February 2024. PDF at math.berkeley.edu, computabil-
-                                                                                       Sources   677
+                                                                                       Sources   679
 
 
 ity_notes_v1. Theorem 16.7, which the notes call Post’s hierarchy theorem, and
@@ -27116,7 +27183,7 @@ English translation in Jean van Heijenoort (ed.), From Frege to Gödel, Harvard
 University Press, 1967, pp. 142–144. His school posts are from J. J. O’Connor and
 E. F. Robertson, “Jules Antoine Richard,” MacTutor History of Mathematics archive,
 mathshistory.st-andrews.ac.uk.
-678   Sources
+680   Sources
 
 
                 J. Barkley Rosser (1936). Extensions of some theorems of Gödel and Church. Journal
@@ -27153,7 +27220,7 @@ mathshistory.st-andrews.ac.uk.
                 Eliezer Yudkowsky and Marcello Herreshoff (2013). Tiling agents for self-modifying
                 AI, and the Löbian obstacle. Draft report, Machine Intelligence Research Institute.
                 PDF at intelligence.org, TilingAgentsDraft.
-                                                                                       Sources   679
+                                                                                       Sources   681
 
 
 Chapter 18. Five real systems
@@ -27192,7 +27259,7 @@ of the 21st ACM Symposium on Operating Systems Principles (SOSP ’07), pp. 189�
 Allen Clement, Flavio Junqueira, Aniket Kate and Rodrigo Rodrigues (2012). On
 the (limited) power of non-equivocation. Proceedings of the 2012 ACM Sympo-
 sium on Principles of Distributed Computing (PODC ’12), pp. 301–308. DOI:
-680   Sources
+682   Sources
 
 
                 10.1145/2332432.2332490. Stopping a copy from saying two different things
@@ -27232,7 +27299,7 @@ sium on Principles of Distributed Computing (PODC ’12), pp. 301–308. DOI:
                 382. Each process’s output register has three values and is “write-once” (p. 376);
                 bivalent and univalent configurations (p. 378); the single step from one to the other
                 “determines the eventual decision value” (p. 379).
-                                                                                            Sources   681
+                                                                                            Sources   683
 
 
 Shafi Goldwasser, Yael Tauman Kalai and Guy N. Rothblum (2008). One-Time
@@ -27272,7 +27339,7 @@ counter that never goes down and a key.
 Sinisa Matetic, Mansoor Ahmed, Kari Kostiainen, Aritra Dhar, David Sommer, Arthur
 Gervais, Ari Juels and Srdjan Capkun (2017). ROTE: rollback protection for trusted
 execution. Proceedings of the 26th USENIX Security Symposium, pp. 1289–1306.
-682   Sources
+684   Sources
 
 
                 USENIX page at usenix.org, matetic. Several machines vouch for each other’s
@@ -27311,7 +27378,7 @@ execution. Proceedings of the 26th USENIX Security Symposium, pp. 1289–1306.
                 proofs: models and proofs of Casper FFG accountable safety and plausible liveness.
                 Repository at github.com, casper-proofs. The accountable-safety argument copied
                 here, built on Yoichi Hirai’s proof with the two-thirds overlap taken as a condition.
-                                                                                      Sources   683
+                                                                                      Sources   685
 
 
 Giuliana Santos Veronese, Miguel Correia, Alysson Neves Bessani, Lau Cheuk Lung
@@ -27350,7 +27417,7 @@ Mario A. Ciampini, Giorgia Pinna, Paolo Mataloni and Mauro Paternostro (2018).
 Experimental signature of quantum Darwinism in photonic cluster states. Physical
 Review A 98, 020101. DOI: 10.1103/PhysRevA.98.020101. The experiment in Italy,
 done with light.
-684   Sources
+686   Sources
 
 
                 Philippe Allard Guérin, Veronika Baumann, Flavio Del Santo and Časlav Brukner
@@ -27390,7 +27457,7 @@ done with light.
                 Wojciech H. Zurek (1981). Pointer basis of quantum apparatus: Into what mixture
                 does the wave packet collapse? Physical Review D 24(6), pp. 1516–1525. DOI:
                 10.1103/PhysRevD.24.1516.
-                                                                                           Sources   685
+                                                                                           Sources   687
 
 
 Wojciech H. Zurek (2009). Quantum Darwinism. Nature Physics 5(3), pp. 181–188.
@@ -27431,7 +27498,7 @@ II: From Szilard to Landauer and Beyond, 30(1), pp. 1–40, DOI: 10.1016/S1355-
 2198(98)00026-4. Author copies: Part I at sites.pitt.edu, Exorcist1; Part II at
 sites.pitt.edu, Exorcist2. The dilemma with its sound and profound horns is set out
 at the start of Part II.
-686   Sources
+688   Sources
 
 
                 Massimiliano Esposito, Katja Lindenberg and Christian Van den Broeck (2010).
@@ -27471,7 +27538,7 @@ at the start of Part II.
                 and the control that squashes nothing at 0.05 ± 0.03 kT, in the same trap.
                 Ryoichi Kawai, Juan M. R. Parrondo and Christian Van den Broeck (2007). Dis-
                 sipation: the phase-space perspective. Physical Review Letters 98, 080602. DOI:
-                                                                                           Sources   687
+                                                                                           Sources   689
 
 
 10.1103/PhysRevLett.98.080602. The detailed version of Jarzynski’s equality for a
@@ -27512,7 +27579,7 @@ RevE.90.042110; arXiv: 1401.4494. Absolute irreversibility, and the free expansi
 of a gas from one part of a box split in the ratio l to 1 minus l.
 John D. Norton (2005). Eaters of the Lotus: Landauer’s Principle and the Return
 of Maxwell’s Demon. Studies in History and Philosophy of Modern Physics 36(2),
-688   Sources
+690   Sources
 
 
                 pp. 375–411. DOI: 10.1016/j.shpsb.2004.12.002. Footnote 2, on page 376, puts
@@ -27552,7 +27619,7 @@ of Maxwell’s Demon. Studies in History and Philosophy of Modern Physics 36(2),
                 2630/16/10/103011; arXiv: 1306.4352. Their heat bound assumes a reservoir that
                 starts thermal and uncorrelated with the memory, and a combined motion that is
                 unitary. Theorem 3 is the floor chapter twenty works with plain chances; Proposition
-                                                                                       Sources   689
+                                                                                       Sources   691
 
 
 5 is why a warm bath can’t settle a memory exactly. Proved for finitely many states,
@@ -27591,7 +27658,7 @@ Kousuke Shizume (1995). Heat generation required by information erasure. Physica
 Review E 52(4), pp. 3495–3499. DOI: 10.1103/PhysRevE.52.3495. Not read here;
 Reeb and Wolf name it among derivations of Landauer’s floor in which the second
 law “has not been assumed explicitly.”
-690   Sources
+692   Sources
 
 
                 Gerald Teschl (2012). Ordinary Differential Equations and Dynamical Systems.
@@ -27634,7 +27701,7 @@ law “has not been assumed explicitly.”
                 values first proposed for the CSL model “are experimentally excluded for the first
                 time”; “a wider parameter range remains to be probed for colored or dissipative
                 model extensions.”
-                                                                                       Sources   691
+                                                                                       Sources   693
 
 
 M. Baumann, J. Stein and C. Linnhoff-Popien (2026). The fundamental memory
@@ -27674,7 +27741,7 @@ p. 73, where the sentence ends with electrons entering the emulsion, not with wa
 drops in a cloud chamber.
 Sebastian Burckhardt, Alexey Gotsman, Hongseok Yang and Marek Zawirski (2014).
 Replicated Data Types: Specification, Verification, Optimality. POPL 2014. Complete
-692   Sources
+694   Sources
 
 
                 version at microsoft.com/research, the one read. Lower bounds on the extra state a
@@ -27713,7 +27780,7 @@ Replicated Data Types: Specification, Verification, Optimality. POPL 2014. Compl
                 21, pp. 3409–3478. arXiv: 1807.08838. Read in the arXiv text for Lemma 1.1,
                 Lemma 1.2(ii) and Proposition 2.7, which together give the per-tick share of the
                 coherence with a reference system included.
-                                                                                         Sources   693
+                                                                                         Sources   695
 
 
 Hendrik A. Kramers (1940). Brownian motion in a field of force and the diffusion
@@ -27754,7 +27821,7 @@ Anush Tserunyan (n.d.). Introduction to Descriptive Set Theory. Lecture notes,
 McGill University. PDF at math.mcgill.ca, dst_lectures. Theorem 4.4, which the
 notes call Cantor–Bendixson, Definition 4.6, taking away the points that stand alone
 and doing it again, and Theorem 4.7.
-694   Sources
+696   Sources
 
 
                 Andrea Vinante, Rima Mezzena, Paolo Falferi, Matteo Carlesso and Angelo
@@ -27793,7 +27860,7 @@ and doing it again, and Theorem 4.7.
                 Proposition 2.7. With K = 1 and the semigroup run to the time where each coherence
                 is multiplied by 1 - 2p, it gives the share 4p(1 - p) per tick of dephasing, with any
                 reference.
-                                                                                         Sources   695
+                                                                                         Sources   697
 
 
 Chapter 22. Time, space and the toll
@@ -27833,7 +27900,7 @@ Computer and System Sciences 9(3), pp. 308–316. Earlier at STOC 1973. That a
 pyramid of height h takes h + 2 pebbles. Cited through Chan, Lauria, Nordström
 and Vinyals and through Nordström’s survey, not read in the original; the proof in
 chapter twenty-two is written out from the idea of a blocked path.
-696   Sources
+698   Sources
 
 
                 Robert W. Floyd and Donald E. Knuth (1973). The Bose–Nelson sorting problem. In
@@ -27874,7 +27941,7 @@ chapter twenty-two is written out from the idea of a blocked path.
                 Richard Král’ovič (2004). Time and space complexity of reversible pebbling.
                 RAIRO Theoretical Informatics and Applications 38(2), pp. 137–161. DOI:
                 10.1051/ita:2004008. Earlier in SOFSEM 2001, Lecture Notes in Computer Science,
-                                                                                            Sources   697
+                                                                                            Sources   699
 
 
 pp. 292–303, DOI: 10.1007/3-540-45627-9_26. Read in the journal text for Theo-
@@ -27916,7 +27983,7 @@ block and one erasure. The paper counts the fewest erasures of a winning schedul
 but gives no closed form for them.
 Tetsuo Yokoyama (2026). The exact growth rate of space-optimal reversible pebbling
 on chains. arXiv: 2609.15062. Read in the arXiv text for Theorem 1.2, that the
-698   Sources
+700   Sources
 
 
                 fewest moves to reach 2 p−1 cleanly with p pebbles grow like n1.3317... , against
@@ -27958,7 +28025,7 @@ on chains. arXiv: 2609.15062. Read in the arXiv text for Theorem 1.2, that the
                 of Definition 2.2, pp. 41–42.
                 Robin Gandy (1980). Church’s Thesis and Principles for Mechanisms. In The Kleene
                 Symposium, Studies in Logic and the Foundations of Mathematics, North-Holland,
-                                                                                        Sources   699
+                                                                                        Sources   701
 
 
 Amsterdam, pp. 123–148. DOI: 10.1016/S0049-237X(08)71257-6. Principles for
@@ -27999,7 +28066,7 @@ Nikhil Swamy (2018). Recalling a Witness: Foundations and Applications of Mono-
 tonic State. POPL 2018. arXiv: 1707.02466. Read in the arXiv text. State that
 moves only along an order, and properties that stay true as it moves; the word cost
 isn’t in the paper.
-700   Sources
+702   Sources
 
 
                 Lindsey Kuper, Aaron Turon, Neelakantan R. Krishnaswami and Ryan R. Newton
