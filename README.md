@@ -120,3 +120,7 @@ Each version of the publication record carries the matching tagged snapshot of t
 The software is licensed under [Apache 2.0](LICENSE). The written documents, the exact statements and `THIELE_MACHINE.txt` among them, are licensed under CC-BY-SA-4.0.
 
 Questions, objections and corrections: thethielemachine@gmail.com, or [open an issue](https://github.com/sethirus/The-Thiele-Machine/issues).
+
+## Papers and working implementations
+
+[Sealed quantum memory under dephasing (PDF)](research/papers/sealed_dephasing.pdf) and [Time, room and erasure (PDF)](research/papers/room_time_erasure.pdf) give specialist accounts. The [OpenQASM compiler and benchmark](research/uncomputation/README.md) compare five-slot circuits with published Unqomp. The [receipt service](tower/receipts.md) releases the exact edition that passed its check. The [registered observations](research/pointer/results.md) distinguish the revision a hosted service selected from a job that actually ran.

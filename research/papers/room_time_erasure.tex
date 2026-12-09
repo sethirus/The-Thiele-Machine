@@ -1,0 +1,93 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,booktabs,hyperref}
+\newtheorem{theorem}{Theorem}
+\title{Room, time and paid erasure on chains, complete trees and repeated input scans}
+\author{Devon Thiele}
+\date{}
+\begin{document}
+\maketitle
+\begin{abstract}
+A clean endpoint, a first visit and an input/output trace impose different storage obligations. We give the exact marginal time list for an erasure-priced chain, the first five-register separation between singleton and XOR storage, and the complete-tree mark jumps at heights 36 and 67. Counting a known minimum-space clean construction gives a quadratic upper bound at every height. For branching programs we give a reduction from $r$ left-to-right scans on $W$ states to one scan on $W^r$ states which does not increase the total worst-fibre log charge. In particular OR on $n$ bits requires $n\le W^r-1+(W^r/2)B$ under charge budget $B$. A three-state permutation program shows that the free one-pass length bound already fails for two scans. We distinguish constructions, imported lower bounds, finite certificates and the scope of the instruction sets.
+\end{abstract}
+
+\section{What is paid for?}
+On the strip, square 0 is always occupied and counts against no budget. A play starts empty on the positive integers. Each tick places or removes a single penny. Placement at $j$ requires its predecessor. Removal with the predecessor present is free; otherwise charge one mark. At most $S$ pennies can be down, and at most $M$ marks spent. A \emph{reach} stops when square $N$ is occupied. A \emph{clean finish} requires precisely that square to be occupied. Thus reversal of an unmarked clean play clears its scratch, whereas reversing a paid removal need not give a legal placement. On a tree replace the predecessor by both children, with no requirements for a leaf.
+
+The classical simulation and uncomputation constructions of Bennett, the characterization of reachable configurations of Li, Tromp and Vitányi, the recurrence of Knill and the tree constructions of Chan and coauthors supply the background. The full development and certificate implementations are in \cite{thiele}. The strip and tree theorems below concern pebble schedules. They supply no general lower bound for programs allowed arbitrary elementary operations.
+
+\section{A price list with two finish conditions}
+Define a sorted row $c^1=(1)$. For $S\ge2$, the row $c^S$ is the sorted merge of the following two streams, each of length $2^{S-2}$:
+\[
+          c^{S-1}_i,\qquad c^S_i+c^{S-1}_i.
+\]
+Generate the row left to right. Copy the first 1. After using $j$ sums there are already at least $j+1$ emitted entries, so the next sum can be formed. Both fronts are nondecreasing. Thus the apparent self-reference specifies an algorithm. Let $\hat c$ raise the first entry of a row from 1 to 2. Form a multiset $P$ from $c^1,\ldots,c^S$ and $M$ copies of $\hat c^{S-1}$. The clean multiset $K$ uses just $c^S$ and those $M$ copies.
+
+The strip price theorem (Claims T17--T18 of \cite{thiele}) identifies the least ticks to reach $N$ with the sum of the $N$ smallest members of $P$, and the least ticks to finish clean with the corresponding sum in $K$. Insufficiently many entries means infeasibility. This uses the strip decomposition into clean checkpoints and paid rounds proved there. Given the decomposition, the passage to marginal costs is exact: splitting length among the blocks picks an initial segment of each nondecreasing price row. Any split therefore costs at least the sum of the globally cheapest entries. Sorting with ties broken by position within each row realizes that sum by valid initial segments.
+
+For example $c^2=(1,2)$ and $c^3=(1,2,2,4)$. The seven unmarked reach prices with three pennies are $1,1,1,2,2,2,4$. Reaching 6 takes nine ticks and reaching 7 takes thirteen. The difference compares two minima from empty starts. At $S\ge2$ the lengths and integer counts give
+\begin{align*}
+ N_{\rm reach}&=2^S-1+M2^{S-2},&
+ N_{\rm clean}&=2^{S-1}+M2^{S-2},\\
+ N_{\rm pace\ 2}&=S(S+1)/2+(S-1)M.
+\end{align*}
+The last expression counts all entries at most two. There are $S$ ones and $\binom S2+(S-1)M$ twos, giving the fastest placement/lift pace through that endpoint. For $S=1$ only square 1 can be reached. The clean and reach walls differ even though both final boards display the requested answer.
+
+\section{An instruction-set separation}
+Now use $S$ registers holding binary vectors. One tick toggles coordinate $j$ in any register, provided another register holds coordinate $j-1$ alone, with $j=1$ unconditionally enabled. A whole answer means that its singleton vector occurs. A paid register wipe is available only in the marked comparison. At zero marks the reach wall is $2^S-1$ for both representations. For $S\ge2$ and $M\ge1$ the mixing wall is $2^S-1+(M+1)2^{S-2}$. Thus the gain over pennies is one additional mark's reach at the same positive budget. These are the matched construction and lower bound of T29 and T33.
+
+At zero marks and five slots, the first clock separation is different:
+\begin{center}\begin{tabular}{lrrr}\toprule
+First whole answer & 29 & 30 & 31\\\midrule
+Singleton pennies &91&99&109\\
+Mixing registers &89&97&105\\\bottomrule
+\end{tabular}\end{center}
+All targets through 28 tie. Immediately before tick 89 the decisive register holds coordinates 29 and 15. A different register holds 14 alone, permitting cancellation of 15. A path establishes an upper bound only. For minimality the proof restricts to two bits per register by the reduction in Appendix I and checks lower-distance layers, with register permutations identified. The extracted checker accepts 96,836,498 rows through tick 104. The Coq statements separately verify attaining paths, including the last step to 105. The objective stops at the first whole answer with arbitrary contents elsewhere.
+
+\section{What a child computation hands to its parent}
+A complete binary tree of height $h$ has $N=2^{h+1}-1$ nodes, with height zero a leaf. At height four six pennies can reach the root without marks and seven can leave it alone. With seven pennies, clean the left height-four child of a height-five root. Use the remaining six to reach the right child. If a penny were still free at that instant one could place it on the parent, contradicting the unmarked eight-penny reach lower bound. Failure of this particular order alone would not exclude an interleaved play. T22 separately certifies minimum reach times of 241 ticks with seven pennies and one mark, and 190 ticks with eight pennies and zero marks.
+
+Let $\mu(h)$ be the least marks for a reach in $h+2$ pennies. The exact values from the marked tree argument in \cite{thiele} are
+\[
+\begin{array}{c|ccccc}
+h&1\text{--}4&5&6\text{--}35&36\text{--}66&67\text{--}133\\
+\mu(h)&0&1&h-5&h-4&h-3.
+\end{array}
+\]
+The two jumps skip 31 and 63. In the lower-bound proof a late child needs the full budget remaining after the early child leaves a penny. The projected stem and triangle impose additional exclusions at heights 36 and 67. For example the seven-slot root-visited triangle certificate has 97,675 rows at zero marks and 37,724 at one; every flagged row has at least two occupied circles. Each real occupied projected circle requires a real penny. This is an exclusion for a relaxation, useful in a lower bound. An attaining tree play requires a lift back to the actual tree or a separate construction. At height six the 923-tick clean foot uses eight pennies and three marks. Its use at the bottom of the right spine supplies the attaining plays at the second jump through height 133. The exact general tall-tree clock remains open.
+
+\section{Clean time at minimum unmarked space}
+Write $g(1)=0$ and $g(d)=g(d-1)+2^{g(d-1)+d-2}$ for $d\ge2$. Let $d(h)$ be the least $d$ with $h\le g(d)$. The optimal clean stock is $h+d(h)$ by the established space theorem. Count the Chan--Lauria--Nordstr\"om--Vinyals construction in that stock \cite{chan}. Put $k=g(d(h)-1)$ and $m=h-k$ for $h>0$. Its clean tick count satisfies
+\[
+ t(0)=1,\qquad t(h)=2\sum_{j=k}^{h-1}t(j)+2t(k)+s(m).
+\]
+Here $s(1)=1$ and $s(m)=2s(2^{a-1})+s(m-2^{a-1})$ for $2^{a-1}<m\le2^a$. The sum pays for preparing the left siblings on the right spine and undoing them; $2t(k)$ prepares and removes the bottom foot. The intervening $s(m)$ is the clean climb supported by their held roots. Recursively prepare the midpoint of the climb, prepare its far endpoint and undo the midpoint. This yields the stated recurrence and $s(m)\le3^{\lceil\log_2m\rceil}$. Its terms are nondecreasing, by induction within each dyadic interval and agreement at adjacent endpoints.
+
+This count yields a short quadratic bound. At a change of foot $m=1$ and $t(h)=4t(h-1)+1$. With the foot fixed and $m>1$, subtract three times the previous count to obtain
+\[
+ t(h)=3t(h-1)+s(m)-s(m-1).
+\]
+Consequently $t(h)\ge3^h$ by induction. Since $\lceil\log_2m\rceil\le m-1\le h-1$, one has $s(m)\le3^{h-1}\le t(h-1)$. In both cases $t(h)\le4t(h-1)+1$. The initial value is $1$ and $4(2^h-1)^2+1\le(2^{h+1}-1)^2$ for $h\ge1$. Hence $t(h)\le N^2$ for every height. This gives polynomial time in minimum clean space for the complete tree, the question posed by Komarath, Sarma and Sawlani \cite{kss}. Faster plays can exist in that stock.
+
+The recurrence gives $1,5,21,65,199,599,2397$ at heights zero through six. The foot remains at $k=5$ for $7\le h\le133$. At $h=16$, $t(h)=141618853$. Subsequent increments of $t(h)/3^h$ are at most $2187/3^h$ through 133 because $m\le128$. Summing this geometric tail gives $(141618853+2187/2)/43046721<3.29$. The earlier values satisfy the same $3.29$ factor directly. Thus throughout this range $t(h)<1.1(N+1)^{\log_2 3}$.
+
+\section{An input table with an intrinsic merge price}
+At position $i$ a deterministic program on $W\ge1$ states has two total maps. Its per-position price is $\log_2 k_i$, where $k_i$ is the largest preimage size under either map. Say it computes OR if the all-zero input has a finish different from that of every input containing a one. Let $A_i$ be the set of finishes after $i$ bits containing a one. The all-zero prefix finish $z_i$ lies outside $A_i$, since appending zeros preserves the correct distinction. Applying the 1-map to $A_{i-1}\cup\{z_{i-1}\}$ gives at least $(|A_{i-1}|+1)/k_i$ distinct members of $A_i$. The integer inequality $1-1/k\le\tfrac12\log_2k$ holds at 1 and 2 with equality, at 3 since $16<27$, and for $k\ge4$ since its right-hand side is at least one. Therefore
+\[
+ |A_i|\ge |A_{i-1}|+1-(W/2)\log_2 k_i .
+\]
+Sum over the positions and use $|A_n|\le W-1$. This gives $n\le W-1+(W/2)B$ for $B=\sum_i\log_2 k_i$. PARITY on two states instead uses identity and swap and pays zero. In this table model the bill is fixed by the maps, irrespective of which input is supplied.
+
+\input{../../monograph/repeated_passes.tex}
+
+\section{Reproducibility}
+The general repeated-scan reduction, the fibre count for the product update, its real-logarithm cost bound and the six permutation updates are checked in \texttt{ch22\_or\_stream.v}. In the repository, \texttt{python scripts/check\_ch22\_layers.py five} compiles the checker extracted from Coq and checks the five-register layers. Replacing \texttt{five} by \texttt{tree} checks the tree distance and pace certificates. The T18, T21, T22, T26, T29--T31 and T33 ledger entries identify the corresponding structural proofs, certificate generators, checkers and prior results. The time comparison between XOR and singleton registers does not provide an arbitrarily programmable RAM lower bound; the repeated-scan theorem still assumes a fixed scan order and prices the full transition tables.
+
+\begin{thebibliography}{9}
+\bibitem{thiele} D. Thiele, \emph{The Thiele Machine}, Chapters 16 and 22, Appendix I and mathematical specification. \href{https://github.com/sethirus/The-Thiele-Machine/tree/work/thesis}{Manuscript, proofs and finite certificates}.
+\bibitem{knill} E. Knill, An analysis of Bennett's pebble game (1995), \href{https://arxiv.org/abs/math/9508218}{math/9508218}.
+\bibitem{ltv} M. Li, J. Tromp and P. Vitányi, Reversible simulation of irreversible computation, \emph{Physica D} 120 (1998), 168--176.
+\bibitem{chan} S. M. Chan, M. Lauria, J. Nordstr\"om and M. Vinyals, Hardness of approximation in PSPACE and separation results for pebble games, FOCS (2015), 466--485, Lemma 5.5.
+\bibitem{kss} B. Komarath, J. Sarma and S. Sawlani, Pebbling meets coloring, \emph{J. Comput. Syst. Sci.} 91 (2018), 33--41.
+\end{thebibliography}
+\end{document}
