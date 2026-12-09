@@ -18943,3 +18943,288 @@ f76d12b56745570b0e2017d1be7cdb703cebb88b	564	3	Distinct move counts can lead to 
 80e1f3b299de26fbbb9415aef2f1af3e2ddfc8fb	567	5	The resulting expression has the same units of square number for every budget.	that ceiling per mark, so M marks give a ceiling of ( M + 1)2S − 1. Try three rows
 80e1f3b299de26fbbb9415aef2f1af3e2ddfc8fb	567	6	A stock of three gives fifteen while the known construction hits eleven.	and one mark: that says at most 15. Our play got to 11. What’s going on in those
 80e1f3b299de26fbbb9415aef2f1af3e2ddfc8fb	567	7	There are indeed four squares to investigate beyond eleven and through fifteen.	four squares in between?
+cf8ac0fe366bb3ee33293f8c9beab6b94c405872	567	6	I can see the gap between the achieved 11 and the preliminary ceiling of 15 and start listing the candidates.	and one mark: that says at most 15. Our play got to 11. Can any play get to 12, 13,
+cf8ac0fe366bb3ee33293f8c9beab6b94c405872	567	7	The question ends with 14 and 15, accounting for every still possible farther square.	14 or 15?
+cf8ac0fe366bb3ee33293f8c9beab6b94c405872	567	8	The returned button acts on a whole row; A and B will let me perform its move myself.	Let’s bring back the button that flips an entire row into another. Suppose A holds
+cf8ac0fe366bb3ee33293f8c9beab6b94c405872	567	9	I put 3 on A and two set bits on B before choosing either row.	3 and B holds 2 mixed with 4. On a scrap, list everything you can make by choosing
+cf8ac0fe366bb3ee33293f8c9beab6b94c405872	567	10	Choosing neither gives the blank word and choosing A gives one single bit.	which of those two rows to add. Choose neither: blank. Choose A: 3. Choose B: 2
+cf8ac0fe366bb3ee33293f8c9beab6b94c405872	567	11	I count four possible choices including both rows; the last has all three bits on.	mixed with 4. Choose both: 2, 3 and 4 mixed. Those four words are what I’ll call
+cf8ac0fe366bb3ee33293f8c9beab6b94c405872	567	12	The scrap lists the entire board, and flipping A into B changes which word B holds.	the board. Flip A into B and make the list again. The new B gives the mixture of all
+cf8ac0fe366bb3ee33293f8c9beab6b94c405872	567	13	Adding A a second time cancels its 3, giving back the old B as promised.	three, and adding the new B to A gets the old B back. Same four words. This is why
+cf8ac0fe366bb3ee33293f8c9beab6b94c405872	567	14	Leaving off names applies to this calculation with the button available.	we can leave the row names off the scrap once the whole-row button is allowed. A
+cf8ac0fe366bb3ee33293f8c9beab6b94c405872	567	15	I can test touched by finding one occurrence anywhere in the list.	square is touched if its bit occurs anywhere on the list. Its answer is whole if its bit
+cf8ac0fe366bb3ee33293f8c9beab6b94c405872	567	16	Whole asks for a word with just that bit; finding a 4 in the mixture hasn't finished the search.	occurs all by itself on the list. The board we just drew touches 4. Try finding 4 by
+cf8ac0fe366bb3ee33293f8c9beab6b94c405872	567	17	Both words that include 4 include 2 when I enumerate the list.	itself among the four choices. Every word containing 4 has 2 along with it.
+cf8ac0fe366bb3ee33293f8c9beab6b94c405872	567	18	Starting from any board makes this calculation applicable to the board just after a wipe.	We’ll use that scrap to work out how far the machine can get without a wipe,
+cf8ac0fe366bb3ee33293f8c9beab6b94c405872	567	19	The two lower limits on S and M travel with the proposed paid bound.	starting from any board. With wipes the eventual claim is that for S ≥ 2 and M ≥ 1
+cf8ac0fe366bb3ee33293f8c9beab6b94c405872	567	20	Substituting three and one gives seven plus four, eleven.	no whole answer gets past (2S − 1) + ( M + 1)2S−2 . For three rows and one mark
+cf8ac0fe366bb3ee33293f8c9beab6b94c405872	567	21	The sharper count would close the whole four-square gap; the reader knows what work the next rule does.	that would bring 15 all the way back to 11. First we need the register version of the
+cf8ac0fe366bb3ee33293f8c9beab6b94c405872	567	22	The penny count names the earlier calculation we're about to adapt.	penny count.
+cf8ac0fe366bb3ee33293f8c9beab6b94c405872	567	23	The clean scrap keeps the lower trial from destroying the original board.	Take a clean scrap for each shorter calculation. On it write the board and the
+cf8ac0fe366bb3ee33293f8c9beab6b94c405872	567	24	The allowance is total rows, so I count a row holding a word against it.	total allowance p, including the rows already holding words. The result we want is
+cf8ac0fe366bb3ee33293f8c9beab6b94c405872	567	25	Frozen part returns a list I can read in the same way as the input list.	called the frozen part. It’s a list of words too. With nothing but the blank word on
+cf8ac0fe366bb3ee33293f8c9beab6b94c405872	567	26	Blank alone supplies the base case before any counting instructions.	the board, nothing is frozen. Once you have a frozen part, here is how to read it:
+cf8ac0fe366bb3ee33293f8c9beab6b94c405872	567	27	The first bullet asks for the least number of generating rows rather than the length of the list.	• Count the fewest rows needed to make its words by adding rows. Call that count
+cf8ac0fe366bb3ee33293f8c9beab6b94c405872	567	28	One row gives both its word and blank; no row gives just blank.	q. If all you have is blank, q = 0. One nonblank word and blank need one row.
+cf8ac0fe366bb3ee33293f8c9beab6b94c405872	567	29	Subtracting the used rows leaves the spare count f.	The remaining f = p − q rows are free to work with.
+cf8ac0fe366bb3ee33293f8c9beab6b94c405872	567	30	I circle whole answers only after looking in the frozen list.	• Circle each whole answer in the frozen part; we’ll call it a frozen penny. Starting
+cf8ac0fe366bb3ee33293f8c9beab6b94c405872	567	31	The allowed starts for a climb are the input and each circled answer.	from the input or from any circled square, f spares can climb 2 f − 1 squares.
+cf8ac0fe366bb3ee33293f8c9beab6b94c405872	567	32	One more bit can be touched using its predecessor even when the climb stops.	They can also supply the predecessor needed to flip the very next bit into a
+cf8ac0fe366bb3ee33293f8c9beab6b94c405872	567	33	A destination has to be available; the underline counts one more position than the climb.	destination when one is available. Underline the first 2 f squares after each start.
+cf8ac0fe366bb3ee33293f8c9beab6b94c405872	567	34	Reading an underline as permission to seek a whole answer would oversell it.	Those are the free squares. An underline alone doesn’t promise a whole answer.
+cf8ac0fe366bb3ee33293f8c9beab6b94c405872	567	35	I can remember the first mixed 4 which explains why the underline extends that far.	Remember how 4 first appeared as part of a mixture.
+cf8ac0fe366bb3ee33293f8c9beab6b94c405872	567	36	The farthest climb is measured from the highest circled answer.	• Call the farthest end of a climb the reach. If the highest circle is on c, it is
+cf8ac0fe366bb3ee33293f8c9beab6b94c405872	567	37	Zero supplies the input when no circle exists; the mixture doesn't create an extra start.	c + 2 f − 1. Take c = 0 if there are no circles. A frozen mixture needn’t give us a
+cf8ac0fe366bb3ee33293f8c9beab6b94c405872	567	38	I must find a whole word on the list before using that location for a climb.	starting square. Check the list for a whole answer before drawing a circle.
+cf8ac0fe366bb3ee33293f8c9beab6b94c405872	567	39	The rule now asks me to find the last column with any set bit.	How do we find what freezes? For a nonblank board, look at its highest touched
+cf8ac0fe366bb3ee33293f8c9beab6b94c405872	567	40	The page turn follows “box”; on the facing page its name a completes the same instruction.	square, a. Make the shorter list of all the words on the board that have a zero in box
+cf8ac0fe366bb3ee33293f8c9beab6b94c405872	568	1	The left running head sits clear of the short continuation below it.	568   I Working out the strip, the tree and the registers
+cf8ac0fe366bb3ee33293f8c9beab6b94c405872	568	2	I keep words that already have a off and reduce the allowance by one for this test.	a. Give this list p − 1 places and work out its frozen part and reach. We’ve set aside
+cf8ac0fe366bb3ee33293f8c9beab6b94c405872	568	3	An on-word needs one reserved place; a second on-word is tested by adding it to the first.	one place for a word with bit a on. One is enough: adding any two words that both
+cf8ac0fe366bb3ee33293f8c9beab6b94c405872	568	4	Their two a bits cancel, putting their sum on the shorter list.	have that bit on gives a word on the shorter list. The two cases turn on whether that
+cf8ac0fe366bb3ee33293f8c9beab6b94c405872	568	5	The lower reach has a specific target, the neighbor on a−1.	lower reach gets to a − 1.
+cf8ac0fe366bb3ee33293f8c9beab6b94c405872	568	6	Reaching that neighbor lets me erase the a column from every word on the original scrap.	If it does, call a loose. Cross bit a out of every word on the original list, keep one
+cf8ac0fe366bb3ee33293f8c9beab6b94c405872	568	7	Repeated resulting words count once, and the allowance returns to p.	copy of each resulting word, and work out the frozen part of that board with all p
+cf8ac0fe366bb3ee33293f8c9beab6b94c405872	568	8	Falling short starts the pinned branch, in which I choose an a-on word.	places. If the test falls short, call a pinned. Choose one original word with bit a on.
+cf8ac0fe366bb3ee33293f8c9beab6b94c405872	568	9	I cross bits from this chosen word using the underlines of the lower test.	In that word, cross out all the bits underlined in the lower calculation. Keep what’s
+cf8ac0fe366bb3ee33293f8c9beab6b94c405872	568	10	Keeping all sums explains how to rebuild a list from the surviving word and the lower frozen words.	left, the lower frozen words, and every sum they can make. That’s the frozen part.
+cf8ac0fe366bb3ee33293f8c9beab6b94c405872	568	11	Either recursive call loses the highest touched position.	Both recursive questions go to a board whose highest touched square is smaller, so
+cf8ac0fe366bb3ee33293f8c9beab6b94c405872	568	12	The blank case lets the reader finish even if the nested tests initially look endless.	eventually the empty calculation gives an answer you can pass back up. We’ll prove
+cf8ac0fe366bb3ee33293f8c9beab6b94c405872	568	13	Independence of the choice of on-word is explicitly owed a proof below.	below that choosing a different word with bit a on gives the same frozen part.
+cf8ac0fe366bb3ee33293f8c9beab6b94c405872	568	14	Starting with separate pennies makes the lower list from the lower penny rows.	If you start with whole pennies in separate rows, the shorter list is made from the
+cf8ac0fe366bb3ee33293f8c9beab6b94c405872	568	15	I can reuse the penny support test because it has exactly the same lower board.	pennies below a. Its support test is just the old penny test. In the pinned case choose
+cf8ac0fe366bb3ee33293f8c9beab6b94c405872	568	16	Choosing the single-bit word ensures there is no extra mixture to clean in the pinned case.	the word with only bit a on. The lower reach fell short of a − 1, so the underlines
+cf8ac0fe366bb3ee33293f8c9beab6b94c405872	568	17	When the support fails the underlines cannot reach a itself; the penny survives.	stop short of a and you keep that penny intact. In the loose case crossing off a gives
+cf8ac0fe366bb3ee33293f8c9beab6b94c405872	568	18	Erasing a in the loose case hands the same smaller board back with full room.	the board of pennies below it with the full allowance. Starting from blank, the two
+cf8ac0fe366bb3ee33293f8c9beab6b94c405872	568	19	Agreement follows case by case down to blank.	written counts agree all the way up.
+cf8ac0fe366bb3ee33293f8c9beab6b94c405872	568	20	I can retrieve the two-row starting word immediately after the earlier wipe.	Try the moment just after the wipe in the ten-move picture. With two places
+cf8ac0fe366bb3ee33293f8c9beab6b94c405872	568	21	The highest bit is 4, although no register yet holds 4 alone.	in all, the only nonblank word is 2 mixed with 4. The highest bit is 4. How many
+cf8ac0fe366bb3ee33293f8c9beab6b94c405872	568	22	On the a-off slip I find only blank and give it one place.	words have that bit off? Just blank. With one place on the lower scrap its reach is
+cf8ac0fe366bb3ee33293f8c9beab6b94c405872	568	23	The underlines reach 2 but the missing predecessor is 3.	1; underline 1 and 2. That reach misses the support on 3, so 4 is pinned. Copy the
+cf8ac0fe366bb3ee33293f8c9beab6b94c405872	568	24	Crossing out 2 leaves 4 alone on the scrap.	mixed word and cross out its underlined bit, 2. You’ve kept 4 alone. One row is
+cf8ac0fe366bb3ee33293f8c9beab6b94c405872	568	25	One of two rows remains unused and a whole 4 gives it a start.	spoken for and you have one spare. Circle 4; a single spare can get you one square
+cf8ac0fe366bb3ee33293f8c9beab6b94c405872	568	26	A single step from 4 ends on the stated 5.	farther, to 5.
+cf8ac0fe366bb3ee33293f8c9beab6b94c405872	568	27	The prose acknowledges the apparent difference between the scrap result and the physical row.	It may feel odd to circle a 4 that was still mixed with 2 on the real strip. You can
+cf8ac0fe366bb3ee33293f8c9beab6b94c405872	568	28	I can actually place 1, use it to cancel 2, and erase 1 again.	check it. Put 1 in the spare, cancel 2 from the mixture, then take 1 off again. There
+cf8ac0fe366bb3ee33293f8c9beab6b94c405872	568	29	Finishing that little play leaves the whole 4 and frees the other row.	really is the whole 4 and there really is one spare. Compare that with a board whose
+cf8ac0fe366bb3ee33293f8c9beab6b94c405872	568	30	Replacing 2 by 3 leaves the lower blank test and its two underlines unchanged.	only nonblank word is 3 mixed with 4. Its lower test gives the very same underlines,
+cf8ac0fe366bb3ee33293f8c9beab6b94c405872	568	31	Neither 3 nor 4 is underlined, so both survive as one mixed word.	1 and 2. Neither bit in this word gets crossed out. You’re left with a frozen mixture,
+cf8ac0fe366bb3ee33293f8c9beab6b94c405872	568	32	With no whole start, one spare only reaches 1 from the input.	one spare, and no circle. Its calculated reach is just 1. The board touches 4 in both
+cf8ac0fe366bb3ee33293f8c9beab6b94c405872	568	33	The two examples isolate a difference in available moves even though both touch 4.	experiments, yet the moves available from the two mixtures are different.
+cf8ac0fe366bb3ee33293f8c9beab6b94c405872	568	34	The two trials appear together and use the same headings.	Keep a copy of the two trials side by side. The underlines on the heading come
+cf8ac0fe366bb3ee33293f8c9beab6b94c405872	568	35	A thumb on the first two numbered columns leaves the intended last two columns visible.	from the lower test in both. Cover those two columns with your thumb to read what
+cf8ac0fe366bb3ee33293f8c9beab6b94c405872	568	36	The last word above the table tells me what those remaining bits represent.	freezes.
+cf8ac0fe366bb3ee33293f8c9beab6b94c405872	568	37	Only the numerals 1 and 2 in the header are underlined; the four bit columns align.	1 2 3 4             After covering 1 and 2
+cf8ac0fe366bb3ee33293f8c9beab6b94c405872	568	38	In the first row I cover 0 and 1 and see 0 and 1, the lone 4 that reaches 5.	2 mixed with 4 0 1 0 1                  4 alone. Reach 5.
+cf8ac0fe366bb3ee33293f8c9beab6b94c405872	568	39	In the second I cover two zeros and see both final ones, matching the printed reach of 1.	3 mixed with 4 0 0 1 1                  3 and 4 mixed. Reach 1.
+cf8ac0fe366bb3ee33293f8c9beab6b94c405872	568	40	The paragraph starts by distinguishing needed properties from claims already demonstrated.	Here’s the debt we owe for using the calculation. A free query leaves the frozen
+cf8ac0fe366bb3ee33293f8c9beab6b94c405872	568	41	Whole answers and touched bits begin two different assertions that continue over the turn.	part unchanged. Every whole answer is within the reach. Every touched bit is either
+cf8ac0fe366bb3ee33293f8c9beab6b94c405872	569	1	The section heading at the top does not interrupt either trial's table.	I.4 What a machine can do that a penny can’t   569
+cf8ac0fe366bb3ee33293f8c9beab6b94c405872	569	2	A touched position can be frozen or free and the last free box can sit one beyond reach.	in the frozen part or on a free square, and the last free square lies at most one past
+cf8ac0fe366bb3ee33293f8c9beab6b94c405872	569	3	The reach is obtainable; the passage promises both a trip to the frozen part and the climb after it.	the reach. We can actually play down to the frozen part and from there reach the
+cf8ac0fe366bb3ee33293f8c9beab6b94c405872	569	4	The next question changes the allowance by one whole row.	calculated square. We’ll also need to know what happens if we give the board one
+cf8ac0fe366bb3ee33293f8c9beab6b94c405872	569	5	With that row I may start from the old frozen list.	extra row. At that larger allowance we can start the count from its former frozen
+cf8ac0fe366bb3ee33293f8c9beab6b94c405872	569	6	I get the same result as starting from the original board under the new allowance.	part and get the same result as starting from the board. Adding a word made only of
+cf8ac0fe366bb3ee33293f8c9beab6b94c405872	569	7	The permitted extra word may only contain previously free bits.	its old free bits along with the extra row gives the same new frozen part as supplying
+cf8ac0fe366bb3ee33293f8c9beab6b94c405872	569	8	The claim compares that option with supplying the row blank and points to the later proof.	the extra row blank. The end of this section proves these claims. For now watch
+cf8ac0fe366bb3ee33293f8c9beab6b94c405872	569	9	The count that follows may now cite those precise properties.	what they let us count.
+cf8ac0fe366bb3ee33293f8c9beab6b94c405872	569	10	Two blank rows give unmarked reach 3 until the wipe changes the board.	The two-row play starts blank with reach 3; free moves keep it there until the
+cf8ac0fe366bb3ee33293f8c9beab6b94c405872	569	11	The newly calculated reach of 5 accounts for a gain of two.	wipe. On the next board we just calculated reach 5. One mark has bought two
+cf8ac0fe366bb3ee33293f8c9beab6b94c405872	569	12	The earlier penny price for the same stock gained one square.	squares in a game where a penny mark bought one. We need to know which kind of
+cf8ac0fe366bb3ee33293f8c9beab6b94c405872	569	13	The question asks which board earned the extra square.	board got that extra room.
+cf8ac0fe366bb3ee33293f8c9beab6b94c405872	569	14	Blank and the whole 4 let me perform the first anchor test without guessing its input.	Look at its frozen part, blank and the whole answer 4. The highest frozen bit
+cf8ac0fe366bb3ee33293f8c9beab6b94c405872	569	15	Taking away that whole answer means looking at what remains without its bit.	occurs as a whole answer. Take that whole answer away and the lower frozen list is
+cf8ac0fe366bb3ee33293f8c9beab6b94c405872	569	16	The example's lower list is blank; the general definition keeps the same two checks.	already blank. More generally, call a board anchored when its highest frozen bit, c, is
+cf8ac0fe366bb3ee33293f8c9beab6b94c405872	569	17	A whole highest bit alone has not yet passed the second test.	whole in the frozen part and the following test succeeds. Take all the frozen words
+cf8ac0fe366bb3ee33293f8c9beab6b94c405872	569	18	I select the c-off frozen words and give them every row for the fresh count.	with bit c off. Give that lower list the full stock S for a fresh calculation. Nothing
+cf8ac0fe366bb3ee33293f8c9beab6b94c405872	569	19	A successful lower list washes out entirely; a lone penny automatically meets that test.	must remain frozen. We call c the anchor. In particular, a single frozen penny is an
+cf8ac0fe366bb3ee33293f8c9beab6b94c405872	569	20	The frozen 3 mixed with 4 already fails the test that the high bit be whole.	anchor. The frozen mixture of 3 and 4 fails the very first test.
+cf8ac0fe366bb3ee33293f8c9beab6b94c405872	569	21	The general first wipe has just one occupied row to examine.	The general first-mark construction has the same feature. Its one occupied row
+cf8ac0fe366bb3ee33293f8c9beab6b94c405872	569	22	I see its two bits at the two different powers of two.	holds 2S−1 mixed with 2S . In testing the high bit, the blank lower board with S − 1
+cf8ac0fe366bb3ee33293f8c9beab6b94c405872	569	23	The lower allowance reaches one short of the first power and underlines that power itself.	places reaches 2S−1 − 1 and underlines through 2S−1 . It falls short of the high bit’s
+cf8ac0fe366bb3ee33293f8c9beab6b94c405872	569	24	The predecessor of the higher bit lies beyond that range, leaving the high bit pinned.	support, 2S − 1, so we keep the high bit and cross out the low one. The anchor is
+cf8ac0fe366bb3ee33293f8c9beab6b94c405872	569	25	The high bit alone is the calculated anchor even before anyone cleans the physical word.	2S . The word on the scrap says what the machine can uncover, even at the moment
+cf8ac0fe366bb3ee33293f8c9beab6b94c405872	569	26	This last line resolves why the physical row can still show a mixture.	when its physical row is still mixed.
+cf8ac0fe366bb3ee33293f8c9beab6b94c405872	569	27	The author asks for three measured quantities alongside the mark count.	Make three columns beside the running count of marks. Here’s what we’ll have
+cf8ac0fe366bb3ee33293f8c9beab6b94c405872	569	28	Each number in the example table is a limit for a three-register machine.	to prove for three registers. Each entry is an upper limit. In the middle column a bit
+cf8ac0fe366bb3ee33293f8c9beab6b94c405872	569	29	Touching a bit in the middle numerical column doesn't say it was held alone.	can be there as part of a mixture.
+cf8ac0fe366bb3ee33293f8c9beab6b94c405872	569	30	All four table headers line up; the last one explicitly allows the anchor to be absent.	Marks spent Reach Highest bit touched Anchor, if there is one
+cf8ac0fe366bb3ee33293f8c9beab6b94c405872	569	31	Zero marks give reach 7, touched ceiling 8, and no frozen part.	0      7               8                no frozen part
+cf8ac0fe366bb3ee33293f8c9beab6b94c405872	569	32	One mark gives reach 11, touched ceiling 12, and anchor ceiling 8.	1     11              12                       8
+cf8ac0fe366bb3ee33293f8c9beab6b94c405872	569	33	Two marks give reach 13, touched ceiling 14, and anchor ceiling 10.	2     13              14                      10
+cf8ac0fe366bb3ee33293f8c9beab6b94c405872	569	34	The one-mark entry is tied to the physical word with bits 4 and 8.	Read the one-mark row against the play that made 4 mixed with 8. The 8 becomes
+cf8ac0fe366bb3ee33293f8c9beab6b94c405872	569	35	Starting from whole 8 with two spares gives 8 plus 3, matching 11.	the anchor. Two spares can climb three squares past it and hold 11 whole. It would
+cf8ac0fe366bb3ee33293f8c9beab6b94c405872	569	36	The table allows 12 to occur in a mixture without promising a whole 12.	take more than seeing bit 12 in a mixture to claim a visit to 12.
+cf8ac0fe366bb3ee33293f8c9beab6b94c405872	569	37	The general unit u agrees with the penny-strip count and requires S at least two.	For any stock S ≥ 2, put u = 2S−2 as on the penny strip. Let Bm be the
+cf8ac0fe366bb3ee33293f8c9beab6b94c405872	569	38	At zero marks the proposed reach is 4u minus one.	proposed reach limit after m marks. With no marks it’s B0 = 4u − 1. For m ≥ 1
+cf8ac0fe366bb3ee33293f8c9beab6b94c405872	569	39	At positive counts the new formula with u equal to two gives 11 and 13.	it’s Bm = (m + 5)u − 1. These give the reach column above when u = 2. The
+cf8ac0fe366bb3ee33293f8c9beab6b94c405872	569	40	The touch bound is one past reach; the anchor expression carries over the page.	touched-bit column is Bm + 1. An anchor after m ≥ 1 marks must lie at or below
+cf8ac0fe366bb3ee33293f8c9beab6b94c405872	570	1	The running head leaves the continued inequality at the top of the text column.	570   I Working out the strip, the tree and the registers
+cf8ac0fe366bb3ee33293f8c9beab6b94c405872	570	2	The anchor limit finishes with (m+3)u; I can check eight at one mark.	(m + 3)u. Why keep all three columns? A bit can have been touched before a wipe,
+cf8ac0fe366bb3ee33293f8c9beab6b94c405872	570	3	The same bit can serve as a starting penny after a wipe, explaining the third column.	become an anchor after it, and then supply fresh steps beyond it.
+cf8ac0fe366bb3ee33293f8c9beab6b94c405872	570	4	The induction begins from a blank board and a reach fixed solely by the stock.	We’ll check the limits move by move. The blank start has reach 2S − 1, touches
+cf8ac0fe366bb3ee33293f8c9beab6b94c405872	570	5	Nothing has yet been touched and no word has frozen.	nothing and freezes nothing. A free move preserves the frozen part, so it keeps
+cf8ac0fe366bb3ee33293f8c9beab6b94c405872	570	6	A free move cannot change the anchor or the calculated reach.	the reach and any anchor fixed. Every bit now touched is either in that unchanged
+cf8ac0fe366bb3ee33293f8c9beab6b94c405872	570	7	Newly touched bits remain subject to the separate free-square bound.	frozen part, or free and at most one square beyond the reach. The three limits still
+cf8ac0fe366bb3ee33293f8c9beab6b94c405872	570	8	All three columns therefore survive a free move.	hold.
+cf8ac0fe366bb3ee33293f8c9beab6b94c405872	570	9	The clock on m is set before the next mark is paid.	Now spend a mark. Let m be the number before spending it. A wipe can drop
+cf8ac0fe366bb3ee33293f8c9beab6b94c405872	570	10	Every sum of remaining rows was a sum I could already make.	words from the board. Any sum you can form from the surviving rows was available
+cf8ac0fe366bb3ee33293f8c9beab6b94c405872	570	11	I cannot introduce a bit at a wholly new location by dropping a row.	before the wipe, so the new board cannot touch a square the old board never
+cf8ac0fe366bb3ee33293f8c9beab6b94c405872	570	12	This applies to the positions of the newly frozen bits as well.	touched. Even the bits the new calculation freezes must have been touched before
+cf8ac0fe366bb3ee33293f8c9beab6b94c405872	570	13	Deleting bits and taking sums cannot create a previously untouched position.	the wipe: the count only keeps sums of words with some bits crossed out. Thus no
+cf8ac0fe366bb3ee33293f8c9beab6b94c405872	570	14	The date attached to the bound is the number of marks before the wipe.	new frozen bit lies past Bm + 1. Keep that date beside it. Free moves won’t change
+cf8ac0fe366bb3ee33293f8c9beab6b94c405872	570	15	Later free moves don't disturb that dated frozen list.	the frozen part before the next mark. On a board that has spent m ≥ 1 marks, its
+cf8ac0fe366bb3ee33293f8c9beab6b94c405872	570	16	The older m−1 subscript tells which touch ceiling bounds this board's frozen bits.	frozen bits still satisfy the older bound Bm−1 + 1.
+cf8ac0fe366bb3ee33293f8c9beab6b94c405872	570	17	I first test reach for the easy case with no frozen penny.	Check the new reach first. With no frozen penny there’s only the climb from the
+cf8ac0fe366bb3ee33293f8c9beab6b94c405872	570	18	The climb from the input works even when some frozen words occupy rows.	input, at most 2S − 1. If there’s a frozen penny but the frozen part needs at least
+cf8ac0fe366bb3ee33293f8c9beab6b94c405872	570	19	Using two rows leaves at most S−2 spares for a climb.	two rows, at most S − 2 spares are left. The highest such penny was touched on the
+cf8ac0fe366bb3ee33293f8c9beab6b94c405872	570	20	The old board's touch ceiling limits where the climbing penny could have been.	old board, so its square was at most Bm + 1. The spares buy at most u − 1 squares
+cf8ac0fe366bb3ee33293f8c9beab6b94c405872	570	21	Adding the maximum u−1 stretch gives the stated Bm+u.	beyond it. Together that’s at most Bm + u, within the next wall. You can check the
+cf8ac0fe366bb3ee33293f8c9beab6b94c405872	570	22	The very first step uses a different increment; the example table is on the facing page.	exceptional first increase on the table: from zero marks to one, the limit actually
+cf8ac0fe366bb3ee33293f8c9beab6b94c405872	570	23	The 2u increase is four squares with three rows, from 7 to 11.	grows by 2u.
+cf8ac0fe366bb3ee33293f8c9beab6b94c405872	570	24	The last case for reach leaves just one whole penny on c.	The remaining case is one frozen penny on c and nothing else frozen. Its reach
+cf8ac0fe366bb3ee33293f8c9beab6b94c405872	570	25	Its spare count gives a 2u−1 climb which I can subtract from the proposed ceiling.	is c + 2u − 1. Compare it with Bm+1 = (m + 6)u − 1. Subtract 2u − 1 from both
+cf8ac0fe366bb3ee33293f8c9beab6b94c405872	570	26	The subtraction leaves a bound on c alone, the anchor entry for the next mark count.	sides: the reach fits exactly when c ≤ (m + 4)u. That’s the anchor column for the
+cf8ac0fe366bb3ee33293f8c9beab6b94c405872	570	27	That entry must hold for all anchored boards to reuse it inductively.	new mark count. We have to prove that column for every anchored board so we can
+cf8ac0fe366bb3ee33293f8c9beab6b94c405872	570	28	The explanation accounts for the stronger induction even though the lone penny started the question.	use it again on the next move.
+cf8ac0fe366bb3ee33293f8c9beab6b94c405872	570	29	The first wipe's anchor lies somewhere the blank-start game could touch.	Suppose the new board is anchored at c. On the first wipe the old board touched
+cf8ac0fe366bb3ee33293f8c9beab6b94c405872	570	30	B0+1 gives the needed 4u ceiling at the first mark.	nothing beyond B0 + 1 = 4u. That’s the anchor bound we need when m = 0.
+cf8ac0fe366bb3ee33293f8c9beab6b94c405872	570	31	For later marks a c no greater than 5u already fits at m=1 and beyond.	On every later wipe, m ≥ 1. If c ≤ 5u the desired c ≤ (m + 4)u already follows.
+cf8ac0fe366bb3ee33293f8c9beab6b94c405872	570	32	An old frozen bit at or above c supplies a second easy way to bound it.	Another way to finish is to find an old frozen bit at or above c. Its date gives
+cf8ac0fe366bb3ee33293f8c9beab6b94c405872	570	33	The older date gives 4u in the first case and (m+4)u in the rest.	c ≤ Bm−1 + 1. For m = 1 the right side is 4u; for m ≥ 2 it’s (m + 4)u.
+cf8ac0fe366bb3ee33293f8c9beab6b94c405872	570	34	I am left with two strict conditions on c before the harder proof starts.	That leaves an anchor c beyond 5u and beyond every bit frozen on the old board.
+cf8ac0fe366bb3ee33293f8c9beab6b94c405872	570	35	Being touched yet above all old frozen bits makes c free on the old board.	The old board touched c, so c had to be one of its free squares. We’ll prove two
+cf8ac0fe366bb3ee33293f8c9beab6b94c405872	570	36	The first thing to establish is an old anchor a.	things in just this remaining case. The old board had an anchor of its own, at some a.
+cf8ac0fe366bb3ee33293f8c9beab6b94c405872	570	37	The second thing is its maximal separation from c; adding u to the old bound closes the count.	And c is at most a + u. Then the old anchor limit a ≤ (m + 3)u gives c ≤ (m + 4)u,
+cf8ac0fe366bb3ee33293f8c9beab6b94c405872	570	38	The proof still owes both facts, which the next worked wipe lets me look for.	which is just what we need. Let’s see why each of those two things must happen.
+cf8ac0fe366bb3ee33293f8c9beab6b94c405872	570	39	The author supplies three rows and fixes the board before inviting a comparison.	Keep one actual wipe beside the general argument. With three rows, start from
+cf8ac0fe366bb3ee33293f8c9beab6b94c405872	570	40	The target old board is the three whole answers 10, 12 and 13.	the whole answers 10, 12 and 13. You can get that position for two marks: from 8,
+cf8ac0fe366bb3ee33293f8c9beab6b94c405872	570	41	Starting from 8, 10, 11 I can play all four named moves and get that board before the next wipe.	10 and 11, wipe 8, put on 12, take off 11 beside 10, then put on 13. Now spend the
+cf8ac0fe366bb3ee33293f8c9beab6b94c405872	571	1	The appendix section header leaves the wipe at the page turn easy to pick up again.	I.4 What a machine can do that a penny can’t   571
+cf8ac0fe366bb3ee33293f8c9beab6b94c405872	571	2	Wiping 10 leaves 12 and 13; the claim of looseness here still refers to the old scrap.	third mark to wipe 10. You have 12 and 13. On the old scrap, 13 is loose beside 12,
+cf8ac0fe366bb3ee33293f8c9beab6b94c405872	571	3	On the old board two available places beyond 10 can reach the neighbor 11, which explains how 12 was loose.	and 12 is loose because 10 with two places reaches 11. That leaves 10 pinned. On
+cf8ac0fe366bb3ee33293f8c9beab6b94c405872	571	4	On the new board 13 still has its support at 12; the old support for 12 is gone.	the new scrap 13 is still loose, but 12 is pinned on its own. The anchor went from
+cf8ac0fe366bb3ee33293f8c9beab6b94c405872	571	5	The two actual anchors differ by two, exactly the u for three rows.	10 to 12. Here u = 2, so the anchor took a whole mark’s stretch in one go. What
+cf8ac0fe366bb3ee33293f8c9beab6b94c405872	571	6	The question about a three-square jump gives the upcoming inequality an actual losing candidate.	keeps it from taking three squares instead?
+cf8ac0fe366bb3ee33293f8c9beab6b94c405872	571	7	The proof begins on the new board and deals with columns above the new anchor first.	For the proof, start on the new board. Clear the bits above c from every word,
+cf8ac0fe366bb3ee33293f8c9beab6b94c405872	571	8	Those high columns were loose during this very calculation, so clearing them is legitimate.	as the calculation itself does when it finds those high squares loose. Now do two
+cf8ac0fe366bb3ee33293f8c9beab6b94c405872	571	9	The next two operations share an input, which makes the two bullet points worth keeping separate.	different things with the words that remain.
+cf8ac0fe366bb3ee33293f8c9beab6b94c405872	571	10	I select words with an existing zero at c for the lower slip.	• On one slip write down only words that already have bit c off. Call this the lower
+cf8ac0fe366bb3ee33293f8c9beab6b94c405872	571	11	The allowance S−1 matches the calculation that first tested the high bit.	list. With S − 1 places its frozen words are exactly the lower frozen words in
+cf8ac0fe366bb3ee33293f8c9beab6b94c405872	571	12	Reading the lower frozen words again with full room is the definition's washout test.	the anchor test. Those wash out with S places: at that allowance nothing stays
+cf8ac0fe366bb3ee33293f8c9beab6b94c405872	571	13	Restoring the extra row gives the same result when starting a step earlier from the original lower list.	frozen. Giving the same extra place to the lower list itself gives the same answer,
+cf8ac0fe366bb3ee33293f8c9beab6b94c405872	571	14	Thus the lower slip, not just its frozen words, can wash out.	so it too washes out with S.
+cf8ac0fe366bb3ee33293f8c9beab6b94c405872	571	15	On slip two I act on every word whether it began with c on or off.	• On another slip take every word, clear bit c, and keep the results. This list includes
+cf8ac0fe366bb3ee33293f8c9beab6b94c405872	571	16	I may gain one independent word because the first slip is already included.	the first and may give you one more independent word. For example, the list
+cf8ac0fe366bb3ee33293f8c9beab6b94c405872	571	17	Selecting from blank and 2-mixed-with-4 under the 4-off condition keeps only blank.	made from 2 mixed with 4 has only blank when you select words with 4 off. If
+cf8ac0fe366bb3ee33293f8c9beab6b94c405872	571	18	Clearing 4 leaves blank and 2, an observable difference a reader can reproduce.	you clear 4 instead, you also get 2.
+cf8ac0fe366bb3ee33293f8c9beab6b94c405872	571	19	The new paragraph applies to any fully washable list under this allowance.	Here’s what we know about any list that washes out with S places. All its touched
+cf8ac0fe366bb3ee33293f8c9beab6b94c405872	571	20	With no frozen word all free squares are in the input's interval through 4u.	bits must be free, so they lie among the first 2S = 4u squares. There’s a second, less
+cf8ac0fe366bb3ee33293f8c9beab6b94c405872	571	21	The circle around the lowest touched square above 2u sets up a gap claim.	obvious restriction. Suppose it touches a square above 2u. Mark the lowest such
+cf8ac0fe366bb3ee33293f8c9beab6b94c405872	571	22	Higher squares have already been discarded and s itself cannot be pinned if the whole list washes out.	square, s. Ignore the bits above it: the calculation dropped them as loose and must
+cf8ac0fe366bb3ee33293f8c9beab6b94c405872	571	23	Lower bits are at most 2u by how s was chosen.	drop s too. Below s every bit is at or below 2u. With S − 1 places such a list can
+cf8ac0fe366bb3ee33293f8c9beab6b94c405872	571	24	With no climbing penny S−1 places reach only 2u−1 from the input.	reach at most 3u − 1. Without a frozen penny it reaches at most 2u − 1. With a
+cf8ac0fe366bb3ee33293f8c9beab6b94c405872	571	25	With a climbing penny one row is occupied, leaving the u−1 stretch.	frozen penny it has at most S − 2 spares to climb at most u − 1 past a square at or
+cf8ac0fe366bb3ee33293f8c9beab6b94c405872	571	26	The predecessor needed for loose s is s−1, producing the upper bound 3u.	below 2u. Since s is loose, the lower list must reach s − 1. So s ≤ 3u. Try three
+cf8ac0fe366bb3ee33293f8c9beab6b94c405872	571	27	With three places the instruction now asks me to scan rightward across a fixed board from 4.	places. Find the first touched box to the right of 4 on a list that washes out. If there
+cf8ac0fe366bb3ee33293f8c9beab6b94c405872	571	28	If the scan finds anything, either 5 or 6 must occur first; it doesn't imply a sequence in time.	is one, it has to be 5 or 6.
+cf8ac0fe366bb3ee33293f8c9beab6b94c405872	571	29	The italic lead asks me to find the old anchor and restates why c needs explaining.	Find the old anchor. Remember that c was free on the old board and beyond 5u.
+cf8ac0fe366bb3ee33293f8c9beab6b94c405872	571	30	A c beyond 5u is beyond the input's longest possible free interval.	The free interval from the input ends no later than 4u. There has to be an old frozen
+cf8ac0fe366bb3ee33293f8c9beab6b94c405872	571	31	I take the highest frozen penny as a and count the rows still free as f.	penny. Take the highest, on a, and let f be the old spare count. No free interval
+cf8ac0fe366bb3ee33293f8c9beab6b94c405872	571	32	Because c is free, it cannot exceed the largest interval end; the interval after a covers the gap.	goes beyond a + 2 f . All the squares from a + 1 through c are therefore free. No old
+cf8ac0fe366bb3ee33293f8c9beab6b94c405872	571	33	Those intermediate free positions contain no old frozen bit.	frozen bit can be in that interval, and by the case we’re considering none is at c or
+cf8ac0fe366bb3ee33293f8c9beab6b94c405872	571	34	The hypothesis covers the remaining positions beyond c, so the highest old frozen bit is whole.	beyond. So a is the highest frozen bit and it’s whole. That’s the first test for an old
+cf8ac0fe366bb3ee33293f8c9beab6b94c405872	571	35	With one frozen row, the lone whole a has no lower frozen word to test.	anchor. If the frozen part needs only one row, there’s just the penny on a and the
+cf8ac0fe366bb3ee33293f8c9beab6b94c405872	571	36	The second anchor condition passes immediately in that case.	second test passes too.
+cf8ac0fe366bb3ee33293f8c9beab6b94c405872	571	37	Two used rows cut the free stretch to u at most and put a strictly above 4u.	Suppose it needs at least two rows. Then 2 f ≤ u and a ≥ c − u > 4u. We need
+cf8ac0fe366bb3ee33293f8c9beab6b94c405872	571	38	The remaining obligation is to wash the lower old frozen words with full room.	to show that the frozen words below a wash out with all S places. For that, go back
+cf8ac0fe366bb3ee33293f8c9beab6b94c405872	571	39	We already established this for the first new slip and now need it for the second.	to our two slips from the new board. The first washes out. Why should the second
+cf8ac0fe366bb3ee33293f8c9beab6b94c405872	571	40	The question at the foot of the page names the exact missing step overleaf.	wash out too?
+cf8ac0fe366bb3ee33293f8c9beab6b94c405872	572	1	The appendix header leaves the choice of w clear at the top.	572   I Working out the strip, the tree and the registers
+cf8ac0fe366bb3ee33293f8c9beab6b94c405872	572	2	I choose an actual c-on word only after clearing positions beyond c.	Choose any word with bit c on, after clearing the bits above c. Call it w. Cover the
+cf8ac0fe366bb3ee33293f8c9beab6b94c405872	572	3	Covering its lower free squares repeats the trial with the mixed 2 and 4.	lower test’s free squares in w, as we did with 2 mixed with 4. The result, together
+cf8ac0fe366bb3ee33293f8c9beab6b94c405872	572	4	A whole c in the frozen list means some sum makes it on its own.	with lower frozen words, can supply the whole answer c because c is a frozen penny.
+cf8ac0fe366bb3ee33293f8c9beab6b94c405872	572	5	All other uncovered bits must therefore be cancellable by a lower frozen word.	In particular there is a lower frozen word that cancels all the other visible bits of the
+cf8ac0fe366bb3ee33293f8c9beab6b94c405872	572	6	Blank is a valid cancelling word if those bits were absent.	covered w; it can be blank. The lower frozen part is the lower list with those same
+cf8ac0fe366bb3ee33293f8c9beab6b94c405872	572	7	The identity about clearing free bits is marked for proof; it supplies an original word on slip one.	free bits cleared, a property proved below. Pick a word on the first slip that gives
+cf8ac0fe366bb3ee33293f8c9beab6b94c405872	572	8	I add that word to w and then explicitly turn c off.	this lower frozen word under the cover. Add it to w and switch off bit c. Under the
+cf8ac0fe366bb3ee33293f8c9beab6b94c405872	572	9	A blank visible result means only bits under the cover might survive.	cover, nothing is left. Uncover the boxes: the only bits that could remain belong to
+cf8ac0fe366bb3ee33293f8c9beab6b94c405872	572	10	The last line names the covered positions as the lower free squares.	the lower free squares.
+cf8ac0fe366bb3ee33293f8c9beab6b94c405872	572	11	The extra word need only use those squares, even if the original c-on word also used others.	That’s all the extra word on our second slip can add to the first: one word
+cf8ac0fe366bb3ee33293f8c9beab6b94c405872	572	12	Other c-on choices differ from w by a lower-list word.	supported on lower free squares. Indeed every word with c on differs from w by a
+cf8ac0fe366bb3ee33293f8c9beab6b94c405872	572	13	Canceling two ones at c explains why that difference is on the first slip.	word on the first slip, since adding two set bits at c cancels them. With one extra
+cf8ac0fe366bb3ee33293f8c9beab6b94c405872	572	14	The extra-place property applies because the added word has only former free bits.	place, adding a word made entirely of the former free bits leaves the frozen part
+cf8ac0fe366bb3ee33293f8c9beab6b94c405872	572	15	Both slips therefore wash out at full room and obey the same touch bound.	unchanged. So the second slip, like the first, washes out with S places. It touches
+cf8ac0fe366bb3ee33293f8c9beab6b94c405872	572	16	The strict inequality a>4u matters because slip two must have a off.	nothing beyond 4u, and in this case a lies farther out.
+cf8ac0fe366bb3ee33293f8c9beab6b94c405872	572	17	Now I take the old board and clear above a, a different cutoff from the earlier c.	Now clear the bits above a from every word on the old board. All those squares
+cf8ac0fe366bb3ee33293f8c9beab6b94c405872	572	18	The cleared positions were loose, so whole a survives to be tested.	had dropped out as loose, so a is still pinned and whole in the old frozen part. What
+cf8ac0fe366bb3ee33293f8c9beab6b94c405872	572	19	The proposed inclusion concerns the old list after clearing, rather than raw physical rows.	have we got below it? The old list contains the whole second slip: the new board
+cf8ac0fe366bb3ee33293f8c9beab6b94c405872	572	20	The new list came from losing a row; slip two has already lost all positions at or above a.	came from dropping a row and the words on that slip touch nothing as far out as
+cf8ac0fe366bb3ee33293f8c9beab6b94c405872	572	21	Applying the same clearing to both lists lets me check this inclusion by hand.	a. To see this directly, apply the same clearing above a to old and new; on the new
+cf8ac0fe366bb3ee33293f8c9beab6b94c405872	572	22	On the new side it erases c along with the other higher positions.	board this also removes c, and the other positions above a on its second slip were
+cf8ac0fe366bb3ee33293f8c9beab6b94c405872	572	23	The second slip's higher positions were already zero, so none of its words vanish from this comparison.	already zero. The old list needs at most one independent word more, since the only
+cf8ac0fe366bb3ee33293f8c9beab6b94c405872	572	24	Even before this projection the deleted row supplied at most one independent word.	lost row could have contributed at most one even before clearing any bits. It must
+cf8ac0fe366bb3ee33293f8c9beab6b94c405872	572	25	The old list touches a and the second slip cannot, proving an additional word is needed.	have that extra word, because it touches a and the second slip doesn’t. Every word
+cf8ac0fe366bb3ee33293f8c9beab6b94c405872	572	26	Using that one word flips a on because every slip-two word has a off.	using the extra word has bit a on. The words with bit a off are therefore exactly the
+cf8ac0fe366bb3ee33293f8c9beab6b94c405872	572	27	This identifies the lower old list exactly and restores the allowance under which it was first tested.	second slip. The old count read that slip with S − 1 places for its lower frozen part.
+cf8ac0fe366bb3ee33293f8c9beab6b94c405872	572	28	Giving one row back relates the lower frozen result to slip two with S places.	Give the lower frozen part back the last place and it washes out, just as the second
+cf8ac0fe366bb3ee33293f8c9beab6b94c405872	572	29	Its washout proves the second old-anchor condition.	slip does with S. That passes the second anchor test.
+cf8ac0fe366bb3ee33293f8c9beab6b94c405872	572	30	The italic lead switches from existence of an anchor to the size of its step.	Measure the anchor’s step. If the old frozen part needs two or more rows we’ve
+cf8ac0fe366bb3ee33293f8c9beab6b94c405872	572	31	Two or more frozen rows already gave the u bound, leaving a single occupied row to consider.	already shown c ≤ a + u. We have one case left: the old frozen part consists of the
+cf8ac0fe366bb3ee33293f8c9beab6b94c405872	572	32	I mark the 2u free positions after the input and again after the lone a.	penny on a alone. Its free squares are the first 2u after the input and the first 2u
+cf8ac0fe366bb3ee33293f8c9beab6b94c405872	572	33	Every old touched position belongs to those intervals or to the penny itself.	after a. These intervals and a cover every old touched bit. Since c > 5u is in the
+cf8ac0fe366bb3ee33293f8c9beab6b94c405872	572	34	Putting c in the second interval forces a above 3u.	upper interval, a ≥ c − 2u > 3u.
+cf8ac0fe366bb3ee33293f8c9beab6b94c405872	572	35	The first slip's old origin restricts its possible touched positions.	Look at the first new slip again. Each of its touched bits was on the old board,
+cf8ac0fe366bb3ee33293f8c9beab6b94c405872	572	36	The only two ranges are low through 2u or high from a above 3u.	hence either at or below 2u, or at or above a > 3u. This slip washes out. If it
+cf8ac0fe366bb3ee33293f8c9beab6b94c405872	572	37	The previous spatial gap result would put the first high position no later than 3u.	touched anything above 2u, its first such square would have to be at most 3u by the
+cf8ac0fe366bb3ee33293f8c9beab6b94c405872	572	38	There is no allowable position in that intervening range, so every first-slip word is low.	test we just proved. There’s no such square here. All of it lies at or below 2u. With
+cf8ac0fe366bb3ee33293f8c9beab6b94c405872	572	39	Its reach allowance repeats the bound used in testing s.	at most S − 1 places it can reach at most 3u − 1, by the same spare count used for
+cf8ac0fe366bb3ee33293f8c9beab6b94c405872	572	40	The free squares can extend just one past reach, stopping at 3u.	s. Its free squares end by 3u. Even w, the new word with bit c on, has no other bit
+cf8ac0fe366bb3ee33293f8c9beab6b94c405872	572	41	Turning c off in w exposes only a low word plus the free-position contribution continued overleaf.	above 3u: after switching off c, we just wrote it as a word on the first slip plus a
+cf8ac0fe366bb3ee33293f8c9beab6b94c405872	573	1	The same section header identifies the continuation of that decomposition.	I.4 What a machine can do that a penny can’t   573
+cf8ac0fe366bb3ee33293f8c9beab6b94c405872	573	2	The extra contribution lives on lower free positions; neither part can account for a.	word supported on its lower free squares. Thus neither w nor any word on that slip
+cf8ac0fe366bb3ee33293f8c9beab6b94c405872	573	3	The word carrying the old a has still to be found.	accounts for the old bit at a.
+cf8ac0fe366bb3ee33293f8c9beab6b94c405872	573	4	I first clear above c on the old board before taking its c-off words.	Which word does? Clear everything above c on the old board and take the words
+cf8ac0fe366bb3ee33293f8c9beab6b94c405872	573	5	That old lower list contains slip one, because a wipe could only remove words.	with c off. Call this the old lower list. It contains the first slip and needs at most
+cf8ac0fe366bb3ee33293f8c9beab6b94c405872	573	6	The difference in how many independent rows they need survives the clearing as an upper bound of one.	one further independent word. To count places, the old board after clearing has at
+cf8ac0fe366bb3ee33293f8c9beab6b94c405872	573	7	This compares old and new after both underwent the same clearing.	most one independent word more than the new board after clearing. Both contain
+cf8ac0fe366bb3ee33293f8c9beab6b94c405872	573	8	Selecting only c-off words costs one independent word on each side because both have c-on words.	words with c on; selecting the words with c off costs each exactly one independent
+cf8ac0fe366bb3ee33293f8c9beab6b94c405872	573	9	Since c used to be loose its support test on the old lower list reached the neighbor.	word. Now c was loose on the old board, so this old lower list reaches c − 1 with
+cf8ac0fe366bb3ee33293f8c9beab6b94c405872	573	10	The first slip can't do that, so the possible extra word is really needed and gets the name y.	S − 1 places. The first slip alone falls short. There must be one more word; call it y.
+cf8ac0fe366bb3ee33293f8c9beab6b94c405872	573	11	The c-on representative w completes a generating list for the cleared old board.	Together, the first slip, y and w generate the old board after clearing above c. The
+cf8ac0fe366bb3ee33293f8c9beab6b94c405872	573	12	Of all those generators only y could account for its touched a.	old frozen penny on a ensures that board touches a. Only y can carry it.
+cf8ac0fe366bb3ee33293f8c9beab6b94c405872	573	13	The maximum bit t of the old lower list is at least a since y carries a.	Read that old lower list with S − 1 places. Its highest bit, say t, lies at or beyond
+cf8ac0fe366bb3ee33293f8c9beab6b94c405872	573	14	No first-slip sum can create t on its own, since all its bits lie below a.	a > 3u. Only y and sums of it with words on the first slip can carry t. The support
+cf8ac0fe366bb3ee33293f8c9beab6b94c405872	573	15	Testing t therefore selects exactly the first slip and reserves one more place.	test for t therefore gets exactly the first slip with S − 2 places, enough because the
+cf8ac0fe366bb3ee33293f8c9beab6b94c405872	573	16	With the two places for w and y reserved, the first slip is too short to reach t−1.	old board had to accommodate w and y too. It misses t − 1. The count must pin
+cf8ac0fe366bb3ee33293f8c9beab6b94c405872	573	17	A pinned high bit could still be part of a mixture, so I have to test that case.	t. Could it pin just a mixture? Then there would be no new frozen penny to climb
+cf8ac0fe366bb3ee33293f8c9beab6b94c405872	573	18	If mixed it would consume a row and provide no higher whole starting point for a climb.	from, and after reserving the row for that mixture the reach would still be the first
+cf8ac0fe366bb3ee33293f8c9beab6b94c405872	573	19	That would miss c−1 in contradiction to looseness, proving t is whole in the frozen list.	slip’s at S − 2 places, too short for c − 1. So t is a frozen penny. Turn to the word y
+cf8ac0fe366bb3ee33293f8c9beab6b94c405872	573	20	Free-square cleaning crosses only positions up to 3u.	in which it was found. Bits cleared by the lower free squares are at most 3u, and bits
+cf8ac0fe366bb3ee33293f8c9beab6b94c405872	573	21	Canceling with lower frozen words affects only positions up to 2u.	canceled by a lower frozen word are at most 2u. Every bit above 3u in y therefore
+cf8ac0fe366bb3ee33293f8c9beab6b94c405872	573	22	The cleaned penny can have just one high bit, and the old high bit a survives.	survives that cleaning. The result has only t above 3u, yet we know y has a there.
+cf8ac0fe366bb3ee33293f8c9beab6b94c405872	573	23	That identifies t with a, rather than merely locating it above or at a.	They are the same square.
+cf8ac0fe366bb3ee33293f8c9beab6b94c405872	573	24	The old lower list now has a known starting penny and at most S−2 spares.	With that penny on a and at most S − 2 spares, the old lower list reaches at
+cf8ac0fe366bb3ee33293f8c9beab6b94c405872	573	25	That caps its reach at a+u−1 while the previous support test required c−1.	most a + u − 1. It had to reach c − 1 to make c loose. Put the two side by side:
+cf8ac0fe366bb3ee33293f8c9beab6b94c405872	573	26	The subtraction gives c≤a+u and matches 10 to 12 at three rows.	c − 1 ≤ a + u − 1, so c ≤ a + u. In our example, 12 is exactly 10 plus 2. This last
+cf8ac0fe366bb3ee33293f8c9beab6b94c405872	573	27	The example now realizes the largest allowed step even from a lone anchor.	count is what stops even a lone old anchor from handing the new one a bigger jump.
+cf8ac0fe366bb3ee33293f8c9beab6b94c405872	573	28	The conclusion states the remaining dependence on properties of the frozen calculation.	That completes the mark-by-mark bound, using the properties of the frozen part
+cf8ac0fe366bb3ee33293f8c9beab6b94c405872	573	29	The achieving construction provides the other half of the exact reach result.	that we’ll prove next. The construction already visits its last square. To get the
+cf8ac0fe366bb3ee33293f8c9beab6b94c405872	573	30	For a particular answer I take the earliest budget whose ceiling includes it.	fewest marks for a nearer answer, take the first mark budget whose wall reaches it.
+cf8ac0fe366bb3ee33293f8c9beab6b94c405872	573	31	The issue is whether a play heading for the last square could skip the intervening whole answer.	Why can’t the construction skip that answer? To introduce bit k for k > 1 for the
+cf8ac0fe366bb3ee33293f8c9beab6b94c405872	573	32	Introducing a new label for the first time requires its predecessor whole.	first time, it needed the whole answer k − 1. Follow those first appearances back to
+cf8ac0fe366bb3ee33293f8c9beab6b94c405872	573	33	Following predecessors gives a legal stopping place at any desired smaller whole answer.	the input. You can stop at whichever whole answer you asked for. This gives the
+cf8ac0fe366bb3ee33293f8c9beab6b94c405872	573	34	The extra button was available for the upper bound.	exact cost both with and without the whole-row button: the upper bound allowed it
+cf8ac0fe366bb3ee33293f8c9beab6b94c405872	573	35	It was unnecessary for attainment, so the minimum applies with either rule set.	and the construction never used it. We’re counting whole answer labels here. The
+cf8ac0fe366bb3ee33293f8c9beab6b94c405872	573	36	Equal values of different labels would defeat an inference that the particular answer was computed.	chance that two actual words happen to be equal was the reason we gave the labels
+cf8ac0fe366bb3ee33293f8c9beab6b94c405872	573	37	The separate boxes implement that distinction between labels.	separate boxes.
+cf8ac0fe366bb3ee33293f8c9beab6b94c405872	573	38	The paragraph moves from the proof to finite games actually checked.	I also checked the count with small games we could play to the end. With three
+cf8ac0fe366bb3ee33293f8c9beab6b94c405872	573	39	Seven is the farthest whole answer for three rows with no marks.	rows and no marks, the farthest whole answer was 7. With one, two, three and four
+cf8ac0fe366bb3ee33293f8c9beab6b94c405872	573	40	At one through four marks the four whole-answer maxima are given in matching order.	marks it was 11, 13, 15 and 17. Their farthest anchors at those positive budgets are
+cf8ac0fe366bb3ee33293f8c9beab6b94c405872	573	41	The four anchor maxima are a different series; the two-row exhaustive test ends at six marks.	8, 10, 12 and 14. The two-row search went through six marks. I tried the anchor
+cf8ac0fe366bb3ee33293f8c9beab6b94c405872	574	1	The running head leaves the continuation of the small checks above the next proof.	574   I Working out the strip, the tree and the registers
+cf8ac0fe366bb3ee33293f8c9beab6b94c405872	574	2	The generated trials were made at three named stocks in ascending order.	argument on generated wipes as well. With three, four and five rows, respectively,
+cf8ac0fe366bb3ee33293f8c9beab6b94c405872	574	3	The three comma-separated counts are qualifying wipes, with a threshold above 5u.	111,409, 72,535 and 79,042 of the tested wipes left an anchor beyond both 5u and
+cf8ac0fe366bb3ee33293f8c9beab6b94c405872	574	4	Each wipe also cleared the old frozen-bit threshold; the failures sought are stated explicitly.	every old frozen bit. None produced an unanchored old board or an anchor moving
+cf8ac0fe366bb3ee33293f8c9beab6b94c405872	574	5	The bound covers every allowed wipe whereas the trials cover only their qualifying examples.	too far. The proof has to cover every allowed wipe; these counts tell you which
+cf8ac0fe366bb3ee33293f8c9beab6b94c405872	574	6	The last line closes the numerical comparison before the next proof begins.	comparisons the checks actually made.

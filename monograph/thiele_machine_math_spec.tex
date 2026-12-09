@@ -4192,6 +4192,15 @@ $\varphi_p(X)$ for $\dim P$, $p-\dim P$, $A(P)$, $R_p(P)$ and $\varphi_p(P)$ wit
 number $\varphi_p(X)$ is the \emph{reach} of $X$ and $R_p(X)$ is its set of \emph{free squares}.
 \end{definition}
 
+For example, with $p=2$ compare $X=\langle e_2+e_4\rangle$ and $Y=\langle e_3+e_4\rangle$.
+Both have top 4 and lower space zero. With one remaining place the lower reach is 1 and the lower
+free set is $\{1,2\}$. Both top squares are pinned. Clearing the lower free coordinates gives
+$\operatorname{fr}_2(X)=\langle e_4\rangle$ and $\operatorname{fr}_2(Y)=\langle e_3+e_4\rangle$.
+Both frozen parts need one row, leaving one spare. Only the first contains $e_4$ and supplies
+an anchor at 4: its reach is $4+2^1-1=5$. The second has no whole answer in its frozen part
+and has reach $2^1-1=1$. Here even the highest touched square and the number of occupied rows
+together fail to determine the free reach.
+
 The recursion ends because $X^\circ$ and $\pi_aX$ have smaller tops than $X$. By induction on
 $\operatorname{top}X$, every square of $\operatorname{fr}_p(X)$ is a square of $X$ and
 $\dim\operatorname{fr}_p(X)\le\dim X$, whichever $w$ is taken: in the loose case because both hold for
@@ -4568,17 +4577,18 @@ with $S$ registers and at most $M$ marks, with $n$ as large as needed. Then $h(S
 h(S,M)\;=\;2^S-1+(M+1)\,2^{S-2}\qquad(M\ge1).
 \]
 Hence a play that holds an answer $N>2^S-1$ whole has at least
-$\max\bigl(1,\ \lceil(N-2^S+1)/2^{S-2}\rceil-1\bigr)$ marks, and some play has exactly that many. The same is
-true of the machine of Proposition~\ref{spec:mixing} with $S$ registers, with erasures for marks, whether or
-not it may add one register into another, as long as $h$ is applied only to $x_0$ or to a register that
-holds a single $h_k$.
+$\max\bigl(1,\ \lceil(N-2^S+1)/2^{S-2}\rceil-1\bigr)$ marks, and some play has exactly that many. The same minimum holds for named registers with formal answer labels, with or without
+whole-row addition: queries use the input for $e_1$ or a separate singleton source $e_{k-1}$
+for $e_k$. For concrete bit strings, the construction realizes $h_N$ for any $h$. Reading the
+upper bound as a bound on bit-string equality also requires that evaluating the labels distinguish
+the sums used in the comparison, as in Definition~\ref{spec:mixing-game}.
 \end{theorem}
 
 \begin{proof}
 \emph{That much is reached.} The ladder of Theorem~\ref{spec:wall} holds $2^S-1$ without a mark, and
-Proposition~\ref{spec:mixing-play} holds $2^S-1+(M+1)2^{S-2}$ with $M\ge1$ erasures; both are sequences of
-moves of the machine of Proposition~\ref{spec:mixing} that apply $h$ only to $x_0$ or to a register holding a
-single answer, and every such sequence is a play of the mixing game with no more marks than erasures.
+Proposition~\ref{spec:mixing-play} holds $2^S-1+(M+1)2^{S-2}$ with $M\ge1$ erasures; each construction uses only input queries and queries with a separate whole labeled predecessor. It
+therefore gives a labeled register play even without whole-row addition. Taking the span after each
+move gives a mixing play with at most one mark per erasure, by Definition~\ref{spec:mixing-game}.
 
 \emph{No more is.} Put $B_0=4u-1$ and $B_m=(m+5)u-1$ for $m\ge1$. Let $0=V_0,V_1,\dots,V_T$ be a play and let
 $m_t$ be the number of marks among its first $t$ moves. The following hold for every $t$, with $m=m_t$.

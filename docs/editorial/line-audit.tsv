@@ -15537,166 +15537,166 @@ page	line	decision	reading	revision	original
 465	25	retain	Discarding ineffective wipes leaves at most one fewer mark, including when the original used less than its budget.		in yet. And it has one mark fewer. So whatever M − 1 marks reach from nothing,
 465	26	retain	A whole answer in the tail survives reindexing, giving a recurrence for an upper bound.		M marks reach at most 2S squares beyond, and with M marks no answer is whole
 465	27	revise	Starting at the zero-mark bound and adding the cut width per mark yields the displayed expression.	Test the resulting 15 against the achieved 11 for three registers.	past ( M + 1) · 2S − 1.
-465	28	pending			The third thing is the wall the search found: with two registers or more and M
-465	29	pending			marks, one or more, nothing is whole past (2S − 1) + ( M + 1) · 2S−2 . It’s the walk
-465	30	pending			again, and first the walk has to learn to read a machine.
-465	31	pending			What matters about a row of registers isn’t which one holds what. Add one
-465	32	pending			register into another and nothing is gained or lost, so read a board as everything its
-465	33	pending			registers can be added up to make, and say it touches a square if any of that has the
-465	34	pending			square’s answer in it. Walk it from the far end, with p registers in hand, as many as
-465	35	pending			the board needs or more. Take the farthest square it touches, call it a, and put the
-465	36	pending			old question: could everything on the board that doesn’t touch a, played by itself
-465	37	pending			with p − 1 registers and no marks, reach square a − 1? If it could, the square is
-465	38	pending			loose. Whatever has a mixed in can have it taken out for nothing, so take it out of
-465	39	pending			everything and go on, still with p. If it couldn’t, the square is pinned: something
-465	40	pending			on the board has a in it and no free play will take it out. Keep that thing, count a
-466	1	pending			466   I Working out the strip, the tree and the registers
-466	2	pending			register spent, and walk what doesn’t touch a with p − 1. When the walk runs out,
-466	3	pending			what it has kept, and whatever can be added up from that, is the board’s frozen part.
-466	4	pending			The frozen part is read the way pinned pennies were, with one difference. A
-466	5	pending			whole answer that can be made from it is a penny, pinned for good. Whatever else
-466	6	pending			is in it is mixture that no free play takes apart, and a mixture is dead weight: it
-466	7	pending			uses a register and no step can be taken from it. Say the walk kept q things, so
-466	8	pending			that p − q registers are free. From the input, and from each frozen penny, those
-466	9	pending			registers can climb Bennett’s ladder, 2 p−q − 1 squares, and mix an answer in one
-466	10	pending			square further. Call the 2 p−q squares after the input and after each frozen penny the
-466	11	pending			board’s free squares. The reach is the end of the highest ladder: c + 2 p−q − 1 if the
-466	12	pending			highest frozen penny is on c, and 2 p−q − 1 if no penny is frozen. One rule finishes
-466	13	pending			the walk, and pennies never needed it. Before the walk keeps a thing, it strikes out
-466	14	pending			of it whatever sits on a free square of the board behind it, since that can be taken
-466	15	pending			out for nothing. On a board of pennies this is the old walk to the letter.
-466	16	pending			The walk’s three things come across with it. A step of the machine never changes
-466	17	pending			the frozen part, so it changes neither the free squares nor the reach. No whole
-466	18	pending			answer stands past the reach, and every square a board touches is either touched
-466	19	pending			by its frozen part or free, with no free square more than one past the reach. And a
-466	20	pending			board can be played down to its frozen part with no mark and from there up to its
-466	21	pending			reach, so with one more register in hand it reads the way its frozen part reads, and
-466	22	pending			a thing made only of free squares, put on the board with a register more in hand,
-466	23	pending			changes nothing. They’re earned the way the penny ones were, a square at a time
-466	24	pending			from the far end, with more cases because a kept thing can be a mixture. I’ll use
-466	25	pending			them first and earn them at the end of this section, every case. With no marks they
-466	26	pending			give the first thing by another road: the blank board has nothing frozen and reach
-466	27	pending			2S − 1, and no step moves either.
-466	28	pending			Marks are where this parts from pennies. There one number did everything, the
-466	29	pending			wall number: free moves left it alone and a lift raised it by a mark’s worth at most. I
-466	30	pending			have no number like that for this machine. The reach won’t do, and for more than
-466	31	pending			the old reason: here one mark can raise the reach by two marks’ worth. The play at
-466	32	pending			the top of this section does it. Its board starts blank and no step moves the reach, so
-466	33	pending			the reach is 3 until the mark, and after the mark it’s 5. So this proof doesn’t score
-466	34	pending			boards. It counts marks from the start and watches one kind of board.
-466	35	pending			Call a board anchored when the farthest square the walk pins is a frozen penny,
-466	36	pending			and what’s frozen behind that penny would wash out with all S registers free to
-466	37	pending			work on it: walk that by itself with S in hand and nothing is pinned. The penny’s
-466	38	pending			square is the anchor. A penny frozen alone is anchored, there being nothing behind
-466	39	pending			it. The board the trick leaves after its mark is one of those. Its one register holds
-466	40	pending			2S−1 and 2S mixed. Nothing is behind 2S , and S − 1 registers get from nothing
-467	1	pending			I.4 What a machine can do that a penny can’t   467
-467	2	pending			only to 2S−1 − 1, so 2S is pinned. And 2S−1 is a free square back there, so the walk
-467	3	pending			strikes it out and keeps a penny on 2S that no register holds whole yet.
-467	4	pending			Write u for 2S−2 again, and call 4u − 1 the wall for no marks and, when m is
-467	5	pending			one or more, (m + 5)u − 1 the wall for m marks, which is (2S − 1) + (m + 1) · 2S−2 .
-467	6	pending			Three things are true of a board reached with m marks. Its reach is inside the wall
-467	7	pending			for m. It touches nothing more than one square past that wall. And if m is one or
-467	8	pending			more and the board is anchored, the anchor is no further than (m + 3)u. The first
-467	9	pending			is the theorem, since no whole answer is past the reach. All three hold at the start,
-467	10	pending			where the board is blank. A free step keeps them: it leaves the frozen part and the
-467	11	pending			reach alone, and whatever it adds goes on a free square, no more than one past the
-467	12	pending			reach. So take a mark, the one after m. I’ll call the board before it the old board
-467	13	pending			and the board after it the new one. A mark throws away a register’s worth and puts
-467	14	pending			nothing on, so the new board touches only what the old one touched, nothing more
-467	15	pending			than one past the wall for m. That holds for what’s frozen on it too, and what’s
-467	16	pending			frozen stays the same until the next mark. So whatever is frozen on a board sits on
-467	17	pending			squares that were touched before that board’s last mark. On a board with m marks,
-467	18	pending			one or more, that puts nothing frozen more than one past the wall for m − 1.
-467	19	pending			Take the reach of the new board first. If no penny is frozen on it the reach is
-467	20	pending			under 2S . If two or more things are frozen, at most S − 2 registers are free, and the
-467	21	pending			reach is at most u − 1 past the highest frozen penny. That penny’s square is one the
-467	22	pending			old board touched, no more than one past the wall for m, so the reach is inside the
-467	23	pending			wall for m plus u, which is the wall for m + 1 or less. If one penny is frozen and
-467	24	pending			nothing else, on c, the new board is anchored at c and its reach is c + 2u − 1. That’s
-467	25	pending			inside the wall for m + 1 exactly when c is no further than (m + 4)u, which is the
-467	26	pending			third thing for the new board. So everything comes down to anchors.
-467	27	pending			Let the new board be anchored at c. I want c no further than (m + 4)u. If
-467	28	pending			the mark is the first, the old board touched nothing past 4u, and that’s enough.
-467	29	pending			Otherwise m is one or more. If c is 5u or less there’s nothing to show. If c is no
-467	30	pending			further out than something frozen on the old board, then c is no more than one
-467	31	pending			past the wall for m − 1, and that’s (m + 4)u or less. That leaves c past 5u and
-467	32	pending			past everything frozen on the old board, which makes it one of the old board’s free
-467	33	pending			squares. Two counts finish it. The old board was anchored itself, at some square
-467	34	pending			a. And c is at most a + u. Since a is no further than (m + 3)u, c is no further than
-467	35	pending			(m + 4)u.
-467	36	pending			For both counts walk the new board down to c. Everything past c is loose and c
-467	37	pending			is pinned, a penny. By then the walk has struck everything past c out of the board.
-467	38	pending			What’s left that doesn’t touch c is the board behind c. Call it the low part. What the
-467	39	pending			walk freezes of the low part washes out with S in hand, so the low part washes out
-467	40	pending			with S too. Two things about anything that washes out. It touches nothing past 4u,
-467	41	pending			the blank board’s reach and one more. And it has no gap past halfway: if it touches
-468	1	pending			468   I Working out the strip, the tree and the registers
-468	2	pending			anything past 2u, the lowest such square is no further than 3u. The walk has to find
-468	3	pending			that square loose, and everything behind it then sits at 2u or lower, where nothing
-468	4	pending			reaches past 3u − 1 with S − 1 in hand: at most 2u − 1 with no penny frozen, and
-468	5	pending			at most u − 1 past a frozen penny otherwise. The square is loose, so it’s one past
-468	6	pending			that at most, which is 3u.
-468	7	pending			The old board was anchored. The square c was free on it and past 4u, so it’s one
-468	8	pending			of the free squares after a frozen penny. Call that penny’s square a. Nothing frozen
-468	9	pending			on the old board is past a, because it would have to stand between a and c, on
-468	10	pending			a’s own free squares, and nothing frozen sits on a free square. If nothing else is
-468	11	pending			frozen the old board is a penny frozen alone, and anchored. If something else is,
-468	12	pending			at most u squares are free after a, so a is past 4u, and what I have to show is that
-468	13	pending			what’s frozen behind a washes out. The penny on c was kept with the low part’s
-468	14	pending			free squares struck out of it. Put them back and take c itself out. A frozen penny is
-468	15	pending			its square’s answer, give or take something frozen behind, and whatever is frozen
-468	16	pending			behind is a thing of the low part with those same squares struck out. So what you
-468	17	pending			get is something the low part already makes, plus answers on the low part’s free
-468	18	pending			squares. That’s the penny’s receipt, and it’s earned with the rest at the end of the
-468	19	pending			section. Add it to the low part. A thing made only of free squares changes nothing
-468	20	pending			with a register more in hand. So this fuller low part washes out as well, and it
-468	21	pending			touches nothing past 4u, short of a. Now walk the old board down to a. The fuller
-468	22	pending			low part is the new board with c and everything past c struck out. On the old board
-468	23	pending			c is loose, and so is everything past it, so the walk strikes the same squares out there.
-468	24	pending			The mark threw away one register’s worth, so what’s left of the old board is the
-468	25	pending			fuller low part and one thing more at most. It touches a, where its penny is frozen,
-468	26	pending			and the fuller low part doesn’t. So there is one thing more, and it carries a. So what
-468	27	pending			doesn’t touch a is the fuller low part exactly. What the walk freezes behind a is what
-468	28	pending			it freezes of that with S − 1 in hand. The fuller low part washes out with S, and
-468	29	pending			with one more in hand a board freezes what its frozen part freezes. So what’s frozen
-468	30	pending			behind a washes out too.
-468	31	pending			And c is at most a + u. If two or more things were frozen on the old board, at
-468	32	pending			most u squares are free after each frozen penny, and c is one of those after a. So
-468	33	pending			let the old board be a penny frozen alone on a. Then 2u squares are free after the
-468	34	pending			input and 2u after a, and the old board touches nothing but those and a. It touches
-468	35	pending			c, which is past 5u, so a is past 3u. The low part of the new board sits on the old
-468	36	pending			board’s squares and washes out. It has no gap, and a is past 3u, so all of it is at 2u
-468	37	pending			or lower. Then with S − 1 in hand or fewer it reaches no further than 3u − 1, and
-468	38	pending			its free squares stop at 3u. So neither the low part nor the penny on c, free squares
-468	39	pending			put back, touches a. On the old board c is loose. So what’s behind c there, the part
-468	40	pending			that doesn’t touch c once everything past c is struck out, reaches c − 1 with S − 1 in
-468	41	pending			hand. The mark threw away one register’s worth, so that part is the low part and
-469	1	pending			I.4 What a machine can do that a penny can’t   469
-469	2	pending			one thing more at most. The low part alone falls short of c − 1, so there is one thing
-469	3	pending			more. And it carries a: the old board touches a, and nothing else here does. Walk it.
-469	4	pending			Its farthest square is a or beyond, and the low part with S − 2 in hand falls short of
-469	5	pending			the square beside that, so the one thing more is pinned on top of the low part. If it
-469	6	pending			stayed a mixture it would be dead weight, and the reach behind c would be the low
-469	7	pending			part’s, short of c − 1. So the walk keeps a penny there. To keep a penny it has to
-469	8	pending			be rid of everything else the thing had in it, by striking it out or by making it from
-469	9	pending			what’s frozen below, and all of that sits at 3u or lower. The thing carries a, which
-469	10	pending			is past 3u. So the penny is on a, at most S − 2 registers are free behind c, and the
-469	11	pending			reach there is at most a + u − 1. It’s at least c − 1. So c is at most a + u.
-469	12	pending			That’s the wall. With two registers or more and one mark or more, a machine
-469	13	pending			that mixes holds no answer whole past (2S − 1) + ( M + 1) · 2S−2 , and the play
-469	14	pending			further up gets there, so that is exactly how far it goes. An answer first goes into
-469	15	pending			a register only while the one before it is whole, so the play that gets to a wall has
-469	16	pending			held every answer short of it on the way. So an answer costs the marks of the first
-469	17	pending			wall it’s inside, and no fewer. The walk reads what the registers can be added up
-469	18	pending			to make, so this counts for a machine with the freedom the search had, to add one
-469	19	pending			register into another, and all the more for the one above. I had a computer check the
-469	20	pending			pieces. It checked the walk’s three things on every board with few enough squares
-469	21	pending			to try them all. It checked the wall, the anchors and the two counts on every board
-469	22	pending			the machine reaches with two registers and up to six marks and with three registers
-469	23	pending			and up to four. And it tried the two counts on a quarter of a million made-up marks
-469	24	pending			that leave an anchor past 5u and past everything frozen before the mark, with three,
-469	25	pending			four and five registers. Nothing failed.
+465	28	revise	The third thing is the wall gives no foothold for the new machine with the whole-row button.	Bring the button back and list the four words obtainable from two named rows.	The third thing is the wall the search found: with two registers or more and M
+465	29	retain	The proposed bound has precise positive-stock and positive-mark conditions.		marks, one or more, nothing is whole past (2S − 1) + ( M + 1) · 2S−2 . It’s the walk
+465	30	revise	A walk that reads a machine needs the reader to know what to write on the scrap.	Use three and the mixture of two and four before undertaking a general calculation.	again, and first the walk has to learn to read a machine.
+465	31	revise	The point of ignoring row order is stronger than mere equality under row swaps.	Show that adding one whole row to another preserves all four obtainable words.	What matters about a row of registers isn’t which one holds what. Add one
+465	32	retain	Nothing gained or lost refers to obtainable sums, not the contents of a named register.		register into another and nothing is gained or lost, so read a board as everything its
+465	33	revise	Touched needs to be distinguished from available as a whole answer.	Try locating four alone among the four listed words.	registers can be added up to make, and say it touches a square if any of that has the
+465	34	revise	P in hand might be read as a budget of spare registers in addition to the occupied ones.	Specify that p includes all occupied rows and set aside one slot in the test.	square’s answer in it. Walk it from the far end, with p registers in hand, as many as
+465	35	retain	Choosing the largest touched bit ensures both branches shorten the same recursion measure.		the board needs or more. Take the farthest square it touches, call it a, and put the
+465	36	revise	Everything that doesn't touch a means words with zero in that box, not all original words with that box erased.	Distinguish selecting the lower words from erasing the high bit in every word.	old question: could everything on the board that doesn’t touch a, played by itself
+465	37	retain	The lower calculation tests for support at a minus one with one reserved place.		with p − 1 registers and no marks, reach square a − 1? If it could, the square is
+465	38	revise	Saying that every loose bit can be taken out for nothing before proving attainability can be circular.	Define the operations first as calculations on paper and identify the later proof.	loose. Whatever has a mixed in can have it taken out for nothing, so take it out of
+465	39	retain	Pinned means a particular test fails, although smaller bits in the same word can still wash out.		everything and go on, still with p. If it couldn’t, the square is pinned: something
+465	40	revise	Keep that thing leaves a choice of word whose independence the proof will need.	Choose a word with the high bit, clear the lower free positions and say the choice will be justified.	on the board has a in it and no free play will take it out. Keep that thing, count a
+466	1	retain	The appendix title resumes the high-bit calculation over a page turn.		466   I Working out the strip, the tree and the registers
+466	2	revise	Spending a register reserves one independent word, not a second set of freely available rows.	Explain why adding two high-bit words yields one with that bit off.	register spent, and walk what doesn’t touch a with p − 1. When the walk runs out,
+466	3	retain	The term frozen part names the full set of sums, including blank, of the retained words.		what it has kept, and whatever can be added up from that, is the board’s frozen part.
+466	4	retain	The penny analogy needs to say what becomes a usable starting square.		The frozen part is read the way pinned pennies were, with one difference. A
+466	5	retain	A frozen single-bit word can be circled even when no present physical row has that content on its own.		whole answer that can be made from it is a penny, pinned for good. Whatever else
+466	6	revise	Whatever else is in it is dead weight risks treating all listed mixtures as independent consumers of rows.	Count the minimum number of rows generating the list and test whether it contains whole bits.	is in it is mixture that no free play takes apart, and a mixture is dead weight: it
+466	7	revise	The value q counts required independent rows and not every word that can be listed.	Give the contrasting counts for blank alone and one nonblank word with blank.	uses a register and no step can be taken from it. Say the walk kept q things, so
+466	8	retain	Free rows can use the input and each frozen whole answer as a starting square.		that p − q registers are free. From the input, and from each frozen penny, those
+466	9	revise	The ability to flip a last bit does not itself exhibit that bit whole in a register.	Explain the difference between a climb reaching a square and the next bit being queried.	registers can climb Bennett’s ladder, 2 p−q − 1 squares, and mix an answer in one
+466	10	retain	The set of underlined positions has the extra square beyond each ladder.		square further. Call the 2 p−q squares after the input and after each frozen penny the
+466	11	retain	Each interval has its own start, so a reader can draw all the underlines directly.		board’s free squares. The reach is the end of the highest ladder: c + 2 p−q − 1 if the
+466	12	retain	The reach is measured from the highest whole frozen bit; use zero if there are none.		highest frozen penny is on c, and 2 p−q − 1 if no penny is frozen. One rule finishes
+466	13	revise	A reader needs to know whether to use the full board's or the lower board's free squares when cleaning the kept word.	Underline the lower calculation's positions on an actual mixed word.	the walk, and pennies never needed it. Before the walk keeps a thing, it strikes out
+466	14	retain	Anything on a lower free square is omitted from the high word being kept on the scrap.		of it whatever sits on a free square of the board behind it, since that can be taken
+466	15	revise	The reduction to ordinary pennies should preserve the earlier convention for loose squares.	Retain the concrete connection to occupied whole answers and the previously proved free ladder.	out for nothing. On a board of pennies this is the old walk to the letter.
+466	16	revise	A step preserving the frozen part has to mean a free query; the next paragraph says a mark can alter it.	Name the free operation in the statement of the invariant.	The walk’s three things come across with it. A step of the machine never changes
+466	17	retain	The reach covers every currently whole answer on the board.		the frozen part, so it changes neither the free squares nor the reach. No whole
+466	18	retain	Touched bits have a second route through free positions even if they aren't frozen.		answer stands past the reach, and every square a board touches is either touched
+466	19	retain	The top free square may exceed whole reach by exactly one, a distinction needed later.		by its frozen part or free, with no free square more than one past the reach. And a
+466	20	retain	The ability to get to the frozen part needs an actual construction somewhere in the section.		board can be played down to its frozen part with no mark and from there up to its
+466	21	revise	With one more register the frozen part may itself change.	Compare the two starts at the new, larger allowance.	reach, so with one more register in hand it reads the way its frozen part reads, and
+466	22	retain	An added word consisting entirely of free bits needs its own allowance condition.		a thing made only of free squares, put on the board with a register more in hand,
+466	23	revise	Changes nothing is ambiguous as to which two calculations receive an extra row.	Compare supplying the new row full of those bits with supplying it blank.	changes nothing. They’re earned the way the penny ones were, a square at a time
+466	24	retain	Deferring the proof is honest if the reader can see what conclusions are being used now.		from the far end, with more cases because a kept thing can be a mixture. I’ll use
+466	25	retain	Every case is promised later in the section and the text should keep that promise.		them first and earn them at the end of this section, every case. With no marks they
+466	26	retain	The blank board's initial reach supplies the starting value in the proof by moves.		give the first thing by another road: the blank board has nothing frozen and reach
+466	27	retain	A no-mark trajectory preserves the blank frozen part.		2S − 1, and no step moves either.
+466	28	retain	The old wall scored pennies but the quantity to be tested here is free reach.		Marks are where this parts from pennies. There one number did everything, the
+466	29	retain	Free moves left that penny wall unchanged and each paid lift could increase it.		wall number: free moves left it alone and a lift raised it by a mark’s worth at most. I
+466	30	retain	The absence of a known score is not a proof that no such number could exist.		have no number like that for this machine. The reach won’t do, and for more than
+466	31	retain	One wipe in the concrete register example really raises reach more than one ordinary penny increment.		the old reason: here one mark can raise the reach by two marks’ worth. The play at
+466	32	retain	The initial two-register reach is three before any mark has been spent.		the top of this section does it. Its board starts blank and no step moves the reach, so
+466	33	revise	The two resulting reaches can be checked on the same actual mixture after the wipe.	Compute the post-wipe reach of five explicitly and compare a similarly shaped mixture whose reach is only one.	the reach is 3 until the mark, and after the mark it’s 5. So this proof doesn’t score
+466	34	retain	The next argument tracks the mark count and a particular kind of board.		boards. It counts marks from the start and watches one kind of board.
+466	35	retain	The highest frozen bit must be a whole answer of the frozen part as a first condition for being anchored.		Call a board anchored when the farthest square the walk pins is a frozen penny,
+466	36	revise	Washes out refers to recalculating with a larger allowance.	Specify which lower words to keep and use the entire S to test them afresh.	and what’s frozen behind that penny would wash out with all S registers free to
+466	37	retain	Nothing remaining frozen under that second test supplies the other anchor condition.		work on it: walk that by itself with S in hand and nothing is pinned. The penny’s
+466	38	retain	The one-frozen-penny board is a valid simplest example, and it contrasts with a high frozen mixture.		square is the anchor. A penny frozen alone is anchored, there being nothing behind
+466	39	retain	The construction leaves one nonblank row, while the lower list in its high-bit test has just the blank word.		it. The board the trick leaves after its mark is one of those. Its one register holds
+466	40	revise	With the upper bit fixed, the remaining list contains no nonblank word, even though the occupied row also contains a lower bit.	Specify that the shorter list filters whole words by the high bit, and account for the lower bit separately when cleaning the mixture.	2S−1 and 2S mixed. Nothing is behind 2S , and S − 1 registers get from nothing
+467	1	retain	The section header separates two halves of the same first-mark example across the turn.		I.4 What a machine can do that a penny can’t   467
+467	2	retain	The support test falls short of the high predecessor by a full interval, while the lower bit is underlined.		only to 2S−1 − 1, so 2S is pinned. And 2S−1 is a free square back there, so the walk
+467	3	retain	The anchor sits on the high square although its current row still contains a lower bit.		strikes it out and keeps a penny on 2S that no register holds whole yet.
+467	4	revise	The scale u should reappear alongside a stock a reader can evaluate.	Use three rows with u equal to two before interpreting the general columns.	Write u for 2S−2 again, and call 4u − 1 the wall for no marks and, when m is
+467	5	retain	At zero marks the proposed bound has a different expression than at positive marks.		one or more, (m + 5)u − 1 the wall for m marks, which is (2S − 1) + (m + 1) · 2S−2 .
+467	6	revise	The reach at each mark count and the bits touched at that count are different observations.	Set them on separate columns of the same score sheet.	Three things are true of a board reached with m marks. Its reach is inside the wall
+467	7	retain	The new anchor condition starts only after there has been a first mark.		for m. It touches nothing more than one square past that wall. And if m is one or
+467	8	revise	An anchor bound of m plus three units is easiest to test against the first actual anchor.	Read off anchor eight in the one-mark row for three registers.	more and the board is anchored, the anchor is no further than (m + 3)u. The first
+467	9	retain	The blank board starts with no bits frozen and all the free input climb available.		is the theorem, since no whole answer is past the reach. All three hold at the start,
+467	10	retain	A free move keeps every part of the frozen calculation that the three columns use.		where the board is blank. A free step keeps them: it leaves the frozen part and the
+467	11	retain	The remaining touched positions lie at most one past the unchanged reach.		reach alone, and whatever it adds goes on a free square, no more than one past the
+467	12	retain	Naming m before the impending wipe is essential when the new row is indexed m plus one.		reach. So take a mark, the one after m. I’ll call the board before it the old board
+467	13	retain	A wipe drops one row's contribution and all surviving sums could already be formed.		and the board after it the new one. A mark throws away a register’s worth and puts
+467	14	retain	The new board can't acquire a bit outside the old support by dropping a row.		nothing on, so the new board touches only what the old one touched, nothing more
+467	15	retain	Frozen bits are also supported on the new board as they are obtained by clearing bits and combining words.		than one past the wall for m. That holds for what’s frozen on it too, and what’s
+467	16	retain	Persistence over later queries keeps the last mark's bound available.		frozen stays the same until the next mark. So whatever is frozen on a board sits on
+467	17	retain	Dating a bit by the last mark supplies a strictly earlier comparison for the later proof.		squares that were touched before that board’s last mark. On a board with m marks,
+467	18	revise	The wall for m minus one applies to bits frozen after m marks, not necessarily to every bit still touched.	Say which quantity carries that older bound.	one or more, that puts nothing frozen more than one past the wall for m − 1.
+467	19	retain	With no whole frozen penny the only ladder begins at the input.		Take the reach of the new board first. If no penny is frozen on it the reach is
+467	20	retain	In the other branch two or more required rows leave at most S minus two spares.		under 2S . If two or more things are frozen, at most S − 2 registers are free, and the
+467	21	retain	The reach then exceeds the highest whole frozen square by at most u minus one.		reach is at most u − 1 past the highest frozen penny. That penny’s square is one the
+467	22	retain	One past the old reach limit is enough for the location of that new frozen penny.		old board touched, no more than one past the wall for m, so the reach is inside the
+467	23	revise	The shift at the first mark is larger than the shifts at later marks.	Check the exceptional first increase against the three-register table.	wall for m plus u, which is the wall for m + 1 or less. If one penny is frozen and
+467	24	retain	For a lone frozen penny the old formula for the reach gives twice u minus one beyond its square.		nothing else, on c, the new board is anchored at c and its reach is c + 2u − 1. That’s
+467	25	retain	Checking the proposed new total requires subtracting that same two-u-minus-one extension.		inside the wall for m + 1 exactly when c is no further than (m + 4)u, which is the
+467	26	revise	The anchor bound is needed even for anchored boards with more than a lone penny.	State why the next step proves it for the whole class.	third thing for the new board. So everything comes down to anchors.
+467	27	retain	The new anchor c must be compared with m plus four units, using the old mark count m.		Let the new board be anchored at c. I want c no further than (m + 4)u. If
+467	28	retain	For the first wipe the old touched bound already gives four units.		the mark is the first, the old board touched nothing past 4u, and that’s enough.
+467	29	retain	At later wipes m at least one makes c up to five units immediate.		Otherwise m is one or more. If c is 5u or less there’s nothing to show. If c is no
+467	30	retain	A previously frozen bit reaching that far carries the bound from before the last old mark.		further out than something frozen on the old board, then c is no more than one
+467	31	revise	The m equals one and m at least two evaluations of the old wall must both work.	Give B zero plus one separately before substituting the positive-mark formula.	past the wall for m − 1, and that’s (m + 4)u or less. That leaves c past 5u and
+467	32	retain	Beyond all frozen old bits the new anchor must have been an old free square.		past everything frozen on the old board, which makes it one of the old board’s free
+467	33	retain	Anchoring the old board and bounding the shift from the old anchor are two further claims still to prove.		squares. Two counts finish it. The old board was anchored itself, at some square
+467	34	retain	Assuming both, the old bound plus u yields the required new bound on c.		a. And c is at most a + u. Since a is no further than (m + 3)u, c is no further than
+467	35	revise	The endpoint should leave those two claims ready for the actual proof on the following page.	Invite the reader to check why both must follow under just the remaining conditions.	(m + 4)u.
+467	36	revise	Starting on the new board matters because the wipe only removes possibilities there.	Name the new board first and put an actual wipe beside the proof.	For both counts walk the new board down to c. Everything past c is loose and c
+467	37	revise	The popped high squares belong to an operation on a list of words.	Show that one clears each loose position from every word.	is pinned, a penny. By then the walk has struck everything past c out of the board.
+467	38	revise	“What’s left” hides whether I select rows or erase a bit.	Use two slips and do the two operations separately.	What’s left that doesn’t touch c is the board behind c. Call it the low part. What the
+467	39	revise	The place allowance changes halfway through the inference.	Read the lower frozen part with S−1, then give it back the spare.	walk freezes of the low part washes out with S in hand, so the low part washes out
+467	40	revise	Washing out limits which boxes could have been touched.	Relate the first 4u boxes to the input's free interval.	with S too. Two things about anything that washes out. It touches nothing past 4u,
+467	41	revise	“Past halfway” leaves me hunting for halfway of what.	Circle the lowest touched square above 2u.	the blank board’s reach and one more. And it has no gap past halfway: if it touches
+468	1	retain	The running head identifies the appendix during a proof crossing pages.		468   I Working out the strip, the tree and the registers
+468	2	revise	A lowest touched square is a spatial minimum, irrespective of when a move happened.	Name that square s.	anything past 2u, the lowest such square is no further than 3u. The walk has to find
+468	3	revise	The lower calculation gets one fewer place when it tests s.	Show which high boxes it has already set aside.	that square loose, and everything behind it then sits at 2u or lower, where nothing
+468	4	revise	The first allowance 2u−1 comes from having no penny to start farther along.	Give that case its own sentence.	reaches past 3u − 1 with S − 1 in hand: at most 2u − 1 with no penny frozen, and
+468	5	revise	The second allowance measures distance out from a frozen penny.	Name its possible starting position at or below 2u.	at most u − 1 past a frozen penny otherwise. The square is loose, so it’s one past
+468	6	revise	The extra step here is the neighbor of a reachable square.	Use the test that the lower list reaches s−1.	that at most, which is 3u.
+468	7	revise	“The old board was anchored” reads like an assumption where it is the desired conclusion.	Title this step as finding the old anchor.	The old board was anchored. The square c was free on it and past 4u, so it’s one
+468	8	revise	Which old penny may I use if there are several of them?	Pick the highest and name the old spare count.	of the free squares after a frozen penny. Call that penny’s square a. Nothing frozen
+468	9	revise	The interval above a must actually extend to c before I can exclude a frozen bit between them.	Bound all free intervals by the one starting at the highest penny.	on the old board is past a, because it would have to stand between a and c, on
+468	10	revise	An empty interval assertion requires excluding bits beyond c as well.	Recall the hypothesis that the new anchor lies past all old frozen bits.	a’s own free squares, and nothing frozen sits on a free square. If nothing else is
+468	11	revise	One frozen independent row holding a penny already passes the washing test.	Say what is left behind that penny.	frozen the old board is a penny frozen alone, and anchored. If something else is,
+468	12	revise	The inequality for a uses c past 5u as well as the maximum free stretch.	Write both inequalities together.	at most u squares are free after a, so a is past 4u, and what I have to show is that
+468	13	revise	The statement about the low part uses the new board whereas a belongs to the old.	Return explicitly to the two slips from the new board.	what’s frozen behind a washes out. The penny on c was kept with the low part’s
+468	14	revise	Putting bits back does not determine a unique original word.	Choose any actual word with c on before covering bits.	free squares struck out of it. Put them back and take c itself out. A frozen penny is
+468	15	revise	“Give or take” is bitwise addition and needs to remove all other visible bits.	Choose the lower frozen word that cancels them.	its square’s answer, give or take something frozen behind, and whatever is frozen
+468	16	revise	The claim that the frozen words are obtained by clearing free bits is used here before its proof.	Identify that precise property as proved below.	behind is a thing of the low part with those same squares struck out. So what you
+468	17	revise	To get back a word from the lower list I need that clearing has this word as an output.	Pick a word on the first slip that clears to the needed word.	get is something the low part already makes, plus answers on the low part’s free
+468	18	revise	The receipt metaphor arrives before the reader can name what the receipt contains.	Uncover the boxes and inspect the only surviving bits.	squares. That’s the penny’s receipt, and it’s earned with the rest at the end of the
+468	19	revise	Adding “it” could mean adding a whole new collection of words.	Show why all the c-on words differ by first-slip words.	section. Add it to the low part. A thing made only of free squares changes nothing
+468	20	revise	The extra place belongs to the lower frozen computation.	Use the free-word property to wash the second slip at S.	with a register more in hand. So this fuller low part washes out as well, and it
+468	21	revise	A list that washes out cannot contribute a bit as far away as a here.	Keep the bound 4u next to the strict inequality for a.	touches nothing past 4u, short of a. Now walk the old board down to a. The fuller
+468	22	revise	The second slip is a projection of the new board, not simply a chosen subset of its unmodified words.	Clear the same positions above a on both boards.	low part is the new board with c and everything past c struck out. On the old board
+468	23	revise	Matching discarded positions alone does not prove inclusion of the resulting lists.	Use that dropping a register originally gave a sublist.	c is loose, and so is everything past it, so the walk strikes the same squares out there.
+468	24	revise	One lost register can remove at most one independent word even after clearing.	Explain the before-and-after count.	The mark threw away one register’s worth, so what’s left of the old board is the
+468	25	revise	The old board still touches a while the entire second slip falls short of it.	Use this as the witness that an independent word is needed.	fuller low part and one thing more at most. It touches a, where its penny is frozen,
+468	26	revise	It is the independent word's bit at a that distinguishes the two classes.	Show that every sum using it has a on.	and the fuller low part doesn’t. So there is one thing more, and it carries a. So what
+468	27	revise	This establishes equality of lists, stronger than both simply washing out.	Identify the entire a-off list with the second slip.	doesn’t touch a is the fuller low part exactly. What the walk freezes behind a is what
+468	28	revise	The lower calculation is read with S−1 before returning the spare.	Keep those two allowances next to the two operations.	it freezes of that with S − 1 in hand. The fuller low part washes out with S, and
+468	29	revise	“A board freezes what its frozen part freezes” needs the extra-place context.	Give the last place back to compare their results.	with one more in hand a board freezes what its frozen part freezes. So what’s frozen
+468	30	revise	The second anchor condition is now met.	Name the test this finishes.	behind a washes out too.
+468	31	revise	The bound is already proved for two frozen independent rows.	Carry that conclusion forward before starting the lone-row case.	And c is at most a + u. If two or more things were frozen on the old board, at
+468	32	revise	The remaining case consists of one whole penny.	Keep the penny on a while recomputing the spare count.	most u squares are free after each frozen penny, and c is one of those after a. So
+468	33	revise	The 2u stretches have different starting places.	Identify the input and a as their two origins.	let the old board be a penny frozen alone on a. Then 2u squares are free after the
+468	34	revise	The bound on touched squares is about the old board.	Point out that the new low slip can only use those same squares.	input and 2u after a, and the old board touches nothing but those and a. It touches
+468	35	revise	A >3u follows from c>5u and a reach of at most 2u beyond a.	Put those bounds on one line of reasoning.	c, which is past 5u, so a is past 3u. The low part of the new board sits on the old
+468	36	revise	The gap test rules out a high bit because there is nowhere between 2u and 3u to put the first one.	Try placing that first bit on the new slip.	board’s squares and washes out. It has no gap, and a is past 3u, so all of it is at 2u
+468	37	revise	The lower reach and the last free square are adjacent, distinct counts.	Give 3u−1 for reach and 3u for the free squares.	or lower. Then with S − 1 in hand or fewer it reaches no further than 3u − 1, and
+468	38	revise	The old wording about the new penny presupposes what its original word held.	Use the decomposition of the chosen c-on word.	its free squares stop at 3u. So neither the low part nor the penny on c, free squares
+468	39	revise	Showing a missing from these words creates an actual question about which old word held it.	Ask which word carries a.	put back, touches a. On the old board c is loose. So what’s behind c there, the part
+468	40	revise	To get the old lower list I must clear the higher bits and then select the c-off words.	Specify the order of both operations.	that doesn’t touch c once everything past c is struck out, reaches c − 1 with S − 1 in
+468	41	revise	Dropping one row before filtering does not on its own explain the row count after filtering.	Count the c-on independent word removed on each side.	hand. The mark threw away one register’s worth, so that part is the low part and
+469	1	retain	The section name gives the reader a place to return to from this long calculation.		I.4 What a machine can do that a penny can’t   469
+469	2	revise	The old lower list alone reaches the neighbor c−1.	Contrast that reach with the first slip's shortfall to exhibit the extra word.	one thing more at most. The low part alone falls short of c − 1, so there is one thing
+469	3	revise	The argument needs to account for every generator carrying a.	List the first slip, the new c-on word and the extra word y.	more. And it carries a: the old board touches a, and nothing else here does. Walk it.
+469	4	revise	The farthest surviving bit need not yet have been proved equal to a.	Name it t and use t≥a.	Its farthest square is a or beyond, and the low part with S − 2 in hand falls short of
+469	5	revise	To pin t we must show what the support test reads below it.	Show that it reads exactly the first slip with S−2 places.	the square beside that, so the one thing more is pinned on top of the low part. If it
+469	6	revise	A pinned mixture occupies a row but supplies no starting penny.	Use that fact to compare its reach with c−1.	stayed a mixture it would be dead weight, and the reach behind c would be the low
+469	7	revise	A whole penny at t still leaves open why t equals a.	Ask which high bits of y can disappear when cleaning.	part’s, short of c − 1. So the walk keeps a penny there. To keep a penny it has to
+469	8	revise	The two ways of removing bits have different numerical limits.	Give the limits for clearing free and canceling frozen bits.	be rid of everything else the thing had in it, by striking it out or by making it from
+469	9	revise	All bits above 3u survive, including a.	Compare the surviving a with the only high bit of the whole penny.	what’s frozen below, and all of that sits at 3u or lower. The thing carries a, which
+469	10	revise	The spare count is at most S−2 behind c.	Take the reach from a with that allowance.	is past 3u. So the penny is on a, at most S − 2 registers are free behind c, and the
+469	11	revise	Putting an upper and lower bound on the same reach gives c≤a+u.	Check it with the old 10 and new 12.	reach there is at most a + u − 1. It’s at least c − 1. So c is at most a + u.
+469	12	revise	The wall uses two or more registers and positive mark budget.	Leave the budget conditions with the mark induction above.	That’s the wall. With two registers or more and one mark or more, a machine
+469	13	revise	The upper wall also needs the play attaining it.	Refer to the construction already reaching its last square.	that mixes holds no answer whole past (2S − 1) + ( M + 1) · 2S−2 , and the play
+469	14	revise	It is a first appearance of a label's bit that needs its whole predecessor.	Distinguish introducing the bit from eventually having the whole word.	further up gets there, so that is exactly how far it goes. An answer first goes into
+469	15	revise	The construction cannot skip a whole predecessor when first introducing the next label.	Trace first appearances back to the input.	a register only while the one before it is whole, so the play that gets to a wall has
+469	16	revise	The minimum is for visiting a specified answer, so stopping the construction is allowed.	Tell the reader when to stop.	held every answer short of it on the way. So an answer costs the marks of the first
+469	17	revise	Formal labels must remain distinguishable for the lower bound to apply.	Say what happens when actual word values coincide.	wall it’s inside, and no fewer. The walk reads what the registers can be added up
+469	18	revise	Giving an extra button to the search strengthens the upper bound.	Identify precisely which extra move the proof allowed.	to make, so this counts for a machine with the freedom the search had, to add one
+469	19	revise	The construction does not need that button.	State why the two rule sets give the same minimum.	register into another, and all the more for the one above. I had a computer check the
+469	20	revise	Checking many games is corroboration distinct from the induction.	Describe the checks after the proof rather than inside a premise.	pieces. It checked the walk’s three things on every board with few enough squares
+469	21	revise	What did exhaustive testing find for the wall and the anchors?	Give the three-register maxima as concrete numbers.	to try them all. It checked the wall, the anchors and the two counts on every board
+469	22	revise	The two-row exhaustive sweep ends at six marks.	Keep that explicit limit beside the three-row result.	the machine reaches with two registers and up to six marks and with three registers
+469	23	revise	The rough quarter million are qualifying samples rather than all generated wipes.	Give separate qualifying counts for the three stocks.	and up to four. And it tried the two counts on a quarter of a million made-up marks
+469	24	revise	The far-anchor hypothesis has two strict comparisons.	Name both thresholds used to select wipes.	that leave an anchor past 5u and past everything frozen before the mark, with three,
+469	25	revise	“Nothing failed” needs an object and a denominator.	Report exactly which comparisons the samples survived.	four and five registers. Nothing failed.
 469	26	pending			What’s left is to earn the walk’s three things for a machine. It goes the way it
 469	27	pending			went for pennies, a square at a time from the far end, and I’ll leave no case out here
 469	28	pending			either.
