@@ -5391,7 +5391,7 @@ tree takes at least $\bigl(N-S(S+1)/2\bigr)/(S-1)$ marks, and it takes none only
 \end{proposition}
 
 \begin{proof}
-A node that is not the root is on the board when its parent is placed, and since it is placed once it is
+Stop the play on its first root placement. Every node has already been placed at that time, and discarding later moves can only reduce its mark bill. A node that is not the root is on the board when its parent is placed, and since it is placed once it is
 on the board from its own placing until it is lifted. Call an internal node a \emph{head} if it is never
 lifted or is lifted for a mark; the root is a head, and at most $M$ heads are ever lifted. Every other
 internal node is lifted free, with both its children down. For a head $x$ let its \emph{clump} be $x$, the
@@ -5400,7 +5400,7 @@ is one of these or $x$. The clumps divide the nodes of the tree among them, one 
 
 \emph{When $x$ is placed its whole clump is down.} Let $v$ be in the clump, $v\ne x$, and let
 $v=w_0,w_1,\dots,w_j=x$ be the path up. Each $w_i$ with $0<i<j$ is lifted free, so $w_{i-1}$ is down then
-and is lifted later; and $w_{j-1}$ is down when $x$ is placed. So $v$ is lifted after $x$ is placed, and
+and stays at least until that lift; and $w_{j-1}$ is down when $x$ is placed. So $v$ is lifted after $x$ is placed, and
 it was placed before.
 
 \emph{When a head other than the first is placed, a penny lies outside its clump.} List the heads in the

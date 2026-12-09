@@ -1,7 +1,7 @@
 \subsection{Exact times for the height-five tree}
 \label{height-five-distances}
 
-Pick up seven pennies. Here the clock stops as soon as a penny sits on the root. Other pennies can still be on the tree. Allow one paid lift and the earliest you can get there is tick 241. Allow a second mark and you can get there at tick 183. A play written out move by move can settle half the question: you can get there that soon. What rules out tick 182? To rule it out we'll count what can be reached, one tick at a time.
+Pick up seven pennies. Here the clock stops as soon as a penny sits on the root. Other pennies can still be on the tree. Allow one paid lift and the earliest you can get there is tick 241. Allow a second mark and you can get there at tick 183. A play you can follow move by move shows you can get there that soon. What rules out tick 182? To rule it out we'll count what can be reached, one tick at a time.
 
 Starting from an empty tree, the fewest ticks to hold its root are as
 follows. The column is the largest number of paid lifts allowed.
@@ -24,40 +24,19 @@ Start with a fork small enough to draw on your hand. Two leaves feed one root. O
 \input{figs/tree-first-root.tex}
 \fi
 
-Write 1 on an occupied leaf and 0 on an empty one. Describe an internal
-node by its occupancy and the unordered pair of its child descriptions.
-These descriptions identify boards up to child swaps by induction from the
-leaves. Generate moves recursively. At a leaf toggle its occupancy without
-charge. At an internal node with both child roots held, toggle its
-occupancy without charge. With a missing child, an occupied node may
-be lifted for one mark. Also take each move of either child, retain the
-other child and the parent occupancy, and form the new unordered pair.
-Discard placements when the whole board is full. A move at a physical
-address is either at the current root or in exactly one child. Induction
-down that address proves that this enumeration includes its successor
-with the correct mark cost. Conversely, an enumerated move acts at the
-stated root or at the corresponding address in that child.
+Suppose your friend wants to tell you over the phone which fork to draw. For a leaf, say one if it's occupied, zero if it's bare. For the tick-one picture say the parent is bare and just one leaf is occupied. You can draw it with the penny on either side. On a taller tree, describe the two branches the same way. At each fork keep the two descriptions together. Their order doesn't matter. Working up from the leaves proves that matching descriptions identify exactly the boards you can turn into one another by swapping branches. Match each child to its partner, swapping the pair if necessary, then repeat inside the matching branches. Going the other way, any such swap leaves the description alone.
 
-For room $S$ let $H$ be 241, 190 or 161 in order of increasing room.
-Start the empty description at tick zero with zero spent marks. Generate
-successive layers of pairs (description, marks already spent), dropping
-repeated pairs and totals above three. Stop before tick $H$. On each
-description record four labels $d_b$, the smallest generated arrival time
-using at most $b$ marks, clipped at $H$. A missing description has all
-labels $H$. This gives 177,633, 813,439 and 2,918,332 stored descriptions,
-respectively.
+What moves can your friend make from the description? At a leaf, place or lift for free. At a fork with both child roots held, place or lift its root for free. With a missing child you may only lift an occupied root there, for one mark. Or make a move inside either branch, leaving the parent and the other branch alone. Put the resulting two descriptions back together. Reject any placement that would exceed the whole stock. To see why this covers every move, follow its address on the original tree. At each fork either you've arrived at the place to change or the next turn takes you into just one branch. Conversely, any move in our list tells you which root or branch to use on an actual board.
 
-The independent check uses the empty board's $d_0=0$. For every stored
-board and every permitted edge of cost $w$, if $b+w\le3$ and $d_b+1<H$,
-the successor must occur with $d_{b+w}\le d_b+1$. For every board
-holding the root, check each label against the corresponding lower bound
-in the displayed table, using 241 as the finite check for the
-seven-penny zero-mark column. Try to slip a 182-tick play past the check in the seven-penny, two-mark column. Write zero beside its empty board. Each time you make a move you are allowed to add one to the number you wrote. A mark changes which budget column you look in. The check says the number already printed there can never exceed the one you just wrote. Your final board would have to say at most 182. Every board with a penny at the root in that column says at least 183. Which move could have got you there?
+For each stock keep four numbers beside a board description. Here they measure arrival times. Column $b$ asks how soon we can arrive from empty with \emph{at most} $b$ marks, for $b=0,1,2,3$. Use a stopping time $H$. For stocks seven, eight and nine take $H=241,190,161$ respectively. Begin at tick zero with the empty description and no marks spent. Generate all the next pairs (description, marks actually spent) one tick at a time. Drop duplicates already reached and paths over three marks. Record arrivals strictly before $H$. An arrival with one mark can improve columns one, two and three. In any column with no earlier arrival write $H$. A missing board gets $H$ in every column. At the three stocks the numbers of stored descriptions are 177,633, 813,439 and 2,918,332.
 
-The same induction along any play of fewer than
-$H$ ticks now gives a stored board with label at most its elapsed time
-in the appropriate budget. A root reached earlier than a displayed time
-would contradict its label. To get the plays themselves, do one more layer, through tick $H$ inclusive. When a pair first appears, keep one board and move that led to it. If you sort the two child descriptions, keep track of which actual child went where, or simply keep one numbered board as the representative of each pair. Every child swap preserves the moves and their prices. Whichever representative you kept can therefore supply every possible next description. For a budget $b$, stop at the first layer with the root held and at most $b$ marks spent. Following the saved moves back to the empty board and reading them forward gives a play at the time in the table.
+Pick seven pennies and try to sneak through in 182 ticks with two marks. Start with zero beside the empty board. Each move adds one tick to your running count. If it spends a mark, step over one budget column as well. The number already written there must be at most the count you've just reached. But on every board that holds the root the two-mark number is at least 183. With fewer marks the number is at least as large. You couldn't have arrived on tick 182.
+
+Here are the checks that make that argument work for any of the columns. Write $d_b$ for the number beside a board in column $b$. Check $d_0=0$ at the empty board. For every stored board try every legal move of charge $w$. Whenever $b+w\le3$ and $d_b+1<H$, require the successor to be listed, with its $d_{b+w}\le d_b+1$. Finally, on a board holding the root, require each label to be at least the corresponding time in the table. Use 241 for this finite comparison in the seven-penny zero-mark column. That comparison alone rules out arrivals before tick 241. The separate triangle proof rules out reaching the root at any time for free in seven pennies.
+
+Why is it enough to look one move ahead? On any play shorter than $H$, the empty board starts with a label equal to its elapsed time. If the current label is at most the time so far and another tick still falls below $H$, the successor check gives the same inequality after that tick in the appropriate column. A too-early root would therefore carry a label smaller than the root check permits.
+
+To get a play you can follow by hand, generate one more layer, including tick $H$. The first time you reach a new pair, keep the actual numbered board, the preceding pair and the move that got you there from its saved board. Use this saved board to generate successors. The mirror argument ensures that any board with its description can supply every next description at the same price. For each budget, stop at the first layer with a root held and no more marks spent than that budget. Follow the saved pairs back to empty. Read the moves forwards and each penny starts where the preceding moves left it.
 
 Here is the whole 183-tick play from the chapter. Number the root 1. The children of $j$ are $2j$ and $2j+1$, down to the leaves numbered 32 through 63. Begin with seven pennies in hand. At each number put a penny down if the place is empty, or lift the penny if it's there. Read across each row.
 
@@ -86,14 +65,10 @@ First tick & Nodes to toggle, in order\\
 \end{tabular}
 \end{center}
 
-There are just two paid lifts. On tick 72 lift the penny on 4, and on tick 178 lift the one on 31. Every other lift has its children present or is at a leaf. The last move puts a penny on the root. That settles the half of the claim you can check by playing it.
+There are just two paid lifts. At the end of the row beginning at 61, tick 72 lifts 4. Its children 8 and 9 are both gone. Near the end of the row beginning at 169, tick 178 lifts 31. This time one child, 63, is still there. The other, 62, is gone. Missing one child costs just as much as missing both. The last three moves place 3, lift 7 and place 1. You're holding the root on tick 183, and all seven pennies are down.
 
-To find the same drawing again in the table, give it a number. For this numbering, a leaf has base $B_0=2$ and a
-height-one node has base $B_1=6$. At height $j+1$ with $j\ge1$ set
-$B_{j+1}=2B_j^2$. Let $f$ be the occupancy bit and $a\le b$ the
-sorted child codes. At height one store $f+2(a+b)$. The sum $0,1,2$
-determines the unordered leaf pair. Higher up store $f+2(a+B_j b)$.
-Parity recovers $f$. Division and remainder recover the two child codes,
-so the encoding loses only their order. All height-five codes and the
-intermediate products fit in a 63-bit signed integer.
-The three counts were checked by computer using these node and move rules. The eleven times can also be regenerated from the empty board by the layer calculation above.
+A last detail, if you want to reproduce the count. How do you tell quickly whether you've seen the same description before? Give it a whole number you can take apart again. A leaf takes two codes, 0 or 1. For a single fork let $f$ be 1 if the parent is held, 0 if it's bare. Add twice the number of occupied leaves to $f$. The tick-one picture gets 2, whichever leaf you filled. The fully occupied fork gets 5. The six possible codes run from 0 to 5.
+
+At the next fork you have two child codes, each less than six. Put the smaller one $a$ first and the larger $b$ second, taking either order for a tie. Store $f+2(a+6b)$. Try a held parent and children coded 2 and 5. Its number is 65. The odd number tells you the parent is held. Take off the one, halve 64 and divide 32 by six. The quotient is five and the remainder is two. You have both children back, up to the swap we meant to forget.
+
+In general let $B_j$ be the base for a child of height $j$. The leaf has $B_0=2$ and the first fork has $B_1=6$ by the special leaf-pair count. Above that, store $f+2(a+B_j b)$ with $0\le a\le b<B_j$. The remainder on division by two gives $f$. Subtract it, halve the result and divide by $B_j$ to recover $a$ and $b$. Every result is below $B_{j+1}=2B_j^2$. Starting at six this gives 72, then 10,368, then 214,990,848, then 92,442,129,447,518,208 at height five. Even that upper bound is below $2^{62}$, so the codes and the products needed to form them fit in a signed 63-bit integer. This numbering gives a reproducible key for the three counts. The exclusion of shorter plays and the plays that attain the printed times come from the move checks above.

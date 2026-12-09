@@ -1,8 +1,8 @@
-\begin{thfigure}{The tree of height three at two ticks a node, with five pennies and one mark, sorted into clumps. A head is a penny that's never lifted, or the one lifted for the mark, and its clump is whatever came off free beneath it.}
+\begin{thfigure}{Read the shaded patches in the order their heads went down. The red ring is 4, lifted later for the mark. The five dark heads stayed down. Each label gives a ceiling on the clump's size. Count the circles inside a patch for its actual size.}
 \begin{tikzpicture}[x=1cm,y=1cm]
   \def\penny#1#2{\fill[th-paper] (#1,#2) circle (0.27);\fill[th lighthatch] (#1+0.05,#2-0.06) circle (0.25);\thshut{#1}{#2}{0.23}}
   \def\bare#1#2{\fill[th-paper] (#1,#2) circle (0.23);\thdot{#1}{#2}{0.23}}
-  \tikzset{clump/.style={th lighthatch},rim/.style={th faint,line width=0.5pt}}
+  \tikzset{clump/.style={th lighthatch},rim/.style={draw=black!55,line width=0.5pt}}
   % the clumps, as patches of shade under the tree
   \foreach \s in {0,5.2,7.8} {
     \fill[clump] plot[smooth cycle,tension=0.6] coordinates {(\s+1.35,2.0) (\s+2.55,0.15) (\s+2.4,-0.5) (\s+0.3,-0.5) (\s+0.15,0.15)};
@@ -25,12 +25,16 @@
   \penny{2.65}{2.8}\penny{6.55}{1.4}\penny{9.15}{1.4}\penny{7.85}{2.8}\penny{5.25}{4.2}
   \fill[th-paper] (1.35,1.4) circle (0.26);
   \thring[th red]{1.35}{1.4}{0.24}
-  \node[th redlabel,anchor=east,align=right] at (1.0,1.95) {lifted for\\the mark};
+  \node[th redlabel,anchor=east,align=right] at (1.0,1.95) {4 lifted for\\the mark};
+  \node[font=\small\bfseries,anchor=east] at (2.37,2.8) {2};
+  \foreach \x/\y/\v in {1.35/1.4/4,3.95/1.4/5,0.7/0/8,2.0/0/9,3.3/0/10,4.6/0/11} {
+    \node[font=\scriptsize,inner sep=0pt] at (\x,\y) {\v};
+  }
   % how big each clump may be, in the order the heads went on
-  \foreach \x/\l in {1.35/{first on: room for 5}, 3.95/{second: room for 4}, 6.55/{third: room for 4}, 9.15/{fourth: room for 3}} {
+  \foreach \x/\l in {1.35/{1st: up to 5}, 3.95/{2nd: up to 4}, 6.55/{3rd: up to 4}, 9.15/{4th: up to 3}} {
     \node[th small,anchor=north] at (\x,-0.62) {\l};
   }
-  \node[th small,anchor=west] at (8.45,2.95) {fifth: room for 2};
-  \node[th small,anchor=west] at (5.85,4.3) {the root, last: room for 1};
+  \node[th small,anchor=west] at (8.45,2.95) {5th: up to 2};
+  \node[th small,anchor=west] at (5.85,4.3) {root last: up to 1};
 \end{tikzpicture}
 \end{thfigure}
