@@ -17811,200 +17811,200 @@ page	line	decision	reading	revision	original
 525	16	retain	Compare each of the five actual no-mark stocks with the same five heights' necessary stocks.		pace takes 4, 6, 8, 13 and 18 pennies for heights two to six, where the count alone
 525	17	revise	At height three, five pennies passes the bound yet its free clock misses the target.	Use that checked case to show why a tree need not reach the strip wall.	would let 4, 5, 8, 11 and 16 through. In the bare room of h + 2 it takes 1, 5, 13 and
 525	18	retain	The four exact bare-stock price figures stay associated with heights three through six.		27 marks for heights three to six.
-525	19	pending			I.18 What has to stay down to run at full speed?
-525	20	pending			A full tree with N nodes and S pennies can reach the root in 2N − S ticks only by
-525	21	pending			placing each node once and finishing with S pennies. Draw two tally columns, one
-525	22	pending			for putting down and one for taking back. Try a seven-node tree with five pennies.
-525	23	pending			Covering the root requires that both its children have been covered. They in turn
-525	24	pending			needed all four leaves. That’s at least seven placements. If at most five pennies can
-525	25	pending			still be down, at least two had to come back, making at least nine ticks. In general,
-525	26	pending			if you put down P pennies over the play and end with f on the board, you picked
-525	27	pending			up P − f . The clock reads P + ( P − f ) = 2P − f . Since P ≥ N and f ≤ S, the clock
-525	28	pending			reaches the proposed floor only with P = N and f = S.
-525	29	pending			Take a parent with two leaves underneath. When the parent goes on, both leaves
-525	30	pending			are down. If the parent has to come off clean, the leaves must still be there then.
-525	31	pending			At this pace a leaf you picked up couldn’t be put back: there isn’t a spare tick for a
-525	32	pending			second placement. Follow that reasoning one fork further up and you start to see
-525	33	pending			which pennies have to be on the board together.
-525	34	pending			Call the root a head. Call any other internal node a head if its penny is retained
-525	35	pending			to the end or removed for a mark. Partition the tree into groups by assigning every
-525	36	pending			node to its nearest head at or above it. Immediately below each group is a fringe of
-525	37	pending			smaller full subtrees, one per head cut off from the group. When a head is placed,
-525	38	pending			every node of its group is down. In fact both children are down when their parent is
-525	39	pending			placed. If the parent is internal to the group and is later lifted, its lift is clean and
-526	1	pending			526   I Working out the strip, the tree and the registers
-526	2	pending			still requires both children. Following the path upward therefore keeps each such
-526	3	pending			child down until the group head is placed. The same argument keeps the head of
-526	4	pending			each fringe subtree down until the new group head goes on.
-526	5	pending			Consider a forward schedule at the moments when heads are placed. A head is
-526	6	pending			exposed while it waits for the group above it to be built. The other heads that must
-526	7	pending			still take room are those permanently retained after their parent group has been
-526	8	pending			computed. Write F for the multiset of heights of the exposed heads and g for the
-526	9	pending			number of those retained pennies. If three waiting heads have heights one, one and
-526	10	pending			two, the list for F reads 1, 1, 2. Both ones matter because two different pennies are
-526	11	pending			waiting. That’s what counting a multiset does. To compute a new group of size c,
-526	12	pending			all previous exposed heads, those g pennies, and all c nodes of the new group fit
-526	13	pending			together. They occupy disjoint nodes on the original board at the placement of that
-526	14	pending			group’s head. A fringe head designated for a paid lift can be dropped immediately
-526	15	pending			after its parent group is computed and cleaned. This uses no more marks than the
-526	16	pending			original play.
-526	17	pending			These conditions suffice to build a schedule. With the fringe heads held, place
-526	18	pending			the group from the leaves upward. After its head is placed, clean every other group
-526	19	pending			node from parent to child. Every required child is still present at the time of the lift.
-526	20	pending			Retain the designated fringe heads as permanent pennies, and lift the rest, spending
-526	21	pending			at most one mark each. This proves both directions of the reduction and allows
-526	22	pending			groups in different branches to be interleaved.
-526	23	pending			To count the marks, read the last placement backward. Which smaller groups
-526	24	pending			had to be waiting on the board just before it? For height k write n(k) = 2k+1 − 1.
-526	25	pending			The possible fringes of a group are obtained recursively, independently at its two
-526	26	pending			children. Include a leaf. At an internal child either cut there, contributing its height
-526	27	pending			to the fringe, or include it and choose its fringe recursively. For fringe B the group
-526	28	pending			size is c = n(k ) − ∑ j∈ B n( j). Let D ( F, g) be the minimum number of designated
-526	29	pending			paid lifts needed to realize the indicated state. The empty forest has value zero for
-526	30	pending			g = 0 and infinity otherwise. To obtain its other entries, choose the last head k ∈ F
-526	31	pending			and one of its fringes B. The previous exposed forest was P = ( F \ {k}) ⊎ B. If the
-526	32	pending			previous number of permanently retained pennies was u, precisely d = | B| + u − g
-526	33	pending			fringe heads must be dropped. Minimize
-526	34	pending			D ( P, u) + d       subject to       u ≥ 0,   0 ≤ d ≤ | B |,   | P| + u + c ≤ S.
-526	35	pending			An empty set of choices has value infinity. This is a terminating calculation since the
-526	36	pending			total number of tree nodes represented in P is smaller than in F by c ≥ 1. Minimize
-526	37	pending			D ({ h}, g) over 0 ≤ g < S. Use a minimizing choice at each stage to recover the
-526	38	pending			placements and lifts. Stop at the first root placement. If the final board has fewer
-526	39	pending			than S pennies, skip a lift after the last full board, or any lift if no board was full.
-526	40	pending			There is such a lift because every node was placed and N ≥ S. Its penny stays to
-527	1	pending			I.18 What has to stay down to run at full speed?   527
-527	2	pending			the end, cannot be placed a second time, and can only help later lifts. Repeat until
-527	3	pending			the final board is full. The schedule then takes exactly 2N − S ticks.
-527	4	pending			For (h, S) = (4, 6), (5, 7), (6, 8) the recurrence returns 5, 13, 27 marks. For
-527	5	pending			heights five and six the last rooms at which it returns one mark are 12 and 17, and
-527	6	pending			the following rooms return zero. At height six the resulting plays take 246 ticks
-527	7	pending			with eight pennies and 27 marks, and 236 ticks with eighteen pennies and zero
-527	8	pending			marks. Coq replays both lists on the numbered tree. At heights four and five a
-527	9	pending			separate physical board certificate, using the preceding section’s move test at every
-527	10	pending			retained budget, excludes a 56-tick play with six pennies and at most four marks,
-527	11	pending			and a 119-tick play with seven pennies and at most twelve marks. For the last three
-527	12	pending			exclusions a smaller certificate uses only the following two necessary inequalities.
-527	13	pending			Immediately before a new head is placed, let P be the forest of exposed heads
-527	14	pending			and a the number of earlier heads. A head stays down through the placement of
-527	15	pending			its enclosing group head. Its parent either is that head or must be lifted clean after
-527	16	pending			that head is placed, with the child present. Consequently every head of P is down.
-527	17	pending			Every node of the new group is down when its head goes on, and the two sets are
-527	18	pending			disjoint. Thus c + | P| ≤ S. At most M of the a earlier heads could already have
-527	19	pending			been removed, since each such removal costs a mark. This gives c + a ≤ S + M
-527	20	pending			independently of how lifts were scheduled.
-527	21	pending			Label each forest F by a lower bound L( F ) on the number of heads already
-527	22	pending			placed. Start with L(∅) = 0. Choose a last head k in F, enumerate its possible
-527	23	pending			fringes B as above and form P = ( F \ {k}) ⊎ B. Discard a choice if c + | P| > S or
-527	24	pending			c + L( P) > S + M. Set L( F ) to the minimum of 1 + L( P) over the surviving choices,
-527	25	pending			capped at N + 1, using N + 1 for an empty minimum. This recurses on strictly fewer
-527	26	pending			nodes. Induction on the actual moves proves the bound. A placement of a head
-527	27	pending			exchanges its earlier fringe for the new head. Every other move leaves the forest
-527	28	pending			unchanged. Both inequalities hold at the exchange and the true number of heads
-527	29	pending			increases by one. At the root the forest is { h}, and at most N distinct heads have
-527	30	pending			been placed. A label of N + 1 rules out the proposed budget.
-527	31	pending			For (h, S, M ) = (5, 12, 0), (6, 17, 0), (6, 8, 26) the root labels are respectively
-527	32	pending			64, 128, 128. The tables contain 183, 1430 and 386 nonempty forests. The accom-
-527	33	pending			panying Coq proof derives the forest transition from the numbered game, checks
-527	34	pending			every possible last head and fringe in each table and verifies all three exclusions
-527	35	pending			in the kernel. The two zero-mark floors also exclude every smaller room, since the
-527	36	pending			same inequalities hold there. Together with the attaining plays this proves all the
-527	37	pending			minima in row T27.
-527	38	pending			Is there a price list, as there was for the strip? Not one I can write down, and I
-527	39	pending			looked. Each rule that fitted the small trees broke at height six, and the best plays
-527	40	pending			stop being the tidy ones: among the fastest the computer turned up are plays that
-527	41	pending			leave pennies lying in a finished branch and work two branches at once. One result
-528	1	pending			528   I Working out the strip, the tree and the registers
-528	2	pending			says the trouble isn’t mine alone. For a graph you’re simply handed, finding the
-528	3	pending			fewest pennies with no marks is as hard as any problem that can be solved in a
-528	4	pending			reasonable amount of memory, which Chan, Lauria, Nordström and Vinyals proved
-528	5	pending			in 2015, and the game with marks has that game inside it. So no formula of this
-528	6	pending			chapter’s kind covers every graph, unless everything that fits in memory is also quick.
-528	7	pending			What can always be done is to answer for the graph in front of you. Its boards are
-528	8	pending			finite, so for any pennies, marks and ticks you name, trying every game either finds
-528	9	pending			a play or shows there’s none.
-528	10	pending			One question about the tree had its answer waiting. With no marks and the
-528	11	pending			least room, how many ticks does reaching and tidying take? Balagopal Komarath,
-528	12	pending			Jayalal Sarma and Saurabh Sawlani showed, in a paper posted in 2016 and printed
-528	13	pending			in 2018, that it’s far fewer than had been thought, though their bound still outgrows
-528	14	pending			every fixed power of the tree’s size, and they put first on their list of open problems
-528	15	pending			whether a fixed power is enough. It is. The play that shows it is the one you’ve
-528	16	pending			already walked through, Chan and his coauthors’ walk down the right-hand edge,
-528	17	pending			and all that’s left is to count its ticks.
-528	18	pending			Every left-hand branch is done once going in and undone once coming out, and
-528	19	pending			undoing takes as many ticks as doing. So does the bottom tree. The edge is climbed
-528	20	pending			once. So a tree costs twice each of its branches, twice its bottom tree, and the climb.
-528	21	pending			The climb is the one from before. To leave one penny on the top square of an edge,
-528	22	pending			find the biggest power of two that’s short of the top, leave a penny alone on that
-528	23	pending			square, do what’s left of the edge from there in the same manner, and then take
-528	24	pending			the first penny back by running its moves backwards. One square is one tick. Two
-528	25	pending			squares are 3 ticks, three are 7, four are 9. An edge of 2, 4 or 8 squares is three
-528	26	pending			climbs of an edge half as long, so each doubling triples the ticks. And an edge of
-528	27	pending			more than 2q−1 squares and no more than 2q is a climb of 2q−1 squares done and
-528	28	pending			undone and a climb of what’s left, which is no more than 2q−1 squares itself. So an
-528	29	pending			edge of no more than 2q squares takes no more than 3q ticks.
-528	30	pending			Now the first few trees. A leaf is one tick. Height one is a leaf on the left
-528	31	pending			and a leaf at the bottom, each put on and taken off, and one square of edge:
-528	32	pending			2 + 2 + 1 = 5. At height two the branch and the bottom tree both have height one,
-528	33	pending			and the edge is one square: 10 + 10 + 1 = 21. At height three the branches have
-528	34	pending			heights two and one, the bottom tree has height one, and the edge is two squares:
-528	35	pending			2 · (21 + 5) + 10 + 3 = 65. Heights four and five come to 199 and 599. At height
-528	36	pending			six the walk stops after one step, with a branch and a bottom tree both of height
-528	37	pending			five: 4 · 599 + 1 = 2,397.
-528	38	pending			Look at how the count grows from one height to the next. Most of the time the
-528	39	pending			taller tree has the same walk as the shorter with one more branch at the top of it,
-528	40	pending			and that branch is a tree of the shorter height. So the new count is the old count,
-528	41	pending			and twice the old count for the new branch, and whatever one more square adds to
-529	1	pending			I.18 What has to stay down to run at full speed?   529
-529	2	pending			the climb: three times the old count plus a small extra. The extra is 2 ticks when the
-529	3	pending			edge grows to two squares, 4 to three, 2 to four, 10 to five. It’s always one more
-529	4	pending			than a power of three. When the edge grows from 2q squares to one more, the climb
-529	5	pending			goes from 3q ticks to twice that and one, so the extra is 3q + 1.
-529	6	pending			Anywhere else the longer climb and the shorter one open with the same first leg,
-529	7	pending			there and back, and what’s left of each is a shorter edge, the two a square apart, so
-529	8	pending			the extra is one that’s already been counted. So a longer edge never takes fewer
-529	9	pending			ticks.
-529	10	pending			The exceptions are the heights where the room goes up a penny and the walk
-529	11	pending			starts stopping somewhere new: heights one, two and six, then 134, and after that a
-529	12	pending			height of forty-one digits. There the walk is a single step, the branch and the bottom
-529	13	pending			tree are both the tree one level shorter, and the count is four times the old one and
-529	14	pending			a tick.
-529	15	pending			So the count is three to the height, give or take, for a tree with two to the height
-529	16	pending			leaves. From height six to 133 it triples at every level and adds its extra. At height
-529	17	pending			six it’s 2,397, which is 3.2881 times 36 . Divide the count by 3h and tripling leaves
-529	18	pending			the answer where it was. Only the extras move it. They add 2 over 37 , then 4 over
-529	19	pending			38 , 2 over 39 and 10 over 310 , which come to 0.0018 together, and after that next to
-529	20	pending			nothing, because the count goes on tripling and the extras don’t: by height eleven
-529	21	pending			the count is over half a million and the extra is 2 ticks. Worked out height by height,
-529	22	pending			the number creeps from 3.2881 to 3.2899 and stops. So up to height 133 the play
-529	23	pending			takes fewer than 3.29 · 3h ticks. Set that against the size of the tree. A tree of height
-529	24	pending			h has N = 2h+1 − 1 nodes, so N + 1 is 2h+1 . Two to the power 1.585 is a shade over
-529	25	pending			three, so ( N + 1)1.585 is more than 3h+1 , which is 3 · 3h . And 3.29 is less than 1.1
-529	26	pending			times 3. So with no marks, in the least room there is, a tree of N nodes is reached
-529	27	pending			and tidied in fewer than 1.1 ( N + 1)1.585 ticks at every height up to 133.
-529	28	pending			The question was about every height. Past 133 the play is the same with one
-529	29	pending			more penny. From height 134 the walk stops at a bottom tree of height 133 and
-529	30	pending			the room is h + 5, which is again the least by the same theorem. That holds up to
-529	31	pending			a height of forty-one digits, where the room goes up once more, and so on. The
-529	32	pending			same two rules go on for good. So two things hold all the way up. The count
-529	33	pending			at least triples at every level, which makes it at least 3h . And it never more than
-529	34	pending			quadruples and adds one. Where it’s four times and a tick that’s plain. Where it’s
-529	35	pending			three times and an extra, the extra is no more than the whole climb. The edge is
-529	36	pending			m squares for some m no bigger than h, and m is never more than 2m−1 , so the
-529	37	pending			climb is at most 3m−1 ticks. That’s no more than 3h−1 , and the old count is at least
-529	38	pending			that. Now start from the leaf’s one tick and quadruple and add one, h times. You
-529	39	pending			get 1 + 4 + 16 + · · · + 4h , which is (4h+1 − 1)/3. And 4h+1 is ( N + 1)2 , so that’s
-529	40	pending			N ( N + 2)/3, which is never more than N 2 , because N + 2 is never more than 3N.
-530	1	pending			530   I Working out the strip, the tree and the registers
-530	2	pending			At every height whatever, the play takes no more than N 2 ticks. A fixed power is
-530	3	pending			enough, and two will do.
-530	4	pending			Komarath, Sarma and Sawlani’s own recursion comes to nearly the same once
-530	5	pending			its terms are added up instead of each being bounded by the largest. I had the
-530	6	pending			play written out move by move for every height up to nine and each move checked
-530	7	pending			against the rules, and the pennies and the ticks came out as counted here. It isn’t
-530	8	pending			the fastest play. For the tree of height four a computer trying every game finds 155
-530	9	pending			ticks where this play takes 199. To leave the root alone, every one of the N nodes
-530	10	pending			must go on and the other N − 1 must come off, so the floor is 2N − 1 ticks. The
-530	11	pending			fastest is somewhere between, and that’s as near as I can put it.
+525	19	retain	The heading asks about occupied slots during the move, the right question for a minimum-room proof.		I.18 What has to stay down to run at full speed?
+525	20	retain	Full speed here means exactly two N minus stock, for the reach finish.		A full tree with N nodes and S pennies can reach the root in 2N − S ticks only by
+525	21	retain	Equality requires one visit per node and a full finish; the two tally columns will show why.		placing each node once and finishing with S pennies. Draw two tally columns, one
+525	22	retain	Seven places and five available pennies give a hand-checkable instance.		for putting down and one for taking back. Try a seven-node tree with five pennies.
+525	23	retain	Reaching the root forces every dependency to have been placed.		Covering the root requires that both its children have been covered. They in turn
+525	24	retain	Seven placements with only five still down imply at least two lifts.		needed all four leaves. That’s at least seven placements. If at most five pennies can
+525	25	retain	Nine ticks supply the numerical lower bound before generalizing it.		still be down, at least two had to come back, making at least nine ticks. In general,
+525	26	retain	Placements P and final occupied places f determine removals without any assumptions about move order.		if you put down P pennies over the play and end with f on the board, you picked
+525	27	retain	The two inequalities on placements and final stock give the clock floor.		up P − f . The clock reads P + ( P − f ) = 2P − f . Since P ≥ N and f ≤ S, the clock
+525	28	retain	Equality requires both individual inequalities to be equalities.		reaches the proposed floor only with P = N and f = S.
+525	29	revise	The single parent above two leaves is already familiar from the previous page.	Take the two shaded groups headed by 4 and 2 from the actual fifteen-place diagram.	Take a parent with two leaves underneath. When the parent goes on, both leaves
+525	30	retain	Both leaves must be present at placement and at a later free parent lift if there is one.		are down. If the parent has to come off clean, the leaves must still be there then.
+525	31	retain	One placement per node prevents a child returning after an early lift.		At this pace a leaf you picked up couldn’t be put back: there isn’t a spare tick for a
+525	32	revise	Going one fork higher needs an actual move sequence to establish what is held.	Place 10, 11, 5 and 2 while 4 stays down from its earlier group.	second placement. Follow that reasoning one fork further up and you start to see
+525	33	revise	The occupied board can be counted with the original five pennies.	Ask the reader to identify the four in the new patch and the one outside it.	which pennies have to be on the board together.
+525	34	retain	All heads used here are internal nodes; the root is a head at the reach finish.		Call the root a head. Call any other internal node a head if its penny is retained
+525	35	retain	The two kinds of internal heads are retained nodes and charged removals.		to the end or removed for a mark. Partition the tree into groups by assigning every
+525	36	retain	Nearest-head assignment partitions the places including the leaves.		node to its nearest head at or above it. Immediately below each group is a fringe of
+525	37	revise	The term fringe needs a visible referent.	Show the one waiting head 4 at the lower edge of the group under 2.	smaller full subtrees, one per head cut off from the group. When a head is placed,
+525	38	retain	The group members coexist when their head goes down.		every node of its group is down. In fact both children are down when their parent is
+525	39	retain	A freely removed internal member cannot release its children too early.		placed. If the parent is internal to the group and is later lifted, its lift is clean and
+526	1	retain	The running appendix heading continues the group proof across the turn.		526   I Working out the strip, the tree and the registers
+526	2	retain	At a free lift both supports are needed; each could be placed only once.		still requires both children. Following the path upward therefore keeps each such
+526	3	retain	Following the support relation pins down the group until its head goes on.		child down until the group head is placed. The same argument keeps the head of
+526	4	retain	The same reasoning extends just below the group to its fringe heads.		each fringe subtree down until the new group head goes on.
+526	5	retain	A forward scan looks only at head placements while still counting surviving pennies.		Consider a forward schedule at the moments when heads are placed. A head is
+526	6	revise	Exposed means a waiting answer with a future user above it.	Give 4 a specific next user, 2, before introducing the waiting list.	exposed while it waits for the group above it to be built. The other heads that must
+526	7	retain	Some heads stay permanently even after that last user has the answer.		still take room are those permanently retained after their parent group has been
+526	8	retain	F records heights and g counts already used but retained heads.		computed. Write F for the multiset of heights of the exposed heads and g for the
+526	9	retain	Repeated heights refer to distinct waiting physical pennies.		number of those retained pennies. If three waiting heads have heights one, one and
+526	10	retain	Two ones must survive in the list even after sorting.		two, the list for F reads 1, 1, 2. Both ones matter because two different pennies are
+526	11	retain	It is useful to define a multiset by what a reader keeps and what they forget.		waiting. That’s what counting a multiset does. To compute a new group of size c,
+526	12	retain	The c new nodes, g retained pennies and the waiting heads must all fit together.		all previous exposed heads, those g pennies, and all c nodes of the new group fit
+526	13	retain	Their disjointness is essential to adding the three counts.		together. They occupy disjoint nodes on the original board at the placement of that
+526	14	retain	A designated paid lift can move earlier only after the new group has used its fringe.		group’s head. A fringe head designated for a paid lift can be dropped immediately
+526	15	retain	Clearing the group first protects the fringe dependencies during cleanup.		after its parent group is computed and cleaned. This uses no more marks than the
+526	16	retain	The construction's charge must be bounded by the price on the original schedule.		original play.
+526	17	retain	Working from fringe upward places every new node with both inputs ready.		These conditions suffice to build a schedule. With the fringe heads held, place
+526	18	retain	Cleanup reverses that dependency order after the head is held.		the group from the leaves upward. After its head is placed, clean every other group
+526	19	revise	The original free-lift claim deserves an actual example.	Remove 5 while 10 and 11 are down, then remove the leaves.	node from parent to child. Every required child is still present at the time of the lift.
+526	20	revise	The old fringe may be retained or released once the group is clear.	Compare the two bills from keeping or lifting 4 on this exact board.	Retain the designated fringe heads as permanent pennies, and lift the rest, spending
+526	21	retain	The releases cost at most one mark apiece.		at most one mark each. This proves both directions of the reduction and allows
+526	22	retain	The ordering argument permits work on different branches so the calculation need not assume tidy subtrees.		groups in different branches to be interleaved.
+526	23	retain	Reading the last group backwards is an efficient way to enumerate the cheaper histories.		To count the marks, read the last placement backward. Which smaller groups
+526	24	retain	The number of nodes below and including a height-k head is two to k plus one minus one.		had to be waiting on the board just before it? For height k write n(k) = 2k+1 − 1.
+526	25	retain	Fringe choices are independent in the two child subtrees.		The possible fringes of a group are obtained recursively, independently at its two
+526	26	retain	Leaves always belong to their enclosing group instead of becoming heads.		children. Include a leaf. At an internal child either cut there, contributing its height
+526	27	retain	An internal child is either the boundary head or part of the group being built.		to the fringe, or include it and choose its fringe recursively. For fringe B the group
+526	28	revise	Subtract whole trees at the cuts, not just a single node per cut.	Calculate seven minus three equals four on the group under 2.	size is c = n(k ) − ∑ j∈ B n( j). Let D ( F, g) be the minimum number of designated
+526	29	retain	The dynamic value asks for a minimum expenditure given both the waiting list and retained count.		paid lifts needed to realize the indicated state. The empty forest has value zero for
+526	30	retain	A nonzero old-penny count with empty forest cannot be the initial state.		g = 0 and infinity otherwise. To obtain its other entries, choose the last head k ∈ F
+526	31	revise	Removing one occurrence of k matters when tree heights repeat.	Say how to undo that last entry and restore its list of fringe heights.	and one of its fringes B. The previous exposed forest was P = ( F \ {k}) ⊎ B. If the
+526	32	retain	Subtracting g from u plus the number of fringe entries counts lifted heads.		previous number of permanently retained pennies was u, precisely d = | B| + u − g
+526	33	revise	This expression follows from retained heads increasing exactly by the fringe heads kept.	Write g as old retained plus fringe size minus releases before rearranging.	fringe heads must be dropped. Minimize
+526	34	revise	Place the three feasibility tests after an actual feasible five-slot choice.	Work both possible retained counts on the one-element fringe.	D ( P, u) + d       subject to       u ≥ 0,   0 ≤ d ≤ | B |,   | P| + u + c ≤ S.
+526	35	retain	No surviving predecessor describes an impossible target state.		An empty set of choices has value infinity. This is a terminating calculation since the
+526	36	retain	Each recursion removes a nonempty group from the represented trees, proving termination.		total number of tree nodes represented in P is smaller than in F by c ≥ 1. Minimize
+526	37	retain	The final state keeps a root plus fewer than S old pennies.		D ({ h}, g) over 0 ≤ g < S. Use a minimizing choice at each stage to recover the
+526	38	retain	Stop at the first root; a schedule can still have spare slots at that time.		placements and lifts. Stop at the first root placement. If the final board has fewer
+526	39	retain	An omitted lift must occur after the last full board so its retained penny continues to fit.		than S pennies, skip a lift after the last full board, or any lift if no board was full.
+526	40	retain	Every original node was placed, guaranteeing a removable lift if the final stock is short.		There is such a lift because every node was placed and N ≥ S. Its penny stays to
+527	1	retain	The running heading keeps the exact full-speed task visible before its result.		I.18 What has to stay down to run at full speed?   527
+527	2	retain	A skipped lift cannot obstruct a later placement on its own square because no square is revisited.		the end, cannot be placed a second time, and can only help later lifts. Repeat until
+527	3	retain	A full final board after exactly N placements guarantees the target clock, independently of move order.		the final board is full. The schedule then takes exactly 2N − S ticks.
+527	4	retain	Pair each exact price with its stock and tree height.		For (h, S) = (4, 6), (5, 7), (6, 8) the recurrence returns 5, 13, 27 marks. For
+527	5	revise	The last one-mark stocks at heights five and six differ by five pennies.	Give the one-mark and free stocks as two sentences using the actual heights.	heights five and six the last rooms at which it returns one mark are 12 and 17, and
+527	6	revise	At height six both clocks concern 127 places.	Compute both full-speed times from 254 minus stock.	the following rooms return zero. At height six the resulting plays take 246 ticks
+527	7	retain	The smaller-stock schedule incurs 27 marks and the larger-stock schedule zero.		with eight pennies and 27 marks, and 236 ticks with eighteen pennies and zero
+527	8	retain	Attaining plays can be checked move by move on numbered places.		marks. Coq replays both lists on the numbered tree. At heights four and five a
+527	9	retain	The companion table certifies an exclusion on actual numbered boards.		separate physical board certificate, using the preceding section’s move test at every
+527	10	retain	56 ticks with four marks cannot meet the six-penny height-four goal.		retained budget, excludes a 56-tick play with six pennies and at most four marks,
+527	11	retain	119 ticks with twelve marks cannot meet the seven-penny height-five goal.		and a 119-tick play with seven pennies and at most twelve marks. For the last three
+527	12	retain	Introduce the smaller table by the two counts every actual schedule must satisfy.		exclusions a smaller certificate uses only the following two necessary inequalities.
+527	13	retain	P is the list of exposed heads immediately before placement, while a counts all earlier heads.		Immediately before a new head is placed, let P be the forest of exposed heads
+527	14	retain	Retaining an exposed head through its next user's group follows from its future support obligation.		and a the number of earlier heads. A head stays down through the placement of
+527	15	retain	A clean later lift also pins down the fringe child at the current placement.		its enclosing group head. Its parent either is that head or must be lifted clean after
+527	16	retain	The waiting heads cannot be counted as part of the new group.		that head is placed, with the child present. Consequently every head of P is down.
+527	17	retain	The disjoint stock counts give c plus the size of P at most S.		Every node of the new group is down when its head goes on, and the two sets are
+527	18	retain	No more than M of the a earlier heads can already have been removed.		disjoint. Thus c + | P| ≤ S. At most M of the a earlier heads could already have
+527	19	retain	Thus all but at most M earlier heads still compete for the same S slots.		been removed, since each such removal costs a mark. This gives c + a ≤ S + M
+527	20	retain	This second inequality makes no order assumption about the intervening free lifts.		independently of how lifts were scheduled.
+527	21	retain	L gives a lower bound on an actual number of placements, not a move price.		Label each forest F by a lower bound L( F ) on the number of heads already
+527	22	retain	The empty-list base needs zero old placements and the other entries try a last head.		placed. Start with L(∅) = 0. Choose a last head k in F, enumerate its possible
+527	23	retain	Strike out choices using either the current outside stock or the accumulated head bound.		fringes B as above and form P = ( F \ {k}) ⊎ B. Discard a choice if c + | P| > S or
+527	24	retain	Taking one plus the smallest surviving predecessor adds the new placement.		c + L( P) > S + M. Set L( F ) to the minimum of 1 + L( P) over the surviving choices,
+527	25	retain	The value N plus one represents a bound that cannot be met by an actual play.		capped at N + 1, using N + 1 for an empty minimum. This recurses on strictly fewer
+527	26	retain	Backward recursion terminates on fewer represented nodes again.		nodes. Induction on the actual moves proves the bound. A placement of a head
+527	27	retain	Only the placement of a head changes the waiting list by replacing its fringe.		exchanges its earlier fringe for the new head. Every other move leaves the forest
+527	28	retain	Ordinary moves cannot advance the head count.		unchanged. Both inequalities hold at the exchange and the true number of heads
+527	29	retain	The final root list has one entry but the history may have many head placements.		increases by one. At the root the forest is { h}, and at most N distinct heads have
+527	30	revise	N distinct nodes cannot produce N plus one distinct heads on a full-speed run.	Use 128 placements on a 127-place tree to give the cutoff physical meaning.	been placed. A label of N + 1 rules out the proposed budget.
+527	31	revise	Three long tuples mix height, stock and budget with the resulting label.	Make each budget its own labeled table row.	For (h, S, M ) = (5, 12, 0), (6, 17, 0), (6, 8, 26) the root labels are respectively
+527	32	revise	Forest counts are numbers of distinct nonempty lists checked, not numbers of winning plays.	Give those counts their own column beside the root label.	64, 128, 128. The tables contain 183, 1430 and 386 nonempty forests. The accom-
+527	33	retain	The checker derives the reduced moves from the original game.		panying Coq proof derives the forest transition from the numbered game, checks
+527	34	retain	Testing all possible last heads and fringes excludes every admissible schedule within the budget.		every possible last head and fringe in each table and verifies all three exclusions
+527	35	retain	Shrinking stock only strengthens both necessary inequalities.		in the kernel. The two zero-mark floors also exclude every smaller room, since the
+527	36	retain	The resulting prices need actual witnesses as well as exclusions.		same inequalities hold there. Together with the attaining plays this proves all the
+527	37	revise	A row identifier alone does not say which mathematical question is now settled.	Finish on the price difference between 26 and 27 marks at height six.	minima in row T27.
+527	38	retain	Asking whether the tree has the strip's general price list is the right question after the three special budgets.		Is there a price list, as there was for the strip? Not one I can write down, and I
+527	39	retain	The failed rules were those actually tried on small heights.		looked. Each rule that fitted the small trees broke at height six, and the best plays
+527	40	retain	A fastest play may use an apparently finished branch again.		stop being the tidy ones: among the fastest the computer turned up are plays that
+527	41	revise	The reported interleaving is observed on tree plays; the complexity theorem is a different result.	Start a separate paragraph for the graph supplied as input.	leave pennies lying in a finished branch and work two branches at once. One result
+528	1	retain	The appendix running head continues the complexity discussion across the turn.		528   I Working out the strip, the tree and the registers
+528	2	revise	The graph is given with bounded fan-in and a single final vertex in the cited decision theorem.	State the input graph and the clean final goal before quoting a hardness result.	says the trouble isn’t mine alone. For a graph you’re simply handed, finding the
+528	3	revise	No-mark bare reach and a clean isolated sink are different tests.	Ask if the given stock leaves just the sink.	fewest pennies with no marks is as hard as any problem that can be solved in a
+528	4	revise	A reasonable amount of memory is imprecise for this named complexity class.	Explain polynomial memory and polynomial-time translation in terms of input length.	reasonable amount of memory, which Chan, Lauria, Nordström and Vinyals proved
+528	5	retain	The budget-zero case can be embedded in a variable-budget problem.		in 2015, and the game with marks has that game inside it. So no formula of this
+528	6	revise	The conditional conclusion concerns quick evaluation of a general minimum, not absence of a formula.	Specify polynomial runtime and leave the time versus memory question open.	chapter’s kind covers every graph, unless everything that fits in memory is also quick.
+528	7	retain	A given finite board remains decidable.		What can always be done is to answer for the graph in front of you. Its boards are
+528	8	retain	A list of board and expenditure pairs, expanded once a tick, answers a given deadline.		finite, so for any pennies, marks and ticks you name, trying every game either finds
+528	9	retain	The search either finds a route by that deadline or excludes it.		a play or shows there’s none.
+528	10	retain	The next question imposes more structure by fixing a complete binary tree.		One question about the tree had its answer waiting. With no marks and the
+528	11	retain	The goal is a root alone in minimum space with no marked lifts.		least room, how many ticks does reaching and tidying take? Balagopal Komarath,
+528	12	retain	The researchers' names belong to their explicit question and credited result.		Jayalal Sarma and Saurabh Sawlani showed, in a paper posted in 2016 and printed
+528	13	retain	Their upper estimate grows faster than fixed powers; that fact needn't describe the actual optimum.		in 2018, that it’s far fewer than had been thought, though their bound still outgrows
+528	14	retain	The unanswered fixed-power question is about time as a function of number of places.		every fixed power of the tree’s size, and they put first on their list of open problems
+528	15	retain	A concrete construction in minimum stock is enough to give a positive answer.		whether a fixed power is enough. It is. The play that shows it is the one you’ve
+528	16	retain	The right-edge play is credited to the earlier authors rather than claimed as new.		already walked through, Chan and his coauthors’ walk down the right-hand edge,
+528	17	retain	Counting the actual duration is the step that provides the bound.		and all that’s left is to count its ticks.
+528	18	retain	Every prepared left branch is undone once after the climb.		Every left-hand branch is done once going in and undone once coming out, and
+528	19	retain	Reversal costs the same number of ticks as forward work.		undoing takes as many ticks as doing. So does the bottom tree. The edge is climbed
+528	20	retain	The bottom subtree is doubled too, but the edge climb is counted only once.		once. So a tree costs twice each of its branches, twice its bottom tree, and the climb.
+528	21	retain	A clean edge climb leaves its target alone above the prepared supports.		The climb is the one from before. To leave one penny on the top square of an edge,
+528	22	retain	Choose a power of two strictly shorter than the desired distance.		find the biggest power of two that’s short of the top, leave a penny alone on that
+528	23	retain	The endpoint stays held while the remainder is completed.		square, do what’s left of the edge from there in the same manner, and then take
+528	24	revise	The first leg must be reversed while the final target is held.	Show the recurrence with its one-square base and its m greater than one condition.	the first penny back by running its moves backwards. One square is one tick. Two
+528	25	retain	The explicit short clocks are 1, 3, 7 and 9 ticks.		squares are 3 ticks, three are 7, four are 9. An edge of 2, 4 or 8 squares is three
+528	26	retain	At each doubling above distance one the three half-climbs are equal.		climbs of an edge half as long, so each doubling triples the ticks. And an edge of
+528	27	retain	For intermediate lengths the remaining third leg can be shorter than the first two.		more than 2q−1 squares and no more than 2q is a climb of 2q−1 squares done and
+528	28	retain	Bound each leg by the previous half-range's largest allowed cost.		undone and a climb of what’s left, which is no more than 2q−1 squares itself. So an
+528	29	retain	Thus all distances up to two to q take at most three to q ticks for this construction.		edge of no more than 2q squares takes no more than 3q ticks.
+528	30	retain	Use a single leaf to initialize the whole-tree time.		Now the first few trees. A leaf is one tick. Height one is a leaf on the left
+528	31	retain	The two height-zero jobs occur once going in and once going out.		and a leaf at the bottom, each put on and taken off, and one square of edge:
+528	32	retain	Height one costs five and height two costs twice two five-tick jobs plus one.		2 + 2 + 1 = 5. At height two the branch and the bottom tree both have height one,
+528	33	retain	At height two the edge length is one despite the remaining height-one bottom.		and the edge is one square: 10 + 10 + 1 = 21. At height three the branches have
+528	34	retain	Height three's two branches are distinct from its height-one foot.		heights two and one, the bottom tree has height one, and the edge is two squares:
+528	35	retain	The 65-tick sum and the next values 199 and 599 follow the same count.		2 · (21 + 5) + 10 + 3 = 65. Heights four and five come to 199 and 599. At height
+528	36	retain	The new foot at height five changes the decomposition of the height-six tree.		six the walk stops after one step, with a branch and a bottom tree both of height
+528	37	retain	A one-step climb after four times 599 costs 2,397.		five: 4 · 599 + 1 = 2,397.
+528	38	retain	Successive trees are comparable only within one interval of unchanged foot height.		Look at how the count grows from one height to the next. Most of the time the
+528	39	retain	The taller one gains a left branch at its top while retaining the shorter walk's other jobs.		taller tree has the same walk as the shorter with one more branch at the top of it,
+528	40	retain	The new branch alone has the height of the whole previous tree.		and that branch is a tree of the shorter height. So the new count is the old count,
+528	41	retain	Its preparation and undoing cost twice the old time; the changed climb still needs accounting.		and twice the old count for the new branch, and whatever one more square adds to
+529	1	retain	The running heading leads into the within-interval increment formula.		I.18 What has to stay down to run at full speed?   529
+529	2	revise	Tripling accounts for the old tree and both trips through the new branch.	Display the remaining difference of the two clean edge clocks.	the climb: three times the old count plus a small extra. The extra is 2 ticks when the
+529	3	retain	Checked the adjacent climb differences 2, 4, 2 and 10 directly.		edge grows to two squares, 4 to three, 2 to four, 10 to five. It’s always one more
+529	4	retain	The half-power case adds one more than a power of three.		than a power of three. When the edge grows from 2q squares to one more, the climb
+529	5	retain	Just above a power of two the new clock doubles the previous one and adds one.		goes from 3q ticks to twice that and one, so the extra is 3q + 1.
+529	6	retain	At every other adjacent pair the initial binary leg is the same.		Anywhere else the longer climb and the shorter one open with the same first leg,
+529	7	retain	Removing that common out-and-back work yields a shorter adjacent pair.		there and back, and what’s left of each is a shorter edge, the two a square apart, so
+529	8	retain	The recursive descent ends at a power-of-two boundary with positive increment.		the extra is one that’s already been counted. So a longer edge never takes fewer
+529	9	retain	Monotonicity belongs to this particular climb clock.		ticks.
+529	10	retain	Room thresholds change the height at which the right-edge walk stops.		The exceptions are the heights where the room goes up a penny and the walk
+529	11	retain	Heights one, two, six and 134 are the first new-foot cases.		starts stopping somewhere new: heights one, two and six, then 134, and after that a
+529	12	retain	The next threshold has forty-one digits; the new edge always has length one there.		height of forty-one digits. There the walk is a single step, the branch and the bottom
+529	13	retain	Both side jobs have the previous whole height, producing four old times.		tree are both the tree one level shorter, and the count is four times the old one and
+529	14	retain	One further tick places the root at each threshold.		a tick.
+529	15	revise	The approximate three-to-height statement needs an interval and a proof of its constant.	Handle the finite interval before treating an arbitrary height by a different estimate.	So the count is three to the height, give or take, for a tree with two to the height
+529	16	retain	The ordinary recurrence applies from seven, with height six as its initial clock.		leaves. From height six to 133 it triples at every level and adds its extra. At height
+529	17	revise	2,397 over 729 rounds to 3.2881 rather than equalling the rounded decimal.	Give the exact starting fraction followed by its rounded value.	six it’s 2,397, which is 3.2881 times 36 . Divide the count by 3h and tripling leaves
+529	18	retain	Dividing by three to h cancels only the tripling part of the update.		the answer where it was. Only the extras move it. They add 2 over 37 , then 4 over
+529	19	revise	Small initial increments alone don't bound all later increases.	Compute the exact height-16 clock and bound the rest of the normalized sum.	38 , 2 over 39 and 10 over 310 , which come to 0.0018 together, and after that next to
+529	20	revise	The total of the tail needs a justified ceiling rather than the phrase next to nothing.	Use a 128-square maximum climb, 2,187 ticks, throughout the finite range.	nothing, because the count goes on tripling and the extras don’t: by height eleven
+529	21	revise	The initial computation can be done on a page without 128 huge tree clocks.	List the eleven short climb times used to get the height-16 value.	the count is over half a million and the extra is 2 ticks. Worked out height by height,
+529	22	revise	The ratio rises at each level through 133 and does not stop at its rounded value.	State the rounded endpoint with a strict independently reproducible upper estimate.	the number creeps from 3.2881 to 3.2899 and stops. So up to height 133 the play
+529	23	retain	Having bounded the ratio, convert a height bound to a bound in number of nodes.		takes fewer than 3.29 · 3h ticks. Set that against the size of the tree. A tree of height
+529	24	retain	The full tree has N plus one equal to two to height plus one.		h has N = 2h+1 − 1 nodes, so N + 1 is 2h+1 . Two to the power 1.585 is a shade over
+529	25	retain	The rounded exponent 1.585 exceeds the exact base-two logarithm of three.		three, so ( N + 1)1.585 is more than 3h+1 , which is 3 · 3h . And 3.29 is less than 1.1
+529	26	retain	The constant 3.29 divided by three is less than 1.1.		times 3. So with no marks, in the least room there is, a tree of N nodes is reached
+529	27	retain	The finite construction meets this time in least clean room through height 133.		and tidied in fewer than 1.1 ( N + 1)1.585 ticks at every height up to 133.
+529	28	retain	The next argument must cover every height, including room thresholds.		The question was about every height. Past 133 the play is the same with one
+529	29	retain	From height 134 the height-133 foot is used in the new stock range.		more penny. From height 134 the walk stops at a bottom tree of height 133 and
+529	30	retain	The h plus five allowance applies up to the next threshold.		the room is h + 5, which is again the least by the same theorem. That holds up to
+529	31	retain	Beyond the next jump the same two clock rules continue.		a height of forty-one digits, where the room goes up once more, and so on. The
+529	32	retain	The all-height proof uses both a lower and an upper estimate on the constructed play.		same two rules go on for good. So two things hold all the way up. The count
+529	33	retain	At least tripling implies the old tree time dominates three to its height.		at least triples at every level, which makes it at least 3h . And it never more than
+529	34	retain	At a threshold four old times plus one holds exactly.		quadruples and adds one. Where it’s four times and a tick that’s plain. Where it’s
+529	35	retain	An ordinary step's extra is no more than its entire upper edge climb.		three times and an extra, the extra is no more than the whole climb. The edge is
+529	36	revise	The elementary power inequality holds for every positive edge length.	State its base at one and the effect of doubling on the induction.	m squares for some m no bigger than h, and m is never more than 2m−1 , so the
+529	37	retain	Bounding the climb by three to m minus one lets the previous tree clock pay for it.		climb is at most 3m−1 ticks. That’s no more than 3h−1 , and the old count is at least
+529	38	retain	The leaf clock is one before any quadrupling is applied.		that. Now start from the leaf’s one tick and quadruple and add one, h times. You
+529	39	retain	Summing the powers of four translates into the square of N plus one.		get 1 + 4 + 16 + · · · + 4h , which is (4h+1 − 1)/3. And 4h+1 is ( N + 1)2 , so that’s
+529	40	retain	The last inequality uses N at least one, so it includes the leaf case.		N ( N + 2)/3, which is never more than N 2 , because N + 2 is never more than 3N.
+530	1	retain	Appendix title continues the conclusion before the next job starts.		530   I Working out the strip, the tree and the registers
+530	2	retain	The quadratic bound supplies one fixed exponent for every complete binary tree.		At every height whatever, the play takes no more than N 2 ticks. A fixed power is
+530	3	retain	A sufficient exponent of two does not determine the fastest possible clean clock.		enough, and two will do.
+530	4	retain	The earlier authors' looser bound can also be sharpened by summing their actual terms.		Komarath, Sarma and Sawlani’s own recursion comes to nearly the same once
+530	5	retain	Bounding all branches by the largest loses the distribution of their sizes.		its terms are added up instead of each being bounded by the largest. I had the
+530	6	retain	The direct move replay has a finite height range, through nine.		play written out move by move for every height up to nine and each move checked
+530	7	retain	The witness time and the exact minimum need not coincide.		against the rules, and the pennies and the ticks came out as counted here. It isn’t
+530	8	retain	The height-four search gives 155 ticks in the same minimal stock.		the fastest play. For the tree of height four a computer trying every game finds 155
+530	9	retain	The constructed 199-tick play is a valid longer witness.		ticks where this play takes 199. To leave the root alone, every one of the N nodes
+530	10	retain	A clean one-root finish needs at least N placements and N minus one lifts.		must go on and the other N − 1 must come off, so the floor is 2N − 1 ticks. The
+530	11	retain	State the remaining question for tall trees even after proving the quadratic ceiling.		fastest is somewhere between, and that’s as near as I can put it.
 530	12	pending			I.19 Where the toll comes from the job
 530	13	pending			Where the strip law says nothing I should say so, and then say what does speak
 530	14	pending			there. Demaine and his coauthors also named the fast Fourier transform, which

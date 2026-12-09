@@ -5254,8 +5254,7 @@ $t(h)\le3t(h-1)+3^{\lceil\log_2(h-k)\rceil}$, so
 The terms of $\sum_{i\ge2}3^{\lceil\log_2i\rceil-i}$ for $i=2,\dots,8$ add up to $229/243$ and the rest to
 less than $1/100$, so the sum is less than 1 and $t(h)<4\cdot3^{m-1}(t(k)+1)$. Hence
 $t(h)+2\le4\cdot3^{m-1}(t(k)+2)=\tfrac43\,3^{h-k}(t(k)+2)$. Since $\Delta(k)=\Delta(h)-1$ and $t(0)+2=3$,
-induction on $\Delta(h)$ gives $t(h)+2\le3^{h+1}(4/3)^{\Delta(h)-1}$. The second bound is the recursion
-worked out for $h=0,\dots,133$, where $t(h)/3^h$ rises to $3.2899\ldots$ and stays below $3.29$.
+induction on $\Delta(h)$ gives $t(h)+2\le3^{h+1}(4/3)^{\Delta(h)-1}$. For the second bound the initial counts through height six are $1,5,21,65,199,599,2397$. For $7\le h\le133$ the foot stays at $k=5$ and $m=h-5\le128$. The climb counts for $m=1,\ldots,11$ are $1,3,7,9,19,21,25,27,55,57,61$, giving $t(16)=141618853$ by the difference rule above. The ratio $t(h)/3^h$ is nondecreasing. Each subsequent increment in the stated interval is at most $2187/3^h$ since $s(m)\le3^7$. Summing this allowance from 17 to infinity gives $t(h)/3^h\le(141618853+2187/2)/43046721<3.29$ throughout $16\le h\le133$. The ratio at 133 rounds to 3.2899.
 
 \emph{(iii).} Let $\Delta'=\Delta(h+1)$, $k=g(\Delta'-1)\le h$ and $m=h+1-k\le2^{k+\Delta'-2}$, and let
 $c_1$ be the root of $T_h$, with $c_i$ and $L_i$ below it as before for $2\le i\le m$. Put a penny on
