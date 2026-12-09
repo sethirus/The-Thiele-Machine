@@ -13839,287 +13839,287 @@ page	line	decision	reading	revision	original
 419	12	revise	The slogan alone doesn't equip the reader to recognize the map in Chapter 14.	Let the reader translate the six and two themselves.	structure lives in the maps. Nothing later in this book needs more category theory
 419	13	revise	The box chapter used a precise projection down to the die.	Compute the roll list with the cover applied before and after.	than that sentence. It does its work in the chapter on a box over any machine, where
 419	14	revise	A projection onto the base alone cannot pin down the hidden record.	Distinguish replay of the entire roll list with a known initialization from guessing the cup from the last two showing.	a record is pinned down by the maps between a machine and the base it extends.
-419	15	pending			F.12 Structure is the part that compresses
-419	16	pending			Write “th” and leave a space for the next letter. What would you try? An e gives you
-419	17	pending			the start of “them.” An a gives you “than.” Both fit. Now try “the q.” You might have
-419	18	pending			more confidence in that next letter. In 1948 Claude Shannon estimated that about
-419	19	pending			half of written English is “determined by the structure of the language.” He meant a
-419	20	pending			saving over a long message. If two people know the same patterns, their code can
-419	21	pending			be short for a likely next letter and longer for a surprise. They can still send either
-419	22	pending			word exactly. That’s how a pattern can save, in Shannon’s words, “time (or channel
-419	23	pending			capacity).”
-419	24	pending			Thirty years later Jorma Rissanen, a Finnish information theorist at IBM’s research
-419	25	pending			lab in San Jose, turned that saving into a price. His idea is called the minimum
-419	26	pending			description length principle. Say you’ve got some data and a model of it. Write the
-419	27	pending			model down, then write down whatever the data still has to say once the model
-419	28	pending			has explained what it can, and add the two lengths. The best model is the one that
-419	29	pending			makes that total shortest. A model is paid for in bits, and it’s worth stating only if
-419	30	pending			it saves more than it costs. Peter Grünwald, a statistician in the machine learning
-419	31	pending			group at CWI, the Dutch national institute for mathematics and computer science
-419	32	pending			in Amsterdam, adds the footnote that keeps this honest, in a tutorial you can find
-419	33	pending			online. The price of a model depends on the code you chose to write it in, so the
-419	34	pending			price itself needs a principle behind it, and nobody hands you that principle. You
-419	35	pending			have to argue for it.
-419	36	pending			That’s a lot of “length of” to swallow in one paragraph, so do one with me, with
-419	37	pending			numbers small enough to check on the back of an envelope. Every number in it
-419	38	pending			comes from a code I’m about to make up on the spot, and I’ll say every rule of the
-420	1	pending			420   F Where the accounts of structure agree and where they part
-420	2	pending			code out loud, because Grünwald’s footnote is the whole point: change the rules
-420	3	pending			and every number moves.
-420	4	pending			The data is a row of thirty-two digits, each a 0 or a 1, and you and I agree in
-420	5	pending			advance that the row is thirty-two long, so nobody has to spend anything saying so:
-420	6	pending			0101010101010101 0101010101010101
-420	7	pending			(The space is only there to rest your eyes.) Every description in the code starts
-420	8	pending			with one digit that says which kind of description follows. A 0 means “here’s the
-420	9	pending			row, written out,” and a 1 means “here’s a pattern, then the exceptions to it.” Each
-420	10	pending			digit is one yes-or-no answer, one bit, which is what Shannon’s unit is. Written out,
-420	11	pending			the row costs that first digit plus the thirty-two digits themselves, thirty-three bits,
-420	12	pending			and there’s no model in it at all. So what does a pattern description look like? It
-420	13	pending			comes in four pieces. First, five digits giving the length of the block minus one, so
-420	14	pending			00000 means one digit and 11111 means thirty-two, which covers every allowed
-420	15	pending			length. Second, the block itself, read by the rule “repeat the block, then stop at
-420	16	pending			exactly thirty-two digits, cutting off the last repetition if necessary.” Third, five digits
-420	17	pending			for how many places the row disagrees with the pattern, up to thirty-one, which
-420	18	pending			is plenty here. Fourth, five more digits for each of those places, numbered zero
-420	19	pending			through thirty-one and listed in increasing order without repeats. At every listed
-420	20	pending			place, you flip the digit the pattern predicted.
-420	21	pending			Do it for the row above. The block is 01, two digits long. So the model costs 1
-420	22	pending			(which kind) plus 5 (the block’s length) plus 2 (the block), which makes eight bits.
-420	23	pending			Then comes what’s left to say about the data once the model has said its piece: the
-420	24	pending			row disagrees with “repeat 01” nowhere, so that’s five digits saying “zero exceptions”
-420	25	pending			and nothing else, five bits. The total is thirteen, against thirty-three for writing it
-420	26	pending			out. The pattern pays for itself, with twenty bits to spare, and Rissanen’s sentence
-420	27	pending			has just happened on paper: a model is worth stating when it saves more than it
-420	28	pending			costs.
-420	29	pending			Now spoil the row. Flip two of its digits, anywhere you like. The model doesn’t
-420	30	pending			change, still eight bits, but now the leftover has to say “two exceptions, here and
-420	31	pending			here”: five plus five plus five, fifteen, for a total of twenty-three. That’s still cheaper
-420	32	pending			than thirty-three. The pattern still pays, it just pays less, because the data has more
-420	33	pending			to say that the model can’t. Flip four, and the total is 8 + 5 + 4 × 5 = 33, a dead tie,
-420	34	pending			and a pattern that saves nothing isn’t worth stating. Flip five and it’s thirty-eight,
-420	35	pending			and now writing the row out is cheaper than explaining it, so this particular pattern
-420	36	pending			has lost to writing the row out. Another pattern might still win, though. Flip places
-420	37	pending			5, 11, 17, 23 and 29 of the original row, and now the block 010100, repeated and
-420	38	pending			cut off at thirty-two digits, fits exactly. Its description costs 1 + 5 + 6 + 5 = 17 bits.
-420	39	pending			Those five changes defeated “repeat 01” and brought a better description of their
-420	40	pending			own. So what you compare is descriptions in the stated code, and a count of spoiled
-420	41	pending			digits on its own won’t settle it.
-421	1	pending			F.12 Structure is the part that compresses   421
-421	2	pending			Message                               Original row        Two flips      Five specified flips
-421	3	pending			Write all 32 digits                             33              33                        33
-421	4	pending			Repeat 01, list exceptions                      13              23                        38
-421	5	pending			Repeat 010100, no exceptions           does not fit     does not fit                      17
-421	6	pending			For the last column, flip positions 5, 11, 17, 23 and 29. That defeats one short description and supplies
-421	7	pending			another. Pattern descriptions include the type bit, length field and exception-count field. The raw row
-421	8	pending			uses one type bit followed by its thirty-two digits.
-421	9	pending			So “is there structure here?” has turned into a question with a number on each
-421	10	pending			side, and a break-even point you can find yourself: four spoiled digits, in this code.
-421	11	pending			And now change the code, because I promised you’d see the numbers move. Say
-421	12	pending			I’d used seven digits for each exception’s place (wasteful, but nobody stopped me).
-421	13	pending			Then three spoiled digits cost 8 + 5 + 3 × 7 = 34, one more than writing the row
-421	14	pending			out. In the five-digit code those same three cost twenty-eight, and the pattern paid.
-421	15	pending			So the pattern stopped paying one spoiled digit sooner. The row is the same, the
-421	16	pending			pattern is the same, the verdict is different, and the only thing that changed was a
-421	17	pending			convention I chose. That’s Grünwald’s footnote, and it’s why I won’t let you take any
-421	18	pending			of those numbers anywhere else. They’re the price of a description in one made-up
-421	19	pending			code, a length of a written-down message, and nothing more. They are not the
-421	20	pending			charge I opened this book with. That charge, as chapter zero states it, is on one step
-421	21	pending			a machine takes, and how long anybody’s description is doesn’t enter it. If the two
-421	22	pending			ever turn out to be related, that has to be shown, and both of them being counted in
-421	23	pending			whole numbers doesn’t get to stand in for the showing.
-421	24	pending			Now push, because this is where “structure means information” gets born, and
-421	25	pending			it’s wrong, and it’s an easy thing to believe. Flip a fair coin two hundred times and
-421	26	pending			write down the string. Usually there’s no substantially shorter way to say that string
-421	27	pending			than to say the whole thing. You can watch it happen in the little code above, cut to
-421	28	pending			thirty-two digits. A coin-flip row disagrees with “repeat 01” in about sixteen places,
-421	29	pending			and listing them would cost eighty-odd bits. Even the one block guaranteed to fit
-421	30	pending			with no exceptions, the whole row used as its own block, costs 1 + 5 + 32 + 5 = 43.
-421	31	pending			The written-out row, at thirty-three, beats both of those. Could another block do
-421	32	pending			better? It could, because a lucky run of coins can make a pattern, so check it. But
-421	33	pending			why do long random rows usually refuse to shrink by much? It comes down to a
-421	34	pending			count. Put each short description beside the one row it prints, and there are too few
-421	35	pending			short descriptions to stand beside more than a small fraction of all the long rows.
-421	36	pending			Nikolai Vereshchagin, a mathematician at Moscow State University, and Paul Vitányi,
-421	37	pending			a computer scientist at CWI in Amsterdam, in a 2004 paper on exactly this question,
-421	38	pending			put it without mercy: every bit of a string like that is “meaningless information,
-421	39	pending			random noise.” Such a string carries maximum information and zero structure. So
-421	40	pending			in this sense structure is the part that compresses, the part where the “th” tells you
-421	41	pending			about the “e,” and most information and most structure are different things. Hold
-422	1	pending			422   F Where the accounts of structure agree and where they part
-422	2	pending			that one tightly, because if you built something that charged for information, you’d
-422	3	pending			be charging for the wrong thing, and for a while I wasn’t sure which one I’d built.
-422	4	pending			And now notice that the word just changed meaning on you, and on me. I’m
-422	5	pending			pointing at it so it doesn’t slide past. Shannon and Rissanen and Vereshchagin mean
-422	6	pending			regularity, a pattern that lets you say something shorter. Tarski, a few pages back,
-422	7	pending			and Paul Halmos, a Hungarian-American mathematician whose short textbook on
-422	8	pending			sets is coming up, mean a set with named relations on it. Those two are not the
-422	9	pending			same thing, and you can run the test yourself. Number a thousand objects and flip
-422	10	pending			a coin for each one, heads into group one, tails into group two. That’s a perfectly
-422	11	pending			good sorting in the set theorist’s sense, every object in exactly one group, and by the
-422	12	pending			set theorist’s rule the sorting is the structure. But the list of who went where is a
-422	13	pending			thousand coin flips, so it compresses about as well as a thousand coin flips do, which
-422	14	pending			is typically very little under a code fixed before the tosses. Feed it to a code built like
-422	15	pending			the little one, with the fields widened to fit a thousand, and you get the coin-flip row
-422	16	pending			again, only longer. Now sort the same thousand by “evens in one group, odds in the
-422	17	pending			other,” and that’s every bit as much a sorting, and it compresses to almost nothing.
-422	18	pending			The two are the same kind of object with wildly different description lengths. So the
-422	19	pending			two meanings don’t even rank things the same way. Ask “is there a sorting?” and the
-422	20	pending			answer is yes for both. Ask “does a short rule say who went where?” and the answer
-422	21	pending			is yes for evens and odds and typically no for the coins. I’ll keep both meanings, and
-422	22	pending			I’ll try to say which one I’m using, and when I slip you’ll know what to look for.
-422	23	pending			F.13 Laying them all down
-422	24	pending			Now lay every one of those on top of the others and see what shows through. I
-422	25	pending			see seven things. They’re my overlay, the places where I see the sources agreeing.
-422	26	pending			The sources never proved it together; some of them never met, and some of them
-422	27	pending			disagree (Eilenberg and Mac Lane put maps and their composition at the center;
-422	28	pending			Shannon’s structure and Tarski’s are two different words, as I just showed you).
-422	29	pending			You’ve pushed on each source yourself by now, so you’re in a position to tell me if
-422	30	pending			I’m seeing things.
-422	31	pending			A list of seven slogans would be easy to nod at and impossible to check, so I’m
-422	32	pending			going to carry one thing through all seven and let you watch each one add to the
-422	33	pending			one before it. The thing is the square you drew for the Pythagoreans, side, diagonal
-422	34	pending			and all. Draw a few more on the same sheet: one small, one big, the small one again
-422	35	pending			but tilted, and one stretched out into a long rectangle. You’ll want a pile.
-422	36	pending			Structure is about relations among things, and the things themselves aren’t it.
-422	37	pending			You see that in the diagonal, the bronze, Leibniz’s room, Bourbaki’s unspecified
-422	38	pending			elements, Tarski’s named relations and the arrows. On your sheet, what makes a
-422	39	pending			square a square was never the ink. It’s that the four sides match and the corners are
-423	1	pending			F.13 Laying them all down   423
-423	2	pending			square, and that the diagonal stands to the side the way it does whether or not any
-423	3	pending			number names it. Every one of those is a relation among parts. But on its own this
-423	4	pending			first thing is too loose to use, because a sheet of paper is drowning in relations: this
-423	5	pending			square is left of that one, this one is nearer the coffee ring. Which relations count?
-423	6	pending			Structure is what stays the same under a chosen set of changes. You see that
-423	7	pending			in Euclid’s triangles laid together, Klein’s allowed moves, Noether’s symmetry, and
-423	8	pending			Frege’s direction that every parallel line shares. This second thing gives the answer
-423	9	pending			the first thing was missing: the relations that count are the ones that survive the
-423	10	pending			moves you’ve decided to allow. Slide the small square across the sheet, turn it, and
-423	11	pending			the diagonal still stands to the side exactly as before; “left of the coffee ring” doesn’t
-423	12	pending			make it across. The second thing is a filter on the first.
-423	13	pending			The same structure can be carried by different stuff: the statue in marble, or two
-423	14	pending			sets that answer the same vocabulary the same way. The third thing is the second
-423	15	pending			again with one more change allowed, which is to swap the material. Cut the square
-423	16	pending			out of cardboard, or lay it out in string on the table, and if the relations survive, it’s
-423	17	pending			the same square in every way you agreed to care about. Aristotle’s bronze is one
-423	18	pending			more thing you agreed not to look at, and the wooden sandwich is what happens
-423	19	pending			when the material was never on that list.
-423	20	pending			The first act of structure is a sameness that sorts a pile you were already given.
-423	21	pending			It’s there in Euclid’s first common notion, Frege’s direction, Tarski’s one question,
-423	22	pending			and Russell’s letter, with Zermelo’s repair that you must start from a pile. At this
-423	23	pending			point the overlay stopped being a list for me and turned into a shape, so slow down
-423	24	pending			here with me. Look at your pile of drawings and say that two of them count as the
-423	25	pending			same when an allowed move, for now a slide or a turn, carries one exactly onto the
-423	26	pending			other. Watch what happens to the pile. It falls into groups. The small square and
-423	27	pending			its tilted twin go together; the big one sits on its own; the rectangle sits on its own.
-423	28	pending			And it falls cleanly, nothing half in one group and half in another, for a reason you
-423	29	pending			can check. Take the tilted square. Leave it alone and it covers itself. Turn it to cover
-423	30	pending			the first square and you can turn it back. If the first square covers a third drawing
-423	31	pending			after a slide, turn the tilted square and slide it and it covers the third one too.
-423	32	pending			Those are Klein’s three guarantees. Doing nothing is allowed. Every allowed
-423	33	pending			move can be undone. Following an allowed move by another is still an allowed
-423	34	pending			move. Put the last two together and you get Euclid’s first common notion, “things
-423	35	pending			which are equal to the same thing are also equal to one another.” So the second
-423	36	pending			thing, sameness under chosen moves, is a sorting of the pile the moment you ask
-423	37	pending			which drawings it calls the same. Frege did it with lines and parallels. Tarski’s one
-423	38	pending			question does it in the crudest way there is, by cutting the pile in two. And the pile
-423	39	pending			has to be there first, because a sameness has to be a sameness among something;
-423	40	pending			that’s Russell’s letter, and Zermelo’s repair.
-424	1	pending			424   F Where the accounts of structure agree and where they part
-424	2	pending			Adding structure rules possibilities out. Every one of Euclid’s postulates rules one
-424	3	pending			out, some letters are easier to predict once you’ve seen the ones before them, and
-424	4	pending			a conserved quantity limits where a system can go. On your sheet: once the small
-424	5	pending			square and its tilted twin are in one group, you’ve given up the right to answer any
-424	6	pending			question the moves respect differently for the two of them. Tell me the side of one,
-424	7	pending			and the diagonal of the other isn’t an open question any more. A sorting rules out a
-424	8	pending			whole bundle of possibilities at once.
-424	9	pending			Held structure gets used without re-deriving it. Where is the saving? Shannon’s
-424	10	pending			receiver can use what the last letters already tell it about the next. Rissanen’s reader
-424	11	pending			can run the short rule we sent. A programmer using Parnas’s division can change
-424	12	pending			one piece while the others keep using it the old way. Leibniz asked what you could
-424	13	pending			tell about where things stood just from their relations, before putting numbers on
-424	14	pending			their places. The fifth thing pays off here: the possibilities you ruled out are ones
-424	15	pending			you never have to check again. Know which group a drawing is in and you know
-424	16	pending			everything the group shares without getting the ruler out, the same way the row of
-424	17	pending			01 never needed writing out. There’s one catch, and I’ll need a whole section for it:
-424	18	pending			it only pays if you kept the sorting somewhere you can read it back.
-424	19	pending			And structure is always relative to a chosen frame, whether that frame is Klein’s
-424	20	pending			group, the vocabulary, the code you compress against, or Parnas’s criteria. Nobody
-424	21	pending			gets to say “the” structure of a thing without saying from where, and I do it constantly,
-424	22	pending			so watch me for it. On your sheet: allow stretching as one of the moves and the
-424	23	pending			rectangle walks over and joins the squares; allow only slides and turns and it doesn’t.
-424	24	pending			Same pile, same ink, different groups, because I chose different moves. The groups
-424	25	pending			were never in the paper. They were in the paper and the choice, together.
-424	26	pending			I think the seven hang together this way. Relations are what structure is made
-424	27	pending			of. The chosen moves pick which relations count, and a change of material is just
-424	28	pending			one more move. Asking which things the moves call the same sorts the pile. The
-424	29	pending			sorting rules possibilities out, and what’s ruled out is what you get to skip later. And
-424	30	pending			because the moves were chosen, all of it is relative. Read that way, the fourth thing
-424	31	pending			sits in the middle: it’s where the first three turn into something you can write down,
-424	32	pending			and where the last three get their start.
-424	33	pending			That’s my reason for starting the machine in chapter ten with a sorting and a
-424	34	pending			door across it, and I want to be exact about what kind of reason it is, because it’s
-424	35	pending			mine. None of these people said “start with a partition.” Klein would tell you to
-424	36	pending			start with the moves, Eilenberg and Mac Lane with the arrows, Shannon with the
-424	37	pending			probabilities. What I can actually point at is narrower. In the framings about when
-424	38	pending			two things are the same shape or the same kind (Euclid laying one triangle on
-424	39	pending			another, Klein’s moves, Frege’s directions, Tarski’s question) there’s a moment where
-424	40	pending			somebody decides what counts as the same, and that decision, written down, is a
-424	41	pending			sorting of a pile. In Shannon, Rissanen and Noether I can’t find that moment as
-425	1	pending			F.13 Laying them all down   425
-425	2	pending			cleanly, and I’m not going to bend them until I do. So the overlay doesn’t prove that
-425	3	pending			a sorting comes first. It shows me where the framings I trust most keep putting their
-425	4	pending			first foot down, and I’m putting mine there too, with one thing added that none of
-425	5	pending			them needed and the toll does: a direction across the sorting.
-425	6	pending			I looked for a framing that denies any of the seven and didn’t find one on my own.
-425	7	pending			There are two, and they’re worth pushing on, because each one denies a different
-425	8	pending			piece.
-425	9	pending			The seventh, that structure is always relative to a chosen frame, is denied outright
-425	10	pending			by David Lewis and Theodore Sider. Hilary Putnam had argued that if every way
-425	11	pending			of carving things up is as good as every other, a consistent theory can always be
-425	12	pending			made true just by picking what its words refer to. Lewis answered him in 1983, in a
-425	13	pending			paper called “New Work for a Theory of Universals,” with an answer he credits to
-425	14	pending			G. H. Merrill: some properties are natural and some aren’t, some cuts carve nature
-425	15	pending			at its joints and some are lines somebody drew, and the natural ones are the ones
-425	16	pending			words can pick out. Sider built a whole book on it in 2011, Writing the Book of the
-425	17	pending			World, and he uses this chapter’s word: “The world has a distinguished structure,
-425	18	pending			a privileged description,” and “structure is a worldly, not conceptual or linguistic,
-425	19	pending			matter.” On their view there’s a frame nobody chose.
-425	20	pending			Now come at it from this book’s side. Grant them their joints. A machine still
-425	21	pending			doesn’t get handed them. Chapter fourteen shows that the event a box turns up on
-425	22	pending			is a choice the rules don’t make for you, and the toll from chapters two and three
-425	23	pending			charges the same whether that event is a joint of nature or a line I drew. So whether
-425	24	pending			the world has a structure of its own is a question this book can’t settle, and what a
-425	25	pending			machine keeps and pays for stays relative to the frame it was built with. That’s a
-425	26	pending			narrower seventh than the one I wrote above, and it’s the one I can stand behind.
-425	27	pending			Draw a square on each of two slips. When I say the squares are the same, do I
-425	28	pending			also owe you a way to lay one on the other? I could match the top edges, or turn one
-425	29	pending			square a quarter turn first. Michael Makkai and the authors of a book on univalent
-425	30	pending			foundations give reasons to ask which match I have in hand before sorting everything
-425	31	pending			into piles. That’s where they part company with my fourth starting point. Makkai, in
-425	32	pending			a paper called “Towards a Categorical Foundation of Mathematics,” doesn’t give up
-425	33	pending			sets with members. What he gives up is one sameness that holds across everything
-425	34	pending			at once: “there is no global equality present for all things simultaneously.” For him,
-425	35	pending			any property worth stating about the objects of a kind has to come out the same for
-425	36	pending			two objects that match exactly in structure. The univalent foundations book makes
-425	37	pending			that an axiom. It was written in 2013, during a year at the Institute for Advanced
-425	38	pending			Study organized by Steve Awodey, Thierry Coquand and Vladimir Voevodsky, and its
-425	39	pending			axiom says “identity is equivalent to equivalence.” In plain words, things that match
-425	40	pending			exactly in structure count as the same, for everything the language is allowed to say.
-425	41	pending			And two things can match in more than one way, the way a square matches itself
-426	1	pending			426   F Where the accounts of structure agree and where they part
-426	2	pending			four ways by turning, so sameness there carries which match you meant. Remember
-426	3	pending			Benacerraf’s puzzle from earlier in this chapter, about which sets the number three
-426	4	pending			really is? This shuts it down at the door. Nobody gets to ask a question the structure
-426	5	pending			doesn’t answer.
-426	6	pending			That one takes less away from the book than the first did, because a machine
-426	7	pending			that steps still has a pile, the states it can reach. At any tick its box is down or up,
-426	8	pending			so those states are already cut in two, whatever the foundations underneath say
-426	9	pending			about where the pile came from. And the cut is legal on their own terms. What
-426	10	pending			Makkai gives up is a sameness across every kind of thing at once. Inside one kind he
-426	11	pending			keeps it, and a set, in his words, is “a relatively orderly part of the world in which an
-426	12	pending			equality predicate reigns.” A machine’s states are one kind, and a yes-or-no question
-426	13	pending			put to each of them never leaves it. Makkai and the univalent people change what
-426	14	pending			you’re allowed to say about the pile. They don’t take away the cut.
+419	15	retain	The heading names one of the senses of structure we can test by sending a message.		F.12 Structure is the part that compresses
+419	16	retain	The pencil trial invites an actual next letter before Shannon arrives.		Write “th” and leave a space for the next letter. What would you try? An e gives you
+419	17	retain	Both “them” and “than” fit; the q supplies a stronger cue without forcing a u.		the start of “them.” An a gives you “than.” Both fit. Now try “the q.” You might have
+419	18	retain	The confidence comparison stays recognizable as a guess before the historical estimate.		more confidence in that next letter. In 1948 Claude Shannon estimated that about
+419	19	retain	The quoted fraction is an estimate about English, rather than a promise for a single word.		half of written English is “determined by the structure of the language.” He meant a
+419	20	retain	Knowing the same patterns at both ends is a real requirement for the proposed saving.		saving over a long message. If two people know the same patterns, their code can
+419	21	retain	Leaving room for a surprise is what allows exact decoding.		be short for a likely next letter and longer for a surprise. They can still send either
+419	22	retain	The two possible words show why using the prediction need not lose a letter.		word exactly. That’s how a pattern can save, in Shannon’s words, “time (or channel
+419	23	retain	“Capacity” completes the Shannon quotation and belongs with the preceding line.		capacity).”
+419	24	revise	Rissanen should enter on a question about what the other person actually receives.	Give the reader the slip saying “same as yesterday.”	Thirty years later Jorma Rissanen, a Finnish information theorist at IBM’s research
+419	25	revise	His price is initially too easy to confuse with the book's price on a move.	Identify it as the length of instructions for the receiver.	lab in San Jose, turned that saving into a price. His idea is called the minimum
+419	26	revise	A model sounds formidable before the reader has one in hand.	Count what it takes to tell the recipient the rule.	description length principle. Say you’ve got some data and a model of it. Write the
+419	27	revise	The rest of the message must determine this particular row.	Make recovery the test for whether the message is complete.	model down, then write down whatever the data still has to say once the model
+419	28	revise	Best needs a declared collection of descriptions.	Compare shortest totals among the candidates under the agreed code.	has explained what it can, and add the two lengths. The best model is the one that
+419	29	retain	Bits spent teaching the model count too; the price applies even to a very successful guess.		makes that total shortest. A model is paid for in bits, and it’s worth stating only if
+419	30	revise	Grünwald's institutional job title comes before the point the reader needs.	Introduce him by his work on choosing models.	it saves more than it costs. Peter Grünwald, a statistician in the machine learning
+419	31	revise	Spelling out the institute produces an aside inside an aside.	Put the shared code immediately after his name.	group at CWI, the Dutch national institute for mathematics and computer science
+419	32	revise	An online tutorial isn't a necessary stop for the argument.	Do the test on the page with the seven-bit address.	in Amsterdam, adds the footnote that keeps this honest, in a tutorial you can find
+419	33	retain	The sender's encoding convention determines the total.		online. The price of a model depends on the code you chose to write it in, so the
+419	34	revise	Changing conventions needs justification if we want a claim beyond our example.	Specify an agreed code before the first message is sent.	price itself needs a principle behind it, and nobody hands you that principle. You
+419	35	revise	“Have to argue for it” offers no means of evaluating the choice.	Let the reader see a change in the verdict from two added bits.	have to argue for it.
+419	36	revise	The envelope suits Devon and gives both reader and writer something to do.	Pass the envelope in both directions and take turns decoding.	That’s a lot of “length of” to swallow in one paragraph, so do one with me, with
+419	37	retain	The numbers are meant for checking by hand; small fixed-width fields make that possible.		numbers small enough to check on the back of an envelope. Every number in it
+419	38	revise	The invented code can be stated precisely without claiming every component changes with every rule.	Put the encoded fields and their lengths directly above the decoding trial.	comes from a code I’m about to make up on the spot, and I’ll say every rule of the
+420	1	retain	The running title sits above the continuation of the code setup.		420   F Where the accounts of structure agree and where they part
+420	2	revise	The effect of changing a convention belongs in one worked comparison.	Pad just the addresses to seven bits.	code out loud, because Grünwald’s footnote is the whole point: change the rules
+420	3	revise	“Every number moves” is false even in the book's own comparison: the plain row still costs 33.	Leave the unchanged total visible beside the new one.	and every number moves.
+420	4	retain	Thirty-two binary places fix the finite set of possible messages.		The data is a row of thirty-two digits, each a 0 or a 1, and you and I agree in
+420	5	retain	A pre-agreed length spares both sides the cost of sending it.		advance that the row is thirty-two long, so nobody has to spend anything saying so:
+420	6	retain	The separated strings are two halves of the same thirty-two-digit test row.		0101010101010101 0101010101010101
+420	7	retain	The space is for the reader's eyes and must not be charged as an extra symbol.		(The space is only there to rest your eyes.) Every description in the code starts
+420	8	retain	A first digit separates the two ways of reading the rest of the slip.		with one digit that says which kind of description follows. A 0 means “here’s the
+420	9	revise	The literal and pattern messages need actual values for the first bit.	Show a complete pattern message beginning with one.	row, written out,” and a 1 means “here’s a pattern, then the exceptions to it.” Each
+420	10	retain	Each binary digit is one bit here; copying the plain form supplies the simple baseline.		digit is one yes-or-no answer, one bit, which is what Shannon’s unit is. Written out,
+420	11	retain	Thirty-two payload bits and one kind bit pay for the entire literal description.		the row costs that first digit plus the thirty-two digits themselves, thirty-three bits,
+420	12	revise	The pattern form needs to be read, not just measured.	Give the recipient all four fields in a table.	and there’s no model in it at all. So what does a pattern description look like? It
+420	13	revise	Five digits announce the length minus one; the reader needs to know how to read those five.	Start with the place values sixteen through one.	comes in four pieces. First, five digits giving the length of the block minus one, so
+420	14	retain	Zero to thirty-one is exactly the range needed for lengths one to thirty-two.		00000 means one digit and 11111 means thirty-two, which covers every allowed
+420	15	retain	After the length has been read, the recipient knows exactly how many bits belong to the repeating block.		length. Second, the block itself, read by the rule “repeat the block, then stop at
+420	16	retain	Truncating the final repeat is essential for blocks of length six in a row of thirty-two.		exactly thirty-two digits, cutting off the last repetition if necessary.” Third, five digits
+420	17	revise	The five-bit count has no way to say thirty-two.	Say explicitly how a sender can still send a row that disagrees everywhere.	for how many places the row disagrees with the pattern, up to thirty-one, which
+420	18	revise	Counting positions from zero is easy to miss in prose.	Make the first and last positions the two addresses on a real slip.	is plenty here. Fourth, five more digits for each of those places, numbered zero
+420	19	retain	Sorted addresses without repeats ensure each exception has one intended effect.		through thirty-one and listed in increasing order without repeats. At every listed
+420	20	retain	Flipping the indicated digit takes an instruction the receiver can carry out.		place, you flip the digit the pattern predicted.
+420	21	retain	Using block 01 gives an easy hand-check of the repeat rule.		Do it for the row above. The block is 01, two digits long. So the model costs 1
+420	22	retain	The subtotal eight counts the initial type, the length field and the block itself.		(which kind) plus 5 (the block’s length) plus 2 (the block), which makes eight bits.
+420	23	revise	What remains is an actual field even with no exceptions.	Print the five zero bits in the message.	Then comes what’s left to say about the data once the model has said its piece: the
+420	24	retain	The empty list of exceptions leaves a nonempty five-bit count.		row disagrees with “repeat 01” nowhere, so that’s five digits saying “zero exceptions”
+420	25	retain	The complete thirteen-bit message can be compared with the complete thirty-three-bit one.		and nothing else, five bits. The total is thirteen, against thirty-three for writing it
+420	26	retain	The saving is twenty bits after paying to describe the pattern.		out. The pattern pays for itself, with twenty bits to spare, and Rissanen’s sentence
+420	27	revise	Rissanen's point is already in the reconstruction and the bill.	Recast the lesson as the postage paid to tell the trick.	has just happened on paper: a model is worth stating when it saves more than it
+420	28	revise	The tail word “costs” adds nothing beyond that concrete comparison.	Keep the twenty-bit saving with the completed decode.	costs.
+420	29	revise	“Anywhere” doesn't show how big the two fields need to be.	Change positions zero and thirty-one and read their binary addresses.	Now spoil the row. Flip two of its digits, anywhere you like. The model doesn’t
+420	30	retain	The model prefix is still eight bits, so the count and two addresses do all the new work.		change, still eight bits, but now the leftover has to say “two exceptions, here and
+420	31	revise	The explicit message makes fifteen suffix bits checkable without trusting the prose.	Separate the count, first address and last address on the printed slip.	here”: five plus five plus five, fifteen, for a total of twenty-three. That’s still cheaper
+420	32	retain	The comparison with thirty-three still favors the two-flip message.		than thirty-three. The pattern still pays, it just pays less, because the data has more
+420	33	retain	The four-flip tie tests a real boundary of this block and code.		to say that the model can’t. Flip four, and the total is 8 + 5 + 4 × 5 = 33, a dead tie,
+420	34	revise	Failure to save bits does not make a rule worthless for every other purpose.	Limit the verdict to equal transmitted lengths.	and a pattern that saves nothing isn’t worth stating. Flip five and it’s thirty-eight,
+420	35	retain	Five flips defeat this specific block of length two.		and now writing the row out is cheaper than explaining it, so this particular pattern
+420	36	retain	A different block may still describe the very same changed row more cheaply.		has lost to writing the row out. Another pattern might still win, though. Flip places
+420	37	revise	The five specified zero-based addresses are all the ends of six-digit blocks.	Trace the changed last digit of each group of six.	5, 11, 17, 23 and 29 of the original row, and now the block 010100, repeated and
+420	38	retain	Five complete six-digit copies plus the initial two digits of the next are exactly thirty-two.		cut off at thirty-two digits, fits exactly. Its description costs 1 + 5 + 6 + 5 = 17 bits.
+420	39	retain	Defeating a pattern can itself produce a better description in the same vocabulary.		Those five changes defeated “repeat 01” and brought a better description of their
+420	40	retain	The number of flipped places only prices a description relative to a particular reference block.		own. So what you compare is descriptions in the stated code, and a count of spoiled
+420	41	retain	Counting exceptions alone cannot rule out savings from another block.		digits on its own won’t settle it.
+421	1	retain	The running head gives the name of the compressibility experiment.		F.12 Structure is the part that compresses   421
+421	2	revise	Column headings should identify the two changed places for the new worked slip.	Name the two end flips in the center heading.	Message                               Original row        Two flips      Five specified flips
+421	3	retain	All three plain descriptions include the type bit as well as the whole row.		Write all 32 digits                             33              33                        33
+421	4	retain	Repeat 01 pays five additional bits per address; the 13, 23 and 38 entries follow.		Repeat 01, list exceptions                      13              23                        38
+421	5	retain	“No exceptions” on the six-digit row matters; the two nonfits here don't rule out every message with that block.		Repeat 010100, no exceptions           does not fit     does not fit                      17
+421	6	revise	The last-column footnote supplies the precise positions a reader can flip.	Remind the reader in the caption that the first position is zero.	For the last column, flip positions 5, 11, 17, 23 and 29. That defeats one short description and supplies
+421	7	revise	The pattern price includes every field; the decoding table already names them all.	Caption the comparison in terms of complete messages.	another. Pattern descriptions include the type bit, length field and exception-count field. The raw row
+421	8	retain	The plain-message row includes its initial kind bit; its baseline doesn't change with the data.		uses one type bit followed by its thirty-two digits.
+421	9	revise	“Is there structure” is broader than what the comparison decides.	Ask whether this message beats sending the whole row.	So “is there structure here?” has turned into a question with a number on each
+421	10	retain	Four flips are the break-even point only for the two-digit block in this code.		side, and a break-even point you can find yourself: four spoiled digits, in this code.
+421	11	retain	A different code is the test of Grünwald's point.		And now change the code, because I promised you’d see the numbers move. Say
+421	12	revise	Seven rather than five digits per address can be obtained with a precise rule.	Prefix each old address with two zeros.	I’d used seven digits for each exception’s place (wasteful, but nobody stopped me).
+421	13	retain	Three padded addresses cost 34 in total, one beyond the plain message.		Then three spoiled digits cost 8 + 5 + 3 × 7 = 34, one more than writing the row
+421	14	retain	The same three positions had cost 28 under the original code.		out. In the five-digit code those same three cost twenty-eight, and the pattern paid.
+421	15	retain	The earlier loss of savings is a property of the address format.		So the pattern stopped paying one spoiled digit sooner. The row is the same, the
+421	16	retain	Agreement of row and pattern across both trials is essential to comparing codes.		pattern is the same, the verdict is different, and the only thing that changed was a
+421	17	retain	The only price adjusted here is length of an exception address.		convention I chose. That’s Grünwald’s footnote, and it’s why I won’t let you take any
+421	18	retain	The convention limits what the example can establish beyond its own code.		of those numbers anywhere else. They’re the price of a description in one made-up
+421	19	revise	Lengths of descriptions belong to a different experiment from one machine step.	Let the observer cover the address fields and try the latch.	code, a length of a written-down message, and nothing more. They are not the
+421	20	retain	Chapter zero locates the charged event at the transition from OPEN to YES.		charge I opened this book with. That charge, as chapter zero states it, is on one step
+421	21	revise	Changing a slip cannot create another rising step.	Check how many times the latch shut after padding an address.	a machine takes, and how long anybody’s description is doesn’t enter it. If the two
+421	22	retain	A potential relationship needs proof; numerical counts alone don't supply one.		ever turn out to be related, that has to be shown, and both of them being counted in
+421	23	revise	Whole numbers being involved on both sides doesn't establish an equality.	Use the very same movement while changing the length.	whole numbers doesn’t get to stand in for the showing.
+421	24	revise	The broad equation of structure with information needs an experiment with distinct measures.	Give the fair-coin row an explicit receiver and decoding budget.	Now push, because this is where “structure means information” gets born, and
+421	25	revise	The jumps between two hundred tosses and thirty-two aren't needed.	Stay with the already priced thirty-two-bit row.	it’s wrong, and it’s an easy thing to believe. Flip a fair coin two hundred times and
+421	26	revise	Independence and fairness determine the chance of each row.	State independent tosses and both digit assignments.	write down the string. Usually there’s no substantially shorter way to say that string
+421	27	retain	The code for the short experiment already covers every literal row.		than to say the whole thing. You can watch it happen in the little code above, cut to
+421	28	retain	Sixteen is an expectation under fair independent tosses, not an inevitable outcome.		thirty-two digits. A coin-flip row disagrees with “repeat 01” in about sixteen places,
+421	29	revise	“Eighty-odd” omits the rest of the message when the row has sixteen mismatches.	Compute all 93 bits including the prefix and count.	and listing them would cost eighty-odd bits. Even the one block guaranteed to fit
+421	30	retain	Using the entire row as its own block gives a legitimate exact fit at a cost of 43.		with no exceptions, the whole row used as its own block, costs 1 + 5 + 32 + 5 = 43.
+421	31	retain	Thirty-three beats either attempted description when there are exactly sixteen exceptions.		The written-out row, at thirty-three, beats both of those. Could another block do
+421	32	retain	A lucky row may still admit a much shorter third message; the examples give no universal lower bound.		better? It could, because a lucky run of coins can make a pattern, so check it. But
+421	33	revise	The general reason can be checked with an actual counting threshold.	Try all descriptions up to twenty-one bits.	why do long random rows usually refuse to shrink by much? It comes down to a
+421	34	retain	One short message can give at most one decoded row for a fixed reader.		count. Put each short description beside the one row it prints, and there are too few
+421	35	revise	A numerical fraction would make “small” testable.	Sum all lengths and compare with all 32-bit rows.	short descriptions to stand beside more than a small fraction of all the long rows.
+421	36	retain	Vereshchagin is a coauthor of work on models and unexplained information.		Nikolai Vereshchagin, a mathematician at Moscow State University, and Paul Vitányi,
+421	37	revise	Vitányi's contribution and the year identify the study, while the reader needs its actual question.	Identify the part still needed to distinguish one string in the model.	a computer scientist at CWI in Amsterdam, in a 2004 paper on exactly this question,
+421	38	retain	The phrase “meaningless information” is quoted in its technical setting.		put it without mercy: every bit of a string like that is “meaningless information,
+421	39	revise	“Maximum information and zero structure” asserts more than the counting bound proves about any individual row.	Distinguish cost to transmit from significance to the person opening the envelope.	random noise.” Such a string carries maximum information and zero structure. So
+421	40	revise	Compressibility describes a regularity usable by this receiver.	Introduce two physical trays to compare that sense of structure with a named relation.	in this sense structure is the part that compresses, the part where the “th” tells you
+421	41	revise	The letter prediction and the shorter description are examples, not a universal definition of structure.	Use one addressable arrangement in both tests.	about the “e,” and most information and most structure are different things. Hold
+422	1	retain	The running title precedes the closing comparison between two senses of structure.		422   F Where the accounts of structure agree and where they part
+422	2	revise	“Charging for the wrong thing” requires knowing which observable changed.	Change what was written on the slip while following the same latch step.	that one tightly, because if you built something that charged for information, you’d
+422	3	retain	Devon's uncertainty about what the bill measures is worth keeping at the point where it can be tested.		be charging for the wrong thing, and for a while I wasn’t sure which one I’d built.
+422	4	revise	The shift of meaning calls for a fresh example, not another warning about a word.	Deal numbered cards into trays.	And now notice that the word just changed meaning on you, and on me. I’m
+422	5	revise	The names of several researchers needn't imply they identify one universal notion.	Describe what their compression question lets this receiver recover.	pointing at it so it doesn’t slide past. Shannon and Rissanen and Vereshchagin mean
+422	6	retain	Tarski can name and interpret the relation even when its extension is hard to send.		regularity, a pattern that lets you say something shorter. Tarski, a few pages back,
+422	7	revise	Halmos's appearance should help the reader do something with the example.	Identify the cards in the left tray as a subset.	and Paul Halmos, a Hungarian-American mathematician whose short textbook on
+422	8	revise	A bare set and a set with a named relation play different roles.	Keep Halmos's subset distinct from interpreting Tarski's named question.	sets is coming up, mean a set with named relations on it. Those two are not the
+422	9	retain	Numbering the objects is needed to identify them again after the deal.		same thing, and you can run the test yourself. Number a thousand objects and flip
+422	10	retain	One toss for each card decides exactly which tray will contain it.		a coin for each one, heads into group one, tails into group two. That’s a perfectly
+422	11	revise	If all tosses agree, there needn't be two nonempty blocks.	Allow an empty tray and keep the question about each card meaningful.	good sorting in the set theorist’s sense, every object in exactly one group, and by the
+422	12	retain	The relation tells the reader which cards went left, whatever message it takes to convey that fact.		set theorist’s rule the sorting is the structure. But the list of who went where is a
+422	13	retain	Independent assignments make the left/right list a coin-toss row of the same length.		thousand coin flips, so it compresses about as well as a thousand coin flips do, which
+422	14	retain	Knowing the code beforehand makes the counting argument apply to that list too.		is typically very little under a code fixed before the tosses. Feed it to a code built like
+422	15	revise	Enlarging the fields is only one possible code.	Apply the short-message count to any fixed receiver.	the little one, with the fields widened to fit a thousand, and you get the coin-flip row
+422	16	retain	The second rule uses numbering and parity to predict each membership.		again, only longer. Now sort the same thousand by “evens in one group, odds in the
+422	17	retain	Both procedures settle membership for each card; list length is a separate issue.		other,” and that’s every bit as much a sorting, and it compresses to almost nothing.
+422	18	retain	Both resulting arrangements have a relation of the same kind even if very different numbers of bits suffice.		The two are the same kind of object with wildly different description lengths. So the
+422	19	retain	Whether there is a total assignment is the same question for both trays.		two meanings don’t even rank things the same way. Ask “is there a sorting?” and the
+422	20	revise	An answer about card nineteen is available in both cases.	Use that one concrete card to test the two questions.	answer is yes for both. Ask “does a short rule say who went where?” and the answer
+422	21	retain	Parity guarantees a short repeating block in the given order; a lucky coin row might also have one.		is yes for evens and odds and typically no for the coins. I’ll keep both meanings, and
+422	22	revise	Giving the reader a question to ask is a better ending than policing vocabulary.	Ask which job the author needs structure to do.	I’ll try to say which one I’m using, and when I slip you’ll know what to look for.
+422	23	retain	The heading signals Devon is now putting his own comparisons together.		F.13 Laying them all down
+422	24	revise	Laying texts on top of each other is vivid but leaves no actual material a reader can handle.	Deal out four slips of tracing paper.	Now lay every one of those on top of the others and see what shows through. I
+422	25	retain	The seven observations are explicitly the author's reading of different sources.		see seven things. They’re my overlay, the places where I see the sources agreeing.
+422	26	revise	A claim that these thinkers agree needs limits; not all are answering the same question.	Separate what the slips demonstrate from the move the author makes to a Thiele machine.	The sources never proved it together; some of them never met, and some of them
+422	27	retain	Maps and compression ask different questions, as the die and messages have shown.		disagree (Eilenberg and Mac Lane put maps and their composition at the center;
+422	28	revise	The difference between two uses of one word is important; they needn't contradict.	Give Shannon's message and Klein's shape distinct jobs in the eventual account.	Shannon’s structure and Tarski’s are two different words, as I just showed you).
+422	29	retain	The reader has now tried the individual accounts and can try the proposed common example.		You’ve pushed on each source yourself by now, so you’re in a position to tell me if
+422	30	revise	The invitation to challenge the conclusion belongs in an example with a possible failure.	Substitute the big square in the envelope and try the old measurement.	I’m seeing things.
+422	31	retain	The list needs one continuous trial rather than several unrelated reminders.		A list of seven slogans would be easy to nod at and impossible to check, so I’m
+422	32	retain	Keeping one trial going lets the reader see what actually changes from one observation to the next.		going to carry one thing through all seven and let you watch each one add to the
+422	33	retain	The square and diagonal make suitable objects to carry through the sequence.		one before it. The thing is the square you drew for the Pythagoreans, side, diagonal
+422	34	revise	A reader must be able to move the drawings separately without cutting the original sheet.	Put each drawing on its own tracing slip.	and all. Draw a few more on the same sheet: one small, one big, the small one again
+422	35	retain	The large square, tilted twin and rectangle give three distinct classes under rigid moves.		but tilted, and one stretched out into a long rectangle. You’ll want a pile.
+422	36	revise	“Relations among things” needs a question about specific parts.	Start by comparing lengths on the first slip.	Structure is about relations among things, and the things themselves aren’t it.
+422	37	revise	The string of names is unnecessary once the earlier material is available in physical form.	Measure the right angle, side and diagonal before invoking the previous square result.	You see that in the diagonal, the bronze, Leibniz’s room, Bourbaki’s unspecified
+422	38	retain	The test of squareness concerns relationships among the marks on one sheet.		elements, Tarski’s named relations and the arrows. On your sheet, what makes a
+422	39	retain	Four equal sides alone would include rhombuses, so the right angle matters.		square a square was never the ink. It’s that the four sides match and the corners are
+423	1	retain	The running title belongs to the overlay section begun on the preceding page.		F.13 Laying them all down   423
+423	2	revise	The relation of diagonal to side needs enough information to check it.	Recall the doubled area of the square on the diagonal.	square, and that the diagonal stands to the side the way it does whether or not any
+423	3	revise	“Whether or not any number names it” could misleadingly erase the real-valued ratio.	Describe the exact area relation without assumptions about what counts as a number.	number names it. Every one of those is a relation among parts. But on its own this
+423	4	retain	The sheet also has irrelevant spatial relations; the coffee ring earns its place.		first thing is too loose to use, because a sheet of paper is drowning in relations: this
+423	5	retain	Left of and nearer introduce questions the reader can watch change.		square is left of that one, this one is nearer the coffee ring. Which relations count?
+423	6	revise	Keeping a property through an allowed move is a proposed test, not a synonym for all mathematical structure.	Present it as the second observation tried on this drawing.	Structure is what stays the same under a chosen set of changes. You see that
+423	7	revise	Klein's moves and Noether's symmetries don't do identical work.	Keep Klein for this slip-moving trial.	in Euclid’s triangles laid together, Klein’s allowed moves, Noether’s symmetry, and
+423	8	retain	Frege's parallel lines are already tested elsewhere and will return when the author places his own choice.		Frege’s direction that every parallel line shares. This second thing gives the answer
+423	9	retain	Survival under changes filters candidates for the current experiment.		the first thing was missing: the relations that count are the ones that survive the
+423	10	revise	Sliding the whole drawing needs a reference point that is held fixed.	Keep the ring on the table and move just the slip.	moves you’ve decided to allow. Slide the small square across the sheet, turn it, and
+423	11	retain	Crossing to the other side can actually falsify a stated left-of relation.		the diagonal still stands to the side exactly as before; “left of the coffee ring” doesn’t
+423	12	retain	The “filter” has a concrete output, unchanged lengths while position relative to the ring changes.		make it across. The second thing is a filter on the first.
+423	13	revise	The jump to different materials is clear when the actual shape can be laid over its copy.	Cut a matching square from cardboard.	The same structure can be carried by different stuff: the statue in marble, or two
+423	14	revise	“The same vocabulary the same way” needs a specified correspondence to mean isomorphism.	Match sides, corners and diagonal by tracing.	sets that answer the same vocabulary the same way. The third thing is the second
+423	15	revise	Material replacement is not necessarily a motion in the original geometric group.	Introduce it as a new comparison, with a new observable.	again with one more change allowed, which is to swap the material. Cut the square
+423	16	revise	Flexible string can change the shapes in the act of laying it down.	Use a rigid piece of cardboard for the matching square.	out of cardboard, or lay it out in string on the table, and if the relations survive, it’s
+423	17	retain	Only the declared geometric questions get the same answer for both materials.		the same square in every way you agreed to care about. Aristotle’s bronze is one
+423	18	revise	The sandwich example has an actual test that sees past its shape.	Use carving versus packing lunch.	more thing you agreed not to look at, and the wooden sandwich is what happens
+423	19	revise	The line's trailing “list” needs the actual omitted property; opacity is testable.	Look through the tracing and the cardboard.	when the material was never on that list.
+423	20	revise	“The first act” is an authorial starting point, not a theorem about every notion of structure.	Introduce the fourth observation as what the sorting did for Devon.	The first act of structure is a sameness that sorts a pile you were already given.
+423	21	retain	Euclid and Frege used tests of sameness in distinct settings; the slip operation should stand on its own.		It’s there in Euclid’s first common notion, Frege’s direction, Tarski’s one question,
+423	22	revise	Zermelo's separation requires a given set; Russell's letter by itself doesn't imply all structure must start there.	Sort the four slips already supplied instead of arguing a universal first act.	and Russell’s letter, with Zermelo’s repair that you must start from a pile. At this
+423	23	retain	The passage turning into a shape is central to Devon's voice and has something physical to attach to.		point the overlay stopped being a list for me and turned into a shape, so slow down
+423	24	revise	The matching rule should tell the reader which marks must align.	Include the diagonal in the match.	here with me. Look at your pile of drawings and say that two of them count as the
+423	25	revise	One slide or one turn alone needn't be closed under composition.	Allow any succession of slides and turns.	same when an allowed move, for now a slide or a turn, carries one exactly onto the
+423	26	retain	Moving the papers visibly separates the groups.		other. Watch what happens to the pile. It falls into groups. The small square and
+423	27	retain	The two small squares coincide while the big one and elongated rectangle are distinct classes.		its tilted twin go together; the big one sits on its own; the rectangle sits on its own.
+423	28	revise	The reason for disjoint classes needs to mention what happens if two proposed groups overlap.	Try using a shared slip to join any two members.	And it falls cleanly, nothing half in one group and half in another, for a reason you
+423	29	retain	Doing nothing gives self-coverage.		can check. Take the tilted square. Leave it alone and it covers itself. Turn it to cover
+423	30	retain	Returning along a movement gives symmetry of the match.		the first square and you can turn it back. If the first square covers a third drawing
+423	31	retain	Following two matched moves supplies the composite the proof needs.		after a slide, turn the tilted square and slide it and it covers the third one too.
+423	32	retain	The three conditions just tried are the actions behind the group comparison.		Those are Klein’s three guarantees. Doing nothing is allowed. Every allowed
+423	33	retain	Undoing and concatenation have two distinct uses in the argument.		move can be undone. Following an allowed move by another is still an allowed
+423	34	revise	To compare two figures equal to a third, the second move may need to run backward.	Carry both drawings to the common slip and reverse one instruction list.	move. Put the last two together and you get Euclid’s first common notion, “things
+423	35	retain	The quoted common notion can now be tried rather than accepted as another authority.		which are equal to the same thing are also equal to one another.” So the second
+423	36	retain	Turning the pile into classes needs a reason why overlap forces equality of classes.		thing, sameness under chosen moves, is a sorting of the pile the moment you ask
+423	37	retain	Parallel lines supply Frege's related comparison without implying he first proved this classification.		which drawings it calls the same. Frege did it with lines and parallels. Tarski’s one
+423	38	revise	A single question yields at most two nonempty groups and may be constant.	At the end allow an empty pile explicitly.	question does it in the crudest way there is, by cutting the pile in two. And the pile
+423	39	retain	The pile is fixed in our own experiment, a condition the reader can see.		has to be there first, because a sameness has to be a sameness among something;
+423	40	revise	Russell and Zermelo already have their direct on-page proofs and needn't carry an extra foundational thesis.	Base the inference for the slips on the moves just tried.	that’s Russell’s letter, and Zermelo’s repair.
+424	1	retain	The appendix header continues the seven-part example.		424   F Where the accounts of structure agree and where they part
+424	2	revise	“Rules possibilities out” needs one possible answer the reader can actually exclude.	Try a claim that the tilted diagonal is longer.	Adding structure rules possibilities out. Every one of Euclid’s postulates rules one
+424	3	revise	The prediction of letters rules out neither of the earlier possible continuations.	Use exact coverage of both diagonal endpoints instead.	out, some letters are easier to predict once you’ve seen the ones before them, and
+424	4	revise	Conserved quantities have other assumptions; here the position of the slips is enough.	Work the one-inch square trial.	a conserved quantity limits where a system can go. On your sheet: once the small
+424	5	retain	The small square and tilted copy are in one class under the chosen moves.		square and its tilted twin are in one group, you’ve given up the right to answer any
+424	6	retain	Only questions preserved by the moves have to agree on every member.		question the moves respect differently for the two of them. Tell me the side of one,
+424	7	revise	The sorting alone cannot supply a numerical measurement nobody has yet made.	Measure the original and ask about the second slip.	and the diagonal of the other isn’t an open question any more. A sorting rules out a
+424	8	retain	The “bundle” of possibilities now includes a definite impossible claim: one of two coincident diagonals being longer.		whole bundle of possibilities at once.
+424	9	retain	Reuse is where the book's own kept reading belongs in the account.		Held structure gets used without re-deriving it. Where is the saving? Shannon’s
+424	10	revise	A receiver can use something predictable, but predictions and records are different.	Have a reader open the envelope on Friday.	receiver can use what the last letters already tell it about the next. Rissanen’s reader
+424	11	retain	Rissanen's recipe is useful only when the recipient also has the code.		can run the short rule we sent. A programmer using Parnas’s division can change
+424	12	revise	Parnas's separation is analogous rather than a proof of reuse for this machine.	Test reuse with the actual slips that were measured.	one piece while the others keep using it the old way. Leibniz asked what you could
+424	13	revise	Leibniz's positional question doesn't supply a stored measurement.	Keep that historical credit in its own earlier experiment and show the envelope here.	tell about where things stood just from their relations, before putting numbers on
+424	14	revise	Knowing which class is involved doesn't itself reveal all the facts shared by it.	Write a measured value where Friday's reader can use it.	their places. The fifth thing pays off here: the possibilities you ruled out are ones
+424	15	revise	“Never have to check again” overlooks stale or mistaken membership.	Slip the large square into the wrong envelope before Friday.	you never have to check again. Know which group a drawing is in and you know
+424	16	retain	Group membership can transfer the measurement of one representative under a valid match.		everything the group shares without getting the ruler out, the same way the row of
+424	17	revise	The receiver of the short code still writes out the whole decoded row if it wants the row.	Distinguish the short bits transmitted from the full result available on reading.	01 never needed writing out. There’s one catch, and I’ll need a whole section for it:
+424	18	retain	The first reader's work saves measuring again if both answer and trustworthy membership survive.		it only pays if you kept the sorting somewhere you can read it back.
+424	19	revise	“Always relative” would settle the philosophical objection before hearing it.	Start with a choice of paper moves and later ask how far it applies.	And structure is always relative to a chosen frame, whether that frame is Klein’s
+424	20	retain	Klein's group and a compression code are two explicit decisions made in different jobs.		group, the vocabulary, the code you compress against, or Parnas’s criteria. Nobody
+424	21	revise	The point about which viewpoint is in play can be made without scolding the reader.	Change only the moves and keep the same stack of paper.	gets to say “the” structure of a thing without saying from where, and I do it constantly,
+424	22	revise	Which stretch matters: a uniform scale cannot turn a square into a nonsquare rectangle.	Permit a horizontal stretch with positive factor.	so watch me for it. On your sheet: allow stretching as one of the moves and the
+424	23	revise	The arbitrary original rectangle might also differ in height.	Allow vertical stretching to fit its second dimension too.	rectangle walks over and joins the squares; allow only slides and turns and it doesn’t.
+424	24	retain	The same ink and different moves can produce different classes.		Same pile, same ink, different groups, because I chose different moves. The groups
+424	25	retain	Paper and choice together is the particular result of the previous two experiments.		were never in the paper. They were in the paper and the choice, together.
+424	26	revise	The summary can move beyond repeats by identifying which ingredients the machine still lacks.	Put the slips into OPEN and YES envelopes.	I think the seven hang together this way. Relations are what structure is made
+424	27	retain	Different materials are a separate comparison from the group action on positions.		of. The chosen moves pick which relations count, and a change of material is just
+424	28	retain	A written sorting supplies membership, with no rule about permissible transfers.		one more move. Asking which things the moves call the same sorts the pile. The
+424	29	retain	Knowing a measured value and a class saves a second measurement only when the class is reliable.		sorting rules possibilities out, and what’s ruled out is what you get to skip later. And
+424	30	revise	The general “all” goes beyond the observable comparison of the diagrams.	Give the later naturalness objection room to ask whether every distinction is chosen.	because the moves were chosen, all of it is relative. Read that way, the fourth thing
+424	31	retain	What one can write down is whether drawings match; which matching map was used can still be missing.		sits in the middle: it’s where the first three turn into something you can write down,
+424	32	retain	The next step has to add an allowed transition rule to the grouping.		and where the last three get their start.
+424	33	retain	The book's machine needs a readable distinction and a route between answers.		That’s my reason for starting the machine in chapter ten with a sorting and a
+424	34	revise	A door needs a rule stopping a crossing back; a label on an envelope supplies no such rule.	Let the reader freely move a YES slip before specifying the allowed moves.	door across it, and I want to be exact about what kind of reason it is, because it’s
+424	35	retain	The choice to begin from a split belongs to the author and needn't be attributed to all predecessors.		mine. None of these people said “start with a partition.” Klein would tell you to
+424	36	retain	The prior examples contributed different tests; preserve their credit without attributing them one shared definition.		start with the moves, Eilenberg and Mac Lane with the arrows, Shannon with the
+424	37	retain	Shannon's probabilities helped price descriptions without identifying a permanent boundary.		probabilities. What I can actually point at is narrower. In the framings about when
+424	38	retain	Laying one outline over another gives a test for a match within the chosen family of moves.		two things are the same shape or the same kind (Euclid laying one triangle on
+424	39	retain	Frege's direction and Klein's sort are both cited with their actual jobs.		another, Klein’s moves, Frege’s directions, Tarski’s question) there’s a moment where
+424	40	retain	Naming which things match records an outcome but can discard the matching instructions.		somebody decides what counts as the same, and that decision, written down, is a
+424	41	revise	The historical examples don't imply the direction or toll in the new machine.	Introduce the required rising run explicitly as Devon's own step.	sorting of a pile. In Shannon, Rissanen and Noether I can’t find that moment as
+425	1	retain	The F.13 running title sits above the conclusion on the author's starting point.		F.13 Laying them all down   425
+425	2	retain	Keeping the sources distinct avoids forcing a shared theorem about where every foundation starts.		cleanly, and I’m not going to bend them until I do. So the overlay doesn’t prove that
+425	3	retain	The program gives Devon a reason for starting there; there is no derivation of his chosen toll from the historical accounts.		a sorting comes first. It shows me where the framings I trust most keep putting their
+425	4	retain	The exact extra thing the author supplies needs to be visible on the envelopes.		first foot down, and I’m putting mine there too, with one thing added that none of
+425	5	revise	Direction requires both permanence and an actual reachable crossing to observe a toll.	State both conditions before collecting the charge.	them needed and the toll does: a direction across the sorting.
+425	6	revise	The account of how objections were found shifts attention onto writing process.	Introduce the two objections by what each challenges.	I looked for a framing that denies any of the seven and didn’t find one on my own.
+425	7	retain	The objections apply to distinct pieces of the experiment and need two tests.		There are two, and they’re worth pushing on, because each one denies a different
+425	8	revise	The single word “piece” is a leftover from the process introduction.	Start with the question about a drawer labeled gold.	piece.
+425	9	revise	Calling the universal relativity thesis denied outright obscures how much weaker the machine claim is.	Ask whether being able to choose paper moves makes every distinction chosen.	The seventh, that structure is always relative to a chosen frame, is denied outright
+425	10	retain	Lewis and Sider are introduced through the question about which objects go together in nature.		by David Lewis and Theodore Sider. Hilary Putnam had argued that if every way
+425	11	revise	Putnam's model-theoretic concern is over how interpretations are fixed, not an unconditional guarantee about all theories.	State that truth constraints can leave multiple assignments of reference.	of carving things up is as good as every other, a consistent theory can always be
+425	12	retain	Lewis's answer is tied to a specific date.		made true just by picking what its words refer to. Lewis answered him in 1983, in a
+425	13	retain	Lewis credits G. H. Merrill, a historical attribution worth preserving.		paper called “New Work for a Theory of Universals,” with an answer he credits to
+425	14	revise	Naturalness may privilege one assignment without forbidding words for other properties.	State the comparative claim rather than dividing possible meanings absolutely.	G. H. Merrill: some properties are natural and some aren’t, some cuts carve nature
+425	15	revise	Nature's joints need a touchable example.	Compare a brass key and a gold ring from one drawer under a chemical test.	at its joints and some are lines somebody drew, and the natural ones are the ones
+425	16	revise	The assertion that only natural properties can be named is stronger than the account needs.	Distinguish the rival interpretations by what can favor one.	words can pick out. Sider built a whole book on it in 2011, Writing the Book of the
+425	17	retain	Sider's own words supply direct evidence for his stronger privileged-structure position.		World, and he uses this chapter’s word: “The world has a distinguished structure,
+425	18	retain	The 2011 quote gives the point once without a second coextensive quotation.		a privileged description,” and “structure is a worldly, not conceptual or linguistic,
+425	19	retain	The distinction at issue would persist independently of the builder's choice of question.		matter.” On their view there’s a frame nobody chose.
+425	20	retain	The paper should test what survives if the critics' view is granted.		Now come at it from this book’s side. Grant them their joints. A machine still
+425	21	revise	The book's box has a specified event and an initialized cup.	Compare the first six and the first odd roll with both cups initially down.	doesn’t get handed them. Chapter fourteen shows that the event a box turns up on
+425	22	retain	Both detectors can use the same per-rise charge despite observing different events.		is a choice the rules don’t make for you, and the toll from chapters two and three
+425	23	retain	A three supplies a run that makes one detector rise and leaves the other down.		charges the same whether that event is a joint of nature or a line I drew. So whether
+425	24	retain	This trial cannot decide whether either predicate picks out a natural distinction.		the world has a structure of its own is a question this book can’t settle, and what a
+425	25	retain	The builder's frame determines which property the apparatus reads.		machine keeps and pays for stays relative to the frame it was built with. That’s a
+425	26	retain	The qualified claim is the one established by the example.		narrower seventh than the one I wrote above, and it’s the one I can stand behind.
+425	27	retain	Make two actual square slips so the matching can be tried.		Draw a square on each of two slips. When I say the squares are the same, do I
+425	28	retain	A fixed top edge and a quarter turn correspond to two different corner maps.		also owe you a way to lay one on the other? I could match the top edges, or turn one
+425	29	revise	The diagonal from the previous square experiment would spoil a quarter-turn symmetry.	Draw fresh squares with no diagonals.	square a quarter turn first. Michael Makkai and the authors of a book on univalent
+425	30	retain	A way of identifying is richer than one bit saying a match exists.		foundations give reasons to ask which match I have in hand before sorting everything
+425	31	retain	A challenge to sorting is intelligible through the missing corner correspondence.		into piles. That’s where they part company with my fourth starting point. Makkai, in
+425	32	retain	Makkai's paper questions global equality without rejecting every local equality predicate.		a paper called “Towards a Categorical Foundation of Mathematics,” doesn’t give up
+425	33	retain	His statement concerns all kinds simultaneously; that is more specific than denying sets.		sets with members. What he gives up is one sameness that holds across everything
+425	34	revise	The reader needs one ordinary formulation of what global means.	Introduce it as a single test across every kind of thing at once.	at once: “there is no global equality present for all things simultaneously.” For him,
+425	35	retain	Matching objects should transport only structure-respecting properties across the comparison.		any property worth stating about the objects of a kind has to come out the same for
+425	36	revise	Univalence is not just an axiom asserting all properties of apparently similar objects are equal.	Identify the correspondence between identifications of types and equivalences.	two objects that match exactly in structure. The univalent foundations book makes
+425	37	retain	The 2013 work and its institutional setting are historical context for the axiom.		that an axiom. It was written in 2013, during a year at the Institute for Advanced
+425	38	revise	The organizers should retain credit distinct from sole authorship.	Attribute the book to the participants in a year organized by all three.	Study organized by Steve Awodey, Thierry Coquand and Vladimir Voevodsky, and its
+425	39	revise	“Identity is equivalent to equivalence” needs both an accessible account and the proper domain.	Say it concerns ways of identifying mathematical types.	axiom says “identity is equivalent to equivalence.” In plain words, things that match
+425	40	retain	The test concerns transporting data along a chosen equivalence, rather than making all distinctions go away.		exactly in structure count as the same, for everything the language is allowed to say.
+425	41	retain	A square's several matches illustrate why recording existence alone can discard information.		And two things can match in more than one way, the way a square matches itself
+426	1	retain	Even-page running title marks the final, short leaf of Appendix F.		426   F Where the accounts of structure agree and where they part
+426	2	revise	Turning four ways preserves a plain square; its marked corner can nonetheless move.	Keep a finger on the particular corner through the turn.	four ways by turning, so sameness there carries which match you meant. Remember
+426	3	retain	Benacerraf's examples distinguish structure preserved as numbers from facts about their set encodings.		Benacerraf’s puzzle from earlier in this chapter, about which sets the number three
+426	4	retain	Membership of one box in another is still a legitimate question about boxes.		really is? This shuts it down at the door. Nobody gets to ask a question the structure
+426	5	revise	“Nobody gets to ask” suppresses a valid observable under a different vocabulary.	Open box three and explicitly change the job from counting to inspecting its packing.	doesn’t answer.
+426	6	retain	The issue for a machine is which question can be asked about its own reachable states.		That one takes less away from the book than the first did, because a machine
+426	7	retain	Reachability identifies the specified states serving as the domain of the reading.		that steps still has a pile, the states it can reach. At any tick its box is down or up,
+426	8	revise	Down or up classifies every reachable state, but needn't produce two inhabited sides.	State that one pile may be empty.	so those states are already cut in two, whatever the foundations underneath say
+426	9	retain	The given reading places every state on a side without a global equality test.		about where the pile came from. And the cut is legal on their own terms. What
+426	10	revise	Makkai's local notion doesn't by itself establish the existence or reachability of a particular box.	Take the actual machine and its reading as data.	Makkai gives up is a sameness across every kind of thing at once. Inside one kind he
+426	11	retain	The local-set quotation locates the equality predicate precisely.		keeps it, and a set, in his words, is “a relatively orderly part of the world in which an
+426	12	retain	The question applies to a single specified collection of machine states.		equality predicate reigns.” A machine’s states are one kind, and a yes-or-no question
+426	13	revise	A maintained distinction also requires a rule about transitions.	Test reachability from OPEN and preservation of YES explicitly.	put to each of them never leaves it. Makkai and the univalent people change what
+426	14	revise	A two-valued reading can keep a cut while forgetting the choice of match.	Bring back the finger and the extra room for its corner in the envelope.	you’re allowed to say about the pile. They don’t take away the cut.
 427	1	pending			APPENDIX G
 427	2	pending			Which paths cross Norton’s
 427	3	pending			dome?
