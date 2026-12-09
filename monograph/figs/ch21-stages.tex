@@ -1,27 +1,27 @@
-\begin{thfigure}{Wash the phases out one bit at a time and the uncertainty climbs in stages, drawn here for four bits. The whole climb is the coherence. A tick leaves every stage at most $(1-2p)^2$ of what it was, and the top doesn't move, so the bottom comes up.}
+\begin{thfigure}{Try the stairs with four independent plus bits and nothing in the safe. Each has flip chance $1/5$. Before the tick each complete wash raises the entropy by one bit (black stairs). After the tick each raises it by about $0.278$ bits (red stairs). Both paths finish at four bits. The difference between their starting heights is the uncertainty the tick added.}
 \begin{tikzpicture}[x=1cm,y=1cm]
   \definecolor{th-sheet}{RGB}{252,250,245}
   % ---------------- before the tick: four stages, cut through like a flight of stairs ----------------
-  \fill[th lighthatch] (0,-0.25) -- (0,0) -- (3.0,0) -- (3.0,1.3) -- (5.0,1.3) -- (5.0,2.2) -- (7.0,2.2) -- (7.0,3.4) -- (9.0,3.4) -- (9.0,4.4) -- (11.0,4.4) -- (11.0,-0.25) -- cycle;
+  \fill[th lighthatch] (0,-0.25) -- (0,0) -- (3.0,0) -- (3.0,1.1) -- (5.0,1.1) -- (5.0,2.2) -- (7.0,2.2) -- (7.0,3.3) -- (9.0,3.3) -- (9.0,4.4) -- (11.0,4.4) -- (11.0,-0.25) -- cycle;
   % each riser throws a little shade on the stone behind it
-  \foreach \x/\a/\b in {3.0/0/1.3,5.0/1.3/2.2,7.0/2.2/3.4,9.0/3.4/4.4}{\fill[th xhatch] (\x,\a) rectangle (\x+0.12,\b);}
-  \thline{(0,0) -- (3.0,0) -- (3.0,1.3) -- (5.0,1.3) -- (5.0,2.2) -- (7.0,2.2) -- (7.0,3.4) -- (9.0,3.4) -- (9.0,4.4) -- (11.0,4.4)}
+  \foreach \x/\a/\b in {3.0/0/1.1,5.0/1.1/2.2,7.0/2.2/3.3,9.0/3.3/4.4}{\fill[th xhatch] (\x,\a) rectangle (\x+0.12,\b);}
+  \thline{(0,0) -- (3.0,0) -- (3.0,1.1) -- (5.0,1.1) -- (5.0,2.2) -- (7.0,2.2) -- (7.0,3.3) -- (9.0,3.3) -- (9.0,4.4) -- (11.0,4.4)}
   \thline[th pen,line width=0.55pt]{(0,0) -- (0,-0.25) -- (11.0,-0.25) -- (11.0,4.4)}
-  \foreach \x/\y/\l in {3.0/0.65/bit one,5.0/1.75/bit two,7.0/2.8/bit three,9.0/3.72/bit four}{%
+  \foreach \x/\y/\l in {3.0/0.55/bit one,5.0/1.65/bit two,7.0/2.75/bit three,9.0/3.72/bit four}{%
     \node[th small,fill=th-sheet,inner sep=1.6pt,anchor=west] at (\x+0.24,\y) {\l};}
   % how high the uncertainty stands
   \thline[th pen,line width=0.55pt,th tip]{(-0.45,-0.25) -- (-0.45,5.05)}
   \node[th caps,rotate=90] at (-0.78,2.3) {uncertainty};
   % the top: every phase washed out, the same before the tick and after
   \draw[th faint,line width=0.5pt,dash pattern=on 2.2pt off 2pt] (-0.3,4.4) -- (8.7,4.4);
-  \node[th label] at (10.0,4.72) {the washed-out twin};
+  \node[th label] at (10.0,4.72) {four bits: the washed-out twin};
   % ---------------- after the tick: the same four stages, each of them shorter ----------------
-  \thline[th red]{(0,2.816) -- (2.75,2.816) -- (2.75,3.284) -- (4.75,3.284) -- (4.75,3.608) -- (6.75,3.608) -- (6.75,4.04) -- (8.75,4.04) -- (8.75,4.4)}
-  \node[th redlabel,anchor=south west] at (0.5,2.86) {after the tick};
+  \thline[th red]{(0,3.1765) -- (2.75,3.1765) -- (2.75,3.4824) -- (4.75,3.4824) -- (4.75,3.7882) -- (6.75,3.7882) -- (6.75,4.0941) -- (8.75,4.0941) -- (8.75,4.4)}
+  \node[th redlabel,anchor=south west] at (0.5,3.22) {after the tick};
   \node[th small,anchor=south west] at (0.5,0.04) {before the tick};
-  \node[th redlabel,align=center] at (4.95,2.72) {each stage at most\\$(1-2p)^2$ of what it was};
+  \node[th redlabel,align=center] at (4.95,2.72) {after the tick:\\$0.278$ bits per stair};
   % what the tick added to the uncertainty
-  \draw[th pen,line width=0.55pt,{Stealth[length=1.8mm,width=1.4mm]}-{Stealth[length=1.8mm,width=1.4mm]}] (0.28,0.08) -- (0.28,2.74);
+  \draw[th pen,line width=0.55pt,{Stealth[length=1.8mm,width=1.4mm]}-{Stealth[length=1.8mm,width=1.4mm]}] (0.28,0.08) -- (0.28,3.10);
   \node[th small,anchor=west,align=left] at (0.5,1.5) {what the tick adds\\to the uncertainty};
   % ---------------- which phases are gone at each landing ----------------
   \foreach \c/\k in {1.5/0,4.0/1,6.0/2,8.0/3,10.0/4}{%
@@ -29,7 +29,7 @@
       \pgfmathsetmacro{\bx}{\c-0.75+0.3*\i}
       \ifnum\i>\k \thdot{\bx}{-0.72}{0.105}\else \thshut{\bx}{-0.72}{0.105}\fi}}
   \thdot{3.3}{-1.3}{0.105}
-  \node[th small,anchor=west] at (3.48,-1.3) {phase still there};
+  \node[th small,anchor=west] at (3.48,-1.3) {left alone};
   \thshut{6.7}{-1.3}{0.105}
   \node[th small,anchor=west] at (6.88,-1.3) {washed out};
 \end{tikzpicture}

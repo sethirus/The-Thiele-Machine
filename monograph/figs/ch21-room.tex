@@ -1,4 +1,4 @@
-\begin{thfigure}{The room is n plus one bits and no more. A machine that's going to pass the test has every tick raise its uncertainty by at least $4p(1-p)$ over $(1-2p)^2$, times $1-h(F)$, and nothing between the ticks brings it back down. So the ticks run out when the jar is full.}
+\begin{thfigure}{The jar holds at most $n+1$ bits of joint uncertainty. Each shaded layer is the minimum charge for another tick in a run meeting the requested score. The layers are enlarged so you can see them. The actual memory may lose the message before the jar fills.}
 \begin{tikzpicture}[x=1cm,y=1cm]
   \definecolor{th-sheet}{RGB}{252,250,245}
   % the jar's shadow on the table, the light coming from the upper left
@@ -30,11 +30,11 @@
   \thline[th pen,line width=0.55pt,th tip]{(-2.1,-0.25) -- (-2.1,5.5)}
   \node[th caps,rotate=90] at (-2.43,2.6) {uncertainty};
   % the labels
-  \node[th redlabel,anchor=west,align=left] at (2.05,4.32) {full: n plus one bits,\\all the room there is};
+  \node[th redlabel,anchor=west,align=left] at (2.05,4.32) {capacity: $n+1$ bits,\\all the room there is};
   \draw[th red,line width=0.5pt] (2.0,4.3) -- (1.56,4.38);
   \draw[th pen,line width=0.55pt] (1.64,0.84) -- (1.78,0.84) -- (1.78,1.26) -- (1.64,1.26);
   \draw[th pen,line width=0.5pt] (1.78,1.05) -- (2.3,1.3);
   \node[th small,anchor=west,align=left] at (2.38,1.45) {every tick adds at least this much,\\and nothing brings it back down};
-  \node[th small,anchor=west,align=left] at (2.05,2.95) {a thousand bits, each hit one tick in a hundred:\\full within about twenty-four thousand ticks};
+  \node[th small,anchor=west,align=left] at (2.05,2.95) {$1{,}000$ box bits, $p=0.01$, nine passes in ten:\\at most $45{,}718$ whole ticks};
 \end{tikzpicture}
 \end{thfigure}

@@ -14450,182 +14450,182 @@ page	line	decision	reading	revision	original
 436	12	revise	The caption described a generic curve where a quantitative example can be checked.	Plot the actual one-bit plus preparation and say what state was used.	One bit on the dial. The coherence is nothing at zero and the same on both sides, and it bends harder the
 436	13	revise	The dashed path represents normalized constant acceleration.	Give its equation and set the flip chance to one fifth.	further out the dial goes. So it stays under the dashed curve, the road of a car that speeds up steadily, and
 436	14	revise	I can now check the indicated inequality with two numbers instead of judging it by eye.	Label the example's 0.278 remaining bits versus the 0.36-bit upper limit.	at 1 − 2p it’s at most (1 − 2p)2 of what it is at 1.
-436	15	pending			All n bits. Wash them out one at a time, bit one, then bit two as well, and on
-436	16	pending			down the row. The uncertainty climbs in n stages, and the coherence, which is the
-436	17	pending			whole climb, is the stages added up. Stage i is the coherence on bit i alone, in the
-436	18	pending			state where the bits before it have already lost their phases. Let the tick’s noise fall
-436	19	pending			first and see what’s left of that stage. The noise on the bits before i changes nothing,
-436	20	pending			since washing those bits out wipes away whatever it did. The noise on the bits after
-436	21	pending			i can’t add to the stage. That’s Lindblad again: the stage is the gap from a state to
-436	22	pending			the same state with bit i washed out, noise on other bits is one step applied to both,
-436	23	pending			and it makes no difference whether bit i is washed out before that noise or after it.
-436	24	pending			And then the noise on bit i itself leaves at most (1 minus 2p) squared of the stage it
-436	25	pending			finds, by the dial. So every stage comes out of a tick at most (1 minus 2p) squared
-436	26	pending			of what it was, and so does their sum.
-436	27	pending			And what a tick takes off the coherence, it adds to the uncertainty. The noise
-436	28	pending			never touches a 0 or a 1, so the washed-out twin is the same before the tick and
-436	29	pending			after, and the coherence is how far below the twin the machine sits. So each tick
-436	30	pending			raises the uncertainty by what it found less what it left, and that’s at least 4p(1
-436	31	pending			minus p) of what it found. No bigger share holds for every state: a lone bit with
-436	32	pending			only a faint tie loses 4p(1 minus p) of its coherence and hardly a hair more.
-437	1	pending			H.1 A quantum memory with no fresh paper   437
-437	2	pending			the washed-out twin
-437	3	pending			bit four
-437	4	pending			after the tick
-437	5	pending			U N C E RTA I N T Y
-437	6	pending			each stage at most
-437	7	pending			bit three
-437	8	pending			(1 − 2p)2 of what it was
-437	9	pending			what the tick adds                   bit two
-437	10	pending			to the uncertainty
-437	11	pending			bit one
-437	12	pending			before the tick
-437	13	pending			phase still there        washed out
-437	14	pending			Wash the phases out one bit at a time and the uncertainty climbs in stages, drawn here for four bits. The
-437	15	pending			whole climb is the coherence. A tick leaves every stage at most (1 − 2p)2 of what it was, and the top doesn’t
-437	16	pending			move, so the bottom comes up.
-437	17	pending			The share isn’t new with me. Melchior Wirth and Haonan Zhang proved the
-437	18	pending			inequality behind it in 2021, for a family of noises this one belongs to, and the step
-437	19	pending			from their inequality to a share per tick is in a 2020 paper by Li Gao, Marius Junge
-437	20	pending			and Nicholas LaRacuente. The dial and the stages are a second road to the same
-437	21	pending			place, short enough to walk here.
-437	22	pending			What the machine has to be holding. A machine that can still hand its half back
-437	23	pending			has coherence to lose. How much? Stop it just after some tick’s noise and set beside
-437	24	pending			it its washed-out twin. The gap from the one to the other is the coherence that tick
-437	25	pending			left. Now let both run on to the end, through every later step and every later tick
-437	26	pending			and the handing back. That’s one and the same step for both, done to the machine’s
-437	27	pending			bits alone, so by Lindblad what the two hand back is no further apart. Then put the
-437	28	pending			test to both: are you the pair I made? A test is a step as well, so the two yes-or-no
-437	29	pending			coins that come out of it are no further apart either.
-437	30	pending			The real pair says yes with some chance. Call that chance the closeness, F. What
-437	31	pending			can the twin say? With its phases gone it’s an ordinary record of 0s and 1s on the
-437	32	pending			machine’s side, with the safe’s half in whatever state goes with each record. Nothing
-437	33	pending			the machine does to its own bits afterwards changes what kind of thing that is. What
-437	34	pending			comes back, taken with the safe, is one or another pair of separate arrows, one
-437	35	pending			arrow in the safe and one handed back, dealt by chance. And two separate arrows
-437	36	pending			pass the test at most half the time.
-437	37	pending			The pair I made is both-0 and both-1 in equal amounts. So the overlap of two
-437	38	pending			separate arrows with it is how much both-0 they have plus how much both-1, divided
-437	39	pending			by the square root of two, and for two arrows of length one that sum is never more
-438	1	pending			438   H The count for a sealed quantum memory
-438	2	pending			than one. By Max Born’s rule, the one quantum mechanics has run on since 1926,
-438	3	pending			the chance of passing is the overlap squared: a half at most. Dealing by chance
-438	4	pending			among such pairs can’t beat the best of them. So the twin’s coin says yes no more
-438	5	pending			than half the time.
-438	6	pending			How far apart are a coin that says yes F of the time and a coin that says yes
-438	7	pending			half the time or less? Plan for a fair coin and every toss is charged one halving,
-438	8	pending			whichever way it lands. The coin at F has its own uncertainty, by chapter twenty’s
-438	9	pending			count: F times the log base two of 1 over F, plus (1 minus F) times the log base two
-438	10	pending			of 1 over (1 minus F). Call that h(F). So from the coin at F to a fair coin the gap is 1
-438	11	pending			minus h(F), and when F is above a half, a plan for a coin that says yes even less often
-438	12	pending			than a fair one fits it worse still. So here’s the amount. After every tick, a machine
-438	13	pending			that’s going to hand its half back with closeness F above a half still holds at least 1
-438	14	pending			minus h(F) bits of coherence. Ask for the pair back perfectly and h is nothing, so
-438	15	pending			that’s a whole bit. And a tick leaves at most (1 minus 2p) squared of the coherence
-438	16	pending			it found, so to leave that much behind it has to find more and take the difference.
-438	17	pending			later steps    the handing          the
-438	18	pending			the machine, after a tick         and ticks         back             test
-438	19	pending			yes F of the time
-438	20	pending			the coherence                                                                         at least
-438	21	pending			that tick left                                                                        1 − h( F )
-438	22	pending			yes half the time at most
-438	23	pending			its washed-out twin
-438	24	pending			one and the same step for both, so they end no further apart
-438	25	pending			Stop the machine after a tick and set its washed-out twin beside it. The same steps done to both never push
-438	26	pending			them further apart. With F above a half, their two answers to the test end at least 1 minus h(F) apart, so
-438	27	pending			the tick left at least that much coherence.
-438	28	pending			The ticks run out. Put those together and the ticks run out. Say the machine starts
-438	29	pending			clean, runs T ticks, and hands its half back with closeness F above a half. Every tick
-438	30	pending			leaves at least 1 minus h(F) bits of coherence. When the chance p of flipping the
-438	31	pending			phase of each bit is exactly a half, the first tick washes every tie out, so a closeness
-438	32	pending			above a half requires zero ticks. At other chances it found at least that much divided
-438	33	pending			by (1 minus 2p) squared, and it raised the uncertainty by the difference, which is
-438	34	pending			at least 4p(1 minus p) over (1 minus 2p) squared, times 1 minus h(F). Nothing
-438	35	pending			between the ticks brings the uncertainty back down, and there are n plus one bits of
-439	1	pending			H.1 A quantum memory with no fresh paper   439
-439	2	pending			room. So
-439	3	pending			(1 − 2p)2 (n + 1)
-439	4	pending			T ≤                        .
-439	5	pending			4p(1 − p) 1 − h( F )
-439	6	pending			Ask for the pair back perfectly and the bottom loses its last piece: the machine keeps
-439	7	pending			its quantum bit no longer than (1 minus 2p) squared times (n + 1) over 4p(1 minus
-439	8	pending			p) ticks. Say the machine has a thousand bits and each one gets hit one tick in
-439	9	pending			a hundred. Then it’s done within about twenty-four thousand ticks, where their
-439	10	pending			ceiling ran into the billions. Settle for a pair that passes the test ninety-nine times in
-439	11	pending			a hundred and it’s about twenty-six thousand. Settle for nine in ten and it’s about
-439	12	pending			forty-six thousand. Let F slide down toward a half and the ceiling runs off out of
-439	13	pending			sight, which is right, since a pair with no tie at all passes half the time for as long as
-439	14	pending			you like. The ceiling now grows in step with n instead of with its cube.
-439	15	pending			full: n plus one bits,
-439	16	pending			all the room there is
-439	17	pending			U N C E RTA I N T Y
-439	18	pending			a thousand bits, each hit one tick in a hundred:
-439	19	pending			full within about twenty-four thousand ticks
-439	20	pending			every tick adds at least this much,
-439	21	pending			tick four               and nothing brings it back down
-439	22	pending			tick three
-439	23	pending			tick two
-439	24	pending			tick one
-439	25	pending			The room is n plus one bits and no more. A machine that’s going to pass the test has every tick raise its
-439	26	pending			uncertainty by at least 4p(1 − p) over (1 − 2p)2 , times 1 − h( F ), and nothing between the ticks brings it
-439	27	pending			back down. So the ticks run out when the jar is full.
-439	28	pending			What the ceiling covers. This is an upper bound on the lifetime. A machine that
-439	29	pending			lasts all the way to the bound would need a construction of its own. The chance p
-439	30	pending			can be anything above zero and below one. Between ticks the machine can take any
-439	31	pending			step that keeps the even spread, a different one every time: anything reversible, or a
-439	32	pending			throw of dice to pick among reversible steps. The handing back can be anything at
-439	33	pending			all the machine does to its own bits. The safe is never touched. If the machine starts
-439	34	pending			with some uncertainty already in it, that much of the room is gone before the first
-439	35	pending			tick, and n plus one becomes n plus one less that.
-439	36	pending			And it needn’t be one bit. Keep k quantum bits, each of them half of a pair whose
-439	37	pending			other half is in the safe, and test all k pairs at once. Separate arrows pass that test
-439	38	pending			at most one time in 2 to the k, by the same count of overlaps. A plan for a coin that
-439	39	pending			says yes one time in 2 to the k charges k halvings for every yes, so against a coin
-440	1	pending			440   H The count for a sealed quantum memory
-440	2	pending			that says yes F of the time it runs up at least kF, and the gap is at least kF minus
-440	3	pending			h(F). The room is n plus k. The same steps give
-440	4	pending			4p(1 − p) T kF − h( F ) ≤ (1 − 2p)2 (n + k),
-440	5	pending			
-440	6	pending			which says something as soon as kF is more than h(F). For one bit it’s a shade weaker
-440	7	pending			than the line above, which also counted what a fair coin’s plan charges for a no.
-440	8	pending			The ceiling, read the other way. So far the machine was sealed. Open it a crack.
-440	9	pending			Say that now and then somebody hands it a fresh quantum bit, blank, set to 0, or
-440	10	pending			that it wipes one of its own bits back to 0. For this count a wipe is the same thing:
-440	11	pending			it’s trading the bit for a blank and never looking at the old one again. Call each
-440	12	pending			blank handed over and each wipe one sheet of fresh paper. How many sheets does
-440	13	pending			keeping take? A blank that hasn’t been used yet is a 0, and this noise leaves a 0
-440	14	pending			alone. So nothing changes if the machine is given every sheet it will ever get at the
-440	15	pending			start and told to leave each one alone until its turn comes. That’s a sealed machine
-440	16	pending			again, bigger by the number of sheets, and the ceiling holds for it with n plus the
-440	17	pending			sheets where n was. Turn that around. A machine of n bits that starts clean, keeps
-440	18	pending			its quantum bit for T ticks and hands it back with closeness F above a half, at noise
-440	19	pending			chances other than one half, has used at least
-440	20	pending			
-440	21	pending			4p(1 − p) 1 − h( F )
-440	22	pending			T − ( n + 1)
-440	23	pending			(1 − 2p)2
-440	24	pending			sheets. For a perfect return, with each bit hit one tick in a hundred, that’s a sheet
-440	25	pending			for every twenty-four ticks or so once the machine’s own room is gone, on and on
-440	26	pending			for as long as the bit is kept. That’s the point’s bill with a number on it: a new place
-440	27	pending			every so often, or a wipe, and a wipe is two arrows on one spot. It’s a floor, and a
-440	28	pending			low one. It still says nothing about a machine that’s measured and set right from
-440	29	pending			outside, and nothing about an ordinary bit, which this noise never touches.
-440	30	pending			It’s their machine, with their conditions: sealed, noise that only goes after the
-440	31	pending			phase, no fresh bits, nothing measured from outside. The share 4p(1 minus p) is the
-440	32	pending			same for p as for 1 minus p, so noise past a half needs no case of its own. And it’s a
-440	33	pending			ceiling and nothing more. Their n over the log of n is one sentence in their paper
-440	34	pending			with no proof behind it, so there’s still a log’s worth of room between the two, and
-440	35	pending			the second half of their question, whether anything beats their proposed storage
-440	36	pending			method, is narrowed, not settled. Fernando Pastawski and three coauthors guessed
-440	37	pending			in 2009 that dephasing might allow “a linear survival time.” The closest rate I’ve
-440	38	pending			found in print is M. Baumann, J. Stein and C. Linnhoff-Popien’s, from 2026. Under
-440	39	pending			noise that scrambles a bit in every direction, with no measuring and correcting
-440	40	pending			from outside, they show that holding an input for T ticks takes on the order of the
-440	41	pending			logarithm of T fresh quantum bits every tick, whatever the machine’s size. That’s a
-440	42	pending			different machine from this one. Theirs is handed fresh bits and this one gets none,
-441	1	pending			H.2 How much does one noisy tick take?   441
-441	2	pending			and their noise isn’t the kind that only goes after the phase. I haven’t found this
-441	3	pending			ceiling itself in print. The shape of it came from the point.
+436	15	revise	Washing in order is easy to imitate with two bits before taking an arbitrary number.	Prepare the three states with zero, one and two deliberate washes.	All n bits. Wash them out one at a time, bit one, then bit two as well, and on
+436	16	retain	The uncertainty rises in stages, some of which may be zero.		down the row. The uncertainty climbs in n stages, and the coherence, which is the
+436	17	revise	I want to see why adding rises gives the whole coherence.	Write the two differences and cancel their common middle entropy.	whole climb, is the stages added up. Stage i is the coherence on bit i alone, in the
+436	18	retain	The starting state for a stair includes the earlier washes.		state where the bits before it have already lost their phases. Let the tick’s noise fall
+436	19	retain	The tick is partial noise on every site. It is distinct from the deliberate complete washes.		first and see what’s left of that stage. The noise on the bits before i changes nothing,
+436	20	retain	A complete wash makes earlier hidden flips immaterial at that site.		since washing those bits out wipes away whatever it did. The noise on the bits after
+436	21	revise	Lindblad compares a pair. It cannot be applied just to a single height without specifying the pair.	Describe both preparations for the first rise and put bit two's noise through both.	i can’t add to the stage. That’s Lindblad again: the stage is the gap from a state to
+436	22	retain	The bit washed in the comparison is the same bit on both sides of the estimate.		the same state with bit i washed out, noise on other bits is one step applied to both,
+436	23	retain	Operations at different sites commute, making the chosen order legitimate.		and it makes no difference whether bit i is washed out before that noise or after it.
+436	24	retain	The one-bit dial bound allows an arbitrary reference, so all remaining sites can ride along.		And then the noise on bit i itself leaves at most (1 minus 2p) squared of the stage it
+436	25	retain	Every stage uses the same squared coefficient, irrespective of its previous size.		finds, by the dial. So every stage comes out of a tick at most (1 minus 2p) squared
+436	26	retain	Adding the inequalities gives the contraction for total coherence.		of what it was, and so does their sum.
+436	27	retain	Entropy gain equals the coherence lost across a noise step.		And what a tick takes off the coherence, it adds to the uncertainty. The noise
+436	28	revise	A fully washed twin is fixed by this particular noise, but a reversible gate can change which twin one gets.	Limit the common top landing explicitly to the two ends of a single noise step.	never touches a 0 or a 1, so the washed-out twin is the same before the tick and
+436	29	retain	The tick changes the starting entropy under a common endpoint.		after, and the coherence is how far below the twin the machine sits. So each tick
+436	30	retain	The guarantee is a fraction of what coherence was present before that tick.		raises the uncertainty by what it found less what it left, and that’s at least 4p(1
+436	31	revise	Why no greater share can hold needs a state on which to try the proposed improvement.	Put the one-bit dial at a small positive a and compare its height at qa.	minus p) of what it found. No bigger share holds for every state: a lone bit with
+436	32	revise	“Hardly a hair” describes a limit, but the limit has to be established.	Differentiate the two-outcome entropy and use the car integral at zero.	only a faint tie loses 4p(1 minus p) of its coherence and hardly a hair more.
+437	1	retain	The H.1 head still belongs to the four-stair experiment.		H.1 A quantum memory with no fresh paper   437
+437	2	retain	The washed-out top is common to both curves and now has a numerical entropy.		the washed-out twin
+437	3	retain	Bit four labels the last deliberate wash, not the fourth tick of the machine.		bit four
+437	4	retain	The red staircase is the same washes applied after the noise.		after the tick
+437	5	retain	The vertical uncertainty label identifies what both staircases measure.		U N C E RTA I N T Y
+437	6	revise	A schematic at the bounding fraction could be taken for an attainable state.	Draw four independent plus preparations, whose actual after-tick risers can be calculated.	each stage at most
+437	7	retain	Bit three is the third wash when the earlier two are already done.		bit three
+437	8	revise	The squared factor bounds the rise; in the example it need not equal it.	Put the actual 0.278-bit rise on the red stair.	(1 − 2p)2 of what it was
+437	9	retain	The vertical difference at the starting landing is what the tick adds; bit two labels a different quantity.		what the tick adds                   bit two
+437	10	retain	Uncertainty completes the double-headed arrow's annotation.		to the uncertainty
+437	11	retain	Bit one is a riser rather than a landing. The black path starts from the pure preparation.		bit one
+437	12	retain	The before-tick text stays just above the bottom black tread.		before the tick
+437	13	revise	“Phase still there” asserts a property a preparation might lack to start with.	Use “left alone” for sites not deliberately washed.	phase still there        washed out
+437	14	revise	The caption says four bits but doesn't identify a state whose numbers make that plot.	Give all four the plus preparation and independent flip chance one fifth.	Wash the phases out one bit at a time and the uncertainty climbs in stages, drawn here for four bits. The
+437	15	revise	A remaining fraction equal to the generic upper bound is drawn for every rise.	Set each red rise to the actual one-bit coherence after the tick.	whole climb is the coherence. A tick leaves every stage at most (1 − 2p)2 of what it was, and the top doesn’t
+437	16	retain	The bottoms differ because the tops coincide. The new caption gives that common four-bit height.		move, so the bottom comes up.
+437	17	retain	Both Wirth and Zhang receive credit for the earlier inequality.		The share isn’t new with me. Melchior Wirth and Haonan Zhang proved the
+437	18	retain	The 2021 result covers a family including this noise. The present chapter gives its own proof for this case.		inequality behind it in 2021, for a family of noises this one belongs to, and the step
+437	19	retain	The 2020 result supplies a way to turn the inequality into a rate; the order of dates doesn't reverse priority.		from their inequality to a share per tick is in a 2020 paper by Li Gao, Marius Junge
+437	20	retain	LaRacuente joins Gao and Junge in the credit for the conversion to a per-tick share.		and Nicholas LaRacuente. The dial and the stages are a second road to the same
+437	21	retain	The walk metaphor connects the alternate proof to the authors' existing result.		place, short enough to walk here.
+437	22	revise	The reader needs a criterion for a working memory before putting a floor on coherence.	Choose one tick of a run with an actual final pass score.	What the machine has to be holding. A machine that can still hand its half back
+437	23	revise	Stopping the machine might sound like taking an intervening measurement.	Compare two sets of separately prepared trials just after the selected tick.	has coherence to lose. How much? Stop it just after some tick’s noise and set beside
+437	24	retain	The directed gap starts at the unwashed state and ends at the twin.		it its washed-out twin. The gap from the one to the other is the coherence that tick
+437	25	retain	The remaining future protocol must be the same on both trials.		left. Now let both run on to the end, through every later step and every later tick
+437	26	retain	Only the box may act before the final joint test.		and the handing back. That’s one and the same step for both, done to the machine’s
+437	27	revise	“No further apart” could mean ordinary numerical probability difference.	Measure the final YES/NO gap in bits of relative entropy.	bits alone, so by Lindblad what the two hand back is no further apart. Then put the
+437	28	retain	The final joint test can also be included in the channel comparison.		test to both: are you the pair I made? A test is a step as well, so the two yes-or-no
+437	29	retain	The two coins describe distributions over trials; a single pair of YES/NO slips has no entropy gap by itself.		coins that come out of it are no further apart either.
+437	30	retain	F counts passes for the actual returned pair.		The real pair says yes with some chance. Call that chance the closeness, F. What
+437	31	revise	“Ordinary record” risks losing the partner's conditional state.	Write the probability and safe state next to each numerical string.	can the twin say? With its phases gone it’s an ordinary record of 0s and 1s on the
+437	32	retain	The different entries of the list can carry different safe states.		machine’s side, with the safe’s half in whatever state goes with each record. Nothing
+437	33	retain	Later work on the box acts within each term of that mixture.		the machine does to its own bits afterwards changes what kind of thing that is. What
+437	34	revise	“Separate arrows” needs the step from mixed product states to pure ones.	Resolve each separate mixed state as a choice of pure arrows.	comes back, taken with the safe, is one or another pair of separate arrows, one
+437	35	retain	The outside arrow and returned arrow need not point along the same direction.		arrow in the safe and one handed back, dealt by chance. And two separate arrows
+437	36	retain	Half is achievable on the separate pair 00. This makes a lower-quality control to try.		pass the test at most half the time.
+437	37	retain	Equal contributions of 00 and 11 belong to the actual test state.		The pair I made is both-0 and both-1 in equal amounts. So the overlap of two
+437	38	revise	“How much” is an amplitude, possibly with sign or complex phase.	Write ac and bd for the two products.	separate arrows with it is how much both-0 they have plus how much both-1, divided
+437	39	revise	Bounding a complex sum needs its magnitude, and the normalization is essential.	Apply the triangle and dot-product inequalities to the two unit arrows.	by the square root of two, and for two arrows of length one that sum is never more
+438	1	retain	The even-page head appears above the continuation of the overlap calculation.		438   H The count for a sealed quantum memory
+438	2	retain	Born's rule gets its job here, going from an amplitude to the chance of the yes outcome.		than one. By Max Born’s rule, the one quantum mechanics has run on since 1926,
+438	3	revise	“Overlap squared” could miss the modulus for a complex amplitude.	Square its magnitude after the explicit bound.	the chance of passing is the overlap squared: a half at most. Dealing by chance
+438	4	retain	A mixture's score averages its component scores, so it cannot exceed a half.		among such pairs can’t beat the best of them. So the twin’s coin says yes no more
+438	5	retain	The washing comparison gives this upper limit on every twin trial distribution.		than half the time.
+438	6	revise	Two pass chances need distinct names for their directed comparison.	Call the twin's chance v and keep F for the original.	How far apart are a coin that says yes F of the time and a coin that says yes
+438	7	retain	A fair plan costs one bit on every outcome.		half the time or less? Plan for a fair coin and every toss is charged one halving,
+438	8	retain	The correct plan has average charge h(F) on its own distribution.		whichever way it lands. The coin at F has its own uncertainty, by chapter twenty’s
+438	9	revise	Writing the two entropy terms across wrapped prose hides the balancing factors.	Give binary entropy a separate display with the base two on both logs.	count: F times the log base two of 1 over F, plus (1 minus F) times the log base two
+438	10	retain	h(F) is defined at an impossible outcome by continuity as well.		of 1 over (1 minus F). Call that h(F). So from the coin at F to a fair coin the gap is 1
+438	11	retain	One minus h(F) is the excess for the fair plan when the true score is F.		minus h(F), and when F is above a half, a plan for a coin that says yes even less often
+438	12	revise	A worse fit for every v below a half needs justification.	Differentiate the cross entropy in v and handle v=0 on its own.	than a fair one fits it worse still. So here’s the amount. After every tick, a machine
+438	13	retain	The floor applies to every tick in the same run that attains F.		that’s going to hand its half back with closeness F above a half still holds at least 1
+438	14	revise	At F=1 the formal floor is one bit; a perfect score for positive time needs a feasibility check.	Give the positive-probability full-wash argument before the jar.	minus h(F) bits of coherence. Ask for the pair back perfectly and h is nothing, so
+438	15	retain	The dial provides an upper bound on the fraction left.		that’s a whole bit. And a tick leaves at most (1 minus 2p) squared of the coherence
+438	16	revise	The conclusion must avoid division at a half noise probability.	Treat the complete-wash case separately before dividing by q squared.	it found, so to leave that much behind it has to find more and take the difference.
+438	17	retain	The three headings name the successive operations traversed by both rows.		later steps    the handing          the
+438	18	retain	The top row starts just after a tick and shares the handing back and test with the lower row.		the machine, after a tick         and ticks         back             test
+438	19	retain	The top output is labelled by the actual pass chance F.		yes F of the time
+438	20	retain	The left vertical label measures initial coherence, while the right states a lower bound.		the coherence                                                                         at least
+438	21	revise	The 1-h(F) on the right belongs to a distributional charge, not a subtraction of two outputs.	Specify the units and the two distributions in the caption.	that tick left                                                                        1 − h( F )
+438	22	retain	The lower pass chance is bounded by one half even with later local recovery.		yes half the time at most
+438	23	retain	The lower row starts from the actual state washed on every box bit.		its washed-out twin
+438	24	retain	“One and the same step” refers to the whole remaining sequence, including the test.		one and the same step for both, so they end no further apart
+438	25	revise	Setting a twin beside the original can look like copying an unknown state.	Begin the new caption with two sets of trials from one set of instructions.	Stop the machine after a tick and set its washed-out twin beside it. The same steps done to both never push
+438	26	revise	The shared sequence cannot enlarge the directed gap; the caption must identify which gap.	Read across both rows to the final distributions measured in bits.	them further apart. With F above a half, their two answers to the test end at least 1 minus h(F) apart, so
+438	27	retain	What is inferred is a floor on the earlier coherence, after the chosen tick.		the tick left at least that much coherence.
+438	28	retain	The time bound should start with the number of ticks actually run.		The ticks run out. Put those together and the ticks run out. Say the machine starts
+438	29	retain	The return quality above a half forces a positive amount to survive.		clean, runs T ticks, and hands its half back with closeness F above a half. Every tick
+438	30	revise	Naming L avoids repeatedly opening the same binary-entropy expression.	Set L equal to the required residual 1-h(F).	leaves at least 1 minus h(F) bits of coherence. When the chance p of flipping the
+438	31	retain	At fair sign noise a single layer separates the safe and box completely.		phase of each bit is exactly a half, the first tick washes every tie out, so a closeness
+438	32	retain	A score above half in the fair case allows no ticks; otherwise division is possible.		above a half requires zero ticks. At other chances it found at least that much divided
+438	33	retain	The initial coherence is at least the residual floor divided by the squared fraction.		by (1 minus 2p) squared, and it raised the uncertainty by the difference, which is
+438	34	retain	The minimum gain per tick is (1-q squared) times this required starting amount.		at least 4p(1 minus p) over (1 minus 2p) squared, times 1 minus h(F). Nothing
+438	35	retain	The n box bits and the one safe bit count the joint entropy capacity.		between the ticks brings the uncertainty back down, and there are n plus one bits of
+439	1	retain	The heading carries the time proof over the turn into its formula.		H.1 A quantum memory with no fresh paper   439
+439	2	revise	“Room. So” leaves the reader to do the summation.	Multiply the charge by T and compare it to the joint budget.	room. So
+439	3	retain	The numerator of the ceiling is the room times the squared dial factor.		(1 − 2p)2 (n + 1)
+439	4	retain	The inequality bounds T from above. No particular storage strategy is output by this division.		T ≤                        .
+439	5	retain	The denominator multiplies the gain coefficient by the residual coherence floor.		4p(1 − p) 1 − h( F )
+439	6	revise	A perfect-score example is formally allowed by division but already impossible on tick one.	Give the stronger full-wash obstruction its own calculation.	Ask for the pair back perfectly and the bottom loses its last piece: the machine keeps
+439	7	revise	The perfect-return count by itself is a misleading description of a lifetime.	Use a nine-in-ten target for the main numerical experiment.	its quantum bit no longer than (1 minus 2p) squared times (n + 1) over 4p(1 minus
+439	8	retain	The flip chance applies independently to every bit on each tick.		p) ticks. Say the machine has a thousand bits and each one gets hit one tick in
+439	9	revise	“Done within” a positive perfect lifetime might be read as promising a nonzero duration.	Prove the strictly subunit pass chance after one layer.	a hundred. Then it’s done within about twenty-four thousand ticks, where their
+439	10	revise	A cubic order bound has no absolute billion-tick value without its constant.	Compare the growth orders and use actual whole ticks only for the explicit new bound.	ceiling ran into the billions. Settle for a pair that passes the test ninety-nine times in
+439	11	revise	Both imperfect target scores can be checked with the same n and p.	Give 26,410 and 45,718 as upper limits in whole ticks.	a hundred and it’s about twenty-six thousand. Settle for nine in ten and it’s about
+439	12	retain	The bound diverges toward the coin-flip score because the denominator vanishes.		forty-six thousand. Let F slide down toward a half and the ceiling runs off out of
+439	13	revise	A pair with no quantum ties can pass at most half, but not every separate state achieves half.	Preserve the washed matched numerical values to witness a score of half.	sight, which is right, since a pair with no tie at all passes half the time for as long as
+439	14	retain	The linear ceiling is for fixed flip chance and fixed requested quality.		you like. The ceiling now grows in step with n instead of with its cube.
+439	15	retain	The capacity label belongs at the red rim.		full: n plus one bits,
+439	16	retain	“All the room” counts bits of joint uncertainty in the jar.		all the room there is
+439	17	retain	The upward arrow is an entropy axis, independent of the physical drawing of a container.		U N C E RTA I N T Y
+439	18	revise	The hardware numbers alone don't tell me the charge.	Put the .90 pass requirement beside n and p.	a thousand bits, each hit one tick in a hundred:
+439	19	revise	“Full within” asserts saturation and suggests a perfect memory until that point.	Give the conditional whole-tick ceiling and acknowledge earlier loss.	full within about twenty-four thousand ticks
+439	20	retain	The bracket marks the minimum thickness per successful-run tick, not necessarily its observed gain.		every tick adds at least this much,
+439	21	retain	Layer four is a fourth tick, unlike bit four in the earlier staircase.		tick four               and nothing brings it back down
+439	22	retain	Tick three labels the third counted charge in this run.		tick three
+439	23	retain	Tick two belongs above tick one and below tick three.		tick two
+439	24	retain	Tick one begins at the bottom of the pictured jar.		tick one
+439	25	revise	The capacity in the caption includes the partner bit. What counts as “pass” needs a score.	State that each layer is charged to a run meeting the requested score.	The room is n plus one bits and no more. A machine that’s going to pass the test has every tick raise its
+439	26	revise	The formula in the text supplies the exact charge; the oversized layers can look numerically to scale.	Tell the reader the layers are enlarged to be visible.	uncertainty by at least 4p(1 − p) over (1 − 2p)2 , times 1 − h( F ), and nothing between the ticks brings it
+439	27	revise	The bound can be exhausted without any machine ever achieving that last tick.	Allow failure before the jar fills.	back down. So the ticks run out when the jar is full.
+439	28	retain	The result is an upper bound on duration in the specified experiment.		What the ceiling covers. This is an upper bound on the lifetime. A machine that
+439	29	retain	An actual code running up to it would be a different result.		lasts all the way to the bound would need a construction of its own. The chance p
+439	30	retain	The endpoint restriction on p excludes no noise and a deterministic sign flip.		can be anything above zero and below one. Between ticks the machine can take any
+439	31	retain	The even-spread preservation property is the one needed between ticks.		step that keeps the even spread, a different one every time: anything reversible, or a
+439	32	retain	A random selection among reversible steps preserves the even state.		throw of dice to pick among reversible steps. The handing back can be anything at
+439	33	retain	Handing back is local to the box, unlike the final joint verification.		all the machine does to its own bits. The safe is never touched. If the machine starts
+439	34	retain	A starting entropy consumes room already.		with some uncertainty already in it, that much of the room is gone before the first
+439	35	retain	Subtract the initial joint entropy, not just the uncertainty of the box bits.		tick, and n plus one becomes n plus one less that.
+439	36	retain	Several protected pairs require a larger safe.		And it needn’t be one bit. Keep k quantum bits, each of them half of a pair whose
+439	37	retain	The all-at-once question is about one joint pass event.		other half is in the safe, and test all k pairs at once. Separate arrows pass that test
+439	38	revise	The overlap bound needs a reason when a string contains k positions.	Use a normalized arrow with one entry for each entire string.	at most one time in 2 to the k, by the same count of overlaps. A plan for a coin that
+439	39	retain	At least k bits per YES follows from the twin passing with probability at most two to the minus k.		says yes one time in 2 to the k charges k halvings for every yes, so against a coin
+440	1	retain	The outer folio and appendix name stand above the multi-pair bound.		440   H The count for a sealed quantum memory
+440	2	retain	The expected charge kF only counts YES outcomes and discards a nonnegative NO charge.		that says yes F of the time it runs up at least kF, and the gap is at least kF minus
+440	3	retain	The safe's k bits make the total room n+k.		h(F). The room is n plus k. The same steps give
+440	4	retain	The k-pair bound multiplies the whole excess kF-h(F) by the tick count.		4p(1 − p) T kF − h( F ) ≤ (1 − 2p)2 (n + k),
+440	5	retain	The extracted orphan parenthesis is closed around the factor in the printed display.		
+440	6	retain	Only a strictly positive excess gives a time ceiling.		which says something as soon as kF is more than h(F). For one bit it’s a shade weaker
+440	7	retain	For k=1, the stronger argument priced both outcomes using the fair plan.		than the line above, which also counted what a fair coin’s plan charges for a no.
+440	8	retain	Opening the lid changes the model, making it possible to count incoming clean supplies.		The ceiling, read the other way. So far the machine was sealed. Open it a crack.
+440	9	retain	A delivered blank starts at zero, which is stable under the particular noise here.		Say that now and then somebody hands it a fresh quantum bit, blank, set to 0, or
+440	10	retain	A reset can be simulated with a blank and a reversible exchange.		that it wipes one of its own bits back to 0. For this count a wipe is the same thing:
+440	11	revise	The old bit has to be retired even if it remains correlated with the active machine.	Explain why local noise on it does not affect any reading on what remains active.	it’s trading the bit for a blank and never looking at the old one again. Call each
+440	12	retain	Each delivered bit or reset counts one sheet of fresh supply.		blank handed over and each wipe one sheet of fresh paper. How many sheets does
+440	13	retain	Unused zeros can be stored inside without losing their blank condition.		keeping take? A blank that hasn’t been used yet is a 0, and this noise leaves a 0
+440	14	retain	Giving all sheets at the start is a simulation of a finite supply schedule.		alone. So nothing changes if the machine is given every sheet it will ever get at the
+440	15	retain	An unused spare is excluded from every intervening operation except the prescribed noise.		start and told to leave each one alone until its turn comes. That’s a sealed machine
+440	16	retain	The enlarged sealed box has one extra site per counted service.		again, bigger by the number of sheets, and the ceiling holds for it with n plus the
+440	17	retain	Turning the inequality around gives a lower bound on the sheets supplied.		sheets where n was. Turn that around. A machine of n bits that starts clean, keeps
+440	18	retain	The target F is the pass probability for the same return experiment.		its quantum bit for T ticks and hands it back with closeness F above a half, at noise
+440	19	retain	The rearrangement divides by q squared only away from fair sign noise.		chances other than one half, has used at least
+440	20	retain	The separated parentheses in extraction group the quality factor in the typeset numerator.		
+440	21	retain	Four p times one minus p sets the rate and 1-h(F) imposes the required quality.		4p(1 − p) 1 − h( F )
+440	22	retain	The subtraction is the original room credit after multiplying the slope by T.		T − ( n + 1)
+440	23	retain	The denominator is the squared sign attenuation factor.		(1 − 2p)2
+440	24	revise	Perfect return makes the fresh-supply example empty for a finite reserve.	Use a nine-in-ten target with one-in-a-hundred noise.	sheets. For a perfect return, with each bit hit one tick in a hundred, that’s a sheet
+440	25	revise	A sheet every so many ticks could sound like a mandatory delivery schedule.	Calculate the cumulative slope, about one per 46 ticks, and allow a batch.	for every twenty-four ticks or so once the machine’s own room is gone, on and on
+440	26	revise	A short run might need no fresh supply according to this estimate.	Include the initial n+1 credit and explain a negative right-hand side.	for as long as the bit is kept. That’s the point’s bill with a number on it: a new place
+440	27	retain	The wipe merges alternatives on the active part. The displaced state still lives on a retired bit.		every so often, or a wipe, and a wipe is two arrows on one spot. It’s a floor, and a
+440	28	retain	Measuring errors outside is a different service than the fresh supply we have counted.		low one. It still says nothing about a machine that’s measured and set right from
+440	29	retain	An ordinary zero remains intact under this noise so it doesn't pay this repair bill.		outside, and nothing about an ordinary bit, which this noise never touches.
+440	30	retain	Credit the original researchers with the sealed model where the improvement was sought.		It’s their machine, with their conditions: sealed, noise that only goes after the
+440	31	retain	Pure dephasing and no outside feedback distinguish this result's hypotheses.		phase, no fresh bits, nothing measured from outside. The share 4p(1 minus p) is the
+440	32	revise	The rates for opposite biases agree. A deterministic compensating flip accounts for p past a half.	Show both residual choices in the exact mixture proof.	same for p as for 1 minus p, so noise past a half needs no case of its own. And it’s a
+440	33	revise	The lifetime suggestion from the paper isn't itself a proved lower bound.	Call it a proposal when comparing it with the ceiling.	ceiling and nothing more. Their n over the log of n is one sentence in their paper
+440	34	retain	The log factor compares proposed and excluded scales, not two optimality theorems.		with no proof behind it, so there’s still a log’s worth of room between the two, and
+440	35	retain	The existence of a faster code isn't decided by a better upper estimate.		the second half of their question, whether anything beats their proposed storage
+440	36	retain	Pastawski and his coauthors are credited for the earlier survival-time suggestion.		method, is narrowed, not settled. Fernando Pastawski and three coauthors guessed
+440	37	retain	A guess of linear survival would need an attainable construction.		in 2009 that dephasing might allow “a linear survival time.” The closest rate I’ve
+440	38	retain	Baumann, Stein and Linnhoff-Popien are named for their different fresh-supply study.		found in print is M. Baumann, J. Stein and C. Linnhoff-Popien’s, from 2026. Under
+440	39	retain	Noise in every direction can spoil numerical values as well as phases.		noise that scrambles a bit in every direction, with no measuring and correcting
+440	40	retain	That supply-rate study excludes corrective feedback from outside as stated.		from outside, they show that holding an input for T ticks takes on the order of the
+440	41	retain	The logarithm there is of duration and describes fresh bits per tick.		logarithm of T fresh quantum bits every tick, whatever the machine’s size. That’s a
+440	42	retain	A supplied machine and a sealed machine answer different questions.		different machine from this one. Theirs is handed fresh bits and this one gets none,
+441	1	retain	The running head previews H.2 although the first two lines still complete H.1.		H.2 How much does one noisy tick take?   441
+441	2	retain	The different noise model matters alongside the different supply. A personal literature search cannot certify priority.		and their noise isn’t the kind that only goes after the phase. I haven’t found this
+441	3	revise	The point's role was to prompt a specific question about where a distinction can go.	Restate that question at the end of the comparison.	ceiling itself in print. The shape of it came from the point.
 441	4	pending			H.2 How much does one noisy tick take?
 441	5	pending			Put a zero in the memory and this noise can tick all night without rubbing it out.
 441	6	pending			The harder job is to keep a quantum bit. Take two ways of preparing one that both

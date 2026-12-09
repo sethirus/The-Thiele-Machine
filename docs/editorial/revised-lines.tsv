@@ -17517,3 +17517,226 @@ a0ee8ee57854c92bb59af580cad423f1d642a611	529	17	I can line the mirror, phase gon
 a0ee8ee57854c92bb59af580cad423f1d642a611	529	18	The caption identifies an actual plus-state mixture for the solid trace and a comparison for the dashes.	The solid curve is the coherence in bits of a single plus state mixed with its mirror. The dashed curve is the
 a0ee8ee57854c92bb59af580cad423f1d642a611	529	19	One fifth noise gives the marked solid height in bits, which a reader can recompute above.	square of the dial setting. Here the flip chance is one fifth. The marked tick leaves about 0.278 bits, below
 a0ee8ee57854c92bb59af580cad423f1d642a611	529	20	The upper guide lands at 0.36, above the retained 0.278 at the same setting.	the dashed mark at 0.36.
+3182e876bdf0d88e9fa2b08db96512c0ec334b0c	529	20	The 0.36 caption now leads directly into trying a wash on two bits.	the dashed mark at 0.36.
+3182e876bdf0d88e9fa2b08db96512c0ec334b0c	529	21	Three preparations are enough for the two rises. I start by leaving the bits alone.	Try washing two bits. Make three preparations. In the first, leave both box bits
+3182e876bdf0d88e9fa2b08db96512c0ec334b0c	529	22	A fair hidden coin performs the entire first-site wash in the second preparation.	alone. In the second, wash out just bit one with a fair hidden coin. In the third,
+3182e876bdf0d88e9fa2b08db96512c0ec334b0c	529	23	The third preparation has both washes but leaves the safe untouched like its neighbors.	wash out bit one and bit two. Leave the safe alone in all three. Suppose their
+3182e876bdf0d88e9fa2b08db96512c0ec334b0c	529	24	The subscripts count deliberate washes, not ticks of the noise model.	joint entropies are U0 , U1 , U2 , in that order. The first wash adds U1 − U0 bits of
+3182e876bdf0d88e9fa2b08db96512c0ec334b0c	529	25	Each difference uses the entropy just before and after adding one complete wash.	uncertainty. The second adds U2 − U1 . Add the two rises and the middle number
+3182e876bdf0d88e9fa2b08db96512c0ec334b0c	529	26	The middle U cancels and the full difference uses exactly the two extremes.	cancels. You get U2 − U0 , exactly the coherence of the original state. We can do
+3182e876bdf0d88e9fa2b08db96512c0ec334b0c	529	27	Entangled bits present no problem to this arithmetic because every U is joint.	that even if the two box bits are entangled. We haven’t tried to give each of them a
+3182e876bdf0d88e9fa2b08db96512c0ec334b0c	529	28	The argument never assumes the uncertainty of separate bits is additive here.	separate state and add up its uncertainty.
+3182e876bdf0d88e9fa2b08db96512c0ec334b0c	529	29	I repeat the preparations from the start and insert noise before any complete wash.	Start each trial again, this time letting one noisy tick act before you do any of the
+3182e876bdf0d88e9fa2b08db96512c0ec334b0c	529	30	The q names the same dial setting in a shorter expression.	washes. Let’s see how the two rises change. Write q = 1 − 2p, the setting where the
+3182e876bdf0d88e9fa2b08db96512c0ec334b0c	529	31	The first comparison differs by one deliberate wash on a specific site.	tick left our pointer. For the first rise we compare a state with the same state washed
+3182e876bdf0d88e9fa2b08db96512c0ec334b0c	529	32	Bit two's noise can be assigned to both members of the comparison.	on bit one. Start by applying bit two’s noise to both. It makes no difference whether
+3182e876bdf0d88e9fa2b08db96512c0ec334b0c	529	33	Site order can be exchanged between the bit-two coin and the bit-one wash.	we toss the coin for bit two before or after the wash on bit one. By Lindblad’s rule,
+3182e876bdf0d88e9fa2b08db96512c0ec334b0c	529	34	The gap might stay the same. Its increase is the thing the theorem rules out.	putting both through the same operation can only shrink their gap or leave it alone.
+3182e876bdf0d88e9fa2b08db96512c0ec334b0c	529	35	The dial then limits how much of the remaining site-one gap can survive.	Then apply bit one’s noise. By the dial, at most q2 of that bit’s gap survives. For the
+3182e876bdf0d88e9fa2b08db96512c0ec334b0c	529	36	For the second difference the first bit was washed on both sides.	second rise, bit one is already completely washed in both preparations. Its noise
+3182e876bdf0d88e9fa2b08db96512c0ec334b0c	529	37	More noise on the washed first site is harmless; it's now bit two that sets the factor.	couldn’t change either one if it tried. Bit two’s noise leaves at most q2 of the second
+3182e876bdf0d88e9fa2b08db96512c0ec334b0c	529	38	Summing bounds with a common coefficient proves the two-site example.	rise. Add again: the tick leaves at most q2 of the whole climb.
+3182e876bdf0d88e9fa2b08db96512c0ec334b0c	530	1	The running head follows the move to any number of sites.	530   H The count for a sealed quantum memory
+3182e876bdf0d88e9fa2b08db96512c0ec334b0c	530	2	The left-to-right ordering is the order of our washes and i identifies the active stair.	Put as many bits as you like in the row. At the ith stair, everything to the left of
+3182e876bdf0d88e9fa2b08db96512c0ec334b0c	530	3	Bits to the left have no cross-string entries at those sites on either side.	bit i has already been washed. Noise there does nothing. All the bits to its right
+3182e876bdf0d88e9fa2b08db96512c0ec334b0c	530	4	The right-hand operation is shared between the two states defining the stair.	undergo the same operation on both preparations, so their noise can’t increase this
+3182e876bdf0d88e9fa2b08db96512c0ec334b0c	530	5	Only noise on the site of interest supplies the squared factor needed for this height.	stair’s height. The noise on bit i leaves at most q2 of that height. These coins are
+3182e876bdf0d88e9fa2b08db96512c0ec334b0c	530	6	Independence justifies dealing the noise coins in this convenient order.	independent; we can deal them out in the order used in this argument. Every stair
+3182e876bdf0d88e9fa2b08db96512c0ec334b0c	530	7	Summing once per chosen site telescopes back to the whole-box difference.	obeys the same bound, and adding their heights gives the bound for the whole box.
+3182e876bdf0d88e9fa2b08db96512c0ec334b0c	530	8	At the top all box sites have already lost their ties.	Look at the top landing. Once all the box bits have been washed, none of their
+3182e876bdf0d88e9fa2b08db96512c0ec334b0c	530	9	Sign flips therefore fix the top preparation exactly.	sign flips has any effect. That landing has exactly the same entropy before the
+3182e876bdf0d88e9fa2b08db96512c0ec334b0c	530	10	A shorter distance to the same top means a higher starting entropy.	noise and after it. So if the climb gets shorter, the bottom has to come up by
+3182e876bdf0d88e9fa2b08db96512c0ec334b0c	530	11	C names the amount found at the beginning of this one tick.	just as much. A state that began a tick with C bits of coherence gains at least
+3182e876bdf0d88e9fa2b08db96512c0ec334b0c	530	12	Expanding 1-(1-2p) squared reproduces the lower-charge coefficient.	(1 − q2 )C = 4p(1 − p)C bits of uncertainty in that tick. The machine can rearrange
+3182e876bdf0d88e9fa2b08db96512c0ec334b0c	530	13	A subsequent manipulation can change which preparation would be the fully washed twin.	its bits before the next tick; the fixed landing argument compares the two ends of
+3182e876bdf0d88e9fa2b08db96512c0ec334b0c	530	14	The italic words fix the two endpoints of the fixed-landing argument.	one noise step.
+3182e876bdf0d88e9fa2b08db96512c0ec334b0c	530	15	The four-bit label sits at the horizontal final level shared by both paths.	four bits: the washed-out twin
+3182e876bdf0d88e9fa2b08db96512c0ec334b0c	530	16	The fourth black rise ends at that level.	bit four
+3182e876bdf0d88e9fa2b08db96512c0ec334b0c	530	17	Red starts higher on the page and labels the state after one noisy tick.	after the tick
+3182e876bdf0d88e9fa2b08db96512c0ec334b0c	530	18	The vertical axis reads uncertainty and increases upward.	U N C E RTA I N T Y
+3182e876bdf0d88e9fa2b08db96512c0ec334b0c	530	19	The red center annotation is attached to the smaller risers.	after the tick:
+3182e876bdf0d88e9fa2b08db96512c0ec334b0c	530	20	Bit three still labels the third full wash in order along the black flight.	bit three
+3182e876bdf0d88e9fa2b08db96512c0ec334b0c	530	21	The red rise has the 0.278-bit height just computed from the plus-state experiment.	0.278 bits per stair
+3182e876bdf0d88e9fa2b08db96512c0ec334b0c	530	22	The left double arrow measures the increase; bit two is the label on a black riser.	what the tick adds                  bit two
+3182e876bdf0d88e9fa2b08db96512c0ec334b0c	530	23	The lower half of the double arrow's legend identifies the quantity as uncertainty.	to the uncertainty
+3182e876bdf0d88e9fa2b08db96512c0ec334b0c	530	24	Bit one labels a single black rise from zero to one bit.	bit one
+3182e876bdf0d88e9fa2b08db96512c0ec334b0c	530	25	The black before label is clear of the bottom of the vertical arrow.	before the tick
+3182e876bdf0d88e9fa2b08db96512c0ec334b0c	530	26	The open circle marks a site left alone; the hatched circle a site deliberately washed.	left alone               washed out
+3182e876bdf0d88e9fa2b08db96512c0ec334b0c	530	27	Four independent plus bits with an empty safe make these four heights additive.	Try the stairs with four independent plus bits and nothing in the safe. Each has flip chance 1/5. Before the
+3182e876bdf0d88e9fa2b08db96512c0ec334b0c	530	28	Complete washing changes each initially pure bit to a fair one, a one-bit entropy increase.	tick each complete wash raises the entropy by one bit (black stairs). After the tick each raises it by about
+3182e876bdf0d88e9fa2b08db96512c0ec334b0c	530	29	After noise the remaining climb for each site is 0.278 bits. The two paths reach the same four-bit endpoint.	0.278 bits (red stairs). Both paths finish at four bits. The difference between their starting heights is the
+3182e876bdf0d88e9fa2b08db96512c0ec334b0c	530	30	Their initial heights differ by exactly the joint entropy gained from the tick.	uncertainty the tick added.
+3182e876bdf0d88e9fa2b08db96512c0ec334b0c	530	31	To beat the coefficient uniformly I'd have to beat it on this particular one-bit family.	Could we promise to lose a bigger fraction every time? Try a single bit with the
+3182e876bdf0d88e9fa2b08db96512c0ec334b0c	530	32	A positive dial setting near zero gives a small but nonzero coherence to divide by.	dial set very close to zero, say at a > 0. In the plus/minus reading the chances are
+3182e876bdf0d88e9fa2b08db96512c0ec334b0c	530	33	The two reading probabilities still add to one with opposite changes from a half.	(1 + a)/2 and (1 − a)/2. Call the coherence c( a) as before. The noise takes the
+3182e876bdf0d88e9fa2b08db96512c0ec334b0c	530	34	I compare c at qa with c at the original positive value a.	pointer to qa. We want the fraction c(qa)/c( a) that survives. Here’s a way to find it
+3182e876bdf0d88e9fa2b08db96512c0ec334b0c	530	35	Starting with a nonzero height allows the limit to be taken only after writing the ratio.	without dividing zero by zero. Subtract the uncertainty of those two chances from
+3182e876bdf0d88e9fa2b08db96512c0ec334b0c	530	36	One bit is the entropy of the fully washed comparison at every dial setting here.	one bit and differentiate:
+3182e876bdf0d88e9fa2b08db96512c0ec334b0c	530	37	The top of the first fraction is a difference of logs; the top of the second is one.	ln(1 + a) − ln(1 − a)                            1
+3182e876bdf0d88e9fa2b08db96512c0ec334b0c	530	38	The single and double primes distinguish the two fractions in the print display.	c′ ( a) =                         ,        c′′ ( a) =                  .
+3182e876bdf0d88e9fa2b08db96512c0ec334b0c	530	39	The denominators have respectively 2 ln 2 and (1-a squared) times ln 2.	2 ln 2                              (1 − a2 ) ln 2
+3182e876bdf0d88e9fa2b08db96512c0ec334b0c	531	1	The section head stays on the same quantity while the differentiation result crosses the turn.	H.1 A quantum memory with no fresh paper   531
+3182e876bdf0d88e9fa2b08db96512c0ec334b0c	531	2	The second derivative approaches a positive finite number, giving the car an initial acceleration.	Near zero the acceleration approaches 1/ ln 2. The car starts at rest, so its distance
+3182e876bdf0d88e9fa2b08db96512c0ec334b0c	531	3	The factor of a half is the integral of 1-u from zero to one.	divided by a2 approaches half that acceleration (put s = a in the car integral above).
+3182e876bdf0d88e9fa2b08db96512c0ec334b0c	531	4	Rescaling time by q rescales the leading distance by its square; evenness covers a negative q.	Replacing a by qa makes the ratio of the two distances approach q2 . If q = 0, all the
+3182e876bdf0d88e9fa2b08db96512c0ec334b0c	531	5	At q=0 every starting positive coherence is taken to zero outright.	coherence goes in one tick and the surviving fraction is exactly zero. For a nonzero
+3182e876bdf0d88e9fa2b08db96512c0ec334b0c	531	6	For nonzero q the limiting survival fraction rules out a uniformly greater loss.	q, a promise to lose any fixed fraction greater than 1 − q2 therefore fails on some
+3182e876bdf0d88e9fa2b08db96512c0ec334b0c	531	7	“Faint tie” now describes an actual family approaching the computed limit.	sufficiently faint tie. At zero the loss is already the whole bit’s coherence.
+3182e876bdf0d88e9fa2b08db96512c0ec334b0c	531	8	Wirth and Zhang are introduced with the particular inequality being credited.	Melchior Wirth and Haonan Zhang proved an inequality covering this family of
+3182e876bdf0d88e9fa2b08db96512c0ec334b0c	531	9	Gao, Junge and LaRacuente are credited with the 2020 conversion result.	noises in 2021. A 2020 result of Li Gao, Marius Junge and Nicholas LaRacuente
+3182e876bdf0d88e9fa2b08db96512c0ec334b0c	531	10	The conversion is being used on the inequality; the chronology does not make the earlier paper depend on the later one.	converts that inequality into the decay per tick we just counted. The dial and the
+3182e876bdf0d88e9fa2b08db96512c0ec334b0c	531	11	The two arguments reach the same fraction. What the receiver needs is a different quantity.	stairs give another way to get the same share. We still need to know how much
+3182e876bdf0d88e9fa2b08db96512c0ec334b0c	531	12	A working memory's return requirement sets the next lower bound.	coherence a working memory has to keep.
+3182e876bdf0d88e9fa2b08db96512c0ec334b0c	531	13	I can choose the first tick, last tick or any tick in between on the run under test.	How much has to survive each tick? Choose any tick in a run that will eventually
+3182e876bdf0d88e9fa2b08db96512c0ec334b0c	531	14	The two trials part company just after that chosen tick.	hand a bit back. Compare two sets of trials just after that tick. In one, let the
+3182e876bdf0d88e9fa2b08db96512c0ec334b0c	531	15	The lower trial gets a full wash before any of the remaining protocol runs.	machine carry on. In the other, wash all the box bits completely, then let it carry
+3182e876bdf0d88e9fa2b08db96512c0ec334b0c	531	16	Both preparations undergo the same subsequent operations.	on. Give the two preparations the same remaining operations, including the choice
+3182e876bdf0d88e9fa2b08db96512c0ec334b0c	531	17	The choice of returned bit belongs to that protocol and the final reader takes the safe partner.	of bit to hand back. Finally put each returned bit through the joint test with its
+3182e876bdf0d88e9fa2b08db96512c0ec334b0c	531	18	Equality of noise laws is what the two experiments share; their random outcomes needn't match.	safe partner. Later noise has the same rules in both experiments. Nobody tells the
+3182e876bdf0d88e9fa2b08db96512c0ec334b0c	531	19	The machine is given no outside label identifying the washed branch.	machine which preparation it got. Lindblad’s rule applies all the way down the line,
+3182e876bdf0d88e9fa2b08db96512c0ec334b0c	531	20	The output comparison is in bits between distributions of yes and no, not a gap between two individual answers.	including the test. The gap in bits between the final YES/NO distributions can be no
+3182e876bdf0d88e9fa2b08db96512c0ec334b0c	531	21	The starting relative entropy of this comparison equals the coherence deliberately washed out.	bigger than the coherence we washed out.
+3182e876bdf0d88e9fa2b08db96512c0ec334b0c	531	22	Listing box strings gives a representation of the washed state.	What can the washed preparation do? Picture a list of all the strings of zeros and
+3182e876bdf0d88e9fa2b08db96512c0ec334b0c	531	23	The list needs each string's probability as well as the quantum state conditional on it.	ones the box could hold. Next to each string write its probability and the state its
+3182e876bdf0d88e9fa2b08db96512c0ec334b0c	531	24	The safe state can differ from one row of this list to another.	partner in the safe would have for that string. This list describes the whole washed
+3182e876bdf0d88e9fa2b08db96512c0ec334b0c	531	25	No entries linking distinct strings survive the wash.	state: there are no ties left between different strings. Whatever the machine does
+3182e876bdf0d88e9fa2b08db96512c0ec334b0c	531	26	Local processing can depend on the box state supplied by a particular list entry.	later acts only on the box entry. It can return a different bit depending on the string,
+3182e876bdf0d88e9fa2b08db96512c0ec334b0c	531	27	Within each entry the two systems are still in separate states.	but for each entry the returned bit and the safe bit still have separate states. A
+3182e876bdf0d88e9fa2b08db96512c0ec334b0c	531	28	A mixture of pure states lets the score be bounded using separate pure arrows.	mixed state is itself a chance mixture of pure arrows, so it suffices to try every pair
+3182e876bdf0d88e9fa2b08db96512c0ec334b0c	531	29	The best component score is an upper bound for any such mixture.	of separate unit arrows and take the best score one can get.
+3182e876bdf0d88e9fa2b08db96512c0ec334b0c	531	30	Trying two definite zeros gives an attainable pass chance of a half.	Try both arrows pointing at zero. The joint test for our original pair says YES half
+3182e876bdf0d88e9fa2b08db96512c0ec334b0c	531	31	The square root displaced by extraction belongs to the amplitude in the following printed line.	the√time: only the 00 contribution matches, and its amplitude in the original pair is
+3182e876bdf0d88e9fa2b08db96512c0ec334b0c	531	32	The printed 1 over root two is the contribution of 00 in the original pair; a,b are the first candidate's entries.	1/ 2. Can two separate arrows do better? Write their 0 and 1 amplitudes as ( a, b)
+3182e876bdf0d88e9fa2b08db96512c0ec334b0c	531	33	The second pair of amplitudes c,d occupies the same print line as the product calculation.	and (c, d). √
+3182e876bdf0d88e9fa2b08db96512c0ec334b0c	531	34	Taking the tensor product gives ac and bd in the two strings the joint test reads.	Together they contribute ac to 00 and bd to 11. The YES amplitude is
+3182e876bdf0d88e9fa2b08db96512c0ec334b0c	531	35	The sum is divided by root two before taking its magnitude.	( ac + bd)/ 2. To see how large the numerator can be, take magnitudes:
+3182e876bdf0d88e9fa2b08db96512c0ec334b0c	531	36	Both radical signs in the displayed bound extend over separate sums of two squared magnitudes.	q            q
+3182e876bdf0d88e9fa2b08db96512c0ec334b0c	531	37	The triangle inequality followed by the product of lengths bounds the numerator by one.	| ac + bd| ≤ | a||c| + |b||d| ≤ | a|2 + |b|2 |c|2 + |d|2 = 1.
+3182e876bdf0d88e9fa2b08db96512c0ec334b0c	531	38	The named dot-product bound is being used on the magnitudes.	The last inequality is the dot-product bound for two arrows, and both lengths here
+3182e876bdf0d88e9fa2b08db96512c0ec334b0c	531	39	Born's squaring gives the passage from the size of the amplitude to a chance.	are one. Max Born’s rule turns the amplitude into a probability by squaring its
+3182e876bdf0d88e9fa2b08db96512c0ec334b0c	531	40	A numerator of magnitude one divided by root two gives pass probability at most one half.	magnitude. So even the best separate pair passes at most half the time. Picking
+3182e876bdf0d88e9fa2b08db96512c0ec334b0c	531	41	Averaging the separate-pair scores leaves that ceiling in place.	among such pairs by chance can’t raise their average above that.
+3182e876bdf0d88e9fa2b08db96512c0ec334b0c	532	1	The even-page head clears the first equation paragraph.	532   H The count for a sealed quantum memory
+3182e876bdf0d88e9fa2b08db96512c0ec334b0c	532	2	F and v label the scores before doing the entropy comparison.	Let F be the pass chance of the actual machine and v that of the washed twin.
+3182e876bdf0d88e9fa2b08db96512c0ec334b0c	532	3	The actual box must beat a half while the washed twin has the opposite bound.	We’re interested in F > 1/2, and we’ve just proved v ≤ 1/2. To put a price in bits
+3182e876bdf0d88e9fa2b08db96512c0ec334b0c	532	4	A fair plan charges both answers equally.	on this difference, plan for a fair coin first. A YES costs one bit, a NO costs one bit.
+3182e876bdf0d88e9fa2b08db96512c0ec334b0c	532	5	The machine's own plan prices both answers according to their actual chances.	Had I planned for the actual machine’s score, my average charge would have been
+3182e876bdf0d88e9fa2b08db96512c0ec334b0c	532	6	The minus sign appears on each logarithm term in the centered entropy definition.	h( F ) = − F log2 F − (1 − F ) log2 (1 − F ),
+3182e876bdf0d88e9fa2b08db96512c0ec334b0c	532	7	Ignoring the zero-probability term gives the correct value even at a perfect actual score.	with a zero contribution for an outcome that never occurs. The excess for the fair
+3182e876bdf0d88e9fa2b08db96512c0ec334b0c	532	8	To test the best twin plan I consider every positive v up to one half.	plan is 1 − h( F ). Could the twin’s plan fit any better? For 0 < v ≤ 1/2 its average
+3182e876bdf0d88e9fa2b08db96512c0ec334b0c	532	9	The logarithm costs are planned for v but averaged with F.	charge on the actual machine is − F log2 v − (1 − F ) log2 (1 − v). Its slope as v
+3182e876bdf0d88e9fa2b08db96512c0ec334b0c	532	10	Since v is less than F, the derivative is negative and the charge falls toward the fair endpoint.	increases is (v − F )/(v(1 − v) ln 2), which is negative here. The lowest charge in
+3182e876bdf0d88e9fa2b08db96512c0ec334b0c	532	11	At v=0 the proposed plan rules out a YES that actually happens with positive probability.	that range is at the fair end. A plan with v = 0 gives an infinite charge to the YES
+3182e876bdf0d88e9fa2b08db96512c0ec334b0c	532	12	The infinite endpoint cannot improve the bound. The minimum excess is measured in bits.	that can occur. Thus even after the chosen tick there had to be at least 1 − h( F ) bits
+3182e876bdf0d88e9fa2b08db96512c0ec334b0c	532	13	The arbitrary choice of tick carries the conclusion through the whole run.	of coherence left. We could have picked any tick on the way to that final score.
+3182e876bdf0d88e9fa2b08db96512c0ec334b0c	532	14	The three upright blocks are later operations, handing back, and the final test.	later steps   the handing          the
+3182e876bdf0d88e9fa2b08db96512c0ec334b0c	532	15	The top machine picture enters each block in the same order as its washed counterpart.	the machine, after a tick           and ticks        back             test
+3182e876bdf0d88e9fa2b08db96512c0ec334b0c	532	16	The upper circular outcome is labelled with the actual YES probability.	yes F of the time
+3182e876bdf0d88e9fa2b08db96512c0ec334b0c	532	17	The left vertical arrow counts remaining coherence; the right one is a lower-bound annotation.	the coherence                                                                          at least
+3182e876bdf0d88e9fa2b08db96512c0ec334b0c	532	18	The lower part of the right-hand label gives 1-h(F), still a quantity in bits.	that tick left                                                                         1 − h( F )
+3182e876bdf0d88e9fa2b08db96512c0ec334b0c	532	19	The twin's output label gives a maximum pass probability of half.	yes half the time at most
+3182e876bdf0d88e9fa2b08db96512c0ec334b0c	532	20	Hatching in the lower box identifies the deliberate full wash just after the tick.	its washed-out twin
+3182e876bdf0d88e9fa2b08db96512c0ec334b0c	532	21	The shared operations can leave the directed gap unchanged or shrink it.	one and the same step for both, so they end no further apart
+3182e876bdf0d88e9fa2b08db96512c0ec334b0c	532	22	Separate trials avoid having to produce two copies of a state somebody lent me.	Run two sets of trials from the same instructions. In the lower set, completely wash the box after the chosen
+3182e876bdf0d88e9fa2b08db96512c0ec334b0c	532	23	Reading both rows into the final joint test shows that even this last operation is shared.	tick. Then read across both rows. Every later operation, including the final joint test, is shared. The gap
+3182e876bdf0d88e9fa2b08db96512c0ec334b0c	532	24	The final relative entropy lower-bounds the initial coherence in this comparison.	between the final distributions, measured in bits, is a lower bound on the coherence the chosen tick left.
+3182e876bdf0d88e9fa2b08db96512c0ec334b0c	532	25	T is the integer number of noisy ticks that actually elapsed.	How long before the room runs out? Suppose the run lasts T ticks. Write
+3182e876bdf0d88e9fa2b08db96512c0ec334b0c	532	26	The short name L is the positive floor obtained from the final test.	L = 1 − h( F ) for the amount that has to survive each one. At p = 1/2 the very first
+3182e876bdf0d88e9fa2b08db96512c0ec334b0c	532	27	Fair sign noise is handled before we divide. With that noise no positive time can beat a half.	tick washes the box completely, so a score above one half requires T = 0. Otherwise
+3182e876bdf0d88e9fa2b08db96512c0ec334b0c	532	28	For other biases, q squared is positive and the upper and lower limits on remaining coherence apply to the same tick.	q2 > 0. If a tick started with C bits of coherence, it left at most q2 C and had to leave
+3182e876bdf0d88e9fa2b08db96512c0ec334b0c	532	29	Dividing the required L by the maximal surviving fraction gives a starting minimum.	at least L. It therefore started with at least L/q2 . The uncertainty gained was at
+3182e876bdf0d88e9fa2b08db96512c0ec334b0c	532	30	Multiplying by the minimum lost fraction gives the entropy charge for each such tick.	least (1 − q2 )C, hence at least (1 − q2 ) L/q2 . Multiply that charge by T. The joint
+3182e876bdf0d88e9fa2b08db96512c0ec334b0c	532	31	The finite joint budget still has to be compared with the sum over all ticks across the page turn.	state can take at most n + 1 bits of uncertainty altogether and the moves between
+3182e876bdf0d88e9fa2b08db96512c0ec334b0c	533	1	H.1 continues the same duration estimate on this facing page.	H.1 A quantum memory with no fresh paper   533
+3182e876bdf0d88e9fa2b08db96512c0ec334b0c	533	2	The intermediate operations never lower joint entropy, and q is now expanded in p.	ticks never give any back. Substituting q = 1 − 2p gives
+3182e876bdf0d88e9fa2b08db96512c0ec334b0c	533	3	The numerator has squared sign attenuation multiplying all n+1 joint bits.	(1 − 2p)2 (n + 1)
+3182e876bdf0d88e9fa2b08db96512c0ec334b0c	533	4	In print T is on the lesser side of the displayed bound.	T ≤                        .
+3182e876bdf0d88e9fa2b08db96512c0ec334b0c	533	5	Both positive factors 4p(1-p) and 1-h(F) belong underneath the fraction bar.	4p(1 − p) 1 − h( F )
+3182e876bdf0d88e9fa2b08db96512c0ec334b0c	533	6	The thousand-bit example gives the probability per bit per tick.	Try a thousand box bits with a one-in-a-hundred chance of a sign flip on each
+3182e876bdf0d88e9fa2b08db96512c0ec334b0c	533	7	A nine-in-ten target prices the example, while 1,001 counts the whole box and partner.	bit at every tick. Ask for nine passes in ten. The joint state holds at most 1,001
+3182e876bdf0d88e9fa2b08db96512c0ec334b0c	533	8	The printed decimal is a rounded lower-bound coefficient rather than a rounded measured charge.	bits of uncertainty. The lower bound on each tick’s charge comes to 0.021895 bits
+3182e876bdf0d88e9fa2b08db96512c0ec334b0c	533	9	Use the unrounded value before taking the whole-number floor of 45,718.	to six decimal places. Divide using the unrounded price: at most 45,718 whole
+3182e876bdf0d88e9fa2b08db96512c0ec334b0c	533	10	Requiring a .99 pass chance raises the cost, lowering the whole-tick ceiling to 26,410.	ticks. Ask for 99 passes in 100 and the ceiling comes down to 26,410 ticks. At one
+3182e876bdf0d88e9fa2b08db96512c0ec334b0c	533	11	At F=1/2 the positive floor on required coherence disappears.	pass in two our whole argument runs out of leverage. I could return one half of
+3182e876bdf0d88e9fa2b08db96512c0ec334b0c	533	12	The washed original pair can preserve its joint numerical correlations indefinitely under just this noise.	a completely washed original pair and score a half forever by preserving the two
+3182e876bdf0d88e9fa2b08db96512c0ec334b0c	533	13	Those classical numbers are sufficient for a half score in this test.	classical numbers.
+3182e876bdf0d88e9fa2b08db96512c0ec334b0c	533	14	The strict inequalities on p leave both deterministic channels out of the perfect-return claim.	Perfect return is worth trying separately. At any 0 < p < 1 we can deal the
+3182e876bdf0d88e9fa2b08db96512c0ec334b0c	533	15	w is twice the less likely of the original two choices. It lies between zero and one.	same noise another way. Set w = 2 min( p, 1 − p). With chance w give the bit a
+3182e876bdf0d88e9fa2b08db96512c0ec334b0c	533	16	The fair-wash part is common to both cases, with a different residual operation.	full fair-coin wash. Otherwise do nothing if p ≤ 1/2, or flip the sign for certain if
+3182e876bdf0d88e9fa2b08db96512c0ec334b0c	533	17	Both choices give the original hidden flip chance exactly when the two mixture branches are combined.	p > 1/2. The net flip chance is w/2 = p in the first case and w/2 + (1 − w) = p in
+3182e876bdf0d88e9fa2b08db96512c0ec334b0c	533	18	The exponent n comes from n independent positive chances of a full wash.	the second. At one tick there’s a chance wn > 0 that all n bits take the full wash. On
+3182e876bdf0d88e9fa2b08db96512c0ec334b0c	533	19	All those trials are subject to the already proved one-half ceiling for local decoding.	those trials even the best later recovery scores at most one half. Even if all the other
+3182e876bdf0d88e9fa2b08db96512c0ec334b0c	533	20	Even permitting perfect success elsewhere gives a shortfall of w to the n divided by two.	trials pass, the total score is at most 1 − wn /2. One tick is already too long for a
+3182e876bdf0d88e9fa2b08db96512c0ec334b0c	533	21	A nonzero shortfall suffices to rule out exactly perfect finite-box return after a tick.	promise of a perfect return from any finite sealed box.
+3182e876bdf0d88e9fa2b08db96512c0ec334b0c	533	22	The red rim label gives capacity including the safe bit.	capacity: n + 1 bits,
+3182e876bdf0d88e9fa2b08db96512c0ec334b0c	533	23	The line just below that label makes the rim an upper limit.	all the room there is
+3182e876bdf0d88e9fa2b08db96512c0ec334b0c	533	24	The vertical uncertainty axis stays outside the jar and its shadow.	U N C E RTA I N T Y
+3182e876bdf0d88e9fa2b08db96512c0ec334b0c	533	25	The central label lists the size, noise bias and target needed for the numerical example.	1,000 box bits, p = 0.01, nine passes in ten:
+3182e876bdf0d88e9fa2b08db96512c0ec334b0c	533	26	“At most” gives the conditional upper bound in whole ticks.	at most 45,718 whole ticks
+3182e876bdf0d88e9fa2b08db96512c0ec334b0c	533	27	The bracket denotes a minimum addition per tick rather than a prediction of actual buildup.	every tick adds at least this much,
+3182e876bdf0d88e9fa2b08db96512c0ec334b0c	533	28	Tick four labels a layer while the sentence at right describes the absence of refunds.	tick four            and nothing brings it back down
+3182e876bdf0d88e9fa2b08db96512c0ec334b0c	533	29	The third layer is stacked on top of the second.	tick three
+3182e876bdf0d88e9fa2b08db96512c0ec334b0c	533	30	The second layer is clearly above the first shaded bottom slice.	tick two
+3182e876bdf0d88e9fa2b08db96512c0ec334b0c	533	31	The first tick sits at the base, separated from the jar's external shadow.	tick one
+3182e876bdf0d88e9fa2b08db96512c0ec334b0c	533	32	The caption uses joint entropy units and identifies exactly what each shaded layer means.	The jar holds at most n + 1 bits of joint uncertainty. Each shaded layer is the minimum charge for another
+3182e876bdf0d88e9fa2b08db96512c0ec334b0c	533	33	A drawn layer is enlarged to make the minimum addition legible.	tick in a run meeting the requested score. The layers are enlarged so you can see them. The actual memory
+3182e876bdf0d88e9fa2b08db96512c0ec334b0c	533	34	Losing the message early is compatible with a jar that hasn't filled.	may lose the message before the jar fills.
+3182e876bdf0d88e9fa2b08db96512c0ec334b0c	533	35	The proof used preservation of the even spread for its permitted operations between ticks.	Between ticks we used just one property of the box operations: each preserves
+3182e876bdf0d88e9fa2b08db96512c0ec334b0c	533	36	Both a reversible move and a random choice of such moves fix the even spread.	the even spread. A reversible move qualifies, as does picking a reversible move by a
+3182e876bdf0d88e9fa2b08db96512c0ec334b0c	533	37	Step choices can vary over time and the final local return need not be reversible.	throw of dice. They can differ from tick to tick. At the handing back, any physical
+3182e876bdf0d88e9fa2b08db96512c0ec334b0c	533	38	The safe is withheld until the two parts meet at the joint test.	operation on the box is allowed. Leave the safe alone until the joint test. If the joint
+3182e876bdf0d88e9fa2b08db96512c0ec334b0c	533	39	Subtracting the initial joint entropy can only reduce the room left in the budget.	state starts with uncertainty U0 , the available room is only n + 1 − U0 . The bound
+3182e876bdf0d88e9fa2b08db96512c0ec334b0c	534	1	The even-page title sits above the last part of the statement about capacity.	534   H The count for a sealed quantum memory
+3182e876bdf0d88e9fa2b08db96512c0ec334b0c	534	2	A tighter ceiling is still only a limit on a possible construction.	becomes tighter. Finding a machine that actually lasts up to a ceiling is a separate
+3182e876bdf0d88e9fa2b08db96512c0ec334b0c	534	3	The word completing the sentence identifies what would be needed to show attainability.	construction.
+3182e876bdf0d88e9fa2b08db96512c0ec334b0c	534	4	The several-bit experiment lends one member of each of k pairs.	If I lend you several bits. Make k original pairs and keep one half of each in
+3182e876bdf0d88e9fa2b08db96512c0ec334b0c	534	5	The lender asks for all k original correlations with one joint test.	the safe. Ask for all the pairs back together and call the chance of passing their
+3182e876bdf0d88e9fa2b08db96512c0ec334b0c	534	6	F refers to the joint pass event, with the k over the 2 a typeset exponent.	joint test F. There are   k
+3182e876bdf0d88e9fa2b08db96512c0ec334b0c	534	7	Two to the k counts binary strings on either side; the extracted radical belongs to the next amplitude.	√ 2 possible strings on each side. Our prepared state gives
+3182e876bdf0d88e9fa2b08db96512c0ec334b0c	534	8	In print the matching strings have amplitude one over the square root of two to the k.	equal amplitude 1/ 2k to every matching pair of strings. For separate unit arrows
+3182e876bdf0d88e9fa2b08db96512c0ec334b0c	534	9	A numerator formed from two normalized arrows has magnitude at most one even with this many entries.	the sum of the matching products still has magnitude at most one, by the same
+3182e876bdf0d88e9fa2b08db96512c0ec334b0c	534	10	There is one dot-product term per matching string.	dot-product inequality with one term per string. The washed twin therefore passes
+3182e876bdf0d88e9fa2b08db96512c0ec334b0c	534	11	The twin's yes probability is at most two to the minus k, costing at least k bits per yes.	with chance at most 1/2k . Each YES under its plan costs at least k bits. Each NO
+3182e876bdf0d88e9fa2b08db96512c0ec334b0c	534	12	Dropping a nonnegative cost for no gives the lower average kF.	costs at least zero. On the actual trials the average charge is therefore at least kF
+3182e876bdf0d88e9fa2b08db96512c0ec334b0c	534	13	Subtracting the correct plan's binary entropy gives the displayed excess-cost factor.	and the excess over the machine’s own plan at least kF − h( F ). Now the room is
+3182e876bdf0d88e9fa2b08db96512c0ec334b0c	534	14	Adding k safe bits to n box bits gives the new maximum room.	n + k bits, so the same comparison gives
+3182e876bdf0d88e9fa2b08db96512c0ec334b0c	534	15	The parentheses enclose all of kF minus h(F) in the printed left-hand product.	4p(1 − p) T kF − h( F ) ≤ (1 − 2p)2 (n + k).
+3182e876bdf0d88e9fa2b08db96512c0ec334b0c	534	16	The separated closing-parenthesis glyph in the extraction belongs to that same printed factor.	
+3182e876bdf0d88e9fa2b08db96512c0ec334b0c	534	17	A positive denominator is required to turn the joint inequality into a time ceiling.	This puts a ceiling on T whenever kF > h( F ). For one bit we got a better bound by
+3182e876bdf0d88e9fa2b08db96512c0ec334b0c	534	18	The single-bit argument obtains more by retaining the price of the no outcomes.	counting the NO outcomes too.
+3182e876bdf0d88e9fa2b08db96512c0ec334b0c	534	19	Opening for a blank supplies just the extra operation the earlier sealed experiment excluded.	Open the lid for a blank. Suppose the machine can now receive a fresh bit set to
+3182e876bdf0d88e9fa2b08db96512c0ec334b0c	534	20	Both an incoming zero and an internal reset count one service.	zero or wipe an old bit back to zero. Count one sheet for either service. If it uses m
+3182e876bdf0d88e9fa2b08db96512c0ec334b0c	534	21	The enlarged box stores one spare per use in the stated schedule.	sheets in a fixed schedule, pack all m clean bits inside before you seal the lid. A zero
+3182e876bdf0d88e9fa2b08db96512c0ec334b0c	534	22	No unused zero will lose its blank value to dephasing while it waits.	can wait unused as long as you like under this noise. When the schedule calls for
+3182e876bdf0d88e9fa2b08db96512c0ec334b0c	534	23	The reset is implemented by a swap, which is reversible inside the enlarged box.	a new bit, bring the next spare into use. For a wipe, swap the old bit with a spare
+3182e876bdf0d88e9fa2b08db96512c0ec334b0c	534	24	Retirement preserves the old state even when that state was correlated with active bits.	and retire the bit carrying the old state. Even if it has ties to the other bits, nothing
+3182e876bdf0d88e9fa2b08db96512c0ec334b0c	534	25	Local trace-preserving noise on the retired part cannot change the active outcome distribution.	done by this local noise on the retired bit changes the outcome statistics of a reading
+3182e876bdf0d88e9fa2b08db96512c0ec334b0c	534	26	Forbidding later consultation of retired bits reproduces the reset interface.	on the active ones. No later operation gets to consult the retired bit. The enlarged
+3182e876bdf0d88e9fa2b08db96512c0ec334b0c	534	27	The fictitious sealed box therefore needs n+m sites for the same final score.	sealed box can therefore reproduce the original return statistics with n + m bits. At
+3182e876bdf0d88e9fa2b08db96512c0ec334b0c	534	28	Division is restricted to p unequal to one half before solving for m.	p ̸= 1/2, solving its bound for the bill gives
+3182e876bdf0d88e9fa2b08db96512c0ec334b0c	534	29	The detached delimiter groups 1-h(F) in the printed numerator.	
+3182e876bdf0d88e9fa2b08db96512c0ec334b0c	534	30	The minimum charge scales with both the noise gain coefficient and the return quality.	4p(1 − p) 1 − h( F )
+3182e876bdf0d88e9fa2b08db96512c0ec334b0c	534	31	Multiplication by T comes before subtracting the starting n+1 room allowance.	m ≥                             T − ( n + 1).
+3182e876bdf0d88e9fa2b08db96512c0ec334b0c	534	32	The surviving-fraction coefficient is squared in the denominator.	(1 − 2p)2
+3182e876bdf0d88e9fa2b08db96512c0ec334b0c	534	33	The numerical slope uses both the .01 noise and the .90 target.	With the one-in-a-hundred noise and the nine-in-ten score, the slope is about
+3182e876bdf0d88e9fa2b08db96512c0ec334b0c	534	34	The reciprocal slope gives about 46 ticks per sheet on a long run.	0.021895 sheets per tick. That’s roughly one sheet per 46 ticks over a long run, after
+3182e876bdf0d88e9fa2b08db96512c0ec334b0c	534	35	Original room is credited once and the number of sheets counts the total.	allowing for the original n + 1 bits of room. The count is a minimum total. You can
+3182e876bdf0d88e9fa2b08db96512c0ec334b0c	534	36	Batch delivery is allowed even when an average rate is quoted.	supply the blanks in a batch. When the right side is still negative, the count asks
+3182e876bdf0d88e9fa2b08db96512c0ec334b0c	534	37	A negative lower bound cannot compel use of a positive number of sheets.	for no sheets yet. A wipe can hide the old distinction from the working machine,
+3182e876bdf0d88e9fa2b08db96512c0ec334b0c	534	38	The spare is a place to point to in the swap realization of a wipe.	but here you can point to the spare that made the wipe possible. A helper outside
+3182e876bdf0d88e9fa2b08db96512c0ec334b0c	534	39	Outside error measurements would supply a resource beyond spare zeros.	reading errors and sending back repairs would change the experiment. An ordinary
+3182e876bdf0d88e9fa2b08db96512c0ec334b0c	534	40	A stored classical zero survives this sign noise indefinitely without repair.	stored zero needs no repairs against this noise at all.
+3182e876bdf0d88e9fa2b08db96512c0ec334b0c	535	1	The running head anticipates H.2 lower down, though the opening paragraph finishes the sealed result.	H.2 How much does one noisy tick take?   535
+3182e876bdf0d88e9fa2b08db96512c0ec334b0c	535	2	The original sealed-box question stays attached to its three authors.	Ben-Or, Gottesman and Hassidim asked about the sealed box. Their suggested
+3182e876bdf0d88e9fa2b08db96512c0ec334b0c	535	3	n over log n is identified as a proposal for dephasing.	time of order n/ log n for dephasing appears as a proposal in their paper. Our linear
+3182e876bdf0d88e9fa2b08db96512c0ec334b0c	535	4	The factor log n compares their proposed duration against the linear upper bound.	upper bound still leaves a factor of order log n between that suggestion and the
+3182e876bdf0d88e9fa2b08db96512c0ec334b0c	535	5	A better code could still fit below that ceiling.	ceiling. It doesn’t decide whether a better code exists. In 2009 Fernando Pastawski
+3182e876bdf0d88e9fa2b08db96512c0ec334b0c	535	6	Pastawski and his coauthors get credit for the suggestion of linear survival.	and his coauthors suggested that dephasing might allow “a linear survival time.”
+3182e876bdf0d88e9fa2b08db96512c0ec334b0c	535	7	Achievability is an additional question before the later fresh-supply comparison.	That would require a way to achieve it. In 2026 Markus Baumann, Jonas Stein and
+3182e876bdf0d88e9fa2b08db96512c0ec334b0c	535	8	The Baumann, Stein and Linnhoff-Popien machine receives fresh bits under a different noise model.	Claudia Linnhoff-Popien studied a machine supplied with fresh bits under noise that
+3182e876bdf0d88e9fa2b08db96512c0ec334b0c	535	9	Its noise can change numerical states too, while its supply is measured per tick.	scrambles a bit in every direction. For storage over T ticks their fresh-bit rate grows
+3182e876bdf0d88e9fa2b08db96512c0ec334b0c	535	10	The logarithm is of total storage time and outside measurement is excluded.	on the order of log T per tick, without outside measurement and correction. The
+3182e876bdf0d88e9fa2b08db96512c0ec334b0c	535	11	The literature search is scoped to this particular sealed-box ceiling.	supply and the noise both differ from the sealed experiment. I haven’t found this
+3182e876bdf0d88e9fa2b08db96512c0ec334b0c	535	12	The personal question returns to where a finite machine could put an old distinction.	particular ceiling in print. The question that led me to count the room here was the
+3182e876bdf0d88e9fa2b08db96512c0ec334b0c	535	13	“Go” now asks about a destination that still leaves the required return relationship.	one I had at the point: where could the distinction go and still leave the answer I
+3182e876bdf0d88e9fa2b08db96512c0ec334b0c	535	14	The closing question links the budget back to the point and leaves H.2 room to start below it.	wanted to keep?
