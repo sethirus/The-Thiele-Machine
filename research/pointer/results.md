@@ -14,3 +14,14 @@ The sample and three verdict rules were published before collecting these observ
 **SQLite.** Build the SQLite CLI from commit 189e44dfecdc7868bb860dfb5d98eab371318c37 and run `python research/pointer/replay_sqlite.py /path/to/sqlite3`. The value proposed in a later rolled-back transaction was 2. A separate read returned 1 during the uncommitted update, after rollback and after closing and reopening the database. The recorded source ID identifies the engine actually exercised. [Observation](observations/sqlite.json)
 
 **Network evidence.** On 9 December 2026 the network gateway returned HTTP 403 at CONNECT for Ethereum PublicNode, LlamaRPC, Cloudflare, dRPC, Blockscout and Google's signed log list endpoint. No replacement block, log or leaf was selected. The collector accepts a read-only Ethereum endpoint and Blockscout-compatible explorer, or the Google v3 list and detached signature with its trusted signing key. Run `python research/pointer/collect_network.py ethereum` or `python research/pointer/collect_network.py ct --trusted-pem /path/to/google-list-public-key.pem`. Hash matching and fee arithmetic check only those fields. An executed storage opcode may belong to a reverted inner call. Consensus finality and an independent party's use of a storage word or CT leaf require their own evidence.
+
+**Signed archive recovered after the direct requests.** Google list v99.2, dated December 5 at 13:37:55 UTC, is available in an independent archive. Its detached RSA signature verifies with the public key distributed by Mozilla. For December 9 its dated intervals contain seven usable v1 logs; ordering the published log-ID strings selects TrustAsia log2026b (Jbfv3qETAZPtkweXcKoyKiZiDeNayKp8dRl94LGp4GU=). Google's separately signed all-logs v98.7 gives the same seven candidates. Neither archived issue establishes Google's current list version as of December 9. Direct access to the candidate's signed tree head also returned a gateway 403. Inclusion and independent monitor reliance remain inconclusive. [Archived list and signature](https://github.com/Knight1/CTLogs/tree/2fd8c7004d628777c17060435780031f9070952e/google) · [Signing key](https://github.com/mozilla-firefox/firefox/blob/629a232735487edaa49482d84806f83827cf8010/security/manager/tools/log_list_pubkey.pem) · [Earlier signed all-logs issue](https://github.com/crtsh/ctloglists/tree/d25b11a150e35c83c472a3a166ff5d7ec3fac95b/files/gstatic/v3)
+
+To repeat the signature check on the archived files:
+
+```sh
+openssl dgst -sha256 -verify log_list_pubkey.pem -signature log_list.sig log_list.json
+sha256sum log_list.json
+```
+
+The list digest was d72a7adb7821d7af9c0712b21cdb31caa545d07218cadc6e2936f2ef27509963. Chromium publishes the URLs for the daily list, signature, zip bundle and verification key together. [Chromium distribution instructions](https://github.com/chromium/ct-policy/blob/main/log_lists.md)
