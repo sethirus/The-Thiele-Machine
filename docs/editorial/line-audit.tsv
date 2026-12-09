@@ -18217,234 +18217,234 @@ page	line	decision	reading	revision	original
 535	37	retain	The sorting networks were tried at their corresponding input sizes.		networks on every order of four and of eight numbers, the rounded butterfly on
 535	38	retain	Three through eight digits describes the short-float experiments, and two/four refers to memory states.		short floats of three to eight digits, and every one-pass machine of two states and of
 535	39	retain	The machine checks support the worked examples and finite minima within their stated size ranges.		four. It found what the arguments say.
-536	1	pending			536   I Working out the strip, the tree and the registers
-536	2	pending			I.20 Found, chosen, and what’s left
-536	3	pending			Found on the strip: read the pinned pennies off the board. They tell you which
-536	4	pending			boards you can reach for free. The wall number stays put on every free move and
-536	5	pending			changes by at most 2S−2 for a mark. The proof counts any number of pennies and
-536	6	pending			marks; the computer played through six pennies. At the other end, to run in 2N − S
-536	7	pending			ticks, count the chairs in the gaps left by the survivors. In between you can read the
-536	8	pending			fewest ticks off one list, for the room and the marks you’ve got.
-536	9	pending			On a tree or a table, give yourself as many marks as you like and you can use the
-536	10	pending			least room and reach the root at full pace together. On a tree those marks save at
-536	11	pending			most one penny through height 132. The price of that penny goes up a mark a level,
-536	12	pending			with extra jumps at 36 and 67. At full pace a tree still has to fit behind the strip’s
-536	13	pending			wall of S(S + 1)/2 + (S − 1) M nodes. With no marks at all, the play that leaves the
-536	14	pending			root alone takes about three to the height in the range we counted through 133, and
-536	15	pending			at most the square of the number of nodes at every height. That answers Komarath,
-536	16	pending			Sarma and Sawlani’s question about a fixed power. For the small trees and tables
-536	17	pending			there are actual minimum times. For the sorter and the transform, the arithmetic
-536	18	pending			itself tells you what gets thrown away, and changing to wraparound numbers or
-536	19	pending			floats changes the count.
-536	20	pending			Allow a register to mix answers. With nothing erased it reaches just as far as
-536	21	pending			pennies. With M marks, one or more, it reaches exactly as far as pennies with M + 1
-536	22	pending			for S ≥ 2. The play gets there and the walk proves the ceiling. The clock gives a
-536	23	pending			different answer at five registers. Finally, read a row of bits once with 2S states. To
-536	24	pending			say whether any bit is a 1, you can read at most 2S − 1 bits plus 2S−1 for each bit of
-536	25	pending			toll. To say whether the count of ones is odd, you can go on flipping for free.
-536	26	pending			Chosen: what a tick is, one move of any kind; what a merge is on a graph, a lift
-536	27	pending			with any input missing; that square 0 is free; and the game itself, where a register
-536	28	pending			holds one whole answer or nothing. Change the first and the prices on the list
-536	29	pending			change, though not how many of them there are. Change the third and every count
-536	30	pending			shifts by one. Change the last, and let a register hold two answers mixed, and with
-536	31	pending			nothing erased the farthest square stays put, while with one mark or more the first
-536	32	pending			wall moves out by exactly one extra mark’s stretch.
-536	33	pending			Which parts did I get from somebody else? Take the strip first. Bennett’s rule for
-536	34	pending			building a trip out of shorter trips gives the wall when no pennies may be lifted for a
-536	35	pending			mark. Li, Tromp and Vitányi proved which arrangements you can reach and showed
-536	36	pending			what to do with a paid lift. If you want to travel in time proportional to the length of
-536	37	pending			the strip, Král’ovič gave a construction. If the job is to leave one penny alone with no
-536	38	pending			marks, Knill worked out the fastest trip and a rule for its prices. Yokoyama worked
-536	39	pending			out how that time grows with the distance.
-537	1	pending			I.20 Found, chosen, and what’s left   537
-537	2	pending			Now spread the work out on a board. Cook gave a floor on room for the triangle.
-537	3	pending			There’s an older floor for the tree too. For a tree with no marks the exact room
-537	4	pending			comes from Král’ovič and from Chan, Lauria, Nordström and Vinyals. The walk
-537	5	pending			down the right-hand edge is in Chan and his coauthors’ work. Komarath, Sarma and
-537	6	pending			Sawlani gave a time bound and asked whether the time in that least room could
-537	7	pending			be kept below a fixed power of the number of places on the tree. Why can’t we
-537	8	pending			just make one quick rule for every board? Gilbert, Lengauer and Tarjan proved a
-537	9	pending			hardness result for the ordinary game. Chan and his coauthors proved one for the
-537	10	pending			reversible game.
-537	11	pending			Then the job itself got a vote. When eight inputs must come out sorted, Floyd
-537	12	pending			and Knuth give us the floor of nineteen comparisons when the same pairs of wires
-537	13	pending			must be compared whatever values come in. When the job is to transform a signal
-537	14	pending			and get the original whole numbers back, the reversible steps are from Calderbank,
-537	15	pending			Daubechies, Sweldens and Yeo. Demaine, Lynch, Mirano and Tyagi asked for costs
-537	16	pending			that every program must pay when you charge for what its instructions destroy. A
-537	17	pending			proof about moving pennies has to earn any claim it makes about a program with
-537	18	pending			more moves than that.
-537	19	pending			Left open: on the strip the price list answers the question we started with. Give
-537	20	pending			it the length, room and marks and you get the fewest ticks. On a small tree you
-537	21	pending			can try every play. What I don’t have is a price list for a tree at every height, with
-537	22	pending			every allowance of pennies and marks. Now allow any board of the kind described
-537	23	pending			above. Ask only for yes or no: can you get there with this many pennies? Computer
-537	24	pending			scientists call the questions you can decide in polynomial time P. Polynomial means
-537	25	pending			there’s a fixed power of the input length that bounds the work, up to a constant
-537	26	pending			factor. PSPACE counts the questions you can decide with that kind of bound on
-537	27	pending			scratch space, however long you take. These board questions are hard enough that
-537	28	pending			a fast general method for them would give one for every question in PSPACE. That
-537	29	pending			would settle the open question of whether P = PSPACE, with the answer yes.
-537	30	pending			Even the clean finish on a tall tree has daylight between the counts. Leaving
-537	31	pending			the root alone takes at least 2N − 1 ticks. The play on the page takes at most
-537	32	pending			1.1 ( N + 1)1.585 through height 133 and at most N 2 at every height. We can put a
-537	33	pending			ceiling on how long the job takes without knowing the fastest way to do it.
-537	34	pending			And which machine are we talking about? Give a register the mixing moves in
-537	35	pending			this chapter and the proof tells you its reach. At two, three and four registers it also
-537	36	pending			keeps time with pennies. At five it keeps time with them through answer 28 and
-537	37	pending			then wins: 89, 97 and 105 ticks against 91, 99 and 109. You can play the first win
-537	38	pending			yourself in Section I.8. Now change the job. Hand the machine a chain of steps that
-537	39	pending			each work only forwards. Give it a time budget for simulating the chain reversibly,
-537	40	pending			but let it choose how to use its memory. Does it need as much room as Bennett’s
-538	1	pending			538   I Working out the strip, the tree and the registers
-538	2	pending			method? That’s the Frank and Ammer question. The penny counts above settle the
-538	3	pending			game with the moves printed here.
-539	1	pending			Sources
-539	2	pending			Take the first two entries. A DOI is a permanent identifier for a publication. An
-539	3	pending			arXiv number identifies a paper in an online archive. The line from the Pointed Man
-539	4	pending			mattered because of what he said to Oblio. The note tells you where I checked the
-539	5	pending			wording. Euclid’s entry gives a definition and tells you where to find it in Book I.
-539	6	pending			Neither man has to settle the question about the point for you. You can still try to
-539	7	pending			find two places inside it yourself.
-539	8	pending			The chapter headings here tell you where a source fits into the story. Some of the
-539	9	pending			longer arguments for those chapters continue in the appendices. Each note tells you
-539	10	pending			what I drew from it where the title alone wouldn’t tell you. A preprint is a paper
-539	11	pending			circulated by its authors. An abstract is the authors’ own short account of what they
-539	12	pending			found. When that’s all I could read, the entry says so. When I learned something
-539	13	pending			through another writer, I’ve named that route. I left out details of publication I
-539	14	pending			couldn’t confirm.
-539	15	pending			Chapter 0. The point
-539	16	pending			Harry Nilsson (1971). The Point! Animated film, directed by Fred Wolf; Murakami-
-539	17	pending			Wolf Films with Nilsson House Music. First broadcast on ABC, February 2, 1971.
-539	18	pending			Oblio and his dog Arrow, the Pointed Man and his line, and the frame of a father
-539	19	pending			telling his son the story at bedtime. The Pointed Man’s line is quoted as the Wikipedia
-539	20	pending			article gives it, not checked against the film. Wikipedia, The Point!
-539	21	pending			Euclid. Elements. Translated by T. L. Heath, The Thirteen Books of Euclid’s Elements,
-539	22	pending			Cambridge University Press, 1908; the Perseus text is the Dover printing, New York,
-539	23	pending			1956. Perseus Digital Library text, Perseus:text:1999.01.0086. Definition 1, Postulate
-539	24	pending			1, the fifth postulate, Common Notions 1 and 4, and Proposition 4 of Book I, proved
-539	25	pending			by laying one triangle on another.
-539	26	pending			Edwin A. Abbott (1884). Flatland: A Romance of Many Dimensions, by A Square.
-539	27	pending			Seeley and Co., London. Project Gutenberg 201. The visit to Pointland is section 20,
-539	28	pending			“How the Sphere encouraged me in a Vision.”
-539	29	pending			G. W. F. Hegel (1812). Science of Logic. Translated by A. V. Miller. London: George
-539	30	pending			Allen and Unwin, 1969. Marxists Internet Archive, Hegel-by-HyperText, Being.
-539	31	pending			Being, nothing and becoming open the first book; “Pure Being and pure nothing are,
-539	32	pending			therefore, the same” is the site’s paragraph 134.
-539	33	pending			539
-540	1	pending			540   Sources
-540	2	pending			G. Spencer-Brown (1969). Laws of Form. London: George Allen and Unwin. The
-540	3	pending			law of crossing is the second axiom, and he sums it up as “for any boundary, to
-540	4	pending			recross is not to cross.” The book’s own page not seen; the axiom and its restatement
-540	5	pending			are taken here from secondary reproductions.
-540	6	pending			Rolf Landauer (1961). Irreversibility and Heat Generation in the Computing
-540	7	pending			Process. IBM Journal of Research and Development 5(3), pp. 183–191. DOI:
-540	8	pending			10.1147/rd.53.0183. On p. 184 is the one-bit case. In a double well that loses
-540	9	pending			nothing, no single force, however it changes over time, can bring a particle to ONE
-540	10	pending			from both ONE and ZERO, because the motion run backward would have to send
-540	11	pending			one start two ways. With a lossy well it’s easy. The reversible three-input gate is
-540	12	pending			on p. 186, and on p. 187 his case that a machine made reversible that way isn’t a
-540	13	pending			useful computing machine. Quoted: “typically of the order of kT” and “show, or at
-540	14	pending			least very strongly suggest,” p. 183; “cannot be there,” p. 186; “no guarantee that
-540	15	pending			this minimum is in fact achievable,” p. 187; on p. 187 the inputs that are all ONE,
-540	16	pending			where “there is no need to carry out any operation”; and the many-into-one step,
-540	17	pending			which “need not happen in full detail during the machine cycle which performed
-540	18	pending			the logical function. But it must eventually take place,” p. 188. RESTORE TO
-540	19	pending			ONE, “which leaves the particle in the ONE state, regardless of its initial location,”
-540	20	pending			is on pp. 183–184, and p. 186 calls it irreversible. Paper scan at fab.cba.mit.edu,
-540	21	pending			Landauer-1961.
-540	22	pending			Charles H. Bennett (2003). Notes on Landauer’s principle, reversible computation,
-540	23	pending			and Maxwell’s Demon. Studies in History and Philosophy of Modern Physics 34(3),
-540	24	pending			pp. 501–510. DOI: 10.1016/S1355-2198(03)00039-X; arXiv: physics/0210005v2.
-540	25	pending			Quoted from the arXiv preprint: Landauer’s principle for “the erasure of a bit or the
-540	26	pending			merging of two computation paths” (p. 1); because the motion underneath conserves
-540	27	pending			fine-grained entropy, the drop in entropy of the parts that carry information “must
-540	28	pending			be compensated by an equal or greater entropy increase” in the rest of the device
-540	29	pending			and its environment (p. 1); Earman and Norton’s objection as “in my opinion the
-540	30	pending			one of greatest merit” (p. 1); ballistic machines that compute “at constant velocity
-540	31	pending			without dissipating any energy” and “must be isolated” from heat baths and noise
-540	32	pending			(p. 4); and the thermodynamics of error correction as “a subject that appears to be
-540	33	pending			in its infancy” (p. 5).
-540	34	pending			Dana S. Scott (1977). Logic and Programming Languages. Communications
-540	35	pending			of the ACM 20(9), pp. 634–641; the 1976 ACM Turing Award lecture. DOI:
-540	36	pending			10.1145/359810.359826. The truth values written as true, false and a third ele-
-540	37	pending			ment, “an extra element called ‘the undefined’,” with a partial ordering read as “the
-540	38	pending			information” a value carries.
-540	39	pending			Francis Heylighen (1989). Causality as Distinction Conservation: a theory of
-540	40	pending			predictability, reversibility and time order. Cybernetics and Systems 20, pp. 361–384.
-541	1	pending			Sources   541
-541	2	pending			Author’s copy at pespmc1.vub.ac.be. The causal relation as a distinction-conserving
-541	3	pending			map, “distinct causes have distinct effects”; irreversibility as “distinct causes have
-541	4	pending			equal (= non-distinct) effects”; the link to Spencer-Brown’s distinction algebra.
-541	5	pending			Francisco J. Varela (1975). A calculus for self-reference. International Jour-
-541	6	pending			nal of General Systems 2, pp. 5–24. Scan on Louis Kauffman’s page at home-
-541	7	pending			pages.math.uic.edu. On p. 7, a third state, “distinct from the marked and unmarked
-541	8	pending			states,” arising “by self-indication” and called the autonomous state, with the rule
-541	9	pending			that the cross of the autonomous state is the autonomous state.
-541	10	pending			Louis H. Kauffman (2009). Reflexivity and Eigenform: The Shape of Process. Con-
-541	11	pending			structivist Foundations 4(3), pp. 121–137. constructivist.info/4/3/121.kauffman.
-541	12	pending			The eigenform, a fixed point of a transformation, “as pioneered by Heinz von
-541	13	pending			Foerster” (1981): objects as “tokens for the behaviors of the organism, creating
-541	14	pending			apparently stable forms.”
-541	15	pending			Leslie Lamport (1984, revised 2012). Buridan’s Principle. Author’s copy at lam-
-541	16	pending			port.azurewebsites.net, dated 1984, revised in 2012 and marked to appear in
-541	17	pending			Foundations of Physics; that copy is the one read. “A discrete decision based upon
-541	18	pending			an input having a continuous range of values cannot be made within a bounded
-541	19	pending			length of time” (p. 1); and “we cannot conclude from Buridan’s Principle that the
-541	20	pending			decision will take an unbounded time” (p. 12).
-541	21	pending			Leslie Lamport and Richard Palais (1976). On the Glitch Phenomenon. Author’s
-541	22	pending			copy at lamport.azurewebsites.net. The glitch from continuity and connectedness;
-541	23	pending			the outputs have to include “the possibility of the device hanging up forever” (p. 2).
-541	24	pending			James H. Anderson and Mohamed G. Gouda (1991). A New Explanation of the
-541	25	pending			Glitch Phenomenon. Acta Informatica 28(4), pp. 297–309. Author’s version at
-541	26	pending			cs.unc.edu, whose page numbers are the ones used here. “Theorem 2: No arbiter
-541	27	pending			circuit is delay-bounded” (p. 8), for circuits of gates and wires with no gate wired
-541	28	pending			straight back into itself; the definition of valence is adapted from Fischer, Lynch and
-541	29	pending			Paterson (p. 6).
-541	30	pending			Alan M. Turing (1936–1937). On Computable Numbers, with an Application to the
-541	31	pending			Entscheidungsproblem. Proceedings of the London Mathematical Society, series 2,
-541	32	pending			volume 42, pp. 230–265. DOI: 10.1112/plms/s2-42.1.230. The clerk at a desk
-541	33	pending			reduced to a tape, a head, a state and a card of rules, with an appendix sketching the
-541	34	pending			match with Church’s version. Section 1 has the figures of the answer and the rough
-541	35	pending			notes, “It will only be these rough notes which will be liable to erasure.” Section 2
-541	36	pending			defines the sequence computed as the figures the machine prints. Section 3 puts the
-541	37	pending			figures on alternate squares, a convention he says he’ll always use.
-542	1	pending			542   Sources
-542	2	pending			Chapter 1. Any machine that steps
-542	3	pending			American Institute of Physics. Harvard College Observatory: The labor and status of
-542	4	pending			the women computers. AIP page at aip.org, labor-status-women-computers. The
-542	5	pending			women computers were paid a fraction of what the men were paid; the page puts
-542	6	pending			the men’s hourly rate at nearly five times as much.
-542	7	pending			Alonzo Church (1936). An Unsolvable Problem of Elementary Number Theory.
-542	8	pending			American Journal of Mathematics 58(2), pp. 345–363. DOI: 10.2307/2371045.
-542	9	pending			Computation written as functions handed to functions, from the same year as
-542	10	pending			Turing’s paper.
-542	11	pending			B. Jack Copeland (1997, revised 2023). The Church-Turing Thesis. Stanford
-542	12	pending			Encyclopedia of Philosophy. Stanford Encyclopedia of Philosophy, entry church-
-542	13	pending			turing. Why the claim about everything a person could do by following rules is a
-542	14	pending			thesis and not a theorem.
-542	15	pending			Martin Davis (1958). Computability and Unsolvability. New York: McGraw-Hill.
-542	16	pending			Reprinted by Dover, 1982. The first use of the words “the halting problem.”
-542	17	pending			David Alan Grier (2005). When Computers Were Human. Princeton University Press.
-542	18	pending			Rooms of human computers working out artillery tables in both world wars.
-542	19	pending			Joel David Hamkins and Theodor Nenu (2026). Did Turing prove the undecidability
-542	20	pending			of the halting problem? Journal of Logic and Computation 36(1), exaf075. DOI:
-542	21	pending			10.1093/logcom/exaf075; arXiv: 2407.00680. What Turing proved in 1936, Kleene’s
-542	22	pending			statement of the halting problem in 1952, and Davis’s name for it in 1958.
-542	23	pending			Stephen Cole Kleene (1952). Introduction to Metamathematics. Amsterdam: North-
-542	24	pending			Holland; New York: D. Van Nostrand. Where the halting problem is first stated in
-542	25	pending			the form people now learn. Section 64 has the strong three-valued tables; for those
-542	26	pending			it is cited through Kripke’s 1975 paper, footnote 18, not read in the original.
-542	27	pending			Henrietta S. Leavitt and Edward C. Pickering (1912). Periods of 25 Variable Stars in
-542	28	pending			the Small Magellanic Cloud. Harvard College Observatory Circular 173, pp. 1–3.
-542	29	pending			The link between a variable star’s period and its brightness that became a way to
-542	30	pending			tell how far away a star is.
-542	31	pending			J. C. Shepherdson and H. E. Sturgis (1963). Computability of Recursive Functions.
-542	32	pending			Journal of the ACM 10(2), pp. 217–255. DOI: 10.1145/321160.321170. Machines
-542	33	pending			with registers instead of a tape compute the same things Turing’s machine does.
-542	34	pending			Dava Sobel (2016). The Glass Universe: How the Ladies of the Harvard Observatory
-542	35	pending			Took the Measure of the Stars. Viking. The women who cataloged stars by hand at
-542	36	pending			Harvard, Henrietta Leavitt among them.
+536	1	retain	The appendix running heading fits above its final summary.		536   I Working out the strip, the tree and the registers
+536	2	retain	The three parts of the title match results, game rules and open questions.		I.20 Found, chosen, and what’s left
+536	3	revise	The first line throws the reader back into the pins without a board.	Start with three loose pennies, six at full pace and seven with time to spare.	Found on the strip: read the pinned pennies off the board. They tell you which
+536	4	retain	The pins describe free reachability for the given stock.		boards you can reach for free. The wall number stays put on every free move and
+536	5	revise	A paid lift can decrease the wall by more than the quoted amount.	State the proved bound on forward increase, with S at least two.	changes by at most 2S−2 for a mark. The proof counts any number of pennies and
+536	6	retain	The unlimited proof and finite search have different ranges.		marks; the computer played through six pennies. At the other end, to run in 2N − S
+536	7	revise	Chairs in the gaps needs the action that makes the chairs matter.	At full pace each place can receive only one placement, so the survivors stay down.	ticks, count the chairs in the gaps left by the survivors. In between you can read the
+536	8	revise	Tell the reader what to do with the price list to get time.	Add its entries through the target square.	fewest ticks off one list, for the room and the marks you’ve got.
+536	9	revise	Tree and table are specific dependency families rather than arbitrary graphs.	Name the complete binary tree, triangular board and square table.	On a tree or a table, give yourself as many marks as you like and you can use the
+536	10	retain	Least room and full pace concern touching the goal, which can leave other pennies down.		least room and reach the root at full pace together. On a tree those marks save at
+536	11	revise	Through 132 the no-mark room changes at height five.	Separate the heights saving zero from the heights saving exactly one.	most one penny through height 132. The price of that penny goes up a mark a level,
+536	12	revise	The two exceptional mark jumps can be calculated from four actual prices.	Give 30 to 32 and 62 to 64 with their heights.	with extra jumps at 36 and 67. At full pace a tree still has to fit behind the strip’s
+536	13	revise	The full-pace wall is a necessary test on a tree.	Mention the branch-room obstacle that can make the sum insufficient.	wall of S(S + 1)/2 + (S − 1) M nodes. With no marks at all, the play that leaves the
+536	14	revise	The clock here belongs to the minimum-room construction leaving the root alone.	Give the proved bound instead of saying about three to the height.	root alone takes about three to the height in the range we counted through 133, and
+536	15	retain	The unrestricted-height quadratic clock uses the node count rather than the height.		at most the square of the number of nodes at every height. That answers Komarath,
+536	16	retain	A fixed power answers the cited minimum-room question even if the play is not optimal.		Sarma and Sawlani’s question about a fixed power. For the small trees and tables
+536	17	retain	Small exhaustive timing results give exact optima where the constructed clock need not.		there are actual minimum times. For the sorter and the transform, the arithmetic
+536	18	retain	Wraparound and rounding are distinct changes to the butterfly's arithmetic.		itself tells you what gets thrown away, and changing to wraparound numbers or
+536	19	revise	The common wiring no longer means the same answer mapping.	Bring back the 1,2 versus 5,6 clock trial.	floats changes the count.
+536	20	retain	Mixing is an extra allowed per-register operation.		Allow a register to mix answers. With nothing erased it reaches just as far as
+536	21	retain	The paid reach law compares M mixing marks with M plus one penny marks.		pennies. With M marks, one or more, it reaches exactly as far as pennies with M + 1
+536	22	retain	Require at least two registers for the exact extra-stretch formula.		for S ≥ 2. The play gets there and the walk proves the ceiling. The clock gives a
+536	23	retain	Five registers can beat the penny clock despite equal unmarked reach.		different answer at five registers. Finally, read a row of bits once with 2S states. To
+536	24	retain	In one-pass memory the allowed input length depends on the question and total price.		say whether any bit is a 1, you can read at most 2S − 1 bits plus 2S−1 for each bit of
+536	25	retain	The parity flip gives a concrete free alternative for arbitrary input length.		toll. To say whether the count of ones is odd, you can go on flipping for free.
+536	26	revise	Several rules are packed into a colon and semicolons with no example.	State the chosen moves one by one, then count the printed penny in the three-penny game.	Chosen: what a tick is, one move of any kind; what a merge is on a graph, a lift
+536	27	retain	A missing input permits a paid lift, not an arbitrary placement.		with any input missing; that square 0 is free; and the game itself, where a register
+536	28	retain	One whole answer per loose penny belongs to the original graph game.		holds one whole answer or nothing. Change the first and the prices on the list
+536	29	retain	Changing the unit cost of moves changes the time bill.		change, though not how many of them there are. Change the third and every count
+536	30	revise	Changing how the printed start penny is counted does not add a tick to every run.	Move from three loose pennies to four total on exactly the same play.	shifts by one. Change the last, and let a register hold two answers mixed, and with
+536	31	retain	Allowing mixing changes paid reach and can change the clock.		nothing erased the farthest square stays put, while with one mark or more the first
+536	32	retain	The unit stretch in this comparison is one extra mark's worth of reach at that same stock.		wall moves out by exactly one extra mark’s stretch.
+536	33	retain	The authors enter in the order of the questions their results answer.		Which parts did I get from somebody else? Take the strip first. Bennett’s rule for
+536	34	retain	Bennett's shorter return trips support the free-space wall.		building a trip out of shorter trips gives the wall when no pennies may be lifted for a
+536	35	retain	Li, Tromp and Vitányi are credited with free configurations and paid lifts.		mark. Li, Tromp and Vitányi proved which arrangements you can reach and showed
+536	36	retain	Linear time here means proportional to the strip length.		what to do with a paid lift. If you want to travel in time proportional to the length of
+536	37	retain	The earlier construction is distinguished from the clean zero-mark clock.		the strip, Král’ovič gave a construction. If the job is to leave one penny alone with no
+536	38	retain	Knill's optimum and marginal prices refer to the clean unmarked trip.		marks, Knill worked out the fastest trip and a rule for its prices. Yokoyama worked
+536	39	retain	Yokoyama is credited with how the optimal time grows.		out how that time grows with the distance.
+537	1	retain	The section running title keeps the attributions together across the turn.		I.20 Found, chosen, and what’s left   537
+537	2	retain	Cook is introduced with the specific room question for the triangle.		Now spread the work out on a board. Cook gave a floor on room for the triangle.
+537	3	retain	The no-mark tree has its own exact room question.		There’s an older floor for the tree too. For a tree with no marks the exact room
+537	4	retain	Král’ovič and the four later authors receive credit for the tree stock result.		comes from Král’ovič and from Chan, Lauria, Nordström and Vinyals. The walk
+537	5	retain	The right-edge walk belongs to Chan and his coauthors.		down the right-hand edge is in Chan and his coauthors’ work. Komarath, Sarma and
+537	6	retain	The later authors supplied a time bound and asked about minimum-room play.		Sawlani gave a time bound and asked whether the time in that least room could
+537	7	retain	Fixed power is measured in the number of tree places.		be kept below a fixed power of the number of places on the tree. Why can’t we
+537	8	retain	The named hardness authors address arbitrary boards in the ordinary game.		just make one quick rule for every board? Gilbert, Lengauer and Tarjan proved a
+537	9	retain	The separate citation concerns the reversible rule for lifting.		hardness result for the ordinary game. Chan and his coauthors proved one for the
+537	10	retain	The reversible result must still have its target specified when used below.		reversible game.
+537	11	retain	The conversational turn brings the reader back to a real output task.		Then the job itself got a vote. When eight inputs must come out sorted, Floyd
+537	12	retain	Nineteen counts a fixed sorting network on eight distinct inputs.		and Knuth give us the floor of nineteen comparisons when the same pairs of wires
+537	13	retain	The pair choices are held constant across possible orders.		must be compared whatever values come in. When the job is to transform a signal
+537	14	retain	The wavelet construction can recover integer inputs.		and get the original whole numbers back, the reversible steps are from Calderbank,
+537	15	retain	The four wavelet authors are separated from the four authors asking for program bounds.		Daubechies, Sweldens and Yeo. Demaine, Lynch, Mirano and Tyagi asked for costs
+537	16	retain	Destructive-instruction cost is the broader question the specific game motivates.		that every program must pay when you charge for what its instructions destroy. A
+537	17	retain	Transferring the lower bound would require accounting for extra program moves.		proof about moving pennies has to earn any claim it makes about a program with
+537	18	retain	The last short line completes a substantive model boundary.		more moves than that.
+537	19	revise	Calling the strip answer left open reverses the status at the start of the paragraph.	Lead with the closed strip price list, then name the tree gap.	Left open: on the strip the price list answers the question we started with. Give
+537	20	retain	The strip requires length, stock and mark allowance to determine its minimum time.		it the length, room and marks and you get the fewest ticks. On a small tree you
+537	21	retain	Searching a finite tree is different from having a uniform tree price list.		can try every play. What I don’t have is a price list for a tree at every height, with
+537	22	retain	Every possible stock and mark budget is the broader tree question.		every allowance of pennies and marks. Now allow any board of the kind described
+537	23	revise	Can you get there is too loose for the cited arbitrary-graph hardness claim.	State the bounded-indegree single-sink graph, zero marks and clean final goal.	above. Ask only for yes or no: can you get there with this many pennies? Computer
+537	24	retain	P denotes a time class for decision problems.		scientists call the questions you can decide in polynomial time P. Polynomial means
+537	25	retain	A fixed power bounds resource use as a function of input length.		there’s a fixed power of the input length that bounds the work, up to a constant
+537	26	retain	The multiplicative constant should not change which problems have polynomial bounds.		factor. PSPACE counts the questions you can decide with that kind of bound on
+537	27	retain	PSPACE bounds scratch memory and does not grant a polynomial time bound.		scratch space, however long you take. These board questions are hard enough that
+537	28	revise	The reduction needs its direction and its own time cost specified.	Start with a question decidable in polynomial space and translate it in polynomial time.	a fast general method for them would give one for every question in PSPACE. That
+537	29	retain	Equality of classes is conditional on the hypothetical general algorithm.		would settle the open question of whether P = PSPACE, with the answer yes.
+537	30	retain	Daylight is an apt description of the actual numerical gap on trees.		Even the clean finish on a tall tree has daylight between the counts. Leaving
+537	31	retain	The clean floor counts all N placements and all but one removal.		the root alone takes at least 2N − 1 ticks. The play on the page takes at most
+537	32	retain	The finite-height sharper ceiling and the all-height quadratic ceiling are distinct.		1.1 ( N + 1)1.585 through height 133 and at most N 2 at every height. We can put a
+537	33	retain	An upper bound on minimum time need not be attained exactly.		ceiling on how long the job takes without knowing the fastest way to do it.
+537	34	retain	The closing question returns to what operations a register has.		And which machine are we talking about? Give a register the mixing moves in
+537	35	revise	Two to four registers match the unmarked penny clocks.	Say explicitly that the quoted races allow no marks.	this chapter and the proof tells you its reach. At two, three and four registers it also
+537	36	retain	The first twenty-eight targets tie at stock five.		keeps time with pennies. At five it keeps time with them through answer 28 and
+537	37	retain	The three winning clocks pair with their respective penny times in order.		then wins: 89, 97 and 105 ticks against 91, 99 and 109. You can play the first win
+537	38	retain	The internal play reference leads to the replayable first win.		yourself in Section I.8. Now change the job. Hand the machine a chain of steps that
+537	39	retain	A forward-only chain and a reversible simulation are two different layers of rules.		each work only forwards. Give it a time budget for simulating the chain reversibly,
+537	40	retain	Free choice of how to encode memory is what the broader question permits.		but let it choose how to use its memory. Does it need as much room as Bennett’s
+538	1	retain	The appendix header sits above its last two lines of original body text.		538   I Working out the strip, the tree and the registers
+538	2	retain	Frank and Ammer concern the unrestricted memory choice in the simulator.		method? That’s the Frank and Ammer question. The penny counts above settle the
+538	3	retain	The last sentence confines the solved game to its own allowed moves.		game with the moves printed here.
+539	1	retain	Sources as a standalone title identifies the change from proof to source notes.		Sources
+539	2	revise	Neither of the first two examples has a DOI or an arXiv number.	Use the film and Euclid first; give the two identifier definitions in the navigation paragraph.	Take the first two entries. A DOI is a permanent identifier for a publication. An
+539	3	retain	The arXiv definition interrupts the Pointed Man story before the reader has the example.		arXiv number identifies a paper in an online archive. The line from the Pointed Man
+539	4	retain	The character name and Oblio identify the particular scene.		mattered because of what he said to Oblio. The note tells you where I checked the
+539	5	retain	Wording of the line and the definition of a point are two different reasons to consult sources.		wording. Euclid’s entry gives a definition and tells you where to find it in Book I.
+539	6	revise	Book I is enough to identify the volume but the definition number is available.	Send the reader directly to Definition 1.	Neither man has to settle the question about the point for you. You can still try to
+539	7	retain	The invitation to try locating two places keeps the reader involved.		find two places inside it yourself.
+539	8	retain	The chapter ordering tells a print reader where an entry belongs.		The chapter headings here tell you where a source fits into the story. Some of the
+539	9	retain	Longer arguments in the appendices share their corresponding chapters' sources.		longer arguments for those chapters continue in the appendices. Each note tells you
+539	10	retain	A preprint is explained through circulation by its authors.		what I drew from it where the title alone wouldn’t tell you. A preprint is a paper
+539	11	retain	An abstract is the authors' summary of a paper, not evidence of a full-text check.		circulated by its authors. An abstract is the authors’ own short account of what they
+539	12	retain	Scope of access matters when an entry only reports the abstract.		found. When that’s all I could read, the entry says so. When I learned something
+539	13	retain	The route through an intermediary is part of the claim's provenance.		through another writer, I’ve named that route. I left out details of publication I
+539	14	retain	Omitting unconfirmed publication details is a precise editorial choice.		couldn’t confirm.
+539	15	retain	The Chapter 0 heading starts with the same point as the opening experiment.		Chapter 0. The point
+539	16	retain	Nilsson and Wolf have separately identified roles in the film entry.		Harry Nilsson (1971). The Point! Animated film, directed by Fred Wolf; Murakami-
+539	17	retain	The production credit and broadcast date refer to the animated film.		Wolf Films with Nilsson House Music. First broadcast on ABC, February 2, 1971.
+539	18	retain	Oblio and Arrow distinguish the film's characters from the narrator and his father.		Oblio and his dog Arrow, the Pointed Man and his line, and the frame of a father
+539	19	retain	The frame story explains what Chapter 0 takes from the film.		telling his son the story at bedtime. The Pointed Man’s line is quoted as the Wikipedia
+539	20	retain	Wikipedia is expressly the source of this wording; the film is the work it describes.		article gives it, not checked against the film. Wikipedia, The Point!
+539	21	retain	The original geometry work is distinguished from Heath's English translation.		Euclid. Elements. Translated by T. L. Heath, The Thirteen Books of Euclid’s Elements,
+539	22	retain	The 1908 edition and Dover printing can both be found in print.		Cambridge University Press, 1908; the Perseus text is the Dover printing, New York,
+539	23	retain	The Perseus identifier still works as a printable locator.		1956. Perseus Digital Library text, Perseus:text:1999.01.0086. Definition 1, Postulate
+539	24	revise	Listing the five passages in a row leaves the reader to rediscover which gives the point.	Name what Definition 1 and Postulate 1 do, and keep the remaining locators.	1, the fifth postulate, Common Notions 1 and 4, and Proposition 4 of Book I, proved
+539	25	retain	Laying the triangles together describes Proposition 4, not all the preceding numbered items.		by laying one triangle on another.
+539	26	retain	A Square is printed as part of the title/byline convention for Abbott's story.		Edwin A. Abbott (1884). Flatland: A Romance of Many Dimensions, by A Square.
+539	27	retain	The named publisher, Gutenberg number and section locate this scene in several editions.		Seeley and Co., London. Project Gutenberg 201. The visit to Pointland is section 20,
+539	28	retain	The Sphere's encouragement is the quoted section title for the Pointland visit.		“How the Sphere encouraged me in a Vision.”
+539	29	retain	Author, book and translator are distinct even though the dates differ by more than a century.		G. W. F. Hegel (1812). Science of Logic. Translated by A. V. Miller. London: George
+539	30	retain	The online edition is identified separately from the print publication.		Allen and Unwin, 1969. Marxists Internet Archive, Hegel-by-HyperText, Being.
+539	31	retain	The three terms locate the passage at the opening of the logic.		Being, nothing and becoming open the first book; “Pure Being and pure nothing are,
+539	32	retain	Paragraph 134 belongs to the specified online text.		therefore, the same” is the site’s paragraph 134.
+539	33	retain	The folio is separate from the Hegel quotation at the bottom of the opener.		539
+540	1	retain	Sources in the running title distinguishes these entries from the adjacent appendix.		540   Sources
+540	2	retain	The surname with its internal hyphen and original publisher survive the line break.		G. Spencer-Brown (1969). Laws of Form. London: George Allen and Unwin. The
+540	3	retain	Recrossing refers to a single boundary in the second axiom.		law of crossing is the second axiom, and he sums it up as “for any boundary, to
+540	4	retain	The short quotation is specifically a restatement of the law of crossing.		recross is not to cross.” The book’s own page not seen; the axiom and its restatement
+540	5	retain	The source note says it was obtained through reproductions.		are taken here from secondary reproductions.
+540	6	retain	Landauer's title and year identify the paper before the one-bit discussion.		Rolf Landauer (1961). Irreversibility and Heat Generation in the Computing
+540	7	retain	Volume, issue and page range belong to the journal version.		Process. IBM Journal of Research and Development 5(3), pp. 183–191. DOI:
+540	8	retain	Page 184 is the two-well memory case and the identifier continues on this line.		10.1147/rd.53.0183. On p. 184 is the one-bit case. In a double well that loses
+540	9	revise	Being in well ONE is weaker than reaching one identical physical state.	Distinguish a well label from every physical detail of the finish.	nothing, no single force, however it changes over time, can bring a particle to ONE
+540	10	retain	Reversing a single full finish gives a unique past under lossless dynamics.		from both ONE and ZERO, because the motion run backward would have to send
+540	11	revise	A lossy well being easy skips the surviving-information distinction.	Show what a reader with only the well label cannot recover.	one start two ways. With a lossy well it’s easy. The reversible three-input gate is
+540	12	retain	The reversible gate and the author's later assessment occupy different pages.		on p. 186, and on p. 187 his case that a machine made reversible that way isn’t a
+540	13	retain	The assessment about usefulness is explicitly Landauer's own.		useful computing machine. Quoted: “typically of the order of kT” and “show, or at
+540	14	retain	The short quotations report the language and strength of the original argument.		least very strongly suggest,” p. 183; “cannot be there,” p. 186; “no guarantee that
+540	15	retain	The page-specific qualifiers on the achievable minimum stay attached to the quotes.		this minimum is in fact achievable,” p. 187; on p. 187 the inputs that are all ONE,
+540	16	retain	The all-ONE input example has no required reset.		where “there is no need to carry out any operation”; and the many-into-one step,
+540	17	retain	The quotation allows the many-to-one operation to occur later in time.		which “need not happen in full detail during the machine cycle which performed
+540	18	retain	The end of the quoted sentence on 188 is distinct from the named reset.		the logical function. But it must eventually take place,” p. 188. RESTORE TO
+540	19	retain	RESTORE TO ONE sets the logical answer regardless of its starting value.		ONE, “which leaves the particle in the ONE state, regardless of its initial location,”
+540	20	retain	Both the definition and irreversibility reference have stable page numbers.		is on pp. 183–184, and p. 186 calls it irreversible. Paper scan at fab.cba.mit.edu,
+540	21	retain	The scan label completes the human-readable source locator.		Landauer-1961.
+540	22	retain	The title connects Bennett's review to the original principle and reversible computation.		Charles H. Bennett (2003). Notes on Landauer’s principle, reversible computation,
+540	23	retain	The scholarly journal and issue are distinct from the arXiv version used for quotation.		and Maxwell’s Demon. Studies in History and Philosophy of Modern Physics 34(3),
+540	24	retain	Both identifiers appear because print publication and preprint pagination differ.		pp. 501–510. DOI: 10.1016/S1355-2198(03)00039-X; arXiv: physics/0210005v2.
+540	25	retain	The note specifies which version the following page numbers use.		Quoted from the arXiv preprint: Landauer’s principle for “the erasure of a bit or the
+540	26	retain	The merging paths phrase is quoted as Bennett's account of the principle.		merging of two computation paths” (p. 1); because the motion underneath conserves
+540	27	retain	Fine-grained entropy belongs to the full dynamics in the cited argument.		fine-grained entropy, the drop in entropy of the parts that carry information “must
+540	28	retain	The compensation is quoted with its direction and possibility of increase.		be compensated by an equal or greater entropy increase” in the rest of the device
+540	29	retain	The rest of the device and surroundings comprise the other side of the account.		and its environment (p. 1); Earman and Norton’s objection as “in my opinion the
+540	30	retain	The greatest-merit phrase qualifies Bennett's appraisal of an objection.		one of greatest merit” (p. 1); ballistic machines that compute “at constant velocity
+540	31	retain	The conditions on isolation accompany the quotation about dissipation.		without dissipating any energy” and “must be isolated” from heat baths and noise
+540	32	retain	The page-four claim and the error-correction quotation belong to different pages.		(p. 4); and the thermodynamics of error correction as “a subject that appears to be
+540	33	retain	In its infancy conveys Bennett's assessment in 2003.		in its infancy” (p. 5).
+540	34	retain	Scott's title places his third value in programming-language semantics.		Dana S. Scott (1977). Logic and Programming Languages. Communications
+540	35	retain	Award year and journal publication year are both accounted for.		of the ACM 20(9), pp. 634–641; the 1976 ACM Turing Award lecture. DOI:
+540	36	revise	True, false and undefined can sound like three competing facts about the world.	Start from a test which has yet to give either answer.	10.1145/359810.359826. The truth values written as true, false and a third ele-
+540	37	retain	The undefined element is a direct quotation and its ordering concerns information.		ment, “an extra element called ‘the undefined’,” with a partial ordering read as “the
+540	38	retain	Information is what a value supplies about the calculation.		information” a value carries.
+540	39	retain	Heylighen's title names the question about whether different causes stay distinct.		Francis Heylighen (1989). Causality as Distinction Conservation: a theory of
+540	40	retain	Volume and pages close the entry's publication data before its note continues overleaf.		predictability, reversibility and time order. Cybernetics and Systems 20, pp. 361–384.
+541	1	retain	The running header leaves space for the continuation of Heylighen's note.		Sources   541
+541	2	retain	The author's copy is the edition attached to the causal-map description.		Author’s copy at pespmc1.vub.ac.be. The causal relation as a distinction-conserving
+541	3	retain	Distinct effects preserve the particular distinction between the two causes.		map, “distinct causes have distinct effects”; irreversibility as “distinct causes have
+541	4	retain	The contrast is explicitly between that map and two causes with equal effects.		equal (= non-distinct) effects”; the link to Spencer-Brown’s distinction algebra.
+541	5	retain	Varela's paper is credited before introducing the third state.		Francisco J. Varela (1975). A calculus for self-reference. International Jour-
+541	6	retain	Journal, page range and host identify the scan.		nal of General Systems 2, pp. 5–24. Scan on Louis Kauffman’s page at home-
+541	7	retain	Page 7 is the locator for the quoted distinctness from both existing states.		pages.math.uic.edu. On p. 7, a third state, “distinct from the marked and unmarked
+541	8	retain	The autonomous state's name and self-indication are attributed to Varela.		states,” arising “by self-indication” and called the autonomous state, with the rule
+541	9	retain	Applying the cross leaves that state where it was.		that the cross of the autonomous state is the autonomous state.
+541	10	retain	Kauffman's title names eigenform, a word a reader may have forgotten.		Louis H. Kauffman (2009). Reflexivity and Eigenform: The Shape of Process. Con-
+541	11	retain	Volume and article path identify the paper independently of the coined term.		structivist Foundations 4(3), pp. 121–137. constructivist.info/4/3/121.kauffman.
+541	12	revise	A fixed point can be explained by actually applying the rule once.	Say it gives the same form back when applied.	The eigenform, a fixed point of a transformation, “as pioneered by Heinz von
+541	13	retain	The quotation attributes the earlier idea to von Foerster.		Foerster” (1981): objects as “tokens for the behaviors of the organism, creating
+541	14	retain	Apparently stable remains part of the quoted characterization.		apparently stable forms.”
+541	15	retain	The dates identify a revised copy of Lamport's work.		Leslie Lamport (1984, revised 2012). Buridan’s Principle. Author’s copy at lam-
+541	16	retain	The host and the status given on the copy avoid guessing a journal date.		port.azurewebsites.net, dated 1984, revised in 2012 and marked to appear in
+541	17	retain	The paper's limiting result concerns a decision from a continuously variable input.		Foundations of Physics; that copy is the one read. “A discrete decision based upon
+541	18	retain	The bound refers to a uniform time allowance across possible inputs.		an input having a continuous range of values cannot be made within a bounded
+541	19	retain	The second quotation begins a necessary limit on what that statement implies.		length of time” (p. 1); and “we cannot conclude from Buridan’s Principle that the
+541	20	retain	A missing uniform guarantee need not mean a particular decision takes forever.		decision will take an unbounded time” (p. 12).
+541	21	retain	Lamport and Palais are jointly credited for the separate 1976 paper.		Leslie Lamport and Richard Palais (1976). On the Glitch Phenomenon. Author’s
+541	22	revise	Continuity and connectedness alone do not say what the device has to do.	Name the device choosing between two outcomes while its input varies continuously.	copy at lamport.azurewebsites.net. The glitch from continuity and connectedness;
+541	23	retain	The possibility of hanging up belongs to the model in the paper.		the outputs have to include “the possibility of the device hanging up forever” (p. 2).
+541	24	retain	The next pair of authors introduce a different account of the same phenomenon.		James H. Anderson and Mohamed G. Gouda (1991). A New Explanation of the
+541	25	retain	Publication issue and the authors' version have distinct bibliographic roles.		Glitch Phenomenon. Acta Informatica 28(4), pp. 297–309. Author’s version at
+541	26	retain	The page numbers are those on the version at the named host.		cs.unc.edu, whose page numbers are the ones used here. “Theorem 2: No arbiter
+541	27	revise	The no-bounded-delay result is about an arbiter circuit.	Explain an arbiter by the competing requests whose winner it must choose.	circuit is delay-bounded” (p. 8), for circuits of gates and wires with no gate wired
+541	28	retain	The feedback restriction must survive the simpler account.		straight back into itself; the definition of valence is adapted from Fischer, Lynch and
+541	29	revise	Valence needs an operational meaning along with its precedent.	Say which outcomes are still possible while retaining the three credited authors.	Paterson (p. 6).
+541	30	retain	Turing's original title was deliberately about computable numbers.		Alan M. Turing (1936–1937). On Computable Numbers, with an Application to the
+541	31	retain	The German title word is part of the citation and the series number belongs to the journal.		Entscheidungsproblem. Proceedings of the London Mathematical Society, series 2,
+541	32	retain	The volume, pages and DOI provide independent ways to find the historical paper.		volume 42, pp. 230–265. DOI: 10.1112/plms/s2-42.1.230. The clerk at a desk
+541	33	revise	The four pieces of the clerk need to be stated as tools the clerk actually uses.	Give the clerk a reading head, tape, current state and rule card.	reduced to a tape, a head, a state and a card of rules, with an appendix sketching the
+541	34	retain	The appendix comparing Church appears in Turing's paper; the figures are printed answer digits.		match with Church’s version. Section 1 has the figures of the answer and the rough
+541	35	retain	The rough-notes quotation limits what the erasure permission covers.		notes, “It will only be these rough notes which will be liable to erasure.” Section 2
+541	36	retain	The sequence of printed figures is distinct from an arbitrary snapshot of the tape.		defines the sequence computed as the figures the machine prints. Section 3 puts the
+541	37	retain	Alternating squares is the convention Turing says he uses in section 3.		figures on alternate squares, a convention he says he’ll always use.
+542	1	retain	The Sources running title still identifies the reference section.		542   Sources
+542	2	retain	Any machine that steps is the heading for the sources of Chapter 1.		Chapter 1. Any machine that steps
+542	3	retain	The institute is the corporate author of the historical note about Harvard Observatory.		American Institute of Physics. Harvard College Observatory: The labor and status of
+542	4	retain	The online article title completes here and identifies the particular labour-history page.		the women computers. AIP page at aip.org, labor-status-women-computers. The
+542	5	retain	The computers of the period were the women doing the calculations.		women computers were paid a fraction of what the men were paid; the page puts
+542	6	retain	The factor of nearly five is attributed to this source's comparison of hourly rates.		the men’s hourly rate at nearly five times as much.
+542	7	retain	Church's paper and its date locate the other formulation of mechanical calculation.		Alonzo Church (1936). An Unsolvable Problem of Elementary Number Theory.
+542	8	retain	Volume, issue, pages and DOI preserve a citable journal reference.		American Journal of Mathematics 58(2), pp. 345–363. DOI: 10.2307/2371045.
+542	9	revise	Functions handed to functions does not let a beginner see the contrast with Turing's clerk.	Name the substitution of expressions and contrast it with marking the tape.	Computation written as functions handed to functions, from the same year as
+542	10	retain	The papers are connected by the same computational question as well as their year.		Turing’s paper.
+542	11	retain	The original date and revision date belong to Copeland's encyclopedia entry.		B. Jack Copeland (1997, revised 2023). The Church-Turing Thesis. Stanford
+542	12	retain	The encyclopedia and its entry slug give an electronic locator.		Encyclopedia of Philosophy. Stanford Encyclopedia of Philosophy, entry church-
+542	13	revise	Everything a person could do risks expanding the claim beyond a mechanical calculation.	Specify actions a person can carry out mechanically.	turing. Why the claim about everything a person could do by following rules is a
+542	14	retain	The status of the thesis becomes clearer beside a match between two precisely specified rules.		thesis and not a theorem.
+542	15	retain	Davis's book is identified by its original 1958 publisher.		Martin Davis (1958). Computability and Unsolvability. New York: McGraw-Hill.
+542	16	revise	The claim of first use needs the source of the historical attribution.	Name Hamkins and Nenu's account of the naming.	Reprinted by Dover, 1982. The first use of the words “the halting problem.”
+542	17	retain	Grier's title explains the earlier sense of computer through the people who calculated.		David Alan Grier (2005). When Computers Were Human. Princeton University Press.
+542	18	retain	The artillery-table example explains the historical job these human computers were paid to do.		Rooms of human computers working out artillery tables in both world wars.
+542	19	retain	The modern historical paper asks explicitly which theorem Turing actually proved.		Joel David Hamkins and Theodor Nenu (2026). Did Turing prove the undecidability
+542	20	retain	The article identifier goes with the journal issue.		of the halting problem? Journal of Logic and Computation 36(1), exaf075. DOI:
+542	21	retain	The DOI and arXiv number locate two versions of the same historical account.		10.1093/logcom/exaf075; arXiv: 2407.00680. What Turing proved in 1936, Kleene’s
+542	22	retain	Three dates give distinct roles to Turing, Kleene and Davis.		statement of the halting problem in 1952, and Davis’s name for it in 1958.
+542	23	retain	Kleene's title and publisher specify a book rather than a section of Turing's paper.		Stephen Cole Kleene (1952). Introduction to Metamathematics. Amsterdam: North-
+542	24	retain	The standard halting formulation is the reason for the historical citation.		Holland; New York: D. Van Nostrand. Where the halting problem is first stated in
+542	25	retain	Section 64 refers to Kleene's truth tables, a different use of the same work.		the form people now learn. Section 64 has the strong three-valued tables; for those
+542	26	retain	Kripke's footnote is the declared route to those tables.		it is cited through Kripke’s 1975 paper, footnote 18, not read in the original.
+542	27	retain	Leavitt and Pickering are credited under the circular's title.		Henrietta S. Leavitt and Edward C. Pickering (1912). Periods of 25 Variable Stars in
+542	28	retain	The sample is in the Small Magellanic Cloud, a crucial shared setting.		the Small Magellanic Cloud. Harvard College Observatory Circular 173, pp. 1–3.
+542	29	revise	A reader needs to know how a cycle time could become a distance.	Relate the calibrated intrinsic brightness to the brightness observed from here.	The link between a variable star’s period and its brightness that became a way to
+542	30	retain	The distance is inferred by comparison, not read directly from a period.		tell how far away a star is.
+542	31	retain	The register-machine paper is identified by its two authors and title.		J. C. Shepherdson and H. E. Sturgis (1963). Computability of Recursive Functions.
+542	32	retain	The journal identifier is independent of the computing model's informal name.		Journal of the ACM 10(2), pp. 217–255. DOI: 10.1145/321160.321170. Machines
+542	33	retain	The equivalence concerns which functions can be computed with registers and with tape.		with registers instead of a tape compute the same things Turing’s machine does.
+542	34	retain	Sobel's full book title identifies the historical source without replacing the original circular.		Dava Sobel (2016). The Glass Universe: How the Ladies of the Harvard Observatory
+542	35	retain	The hand work at Harvard is what the chapter draws from this account.		Took the Measure of the Stars. Viking. The women who cataloged stars by hand at
+542	36	retain	Leavitt is explicitly identified among the people in that history.		Harvard, Henrietta Leavitt among them.
 543	1	pending			Sources   543
 543	2	pending			Alan M. Turing (1937). Computability and λ-definability. Journal of Symbolic Logic
 543	3	pending			2(4), pp. 153–163. DOI: 10.2307/2268280. The full proof that Turing’s machines
