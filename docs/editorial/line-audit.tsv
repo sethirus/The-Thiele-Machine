@@ -17200,130 +17200,130 @@ page	line	decision	reading	revision	original
 510	7	revise	The fixed anchor and trapped pennies require proof; they are not evident in this sketch.	Ask which pennies get stuck after the last mark and take that question into the proof.	trapped below it leave only five pennies for the final climb. The smaller board that
 510	8	retain	The next section is where the small certificate and the last-mark argument belong.		forces the first jump is worked out in Section I.15. On a tree, then, a penny of room
 510	9	revise	A room saving of one penny had only a finite range of heights.	Close on the two exact jumps instead of a universal-sounding analogy.	is worth about a mark a level. On the strip it was worth every square there is.
-510	10	pending			I.15 Reaching the root with the last penny
-510	11	pending			Keep the number of pennies fixed at the least room for this tree. Each time you lift a
-510	12	pending			penny, look down. If a required child is missing, make a mark. The question is how
-510	13	pending			few marks you can finish with when the root first gets a penny. At height 35 you can
-510	14	pending			do it for 30 marks. Add one level and the price goes up to 32. Going from height 66
-510	15	pending			to 67 it jumps by two again. To see why, watch the pennies that have to stay down
-510	16	pending			while you work somewhere else.
-510	17	pending			With h + 2 pennies one can reach the root of the full binary tree of height h using
-510	18	pending			at most h − 5 marks for 6 ≤ h ≤ 35, and at most h − 4 for 36 ≤ h ≤ 51. A mark
-510	19	pending			pays for lifting a penny when a required child is missing. A clean lift costs no mark.
-510	20	pending			Trace one path up the tree. The penny under its first square is its foot. Along
-510	21	pending			the way up, keep a penny on the other child at every fork. You can now play the
-510	22	pending			strip game on that path because each sideways input is already there. First count
-510	23	pending			what the spare pennies can do on this chain. With p > 0 free pennies one can reach
-510	24	pending			any of its first 2 p − 1 nodes. For n ≤ 2 p−1 use the clean midpoint construction.
-510	25	pending			It reaches the endpoint alone by splitting the chain in two, cleaning the first part,
-510	26	pending			cleaning the second while holding the midpoint, and reversing the first part. For
-510	27	pending			one node this is a placement. The two parts have length at most 2 p−2 when p ≥ 2.
-510	28	pending			For 2 p−1 < n < 2 p , clean the first 2 p−1 nodes, hold their endpoint and reach the
-510	29	pending			remaining n − 2 p−1 with p − 1 pennies. The final checkpoints depend only on p, n
-510	30	pending			and the chain. They use at most p slots, and strictly fewer if n < 2 p − 1. Indeed the
-510	31	pending			clean case leaves one (zero for the empty chain), and the recursive case adds one to
-510	32	pending			the shorter chain’s count.
-510	33	pending			Here is how to clean a subtree for one mark. Clean its left child. Reach its right
-510	34	pending			child without marks, with one slot still free. Place the parent, lift the left child, then
-510	35	pending			undo the right-hand play while holding the parent. To justify this reversal, perform
-510	36	pending			the right-hand construction on paper a second time with the parent held in place of
-510	37	pending			the left child. Both lie outside that subtree, take one slot and give the same final
-510	38	pending			checkpoints inside it. Reversing this second play clears exactly the pennies left on
-510	39	pending			the right.
-511	1	pending			I.15 Reaching the root with the last penny   511
-511	2	pending			For a parent of height 4, the left subtree of height 3 cleans with six pennies.
-511	3	pending			On the right prepare the two left children along the right edge and its height-one
-511	4	pending			foot, then climb two chain nodes with two spare pennies. This leaves a slot free
-511	5	pending			in its allowance of five. For a parent of height j with 6 ≤ j ≤ 132, the clean tree
-511	6	pending			construction gives its left child j + 3 pennies. On the right prepare the left children
-511	7	pending			along the right edge down to a clean height-five foot. A left subtree of height i ≥ 5
-511	8	pending			gets i + 4 pennies and the foot gets eight, by the clean tree construction. There
-511	9	pending			are m = j − 6 ≤ 126 nodes above the foot. Its penny and the m left children leave
-511	10	pending			seven pennies for the chain out of j + 2. Since m < 127, there is a free slot at the
-511	11	pending			end. This proves the one-mark cleanup in each of the claimed rooms.
-511	12	pending			Finally follow the right edge of the height-h tree. At each level j = h, . . . , 7 clean
-511	13	pending			the left child with one mark, holding the previously cleaned children above it. Its
-511	14	pending			allowance is j + 2 pennies. At levels 6 and 5 the left children clean without marks
-511	15	pending			with eight and seven pennies, respectively. Clean the height-four foot for one mark
-511	16	pending			with six pennies. Exactly five pennies remain available above this board. Preparation
-511	17	pending			has used at most (h − 6) + 1 = h − 5 marks. The chain above the foot has length
-511	18	pending			h − 4. Up to height 35 the free climb suffices. For heights 36 through 51 first climb
-511	19	pending			16 chain nodes with five pennies and clear all 16 except their endpoint. Lift the
-511	20	pending			original height-four foot, paying at most one mark. The endpoint takes its place in
-511	21	pending			the count. There are again five free pennies, and every required left child of the
-511	22	pending			remaining chain is still held. The remaining h − 20 nodes number at most 31 and
-511	23	pending			can be climbed for free. Thus the extra mark suffices through height 51.
-511	24	pending			The same extra mark reaches height 66 if it releases a different penny. Let the
-511	25	pending			chain above the prepared height-four foot have length m = h − 4. For 32 ≤ m ≤ 62,
-511	26	pending			use its five spare pennies to reach chain position 30. The preceding checkpoint
-511	27	pending			count leaves a slot at 30 since 30 < 31. Place position 31, paying nothing since
-511	28	pending			both its working inputs are held. Now discard its left child, the sibling root that
-511	29	pending			was held to support this one placement. This costs at most one mark, and its
-511	30	pending			slot now holds position 31. Every move of the play to 30 involved only positions
-511	31	pending			1 through 30. Replay that same play backwards, with position 31 held in place
-511	32	pending			of its discarded left child. The number of free slots throughout the reversal is
-511	33	pending			unchanged, and every required lower predecessor is still available. Only position
-511	34	pending			31 of the chain remains. Five pennies are free again. Its remaining m − 31 ≤ 31
-511	35	pending			positions have all their original left inputs held, so the free climb finishes. The total
-511	36	pending			is h − 4 marks, including the h − 5 spent in preparation. The Coq construction is
-511	37	pending			ReleasedCheckpoint.construction.
-511	38	pending			Why one additional level eventually costs another mark. Cover the left half
-511	39	pending			with your hand while the right is being worked. The covered pennies still take room.
-512	1	pending			512   I Working out the strip, the tree and the registers
-512	2	pending			So if even one has to stay there, the right half has to get by with one fewer. To use
-512	3	pending			that simple count on a whole play, we need to know exactly where to start watching.
-512	4	pending			Use the binary address of each node, starting with 1 at the root. To read a child
-512	5	pending			subtree as a tree in its own right, remove the first direction after that initial 1. This
-512	6	pending			sends the child to 1, its two children to 2 and 3, and every further pair of children to
-512	7	pending			the corresponding pair. A leaf still has the free source as predecessor. Discard moves
-512	8	pending			outside the selected subtree. The remaining placements have at least as many free
-512	9	pending			slots as before, and a lift sees the same required children. If another branch keeps
-512	10	pending			a penny through the selected placements, the restricted play fits with one fewer
-512	11	pending			penny.
-512	12	pending			Immediately before a parent root is first placed both its children are held. Look
-512	13	pending			back to the last board on which either child subtree was empty. The empty side, R,
-512	14	pending			climbs from nothing to its root while the other side, L, stays occupied. The move
-512	15	pending			out of that last board changes only R, so L is already occupied there. Thus a lower
-512	16	pending			bound for reaching a tree of height h with h + 2 pennies carries over to height h + 1
-512	17	pending			with h + 3. In particular the certified height-five exclusion of zero marks holds at
-512	18	pending			every larger height.
-512	19	pending			Two consequences will be used. First, if an unmarked play with h + 3 pennies
-512	20	pending			left a height-h root alone, run it backward to the first lift of that root. Immediately
-512	21	pending			before the lift both child roots are down. Apply the last-empty argument while
-512	22	pending			retaining the parent as well as the other branch. One child of height h − 1 would
-512	23	pending			be reached without a mark in h + 1 pennies. This is impossible for h ≥ 6. Second,
-512	24	pending			a height-h tree with h + 2 pennies cannot reach its root unmarked from a single
-512	25	pending			nonroot penny, or from nothing, for h ≥ 6. Initially one of its child subtrees is empty.
-512	26	pending			Immediately before the root is placed both child roots are held, so the last-empty
-512	27	pending			argument again gives a zero-mark play from nothing at height h − 1 with h + 1
-512	28	pending			pennies.
-512	29	pending			Now let h ≥ 6 and let d be any lower bound at height h with h + 2 pennies. In a
-512	30	pending			height-(h + 1) play with h + 3 pennies, the branch R above spends at least d marks.
-512	31	pending			If the whole play used at most d, there would be no marked move anywhere in L.
-512	32	pending			During the climb there is a board on which R holds h + 2 pennies. Otherwise its
-512	33	pending			whole play fits with h + 1, contradicting the room lower bound for a height-h tree.
-512	34	pending			At this board L holds exactly one penny. If that penny is its root, the unmarked prefix
-512	35	pending			in L contradicts the first consequence. Otherwise the suffix must reach the root of
-512	36	pending			L from that one nonroot penny. During the suffix R remains occupied, so L has at
-512	37	pending			most h + 2 slots, contradicting the second consequence. Hence the height-(h + 1)
-512	38	pending			play needs at least d + 1. Starting from one mark at height six proves the all-height
-512	39	pending			floor. Combined with the constructions, this gives the exact minimum through 35
-512	40	pending			and the upper construction through 66.
-513	1	pending			I.15 Reaching the root with the last penny   513
-513	2	pending			Reaching the root with your last penny and reaching it with one penny still in
-513	3	pending			hand are different jobs. One level up, you’re going to need that spare penny to
-513	4	pending			place the parent. Write µ(h) for the fewest marks to reach the root in h + 2 pennies,
-513	5	pending			and µs (h) for the fewest when the last board has a free slot. Immediately before a
-513	6	pending			parent placement one penny is reserved for the parent and at least one is down on
-513	7	pending			the sibling side. Hence the selected right branch finishes with a free slot in its own
-513	8	pending			allowance. The lower bound just proved applies with d = µs (h). Conversely, clean
-513	9	pending			the left branch in h + 3 pennies for one mark, run a spare-slot optimum in the right
-513	10	pending			with the remaining h + 2 pennies, and place the parent. Thus µ(h + 1) = 1 + µs (h)
-513	11	pending			for 6 ≤ h ≤ 132. After any cheapest finish with all slots full, lifting a nonroot penny
-513	12	pending			frees one slot for at most one mark. Hence µ(h) ≤ µs (h) ≤ µ(h) + 1. The excess
-513	13	pending			µ(h) − (h − 5) increases by one at the next height exactly when every cheapest
-513	14	pending			finish needs all slots. It is zero at 35, at most one through 66, and at most two
-513	15	pending			through 133.
+510	10	retain	The title poses the last-penny question that the next-level placement will test.		I.15 Reaching the root with the last penny
+510	11	revise	The room needs to be fixed for a particular tree before comparing two finishes.	Start with height 35 in its 37 bare slots.	Keep the number of pennies fixed at the least room for this tree. Each time you lift a
+510	12	revise	The fee for a missing child was just demonstrated on the left root.	Use the opening to ask where the penny for a new parent comes from.	penny, look down. If a required child is missing, make a mark. The question is how
+510	13	revise	A first reach and a later root-held board with a free slot are different goals.	Allow continued play to obtain a spare.	few marks you can finish with when the root first gets a penny. At height 35 you can
+510	14	revise	The two-mark jump needs an explanation beyond repeating its heights.	Set up separate scores for ordinary and spare-slot finishes.	do it for 30 marks. Add one level and the price goes up to 32. Going from height 66
+510	15	revise	Work elsewhere competes for slots; we need to know whether every least-price finish is full.	Name the property whose extra cost will give the jump.	to 67 it jumps by two again. To see why, watch the pennies that have to stay down
+510	16	revise	A penny can occupy room throughout one job while another is in progress.	Use the child's retained answer and its parent's need for a workspace as the immediate example.	while you work somewhere else.
+510	17	revise	This is an upper construction for reaching an entire binary tree in bare room.	Build the spine play before collecting its height ranges.	With h + 2 pennies one can reach the root of the full binary tree of height h using
+510	18	revise	Thirty-five and 51 are ends of two different constructions.	Count the distances of 31 and 16 plus 31 above a height-four foot.	at most h − 5 marks for 6 ≤ h ≤ 35, and at most h − 4 for 36 ≤ h ≤ 51. A mark
+510	19	revise	The rule for a paid lift is already illustrated on a root with missing children.	Identify exactly which previously held input each of the two releases removes.	pays for lifting a penny when a required child is missing. A clean lift costs no mark.
+510	20	revise	The penny below the first square is a stationary support.	Give it the name foot and separate it from the p spares.	Trace one path up the tree. The penny under its first square is its foot. Along
+510	21	retain	The second inputs at forks must stay occupied all through a climb.		the way up, keep a penny on the other child at every fork. You can now play the
+510	22	retain	Having fixed side inputs lets each move be played by the strip rules.		strip game on that path because each sideways input is already there. First count
+510	23	retain	A count of spare pennies must exclude both the foot and every waiting sibling.		what the spare pennies can do on this chain. With p > 0 free pennies one can reach
+510	24	retain	The unmarked reach bound includes any earlier target, not just its wall.		any of its first 2 p − 1 nodes. For n ≤ 2 p−1 use the clean midpoint construction.
+510	25	revise	The endpoint-alone recipe must specify which split meets the claimed stock.	Split into two positive lengths differing by at most one.	It reaches the endpoint alone by splitting the chain in two, cleaning the first part,
+510	26	retain	The second part holds the midpoint and the reverse holds the endpoint.		cleaning the second while holding the midpoint, and reversing the first part. For
+510	27	retain	Distance one is needed before asking for two positive parts.		one node this is a placement. The two parts have length at most 2 p−2 when p ≥ 2.
+510	28	revise	The long case fixes a clean checkpoint at a power of two.	Keep it in place throughout the smaller-stock suffix.	For 2 p−1 < n < 2 p , clean the first 2 p−1 nodes, hold their endpoint and reach the
+510	29	revise	The remaining distance is measured above the checkpoint, so its final squares must be shifted.	Work the shifted locations explicitly at target 30.	remaining n − 2 p−1 with p − 1 pennies. The final checkpoints depend only on p, n
+510	30	revise	Fewer than p down is a stronger promise about the final board than mere reachability.	Prove the strict inequality for every target below the wall.	and the chain. They use at most p slots, and strictly fewer if n < 2 p − 1. Indeed the
+510	31	retain	The short clean case and the empty chain are the bases of the spare-slot induction.		clean case leaves one (zero for the empty chain), and the recursive case adds one to
+510	32	retain	One permanently occupied prefix penny accounts for the extra slot in the recursion.		the shorter chain’s count.
+510	33	revise	The one-mark method needs an unmarked left cleanup as well as an unmarked right reach.	Specify the two subjobs and the required spare before the new parent.	Here is how to clean a subtree for one mark. Clean its left child. Reach its right
+510	34	retain	The parent must go on before the left root comes off.		child without marks, with one slot still free. Place the parent, lift the left child, then
+510	35	retain	Only the outside held penny changes identity during the right-side reversal.		undo the right-hand play while holding the parent. To justify this reversal, perform
+510	36	revise	A reader can verify the replay directly by matching its slots and children.	Make that check explicit instead of requiring a complete second construction on paper.	the right-hand construction on paper a second time with the parent held in place of
+510	37	retain	Neither the parent nor the sibling root is a child of a right-hand move.		the left child. Both lie outside that subtree, take one slot and give the same final
+510	38	retain	The unchanged list of inner checkpoints is the starting board for the reverse segment.		checkpoints inside it. Reversing this second play clears exactly the pennies left on
+510	39	retain	Clearing the entire right side completes the one-mark cleanup while leaving the parent down.		the right.
+511	1	retain	The new running header carries the last-penny question above the short-foot case.		I.15 Reaching the root with the last penny   511
+511	2	retain	Height four uses a six-slot unmarked clean left subtree.		For a parent of height 4, the left subtree of height 3 cleans with six pennies.
+511	3	retain	On the right the stationary left roots and the height-one foot consume three places.		On the right prepare the two left children along the right edge and its height-one
+511	4	retain	Climbing two squares clean ends with one of the two spares in hand.		foot, then climb two chain nodes with two spare pennies. This leaves a slot free
+511	5	retain	The five-slot allowance is for the right subtree beside one permanent left penny.		in its allowance of five. For a parent of height j with 6 ≤ j ≤ 132, the clean tree
+511	6	retain	For heights six through 132 the parent permits h+3 on the left before it is held.		construction gives its left child j + 3 pennies. On the right prepare the left children
+511	7	revise	The next smaller left branches belong to the right subtree's own spine.	Name the available j+2 there and count the already prepared roots.	along the right edge down to a clean height-five foot. A left subtree of height i ≥ 5
+511	8	revise	For branch height five the exact clean count is eight; i+4 is loose there.	Give i+4 only for i at least six and give the base separately.	gets i + 4 pennies and the foot gets eight, by the clean tree construction. There
+511	9	retain	The bottom tree has j-6 hanging roots held during its eight-slot preparation.		are m = j − 6 ≤ 126 nodes above the foot. Its penny and the m left children leave
+511	10	retain	Seven climbers remain after paying for the bottom and all its left inputs.		seven pennies for the chain out of j + 2. Since m < 127, there is a free slot at the
+511	11	retain	The strict inequality to 127 returns the spare needed for the parent.		end. This proves the one-mark cleanup in each of the claimed rooms.
+511	12	retain	The walk is from a whole root down to a height-four foot.		Finally follow the right edge of the height-h tree. At each level j = h, . . . , 7 clean
+511	13	revise	A parent at level j leaves h-j earlier sibling roots occupied.	Give this count before the child's allowance.	the left child with one mark, holding the previously cleaned children above it. Its
+511	14	retain	The last two left children have separate free-clean prices.		allowance is j + 2 pennies. At levels 6 and 5 the left children clean without marks
+511	15	retain	Six slots for the foot include the one-mark height-four maneuver.		with eight and seven pennies, respectively. Clean the height-four foot for one mark
+511	16	retain	Five is the number actually free after all the support roots are retained.		with six pennies. Exactly five pennies remain available above this board. Preparation
+511	17	retain	Preparatory marks number one per tall left sibling plus one for the foot.		has used at most (h − 6) + 1 = h − 5 marks. The chain above the foot has length
+511	18	retain	The original free climb consumes at most 31 squares above a height-four foot.		h − 4. Up to height 35 the free climb suffices. For heights 36 through 51 first climb
+511	19	retain	The 16-node preparation needs a clean endpoint before releasing the old root.		16 chain nodes with five pennies and clear all 16 except their endpoint. Lift the
+511	20	retain	The old paid foot and the newly occupied endpoint use one working slot in succession.		original height-four foot, paying at most one mark. The endpoint takes its place in
+511	21	retain	Upper left inputs survive the lift of the old foot.		the count. There are again five free pennies, and every required left child of the
+511	22	revise	The remaining edge bound follows from h-4 minus sixteen.	Add the two attainable stretches before adding the four bottom levels.	remaining chain is still held. The remaining h − 20 nodes number at most 31 and
+511	23	revise	Free here counts marks; it need not count clock ticks.	Phrase the result in marks and squares.	can be climbed for free. Thus the extra mark suffices through height 51.
+511	24	retain	The next construction can spend the same extra mark on a different target.		The same extra mark reaches height 66 if it releases a different penny. Let the
+511	25	retain	The length interval 32 to 62 belongs to the upper path alone.		chain above the prepared height-four foot have length m = h − 4. For 32 ≤ m ≤ 62,
+511	26	revise	The board at 30 needs only four of the five available places.	Connect the named checkpoints 16,24,28,30 to the spare for 31.	use its five spare pennies to reach chain position 30. The preceding checkpoint
+511	27	retain	Both children of 31 are still present when it is placed.		count leaves a slot at 30 since 30 < 31. Place position 31, paying nothing since
+511	28	revise	The released left root provided one placement, not every earlier step.	Explain why moves on 1 through 30 never used that particular left root.	both its working inputs are held. Now discard its left child, the sibling root that
+511	29	retain	The slot exchange is essential to legality of the reversed prefix.		was held to support this one placement. This costs at most one mark, and its
+511	30	retain	Replaying to 30 backwards must not touch its new higher endpoint.		slot now holds position 31. Every move of the play to 30 involved only positions
+511	31	retain	Positions 1 through 30 use exactly the original child inputs on the return.		1 through 30. Replay that same play backwards, with position 31 held in place
+511	32	retain	Peak available room during the return matches the forward trip.		of its discarded left child. The number of free slots throughout the reversal is
+511	33	revise	Only 31 remains above the original foot; the external supports are still held.	Name both reference regions at the finish.	unchanged, and every required lower predecessor is still available. Only position
+511	34	retain	The five spare pennies now get the remaining at most 31 steps.		31 of the chain remains. Five pennies are free again. Its remaining m − 31 ≤ 31
+511	35	retain	The unaffected high siblings still support the final climb.		positions have all their original left inputs held, so the free climb finishes. The total
+511	36	revise	The h-4 total already includes the one mark on the newly released side.	End with the total reach and the total price.	is h − 4 marks, including the h − 5 spent in preparation. The Coq construction is
+511	37	revise	An implementation identifier adds no step to the standalone proof.	Keep the human proof on the page; the verification name remains in the proof map.	ReleasedCheckpoint.construction.
+511	38	revise	The next proof must cover plays that interleave the two branches.	Say what an arbitrary competing play is permitted to do.	Why one additional level eventually costs another mark. Cover the left half
+511	39	retain	Covering a half leaves its occupied slots unavailable to the other half.		with your hand while the right is being worked. The covered pennies still take room.
+512	1	retain	The continued appendix heading leads into the proof that applies to any play.		512   I Working out the strip, the tree and the registers
+512	2	retain	One permanently held penny limits room even when its moves are hidden.		So if even one has to stay there, the right half has to get by with one fewer. To use
+512	3	retain	The selected time interval must start with the watched subtree empty.		that simple count on a whole play, we need to know exactly where to start watching.
+512	4	revise	Binary addresses need the meanings of the two digits after the leading 1.	Use 0 for left and 1 for right with two actual node addresses.	Use the binary address of each node, starting with 1 at the root. To read a child
+512	5	retain	Suppressing the first direction makes a child the root of a new tree.		subtree as a tree in its own right, remove the first direction after that initial 1. This
+512	6	revise	The original mixes binary words and decimal node numbers while changing frames.	Show 11 and 110 becoming binary 1 and 10.	sends the child to 1, its two children to 2 and 3, and every further pair of children to
+512	7	retain	Deleting the prefix preserves all child relationships and permanent leaf inputs.		the corresponding pair. A leaf still has the free source as predecessor. Discard moves
+512	8	retain	The retained placements can use the original game with the outside moves deleted.		outside the selected subtree. The remaining placements have at least as many free
+512	9	retain	Which children are missing remains identical, so each retained lift's price agrees.		slots as before, and a lift sees the same required children. If another branch keeps
+512	10	retain	A smaller stock needs an occupancy bound over the boards at the retained moves.		a penny through the selected placements, the restricted play fits with one fewer
+512	11	retain	The count being used is one fewer place whenever the outside is occupied.		penny.
+512	12	revise	The new h now indexes a child rather than the parent.	Announce that change explicitly.	Immediately before a parent root is first placed both its children are held. Look
+512	13	revise	R names the side last empty, regardless of the geometric left or right side.	Define the labels by observed occupancy.	back to the last board on which either child subtree was empty. The empty side, R,
+512	14	retain	L remains occupied through R's first successful climb to the placement.		climbs from nothing to its root while the other side, L, stays occupied. The move
+512	15	retain	The very next move can populate only R, so L was occupied at the cut itself.		out of that last board changes only R, so L is already occupied there. Thus a lower
+512	16	retain	The child now uses h+2 in a whole room of h+3.		bound for reaching a tree of height h with h + 2 pennies carries over to height h + 1
+512	17	retain	Applying the restriction repeatedly carries the height-five exclusion upwards.		with h + 3. In particular the certified height-five exclusion of zero marks holds at
+512	18	retain	The conclusion is for an unmarked bare-room reach.		every larger height.
+512	19	retain	The clean-finish obstruction can be recovered by running a hypothetical play backward.		Two consequences will be used. First, if an unmarked play with h + 3 pennies
+512	20	retain	The root stays present until its first lift on the reversed trace.		left a height-h root alone, run it backward to the first lift of that root. Immediately
+512	21	retain	Both children have to be present immediately before that lift.		before the lift both child roots are down. Apply the last-empty argument while
+512	22	retain	The parent and other side each reserve a slot during the selected child climb.		retaining the parent as well as the other branch. One child of height h − 1 would
+512	23	retain	At h six or higher the resulting child height is at least five.		be reached without a mark in h + 1 pennies. This is impossible for h ≥ 6. Second,
+512	24	revise	The singleton-start obstruction is a different restriction from the clean one.	Explain which side must have begun empty and where to wind back.	a height-h tree with h + 2 pennies cannot reach its root unmarked from a single
+512	25	retain	A nonroot singleton belongs to at most one child subtree.		nonroot penny, or from nothing, for h ≥ 6. Initially one of its child subtrees is empty.
+512	26	retain	Both child roots are held before the parent is first placed.		Immediately before the root is placed both child roots are held, so the last-empty
+512	27	retain	The smaller tree would reach its target for zero marks in its excluded bare stock.		argument again gives a zero-mark play from nothing at height h − 1 with h + 1
+512	28	retain	The contradiction also holds on starting from an entirely empty board.		pennies.
+512	29	revise	The symbol d stands for a lower bound on the late side's cost.	Charge the early side directly while allowing all the late side's marks.	Now let h ≥ 6 and let d be any lower bound at height h with h + 2 pennies. In a
+512	30	retain	R's cost stands in addition to the cost in the other column.		height-(h + 1) play with h + 3 pennies, the branch R above spends at least d marks.
+512	31	revise	A mark in L must arise before its singleton root or after its nonroot singleton.	Exhibit the charged prefix or suffix rather than presuming a mark by count alone.	If the whole play used at most d, there would be no marked move anywhere in L.
+512	32	retain	The necessary peak in R comes from the unlimited-mark room floor.		During the climb there is a board on which R holds h + 2 pennies. Otherwise its
+512	33	retain	Using only h+1 would contradict that floor for height h.		whole play fits with h + 1, contradicting the room lower bound for a height-h tree.
+512	34	retain	When L holds one penny at its root, the earlier L history finished clean.		At this board L holds exactly one penny. If that penny is its root, the unmarked prefix
+512	35	retain	Otherwise L must acquire its root after the singleton, with an outside slot reserved.		in L contradicts the first consequence. Otherwise the suffix must reach the root of
+512	36	retain	R remaining occupied is what makes the singleton-start exclusion applicable.		L from that one nonroot penny. During the suffix R remains occupied, so L has at
+512	37	retain	Each extra height above six therefore adds at least one separate mark.		most h + 2 slots, contradicting the second consequence. Hence the height-(h + 1)
+512	38	revise	The general lower bound needs its height convention restored at the conclusion.	State h-5 for the height of the tree being priced.	play needs at least d + 1. Starting from one mark at height six proves the all-height
+512	39	retain	Equality through 35 follows from the earlier matching construction.		floor. Combined with the constructions, this gives the exact minimum through 35
+512	40	retain	The construction alone gives an upper result through 66; necessity comes later.		and the upper construction through 66.
+513	1	retain	The last-penny header remains above the two minima.		I.15 Reaching the root with the last penny   513
+513	2	revise	Holding the root with a spare may take work after its first arrival.	Let the reader continue playing until both final conditions hold.	Reaching the root with your last penny and reaching it with one penny still in
+513	3	retain	The higher parent must use its spare immediately before placement.		hand are different jobs. One level up, you’re going to need that spare penny to
+513	4	retain	The first minimum measures the marked lifts needed for a bare-room reach.		place the parent. Write µ(h) for the fewest marks to reach the root in h + 2 pennies,
+513	5	retain	The second score requires both the root and an empty slot on the same board.		and µs (h) for the fewest when the last board has a free slot. Immediately before a
+513	6	retain	Count just before the parent placement while the sibling is still down.		parent placement one penny is reserved for the parent and at least one is down on
+513	7	revise	The right subtree then holds at most h+1 of its h+2 possible pennies.	Do this subtraction explicitly.	the sibling side. Hence the selected right branch finishes with a free slot in its own
+513	8	revise	Applying the early-branch bill to the spare-slot score needs the charged move in L itself.	Combine the two branch conclusions directly.	allowance. The lower bound just proved applies with d = µs (h). Conversely, clean
+513	9	retain	The upper bound starts by finishing the left child clean for exactly one mark.		the left branch in h + 3 pennies for one mark, run a spare-slot optimum in the right
+513	10	retain	The right child can then run its cheapest spare-slot play beside the left root.		with the remaining h + 2 pennies, and place the parent. Thus µ(h + 1) = 1 + µs (h)
+513	11	retain	The identity holds only over the range with the matching cleanup construction.		for 6 ≤ h ≤ 132. After any cheapest finish with all slots full, lifting a nonroot penny
+513	12	retain	Removing a nonroot penny from a full board can cost at most one mark.		frees one slot for at most one mark. Hence µ(h) ≤ µs (h) ≤ µ(h) + 1. The excess
+513	13	retain	The extra price of the spare is either zero or one whole mark.		µ(h) − (h − 5) increases by one at the next height exactly when every cheapest
+513	14	revise	The word every in the full-finish criterion is essential.	Ask whether any optimal finish can have a spare, and test why one full example is insufficient.	finish needs all slots. It is zero at 35, at most one through 66, and at most two
+513	15	revise	The successive upper ranges refer to excess above h-5.	Give the two upper bounds before explaining what exclusions still need proof.	through 133.
 513	16	pending			Why the first extra mark is forced at height 36. Why does the extra mark wait
 513	17	pending			until 36? On the way up, a sibling root held off to one side supplies one of the two
 513	18	pending			children needed for each placement. Cover all those siblings. What’s visible is a
