@@ -17450,216 +17450,216 @@ page	line	decision	reading	revision	original
 516	19	retain	Keeping 31 illustrates the occupied case.		after the release. The new height-66 construction realizes this condition by keeping
 516	20	revise	A code identifier at the mathematical payoff interrupts the board picture.	Explain in the text that both an occupied and a bare parent are frozen.	position 31 held. The theorem ReleasedSide.frozen_parent also covers a parent
 516	21	retain	The other case is a permanently bare parent once the last mark is gone.		that was absent when the sibling became empty.
-516	22	pending			Why the second extra mark is forced at height 67. Follow the last mark. After it
-516	23	pending			is spent, every remaining lift needs its children on the board. A penny whose child
-516	24	pending			can never be put back is stuck there for the rest of the play. We’ll find such a penny
-516	25	pending			above the foot and count what room is left to climb.
-516	26	pending			Suppose a height-67 play in 69 slots reached its root for 63 marks (H − 4). Apply
-516	27	pending			the cuts just proved until the first sibling L that subsequently empties. Such a cut
-516	28	pending			must occur, by the 47-position certificate. We are now playing on a height-j tree
-516	29	pending			with a chain above it, in j + 2 slots, with at most j − 4 marks, for some 6 ≤ j ≤ 35.
-516	30	pending			Write R for the side empty at the last-empty cut and put h = j − 1. Positions on
-516	31	pending			the chain, including positions exposed by later cuts, are numbered upwards from
-516	32	pending			the height-five foot. In this numbering the height-j parent is position j − 5 and the
-516	33	pending			target is position 62.
-516	34	pending			Take the first board t after the first parent placement on which either child subtree
-516	35	pending			is empty. The prefix through the parent already costs at least j − 5. The side first
-516	36	pending			emptied has spent a mark since that placement: otherwise its moves on this segment
-516	37	pending			reverse from empty to a board holding its height-h root in h + 2 slots. The other side
-516	38	pending			occupied a slot at every board of the segment. This accounts for the last available
-516	39	pending			mark. From t on the parent is fixed by the previous lemma. If it is held, take it as
-516	40	pending			an anchor. If it is absent, some upper chain position must be held at t, since the
-517	1	pending			I.15 Reaching the root with the last penny   517
-517	2	pending			target is above the parent and no first upper placement could start from nothing.
-517	3	pending			The lowest such position is fixed. Its predecessor and all positions between it and
-517	4	pending			the absent parent stay empty, and its removal would cost a mark. In either case one
-517	5	pending			fixed anchor is present from t to the end.
-517	6	pending			The other child can never empty. Its segment starting at the parent placement is
-517	7	pending			entirely unmarked. Until t a penny in the first child reserves one slot, and thereafter
-517	8	pending			the anchor reserves one. If the other child emptied, reversing its own segment
-517	9	pending			would again reach a height-h root unmarked in h + 2 slots. Since L does empty by
-517	10	pending			its selection, L was the first side emptied and the last mark was spent in L.
-517	11	pending			Project onto R from its last-empty cut to the very end. L reserves a slot up to t, the
-517	12	pending			anchor reserves it after t, and R starts empty. For h ≥ 6 the earlier peak argument
-517	13	pending			charges L once before the first parent placement as well as once afterwards. This
-517	14	pending			leaves at most j − 6 = h − 5 marks on R. For h = 5 the final mark on L alone leaves
-517	15	pending			at most one. Thus R is a play at its own minimum floor and in its own minimum
-517	16	pending			room. It has already reached its root before t. The ordinary floor cuts within R
-517	17	pending			identify h − 5 = j − 6 disjoint sibling subtrees which each stay occupied through
-517	18	pending			the end. All their cuts occur before the first root of R, working successively down to
-517	19	pending			the height-five foot. The restricted foot play fits in seven slots, spends at most one
-517	20	pending			mark, and reaches its root before t.
-517	21	pending			Two finite facts finish the count. First, in the prefix through t, project out L but
-517	22	pending			keep the upper chain. At the move making L empty the retained board does not
-517	23	pending			change. The prefix therefore fits with one fewer slot and the same floor budget just
-517	24	pending			proved for R: any upper chain moves followed the first parent placement and the
-517	25	pending			only remaining mark was in L. Apply the ordinary floor cuts to this prefix. The first
-517	26	pending			certificate excludes position 31, so the anchor has index at most 30 and all positions
-517	27	pending			beyond 30 are empty at t.
-517	28	pending			Second, the height-five foot retains at least two pennies on every board after its
-517	29	pending			first root placement. To check this, use the full 21-cell triangle with seven slots and
-517	30	pending			one mark. Add a flag in bit 21, initially zero, set it whenever the root is present on
-517	31	pending			a successor, and retain it thereafter. The flag occupies no slot. The certificate has
-517	32	pending			97,675 rows with label zero and 37,724 with label one. Check closure under every
-517	33	pending			toggle as above and check that every flagged row has at least two occupied cells.
-517	34	pending			Tree folding preserves the root flag since the root is its cell’s only representative.
-517	35	pending			This proves the claim for the actual foot. In this count the flag is part of the board
-517	36	pending			key, so two otherwise identical boards with different flags are both kept.
-517	37	pending			From t on, the j − 6 occupied siblings, two foot pennies and the fixed anchor
-517	38	pending			occupy distinct slots outside positions 31 and above. At most ( j + 2) − ( j − 6) − 2 −
-517	39	pending			1 = 5 slots remain for those positions. Project the suffix onto them, allow position
-517	40	pending			30 as a permanent source, and ignore all other moves. This gives an unmarked
-517	41	pending			five-penny strip play from empty. Its last possible square is 25 − 1 = 31, so the
-518	1	pending			518   I Working out the strip, the tree and the registers
-518	2	pending			original play can reach at most position 30 + 31 = 61. This contradicts the target 62.
-518	3	pending			Hence µ(67) ≥ 64. The all-height increment carries the lower bound µ(h) ≥ h − 3
-518	4	pending			to every h ≥ 67. The three-mark foot construction below attains it through height
-518	5	pending			133. Together the exact minima are
-518	6	pending			
-518	7	pending			
-518	8	pending			
-518	9	pending			  0      1 ≤ h ≤ 4,
-518	10	pending			
-518	11	pending			1        h = 5,
-518	12	pending			
-518	13	pending			
-518	14	pending			
-518	15	pending			µ(h) = h − 5 6 ≤ h ≤ 35,
-518	16	pending			
-518	17	pending			h − 4 36 ≤ h ≤ 66,
-518	18	pending			
-518	19	pending			
-518	20	pending			
-518	21	pending			
-518	22	pending			
-518	23	pending			
-518	24	pending			h − 3 67 ≤ h ≤ 133.
-518	25	pending			
-518	26	pending			Here is a play for the height-six foot used for the h − 3 ceiling. First clean its left
-518	27	pending			child with the unmarked height-five construction and eight pennies. Number the
-518	28	pending			right subtree locally from 1, with children 2v, 2v + 1. Starting with its board empty,
-518	29	pending			toggle the following vertices in order. Each number tells you where to put a penny
-518	30	pending			down if the spot is bare, or where to take one back if the spot is covered. Try just
-518	31	pending			eight ticks. The first four cover leaves 32, 34, 33 and 35. Now both children of 16
-518	32	pending			are covered (32 and 33), so tick five covers 16. The other two leaves let tick six
-518	33	pending			cover 17. The pennies on 16 and 17 let tick seven cover their parent, 8. Why does
-518	34	pending			16 turn up again at tick eight? Its children are still there. You can take the penny on
-518	35	pending			16 back for free, and the penny on 8 stays put. Read the rest of the list with that
-518	36	pending			same rule, charging a mark for a removal when the children it needs are missing.
-518	37	pending			32 34 33 35 16 17 8 16 36 32 38 33 37 34 35 39 18 36 37 19
-518	38	pending			9 38 4 9 38 19 40 38 36 39 37 18 32 36 37 33 16 8 42 16
-518	39	pending			41 32 34 33 35 17 34 35 43 20 21 40 10 21 44 42 46 43 40 20
-518	40	pending			45 40 41 47 22 44 45 23 11 46 5 47 2 5 11 44 45 22 40 44
-518	41	pending			41 45 20 40 46 41 47 23 42 46 47 43 21 10 32 21 34 42 40 43
-518	42	pending			41 20 33 40 41 35 16 32 33 17 8 17 36 34 37 35 18 36 32 37
-518	43	pending			33 16 38 32 33 39 19 38 9 4 32 9 38 19 34 38 36 39 37 18
-518	44	pending			33 36 37 35 16 32 17 8 48 17 50 34 49 35 32 16 32 33 51 24
-518	45	pending			25 48 12 25 52 50 54 51 48 24 53 48 49 55 26 52 53 27 13 54
-518	46	pending			6 13 54 27 48 54 49 55 24 48 52 49 53 26 50 52 53 51 25 12
-518	47	pending			56 25 58 50 48 51 49 24 57 48 49 59 28 56 57 29 14 29 60 58
-518	48	pending			61 59 30 60 56 61 57 28 62 56 57 63 31 62 15 63 7 15 3 30
-518	49	pending			1 3
-518	50	pending			The right root is now held and at most six pennies are on the right. Place the
-518	51	pending			height-six root and lift the left child. Finish the right subtree by toggling these
-518	52	pending			vertices.
-518	53	pending			3 1 2 3 60 61 30 60 15 7 56 15 60 30 58 60 62 61 63 31
-518	54	pending			57 62 63 59 28 56 29 14 48 29 52 58 50 59 56 28 54 56 57 49
-519	1	pending			I.16 Turn the tree around   519
-519	2	pending			24 48 53 49 26 52 51 53 25 50 55 51 27 54 12 55 13 6 12 48
-519	3	pending			13 52 49 24 54 48 50 49 51 25 53 50 51 55 26 52 53 27 54 55
-519	4	pending			For a direct check, start with an empty set and toggle each listed vertex. Before
-519	5	pending			a placement below 32 both its children must be in the set. A lift below 32 costs
-519	6	pending			one if either child is missing. The first list spends one mark and the second spends
-519	7	pending			one. The intervening lift of the left child is the third. Including the left construction,
-519	8	pending			the full play takes 923 moves, never exceeds eight pennies and ends with only the
-519	9	pending			height-six root. At height h, clean the left sibling at each level down to this foot for
-519	10	pending			h − 6 marks. With these h − 6 siblings and the foot held, seven pennies remain. The
-519	11	pending			last h − 6 ≤ 127 chain nodes can all be reached without another mark. This proves
-519	12	pending			the ceiling through height 133.
-519	13	pending			Time is where the marks go. With marks to burn, a tree or a table is done in its
-519	14	pending			least room and at the fastest pace both at once: h + 2 pennies and two ticks a node.
-519	15	pending			It’s the natural order from a moment ago, with one rule added: lift a penny nobody
-519	16	pending			needs any more only when the board is full and the next node is due. Then every
-519	17	pending			node goes on exactly once. The first S go on without a lift and each of the rest takes
-519	18	pending			one lift, which is N ticks and N − S more: 2N − S, the floor. The strip was the same,
-519	19	pending			two pennies and two ticks a square. Take the marks away and the pace goes. Here
-519	20	pending			is the tree of height five, sixty-three nodes. I had a computer try every game on it,
-519	21	pending			and these are the fewest ticks that reach the root for each number of pennies and
-519	22	pending			marks, then the floor of 2N − S and the fewest marks that reach it.
-519	23	pending			pennies   no marks    one    two   three   the floor   marks to reach it
-519	24	pending			7             can’t   241    183    167         119                  13
-519	25	pending			8              190    168    156    144         118                   9
-519	26	pending			9              161    147    135    123         117                   5
-519	27	pending			With seven pennies one mark is the difference between can’t and can. After that
-519	28	pending			a mark buys ticks, fifty-eight for the second, sixteen for the third and never more
-519	29	pending			again, until thirteen bring the tree to the floor. A spare penny does the same work as
-519	30	pending			several marks: nine pennies and one mark beat eight pennies and two. The triangle
-519	31	pending			of height five has twenty-one cells in place of sixty-three nodes, and is cheaper all
-519	32	pending			round, as the fold says it has to be: with seven pennies it can’t be done without a
-519	33	pending			mark either, one mark does it in 41 ticks, and three marks bring it to its floor of 35.
-519	34	pending			I.16 Turn the tree around
-519	35	pending			Put a penny on the left leaf and leave the right leaf empty. Turn the drawing over. If
-519	36	pending			you can make a move on the first drawing, make the mirror move on the second.
-519	37	pending			You pay the same mark and the same tick. You can do this to just one fork deep
-519	38	pending			inside the tree too. That’s why a table of fastest plays can keep one drawing for
-519	39	pending			both.
-520	1	pending			520   I Working out the strip, the tree and the registers
-520	2	pending			Number the root 1 and the two children of v by 2v and 2v + 1. Try finding 5. Go
-520	3	pending			from 1 to its left child 2, then to 2’s right child 5. Write 1 for the root, then a 0 for a
-520	4	pending			left turn and a 1 for a right turn. That gives 101. Read it in twos: one four, no twos,
-520	5	pending			one unit, which is five. Mirror just the fork at 2. The last turn changes to left, and
-520	6	pending			100 names 4. This works at any depth because doubling a number appends a zero
-520	7	pending			in this notation and adding one switches that last zero to one. The bits after the
-520	8	pending			leading one in an address describe a path from the root. Swapping the children of a
-520	9	pending			node r flips the first direction taken below r and keeps the remaining directions. All
-520	10	pending			other addresses stay fixed. Performing the same swap twice restores each address.
-520	11	pending			It fixes the root, preserves depth and sends each pair of child addresses to the pair
-520	12	pending			belonging to the new parent. In particular it preserves the predecessors needed for
-520	13	pending			a placement or a clean lift, including the free input of a leaf.
-520	14	pending			Apply the swap to every held address and to the address named by each move.
-520	15	pending			The board retains its size. A free slot before a placement remains free, all required
-520	16	pending			predecessors are present exactly when their images are present, and a missing
-520	17	pending			predecessor for a marked lift remains missing. Induction over a play therefore
-520	18	pending			carries it to a play of exactly the same length and mark cost. Its inverse is the
-520	19	pending			same swap. The root goal and the goal of leaving just the root are preserved in
-520	20	pending			both directions. Composing swaps gives this result for every board obtained by a
-520	21	pending			sequence of them. Thus a distance certificate may store one board per such class,
-520	22	pending			provided it still covers every legal successor of the representative. The book check
-520	23	pending			verifies each internal swap on the numbered graphs of heights five and six, the
-520	24	pending			instances required for rows T22 and T27.
-520	25	pending			At height three the fastest pace has two further exact budgets. With zero marks
-520	26	pending			the least room at that pace is six. In least room (five pennies), the least number
-520	27	pending			of marks at that pace is one. Here is a finite lower-bound calculation with all its
-520	28	pending			rules. Write a board as a subset of {1, . . . , 15}. From a board of size at most five,
-520	29	pending			toggle node v when v ≥ 8 or both 2v and 2v + 1 are present, keeping the result
-520	30	pending			only when its size is at most five. These are exactly the placements and unmarked
-520	31	pending			lifts. Put L0 = {∅}. Obtain L j+1 by taking all these neighbors of L j and subtracting
-520	32	pending			L0 ∪ · · · ∪ L j . Induction on j shows that L j contains exactly the boards first reached
-520	33	pending			at tick j. In order from zero to 29 the numbers of new boards are
-520	34	pending			1, 8, 28, 60, 102, 168, 144, 244, 116, 240,
-520	35	pending			114, 234, 96, 192, 92, 258, 84, 222, 104, 180,
-520	36	pending			52, 178, 68, 64, 4, 4, 8, 50, 10, 22.
-520	37	pending			Counting only boards containing node 1 gives zero in each of the first 29 layers and
-520	38	pending			two in the last. This calculation also has a local certificate. Label each board by its
-520	39	pending			unmarked distance to any root board, clipped at 29, using 29 for an unreachable
-520	40	pending			goal. The stored labels are zero with the root held and 29 at the empty board.
-521	1	pending			I.17 Exact times for the height-five tree   521
-521	2	pending			Checking that every permitted toggle decreases the label by at most one proves the
-521	3	pending			29-tick bound by summation along a play.
-521	4	pending			For 15 nodes the fastest pace with S pennies is 30 − S. Height three already
-521	5	pending			needs five pennies simply to reach the root, even with marks to spend. At one
-521	6	pending			fork the two children and their parent take three slots. Each higher fork requires
-521	7	pending			another, by the last-empty-half argument above. With five, the pace demands 25
-521	8	pending			ticks, which the 29-tick lower bound excludes without marks. For the two upper
-521	9	pending			bounds the following lists give the node toggled at each tick. Read each lift lacking
-521	10	pending			a predecessor as one mark.
-521	11	pending			S   successive toggles
-521	12	pending			5   8, 10, 9, 11, 4, 8, 5, 9, 2, 5, 12, 10, 14,
-521	13	pending			11, 13, 4, 6, 12, 15, 13, 7, 14, 3, 15, 1
-521	14	pending			6   8, 12, 10, 13, 9, 6, 12, 11, 13, 4, 8, 5, 9,
-521	15	pending			2, 5, 14, 10, 15, 11, 7, 14, 3, 15, 1
-521	16	pending			The first sequence uses one mark and reaches the root in 25 ticks. The second uses
-521	17	pending			none and takes 24. Together with the exclusions these attain both minima.
+516	22	retain	Following the last paid move is a good way to start this proof.		Why the second extra mark is forced at height 67. Follow the last mark. After it
+516	23	retain	After that move a nonleaf lift needs all its supports again.		is spent, every remaining lift needs its children on the board. A penny whose child
+516	24	retain	A missing permanently unreachable support traps its parent penny.		can never be put back is stuck there for the rest of the play. We’ll find such a penny
+516	25	retain	The trapped penny is relevant because it occupies climbing room.		above the foot and count what room is left to climb.
+516	26	revise	The hypothetical cheap play should finish at its first success.	Stop it at the first placement of the height-67 root before reasoning about an earlier board.	Suppose a height-67 play in 69 slots reached its root for 63 marks (H − 4). Apply
+516	27	retain	Pick the first cut at which the omitted sibling eventually empties.		the cuts just proved until the first sibling L that subsequently empties. Such a cut
+516	28	retain	The previous shorter-board exclusion guarantees such a cut exists.		must occur, by the 47-position certificate. We are now playing on a height-j tree
+516	29	retain	The cut supplies the smaller height, room and mark allowance together.		with a chain above it, in j + 2 slots, with at most j − 4 marks, for some 6 ≤ j ≤ 35.
+516	30	retain	Name R by its empty starting side and h as the child height.		Write R for the side empty at the last-empty cut and put h = j − 1. Positions on
+516	31	revise	The index origin matters when later tree levels are exposed as strip positions.	Count height above the five-high foot.	the chain, including positions exposed by later cuts, are numbered upwards from
+516	32	retain	The current parent and target use the same position numbering.		the height-five foot. In this numbering the height-j parent is position j − 5 and the
+516	33	revise	The target 62 comes directly from 67 minus five.	Supply that subtraction at the first use of 62.	target is position 62.
+516	34	revise	The first side to empty need not yet be known to be L.	Explicitly warn against identifying it before the proof.	Take the first board t after the first parent placement on which either child subtree
+516	35	retain	The prefix already needs the floor just to reach its parent.		is empty. The prefix through the parent already costs at least j − 5. The side first
+516	36	retain	The mark belongs inside the first-emptying side itself.		emptied has spent a mark since that placement: otherwise its moves on this segment
+516	37	retain	Reversing the side's own free moves would recreate its forbidden reach in reduced room.		reverse from empty to a board holding its height-h root in h + 2 slots. The other side
+516	38	retain	The opposite side takes the missing slot up to and including the emptying move.		occupied a slot at every board of the segment. This accounts for the last available
+516	39	retain	Once all marks are spent, the previous frozen-parent argument applies.		mark. From t on the parent is fixed by the previous lemma. If it is held, take it as
+516	40	retain	If the parent is absent the anchor must instead be located above it.		an anchor. If it is absent, some upper chain position must be held at t, since the
+517	1	retain	Running heading marks the continuation of the anchor case.		I.15 Reaching the root with the last penny   517
+517	2	retain	With permanently bare parent an entirely empty upper strip could never get started.		target is above the parent and no first upper placement could start from nothing.
+517	3	retain	Choosing the lowest occupied square ensures the gap below it is empty now.		The lowest such position is fixed. Its predecessor and all positions between it and
+517	4	revise	An induction up that gap keeps the anchor's support forever bare.	Begin the argument at the square immediately above the permanently absent parent.	the absent parent stay empty, and its removal would cost a mark. In either case one
+517	5	retain	Either case yields a particular penny that stays throughout the remaining play.		fixed anchor is present from t to the end.
+517	6	retain	The other child has spent no marks since the parent first went down.		The other child can never empty. Its segment starting at the parent placement is
+517	7	retain	The occupant that limits its room changes at t, but the reduced allowance does not.		entirely unmarked. Until t a penny in the first child reserves one slot, and thereafter
+517	8	retain	Even a later empty finish would yield an unmarked play backwards.		the anchor reserves one. If the other child emptied, reversing its own segment
+517	9	retain	The contradiction holds for this same other child at every later time.		would again reach a height-h root unmarked in h + 2 slots. Since L does empty by
+517	10	retain	Only at this point may the side that emptied be identified as L.		its selection, L was the first side emptied and the last mark was spent in L.
+517	11	retain	R starts empty with a slot outside it throughout the projection.		Project onto R from its last-empty cut to the very end. L reserves a slot up to t, the
+517	12	retain	L pays independently both before the parent and on the final release at h at least six.		anchor reserves it after t, and R starts empty. For h ≥ 6 the earlier peak argument
+517	13	retain	Subtracting the two payments from the whole budget bounds the spending in R.		charges L once before the first parent placement as well as once afterwards. This
+517	14	retain	For child height five the earlier charge to L was never proved or needed.		leaves at most j − 6 = h − 5 marks on R. For h = 5 the final mark on L alone leaves
+517	15	retain	The residual one-mark height-five case matches the floor at the foot.		at most one. Thus R is a play at its own minimum floor and in its own minimum
+517	16	retain	The ordinary cuts require R to have reached its own root at floor price by t.		room. It has already reached its root before t. The ordinary floor cuts within R
+517	17	retain	The cut-out siblings are distinct, so their room charges can be added.		identify h − 5 = j − 6 disjoint sibling subtrees which each stay occupied through
+517	18	retain	These cuts go back before R's first root visit, which is already before the release.		the end. All their cuts occur before the first root of R, working successively down to
+517	19	retain	The height-five foot has the stock and mark cap used by the finite table.		the height-five foot. The restricted foot play fits in seven slots, spends at most one
+517	20	retain	The foot has already visited the root when the final room count begins.		mark, and reaches its root before t.
+517	21	revise	Two different projections need separate questions to make them legible.	Separate where the anchor lies from how much room the foot still occupies.	Two finite facts finish the count. First, in the prefix through t, project out L but
+517	22	retain	The final lift in the omitted side leaves the visible board unchanged.		keep the upper chain. At the move making L empty the retained board does not
+517	23	retain	That last step therefore cannot have used an extra visible slot.		change. The prefix therefore fits with one fewer slot and the same floor budget just
+517	24	retain	Keeping the upper strip doesn't add a charged move to the bound on R.		proved for R: any upper chain moves followed the first parent placement and the
+517	25	retain	Every charge after first placement is the one in L.		only remaining mark was in L. Apply the ordinary floor cuts to this prefix. The first
+517	26	retain	The earlier first-table certificate rules out ever reaching 31 with this allowance.		certificate excludes position 31, so the anchor has index at most 30 and all positions
+517	27	retain	If 31 was never reached, nothing farther up can be present at t.		beyond 30 are empty at t.
+517	28	retain	The residue bound concerns every board after first arrival, even when the root is later bare.		Second, the height-five foot retains at least two pennies on every board after its
+517	29	retain	Use all 21 numbered cells again and leave the strip off this check.		first root placement. To check this, use the full 21-cell triangle with seven slots and
+517	30	revise	The binary flag needs a concrete meaning independent of the pennies.	Put a permanent check on the scoresheet at the first occupation of circle 0.	one mark. Add a flag in bit 21, initially zero, set it whenever the root is present on
+517	31	retain	The extra bit remembers a past visit without spending any of the seven slots.		a successor, and retain it thereafter. The flag occupies no slot. The certificate has
+517	32	retain	Counts by price refer to boards together with their visit flags.		97,675 rows with label zero and 37,724 with label one. Check closure under every
+517	33	retain	Check the two-cell condition on flagged rows only, in addition to closure.		toggle as above and check that every flagged row has at least two occupied cells.
+517	34	retain	No nonroot place can set the flag through folding.		Tree folding preserves the root flag since the root is its cell’s only representative.
+517	35	revise	Two distinct occupied cells require two distinct actual pennies.	State this direction explicitly to transfer the residue lower bound.	This proves the claim for the actual foot. In this count the flag is part of the board
+517	36	retain	Identical penny patterns with distinct histories must remain separate entries.		key, so two otherwise identical boards with different flags are both kept.
+517	37	retain	The three permanently occupied groups must be disjoint to subtract their sizes.		From t on, the j − 6 occupied siblings, two foot pennies and the fixed anchor
+517	38	revise	Inline arithmetic splits over a page turn and hides what each deduction buys.	Put the four terms together with their board meanings under the numbers.	occupy distinct slots outside positions 31 and above. At most ( j + 2) − ( j − 6) − 2 −
+517	39	retain	Five slots are all that remain for the climb starting at position 31.		1 = 5 slots remain for those positions. Project the suffix onto them, allow position
+517	40	retain	Giving 30 as a free source only makes the remaining problem easier.		30 as a permanent source, and ignore all other moves. This gives an unmarked
+517	41	retain	The free reach from the empty upper strip is 31 relative to that source.		five-penny strip play from empty. Its last possible square is 25 − 1 = 31, so the
+518	1	retain	Running chapter heading returns for the finish of the missing-square argument.		518   I Working out the strip, the tree and the registers
+518	2	retain	From 30 a further 31 squares stop at 61, one short of the required 62.		original play can reach at most position 30 + 31 = 61. This contradicts the target 62.
+518	3	retain	Sixty-three marks fail at height 67 and every higher height costs at least one more.		Hence µ(67) ≥ 64. The all-height increment carries the lower bound µ(h) ≥ h − 3
+518	4	retain	The all-height lower bound needs a matching construction only within the stated range.		to every h ≥ 67. The three-mark foot construction below attains it through height
+518	5	revise	The display is about reaching in bare room and stops at 133.	Give the table an explicit task and stock above its headings.	133. Together the exact minima are
+518	6	revise	Top of the tall cases brace groups five height ranges.	Use labeled height and price columns to give the group an explicit meaning.	
+518	7	revise	Upper extension of the printed brace carries no new numerical case.	Let the table header govern the first height interval.	
+518	8	revise	Second brace extension introduces no restriction on the zero-price row.	Place the first price directly across from its height range.	
+518	9	retain	The zero applies to positive heights one through four.		  0      1 ≤ h ≤ 4,
+518	10	revise	The gap in the brace separates zero marks from the singleton height-five case.	Place the two ranges on consecutive rows.	
+518	11	retain	At height five exactly one mark suffices and is necessary.		1        h = 5,
+518	12	revise	The next brace segment shares the same minimum function.	Keep the reach-in-bare-room condition above every row.	
+518	13	revise	This brace continuation does not introduce a new case below height five.	Use row alignment to connect the next formula with its interval.	
+518	14	revise	The interior brace segment holds space before the h minus five formula.	Start that range visibly at six.	
+518	15	retain	Six through 35 inclusive use h minus five and include the one-mark height-six base.		µ(h) = h − 5 6 ≤ h ≤ 35,
+518	16	revise	The vertical piece joins the first and second formula intervals.	Make the change after 35 visible as two successive table rows.	
+518	17	retain	Thirty-six through 66 inclusive use h minus four.		h − 4 36 ≤ h ≤ 66,
+518	18	revise	Part of the drawn brace spans the change after 66.	Put the last range immediately beneath the preceding range.	
+518	19	revise	There is no additional domain between the last two printed formula rows.	Give the final row the explicit lower endpoint of 67.	
+518	20	revise	A further brace fragment carries no new mark value.	Place the last price in the same aligned price column as h minus four.	
+518	21	revise	Another extracted piece of the same grouping stroke has no numerical meaning.	Use the single table heading for the common stock instead of repeating the condition.	
+518	22	revise	The continued left edge is decorative support for the cases layout.	Keep the ordering of all five ranges when replacing the brace.	
+518	23	revise	The last brace continuation belongs to the final case.	Keep 133 as the inclusive end of that row.	
+518	24	retain	The top tested interval uses h minus three through height 133.		h − 3 67 ≤ h ≤ 133.
+518	25	revise	The brace closes the domain without claiming exactness above 133.	End the table at 133 and return to the construction below.	
+518	26	revise	The ceiling needs an actual eight-slot clean finish for the six-high foot.	Give the foot's task and stock together before introducing either subtree.	Here is a play for the height-six foot used for the h − 3 ceiling. First clean its left
+518	27	revise	The left child has its own unmarked construction.	Count its 599 moves and its one remaining root before starting the numbered list.	child with the unmarked height-five construction and eight pennies. Number the
+518	28	retain	The right side's root is locally numbered 1 though the left root is already occupied.		right subtree locally from 1, with children 2v, 2v + 1. Starting with its board empty,
+518	29	retain	The meaning of a toggle depends on the current board, which persists from line to line.		toggle the following vertices in order. Each number tells you where to put a penny
+518	30	retain	The invitation to try the first eight moves is an accessible entry to the long list.		down if the spot is bare, or where to take one back if the spot is covered. Try just
+518	31	retain	The first four moves really are distinct freely placeable leaves.		eight ticks. The first four cover leaves 32, 34, 33 and 35. Now both children of 16
+518	32	retain	32 and 33 support 16 while 34 and 35 support 17.		are covered (32 and 33), so tick five covers 16. The other two leaves let tick six
+518	33	retain	Both these parents are held when 8 is placed.		cover 17. The pennies on 16 and 17 let tick seven cover their parent, 8. Why does
+518	34	retain	The second visit to 16 removes it with both of its children still there.		16 turn up again at tick eight? Its children are still there. You can take the penny on
+518	35	retain	Keeping 8 while restoring the lower penny illustrates the local lift rule.		16 back for free, and the penny on 8 stays put. Read the rest of the list with that
+518	36	retain	The mark test is on the move being made rather than the state of the whole tree.		same rule, charging a mark for a removal when the children it needs are missing.
+518	37	retain	Played moves 1–20; the right board ends with 8, 17, 18, 19, 38 and 39.		32 34 33 35 16 17 8 16 36 32 38 33 37 34 35 39 18 36 37 19
+518	38	retain	Moves 21–40 finish on 4, 17, 32, 33, 40 and 42 without charge.		9 38 4 9 38 19 40 38 36 39 37 18 32 36 37 33 16 8 42 16
+518	39	retain	At right tick 60 both 4 and 10 are down beside leaves 40, 41, 44 and 46.		41 32 34 33 35 17 34 35 43 20 21 40 10 21 44 42 46 43 40 20
+518	40	retain	The fourth row leaves six right pennies including 2, 4, 10 and 23.		45 40 41 47 22 44 45 23 11 46 5 47 2 5 11 44 45 22 40 44
+518	41	retain	At tick 100 counted 2, 4, 20, 32, 34 and 40 on the right.		41 45 20 40 46 41 47 23 42 46 47 43 21 10 32 21 34 42 40 43
+518	42	retain	Tick 120 leaves 2, 4, 8, 16, 18 and 32; all earlier nonleaf lifts had support.		41 20 33 40 41 35 16 32 33 17 8 17 36 34 37 35 18 36 32 37
+518	43	retain	The seventh row ends at 2, 8, 32, 34, 36 and 37.		33 16 38 32 33 39 19 38 9 4 32 9 38 19 34 38 36 39 37 18
+518	44	retain	Row eight ends after placing 24 along with 2 and four numbered leaves.		33 36 37 35 16 32 17 8 48 17 50 34 49 35 32 16 32 33 51 24
+518	45	retain	At tick 180 the right board is 2, 12, 13, 26, 27 and 55.		25 48 12 25 52 50 54 51 48 24 53 48 49 55 26 52 53 27 13 54
+518	46	retain	The tenth row finishes with 2, 6, 24, 25, 50 and 51.		6 13 54 27 48 54 49 55 24 48 52 49 53 26 50 52 53 51 25 12
+518	47	retain	At right tick 220 the occupied nodes are 2, 6, 14, 28, 59 and 60.		56 25 58 50 48 51 49 24 57 48 49 59 28 56 57 29 14 29 60 58
+518	48	retain	The last 30 is the first paid lift; neither 60 nor 61 remains to support it.		61 59 30 60 56 61 57 28 62 56 57 63 31 62 15 63 7 15 3 30
+518	49	retain	The final 1 places the right root; the 3 immediately after is freely removed.		1 3
+518	50	revise	The first-list finish really has six, not merely at most six, right pennies.	List all six and count the occupied left root before placing the whole root.	The right root is now held and at most six pennies are on the right. Place the
+518	51	revise	The intervening lift pays for the previously clean left child.	Count the left lift as mark two and leave the whole root while continuing the right game.	height-six root and lift the left child. Finish the right subtree by toggling these
+518	52	revise	The cleanup list starts on a partly occupied board rather than starting afresh.	Carry the exact six-number board across the intervening whole-tree moves.	vertices.
+518	53	retain	Right cleanup opens with a free 3, a free lift of 1, then the paid lift of 2.		3 1 2 3 60 61 30 60 15 7 56 15 60 30 58 60 62 61 63 31
+518	54	retain	Tick 40 of the cleanup leaves 6, 48, 49, 50, 52 and 54 on the right.		57 62 63 59 28 56 29 14 48 29 52 58 50 59 56 28 54 56 57 49
+519	1	retain	Running title announces the subsequent section while the cleanup list continues; local numbers still refer to the right child.		I.16 Turn the tree around   519
+519	2	retain	The third cleanup row leaves 13, 24, 25, 26, 27 and 48 at tick 60.		24 48 53 49 26 52 51 53 25 50 55 51 27 54 12 55 13 6 12 48
+519	3	retain	Last right move lifts 55, leaving no right pennies besides the separate whole-tree root outside.		13 52 49 24 54 48 50 49 51 25 53 50 51 55 26 52 53 27 54 55
+519	4	revise	Starting with an empty set can be misread as restarting at each list.	Specify that only the first list starts from empty; the second resumes the six held on the right.	For a direct check, start with an empty set and toggle each listed vertex. Before
+519	5	retain	The child test applies to nonleaves numbered 1 to 31 inclusive.		a placement below 32 both its children must be in the set. A lift below 32 costs
+519	6	revise	The charge in the second list has no location in the published explanation.	Work its third move, which lifts 2 with both required children absent.	one if either child is missing. The first list spends one mark and the second spends
+519	7	retain	There are exactly three payments, including that for removing the left root.		one. The intervening lift of the left child is the third. Including the left construction,
+519	8	revise	The clock and room assertions need to be independently checkable on the board.	Show 599 plus 242 plus two plus 80 and identify the occupied outside slot in each list.	the full play takes 923 moves, never exceeds eight pennies and ends with only the
+519	9	retain	The upper construction attaches many one-mark sibling preparations to this paid foot.		height-six root. At height h, clean the left sibling at each level down to this foot for
+519	10	revise	The last side branch is itself six high, but it has a different stock from the foot.	Count its nine-slot cleanup and distinguish the eight-slot foot's three marks.	h − 6 marks. With these h − 6 siblings and the foot held, seven pennies remain. The
+519	11	retain	The residual seven-penny allowance reaches 127 additional squares for free.		last h − 6 ≤ 127 chain nodes can all be reached without another mark. This proves
+519	12	retain	The upper bound through 133 now matches the lower bound throughout the table's last interval.		the ceiling through height 133.
+519	13	revise	Time changes the task after the mark minimum has been found.	Ask what a mark buys on the height-five clock.	Time is where the marks go. With marks to burn, a tree or a table is done in its
+519	14	revise	Two ticks a node is shorthand which loses the seven final occupied slots.	Count 63 placements and at least 56 lifts before naming the 119-tick goal.	least room and at the fastest pace both at once: h + 2 pennies and two ticks a node.
+519	15	revise	The natural order needs enough explanation to reproduce the schedule.	Use children before parent, retaining each answer through its last use.	It’s the natural order from a moment ago, with one rule added: lift a penny nobody
+519	16	retain	The lift can be postponed until a vacancy really is needed.		needs any more only when the board is full and the next node is due. Then every
+519	17	retain	Placing each node only once is exactly what achieves the lower bound.		node goes on exactly once. The first S go on without a lift and each of the rest takes
+519	18	retain	The extra N minus S counts lifts; a vacant stock is already available for the first S placements.		one lift, which is N ticks and N − S more: 2N − S, the floor. The strip was the same,
+519	19	revise	The strip example need not be repeated to establish the tree count.	Give the concrete 119 and then the domain of the general formula.	two pennies and two ticks a square. Take the marks away and the pace goes. Here
+519	20	revise	A computer need not enumerate endlessly many plays to find a minimum.	Introduce the stop-at-root clock and explain what the finite table measures.	is the tree of height five, sixty-three nodes. I had a computer try every game on it,
+519	21	retain	The time columns correspond to maximum allowed marks, with stock fixed by row.		and these are the fewest ticks that reach the root for each number of pennies and
+519	22	revise	The two right columns have different units from each other.	Name the unrestricted time and the smallest mark budget that attains it.	marks, then the floor of 2N − S and the fewest marks that reach it.
+519	23	retain	Column headings denote stock, four time columns, the absolute clock floor and its mark budget.		pennies   no marks    one    two   three   the floor   marks to reach it
+519	24	retain	Seven pennies cannot reach free; 63 times two minus seven gives the displayed floor 119.		7             can’t   241    183    167         119                  13
+519	25	retain	For eight pennies the floor falls to 118 and nine marks attain it.		8              190    168    156    144         118                   9
+519	26	retain	For nine pennies the floor is 117 and five marks suffice.		9              161    147    135    123         117                   5
+519	27	retain	The first mark changes feasibility rather than merely cutting an existing time.		With seven pennies one mark is the difference between can’t and can. After that
+519	28	revise	The second mark buys 58 ticks and the third 16.	Let the reader subtract 183 from 241 in the printed row; avoid implying all later savings are visible there.	a mark buys ticks, fifty-eight for the second, sixteen for the third and never more
+519	29	retain	Thirteen marks suffice for full speed at seven pennies.		again, until thirteen bring the tree to the floor. A spare penny does the same work as
+519	30	revise	The cross-row comparison becomes concrete with the two clock readings.	Compare 147 ticks using nine and one with 156 using eight and two.	several marks: nine pennies and one mark beat eight pennies and two. The triangle
+519	31	retain	The triangular fold changes the number of places from 63 to 21.		of height five has twenty-one cells in place of sixty-three nodes, and is cheaper all
+519	32	revise	Forward folding proves a weak inequality about the clocks, not the exact times.	Give the triangle's own enumeration credit for its sharper clock values.	round, as the fold says it has to be: with seven pennies it can’t be done without a
+519	33	retain	At seven pennies one mark attains 41 and three attain 35 on the triangle.		mark either, one mark does it in 41 ticks, and three marks bring it to its floor of 35.
+519	34	retain	The section title invites an action and can remain.		I.16 Turn the tree around
+519	35	revise	Turning the sheet over could hide the drawing and no distinct second board was shown.	Draw two numbered boards with only the fork at 2 exchanged.	Put a penny on the left leaf and leave the right leaf empty. Turn the drawing over. If
+519	36	revise	A mirror move should be one the reader can try on both boards.	Place the missing leaf and then 2 on either board.	you can make a move on the first drawing, make the mirror move on the second.
+519	37	retain	Same price and time hold even for a swap deep inside a tree.		You pay the same mark and the same tick. You can do this to just one fork deep
+519	38	retain	A group of boards can share a representative without discarding any legal move.		inside the tree too. That’s why a table of fastest plays can keep one drawing for
+519	39	revise	The final word refers to the original and exchanged boards.	Make both boards visible above the argument.	both.
+520	1	retain	The appendix running head continues the fork-swap proof.		520   I Working out the strip, the tree and the registers
+520	2	retain	The root and its two children carry the binary numbering used in the move lists.		Number the root 1 and the two children of v by 2v and 2v + 1. Try finding 5. Go
+520	3	retain	Following 1 to 2 to 5 gives left then right.		from 1 to its left child 2, then to 2’s right child 5. Write 1 for the root, then a 0 for a
+520	4	retain	The binary digits 101 denote the walk and evaluate to five.		left turn and a 1 for a right turn. That gives 101. Read it in twos: one four, no twos,
+520	5	retain	Swapping at 2 changes the direction into 5 so its image is 4.		one unit, which is five. Mirror just the fork at 2. The last turn changes to left, and
+520	6	retain	Appending a zero preserves the meaning of the left-child operation.		100 names 4. This works at any depth because doubling a number appends a zero
+520	7	retain	The leading one distinguishes the start of an address from its directions.		in this notation and adding one switches that last zero to one. The bits after the
+520	8	revise	The suffix of the address below the chosen turn must remain fixed.	Take one more left step, showing 1010 maps to 1000.	leading one in an address describe a path from the root. Swapping the children of a
+520	9	retain	Only a turn immediately below the chosen fork flips.		node r flips the first direction taken below r and keeps the remaining directions. All
+520	10	retain	Swapping twice restores the whole labeled board.		other addresses stay fixed. Performing the same swap twice restores each address.
+520	11	retain	The children as an unordered pair still belong under their new parent.		It fixes the root, preserves depth and sends each pair of child addresses to the pair
+520	12	retain	Every required input is mapped along with its node.		belonging to the new parent. In particular it preserves the predecessors needed for
+520	13	retain	An input-free leaf remains a leaf at the same depth.		a placement or a clean lift, including the free input of a leaf.
+520	14	retain	The move address and the board must be mirrored together.		Apply the swap to every held address and to the address named by each move.
+520	15	retain	A bijection retains stock on the board and in hand.		The board retains its size. A free slot before a placement remains free, all required
+520	16	retain	An available or missing child has the same status after applying the address swap.		predecessors are present exactly when their images are present, and a missing
+520	17	retain	A paid lift therefore stays paid as a free lift stays free.		predecessor for a marked lift remains missing. Induction over a play therefore
+520	18	retain	Each tick has its partner; the inverse map supplies both directions.		carries it to a play of exactly the same length and mark cost. Its inverse is the
+520	19	retain	The reach goal and the clean-root goal are each preserved.		same swap. The root goal and the goal of leaving just the root are preserved in
+520	20	retain	A sequence of swaps preserves costs by applying this fact repeatedly.		both directions. Composing swaps gives this result for every board obtained by a
+520	21	retain	Storing one representative works only with all outgoing move classes accounted for.		sequence of them. Thus a distance certificate may store one board per such class,
+520	22	revise	The table must still follow each move to the correct next group.	Ask the reader to find the group reached by each legal move.	provided it still covers every legal successor of the representative. The book check
+520	23	retain	The argument applies to all internal forks including the height-five and height-six cases.		verifies each internal swap on the numbered graphs of heights five and six, the
+520	24	revise	Ledger codes obscure which objects the result concerns in this proof.	Refer directly to the two trees rather than making the reader interpret row IDs.	instances required for rows T22 and T27.
+520	25	revise	The height-three clock question arrives without a numerical target.	Put 15 places and five pennies on the table and calculate 25.	At height three the fastest pace has two further exact budgets. With zero marks
+520	26	retain	The six-penny free minimum needs comparison with the five-penny exclusion.		the least room at that pace is six. In least room (five pennies), the least number
+520	27	retain	The one-mark five-penny minimum is an endpoint, not an assumed rule.		of marks at that pace is one. Here is a finite lower-bound calculation with all its
+520	28	retain	A board is simply the set of occupied numbers from 1 to 15.		rules. Write a board as a subset of {1, . . . , 15}. From a board of size at most five,
+520	29	retain	The eight leaves need no inputs; nonleaves need both children for every free toggle.		toggle node v when v ≥ 8 or both 2v and 2v + 1 are present, keeping the result
+520	30	retain	Filtering by room after a toggle counts legal placements and lifts in the same graph.		only when its size is at most five. These are exactly the placements and unmarked
+520	31	revise	The layer formula hides how repeats are removed.	Work the first two lists, starting with the empty board and the eight singleton leaves.	lifts. Put L0 = {∅}. Obtain L j+1 by taking all these neighbors of L j and subtracting
+520	32	retain	Removing all earlier lists makes each board's first appearance its shortest time.		L0 ∪ · · · ∪ L j . Induction on j shows that L j contains exactly the boards first reached
+520	33	revise	Each successive list is a set, so two routes to the same board still give one entry.	Count the 28 unordered pairs of leaves on tick two before displaying all rows.	at tick j. In order from zero to 29 the numbers of new boards are
+520	34	retain	Independently generated ticks 0–9 have the ten stated counts ending in 240.		1, 8, 28, 60, 102, 168, 144, 244, 116, 240,
+520	35	retain	Ticks 10–19 have the stated counts ending in 180 and no root board.		114, 234, 96, 192, 92, 258, 84, 222, 104, 180,
+520	36	retain	Ticks 20–29 end with 22 new boards, including the first two with a root.		52, 178, 68, 64, 4, 4, 8, 50, 10, 22.
+520	37	retain	An empty root count for the first 29 layers means none through tick 28.		Counting only boards containing node 1 gives zero in each of the first 29 layers and
+520	38	retain	The final layer has two root boards; the second check works by distances back to a goal.		two in the last. This calculation also has a local certificate. Label each board by its
+520	39	retain	Distances are capped at 29, including unattainable goals.		unmarked distance to any root board, clipped at 29, using 29 for an unreachable
+520	40	retain	The endpoints of the checked label difference are 29 at empty and zero at the goal.		goal. The stored labels are zero with the root held and 29 at the empty board.
+521	1	retain	The running heading names the section beginning lower on the same page; these two move lists still concern height three.		I.17 Exact times for the height-five tree   521
+521	2	retain	No legal move can reduce the label by more than one.		Checking that every permitted toggle decreases the label by at most one proves the
+521	3	retain	Summing this local change from 29 to zero requires 29 or more ticks.		29-tick bound by summation along a play.
+521	4	retain	The fastest clock at 15 places is 30 minus stock, with a different target for each row.		For 15 nodes the fastest pace with S pennies is 30 − S. Height three already
+521	5	retain	Reaching in fewer than five pennies is impossible even if marked lifts are allowed.		needs five pennies simply to reach the root, even with marks to spend. At one
+521	6	retain	At the bottom fork the simultaneous two children and parent occupy three slots.		fork the two children and their parent take three slots. Each higher fork requires
+521	7	retain	Two further levels bring that stock to five.		another, by the last-empty-half argument above. With five, the pace demands 25
+521	8	retain	A 25-tick five-penny finish lies four ticks before the first free reach.		ticks, which the 29-tick lower bound excludes without marks. For the two upper
+521	9	retain	Checked plays are the needed upper witnesses for the two budgets.		bounds the following lists give the node toggled at each tick. Read each lift lacking
+521	10	retain	The price of each unsupported lift is one regardless of which child is missing.		a predecessor as one mark.
+521	11	retain	The left column is the stock for the entire corresponding move list.		S   successive toggles
+521	12	retain	Checked the first thirteen five-penny moves; no charge yet and the board fits.		5   8, 10, 9, 11, 4, 8, 5, 9, 2, 5, 12, 10, 14,
+521	13	revise	The second part includes the lift of 4 on tick 16 with both children gone.	Give the exact board at that tick so the mark is visible in the witness.	11, 13, 4, 6, 12, 15, 13, 7, 14, 3, 15, 1
+521	14	retain	Checked the opening of the six-penny witness; every nonleaf move has both supports.		6   8, 12, 10, 13, 9, 6, 12, 11, 13, 4, 8, 5, 9,
+521	15	retain	The second part reaches the root on tick 24 without any mark.		2, 5, 14, 10, 15, 11, 7, 14, 3, 15, 1
+521	16	retain	The five-penny row ends at tick 25 after the only charged lift.		The first sequence uses one mark and reaches the root in 25 ticks. The second uses
+521	17	retain	The witness and exclusion establish both minimum room at zero marks and minimum marks in five pennies.		none and takes 24. Together with the exclusions these attain both minima.
 521	18	pending			I.17 Exact times for the height-five tree
 521	19	pending			Pick up seven pennies. Here the clock stops as soon as a penny sits on the root.
 521	20	pending			Other pennies can still be on the tree. Allow one paid lift and the earliest you can

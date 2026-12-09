@@ -6585,7 +6585,11 @@ At 67 even this last bill falls one mark short. For the matching play through he
 
 \input{tree_room.tex}
 
-Time is where the marks go. With marks to burn, a tree or a table is done in its least room and at the fastest pace both at once: $h+2$ pennies and two ticks a node. It's the natural order from a moment ago, with one rule added: lift a penny nobody needs any more only when the board is full and the next node is due. Then every node goes on exactly once. The first $S$ go on without a lift and each of the rest takes one lift, which is $N$ ticks and $N-S$ more: $2N-S$, the floor. The strip was the same, two pennies and two ticks a square. Take the marks away and the pace goes. Here is the tree of height five, sixty-three nodes. I had a computer try every game on it, and these are the fewest ticks that reach the root for each number of pennies and marks, then the floor of $2N-S$ and the fewest marks that reach it.
+What do those marks buy on the clock? Try the height-five tree with seven pennies and as many marks as you like. There are 63 places to fill before you can stop at the root, and only seven pennies can still be down when you get there. That's at least 63 placements and 56 lifts. Can we finish in exactly those 119 ticks?
+
+Take the branches in their earlier order, children before parent. Keep each answer until its last user has had it. Even a penny whose work is over can stay until you actually need its slot. When all seven are down and the next placement is due, lift one nobody will need again. The order fits in seven, so at least one such penny is available. Pay a mark on that lift if a child is missing. Each place is filled just once. The first seven pennies go straight down. Each of the remaining 56 placements costs a lift and a placement. That's our 119. On any of the tree or table orders above with stock $S$ between the required room and the number $N$ of places, the same count gives $N+(N-S)=2N-S$ ticks.
+
+Now take the spare marks away. Keep the same 63 places and stop the moment there's a penny on the root. The first four time columns below tell you the fewest ticks for a given mark budget. The final two say how fast you could go with marks to spare, then how many marks you actually need to go that fast.
 \begin{center}
 \small
 \begin{tabular}{@{}lrrrrrr@{}}
@@ -6595,7 +6599,9 @@ pennies & no marks & one & two & three & the floor & marks to reach it\\
 9 & 161 & 147 & 135 & 123 & 117 & 5
 \end{tabular}
 \end{center}
-With seven pennies one mark is the difference between can't and can. After that a mark buys ticks, fifty-eight for the second, sixteen for the third and never more again, until thirteen bring the tree to the floor. A spare penny does the same work as several marks: nine pennies and one mark beat eight pennies and two. The triangle of height five has twenty-one cells in place of sixty-three nodes, and is cheaper all round, as the fold says it has to be: with seven pennies it can't be done without a mark either, one mark does it in 41 ticks, and three marks bring it to its floor of 35.
+Read the seven-penny row across. One mark buys the trip itself. A second takes 241 ticks down to 183, saving 58. The third saves another 16. It takes thirteen marks to get all the way down to 119. Read down a row too. With nine pennies and one mark you can finish in 147 ticks. With eight pennies and twice the marks it takes 156. Here a penny in hand is worth more time than another paid lift.
+
+Fold the same tree onto its height-five triangle. The triangle has 21 cells instead of 63, so with seven pennies its clock can go as low as $2\cdot21-7=35$. It too needs at least one mark just to reach the top. One mark gets there in 41 ticks and three bring it down to 35. The fold explains why the triangle can run at least as fast as the tree. The exact triangle times come from counting its own plays.
 
 \input{tree_swaps.tex}
 \input{tree_times.tex}
