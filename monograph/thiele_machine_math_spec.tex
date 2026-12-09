@@ -3692,7 +3692,7 @@ unplace are inverse to each other, so the configurations connected by them form 
 every configuration is reachable from every other without a mark.
 
 \begin{definition}[Pinned pennies, free reach, wall number]\label{spec:pinned} \kind{chosen}
-Let $C$ be a configuration and $p\ge|C|$ a budget of pennies. The set $\operatorname{pin}_p(C)\subseteq C$ of
+Let $C$ list the occupied squares. The total budget $p\ge|C|$ includes the pennies on those squares, leaving $p-|C|$ spares. The set $\operatorname{pin}_p(C)\subseteq C$ of
 \emph{pinned} pennies and the \emph{free reach} $\varphi_p(C)$ are defined together by recursion on $|C|$.
 Put $\operatorname{pin}_p(\emptyset)=\emptyset$ and $\varphi_p(\emptyset)=2^p-1$. For $C\neq\emptyset$ let
 $a=\max C$ and $C'=C\setminus\{a\}$. If $\varphi_{p-1}(C')\ge a-1$, the penny $a$ is \emph{loose} and
@@ -3743,7 +3743,12 @@ $W_S(C)=\varphi_S(C)=c+2^{S-1}-1$, which is at least $2^S$ by (iii). If $|P|\ge2
 $\varphi_S(C)=\max P+2^{S-q}-1\le\max P+2^{S-2}-1\le W_S(C)$.
 \end{proof}
 
-\begin{lemma}[One more penny in hand]\label{spec:pin-grow} \kind{shown}
+For an example with the board held fixed, take $C=\{4\}$. The support sought is square 3.
+At total budgets $p=1,2,3$ the support test uses the empty board with $p-1$ pennies and
+returns $0,1,3$ respectively. The first two tests pin 4 and give full-board reaches $4,5$.
+The third makes 4 loose and gives the full-board reach $2^3-1=7$.
+
+\begin{lemma}[One extra penny in the total allowance]\label{spec:pin-grow} \kind{shown}
 For $p\ge|C|$,
 \[
 \varphi_{p+1}(C)\;\ge\;\varphi_p(C)+2^{\,p-|\operatorname{pin}_p(C)|}
