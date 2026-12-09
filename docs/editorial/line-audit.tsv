@@ -14626,380 +14626,380 @@ page	line	decision	reading	revision	original
 441	1	retain	The running head previews H.2 although the first two lines still complete H.1.		H.2 How much does one noisy tick take?   441
 441	2	retain	The different noise model matters alongside the different supply. A personal literature search cannot certify priority.		and their noise isn’t the kind that only goes after the phase. I haven’t found this
 441	3	revise	The point's role was to prompt a specific question about where a distinction can go.	Restate that question at the end of the comparison.	ceiling itself in print. The shape of it came from the point.
-441	4	pending			H.2 How much does one noisy tick take?
-441	5	pending			Put a zero in the memory and this noise can tick all night without rubbing it out.
-441	6	pending			The harder job is to keep a quantum bit. Take two ways of preparing one that both
-441	7	pending			give heads or tails at even chances if you read them as zero or one. They differ by
-441	8	pending			the sign between the two parts. A reader who can compare the parts can tell the
-441	9	pending			preparations apart every time. Flip that sign at random with chance one half and
-441	10	pending			both preparations give exactly the same mixture. No choice of reader can now tell
-441	11	pending			them apart from the bit alone.
-441	12	pending			What if the chance of a flip is only one in a hundred? Put the chances of zero and
-441	13	pending			one on the diagonal of a little square table. The entries across from that diagonal
-441	14	pending			carry the phase that the reader can still use. A flip changes their sign. Averaging
-441	15	pending			the two possible outcomes multiplies them by 0.99 − 0.01 = 0.98. What we want
-441	16	pending			to count is how much more uncertain the table would become if we rubbed those
-441	17	pending			entries out altogether. That’s the coherence counted here.
-441	18	pending			Try a little table you can follow by eye. Give each diagonal entry 1/2 and each off-
-441	19	pending			diagonal entry 1/4. A flip makes both quarters negative. After our one-in-a-hundred
-441	20	pending			shake, either off-diagonal entry is (99/100)(1/4) + (1/100)(−1/4) = 0.245. The
-441	21	pending			halves haven’t moved. Rub out the two entries of 0.245 and compare the uncertainty
-441	22	pending			before and after. How much smaller is that difference than when we rubbed out
-441	23	pending			two whole quarters? The entries themselves kept a fraction 0.98. The claim about
-441	24	pending			uncertainty is stronger. Its surviving fraction is at most 0.982 . That’s where the
-441	25	pending			square has to be earned. At flip chance p, write q = 1 − 2p for the factor on the
-441	26	pending			entries and c p = 1 − q2 for the least fraction of the coherence that the bound says a
-441	27	pending			tick must use up.
-441	28	pending			before                       after averaging the shake
-441	29	pending			0.5            0.25                     0.5         0.245
-441	30	pending			0.25            0.5                     0.245         0.5
-441	31	pending			Fold the drawing along the sloping line in either square. The two halves match. The two entries on the fold
-441	32	pending			never felt the shake.
-442	1	pending			442   H The count for a sealed quantum memory
-442	2	pending			Try the count with three memory bits, one reference bit safe from the noise,
-442	3	pending			and a reader who wants one perfect quantum pair back. Give each memory bit a
-442	4	pending			one-in-four chance of a sign flip at each tick, independently. The square in this case
-442	5	pending			is one quarter. We’ll show that the same fraction bounds what survives when the
-442	6	pending			whole row ticks, and that a perfect return needs at least one bit of coherence left
-442	7	pending			after each tick. To have one left out of four, there had to be at least four before
-442	8	pending			the tick. At least three went into uncertainty. Even starting with the whole thing
-442	9	pending			perfectly prepared, three memory bits and one reference bit have room for at most
-442	10	pending			four bits of uncertainty altogether. Two such ticks would need room for six. So two
-442	11	pending			ticks are already out. The calculation below earns both parts of that count.
-442	12	pending			Start with just one noisy bit. Keep the other half of the reader’s test in a safe.
-442	13	pending			Allow anything of finite size in that safe. Write the whole state as ρ. Call the sign
-442	14	pending			flip U = I ⊗ Z. That circled times sign joins two instructions. Leave the safe alone
-442	15	pending			(I) and apply the sign flip (Z) to the exposed bit. When we join two bit labels in this
-442	16	pending			way, the combined labels are 00, 01, 10 and 11. Average a flipped and an unflipped
-442	17	pending			table in equal amounts to get σ = (ρ + UρU )/2. What that average rubbed out is
-442	18	pending			X = ρ − σ. Put a fraction s of it back and you have ρs = σ + sX. Apply the sign
-442	19	pending			flip once more. The part left after rubbing out stays put, and the part you put back
-442	20	pending			changes sign. In the compact notation, conjugation by U exchanges ρs and ρ−s and
-442	21	pending			fixes σ. Thus their entropies are equal, and rubbing away all the phase in either
-442	22	pending			gives σ. Write S for uncertainty in bits. Read the left side below as the uncertainty
-442	23	pending			gained by rubbing out the part still there at setting s. The brackets on the right ask
-442	24	pending			how much you would have gained from the full starting table. We will show
-442	25	pending			S ( σ ) − S ( ρ s ) ≤ s2 S ( σ ) − S ( ρ )
-442	26	pending			
-442	27	pending			(−1 ≤ s ≤ 1).
-442	28	pending			You can read the uncertainty of the little square by hand. Give both columns
-442	29	pending			the same weight, one apiece. Each row then gives you 1/2 + 1/4 = 3/4. Give the
-442	30	pending			columns opposite weights, 1 and −1. The rows return 1/4 and −1/4. Those two
-442	31	pending			patterns come back with their shape intact, scaled by 3/4 and 1/4. Those scale
-442	32	pending			factors are the eigenvalues. They add to one and act like the two chances when we
-442	33	pending			count uncertainty. After rubbing out the quarters both chances are 1/2. The bigger
-442	34	pending			tables below use exactly that idea. Try the uncertainty count on those two chances.
-442	35	pending			A half carries one bit of surprise when it turns up, a quarter carries two. For three
-442	36	pending			quarters, ask what power of two gives 4/3. It’s about 0.415, since 20.415 is about
-442	37	pending			1.333. That’s the surprise in bits for the more common outcome. Give each outcome
-442	38	pending			its chance as a weight. The average is about (3/4)(0.415) + (1/4)(2) = 0.811 bits.
-442	39	pending			After rubbing out the quarters you have two even chances, one bit. The difference,
-442	40	pending			about 0.189 bits, is the coherence this particular table had to lose. That’s how you
-442	41	pending			get S from the table’s eigenvalues. The trace of a table, written Tr, adds the diagonal
-442	42	pending			entries, and also equals the sum of the eigenvalues.
-443	1	pending			H.2 How much does one noisy tick take?   443
-443	2	pending			Why all the inverses in the next calculation? A possible state can have probability
-443	3	pending			zero. Its contribution to uncertainty is exactly zero, but taking its logarithm on its
-443	4	pending			own would break the calculation. There is a way to write the whole contribution
-443	5	pending			x ln x using only divisions by positive numbers.
-443	6	pending			Try the arithmetic first with ordinary numbers. At s = 1/2 and y = 1/2, the two
-443	7	pending			fractions we will average are 1/(1 + 1/4) = 4/5 and 1/(1 − 1/4) = 4/3. Their
-443	8	pending			average is 16/15, just 1/15 above one. Repeat with s = 1. Now you average 2/3
-443	9	pending			and 2, which puts you 1/3 above one. When we halved s, the excess shrank to less
-443	10	pending			than a quarter of what it was. If that works for every direction in the table, adding
-443	11	pending			their contributions keeps the same bound. The calculation below puts the table into
-443	12	pending			directions where this little division works.
-443	13	pending			Think of the integral as adding up thin strips. At position r the expression in
-443	14	pending			brackets gives the signed height of a strip. Multiply by its tiny width and add along
-443	15	pending			the row. The top limit L says how far to go; the infinity sign says to see what the sum
-443	16	pending			approaches as L grows. For x > 0 the sum up to L is x [ln(1 + L) − ln( x + L) + ln x ].
-443	17	pending			The first two logs together give the log of (1 + L)/( x + L), which approaches the
-443	18	pending			R∞
-443	19	pending			log of one, or zero. That leaves x ln x = 0 [ x/(1 + r ) − x/( x + r )] dr. The same
-443	20	pending			formula holds for x = 0 with 0 ln 0 = 0. Apply it to the eigenvalues of each density
-443	21	pending			matrix. The terms with denominator 1 + r cancel because the traces are one. Using
-443	22	pending			x/( x + r ) = 1 − r/( x + r ), the entropy difference in bits becomes
-443	23	pending			Z ∞
-443	24	pending			1
-443	25	pending			r Tr (ρs + rI )−1 − (σ + rI )−1 dr.
-443	26	pending			                          
-443	27	pending			ln 2   0
-443	28	pending			Every inverse here is taken at r > 0. Since the traces for s and −s agree, we may
-443	29	pending			average their inverses inside the trace.
-443	30	pending			Fix r > 0. Put A = σ + rI and Y = A−1/2 XA−1/2 . The matrices I ± Y =
-443	31	pending			A−1/2 (ρ±1 + rI ) A−1/2 are positive definite. Here is what that buys us. Pick any
-443	32	pending			nonzero arrow, act on it with either table, and take the inner product with the arrow
-443	33	pending			you started with. The number you get is positive. Try an arrow whose direction
-443	34	pending			Y preserves, with scale factor y. The two tables scale it by 1 + y and 1 − y. Both
-443	35	pending			have to be positive. Every eigenvalue y of Y therefore lies strictly between −1 and 1.
-443	36	pending			Why can we count this way in every direction we need? Y is Hermitian: reflecting
-443	37	pending			its table across the diagonal and taking complex conjugates gives the same table
-443	38	pending			back. Here i stands for a number whose square is −1. Taking the conjugate changes
-443	39	pending			a + bi to a − bi. Such a table admits a full set of mutually perpendicular unit arrows
-443	40	pending			that it only scales. Take those arrows, written v j , as the measuring directions. In this
-443	41	pending			basis, factor ρs + rI = A1/2 ( I + sY ) A1/2 . Cyclicity of trace shows that the averaged
-443	42	pending			trace difference is the sum, over that basis, of
-443	43	pending			s2 y2j
-443	44	pending			!
-443	45	pending			−1         1              1
-443	46	pending			⟨v j , A v j ⟩             +             − 1 = ⟨ v j , A −1 v j ⟩            .
-443	47	pending			2(1 + sy j ) 2(1 − sy j )                          1 − s2 y2j
-444	1	pending			444   H The count for a sealed quantum memory
-444	2	pending			All weights are positive and independent of s. For u = y2j , 0 ≤ u < 1 and
-444	3	pending			1 − s2 u ≥ 1 − u > 0. Each summand is at most s2 times its value at s = 1. Finite
-444	4	pending			summation and integration prove the estimate. With s = 1 − 2p the fraction of
-444	5	pending			coherence removed is at least 1 − s2 = 4p(1 − p).
-444	6	pending			Checking the endpoints. Here is a second way to make the last step, including
-444	7	pending			a state with a zero eigenvalue. An eigenvalue here is the weight of one of the
-444	8	pending			independent directions in which the table can be read. The sum over them counts
-444	9	pending			every direction, even when two weights happen to agree. An inverse such as
-444	10	pending			(ρ + rI )−1 is called a resolvent. Its trace adds the numbers 1/( x + r ) for those
-444	11	pending			weights.
-444	12	pending			The passage from these sums to entropy can also be checked on a closed interval.
-444	13	pending			For a nonnegative eigenvalue x put f x (t) = x [ln x − ln(1 − t + tx )], assigning
-444	14	pending			the zero eigenvalue the constant zero function. Write Fa (t) = ∑ x∈a f x (t) and
-444	15	pending			R a (r ) = ∑ x∈a 1/( x + r ) for a spectrum a. For 0 < t < 1 put r = (1 − t)/t. Direct
-444	16	pending			differentiation and division give
-444	17	pending			Fa′ (t) = | a|(1 + r ) − ∑ x∈a x − r (1 + r ) R a (r ) /t.
-444	18	pending			                                          
-444	19	pending			Use the spectra a, b, c of ρq , σ, ρ, counting all multiplicities. Their dimensions and
-444	20	pending			traces agree. The weighted resolvent bound above therefore says that Fa − Fb −
-444	21	pending			q2 ( Fc − Fb ) has nonnegative derivative on (0, 1). Sketch that last combination as a
-444	22	pending			height above a ruler marked from zero to one. A nonnegative derivative says the
-444	23	pending			height never goes down as you move right. Its right-hand end has height zero. Could
-444	24	pending			the left-hand end be above zero? It would have to come down somewhere. The
-444	25	pending			mean value theorem makes that argument exact. The left-hand end is the signed
-444	26	pending			entropy difference in natural units. This gives the inequality, and division by ln 2
-444	27	pending			gives it in bits. Here is the matrix identity behind the trace formula. If A = BC
-444	28	pending			and X = B diag(yi )C, multiply B diag(1 + syi )C by C −1 diag((1 + syi )−1 ) B−1 . The
-444	29	pending			product is the identity whenever the factors are invertible. Cycling the trace gives
-444	30	pending			∑i ( B−1 C −1 )ii /(1 + syi ). Where do the two factors come from? Start with the state
-444	31	pending			itself. Factor A = LL∗ using the positive square roots of its eigenvalues. Diagonalize
-444	32	pending			the Hermitian matrix L−1 X ( L−1 )∗ = V diag(yi )V ∗ and take B = LV, C = B∗ . The
-444	33	pending			weights are the squared row norms of B−1 and are strictly positive because its rows
-444	34	pending			are nonzero. Applying B−1 on the left and its adjoint on the right to A ± X gives
-444	35	pending			a diagonal positive-definite matrix with entries 1 ± yi . Thus −1 < yi < 1. The
-444	36	pending			argument works at every r > 0 and −1 ≤ s ≤ 1 for a positive-semidefinite input
-444	37	pending			and a sign flip whose square is the identity. For a chosen bit of the joint basis, use the
-444	38	pending			diagonal gate with entry (−1)bi . Its square is the identity and conjugation multiplies
-444	39	pending			the (b, c) entry by (−1)bi +ci . The noisy output thus leaves entries with equal bit
-444	40	pending			indices fixed and multiplies the others by s. The entropy proof uses the real parts of
-445	1	pending			H.2 How much does one noisy tick take?   445
-445	2	pending			scalars to evaluate the logarithms. It allows a reference of arbitrary finite dimension
-445	3	pending			and handles zero eigenvalues without taking their logarithms.
-445	4	pending			Could the square be made smaller? Give the reader just one bit with a very
-445	5	pending			faint phase difference. As that difference dwindles, the fraction of coherence
-445	6	pending			that survives comes as close to the square as you please. Give the two diagonal
-445	7	pending			entries weight 1/2 and the two off-diagonal entries weight a/2, with 0 < a < 1. Its
-445	8	pending			eigenvalues are (1 + a)/2 and (1 − a)/2. The coherence in natural units is therefore
-445	9	pending			g( a) = ((1 + a) ln(1 + a) + (1 − a) ln(1 − a))/2. The noisy state has coherence
-445	10	pending			g(sa). Since g(0) = g′ (0) = 0 and g′′ ( a) = 1/(1 − a2 ), you can bound the little
-445	11	pending			curve without guessing its shape. From zero to a its curvature g′′ stays between 1
-445	12	pending			and 1/(1 − a2 ). Start with zero slope and accumulate those bounds once to bound
-445	13	pending			the slope, then again to bound the height. This gives a2 /2 ≤ g( a) ≤ a2 /[2(1 − a2 )].
-445	14	pending			Divide by a2 and let a shrink. Both ends approach one half. The ratio of the two
-445	15	pending			coherences tends to s2 , including the zero ratio when s = 0.
-445	16	pending			Why a channel contracts the comparison used here. Give the same decoder
-445	17	pending			two possible inputs. If the reader could tell the outputs apart better than the inputs,
-445	18	pending			someone handed the inputs could just run that decoder and take the very same
-445	19	pending			reading. To make that reasoning pay in the count above we need it for one particular
-445	20	pending			measure of how far apart two states are, including when one rules out an outcome
-445	21	pending			that the other allows.
-445	22	pending			In natural units write D ( a∥b) = Tr a(ln a − ln b) on the support of a, with value
-445	23	pending			+∞ if that support extends outside the support of b. The support is the part of the
-445	24	pending			space where the state has positive weight. We’ll first show that mixing two pairs of
-445	25	pending			preparations with the same chances cannot increase their average difference. To do
-445	26	pending			it, give a trial matrix X a score. In the two tables a and b each score is linear, so the
-445	27	pending			best score on a mixture cannot beat the average of the separate best scores. The
-445	28	pending			following formula connects that observation to the logarithms in D. For t > 0 define
-445	29	pending			Jt ( a, b) = sup 2 Re Tr( aX ) − Tr( X ∗ bX ) − t Tr( aX ∗ X ) .
-445	30	pending			
-445	31	pending			X
-445	32	pending			Try the score with one real slot first. A score 2w − w2 can be written 1 − (w − 1)2 .
-445	33	pending			Its highest value is one because the square you subtract cannot be negative, and
-445	34	pending			choosing w = 1 attains it. The letters supX in the formula ask how high a score you
-445	35	pending			can get by changing the whole table X. In the right coordinates each slot has its
-445	36	pending			own square to complete. Take eigenbases aui = ri ui , bv j = s j v j and expand X in the
-445	37	pending			basis |v j ⟩⟨ui |. Completing each complex square gives Jt = ∑i,j ri2 |⟨v j , ui ⟩|2 /(s j + tri ),
-446	1	pending			446   H The count for a sealed quantum memory
-446	2	pending			R∞              −1 − (1 + t )−1 ] dt = − ln z for
-446	3	pending			with zero contribution for ri = 0. Since          0 [( z + t )
-446	4	pending			z > 0,
-446	5	pending			Z ∞
-446	6	pending			D ( a∥b) =         [ Jt ( a, b) − Tr( a)/(1 + t)] dt.
-446	7	pending			0
-446	8	pending			If s j = 0 overlaps a positive ri , its integral diverges at zero. All other nonzero
-446	9	pending			summands have finite integrals. This proves the formula also for singular states. For
-446	10	pending			fixed X the expression in braces is linear in the pair ( a, b). Taking its supremum and
-446	11	pending			integrating on truncated intervals, then taking limits, proves joint convexity of D.
-446	12	pending			Picture a row label that can be 0 or 1. To hide that label, you want to keep
-446	13	pending			what both rows contribute while losing every clue that depends on their names.
-446	14	pending			Average the two sign choices first. Any entry coupling 0 to 1 comes once with a
-446	15	pending			plus and once with a minus, so it cancels. Now average the table with a copy whose
-446	16	pending			labels have been swapped. Either label carries half the pooled result. Put the two
-446	17	pending			preparations through the very same averaging. The mixing inequality just proved
-446	18	pending			says their difference cannot grow. Here is the same trick for any number of labels.
-446	19	pending			Relative entropy is unchanged by a common unitary or isometric embedding, as
-446	20	pending			the eigenbasis formula shows. For a factor of dimension m, conjugate by each of
-446	21	pending			the m2 products of the cyclic basis shift and the diagonal phase | j⟩ 7→ e2πij/m | j⟩,
-446	22	pending			on this factor alone. Averaging the phases kills off-diagonal blocks. Averaging the
-446	23	pending			shifts distributes the sum of diagonal blocks evenly. The result is Tr2 ( a) ⊗ I/m,
-446	24	pending			and likewise for b. The eigenbasis formula cancels the common tensor factor I/m.
-446	25	pending			Joint convexity therefore gives contraction under partial trace. Here I/m supplies
-446	26	pending			an independent label with m equally likely values. It gives neither preparation an
-446	27	pending			advantage in the comparison.
-446	28	pending			Finally, if Λ( X ) = ∑l Kl XKl∗ with ∑l Kl∗ Kl = I, then Vx = ∑l Kl x ⊗ |l ⟩ is an
-446	29	pending			isometry and Λ( X ) = Tr2 (VXV ∗ ). Every finite channel has this form: complete
-446	30	pending			positivity makes its block matrix [Λ(|i ⟩⟨ j|)]ij positive by applying the channel to
-446	31	pending			one half of ∑ij |i, i ⟩⟨ j, j|. Factor that matrix as a sum of outer products and read
-446	32	pending			the i-th block of each vector as the i-th column of Kl . Trace preservation gives the
-446	33	pending			displayed identity. This proves D (Λa∥Λb) ≤ D ( a∥b), including local decoders and
-446	34	pending			two-outcome measurements. Applying it to the trace channel gives D ≥ 0. For
-446	35	pending			b = I/m, D ( a∥ I/m) = ln m − S( a) in natural units. This gives both the entropy
-446	36	pending			ceiling and the entropy increase under a channel fixing I/m.
-446	37	pending			Now tick the whole memory. Watch two bits first. Noise on the first can use up
-446	38	pending			its own phase difference. Noise on the second can only make the first comparison
-446	39	pending			harder for the reader, since both sides undergo the same operation. For a whole
-446	40	pending			row we’ll count one bit and pass the remaining row to the same argument. Write
-446	41	pending			Ei for complete dephasing, Di for noisy dephasing and ci ( x ) = S( Ei x ) − S( x ). The
-446	42	pending			single-site estimate gives ci ( Di x ) ≤ q2 ci ( x ), and data processing on a different site
-447	1	pending			H.2 How much does one noisy tick take?   447
-447	2	pending			gives ci ( D j x ) ≤ ci ( x ). On entries, Di multiplies an entry by q when its two bit
-447	3	pending			indices disagree and by one otherwise. Thus Ei Di = Ei and Ei D j = D j Ei . For a list
-447	4	pending			starting with i, let y be the result of the remaining noise maps. The coherence left
-447	5	pending			after the layer is the sum of ci ( Di y) and the remaining-site coherence of Ei y. The
-447	6	pending			first term is at most q2 ci ( x ) by the two inputs. For the second, commute Ei through
-447	7	pending			the remaining sites and apply induction to Ei x. The two bounds sum to q2 times
-447	8	pending			the initial coherence by cancellation of S( Ei x ). The empty list has zero coherence.
-447	9	pending			Since full dephasing gives the same diagonal before and after the layer, subtracting
-447	10	pending			gives the entropy gain. Applying complete dephasing bit by bit leaves precisely the
-447	11	pending			blocks whose memory strings agree. The unital control fixes the joint uniform state,
-447	12	pending			so contracting the relative entropy to that state proves that the control preserves the
-447	13	pending			entropy floor.
-447	14	pending			How many ticks will the room buy? If the reader can still pass the final test,
-447	15	pending			there had to be enough phase left just after each earlier tick. That tick has already
-447	16	pending			swallowed part of what was there. Add what each tick swallowed and compare it
-447	17	pending			with the total room for uncertainty in the sealed machine. Put a = q2 . If the post-
-447	18	pending			noise coherence C ′ still exceeds the required readout ℓ, then (1 − a)ℓ ≤ a(C − C ′ )
-447	19	pending			follows by multiplying ℓ ≤ C ′ by 1 − a and using C ′ ≤ aC. The diagonal is fixed, so
-447	20	pending			C − C ′ equals the entropy gain. Sum over ticks and use the final entropy ceiling. For
-447	21	pending			n memory bits and a reference with d R possible basis states, the joint entropy can
-447	22	pending			reach at most n + log2 d R bits. Subtract its starting entropy S0 to get the most that
-447	23	pending			all the ticks together can use up. The final test below tells us how large ℓ must be.
-447	24	pending			At p = 1/2 every qubit is completely dephased in one layer. The joint state is
-447	25	pending			then a mixture of products of reference states and classical basis states. Further
-447	26	pending			operations on the computer, including adding independent blank qubits, preserve
-447	27	pending			separability from the reference. There is a quick way to see the limit on the final
-447	28	pending			test. Imagine that the sealed machine and the safe share only an ordinary random
-447	29	pending			label. Even if that label matches perfectly on both sides, no later operation inside
-447	30	pending			the machine can turn it into a fresh shared quantum pair. Here is the best such a
-447	31	pending			preparation can do when the test asks for several pairs at once.
-447	32	pending			Let the reference and decoded register each have dimension d = 2k . For an input
-447	33	pending			pure state, write a j (i ) for the amplitude at reference index i and computer basis
-447	34	pending			index j. After complete dephasing, different j contribute incoherently. For a decoder
-447	35	pending			with several possible ways to produce the output, label the ways by l. Each has
-447	36	pending			a table of amplitudes Kl , called a Kraus operator. The reader sees the combined
-447	37	pending			output, with the branch label gone. Let b jl (i ) = ⟨i |Kl | j⟩. The output overlap with
-448	1	pending			448   H The count for a sealed quantum memory
-448	2	pending			d−1/2 ∑i |i, i ⟩ is
-448	3	pending			2
-448	4	pending			1                                1                        1
-448	5	pending			d∑    ∑ a j (i)bjl (i)           d∑
-448	6	pending			≤       ∥ a j ∥2 ∑ ∥b jl ∥2 = .
-448	7	pending			j,l i                            j          l
-448	8	pending			d
-448	9	pending			The inequality is complex Cauchy–Schwarz. The last equality uses ∑l Kl∗ Kl = I
-448	10	pending			on each basis vector and trace one for the input. Summing over a pure-state
-448	11	pending			ensemble gives the same bound for every mixed input. Independent blanks and
-448	12	pending			subsequent local operations are included in the decoder. For one pair, fidelity above
-448	13	pending			1/2 therefore requires zero noise layers at this endpoint. The rate involving division
-448	14	pending			by (1 − 2p)2 applies away from p = 1/2.
-448	15	pending			For general noise, the binary measurement used in the main proof has success
-448	16	pending			probabilities F for the output and s ≤ 2−k for a separable comparison state. For
-448	17	pending			0 < s < 1, its relative entropy in bits uses h( F ), the uncertainty in bits of a coin that
-448	18	pending			comes up heads with chance F. In bits the result is −h( F ) − [ F ln s + (1 − F ) ln(1 −
-448	19	pending			s)]/ ln 2. Since ln s ≤ −k ln 2 and ln(1 − s) ≤ 0, this is at least kF − h( F ). When
-448	20	pending			k = 1 and F ≥ 1/2, the tangent inequality ln z ≤ z − 1 gives
-448	21	pending			F ln(2s) + (1 − F ) ln(2(1 − s)) ≤ (2F − 1)(2s − 1) ≤ 0.
-448	22	pending			The lower bound becomes 1 − h( F ). At s = 0 a positive F has infinite relative
-448	23	pending			entropy; if F = 0 the bound kF − h( F ) is zero. With k = 0 the bound is immediate
-448	24	pending			from nonnegativity of relative entropy.
-448	25	pending			For a separable comparison state, diagonalize each factor of each product in its
-448	26	pending			finite convex decomposition. Distributing the tensor products gives an ensemble
-448	27	pending			of product vectors (wi , ai , bi ), since the new weights are the original probabilities
-448	28	pending			times the two eigenvalues. Its trace is ∑i wi ∥ ai ∥2 ∥bi ∥2 = 1, including when the
-448	29	pending			vectors are subnormalised. The same complex Cauchy–Schwarz inequality bounds
-448	30	pending			its test probability by this sum divided by 2k . Substitution in the binary measurement
-448	31	pending			inequality above gives the measured lower bound directly for every such ensemble.
-448	32	pending			Which tick supplies the comparison? Stop the film at a tick, rub out all the phase
-448	33	pending			in that frame, then let the decoder finish just as before. That gives a particular state
-448	34	pending			to put beside the actual output. Do the same at each tick. If the sum of the differences
-448	35	pending			is small, at least one of these actual frames must give a small difference. For each
-448	36	pending			layer, take the completely dephased state at that layer and apply the remaining local
-448	37	pending			decoder. Call the result σt . The data-processing and entropy-sum argument bounds
-448	38	pending			the sum of D (ω ∥σt ) by q2 (n + log2 d R − S0 )/c p . For T > 0, at least one term is no
-448	39	pending			larger than the average. The comparison stays separable through the decoder for
-448	40	pending			the following entrywise reason. Writing Bj (i, i′ ) = ρt ((i, j), (i′ , j)), the completely
-448	41	pending			dephased state is ∑ j Bj ⊗ | j⟩⟨ j|. Each Bj is positive because its quadratic form is
-449	1	pending			H.2 How much does one noisy tick take?   449
-449	2	pending			the input quadratic form on vectors supported at j. Its trace w j is nonnegative and
-449	3	pending			∑ j w j = 1. A block with w j = 0 vanishes since all its eigenvalues are nonnegative.
-449	4	pending			After the decoder Λ, every remaining term is the product of the states Bj /w j and
-449	5	pending			Λ(| j⟩⟨ j|) with weight w j .
-449	6	pending			To pass from this chosen term to trace distance, diagonalize ω − σt and measure
-449	7	pending			the projection onto its nonnegative eigenvalues. If the two probabilities are a and b,
-449	8	pending			then ∥ω − σt ∥1 = 2( a − b): the eigenvalues sum to zero, so the positive and negative
-449	9	pending			parts have the same total size. In natural units the two-outcome relative entropy is
-449	10	pending			at least 2( a − b)2 . For a count you can see, suppose the differences in three diagonal
-449	11	pending			entries are +0.2, +0.1, −0.3. Ask whether you landed on one of the first two. Its
-449	12	pending			probability changed by 0.3. Add up the sizes of all three differences and you get 0.6,
-449	13	pending			twice that change. In the directions that diagonalize the difference, exactly the same
-449	14	pending			counting works for the quantum tables. To get the logarithmic inequality, subtract
-449	15	pending			2(z − a)2 from a ln( a/z) + (1 − a) ln((1 − a)/(1 − z)). At z = a the result is zero.
-449	16	pending			Its derivative for 0 < z < 1 is (z − a)(1 − 2z)2 /[z(1 − z)]. The mean value theorem
-449	17	pending			on the interval between a and b gives the bound, including a = 0, 1 by dropping the
-449	18	pending			zero-mass term. For b = 0, 1 finite relative entropy forces a = b. Data processing
-449	19	pending			on this projection and conversion back to bits give ∥ω − σt ∥21 ≤ 2 ln(2) D (ω ∥σt ).
-449	20	pending			Choose a tick with the smallest squared distance. Even if several tie, any one of them
-449	21	pending			supplies the required comparison. After the decoder the same mixture of products
-449	22	pending			gives both the relative-entropy bound and the bound on the final test. Taking the
-449	23	pending			infimum over all such mixtures can only lower the relative entropy. The logarithms
-449	24	pending			in the measurement calculation were natural, so divide by ln 2 to get bits. The claim
-449	25	pending			ledger records this bound in row 91b.
-449	26	pending			Handing in a blank. Put tomorrow’s clean bit in the box today, marked as waiting.
-449	27	pending			A waiting zero is safe under this noise. When a bit needs wiping, swap it with that
-449	28	pending			waiting bit and set the old one aside forever. The question is whether a reader can
-449	29	pending			tell this arrangement from a real wipe, even when the old bit was tied to the half in
-449	30	pending			the safe. We can follow the entries that the reader gets to see. First try it with a bit
-449	31	pending			you can see. Slide two slips past each other.
-449	32	pending			live slot     other slot
-449	33	pending			before old bit       waiting zero
-449	34	pending			after      zero    old bit, retired
-449	35	pending			Imagine the old bit matched a slip locked in the safe. That match has moved to the
-449	36	pending			retired slot. Anyone allowed to open only the live slot will always find zero. For
-449	37	pending			a quantum bit we need to check every possible reading of the live slots together
-449	38	pending			with the safe. To trace out the retired slot means to calculate those readings while
-449	39	pending			ignoring its label. Here is the calculation. Write Az for the active matrix block when
-449	40	pending			both indices of the retired register are z. The live state is ∑z Az . A channel on
-450	1	pending			450   H The count for a sealed quantum memory
-450	2	pending			the live system has each output entry a finite linear combination of input entries
-450	3	pending			(with real and imaginary parts taken separately). It therefore commutes with this
-450	4	pending			sum. Noise on a retired bit multiplies its (r, c) entry by 1 for r = c and by 1 − 2p
-450	5	pending			otherwise, so all the diagonal blocks used in the sum are fixed. A blank still waiting
-450	6	pending			for use has its only entry at (0, 0), which is also fixed. Handing out this bit tensors
-450	7	pending			the active matrix with its pure zero state.
-450	8	pending			For a reset, fix both indices of every other live system, including the reference.
-450	9	pending			Call the resulting two-by-two array A(u, v). After swapping the reset bit with a
-450	10	pending			waiting blank, the entry with new live indices (r, c) and retired indices (i, j) equals
-450	11	pending			1r=c=0 A(i, j). Summing the two diagonal retired entries gives 1r=c=0 [ A(0, 0) +
-450	12	pending			A(1, 1)], the reset channel, even when the old bit was entangled with the reference.
-450	13	pending			Each old block Az now contributes two diagonal blocks. Thus the sum still gives the
-450	14	pending			specified live state after every event, by induction from the one initial block. Each
-450	15	pending			hand or reset consumes exactly one waiting blank. At the final read the enlarged
-450	16	pending			computer has used a additional slots and has the same output. The entropy budget
-450	17	pending			consequently has n + a in place of n. For q = 1 − 2p ̸= 0 division by q2 > 0 yields
-450	18	pending			the stated rate. The schedule induction, swap identity and rate rearrangement are
-450	19	pending			checked in ch21_blank_supply.v.
+441	4	retain	The question is what one noise step consumes. The square example must give that quantity an actual unit.		H.2 How much does one noisy tick take?
+441	5	revise	Storage of an ordinary zero has already been tried on the previous pages.	Use the opening to tell the reader why we are taking out a four-entry table.	Put a zero in the memory and this noise can tick all night without rubbing it out.
+441	6	revise	The two preparations need a repeatable recipe.	Give plus and minus the same amplitudes and opposite relative signs.	The harder job is to keep a quantum bit. Take two ways of preparing one that both
+441	7	revise	“Heads or tails” and “zero or one” describe one reading here.	Use the numerical reader and the plus/minus reader separately.	give heads or tails at even chances if you read them as zero or one. They differ by
+441	8	retain	Only the relative sign changes between the preparations.		the sign between the two parts. A reader who can compare the parts can tell the
+441	9	retain	A hidden fair flip interchanges two distinguishable signs with even odds.		preparations apart every time. Flip that sign at random with chance one half and
+441	10	retain	Following each possible start gives the same mixture after the hidden flip.		both preparations give exactly the same mixture. No choice of reader can now tell
+441	11	retain	Only the returned bit is available for this discrimination claim.		them apart from the bit alone.
+441	12	retain	A rarer flip lets us test the fractional loss on a new mixed preparation.		What if the chance of a flip is only one in a hundred? Put the chances of zero and
+441	13	retain	The main diagonal lists the chances for the numerical reading.		one on the diagonal of a little square table. The entries across from that diagonal
+441	14	revise	“Carry the phase” doesn't yet explain why the entries are quarters.	Build each quarter by mixing plus and minus ties of opposite signs.	carry the phase that the reader can still use. A flip changes their sign. Averaging
+441	15	retain	The mean sign multiplier is .99 minus .01 because the flip reverses the tie.		the two possible outcomes multiplies them by 0.99 − 0.01 = 0.98. What we want
+441	16	retain	It's the entropy increase from a complete wash that defines the quantity to track.		to count is how much more uncertain the table would become if we rubbed those
+441	17	retain	Rubbing out the off-diagonal entries leaves the numerical probabilities intact.		entries out altogether. That’s the coherence counted here.
+441	18	revise	Arbitrary-looking halves and quarters need a physical preparation.	Deal plus three times as often as minus to produce this table.	Try a little table you can follow by eye. Give each diagonal entry 1/2 and each off-
+441	19	retain	On a flipped trial both off-diagonal quarters become negative together.		diagonal entry 1/4. A flip makes both quarters negative. After our one-in-a-hundred
+441	20	retain	The hidden coin's weighted mean is 0.245, not the value in either conditional table.		shake, either off-diagonal entry is (99/100)(1/4) + (1/100)(−1/4) = 0.245. The
+441	21	retain	The two numerical halves do not change under either sign choice.		halves haven’t moved. Rub out the two entries of 0.245 and compare the uncertainty
+441	22	revise	The text asks for both entropy differences but previously only worked out the first.	Compute both eigenvalue pairs and their entropies before leaving the example.	before and after. How much smaller is that difference than when we rubbed out
+441	23	retain	The tie entries retain .98 of their original magnitude.		two whole quarters? The entries themselves kept a fraction 0.98. The claim about
+441	24	revise	The uncertainty-based fraction is bounded by .9604; that can be checked on the example.	Compute the actual fraction .95852 beside the bound.	uncertainty is stronger. Its surviving fraction is at most 0.982 . That’s where the
+441	25	retain	The same attenuation q will work for other flip probabilities p.		square has to be earned. At flip chance p, write q = 1 − 2p for the factor on the
+441	26	retain	The lost fraction is one minus the bound on the surviving fraction.		entries and c p = 1 − q2 for the least fraction of the coherence that the bound says a
+441	27	revise	A fraction of zero initial coherence needn't be formed.	Qualify the fraction statement by a nonzero initial amount.	tick must use up.
+441	28	revise	“After averaging the shake” hides two stages of the experiment.	Distinguish no flip, sign flipped, and coin hidden across three panels.	before                       after averaging the shake
+441	29	revise	The positive off-diagonal number changes under conditioning on a flip.	Show the negative quarter in a separate middle panel before averaging to .245.	0.5            0.25                     0.5         0.245
+441	30	retain	The lower mirrored entries must agree with the upper entries in this real example.		0.25            0.5                     0.245         0.5
+441	31	revise	Folding explains symmetry but doesn't tell me which preparations were mixed.	Follow one off-fold entry through the conditional tables with weights .99 and .01.	Fold the drawing along the sloping line in either square. The two halves match. The two entries on the fold
+441	32	retain	The two diagonal entries are the controls that remain one half either way.		never felt the shake.
+442	1	retain	The appendix title at the turn still describes the room in the comparison.		442   H The count for a sealed quantum memory
+442	2	retain	Three box bits and one safe bit are counted separately.		Try the count with three memory bits, one reference bit safe from the noise,
+442	3	retain	The perfect test requires returning one entangled pair, not merely one declared numerical answer.		and a reader who wants one perfect quantum pair back. Give each memory bit a
+442	4	retain	Each noise coin has p equal to one quarter independently of the others.		one-in-four chance of a sign flip at each tick, independently. The square in this case
+442	5	retain	The squared attenuation is one quarter because the mean sign is one half.		is one quarter. We’ll show that the same fraction bounds what survives when the
+442	6	retain	The three-site extension relies on the preceding stair comparison.		whole row ticks, and that a perfect return needs at least one bit of coherence left
+442	7	revise	“To have one left out of four” can sound as if the initial coherence is always four.	State this as a lower bound conditional on a perfect return.	after each tick. To have one left out of four, there had to be at least four before
+442	8	retain	Three bits of entropy per tick is the difference forced when at most a quarter of coherence survives and one bit is required.		the tick. At least three went into uncertainty. Even starting with the whole thing
+442	9	retain	The protected reference uses one of the four joint bits of capacity.		perfectly prepared, three memory bits and one reference bit have room for at most
+442	10	retain	Two such ticks would require six bits, exceeding even a clean start's four.		four bits of uncertainty altogether. Two such ticks would need room for six. So two
+442	11	revise	Excluding two ticks can imply one perfect tick might work.	Give the all-wash branch probability 1/8 and resulting one-tick score ceiling 15/16.	ticks are already out. The calculation below earns both parts of that count.
+442	12	retain	The one-bit inequality must permit a partner in the safe.		Start with just one noisy bit. Keep the other half of the reader’s test in a safe.
+442	13	retain	Rho must include the entire finite reference, which can be larger than a qubit.		Allow anything of finite size in that safe. Write the whole state as ρ. Call the sign
+442	14	retain	The tensor-product symbol joins the instruction on the safe to the one on the bit.		flip U = I ⊗ Z. That circled times sign joins two instructions. Leave the safe alone
+442	15	revise	Which bit of the pair label is exposed matters for the phase signs.	Assign the safe the first position and show 01 and 11 getting signs.	(I) and apply the sign flip (Z) to the exposed bit. When we join two bit labels in this
+442	16	retain	The example enumerates four labels only when the safe has two directions.		way, the combined labels are 00, 01, 10 and 11. Average a flipped and an unflipped
+442	17	retain	Averaging both sign alternatives equally gives the one-site washed twin.		table in equal amounts to get σ = (ρ + UρU )/2. What that average rubbed out is
+442	18	retain	Rho minus sigma designates exactly the part removed by that wash.		X = ρ − σ. Put a fraction s of it back and you have ρs = σ + sX. Apply the sign
+442	19	retain	A second flip keeps the unchanged part and reverses the ties.		flip once more. The part left after rubbing out stays put, and the part you put back
+442	20	retain	Two-sided conjugation exchanges opposite dial preparations. It isn't entrywise complex conjugation.		changes sign. In the compact notation, conjugation by U exchanges ρs and ρ−s and
+442	21	retain	The two preparations have identical eigenvalues and entropies by reversible conjugation.		fixes σ. Thus their entropies are equal, and rubbing away all the phase in either
+442	22	retain	S is in bits and refers to the whole table.		gives σ. Write S for uncertainty in bits. Read the left side below as the uncertainty
+442	23	retain	The left difference is the entropy gain from the chosen dial setting.		gained by rubbing out the part still there at setting s. The brackets on the right ask
+442	24	retain	The right difference is the gain from the unweakened preparation, multiplied by a squared factor.		how much you would have gained from the full starting table. We will show
+442	25	retain	The printed inequality compares the two gains in the right direction.		S ( σ ) − S ( ρ s ) ≤ s2 S ( σ ) − S ( ρ )
+442	26	retain	The extracted detached closing glyph belongs to the right-hand entropy difference.		
+442	27	revise	The interval includes both mirrors, not only nonnegative mixtures along one half.	Give explicit nonnegative mixture weights for the full interval.	(−1 ≤ s ≤ 1).
+442	28	revise	Reading a square by hand belongs beside the question about .245.	Move the eigenvalue experiment directly after calculating that entry.	You can read the uncertainty of the little square by hand. Give both columns
+442	29	retain	Same weights on both columns give 3/4 on each row.		the same weight, one apiece. Each row then gives you 1/2 + 1/4 = 3/4. Give the
+442	30	retain	Opposite weights give the vector (1/4,-1/4) rather than two independent probabilities 1/4 and -1/4.		columns opposite weights, 1 and −1. The rows return 1/4 and −1/4. Those two
+442	31	retain	Scaling preserves each arrow's direction with a nonnegative eigenvalue.		patterns come back with their shape intact, scaled by 3/4 and 1/4. Those scale
+442	32	retain	The two eigenvalues recover the plus/minus mixture weights the reader prepared.		factors are the eigenvalues. They add to one and act like the two chances when we
+442	33	retain	The complete wash makes both eigenvalues one half.		count uncertainty. After rubbing out the quarters both chances are 1/2. The bigger
+442	34	revise	“Those two chances” could refer to either pair just mentioned.	Count the original pair first, the washed pair next, then the noisy pair.	tables below use exactly that idea. Try the uncertainty count on those two chances.
+442	35	retain	The quarter outcome adds two bits of surprise when it occurs.		A half carries one bit of surprise when it turns up, a quarter carries two. For three
+442	36	retain	The logarithm giving the three-quarter surprise has 4/3 as its argument.		quarters, ask what power of two gives 4/3. It’s about 0.415, since 20.415 is about
+442	37	retain	The average uses the actual chances rather than a uniform average of the two surprises.		1.333. That’s the surprise in bits for the more common outcome. Give each outcome
+442	38	retain	The starting entropy works out to just over .811 bits.		its chance as a weight. The average is about (3/4)(0.415) + (1/4)(2) = 0.811 bits.
+442	39	retain	The fully washed uncertainty is exactly one bit.		After rubbing out the quarters you have two even chances, one bit. The difference,
+442	40	retain	The difference is the coherence available to lose, not the amount the partial tick necessarily takes.		about 0.189 bits, is the coherence this particular table had to lose. That’s how you
+442	41	retain	The trace is a sum of diagonal entries in any orthonormal basis.		get S from the table’s eigenvalues. The trace of a table, written Tr, adds the diagonal
+442	42	retain	In the eigenbasis those diagonal entries are the eigenvalues themselves.		entries, and also equals the sum of the eigenvalues.
+443	1	retain	The right header identifies H.2 above the switch from examples to proof.		H.2 How much does one noisy tick take?   443
+443	2	revise	“A state can have probability zero” mixes up the preparation and a direction within it.	Ask how to handle a zero eigenvalue in the entropy sum.	Why all the inverses in the next calculation? A possible state can have probability
+443	3	retain	The zero contribution is defined, while the logarithm at zero is not.		zero. Its contribution to uncertainty is exactly zero, but taking its logarithm on its
+443	4	retain	A positive shifted denominator permits calculation at every positive integration point.		own would break the calculation. There is a way to write the whole contribution
+443	5	retain	The product x log x is the quantity actually needed, including its continuous value at zero.		x ln x using only divisions by positive numbers.
+443	6	retain	The two test settings share y equal to a half.		Try the arithmetic first with ordinary numbers. At s = 1/2 and y = 1/2, the two
+443	7	retain	One reciprocal denominator is 1+1/4 and the other 1-1/4.		fractions we will average are 1/(1 + 1/4) = 4/5 and 1/(1 − 1/4) = 4/3. Their
+443	8	retain	The average 16/15 is compared to one, the value at the center of the dial.		average is 16/15, just 1/15 above one. Repeat with s = 1. Now you average 2/3
+443	9	retain	At full strength the excess is 1/3 after averaging 2/3 and 2.		and 2, which puts you 1/3 above one. When we halved s, the excess shrank to less
+443	10	revise	Comparing the excesses gives an actual ratio of one fifth, below one quarter.	Put that ratio beside the general scalar identity.	than a quarter of what it was. If that works for every direction in the table, adding
+443	11	revise	Adding bounds demands nonnegative weights that are the same at both settings.	State both conditions before the matrix argument.	their contributions keeps the same bound. The calculation below puts the table into
+443	12	retain	The divisions will take place along directions picked from a shifted table.		directions where this little division works.
+443	13	retain	The integral can be pictured as strips whose heights depend on r.		Think of the integral as adding up thin strips. At position r the expression in
+443	14	revise	The height must be stated before the reader can picture a strip.	Write out x/(1+r) minus x/(x+r) before integrating.	brackets gives the signed height of a strip. Multiply by its tiny width and add along
+443	15	retain	L is a finite cutoff; infinity refers to its limit.		the row. The top limit L says how far to go; the infinity sign says to see what the sum
+443	16	retain	The three log terms come from integrating between zero and L.		approaches as L grows. For x > 0 the sum up to L is x [ln(1 + L) − ln( x + L) + ln x ].
+443	17	retain	The quotient (1+L)/(x+L) tends to one at the upper end.		The first two logs together give the log of (1 + L)/( x + L), which approaches the
+443	18	retain	The loose infinity sign belongs to the integral in the next line of the printed page.		R∞
+443	19	retain	The resulting sum equals x log x, with the difference of fractions inside one integral.		log of one, or zero. That leaves x ln x = 0 [ x/(1 + r ) − x/( x + r )] dr. The same
+443	20	retain	A zero eigenvalue contributes identically zero for positive r.		formula holds for x = 0 with 0 ln 0 = 0. Apply it to the eigenvalues of each density
+443	21	retain	The 1/(1+r) terms cancel only after summing x to one in each state.		matrix. The terms with denominator 1 + r cancel because the traces are one. Using
+443	22	revise	The constant ones from x/(x+r) cancel because the lists have equal dimensions.	Name the second cancellation explicitly.	x/( x + r ) = 1 − r/( x + r ), the entropy difference in bits becomes
+443	23	retain	The large displayed integral extends over every positive shift.		Z ∞
+443	24	retain	The isolated numerator one belongs to the change-of-log-base factor.		1
+443	25	retain	The trace subtracts the washed shifted inverse from the dial shifted inverse in that order.		r Tr (ρs + rI )−1 − (σ + rI )−1 dr.
+443	26	retain	The separate delimiters enclose the entire difference under one trace.		                          
+443	27	retain	The divisor ln 2 converts to bits; the lower limit is zero.		ln 2   0
+443	28	retain	An inverse exists for positive r even if an unshifted weight was zero.		Every inverse here is taken at r > 0. Since the traces for s and −s agree, we may
+443	29	revise	One may average the two inverse traces, not generally replace a matrix by its own averaged inverse.	Name the trace at s and the trace at its mirror.	average their inverses inside the trace.
+443	30	retain	Adding rI defines A; scaling X by A inverse square root centers the comparison.		Fix r > 0. Put A = σ + rI and Y = A−1/2 XA−1/2 . The matrices I ± Y =
+443	31	retain	Positivity must survive the change of coordinates at both endpoints.		A−1/2 (ρ±1 + rI ) A−1/2 are positive definite. Here is what that buys us. Pick any
+443	32	retain	The inner product test has to hold for every nonzero arrow.		nonzero arrow, act on it with either table, and take the inner product with the arrow
+443	33	revise	Strict positivity follows from positive r and an invertible change of arrow.	Apply the transformed arrow to rho plus rI before taking its inner product.	you started with. The number you get is positive. Try an arrow whose direction
+443	34	retain	Y's scale factor y gives the two scales 1+y and 1-y.		Y preserves, with scale factor y. The two tables scale it by 1 + y and 1 − y. Both
+443	35	retain	Both scales positive forces the strict bound on the magnitude of y.		have to be positive. Every eigenvalue y of Y therefore lies strictly between −1 and 1.
+443	36	retain	The self-adjoint property supplies a spanning family of eigenvectors.		Why can we count this way in every direction we need? Y is Hermitian: reflecting
+443	37	retain	Reflection and conjugation together define the Hermitian condition.		its table across the diagonal and taking complex conjugates gives the same table
+443	38	retain	The imaginary unit's square is minus one.		back. Here i stands for a number whose square is −1. Taking the conjugate changes
+443	39	retain	Conjugation changes the sign on the imaginary coordinate.		a + bi to a − bi. Such a table admits a full set of mutually perpendicular unit arrows
+443	40	retain	The v's are orthonormal eigenvectors of Y, not generally of the original preparation.		that it only scales. Take those arrows, written v j , as the measuring directions. In this
+443	41	revise	“Cyclicity ... shows” omits how A's inverse gets into the weights.	Invert the factored matrix and cycle the two inverse square roots together in the trace.	basis, factor ρs + rI = A1/2 ( I + sY ) A1/2 . Cyclicity of trace shows that the averaged
+443	42	retain	Adding contributions over a full basis gives the trace comparison.		trace difference is the sum, over that basis, of
+443	43	retain	The extracted numerator is s squared times y sub j squared.		s2 y2j
+443	44	retain	The delimiter closes the average of two fractions less one on the left.		!
+443	45	retain	The two numerator ones belong to the reciprocal factors; minus one subtracts the center value.		−1         1              1
+443	46	retain	The same positive quadratic-form weight appears on both sides of the scalar identity.		⟨v j , A v j ⟩             +             − 1 = ⟨ v j , A −1 v j ⟩            .
+443	47	retain	Each plus or minus denominator has a factor of two from averaging; the final denominator has none.		2(1 + sy j ) 2(1 − sy j )                          1 − s2 y2j
+444	1	retain	The left folio appears above the completion of the positive-weight proof.		444   H The count for a sealed quantum memory
+444	2	retain	The weights may vary with r but are independent of the dial setting at fixed r.		All weights are positive and independent of s. For u = y2j , 0 ≤ u < 1 and
+444	3	retain	Strict positivity of 1-y squared prevents division by zero at either end of the dial.		1 − s2 u ≥ 1 − u > 0. Each summand is at most s2 times its value at s = 1. Finite
+444	4	retain	Sum the bounds over directions before integrating the shifted trace in r.		summation and integration prove the estimate. With s = 1 − 2p the fraction of
+444	5	retain	The lost fraction is 4p(1-p) of any nonzero starting coherence, including when p=1/2.		coherence removed is at least 1 − s2 = 4p(1 − p).
+444	6	revise	The other endpoint check is a second derivation, so it needs a reason to be here.	Use a closed ruler and give zero-weight directions explicit heights everywhere.	Checking the endpoints. Here is a second way to make the last step, including
+444	7	retain	A zero eigenvalue belongs to a direction carrying no probability.		a state with a zero eigenvalue. An eigenvalue here is the weight of one of the
+444	8	retain	Independent directions are counted even when two share their scale factor.		independent directions in which the table can be read. The sum over them counts
+444	9	retain	A repeated eigenvalue appears in the list once per eigenvector.		every direction, even when two weights happen to agree. An inverse such as
+444	10	retain	A resolvent here is the inverse after adding a strictly positive shift r.		(ρ + rI )−1 is called a resolvent. Its trace adds the numbers 1/( x + r ) for those
+444	11	retain	Adding its diagonal in an eigenbasis gives the sum of the positive reciprocals.		weights.
+444	12	retain	The closed interval offers a way to compare two finite endpoints.		The passage from these sums to entropy can also be checked on a closed interval.
+444	13	retain	The constant zero function eliminates ln zero on the whole ruler, including at its ends.		For a nonnegative eigenvalue x put f x (t) = x [ln x − ln(1 − t + tx )], assigning
+444	14	retain	F is a sum over a list of eigenvalues with their multiplicities.		the zero eigenvalue the constant zero function. Write Fa (t) = ∑ x∈a f x (t) and
+444	15	retain	R is the trace of a shifted inverse, and t determines r only on the interior.		R a (r ) = ∑ x∈a 1/( x + r ) for a spectrum a. For 0 < t < 1 put r = (1 − t)/t. Direct
+444	16	revise	“Direct differentiation and division” skips two steps the reader can check.	Differentiate one height and show the scalar polynomial division before summing.	differentiation and division give
+444	17	retain	The term counting the length of the spectrum comes from a 1+r term per direction.		Fa′ (t) = | a|(1 + r ) − ∑ x∈a x − r (1 + r ) R a (r ) /t.
+444	18	retain	The printed bracket groups all the terms before division by t.		                                          
+444	19	retain	All three spectra must use the same dimension, with zeros retained.		Use the spectra a, b, c of ρq , σ, ρ, counting all multiplicities. Their dimensions and
+444	20	retain	Equal traces cancel the linear-in-x terms regardless of the moment distributions.		traces agree. The weighted resolvent bound above therefore says that Fa − Fb −
+444	21	revise	The sign of the differential inequality comes from a negative prefactor.	Display the prefactor and the nonpositive resolvent bracket together.	q2 ( Fc − Fb ) has nonnegative derivative on (0, 1). Sketch that last combination as a
+444	22	retain	A nonnegative derivative makes the height nondecreasing to the right.		height above a ruler marked from zero to one. A nonnegative derivative says the
+444	23	retain	The far end has zero height because each contribution vanishes there.		height never goes down as you move right. Its right-hand end has height zero. Could
+444	24	retain	Positive starting height cannot fall to zero under that monotonicity.		the left-hand end be above zero? It would have to come down somewhere. The
+444	25	revise	The mean value theorem needs continuity at both ends.	Give end values and continuity when constructing the height functions.	mean value theorem makes that argument exact. The left-hand end is the signed
+444	26	retain	The sign at t=0 is important because F at zero is negative entropy in natural units.		entropy difference in natural units. This gives the inequality, and division by ln 2
+444	27	retain	The final bit inequality rescales the whole signed combination by ln 2.		gives it in bits. Here is the matrix identity behind the trace formula. If A = BC
+444	28	retain	The order of diagonal and outside factors reverses on inversion.		and X = B diag(yi )C, multiply B diag(1 + syi )C by C −1 diag((1 + syi )−1 ) B−1 . The
+444	29	retain	Multiplying the factors gives the identity on the positive-shift space.		product is the identity whenever the factors are invertible. Cycling the trace gives
+444	30	retain	The weights in the cycled trace are diagonal entries of B inverse times C inverse.		∑i ( B−1 C −1 )ii /(1 + syi ). Where do the two factors come from? Start with the state
+444	31	revise	“Start with the state itself” is ambiguous since A is the shifted washed state.	Define B from A's positive square root and the already selected eigenvectors.	itself. Factor A = LL∗ using the positive square roots of its eigenvalues. Diagonalize
+444	32	retain	The spectral factorization used here is the same one that produced the y's.		the Hermitian matrix L−1 X ( L−1 )∗ = V diag(yi )V ∗ and take B = LV, C = B∗ . The
+444	33	retain	Squared row lengths of B inverse explain the sign of each weight.		weights are the squared row norms of B−1 and are strictly positive because its rows
+444	34	retain	An invertible matrix has no zero row.		are nonzero. Applying B−1 on the left and its adjoint on the right to A ± X gives
+444	35	retain	Positivity of both endpoint matrices has already bounded every y strictly inside the unit interval.		a diagonal positive-definite matrix with entries 1 ± yi . Thus −1 < yi < 1. The
+444	36	retain	A positive shift works even on a singular input at s equal to either endpoint.		argument works at every r > 0 and −1 ≤ s ≤ 1 for a positive-semidefinite input
+444	37	retain	The general sign gate can be tested on an actual row and column.		and a sign flip whose square is the identity. For a chosen bit of the joint basis, use the
+444	38	retain	A sign gate contributes one factor for the row index and one for the column index.		diagonal gate with entry (−1)bi . Its square is the identity and conjugation multiplies
+444	39	retain	Agreement at the selected bit gives an even exponent and preserves the entry.		the (b, c) entry by (−1)bi +ci . The noisy output thus leaves entries with equal bit
+444	40	revise	The entropy expression needs real eigenvalues, not arbitrary real parts of complex numbers.	State exactly which positive numbers enter the logarithms.	indices fixed and multiplies the others by s. The entropy proof uses the real parts of
+445	1	retain	The folio and H.2 head precede the completion of the positivity discussion.		H.2 How much does one noisy tick take?   445
+445	2	revise	“Real parts of scalars” would suggest discarding a component of a valid state.	Keep complex table entries and identify the positive scalar spectrum being logged.	scalars to evaluate the logarithms. It allows a reference of arbitrary finite dimension
+445	3	retain	Zero eigenvalues use zero contributions without taking any log of zero.		and handles zero eigenvalues without taking their logarithms.
+445	4	revise	The tightened example needs to be connected back to the first small square.	Recall the actual .95852 surviving fraction and ask whether its slack holds uniformly.	Could the square be made smaller? Give the reader just one bit with a very
+445	5	retain	The uniform claim can be tested on a family with an arbitrarily small nonzero tie.		faint phase difference. As that difference dwindles, the fraction of coherence
+445	6	retain	It is the fraction left, not the absolute coherence, that approaches the squared factor.		that survives comes as close to the square as you please. Give the two diagonal
+445	7	retain	Replacing quarters by a/2 maintains a physical state for positive a below one.		entries weight 1/2 and the two off-diagonal entries weight a/2, with 0 < a < 1. Its
+445	8	retain	The two earlier directions give the eigenvalues as (1+a)/2 and (1-a)/2.		eigenvalues are (1 + a)/2 and (1 − a)/2. The coherence in natural units is therefore
+445	9	retain	Natural-log units do not affect the ratio of coherences.		g( a) = ((1 + a) ln(1 + a) + (1 − a) ln(1 − a))/2. The noisy state has coherence
+445	10	retain	The noisy state's argument is sa and both initial height and slope vanish.		g(sa). Since g(0) = g′ (0) = 0 and g′′ ( a) = 1/(1 − a2 ), you can bound the little
+445	11	retain	The curvature is bounded below by one up to a.		curve without guessing its shape. From zero to a its curvature g′′ stays between 1
+445	12	retain	Its upper bound depends on a, but is constant for the purpose of either integration.		and 1/(1 − a2 ). Start with zero slope and accumulate those bounds once to bound
+445	13	retain	Integrating twice from zero gives the two explicit quadratic bounds on height.		the slope, then again to bound the height. This gives a2 /2 ≤ g( a) ≤ a2 /[2(1 − a2 )].
+445	14	revise	The half limit applies both at a and at sa for fixed nonzero s.	Use the two limits separately and restore the s squared factor.	Divide by a2 and let a shrink. Both ends approach one half. The ratio of the two
+445	15	retain	For zero setting the surviving fraction is exactly zero for each nonzero tie.		coherences tends to s2 , including the zero ratio when s = 0.
+445	16	revise	A channel needs a concrete instance before the formal contraction proof.	Put one decoder on the reader's desk.	Why a channel contracts the comparison used here. Give the same decoder
+445	17	retain	Any output test can be reproduced on input if the decoder is available.		two possible inputs. If the reader could tell the outputs apart better than the inputs,
+445	18	retain	Running the same decoder before reading supplies the mechanism for simulation.		someone handed the inputs could just run that decoder and take the very same
+445	19	retain	The simulation motivates the claim but does not prove a logarithmic inequality.		reading. To make that reasoning pay in the count above we need it for one particular
+445	20	retain	Relative entropy must cover an impossible prediction as well as costly likely outcomes.		measure of how far apart two states are, including when one rules out an outcome
+445	21	retain	The receiving state and the planning state have different roles in that case.		that the other allows.
+445	22	retain	Natural units avoid log-base constants while proving contraction.		In natural units write D ( a∥b) = Tr a(ln a − ln b) on the support of a, with value
+445	23	retain	Infinite cost requires support of a extending outside b, not merely the presence of zeros.		+∞ if that support extends outside the support of b. The support is the part of the
+445	24	retain	The support consists of directions with positive input weight. The comparison uses two potentially different supports.		space where the state has positive weight. We’ll first show that mixing two pairs of
+445	25	revise	Mixing without an observed label must use the same probabilities on both sides.	Give the preparer a slip identifying the pair and then hide it.	preparations with the same chances cannot increase their average difference. To do
+445	26	retain	Linearity applies with the trial table held fixed, not after choosing an optimizer.		it, give a trial matrix X a score. In the two tables a and b each score is linear, so the
+445	27	retain	Optimizing separately on two known plans can only improve the average score.		best score on a mixture cannot beat the average of the separate best scores. The
+445	28	retain	The letter t has to be positive for the nonzero-r slot penalties to stay positive.		following formula connects that observation to the logarithms in D. For t > 0 define
+445	29	retain	The score's mixed linear term uses the real part because the trial slots can be complex.		Jt ( a, b) = sup 2 Re Tr( aX ) − Tr( X ∗ bX ) − t Tr( aX ∗ X ) .
+445	30	retain	The braces separated in the extraction delimit one optimization objective in the PDF.		
+445	31	retain	X is the choice under the supremum rather than another system over which we take a trace.		X
+445	32	revise	A one-number quadratic score belongs before the matrix formula.	Let the reader win exactly one point before offering a whole table of choices.	Try the score with one real slot first. A score 2w − w2 can be written 1 − (w − 1)2 .
+445	33	retain	The subtracted real square can't be negative.		Its highest value is one because the square you subtract cannot be negative, and
+445	34	retain	w equal to one is an actual maximizer in the toy example.		choosing w = 1 attains it. The letters supX in the formula ask how high a score you
+445	35	retain	The later best matrix score can be computed separately for each unrestricted slot.		can get by changing the whole table X. In the right coordinates each slot has its
+445	36	retain	The optimal slot uses one direction for the true input and one for the plan.		own square to complete. Take eigenbases aui = ri ui , bv j = s j v j and expand X in the
+445	37	revise	“Completing each complex square gives” skips both an amplitude and the maximizing value.	Write out a slot score, complete its square, and specify the winning entry.	basis |v j ⟩⟨ui |. Completing each complex square gives Jt = ∑i,j ri2 |⟨v j , ui ⟩|2 /(s j + tri ),
+446	1	retain	The appendix title and outer folio sit above the short continuation of the divergent-integral case.		446   H The count for a sealed quantum memory
+446	2	retain	The integral with positive z gives minus log z and both ends of the subtraction matter.		R∞              −1 − (1 + t )−1 ] dt = − ln z for
+446	3	retain	When r is zero the best slot contributes nothing even if both penalties vanish.		with zero contribution for ri = 0. Since          0 [( z + t )
+446	4	retain	The scalar integral formula assumes positive z. A zero planning weight needs a separate limit.		z > 0,
+446	5	retain	The infinity above the display belongs to the full score integral.		Z ∞
+446	6	retain	Subtracting the input trace over 1+t compensates the large-t contributions.		D ( a∥b) =         [ Jt ( a, b) − Tr( a)/(1 + t)] dt.
+446	7	retain	The integral starts at zero and is improper there when the plan excludes a possible outcome.		0
+446	8	retain	A zero planning eigenvalue only causes infinity when the positive actual direction overlaps it.		If s j = 0 overlaps a positive ri , its integral diverges at zero. All other nonzero
+446	9	revise	Zero-overlap summands do not give infinity times zero.	Explicitly discard slots carrying zero overlap.	summands have finite integrals. This proves the formula also for singular states. For
+446	10	retain	Linearity of each fixed trial score is the part that survives mixture before optimization.		fixed X the expression in braces is linear in the pair ( a, b). Taking its supremum and
+446	11	retain	Integrating the convexity bound needs cutoffs before taking improper limits.		integrating on truncated intervals, then taking limits, proves joint convexity of D.
+446	12	retain	Hiding a label asks for the state available to someone who cannot see that subsystem.		Picture a row label that can be 0 or 1. To hide that label, you want to keep
+446	13	retain	Pooling every contribution from both labels means adding their diagonal blocks.		what both rows contribute while losing every clue that depends on their names.
+446	14	retain	The sign average has to act on coupled row and column labels, canceling the cross terms.		Average the two sign choices first. Any entry coupling 0 to 1 comes once with a
+446	15	retain	Swapping both label values after washing distributes the surviving blocks.		plus and once with a minus, so it cancels. Now average the table with a copy whose
+446	16	revise	“Half the pooled result” is concrete with named blocks.	Start with P and Q and put (P+Q)/2 under each label.	labels have been swapped. Either label carries half the pooled result. Put the two
+446	17	retain	Both candidate preparations receive the identical averaging procedure.		preparations through the very same averaging. The mixing inequality just proved
+446	18	retain	The hidden-slip bound is exactly what lets us mix the common reversible operations.		says their difference cannot grow. Here is the same trick for any number of labels.
+446	19	retain	A shared isometric embedding preserves the two spectra apart from extra zero directions.		Relative entropy is unchanged by a common unitary or isometric embedding, as
+446	20	revise	The shift/phase trick needs a proof that it erases only off-label blocks.	Show how the power choices rotate a single matrix entry.	the eigenbasis formula shows. For a factor of dimension m, conjugate by each of
+446	21	retain	The power labels range over all m possibilities for each of the two operations.		the m2 products of the cyclic basis shift and the diagonal phase | j⟩ 7→ e2πij/m | j⟩,
+446	22	retain	The geometric sum kills unequal labels. Cyclic shifts move whole diagonal blocks.		on this factor alone. Averaging the phases kills off-diagonal blocks. Averaging the
+446	23	retain	The output has the pooled state tensored with the independent even label.		shifts distributes the sum of diagonal blocks evenly. The result is Tr2 ( a) ⊗ I/m,
+446	24	revise	The tensor factor cancels in log difference because it divides each eigenvalue by m.	Account for the m duplicate weights when adding the charges.	and likewise for b. The eigenbasis formula cancels the common tensor factor I/m.
+446	25	retain	Joint convexity now gives the partial-trace inequality.		Joint convexity therefore gives contraction under partial trace. Here I/m supplies
+446	26	retain	A uniform independent label has no correlation with either preparation.		an independent label with m equally likely values. It gives neither preparation an
+446	27	retain	Giving both preparations this same irrelevant label adds zero to their comparison.		advantage in the comparison.
+446	28	revise	The expression for V should come after the reader knows where the K tables came from.	Construct those tables as columns of positive-matrix factors.	Finally, if Λ( X ) = ∑l Kl XKl∗ with ∑l Kl∗ Kl = I, then Vx = ∑l Kl x ⊗ |l ⟩ is an
+446	29	retain	Every finite quantum channel has the stated representation under complete positivity and trace preservation.		isometry and Λ( X ) = Tr2 (VXV ∗ ). Every finite channel has this form: complete
+446	30	retain	Complete positivity names positivity even when an untouched reference comes along.		positivity makes its block matrix [Λ(|i ⟩⟨ j|)]ij positive by applying the channel to
+446	31	revise	The doubled sum is the outer product of a concrete doubled-index arrow.	Build that arrow before using its positive block table.	one half of ∑ij |i, i ⟩⟨ j, j|. Factor that matrix as a sum of outer products and read
+446	32	revise	The i-th block/column rule needs to recover the channel on each elementary input.	Compare block i,j of both positive-table expansions.	the i-th block of each vector as the i-th column of Kl . Trace preservation gives the
+446	33	retain	Trace preservation gives a sum of lengths squared equal to the original length squared.		displayed identity. This proves D (Λa∥Λb) ≤ D ( a∥b), including local decoders and
+446	34	retain	A one-answer channel makes both outputs identical and costs zero in the comparison.		two-outcome measurements. Applying it to the trace channel gives D ≥ 0. For
+446	35	retain	Planning for the even state subtracts actual entropy from ln m in natural units.		b = I/m, D ( a∥ I/m) = ln m − S( a) in natural units. This gives both the entropy
+446	36	retain	The bound on the uniform-plan bill gives both the entropy ceiling and monotonicity for an operation fixing that plan.		ceiling and the entropy increase under a channel fixing I/m.
+446	37	revise	“Watch two bits” repeats the previous proof without a question for this one.	Track a tie between 00 and 11 and ask which stair charges for it.	Now tick the whole memory. Watch two bits first. Noise on the first can use up
+446	38	retain	One site can lose the whole tie even though that tie connects two sites.		its own phase difference. Noise on the second can only make the first comparison
+446	39	retain	Noise at a second site cannot increase the relative entropy of the site-one comparison.		harder for the reader, since both sides undergo the same operation. For a whole
+446	40	revise	The induction has to show how one extra stair joins an already bounded list.	Build from an empty list and write out the new two-rise identity.	row we’ll count one bit and pass the remaining row to the same argument. Write
+446	41	retain	E means a full wash and D a partial one; the entropy difference is the height of a stair.		Ei for complete dephasing, Di for noisy dephasing and ci ( x ) = S( Ei x ) − S( x ). The
+446	42	revise	The contraction on another site requires it to commute with the complete wash.	State the compared pair and check the entry operations commute.	single-site estimate gives ci ( Di x ) ≤ q2 ci ( x ), and data processing on a different site
+447	1	retain	H.2 at the top belongs to the many-site calculation from the facing page.		H.2 How much does one noisy tick take?   447
+447	2	retain	Which two bit indices can differ means the row and column bits at one site.		gives ci ( D j x ) ≤ ci ( x ). On entries, Di multiplies an entry by q when its two bit
+447	3	retain	Once the same site has been completely washed, further sign noise there has no effect.		indices disagree and by one otherwise. Thus Ei Di = Ei and Ei D j = D j Ei . For a list
+447	4	retain	Use y for the state after all noisy sites except the singled-out one.		starting with i, let y be the result of the remaining noise maps. The coherence left
+447	5	retain	The remaining-site sum starts at the first completely washed landing.		after the layer is the sum of ci ( Di y) and the remaining-site coherence of Ei y. The
+447	6	revise	The two inputs are the dial bound and the common-channel contraction; make each inequality visible.	Bound c_i(D_i y), then bound c_i(y) by c_i(x).	first term is at most q2 ci ( x ) by the two inputs. For the second, commute Ei through
+447	7	retain	The second part is an application of the shorter-list proof to a changed starting state.		the remaining sites and apply induction to Ei x. The two bounds sum to q2 times
+447	8	retain	Cancel the entropy of the intermediate landing on both the noisy and original climb.		the initial coherence by cancellation of S( Ei x ). The empty list has zero coherence.
+447	9	revise	“Same diagonal” can obscure the safe's non-diagonal state within each block.	Compare complete-wash tables block by block on the memory string.	Since full dephasing gives the same diagonal before and after the layer, subtracting
+447	10	retain	Completing all site washes discards every entry crossing distinct memory strings.		gives the entropy gain. Applying complete dephasing bit by bit leaves precisely the
+447	11	retain	The box controls have to fix the uniform distribution on the whole joint space when extended by the untouched safe.		blocks whose memory strings agree. The unital control fixes the joint uniform state,
+447	12	retain	Compare the actual state with the fixed uniform plan before and after each control.		so contracting the relative entropy to that state proves that the control preserves the
+447	13	retain	The entropy floor between ticks means the controls never refund accumulated uncertainty.		entropy floor.
+447	14	retain	What a guaranteed final test requires should be stated as a lower bound on the post-noise quantity.		How many ticks will the room buy? If the reader can still pass the final test,
+447	15	retain	The requirement applies after every tick leading to that return, not only on the last step.		there had to be enough phase left just after each earlier tick. That tick has already
+447	16	retain	What the noise swallowed is the coherence decrease within that layer.		swallowed part of what was there. Add what each tick swallowed and compare it
+447	17	retain	Room counts entropy in bits, so the loss must first be equated to an entropy gain.		with the total room for uncertainty in the sealed machine. Put a = q2 . If the post-
+447	18	revise	“Exceeds” would erroneously suggest equality is excluded.	Use the weak inequality from the start and keep q squared visible.	noise coherence C ′ still exceeds the required readout ℓ, then (1 − a)ℓ ≤ a(C − C ′ )
+447	19	retain	The multiplication by one minus q squared works at the fair-noise endpoint too.		follows by multiplying ℓ ≤ C ′ by 1 − a and using C ′ ≤ aC. The diagonal is fixed, so
+447	20	retain	The joint entropy ceiling bounds the sum because the intertick operations cannot reduce entropy.		C − C ′ equals the entropy gain. Sum over ticks and use the final entropy ceiling. For
+447	21	retain	d_R counts independent safe directions and n counts box bits.		n memory bits and a reference with d R possible basis states, the joint entropy can
+447	22	retain	The initial joint entropy is deducted once from the full joint capacity.		reach at most n + log2 d R bits. Subtract its starting entropy S0 to get the most that
+447	23	retain	We still need an observable lower bound for the residual coherence floor.		all the ticks together can use up. The final test below tells us how large ℓ must be.
+447	24	retain	At half flip probability every memory site loses its off-block entries completely.		At p = 1/2 every qubit is completely dephased in one layer. The joint state is
+447	25	retain	Classical memory labels can remain correlated with reference states after a wash.		then a mixture of products of reference states and classical basis states. Further
+447	26	retain	Independent clean blanks are local resources and can't bring back the correlations lost with the phase.		operations on the computer, including adding independent blank qubits, preserve
+447	27	revise	“Separability” needs something I can try with the reference withheld.	Try reading the shared classical label or adding a local spare.	separability from the reference. There is a quick way to see the limit on the final
+447	28	retain	A perfectly matched ordinary label still doesn't recover quantum interference.		test. Imagine that the sealed machine and the safe share only an ordinary random
+447	29	retain	It is the locality of the remaining computation, not the absence of correlation, that matters.		label. Even if that label matches perfectly on both sides, no later operation inside
+447	30	retain	Ask for the best possible pass chance after fully washing all memory sites.		the machine can turn it into a fresh shared quantum pair. Here is the best such a
+447	31	retain	The return test can check k entangled pairs jointly.		preparation can do when the test asks for several pairs at once.
+447	32	retain	d is the safe's and decoded register's dimension, not the number of original box strings.		Let the reference and decoded register each have dimension d = 2k . For an input
+447	33	retain	a_j(i) is indexed by both the safe direction and the computer basis label.		pure state, write a j (i ) for the amplitude at reference index i and computer basis
+447	34	revise	“Incoherently” hides the choice between adding amplitudes and adding probabilities.	Show that the wash makes distinct box strings separate probability contributions.	index j. After complete dephasing, different j contribute incoherently. For a decoder
+447	35	retain	l names decoder alternatives and is separate from the basis label j.		with several possible ways to produce the output, label the ways by l. Each has
+447	36	retain	Kraus operators name the branch tables the previous calculation constructed.		a table of amplitudes Kl , called a Kraus operator. The reader sees the combined
+447	37	retain	b_jl(i) supplies the returned amplitude that can match safe string i.		output, with the branch label gone. Let b jl (i ) = ⟨i |Kl | j⟩. The output overlap with
+448	1	retain	The left-page running title precedes the many-pair overlap formula carried from the previous page.		448   H The count for a sealed quantum memory
+448	2	retain	The prepared arrow is normalized with one over the square root of d.		d−1/2 ∑i |i, i ⟩ is
+448	3	retain	The squared magnitude is on the coherent match sum for a single j,l.		2
+448	4	retain	The factors of one over d come from the squared target normalization.		1                                1                        1
+448	5	retain	The sum over i is inside the squared magnitude; mixing over j,l comes later.		d∑    ∑ a j (i)bjl (i)           d∑
+448	6	retain	The dot-product inequality gives the product of norms squared for this branch.		≤       ∥ a j ∥2 ∑ ∥b jl ∥2 = .
+448	7	retain	The indices j,l are summed after the matching-string sum within one branch.		j,l i                            j          l
+448	8	retain	The final denominator d is the joint-string count, with no extra factor of dimension from the decoder.		d
+448	9	retain	The completeness relation for the K tables is needed for every fixed label j.		The inequality is complex Cauchy–Schwarz. The last equality uses ∑l Kl∗ Kl = I
+448	10	retain	The pure input's squared amplitudes over all i,j add to one.		on each basis vector and trace one for the input. Summing over a pure-state
+448	11	retain	Averaging over pure inputs cannot raise the maximum pass probability of a mixture.		ensemble gives the same bound for every mixed input. Independent blanks and
+448	12	retain	Blank supply and later local decoding cannot fix complete loss of entanglement at the fair endpoint.		subsequent local operations are included in the decoder. For one pair, fidelity above
+448	13	retain	One pair scoring above a half requires zero ticks at this endpoint.		1/2 therefore requires zero noise layers at this endpoint. The rate involving division
+448	14	retain	The sheet-rate division uses q squared only when p differs from one half.		by (1 − 2p)2 applies away from p = 1/2.
+448	15	retain	At general p the actual output and comparison receive the same two-outcome test.		For general noise, the binary measurement used in the main proof has success
+448	16	retain	s is the separate comparison's score and can be much smaller than two to the minus k.		probabilities F for the output and s ≤ 2−k for a separable comparison state. For
+448	17	retain	h(F) is the uncertainty of the actual output coin.		0 < s < 1, its relative entropy in bits uses h( F ), the uncertainty in bits of a coin that
+448	18	revise	The logarithms in natural units need a log-base conversion to use bits.	Use bits for outcome prices and identify the natural-unit log expression separately.	comes up heads with chance F. In bits the result is −h( F ) − [ F ln s + (1 − F ) ln(1 −
+448	19	retain	F weights the charge for predicting a YES using s.		s)]/ ln 2. Since ln s ≤ −k ln 2 and ln(1 − s) ≤ 0, this is at least kF − h( F ). When
+448	20	retain	The tangent at one bounds ln by a line and handles F at equality one half.		k = 1 and F ≥ 1/2, the tangent inequality ln z ≤ z − 1 gives
+448	21	retain	The sign of the final product uses F above half and s below half.		F ln(2s) + (1 − F ) ln(2(1 − s)) ≤ (2F − 1)(2s − 1) ≤ 0.
+448	22	retain	If the washed plan refuses a possible YES then the directed divergence is infinite.		The lower bound becomes 1 − h( F ). At s = 0 a positive F has infinite relative
+448	23	retain	At zero actual YES chance the general lower bound reduces to zero.		entropy; if F = 0 the bound kF − h( F ) is zero. With k = 0 the bound is immediate
+448	24	retain	A zero-pair test has a nonpositive claimed floor, so nonnegativity suffices.		from nonnegativity of relative entropy.
+448	25	retain	Diagonalizing each factor gives counterfactual pure-arrow preparations whose mixture is the same state.		For a separable comparison state, diagonalize each factor of each product in its
+448	26	retain	The two eigenvalues multiply in each product contribution.		finite convex decomposition. Distributing the tensor products gives an ensemble
+448	27	retain	The outer mixture probabilities multiply those two weights.		of product vectors (wi , ai , bi ), since the new weights are the original probabilities
+448	28	retain	With unnormalized arrows their lengths must be retained when computing the trace.		times the two eigenvalues. Its trace is ∑i wi ∥ ai ∥2 ∥bi ∥2 = 1, including when the
+448	29	retain	Complex amplitudes need the absolute-value version of the dot-product bound.		vectors are subnormalised. The same complex Cauchy–Schwarz inequality bounds
+448	30	retain	Total input weight one bounds the mixed pass score by one over d.		its test probability by this sum divided by 2k . Substitution in the binary measurement
+448	31	retain	This produces the comparison that may be fed into the two-outcome relative-entropy inequality.		inequality above gives the measured lower bound directly for every such ensemble.
+448	32	revise	Picking a tick means choosing a preparation for comparison, not modifying the original sample.	Run a separate trial with that one frame completely washed.	Which tick supplies the comparison? Stop the film at a tick, rub out all the phase
+448	33	retain	The same remainder of the film has to follow the selected frame in both preparations.		in that frame, then let the decoder finish just as before. That gives a particular state
+448	34	retain	Summed small bills force one output comparison to have a small bill.		to put beside the actual output. Do the same at each tick. If the sum of the differences
+448	35	retain	The comparison state is a specific decoded alternative, not an unspecified best fit.		is small, at least one of these actual frames must give a small difference. For each
+448	36	retain	Complete dephasing is applied to the post-noise frame of the particular tick t.		layer, take the completely dephased state at that layer and apply the remaining local
+448	37	retain	The actual eventual output is omega regardless of which frame we use in the other experiment.		decoder. Call the result σt . The data-processing and entropy-sum argument bounds
+448	38	retain	The total bound is the entropy budget times the surviving-to-lost fraction.		the sum of D (ω ∥σt ) by q2 (n + log2 d R − S0 )/c p . For T > 0, at least one term is no
+448	39	retain	Only a nonempty collection of ticks is guaranteed a minimum bounded by its average.		larger than the average. The comparison stays separable through the decoder for
+448	40	retain	The surviving safe block has the same fixed memory label in row and column.		the following entrywise reason. Writing Bj (i, i′ ) = ρt ((i, j), (i′ , j)), the completely
+448	41	retain	The quadratic form of a diagonal block is inherited from the positive whole state.		dephased state is ∑ j Bj ⊗ | j⟩⟨ j|. Each Bj is positive because its quadratic form is
+449	1	retain	The running head stands above the end of the positivity argument.		H.2 How much does one noisy tick take?   449
+449	2	retain	The trace of a particular block is the chance of its memory string.		the input quadratic form on vectors supported at j. Its trace w j is nonnegative and
+449	3	retain	A positive block whose nonnegative eigenvalues sum to zero vanishes.		∑ j w j = 1. A block with w j = 0 vanishes since all its eigenvalues are nonnegative.
+449	4	retain	Normalize only the positive-weight blocks before associating each with a definite box state.		After the decoder Λ, every remaining term is the product of the states Bj /w j and
+449	5	retain	The product after applying the local decoder carries the same chance weight as its input block.		Λ(| j⟩⟨ j|) with weight w j .
+449	6	retain	The symmetric difference of the two output tables is Hermitian and has real eigenvalues.		To pass from this chosen term to trace distance, diagonalize ω − σt and measure
+449	7	retain	A YES subspace of its nonnegative directions collects every positive probability difference.		the projection onto its nonnegative eigenvalues. If the two probabilities are a and b,
+449	8	retain	The probability difference in the selected test is half the trace norm.		then ∥ω − σt ∥1 = 2( a − b): the eigenvalues sum to zero, so the positive and negative
+449	9	retain	Equal trace makes the sum of negative magnitudes equal to the sum of positive ones.		parts have the same total size. In natural units the two-outcome relative entropy is
+449	10	retain	The two-outcome information lower bound requires a proof and a correct log unit.		at least 2( a − b)2 . For a count you can see, suppose the differences in three diagonal
+449	11	retain	The signed three-outcome example gives the reader a numeric version of the optimizing test.		entries are +0.2, +0.1, −0.3. Ask whether you landed on one of the first two. Its
+449	12	retain	Summing 0.2 and 0.1 gives the YES probability difference of 0.3.		probability changed by 0.3. Add up the sizes of all three differences and you get 0.6,
+449	13	retain	The absolute sum 0.6 counts the positive contribution and its matching negative side.		twice that change. In the directions that diagonalize the difference, exactly the same
+449	14	retain	Diagonalization makes this classical arithmetic valid for the quantum difference.		counting works for the quantum tables. To get the logarithmic inequality, subtract
+449	15	retain	Subtract the squared lower bound from the directed binary bill to check its sign.		2(z − a)2 from a ln( a/z) + (1 − a) ln((1 − a)/(1 − z)). At z = a the result is zero.
+449	16	retain	The derivative's sign follows from z-a times a square over a positive denominator.		Its derivative for 0 < z < 1 is (z − a)(1 − 2z)2 /[z(1 − z)]. The mean value theorem
+449	17	retain	At a boundary actual probability the vanishing term is dropped before differentiating.		on the interval between a and b gives the bound, including a = 0, 1 by dropping the
+449	18	retain	A plan fixed to zero or one gives infinite cost unless the actual probability agrees.		zero-mass term. For b = 0, 1 finite relative entropy forces a = b. Data processing
+449	19	retain	The projection is a common measurement channel, so its bill is bounded by the state bill.		on this projection and conversion back to bits give ∥ω − σt ∥21 ≤ 2 ln(2) D (ω ∥σt ).
+449	20	revise	Changing the selected tick here can forfeit the earlier small relative-entropy witness.	Use the same minimum-bill tick already chosen and bound its trace norm directly.	Choose a tick with the smallest squared distance. Even if several tie, any one of them
+449	21	retain	One and the same separable comparison needs to meet both conclusions, including a possible tie in the minimum.		supplies the required comparison. After the decoder the same mixture of products
+449	22	retain	The measured lower bound can be applied to every such product mixture.		gives both the relative-entropy bound and the bound on the final test. Taking the
+449	23	retain	The infimum over all mixtures is no larger than the cost of a particular actual comparison.		infimum over all such mixtures can only lower the relative entropy. The logarithms
+449	24	retain	The logarithmic factor converts between nats and bits in the trace-norm estimate.		in the measurement calculation were natural, so divide by ln 2 to get bits. The claim
+449	25	retain	The internal claim ledger genuinely identifies which stronger clause this calculation supplies.		ledger records this bound in row 91b.
+449	26	retain	A waiting zero kept behind a sealed lid is the resource simulating an incoming blank.		Handing in a blank. Put tomorrow’s clean bit in the box today, marked as waiting.
+449	27	retain	A swap changes what the working machine can access without destroying the old correlation.		A waiting zero is safe under this noise. When a bit needs wiping, swap it with that
+449	28	retain	The retired slot must never again be consulted by a control.		waiting bit and set the old one aside forever. The question is whether a reader can
+449	29	retain	Keeping the safe in the comparison tests even initially entangled old bits.		tell this arrangement from a real wipe, even when the old bit was tied to the half in
+449	30	retain	Every joint reading on active slots and safe has to be accounted for.		the safe. We can follow the entries that the reader gets to see. First try it with a bit
+449	31	retain	Sliding two visible slips introduces the bookkeeping before the quantum sum.		you can see. Slide two slips past each other.
+449	32	retain	The live and other headings name places whose contents can change at the swap.		live slot     other slot
+449	33	retain	Before the swap the old value is live and the spare is zero.		before old bit       waiting zero
+449	34	retain	After the swap zero is live and the old one is retired.		after      zero    old bit, retired
+449	35	retain	The safe's old match moves to the retired slot on the swap.		Imagine the old bit matched a slip locked in the safe. That match has moved to the
+449	36	retain	Opening only the live slot returns a definite zero.		retired slot. Anyone allowed to open only the live slot will always find zero. For
+449	37	retain	Reading the whole permitted interface is stronger than inspecting the reset bit alone.		a quantum bit we need to check every possible reading of the live slots together
+449	38	retain	The term partial trace now refers to the block sum proved earlier in the chapter.		with the safe. To trace out the retired slot means to calculate those readings while
+449	39	retain	The block A_z still contains every safe and accessible label.		ignoring its label. Here is the calculation. Write Az for the active matrix block when
+449	40	retain	The visible table is the sum over agreeing retired row and column strings.		both indices of the retired register are z. The live state is ∑z Az . A channel on
+450	1	retain	The final even-page title belongs to the end of H rather than the following strip appendix.		450   H The count for a sealed quantum memory
+450	2	retain	A common linear live operation commutes with summation over the hidden label.		the live system has each output entry a finite linear combination of input entries
+450	3	retain	Linearity is the property needed here, regardless of how one writes the complex entries.		(with real and imaginary parts taken separately). It therefore commutes with this
+450	4	retain	A retired bit's sign noise fixes exactly the indices used in the diagonal-block sum.		sum. Noise on a retired bit multiplies its (r, c) entry by 1 for r = c and by 1 − 2p
+450	5	retain	Every diagonal block of the retired system survives, including all live off-diagonal entries inside it.		otherwise, so all the diagonal blocks used in the sum are fixed. A blank still waiting
+450	6	retain	A waiting zero's sole weight is a fixed entry of this noise.		for use has its only entry at (0, 0), which is also fixed. Handing out this bit tensors
+450	7	retain	Handing it over appends the previously independent zero on the active side.		the active matrix with its pure zero state.
+450	8	retain	Fixing the other live indices separately includes off-diagonal safe correlations.		For a reset, fix both indices of every other live system, including the reference.
+450	9	retain	A two-by-two array is enough to check the selected live bit for each fixed pair of outside labels.		Call the resulting two-by-two array A(u, v). After swapping the reset bit with a
+450	10	retain	After the swap the live row and column must both be zero.		waiting blank, the entry with new live indices (r, c) and retired indices (i, j) equals
+450	11	revise	The indicator notation hides what happens to each possible live entry.	Give the entire new two-by-two array after tracing out the retired bit.	1r=c=0 A(i, j). Summing the two diagonal retired entries gives 1r=c=0 [ A(0, 0) +
+450	12	retain	The surviving (0,0) entry is the sum of the old two diagonal values.		A(1, 1)], the reset channel, even when the old bit was entangled with the reference.
+450	13	retain	A separate retired label in each previous block enlarges the sum without changing the induction claim.		Each old block Az now contributes two diagonal blocks. Thus the sum still gives the
+450	14	retain	The unchanged starting block and the verified step types establish the invariant through a schedule.		specified live state after every event, by induction from the one initial block. Each
+450	15	retain	Each actual use consumes one fresh blank counted once.		hand or reset consumes exactly one waiting blank. At the final read the enlarged
+450	16	retain	The same output table therefore gives the same reading statistics from the enlarged computer.		computer has used a additional slots and has the same output. The entropy budget
+450	17	retain	Room increases by the number of extra clean slots and entropy at the start does not increase.		consequently has n + a in place of n. For q = 1 − 2p ̸= 0 division by q2 > 0 yields
+450	18	retain	The division applies only when q is nonzero.		the stated rate. The schedule induction, swap identity and rate rearrangement are
+450	19	revise	A repository filename shouldn't carry the proof of the final resource inequality.	Show the enlarged inequality and finish the rearrangement on the page, leaving the proof map to locate the check.	checked in ch21_blank_supply.v.
 451	1	pending			APPENDIX I
 451	2	pending			Working out the strip, the tree
 451	3	pending			and the registers

@@ -1,12 +1,12 @@
-\begin{thfigure}{Fold the drawing along the sloping line in either square. The two halves match. The two entries on the fold never felt the shake.}
+\begin{thfigure}{Follow a corner off the dashed fold. The first two tables show the alternatives. The last is what a reader gets when the coin is hidden: give the first table weight $0.99$ and the second weight $0.01$. Now try the same count on either number on the fold.}
 \begin{tikzpicture}[x=1cm,y=1cm]
-\foreach \x/\entry/\title in {0/{0.25}/before,5/{0.245}/after averaging the shake}{
+\foreach \x/\entry/\title in {0/{0.25}/no flip,4/{-0.25}/sign flipped,8/{0.245}/coin hidden}{
     \begin{scope}[xshift=\x cm]
       \draw[th pen] (0,0) rectangle (3.2,3.2);
       \draw[th faint] (1.6,0)--(1.6,3.2) (0,1.6)--(3.2,1.6);
       \draw[th faint,dashed] (0,3.2)--(3.2,0);
       \foreach \a/\b/\val in {0.8/2.4/{0.5},2.4/0.8/{0.5},2.4/2.4/\entry,.8/0.8/\entry}{
-        \node[fill=th-paper,inner sep=1pt] at (\a,\b) {\val};}
+        \node[fill=th-paper,inner sep=1pt] at (\a,\b) {$\val$};}
       \node[th label] at (1.6,3.62) {\title};
     \end{scope}}
 \end{tikzpicture}

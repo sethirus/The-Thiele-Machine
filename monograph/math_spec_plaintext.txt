@@ -80,22 +80,22 @@ Contents
 24 Keeping without the heat (book chapter 21)                                                   66
   24.1 How much does one noisy tick take? . . . . . . . . . . . . . . . . . . . . . . . . . 69
 
-25 Time, space and the toll (book chapter 22)                                                   81
-  25.1 Why the penny coordinates determine a mixing table . . . . . . . . . . . . . . . . 88
-  25.2 How soon can a register show the answer? . . . . . . . . . . . . . . . . . . . . . . 99
-  25.3 What four registers can do after answer ten . . . . . . . . . . . . . . . . . . . . . 100
-  25.4 Five registers reach answer 29 before five pennies . . . . . . . . . . . . . . . . . . 101
-  25.5 Reaching the root with the last penny . . . . . . . . . . . . . . . . . . . . . . . . 116
-  25.6 Turn the tree around . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 124
+25 Time, space and the toll (book chapter 22)                                                   84
+  25.1 Why the penny coordinates determine a mixing table . . . . . . . . . . . . . . . . 91
+  25.2 How soon can a register show the answer? . . . . . . . . . . . . . . . . . . . . . . 102
+  25.3 What four registers can do after answer ten . . . . . . . . . . . . . . . . . . . . . 103
+  25.4 Five registers reach answer 29 before five pennies . . . . . . . . . . . . . . . . . . 104
+  25.5 Reaching the root with the last penny . . . . . . . . . . . . . . . . . . . . . . . . 119
+  25.6 Turn the tree around . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 127
 
 
 
                                                 2
-    25.7 Exact times for the height-five tree . . . . . . . . . . . . . . . . . . . . . . . . . . 125
-    25.8 What has to stay down to run at full speed? . . . . . . . . . . . . . . . . . . . . . 127
+    25.7 Exact times for the height-five tree . . . . . . . . . . . . . . . . . . . . . . . . . . 128
+    25.8 What has to stay down to run at full speed? . . . . . . . . . . . . . . . . . . . . . 130
 
-26 What’s shown, what’s chosen, what’s argued (book chapter 23)                                   130
-    26.1 What did the reader get? . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 137
+26 What’s shown, what’s chosen, what’s argued (book chapter 23)                                   133
+    26.1 What did the reader get? . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 140
 
 
 1    Notation
@@ -3749,7 +3749,7 @@ These bounds hold for the infimum over σ, which gives (b). For (c), choose amon
 decoded comparisons a layer with least divergence. Its divergence is at most the sum of the T
 post-noise coherences divided by T . The preceding gain bound controls that sum. Applying
 ∥ω − σ∥21 ≤ (2 ln 2)D(ω∥σ) gives (c). The proofs for singular states, the binary endpoints, the
-trace-distance inequality and general channels are given on page 72 and in the calculations
+trace-distance inequality and general channels are given on page 73 and in the calculations
 following it.
 
                                                           68
@@ -3788,413 +3788,581 @@ which is the claim.
 
 24.1    How much does one noisy tick take?
 
-Put a zero in the memory and this noise can tick all night without rubbing it out. The harder
-job is to keep a quantum bit. Take two ways of preparing one that both give heads or tails at
-even chances if you read them as zero or one. They differ by the sign between the two parts. A
-reader who can compare the parts can tell the preparations apart every time. Flip that sign at
-random with chance one half and both preparations give exactly the same mixture. No choice of
-reader can now tell them apart from the bit alone.
-What if the chance of a flip is only one in a hundred? Put the chances of zero and one on the
-diagonal of a little square table. The entries across from that diagonal carry the phase that the
-reader can still use. A flip changes their sign. Averaging the two possible outcomes multiplies
-them by 0.99 − 0.01 = 0.98. What we want to count is how much more uncertain the table
-would become if we rubbed those entries out altogether. That’s the coherence counted here.
-Try a little table you can follow by eye. Give each diagonal entry 1/2 and each off-diagonal entry
-1/4. A flip makes both quarters negative. After our one-in-a-hundred shake, either off-diagonal
-entry is (99/100)(1/4) + (1/100)(−1/4) = 0.245. The halves haven’t moved. Rub out the
-two entries of 0.245 and compare the uncertainty before and after. How much smaller is that
-difference than when we rubbed out two whole quarters? The entries themselves kept a fraction
-0.98. The claim about uncertainty is stronger. Its surviving fraction is at most 0.982 . That’s
+I’d like to see that square appear in a table small enough to do on paper. Take a single bit.
+Prepare it with equal 0 and 1 contributions, both positive. Call that preparation plus. Reverse
+the sign on the 1 contribution and call the result minus. The ordinary 0-or-1 reader gives even
+odds on either preparation. A reader set to distinguish plus from minus gets the right answer
+every time. Now put a fair hidden sign flip between the preparation and the reader. Start with
+plus and the reader gets half plus, half minus. Start with minus and it gets the very same
+mixture. Nobody handed just that bit can tell which preparation you started with.
+Try a less noisy tick. Give the coin a one-in-a-hundred chance of flipping the sign. Here’s a
+different starting bit: prepare plus three quarters of the time and minus one quarter of the
+time. For the numerical reading it still has equal chances of 0 and 1. Write those chances down
+the diagonal of a square table. Across the other diagonal go the ties between 0 and √ 1. A pure
+plus has a tie of 1/2 in each of those places, the product of two amplitudes 1/ 2. A pure
+minus has −1/2 there. Our mix therefore puts (3/4)(1/2) + (1/4)(−1/2) = 1/4 in each place.
+Those quarters can change sign; they’re doing a different job from the probabilities on the main
+diagonal.
+
+
 
 
                                                 69
-where the square has to be earned. At flip chance p, write q = 1 − 2p for the factor on the entries
-and cp = 1 − q 2 for the least fraction of the coherence that the bound says a tick must use up.
+                           no flip                 sign flipped                 coin hidden
 
 
-                                    before                  after averaging the shake
-
-
-                             0.5             0.25                   0.5       0.245
+                     0.5         0.25             0.5        −0.25             0.5       0.245
 
 
 
-                             0.25            0.5                0.245          0.5
+                    0.25             0.5        −0.25         0.5             0.245        0.5
 
 
-Fold the drawing along the sloping line in either square. The two halves match. The two entries on the fold never
-                                                   felt the shake.
+Follow a corner off the dashed fold. The first two tables show the alternatives. The last is what a reader gets when
+the coin is hidden: give the first table weight 0.99 and the second weight 0.01. Now try the same count on either
+                                                 number on the fold.
 
 
-Try the count with three memory bits, one reference bit safe from the noise, and a reader who
-wants one perfect quantum pair back. Give each memory bit a one-in-four chance of a sign flip
-at each tick, independently. The square in this case is one quarter. We’ll show that the same
-fraction bounds what survives when the whole row ticks, and that a perfect return needs at least
-one bit of coherence left after each tick. To have one left out of four, there had to be at least
-four before the tick. At least three went into uncertainty. Even starting with the whole thing
-perfectly prepared, three memory bits and one reference bit have room for at most four bits of
-uncertainty altogether. Two such ticks would need room for six. So two ticks are already out.
-The calculation below earns both parts of that count.
-Start with just one noisy bit. Keep the other half of the reader’s test in a safe. Allow anything
-of finite size in that safe. Write the whole state as ρ. Call the sign flip U = I ⊗ Z. That circled
-times sign joins two instructions. Leave the safe alone (I) and apply the sign flip (Z) to the
-exposed bit. When we join two bit labels in this way, the combined labels are 00, 01, 10 and
-11. Average a flipped and an unflipped table in equal amounts to get σ = (ρ + U ρU )/2. What
-that average rubbed out is X = ρ − σ. Put a fraction s of it back and you have ρs = σ + sX.
-Apply the sign flip once more. The part left after rubbing out stays put, and the part you put
-back changes sign. In the compact notation, conjugation by U exchanges ρs and ρ−s and fixes σ.
-Thus their entropies are equal, and rubbing away all the phase in either gives σ. Write S for
-uncertainty in bits. Read the left side below as the uncertainty gained by rubbing out the part
-still there at setting s. The brackets on the right ask how much you would have gained from the
-full starting table. We will show
+On the trials where the coin says leave it alone, a quarter stays a quarter. On the trials where it
+says flip, that quarter becomes a negative quarter. For the reader who doesn’t get the coin, the
+entry is
+                            (99/100)(1/4) + (1/100)(−1/4) = 0.245.
+The diagonal halves haven’t moved. The ties kept 0.245/0.25 = 0.98 of their size. How much
+coherence did the bit keep? That’s a count in bits of uncertainty. Let’s actually do both counts.
+Give the two columns of the starting table weights 1 and 1, multiply and add across each row.
+You get (3/4, 3/4) back. Try 1 and −1 instead. You get (1/4, −1/4). Each arrow comes back
+pointing the same way, scaled by a number. The two numbers, the eigenvalues, are the chances
+for the plus/minus reading. We already know they ought to be three quarters and one quarter
+because that’s how we dealt them. A quarter carries two bits of surprise. Three quarters carries
+log2 (4/3), about 0.415 bits. The average is (3/4) log2 (4/3) + (1/4)2, about 0.81128 bits. Wash
+the two ties right out and both chances become a half, giving one bit. The coherence before
+noise was the difference, about 0.18872 bits.
+Do the very same thing with 0.245 in the two corners. The scale factors are now 0.5+0.245 = 0.745
+and 0.5 − 0.245 = 0.255. Their entropy is about 0.81911 bits, leaving about 0.18089 bits of
+coherence. The surviving fraction is about 0.95852. The bound says at most 0.982 = 0.9604.
+You can see a little daylight between them. What makes the bound hold for every starting table,
+even when the bit is tied to something a reader has locked in a safe?
+Here’s why that fraction matters. Give each of three memory bits an independent one-in-four
+flip chance. The ties of one noisy bit then keep a factor 1 − 2(1/4) = 1/2. The squared factor is
+1/4. The stair argument extends it to all three bits. If a perfect return were possible, the joint
+test would require at least one bit of coherence after each tick. To have one left after keeping at
+most a quarter, the box and safe together would need at least four before the tick. At least three
+would go into uncertainty. Two ticks would cost at least six, more than the four bits of room in
+three box bits and one safe bit. Even one tick can fail the perfect test: independently give each
+site a full wash with chance a half, and otherwise leave it alone. That’s the specified one-in-four
+flip chance. All three can wash out together with chance 1/8, and that branch passes at most
+half the time. The score is at most 15/16 even if everything else goes right. The entropy budget
+is the argument that still works when the reader allows occasional misses.
 
-                          S(σ) − S(ρs ) ≤ s2 S(σ) − S(ρ)                  (−1 ≤ s ≤ 1).
+
+Where the square comes from. Start with one exposed bit again. Leave everything else in
+the safe, which can have any finite number of independent directions. Write ρ for the whole
+table. A sign flip on just this bit is U = I ⊗ Z: the circled times joins the instruction to leave
+the safe alone (I) to the sign flip on the bit (Z). If the safe holds one bit, for example, the joint
+labels are 00, 01, 10 and 11. Now U changes sign on 01 and 11. To change the state’s table
+
+
+                                                        70
+you apply U on both sides, once for the row label and once for the column label. In the entry
+linking 01 and 11 both signs change, leaving their product alone. In the entry linking 00 and 01
+just one changes.
+Mix the original table and its mirror evenly. Call their average σ = (ρ + U ρU )/2 and the part
+that it washed away X = ρ − σ. Set the dial to s by making ρs = σ + sX. This gives a genuine
+mixture of the two mirrors with weights (1 + s)/2 and (1 − s)/2 whenever −1 ≤ s ≤ 1. Turning
+the sign over exchanges ρs and ρ−s , so their entropies agree. Their even mixture is always σ.
+Write S for entropy in bits. Our goal can now be read as a comparison of two gains from washing
+out the exposed bit:
+                               S(σ) − S(ρs ) ≤ s2 S(σ) − S(ρ) .
                                                                 
 
-
-You can read the uncertainty of the little square by hand. Give both columns the same weight,
-one apiece. Each row then gives you 1/2 + 1/4 = 3/4. Give the columns opposite weights, 1
-and −1. The rows return 1/4 and −1/4. Those two patterns come back with their shape intact,
-scaled by 3/4 and 1/4. Those scale factors are the eigenvalues. They add to one and act like the
-two chances when we count uncertainty. After rubbing out the quarters both chances are 1/2.
-The bigger tables below use exactly that idea. Try the uncertainty count on those two chances.
-A half carries one bit of surprise when it turns up, a quarter carries two. For three quarters, ask
-what power of two gives 4/3. It’s about 0.415, since 20.415 is about 1.333. That’s the surprise in
-bits for the more common outcome. Give each outcome its chance as a weight. The average is
-about (3/4)(0.415) + (1/4)(2) = 0.811 bits. After rubbing out the quarters you have two even
-chances, one bit. The difference, about 0.189 bits, is the coherence this particular table had to
-
-                                                       70
-lose. That’s how you get S from the table’s eigenvalues. The trace of a table, written Tr, adds
-the diagonal entries, and also equals the sum of the eigenvalues.
-Why all the inverses in the next calculation? A possible state can have probability zero. Its
-contribution to uncertainty is exactly zero, but taking its logarithm on its own would break
-the calculation. There is a way to write the whole contribution x ln x using only divisions by
-positive numbers.
-Try the arithmetic first with ordinary numbers. At s = 1/2 and y = 1/2, the two fractions we
-will average are 1/(1 + 1/4) = 4/5 and 1/(1 − 1/4) = 4/3. Their average is 16/15, just 1/15
-above one. Repeat with s = 1. Now you average 2/3 and 2, which puts you 1/3 above one.
-When we halved s, the excess shrank to less than a quarter of what it was. If that works for
-every direction in the table, adding their contributions keeps the same bound. The calculation
-below puts the table into directions where this little division works.
-Think of the integral as adding up thin strips. At position r the expression in brackets gives the
-signed height of a strip. Multiply by its tiny width and add along the row. The top limit L says
-how far to go; the infinity sign says to see what the sum approaches as L grows. For x > 0 the sum
-up to L is x[ln(1+L)−ln(x+L)+ln x]. The first two logs together  R∞
-                                                                     give the log of (1+L)/(x+L),
-which approaches the log of one, or zero. That leaves x ln x = 0 [x/(1 + r) − x/(x + r)] dr. The
-same formula holds for x = 0 with 0 ln 0 = 0. Apply it to the eigenvalues of each density matrix.
-The terms with denominator 1+r cancel because the traces are one. Using x/(x+r) = 1−r/(x+r),
-the entropy difference in bits becomes
-                              1
-                                    Z ∞
-                                          r Tr (ρs + rI)−1 − (σ + rI)−1 dr.
-                                                                        
-                             ln 2   0
-
-Every inverse here is taken at r > 0. Since the traces for s and −s agree, we may average their
-inverses inside the trace.
-Fix r > 0. Put A = σ + rI and Y = A−1/2 XA−1/2 . The matrices I ± Y = A−1/2 (ρ±1 + rI)A−1/2
-are positive definite. Here is what that buys us. Pick any nonzero arrow, act on it with either
-table, and take the inner product with the arrow you started with. The number you get is
-positive. Try an arrow whose direction Y preserves, with scale factor y. The two tables scale it by
-1 + y and 1 − y. Both have to be positive. Every eigenvalue y of Y therefore lies strictly between
-−1 and 1. Why can we count this way in every direction we need? Y is Hermitian: reflecting
-its table across the diagonal and taking complex conjugates gives the same table back. Here i
-stands for a number whose square is −1. Taking the conjugate changes a + bi to a − bi. Such a
-table admits a full set of mutually perpendicular unit arrows that it only scales. Take those
-arrows, written vj , as the measuring directions. In this basis, factor ρs + rI = A1/2 (I + sY )A1/2 .
-Cyclicity of trace shows that the averaged trace difference is the sum, over that basis, of
-
-                                   1           1                                      s2 yj2
-                                                             !
-                     −1
-               ⟨vj , A    vj ⟩            +            −1        = ⟨vj , A−1 vj ⟩              .
-                               2(1 + syj ) 2(1 − syj )                              1 − s2 yj2
-
-All weights are positive and independent of s. For u = yj2 , 0 ≤ u < 1 and 1 − s2 u ≥ 1 − u > 0.
-Each summand is at most s2 times its value at s = 1. Finite summation and integration prove
-the estimate. With s = 1 − 2p the fraction of coherence removed is at least 1 − s2 = 4p(1 − p).
+The gain on the left starts at the dial setting we’ve chosen. The one in brackets starts at full
+strength. A noisy tick sets s = q = 1 − 2p, so the fraction it has to remove is at least cp = 1 − q 2
+whenever there was any coherence to begin with.
+Try folding two ordinary fractions together first. Pick y = 1/2 and put s = 1/2. Average
+1/(1 + sy) = 4/5 and 1/(1 − sy) = 4/3. You get 16/15, an excess of 1/15 over one. At full
+strength, s = 1, the fractions are 2/3 and 2. Their average is 4/3. Halving the dial has taken the
+excess from 1/3 to 1/15, only a fifth of its old value. Here is the arithmetic with the numbers
+left open:
+                               1     1        1               s2 y 2
+                                                 
+                                         +          −1=               .
+                               2 1 + sy 1 − sy             1 − s2 y 2
+If |y| < 1 and |s| ≤ 1, the denominator is at least 1 − y 2 > 0. The excess is at most s2 times its
+value at full strength. The job now is to show that the entropy gain really is made of these little
+excesses, with weights that stay positive and don’t change when we move the dial.
 
 
-Checking the endpoints. Here is a second way to make the last step, including a state
-with a zero eigenvalue. An eigenvalue here is the weight of one of the independent directions in
-which the table can be read. The sum over them counts every direction, even when two weights
-happen to agree. An inverse such as (ρ + rI)−1 is called a resolvent. Its trace adds the numbers
-1/(x + r) for those weights.
+Turning entropy into divisions. The trace of a table adds its diagonal entries. In its own
+perpendicular directions a state is diagonal, showing its eigenvalues x as the entries. Its trace
+is one, the sum of their probabilities. To find its entropy in bits we add −x ln x over those
+directions and divide by ln 2. A zero weight contributes zero. How do we calculate with it
+without ever asking for the logarithm of zero?
+Imagine adding up thin strips, starting at r = 0 and stopping at r = L. For a positive weight x
+the strip height we’ll use is x/(1 + r) − x/(x + r). Integrating the two fractions up to L gives
 
-                                                     71
-The passage from these sums to entropy can also be checked on a closed interval. For a
-nonnegative eigenvalue x put fx (t) = x[ln x − ln(1 − t + tx)], assigning the zero eigenvalue the
-constant zero function. Write Fa (t) = x∈a fx (t) and Ra (r) = x∈a 1/(x + r) for a spectrum a.
-                                      P                         P
+                                 x [ln(1 + L) − ln(x + L) + ln x].
 
-For 0 < t < 1 put r = (1 − t)/t. Direct differentiation and division give
+As L grows, (1 + L)/(x + L) approaches one, so the first two logs together approach zero. What
+remains is x ln x. At x = 0 the height is zero at every r > 0, so the same integral gives the
+required zero contribution. We can use it on the two columns of our entropy bill, the state ρs
+and its washed twin σ. In S(σ) − S(ρs ) the x/(1 + r) terms cancel because the traces agree. For
+the remaining terms use x/(x + r) = 1 − r/(x + r). The ones cancel as well, one per direction
+on either side. This leaves
+                                    1
+                                          Z ∞       h                        i
+                   S(σ) − S(ρs ) =              r Tr (ρs + rI)−1 − (σ + rI)−1 dr.
+                                   ln 2   0
 
-                        Fa′ (t) = |a|(1 + r) −   x∈a x − r(1 + r)Ra (r) /t.
-                                                P                      
-
-
-Use the spectra a, b, c of ρq , σ, ρ, counting all multiplicities. Their dimensions and traces agree.
-The weighted resolvent bound above therefore says that Fa − Fb − q 2 (Fc − Fb ) has nonnegative
-derivative on (0, 1). Sketch that last combination as a height above a ruler marked from zero to
-one. A nonnegative derivative says the height never goes down as you move right. Its right-hand
-end has height zero. Could the left-hand end be above zero? It would have to come down
-somewhere. The mean value theorem makes that argument exact. The left-hand end is the
-signed entropy difference in natural units. This gives the inequality, and division by ln 2 gives it
-in bits. Here is the matrix identity behind the trace formula. If A = BC and X = B diag(yi )C,
-multiply B diag(1 + syi )C by C −1 diag((1 + syi )−1 )B −1 . The product is the identity whenever
-the factors are invertible. Cycling the trace gives i (B −1 C −1 )ii /(1 + syi ). Where do the two
-                                                        P
-
-factors come from? Start with the state itself. Factor A = LL∗ using the positive square roots
-of its eigenvalues. Diagonalize the Hermitian matrix L−1 X(L−1 )∗ = V diag(yi )V ∗ and take
-B = LV , C = B ∗ . The weights are the squared row norms of B −1 and are strictly positive
-because its rows are nonzero. Applying B −1 on the left and its adjoint on the right to A ± X
-gives a diagonal positive-definite matrix with entries 1 ± yi . Thus −1 < yi < 1. The argument
-works at every r > 0 and −1 ≤ s ≤ 1 for a positive-semidefinite input and a sign flip whose
-square is the identity. For a chosen bit of the joint basis, use the diagonal gate with entry
-(−1)bi . Its square is the identity and conjugation multiplies the (b, c) entry by (−1)bi +ci . The
-noisy output thus leaves entries with equal bit indices fixed and multiplies the others by s. The
-entropy proof uses the real parts of scalars to evaluate the logarithms. It allows a reference of
-arbitrary finite dimension and handles zero eigenvalues without taking their logarithms.
+Adding r to each diagonal entry makes every weight strictly positive, so we may invert even a
+table that originally had a zero weight. The inverse in its own directions has entries 1/(x + r).
+At opposite dial settings the two tables are mirrors and have the same eigenvalues. Hence we
+can replace the first inverse in the trace by the average of the inverses at s and −s. This is
+where the pair of fractions comes in.
 
 
-Could the square be made smaller? Give the reader just one bit with a very faint phase
-difference. As that difference dwindles, the fraction of coherence that survives comes as close
-to the square as you please. Give the two diagonal entries weight 1/2 and the two off-diagonal
-entries weight a/2, with 0 < a < 1. Its eigenvalues are (1 + a)/2 and (1 − a)/2. The coherence
-in natural units is therefore g(a) = ((1 + a) ln(1 + a) + (1 − a) ln(1 − a))/2. The noisy state has
-coherence g(sa). Since g(0) = g ′ (0) = 0 and g ′′ (a) = 1/(1 − a2 ), you can bound the little curve
-without guessing its shape. From zero to a its curvature g ′′ stays between 1 and 1/(1 − a2 ). Start
-with zero slope and accumulate those bounds once to bound the slope, then again to bound
-the height. This gives a2 /2 ≤ g(a) ≤ a2 /[2(1 − a2 )]. Divide by a2 and let a shrink. Both ends
-approach one half. The ratio of the two coherences tends to s2 , including the zero ratio when
-s = 0.
+
+                                                   71
+Finding the weights. Keep r > 0 fixed for a moment. Call the middle table A = σ + rI.
+                                                                               √
+Along a direction where A scales by a > 0, its inverse square root scales by 1/ a. Put one of
+those on each side of X to form Y = A−1/2 XA−1/2 . The point of this choice is that the middle
+table becomes the identity: A−1/2 AA−1/2 = I. The two ends become
+
+                                 I ± Y = A−1/2 (ρ±1 + rI)A−1/2 .
+
+Both are positive definite. Indeed, after transforming any nonzero arrow by the invertible A−1/2 ,
+its inner product with its image under ρ±1 + rI is strictly positive.
+Y is Hermitian. Reflect its entries across the main diagonal and take their complex conjugates
+and you get the same table back. Conjugation turns a + bi into a − bi, where i2 = −1. The
+spectral theorem for a Hermitian table supplies perpendicular unit arrows vj spanning the space,
+on which it acts by real scale factors yj . Apply I + Y and I − Y to such an arrow. Their scale
+factors 1 + yj and 1 − yj must both be positive. This supplies exactly the condition |yj | < 1
+that we needed in the fraction calculation.
+At setting s put the middle table back on both sides:
+
+            ρs + rI = A1/2 (I + sY )A1/2 ,     (ρs + rI)−1 = A−1/2 (I + sY )−1 A−1/2 .
+
+You can check the second equality by multiplying the two right-hand sides. In a trace we can
+cycle the last factor to the front. The two inverse square roots then meet to give A−1 . Read the
+trace in the directions vj . The middle inverse scales each arrow by 1/(1 + syj ). Its weight in the
+sum is wj = ⟨vj , A−1 vj ⟩, the squared length of A−1/2 vj . That’s positive. Both the arrows and
+the weights were chosen at the middle setting, so neither depends on s.
+Average the trace at s and −s and subtract the trace at zero. Direction j contributes precisely
+
+                                 1           1                          s2 yj2
+                                                          !
+                        wj              +            −1       = wj               .
+                             2(1 + syj ) 2(1 − syj )                  1 − s2 yj2
+
+Each of these is bounded by s2 times its full-strength contribution. Adding the finitely many
+directions preserves the bound. So does multiplying by r/ ln 2 and integrating over positive r.
+The two integrals are the finite entropy gains we just calculated. That proves the square law for
+this entire table, with any finite safe attached.
 
 
-Why a channel contracts the comparison used here. Give the same decoder two possible
-inputs. If the reader could tell the outputs apart better than the inputs, someone handed the
-inputs could just run that decoder and take the very same reading. To make that reasoning
-pay in the count above we need it for one particular measure of how far apart two states are,
-including when one rules out an outcome that the other allows.
-In natural units write D(a∥b) = Tr a(ln a − ln b) on the support of a, with value +∞ if that
-support extends outside the support of b. The support is the part of the space where the state
-has positive weight. We’ll first show that mixing two pairs of preparations with the same chances
-cannot increase their average difference. To do it, give a trial matrix X a score. In the two
+Checking the endpoints. Suppose a direction has weight zero, or several directions have the
+same weight. We can check the last integration another way, on a ruler of length one. Make a list a
+of eigenvalues, one for each direction, including repeats and zeros. Write Ra (r) = x∈a 1/(x + r).
+                                                                                   P
+
+This is the trace of the shifted inverse, often called the resolvent. For a mark 0 ≤ t ≤ 1 on the
+ruler assign a positive weight x the height
+
+                                 fx (t) = x[ln x − ln(1 − t + tx)].
+
+Assign every zero weight height zero along the entire ruler. Add the heights to get Fa (t). At zero
+it’s the sum of x ln x, the negative of the entropy in natural units. At one each height vanishes.
+These endpoint values also follow by continuity, including for the constant zero heights.
+For an interior mark put r = (1 − t)/t, so 1 − t + tx = t(x + r). Differentiating a single height
+gives x(1 − x)/[t(x + r)]. To see the resolvent in it, divide the numerator:
+
+                                x(1 − x)         r(1 + r)
+                                         =1+r−x−          .
+                                 x+r              x+r
 
 
-                                                 72
-tables a and b each score is linear, so the best score on a mixture cannot beat the average of the
-separate best scores. The following formula connects that observation to the logarithms in D.
-For t > 0 define
+                                                72
+Multiplying by x + r checks the identity, even at x = 0. Make lists a, b, c for ρq , σ, ρ respectively
+and look at G = Fa − Fb − q 2 (Fc − Fb ). In the derivative, the 1 + r terms cancel between lists of
+equal length. The −x terms cancel between lists of equal trace. What remains is
+                               r(1 + r) 
+                  G′ (t) = −             Ra (r) − Rb (r) − q 2 (Rc (r) − Rb (r)) ≥ 0.
+                                                                                
+                                   t
+The bracket is nonpositive by the fraction comparison just proved. So the height G never
+decreases as you go right. Its right-hand end is zero. Could the left-hand end be positive? It
+would have to come down somewhere. The mean value theorem rules that out. Thus G(0) ≤ 0.
+At the left end this reads S(σ) − S(ρq ) ≤ q 2 (S(σ) − S(ρ)) after converting from natural units to
+bits. A zero eigenvalue caused no division by zero and never needed a logarithm.
+There’s a direct multiplication check for the weights too. Put the arrows vj into the columns of
+a matrix V . Perpendicular unit columns give V ∗ V = V V ∗ = I, where the star means transpose
+and conjugate. Let B = A1/2 V and C = B ∗ . Then A = BC and X = B diag(yj ) C, where diag
+puts the listed numbers down the diagonal and zeros elsewhere. Hence the inverse of A + sX is
+C −1 diag(1/(1 + syj ))B −1 . Multiplying cancels the three factors in reverse order. Cycling its
+trace gives the diagonal entries of B −1 C −1 as the weights. Since C = B ∗ , those entries are the
+squared lengths of the rows of B −1 , all positive as required.
+For a row label b and a column label c, write bi , ci for their respective values at the exposed
+bit. The two-sided sign flip multiplies that table entry by (−1)bi +ci . If the values agree the sign
+stays put; if they differ it reverses. Averaging the flip with doing nothing therefore gives exactly
+the dial operation on a chosen bit of the joint table. All the logarithms above were taken on
+positive real numbers, even when the table itself had complex entries.
 
-                     Jt (a, b) = sup 2 Re Tr(aX) − Tr(X ∗ bX) − t Tr(aX ∗ X) .
-                                     
+
+Could the square be made smaller? Our quarter-entry example kept slightly less than
+0.982 of its coherence. Can we promise even that small saving on every table? Replace the two
+quarters by a/2 with 0 < a < 1 and let a shrink. The same two arrows as before have scale
+factors (1 + a)/2 and (1 − a)/2. Subtract their entropy from the fully washed entropy, using
+natural units. The terms involving ln 2 cancel and leave
+                         g(a) = (1 + a) ln(1 + a) + (1 − a) ln(1 − a) /2.
+                                                                        
+
+At dial setting s the remaining coherence is g(sa). Differentiating gives g(0) = g ′ (0) = 0
+and g ′′ (a) = 1/(1 − a2 ). Between zero and a the acceleration lies between 1 and 1/(1 − a2 ).
+Accumulate it once to get speed and a second time to get distance. Starting from rest gives
+                                        a2              a2
+                                           ≤ g(a) ≤            .
+                                        2           2(1 − a2 )
+Thus g(a)/a2 approaches one half. For any fixed nonzero s, the same limit holds for g(sa)/(sa)2
+because g is even. Divide the two limits and put back the factor s2 : the surviving fraction
+g(sa)/g(a) approaches s2 . At s = 0 it is exactly zero. So however little you want to lower the
+positive squared coefficient, there’s a bit with a faint enough tie to defeat the promise.
+
+
+Why a channel contracts the comparison used here. Put a decoder on my desk. You
+have two ways of preparing what goes into it. If you find a test that distinguishes the two
+outputs, I can perform exactly that test starting with the inputs: I run your decoder first. That
+gives me a reason to expect a comparison to shrink. It still leaves us a job. Our comparison is a
+particular bill in logarithms. Why should that bill obey the rule for every decoder?
+Write a for the state I receive and b for the one I plan for. Use natural logarithms for now. The
+extra charge is D(a∥b) = Tr a(ln a − ln b), evaluated on the directions that carry weight in a. If
+
+                                                   73
+a can put weight outside the support of b, the charge is infinite. For an ordinary coin the plan
+has just priced tails at zero probability and someone has handed me tails. We’ll keep that case
+in the proof.
+First consider an experimenter who can choose between two pairs of preparations, (a1 , b1 ) and
+(a2 , b2 ). With the choice written on a slip, we can compute a bill for each pair and average the
+bills. With the slip hidden, what we receive is a mixture of the two a’s and what we plan for is
+the same mixture of the two b’s. We want to show that the bill with the slip hidden is no larger.
+That’s the property called joint convexity.
+Here’s a scoring trick to get at it. Give me one number w to choose. If my score is 2w − w2 =
+1 − (w − 1)2 , I can make one point and no more. For the quantum tables I’ll get to choose a
+whole table X. At a fixed positive number t, give it the score inside these braces and call the
+highest score Jt :
+
+                     Jt (a, b) = sup {2 Re Tr(aX) − Tr(X ∗ bX) − t Tr(aX ∗ X)} .
                                  X
 
-Try the score with one real slot first. A score 2w − w2 can be written 1 − (w − 1)2 . Its
-highest value is one because the square you subtract cannot be negative, and choosing w = 1
-attains it. The letters supX in the formula ask how high a score you can get by changing
-the whole table X. In the right coordinates each slot has its own square to complete. Take
-eigenbases aui = ri ui , bvj = sj vj and expand X in the basis |vj ⟩⟨ui |. Completing each
-complex   square gives Jt = i,j ri2 |⟨vj , ui ⟩|2 /(sj + tri ), with zero contribution for ri = 0. Since
-                             P
-R∞
- 0 [(z + t)
-           −1 − (1 + t)−1 ] dt = − ln z for z > 0,
+The star transposes and conjugates; Re takes the real part. For fixed X every term is linear in
+the input pair. So playing one table on the mixture gets exactly the average of its two separate
+scores. Being allowed to choose different tables after seeing the slip can only improve that
+average. Consequently Jt is jointly convex. It remains to connect this particular game to the
+bill D.
+Choose perpendicular unit directions ui for a and vj for b, with eigenvalues ri and sj . Write
+xji = ⟨vj , Xui ⟩ for a slot of the trial table and dji = ⟨vj , ui ⟩ for the overlap of the two directions.
+We can choose every xji freely. Expanding the three traces gives this slot’s score
 
-                                         Z ∞
-                             D(a∥b) =          [Jt (a, b) − Tr(a)/(1 + t)] dt.
-                                         0
+                                     2 Re(ri dji xji ) − (sj + tri )|xji |2 .
 
-If sj = 0 overlaps a positive ri , its integral diverges at zero. All other nonzero summands have
-finite integrals. This proves the formula also for singular states. For fixed X the expression in
-braces is linear in the pair (a, b). Taking its supremum and integrating on truncated intervals,
-then taking limits, proves joint convexity of D.
-Picture a row label that can be 0 or 1. To hide that label, you want to keep what both rows
-contribute while losing every clue that depends on their names. Average the two sign choices
-first. Any entry coupling 0 to 1 comes once with a plus and once with a minus, so it cancels.
-Now average the table with a copy whose labels have been swapped. Either label carries half the
-pooled result. Put the two preparations through the very same averaging. The mixing inequality
-just proved says their difference cannot grow. Here is the same trick for any number of labels.
-Relative entropy is unchanged by a common unitary or isometric embedding, as the eigenbasis
-formula shows. For a factor of dimension m, conjugate by each of the m2 products of the cyclic
-basis shift and the diagonal phase |j⟩ 7→ e2πij/m |j⟩, on this factor alone. Averaging the phases
-kills off-diagonal blocks. Averaging the shifts distributes the sum of diagonal blocks evenly. The
-result is Tr2 (a) ⊗ I/m, and likewise for b. The eigenbasis formula cancels the common tensor
-factor I/m. Joint convexity therefore gives contraction under partial trace. Here I/m supplies
-an independent label with m equally likely values. It gives neither preparation an advantage in
-the comparison.
-Finally, if Λ(X) = l Kl XKl∗ with l Kl∗ Kl = I, then V x = l Kl x ⊗ |l⟩ is an isometry and
-                     P                   P                              P
+For example, the penalty from X ∗ bX is the sum of the squared lengths of the components of
+Xui along vj , weighted by sj . In the last penalty a instead weights the starting direction by ri .
+For k > 0, completing a square gives
 
-Λ(X) = Tr2 (V XV ∗ ). Every finite channel has this form: complete positivity makes its block
-matrix [Λ(|i⟩⟨j|)]ij positive by applying the channel to one half of ij |i, i⟩⟨j, j|. Factor that
-                                                                     P
+                               2 Re(z̄x) − k|x|2 = |z|2 /k − k|x − z/k|2 .
 
-matrix as a sum of outer products and read the i-th block of each vector as the i-th column of
-Kl . Trace preservation gives the displayed identity. This proves D(Λa∥Λb) ≤ D(a∥b), including
-local decoders and two-outcome measurements. Applying it to the trace channel gives D ≥ 0.
-For b = I/m, D(a∥I/m) = ln m − S(a) in natural units. This gives both the entropy ceiling and
-the entropy increase under a channel fixing I/m.
+So a slot with ri > 0 contributes at most ri2 |dji |2 /(sj + tri ), attained by setting xji = ri dji /(sj +
+tri ). A slot with ri = 0 has best score zero even if its penalty also vanishes. Adding these
+independent maxima gives Jt .
+Take one positive ri . In its slot factor out ri |dji |2 and you’re left with 1/(sj /ri + t). For each i
+the weights |dji |2 sum to one over j. Hence we can subtract Tr(a)/(1 + t) from the total score by
+subtracting 1/(1 + t) inside every such weighted slot. For z > 0 the integral of 1/(z + t) − 1/(1 + t)
+from zero to infinity is − ln z: the upper logs cancel and the lower end contributes − ln z. Use
+z = sj /ri . The slot now contributes ri |dji |2 (ln ri − ln sj ). Summing gives exactly the two traces
+in D. If sj = 0 and that slot has positive weight, the 1/t integral diverges at zero, as required
+for an impossible outcome. A slot with zero overlap contributes nothing. Thus
+                                           Z ∞
+                             D(a∥b) =            Jt (a, b) − Tr(a)/(1 + t) dt.
+                                                                               
+                                            0
+
+Subtracting a linear term preserves our hidden-slip inequality. Integrate it between positive finite
+limits and take the limits at both ends using the slot calculation. That proves joint convexity,
+including for states with missing directions.
 
 
-Now tick the whole memory. Watch two bits first. Noise on the first can use up its own
-phase difference. Noise on the second can only make the first comparison harder for the reader,
-since both sides undergo the same operation. For a whole row we’ll count one bit and pass the
-remaining row to the same argument. Write Ei for complete dephasing, Di for noisy dephasing
-and ci (x) = S(Ei x) − S(x). The single-site estimate gives ci (Di x) ≤ q 2 ci (x), and data processing
-on a different site gives ci (Dj x) ≤ ci (x). On entries, Di multiplies an entry by q when its two bit
-
-                                                     73
-indices disagree and by one otherwise. Thus Ei Di = Ei and Ei Dj = Dj Ei . For a list starting
-with i, let y be the result of the remaining noise maps. The coherence left after the layer is the
-sum of ci (Di y) and the remaining-site coherence of Ei y. The first term is at most q 2 ci (x) by
-the two inputs. For the second, commute Ei through the remaining sites and apply induction
-to Ei x. The two bounds sum to q 2 times the initial coherence by cancellation of S(Ei x). The
-empty list has zero coherence. Since full dephasing gives the same diagonal before and after
-the layer, subtracting gives the entropy gain. Applying complete dephasing bit by bit leaves
-precisely the blocks whose memory strings agree. The unital control fixes the joint uniform state,
-so contracting the relative entropy to that state proves that the control preserves the entropy
-floor.
 
 
-How many ticks will the room buy? If the reader can still pass the final test, there had to
-be enough phase left just after each earlier tick. That tick has already swallowed part of what
-was there. Add what each tick swallowed and compare it with the total room for uncertainty in
-the sealed machine. Put a = q 2 . If the post-noise coherence C ′ still exceeds the required readout
-ℓ, then (1 − a)ℓ ≤ a(C − C ′ ) follows by multiplying ℓ ≤ C ′ by 1 − a and using C ′ ≤ aC. The
-diagonal is fixed, so C − C ′ equals the entropy gain. Sum over ticks and use the final entropy
-ceiling. For n memory bits and a reference with dR possible basis states, the joint entropy can
-reach at most n + log2 dR bits. Subtract its starting entropy S0 to get the most that all the ticks
-together can use up. The final test below tells us how large ℓ must be.
-At p = 1/2 every qubit is completely dephased in one layer. The joint state is then a mixture
-of products of reference states and classical basis states. Further operations on the computer,
-including adding independent blank qubits, preserve separability from the reference. There is
-a quick way to see the limit on the final test. Imagine that the sealed machine and the safe
-share only an ordinary random label. Even if that label matches perfectly on both sides, no
-later operation inside the machine can turn it into a fresh shared quantum pair. Here is the best
-such a preparation can do when the test asks for several pairs at once.
-Let the reference and decoded register each have dimension d = 2k . For an input pure state,
-write aj (i) for the amplitude at reference index i and computer basis index j. After complete
-dephasing, different j contribute incoherently. For a decoder with several possible ways to
-produce the output, label the ways by l. Each has a table of amplitudes Kl , called a Kraus
-operator. The reader sees the combined output, with the branch label gone. Let bjl (i) = ⟨i|Kl |j⟩.
-The output overlap with d−1/2 i |i, i⟩ is
-                                P
+                                                       74
+Losing a label. Suppose part of the output carries a label, 0 or 1, and nobody at the desk
+gets to see it. To find the state that’s left we add the two diagonal blocks, one for each label.
+This operation is called the partial trace. Here’s how to get that same state by mixing reversible
+moves. First average the table with its sign flip on the 1 label. The off-diagonal blocks disappear.
+Now average with the table whose labels have changed places. If the old diagonal blocks were P
+and Q, each label now has block (P + Q)/2. We can read that as the pooled state P + Q with a
+new, independent fair label beside it.
+For m labels number them 0, . . . , m − 1. Let ζ = e2πi/m , one step around a regular m-gon on the
+unit circle. Choose h uniformly from those m numbers and multiply label j by ζ hj . Row j and
+column k acquire the factor ζ h(j−k) . If j = k every factor is one. Otherwise their sum over h is
+zero: multiply the geometric sum by 1 − ζ j−k and you get 1 − ζ m(j−k) = 0. Next shift all the
+labels cyclically by a uniformly chosen amount. Each diagonal block visits each position once.
+The resulting state is the pooled state times an independent uniform label, written Tr2 (a) ⊗ I/m,
+and likewise for b.
+Apply the same random moves to each preparation. Every individual move preserves D: it
+carries the two eigenbases around together with their weights and overlaps intact. Joint convexity
+bounds the bill for the two mixtures by that common bill. And the independent uniform label
+contributes nothing to the result. Each eigenvalue is divided by m, the ln m terms cancel in the
+log difference, and summing the m identical contributions restores their original weight. Thus
+losing the label cannot increase D.
 
-                                                2
-                        1X X                            1X                    1
-                                aj (i)bjl (i)                        ∥bjl ∥2 = .
-                                                                   X
-                                                    ≤       ∥aj ∥2
-                        d j,l i                         d j        l
-                                                                              d
 
-The inequality is complex Cauchy–Schwarz. The last equality uses l Kl∗ Kl = I on each basis
-                                                                           P
+Where the lost label comes from. A quantum channel acts linearly on tables: choosing
+input preparations by a hidden coin gives the same mixture of their outputs. It must preserve
+total probability. It must also take positive states to positive states when it acts on one half of a
+larger preparation and leaves the other half alone. This latter requirement is called complete
+positivity. We’ll use these rules to build the extra label for any finite channel Λ.
+Take the input directions |i⟩ and form the arrow i |i⟩ ⊗ |i⟩. Its outer product is a positive
+                                                      P
 
-vector and trace one for the input. Summing over a pure-state ensemble gives the same bound
-for every mixed input. Independent blanks and subsequent local operations are included in the
-decoder. For one pair, fidelity above 1/2 therefore requires zero noise layers at this endpoint.
-The rate involving division by (1 − 2p)2 applies away from p = 1/2.
-For general noise, the binary measurement used in the main proof has success probabilities F
-for the output and s ≤ 2−k for a separable comparison state. For 0 < s < 1, its relative entropy
-in bits uses h(F ), the uncertainty in bits of a coin that comes up heads with chance F . In bits
-the result is −h(F ) − [F ln s + (1 − F ) ln(1 − s)]/ ln 2. Since ln s ≤ −k ln 2 and ln(1 − s) ≤ 0,
-this is at least kF − h(F ). When k = 1 and F ≥ 1/2, the tangent inequality ln z ≤ z − 1 gives
+table; it doesn’t have to be normalized for this calculation. Apply Λ to the second part. The
+new table is still positive and its i, j block is Λ(|i⟩⟨j|). Here |i⟩⟨j| takes the j component of an
+arrow and puts it in position i. Split the positive table into its perpendicular eigenvector outer
+products, absorbing the square root of each nonnegative eigenvalue into its vector. Number the
+resulting vectors by l. Use block i of vector l as column i of a table Kl . Then block i, j of the
+outer-product sum is l Kl |i⟩⟨j|Kl∗ . This works for every i, j, so by linearity it works for any
+                        P
+
+input table X:
+                                         Λ(X) =       Kl XKl∗ .
+                                                  X
+
+                                                  l
+
+For any input arrow x, preservation of the trace of its outer product gives        l ∥Kl x∥
+                                                                                              2 = ∥x∥2 .
+                                                                                 P
+
+Equivalently l Kl∗ Kl = I.
+            P
+
+Now attach label l to the corresponding arrow and keep all the terms together: V x = l Kl x⊗|l⟩.
+                                                                                        P
+
+The labels are perpendicular, so the squared length of this arrow is precisely the sum we just
+calculated. V preserves lengths and inner products. Such a map is called an isometry. Moving
+both preparations into the larger space this way preserves D for the same eigenvalue-and-overlap
+reason as before; the additional empty directions carry zero weight in both. Trace out the labels
+in V XV ∗ and just the terms with matching l survive, giving back Λ(X). Every channel in
+question can therefore be performed by a comparison-preserving embedding followed by the loss
+of a label. We have proved
+                                    D(Λ(a)∥Λ(b)) ≤ D(a∥b).
+
+Try two short uses. Give a channel just one possible answer whatever you feed it. The output
+
+                                                 75
+preparations then agree, with bill zero, so every input bill was at least zero. Now plan for the
+even state I/m, which charges ln m in every direction. The bill is ln m − S(a) in natural units.
+Its nonnegativity gives the entropy ceiling. If the box operation preserves that even state, its
+bill can only shrink while the plan stays fixed. The actual entropy must then rise or stay put,
+the condition our sealed box needed.
+
+
+Now tick the whole memory. How do we keep from charging twice for a tie between two
+bits? Wash bit one, then bit two. A tie between 00 and 11 disappears in the first wash. By the
+time you get to the second there’s nothing left of it to charge for. Here’s that staircase argument
+written so we can check it for any number of bits.
+Write Ei for a complete wash at site i and Di for one noisy tick there. For a state x put
+ci (x) = S(Ei x) − S(x), the height of one stair. It’s also D(x∥Ei x) in bits: read the logarithm of
+the washed table in a basis respecting its blocks. Only the unchanged diagonal blocks enter that
+trace. We’ve just proved ci (Di x) ≤ q 2 ci (x). For j ̸= i, feed the two preparations x, Ei x through
+the same channel Dj . Since Dj Ei = Ei Dj , contraction gives ci (Dj x) ≤ ci (x). These operations
+commute entry by entry. A wash removes entries that differ at its site; a noisy tick multiplies
+those entries by q. The order can’t change the result. In particular Ei Di = Ei .
+For a list of sites J, let EJ wash all of them, DJ tick all of them, and CJ (x) = S(EJ x) − S(x).
+With an empty list the gain is zero. Add one more site i to a list for which the squared bound
+holds, and put y = DJ x. Look at the two rises after noise on all these sites:
+
+                                 C{i}∪J (Di y) = ci (Di y) + CJ (Ei y).
+
+The entropy at the intermediate landing cancels because Ei Di y = Ei y. For the first rise the
+dial gives ci (Di y) ≤ q 2 ci (y) and ticking the other sites gave ci (y) ≤ ci (x). For the second rise
+Ei y = DJ Ei x, so the bound for the shorter list gives CJ (Ei y) ≤ q 2 CJ (Ei x). Add up. On the
+right ci (x) + CJ (Ei x) is exactly the original climb. That proves the bound for the larger list and
+hence for the whole row.
+
+
+How many ticks will the room buy? Call the coherence before a noise layer C and the
+coherence after it C ′ . Their difference is the entropy gained in that layer: completely wash either
+end and you get exactly the same table, with one block per memory string. Let ℓ be the amount
+a successful final reading requires just after each tick. We’ve found C ′ ≤ q 2 C. If ℓ ≤ C ′ , then
+
+                        (1 − q 2 )ℓ ≤ (1 − q 2 )C ′ = C ′ − q 2 C ′ ≤ q 2 (C − C ′ ).
+
+This version doesn’t divide by q, so we can keep a fair noise coin in the calculation. For n box
+bits and a safe with dR independent directions, the complete joint reading has 2n dR possible
+answers. Even odds give at most n + log2 dR bits of uncertainty. If we start with S0 bits of
+uncertainty, only n + log2 dR − S0 can be added. The operations between layers preserve the
+uniform state and hence cannot lower the entropy. That’s the entire budget for the sum of the
+noise gains.
+What floor ℓ does the test require? Try the fair-flip endpoint first. One layer washes every
+memory bit completely. The box can still share a perfectly matching classical label with the
+safe. It can read that label, bring in independent blanks or run a local decoder. None gives it
+the missing ties between different labels. We can actually count what such a decoder can do.
+                                                                                √
+Ask for k pairs back and put d = 2k . The target arrow has amplitude 1/ d on each matching
+pair of strings (i, i). For a pure input let aj (i) be its amplitude with string i in the safe and box
+label j. Think of aj as one column of the starting table of amplitudes. The complete wash makes
+
+
+                                                     76
+different columns alternatives whose probabilities add. For the decoder write bjl (i) = ⟨i|Kl |j⟩:
+starting from column j, branch l contributes this amplitude to returned string i. The branch
+tables Kl we constructed above are called Kraus operators, after the physicist Karl Kraus.
+Within one fixed j, l we add the amplitudes for matching strings, then square. Between different
+j, l we add those squared magnitudes:
+                                                       2
+                          1X X                                 1X                    1
+                  Fwash =         aj (i)bjl (i)                             ∥bjl ∥2 = .
+                                                                          X
+                                                           ≤       ∥aj ∥2
+                          d j,l i                              d j        l
+                                                                                     d
+
+The inequality bounds the matching sum by the product of the two arrow lengths. The last
+equality uses two separate counts. All input probabilities together give j ∥aj ∥2 = 1. For each
+                                                                        P
+
+fixed j, trace preservation gives l ∥Kl |j⟩∥2 = 1. A chance mixture of pure inputs still obeys
+                                 P
+
+the same bound. For one pair that’s at most one pass in two; a score above half at p = 1/2
+requires zero ticks.
+The same pass ceiling holds for any separable comparison, meaning a mixture of states that are
+products across safe and box. Diagonalize each factor of a product and deal its eigenvectors
+with the eigenvalues as chances. Multiplying the two chances gives a mixture of pairs of
+pure arrows. Each pair satisfies the same matching-sum bound. Even if the arrows ai , bi are
+written with their lengths left in, the pass probability in a mixture with weights wi is at most
+  i wi ∥ai ∥ ∥bi ∥ /d = 1/d; the numerator is its total probability.
+P           2     2
+
+
+Now give both the actual output and the comparison the final YES test. Call their pass chances F
+and s, with s ≤ 2−k . The machine’s own YES/NO entropy is h(F ). Planning for the comparison
+charges at least k bits for a YES and at least zero for a NO. Subtract the machine’s own entropy
+from the average charge and you get a lower bound of kF − h(F ) bits. This also works at s = 0:
+if F > 0 the bill is infinite, and if F = 0 the claimed floor is zero. At k = 0 nonnegativity already
+gives the stated bound.
+For one pair we can count the NO charge too. At 0 < s ≤ 1/2 and F ≥ 1/2, compare the twin’s
+plan with a fair plan. The inequality ln z ≤ z − 1 (the log lies below its tangent at one) gives
 
                      F ln(2s) + (1 − F ) ln(2(1 − s)) ≤ (2F − 1)(2s − 1) ≤ 0.
 
-
-                                                        74
-The lower bound becomes 1 − h(F ). At s = 0 a positive F has infinite relative entropy; if F = 0
-the bound kF − h(F ) is zero. With k = 0 the bound is immediate from nonnegativity of relative
-entropy.
-For a separable comparison state, diagonalize each factor of each product in its finite convex
-decomposition. Distributing the tensor products gives an ensemble of product vectors (wi , ai , bi ),
-since the new weights are the original probabilities times the two eigenvalues. Its trace is
-  i wi ∥ai ∥ ∥bi ∥ = 1, including when the vectors are subnormalised. The same complex Cauchy–
-P           2     2
-
-Schwarz inequality bounds its test probability by this sum divided by 2k . Substitution in the
-binary measurement inequality above gives the measured lower bound directly for every such
-ensemble.
+The left side is the fair plan’s charge minus the twin’s charge in natural units. Thus planning for
+the twin costs at least the fair coin’s one bit per reading, and the excess is at least 1 − h(F ) bits.
+The comparison starts just after a chosen tick and ends with these two YES/NO distributions.
+The intervening decoder and test are shared. Contraction says the initial gap has to cover the
+final bill. This gives ℓ for the budget above.
 
 
-Which tick supplies the comparison? Stop the film at a tick, rub out all the phase in that
-frame, then let the decoder finish just as before. That gives a particular state to put beside the
-actual output. Do the same at each tick. If the sum of the differences is small, at least one of
-these actual frames must give a small difference. For each layer, take the completely dephased
-state at that layer and apply the remaining local decoder. Call the result σt . The data-processing
-and entropy-sum argument bounds the sum of D(ω∥σt ) by q 2 (n + log2 dR − S0 )/cp . For T > 0,
-at least one term is no larger than the average. The comparison stays separable through the
-decoder for the following entrywise reason. Writing Bj (i, i′ ) = ρt ((i, j), (i′ , j)), the completely
-dephased state is j Bj ⊗ |j⟩⟨j|. Each Bj is positive because its quadratic form is the input
-                    P
+Which tick supplies the comparison? Pick an actual tick t of the film. Write ω for what
+the machine eventually hands back together with the safe. Make a second set of trials, wash all
+the box bits just after tick t, and use the same rest of the film. Call the second output σt . The
+gap D(ω∥σt ), counted in bits, is at most the coherence Ct′ of the frame we washed. It needn’t
+be the same gap for different frames. Apply the budget to each frame with its own gap in place
+of ℓ, then add:
+                                        T
+                           (1 − q 2 )         D(ω∥σt ) ≤ q 2 n + log2 dR − S0 .
+                                        X                                     
 
-quadratic form on vectors supported at j. Its trace wj is nonnegative and j wj = 1. A block
-                                                                                   P
+                                        t=1
+If T > 0, pick a tick t∗ with the smallest of these bills. Its bill is no greater than their average.
+This supplies an actual comparison to use in a reading.
+What makes that particular comparison separable? In the frame after noise, keep the box string
+j fixed in both row and column and call the remaining safe table Bj . It is positive: its quadratic
 
-with wj = 0 vanishes since all its eigenvalues are nonnegative. After the decoder Λ, every
-remaining term is the product of the states Bj /wj and Λ(|j⟩⟨j|) with weight wj .
-To pass from this chosen term to trace distance, diagonalize ω − σt and measure the projection
-onto its nonnegative eigenvalues. If the two probabilities are a and b, then ∥ω − σt ∥1 = 2(a − b):
-the eigenvalues sum to zero, so the positive and negative parts have the same total size. In
-natural units the two-outcome relative entropy is at least 2(a − b)2 . For a count you can see,
-suppose the differences in three diagonal entries are +0.2, +0.1, −0.3. Ask whether you landed
-on one of the first two. Its probability changed by 0.3. Add up the sizes of all three differences
-and you get 0.6, twice that change. In the directions that diagonalize the difference, exactly
-the same counting works for the quantum tables. To get the logarithmic inequality, subtract
-2(z − a)2 from a ln(a/z) + (1 − a) ln((1 − a)/(1 − z)). At z = a the result is zero. Its derivative
-for 0 < z < 1 is (z − a)(1 − 2z)2 /[z(1 − z)]. The mean value theorem on the interval between a
-and b gives the bound, including a = 0, 1 by dropping the zero-mass term. For b = 0, 1 finite
-relative entropy forces a = b. Data processing on this projection and conversion back to bits give
-∥ω − σt ∥21 ≤ 2 ln(2)D(ω∥σt ). Choose a tick with the smallest squared distance. Even if several
-tie, any one of them supplies the required comparison. After the decoder the same mixture
-of products gives both the relative-entropy bound and the bound on the final test. Taking
-the infimum over all such mixtures can only lower the relative entropy. The logarithms in the
-measurement calculation were natural, so divide by ln 2 to get bits. The claim ledger records
-this bound in row 91b.
+                                                       77
+form is the old one applied to an arrow with box label j. Its trace wj is the chance of that label.
+The chances add to one. If wj = 0 all the nonnegative eigenvalues of Bj are zero, so discard this
+empty block. After the wash each remaining block has a safe state Bj /wj beside a definite box
+label j, with chance wj . The rest of the computation applies one local decoder Λ to the box. Its
+output beside that safe state is Λ(|j⟩⟨j|), still a separate state within this entry. Adding the
+entries with the listed chances gives the promised mixture. Minimizing the relative entropy over
+all such mixtures can only lower the bill relative to this actual σt∗ .
 
 
-Handing in a blank. Put tomorrow’s clean bit in the box today, marked as waiting. A
-waiting zero is safe under this noise. When a bit needs wiping, swap it with that waiting bit and
-set the old one aside forever. The question is whether a reader can tell this arrangement from a
-real wipe, even when the old bit was tied to the half in the safe. We can follow the entries that
-the reader gets to see. First try it with a bit you can see. Slide two slips past each other.
+What could a reader notice? Suppose the differences between three outcome probabilities
+are +0.2, +0.1, −0.3. Ask whether you landed on either of the first two. The YES chance changed
+by 0.3. Adding the sizes of all three differences gives 0.6, twice that change. The same trick
+works on quantum states if we choose the reading after looking at the two tables. Subtract σt∗
+from ω and diagonalize that difference. Ask YES on the directions with nonnegative eigenvalues.
+If the two YES chances are a and b, the difference a − b is the sum of the positive eigenvalues.
+The eigenvalues add to zero since the two states have equal trace. Their absolute values therefore
+sum to 2(a − b). This last sum is the trace norm, written ∥ω − σt∗ ∥1 .
+How much logarithmic charge do those different YES chances require? For a plan with chance
+0 < z < 1 of YES, subtract 2(z − a)2 from the binary bill in natural units:
+
+                   H(z) = a ln(a/z) + (1 − a) ln((1 − a)/(1 − z)) − 2(z − a)2 .
+
+It is zero at the correct plan z = a. Its derivative is (z − a)(1 − 2z)2 /[z(1 − z)]. The sign is
+nonpositive to the left of a and nonnegative to the right, so H(b) ≥ 0. If a is zero or one we
+drop its zero-mass term and take the continuous limit at the correct plan. If b is zero or one, a
+finite bill requires a = b anyway. We’ve proved the binary bill is at least 2(a − b)2 in natural
+units. It can’t exceed the state bill for the same two inputs, by contraction under the YES test.
+Converting bits to natural units on that side gives
+
+                                  ∥ω − σt∗ ∥21 ≤ 2 ln(2) D(ω∥σt∗ ).
+
+Use the very tick we chose for its small bill. Both this bound on the observable difference and
+the earlier bound on the bill now hold for one and the same comparison. This is the comparison
+used in Claim Ledger row 91b.
 
 
+Handing in a blank. Put tomorrow’s clean bit in the box today and leave it alone until it’s
+wanted. To wipe a live bit, swap it with the waiting zero, then retire the slot that carries the
+old state. Try it first with two slips:
 
+                                         live slot       other slot
+                                before    old bit      waiting zero
+                                after       zero      old bit, retired
 
-                                                  75
-                                           live slot       other slot
-                                  before    old bit      waiting zero
-                                  after       zero      old bit, retired
+Imagine that the old slip matched one locked in the safe. After the swap that match is between
+the retired slot and the safe. You can open the live slot all you like; you’re going to find a zero.
+For the quantum comparison you may make any joint reading of the live slots and the safe.
+Only the retired slot is hidden. Can you tell a simulated wipe from a real one that way?
+We already learned how to lose a label: add the table blocks for which the hidden row and
+column labels agree. Let Az be the table on the active slots, including the safe, in the diagonal
+block for retired string z. What the reader can see has table z Az . A channel on the active
+                                                                   P
 
-Imagine the old bit matched a slip locked in the safe. That match has moved to the retired slot.
-Anyone allowed to open only the live slot will always find zero. For a quantum bit we need to
-check every possible reading of the live slots together with the safe. To trace out the retired slot
-means to calculate those readings while ignoring its label. Here is the calculation. Write Az for
-the active matrix block when both indices of the retired register are z. The live state is z Az .
-                                                                                               P
+slots is linear, so applying it to that sum gives exactly the sum of its actions on the blocks. Local
 
-A channel on the live system has each output entry a finite linear combination of input entries
-(with real and imaginary parts taken separately). It therefore commutes with this sum. Noise on
-a retired bit multiplies its (r, c) entry by 1 for r = c and by 1 − 2p otherwise, so all the diagonal
-blocks used in the sum are fixed. A blank still waiting for use has its only entry at (0, 0), which
-is also fixed. Handing out this bit tensors the active matrix with its pure zero state.
-For a reset, fix both indices of every other live system, including the reference. Call the resulting
-two-by-two array A(u, v). After swapping the reset bit with a waiting blank, the entry with
-new live indices (r, c) and retired indices (i, j) equals 1r=c=0 A(i, j). Summing the two diagonal
-retired entries gives 1r=c=0 [A(0, 0) + A(1, 1)], the reset channel, even when the old bit was
-entangled with the reference. Each old block Az now contributes two diagonal blocks. Thus the
-sum still gives the specified live state after every event, by induction from the one initial block.
-Each hand or reset consumes exactly one waiting blank. At the final read the enlarged computer
-has used a additional slots and has the same output. The entropy budget consequently has
-n + a in place of n. For q = 1 − 2p ̸= 0 division by q 2 > 0 yields the stated rate. The schedule
-induction, swap identity and rate rearrangement are checked in ch21_blank_supply.v.
+                                                 78
+dephasing of the retired string cannot change any diagonal block: all its row and column bits
+agree. A waiting zero has only its (0, 0) entry, equal to one, so noise leaves it alone. When we
+hand it in, the active state simply acquires that independent zero.
+Now pick one live bit to reset. Fix a row label and a column label for the rest of the active
+system, safe included. In one old block this leaves a two-by-two array A(u, v) for the bit. After
+the swap the new live bit is zero on both indices. The retired bit carries the old indices u, v.
+Hide it again by summing its two diagonal entries. The new live array, for those fixed outside
+labels, is
+                                      A(0, 0) + A(1, 1) 0
+                                                          !
+                                                            .
+                                              0          0
+That is exactly a reset: the old bit has been traced out and replaced by a definite zero. We did
+the calculation for every pair of outside labels, including unequal ones. Hence it also covers an
+old bit entangled with the safe. Every old block contributes this way, with one new retired index
+to sum over.
+At the start there’s just one block. We’ve checked every permitted next operation on its block
+sum: live work, noise, handing in a waiting zero and resetting a live bit. Induction over the
+schedule now gives the same active table at the final read. If the schedule uses m handings and
+resets altogether, the sealed simulation needs m extra bits, all initially clean. Its entropy room
+is larger by m. For one pair, F > 1/2 and q ̸= 0, the budget therefore reads
+
+                            (1 − q 2 )T (1 − h(F )) ≤ q 2 (n + m + 1 − S0 ).
+
+Dividing by q 2 and moving the initial room to the other side gives the promised lower bound on
+fresh sheets. A reader who was only given the live slots and the safe would get precisely the
+same statistics from either way of paying it.
 
 Theorem 24.7 (How much room keeping takes). [shown] Let F : S → S and let Z ⊆ S be the
 states holding the fixed value, with F (x) ∈ Z for every x. Let s1 , . . . , sN be distinct starts, L
@@ -4210,10 +4378,8 @@ needs B ≥ log2 1 + (T + 1)(N − 1) .
 
 
 Proof. Walking back: if F i (s) = F j (s′ ) with i ≤ j ≤ T , then s = F j−i (s′ ), by applying the
-promise i times. Consider the positions (s, k) with 0 ≤ k ≤ T for each start s ∈       / Z, and (s, 0) for
-each start s ∈ Z: there are N + T (N − L) of them. Suppose F (s) = F (s ) for two positions,
-                                                                         i       j   ′
-
+promise i times. Consider the positions (s, k) with 0 ≤ k ≤ T for each start s ∈      / Z, and (s, 0) for
+each start s ∈ Z: there are N + T (N − L) of them. Suppose F i (s) = F j (s′ ) for two positions,
 i ≤ j. If s, s′ ∈/ Z, then s = F j−i (s′ ), which lies in Z if j > i; so j = i and s = s′ . If s ∈ Z, then
 i = 0 and F (s) = s = F j (s′ ), so walking back j steps gives s = s′ . If s′ ∈ Z, then j = 0 = i
                j
@@ -4228,9 +4394,7 @@ injectivity promise is empty. For N = 0 the empty state set and its empty map at
 
 Argued in Chapter 21 of the book.
 
-
-
-                                                   76
+                                                   79
 Definition 24.8 (Two levers). [chosen] A two-lever box is a set S with a reading r : S → {0, 1, 2}
 and maps F, G : S → S with r(F (x)) = 0 if r(x) = 1 and r(F (x)) = r(x) otherwise, and
 r(G(x)) = 0 if r(x) = 2 and r(G(x)) = r(x) otherwise, with starts z, a, b reading 0, 1, 2. Rt
@@ -4286,7 +4450,7 @@ finds that commuting boxes need 3T + 2 states for T = 2, . . . , 10.
 
 
 
-                                                        77
+                                                        80
 Proposition 24.12 (Two levers, forever). [shown] Let T ≥ 1 and let F and G in a two-lever
 box be one-to-one on all of S.
 
@@ -4344,7 +4508,7 @@ Proposition 24.14 (Keeping every history). [shown] For a machine (S, I, δ), let
 (s, η) with η a finite list of states, and δ̂((s, η), i) = (δ(s, i), sη). Each δ̂(·, i) is one-to-one, the
 first coordinate of δ̂((s, η), i) is δ(s, i), and no run of δ̂ visits a state twice.
 
-                                                    78
+                                                    81
 Proof. From (δ(s, i), sη) the pair (s, η) is read off the list. The list grows by one at every step.
 
 Argued in Chapter 21 of the book.
@@ -4401,7 +4565,7 @@ box down, and suppose the box is up at f n (s0 ) for every n ≥ N . Then there 
 f m (s0 ) ̸= f n (s0 ) and f m+1 (s0 ) = f n+1 (s0 ). No assumption that the box stays up elsewhere is
 used.
 
-                                                  79
+                                                  82
 Proof. Let O = {f n (s0 ) : n ≥ 0}, finite, with f (O) ⊆ O. If f were one-to-one on O, it would
 permute O, so f p (s0 ) = s0 for some p ≥ 1, and then f kp (s0 ) = s0 with the box down for
 kp ≥ N .
@@ -4459,7 +4623,7 @@ directions on the counts, so s(na, a) = s(n, 1). Taking the product of (n, a) wi
 very same counts. Hence s(n, a) + G(a) = G(n). Conversely, the possible fraction is invariant
 
 
-                                                     80
+                                                     83
 under relabeling and adjoining an unrestricted part. Under projection it can only increase:
 C ⊆ π1 (C) × Z gives |C| ≤ |π1 (C)| |Z|. The stated reading therefore never rises for free, and
 products add it.
@@ -4521,7 +4685,7 @@ For S ≥ 2 and |C| ≤ S, with P = pinS (C), the wall number of C is
                               
                                                                           if |P | ≥ 2.
 
-                                                  81
+                                                  84
 The question asked of the top penny is whether the pennies below it, with one penny fewer in
 hand, can bring a penny back to the square on its left without a mark. A loose penny can be
 taken off for nothing and is forgotten; a pinned one stays and uses up one penny of the budget.
@@ -4577,7 +4741,7 @@ placement of k on C, and the unplacement that undoes it, leave WS unchanged.
 
 
 
-                                                    82
+                                                    85
 Proof. Induct on the number of pennies of C above k. If there are none, k is the top penny of
 C ∪ {k}, and k − 1 ≤ φp−1 (C) because k − 1 is 0 or an element of C and Lemma 25.4 applies
 with budget p − 1 ≥ |C|; so k is loose. Otherwise let a = max C > k and C ′ = C \ {a}. The
@@ -4629,7 +4793,7 @@ square 1 is never a merge, so square 1 is the wall whatever M is.
 The strategy. For k ≥ 1 and b ≥ 0 let P (k, b) be the sequence of moves defined by P (1, b) = place
 b + 1, and P (k, b) = P (k − 1, b) · P (k − 1, b + 2k−2 ) · P (k − 1, b)−1 , where σ −1 reverses σ and
 
-                                                 83
+                                                 86
 swaps each place for an unplace. By induction on k: from a configuration that holds b (or b = 0),
 holds nothing in (b, b + 2k−1 ] and has at least k free pennies, P (k, b) is legal, uses at most k
 pennies beyond those present at the start, and ends with exactly one new penny, on b + 2k−1 . For
@@ -4682,7 +4846,7 @@ p − 1 pennies holds φp−1 (C ′ ) ≥ a − 1; a square is placed only besi
 holds a − 1 at some moment before it holds anything larger. Run it to that moment with a in
 
 
-                                                    84
+                                                    87
 place, unplace a, and run it backwards: this is a free play from C to C ′ with p pennies. The
 induction hypothesis for C ′ with p pennies then leads to pinp (C ′ ) = pinp (C).
 (iii) By (ii) and reversibility each configuration is joined to its pinned set, and by (i) no free play
@@ -4735,7 +4899,7 @@ penny on 2S−1 − 1 = a1 − 1; add h(ha1 −1 ) into the mixed register, whic
 L(S − 1, 0) backward. One register holds h2S and the others are zero. Play L(S − 1, 2S ): its last
 
 
-                                                     85
+                                                     88
 penny is on 2S + 2S−1 − 1, which is N for M = 1. The pennies now stand on an anchor c = 2S
 and on c + 2S−2 , . . . , c + 2S−1 − 1. For each further erasure, run L(S − 2, c + 2S−2 ) backward,
 erase the register holding hc , and play L(S − 1, c + 2S−2 ); the anchor and the last penny each
@@ -4790,7 +4954,7 @@ moves on tables, each needing the gate at k open:
 
    • remove k, when k is a whole penny: it and its register are dropped;
 
-                                                   86
+                                                   89
    • join (k, A), when k is absent, ∅ ̸= A ⊆ P and k − 1 ∈
                                                          / A: ek is added to rp for each p ∈ A,
      so k becomes a ghost with support A.
@@ -4847,7 +5011,7 @@ two tables with the penny k taken away. That returns the table Π0 reached, less
 There the gate at b is open, since it was open when b joined and the gate penny b − 1 is not k,
 which lies in A; b is absent; and a penny is missing. So place b is legal, and the table it gives is
 
-                                                 87
+                                                 90
 the turn of the table that Π0 · join(b, A) reached: in that table rk = ek + eb and the registers of
 A carry eb , so its turn has rb′ = eb and the other registers as Π0 left them.
 Last, let T1 → T2 be a move of Π1 . Then the corresponding move of Π∗1 leads from the turn of
@@ -4902,7 +5066,7 @@ one row, however much else that row carries.
 There are two things to earn. Reading the table must tell you everything the registers can make.
 And you must be able to put its pennies there from an empty strip by legal moves. Let P be
 
-                                                 88
+                                                 91
 the distinct penny coordinates. Give each p ∈ P a binary row rp whose coordinate at j ∈ P is
 one exactly when j = p. Which answers can you make from the rows you have? Pick any rows,
 including none. In each column put a one if you picked an odd number of ones there, a zero if
@@ -4957,7 +5121,7 @@ This clears exactly that coordinate. If k is a whole penny, remove it.
 Otherwise k is a penny carrying a ghost. Let b be its first such ghost, with support A containing
 k. Write the original history as a prefix, this join, and a suffix. Immediately before the join, k is
 
-                                                 89
+                                                 92
 whole. After it, every member of A stays down and k stays mixed. The suffix therefore never
 changes penny k or uses it to open a gate. Replay the suffix from the prefix board with its joins
 omitted, including the join at b. This reaches the original final pennies with the prefix ghosts
@@ -5010,7 +5174,7 @@ with T = {a}, {c + 1, c + 2, . . . } and {c, c + 1, . . . }.
 
 
 
-                                                  90
+                                                  93
 Let P be a space and p ≥ dim P a budget. Put f = p − dim P , A(P ) = {j : ej ∈ P },
 
   Rp (P ) = {1, . . . , 2f } ∪             {j + 1, . . . , j + 2f },       φp (P ) = max A(P ) ∪ {0} + 2f − 1.
@@ -5071,7 +5235,7 @@ dim U ≤ p, and let z be a vector with dim(U + ⟨z⟩) ≤ p + 1.
 
 
 
-                                                             91
+                                                             94
 Proof. (v) is the definition read from the top. Clearing a square a removes a from the support
 and no other square, so as long as the top square is loose the walk passes from X to the spaces
 π>s X with s decreasing, all with the same frozen part. A pinned step returns a space whose top
@@ -5127,7 +5291,7 @@ Suppose b ∈
           / supp U . Then zb = 1, Z ◦ = U and b ∈ Rp (U ), so b − 1 ≤ φp (U ) and b is loose in Z
 under the budget p + 1: frp+1 (Z) = frp+1 (U + ⟨πb (z)⟩) = frp+1 (U ) by (iii) below m.
 
-                                                  92
+                                                  95
 Suppose top U = b and b is loose in U under p, so that φp−1 (U ◦ ) ≥ b − 1. By (ii), φp (U ◦ ) ≥ b − 1
 and φp (Z ◦ ) ≥ b − 1, since Z ◦ is U ◦ with a vector added. So b is loose in U and in Z under
 p + 1, and frp+1 (Z) = frp+1 (πb U + ⟨πb (z)⟩) = frp+1 (πb U ) = frp+1 (U ) by (iii) below m, because
@@ -5181,7 +5345,7 @@ X ′ depend on u only up to a vector of W .
 
 
 
-                                                  93
+                                                  96
 k > top X. Then X ′ has top k and X ′ ◦ = W , of dimension at most p − 1. If k ≥ 2 then
 ek−1 ∈ W and φp−1 (W ) ≥ k − 1 by Lemma 25.19; if k = 1 then W = 0 and φp−1 (0) ≥ 0. So k
 is loose in X ′ and frp (X ′ ) = frp (πk X ′ ) = frp (X).
@@ -5234,7 +5398,7 @@ with j = max(A(Q) ∪ {0}).
 (iii) Induct on a = top X; for X = 0 there is nothing to do. Let P ′ and R′ be as in Definition 25.17
 and fix w ∈ X \ X ◦ . By induction a free sequence within (p − 1, a − 1) leads from X ◦ to P ′ .
 
-                                                 94
+                                                 97
 Let a be pinned. By (i) the same queries lead from X = X ◦ + ⟨w⟩ to P ′ + ⟨w⟩, within (p, a).
 Take the squares k ∈ R′ ∩ supp w one at a time, and write w′ for the vector carried so far, at
 first w; each such k is below a. If k ≥ 2, go by (ii), applied to X ◦ with the budget p − 1, from
@@ -5288,7 +5452,7 @@ every square of frS (V ). Then V is anchored.
 
 
 
-                                                95
+                                                98
 Proof. Let P = frS (V ), d = dim P and f = S − d.
 The top of P is pure. The square c lies in supp frS (H) ⊆ supp H ⊆ supp V and not in supp P ,
 so c ∈ RS (V ) by Lemma 25.18(i), and c ≤ φS (V ) + 1. If A(P ) were empty this would give
@@ -5341,7 +5505,7 @@ most M marks, with n as large as needed. Then h(S, 0) = 2S − 1 and
                          h(S, M ) = 2S − 1 + (M + 1) 2S−2             (M ≥ 1).
 
 
-                                                   96
+                                                   99
 Hence a play that holds an answer N > 2S −1 whole has at least max 1, ⌈(N −2S +1)/2S−2 ⌉−1
                                                                                                     
 
@@ -5394,7 +5558,7 @@ S = 4 the board ⟨e8 + e19 , e15 ⟩ has frozen part ⟨e8 , e15 ⟩, is anchor
 its hyperplane ⟨e8 + e19 ⟩ is a lone pin at 19 with reach 26, a rise of 2u for one mark. By the
 argument for (a), a board left by a mark that is not a lone pin reaches no further than 4u − 1, or
 
-                                                 97
+                                                 100
 at most u − 1 past a square of the board before; only a lone pin reaches 2u − 1 past its anchor.
 So the proof counts marks from the zero board to show that anchors are never far enough out
 for that to pass the wall: by (b) an anchor moves at most u a mark after the first.
@@ -5452,7 +5616,7 @@ Remark 25.30 (The clock). Theorem 25.14 says how far and not how soon; its rewri
 plays longer. Count one tick for each query. For the machine of Remark 25.15 with no erasure,
 an exhaustive search (monograph/checks/ch22_mixclock.py) finds the fewest ticks to hold hN
 
-                                                98
+                                                101
 alone equal to Tmin (N, S, 0) of the strip game for S = 2, 3, 4 and every N ≤ 2S − 1. Coq checks
 the exact first-arrival times for every answer when S = 2, 3 and through N = 10 when S = 4
 (ch22_mixexact.v). For the last five four-register answers a distance certificate checked by the
@@ -5504,7 +5668,7 @@ equality on that whole interval for every positive S.
 For four registers this proves the first ten times, ending in 12, 14, 16 for answers eight to ten. For
 five it proves the first fifteen, ending at 25 ticks. These are the exact times for the remaining
 
-                                                 99
+                                                 102
 answers. The four-register certificate below and the five-register proof in Section 25.4 establish
 the lower bounds.
                         S answers minimum ticks
@@ -5556,7 +5720,7 @@ row holding it has label at least the claimed time. These tests imply the lower 
 if the generator assigned smaller labels than the true distances: induction on the actual play
 gives a matching row with label at most its elapsed time for every prefix through tick 37. A first
 
-                                                  100
+                                                  103
 arrival below its claimed time would give incompatible inequalities on that row. The checked
 penny plays attain all five times. Permitting mixing therefore gives exactly the penny times at
 four registers.
@@ -5607,7 +5771,7 @@ penny minima follow by summing the strip’s marginal prices for five pennies an
 Thus this one play suffices to disprove the proposed equality for every register count. Both
 machines still reach exactly as far as answer 31 with five registers.
 
-                                                   101
+                                                   104
 Why two bits in a register are enough for the clock. Follow just one register. Circle the
 times it’s empty or holds one answer alone. Between two circles, what does any other register
 need from this one? A move needing it as a key needs a whole answer, and neither end of that
@@ -5659,7 +5823,7 @@ followed by their distance. The plays through 28 are obtained from shortest penn
 the last three, take a board reached at the indicated tick containing the target. Retrace one
 
 
-                                                 102
+                                                 105
 legal neighbor of distance one less at a time down to the empty board. Every toggle reverses
 under the same unchanged guard. Reversing this list yields an attaining play.
 The numerical exclusions here are computer-assisted. The count starts from the empty board.
@@ -5719,7 +5883,7 @@ di ≤ (S − i) + ti (S − i − 1), and
                                                                          2
 
 
-                                                    103
+                                                    106
 Schedule. Place 1, . . . , S. Every later round takes one penny off and places the next square,
 so the pace is two ticks a square. First take off S − 1, S − 2, . . . , 1, one a round, while placing
 S + 1, . . . , 2S − 1: the pennies hold S, . . . , 2S − 1, and square S has lost its left neighbour. Then,
@@ -5783,7 +5947,7 @@ with S pennies and let j ≥ 0.
 
  (iv) A play without marks, run backwards, is a play without marks.
 
-                                                   104
+                                                   107
 Proof. Whether a move on square k is allowed, and whether a removal is free, depends only on
 whether k = 1 or square k − 1 is held, and on the number of pennies down. In (i) both squares
 are at or below j; in (ii) both are above j, or k = j + 1, which after renaming is square 1, where
@@ -5836,7 +6000,7 @@ the middle step by taking a0 = m and F (b0 , S − 1) + 1 as the first round.
 Case M1 = M2 = 0. Suppose first that every board after tm has a high penny. Then those
 boards have at most S − 1 low pennies, Btm has one, and by Lemma 25.34(iii),(iv) the low moves
 
-                                               105
+                                               108
 after tm , backwards, are a play without marks to {m} with S − 1 pennies: at least F (m, S − 1)
 of them. So
 
@@ -5900,7 +6064,7 @@ be the list of all entries of cS , cS−1 , . . . , c1 and of M copies of ĉ S�
 
 
 
-                                                 106
+                                                 109
 So Nmax is the length of the list, Nlin is the number of its entries at most 2, and the N -th
 smallest entry is what square N adds to the fewest ticks. A play that must end with one penny
 alone reaches square 2S−1 + M 2S−2 and no farther, so a mark is worth 2S−2 squares to it as
@@ -5965,7 +6129,7 @@ Lemma 25.34 and Theorems 25.35 and 25.36 in Coq, in both directions, for every S
 N , with the recipe written as four inductive relations. It proves Proposition 25.37 in Coq as
 well: the lists are built by a function, and for every S and M no play holds square N in fewer
 
-                                                    107
+                                                    110
 ticks than the N smallest entries of P (S, M ), some play takes exactly that many, P (S, M ) has
 Nmax (S, M ) entries, and Nlin (S, M ) of them are at most 2; and the same for a play that ends
 with one penny alone and the shorter list of (ii), with its length. The count of the entries equal
@@ -6026,7 +6190,7 @@ zeros.
 
 
 
-                                                 108
+                                                 111
 (c) The points sent to z by g ◦ f are the points f sends to one of the points g sends to z; induct
 on c. The rows a comparator sends to a row y are y and y with the two registers exchanged.
 The n! orders all go to the sorted row.
@@ -6083,7 +6247,7 @@ lift, and each later one needs exactly one: N + (N − S) ticks.
 
 
 
-                                                  109
+                                                  112
 Definition 25.43 (Trees and tables). [chosen] Th is the complete binary tree of height h, its 2h
 leaves each with a source as its only predecessor, the goal its root; it has 2h+1 − 1 nodes. The
 triangle Πh has the cells (r, i) with 0 ≤ r ≤ h and 0 ≤ i ≤ h − r; a cell of row 0 has a source
@@ -6139,7 +6303,7 @@ the last moment before t0 at which some path is open. The move after t is a plac
 cell p0 that lies on every open path. It is in row 0: a cell above row 0 is placed only while its
 
 
-                                                 110
+                                                 113
 two predecessors are held, and a path through it runs through one of them. Let p0 , p1 , . . . , ph
 be a path open at t, with pj in row j. Write a cell (r, i) as the interval [i, i + r] of the row-0
 cells below it; its predecessors are the interval less its last point and the interval less its first.
@@ -6195,7 +6359,7 @@ and for h ≥ 1, with k = g(∆(h) − 1) and m = h − k,
 
 
 
-                                                      111
+                                                      114
  (iv) Write N = 2h+1 − 1 for the number of nodes. Then 3h = (N + 1)log2 3 /3, and ∆(h) <
       3 + log2 h for h ≥ 1. So the play of (i) takes at most (4/3)∆(h)−1 (N + 1)log2 3 ticks, fewer
       than 1.1 (N + 1)log2 3 for h ≤ 133, and log2 3 < 1.585. For every h, t(h) ≤ N 2 .
@@ -6250,7 +6414,7 @@ ticks.
 k +2 ≤ h ≤ g(∆) subtracting it at h−1 from it at h gives t(h) = 3t(h−1)+s(h−k)−s(h−k −1).
 
 
-                                               112
+                                               115
 As s does not fall, t(h) ≥ 3t(h − 1) for every h, so t(h) ≥ 3h ; and t(h) ≤ 3t(h − 1) + 3⌈log2 (h−k)⌉ ,
 so                                                         m
                              t(h) ≤ 3m−1 4t(k) + 1 + 3m            3⌈log2 i⌉−i .
@@ -6317,7 +6481,7 @@ root of Th alone with h + 3.
 
   (i) µ(h) = 0 for h ≤ 4, and µ(5) = 1.
 
-                                                  113
+                                                  116
  (ii) µ does not fall as h grows, and µ(h) ≥ µ(h − 1) + 1 for h ≥ 7. So µ(h) ≥ h − 5 for every
       h ≥ 6.
 
@@ -6372,7 +6536,7 @@ root was placed. Through that stretch the root is held, both subtrees below it s
 both end with their roots held. Let σ be the last moment of the stretch at which one of them is
 empty. From then on the other holds a penny and so does the root, so the moves in the first are
 
-                                               114
+                                               117
 a play of Tn−1 from nothing to a board with its root held, with at most S − 2 pennies. With
 S = n + 3: if µ(n − 1) ≥ 1 then π(n) ≥ 1.
 (c) µ(h) ≤ π(h − 1) + µs (h − 1). Leave the root of the left subtree alone with h + 2 pennies;
@@ -6422,7 +6586,7 @@ second jump at height 67. The height-six foot attains the new price through 133.
 
 
 
-                                                   115
+                                                   118
 25.5    Reaching the root with the last penny
 
 Keep the number of pennies fixed at the least room for this tree. Each time you lift a penny,
@@ -6473,7 +6637,7 @@ suffices through height 51.
 The same extra mark reaches height 66 if it releases a different penny. Let the chain above the
 
 
-                                                 116
+                                                 119
 prepared height-four foot have length m = h − 4. For 32 ≤ m ≤ 62, use its five spare pennies
 to reach chain position 30. The preceding checkpoint count leaves a slot at 30 since 30 < 31.
 Place position 31, paying nothing since both its working inputs are held. Now discard its left
@@ -6526,7 +6690,7 @@ through 66.
 
 
 
-                                                117
+                                                120
 Reaching the root with your last penny and reaching it with one penny still in hand are different
 jobs. One level up, you’re going to need that spare penny to place the parent. Write µ(h) for the
 fewest marks to reach the root in h + 2 pennies, and µs (h) for the fewest when the last board
@@ -6578,7 +6742,7 @@ Why does the climb fail at height 36? Give yourself an easier board. At the bott
 addresses with the same length and the same number of right turns will share a square. A penny
 
 
-                                                118
+                                                121
 at either address will do. If even this board keeps the last square out of reach, so does the tree.
 Fold the bottom tree by sending a node to the pair (d, i) of its depth and the number of right
 turns in its address. For instance, go left then right. Now start over and go right then left. You
@@ -6630,7 +6794,7 @@ to the maximum attainable chain length for a single fixed tree. At height 35 the
 be iterated at that step.
 A second certificate gives a necessary feature of any H − 4 play at heights 52 through 133. Try
 
-                                                119
+                                                122
 the same cuts below height 36, always choosing the last-empty side before the first tree-root
 placement. If its sibling stays occupied to the end, the projection still works and removes at
 least one mark at child heights six or more. If all siblings stayed occupied, the result would be a
@@ -6682,7 +6846,7 @@ The lowest such position is fixed. Its predecessor and all positions between it 
 parent stay empty, and its removal would cost a mark. In either case one fixed anchor is present
 
 
-                                                120
+                                                123
 from t to the end.
 The other child can never empty. Its segment starting at the parent placement is entirely
 unmarked. Until t a penny in the first child reserves one slot, and thereafter the anchor reserves
@@ -6750,7 +6914,7 @@ Each number tells you where to put a penny down if the spot is bare, or where to
 if the spot is covered. Try just eight ticks. The first four cover leaves 32, 34, 33 and 35. Now
 
 
-                                                121
+                                                124
 both children of 16 are covered (32 and 33), so tick five covers 16. The other two leaves let tick
 six cover 17. The pennies on 16 and 17 let tick seven cover their parent, 8. Why does 16 turn
 up again at tick eight? Its children are still there. You can take the penny on 16 back for free,
@@ -6805,7 +6969,7 @@ clump be x, the internal nodes that are not heads and have x as the nearest head
 and the leaves whose parent is one of these or x. The clumps divide the nodes of the tree among
 them, one clump to a head.
 
-                                                122
+                                                125
 When x is placed its whole clump is down. Let v be in the clump, v ̸= x, and let v =
 w0 , w1 , . . . , wj = x be the path up. Each wi with 0 < i < j is lifted free, so wi−1 is down then
 and is lifted later; and wj−1 is down when x is placed. So v is lifted after x is placed, and it was
@@ -6861,7 +7025,7 @@ fact true of every board a play with h + 1 pennies can reach: either some path f
 down to a leaf holds no penny, or the board is full and lifting any one penny opens such a path.
 No formula is offered here for the fewest ticks between the two floors; with no marks and the
 
-                                                     123
+                                                     126
 least room Theorem 25.46 puts it between 2N − 1 and 1.1 (N + 1)log2 3 through height 133; the
 upper bound N 2 holds at every height.
 
@@ -6913,7 +7077,7 @@ label by at most one proves the 29-tick bound by summation along a play.
 For 15 nodes the fastest pace with S pennies is 30 − S. Height three already needs five pennies
 simply to reach the root, even with marks to spend. At one fork the two children and their
 
-                                                 124
+                                                 127
 parent take three slots. Each higher fork requires another, by the last-empty-half argument
 above. With five, the pace demands 25 ticks, which the 29-tick lower bound excludes without
 marks. For the two upper bounds the following lists give the node toggled at each tick. Read
@@ -6967,7 +7131,7 @@ The empty tree, then one occupied leaf, then both. Only now can a penny go on th
 Write 1 on an occupied leaf and 0 on an empty one. Describe an internal node by its occupancy
 and the unordered pair of its child descriptions. These descriptions identify boards up to child
 
-                                                      125
+                                                      128
 swaps by induction from the leaves. Generate moves recursively. At a leaf toggle its occupancy
 without charge. At an internal node with both child roots held, toggle its occupancy without
 charge. With a missing child, an occupied node may be lifted for one mark. Also take each move
@@ -7010,7 +7174,7 @@ each row.
 
 
 
-                                               126
+                                               129
                       First tick   Nodes to toggle, in order
                               1    32, 36, 34, 38, 33, 37, 16, 32, 39, 33, 18, 36
                              13    19, 38, 35, 37, 17, 34, 8, 39, 35, 9, 4, 8
@@ -7065,7 +7229,7 @@ cut off from the group. When a head is placed, every node of its group is down. 
 children are down when their parent is placed. If the parent is internal to the group and is later
 
 
-                                                127
+                                                130
 lifted, its lift is clean and still requires both children. Following the path upward therefore keeps
 each such child down until the group head is placed. The same argument keeps the head of each
 fringe subtree down until the new group head goes on.
@@ -7117,7 +7281,7 @@ of earlier heads. A head stays down through the placement of its enclosing group
 parent either is that head or must be lifted clean after that head is placed, with the child present.
 Consequently every head of P is down. Every node of the new group is down when its head goes
 
-                                                128
+                                                131
 on, and the two sets are disjoint. Thus c + |P | ≤ S. At most M of the a earlier heads could
 already have been removed, since each such removal costs a mark. This gives c + a ≤ S + M
 independently of how lifts were scheduled.
@@ -7170,7 +7334,7 @@ halving rule (Definition 6.8) a transform in rounded arithmetic therefore owes, 
 between nothing and p − 1 bits according to the numbers that meet in it, and nothing at all
 when its butterflies are written as in (iii). The proposition is proved in Coq for every p ≥ 3, in
 
-                                                  129
+                                                  132
 monograph/checks/ch22_rounding.v: rounding is defined on whole numbers with no bound
 on their size, so there is no overflow or underflow, and “less than half a bit on average” is proved
 as: fewer than half the pairs share their output with another pair, and none with two.
@@ -7229,7 +7393,7 @@ and log2 n! bits for a sorter.
 A clock charges every move. Give it to someone who wants a receipt for each time a box was
 raised. It can never undercharge for the raises. Can it tell the reader how many there were?
 
-                                                  130
+                                                  133
 Proposition 26.1 (A clock passes the floor and fails the ceiling). [shown] (a) On any machine,
 the price list c ≡ 1 obeys the toll for every reading. (b) Let a machine carry a box and a price
 list c : I → N, and suppose some step from s by i raises the box. If c obeys the toll, then the run
@@ -7284,7 +7448,7 @@ least d where they differ, p = i − d and q = j − d give xp ̸= xq and xp+1 =
 
 Argued in Chapter 23 of the book.
 
-                                                 131
+                                                 134
 Remark 26.5. For branching steps Proposition 26.3 says little: in the lambda calculus every term
 N is one step from (λx.x)N and from (λy.N )M , where M can be chosen different from N so the
 two starting terms are distinct, and y is not free in N . The single-run statement, Theorem 26.4,
@@ -7339,7 +7503,7 @@ hypothesis of Proposition 26.12(c)] Every physical process that computes with fi
 has an exact description as a machine with one next state for every state, given by a program-
 computable step on a countable set of states, with inputs placed by a computable map, on which
 
-                                                   132
+                                                   135
 the answer is a computable box that no run from any input ever turns from up to down, on
 accepted and rejected inputs alike. Proposition 26.11 shows that everything in this statement
 but computability holds by definition of any process with final answers and a next state for every
@@ -7394,7 +7558,7 @@ Proof. Every map of that type is a table.
 
 
 
-                                                133
+                                                136
 Remark 26.14 (Turing’s own record). [cited (Turing, 1936)] Turing’s 1936 machines write the
 figures of the computed sequence on alternate squares, and of the rest he wrote, “It will only be
 these rough notes which will be liable to erasure”; the sequence computed is “the subsequence of
@@ -7450,7 +7614,7 @@ answer at s is whether s ∈ Q. The answer is kept at s when t ∈ Q ⇔ s ∈ Q
 s ⇝ t, and open at s when some t with s ⇝ t has t ∈ Q ̸⇔ s ∈ Q. Write K(s) for the set of
 questions kept at s.
 
-                                                   134
+                                                   137
 Theorem 26.18 (What a run settles). [shown] For every machine (S, I, δ):
 
  (a) (kept never goes back) K(s) ⊆ K(δ(s, i)) for every s and i;
@@ -7502,7 +7666,7 @@ condition on S.
      is kept at xT for some T .
 
 
-                                                135
+                                                138
  (b) Some question open at x0 is kept at some xT exactly when xn ̸= x0 for every n ≥ 1.
 
  (c) If S is finite and f is one-to-one, then xkp = x0 for some p ≥ 1 and every k, and no
@@ -7560,7 +7724,7 @@ states on which no two arrows meet is back at its start again and again. A read 
 particular tick is a different criterion: it can succeed on such a cycle even when the displayed
 answer changes afterward.
 
-                                              136
+                                              139
 Proposition 26.23 (Two cases that press on that meaning). [shown]
 
  (a) If for every state s and move i some move j has δ(δ(s, i), j) = s, then s ⇝ t implies t ⇝ s,
@@ -7614,7 +7778,7 @@ just one box and that trick works. It takes permission to choose the test. If th
 
 
 
-                                               137
+                                               140
 allowed is whether the number is even, a box that always shows two and one that always shows
 four both pass.
 So for all choices of what counts as a right answer, two boxes give the same guarantees exactly
@@ -7666,7 +7830,7 @@ what computing is, and every computer is its shadow. Precisely, for every machin
      with no way back are priced and some run from a start has no way back;
 
 
-                                               138
+                                               141
  (c) if some run from a designated start has no way back, setting every price to zero preserves
      the kept reading and its reachable rise, and the move that raises it fails the toll;
 
@@ -7684,5 +7848,5 @@ Argued in Chapter 23 of the book.
 
 
 
-                                             139
+                                             142
 
