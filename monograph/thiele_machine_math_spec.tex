@@ -5117,7 +5117,7 @@ restricted to them is a play on $\Pi_{n-1}$ with no more pennies, marks or ticks
 (i) The image of a board is no larger than the board. A placement on $v$ with image $c$ places $c$ if $c$
 is not held; the predecessors of $c$ are the images of the children of $v$, which are held. A removal of
 $v$ lifts $c$ if no other held node has the image $c$; if the removal of $v$ was free the children of $v$
-are held, so the predecessors of $c$ are held and the lift of $c$ is free. Leaves go to row 0.
+are held, so the predecessors of $c$ are held and the lift of $c$ is free. A paid lift on the tree can be paid on the triangle if it needs a mark there. Adding a second representative of an occupied cell, or removing one while another stays, leaves the triangle unchanged and consumes no tick there. Leaves go to row 0.
 (ii) A cell with $i+j\ge n$ has $i,j\ge1$ and both its predecessors in the copy, and the cells with
 $i+j=n-1$ are its row 0, which may be placed and lifted at any time in $\Pi_{n-1}$.
 \end{proof}
@@ -5163,9 +5163,7 @@ the one penny on $L_j$ opens $L_j,p_j,\dots,p_h$: against the choice of $t$. The
 Proposition~\ref{spec:fold}.
 
 (ii) The floor is Proposition~\ref{spec:anygraph}(i). For the play take part (iv) of it with the tree in
-post-order, the triangle row by row, and the square row by row. When a tree node is due, the earlier nodes
-still wanted are its two children and the left child of each ancestor it hangs below on the right, at most
-$h+1$. When the cell $(r,i)$ of the triangle is due they are $(r-1,i),\dots,(r-1,h-r+1)$ and
+post-order, the triangle row by row, and the square row by row. When an internal tree node is due, the earlier nodes still wanted are its two children and one waiting left child for each right turn on the path to it. There are at most $h-1$ turns. A leaf has no children and at most $h$ turns. Thus at most $h+1$ earlier nodes are needed in either case. When the cell $(r,i)$ of the triangle is due they are $(r-1,i),\dots,(r-1,h-r+1)$ and
 $(r,0),\dots,(r,i-1)$, at most $h+1$. When the cell $(i,j)$ of the square is due they are
 $(i-1,j),\dots,(i-1,n-1)$ and $(i,0),\dots,(i,j-1)$, at most $n$.
 

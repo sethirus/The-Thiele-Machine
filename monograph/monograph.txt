@@ -24619,126 +24619,140 @@ the strip’s quickest possible pace, 2N − S ticks for N ≥ S. The path gets 
                 bill. The preparation of the words and the bath give that bill its heat interpretation.
                 The mixing wall at ten registers saves one paid lift on this same reach. A small
                 saving, but it tells us whose bill we’re holding.
-                                                                                                  I.14 Trees and tables   615
+                                                                                                I.14 Trees and tables   615
 
 
 I.14 Trees and tables
-A chain is the thinnest shape a computation can have. Two fatter ones turn up
-everywhere. One is a tree of hashes: every node is the hash of the two below it, and
-the root vouches for every leaf. The other is a table filled in from its neighbours,
-each cell worked out from the cell above it and the cell on its left, which is how
-two strings get compared and how a route gets priced. Cut such a table along its
-diagonal and the far half is a triangle, each row one cell shorter than the row below,
-with the answer at the point. The game doesn’t change. A penny goes on a node
-only while everything it’s worked out from holds a penny, comes off free while they
-all do, and otherwise comes off for a mark. A leaf, or the first corner of a table, is
-worked out from the input, which is always there.
+Put a 1 in the top left corner of the four-by-four table below. How many ways can
+you get to the bottom right if each step takes you one cell right or one cell down?
+There’s only one way along the top, so write four ones across it. The left edge gets
+ones for the same reason. Inside, you can arrive from above or from the left. Add
+the two counts. I get 1, 2, 3, 4 across the second row, 1, 3, 6, 10 across the third,
+and 1, 4, 10, 20 along the bottom. Put your finger on the 6. The two arrows in the
+picture come from the two 3s you added to make it.
 
-         the first corner     the cut
+           the first corner     the cut
                                                                        the answer, at the point
 
+              1       1       1        1                                         20
+                                                turned point up
 
-                                               turned point up
+              1       2       3        4                                    10        10
 
+              1       3       6       10                                4         6         4
 
-
-
-                                             the answer
+              1       4       10      20       the answer          1         3         3          1
 
                                                                    the diagonal, for a bottom row
-      each cell from above and from the left
+      inside, add the cells above and to the left
 
-A table filled in from its neighbours, each cell from the one above and the one on its left. Cut it along the
- diagonal, turn the far half point up, and it’s a triangle: every cell rests on the two it’s worked out from.
-    Three things hold on every graph, and they frame the rest.
-    The first is the floor of time. To get a penny onto the answer you have to put one,
-at least once, on everything the answer is worked out from, and all but the S you
-end with have to come off again. So a job of N nodes takes at least 2N − S ticks,
-two ticks a node, the strip’s floor over again. A play at that pace puts every node on
-exactly once and ends with the board full.
-    The second is that marks only ever stand in for room or for time. Allow as many
-as you like and this is the pebble game people have studied since the 1970s, where
-a pebble can be picked up whenever you please. Allow none and it’s the reversible
-game. Every budget of marks sits between those two, so wherever the two are close
-a mark can’t be worth much.
-    The third is folding. Lay a tree over a triangle of the same height, root on the
-point, the two children of a node on the two cells below its cell. Cousins land on the
-same cell, and that’s all a triangle is: a tree whose branches share their work.
+Count routes that go right or down. The two 3s with arrows into the 6 are different cells. On the right, the
+    four cells along the diagonal have become the bottom row. Find the same two 3s and the same 6.
+    Put a penny wherever you have a cell’s answer available. To put one on the 6,
+both 3s must be down, even though they happen to have the same value. Each
+penny stands for the answer to a particular job. The first cell gets its answer straight
+from the input. The other shape we’ll play on is a tree. At the leaves we read the
+inputs. Above each pair of children we do a job that needs both their answers,
+perhaps combining two hashes to make their parent’s hash. We want the answer at
+the very top, the root. On either board, putting a penny down needs all the inputs
+to its job. Picking it up is free with those inputs still there. Otherwise the lift costs a
+mark.
+    Start with an empty board and count the jobs needed for the answer, including
+the answer itself. Call that count N. On our table N = 16. Every one of those
+cells needs a placement. Suppose you have five pennies. By the finish at most five
+placements can still be sitting there. Even if you never put a penny on the same
+cell twice, you made at least eleven lifts. Sixteen plus eleven gives a floor of 27
+ticks. In general the floor is 2N − S when you have S ≤ N pennies. To meet it
+you must place every required penny exactly once and finish with all S down. With
+more pennies than jobs, placing each once is enough. Supply as many marks as you
+please and you can lift any penny you like, the pebble game studied since the 1970s.
 616   I Working out the strip, the tree and the registers
 
 
-                    Now read any play on the tree through the fold, counting a cell as held while any
-                node lying on it holds a penny. A node goes onto the tree only with its two children
-                held, and they lie on the two cells under its cell, so the cell may go on too. A node
-                that comes off the tree free has its two children held, so if that empties its cell, the
-                cell comes off free as well. What you see on the triangle is a legal play, with no more
-                pennies, marks or ticks than the tree play had. So whatever bill pays for a tree of
-                hashes pays for the triangle of that height.
-                    A square table has a triangle inside it: the cells from the long diagonal to the
-                far corner, with the diagonal for a bottom row. Watch only those cells while the
-                square is played. A cell past the diagonal is worked out from two cells that are in the
-                triangle too, and the bottom row of a triangle, like the leaves of a tree, may go on
-                and come off whenever you like. So what you’re watching is a play on that triangle,
-                and a square table costs at least what the triangle in its far corner costs. Keeping
-                just one path through a penny play, one section back, was a fold too.
+                Forbid marks and you get the reversible game. Every intermediate budget lets you
+                do at least what zero marks allowed and at most what unlimited marks allowed.
+                   Here is why the triangle belongs with the tree. Follow the two branches out of
+                the root in the next drawing. Go left and then right, or go right and then left. On
+                the tree your fingers land on different leaves. On the triangle they meet in the same
+                bottom cell. Call that cell occupied whenever either cousin holds a penny. One
+                cousin has a penny in the drawing. Give the bare cousin a spare penny and then lift
+                the first one. Two moves on the tree, and the middle cell stays occupied through
+                both.
                             THE TREE
 
-                                                   laid over                                               THE TRIANGLE
+                                                   laid over                                              THE TRIANGLE
 
 
 
 
                              cousins
-                                                                                both cousins on one cell
+                                                                               both cousins on one cell
 
-                A tree laid over a triangle of its height, root on the point, each node’s two children on the two cells below its
-                 cell. The two cousins land on one cell, and a cell counts as held while any node lying on it holds a penny.
-                    Now room, because on the strip room is where a mark was worth most. There,
-                with marks to burn, two pennies walk as far as you like, and with none S pennies
-                stop at square 2S − 1. A mark is worth room without limit. On a tree it’s worth
-                one penny, and often not that. Count a tree’s height in levels above the leaves, so
-                that height three is fifteen nodes, and call the two trees that hang under the root its
-                halves.
-                    With marks to burn a tree of height h takes h + 2 pennies and can’t be done with
-                h + 1. That’s old, and the whole reason fits here. Start with height one, three nodes.
-                The root goes on only while both leaves hold pennies, and then three are down.
-                    Now a taller tree. Just before the root goes on, each half holds a penny on its
-                own root, so neither half is empty. At the start both were. Look back from the root
-                to the last moment one of the halves was empty, and call that one the late half. From
-                then until the root goes on, the other half is never empty. In the same stretch the
+                One circled leaf is bare. Its cousin has a penny, so their shared bottom cell is shaded. Give the bare cousin a
+                                        penny and lift the first. The set of shaded cells stays the same.
+                    What happens when a move actually changes a cell? If the first penny arrives
+                there from the tree, its two children already have pennies on the two cells below,
+                unless it’s a leaf that reads the input. If the last penny leaves for free, those children
+                are still available, so its cell can be cleared for free as well. If the lift cost a mark
+                upstairs, a mark is always enough downstairs. Drop the moves your friend watching
+                the cells never sees. What’s left is a legal triangle play. It reaches the point when the
+                tree reaches its root and uses no more room, marks or ticks. Any lower bound you
+                prove for the triangle therefore applies to the tree.
+                    Go back to the square where you got 20. Run your finger from the top right cell
+                to the bottom left, through the diagonal with values 1, 3, 3, 1. Keep those four cells
+                and everything toward the 20. They make rows of four, three, two and one. In the
+                triangle we let someone put a penny on a bottom cell straight from the input. In the
+                square it might have taken work on the shaded side to earn that penny. Every cell
+                beyond the diagonal still needs exactly its two neighbours in the part we kept. So
+                watching a play on the square gives another legal triangle play, possibly cheaper. A
+                floor for that triangle applies to the square too.
+                    How much room does a tree need if I can afford every lift? On the strip two
+                pennies can walk as far as you like with enough marks. Give them a tree with two
+                leaves and try to place the root. You need both leaves down and a third penny in
                                                                                               I.14 Trees and tables   617
 
 
-late half goes from nothing to a penny on its own root, and the moves made inside it
-are a game on a tree one level shorter, because whether a penny may go on a node
-depends only on the two nodes under it. If a tree one level shorter can’t be done
-without h + 1 pennies down at once, then at some moment the late half holds h + 1,
-and the other half holds at least one more. That’s h + 2. Height one needs three, so
-height two needs four, and so on up, a penny a level.
-                                       T H E R O O T, S T I L L T O C O M E
+your hand. Height counts the edges from the root to a leaf. A single leaf has height
+zero and takes one penny. The tree you just tried has height one and needs three.
+Height three has 1 + 2 + 4 + 8 = 15 jobs. Each of the two branches under its root is
+itself a tree one level shorter.
+    Suppose somebody offers to play a taller tree in less room. Watch the board just
+before the first penny goes on the root. Both children’s roots have pennies. Now
+wind back to the last board where either half was empty. Call that the late half. The
+other half already holds a penny there, since one move cannot fill two empty halves.
+From then until the whole root is ready the other half always has at least one penny.
+It needn’t be the same penny.
+                                      T H E R O O T, S T I L L T O C O M E
 
 
 
 
-                                                                              empty
+                                                                             empty
 
 
 
-            the other half: never empty from here on
-                                                               the late half, done from nothing
+           the other half: never empty from here on
+                                                              the late half, done from nothing
 
-The last moment one half of a tree is empty. From here the late half is done from nothing, a game on a tree
-              one level shorter, and all that while the other half holds at least one penny.
-   And h + 2 are enough. Do the tree in the natural order: the left half, then the
-right half, then the node above them, and the same inside each half all the way
-down. When a node is due, which of the pennies put down so far does anyone still
-need? Its own two children, and for each node above it that it hangs under on the
-right-hand side, that node’s left child, waiting for its partner. That’s never more than
-h + 1. Everything else can be lifted, for a mark when it has to be, so with h + 2
-pennies there’s always a place for the node that’s due.
+Wind back from the first placement on the root. Stop at the last empty half. In the drawing it is the right
+half. The left half can change which pennies it holds, but from here to the first root placement it always
+                                           holds at least one.
+    Watch just the late half. You see an empty tree of height h − 1 reach its root.
+Every input to one of its jobs is available inside that half or is a free input at a leaf.
+Suppose, as we just showed for height one, that a tree of the smaller height needs
+its height plus two pennies down together. Somewhere in the replay the late half
+then holds (h − 1) + 2 = h + 1. At that very moment the other half holds at least
+one. That’s h + 2 on the whole tree. The argument takes us from height one to two,
+from two to three, and up one level at a time.
+    Here’s how to do it in that room. Finish the left child, then the right child, then
+place their parent. Follow that order inside each branch too. Once a parent is down
+you can lift its two children, spending marks when necessary. For the drawing below,
+count what we need just before the ringed node goes on. Its two leaves are down.
+Another finished branch waits one level up, and the big left branch waits another
+level up. Four pennies. The placement takes a fifth.
 618   I Working out the strip, the tree and the registers
 
-                                                                    THE ROOT
+                                                                   THE ROOT
 
 
 
@@ -24748,107 +24762,119 @@ pennies there’s always a place for the node that’s due.
 
 
 
-                                                                      waiting too                                  due
+                                                                     waiting too                                 due
 
 
 
 
                                                                                                     its own two children
 
-                A tree of height three in the natural order, at its fullest. The node that’s due needs its own two children, and
-                   two left-hand children higher up wait for their partners: four pennies, and the node itself makes five.
-                    Take the marks away and there are two jobs to keep apart, because they cost
-                different room, and I’ll call them by these names from here on. Reaching the root is
-                getting a penny onto the root, and never mind what’s left lying on the tree. Reaching
-                and tidying is getting a penny onto the root and every other penny back off, so that
-                the root’s penny is the only one on the tree.
-                    With marks to burn the two cost the same room, because anything can be lifted.
-                With no marks they don’t. Reaching the root takes h + 2 pennies at heights one to
-                four and h + 3 at heights five to 132. Reaching and tidying takes 1, 3, 5, 6, 7 and 8
-                pennies at heights zero to five and h + 4 at heights six to 133. So tidying costs one
-                penny more than reaching, or at a few heights the same, and a tree of height 132
-                has more leaves than anyone will ever hash.
-                    Those counts are exact, and they’re Richard Král’ovič’s and Chan, Lauria, Nord-
-                ström and Vinyals’s. That the pennies are enough you can see for yourself, and the
-                play is next. That nothing less will do is their theorem, and I’m taking it from them.
-                Where a computer could try every game, up to height six for reaching the root, it
-                found the same.
-                    Here is the play, which is Chan and his coauthors’. Take reaching and tidying, on
-                a tree of height six or more. Walk from the root down the right-hand edge. At every
-                step a branch hangs off to the left. Reach and tidy it, and leave the one penny on its
-                root. Stop walking when the tree still below you has height five, and reach and tidy
-                that one too.
-                    Now every node on the edge has a penny waiting under it on the left, so the edge
-                is a strip: each node on it needs only the node below. Climb it with the pennies
-                you have left and come back down, so that one penny stays on the root and the
-                rest of the edge is clear. The climb is Bennett’s. Leave a penny alone on the biggest
-                                                                                                I.14 Trees and tables   619
+                The ringed node is next. Two pennies on its leaves let you place it. Two other pennies are waiting on finished
+                                 branches. At height three those four pennies and the new one make five.
+                    On a taller tree, each time the path to the due node turns right, a finished left
+                branch may be waiting. An internal node has at most h − 1 ancestors above it, hence
+                at most h − 1 such waiting pennies as well as its two children. A leaf needs no
+                children and has at most h waiting pennies. Either way h + 2 gives us a penny for
+                the placement. That meets the floor.
+                    What do you want the board to look like when I hand it back? For a reach you
+                can stop the instant you put a penny on the root. For a clean finish you must leave
+                that penny there and take every other penny off. Unlimited marks let you tidy any
+                finish without borrowing a penny. Take the marks away and try height two. Four
+                pennies can reach the root. To finish with only the root showing you need five.
+                                height                                      0      1   2   3    4     5     6
+                                fewest pennies to reach, no marks           1      3   4   5    6     8     9
+                                fewest for a clean finish, no marks         1      3   5   6    7     8    10
+                Look at height five. Both jobs cost eight pennies there. In general reaching takes
+                h + 2 for heights one through four and h + 3 from five through 132. A clean finish
+                takes h + 4 from six through 133. A height-132 tree has more leaves than anyone
+                will ever hash. These exact minima come from the work of Richard Král’ovič and of
+                Siu Man Chan, Massimo Lauria, Jakob Nordström and Marc Vinyals. Their lower
+                bounds tell us nobody can do it in less room. Where we could try every game,
+                through height six for reaching, the search agreed. Let’s play their construction to
+                see why the room is enough.
+                   Start with the height-eight tree in the drawing. Follow its right edge down three
+                steps. A left branch hangs off at each step, of height seven, six and five in turn.
+                Finish each clean and keep the penny on its root. The tree at the bottom right also
+                has height five. Finish it clean too. Look at what you’re holding. Four pennies, one
+                                                                                            I.14 Trees and tables   619
 
 
-power-of-two square short of the top, go the rest of the way from there in the same
-manner, and come back for the first one. Every doubling of the edge costs one more
-penny, so one penny does one square, two do two, three do four, and eight do 128.
-    Then undo everything else, the bottom tree first and then the branches, last one
-first. Undoing is the same moves run backwards. Nothing was lifted for a mark, so
-they run backwards for nothing: a penny that went on over two pennies comes off
-over the same two.
+on each shaded root. Above the rightmost penny there are three bare circles along
+the edge. All three already have their left input waiting.
                      THE ROOT
 
 
-                                                       the edge: each node on it needs
-                                                       only the node below
+                                                     left inputs are ready:
+                                                     climb from below
 
 
 
 
-          height 7                                                                                 one penny
+          height 7                                                                             one penny
 
-                                     height 6
+                                   height 6
 
- a branch, done and tidied                                   height 5
-                                                                                        height 5
+ a branch, done and tidied                                 height 5
+                                                                                    height 5
 
 
 
-                                                                                     the bottom tree
+                                                                                 the bottom tree
 
-A tree of height eight, part way through the play: each branch on the left is done and tidied down to the
-one penny on its root, and so is the tree at the bottom. What’s left is the right-hand edge, and it’s a strip.
-   Count the pennies, taking it that every shorter tree is done in the room I gave.
-The branch i steps down has height h − i, and you’re holding i − 1 pennies on the
-branches before it. While it’s six or more high it takes h − i + 4, which with the
-i − 1 makes h + 3. The last branch has height five and takes 8, with h − 6 held. The
-bottom tree takes 8, with h − 5 held: h + 3 again. For the climb you hold h − 5
-pennies on the branches and one on the bottom tree, and that leaves 8 out of h + 4.
-Eight pennies climb 128 squares and come back. The edge has h − 5 squares, and
-h − 5 is 128 at height 133. So h + 4 pennies do every height from six to 133, and
-133 is the last because it has the longest edge eight pennies can climb. Coming out,
-the root’s penny is one more to hold: the bottom tree is undone with h − 4 held and
-8 in play, h + 4, and no branch takes more. Shorter trees go the same way with a
-shorter walk. From height two to five the walk stops at a tree of height one, which is
-three nodes and three pennies. Out of h + 3 that leaves three pennies for the climb,
-and the edge is at most four squares. At height one the walk is one step and the
-edge one square.
+  Height eight. Three left branches and the bottom tree each hold one penny on their root. Start at the
+    bottom right penny and count the three bare circles on the climb. Each already has its left input.
+    Count the bottom right penny as square 0. The three bare circles above it are
+squares 1, 2 and 3 on a strip. Try this climb. Place 1, place 2, lift 1, place 3, replace
+1, lift 2, lift 1. Only 3 remains on the strip beyond 0. For each lift the predecessor
+was there, and the required left input sat on its branch all along. Keep the new
+penny at the root of the whole tree. Undo the bottom tree, then the three left
+branches in reverse order. Each move of a clean unmarked construction can be
+played backwards because the inputs that licensed the move are there for its reverse.
+Now the whole board holds just the root.
+    For a height h from six upward, keep walking until the bottom tree has height
+five. That leaves h − 5 left branches and one bottom tree. Suppose we can finish
+every shorter branch in the advertised room. The ith left branch has height h − i.
+While that height is at least six, the branch wants h − i + 4 pennies, with i − 1
+finished branches waiting. Together that’s h + 3. The last left branch wants eight for
+height five and has h − 6 pennies waiting. The bottom tree also wants eight, now
+with h − 5 waiting. Even this last job fits in h + 3.
+    Bring h + 4 pennies to the whole job. During the climb, h − 5 left roots and the
+bottom root keep their pennies. That leaves eight for the strip. Bennett’s clean strip
+play can leave a penny alone as far as square 28−1 = 128. Beyond a single step,
+leave a penny alone on the largest power of two strictly below the target. Use it as
+the new input for the rest of the climb, then work backwards to clear that halfway
 620   I Working out the strip, the tree and the registers
 
 
-                    Reaching the root is the same play with the end left off: walk down, do the
-                bottom tree, climb the edge, and stop at the top with the pennies wherever they’ve
-                got to. A climb that doesn’t have to come back gets farther on the same pennies.
-                Seven reach square 127, Bennett’s wall, where it took eight to reach 128 and come
-                back. So reaching the root takes one penny fewer, h + 3, as long as the edge of h − 5
-                squares is no longer than 127, which is height 132. Below height five the walk stops
-                at a tree of height one again, two pennies are left for an edge of up to three squares,
-                and the count is h + 2.
-                    So between no marks and all the marks in the world there is one penny, for
-                reaching the root, up to height 132, and below height five not even that. The triangle
-                takes h + 2 with marks to burn as well. That it can’t be done with fewer is Stephen
-                Cook’s, from 1973. That h + 2 are enough is the natural order again, row by row
-                from the bottom: when a cell is due, the cells still needed are the unfinished part of
-                the row below and the finished part of its own row, never more than h + 1. A square
-                table of side n takes n + 1: no fewer because of the triangle in its far corner, which
-                has height n − 1, and no more because, done row by row, it never needs more than
-                one row’s worth at a time.
+                penny with the target still held. So h − 5 ≤ 128 takes the clean construction through
+                height 133. During the undoing there’s one extra penny to hold, the whole root, on
+                top of at most h + 3. That fits too. At 134 this particular cut leaves an edge one
+                square too long for eight climbing pennies.
+                    For heights two through five use the same trick with a height-one bottom tree. It
+                takes three pennies to place two leaves and their root. Both leaves can then be lifted
+                for free. A stock of h + 3 leaves three climbing pennies after the h − 1 left roots and
+                the bottom root are set. Three climb clean to square four, enough for an edge of
+                h − 1 steps. During preparation the smaller branches use at most h + 2 altogether,
+                leaving room to hold the final root when we reverse their plays. Height one was the
+                three-penny play itself.
+                    If you only want to reach, keep the same prepared branches and stop as soon
+                as the root goes on. Seven climbing pennies can reach square 27 − 1 = 127 if we
+                leave the others where they land. With the height-five bottom tree, the whole job
+                then needs h + 3 through height 5 + 127 = 132. At height five we can use the
+                eight-penny clean play itself. With the height-one bottom tree, two climbing pennies
+                reach three squares. That gives the h + 2 play through height four. So through 132
+                unlimited marks save at most one penny on a reach. At 133 the cited minimum for
+                reaching rises again. The one-penny comparison had a last height.
+                    How much room for the triangle? Stephen Cook proved in 1973 that at positive
+                height h even unlimited marks cannot get you to the point with fewer than h + 2
+                pennies. You can do it with that many. Fill the bottom row and work across the next
+                row from left to right. Keep the unfinished part of the row below and the new cells
+                already made in this one. Together those occupy at most h + 1 places just before a
+                placement, so there is a spare penny for it. The same count runs across each row of
+                a square. At column three of a four-column row, for instance, you still need columns
+                three and four of the previous row and the first two new cells. Four pennies, plus
+                one for the placement. An n-by-n square with n ≥ 2 takes exactly n + 1. Its far
+                triangle of height n − 1 supplies the lower bound. A one-cell square takes just one.
                     What does that one penny cost? Give a tree its bare h + 2 pennies, the room it
                 takes with marks to burn, and ask how few marks get a penny onto the root. Up to
                 height four, none: that’s reaching the root with no marks, in h + 2. At heights five
@@ -24860,21 +24886,21 @@ edge one square.
                 the empty board and stays closed after every legal move. None holds the root.
                 Folding the tree onto the triangle gives the same result for the tree. It’s what the
                 count above says too, since five is where h + 3 begins.
-                    Step one: in its bare room a taller tree never gets by on fewer marks than a
-                shorter one. Take a play that reaches the root of a tree of height h with h + 2 pennies,
-                and look back from the root, as before, to the last moment one of its halves was
-                empty. Call that the late half and the other the early half. The late half is done from
-                nothing while the early half holds at least one penny. So it’s done with at most h + 1,
-                which is its own bare room, and the moves inside it are a play on the tree one level
-                shorter. Whatever marks such a play must pay, this one paid inside its late half. So
-                every tree from height five up needs at least one mark in its bare room.
-                    Step two: from height six up, a tree can’t be reached and tidied without a mark
-                in one penny more than its bare room, h + 3. Suppose it could. Watch the end of
-                that play, from the last time the root goes on to the finish. The root holds its penny
-                all that while. When it went on, both halves held pennies, and at the finish both are
                                                                             I.14 Trees and tables   621
 
 
+    Step one: in its bare room a taller tree never gets by on fewer marks than a
+shorter one. Take a play that reaches the root of a tree of height h with h + 2 pennies,
+and look back from the root, as before, to the last moment one of its halves was
+empty. Call that the late half and the other the early half. The late half is done from
+nothing while the early half holds at least one penny. So it’s done with at most h + 1,
+which is its own bare room, and the moves inside it are a play on the tree one level
+shorter. Whatever marks such a play must pay, this one paid inside its late half. So
+every tree from height five up needs at least one mark in its bare room.
+    Step two: from height six up, a tree can’t be reached and tidied without a mark
+in one penny more than its bare room, h + 3. Suppose it could. Watch the end of
+that play, from the last time the root goes on to the finish. The root holds its penny
+all that while. When it went on, both halves held pennies, and at the finish both are
 empty. Take the half that empties first. While it’s emptying, the other half still holds
 a penny and so does the root, so this half never has more than h + 1 down. Nothing
 was lifted for a mark, so run the emptying backwards. It’s a play that does that half
@@ -24903,29 +24929,29 @@ lift inside the early half, and the late half’s are different lifts.
 pays what such a tree must. The early half pays at least one more. So from height
 seven on, every level adds at least a mark to the one that height six owes, and
 that’s h − 5. To check the branch count move by move, cross out the moves outside
-the chosen branch and keep only its pennies on each board. An inside node has
-all its working inputs inside, apart from sources available for free. Every retained
-placement therefore has its inputs, and a retained lift has exactly the same missing
-inputs as before. Deleting an outside move leaves the inside board unchanged.
-Induction gives a legal branch play with exactly its own marked lifts. Two disjoint
-branches spend different marks. A smaller room budget also works if every retained
-placement has a free slot in that budget, since lifts require no free slot.
-    Now the play that meets the floor. It needs a smaller job first, the one step two
-said can’t be had for nothing: reaching and tidying a tree in h + 3 pennies. From
-height six to 132, one mark does it.
 622   I Working out the strip, the tree and the registers
 
 
-                  Reach and tidy the left half with no mark. It’s a level shorter, so h + 3 pennies
+               the chosen branch and keep only its pennies on each board. An inside node has
+               all its working inputs inside, apart from sources available for free. Every retained
+               placement therefore has its inputs, and a retained lift has exactly the same missing
+               inputs as before. Deleting an outside move leaves the inside board unchanged.
+               Induction gives a legal branch play with exactly its own marked lifts. Two disjoint
+               branches spend different marks. A smaller room budget also works if every retained
+               placement has a free slot in that budget, since lifts require no free slot.
+                   Now the play that meets the floor. It needs a smaller job first, the one step two
+               said can’t be had for nothing: reaching and tidying a tree in h + 3 pennies. From
+               height six to 132, one mark does it.
+                   Reach and tidy the left half with no mark. It’s a level shorter, so h + 3 pennies
                are enough for it. Holding the one penny on its root, reach the root of the right half
                with no mark, which takes h + 2 and makes h + 3 with the one you hold.
-                  Now you need a penny for the root, and there is one, because a climb that doesn’t
+                   Now you need a penny for the root, and there is one, because a climb that doesn’t
                come back ends with a penny in hand unless its edge is as long as its pennies can
                go. Seven pennies reach square 127 by standing on 64, 96, 112, 120, 124, 126 and
                127, all seven down. To stop at 100 they stand on 64, 96 and 100, and four are in
                your hand. The right half’s edge is 127 squares long only when the whole tree is
                133 high.
-                  So put the penny on the root. Lift the penny off the root of the left half: there’s
+                   So put the penny on the root. Lift the penny off the root of the left half: there’s
                nothing under it, so that’s the mark. Then undo the right half, which was done with
                no mark and runs backwards for nothing. The root stands alone.
                                                                                                          124

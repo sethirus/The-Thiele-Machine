@@ -16903,176 +16903,176 @@ page	line	decision	reading	revision	original
 501	13	retain	One fewer paid lift for ten mixing registers is small but exact.		wall proved above applies at ten registers too: here it saves one paid lift. That isn’t
 501	14	revise	The point of a growing whole-run bound turns on the move rules.	Tie the final observation to the two different bills.	much. It is the first floor in this book that stands on a whole run rather than one
 501	15	revise	Individual resets do not specify what a whole algorithm costs.	End with the saving for this same reach under mixing.	reset, and it grows with the run.
-501	16	pending			I.14 Trees and tables
-501	17	pending			A chain is the thinnest shape a computation can have. Two fatter ones turn up
-501	18	pending			everywhere. One is a tree of hashes: every node is the hash of the two below it, and
-501	19	pending			the root vouches for every leaf. The other is a table filled in from its neighbours,
-501	20	pending			each cell worked out from the cell above it and the cell on its left, which is how
-501	21	pending			two strings get compared and how a route gets priced. Cut such a table along its
-501	22	pending			diagonal and the far half is a triangle, each row one cell shorter than the row below,
-501	23	pending			with the answer at the point. The game doesn’t change. A penny goes on a node
-501	24	pending			only while everything it’s worked out from holds a penny, comes off free while they
-501	25	pending			all do, and otherwise comes off for a mark. A leaf, or the first corner of a table, is
-501	26	pending			worked out from the input, which is always there.
-501	27	pending			the first corner     the cut
-501	28	pending			the answer, at the point
-501	29	pending			turned point up
-501	30	pending			the answer
-501	31	pending			the diagonal, for a bottom row
-501	32	pending			each cell from above and from the left
-501	33	pending			A table filled in from its neighbours, each cell from the one above and the one on its left. Cut it along the
-501	34	pending			diagonal, turn the far half point up, and it’s a triangle: every cell rests on the two it’s worked out from.
-502	1	pending			502   I Working out the strip, the tree and the registers
-502	2	pending			Three things hold on every graph, and they frame the rest.
-502	3	pending			The first is the floor of time. To get a penny onto the answer you have to put one,
-502	4	pending			at least once, on everything the answer is worked out from, and all but the S you
-502	5	pending			end with have to come off again. So a job of N nodes takes at least 2N − S ticks,
-502	6	pending			two ticks a node, the strip’s floor over again. A play at that pace puts every node on
-502	7	pending			exactly once and ends with the board full.
-502	8	pending			The second is that marks only ever stand in for room or for time. Allow as many
-502	9	pending			as you like and this is the pebble game people have studied since the 1970s, where
-502	10	pending			a pebble can be picked up whenever you please. Allow none and it’s the reversible
-502	11	pending			game. Every budget of marks sits between those two, so wherever the two are close
-502	12	pending			a mark can’t be worth much.
-502	13	pending			The third is folding. Lay a tree over a triangle of the same height, root on the
-502	14	pending			point, the two children of a node on the two cells below its cell. Cousins land on the
-502	15	pending			same cell, and that’s all a triangle is: a tree whose branches share their work.
-502	16	pending			Now read any play on the tree through the fold, counting a cell as held while any
-502	17	pending			node lying on it holds a penny. A node goes onto the tree only with its two children
-502	18	pending			held, and they lie on the two cells under its cell, so the cell may go on too. A node
-502	19	pending			that comes off the tree free has its two children held, so if that empties its cell, the
-502	20	pending			cell comes off free as well. What you see on the triangle is a legal play, with no more
-502	21	pending			pennies, marks or ticks than the tree play had. So whatever bill pays for a tree of
-502	22	pending			hashes pays for the triangle of that height.
-502	23	pending			A square table has a triangle inside it: the cells from the long diagonal to the
-502	24	pending			far corner, with the diagonal for a bottom row. Watch only those cells while the
-502	25	pending			square is played. A cell past the diagonal is worked out from two cells that are in the
-502	26	pending			triangle too, and the bottom row of a triangle, like the leaves of a tree, may go on
-502	27	pending			and come off whenever you like. So what you’re watching is a play on that triangle,
-502	28	pending			and a square table costs at least what the triangle in its far corner costs. The chain
-502	29	pending			inside any computation, one section back, was a fold too.
-502	30	pending			THE TREE
-502	31	pending			laid over                                               THE TRIANGLE
-502	32	pending			cousins
-502	33	pending			both cousins on one cell
-502	34	pending			A tree laid over a triangle of its height, root on the point, each node’s two children on the two cells below its
-502	35	pending			cell. The two cousins land on one cell, and a cell counts as held while any node lying on it holds a penny.
-503	1	pending			I.14 Trees and tables   503
-503	2	pending			Now room, because on the strip room is where a mark was worth most. There,
-503	3	pending			with marks to burn, two pennies walk as far as you like, and with none S pennies
-503	4	pending			stop at square 2S − 1. A mark is worth room without limit. On a tree it’s worth
-503	5	pending			one penny, and often not that. Count a tree’s height in levels above the leaves, so
-503	6	pending			that height three is fifteen nodes, and call the two trees that hang under the root its
-503	7	pending			halves.
-503	8	pending			With marks to burn a tree of height h takes h + 2 pennies and can’t be done with
-503	9	pending			h + 1. That’s old, and the whole reason fits here. Start with height one, three nodes.
-503	10	pending			The root goes on only while both leaves hold pennies, and then three are down.
-503	11	pending			Now a taller tree. Just before the root goes on, each half holds a penny on its
-503	12	pending			own root, so neither half is empty. At the start both were. Look back from the root
-503	13	pending			to the last moment one of the halves was empty, and call that one the late half. From
-503	14	pending			then until the root goes on, the other half is never empty. In the same stretch the
-503	15	pending			late half goes from nothing to a penny on its own root, and the moves made inside it
-503	16	pending			are a game on a tree one level shorter, because whether a penny may go on a node
-503	17	pending			depends only on the two nodes under it. If a tree one level shorter can’t be done
-503	18	pending			without h + 1 pennies down at once, then at some moment the late half holds h + 1,
-503	19	pending			and the other half holds at least one more. That’s h + 2. Height one needs three, so
-503	20	pending			height two needs four, and so on up, a penny a level.
-503	21	pending			T H E R O O T, S T I L L T O C O M E
-503	22	pending			empty
-503	23	pending			the other half: never empty from here on
-503	24	pending			the late half, done from nothing
-503	25	pending			The last moment one half of a tree is empty. From here the late half is done from nothing, a game on a tree
-503	26	pending			one level shorter, and all that while the other half holds at least one penny.
-503	27	pending			And h + 2 are enough. Do the tree in the natural order: the left half, then the
-503	28	pending			right half, then the node above them, and the same inside each half all the way
-503	29	pending			down. When a node is due, which of the pennies put down so far does anyone still
-503	30	pending			need? Its own two children, and for each node above it that it hangs under on the
-503	31	pending			right-hand side, that node’s left child, waiting for its partner. That’s never more than
-504	1	pending			504   I Working out the strip, the tree and the registers
-504	2	pending			h + 1. Everything else can be lifted, for a mark when it has to be, so with h + 2
-504	3	pending			pennies there’s always a place for the node that’s due.
-504	4	pending			THE ROOT
-504	5	pending			waiting for its partner
-504	6	pending			waiting too                                  due
-504	7	pending			its own two children
-504	8	pending			A tree of height three in the natural order, at its fullest. The node that’s due needs its own two children, and
-504	9	pending			two left-hand children higher up wait for their partners: four pennies, and the node itself makes five.
-504	10	pending			Take the marks away and there are two jobs to keep apart, because they cost
-504	11	pending			different room, and I’ll call them by these names from here on. Reaching the root is
-504	12	pending			getting a penny onto the root, and never mind what’s left lying on the tree. Reaching
-504	13	pending			and tidying is getting a penny onto the root and every other penny back off, so that
-504	14	pending			the root’s penny is the only one on the tree.
-504	15	pending			With marks to burn the two cost the same room, because anything can be lifted.
-504	16	pending			With no marks they don’t. Reaching the root takes h + 2 pennies at heights one to
-504	17	pending			four and h + 3 at heights five to 132. Reaching and tidying takes 1, 3, 5, 6, 7 and 8
-504	18	pending			pennies at heights zero to five and h + 4 at heights six to 133. So tidying costs one
-504	19	pending			penny more than reaching, or at a few heights the same, and a tree of height 132
-504	20	pending			has more leaves than anyone will ever hash.
-504	21	pending			Those counts are exact, and they’re Richard Král’ovič’s and Chan, Lauria, Nord-
-504	22	pending			ström and Vinyals’s. That the pennies are enough you can see for yourself, and the
-504	23	pending			play is next. That nothing less will do is their theorem, and I’m taking it from them.
-504	24	pending			Where a computer could try every game, up to height six for reaching the root, it
-504	25	pending			found the same.
-504	26	pending			Here is the play, which is Chan and his coauthors’. Take reaching and tidying, on
-504	27	pending			a tree of height six or more. Walk from the root down the right-hand edge. At every
-504	28	pending			step a branch hangs off to the left. Reach and tidy it, and leave the one penny on its
-504	29	pending			root. Stop walking when the tree still below you has height five, and reach and tidy
-504	30	pending			that one too.
-504	31	pending			Now every node on the edge has a penny waiting under it on the left, so the edge
-504	32	pending			is a strip: each node on it needs only the node below. Climb it with the pennies
-505	1	pending			I.14 Trees and tables   505
-505	2	pending			you have left and come back down, so that one penny stays on the root and the
-505	3	pending			rest of the edge is clear. The climb is Bennett’s. Leave a penny alone on the biggest
-505	4	pending			power-of-two square short of the top, go the rest of the way from there in the same
-505	5	pending			manner, and come back for the first one. Every doubling of the edge costs one more
-505	6	pending			penny, so one penny does one square, two do two, three do four, and eight do 128.
-505	7	pending			Then undo everything else, the bottom tree first and then the branches, last one
-505	8	pending			first. Undoing is the same moves run backwards. Nothing was lifted for a mark, so
-505	9	pending			they run backwards for nothing: a penny that went on over two pennies comes off
-505	10	pending			over the same two.
-505	11	pending			THE ROOT
-505	12	pending			the edge: each node on it needs
-505	13	pending			only the node below
-505	14	pending			height 7                                                                                 one penny
-505	15	pending			height 6
-505	16	pending			a branch, done and tidied                                   height 5
-505	17	pending			height 5
-505	18	pending			the bottom tree
-505	19	pending			A tree of height eight, part way through the play: each branch on the left is done and tidied down to the
-505	20	pending			one penny on its root, and so is the tree at the bottom. What’s left is the right-hand edge, and it’s a strip.
-505	21	pending			Count the pennies, taking it that every shorter tree is done in the room I gave.
-505	22	pending			The branch i steps down has height h − i, and you’re holding i − 1 pennies on the
-505	23	pending			branches before it. While it’s six or more high it takes h − i + 4, which with the
-505	24	pending			i − 1 makes h + 3. The last branch has height five and takes 8, with h − 6 held. The
-505	25	pending			bottom tree takes 8, with h − 5 held: h + 3 again. For the climb you hold h − 5
-505	26	pending			pennies on the branches and one on the bottom tree, and that leaves 8 out of h + 4.
-505	27	pending			Eight pennies climb 128 squares and come back. The edge has h − 5 squares, and
-505	28	pending			h − 5 is 128 at height 133. So h + 4 pennies do every height from six to 133, and
-505	29	pending			133 is the last because it has the longest edge eight pennies can climb. Coming out,
-505	30	pending			the root’s penny is one more to hold: the bottom tree is undone with h − 4 held and
-505	31	pending			8 in play, h + 4, and no branch takes more. Shorter trees go the same way with a
-505	32	pending			shorter walk. From height two to five the walk stops at a tree of height one, which is
-505	33	pending			three nodes and three pennies. Out of h + 3 that leaves three pennies for the climb,
-506	1	pending			506   I Working out the strip, the tree and the registers
-506	2	pending			and the edge is at most four squares. At height one the walk is one step and the
-506	3	pending			edge one square.
-506	4	pending			Reaching the root is the same play with the end left off: walk down, do the
-506	5	pending			bottom tree, climb the edge, and stop at the top with the pennies wherever they’ve
-506	6	pending			got to. A climb that doesn’t have to come back gets farther on the same pennies.
-506	7	pending			Seven reach square 127, Bennett’s wall, where it took eight to reach 128 and come
-506	8	pending			back. So reaching the root takes one penny fewer, h + 3, as long as the edge of h − 5
-506	9	pending			squares is no longer than 127, which is height 132. Below height five the walk stops
-506	10	pending			at a tree of height one again, two pennies are left for an edge of up to three squares,
-506	11	pending			and the count is h + 2.
-506	12	pending			So between no marks and all the marks in the world there is one penny, for
-506	13	pending			reaching the root, up to height 132, and below height five not even that. The triangle
-506	14	pending			takes h + 2 with marks to burn as well. That it can’t be done with fewer is Stephen
-506	15	pending			Cook’s, from 1973. That h + 2 are enough is the natural order again, row by row
-506	16	pending			from the bottom: when a cell is due, the cells still needed are the unfinished part of
-506	17	pending			the row below and the finished part of its own row, never more than h + 1. A square
-506	18	pending			table of side n takes n + 1: no fewer because of the triangle in its far corner, which
-506	19	pending			has height n − 1, and no more because, done row by row, it never needs more than
-506	20	pending			one row’s worth at a time.
+501	16	retain	The heading names the two shapes we are about to play on.		I.14 Trees and tables
+501	17	revise	The broad description gives me no job for the fatter shape.	Let me count routes from corner to corner on a specific board.	A chain is the thinnest shape a computation can have. Two fatter ones turn up
+501	18	revise	A parent hash uses two inputs, but a tree shape alone proves no authenticity.	Keep the two-child computation and introduce it after the worked table.	everywhere. One is a tree of hashes: every node is the hash of the two below it, and
+501	19	revise	A root cannot vouch for its leaves without comparison, authentication and a hash assumption.	Describe the desired root value and which two inputs let me compute it.	the root vouches for every leaf. The other is a table filled in from its neighbours,
+501	20	revise	Along the top and left edges a cell has only one earlier neighbour.	Work the boundary ones separately from the inside addition.	each cell worked out from the cell above it and the cell on its left, which is how
+501	21	revise	Route pricing and string comparison can require other recurrences.	Use a right-or-down route count whose two predecessors are exactly those shown.	two strings get compared and how a route gets priced. Cut such a table along its
+501	22	revise	I can follow the cut better with a labelled diagonal.	Read the four values on the diagonal in order.	diagonal and the far half is a triangle, each row one cell shorter than the row below,
+501	23	revise	The answer at the point can be tracked through the turn.	Print 20 in both corresponding cells.	with the answer at the point. The game doesn’t change. A penny goes on a node
+501	24	retain	The prerequisites for placing and for lifting a penny still refer to the same job.		only while everything it’s worked out from holds a penny, comes off free while they
+501	25	retain	Leaf inputs and the table's initial cell are permanently available from their sources.		all do, and otherwise comes off for a mark. A leaf, or the first corner of a table, is
+501	26	retain	Input availability permits the initial placement on each new board.		worked out from the input, which is always there.
+501	27	retain	The first corner and the staircase cut are distinguishable at the top of the square.		the first corner     the cut
+501	28	retain	The tip on the turned board agrees with the bottom-right destination.		the answer, at the point
+501	29	retain	The turning arrow describes a change of layout, not a legal penny move.		turned point up
+501	30	retain	The right-edge label sits beside the goal square.		the answer
+501	31	retain	Four squares form the diagonal and the triangle's entire base.		the diagonal, for a bottom row
+501	32	revise	The label says each cell takes two inputs despite the two boundary edges.	Restrict the label to interior cells.	each cell from above and from the left
+501	33	revise	The old caption repeats the recurrence without a single value to trace.	Follow the two 3s into the 6 in both pictures.	A table filled in from its neighbours, each cell from the one above and the one on its left. Cut it along the
+501	34	revise	The phrase every cell rests on two is false at the base.	Use the caption to distinguish the diagonal row and actual interior addition.	diagonal, turn the far half point up, and it’s a triangle: every cell rests on the two it’s worked out from.
+502	1	retain	The continued appendix name keeps the table example inside the game discussion.		502   I Working out the strip, the tree and the registers
+502	2	revise	Three things on every graph overstates the later tree-to-triangle correspondence.	Start with the general count and introduce the two specific projections separately.	Three things hold on every graph, and they frame the rest.
+502	3	revise	Counting nodes needs the play's initial condition and a particular target.	Start empty and count the jobs on which the answer depends.	The first is the floor of time. To get a penny onto the answer you have to put one,
+502	4	revise	The sentence assumes all S pennies are down at the finish.	Use at most five left down from sixteen placements in the pictured example.	at least once, on everything the answer is worked out from, and all but the S you
+502	5	revise	The bound is rigorous for the counted ancestors, with free inputs excluded.	Add sixteen placements and eleven necessary lifts before giving the formula.	end with have to come off again. So a job of N nodes takes at least 2N − S ticks,
+502	6	revise	Two ticks a node omits the saved lifts at the finish.	State the exact floor for S at most N and describe S greater than N separately.	two ticks a node, the strip’s floor over again. A play at that pace puts every node on
+502	7	retain	Meeting the floor forces no repeated placements and a full end board.		exactly once and ends with the board full.
+502	8	revise	Saying what marks can only ever do skips the observable change in the rules.	Describe the allowed lifts at each budget endpoint.	The second is that marks only ever stand in for room or for time. Allow as many
+502	9	retain	Unlimited marks reproduce the familiar game with arbitrary lifts.		as you like and this is the pebble game people have studied since the 1970s, where
+502	10	retain	Zero marks require every removed penny to have its inputs available.		a pebble can be picked up whenever you please. Allow none and it’s the reversible
+502	11	revise	What it means for the two games to be close depends on the resource being compared.	Compare the sets of legal plays when the budget is changed.	game. Every budget of marks sits between those two, so wherever the two are close
+502	12	revise	A mark's worth is meaningless until a particular task and budget are fixed.	Give the inclusion between zero, intermediate and unlimited budgets.	a mark can’t be worth much.
+502	13	revise	Folding is a concrete placement of a tree over the matching triangle.	Walk the two possible orders of branches from the root.	The third is folding. Lay a tree over a triangle of the same height, root on the
+502	14	revise	Cousins in general need not land on one cell.	Identify left-then-right and right-then-left in the drawing.	point, the two children of a node on the two cells below its cell. Cousins land on the
+502	15	revise	The shared computation needs a visible rule for when its cell is occupied.	Hold the cell while at least one of the two cousins is held.	same cell, and that’s all a triangle is: a tree whose branches share their work.
+502	16	revise	A move on a representative need not change its cell.	Try placing on the bare cousin before lifting the other one.	Now read any play on the tree through the fold, counting a cell as held while any
+502	17	revise	The placement matters on the triangle only for the first representative.	Say first penny and handle leaves with their source.	node lying on it holds a penny. A node goes onto the tree only with its two children
+502	18	retain	Two inputs for an internal node become two legal supports downstairs.		held, and they lie on the two cells under its cell, so the cell may go on too. A node
+502	19	retain	A free removal propagates only when it removes the last representative.		that comes off the tree free has its two children held, so if that empties its cell, the
+502	20	revise	A paid removal needs its own case in the image proof.	Show that a mark is sufficient for that lift and skip unchanged boards.	cell comes off free as well. What you see on the triangle is a legal play, with no more
+502	21	retain	A projected play cannot consume more of any of the three budgets.		pennies, marks or ticks than the tree play had. So whatever bill pays for a tree of
+502	22	revise	The comparison's direction is easy to reverse in the abstract.	State that a triangle lower bound transfers to the tree.	hashes pays for the triangle of that height.
+502	23	revise	There are two diagonals across a square.	Specify the one from top right to bottom left and read its values.	A square table has a triangle inside it: the cells from the long diagonal to the
+502	24	revise	The bottom row is easier to see by counting rows in the retained corner.	Count four, three, two and one toward the 20.	far corner, with the diagonal for a bottom row. Watch only those cells while the
+502	25	retain	A cell strictly beyond the diagonal retains both predecessors.		square is played. A cell past the diagonal is worked out from two cells that are in the
+502	26	revise	The bottom row has different permissions on the two boards.	Explain that the square may have required work on the discarded side.	triangle too, and the bottom row of a triangle, like the leaves of a tree, may go on
+502	27	revise	Bottom cells do require a free penny to place even when the input is free.	Say that the input is supplied, while the space budget still applies.	and come off whenever you like. So what you’re watching is a play on that triangle,
+502	28	revise	The square therefore inherits the triangle's floor.	Give a second lower-bound conclusion for the square and keep the comparison local.	and a square table costs at least what the triangle in its far corner costs. The chain
+502	29	revise	The earlier path is an example with specific rules, not an argument about all computations.	Finish with the direction for the square after working the two projections separately.	inside any computation, one section back, was a fold too.
+502	30	revise	The tree label is very faint above the unsuperimposed left-hand board.	Increase the ink for the panel name.	THE TREE
+502	31	revise	The direction arrow correctly lays the tree over the right panel; its heading is pale.	Darken the triangle heading as well.	laid over                                               THE TRIANGLE
+502	32	retain	The paired rings identify the two leaves even without colour.		cousins
+502	33	retain	Both marked locations lie within the same bottom tile.		both cousins on one cell
+502	34	revise	The old caption describes superposition without a test of what changes.	Have the reader locate the bare cousin and add a spare.	A tree laid over a triangle of its height, root on the point, each node’s two children on the two cells below its
+502	35	revise	The left-hand ring alone does not indicate occupancy.	Point to the cousin with a penny and explain why the shared cell stays shaded.	cell. The two cousins land on one cell, and a cell counts as held while any node lying on it holds a penny.
+503	1	retain	The trees-and-tables header opens the comparison of room budgets.		I.14 Trees and tables   503
+503	2	revise	The claim about where a mark is worth most lacks a fixed measure.	Ask about fewest pennies for the one target.	Now room, because on the strip room is where a mark was worth most. There,
+503	3	retain	Two pennies with unlimited marks can keep advancing on the strip.		with marks to burn, two pennies walk as far as you like, and with none S pennies
+503	4	revise	A single mark is not an unlimited saving, and the tree comparison has a limited range.	Contrast the unlimited-mark strip with a three-node tree.	stop at square 2S − 1. A mark is worth room without limit. On a tree it’s worth
+503	5	revise	One penny of savings applies only to reaching and only through a specified height.	State the limit after the exact counts and give height zero separately.	one penny, and often not that. Count a tree’s height in levels above the leaves, so
+503	6	revise	Counting edges to a leaf yields fifteen jobs at height three.	Show the four level sizes adding to fifteen.	that height three is fifteen nodes, and call the two trees that hang under the root its
+503	7	retain	The two halves each begin at a child of the whole root.		halves.
+503	8	revise	The conventional formula excludes the single-node tree.	Specify positive height and do the one-leaf exception.	With marks to burn a tree of height h takes h + 2 pennies and can’t be done with
+503	9	retain	The three-node case has height one in this convention.		h + 1. That’s old, and the whole reason fits here. Start with height one, three nodes.
+503	10	retain	The placement of the root while both leaves remain down needs a third penny.		The root goes on only while both leaves hold pennies, and then three are down.
+503	11	revise	The next argument concerns the first time the whole root is placed.	Name the first placement when rewinding.	Now a taller tree. Just before the root goes on, each half holds a penny on its
+503	12	retain	Both halves were initially empty and each child's root is held before the target.		own root, so neither half is empty. At the start both were. Look back from the root
+503	13	retain	Looking for the last empty half gives a board the reader can find on a trace.		to the last moment one of the halves was empty, and call that one the late half. From
+503	14	revise	The other half being nonempty on that very board needs justification.	One following placement cannot fill two empty halves.	then until the root goes on, the other half is never empty. In the same stretch the
+503	15	retain	Discarding all other moves leaves the late half to be done from its empty board.		late half goes from nothing to a penny on its own root, and the moves made inside it
+503	16	retain	Whether a move is legal in a branch depends only on its own child answers.		are a game on a tree one level shorter, because whether a penny may go on a node
+503	17	revise	The shorter-tree lower bound is an induction hypothesis.	Start at the proved height-one case and name the shorter height.	depends only on the two nodes under it. If a tree one level shorter can’t be done
+503	18	retain	The peak in the late half need not coincide with a particular root placement.		without h + 1 pennies down at once, then at some moment the late half holds h + 1,
+503	19	retain	The other half contributes at least one on precisely the peak board.		and the other half holds at least one more. That’s h + 2. Height one needs three, so
+503	20	retain	Penny per level follows by applying the same implication repeatedly.		height two needs four, and so on up, a penny a level.
+503	21	revise	The whole-root label marking the stage of the construction is pale.	Darken it for the print.	T H E R O O T, S T I L L T O C O M E
+503	22	retain	The empty half is outlined and contains no occupied node.		empty
+503	23	revise	The other half can move its pennies while remaining occupied.	Clarify that its persistent occupancy need not belong to one fixed penny.	the other half: never empty from here on
+503	24	retain	The pictured late half is the right one by example, not by rule.		the late half, done from nothing
+503	25	revise	The caption should tell the reader which time to wind back from.	Use the first placement at the root as the endpoint.	The last moment one half of a tree is empty. From here the late half is done from nothing, a game on a tree
+503	26	retain	The other half's contribution counts throughout the shorter tree's replay.		one level shorter, and all that while the other half holds at least one penny.
+503	27	revise	The upper bound needs an actual order that attains it.	Work the pictured height-three placement before counting the general case.	And h + 2 are enough. Do the tree in the natural order: the left half, then the
+503	28	retain	The left child, right child, parent order applies recursively.		right half, then the node above them, and the same inside each half all the way
+503	29	retain	The question targets the exact set of live answers before a placement.		down. When a node is due, which of the pennies put down so far does anyone still
+503	30	revise	A leaf has no two children of its own.	Count internal nodes and leaves in separate sentences.	need? Its own two children, and for each node above it that it hangs under on the
+503	31	retain	Each turn to the right can add at most one waiting left child.		right-hand side, that node’s left child, waiting for its partner. That’s never more than
+504	1	retain	The appendix header sits above the end of the construction.		504   I Working out the strip, the tree and the registers
+504	2	revise	The prior text has not demonstrated the h+1 count in the two kinds of node.	Bound turns by h-1 at an internal node and h at a leaf.	h + 1. Everything else can be lifted, for a mark when it has to be, so with h + 2
+504	3	retain	One extra penny beyond the waiting answers permits the new placement.		pennies there’s always a place for the node that’s due.
+504	4	revise	The whole-root legend is pale above the height-three board.	Strengthen the heading ink.	THE ROOT
+504	5	retain	The first waiting penny is the root of the completed big left branch.		waiting for its partner
+504	6	retain	The second waiting root and the due circle lie on the same level.		waiting too                                  due
+504	7	retain	The due node's two leaf pennies must stay put until it goes on.		its own two children
+504	8	revise	The drawing shows a peak, not a need for five on every move.	Count precisely the two leaves and two waiting branches before this placement.	A tree of height three in the natural order, at its fullest. The node that’s due needs its own two children, and
+504	9	retain	Four down plus the new penny witnesses the five needed at height three.		two left-hand children higher up wait for their partners: four pennies, and the node itself makes five.
+504	10	revise	The two finishes have a real difference the reader can check on the returned board.	Ask what the reader wants the board to look like.	Take the marks away and there are two jobs to keep apart, because they cost
+504	11	retain	Reaching means the instant the root first has its penny.		different room, and I’ll call them by these names from here on. Reaching the root is
+504	12	retain	The other occupied nodes may still be left where they fell at a reach.		getting a penny onto the root, and never mind what’s left lying on the tree. Reaching
+504	13	retain	Tidying needs every other penny off while the root remains.		and tidying is getting a penny onto the root and every other penny back off, so that
+504	14	retain	The clean board can be recognized just by looking at the root and all other nodes.		the root’s penny is the only one on the tree.
+504	15	retain	Unlimited marks let every leftover penny be lifted in the existing room.		With marks to burn the two cost the same room, because anything can be lifted.
+504	16	revise	The two costs do agree without marks at some heights.	Show equality at height five and a difference at height two.	With no marks they don’t. Reaching the root takes h + 2 pennies at heights one to
+504	17	revise	The height labels must stay attached to their individual minima.	Lay out aligned columns for heights zero through six.	four and h + 3 at heights five to 132. Reaching and tidying takes 1, 3, 5, 6, 7 and 8
+504	18	retain	The general clean range begins at six and ends at 133.		pennies at heights zero to five and h + 4 at heights six to 133. So tidying costs one
+504	19	revise	The one-penny cost of tidying needs a comparison for the specified height.	Let the reader compare 4 with 5 at height two and 8 with 8 at five.	penny more than reaching, or at a few heights the same, and a tree of height 132
+504	20	retain	The height-132 hash joke makes the size memorable after the mathematical range.		has more leaves than anyone will ever hash.
+504	21	revise	The authors are named where we use the exact result.	Give the four coauthors' full names alongside Královič.	Those counts are exact, and they’re Richard Král’ovič’s and Chan, Lauria, Nord-
+504	22	retain	An attaining play proves one half of a minimum.		ström and Vinyals’s. That the pennies are enough you can see for yourself, and the
+504	23	retain	The lower bound for zero marks is attributed to the cited theorem.		play is next. That nothing less will do is their theorem, and I’m taking it from them.
+504	24	retain	An exhaustive check has a finite range and a particular finish condition.		Where a computer could try every game, up to height six for reaching the root, it
+504	25	retain	Agreement of that search is a check on reaching through six.		found the same.
+504	26	revise	The cited construction needs a particular tree the reader can follow.	Begin with the height-eight drawing.	Here is the play, which is Chan and his coauthors’. Take reaching and tidying, on
+504	27	retain	The route descends the right edge one child at a time.		a tree of height six or more. Walk from the root down the right-hand edge. At every
+504	28	retain	Each left branch yields a single root penny for the later climb.		step a branch hangs off to the left. Reach and tidy it, and leave the one penny on its
+504	29	retain	Stopping at five leaves a second height-five subtree in the height-eight example.		root. Stop walking when the tree still below you has height five, and reach and tidy
+504	30	retain	That last bottom tree must also be cleaned before the climb.		that one too.
+504	31	revise	The edge whose inputs wait consists of the nodes strictly above the bottom tree.	Identify three bare circles and four shaded roots.	Now every node on the edge has a penny waiting under it on the left, so the edge
+504	32	revise	The second input has to remain on each left branch.	Say the left inputs are already waiting while the bottom is square zero.	is a strip: each node on it needs only the node below. Climb it with the pennies
+505	1	retain	The running head places the height-eight construction within trees and tables.		I.14 Trees and tables   505
+505	2	revise	Coming back down could sound like removing the root too.	Run a three-square sequence ending with 3 held and the other edge squares empty.	you have left and come back down, so that one penny stays on the root and the
+505	3	revise	Bennett's climb can be played as a strip only after its other inputs are held.	Name the four stationary roots at height eight.	rest of the edge is clear. The climb is Bennett’s. Leave a penny alone on the biggest
+505	4	revise	A power-of-two square short of the target is a positive split only beyond one step.	Leave the single placement as the base.	power-of-two square short of the top, go the rest of the way from there in the same
+505	5	retain	The halfway penny is cleared with the target still present.		manner, and come back for the first one. Every doubling of the edge costs one more
+505	6	retain	Eight can leave a lone penny as far as square 128 while keeping square zero available.		penny, so one penny does one square, two do two, three do four, and eight do 128.
+505	7	retain	The bottom tree was prepared last and is undone first.		Then undo everything else, the bottom tree first and then the branches, last one
+505	8	revise	Reversing the work costs ticks even when it spends no marks.	Describe reversed moves as legal and unmarked.	first. Undoing is the same moves run backwards. Nothing was lifted for a mark, so
+505	9	retain	A removal may be reversed because its own children still permit placement.		they run backwards for nothing: a penny that went on over two pennies comes off
+505	10	retain	The two supporting pennies are present at both ends of a legal reversible toggle.		over the same two.
+505	11	revise	The root legend is pale next to the long edge.	Darken the heading above the upper circle.	THE ROOT
+505	12	revise	The edge annotation could be read as eliminating the other input.	State that the left inputs are ready.	the edge: each node on it needs
+505	13	revise	The only remaining movable input comes from the preceding square.	Connect the instruction to the bottom-right starting penny.	only the node below
+505	14	retain	Height seven is the first left branch and bottom-right one penny marks the fixed input.		height 7                                                                                 one penny
+505	15	retain	Height six lies on the next hanging branch.		height 6
+505	16	retain	The next left branch has height five and is already clean.		a branch, done and tidied                                   height 5
+505	17	retain	The separate height-five label identifies the other subtree of that last pair.		height 5
+505	18	retain	The rightmost base is distinguished from the left branches before reversal.		the bottom tree
+505	19	revise	The printed figure is a single intermediate board of the height-eight play.	Count the held roots and ask for the bare circles.	A tree of height eight, part way through the play: each branch on the left is done and tidied down to the
+505	20	revise	Calling the remaining edge a strip needs a reason.	Point out the ready left input at each of its three internal nodes.	one penny on its root, and so is the tree at the bottom. What’s left is the right-hand edge, and it’s a strip.
+505	21	retain	Induction on shorter trees licenses using their advertised room.		Count the pennies, taking it that every shorter tree is done in the room I gave.
+505	22	retain	The first branch has height h-1 with zero earlier roots waiting.		The branch i steps down has height h − i, and you’re holding i − 1 pennies on the
+505	23	retain	The expression for branches of height at least six uses their clean minimum.		branches before it. While it’s six or more high it takes h − i + 4, which with the
+505	24	retain	Earlier roots add to h+3; the last height-five left branch has a different count.		i − 1 makes h + 3. The last branch has height five and takes 8, with h − 6 held. The
+505	25	retain	The bottom tree uses eight while all h-5 left roots wait.		bottom tree takes 8, with h − 5 held: h + 3 again. For the climb you hold h − 5
+505	26	retain	Subtracting the stationary roots from h+4 leaves eight climbing pennies.		pennies on the branches and one on the bottom tree, and that leaves 8 out of h + 4.
+505	27	retain	The clean reach of eight on a strip is 128 squares above its fixed source.		Eight pennies climb 128 squares and come back. The edge has h − 5 squares, and
+505	28	retain	Subtracting five from height 133 gives exactly that edge length.		h − 5 is 128 at height 133. So h + 4 pennies do every height from six to 133, and
+505	29	revise	Calling 133 the last could be read as ruling out all different schedules.	Identify the first edge too long for this cut and stock at height 134.	133 is the last because it has the longest edge eight pennies can climb. Coming out,
+505	30	retain	Reversing branch work holds the new whole root throughout.		the root’s penny is one more to hold: the bottom tree is undone with h − 4 held and
+505	31	retain	That added root raises the largest reverse stock to h+4.		8 in play, h + 4, and no branch takes more. Shorter trees go the same way with a
+505	32	retain	For heights two through five the cutoff subtree has height one.		shorter walk. From height two to five the walk stops at a tree of height one, which is
+505	33	retain	The three clean climbing pennies are the remainder after the held roots are counted.		three nodes and three pennies. Out of h + 3 that leaves three pennies for the climb,
+506	1	retain	The running appendix name stands above the remaining short-edge cases.		506   I Working out the strip, the tree and the registers
+506	2	retain	The edge bound at small heights is h-1, at most four through height five.		and the edge is at most four squares. At height one the walk is one step and the
+506	3	revise	Height one is a direct three-node base case.	Work both free leaf lifts after placing the root.	edge one square.
+506	4	retain	Stopping on arrival requires no reversal of the prepared subtrees.		Reaching the root is the same play with the end left off: walk down, do the
+506	5	retain	All the pennies needed for the loose arrival may keep their final positions.		bottom tree, climb the edge, and stop at the top with the pennies wherever they’ve
+506	6	retain	The longer strip reach now allows fewer climbers for the target distance.		got to. A climb that doesn’t have to come back gets farther on the same pennies.
+506	7	retain	Seven reach 127; a clean reach to 128 uses eight.		Seven reach square 127, Bennett’s wall, where it took eight to reach 128 and come
+506	8	retain	The h+3 total includes the h-5 left roots plus the bottom one.		back. So reaching the root takes one penny fewer, h + 3, as long as the edge of h − 5
+506	9	revise	Height five needs a separate reading since the proposed walk then has length zero.	Use its eight-penny clean play directly.	squares is no longer than 127, which is height 132. Below height five the walk stops
+506	10	retain	Two climbing pennies on a height-one base reach the smaller edge through height four.		at a tree of height one again, two pennies are left for an edge of up to three squares,
+506	11	retain	Adding those stationary roots recovers h+2 for reaching in that range.		and the count is h + 2.
+506	12	revise	The difference is between unlimited and zero marks for a reach in this range.	Name the first height outside the comparison.	So between no marks and all the marks in the world there is one penny, for
+506	13	retain	The triangle floor at positive height applies even with all lifts allowed.		reaching the root, up to height 132, and below height five not even that. The triangle
+506	14	retain	Cook is credited where the shape-wide lower bound enters.		takes h + 2 with marks to burn as well. That it can’t be done with fewer is Stephen
+506	15	retain	The matching construction orders rows from the bottom.		Cook’s, from 1973. That h + 2 are enough is the natural order again, row by row
+506	16	retain	Keeping the remaining part below and the new part already made must leave room for placement.		from the bottom: when a cell is due, the cells still needed are the unfinished part of
+506	17	retain	Those two portions occupy at most h+1 before adding the next one.		the row below and the finished part of its own row, never more than h + 1. A square
+506	18	revise	At n=1 the square takes one, so n+1 needs a condition.	Specify n at least two and give the single-cell exception.	table of side n takes n + 1: no fewer because of the triangle in its far corner, which
+506	19	retain	The lower bound uses the far triangle of height n-1.		has height n − 1, and no more because, done row by row, it never needs more than
+506	20	revise	One whole row's worth is what must stay before placement, not the peak itself.	At the third column of a four-column row count four retained values and one placement.	one row’s worth at a time.
 506	21	pending			What does that one penny cost? Give a tree its bare h + 2 pennies, the room it
 506	22	pending			takes with marks to burn, and ask how few marks get a penny onto the root. Up to
 506	23	pending			height four, none: that’s reaching the root with no marks, in h + 2. At heights five

@@ -1,4 +1,4 @@
-\begin{thfigure}{A tree laid over a triangle of its height, root on the point, each node's two children on the two cells below its cell. The two cousins land on one cell, and a cell counts as held while any node lying on it holds a penny.}
+\begin{thfigure}{One circled leaf is bare. Its cousin has a penny, so their shared bottom cell is shaded. Give the bare cousin a penny and lift the first. The set of shaded cells stays the same.}
 \begin{tikzpicture}[x=1cm,y=1cm]
   \def\penny#1#2{\fill[th-paper] (#1,#2) circle (0.27);\fill[th lighthatch] (#1+0.05,#2-0.06) circle (0.24);\thshut{#1}{#2}{0.22}}
   \def\bare#1#2{\fill[th-paper] (#1,#2) circle (0.22);\thdot{#1}{#2}{0.22}}
@@ -11,7 +11,7 @@
     \penny{0.9}{1.7}\penny{2.4}{0.4}\penny{3.4}{0.4}
     \thring[th red]{1.4}{0.4}{0.33}\thring[th red]{2.4}{0.4}{0.33}
     \node[th redlabel,anchor=north] at (1.9,-0.05) {cousins};
-    \node[th caps,anchor=south] at (1.9,3.4) {the tree};
+    \node[th caps,text=black!75,anchor=south] at (1.9,3.4) {the tree};
   \end{scope}
   \thline[th pen,th tip]{(3.75,2.75) .. controls (4.25,3.2) and (4.8,3.2) .. (5.3,2.8)}
   \node[th small,anchor=south] at (4.5,3.15) {laid over};
@@ -32,7 +32,7 @@
     \penny{2.25}{1.875}\penny{3.9}{0.575}\penny{5.7}{0.575}
     \thring[th red]{2.9}{0.575}{0.33}\thring[th red]{3.9}{0.575}{0.33}
     \node[th redlabel,anchor=north] at (3.4,-0.2) {both cousins on one cell};
-    \node[th caps,anchor=south west] at (4.8,3.2) {the triangle};
+    \node[th caps,text=black!75,anchor=south west] at (4.8,3.2) {the triangle};
   \end{scope}
 \end{tikzpicture}
 \end{thfigure}

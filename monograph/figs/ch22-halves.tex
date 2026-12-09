@@ -1,4 +1,4 @@
-\begin{thfigure}{The last moment one half of a tree is empty. From here the late half is done from nothing, a game on a tree one level shorter, and all that while the other half holds at least one penny.}
+\begin{thfigure}{Wind back from the first placement on the root. Stop at the last empty half. In the drawing it is the right half. The left half can change which pennies it holds, but from here to the first root placement it always holds at least one.}
 \begin{tikzpicture}[x=1cm,y=1cm]
   \def\penny#1#2{\fill[th lighthatch] (#1+0.05,#2-0.06) circle (0.25);\thshut{#1}{#2}{0.23}}
   \def\bare#1#2{\fill[th-paper] (#1,#2) circle (0.23);\thdot{#1}{#2}{0.23}}
@@ -11,7 +11,7 @@
   \thline[th pen,line width=0.65pt]{(6.0,4.6) -- (3.4,3.3)}
   \thline[th pen,line width=0.65pt]{(6.0,4.6) -- (8.6,3.3)}
   \bare{6.0}{4.6}\bare{3.4}{3.3}\bare{8.6}{3.3}
-  \node[th caps,anchor=south] at (6.0,4.95) {the root, still to come};
+  \node[th caps,text=black!75,anchor=south] at (6.0,4.95) {the root, still to come};
   % the other half: something is down in it, and something always will be
   \penny{3.05}{1.95}\penny{4.0}{1.2}
   \node[th small,anchor=north] at (3.4,0.3) {the other half: never empty from here on};

@@ -1,4 +1,4 @@
-\begin{thfigure}{A tree of height three in the natural order, at its fullest. The node that's due needs its own two children, and two left-hand children higher up wait for their partners: four pennies, and the node itself makes five.}
+\begin{thfigure}{The ringed node is next. Two pennies on its leaves let you place it. Two other pennies are waiting on finished branches. At height three those four pennies and the new one make five.}
 \begin{tikzpicture}[x=1cm,y=1cm]
   \def\penny#1#2{\fill[th lighthatch] (#1+0.05,#2-0.06) circle (0.27);\thshut{#1}{#2}{0.25}}
   \def\bare#1#2{\fill[th-paper] (#1,#2) circle (0.25);\thdot{#1}{#2}{0.25}}
@@ -19,6 +19,6 @@
   \node[th small,anchor=north] at (10.125,-0.4) {its own two children};
   \node[th small,anchor=east] at (2.45,3.1) {waiting for its partner};
   \node[th small,anchor=east] at (6.85,1.58) {waiting too};
-  \node[th caps,anchor=south] at (5.775,4.85) {the root};
+  \node[th caps,text=black!75,anchor=south] at (5.775,4.85) {the root};
 \end{tikzpicture}
 \end{thfigure}
