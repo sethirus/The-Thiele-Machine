@@ -4,6 +4,8 @@ Wipe one square of tape. It could have been blank, or it could have held a mark.
 
 The Thiele Machine starts with the whole move. Which answers can still change? Which ones will every allowed next move preserve? It puts a price on an instruction that can make a new answer stay. In the ordinary tape description the spare and its refill bill drop out of view. Both trials can have the same tape and tick count. Keeping their old difference somewhere takes room; choosing the unit on the price card is a separate step.
 
+Can a Turing machine keep track of the spare square too? Give the clerk its starting contents and effective rules for both squares, and it can reproduce every requested step. Give it only the wiped square, and the old mark is gone from that description. Two states can share a name whenever every permitted sequence of buttons gives the same replies. [Finite-trial representation, Claim 117j](monograph/representing_a_run.tex)
+
 This repository holds the exact statements, a formal development that checks them, the tooling and tests that keep that development honest, the record of the earlier builds, and the defensive publication that keeps all of it free to use.
 
 [Read The Thiele Machine (PDF)](monograph/monograph.pdf) · [Exact statements](monograph/thiele_machine_math_spec.pdf) · [Plain-text introduction](THIELE_MACHINE.txt) · [Formal development](coq/README.md) · [Reproduction](docs/REPRODUCTION.md)

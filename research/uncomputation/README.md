@@ -28,3 +28,5 @@ To repeat the external comparison, clone eth-sri/Unqomp at 9d7e885af1ebfdeab7e80
 PYTHONPATH=/path/to/Unqomp python compare_unqomp.py /tmp/thiele-circuits > /tmp/unqomp.csv
 diff unqomp.csv /tmp/unqomp.csv
 ```
+
+[Branching experiments](branching-results.md) compare clean finishes on binary trees and compile a four-bit carry-lookahead adder under fixed scratch budgets.

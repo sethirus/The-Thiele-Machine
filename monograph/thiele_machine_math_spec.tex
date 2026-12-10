@@ -5280,6 +5280,8 @@ $h\le133$, and less than $3+\log_2h$ after. So $3^{h+1}(4/3)^{\Delta(h)-1}=4^{h+
 \tfrac{9}{16}4^{h+1}\le(2^{h+1}-1)^2$.
 \end{proof}
 
+\input{tree_threshold_clock.tex}
+
 \begin{remark}[The question this answers, and the one it leaves]\label{spec:tree-poly-reading}
 The play of (i) is the one by which Chan, Lauria, Nordstr\"om and Vinyals show that $h+\Delta(h)$ pennies
 are enough. Komarath, Sarma and Sawlani bound the length of a play of this shape by the recursion
@@ -5935,6 +5937,15 @@ repeating a state (Proposition~\ref{spec:keeping-run}).
 \end{remark}
 
 \input{permitted_readings.tex}
+\input{representing_a_run.tex}
+
+\begin{proposition}[Finite-trial representation]\label{spec:finite-trial-code} \kind{shown}
+On reachable states let $D(s,w)$ be the complete observed dialogue for the finite command word $w$, including the initial reading, replies and successive readings. Put $s\sim t$ when $D(s,w)=D(t,w)$ for every $w$. For deterministic total button rules (including any specified refusal), this equivalence gives a machine on the classes. Every deterministic representation that reproduces the dialogues must distinguish inequivalent states. If starts, transitions, replies and readings have uniform tape algorithms on finite codes, the complete codes give such a representation. More generally, for effectively named inputs $x$, buttons and replies, an unrestricted tape representation exists exactly when the dialogue function $(x,w)\mapsto D(s_x,w)$ is uniformly computable on valid finite trials.
+\end{proposition}
+\begin{proof}
+The empty word tests the initial reading. Prefix a button $i$ to every word. Equality of all these dialogues forces equality of the first reply and equality of all suffix dialogues from the successors. Thus the reading, reply and successor class are well-defined on each class. Conversely, a shared simulator state and shared commands produce just one dialogue, so unequal dialogues require different simulator states. For the effective construction keep a coded state and a binary bill, initially the coded start and zero. On each command run the transition and read routines and add the returned price. Induction on the word preserves the coded state and the replies at command boundaries, and ordinary addition gives the sum of the modeled charges. An infinite command stream has the same readings at every finite prefix. This construction requires neither a decision procedure for $\sim$ nor a finite-time verdict about an entire infinite future. Its own tape space and running time depend on the routines. For necessity of the dialogue criterion, run the proposed simulator on the supplied finite word and collect its observations. For sufficiency, store $(x,w)$ after each press, append the next button, and compute the complete dialogue again. Its prefix is the dialogue already emitted by determinism. Emit the new entry. The empty word supplies the initial reading. This construction also works when hidden data have no effective encoding.
+\end{proof}
+
 
 \begin{remark}[Whose the pieces are]\label{spec:computes-credits} \kind{cited}
 A question kept from a state on is Chandy and Lamport's stable property, taken at the state where it

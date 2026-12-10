@@ -336,6 +336,12 @@ for h in range(1, 10):
 # its length for every height: under 3^(h+1) (4/3)^(ginv(h)-1), and under 3.29 times 3^h as far as height 133,
 # which is under 1.1 (N + 1)^(log2 3) for a tree of N nodes
 for h in range(0, 300):
+    jumps = ginv(h) - 1
+    copy_clock = 3 ** (h - jumps) * 4 ** jumps
+    if not copy_clock <= clean_ticks(h) <= 7 * copy_clock - (2*h*h + 6*h + 6):
+        fails.append(f"threshold clock sandwich at height {h}")
+    if h >= 134 and clean_ticks(h) <= 4 * 3 ** h:
+        fails.append(f"four times three to the height after the 134 threshold, height {h}")
     if clean_ticks(h) * 3 ** (ginv(h) - 1) > 3 ** (h + 1) * 4 ** (ginv(h) - 1): fails.append(f"the bound on the play at height {h}")
     if h >= 1 and clean_ticks(h) < 3 * clean_ticks(h - 1): fails.append(f"the play grows threefold a level, height {h}")
     if clean_ticks(h) > (2 ** (h + 1) - 1) ** 2: fails.append(f"the play is longer than the square of the tree's size, height {h}")

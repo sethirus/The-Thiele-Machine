@@ -705,3 +705,123 @@ Print Assumptions DeclaredInterface.unused_memory.
 Print Assumptions DeclaredInterface.timed_gate.
 Print Assumptions DeclaredInterface.prefix_read.
 Print Assumptions DeclaredInterface.no_finite_zero_prefix_guarantees_the_limit.
+
+(* The caller chooses the next button. A reply can include its modeled price.
+   Commands are matched at completed presses, allowing internal tape work. *)
+Module FiniteTrialCode.
+Section Dialogues.
+Context {Button Reading Reply : Type}.
+Record Desk (S : Type) := {
+  look : S -> Reading;
+  press : S -> Button -> S;
+  receipt : S -> Button -> Reply
+}.
+Arguments look {S} _ _.
+Arguments press {S} _ _ _.
+Arguments receipt {S} _ _ _.
+
+Fixpoint later {S} (d : Desk S) (s : S) (w : list Button)
+  : list (Reply * Reading) :=
+  match w with
+  | nil => nil
+  | i :: rest =>
+    let t := press d s i in
+    (receipt d s i, look d t) :: later d t rest
+  end.
+Definition dialogue {S} (d : Desk S) (s : S) (w : list Button) :=
+  (look d s, later d s w).
+Definition same_trials {S} (d : Desk S) (s t : S) :=
+  forall w, dialogue d s w = dialogue d t w.
+
+Theorem same_trials_step {S} (d : Desk S) (s t : S) (i : Button) :
+  same_trials d s t ->
+  look d s = look d t /\ receipt d s i = receipt d t i /\
+  same_trials d (press d s i) (press d t i).
+Proof.
+  intros H. pose proof (H nil) as H0. pose proof (H (i :: nil)) as H1.
+  unfold dialogue in H0, H1. simpl in H0, H1.
+  split; [congruence|]. split; [congruence|].
+  intro w. pose proof (H (i :: w)) as Hw.
+  unfold dialogue in Hw |- *. simpl in Hw. congruence.
+Qed.
+
+Theorem matching_buttons_preserve_trials {S} (d : Desk S) (related : S -> S -> Prop)
+    (read_match : forall s t, related s t -> look d s = look d t)
+    (reply_match : forall s t i, related s t -> receipt d s i = receipt d t i)
+    (land_match : forall s t i, related s t -> related (press d s i) (press d t i)) :
+  forall s t, related s t -> same_trials d s t.
+Proof.
+  assert (H : forall w s t, related s t -> later d s w = later d t w).
+  { induction w as [|i rest IH]; intros s t Hst; simpl; [reflexivity|].
+    pose proof (land_match s t i Hst) as Hnext.
+    rewrite (reply_match s t i Hst), (read_match _ _ Hnext), (IH _ _ Hnext).
+    reflexivity. }
+  intros s t Hst w. unfold dialogue. now rewrite (read_match _ _ Hst), (H w _ _ Hst).
+Qed.
+
+Section Encoding.
+Context {S Code : Type} (source : Desk S) (machine : Desk Code) (encode : S -> Code).
+Hypothesis read_code : forall s, look machine (encode s) = look source s.
+Hypothesis next_code : forall s i, press machine (encode s) i = encode (press source s i).
+Hypothesis receipt_code : forall s i, receipt machine (encode s) i = receipt source s i.
+
+Theorem coded_dialogue : forall w s,
+  dialogue machine (encode s) w = dialogue source s w.
+Proof.
+  intros w. assert (H : forall s, later machine (encode s) w = later source s w).
+  { induction w as [|i rest IH]; intro s; simpl; [reflexivity|].
+    rewrite next_code, receipt_code, read_code, IH. reflexivity. }
+  intro s. unfold dialogue. now rewrite read_code, H.
+Qed.
+End Encoding.
+
+Theorem differing_trial_forbids_shared_code {S Code} (d : Desk S)
+    (encode : S -> Code) (predict : Code -> list Button -> Reading * list (Reply * Reading))
+    (faithful : forall s w, predict (encode s) w = dialogue d s w) :
+  forall s t w, dialogue d s w <> dialogue d t w -> encode s <> encode t.
+Proof.
+  intros s t w distinguish equal. apply distinguish.
+  rewrite <- (faithful s w), <- (faithful t w), equal. reflexivity.
+Qed.
+Section ReplayHistory.
+Context {S Input : Type} (d : Desk S) (start : Input -> S).
+Fixpoint after_word (s : S) (w : list Button) : S :=
+  match w with
+  | nil => s
+  | i :: rest => after_word (press d s i) rest
+  end.
+
+Lemma after_one_more s w i :
+  after_word s (w ++ i :: nil) = press d (after_word s w) i.
+Proof. revert s. induction w; intros; simpl; [reflexivity|apply IHw]. Qed.
+
+(* Storing only the named start and the buttons so far suffices.  read_back
+   and reply_back are obtained on paper from the last entry of a finite
+   dialogue, or its initial reading for an empty history. *)
+Variable read_back : Input -> list Button -> Reading.
+Variable reply_back : Input -> list Button -> Button -> Reply.
+Hypothesis read_back_ok : forall x w,
+  read_back x w = look d (after_word (start x) w).
+Hypothesis reply_back_ok : forall x w i,
+  reply_back x w i = receipt d (after_word (start x) w) i.
+Definition journal : Desk (Input * list Button) :=
+  {| look := fun h => read_back (fst h) (snd h);
+     press := fun h i => (fst h, snd h ++ i :: nil);
+     receipt := fun h i => reply_back (fst h) (snd h) i |}.
+
+Theorem saved_commands_replay x w :
+  forall h, dialogue journal (x,h) w = dialogue d (after_word (start x) h) w.
+Proof.
+  assert (H : forall h, later journal (x,h) w = later d (after_word (start x) h) w).
+  { induction w as [|i rest IH]; intro h; simpl; [reflexivity|].
+    rewrite reply_back_ok, read_back_ok, IH, after_one_more. reflexivity. }
+  intro h. unfold dialogue. simpl. now rewrite H, read_back_ok.
+Qed.
+End ReplayHistory.
+End Dialogues.
+End FiniteTrialCode.
+Print Assumptions FiniteTrialCode.coded_dialogue.
+Print Assumptions FiniteTrialCode.same_trials_step.
+Print Assumptions FiniteTrialCode.differing_trial_forbids_shared_code.
+Print Assumptions FiniteTrialCode.saved_commands_replay.
+Print Assumptions FiniteTrialCode.matching_buttons_preserve_trials.

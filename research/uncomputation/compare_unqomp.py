@@ -94,7 +94,7 @@ def signature(circuit):
     for q in circuit.qubits:
         key = q.register.name
         state[q] = (
-            {1 << q.index: 1} if key == "data" else {1 << inputs: 1} if key == "answer" else {}
+            {1 << q.index: 1} if key == "data" else {1 << (inputs + q.index): 1} if key == "answer" else {}
         )
     for inst, wires, _ in circuit.data:
         if inst.params:
