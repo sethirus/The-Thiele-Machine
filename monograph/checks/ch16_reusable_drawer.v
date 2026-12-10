@@ -1,3 +1,6 @@
+(* SCOPE NOTE: standalone proof scope. For Claim 63f the board supplies the
+   incoming arrows and a positive cap on arrivals per drawer setting. The
+   room bounds follow by counting those arrivals at each tick. *)
 (* The minimum persistent room at a visible stop with a supplied tick. *)
 From Coq Require Import List Arith Lia.
 Import ListNotations.

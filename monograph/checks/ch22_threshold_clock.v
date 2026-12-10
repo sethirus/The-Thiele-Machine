@@ -1,3 +1,6 @@
+(* SCOPE NOTE: standalone proof scope. For Claim T25b the walk supplies the
+   three- or four-copy recurrence and bounds on the extra ticks. Induction
+   bounds that walk's clock; optimality over all tree walks is outside this lemma. *)
 (* Compare the specified clean tree walk with its three/four-copy clock. *)
 From Coq Require Import Arith Lia.
 Module ThresholdClock.
