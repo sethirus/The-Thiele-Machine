@@ -288,8 +288,8 @@ def scan(records, tracer, blocks_log, decisions_log, workers, resume=False):
 
 def retry_gaps(out, tracer):
     """Retry blocks or candidates that failed during the scan, then rescore (amendment 2's repeated attempts)."""
-    path = out / "ethereum_reliance.json"
-    data = json.loads(path.read_text())
+    path = out / "ethereum_reliance.json.gz"
+    data = json.loads(gzip.decompress(path.read_bytes()))
     records, still = data["records"], []
     with gzip.open(out / "ethereum_reliance_retries.jsonl.gz", "wt") as kept:
         for gap in data["gaps"]:
@@ -328,8 +328,32 @@ def retry_gaps(out, tracer):
             r["gaps"] = [b for b in still if r["height"] <= b <= r["height"] + WINDOW]
             r["verdict"] = "inconclusive" if r["gaps"] else "fail"
     data["score"] = score(records)
-    path.write_text(json.dumps(data, indent=1) + "\n")
-    print(json.dumps(data["score"]))
+    path.write_bytes(gzip.compress((json.dumps(data, indent=1) + "\n").encode(), mtime=0))
+    summarize(out, data)
+
+
+def summarize(out, data):
+    """Write the small summary: the score, why each failed record failed, and counts per sampled transaction."""
+    why = {}
+    for r in data["records"]:
+        if r["verdict"] == "pass":
+            continue
+        c = r["candidates"]
+        reason = ("never touched by a later transaction" if not c
+                  else "acted on only by the transaction's own sender" if any(
+                      x["branched"] and x["success"] and x["sender"] == r["writer"] for x in c)
+                  else "acted on only in transactions that failed" if any(x["branched"] for x in c)
+                  else "read or written later, never branched on")
+        why[reason] = why.get(reason, 0) + 1
+    per = {}
+    for r in data["records"]:
+        row = per.setdefault(r["transaction"], dict(height=r["height"], records=0, passed=0))
+        row["records"] += 1
+        row["passed"] += r["verdict"] == "pass"
+    summary = dict(rule="amendment-2.md", score=data["score"], gaps=data["gaps"], failed_records=why,
+                   per_transaction=sorted(per.values(), key=lambda x: x["height"]))
+    (out / "ethereum_reliance_summary.json").write_text(json.dumps(summary, indent=1) + "\n")
+    print(json.dumps(summary["score"]))
 
 
 def score(records):
@@ -370,10 +394,12 @@ def main():
     gaps = scan(records, tracer, args.out / "ethereum_reliance_blocks.jsonl.gz",
                 args.out / "ethereum_reliance_decisions.jsonl.gz", args.workers, args.resume)
     result = score(records)
-    (args.out / "ethereum_reliance.json").write_text(json.dumps(dict(
-        rule="amendment-2.md", headers=args.headers, traces=args.traces, finalized_at_collection=finalized,
-        window=WINDOW, samples=picks, records=records, gaps=gaps, score=result), indent=1) + "\n")
-    print(json.dumps(result))
+    data = dict(rule="amendment-2.md", headers=args.headers, traces=args.traces,
+                finalized_at_collection=finalized, window=WINDOW, samples=picks, records=records, gaps=gaps,
+                score=result)
+    (args.out / "ethereum_reliance.json.gz").write_bytes(
+        gzip.compress((json.dumps(data, indent=1) + "\n").encode(), mtime=0))
+    summarize(args.out, data)
 
 
 if __name__ == "__main__":

@@ -84,3 +84,38 @@ def test_registered_fee_rounding():
         return next_fee(dict(baseFeePerGas=hex(base), gasUsed=hex(used), gasLimit=hex(200)))
 
     assert [fee(80, amount) for amount in (0, 99, 100, 101, 200)] == [70, 80, 80, 81, 90]
+
+
+def test_ethereum_tracers_are_complete_programs():
+    from research.pointer import collect_ethereum_reliance as eth
+
+    # Every placeholder but the per-call watch list is filled before a tracer is sent.
+    assert "TABLE" not in eth.TAINT_TRACER and "ARITH" not in eth.TAINT_TRACER
+    assert eth.TAINT_TRACER.count("WATCH") == 1 and "WATCH" not in eth.SAMPLE_TRACER
+
+
+def test_ethereum_scoring_follows_amendment_one():
+    from research.pointer.collect_ethereum_reliance import score
+
+    def run(*verdicts):
+        s = score([dict(verdict=v) for v in verdicts])
+        return s["a"], s["b"], s["c"]
+
+    assert run("pass", "pass") == ("pass", "pass", "pass")
+    assert run("pass", "fail") == ("fail", "fail", "pass")
+    assert run("pass", "pass", "fail") == ("fail", "pass", "pass")
+    assert run("pass", "inconclusive", "inconclusive") == ("inconclusive", "inconclusive", "pass")
+    assert run("fail", "fail") == ("fail", "fail", "fail")
+    assert score([dict(verdict="pass")] * 99 + [dict(verdict="fail")] * 112)["b"] == "fail"
+
+
+def test_recorded_ethereum_score_matches_its_records():
+    import gzip
+    import json
+    from research.pointer.collect_ethereum_reliance import score
+
+    obs = ROOT / "research/pointer/observations"
+    full = json.loads(gzip.decompress((obs / "ethereum_reliance.json.gz").read_bytes()))
+    summary = json.loads((obs / "ethereum_reliance_summary.json").read_text())
+    assert score(full["records"]) == full["score"] == summary["score"]
+    assert summary["score"]["N"] == sum(row["records"] for row in summary["per_transaction"])
