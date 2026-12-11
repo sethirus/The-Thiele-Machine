@@ -4,7 +4,7 @@
 \newtheorem{theorem}{Theorem}
 \title{Room, time and paid erasure on chains, complete trees and repeated input scans}
 \author{Devon Thiele}
-\date{}
+\date{December 11, 2026 $\cdot$ Source version 5.1.0}
 \begin{document}
 \maketitle
 \begin{abstract}
@@ -71,6 +71,19 @@ Consequently $t(h)\ge3^h$ by induction. Since $\lceil\log_2m\rceil\le m-1\le h-1
 
 The recurrence gives $1,5,21,65,199,599,2397$ at heights zero through six. The foot remains at $k=5$ for $7\le h\le133$. At $h=16$, $t(h)=141618853$. Subsequent increments of $t(h)/3^h$ are at most $2187/3^h$ through 133 because $m\le128$. Summing this geometric tail gives $(141618853+2187/2)/43046721<3.29$. The earlier values satisfy the same $3.29$ factor directly. Thus throughout this range $t(h)<1.1(N+1)^{\log_2 3}$.
 
+At height 134 the foot changes and four copies raise the ratio above
+3.29 for the first time. More precisely let $J$ count changes of foot up
+to height $h$ and put $P_h=3^{h-J}4^J$. Every step makes its counted
+copies, so $P_h\le t(h)$. An ordinary height adds at most
+$s(m)\le3^{\lceil\log_2 m\rceil}\le4h^2$ ticks to its copies. A
+change adds one. Put $a(h)=2h^2+6h+6$. Then
+$3a(h-1)=4h^2+a(h)$, so induction from $t(0)+a(0)=7$ gives
+$t(h)+a(h)\le7P_h$. Each of the infinitely many finite thresholds
+adds a factor $4/3$ to $P_h/3^h$, making the ratio unbounded.
+Yet $g(d)\ge2^{d-2}$ for $d\ge2$ gives $J=d(h)-1=O(\log h)$.
+Taking logarithms yields $\log t(h)/\log(N+1)\to\log_2 3$ for
+this schedule. The shortest legal clean play may use a different one.
+
 \section{An input table with an intrinsic merge price}
 At position $i$ a deterministic program on $W\ge1$ states has two total maps. Its per-position price is $\log_2 k_i$, where $k_i$ is the largest preimage size under either map. Say it computes OR if the all-zero input has a finish different from that of every input containing a one. Let $A_i$ be the set of finishes after $i$ bits containing a one. The all-zero prefix finish $z_i$ lies outside $A_i$, since appending zeros preserves the correct distinction. Applying the 1-map to $A_{i-1}\cup\{z_{i-1}\}$ gives at least $(|A_{i-1}|+1)/k_i$ distinct members of $A_i$. The integer inequality $1-1/k\le\tfrac12\log_2k$ holds at 1 and 2 with equality, at 3 since $16<27$, and for $k\ge4$ since its right-hand side is at least one. Therefore
 \[
@@ -84,7 +97,7 @@ Sum over the positions and use $|A_n|\le W-1$. This gives $n\le W-1+(W/2)B$ for 
 The general repeated-scan reduction, the fibre count for the product update, its real-logarithm cost bound and the six permutation updates are checked in \texttt{ch22\_or\_stream.v}. In the repository, \texttt{python scripts/check\_ch22\_layers.py five} compiles the checker extracted from Coq and checks the five-register layers. Replacing \texttt{five} by \texttt{tree} checks the tree distance and pace certificates. The T18, T21, T22, T26, T29--T31 and T33 ledger entries identify the corresponding structural proofs, certificate generators, checkers and prior results. The time comparison between XOR and singleton registers does not provide an arbitrarily programmable RAM lower bound; the repeated-scan theorem still assumes a fixed scan order and prices the full transition tables.
 
 \begin{thebibliography}{9}
-\bibitem{thiele} D. Thiele, \emph{The Thiele Machine}, Chapters 16 and 22, Appendix I and mathematical specification. \href{https://github.com/sethirus/The-Thiele-Machine/tree/work/thesis}{Manuscript, proofs and finite certificates}.
+\bibitem{thiele} D. Thiele, \emph{The Thiele Machine}, Chapters 16 and 22, Appendix I and mathematical specification. \href{https://github.com/sethirus/The-Thiele-Machine/tree/7d6e9ad1189350dcf5adfb630e9df5665854ff83}{Manuscript, proofs and finite certificates}.
 \bibitem{yoko} T. Yokoyama, \emph{Erasure-budgeted clean reversible pebbling}, November 2026. \href{https://github.com/yokoyama-lab/reversible-pebbling/tree/6ee99d6b692ebb57702f49697058593b6686d2d9/ErasurePebbling}{Theorem A and Compression.conjB2}.
 \bibitem{knill} E. Knill, An analysis of Bennett's pebble game (1995), \href{https://arxiv.org/abs/math/9508218}{math/9508218}.
 \bibitem{ltv} M. Li, J. Tromp and P. Vitányi, Reversible simulation of irreversible computation, \emph{Physica D} 120 (1998), 168--176.

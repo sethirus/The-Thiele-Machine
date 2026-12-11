@@ -18,7 +18,7 @@ fi
 
 build_document() {
     local stem="$1"
-    local text_output="$2"
+    local text_output="${2:-}"
 
     echo "--- Building ${stem}.tex ---"
     rm -f "${stem}.pdf" "${stem}.aux" "${stem}.log" "${stem}.out" "${stem}.toc"
@@ -41,14 +41,20 @@ build_document() {
         grep -A1 "Overfull \\\\hbox" "${stem}.log" | head -20
         exit 1
     fi
-    pdftotext -layout "${stem}.pdf" "${text_output}"
+    if [[ -n "$text_output" ]]; then
+        pdftotext -layout "${stem}.pdf" "${text_output}"
+    fi
     local pages
     pages=$(pdfinfo "${stem}.pdf" 2>/dev/null | awk '/Pages:/ {print $2}')
-    echo "✓ ${stem}.pdf and ${text_output} (${pages:-unknown} pages)"
+    echo "✓ ${stem}.pdf${text_output:+ and ${text_output}} (${pages:-unknown} pages)"
     echo
 }
 
 build_document monograph monograph.txt
 build_document thiele_machine_math_spec math_spec_plaintext.txt
+
+cd ../research/papers
+build_document sealed_dephasing
+build_document room_time_erasure
 
 echo "=== Publications build successful ==="

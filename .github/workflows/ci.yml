@@ -374,7 +374,7 @@ jobs:
         with:
           packages: texlive-latex-base texlive-latex-recommended texlive-latex-extra texlive-fonts-recommended texlive-pictures texlive-science lmodern poppler-utils
 
-      - name: Build the book and the specification
+      - name: Build the book, specification and specialist papers
         run: bash monograph/build_monograph.sh
 
       - name: Upload built PDFs
@@ -387,6 +387,8 @@ jobs:
             monograph/monograph.txt
             monograph/thiele_machine_math_spec.pdf
             monograph/math_spec_plaintext.txt
+            research/papers/sealed_dephasing.pdf
+            research/papers/room_time_erasure.pdf
           if-no-files-found: ignore
           retention-days: 7
 

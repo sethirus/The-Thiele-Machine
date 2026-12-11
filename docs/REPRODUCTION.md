@@ -6,6 +6,10 @@ The repository supports a source-only native rebuild of the formal project. It u
 
 Install the native tools used by the gate: Python 3, GNU make, Coq 8.18 with the standard library, and CSDP.
 
+## Rebuild the four publication PDFs
+
+From the repository root run `bash monograph/build_monograph.sh` with pdfLaTeX and Poppler installed. It builds the monograph first so the specification can use its cross-references, then builds both specialist papers from their own directory so their relative inputs resolve. The corresponding PDF sits beside each TeX source. The two long documents also get layout-preserving plain-text copies. GitHub Actions runs the same command and collects all four PDFs.
+
 ## Book checks
 
 The manuscript and math spec have separate checks in `monograph/checks`.
