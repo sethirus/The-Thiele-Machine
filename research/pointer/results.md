@@ -2,6 +2,8 @@
 
 The sample and three verdict rules were published before collecting these observations. Here “priced” means an explicit fee at record creation. A Git hash check, an action by a running SQL reader, and action by an independent organization give different evidence. [Frozen protocol at f49b779](https://github.com/sethirus/The-Thiele-Machine/blob/f49b779/research/pointer/protocol.md)
 
+[Amendment 1](amendment-1.md), published December 11 before any Ethereum or priced observation, limits the first prediction to events about one object and edition and scores the second prediction in a per-record reading (2a, unchanged) and a per-instruction reading (2b). The verdicts below are unchanged by it.
+
 | Sample | Established event and passing rivals | Priced events passing reliance | Can this reader recover the event? |
 |---|---|---|---|
 | Git, one hosted workflow, one job | The host selected the exact revision. We fetched the native commit bytes and independently recomputed its ID. The sole job was skipped before checkout. This supplies one exact reference and zero enacted job checkouts. Whether every passing rival accompanies establishment remains open. | Empty sample under Git's rules. | The selected SHA and fetched bytes distinguish this object. A branch name alone permits two repositories with the same branch name and different commit contents. This last pair is a construction. |
