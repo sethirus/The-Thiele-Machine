@@ -82,7 +82,7 @@ Contents
   23.1 Crossing the top of Norton’s dome . . . . . . . . . . . . . . . . . . . . . . . . . . 64
 
 24 Keeping without the heat (book chapter 21)                                                   69
-  24.1 How much does one noisy tick take? . . . . . . . . . . . . . . . . . . . . . . . . . 72
+  24.1 How much does one noisy tick take? . . . . . . . . . . . . . . . . . . . . . . . . . 73
 
 25 Time, space and the toll (book chapter 22)                                                   87
   25.1 Which pennies tell you the whole word? . . . . . . . . . . . . . . . . . . . . . . . 95
@@ -3082,9 +3082,18 @@ pointer, so every event about that object and edition that those readers, who di
 copy and rely on holds wherever the established record does, on the reachable states; and (2)
 every record the system prices is copied and relied on by parties who did not make it.
 
+Remark 22.5 (Observed and revised). [thesis] On the registered Ethereum sample, read under a
+rule fixed before any later read was examined, (1) held in all sixteen parent and child pairs, and
+(2) failed: of 211 priced writes, 99 were loaded and branched on by another sender within 7,200
+blocks and 112 were not. Revised after that result, (2) becomes: a price on making a record
+buys its keeping, not its use; a priced record need not be relied on, but more than half of the
+transactions that make priced records leave at least one relied on by a party who did not make
+it. The 211 writes are not evidence for the revision. A fresh sample of sixteen later blocks is
+registered for it.
+
 Argued in Chapter 19 of the book.
 
-Example 22.5 (A rival event that is copied and relied on). [shown] Use the ordinary EIP-1559
+Example 22.6 (A rival event that is copied and relied on). [shown] Use the ordinary EIP-1559
 update, with previous base fee b in whole units, positive target g ∗ (half the block limit in this
 example), and actual gas use g. Work out the size of the adjustment before choosing its direction.
 Put d = ⌊b |g − g ∗ |/(8g ∗ )⌋. Above target the next fee is b + max(1, d), at target it stays b, and
@@ -3095,7 +3104,8 @@ raises it to 81. Every copy validating the next block uses the previous block’
 
 Argued in Chapter 19 of the book.
 
-Definition 22.6 (Three states). [chosen] S = {blank, once, twice}, box up at once and twice.
+                                                 58
+Definition 22.7 (Three states). [chosen] S = {blank, once, twice}, box up at once and twice.
 Two moves: flip sends blank 7→ once and fixes once, twice; smooth sends once 7→ twice and fixes
 blank, twice. Prices c : S × I → N depend on the state a step starts from. The requirements
 that never name the reading are: (R1) δ(s, i) = s ⇒ c(s, i) = 0; (R2) if δ(·, i) is one-to-one, then
@@ -3104,8 +3114,7 @@ for all s, i; (R4) the price of a run is the sum of the prices of its steps; (R5
 is a function of the state it starts from and the move; (R6) c(blank, flip) = 1. For n ∈ N let
 cn (blank, flip) = 1, cn (once, smooth) = n, and cn = 0 on the other four steps.
 
-                                                  58
-Proposition 22.7 (The list does not choose). [shown] A price c : S × I → N on the three
+Proposition 22.8 (The list does not choose). [shown] A price c : S × I → N on the three
 states meets (R1) to (R6) if and only if c = cn for some n ∈ N. Both moves make two arrows
 meet. c0 is the toll (one on the raise, nothing else), c1 is a price on merging, and they differ at
 (once, smooth).
@@ -3119,7 +3128,7 @@ strains (once, smooth).
 
 Argued in Chapter 19 of the book.
 
-Proposition 22.8 (The ceiling that names the reading chooses). [shown] On any machine with
+Proposition 22.9 (The ceiling that names the reading chooses). [shown] On any machine with
 a box and c : S × I → N, if c(s, i) ≥ 1 at every raise and c(τ, s) ≤ raises(τ, s) for every run, then
 c(s, i) = 1 at raises and 0 elsewhere. On the three states this leaves exactly c0 ; cn with n ≥ 1
 fails the ceiling on the one-step run of smooth from once.
@@ -3136,7 +3145,7 @@ Put two preparations into one memory state. With two equally likely preparations
 carried one bit of uncertainty before the move and none afterward. With a certain input it
 carried none either time. The distribution matters before any heat can be counted.
 Let S be finite. A spread is a function p : S → [0, 1] with s p(s) = 1. Its uncertainty is
-                                                                  P
+                                                                    P
 
 H(p) = − s p(s) log2 p(s), with 0 log2 0 = 0. For f : S → S, the spread after the step is
              P
@@ -3153,7 +3162,9 @@ spread p, and in contact with surroundings that are a heat bath at temperature T
 uncorrelated with the memory, a step f hands to the surroundings an average heat, over that
 preparation, of at least kB T ln 2 · ∆f (p). This is Landauer’s principle in the general form used
 in the book; its general validity is disputed. Theorem 23.2 derives it from plainer conditions,
-with the memory’s actual spread after the step, p′ , in place of f∗ p. Under those conditions no
+
+                                                  59
+with the memory’s actual spread after the step, p′ , in place of f∗ p. Under those conditions no
 step carries out a merge exactly: p′ only approaches f∗ p, and kB T ln 2 · ∆f (p) is the limit of the
 theorem’s bound. What stays assumed, of a given device, is that it meets those conditions.
 
@@ -3162,17 +3173,15 @@ Argued in Chapter 20 of the book.
 Theorem 23.2 (The floor from a thermal start). [cited (Reeb and Wolf, Theorem 3 and Section
 5.1); argued on the page for plain chances] Let a memory with spread p on finitely many states
 and a bath with finitely many states b of energies Eb start uncorrelated, the bath in its thermal
-
-                                                 59
-spread gb = e−Eb /kB T /Z at a temperature T > 0. Let one step act on the memory and the bath,
+spread gb = e−Eb /kB T /Z at a temperature T > 0. Let one step act on the memory and the bath,
 one-to-one on their joint states or, more generally, keeping the even spread on them (for quantum
 states: unitary, or more generally unital). A driver may take part: it starts uncorrelated with
 the memory and the bath taken together, and the step returns it exactly to its own start state
 from every joint state. Let p′ be the memory’s spread after the step and Q the bath’s gain in
 average energy. Then, with He the entropy in natural logarithms,
 
-                                  Q ≥ kB T He (p) − He (p′ ) .
-                                                              
+                                   Q ≥ kB T He (p) − He (p′ ) .
+                                                                
 
 
 If moreover p has k states of positive chance, then so does p′ , at least: a bath at T > 0 with
@@ -3213,7 +3222,10 @@ rank r′ , its r′ largest eigenvalues would sum to 1 while those of ρ sum to
 rank is at most the memory’s rank times the bath’s dimension, and the start’s rank is exactly k
 times it, so the memory keeps rank at least k.
 
-Remark 23.3 (Each condition is needed). [cited (Vaccaro and Barnett; del Rio and four coauthors);
+
+
+                                                 60
+Remark 23.3 (Each condition is needed). [cited (Vaccaro and Barnett; del Rio and four coauthors);
 illustrations shown] Without a step that keeps the even spread: sending both states of the
 memory to one and leaving the bath alone lowers the memory’s entropy with Q = 0. Without
 a thermal bath: swapping the memory with a spin known to be down whose two states have
@@ -3222,10 +3234,7 @@ no temperature when its two states have one energy. Without an uncorrelated star
 spin always equal to the memory, its own spread thermal, lets the memory be reset by a flip
 controlled by that spin with Q = 0. Without the step acting on the memory and the bath alone:
 the swap above, with the blank spin counted beside the bath and not returned, is such a step.
-
-
-                                                60
-Without an uncorrelated driver: let the bath’s levels come in pairs of equal energy and the
+Without an uncorrelated driver: let the bath’s levels come in pairs of equal energy and the
 driver start as a copy of the bath’s level, uncorrelated with the memory. The step that swaps
 each joint state where the memory reads 1 and the driver matches the bath with the one where
 the memory reads 0, the bath is on the other level of that pair, and the driver is the same, is
@@ -3258,9 +3267,7 @@ Lemma 23.5 (Bits removed, state by state). [shown] For every f and spread p, ∆
   x: p(x)>0 p(x) log2    p(x) . Each term is at least 0, and the term of x is positive exactly when
 P
 
-some x ̸= x with p(x′ ) > 0 has f (x′ ) = f (x). In particular ∆f (p) ≥ 0, ∆f (p) = 0 when f is
-         ′
-
+some x′ ̸= x with p(x′ ) > 0 has f (x′ ) = f (x). In particular ∆f (p) ≥ 0, ∆f (p) = 0 when f is
 one-to-one, and the four equally likely cards sent A, B 7→ X, C 7→ Y , D 7→ Z lose 2 − 32 = 12 bit.
 
 Proof. H(f∗ p) = − y f∗ p(y) log2 f∗ p(y) = − x p(x) log2 f∗ p(f (x)); subtract from H(p). Since
@@ -3278,14 +3285,14 @@ k ≥ 1 states where it is down with f (K) ⊆ Y . For the even spread p on Y �
  (a) ∆f (p) ≥ log2 m+k
                     m , with equality for some such f whenever m divides k;
 
-  (b) ∆f (p) ≥ m+k
-                2k
-                   , with equality for some such f whenever k ≤ m;
+ (b) ∆f (p) ≥ m+k
+               2k
+                  , with equality for some such f whenever k ≤ m;
 
-  (c) (worst case) there are x =
-                               ̸ x′ in Y ∪ {s}, for any s ∈ K, with f (x) = f (x′ ), and the even
-                     ′
-      spread on {x, x } loses exactly one bit, whatever m.
+
+                                                61
+  (c) (worst case) there are x ≠ x′ in Y ∪ {s}, for any s ∈ K, with f (x) = f (x′ ), and the even
+      spread on {x, x′ } loses exactly one bit, whatever m.
 
 Proof. (a) H(p) = log2 (m + k) and f∗ p is supported on Y , so H(f∗ p) ≤ log2 m by Lemma 23.4.
                                                P s log2 sy
@@ -3297,8 +3304,7 @@ piles are nonempty, so y (sy − 1) ≥ k. Equality in (a): keep each y ∈ Y in
 states of K to each; in (b): send the k states of K to k different states of Y and keep Y in place.
 (c) Proposition 21.11 gives the pair; the even spread on it has H = 1 before and 0 after.
 
-                                                61
-Argued in Chapter 20 of the book.
+Argued in Chapter 20 of the book.
 
 Proposition 23.7 (Any spread on the raise loses something). [shown] In the setting of Proposi-
 tion 23.6, let s ∈ K, and let p be any spread with p(s) > 0 and p(y) > 0 for every y ∈ Y . Then
@@ -3328,11 +3334,11 @@ Proposition 23.9 (Three roads, two strengths). [shown] For f : S → S and c ∈
 
  (a) maxp ∆f (p) = log2 mf , attained by the even spread on a biggest landing pile;
 
- (b) (entropy pricing equals the halving rule) ∆f (p) ≤ c for every spread p if and only if
-     mf ≤ 2c ;
+  (b) (entropy pricing equals the halving rule) ∆f (p) ≤ c for every spread p if and only if
+      mf ≤ 2c ;
 
- (c) (Bennett’s rule) the condition “if f makes two arrows meet, then c ≥ 1” holds if and only
-     if ∆f (p) ≤ c for every spread p supported on two states;
+  (c) (Bennett’s rule) the condition “if f makes two arrows meet, then c ≥ 1” holds if and only
+      if ∆f (p) ≤ c for every spread p supported on two states;
 
  (d) Bennett’s rule is weaker: for f sending eight states to one, c = 1 satisfies (c) and fails (b),
      which asks for c ≥ 3.
@@ -3340,16 +3346,16 @@ Proposition 23.9 (Three roads, two strengths). [shown] For f : S → S and c ∈
 Proof. (a) Write q = f∗ p. Grouping the states of positive chance by landing place, ∆f (p) =
   y: q(y)>0 q(y) H(py ), where py is p conditioned on f
 P                                                        −1 (y); by Lemma 23.4 each H(p ) ≤
-                                                                                           y
-log2 |f (y)| ≤ log2 mf . The even spread on a biggest pile loses log2 mf . (b) follows from (a),
-        −1
-
+                                                                                              y
+log2 |f −1 (y)| ≤ log2 mf . The even spread on a biggest pile loses log2 mf . (b) follows from (a),
 as c ∈ N. (c) A spread on two states loses 1 bit if they merge with equal chances and at most 1
 in any case, and loses 0 if they do not merge. (d) mf = 8.
 
 Argued in Chapter 20 of the book.
 
-Proposition 23.10 (No floor on a known state). [shown] For every f and every known state p,
+
+                                                62
+Proposition 23.10 (No floor on a known state). [shown] For every f and every known state p,
 ∆f (p) = 0. Given Assumption 23.1, the bound it gives for a step from a known state is that the
 average heat is at least 0.
 
@@ -3357,11 +3363,7 @@ Proof. p and f∗ p are both known states, and a known state has H = 0.
 
 Argued in Chapter 20 of the book.
 
-
-
-
-                                                62
-Assumption 23.11 (A fixed device and the second law). [assumed] Let a fixed physical
+Assumption 23.11 (A fixed device and the second law). [assumed] Let a fixed physical
 device send each input x of a finite set X to one output. Write σ(x) for the average entropy
 it produces on input x known, and σ(p) for that produced on a spread p of inputs. Then
    x p(x)σ(x) = σ(p) + kB   x p(x) ln p(x) , and σ(p) ≥ 0. When dissipated work is T times
@@ -3411,20 +3413,18 @@ the surroundings heat kB T ln 1−p and a backward step takes the same amount ba
 
 Argued in Chapter 20 of the book.
 
-Proposition 23.16 (Going faster costs more). [shown] Given Assumption 23.15, with speed
+                                                   63
+Proposition 23.16 (Going faster costs more). [shown] Given Assumption 23.15, with speed
 v = 2p − 1 and heat in units of kB T :
 
-                                        p
- (a) the average heat per tick is v ln 1−p ≥ 0, with equality exactly when p = 12 ;
+                                         p
+  (a) the average heat per tick is v ln 1−p ≥ 0, with equality exactly when p = 12 ;
 
- (b) for 0 < v < 1, the average heat per unit of distance is ln 1−v
-                                                                1+v
-                                                                    ≥ 2v;
+  (b) for 0 < v < 1, the average heat per unit of distance is ln 1−v
+                                                                 1+v
+                                                                     ≥ 2v;
 
-
-
-                                                   63
-  (c) covering an average distance N ≥ 0 at speed 0 < v < 1 takes time N/v and heat N ln 1−v
+  (c) covering an average distance N ≥ 0 at speed 0 < v < 1 takes time N/v and heat N ln 1−v
                                                                                          1+v
                                                                                              ,
       and heat times time is at least 2N .
@@ -3482,21 +3482,22 @@ from the summit. For Norton’s choice of hill that drop is
 
 The bars mean distance from zero, whichever side we’re on. To get the power 3/2, multiply
 that distance by its square root. At the summit the drop is zero. At one unit from the
-summit it’s two thirds. With potential energy measured from the summit, the total energy is
+
+                                                         64
+summit it’s two thirds. With potential energy measured from the summit, the total energy is
 H(q, p) = p2 /2 − V (q).
 Newton’s rule here says q̇ = p and ṗ = V ′ (q). A dot over a letter means the rate at which it
 changes as time passes. The prime means the slope of the drop as we go to the right. That slope
-
-
-                                                         64
-is positive on the right and negative on the left. Put a ball on the left slope and send it to the
+is positive on the right and negative on the left. Put a ball on the left slope and send it to the
 right. Its positive velocity is decreasing: the acceleration points back downhill.
 Check the slope at the join. Away from zero, differentiating the drop gives a slope of size |q|
                                                                                                               p
 
 with the sign of q. At zero we need the slope there,
                                                  p not just the slopes nearby. From zero to
-q the change in the drop divided by q has size 23 |q|. Bring q in toward zero from either side
+q the change in the drop divided by q has size 3 |q|. Bring q in toward zero from either side
+                                               2
+
 and that tends to zero. So the slope exists at the summit and joins the slopes on either side
 continuously.
 Now let the ball move. How fast is the drop V changing per second? Multiply its change per
@@ -3544,12 +3545,11 @@ Four strips on the upper right arm. Each shaded rectangle is only as tall as the
                                      strips give a smaller total shaded area.
 
 
-Laid end to end, those little gains in height add to exactly f (A) − f (0) = f (A). Every rectangle
+                                                        65
+Laid end to end, those little gains in height add to exactly f (A) − f (0) = f (A). Every rectangle
 has the same width d, so their areas add to df (A). Reflect the cover onto the other three arms
 and the total for all four is 4Af (A)/n. Want it ten times smaller? Use ten times as many strips.
-
-                                                        65
-That covers any fixed distance A, and the sheet has no edge. Give me any positive area budget,
+That covers any fixed distance A, and the sheet has no edge. Give me any positive area budget,
 however small. I’ll cover the curves out to distance one for less than half your budget, out to
 two for less than a quarter, out to three for less than an eighth, and so on. Every point of the
 curves is eventually covered, and even counting the overlaps again my bill is at most the budget.
@@ -3569,15 +3569,15 @@ unit distance there. That’s the missing Lipschitz bound. Losing that shortcut 
 what happens to the ball crossing at speed.
 Write E for its positive energy and s for its direction, +1 heading right or −1 heading left. At
 place u we already know the velocity from the energy bill:
-                                                     q
-                                    P (u, E) = s 2(E + V (u)).
+                                                    q
+                                   P (u, E) = s 2(E + V (u)).
 
 At two metres a second, half a metre takes a quarter of a second. For a changing velocity, divide
 each little signed stretch of road by the velocity there and add the times. The stopwatch reading
 at place q is                                     Z q
-                                                         du
-                                       τ (q, E) =              .
-                                                   0  P (u, E)
+                                                        du
+                                       τ (q, E) =             .
+                                                   0 P (u, E)
 Try the sign. A ball heading left that has already crossed has negative q and negative velocity.
 Measuring from zero to that q gives a positive stopwatch reading. Neither direction asks us to
 divide by zero: E > 0.
@@ -3592,19 +3592,19 @@ motion through the summit and ruled out a second one with the same nonzero cross
 
 Can a clock run out of numbers? It’s worth checking, before promising where the ball will
 be next Tuesday. First, on the original sheet, the rates obey
-                                                     q
-                               |q̇| + |ṗ| = |p| +    |q| ≤ 1 + |q| + |p|.
+                                                    q
+                              |q̇| + |ṗ| = |p| +    |q| ≤ 1 + |q| + |p|.
 
 Put B = 1 + |q| + |p|. In either direction of time its growth rate is at most B (use one-sided
 slopes where an absolute value turns). Over a time span t ≥ 0 it can grow at most to B(0)et :
 multiply by e−t and the product cannot increase. So neither coordinate can escape to infinity at
 a finite time. Their rates are then bounded too. As a finite endpoint approaches, the distance
-either coordinate could still travel shrinks to zero with the remaining time. There’s a limiting dot
+
+                                                    66
+either coordinate could still travel shrinks to zero with the remaining time. There’s a limiting dot
 with the original energy. At nonzero energy it has either a smooth force nearby or the crossing
 clock we just made. Either lets the motion continue. Running it backwards gives its inverse.
-
-                                                     66
-Having a way back proves two dots can’t land on top of each other. Does it prove a patch keeps
+Having a way back proves two dots can’t land on top of each other. Does it prove a patch keeps
 its area? Try moving every dot from (q, p) to (q/2, p). Double the first coordinate and you get
 every dot back. Yet a rectangle is now half as wide and just as tall. There’s one more thing to
 check.
@@ -3655,14 +3655,13 @@ always decreases. Now write u = p. Solving the energy equation gives
                          
                                                    ,
 
-Indeed |q|3/2 = (3/2)(u2 /2 − E) and |V ′ (q)| = |q| = y(u). Our positive dial speed vE on this
-                                                       p
+                                                       67
+Indeed |q|3/2 = (3/2)(u2 /2 − E) and |V ′ (q)| = |q| = y(u). Our positive dial speed vE on this
+                                                  p
 
 branch is y. Even at p = 0 that dial keeps going.
-
-                                                       67
-In either case set T (b) = 0b du/vE (u). This dial reading increases with b, since its derivative
-                           R
+In either case set T (b) = 0b du/vE (u). This dial reading increases with b, since its derivative
+                            R
 
 is 1/vE (b) > 0. To use it at every time we need the whole number line on its face. Here’s
 the estimate. For a fixed energy we can choose a number K > 0 so that vE (u) ≤ K(1 + |u|)
@@ -3682,14 +3681,12 @@ Start with u = b at time a. At time t read the new coordinate as
 
 
 Say it aloud: find the old reading, add the signed elapsed time, find the place on the dial with that
-reading. At t = a you get b back. Every solution has this reading because dt  d
-                                                                                T (u) = u̇/vE (u) = s.
+reading. At t = a you get b back. Every solution has this reading because dt   d
+                                                                                 T (u) = u̇/vE (u) = s.
 And the inverse really gives a solution: differentiating gives u̇ = svE (u). On the positive branch
 recover p = svE (q); since vE ′ = V ′ /v , this gives ṗ = V ′ (q). On the negative branch recover
                                         E
-q = sy(p) ; differentiating y 3 = (3/2)(p2 /2 − E) gives y ′ = p/(2y 2 ), so q̇ = 2syy ′ ṗ = p. Both
-          2
-
+q = sy(p)2 ; differentiating y 3 = (3/2)(p2 /2 − E) gives y ′ = p/(2y 2 ), so q̇ = 2syy ′ ṗ = p. Both
 give the specified start and both of Newton’s rules. Coq checks this inverse-clock construction.
 
 
@@ -3697,9 +3694,10 @@ What can the two clocks measure? Choose two marks a < b on one dial at energy E.
 Their weight is the time it takes to cover the interval between them, in whichever direction the
 ball goes:
                                                     Z b
-                                                         du
-                                    T (b) − T (a) =           .
-                                                     a vE (u)
+                                                          du
+                                    T (b) − T (a) =             .
+                                                     a  v E (u)
+
 Wait a minute. Both readings change by the same signed minute, so their difference stays put.
 The map on u preserves order, since it applies the increasing T , adds a constant, then applies
 its increasing inverse. It carries an interval exactly onto the interval between its new endpoints.
@@ -3719,12 +3717,12 @@ therefore uses velocity width dE/|p|. Since |p| = vE (q), the area element is dq
 is the time weight of the place dial, multiplied by the energy width.
 On a negative-energy branch hold velocity p fixed and look horizontally instead. Now energy
 changes with place at rate −V ′ (q), which never vanishes on that side. The place width per unit
-energy is 1/|V ′ (q)| = 1/vE (p). We get the time weight of the velocity dial times the energy
+
+                                                  68
+energy is 1/|V ′ (q)| = 1/vE (p). We get the time weight of the velocity dial times the energy
 width. In each case we changed one variable while holding the other fixed; the substitution
 formula gives the stated weights exactly in the integral.
-
-                                                 68
-Think of counting inked squares on graph paper. Write one for an inked square, zero for a bare
+Think of counting inked squares on graph paper. Write one for an inked square, zero for a bare
 one. You can add by rows or by columns. For a Borel patch on our sheet (a set built from
 open sets by complements and countable unions), use the same zero-or-one reading, called its
 indicator. Tonelli’s theorem lets us integrate a nonnegative measurable reading in either order,
@@ -3754,6 +3752,7 @@ Seal up a memory and make it run another tick. Which part of yesterday’s answe
 reader still get back? In the quantum example the reader keeps the other half of a pair outside
 the box. Only the half inside is exposed to the noise.
 A run takes fresh states forever when it visits infinitely many distinct states.
+
 Proposition 24.1 (A cell written once). [shown] (a) Let S be finite, W ⊆ S the written states,
 b∈/ W a blank state, and let a write w : S → S satisfy w(W ) ⊆ W and w(b) ∈ W . Then two
 distinct states of W ∪ {b} have the same image. This covers the three-state cell (b 7→ 0, 0 7→ 0)
@@ -3766,13 +3765,17 @@ Proof. (a) |W | + 1 states land in W . (b) By inspection.
 Argued in Chapter 21 of the book.
 Remark 24.2. A write defined only on b, with no next step at a written state, makes no two
 arrows meet. The argument in (a) uses that the write is defined on every state.
+
 Proposition 24.3 (Noisy steps). [shown] Let P : S × S → [0, 1] with y P (x, y) = 1 for every
                                                                            P
 
 x (sums over infinite sets are sums of nonnegative terms). A set Y ⊆ S is closed (a reading
-that stays) when P (x, y) = 0 for x ∈ Y , y ∈
-                                            / Y . P keeps the even spread when x P (x, y) = 1
-                                                                              P
+
+
+                                                 69
+that stays) when P (x, y) = 0 for x ∈ Y , y ∈
+                                            / Y . P keeps the even spread when         x P (x, y) = 1
+                                                                                    P
 
 for every y.
 
@@ -3780,8 +3783,7 @@ for every y.
                                                                                         / Y,
      y ∈Y.
 
-                                                 69
- (b) If |S| = N is finite, and q(y) = N1 x P (x, y) is one step from the even spread, then
+ (b) If |S| = N is finite, and q(y) = N1 x P (x, y) is one step from the even spread, then
                                              P
               2   1
         y q(y) ≥ N , with equality exactly when P keeps the even spread; otherwise also H(q) <
@@ -3796,6 +3798,7 @@ for every y.
  (c) If P keeps the even spread, then               x p(x) for every spread p on a countable S,
      where q(y) = x p(x)P (x, y).
                    P
+
 
  (d) If π is a spread with x π(x)P (x, y) = π(y) for every y and π(x) > 0 for every x, and Y
                             P
@@ -3826,13 +3829,16 @@ gives x p(x)2 . (d) π(Y ) = y∈Y x π(x)P (x, y) = x∈Y π(x) + x∈Y        
 π(Y ) ≤ 1 is finite, so the last sum is 0; with π(x) > 0, every P (x, y) = 0.
 
 Argued in Chapter 21 of the book.
+
 Proposition 24.4 (Quantum steps). [shown] Let H be a finite-dimensional complex inner
 product space, Y ⊆ H a subspace (the YES directions), and Y ⊥ the NO directions.
 
  (a) If U is unitary and U Y ⊆ Y , then U Y ⊥ ⊆ Y ⊥ . A unitary step cannot raise a reading that
      stays.
+
  (b) On ℓ2 (Z) with basis (en ), the shift U en = en+1 is unitary, maps Y = span{en : n ≥ 1} into
      Y , and maps e0 ∈ Y ⊥ into Y .
+
  (c) Let Φ be a positive, trace-preserving linear map on operators of H with Φ(1) = 1 (it
      keeps the even spread), and suppose Φ maps every density operator supported in Y to one
      supported in Y . Then Φ maps every density operator supported in Y ⊥ to one supported in
@@ -3846,7 +3852,12 @@ so 0 ≤ PY Φ(ρ)PY ≤ PY Φ(P⊥ )PY , which has trace 0; so PY Φ(ρ)PY = 0,
 Φ(ρ)PY = 0.
 
 Argued in Chapter 21 of the book.
-Theorem 24.5 (A quantum memory with no fresh paper). [proved on the page by the matrix
+
+
+
+
+                                                 70
+Theorem 24.5 (A quantum memory with no fresh paper). [proved on the page by the matrix
 entropy estimate, contraction under a channel, and counting on the enlarged closed memory]
 Let R be a reference system of dimension dR that is never touched and A a computer of n
 qubits. Let ρ0 be any state on R ⊗ A, with von Neumann entropy S0 in bits. Fix 0 < p < 1 and
@@ -3856,16 +3867,13 @@ Dp (X) = (1 − p)X + pZXZ. Then apply any channel from A to a system B, and cal
 ω on R ⊗ B. Write ER (ω) for the least relative entropy D(ω∥σ) over states σ separable between
 R and B, in bits.
 
-                                                 70
-  (a) cp T ER (ω) ≤ (1 − 2p)2 (n + log2 dR − S0 ).
-
-  (b) If dR = 2k , B is k qubits and F = ⟨Φ|ω|Φ⟩ is the overlap of ω with the maximally entangled
-      state Φ of R and B, then cp T (kF − h(F )) ≤ (1 − 2p)2 (n + k − S0 ), with h the binary
-      entropy. For k = 1 and F > 1/2, T ≤ (1 − 2p)2 (n + 1 − S0 )/(cp (1 − h(F ))).
-
-  (c) For T > 0, some σ separable between R and B has
+ (a) cp T ER (ω) ≤ (1 − 2p)2 (n + log2 dR − S0 ).
+ (b) If dR = 2k , B is k qubits and F = ⟨Φ|ω|Φ⟩ is the overlap of ω with the maximally entangled
+     state Φ of R and B, then cp T (kF − h(F )) ≤ (1 − 2p)2 (n + k − S0 ), with h the binary
+     entropy. For k = 1 and F > 1/2, T ≤ (1 − 2p)2 (n + 1 − S0 )/(cp (1 − h(F ))).
+ (c) For T > 0, some σ separable between R and B has
                                        q
-                          ∥ω − σ∥1 ≤       2(ln 2)(1 − 2p)2 (n + log2 dR − S0 )/(cp T ) .
+                       ∥ω − σ∥1 ≤           2(ln 2)(1 − 2p)2 (n + log2 dR − S0 )/(cp T ) .
 
 Proof. Let ΠK be complete dephasing in the Z basis of the qubits in a set K, Π the dephasing
 of all n, and C(ρ) = S(Πρ) − S(ρ) = D(ρ∥Πρ); write q = 1 − 2p, so 1 − q 2 = cp .
@@ -3876,12 +3884,11 @@ One qubit, any reference. Let ρ be a state on R′ ⊗ A1 , A1 one qubit, U = 1
 Dp ρ = ρq . For |s| < 1, ρs has the support of σ, since ρ ≤ 2σ; restrict to it. Because log σ
 commutes with U and X anticommutes with it, Tr X log σ = 0, so f (s) = D(ρs ∥σ) = S(σ)−S(ρs ),
 with f (0) = f ′ (0) = 0 and
-                                   1
-                                         Z ∞
-                    ′′
-                   f (s) = k(s) =               Tr X(ρs + r)−1 X(ρs + r)−1 dr ≥ 0.
-                                                                              
-                                  ln 2      0
+                                      1
+                                            Z ∞
+                 f ′′ (s) = k(s) =                Tr X(ρs + r)−1 X(ρs + r)−1 dr ≥ 0.
+                                                                               
+                                     ln 2    0
 
 Conjugating by U gives k(−s) = k(s). For fixed r, along ρs the integrand has second derivative
 6 Tr Y 4 ≥ 0 with Y = (ρs +r)−1/2 X(ρs +r)−1/2 , so k is Rconvex on (−1, 1). An even convex function
@@ -3907,7 +3914,9 @@ turns the modified logarithmic Sobolev inequality of constant 2 into the decay D
 e−2t D(ρ∥Πρ), with e−t = |1 − 2p| for p ̸= 1/2. For p > 1/2 the extra conjugation by Z preserves
 entropy. At p = 1/2 the layer completely dephases. Strong subadditivity gives the weaker
 2 min(p, 1 − p) C by averaging over the qubits each layer dephases completely.
-A state that can still be decoded has coherence, after the noise as well. Let ρt be the state
+
+                                                        71
+A state that can still be decoded has coherence, after the noise as well. Let ρt be the state
 just before the t-th noise layer. Everything after that layer is one channel Φt on A alone with
 ω = (id ⊗ Φt )Np ρt . Since ΠNp = Π, ΠNp ρt = Πρt ; it is classical on A, hence separable, and
 stays separable under id ⊗ Φt . By monotonicity of relative entropy, C(Np ρt ) = D(Np ρt ∥Πρt ) ≥
@@ -3915,10 +3924,7 @@ D(ω∥(id ⊗ Φt )Πρt ) ≥ ER (ω).
 The sum. The entropy of R ⊗ A is at most n + log2 dR , and unital channels on A do not lower
 it. So the T noise layers add at most n + log2 dR − S0 in all. The t-th adds S(Np ρt ) − S(ρt ) =
 C(ρt ) − C(Np ρt ), and q 2 C(ρt ) ≥ C(Np ρt ), so q 2 times what it adds is at least (1 − q 2 ) C(Np ρt ) ≥
-
-
-                                                      71
-cp ER (ω); summing over the layers gives (a). For every separable σ, its overlap s with the
+cp ER (ω); summing over the layers gives (a). For every separable σ, its overlap s with the
 maximally entangled state satisfies s ≤ 2−k . Monotonicity under the two-outcome test gives
 D(ω∥σ) ≥ −h(F ) − F log2 s − (1 − F ) log2 (1 − s) ≥ kF − h(F ). For k = 1 and F ≥ 1/2 the last
 lower bound improves to 1 − h(F ), since the binary divergence decreases in s for s ≤ 1/2 ≤ F .
@@ -3947,9 +3953,9 @@ rem 24.5(b) with k = 1 and F > 1/2, suppose that during the run the computer is 
 fresh qubits, each in the state |0⟩ and each joining A at a tick of the computer’s choosing, and
 resets qubits of its own to |0⟩; let a be the number of handings and resets together. For p ̸= 1/2,
 
-                                    cp (1 − h(F ))
-                             a ≥                   T − (n + 1 − S0 ).
-                                      (1 − 2p)2
+                                       cp (1 − h(F ))
+                                a ≥                   T − (n + 1 − S0 ).
+                                         (1 − 2p)2
 
 Proof. Let A′ be A with a further qubits, each starting in |0⟩, so the entropy of the start is still
 S0 . A reset of a qubit is a swap with a further qubit that has not yet been used, after which
@@ -3962,7 +3968,10 @@ requires T = 0. For the remaining p, (b) gives T ≤ (1 − 2p)2 (n + a + 1 − 
 which is the claim.
 
 
-24.1    How much does one noisy tick take?
+
+
+                                                    72
+24.1     How much does one noisy tick take?
 
 I’d like to see that square appear in a table small enough to do on paper. Take a single bit.
 Prepare it with equal 0 and 1 contributions, both positive. Call that preparation plus. Reverse
@@ -3971,10 +3980,7 @@ odds on either preparation. A reader set to distinguish plus from minus gets the
 every time. Now put a fair hidden sign flip between the preparation and the reader. Start with
 plus and the reader gets half plus, half minus. Start with minus and it gets the very same
 mixture. Nobody handed just that bit can tell which preparation you started with.
-
-
-                                                72
-Try a less noisy tick. Give the coin a one-in-a-hundred chance of flipping the sign. Here’s a
+Try a less noisy tick. Give the coin a one-in-a-hundred chance of flipping the sign. Here’s a
 different starting bit: prepare plus three quarters of the time and minus one quarter of the
 time. For the numerical reading it still has equal chances of 0 and 1. Write those chances down
 the diagonal of a square table. Across the other diagonal go the ties between 0 and √ 1. A pure
@@ -4018,7 +4024,9 @@ and 0.5 − 0.245 = 0.255. Their entropy is about 0.81911 bits, leaving about 0.
 coherence. The surviving fraction is about 0.95852. The bound says at most 0.982 = 0.9604.
 You can see a little daylight between them. What makes the bound hold for every starting table,
 even when the bit is tied to something a reader has locked in a safe?
-Here’s why that fraction matters. Give each of three memory bits an independent one-in-four
+
+                                                        73
+Here’s why that fraction matters. Give each of three memory bits an independent one-in-four
 flip chance. The ties of one noisy bit then keep a factor 1 − 2(1/4) = 1/2. The squared factor is
 1/4. The stair argument extends it to all three bits. If a perfect return were possible, the joint
 test would require at least one bit of coherence after each tick. To have one left after keeping at
@@ -4026,9 +4034,7 @@ most a quarter, the box and safe together would need at least four before the ti
 would go into uncertainty. Two ticks would cost at least six, more than the four bits of room in
 three box bits and one safe bit. Even one tick can fail the perfect test: independently give each
 site a full wash with chance a half, and otherwise leave it alone. That’s the specified one-in-four
-
-                                                        73
-flip chance. All three can wash out together with chance 1/8, and that branch passes at most
+flip chance. All three can wash out together with chance 1/8, and that branch passes at most
 half the time. The score is at most 15/16 even if everything else goes right. The entropy budget
 is the argument that still works when the reader allows occasional misses.
 
@@ -4073,7 +4079,11 @@ is one, the sum of their probabilities. To find its entropy in bits we add −x 
 directions and divide by ln 2. A zero weight contributes zero. How do we calculate with it
 without ever asking for the logarithm of zero?
 Imagine adding up thin strips, starting at r = 0 and stopping at r = L. For a positive weight x
-the strip height we’ll use is x/(1 + r) − x/(x + r). Integrating the two fractions up to L gives
+
+
+
+                                                 74
+the strip height we’ll use is x/(1 + r) − x/(x + r). Integrating the two fractions up to L gives
 
                                  x [ln(1 + L) − ln(x + L) + ln x].
 
@@ -4081,16 +4091,13 @@ As L grows, (1 + L)/(x + L) approaches one, so the first two logs together appro
 remains is x ln x. At x = 0 the height is zero at every r > 0, so the same integral gives the
 required zero contribution. We can use it on the two columns of our entropy bill, the state ρs
 and its washed twin σ. In S(σ) − S(ρs ) the x/(1 + r) terms cancel because the traces agree. For
-
-
-
-                                                 74
-the remaining terms use x/(x + r) = 1 − r/(x + r). The ones cancel as well, one per direction
+the remaining terms use x/(x + r) = 1 − r/(x + r). The ones cancel as well, one per direction
 on either side. This leaves
                                    1
-                                      Z ∞     h                        i
-                  S(σ) − S(ρs ) =         r Tr (ρs + rI)−1 − (σ + rI)−1 dr.
-                                  ln 2 0
+                                         Z ∞       h                                 i
+                  S(σ) − S(ρs ) =              r Tr (ρs + rI)−1 − (σ + rI)−1 dr.
+                                  ln 2   0
+
 Adding r to each diagonal entry makes every weight strictly positive, so we may invert even a
 table that originally had a zero weight. The inverse in its own directions has entries 1/(x + r).
 At opposite dial settings the two tables are mirrors and have the same eigenvalues. Hence we
@@ -4103,7 +4110,9 @@ Finding the weights. Keep r > 0 fixed for a moment. Call the middle table A = σ
 Along a direction where A scales by a > 0, its inverse square root scales by 1/ a. Put one of
 those on each side of X to form Y = A−1/2 XA−1/2 . The point of this choice is that the middle
 table becomes the identity: A−1/2 AA−1/2 = I. The two ends become
+
                                  I ± Y = A−1/2 (ρ±1 + rI)A−1/2 .
+
 Both are positive definite. Indeed, after transforming any nonzero arrow by the invertible A−1/2 ,
 its inner product with its image under ρ±1 + rI is strictly positive.
 Y is Hermitian. Reflect its entries across the main diagonal and take their complex conjugates
@@ -4113,16 +4122,19 @@ on which it acts by real scale factors yj . Apply I + Y and I − Y to such an a
 factors 1 + yj and 1 − yj must both be positive. This supplies exactly the condition |yj | < 1
 that we needed in the fraction calculation.
 At setting s put the middle table back on both sides:
-            ρs + rI = A1/2 (I + sY )A1/2 ,     (ρs + rI)−1 = A−1/2 (I + sY )−1 A−1/2 .
+
+            ρs + rI = A1/2 (I + sY )A1/2 ,       (ρs + rI)−1 = A−1/2 (I + sY )−1 A−1/2 .
+
 You can check the second equality by multiplying the two right-hand sides. In a trace we can
 cycle the last factor to the front. The two inverse square roots then meet to give A−1 . Read the
 trace in the directions vj . The middle inverse scales each arrow by 1/(1 + syj ). Its weight in the
 sum is wj = ⟨vj , A−1 vj ⟩, the squared length of A−1/2 vj . That’s positive. Both the arrows and
 the weights were chosen at the middle setting, so neither depends on s.
 Average the trace at s and −s and subtract the trace at zero. Direction j contributes precisely
+
                                  1           1                          s2 yj2
-                                                          !
-                        wj              +            −1       = wj               .
+                                                           !
+                        wj              +            −1        = wj              .
                              2(1 + syj ) 2(1 − syj )                  1 − s2 yj2
 
 Each of these is bounded by s2 times its full-strength contribution. Adding the finitely many
@@ -4130,28 +4142,30 @@ directions preserves the bound. So does multiplying by r/ ln 2 and integrating o
 The two integrals are the finite entropy gains we just calculated. That proves the square law for
 this entire table, with any finite safe attached.
 
-
-Checking the endpoints. Suppose a direction has weight zero, or several directions have the
+                                                  75
+Checking the endpoints. Suppose a direction has weight zero, or several directions have the
 same weight. We can check the last integration another way, on a ruler of length one. Make a list a
 of eigenvalues, one for each direction, including repeats and zeros. Write Ra (r) = x∈a 1/(x + r).
                                                                                    P
 
 This is the trace of the shifted inverse, often called the resolvent. For a mark 0 ≤ t ≤ 1 on the
 ruler assign a positive weight x the height
-                                 fx (t) = x[ln x − ln(1 − t + tx)].
 
-                                                75
-Assign every zero weight height zero along the entire ruler. Add the heights to get Fa (t). At zero
+                                    fx (t) = x[ln x − ln(1 − t + tx)].
+
+Assign every zero weight height zero along the entire ruler. Add the heights to get Fa (t). At zero
 it’s the sum of x ln x, the negative of the entropy in natural units. At one each height vanishes.
 These endpoint values also follow by continuity, including for the constant zero heights.
 For an interior mark put r = (1 − t)/t, so 1 − t + tx = t(x + r). Differentiating a single height
 gives x(1 − x)/[t(x + r)]. To see the resolvent in it, divide the numerator:
+
                                    x(1 − x)         r(1 + r)
                                             =1+r−x−          .
                                     x+r              x+r
 Multiplying by x + r checks the identity, even at x = 0. Make lists a, b, c for ρq , σ, ρ respectively
 and look at G = Fa − Fb − q 2 (Fc − Fb ). In the derivative, the 1 + r terms cancel between lists of
 equal length. The −x terms cancel between lists of equal trace. What remains is
+
                                r(1 + r) 
                   G′ (t) = −             Ra (r) − Rb (r) − q 2 (Rc (r) − Rb (r)) ≥ 0.
                                                                                 
@@ -4187,18 +4201,19 @@ natural units. The terms involving ln 2 cancel and leave
 
 At dial setting s the remaining coherence is g(sa). Differentiating gives g(0) = g ′ (0) = 0
 and g ′′ (a) = 1/(1 − a2 ). Between zero and a the acceleration lies between 1 and 1/(1 − a2 ).
-Accumulate it once to get speed and a second time to get distance. Starting from rest gives
-                                        a2              a2
-                                           ≤ g(a) ≤            .
-                                        2           2(1 − a2 )
 
+                                                   76
+Accumulate it once to get speed and a second time to get distance. Starting from rest gives
+                                          a2              a2
+                                             ≤ g(a) ≤            .
+                                          2           2(1 − a2 )
 Thus g(a)/a2 approaches one half. For any fixed nonzero s, the same limit holds for g(sa)/(sa)2
 because g is even. Divide the two limits and put back the factor s2 : the surviving fraction
 g(sa)/g(a) approaches s2 . At s = 0 it is exactly zero. So however little you want to lower the
 positive squared coefficient, there’s a bit with a faint enough tie to defeat the promise.
 
-                                                   76
-Why a channel contracts the comparison used here. Put a decoder on my desk. You
+
+Why a channel contracts the comparison used here. Put a decoder on my desk. You
 have two ways of preparing what goes into it. If you find a test that distinguishes the two
 outputs, I can perform exactly that test starting with the inputs: I run your decoder first. That
 gives me a reason to expect a comparison to shrink. It still leaves us a job. Our comparison is a
@@ -4217,7 +4232,6 @@ Here’s a scoring trick to get at it. Give me one number w to choose. If my sco
 1 − (w − 1)2 , I can make one point and no more. For the quantum tables I’ll get to choose a
 whole table X. At a fixed positive number t, give it the score inside these braces and call the
 highest score Jt :
-
                      Jt (a, b) = sup {2 Re Tr(aX) − Tr(X ∗ bX) − t Tr(aX ∗ X)} .
                                  X
 
@@ -4229,33 +4243,28 @@ bill D.
 Choose perpendicular unit directions ui for a and vj for b, with eigenvalues ri and sj . Write
 xji = ⟨vj , Xui ⟩ for a slot of the trial table and dji = ⟨vj , ui ⟩ for the overlap of the two directions.
 We can choose every xji freely. Expanding the three traces gives this slot’s score
-
                                      2 Re(ri dji xji ) − (sj + tri )|xji |2 .
-
 For example, the penalty from X ∗ bX is the sum of the squared lengths of the components of
 Xui along vj , weighted by sj . In the last penalty a instead weights the starting direction by ri .
 For k > 0, completing a square gives
-
                                2 Re(z̄x) − k|x|2 = |z|2 /k − k|x − z/k|2 .
-
 So a slot with ri > 0 contributes at most ri2 |dji |2 /(sj + tri ), attained by setting xji = ri dji /(sj +
 tri ). A slot with ri = 0 has best score zero even if its penalty also vanishes. Adding these
 independent maxima gives Jt .
-Take one positive ri . In its slot factor out ri |dji |2 and you’re left with 1/(sj /ri + t). For each i
+
+                                                       77
+Take one positive ri . In its slot factor out ri |dji |2 and you’re left with 1/(sj /ri + t). For each i
 the weights |dji |2 sum to one over j. Hence we can subtract Tr(a)/(1 + t) from the total score by
 subtracting 1/(1 + t) inside every such weighted slot. For z > 0 the integral of 1/(z + t) − 1/(1 + t)
 from zero to infinity is − ln z: the upper logs cancel and the lower end contributes − ln z. Use
 z = sj /ri . The slot now contributes ri |dji |2 (ln ri − ln sj ). Summing gives exactly the two traces
 in D. If sj = 0 and that slot has positive weight, the 1/t integral diverges at zero, as required
 for an impossible outcome. A slot with zero overlap contributes nothing. Thus
-                                           Z ∞
-                             D(a∥b) =            Jt (a, b) − Tr(a)/(1 + t) dt.
-                                                                               
-                                            0
-
-
-                                                       77
-Subtracting a linear term preserves our hidden-slip inequality. Integrate it between positive finite
+                                        Z ∞
+                             D(a∥b) =         Jt (a, b) − Tr(a)/(1 + t) dt.
+                                                                     
+                                         0
+Subtracting a linear term preserves our hidden-slip inequality. Integrate it between positive finite
 limits and take the limits at both ends using the slot calculation. That proves joint convexity,
 including for states with missing directions.
 
@@ -4288,7 +4297,7 @@ total probability. It must also take positive states to positive states when it 
 larger preparation and leaves the other half alone. This latter requirement is called complete
 positivity. We’ll use these rules to build the extra label for any finite channel Λ.
 Take the input directions |i⟩ and form the arrow i |i⟩ ⊗ |i⟩. Its outer product is a positive
-                                                      P
+                                                        P
 
 table; it doesn’t have to be normalized for this calculation. Apply Λ to the second part. The
 new table is still positive and its i, j block is Λ(|i⟩⟨j|). Here |i⟩⟨j| takes the j component of an
@@ -4302,29 +4311,28 @@ input table X:
                                          Λ(X) =       Kl XKl∗ .
                                                   X
 
-                                                  l
+                                                   l
 
-For any input arrow x, preservation of the trace of its outer product gives        l ∥Kl x∥
-                                                                                              2 = ∥x∥2 .
-                                                                                 P
+
+                                                   78
+For any input arrow x, preservation of the trace of its outer product gives             l ∥Kl x∥
+                                                                                                   2 = ∥x∥2 .
+                                                                                        P
 
 Equivalently l Kl∗ Kl = I.
             P
 
 Now attach label l to the corresponding arrow and keep all the terms together: V x = l Kl x⊗|l⟩.
-                                                                                        P
+                                                                                            P
 
 The labels are perpendicular, so the squared length of this arrow is precisely the sum we just
 calculated. V preserves lengths and inner products. Such a map is called an isometry. Moving
 both preparations into the larger space this way preserves D for the same eigenvalue-and-overlap
 reason as before; the additional empty directions carry zero weight in both. Trace out the labels
 in V XV ∗ and just the terms with matching l survive, giving back Λ(X). Every channel in
-
-
-                                                 78
-question can therefore be performed by a comparison-preserving embedding followed by the loss
+question can therefore be performed by a comparison-preserving embedding followed by the loss
 of a label. We have proved
-                                   D(Λ(a)∥Λ(b)) ≤ D(a∥b).
+                                    D(Λ(a)∥Λ(b)) ≤ D(a∥b).
 
 Try two short uses. Give a channel just one possible answer whatever you feed it. The output
 preparations then agree, with bill zero, so every input bill was at least zero. Now plan for the
@@ -4348,9 +4356,7 @@ those entries by q. The order can’t change the result. In particular Ei Di = E
 For a list of sites J, let EJ wash all of them, DJ tick all of them, and CJ (x) = S(EJ x) − S(x).
 With an empty list the gain is zero. Add one more site i to a list for which the squared bound
 holds, and put y = DJ x. Look at the two rises after noise on all these sites:
-
                                  C{i}∪J (Di y) = ci (Di y) + CJ (Ei y).
-
 The entropy at the intermediate landing cancels because Ei Di y = Ei y. For the first rise the
 dial gives ci (Di y) ≤ q 2 ci (y) and ticking the other sites gave ci (y) ≤ ci (x). For the second rise
 Ei y = DJ Ei x, so the bound for the shorter list gives CJ (Ei y) ≤ q 2 CJ (Ei x). Add up. On the
@@ -4362,21 +4368,18 @@ How many ticks will the room buy? Call the coherence before a noise layer C and 
 coherence after it C ′ . Their difference is the entropy gained in that layer: completely wash either
 end and you get exactly the same table, with one block per memory string. Let ℓ be the amount
 a successful final reading requires just after each tick. We’ve found C ′ ≤ q 2 C. If ℓ ≤ C ′ , then
-
                         (1 − q 2 )ℓ ≤ (1 − q 2 )C ′ = C ′ − q 2 C ′ ≤ q 2 (C − C ′ ).
-
 This version doesn’t divide by q, so we can keep a fair noise coin in the calculation. For n box
 bits and a safe with dR independent directions, the complete joint reading has 2n dR possible
-answers. Even odds give at most n + log2 dR bits of uncertainty. If we start with S0 bits of
+
+                                                     79
+answers. Even odds give at most n + log2 dR bits of uncertainty. If we start with S0 bits of
 uncertainty, only n + log2 dR − S0 can be added. The operations between layers preserve the
 uniform state and hence cannot lower the entropy. That’s the entire budget for the sum of the
 noise gains.
 What floor ℓ does the test require? Try the fair-flip endpoint first. One layer washes every
 memory bit completely. The box can still share a perfectly matching classical label with the
-
-
-                                                     79
-safe. It can read that label, bring in independent blanks or run a local decoder. None gives it
+safe. It can read that label, bring in independent blanks or run a local decoder. None gives it
 the missing ties between different labels. We can actually count what such a decoder can do.
                                                                                 √
 Ask for k pairs back and put d = 2k . The target arrow has amplitude 1/ d on each matching
@@ -4387,13 +4390,13 @@ starting from column j, branch l contributes this amplitude to returned string i
 tables Kl we constructed above are called Kraus operators, after the physicist Karl Kraus.
 Within one fixed j, l we add the amplitudes for matching strings, then square. Between different
 j, l we add those squared magnitudes:
-                                                        2
-                             1X X                               1X                    1
-                  Fwash =            aj (i)bjl (i)                           ∥bjl ∥2 = .
-                                                                           X
-                                                            ≤       ∥aj ∥2
-                             d j,l i                            d j        l
-                                                                                      d
+                                                  2
+                          1X X                            1X                    1
+                  Fwash =         aj (i)bjl (i)                        ∥bjl ∥2 = .
+                                                                     X
+                                                      ≤       ∥aj ∥2
+                          d j,l i                         d j        l
+                                                                                d
 
 The inequality bounds the matching sum by the product of the two arrow lengths. The last
 equality uses two separate counts. All input probabilities together give j ∥aj ∥2 = 1. For each
@@ -4421,9 +4424,7 @@ if F > 0 the bill is infinite, and if F = 0 the claimed floor is zero. At k = 0 
 gives the stated bound.
 For one pair we can count the NO charge too. At 0 < s ≤ 1/2 and F ≥ 1/2, compare the twin’s
 plan with a fair plan. The inequality ln z ≤ z − 1 (the log lies below its tangent at one) gives
-
                      F ln(2s) + (1 − F ) ln(2(1 − s)) ≤ (2F − 1)(2s − 1) ≤ 0.
-
 The left side is the fair plan’s charge minus the twin’s charge in natural units. Thus planning for
 the twin costs at least the fair coin’s one bit per reading, and the excess is at least 1 − h(F ) bits.
 The comparison starts just after a chosen tick and ends with these two YES/NO distributions.
@@ -4433,19 +4434,18 @@ final bill. This gives ℓ for the budget above.
 
 Which tick supplies the comparison? Pick an actual tick t of the film. Write ω for what
 the machine eventually hands back together with the safe. Make a second set of trials, wash all
-the box bits just after tick t, and use the same rest of the film. Call the second output σt . The
+
+                                                  80
+the box bits just after tick t, and use the same rest of the film. Call the second output σt . The
 gap D(ω∥σt ), counted in bits, is at most the coherence Ct′ of the frame we washed. It needn’t
 be the same gap for different frames. Apply the budget to each frame with its own gap in place
 of ℓ, then add:
-                                         T
-                            (1 − q 2 )         D(ω∥σt ) ≤ q 2 n + log2 dR − S0 .
-                                         X                                     
+                                       T
+                          (1 − q 2 )         D(ω∥σt ) ≤ q 2 n + log2 dR − S0 .
+                                       X                                       
 
-                                         t=1
-
-
-                                                        80
-If T > 0, pick a tick t∗ with the smallest of these bills. Its bill is no greater than their average.
+                                       t=1
+If T > 0, pick a tick t∗ with the smallest of these bills. Its bill is no greater than their average.
 This supplies an actual comparison to use in a reading.
 What makes that particular comparison separable? In the frame after noise, keep the box string
 j fixed in both row and column and call the remaining safe table Bj . It is positive: its quadratic
@@ -4468,18 +4468,14 @@ The eigenvalues add to zero since the two states have equal trace. Their absolut
 sum to 2(a − b). This last sum is the trace norm, written ∥ω − σt∗ ∥1 .
 How much logarithmic charge do those different YES chances require? For a plan with chance
 0 < z < 1 of YES, subtract 2(z − a)2 from the binary bill in natural units:
-
                    H(z) = a ln(a/z) + (1 − a) ln((1 − a)/(1 − z)) − 2(z − a)2 .
-
 It is zero at the correct plan z = a. Its derivative is (z − a)(1 − 2z)2 /[z(1 − z)]. The sign is
 nonpositive to the left of a and nonnegative to the right, so H(b) ≥ 0. If a is zero or one we
 drop its zero-mass term and take the continuous limit at the correct plan. If b is zero or one, a
 finite bill requires a = b anyway. We’ve proved the binary bill is at least 2(a − b)2 in natural
 units. It can’t exceed the state bill for the same two inputs, by contraction under the YES test.
 Converting bits to natural units on that side gives
-
                                   ∥ω − σt∗ ∥21 ≤ 2 ln(2) D(ω∥σt∗ ).
-
 Use the very tick we chose for its small bill. Both this bound on the observable difference and
 the earlier bound on the bill now hold for one and the same comparison. This is the comparison
 used in Claim Ledger row 91b.
@@ -4489,17 +4485,16 @@ Handing in a blank. Put tomorrow’s clean bit in the box today and leave it alo
 wanted. To wipe a live bit, swap it with the waiting zero, then retire the slot that carries the
 old state. Try it first with two slips:
 
-                                         live slot       other slot
-                                before    old bit      waiting zero
-                                after       zero      old bit, retired
+                                               live slot       other slot
+                                before          old bit      waiting zero
+                                after             zero      old bit, retired
 
-Imagine that the old slip matched one locked in the safe. After the swap that match is between
+                                                       81
+Imagine that the old slip matched one locked in the safe. After the swap that match is between
 the retired slot and the safe. You can open the live slot all you like; you’re going to find a zero.
 For the quantum comparison you may make any joint reading of the live slots and the safe.
 Only the retired slot is hidden. Can you tell a simulated wipe from a real one that way?
-
-                                                 81
-We already learned how to lose a label: add the table blocks for which the hidden row and
+We already learned how to lose a label: add the table blocks for which the hidden row and
 column labels agree. Let Az be the table on the active slots, including the safe, in the diagonal
 block for retired string z. What the reader can see has table z Az . A channel on the active
                                                                    P
@@ -4526,7 +4521,9 @@ sum: live work, noise, handing in a waiting zero and resetting a live bit. Induc
 schedule now gives the same active table at the final read. If the schedule uses m handings and
 resets altogether, the sealed simulation needs m extra bits, all initially clean. Its entropy room
 is larger by m. For one pair, F > 1/2 and q ̸= 0, the budget therefore reads
+
                             (1 − q 2 )T (1 − h(F )) ≤ q 2 (n + m + 1 − S0 ).
+
 Dividing by q 2 and moving the initial room to the other side gives the promised lower bound on
 fresh sheets. A reader who was only given the live slots and the safe would get precisely the
 same statistics from either way of paying it.
@@ -4534,7 +4531,9 @@ Theorem 24.7 (How much room keeping takes). [shown] Let F : S → S and let Z �
 states holding the fixed value, with F (x) ∈ Z for every x. Let s1 , . . . , sN be distinct starts, L
 of them in Z, with F (s) = s for each start s ∈ Z. Let T ≥ 0 and suppose the promise: for all
 starts s, s′ and 0 ≤ i, j < T , F (F i (s)) = F (F j (s′ )) ⇒ F i (s) = F j (s′ ). Then
-                                        |S| ≥ N + T (N − L).
+
+                                       |S| ≥ N + T (N − L).
+
 The bound is attained except when N > 0 and L = T = 0. In that case the exact minimum is
 N + 1. For L = 1 the least number   of states is 1 + (T + 1)(N − 1), and a memory of B bits
 needs B ≥ log2 1 + (T + 1)(N − 1) .
@@ -4543,27 +4542,31 @@ needs B ≥ log2 1 + (T + 1)(N − 1) .
 
 Proof. Walking back: if F i (s) = F j (s′ ) with i ≤ j ≤ T , then s = F j−i (s′ ), by applying the
 promise i times. Consider the positions (s, k) with 0 ≤ k ≤ T for each start s ∈      / Z, and (s, 0) for
-each start s ∈ Z: there are N + T (N − L) of them. Suppose F i (s) = F j (s′ ) for two positions,
-i ≤ j. If s, s′ ∈/ Z, then s = F j−i (s′ ), which lies in Z if j > i; so j = i and s = s′ . If s ∈ Z, then
-i = 0 and F (s) = s = F j (s′ ), so walking back j steps gives s = s′ . If s′ ∈ Z, then j = 0 = i
-               j
+each start s ∈ Z: there are N + T (N − L) of them. Suppose F (s) = F (s ) for two positions,
+                                                                        i       j   ′
 
+i ≤ j. If s, s′ ∈
+                / Z, then s = F j−i (s′ ), which lies in Z if j > i; so j = i and s = s′ . If s ∈ Z, then
+i = 0 and F j (s) = s = F j (s′ ), so walking back j steps gives s = s′ . If s′ ∈ Z, then j = 0 = i
 and s = s′ . So the positions give distinct states. For attainment, give each start in Z one state,
-fixed by F , and each other start a row of T + 1 states, the first being the start and the others
+
+                                                   82
+fixed by F , and each other start a row of T + 1 states, the first being the start and the others
 in Z, with F walking the row and sending its last state to a start in Z (or to itself if L = 0
 and T > 0). Steps from states reached in fewer than T repetitions land on distinct states. If
 N > 0 and L = T = 0, the total map must still send a start into Z. That target is outside the
 N starts. One extra state suffices: mark it resting and send every state to it. At zero presses the
 injectivity promise is empty. For N = 0 the empty state set and its empty map attain zero.
 
-                                                   82
-Argued in Chapter 21 of the book.
+Argued in Chapter 21 of the book.
+
 Definition 24.8 (Two levers). [chosen] A two-lever box is a set S with a reading r : S → {0, 1, 2}
 and maps F, G : S → S with r(F (x)) = 0 if r(x) = 1 and r(F (x)) = r(x) otherwise, and
 r(G(x)) = 0 if r(x) = 2 and r(G(x)) = r(x) otherwise, with starts z, a, b reading 0, 1, 2. Rt
 is the set of states reached from a start by at most t pulls of F or G. The box keeps states
 apart through horizon T when F and G are each one-to-one on RT −1 . The levers commute when
 F (G(x)) = G(F (x)) for every x ∈ S.
+
 Lemma 24.9 (An idle lever that moves a start). [shown] Let T ≥ 1, let F be one-to-one on
 RT −1 , and suppose G(a) ̸= a. Then the 2T + 3 states a, G(a), b, F T z, F k a for 1 ≤ k ≤ T and
 F k G(a) for 1 ≤ k ≤ T − 1 are distinct and lie in RT . Likewise with the levers swapped when
@@ -4594,13 +4597,17 @@ as in Theorem 24.7, the states F k (a), 1 ≤ k ≤ T , are distinct and read 0,
 Commuting gives G(F k a) = F k (Ga) = F k a and F (Gk b) = Gk b. If F i a = Gj b with i < T , then
 F moves this state to F i+1 a ̸= F i a and also holds it still, which is impossible; so i = T , and
 likewise j = T . If F T a =             ̸ GT b, the two chains give 2T zero states, and a, b give 2T + 2. If
-F T a = GT b =: e, the chains give 2T − 1 states, and F (e) = e. Were z = F i a with 1 ≤ i ≤ T ,
+F a = G b =: e, the chains give 2T − 1 states, and F (e) = e. Were z = F i a with 1 ≤ i ≤ T ,
+  T            T
+
 then e = F T −i (z) ∈ RT −1 and F (F T −1 a) = e = F (e) with F T −1 a ∈ RT −1 , so F T −1 a = e:
 for T = 1 this makes a read 0, and for T ≥ 2 it contradicts distinctness. So z is off the first
 chain, and likewise off the second, giving 2T − 1 + 1 + 2 = 2T + 2. A box with 2T + 2 states:
 a, b, c1 , . . . , cT , d1 , . . . , dT with z = d1 ; F (a) = c1 , F (ck ) = cmin(k+1,T ) , F fixes b and every dk ;
 G(b) = d1 , G(dk ) = dk+1 for k < T , G(dT ) = cT , G fixes a and every ck . A direct check gives
-the reading rules, commuting, and one-to-one levers on RT −1 = {a, b, c1 , . . . , cT −1 , d1 , . . . , dT }.
+
+                                                        83
+the reading rules, commuting, and one-to-one levers on RT −1 = {a, b, c1 , . . . , cT −1 , d1 , . . . , dT }.
 For T = 1 this is the book’s four-place box.
 
 Argued in Chapter 21 of the book.
@@ -4608,12 +4615,12 @@ Remark 24.11. [found by search, not proved] A moved idle lever can cost more tha
 2T + 3 when the levers commute: with G(G(a)) = a ̸= G(a) and F (b) = b, exhaustive search
 finds that commuting boxes need 3T + 2 states for T = 2, . . . , 10.
 
-                                                        83
-Proposition 24.12 (Two levers, forever). [shown] Let T ≥ 1 and let F and G in a two-lever
+Proposition 24.12 (Two levers, forever). [shown] Let T ≥ 1 and let F and G in a two-lever
 box be one-to-one on all of S.
 
-  (a) If the levers commute, then |RT | ≥ 2T + 3, and some such box has |RT | = 2T + 3 at every
-      horizon.
+ (a) If the levers commute, then |RT | ≥ 2T + 3, and some such box has |RT | = 2T + 3 at every
+     horizon.
+
   (b) Without commuting, some such box has |RT | = T + 3, the least Theorem 24.10(a) allows.
 
 Proof. (a) If G(a) ̸= a or F (b) ̸= b, Lemma 24.9 applies, since one-to-one on S is one-to-
@@ -4634,13 +4641,14 @@ RT = {a, b, L0 , . . . , LT } has T + 3 states. The levers do not commute: F (G(
 G(F (a)) = L1 .
 
 Argued in Chapter 21 of the book.
+
 Theorem 24.13 (The two-bit grid). [shown] Let r : S → {0, 1}2 (each bit set or cleared), F
 clear the first bit and keep the second (r(F x) = (0, r2 (x))), G clear the second and keep the first,
 with four starts, one for each reading. Let Rt be the states reached from the starts by at most t
 pulls, and suppose F and G are one-to-one on Rt for every t < T . Then
-                                                   (T + 2)(T + 3)
-                                     |RT | ≥ 1 +                  .
-                                                         2
+                                                    (T + 2)(T + 3)
+                                     |RT | ≥ 1 +                   .
+                                                          2
 The grid attains it for every t: the states blank and (i, j) ∈ N2 , with F (i, j) = (i + 1, j),
 G(i, j) = (i, j + 1), both fixing blank, the reading of (i, j) being whether i = 0 and whether
 j = 0, blank reading (0, 0), and starts blank, (0, 0), (1, 0), (0, 1). Its levers commute and are
@@ -4651,14 +4659,17 @@ has 1 + (t+2)(t+3)
 Proof. Let At , Bt , Zt be the states of Rt reading (0, 1), (1, 0), (0, 0). For 1 ≤ t ≤ T , F
 maps At−1 together with the start reading (1, 1) one-to-one into At , so |At | ≥ |At−1 | + 1 and
 |At | ≥ t + 1; likewise |Bt | ≥ t + 1. G maps Zt−1 ∪ At−1 one-to-one into Zt , so |Zt | ≥ |Zt−1 | + t and
-|ZT | ≥ 1+ T (T2+1) . With the start reading (1, 1), |RT | ≥ 1+2(T +1)+1+ T (T2+1) = 1+ (T +2)(T   2
-                                                                                                      +3)
-                                                                                                          .
+
+                                                    84
+|ZT | ≥ 1+ T (T2+1) . With the start reading (1, 1), |RT | ≥ 1+2(T +1)+1+ T (T2+1) = 1+ (T +2)(T
+                                                                                             2
+                                                                                                 +3)
+                                                                                                     .
 For the grid, each pull adds one to i+j, the starts have i+j ≤ 1, and every point with i+j ≤ t+1
-                                                 (t+2)(t+3)
-is reached; the triangle has t+1   r=0 (r + 1) =            points.
-                                 P
-                                                     2
+                                               (t+2)(t+3)
+is reached; the triangle has t+1 r=0 (r + 1) =             points.
+                              P
+                                                    2
 
 
 Argued in Chapter 21 of the book.
@@ -4666,8 +4677,7 @@ Proposition 24.14 (Keeping every history). [shown] For a machine (S, I, δ), let
 (s, η) with η a finite list of states, and δ̂((s, η), i) = (δ(s, i), sη). Each δ̂(·, i) is one-to-one, the
 first coordinate of δ̂((s, η), i) is δ(s, i), and no run of δ̂ visits a state twice.
 
-                                                    84
-Proof. From (δ(s, i), sη) the pair (s, η) is read off the list. The list grows by one at every step.
+Proof. From (δ(s, i), sη) the pair (s, η) is read off the list. The list grows by one at every step.
 
 Argued in Chapter 21 of the book.
 Proposition 24.15 (The counter and the heat can agree). [shown] Let E ⊆ I be the counted
@@ -4679,13 +4689,10 @@ Proof. If so, take d = c. Conversely 1 ≤ d(i) ≤ c(i) for i ∈ E.
 Argued in Chapter 21 of the book.
 Theorem 24.16 (Receipts cover the merges a run shows). [shown] Let f : S → S, u ∈ S,
 L ∈ N, and κ : S → N. Let D = {f t (u) : 0 ≤ t < L} be the states the run leaves from, and
-bill = t=0   κ(f t (u)). Suppose that whenever x =  ̸ y in D have f (x) = f (y), κ(x) ≥ 1 or
+bill = t=0   κ(f t (u)). Suppose that whenever x =   ̸ y in D have f (x) = f (y), κ(x) ≥ 1 or
        PL−1
 
-κ(y) ≥ 1. Let M be the set of y with f (x) = f (x ) = y for some x ̸= x′ in D. Then |M | ≤ bill.
-                                                 ′
-
-
+κ(y) ≥ 1. Let M be the set of y with f (x) = f (x′ ) = y for some x ̸= x′ in D. Then |M | ≤ bill.
 
 Proof. For each y ∈ M choose xy ∈ D with f (xy ) = y and κ(xy ) ≥ 1. Distinct y give distinct
 xy . So |M | ≤ x∈D κ(x) ≤ bill.
@@ -4713,18 +4720,19 @@ flag, next is one-to-one, the biggest landing pile has size 2 for stamp and 4 fo
 the price of each move is log2 of its biggest pile. With starts the states with flag 0, it is a Thiele
 machine.
 
-Proof. stamp−1 (k + 1, 1) = {(k, 0), (k, 1)} and jump−1
+                                                   85
+Proof. stamp−1 (k + 1, 1) = {(k, 0), (k, 1)} and jump−1
                                                      j (j, b) = Z/4 × {b}. Only stamp raises the
 flag, and it costs 1.
 
 Argued in Chapter 21 of the book.
+
 Theorem 24.20 (One move repeated). [shown] Let S be finite, f : S → S, s0 ∈ S with the
 box down, and suppose the box is up at f n (s0 ) for every n ≥ N . Then there are m, n with
 f m (s0 ) ̸= f n (s0 ) and f m+1 (s0 ) = f n+1 (s0 ). No assumption that the box stays up elsewhere is
 used.
 
-                                                  85
-Proof. Let O = {f n (s0 ) : n ≥ 0}, finite, with f (O) ⊆ O. If f were one-to-one on O, it would
+Proof. Let O = {f n (s0 ) : n ≥ 0}, finite, with f (O) ⊆ O. If f were one-to-one on O, it would
 permute O, so f p (s0 ) = s0 for some p ≥ 1, and then f kp (s0 ) = s0 with the box down for
 kp ≥ N .
 
@@ -4770,7 +4778,9 @@ add their readings. Then s(n, a) = c log2 (n/a) with c = s(2, 1) ≥ 0. To reduc
 from a to b, 1 ≤ b < a, by a permutation of the joint state with k extra bits initially zero and
 finally unrestricted, the least k is ⌈log2 (a/b)⌉.
 
-Proof. Put G(n) = s(n, 1). Products give G(nm) = G(n) + G(m), hence G(1) = 0. For u ≤ v,
+
+                                                     86
+Proof. Put G(n) = s(n, 1). Products give G(nm) = G(n) + G(m), hence G(1) = 0. For u ≤ v,
 adjoin an unrestricted u-state part to a known v-state part. Relabel the uv states as u rows of v
 entries. All u allowed pairs fit in one row. Project onto rows. The resulting known row proves
 G(u) ≤ G(v). In particular c ≥ 0. For r ≥ 1, take j = ⌊r log2 n⌋. From 2j ≤ nr < 2j+1 we get
@@ -4779,10 +4789,7 @@ c = 0.
 Adjoining a completely unrestricted part and projecting it away gives two free steps in opposite
 directions on the counts, so s(na, a) = s(n, 1). Taking the product of (n, a) with (a, 1) gives the
 very same counts. Hence s(n, a) + G(a) = G(n). Conversely, the possible fraction is invariant
-
-
-                                                     86
-under relabeling and adjoining an unrestricted part. Under projection it can only increase:
+under relabeling and adjoining an unrestricted part. Under projection it can only increase:
 C ⊆ π1 (C) × Z gives |C| ≤ |π1 (C)| |Z|. The stated reading therefore never rises for free, and
 products add it.
 For the bit count, the a distinct allowed starts must land in at most b2k slots. Conversely, if
@@ -4825,10 +4832,11 @@ classes, and within a class every configuration is reachable from every other wi
 Definition 25.2 (Pinned pennies, free reach, wall number). [chosen] Let C list the occupied
 squares. The total budget p ≥ |C| includes the pennies on those squares, leaving p − |C| spares.
 The set pinp (C) ⊆ C of pinned pennies and the free reach φp (C) are defined together by recursion
-on |C|. Put pinp (∅) = ∅ and φp (∅) = 2p − 1. For C =  ̸ ∅ let a = max C and C ′ = C \ {a}. If
-φp−1 (C ) ≥ a − 1, the penny a is loose and
-        ′
 
+                                                87
+on |C|. Put pinp (∅) = ∅ and φp (∅) = 2p − 1. For C =
+                                                    ̸ ∅ let a = max C and C ′ = C \ {a}. If
+φp−1 (C ′ ) ≥ a − 1, the penny a is loose and
 
                             pinp (C) = pinp (C ′ ),        φp (C) = φp (C ′ ).
 
@@ -4836,24 +4844,21 @@ Otherwise a is pinned and
                                                                                     ′
               pinp (C) = pinp−1 (C ′ ) ∪ {a},         φp (C) = a + 2 p−1−| pinp−1 (C )| − 1.
 
-
-
-
-                                                  87
-For S ≥ 2 and |C| ≤ S, with P = pinS (C), the wall number of C is
-                                
-                                2 − 1                                    if P = ∅,
-                                 S
-                                
-                     WS (C) =     c + 2S−1 − 1                            if P = {c},
-                                
-                                max 2S − 1, max P + 2S−2 − 1
-                                
+For S ≥ 2 and |C| ≤ S, with P = pinS (C), the wall number of C is
+                              
+                              2 − 1                                      if P = ∅,
+                               S
+                              
+                   WS (C) =     c + 2S−1 − 1                              if P = {c},
+                              
+                              max 2S − 1, max P + 2S−2 − 1
+                              
                                                                           if |P | ≥ 2.
 
 The question asked of the top penny is whether the pennies below it, with one penny fewer in
 hand, can bring a penny back to the square on its left without a mark. A loose penny can be
 taken off for nothing and is forgotten; a pinned one stays and uses up one penny of the budget.
+
 Lemma 25.3 (Reading the definition). [shown] Let p ≥ |C|, P = pinp (C) and q = |P |.
 
   (i) If P = ∅ then φp (C) = 2p − 1; otherwise φp (C) = max P + 2p−q − 1.
@@ -4881,13 +4886,17 @@ For an example with the board held fixed, take C = {4}. The support sought is sq
 total budgets p = 1, 2, 3 the support test uses the empty board with p − 1 pennies and returns
 0, 1, 3 respectively. The first two tests pin 4 and give full-board reaches 4, 5. The third makes 4
 loose and gives the full-board reach 23 − 1 = 7.
+
 Lemma 25.4 (One extra penny in the total allowance). [shown] For p ≥ |C|,
 
-            φp+1 (C) ≥ φp (C) + 2 p−| pinp (C)|          and     | pinp+1 (C)| ≤ | pinp (C)|.
+            φp+1 (C) ≥ φp (C) + 2 p−| pinp (C)|         and      | pinp+1 (C)| ≤ | pinp (C)|.
 
 Hence φp (C) ≥ x for every x ∈ C.
 
-Proof. Induct on |C|. For C = ∅, 2p+1 −1 = (2p −1)+2p . Otherwise let a = max C, C ′ = C \{a}
+
+
+                                                  88
+Proof. Induct on |C|. For C = ∅, 2p+1 −1 = (2p −1)+2p . Otherwise let a = max C, C ′ = C \{a}
 and t = | pinp−1 (C ′ )|. By induction φp−1 (C ′ ) < φp (C ′ ) and | pinp+1 (C ′ )| ≤ | pinp (C ′ )| ≤ t. If
 a − 1 ≤ φp−1 (C ′ ), the penny a is loose under both budgets and the claim is the induction
 hypothesis for C ′ . If φp−1 (C ′ ) < a − 1 ≤ φp (C ′ ), it is pinned under p and loose under p + 1:
@@ -4898,9 +4907,7 @@ then | pinp+1 (C)| = | pinp+1 (C ′ )| ≤ t < t + 1 = | pinp (C)|, and
 If φp (C ′ ) < a − 1, it is pinned under both: | pinp+1 (C)| = | pinp (C ′ )| + 1 ≤ t + 1 = | pinp (C)|,
                                  ′
 and φp+1 (C) = a + 2 p−| pinp (C )| − 1 ≥ a + 2 p−t − 1 = φp (C) + 2 p−t−1 .
-
-                                                    88
-For the last claim induct again. If a is loose, φp (C) = φp (C ′ ) ≥ φp−1 (C ′ ) + 1 ≥ a, and φp (C ′ ) is
+For the last claim induct again. If a is loose, φp (C) = φp (C ′ ) ≥ φp−1 (C ′ ) + 1 ≥ a, and φp (C ′ ) is
 at least every element of C ′ . If a is pinned, φp (C) ≥ a > φp−1 (C ′ ) + 1, and φp−1 (C ′ ) is at least
 every element of C ′ .
 
@@ -4924,7 +4931,7 @@ and WS (C ′ ) ≤ max(2S − 1, WS (C) + u − 1) ≤ WS (C) + u.
 Let P ′ = {c}, so that WS (C ′ ) = c + 2u − 1; it is to be shown that WS (C) ≥ c + u − 1. By
 Lemma 25.3(iv) this holds whenever
 
-                               pinS (C) ̸= ∅   and      max pinS (C) ≥ c.                             (∗)
+                                pinS (C) ̸= ∅   and      max pinS (C) ≥ c.                              (∗)
 
 Let L′ = {y ∈ C ′ : y < c}. By Lemma 25.3(ii) and (i), c is pinned on top of L′ , pinS−1 (L′ ) = ∅
 and φS−1 (L′ ) = 2S−1 − 1 < c − 1.
@@ -4933,27 +4940,25 @@ above c on it: by Lemma 25.3(ii) the largest pinned penny of C is c or one of th
 Case x < c. Put L = L′ ∪ {x}. If φS−1 (L) < c − 1 then c is pinned on top of L, and stacking
 the rest of C gives (∗) again. Otherwise
 
-                        c − 1 ≤ φS−1 (L) and         pinS (L ∪ {c}) = pinS (L).                        (†)
+                         c − 1 ≤ φS−1 (L) and         pinS (L ∪ {c}) = pinS (L).                        (†)
 
 By Lemma 25.4 every element of L′ is at most φS−1 (L′ ) = 2S−1 − 1.
 If x ≤ 2S−1 , every element of L is at most 2S−1 . The set pinS−1 (L) is not empty, since
 otherwise φS−1 (L) = 2S−1 − 1 < c − 1 against (†). With t ≥ 1 elements, the largest at most
 2S−1 , it gives φS−1 (L) ≤ 2S−1 + 2S−1−t − 1 ≤ 2S−1 + u − 1, so c ≤ 2S−1 + u by (†), and
 WS (C ′ ) = c + 2u − 1 ≤ 2S − 1 + u ≤ WS (C) + u.
-If x > 2S−1 , then x is the top penny of L and x − 1 ≥ 2S−1 > φS−1 (L′ ), so pinS (L) =
+
+
+                                                    89
+If x > 2S−1 , then x is the top penny of L and x − 1 ≥ 2S−1 > φS−1 (L′ ), so pinS (L) =
 pinS−1 (L′ ) ∪ {x} = {x}. Since |L′ | ≤ S − 2, Lemma 25.4 gives φS−2 (L′ ) < φS−1 (L′ ) ≤ x − 1, so
 x is pinned on top of L′ under the budget S − 1 as well, φS−1 (L) = x + 2S−1−t − 1 with t ≥ 1,
 and (†) gives c ≤ x + u. By (†) again pinS (L ∪ {c}) = {x}. Stack the pennies of C above c on
 L ∪ {c}. Either all of them are loose, pinS (C) = {x} and WS (C) = x + 2u − 1 ≥ c + u − 1; or
 the largest pinned penny of C is one of them, above c, and (∗) holds.
-
 Theorem 25.7 (The wall with marks). [shown] For S ≥ 2 and M ≥ 0,
-
-                                 Nmax (S, M ) = 2S − 1 + M · 2S−2 ,
-
-
-                                                   89
-and Nmax (1, M ) = 1. Hence a play with S ≥ 2 pennies that reaches N has at least ⌈(N − 2S +
+                                  Nmax (S, M ) = 2S − 1 + M · 2S−2 ,
+and Nmax (1, M ) = 1. Hence a play with S ≥ 2 pennies that reaches N has at least ⌈(N − 2S +
 1)/2S−2 ⌉ marks. The exact minimum for the first visit to any target N ≥ 1 is max(0, ⌈(N −
 2S + 1)/2S−2 ⌉).
 
@@ -4990,24 +4995,21 @@ immediately before it to have already been occupied. Stopping at the first visit
 minimum.
 
 Argued in Chapter 22 of the book.
-
 Proposition 25.8 (The pinned pennies are a normal form). [shown] Call a play with zero marks
 free. Both placement and removal beside a held left neighbor are free. Fix one total allowance
 S ≥ 1 throughout, with |C| ≤ S.
 
-  (i) A free play from C to C ′ has pinS (C ′ ) = pinS (C).
+                                                    90
+  (i) A free play from C to C ′ has pinS (C ′ ) = pinS (C).
 
  (ii) There is a free play from C to the configuration pinS (C).
 
- (iii) Two configurations are joined by a free play exactly when their pinned sets are equal. In
-       particular C is reached from ∅ by a free play exactly when pinS (C) = ∅.
+(iii) Two configurations are joined by a free play exactly when their pinned sets are equal. In
+      particular C is reached from ∅ by a free play exactly when pinS (C) = ∅.
 
  (iv) φS (C) is the largest square held along any free play from C.
 
-
-
-                                                    90
-Proof. (i) is Lemma 25.5 at every move. It gives the upper half of (iv): along a free play φS is
+Proof. (i) is Lemma 25.5 at every move. It gives the upper half of (iv): along a free play φS is
 constant by Lemma 25.3(i), and by Lemma 25.4 it is at least every square held.
 For (ii) and the lower half of (iv), induct on |C| for every budget p ≥ |C| at once. Suppose a
 free play with p pennies leads from C to P = pinp (C), and let q = |P |. From P the p − q free
@@ -5047,19 +5049,20 @@ the formula.
 Proposition 25.11 (A register that holds two answers mixed). [shown] Let h be any function on
 bit strings of a fixed length, ⊕ their bitwise sum, x0 a string and hk = hk (x0 ). A machine has two
 registers (r1 , r2 ), both zero at the start, and three kinds of move: ri ← ri ⊕ h(x0 ); ri ← ri ⊕ h(rj )
-for j ̸= i; and the erasure ri ← 0. Each move of the first two kinds is its own inverse. The ten
+
+
+
+                                                   91
+for j ̸= i; and the erasure ri ← 0. Each move of the first two kinds is its own inverse. The ten
 moves
-                      r1 ⊕ h(x0 ), r2 ⊕ h(r1 ), r1 ⊕ h(x0 ), r1 ⊕ h(r2 ), r2 ⊕ h(r1 ),
+                  r1 ⊕ h(x0 ), r2 ⊕ h(r1 ), r1 ⊕ h(x0 ), r1 ⊕ h(r2 ), r2 ⊕ h(r1 ),
                    r1 ← 0, r1 ⊕ h(x0 ), r2 ⊕ h(r1 ), r1 ⊕ h(x0 ), r1 ⊕ h(r2 )
 use one erasure and end in (h5 , h4 ); after the fifth the registers hold (h3 , h2 ⊕ h4 ).
 
 Proof. The registers pass through (h1 , 0), (h1 , h2 ), (0, h2 ), (h3 , h2 ), (h3 , h2 ⊕ h4 ), (0, h2 ⊕ h4 ),
 (h1 , h2 ⊕ h4 ), (h1 , h4 ), (0, h4 ), (h5 , h4 ), using a ⊕ a = 0.
 
-
-
-                                                     91
-Proposition 25.12 (The mixing play for every S). [shown] Let the machine of Proposition 25.11
+Proposition 25.12 (The mixing play for every S). [shown] Let the machine of Proposition 25.11
 have S ≥ 2 registers. For every M ≥ 1 some sequence of its moves with M erasures holds hN
 alone in a register for
                                N = (2S − 1) + (M + 1) 2S−2 .
@@ -5089,7 +5092,7 @@ on recovering the formal coordinate e5 measures a different observation. Answer 
 V when ek ∈ V , absent when every vector of V has kth coordinate 0, and mixed otherwise. A
 query at k replaces a board V by a board V ′ with
 
-                  V + ⟨ek ⟩ = V ′ + ⟨ek ⟩    and, when k ≥ 2,         ek−1 ∈ V ∩ V ′ .
+                  V + ⟨ek ⟩ = V ′ + ⟨ek ⟩      and, when k ≥ 2,          ek−1 ∈ V ∩ V ′ .
 
 A mark replaces V by a hyperplane of V . A play is a finite sequence of queries and marks from
 the zero board.
@@ -5102,18 +5105,19 @@ board contains ek , so u = v ′ + ek with v ′ ∈ V ′ , and u + ek = v ′ 
 correspondence, attach a formal label to each query answer in the restricted register model of
 Proposition 25.11. The input supplies e1 . For k ≥ 2 a query for ek must use a different register
 holding ek−1 alone. Represent each register by the sum of labels added to it, canceling equal
-labels in pairs. An addition of one register into another preserves their span. A query is the
+
+                                                     92
+labels in pairs. An addition of one register into another preserves their span. A query is the
 update above with W the span of the unchanged registers and u the old destination. Erasing the
 destination gives W , a hyperplane or the same board. Thus a labeled run gives a mixing play
 with at most as many marks as erasures. If a register ends with label ek alone then k is whole.
 Evaluating the labels at actual strings hj preserves each of these updates. Inferring a label from
 equality of evaluated strings additionally requires ruling out coincidences among the allowed
 sums. The strip game of Definition 25.1 is the mixing game on boards spanned by unit vectors.
+
 Theorem 25.14 (With nothing erased, mixing reaches no further). [shown] Let V be a board
 reached by a play of the mixing game with no marks. Then there is a set B ⊆ {1, . . . , n} with
-
-                                                   92
-|B| = dim V such that the projection of V onto the coordinates in B is one to one and B is a
+|B| = dim V such that the projection of V onto the coordinates in B is one to one and B is a
 configuration the strip game reaches with S pennies by places and unplaces alone. Every answer
 whole on V belongs to B. Hence:
 
@@ -5155,7 +5159,10 @@ remove when k is whole, and otherwise is called a leave of k. If U is the board 
 U → V ′ is nothing when k is absent on V ′ , a place when k is whole on V ′ , and otherwise
 V ′ = {u + φ(u)ek : u ∈ U } for a nonzero linear φ : U → F2 with φ(ek−1 ) = 0, which is the join
 (k, A) with A = {p : φ(rp ) = 1}. So it is enough to prove the following.
-Taking a leave out. Let a sequence Π of places, removes and joins lead from the empty table to a
+
+
+                                                   93
+Taking a leave out. Let a sequence Π of places, removes and joins lead from the empty table to a
 table T with pennies P , registers rp and board V , and let V → V ′ be a leave of k. Then some
 sequence of places, removes and joins leads from the empty table to a table with board V ′ .
 Suppose first that k is a ghost. Strike its join out of Π. By (b) no later move was at k or k + 1;
@@ -5164,9 +5171,7 @@ pennies as before, since the only change is that coordinate k of every register 
 reached is T with coordinate k cleared, and its board is V ′ .
 Suppose instead that k ∈ P . Since k is mixed, rk = ̸ ek , so some ghost has k in its support. Let
 b be the one that joined first, A = Ab , and split Π = Π0 · join(b, A) · Π1 . For a table with penny
-
-                                                   93
-k and ghost b, k ∈ Ab , define its turn: the pennies are P \ {k} ∪ {b} and the registers are
+k and ghost b, k ∈ Ab , define its turn: the pennies are P \ {k} ∪ {b} and the registers are
 
                    rb′ = rk + ek ,    rp′ = rp + (rp )b (rk + ek )   (p ∈ P \ {k}).
 
@@ -5213,7 +5218,8 @@ removes and joins. Let B be its pennies. By (c), B is reached in the strip game 
 Every whole answer is a penny, and (i) is Theorem 25.7 with M = 0. If V is spanned by unit
 vectors it is spanned by the ek whole on it, which are |B| in number and lie in B.
 
-Remark 25.15 (The book’s machine). Consider the restricted model with named registers and
+                                                 94
+Remark 25.15 (The book’s machine). Consider the restricted model with named registers and
 independent answer labels. The only updates are queries: flip e1 into any row, or flip ek into
 a row distinct from a source holding ek−1 alone. There are no wipes or row additions in this
 paragraph. Every finite run from blank has another run from blank with the same final value in
@@ -5222,9 +5228,7 @@ to zero remains permitted.
 To see this, take the first cancellation from a mixture and call the bit removed a. If a was not
 the first occupant of this row since its last blank, omit its addition and removal. Between them
 the first occupant persisted, the row supplied no gate, and any later addition to it stays an
-
-                                                 94
-addition. If a was the first occupant, let b be the first bit added beside it. Keep the prefix up
+addition. If a was the first occupant, let b be the first bit added beside it. Keep the prefix up
 to that addition. Write T for the moves strictly between the addition of b and the removal
 of a, and P for the subsequence of T placing or removing singletons. Execute P without first
 adding b. Each original whole source is still whole: once mixed, no row could become a singleton
@@ -5266,7 +5270,9 @@ I’ve covered in column 1?
 
 Suppose you see two ones under the pennies. Only your row could have put the one under 2.
 Only mine could have put the one under 3. So I picked both. Your 1 and my 1 canceled: you can
-tell me there’s a zero under my thumb. Try to make 1 alone. You’d need both penny columns
+
+                                               95
+tell me there’s a zero under my thumb. Try to make 1 alone. You’d need both penny columns
 off, which says I picked neither row. That makes box 1 zero too. Both rows touch 1 and neither
 selection nor addition will give us a whole 1. On this table a penny names a row even when that
 row holds a mixture.
@@ -5274,10 +5280,7 @@ Here’s the general rule for the table. Write P for the set of squares where we
 each penny column exactly one row has a one; at every other penny that row has zero. Call
 the row named by p the word rp . There may be any number of bits outside the penny columns.
 Choose any rows, including none, and add them bit by bit: an odd number of ones gives one, an
-
-
-                                               95
-even number gives zero. The list of possible sums is the span V . Take any word v on that list.
+even number gives zero. The list of possible sums is the span V . Take any word v on that list.
 At penny p you can read straight off whether rp was used. Its bit vp is one if the row was used
 and zero otherwise. Here’s the whole reconstruction in one line:
 
@@ -5322,18 +5325,18 @@ the whole answer k − 1, except that box 1 has the input for a neighbor.
   • Put a penny on a box that occurs in no row yet, using a spare row. Give that row the
     single bit at the new penny.
 
-  • Remove a whole penny. Its row held only its own bit, so the box is now absent everywhere.
 
-  • Pick a fresh box and a nonempty selection of rows. Switch its bit on in each of those rows;
-    this is a join. Keep the row supplying the predecessor out of the selection, so it can still
-    authorize the next flip. The fresh box now occurs in the selected rows but has no penny of
-    its own. It’s a ghost, and its support is the set of row names you picked.
+                                                96
+   • Remove a whole penny. Its row held only its own bit, so the box is now absent everywhere.
+
+   • Pick a fresh box and a nonempty selection of rows. Switch its bit on in each of those rows;
+     this is a join. Keep the row supplying the predecessor out of the selection, so it can still
+     authorize the next flip. The fresh box now occurs in the selected rows but has no penny of
+     its own. It’s a ghost, and its support is the set of row names you picked.
 
 Consider our two-row history. Omit the join of 1 to both rows at the end and you get two
 ordinary pennies sitting on 2 and 3. The same trick works with joins in the middle of a history.
-
-                                                96
-Once a ghost bit is in a row none of the three instructions can remove it. A join works only at a
+Once a ghost bit is in a row none of the three instructions can remove it. A join works only at a
 fresh box, and a row carrying a ghost can’t be removed as a whole penny. If you skip its join
 when you replay the history, the pennies still arrive and leave at the same places. Each later
 move that needed a particular whole predecessor still has one. A box that was absent is still
@@ -5374,7 +5377,9 @@ get back the middle column. You can run the instructions from blank to get the r
 without wiping anything. These are the two jobs the proof needs to do.
 Here’s the general replay. On the original history, put a bookmark just before its first join that
 put a ghost in row k. Call the ghost b and the set of rows that took it A, including k. At the
-bookmark k is still whole. After the join, none of the rows in A can be removed; they all carry b.
+
+                                                 97
+bookmark k is still whole. After the join, none of the rows in A can be removed; they all carry b.
 In particular there can be no later placement or removal at k, and no later move can use k as its
 whole predecessor.
 Start at the bookmark and do only the later placements and removals, skipping the bookmarked
@@ -5382,9 +5387,7 @@ join and all later joins. You arrive at the original final penny positions with 
 before the bookmark. Penny k is whole now. Its gate is open: the actual query was legal on the
 final board, and omitting joins cannot spoil its whole predecessor. Remove k. Run those later
 placements and removals backward. Each still has its guard because none used k as a guard,
-
-                                                 97
-and none touched k itself. Leaving one fewer penny on the strip can’t exhaust the room. At the
+and none touched k itself. Leaving one fewer penny on the strip can’t exhaust the room. At the
 bookmark’s positions, with k gone, place b. Its gate was open at the bookmarked join, and its
 predecessor wasn’t k: the join kept its guard out of A. If b = 1, the input opens the gate. The
 slot freed by k pays for the new penny.
@@ -5424,7 +5427,10 @@ This finishes the construction for one query and hence for any finite play from 
 wipe. Adding one whole row into another never changes the list of obtainable words. A guarded
 bit flip is the query we just handled. We end with one legally reachable penny per independent
 row, and the pennies cover all the whole answers present at that moment together. The empty
-table covers the case of no registers; one register needs no exception either. You may have
+
+
+                                                98
+table covers the case of no registers; one register needs no exception either. You may have
 noticed we put 7 down twice in the replay. We’ve kept the room limit and paid no marks. We
 certainly haven’t kept the clock.
 
@@ -5433,10 +5439,7 @@ play of the mixing game with at most M marks is at most (M + 1) 2S − 1.
 
 Proof. Induct on M ; the case M = 0 is Theorem 25.14. Let the first mark of the play lead from
 Vτ −1 to Vτ , and put H = 2S . A coordinate is nonzero on a board only after a query at it, and
-
-
-                                                98
-a query at k ≥ 2 needs k − 1 whole; so by Theorem 25.14 every coordinate that is nonzero on
+a query at k ≥ 2 needs k − 1 whole; so by Theorem 25.14 every coordinate that is nonzero on
 some board up to Vτ is at most H. For t ≥ τ let Ut be Vt with the coordinates 1, . . . , H cleared.
 Then Uτ = 0. A query at k ≤ H leaves U alone. A query at k > H gives Ut + ⟨ek ⟩ = Ut+1 + ⟨ek ⟩
 and, when k ≥ H + 2, ek−1 ∈ Ut ∩ Ut+1 . A mark sends Ut to itself or to a hyperplane of it. So,
@@ -5452,7 +5455,7 @@ with T = {a}, {c + 1, c + 2, . . . } and {c, c + 1, . . . }.
 Let P be a space and p ≥ dim P a budget. Put f = p − dim P , A(P ) = {j : ej ∈ P },
 
   Rp (P ) = {1, . . . , 2f } ∪             {j + 1, . . . , j + 2f },       φp (P ) = max A(P ) ∪ {0} + 2f − 1.
-                                   [                                                                  
+                                   [                                                               
 
                                  j∈A(P )
 
@@ -5461,7 +5464,7 @@ on top X. Put frp (0) = 0. Otherwise let a = top X, X ◦ = {v ∈ X : va = 0}, 
 and R′ = Rp−1 (P ′ ). If φp−1 (P ′ ) ≥ a − 1 the square a is loose in X and frp (X) = frp (πa X).
 Otherwise a is pinned in X and
 
-                              frp (X) = P ′ + ⟨πR′ (w)⟩                for any w ∈ X \ X ◦ ,
+                           frp (X) = P ′ + ⟨πR′ (w)⟩                   for any w ∈ X \ X ◦ ,
 
 and a is pure if ea ∈ frp (X). Write dp (X), fp (X), Ap (X), Rp (X) and φp (X) for dim P , p−dim P ,
 A(P ), Rp (P ) and φp (P ) with P = frp (X). The number φp (X) is the reach of X and Rp (X) is
@@ -5481,22 +5484,22 @@ p − 1 and one vector with squares among those of X is added. So dim P ′ ≤ 
 which is what Rp−1 (P ′ ) and φp−1 (P ′ ) need, and P ′ has no square at or above a. That the
 pinned case does not depend on w is part of Lemma 25.18(i). In the pinned case πR′ (w) has ath
 coordinate 1, because no element of R′ exceeds φp−1 (P ′ ) + 1 < a. So dim frp (X) = dim P ′ + 1,
-the vectors of frp (X) with ath coordinate 0 are those of P ′ , the number f = fp (X) equals
+
+                                                             99
+the vectors of frp (X) with ath coordinate 0 are those of P ′ , the number f = fp (X) equals
 fp−1 (X ◦ ), and A(P ′ ) ⊆ Ap (X) ⊆ A(P ′ ) ∪ {a}. Hence, in the pinned case,
 
-            Rp (X) = R′ ,                                     φp (X) = φp−1 (X ◦ )      if a is not pure,
-                          ′
-                                                                                                                 (‡)
+            Rp (X) = R′ ,                         φp (X) = φp−1 (X ◦ )    if a is not pure,
+                         ′
+                                                                                                   (‡)
             Rp (X) = R ∪ {a + 1, . . . , a + 2 }, φp (X) = a + 2 − 1 if a is pure.
-                                                        f                        f
+                                             f                    f
 
 
 In the loose case Rp (X) = Rp (πa X) and φp (X) = φp (πa X). From the formulas, no element of
 Rp (X) exceeds φp (X) + 1, and Rp (X) contains every square s with max(Ap (X) ∪ {0}) < s ≤
 φp (X) + 1. On the board spanned by the ek with k in a configuration C of the strip game the
-
-                                                             99
-walk is Definition 25.2: every pinned square is pure, the frozen part is spanned by the pinned
+walk is Definition 25.2: every pinned square is pure, the frozen part is spanned by the pinned
 pennies and the reach is the free reach.
 For a pinned choice that really can be made two ways, take p = 2 and X = ⟨e4 , e8 ⟩. At a = 8
 the lower space ⟨e4 ⟩ has one place, reach 4 and free set {1, 5}. Both w = e8 and w = e4 + e8
@@ -5505,15 +5508,20 @@ space X. The full free set is {1, 5, 9}. Raising the budget to three with a blan
 set {1, 2, 5, 6, 9, 10}. Giving the third row e2 instead yields three pinned pure squares and free
 set {1, 3, 5, 9}. Each enlarged free set contains the original; the two enlarged sets differ. Here 2
 was outside the original free set, as required for a difference under clause (iii) below.
+
 Lemma 25.18 (Reading the walk). [shown] Let X and U be spaces with dim X ≤ p and
 dim U ≤ p, and let z be a vector with dim(U + ⟨z⟩) ≤ p + 1.
 
   (i) frp (X) = πR (X) with R = Rp (X). So supp frp (X) and Rp (X) are disjoint, supp X ⊆
       supp frp (X) ∪ Rp (X), and dp (X) ≤ dim X.
+
  (ii) Rp (U ) ⊆ Rp+1 (U + ⟨z⟩). Hence φp+1 (U + ⟨z⟩) ≥ φp (U ) and dp+1 (U + ⟨z⟩) ≤ dp (U ) + 1,
       and with z = 0: Rp (U ) ⊆ Rp+1 (U ), φp+1 (U ) ≥ φp (U ) and dp+1 (U ) ≤ dp (U ).
+
 (iii) If supp z ⊆ Rp (U ) then frp+1 (U + ⟨z⟩) = frp+1 (U ).
+
  (iv) φp+1 (U ) ≥ φp (U ) + 2fp (U ) .
+
   (v) Let P = frp (X). If P = 0 then frp (π>s X) = 0 for every s, and the top square of every
       nonzero π>s X is loose in it. If P =
                                          ̸ 0 let c = top P . Then frp (π>s X) = P for every s ≥ c,
@@ -5534,7 +5542,9 @@ top(U + ⟨z⟩) in (ii) and (iii), and m = top U in (iv). For m = 0 every space
 all four are immediate. Let m ≥ 1 and suppose all four hold whenever the top is below m.
 (i). Let a = top X = m. By (i) for X ◦ , πR′ (X ◦ ) = P ′ ; since w is determined up to a
 vector of X ◦ , πR′ (w) is determined up to a vector of P ′ , and the definition is sound. If a
-is pinned, then by (‡) the sets R and R′ differ only above a, where X has no square, so
+
+                                                 100
+is pinned, then by (‡) the sets R and R′ differ only above a, where X has no square, so
 πR (X) = πR′ (X ◦ ) + ⟨πR′ (w)⟩ = frp (X). If a is loose, then frp (X) = frp (πa X) = πR (πa X) by (i)
 for πa X, with R = Rp (πa X) = Rp (X); so it is enough that a ∈ R. Every pure square of P ′ is
 below a and a ≤ φp−1 (P ′ ) + 1, so a ∈ R′ = Rp−1 (X ◦ ). And πa X = X ◦ + ⟨πa (w)⟩ has top below
@@ -5544,9 +5554,7 @@ Suppose b ∈
           / supp U . Then z ∈ / U and Z ◦ = U . If b is loose in Z, then Rp+1 (Z) = Rp+1 (πb Z) and
 πb Z = U +⟨πb (z)⟩ has top below m, so (ii) applies. If b is pinned in Z, then Rp+1 (Z) ⊇ R′ = Rp (U )
 by (‡).
-
-                                                 100
-Suppose b ∈ supp U , and fix w ∈ U with wb = 1. Then Z ◦ = U ◦ + ⟨z0 ⟩, where z0 is whichever of
+Suppose b ∈ supp U , and fix w ∈ U with wb = 1. Then Z ◦ = U ◦ + ⟨z0 ⟩, where z0 is whichever of
 z and z + w has bth coordinate 0. Let P ′′ , R′′ , φ′′ belong to U ◦ under the budget p − 1. By (ii)
 for U ◦ and z0 , R′′ ⊆ R′ , φ′′ ≤ φ′ and dim P ′ ≤ dim P ′′ + 1. Put f = p − 1 − dim P ′′ .
 
@@ -5558,7 +5566,7 @@ for U ◦ and z0 , R′′ ⊆ R′ , φ′′ ≤ φ′ and dim P ′ ≤ dim P
      in U , and Rp+1 (Z) is R′ , with {b + 1, . . . , b + 2 p−dim P } added if b is pure in Z; and
      p − dim P ′ ≥ f . If b is pure in U , then πR′′ (w) + eb ∈ P ′′ = πR′′ (U ◦ ), that is,
 
-                           w + eb = x + ρ       with x ∈ U ◦ and supp ρ ⊆ R′′ .                     (§)
+                           w + eb = x + ρ       with x ∈ U ◦ and supp ρ ⊆ R′′ .                    (§)
 
       Then πR′ (w) + eb = πR′ (x) ∈ πR′ (Z ◦ ) = P ′ , so b is pure in Z.
 
@@ -5581,7 +5589,9 @@ and φp (Z ◦ ) ≥ b − 1, since Z ◦ is U ◦ with a vector added. So b is 
 p + 1, and frp+1 (Z) = frp+1 (πb U + ⟨πb (z)⟩) = frp+1 (πb U ) = frp+1 (U ) by (iii) below m, because
 supp πb (z) ⊆ Rp (U ) = Rp (πb U ).
 Suppose top U = b and b is pinned in U under p. Then b ∈  / Rp (U ) by (i), so zb = 0, Z ◦ = U ◦ +⟨z⟩,
-and supp z ⊆ R′′ by (‡), where R′′ = Rp−1 (U ◦ ). By (iii) below m, frp (Z ◦ ) = frp (U ◦ ); call it P ′
+and supp z ⊆ R by (‡), where R = Rp−1 (U ). By (iii) below m, frp (Z ◦ ) = frp (U ◦ ); call it P ′
+                 ′′                 ′′           ◦
+
 and put R′ = Rp (P ′ ). So under the budget p+1 the square b is loose in both of U and Z or pinned
 in both. If pinned, a vector w ∈ U \ U ◦ serves for both and frp+1 (Z) = P ′ + ⟨πR′ (w)⟩ = frp+1 (U ).
 If loose, frp+1 (U ) = frp+1 (Y ) and frp+1 (Z) = frp+1 (Y + ⟨z⟩) with Y = U ◦ + ⟨πb (w)⟩; and
@@ -5591,7 +5601,8 @@ and (iv) below m, d′ ≤ t and φ′ ≥ φ′′ + 2 p−1−t .
 
    • b loose under p. Then it is loose under p + 1, and (iv) for πb U is the claim.
 
-   • b pinned under p and under p + 1. Here fp (U ) = p − 1 − t. If b is pure under p it is pure
+                                                 101
+   • b pinned under p and under p + 1. Here fp (U ) = p − 1 − t. If b is pure under p it is pure
      under p + 1, by the argument for the second case under b ∈ supp U in (ii), with z = 0, and
                           ′
      φp+1 (U ) = b + 2 p−d − 1 ≥ b + 2 p−t − 1 = φp (U ) + 2 p−1−t . If it is not pure under p, then
@@ -5600,11 +5611,10 @@ and (iv) below m, d′ ≤ t and φ′ ≥ φ′′ + 2 p−1−t .
    • b pinned under p and loose under p + 1. Then φ′′ < b − 1 ≤ φ′ and frp+1 (U ) = frp+1 (U ◦ +
      ⟨πb (w)⟩) for w ∈ U \ U ◦ . If b is pure under p, then by (§) and (ii) the space U ◦ + ⟨πb (w)⟩
      is U ◦ + ⟨ρ⟩ with supp ρ ⊆ Rp (U ◦ ), so by (iii) and (iv) below m
-                                                       ′
+                                                      ′
                φp+1 (U ) = φp+1 (U ◦ ) ≥ φ′ + 2 p−d ≥ b − 1 + 2 p−t = φp (U ) + 2 p−1−t .
 
-                                                 101
-      If b is not pure under p, then φp (U ) = φ′′ and, by (ii) below m, φp+1 (U ◦ + ⟨πb (w)⟩) ≥
+      If b is not pure under p, then φp (U ) = φ′′ and, by (ii) below m, φp+1 (U ◦ + ⟨πb (w)⟩) ≥
       φ′ ≥ φ′′ + 2 p−1−t .
 
 
@@ -5643,7 +5653,11 @@ If pinned, both frozen parts are P ′ + ⟨πR′ (w)⟩. If loose, they are th
 again a is loose in both or pinned in both. If pinned, the frozen parts are P ′ + ⟨πR′ (u)⟩ and
 P ′ + ⟨πR′ (u + ek )⟩ with R′ = Rp−1 (W ), and k ∈ R′ by Lemma 25.19, so they are equal. If loose,
 they are those of W + ⟨πa (u)⟩ and W + ⟨πa (u) + ek ⟩, equal by induction.
-The last sentence follows because a query at k leaves the board as it is or passes from some
+
+
+
+                                                102
+The last sentence follows because a query at k leaves the board as it is or passes from some
 W + ⟨u⟩ to W + ⟨u + ek ⟩ with ek−1 ∈ W when k ≥ 2, as noted after Definition 25.13.
 
 With S registers and no mark this gives the first part of Theorem 25.14 a second time, by another
@@ -5654,15 +5668,15 @@ Lemma 25.21 (Playing a board down). [shown] Call a sequence of queries free, and
 stays within (p, N ) if every space along it has dimension at most p and no square above N . Let
 dim X ≤ p and Q = frp (X).
 
-
-
-                                                102
-  (i) If V → V ′ is a query at k and y is any vector, then V + ⟨y⟩ → V ′ + ⟨y⟩ is a query at k or
+  (i) If V → V ′ is a query at k and y is any vector, then V + ⟨y⟩ → V ′ + ⟨y⟩ is a query at k or
       an equality.
+
  (ii) For every k in Rp (X) with 2 ≤ k ≤ n + 1 a free sequence within (p, max(top Q, k − 1))
       leads from Q to a space that contains ek−1 . If 1 ≤ φp (X) ≤ n, one leads from Q to a space
       that contains eφp (X) .
+
 (iii) A free sequence within (p, top X) leads from X to Q.
+
  (iv) frp+1 (X) = frp+1 (Q).
 
 Proof. (i) V + ⟨y⟩ + ⟨ek ⟩ = V ′ + ⟨y⟩ + ⟨ek ⟩, and ek−1 lies in both spaces when k ≥ 2.
@@ -5694,19 +5708,19 @@ frp (πa X) = Q.
 (iv) The sequence of (iii) stays within dimension p + 1, so Lemma 25.20 applies with the budget
 p + 1 at each of its queries.
 
-Proposition 25.22 (The frozen part is a normal form). [shown] Let V and V ′ be boards of the
+                                                103
+Proposition 25.22 (The frozen part is a normal form). [shown] Let V and V ′ be boards of the
 mixing game with S registers.
 
   (i) A play without marks leads from V to V ′ exactly when frS (V ) = frS (V ′ ). In particular V
       is reached from the zero board without a mark exactly when frS (V ) = 0.
+
  (ii) No answer whole on a board that a play without marks reaches from V is larger than φS (V ),
       and if 1 ≤ φS (V ) ≤ n some such board holds φS (V ) whole.
 
 Proof. A query is undone by a query. By Lemma 25.20 a play without marks keeps frS , and by
 Lemma 25.21(iii) each board is joined to its frozen part by such a play. That is (i). For (ii), the
-
-                                                103
-reach is the same on every board so reached and no whole answer is past it, by Lemma 25.19;
+reach is the same on every board so reached and no whole answer is past it, by Lemma 25.19;
 and Lemma 25.21(ii) and (iii) reach a board on which φS (V ) is whole.
 
 Definition 25.23 (Blank and anchored boards). [chosen] Fix S ≥ 2 and write u = 2S−2 . A
@@ -5742,11 +5756,14 @@ pinned in it, and X0 = Hc◦ has frS−1 (X0 ) = L, where L = {v ∈ frS (H) : v
 By Lemma 25.21(iv), frS (X0 ) = frS (L) = 0. Let w ∈ Hc \ X0 and R′ = RS−1 (X0 ). Since
 ec ∈ frS (H) = L + ⟨πR′ (w)⟩ and L = πR′ (X0 ),
 
-                         w + ec = x + ρ        with x ∈ X0 and supp ρ ⊆ R′ .                           (¶)
+                       w + ec = x + ρ      with x ∈ X0 and supp ρ ⊆ R′ .                       (¶)
 
 Put X1 = πc (Hc ) = X0 + ⟨w + ec ⟩ = X0 + ⟨ρ⟩. By Lemma 25.18(iii), frS (X1 ) = frS (X0 ) = 0. So
 X1 is blank, and its squares are at most 4u.
-The part of V below c. Let Z = π≥c V . Since c − 1 ≥ top P , Lemma 25.18(v) gives frS (Z) =
+
+
+                                               104
+The part of V below c. Let Z = π≥c V . Since c − 1 ≥ top P , Lemma 25.18(v) gives frS (Z) =
 P . Also Z ⊇ π≥c H = X1 , and dim Z ≤ dim X1 + 1 because H is a hyperplane of V . By
 Lemma 25.18(v) for Z, the space π>a Z has top a and G = (π>a Z)◦ has frS−1 (G) = P<a . The
 squares of X1 are below a, so X1 = π>a (X1 ) ⊆ G; and dim G = dim π>a Z − 1 ≤ dim X1 . So
@@ -5757,10 +5774,7 @@ pin, frS (V ) = ⟨ea ⟩. Then c ≤ a + u.
 
 Proof. Here RS (V ) = {1, . . . , 2u} ∪ {a + 1, . . . , a + 2u}, so by Lemma 25.18(i) every square of V
 is at most 2u, or is a, or lies in {a + 1, . . . , a + 2u}. Since c > a is a square of V , a ≥ c − 2u > 3u.
-
-
-                                                   104
-Keep Hc , X0 , w, x, ρ and R′ from the proof of Lemma 25.25. The squares of X0 are squares of
+Keep Hc , X0 , w, x, ρ and R′ from the proof of Lemma 25.25. The squares of X0 are squares of
 V below c, so each is at most 2u or at least a > 3u. Since X0 is blank, Lemma 25.24 leaves only
 the first: supp X0 ⊆ {1, . . . , 2u}. A space with no square above 2u has reach at most 3u − 1
 under any budget up to S − 1, as in the proof of Lemma 25.24. So φS−1 (X0 ) and φS−2 (X0 ) are
@@ -5781,11 +5795,9 @@ c − 1 ≤ φS−1 (Y ) = a + 2 S−2−dim Q − 1 ≤ a + u − 1.
 Theorem 25.27 (The wall of the mixing game). [shown] Let S ≥ 2, and let h(S, M ) be the
 largest answer whole on a board reached by a play of the mixing game with S registers and at
 most M marks, with n as large as needed. Then h(S, 0) = 2S − 1 and
-
-                        h(S, M ) = 2S − 1 + (M + 1) 2S−2          (M ≥ 1).
-
+                         h(S, M ) = 2S − 1 + (M + 1) 2S−2             (M ≥ 1).
 Hence a play that holds an answer N > 2S −1 whole has at least max 1, ⌈(N −2S +1)/2S−2 ⌉−1
-                                                                                                   
+                                                                                                         
 
 marks, and some play has exactly that many. The same minimum holds for named registers
 with formal answer labels, with or without whole-row addition: queries use the input for e1 or a
@@ -5804,8 +5816,8 @@ with m = mt .
 
  (a) φS (Vt ) ≤ Bm .
 
- (b) If m ≥ 1 and Vt is anchored at c, then c ≤ (m + 3)u.
-
+                                                   105
+ (b) If m ≥ 1 and Vt is anchored at c, then c ≤ (m + 3)u.
   (c) No square of Vt exceeds Bm + 1. If m = 0 then frS (Vt ) = 0, and if m ≥ 1 no square of
       frS (Vt ) exceeds Bm−1 + 1.
 
@@ -5814,9 +5826,7 @@ Let Vt → Vt+1 be a query. By Lemma 25.20 the frozen part, the reach and the fr
 not change, so (a), (b) and the second half of (c) pass to Vt+1 . By Lemma 25.18(i) a square of
 Vt+1 is a square of the frozen part or a free square; the first is at most Bm + 1 by (c), and the
 second is at most φS (Vt+1 ) + 1 ≤ Bm + 1 by (a).
-
-                                                105
-Let Vt → Vt+1 be a mark, and write V = Vt , K = Vt+1 , m = mt and Q = frS (K), so that
+Let Vt → Vt+1 be a mark, and write V = Vt , K = Vt+1 , m = mt and Q = frS (K), so that
 mt+1 = m + 1. The squares of Q are squares of K, and those are squares of V , so none exceeds
 Bm + 1: that is (c).
 For (b), let K be anchored at c; it is to be shown that c ≤ (m+4)u. If m = 0 then c ≤ B0 +1 = 4u.
@@ -5857,7 +5867,9 @@ place it proves, by induction on top Z, that frq (Z) = frq πRp (U ) Z whenever 
 and dim Z − dim U ≤ q − p, which with U = Z and q = p + 1 is Lemma 25.21(iv). It proves
 Proposition 25.12 as well, with the ladder of Theorem 25.7 played on registers, for the machine
 with no move that adds one register into another: for every S ≥ 2 and every M a sequence of its
-moves with M erasures ends with hN alone in a register for N = h(S, M ). Every such sequence
+
+                                                106
+moves with M erasures ends with hN alone in a register for N = h(S, M ). Every such sequence
 is a play, so the game reaches h(S, M ) too. And it proves the count of marks: an answer N with
 BM −1 < N ≤ BM and M ≥ 1 is held alone by that machine with exactly M erasures, and by
 neither machine with fewer; and the same of plays of the game and their marks. For the machine
@@ -5867,16 +5879,13 @@ of Proposition 25.16; for the game it derives that ceiling when S ≥ 2. What a 
 pennies is Theorem 25.7, proved in Coq in monograph/checks/ch22_toll.v; setting the two
 counts side by side is arithmetic that neither file states. monograph/checks/ch22_mixexact.py
 computes the walk and checks Lemmas 25.18 to 25.26 on every space of small size and on spaces
-
-
-                                                106
-drawn at random for up to six registers, and checks (a), (b) and (c) on every board the mixing
+drawn at random for up to six registers, and checks (a), (b) and (c) on every board the mixing
 game reaches with two registers and up to five marks and with three registers and up to three.
 monograph/checks/ch22_mixexact_search.cpp does the same on every board reached with
 three registers and up to four marks, and on larger samples.
 Remark 25.29 (What is proved with marks). The proof of Theorem 25.14 uses that nothing is
-erased at one point only: the moves (Π−1)
-                                         −1 run a stretch of the play backward. With a mark in
+erased at one point only: the moves (Π−  1)
+                                           −1 run a stretch of the play backward. With a mark in
 
 that stretch they cannot be run backward, and Proposition 25.12 shows the conclusion then
 fails: Nmax (2, 1) = 4 by Theorem 25.7, and Proposition 25.11 holds the fifth answer with two
@@ -5913,7 +5922,9 @@ S = 3, N = 7.
 
 Remember putting 7 down twice in the table replay? Let’s count every trip this time. Start
 with S empty rows; give them names so you can follow the same row all afternoon. One tick
-flips one bit in one row. For bit j > 1, a different row must hold the whole predecessor j − 1.
+
+                                               107
+flips one bit in one row. For bit j > 1, a different row must hold the whole predecessor j − 1.
 The input authorizes bit 1. No wipes this time, and put the whole-row button away. Stop as
 soon as any row holds just the bit you asked for.
 Watch one row go from a whole 3 to a whole 5. You might put 5 in before you take 3 out, or
@@ -5922,9 +5933,7 @@ changes in that row. Somebody else’s busy afternoon can’t turn off your 3. G
 to your first whole word needed at least one change.
 Suppose you want the whole 10. The first time bit 10 went into any row a different row had to
 show 9 alone. How did its 9 get there? When bit 9 first went in, some row had to show 8 alone.
-
-                                               107
-Follow that back to 1. By the time you hold up 10 you’ve had ten different whole answers on
+Follow that back to 1. By the time you hold up 10 you’ve had ten different whole answers on
 show. Put a tick on a slip beside each the first time anyone showed it whole, and write down
 which row did it. With four rows at most four answers can be the first on their row’s slip. Each
 of the other six or more follows a different whole answer on the same slip, at least two flips later
@@ -5965,18 +5974,16 @@ of length r, keep the right endpoint and lift the other r − 1 pennies from rig
 each lift put the freed penny one square beyond the current right end. Each lift still has its left
 neighbor, with the previous anchor or the input standing just before the block. Each placement
 has the rightmost penny to build from. The new block beyond the anchor has length r − 1. Stop
-when the block has just one penny. The successive blocks have added S, S − 1, . . . , 1 squares.
+
+                                                108
+when the block has just one penny. The successive blocks have added S, S − 1, . . . , 1 squares.
 Up to answer S there was one tick per arrival. Each further square took exactly two more ticks.
 So the floor is attained for every 1 ≤ k ≤ S(S + 1)/2, including stock one and answer one.
 With four rows that settles the first ten answers. With five it settles the first fifteen, ending
 at tick 25. What do the remaining reachable answers cost? Read vertically: each tick count
 belongs to the answer just above it.
 
-
-
-
-                                                108
-                   Four rows, answer    11   12   13   14   15
+                   Four rows, answer    11   12   13   14   15
                    Minimum ticks        20   24   28   32   38
                    Five rows, answer    16   17   18   19   20   21   22    23
                    Minimum ticks        29   33   37   41   45   49   53    57

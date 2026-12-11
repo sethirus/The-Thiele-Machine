@@ -2827,6 +2827,16 @@ reachable states; and (2) every record the system prices is copied and
 relied on by parties who did not make it.
 \end{thesis}
 
+\begin{remark}[Observed and revised]\label{spec:pointer-revised} \kind{thesis}
+On the registered Ethereum sample, read under a rule fixed before any later read was examined, (1) held
+in all sixteen parent and child pairs, and (2) failed: of 211 priced writes, 99 were loaded and branched on
+by another sender within 7,200 blocks and 112 were not. Revised after that result, (2) becomes: a price on
+making a record buys its keeping, not its use; a priced record need not be relied on, but more than half
+of the transactions that make priced records leave at least one relied on by a party who did not make it.
+The 211 writes are not evidence for the revision. A fresh sample of sixteen later blocks is registered
+for it.
+\end{remark}
+
 \argued{sec:worth-keeping}
 
 \begin{example}[A rival event that is copied and relied on]\label{spec:base-fee} \kind{shown}
