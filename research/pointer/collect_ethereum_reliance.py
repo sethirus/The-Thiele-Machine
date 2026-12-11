@@ -17,6 +17,7 @@ import argparse
 from collections import deque
 from concurrent.futures import ThreadPoolExecutor
 import gzip
+import zlib
 import hashlib
 import json
 from pathlib import Path
@@ -139,12 +140,19 @@ def sample(headers, tracer, kept):
     return picks, records
 
 
-def decide(group, tx, b, index, tracer, open_, kept):
-    """Trace one candidate transaction for records whose slots it touched."""
+def decide(group, tx, b, index, tracer, open_, kept, logged=None):
+    """Trace one candidate transaction for records whose slots it touched.
+
+    A resumed scan passes the responses an interrupted run already logged; those are reused as kept."""
     watch = {r["id"]: r["value"] for r in group}
-    run, raw = tracer.call("debug_traceTransaction",
-                           [tx, {"tracer": TAINT_TRACER.replace("WATCH", json.dumps(watch)), "timeout": "60s"}])
-    kept.write(json.dumps(dict(height=b, index=index, transaction=tx, watch=watch, response=json.loads(raw))) + "\n")
+    reply = (logged or {}).get((tx, json.dumps(watch, sort_keys=True)))
+    if reply is None:
+        _, raw = tracer.call("debug_traceTransaction",
+                             [tx, {"tracer": TAINT_TRACER.replace("WATCH", json.dumps(watch)), "timeout": "60s"}])
+        reply = json.loads(raw)
+    raw = json.dumps(reply).encode()
+    run = reply["result"]
+    kept.write(json.dumps(dict(height=b, index=index, transaction=tx, watch=watch, response=reply)) + "\n")
     for r in group:
         branched = r["id"] in run["branches"]
         r["candidates"].append(dict(height=b, index=index, transaction=tx, sender=run["from"].lower(),
@@ -155,12 +163,37 @@ def decide(group, tx, b, index, tracer, open_, kept):
             open_.pop(r["id"] + "@" + r["transaction"], None)
 
 
-def scan(records, tracer, blocks_log, decisions_log, workers):
+def read_log(path):
+    """Read a gzip JSON-lines log, keeping every complete line of a log cut off mid-write."""
+    out = []
+    try:
+        with gzip.open(path, "rt") as f:
+            for line in f:
+                try:
+                    out.append(json.loads(line))
+                except ValueError:
+                    break
+    except (EOFError, OSError, zlib.error):
+        pass
+    return out
+
+
+def scan(records, tracer, blocks_log, decisions_log, workers, resume=False):
     open_ = {r["id"] + "@" + r["transaction"]: r for r in records}
     for r in records:
         r.update(verdict=None, candidates=[])
     end = max(r["height"] for r in records) + WINDOW
-    gaps = []
+    gaps, replay, logged = [], {}, {}
+    if resume:
+        # An interrupted run's complete block lines are replayed from its candidate lists, and its
+        # decision responses reused; only what it did not log is fetched again.
+        for line in read_log(blocks_log):
+            if "error" not in line:
+                replay[line["height"]] = line
+        for d in read_log(decisions_log):
+            logged[(d["transaction"], json.dumps(d["watch"], sort_keys=True))] = d["response"]
+        print(f"resuming: {len(replay)} block lines and {len(logged)} decisions logged", flush=True)
+    first_live = max(replay) + 1 if replay else FIRST
 
     def fetch(b):
         try:
@@ -175,34 +208,50 @@ def scan(records, tracer, blocks_log, decisions_log, workers):
             return b, None, None, str(exc)
 
     def blocks(pool):
+        for b in range(FIRST, first_live):
+            yield (b, None, None, None) if b in replay else fetch(b)
         ahead = deque()
-        for b in range(FIRST, end + 1):
+        for b in range(first_live, end + 1):
             ahead.append(pool.submit(fetch, b))
             if len(ahead) >= 4 * workers:
                 yield ahead.popleft().result()
         while ahead:
             yield ahead.popleft().result()
 
-    with ThreadPoolExecutor(workers) as pool, gzip.open(blocks_log, "wt") as log, \
-            gzip.open(decisions_log, "wt") as kept:
-        for b, res, digest, err in blocks(pool):
-            if not open_:
-                break
-            if err is not None:
-                gaps.append(dict(height=b, error=err))
-                log.write(json.dumps(dict(height=b, error=err)) + "\n")
-            else:
+    with ThreadPoolExecutor(workers) as pool:
+        stream = blocks(pool)
+        old_blocks, old_decisions = (blocks_log.with_suffix(".partial"), decisions_log.with_suffix(".partial"))
+        if resume:
+            blocks_log.rename(old_blocks)
+            decisions_log.rename(old_decisions)
+        with gzip.open(blocks_log, "wt") as log, gzip.open(decisions_log, "wt") as kept:
+            for b, res, digest, err in stream:
+                if not open_:
+                    break
                 live = [r for r in open_.values() if r["height"] <= b <= r["height"] + WINDOW]
                 touched = []
-                for index, entry in enumerate(res):
-                    state = entry.get("result") or {}
-                    slots = {(a.lower(), k.lower()) for a, acct in state.items() for k in (acct.get("storage") or {})}
-                    hits = [r for r in live if (r["contract"], r["slot"]) in slots
-                            and (b > r["height"] or index > r["index"])]
-                    if hits:
-                        touched.append((index, entry["txHash"], hits))
-                log.write(json.dumps(dict(height=b, transactions=len(res), sha256=digest,
-                                          candidates=[[i, h, [r["id"] for r in rs]] for i, h, rs in touched])) + "\n")
+                if b in replay:
+                    line = replay[b]
+                    for index, tx, ids in line["candidates"]:
+                        hits = [r for r in live if r["id"] in ids and (b > r["height"] or index > r["index"])]
+                        if hits:
+                            touched.append((index, tx, hits))
+                    log.write(json.dumps(line) + "\n")
+                elif err is not None:
+                    gaps.append(dict(height=b, error=err))
+                    log.write(json.dumps(dict(height=b, error=err)) + "\n")
+                else:
+                    for index, entry in enumerate(res):
+                        state = entry.get("result") or {}
+                        slots = {(a.lower(), k.lower()) for a, acct in state.items()
+                                 for k in (acct.get("storage") or {})}
+                        hits = [r for r in live if (r["contract"], r["slot"]) in slots
+                                and (b > r["height"] or index > r["index"])]
+                        if hits:
+                            touched.append((index, entry["txHash"], hits))
+                    log.write(json.dumps(dict(height=b, transactions=len(res), sha256=digest,
+                                              candidates=[[i, h, [r["id"] for r in rs]] for i, h, rs in touched]))
+                              + "\n")
                 for index, tx, hits in touched:
                     groups = []
                     for r in hits:
@@ -215,15 +264,21 @@ def scan(records, tracer, blocks_log, decisions_log, workers):
                             group.append(r)
                     for group in groups:
                         try:
-                            decide(group, tx, b, index, tracer, open_, kept)
+                            decide(group, tx, b, index, tracer, open_, kept, logged)
                         except RuntimeError as exc:
                             gaps.append(dict(height=b, transaction=tx, error=str(exc)))
-            for key in [k for k, r in open_.items() if b >= r["height"] + WINDOW]:
-                r = open_.pop(key)
-                r["gaps"] = [g["height"] for g in gaps if r["height"] <= g["height"] <= r["height"] + WINDOW]
-                r["verdict"] = "inconclusive" if r["gaps"] else "fail"
-            if b % 200 == 0:
-                print(f"block {b}: {len(open_)} records open, {len(gaps)} gaps", flush=True)
+                for key in [k for k, r in open_.items() if b >= r["height"] + WINDOW]:
+                    r = open_.pop(key)
+                    r["gaps"] = [g["height"] for g in gaps if r["height"] <= g["height"] <= r["height"] + WINDOW]
+                    r["verdict"] = "inconclusive" if r["gaps"] else "fail"
+                if b >= first_live:
+                    log.flush()
+                    kept.flush()
+                if b % 200 == 0:
+                    print(f"block {b}: {len(open_)} records open, {len(gaps)} gaps", flush=True)
+        if resume:
+            old_blocks.unlink()
+            old_decisions.unlink()
     for r in records:
         if r["verdict"] is None:
             r["gaps"] = [g["height"] for g in gaps if r["height"] <= g["height"] <= r["height"] + WINDOW]
@@ -295,6 +350,7 @@ def main():
     ap.add_argument("--workers", type=int, default=4)
     ap.add_argument("--out", type=Path, required=True)
     ap.add_argument("--sample-only", action="store_true", help="stop after choosing the sample")
+    ap.add_argument("--resume", action="store_true", help="continue an interrupted scan from its logs")
     ap.add_argument("--retry-gaps", action="store_true", help="retry the blocks a finished scan could not trace")
     args = ap.parse_args()
     headers, tracer = Endpoint(args.headers), Endpoint(args.traces)
@@ -312,7 +368,7 @@ def main():
         print(json.dumps(picks, indent=1))
         return
     gaps = scan(records, tracer, args.out / "ethereum_reliance_blocks.jsonl.gz",
-                args.out / "ethereum_reliance_decisions.jsonl.gz", args.workers)
+                args.out / "ethereum_reliance_decisions.jsonl.gz", args.workers, args.resume)
     result = score(records)
     (args.out / "ethereum_reliance.json").write_text(json.dumps(dict(
         rule="amendment-2.md", headers=args.headers, traces=args.traces, finalized_at_collection=finalized,
