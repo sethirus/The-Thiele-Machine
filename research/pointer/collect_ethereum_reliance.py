@@ -231,6 +231,63 @@ def scan(records, tracer, blocks_log, decisions_log, workers):
     return gaps
 
 
+def retry_gaps(out, tracer):
+    """Retry blocks or candidates that failed during the scan, then rescore (amendment 2's repeated attempts)."""
+    path = out / "ethereum_reliance.json"
+    data = json.loads(path.read_text())
+    records, still = data["records"], []
+    with gzip.open(out / "ethereum_reliance_retries.jsonl.gz", "wt") as kept:
+        for gap in data["gaps"]:
+            b = gap["height"]
+            open_ = {r["id"] + "@" + r["transaction"]: r for r in records
+                     if r["verdict"] != "pass" and r["height"] <= b <= r["height"] + WINDOW}
+            if not open_:
+                continue
+            try:
+                res, raw = tracer.call("debug_traceBlockByNumber",
+                                       [hex(b), {"tracer": "prestateTracer", "tracerConfig": {"disableCode": True}}],
+                                       timeout=180, attempts=10)
+                if any("error" in e or e.get("result") is None for e in res):
+                    raise RuntimeError("transactions not traced")
+                kept.write(json.dumps(dict(height=b, transactions=len(res),
+                                           sha256=hashlib.sha256(raw).hexdigest())) + "\n")
+                for index, entry in enumerate(res):
+                    if "transaction" in gap and entry["txHash"] != gap["transaction"]:
+                        continue
+                    slots = {(a.lower(), k.lower()) for a, acct in entry["result"].items()
+                             for k in (acct.get("storage") or {})}
+                    hits = [r for r in open_.values() if r["verdict"] != "pass" and (r["contract"], r["slot"]) in slots
+                            and (b > r["height"] or index > r["index"])]
+                    groups = []
+                    for r in hits:
+                        group = next((g for g in groups if r["id"] not in {x["id"] for x in g}), None)
+                        (groups.append([r]) if group is None else group.append(r))
+                    for group in groups:
+                        decide(group, entry["txHash"], b, index, tracer, open_, kept)
+                gap["retried"] = "traced"
+            except RuntimeError as exc:
+                gap["retried"] = f"failed again: {exc}"
+                still.append(b)
+    for r in records:
+        if r["verdict"] != "pass":
+            r["gaps"] = [b for b in still if r["height"] <= b <= r["height"] + WINDOW]
+            r["verdict"] = "inconclusive" if r["gaps"] else "fail"
+    data["score"] = score(records)
+    path.write_text(json.dumps(data, indent=1) + "\n")
+    print(json.dumps(data["score"]))
+
+
+def score(records):
+    n = len(records)
+    k = sum(r["verdict"] == "pass" for r in records)
+    f = sum(r["verdict"] == "fail" for r in records)
+    u = n - k - f
+    return dict(N=n, k=k, f=f, u=u,
+                a="pass" if k == n else "fail" if f else "inconclusive",
+                b="pass" if 2 * k > n else "fail" if 2 * (k + u) <= n else "inconclusive",
+                c="pass" if k >= 1 else "fail" if f == n else "inconclusive")
+
+
 def main():
     ap = argparse.ArgumentParser(description=__doc__.splitlines()[0])
     ap.add_argument("--headers", default="https://ethereum-rpc.publicnode.com")
@@ -238,8 +295,12 @@ def main():
     ap.add_argument("--workers", type=int, default=4)
     ap.add_argument("--out", type=Path, required=True)
     ap.add_argument("--sample-only", action="store_true", help="stop after choosing the sample")
+    ap.add_argument("--retry-gaps", action="store_true", help="retry the blocks a finished scan could not trace")
     args = ap.parse_args()
     headers, tracer = Endpoint(args.headers), Endpoint(args.traces)
+    if args.retry_gaps:
+        retry_gaps(args.out, tracer)
+        return
     if int(headers.call("eth_chainId", [])[0], 16) != 1 or int(tracer.call("eth_chainId", [])[0], 16) != 1:
         raise SystemExit("both endpoints must serve Ethereum mainnet")
     finalized = int(headers.call("eth_getBlockByNumber", ["finalized", False])[0]["number"], 16)
@@ -252,18 +313,11 @@ def main():
         return
     gaps = scan(records, tracer, args.out / "ethereum_reliance_blocks.jsonl.gz",
                 args.out / "ethereum_reliance_decisions.jsonl.gz", args.workers)
-    k = sum(r["verdict"] == "pass" for r in records)
-    f = sum(r["verdict"] == "fail" for r in records)
-    u = len(records) - k - f
-    n = len(records)
-    score = dict(N=n, k=k, f=f, u=u,
-                 a="pass" if k == n else "fail" if f else "inconclusive",
-                 b="pass" if 2 * k > n else "fail" if 2 * (k + u) <= n else "inconclusive",
-                 c="pass" if k >= 1 else "fail" if f == n else "inconclusive")
+    result = score(records)
     (args.out / "ethereum_reliance.json").write_text(json.dumps(dict(
         rule="amendment-2.md", headers=args.headers, traces=args.traces, finalized_at_collection=finalized,
-        window=WINDOW, samples=picks, records=records, gaps=gaps, score=score), indent=1) + "\n")
-    print(json.dumps(score))
+        window=WINDOW, samples=picks, records=records, gaps=gaps, score=result), indent=1) + "\n")
+    print(json.dumps(result))
 
 
 if __name__ == "__main__":
