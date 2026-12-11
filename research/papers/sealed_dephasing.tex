@@ -13,7 +13,7 @@
 \begin{document}
 \maketitle
 \begin{abstract}
-A memory of $n$ noisy qubits is to return one half of a Bell pair after $T$ noise layers. Between layers it may apply arbitrary unital channels on those qubits. For independent phase flips of probability $p$, put $a=(1-2p)^2$. If the final Bell test passes with probability $F>1/2$, then $(1-a)T(1-h_2(F))\le a(n+1)$. We give a finite-dimensional resolvent proof of the one-site coherence contraction in the presence of a reference, tensorize the estimate by successive pinching, and bound the entropy gained at every layer by the requirements of the final test. This sharpens the cubic upper bound in the sealed dephasing model of Ben-Or, Gottesman and Hassidim. The result is a ceiling on storage time. A matching code is open.
+A memory of $n$ noisy qubits is to return one half of a Bell pair after $T$ noise layers. Between layers it may apply arbitrary unital channels on those qubits. For independent phase flips of probability $p$, put $a=(1-2p)^2$. If the final Bell test passes with probability $F>1/2$, then $(1-a)T(1-h_2(F))\le a(n+1)$. The one-site contraction, even with an arbitrary reference, follows by averaging two inverse matrices and comparing their eigenvalues through a scalar inequality. This gives an elementary route to the layer estimate also accessible by logarithmic Sobolev methods. Successive pinchings extend it to the full memory, and the final recovery test forces an entropy gain at every layer. This sharpens the cubic upper bound in the sealed dephasing model of Ben-Or, Gottesman and Hassidim. The result is a ceiling on storage time. A matching code is open.
 \end{abstract}
 
 \section{The experiment}
@@ -45,7 +45,7 @@ Use natural logarithms until the last division by $\ln 2$. The scalar identity
 \[
  x\ln x=\int_0^\infty\left(\frac{x}{1+r}-\frac{x}{x+r}\right)dr
 \]
-follows by integrating to a finite cutoff and taking the limit. It extends to $x=0$ by evaluating the integrand at $r>0$. Apply it to the eigenvalues of $\rho_s$ and $\sigma$. Both matrices have unit trace. Using $A(A+rI)^{-1}=I-r(A+rI)^{-1}$ yields
+follows by integrating to a finite cutoff and taking the limit. It extends to $x=0$ by evaluating the integrand at $r>0$. Apply it to the eigenvalues of $\rho_s$ and $\sigma$. At each finite cutoff $L$, the terms with denominator $1+r$ cancel because both traces are one. In $A(A+rI)^{-1}=I-r(A+rI)^{-1}$ the two identity terms have equal trace because the matrices act on the same space. Taking $L$ to infinity therefore gives
 \[
  S(\sigma)-S(\rho_s)=\frac{1}{\ln 2}\int_0^\infty r\Tr
  \left[(\rho_s+rI)^{-1}-(\sigma+rI)^{-1}\right]dr .
@@ -61,7 +61,7 @@ Inside the brackets the eigenvalue in the direction $y$ is
                \frac{s^2y^2}{1-s^2y^2}
                  \le s^2\frac{y^2}{1-y^2}.
 \]
-Thus the bracket is bounded in positive-semidefinite order by $s^2$ times the bracket at $1$. Congruence, trace, multiplication by $r>0$ and integration preserve this order. This finishes Lemma~\ref{one}. The comparison does not require simultaneous diagonalization of $X$ and $\sigma$.
+In particular the averaged bracket is positive semidefinite. Its trace after congruence by $A^{-1/2}$ equals the original trace difference, so the scalar integrand is nonnegative at every $r>0$, including for singular states at $s=\pm1$. The bracket is bounded in positive-semidefinite order by $s^2$ times the bracket at $1$. Congruence, trace, multiplication by $r>0$ and integration preserve this order. This finishes Lemma~\ref{one}. The comparison does not require simultaneous diagonalization of $X$ and $\sigma$.
 \end{proof}
 
 The constant is sharp as a uniform one-site contraction factor. In the dephasing basis take diagonals $1/2$ and off-diagonals $u/2$. The eigenvalues are $(1\pm u)/2$. Its coherence is $c(u)=1-h_2((1+u)/2)=u^2/(2\ln 2)+O(u^4)$. Its noisy coherence is $c((1-2p)u)$. Letting $u$ approach zero gives the ratio $(1-2p)^2$. Sharpness at this local step does not supply a memory code attaining the lifetime bound.
@@ -124,7 +124,7 @@ Score & entropy floor (bits/tick) & ceiling (whole ticks)\\\midrule
 \end{center}
 With $F$ tending to $1/2$, the test ceases to separate a working memory from a separable output. With $p$ tending to zero the entropy gain also vanishes. Correlated errors would invalidate the factorization used on the staircase. An outside register of measurement outcomes, repeated cooling or a supply of clean scratch would change the entropy budget. The safe reference is included in the entropy count and unavailable for control.
 
-Ben-Or, Gottesman and Hassidim give an $O(n^3)$ ceiling under dephasing and unitary inter-layer controls and sketch a storage strategy at scale $n/\log n$. The linear ceiling applies to those unitary controls, and more generally to the unital controls specified here. It leaves the achievable scaling unsettled. Complete gradient estimates and matrix-valued logarithmic Sobolev inequalities also give the one-layer decay in this setting. The argument above derives that estimate directly and connects it to a final recovery test. The broader question, and the corresponding finite-room counting experiments in other models, are developed in \cite{thiele}.
+Ben-Or, Gottesman and Hassidim give an $O(n^3)$ ceiling under dephasing and unitary inter-layer controls and sketch a storage strategy at scale $n/\log n$. The linear ceiling applies to those unitary controls, and more generally to the unital controls specified here. It leaves the achievable scaling unsettled. Complete gradient estimates \cite{wz} and matrix-valued logarithmic Sobolev inequalities \cite{gjl} also give the one-layer decay in this setting. The argument above derives that estimate directly and connects it to a final recovery test. The broader question, and the corresponding finite-room counting experiments in other models, are developed in \cite{thiele}.
 
 \begin{thebibliography}{9}
 \bibitem{thiele} D. Thiele, \emph{The Thiele Machine}, Chapter 21 and Appendix H, \href{https://github.com/sethirus/The-Thiele-Machine/tree/7d6e9ad1189350dcf5adfb630e9df5665854ff83}{working edition and verification materials}.
