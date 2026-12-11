@@ -8,7 +8,7 @@ Install the native tools used by the gate: Python 3, GNU make, Coq 8.18 with the
 
 ## Rebuild the four publication PDFs
 
-From the repository root run `bash monograph/build_monograph.sh` with pdfLaTeX and Poppler installed. It builds the monograph first so the specification can use its cross-references, then builds both specialist papers from their own directory so their relative inputs resolve. The corresponding PDF sits beside each TeX source. The two long documents also get layout-preserving plain-text copies. GitHub Actions runs the same command and collects all four PDFs.
+From the repository root run `bash monograph/build_monograph.sh` with pdfLaTeX and Poppler installed. The script builds in a fresh directory. It compiles the monograph first so the specification reads labels from the same edition. Once all four volumes pass the reference, margin and PDF metadata checks, it copies each PDF beside its TeX source and refreshes the two layout-preserving text editions. Successful GitHub Actions builds provide the same six files as a download.
 
 ## Book checks
 

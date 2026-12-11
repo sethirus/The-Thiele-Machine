@@ -359,9 +359,7 @@ jobs:
           echo "::add-matcher::.github/ci-errors.json"
           python -m pytest tests/ -q --tb=short --strict-backends
 
-  # The book and the mathematical specification must build. This compiles
-  # them from source; the committed PDF/plaintext copies are refreshed by the
-  # regen workflow.
+  # Build all four publications from source before exposing the downloadable copies.
   book-build:
     name: Book build (monograph + math spec)
     runs-on: ubuntu-24.04
@@ -377,8 +375,7 @@ jobs:
       - name: Build the book, specification and specialist papers
         run: bash monograph/build_monograph.sh
 
-      - name: Upload built PDFs
-        if: always()
+      - name: Upload the four publications and both text editions
         uses: actions/upload-artifact@v4
         with:
           name: book-build
@@ -389,7 +386,7 @@ jobs:
             monograph/math_spec_plaintext.txt
             research/papers/sealed_dephasing.pdf
             research/papers/room_time_erasure.pdf
-          if-no-files-found: ignore
+          if-no-files-found: error
           retention-days: 7
 
   book-lean:
