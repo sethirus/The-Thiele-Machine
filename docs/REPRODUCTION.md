@@ -10,6 +10,8 @@ Install the native tools used by the gate: Python 3, GNU make, Coq 8.18 with the
 
 From the repository root run `bash monograph/build_monograph.sh` with pdfLaTeX and Poppler installed. The script builds in a fresh directory. It compiles the monograph first so the specification reads labels from the same edition. Once all four volumes pass the reference, margin and PDF metadata checks, it copies each PDF beside its TeX source and refreshes the two layout-preserving text editions. Successful GitHub Actions builds provide the same six files as a download.
 
+Then run `python3 scripts/check_published_copies.py`. It reads the committed copies from Git and compares each page with the fresh build, so a PDF or text edition left behind its source fails. Spacing differences between TeX Live releases do not. It also checks that each PDF names its author and that its opening pages name the source version. CI runs the same check after every publication build.
+
 ## Book checks
 
 The manuscript and math spec have separate checks in `monograph/checks`.

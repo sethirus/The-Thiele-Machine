@@ -135,6 +135,7 @@ def test_missing_receipt_is_rejected(tmp_path: Path) -> None:
     assert "missing receipt" in result.stderr
 
 
+@pytest.mark.coq
 def test_real_receipt_is_coherent() -> None:
     """The committed receipt must be a coherent snapshot of the committed probe."""
     result = subprocess.run(

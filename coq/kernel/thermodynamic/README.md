@@ -16,7 +16,7 @@ detailed balance whose work comes to `kT ln 2`.
 The protocol is a physical model with its own parameters. No state map
 between it and any machine is claimed, and no machine ledger fixes its units.
 Calibrating a ledger in joules needs thermal and device premises; the
-top-level README's [assumptions](../../../README.md#what-the-book-shows) state the same.
+top-level README's [assumptions](../../../README.md#the-results-one-at-a-time) state the same.
 
 ## Imports
 

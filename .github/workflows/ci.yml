@@ -375,6 +375,12 @@ jobs:
       - name: Build the book, specification and specialist papers
         run: bash monograph/build_monograph.sh
 
+      - name: Check the committed publications against the fresh build
+        # The build above overwrote the working copies; the committed ones
+        # are read from Git. A PDF or text edition left behind its source,
+        # or missing its author or source version, fails here.
+        run: python3 scripts/check_published_copies.py
+
       - name: Upload the four publications and both text editions
         uses: actions/upload-artifact@v4
         with:

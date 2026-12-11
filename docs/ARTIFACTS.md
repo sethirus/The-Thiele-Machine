@@ -15,7 +15,7 @@ The following records are generated from the checked source and are retained bec
 | `artifacts/PROOF_FOUNDATION_AUDIT.md` | `scripts/generate_proof_dependency_dag.py` | Proof-foundation audit written beside the dependency graph |
 | `artifacts/proof_gate/` (local/CI output, untracked) | `scripts/proof_gate_reproducible.sh` | Reproducible proof-gate metadata |
 | `artifacts/vacuity_audit.json` | `make vacuity-audit` | Kernel-conversion vacuity verdicts for the targets in `scripts/vacuity_targets.json` |
-| `monograph/*.pdf`, generated plaintext and `research/papers/*.pdf` | `monograph/build_monograph.sh` | Publication outputs and text review |
+| `monograph/*.pdf`, generated plaintext and `research/papers/*.pdf` | `monograph/build_monograph.sh`, checked by `scripts/check_published_copies.py` | Publication outputs and text review |
 
 The exact command and current source inputs for each surface belong in the generating script or its workflow step. A generated file must not be edited by hand; regenerate it and review the resulting diff. The receipts, the dependency graph and the proof-gate records are regenerated on Linux, where CI builds the proofs.
 

@@ -12,6 +12,8 @@ import re
 import sys
 from pathlib import Path
 
+import pytest
+
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT))
 from scripts.assumption_receipt_fingerprint import _strip_coq_comments  # noqa: E402
@@ -61,6 +63,7 @@ def test_definitions_keep_their_shape():
         assert " ".join(shape.split()) in code, shape[:60]
 
 
+@pytest.mark.coq
 def test_result_file_is_built_with_the_project():
     assert RESULT.exists(), "KnowledgeNarrowingMinimal.v does not exist"
     project = (ROOT / "coq" / "_CoqProject").read_text().splitlines()
