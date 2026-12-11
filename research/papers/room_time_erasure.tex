@@ -530,6 +530,9 @@ The first three moves of that last list tell the rest of the story. Place 3 on i
 Now use that root as the foot of a taller tree. For $67\le h\le133$ clean each left sibling along the right edge down to height six. Each side branch costs one mark, including the height-six sibling beside the foot (it has nine slots for that cleanup). The $h-6$ branches and the foot together spend $(h-6)+3=h-3$ marks. Holding their $h-6+1$ roots in $h+2$ slots leaves seven pennies. Their free reach of 127 covers the $h-6$ squares above the foot, even at height 133. That supplies the play promised by the last row of the table.
 
 
+\section*{AI use disclosure}
+Large language models were used under the author's direction to draft and revise the text, write the checking programs and produce the Coq proofs. The author chose the questions and the arguments, read and revised every statement, and rejected what did not hold. The scripts and Coq files named above check the finite claims and can be rerun without relying on any model's output.
+
 \begin{thebibliography}{9}
 \bibitem{thiele} D. Thiele, \emph{The Thiele Machine}, Chapters 16 and 22, Appendix I and mathematical specification. \href{https://github.com/sethirus/The-Thiele-Machine/tree/7d6e9ad1189350dcf5adfb630e9df5665854ff83}{Manuscript, proofs and finite certificates}.
 \bibitem{yoko} T. Yokoyama, \emph{Erasure-budgeted clean reversible pebbling}, November 2026. \href{https://github.com/yokoyama-lab/reversible-pebbling/tree/6ee99d6b692ebb57702f49697058593b6686d2d9/ErasurePebbling}{Theorem A and Compression.conjB2}.

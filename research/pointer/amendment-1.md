@@ -16,10 +16,14 @@ The scope is the object, its edition and the readers. It is not narrowed to one 
 
 The established record is still found from the system's checking and writing rules alone, as Chapter 19 requires. If those rules produce one mark combining several checks, such as a gate requiring all of them, that mark is the established record. Choosing a combination because the readers turn out to rely on it is not allowed.
 
-## Amendment B: the second prediction is scored in two readings
+## Amendment B: the second prediction is scored in three readings
 
-**2a, unchanged.** Every record the system prices passes the reliance test. One priced record that fails, under complete recipient and action coverage, refutes 2a.
+For each record-making instruction the system prices, count its sampled records. Let N be their number, k the number that pass the reliance test, f the number that fail it under complete recipient and action coverage, and u the number left inconclusive, so that k + f + u = N. Report all four numbers with every verdict.
 
-**2b, added.** Every record-making instruction the system prices makes records that pass the reliance test in ordinary use. The model prices instructions, not single invocations, so this reading matches the model. In the registered sample, 2b passes for an instruction when at least one record it made passes the test. It fails when, under complete coverage, no sampled record it made passes. Otherwise it is inconclusive.
+**2a, unchanged: every priced record.** 2a passes when k = N. One failure (f ≥ 1) refutes it. Otherwise it is inconclusive.
 
-2b is weaker than 2a. An unused priced write refutes 2a and leaves 2b standing. Both are scored on the same sample, the same reliance test and the same coverage rule as the protocol, and both verdicts are reported.
+**2b, added: in normal use.** The model prices instructions, not single invocations, so this reading matches it: the records a priced instruction makes are, in normal use, relied on by parties who did not make them. 2b passes when k > N/2. It fails when k + u ≤ N/2, since then a majority is out of reach even if every inconclusive record passed. Otherwise it is inconclusive.
+
+**2c, added: the instruction carries reliance at all.** 2c passes when k ≥ 1 and fails when f = N. It is a check that the instruction carries reliance at all, not evidence for the thesis. With N = 16 records of which only one in ten is relied on, at least one passes with probability 1 − 0.9¹⁶, about 81 percent. With 500 records of which only one in a hundred is relied on, the probability is about 99 percent.
+
+The three readings differ in strength. 2a is lost to a single unused write: with 500 records each relied on with probability 0.99, all pass with probability about 0.66 percent. 2b can be won or lost on the registered sample. 2c can rarely be lost. The registered Ethereum sample takes the successful SSTORE instructions in the first successful contract transaction of each parent block, so its fractions describe that sample, not every write on the chain.

@@ -16,7 +16,9 @@
         The contents give the book’s chapter number beside each title. Theorem numbers belong
     to this volume. A tag beside a statement tells you whether the author chose a rule, assumed
     something about the world, cited a source or proved the result. The book’s claim ledger is
-    on page 408 of the manuscript.
+    on page 408 of the manuscript. Large language models drafted the statements, proofs and
+    companion checks under the author’s direction. The author read and revised every statement
+    and stands behind each one.
 
 
 
@@ -31,7 +33,7 @@ Contents
 
 3 The definition                                                                                  11
 
-4 Any machine that steps (book chapter 1)                                                         13
+4 Any machine that steps (book chapter 1)                                                         14
 
 5 Running out of room (book chapter 2)                                                            16
   5.1 What it costs to remember the first b . . . . . . . . . . . . . . . . . . . . . . . . . 18
@@ -42,11 +44,11 @@ Contents
 
 8 More settled (book chapter 5)                                                                   24
 
-9 Looking isn’t keeping (book chapter 6)                                                          27
-
 
                                                 1
-10 Looking through a window (book chapter 7)                                                    29
+9 Looking isn’t keeping (book chapter 6)                                                        27
+
+10 Looking through a window (book chapter 7)                                                    29
   10.1 Making the clerk’s price list . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 31
 
 11 Established (book chapter 8)                                                                 32
@@ -86,12 +88,11 @@ Contents
   25.1 Which pennies tell you the whole word? . . . . . . . . . . . . . . . . . . . . . . . 95
   25.2 How soon can a register show the answer? . . . . . . . . . . . . . . . . . . . . . . 107
   25.3 What four registers can do after answer ten . . . . . . . . . . . . . . . . . . . . . 109
-  25.4 Five registers reach answer 29 before five pennies . . . . . . . . . . . . . . . . . . 110
-
 
 
                                                 2
-    25.5 Reaching the root with the last penny . . . . . . . . . . . . . . . . . . . . . . . . 127
+    25.4 Five registers reach answer 29 before five pennies . . . . . . . . . . . . . . . . . . 110
+    25.5 Reaching the root with the last penny . . . . . . . . . . . . . . . . . . . . . . . . 127
     25.6 Turn the tree around . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 136
     25.7 Exact times for the height-five tree . . . . . . . . . . . . . . . . . . . . . . . . . . 138
     25.8 What has to stay down to run at full speed? . . . . . . . . . . . . . . . . . . . . . 141
@@ -107,9 +108,11 @@ Contents
 Put a coin on a sheet marked NO and YES. Those are the two places it can be. Give yourself
 one instruction, press. Press takes NO to YES. Press it at YES and the coin stays there.
 
+
               Where is the coin?     Where does press leave it?     What did it cost?
               NO                                 YES                         1
               YES                                YES                         1
+
 
 Read down the middle column. Both rows leave the coin at YES. If you only see where it ended,
 which row did you use? That’s a merge. Now press twice from NO. The coin went up once. The
@@ -137,11 +140,13 @@ Paying and looking. A list c : I → N gives each instruction a price. Add the p
 instructions you took to get the bill. A price allowed to depend on the starting state too is
 written c : S × I → N. A window π : S → B gives you a picture b. All states giving that picture
 form its pile, π −1 (b).
-We count from zero, N = {0, 1, 2, . . .}. For a finite set X, |X| counts its elements. log2 is the
-logarithm to base two and ln the natural logarithm.
 
                                                   3
-2    The point
+We count from zero, N = {0, 1, 2, . . .}. For a finite set X, |X| counts its elements. log2 is the
+logarithm to base two and ln the natural logarithm.
+
+
+2    The point
 
 Put a dot on the page. Its address tells you where to look. It doesn’t tell you whether the edge
 at that address is open, shut as the point, or shut the other way. We need three signs for those
@@ -149,11 +154,13 @@ three answers.
 Throughout this section W = {◦, +, −}: ◦ is the open edge, + is shut as the point, and −
 is shut as not the point. The shut-or-not reading is r : W → {no, yes} with r(◦) = no and
 r(+) = r(−) = yes.
+
 Definition 2.1 (A place, and a point told by its place and its edge). [chosen] A place in n
 dimensions is a list of n numbers, an element of Nn ; two places are the same place when their
 numbers are the same. A part needs a place of its own. A point is told by its place and its
 edge’s answer: a pair (p, a) ∈ N0 × {⊥, yes, no}, where ⊥ is no answer yet. The nothing is ((), ⊥).
 Write ◦ = ((), ⊥), + = ((), yes) and − = ((), no).
+
 Proposition 2.2 (One place, three ways to be). [shown; (b) and (c) once a point is told
 by its place and its edge] (a) N0 has one element, the empty list (). So any two places in
 zero dimensions are the same place, any two parts placed in a point, w : {1, 2} → N0 , have
@@ -172,39 +179,40 @@ as the point and going in as not the point, and going in is the step γ with γ(
 γ(s, ι) = s for s ∈ {+, −}. The point machine is (W, I, γ) with the reading r; write γι = γ(·, ι).
 
 Argued in Chapter 0 of the book.
+
 Proposition 2.4 (Whatever the arrows, two meet). [shown]
 
  (a) Let µ fix ◦ and exchange + with − and ι+ with ι− . Then γ(µs, µι) = µγ(s, ι), r(µs) = r(s),
      µµs = s, and µ(run(τ, s)) = run(µτ, µs) for every list of moves τ , with µ applied to each
      move. The machine is the same with the two shut ways renamed.
+
  (b) Going in keeps shut the way it shut, and with the point all there is, γ(◦, ι+ ) = γ(+, ι+ ) and
      ◦=
       ̸ +: going in settles the point and two arrows meet.
+
  (c) Let σ : W × I → W keep shut the way it shut, for any set I. If σ(◦, i) ̸= ◦, then
      σ(σ(◦, i), i) = σ(◦, i), so two arrows meet at i.
+
  (d) Let σ : W × I → W be any step, for any set I, such that (W, I, σ) with r, some c : I → N
      and some S0 ⊆ W is a Thiele machine. Then some move i settles more at some state, two
      arrows meet at i, and c(i) ≥ 1.
 
-Proof. (a) Six cases, then induction on τ . (b) is direct. (c) s = σ(◦, i) is shut, so σ(s, i) =
+                                                 4
+Proof. (a) Six cases, then induction on τ . (b) is direct. (c) s = σ(◦, i) is shut, so σ(s, i) =
 s = σ(◦, i). (d) Clause (ii) gives a run from no to yes; a step of it by some i goes from ◦ to a
 shut state, so c(i) ≥ 1 by the toll, and by clause (i) σi sends all three states into the two shut
 ones.
 
-                                                 4
-Argued in Chapter 0 of the book.
-
+Argued in Chapter 0 of the book.
 Definition 2.5 (The whole of everything). [chosen] Let O be a set, the outside: whatever is
 not the point. The whole of everything is W × O, stepping every tick by one map G(s, o) =
 (g(s, o), h(s, o)), the same map every tick; g is the dot after the step and h the outside. The point
 alone is the case of one outside state. A run is xn = Gn (x0 ). G goes in by ι when g(s, o) = γ(s, ι)
 for all s, o; it keeps shut the way it shut when g(s, o) = s, and keeps shut shut when g(s, o) ̸= ◦,
 for all s ̸= ◦ and all o.
-
 Assumption 2.6 (Nothing is ever lost). [assumed; argued over in Chapter 20 of the book] The
 whole step is one-to-one: no two ways the whole of everything can be land on one. The results
 below state as a hypothesis whatever part of it they use.
-
 Proposition 2.7 (Where nothing is lost: alone, and the road outside). [shown] (a) If σ : W → W
 keeps shut the way it shut and is one-to-one, then σ(◦) = ◦; so under Assumption 2.6 a point
 alone whose moves keep shut the way it shut never shuts. (b) If G is one-to-one, s =        ̸ t and
@@ -218,7 +226,6 @@ g(z, o) = z as z is shut; then (b).
 Definition 2.8 (The end, counted). [chosen] For a partial step e : X ⇀ X, undefined where
 the world ends, the step with the end counted is ê on X ⊔ {†}: ê(x) = e(x) where e is defined,
 ê(x) = † where it is not, and ê(†) = †, still the end on the tick after.
-
 Proposition 2.9 (Ending is a merge). [shown] (a) ê is one-to-one exactly when e is defined
 everywhere and one-to-one. (b) Let e : W ⇀ W have e(◦) = +, e(−) = − and no next state at
 +. No two states that go on land on one, a shut state that goes on goes on as itself, and e shuts
@@ -228,7 +235,6 @@ Proof. (a) Where e(x) is undefined, ê(x) = ê(†). Otherwise ê is e on X a
 is direct.
 
 Argued in Chapter 0 of the book.
-
 Proposition 2.10 (Beside anything finite it never shuts). [shown] (a) Let f : X → X on
 any set, r′ : X → {no, yes}, and xn = f n (x0 ), with no two states of the run landing on one
 (f (xi ) = f (xj ) implies xi = xj ), r′ (x0 ) = no, and r′ (xn ) = yes for every n ≥ N , for some N .
@@ -242,13 +248,11 @@ multiple of j − i, among them a tick past N . (b) G permutes the finite set W 
 identity for some p ≥ 1; if g(◦, o) ̸= ◦, the run from (◦, o) is shut at every tick from 1 on, yet
 back at (◦, o) at tick p.
 
-Proposition 2.11 (Endless room, and how much). [shown] Let ι ∈ I, z = γ(◦, ι), and z̄ = µz
+                                                  5
+Proposition 2.11 (Endless room, and how much). [shown] Let ι ∈ I, z = γ(◦, ι), and z̄ = µz
 the other shut state.
 
-
-
-                                                  5
- (a) Every finite set of numbers misses some number. For o0 ∈ O, there is a one-to-one G that
+ (a) Every finite set of numbers misses some number. For o0 ∈ O, there is a one-to-one G that
      keeps shut the way it shut with g(◦, o0 ) = z exactly when some one-to-one k : O → O is
      not onto; if O is finite, every one-to-one k : O → O is onto. On O = N the keep rule,
      (◦, n) 7→ (z, 2n + 1), (z, n) 7→ (z, 2n), (z̄, n) 7→ (z̄, n), is one-to-one and goes in by ι.
@@ -297,14 +301,13 @@ Proposition 2.14 (The kept point). [shown] Let ι ∈ I.
      κ(w, ι) ̸= w; along any run, whatever the moves, the list grows by one every tick, so no
      state of the run comes back.
 
- (c) If B is finite and nonempty, no map W × B → W × B whose first coordinate at (p, b) is
-     γ(p, ι) is one-to-one.
-
- (d) On W × N, (p, n) 7→ (γ(p, ι), 3n + code(p)), with code 0, 1, 2 at ◦, +, −, is one-to-one.
 
 
                                                       6
-  (e) On W Z , the slide θ(x)n = xn−1 is one-to-one and onto, and θk (x)0 = x−k : the dot is one
+  (c) If B is finite and nonempty, no map W × B → W × B whose first coordinate at (p, b) is
+      γ(p, ι) is one-to-one.
+ (d) On W × N, (p, n) 7→ (γ(p, ι), 3n + code(p)), with code 0, 1, 2 at ◦, +, −, is one-to-one.
+  (e) On W Z , the slide θ(x)n = xn−1 is one-to-one and onto, and θk (x)0 = x−k : the dot is one
       shut value s on ticks 1, . . . , K exactly when x−1 = · · · = x−K = s.
 
 Proof. (a) Proposition 2.13(a),(b) and Definition 2.3; γ(s, ι) ̸= ◦ for every s. (b) dℓ = d′ ℓ′ gives
@@ -352,12 +355,11 @@ Proof. (a) With one state every step is the identity and clause (ii) fails; this
 tion 7.2(b). (b) n + 1 = m + 1 gives n = m, and a finite set misses one more than its largest
 element. The rest is direct.
 
-Proposition 2.20 (Every Thiele machine has the latch’s move). [shown] Let (S, I, δ) with r, c
+                                                   7
+Proposition 2.20 (Every Thiele machine has the latch’s move). [shown] Let (S, I, δ) with r, c
 and S0 be a Thiele machine, its reading into any preorder (R, ≤). There are a ∈ R and a move
 i such that, for the question q(s) = yes exactly when a ≤ r(s), the move i takes some state with
-
-                                                   7
-q = no to q = yes and keeps every state with q = yes at yes. On a two-point reading, a = yes
+q = no to q = yes and keeps every state with q = yes at yes. On a two-point reading, a = yes
 will do.
 
 Proof. Take s0 , τ from clause (ii) and a = r(run(τ, s0 )). Then q(s0 ) = no and q(run(τ, s0 )) = yes,
@@ -404,18 +406,17 @@ three dimensions. Every off-axis plane point embeds off the axis, and (0, 0, 1) 
 outside that entire image. The same point example works with the origin and (1, 0, 0) in space.
 A singleton place supports the construction because its edge can close. If its entire state is
 one place with a constant reading, every run finishes with its starting reading and a raise is
-impossible at any price. The theorem identifies what the specified edge dynamics supply. The
-choice of a unit toll is part of the construction.
-
-
 
 
                                                   8
-There is also a test for what each side inherits when the ambient machine is already specified.
+impossible at any price. The theorem identifies what the specified edge dynamics supply. The
+choice of a unit toll is part of the construction.
+There is also a test for what each side inherits when the ambient machine is already specified.
 This test introduces no new edge. Fix a cut whose membership can be decided. On a side, use
 the ambient states in that side, the ambient starts among those states, the same instructions,
 reading and prices. If a step would leave the side, its local action holds still and its instruction
 retains its price. A confined path is an ordinary ambient path all of whose states lie on the side.
+
 Proposition 2.23 (Inherited machine on a side). If the ambient reading never falls and every
 ambient raise pays, then the restricted system is a Thiele machine exactly when some confined
 path from an ambient start finishes with a reading outside the down-set of its starting reading.
@@ -458,11 +459,11 @@ shut with a two? Go back to shut with a one.
 The numbers helped us draw the arrows. Try this argument without them. Take the whole
 picture just as the point shuts. It already has an arrow in from open. A second arrow into that
 very same picture from a point already shut would lose the difference between the two starts.
-Proposition 2.24 (Kept questions forced on the outside). Let F : P × E −→ P × E be injective.
-Fix a shut point state q which stays q for every outside state. Write F (q, e) = (q, g(e)). Suppose
 
                                                  9
-that some actual closing gives F (p, a) = (q, b) with p ̸= q. Call the room at entry b. Write bn for
+Proposition 2.24 (Kept questions forced on the outside). Let F : P × E −→ P × E be injective.
+Fix a shut point state q which stays q for every outside state. Write F (q, e) = (q, g(e)). Suppose
+that some actual closing gives F (p, a) = (q, b) with p ̸= q. Call the room at entry b. Write bn for
 where that room will be n shut ticks later. Put Ln = g n (E) for all the rooms you could land in
 after n shut ticks from any room at all. The little n on g means “do that update n times.” Zero
 updates leave the room as it was. Then each Ln is preserved by g, and bn belongs to Ln but lies
@@ -509,12 +510,12 @@ from outside Y lands at (q, b) with q ∈ Y . For each fixed e the map he is inj
 equal first outputs also have the same second output g(e). Counting the elements of the finite
 set Y makes he onto. If g(x) = g(z), take a preimage of q in each of these two fibers. Their
 joint images agree, so injectivity gives x = z. And if g(x) = b, a preimage of q in that fiber
-would collide with the entry from outside Y . Thus b has no predecessor under g, and the same
-outside-layer proof applies. No test for equality of outside states enters this argument.
 
 
                                                   10
-Finiteness matters even with independent outside motion. Take a single outside state and inside
+would collide with the entry from outside Y . Thus b has no predecessor under g, and the same
+outside-layer proof applies. No test for equality of outside states enters this argument.
+Finiteness matters even with independent outside motion. Take a single outside state and inside
 phases consisting of an open state and all natural numbers. Send open to zero and each number
 to its successor. This joint step is injective, and the numbers form an invariant region entered
 from open. The outside stays at its only state. All the room for this closing is in the infinitely
@@ -562,12 +563,14 @@ Stamp an open box shut and put a mark beside it. A box that has never been open 
 shut forever without settling anything. That is why the definition asks both what all moves
 preserve and what some run can actually change.
 
-Definition 3.1 (The toll). [chosen] A price list c obeys the toll for a reading r on a machine
+
+
+                                                 11
+Definition 3.1 (The toll). [chosen] A price list c obeys the toll for a reading r on a machine
 (S, I, δ) when
                     ∀s ∈ S, ∀i ∈ I : r(δ(s, i)) ̸≤ r(s) =⇒ c(i) ≥ 1.
 
-                                                 11
-Definition 3.2 (Thiele machine). [chosen] The data of a Thiele machine describe a situation
+Definition 3.2 (Thiele machine). [chosen] The data of a Thiele machine describe a situation
 together with what its permitted moves keep. They are a state set S, allowed starts S0 ⊆ S,
 instructions I with update δ, a reading r : S → (R, ≤) into a preorder, and posted prices
 c : I → N. They obey the following conditions.
@@ -579,10 +582,12 @@ c : I → N. They obey the following conditions.
  (iii) (the toll) c obeys the toll for r.
 
 Prices are in N: nothing or more, never a refund.
+
 Remark 3.3. Clause (ii) rules out a machine that never settles anything, which would meet (i)
 and (iii) for free. Prices in N rule out a later move paying back an earlier charge. The smallest
 reading is the two-point one, and most results below are stated on it; a checklist of k boxes
 whose ticks never come off is the reading into {no, yes}k ordered coordinatewise.
+
 Proposition 3.4 (Reading the moves, projecting a tape, and counting a refill). Write s ⇝ t
 if a finite list of allowed moves, possibly empty, takes s to t. A yes-or-no question is kept at a
 state if its answer there and at every reachable state is the same.
@@ -614,13 +619,13 @@ shortens a history and the assumed available step lengthens one. Taking the last
 the initial tape configuration and commutes with each step, so induction gives the whole tape
 run. The ordinary tape accounting retains its step count and assigns no separate refill charge.
 For an explicit ambiguity take a rule sending either old symbol, blank or marked, to blank
-with the same next control and head motion. Its two starting configurations can differ only
+
+                                                12
+with the same next control and head motion. Its two starting configurations can differ only
 at that square. Their finishes coincide and their histories differ. Even a whole projected trace
 can be ambiguous: pair a common tape start with either value of an independent, unchanged
 bit, follow the same tape rule, and project away the bit. Induction gives identical projected
-
-                                                12
-traces. In general a projected instruction is well-defined precisely if any two states with the same
+traces. In general a projected instruction is well-defined precisely if any two states with the same
 visible part still have the same visible part after the instruction: necessity follows by applying
 the visible instruction, and sufficiency by taking the common visible successor. Knowledge of a
 fully specified augmented start and update permits replay of that augmentation. The ambiguity
@@ -666,14 +671,15 @@ machine.
 Argued in Chapter 8 of the book.
 
 
-4    Any machine that steps
+
+
+                                                13
+4    Any machine that steps
 
 Tell the pencil to write the next number up. It has one next state at each tick. Now tell it to
 stop at 5, so that both 4 and 5 go to 5. Watch where the two arrows meet and which questions
 stay answered afterward.
-
-                                                13
-Throughout this section f : S → S is a machine with one next state and x0 ∈ S is a start. The
+Throughout this section f : S → S is a machine with one next state and x0 ∈ S is a start. The
 run from x0 is xn = f n (x0 ) for n ∈ N.
 Definition 4.1 (Fresh steps, meeting on a run). [chosen] The step from xn is fresh when
      / {x0 , . . . , xn }. Two arrows meet on the run within n when there are i, j ≤ n with xi =
@@ -719,14 +725,13 @@ Let r(x0 ) = no and r(xm ) = yes for some m. Then xk ̸= x0 for every k ≥ 1, a
 states x0 , x1 , x2 , . . . are pairwise distinct, or two arrows meet on the run. No condition on S is
 used.
 
-Proof. If xk = x0 with k ≥ 1, then xqk = x0 for every q ∈ N. Take q with qk ≥ m; since
+                                                   14
+Proof. If xk = x0 with k ≥ 1, then xqk = x0 for every q ∈ N. Take q with qk ≥ m; since
 the reading never goes back, r(xqk ) = yes ̸= r(x0 ), a contradiction. So no step goes round a
 loop through the start. If the states are not pairwise distinct, some step is not fresh, and by
 Proposition 4.4 the first such step lands on xj with j ≥ 1 and makes two arrows meet.
 
-                                                   14
-Argued in Chapter 1 of the book.
-
+Argued in Chapter 1 of the book.
 Proposition 4.6 (A machine that stops slips past the merge). [shown] Let S = {w, h} with
 w ̸= h, a partial step f with f (w) = h and no next state for h, and r(w) = no, r(h) = yes. The
 run from w raises the reading, keeps it, visits two states, and no two arrows meet. Let g : S ′ → S ′
@@ -739,7 +744,6 @@ Proof. The partial step has one arrow, so no two arrows meet. The statement abou
 Proposition 4.5 for g from w. The two particular cases are direct.
 
 Argued in Chapter 1 of the book.
-
 Proposition 4.7 (A machine that stops, with a price on stopping, is a Thiele machine). [shown]
 Let f : S ⇀ S be a partial step and H = S \ dom(f ) its stopped states. Let f¯(s) = f (s) for
 s∈/ H and f¯(s) = s for s ∈ H (a stopped state stays where it is). Read it through whether it has
@@ -759,11 +763,11 @@ most one next state. The only datum added to the machine is the price.
 Proof. (a) If r(s) = yes then s ∈ H and f¯(s) = s ∈ H, so clause (i) holds. The run of length n
 from s0 ends in H while s0 ∈  / H, so clause (ii) holds. Clause (iii) holds since c(t) = 1. Some step
 of that run goes from no to yes, and it is a t-step, so the toll forces c(t) ≥ 1. (b) s ∈    / H and
-f (s) ∈ H give s ̸= f (s), and f¯(f (s)) = f (s) = f¯(s).
+                                ¯                  ¯
+f (s) ∈ H give s ̸= f (s), and f (f (s)) = f (s) = f (s).
 
 Argued in Chapter 0 of the book.
 Argued in Chapter 1 of the book.
-
 Proposition 4.8 (Turing’s model makes no mark hold). [shown] In Turing’s model (Defini-
 tion 4.2), let τ be a table, (q, h, w) a configuration, and σ ∈ Σ any symbol. The table τ ′ that
 agrees with τ everywhere except at the entry (q, w(h)), where τ ′ (q, w(h)) = (q, σ, 0), is a table of
@@ -774,12 +778,12 @@ whatever came before. No condition of the model makes a mark, once written, stay
 Proof. Every partial function Q × Σ ⇀ Q × Σ × {−1, 0, +1} is a table, so τ ′ is one, and the step
 rule of Definition 4.2 writes σ at h.
 
-Argued in Chapter 0 of the book.
+                                                 15
+Argued in Chapter 0 of the book.
 Argued in Chapter 23 of the book.
 
 
-                                                 15
-5    Running out of room
+5    Running out of room
 
 Seat every done state on a chair. They must all land on done chairs on the next move. Where
 can a newcomer land if every chair already has someone coming to it?
@@ -826,14 +830,15 @@ Proposition 5.4 (Endless room: Hilbert’s hotel). [shown]
      f , and r(s) = no, r(f (s)) = yes. Then the states f t (s), t ∈ N, are pairwise distinct, and f
      maps Y one-to-one into Y \ {f (s)}. So Y is infinite.
 
-Proof. (a) is direct. (b) The iterates are distinct by Proposition 4.5, since a one-to-one f never
+
+
+                                                 16
+Proof. (a) is direct. (b) The iterates are distinct by Proposition 4.5, since a one-to-one f never
 makes two arrows meet. f (Y ) ⊆ Y because the reading never goes back, and f (s) ∈         / f (Y )
 because f is one-to-one and s ∈ / Y . A finite set has no one-to-one map onto a proper subset of
 itself.
 
-
-                                                 16
-Argued in Chapter 2 of the book.
+Argued in Chapter 2 of the book.
 
 Proposition 5.5 (Nothing meets on finitely many states: back to the start). [shown] Let S be
 finite and f : S → S one-to-one. Every run returns to its start: xp = x0 for some 1 ≤ p ≤ |S|.
@@ -879,8 +884,6 @@ Argued in Chapter 2 of the book.
 Remark 5.9. Whether a move is one-to-one is a fact about the move on a stated set of states.
 Every merge in this document is counted on the whole state set the machine is given, and on
 nothing outside it.
-
-
 
 
                                                       17

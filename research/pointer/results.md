@@ -2,7 +2,7 @@
 
 The sample and three verdict rules were published before collecting these observations. Here “priced” means an explicit fee at record creation. A Git hash check, an action by a running SQL reader, and action by an independent organization give different evidence. [Frozen protocol at f49b779](https://github.com/sethirus/The-Thiele-Machine/blob/f49b779/research/pointer/protocol.md)
 
-[Amendment 1](amendment-1.md), published December 11 before any Ethereum or priced observation, limits the first prediction to events about one object and edition and scores the second prediction in a per-record reading (2a, unchanged) and a per-instruction reading (2b). The verdicts below are unchanged by it.
+[Amendment 1](amendment-1.md), published December 11 before any Ethereum or priced observation, limits the first prediction to events about one object and edition and scores the second prediction in three readings: every priced record (2a, unchanged), a majority in normal use (2b) and reliance at all (2c). The verdicts below are unchanged by it.
 
 | Sample | Established event and passing rivals | Priced events passing reliance | Can this reader recover the event? |
 |---|---|---|---|

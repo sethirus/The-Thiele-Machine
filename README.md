@@ -120,6 +120,8 @@ The theses are labeled as theses, among them the pointer thesis and the Thiele t
 Devon Thiele (2026). To cite this repository, use [`CITATION.cff`](CITATION.cff).
 [Publication record](https://doi.org/10.5281/zenodo.17316437) · [Tagged releases](https://github.com/sethirus/The-Thiele-Machine/releases)
 
+Large language models did the typing for this project: the symbols, the code, the formal derivations and the drafting under my rules. The ideas, the direction and the demand that it be true are mine, and every commit here is mine to answer for. The checks in this repository are there so that nobody has to take my word, or a model's, for any of it.
+
 This checkout is source version **5.1.0**, dated December 11, 2026. Cite its Git revision to identify the exact files. Published editions are available under [Releases](https://github.com/sethirus/The-Thiele-Machine/releases).
 
 The software is licensed under [Apache 2.0](LICENSE). The written documents, the exact statements and `THIELE_MACHINE.txt` among them, are licensed under CC-BY-SA-4.0.
