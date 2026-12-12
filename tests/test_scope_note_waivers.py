@@ -45,6 +45,10 @@ WAIVED_FILES = [
     "coq/audit/ValuationBoundary.v",
     # Abstract transition, history and counting files state their own interfaces.
     # Their opening scope comments explain why no record-system import applies.
+    # The language the universal machine is written in, and its proof library:
+    # no machine and no price; WTuring.v and Universal.v connect them to the chain.
+    "coq/kernel/computability/WLang.v",
+    "coq/kernel/computability/WLib.v",
     "coq/kernel/foundation/FiniteSums.v",
     "coq/kernel/foundation/LRecursion.v",
     "coq/kernel/foundation/NecFCups.v",

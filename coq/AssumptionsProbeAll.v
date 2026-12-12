@@ -15,6 +15,12 @@ Require Audit.PricingBoundary.
 Require Audit.RepresentationCapacity.
 Require Audit.TraceFactorization.
 Require Audit.ValuationBoundary.
+Require Kernel.Converse.
+Require Kernel.UInterp.
+Require Kernel.Universal.
+Require Kernel.WLang.
+Require Kernel.WLib.
+Require Kernel.WTuring.
 Require Kernel.AxCore.
 Require Kernel.AxInfinite.
 Require Kernel.AxLatch.
@@ -272,6 +278,176 @@ Print Assumptions Audit.TraceFactorization.trace_evaluation_uniquely_preserves_s
 (* === Audit.ValuationBoundary : 2 addressable theorems (unaddressable: 0) === *)
 Print Assumptions Audit.ValuationBoundary.toll_and_permanence.
 Print Assumptions Audit.ValuationBoundary.no_boolean_shadow_rule.
+(* === Kernel.Converse : 35 addressable theorems (unaddressable: 0) === *)
+Print Assumptions Kernel.Converse.exec_frame.
+Print Assumptions Kernel.Converse.runs_frame.
+Print Assumptions Kernel.Converse.incs_spec.
+Print Assumptions Kernel.Converse.setc_spec.
+Print Assumptions Kernel.Converse.wvars_clr.
+Print Assumptions Kernel.Converse.wvars_mov.
+Print Assumptions Kernel.Converse.wvars_cpy.
+Print Assumptions Kernel.Converse.wvars_unconsp.
+Print Assumptions Kernel.Converse.wvars_incs.
+Print Assumptions Kernel.Converse.wvars_setc.
+Print Assumptions Kernel.Converse.ax_run_app.
+Print Assumptions Kernel.Converse.ax_run_repeat_S.
+Print Assumptions Kernel.Converse.N_ge.
+Print Assumptions Kernel.Converse.wvars_N.
+Print Assumptions Kernel.Converse.N3.
+Print Assumptions Kernel.Converse.sim_regs.
+Print Assumptions Kernel.Converse.sim_body_spec.
+Print Assumptions Kernel.Converse.sim_spec.
+Print Assumptions Kernel.Converse.effective_run_simulated.
+Print Assumptions Kernel.Converse.M2_ge.
+Print Assumptions Kernel.Converse.wvars_M2.
+Print Assumptions Kernel.Converse.M2_gt.
+Print Assumptions Kernel.Converse.fprog_regs.
+Print Assumptions Kernel.Converse.ftest_spec.
+Print Assumptions Kernel.Converse.fbody_spec.
+Print Assumptions Kernel.Converse.floop_halts.
+Print Assumptions Kernel.Converse.floop_back.
+Print Assumptions Kernel.Converse.fprog_prefix.
+Print Assumptions Kernel.Converse.fout_spec.
+Print Assumptions Kernel.Converse.exec_seq_inv.
+Print Assumptions Kernel.Converse.fprog_halts.
+Print Assumptions Kernel.Converse.fprog_back.
+Print Assumptions Kernel.Converse.FK_pos.
+Print Assumptions Kernel.Converse.effective_thiele_turing.
+Print Assumptions Kernel.Converse.universal_runs_effective.
+(* === Kernel.UInterp : 20 addressable theorems (unaddressable: 0) === *)
+Print Assumptions Kernel.UInterp.lcode_zero.
+Print Assumptions Kernel.UInterp.clr_spec'.
+Print Assumptions Kernel.UInterp.mov_spec'.
+Print Assumptions Kernel.UInterp.cpy_spec'.
+Print Assumptions Kernel.UInterp.cleanup_spec.
+Print Assumptions Kernel.UInterp.ekey_true.
+Print Assumptions Kernel.UInterp.lookup_body_spec.
+Print Assumptions Kernel.UInterp.lookup_spec.
+Print Assumptions Kernel.UInterp.moveL_spec.
+Print Assumptions Kernel.UInterp.moveR_spec.
+Print Assumptions Kernel.UInterp.dmove_spec.
+Print Assumptions Kernel.UInterp.act_spec.
+Print Assumptions Kernel.UInterp.pass_spec.
+Print Assumptions Kernel.UInterp.Uloop_halts.
+Print Assumptions Kernel.UInterp.Uloop_back.
+Print Assumptions Kernel.UInterp.uinit_enc.
+Print Assumptions Kernel.UInterp.U_start.
+Print Assumptions Kernel.UInterp.enc_utape.
+Print Assumptions Kernel.UInterp.tm_computes_halts_in.
+Print Assumptions Kernel.UInterp.U_correct.
+(* === Kernel.Universal : 4 addressable theorems (unaddressable: 0) === *)
+Print Assumptions Kernel.Universal.U_regs.
+Print Assumptions Kernel.Universal.universal_turing_machine.
+Print Assumptions Kernel.Universal.thiele_computes_map.
+Print Assumptions Kernel.Universal.universal_thiele_machine.
+(* === Kernel.WLang : 12 addressable theorems (unaddressable: 0) === *)
+Print Assumptions Kernel.WLang.upd_eq.
+Print Assumptions Kernel.WLang.upd_neq.
+Print Assumptions Kernel.WLang.exec_deterministic.
+Print Assumptions Kernel.WLang.wstep_halted_stays.
+Print Assumptions Kernel.WLang.wsteps_halted.
+Print Assumptions Kernel.WLang.wsteps_add.
+Print Assumptions Kernel.WLang.wsteps_succ.
+Print Assumptions Kernel.WLang.wsteps_one.
+Print Assumptions Kernel.WLang.exec_steps.
+Print Assumptions Kernel.WLang.steps_split.
+Print Assumptions Kernel.WLang.steps_exec.
+Print Assumptions Kernel.WLang.exec_iff_halts.
+(* === Kernel.WLib : 26 addressable theorems (unaddressable: 0) === *)
+Print Assumptions Kernel.WLib.runs_exec.
+Print Assumptions Kernel.WLib.runs_conseq.
+Print Assumptions Kernel.WLib.runs_skip.
+Print Assumptions Kernel.WLib.runs_inc.
+Print Assumptions Kernel.WLib.runs_dec.
+Print Assumptions Kernel.WLib.runs_inc'.
+Print Assumptions Kernel.WLib.runs_dec'.
+Print Assumptions Kernel.WLib.runs_seq.
+Print Assumptions Kernel.WLib.runs_ifz.
+Print Assumptions Kernel.WLib.runs_while.
+Print Assumptions Kernel.WLib.notin_cons.
+Print Assumptions Kernel.WLib.clr_spec.
+Print Assumptions Kernel.WLib.mov_spec.
+Print Assumptions Kernel.WLib.cpy_spec.
+Print Assumptions Kernel.WLib.unp_succ.
+Print Assumptions Kernel.WLib.unp_tri.
+Print Assumptions Kernel.WLib.unp_pr.
+Print Assumptions Kernel.WLib.pr_ge_r.
+Print Assumptions Kernel.WLib.pr_ge_l.
+Print Assumptions Kernel.WLib.ldec_fuel_lcode.
+Print Assumptions Kernel.WLib.ldec_lcode.
+Print Assumptions Kernel.WLib.pairp_spec.
+Print Assumptions Kernel.WLib.unpairp_spec.
+Print Assumptions Kernel.WLib.consp_spec.
+Print Assumptions Kernel.WLib.unconsp_spec.
+Print Assumptions Kernel.WLib.absdiff_spec.
+(* === Kernel.WTuring : 67 addressable theorems (unaddressable: 0) === *)
+Print Assumptions Kernel.WTuring.find_app.
+Print Assumptions Kernel.WTuring.find_flat_map_seq.
+Print Assumptions Kernel.WTuring.find_flat_map_none.
+Print Assumptions Kernel.WTuring.tabulate_ok.
+Print Assumptions Kernel.WTuring.tm_step_ext.
+Print Assumptions Kernel.WTuring.iter_ext.
+Print Assumptions Kernel.WTuring.tm_computes_ext.
+Print Assumptions Kernel.WTuring.reach_step.
+Print Assumptions Kernel.WTuring.reach_trans.
+Print Assumptions Kernel.WTuring.testbit_bnum.
+Print Assumptions Kernel.WTuring.bnum_lt.
+Print Assumptions Kernel.WTuring.nth_map_seq_b.
+Print Assumptions Kernel.WTuring.cellv_bit0.
+Print Assumptions Kernel.WTuring.cellv_bitS.
+Print Assumptions Kernel.WTuring.cellv_bit_hi.
+Print Assumptions Kernel.WTuring.cellv_lt.
+Print Assumptions Kernel.WTuring.cellv_ext.
+Print Assumptions Kernel.WTuring.cellv_zero.
+Print Assumptions Kernel.WTuring.cellv_inc_at.
+Print Assumptions Kernel.WTuring.cellv_inc_other.
+Print Assumptions Kernel.WTuring.cellv_dec_at.
+Print Assumptions Kernel.WTuring.cellv_dec_other.
+Print Assumptions Kernel.WTuring.rep_ext.
+Print Assumptions Kernel.WTuring.rep_head.
+Print Assumptions Kernel.WTuring.rep_write_same.
+Print Assumptions Kernel.WTuring.rev_map_seq_S.
+Print Assumptions Kernel.WTuring.rep_R.
+Print Assumptions Kernel.WTuring.rep_L.
+Print Assumptions Kernel.WTuring.rep_stay.
+Print Assumptions Kernel.WTuring.rep_write.
+Print Assumptions Kernel.WTuring.rep_step.
+Print Assumptions Kernel.WTuring.scan_right.
+Print Assumptions Kernel.WTuring.scan_left.
+Print Assumptions Kernel.WTuring.compile_length.
+Print Assumptions Kernel.WTuring.at_app.
+Print Assumptions Kernel.WTuring.at_eq.
+Print Assumptions Kernel.WTuring.placed_seq.
+Print Assumptions Kernel.WTuring.placed_ifz.
+Print Assumptions Kernel.WTuring.placed_while.
+Print Assumptions Kernel.WTuring.placed_head.
+Print Assumptions Kernel.WTuring.wsteps_S.
+Print Assumptions Kernel.WTuring.conts_step.
+Print Assumptions Kernel.WTuring.div4.
+Print Assumptions Kernel.WTuring.wdelta_at.
+Print Assumptions Kernel.WTuring.wdelta_at0.
+Print Assumptions Kernel.WTuring.wdelta_at1.
+Print Assumptions Kernel.WTuring.wdelta_at2.
+Print Assumptions Kernel.WTuring.wdelta_end.
+Print Assumptions Kernel.WTuring.wdelta_bounded.
+Print Assumptions Kernel.WTuring.gadget_run.
+Print Assumptions Kernel.WTuring.wvars_mono.
+Print Assumptions Kernel.WTuring.wvars_maxvar.
+Print Assumptions Kernel.WTuring.compile_regs.
+Print Assumptions Kernel.WTuring.bnd_ge.
+Print Assumptions Kernel.WTuring.win_rep.
+Print Assumptions Kernel.WTuring.lead_seq.
+Print Assumptions Kernel.WTuring.tread_rep.
+Print Assumptions Kernel.WTuring.bounded_search.
+Print Assumptions Kernel.WTuring.whalt_dec.
+Print Assumptions Kernel.WTuring.code_regs.
+Print Assumptions Kernel.WTuring.code_length.
+Print Assumptions Kernel.WTuring.compile_simulates.
+Print Assumptions Kernel.WTuring.halted_tm.
+Print Assumptions Kernel.WTuring.w_to_turing_halts.
+Print Assumptions Kernel.WTuring.w_to_turing_back.
+Print Assumptions Kernel.WTuring.wtm_delta.
+Print Assumptions Kernel.WTuring.w_to_turing.
 (* === Kernel.AxCore : 17 addressable theorems (unaddressable: 0) === *)
 Print Assumptions Kernel.AxCore.bp_le_refl.
 Print Assumptions Kernel.AxCore.bp_le_trans.
