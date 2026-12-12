@@ -99,8 +99,8 @@ Contents
     25.9 What if you get to read the row again? . . . . . . . . . . . . . . . . . . . . . . . . 145
 
 26 What’s shown, what’s chosen, what’s argued (book chapter 23)                                   146
-    26.1 What did the reader get? . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 152
-    26.2 Could the tape clerk keep the whole thing? . . . . . . . . . . . . . . . . . . . . . 153
+    26.1 What did the reader get? . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 153
+    26.2 Could the tape clerk keep the whole thing? . . . . . . . . . . . . . . . . . . . . . 155
 
 
 1    Notation
@@ -8229,17 +8229,79 @@ Argued in Chapter 23 of the book.
 
 
                                                    149
-What a run computes
+The same computing power
+
+Definition 26.17 (Computing a relation). [chosen] Let (S, I, δ, r, c) with starts S0 be a Thiele
+machine. Take a move ι ∈ I, a map in : X → S, a set H ⊆ S of stopped states and a map
+out : S → Y , and write sn = run(ιn , in(x)). The machine computes a relation f ⊆ X × Y by
+(ι, in, H, out) when in(x) ∈ S0 for every x, and (x, y) ∈ f exactly when some n has sn ∈ H,
+out(sn ) = y and sk ∈/ H for every k < n.
+
+Theorem 26.18 (Thiele machines and Turing machines compute the same relations). [shown]
+Here a Turing machine has states and symbols in N, blank 0, a tape that runs on without end in
+both directions and a partial table δ(q, a) ∈ N × N × {L, R, stay}; a finite table is a finite list of
+entries. Write δ : w ⇓ t when δ, started in its start state with the input w on its tape, halts with
+the tape t. A program is a program of the language whose statements add one to a register, take
+one from it (stopping at zero), test it for zero, loop while it is not zero, and run statements in
+order.
+
+ (a) (every Turing machine) Let δ be any table. The machine on pairs of a configuration and a
+     box, whose one move takes a step of δ (staying put once halted) and puts the box up, priced
+     1, read through the box, with the configurations with the box down as starts, is a Thiele
+     machine. It computes {(w, t) : δ : w ⇓ t}, with the move, the start configuration on w with
+     the box down, the halted configurations and the tape as ι, in, H and out.
+
+  (b) (one universal machine) There are one finite table U , a map c from a finite table and an
+      input to an input, and a map r from tapes to tapes, such that for every finite table M ,
+      input w and tape t: M : w ⇓ t exactly when U : c(M, w) ⇓ t′ for some t′ with r(t′ ) = t.
+      The one Thiele machine that (a) builds from U computes, from the pair (M, w), the tapes
+      t with M : w ⇓ t, for every finite table M .
+
+  (c) (the converse) Call a Thiele machine effective when its states, moves and readings have
+      number codes and programs compute the code of δ(s, i) from the codes of s and i, the price
+      c(i) from the code of i, and the code of r(s) from the code of s. Then one finite table, given
+      the code of s and the codes of a list of moves τ , halts with the codes of run(τ, s), its total
+      price and its reading on its tape. If moreover the machine computes f by (ι, in, H, out)
+      and programs compute the code of in(x) from a code of x, whether s ∈ H from the code
+      of s, and an injective code of out(s) from the code of s, then a finite table, started on the
+      code of x, halts with the code of y readable from its tape exactly when (x, y) ∈ f ; and U
+      does the same, given that table.
+
+So the two models compute the same relations; Thiele machines compute nothing beyond Turing
+machines. What separates the models is part (c) of Theorem 26.16: the box and the price, which
+no function of the tape’s picture gives.
+
+Proof. (a) The box only goes up, the first move from a start raises it, and every move costs 1;
+once the box is covered, the moves are exactly the steps of δ, so the run stops at the step where
+δ halts, with the same tape.
+(b) Write an interpreter for finite tables as a program: it keeps the table, the state and the three
+parts of the tape as numbers coded by Cantor’s pairing, looks up the entry for the state and the
+symbol under the head, writes, moves and repeats, and halts when no entry applies. Compile
+programs to finite tables: register x becomes a column on the tape, cell j carrying the bit for x
+exactly when j is below the register’s value, and each statement becomes a few states that walk
+out along the tape, change or test the column, and walk back. The compiled table halts exactly
+
+
+                                                 150
+when the program does, with the registers readable from its tape. U is the interpreter compiled;
+(a) applied to U gives the Thiele machine.
+(c) The program that runs the given programs in turn, the step program once for each move
+of the list while it adds up the prices, is compiled as in (b). For f , the program computes the
+code of in(x), then tests for H and, while the state is not stopped, applies the step program to
+it; when the test passes it computes the code of the output. By the definition of computing, it
+halts exactly when the Thiele run reaches its first stopped state, and the injective code of the
+output gives back y. Its compiled table, run by U as in (b), does the same.
+
+
+What a run computes
 
 Throughout, (S, I, δ) is any machine, with no condition on S or I. Write s ⇝ t when t = run(τ, s)
 for some list of moves τ , the empty list included.
-
-Definition 26.17 (A question, kept and open). [chosen] A question is a subset Q ⊆ S; its
+Definition 26.19 (A question, kept and open). [chosen] A question is a subset Q ⊆ S; its
 answer at s is whether s ∈ Q. The answer is kept at s when t ∈ Q ⇔ s ∈ Q for every t with
 s ⇝ t, and open at s when some t with s ⇝ t has t ∈ Q ̸⇔ s ∈ Q. Write K(s) for the set of
 questions kept at s.
-
-Theorem 26.18 (What a run settles). [shown] For every machine (S, I, δ):
+Theorem 26.20 (What a run settles). [shown] For every machine (S, I, δ):
 
  (a) (kept never goes back) K(s) ⊆ K(δ(s, i)) for every s and i;
 
@@ -8271,7 +8333,9 @@ question kept at either is kept at both.
 If you can’t, put a pencil ring round every place from which you can get back to s. State s is
 inside its own ring by the empty walk. State t is outside. Could any future of t lie inside? Walk
 there, then back to s, and you’d have a way back from t. So the question Am I inside the ring?
-is open at s and permanently no at t. This gives an actual member of K(t) missing from K(s).
+
+                                                151
+is open at s and permanently no at t. This gives an actual member of K(t) missing from K(s).
 Taking t = δ(s, i) gives the one-step assertion.
 (d). If the reading never goes down, following the run gives r(s) ≤ r(t). A return walk would
 also give r(t) ≤ r(s), which a strict raise rules out. Once a ≤ r(s), every later z still has
@@ -8279,14 +8343,11 @@ a ≤ r(s) ≤ r(z). That particular question stays yes.
 (e). Read the set K(s) itself. Part (a) keeps everything already there. Part (c) tells you
 exactly when one move adds something, namely when you can’t walk back from its landing
 place. Charging all such moves meets the toll. A run from an allowed start with no way back
-
-
-                                                150
-supplies the required actual rise, and any actual rise supplies such a run. Price every move at
+supplies the required actual rise, and any actual rise supplies such a run. Price every move at
 zero and that same run still rises, but its raising move goes unpaid.
 
 
-Theorem 26.19 (One rule: the late look). [shown] Let f : S → S and xn = f n (x0 ), with no
+Theorem 26.21 (One rule: the late look). [shown] Let f : S → S and xn = f n (x0 ), with no
 condition on S.
 
  (a) For a question Q, there is a tick T with xt ∈ Q ⇔ xT ∈ Q for every t ≥ T exactly when Q
@@ -8301,13 +8362,13 @@ condition on S.
  (d) If S is finite and δ(s, i) ̸⇝ s, then the move i lands two states on one.
 
 Proof. (a) The states t with xT ⇝ t are the xt with t ≥ T . (b) If xn = x0 with n ≥ 1 then
-xT n = x0 , so xT ⇝ x0 and Theorem 26.18(c) forbids it. If the start never comes back, x1 ̸⇝ x0
+xT n = x0 , so xT ⇝ x0 and Theorem 26.20(c) forbids it. If the start never comes back, x1 ̸⇝ x0
 and the same clause gives the question, with T = 1. (c) Proposition 5.5 gives p; then (b). For
 several moves, as in Corollary 5.6, each move is undone by repeating it, so every run has a run
-back, and Theorem 26.18(c) gives K(s) = K(t). (d) If the move were one-to-one on the finite
+back, and Theorem 26.20(c) gives K(s) = K(t). (d) If the move were one-to-one on the finite
 set S, repeating it from δ(s, i) would come back to s.
 
-Proposition 26.20 (Three definitions of what a machine computes). [shown; Turing’s definition
+Proposition 26.22 (Three definitions of what a machine computes). [shown; Turing’s definition
 (1936) and Gold’s and Putnam’s (1965) cited, and the stopping definition taken in the form
 today’s textbooks give it] Let f : S → S and xn = f n (x0 ).
 
@@ -8325,54 +8386,53 @@ today’s textbooks give it] Let f : S → S and xn = f n (x0 ).
      γ(xt ) = a for every t from some T on. That holds exactly when the question {s : γ(s) = a}
      holds and is kept at some xT .
 
-Proof. (a) A stopped state steps to itself, so from xT ∈ H the run stays at xT and every question
+
+
+
+                                              152
+Proof. (a) A stopped state steps to itself, so from xT ∈ H the run stays at xT and every question
 is kept there; Ba fails at x0 ∈
                               / H and holds at xT . (b) By induction along the run, a word that
-ϕ(s) begins with is one ϕ(f (s)) begins with. (c) is Theorem 26.19(a) for that question, with
-                              n
-
+ϕ(s) begins with is one ϕ(f n (s)) begins with. (c) is Theorem 26.21(a) for that question, with
 the answer yes.
 
-Definition 26.21 (What a run computes). [chosen (a meaning)] What the run of f from x0
+Definition 26.23 (What a run computes). [chosen (a meaning)] What the run of f from x0
 computes is the set of questions that are open at x0 and kept at some xT , each with the answer
 it is kept at. For a machine with several moves, what a run from s to t has computed is the set
 of questions open at s and kept at t.
 
-
-
-                                              151
-Remark 26.22 (Why that meaning). [shown that the three definitions fit it; the choice of the
-word is the author’s] By Proposition 26.20, under the stopping definition, under Turing’s and
+Remark 26.24 (Why that meaning). [shown that the three definitions fit it; the choice of the
+word is the author’s] By Proposition 26.22, under the stopping definition, under Turing’s and
 under the limit definition, “the run computes a” says that a named question holds and is kept
 from some tick on; when that particular question was open at the start (in (a), when the run
-starts running and later stops with a on its display), it is among those of Definition 26.21. By
-Theorem 26.19(a), a question is kept from some tick on exactly when whoever looks at any later
+starts running and later stops with a on its display), it is among those of Definition 26.23. By
+Theorem 26.21(a), a question is kept from some tick on exactly when whoever looks at any later
 tick gets the same answer. For a question that no tick keeps, the same clause gives, in classical
 logic, a later look that disagrees after every tick, and by clause (c) a machine of finitely many
 states on which no two arrows meet is back at its start again and again. A read scheduled at a
 particular tick is a different criterion: it can succeed on such a cycle even when the displayed
 answer changes afterward.
 
-Proposition 26.23 (Two cases that press on that meaning). [shown]
+Proposition 26.25 (Two cases that press on that meaning). [shown]
 
  (a) If for every state s and move i some move j has δ(δ(s, i), j) = s, then s ⇝ t implies t ⇝ s,
-     so by Theorem 26.18 no run leaves a question kept that was open at its start, on any
+     so by Theorem 26.20 no run leaves a question kept that was open at its start, on any
      number of states.
 
  (b) If f : S → S has f (s) ̸= s and f (f (s)) = f (s), then s and f (s) are two states that f sends
      to one: a machine that stops and stays is not one-to-one.
 
- (c) If a question is open at s and kept at t with s ⇝ t, then t ̸⇝ s (Theorem 26.18); in
+ (c) If a question is open at s and kept at t with s ⇝ t, then t ̸⇝ s (Theorem 26.20); in
      particular, when the state is a pair and one coordinate comes to hold an answer that stays,
      the pair does not return, whatever the other coordinate does.
 
 Proof. (a) Induct on the run: a move is undone by a move, and runs compose. (b) f (s) = f (f (s))
-with s ̸= f (s). (c) is one direction of Theorem 26.18.
+with s ̸= f (s). (c) is one direction of Theorem 26.20.
 
-Remark 26.24. So a machine of finitely many states on which no two arrows meet (Theo-
-rem 26.19(c)), and on any number of states a machine that may itself make the move undoing
+Remark 26.26. So a machine of finitely many states on which no two arrows meet (Theo-
+rem 26.21(c)), and on any number of states a machine that may itself make the move undoing
 each step, as a quantum circuit before it is measured may by (a), computes nothing in the sense
-of Definition 26.21 when taken alone, and by (b) it cannot stop and stay without a merge; the
+of Definition 26.23 when taken alone, and by (b) it cannot stop and stay without a merge; the
 answer is computed by the pair it makes with whatever reads it out and keeps the reading. A
 server that returns to the state it left has settled nothing alone; the pair it makes with whoever
 keeps the reply has. A one-to-one machine on infinitely many states can settle things, by never
@@ -8384,7 +8444,10 @@ repeating a state (Proposition 4.5).
 Put two boxes on the table. Press either button and the box prints zero. One of them also adds
 one to a counter inside, starting at zero. After the first press that counter will never again read
 zero. If all you can ask for is the next printed answer, what did the second box do for you that
-the first one didn’t? Now give the job to someone who’s asked to count presses and let them
+
+
+                                               153
+the first one didn’t? Now give the job to someone who’s asked to count presses and let them
 read the counter. The very same counter is where their answer lives.
 What are you allowed to do after the first press? If the only thing you can do is press again and
 read what comes out, both boxes give you zero. They did before you pressed the first time, too.
@@ -8392,11 +8455,7 @@ You gained no new guarantee about the next printed number. Open a little window 
 counter. Let me look now or after any number of further presses. Before the first press I could
 see zero by looking right away. After it every permitted look shows at least one. The first press
 earned that guarantee. Somebody who wanted a count had a reason to ask for the window.
-
-
-
-                                               152
-Here’s how to try the same test on any box. Give it its input. Say when you may look, which
+Here’s how to try the same test on any box. Give it its input. Say when you may look, which
 buttons you may press on the way, and what would count as getting your answer right. Collect
 everything those allowed trials could show you from here. If even one would fail, the box can’t
 guarantee a pass. If every permitted trial passes, it can. For these experiments give the reader
@@ -8436,7 +8495,9 @@ those ten. Suppose all ten were zeros. Can you now guarantee that the stream wil
 forever? After any finite number of zeros it could still start printing ones and carry on doing
 that. The stream that prints only zeros does have limit zero. No finite look so far guarantees
 that limit while the other continuation is allowed. What you ask to read decides which of those
-two answers you have.
+
+                                              154
+two answers you have.
 
 
 26.2    Could the tape clerk keep the whole thing?
@@ -8445,10 +8506,7 @@ Two boxes show 12. You lend me either box and ask me to double the number. I giv
 Now you ask for the bit of memory you lent the calculation. One box gives back your zero. The
 other has a one in its place. Both screens were telling the truth. Which box I had mattered all
 along to somebody who wanted that bit back.
-
-
-                                              153
-Let’s give the word represents a job we can check. Name the buttons you can press and the
+Let’s give the word represents a job we can check. Name the buttons you can press and the
 things you may read. Count the price on each receipt if you can see it. Count a refused press as
 a reply too. For now a given button in a given state always has one outcome. Two states may
 share one name upstairs if every finite sequence of presses gives the same replies, including what
@@ -8488,7 +8546,10 @@ very same buttons to get there. This clerk may use a ridiculous amount of paper,
 reply arrives after finitely many tape moves. If we also promise a fixed drawer of paper or a
 deadline, we have taken on another job.
 So when the clerk gets the complete effective description, the bit can come back in the simulated
-box exactly where you left it. When the clerk gets only the number 12, which of the two boxes
+
+
+                                                155
+box exactly where you left it. When the clerk gets only the number 12, which of the two boxes
 was handed over? There is a room bound here too. Lend a box any one of 2k strings of k bits,
 take the input away, and ask later for the whole string. Two different loans cannot leave the
 same complete surviving state. The same request from that state would have to return two
@@ -8497,9 +8558,7 @@ The bound is tight for this job. Keep the k bits and hand them back. To find out
 squares the tape clerk used to do that, we would have to count the clerk’s own squares.
 The word effective matters. Imagine an open latch with a program number on its starting slip.
 One press shuts the latch and displays whether that program will ever stop on its own number.
-
-                                                154
-Keep the answer once shut and price a press at one. This is a mathematical transition rule with
+Keep the answer once shut and price a press at one. This is a mathematical transition rule with
 a kept rise. If a tape clerk could prepare that open start from the number and always report this
 button’s answer in finite time, we could decide the halting problem. Write a trick program that
 asks the decider about its input and loops when the decider predicts a stop and stops otherwise.
@@ -8514,8 +8573,7 @@ clerk a working rule for going up a floor, coming back down and reading the lamp
 from a known ground floor. However many floors there are, every finite visit can be followed one
 instruction at a time. Saying there is always another floor tells us how far we may ask to go.
 What determines whether the clerk can follow is how the answers on those floors are supplied.
-
-Proposition 26.25 (Finite-trial representation). [shown] On reachable states let D(s, w) be the
+Proposition 26.27 (Finite-trial representation). [shown] On reachable states let D(s, w) be the
 complete observed dialogue for the finite command word w, including the initial reading, replies
 and successive readings. Put s ∼ t when D(s, w) = D(t, w) for every w. For deterministic total
 button rules (including any specified refusal), this equivalence gives a machine on the classes.
@@ -8542,18 +8600,17 @@ prefix is the dialogue already emitted by determinism. Emit the new entry. The e
 supplies the initial reading. This construction also works when hidden data have no effective
 encoding.
 
-Remark 26.26 (Whose the pieces are). [cited] A question kept from a state on is Chandy and
+                                                156
+Remark 26.28 (Whose the pieces are). [cited] A question kept from a state on is Chandy and
 Lamport’s stable property, taken at the state where it becomes fixed either way. The relation
 s ⇝ t with t ⇝ s sorts the states into the strongly connected components of the graph of
 moves, and a step with no way back is a step from one component to another. On finitely many
-states, clause (c) of Theorem 26.19 is Zermelo’s recurrence in the finite form of Proposition 5.5.
+states, clause (c) of Theorem 26.21 is Zermelo’s recurrence in the finite form of Proposition 5.5.
 Whether a question is kept at a given state is not something a program can always decide: for
 the question “stopped,” deciding whether it is kept at no is deciding whether the machine never
 stops (Turing, 1936; the diagonal of Proposition 13.1).
 
-
-                                                155
-Theorem 26.27 (The direction). [shown, with “computes” as in Definition 26.21] Settling is
+Theorem 26.29 (The direction). [shown, with “computes” as in Definition 26.23] Settling is
 what computing is, and every computer is its shadow. Precisely, for every machine:
 
  (a) a run from s to t has computed something exactly when K(t) ̸⊆ K(s), which is exactly
@@ -8573,13 +8630,13 @@ what computing is, and every computer is its shadow. Precisely, for every machin
  (e) every machine with a run that leaves its start is what remains of a Thiele machine when
      its box is covered and every price is set to zero.
 
-Proof. (a) Theorem 26.18(c) and Theorem 26.19(b). (b) Theorem 26.18(d), (e). (c) Theo-
-rem 26.18(e). (d) Theorem 26.19(c), (d). (e) Theorem 26.16.
+Proof. (a) Theorem 26.20(c) and Theorem 26.21(b). (b) Theorem 26.20(d), (e). (c) Theo-
+rem 26.20(e). (d) Theorem 26.21(c), (d). (e) Theorem 26.16.
 
 Argued in Chapter 23 of the book.
 
 
 
 
-                                             156
+                                               157
 

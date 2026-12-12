@@ -11,7 +11,7 @@ counterexamples that show which premises do work.
 | `Substrate.v` | The abstract computational substrate as a Coq typeclass: programs, runs, behavioral equivalence, representability, and a recursion theorem as a premise |
 | `NatSubstrateInstance.v` | A substrate over `nat`-coded programs whose recursion theorem holds by construction (`nat_structural_shortcut_undecidable`, `nat_self_undecidable`) |
 | `LRecursion.v` | The weak call-by-value lambda calculus L built from its reduction rules: Kleene's second recursion theorem (`second_recursion`), Rice's theorem (`L_rice`) and undecidable halting (`L_halting_undecidable`) |
-| `Kernel.v`, `KernelTM.v` | A toy Turing-machine-shaped machine with a cost field, and its bounded executor (`tm_is_turing_complete`) |
+| `Kernel.v`, `KernelTM.v` | A toy Turing-machine-shaped machine with a cost field, and its bounded executor (`run_tm_reproduces_final_state`, which holds by construction and is not a universality result; see [`../computability/`](../computability/)) |
 | `ProperSubsumption.v` | Every Turing program of the toy machine runs as a Thiele program, and the toy Thiele step strictly extends it (`thiele_simulates_turing`, `thiele_strictly_extends_turing`) |
 
 ## Record-carrying machines and the record axis

@@ -5594,8 +5594,8 @@
       "line": 70
     },
     {
-      "id": "coq/kernel/foundation/KernelTM.v:73:theorem:tm_is_turing_complete",
-      "name": "tm_is_turing_complete",
+      "id": "coq/kernel/foundation/KernelTM.v:73:theorem:run_tm_reproduces_final_state",
+      "name": "run_tm_reproduces_final_state",
       "kind": "Theorem",
       "file": "coq/kernel/foundation/KernelTM.v",
       "line": 73
@@ -62387,49 +62387,49 @@
       "toFile": "minimal/Task.v"
     },
     {
-      "from": "tm_is_turing_complete",
+      "from": "run_tm_reproduces_final_state",
       "to": "program",
-      "fromId": "coq/kernel/foundation/KernelTM.v:73:theorem:tm_is_turing_complete",
+      "fromId": "coq/kernel/foundation/KernelTM.v:73:theorem:run_tm_reproduces_final_state",
       "toId": "coq/kernel/foundation/Kernel.v:50:definition:program",
       "fromFile": "coq/kernel/foundation/KernelTM.v",
       "toFile": "coq/kernel/foundation/Kernel.v"
     },
     {
-      "from": "tm_is_turing_complete",
+      "from": "run_tm_reproduces_final_state",
       "to": "run_tm",
-      "fromId": "coq/kernel/foundation/KernelTM.v:73:theorem:tm_is_turing_complete",
+      "fromId": "coq/kernel/foundation/KernelTM.v:73:theorem:run_tm_reproduces_final_state",
       "toId": "coq/kernel/foundation/KernelTM.v:53:fixpoint:run_tm",
       "fromFile": "coq/kernel/foundation/KernelTM.v",
       "toFile": "coq/kernel/foundation/KernelTM.v"
     },
     {
-      "from": "tm_is_turing_complete",
+      "from": "run_tm_reproduces_final_state",
       "to": "TuringMachine",
-      "fromId": "coq/kernel/foundation/KernelTM.v:73:theorem:tm_is_turing_complete",
+      "fromId": "coq/kernel/foundation/KernelTM.v:73:theorem:run_tm_reproduces_final_state",
       "toId": "coq/kernel/foundation/KernelTM.v:63:record:TuringMachine",
       "fromFile": "coq/kernel/foundation/KernelTM.v",
       "toFile": "coq/kernel/foundation/KernelTM.v"
     },
     {
-      "from": "tm_is_turing_complete",
+      "from": "run_tm_reproduces_final_state",
       "to": "initial_state_for",
-      "fromId": "coq/kernel/foundation/KernelTM.v:73:theorem:tm_is_turing_complete",
+      "fromId": "coq/kernel/foundation/KernelTM.v:73:theorem:run_tm_reproduces_final_state",
       "toId": "coq/kernel/foundation/KernelTM.v:69:definition:initial_state_for",
       "fromFile": "coq/kernel/foundation/KernelTM.v",
       "toFile": "coq/kernel/foundation/KernelTM.v"
     },
     {
-      "from": "tm_is_turing_complete",
+      "from": "run_tm_reproduces_final_state",
       "to": "final_state_for",
-      "fromId": "coq/kernel/foundation/KernelTM.v:73:theorem:tm_is_turing_complete",
+      "fromId": "coq/kernel/foundation/KernelTM.v:73:theorem:run_tm_reproduces_final_state",
       "toId": "coq/kernel/foundation/KernelTM.v:70:definition:final_state_for",
       "fromFile": "coq/kernel/foundation/KernelTM.v",
       "toFile": "coq/kernel/foundation/KernelTM.v"
     },
     {
-      "from": "tm_is_turing_complete",
+      "from": "run_tm_reproduces_final_state",
       "to": "program",
-      "fromId": "coq/kernel/foundation/KernelTM.v:73:theorem:tm_is_turing_complete",
+      "fromId": "coq/kernel/foundation/KernelTM.v:73:theorem:run_tm_reproduces_final_state",
       "toId": "minimal/EditionCapacity.v:27:fixpoint:program",
       "fromFile": "coq/kernel/foundation/KernelTM.v",
       "toFile": "minimal/EditionCapacity.v"
@@ -192217,6 +192217,9 @@
     "run_tm": [
       "coq/kernel/foundation/KernelTM.v:53:fixpoint:run_tm"
     ],
+    "run_tm_reproduces_final_state": [
+      "coq/kernel/foundation/KernelTM.v:73:theorem:run_tm_reproduces_final_state"
+    ],
     "run_writer": [
       "coq/kernel/nfi/CostSemanticsComparison.v:78:fixpoint:run_writer"
     ],
@@ -193257,9 +193260,6 @@
     ],
     "tm_input": [
       "coq/kernel/nfi/TuringComplete.v:41:definition:tm_input"
-    ],
-    "tm_is_turing_complete": [
-      "coq/kernel/foundation/KernelTM.v:73:theorem:tm_is_turing_complete"
     ],
     "tm_jump_lift_is_thiele": [
       "coq/kernel/nfi/PreorderTuring.v:54:corollary:tm_jump_lift_is_thiele"
@@ -194342,7 +194342,7 @@
       "coq/kernel/foundation/GrowingRecord.v:9:theorem:growing_record_decomposes_holds",
       "coq/kernel/foundation/Kernel.v:81:definition:claim_tape_zero",
       "coq/kernel/foundation/Kernel.v:93:definition:program_is_turing",
-      "coq/kernel/foundation/KernelTM.v:73:theorem:tm_is_turing_complete",
+      "coq/kernel/foundation/KernelTM.v:73:theorem:run_tm_reproduces_final_state",
       "coq/kernel/foundation/LRecursion.v:151:lemma:star_app",
       "coq/kernel/foundation/LRecursion.v:243:lemma:mk_lam_spec",
       "coq/kernel/foundation/LRecursion.v:252:lemma:mk_var_spec",

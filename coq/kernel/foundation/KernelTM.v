@@ -12,7 +12,7 @@
     an advance-only branch: it does not zero the tape and does not charge μ.
     Costful or tape-zeroing semantics are not given here.
 
-    [tm_is_turing_complete] reuses the machine's own program, so the theorem is tautological by construction. The useful content is the explicit [step_tm] and [run_tm] definition.
+    [run_tm_reproduces_final_state] reuses the machine's own program, so it holds by construction; it is not a universality result. The useful content is the explicit [step_tm] and [run_tm] definition. Universality is proved in kernel/computability (Universal.v, Converse.v) on the Turing machines of ProperSubsumption.v.
 
     The review boundary is the stated toy semantics: [H_ClaimTapeIsZero] must not be treated elsewhere as if it erased the tape or charged μ.
 
@@ -70,7 +70,7 @@ Definition initial_state_for (M : TuringMachine) : state := tm_initial M.
 Definition final_state_for (M : TuringMachine) : state :=
   run_tm (tm_steps M) (tm_program M) (tm_initial M).
 
-Theorem tm_is_turing_complete :
+Theorem run_tm_reproduces_final_state :
   forall (M : TuringMachine),
     exists (p : program),
       run_tm (tm_steps M) p (initial_state_for M) = final_state_for M.

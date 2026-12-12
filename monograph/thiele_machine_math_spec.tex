@@ -5805,6 +5805,71 @@ inspection.
 
 \argued{sec:shown-chosen}
 
+\subsection*{The same computing power}
+
+\begin{definition}[Computing a relation]\label{spec:computes-relation} \kind{chosen}
+Let $(S,I,\step,\rd,\cost)$ with starts $S_0$ be a Thiele machine. Take a move $\iota\in I$, a map
+$\mathrm{in}:X\to S$, a set $H\subseteq S$ of stopped states and a map $\mathrm{out}:S\to Y$, and write
+$s_n=\run(\iota^n,\mathrm{in}(x))$. The machine \emph{computes} a relation $f\subseteq X\times Y$ by
+$(\iota,\mathrm{in},H,\mathrm{out})$ when $\mathrm{in}(x)\in S_0$ for every $x$, and $(x,y)\in f$ exactly when
+some $n$ has $s_n\in H$, $\mathrm{out}(s_n)=y$ and $s_k\notin H$ for every $k<n$.
+\end{definition}
+
+\begin{theorem}[Thiele machines and Turing machines compute the same relations]\label{spec:same-power}
+\kind{shown}
+Here a Turing machine has states and symbols in $\mathbb N$, blank $0$, a tape that runs on without end in
+both directions and a partial table $\delta(q,a)\in\mathbb N\times\mathbb N\times\{\mathrm L,\mathrm R,
+\mathrm{stay}\}$; a \emph{finite} table is a finite list of entries. Write $\delta:w\Downarrow t$ when
+$\delta$, started in its start state with the input $w$ on its tape, halts with the tape $t$. A
+\emph{program} is a program of the language whose statements add one to a register, take one from it
+(stopping at zero), test it for zero, loop while it is not zero, and run statements in order.
+\begin{enumerate}[label=(\alph*)]
+\item (every Turing machine) Let $\delta$ be any table. The machine on pairs of a configuration and a box,
+whose one move takes a step of $\delta$ (staying put once halted) and puts the box up, priced $1$, read
+through the box, with the configurations with the box down as starts, is a Thiele machine. It computes
+$\{(w,t):\delta:w\Downarrow t\}$, with the move, the start configuration on $w$ with the box down, the
+halted configurations and the tape as $\iota$, $\mathrm{in}$, $H$ and $\mathrm{out}$.
+\item (one universal machine) There are one finite table $U$, a map $c$ from a finite table and an input
+to an input, and a map $r$ from tapes to tapes, such that for every finite table $M$, input $w$ and tape $t$:
+$M:w\Downarrow t$ exactly when $U:c(M,w)\Downarrow t'$ for some $t'$ with $r(t')=t$. The one Thiele machine
+that (a) builds from $U$ computes, from the pair $(M,w)$, the tapes $t$ with $M:w\Downarrow t$, for every
+finite table $M$.
+\item (the converse) Call a Thiele machine \emph{effective} when its states, moves and readings have number
+codes and programs compute the code of $\step(s,i)$ from the codes of $s$ and $i$, the price $\cost(i)$
+from the code of $i$, and the code of $\rd(s)$ from the code of $s$. Then one finite table, given the
+code of $s$ and the codes of a list of moves $\tau$, halts with the codes of $\run(\tau,s)$, its total
+price and its reading on its tape. If moreover the machine computes $f$ by $(\iota,\mathrm{in},H,
+\mathrm{out})$ and programs compute the code of $\mathrm{in}(x)$ from a code of $x$, whether $s\in H$ from
+the code of $s$, and an injective code of $\mathrm{out}(s)$ from the code of $s$, then a finite table,
+started on the code of $x$, halts with the code of $y$ readable from its tape exactly when $(x,y)\in f$;
+and $U$ does the same, given that table.
+\end{enumerate}
+So the two models compute the same relations; Thiele machines compute nothing beyond Turing machines. What
+separates the models is part (c) of Theorem~\ref{spec:blindfold}: the box and the price, which no function
+of the tape's picture gives.
+\end{theorem}
+
+\begin{proof}
+(a) The box only goes up, the first move from a start raises it, and every move costs $1$; once the box is
+covered, the moves are exactly the steps of $\delta$, so the run stops at the step where $\delta$ halts,
+with the same tape.
+
+(b) Write an interpreter for finite tables as a program: it keeps the table, the state and the three parts
+of the tape as numbers coded by Cantor's pairing, looks up the entry for the state and the symbol under
+the head, writes, moves and repeats, and halts when no entry applies. Compile programs to finite tables:
+register $x$ becomes a column on the tape, cell $j$ carrying the bit for $x$ exactly when $j$ is below the
+register's value, and each statement becomes a few states that walk out along the tape, change or test
+the column, and walk back. The compiled table halts exactly when the program does, with the registers
+readable from its tape. $U$ is the interpreter compiled; (a) applied to $U$ gives the Thiele machine.
+
+(c) The program that runs the given programs in turn, the step program once for each move of the list
+while it adds up the prices, is compiled as in (b). For $f$, the program computes the code of
+$\mathrm{in}(x)$, then tests for $H$ and, while the state is not stopped, applies the step program to it;
+when the test passes it computes the code of the output. By the definition of computing, it halts exactly
+when the Thiele run reaches its first stopped state, and the injective code of the output gives back $y$.
+Its compiled table, run by $U$ as in (b), does the same.
+\end{proof}
+
 \subsection*{What a run computes}
 
 Throughout, $(S,I,\step)$ is any machine, with no condition on $S$ or $I$. Write $s\rightsquigarrow t$ when

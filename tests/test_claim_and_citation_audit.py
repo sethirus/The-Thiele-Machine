@@ -110,6 +110,7 @@ def test_retired_theorem_names_are_not_still_cited():
         "mac_refutes_strong_criterion",
         "capability_refutes_strong_criterion",
         "public_log_confirms",
+        "tm_is_turing_complete",
     }
     documents = [
         ROOT / "README.md",

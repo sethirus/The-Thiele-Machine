@@ -689,7 +689,7 @@ Print Assumptions Kernel.GrowingRecord.bits_chain_counts_nodup.
 Print Assumptions Kernel.GrowingRecord.bit_count_le_length.
 Print Assumptions Kernel.GrowingRecord.chain_needs_bits_holds.
 (* === Kernel.KernelTM : 1 addressable theorems (unaddressable: 0) === *)
-Print Assumptions Kernel.KernelTM.tm_is_turing_complete.
+Print Assumptions Kernel.KernelTM.run_tm_reproduces_final_state.
 (* === Kernel.LRecursion : 46 addressable theorems (unaddressable: 0) === *)
 Print Assumptions Kernel.LRecursion.bound_mono.
 Print Assumptions Kernel.LRecursion.subst_bound.
