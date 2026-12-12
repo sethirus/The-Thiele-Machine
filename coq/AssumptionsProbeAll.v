@@ -107,6 +107,7 @@ Require Kernel.ShadowLift.
 Require Kernel.ShadowPricing.
 Require Kernel.ShadowTuring.
 Require Kernel.StructuralUndecidability.
+Require Kernel.TuringComplete.
 Require Kernel.UniversalCertificationCost.
 Require Kernel.CasperFFG.
 Require Kernel.CasperForkWitness.
@@ -1505,6 +1506,12 @@ Print Assumptions Kernel.ShadowTuring.tm_checked_printed_unchecked.
 (* === Kernel.StructuralUndecidability : 2 addressable theorems (unaddressable: 0) === *)
 Print Assumptions Kernel.StructuralUndecidability.structural_shortcut_undecidable.
 Print Assumptions Kernel.StructuralUndecidability.admits_shortcut_not_decidable.
+(* === Kernel.TuringComplete : 5 addressable theorems (unaddressable: 0) === *)
+Print Assumptions Kernel.TuringComplete.tick_lift_is_thiele.
+Print Assumptions Kernel.TuringComplete.tick_lift_run.
+Print Assumptions Kernel.TuringComplete.tick_lift_shadow.
+Print Assumptions Kernel.TuringComplete.tick_lift_computes.
+Print Assumptions Kernel.TuringComplete.turing_complete.
 (* === Kernel.UniversalCertificationCost : 7 addressable theorems (unaddressable: 0) === *)
 Print Assumptions Kernel.UniversalCertificationCost.universal_nfi_any_substrate.
 Print Assumptions Kernel.UniversalCertificationCost.every_toll_system_pays_the_floor.
