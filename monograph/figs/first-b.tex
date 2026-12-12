@@ -1,0 +1,12 @@
+\begin{thfigure}{Try $ba$: start on row $b$ and move across to column $a$. Where could the light still be out after both letters?}
+\begin{tikzpicture}[x=1cm,y=1cm]
+\node[th label] at (2.8,2.75) {second letter};
+  \node[th label] at (-.95,1.05) {first letter};
+  \foreach \i/\letter in {0/a,1/b}{
+    \node at ({1.65+2.3*\i},2.22) {\letter};
+    \node at (.11,{1.52-\i}) {\letter};}
+  \foreach \x/\y/\s in {0/1/off,1/1/on,0/0/on,1/0/on}{
+    \draw[th pen] ({.5+2.3*\x},\y) rectangle +(2.3,1);
+    \node[th label] at ({1.65+2.3*\x},\y+.50) {\s};}
+\end{tikzpicture}
+\end{thfigure}

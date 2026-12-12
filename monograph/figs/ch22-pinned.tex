@@ -1,0 +1,34 @@
+\begin{thfigure}{A pinned penny is drawn with a pin through it. On 4, 6 and 7 nothing is pinned. On 2, 4 and 6 everything is, and the board stops at 6, yet its wall number is 7. Lift the penny off 4 and the wall number is 9: two squares for the mark, not three.}
+\begin{tikzpicture}[x=1cm,y=1cm]
+  \renewcommand{\thcw}{0.9}\renewcommand{\thch}{0.72}\renewcommand{\thpr}{0.25}
+  % the wall number, planted as a flag at the far edge of its square
+  \newcommand{\flag}[2]{%
+    \thline[th red,line width=0.9pt]{({(#2+1)*\thcw},{#1-0.1}) -- ({(#2+1)*\thcw},{#1+1.42})}
+    \fill[th-red] ({(#2+1)*\thcw},{#1+1.42}) -- ({(#2+1)*\thcw+0.42},{#1+1.28}) -- ({(#2+1)*\thcw},{#1+1.14}) -- cycle;}
+  % three in hand, nothing pinned
+  \begin{scope}[shift={(0,4.7)}]
+    \thstrip{0}{9}\thnums{0}{9}\thpenny{0}{4}\thpenny{0}{6}\thpenny{0}{7}
+    \flag{0}{7}
+    \node[th label,anchor=west] at (9.45,0.62) {nothing pinned};
+    \node[th redlabel,anchor=west] at (9.45,0.14) {wall number 7};
+  \end{scope}
+  % every penny pinned
+  \begin{scope}[shift={(0,2.35)}]
+    \thstrip{0}{9}\thnums{0}{9}
+    \foreach \k in {2,4,6}{\thpenny{0}{\k}\thpin{0}{\k}}
+    \flag{0}{7}
+    \node[th label,anchor=west] at (9.45,0.62) {all three pinned,};
+    \node[th label,anchor=west] at (9.45,0.14) {and it stops at 6};
+    \node[th redlabel,anchor=west] at (9.45,-0.34) {wall number 7};
+  \end{scope}
+  % the penny on 4 lifted
+  \thstrip{0}{9}\thnums{0}{9}
+  \thpenny{0}{2}\thlifted{0}{4}\thpenny{0}{6}\thpin{0}{6}
+  \thtally{4.05}{1.02}
+  \node[th redlabel,anchor=west] at (4.2,1.02) {one mark};
+  \flag{0}{9}
+  \node[th label,anchor=west] at (9.45,0.62) {only 6 is pinned,};
+  \node[th label,anchor=west] at (9.45,0.14) {and it gets to 9};
+  \node[th redlabel,anchor=west] at (9.45,-0.34) {wall number 9};
+\end{tikzpicture}
+\end{thfigure}

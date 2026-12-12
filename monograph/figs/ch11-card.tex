@@ -1,0 +1,30 @@
+\begin{thfigure}{Open the folded card on the left. Each snip opens into one hole across the crease (middle). Cut along the crease and slide the halves apart (right). Choose a notch on the upper half and find its partner directly below it.}
+\begin{tikzpicture}[x=1cm,y=1cm]
+  \begin{scope}
+    \draw[th pen,fill=th-paper] (0,0) -- (0.64,0) -- (0.8,0.18) -- (0.96,0)
+      -- (1.64,0) -- (1.8,0.18) -- (1.96,0)
+      -- (2.64,0) -- (2.8,0.18) -- (2.96,0) -- (3.4,0)
+      -- (3.4,0.9) -- (0,0.9) -- cycle;
+    \node[th small] at (1.7,-0.38) {three snips in the fold};
+  \end{scope}
+  \begin{scope}[shift={(4.1,0.45)}]
+    \draw[th pen,fill=th-paper] (0,-0.9) rectangle (3.4,0.9);
+    \draw[th pen,dashed] (0,0) -- (3.4,0);
+    \foreach \x in {0.8,1.8,2.8}{
+      \draw[th pen,fill=white] (\x-0.16,0) -- (\x,0.18) -- (\x+0.16,0) -- (\x,-0.18) -- cycle;
+    }
+    \node[th small] at (1.7,-1.25) {cut along the crease};
+  \end{scope}
+  \begin{scope}[shift={(8.2,0.45)}]
+    \foreach \dir in {-1,1}{
+      \begin{scope}[yscale=\dir,yshift=0.16cm]
+        \draw[th pen,fill=th-paper] (0,0) -- (0.64,0) -- (0.8,0.18) -- (0.96,0)
+          -- (1.64,0) -- (1.8,0.18) -- (1.96,0)
+          -- (2.64,0) -- (2.8,0.18) -- (2.96,0) -- (3.4,0)
+          -- (3.4,0.9) -- (0,0.9) -- cycle;
+      \end{scope}
+    }
+    \node[th small] at (1.7,-1.39) {three matching pairs};
+  \end{scope}
+\end{tikzpicture}
+\end{thfigure}

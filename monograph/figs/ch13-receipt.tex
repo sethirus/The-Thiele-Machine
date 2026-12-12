@@ -1,0 +1,58 @@
+\begin{thfigure}{You see both plays. The visitor sees only the final square and the tally. Here CHECK costs zero and STAMP costs one. Cover the headings and arrows. Compare the coins and count the tally marks.}
+\begin{tikzpicture}[x=1cm,y=1cm]
+  \definecolor{th-sheet}{RGB}{252,250,245}
+  % a hand-drawn box: four strokes, each running a hair past the corner
+  \newcommand{\thsq}[4]{%
+    \thline{({#1-0.06},{#2+0.01*rand}) -- ({#3+0.05},{#2+0.012*rand})}
+    \thline{({#3+0.012*rand},{#2-0.05}) -- ({#3+0.01*rand},{#4+0.06})}
+    \thline{({#3+0.06},{#4+0.01*rand}) -- ({#1-0.04},{#4+0.012*rand})}
+    \thline{({#1+0.01*rand},{#4+0.05}) -- ({#1+0.012*rand},{#2-0.06})}}
+  % one board: the sheet with its shadow, NO and YES, the coin in YES, the stamp, the tally line
+  \def\board{%
+    \fill[th lighthatch] (0.18,-0.18) -- (6.18,-0.18) -- (6.18,3.75) -- (6.0,3.8) -- (6.0,0) -- (0.18,0) -- cycle;
+    \fill[th-sheet] (0,0) -- (6.0,0) -- (6.0,3.8) -- (5.65,4.15) -- (0,4.15) -- cycle;
+    \thline{(0,0) -- (6.0,0) -- (6.0,3.8)}
+    \thline{(5.65,4.15) -- (0,4.15) -- (0,0)}
+    \fill[th hatch] (6.0,3.8) -- (5.65,4.15) -- (5.69,3.84) -- cycle;
+    \thline{(6.0,3.8) -- (5.69,3.84) -- (5.65,4.15) -- cycle}
+    \thsq{0.75}{1.55}{2.25}{2.85}
+    \thsq{3.75}{1.5}{5.25}{2.8}
+    \node[font=\scshape\small,text=th-ink] at (1.5,2.6) {no};
+    \node[font=\scshape\small,text=th-ink] at (4.5,2.55) {yes};
+    % where the coin was
+    \draw[th faint,dash pattern=on 1.4pt off 1.4pt] (1.5,2.03) circle (0.3);
+    % the coin, in YES
+    \fill[th hatch] (4.55,1.98) circle (0.3);
+    \fill[th-sheet] (4.5,2.03) circle (0.3);
+    \begin{scope}
+      \clip (4.5,2.03) circle (0.3);
+      \fill[th hatch,even odd rule] (4.5,2.03) circle (0.3) (4.45,2.08) circle (0.28);
+      \fill[th lighthatch] (4.5,2.03) circle (0.21);
+      \fill[th-sheet] (4.47,2.06) circle (0.19);
+    \end{scope}
+    \thdot{4.5}{2.03}{0.3}
+    \thring[th pen,line width=0.45pt]{4.5}{2.03}{0.22}
+    % the stamp
+    \thline[th red,th tip]{(2.38,2.4) .. controls (2.75,2.85) and (3.25,2.85) .. (3.62,2.4)}
+    \node[th redlabel,font=\itshape\footnotesize] at (3.0,3.02) {the stamp};
+    % the tally line
+    \thline{(0.6,0.55) -- (5.4,0.53)}
+    \node[th small,anchor=north west] at (0.55,0.5) {tally};}
+  % ================= the player who checked first =================
+  \begin{scope}[rotate=-1.2]
+    \board
+    \node[th caps,text=th-ink,anchor=north west] at (0.2,3.98) {checked, then stamped};
+    % CHECK: a look that leaves the coin where it is
+    \thline[th pen,th tip]{(0.68,2.55) .. controls (-0.02,3.2) and (0.05,1.35) .. (0.66,1.92)}
+    \node[th small,anchor=west] at (0.12,3.22) {\textup{\textsc{check}}: pass (free)};
+    % what CHECK was charged, then the stamp's one mark
+    \draw[th red,line width=1.1pt] (1.12,0.68) -- (1.18,1.08);
+  \end{scope}
+  % ================= the player who only stamped =================
+  \begin{scope}[shift={(6.75,-0.1)},rotate=1.0]
+    \board
+    \node[th caps,text=th-ink,anchor=north west] at (0.2,3.98) {stamped, no check};
+    \draw[th red,line width=1.1pt] (1.12,0.68) -- (1.18,1.08);
+  \end{scope}
+\end{tikzpicture}
+\end{thfigure}

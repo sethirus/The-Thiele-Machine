@@ -1,0 +1,64 @@
+\begin{thfigure}{Start with the coin as drawn. Trace the arrow between the boxes on the first stamp and the loop on the second. Put one stroke on your tally each time. Why are there two strokes when the coin changed boxes only once?}
+\begin{tikzpicture}[x=1cm,y=1cm]
+  \definecolor{th-sheet}{RGB}{252,250,245}
+  % a hand-drawn box: four strokes, each running a hair past the corner
+  \newcommand{\thsq}[4]{%
+    \thline{({#1-0.07},{#2+0.01*rand}) -- ({#3+0.06},{#2+0.012*rand})}
+    \thline{({#3+0.012*rand},{#2-0.06}) -- ({#3+0.01*rand},{#4+0.07})}
+    \thline{({#3+0.07},{#4+0.01*rand}) -- ({#1-0.05},{#4+0.012*rand})}
+    \thline{({#1+0.01*rand},{#4+0.06}) -- ({#1+0.012*rand},{#2-0.07})}}
+  % the sheet, lying a little crooked, with its shadow engraved under it
+  \begin{scope}[rotate=-1.5]
+    \fill[th lighthatch] (0.22,-0.22) -- (11.22,-0.22) -- (11.22,5.5) -- (11.0,5.55) -- (11.0,0) -- (0.22,0) -- cycle;
+    \fill[th-sheet] (0,0) -- (11,0) -- (11,5.55) -- (10.55,6.0) -- (0,6.0) -- cycle;
+    \thline{(0,0) -- (11,0) -- (11,5.55)}
+    \thline{(10.55,6.0) -- (0,6.0) -- (0,0)}
+    % the dog-eared corner
+    \fill[th hatch] (11,5.55) -- (10.55,6.0) -- (10.6,5.6) -- cycle;
+    \thline{(11,5.55) -- (10.6,5.6) -- (10.55,6.0) -- cycle}
+  \end{scope}
+  % the two boxes
+  \thsq{1.2}{2.3}{3.9}{4.6}
+  \thsq{6.5}{2.2}{9.2}{4.5}
+  \node[font=\scshape,text=th-ink] at (2.55,4.2) {no};
+  \node[font=\scshape,text=th-ink] at (7.85,4.1) {yes};
+  \node[th small] at (2.55,1.9) {not done};
+  \node[th small] at (7.85,1.8) {done};
+  % the coin, sitting in NO, lit from the upper left
+  \fill[th hatch] (2.62,3.13) circle (0.5);
+  \fill[th-sheet] (2.55,3.2) circle (0.5);
+  \begin{scope}
+    \clip (2.55,3.2) circle (0.5);
+    \fill[th hatch,even odd rule] (2.55,3.2) circle (0.5) (2.47,3.28) circle (0.47);
+    \fill[th lighthatch] (2.55,3.2) circle (0.36);
+    \fill[th-sheet] (2.5,3.25) circle (0.33);
+  \end{scope}
+  \thdot{2.55}{3.2}{0.5}
+  \thring[th pen,line width=0.45pt]{2.55}{3.2}{0.38}
+  % the stamp: NO goes to YES, YES goes to YES
+  \thline[th red,th tip]{(4.05,3.55) .. controls (4.8,4.25) and (5.7,4.2) .. (6.38,3.45)}
+  \thline[th red,th tip]{(9.32,3.95) .. controls (10.7,4.8) and (10.7,2.15) .. (9.34,2.95)}
+  \node[th redlabel] at (5.2,4.55) {the stamp};
+  % the line for tally marks, and the pencil that keeps them
+  \thline{(1.2,1.05) -- (6.3,1.02)}
+  \node[th small,anchor=north west] at (1.15,0.9) {tally};
+  \begin{scope}[shift={(10.75,0.2)},rotate=168]
+    % eraser and ferrule
+    \thline{(0.12,-0.13) -- (0.38,-0.13) -- (0.38,0.13) -- (0.12,0.13) arc[start angle=90,end angle=270,radius=0.13]}
+    \fill[th lighthatch] (0.38,-0.13) rectangle (0.66,0.13);
+    \thline{(0.38,-0.13) rectangle (0.66,0.13)}
+    \draw[th pen,line width=0.4pt] (0.47,-0.13) -- (0.47,0.13) (0.57,-0.13) -- (0.57,0.13);
+    % the body, its lower face in shade
+    \fill[th hatch] (0.66,0.045) rectangle (3.55,0.13);
+    \thline{(0.66,-0.13) -- (3.55,-0.13)}
+    \thline{(0.66,0.13) -- (3.55,0.13)}
+    \draw[th ghost] (0.66,-0.045) -- (3.55,-0.045) (0.66,0.045) -- (3.55,0.045);
+    % the sharpened wood and the lead
+    \fill[th lighthatch] (3.55,0.13) .. controls (3.6,0.07) and (3.62,-0.07) .. (3.55,-0.13) -- (4.08,-0.035) -- (4.08,0.035) -- cycle;
+    \thline{(3.55,0.13) .. controls (3.6,0.07) and (3.62,-0.07) .. (3.55,-0.13)}
+    \thline{(3.55,0.13) -- (4.08,0.035)}
+    \thline{(3.55,-0.13) -- (4.08,-0.035)}
+    \fill[th-ink] (4.08,0.035) -- (4.27,0) -- (4.08,-0.035) -- cycle;
+  \end{scope}
+\end{tikzpicture}
+\end{thfigure}

@@ -1,0 +1,61 @@
+\begin{thfigure}{Three machines in a line, grouped two ways. The grouping changes nothing about who waits for whom, so it's one machine written twice.}
+\begin{tikzpicture}[x=1cm,y=1cm]
+  \def\cupscale{0.5}
+  \def\cupbody#1#2{% bottom half-width, top half-width
+    \fill[th-paper] (-#1,0) -- (-#2,1.3) -- (#2,1.3) -- (#1,0) arc[start angle=0,end angle=-180,x radius=#1,y radius=0.12] -- cycle;
+    \foreach \t/\o in {0.4/0.16,0.52/0.24,0.63/0.32,0.72/0.42,0.8/0.52,0.86/0.62,0.91/0.72,0.95/0.84}{%
+      \draw[th-ink,line width=0.3pt,opacity=\o] ({#1*\t},{-0.12*sin(acos(\t))}) -- ({#2*\t},{1.3-0.09*sin(acos(\t))});}
+    \thline{(-#1,0) -- (-#2,1.3)}
+    \thline{(#1,0) -- (#2,1.3)}
+    \thline{(-#1,0) arc[start angle=180,end angle=360,x radius=#1,y radius=0.12]}}
+  \def\cupdown#1#2{%
+    \begin{scope}[shift={({#1},{#2})},scale=\cupscale]
+      \fill[th lighthatch] (0.75,0.0) ellipse [x radius=0.95,y radius=0.16];
+      \fill[th hatch] (0.45,0.0) ellipse [x radius=0.45,y radius=0.12];
+      \cupbody{0.62}{0.47}
+      \thline{(0,1.3) ellipse [x radius=0.47,y radius=0.085]}
+      \draw[th-ink,line width=0.35pt,opacity=0.7] (0,1.305) ellipse [x radius=0.33,y radius=0.055];
+    \end{scope}}
+  % a plank on two posts: \shelf{left}{right}{height of its foot}
+  \def\shelf#1#2#3{%
+    \fill[th-paper] ({#1+0.08},#3) rectangle ({#1+0.18},{#3+1.25});
+    \fill[th lighthatch] ({#1+0.14},#3) rectangle ({#1+0.18},{#3+1.25});
+    \thline{({#1+0.08},{#3+1.25}) -- ({#1+0.08},#3) -- ({#1+0.18},#3) -- ({#1+0.18},{#3+1.25})}
+    \fill[th-paper] ({#2-0.18},#3) rectangle ({#2-0.08},{#3+1.25});
+    \fill[th lighthatch] ({#2-0.12},#3) rectangle ({#2-0.08},{#3+1.25});
+    \thline{({#2-0.18},{#3+1.25}) -- ({#2-0.18},#3) -- ({#2-0.08},#3) -- ({#2-0.08},{#3+1.25})}
+    \fill[th-paper] (#1,{#3+1.25}) -- (#2,{#3+1.25}) -- ({#2-0.1},{#3+1.47}) -- ({#1+0.1},{#3+1.47}) -- cycle;
+    \fill[th hatch] (#1,{#3+1.18}) rectangle (#2,{#3+1.25});
+    \thline{(#1,{#3+1.18}) -- (#2,{#3+1.18}) -- (#2,{#3+1.25}) -- ({#2-0.1},{#3+1.47}) -- ({#1+0.1},{#3+1.47}) -- (#1,{#3+1.25}) -- cycle}
+    \thline{(#1,{#3+1.25}) -- (#2,{#3+1.25})}}
+  % three cups, one standing on the next: the tower is centred on x = #1
+  \def\tower#1{%
+    \fill[th lighthatch] ({#1-0.8},-0.12) rectangle ({#1+1.1},0);
+    \thline{({#1-1.0},0) -- ({#1+1.1},0)}
+    \shelf{#1-0.75}{#1+0.75}{0}
+    \shelf{#1-0.75}{#1+0.75}{1.36}
+    \cupdown{#1}{0.05}
+    \cupdown{#1}{1.41}
+    \cupdown{#1}{2.77}}
+  % a bracket drawn by hand round two levels: x, bottom, top, which way it opens (1 or -1)
+  \def\grp#1#2#3#4{\thline[th red,line width=1pt]{({#1+0.2*#4},#2) -- (#1,#2) -- (#1,#3) -- ({#1+0.2*#4},#3)}}
+  \tower{1.75}
+  \tower{11.0}
+  % the first build: the third on the second, and that pair on the first
+  \grp{0.55}{1.45}{3.75}{1}
+  \node[th redlabel,font=\itshape\footnotesize,anchor=south,rotate=90] at (0.45,2.6) {this pair first};
+  % the second build: the second on the first, and the third on that pair
+  \grp{12.2}{0.05}{2.45}{-1}
+  \node[th redlabel,font=\itshape\footnotesize,anchor=north,rotate=90] at (12.3,1.25) {this pair first};
+  % when each one may move: the same in both
+  \foreach \y/\t/\w in {3.1/the top one/once the middle and the bottom both read yes,
+                        1.75/the middle one/once the bottom reads yes,
+                        0.4/the bottom one/always}{%
+    \node[th label,anchor=south] at (6.375,\y) {\t};
+    \node[th small,anchor=north] at (6.375,\y) {\w};
+    \draw[th faint,dash pattern=on 1pt off 1.5pt] (2.75,\y) -- (3.55,\y) (9.2,\y) -- (10.0,\y);}
+  \node[th caps,anchor=north] at (6.375,-0.45) {may move};
+  \node[th small,text=th-ink,anchor=north,align=center] at (1.75,-0.3) {the third on the second,\\that pair on the first};
+  \node[th small,text=th-ink,anchor=north,align=center] at (11.0,-0.3) {the second on the first,\\the third on that pair};
+\end{tikzpicture}
+\end{thfigure}

@@ -1,0 +1,15 @@
+\begin{thfigure}{Inside the circle, both lines through the upper dot miss the line across the middle. The dashed pencil marks continue two strokes on the paper. Their meeting is outside this world.}
+\begin{tikzpicture}[x=1.85cm,y=1.85cm]
+  \draw[th pen] (0,0) circle (1);
+  \draw[th pen,dashed] (-2,0)--(-1,0);
+  \draw[th pen,dashed] (-2,0)--(-.966,.259);
+  \begin{scope}
+    \clip (0,0) circle (1);
+    \draw[th pen] (-1.1,0)--(1.1,0);
+    \draw[th pen] (-1.1,.5)--(1.1,.5);
+    \draw[th pen] (-1.1,.225)--(1.1,.775);
+  \end{scope}
+  \fill[th-ink] (0,.5) circle (1.7pt);
+  \fill[th-ink] (-2,0) circle (1.7pt);
+\end{tikzpicture}
+\end{thfigure}

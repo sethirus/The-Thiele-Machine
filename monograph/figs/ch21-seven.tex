@@ -1,0 +1,40 @@
+\begin{thfigure}{Start at 1, 4 and 7 in turn. After two presses you can still tell where each step came from. Take a third press. How many different places now send you to 7?}
+\begin{tikzpicture}[x=1cm,y=1cm]
+  \definecolor{th-sheet}{RGB}{252,250,245}
+  % the sheet, its lower right corner curled
+  \fill[th lighthatch] (-1.55,-1.78) -- (9.5,-1.76) -- (9.72,-1.3) -- (9.74,3.75) -- (9.6,3.85) -- (9.6,-1.6) -- (-1.55,-1.62) -- cycle;
+  \fill[th-sheet] (-1.75,-1.62) -- (8.85,-1.62) .. controls (9.1,-1.4) and (9.35,-1.15) .. (9.6,-0.9) -- (9.6,3.95) -- (-1.73,3.97) -- cycle;
+  \thline{(-1.75,-1.62) -- (8.85,-1.62) .. controls (9.1,-1.4) and (9.35,-1.15) .. (9.6,-0.9) -- (9.6,3.95) -- (-1.73,3.97) -- cycle}
+  \fill[th-sheet] (8.85,-1.62) .. controls (9.1,-1.4) and (9.35,-1.15) .. (9.6,-0.9) .. controls (9.35,-1.0) and (9.0,-1.25) .. (8.85,-1.62);
+  \fill[th hatch] (8.85,-1.62) .. controls (9.1,-1.4) and (9.35,-1.15) .. (9.6,-0.9) .. controls (9.35,-1.0) and (9.0,-1.25) .. (8.85,-1.62);
+  \thline{(8.85,-1.62) .. controls (9.05,-1.2) and (9.4,-1.0) .. (9.6,-0.9)}
+  % ---------------- the two rows, one for each start that isn't fixed yet ----------------
+  \foreach \y/\a/\b/\c in {2.3/1/2/3,0.2/4/5/6}{%
+    \fill[th-sheet] (0,\y) circle (0.2);   \thdot{0}{\y}{0.2}
+    \fill[th-sheet] (2.3,\y) circle (0.2); \thshut{2.3}{\y}{0.2}
+    \fill[th-sheet] (4.6,\y) circle (0.2); \thshut{4.6}{\y}{0.2}
+    \thline[th pen,th tip]{(0.3,\y+0.03) .. controls (0.9,\y+0.2) and (1.4,\y+0.2) .. (2.0,\y+0.04)}
+    \thline[th pen,th tip]{(2.6,\y+0.03) .. controls (3.2,\y+0.2) and (3.7,\y+0.2) .. (4.3,\y+0.04)}
+    \node[th small] at (1.15,\y+0.42) {the first time};
+    \node[th small] at (3.45,\y+0.42) {the second};
+    \node[th label] at (0.02,\y-0.5) {\a};
+    \node[th label] at (2.32,\y-0.5) {\b};
+    \node[th label] at (4.62,\y-0.5) {\c};}
+  \node[th small,anchor=east] at (-0.38,2.3) {a start};
+  \node[th small,anchor=east] at (-0.38,0.2) {a start};
+  % ---------------- the start that's already fixed ----------------
+  \fill[th-sheet] (7.5,1.25) circle (0.24); \thshut{7.5}{1.25}{0.24}
+  \thline[th pen,th tip]{(7.77,1.42) .. controls (8.75,2.05) and (8.75,0.45) .. (7.78,1.07)}
+  \node[th label] at (7.52,0.68) {7};
+  \node[th small,align=center] at (7.75,2.75) {the start that's\\already fixed};
+  \draw[th faint,line width=0.5pt] (7.6,2.32) -- (7.53,1.6);
+  % ---------------- the third time: the last state of each row comes in beside it ----------------
+  \thline[th red,th tip,dash pattern=on 3pt off 2pt]{(4.9,2.26) .. controls (5.9,2.2) and (6.6,1.85) .. (7.2,1.42)}
+  \thline[th red,th tip,dash pattern=on 3pt off 2pt]{(4.9,0.24) .. controls (5.9,0.3) and (6.6,0.65) .. (7.2,1.08)}
+  \node[th redlabel,align=center] at (5.95,1.25) {the third\\time};
+  % what each state reads as
+  \node[th caps] at (0,3.45) {starting display};
+  \node[th caps] at (5.3,3.45) {all these show 0};
+  \node[th label] at (3.9,-1.08) {one, and three for each of the other two: seven};
+\end{tikzpicture}
+\end{thfigure}

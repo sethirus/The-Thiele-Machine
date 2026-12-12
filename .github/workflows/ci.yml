@@ -202,6 +202,7 @@ jobs:
           # between coq/_CoqProject, on-disk .v files, and the canonical
           # NON_PROOF_BEARING_FILES list shows up here with a clear
           # diagnostic before the heavier audits run.
+          echo "::add-matcher::.github/ci-errors.json"
           python -m pytest tests/test_coq_proof_scope.py -v
           python scripts/inquisitor.py --report INQUISITOR_REPORT.md
 
@@ -279,7 +280,7 @@ jobs:
         # pytest collects can run, with no toolchain-missing skips.
         uses: ./.github/actions/apt-install
         with:
-          packages: coq coinor-csdp libcoq-mathcomp-field ocaml ocaml-findlib
+          packages: coq coinor-csdp libcoq-mathcomp-field libcoq-mathcomp-analysis ocaml ocaml-findlib
 
       - name: Capture toolchain version
         # Match the cache-key construction used by build-coq so both jobs
@@ -354,11 +355,11 @@ jobs:
       - name: Run pytest (FULL suite — no marker filter, no skips)
         # --strict-backends turns backend-missing skips into hard failures,
         # so a silently broken toolchain install cannot shrink this job.
-        run: python -m pytest tests/ -q --tb=short --strict-backends
+        run: |
+          echo "::add-matcher::.github/ci-errors.json"
+          python -m pytest tests/ -q --tb=short --strict-backends
 
-  # The book and the mathematical specification must build. This compiles
-  # them from source; the committed PDF/plaintext copies are refreshed by the
-  # regen workflow.
+  # Build all four publications from source before exposing the downloadable copies.
   book-build:
     name: Book build (monograph + math spec)
     runs-on: ubuntu-24.04
@@ -371,11 +372,16 @@ jobs:
         with:
           packages: texlive-latex-base texlive-latex-recommended texlive-latex-extra texlive-fonts-recommended texlive-pictures texlive-science lmodern poppler-utils
 
-      - name: Build the book and the specification
+      - name: Build the book, specification and specialist papers
         run: bash monograph/build_monograph.sh
 
-      - name: Upload built PDFs
-        if: always()
+      - name: Check the committed publications against the fresh build
+        # The build above overwrote the working copies; the committed ones
+        # are read from Git. A PDF or text edition left behind its source,
+        # or missing its author or source version, fails here.
+        run: python3 scripts/check_published_copies.py
+
+      - name: Upload the four publications and both text editions
         uses: actions/upload-artifact@v4
         with:
           name: book-build
@@ -384,8 +390,35 @@ jobs:
             monograph/monograph.txt
             monograph/thiele_machine_math_spec.pdf
             monograph/math_spec_plaintext.txt
-          if-no-files-found: ignore
+            research/papers/sealed_dephasing.pdf
+            research/papers/room_time_erasure.pdf
+          if-no-files-found: error
           retention-days: 7
+
+  book-lean:
+    name: Book proofs (Lean)
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+      - name: Make room for the pinned Lean toolchain and Mathlib
+        # This proof job uses over 12 GiB before Lake builds the book.
+        # The Android SDK on the disposable Ubuntu image is unused here.
+        run: |
+          sudo rm -rf /usr/local/lib/android/sdk
+          df -h .
+          echo "::add-matcher::.github/ci-errors.json"
+      - uses: leanprover/lean-action@v1
+        with:
+          lake-package-directory: monograph/checks/lean
+          auto-config: "false"
+          build: "false"
+          use-mathlib-cache: "true"
+
+      - name: Check the Lean book and its quantum proofs
+        working-directory: monograph/checks/lean
+        run: |
+          git -C .lake/packages/quantumInfo apply "$PWD/quantumInfo-ci.patch"
+          lake build
 
   # Dependency audit (independent)
   dependencies:
@@ -413,7 +446,7 @@ jobs:
   verify-summary:
     name: Verification Summary
     runs-on: ubuntu-24.04
-    needs: [build-coq, proof-check, proof-repro-gate, python-tests, book-build, dependencies]
+    needs: [build-coq, proof-check, proof-repro-gate, python-tests, book-build, book-lean, dependencies]
     if: always()
     steps:
       - name: Check job results
@@ -427,11 +460,12 @@ jobs:
           | Proof verification (inquisitor + bedrock gate + assumption receipt) | ${{ needs.proof-check.result }} |
           | Proof reproducibility gate (clean rebuild + coqchk) | ${{ needs.proof-repro-gate.result }} |
           | Python Tests | ${{ needs.python-tests.result }} |
+          | Book proofs (Lean) | ${{ needs.book-lean.result }} |
           | Book build | ${{ needs.book-build.result }} |
           | Dependency Scan | ${{ needs.dependencies.result }} |
 
           Critical path: build-coq → proof-check, in parallel with
-          proof-repro-gate, python-tests, book-build, dependencies.
+          proof-repro-gate, python-tests, book-build, book-lean, dependencies.
 
           The nightly CI (Full) adds the full kernel-conversion vacuity sweep.
           EOF

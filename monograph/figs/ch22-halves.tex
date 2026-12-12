@@ -1,0 +1,23 @@
+\begin{thfigure}{Wind back from the first placement on the root. Stop at the last empty half. In the drawing it is the right half. The left half can change which pennies it holds, but from here to the first root placement it always holds at least one.}
+\begin{tikzpicture}[x=1cm,y=1cm]
+  \def\penny#1#2{\fill[th lighthatch] (#1+0.05,#2-0.06) circle (0.25);\thshut{#1}{#2}{0.23}}
+  \def\bare#1#2{\fill[th-paper] (#1,#2) circle (0.23);\thdot{#1}{#2}{0.23}}
+  \def\half#1#2{%
+    \fill[th lighthatch] (#1+0.1,#2-0.12) -- (#1+2.02,#2-2.92) -- (#1-1.78,#2-2.92) -- cycle;
+    \fill[th-paper] (#1,#2) -- (#1+1.9,#2-2.8) -- (#1-1.9,#2-2.8) -- cycle;
+    \thline{(#1,#2) -- (#1+1.9,#2-2.8) -- (#1-1.9,#2-2.8) -- cycle}}
+  \half{3.4}{3.3}
+  \half{8.6}{3.3}
+  \thline[th pen,line width=0.65pt]{(6.0,4.6) -- (3.4,3.3)}
+  \thline[th pen,line width=0.65pt]{(6.0,4.6) -- (8.6,3.3)}
+  \bare{6.0}{4.6}\bare{3.4}{3.3}\bare{8.6}{3.3}
+  \node[th caps,text=black!75,anchor=south] at (6.0,4.95) {the root, still to come};
+  % the other half: something is down in it, and something always will be
+  \penny{3.05}{1.95}\penny{4.0}{1.2}
+  \node[th small,anchor=north] at (3.4,0.3) {the other half: never empty from here on};
+  % the late half: empty for the last time
+  \draw[th red,dash pattern=on 3pt off 1.8pt] (8.6,3.72) -- (10.95,0.26) -- (6.25,0.26) -- cycle;
+  \node[th redlabel] at (8.6,1.35) {empty};
+  \node[th redlabel,anchor=north] at (8.9,0.1) {the late half, done from nothing};
+\end{tikzpicture}
+\end{thfigure}

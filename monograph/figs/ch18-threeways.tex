@@ -1,0 +1,39 @@
+\begin{thfigure}{Time runs down the page. In the first picture, find the two arrows that end in the same round. In the middle picture, look one vote further back. In the last picture, put your fingers on the ends of the long arrow. Which other vote fits entirely between those two rounds?}
+\begin{tikzpicture}[x=1cm,y=1cm]
+  % a block, and a final one, shut the way the book's dots shut
+  \def\block#1#2{\fill[th-paper] (#1,#2) circle (0.2); \thdot{#1}{#2}{0.2}}
+  \def\final#1#2{\fill[th-paper] (#1,#2) circle (0.2); \thshut{#1}{#2}{0.2}}
+  % the rounds, ruled across each panel; earlier rounds at the top
+  \def\rounds{\foreach \y in {0,-1.25,-2.5,-3.75}{\draw[th faint,line width=0.35pt,dash pattern=on 0.8pt off 2.2pt] (-0.1,\y) -- (2.9,\y);}}
+  \foreach \y/\r in {0/an earlier round,-1.25/round v,-2.5/round v plus one,-3.75/a later round}{\node[th small,anchor=east] at (2.45,\y) {\r};}
+  % ---------------- it lands in round v plus one ----------------
+  \begin{scope}[shift={(2.85,0)}]
+    \rounds
+    \thline[th pen,th tip]{(1.25,-0.25) -- (0.62,-1.03)}
+    \thline[th red,th tip]{(0.5,-1.5) -- (0.5,-2.25)}
+    \thline[th red,th tip]{(1.55,-0.25) .. controls (2.2,-0.9) and (2.3,-1.6) .. (2.3,-2.25)}
+    \block{1.4}{0} \final{0.5}{-1.25} \block{0.5}{-2.5} \block{2.3}{-2.5}
+    \node[th small,anchor=north,align=center] at (1.4,-4.05) {it lands in round v plus one:\\a double vote};
+  \end{scope}
+  % ---------------- it starts in round v ----------------
+  \begin{scope}[shift={(6.4,0)}]
+    \rounds
+    \thline[th red,th tip]{(1.25,-0.25) -- (0.62,-1.03)}
+    \thline[th red,th tip]{(1.55,-0.25) -- (2.18,-1.03)}
+    \thline[th pen,th tip]{(0.5,-1.5) -- (0.5,-2.25)}
+    \thline[th pen,th tip]{(2.3,-1.5) -- (2.3,-3.5)}
+    \block{1.4}{0} \final{0.5}{-1.25} \block{2.3}{-1.25} \block{0.5}{-2.5} \block{2.3}{-3.75}
+    \node[th small,anchor=north,align=center] at (1.4,-4.05) {it starts in round v:\\a double vote};
+  \end{scope}
+  % ---------------- it starts before and lands after ----------------
+  \begin{scope}[shift={(9.95,0)}]
+    \rounds
+    \thline[th pen,th tip]{(1.25,-0.25) -- (0.62,-1.03)}
+    \thline[th red,th tip]{(0.5,-1.5) -- (0.5,-2.25)}
+    \thline[th red,th tip]{(1.55,-0.25) .. controls (2.25,-1.2) and (2.35,-2.6) .. (2.3,-3.5)}
+    \block{1.4}{0} \final{0.5}{-1.25} \block{0.5}{-2.5} \block{2.3}{-3.75}
+    \node[th small,anchor=north,align=center] at (1.4,-4.05) {it starts before, lands after:\\a surround vote};
+  \end{scope}
+  \node[th small,text=th-ink,anchor=south] at (3.35,0.42) {the shaded dot is the earlier final checkpoint};
+\end{tikzpicture}
+\end{thfigure}

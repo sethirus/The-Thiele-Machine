@@ -1,0 +1,30 @@
+\begin{thfigure}{The top strip catches the play between its second and third legs: both pennies are still down. Next we clear the lower one for free. The bottom strip shows the end of a round. The upper penny stays; the empty ring shows where we lifted the old one beside a missing key.}
+\begin{tikzpicture}[x=1cm,y=1cm]
+  \renewcommand{\thcw}{0.62}\renewcommand{\thch}{0.56}\renewcommand{\thpr}{0.19}
+  % three legs
+  \begin{scope}[shift={(0,3.7)}]
+    \thstripon{0}{18}\thpenny{0}{7}\thpenny{0}{16}
+    \node[th small,anchor=north] at (0.31,-0.1) {the input};
+    \node[th label,anchor=north] at (4.65,-0.1) {$m$};
+    \node[th label,anchor=north] at (10.23,-0.1) {$n$};
+    \thline[th pen,th tip]{(0.4,0.68) .. controls (1.4,1.5) and (3.5,1.5) .. (4.55,0.7)}
+    \node[th small,anchor=south] at (2.45,1.3) {first leg, with all $S$ pennies};
+    \thline[th pen,th tip]{(4.8,0.68) .. controls (6.0,1.5) and (9.0,1.5) .. (10.13,0.7)}
+    \node[th small,anchor=south] at (7.5,1.3) {second leg, with $S-1$};
+    \thline[th pen,th tip]{(4.2,-0.22) .. controls (3.4,-0.95) and (1.8,-0.95) .. (1.0,-0.22)}
+    \node[th small,anchor=north] at (2.6,-0.82) {third leg, with $S-1$: back for the penny on $m$};
+    \node[th caps,text=th-ink,anchor=south west] at (0,1.85) {three legs};
+  \end{scope}
+  % a round
+  \thstripon{0}{18}\thpenny{0}{14}
+  \node[th small,anchor=north] at (0.31,-0.1) {the input};
+  \thline[th pen,th tip]{(3.6,0.68) .. controls (5.0,1.4) and (7.7,1.4) .. (8.9,0.7)}
+  \node[th small,anchor=south] at (6.4,1.22) {use the $S-1$ spares to build above the old penny};
+  \thlifted{0}{5}
+  \draw[th red,line width=0.8pt,dash pattern=on 2.2pt off 1.8pt] (3.41,0.02) -- (3.41,-0.72);
+  \thring[th red,line width=0.9pt]{3.41}{-0.95}{0.19}
+  \node[th redlabel,anchor=west] at (3.75,-0.95) {then the old one is lifted: one tick, one mark};
+  \thtally{10.95}{-0.95}
+  \node[th caps,text=th-ink,anchor=south west] at (0,1.85) {a round};
+\end{tikzpicture}
+\end{thfigure}

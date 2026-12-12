@@ -1,0 +1,33 @@
+\begin{thfigure}{Numbers that wrap round at 8. Add half the wrap to both numbers going in, and the sum and the difference come out just as before: two pairs land on one, and afterwards nobody can say which it was.}
+\begin{tikzpicture}[x=1cm,y=1cm]
+  \def\card#1#2#3{\begin{scope}[shift={({#1},{#2})}]
+    \fill[th lighthatch] (-0.3,-0.58) rectangle (0.47,0.42);
+    \fill[th-paper] (-0.38,-0.5) rectangle (0.38,0.5);
+    \thline{(-0.38,-0.5) rectangle (0.38,0.5)}
+    \node[font=\itshape\large,text=th-ink] at (0,0) {#3};
+  \end{scope}}
+  % the dial: eight hours, and after 7 comes 0
+  \fill[th lighthatch] (1.38,1.78) circle (1.18);
+  \fill[th-paper] (1.3,1.9) circle (1.18);
+  \thline{(1.3,1.9) circle (1.18)}
+  \foreach \h in {0,...,7} {
+    \draw[th pen,line width=0.5pt] ({1.3+1.18*sin(45*\h)},{1.9+1.18*cos(45*\h)}) -- ({1.3+1.03*sin(45*\h)},{1.9+1.03*cos(45*\h)});
+    \node[th small] at ({1.3+0.8*sin(45*\h)},{1.9+0.8*cos(45*\h)}) {\h};
+  }
+  \fill[th-ink] (1.3,1.9) circle (0.045);
+  \draw[th pen,line width=0.6pt,-{Stealth[length=1.8mm,width=1.4mm,round]}] ({1.3+1.42*cos(133)},{1.9+1.42*sin(133)}) arc[start angle=133,end angle=93,radius=1.42];
+  \node[th small,anchor=south] at (1.2,3.4) {after 7 comes 0};
+  % two pairs going in
+  \card{4.1}{3.1}{1}\card{5.0}{3.1}{2}
+  \card{4.1}{0.7}{5}\card{5.0}{0.7}{6}
+  \node[th small,anchor=north] at (4.55,0.02) {4 more on each};
+  % one pair coming out
+  \card{10.2}{1.9}{3}\card{11.1}{1.9}{7}
+  \node[th caps,text=th-ink,anchor=south] at (10.65,2.5) {sum, difference};
+  \thline[th red,th tip]{(5.6,3.05) .. controls (7.2,3.0) and (8.3,2.6) .. (9.6,2.1)}
+  \thline[th red,th tip]{(5.6,0.75) .. controls (7.2,0.8) and (8.3,1.2) .. (9.6,1.7)}
+  \node[th small,anchor=south west] at (5.75,3.2) {1 and 2 make 3; 2 from 1 wraps to 7};
+  \node[th small,anchor=north west] at (5.75,0.62) {5 and 6 make 11, which is 3; 6 from 5 is 7};
+  \node[th redlabel] at (7.4,1.9) {two pairs to one};
+\end{tikzpicture}
+\end{thfigure}

@@ -1,0 +1,24 @@
+\begin{thfigure}{The ringed node is next. Two pennies on its leaves let you place it. Two other pennies are waiting on finished branches. At height three those four pennies and the new one make five.}
+\begin{tikzpicture}[x=1cm,y=1cm]
+  \def\penny#1#2{\fill[th lighthatch] (#1+0.05,#2-0.06) circle (0.27);\thshut{#1}{#2}{0.25}}
+  \def\bare#1#2{\fill[th-paper] (#1,#2) circle (0.25);\thdot{#1}{#2}{0.25}}
+  % the fifteen nodes: leaves along the bottom, the root at the top
+  \foreach \a/\b/\c/\d in {5.775/4.5/2.875/3.0, 5.775/4.5/8.675/3.0,
+      2.875/3.0/1.425/1.5, 2.875/3.0/4.325/1.5, 8.675/3.0/7.225/1.5, 8.675/3.0/10.125/1.5,
+      1.425/1.5/0.7/0, 1.425/1.5/2.15/0, 4.325/1.5/3.6/0, 4.325/1.5/5.05/0,
+      7.225/1.5/6.5/0, 7.225/1.5/7.95/0, 10.125/1.5/9.4/0, 10.125/1.5/10.85/0} {
+    \thline[th pen,line width=0.65pt]{(\a,\b) -- (\c,\d)}
+  }
+  \foreach \x/\y in {5.775/4.5, 8.675/3.0, 1.425/1.5, 4.325/1.5, 0.7/0, 2.15/0, 3.6/0, 5.05/0, 6.5/0, 7.95/0} { \bare{\x}{\y} }
+  % the four pennies still needed
+  \penny{2.875}{3.0}\penny{7.225}{1.5}\penny{9.4}{0}\penny{10.85}{0}
+  % the node that is due
+  \fill[th-paper] (10.125,1.5) circle (0.25);
+  \thring[th red]{10.125}{1.5}{0.25}
+  \node[th redlabel,anchor=west] at (10.5,1.6) {due};
+  \node[th small,anchor=north] at (10.125,-0.4) {its own two children};
+  \node[th small,anchor=east] at (2.45,3.1) {waiting for its partner};
+  \node[th small,anchor=east] at (6.85,1.58) {waiting too};
+  \node[th caps,text=black!75,anchor=south] at (5.775,4.85) {the root};
+\end{tikzpicture}
+\end{thfigure}

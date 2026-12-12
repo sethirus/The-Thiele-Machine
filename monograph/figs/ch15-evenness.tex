@@ -1,0 +1,50 @@
+\begin{thfigure}{Cover the numbered boxes and the button names at the top. Compare two neighbors in the bottom row. When the words differ, there is a red tally between them. Could you read the count from just the last word?}
+\begin{tikzpicture}[x=1cm,y=1cm]
+  % a small cup: \cupdown{x}{y} upside down, \cupup{x}{y} right side up
+  \def\cupdown#1#2{%
+    \begin{scope}[shift={({#1},{#2})}]
+      \fill[th lighthatch] (0.2,0) ellipse [x radius=0.3,y radius=0.055];
+      \fill[th-paper] (-0.25,0) -- (-0.15,0.58) -- (0.15,0.58) -- (0.25,0) arc[start angle=0,end angle=-180,x radius=0.25,y radius=0.05] -- cycle;
+      \foreach \t/\o in {0.45/0.22,0.62/0.35,0.76/0.5,0.88/0.72}{\draw[th-ink,line width=0.28pt,opacity=\o] ({0.25*\t},-0.03) -- ({0.15*\t},0.56);}
+      \draw[th pen,line width=0.75pt] (-0.25,0) -- (-0.15,0.58) (0.15,0.58) -- (0.25,0) arc[start angle=0,end angle=-180,x radius=0.25,y radius=0.05];
+      \draw[th pen,line width=0.75pt] (0,0.58) ellipse [x radius=0.15,y radius=0.032];
+    \end{scope}}
+  \def\cupup#1#2{%
+    \begin{scope}[shift={({#1},{#2})}]
+      \fill[th lighthatch] (0.2,0) ellipse [x radius=0.3,y radius=0.055];
+      \fill[th-paper] (-0.15,0) -- (-0.25,0.58) -- (0.25,0.58) -- (0.15,0) arc[start angle=0,end angle=-180,x radius=0.15,y radius=0.032] -- cycle;
+      \foreach \t/\o in {0.45/0.22,0.62/0.35,0.76/0.5,0.88/0.72}{\draw[th-ink,line width=0.28pt,opacity=\o] ({0.15*\t},-0.02) -- ({0.25*\t},0.56);}
+      \fill[th hatch] (0,0.58) ellipse [x radius=0.25,y radius=0.055];
+      \draw[th pen,line width=0.75pt] (-0.15,0) -- (-0.25,0.58) (0.25,0.58) -- (0.15,0) arc[start angle=0,end angle=-180,x radius=0.15,y radius=0.032];
+      \draw[th pen,line width=0.75pt] (0,0.58) ellipse [x radius=0.25,y radius=0.055];
+    \end{scope}}
+  \def\dx{1.85}\def\xo{3.1}
+  % ================= the record: a count, and the two moves =================
+  \node[th label,anchor=east] at (\xo-0.85,3.0) {the count};
+  \foreach \n [count=\i from 0] in {0,1,1,2,2,3}{%
+    \fill[th lighthatch] (\xo+\i*\dx-0.27,2.63) rectangle (\xo+\i*\dx+0.41,3.27);
+    \fill[th-paper] (\xo+\i*\dx-0.34,2.7) rectangle (\xo+\i*\dx+0.34,3.34);
+    \thline{(\xo+\i*\dx-0.34,2.7) rectangle (\xo+\i*\dx+0.34,3.34)}
+    \node[font=\large\itshape,text=th-ink,inner sep=0pt] at (\xo+\i*\dx,3.02) {\n};}
+  \foreach \m [count=\i from 0] in {adds one,sits still,adds one,sits still,adds one}{%
+    \thline[th pen,th tip]{(\xo+\i*\dx+0.5,3.02) -- (\xo+\i*\dx+\dx-0.5,3.02)}
+    \node[th small] at (\xo+\i*\dx+0.5*\dx,3.72) {\m};}
+  % the steps that add one, ruled down through both windows
+  \foreach \i in {0,2,4}{\draw[th faint,dash pattern=on 1pt off 1.6pt] (\xo+\i*\dx+0.5*\dx,3.5) -- (\xo+\i*\dx+0.5*\dx,3.15) (\xo+\i*\dx+0.5*\dx,2.85) -- (\xo+\i*\dx+0.5*\dx,-1.0);}
+  % ================= window one: the first cup =================
+  \node[th label,anchor=east,align=right] at (\xo-0.85,1.55) {a window on\\the first cup};
+  \draw[th faint,line width=0.4pt] (\xo-0.5,1.17) -- (\xo+5*\dx+0.5,1.17);
+  \cupdown{\xo}{1.25}
+  \foreach \i in {1,...,5}{\cupup{\xo+\i*\dx}{1.25}}
+  \thline[th pen,line width=0.6pt]{(\xo+1.5*\dx,1.0) -- (\xo+1.5*\dx,0.85) -- (\xo+2.5*\dx,0.85) -- (\xo+2.5*\dx,1.0)}
+  \node[th small,anchor=north,fill=white,inner sep=1.5pt] at (\xo+2*\dx,0.78) {these two steps look the same};
+  % ================= window two: is the count even? =================
+  \node[th label,anchor=east,align=right] at (\xo-0.85,-0.55) {a window on\\even or odd};
+  \foreach \w [count=\i from 0] in {even,odd,odd,even,even,odd}{%
+    \fill[th-paper] (\xo+\i*\dx-0.48,-0.82) rectangle (\xo+\i*\dx+0.48,-0.28);
+    \thline[th pen,line width=0.6pt]{(\xo+\i*\dx-0.48,-0.82) rectangle (\xo+\i*\dx+0.48,-0.28)}
+    \node[th small] at (\xo+\i*\dx,-0.55) {\w};}
+  \foreach \i in {0,2,4}{\draw[th red] (\xo+\i*\dx+0.5*\dx-0.03,-0.75) -- (\xo+\i*\dx+0.5*\dx+0.03,-0.35);}
+  \node[th redlabel,font=\itshape\footnotesize,anchor=north] at (\xo+2.5*\dx,-1.05) {one mark each time it changes: the right price, every time};
+\end{tikzpicture}
+\end{thfigure}

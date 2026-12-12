@@ -1,0 +1,140 @@
+\documentclass[11pt]{article}
+\usepackage[paperwidth=7in,paperheight=10in,margin=.84in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,booktabs}
+\usepackage[pdfusetitle]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newcommand{\Tr}{\operatorname{Tr}}
+\newcommand{\id}{\mathrm{id}}
+\newcommand{\D}{\mathcal D}
+\newcommand{\E}{\mathcal E}
+\title{A linear lifetime bound for sealed quantum memory under independent dephasing}
+\author{Devon Thiele}
+\date{December 11, 2026 $\cdot$ Source version 5.1.0}
+\begin{document}
+\maketitle
+\begin{abstract}
+A memory of $n$ noisy qubits is to return one half of a Bell pair after $T$ noise layers. Between layers it may apply arbitrary unital channels on those qubits. For independent phase flips of probability $p$, put $a=(1-2p)^2$. If the final Bell test passes with probability $F>1/2$, then $(1-a)T(1-h_2(F))\le a(n+1)$. The one-site contraction, even with an arbitrary reference, follows by averaging two inverse matrices and comparing their eigenvalues through a scalar inequality. This gives an elementary route to the layer estimate also accessible by logarithmic Sobolev methods. Successive pinchings extend it to the full memory, and the final recovery test forces an entropy gain at every layer. This sharpens the cubic upper bound in the sealed dephasing model of Ben-Or, Gottesman and Hassidim. The result is a ceiling on storage time. A matching code is open.
+\end{abstract}
+
+\section{The experiment}
+Keep a qubit $R$ isolated. Prepare a Bell pair $RA$, encode $A$ in $Q$ with $\dim Q=2^n$, and discard $A$ as a separate system. The encoder may prepare the initial memory once. All later persistent scratch belongs to $Q$. One noise layer on $Q$ is the tensor product of $n$ channels
+\[
+       \D_p(\rho)=(1-p)\rho+pZ\rho Z,\qquad 0<p<1 .
+\]
+Use a fresh independent flip for each qubit in each layer. Between layers a controller may apply any unital completely positive trace-preserving map to $Q$. It has no unrestricted store of fresh pure ancillas or classical measurement outcomes. At the end an arbitrary local decoder returns one qubit. Write $F$ for its joint probability with $R$ of passing the original Bell projection. Thus $F$ is an overlap probability. All entropies below are in bits.
+
+The question is about protecting a quantum correlation. A classical bit in the dephasing basis could remain readable indefinitely. A memory returning the two classical labels of a fully dephased Bell pair scores $1/2$. A target strictly above that threshold gives us a resource to count. For fixed noise and fixed excess score the resulting ceiling grows at most linearly with $n$.
+
+\section{Coherence relative to a specified wash}
+On a selected qubit let $U$ act as $Z$ there and as the identity on everything else. Write $E\rho=(\rho+U\rho U^*)/2$. This deletes the two off-diagonal blocks between the eigenspaces of $U$. Other qubits and arbitrary reference systems may be present. For any such pinching put
+\[
+    C_E(\rho)=S(E\rho)-S(\rho)=D(\rho\Vert E\rho).
+\]
+Here $S(\rho)=-\Tr\rho\log_2\rho$ and $D$ denotes quantum relative entropy. For the identity, $E\rho$ contains the support of $\rho$ since $E\rho\ge\rho/2$. On that support $\log(E\rho)$ is block diagonal. Taking its trace against $\rho$ therefore gives the same value as taking its trace against $E\rho$. The identity holds for a sequence of commuting pinchings by the same block argument.
+
+With $\sigma=E\rho$ and $X=\rho-\sigma$, set $\rho_s=\sigma+sX$ for $-1\le s\le1$. Its endpoints are $\rho$ and $U\rho U^*$. The noisy state is $\rho_{1-2p}$. Since $UXU^*=-X$, the two states at opposite settings of the same magnitude have the same spectrum. We need more than monotonicity as $|s|$ grows.
+
+\begin{lemma}\label{one}
+For one pinching, including any reference,
+\[
+                 S(\sigma)-S(\rho_s)\le s^2\bigl[S(\sigma)-S(\rho)\bigr].
+\]
+\end{lemma}
+\begin{proof}
+Use natural logarithms until the last division by $\ln 2$. The scalar identity
+\[
+ x\ln x=\int_0^\infty\left(\frac{x}{1+r}-\frac{x}{x+r}\right)dr
+\]
+follows by integrating to a finite cutoff and taking the limit. It extends to $x=0$ by evaluating the integrand at $r>0$. Apply it to the eigenvalues of $\rho_s$ and $\sigma$. At each finite cutoff $L$, the terms with denominator $1+r$ cancel because both traces are one. In $A(A+rI)^{-1}=I-r(A+rI)^{-1}$ the two identity terms have equal trace because the matrices act on the same space. Taking $L$ to infinity therefore gives
+\[
+ S(\sigma)-S(\rho_s)=\frac{1}{\ln 2}\int_0^\infty r\Tr
+ \left[(\rho_s+rI)^{-1}-(\sigma+rI)^{-1}\right]dr .
+\]
+Each scalar integral converges, and the spectra are finite. The expression therefore also covers rank-deficient endpoints.
+
+For fixed $r>0$, put $A=\sigma+rI$ and $Y=A^{-1/2}XA^{-1/2}$. Both $A+X$ and $A-X$ are positive definite, so $I\pm Y>0$. Every eigenvalue $y$ of $Y$ has $|y|<1$. The two inverse traces at $s$ and $-s$ agree by conjugation with $U$. Average them inside the integral and whiten by $A$ to obtain
+\[
+ \Tr A^{-1/2}\left[\tfrac12(I+sY)^{-1}+\tfrac12(I-sY)^{-1}-I\right] A^{-1/2}.
+\]
+Inside the brackets the eigenvalue in the direction $y$ is
+\[
+               \frac{s^2y^2}{1-s^2y^2}
+                 \le s^2\frac{y^2}{1-y^2}.
+\]
+In particular the averaged bracket is positive semidefinite. Its trace after congruence by $A^{-1/2}$ equals the original trace difference, so the scalar integrand is nonnegative at every $r>0$, including for singular states at $s=\pm1$. The bracket is bounded in positive-semidefinite order by $s^2$ times the bracket at $1$. Congruence, trace, multiplication by $r>0$ and integration preserve this order. This finishes Lemma~\ref{one}. The comparison does not require simultaneous diagonalization of $X$ and $\sigma$.
+\end{proof}
+
+The constant is sharp as a uniform one-site contraction factor. In the dephasing basis take diagonals $1/2$ and off-diagonals $u/2$. The eigenvalues are $(1\pm u)/2$. Its coherence is $c(u)=1-h_2((1+u)/2)=u^2/(2\ln 2)+O(u^4)$. Its noisy coherence is $c((1-2p)u)$. Letting $u$ approach zero gives the ratio $(1-2p)^2$. Sharpness at this local step does not supply a memory code attaining the lifetime bound.
+
+\section{A staircase of commuting pinchings}
+Let $E_i$ wash qubit $i$ and set $E=E_n\cdots E_1$. Write $\tau_0=\rho$ and $\tau_i=E_i\tau_{i-1}$. Then
+\[
+   C_E(\rho)=\sum_{i=1}^n D(\tau_{i-1}\Vert E_i\tau_{i-1}).
+\]
+This writes the cost of washing the whole box as the sum of the rises in entropy along one chosen ordering. Apply the independent noise layer $N=\D_p^{\otimes n}$, leaving $R$ alone. Its factors commute with the washes. On stair $i$, the factors to the left act trivially on the already washed qubits. Apply all noise factors to the right of $i$ to both members of the relative entropy on this stair. The data-processing inequality bounds the new relative entropy above by its original value. These factors commute with $E_i$, so the pair is still a state and its $i$th pinching. Apply the noise on qubit $i$ last. Lemma~\ref{one} bounds what remains on this stair by $a=(1-2p)^2$ times its former height. Summing gives
+\[
+ C_E(N\rho)\le a C_E(\rho),\qquad
+ S(N\rho)-S(\rho)\ge(1-a)C_E(\rho).
+\]
+The second inequality uses $EN\rho=E\rho$. Both comparisons concern a single noise layer. A control can subsequently move coherence into a different basis; the next bound is applied afresh at the next noise layer.
+
+\section{How much must survive a tick?}
+Take the joint state $\omega$ just after any noise layer. The fully washed comparison state $E\omega$ is a classical mixture of states of $R$ paired with computational basis states of $Q$. It is separable across $R:Q$. Apply the entire remaining protocol, including the decoder, first to $\omega$ and then to $E\omega$. This is the same local channel in both trials, including any discarded randomness. It cannot create entanglement across the cut from the separable state.
+
+For any normalized two-qubit product vector the squared overlap with a fixed Bell vector is at most $1/2$ by Cauchy--Schwarz. Convexity gives the same ceiling for separable mixed states. The final two-outcome measurement thus gives probabilities $F$ and $s\le1/2$ for passing in the two trials. Data processing under the channel and measurement gives
+\[
+ C_E(\omega)\ge F\log_2\frac{F}{s}+(1-F)\log_2\frac{1-F}{1-s}
+              \ge 1-h_2(F) .
+\]
+For $F>1/2$ the binary relative entropy decreases in $s$ on $(0,1/2]$, since its derivative has the sign of $s-F$. Its value at $s=1/2$ gives the displayed bound. Endpoint cases follow by limits. One test at the final time has therefore imposed a constraint immediately after \emph{each} preceding noise layer.
+
+\begin{theorem}
+Under the stated conditions, for a final test probability $F>1/2$,
+\[
+                (1-a)T(1-h_2(F))\le a(n+1).
+\]
+\end{theorem}
+\begin{proof}
+For $a>0$, a layer which leaves at least $1-h_2(F)$ coherence starts with at least $(1-h_2(F))/a$. The staircase estimate makes its entropy gain at least $(1-a)(1-h_2(F))/a$. Between layers a unital channel on $Q$, extended by the identity on $R$, preserves the maximally mixed state. Data processing relative to that state shows that the joint entropy cannot decrease. It starts nonnegative and never exceeds $\log_2\dim(RQ)=n+1$. Summing the lower bounds proves the claim. For $p=1/2$ the first layer fully washes $Q$, leaving a separable state. Then $F>1/2$ requires $T=0$.
+\end{proof}
+
+\section{Testing several stored pairs together}
+Suppose the reference is $k$ qubits and the decoder must return $k$ partners. Use a single pass projector onto the original $k$-pair maximally entangled state. Keep its measured probability $F$; multiplying separate marginal pass rates would require assumptions about their dependence.
+
+Write $d=2^k$. A product vector across the reference--output cut has overlap amplitude $d^{-1/2}\sum_j u_jv_j$ with the maximally entangled vector in the agreed basis. Its squared magnitude is at most $1/d$, and mixtures of product states obey the same bound. The washed comparison therefore has pass probability $s\le 2^{-k}$. If $F>2^{-k}$, minimization in $s$ gives the exact binary test floor
+\[
+ L_k=F\log_2(F2^k)+(1-F)\log_2\frac{1-F}{1-2^{-k}}.
+\]
+In particular $L_k=kF-h_2(F)-(1-F)\log_2(1-2^{-k})\ge kF-h_2(F)$. When $k=1$ the exact expression recovers $1-h_2(F)$. Using the simpler lower bound for a single pair would unnecessarily weaken the ceiling. The one-site proof already admits any reference dimension. The joint entropy budget is now $n+k$, so $(1-a)T L_k\le a(n+k)$ under the same model. This is a joint test of a specified entangled state. It makes no assumption that failed pairs can be flagged or that errors on decoded pairs are independent.
+
+A second point is where the proof permits entropy to go. A reset that discards one qubit and replaces it with a fresh pure qubit can reduce the joint entropy by at most one bit: subadditivity before the discard bounds the old entropy by the retained entropy plus one. One supplied extra clean qubit instead adds one to the ceiling on the final joint entropy. Give the single-pair protocol $b$ such supplies in total, counting a reset or an added clean qubit once. The same sum of per-tick gains now fits in at most $n+1+b$ bits, provided all live box qubits undergo the specified noise and no other persistent memory is available. Consequently
+\[
+ b\ge \frac{1-a}{a}\,T(1-h_2(F))-(n+1)
+\]
+for $a>0$. A negative right-hand side gives no positive requirement. This comparison identifies the resource that the sealed proof had excluded. It does not attribute a measured heat to a supplied qubit.
+
+\section{Scale and scope}
+For $p=0.01$ and $n=1000$, the joint entropy budget is at most 1001 bits. The bounds below use the target score without rounding the per-tick charge first.
+\begin{center}
+\begin{tabular}{ccc}\toprule
+Score & entropy floor (bits/tick) & ceiling (whole ticks)\\\midrule
+0.90 & 0.021895 & 45,718\\
+0.99 & 0.037901 & 26,410\\\bottomrule
+\end{tabular}
+\end{center}
+With $F$ tending to $1/2$, the test ceases to separate a working memory from a separable output. With $p$ tending to zero the entropy gain also vanishes. Correlated errors would invalidate the factorization used on the staircase. An outside register of measurement outcomes, repeated cooling or a supply of clean scratch would change the entropy budget. The safe reference is included in the entropy count and unavailable for control.
+
+Ben-Or, Gottesman and Hassidim give an $O(n^3)$ ceiling under dephasing and unitary inter-layer controls and sketch a storage strategy at scale $n/\log n$. The linear ceiling applies to those unitary controls, and more generally to the unital controls specified here. It leaves the achievable scaling unsettled. Complete gradient estimates \cite{wz} and matrix-valued logarithmic Sobolev inequalities \cite{gjl} also give the one-layer decay in this setting. The argument above derives that estimate directly and connects it to a final recovery test. The broader question, and the corresponding finite-room counting experiments in other models, are developed in \cite{thiele}.
+
+\section*{AI use disclosure}
+Several large language model assistants, among them ChatGPT (OpenAI) and Claude (Anthropic), were used at different times under the author's direction to draft and revise the text and the derivations, switching between them as availability required. Specific model versions were not recorded. The author chose the questions and the arguments, read and revised every statement, and rejected what did not hold. Every step of the proof is written out here so that it can be checked by reading.
+
+\begin{thebibliography}{9}
+\bibitem{thiele} D. Thiele, \emph{The Thiele Machine}, Chapter 21 and Appendix H, \href{https://github.com/sethirus/The-Thiele-Machine/tree/7d6e9ad1189350dcf5adfb630e9df5665854ff83}{working edition and verification materials}.
+\bibitem{bgh} M. Ben-Or, D. Gottesman and A. Hassidim, \emph{Quantum Refrigerator} (2013), Theorem 5.2 and Section 7, \href{https://arxiv.org/abs/1301.1995}{arXiv:1301.1995}.
+\bibitem{lindblad} G. Lindblad, Completely positive maps and entropy inequalities, \emph{Commun. Math. Phys.} 40 (1975), 147--151.
+\bibitem{wz} M. Wirth and H. Zhang, Complete gradient estimates of quantum Markov semigroups, \emph{Commun. Math. Phys.} 387 (2021), 761--791.
+\bibitem{gjl} L. Gao, M. Junge and N. LaRacuente, Fisher information and logarithmic Sobolev inequality for matrix-valued functions, \emph{Ann. Henri Poincaré} 21 (2020), 3409--3478.
+\end{thebibliography}
+\end{document}

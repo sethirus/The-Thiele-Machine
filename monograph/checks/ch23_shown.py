@@ -1,4 +1,4 @@
-"""Checks of the countable claims in chapter twenty-two of the book."""
+"""Checks of the countable claims in chapter twenty-three of the book."""
 import random
 from itertools import product
 random.seed(21)
@@ -104,5 +104,36 @@ for stop_at in [None, 0, 3, 7]:
     r = falls(stop_at)
     final = r(10 ** 6)
     if final != (stop_at is None): fails.append('falling reading')
+
+# ---------------- the test by move name ----------------
+# Four states beside one: the pair's reading goes up on a step where neither box does, never comes down,
+# and the pair still obeys the toll under the cheapest prices, because the move raises its own box elsewhere.
+go4 = {'a': 'b', 'b': 'b', 'c': 'd', 'd': 'd'}; box4 = {'a': 0, 'b': 1, 'c': 0, 'd': 0}
+R4 = lambda s: 1 if s in ('b', 'd') else 0
+if any(R4(go4[s]) < R4(s) for s in go4): fails.append('by name: the reading falls')
+if not any(R4(go4[s]) > R4(s) and box4[go4[s]] == box4[s] for s in go4): fails.append('by name: no rise without a part rising')
+price4 = 1 if any(box4[go4[s]] > box4[s] for s in go4) else 0
+if any(R4(go4[s]) > R4(s) and price4 < 1 for s in go4): fails.append('by name: toll on the four states')
+# Every yes-or-no reading of small random pairs: under the cheapest prices the parts allow, the pair obeys
+# the toll exactly when every move that raises the reading from some state raises its own box from some state.
+import itertools as _it
+_rnd = random.Random(22)
+for _ in range(40):
+    nA, nB, mA, mB = 3, 2, 2, 1
+    stA = {(s, a): _rnd.randrange(nA) for s in range(nA) for a in range(mA)}
+    stB = {(s, b): _rnd.randrange(nB) for s in range(nB) for b in range(mB)}
+    bA = [_rnd.randrange(2) for _ in range(nA)]; bB = [_rnd.randrange(2) for _ in range(nB)]
+    moves_ = [('A', a) for a in range(mA)] + [('B', b) for b in range(mB)]
+    def go_(p, mv): return (stA[(p[0], mv[1])], p[1]) if mv[0] == 'A' else (p[0], stB[(p[1], mv[1])])
+    def own_(mv):
+        if mv[0] == 'A': return any(bA[stA[(s, mv[1])]] > bA[s] for s in range(nA))
+        return any(bB[stB[(s, mv[1])]] > bB[s] for s in range(nB))
+    cheap_ = {mv: (1 if own_(mv) else 0) for mv in moves_}
+    states_ = [(x, y) for x in range(nA) for y in range(nB)]
+    for bits in _it.product((0, 1), repeat=len(states_)):
+        Rr = dict(zip(states_, bits))
+        obeys = all(cheap_[mv] >= 1 for p in states_ for mv in moves_ if Rr[go_(p, mv)] > Rr[p])
+        by_name = all(own_(mv) for mv in moves_ if any(Rr[go_(p, mv)] > Rr[p] for p in states_))
+        if obeys != by_name: fails.append('by name: the two tests disagree')
 
 print('failures:', len(fails), sorted(set(fails))[:10])

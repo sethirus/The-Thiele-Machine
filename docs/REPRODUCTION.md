@@ -6,6 +6,30 @@ The repository supports a source-only native rebuild of the formal project. It u
 
 Install the native tools used by the gate: Python 3, GNU make, Coq 8.18 with the standard library, and CSDP.
 
+## Rebuild the four publication PDFs
+
+From the repository root run `bash monograph/build_monograph.sh` with pdfLaTeX and Poppler installed. The script builds in a fresh directory. It compiles the monograph first so the specification reads labels from the same edition. Once all four volumes pass the reference, margin and PDF metadata checks, it copies each PDF beside its TeX source and refreshes the two layout-preserving text editions. Successful GitHub Actions builds provide the same six files as a download.
+
+Then run `python3 scripts/check_published_copies.py`. It reads the committed copies from Git and compares each page with the fresh build, so a PDF or text edition left behind its source fails. Spacing differences between TeX Live releases do not. It also checks that each PDF names its author and that its opening pages name the source version. CI runs the same check after every publication build.
+
+## Book checks
+
+The manuscript and math spec have separate checks in `monograph/checks`.
+On Ubuntu 24.04 the Hermitian-matrix proofs use Coq 8.18 with
+`libcoq-mathcomp-field` and `libcoq-mathcomp-analysis`. The test builds the
+pinned spectral theorem and the book proofs from source, then checks their
+reported assumptions.
+
+```sh
+python3 -m pytest -q tests/test_book_ledger.py tests/test_book_checks.py tests/test_chapter22_closing.py
+cd monograph/checks/lean
+lake build
+```
+
+Use the Lean version in `lean-toolchain`. Lake resolves the pinned package
+revisions and checks the reported assumptions of the named book theorems.
+The tree and clock certificates replay through the Chapter 22 tests. [Project proof status](../PROJECT_INDEX.md) · [Proof ledger](../monograph/checks/proof_map.md)
+
 ## Fresh source-only run
 
 From the repository root:
@@ -96,4 +120,15 @@ Each prints the cases it tried and its failures, which should be zero. The same 
 coqc -Q ../../minimal Minimal ch20_every_scale.v
 ```
 
-`monograph/checks/proof_map.md` lists every line of the ledger in chapter twenty-two with the check and the proofs that cover it. `pytest tests/test_book_checks.py` runs all of them. Like the searches above, a check that passes exercises finite cases; the general arguments are the ones on the book's pages.
+`monograph/checks/proof_map.md` lists every line of the ledger in chapter twenty-three with the check and the proofs that cover it. `pytest tests/test_book_checks.py` runs all of them. Like the searches above, a check that passes exercises finite cases; the general arguments are the ones on the book's pages.
+
+## The book's sources
+
+The monograph's Sources section gives an arXiv number or a DOI for most of what it cites. To check each of them against the place it is registered:
+
+```sh
+python3 scripts/check_sources.py            # every arXiv number and DOI
+python3 scripts/check_sources.py --links    # and every other web address
+```
+
+It needs the network. For each number it fetches the registered title and authors and holds them against the entry. A number that resolves to nothing is an error. An entry whose registered title or authors differ is listed for a person to read; the ones listed today are reprints and translations registered under a later title, and entries that say they know a paper only through another and link that one. The script shows that a source exists and is the paper the entry names. It does not show that the source says what the book takes from it.

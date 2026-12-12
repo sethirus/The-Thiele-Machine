@@ -1,0 +1,45 @@
+\begin{thfigure}{Put a finger on each starting ring in turn. Follow at most two arrows from it. Count every place you can stop, including where you began. Did you count the blank?}
+\begin{tikzpicture}[x=1cm,y=1cm]
+  % grid point (i, j) sits at 0.95(i - j) across and 1.1(i + j) down: the first lever steps down to the right, the second down to the left
+  % ---------------- the levers' arrows, from every point two pulls can leave ----------------
+  \foreach \i in {0,...,2}{\foreach \j in {0,...,2}{%
+    \pgfmathtruncatemacro{\s}{\i+\j}
+    \ifnum\s<3
+      \pgfmathsetmacro{\x}{0.95*(\i-\j)}
+      \pgfmathsetmacro{\y}{-1.1*(\i+\j)}
+      \thline[th pen,line width=0.55pt,-{Stealth[length=2.2mm,width=1.7mm,round]}]{({\x+0.2},{\y-0.23}) -- ({\x+0.76},{\y-0.88})}
+      \thline[th pen,line width=0.55pt,-{Stealth[length=2.2mm,width=1.7mm,round]}]{({\x-0.2},{\y-0.23}) -- ({\x-0.76},{\y-0.88})}
+    \fi}}
+  % ---------------- the grid points: open with both bits set, half shaded with one cleared, shut with both cleared ----------------
+  \foreach \i in {0,...,3}{\foreach \j in {0,...,3}{%
+    \pgfmathtruncatemacro{\s}{\i+\j}
+    \ifnum\s<4
+      \pgfmathsetmacro{\x}{0.95*(\i-\j)}
+      \pgfmathsetmacro{\y}{-1.1*(\i+\j)}
+      \pgfmathtruncatemacro{\m}{\i*\j}
+      \fill[th-paper] (\x,\y) circle (0.19);
+      \ifnum\s=0 \thdot{\x}{\y}{0.19}\else\ifnum\m>0 \thshut{\x}{\y}{0.19}\else \thhalf{\x}{\y}{0.19}\fi\fi
+    \fi}}
+  % the starts, ringed: three grid points and the blank
+  \foreach \x/\y in {0/0,0.95/-1.1,-0.95/-1.1,-4.0/0}{\thring[th pen,line width=0.5pt]{\x}{\y}{0.32}}
+  \node[th small,anchor=south] at (0,0.38) {$(0,0)$};
+  \node[th small,anchor=west] at (0.62,-0.42) {left lever};
+  \node[th small,anchor=east] at (-0.62,-0.42) {right lever};
+  % ---------------- the blank, off to one side: both levers leave it alone ----------------
+  \fill[th-paper] (-4.0,0) circle (0.19); \thshut{-4.0}{0}{0.19}
+  \thline[th pen,line width=0.55pt,-{Stealth[length=2.2mm,width=1.7mm,round]}]{(-4.3,0.22) .. controls (-5.25,0.85) and (-5.25,-0.85) .. (-4.31,-0.2)}
+  \node[th small,anchor=south] at (-4.0,0.38) {blank};
+  \node[th small,align=center] at (-4.0,-0.82) {either lever\\leaves it alone};
+  % ---------------- the count, row by row ----------------
+  \foreach \k/\n/\l in {0/1/a start,1/2/two more starts,2/3/new at the first pull,3/4/new at the second pull}{%
+    \node[th label,font=\normalsize\itshape] at (3.75,{-1.1*\k}) {\n};
+    \node[th small,anchor=west] at (4.1,{-1.1*\k}) {\l};}
+  \draw[th faint,line width=0.5pt] (3.45,0.35) -- (3.45,-3.5);
+  % what the points along the bottom read, and the same for every point shaded like them
+  \node[th caps,align=center] at (-2.85,-3.95) {second bit\\cleared};
+  \node[th caps,align=center] at (0,-3.95) {both\\cleared};
+  \node[th caps,align=center] at (2.85,-3.95) {first bit\\cleared};
+  \node[th caps] at (1.55,0.05) {both set};
+  \node[th label] at (0.9,-5.0) {1 and 2 and 3 and 4 grid points, and the blank: eleven};
+\end{tikzpicture}
+\end{thfigure}

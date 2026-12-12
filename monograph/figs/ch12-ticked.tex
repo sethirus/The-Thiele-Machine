@@ -1,0 +1,91 @@
+\begin{thfigure}{The open door is where your friend left the room. Follow the dashed arrow from cup one on the left to cup three on the right. That's the journey of the coin your friend saw. Which coin makes the answer about cup one true now? Your friend hasn't seen the view we're giving you here.}
+\begin{tikzpicture}[x=1cm,y=1cm]
+  % the room behind the table: an engraver's hatching that thins toward the open door and
+  % fades out at the edges of the picture. Each short stroke is weighted on its own.
+  \begin{scope}
+    \clip (-6.2,2.1) rectangle (6.2,4.75);
+    \foreach \t in {-4.0,-3.91,...,8.3}{%
+      \foreach \s in {-7.6,-7.3,...,8.2}{%
+        \pgfmathsetmacro{\px}{\t*(-sin(34))+\s*cos(34)}
+        \pgfmathsetmacro{\py}{\t*cos(34)+\s*sin(34)}
+        \pgfmathparse{(\px>-6.3)&&(\px<6.3)&&(\py>2.0)&&(\py<4.8)}
+        \ifnum\pgfmathresult=1
+          \pgfmathsetmacro{\f}{(0.22+0.5*(\px+6.2)/12.4)*min(1,(6.2-abs(\px))/1.6)*min(1,(4.75-\py)/1.1)*(1-0.75*exp(-((\px+4.45)*(\px+4.45))/1.1))}
+          \pgfmathparse{\f>0.04}
+          \ifnum\pgfmathresult=1
+            \draw[th-ink,line width={0.12+0.36*\f},opacity={min(1,2.2*\f)}] ({\px-0.15*cos(34)},{\py-0.15*sin(34)}) -- ({\px+0.15*cos(34)},{\py+0.15*sin(34)});
+          \fi
+        \fi}}
+  \end{scope}
+  % the door they went out through, standing open
+  \fill[th-paper] (-4.95,2.1) rectangle (-3.95,4.45);
+  \draw[th-ink,line width=0.5pt] (-4.95,2.1) -- (-4.95,4.45) -- (-3.95,4.45) -- (-3.95,2.1);
+  \draw[th-ink,line width=0.3pt,opacity=0.6] (-5.07,2.1) -- (-5.07,4.57) -- (-3.83,4.57) -- (-3.83,2.1);
+  % the leaf, swung toward us, its face in shade
+  \fill[th-paper] (-3.95,2.1) -- (-3.95,4.45) -- (-3.38,4.62) -- (-3.38,1.98) -- cycle;
+  \fill[th lighthatch] (-3.95,2.1) -- (-3.95,4.45) -- (-3.38,4.62) -- (-3.38,1.98) -- cycle;
+  \thline[th pen,line width=0.6pt]{(-3.95,4.45) -- (-3.38,4.62) -- (-3.38,1.98)}
+  \draw[th-ink,line width=0.3pt] (-3.72,4.52) -- (-3.72,2.03) (-3.52,4.58) -- (-3.52,2.0);
+  % the table, seen a little from above: its far edge, its top, its near edge and apron
+  \fill[th-paper] (-6.2,-0.55) -- (6.2,-0.55) -- (5.35,2.1) -- (-5.35,2.1) -- cycle;
+  \begin{scope}
+    \clip (-6.2,-0.55) -- (6.2,-0.55) -- (5.35,2.1) -- (-5.35,2.1) -- cycle;
+    \foreach \y/\o in {1.98/0.32,1.86/0.29,1.72/0.26,1.56/0.23,1.38/0.2,1.17/0.18,0.94/0.16,0.68/0.14,0.39/0.12,0.07/0.1,-0.28/0.09}{%
+      \pgfmathsetmacro{\e}{5.35+0.85*(2.1-\y)/2.65}
+      \foreach \k in {1,...,3}{%
+        \pgfmathsetmacro{\a}{-\e+(\k-1)*2*\e/3+rand*0.25}
+        \pgfmathsetmacro{\b}{-\e+\k*2*\e/3-0.35+rand*0.3}
+        \draw[th-ink,line width=0.3pt,opacity=\o] (\a,\y) -- (\b,\y);}}
+  \end{scope}
+  \thline{(-5.35,2.1) -- (5.35,2.1)}
+  \thline{(-5.35,2.1) -- (-6.2,-0.55)}
+  \thline{(5.35,2.1) -- (6.2,-0.55)}
+  % the apron under the near edge, in shade, lighter toward the door
+  \begin{scope}
+    \clip (-6.2,-0.55) rectangle (6.2,-0.92);
+    \foreach \x in {-6.3,-6.24,...,6.3}{%
+      \pgfmathsetmacro{\o}{0.35+0.6*(\x+6.2)/12.4}
+      \draw[th-ink,line width=0.3pt,opacity=\o] (\x,-0.92) -- (\x+0.3,-0.55);}
+  \end{scope}
+  \thline{(-6.2,-0.55) -- (6.2,-0.55)}
+  \draw[th pen,line width=0.5pt] (-6.2,-0.92) -- (6.2,-0.92);
+  \draw[th pen,line width=0.5pt] (-6.2,-0.55) -- (-6.2,-0.92) (6.2,-0.55) -- (6.2,-0.92);
+  % shadows on the table, the light coming from the door at the back left
+  \foreach \x in {-3.6,0,3.6}{%
+    \fill[th lighthatch] (\x+0.95,-0.1) ellipse [x radius=1.2,y radius=0.22];
+    \fill[th hatch] (\x+0.5,-0.06) ellipse [x radius=0.6,y radius=0.16];}
+  % a cup standing upside down
+  \def\cupdown#1{%
+    \begin{scope}[shift={(#1,0)}]
+      \fill[th-paper] (-0.8,0) -- (-0.6,1.55) -- (0.6,1.55) -- (0.8,0) arc[start angle=0,end angle=-180,x radius=0.8,y radius=0.17] -- cycle;
+      \foreach \t/\o in {0.40/0.18,0.52/0.25,0.62/0.32,0.71/0.42,0.78/0.52,0.84/0.62,0.89/0.72,0.93/0.8,0.965/0.9}{%
+        \draw[th-ink,line width=0.3pt,opacity=\o] ({0.8*\t},{-0.17*sin(acos(\t))}) -- ({0.6*\t},{1.55-0.11*sin(acos(\t))});}
+      \draw[th-ink,line width=0.3pt,opacity=0.3] ({-0.8*0.93},{-0.17*sin(acos(0.93))}) -- ({-0.6*0.93},{1.55-0.11*sin(acos(0.93))});
+      \thline{(-0.8,0) -- (-0.6,1.55)}
+      \thline{(0.8,0) -- (0.6,1.55)}
+      \thline{(-0.8,0) arc[start angle=180,end angle=360,x radius=0.8,y radius=0.17]}
+      \draw[th faint,dash pattern=on 1.5pt off 1.5pt] (0.8,0) arc[start angle=0,end angle=180,x radius=0.8,y radius=0.17];
+      \thline{(0,1.55) ellipse [x radius=0.6,y radius=0.11]}
+      \draw[th-ink,line width=0.35pt,opacity=0.7] (0,1.56) ellipse [x radius=0.42,y radius=0.07];
+    \end{scope}}
+  % a coin under a cup, drawn the way a hidden edge is drawn: the friend can't see it, you can
+  \def\coin#1#2{%
+    \begin{scope}[shift={(#1,0.03)},draw=#2,line width=0.6pt,dash pattern=on 1.4pt off 1.3pt,line cap=round]
+      \draw (0,0.09) ellipse [x radius=0.5,y radius=0.11];
+      \draw (-0.5,0.09) -- (-0.5,0) arc[start angle=180,end angle=360,x radius=0.5,y radius=0.11] -- (0.5,0.09);
+      \draw[line width=0.4pt] (0,0.09) ellipse [x radius=0.37,y radius=0.075];
+    \end{scope}}
+  \cupdown{-3.6}
+  \cupdown{0}
+  \cupdown{3.6}
+  \coin{-3.6}{th-red}
+  \coin{3.6}{th-ink}
+  % the first coin's move, while they were out of the room
+  \thline[th pen,th tip,dash pattern=on 3pt off 2pt]{(-3.3,1.85) .. controls (-2.0,3.55) and (2.0,3.55) .. (3.35,1.9)}
+  \node[th label,fill=th-paper,inner sep=2pt] at (0,3.4) {moved while they were out};
+  % the cups, and what is under them
+  \foreach \x/\n in {-3.6/cup one,0/cup two,3.6/cup three}{\node[th caps,text=th-ink] at (\x,-1.25) {\n};}
+  \node[th redlabel] at (-3.6,-1.7) {a second coin};
+  \node[th label] at (3.6,-1.7) {the coin they watched go in};
+\end{tikzpicture}
+\end{thfigure}

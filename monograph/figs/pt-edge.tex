@@ -1,0 +1,11 @@
+\begin{thfigure}{Your finger can stay on the same crossing while you give either answer to the question. The edge is the distinction between those answers.}
+\begin{tikzpicture}[x=0.65cm,y=0.65cm]
+  \foreach \x in {0,...,4} {\draw[th faint] (\x,0) -- (\x,3);}
+  \foreach \y in {0,...,3} {\draw[th faint] (0,\y) -- (4,\y);}
+  \draw[th-red] (3,2) circle (0.23);
+  \draw[th faint] (3.24,2.08) -- (4.7,2.45);
+  \node[th label,anchor=west] at (4.8,2.45) {look at this crossing};
+  \node[th label,anchor=west] at (4.8,1.35) {our question: is the point there?};
+  \node[th small,anchor=west] at (4.8,0.45) {the possible answers: yes or no};
+\end{tikzpicture}
+\end{thfigure}

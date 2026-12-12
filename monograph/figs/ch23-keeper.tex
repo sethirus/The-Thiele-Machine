@@ -1,0 +1,54 @@
+\begin{thfigure}{Two machines that only pass through their answers, each with a way back when it's alone. The step with no way back is the one where somebody outside writes the answer down and keeps it.}
+\begin{tikzpicture}[x=1cm,y=1cm]
+  \tikzset{both/.style={th pen,line width=0.7pt,{Stealth[length=2.2mm,width=1.7mm,round]}-{Stealth[length=2.2mm,width=1.7mm,round]}},
+           mv/.style={th pen,line width=0.7pt,-{Stealth[length=2.4mm,width=1.8mm,round]}}}
+  % a loose slip of paper with a line or two written on it: lower left at (#1,#2), size #3 x #4, turned by #5 degrees
+  \def\slip#1#2#3#4#5{\begin{scope}[shift={(#1,#2)},rotate=#5]
+    \fill[th lighthatch] (0.1,-0.1) -- (#3+0.1,-0.1) -- (#3+0.1,#4-0.1) -- (#3,#4-0.1) -- (#3,0) -- (0.1,0) -- cycle;
+    \fill[th-paper] (0,0) -- (#3,0) -- (#3,#4) -- (0.3,#4) -- (0,#4-0.3) -- cycle;
+    \thline{(0,0) -- (#3,0) -- (#3,#4) -- (0.3,#4) -- (0,#4-0.3) -- cycle}
+    \fill[th lighthatch] (0,#4-0.3) -- (0.3,#4-0.3) -- (0.3,#4) -- cycle;
+    \thline{(0,#4-0.3) -- (0.3,#4-0.3) -- (0.3,#4)}
+    % the writing: a line of pencil, the way a hand writes one
+    \draw[th pen,line width=0.55pt] plot[smooth,tension=0.7] coordinates {(0.3,0.62) (0.42,0.78) (0.52,0.6) (0.63,0.8) (0.74,0.6) (0.86,0.76) (0.97,0.62) (1.1,0.78) (1.2,0.62)};
+    \draw[th pen,line width=0.55pt] plot[smooth,tension=0.7] coordinates {(0.3,0.3) (0.43,0.44) (0.55,0.28) (0.66,0.45) (0.78,0.3) (0.9,0.42)};
+  \end{scope}}
+  % the eye of whoever looks
+  \def\eye#1#2{\begin{scope}[shift={(#1,#2)}]
+    \fill[th-paper] (-0.3,0) .. controls (-0.12,0.22) and (0.12,0.22) .. (0.3,0) .. controls (0.12,-0.22) and (-0.12,-0.22) .. cycle;
+    \thline{(-0.3,0) .. controls (-0.12,0.22) and (0.12,0.22) .. (0.3,0) .. controls (0.12,-0.22) and (-0.12,-0.22) .. cycle}
+    \fill[th-ink] (0,0) circle (0.065);
+    \thring{0}{0}{0.11}
+  \end{scope}}
+  % ================= a machine whose every step can be undone =================
+  % five places in a ring, a step and its undoing between each two
+  \foreach \a in {90,18,-54,-126,-198}{%
+    \thline[both]{({1.9+1.3*cos(\a-14)},{2.3+1.3*sin(\a-14)}) arc[start angle={\a-14},end angle={\a-58},radius=1.3]}}
+  \thdot{1.9}{3.6}{0.17}
+  \thshut{3.136}{2.702}{0.17}
+  \thdot{2.664}{1.248}{0.17}
+  \thdot{1.136}{1.248}{0.17}
+  \thdot{0.664}{2.702}{0.17}
+  \node[th small,align=center] at (1.9,2.3) {every step\\can be undone};
+  \node[th small,anchor=south west] at (3.25,3.05) {the answer, in its registers};
+  % the reading out
+  \thline[th red,th tip]{(3.4,2.62) .. controls (3.9,2.35) and (4.2,2.05) .. (4.62,1.72)}
+  \eye{4.25}{2.55}
+  \slip{4.55}{0.55}{1.55}{1.05}{-3}
+  \node[th redlabel,font=\itshape\footnotesize,anchor=north,align=center] at (5.35,0.3) {looked at,\\written down,\\and left alone};
+  \node[th caps,anchor=north] at (1.9,0.35) {the machine alone};
+  % ================= a server that goes back to waiting =================
+  \thdot{8.3}{3.5}{0.17}
+  \thdot{8.3}{1.4}{0.17}
+  \node[th small,anchor=east] at (8.0,3.5) {waiting};
+  \node[th small,anchor=east] at (8.0,1.4) {answering};
+  \thline[mv]{(8.12,3.25) .. controls (7.75,2.75) and (7.75,2.15) .. (8.1,1.66)}
+  \thline[mv]{(8.5,1.66) .. controls (8.85,2.15) and (8.85,2.75) .. (8.5,3.24)}
+  \node[th small,anchor=west,align=left] at (8.95,3.05) {back to the very\\state it was in};
+  % the reply, kept by whoever asked
+  \thline[th red,th tip]{(8.55,1.3) .. controls (9.3,1.05) and (9.9,1.05) .. (10.62,1.25)}
+  \slip{10.75}{0.55}{1.55}{1.05}{2.5}
+  \node[th redlabel,font=\itshape\footnotesize,anchor=north,align=center] at (11.4,0.3) {the reply, kept\\by whoever asked};
+  \node[th caps,anchor=north] at (8.3,0.35) {the server alone};
+\end{tikzpicture}
+\end{thfigure}

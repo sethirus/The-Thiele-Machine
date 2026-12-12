@@ -1,0 +1,14 @@
+\begin{thfigure}{Four strips on the upper right arm. Each shaded rectangle is only as tall as the curve rises in that strip. Narrower strips give a smaller total shaded area.}
+\begin{tikzpicture}[x=1.15cm,y=.8cm]
+  \foreach \i in {0,...,3}{
+    \path[draw=th-ink,fill=th-ink!10,line width=.35pt] (\i,{sqrt(4/3)*pow(\i,.75)})
+      rectangle ({\i+1},{sqrt(4/3)*pow(\i+1,.75)});
+  }
+  \draw[th faint,th tip] (-.15,0)--(4.6,0) node[right,th small]{place};
+  \draw[th faint,th tip] (0,-.15)--(0,3.8) node[above,th small]{velocity};
+  \draw[th pen] plot[domain=0:4,samples=80,variable=\t] ({\t},{sqrt(4/3)*pow(\t,.75)});
+  \node[th small,below left] at (0,0) {$0$};
+  \draw[th faint,dashed] (4,0)--(4,{sqrt(4/3)*pow(4,.75)});
+  \node[th small,below] at (4,0) {$A$};
+\end{tikzpicture}
+\end{thfigure}

@@ -1,0 +1,66 @@
+\begin{thfigure}{Run two sets of trials from the same instructions. In the lower set, completely wash the box after the chosen tick. Then read across both rows. Every later operation, including the final joint test, is shared. The gap between the final distributions, measured in bits, is a lower bound on the coherence the chosen tick left.}
+\begin{tikzpicture}[x=1cm,y=1cm]
+  \definecolor{th-sheet}{RGB}{252,250,245}
+  % a small sealed machine with four of its bits showing: #3 is 0 with the phases there, 1 with them washed out
+  \def\mach#1#2#3{%
+    \begin{scope}[shift={(#1,#2)}]
+      \fill[th lighthatch] (-0.88,-0.52) -- (1.38,-0.52) -- (1.5,-0.38) -- (1.26,-0.38) -- (1.0,-0.42) -- (-0.88,-0.42) -- cycle;
+      \fill[th-sheet] (-1,-0.4) rectangle (1,0.4);
+      \fill[th lighthatch] (-1,0.4) -- (1,0.4) -- (1.26,0.59) -- (-0.74,0.59) -- cycle;
+      \fill[th hatch] (1,-0.4) -- (1.26,-0.21) -- (1.26,0.59) -- (1,0.4) -- cycle;
+      \thline{(-1,-0.4) -- (1,-0.4) -- (1,0.4) -- (-1,0.4) -- cycle}
+      \thline{(-1,0.4) -- (-0.74,0.59) -- (1.26,0.59) -- (1,0.4)}
+      \thline{(1,-0.4) -- (1.26,-0.21) -- (1.26,0.59)}
+      \draw[th pen,line width=0.5pt] (-1,0.2) -- (1,0.2);
+      \foreach \x in {-0.6,-0.2,0.2,0.6}{%
+        \ifnum#3=0 \thdot{\x}{-0.1}{0.11}\else \thshut{\x}{-0.1}{0.11}\fi}
+    \end{scope}}
+  % a coin, lit from the upper left
+  \def\coin#1#2{%
+    \fill[th hatch] ({#1+0.05},{#2-0.05}) circle (0.36);
+    \fill[th-sheet] (#1,#2) circle (0.36);
+    \begin{scope}
+      \clip (#1,#2) circle (0.36);
+      \fill[th hatch,even odd rule] (#1,#2) circle (0.36) ({#1-0.06},{#2+0.06}) circle (0.34);
+      \fill[th lighthatch] (#1,#2) circle (0.26);
+      \fill[th-sheet] ({#1-0.035},{#2+0.035}) circle (0.24);
+    \end{scope}
+    \thdot{#1}{#2}{0.36}
+    \thring[th pen,line width=0.45pt]{#1}{#2}{0.27}}
+  % a step both of them go through: a slab standing across the two roads
+  \def\slab#1{%
+    \fill[th lighthatch] (#1+0.44,-0.42) -- (#1+0.6,-0.3) -- (#1+0.6,3.72) -- (#1+0.44,3.6) -- cycle;
+    \fill[th hatch] (#1+0.44,-0.42) -- (#1+0.6,-0.3) -- (#1+0.6,3.72) -- (#1+0.44,3.6) -- cycle;
+    \fill[th-sheet] (#1-0.34,-0.42) rectangle (#1+0.44,3.6);
+    \fill[th lighthatch] (#1-0.34,-0.42) rectangle (#1+0.44,3.6);
+    \thline{(#1-0.34,-0.42) -- (#1+0.44,-0.42) -- (#1+0.44,3.6) -- (#1-0.34,3.6) -- cycle}
+    \thline[th pen,line width=0.55pt]{(#1+0.44,-0.42) -- (#1+0.6,-0.3) -- (#1+0.6,3.72) -- (#1+0.44,3.6)}
+    \thline[th pen,line width=0.55pt]{(#1-0.34,3.6) -- (#1-0.18,3.72) -- (#1+0.6,3.72)}}
+  % ================= the two that start out =================
+  \mach{1.0}{3.0}{0}
+  \mach{1.0}{0.2}{1}
+  \node[th small] at (1.1,4.02) {the machine, after a tick};
+  \node[th small] at (1.1,-0.7) {its washed-out twin};
+  % how far apart they start
+  \draw[th pen,line width=0.55pt,{Stealth[length=1.8mm,width=1.4mm]}-{Stealth[length=1.8mm,width=1.4mm]}] (0.2,0.9) -- (0.2,2.48);
+  \node[th small,anchor=west,align=left] at (0.36,1.7) {the coherence\\that tick left};
+  % ================= the same steps, done to both =================
+  \slab{4.3}
+  \slab{6.3}
+  \slab{8.3}
+  \node[th small,align=center] at (4.4,4.25) {later steps\\and ticks};
+  \node[th small,align=center] at (6.4,4.25) {the handing\\back};
+  \node[th small,align=center] at (8.4,4.25) {the\\test};
+  % the two roads, which can close and can never open
+  \thline[th pen,th tip]{(2.45,2.95) -- (9.6,2.42)}
+  \thline[th pen,th tip]{(2.45,0.25) -- (9.6,0.78)}
+  \node[th label] at (6.3,-1.35) {one and the same step for both, so they end no further apart};
+  % ================= the two answers =================
+  \coin{10.15}{2.4}
+  \coin{10.15}{0.8}
+  \node[th small] at (10.6,3.1) {yes $F$ of the time};
+  \node[th small] at (10.6,0.1) {yes half the time at most};
+  \draw[th red,line width=0.9pt,{Stealth[length=1.8mm,width=1.4mm]}-{Stealth[length=1.8mm,width=1.4mm]}] (10.85,0.86) -- (10.85,2.34);
+  \node[th redlabel,anchor=west,align=left] at (11.0,1.6) {at least\\$1-h(F)$};
+\end{tikzpicture}
+\end{thfigure}

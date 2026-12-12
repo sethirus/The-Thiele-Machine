@@ -1,0 +1,32 @@
+\begin{thfigure}{Read the top three branches with the new board in front of you. If there is one pin on $c$, put the lifted penny back on paper and follow the lower branches on the old board. Here $u=2^{S-2}$ and halfway is $2u$.}
+\begin{tikzpicture}[x=1cm,y=1cm]
+  % the sheet on the table: its shadow, and a corner turned down
+  \begin{scope}[rotate around={-0.9:(6.2,3.3)}]
+  \fill[th lighthatch] (0.2,-0.18) -- (12.5,-0.18) -- (12.5,6.25) -- (12.3,6.25) -- (12.3,0.02) -- (0.2,0.02) -- cycle;
+  \fill[th-paper] (0,0) -- (12.3,0) -- (12.3,6.35) -- (11.8,6.85) -- (0,6.85) -- cycle;
+  \thline{(11.8,6.85) -- (0,6.85) -- (0,0) -- (12.3,0) -- (12.3,6.35)}
+  \fill[th lighthatch] (11.8,6.85) -- (12.3,6.35) -- (11.88,6.41) -- cycle;
+  \thline{(11.8,6.85) -- (11.88,6.41) -- (12.3,6.35) -- cycle}
+  % the question at the top, and under it the map
+  \node[th label,anchor=west] at (0.4,6.25) {One penny comes off, from square $x$. How many are pinned afterwards?};
+  \thline[th pen,line width=0.5pt]{(0.4,5.98) -- (10.9,5.98)}
+  \def\ry#1{5.98-0.62*#1}
+  \thline{(0.7,5.98) -- (0.7,{\ry{3}})}
+  \foreach \i in {1,2,3}{\thline{(0.7,{\ry{\i}}) -- (1.1,{\ry{\i}})}}
+  \node[th label,anchor=west] at (1.15,{\ry{1}}) {\textup{None.} The new wall is back at the free limit.};
+  \node[th label,anchor=west] at (1.15,{\ry{2}}) {\textup{Two or more,} the highest on $c$. That penny was on the board before.};
+  \node[th label,anchor=west] at (1.15,{\ry{3}}) {\textup{Exactly one,} on $c$. Show the old wall was $c+u-1$ or more.};
+  \thline{(1.75,{\ry{3}-0.24}) -- (1.75,{\ry{5}})}
+  \foreach \i in {4,5}{\thline{(1.75,{\ry{\i}}) -- (2.15,{\ry{\i}})}}
+  \node[th label,anchor=west] at (2.2,{\ry{4}}) {\textup{$x$ beyond $c$.} \textcolor{th-red}{An old pin stood at $c$ or beyond.}};
+  \node[th label,anchor=west] at (2.2,{\ry{5}}) {\textup{$x$ behind $c$.} Did the old lower list reach $c-1$ with $S-1$ places?};
+  \thline{(2.8,{\ry{5}-0.24}) -- (2.8,{\ry{8}})}
+  \foreach \i in {6,7,8}{\thline{(2.8,{\ry{\i}}) -- (3.2,{\ry{\i}})}}
+  \node[th label,anchor=west] at (3.25,{\ry{6}}) {\textup{No.} \textcolor{th-red}{An old pin stood at $c$ or beyond.}};
+  \node[th label,anchor=west] at (3.25,{\ry{7}}) {\textup{Yes, and $x$ at halfway or short.} Then $c$ is at most $3u$.};
+  \node[th label,anchor=west] at (3.25,{\ry{8}}) {\textup{Yes, and $x$ past halfway.} Then $x$ is at least $c-u$.};
+  \end{scope}
+  % the pencil that wrote it
+  \thpencil{7.4}{0.22}{-4}
+\end{tikzpicture}
+\end{thfigure}

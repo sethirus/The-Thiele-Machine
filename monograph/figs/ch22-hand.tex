@@ -1,0 +1,19 @@
+\begin{thfigure}{The penny on 2 is in the same place in both trials. Only the right-hand trial has a spare to put on 1. Once that support is there, you can lift 2 for free.}
+\begin{tikzpicture}[x=1cm,y=1cm]
+  \renewcommand{\thcw}{0.9}\renewcommand{\thch}{0.72}\renewcommand{\thpr}{0.25}
+  % one in hand: it's the one on the board
+  \thstrip{0}{3}\thnums{0}{3}\thpenny{0}{2}\thpin{0}{2}
+  \node[th caps,anchor=south west] at (0,1.45) {one penny altogether};
+  \node[th small,anchor=north west,align=left] at (0,-0.55) {Nothing spare. Behind it the reach is 0,\\short of square 1. \textcolor{th-red}{Pinned.}};
+  % two in hand: the spare lies on the table
+  \begin{scope}[shift={(6.7,0)}]
+    \thstrip{0}{3}\thnums{0}{3}\thpenny{0}{2}\thgone{0}{1}
+    \fill[th lighthatch] (4.85,0.31) circle (0.265);
+    \fill[th-paper] (4.8,0.36) circle (0.25);\thshut{4.8}{0.36}{0.25}
+    \node[th small,anchor=west] at (5.15,0.36) {the spare};
+    \thline[th pen,th tip]{(4.62,0.66) .. controls (3.9,1.45) and (2.2,1.5) .. (1.45,0.72)}
+    \node[th caps,anchor=south west] at (0,1.45) {two pennies altogether};
+    \node[th small,anchor=north west,align=left] at (0,-0.55) {The spare goes on 1, so behind it the reach is 1,\\enough to lift the penny on 2. Loose.};
+  \end{scope}
+\end{tikzpicture}
+\end{thfigure}

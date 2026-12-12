@@ -1,0 +1,40 @@
+\begin{thfigure}{Read downward, one move per strip. The tied halves on 2 and 4 are register B holding one mixed word. In row 6 the mark wipes A while B keeps that word. Follow B to row 8, where only 4 is left in it.}
+\begin{tikzpicture}[x=1cm,y=1cm]
+  \renewcommand{\thcw}{0.7}\renewcommand{\thch}{0.46}\renewcommand{\thpr}{0.155}
+  \foreach \k in {0,...,5}{\node[th small,inner sep=0pt] at ({(\k+0.5)*\thcw},0.0) {\k};}
+  % half a penny on square #2 of the strip at height #1
+  \newcommand{\halfpenny}[2]{%
+    \fill[th lighthatch] ({\thcw*#2+0.5*\thcw+0.2*\thpr},{#1+0.5*\thch-0.2*\thpr}) circle ({1.06*\thpr});
+    \fill[th-paper] ({\thcw*#2+0.5*\thcw},{#1+0.5*\thch}) circle (\thpr);
+    \thring[th red,line width=0.8pt]{\thcw*#2+0.5*\thcw}{#1+0.5*\thch}{\thpr}
+    \begin{scope}
+      \clip ({\thcw*#2+0.5*\thcw-\thpr},{#1+0.5*\thch-\thpr}) rectangle ({\thcw*#2+0.5*\thcw},{#1+0.5*\thch+\thpr});
+      \fill[th hatch] ({\thcw*#2+0.5*\thcw},{#1+0.5*\thch}) circle (\thpr);
+    \end{scope}}
+  % the tie between the two halves of one register, under the strip
+  \newcommand{\tie}[1]{\draw[th red,line width=0.8pt] ({2.5*\thcw},{#1-0.02}) .. controls ({3.0*\thcw},{#1-0.22}) and ({4.0*\thcw},{#1-0.22}) .. ({4.5*\thcw},{#1-0.02});}
+  % \b whole pennies, \t whether the tied halves on 2 and 4 are there
+  \foreach \b/\t/\m [count=\i] in {
+      {1}/0/{1 on},
+      {1,2}/0/{2 on},
+      {2}/0/{1 off, beside the input},
+      {2,3}/0/{3 on: the free limit for two pennies},
+      {3}/1/{},
+      {}/1/{},
+      {1}/1/{1 on again, in the blank register},
+      {1,4}/0/{},
+      {4}/0/{1 off},
+      {4,5}/0/{}}{%
+    \thstrip{-0.8*\i-0.1}{5}
+    \foreach \k in \b {\thpenny{-0.8*\i-0.1}{\k}}
+    \ifnum\t=1 \halfpenny{-0.8*\i-0.1}{2}\halfpenny{-0.8*\i-0.1}{4}\tie{-0.8*\i-0.1}\fi
+    \node[th small,anchor=east] at (-0.2,{-0.8*\i+0.13}) {\i};
+    \node[th small,anchor=west] at (4.45,{-0.8*\i+0.13}) {\m};}
+  \node[th redlabel,anchor=west] at (4.45,-3.87) {4 added into the register that holds 2};
+  \thlifted{-4.9}{3}
+  \node[th redlabel,anchor=west] at (4.45,-4.67) {3 thrown away: the one mark};
+  \thtally{9.25}{-4.67}
+  \node[th redlabel,anchor=west] at (4.45,-6.27) {2 added into the mix, where it cancels: 4 alone};
+  \node[th redlabel,anchor=west] at (4.45,-7.87) {5 on, one past the one-mark penny limit};
+\end{tikzpicture}
+\end{thfigure}

@@ -1,0 +1,34 @@
+\subsection{Turn the tree around}
+
+Put a penny on 5 and one on 3 in the left picture. Now look at the right picture. We've exchanged the two branches that hang from 2. That's the whole trick. On the left you can put a penny on the bare leaf 4 and then place 2. Try the same two ticks on the right. This time put the leaf penny on 5, then place 2. Either way the price is zero.
+\input{figs/ch22-mirror-fork.tex}
+
+Here's how to do that exchange on a tree too big to draw. Number the root 1. The two children of $v$ are $2v$ and $2v+1$. Try finding 5. Go from 1 to its left child 2, then to 2's right child 5. Write 1 for the root, a 0 for the left turn and a 1 for the right turn. Read 101 in twos. That's one four, no twos and one unit, which is five. Swap the branches at 2. Now the last turn goes left and 100 names 4. What if there's another turn after that? The left child of 5, written 1010, goes to the left child of 4, written 1000. Only the turn immediately below 2 has changed.
+
+This works at any depth because doubling appends a zero in this notation and adding one changes that final zero to one. Below the chosen fork change its first direction and leave the rest of each address alone. Outside that fork keep the address. Do the swap twice and every penny is home. Depth stays the same, the root stays where it was, and the two children under each place go to the two children under its new address. Leaves still get their inputs for free.
+
+Now apply the swap to every penny on a board and to the address of the next move. You have the same number of pennies in hand. Any children the move had are still there at their new addresses. A child missing for a paid lift is missing there too. So you can follow a whole play, tick for tick and mark for mark, and swap back to recover it. This works for reaching the root and for leaving the root alone. Make several swaps in succession and the same argument works at each fork. When we count how far away an answer is, a group of boards related this way needs only one representative. We still have to try every legal move out of that representative and find which group its result belongs to. This applies at every internal fork of the height-five and height-six trees used below.
+
+Take a fifteen-place tree (height three) and five pennies. Full speed would mean $2\cdot15-5=25$ ticks. Can we get there with no marks? Start with a list for tick zero containing just the empty board. On tick one you can put a penny on any of the eight leaves, so there are eight new boards. On tick two you might lift the first penny, but we've already counted the empty board. A second, different leaf gives a new board. Eight choices for the first, seven for the second, divide by two because reversing the order gives the same pair. That's 28.
+
+Keep counting new boards this way, using all the numbered places so you can reproduce the numbers without arranging any mirrors. Write $L_j$ for the boards first reached on tick $j$. From each board in $L_j$ try placing or lifting each number $v$ from 1 to 15. Leaves (8 through 15) need no children. Every other move needs both $2v$ and $2v+1$ held, since we have no marks. Reject any board with more than five pennies. Cross off every board that occurred in any list from $L_0$ through $L_j$. Keep each remaining board just once for $L_{j+1}$. Every board added can be reached in one more move. If an unlisted board could have been reached sooner, its predecessor would have put it on an earlier list. Here are the counts in order, one row per ten ticks starting at tick zero.
+\[
+\begin{gathered}
+1,8,28,60,102,168,144,244,116,240,\\
+114,234,96,192,92,258,84,222,104,180,\\
+52,178,68,64,4,4,8,50,10,22.
+\end{gathered}
+\]
+Look for a penny on 1 in each list. On ticks 0 through 28 there are none. On tick 29 two of the 22 new boards hold the root. There's another way to check the lower bound locally. Give each board a label equal to the fewest free moves from it to a board holding the root. Stop counting at 29 and use 29 as well if there's no route. You can make the labels by running the same search backwards from all root boards. Root boards have label zero, and the empty board has 29. Check that no legal move reduces a board's label by more than one. Going from 29 to zero then takes at least 29 moves, whichever route you try.
+
+Five is already the smallest stock that can reach this root even with marks. You need both leaves and their parent together at the bottom fork, and each of the next two levels needs one more slot by the last-empty-side argument. With five pennies the full-speed clock is 25, four ticks sooner than the first unmarked reach. With six pennies the full-speed clock is 24. Here are two plays, starting empty each time. As before, each number means place a penny there if it's bare and lift it if it's held.
+\[
+\begin{array}{c|l}
+ S & \text{successive toggles}\\ \hline
+ 5 & 8,10,9,11,4,8,5,9,2,5,12,10,14,\\
+   & 11,13,4,6,12,15,13,7,14,3,15,1\\
+ 6 & 8,12,10,13,9,6,12,11,13,4,8,5,9,\\
+   & 2,5,14,10,15,11,7,14,3,15,1
+\end{array}
+\]
+In the five-penny row, tick 16 lifts 4. Check the board just before that tick. It holds 2, 4, 12, 13 and 14. Both children of 4 (8 and 9) are gone. That's the one mark. The row ends with 1 held on tick 25. In the six-penny row every lift has its children and 1 goes down on tick 24. So full speed with just five pennies costs at least one mark and exactly one suffices. Full speed with no marks needs at least six pennies and exactly six suffice.

@@ -1,0 +1,11 @@
+\begin{thfigure}{In the middle column, cover the face names and read the two room numbers. Which zero came from an open point? Uncover the names and follow each row back one arrow.}
+\begin{tikzpicture}[x=1cm,y=1cm]
+\foreach \x in {0,3.55,7.1}{
+    \node[th label] at (\x,1.5) {left, room 0};}
+  \node[th label] at (0,0) {open, room 0};
+  \node[th label] at (3.55,0) {right, room 0};
+  \node[th label] at (7.1,0) {right, room 1};
+  \foreach \x in {0,3.55}{
+    \foreach \y in {0,1.5}{\draw[th pen,th tip] (\x+1.3,\y)--(\x+2.25,\y);}}
+\end{tikzpicture}
+\end{thfigure}

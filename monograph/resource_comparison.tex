@@ -1,0 +1,15 @@
+\paragraph{Where could I still tell the old alternatives apart?}
+A card, a cache and a box holding a quantum bit let us try this question under different promises. Read down the middle column before comparing the numbers on the right.
+\begin{center}\small
+\begin{tabular}{@{}p{.19\linewidth}p{.38\linewidth}p{.36\linewidth}@{}}
+\toprule
+Setting & What the experiment promises & What we can count \\
+\midrule
+Check slips (Chapters 0 and 8) & Keep the list fixed. Let each of $k$ checks run or be skipped, and recover every choice afterward. & At least $2^k$ distinguishable finishes in the retained account. A fresh bit can record one choice reversibly. \\[4pt]
+Shortcut guard (Chapter 16) & The guard sees only $E$ boxes that can turn up once. Alternate the specified passing and failing writes; never let a failing value through. & At most $\lfloor(E+1)/2\rfloor$ rounds can unlock on the first ask. The wrong answers in the simulation count errors on that workload. \\[4pt]
+Thermal reset (Chapter 20) & Begin with an independent thermal bath at temperature $T>0$; use the stated joint dynamics and restore any driver. & Removing one bit of memory uncertainty sends at least $k_{\rm B}T\ln2$ of heat to the bath on average. \\[4pt]
+Pennies and registers (Chapter 22) & Fix the allowed moves, room, target and which scratch places must come back empty. & Count the fewest ticks or paid lifts. Changing the finish or a register operation can change the optimum. \\[4pt]
+Noisy memory (Chapter 21) & Keep one reference qubit safe. Protect its partner through independent phase flips with no fresh blanks and controls that preserve the even spread. & For fixed noise and a fixed final pair-test score above one half, the tick ceiling grows at most linearly with the number of box qubits. Here we're spending room to \emph{preserve} a distinction. \\
+\bottomrule
+\end{tabular}
+\end{center}

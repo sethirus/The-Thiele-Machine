@@ -1,0 +1,24 @@
+\begin{thfigure}{Start at the upper-left dot. Follow left then right, and then try right then left from that same dot. Read the address at both finishes.}
+\begin{tikzpicture}[x=1cm,y=1cm]
+  % the four points
+  \fill[th-paper] (0,0) circle (0.2);   \thdot{0}{0}{0.2}
+  \fill[th-paper] (4.4,0) circle (0.2);   \thdot{4.4}{0}{0.2}
+  \fill[th-paper] (0,-2.8) circle (0.2);  \thdot{0}{-2.8}{0.2}
+  \fill[th-paper] (4.4,-2.8) circle (0.2); \thdot{4.4}{-2.8}{0.2}
+  % the levers
+  \thline[th pen,th tip]{(0.3,0.0) .. controls (1.6,0.12) and (2.8,0.12) .. (4.08,0.02)}
+  \node[th label,anchor=south] at (2.2,0.15) {left lever};
+  \thline[th pen,th tip]{(0,-0.3) .. controls (-0.1,-1.1) and (-0.1,-1.7) .. (-0.02,-2.48)}
+  \node[th label,anchor=west] at (0.08,-1.4) {right lever};
+  \thline[th pen,th tip]{(4.4,-0.3) .. controls (4.5,-1.1) and (4.5,-1.7) .. (4.42,-2.48)}
+  \node[th label,anchor=east] at (4.32,-1.4) {right lever};
+  \thline[th pen,th tip]{(0.3,-2.8) .. controls (1.6,-2.68) and (2.8,-2.68) .. (4.08,-2.78)}
+  \node[th label,anchor=south] at (2.2,-2.63) {left lever};
+  \node[th small,anchor=north] at (4.4,-3.15) {the very same grid point};
+  % what each point is and what it reads
+  \node[th label,anchor=east,align=right] at (-0.4,0) {grid $(0,0)$\\reads both bits set};
+  \node[th label,anchor=west,align=left] at (4.8,0) {grid $(1,0)$\\reads first bit cleared};
+  \node[th label,anchor=east,align=right] at (-0.4,-2.8) {grid $(0,1)$\\reads second bit cleared};
+  \node[th label,anchor=west,align=left] at (4.8,-2.8) {grid $(1,1)$\\reads both cleared};
+\end{tikzpicture}
+\end{thfigure}

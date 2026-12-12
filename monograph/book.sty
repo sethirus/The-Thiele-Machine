@@ -7,6 +7,7 @@
 \RequirePackage{marginnote}
 \RequirePackage{emptypage}
 \RequirePackage{thiele-geometry}
+\RequirePackage{thiele-hand}
 
 % The page is priced in whole units. The module is the line, 14 pt square: the
 % paragraph indent is one module, the text block is 23 by 40 of them.
@@ -145,6 +146,10 @@
   [\PartOpeningArt]
 \titlespacing*{\part}{0pt}{0pt}{0pt}
 \pretocmd{\part}{\cleardoublepage\thispagestyle{empty}}{}{}
+% A part may carry a short note to the reader. It sits alone on the back of
+% the part's opening page, so the chapter after it still opens on a right.
+\newcommand{\PartNote}[1]{\clearpage\thispagestyle{empty}\vspace*{126pt}%
+  {\noindent\ignorespaces #1\par}\clearpage}
 
 % Chapters leave the large illustrations to the part openings. The heading
 % uses the same text face, one short rule and generous clear space.

@@ -1,0 +1,52 @@
+\begin{thfigure}{The dashed lines put the numbered path down on the strip. Upstairs there are four pennies. Downstairs you can see three. Square 6 needs only 5 downstairs. Trace both arrows into its circle upstairs.}
+\begin{tikzpicture}[x=1cm,y=1cm]
+  \def\penny#1#2{\fill[th lighthatch] (#1+0.06,#2-0.07) circle (0.31);\thshut{#1}{#2}{0.29}}
+  \tikzset{dep/.style={th pen,line width=0.6pt,-{Stealth[length=2.2mm,width=1.7mm,round]}},
+           way/.style={th red,-{Stealth[length=2.6mm,width=2mm,round]}}}
+  % ---------------- the strip the path makes ----------------
+  \renewcommand{\thcw}{1.7}\renewcommand{\thch}{1.0}\renewcommand{\thpr}{0.29}
+  \begin{scope}[shift={(0.05,0)}]
+    \thstrip{0}{6}
+    \foreach \i in {0,...,6} { \node[th small] at (1.7*\i+0.85,-0.32) {\i}; }
+    \thpenny{0}{2}\thpenny{0}{4}\thpenny{0}{5}
+  \end{scope}
+  % ---------------- the graph: every step needs the steps its arrows come from ----------------
+  % the path's steps sit over their squares
+  \coordinate (p0) at (0.9,3.9);
+  \coordinate (p1) at (2.6,3.3);
+  \coordinate (p2) at (4.3,4.0);
+  \coordinate (p3) at (6.0,3.2);
+  \coordinate (p4) at (7.7,4.1);
+  \coordinate (p5) at (9.4,3.4);
+  \coordinate (p6) at (11.1,4.0);
+  \coordinate (a) at (1.9,5.5);
+  \coordinate (b) at (3.9,6.0);
+  \coordinate (c) at (5.9,5.5);
+  \coordinate (d) at (8.1,6.1);
+  \coordinate (e) at (10.0,5.6);
+  % which square each step of the path is
+  \foreach \n/\x/\y in {p0/0.9/3.9,p1/2.6/3.3,p2/4.3/4.0,p3/6.0/3.2,p4/7.7/4.1,p5/9.4/3.4,p6/11.1/4.0} {
+    \draw[th faint,line width=0.45pt,dash pattern=on 1.6pt off 1.8pt] (\x,\y-0.4) -- (\x,1.12);
+  }
+  % the other steps and what they need
+  \foreach \u/\v in {p0/a,a/b,a/p2,b/c,p2/c,c/p4,c/d,d/e,p4/e,e/p6} {
+    \draw[dep,shorten <=3.4mm,shorten >=3.6mm] (\u) -- (\v);
+  }
+  % the one path, in crimson
+  \foreach \u/\v in {p0/p1,p1/p2,p2/p3,p3/p4,p4/p5,p5/p6} {
+    \draw[way,shorten <=3.4mm,shorten >=3.6mm] (\u) -- (\v);
+  }
+  % the input, always there
+  \fill[th-paper] (0.6,3.6) rectangle (1.2,4.2);
+  \fill[th hatch] (0.6,3.6) rectangle (1.2,4.2);
+  \thline{(0.6,3.6) rectangle (1.2,4.2)}
+  % steps without a penny, and steps with one
+  \foreach \x/\y in {2.6/3.3,6.0/3.2,11.1/4.0,1.9/5.5,3.9/6.0,8.1/6.1,10.0/5.6} { \fill[th-paper] (\x,\y) circle (0.29); \thdot{\x}{\y}{0.29} }
+  \penny{4.3}{4.0}\penny{7.7}{4.1}\penny{9.4}{3.4}\penny{5.9}{5.5}
+  \node[th redlabel] at (6.85,2.5) {one path};
+  \node[th small] at (5.9,6.5) {a penny off the path};
+  \draw[th faint,line width=0.45pt] (5.9,6.3) -- (5.9,5.88);
+  \node[th caps,text=black!76,anchor=north west] at (0.05,-0.55) {the input, always there};
+  \node[th caps,text=black!76,anchor=north east] at (11.95,-0.55) {the path, as a strip};
+\end{tikzpicture}
+\end{thfigure}

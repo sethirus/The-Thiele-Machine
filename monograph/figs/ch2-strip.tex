@@ -1,0 +1,33 @@
+\begin{thfigure}{The strip after three ticks. Cover the newest 1 to recover the two-mark strip. Uncover it again and point to the blank box the next tick will fill.}
+\begin{tikzpicture}[x=1cm,y=1cm]
+  % one strip, lying on the table and running off to the right, drawn once, with the moves written along it
+  \coordinate (V) at (13.6,1.1);
+  \fill[th lighthatch,opacity=0.5] (0.1,-0.1) -- ($(V)!0.06!(0.1,-0.1)$) -- ($(V)!0.06!(0.1,1.0)$) -- (0.1,1.0) -- cycle;
+  \fill[th-paper] (0,0) -- ($(V)!0.06!(0,0)$) -- ($(V)!0.06!(0,1.1)$) -- (0,1.1) -- cycle;
+  \thline{(0,0) -- ($(V)!0.06!(0,0)$)} \thline{(0,1.1) -- ($(V)!0.06!(0,1.1)$)} \thline{(0,0) -- (0,1.1)}
+  % the boxes, receding; the first three hold a 1
+  \foreach \i in {0,...,11} {
+    \pgfmathsetmacro{\s}{(0.84)^\i}
+    \pgfmathsetmacro{\snext}{(0.84)^(\i+1)}
+    \pgfmathsetmacro{\xa}{13.6*(1-\s)} \pgfmathsetmacro{\xb}{13.6*(1-\snext)}
+    \pgfmathsetmacro{\yb}{1.1*\s} \pgfmathsetmacro{\ybb}{1.1*\snext}
+    \pgfmathsetmacro{\lw}{max(0.25,0.8*\s)}
+    \draw[th pen,line width=\lw pt] (\xb,{1.1*(1-\snext)}) -- (\xb,{1.1*(1-\snext)+\ybb});
+  }
+  % the ones: written by hand, the newest in crimson
+  \node[font=\itshape\Large,text=th-ink] at (1.05,0.55) {1};
+  \node[font=\itshape\large,text=th-ink] at (2.85,0.62) {1};
+  \node[font=\itshape,text=th-red] at (4.35,0.68) {1};
+  \node[th redlabel,anchor=south] at (4.35,1.25) {the newest 1};
+  \node[th small,text=th-faint,anchor=south west] at (6.4,0.95) {more blank boxes to the right};
+  % the moves: one arrow into each box from the last, none meeting
+  \thline[th pen,th tip]{(1.3,-0.45) .. controls (1.9,-0.85) and (2.3,-0.85) .. (2.7,-0.45)}
+  \thline[th pen,th tip]{(3.05,-0.42) .. controls (3.5,-0.75) and (3.9,-0.75) .. (4.2,-0.42)}
+  \thline[th pen,th tip]{(4.5,-0.4) .. controls (4.9,-0.7) and (5.2,-0.7) .. (5.5,-0.4)}
+  \draw[th faint,dash pattern=on 1pt off 2pt] (5.9,-0.5) -- (8.5,-0.5);
+  \node[th caps,anchor=north] at (3.4,-0.95) {no tick produces a blank strip};
+  % done bracket
+  \draw[th faint] (0.9,1.55) -- (0.9,1.7) -- (5.6,1.7) -- (5.6,1.55);
+  \node[th small,text=th-faint,anchor=south] at (3.25,1.72) {done, and it stays done};
+\end{tikzpicture}
+\end{thfigure}

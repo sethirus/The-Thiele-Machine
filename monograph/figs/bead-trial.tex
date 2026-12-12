@@ -1,0 +1,14 @@
+\begin{thfigure}{Read the horizontal axis as time and the vertical one as the bead's position on the track. Both drawings get to mark two at the same time. The dashed trip gets ahead in the first second.}
+\begin{tikzpicture}[x=2.1cm,y=1.25cm]
+  \draw[th pen,->] (0,0)--(2.35,0) node[right,th small]{time};
+  \draw[th pen,->] (0,0)--(0,2.45) node[above,th small]{position};
+  \foreach \n in {1,2}{
+    \draw[th pen] (\n,.04)--(\n,-.04) node[below,th small]{\n};
+    \draw[th pen] (.025,\n)--(-.025,\n) node[left,th small]{\n};}
+  \node[below left,th small] at (0,0){0};
+  \draw[th pen] (0,0)--(2,2);
+  \draw[th pen,dashed] (0,0)--(1,1.45)--(2,2);
+  \fill[th-ink] (1,1) circle (1.6pt);
+  \fill[th-ink] (1,1.45) circle (1.6pt);
+\end{tikzpicture}
+\end{thfigure}

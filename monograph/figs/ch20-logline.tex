@@ -1,0 +1,34 @@
+\begin{thfigure}{Start at the red circle and trace both curves to the right. Now start there again and move left. Which stays underneath?}
+\begin{tikzpicture}[x=2.3cm,y=1.25cm]
+  \definecolor{th-sheet}{RGB}{252,250,245}
+  % a sheet torn from a pad, its top edge ragged, its shadow engraved under it
+  \fill[th lighthatch] (-0.42,-2.55) -- (4.33,-2.55) -- (4.33,2.95) -- (4.25,2.95) -- (4.25,-2.4) -- (-0.42,-2.4) -- cycle;
+  \fill[th-sheet] (-0.5,-2.4) -- (4.25,-2.4) -- (4.25,3.0) decorate[decoration={random steps,segment length=5pt,amplitude=1.3pt}]{-- (-0.5,3.04)} -- cycle;
+  \thline{(-0.5,3.04) -- (-0.5,-2.4) -- (4.25,-2.4) -- (4.25,3.0)}
+  \draw[th pen,line width=0.6pt] decorate[decoration={random steps,segment length=5pt,amplitude=1.3pt}]{(4.25,3.0) -- (-0.5,3.04)};
+  % the two axes, ruled by hand
+  \thline[th pen,line width=0.6pt,th tip]{(-0.2,0) -- (3.95,0)}
+  \thline[th pen,line width=0.6pt,th tip]{(0,-2.25) -- (0,2.8)}
+  \foreach \x in {1,2,3}{%
+    \draw[th pen,line width=0.5pt] (\x,-0.07) -- (\x,0.07);}
+  \foreach \x in {2,3}{\node[th small,anchor=north] at (\x,-0.1) {\x};}
+  \foreach \y/\l in {-2/$-2$,-1/$-1$,1/1,2/2}{%
+    \draw[th pen,line width=0.5pt] (-0.03,\y) -- (0.03,\y);
+    \node[th small,anchor=east] at (-0.05,\y) {\l};}
+  \node[th small,anchor=west] at (3.98,0) {y};
+  % the gap between them, shaded: the line is on top everywhere but at one
+  \fill[th lighthatch] plot[smooth,domain=0.13:3.65,samples=50,variable=\t] ({\t},{\t-1})
+    -- plot[smooth,domain=3.65:0.13,samples=70,variable=\t] ({\t},{ln(\t)}) -- cycle;
+  % the straight line and the curve
+  \thline{(0,-1) -- (3.65,2.65)}
+  \thline{plot[smooth,domain=0.13:3.65,samples=70,variable=\t] ({\t},{ln(\t)})}
+  % where they touch
+  \draw[th red] (1,0) circle [radius=1.7mm];
+  \draw[th red,line width=0.3pt,opacity=0.5] (1.008,-0.012) circle [radius=1.8mm];
+  \node[th small,anchor=north] at (0.93,-0.2) {1};
+  \thline[th red,th tip]{(1.56,-1.0) .. controls (1.45,-0.62) and (1.28,-0.38) .. (1.11,-0.17)}
+  \node[th redlabel,anchor=north west] at (1.3,-0.98) {they touch only at one};
+  \node[th label,anchor=east] at (2.72,2.05) {the straight line, y minus one};
+  \node[th label,anchor=west] at (2.55,0.55) {the natural log of y};
+\end{tikzpicture}
+\end{thfigure}

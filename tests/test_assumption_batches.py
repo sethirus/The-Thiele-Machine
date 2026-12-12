@@ -34,6 +34,7 @@ def test_coq_error_rejects_even_a_complete_result_count(error):
         MODULE.validate_output("Closed under the global context\n", error, 1)
 
 
+@pytest.mark.coq
 def test_real_coq_output_checks_both_closed_and_axiomatic_results():
     result = subprocess.run(["coqtop", "-quiet"], input="Require Import Arith Classical_Prop.\nPrint Assumptions Nat.add_0_r.\nPrint Assumptions classic.\nQuit.\n", text=True, capture_output=True, check=True)
     output = MODULE.validate_output(result.stdout, result.stderr, 2)
@@ -150,6 +151,7 @@ def _coqc(directory: Path, name: str) -> Path:
     return directory / f"{name}.vo"
 
 
+@pytest.mark.coq
 def test_compiled_library_changes_when_a_dependency_changes(tmp_path):
     (tmp_path / "A.v").write_text("Definition base := 1.\n")
     (tmp_path / "B.v").write_text("Require T.A.\nLemma uses : True. Proof. exact I. Qed.\n")
@@ -160,6 +162,7 @@ def test_compiled_library_changes_when_a_dependency_changes(tmp_path):
     assert MODULE.file_sha256(_coqc(tmp_path, "B")) != first
 
 
+@pytest.mark.coq
 def test_answer_with_only_its_library_loaded_matches_the_full_prefix():
     prefix = "Require Coq.Arith.PeanoNat.\nRequire Coq.Logic.Classical_Prop.\n"
     query = "Print Assumptions Coq.Logic.Classical_Prop.NNPP."

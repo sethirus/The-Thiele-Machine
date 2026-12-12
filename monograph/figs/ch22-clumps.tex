@@ -1,0 +1,40 @@
+\begin{thfigure}{Read the shaded patches in the order their heads went down. The red ring is 4, lifted later for the mark. The five dark heads stayed down. Each label gives a ceiling on the clump's size. Count the circles inside a patch for its actual size.}
+\begin{tikzpicture}[x=1cm,y=1cm]
+  \def\penny#1#2{\fill[th-paper] (#1,#2) circle (0.27);\fill[th lighthatch] (#1+0.05,#2-0.06) circle (0.25);\thshut{#1}{#2}{0.23}}
+  \def\bare#1#2{\fill[th-paper] (#1,#2) circle (0.23);\thdot{#1}{#2}{0.23}}
+  \tikzset{clump/.style={th lighthatch},rim/.style={draw=black!55,line width=0.5pt}}
+  % the clumps, as patches of shade under the tree
+  \foreach \s in {0,5.2,7.8} {
+    \fill[clump] plot[smooth cycle,tension=0.6] coordinates {(\s+1.35,2.0) (\s+2.55,0.15) (\s+2.4,-0.5) (\s+0.3,-0.5) (\s+0.15,0.15)};
+    \draw[rim] plot[smooth cycle,tension=0.6] coordinates {(\s+1.35,2.0) (\s+2.55,0.15) (\s+2.4,-0.5) (\s+0.3,-0.5) (\s+0.15,0.15)};
+  }
+  \fill[clump] plot[smooth cycle,tension=0.6] coordinates {(2.65,3.4) (3.3,2.85) (4.55,1.55) (5.15,0.1) (5.0,-0.5) (2.9,-0.5) (2.75,0.1) (3.3,1.2) (2.1,2.7)};
+  \draw[rim] plot[smooth cycle,tension=0.6] coordinates {(2.65,3.4) (3.3,2.85) (4.55,1.55) (5.15,0.1) (5.0,-0.5) (2.9,-0.5) (2.75,0.1) (3.3,1.2) (2.1,2.7)};
+  \fill[clump] (7.85,2.8) circle (0.5); \draw[rim] (7.85,2.8) circle (0.5);
+  \fill[clump] (5.25,4.2) circle (0.5); \draw[rim] (5.25,4.2) circle (0.5);
+  % the tree: whole lines inside a clump, broken ones between clumps
+  \foreach \a/\b/\c/\d in {1.35/1.4/0.7/0, 1.35/1.4/2.0/0, 2.65/2.8/3.95/1.4, 3.95/1.4/3.3/0, 3.95/1.4/4.6/0,
+      6.55/1.4/5.9/0, 6.55/1.4/7.2/0, 9.15/1.4/8.5/0, 9.15/1.4/9.8/0} {
+    \thline[th pen,line width=0.7pt]{(\a,\b) -- (\c,\d)}
+  }
+  \foreach \a/\b/\c/\d in {5.25/4.2/2.65/2.8, 5.25/4.2/7.85/2.8, 2.65/2.8/1.35/1.4, 7.85/2.8/6.55/1.4, 7.85/2.8/9.15/1.4} {
+    \draw[th-ink,line width=0.5pt,dash pattern=on 1.8pt off 1.8pt] (\a,\b) -- (\c,\d);
+  }
+  \foreach \x/\y in {0.7/0, 2.0/0, 3.95/1.4, 3.3/0, 4.6/0, 5.9/0, 7.2/0, 8.5/0, 9.8/0} { \bare{\x}{\y} }
+  % the heads: five pennies never lifted, and the one lifted for the mark
+  \penny{2.65}{2.8}\penny{6.55}{1.4}\penny{9.15}{1.4}\penny{7.85}{2.8}\penny{5.25}{4.2}
+  \fill[th-paper] (1.35,1.4) circle (0.26);
+  \thring[th red]{1.35}{1.4}{0.24}
+  \node[th redlabel,anchor=east,align=right] at (1.0,1.95) {4 lifted for\\the mark};
+  \node[font=\small\bfseries,anchor=east] at (2.37,2.8) {2};
+  \foreach \x/\y/\v in {1.35/1.4/4,3.95/1.4/5,0.7/0/8,2.0/0/9,3.3/0/10,4.6/0/11} {
+    \node[font=\scriptsize,inner sep=0pt] at (\x,\y) {\v};
+  }
+  % how big each clump may be, in the order the heads went on
+  \foreach \x/\l in {1.35/{1st: up to 5}, 3.95/{2nd: up to 4}, 6.55/{3rd: up to 4}, 9.15/{4th: up to 3}} {
+    \node[th small,anchor=north] at (\x,-0.62) {\l};
+  }
+  \node[th small,anchor=west] at (8.45,2.95) {5th: up to 2};
+  \node[th small,anchor=west] at (5.85,4.3) {root last: up to 1};
+\end{tikzpicture}
+\end{thfigure}

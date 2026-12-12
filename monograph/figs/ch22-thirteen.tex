@@ -1,0 +1,20 @@
+\begin{thfigure}{Three pennies, thirteen moves: the strip after each one. No penny comes off unless the square to its left is held. The last row is the wall, 4, 6 and 7.}
+\begin{tikzpicture}[x=1cm,y=1cm]
+  \renewcommand{\thcw}{0.6}\renewcommand{\thch}{0.46}\renewcommand{\thpr}{0.155}
+  \foreach \k in {0,...,7}{\node[th small,inner sep=0pt] at ({(\k+0.5)*\thcw},-0.08) {\k};}
+  \node[th caps,anchor=east] at (-0.2,-0.08) {move};
+  % one strip for each move, top to bottom
+  \foreach \b/\m [count=\i] in {
+      {1}/{1 on}, {1,2}/{2 on}, {1,2,3}/{3 on}, {2,3}/{1 off, beside the input},
+      {2,3,4}/{4 on}, {2,4}/{3 off, beside 2}, {1,2,4}/{1 on}, {1,4}/{2 off, beside 1},
+      {4}/{1 off, beside the input}, {4,5}/{5 on}, {4,5,6}/{6 on}, {4,6}/{5 off, beside 4},
+      {4,6,7}/{7 on}}{%
+    \thstrip{-0.64*\i-0.1}{7}
+    \foreach \k in \b {\thpenny{-0.64*\i-0.1}{\k}}
+    \node[th small,anchor=east] at (-0.2,{-0.64*\i+0.13}) {\i};
+    \node[th small,anchor=west] at (5.0,{-0.64*\i+0.13}) {\m};}
+  % the wall
+  \thline[th red,line width=0.9pt]{(-0.07,-8.5) rectangle (4.9,-7.88)}
+  \node[th redlabel,anchor=west] at (6.1,-8.19) {the wall};
+\end{tikzpicture}
+\end{thfigure}

@@ -1,0 +1,545 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,booktabs}
+\usepackage[pdfusetitle]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\title{Room, time and paid erasure on chains, complete trees and repeated input scans}
+\author{Devon Thiele}
+\date{December 11, 2026 $\cdot$ Source version 5.1.0}
+\begin{document}
+\maketitle
+\begin{abstract}
+A clean endpoint, a first visit and an input/output trace impose different storage obligations. We give the exact marginal time list for an erasure-priced chain, the first five-register separation between singleton and XOR storage, and the complete-tree mark jumps at heights 36 and 67. Counting a known minimum-space clean construction gives a quadratic upper bound at every height. For branching programs recognizing OR we give a reduction from $r$ left-to-right scans on $W$ states to one scan on $W^r$ states which does not increase the total worst-fibre log charge. In particular OR on $n$ bits requires $n\le W^r-1+(W^r/2)B$ under charge budget $B$. A three-state permutation program shows that the free one-pass length bound already fails for two scans. We distinguish constructions, imported lower bounds, finite certificates and the scope of the instruction sets.
+\end{abstract}
+
+\section{What is paid for?}
+On the strip, square 0 is always occupied and counts against no budget. A play starts empty on the positive integers. Each tick places or removes a single penny. Placement at $j$ requires its predecessor. Removal with the predecessor present is free; otherwise charge one mark. At most $S$ pennies can be down, and at most $M$ marks spent. A \emph{reach} stops when square $N$ is occupied. A \emph{clean finish} requires precisely that square to be occupied. Thus reversal of an unmarked clean play clears its scratch, whereas reversing a paid removal need not give a legal placement. On a tree replace the predecessor by both children, with no requirements for a leaf.
+
+The classical simulation and uncomputation constructions of Bennett, the characterization of reachable configurations of Li, Tromp and Vitányi, the recurrence of Knill and the tree constructions of Chan and coauthors supply the background. Appendices~\ref{app:strip}--\ref{app:tree} contain the checkpoint decomposition, the five-register clock calculation and the marked-tree proof. The computer-assisted parts specify the state spaces, updates and acceptance tests so a reader can generate the finite tables independently. The accompanying certificate files and checkers are in the source revision cited in \cite{thiele}. The strip and tree theorems below concern pebble schedules. They supply no general lower bound for programs allowed arbitrary elementary operations.
+
+\section{A price list with two finish conditions}
+Define a sorted row $c^1=(1)$. For $S\ge2$, the row $c^S$ is the sorted merge of the following two streams, each of length $2^{S-2}$:
+\[
+          c^{S-1}_i,\qquad c^S_i+c^{S-1}_i.
+\]
+Generate the row left to right. Copy the first 1. After using $j$ sums there are already at least $j+1$ emitted entries, so the next sum can be formed. Both fronts are nondecreasing. Thus the apparent self-reference specifies an algorithm. Let $\hat c$ raise the first entry of a row from 1 to 2. Form a multiset $P$ from $c^1,\ldots,c^S$ and $M$ copies of $\hat c^{S-1}$. The clean multiset $P_{\rm clean}$ uses just $c^S$ and those $M$ copies.
+
+The strip price theorem (Claims T14 and T18 of \cite{thiele}) identifies the least ticks to reach $N$ with the sum of the $N$ smallest members of $P$, and the least ticks to finish clean with the corresponding sum in $P_{\rm clean}$. Insufficiently many entries means infeasibility. Appendix~\ref{app:strip} proves the decomposition, including the lower bound for plays that interleave work on different parts of the strip. Given the decomposition, the passage to marginal costs is exact: splitting length among the blocks picks an initial segment of each nondecreasing price row. Any split therefore costs at least the sum of the globally cheapest entries. Sorting with ties broken by position within each row realizes that sum by valid initial segments.
+
+For example $c^2=(1,2)$ and $c^3=(1,2,2,4)$. The seven unmarked reach prices with three pennies are $1,1,1,2,2,2,4$. Reaching 6 takes nine ticks and reaching 7 takes thirteen. The difference compares two minima from empty starts. At $S\ge2$ the lengths and integer counts give
+\begin{align*}
+ N_{\rm reach}&=2^S-1+M2^{S-2},&
+ N_{\rm clean}&=2^{S-1}+M2^{S-2},\\
+ N_{\rm pace\ 2}&=S(S+1)/2+(S-1)M.
+\end{align*}
+Yokoyama also derives the clean distance as $(M+2)2^{S-2}$ for $S\ge 2$ and gives a saturation threshold for the clean $2N-1$ tick floor \cite{yoko}. The last expression counts all entries at most two. There are $S$ ones and $\binom S2+(S-1)M$ twos, giving the fastest placement/lift pace through that endpoint. For $S=1$ only square 1 can be reached. The clean and reach walls differ even though both final boards display the requested answer.
+
+\section{An instruction-set separation}
+Now use $S$ registers holding binary vectors. One tick toggles coordinate $j$ in any register, provided another register holds coordinate $j-1$ alone, with $j=1$ unconditionally enabled. A whole answer means that its singleton vector occurs. A paid register wipe is available only in the marked comparison. At zero marks the reach wall is $2^S-1$ for both representations. For $S\ge2$ and $M\ge1$ the mixing wall is $2^S-1+(M+1)2^{S-2}$. Thus the gain over pennies is one additional mark's reach at the same positive budget. These all-stock distance formulas are comparison results from T29 and T33 of \cite{thiele}. The finite clock theorem below has an independent proof in Appendix~\ref{app:clock}, which works on the toggle rules just stated.
+
+At zero marks and five slots, the first clock separation is different:
+\begin{center}\begin{tabular}{lrrr}\toprule
+First whole answer & 29 & 30 & 31\\\midrule
+Singleton pennies &91&99&109\\
+Mixing registers &89&97&105\\\bottomrule
+\end{tabular}\end{center}
+All targets through 28 tie. Immediately before tick 89 the decisive register holds coordinates 29 and 15. A different register holds 14 alone, permitting cancellation of 15. A path establishes an upper bound only. For minimality, Appendix~\ref{app:clock} reduces an arbitrary run to two bits per register, gives the 89 moves and specifies the finite distance calculation up to permutation of the five registers. The extracted checker accepts 96,836,498 rows through tick 104. The Coq statements separately verify attaining paths, including the last step to 105. The objective stops at the first whole answer with arbitrary contents elsewhere.
+
+\section{What a child computation hands to its parent}
+A complete binary tree of height $h$ has $N=2^{h+1}-1$ nodes, with height zero a leaf. At height four six pennies can reach the root without marks and seven can leave it alone. With seven pennies, clean the left height-four child of a height-five root. Use the remaining six to reach the right child. If a penny were still free at that instant one could place it on the parent, contradicting the unmarked eight-penny reach lower bound. Failure of this particular order alone would not exclude an interleaved play. The last-empty-subtree argument below applies even when the two child computations interleave.
+
+Let $\mu(h)$ be the least marks for a reach in $h+2$ pennies. The cut argument and finite checks in Appendix~\ref{app:tree} give
+\[
+\begin{array}{c|ccccc}
+h&1\text{--}4&5&6\text{--}35&36\text{--}66&67\text{--}133\\
+\mu(h)&0&1&h-5&h-4&h-3.
+\end{array}
+\]
+At the first jump, $\mu(35)=30$ and $\mu(36)=32$. At the second, $\mu(66)=62$ and $\mu(67)=64$. In the lower-bound proof a late child needs the full budget remaining after the early child leaves a penny. The projected stem and triangle impose additional exclusions at heights 36 and 67. For example the seven-slot root-visited triangle certificate has 97,675 rows at zero marks and 37,724 at one; every flagged row has at least two occupied circles. Each real occupied projected circle requires a real penny. This is an exclusion for a relaxation, useful in a lower bound. An attaining tree play requires a lift back to the actual tree or a separate construction. At height six the 923-tick clean foot uses eight pennies and three marks. Its use at the bottom of the right spine supplies the attaining plays at the second jump through height 133. The exact general tall-tree clock remains open.
+
+\section{Clean time at minimum unmarked space}\label{sec:cleantree}
+Write $g(1)=0$ and $g(d)=g(d-1)+2^{g(d-1)+d-2}$ for $d\ge2$. Let $d(h)$ be the least $d$ with $h\le g(d)$. The optimal clean stock is $h+d(h)$ by the established space theorem. Count the Chan--Lauria--Nordstr\"om--Vinyals construction in that stock \cite{chan}. Put $k=g(d(h)-1)$ and $m=h-k$ for $h>0$. Its clean tick count satisfies
+\[
+ t(0)=1,\qquad t(h)=2\sum_{j=k}^{h-1}t(j)+2t(k)+s(m).
+\]
+Here $s(1)=1$ and $s(m)=2s(2^{a-1})+s(m-2^{a-1})$ for $2^{a-1}<m\le2^a$. The sum pays for preparing the left siblings on the right spine and undoing them; $2t(k)$ prepares and removes the bottom foot. The intervening $s(m)$ is the clean climb supported by their held roots. Recursively prepare the midpoint of the climb, prepare its far endpoint and undo the midpoint. This yields the stated recurrence and $s(m)\le3^{\lceil\log_2m\rceil}$. Its terms are nondecreasing, by induction within each dyadic interval and agreement at adjacent endpoints.
+
+This count yields a short quadratic bound. At a change of foot $m=1$ and $t(h)=4t(h-1)+1$. With the foot fixed and $m>1$, subtract three times the previous count to obtain
+\[
+ t(h)=3t(h-1)+s(m)-s(m-1).
+\]
+Consequently $t(h)\ge3^h$ by induction. Since $\lceil\log_2m\rceil\le m-1\le h-1$, one has $s(m)\le3^{h-1}\le t(h-1)$. In both cases $t(h)\le4t(h-1)+1$. The initial value is $1$ and $4(2^h-1)^2+1\le(2^{h+1}-1)^2$ for $h\ge1$. Hence $t(h)\le N^2$ for every height. This gives polynomial time in minimum clean space for the complete tree, the question posed by Komarath, Sarma and Sawlani \cite{kss}. Faster plays can exist in that stock.
+
+The recurrence gives $1,5,21,65,199,599,2397$ at heights zero through six. The foot remains at $k=5$ for $7\le h\le133$. At $h=16$, $t(h)=141618853$. Subsequent increments of $t(h)/3^h$ are at most $2187/3^h$ through 133 because $m\le128$. Summing this geometric tail gives $(141618853+2187/2)/43046721<3.29$. The earlier values satisfy the same $3.29$ factor directly. Thus throughout this range $t(h)<1.1(N+1)^{\log_2 3}$.
+
+At height 134 the foot changes and four copies raise the ratio above
+3.29 for the first time. More precisely let $J$ count changes of foot up
+to height $h$ and put $P_h=3^{h-J}4^J$. Every step makes its counted
+copies, so $P_h\le t(h)$. An ordinary height adds at most
+$s(m)\le3^{\lceil\log_2 m\rceil}\le4h^2$ ticks to its copies. A
+change adds one. Put $a(h)=2h^2+6h+6$. Then
+$3a(h-1)=4h^2+a(h)$, so induction from $t(0)+a(0)=7$ gives
+$t(h)+a(h)\le7P_h$. Each of the infinitely many finite thresholds
+adds a factor $4/3$ to $P_h/3^h$, making the ratio unbounded.
+Yet $g(d)\ge2^{d-2}$ for $d\ge2$ gives $J=d(h)-1=O(\log h)$.
+Taking logarithms yields $\log t(h)/\log(N+1)\to\log_2 3$ for
+this schedule. The shortest legal clean play may use a different one.
+
+\section{An input table with an intrinsic merge price}
+At position $i$ a deterministic program on $W\ge1$ states has two total maps. Its per-position price is $\log_2 k_i$, where $k_i$ is the largest preimage size under either map. Say it computes OR if the all-zero input has a finish different from that of every input containing a one. Let $A_i$ be the set of finishes after $i$ bits containing a one. The all-zero prefix finish $z_i$ lies outside $A_i$, since appending zeros preserves the correct distinction. Applying the 1-map to $A_{i-1}\cup\{z_{i-1}\}$ gives at least $(|A_{i-1}|+1)/k_i$ distinct members of $A_i$. The integer inequality $1-1/k\le\tfrac12\log_2k$ holds at 1 and 2 with equality, at 3 since $16<27$, and for $k\ge4$ since its right-hand side is at least one. Therefore
+\[
+ |A_i|\ge |A_{i-1}|+1-(W/2)\log_2 k_i .
+\]
+Sum over the positions and use $|A_n|\le W-1$. This gives $n\le W-1+(W/2)B$ for $B=\sum_i\log_2 k_i$. PARITY on two states instead uses identity and swap and pays zero. In this table model the bill is fixed by the maps, irrespective of which input is supplied.
+
+\subsection{What if you get to read the row again?}
+
+Try three bits with just three places to stand, called 0, 1 and 2. Start on 0. You're to tell me whether any bit was 1. Reading once, the last counting argument lets you handle only two bits for free. Let's put the very same row back on the table. Carry your place with you from the end of the first pass to the start of the second. Read left to right both times. No looking ahead and no spare pencil.
+
+On a zero, stay put. On a one, use the entry in this table. A triple gives the destinations from 0, 1 and 2 in that order. Each triple contains all three places, so none of the six instructions merges a pair.
+\begin{center}
+\begin{tabular}{lccc}
+ & first bit & second bit & third bit \\
+First pass & $(0,1,2)$ & $(0,1,2)$ & $(1,0,2)$ \\
+Second pass & $(2,0,1)$ & $(1,0,2)$ & $(1,2,0)$
+\end{tabular}
+\end{center}
+Try 001. The last bit on the first pass takes you from 0 to 1. The very same bit on the second pass takes you from 1 to 2. Try all eight inputs, from 000 up to 111 in binary order. The finishes are $0,2,1,1,2,1,2,2$. Only a row of zeros ends on 0. The one-pass free wall really can break on a second reading.
+
+There is still a limit for any fixed number of passes. Give the machine $W\geq1$ possible states and $r\geq1$ complete left-to-right passes over the same $n$ bits. Each pass and position has two fixed, total update tables on those states. Pass one has a fixed start. Each later pass starts where the preceding pass finished. The last state must tell us correctly whether any input bit was one. At every visit take the largest number of starts that either table sends to a single destination and charge its base-two logarithm. Add those charges across all visits to get $B$. Then
+\[
+              n\ \leq\ W^r-1+\frac{W^r}{2}\,B .
+\]
+
+To see why, give the machine a row of zeros first. Write down where it starts each of the $r$ passes and where it finishes each one. These are fixed reference states for this length. Now imagine $r$ clerks sitting side by side. Clerk number $j$ begins at the reference start of pass $j$ and uses the tables for that pass. Hand them the first bit together, then the second, and so on. Between them they read the actual input just once. They have $W^r$ possible joint states.
+
+Ask whether every clerk finished at the reference finish on their card. Zeros do that. Could any other row do it? The first clerk started at the real start, so the real first pass would finish where that clerk finished. That puts the real second pass exactly at the second clerk's start. Carry on down the line. If every finish matched, the real machine would end exactly where it ended on zeros and give the same answer. It computes OR, so a row containing a one can't do that. The clerks together can therefore recognize OR. They needn't reproduce the actual later pass states on a row that already fails their test.
+
+What do the clerks spend? Fix a position, an input bit and a joint destination. For each clerk, list the starts that land at its part of that destination. Choosing one start from each list gives exactly the joint starts that land there. The sizes multiply. Taking the larger pile over the two bit choices gives at most the product of the $r$ separate maximum pile sizes. The base-two logarithm turns that product into their sum. Thus the one-pass clerks' bill is at most $B$. Apply the one-pass count just proved, now with $W^r$ places. This proves the displayed inequality. It recovers the original bound at $r=1$. The three-bit play establishes a separation; it leaves the sharp general many-pass wall open.
+
+\section{Reproducibility}
+To check the three finite exclusions in Appendix~\ref{app:tree}, run the following commands from the repository root. Each verifies all relevant outgoing moves from every listed board. Add \texttt{--generate} to regenerate the finite table.
+\begin{verbatim}
+python scripts/check_ch22_stem.py --marks 1
+python scripts/check_ch22_stem.py --marks 2
+python scripts/check_ch22_stem.py --residue
+\end{verbatim}
+
+The general repeated-scan reduction, the fibre count for the product update, its real-logarithm cost bound and the six permutation updates are checked in \texttt{ch22\_or\_stream.v}. In the repository, \texttt{python scripts/check\_ch22\_layers.py five} compiles the checker extracted from Coq and checks the five-register layers. Replacing \texttt{five} by \texttt{tree} checks the tree distance and pace certificates. The T14, T18, T21, T22, T26, T29--T31 and T33 ledger entries identify the corresponding structural proofs, certificate generators, checkers and prior results. The time comparison between XOR and singleton registers does not provide an arbitrarily programmable RAM lower bound; the repeated-scan theorem still assumes a fixed scan order and prices the full transition tables.
+
+\appendix
+\section{From arbitrary strip plays to marginal prices}\label{app:strip}
+\begin{definition}[The recipe]\label{spec:recipe}
+Define $F(n,S)$ and $G(n,S)$ in $\mathbb N\cup\{\infty\}$ for $n,S\ge0$ by $F(0,S)=G(0,S)=0$, by
+$F(1,S)=1$ for $S\ge1$, and by
+\begin{align*}
+F(n,S)&=\min_{1\le m<n}\bigl(F(m,S)+F(m,S-1)+F(n-m,S-1)\bigr)&&(n\ge2,\ S\ge2),\\
+G(n,S)&=\min_{1\le m\le n}\bigl(F(m,S)+G(n-m,S-1)\bigr)&&(n\ge1,\ S\ge1),
+\end{align*}
+with the value $\infty$ in every case not listed. For $M\ge0$ put
+\begin{align*}
+K(a,S,M)&=\min\Bigl\{F(a_0,S)+\sum_{j=1}^{k}\bigl(F(g_j,S-1)+1\bigr)\Bigr\},\\
+H(n,S,M)&=\min_{1\le a\le n}\bigl(K(a,S,M)+G(n-a,S-1)\bigr),
+\end{align*}
+the first minimum over $0\le k\le M$ and $a_0,g_1,\dots,g_k\ge1$ with $a_0+g_1+\dots+g_k=a$.
+\end{definition}
+
+$F$ is Knill's function. In words: $F$ leaves one penny alone on square $n$ by leaving one alone on $m$
+with all $S$ pennies, one alone on $n$ above it with $S-1$, and taking $m$ off with $S-1$. $G$ holds square
+$n$ by leaving a penny alone on $m$ and holding $n$ from there with $S-1$. Each of the $k$ rounds of $K$
+leaves a penny alone $g_j$ squares above the lone penny with $S-1$ pennies and lifts the lower one for one
+tick and one mark. Two facts are used below without comment: $F(n,S)\le F(n,S-1)$, by induction on $n$ from
+the recursion, and $K(a,S,M)$ does not rise with $M$.
+
+For $S=3$ and square 4, try writing $+j$ for a placement and $-j$ for a removal. The mark-free lone-answer play
+\[
+(+1,+2,-1),\quad(+3,+4,-3),\quad(+1,-2,-1)
+\]
+has three legs of three ticks. After the second leg only squares 2 and 4 are occupied. Replacing the last leg by $-2$ costs one mark and gives a seven-tick play to the same lone 4. For the reach job $+1,+2,+3,-2,+4$ takes only five ticks, leaving 1, 3 and 4 on the strip. The two remaining pennies change which job the play has finished.
+
+\begin{lemma}[Cutting a play at a square]\label{spec:cut}
+Let $B_0,\dots,B_T$ be the boards of a play with $S$ pennies and let $j\ge0$.
+\begin{enumerate}
+\item[(i)] The moves on squares at or below $j$, in order, are a play through the boards
+$B_t\cap\{1,\dots,j\}$, and each keeps its kind.
+\item[(ii)] The moves on squares above $j$, with square $j+i$ renamed $i$, are a play through the boards
+$\{x-j:x\in B_t,\ x>j\}$. A lift of $j+1$ becomes a free removal of square 1; every other move keeps its kind.
+\item[(iii)] A play none of whose boards holds more than $q$ pennies is a play with $q$ pennies.
+\item[(iv)] A play without marks, run backwards, is a play without marks.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+Whether a move on square $k$ is allowed, and whether a removal is free, depends only on whether $k=1$ or
+square $k-1$ is held, and on the number of pennies down. In (i) both squares are at or below $j$; in (ii)
+both are above $j$, or $k=j+1$, which after renaming is square 1, where every move is allowed and free. The
+penny count only falls when squares are dropped. (iii) and (iv) are read off the rules.
+\end{proof}
+
+\begin{theorem}[One penny alone]\label{spec:lone}
+For $a,S\ge1$ and $M\ge0$ the fewest ticks of a play from the empty board to the board $\{a\}$ with $S$
+pennies and at most $M$ marks is $K(a,S,M)$, and there is no such play when $K(a,S,M)=\infty$. With $M=0$
+this is Knill's theorem: the fewest is $F(a,S)$.
+\end{theorem}
+
+\begin{proof}
+\emph{The recipe can be played.} For $F$ by induction: play to $\{m\}$; play the recipe for $n-m$ with
+$S-1$ pennies on the squares above $m$, which reads $m$ as square 0; then run the recipe for $m$ with $S-1$
+pennies backwards beneath the penny on $n$. The moves of the recipe for $n$ stay at or below $n$, so the
+third leg never meets that penny. For $K$, after each round's recipe the board is $\{a',a'+g\}$ and the
+penny on $a'$ comes off in one tick, for a mark unless $a'=1$.
+
+\emph{No play is shorter.} Induction on the number of ticks $T$, for all $a$, $S$ and $M$ at once. Let a
+play from the empty board to $\{a\}$ be given, with $S$ pennies and $M$ marks. If $a=1$ then $T\ge1$. Let
+$a\ge2$, so $S\ge2$: the first placement beyond square 1 needs its predecessor and a free slot. Call the play \emph{reducible} if a play to $\{a\}$ with $S$
+pennies, no more marks and fewer ticks exists; for a reducible play the induction hypothesis gives the claim.
+So suppose it is not reducible. Then no move is on a square above $a$, since by Lemma~\ref{spec:cut}(i) those
+moves can be dropped, and no board after $B_0$ is empty, since the play up to an empty board can be dropped.
+
+One way to find the cut is to list the least occupied square on each intermediate board and take the maximum of that list. For the nine-tick play to square 4 above, omitting the empty start and final $\{4\}$ gives $1,1,2,2,2,2,1,1$. Its maximum is 2. The last occurrence is $B_6=\{2,4\}$; only $2$ remains on the low side.
+
+Let $m$ be the least $j$ such that every board $B_t$, $0<t\le T$, other than $\{a\}$ has a penny at or below
+$j$. Every such board has a penny below $a$, and $B_1=\{1\}$, so $1\le m<a$; and since $m$ is least, some
+board other than $\{a\}$ has no penny below $m$, so that its part at or below $m$ is $\{m\}$. Let $t_m$ be the
+last tick at which $B_t\cap\{1,\dots,m\}=\{m\}$. Call the squares at or below $m$ low and the others high.
+\begin{enumerate}
+\item[(a)] Every nonempty board has a low penny or is $\{a\}$, so it has at most $S-1$ high pennies. By
+Lemma~\ref{spec:cut}(ii),(iii) the high moves are a play to $\{a-m\}$ with $S-1$ pennies and $M_h$ marks,
+so by induction there are at least $K(a-m,S-1,M_h)$ of them.
+\item[(b)] The low moves up to $t_m$ are a play to $\{m\}$ with $S$ pennies and $M_1$ marks: at least
+$K(m,S,M_1)$ of them.
+\item[(c)] The low moves after $t_m$ take $\{m\}$ to the empty board with $M_2$ marks, and there is at least
+one of them.
+\end{enumerate}
+Here $M_1+M_2+M_h\le M$. Write $K(a-m,S-1,M_h)=F(b_0,S-1)+\sum_{j\le k}\bigl(F(h_j,S-2)+1\bigr)$ with
+$k\le M_h$; each term of the sum is at least $F(h_j,S-1)+1$, a round one level up.
+
+\emph{Case $M_2\ge1$.} $T\ge K(m,S,M_1)+1+K(a-m,S-1,M_h)$, and $F(b_0,S-1)+1$ is one more round, so the
+right side is at least $K(a,S,M_1+1+M_h)\ge K(a,S,M)$.
+
+\emph{Case $M_2=0$ and $M_1\ge1$.} By Lemma~\ref{spec:cut}(iv) the low moves after $t_m$, backwards, are a
+play without marks to $\{m\}$ with $S$ pennies, at least $F(m,S)$ of them. With $K(m,S,M_1)\ge1$,
+\[
+T\;\ge\;1+F(m,S)+K(a-m,S-1,M_h)\;\ge\;K(a,S,1+M_h)\;\ge\;K(a,S,M),
+\]
+the middle step by taking $a_0=m$ and $F(b_0,S-1)+1$ as the first round.
+
+\emph{Case $M_1=M_2=0$.} Suppose first that every board after $t_m$ has a high penny. Then those boards
+have at most $S-1$ low pennies, $B_{t_m}$ has one, and by Lemma~\ref{spec:cut}(iii),(iv) the low moves after
+$t_m$, backwards, are a play without marks to $\{m\}$ with $S-1$ pennies: at least $F(m,S-1)$ of them. So
+\[
+T\;\ge\;F(m,S)+F(m,S-1)+K(a-m,S-1,M_h)\;\ge\;K(a,S,M_h),
+\]
+because $F(m,S)+F(m,S-1)+F(b_0,S-1)\ge F(m+b_0,S)$ by the recursion. Suppose instead that some board
+$B_{t'}$ with $t'>t_m$ has no high penny. The low moves up to $t'$ are by themselves a play to $B_{t'}$, so,
+the play not being reducible, there is no high move before $t'$. Then $B_{t_m}=\{m\}$, and the moves into it
+and out of it are low moves without marks. Out of $\{m\}$ such a move puts a penny on 1, with $m\ge2$: the
+only other one takes the penny off when $m=1$ and empties the board. Into $\{m\}$ with $m\ge2$ such a move
+takes a penny off 1. So $B_{t_m-1}=B_{t_m+1}=\{1,m\}$, the two moves can be cut out, and the play is
+reducible after all.
+\end{proof}
+
+\begin{theorem}[The time law]\label{spec:timelaw}
+For $N,S\ge1$ and $M\ge0$ let $T_{\min}(N,S,M)$ be the fewest ticks of a play from the empty board, with $S$
+pennies and at most $M$ marks, that ends holding square $N$. Then
+\[
+T_{\min}(N,S,M)\;=\;H(N,S,M),
+\]
+with the minimum of an empty set taken as infinity.
+\end{theorem}
+
+\begin{proof}
+\emph{The recipe can be played:} the recipe of Theorem~\ref{spec:lone} to $\{a\}$, then the recipe for $G$
+on the squares above $a$, by induction on $S$.
+
+\emph{No play is shorter.} Induction on $S$. Let a play end holding $N$; drop its moves above $N$. Let $m$ be
+the least $j$ such that every non-empty board has a penny at or below $j$, so $1\le m\le N$, and take a board
+$B_s$ whose part at or below $m$ is $\{m\}$. The moves at or below $m$ up to $s$ are a play to $\{m\}$ with
+$S$ pennies and $M_1$ marks, at least $K(m,S,M_1)$ of them by Theorem~\ref{spec:lone}. If $m=N$ that is the
+claim. Otherwise every board has at most $S-1$ pennies above $m$, so the moves above $m$ are a play with
+$S-1$ pennies and $M_h$ marks that ends holding $N-m$, at least $H(N-m,S-1,M_h)$ of them, and
+$M_1+M_h\le M$. Write
+\[
+H(N-m,S-1,M_h)=F(b_0,S-1)+\sum_{j\le k}\bigl(F(h_j,S-2)+1\bigr)+G(r,S-2).
+\]
+Each term of the sum is at least a round one level up, and $F(b_0,S-1)+G(r,S-2)\ge G(b_0+r,S-1)$ by the
+recursion, so $T\ge K(m,S,M_1)+H(N-m,S-1,M_h)\ge H(N,S,M_1+M_h)\ge H(N,S,M)$.
+\end{proof}
+
+\begin{proposition}[The price list]\label{spec:prices}
+Let $c^1=(1)$ and, for $S\ge2$, let $c^S_1\le c^S_2\le\dots\le c^S_{2^{S-1}}$ be the $2^{S-1}$ numbers
+\[
+c^{S-1}_i\quad\text{and}\quad c^S_i+c^{S-1}_i\qquad(1\le i\le 2^{S-2})
+\]
+in non-decreasing order. At $S=1$ put $P(1,M)=(1)$ for every $M$: there is no spare penny for a round. For $S\ge2$ let $\hat c^{\,S-1}$ be $c^{S-1}$ with its first entry raised from 1 to 2, and let
+$P(S,M)$ be the list of all entries of $c^S,c^{S-1},\dots,c^1$ and of $M$ copies of $\hat c^{\,S-1}$.
+\begin{enumerate}
+\item[(i)] $F(n,S)=c^S_1+\dots+c^S_n$ for $n\le2^{S-1}$, and $F(n,S)=\infty$ beyond.
+\item[(ii)] For $S\ge2$, $K(a,S,M)$ is the sum of the $a$ smallest entries of $c^S$ and $M$ copies of
+$\hat c^{\,S-1}$, a list of $2^{S-1}+M2^{S-2}$ entries, and $K(a,S,M)=\infty$ beyond; and
+$T_{\min}(N,S,M)$ is the sum of the $N$ smallest entries of $P(S,M)$.
+\item[(iii)] For $S\ge2$, $P(S,M)$ has $2^S-1+M2^{S-2}$ entries; $S$ of them are 1, $\binom S2+(S-1)M$ are 2, and
+$\binom S3+\binom{S-2}2M$ are 4.
+\end{enumerate}
+Thus the greatest reachable square is the length of the list. Reaching $N$ uses at least $N$ placements and at least $N-S$ lifts, hence at least $2N-S$ ticks. Once all $S$ unit prices are used, each further tag of price two maintains equality and a larger one makes it strict. The largest endpoint attaining this pace is the number of tags at most two, and the
+$N$-th smallest entry is what square $N$ adds to the fewest ticks. For $S\ge2$ a play that must end with one penny
+alone reaches square $2^{S-1}+M2^{S-2}$ and no farther, so a mark is worth $2^{S-2}$ squares to it as
+well. For instance, $T_{\min}(7,3,0)-T_{\min}(6,3,0)=13-9=4$. The difference compares minima for separate targets. It is not a guarantee about continuing a particular nine-tick route to 6.
+\end{proposition}
+
+\begin{proof}
+To construct the row, merge the fronts of the copy pile and the sum pile. Write the copied 1 first: no sum of two positive entries can be as small. Once $j$ sums have been used, the row already has at least $j+1$ entries. Thus if there is another sum to compute, both $c^S_{j+1}$ and $c^{S-1}_{j+1}$ are known. Choose the smaller available front, ignoring an exhausted pile. The copy pile is sorted by induction on stock. The next sum cannot undercut the sum just used, since both entries being added are nondecreasing along the portion already written. Inductively, neither available front falls below the last value written, so the merge stays sorted through exhaustion. The first entry is the unique 1. This procedure is forced up to the order of equal prices and gives exactly the stated multiset.
+
+Call $f$ on $\{0,\dots,L\}$ with $f(0)=0$ \emph{convex} when its steps $f(i)-f(i-1)$ do not fall, and put
+$f=\infty$ past $L$. For convex $f_1,\dots,f_r$ the minimum of $\sum_if_i(n_i)$ over $n_1+\dots+n_r=n$ is
+the sum of the $n$ smallest of all their steps: a choice of the $n_i$ takes the first $n_i$ steps of each
+$f_i$, which is some $n$ of the steps, and the $n$ smallest steps can be taken as first steps of each.
+
+(i) Induction on $S$ and then on $n$. For $n\ge2$, $F(n,S)=\min_{1\le m<n}\bigl(u(m)+v(n-m)\bigr)$ with
+$u(m)=F(m,S)+F(m,S-1)$ and $v=F(\cdot,S-1)$. By induction $v$ is convex with steps $c^{S-1}_i$ and $u$ is
+convex up to $n-1$ with steps $c^S_i+c^{S-1}_i$. The smallest step of all is $v$'s first, 1, and $u$'s first
+is 2, as small as any other; so the $n$ smallest steps can be taken with at least one of each, which is the
+condition $1\le m<n$. Hence $F(n,S)$ is the sum of the $n$ smallest of the numbers defining $c^S$. This is
+Knill's Lemma 2.5: the steps of $F(\cdot,S)$ do not fall, and each is the smaller of the next unused entry
+of $c^{S-1}$ and the next unused sum.
+
+(ii) $G(n,S)$ is a minimum of the same kind over $F(\cdot,S)$ and $G(\cdot,S-1)$, so its steps are the
+entries of $c^S,\dots,c^1$ in order. In $K$ a round of length $g$ costs $\varphi(g)=F(g,S-1)+1$, with
+$\varphi(0)=0$ for a round not played; $\varphi$ is convex with steps $\hat c^{\,S-1}$, because the second
+entry of $c^{S-1}$ is 2 when there is one. So $K(a,S,M)$ is the sum of the $a$ smallest entries of $c^S$ and
+$M$ copies of $\hat c^{\,S-1}$, and $H$ adds the lists $c^{S-1},\dots,c^1$ of $G(\cdot,S-1)$. The conditions
+$a_0\ge1$ and $m\ge1$ cost nothing, since $c^S$ holds a 1. Theorem~\ref{spec:timelaw} gives the claim.
+
+(iii) $c^S$ has $2^{S-1}$ entries. By induction it has one 1, then $S-1$ entries 2, namely the $S-2$ of
+$c^{S-1}$ and the sum $1+1$, in places 2 to $S$; and its entries 4 are those of $c^{S-1}$ and the sums $2+2$
+at $i=2,\dots,S-1$, which makes $\binom{S-1}2$ of them. Summing over $c^S,\dots,c^1$ gives $S$, $\binom S2$
+and $\binom S3$; a copy of $\hat c^{\,S-1}$ adds $2^{S-2}$ entries, of which $S-1$ are 2 and $\binom{S-2}2$
+are 4.
+\end{proof}
+
+\section{A witness and distance proof for the five-register clock}\label{app:clock}
+Number the registers from one. The following pairs $(r,j)$ toggle bit $j$ in register $r$. Read across each row. A predecessor, when needed, must occur alone in another register.
+\[
+\begin{array}{r|l}
+\text{first tick}&\text{successive pairs}\\\hline
+1 & (1,1)\;(2,2)\;(3,3)\;(4,4)\;(5,5)\;(2,6)\;(2,2)\;(1,7) \\
+9 & (1,1)\;(2,8)\;(2,6)\;(5,9)\;(5,5)\;(4,10)\;(4,4)\;(5,11) \\
+17 & (5,9)\;(2,12)\;(2,8)\;(5,13)\;(5,11)\;(3,14)\;(5,13)\;(5,11) \\
+25 & (2,12)\;(2,8)\;(5,11)\;(5,9)\;(4,10)\;(4,1)\;(5,9)\;(5,2) \\
+33 & (3,3)\;(2,8)\;(1,15)\;(2,3)\;(5,4)\;(5,2)\;(4,5)\;(4,1) \\
+41 & (5,6)\;(5,4)\;(1,7)\;(5,6)\;(4,16)\;(5,4)\;(4,5)\;(5,17) \\
+49 & (5,4)\;(2,18)\;(5,17)\;(5,1)\;(4,16)\;(4,2)\;(2,3)\;(1,19) \\
+57 & (1,15)\;(4,20)\;(4,2)\;(1,21)\;(1,19)\;(5,22)\;(5,1)\;(1,23) \\
+65 & (1,21)\;(4,24)\;(1,23)\;(1,19)\;(4,20)\;(1,25)\;(1,19)\;(2,26) \\
+73 & (1,25)\;(1,23)\;(4,24)\;(4,15)\;(1,23)\;(1,16)\;(4,17)\;(4,15) \\
+81 & (2,18)\;(4,27)\;(4,17)\;(1,28)\;(4,27)\;(4,15)\;(1,16)\;(4,29) \\
+89 & (4,15) \\
+\end{array}
+\]
+After tick 88 the five registers contain $\{28\},\{26\},\{14\},\{15,29\},\{22\}$ respectively. The third register authorizes removal of 15 from the fourth. This proves attainability at 89 ticks.
+
+\paragraph{Reduction to pairs.} In each named register mark each time its contents are empty or a singleton. All registers start empty. Between two consecutive marked times in a register retain only the coordinates present at its two endpoints. After its last mark retain only the coordinate there, if any. At each marked time the copy equals the original. Across any one tick the same endpoint mask may be used on both pictures, including a picture at the boundary of two intervals. Hence in the only register that changes, either its original toggle survives or the picture stands still. Every required guard was a singleton in a different register at that tick and has been copied exactly. Delete stationary ticks. This is a legal play using at most two bits per register, preserving every original occurrence of a whole answer at the corresponding time or earlier. The reverse inclusion of restricted plays in unrestricted plays is immediate.
+
+\paragraph{Exact finite clock.} For targets $j\le31$, erase coordinates above 31 throughout a play. Every retained toggle has a surviving guard and omitted toggles contribute no time. Thus this finite alphabet suffices for the minimum. Represent a board by the sorted five register subsets, including empty and repeated subsets. A permutation relabels both target and guard, so choosing any representative gives precisely the successor classes. The following search specifies both a way to regenerate the numbers and an independent check on their meaning.
+\begin{verbatim}
+current = {five empty registers}; seen = current
+for d = 0,...,104:
+    record d for every singleton first seen in current
+    next = empty set
+    for board in current, destination r, and bit j = 1,...,31:
+        if j > 1 and no other slot equals {j-1}: continue
+        toggle j in a copy of slot r
+        if the copy has at most two bits:
+            insert the sorted resulting board into next
+    current = next minus seen
+    add current to seen
+record any new singleton in the layer at distance 105
+\end{verbatim}
+Induction on $d$ shows that the layers are exactly the boards of least distance $d$. In the supplied compressed certificate the empty board has label zero. Every whole answer on a labelled row has claimed time at most that label. Every legal successor of a row labelled $d<104$ has a row labelled at most $d+1$, up to permutation; the certificate checker includes every enabled pair-preserving toggle. These conditions exclude earlier arrival by induction on play length, even if labels were produced by a different search. The 96,836,498 rows through 104 and attaining paths give the stated five-register minima. To recover a path, keep a first target board and follow reversible toggles to successive layers one lower. Through target 28 the penny plays already attain the lower bounds. For 31 one final toggle from layer 104 gives the attaining board.
+
+\section{Why the tree mark count jumps at 36 and 67}\label{app:tree}
+Write $\mu_s(h)$ for a reach with at least one free slot when the root is held. The unmarked complete-tree space theorem gives clean stock $h+d(h)$ and reach stock $h-1+d(h+1)$, with $d$ as in Section~\ref{sec:cleantree} \cite{chan,kralovic}. Even with unlimited marks a positive-height tree needs $h+2$ slots to reach its root: height one needs both leaves and the parent. For the induction, before the first parent placement look back to the last time either child subtree was empty. From then to the placement that child must reach from empty with the other child occupying a slot. Conversely, a depth-first evaluation holds the first child root while computing the second, and clears unwanted pennies by paid lifts. These bounds give $\mu(h)=0$ through height four. At height five the zero-mark reach needs eight. With seven, clean one height-four child and reach the other in the remaining six; if all slots are occupied, lift one nonroot penny and place the parent. Thus $\mu(5)=1$.
+
+\paragraph{Keeping a spare on the climb.}
+Hold the penny under square 1 and leave it there. Call it the foot. On a path in the tree, keep the other required child at each fork held as well. None of these pennies is among the $p$ spares in your hand. With those $p$ spares you can reach any of the first $2^p-1$ squares above the foot. Here's a particular play whose final pennies we can locate.
+
+With one spare, square 1 is a single placement. With $p\ge2$ and a target $n\le 2^{p-1}$, you can leave $n$ alone. For $n\ge2$ split the distance into two positive stretches differing by at most one. Each is at most $2^{p-2}$. Make the first stretch clean with at most $p-1$ pennies. Hold its endpoint and do the second with at most $p-1$. Hold the target while you reverse the first stretch. Just one of the $p$ pennies is down at the finish. Distance zero needs none.
+
+For a more distant target, first clean the stretch of $2^{p-1}$ squares. Hold its endpoint. With $p-1$ pennies reach the remaining $n-2^{p-1}$ squares by this same rule. The final board consists of the held endpoint and whatever the shorter play leaves. For five pennies going to 30, the large stretches end at 16, 24 and 28. Two pennies can clean the last two squares, leaving 30. Four down, one in hand. At 31 the last two pennies instead have to reach three more squares from 28, leaving 30 and 31 both held. All five are down. The same count proves by induction that this play leaves a spare whenever $n<2^p-1$. In the long case the remaining distance is then strictly less than $2^{p-1}-1$, so the shorter play leaves a spare. In the clean case one down leaves a spare for $p\ge2$. The only shorter trip for $p=1$ has length zero.
+
+\paragraph{Two places to spend one mark.}
+First we need a way to clear a subtree cheaply. To leave a parent alone, clean the left child, reach the right child without marks and keep one spare for the parent. Place it, spend a mark removing the clean left root, and reverse the right-hand play. Check the room during reversal. Where the forward play held the left root outside the right subtree, the backward play holds the parent. Both take one slot. Inside the right subtree each move sees exactly the same child answers on the reverse trip.
+
+For a height-four parent, clean its height-three left half in six pennies. In the right half hold its two left branches and its height-one foot, all clean. There are two spares in that half's five-slot allowance. Clean the two-square climb with those two spares. One is back in hand. For a height-$j$ parent with $6\le j\le132$, clean the left half using at most $j+3$. The right has $j+2$ slots. Along its right edge prepare the left branches, then the height-five foot. A left branch of height $i\ge6$ uses $i+4$ slots with $j-2-i$ earlier roots held. A height-five branch or foot needs eight. The foot has $m=j-6$ earlier roots waiting, so even that last preparation fits in $j+2$. With the foot and those $m$ roots held, the right half has seven spares to climb $m\le126$ squares. At least one is back in hand by the preceding count. This proves the promised one-mark cleanups.
+
+Now take the whole tree at height $h\ge6$ in $h+2$ pennies. Walk its right edge to a height-four foot. Clean each left child of height six or more for one mark. Within the ranges used here those cleanups are available. At a parent of height $j$, the $h-j$ earlier roots leave $j+2$ slots for that child. The last two left children, at heights five and four, clean for free in eight and seven slots. The height-four foot cleans for one mark in the six slots left for it. For $h\le133$ this preparation spends $(h-6)+1=h-5$ marks. Hold the $h-4$ left roots and the foot. Five pennies remain for a path of length $h-4$. Their free reach of 31 gives the $h-5$ play through height 35.
+
+Put a new foot at 16 and you can extend the trip. Make the first sixteen squares clean, then lift the old foot for one mark. The new foot occupies its slot. Five spares can reach another 31 squares on the portion whose left inputs are still held. The total reach is $16+31=47$, enough through height $4+47=51$.
+
+Try spending that mark on a side branch instead. The goal is a path of 32 to 62 squares. Reach 30 with the five climbing pennies. We located the pennies at 16, 24, 28 and 30. Use the spare to place 31 while both its inputs are still there. Now lift its left input, the root of a branch prepared just for this placement. That costs at most one mark. Leave 31 down and reverse all the moves that brought you to 30. During the original trip a slot was occupied by that left input. During the return it is occupied by 31. Squares 1 through 30 have every input they had before. When the return ends, 31 is the only penny on the path above the original foot. There are five spares once more. Use them to reach up to 31 farther, since every left input above 31 is still in place. That covers height $4+62=66$ in $h-4$ marks.
+
+\paragraph{What the parent has to pay.}
+We need a lower bound that will hold even for somebody who works both branches at once. Give each node an address. Write 1 for the whole root. Append a 0 for a left turn or a 1 for a right turn. The right child is 11 and its left child is 110. Watch just the right subtree. Drop the direction that got you into it and those addresses become 1 and 10. The child relationship is unchanged. A leaf still reads its source. Discard moves outside your subtree. Each retained lift sees exactly the same children and costs exactly what it cost before. Any board with a penny held outside leaves at most the original stock minus one penny available inside.
+
+To avoid losing track of which tree we're measuring, let $h$ now be the height of a \emph{child}. The whole parent tree has height $h+1$ and $h+3$ slots. Just before its root is first placed both child roots are down. Wind back to the last board where either side was empty. Call that side $R$, the other $L$. The letters label the order of work. The picture can be turned over. The next move fills $R$, so $L$ was already occupied there. Through the first parent placement $R$ has had to reach its own root from empty in at most $h+2$ slots. In particular the height-five exclusion of a zero-mark bare-room reach propagates to every height above five.
+
+Two consequences let us charge $L$ for a move of its own. For $h\ge6$ a height-$h$ tree cannot finish clean without a mark in $h+3$ slots. Reverse a supposed clean play from the lone root. Before its first lift both children must be held, the root still occupies a slot, and one side has reached its root from empty while the other stayed occupied. That leaves $h+1$ slots for height $h-1$, which needs a mark in this room. Also, a height-$h$ tree starting with just one nonroot penny cannot reach its root unmarked in $h+2$ slots. One child subtree starts empty. Immediately before the root placement both child roots are held. Looking back to the last empty side gives the same forbidden height-$(h-1)$ reach in $h+1$ slots. The argument works from an entirely empty board too.
+
+Somewhere in its climb $R$ holds $h+2$ pennies, since a height-$h$ tree cannot reach its root in less room even with unlimited marks. $L$ holds the one penny left. If it is $L$'s root, watch $L$ from the start to that board. Its clean finish in at most $h+3$ slots cost a mark by the first consequence. If its singleton is elsewhere, watch from that board to its next root placement. Now $R$ stays occupied, leaving at most $h+2$ for $L$. By the second consequence this part of $L$'s play cost a mark. Either way one mark belongs to $L$ in addition to the cost of $R$. Starting with height six at one mark gives the lower bound $h-5$ for a tree of height $h\ge6$.
+
+Write $\mu(h)$ for the minimum marks for a reach in bare room and $\mu_s(h)$ for the minimum with a spare at the finish. Here is where the spare earns its own letter. Look at the instant \emph{before} placing the whole parent. It needs an empty slot. $L$ still holds a penny. Out of $h+3$ slots, $R$ therefore holds at most $h+1$ pennies. Its play, with an allowance of $h+2$, has met the spare condition. The lower bound for the parent is thus $\mu_s(h)$ marks on $R$ plus at least one on $L$. Conversely, clean the left child for one mark in $h+3$, hold its root, and give the right child its best spare-slot play in $h+2$. Place the parent in the spare. For $6\le h\le132$ the two directions give
+\[
+\mu(h+1)=1+\mu_s(h).
+\]
+
+How far apart can the two scores be? A spare-slot finish already counts as a reach. If a cheapest reach ends full, keep its root and lift one other penny. That costs at most one mark. So the spare costs either nothing extra or exactly one extra. In the first case the next height costs one mark more than this height. In the second it costs two more. That's a test for a jump. Does \emph{any} cheapest play end with the root held and a penny in hand? One full board from one good play cannot settle that question. Through 35 we can already match the $h-5$ lower bound. Through 66 the construction is at most one above it, and through 133 the three-mark foot construction is at most two above it. To locate the jump we now have to rule out every cheaper finish.
+
+\paragraph{Why the first extra mark is forced at height 36.}
+Lay out 38 pennies for the height-36 tree. Can we reach its root for 31 marks? Follow one route from the root down to a height-five tree. There are 31 forks on the way, each with a second branch hanging off to one side. Imagine having the root of every one of those branches ready and held. Cover those 31 pennies with your hand. You have seven left to play on the little tree and the 31 squares above it. Each of those squares still needs the square below. Its other input is under your hand.
+
+That picture suggests a cheaper board to search. There's a catch. Whoever plays on the full tree is entitled to lift a penny under your hand and use the room. Why should our smaller board tell us anything about that play? Here's the precise claim. For $6\le H\le133$, give the full tree $H+2$ pennies and $H-5$ marks. It can reach its root exactly when seven pennies and at most one mark can reach the end of a strip of length $H-5$ above a height-five tree. At this point the little tree still has all its separate branches.
+
+Take a play at that price. We'll shorten the tree one fork at a time. Call its present height $h+1$ and leave any strip already made above it in place. Before the tree root first goes down the strip is empty. As before, find the last board with an empty child subtree. Call that side $R$ and the occupied side $L$. While $R$ climbs from empty there comes a board on which $L$ holds just one penny. For $h\ge6$ we can charge a mark to $L$ itself. If that penny is its root, $L$ has finished clean and paid the mark already. If the penny is elsewhere, $L$ must pay to get from there to its root while $R$ stays occupied. Those are the two exclusions we just proved. At $h=5$ we only claim the occupied slot.
+
+Could either child subtree empty out later? The first placement of the parent has already cost the whole budget of $(h+1)-5$ marks. Look from that placement, when both child roots are held, to the first later board on which one side is empty. Throughout, the other side takes up at least one slot. Keep only the moves in the side that empties and run them backwards. They are all free. You would have reached a height-$h$ root from empty in $h+2$ pennies for no marks, which is impossible for $h\ge5$. So $L$ keeps at least one penny down all the way from our cut to the end. It needn't be the same penny.
+
+Start again at the cut and cover $L$. Nothing is showing. $R$ is empty and neither the parent nor anything above it has yet been placed. Keep the moves you can see. The parent now needs only the root of $R$, so lifting it can't cost more. Each other visible move still has its old inputs. Since $L$ held a slot throughout, the new play fits in $h+2$ pennies. For $h\ge6$ we have also removed at least one mark, whether $L$ spent it before or after the cut. That leaves at most $h-5$ marks. At the last cut ($h=5$) we have seven pennies and one mark. The old parent at each cut has become one more square on the strip.
+
+For the way back, prepare the omitted branches from the top down. While cleaning a side branch of height $j$, the $H-j-1$ roots already waiting leave $j+3$ slots. For $j\ge6$ the one-mark cleanup fits there. The last branch has height five and cleans in eight slots for free. At height 36 that's thirty marks spent and 31 roots held. At general height $H$ it's $H-6$ marks and $H-5$ roots. We have seven pennies and one mark left. Replay the small board's moves. Every second input you need for the strip is waiting where you left it. This proves both directions.
+
+Now make the small board even easier. Fold only the tree at its foot. Walk left then right from its root. Walk right then left instead. The two places you reach share cell 4. In general, two places share a cell if the walks to them take the same number of steps and the same number of right turns. Put a penny on the cell whenever at least one of its places is occupied. If both are occupied and you lift just one, leave the cell alone.
+Here is the folded foot. A cell's two children are the adjacent pair below it.
+\[
+\begin{array}{ccccccccccc}
+&&&&&0\\
+&&&&1&&2\\
+&&&3&&4&&5\\
+&&6&&7&&8&&9\\
+&10&&11&&12&&13&&14\\
+15&&16&&17&&18&&19&&20
+\end{array}
+\]
+
+At depth $d$, cell $(d,i)$ has $i$ right turns. Its children are $(d+1,i)$ and $(d+1,i+1)$. Placing a penny on a previously empty cell therefore has both inputs when the tree placement had them. A free lift of the last penny in a cell stays free for the same reason. A paid lift costs at most one mark, and folding can only reduce the number of pennies down. The leaves can still be placed or lifted freely within the stock. Thus every tree play gives a folded play. This time we need only that direction. Failure even on the folded board rules out a play on the tree.
+
+The circles are numbered across each row, starting at zero. Circle $(d,i)$ has number $d(d+1)/2+i$. Keep the 31 strip squares separate and number them 21 through 51. Our target is square 51, the 31st square on the strip. To write down a board, use one bit for each place, set to one if it holds a penny. In the table each board also has a label, the fewest marks spent getting there.
+
+Try one entry. Place 15 and 16, place 10, then lift 15. So far the bill is zero. Lifting 10 now costs one mark because 15 is missing. That leaves just 16. What label goes beside the board with just 16? Zero. You could have started by putting a penny there. A route can spend more than the best price beside its final board.
+
+There are 279,411 entries, of which 97,675 have label zero and 181,736 have label one. Here is how to check that the table covers every play we need.
+\begin{enumerate}
+\item The empty board has label zero. Every listed board has at most seven pennies down and square 51 empty.
+\item Take any listed board $B$ with label $c(B)$. Try every legal move. A placement needs an empty slot and all its inputs. A lift missing any input costs one mark. Every other legal move costs zero. If the charge $a$ keeps $c(B)+a\le1$, the resulting board $D$ must be listed, with $c(D)\le c(B)+a$.
+\end{enumerate}
+Start empty and follow any play costing at most one mark. At the start the table label is zero. If the present board's label is at most the amount spent so far, the second check keeps the next board in the table with a label at most the new total. That takes us through every move. The first check says square 51 is empty on every one of those boards.
+
+To reproduce the table, give the empty board label zero and put it on a list of boards still to visit. Take one off, try every legal move and add its cost to the label. Discard totals above one. If the resulting board is new or the total improves its old label, record the total and put the board on the list. Stop when the list is empty. There are finitely many boards, and after a board has a label the only possible improvement is from one to zero. Each recorded price comes from an actual play. The two checks then show that a cheaper play couldn't have been missed.
+
+Back on the whole tree, 31 marks fail at height 36. The side-branch construction succeeds with 32. From there every additional height costs at least one more, so $\mu(h)\ge h-4$ for all $h\ge36$. The construction matches that price through 66. Between 67 and 133 the two prices still in the running are $h-4$ and $h-3$. Once the price rises to the upper one it can't go back, because the next height must cost at least one more. Can we reuse the same proof to tell where it rises? At the higher budget there may be a mark left after the parent goes down. A child subtree could empty with a paid lift, and then we couldn't play its moves backwards for free.
+
+\paragraph{What has to give on the way to 67.}
+At height 67 we have 69 pennies. Could we do the job for 63 marks? The cutting argument still works down to height 35. Each parent of height $j\ge36$ costs at least $j-4$ just to reach. That's the whole remaining budget at that cut. The side we cover can't empty later, so we can leave a slot and at least one mark out of the next play. For the trip back, clean that sibling for one mark and keep its root down. Make 32 such cuts at height 67. What remains is a height-35 tree with 32 squares above it, 37 pennies and 31 marks. A play on either board gives a play on the other. More generally, for $36\le H\le133$, replace 32 by $H-35$. The reduced stock and mark budget stay at 37 and 31. Here the earlier proof runs out. The root at height 35 costs 30. You could still have a mark in hand after placing it.
+
+Suppose we keep cutting below 36 anyway. At each fork pick the side last started from empty as before. While its sibling stays occupied we can still take that sibling out of the picture. Each cut removes a slot, and it removes at least one mark when the child height is six or more. Suppose every sibling stays occupied right to the end. We get to a height-five foot with seven pennies and at most two marks. For $52\le H\le133$ the strip above it has at least $52-5=47$ squares. Getting any farther requires first reaching position 47. Can we even get that far?
+
+Go back to the numbered triangle and cover its bottom row, 15 through 20. Say you have four pennies down in the part you can see and you want to place 10. In the real drawing you'll need 15, 16 and the new penny. Four plus three fits. Five plus three doesn't. To \emph{lift} 10 for free you need space for the same pair below, but 10 is already among the visible pennies. Five down leaves just enough room. Six down means you must pay. Use these rules at all five places just above the covered row. With $n$ visible pennies, allow placement there if $n+3\le7$ and a free lift if $n+2\le7$. Otherwise a lift costs one. This easier board allows the leaves to be ready whenever there is room for them. Any real move it can see is still legal and costs at most its old price. Elsewhere keep the old rules.
+
+Now number the 15 visible circles 0 through 14. The strip starts at 15 and its 47th square is 61. Run the same list from empty with a two-mark budget, using the new rules at 10 through 14. Count 4,137 boards at price zero, 36,508 at one and 1,153,555 at two. Check the empty start, the seven-penny cap and every affordable successor just as before. Square 61 is bare in every row. That rules out reaching position 47 even here.
+
+What did the failed climb tell us about the full tree? Somewhere between parent heights 6 and 35 a sibling we'd hoped to keep covered has to empty after the parent is placed. Call that parent height $j$. Just getting the parent down spends at least $j-5$ marks. Emptying either side later spends at least one more, by the backward-play argument. We have at most $j-4$ in all. So we know precisely when the money goes. By the first placement we've spent exactly $j-5$, and the rest of the play spends exactly one mark. That's a necessary feature of every play at this price from 52 through 133. We saw it happen when we lifted the side input of square 31 on the way to height 66.
+
+Once one side is empty and all the marks are gone, watch the parent. Could you change it? Either placing it or lifting it for free would require both child roots together again. Write $h=j-1\ge5$ for the child height. Before both roots were held, there'd have to be a last board with one side empty. From there one child would reach its root from empty in $h+2$ of the $h+3$ slots, while the other side held the remaining slot. We've already ruled out doing that for free. So a parent that's held stays held, as square 31 did. A parent that's bare stays bare too.
+
+\paragraph{Why the second extra mark is forced at height 67.}
+Follow the last mark. After it is spent, every remaining lift needs its children on the board. A penny whose child can never be put back is stuck there for the rest of the play. We'll find such a penny above the foot and count what room is left to climb.
+
+Try to reach the height-67 root in 69 pennies for 63 marks. Stop the play the first time the root goes down. Cut as before until you meet the first sibling $L$ which later empties. We know there is one because even the easier board couldn't reach position 47 for two marks. Here we have a tree of some height $6\le j\le35$ topped by a strip. We have $j+2$ pennies and at most $j-4$ marks. Call the child height $h=j-1$ and the side last started from empty $R$. Number the route by height above the five-high foot. The parent we are watching stands at $j-5$. The goal, way above it, is at $67-5=62$.
+
+Stop for a look the first time after the parent goes down that either child subtree becomes empty. Call this board $t$. Don't assume yet which child emptied first. By the parent placement we've paid at least $j-5$. The side that emptied must itself have spent a mark since then. Otherwise reverse its free moves from empty to its root, with the other side taking one slot all the way. That would reach a height-$h$ root for free in $h+2$ slots. There goes the last mark. From $t$ onward the parent stays as we find it.
+
+If the parent is held, we have our stuck penny. If it's bare, look up the strip. There must already be a penny somewhere above the parent. With the parent permanently bare you couldn't place the first one there, let alone get to the goal. Take the lowest penny you see. Every square between it and the bare parent must stay empty, starting with the one just above the parent. The penny you picked has no way to recover its support. It stays too. Call this fixed penny the anchor.
+
+We can now tell which side actually emptied. Look at the other side from the parent placement onward. It has spent no marks in that interval. Until $t$ the first side kept a penny outside it. After $t$ the anchor does that job. If the other side ever emptied, reversing just its moves would give the forbidden free reach again. Only one side can empty, and we picked $L$ because it does. So the last mark went on $L$.
+
+Watch $R$ alone from its empty start. Before $t$, $L$ takes a slot. From $t$ on, the anchor takes one. That leaves the bare stock $h+2$ for $R$ throughout. For $h\ge6$, $L$ already paid once before the parent went down and once more to empty out. That leaves at most $j-6=h-5$ marks on $R$. At $h=5$, subtract the last mark alone and at most one remains. $R$ has reached its own root by $t$ at its floor price. Make the ordinary cuts inside $R$. They follow the route down to the five-high foot before $R$'s root first goes down. They identify $h-5=j-6$ separate sibling branches, each still taking at least one slot from then to the finish. The foot has reached its root by $t$ in seven slots for at most one mark.
+
+Two counts tell us what can move up the strip after $t$.
+\begin{enumerate}
+\item \emph{Where is the anchor?} Replay up to $t$ from the last empty start of $R$, hiding $L$ but this time keeping the upper strip visible. Even the final lift in $L$ makes no change to the visible board, so this prefix fits in one fewer slot. The calculation for $R$ still bounds the price. No strip move preceded the parent, and after the parent the only mark went on $L$. Cutting to the five-high foot gives seven pennies and at most one mark. Our first table says this can't reach position 31. The anchor is at or below 30 and everything from 31 up is empty at $t$.
+\item \emph{How many pennies can the foot give back?} Take the full numbered triangle, by itself, with seven pennies and one mark. Put a check on the scoresheet the first time circle 0 gets a penny. Keep the check even if the penny comes off. It takes no slot on the board. Use the same list of boards and prices, keeping separate rows for checked and unchecked histories of the same board. To reproduce the check as a bit, use bit 21. Start it at zero and set it to one whenever the board after a move holds the root. Once one, leave it one. The list has 97,675 rows at zero marks and 37,724 at one. Check the empty start, room and successors as before. Every checked row has at least two occupied circles. Only the actual root maps to circle 0, and two occupied circles require at least two actual pennies. So the foot keeps at least two pennies down after its first root visit, wherever they move.
+\end{enumerate}
+
+Count the slots at $t$ and from there on. The $j-6$ occupied branches, the foot and the anchor are separate. All are below position 31 or off the strip. Count the pennies we can still use on the upper strip.
+\[
+ \underbrace{j+2}_{\text{whole stock}}
+ -\underbrace{(j-6)}_{\text{side branches}}
+ -\underbrace{2}_{\text{foot}}
+ -\underbrace{1}_{\text{anchor}}=5.
+\]
+Give the climber every advantage. Pretend 30 is always held, available as a free starting point. From 31 on we start empty and we have no marks. Five pennies can get only $2^5-1=31$ squares farther. Starting at 30 lands us at most at 61. We needed 62.
+
+That missing square costs the extra mark. At height 67 we need at least 64. Every further height costs at least one more, giving $\mu(h)\ge h-3$ for every $h\ge67$. The play below attains that price through 133. Here are the exact scores for reaching the root in $h+2$ pennies:
+\begin{center}
+\begin{tabular}{ll}
+\textbf{Height $h$} & \textbf{Fewest marks}\\
+1 through 4 & 0\\
+5 & 1\\
+6 through 35 & $h-5$\\
+36 through 66 & $h-4$\\
+67 through 133 & $h-3$
+\end{tabular}
+\end{center}
+
+\paragraph{Where the three marks go.}
+We're going to leave the height-six root alone in eight pennies for three marks. First clean its left child using the unmarked height-five construction. That takes 599 ticks. Leave its single root penny down. There are seven left for the right child. For the two lists below give that right subtree its own addresses, starting with 1 for its root. Place $v$ if it's bare and lift it if it's held. The children of $v$ are $2v$ and $2v+1$ unless it's a leaf (32 through 63). Begin the first list with the right subtree empty. Try just eight ticks. The first four cover leaves 32, 34, 33 and 35.
+Now both children of 16 are covered (32 and 33), so tick five covers 16.
+The other two leaves let tick six cover 17. The pennies on 16 and 17
+let tick seven cover their parent, 8. Why does 16 turn up again at
+tick eight? Its children are still there. You can take the penny on
+16 back for free, and the penny on 8 stays put. Read the rest of the
+list with that same rule, charging a mark for a removal when the
+children it needs are missing.
+\begin{verbatim}
+32 34 33 35 16 17 8 16 36 32 38 33 37 34 35 39 18 36 37 19
+9 38 4 9 38 19 40 38 36 39 37 18 32 36 37 33 16 8 42 16
+41 32 34 33 35 17 34 35 43 20 21 40 10 21 44 42 46 43 40 20
+45 40 41 47 22 44 45 23 11 46 5 47 2 5 11 44 45 22 40 44
+41 45 20 40 46 41 47 23 42 46 47 43 21 10 32 21 34 42 40 43
+41 20 33 40 41 35 16 32 33 17 8 17 36 34 37 35 18 36 32 37
+33 16 38 32 33 39 19 38 9 4 32 9 38 19 34 38 36 39 37 18
+33 36 37 35 16 32 17 8 48 17 50 34 49 35 32 16 32 33 51 24
+25 48 12 25 52 50 54 51 48 24 53 48 49 55 26 52 53 27 13 54
+6 13 54 27 48 54 49 55 24 48 52 49 53 26 50 52 53 51 25 12
+56 25 58 50 48 51 49 24 57 48 49 59 28 56 57 29 14 29 60 58
+61 59 30 60 56 61 57 28 62 56 57 63 31 62 15 63 7 15 3 30
+1 3
+\end{verbatim}
+The first list has 242 moves. On its 240th you lifted 30 with its children 60 and 61 both missing. That's mark one. After the final two moves, 1 and 3, check the right board. You should have $1,2,6,7,14,31$. Count the clean left root as well and seven pennies are down. Place the whole height-six root with the eighth. Lift the clean left root, whose children are gone. That's mark two. Keep the whole root and carry the same six right-hand pennies straight into this last list.
+\begin{verbatim}
+3 1 2 3 60 61 30 60 15 7 56 15 60 30 58 60 62 61 63 31
+57 62 63 59 28 56 29 14 48 29 52 58 50 59 56 28 54 56 57 49
+24 48 53 49 26 52 51 53 25 50 55 51 27 54 12 55 13 6 12 48
+13 52 49 24 54 48 50 49 51 25 53 50 51 55 26 52 53 27 54 55
+\end{verbatim}
+The first three moves of that last list tell the rest of the story. Place 3 on its two supports, 6 and 7. Lift the local root 1 while 2 and 3 are held. Then lift 2. Its children 4 and 5 are gone. That's mark three. The remaining 77 moves are free and clear the right side completely. To check the lists, cross a number off when you lift it and write it down when you place it. Check both children before each nonleaf move and count who's outside the right board as well. In the first list the left root takes one slot. In the second the whole root does. The count never exceeds eight. The clock reads $599+242+2+80=923$, and the lone penny left is the whole root.
+
+Now use that root as the foot of a taller tree. For $67\le h\le133$ clean each left sibling along the right edge down to height six. Each side branch costs one mark, including the height-six sibling beside the foot (it has nine slots for that cleanup). The $h-6$ branches and the foot together spend $(h-6)+3=h-3$ marks. Holding their $h-6+1$ roots in $h+2$ slots leaves seven pennies. Their free reach of 127 covers the $h-6$ squares above the foot, even at height 133. That supplies the play promised by the last row of the table.
+
+
+\section*{AI use disclosure}
+Several large language model assistants, among them ChatGPT (OpenAI) and Claude (Anthropic), were used at different times under the author's direction to draft and revise the text, write the checking programs and produce the Coq proofs, switching between them as availability required. Specific model versions were not recorded. The author chose the questions and the arguments, read and revised every statement, and rejected what did not hold. The scripts and Coq files named above check the finite claims and can be rerun without relying on any model's output.
+
+\begin{thebibliography}{9}
+\bibitem{thiele} D. Thiele, \emph{The Thiele Machine}, Chapters 16 and 22, Appendix I and mathematical specification. \href{https://github.com/sethirus/The-Thiele-Machine/tree/7d6e9ad1189350dcf5adfb630e9df5665854ff83}{Manuscript, proofs and finite certificates}.
+\bibitem{yoko} T. Yokoyama, \emph{Erasure-budgeted clean reversible pebbling}, November 2026. \href{https://github.com/yokoyama-lab/reversible-pebbling/tree/6ee99d6b692ebb57702f49697058593b6686d2d9/ErasurePebbling}{Theorem A and Compression.conjB2}.
+\bibitem{knill} E. Knill, An analysis of Bennett's pebble game (1995), \href{https://arxiv.org/abs/math/9508218}{math/9508218}.
+\bibitem{ltv} M. Li, J. Tromp and P. Vitányi, Reversible simulation of irreversible computation, \emph{Physica D} 120 (1998), 168--176.
+\bibitem{chan} S. M. Chan, M. Lauria, J. Nordstr\"om and M. Vinyals, Hardness of approximation in PSPACE and separation results for pebble games, FOCS (2015), 466--485, Lemma 5.5.
+\bibitem{kralovic} R. Kr\'a\v{l}ovi\v{c}, Time and space complexity of reversible pebbling, \emph{RAIRO Theor. Inform. Appl.} 38 (2004), 137--161.
+\bibitem{kss} B. Komarath, J. Sarma and S. Sawlani, Pebbling meets coloring, \emph{J. Comput. Syst. Sci.} 91 (2018), 33--41.
+\end{thebibliography}
+\end{document}

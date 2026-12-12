@@ -2,9 +2,66 @@ THE THIELE MACHINE
 Devon Thiele
 
 
+Source version 5.1.0, December 11, 2026
+
+WHAT DID THE NEXT PERSON GET?
+
+Write 2, 4, 7 on a slip. Check the numbers in pairs. Two comes before four,
+four comes before seven. Tick the box beside the list. Hand a friend a pencil
+and a second slip. Ask them to copy yours, tick and all. Shuffle the slips.
+Which one did you check? There was an answer before you shuffled them. Both
+slips say exactly the same thing afterward. Charging a penny for the pencil
+would leave you with the same puzzle and a penny.
+
+Now try it with a single square. It might be blank or it might hold an X.
+Wipe it. Anyone who sees the square now sees a blank. If the whole move has
+to keep those two starts apart, where could you put the difference? Lay a
+blank card beside the square and swap them. The square is blank either way.
+The card can tell you what happened. Try the trick a second time and notice
+what you need to know about the card before you start.
+
+THE POINT
+
+On squared paper, three across and two up tells a friend where to put a
+pencil dot. A finer pencil changes the ink. It leaves the crossing right
+where it was. Take that one place and give it a question with two possible
+answers. While the question is open, neither answer has been recorded.
+Let either answer close it, and give the next person this promise: every
+move from here on keeps the answer you handed them. That's a rule we can
+try out with three dots and a couple of arrows.
+
+So draw it on the back of your hand. Three dots, for open, shut as the point
+and shut as not the point. From open, two arrows, one to each shut dot. From
+each shut dot, going in again lands right where it started. Follow one move
+with your finger. From open it lands on shut, and from shut it lands on shut
+again. Two arrows come down on one dot, and however you draw it, as long as
+shut stays shut the way it shut, two arrows meet. Stand on that dot and
+there's nothing on it to say whether it just shut or was shut all along. The
+road it came by is gone from the dot.
+
+Where does the road go? Suppose the complete move keeps different starts
+apart. Watch the very first tick that shuts the point. Write down what the
+outside looks like when you arrive. Could any tick from an already shut
+point land on that same outside state? It would land on the very same
+inside state too. Two different starts would have the same finish.
+So the outside state at entry is out of reach of every already-shut start.
+While the point stays fixed, the outside update also keeps different starts
+apart. Following it from that entry gives a fresh outside state on every
+tick. A finite outside would run out. Those conclusions need the rule about
+the whole move and a point that stays fixed once shut.
+
+Put a price of 1 on going in and the point meets every line of the definition
+below: it's a Thiele machine. Squint, so the two shut dots run together, and
+it's a latch, two dots and one move, the smallest Thiele machine there is. And
+every Thiele machine there is has a yes-or-no question, whether it's at least
+as settled as some level, under which a move sends some no to yes and keeps
+every yes a yes, the same shape at a bigger size. The Thiele machines in the
+rest of this text carry that shape with room around it.
+
+
 WHAT THIS IS
 
-I think in shapes, so I'll start with one.
+I think in shapes, so here's the point's shape again, with room around it.
 
 Take a thing. Anything. A coin on a table, a light switch, a page in a
 notebook. Right now it's one way. It could be another.
@@ -16,8 +73,7 @@ next.
 Flip here means turn it over by hand. When something else picks what happens,
 chance with a die, your hand in a bucket of numbers, a person at a button, a
 message coming in, call each way it can go its own move, with exactly one next
-thing each. Whatever does the picking sits outside the machine, and chapter
-twenty-two takes on what that changes.
+thing each. Whatever does the picking sits outside the machine.
 
 Here's a computer you can run with a pencil. Write 3 on a scrap of paper. The
 move is: erase the number and write the next one up. Do it twice. 3, 4, 5. You
@@ -56,8 +112,7 @@ arrows land on one spot again.
 So whenever this machine settles its answer and keeps it, something gives.
 Either two states become one, or it uses up fresh paper on every tick for as
 long as it runs. That part isn't a hunch. You drew it. You drew it for one
-small counter; the book proves it for any machine that goes from one state to
-a next, and shows you where.
+small counter; it's proved for any machine that goes from one state to a next.
 
 What I do with it is a choice, and I'll say so. I charge for the move where
 the answer goes from not done to done. Charging for it is up to me. That
@@ -90,110 +145,230 @@ So here's the Thiele Machine, all of it. A thing. Moves that take it to the
 next thing. A way to tell how settled the thing is, where settled never goes
 back to unsettled. Some run, from a start you pick, that actually settles it
 more than it was. A price on every move, nothing or more, never a refund. And
-one rule: a move that settles something more than it was costs something.
+one rule. If an instruction can raise the reading, its price is at least
+one. Press CLOSE twice. The first press shuts the latch. The second finds
+it shut. At a penny a press, the bill is two pennies for one new tick.
 
-That's the whole definition. The rest of the book works out what follows from
-it, one step at a time, and tries to break it.
+That's the whole definition, the same lines the point met with one place,
+three dots and a price of 1 on going in. The rest of this text says what
+follows from it.
 
-Now look back at the pencil computer with a stop in it. That's Turing's
-machine, in miniature. Turing's machine, from his 1936 paper, is a tape and a
-table of rules: from where it is, the table says where it goes next. A thing
-and moves. It already has something that settles and stays settled: whether it
-has stopped, the same question you asked of 3, 4 and 5. What Turing never put
-in is a price on the move that stops it. Put one in, and a Turing machine that
-ever stops fits every line above. So this isn't a rival to Turing's machine,
-and it computes nothing his can't. With that price in, his machine that stops
-is one kind of Thiele machine.
+Now look back at the pencil computer with a stop in it. Alan Turing, a
+mathematician, described a clerk's work in 1936 using a strip of squares
+and a table of instructions. Read the square under your pencil. Your place
+in the table and the mark on the square tell you what to write, where to
+move, and which instruction to follow next. Give that clerk the counting
+job. When it arrives at 5, let every later tick leave it there. Its own
+rules now keep an answer to the question we asked of 3, 4 and 5. Put a
+penny on the instruction that can take it from working to stopped and
+you have a Thiele machine you can run at the kitchen table.
 
-Now try this. Give two people the same messy list of numbers. The first sorts
-it, then goes back down it checking that every number is no bigger than the
-next. The second copies a sorted list off somebody else's sheet. Now look at
-the two sheets. Same numbers, same order. Look as hard as you like: nothing on
-either sheet tells you which one was checked. The difference was real, and
-neither sheet kept it. It's the same thing you saw standing on 5: you can see
-where you are, and not how you got there.
+Back to the slips. What would make the tick worth taking home? Give the
+pencil to the checker and have it mark that very edition of the list only
+when every pair passes. Now the tick tells the next person which check ran
+and on what. I call that record established. If the checker skips a pair,
+it can still certify a bad list. Its rule matters as much as its pencil.
 
-So put a box on each sheet that says checked. A plain Thiele machine charges
-for ticking the box, but nothing in the rules above stops the copier from
-paying and ticking it anyway. Paying for the tick doesn't make it true. So add
-one more condition: the box can only be ticked right after a check of that
-very list passes. Now the copier's tick is refused, and a ticked box tells you
-a check of that list passed. I call a box like that established. It's a
-condition you put on the machine. The bare definition doesn't hand it to you.
+One more picture to carry with you. Write "checked" on Turing's tape, and
+nothing in his model stops the next rule from rubbing it out, or from printing
+it without the check; a particular table might leave it alone, but the model
+doesn't make it hold. Turing himself kept the digits of his answers that way,
+by how he wrote his tables, and his machines paid nothing for it. Cover a
+Thiele machine's record with your hand and set the price of settling to zero,
+and what's left is a bare machine that steps: every one of them, Turing's
+included, is a Thiele machine with a blindfold on.
 
-One more picture to carry through the book. Write "checked" on Turing's tape,
-and nothing in his model stops the next rule from rubbing it out, or from
-printing it without the check; a particular table might leave it alone, but
-the model doesn't make it hold. Cover a Thiele machine's record with your hand
-and set the price of settling to zero, and what's left is a bare machine that
-steps: every one of them, Turing's included, is a Thiele machine with a
-blindfold on.
-
-It's called the Thiele Machine. The afterword says why.
+It's called the Thiele Machine.
 
 
-WHAT THE BOOK SHOWS
+WHAT IT SHOWS
 
-Each of these is argued on the page, with the reader, under the conditions its
-chapter states.
+Each of these holds under the conditions named with it.
+
+- The point and the room around it. When a lossless step shuts a point
+  and leaves it fixed thereafter, each later tick needs another outside
+  state. The same argument works with finitely many shut settings if they
+  share one outside update. If there are infinitely many shut settings,
+  they can supply all that room themselves.
+
+- What another machine can see. Name the buttons a reader may press and
+  the replies it gets. Two starts may share one name exactly when every
+  permitted finite trial gives the same replies. A Turing machine can
+  reproduce each such trial from a complete effective rulebook and an
+  encoded start. Show it only the wiped square and both starts look blank.
 
 - Keeping takes a merge or fresh paper. Every step of a machine with one next
   state lands somewhere new, makes two arrows meet, or goes round a loop. On
   finitely many states, settling something for good makes two arrows meet.
-  Chapters 1 and 2.
 
 - The toll isn't only a preference. With finitely many states, settled staying
   settled, and Bennett's rule (a move where two arrows meet costs at least
   one), the toll follows. Take any one of the three away and a machine walks
-  through. Chapter 3.
+  through.
 
-- The smallest one. Two boxes and one move that sends both to YES. Every
-  machine with a move is what's left of a Thiele machine once you cover a
-  coin. Chapter 4.
+- The smallest one. Two boxes and one move that sends both to YES: the point
+  asked only whether it's shut. Every machine with a move is what's left of a
+  Thiele machine once you cover a coin.
 
 - Looking isn't keeping. A look can be free; it uses a blank page that can be
-  handed back. Keeping what you saw is what pays. Chapter 6.
+  handed back. Keeping what you saw is what pays.
 
 - A window can't price what it hides. A window with a clash can't price
-  exactly, and the book finds the least it has to overcharge. Chapters 7 and
-  15.
+  exactly, and there is a least it has to overcharge.
 
 - A box over any machine. A box that answers only to the machine and never
-  comes down is a cup turned by one event. Chapter 14.
+  comes down is a cup turned by one event.
 
 - Four doors. A machine that reads its box to skip work it already paid for
   pays in fresh editions, a box that comes down, room for every value checked,
-  or wrong answers, and under two stated conditions there's no fifth. Chapter
-  16.
+  or wrong answers, and under two stated conditions there's no fifth.
+
+- The next level. Stand one Thiele machine on another, the upper one's moves
+  taking effect only while a yes-or-no reading of the lower record says yes, a
+  reading its climbing can turn to yes and never back. The two together are a
+  Thiele machine. Once the reading says yes it says yes after every move, the
+  upper machine moves only from a state where it already does, and a move made
+  too early changes nothing and is still charged. The toll carries up: from a
+  start where the lower reading says no, raising the upper record costs at
+  least two, and a tower pays at least one at every level.
 
 - What a machine can't decide about itself. No procedure inside the machine
   decides whether its own shortcuts are sound, under the conditions stated.
-  Chapter 17.
 
-- Heat, given Landauer. If Landauer's principle holds, a merge of states the
-  machine could really have been in gives off at least a set amount of heat;
-  on a state that's already known it sets no floor at all. The principle is an
-  assumption with its critics named, never something the book proves. Chapter
-  20.
+- Heat, given something warm. Grant three conditions: nothing is lost, or at
+  least the even spread is kept, the surroundings are a heat bath at a
+  temperature above zero, and the bath starts apart from the machine, with
+  whatever runs the step apart from the two together and back where it began.
+  Then a merge of states the machine could really have been in gives off at
+  least kT ln 2 of heat for every bit it removes, on average. That's David
+  Reeb and Michael Wolf's theorem, and it's Landauer's principle with its
+  conditions written out. The principle has its critics. On a state that's
+  already known there's no floor.
 
 - How much room keeping takes. Exact counts of the states a machine needs to
-  hold off a merge. Chapter 21.
+  hold off a merge.
 
-Chapter 22 sorts every claim in the book into shown, chosen, assumed, cited,
-thesis, or not claimed. The theses are labeled as theses, among them the
-pointer thesis (Chapter 19) and the Thiele thesis (Chapter 22).
+- A quantum memory with no fresh paper. A closed quantum memory of n quantum
+  bits under dephasing at chance p, with no fresh bits and nothing measured
+  and fed back, keeps one quantum bit close to perfectly for at most about (1
+  - 2p) squared times (n + 1) over 4p(1 - p) ticks, where the ceiling in the
+  paper that asked was about n cubed. Read the other way, a machine that is
+  handed blank quantum bits, or wipes its own, uses at least 4p(1 - p) times T
+  over (1 - 2p) squared of them, less its n + 1, to keep the bit perfectly for
+  T ticks.
+
+- The inside as a space. Lay out the histories of a record whose places each
+  have a longest climb above them. A history stands alone, with some stretch
+  from its start that no other history shares, exactly when it reaches a place
+  with nothing above it. Take away the ones that stand alone, round after
+  round, and after k rounds what's left is exactly the histories that at every
+  tick have at least k steps left to climb. A history at a place with steps
+  left to climb has a different history that agrees with it so far, so no
+  finite stretch tells it from one that moves on the next tick.
+
+- In a line and side by side. Read as up when both are, standing one machine
+  on another gives the same machine whichever two of three are joined first,
+  and a machine with one state and no moves changes nothing under one, on one
+  or beside one. Side by side, read the same way, is the same machine either
+  way round and grouped either way. Standing on is not: a cup on a machine
+  that never says yes is not that machine on a cup. Two stacks side by side
+  take every step a pair standing on a pair takes, or the step was held back,
+  and once both lower machines read yes the two agree step for step.
+
+- Time, space and the toll. Pennies on a strip of squares, each square a step
+  that needs the one before it: a penny goes on beside a penny, comes off for
+  nothing beside a penny, and lifted with nothing beside it costs a mark. With
+  S pennies and no marks the wall is 2^S - 1 (Bennett's wall, Li, Tromp and
+  Vitanyi's proof); with M marks it is exactly 2^S - 1 + M 2^(S-2), so a chain
+  of N steps played with S pennies pays at least ceil((N - 2^S + 1) / 2^(S-2))
+  marks. Every run that reaches N takes at least 2N - S ticks; at that pace
+  the wall is exactly S(S+1)/2 + (S-1) M, so a chain played at Turing's pace
+  pays a mark every S - 1 steps. Both walls are proved in Coq for every S of
+  two or more and every M. Between the walls the fewest ticks are exact for
+  every S, M and N: leave one penny alone by three smaller runs, spend each
+  mark on a round that lifts the lower penny, then reach. Coq proves that the
+  recipe can be played and that no play beats it. Worked out, it is a price
+  list, one price a square, never falling: the run pays the N cheapest, the
+  length of the list is the first wall, and the number of prices up to 2 is
+  the second. Coq proves the list as well. All of it holds along any
+  dependency path of any play. Under the thermal conditions above, wiping
+  a register holding w independent fair bits releases at least w kT ln 2
+  of heat on average.
+  These are walls of the game, where a register holds one whole answer or
+  nothing, and not of every machine. A machine that adds a new answer into a
+  register already holding another, so the register holds the two mixed,
+  reaches square 5 with two registers and one mark, where the game stops at 4
+  (Coq). A play written out for every number of registers from two up gets it
+  to the game's wall for one more mark than it paid (Coq). With no marks such
+  a machine gets no further than the game, for any number of registers: every
+  play of it can be rewritten as a play of the game with the mixing laid over
+  it. The proof on paper and the Coq proof reconstruct a legal penny play
+  that contains every whole answer on the final mixing board. The number of
+  ticks can change in the reconstruction. With marks, the game's wall for
+  one more mark is exactly as far as it gets, for two or more registers and
+  any number of marks
+  from one up. That nothing gets past that wall is proved in Coq too: read a
+  board as everything its registers can be added up to make, walk it from the
+  far end the way the game's boards are walked, and count marks from the
+  start. Every lemma of it is also checked by machine on all small boards and
+  on every board reached with two and three registers.
+
+  Now race them with zero erasures. Two, three and four registers tie
+  the pennies at every reachable square. With five they
+  tie through square 28. At square 29 mixing takes 89 ticks, pennies 91.
+
+  The difference also shows up on a branching job. On a 15-node binary tree
+  you have six slots. Finish with the root answer in one slot and hand back
+  the other five empty. Pennies need at least 53 moves. A written play that
+  lets one slot hold a pair gets the job done in 51. Changing the job changes
+  the comparison: give them a separate output bit and either can copy the
+  root there and run its steps backwards in 49 moves altogether.
+
+  On a complete binary tree of positive height h, reaching the root takes
+  at least h + 2 pennies even if you can spend as many marks as you like.
+  In that room the exact bill is h - 5 marks at heights 6 through 35,
+  h - 4 at 36 through 66, and h - 3 at 67 through 133. To finish clean
+  with zero marks, give the tree the minimum room for that job. There is
+  a schedule taking at most N squared ticks at every height, for N nodes.
+  It takes fewer than 3.29 times 3 to the h ticks through height 133.
+  At 134 that schedule first crosses the shorter time bound.
+  Some of the toll comes from the function instead: a Fourier transform done
+  in place in exact arithmetic merges nothing, in integers that wrap it merges
+  one bit a butterfly, in floats between nothing and the whole of the smaller
+  number, and any network that sorts N numbers has at least log2(N!)
+  comparators: one comparison can group at most two input orders into one.
+
+Not every line above is the same kind of claim. Each is shown, chosen,
+assumed, cited, a thesis or a belief. The theses are labeled as theses, among
+them the pointer thesis, that the established record is the event that gets
+copied and relied on by parties who didn't make it, and the Thiele thesis.
+I call what a run comes to keep its computation. You can test exactly
+when a new yes-or-no question has settled in that sense. Start at one
+place and follow some arrows to another. If you can get back, both places
+have the same possible futures. If you cannot, ask whether the machine is
+at the old place. At the start either answer was possible on a later look
+(counting a look right now). From the new place every look answers no.
+A finite machine whose moves are all reversible can show you an answer
+at an agreed tick. Its own arrows leave a way back.
+
+The Thiele thesis says that nothing in the world crowds itself. Take
+anything physical together with
+everything it touches, spread the chances evenly over its states, and every
+step leaves them spread evenly. Grant it, and keeping an answer for good, on
+finitely many states, takes room outside whatever holds the answer. When that
+room comes from a heat bath that meets the other two conditions of the heat
+floor above, it costs heat; that floor needs only steps that keep the even
+spread, which the thesis grants.
 
 
-WHERE TO READ MORE
+WHERE THE PROOFS ARE
 
-The book is monograph/monograph.pdf, with its plain text in
-monograph/monograph.txt. Every argument above is made there, with the reader,
-one step at a time. The exact statements, with every quantifier written out,
-are in monograph/thiele_machine_math_spec.pdf. Each chapter that counts
-something has a Python check in monograph/checks/ that tries every
-small case.
+The exact statements, with every quantifier written out, the checks that try
+every small case, and the formal proofs are in the repository this text comes
+from:
+https://github.com/sethirus/The-Thiele-Machine/tree/main
 
-Devon Thiele, The Thiele Machine: No Free Insight (2026).
+Devon Thiele (2026).
 https://doi.org/10.5281/zenodo.17316437
 
 This text is licensed under CC-BY-SA-4.0. Questions, objections and

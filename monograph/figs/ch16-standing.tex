@@ -1,0 +1,58 @@
+\begin{thfigure}{Read the three receipts. On the left you paid for a press and both cups are still down. In the middle, which cup had to turn first? On the right, trace back from the fifth cup and find a press for each of the five marks.}
+\begin{tikzpicture}[x=0.96cm,y=0.96cm]
+  % a cup, engraved, base centred at (#1,#2), drawn at size #3
+  \def\cupbody#1#2{% bottom half-width, top half-width
+    \fill[th-paper] (-#1,0) -- (-#2,1.3) -- (#2,1.3) -- (#1,0) arc[start angle=0,end angle=-180,x radius=#1,y radius=0.12] -- cycle;
+    \foreach \t/\o in {0.4/0.16,0.52/0.24,0.63/0.32,0.72/0.42,0.8/0.52,0.86/0.62,0.91/0.72,0.95/0.84}{%
+      \draw[th-ink,line width=0.3pt,opacity=\o] ({#1*\t},{-0.12*sin(acos(\t))}) -- ({#2*\t},{1.3-0.09*sin(acos(\t))});}
+    \thline{(-#1,0) -- (-#2,1.3)}
+    \thline{(#1,0) -- (#2,1.3)}
+    \thline{(-#1,0) arc[start angle=180,end angle=360,x radius=#1,y radius=0.12]}}
+  \def\cupdown#1#2#3{%
+    \begin{scope}[shift={({#1},{#2})},scale=#3]
+      \fill[th lighthatch] (0.75,0.0) ellipse [x radius=0.95,y radius=0.16];
+      \fill[th hatch] (0.45,0.0) ellipse [x radius=0.45,y radius=0.12];
+      \cupbody{0.62}{0.47}
+      \thline{(0,1.3) ellipse [x radius=0.47,y radius=0.085]}
+      \draw[th-ink,line width=0.35pt,opacity=0.7] (0,1.305) ellipse [x radius=0.33,y radius=0.055];
+    \end{scope}}
+  \def\cupup#1#2#3{%
+    \begin{scope}[shift={({#1},{#2})},scale=#3]
+      \fill[th lighthatch] (0.75,0.0) ellipse [x radius=0.95,y radius=0.16];
+      \fill[th hatch] (0.4,0.0) ellipse [x radius=0.4,y radius=0.1];
+      \cupbody{0.47}{0.62}
+      \fill[th hatch] (0,1.3) ellipse [x radius=0.62,y radius=0.12];
+      \fill[th xhatch] (0.15,1.29) ellipse [x radius=0.44,y radius=0.085];
+      \thline{(0,1.3) ellipse [x radius=0.62,y radius=0.12]}
+    \end{scope}}
+  % the sheet for tally marks, lower left corner at (#1,#2), with #3 marks on it
+  \def\sheet#1#2#3{%
+    \begin{scope}[shift={({#1},{#2})},rotate=-4]
+      \fill[th lighthatch] (0.1,-0.1) -- (1.5,-0.1) -- (1.5,0.82) -- (1.4,0.82) -- (1.4,0) -- (0.1,0) -- cycle;
+      \fill[th-paper] (0,0) rectangle (1.4,0.92);
+      \thline{(0,0) rectangle (1.4,0.92)}
+      \foreach \i in {1,...,#3}{\draw[th red,line width=1.0pt] ({0.05+0.2*\i+0.01*rand},0.24) -- ({0.11+0.2*\i},0.68);}
+    \end{scope}}
+  % ---------------- the back cup's move, made first ----------------
+  \cupdown{1.25}{0.62}{0.68}
+  \cupdown{0.6}{0}{0.85}
+  \sheet{1.95}{-0.35}{1}
+  \node[th caps,text=th-ink] at (1.75,2.25) {the back cup's move first};
+  \node[th small,align=center,anchor=north] at (1.75,-0.75) {nothing turns,\\and there's a mark};
+  % ---------------- front, then back ----------------
+  \begin{scope}[shift={(4.55,0)}]
+    \cupup{1.25}{0.62}{0.68}
+    \cupup{0.6}{0}{0.85}
+    \sheet{1.95}{-0.35}{2}
+    \node[th caps,text=th-ink] at (1.75,2.25) {front, then back};
+    \node[th small,align=center,anchor=north] at (1.75,-0.75) {both up\\for two marks};
+  \end{scope}
+  % ---------------- five in a line, each waiting on the one before ----------------
+  \begin{scope}[shift={(9.0,0)}]
+    \foreach \k in {4,3,2,1,0}{\pgfmathsetmacro{\s}{0.85-0.085*\k}\cupup{0.55+0.5*\k}{0.31*\k}{\s}}
+    \sheet{2.55}{-0.35}{5}
+    \node[th caps,text=th-ink] at (2.1,2.25) {five in a line};
+    \node[th small,align=center,anchor=north] at (2.1,-0.75) {the last one up\\costs five};
+  \end{scope}
+\end{tikzpicture}
+\end{thfigure}

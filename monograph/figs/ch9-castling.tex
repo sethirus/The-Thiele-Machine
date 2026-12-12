@@ -1,0 +1,24 @@
+\begin{thfigure}{Start with the four pieces on the rings. The short arrow takes White's king to e2. Black's knight jumps from b8 to c6. Bring each back along its path. The rings let you check the final photograph against the start.}
+\begin{tikzpicture}[x=.53cm,y=.53cm]
+  \foreach \x in {0,...,7}{
+    \foreach \y in {0,...,7}{
+      \ifodd\numexpr\x+\y\relax\else
+        \fill[th-ink,opacity=.10] (\x,\y) rectangle ++(1,1);
+      \fi
+    }
+  }
+  \draw[th pen,step=1] (0,0) grid (8,8);
+  \foreach \name [count=\i from 0] in {a,b,c,d,e,f,g,h}
+    \node[th small] at (\i+.5,-.4) {\name};
+  \foreach \n in {1,...,8}
+    \node[th small] at (-.4,\n-.5) {\n};
+  \foreach \x/\y/\symbol in {4.5/.5/K,7.5/.5/R,4.5/7.5/k,1.5/7.5/n}{
+    \filldraw[fill=th-paper,draw=th-ink] (\x,\y) circle (.34);
+    \node[font=\footnotesize\ttfamily] at (\x,\y) {\symbol};
+  }
+  \draw[th red,-{Stealth[length=1.6mm]}] (4.5,.88) -- (4.5,1.52);
+  \draw[th red,-{Stealth[length=1.6mm]}] (1.68,7.15) -- (2.5,5.5);
+  \node[anchor=west,align=left] at (9,5.0) {\texttt{K} white king\\\texttt{R} white rook};
+  \node[anchor=west,align=left] at (9,2.8) {\texttt{k} black king\\\texttt{n} black knight};
+\end{tikzpicture}
+\end{thfigure}

@@ -1,0 +1,53 @@
+\subsection{What has to stay down to run at full speed?}
+\label{pace-groups}
+A full tree with $N$ nodes and $S$ pennies can reach the root in $2N-S$
+ticks only by placing each node once and finishing with $S$ pennies.
+Draw two tally columns, one for putting down and one for taking back. Try a seven-node tree with five pennies. Covering the root requires that both its children have been covered. They in turn needed all four leaves. That's at least seven placements. If at most five pennies can still be down, at least two had to come back, making at least nine ticks. In general, if you put down $P$ pennies over the play and end with $f$ on the board, you picked up $P-f$. The clock reads $P+(P-f)=2P-f$. Since $P\ge N$ and $f\le S$, the clock reaches the proposed floor only with $P=N$ and $f=S$.
+
+Go back to the fifteen-place drawing and cover everything except the two patches headed by 4 and 2. Under 4 are its leaves, 8 and 9. Make that patch first. Put both leaves down, place 4, then pick up the leaves for free. Leave 4 where it is. Its next customer is 2.
+
+The patch headed by 2 contains four places, 10, 11, 5 and 2. Put them down in that order. At the last placement look at your five pennies. Four are in the patch you just made. The fifth is on 4, outside the patch, providing the other input to 2. That earlier patch of three places has been boiled down to one penny you still need. This is what the calculation has to remember.
+
+Call the internal places whose pennies stay down or come off for a mark the \emph{heads}, including the root where we stop. Each place belongs to its nearest head at or above it. The heads immediately below a group's edge are its \emph{fringe}. In our example the fringe under 2 consists of 4 alone. All four places inside the group must be held when 2 goes down. Its children are needed at that placement, and 5 needs its own children again when it comes off free. At this pace neither child could have come off and gone back. Follow the same path down any larger group. Every place in it and every head just below its edge has to stay down through the new head's placement.
+
+What else is already on the board at that moment? There are heads still waiting to supply another group, and there are old heads that have supplied their group and will stay to the end. List the heights of the waiting heads as $F$. Count the old ones separately as $g$. If the waiting heights are one, one and two, write $F=(1,1,2)$. Keep both ones. Two different pennies are waiting. The name for a collection that keeps repeats and forgets order is a \emph{multiset}. When we reach the whole root we'll put its height in the waiting list too, as the final answer.
+
+These two counts are enough to build a play. Just before a group of size $c$ gets its head, there must be room for the whole group, every waiting head and the $g$ old pennies. These places are distinct. Given that room, build the group from the bottom up with its fringe held. Once its head goes down, keep it and clear the rest from parent to child. In the group under 2, lift 5 while 10 and 11 are still there. Then lift those two leaves. There's no charge. Now decide what to do with 4. Keep it permanently, or lift it for at most one mark. We've freed all the other room for use on the next group.
+
+To see why this finds the cheapest full-speed play, take any such play and read off the order in which its heads go down. Every placement in that order passes the room test above. Build the groups in that order, keeping any fringe head that the original play kept to the end and releasing the others once their enclosing group is ready and cleared. Each release costs at most the mark the original play paid. Conversely, every sequence passing these tests supplies the placements and lifts we just described. Groups on different branches may be interleaved. The order only requires each fringe to be ready when its group is due.
+
+\paragraph{Pricing the last group.}
+Suppose the last head you made has height $k$. A whole tree below and including it has $n(k)=2^{k+1}-1$ places. Which smaller trees were waiting underneath? At each child examine the drawing. Include a leaf in the group. At an internal child either cut there, recording its height, or include that place and keep looking at its two children. Do this on both branches. The list $B$ of cut heights is the fringe for this choice. The places left for the group itself number
+\[
+ c=n(k)-\sum_{j\in B}n(j).
+\]
+For the group headed by place 2, $k=2$ and $B=(1)$. The whole tree there has seven places. Cutting off the three below and including 4 leaves four, just as we counted.
+
+Write $D(F,g)$ for the fewest marks budgeted for the releases needed to get the indicated waiting heads and old pennies. Work backwards from a desired list $F$. Choose one occurrence of $k$ in it as the last head made. Replace that one entry by its fringe $B$ to recover the previous list $P$. In symbols, $P=(F\setminus\{k\})\uplus B$, where the union adds the entries, repeats and all. Suppose the previous old-penny count was $u$. If we drop $d$ of the fringe heads and keep the rest, the new old-penny count is $g=u+|B|-d$. Here $|B|$ counts entries in the list, one per penny.
+
+Try the board under 2 again. $F=(2)$, $P=(1)$, $u=0$. Keeping 4 gives $g=1$ at no extra charge. Releasing it gives $g=0$ and budgets one mark. Either way the placement takes $|P|+u+c=1+0+4=5$ slots. For every choice of last head, fringe and previous count, take the cheapest admissible value
+\[
+ D(P,u)+d,\qquad d=|B|+u-g,\qquad
+ u\ge0,\quad 0\le d\le |B|,\quad |P|+u+c\le S .
+\]
+Begin with the empty list. It costs zero with no old pennies and is impossible with any other count. A state with no admissible choice is impossible too. Every backward step reduces the number of places represented by the waiting trees by $c\ge1$, so the calculation ends. At the top take the least $D(\{h\},g)$ for $0\le g<S$. Save a minimizing choice at each step and you can play it forwards.
+
+Stop that play as soon as the root is placed. What if you have a penny left in hand? We promised a finish with all $S$ down. Find the last full board. The very next move must have been a lift. Skip it. All the later boards had at least one slot free, so keeping that penny fits all the way to the end. Nobody places it a second time and it can only help another lift. If the board was never full, skip any lift. There must have been one, since all $N\ge S$ places were filled and fewer than $S$ are still held. Repeat until the last board is full. We placed each node once and made exactly $N-S$ lifts. That's $2N-S$ ticks, with no increase in marks. Together with the accounting from an arbitrary full-speed play, this gives the exact minimum.
+
+\paragraph{Checking the last few prices.}
+For heights four, five and six in bare stocks of six, seven and eight, the calculation gives 5, 13 and 27 marks. Give the height-five tree twelve pennies and it still needs one mark for full speed. Thirteen do it for free. At height six the corresponding stocks are seventeen and eighteen. That tree has 127 places. The eight-penny play takes $254-8=246$ ticks with 27 marks. The eighteen-penny play takes $254-18=236$ ticks with none. Both have been replayed on the numbered tree. For heights four and five the earlier board-by-board move test rules out 56 ticks in six pennies for four marks or fewer, and 119 ticks in seven pennies for twelve marks or fewer.
+
+For three larger exclusions we can check a smaller table. Return to the moment when a group of size $c$ gets its head. Let $P$ list the waiting heads just before the placement. All those pennies are still down and lie outside the group, so $c+|P|\le S$. Now count \emph{all} earlier head placements, calling their number $a$. At most $M$ of those heads could be gone, since lifting any one of them costs a mark. This gives a second test, $c+a\le S+M$. A play must pass both tests, regardless of how it schedules the intervening moves.
+
+Put a number $L(F)$ beside each waiting list. It gives a lower bound on how many heads have gone down to reach that list. Start with $L(\varnothing)=0$. Try each possible last head $k$ and fringe $B$, and work back to $P$ as before. Strike out a choice if $c+|P|>S$ or $c+L(P)>S+M$. Among the survivors take the smallest $1+L(P)$, capping the answer at $N+1$. If every choice is struck out, write $N+1$. The earlier lists have fewer tree places, so their entries can be computed first. To check the bound, follow an actual play. Only a head placement changes the waiting list, replacing its fringe by the new head. At that move both tests pass for the actual number of earlier heads, and putting the new head down adds exactly one. Induction gives the claimed lower bound at every step.
+
+What would 128 mean beside the single root of the 127-place tree? It would take at least 128 different head placements, yet each place gets a penny only once. That rules the play out. Here are the three results. The last column counts the nonempty waiting lists in each check.
+\begin{center}
+\begin{tabular}{rrrrr}
+Height & Pennies & Marks allowed & Root label & Lists\\
+5 & 12 & 0 & 64 & 183\\
+6 & 17 & 0 & 128 & 1,430\\
+6 & 8 & 26 & 128 & 386
+\end{tabular}
+\end{center}
+At height five there are only 63 places, making its 64 equally impossible. The finite checks examine every last head and fringe permitted by the numbered tree. A smaller stock still has to pass the same two tests, so it cannot rescue either free play. Read these exclusions beside the plays that succeed. Even 26 marks miss full speed at height six in eight pennies. The 27th is enough.

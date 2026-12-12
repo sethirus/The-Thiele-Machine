@@ -1,0 +1,44 @@
+\begin{thfigure}{Three pennies and one mark: every list is a pile, and the mark brings a pile of its own. The two red tags from the mark's pile can pay for two squares in one round. Read the bottom row for the minimum total to each target: thirteen ticks to 8, seventeen to 9.}
+\begin{tikzpicture}[x=1cm,y=1cm]
+  \def\tagshape{(-0.42,-0.27) -- (0.42,-0.27) -- (0.42,0.27) -- (-0.42,0.27) -- (-0.62,0) -- cycle}
+  \def\pricetag#1#2#3#4{\begin{scope}[shift={({#1},{#2})}]
+    \fill[th lighthatch,shift={(0.08,-0.09)}] \tagshape;
+    \fill[th-paper] \tagshape;
+    \draw[draw=#4,line width=0.8pt,line cap=round,line join=round] \tagshape;
+    \draw[th ghost,shift={(0.025,-0.02)}] \tagshape;
+    \draw[draw=#4,line width=0.45pt] (-0.42,0) circle (0.05);
+    \draw[th-ink,line width=0.35pt,line cap=round] (-0.46,0.0) .. controls (-0.62,0.1) and (-0.66,-0.2) .. (-0.84,-0.13);
+    \node[font=\itshape,text=#4] at (0.14,0) {#3};
+  \end{scope}}
+  % a pile, fanned so every price shows: the front tag on top at the left
+  \def\pile#1#2#3{% x of the front tag, the prices back to front, the ink
+    \foreach \p [count=\k] in {#2} {
+      \xdef\pilen{\k}
+    }
+    \foreach \p [count=\k] in {#2} {
+      \pgfmathsetmacro{\xx}{#1+0.62*(\pilen-\k)}
+      \pgfmathsetmacro{\yy}{3.55+0.11*(\pilen-\k)}
+      \pricetag{\xx}{\yy}{\p}{#3}
+    }}
+  \pile{1.0}{4,2,2,1}{th-ink}
+  \pile{4.6}{2,1}{th-ink}
+  \pile{7.45}{1}{th-ink}
+  \pile{10.35}{2,2}{th-red}
+  \node[th small,anchor=north] at (1.8,3.12) {three pennies' own list};
+  \node[th small,anchor=north] at (4.8,3.12) {two pennies};
+  \node[th small,anchor=north] at (7.4,3.12) {one penny};
+  \node[th redlabel,font=\itshape\footnotesize,anchor=north,align=center] at (10.6,3.12) {the mark's pile: the list\\above, its 1 raised to 2};
+  \thline[th pen,th tip,line width=0.6pt]{(0.2,4.75) .. controls (0.25,4.4) and (0.45,4.2) .. (0.7,4.02)}
+  \node[th small,anchor=west] at (0.3,4.8) {the front: tags come off here};
+  % the nine tags in the order they are taken
+  \def\qx#1{2.3+1.2*(#1-1)}
+  \foreach \i/\p/\c/\t in {1/1/th-ink/1, 2/1/th-ink/2, 3/1/th-ink/3, 4/2/th-red/5, 5/2/th-ink/7, 6/2/th-ink/9, 7/2/th-red/11, 8/2/th-ink/13, 9/4/th-ink/17} {
+    \pricetag{\qx{\i}}{0.6}{\p}{\c}
+    \node[th small] at ({\qx{\i}-0.05},1.18) {\i};
+    \node[th small] at ({\qx{\i}-0.05},-0.02) {\t};
+  }
+  \node[th caps,text=th-ink,anchor=east] at (1.45,1.18) {square};
+  \node[th caps,text=th-ink,anchor=east] at (1.45,0.6) {its price};
+  \node[th caps,text=th-ink,anchor=east] at (1.45,-0.02) {ticks so far};
+\end{tikzpicture}
+\end{thfigure}

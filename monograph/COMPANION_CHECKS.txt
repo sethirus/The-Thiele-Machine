@@ -1,31 +1,32 @@
 COMPANION CHECKING PROCEDURES
 The Thiele Machine — Devon Thiele
 
-The publication pairs the monograph PDF with the matching tagged repository
-snapshot. The arguments are in the monograph; the snapshot also carries a
-formal check of the same statements in Coq, a tool for catching mistakes.
+Source version 5.1.0, December 11, 2026. Use the PDF and checking files
+from the same revision. The arguments are in the monograph. The checkout
+also carries their formal checks and records the scope of each one.
 The commands below run that check from the repository root.
 
 BEGIN RELEASE RECORD
 Companion sources:
   https://github.com/sethirus/The-Thiele-Machine
-  tag v5.0.0
+  source version 5.1.0
+  preceding published release: tag v5.0.0 (October 30, 2026)
 Companion source revision:
-  the commit named by v5.0.0; print its hash with
-  git rev-list -n 1 v5.0.0
+  The receipt below accompanies this checkout. Print its source revision with
+  git rev-parse HEAD
 Dependency snapshot:
   Coq 8.18.0 and its standard library
 Build command:
   python3 scripts/reproduce_coq.py
 Audit report:
   artifacts/print_assumptions_all_proofs.json
-  SHA-256 2822ed089642e6107ef15a48f04693e9
-          132ebbfb74055c74ca4a69a4ebcde823
-  corpus digest 8ca20d0f32f01fc6a90e33dd428ab7ec
-                b53a0df3a366d8cac1fa4961597884b7
+  SHA-256 823799887143a672e81773d5ea50b1dc
+          cd2fc506b5ed9a1b3b21700823fe2e4f
+  corpus digest 45f77b06707e95e8a418686c80273c62
+                bd2ff37ed6077770d2528a66c7bd113b
 Receipt scope:
-  1,783 named declarations in 163 files; the report and raw
-  output state the assumptions used by those declarations.
+  The report gives the number of files and declarations checked. The raw
+  output lists the assumptions Coq found for each declaration in order.
 END RELEASE RECORD
 
 Prerequisites
@@ -73,6 +74,38 @@ The edition's numbers against the receipt:
 The book's own checks, one per chapter that counts something, and the
 short formal proofs beside them:
   python3 -m pytest tests/test_book_checks.py
+
+Independent reading of the quantitative claims
+
+For the chain, start from an empty strip with square zero permanently
+available. Row T14 gives a list at fixed room and mark budget. Its length
+bounds reach, its prefix sums give shortest times and the entries costing
+at most two determine reach at the 2N-S pace. With four pennies the two
+reach limits are 15 and 10 at zero marks, and 19 and 13 at one mark.
+Check both the matching plays and the lower bounds in Appendix I.
+
+For the register comparison, use the no-erasure, single-toggle rules in
+monograph/five_register_clock.tex. First replay the 89 ticks. Separately
+check the argument reducing a register to two bits, and then the first
+arrival layers. Changing which register operations are free changes the
+question. From the repository root run:
+  python3 scripts/check_ch22_layers.py five
+
+For complete binary trees, compare row T25 with Theorem 17 and the open
+questions in Komarath, Sarma and Sawlani, arXiv:1604.05510. Use a clean
+root, no marks and minimum room. Audit the count of the existing
+construction at every height, including the base cases. The mark jumps
+in T26 instead concern reaching the root with h+2 pennies.
+
+For the quantum memory, compare row 91b and Appendix H with Sections 2,
+5 and 7 of Ben-Or, Gottesman and Hassidim, arXiv:1301.1995. Check the
+noise channel, the allowed controls, the untouched reference, the pair
+test and the absence of fresh pure bits. In the lifetime inequality hold
+the noise probability and required success probability fixed as the size
+grows. The proof map identifies the matrix inequalities checked in Lean
+and the argument that combines them into the lifetime bound on the page.
+An independent review can report the exact claim, source revision and
+any extra premise needed at a particular step.
 
 Tests requiring the proof compiler skip without version 8.18 and a compiled tree.
 The custom auditor uses heuristics: a warning requires

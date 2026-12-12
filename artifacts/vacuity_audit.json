@@ -2,8 +2,8 @@
   "schema": "vacuity_audit.v2",
   "summary": {
     "error": 0,
-    "ok": 1774,
-    "total": 1774,
+    "ok": 1968,
+    "total": 1968,
     "vacuous_hyp": 0,
     "vacuous_true": 0
   },
@@ -17746,6 +17746,1946 @@
       "probe_a": null,
       "probe_b": null,
       "statement": "exists eval : list I -> S, eval [] = start /\\ (forall w i, eval (w ++ [i]) = step i (eval w)) /\\ (forall f : list I -> S, f [] = start -> (forall w i, f (w ++ [i]) = step i (f w)) -> forall w, f w = eval w)",
+      "status": "ok"
+    },
+    {
+      "file": "coq/kernel/nfi/ShadowLift.v",
+      "kind": "Lemma",
+      "line": 122,
+      "name": "run_bases",
+      "probe_a": null,
+      "probe_b": null,
+      "statement": "forall tr b r l, ax_run (X := lift) (map LBase tr) (b, r, l) = (brun B tr b, r, l)",
+      "status": "ok"
+    },
+    {
+      "file": "coq/kernel/nfi/ShadowLift.v",
+      "kind": "Lemma",
+      "line": 126,
+      "name": "total_bases",
+      "probe_a": null,
+      "probe_b": null,
+      "statement": "forall tr, ax_total (X := lift) (map LBase tr) = 0",
+      "status": "ok"
+    },
+    {
+      "file": "coq/kernel/nfi/ShadowLift.v",
+      "kind": "Lemma",
+      "line": 129,
+      "name": "erase_bases",
+      "probe_a": null,
+      "probe_b": null,
+      "statement": "forall tr, erase (map LBase tr) = tr",
+      "status": "ok"
+    },
+    {
+      "file": "coq/kernel/nfi/ShadowLift.v",
+      "kind": "Lemma",
+      "line": 132,
+      "name": "erase_app",
+      "probe_a": null,
+      "probe_b": null,
+      "statement": "forall l1 l2, erase (l1 ++ l2) = erase l1 ++ erase l2",
+      "status": "ok"
+    },
+    {
+      "file": "coq/kernel/nfi/ShadowLift.v",
+      "kind": "Theorem",
+      "line": 139,
+      "name": "lift_shadow",
+      "probe_a": null,
+      "probe_b": null,
+      "statement": "forall tr p, lbase (ax_run (X := lift) tr p) = brun B (erase tr) (lbase p)",
+      "status": "ok"
+    },
+    {
+      "file": "coq/kernel/nfi/ShadowLift.v",
+      "kind": "Theorem",
+      "line": 147,
+      "name": "lift_ledger_is_total",
+      "probe_a": null,
+      "probe_b": null,
+      "statement": "forall tr p, lledger (ax_run (X := lift) tr p) = lledger p + ax_total (X := lift) tr",
+      "status": "ok"
+    },
+    {
+      "file": "coq/kernel/nfi/ShadowLift.v",
+      "kind": "Theorem",
+      "line": 157,
+      "name": "lift_base_moves_conservative",
+      "probe_a": null,
+      "probe_b": null,
+      "statement": "forall p i, lbase (lstep p (LBase i)) = bs_step B (lbase p) i /\\ lrec (lstep p (LBase i)) = lrec p /\\ lledger (lstep p (LBase i)) = lledger p /\\ lcost (LBase i) = 0",
+      "status": "ok"
+    },
+    {
+      "file": "coq/kernel/nfi/ShadowLift.v",
+      "kind": "Theorem",
+      "line": 165,
+      "name": "lift_is_thiele",
+      "probe_a": null,
+      "probe_b": null,
+      "statement": "reaches -> ax_thiele lift lstart",
+      "status": "ok"
+    },
+    {
+      "file": "coq/kernel/nfi/ShadowLift.v",
+      "kind": "Theorem",
+      "line": 182,
+      "name": "lift_record_established",
+      "probe_a": null,
+      "probe_b": null,
+      "statement": "forall tr p0, lrec p0 = false -> lrec (ax_run (X := lift) tr p0) = true -> exists tr1 tr2, tr = tr1 ++ LCertify :: tr2 /\\ e (lbase (ax_run (X := lift) tr1 p0)) = true",
+      "status": "ok"
+    },
+    {
+      "file": "coq/kernel/nfi/ShadowLift.v",
+      "kind": "Theorem",
+      "line": 201,
+      "name": "lift_raise_is_paid",
+      "probe_a": null,
+      "probe_b": null,
+      "statement": "forall tr p0, lrec p0 = false -> lrec (ax_run (X := lift) tr p0) = true -> ax_total (X := lift) tr >= 1",
+      "status": "ok"
+    },
+    {
+      "file": "coq/kernel/nfi/ShadowLift.v",
+      "kind": "Theorem",
+      "line": 214,
+      "name": "lift_collision",
+      "probe_a": null,
+      "probe_b": null,
+      "statement": "forall s0 tr, start s0 -> e (brun B tr s0) = true -> lstart (s0, false, 0) /\\ erase (map LBase tr ++ [LCertify]) = tr /\\ erase (map LBase tr) = tr /\\ lbase (ax_run (X := lift) (map LBase tr ++ [LCertify]) (s0, false, 0)) = brun B tr s0 /\\ lbase (ax_run (X := lift) (map LBase tr) (s0, false, 0)) = brun B tr s0 /\\ lrec (ax_run (X := lift) (map LBase tr ++ [LCertify]) (s0, false, 0)) = true /\\ lrec (ax_run (X := lift) (map LBase tr) (s0, false, 0)) = false /\\ lledger (ax_run (X := lift) (map LBase tr ++ [LCertify]) (s0, false, 0)) = 1 /\\ lledger (ax_run (X := lift) (map LBase tr) (s0, false, 0)) = 0",
+      "status": "ok"
+    },
+    {
+      "file": "coq/kernel/nfi/ShadowLift.v",
+      "kind": "Lemma",
+      "line": 232,
+      "name": "lreach_of",
+      "probe_a": null,
+      "probe_b": null,
+      "statement": "forall p0 tr, lstart p0 -> lreach (ax_run (X := lift) tr p0)",
+      "status": "ok"
+    },
+    {
+      "file": "coq/kernel/nfi/ShadowLift.v",
+      "kind": "Theorem",
+      "line": 236,
+      "name": "lift_record_independent",
+      "probe_a": null,
+      "probe_b": null,
+      "statement": "reaches -> ~ exists f : bs_st B -> bool, forall p, lreach p -> lrec p = f (lbase p)",
+      "status": "ok"
+    },
+    {
+      "file": "coq/kernel/nfi/ShadowLift.v",
+      "kind": "Theorem",
+      "line": 248,
+      "name": "lift_ledger_independent",
+      "probe_a": null,
+      "probe_b": null,
+      "statement": "reaches -> ~ exists f : bs_st B -> nat, forall p, lreach p -> lledger p = f (lbase p)",
+      "status": "ok"
+    },
+    {
+      "file": "coq/kernel/nfi/ShadowLift.v",
+      "kind": "Theorem",
+      "line": 278,
+      "name": "lift_no_verifier",
+      "probe_a": null,
+      "probe_b": null,
+      "statement": "reaches -> ~ exists V : btranscript -> bool, ver_sound V /\\ ver_complete V",
+      "status": "ok"
+    },
+    {
+      "file": "coq/kernel/nfi/ShadowLift.v",
+      "kind": "Theorem",
+      "line": 296,
+      "name": "lift_full_state_decides",
+      "probe_a": null,
+      "probe_b": null,
+      "statement": "exists V : LState -> bool, forall p, V p = true <-> raised p",
+      "status": "ok"
+    },
+    {
+      "file": "coq/kernel/nfi/ShadowLift.v",
+      "kind": "Theorem",
+      "line": 302,
+      "name": "lift_every_window_printed",
+      "probe_a": null,
+      "probe_b": null,
+      "statement": "forall s0 tr, start s0 -> lstart (s0, false, 0) /\\ ax_run (X := lift) (map LBase tr) (s0, false, 0) = (brun B tr s0, false, 0) /\\ ax_total (X := lift) (map LBase tr) = 0 /\\ lreach (brun B tr s0, false, 0) /\\ lrec (brun B tr s0, false, 0) = false",
+      "status": "ok"
+    },
+    {
+      "file": "coq/kernel/nfi/ShadowLift.v",
+      "kind": "Corollary",
+      "line": 323,
+      "name": "ax_lift_is_thiele",
+      "probe_a": null,
+      "probe_b": null,
+      "statement": "forall (A : Type) (P : BPre A) (X : AxSys A P) (start : ax_state A P X -> Prop) (e : ax_state A P X -> bool), reaches (ax_base X) start e -> ax_thiele (lift (ax_base X) e) (lstart (ax_base X) start)",
+      "status": "ok"
+    },
+    {
+      "file": "coq/kernel/nfi/ShadowLift.v",
+      "kind": "Lemma",
+      "line": 336,
+      "name": "add_rule_old_moves",
+      "probe_a": null,
+      "probe_b": null,
+      "statement": "forall B rho s i, bs_step (add_rule B rho) s (Some i) = bs_step B s i",
+      "status": "ok"
+    },
+    {
+      "file": "coq/kernel/nfi/ShadowLift.v",
+      "kind": "Lemma",
+      "line": 340,
+      "name": "brun_add_rule",
+      "probe_a": null,
+      "probe_b": null,
+      "statement": "forall B rho tr s, brun (add_rule B rho) (map Some tr) s = brun B tr s",
+      "status": "ok"
+    },
+    {
+      "file": "coq/kernel/nfi/ShadowLift.v",
+      "kind": "Theorem",
+      "line": 352,
+      "name": "added_rule_lowers",
+      "probe_a": null,
+      "probe_b": null,
+      "statement": "forall B rho g s c, g s = true -> g (rho s) = false -> ~ ax_grows (X := encoded (add_rule B rho) c g)",
+      "status": "ok"
+    },
+    {
+      "file": "coq/kernel/nfi/ShadowLift.v",
+      "kind": "Theorem",
+      "line": 361,
+      "name": "added_free_rule_prints",
+      "probe_a": null,
+      "probe_b": null,
+      "statement": "forall B rho g s c, c None = 0 -> g s = false -> g (rho s) = true -> ~ ax_a2 (X := encoded (add_rule B rho) c g)",
+      "status": "ok"
+    },
+    {
+      "file": "coq/kernel/nfi/ShadowLift.v",
+      "kind": "Theorem",
+      "line": 373,
+      "name": "encoded_record_not_thiele",
+      "probe_a": null,
+      "probe_b": null,
+      "statement": "forall B rho g s c, c None = 0 -> g (rho s) <> g s -> forall starts, ~ ax_thiele (encoded (add_rule B rho) c g) starts",
+      "status": "ok"
+    },
+    {
+      "file": "coq/kernel/nfi/ShadowLift.v",
+      "kind": "Theorem",
+      "line": 388,
+      "name": "only_simulate",
+      "probe_a": null,
+      "probe_b": null,
+      "statement": "forall (C : Base -> Prop) (R : forall B : Base, (bs_st B -> bs_st B) -> Prop), (forall B rho, C B -> R B rho -> C (add_rule B rho)) -> forall B (g : bs_st B -> bool) rho s, C B -> R B rho -> g s = true -> g (rho s) = false -> C (add_rule B rho) /\\ (forall s' i, bs_step (add_rule B rho) s' (Some i) = bs_step B s' i) /\\ g (bs_step (add_rule B rho) s None) = false /\\ (forall c starts, ~ ax_thiele (encoded (add_rule B rho) c g) starts)",
+      "status": "ok"
+    },
+    {
+      "file": "coq/kernel/nfi/ShadowLift.v",
+      "kind": "Theorem",
+      "line": 406,
+      "name": "lift_survives_added_rules",
+      "probe_a": null,
+      "probe_b": null,
+      "statement": "forall B start e rho, reaches B start e -> ax_thiele (lift (add_rule B rho) e) (lstart (add_rule B rho) start) /\\ (forall p m, lrec (add_rule B rho) (lstep (add_rule B rho) e p (LBase m)) = lrec (add_rule B rho) p)",
+      "status": "ok"
+    },
+    {
+      "file": "coq/kernel/nfi/ShadowLift.v",
+      "kind": "Theorem",
+      "line": 422,
+      "name": "finite_base_cannot_carry_its_price",
+      "probe_a": null,
+      "probe_b": null,
+      "statement": "forall (B : Base) (c : bs_mv B -> nat) (mu : bs_st B -> nat), (forall s i, mu (bs_step B s i) = mu s + c i) -> forall (s0 : bs_st B) (all : list (bs_st B)), (forall s, In s all) -> forall i, c i = 0",
+      "status": "ok"
+    },
+    {
+      "file": "coq/kernel/nfi/ShadowLift.v",
+      "kind": "Corollary",
+      "line": 444,
+      "name": "finite_base_cannot_carry_the_lift_price",
+      "probe_a": null,
+      "probe_b": null,
+      "statement": "forall (B : Base) (rho : bs_st B -> bs_st B) (s0 : bs_st B) (all : list (bs_st B)), (forall s, In s all) -> ~ exists mu : bs_st B -> nat, forall s m, mu (bs_step (add_rule B rho) s m) = mu s + match m with None => 1 | Some _ => 0 end",
+      "status": "ok"
+    },
+    {
+      "file": "coq/kernel/nfi/ShadowTuring.v",
+      "kind": "Corollary",
+      "line": 45,
+      "name": "tm_lift_is_thiele",
+      "probe_a": null,
+      "probe_b": null,
+      "statement": "forall delta start e, reaches (tm_base delta) start e -> ax_thiele (lift (tm_base delta) e) (lstart (tm_base delta) start)",
+      "status": "ok"
+    },
+    {
+      "file": "coq/kernel/nfi/ShadowTuring.v",
+      "kind": "Corollary",
+      "line": 50,
+      "name": "tm_lift_no_verifier",
+      "probe_a": null,
+      "probe_b": null,
+      "statement": "forall delta start e, reaches (tm_base delta) start e -> ~ exists V, ver_sound (tm_base delta) start e V /\\ ver_complete (tm_base delta) start e V",
+      "status": "ok"
+    },
+    {
+      "file": "coq/kernel/nfi/ShadowTuring.v",
+      "kind": "Theorem",
+      "line": 64,
+      "name": "tm_add_extends",
+      "probe_a": null,
+      "probe_b": null,
+      "statement": "forall delta q a t, delta q a = None -> forall q' a', delta q' a' <> None -> tm_add delta q a t q' a' = delta q' a'",
+      "status": "ok"
+    },
+    {
+      "file": "coq/kernel/nfi/ShadowTuring.v",
+      "kind": "Theorem",
+      "line": 73,
+      "name": "tm_add_step_agrees",
+      "probe_a": null,
+      "probe_b": null,
+      "statement": "forall delta q a t c, delta q a = None -> delta (tm_state c) (tape_head (tm_tape c)) <> None -> tm_step (tm_add delta q a t) c = tm_step delta c",
+      "status": "ok"
+    },
+    {
+      "file": "coq/kernel/nfi/ShadowTuring.v",
+      "kind": "Theorem",
+      "line": 81,
+      "name": "tm_added_rule_fires",
+      "probe_a": null,
+      "probe_b": null,
+      "statement": "forall delta t c, tm_step (tm_add delta (tm_state c) (tape_head (tm_tape c)) t) c = Some (tm_apply t c)",
+      "status": "ok"
+    },
+    {
+      "file": "coq/kernel/nfi/ShadowTuring.v",
+      "kind": "Theorem",
+      "line": 86,
+      "name": "tm_record_not_held",
+      "probe_a": null,
+      "probe_b": null,
+      "statement": "forall delta (g : TM_Config -> bool) c t, delta (tm_state c) (tape_head (tm_tape c)) = None -> g c = true -> g (tm_apply t c) = false -> (forall q' a', delta q' a' <> None -> tm_add delta (tm_state c) (tape_head (tm_tape c)) t q' a' = delta q' a') /\\ tm_step (tm_add delta (tm_state c) (tape_head (tm_tape c)) t) c = Some (tm_apply t c) /\\ (forall (price : unit -> nat) starts, ~ ax_thiele (encoded (tm_base (tm_add delta (tm_state c) (tape_head (tm_tape c)) t)) price g) starts)",
+      "status": "ok"
+    },
+    {
+      "file": "coq/kernel/nfi/ShadowTuring.v",
+      "kind": "Theorem",
+      "line": 115,
+      "name": "tm_checked_rubbed_out",
+      "probe_a": null,
+      "probe_b": null,
+      "statement": "forall delta chk c, chk <> blank -> delta (tm_state c) (tape_head (tm_tape c)) = None -> checked chk c = true -> (forall q' a', delta q' a' <> None -> tm_add delta (tm_state c) (tape_head (tm_tape c)) (rub (tm_state c)) q' a' = delta q' a') /\\ exists c', tm_step (tm_add delta (tm_state c) (tape_head (tm_tape c)) (rub (tm_state c))) c = Some c' /\\ checked chk c' = false /\\ tm_state c' = tm_state c",
+      "status": "ok"
+    },
+    {
+      "file": "coq/kernel/nfi/ShadowTuring.v",
+      "kind": "Theorem",
+      "line": 132,
+      "name": "tm_checked_printed_unchecked",
+      "probe_a": null,
+      "probe_b": null,
+      "statement": "forall delta chk c, delta (tm_state c) (tape_head (tm_tape c)) = None -> checked chk c = false -> (forall q' a', delta q' a' <> None -> tm_add delta (tm_state c) (tape_head (tm_tape c)) (print chk (tm_state c)) q' a' = delta q' a') /\\ (exists c', tm_step (tm_add delta (tm_state c) (tape_head (tm_tape c)) (print chk (tm_state c))) c = Some c' /\\ checked chk c' = true) /\\ ~ ax_a2 (X := encoded (tm_base (tm_add delta (tm_state c) (tape_head (tm_tape c)) (print chk (tm_state c)))) (fun _ => 0) (checked chk))",
+      "status": "ok"
+    },
+    {
+      "file": "coq/kernel/nfi/ShadowBridge.v",
+      "kind": "Lemma",
+      "line": 25,
+      "name": "iter_shift",
+      "probe_a": null,
+      "probe_b": null,
+      "statement": "forall {S} (f : S -> S) n s, Nat.iter n f (f s) = f (Nat.iter n f s)",
+      "status": "ok"
+    },
+    {
+      "file": "coq/kernel/nfi/ShadowBridge.v",
+      "kind": "Lemma",
+      "line": 28,
+      "name": "det_brun",
+      "probe_a": null,
+      "probe_b": null,
+      "statement": "forall B n s, brun (det_base B) (repeat tt n) s = Nat.iter n (b_next B) s",
+      "status": "ok"
+    },
+    {
+      "file": "coq/kernel/nfi/ShadowBridge.v",
+      "kind": "Theorem",
+      "line": 34,
+      "name": "det_lift_and_latch",
+      "probe_a": null,
+      "probe_b": null,
+      "statement": "forall (B : BaseMachine) (h : b_state B -> bool), (exists b0 n, b_init B b0 /\\ let '(b, r, _) := rc_run (LatchCore B h) n (b0, false, 0) in r = false /\\ h b = true) -> HonestBaseExtension (LatchCore B h) B (latch_cover B h) /\\ ax_thiele (lift (det_base B) h) (lstart (det_base B) (b_init B))",
+      "status": "ok"
+    },
+    {
+      "file": "coq/kernel/nfi/ShadowBridge.v",
+      "kind": "Theorem",
+      "line": 50,
+      "name": "own_price_via_nec_f",
+      "probe_a": null,
+      "probe_b": null,
+      "statement": "forall (B : ShadowLift.Base) (c : bs_mv B -> nat) (mu : bs_st B -> nat), (forall s i, mu (bs_step B s i) = mu s + c i) -> forall all : list (bs_st B), finite_states all -> all <> [] -> forall i, c i = 0",
+      "status": "ok"
+    },
+    {
+      "file": "coq/kernel/nfi/Rewind.v",
+      "kind": "Lemma",
+      "line": 102,
+      "name": "point_antisym",
+      "probe_a": null,
+      "probe_b": null,
+      "statement": "bp_antisym point_pre",
+      "status": "ok"
+    },
+    {
+      "file": "coq/kernel/nfi/Rewind.v",
+      "kind": "Lemma",
+      "line": 107,
+      "name": "brun_app",
+      "probe_a": null,
+      "probe_b": null,
+      "statement": "forall (B : Base) l1 l2 s, brun B (l1 ++ l2) s = brun B l2 (brun B l1 s)",
+      "status": "ok"
+    },
+    {
+      "file": "coq/kernel/nfi/Rewind.v",
+      "kind": "Lemma",
+      "line": 116,
+      "name": "visits_end",
+      "probe_a": null,
+      "probe_b": null,
+      "statement": "forall B tr s0, visits B tr s0 (brun B tr s0)",
+      "status": "ok"
+    },
+    {
+      "file": "coq/kernel/nfi/Rewind.v",
+      "kind": "Lemma",
+      "line": 119,
+      "name": "visits_after",
+      "probe_a": null,
+      "probe_b": null,
+      "statement": "forall B pre tr s0 s, visits B tr (brun B pre s0) s -> visits B (pre ++ tr) s0 s",
+      "status": "ok"
+    },
+    {
+      "file": "coq/kernel/nfi/Rewind.v",
+      "kind": "Lemma",
+      "line": 127,
+      "name": "visits_before",
+      "probe_a": null,
+      "probe_b": null,
+      "statement": "forall B tr post s0 s, visits B tr s0 s -> visits B (tr ++ post) s0 s",
+      "status": "ok"
+    },
+    {
+      "file": "coq/kernel/nfi/Rewind.v",
+      "kind": "Lemma",
+      "line": 155,
+      "name": "rw_do",
+      "probe_a": null,
+      "probe_b": null,
+      "statement": "forall tr s v, brun rw (map RDo tr) (s, v) = (brun B tr s, v)",
+      "status": "ok"
+    },
+    {
+      "file": "coq/kernel/nfi/Rewind.v",
+      "kind": "Theorem",
+      "line": 160,
+      "name": "rewind_two_continuations",
+      "probe_a": null,
+      "probe_b": null,
+      "statement": "forall s v trA trB, visits rw (RSave :: map RDo trA ++ RRestore :: map RDo trB) (s, v) (brun B trA s, s) /\\ brun rw (RSave :: map RDo trA ++ RRestore :: map RDo trB) (s, v) = (brun B trB s, s)",
+      "status": "ok"
+    },
+    {
+      "file": "coq/kernel/nfi/Rewind.v",
+      "kind": "Theorem",
+      "line": 172,
+      "name": "rewind_all",
+      "probe_a": null,
+      "probe_b": null,
+      "statement": "forall s (trs : list (list (bs_mv B))), exists run, brun rw run (s, s) = (s, s) /\\ forall tr, In tr trs -> visits rw run (s, s) (brun B tr s, s)",
+      "status": "ok"
+    },
+    {
+      "file": "coq/kernel/nfi/Rewind.v",
+      "kind": "Lemma",
+      "line": 190,
+      "name": "rw_stays_reachable",
+      "probe_a": null,
+      "probe_b": null,
+      "statement": "forall s run c v, breach B s c -> breach B s v -> breach B s (fst (brun rw run (c, v))) /\\ breach B s (snd (brun rw run (c, v)))",
+      "status": "ok"
+    },
+    {
+      "file": "coq/kernel/nfi/Rewind.v",
+      "kind": "Lemma",
+      "line": 202,
+      "name": "breach_refl",
+      "probe_a": null,
+      "probe_b": null,
+      "statement": "forall s, breach B s s",
+      "status": "ok"
+    },
+    {
+      "file": "coq/kernel/nfi/Rewind.v",
+      "kind": "Theorem",
+      "line": 207,
+      "name": "rewind_sees_exactly_reachable",
+      "probe_a": null,
+      "probe_b": null,
+      "statement": "forall s (ts : list (bs_st B)), (forall t, In t ts -> breach B s t) <-> (exists run, forall t, In t ts -> exists v, visits rw run (s, s) (t, v))",
+      "status": "ok"
+    },
+    {
+      "file": "coq/kernel/nfi/Rewind.v",
+      "kind": "Theorem",
+      "line": 242,
+      "name": "base_equivocates",
+      "probe_a": null,
+      "probe_b": null,
+      "statement": "forall (g : bs_st B -> latch_state) s trA trB, g (brun B trA s) = closed_is -> g (brun B trB s) = closed_isnt -> equivocates rw (fun p => g (fst p)) (RSave :: map RDo trA ++ RRestore :: map RDo trB) (s, s)",
+      "status": "ok"
+    },
+    {
+      "file": "coq/kernel/nfi/Rewind.v",
+      "kind": "Theorem",
+      "line": 256,
+      "name": "base_equivocation_iff",
+      "probe_a": null,
+      "probe_b": null,
+      "statement": "forall (g : bs_st B -> latch_state) s, (exists run, equivocates rw (fun p => g (fst p)) run (s, s)) <-> (exists trA trB, g (brun B trA s) = closed_is /\\ g (brun B trB s) = closed_isnt)",
+      "status": "ok"
+    },
+    {
+      "file": "coq/kernel/nfi/Rewind.v",
+      "kind": "Theorem",
+      "line": 276,
+      "name": "base_one_shot_many",
+      "probe_a": null,
+      "probe_b": null,
+      "statement": "forall (In_ Out : Type) (proc : In_ -> list (bs_mv B)) (out : bs_st B -> Out) s (xs : list In_), exists run, forall x, In x xs -> exists p, visits rw run (s, s) p /\\ out (fst p) = out (brun B (proc x) s)",
+      "status": "ok"
+    },
+    {
+      "file": "coq/kernel/nfi/Rewind.v",
+      "kind": "Theorem",
+      "line": 290,
+      "name": "restore_is_an_added_rule",
+      "probe_a": null,
+      "probe_b": null,
+      "statement": "forall s trA trB, visits (add_rule B (fun _ => s)) (map Some trA ++ None :: map Some trB) s (brun B trA s) /\\ brun (add_rule B (fun _ => s)) (map Some trA ++ None :: map Some trB) s = brun B trB s",
+      "status": "ok"
+    },
+    {
+      "file": "coq/kernel/nfi/Rewind.v",
+      "kind": "Theorem",
+      "line": 313,
+      "name": "restore_rubs_out",
+      "probe_a": null,
+      "probe_b": null,
+      "statement": "forall (B : Base) (g : bs_st B -> latch_state) s t c starts, g s = open_both -> g t <> open_both -> ~ ax_thiele (encoded_point (add_rule B (fun _ => s)) c g) starts",
+      "status": "ok"
+    },
+    {
+      "file": "coq/kernel/nfi/Rewind.v",
+      "kind": "Lemma",
+      "line": 366,
+      "name": "prun_bases",
+      "probe_a": null,
+      "probe_b": null,
+      "statement": "forall tr b r l, ax_run (X := plift) (map PBase tr) (b, r, l) = (brun B tr b, r, l)",
+      "status": "ok"
+    },
+    {
+      "file": "coq/kernel/nfi/Rewind.v",
+      "kind": "Lemma",
+      "line": 371,
+      "name": "pstep_point",
+      "probe_a": null,
+      "probe_b": null,
+      "statement": "forall p m, prec (pstep p m) = prec p \\/ (prec p = open_both /\\ exists c, m = PClose c /\\ prec (pstep p m) = close open_both c)",
+      "status": "ok"
+    },
+    {
+      "file": "coq/kernel/nfi/Rewind.v",
+      "kind": "Theorem",
+      "line": 381,
+      "name": "base_moves_keep_point",
+      "probe_a": null,
+      "probe_b": null,
+      "statement": "forall p i, prec (pstep p (PBase i)) = prec p /\\ prec (pstep p PRead) = prec p",
+      "status": "ok"
+    },
+    {
+      "file": "coq/kernel/nfi/Rewind.v",
+      "kind": "Theorem",
+      "line": 386,
+      "name": "shut_stays_shut",
+      "probe_a": null,
+      "probe_b": null,
+      "statement": "forall tr p, prec p <> open_both -> prec (ax_run (X := plift) tr p) = prec p",
+      "status": "ok"
+    },
+    {
+      "file": "coq/kernel/nfi/Rewind.v",
+      "kind": "Theorem",
+      "line": 395,
+      "name": "point_lift_is_thiele",
+      "probe_a": null,
+      "probe_b": null,
+      "statement": "(exists s0 tr c, start s0 /\\ ok c (brun B tr s0) = true) -> ax_thiele plift pstart",
+      "status": "ok"
+    },
+    {
+      "file": "coq/kernel/nfi/Rewind.v",
+      "kind": "Lemma",
+      "line": 414,
+      "name": "app_eq_split",
+      "probe_a": null,
+      "probe_b": null,
+      "statement": "forall (T : Type) (a b c d : list T), a ++ b = c ++ d -> (exists e, c = a ++ e) \\/ (exists e, a = c ++ e)",
+      "status": "ok"
+    },
+    {
+      "file": "coq/kernel/nfi/Rewind.v",
+      "kind": "Theorem",
+      "line": 428,
+      "name": "no_two_answers",
+      "probe_a": null,
+      "probe_b": null,
+      "statement": "forall run p0 pre1 post1 pre2 post2, run = pre1 ++ post1 -> run = pre2 ++ post2 -> ~ (prec (ax_run (X := plift) pre1 p0) = closed_is /\\ prec (ax_run (X := plift) pre2 p0) = closed_isnt)",
+      "status": "ok"
+    },
+    {
+      "file": "coq/kernel/nfi/Rewind.v",
+      "kind": "Lemma",
+      "line": 452,
+      "name": "fired_shut",
+      "probe_a": null,
+      "probe_b": null,
+      "statement": "forall tr p, prec p <> open_both -> fired tr p = 0",
+      "status": "ok"
+    },
+    {
+      "file": "coq/kernel/nfi/Rewind.v",
+      "kind": "Theorem",
+      "line": 462,
+      "name": "at_most_once",
+      "probe_a": null,
+      "probe_b": null,
+      "statement": "forall tr p, fired tr p <= 1",
+      "status": "ok"
+    },
+    {
+      "file": "coq/kernel/nfi/Rewind.v",
+      "kind": "Theorem",
+      "line": 474,
+      "name": "fired_is_paid",
+      "probe_a": null,
+      "probe_b": null,
+      "statement": "forall tr p, ax_total (X := plift) tr >= fired tr p",
+      "status": "ok"
+    },
+    {
+      "file": "coq/kernel/nfi/Rewind.v",
+      "kind": "Theorem",
+      "line": 483,
+      "name": "unfired_point_unmoved",
+      "probe_a": null,
+      "probe_b": null,
+      "statement": "forall tr p, fired tr p = 0 -> prec (ax_run (X := plift) tr p) = prec p",
+      "status": "ok"
+    },
+    {
+      "file": "coq/kernel/nfi/Rewind.v",
+      "kind": "Theorem",
+      "line": 518,
+      "name": "restore_keeps_point",
+      "probe_a": null,
+      "probe_b": null,
+      "statement": "forall p, prec (rw B) (pstep (rw B) ok rl_deliver rl_see p (@PBase (rw B) RRestore)) = prec (rw B) p",
+      "status": "ok"
+    },
+    {
+      "file": "coq/kernel/nfi/Rewind.v",
+      "kind": "Theorem",
+      "line": 525,
+      "name": "rewind_gets_base_not_point",
+      "probe_a": null,
+      "probe_b": null,
+      "statement": "forall s v, ok close_is (s, s) = true -> ax_run (X := rlift) [@PBase (rw B) RSave; @PClose (rw B) close_is; @PBase (rw B) RRestore; @PClose (rw B) close_isnt] ((s, v), open_both, 0) = ((s, s), closed_is, 2)",
+      "status": "ok"
+    },
+    {
+      "file": "coq/kernel/nfi/Rewind.v",
+      "kind": "Theorem",
+      "line": 535,
+      "name": "lift_holds_a_choice",
+      "probe_a": null,
+      "probe_b": null,
+      "statement": "forall s v, (ok close_is (s, v) = true -> exists tr, prec (rw B) (ax_run (X := rlift) tr ((s, v), open_both, 0)) = closed_is) /\\ (ok close_isnt (s, v) = true -> exists tr, prec (rw B) (ax_run (X := rlift) tr ((s, v), open_both, 0)) = closed_isnt) /\\ (forall run pre1 post1 pre2 post2, run = pre1 ++ post1 -> run = pre2 ++ post2 -> ~ (prec (rw B) (ax_run (X := rlift) pre1 ((s, v), open_both, 0)) = closed_is /\\ prec (rw B) (ax_run (X := rlift) pre2 ((s, v), open_both, 0)) = closed_isnt))",
+      "status": "ok"
+    },
+    {
+      "file": "coq/kernel/nfi/Rewind.v",
+      "kind": "Theorem",
+      "line": 552,
+      "name": "rewind_at_most_once",
+      "probe_a": null,
+      "probe_b": null,
+      "statement": "forall tr p, fired (rw B) ok rl_deliver rl_see tr p <= 1",
+      "status": "ok"
+    },
+    {
+      "file": "coq/kernel/nfi/Rewind.v",
+      "kind": "Theorem",
+      "line": 558,
+      "name": "rlift_is_thiele",
+      "probe_a": null,
+      "probe_b": null,
+      "statement": "forall (start : bs_st (rw B) -> Prop), (exists s0 tr c, start s0 /\\ ok c (brun (rw B) tr s0) = true) -> ax_thiele rlift (pstart (rw B) start)",
+      "status": "ok"
+    },
+    {
+      "file": "coq/kernel/nfi/Rewind.v",
+      "kind": "Theorem",
+      "line": 584,
+      "name": "soft_otm_honest_one",
+      "probe_a": null,
+      "probe_b": null,
+      "statement": "forall tr, length (snd (brun soft_otm tr (open_both, []))) <= 1",
+      "status": "ok"
+    },
+    {
+      "file": "coq/kernel/nfi/Rewind.v",
+      "kind": "Theorem",
+      "line": 595,
+      "name": "soft_otm_rewound_both",
+      "probe_a": null,
+      "probe_b": null,
+      "statement": "visits (rw soft_otm) [@RSave soft_otm; @RDo soft_otm close_is; @RRestore soft_otm; @RDo soft_otm close_isnt] ((open_both, []), (open_both, [])) ((closed_is, [sec close_is]), (open_both, [])) /\\ brun (rw soft_otm) [@RSave soft_otm; @RDo soft_otm close_is; @RRestore soft_otm; @RDo soft_otm close_isnt] ((open_both, []), (open_both, [])) = ((closed_isnt, [sec close_isnt]), (open_both, []))",
+      "status": "ok"
+    },
+    {
+      "file": "coq/kernel/nfi/Rewind.v",
+      "kind": "Lemma",
+      "line": 633,
+      "name": "handed_length",
+      "probe_a": null,
+      "probe_b": null,
+      "statement": "forall tr p, length (handed tr p) = fired (rw B) ok otm_deliver otm_see tr p",
+      "status": "ok"
+    },
+    {
+      "file": "coq/kernel/nfi/Rewind.v",
+      "kind": "Theorem",
+      "line": 643,
+      "name": "otm_one_secret",
+      "probe_a": null,
+      "probe_b": null,
+      "statement": "forall tr p, length (handed tr p) <= 1",
+      "status": "ok"
+    },
+    {
+      "file": "coq/kernel/nfi/RewindGeneral.v",
+      "kind": "Theorem",
+      "line": 47,
+      "name": "rewind_safe_iff_vacuous",
+      "probe_a": null,
+      "probe_b": null,
+      "statement": "forall (B : Base) s (ts : list (bs_st B)), (~ exists run, forall t, In t ts -> exists v, visits (rw B) run (s, s) (t, v)) <-> (~ forall t, In t ts -> breach B s t)",
+      "status": "ok"
+    },
+    {
+      "file": "coq/kernel/nfi/RewindGeneral.v",
+      "kind": "Theorem",
+      "line": 83,
+      "name": "kept_gate_invariant",
+      "probe_a": null,
+      "probe_b": null,
+      "statement": "forall (Inv : R -> Prop), (forall r c, Inv r -> Inv (upd r c)) -> forall tr p, Inv (snd p) -> Inv (snd (grun tr p))",
+      "status": "ok"
+    },
+    {
+      "file": "coq/kernel/nfi/RewindGeneral.v",
+      "kind": "Theorem",
+      "line": 109,
+      "name": "first_decide_wins",
+      "probe_a": null,
+      "probe_b": null,
+      "statement": "forall v tr p, snd p = Some v -> snd (grun B (option V) V decide deliver tr p) = Some v",
+      "status": "ok"
+    },
+    {
+      "file": "coq/kernel/nfi/RewindGeneral.v",
+      "kind": "Theorem",
+      "line": 119,
+      "name": "all_readers_agree",
+      "probe_a": null,
+      "probe_b": null,
+      "statement": "forall v tr1 tr2 p, snd (grun B (option V) V decide deliver tr1 p) = Some v -> snd (grun B (option V) V decide deliver tr2 (grun B (option V) V decide deliver tr1 p)) = Some v",
+      "status": "ok"
+    },
+    {
+      "file": "coq/kernel/nfi/RewindGeneral.v",
+      "kind": "Theorem",
+      "line": 147,
+      "name": "cups_at_most_k",
+      "probe_a": null,
+      "probe_b": null,
+      "statement": "forall tr p, snd p <= k -> cup_fired tr p + snd p <= k",
+      "status": "ok"
+    },
+    {
+      "file": "coq/kernel/nfi/RewindGeneral.v",
+      "kind": "Lemma",
+      "line": 179,
+      "name": "close_at_shut",
+      "probe_a": null,
+      "probe_b": null,
+      "statement": "forall r i c, all_shut r -> close_at r i c = r",
+      "status": "ok"
+    },
+    {
+      "file": "coq/kernel/nfi/RewindGeneral.v",
+      "kind": "Theorem",
+      "line": 189,
+      "name": "row_shut_is_absorbing",
+      "probe_a": null,
+      "probe_b": null,
+      "statement": "forall r0 tr p, snd p = r0 -> all_shut r0 -> snd (grun B (list latch_state) (nat * closing) row_upd deliver tr p) = r0",
+      "status": "ok"
+    },
+    {
+      "file": "coq/kernel/nfi/RewindGeneral.v",
+      "kind": "Theorem",
+      "line": 200,
+      "name": "row_point_stays",
+      "probe_a": null,
+      "probe_b": null,
+      "statement": "forall i x tr p, x <> open_both -> nth_error (snd p) i = Some x -> nth_error (snd (grun B (list latch_state) (nat * closing) row_upd deliver tr p)) i = Some x",
+      "status": "ok"
+    },
+    {
+      "file": "coq/kernel/nfi/RewindGeneral.v",
+      "kind": "Lemma",
+      "line": 220,
+      "name": "brun_ax_base",
+      "probe_a": null,
+      "probe_b": null,
+      "statement": "forall (A : Type) (P : BPre A) (X : AxSys A P) tr s, brun (ax_base X) tr s = ax_run (X := X) tr s",
+      "status": "ok"
+    },
+    {
+      "file": "coq/kernel/nfi/RewindGeneral.v",
+      "kind": "Theorem",
+      "line": 228,
+      "name": "whole_machine_restored_equivocates",
+      "probe_a": null,
+      "probe_b": null,
+      "statement": "forall (X : AxSys latch_state point_pre) (s : ax_state _ _ X) trA trB, ax_rec _ _ X (ax_run (X := X) trA s) = closed_is -> ax_rec _ _ X (ax_run (X := X) trB s) = closed_isnt -> exists run, equivocates (rw (ax_base X)) (fun p => ax_rec _ _ X (fst p)) run (s, s)",
+      "status": "ok"
+    },
+    {
+      "file": "coq/kernel/nfi/RewindGeneral.v",
+      "kind": "Theorem",
+      "line": 241,
+      "name": "point_lift_restored_whole_equivocates",
+      "probe_a": null,
+      "probe_b": null,
+      "statement": "forall (B : Base) ok deliver see (b : bs_st B) l, ok close_is b = true -> ok close_isnt b = true -> exists run, equivocates (rw (ax_base (plift B ok deliver see))) (fun p => prec B (fst p)) run ((b, open_both, l), (b, open_both, l))",
+      "status": "ok"
+    },
+    {
+      "file": "coq/kernel/nfi/RewindGeneral.v",
+      "kind": "Theorem",
+      "line": 263,
+      "name": "free_point_holds_the_choice_but_is_not_thiele",
+      "probe_a": null,
+      "probe_b": null,
+      "statement": "forall (B : Base) ok deliver see, (forall run p0 pre1 post1 pre2 post2, run = pre1 ++ post1 -> run = pre2 ++ post2 -> ~ (prec B (ax_run (X := free_plift B ok deliver see) pre1 p0) = closed_is /\\ prec B (ax_run (X := free_plift B ok deliver see) pre2 p0) = closed_isnt)) /\\ (forall b starts, ok close_is b = true -> ~ ax_thiele (free_plift B ok deliver see) starts)",
+      "status": "ok"
+    },
+    {
+      "file": "coq/kernel/nfi/PreorderShadow.v",
+      "kind": "Lemma",
+      "line": 123,
+      "name": "q_run_bases",
+      "probe_a": null,
+      "probe_b": null,
+      "statement": "forall tr b r l, ax_run (X := qlift) (map QBase tr) (b, r, l) = (brun B tr b, r, l)",
+      "status": "ok"
+    },
+    {
+      "file": "coq/kernel/nfi/PreorderShadow.v",
+      "kind": "Lemma",
+      "line": 127,
+      "name": "q_total_bases",
+      "probe_a": null,
+      "probe_b": null,
+      "statement": "forall tr, ax_total (X := qlift) (map QBase tr) = 0",
+      "status": "ok"
+    },
+    {
+      "file": "coq/kernel/nfi/PreorderShadow.v",
+      "kind": "Lemma",
+      "line": 130,
+      "name": "q_erase_bases",
+      "probe_a": null,
+      "probe_b": null,
+      "statement": "forall tr, qerase (map QBase tr) = tr",
+      "status": "ok"
+    },
+    {
+      "file": "coq/kernel/nfi/PreorderShadow.v",
+      "kind": "Lemma",
+      "line": 133,
+      "name": "q_erase_app",
+      "probe_a": null,
+      "probe_b": null,
+      "statement": "forall l1 l2, qerase (l1 ++ l2) = qerase l1 ++ qerase l2",
+      "status": "ok"
+    },
+    {
+      "file": "coq/kernel/nfi/PreorderShadow.v",
+      "kind": "Theorem",
+      "line": 140,
+      "name": "preorder_lift_shadow",
+      "probe_a": null,
+      "probe_b": null,
+      "statement": "forall tr p, qbase (ax_run (X := qlift) tr p) = brun B (qerase tr) (qbase p)",
+      "status": "ok"
+    },
+    {
+      "file": "coq/kernel/nfi/PreorderShadow.v",
+      "kind": "Theorem",
+      "line": 147,
+      "name": "preorder_ledger_is_total",
+      "probe_a": null,
+      "probe_b": null,
+      "statement": "forall tr p, qledger (ax_run (X := qlift) tr p) = qledger p + ax_total (X := qlift) tr",
+      "status": "ok"
+    },
+    {
+      "file": "coq/kernel/nfi/PreorderShadow.v",
+      "kind": "Theorem",
+      "line": 155,
+      "name": "preorder_base_moves_conservative",
+      "probe_a": null,
+      "probe_b": null,
+      "statement": "forall p i, qbase (qstep p (QBase i)) = bs_step B (qbase p) i /\\ qrec (qstep p (QBase i)) = qrec p /\\ qledger (qstep p (QBase i)) = qledger p /\\ qcost (QBase i) = 0",
+      "status": "ok"
+    },
+    {
+      "file": "coq/kernel/nfi/PreorderShadow.v",
+      "kind": "Lemma",
+      "line": 162,
+      "name": "q_step_grows",
+      "probe_a": null,
+      "probe_b": null,
+      "statement": "forall p m, bp_le P (qrec p) (qrec (qstep p m))",
+      "status": "ok"
+    },
+    {
+      "file": "coq/kernel/nfi/PreorderShadow.v",
+      "kind": "Lemma",
+      "line": 169,
+      "name": "q_toll",
+      "probe_a": null,
+      "probe_b": null,
+      "statement": "ax_a2 (X := qlift)",
+      "status": "ok"
+    },
+    {
+      "file": "coq/kernel/nfi/PreorderShadow.v",
+      "kind": "Lemma",
+      "line": 180,
+      "name": "q_grows",
+      "probe_a": null,
+      "probe_b": null,
+      "statement": "ax_grows (X := qlift)",
+      "status": "ok"
+    },
+    {
+      "file": "coq/kernel/nfi/PreorderShadow.v",
+      "kind": "Theorem",
+      "line": 184,
+      "name": "preorder_record_never_lowers",
+      "probe_a": null,
+      "probe_b": null,
+      "statement": "forall tr p, bp_le P (qrec p) (qrec (ax_run (X := qlift) tr p))",
+      "status": "ok"
+    },
+    {
+      "file": "coq/kernel/nfi/PreorderShadow.v",
+      "kind": "Theorem",
+      "line": 193,
+      "name": "preorder_lift_is_thiele",
+      "probe_a": null,
+      "probe_b": null,
+      "statement": "reaches_raise -> ax_thiele qlift qstart",
+      "status": "ok"
+    },
+    {
+      "file": "coq/kernel/nfi/PreorderShadow.v",
+      "kind": "Theorem",
+      "line": 205,
+      "name": "preorder_raise_is_established",
+      "probe_a": null,
+      "probe_b": null,
+      "statement": "forall tr p0, ~ bp_le P (qrec (ax_run (X := qlift) tr p0)) (qrec p0) -> exists tr1 c tr2, tr = tr1 ++ QCert c :: tr2 /\\ e c (qbase (ax_run (X := qlift) tr1 p0)) = true /\\ ~ bp_le P (up c (qrec (ax_run (X := qlift) tr1 p0))) (qrec (ax_run (X := qlift) tr1 p0))",
+      "status": "ok"
+    },
+    {
+      "file": "coq/kernel/nfi/PreorderShadow.v",
+      "kind": "Theorem",
+      "line": 234,
+      "name": "preorder_raise_is_paid",
+      "probe_a": null,
+      "probe_b": null,
+      "statement": "forall tr p0, ~ bp_le P (qrec (ax_run (X := qlift) tr p0)) (qrec p0) -> ax_total (X := qlift) tr >= 1",
+      "status": "ok"
+    },
+    {
+      "file": "coq/kernel/nfi/PreorderShadow.v",
+      "kind": "Theorem",
+      "line": 240,
+      "name": "preorder_cost_ge_raises",
+      "probe_a": null,
+      "probe_b": null,
+      "statement": "forall tr p, ax_total (X := qlift) tr >= ax_exit_count (X := qlift) tr p",
+      "status": "ok"
+    },
+    {
+      "file": "coq/kernel/nfi/PreorderShadow.v",
+      "kind": "Lemma",
+      "line": 254,
+      "name": "q_snoc_cert",
+      "probe_a": null,
+      "probe_b": null,
+      "statement": "forall tr p0 c, e c (qbase (ax_run (X := qlift) tr p0)) = true -> qbase (ax_run (X := qlift) (tr ++ [QCert c]) p0) = qbase (ax_run (X := qlift) tr p0) /\\ qrec (ax_run (X := qlift) (tr ++ [QCert c]) p0) = up c (qrec (ax_run (X := qlift) tr p0)) /\\ qledger (ax_run (X := qlift) (tr ++ [QCert c]) p0) = qledger (ax_run (X := qlift) tr p0) + price c",
+      "status": "ok"
+    },
+    {
+      "file": "coq/kernel/nfi/PreorderShadow.v",
+      "kind": "Theorem",
+      "line": 268,
+      "name": "preorder_collision",
+      "probe_a": null,
+      "probe_b": null,
+      "statement": "forall p q, makes_raise p q -> exists p0 tr1 tr2, qstart p0 /\\ qerase tr1 = qerase tr2 /\\ qbase (ax_run (X := qlift) tr1 p0) = qbase (ax_run (X := qlift) tr2 p0) /\\ qrec (ax_run (X := qlift) tr1 p0) = p /\\ qrec (ax_run (X := qlift) tr2 p0) = q /\\ bp_le P p q /\\ ~ bp_le P q p /\\ qledger (ax_run (X := qlift) tr2 p0) >= qledger (ax_run (X := qlift) tr1 p0) + 1",
+      "status": "ok"
+    },
+    {
+      "file": "coq/kernel/nfi/PreorderShadow.v",
+      "kind": "Lemma",
+      "line": 289,
+      "name": "q_reach_of",
+      "probe_a": null,
+      "probe_b": null,
+      "statement": "forall p0 tr, qstart p0 -> qreach (ax_run (X := qlift) tr p0)",
+      "status": "ok"
+    },
+    {
+      "file": "coq/kernel/nfi/PreorderShadow.v",
+      "kind": "Theorem",
+      "line": 294,
+      "name": "preorder_record_independent",
+      "probe_a": null,
+      "probe_b": null,
+      "statement": "forall p q, makes_raise p q -> ~ exists f : bs_st B -> A, forall st, qreach st -> bp_le P (qrec st) (f (qbase st)) /\\ bp_le P (f (qbase st)) (qrec st)",
+      "status": "ok"
+    },
+    {
+      "file": "coq/kernel/nfi/PreorderShadow.v",
+      "kind": "Corollary",
+      "line": 307,
+      "name": "preorder_record_not_a_function",
+      "probe_a": null,
+      "probe_b": null,
+      "statement": "forall p q, makes_raise p q -> ~ exists f : bs_st B -> A, forall st, qreach st -> qrec st = f (qbase st)",
+      "status": "ok"
+    },
+    {
+      "file": "coq/kernel/nfi/PreorderShadow.v",
+      "kind": "Theorem",
+      "line": 315,
+      "name": "preorder_ledger_independent",
+      "probe_a": null,
+      "probe_b": null,
+      "statement": "forall p q, makes_raise p q -> ~ exists f : bs_st B -> nat, forall st, qreach st -> qledger st = f (qbase st)",
+      "status": "ok"
+    },
+    {
+      "file": "coq/kernel/nfi/PreorderShadow.v",
+      "kind": "Theorem",
+      "line": 347,
+      "name": "preorder_no_verifier",
+      "probe_a": null,
+      "probe_b": null,
+      "statement": "forall p q, makes_raise p q -> forall a, bp_le P a q -> ~ bp_le P a p -> ~ exists V : qtranscript -> bool, qver_sound a V /\\ qver_complete a V",
+      "status": "ok"
+    },
+    {
+      "file": "coq/kernel/nfi/PreorderShadow.v",
+      "kind": "Corollary",
+      "line": 368,
+      "name": "preorder_no_verifier_for_the_raise",
+      "probe_a": null,
+      "probe_b": null,
+      "statement": "forall p q, makes_raise p q -> ~ exists V : qtranscript -> bool, qver_sound q V /\\ qver_complete q V",
+      "status": "ok"
+    },
+    {
+      "file": "coq/kernel/nfi/PreorderShadow.v",
+      "kind": "Theorem",
+      "line": 377,
+      "name": "preorder_full_state_decides",
+      "probe_a": null,
+      "probe_b": null,
+      "statement": "forall a, exists V : QState -> bool, forall st, V st = true <-> above a st",
+      "status": "ok"
+    },
+    {
+      "file": "coq/kernel/nfi/PreorderShadow.v",
+      "kind": "Theorem",
+      "line": 382,
+      "name": "preorder_every_window_printed",
+      "probe_a": null,
+      "probe_b": null,
+      "statement": "forall s0 tr, start s0 -> qstart (s0, floor, 0) /\\ ax_run (X := qlift) (map QBase tr) (s0, floor, 0) = (brun B tr s0, floor, 0) /\\ ax_total (X := qlift) (map QBase tr) = 0 /\\ qreach (brun B tr s0, floor, 0) /\\ qrec (brun B tr s0, floor, 0) = floor",
+      "status": "ok"
+    },
+    {
+      "file": "coq/kernel/nfi/PreorderShadow.v",
+      "kind": "Lemma",
+      "line": 414,
+      "name": "ticked_In",
+      "probe_a": null,
+      "probe_b": null,
+      "statement": "forall c S, ticked c S = true <-> In c S",
+      "status": "ok"
+    },
+    {
+      "file": "coq/kernel/nfi/PreorderShadow.v",
+      "kind": "Lemma",
+      "line": 421,
+      "name": "sub_incl",
+      "probe_a": null,
+      "probe_b": null,
+      "statement": "forall S T, sub S T = true <-> incl S T",
+      "status": "ok"
+    },
+    {
+      "file": "coq/kernel/nfi/PreorderShadow.v",
+      "kind": "Lemma",
+      "line": 437,
+      "name": "tick_never_lowers",
+      "probe_a": null,
+      "probe_b": null,
+      "statement": "forall c S, bp_le checklist_pre S (tick c S)",
+      "status": "ok"
+    },
+    {
+      "file": "coq/kernel/nfi/PreorderShadow.v",
+      "kind": "Lemma",
+      "line": 443,
+      "name": "tick_In",
+      "probe_a": null,
+      "probe_b": null,
+      "statement": "forall c S x, In x (tick c S) <-> x = c \\/ In x S",
+      "status": "ok"
+    },
+    {
+      "file": "coq/kernel/nfi/PreorderShadow.v",
+      "kind": "Lemma",
+      "line": 450,
+      "name": "tick_length",
+      "probe_a": null,
+      "probe_b": null,
+      "statement": "forall c S, length (tick c S) <= 1 + length S",
+      "status": "ok"
+    },
+    {
+      "file": "coq/kernel/nfi/PreorderShadow.v",
+      "kind": "Lemma",
+      "line": 463,
+      "name": "cl_priced",
+      "probe_a": null,
+      "probe_b": null,
+      "statement": "forall c r, ~ bp_le checklist_pre (tick c r) r -> price c >= 1",
+      "status": "ok"
+    },
+    {
+      "file": "coq/kernel/nfi/PreorderShadow.v",
+      "kind": "Lemma",
+      "line": 466,
+      "name": "cl_first_tick_raises",
+      "probe_a": null,
+      "probe_b": null,
+      "statement": "forall c, ~ bp_le checklist_pre (tick c []) []",
+      "status": "ok"
+    },
+    {
+      "file": "coq/kernel/nfi/PreorderShadow.v",
+      "kind": "Theorem",
+      "line": 470,
+      "name": "checklist_lift_is_thiele",
+      "probe_a": null,
+      "probe_b": null,
+      "statement": "(exists s0 tr c, start s0 /\\ e c (brun B tr s0) = true) -> ax_thiele cl_lift cl_start",
+      "status": "ok"
+    },
+    {
+      "file": "coq/kernel/nfi/PreorderShadow.v",
+      "kind": "Theorem",
+      "line": 481,
+      "name": "checklist_ticks_stay",
+      "probe_a": null,
+      "probe_b": null,
+      "statement": "forall tr p c, In c (qrec B (list C) p) -> In c (qrec B (list C) (ax_run (X := cl_lift) tr p))",
+      "status": "ok"
+    },
+    {
+      "file": "coq/kernel/nfi/PreorderShadow.v",
+      "kind": "Theorem",
+      "line": 492,
+      "name": "checklist_tick_established",
+      "probe_a": null,
+      "probe_b": null,
+      "statement": "forall tr p0 c, ~ In c (qrec B (list C) p0) -> In c (qrec B (list C) (ax_run (X := cl_lift) tr p0)) -> exists tr1 tr2, tr = tr1 ++ QCert c :: tr2 /\\ e c (qbase B (list C) (ax_run (X := cl_lift) tr1 p0)) = true",
+      "status": "ok"
+    },
+    {
+      "file": "coq/kernel/nfi/PreorderShadow.v",
+      "kind": "Theorem",
+      "line": 515,
+      "name": "checklist_ticks_are_paid",
+      "probe_a": null,
+      "probe_b": null,
+      "statement": "forall tr p, length (qrec B (list C) (ax_run (X := cl_lift) tr p)) <= length (qrec B (list C) p) + ax_total (X := cl_lift) tr",
+      "status": "ok"
+    },
+    {
+      "file": "coq/kernel/nfi/PreorderShadow.v",
+      "kind": "Theorem",
+      "line": 534,
+      "name": "checklist_no_verifier_per_tick",
+      "probe_a": null,
+      "probe_b": null,
+      "statement": "forall c, (exists s0 tr, start s0 /\\ e c (brun B tr s0) = true) -> ~ exists V, qver_sound B start (list C) checklist_pre C e tick price [] [c] V /\\ qver_complete B start (list C) checklist_pre C e tick price [] [c] V",
+      "status": "ok"
+    },
+    {
+      "file": "coq/kernel/nfi/PreorderShadow.v",
+      "kind": "Lemma",
+      "line": 565,
+      "name": "pl_priced",
+      "probe_a": null,
+      "probe_b": null,
+      "statement": "forall (up : A -> A -> A) c r, ~ bp_le P (up c r) r -> price c >= 1",
+      "status": "ok"
+    },
+    {
+      "file": "coq/kernel/nfi/PreorderShadow.v",
+      "kind": "Theorem",
+      "line": 576,
+      "name": "join_lift_is_thiele",
+      "probe_a": null,
+      "probe_b": null,
+      "statement": "(exists s0 tr a, start s0 /\\ e a (brun B tr s0) = true /\\ ~ bp_le P a floor) -> ax_thiele (qlift B A P A e jn_up price) (qstart B start A floor)",
+      "status": "ok"
+    },
+    {
+      "file": "coq/kernel/nfi/PreorderShadow.v",
+      "kind": "Theorem",
+      "line": 588,
+      "name": "join_certified_stays_below",
+      "probe_a": null,
+      "probe_b": null,
+      "statement": "forall st a tr, e a (qbase B A st) = true -> bp_le P a (qrec B A (ax_run (X := qlift B A P A e jn_up price) (QCert a :: tr) st))",
+      "status": "ok"
+    },
+    {
+      "file": "coq/kernel/nfi/PreorderShadow.v",
+      "kind": "Lemma",
+      "line": 603,
+      "name": "jump_never_lowers",
+      "probe_a": null,
+      "probe_b": null,
+      "statement": "forall a r, bp_le P r (jump a r)",
+      "status": "ok"
+    },
+    {
+      "file": "coq/kernel/nfi/PreorderShadow.v",
+      "kind": "Theorem",
+      "line": 610,
+      "name": "jump_lift_is_thiele",
+      "probe_a": null,
+      "probe_b": null,
+      "statement": "(exists s0 tr a, start s0 /\\ e a (brun B tr s0) = true /\\ ~ bp_le P a floor) -> ax_thiele (qlift B A P A e jump price) (qstart B start A floor)",
+      "status": "ok"
+    },
+    {
+      "file": "coq/kernel/nfi/PreorderShadow.v",
+      "kind": "Theorem",
+      "line": 622,
+      "name": "jump_lands_on_the_point",
+      "probe_a": null,
+      "probe_b": null,
+      "statement": "forall b r l a, e a b = true -> bp_le P r a -> qrec B A (qstep B A A e jump price (b, r, l) (QCert a)) = a",
+      "status": "ok"
+    },
+    {
+      "file": "coq/kernel/nfi/PreorderShadow.v",
+      "kind": "Lemma",
+      "line": 640,
+      "name": "enc_run",
+      "probe_a": null,
+      "probe_b": null,
+      "statement": "forall A (P : BPre A) B c (g : bs_st B -> A) tr s, ax_run (X := encoded_in P B c g) tr s = brun B tr s",
+      "status": "ok"
+    },
+    {
+      "file": "coq/kernel/nfi/PreorderShadow.v",
+      "kind": "Theorem",
+      "line": 646,
+      "name": "added_rule_lowers_order",
+      "probe_a": null,
+      "probe_b": null,
+      "statement": "forall A (P : BPre A) B rho (g : bs_st B -> A) s c, ~ bp_le P (g s) (g (rho s)) -> ~ ax_grows (X := encoded_in P (add_rule B rho) c g)",
+      "status": "ok"
+    },
+    {
+      "file": "coq/kernel/nfi/PreorderShadow.v",
+      "kind": "Theorem",
+      "line": 653,
+      "name": "added_free_rule_prints_order",
+      "probe_a": null,
+      "probe_b": null,
+      "statement": "forall A (P : BPre A) B rho (g : bs_st B -> A) s c, c None = 0 -> ~ bp_le P (g (rho s)) (g s) -> ~ ax_a2 (X := encoded_in P (add_rule B rho) c g)",
+      "status": "ok"
+    },
+    {
+      "file": "coq/kernel/nfi/PreorderShadow.v",
+      "kind": "Theorem",
+      "line": 663,
+      "name": "moved_encoding_lowered_or_printed",
+      "probe_a": null,
+      "probe_b": null,
+      "statement": "forall A (P : BPre A) B rho (g : bs_st B -> A) s, ~ (bp_le P (g s) (g (rho s)) /\\ bp_le P (g (rho s)) (g s)) -> (forall c, ~ ax_grows (X := encoded_in P (add_rule B rho) c g)) \\/ (forall c, c None = 0 -> ~ ax_a2 (X := encoded_in P (add_rule B rho) c g))",
+      "status": "ok"
+    },
+    {
+      "file": "coq/kernel/nfi/PreorderShadow.v",
+      "kind": "Theorem",
+      "line": 677,
+      "name": "encoded_order_record_not_thiele",
+      "probe_a": null,
+      "probe_b": null,
+      "statement": "forall A (P : BPre A) B rho (g : bs_st B -> A) s c, c None = 0 -> ~ (bp_le P (g s) (g (rho s)) /\\ bp_le P (g (rho s)) (g s)) -> forall starts, ~ ax_thiele (encoded_in P (add_rule B rho) c g) starts",
+      "status": "ok"
+    },
+    {
+      "file": "coq/kernel/nfi/PreorderShadow.v",
+      "kind": "Theorem",
+      "line": 693,
+      "name": "only_simulate_order",
+      "probe_a": null,
+      "probe_b": null,
+      "statement": "forall A (P : BPre A) (Cl : Base -> Prop) (R : forall B : Base, (bs_st B -> bs_st B) -> Prop), (forall B rho, Cl B -> R B rho -> Cl (add_rule B rho)) -> forall B (g : bs_st B -> A) s t, Cl B -> ~ bp_le P (g t) (g s) -> (forall rho, R B rho -> rho t = s -> Cl (add_rule B rho) /\\ (forall s' i, bs_step (add_rule B rho) s' (Some i) = bs_step B s' i) /\\ (forall c starts, ~ ax_thiele (encoded_in P (add_rule B rho) c g) starts)) /\\ (forall rho, R B rho -> rho s = t -> Cl (add_rule B rho) /\\ (forall s' i, bs_step (add_rule B rho) s' (Some i) = bs_step B s' i) /\\ (forall c starts, c None = 0 -> ~ ax_thiele (encoded_in P (add_rule B rho) c g) starts))",
+      "status": "ok"
+    },
+    {
+      "file": "coq/kernel/nfi/PreorderShadow.v",
+      "kind": "Theorem",
+      "line": 723,
+      "name": "encoded_member_only_simulated",
+      "probe_a": null,
+      "probe_b": null,
+      "statement": "forall A (P : BPre A) (Cl : Base -> Prop), (forall B rho, Cl B -> Cl (add_rule B rho)) -> forall B c (g : bs_st B -> A) starts, Cl B -> ax_thiele (encoded_in P B c g) starts -> (exists rho, Cl (add_rule B rho) /\\ (forall s' i, bs_step (add_rule B rho) s' (Some i) = bs_step B s' i) /\\ (forall c' starts', ~ ax_thiele (encoded_in P (add_rule B rho) c' g) starts')) /\\ (exists rho, Cl (add_rule B rho) /\\ (forall s' i, bs_step (add_rule B rho) s' (Some i) = bs_step B s' i) /\\ (forall c' starts', c' None = 0 -> ~ ax_thiele (encoded_in P (add_rule B rho) c' g) starts'))",
+      "status": "ok"
+    },
+    {
+      "file": "coq/kernel/nfi/PreorderShadow.v",
+      "kind": "Theorem",
+      "line": 746,
+      "name": "preorder_lift_survives_added_rules",
+      "probe_a": null,
+      "probe_b": null,
+      "statement": "forall B start A (P : BPre A) C (e : C -> bs_st B -> bool) up price floor rho, (forall c r, bp_le P r (up c r)) -> (forall c r, ~ bp_le P (up c r) r -> price c >= 1) -> reaches_raise B start A P C e up floor -> ax_thiele (qlift (add_rule B rho) A P C e up price) (qstart (add_rule B rho) start A floor) /\\ (forall p m, qrec (add_rule B rho) A (qstep (add_rule B rho) A C e up price p (QBase m)) = qrec (add_rule B rho) A p)",
+      "status": "ok"
+    },
+    {
+      "file": "coq/kernel/nfi/PreorderTuring.v",
+      "kind": "Corollary",
+      "line": 33,
+      "name": "tm_checklist_lift_is_thiele",
+      "probe_a": null,
+      "probe_b": null,
+      "statement": "forall (C : Type) (ceqb : C -> C -> bool) (ceqb_eq : forall x y, ceqb x y = true <-> x = y) delta start (e : C -> TM_Config -> bool) (price : C -> nat), (forall c, price c >= 1) -> (exists s0 tr c, start s0 /\\ e c (brun (tm_base delta) tr s0) = true) -> ax_thiele (cl_lift C ceqb ceqb_eq (tm_base delta) e price) (cl_start C (tm_base delta) start)",
+      "status": "ok"
+    },
+    {
+      "file": "coq/kernel/nfi/PreorderTuring.v",
+      "kind": "Corollary",
+      "line": 42,
+      "name": "tm_checklist_no_verifier_per_tick",
+      "probe_a": null,
+      "probe_b": null,
+      "statement": "forall (C : Type) (ceqb : C -> C -> bool) (ceqb_eq : forall x y, ceqb x y = true <-> x = y) delta start (e : C -> TM_Config -> bool) (price : C -> nat), (forall c, price c >= 1) -> forall c, (exists s0 tr, start s0 /\\ e c (brun (tm_base delta) tr s0) = true) -> ~ exists V, qver_sound (tm_base delta) start (list C) (checklist_pre C ceqb ceqb_eq) C e (tick C ceqb) price [] [c] V /\\ qver_complete (tm_base delta) start (list C) (checklist_pre C ceqb ceqb_eq) C e (tick C ceqb) price [] [c] V",
+      "status": "ok"
+    },
+    {
+      "file": "coq/kernel/nfi/PreorderTuring.v",
+      "kind": "Corollary",
+      "line": 54,
+      "name": "tm_jump_lift_is_thiele",
+      "probe_a": null,
+      "probe_b": null,
+      "statement": "forall (A : Type) (P : BPre A) delta start (e : A -> TM_Config -> bool) (price : A -> nat) (floor : A), (forall a, price a >= 1) -> (forall x, bp_le P floor x) -> (exists s0 tr a, start s0 /\\ e a (brun (tm_base delta) tr s0) = true /\\ ~ bp_le P a floor) -> ax_thiele (qlift (tm_base delta) A P A e (jump A P) price) (qstart (tm_base delta) start A floor)",
+      "status": "ok"
+    },
+    {
+      "file": "coq/kernel/nfi/PreorderTuring.v",
+      "kind": "Theorem",
+      "line": 64,
+      "name": "tm_order_record_lowered",
+      "probe_a": null,
+      "probe_b": null,
+      "statement": "forall A (P : BPre A) delta (g : TM_Config -> A) c t, delta (tm_state c) (tape_head (tm_tape c)) = None -> ~ bp_le P (g c) (g (tm_apply t c)) -> (forall q' a', delta q' a' <> None -> tm_add delta (tm_state c) (tape_head (tm_tape c)) t q' a' = delta q' a') /\\ tm_step (tm_add delta (tm_state c) (tape_head (tm_tape c)) t) c = Some (tm_apply t c) /\\ (forall (price : unit -> nat) starts, ~ ax_thiele (encoded_in P (tm_base (tm_add delta (tm_state c) (tape_head (tm_tape c)) t)) price g) starts)",
+      "status": "ok"
+    },
+    {
+      "file": "coq/kernel/nfi/PreorderTuring.v",
+      "kind": "Theorem",
+      "line": 85,
+      "name": "tm_order_record_printed",
+      "probe_a": null,
+      "probe_b": null,
+      "statement": "forall A (P : BPre A) delta (g : TM_Config -> A) c t, delta (tm_state c) (tape_head (tm_tape c)) = None -> ~ bp_le P (g (tm_apply t c)) (g c) -> (forall q' a', delta q' a' <> None -> tm_add delta (tm_state c) (tape_head (tm_tape c)) t q' a' = delta q' a') /\\ tm_step (tm_add delta (tm_state c) (tape_head (tm_tape c)) t) c = Some (tm_apply t c) /\\ ~ ax_a2 (X := encoded_in P (tm_base (tm_add delta (tm_state c) (tape_head (tm_tape c)) t)) (fun _ => 0) g)",
+      "status": "ok"
+    },
+    {
+      "file": "coq/kernel/nfi/PreorderTuring.v",
+      "kind": "Lemma",
+      "line": 116,
+      "name": "level_after_write",
+      "probe_a": null,
+      "probe_b": null,
+      "statement": "forall k q c, level (tm_apply (write_level k q) c) = k",
+      "status": "ok"
+    },
+    {
+      "file": "coq/kernel/nfi/PreorderTuring.v",
+      "kind": "Theorem",
+      "line": 119,
+      "name": "tm_level_rubbed_or_printed",
+      "probe_a": null,
+      "probe_b": null,
+      "statement": "forall delta c k, delta (tm_state c) (level c) = None -> (forall q' a', delta q' a' <> None -> tm_add delta (tm_state c) (level c) (write_level k (tm_state c)) q' a' = delta q' a') /\\ tm_step (tm_add delta (tm_state c) (level c) (write_level k (tm_state c))) c = Some (tm_apply (write_level k (tm_state c)) c) /\\ level (tm_apply (write_level k (tm_state c)) c) = k /\\ (k < level c -> forall (price : unit -> nat) starts, ~ ax_thiele (encoded_in nat_pre (tm_base (tm_add delta (tm_state c) (level c) (write_level k (tm_state c)))) price level) starts) /\\ (level c < k -> ~ ax_a2 (X := encoded_in nat_pre (tm_base (tm_add delta (tm_state c) (level c) (write_level k (tm_state c)))) (fun _ => 0) level))",
+      "status": "ok"
+    },
+    {
+      "file": "coq/kernel/nfi/RecordPoints.v",
+      "kind": "Lemma",
+      "line": 84,
+      "name": "sltb_slt",
+      "probe_a": null,
+      "probe_b": null,
+      "statement": "forall x y, sltb x y = true <-> slt x y",
+      "status": "ok"
+    },
+    {
+      "file": "coq/kernel/nfi/RecordPoints.v",
+      "kind": "Lemma",
+      "line": 116,
+      "name": "embeds_strict",
+      "probe_a": null,
+      "probe_b": null,
+      "statement": "forall us, embeds us -> strict us",
+      "status": "ok"
+    },
+    {
+      "file": "coq/kernel/nfi/RecordPoints.v",
+      "kind": "Lemma",
+      "line": 123,
+      "name": "cube_le_dec",
+      "probe_a": null,
+      "probe_b": null,
+      "statement": "forall us x y, cube_le us x y \\/ exists u, In u us /\\ u x = true /\\ u y = false",
+      "status": "ok"
+    },
+    {
+      "file": "coq/kernel/nfi/RecordPoints.v",
+      "kind": "Theorem",
+      "line": 145,
+      "name": "embeds_iff_separating_upsets",
+      "probe_a": null,
+      "probe_b": null,
+      "statement": "forall us, embeds us <-> (forall u, In u us -> upset u) /\\ separates us",
+      "status": "ok"
+    },
+    {
+      "file": "coq/kernel/nfi/RecordPoints.v",
+      "kind": "Lemma",
+      "line": 166,
+      "name": "thr_length",
+      "probe_a": null,
+      "probe_b": null,
+      "statement": "forall G, length (thr G) = length G",
+      "status": "ok"
+    },
+    {
+      "file": "coq/kernel/nfi/RecordPoints.v",
+      "kind": "Theorem",
+      "line": 173,
+      "name": "join_dense_embeds",
+      "probe_a": null,
+      "probe_b": null,
+      "statement": "forall G, join_dense G -> embeds (thr G)",
+      "status": "ok"
+    },
+    {
+      "file": "coq/kernel/nfi/RecordPoints.v",
+      "kind": "Theorem",
+      "line": 185,
+      "name": "every_point_a_threshold",
+      "probe_a": null,
+      "probe_b": null,
+      "statement": "join_dense elems",
+      "status": "ok"
+    },
+    {
+      "file": "coq/kernel/nfi/RecordPoints.v",
+      "kind": "Theorem",
+      "line": 191,
+      "name": "threshold_embedding",
+      "probe_a": null,
+      "probe_b": null,
+      "statement": "embeds (thr elems) /\\ length (thr elems) = length elems",
+      "status": "ok"
+    },
+    {
+      "file": "coq/kernel/nfi/RecordPoints.v",
+      "kind": "Theorem",
+      "line": 195,
+      "name": "above_floor_join_dense",
+      "probe_a": null,
+      "probe_b": null,
+      "statement": "forall bot, (forall x, In x elems -> bp_le P bot x) -> join_dense (filter (fun a => negb (bp_leb A P a bot)) elems)",
+      "status": "ok"
+    },
+    {
+      "file": "coq/kernel/nfi/RecordPoints.v",
+      "kind": "Lemma",
+      "line": 210,
+      "name": "weight_le_length",
+      "probe_a": null,
+      "probe_b": null,
+      "statement": "forall us x, weight us x <= length us",
+      "status": "ok"
+    },
+    {
+      "file": "coq/kernel/nfi/RecordPoints.v",
+      "kind": "Lemma",
+      "line": 216,
+      "name": "weight_mono",
+      "probe_a": null,
+      "probe_b": null,
+      "statement": "forall us x y, cube_le us x y -> weight us x <= weight us y",
+      "status": "ok"
+    },
+    {
+      "file": "coq/kernel/nfi/RecordPoints.v",
+      "kind": "Lemma",
+      "line": 226,
+      "name": "weight_strict",
+      "probe_a": null,
+      "probe_b": null,
+      "statement": "forall us x y, cube_le us x y -> (exists u, In u us /\\ u y = true /\\ u x = false) -> weight us x < weight us y",
+      "status": "ok"
+    },
+    {
+      "file": "coq/kernel/nfi/RecordPoints.v",
+      "kind": "Lemma",
+      "line": 251,
+      "name": "strict_step",
+      "probe_a": null,
+      "probe_b": null,
+      "statement": "forall us, strict us -> forall x y, In x elems -> In y elems -> slt x y -> weight us x < weight us y",
+      "status": "ok"
+    },
+    {
+      "file": "coq/kernel/nfi/RecordPoints.v",
+      "kind": "Theorem",
+      "line": 261,
+      "name": "strict_latches_bound_chains",
+      "probe_a": null,
+      "probe_b": null,
+      "statement": "forall us, strict us -> chain_bound (length us)",
+      "status": "ok"
+    },
+    {
+      "file": "coq/kernel/nfi/RecordPoints.v",
+      "kind": "Lemma",
+      "line": 290,
+      "name": "best_ge",
+      "probe_a": null,
+      "probe_b": null,
+      "statement": "forall f x l y, In y l -> sltb y x = true -> S (f y) <= best f x l",
+      "status": "ok"
+    },
+    {
+      "file": "coq/kernel/nfi/RecordPoints.v",
+      "kind": "Lemma",
+      "line": 298,
+      "name": "best_attained",
+      "probe_a": null,
+      "probe_b": null,
+      "statement": "forall f x l, best f x l = 0 \\/ exists y, In y l /\\ sltb y x = true /\\ best f x l = S (f y)",
+      "status": "ok"
+    },
+    {
+      "file": "coq/kernel/nfi/RecordPoints.v",
+      "kind": "Lemma",
+      "line": 311,
+      "name": "best_mono",
+      "probe_a": null,
+      "probe_b": null,
+      "statement": "forall f x x' l, (forall y, sltb y x = true -> sltb y x' = true) -> best f x l <= best f x' l",
+      "status": "ok"
+    },
+    {
+      "file": "coq/kernel/nfi/RecordPoints.v",
+      "kind": "Lemma",
+      "line": 320,
+      "name": "rkf_chain",
+      "probe_a": null,
+      "probe_b": null,
+      "statement": "forall n x, exists l, incl l elems /\\ falls x l /\\ length l = rkf n x",
+      "status": "ok"
+    },
+    {
+      "file": "coq/kernel/nfi/RecordPoints.v",
+      "kind": "Lemma",
+      "line": 335,
+      "name": "rkf_min",
+      "probe_a": null,
+      "probe_b": null,
+      "statement": "forall n m x, Nat.min n (rkf m x) <= rkf n x",
+      "status": "ok"
+    },
+    {
+      "file": "coq/kernel/nfi/RecordPoints.v",
+      "kind": "Lemma",
+      "line": 346,
+      "name": "rkf_mono",
+      "probe_a": null,
+      "probe_b": null,
+      "statement": "forall n x x', bp_le P x x' -> rkf n x <= rkf n x'",
+      "status": "ok"
+    },
+    {
+      "file": "coq/kernel/nfi/RecordPoints.v",
+      "kind": "Theorem",
+      "line": 356,
+      "name": "chain_bound_gives_strict_latches",
+      "probe_a": null,
+      "probe_b": null,
+      "statement": "forall h, chain_bound h -> exists us, length us = h /\\ strict us",
+      "status": "ok"
+    },
+    {
+      "file": "coq/kernel/nfi/RecordPoints.v",
+      "kind": "Theorem",
+      "line": 384,
+      "name": "height_iff_strict_latches",
+      "probe_a": null,
+      "probe_b": null,
+      "statement": "forall h, chain_bound h <-> exists us, length us = h /\\ strict us",
+      "status": "ok"
+    },
+    {
+      "file": "coq/kernel/nfi/RecordPoints.v",
+      "kind": "Theorem",
+      "line": 392,
+      "name": "finite_order_has_a_height",
+      "probe_a": null,
+      "probe_b": null,
+      "statement": "chain_bound (length elems)",
+      "status": "ok"
+    },
+    {
+      "file": "coq/kernel/nfi/RecordPoints.v",
+      "kind": "Theorem",
+      "line": 400,
+      "name": "embedding_needs_height",
+      "probe_a": null,
+      "probe_b": null,
+      "statement": "forall us x l, embeds us -> In x elems -> incl l elems -> falls x l -> length l <= length us",
+      "status": "ok"
+    },
+    {
+      "file": "coq/kernel/nfi/RecordPoints.v",
+      "kind": "Theorem",
+      "line": 405,
+      "name": "latches_exact_when_chain_meets_thresholds",
+      "probe_a": null,
+      "probe_b": null,
+      "statement": "forall G x l, join_dense G -> In x elems -> incl l elems -> falls x l -> length l = length G -> embeds (thr G) /\\ length (thr G) = length G /\\ (forall us, embeds us -> length G <= length us) /\\ (forall us, strict us -> length G <= length us) /\\ chain_bound (length G)",
+      "status": "ok"
+    },
+    {
+      "file": "coq/kernel/nfi/RecordPoints.v",
+      "kind": "Theorem",
+      "line": 422,
+      "name": "incomparable_pair_needs_two",
+      "probe_a": null,
+      "probe_b": null,
+      "statement": "forall us a b, embeds us -> In a elems -> In b elems -> ~ bp_le P a b -> ~ bp_le P b a -> 2 <= length us",
+      "status": "ok"
+    },
+    {
+      "file": "coq/kernel/nfi/RecordPoints.v",
+      "kind": "Lemma",
+      "line": 447,
+      "name": "irrb_spec",
+      "probe_a": null,
+      "probe_b": null,
+      "statement": "forall x, irrb x = true <-> irreducible x",
+      "status": "ok"
+    },
+    {
+      "file": "coq/kernel/nfi/RecordPoints.v",
+      "kind": "Lemma",
+      "line": 466,
+      "name": "filter_length_le",
+      "probe_a": null,
+      "probe_b": null,
+      "statement": "forall (p q : A -> bool) l, (forall z, p z = true -> q z = true) -> length (filter p l) <= length (filter q l)",
+      "status": "ok"
+    },
+    {
+      "file": "coq/kernel/nfi/RecordPoints.v",
+      "kind": "Lemma",
+      "line": 473,
+      "name": "filter_length_strict",
+      "probe_a": null,
+      "probe_b": null,
+      "statement": "forall (p q : A -> bool) l w, (forall z, p z = true -> q z = true) -> In w l -> q w = true -> p w = false -> length (filter p l) < length (filter q l)",
+      "status": "ok"
+    },
+    {
+      "file": "coq/kernel/nfi/RecordPoints.v",
+      "kind": "Lemma",
+      "line": 486,
+      "name": "below_strict",
+      "probe_a": null,
+      "probe_b": null,
+      "statement": "forall z x, In z elems -> slt z x -> below z < below x",
+      "status": "ok"
+    },
+    {
+      "file": "coq/kernel/nfi/RecordPoints.v",
+      "kind": "Lemma",
+      "line": 498,
+      "name": "descend",
+      "probe_a": null,
+      "probe_b": null,
+      "statement": "forall n x y, In x elems -> below x < n -> ~ bp_le P x y -> exists g, In g elems /\\ bp_le P g x /\\ ~ bp_le P g y /\\ (forall z, In z elems -> slt z g -> bp_le P z y)",
+      "status": "ok"
+    },
+    {
+      "file": "coq/kernel/nfi/RecordPoints.v",
+      "kind": "Theorem",
+      "line": 522,
+      "name": "irreducibles_join_dense",
+      "probe_a": null,
+      "probe_b": null,
+      "statement": "join_dense irreducibles",
+      "status": "ok"
+    },
+    {
+      "file": "coq/kernel/nfi/RecordPoints.v",
+      "kind": "Theorem",
+      "line": 532,
+      "name": "irreducibles_in_every_threshold_family",
+      "probe_a": null,
+      "probe_b": null,
+      "statement": "forall G, incl G elems -> join_dense G -> forall x, In x irreducibles -> exists g, In g G /\\ bp_le P g x /\\ bp_le P x g",
+      "status": "ok"
+    },
+    {
+      "file": "coq/kernel/nfi/RecordPoints.v",
+      "kind": "Theorem",
+      "line": 546,
+      "name": "threshold_families_need_the_irreducibles",
+      "probe_a": null,
+      "probe_b": null,
+      "statement": "bp_antisym P -> NoDup elems -> forall G, incl G elems -> join_dense G -> length irreducibles <= length G",
+      "status": "ok"
+    },
+    {
+      "file": "coq/kernel/nfi/RecordPoints.v",
+      "kind": "Theorem",
+      "line": 564,
+      "name": "raises_bounded_by_latches",
+      "probe_a": null,
+      "probe_b": null,
+      "statement": "forall us, strict us -> forall tr s, ax_exit_count (X := X) tr s <= length us",
+      "status": "ok"
+    },
+    {
+      "file": "coq/kernel/nfi/RecordPoints.v",
+      "kind": "Theorem",
+      "line": 584,
+      "name": "raises_bounded_by_height",
+      "probe_a": null,
+      "probe_b": null,
+      "statement": "forall h, chain_bound h -> forall tr s, ax_exit_count (X := X) tr s <= h",
+      "status": "ok"
+    },
+    {
+      "file": "coq/kernel/nfi/RecordPoints.v",
+      "kind": "Theorem",
+      "line": 597,
+      "name": "threshold_views_are_latches",
+      "probe_a": null,
+      "probe_b": null,
+      "statement": "forall (A : Type) (P : BPre A) (X : AxSys A P), ax_a2 (X := X) -> ax_grows (X := X) -> forall a, ax_a2 (X := ax_view X a) /\\ ax_grows (X := ax_view X a)",
+      "status": "ok"
+    },
+    {
+      "file": "coq/kernel/nfi/RecordPoints.v",
+      "kind": "Lemma",
+      "line": 608,
+      "name": "falls_nat",
+      "probe_a": null,
+      "probe_b": null,
+      "statement": "forall n, falls nat nat_pre n (rev (seq 0 n))",
+      "status": "ok"
+    },
+    {
+      "file": "coq/kernel/nfi/RecordPoints.v",
+      "kind": "Theorem",
+      "line": 615,
+      "name": "chain_needs_exactly_its_raises",
+      "probe_a": null,
+      "probe_b": null,
+      "statement": "forall n, (exists us, length us = n /\\ embeds nat nat_pre (seq 0 (S n)) us) /\\ (forall us, embeds nat nat_pre (seq 0 (S n)) us -> n <= length us) /\\ (forall us, strict nat nat_pre (seq 0 (S n)) us -> n <= length us) /\\ chain_bound nat nat_pre (seq 0 (S n)) n /\\ (In n (seq 0 (S n)) /\\ incl (rev (seq 0 n)) (seq 0 (S n)) /\\ falls nat nat_pre n (rev (seq 0 n)) /\\ length (rev (seq 0 n)) = n)",
+      "status": "ok"
+    },
+    {
+      "file": "coq/kernel/nfi/RecordPoints.v",
+      "kind": "Lemma",
+      "line": 649,
+      "name": "shut_strict",
+      "probe_a": null,
+      "probe_b": null,
+      "statement": "strict latch_state point_pre point_elems [fun x => negb (pt_leb x open_both)]",
+      "status": "ok"
+    },
+    {
+      "file": "coq/kernel/nfi/RecordPoints.v",
+      "kind": "Theorem",
+      "line": 660,
+      "name": "point_needs_two_latches_one_raise",
+      "probe_a": null,
+      "probe_b": null,
+      "statement": "(exists us, length us = 2 /\\ embeds latch_state point_pre point_elems us) /\\ (forall us, embeds latch_state point_pre point_elems us -> 2 <= length us) /\\ chain_bound latch_state point_pre point_elems 1 /\\ (exists us, length us = 1 /\\ strict latch_state point_pre point_elems us)",
+      "status": "ok"
+    },
+    {
+      "file": "coq/kernel/nfi/RecordPoints.v",
+      "kind": "Lemma",
+      "line": 689,
+      "name": "vec_eq_cube",
+      "probe_a": null,
+      "probe_b": null,
+      "statement": "forall us x y, vec us x = vec us y -> cube_le A us x y",
+      "status": "ok"
+    },
+    {
+      "file": "coq/kernel/nfi/RecordPoints.v",
+      "kind": "Lemma",
+      "line": 703,
+      "name": "all_vecs_length",
+      "probe_a": null,
+      "probe_b": null,
+      "statement": "forall k, length (all_vecs k) = 2 ^ k",
+      "status": "ok"
+    },
+    {
+      "file": "coq/kernel/nfi/RecordPoints.v",
+      "kind": "Lemma",
+      "line": 709,
+      "name": "all_vecs_In",
+      "probe_a": null,
+      "probe_b": null,
+      "statement": "forall v, In v (all_vecs (length v))",
+      "status": "ok"
+    },
+    {
+      "file": "coq/kernel/nfi/RecordPoints.v",
+      "kind": "Theorem",
+      "line": 720,
+      "name": "latches_tell_apart_at_most",
+      "probe_a": null,
+      "probe_b": null,
+      "statement": "forall us l, embeds A P elems us -> incl l elems -> apart l -> length l <= 2 ^ length us",
+      "status": "ok"
+    },
+    {
+      "file": "coq/kernel/nfi/RecordPoints.v",
+      "kind": "Theorem",
+      "line": 744,
+      "name": "preorder_lift_raises_bounded",
+      "probe_a": null,
+      "probe_b": null,
+      "statement": "forall (B : Base) (A : Type) (P : BPre A) (C : Type) (e : C -> bs_st B -> bool) (up : C -> A -> A) (price : C -> nat) (elems : list A) (h : nat), (forall c r, bp_le P r (up c r)) -> (forall c r, ~ bp_le P (up c r) r -> price c >= 1) -> (forall a, In a elems) -> chain_bound A P elems h -> forall tr p, ax_exit_count (X := qlift B A P C e up price) tr p <= h /\\ ax_exit_count (X := qlift B A P C e up price) tr p <= ax_total (X := qlift B A P C e up price) tr",
+      "status": "ok"
+    },
+    {
+      "file": "coq/kernel/nfi/RecordPoints.v",
+      "kind": "Lemma",
+      "line": 789,
+      "name": "four_antisym",
+      "probe_a": null,
+      "probe_b": null,
+      "statement": "bp_antisym four_pre",
+      "status": "ok"
+    },
+    {
+      "file": "coq/kernel/nfi/RecordPoints.v",
+      "kind": "Lemma",
+      "line": 792,
+      "name": "four_nodup",
+      "probe_a": null,
+      "probe_b": null,
+      "statement": "NoDup four_elems",
+      "status": "ok"
+    },
+    {
+      "file": "coq/kernel/nfi/RecordPoints.v",
+      "kind": "Theorem",
+      "line": 795,
+      "name": "thresholds_can_need_more_than_latches",
+      "probe_a": null,
+      "probe_b": null,
+      "statement": "embeds four four_pre four_elems four_latches /\\ length four_latches = 3 /\\ (forall G, incl G four_elems -> join_dense four four_pre four_elems G -> 4 <= length G)",
       "status": "ok"
     }
   ]

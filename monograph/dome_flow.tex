@@ -1,0 +1,106 @@
+\subsection{Crossing the top of Norton's dome}
+\label{dome-crossing-proof}
+
+Take a small rectangle on the sheet. It gives the balls a little range of starting places and a little range of velocities. Wait the same length of time for all of them and mark where each one's dot has gone. Will the new patch have less area? Whether two dots coincide and whether an entire patch shrinks are different questions. We'll need to answer both.
+
+Call the signed place $q$ and the velocity $p$. Put the ball's mass at one in our units. Its energy of motion is $p^2/2$. There's a second number to look at: how far its potential energy has dropped from the summit. For Norton's choice of hill that drop is
+\[
+ V(q)=\tfrac23|q|^{3/2}.
+\]
+The bars mean distance from zero, whichever side we're on. To get the power $3/2$, multiply that distance by its square root. At the summit the drop is zero. At one unit from the summit it's two thirds. With potential energy measured from the summit, the total energy is $H(q,p)=p^2/2-V(q)$.
+
+Newton's rule here says $\dot q=p$ and $\dot p=V'(q)$. A dot over a letter means the rate at which it changes as time passes. The prime means the slope of the drop as we go to the right. That slope is positive on the right and negative on the left. Put a ball on the left slope and send it to the right. Its positive velocity is decreasing: the acceleration points back downhill.
+
+Check the slope at the join. Away from zero, differentiating the drop gives a slope of size $\sqrt{|q|}$ with the sign of $q$. At zero we need the slope there, not just the slopes nearby. From zero to $q$ the change in the drop divided by $q$ has size $\tfrac23\sqrt{|q|}$. Bring $q$ in toward zero from either side and that tends to zero. So the slope exists at the summit and joins the slopes on either side continuously.
+
+Now let the ball move. How fast is the drop $V$ changing per second? Multiply its change per unit distance by the signed distance the ball covers per second. That's the chain rule: $V'(q)\dot q$. The energy of motion changes at rate $p\dot p$. Put Newton's two rules into those expressions. Both give $p V'(q)$. In their difference the changes cancel, so $\dot H=0$ all along the motion, including at the summit. There $V=0$, so the total is just $p^2/2$. Rest at the summit requires zero energy. A ball moving across it has positive energy.
+
+\paragraph{Which dots can stop at the top?} Set $H=0$. How high above or below the middle line of the drawing can the dot be? Solving $p^2/2=V(q)$ gives
+\[
+ |p|=f(|q|),\qquad f(x)=\sqrt{(4/3)x\sqrt{x}}\quad(x\ge0).
+\]
+That gives the upper right curve and its three mirror images. The inward-moving ball we circled really can reach the summit in finite time. If it starts at distance $a>0$, its inward speed at distance $x$ is $\sqrt{4/3}\,x^{3/4}$. The time to reach zero is distance divided into little pieces, each divided by the speed there:
+\[
+ \int_0^a \frac{dx}{\sqrt{4/3}\,x^{3/4}}=2\sqrt{3}\,a^{1/4}.
+\]
+You can check the last step by differentiating the right side with respect to $a$. It tends to zero at the lower end. At the summit the speed has fallen to zero too.
+
+The four curves contain infinitely many starts. Here's how little of the sheet they take up. Work on the upper right curve from zero out to some place $A>0$. Cut that distance into $n$ strips of width $d=A/n$. In each strip draw just enough rectangle to cover the curve. The bottom of the rectangle sits at the height of the curve going in, the top at its height coming out. That works because this curve goes up all the way.
+
+\input{figs/dome-cover.tex}
+
+Laid end to end, those little gains in height add to exactly $f(A)-f(0)=f(A)$. Every rectangle has the same width $d$, so their areas add to $d f(A)$. Reflect the cover onto the other three arms and the total for all four is $4A f(A)/n$. Want it ten times smaller? Use ten times as many strips.
+
+That covers any fixed distance $A$, and the sheet has no edge. Give me any positive area budget, however small. I'll cover the curves out to distance one for less than half your budget, out to two for less than a quarter, out to three for less than an eighth, and so on. Every point of the curves is eventually covered, and even counting the overlaps again my bill is at most the budget. That's what zero area means here. It still leaves room for the particular ball we watched stop.
+
+\paragraph{Put a clock on the crossing.} Imagine a line painted across the summit. Set a stopwatch to zero as the ball passes the line. One second before the crossing we'll write $-1$; one second after, $+1$. For a given energy and a given direction, could you use that number to tell me where the ball is? If you can, two balls with those same instructions can't suddenly take different roads.
+
+There's a reason to use the clock here. Away from the summit the force is smooth and the usual existence and uniqueness theorem for a smooth force applies. At the summit a familiar shortcut fails. If you move a small distance $h>0$ from zero, the force changes by $\sqrt h$. Divide by the distance and you get $1/\sqrt h$, as large as you please. There's no fixed ceiling on force change per unit distance there. That's the missing \emph{Lipschitz bound}. Losing that shortcut hasn't told us what happens to the ball crossing at speed.
+
+Write $E$ for its positive energy and $s$ for its direction, $+1$ heading right or $-1$ heading left. At place $u$ we already know the velocity from the energy bill:
+\[
+ P(u,E)=s\sqrt{2(E+V(u))}.
+\]
+At two metres a second, half a metre takes a quarter of a second. For a changing velocity, divide each little signed stretch of road by the velocity there and add the times. The stopwatch reading at place $q$ is
+\[
+ \tau(q,E)=\int_0^q\frac{du}{P(u,E)}.
+\]
+Try the sign. A ball heading left that has already crossed has negative $q$ and negative velocity. Measuring from zero to that $q$ gives a \emph{positive} stopwatch reading. Neither direction asks us to divide by zero: $E>0$.
+
+At fixed energy the clock changes with place at rate $1/P$. Multiply by the ball's velocity $p=P(q,E)$ and the clock gains one second per second. Conversely, advance the clock by one second and recover the place that gives the new reading. There is at most one such place because on this branch $1/P$ has one sign. Locally there is one, because that derivative is continuous and nonzero. The recovered motion has $\dot q=P=p$. Differentiating $p^2/2=E+V(q)$ gives $p\dot p=V'(q)p$; cancel the nonzero $p$ to recover Newton's second rule. We've constructed the motion through the summit and ruled out a second one with the same nonzero crossing speed.
+
+\paragraph{Can a clock run out of numbers?} It's worth checking, before promising where the ball will be next Tuesday. First, on the original sheet, the rates obey
+\[
+ |\dot q|+|\dot p|=|p|+\sqrt{|q|}\le 1+|q|+|p|.
+\]
+Put $B=1+|q|+|p|$. In either direction of time its growth rate is at most $B$ (use one-sided slopes where an absolute value turns). Over a time span $t\ge0$ it can grow at most to $B(0)e^t$: multiply by $e^{-t}$ and the product cannot increase. So neither coordinate can escape to infinity at a finite time. Their rates are then bounded too. As a finite endpoint approaches, the distance either coordinate could still travel shrinks to zero with the remaining time. There's a limiting dot with the original energy. At nonzero energy it has either a smooth force nearby or the crossing clock we just made. Either lets the motion continue. Running it backwards gives its inverse.
+
+Having a way back proves two dots can't land on top of each other. Does it prove a patch keeps its area? Try moving every dot from $(q,p)$ to $(q/2,p)$. Double the first coordinate and you get every dot back. Yet a rectangle is now half as wide and just as tall. There's one more thing to check.
+
+\paragraph{Measure a little patch.} Near a crossing, change the labels on a dot in two stages. Keep $q$ and replace $p$ by $E$. At fixed $q$, a small change in $p$ changes $E$ at rate $p$. Now keep $E$ and replace $q$ by the clock reading. At fixed $E$ that rate is $1/P$. The signed area factors for these two changes multiply to $p/P=1$. These factors are called \emph{Jacobian determinants}. In each stage one coordinate stays put, so only the rate in the other direction enters its determinant. The changes have continuous first derivatives: the quantity under the square root stays above zero nearby, so both $1/P$ and its energy derivative are continuous in the clock integral. The inverse function theorem lets us exchange the two pairs of labels in either direction near the crossing. In clock and energy the time step just slides the patch along the clock axis. Its area is unchanged on either sheet.
+
+There's a short check for the smooth parts too. Take two little arrows along the sides of a tiny parallelogram of starting dots. Write their components as $(a,b)$ and $(c,d)$. The signed area they span, to first order in each side, is $J=ad-bc$. Follow those arrows as the starts move. More precisely they are the derivatives of the moving dot with respect to its two starting coordinates. Differentiating Newton's rules gives $\dot a=b$, $\dot b=V''(q)a$, and likewise $\dot c=d$, $\dot d=V''(q)c$. So
+\[
+ \dot J=bd+aV''(q)c-V''(q)ac-bd=0.
+\]
+Start with the two coordinate directions, whose determinant is one. It stays one. We used the second derivative only on the smooth part; the clock covered the difficult join.
+
+Follow one dot for a finite time. Its path including its endpoints is compact, so we can divide the trip into finitely many short legs, each inside a smooth region or a clock region. Nearby starts can use the same legs: the local motions depend continuously on where they start. The area factors multiply, and each factor is one. Thus the time map on all nonzero-energy dots is invertible, continuously differentiable locally in both directions, and has determinant one. The change-of-variables rule for area gives equal areas before and after for every measurable patch there.
+
+\paragraph{Where can you read the clock for a whole trip?} The proof above works by joining short legs. Here's a second way to get the answer. It lets us follow a single reading for the whole life of a ball, and it explains exactly what the machine-checked calculation counts.
+
+At positive energy, write $u=q$ on the dial. The ball's direction $s$ never changes: stopping would require $p=0$, which would give $E=-V(q)\le0$. The rate on the dial is $\dot u=s v_E(u)$, where $v_E(u)=\sqrt{2(E+V(u))}>0$.
+
+At negative energy the ball can't reach the summit, where every energy is at least zero. It stays on one side; call the sign of its place $s$. Place makes a poor dial: the ball can visit the same place on its way up and again on its way down. Try velocity instead. On the right the acceleration is always positive, so velocity increases even through the instant the ball turns. On the left it always decreases. Now write $u=p$. Solving the energy equation gives
+\[
+ y(u)=\big[(3/2)(u^2/2-E)\big]^{1/3},\qquad q=s\,y(u)^2,\qquad \dot u=s\,y(u).
+\]
+Indeed $|q|^{3/2}=(3/2)(u^2/2-E)$ and $|V'(q)|=\sqrt{|q|}=y(u)$. Our positive dial speed $v_E$ on this branch is $y$. Even at $p=0$ that dial keeps going.
+
+In either case set $T(b)=\int_0^b du/v_E(u)$. This dial reading increases with $b$, since its derivative is $1/v_E(b)>0$. To use it at every time we need the whole number line on its face. Here's the estimate. For a fixed energy we can choose a number $K>0$ so that $v_E(u)\le K(1+|u|)$ everywhere. At positive energy take $K=2+2E$: squaring the desired bound works because $|u|^{3/2}\le(1+|u|)^2$ and $K^2\ge 2E+4/3$. At negative energy take $K=3-3E$ and write $D=K(1+|u|)$. Then $D\ge3$, $D\ge|u|$ and $D^2\ge-E$. Hence $y^3=(3/2)(u^2/2-E)\le3D^2\le D^3$, as required.
+
+Follow the dial from one to two, two to four, four to eight, and keep doubling. Each stretch from $2^j$ to $2^{j+1}$ has length $2^j$. The fastest the dial can run there is $K(1+2^{j+1})\le3K\,2^j$. Distance divided by that upper speed gives at least $1/(3K)$ time on \emph{every} stretch. No finite time buys them all. The same estimate on the negative side gives arbitrarily negative readings. Continuity and strict increase now give an inverse $T^{-1}$ on the entire real line.
+
+Start with $u=b$ at time $a$. At time $t$ read the new coordinate as
+\[
+ u(t)=T^{-1}\big(T(b)+s(t-a)\big).
+\]
+Say it aloud: find the old reading, add the signed elapsed time, find the place on the dial with that reading. At $t=a$ you get $b$ back. Every solution has this reading because $\frac{d}{dt}T(u)=\dot u/v_E(u)=s$. And the inverse really gives a solution: differentiating gives $\dot u=s v_E(u)$. On the positive branch recover $p=s v_E(q)$; since $v_E'=V'/v_E$, this gives $\dot p=V'(q)$. On the negative branch recover $q=s y(p)^2$; differentiating $y^3=(3/2)(p^2/2-E)$ gives $y'=p/(2y^2)$, so $\dot q=2s y y'\dot p=p$. Both give the specified start and both of Newton's rules. Coq checks this inverse-clock construction.
+
+\paragraph{What can the two clocks measure?} Choose two marks $a<b$ on one dial at energy $E$. Their \emph{weight} is the time it takes to cover the interval between them, in whichever direction the ball goes:
+\[
+ T(b)-T(a)=\int_a^b \frac{du}{v_E(u)}.
+\]
+Wait a minute. Both readings change by the same signed minute, so their difference stays put. The map on $u$ preserves order, since it applies the increasing $T$, adds a constant, then applies its increasing inverse. It carries an interval exactly onto the interval between its new endpoints.
+
+Cover any selected dots on this dial by intervals, as many as you can list. Move the whole cover. You still cover the moved dots, and every interval has its old weight. Running the clock back takes any cover on the far side to a cover on the near side at exactly the same cost. Thus the two lists of possible total weights agree. Their greatest lower bound, called the \emph{outer measure}, agrees too. A greatest lower bound makes sense even when no cheapest cover achieves it. This part even works for a selection of dots whose measure in the usual sense isn't defined. Coq checks the cover argument on the single dial.
+
+\paragraph{Back to the sheet of dots.} How does a length of time on a dial buy area on our original sheet? Fix a place $q$ and look along a vertical line of dots with positive energy and one sign of velocity. If you change velocity a little, energy changes at rate $p$. A narrow band of energies of width $dE$ therefore uses velocity width $dE/|p|$. Since $|p|=v_E(q)$, the area element is $dq\,dE/v_E(q)$. There is the time weight of the place dial, multiplied by the energy width.
+
+On a negative-energy branch hold velocity $p$ fixed and look horizontally instead. Now energy changes with place at rate $-V'(q)$, which never vanishes on that side. The place width per unit energy is $1/|V'(q)|=1/v_E(p)$. We get the time weight of the velocity dial times the energy width. In each case we changed one variable while holding the other fixed; the substitution formula gives the stated weights exactly in the integral.
+
+Think of counting inked squares on graph paper. Write one for an inked square, zero for a bare one. You can add by rows or by columns. For a Borel patch on our sheet (a set built from open sets by complements and countable unions), use the same zero-or-one reading, called its \emph{indicator}. Tonelli's theorem lets us integrate a nonnegative measurable reading in either order, even when the total is infinite. Take one energy at a time. The interval weights just proved invariant give the same measure on that dial before and after the step. Integrate over energies and the areas agree. Images of Borel patches are Borel here because both the time map and its inverse are continuous.
+
+Some patches have a defined area even if we alter an arbitrary selection of points inside a set of area zero. This is the \emph{Lebesgue completion}. Put such a patch between Borel patches $L$ and $U$ whose difference $U\setminus L$ has area zero. Move all three sets. Their inclusions remain, and the gap is exactly the moved old gap because the map is one-to-one. That gap is Borel and still has area zero. The moved patch therefore has the same area as the old one. We never subtracted one infinite area from another.
+
+Finally, the four branches are disjoint: right-moving and left-moving at positive energy, right of the summit and left of it at negative energy. A ball stays on its branch. Sort the starting dots into those four groups and add their areas. Coq checks how the physical motion advances the dials. Lean checks the four coordinate changes, the substitutions and the sum of the areas. The result holds for every real elapsed time and every Lebesgue-measurable patch of nonzero-energy starts. Your pencil loop may have changed shape quite dramatically when the balls come back to roll call. It still encloses the same area if it and its interior started on one of those branches. The dots that can reach the summit at rest lie on the zero-area curves we set aside.

@@ -93,11 +93,19 @@ Require Kernel.KnowledgeNarrowingMinimal.
 Require Kernel.PermanentCertification.
 Require Kernel.PermanentCertificationEntropy.
 Require Kernel.PermanentRecordPricing.
+Require Kernel.PreorderShadow.
+Require Kernel.PreorderTuring.
 Require Kernel.PricingOnePremise.
 Require Kernel.PricingPhysicsAudit.
 Require Kernel.PricingPhysicsTarget.
 Require Kernel.QuantitativeNoFI.
+Require Kernel.RecordPoints.
+Require Kernel.Rewind.
+Require Kernel.RewindGeneral.
+Require Kernel.ShadowBridge.
+Require Kernel.ShadowLift.
 Require Kernel.ShadowPricing.
+Require Kernel.ShadowTuring.
 Require Kernel.StructuralUndecidability.
 Require Kernel.UniversalCertificationCost.
 Require Kernel.CasperFFG.
@@ -399,7 +407,7 @@ Print Assumptions Kernel.AxShadow.ax_compression_iff_fibres.
 Print Assumptions Kernel.AxShadow.shadow_merge_escape.
 Print Assumptions Kernel.AxShadow.ax_thresholds_separate.
 Print Assumptions Kernel.AxShadow.ax_threshold_view_separates.
-(* === Kernel.AxThiele : 22 addressable theorems (unaddressable: 0) === *)
+(* === Kernel.AxThiele : 24 addressable theorems (unaddressable: 0) === *)
 Print Assumptions Kernel.AxThiele.flat_obeys_toll.
 Print Assumptions Kernel.AxThiele.ax_flat_run.
 Print Assumptions Kernel.AxThiele.flat_has_no_distinction.
@@ -422,12 +430,15 @@ Print Assumptions Kernel.AxThiele.history_lift_is_thiele.
 Print Assumptions Kernel.AxThiele.shadow_hides_history.
 Print Assumptions Kernel.AxThiele.shadow_hides_history_reachable.
 Print Assumptions Kernel.AxThiele.moving_machine_is_a_shadow.
-(* === Kernel.AxWindow : 10 addressable theorems (unaddressable: 0) === *)
+Print Assumptions Kernel.AxThiele.notebook_projects_every_run.
+Print Assumptions Kernel.AxThiele.notebook_is_thiele.
+(* === Kernel.AxWindow : 11 addressable theorems (unaddressable: 0) === *)
 Print Assumptions Kernel.AxWindow.ax_window_collision_overcharges.
 Print Assumptions Kernel.AxWindow.ax_window_no_exact_price.
 Print Assumptions Kernel.AxWindow.ax_step_price_exact.
 Print Assumptions Kernel.AxWindow.ax_window_sees_record_exact.
 Print Assumptions Kernel.AxWindow.ax_window_exact_iff_no_collision.
+Print Assumptions Kernel.AxWindow.ax_exact_under_observed_raise_decision.
 Print Assumptions Kernel.AxWindow.ax_overcharge_lower.
 Print Assumptions Kernel.AxWindow.ax_overcharge_tight.
 Print Assumptions Kernel.AxWindow.ax_exact_without_position.
@@ -1246,6 +1257,66 @@ Print Assumptions Kernel.PermanentRecordPricing.injective_flip_revokes.
 Print Assumptions Kernel.PermanentRecordPricing.forced_priced_iff_merges.
 Print Assumptions Kernel.PermanentRecordPricing.permanent_record_write_is_forced_priced.
 Print Assumptions Kernel.PermanentRecordPricing.forced_price_without_permanent_record.
+(* === Kernel.PreorderShadow : 51 addressable theorems (unaddressable: 0) === *)
+Print Assumptions Kernel.PreorderShadow.q_run_bases.
+Print Assumptions Kernel.PreorderShadow.q_total_bases.
+Print Assumptions Kernel.PreorderShadow.q_erase_bases.
+Print Assumptions Kernel.PreorderShadow.q_erase_app.
+Print Assumptions Kernel.PreorderShadow.preorder_lift_shadow.
+Print Assumptions Kernel.PreorderShadow.preorder_ledger_is_total.
+Print Assumptions Kernel.PreorderShadow.preorder_base_moves_conservative.
+Print Assumptions Kernel.PreorderShadow.q_step_grows.
+Print Assumptions Kernel.PreorderShadow.q_toll.
+Print Assumptions Kernel.PreorderShadow.q_grows.
+Print Assumptions Kernel.PreorderShadow.preorder_record_never_lowers.
+Print Assumptions Kernel.PreorderShadow.preorder_lift_is_thiele.
+Print Assumptions Kernel.PreorderShadow.preorder_raise_is_established.
+Print Assumptions Kernel.PreorderShadow.preorder_raise_is_paid.
+Print Assumptions Kernel.PreorderShadow.preorder_cost_ge_raises.
+Print Assumptions Kernel.PreorderShadow.q_snoc_cert.
+Print Assumptions Kernel.PreorderShadow.preorder_collision.
+Print Assumptions Kernel.PreorderShadow.q_reach_of.
+Print Assumptions Kernel.PreorderShadow.preorder_record_independent.
+Print Assumptions Kernel.PreorderShadow.preorder_record_not_a_function.
+Print Assumptions Kernel.PreorderShadow.preorder_ledger_independent.
+Print Assumptions Kernel.PreorderShadow.preorder_no_verifier.
+Print Assumptions Kernel.PreorderShadow.preorder_no_verifier_for_the_raise.
+Print Assumptions Kernel.PreorderShadow.preorder_full_state_decides.
+Print Assumptions Kernel.PreorderShadow.preorder_every_window_printed.
+Print Assumptions Kernel.PreorderShadow.ticked_In.
+Print Assumptions Kernel.PreorderShadow.sub_incl.
+Print Assumptions Kernel.PreorderShadow.tick_never_lowers.
+Print Assumptions Kernel.PreorderShadow.tick_In.
+Print Assumptions Kernel.PreorderShadow.tick_length.
+Print Assumptions Kernel.PreorderShadow.cl_priced.
+Print Assumptions Kernel.PreorderShadow.cl_first_tick_raises.
+Print Assumptions Kernel.PreorderShadow.checklist_lift_is_thiele.
+Print Assumptions Kernel.PreorderShadow.checklist_ticks_stay.
+Print Assumptions Kernel.PreorderShadow.checklist_tick_established.
+Print Assumptions Kernel.PreorderShadow.checklist_ticks_are_paid.
+Print Assumptions Kernel.PreorderShadow.checklist_no_verifier_per_tick.
+Print Assumptions Kernel.PreorderShadow.pl_priced.
+Print Assumptions Kernel.PreorderShadow.join_lift_is_thiele.
+Print Assumptions Kernel.PreorderShadow.join_certified_stays_below.
+Print Assumptions Kernel.PreorderShadow.jump_never_lowers.
+Print Assumptions Kernel.PreorderShadow.jump_lift_is_thiele.
+Print Assumptions Kernel.PreorderShadow.jump_lands_on_the_point.
+Print Assumptions Kernel.PreorderShadow.enc_run.
+Print Assumptions Kernel.PreorderShadow.added_rule_lowers_order.
+Print Assumptions Kernel.PreorderShadow.added_free_rule_prints_order.
+Print Assumptions Kernel.PreorderShadow.moved_encoding_lowered_or_printed.
+Print Assumptions Kernel.PreorderShadow.encoded_order_record_not_thiele.
+Print Assumptions Kernel.PreorderShadow.only_simulate_order.
+Print Assumptions Kernel.PreorderShadow.encoded_member_only_simulated.
+Print Assumptions Kernel.PreorderShadow.preorder_lift_survives_added_rules.
+(* === Kernel.PreorderTuring : 7 addressable theorems (unaddressable: 0) === *)
+Print Assumptions Kernel.PreorderTuring.tm_checklist_lift_is_thiele.
+Print Assumptions Kernel.PreorderTuring.tm_checklist_no_verifier_per_tick.
+Print Assumptions Kernel.PreorderTuring.tm_jump_lift_is_thiele.
+Print Assumptions Kernel.PreorderTuring.tm_order_record_lowered.
+Print Assumptions Kernel.PreorderTuring.tm_order_record_printed.
+Print Assumptions Kernel.PreorderTuring.level_after_write.
+Print Assumptions Kernel.PreorderTuring.tm_level_rubbed_or_printed.
 (* === Kernel.PricingOnePremise : 25 addressable theorems (unaddressable: 0) === *)
 Print Assumptions Kernel.PricingOnePremise.po_filter_split.
 Print Assumptions Kernel.PricingOnePremise.po_filter_filter_le.
@@ -1283,12 +1354,154 @@ Print Assumptions Kernel.PricingPhysicsAudit.permanence_heat_floor_uses_landauer
 Print Assumptions Kernel.QuantitativeNoFI.qcs_telescoping.
 Print Assumptions Kernel.QuantitativeNoFI.universal_nfi_quantitative.
 Print Assumptions Kernel.QuantitativeNoFI.universal_nfi_quantitative_witness.
+(* === Kernel.RecordPoints : 49 addressable theorems (unaddressable: 0) === *)
+Print Assumptions Kernel.RecordPoints.sltb_slt.
+Print Assumptions Kernel.RecordPoints.embeds_strict.
+Print Assumptions Kernel.RecordPoints.cube_le_dec.
+Print Assumptions Kernel.RecordPoints.embeds_iff_separating_upsets.
+Print Assumptions Kernel.RecordPoints.thr_length.
+Print Assumptions Kernel.RecordPoints.join_dense_embeds.
+Print Assumptions Kernel.RecordPoints.every_point_a_threshold.
+Print Assumptions Kernel.RecordPoints.threshold_embedding.
+Print Assumptions Kernel.RecordPoints.above_floor_join_dense.
+Print Assumptions Kernel.RecordPoints.weight_le_length.
+Print Assumptions Kernel.RecordPoints.weight_mono.
+Print Assumptions Kernel.RecordPoints.weight_strict.
+Print Assumptions Kernel.RecordPoints.strict_step.
+Print Assumptions Kernel.RecordPoints.strict_latches_bound_chains.
+Print Assumptions Kernel.RecordPoints.best_ge.
+Print Assumptions Kernel.RecordPoints.best_attained.
+Print Assumptions Kernel.RecordPoints.best_mono.
+Print Assumptions Kernel.RecordPoints.rkf_chain.
+Print Assumptions Kernel.RecordPoints.rkf_min.
+Print Assumptions Kernel.RecordPoints.rkf_mono.
+Print Assumptions Kernel.RecordPoints.chain_bound_gives_strict_latches.
+Print Assumptions Kernel.RecordPoints.height_iff_strict_latches.
+Print Assumptions Kernel.RecordPoints.finite_order_has_a_height.
+Print Assumptions Kernel.RecordPoints.embedding_needs_height.
+Print Assumptions Kernel.RecordPoints.latches_exact_when_chain_meets_thresholds.
+Print Assumptions Kernel.RecordPoints.incomparable_pair_needs_two.
+Print Assumptions Kernel.RecordPoints.irrb_spec.
+Print Assumptions Kernel.RecordPoints.filter_length_le.
+Print Assumptions Kernel.RecordPoints.filter_length_strict.
+Print Assumptions Kernel.RecordPoints.below_strict.
+Print Assumptions Kernel.RecordPoints.descend.
+Print Assumptions Kernel.RecordPoints.irreducibles_join_dense.
+Print Assumptions Kernel.RecordPoints.irreducibles_in_every_threshold_family.
+Print Assumptions Kernel.RecordPoints.threshold_families_need_the_irreducibles.
+Print Assumptions Kernel.RecordPoints.raises_bounded_by_latches.
+Print Assumptions Kernel.RecordPoints.raises_bounded_by_height.
+Print Assumptions Kernel.RecordPoints.threshold_views_are_latches.
+Print Assumptions Kernel.RecordPoints.falls_nat.
+Print Assumptions Kernel.RecordPoints.chain_needs_exactly_its_raises.
+Print Assumptions Kernel.RecordPoints.shut_strict.
+Print Assumptions Kernel.RecordPoints.point_needs_two_latches_one_raise.
+Print Assumptions Kernel.RecordPoints.vec_eq_cube.
+Print Assumptions Kernel.RecordPoints.all_vecs_length.
+Print Assumptions Kernel.RecordPoints.all_vecs_In.
+Print Assumptions Kernel.RecordPoints.latches_tell_apart_at_most.
+Print Assumptions Kernel.RecordPoints.preorder_lift_raises_bounded.
+Print Assumptions Kernel.RecordPoints.four_antisym.
+Print Assumptions Kernel.RecordPoints.four_nodup.
+Print Assumptions Kernel.RecordPoints.thresholds_can_need_more_than_latches.
+(* === Kernel.Rewind : 36 addressable theorems (unaddressable: 0) === *)
+Print Assumptions Kernel.Rewind.point_antisym.
+Print Assumptions Kernel.Rewind.brun_app.
+Print Assumptions Kernel.Rewind.visits_end.
+Print Assumptions Kernel.Rewind.visits_after.
+Print Assumptions Kernel.Rewind.visits_before.
+Print Assumptions Kernel.Rewind.rw_do.
+Print Assumptions Kernel.Rewind.rewind_two_continuations.
+Print Assumptions Kernel.Rewind.rewind_all.
+Print Assumptions Kernel.Rewind.rw_stays_reachable.
+Print Assumptions Kernel.Rewind.breach_refl.
+Print Assumptions Kernel.Rewind.rewind_sees_exactly_reachable.
+Print Assumptions Kernel.Rewind.base_equivocates.
+Print Assumptions Kernel.Rewind.base_equivocation_iff.
+Print Assumptions Kernel.Rewind.base_one_shot_many.
+Print Assumptions Kernel.Rewind.restore_is_an_added_rule.
+Print Assumptions Kernel.Rewind.restore_rubs_out.
+Print Assumptions Kernel.Rewind.prun_bases.
+Print Assumptions Kernel.Rewind.pstep_point.
+Print Assumptions Kernel.Rewind.base_moves_keep_point.
+Print Assumptions Kernel.Rewind.shut_stays_shut.
+Print Assumptions Kernel.Rewind.point_lift_is_thiele.
+Print Assumptions Kernel.Rewind.app_eq_split.
+Print Assumptions Kernel.Rewind.no_two_answers.
+Print Assumptions Kernel.Rewind.fired_shut.
+Print Assumptions Kernel.Rewind.at_most_once.
+Print Assumptions Kernel.Rewind.fired_is_paid.
+Print Assumptions Kernel.Rewind.unfired_point_unmoved.
+Print Assumptions Kernel.Rewind.restore_keeps_point.
+Print Assumptions Kernel.Rewind.rewind_gets_base_not_point.
+Print Assumptions Kernel.Rewind.lift_holds_a_choice.
+Print Assumptions Kernel.Rewind.rewind_at_most_once.
+Print Assumptions Kernel.Rewind.rlift_is_thiele.
+Print Assumptions Kernel.Rewind.soft_otm_honest_one.
+Print Assumptions Kernel.Rewind.soft_otm_rewound_both.
+Print Assumptions Kernel.Rewind.handed_length.
+Print Assumptions Kernel.Rewind.otm_one_secret.
+(* === Kernel.RewindGeneral : 12 addressable theorems (unaddressable: 0) === *)
+Print Assumptions Kernel.RewindGeneral.rewind_safe_iff_vacuous.
+Print Assumptions Kernel.RewindGeneral.kept_gate_invariant.
+Print Assumptions Kernel.RewindGeneral.first_decide_wins.
+Print Assumptions Kernel.RewindGeneral.all_readers_agree.
+Print Assumptions Kernel.RewindGeneral.cups_at_most_k.
+Print Assumptions Kernel.RewindGeneral.close_at_shut.
+Print Assumptions Kernel.RewindGeneral.row_shut_is_absorbing.
+Print Assumptions Kernel.RewindGeneral.row_point_stays.
+Print Assumptions Kernel.RewindGeneral.brun_ax_base.
+Print Assumptions Kernel.RewindGeneral.whole_machine_restored_equivocates.
+Print Assumptions Kernel.RewindGeneral.point_lift_restored_whole_equivocates.
+Print Assumptions Kernel.RewindGeneral.free_point_holds_the_choice_but_is_not_thiele.
+(* === Kernel.ShadowBridge : 4 addressable theorems (unaddressable: 0) === *)
+Print Assumptions Kernel.ShadowBridge.iter_shift.
+Print Assumptions Kernel.ShadowBridge.det_brun.
+Print Assumptions Kernel.ShadowBridge.det_lift_and_latch.
+Print Assumptions Kernel.ShadowBridge.own_price_via_nec_f.
+(* === Kernel.ShadowLift : 27 addressable theorems (unaddressable: 0) === *)
+Print Assumptions Kernel.ShadowLift.run_bases.
+Print Assumptions Kernel.ShadowLift.total_bases.
+Print Assumptions Kernel.ShadowLift.erase_bases.
+Print Assumptions Kernel.ShadowLift.erase_app.
+Print Assumptions Kernel.ShadowLift.lift_shadow.
+Print Assumptions Kernel.ShadowLift.lift_ledger_is_total.
+Print Assumptions Kernel.ShadowLift.lift_base_moves_conservative.
+Print Assumptions Kernel.ShadowLift.lift_is_thiele.
+Print Assumptions Kernel.ShadowLift.lift_record_established.
+Print Assumptions Kernel.ShadowLift.lift_raise_is_paid.
+Print Assumptions Kernel.ShadowLift.lift_collision.
+Print Assumptions Kernel.ShadowLift.lreach_of.
+Print Assumptions Kernel.ShadowLift.lift_record_independent.
+Print Assumptions Kernel.ShadowLift.lift_ledger_independent.
+Print Assumptions Kernel.ShadowLift.lift_no_verifier.
+Print Assumptions Kernel.ShadowLift.lift_full_state_decides.
+Print Assumptions Kernel.ShadowLift.lift_every_window_printed.
+Print Assumptions Kernel.ShadowLift.ax_lift_is_thiele.
+Print Assumptions Kernel.ShadowLift.add_rule_old_moves.
+Print Assumptions Kernel.ShadowLift.brun_add_rule.
+Print Assumptions Kernel.ShadowLift.added_rule_lowers.
+Print Assumptions Kernel.ShadowLift.added_free_rule_prints.
+Print Assumptions Kernel.ShadowLift.encoded_record_not_thiele.
+Print Assumptions Kernel.ShadowLift.only_simulate.
+Print Assumptions Kernel.ShadowLift.lift_survives_added_rules.
+Print Assumptions Kernel.ShadowLift.finite_base_cannot_carry_its_price.
+Print Assumptions Kernel.ShadowLift.finite_base_cannot_carry_the_lift_price.
 (* === Kernel.ShadowPricing : 5 addressable theorems (unaddressable: 0) === *)
 Print Assumptions Kernel.ShadowPricing.shadow_floor_overcharges.
 Print Assumptions Kernel.ShadowPricing.shadow_cannot_price_exactly.
 Print Assumptions Kernel.ShadowPricing.step_price_is_exact.
 Print Assumptions Kernel.ShadowPricing.window_showing_reading_prices_exactly.
 Print Assumptions Kernel.ShadowPricing.window_showing_reading_has_no_collision.
+(* === Kernel.ShadowTuring : 8 addressable theorems (unaddressable: 0) === *)
+Print Assumptions Kernel.ShadowTuring.tm_lift_is_thiele.
+Print Assumptions Kernel.ShadowTuring.tm_lift_no_verifier.
+Print Assumptions Kernel.ShadowTuring.tm_add_extends.
+Print Assumptions Kernel.ShadowTuring.tm_add_step_agrees.
+Print Assumptions Kernel.ShadowTuring.tm_added_rule_fires.
+Print Assumptions Kernel.ShadowTuring.tm_record_not_held.
+Print Assumptions Kernel.ShadowTuring.tm_checked_rubbed_out.
+Print Assumptions Kernel.ShadowTuring.tm_checked_printed_unchecked.
 (* === Kernel.StructuralUndecidability : 2 addressable theorems (unaddressable: 0) === *)
 Print Assumptions Kernel.StructuralUndecidability.structural_shortcut_undecidable.
 Print Assumptions Kernel.StructuralUndecidability.admits_shortcut_not_decidable.

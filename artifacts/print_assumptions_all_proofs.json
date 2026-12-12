@@ -1,23 +1,23 @@
 {
   "schema": "thiele-print-assumptions-full-probe-v3",
-  "generated": "2026-10-30T00:55:38.463830+00:00",
+  "generated": "2026-12-08T22:40:54.927805+00:00",
   "coq_version": "8.18.0",
-  "corpus_digest": "8ca20d0f32f01fc6a90e33dd428ab7ecb53a0df3a366d8cac1fa4961597884b7",
-  "probe_digest": "bd26d9ce748532565e6f56bb5e8b2c54b38632a510f490b298463e8d053dd352",
+  "corpus_digest": "45f77b06707e95e8a418686c80273c62bd2ff37ed6077770d2528a66c7bd113b",
+  "probe_digest": "699cee9c4f099e214da048aee7ff03f7cef7b1807bf541a9c071997a2b0b0bfb",
   "probe_file": "coq/AssumptionsProbeAll.v",
   "raw_output_file": "artifacts/print_assumptions_all_proofs.txt",
-  "raw_output_sha256": "91135b8be9c2983482b5b74059f9ffbac1826e46f7e43db0d1ce2e1851305a09",
-  "files_probed": 163,
-  "addressable_theorems_probed": 1783,
-  "blocks_parsed": 1783,
+  "raw_output_sha256": "512e50c8a45b7c7c57de3f7e9e4f202370c5c9db1e803cd6e5fed79cee726fd8",
+  "files_probed": 171,
+  "addressable_theorems_probed": 1980,
+  "blocks_parsed": 1980,
   "alignment_ok": true,
   "stderr_nonempty": true,
   "stderr_excerpt": "\nCoq < \nCoq < \nCoq < \nCoq < \nCoq < \nCoq < \nCoq < \nCoq < \nCoq < \nCoq < \nCoq < \nCoq < \nCoq < \nCoq < \nCoq < \nCoq < \nCoq < \nCoq < \nCoq < \nCoq < \nCoq < \nCoq < \nCoq < \nCoq < \nCoq < \nCoq < \nCoq < \nCoq < \nCoq < \nCoq < \nCoq < \nCoq < \nCoq < \nCoq < \nCoq < \nCoq < \nCoq < \nCoq < \nCoq < \nCoq < \nCoq < \nCoq < \nCoq < \nCoq < \nCoq < \nCoq < \nCoq < \nCoq < \nCoq < \nCoq < \nCoq < \nCoq < \nCoq < \nCoq < \nCoq < \nCoq < \nCoq < \nCoq < \nCoq < \nCoq < \nCoq < \nCoq < \nCoq < \nCoq < \nCoq < \nCoq < \nCoq < \nCoq < \nCoq < \nCoq < \nCoq < \nCoq < \nCoq < \nCoq < \nCoq < \nCoq < \nCoq < \nCoq < \nCoq < \nCoq < \nCoq < \nCoq < \nCoq < \nCoq < \nCoq < \nCoq < \nCoq < \nCoq < \nCoq < \nCoq < \nCoq < \nCoq < \nCoq < \nCoq < \nCoq < \nCoq < \nCoq < \nCoq < \nCoq < \nCoq < \nCoq < \nCoq < \nCoq < \nCoq < \nCoq < \nCoq < \nCoq < \nCoq < \nCoq < \nCoq < \nCoq < \nCoq < \nCoq < \nCoq < \nCoq < \nCoq < \nCoq < \nCoq < \nCoq < \nCoq < \nCoq < \nCoq < \nCoq < \nCoq < \nCoq < \nCoq < \nCoq < \nCoq < \nCoq < \nCoq < \nCoq < \nCoq < \nCoq < \nCoq < \nCoq < \nCoq < \nCoq < \nCoq < \nCoq < \nCoq < \nCoq < \nCoq < \nCoq <",
   "unexpected_lines_in_output": 0,
   "first_unexpected_lines": [],
   "summary": {
-    "theorems_probed": 1783,
-    "closed_under_global_context": 1439,
+    "theorems_probed": 1980,
+    "closed_under_global_context": 1636,
     "depend_on_axioms": 344,
     "user_or_third_party_axiom_findings": 0,
     "excluded_middle_users": 172,
@@ -214,8 +214,8 @@
       "axiom_set": []
     },
     "Kernel": {
-      "theorems": 1199,
-      "closed": 876,
+      "theorems": 1396,
+      "closed": 1073,
       "with_axioms": 323,
       "axiom_set": [
         "ClassicalDedekindReals.sig_forall_dec",
@@ -368,14 +368,14 @@
       "axiom_set": []
     },
     "coq/kernel/foundation/AxThiele.v": {
-      "theorems": 22,
-      "closed": 22,
+      "theorems": 24,
+      "closed": 24,
       "with_axioms": 0,
       "axiom_set": []
     },
     "coq/kernel/foundation/AxWindow.v": {
-      "theorems": 10,
-      "closed": 10,
+      "theorems": 11,
+      "closed": 11,
       "with_axioms": 0,
       "axiom_set": []
     },
@@ -760,6 +760,18 @@
       "with_axioms": 0,
       "axiom_set": []
     },
+    "coq/kernel/nfi/PreorderShadow.v": {
+      "theorems": 51,
+      "closed": 51,
+      "with_axioms": 0,
+      "axiom_set": []
+    },
+    "coq/kernel/nfi/PreorderTuring.v": {
+      "theorems": 7,
+      "closed": 7,
+      "with_axioms": 0,
+      "axiom_set": []
+    },
     "coq/kernel/nfi/PricingOnePremise.v": {
       "theorems": 25,
       "closed": 11,
@@ -788,9 +800,45 @@
       "with_axioms": 0,
       "axiom_set": []
     },
+    "coq/kernel/nfi/RecordPoints.v": {
+      "theorems": 49,
+      "closed": 49,
+      "with_axioms": 0,
+      "axiom_set": []
+    },
+    "coq/kernel/nfi/Rewind.v": {
+      "theorems": 36,
+      "closed": 36,
+      "with_axioms": 0,
+      "axiom_set": []
+    },
+    "coq/kernel/nfi/RewindGeneral.v": {
+      "theorems": 12,
+      "closed": 12,
+      "with_axioms": 0,
+      "axiom_set": []
+    },
+    "coq/kernel/nfi/ShadowBridge.v": {
+      "theorems": 4,
+      "closed": 4,
+      "with_axioms": 0,
+      "axiom_set": []
+    },
+    "coq/kernel/nfi/ShadowLift.v": {
+      "theorems": 27,
+      "closed": 27,
+      "with_axioms": 0,
+      "axiom_set": []
+    },
     "coq/kernel/nfi/ShadowPricing.v": {
       "theorems": 5,
       "closed": 5,
+      "with_axioms": 0,
+      "axiom_set": []
+    },
+    "coq/kernel/nfi/ShadowTuring.v": {
+      "theorems": 8,
+      "closed": 8,
       "with_axioms": 0,
       "axiom_set": []
     },

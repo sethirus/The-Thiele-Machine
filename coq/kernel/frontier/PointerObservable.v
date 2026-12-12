@@ -298,7 +298,9 @@ Qed.
     reaches, and every record the discipline prices is copied and relied
     on by parties who didn't produce it. The class, its reachable states,
     its certification event and its priced records are inputs; nothing
-    about them is proved. *)
+    about them is proved. A member is one object and edition with its
+    designated readers, so the events compared are those about that
+    object and edition that pass for those readers. *)
 Definition pointer_thesis_schema
   (C : RelianceEcosystem -> Prop)
   (reach : forall eco, C eco -> re_state eco -> Prop)

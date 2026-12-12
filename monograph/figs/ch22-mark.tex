@@ -1,0 +1,25 @@
+\begin{thfigure}{What a mark buys three pennies. Lift the penny off 4 with nothing on 3, and the two that are left carry the wall from 7 to 9. Lift the one off 6 and they carry it to 11. Both red lifts buy two more squares on this walk.}
+\begin{tikzpicture}[x=1cm,y=1cm]
+  \renewcommand{\thcw}{0.58}\renewcommand{\thch}{0.46}\renewcommand{\thpr}{0.155}
+  \foreach \k in {0,...,11}{\node[th small,inner sep=0pt] at ({(\k+0.5)*\thcw},0.0) {\k};}
+  % where three pennies stop with no marks
+  \draw[th faint,dash pattern=on 2.2pt off 1.8pt] (4.64,-0.2) -- (4.64,-6.5);
+  \node[th small,text=th-ink,anchor=north] at (4.64,-6.5) {the wall with no marks};
+  % \l is the square a penny was lifted from on that move, or nothing; \g sets the three lots apart
+  \foreach \b/\l/\m/\g [count=\i] in {
+      {4,6,7}/{}/{at the wall}/0,
+      {6,7}/4/{}/1, {6,7,8}/{}/{8 on}/1, {6,8}/{}/{7 off, beside 6}/1, {6,8,9}/{}/{9 on}/1,
+      {8,9}/6/{}/2, {8,9,10}/{}/{10 on}/2, {8,10}/{}/{9 off, beside 8}/2, {8,10,11}/{}/{11 on}/2}{%
+    \thstrip{-0.64*\i-0.24*\g-0.1}{11}
+    \foreach \k in \b {\thpenny{-0.64*\i-0.24*\g-0.1}{\k}}
+    \foreach \k in \l {\thlifted{-0.64*\i-0.24*\g-0.1}{\k}}
+    \node[th small,anchor=west] at (7.15,{-0.64*\i-0.24*\g+0.13}) {\m};}
+  % the two lifts, and what each has bought by the end of its lot
+  \node[th redlabel,anchor=west] at (7.15,-1.39) {lift 4, nothing on 3: one mark};
+  \node[th redlabel,anchor=west] at (7.15,-4.19) {lift 6, nothing on 5: one more};
+  \thtally{11.9}{-1.39}
+  \thtally{11.9}{-4.19}\thtally{12.05}{-4.19}
+  \node[th redlabel,anchor=west] at (8.1,-3.31) {two squares past the wall};
+  \node[th redlabel,anchor=west] at (8.1,-6.11) {and two more};
+\end{tikzpicture}
+\end{thfigure}

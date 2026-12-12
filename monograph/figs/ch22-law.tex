@@ -1,0 +1,26 @@
+\begin{thfigure}{Pick the middle rail for three pennies. Follow the dashed guide from the free limit to square 7. Each red stroke pays for one hop: one mark gets you to 9, two to 11. Try the top and bottom rails to see what changes with two and four pennies.}
+\begin{tikzpicture}[x=1cm,y=1cm]
+  \renewcommand{\thcw}{0.45}\renewcommand{\thch}{0.46}\renewcommand{\thpr}{0.14}
+  \thstripon{0}{27}\thnums{0}{27}
+  % one rail for each number of pennies: free as far as its wall, then a hop for every mark
+  % #1 height, #2 the wall square, #3 squares a mark buys, #4 how many hops, #5 the name
+  \newcommand{\rail}[5]{%
+    \draw[th faint,dash pattern=on 2.2pt off 1.8pt] ({(#2+0.5)*\thcw},{#1-0.2}) -- ({(#2+0.5)*\thcw},0.5);
+    \thline{(\thcw,{#1}) -- ({(#2+0.5)*\thcw},{#1})}
+    \fill[th-paper] ({(#2+0.5)*\thcw-0.06},{#1-0.22}) rectangle ({(#2+0.5)*\thcw+0.06},{#1+0.22});
+    \fill[th hatch] ({(#2+0.5)*\thcw-0.06},{#1-0.22}) rectangle ({(#2+0.5)*\thcw+0.06},{#1+0.22});
+    \draw[th pen,line width=0.5pt] ({(#2+0.5)*\thcw-0.06},{#1-0.22}) rectangle ({(#2+0.5)*\thcw+0.06},{#1+0.22});
+    \node[th caps,anchor=south west,inner sep=1pt] at (0,{#1+0.1}) {#5};
+    \foreach \h in {1,...,#4}{%
+      \draw[th red,line width=0.7pt] ({(#2+0.5+(\h-1)*#3)*\thcw+0.06},{#1}) .. controls ({(#2+0.5+(\h-0.75)*#3)*\thcw},{#1+0.3}) and ({(#2+0.5+(\h-0.25)*#3)*\thcw},{#1+0.3}) .. ({(#2+0.5+\h*#3)*\thcw},{#1});
+      \draw[th-red,line width=1pt,line cap=round] ({(#2+0.5+(\h-0.5)*#3)*\thcw+0.02},{#1+0.3}) -- ({(#2+0.5+(\h-0.5)*#3)*\thcw-0.02},{#1+0.52});}}
+  \rail{1.25}{15}{4}{3}{four pennies}
+  \foreach \k in {19,23,27}{\node[th small,text=th-red,inner sep=0pt] at ({(\k+0.5)*\thcw},1.03) {\k};}
+  \node[th redlabel,anchor=west] at (7.5,2.05) {four squares a mark};
+  \rail{2.75}{7}{2}{10}{three pennies}
+  \foreach \k in {9,11,...,27}{\node[th small,text=th-red,inner sep=0pt] at ({(\k+0.5)*\thcw},2.53) {\k};}
+  \node[th redlabel,anchor=west] at (3.9,3.55) {two squares a mark};
+  \rail{4.25}{3}{1}{24}{two pennies}
+  \node[th redlabel,anchor=west] at (2.1,5.05) {a mark for every square};
+\end{tikzpicture}
+\end{thfigure}

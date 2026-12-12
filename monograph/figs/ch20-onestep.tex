@@ -1,0 +1,41 @@
+\begin{thfigure}{Follow the red dot. Which change moves the curve under the bead? Which one moves the bead along the same curve?}
+\begin{tikzpicture}[x=1cm,y=1cm]
+  % a trap with its bottom at #1, drawn as an engraver would: the line, then fading lines under it
+  \def\trapline#1{plot[domain=-1.25:1.25,samples=41,smooth] (\x,{0.55*(\x-#1)*(\x-#1)})}
+  \def\drawtrap#1{%
+    \begin{scope}
+      \clip (-1.25,-0.6) rectangle (1.25,1.5);
+      \foreach \k/\w/\o in {1/0.42/0.85,2/0.36/0.7,3/0.3/0.55,4/0.25/0.42,5/0.2/0.3,6/0.16/0.2}{\draw[draw=th-ink,line width=\w pt,opacity=\o,shift={(0,-0.07*\k)}] \trapline{#1};}
+      \thline{\trapline{#1}}
+    \end{scope}}
+  \def\bead#1#2{\fill[th-paper] (#1,#2) circle (0.13); \fill[th hatch] (#1,#2) circle (0.13); \draw[th red,line width=0.9pt] (#1,#2) circle (0.13);}
+  % ---- old trap, bead where it was
+  \begin{scope}[shift={(-4.2,0)}]
+    \drawtrap{0.45}
+    \bead{0.25}{0.155}
+    \node[th small,align=center] at (0,-0.95) {Old trap\\bead where it was};
+  \end{scope}
+  % ---- changed trap, bead in the same place
+  \begin{scope}[shift={(0,0)}]
+    \begin{scope}\clip (-1.25,-0.6) rectangle (1.25,1.5);
+      \draw[th faint,dash pattern=on 1.5pt off 1.5pt] \trapline{0.45};\end{scope}
+    \drawtrap{-0.45}
+    \draw[th faint,dash pattern=on 1pt off 1.5pt] (0.25,0.155) circle (0.13);
+    \bead{0.25}{0.434}
+    \node[th small,align=center] at (0,-0.95) {Changed trap\\bead in the same place};
+  \end{scope}
+  % ---- same changed trap, bead moved
+  \begin{scope}[shift={(4.2,0)}]
+    \drawtrap{-0.45}
+    \draw[th faint,dash pattern=on 1pt off 1.5pt] (0.25,0.434) circle (0.13);
+    \bead{-0.3}{0.144}
+    \node[th small,align=center] at (0,-0.95) {Same changed trap\\bead moved};
+  \end{scope}
+  % the two accounts between them
+  \thline[th pen,th tip]{(-2.75,0.75) -- (-1.45,0.75)}
+  \node[th label,anchor=south] at (-2.1,0.85) {work in};
+  \thline[th pen,th tip]{(1.45,0.75) -- (2.75,0.75)}
+  \node[th label,anchor=south] at (2.1,0.85) {heat out};
+  \node[th label] at (0,-1.95) {Work in minus heat out is the change in stored energy.};
+\end{tikzpicture}
+\end{thfigure}

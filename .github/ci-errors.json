@@ -1,0 +1,34 @@
+{
+  "problemMatcher": [
+    {
+      "owner": "lake-build",
+      "severity": "error",
+      "pattern": [
+        {
+          "regexp": "^error: (.+)$",
+          "message": 1
+        }
+      ]
+    },
+    {
+      "owner": "pytest-failure",
+      "severity": "error",
+      "pattern": [
+        {
+          "regexp": "^(FAILED tests/.*)$",
+          "message": 1
+        }
+      ]
+    },
+    {
+      "owner": "proof-audit",
+      "severity": "error",
+      "pattern": [
+        {
+          "regexp": "^(?:- |\\[assumption-consistency\\] FAIL: )(.*(?:\\.v:L\\d+|receipt).*)$",
+          "message": 1
+        }
+      ]
+    }
+  ]
+}

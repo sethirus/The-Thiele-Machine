@@ -1,0 +1,9 @@
+\begin{thfigure}{Pluck the solid length up to the dot. Keep the same pull all three times.}
+\begin{tikzpicture}[x=1cm,y=1cm]
+\foreach \y/\end/\name in {2/9/whole string,1/4.5/one half,0/6/two thirds}{
+    \draw[th faint,dashed] (0,\y)--(9,\y);
+    \draw[th pen,line width=1.4pt] (0,\y)--(\end,\y);
+    \fill[th-ink] (\end,\y) circle (2pt);
+    \node[th small,anchor=east] at (-.18,\y) {\name};}
+\end{tikzpicture}
+\end{thfigure}

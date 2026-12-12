@@ -1,0 +1,69 @@
+\subsection{Which pennies tell you the whole word?}
+
+Here's a table you can actually make from a blank strip with two rows. Hold 1, put 2 in the other row, then take 1 off. The input lets you do that last move whenever you like. Use the empty row to hold 3 beside 2. Call the row holding 2 yours and the row holding 3 mine. Now use the input twice, once to flip bit 1 into your row and once to flip it into mine. You've got 1 mixed with 2. I've got 1 mixed with 3. We haven't spent a mark.
+
+Put a penny above column 2 to stand for your row, and one above column 3 for mine. I'll add up a secret selection of our rows and show you only the penny columns. Can you work out what I've covered in column 1?
+\begin{center}
+\begin{tabular}{@{}lccc@{}}
+Rows I picked & Box 1 & Box 2 (yours) & Box 3 (mine)\\
+\hline
+Neither & 0 & 0 & 0\\
+Yours & 1 & 1 & 0\\
+Mine & 1 & 0 & 1\\
+Both & 0 & 1 & 1
+\end{tabular}
+\end{center}
+Suppose you see two ones under the pennies. Only your row could have put the one under 2. Only mine could have put the one under 3. So I picked both. Your 1 and my 1 canceled: you can tell me there's a zero under my thumb. Try to make 1 alone. You'd need both penny columns off, which says I picked neither row. That makes box 1 zero too. Both rows touch 1 and neither selection nor addition will give us a whole 1. On this table a penny names a row even when that row holds a mixture.
+
+Here's the general rule for the table. Write $P$ for the set of squares where we've put pennies. In each penny column exactly one row has a one; at every other penny that row has zero. Call the row named by $p$ the word $r_p$. There may be any number of bits outside the penny columns. Choose any rows, including none, and add them bit by bit: an odd number of ones gives one, an even number gives zero. The list of possible sums is the span $V$. Take any word $v$ on that list. At penny $p$ you can read straight off whether $r_p$ was used. Its bit $v_p$ is one if the row was used and zero otherwise. Here's the whole reconstruction in one line:
+\[
+                         v=\sum_{p\in P} v_p\,r_p .
+\]
+At each penny keep its row if you read a one. Add the kept rows. If you saw no ones the result is blank. Looking at just these columns is the \emph{projection} to $P$. Once the table is given, it never confuses two different obtainable words: each selection of penny bits tells us exactly which rows to add back. That's what \emph{injective} means here. Each penny can be switched on independently by choosing its row; the number of independent rows, or rank, is the number of pennies. If some whole answer had its only one away from the pennies, you'd see zeros at every penny and reconstruct blank. So every whole answer lies at a penny. Try the converse on our table. There's a penny at 2. To get only 2 you'd have to choose your row alone, which also brings bit 1. Naming a row and holding its answer whole are different jobs.
+
+Suppose we clear column 2 in that table. Your word now has 1 alone. Mine still has 1 mixed with 3. Move the penny that named your row from 2 to 1. Right now column 1 can't tell us who was picked: both rows have it. Fix that by adding your word to mine. I get 3 alone. Check what the two rows can make before and after that addition. Each list is blank, 1, 3, and 1 mixed with 3. Now each penny column names just one row again.
+
+A touched column with no penny above it, like the old column 1, is called a \emph{ghost}. The general trade works the same way. Suppose the penny on $k$ names a mixed row, and one of its extra bits is at a ghost $b$. Clear $k$. Keep the cleared row as the \emph{pivot} $w$: we'll use its one at $b$ to clear that column in the other rows. Move its penny from $k$ to $b$. In each other row look at $b$. If it's zero, leave the row alone. If it's one, add $w$ once. Either way the new row has zero at $b$ and keeps its original penny bit, because $w$ has zeros at every old penny column. Its formula is $r_p+(r_p)_b w$. Now only the renamed pivot has a one at $b$. To check that we still make the whole cleared list, undo the additions with the same pivot. It is still there, and adding it twice cancels it.
+
+That trade settles a question about what words the table describes. Could our next move flip bit 2 from the position we drew? Its gate needs a whole 1. We just tried to make one and couldn't. Crossing out a column on paper is something we can always do. For the next proof we have a move the machine really can make, with its predecessor ready. We have to build a legal history for the corresponding penny positions.
+
+\paragraph{Reaching the table.}
+Take the pennies off and clear the page. We want to reconstruct a register play using just three instructions on a penny table. In all three, working at box $k$ needs the whole answer $k-1$, except that box 1 has the input for a neighbor.
+\begin{itemize}
+\item Put a penny on a box that occurs in no row yet, using a spare row. Give that row the single bit at the new penny.
+\item Remove a whole penny. Its row held only its own bit, so the box is now absent everywhere.
+\item Pick a fresh box and a nonempty selection of rows. Switch its bit on in each of those rows; this is a \emph{join}. Keep the row supplying the predecessor out of the selection, so it can still authorize the next flip. The fresh box now occurs in the selected rows but has no penny of its own. It's a ghost, and its \emph{support} is the set of row names you picked.
+\end{itemize}
+Consider our two-row history. Omit the join of 1 to both rows at the end and you get two ordinary pennies sitting on 2 and 3. The same trick works with joins in the middle of a history. Once a ghost bit is in a row none of the three instructions can remove it. A join works only at a fresh box, and a row carrying a ghost can't be removed as a whole penny. If you skip its join when you replay the history, the pennies still arrive and leave at the same places. Each later move that needed a particular whole predecessor still has one. A box that was absent is still absent, and every later join still has the rows it selected. Skip all the joins and you have a legal strip play reaching exactly those pennies, in the same room. Now we have to earn the history we're allowed to replay.
+
+Work one register query at a time. From blank, the empty history does the job. Suppose we've made a table for the list before a query at $k$, and want a table for the list after it. Clear column $k$ on both lists on paper. You get the same list: the query only toggled that bit in its destination, so all the generating words agree after clearing. The required predecessor, if there is one, is still whole. First we'll build a history for that common cleared list. If $k$ was absent there's nothing to change. If it was a ghost, omit its join in the old history. If it was a whole penny, use the open gate to remove it. The awkward case is the penny whose own row still has another bit in it. You can't just lift that penny. Here's an actual one you can try lifting.
+
+Give yourself five rows. Get ordinary pennies on 1, 2, 4 and 6. One way is to place 1, 2, 3 and 4, lift 3 beside 2, place 5 and 6, then lift 5 beside 4. The busiest moment uses all five rows. Now join bit 3 to rows 1 and 4, using whole 2 as the guard. Place 7 beside 6. Finally join bit 8 to rows 1 and 2, using 7 as the guard. The input lets the register machine flip bit 1 out of row 1. On the table, though, row 1 is carrying 3 and 8 along with its own name. The simple remove instruction won't take it.
+
+Go back to the moment before the first join. Play only the later penny move for now: put on 7. The joins haven't happened this time, so 1 is whole. Remove 1, then undo the temporary placement of 7 beside 6. You're back with the old pennies apart from 1. Put a penny on 3, using 2. It fits in the place you freed. Play the later move again, putting 7 beside 6. What shall we do with that final join at 8?
+\begin{center}
+\begin{tabular}{@{}lll@{}}
+Old penny & Word with bit 1 cleared & New penny and word\\
+\hline
+1 & 3 and 8 & 3: holds 3 and 8\\
+2 & 2 and 8 & 2: holds 2 and 8\\
+4 & 3 and 4 & 4: holds 4 and 8\\
+6 & 6 & 6: holds 6\\
+7 & 7 & 7: holds 7
+\end{tabular}
+\end{center}
+Read the row for 4 across. It had bit 3, so when the pivot takes the name 3 we add its word, 3 mixed with 8, to that row. Its 3 cancels and an 8 appears. That's why the new join at 8 goes to rows 3, 2 \emph{and} 4. Its guard 7 is still whole. You can reverse the row addition on paper to get back the middle column. You can run the instructions from blank to get the right column without wiping anything. These are the two jobs the proof needs to do.
+
+Here's the general replay. On the original history, put a bookmark just before its first join that put a ghost in row $k$. Call the ghost $b$ and the set of rows that took it $A$, including $k$. At the bookmark $k$ is still whole. After the join, none of the rows in $A$ can be removed; they all carry $b$. In particular there can be no later placement or removal at $k$, and no later move can use $k$ as its whole predecessor.
+
+Start at the bookmark and do only the later placements and removals, skipping the bookmarked join and all later joins. You arrive at the original final penny positions with only the ghosts from before the bookmark. Penny $k$ is whole now. Its gate is open: the actual query was legal on the final board, and omitting joins cannot spoil its whole predecessor. Remove $k$. Run those later placements and removals backward. Each still has its guard because none used $k$ as a guard, and none touched $k$ itself. Leaving one fewer penny on the strip can't exhaust the room. At the bookmark's positions, with $k$ gone, place $b$. Its gate was open at the bookmarked join, and its predecessor wasn't $k$: the join kept its guard out of $A$. If $b=1$, the input opens the gate. The slot freed by $k$ pays for the new penny.
+
+At this point the pivot row holds $b$ alone. Before the original join, $k$ had only its own bit. Immediately after it, row $k$ had just $k$ and $b$. So clearing $k$ and using that row as pivot would have left whole $b$ and cleared the newly acquired $b$ from every other member of $A$. That's precisely the table we now have at the bookmark. Replay the later instructions once more, this time including their joins. We want the new table after each instruction to be exactly the old one with the pivot trade performed.
+
+A whole guard or a whole penny to be lifted carried no $b$, so its row survives the trade unchanged. Fresh boxes stay absent until used, and trading one penny for one penny keeps the room count. A later join at $c$ originally chose some set $B$ of rows. If $k$ wasn't chosen, the pivot word doesn't acquire $c$ and the same rows in $B$ take it as before. If $k$ was chosen, the pivot takes $c$ under its new name $b$. Now consider any other row. If it was in $B$, the old join flipped $c$ there. If it was in $A$, the trade adds the pivot to it, which flips $c$ there too. Two flips cancel. So besides $b$ select the names on exactly one of the two lists $A$ and $B$. In the example the lists were $\{1,4\}$ and $\{1,2\}$. The common 1 drops out; the solitary 4 and 2 stay; the renamed pivot 3 goes in. This recovers the three recipients we got by hand. In general the new join still leaves its guard out: the old guard was whole, outside $A$ and $B$, and couldn't have been the ghost $b$. Each replayed move therefore implements the trade, with the correct words at every step. At the end we have our common cleared list.
+
+One job remains. How do we put back exactly the $k$ bits that belong on the board \emph{after} the query? If that board can make the single bit $k$ by itself, we can choose any cleared word and switch $k$ on or off independently. To see it, start from a word that cleared to the one you want and add the whole $k$ if you want the other setting. Place a penny on $k$. There's room: the cleared list needs one independent row fewer than that final board, which by assumption fits. The query's predecessor still opens the gate.
+
+If the final board can't make $k$ whole, each cleared word has exactly one possible original on the final list. There is at least one because we cleared that very list. There can't be two: adding two that differ only at $k$ would give the whole $k$. Read the unique originals of our named rows. Join $k$ to just those whose originals have it on. If none do, leave the table alone. The gate row, when needed, already has the right single predecessor bit on the final list and hence has no $k$ to restore. Every sum of the restored rows lies on the final list, and every final word is obtained: rebuild its cleared word at the pennies and take the same sum of unique originals. The result projects to the right word and there's only one choice above it.
+
+This finishes the construction for one query and hence for any finite play from blank without a wipe. Adding one whole row into another never changes the list of obtainable words. A guarded bit flip is the query we just handled. We end with one legally reachable penny per independent row, and the pennies cover \emph{all} the whole answers present at that moment together. The empty table covers the case of no registers; one register needs no exception either. You may have noticed we put 7 down twice in the replay. We've kept the room limit and paid no marks. We certainly haven't kept the clock.

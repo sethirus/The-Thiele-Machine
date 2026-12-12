@@ -1,0 +1,35 @@
+\begin{thfigure}{Read the top row first. Both trials finish at yes. On the bottom left the outsides match too. On the bottom right the two different outside finishes tell the trials apart.}
+\begin{tikzpicture}[x=0.82cm,y=0.82cm]
+  \newcommand{\world}[3]{% x-shift, title, keeps-road (k/g)
+    \begin{scope}[shift={(#1,0)}]
+      \node[th caps] at (2.0,3.05) {#2};
+      \node[th small] at (0,2.45) {before}; \node[th small] at (4.0,2.45) {after};
+      % the point: open and already shut both go to shut
+      \draw[th pen,dash pattern=on 2pt off 1.6pt] (0,1.75) circle (0.34); \thring[th ghost]{0.02}{1.73}{0.37}
+      \thshut{0}{0.55}{0.34}
+      \thshut{4.0}{1.15}{0.34}
+      \thline[th pen,th tip]{(0.38,1.68) .. controls (1.6,1.62) and (2.6,1.4) .. (3.6,1.25)}
+      \thline[th pen,th tip]{(0.38,0.62) .. controls (1.6,0.7) and (2.6,0.9) .. (3.6,1.05)}
+      % the outside, drawn as ground: a strip of hatched earth under the point
+      \fill[th lighthatch,opacity=0.7] (-0.7,-2.3) rectangle (4.7,-0.5);
+      \thline[th faint]{(-0.7,-0.5) -- (4.7,-0.5)}
+      \fill[th-paper] (0,-1.4) circle (0.2); \thdot{0}{-1.4}{0.2}
+      \ifx#3k
+        \fill[th-paper] (4.0,-0.85) circle (0.2); \thdot{4.0}{-0.85}{0.2}
+        \fill[th-paper] (4.0,-1.95) circle (0.2); \thdot{4.0}{-1.95}{0.2}
+        \thline[th red,th tip]{(0.22,-1.3) .. controls (1.5,-1.0) and (2.6,-0.85) .. (3.76,-0.86)}
+        \thline[th pen,th tip]{(0.22,-1.5) .. controls (1.5,-1.8) and (2.6,-1.95) .. (3.76,-1.94)}
+        \node[th redlabel,anchor=north] at (2,-2.35) {two different finishes};
+      \else
+        \fill[th-paper] (4.0,-1.4) circle (0.2); \thdot{4.0}{-1.4}{0.2}
+        \thline[th pen,th tip]{(0.22,-1.3) .. controls (1.5,-1.05) and (2.6,-1.05) .. (3.76,-1.34)}
+        \thline[th pen,th tip]{(0.22,-1.5) .. controls (1.5,-1.75) and (2.6,-1.75) .. (3.76,-1.46)}
+        \node[th small,text=th-faint,anchor=north] at (2,-2.35) {the same both times};
+      \fi
+    \end{scope}}
+  \world{0}{a road can just vanish}{g}
+  \world{7.6}{nothing is ever lost}{k}
+  \node[th caps,rotate=90] at (-1.3,1.15) {the point};
+  \node[th caps,rotate=90] at (-1.3,-1.4) {outside};
+\end{tikzpicture}
+\end{thfigure}

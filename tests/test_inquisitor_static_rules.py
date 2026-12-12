@@ -133,3 +133,38 @@ def test_kernel_file_importing_an_unknown_namespace_is_a_tier1_finding(tmp_path:
         "(* SCOPE NOTE: cross-tier import for a pinned external library. *)\n"
         "From Mystery Require Import Foo.\n",
     ) == []
+
+
+def test_implication_requires_an_unconditional_premise(tmp_path: Path) -> None:
+    audit = _inquisitor_module()
+    source = tmp_path / "Bounds.v"
+    source.write_text(r"""Definition budget b P Q := if b then P else Q.
+Definition both P Q := P /\ Q.
+Lemma conditional : budget b P Q -> P.
+Lemma nested : P -> (Q -> P) /\ Q.
+Lemma projected : both P Q -> P.
+Lemma repeated : (P <-> Q) -> (P <-> Q).
+Definition choice P Q R := P \/ Q /\ R.
+Lemma disjunct : choice P Q R -> R.
+""")
+    assert [f.line for f in audit.scan_tautological_implication(source)] == [5, 6]
+
+
+def test_length_witness_must_be_the_bound_variable(tmp_path: Path) -> None:
+    audit = _inquisitor_module()
+    source = tmp_path / "Rows.v"
+    source.write_text(r"""Lemma size l : exists n, length l = n.
+Proof. exists (length l). reflexivity.
+Qed.
+Lemma row t q : exists x, length x = t /\ ends x = q.
+Proof. exists (make_row t q). split; auto.
+Qed.
+""")
+    assert [f.line for f in audit.scan_trivial_existentials(source)] == [1]
+
+
+def test_board_invariant_is_independent_of_physics(tmp_path: Path) -> None:
+    audit = _inquisitor_module()
+    source = tmp_path / "Reading.v"
+    source.write_text("Lemma board : valid invariant.\nLemma physical : valid entropy.\n")
+    assert [f.line for f in audit.scan_physics_analogy_contract(source)] == [2]

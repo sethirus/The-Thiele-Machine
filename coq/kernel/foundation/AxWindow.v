@@ -181,6 +181,25 @@ Proof.
       exfalso. apply H. apply Hkey. exact E.
 Qed.
 
+(** A decision about existence at each pair of views suffices even when
+    the state and instruction types have no enumeration. *)
+Definition ax_observed_raise (a b : O) :=
+  exists s i, obs s = a /\ obs (step s i) = b /\ ax_exits (X:=X) s i.
+
+Theorem ax_exact_under_observed_raise_decision
+    (dec : forall a b, {ax_observed_raise a b} + {~ ax_observed_raise a b}) :
+  ~ ax_window_collision ->
+  exists price, ax_meets_floor (ax_shadow_cost price) /\
+                ax_never_overcharges (ax_shadow_cost price).
+Proof.
+  intro Hnc. exists (fun a b => if dec a b then 1 else 0). split.
+  - intros s i H. unfold ax_shadow_cost. destruct (dec _ _) as [_|N]; [lia|].
+    exfalso. apply N. exists s,i. auto.
+  - intros s i H. unfold ax_shadow_cost. destruct (dec _ _) as [Y|_]; [|reflexivity].
+    destruct Y as (t & j & Hpre & Hpost & E). exfalso. apply Hnc.
+    exists t,j,s,i. auto.
+Qed.
+
 (** ** The least overcharge *)
 
 (** A step is shadowed when some step that does leave the down-set looks
@@ -363,3 +382,5 @@ Print Assumptions ax_overcharge_tight.
 Print Assumptions ax_exact_without_position.
 Print Assumptions ax_threshold_window_blind.
 Print Assumptions two_point_shadow_cannot_price_exactly.
+
+Print Assumptions ax_exact_under_observed_raise_decision.

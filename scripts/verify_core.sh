@@ -31,10 +31,14 @@ EXPECTED_CLOSED_NAPKIN=9
 EXPECTED_CLOSED_AXTHIELE=16
 fail() { echo "VERIFY: FAIL — $1" >&2; exit 1; }
 
+scratch="$(mktemp -d)"
+trap 'rm -rf "$scratch"' EXIT
+mkdir "$scratch/minimal"
+cp minimal/MuCore.v minimal/Napkin.v "$scratch/minimal/"
+
 echo "== [1/4] minimal Coq core (minimal/MuCore.v) =="
 if command -v coqc >/dev/null 2>&1; then
-    rm -f minimal/MuCore.vo minimal/MuCore.vok minimal/MuCore.vos minimal/MuCore.glob minimal/.MuCore.aux
-    out="$(coqc minimal/MuCore.v 2>&1)" || { echo "$out"; fail "MuCore.v did not compile"; }
+    out="$(cd "$scratch" && coqc minimal/MuCore.v 2>&1)" || { echo "$out"; fail "MuCore.v did not compile"; }
     closed="$(printf '%s\n' "$out" | grep -c 'Closed under the global context' || true)"
     if printf '%s\n' "$out" | grep -q 'Axioms:'; then
         printf '%s\n' "$out"
@@ -44,8 +48,7 @@ if command -v coqc >/dev/null 2>&1; then
     echo "  compiled clean; $closed/$EXPECTED_CLOSED_MUCORE theorems closed under the global context (zero axioms)"
 
     echo "== [2/4] the napkin itself (minimal/Napkin.v) =="
-    rm -f minimal/Napkin.vo minimal/Napkin.vok minimal/Napkin.vos minimal/Napkin.glob minimal/.Napkin.aux
-    out="$(coqc minimal/Napkin.v 2>&1)" || { echo "$out"; fail "Napkin.v did not compile"; }
+    out="$(cd "$scratch" && coqc minimal/Napkin.v 2>&1)" || { echo "$out"; fail "Napkin.v did not compile"; }
     closed="$(printf '%s\n' "$out" | grep -c 'Closed under the global context' || true)"
     if printf '%s\n' "$out" | grep -q 'Axioms:'; then
         printf '%s\n' "$out"
@@ -61,8 +64,6 @@ echo "== [3/4] clean-room measurement (minimal/nofi_demo.py) =="
 python3 minimal/nofi_demo.py
 
 echo "== [4/4] the definition (coq/kernel/foundation/AxThiele.v) =="
-scratch="$(mktemp -d)"
-trap 'rm -rf "$scratch"' EXIT
 mkdir -p "$scratch/kernel/nfi" "$scratch/kernel/foundation"
 for f in nfi/UniversalCertificationCost nfi/CommitmentVsErasure nfi/PermanentCertification \
          foundation/AxCore foundation/AxMerge foundation/AxThiele; do

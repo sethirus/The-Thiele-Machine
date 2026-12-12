@@ -1,0 +1,24 @@
+\begin{thfigure}{The pennies at the wall sit at the halvings: each gap is half the length of the previous gap. Two pennies stop at 3, three at 7, four at 15.}
+\begin{tikzpicture}[x=1cm,y=1cm]
+  \renewcommand{\thcw}{0.78}\renewcommand{\thch}{0.6}\renewcommand{\thpr}{0.2}
+  % a jump from square #2 to square #3 over the strip at height #1, #4 squares long, with what to write over it
+  \newcommand{\jump}[5]{%
+    \thline[th red,line width=0.8pt,th tip]{({(#2+0.5)*\thcw},{#1+0.7}) .. controls ({(#2+0.5)*\thcw+0.2*#4*\thcw},{#1+0.95+0.14*#4}) and ({(#3+0.5)*\thcw-0.2*#4*\thcw},{#1+0.95+0.14*#4}) .. ({(#3+0.5)*\thcw-0.04},{#1+0.72})}
+    \node[th redlabel,anchor=south,inner sep=1pt] at ({(#2+#3+1)*0.5*\thcw},{#1+0.9+0.105*#4}) {#5};}
+  % two pennies and three, side by side
+  \begin{scope}[shift={(0,3.25)}]
+    \thstrip{0}{3}\thnums{0}{3}\thpenny{0}{2}\thpenny{0}{3}
+    \jump{0}{0}{2}{2}{2}\jump{0}{2}{3}{1}{1}
+    \node[th caps,anchor=west] at (0,-0.72) {two pennies};
+  \end{scope}
+  \begin{scope}[shift={(4.6,3.25)}]
+    \thstrip{0}{7}\thnums{0}{7}\thpenny{0}{4}\thpenny{0}{6}\thpenny{0}{7}
+    \jump{0}{0}{4}{4}{4}\jump{0}{4}{6}{2}{2}\jump{0}{6}{7}{1}{1}
+    \node[th caps,anchor=west] at (0,-0.72) {three pennies};
+  \end{scope}
+  % four pennies
+  \thstrip{0}{15}\thnums{0}{15}\thpenny{0}{8}\thpenny{0}{12}\thpenny{0}{14}\thpenny{0}{15}
+  \jump{0}{0}{8}{8}{8 squares}\jump{0}{8}{12}{4}{4 squares}\jump{0}{12}{14}{2}{2}\jump{0}{14}{15}{1}{1}
+  \node[th caps,anchor=west] at (0,-0.72) {four pennies};
+\end{tikzpicture}
+\end{thfigure}

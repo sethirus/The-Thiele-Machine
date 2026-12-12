@@ -1,7 +1,7 @@
 {
   "title": "The Thiele Machine: No Free Insight",
   "upload_type": "software",
-  "version": "5.0.0",
+  "version": "5.1.0",
   "license": "Apache-2.0",
   "access_right": "open",
   "creators": [
@@ -18,6 +18,6 @@
     "formal verification",
     "Coq"
   ],
-  "description": "The Thiele Machine is a model of computation with a price in the step where something settles and stays settled. A Thiele machine is a thing, moves that take it to the next thing, a reading of how settled it is that no move lowers, some run from a chosen start that raises the reading, prices that are nothing or more, and one rule, the toll: a move that settles something more than it was costs at least one. It computes nothing a Turing machine cannot; every machine that steps is a Thiele machine with its record covered and the price of settling set to zero. The monograph, a second edition written from the start, argues every result on the page with the reader: keeping a settled answer takes two states landing on one or an endless supply of fresh states; with finitely many states, settled staying settled and a price on merging, the toll follows; a window that hides the record cannot price exactly; a box that answers only to the machine and never comes down is a latch on one event; a machine that reads an established record to skip work pays in one of four ways, and under two stated conditions there is no fifth; exact counts of the room keeping takes. Heat results are conditional on Landauer's principle, an assumption with its critics named. Every claim is sorted into shown, chosen, assumed, cited, thesis, or not claimed; the pointer thesis and the Thiele thesis are theses. A companion document gives the exact statements. The publication pairs the monograph with the matching tagged repository snapshot, which carries a Python check for every chapter that counts something and a formal check of the same statements, kept as tools for catching mistakes. The software is licensed Apache-2.0. The monograph and documentation are licensed CC-BY-SA-4.0.",
-  "publication_date": "2026-10-30"
+  "description": "Two slips carry the same sorted list. One clerk checked each pair. A second clerk copied the numbers and ticked the same box. What could the next person safely use? The Thiele Machine describes what a run comes to keep, which check earned a record, and what room the next run can reuse. Its reading never falls, some run raises it, and an instruction capable of raising it carries a positive price. The price unit is chosen. When two starts have the same visible finish, a lossless implementation must keep their difference somewhere. This gives exact counts for reusable storage under a bound on how many histories may merge. On a chain with five registers and zero erasures, XOR mixtures can reach answer 29 in 89 ticks where single-value registers need 91. In a sealed quantum memory under independent dephasing with unital controls, the lifetime bound is linear in the number of qubits at fixed noise and required pair fidelity above one half. The proofs give the conditions for each result, including the thermal assumptions for Landauer's heat bound. The claim ledger distinguishes what is shown from what is chosen; the pointer thesis and the Thiele thesis are theses. The software is licensed under Apache-2.0 and the text under CC-BY-SA-4.0.",
+  "publication_date": "2026-12-11"
 }

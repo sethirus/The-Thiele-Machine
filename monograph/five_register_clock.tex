@@ -1,0 +1,61 @@
+\subsection{Five registers reach answer 29 before five pennies}
+\label{sec:five-mix-clock}
+
+Look at register four on tick 88. Picture two slips in its pile, marked 29 and 15. Those are the names of two answers sharing one register. We want the 29 on its own. Another register holds 14 by itself. That makes it legal to take 15 out. One tick later you can read 29 alone. Five pennies need 91 ticks to get a penny onto square 29. That's the first place the two clocks part company.
+
+Both runs start empty. Stop the clock the instant the requested answer stands alone. You may toggle one bit per tick. For a bit above one you need the preceding answer whole in a different register. There's no erasure and no adding one whole register to another. Through answer 28 the two games take exactly the same time. Here are the last three readings.
+\[
+\begin{array}{c|rrr}
+\text{whole answer}&29&30&31\\\hline
+\text{five registers}&89&97&105\\
+\text{five pennies}&91&99&109
+\end{array}
+\]
+
+Make five piles of slips on the table and number the piles. The first five instructions below put a 1 in the first pile, a 2 in the second, and so on through 5. Try the next instruction, $(2,6)$. There's a 5 by itself in pile five, so you may put a 6 in pile two. That pile now holds both 2 and 6. Who lets you take the 2 away? The 1 by itself in pile one. That's the seventh tick, $(2,2)$. You can check the rest of the play with those same two questions. Who gave permission? What is in the changed pile now?
+
+Here is the 89-tick play. Each pair gives the register (numbered from one) and the bit to toggle. Read across each line, then down. To check a pair $(r,j)$, find the singleton $j-1$ in another register if $j>1$, then toggle $j$ in register $r$.
+\[
+\begin{array}{r|l}
+\text{first tick}&\text{successive pairs}\\\hline
+1 & (1,1)\;(2,2)\;(3,3)\;(4,4)\;(5,5)\;(2,6)\;(2,2)\;(1,7) \\
+9 & (1,1)\;(2,8)\;(2,6)\;(5,9)\;(5,5)\;(4,10)\;(4,4)\;(5,11) \\
+17 & (5,9)\;(2,12)\;(2,8)\;(5,13)\;(5,11)\;(3,14)\;(5,13)\;(5,11) \\
+25 & (2,12)\;(2,8)\;(5,11)\;(5,9)\;(4,10)\;(4,1)\;(5,9)\;(5,2) \\
+33 & (3,3)\;(2,8)\;(1,15)\;(2,3)\;(5,4)\;(5,2)\;(4,5)\;(4,1) \\
+41 & (5,6)\;(5,4)\;(1,7)\;(5,6)\;(4,16)\;(5,4)\;(4,5)\;(5,17) \\
+49 & (5,4)\;(2,18)\;(5,17)\;(5,1)\;(4,16)\;(4,2)\;(2,3)\;(1,19) \\
+57 & (1,15)\;(4,20)\;(4,2)\;(1,21)\;(1,19)\;(5,22)\;(5,1)\;(1,23) \\
+65 & (1,21)\;(4,24)\;(1,23)\;(1,19)\;(4,20)\;(1,25)\;(1,19)\;(2,26) \\
+73 & (1,25)\;(1,23)\;(4,24)\;(4,15)\;(1,23)\;(1,16)\;(4,17)\;(4,15) \\
+81 & (2,18)\;(4,27)\;(4,17)\;(1,28)\;(4,27)\;(4,15)\;(1,16)\;(4,29) \\
+89 & (4,15) \\
+\end{array}
+\]
+At tick 88 your piles should read $28$, $26$, $14$, $15$ mixed with $29$, and $22$. The third pile gives you permission to take the 15 out of the fourth. The penny times come from adding the strip's marginal prices with five pennies and zero marks. So even if you haven't yet counted every possible register play, you can already settle one question. Could the two clocks agree for every stock? They agree for two, three and four, but you've just beaten the five-penny clock yourself. Both games still run out of road at square 31 with five places to work.
+
+\paragraph{Why two bits in a register are enough for the clock.}
+Can a row stuffed with slips get us there sooner? Put whole 1, 2 and 3 in three rows, in that order, starting from empty. Leave the 1 and the 3 where they are. In the middle row put in 1, put in 4, take out 2, then take out 1. The input lets you handle 1. The untouched rows give permission for 4 and 2. Here are the five pictures of that middle pile. On a second sheet, copy just the slips marked 2 or 4.
+\[
+\begin{array}{c|ccccc}
+\text{After how many flips?} &0&1&2&3&4\\
+\text{Middle pile} &2&1,2&1,2,4&1,4&4\\
+\text{Copy}&2&2&2,4&4&4
+\end{array}
+\]
+Run your finger along the copy. You can skip the two moves that leave it still. Put in 4, take out 2. Both keys are still there. Why was it safe to leave the 1 out of the copy? In the middle of those four flips the original pile never held a slip alone. Nobody could have needed it for a key then.
+
+Try that on any finite play with $S$ named rows. Follow one row at a time. Circle each picture where the row is empty or holds a single slip. Call these the simple pictures. Between two circles copy only the slips named at the two ends. An empty end names nothing. At a circle copy exactly what you see. Past the last circle use just its slip, if any. Every row starts empty, so there's always a first circle. Every copied picture now has at most two slips per row.
+
+Take two consecutive pictures of a row. Use the last circle at or before the first picture and the next circle at or after the second, if there is one. Their slips give one list you can use on \emph{both} pictures: at a circle its own slip survives; away from a circle these are exactly the ends we used to make our copy. If the row stayed put in the original, it stays put in the copy. In the one row that moved, either the flipped slip is on the list and the same flip appears, or the two copies agree. Every key used in the original was a whole slip in a different row, hence circled and copied exactly. Drop the ticks where the whole copied board stands still. What's left is a legal play starting empty. If the last picture showed your answer whole, the copy does too. It may show it sooner. Conversely every two-slip play is allowed on the original board. The two clocks therefore give the same \emph{earliest} arrival for each whole answer, for any stock $S$.
+
+\paragraph{How to rule out an 88-tick play.}
+Start the list of layers with the empty five-register board. For each board in the current layer, try flipping bit 1 under the input's permission and every toggle enabled by a singleton predecessor in a different register. Discard results with more than two bits in a register. Sort the five register values, keeping duplicates, and put each previously unseen board in the next layer. Sorting preserves every move up to relabelling: the permutation carries the changed register and its distinct guard together. Induction on the tick shows that the first layer containing a singleton gives its exact arrival time. For generating the table it suffices to try bits 1 through 31: cover the slips above 31 in every picture. Each flip you can still see needs at most a whole 30 for its key, and covering higher slips leaves every such original key alone. Skip moves you can no longer see. You still get your whole target on time or earlier.
+
+Take the first board yourself. Every register is empty. You can put 1 in any slot. Sort the slots and those five choices leave one drawing, four empties and a 1. On that drawing you can take the 1 back off, or put 1 in a second slot. You can also put 2 in a different slot, because the first 1 is sitting there whole. A list that claimed to cover the first two ticks but forgot that drawing would already fail. The same test works on a far-off board without having to trust how the person making the list found it.
+
+The following check makes the lower bounds independent of the generator. Label each row of the table by its proposed distance $d$. Check that the empty board occurs with label zero. For each row, check that every whole target $k$ on it has a claimed time at most $d$ (the early targets already have the tick-floor proof). For each $d<104$, enumerate all legal one-tick successors with at most two bits per register and require a matching row up to permutation with label at most $d+1$. This check uses the original guard, including any enabled toggle beyond the generator's bit range. By induction every restricted play of length $t\le104$ ends on a row of label at most $t$. The two-bit reduction transfers the exclusion of every earlier whole target to the full game. Tick 105 needs only the attaining play.
+
+There are 96,836,498 boards in the checked file. Here's how to give one a short address. Number an empty pile 0. Piles whose largest slip is $j$ have $j$ possibilities: that slip alone, or that slip with one companion from 1 to $j-1$. So whole 1 gets number 1; whole 2 gets 2; the pair 1 and 2 gets 3. Whole 3 gets 4 and its two possible pairs get 5 and 6. In general the number is $1+j(j-1)/2+i$, where $i$ is the companion slip, or zero for a whole answer. Sort the five pile numbers and give each nine binary places in the address. Even the last pair, 30 and 31, fits: its number is 496, and nine places hold numbers up to 511. The file lists the addresses in increasing order, recording the difference from the previous address and the tick label. These are numerical exclusions checked with a computer.
+
+To get your hands back on the moves, keep the first board you find with your answer whole. Through answer 28 the penny plays already attain the five-row times. For 29 and 30 you can start at the indicated layer. For 31, try the moves from layer 104; one gives you 31 at tick 105. Walk back one layer at a time. A flip is legal backwards because its key sat in a different row and didn't move. Try the flips on your five \emph{named} piles, sorting a copy only to look up its layer. Keep one flip that goes down a layer. At tick zero the piles are empty. Read your list backwards and you have the play with the right pile named at every tick.

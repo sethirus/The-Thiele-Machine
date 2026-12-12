@@ -1,0 +1,13 @@
+\begin{thfigure}{We used two numbers to find the marked crossing on the sheet. Once that crossing is the whole of Pointland, there is only one place to choose.}
+\begin{tikzpicture}[x=0.70cm,y=0.70cm]
+  \foreach \x in {0,...,4} {\draw[th faint] (\x,0) -- (\x,3);}
+  \foreach \y in {0,...,3} {\draw[th faint] (0,\y) -- (4,\y);}
+  \draw[th pen] (0,3) -- (0,0) -- (4,0);
+  \foreach \x in {0,...,4} {\node[th small,anchor=north] at (\x,-0.10) {\x};}
+  \foreach \y in {1,2,3} {\node[th small,anchor=east] at (-0.14,\y) {\y};}
+  \fill[th-red] (3,2) circle (2.4pt);
+  \draw[th faint] (3.14,2.13) -- (4.6,2.7);
+  \node[th label,anchor=west] at (4.62,2.7) {the one place we picked};
+  \node[th small,anchor=west] at (4.62,1.8) {on the sheet: three across, two up};
+\end{tikzpicture}
+\end{thfigure}

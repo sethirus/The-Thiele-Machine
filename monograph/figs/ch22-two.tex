@@ -1,0 +1,19 @@
+\begin{thfigure}{Two pennies, four moves. The penny on 2 can't come off while square 1 is empty, and taking the one off 3 only goes back. Square 3 is their wall.}
+\begin{tikzpicture}[x=1cm,y=1cm]
+  \renewcommand{\thcw}{0.66}\renewcommand{\thch}{0.6}\renewcommand{\thpr}{0.2}
+  % the same strip after each of the four moves, left to right
+  \foreach \b/\m [count=\i] in {{1}/{1 on},{1,2}/{2 on},{2}/{1 off, beside the input},{2,3}/{3 on}}{%
+    \begin{scope}[shift={({(\i-1)*3.36},0)}]
+      \thstrip{0}{3}\thnums{0}{3}
+      \foreach \k in \b {\thpenny{0}{\k}}
+      \node[th small,anchor=south] at (1.32,0.7) {\m};
+    \end{scope}}
+  % where the penny on 1 was
+  \thgone{0}{1}
+  \begin{scope}[shift={(10.08,0)}]\thgone{0}{1}\end{scope}
+  \foreach \i in {1,2,3}{\thline[th pen,th tip]{({\i*3.36-0.62},0.3) -- ({\i*3.36-0.1},0.3)}}
+  % the wall: nothing here can move on
+  \thline[th red,line width=0.9pt]{(12.82,-0.12) -- (12.82,0.78)}
+  \node[th redlabel,anchor=north] at (11.4,-0.5) {only move: take 3 back};
+\end{tikzpicture}
+\end{thfigure}

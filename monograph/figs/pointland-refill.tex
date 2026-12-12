@@ -1,0 +1,15 @@
+\begin{thfigure}{Look just at the two finishes on the right. Cover their spare squares. Both work squares are blank. Uncover the spares. Which finish came from the marked square?}
+\begin{tikzpicture}[x=1cm,y=1cm]
+  \tikzset{square/.style={draw=th-ink,fill=th-paper,minimum width=0.95cm,minimum height=0.85cm,inner sep=0pt}}
+  \node[th caps,text=th-ink] at (2.0,2.6) {Before the swap};
+  \node[th caps,text=th-ink] at (7.75,2.6) {After the swap};
+  \foreach \x/\labeltext in {1.15/work,2.85/spare,6.9/work,8.6/spare}{
+    \node[th small] at (\x,1.98) {\labeltext};
+    \foreach \y in {1.25,0}{\node[square] at (\x,\y) {};}
+  }
+  \node[th small,anchor=east] at (0.45,1.25) {first trial};
+  \node[th small,anchor=east] at (0.45,0) {second trial};
+  \foreach \x in {1.15,8.6}{\node[font=\Large\bfseries,text=th-ink] at (\x,0) {X};}
+  \foreach \y in {0,1.25}{\thline[th red,th tip]{(3.7,\y) -- (6.05,\y)}}
+\end{tikzpicture}
+\end{thfigure}

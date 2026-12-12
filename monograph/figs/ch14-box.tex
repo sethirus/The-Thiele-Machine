@@ -1,0 +1,64 @@
+\begin{thfigure}{The circled 6 already turned the upper cup. The lower finger has seen no 6 in eight entries. A 6 could still be under the roll of paper. The cup can tell you about the entries already read.}
+\begin{tikzpicture}[x=1cm,y=1cm]
+  % a cup, engraved: \cupdown{x}{y} stands upside down, \cupup{x}{y} right side up
+  \def\cupbody#1#2{% bottom half-width, top half-width
+    \fill[th-paper] (-#1,0) -- (-#2,1.3) -- (#2,1.3) -- (#1,0) arc[start angle=0,end angle=-180,x radius=#1,y radius=0.12] -- cycle;
+    \foreach \t/\o in {0.4/0.16,0.52/0.24,0.63/0.32,0.72/0.42,0.8/0.52,0.86/0.62,0.91/0.72,0.95/0.84}{%
+      \draw[th-ink,line width=0.3pt,opacity=\o] ({#1*\t},{-0.12*sin(acos(\t))}) -- ({#2*\t},{1.3-0.09*sin(acos(\t))});}
+    \thline{(-#1,0) -- (-#2,1.3)}
+    \thline{(#1,0) -- (#2,1.3)}
+    \thline{(-#1,0) arc[start angle=180,end angle=360,x radius=#1,y radius=0.12]}}
+  \def\cupdown#1#2{%
+    \begin{scope}[shift={({#1},{#2})}]
+      \fill[th lighthatch] (0.75,0.0) ellipse [x radius=0.95,y radius=0.16];
+      \fill[th hatch] (0.45,0.0) ellipse [x radius=0.45,y radius=0.12];
+      \cupbody{0.62}{0.47}
+      \thline{(0,1.3) ellipse [x radius=0.47,y radius=0.085]}
+      \draw[th-ink,line width=0.35pt,opacity=0.7] (0,1.305) ellipse [x radius=0.33,y radius=0.055];
+    \end{scope}}
+  \def\cupup#1#2{%
+    \begin{scope}[shift={({#1},{#2})}]
+      \fill[th lighthatch] (0.75,0.0) ellipse [x radius=0.95,y radius=0.16];
+      \fill[th hatch] (0.4,0.0) ellipse [x radius=0.4,y radius=0.1];
+      \cupbody{0.47}{0.62}
+      \fill[th hatch] (0,1.3) ellipse [x radius=0.62,y radius=0.12];
+      \fill[th xhatch] (0.15,1.29) ellipse [x radius=0.44,y radius=0.085];
+      \thline{(0,1.3) ellipse [x radius=0.62,y radius=0.12]}
+    \end{scope}}
+  % the written-down rolls: read ones laid out flat, the rest still rolled up
+  \def\cw{0.58}
+  \def\strip#1#2{% y, the rolls read so far (eight of them)
+    \fill[th lighthatch] (0.07,#1-0.07) rectangle (8*\cw+0.07,#1+0.5-0.07);
+    \fill[th-paper] (0,#1) rectangle (8*\cw,#1+0.5);
+    \foreach \i in {1,...,7}{\draw[th faint,line width=0.35pt] (\i*\cw,#1) -- (\i*\cw,#1+0.5);}
+    \thline{(8*\cw,#1) -- (0,#1) -- (0,#1+0.5) -- (8*\cw,#1+0.5)}
+    \foreach \r [count=\i] in {#2}{\node[th label,inner sep=0pt] at ({(\i-0.5)*\cw},#1+0.25) {\r};}
+    % the roll
+    \begin{scope}[shift={(8*\cw+0.26,#1-0.04)}]
+      \fill[th-paper] (-0.26,0) rectangle (0.26,0.58);
+      \fill[th hatch] (0.02,0) -- (0.02,0.58) arc[start angle=180,end angle=360,x radius=0.12,y radius=0.03] -- (0.26,0) arc[start angle=0,end angle=-180,x radius=0.12,y radius=0.03];
+      \fill[th xhatch] (0.15,0) rectangle (0.26,0.58);
+      \foreach \t in {-0.18,-0.08}{\draw[th-ink,line width=0.3pt,opacity=0.35] (\t,0.02) -- (\t,0.56);}
+      \thline{(-0.26,0) -- (-0.26,0.58)}
+      \thline{(0.26,0) -- (0.26,0.58)}
+      \thline{(-0.26,0) arc[start angle=180,end angle=360,x radius=0.26,y radius=0.06]}
+      \fill[th-paper] (0,0.58) ellipse [x radius=0.26,y radius=0.06];
+      \thline{(0,0.58) ellipse [x radius=0.26,y radius=0.06]}
+      \draw[th-ink,line width=0.35pt] plot[smooth,domain=0:900,samples=60,variable=\a] ({0.24*(1-\a/1000)*cos(\a)},{0.58+0.055*(1-\a/1000)*sin(\a)});
+    \end{scope}
+    \draw[th pen,-{Stealth[length=2mm,width=1.6mm]}] (8*\cw,#1-0.66) -- (8*\cw,#1-0.12);}
+  % ---------------- a run that has rolled a six ----------------
+  \strip{2.75}{2,5,1,4,6,3,6,1}
+  \cupup{8.2}{2.55}
+  \thring[th red]{4.5*\cw}{3.0}{0.26}
+  \thline[th red,th tip]{(4.5*\cw,3.29) .. controls (3.4,4.75) and (6.9,4.85) .. (7.95,4.05)}
+  \node[th label] at (4.9,4.85) {the first six turns the cup over};
+  \node[th label,anchor=north] at (8.2,2.32) {a yes is final};
+  % ---------------- a run with no six yet ----------------
+  \strip{0}{3,1,5,2,4,4,1,2}
+  \cupdown{8.2}{-0.2}
+  \node[th label,anchor=north] at (8.2,-0.43) {down means ``not yet''};
+  \node[th small,anchor=north] at (8*\cw,-0.66) {the finger};
+  \node[th small,anchor=west] at (8*\cw+0.62,0.27) {not read yet};
+\end{tikzpicture}
+\end{thfigure}

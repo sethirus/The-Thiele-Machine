@@ -1,0 +1,237 @@
+\subsection{How much does one noisy tick take?}
+
+I'd like to see that square appear in a table small enough to do on paper. Take a single bit. Prepare it with equal 0 and 1 contributions, both positive. Call that preparation plus. Reverse the sign on the 1 contribution and call the result minus. The ordinary 0-or-1 reader gives even odds on either preparation. A reader set to distinguish plus from minus gets the right answer every time. Now put a fair hidden sign flip between the preparation and the reader. Start with plus and the reader gets half plus, half minus. Start with minus and it gets the very same mixture. Nobody handed just that bit can tell which preparation you started with.
+
+Try a less noisy tick. Give the coin a one-in-a-hundred chance of flipping the sign. Here's a different starting bit: prepare plus three quarters of the time and minus one quarter of the time. For the numerical reading it still has equal chances of 0 and 1. Write those chances down the diagonal of a square table. Across the other diagonal go the ties between 0 and 1. A pure plus has a tie of $1/2$ in each of those places, the product of two amplitudes $1/\sqrt2$. A pure minus has $-1/2$ there. Our mix therefore puts $(3/4)(1/2)+(1/4)(-1/2)=1/4$ in each place. Those quarters can change sign; they're doing a different job from the probabilities on the main diagonal.
+
+\ifdefined\thfigure
+\input{figs/phase-quarters.tex}
+\fi
+
+On the trials where the coin says leave it alone, a quarter stays a quarter. On the trials where it says flip, that quarter becomes a negative quarter. For the reader who doesn't get the coin, the entry is
+\[
+ (99/100)(1/4)+(1/100)(-1/4)=0.245 .
+\]
+The diagonal halves haven't moved. The ties kept $0.245/0.25=0.98$ of their size. How much \emph{coherence} did the bit keep? That's a count in bits of uncertainty. Let's actually do both counts.
+
+Give the two columns of the starting table weights $1$ and $1$, multiply and add across each row. You get $(3/4,3/4)$ back. Try $1$ and $-1$ instead. You get $(1/4,-1/4)$. Each arrow comes back pointing the same way, scaled by a number. The two numbers, the \emph{eigenvalues}, are the chances for the plus/minus reading. We already know they ought to be three quarters and one quarter because that's how we dealt them. A quarter carries two bits of surprise. Three quarters carries $\log_2(4/3)$, about $0.415$ bits. The average is $(3/4)\log_2(4/3)+(1/4)2$, about $0.81128$ bits. Wash the two ties right out and both chances become a half, giving one bit. The coherence before noise was the difference, about $0.18872$ bits.
+
+Do the very same thing with $0.245$ in the two corners. The scale factors are now $0.5+0.245=0.745$ and $0.5-0.245=0.255$. Their entropy is about $0.81911$ bits, leaving about $0.18089$ bits of coherence. The surviving fraction is about $0.95852$. The bound says at most $0.98^2=0.9604$. You can see a little daylight between them. What makes the bound hold for \emph{every} starting table, even when the bit is tied to something a reader has locked in a safe?
+
+Here's why that fraction matters. Give each of three memory bits an independent one-in-four flip chance. The ties of one noisy bit then keep a factor $1-2(1/4)=1/2$. The squared factor is $1/4$. The stair argument extends it to all three bits. If a perfect return were possible, the joint test would require at least one bit of coherence \emph{after} each tick. To have one left after keeping at most a quarter, the box and safe together would need at least four before the tick. At least three would go into uncertainty. Two ticks would cost at least six, more than the four bits of room in three box bits and one safe bit. Even one tick can fail the perfect test: independently give each site a full wash with chance a half, and otherwise leave it alone. That's the specified one-in-four flip chance. All three can wash out together with chance $1/8$, and that branch passes at most half the time. The score is at most $15/16$ even if everything else goes right. The entropy budget is the argument that still works when the reader allows occasional misses.
+
+\paragraph{Where the square comes from.} Start with one exposed bit again. Leave everything else in the safe, which can have any finite number of independent directions. Write $\rho$ for the whole table. A sign flip on just this bit is $U=I\otimes Z$: the circled times joins the instruction to leave the safe alone ($I$) to the sign flip on the bit ($Z$). If the safe holds one bit, for example, the joint labels are 00, 01, 10 and 11. Now $U$ changes sign on 01 and 11. To change the state's table you apply $U$ on both sides, once for the row label and once for the column label. In the entry linking 01 and 11 both signs change, leaving their product alone. In the entry linking 00 and 01 just one changes.
+
+Mix the original table and its mirror evenly. Call their average $\sigma=(\rho+U\rho U)/2$ and the part that it washed away $X=\rho-\sigma$. Set the dial to $s$ by making $\rho_s=\sigma+sX$. This gives a genuine mixture of the two mirrors with weights $(1+s)/2$ and $(1-s)/2$ whenever $-1\le s\le1$. Turning the sign over exchanges $\rho_s$ and $\rho_{-s}$, so their entropies agree. Their even mixture is always $\sigma$. Write $S$ for entropy in bits. Our goal can now be read as a comparison of two gains from washing out the exposed bit:
+\[
+ S(\sigma)-S(\rho_s)\ \le\ s^2\bigl(S(\sigma)-S(\rho)\bigr).
+\]
+The gain on the left starts at the dial setting we've chosen. The one in brackets starts at full strength. A noisy tick sets $s=q=1-2p$, so the fraction it has to remove is at least $c_p=1-q^2$ whenever there was any coherence to begin with.
+
+Try folding two ordinary fractions together first. Pick $y=1/2$ and put $s=1/2$. Average $1/(1+sy)=4/5$ and $1/(1-sy)=4/3$. You get $16/15$, an excess of $1/15$ over one. At full strength, $s=1$, the fractions are $2/3$ and $2$. Their average is $4/3$. Halving the dial has taken the excess from $1/3$ to $1/15$, only a fifth of its old value. Here is the arithmetic with the numbers left open:
+\[
+ \frac12\left(\frac{1}{1+sy}+\frac{1}{1-sy}\right)-1
+   =\frac{s^2y^2}{1-s^2y^2}.
+\]
+If $|y|<1$ and $|s|\le1$, the denominator is at least $1-y^2>0$. The excess is at most $s^2$ times its value at full strength. The job now is to show that the entropy gain really is made of these little excesses, with weights that stay positive and don't change when we move the dial.
+
+\paragraph{Turning entropy into divisions.} The trace of a table adds its diagonal entries. In its own perpendicular directions a state is diagonal, showing its eigenvalues $x$ as the entries. Its trace is one, the sum of their probabilities. To find its entropy in bits we add $-x\ln x$ over those directions and divide by $\ln 2$. A zero weight contributes zero. How do we calculate with it without ever asking for the logarithm of zero?
+
+Imagine adding up thin strips, starting at $r=0$ and stopping at $r=L$. For a positive weight $x$ the strip height we'll use is $x/(1+r)-x/(x+r)$. Integrating the two fractions up to $L$ gives
+\[
+ x\,[\ln(1+L)-\ln(x+L)+\ln x].
+\]
+As $L$ grows, $(1+L)/(x+L)$ approaches one, so the first two logs together approach zero. What remains is $x\ln x$. At $x=0$ the height is zero at every $r>0$, so the same integral gives the required zero contribution. We can use it on the two columns of our entropy bill, the state $\rho_s$ and its washed twin $\sigma$. In $S(\sigma)-S(\rho_s)$ the $x/(1+r)$ terms cancel because the traces agree. For the remaining terms use $x/(x+r)=1-r/(x+r)$. The ones cancel as well, one per direction on either side. This leaves
+\[
+ S(\sigma)-S(\rho_s)=\frac{1}{\ln 2}\int_0^\infty r\,
+ \operatorname{Tr}\!\left[(\rho_s+rI)^{-1}-(\sigma+rI)^{-1}\right]\,dr .
+\]
+Adding $r$ to each diagonal entry makes every weight strictly positive, so we may invert even a table that originally had a zero weight. The inverse in its own directions has entries $1/(x+r)$. At opposite dial settings the two tables are mirrors and have the same eigenvalues. Hence we can replace the first inverse \emph{in the trace} by the average of the inverses at $s$ and $-s$. This is where the pair of fractions comes in.
+
+\paragraph{Finding the weights.} Keep $r>0$ fixed for a moment. Call the middle table $A=\sigma+rI$. Along a direction where $A$ scales by $a>0$, its inverse square root scales by $1/\sqrt a$. Put one of those on each side of $X$ to form $Y=A^{-1/2}XA^{-1/2}$. The point of this choice is that the middle table becomes the identity: $A^{-1/2} A A^{-1/2}=I$. The two ends become
+\[
+ I\pm Y=A^{-1/2}(\rho_{\pm1}+rI)A^{-1/2}.
+\]
+Both are positive definite. Indeed, after transforming any nonzero arrow by the invertible $A^{-1/2}$, its inner product with its image under $\rho_{\pm1}+rI$ is strictly positive.
+
+$Y$ is Hermitian. Reflect its entries across the main diagonal and take their complex conjugates and you get the same table back. Conjugation turns $a+bi$ into $a-bi$, where $i^2=-1$. The spectral theorem for a Hermitian table supplies perpendicular unit arrows $v_j$ spanning the space, on which it acts by real scale factors $y_j$. Apply $I+Y$ and $I-Y$ to such an arrow. Their scale factors $1+y_j$ and $1-y_j$ must both be positive. This supplies exactly the condition $|y_j|<1$ that we needed in the fraction calculation.
+
+At setting $s$ put the middle table back on both sides:
+\[
+ \rho_s+rI=A^{1/2}(I+sY)A^{1/2},\qquad
+ (\rho_s+rI)^{-1}=A^{-1/2}(I+sY)^{-1}A^{-1/2}.
+\]
+You can check the second equality by multiplying the two right-hand sides. In a trace we can cycle the last factor to the front. The two inverse square roots then meet to give $A^{-1}$. Read the trace in the directions $v_j$. The middle inverse scales each arrow by $1/(1+sy_j)$. Its weight in the sum is $w_j=\langle v_j,A^{-1}v_j\rangle$, the squared length of $A^{-1/2}v_j$. That's positive. Both the arrows and the weights were chosen at the middle setting, so neither depends on $s$.
+
+Average the trace at $s$ and $-s$ and subtract the trace at zero. Direction $j$ contributes precisely
+\[
+ w_j\left(\frac{1}{2(1+sy_j)}+\frac{1}{2(1-sy_j)}-1\right)
+ =w_j\,\frac{s^2y_j^2}{1-s^2y_j^2}.
+\]
+Each of these is bounded by $s^2$ times its full-strength contribution. Adding the finitely many directions preserves the bound. So does multiplying by $r/\ln 2$ and integrating over positive $r$. The two integrals are the finite entropy gains we just calculated. That proves the square law for this entire table, with any finite safe attached.
+
+\paragraph{Checking the endpoints.} Suppose a direction has weight zero, or several directions have the same weight. We can check the last integration another way, on a ruler of length one. Make a list $a$ of eigenvalues, one for each direction, including repeats and zeros. Write $R_a(r)=\sum_{x\in a}1/(x+r)$. This is the trace of the shifted inverse, often called the \emph{resolvent}. For a mark $0\le t\le1$ on the ruler assign a positive weight $x$ the height
+\[
+ f_x(t)=x[\ln x-\ln(1-t+tx)] .
+\]
+Assign every zero weight height zero along the entire ruler. Add the heights to get $F_a(t)$. At zero it's the sum of $x\ln x$, the negative of the entropy in natural units. At one each height vanishes. These endpoint values also follow by continuity, including for the constant zero heights.
+
+For an interior mark put $r=(1-t)/t$, so $1-t+tx=t(x+r)$. Differentiating a single height gives $x(1-x)/[t(x+r)]$. To see the resolvent in it, divide the numerator:
+\[
+ \frac{x(1-x)}{x+r}=1+r-x-\frac{r(1+r)}{x+r}.
+\]
+Multiplying by $x+r$ checks the identity, even at $x=0$. Make lists $a,b,c$ for $\rho_q,\sigma,\rho$ respectively and look at $G=F_a-F_b-q^2(F_c-F_b)$. In the derivative, the $1+r$ terms cancel between lists of equal length. The $-x$ terms cancel between lists of equal trace. What remains is
+\[
+ G'(t)=-\frac{r(1+r)}{t}
+ \bigl[R_a(r)-R_b(r)-q^2(R_c(r)-R_b(r))\bigr]\ \ge\ 0 .
+\]
+The bracket is nonpositive by the fraction comparison just proved. So the height $G$ never decreases as you go right. Its right-hand end is zero. Could the left-hand end be positive? It would have to come down somewhere. The mean value theorem rules that out. Thus $G(0)\le0$. At the left end this reads $S(\sigma)-S(\rho_q)\le q^2(S(\sigma)-S(\rho))$ after converting from natural units to bits. A zero eigenvalue caused no division by zero and never needed a logarithm.
+
+There's a direct multiplication check for the weights too. Put the arrows $v_j$ into the columns of a matrix $V$. Perpendicular unit columns give $V^*V=VV^*=I$, where the star means transpose and conjugate. Let $B=A^{1/2}V$ and $C=B^*$. Then $A=BC$ and $X=B\,\mathrm{diag}(y_j)\,C$, where $\mathrm{diag}$ puts the listed numbers down the diagonal and zeros elsewhere. Hence the inverse of $A+sX$ is $C^{-1}\mathrm{diag}(1/(1+sy_j))B^{-1}$. Multiplying cancels the three factors in reverse order. Cycling its trace gives the diagonal entries of $B^{-1}C^{-1}$ as the weights. Since $C=B^*$, those entries are the squared lengths of the rows of $B^{-1}$, all positive as required.
+
+For a row label $b$ and a column label $c$, write $b_i,c_i$ for their respective values at the exposed bit. The two-sided sign flip multiplies that table entry by $(-1)^{b_i+c_i}$. If the values agree the sign stays put; if they differ it reverses. Averaging the flip with doing nothing therefore gives exactly the dial operation on a chosen bit of the joint table. All the logarithms above were taken on positive real numbers, even when the table itself had complex entries.
+
+\paragraph{Could the square be made smaller?} Our quarter-entry example kept slightly less than $0.98^2$ of its coherence. Can we promise even that small saving on \emph{every} table? Replace the two quarters by $a/2$ with $0<a<1$ and let $a$ shrink. The same two arrows as before have scale factors $(1+a)/2$ and $(1-a)/2$. Subtract their entropy from the fully washed entropy, using natural units. The terms involving $\ln 2$ cancel and leave
+\[
+ g(a)=\big[(1+a)\ln(1+a)+(1-a)\ln(1-a)\big]/2 .
+\]
+At dial setting $s$ the remaining coherence is $g(sa)$. Differentiating gives $g(0)=g'(0)=0$ and $g''(a)=1/(1-a^2)$. Between zero and $a$ the acceleration lies between $1$ and $1/(1-a^2)$. Accumulate it once to get speed and a second time to get distance. Starting from rest gives
+\[
+ \frac{a^2}{2}\le g(a)\le\frac{a^2}{2(1-a^2)} .
+\]
+Thus $g(a)/a^2$ approaches one half. For any fixed nonzero $s$, the same limit holds for $g(sa)/(sa)^2$ because $g$ is even. Divide the two limits and put back the factor $s^2$: the surviving fraction $g(sa)/g(a)$ approaches $s^2$. At $s=0$ it is exactly zero. So however little you want to lower the positive squared coefficient, there's a bit with a faint enough tie to defeat the promise.
+
+\paragraph{Why a channel contracts the comparison used here.}\label{proof:channel-contracts}
+Put a decoder on my desk. You have two ways of preparing what goes into it. If you find a test that distinguishes the two outputs, I can perform exactly that test starting with the inputs: I run your decoder first. That gives me a reason to expect a comparison to shrink. It still leaves us a job. Our comparison is a particular bill in logarithms. Why should \emph{that bill} obey the rule for every decoder?
+
+Write $a$ for the state I receive and $b$ for the one I plan for. Use natural logarithms for now. The extra charge is $D(a\|b)=\operatorname{Tr}a(\ln a-\ln b)$, evaluated on the directions that carry weight in $a$. If $a$ can put weight outside the support of $b$, the charge is infinite. For an ordinary coin the plan has just priced tails at zero probability and someone has handed me tails. We'll keep that case in the proof.
+
+First consider an experimenter who can choose between two pairs of preparations, $(a_1,b_1)$ and $(a_2,b_2)$. With the choice written on a slip, we can compute a bill for each pair and average the bills. With the slip hidden, what we receive is a mixture of the two $a$'s and what we plan for is the same mixture of the two $b$'s. We want to show that the bill with the slip hidden is no larger. That's the property called \emph{joint convexity}.
+
+Here's a scoring trick to get at it. Give me one number $w$ to choose. If my score is $2w-w^2=1-(w-1)^2$, I can make one point and no more. For the quantum tables I'll get to choose a whole table $X$. At a fixed positive number $t$, give it the score inside these braces and call the highest score $J_t$:
+\[
+ J_t(a,b)=\sup_X\left\{2\operatorname{Re}\operatorname{Tr}(aX)
+   -\operatorname{Tr}(X^*bX)-t\operatorname{Tr}(aX^*X)\right\}.
+\]
+The star transposes and conjugates; $\operatorname{Re}$ takes the real part. For fixed $X$ every term is linear in the input pair. So playing one table on the mixture gets exactly the average of its two separate scores. Being allowed to choose \emph{different} tables after seeing the slip can only improve that average. Consequently $J_t$ is jointly convex. It remains to connect this particular game to the bill $D$.
+
+Choose perpendicular unit directions $u_i$ for $a$ and $v_j$ for $b$, with eigenvalues $r_i$ and $s_j$. Write $x_{ji}=\langle v_j,Xu_i\rangle$ for a slot of the trial table and $d_{ji}=\langle v_j,u_i\rangle$ for the overlap of the two directions. We can choose every $x_{ji}$ freely. Expanding the three traces gives this slot's score
+\[
+ 2\operatorname{Re}(\overline{r_i d_{ji}}\,x_{ji})
+ -(s_j+t r_i)|x_{ji}|^2 .
+\]
+For example, the penalty from $X^*bX$ is the sum of the squared lengths of the components of $Xu_i$ along $v_j$, weighted by $s_j$. In the last penalty $a$ instead weights the starting direction by $r_i$. For $k>0$, completing a square gives
+\[
+ 2\operatorname{Re}(\bar z x)-k|x|^2
+   =|z|^2/k-k|x-z/k|^2 .
+\]
+So a slot with $r_i>0$ contributes at most $r_i^2|d_{ji}|^2/(s_j+t r_i)$, attained by setting $x_{ji}=r_id_{ji}/(s_j+t r_i)$. A slot with $r_i=0$ has best score zero even if its penalty also vanishes. Adding these independent maxima gives $J_t$.
+
+Take one positive $r_i$. In its slot factor out $r_i|d_{ji}|^2$ and you're left with $1/(s_j/r_i+t)$. For each $i$ the weights $|d_{ji}|^2$ sum to one over $j$. Hence we can subtract $\operatorname{Tr}(a)/(1+t)$ from the total score by subtracting $1/(1+t)$ inside every such weighted slot. For $z>0$ the integral of $1/(z+t)-1/(1+t)$ from zero to infinity is $-\ln z$: the upper logs cancel and the lower end contributes $-\ln z$. Use $z=s_j/r_i$. The slot now contributes $r_i|d_{ji}|^2(\ln r_i-\ln s_j)$. Summing gives exactly the two traces in $D$. If $s_j=0$ and that slot has positive weight, the $1/t$ integral diverges at zero, as required for an impossible outcome. A slot with zero overlap contributes nothing. Thus
+\[
+ D(a\|b)=\int_0^\infty
+ \bigl[J_t(a,b)-\operatorname{Tr}(a)/(1+t)\bigr]\,dt .
+\]
+Subtracting a linear term preserves our hidden-slip inequality. Integrate it between positive finite limits and take the limits at both ends using the slot calculation. That proves joint convexity, including for states with missing directions.
+
+\paragraph{Losing a label.} Suppose part of the output carries a label, 0 or 1, and nobody at the desk gets to see it. To find the state that's left we add the two diagonal blocks, one for each label. This operation is called the \emph{partial trace}. Here's how to get that same state by mixing reversible moves. First average the table with its sign flip on the 1 label. The off-diagonal blocks disappear. Now average with the table whose labels have changed places. If the old diagonal blocks were $P$ and $Q$, each label now has block $(P+Q)/2$. We can read that as the pooled state $P+Q$ with a new, independent fair label beside it.
+
+For $m$ labels number them $0,\ldots,m-1$. Let $\zeta=e^{2\pi i/m}$, one step around a regular $m$-gon on the unit circle. Choose $h$ uniformly from those $m$ numbers and multiply label $j$ by $\zeta^{hj}$. Row $j$ and column $k$ acquire the factor $\zeta^{h(j-k)}$. If $j=k$ every factor is one. Otherwise their sum over $h$ is zero: multiply the geometric sum by $1-\zeta^{j-k}$ and you get $1-\zeta^{m(j-k)}=0$. Next shift all the labels cyclically by a uniformly chosen amount. Each diagonal block visits each position once. The resulting state is the pooled state times an independent uniform label, written $\operatorname{Tr}_2(a)\otimes I/m$, and likewise for $b$.
+
+Apply the same random moves to each preparation. Every individual move preserves $D$: it carries the two eigenbases around together with their weights and overlaps intact. Joint convexity bounds the bill for the two mixtures by that common bill. And the independent uniform label contributes nothing to the result. Each eigenvalue is divided by $m$, the $\ln m$ terms cancel in the log difference, and summing the $m$ identical contributions restores their original weight. Thus losing the label cannot increase $D$.
+
+\paragraph{Where the lost label comes from.} A quantum channel acts linearly on tables: choosing input preparations by a hidden coin gives the same mixture of their outputs. It must preserve total probability. It must also take positive states to positive states when it acts on one half of a larger preparation and leaves the other half alone. This latter requirement is called \emph{complete positivity}. We'll use these rules to build the extra label for any finite channel $\Lambda$.
+
+Take the input directions $|i\rangle$ and form the arrow $\sum_i|i\rangle\otimes|i\rangle$. Its outer product is a positive table; it doesn't have to be normalized for this calculation. Apply $\Lambda$ to the second part. The new table is still positive and its $i,j$ block is $\Lambda(|i\rangle\langle j|)$. Here $|i\rangle\langle j|$ takes the $j$ component of an arrow and puts it in position $i$. Split the positive table into its perpendicular eigenvector outer products, absorbing the square root of each nonnegative eigenvalue into its vector. Number the resulting vectors by $l$. Use block $i$ of vector $l$ as column $i$ of a table $K_l$. Then block $i,j$ of the outer-product sum is $\sum_l K_l|i\rangle\langle j|K_l^*$. This works for every $i,j$, so by linearity it works for any input table $X$:
+\[
+ \Lambda(X)=\sum_l K_l X K_l^* .
+\]
+For any input arrow $x$, preservation of the trace of its outer product gives $\sum_l\|K_l x\|^2=\|x\|^2$. Equivalently $\sum_l K_l^*K_l=I$.
+
+Now attach label $l$ to the corresponding arrow and keep all the terms together: $Vx=\sum_l K_l x\otimes|l\rangle$. The labels are perpendicular, so the squared length of this arrow is precisely the sum we just calculated. $V$ preserves lengths and inner products. Such a map is called an \emph{isometry}. Moving both preparations into the larger space this way preserves $D$ for the same eigenvalue-and-overlap reason as before; the additional empty directions carry zero weight in both. Trace out the labels in $VXV^*$ and just the terms with matching $l$ survive, giving back $\Lambda(X)$. Every channel in question can therefore be performed by a comparison-preserving embedding followed by the loss of a label. We have proved
+\[
+ D(\Lambda(a)\|\Lambda(b))\le D(a\|b).
+\]
+
+Try two short uses. Give a channel just one possible answer whatever you feed it. The output preparations then agree, with bill zero, so every input bill was at least zero. Now plan for the even state $I/m$, which charges $\ln m$ in every direction. The bill is $\ln m-S(a)$ in natural units. Its nonnegativity gives the entropy ceiling. If the box operation preserves that even state, its bill can only shrink while the plan stays fixed. The actual entropy must then rise or stay put, the condition our sealed box needed.
+
+\paragraph{Now tick the whole memory.} How do we keep from charging twice for a tie between two bits? Wash bit one, then bit two. A tie between 00 and 11 disappears in the first wash. By the time you get to the second there's nothing left of it to charge for. Here's that staircase argument written so we can check it for any number of bits.
+
+Write $E_i$ for a complete wash at site $i$ and $D_i$ for one noisy tick there. For a state $x$ put $c_i(x)=S(E_i x)-S(x)$, the height of one stair. It's also $D(x\|E_i x)$ in bits: read the logarithm of the washed table in a basis respecting its blocks. Only the unchanged diagonal blocks enter that trace. We've just proved $c_i(D_i x)\le q^2 c_i(x)$. For $j\ne i$, feed the two preparations $x,E_i x$ through the same channel $D_j$. Since $D_jE_i=E_iD_j$, contraction gives $c_i(D_j x)\le c_i(x)$. These operations commute entry by entry. A wash removes entries that differ at its site; a noisy tick multiplies those entries by $q$. The order can't change the result. In particular $E_iD_i=E_i$.
+
+For a list of sites $J$, let $E_J$ wash all of them, $D_J$ tick all of them, and $C_J(x)=S(E_Jx)-S(x)$. With an empty list the gain is zero. Add one more site $i$ to a list for which the squared bound holds, and put $y=D_Jx$. Look at the two rises after noise on all these sites:
+\[
+ C_{\{i\}\cup J}(D_i y)=c_i(D_i y)+C_J(E_i y).
+\]
+The entropy at the intermediate landing cancels because $E_iD_i y=E_i y$. For the first rise the dial gives $c_i(D_i y)\le q^2 c_i(y)$ and ticking the other sites gave $c_i(y)\le c_i(x)$. For the second rise $E_i y=D_JE_i x$, so the bound for the shorter list gives $C_J(E_i y)\le q^2 C_J(E_i x)$. Add up. On the right $c_i(x)+C_J(E_i x)$ is exactly the original climb. That proves the bound for the larger list and hence for the whole row.
+
+\paragraph{How many ticks will the room buy?} Call the coherence before a noise layer $C$ and the coherence after it $C'$. Their difference is the entropy gained in that layer: completely wash either end and you get exactly the same table, with one block per memory string. Let $\ell$ be the amount a successful final reading requires just after each tick. We've found $C'\le q^2C$. If $\ell\le C'$, then
+\[
+ (1-q^2)\ell\le (1-q^2)C'=C'-q^2C'\le q^2(C-C').
+\]
+This version doesn't divide by $q$, so we can keep a fair noise coin in the calculation. For $n$ box bits and a safe with $d_R$ independent directions, the complete joint reading has $2^n d_R$ possible answers. Even odds give at most $n+\log_2 d_R$ bits of uncertainty. If we start with $S_0$ bits of uncertainty, only $n+\log_2 d_R-S_0$ can be added. The operations between layers preserve the uniform state and hence cannot lower the entropy. That's the entire budget for the sum of the noise gains.
+
+What floor $\ell$ does the test require? Try the fair-flip endpoint first. One layer washes every memory bit completely. The box can still share a perfectly matching \emph{classical} label with the safe. It can read that label, bring in independent blanks or run a local decoder. None gives it the missing ties between different labels. We can actually count what such a decoder can do.
+
+Ask for $k$ pairs back and put $d=2^k$. The target arrow has amplitude $1/\sqrt d$ on each matching pair of strings $(i,i)$. For a pure input let $a_j(i)$ be its amplitude with string $i$ in the safe and box label $j$. Think of $a_j$ as one column of the starting table of amplitudes. The complete wash makes different columns alternatives whose \emph{probabilities} add. For the decoder write $b_{jl}(i)=\langle i|K_l|j\rangle$: starting from column $j$, branch $l$ contributes this amplitude to returned string $i$. The branch tables $K_l$ we constructed above are called Kraus operators, after the physicist Karl Kraus. Within one fixed $j,l$ we add the amplitudes for matching strings, then square. Between different $j,l$ we add those squared magnitudes:
+\[
+ F_{\rm wash}=\frac1d\sum_{j,l}\left|\sum_i a_j(i)b_{jl}(i)\right|^2
+ \ \le\ \frac1d\sum_j\|a_j\|^2\sum_l\|b_{jl}\|^2=\frac1d .
+\]
+The inequality bounds the matching sum by the product of the two arrow lengths. The last equality uses two separate counts. All input probabilities together give $\sum_j\|a_j\|^2=1$. For each fixed $j$, trace preservation gives $\sum_l\|K_l|j\rangle\|^2=1$. A chance mixture of pure inputs still obeys the same bound. For one pair that's at most one pass in two; a score above half at $p=1/2$ requires zero ticks.
+
+The same pass ceiling holds for \emph{any} separable comparison, meaning a mixture of states that are products across safe and box. Diagonalize each factor of a product and deal its eigenvectors with the eigenvalues as chances. Multiplying the two chances gives a mixture of pairs of pure arrows. Each pair satisfies the same matching-sum bound. Even if the arrows $a_i,b_i$ are written with their lengths left in, the pass probability in a mixture with weights $w_i$ is at most $\sum_i w_i\|a_i\|^2\|b_i\|^2/d=1/d$; the numerator is its total probability.
+
+Now give both the actual output and the comparison the final YES test. Call their pass chances $F$ and $s$, with $s\le2^{-k}$. The machine's own YES/NO entropy is $h(F)$. Planning for the comparison charges at least $k$ bits for a YES and at least zero for a NO. Subtract the machine's own entropy from the average charge and you get a lower bound of $kF-h(F)$ bits. This also works at $s=0$: if $F>0$ the bill is infinite, and if $F=0$ the claimed floor is zero. At $k=0$ nonnegativity already gives the stated bound.
+
+For one pair we can count the NO charge too. At $0<s\le1/2$ and $F\ge1/2$, compare the twin's plan with a fair plan. The inequality $\ln z\le z-1$ (the log lies below its tangent at one) gives
+\[
+ F\ln(2s)+(1-F)\ln(2(1-s))
+ \le (2F-1)(2s-1)\le0 .
+\]
+The left side is the fair plan's charge minus the twin's charge in natural units. Thus planning for the twin costs at least the fair coin's one bit per reading, and the excess is at least $1-h(F)$ bits. The comparison starts just after a chosen tick and ends with these two YES/NO distributions. The intervening decoder and test are shared. Contraction says the initial gap has to cover the final bill. This gives $\ell$ for the budget above.
+
+\paragraph{Which tick supplies the comparison?} Pick an actual tick $t$ of the film. Write $\omega$ for what the machine eventually hands back together with the safe. Make a second set of trials, wash all the box bits just after tick $t$, and use the same rest of the film. Call the second output $\sigma_t$. The gap $D(\omega\|\sigma_t)$, counted in bits, is at most the coherence $C'_t$ of the frame we washed. It needn't be the same gap for different frames. Apply the budget to each frame with its own gap in place of $\ell$, then add:
+\[
+ (1-q^2)\sum_{t=1}^T D(\omega\|\sigma_t)
+ \le q^2\bigl(n+\log_2 d_R-S_0\bigr).
+\]
+If $T>0$, pick a tick $t_*$ with the smallest of these bills. Its bill is no greater than their average. This supplies an actual comparison to use in a reading.
+
+What makes that particular comparison separable? In the frame after noise, keep the box string $j$ fixed in both row and column and call the remaining safe table $B_j$. It is positive: its quadratic form is the old one applied to an arrow with box label $j$. Its trace $w_j$ is the chance of that label. The chances add to one. If $w_j=0$ all the nonnegative eigenvalues of $B_j$ are zero, so discard this empty block. After the wash each remaining block has a safe state $B_j/w_j$ beside a definite box label $j$, with chance $w_j$. The rest of the computation applies one local decoder $\Lambda$ to the box. Its output beside that safe state is $\Lambda(|j\rangle\langle j|)$, still a separate state within this entry. Adding the entries with the listed chances gives the promised mixture. Minimizing the relative entropy over all such mixtures can only lower the bill relative to this actual $\sigma_{t_*}$.
+
+\paragraph{What could a reader notice?} Suppose the differences between three outcome probabilities are $+0.2,+0.1,-0.3$. Ask whether you landed on either of the first two. The YES chance changed by $0.3$. Adding the sizes of all three differences gives $0.6$, twice that change. The same trick works on quantum states if we choose the reading after looking at the two tables. Subtract $\sigma_{t_*}$ from $\omega$ and diagonalize that difference. Ask YES on the directions with nonnegative eigenvalues. If the two YES chances are $a$ and $b$, the difference $a-b$ is the sum of the positive eigenvalues. The eigenvalues add to zero since the two states have equal trace. Their absolute values therefore sum to $2(a-b)$. This last sum is the \emph{trace norm}, written $\|\omega-\sigma_{t_*}\|_1$.
+
+How much logarithmic charge do those different YES chances require? For a plan with chance $0<z<1$ of YES, subtract $2(z-a)^2$ from the binary bill in natural units:
+\[
+ H(z)=a\ln(a/z)+(1-a)\ln((1-a)/(1-z))-2(z-a)^2 .
+\]
+It is zero at the correct plan $z=a$. Its derivative is $(z-a)(1-2z)^2/[z(1-z)]$. The sign is nonpositive to the left of $a$ and nonnegative to the right, so $H(b)\ge0$. If $a$ is zero or one we drop its zero-mass term and take the continuous limit at the correct plan. If $b$ is zero or one, a finite bill requires $a=b$ anyway. We've proved the binary bill is at least $2(a-b)^2$ in natural units. It can't exceed the state bill for the same two inputs, by contraction under the YES test. Converting bits to natural units on that side gives
+\[
+ \|\omega-\sigma_{t_*}\|_1^2\le 2\ln(2)\,D(\omega\|\sigma_{t_*}).
+\]
+Use the very tick we chose for its small bill. Both this bound on the observable difference and the earlier bound on the bill now hold for one and the same comparison. This is the comparison used in Claim Ledger row 91b.
+
+\paragraph{Handing in a blank.} Put tomorrow's clean bit in the box today and leave it alone until it's wanted. To wipe a live bit, swap it with the waiting zero, then retire the slot that carries the old state. Try it first with two slips:
+\begin{center}
+\begin{tabular}{lcc}
+ & live slot & other slot \\
+before & old bit & waiting zero \\
+after & zero & old bit, retired
+\end{tabular}
+\end{center}
+Imagine that the old slip matched one locked in the safe. After the swap that match is between the retired slot and the safe. You can open the live slot all you like; you're going to find a zero. For the quantum comparison you may make \emph{any} joint reading of the live slots and the safe. Only the retired slot is hidden. Can you tell a simulated wipe from a real one that way?
+
+We already learned how to lose a label: add the table blocks for which the hidden row and column labels agree. Let $A_z$ be the table on the active slots, including the safe, in the diagonal block for retired string $z$. What the reader can see has table $\sum_z A_z$. A channel on the active slots is linear, so applying it to that sum gives exactly the sum of its actions on the blocks. Local dephasing of the retired string cannot change any diagonal block: all its row and column bits agree. A waiting zero has only its $(0,0)$ entry, equal to one, so noise leaves it alone. When we hand it in, the active state simply acquires that independent zero.
+
+Now pick one live bit to reset. Fix a row label and a column label for the rest of the active system, safe included. In one old block this leaves a two-by-two array $A(u,v)$ for the bit. After the swap the new live bit is zero on both indices. The retired bit carries the old indices $u,v$. Hide it again by summing its two diagonal entries. The new live array, for those fixed outside labels, is
+\[
+ \begin{pmatrix} A(0,0)+A(1,1)&0\\[2pt]0&0\end{pmatrix}.
+\]
+That is exactly a reset: the old bit has been traced out and replaced by a definite zero. We did the calculation for every pair of outside labels, including unequal ones. Hence it also covers an old bit entangled with the safe. Every old block contributes this way, with one new retired index to sum over.
+
+At the start there's just one block. We've checked every permitted next operation on its block sum: live work, noise, handing in a waiting zero and resetting a live bit. Induction over the schedule now gives the same active table at the final read. If the schedule uses $m$ handings and resets altogether, the sealed simulation needs $m$ extra bits, all initially clean. Its entropy room is larger by $m$. For one pair, $F>1/2$ and $q\ne0$, the budget therefore reads
+\[
+ (1-q^2)T(1-h(F))\le q^2(n+m+1-S_0).
+\]
+Dividing by $q^2$ and moving the initial room to the other side gives the promised lower bound on fresh sheets. A reader who was only given the live slots and the safe would get precisely the same statistics from either way of paying it.

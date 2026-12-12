@@ -1,0 +1,35 @@
+\begin{thfigure}{Read down the page as time passes. In the first row all four rims rest on the strip. In the third row two cups stand open. The experiment has run. Its result is still waiting to be read.}
+\begin{tikzpicture}[x=1cm,y=1cm]
+  % a cup: \cupdown{x}{y}{colour} upside down, \cupup{x}{y}{colour} right side up
+  \def\cupdown#1#2#3{%
+    \begin{scope}[shift={(#1 |- 0,#2)}]
+      \fill[th lighthatch] (0.2,0) ellipse [x radius=0.3,y radius=0.055];
+      \fill[th-paper] (-0.25,0) -- (-0.15,0.58) -- (0.15,0.58) -- (0.25,0) arc[start angle=0,end angle=-180,x radius=0.25,y radius=0.05] -- cycle;
+      \foreach \t/\o in {0.45/0.22,0.62/0.35,0.76/0.5,0.88/0.72}{\draw[#3,line width=0.28pt,opacity=\o] ({0.25*\t},-0.03) -- ({0.15*\t},0.56);}
+      \draw[#3,line width=0.75pt,line join=round] (-0.25,0) -- (-0.15,0.58) (0.15,0.58) -- (0.25,0) arc[start angle=0,end angle=-180,x radius=0.25,y radius=0.05];
+      \draw[#3,line width=0.75pt] (0,0.58) ellipse [x radius=0.15,y radius=0.032];
+    \end{scope}}
+  \def\cupup#1#2#3{%
+    \begin{scope}[shift={(#1 |- 0,#2)}]
+      \fill[th lighthatch] (0.2,0) ellipse [x radius=0.3,y radius=0.055];
+      \fill[th-paper] (-0.15,0) -- (-0.25,0.58) -- (0.25,0.58) -- (0.15,0) arc[start angle=0,end angle=-180,x radius=0.15,y radius=0.032] -- cycle;
+      \foreach \t/\o in {0.45/0.22,0.62/0.35,0.76/0.5,0.88/0.72}{\draw[#3,line width=0.28pt,opacity=\o] ({0.15*\t},-0.02) -- ({0.25*\t},0.56);}
+      \fill[pattern={Lines[angle=40,distance=1.1pt,line width=0.36pt]},pattern color=#3] (0,0.58) ellipse [x radius=0.25,y radius=0.055];
+      \draw[#3,line width=0.75pt,line join=round] (-0.15,0) -- (-0.25,0.58) (0.25,0.58) -- (0.15,0) arc[start angle=0,end angle=-180,x radius=0.15,y radius=0.032];
+      \draw[#3,line width=0.75pt] (0,0.58) ellipse [x radius=0.25,y radius=0.055];
+    \end{scope}}
+  % the strip at each stage of the run: the stages written along it, a cup between each pair
+  \def\sx{2.3}
+  \foreach \k in {0,...,4}{%
+    \pgfmathsetmacro{\y}{-1.0*\k}
+    \draw[th faint,line width=0.4pt] (-0.85,\y-0.08) -- (4*\sx+0.85,\y-0.08);
+    \foreach \s [count=\i from 0] in {proposed,set up,run,read,recorded}{%
+      \ifnum\i=\k \node[th label,anchor=base] (n\i) at (\i*\sx,\y+0.04) {\s};
+      \else \node[th label,anchor=base,text=th-faint] (n\i) at (\i*\sx,\y+0.04) {\s};\fi}
+    \foreach \c [evaluate=\c as \p using int(\c-1)] in {1,...,4}{%
+      \coordinate (m) at ($(n\p.east)!0.5!(n\c.west)$);
+      \ifnum\c<\k \cupup{m}{\y}{th-ink}\fi
+      \ifnum\c=\k \cupup{m}{\y}{th-red}\fi
+      \ifnum\c>\k \cupdown{m}{\y}{th-ink}\fi}}
+\end{tikzpicture}
+\end{thfigure}

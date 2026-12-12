@@ -1,0 +1,159 @@
+\subsection{Reaching the root with the last penny}
+\label{last-penny-construction}
+
+Give me the height-35 tree in its bare room of 37 pennies. I'll stop with a penny on its root. Now put that whole tree under a new parent. Having the child's answer ready is one thing. Where will the penny for its parent come from? We'll keep two scores for the same tree. The first is the fewest marks to reach its root. For the second we want a board with its root held and at least one penny still in hand. You may keep playing after the first root placement to get that spare. We need to know when the second job costs more than the first.
+
+\paragraph{Keeping a spare on the climb.}
+Hold the penny under square 1 and leave it there. Call it the foot. On a path in the tree, keep the other required child at each fork held as well. None of these pennies is among the $p$ spares in your hand. With those $p$ spares you can reach any of the first $2^p-1$ squares above the foot. Here's a particular play whose final pennies we can locate.
+
+With one spare, square 1 is a single placement. With $p\ge2$ and a target $n\le 2^{p-1}$, you can leave $n$ alone. For $n\ge2$ split the distance into two positive stretches differing by at most one. Each is at most $2^{p-2}$. Make the first stretch clean with at most $p-1$ pennies. Hold its endpoint and do the second with at most $p-1$. Hold the target while you reverse the first stretch. Just one of the $p$ pennies is down at the finish. Distance zero needs none.
+
+For a more distant target, first clean the stretch of $2^{p-1}$ squares. Hold its endpoint. With $p-1$ pennies reach the remaining $n-2^{p-1}$ squares by this same rule. The final board consists of the held endpoint and whatever the shorter play leaves. For five pennies going to 30, the large stretches end at 16, 24 and 28. Two pennies can clean the last two squares, leaving 30. Four down, one in hand. At 31 the last two pennies instead have to reach three more squares from 28, leaving 30 and 31 both held. All five are down. The same count proves by induction that this play leaves a spare whenever $n<2^p-1$. In the long case the remaining distance is then strictly less than $2^{p-1}-1$, so the shorter play leaves a spare. In the clean case one down leaves a spare for $p\ge2$. The only shorter trip for $p=1$ has length zero.
+
+\paragraph{Two places to spend one mark.}
+First we need a way to clear a subtree cheaply. To leave a parent alone, clean the left child, reach the right child without marks and keep one spare for the parent. Place it, spend a mark removing the clean left root, and reverse the right-hand play. Check the room during reversal. Where the forward play held the left root outside the right subtree, the backward play holds the parent. Both take one slot. Inside the right subtree each move sees exactly the same child answers on the reverse trip.
+
+For a height-four parent, clean its height-three left half in six pennies. In the right half hold its two left branches and its height-one foot, all clean. There are two spares in that half's five-slot allowance. Clean the two-square climb with those two spares. One is back in hand. For a height-$j$ parent with $6\le j\le132$, clean the left half using at most $j+3$. The right has $j+2$ slots. Along its right edge prepare the left branches, then the height-five foot. A left branch of height $i\ge6$ uses $i+4$ slots with $j-2-i$ earlier roots held. A height-five branch or foot needs eight. The foot has $m=j-6$ earlier roots waiting, so even that last preparation fits in $j+2$. With the foot and those $m$ roots held, the right half has seven spares to climb $m\le126$ squares. At least one is back in hand by the preceding count. This proves the promised one-mark cleanups.
+
+Now take the whole tree at height $h\ge6$ in $h+2$ pennies. Walk its right edge to a height-four foot. Clean each left child of height six or more for one mark. Within the ranges used here those cleanups are available. At a parent of height $j$, the $h-j$ earlier roots leave $j+2$ slots for that child. The last two left children, at heights five and four, clean for free in eight and seven slots. The height-four foot cleans for one mark in the six slots left for it. For $h\le133$ this preparation spends $(h-6)+1=h-5$ marks. Hold the $h-4$ left roots and the foot. Five pennies remain for a path of length $h-4$. Their free reach of 31 gives the $h-5$ play through height 35.
+
+Put a new foot at 16 and you can extend the trip. Make the first sixteen squares clean, then lift the old foot for one mark. The new foot occupies its slot. Five spares can reach another 31 squares on the portion whose left inputs are still held. The total reach is $16+31=47$, enough through height $4+47=51$.
+
+Try spending that mark on a side branch instead. The goal is a path of 32 to 62 squares. Reach 30 with the five climbing pennies. We located the pennies at 16, 24, 28 and 30. Use the spare to place 31 while both its inputs are still there. Now lift its left input, the root of a branch prepared just for this placement. That costs at most one mark. Leave 31 down and reverse all the moves that brought you to 30. During the original trip a slot was occupied by that left input. During the return it is occupied by 31. Squares 1 through 30 have every input they had before. When the return ends, 31 is the only penny on the path above the original foot. There are five spares once more. Use them to reach up to 31 farther, since every left input above 31 is still in place. That covers height $4+62=66$ in $h-4$ marks.
+
+\paragraph{What the parent has to pay.}
+We need a lower bound that will hold even for somebody who works both branches at once. Give each node an address. Write 1 for the whole root. Append a 0 for a left turn or a 1 for a right turn. The right child is 11 and its left child is 110. Watch just the right subtree. Drop the direction that got you into it and those addresses become 1 and 10. The child relationship is unchanged. A leaf still reads its source. Discard moves outside your subtree. Each retained lift sees exactly the same children and costs exactly what it cost before. Any board with a penny held outside leaves at most the original stock minus one penny available inside.
+
+To avoid losing track of which tree we're measuring, let $h$ now be the height of a \emph{child}. The whole parent tree has height $h+1$ and $h+3$ slots. Just before its root is first placed both child roots are down. Wind back to the last board where either side was empty. Call that side $R$, the other $L$. The letters label the order of work. The picture can be turned over. The next move fills $R$, so $L$ was already occupied there. Through the first parent placement $R$ has had to reach its own root from empty in at most $h+2$ slots. In particular the height-five exclusion of a zero-mark bare-room reach propagates to every height above five.
+
+Two consequences let us charge $L$ for a move of its own. For $h\ge6$ a height-$h$ tree cannot finish clean without a mark in $h+3$ slots. Reverse a supposed clean play from the lone root. Before its first lift both children must be held, the root still occupies a slot, and one side has reached its root from empty while the other stayed occupied. That leaves $h+1$ slots for height $h-1$, which needs a mark in this room. Also, a height-$h$ tree starting with just one nonroot penny cannot reach its root unmarked in $h+2$ slots. One child subtree starts empty. Immediately before the root placement both child roots are held. Looking back to the last empty side gives the same forbidden height-$(h-1)$ reach in $h+1$ slots. The argument works from an entirely empty board too.
+
+Somewhere in its climb $R$ holds $h+2$ pennies, since a height-$h$ tree cannot reach its root in less room even with unlimited marks. $L$ holds the one penny left. If it is $L$'s root, watch $L$ from the start to that board. Its clean finish in at most $h+3$ slots cost a mark by the first consequence. If its singleton is elsewhere, watch from that board to its next root placement. Now $R$ stays occupied, leaving at most $h+2$ for $L$. By the second consequence this part of $L$'s play cost a mark. Either way one mark belongs to $L$ in addition to the cost of $R$. Starting with height six at one mark gives the lower bound $h-5$ for a tree of height $h\ge6$.
+
+Write $\mu(h)$ for the minimum marks for a reach in bare room and $\mu_s(h)$ for the minimum with a spare at the finish. Here is where the spare earns its own letter. Look at the instant \emph{before} placing the whole parent. It needs an empty slot. $L$ still holds a penny. Out of $h+3$ slots, $R$ therefore holds at most $h+1$ pennies. Its play, with an allowance of $h+2$, has met the spare condition. The lower bound for the parent is thus $\mu_s(h)$ marks on $R$ plus at least one on $L$. Conversely, clean the left child for one mark in $h+3$, hold its root, and give the right child its best spare-slot play in $h+2$. Place the parent in the spare. For $6\le h\le132$ the two directions give
+\[
+\mu(h+1)=1+\mu_s(h).
+\]
+
+How far apart can the two scores be? A spare-slot finish already counts as a reach. If a cheapest reach ends full, keep its root and lift one other penny. That costs at most one mark. So the spare costs either nothing extra or exactly one extra. In the first case the next height costs one mark more than this height. In the second it costs two more. That's a test for a jump. Does \emph{any} cheapest play end with the root held and a penny in hand? One full board from one good play cannot settle that question. Through 35 we can already match the $h-5$ lower bound. Through 66 the construction is at most one above it, and through 133 the three-mark foot construction is at most two above it. To locate the jump we now have to rule out every cheaper finish.
+
+\paragraph{Why the first extra mark is forced at height 36.}
+Lay out 38 pennies for the height-36 tree. Can we reach its root for 31 marks? Follow one route from the root down to a height-five tree. There are 31 forks on the way, each with a second branch hanging off to one side. Imagine having the root of every one of those branches ready and held. Cover those 31 pennies with your hand. You have seven left to play on the little tree and the 31 squares above it. Each of those squares still needs the square below. Its other input is under your hand.
+
+That picture suggests a cheaper board to search. There's a catch. Whoever plays on the full tree is entitled to lift a penny under your hand and use the room. Why should our smaller board tell us anything about that play? Here's the precise claim. For $6\le H\le133$, give the full tree $H+2$ pennies and $H-5$ marks. It can reach its root exactly when seven pennies and at most one mark can reach the end of a strip of length $H-5$ above a height-five tree. At this point the little tree still has all its separate branches.
+
+Take a play at that price. We'll shorten the tree one fork at a time. Call its present height $h+1$ and leave any strip already made above it in place. Before the tree root first goes down the strip is empty. As before, find the last board with an empty child subtree. Call that side $R$ and the occupied side $L$. While $R$ climbs from empty there comes a board on which $L$ holds just one penny. For $h\ge6$ we can charge a mark to $L$ itself. If that penny is its root, $L$ has finished clean and paid the mark already. If the penny is elsewhere, $L$ must pay to get from there to its root while $R$ stays occupied. Those are the two exclusions we just proved. At $h=5$ we only claim the occupied slot.
+
+Could either child subtree empty out later? The first placement of the parent has already cost the whole budget of $(h+1)-5$ marks. Look from that placement, when both child roots are held, to the first later board on which one side is empty. Throughout, the other side takes up at least one slot. Keep only the moves in the side that empties and run them backwards. They are all free. You would have reached a height-$h$ root from empty in $h+2$ pennies for no marks, which is impossible for $h\ge5$. So $L$ keeps at least one penny down all the way from our cut to the end. It needn't be the same penny.
+
+Start again at the cut and cover $L$. Nothing is showing. $R$ is empty and neither the parent nor anything above it has yet been placed. Keep the moves you can see. The parent now needs only the root of $R$, so lifting it can't cost more. Each other visible move still has its old inputs. Since $L$ held a slot throughout, the new play fits in $h+2$ pennies. For $h\ge6$ we have also removed at least one mark, whether $L$ spent it before or after the cut. That leaves at most $h-5$ marks. At the last cut ($h=5$) we have seven pennies and one mark. The old parent at each cut has become one more square on the strip.
+
+For the way back, prepare the omitted branches from the top down. While cleaning a side branch of height $j$, the $H-j-1$ roots already waiting leave $j+3$ slots. For $j\ge6$ the one-mark cleanup fits there. The last branch has height five and cleans in eight slots for free. At height 36 that's thirty marks spent and 31 roots held. At general height $H$ it's $H-6$ marks and $H-5$ roots. We have seven pennies and one mark left. Replay the small board's moves. Every second input you need for the strip is waiting where you left it. This proves both directions.
+
+Now make the small board even easier. Fold only the tree at its foot. Walk left then right from its root. Walk right then left instead. The two places you reach share cell 4 in the drawing. In general, two places share a cell if the walks to them take the same number of steps and the same number of right turns. Put a penny on the cell whenever at least one of its places is occupied. If both are occupied and you lift just one, leave the cell alone.
+\input{figs/ch22-folded-foot.tex}
+
+At depth $d$, cell $(d,i)$ has $i$ right turns. Its children are $(d+1,i)$ and $(d+1,i+1)$. Placing a penny on a previously empty cell therefore has both inputs when the tree placement had them. A free lift of the last penny in a cell stays free for the same reason. A paid lift costs at most one mark, and folding can only reduce the number of pennies down. The leaves can still be placed or lifted freely within the stock. Thus every tree play gives a folded play. This time we need only that direction. Failure even on the folded board rules out a play on the tree.
+
+The circles are numbered across each row, starting at zero. Circle $(d,i)$ has number $d(d+1)/2+i$. Keep the 31 strip squares separate and number them 21 through 51. Our target is square 51, the 31st square on the strip. To write down a board, use one bit for each place, set to one if it holds a penny. In the table each board also has a label, the fewest marks spent getting there.
+
+Try one entry. Place 15 and 16, place 10, then lift 15. So far the bill is zero. Lifting 10 now costs one mark because 15 is missing. That leaves just 16. What label goes beside the board with just 16? Zero. You could have started by putting a penny there. A route can spend more than the best price beside its final board.
+
+There are 279,411 entries, of which 97,675 have label zero and 181,736 have label one. Here is how to check that the table covers every play we need.
+\begin{enumerate}
+\item The empty board has label zero. Every listed board has at most seven pennies down and square 51 empty.
+\item Take any listed board $B$ with label $c(B)$. Try every legal move. A placement needs an empty slot and all its inputs. A lift missing any input costs one mark. Every other legal move costs zero. If the charge $a$ keeps $c(B)+a\le1$, the resulting board $D$ must be listed, with $c(D)\le c(B)+a$.
+\end{enumerate}
+Start empty and follow any play costing at most one mark. At the start the table label is zero. If the present board's label is at most the amount spent so far, the second check keeps the next board in the table with a label at most the new total. That takes us through every move. The first check says square 51 is empty on every one of those boards.
+
+To reproduce the table, give the empty board label zero and put it on a list of boards still to visit. Take one off, try every legal move and add its cost to the label. Discard totals above one. If the resulting board is new or the total improves its old label, record the total and put the board on the list. Stop when the list is empty. There are finitely many boards, and after a board has a label the only possible improvement is from one to zero. Each recorded price comes from an actual play. The two checks then show that a cheaper play couldn't have been missed.
+
+Back on the whole tree, 31 marks fail at height 36. The side-branch construction succeeds with 32. From there every additional height costs at least one more, so $\mu(h)\ge h-4$ for all $h\ge36$. The construction matches that price through 66. Between 67 and 133 the two prices still in the running are $h-4$ and $h-3$. Once the price rises to the upper one it can't go back, because the next height must cost at least one more. Can we reuse the same proof to tell where it rises? At the higher budget there may be a mark left after the parent goes down. A child subtree could empty with a paid lift, and then we couldn't play its moves backwards for free.
+
+\paragraph{What has to give on the way to 67.}
+At height 67 we have 69 pennies. Could we do the job for 63 marks? The cutting argument still works down to height 35. Each parent of height $j\ge36$ costs at least $j-4$ just to reach. That's the whole remaining budget at that cut. The side we cover can't empty later, so we can leave a slot and at least one mark out of the next play. For the trip back, clean that sibling for one mark and keep its root down. Make 32 such cuts at height 67. What remains is a height-35 tree with 32 squares above it, 37 pennies and 31 marks. A play on either board gives a play on the other. More generally, for $36\le H\le133$, replace 32 by $H-35$. The reduced stock and mark budget stay at 37 and 31. Here the earlier proof runs out. The root at height 35 costs 30. You could still have a mark in hand after placing it.
+
+Suppose we keep cutting below 36 anyway. At each fork pick the side last started from empty as before. While its sibling stays occupied we can still take that sibling out of the picture. Each cut removes a slot, and it removes at least one mark when the child height is six or more. Suppose every sibling stays occupied right to the end. We get to a height-five foot with seven pennies and at most two marks. For $52\le H\le133$ the strip above it has at least $52-5=47$ squares. Getting any farther requires first reaching position 47. Can we even get that far?
+
+Go back to the numbered triangle and cover its bottom row, 15 through 20. Say you have four pennies down in the part you can see and you want to place 10. In the real drawing you'll need 15, 16 and the new penny. Four plus three fits. Five plus three doesn't. To \emph{lift} 10 for free you need space for the same pair below, but 10 is already among the visible pennies. Five down leaves just enough room. Six down means you must pay. Use these rules at all five places just above the covered row. With $n$ visible pennies, allow placement there if $n+3\le7$ and a free lift if $n+2\le7$. Otherwise a lift costs one. This easier board allows the leaves to be ready whenever there is room for them. Any real move it can see is still legal and costs at most its old price. Elsewhere keep the old rules.
+
+Now number the 15 visible circles 0 through 14. The strip starts at 15 and its 47th square is 61. Run the same list from empty with a two-mark budget, using the new rules at 10 through 14. Count 4,137 boards at price zero, 36,508 at one and 1,153,555 at two. Check the empty start, the seven-penny cap and every affordable successor just as before. Square 61 is bare in every row. That rules out reaching position 47 even here.
+
+What did the failed climb tell us about the full tree? Somewhere between parent heights 6 and 35 a sibling we'd hoped to keep covered has to empty after the parent is placed. Call that parent height $j$. Just getting the parent down spends at least $j-5$ marks. Emptying either side later spends at least one more, by the backward-play argument. We have at most $j-4$ in all. So we know precisely when the money goes. By the first placement we've spent exactly $j-5$, and the rest of the play spends exactly one mark. That's a necessary feature of every play at this price from 52 through 133. We saw it happen when we lifted the side input of square 31 on the way to height 66.
+
+Once one side is empty and all the marks are gone, watch the parent. Could you change it? Either placing it or lifting it for free would require both child roots together again. Write $h=j-1\ge5$ for the child height. Before both roots were held, there'd have to be a last board with one side empty. From there one child would reach its root from empty in $h+2$ of the $h+3$ slots, while the other side held the remaining slot. We've already ruled out doing that for free. So a parent that's held stays held, as square 31 did. A parent that's bare stays bare too.
+
+\paragraph{Why the second extra mark is forced at height 67.}
+Follow the last mark. After it is spent, every remaining lift needs its children on the board. A penny whose child can never be put back is stuck there for the rest of the play. We'll find such a penny above the foot and count what room is left to climb.
+
+Try to reach the height-67 root in 69 pennies for 63 marks. Stop the play the first time the root goes down. Cut as before until you meet the first sibling $L$ which later empties. We know there is one because even the easier board couldn't reach position 47 for two marks. Here we have a tree of some height $6\le j\le35$ topped by a strip. We have $j+2$ pennies and at most $j-4$ marks. Call the child height $h=j-1$ and the side last started from empty $R$. Number the route by height above the five-high foot. The parent we are watching stands at $j-5$. The goal, way above it, is at $67-5=62$.
+
+Stop for a look the first time after the parent goes down that either child subtree becomes empty. Call this board $t$. Don't assume yet which child emptied first. By the parent placement we've paid at least $j-5$. The side that emptied must itself have spent a mark since then. Otherwise reverse its free moves from empty to its root, with the other side taking one slot all the way. That would reach a height-$h$ root for free in $h+2$ slots. There goes the last mark. From $t$ onward the parent stays as we find it.
+
+If the parent is held, we have our stuck penny. If it's bare, look up the strip. There must already be a penny somewhere above the parent. With the parent permanently bare you couldn't place the first one there, let alone get to the goal. Take the lowest penny you see. Every square between it and the bare parent must stay empty, starting with the one just above the parent. The penny you picked has no way to recover its support. It stays too. Call this fixed penny the anchor.
+
+We can now tell which side actually emptied. Look at the other side from the parent placement onward. It has spent no marks in that interval. Until $t$ the first side kept a penny outside it. After $t$ the anchor does that job. If the other side ever emptied, reversing just its moves would give the forbidden free reach again. Only one side can empty, and we picked $L$ because it does. So the last mark went on $L$.
+
+Watch $R$ alone from its empty start. Before $t$, $L$ takes a slot. From $t$ on, the anchor takes one. That leaves the bare stock $h+2$ for $R$ throughout. For $h\ge6$, $L$ already paid once before the parent went down and once more to empty out. That leaves at most $j-6=h-5$ marks on $R$. At $h=5$, subtract the last mark alone and at most one remains. $R$ has reached its own root by $t$ at its floor price. Make the ordinary cuts inside $R$. They follow the route down to the five-high foot before $R$'s root first goes down. They identify $h-5=j-6$ separate sibling branches, each still taking at least one slot from then to the finish. The foot has reached its root by $t$ in seven slots for at most one mark.
+
+Two counts tell us what can move up the strip after $t$.
+\begin{enumerate}
+\item \emph{Where is the anchor?} Replay up to $t$ from the last empty start of $R$, hiding $L$ but this time keeping the upper strip visible. Even the final lift in $L$ makes no change to the visible board, so this prefix fits in one fewer slot. The calculation for $R$ still bounds the price. No strip move preceded the parent, and after the parent the only mark went on $L$. Cutting to the five-high foot gives seven pennies and at most one mark. Our first table says this can't reach position 31. The anchor is at or below 30 and everything from 31 up is empty at $t$.
+\item \emph{How many pennies can the foot give back?} Take the full numbered triangle, by itself, with seven pennies and one mark. Put a check on the scoresheet the first time circle 0 gets a penny. Keep the check even if the penny comes off. It takes no slot on the board. Use the same list of boards and prices, keeping separate rows for checked and unchecked histories of the same board. To reproduce the check as a bit, use bit 21. Start it at zero and set it to one whenever the board after a move holds the root. Once one, leave it one. The list has 97,675 rows at zero marks and 37,724 at one. Check the empty start, room and successors as before. Every checked row has at least two occupied circles. Only the actual root maps to circle 0, and two occupied circles require at least two actual pennies. So the foot keeps at least two pennies down after its first root visit, wherever they move.
+\end{enumerate}
+
+Count the slots at $t$ and from there on. The $j-6$ occupied branches, the foot and the anchor are separate. All are below position 31 or off the strip. Count the pennies we can still use on the upper strip.
+\[
+ \underbrace{j+2}_{\text{whole stock}}
+ -\underbrace{(j-6)}_{\text{side branches}}
+ -\underbrace{2}_{\text{foot}}
+ -\underbrace{1}_{\text{anchor}}=5.
+\]
+Give the climber every advantage. Pretend 30 is always held, available as a free starting point. From 31 on we start empty and we have no marks. Five pennies can get only $2^5-1=31$ squares farther. Starting at 30 lands us at most at 61. We needed 62.
+
+That missing square costs the extra mark. At height 67 we need at least 64. Every further height costs at least one more, giving $\mu(h)\ge h-3$ for every $h\ge67$. The play below attains that price through 133. Here are the exact scores for reaching the root in $h+2$ pennies:
+\begin{center}
+\begin{tabular}{ll}
+\textbf{Height $h$} & \textbf{Fewest marks}\\
+1 through 4 & 0\\
+5 & 1\\
+6 through 35 & $h-5$\\
+36 through 66 & $h-4$\\
+67 through 133 & $h-3$
+\end{tabular}
+\end{center}
+
+\paragraph{Where the three marks go.}
+We're going to leave the height-six root alone in eight pennies for three marks. First clean its left child using the unmarked height-five construction. That takes 599 ticks. Leave its single root penny down. There are seven left for the right child. For the two lists below give that right subtree its own addresses, starting with 1 for its root. Place $v$ if it's bare and lift it if it's held. The children of $v$ are $2v$ and $2v+1$ unless it's a leaf (32 through 63). Begin the first list with the right subtree empty. Try just eight ticks. The first four cover leaves 32, 34, 33 and 35.
+Now both children of 16 are covered (32 and 33), so tick five covers 16.
+The other two leaves let tick six cover 17. The pennies on 16 and 17
+let tick seven cover their parent, 8. Why does 16 turn up again at
+tick eight? Its children are still there. You can take the penny on
+16 back for free, and the penny on 8 stays put. Read the rest of the
+list with that same rule, charging a mark for a removal when the
+children it needs are missing.
+\begin{verbatim}
+32 34 33 35 16 17 8 16 36 32 38 33 37 34 35 39 18 36 37 19
+9 38 4 9 38 19 40 38 36 39 37 18 32 36 37 33 16 8 42 16
+41 32 34 33 35 17 34 35 43 20 21 40 10 21 44 42 46 43 40 20
+45 40 41 47 22 44 45 23 11 46 5 47 2 5 11 44 45 22 40 44
+41 45 20 40 46 41 47 23 42 46 47 43 21 10 32 21 34 42 40 43
+41 20 33 40 41 35 16 32 33 17 8 17 36 34 37 35 18 36 32 37
+33 16 38 32 33 39 19 38 9 4 32 9 38 19 34 38 36 39 37 18
+33 36 37 35 16 32 17 8 48 17 50 34 49 35 32 16 32 33 51 24
+25 48 12 25 52 50 54 51 48 24 53 48 49 55 26 52 53 27 13 54
+6 13 54 27 48 54 49 55 24 48 52 49 53 26 50 52 53 51 25 12
+56 25 58 50 48 51 49 24 57 48 49 59 28 56 57 29 14 29 60 58
+61 59 30 60 56 61 57 28 62 56 57 63 31 62 15 63 7 15 3 30
+1 3
+\end{verbatim}
+The first list has 242 moves. On its 240th you lifted 30 with its children 60 and 61 both missing. That's mark one. After the final two moves, 1 and 3, check the right board. You should have $1,2,6,7,14,31$. Count the clean left root as well and seven pennies are down. Place the whole height-six root with the eighth. Lift the clean left root, whose children are gone. That's mark two. Keep the whole root and carry the same six right-hand pennies straight into this last list.
+\begin{verbatim}
+3 1 2 3 60 61 30 60 15 7 56 15 60 30 58 60 62 61 63 31
+57 62 63 59 28 56 29 14 48 29 52 58 50 59 56 28 54 56 57 49
+24 48 53 49 26 52 51 53 25 50 55 51 27 54 12 55 13 6 12 48
+13 52 49 24 54 48 50 49 51 25 53 50 51 55 26 52 53 27 54 55
+\end{verbatim}
+The first three moves of that last list tell the rest of the story. Place 3 on its two supports, 6 and 7. Lift the local root 1 while 2 and 3 are held. Then lift 2. Its children 4 and 5 are gone. That's mark three. The remaining 77 moves are free and clear the right side completely. To check the lists, cross a number off when you lift it and write it down when you place it. Check both children before each nonleaf move and count who's outside the right board as well. In the first list the left root takes one slot. In the second the whole root does. The count never exceeds eight. The clock reads $599+242+2+80=923$, and the lone penny left is the whole root.
+
+Now use that root as the foot of a taller tree. For $67\le h\le133$ clean each left sibling along the right edge down to height six. Each side branch costs one mark, including the height-six sibling beside the foot (it has nine slots for that cleanup). The $h-6$ branches and the foot together spend $(h-6)+3=h-3$ marks. Holding their $h-6+1$ roots in $h+2$ slots leaves seven pennies. Their free reach of 127 covers the $h-6$ squares above the foot, even at height 133. That supplies the play promised by the last row of the table.

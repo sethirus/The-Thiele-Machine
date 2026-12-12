@@ -1,0 +1,13 @@
+\begin{thfigure}{Cover the bottom row with your hand. Now you see what your friend sees. Lift your hand to find the slip you checked.}
+\begin{tikzpicture}[x=1cm,y=1cm]
+\foreach \x/\name in {0/first slip,5/second slip}{
+    \begin{scope}[xshift=\x cm]
+      \node[th label] at (1.65,2.6) {\name};
+      \foreach \y in {0,1.45}{\filldraw[fill=th-paper,th pen] (0,\y) rectangle +(3.3,.85);}
+      \node at (1.65,1.87) {2\qquad4\qquad7};
+      \node[th small] at (-.5,1.87) {front};
+      \node[th small] at (-.5,.42) {back};
+    \end{scope}}
+  \draw[th red,line width=1.2pt] (1.32,.45)--(1.53,.22)--(1.95,.68);
+\end{tikzpicture}
+\end{thfigure}

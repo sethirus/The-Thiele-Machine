@@ -1,0 +1,83 @@
+\subsection{How soon can a register show the answer?}
+\label{sec:plain-clock-bound}
+
+Remember putting 7 down twice in the table replay? Let's count every trip this time. Start with $S$ empty rows; give them names so you can follow the same row all afternoon. One tick flips one bit in one row. For bit $j>1$, a different row must hold the whole predecessor $j-1$. The input authorizes bit 1. No wipes this time, and put the whole-row button away. Stop as soon as any row holds just the bit you asked for.
+
+Watch one row go from a whole 3 to a whole 5. You might put 5 in before you take 3 out, or take 3 out before you put 5 in. Count with a finger on that row. Either way it's at least two changes \emph{in that row}. Somebody else's busy afternoon can't turn off your 3. Getting from blank to your first whole word needed at least one change.
+
+Suppose you want the whole 10. The first time bit 10 went into any row a different row had to show 9 alone. How did its 9 get there? When bit 9 first went in, some row had to show 8 alone. Follow that back to 1. By the time you hold up 10 you've had ten different whole answers on show. Put a tick on a slip beside each the first time anyone showed it whole, and write down which row did it. With four rows at most four answers can be the first on their row's slip. Each of the other six or more follows a different whole answer on the same slip, at least two flips later in that row. Even if all four firsts took a single tick, that's $4+2\cdot6=16$ ticks.
+
+\begin{proof}
+Let $k$ be the requested whole answer and $t$ the tick when we see it. The predecessor argument gives one first appearance for each of the $k$ distinct whole answers from 1 to $k$. If $d>0$ are assigned to one row, the trip to its first costs at least one flip. Each of the $d-1$ intervals between its assigned answers costs at least two. A different whole word has one old bit to lose and one new bit to gain. Intervening mixtures, repeated visits and changes on other rows can't shorten that trip. This row contributes at least $1+2(d-1)=2d-1$ ticks. A row with no assignment contributes zero to our lower count. If $u$ rows received assignments, the $d$'s sum to $k$ and we subtract one for each of those $u$ rows. No tick has been counted in two rows, so $t\ge2k-u$. Since $u\le k$ and $u\le S$, both $k$ and $2k-S$ are floors:
+\[
+                     t\ \ge\ \max(k,2k-S).
+\]
+\end{proof}
+
+Can we do it in sixteen? Use the four registers as pennies. Put them on 1, 2, 3 and 4. Hold 4 still. In the table, do the lift first and put the freed penny on the next new square. A lift as well as a placement needs the left neighbor; for 1 you can always use the input.
+\begin{center}
+\begin{tabular}{@{}rrrr@{}}
+Lift & Place & Pennies after both moves & Tick\\
+\hline
+3 & 5 & 1, 2, 4, 5 & 6\\
+2 & 6 & 1, 4, 5, 6 & 8\\
+1 & 7 & 4, 5, 6, 7 & 10\\
+6 & 8 & 4, 5, 7, 8 & 12\\
+5 & 9 & 4, 7, 8, 9 & 14\\
+8 & 10 & 4, 7, 9, 10 & 16
+\end{tabular}
+\end{center}
+The last lift can use 7 and the last placement can use 9. We've matched the floor. In the first sweep, taking the low pennies off from right to left bought three new squares beyond 4. We kept 7 next and did the same thing with the block 5, 6, 7, leaving the older 4 in place to authorize the lift of 5. The block 8, 9 then bought one more square beyond 9.
+
+Try any positive stock $S$. First fill a block of $S$ consecutive squares after the input. In a block of length $r$, keep the right endpoint and lift the other $r-1$ pennies from right to left. After each lift put the freed penny one square beyond the current right end. Each lift still has its left neighbor, with the previous anchor or the input standing just before the block. Each placement has the rightmost penny to build from. The new block beyond the anchor has length $r-1$. Stop when the block has just one penny. The successive blocks have added $S,S-1,\ldots,1$ squares. Up to answer $S$ there was one tick per arrival. Each further square took exactly two more ticks. So the floor is attained for every $1\le k\le S(S+1)/2$, including stock one and answer one.
+
+With four rows that settles the first ten answers. With five it settles the first fifteen, ending at tick 25. What do the remaining reachable answers cost? Read vertically: each tick count belongs to the answer just above it.
+\begin{center}
+\begin{tabular}{@{}lrrrrrrrr@{}}
+Four rows, answer & 11 & 12 & 13 & 14 & 15 \\
+Minimum ticks & 20 & 24 & 28 & 32 & 38 \\
+\hline
+Five rows, answer & 16 & 17 & 18 & 19 & 20 & 21 & 22 & 23\\
+Minimum ticks & 29 & 33 & 37 & 41 & 45 & 49 & 53 & 57\\
+Five rows, answer & 24 & 25 & 26 & 27 & 28 & 29 & 30 & 31\\
+Minimum ticks & 61 & 65 & 71 & 77 & 83 & 89 & 97 & 105
+\end{tabular}
+\end{center}
+Here's how to obtain a play attaining each four-row time, and each five-row time through answer 28. Start with an empty strip and write down all the penny positions you can reach in one tick, then the new ones you can reach in two, and so on. For a reproducible order, try the squares from 1 up to the target in order on each board. Flip a penny only with the required neighbor, admitting a placement only if there's room. Whenever you write down a new position, put an arrow back to the board that gave it to you. The first time you see your target, follow the arrows back to empty, then read the moves forward. A placement flips one bit into a blank row. A lift flips it out under the same guard. Following the play checks its time and its final whole answer. Could a row holding a mixture have done better? That's a separate lower bound: we'll check four rows next and five in Section~\ref{sec:five-mix-clock}.
+
+\subsection{What four registers can do after answer ten}
+\label{four-register-certificate}
+
+How can we rule out a nineteenth-tick arrival at answer 11 even if every row may carry a mixture? Make cards for the boards. Across the top of each card put the words in its four rows in sorted order. You can sort by treating each bit pattern as a binary number, with bit 1 the lowest place. We've still got four rows on the card, including duplicates. Swapping two names carries every flip and its guard along to two distinct positions. If two rows read alike, choosing either as the destination leaves the same choices of guards in the other three. Sorting saves us from making a fresh card for every way to seat four identical starting blanks.
+
+On the blank card write tick 0. At tick 1 the only new card has a single whole 1. At tick 2 there are just two new cards. You can put 1 in a second row, or let the first 1 authorize putting 2 in a second row. Flipping the first 1 off takes you back to a card you've seen. Flipping 2 into the row holding the only 1 is out: a different row must supply the guard.
+
+Continue the same way. From every card first reached at tick $t$, try each destination. Flip bit 1, or flip the next bit after a whole answer in one of the other three positions. Sort the result. Write $t+1$ on a new card and pass over cards already found. This really gives the first ticks. If the penultimate card on a shortest trip had a shorter way in, you could follow that shorter trip and make the very same last move, after matching names if necessary. You'd beat your supposed shortest trip.
+
+Here's a count to compare if you make the cards yourself. Each pair of columns gives a tick and the number of \emph{new} cards at that tick. There are four pairs across the page.
+\begin{center}
+\begin{tabular}{@{}rr@{\qquad}rr@{\qquad}rr@{\qquad}rr@{}}
+Tick & New & Tick & New & Tick & New & Tick & New\\
+\hline
+0 & 1 & 10 & 3,899 & 20 & 125,611 & 30 & 287,202\\
+1 & 1 & 11 & 6,828 & 21 & 146,719 & 31 & 295,631\\
+2 & 2 & 12 & 11,229 & 22 & 167,898 & 32 & 302,240\\
+3 & 7 & 13 & 17,532 & 23 & 188,828 & 33 & 306,113\\
+4 & 22 & 14 & 26,082 & 24 & 208,826 & 34 & 307,765\\
+5 & 64 & 15 & 36,998 & 25 & 226,831 & 35 & 307,525\\
+6 & 183 & 16 & 50,439 & 26 & 242,191 & 36 & 303,925\\
+7 & 469 & 17 & 66,483 & 27 & 255,439 & 37 & 295,388\\
+8 & 1,046 & 18 & 84,841 & 28 & 267,311 & & \\
+9 & 2,083 & 19 & 104,813 & 29 & 277,839 & &
+\end{tabular}
+\end{center}
+
+There are 4,926,304 cards through tick 37. Their counts tell you how many to expect. How could you check the claimed floor without taking the card maker's word for the tick labels? Look at three things.
+\begin{enumerate}
+\item Find the four blanks together on a card labelled zero.
+\item From every card with label $d<37$, try \emph{every} legal flip. Find its sorted result on a card whose label is at most $d+1$. Check the four words themselves.
+\item Read each card. If one of its rows holds 11 alone its label must be at least 20. Do the same for 12, 13, 14 and 15 with limits 24, 28, 32 and 38. In particular no card through tick 37 can show a whole 15.
+\end{enumerate}
+Walk an actual play with a clock in your other hand. The blank card's label agrees at zero. If your current card's label is at most the elapsed time, the second check finds a card for your next move at most one higher. Up through tick 37 you can never have a card saying more ticks than you've actually spent. A nineteenth-tick arrival at 11 would therefore need a card labelled at most 19, while the third check requires at least 20. The same contradiction covers the other four goals. Even labels smaller than the true distances would do for this argument, provided every card passed all three checks.
+
+The four-row check passed on the full cards. To obtain the first arrival at 15 yourself, try the moves from the tick-37 cards as well; one successor holds 15 at tick 38. The checked penny plays reach all five answers on their stated ticks. That's why the numbers in the four-row table are exact even with the freedom to mix.

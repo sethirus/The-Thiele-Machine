@@ -156,3 +156,55 @@ Section Room.
 End Room.
 
 Print Assumptions room_needed.
+
+(* Even with no protected press, a total reset must have a resting target. *)
+Section NoRestingStart.
+  Variable St : Type.
+  Variable F : St -> St.
+  Variable rest : St -> bool.
+  Hypothesis F_rests : forall x, rest (F x) = true.
+
+  Lemma room_no_resting_start : forall starts all : list St,
+    starts <> [] -> NoDup starts ->
+    (forall x, In x starts -> rest x = false) ->
+    (forall x, In x all) -> S (length starts) <= length all.
+  Proof.
+    intros starts all Hs Hnd Hstart Hall.
+    destruct starts as [|x xs]; [contradiction|].
+    assert (Hfresh : ~ In (F x) (x :: xs)).
+    { intro Hin. specialize (Hstart _ Hin). rewrite F_rests in Hstart. discriminate. }
+    change (length (F x :: x :: xs) <= length all).
+    apply NoDup_incl_length.
+    - constructor; assumption.
+    - intros y _. apply Hall.
+  Qed.
+End NoRestingStart.
+
+(* A list of N nonresting starts plus one resting state realizes that bound. *)
+Section OneRestingTarget.
+  Variable A : Type.
+  Variable entries : list A.
+  Hypothesis entries_nodup : NoDup entries.
+  Hypothesis entries_complete : forall a, In a entries.
+
+  Lemma single_target_construction :
+    let starts := map (@Some A) entries in
+    let all := None :: starts in
+    let rest := fun x : option A => match x with None => true | Some _ => false end in
+    let reset := fun _ : option A => @None A in
+    NoDup all /\ (forall x, In x all) /\
+    (forall x, In x starts -> rest x = false) /\
+    (forall x, rest (reset x) = true) /\ length all = S (length entries).
+  Proof.
+    simpl. repeat split.
+    - constructor.
+      + intro Hin. apply in_map_iff in Hin as [x [H _]]. discriminate.
+      + apply FinFun.Injective_map_NoDup; [intros x y H; congruence | exact entries_nodup].
+    - intros [x|]; simpl; [right; apply in_map; apply entries_complete | auto].
+    - intros x Hin. apply in_map_iff in Hin as [a [<- _]]. reflexivity.
+    - rewrite map_length. reflexivity.
+  Qed.
+End OneRestingTarget.
+
+Print Assumptions room_no_resting_start.
+Print Assumptions single_target_construction.

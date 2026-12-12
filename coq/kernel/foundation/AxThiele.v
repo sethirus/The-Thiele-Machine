@@ -365,6 +365,52 @@ Proof.
   intro E. apply H. symmetry. exact E.
 Qed.
 
+(** Chapter 0's notebook. The current picture is on top, earlier pictures
+    lie underneath it. A stopped clerk leaves the entire book alone. *)
+Section Notebook.
+  Variable C : Type.
+  Variable next : C -> option C.
+  Variable allowed : C -> Prop.
+
+  Definition clerk_tick (c : C) : C :=
+    match next c with Some d => d | None => c end.
+
+  Definition notebook_tick (p : C * list C) : C * list C :=
+    let '(c, past) := p in
+    match next c with Some d => (d, c :: past) | None => p end.
+
+  Definition clerk_machine : AxSys nat nat_pre :=
+    mk_axsys nat nat_pre C unit (fun c _ => clerk_tick c)
+      (fun _ => 0) (fun _ => 0).
+
+  Definition notebook_machine : AxSys nat nat_pre :=
+    mk_axsys nat nat_pre (C * list C) unit (fun p _ => notebook_tick p)
+      (fun _ => 1) (fun p => length (snd p)).
+
+  Theorem notebook_projects_every_run : forall ticks c past,
+      fst (ax_run (X := notebook_machine) ticks (c, past)) =
+      ax_run (X := clerk_machine) ticks c.
+  Proof.
+    induction ticks as [|tick rest IH]; intros c past; [reflexivity|].
+    simpl. unfold notebook_tick, clerk_tick. destruct (next c); apply IH.
+  Qed.
+
+  Theorem notebook_is_thiele :
+      (exists c d, allowed c /\ next c = Some d) ->
+      ax_thiele notebook_machine (fun p => allowed (fst p) /\ snd p = []).
+  Proof.
+    intros [c [d [Hstart Hstep]]]. repeat split.
+    - intros p tick _. exact (Nat.le_refl 1).
+    - intros [here past] tick. apply nat_pre_le.
+      simpl. unfold notebook_tick. destruct (next here); simpl; lia.
+    - exists (c, []), [tt]. split; [split; [exact Hstart | reflexivity]|].
+      intro H. apply nat_pre_le in H.
+      simpl in H. unfold notebook_tick in H. rewrite Hstep in H. simpl in H. lia.
+  Qed.
+End Notebook.
+
+Print Assumptions notebook_projects_every_run.
+Print Assumptions notebook_is_thiele.
 Print Assumptions flat_obeys_toll.
 Print Assumptions flat_has_no_distinction.
 Print Assumptions flat_is_not_thiele.

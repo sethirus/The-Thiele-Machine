@@ -1,0 +1,103 @@
+% thiele-hand.sty: the book's hand-drawn figures.
+% Black ink on warm paper, a pen line that wavers the way a hand does, an
+% engraver's hatching for shade, and one crimson for the thing to notice.
+\ProvidesPackage{thiele-hand}[2026/11/08 Hand-drawn figures]
+\RequirePackage{tikz}
+\usetikzlibrary{arrows.meta,calc,decorations.pathmorphing,patterns,patterns.meta,positioning,fadings,shadings,intersections}
+\pgfmathsetseed{1846}
+
+\definecolor{th-ink}{RGB}{34,30,28}
+\definecolor{th-paper}{RGB}{247,243,234}
+\definecolor{th-red}{RGB}{160,38,30}
+\definecolor{th-faint}{RGB}{140,132,124}
+
+\tikzset{
+  % the pen: smooth, with a second faint pass a hair off the first (see \thline)
+  th pen/.style={draw=th-ink,line width=0.8pt,line cap=round,line join=round},
+  th ghost/.style={draw=th-ink,line width=0.3pt,opacity=0.45,line cap=round,line join=round},
+  th red/.style={draw=th-red,line width=1.2pt,line cap=round,line join=round},
+  th faint/.style={draw=th-faint,line width=0.55pt,line cap=round},
+  th tip/.style={-{Stealth[length=3mm,width=2.2mm,round]}},
+  % the engraver's shading: fine lines, then crossed for deeper shade
+  th hatch/.style={pattern={Lines[angle=40,distance=1.2pt,line width=0.36pt]},pattern color=th-ink},
+  th xhatch/.style={pattern={Lines[angle=-40,distance=1.6pt,line width=0.3pt]},pattern color=th-ink},
+  th lighthatch/.style={pattern={Lines[angle=40,distance=2.4pt,line width=0.3pt]},pattern color=th-ink},
+  th label/.style={font=\itshape\small,text=th-ink},
+  th small/.style={font=\itshape\footnotesize,text=th-ink},
+  th caps/.style={font=\footnotesize\scshape,text=th-faint},
+  th redlabel/.style={font=\itshape\small,text=th-red},
+}
+
+% \thline[style]{path}: a line drawn twice, the way a hand goes over it.
+\newcommand{\thline}[2][th pen]{\draw[#1] #2; \draw[th ghost,shift={(0.025,-0.02)}] #2;}
+% \thring[style]{x}{y}{r}: a hand-drawn ring, smooth and a little uneven.
+\newcommand{\thring}[4][th pen]{%
+  \draw[#1] plot[smooth cycle,tension=0.8,samples at={0,36,...,324},variable=\t]
+    ({#2+(#4)*(1+0.022*rand)*cos(\t)},{#3+(#4)*(1+0.022*rand)*sin(\t)});}
+% \thdot{x}{y}{r}: an open dot. \thshut{x}{y}{r}: a dot shaded the way an engraver shades.
+\newcommand{\thdot}[3]{\thring{#1}{#2}{#3}\thring[th ghost]{#1+0.02}{#2-0.02}{#3+0.025}}
+\newcommand{\thshut}[3]{\fill[th hatch] (#1,#2) circle (#3); \fill[th xhatch] (#1,#2) circle (#3);\thdot{#1}{#2}{#3}}
+\newcommand{\thhalf}[3]{\fill[th hatch] (#1,#2) circle (#3);\thdot{#1}{#2}{#3}}
+
+% Pennies on a strip of squares. A figure sets \thcw and \thch, the width and
+% height of a square, and \thpr, the radius of a penny, and then lays strips at
+% whatever heights it likes. Square 0 is the input and is always hatched.
+\newcommand{\thcw}{0.9}\newcommand{\thch}{0.8}\newcommand{\thpr}{0.26}
+% \thstrip{y}{n}: squares 0 to n lying at height y, with the strip's shadow
+\newcommand{\thstrip}[2]{%
+  \fill[th lighthatch] (0.07,{#1-0.07}) rectangle ({(#2+1)*\thcw+0.07},{#1+\thch-0.07});
+  \fill[th-paper] (0,{#1}) rectangle ({(#2+1)*\thcw},{#1+\thch});
+  \fill[th hatch] (0,{#1}) rectangle (\thcw,{#1+\thch});
+  \foreach \thi in {1,...,#2}{\draw[th pen,line width=0.45pt] ({\thi*\thcw},{#1}) -- ({\thi*\thcw},{#1+\thch});}
+  \thline{(0,{#1}) rectangle ({(#2+1)*\thcw},{#1+\thch})}}
+% \thstripon{y}{n}: the same, torn off on the right where the strip runs on
+\newcommand{\thstripon}[2]{%
+  \fill[th lighthatch] (0.07,{#1-0.07}) rectangle ({(#2+1)*\thcw+0.1},{#1+\thch-0.07});
+  \fill[th-paper] (0,{#1}) -- ({(#2+1)*\thcw+0.24},{#1}) -- ++(-0.1,{0.25*\thch}) -- ++(0.1,{0.25*\thch})
+    -- ++(-0.1,{0.25*\thch}) -- ++(0.1,{0.25*\thch}) -- (0,{#1+\thch}) -- cycle;
+  \fill[th hatch] (0,{#1}) rectangle (\thcw,{#1+\thch});
+  \foreach \thi in {1,...,#2}{\draw[th pen,line width=0.45pt] ({\thi*\thcw},{#1}) -- ({\thi*\thcw},{#1+\thch});}
+  \draw[th pen,line width=0.45pt] ({(#2+1)*\thcw},{#1}) -- ({(#2+1)*\thcw},{#1+\thch});
+  \thline{({(#2+1)*\thcw+0.24},{#1}) -- (0,{#1}) -- (0,{#1+\thch}) -- ({(#2+1)*\thcw+0.24},{#1+\thch})}
+  \draw[th pen,line width=0.5pt] ({(#2+1)*\thcw+0.24},{#1}) -- ++(-0.1,{0.25*\thch}) -- ++(0.1,{0.25*\thch})
+    -- ++(-0.1,{0.25*\thch}) -- ++(0.1,{0.25*\thch});}
+% \thnums[first]{y}{last}: the squares' numbers under the strip at height y
+\newcommand{\thnums}[3][0]{\foreach \thi in {#1,...,#3}{\node[th small,inner sep=0pt] at ({(\thi+0.5)*\thcw},{#2-0.27}) {\thi};}}
+% \thpenny{y}{k}: a penny on square k, with its shadow. \thgone: the faint ring
+% where a penny was. \thlifted: the crimson ring where one was lifted for a mark.
+\newcommand{\thpenny}[2]{%
+  \fill[th lighthatch] ({\thcw*#2+0.5*\thcw+0.2*\thpr},{#1+0.5*\thch-0.2*\thpr}) circle ({1.06*\thpr});
+  \fill[th-paper] ({\thcw*#2+0.5*\thcw},{#1+0.5*\thch}) circle (\thpr);
+  \thshut{\thcw*#2+0.5*\thcw}{#1+0.5*\thch}{\thpr}}
+\newcommand{\thgone}[2]{\thring[th faint]{\thcw*#2+0.5*\thcw}{#1+0.5*\thch}{\thpr}}
+\newcommand{\thlifted}[2]{\thring[th red,line width=0.9pt]{\thcw*#2+0.5*\thcw}{#1+0.5*\thch}{\thpr}}
+% \thpin{y}{k}: a drawing pin through the penny on square k
+\newcommand{\thpin}[2]{%
+  \fill[th-paper] ({\thcw*#2+0.5*\thcw},{#1+0.5*\thch}) circle ({0.5*\thpr});
+  \fill[th-red] ({\thcw*#2+0.5*\thcw},{#1+0.5*\thch}) circle ({0.4*\thpr});
+  \fill[th-paper] ({\thcw*#2+0.5*\thcw-0.13*\thpr},{#1+0.5*\thch+0.13*\thpr}) circle ({0.1*\thpr});}
+% \thtally{x}{y}: one tally mark, the way a mark is put down
+\newcommand{\thtally}[2]{\draw[th-red,line width=1.2pt,line cap=round] ({#1+0.03},{#2-0.17}) -- ({#1-0.03},{#2+0.17});}
+% \thpencil{x}{y}{angle}: the pencil, its point at (x,y), lying at that angle
+\newcommand{\thpencil}[3]{%
+  \begin{scope}[shift={(#1,#2)},rotate=#3]
+    \fill[th hatch] (0.9,-0.2) -- (4.55,-0.2) -- (4.5,-0.34) -- (1.2,-0.34) -- cycle;
+    \def\pl{4.4}\def\pw{0.19}
+    \fill[th-paper] (0,0) -- (0.7,\pw) -- (\pl,\pw) -- (\pl,-\pw) -- (0.7,-\pw) -- cycle;
+    \foreach \y/\o in {-0.175/0.9,-0.155/0.9,-0.135/0.85,-0.115/0.8,-0.095/0.7,-0.04/0.35,0.01/0.25}{\draw[th-ink,line width=0.28pt,opacity=\o] (0.72,\y) -- (\pl-0.55,\y);}
+    \draw[th-ink,line width=0.35pt] (0.7,0.07) -- (\pl-0.55,0.07) (0.7,-0.07) -- (\pl-0.55,-0.07);
+    \fill[th hatch] (\pl-0.55,-\pw) rectangle (\pl-0.2,\pw);
+    \foreach \x in {-0.5,-0.42,-0.34,-0.26}{\draw[th-ink,line width=0.45pt] (\pl+\x,\pw) -- (\pl+\x,-\pw);}
+    \fill[th lighthatch] (\pl-0.2,-\pw) -- (\pl-0.2,\pw) -- (\pl-0.05,\pw) arc[start angle=90,end angle=-90,radius=\pw] -- cycle;
+    \thline{(\pl-0.2,\pw) -- (\pl-0.05,\pw) arc[start angle=90,end angle=-90,radius=\pw] -- (\pl-0.2,-\pw)}
+    \draw[th-ink,line width=0.4pt] (0.7,\pw) .. controls (0.62,0.08) .. (0.7,0.0) .. controls (0.62,-0.08) .. (0.7,-\pw);
+    \foreach \t in {0.3,0.38,...,0.66}{\draw[th-ink,line width=0.28pt,opacity=0.75] (\t,{-0.068-(\t-0.25)*0.28}) -- (\t,{-0.02});}
+    \fill[th-ink] (0,0) -- (0.25,0.068) -- (0.25,-0.068) -- cycle;
+    \thline{(0,0) -- (0.7,\pw) -- (\pl-0.2,\pw) (0,0) -- (0.7,-\pw) -- (\pl-0.2,-\pw)}
+    \draw[th pen,line width=0.55pt] (\pl-0.55,\pw) -- (\pl-0.55,-\pw) (\pl-0.2,\pw) -- (\pl-0.2,-\pw);
+  \end{scope}}
+
+% A figure set in the book: drawing centred, one line under it in italics.
+\newenvironment{thfigure}[1]{\par\medskip\begin{center}\begin{minipage}{\linewidth}\centering\def\thcaption{#1}}%
+  {\par\vspace{2mm}{\footnotesize\itshape\thcaption\par}\end{minipage}\end{center}\medskip}
+\endinput

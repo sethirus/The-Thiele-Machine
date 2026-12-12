@@ -4,7 +4,7 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "thiele-machine"
-version = "5.0.0"
+version = "5.1.0"
 description = "The Thiele Machine, an abstract model of computation with a price on keeping a record, with its proofs"
 readme = "README.md"
 requires-python = ">=3.8"
@@ -14,4 +14,4 @@ keywords = ["thiele", "mu-cost", "coq", "certification"]
 
 [tool.setuptools.packages.find]
 where = ["."]
-exclude = ["tests*", "archive*"]
+exclude = ["tests*", "archive*", "build", "build.*", "dist", "dist.*", "artifacts.reproduction*", "artifacts.proof_gate*"]

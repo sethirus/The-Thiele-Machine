@@ -1,0 +1,78 @@
+\begin{thfigure}{On the left you have a picture of a cherry. On the right all I've copied is the position of its center. I could color that cherry green tomorrow and put the dot in exactly the same place.}
+\begin{tikzpicture}[x=1cm,y=1cm]
+  % a stroke that thins as it goes, the way a burin lifts
+  \newcommand{\taper}[6]{% colour, start, c1, c2, end, start width (pt)
+    \foreach \i in {0,...,15} {
+      \pgfmathsetmacro{\pa}{\i/16}\pgfmathsetmacro{\pb}{(\i+1)/16}
+      \pgfmathsetmacro{\lw}{#6*(1-0.72*\pb)}
+      \path #2 .. controls #3 and #4 .. #5 coordinate[pos=\pa] (qa) coordinate[pos=\pb] (qb);
+      \draw[draw=#1,line width=\lw pt,line cap=round] (qa) -- (qb);}}
+  % ---- the table, engraved: fine lines, crossed toward the far edge, lit from the upper left
+  \def\tabletop{(-0.1,1.5) -- (6.35,1.5) -- (6.95,-1.45) -- (-0.75,-1.45) -- cycle}
+  \begin{scope}
+    \clip \tabletop;
+    \fill[pattern={Lines[angle=40,distance=3.1pt,line width=0.28pt]},pattern color=th-ink] (-1,-2) rectangle (8,2);
+    \foreach \ya/\yb/\op in {0.9/1.6/1,0.35/0.9/0.65,-0.2/0.35/0.35,-0.7/-0.2/0.15} {
+      \fill[pattern={Lines[angle=-40,distance=3.1pt,line width=0.26pt]},pattern color=th-ink,opacity=\op] (-1,\ya) rectangle (8,\yb);}
+  \end{scope}
+  \thline{\tabletop}
+  % the table's edge, a thin face in shade
+  \fill[th hatch] (-0.75,-1.45) -- (6.95,-1.45) -- (6.95,-1.62) -- (-0.75,-1.62) -- cycle;
+  \draw[th pen,line width=0.5pt] (-0.75,-1.62) -- (6.95,-1.62) -- (6.95,-1.45);
+  % ---- the plate, left as the paper itself
+  \begin{scope}[shift={(3.0,0)}]
+    \fill[th-paper] (0.2,-0.2) ellipse (2.62 and 0.98);
+    \fill[th hatch] (0.2,-0.2) ellipse (2.62 and 0.98);
+    \fill[th-paper] (0,0) ellipse (2.6 and 0.95);
+    % the far inner rim, where the well curves away from the light
+    \begin{scope}
+      \clip (0,0.06) ellipse (1.9 and 0.64);
+      \fill[th lighthatch,even odd rule] (0,0.06) ellipse (1.9 and 0.64) (0.04,-0.06) ellipse (1.86 and 0.62);
+    \end{scope}
+    % the near outer rim, a little shade on its underside
+    \begin{scope}
+      \clip (0,0) ellipse (2.6 and 0.95);
+      \fill[pattern={Lines[angle=40,distance=3pt,line width=0.25pt]},pattern color=th-ink,even odd rule] (0,0) ellipse (2.6 and 0.95) (-0.05,0.08) ellipse (2.58 and 0.93);
+    \end{scope}
+    \thline{(0,0) ellipse (2.6 and 0.95)}
+    \draw[th pen,line width=0.5pt] (0,0.06) ellipse (1.9 and 0.64);
+    \draw[th ghost] (0.02,0.04) ellipse (1.91 and 0.65);
+  \end{scope}
+  % ---- the leaf beside it, ink: broad, wavy at the edge, lying flat in the plate
+  \begin{scope}[shift={(3.22,-0.02)},scale=0.92]
+    \def\leafedge{plot[smooth cycle,tension=0.6] coordinates {
+      (0,0) (0.18,0.17) (0.3,0.2) (0.42,0.3) (0.56,0.33) (0.7,0.4) (0.86,0.4) (1.0,0.44) (1.15,0.4) (1.3,0.38) (1.44,0.3) (1.58,0.24) (1.72,0.12)
+      (1.58,0.0) (1.44,-0.08) (1.3,-0.1) (1.15,-0.16) (1.0,-0.16) (0.86,-0.2) (0.7,-0.18) (0.56,-0.2) (0.42,-0.16) (0.3,-0.14) (0.18,-0.08)}}
+    \fill[th hatch] (0.95,-0.3) ellipse (0.8 and 0.11);
+    \draw[th pen,line width=0.55pt] (-0.24,-0.12) .. controls (-0.12,-0.06) .. (0,0);
+    \path[fill=th-paper,draw=th-ink,line width=0.8pt,line join=round] \leafedge;
+    \begin{scope}
+      \clip \leafedge;
+      \fill[th hatch] (0,0.1) .. controls (0.6,0.12) and (1.2,0.16) .. (1.72,0.12) -- (1.8,-0.4) -- (0,-0.4) -- cycle;
+      \fill[th lighthatch] (0,0.1) .. controls (0.6,0.12) and (1.2,0.16) .. (1.72,0.12) -- (1.8,0.6) -- (0,0.6) -- cycle;
+    \end{scope}
+    \draw[th ghost,shift={(0.025,-0.02)}] \leafedge;
+    \draw[th pen,line width=0.5pt] (0,0) .. controls (0.6,0.1) and (1.2,0.16) .. (1.72,0.12);
+    \foreach \t/\h in {0.22/0.17,0.48/0.22,0.74/0.24,1.0/0.22,1.26/0.17,1.48/0.1} {\draw[th pen,line width=0.32pt] (\t,{0.06+0.05*\t}) .. controls (\t+0.1,{0.06+0.05*\t+\h*0.6}) .. (\t+0.22,{0.06+0.05*\t+\h});}
+  \end{scope}
+  % ---- the cherry, the one red thing
+  \fill[th hatch] (2.78,-0.17) ellipse (0.6 and 0.14);
+  \fill[th-red] (2.5,0.32) circle (0.52);
+  \begin{scope}
+    \clip (2.5,0.32) circle (0.52);
+    \fill[pattern={Lines[angle=40,distance=1.3pt,line width=0.4pt]},pattern color=th-ink,opacity=0.55,even odd rule] (2.5,0.32) circle (0.52) (2.38,0.43) circle (0.47);
+  \end{scope}
+  \draw[th-red,line width=0.8pt] (2.5,0.32) circle (0.52);
+  \fill[th-paper,opacity=0.85] (2.28,0.57) ellipse (0.11 and 0.07);
+  % its stem, tapering, with the little cut end
+  \taper{th-ink}{(2.53,0.8)}{(2.52,1.15)}{(2.7,1.45)}{(3.02,1.62)}{1.1}
+  \draw[th pen,line width=0.4pt] (2.98,1.68) -- (3.07,1.57);
+  % ---- the labels, the book's words
+  \node[th small,anchor=south west] at (5.35,1.8) {the leaf beside it};
+  \draw[th faint,line width=0.35pt] (5.5,1.78) -- (4.8,0.2);
+  \node[th small,anchor=north] at (3.0,-1.78) {the white plate under it};
+  % ---- the point, with nowhere to put a second thing
+  \fill[th-ink] (9.1,0.32) circle (2.2pt);
+  \node[th small,anchor=north] at (9.1,0.07) {the center, copied over};
+\end{tikzpicture}
+\end{thfigure}

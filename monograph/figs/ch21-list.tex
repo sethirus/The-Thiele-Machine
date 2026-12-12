@@ -1,0 +1,43 @@
+\begin{thfigure}{Try the picture with three slips. Lift the top one: what was the old state, and what was the old pile? When the spike fills up, where will the next slip go?}
+\begin{tikzpicture}[x=1cm,y=1cm]
+  \definecolor{th-sheet}{RGB}{252,250,245}
+  % a spike standing on its foot at #1, with #2 slips pushed onto it; #3 is the pen for the top slip
+  \def\slip#1#2#3{%
+    \fill[th-sheet] ({#1-0.66},{#2-0.11}) -- ({#1+0.42},{#2-0.11}) -- ({#1+0.7},{#2+0.11}) -- ({#1-0.38},{#2+0.11}) -- cycle;
+    \fill[th hatch] ({#1-0.66},{#2-0.11}) -- ({#1+0.42},{#2-0.11}) -- ({#1+0.42},{#2-0.15}) -- ({#1-0.66},{#2-0.15}) -- cycle;
+    \draw[th pen,line width=0.6pt,#3] ({#1-0.66},{#2-0.11}) -- ({#1+0.42},{#2-0.11}) -- ({#1+0.7},{#2+0.11}) -- ({#1-0.38},{#2+0.11}) -- cycle;
+    \fill[th-ink] ({#1},{#2}) ellipse [x radius=0.035,y radius=0.018];}
+  \def\spike#1#2#3{%
+    % the foot and its shadow
+    \fill[th lighthatch] ({#1+0.42},-0.06) ellipse [x radius=0.95,y radius=0.17];
+    \fill[th-sheet] ({#1-0.62},0) -- ({#1-0.62},-0.1) arc[start angle=180,end angle=360,x radius=0.62,y radius=0.17] -- ({#1+0.62},0) -- cycle;
+    \fill[th hatch] ({#1+0.1},-0.26) -- ({#1+0.62},-0.1) -- ({#1+0.62},0) -- ({#1+0.1},0) -- cycle;
+    \thline{({#1-0.62},0) -- ({#1-0.62},-0.1) arc[start angle=180,end angle=360,x radius=0.62,y radius=0.17] -- ({#1+0.62},0)}
+    \fill[th-sheet] ({#1},0) ellipse [x radius=0.62,y radius=0.17];
+    \thline{({#1},0) ellipse [x radius=0.62,y radius=0.17]}
+    % the spike
+    \thline[th pen,line width=1pt]{({#1},0) -- ({#1},1.82)}
+    \fill[th-ink] ({#1-0.035},1.8) -- ({#1},2.06) -- ({#1+0.035},1.8) -- cycle;
+    % the slips, oldest at the bottom
+    \foreach \k in {1,...,#2}{%
+      \pgfmathsetmacro{\sy}{0.02+0.25*\k}
+      \ifnum\k=#2 \slip{#1}{\sy}{#3}\else \slip{#1}{\sy}{}\fi}
+    % the spike again where it comes up through the top slip
+    \pgfmathsetmacro{\sy}{0.02+0.25*#2}
+    \ifnum#2<7 \thline[th pen,line width=1pt]{({#1},\sy) -- ({#1},1.82)}\fi}
+  \spike{1.0}{1}{}
+  \spike{3.6}{2}{}
+  \spike{6.6}{3}{}
+  \spike{10.6}{7}{th-red,line width=1pt}
+  \foreach \x in {8.75,9.0,9.25}{\fill[th-ink] (\x,0.5) circle (0.03);}
+  \node[th small] at (1.0,-0.7) {after one step};
+  \node[th small] at (3.6,-0.7) {after two};
+  \node[th small] at (6.6,-0.7) {after three};
+  \node[th redlabel,align=center] at (10.6,-0.88) {full: where does\\the next slip go?};
+  % which end is which
+  \node[th small,anchor=west,align=left] at (7.5,1.4) {where you\\just were};
+  \draw[th faint,line width=0.5pt] (7.55,1.12) -- (7.22,0.84);
+  \node[th small,anchor=east] at (5.72,0.27) {the oldest};
+  \draw[th faint,line width=0.5pt] (5.77,0.27) -- (5.92,0.27);
+\end{tikzpicture}
+\end{thfigure}

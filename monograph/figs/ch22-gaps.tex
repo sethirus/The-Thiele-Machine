@@ -1,0 +1,14 @@
+\begin{thfigure}{Four pennies, no marks. Count four ticks to put the pennies on, then two for each new square: sixteen ticks to reach 10. A faint ring is a square that has had its penny and lost it. The pennies left at the end sit on 4, 7, 9 and 10, and the gaps, each counted with the penny that closes it, run 4, 3, 2, 1.}
+\begin{tikzpicture}[x=1cm,y=1cm]
+  \renewcommand{\thcw}{0.9}\renewcommand{\thch}{0.66}\renewcommand{\thpr}{0.23}
+  % a bracket over squares #2 to #3 of the strip at height #1, with its count
+  \newcommand{\gap}[4]{%
+    \thline[th pen,line width=0.5pt]{({#2*\thcw+0.08},{#1+0.82}) -- ({#2*\thcw+0.08},{#1+0.98}) -- ({(#3+1)*\thcw-0.08},{#1+0.98}) -- ({(#3+1)*\thcw-0.08},{#1+0.82})}
+    \node[th label,anchor=south,inner sep=1.5pt] at ({(#2+#3+1)*0.5*\thcw},{#1+0.98}) {#4};}
+  \thstrip{0}{10}\thnums{0}{10}
+  \foreach \k in {1,2,3,5,6,8}{\thgone{0}{\k}}
+  \foreach \k in {4,7,9,10}{\thpenny{0}{\k}}
+  \gap{0}{1}{4}{4}\gap{0}{5}{7}{3}\gap{0}{8}{9}{2}\gap{0}{10}{10}{1}
+  \node[th label,anchor=north] at (4.95,-0.55) {4 and 3 and 2 and 1 make 10, and that's as far as four pennies get at this pace};
+\end{tikzpicture}
+\end{thfigure}

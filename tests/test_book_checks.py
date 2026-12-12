@@ -40,17 +40,64 @@ def test_python_check_finds_no_failure(check: Path) -> None:
     assert counts and all(n == 0 for n in counts), out.stdout[-2000:]
 
 
-@pytest.mark.coq
-@pytest.mark.parametrize("proof", PROOFS, ids=lambda p: p.name)
-def test_proof_compiles_closed(proof: Path, tmp_path: Path) -> None:
+@pytest.fixture(scope="session")
+def book_minimal_library(tmp_path_factory: pytest.TempPathFactory) -> Path:
+    """Build the two local imports of ch20_every_scale.v in dependency order."""
     if shutil.which("coqc") is None:
         pytest.skip("coqc not on PATH")
-    minimal = ROOT / "minimal"
+    library = tmp_path_factory.mktemp("book_minimal")
+    for name in ("StepLaw.v", "Recurrence.v"):
+        shutil.copyfile(ROOT / "minimal" / name, library / name)
+        result = subprocess.run(
+            ["coqc", "-Q", str(library), "Minimal", name], cwd=library,
+            capture_output=True, text=True, timeout=60,
+        )
+        assert result.returncode == 0, result.stderr
+    return library
+
+
+@pytest.mark.coq
+@pytest.mark.parametrize("proof", PROOFS, ids=lambda p: p.name)
+def test_proof_compiles_closed(proof: Path, tmp_path: Path, book_minimal_library: Path) -> None:
     work = tmp_path / proof.name
     work.write_text(proof.read_text(encoding="utf-8"), encoding="utf-8")
-    out = subprocess.run(["coqc", "-Q", str(minimal), "Minimal", str(work)],
+    out = subprocess.run(["coqc", "-Q", str(book_minimal_library), "Minimal", str(work)],
                          capture_output=True, text=True, timeout=580)
     assert out.returncode == 0, (out.stdout + out.stderr)[-3000:]
-    for block in out.stdout.split("Axioms:")[1:]:
-        names = set(re.findall(r"^([A-Za-z_][\w.']*) :", block, flags=re.M))
+    check_real_number_axioms(out.stdout)
+
+
+def check_real_number_axioms(output: str) -> None:
+    for block in output.split("Axioms:")[1:]:
+        # An axiom prints as "name : type", or, when the type is long, as the
+        # name alone on its line with " : type" indented on the next.
+        names = set(re.findall(r"^([A-Za-z_][\w.']*)(?= :|\n[ \t]+:)", block, flags=re.M))
         assert names <= REAL_NUMBER_AXIOMS, sorted(names - REAL_NUMBER_AXIOMS)
+
+@pytest.mark.coq
+@pytest.mark.per_test_timeout(600)
+def test_hermitian_resolvent(tmp_path: Path) -> None:
+    if shutil.which("coqc") is None:
+        pytest.skip("coqc not on PATH")
+    # Coq 8.18 and Mathematical Components Analysis (forms) on Ubuntu 24.04.
+    # Compile the pinned spectral theorem before the book's specialist instance.
+    sources = (
+        CHECKS / "quantum" / "vendor" / "spectral.v",
+        CHECKS / "ch21_matrix_resolvent.v",
+        CHECKS / "quantum" / "hermitian_resolvent.v",
+        CHECKS / "ch21_dephasing_share.v",
+        CHECKS / "ch21_tensor_layer.v",
+        CHECKS / "ch21_dephasing_after_the_tick.v",
+        CHECKS / "quantum" / "entropy_from_matrices.v",
+    )
+    for source in sources:
+        shutil.copyfile(source, tmp_path / source.name)
+        result = subprocess.run(
+            ["coqc", "-w", "-notation-overridden,-ambiguous-paths", source.name],
+            cwd=tmp_path, capture_output=True, text=True, timeout=300,
+        )
+        assert result.returncode == 0, (result.stdout + result.stderr)[-3000:]
+        if source.name == "hermitian_resolvent.v":
+            assert "Closed under the global context" in result.stdout
+            assert "Axioms:" not in result.stdout
+        check_real_number_axioms(result.stdout)

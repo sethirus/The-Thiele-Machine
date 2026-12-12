@@ -1,0 +1,39 @@
+\begin{thfigure}{The top bead gives the answer now. Read down the string for the answer one tick ago, then two ticks ago. This machine keeps that history.}
+\begin{tikzpicture}[x=1cm,y=1cm]
+  % Three points that keep what they close over. A string runs straight in from each dot, away from you,
+  % and the dots it has closed over sit on it like beads, the newest nearest the dot.
+  % the strings, each trailing off
+  \foreach \x in {0.6,4.6,8.6} {
+    \thline[th red]{(\x+0.20,2.00) -- (\x+1.02,0.72)}
+  }
+  \thline[th red]{(9.62,0.72) -- (10.30,-0.33)}
+  \foreach \x/\y/\xx/\yy in {1.62/0.72/2.02/0.10, 5.62/0.72/6.02/0.10, 10.30/-0.33/10.60/-0.80} {
+    \draw[th-red,line width=0.5pt,opacity=0.55,dash pattern=on 1.4pt off 2.2pt] (\x,\y) -- (\xx,\yy);
+  }
+  % what shows: the same shut dot, three times
+  \thshut{0.6}{2.3}{0.36}
+  \thshut{4.6}{2.3}{0.36}
+  \thshut{8.6}{2.3}{0.36}
+  % one in: the dot each was
+  \fill[th-paper] (1.22,1.35) circle (0.25);
+  \draw[th pen,dash pattern=on 2pt off 1.6pt] (1.22,1.35) circle (0.25);
+  \fill[th-paper] (5.22,1.35) circle (0.25);
+  \thshut{5.22}{1.35}{0.25}
+  \fill[th-paper] (9.22,1.35) circle (0.25);
+  \thshut{9.22}{1.35}{0.25}
+  % two in, three in
+  \fill[th-paper] (9.68,0.63) circle (0.19);
+  \thshut{9.68}{0.63}{0.19}
+  \fill[th-paper] (10.02,0.10) circle (0.145);
+  \draw[th pen,line width=0.5pt,dash pattern=on 1.6pt off 1.3pt] (10.02,0.10) circle (0.145);
+  \node[th small,anchor=south] at (0.6,2.8) {came in open};
+  \node[th small,anchor=south] at (4.6,2.8) {was shut already};
+  \node[th small,anchor=south] at (8.6,2.8) {three ticks on};
+  \node[th small,anchor=west] at (1.58,1.35) {the open dot it was};
+  \node[th small,anchor=west] at (5.58,1.35) {the shut dot it was};
+  \node[th small,anchor=west] at (9.58,1.35) {one tick ago};
+  \node[th small,anchor=west] at (9.97,0.63) {two ticks ago};
+  \node[th small,anchor=west] at (10.27,0.10) {three ticks ago};
+  \node[th caps,anchor=north] at (5.4,-1.05) {the current answer on top, the earlier answers in order};
+\end{tikzpicture}
+\end{thfigure}

@@ -1,0 +1,28 @@
+\begin{thfigure}{Start at the bottom left. Pennies on 15 and 16 let you place 10. Both children of 0 must be held to place 0. From there the strip turns right. Each square on the strip needs only its neighbour to the left.}
+\begin{tikzpicture}[x=1cm,y=1cm,
+  cell/.style={draw=th-ink,circle,fill=white,inner sep=0pt,minimum size=5.5mm,font=\small},
+  square/.style={cell,rectangle}]
+  \foreach \d in {0,...,5} {
+    \foreach \i in {0,...,\d} {
+      \pgfmathtruncatemacro{\id}{\d*(\d+1)/2+\i}
+      \node[cell] (v\id) at ({(\i-\d/2)*0.9},{(5-\d)*0.7}) {\id};
+    }
+  }
+  \foreach \d in {0,...,4} {
+    \foreach \i in {0,...,\d} {
+      \pgfmathtruncatemacro{\id}{\d*(\d+1)/2+\i}
+      \pgfmathtruncatemacro{\lc}{\id+\d+1}
+      \pgfmathtruncatemacro{\rc}{\lc+1}
+      \draw (v\lc) -- (v\id) -- (v\rc);
+    }
+  }
+  \foreach \id/\x/\pos in {21/1.25/1,22/2.45/2,50/4.85/30,51/6.05/31} {
+    \node[square] (s\id) at (\x,3.5) {\id};
+    \node[font=\scriptsize,above=2pt] at (s\id.north) {\pos};
+  }
+  \node[font=\small] at (3.65,4.35) {positions along the strip};
+  \draw (v0) -- (s21) -- (s22);
+  \draw[densely dotted] (s22) -- (s50);
+  \draw (s50) -- (s51);
+\end{tikzpicture}
+\end{thfigure}
