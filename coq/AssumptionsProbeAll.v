@@ -1681,11 +1681,18 @@ Print Assumptions Kernel.ShadowTuring.tm_checked_printed_unchecked.
 (* === Kernel.StructuralUndecidability : 2 addressable theorems (unaddressable: 0) === *)
 Print Assumptions Kernel.StructuralUndecidability.structural_shortcut_undecidable.
 Print Assumptions Kernel.StructuralUndecidability.admits_shortcut_not_decidable.
-(* === Kernel.TuringComplete : 5 addressable theorems (unaddressable: 0) === *)
+(* === Kernel.TuringComplete : 12 addressable theorems (unaddressable: 0) === *)
+Print Assumptions Kernel.TuringComplete.run_repeat_last.
+Print Assumptions Kernel.TuringComplete.stop_stays.
+Print Assumptions Kernel.TuringComplete.least_or_none.
+Print Assumptions Kernel.TuringComplete.computes_iff_kept.
 Print Assumptions Kernel.TuringComplete.tick_lift_is_thiele.
 Print Assumptions Kernel.TuringComplete.tick_lift_run.
 Print Assumptions Kernel.TuringComplete.tick_lift_shadow.
 Print Assumptions Kernel.TuringComplete.tick_lift_computes.
+Print Assumptions Kernel.TuringComplete.tick_stop_permanent.
+Print Assumptions Kernel.TuringComplete.tick_stop_decidable.
+Print Assumptions Kernel.TuringComplete.tick_lift_computes_kept.
 Print Assumptions Kernel.TuringComplete.turing_complete.
 (* === Kernel.UniversalCertificationCost : 7 addressable theorems (unaddressable: 0) === *)
 Print Assumptions Kernel.UniversalCertificationCost.universal_nfi_any_substrate.

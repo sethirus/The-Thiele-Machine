@@ -1,7 +1,7 @@
 {
   "schema": "thiele-print-assumptions-inventory-v2",
   "files_probed": 178,
-  "total_addressable": 2148,
+  "total_addressable": 2155,
   "total_unaddressable": 0,
   "extras_addressable_via_instantiation": [],
   "files": [
@@ -7991,9 +7991,29 @@
     {
       "file": "coq/kernel/nfi/TuringComplete.v",
       "qualified_module": "Kernel.TuringComplete",
-      "addressable_count": 5,
+      "addressable_count": 12,
       "unaddressable_count": 0,
       "addressable": [
+        {
+          "local_name": "run_repeat_last",
+          "kind": "Lemma",
+          "full_name": "Kernel.TuringComplete.run_repeat_last"
+        },
+        {
+          "local_name": "stop_stays",
+          "kind": "Lemma",
+          "full_name": "Kernel.TuringComplete.stop_stays"
+        },
+        {
+          "local_name": "least_or_none",
+          "kind": "Lemma",
+          "full_name": "Kernel.TuringComplete.least_or_none"
+        },
+        {
+          "local_name": "computes_iff_kept",
+          "kind": "Theorem",
+          "full_name": "Kernel.TuringComplete.computes_iff_kept"
+        },
         {
           "local_name": "tick_lift_is_thiele",
           "kind": "Theorem",
@@ -8013,6 +8033,21 @@
           "local_name": "tick_lift_computes",
           "kind": "Theorem",
           "full_name": "Kernel.TuringComplete.tick_lift_computes"
+        },
+        {
+          "local_name": "tick_stop_permanent",
+          "kind": "Theorem",
+          "full_name": "Kernel.TuringComplete.tick_stop_permanent"
+        },
+        {
+          "local_name": "tick_stop_decidable",
+          "kind": "Lemma",
+          "full_name": "Kernel.TuringComplete.tick_stop_decidable"
+        },
+        {
+          "local_name": "tick_lift_computes_kept",
+          "kind": "Theorem",
+          "full_name": "Kernel.TuringComplete.tick_lift_computes_kept"
         },
         {
           "local_name": "turing_complete",

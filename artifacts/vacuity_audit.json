@@ -2,8 +2,8 @@
   "schema": "vacuity_audit.v2",
   "summary": {
     "error": 0,
-    "ok": 2136,
-    "total": 2136,
+    "ok": 2143,
+    "total": 2143,
     "vacuous_hyp": 0,
     "vacuous_true": 0
   },
@@ -19689,56 +19689,6 @@
       "status": "ok"
     },
     {
-      "file": "coq/kernel/nfi/TuringComplete.v",
-      "kind": "Theorem",
-      "line": 103,
-      "name": "tick_lift_is_thiele",
-      "probe_a": null,
-      "probe_b": null,
-      "statement": "ax_thiele tick_lift tick_starts",
-      "status": "ok"
-    },
-    {
-      "file": "coq/kernel/nfi/TuringComplete.v",
-      "kind": "Lemma",
-      "line": 113,
-      "name": "tick_lift_run",
-      "probe_a": null,
-      "probe_b": null,
-      "statement": "forall n c b, ax_run (X := tick_lift) (repeat tt n) (c, b) = (Nat.iter n (tm_next_conf delta) c, orb b (negb (Nat.eqb n 0)))",
-      "status": "ok"
-    },
-    {
-      "file": "coq/kernel/nfi/TuringComplete.v",
-      "kind": "Theorem",
-      "line": 126,
-      "name": "tick_lift_shadow",
-      "probe_a": null,
-      "probe_b": null,
-      "statement": "forall n c b, fst (ax_run (X := tick_lift) (repeat tt n) (c, b)) = Nat.iter n (tm_next_conf delta) c",
-      "status": "ok"
-    },
-    {
-      "file": "coq/kernel/nfi/TuringComplete.v",
-      "kind": "Theorem",
-      "line": 136,
-      "name": "tick_lift_computes",
-      "probe_a": null,
-      "probe_b": null,
-      "statement": "thiele_computes bool two_pre tick_lift tick_starts (list Symbol) Tape tt tick_input tick_stopped tick_output (tm_computes delta)",
-      "status": "ok"
-    },
-    {
-      "file": "coq/kernel/nfi/TuringComplete.v",
-      "kind": "Theorem",
-      "line": 157,
-      "name": "turing_complete",
-      "probe_a": null,
-      "probe_b": null,
-      "statement": "forall delta : TM_Delta, exists (X : AxSys bool two_pre) (starts : ax_state bool two_pre X -> Prop) (tick : ax_instr bool two_pre X) (input : list Symbol -> ax_state bool two_pre X) (stopped : ax_state bool two_pre X -> Prop) (output : ax_state bool two_pre X -> Tape), thiele_computes bool two_pre X starts (list Symbol) Tape tick input stopped output (tm_computes delta)",
-      "status": "ok"
-    },
-    {
       "file": "coq/kernel/computability/WLang.v",
       "kind": "Lemma",
       "line": 41,
@@ -21366,6 +21316,126 @@
       "probe_a": null,
       "probe_b": null,
       "statement": "forall f : XI -> XO -> Prop, thiele_computes A P X starts XI XO tick input stopped output f -> forall x o, f x o <-> exists t', tm_computes (ftm_delta UTM) (uinput fn_tm (win FK (fn_init x))) t' /\\ tread 0 (uread t') = cO o",
+      "status": "ok"
+    },
+    {
+      "file": "coq/kernel/nfi/TuringComplete.v",
+      "kind": "Lemma",
+      "line": 111,
+      "name": "run_repeat_last",
+      "probe_a": null,
+      "probe_b": null,
+      "statement": "forall (tick : ax_instr A P X) m s, ax_run (X := X) (repeat tick (S m)) s = ax_step A P X (ax_run (X := X) (repeat tick m) s) tick",
+      "status": "ok"
+    },
+    {
+      "file": "coq/kernel/nfi/TuringComplete.v",
+      "kind": "Lemma",
+      "line": 120,
+      "name": "stop_stays",
+      "probe_a": null,
+      "probe_b": null,
+      "statement": "forall tick stopped output, stop_permanent tick stopped output -> forall s n k, stopped (ax_run (X := X) (repeat tick n) s) -> stopped (ax_run (X := X) (repeat tick (k + n)) s) /\\ output (ax_run (X := X) (repeat tick (k + n)) s) = output (ax_run (X := X) (repeat tick n) s)",
+      "status": "ok"
+    },
+    {
+      "file": "coq/kernel/nfi/TuringComplete.v",
+      "kind": "Lemma",
+      "line": 130,
+      "name": "least_or_none",
+      "probe_a": null,
+      "probe_b": null,
+      "statement": "forall Q : nat -> Prop, (forall n, Q n \\/ ~ Q n) -> forall n, (exists k, k <= n /\\ Q k /\\ forall j, j < k -> ~ Q j) \\/ (forall j, j <= n -> ~ Q j)",
+      "status": "ok"
+    },
+    {
+      "file": "coq/kernel/nfi/TuringComplete.v",
+      "kind": "Theorem",
+      "line": 145,
+      "name": "computes_iff_kept",
+      "probe_a": null,
+      "probe_b": null,
+      "statement": "forall tick input stopped output f, stop_permanent tick stopped output -> (forall s, stopped s \\/ ~ stopped s) -> thiele_computes tick input stopped output f <-> thiele_computes_kept tick input stopped output f",
+      "status": "ok"
+    },
+    {
+      "file": "coq/kernel/nfi/TuringComplete.v",
+      "kind": "Theorem",
+      "line": 201,
+      "name": "tick_lift_is_thiele",
+      "probe_a": null,
+      "probe_b": null,
+      "statement": "ax_thiele tick_lift tick_starts",
+      "status": "ok"
+    },
+    {
+      "file": "coq/kernel/nfi/TuringComplete.v",
+      "kind": "Lemma",
+      "line": 211,
+      "name": "tick_lift_run",
+      "probe_a": null,
+      "probe_b": null,
+      "statement": "forall n c b, ax_run (X := tick_lift) (repeat tt n) (c, b) = (Nat.iter n (tm_next_conf delta) c, orb b (negb (Nat.eqb n 0)))",
+      "status": "ok"
+    },
+    {
+      "file": "coq/kernel/nfi/TuringComplete.v",
+      "kind": "Theorem",
+      "line": 224,
+      "name": "tick_lift_shadow",
+      "probe_a": null,
+      "probe_b": null,
+      "statement": "forall n c b, fst (ax_run (X := tick_lift) (repeat tt n) (c, b)) = Nat.iter n (tm_next_conf delta) c",
+      "status": "ok"
+    },
+    {
+      "file": "coq/kernel/nfi/TuringComplete.v",
+      "kind": "Theorem",
+      "line": 234,
+      "name": "tick_lift_computes",
+      "probe_a": null,
+      "probe_b": null,
+      "statement": "thiele_computes bool two_pre tick_lift tick_starts (list Symbol) Tape tt tick_input tick_stopped tick_output (tm_computes delta)",
+      "status": "ok"
+    },
+    {
+      "file": "coq/kernel/nfi/TuringComplete.v",
+      "kind": "Theorem",
+      "line": 254,
+      "name": "tick_stop_permanent",
+      "probe_a": null,
+      "probe_b": null,
+      "statement": "stop_permanent bool two_pre tick_lift Tape tt tick_stopped tick_output",
+      "status": "ok"
+    },
+    {
+      "file": "coq/kernel/nfi/TuringComplete.v",
+      "kind": "Lemma",
+      "line": 261,
+      "name": "tick_stop_decidable",
+      "probe_a": null,
+      "probe_b": null,
+      "statement": "forall p, tick_stopped p \\/ ~ tick_stopped p",
+      "status": "ok"
+    },
+    {
+      "file": "coq/kernel/nfi/TuringComplete.v",
+      "kind": "Theorem",
+      "line": 269,
+      "name": "tick_lift_computes_kept",
+      "probe_a": null,
+      "probe_b": null,
+      "statement": "thiele_computes_kept bool two_pre tick_lift tick_starts (list Symbol) Tape tt tick_input tick_stopped tick_output (tm_computes delta)",
+      "status": "ok"
+    },
+    {
+      "file": "coq/kernel/nfi/TuringComplete.v",
+      "kind": "Theorem",
+      "line": 282,
+      "name": "turing_complete",
+      "probe_a": null,
+      "probe_b": null,
+      "statement": "forall delta : TM_Delta, exists (X : AxSys bool two_pre) (starts : ax_state bool two_pre X -> Prop) (tick : ax_instr bool two_pre X) (input : list Symbol -> ax_state bool two_pre X) (stopped : ax_state bool two_pre X -> Prop) (output : ax_state bool two_pre X -> Tape), thiele_computes bool two_pre X starts (list Symbol) Tape tick input stopped output (tm_computes delta)",
       "status": "ok"
     }
   ]

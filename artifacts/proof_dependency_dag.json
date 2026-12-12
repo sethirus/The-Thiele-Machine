@@ -4,13 +4,13 @@
       "coq",
       "minimal"
     ],
-    "nodeCount": 3621,
-    "edgeCount": 19761,
+    "nodeCount": 3630,
+    "edgeCount": 19816,
     "note": "Edges are symbol-reference dependencies inferred from theorem statements and proof bodies.",
     "buildStats": {
-      "ambiguous_token_hits": 1685,
-      "self_token_hits_skipped": 3621,
-      "multi_target_token_edges": 4274
+      "ambiguous_token_hits": 1686,
+      "self_token_hits_skipped": 3630,
+      "multi_target_token_edges": 4276
     }
   },
   "nodes": [
@@ -16843,102 +16843,165 @@
       "line": 206
     },
     {
-      "id": "coq/kernel/nfi/TuringComplete.v:41:definition:tm_input",
+      "id": "coq/kernel/nfi/TuringComplete.v:49:definition:tm_input",
       "name": "tm_input",
-      "kind": "Definition",
-      "file": "coq/kernel/nfi/TuringComplete.v",
-      "line": 41
-    },
-    {
-      "id": "coq/kernel/nfi/TuringComplete.v:49:definition:tm_result",
-      "name": "tm_result",
       "kind": "Definition",
       "file": "coq/kernel/nfi/TuringComplete.v",
       "line": 49
     },
     {
-      "id": "coq/kernel/nfi/TuringComplete.v:55:definition:tm_computes",
+      "id": "coq/kernel/nfi/TuringComplete.v:57:definition:tm_result",
+      "name": "tm_result",
+      "kind": "Definition",
+      "file": "coq/kernel/nfi/TuringComplete.v",
+      "line": 57
+    },
+    {
+      "id": "coq/kernel/nfi/TuringComplete.v:63:definition:tm_computes",
       "name": "tm_computes",
       "kind": "Definition",
       "file": "coq/kernel/nfi/TuringComplete.v",
-      "line": 55
+      "line": 63
     },
     {
-      "id": "coq/kernel/nfi/TuringComplete.v:73:definition:thiele_computes",
+      "id": "coq/kernel/nfi/TuringComplete.v:81:definition:thiele_computes",
       "name": "thiele_computes",
       "kind": "Definition",
       "file": "coq/kernel/nfi/TuringComplete.v",
-      "line": 73
+      "line": 81
     },
     {
-      "id": "coq/kernel/nfi/TuringComplete.v:95:definition:tick_lift",
-      "name": "tick_lift",
+      "id": "coq/kernel/nfi/TuringComplete.v:94:definition:stop_permanent",
+      "name": "stop_permanent",
       "kind": "Definition",
       "file": "coq/kernel/nfi/TuringComplete.v",
-      "line": 95
+      "line": 94
     },
     {
-      "id": "coq/kernel/nfi/TuringComplete.v:101:definition:tick_starts",
-      "name": "tick_starts",
+      "id": "coq/kernel/nfi/TuringComplete.v:100:definition:thiele_computes_kept",
+      "name": "thiele_computes_kept",
       "kind": "Definition",
       "file": "coq/kernel/nfi/TuringComplete.v",
-      "line": 101
+      "line": 100
     },
     {
-      "id": "coq/kernel/nfi/TuringComplete.v:103:theorem:tick_lift_is_thiele",
-      "name": "tick_lift_is_thiele",
-      "kind": "Theorem",
-      "file": "coq/kernel/nfi/TuringComplete.v",
-      "line": 103
-    },
-    {
-      "id": "coq/kernel/nfi/TuringComplete.v:113:lemma:tick_lift_run",
-      "name": "tick_lift_run",
+      "id": "coq/kernel/nfi/TuringComplete.v:111:lemma:run_repeat_last",
+      "name": "run_repeat_last",
       "kind": "Lemma",
       "file": "coq/kernel/nfi/TuringComplete.v",
-      "line": 113
+      "line": 111
     },
     {
-      "id": "coq/kernel/nfi/TuringComplete.v:126:theorem:tick_lift_shadow",
-      "name": "tick_lift_shadow",
-      "kind": "Theorem",
+      "id": "coq/kernel/nfi/TuringComplete.v:120:lemma:stop_stays",
+      "name": "stop_stays",
+      "kind": "Lemma",
       "file": "coq/kernel/nfi/TuringComplete.v",
-      "line": 126
+      "line": 120
     },
     {
-      "id": "coq/kernel/nfi/TuringComplete.v:130:definition:tick_input",
-      "name": "tick_input",
-      "kind": "Definition",
+      "id": "coq/kernel/nfi/TuringComplete.v:130:lemma:least_or_none",
+      "name": "least_or_none",
+      "kind": "Lemma",
       "file": "coq/kernel/nfi/TuringComplete.v",
       "line": 130
     },
     {
-      "id": "coq/kernel/nfi/TuringComplete.v:131:definition:tick_stopped",
+      "id": "coq/kernel/nfi/TuringComplete.v:145:theorem:computes_iff_kept",
+      "name": "computes_iff_kept",
+      "kind": "Theorem",
+      "file": "coq/kernel/nfi/TuringComplete.v",
+      "line": 145
+    },
+    {
+      "id": "coq/kernel/nfi/TuringComplete.v:193:definition:tick_lift",
+      "name": "tick_lift",
+      "kind": "Definition",
+      "file": "coq/kernel/nfi/TuringComplete.v",
+      "line": 193
+    },
+    {
+      "id": "coq/kernel/nfi/TuringComplete.v:199:definition:tick_starts",
+      "name": "tick_starts",
+      "kind": "Definition",
+      "file": "coq/kernel/nfi/TuringComplete.v",
+      "line": 199
+    },
+    {
+      "id": "coq/kernel/nfi/TuringComplete.v:201:theorem:tick_lift_is_thiele",
+      "name": "tick_lift_is_thiele",
+      "kind": "Theorem",
+      "file": "coq/kernel/nfi/TuringComplete.v",
+      "line": 201
+    },
+    {
+      "id": "coq/kernel/nfi/TuringComplete.v:211:lemma:tick_lift_run",
+      "name": "tick_lift_run",
+      "kind": "Lemma",
+      "file": "coq/kernel/nfi/TuringComplete.v",
+      "line": 211
+    },
+    {
+      "id": "coq/kernel/nfi/TuringComplete.v:224:theorem:tick_lift_shadow",
+      "name": "tick_lift_shadow",
+      "kind": "Theorem",
+      "file": "coq/kernel/nfi/TuringComplete.v",
+      "line": 224
+    },
+    {
+      "id": "coq/kernel/nfi/TuringComplete.v:228:definition:tick_input",
+      "name": "tick_input",
+      "kind": "Definition",
+      "file": "coq/kernel/nfi/TuringComplete.v",
+      "line": 228
+    },
+    {
+      "id": "coq/kernel/nfi/TuringComplete.v:229:definition:tick_stopped",
       "name": "tick_stopped",
       "kind": "Definition",
       "file": "coq/kernel/nfi/TuringComplete.v",
-      "line": 131
+      "line": 229
     },
     {
-      "id": "coq/kernel/nfi/TuringComplete.v:132:definition:tick_output",
+      "id": "coq/kernel/nfi/TuringComplete.v:230:definition:tick_output",
       "name": "tick_output",
       "kind": "Definition",
       "file": "coq/kernel/nfi/TuringComplete.v",
-      "line": 132
+      "line": 230
     },
     {
-      "id": "coq/kernel/nfi/TuringComplete.v:136:theorem:tick_lift_computes",
+      "id": "coq/kernel/nfi/TuringComplete.v:234:theorem:tick_lift_computes",
       "name": "tick_lift_computes",
       "kind": "Theorem",
       "file": "coq/kernel/nfi/TuringComplete.v",
-      "line": 136
+      "line": 234
     },
     {
-      "id": "coq/kernel/nfi/TuringComplete.v:157:theorem:turing_complete",
+      "id": "coq/kernel/nfi/TuringComplete.v:254:theorem:tick_stop_permanent",
+      "name": "tick_stop_permanent",
+      "kind": "Theorem",
+      "file": "coq/kernel/nfi/TuringComplete.v",
+      "line": 254
+    },
+    {
+      "id": "coq/kernel/nfi/TuringComplete.v:261:lemma:tick_stop_decidable",
+      "name": "tick_stop_decidable",
+      "kind": "Lemma",
+      "file": "coq/kernel/nfi/TuringComplete.v",
+      "line": 261
+    },
+    {
+      "id": "coq/kernel/nfi/TuringComplete.v:269:theorem:tick_lift_computes_kept",
+      "name": "tick_lift_computes_kept",
+      "kind": "Theorem",
+      "file": "coq/kernel/nfi/TuringComplete.v",
+      "line": 269
+    },
+    {
+      "id": "coq/kernel/nfi/TuringComplete.v:282:theorem:turing_complete",
       "name": "turing_complete",
       "kind": "Theorem",
       "file": "coq/kernel/nfi/TuringComplete.v",
-      "line": 157
+      "line": 282
     },
     {
       "id": "coq/kernel/nfi/UniversalCertificationCost.v:34:record:CertificationSystem",
@@ -32959,7 +33022,7 @@
       "from": "effective_run_simulated",
       "to": "tm_computes",
       "fromId": "coq/kernel/computability/Converse.v:292:theorem:effective_run_simulated",
-      "toId": "coq/kernel/nfi/TuringComplete.v:55:definition:tm_computes",
+      "toId": "coq/kernel/nfi/TuringComplete.v:63:definition:tm_computes",
       "fromFile": "coq/kernel/computability/Converse.v",
       "toFile": "coq/kernel/nfi/TuringComplete.v"
     },
@@ -34663,7 +34726,7 @@
       "from": "effective_thiele_turing",
       "to": "tm_computes",
       "fromId": "coq/kernel/computability/Converse.v:525:theorem:effective_thiele_turing",
-      "toId": "coq/kernel/nfi/TuringComplete.v:55:definition:tm_computes",
+      "toId": "coq/kernel/nfi/TuringComplete.v:63:definition:tm_computes",
       "fromFile": "coq/kernel/computability/Converse.v",
       "toFile": "coq/kernel/nfi/TuringComplete.v"
     },
@@ -34671,7 +34734,7 @@
       "from": "effective_thiele_turing",
       "to": "thiele_computes",
       "fromId": "coq/kernel/computability/Converse.v:525:theorem:effective_thiele_turing",
-      "toId": "coq/kernel/nfi/TuringComplete.v:73:definition:thiele_computes",
+      "toId": "coq/kernel/nfi/TuringComplete.v:81:definition:thiele_computes",
       "fromFile": "coq/kernel/computability/Converse.v",
       "toFile": "coq/kernel/nfi/TuringComplete.v"
     },
@@ -34791,7 +34854,7 @@
       "from": "universal_runs_effective",
       "to": "tm_computes",
       "fromId": "coq/kernel/computability/Converse.v:546:theorem:universal_runs_effective",
-      "toId": "coq/kernel/nfi/TuringComplete.v:55:definition:tm_computes",
+      "toId": "coq/kernel/nfi/TuringComplete.v:63:definition:tm_computes",
       "fromFile": "coq/kernel/computability/Converse.v",
       "toFile": "coq/kernel/nfi/TuringComplete.v"
     },
@@ -34799,7 +34862,7 @@
       "from": "universal_runs_effective",
       "to": "thiele_computes",
       "fromId": "coq/kernel/computability/Converse.v:546:theorem:universal_runs_effective",
-      "toId": "coq/kernel/nfi/TuringComplete.v:73:definition:thiele_computes",
+      "toId": "coq/kernel/nfi/TuringComplete.v:81:definition:thiele_computes",
       "fromFile": "coq/kernel/computability/Converse.v",
       "toFile": "coq/kernel/nfi/TuringComplete.v"
     },
@@ -37527,7 +37590,7 @@
       "from": "uinit_enc",
       "to": "tm_input",
       "fromId": "coq/kernel/computability/UInterp.v:464:lemma:uinit_enc",
-      "toId": "coq/kernel/nfi/TuringComplete.v:41:definition:tm_input",
+      "toId": "coq/kernel/nfi/TuringComplete.v:49:definition:tm_input",
       "fromFile": "coq/kernel/computability/UInterp.v",
       "toFile": "coq/kernel/nfi/TuringComplete.v"
     },
@@ -37623,7 +37686,7 @@
       "from": "U_start",
       "to": "tm_input",
       "fromId": "coq/kernel/computability/UInterp.v:469:lemma:U_start",
-      "toId": "coq/kernel/nfi/TuringComplete.v:41:definition:tm_input",
+      "toId": "coq/kernel/nfi/TuringComplete.v:49:definition:tm_input",
       "fromFile": "coq/kernel/computability/UInterp.v",
       "toFile": "coq/kernel/nfi/TuringComplete.v"
     },
@@ -37703,7 +37766,7 @@
       "from": "tm_computes_halts_in",
       "to": "tm_input",
       "fromId": "coq/kernel/computability/UInterp.v:489:lemma:tm_computes_halts_in",
-      "toId": "coq/kernel/nfi/TuringComplete.v:41:definition:tm_input",
+      "toId": "coq/kernel/nfi/TuringComplete.v:49:definition:tm_input",
       "fromFile": "coq/kernel/computability/UInterp.v",
       "toFile": "coq/kernel/nfi/TuringComplete.v"
     },
@@ -37711,7 +37774,7 @@
       "from": "tm_computes_halts_in",
       "to": "tm_result",
       "fromId": "coq/kernel/computability/UInterp.v:489:lemma:tm_computes_halts_in",
-      "toId": "coq/kernel/nfi/TuringComplete.v:49:definition:tm_result",
+      "toId": "coq/kernel/nfi/TuringComplete.v:57:definition:tm_result",
       "fromFile": "coq/kernel/computability/UInterp.v",
       "toFile": "coq/kernel/nfi/TuringComplete.v"
     },
@@ -37719,7 +37782,7 @@
       "from": "tm_computes_halts_in",
       "to": "tm_computes",
       "fromId": "coq/kernel/computability/UInterp.v:489:lemma:tm_computes_halts_in",
-      "toId": "coq/kernel/nfi/TuringComplete.v:55:definition:tm_computes",
+      "toId": "coq/kernel/nfi/TuringComplete.v:63:definition:tm_computes",
       "fromFile": "coq/kernel/computability/UInterp.v",
       "toFile": "coq/kernel/nfi/TuringComplete.v"
     },
@@ -37847,7 +37910,7 @@
       "from": "U_correct",
       "to": "tm_input",
       "fromId": "coq/kernel/computability/UInterp.v:499:theorem:U_correct",
-      "toId": "coq/kernel/nfi/TuringComplete.v:41:definition:tm_input",
+      "toId": "coq/kernel/nfi/TuringComplete.v:49:definition:tm_input",
       "fromFile": "coq/kernel/computability/UInterp.v",
       "toFile": "coq/kernel/nfi/TuringComplete.v"
     },
@@ -37855,7 +37918,7 @@
       "from": "U_correct",
       "to": "tm_computes",
       "fromId": "coq/kernel/computability/UInterp.v:499:theorem:U_correct",
-      "toId": "coq/kernel/nfi/TuringComplete.v:55:definition:tm_computes",
+      "toId": "coq/kernel/nfi/TuringComplete.v:63:definition:tm_computes",
       "fromFile": "coq/kernel/computability/UInterp.v",
       "toFile": "coq/kernel/nfi/TuringComplete.v"
     },
@@ -38215,7 +38278,7 @@
       "from": "universal_turing_machine",
       "to": "tm_computes",
       "fromId": "coq/kernel/computability/Universal.v:45:theorem:universal_turing_machine",
-      "toId": "coq/kernel/nfi/TuringComplete.v:55:definition:tm_computes",
+      "toId": "coq/kernel/nfi/TuringComplete.v:63:definition:tm_computes",
       "fromFile": "coq/kernel/computability/Universal.v",
       "toFile": "coq/kernel/nfi/TuringComplete.v"
     },
@@ -38255,7 +38318,7 @@
       "from": "thiele_computes_map",
       "to": "thiele_computes",
       "fromId": "coq/kernel/computability/Universal.v:64:lemma:thiele_computes_map",
-      "toId": "coq/kernel/nfi/TuringComplete.v:73:definition:thiele_computes",
+      "toId": "coq/kernel/nfi/TuringComplete.v:81:definition:thiele_computes",
       "fromFile": "coq/kernel/computability/Universal.v",
       "toFile": "coq/kernel/nfi/TuringComplete.v"
     },
@@ -38335,7 +38398,7 @@
       "from": "UThiele",
       "to": "tick_lift",
       "fromId": "coq/kernel/computability/Universal.v:84:definition:UThiele",
-      "toId": "coq/kernel/nfi/TuringComplete.v:95:definition:tick_lift",
+      "toId": "coq/kernel/nfi/TuringComplete.v:193:definition:tick_lift",
       "fromFile": "coq/kernel/computability/Universal.v",
       "toFile": "coq/kernel/nfi/TuringComplete.v"
     },
@@ -38383,7 +38446,7 @@
       "from": "uthiele_input",
       "to": "tick_input",
       "fromId": "coq/kernel/computability/Universal.v:86:definition:uthiele_input",
-      "toId": "coq/kernel/nfi/TuringComplete.v:130:definition:tick_input",
+      "toId": "coq/kernel/nfi/TuringComplete.v:228:definition:tick_input",
       "fromFile": "coq/kernel/computability/Universal.v",
       "toFile": "coq/kernel/nfi/TuringComplete.v"
     },
@@ -38423,7 +38486,7 @@
       "from": "uthiele_output",
       "to": "tick_output",
       "fromId": "coq/kernel/computability/Universal.v:89:definition:uthiele_output",
-      "toId": "coq/kernel/nfi/TuringComplete.v:132:definition:tick_output",
+      "toId": "coq/kernel/nfi/TuringComplete.v:230:definition:tick_output",
       "fromFile": "coq/kernel/computability/Universal.v",
       "toFile": "coq/kernel/nfi/TuringComplete.v"
     },
@@ -38535,7 +38598,7 @@
       "from": "universal_thiele_machine",
       "to": "tick_starts",
       "fromId": "coq/kernel/computability/Universal.v:91:theorem:universal_thiele_machine",
-      "toId": "coq/kernel/nfi/TuringComplete.v:101:definition:tick_starts",
+      "toId": "coq/kernel/nfi/TuringComplete.v:199:definition:tick_starts",
       "fromFile": "coq/kernel/computability/Universal.v",
       "toFile": "coq/kernel/nfi/TuringComplete.v"
     },
@@ -38543,7 +38606,7 @@
       "from": "universal_thiele_machine",
       "to": "tick_input",
       "fromId": "coq/kernel/computability/Universal.v:91:theorem:universal_thiele_machine",
-      "toId": "coq/kernel/nfi/TuringComplete.v:130:definition:tick_input",
+      "toId": "coq/kernel/nfi/TuringComplete.v:228:definition:tick_input",
       "fromFile": "coq/kernel/computability/Universal.v",
       "toFile": "coq/kernel/nfi/TuringComplete.v"
     },
@@ -38551,7 +38614,7 @@
       "from": "universal_thiele_machine",
       "to": "tick_stopped",
       "fromId": "coq/kernel/computability/Universal.v:91:theorem:universal_thiele_machine",
-      "toId": "coq/kernel/nfi/TuringComplete.v:131:definition:tick_stopped",
+      "toId": "coq/kernel/nfi/TuringComplete.v:229:definition:tick_stopped",
       "fromFile": "coq/kernel/computability/Universal.v",
       "toFile": "coq/kernel/nfi/TuringComplete.v"
     },
@@ -38559,7 +38622,7 @@
       "from": "universal_thiele_machine",
       "to": "tick_output",
       "fromId": "coq/kernel/computability/Universal.v:91:theorem:universal_thiele_machine",
-      "toId": "coq/kernel/nfi/TuringComplete.v:132:definition:tick_output",
+      "toId": "coq/kernel/nfi/TuringComplete.v:230:definition:tick_output",
       "fromFile": "coq/kernel/computability/Universal.v",
       "toFile": "coq/kernel/nfi/TuringComplete.v"
     },
@@ -38567,7 +38630,7 @@
       "from": "universal_thiele_machine",
       "to": "tick_lift_computes",
       "fromId": "coq/kernel/computability/Universal.v:91:theorem:universal_thiele_machine",
-      "toId": "coq/kernel/nfi/TuringComplete.v:136:theorem:tick_lift_computes",
+      "toId": "coq/kernel/nfi/TuringComplete.v:234:theorem:tick_lift_computes",
       "fromFile": "coq/kernel/computability/Universal.v",
       "toFile": "coq/kernel/nfi/TuringComplete.v"
     },
@@ -38575,7 +38638,7 @@
       "from": "universal_thiele_machine",
       "to": "tm_computes",
       "fromId": "coq/kernel/computability/Universal.v:91:theorem:universal_thiele_machine",
-      "toId": "coq/kernel/nfi/TuringComplete.v:55:definition:tm_computes",
+      "toId": "coq/kernel/nfi/TuringComplete.v:63:definition:tm_computes",
       "fromFile": "coq/kernel/computability/Universal.v",
       "toFile": "coq/kernel/nfi/TuringComplete.v"
     },
@@ -38583,7 +38646,7 @@
       "from": "universal_thiele_machine",
       "to": "thiele_computes",
       "fromId": "coq/kernel/computability/Universal.v:91:theorem:universal_thiele_machine",
-      "toId": "coq/kernel/nfi/TuringComplete.v:73:definition:thiele_computes",
+      "toId": "coq/kernel/nfi/TuringComplete.v:81:definition:thiele_computes",
       "fromFile": "coq/kernel/computability/Universal.v",
       "toFile": "coq/kernel/nfi/TuringComplete.v"
     },
@@ -41399,7 +41462,7 @@
       "from": "tm_computes_ext",
       "to": "tm_result",
       "fromId": "coq/kernel/computability/WTuring.v:118:lemma:tm_computes_ext",
-      "toId": "coq/kernel/nfi/TuringComplete.v:49:definition:tm_result",
+      "toId": "coq/kernel/nfi/TuringComplete.v:57:definition:tm_result",
       "fromFile": "coq/kernel/computability/WTuring.v",
       "toFile": "coq/kernel/nfi/TuringComplete.v"
     },
@@ -41407,7 +41470,7 @@
       "from": "tm_computes_ext",
       "to": "tm_computes",
       "fromId": "coq/kernel/computability/WTuring.v:118:lemma:tm_computes_ext",
-      "toId": "coq/kernel/nfi/TuringComplete.v:55:definition:tm_computes",
+      "toId": "coq/kernel/nfi/TuringComplete.v:63:definition:tm_computes",
       "fromFile": "coq/kernel/computability/WTuring.v",
       "toFile": "coq/kernel/nfi/TuringComplete.v"
     },
@@ -44551,7 +44614,7 @@
       "from": "win_rep",
       "to": "tm_input",
       "fromId": "coq/kernel/computability/WTuring.v:738:lemma:win_rep",
-      "toId": "coq/kernel/nfi/TuringComplete.v:41:definition:tm_input",
+      "toId": "coq/kernel/nfi/TuringComplete.v:49:definition:tm_input",
       "fromFile": "coq/kernel/computability/WTuring.v",
       "toFile": "coq/kernel/nfi/TuringComplete.v"
     },
@@ -44967,7 +45030,7 @@
       "from": "compile_simulates",
       "to": "tm_input",
       "fromId": "coq/kernel/computability/WTuring.v:815:theorem:compile_simulates",
-      "toId": "coq/kernel/nfi/TuringComplete.v:41:definition:tm_input",
+      "toId": "coq/kernel/nfi/TuringComplete.v:49:definition:tm_input",
       "fromFile": "coq/kernel/computability/WTuring.v",
       "toFile": "coq/kernel/nfi/TuringComplete.v"
     },
@@ -45191,7 +45254,7 @@
       "from": "w_to_turing_halts",
       "to": "tm_computes",
       "fromId": "coq/kernel/computability/WTuring.v:844:theorem:w_to_turing_halts",
-      "toId": "coq/kernel/nfi/TuringComplete.v:55:definition:tm_computes",
+      "toId": "coq/kernel/nfi/TuringComplete.v:63:definition:tm_computes",
       "fromFile": "coq/kernel/computability/WTuring.v",
       "toFile": "coq/kernel/nfi/TuringComplete.v"
     },
@@ -45343,7 +45406,7 @@
       "from": "w_to_turing_back",
       "to": "tm_computes",
       "fromId": "coq/kernel/computability/WTuring.v:864:theorem:w_to_turing_back",
-      "toId": "coq/kernel/nfi/TuringComplete.v:55:definition:tm_computes",
+      "toId": "coq/kernel/nfi/TuringComplete.v:63:definition:tm_computes",
       "fromFile": "coq/kernel/computability/WTuring.v",
       "toFile": "coq/kernel/nfi/TuringComplete.v"
     },
@@ -45631,7 +45694,7 @@
       "from": "w_to_turing",
       "to": "tm_computes",
       "fromId": "coq/kernel/computability/WTuring.v:898:theorem:w_to_turing",
-      "toId": "coq/kernel/nfi/TuringComplete.v:55:definition:tm_computes",
+      "toId": "coq/kernel/nfi/TuringComplete.v:63:definition:tm_computes",
       "fromFile": "coq/kernel/computability/WTuring.v",
       "toFile": "coq/kernel/nfi/TuringComplete.v"
     },
@@ -140956,9 +141019,257 @@
       "toFile": "coq/kernel/nfi/StructuralUndecidability.v"
     },
     {
+      "from": "thiele_computes_kept",
+      "to": "ax_run",
+      "fromId": "coq/kernel/nfi/TuringComplete.v:100:definition:thiele_computes_kept",
+      "toId": "coq/kernel/foundation/AxCore.v:120:fixpoint:ax_run",
+      "fromFile": "coq/kernel/nfi/TuringComplete.v",
+      "toFile": "coq/kernel/foundation/AxCore.v"
+    },
+    {
+      "from": "thiele_computes_kept",
+      "to": "ax_thiele",
+      "fromId": "coq/kernel/nfi/TuringComplete.v:100:definition:thiele_computes_kept",
+      "toId": "coq/kernel/foundation/AxThiele.v:93:definition:ax_thiele",
+      "fromFile": "coq/kernel/nfi/TuringComplete.v",
+      "toFile": "coq/kernel/foundation/AxThiele.v"
+    },
+    {
+      "from": "thiele_computes_kept",
+      "to": "tick",
+      "fromId": "coq/kernel/nfi/TuringComplete.v:100:definition:thiele_computes_kept",
+      "toId": "coq/kernel/nfi/PreorderShadow.v:412:definition:tick",
+      "fromFile": "coq/kernel/nfi/TuringComplete.v",
+      "toFile": "coq/kernel/nfi/PreorderShadow.v"
+    },
+    {
+      "from": "thiele_computes_kept",
+      "to": "f",
+      "fromId": "coq/kernel/nfi/TuringComplete.v:100:definition:thiele_computes_kept",
+      "toId": "coq/kernel/reductions/RFC9162Merkle.v:56:definition:f",
+      "fromFile": "coq/kernel/nfi/TuringComplete.v",
+      "toFile": "coq/kernel/reductions/RFC9162Merkle.v"
+    },
+    {
+      "from": "thiele_computes_kept",
+      "to": "starts",
+      "fromId": "coq/kernel/nfi/TuringComplete.v:100:definition:thiele_computes_kept",
+      "toId": "minimal/TwoArms.v:18:definition:starts",
+      "fromFile": "coq/kernel/nfi/TuringComplete.v",
+      "toFile": "minimal/TwoArms.v"
+    },
+    {
+      "from": "run_repeat_last",
+      "to": "ax_run",
+      "fromId": "coq/kernel/nfi/TuringComplete.v:111:lemma:run_repeat_last",
+      "toId": "coq/kernel/foundation/AxCore.v:120:fixpoint:ax_run",
+      "fromFile": "coq/kernel/nfi/TuringComplete.v",
+      "toFile": "coq/kernel/foundation/AxCore.v"
+    },
+    {
+      "from": "run_repeat_last",
+      "to": "tick",
+      "fromId": "coq/kernel/nfi/TuringComplete.v:111:lemma:run_repeat_last",
+      "toId": "coq/kernel/nfi/PreorderShadow.v:412:definition:tick",
+      "fromFile": "coq/kernel/nfi/TuringComplete.v",
+      "toFile": "coq/kernel/nfi/PreorderShadow.v"
+    },
+    {
+      "from": "stop_stays",
+      "to": "ax_run",
+      "fromId": "coq/kernel/nfi/TuringComplete.v:120:lemma:stop_stays",
+      "toId": "coq/kernel/foundation/AxCore.v:120:fixpoint:ax_run",
+      "fromFile": "coq/kernel/nfi/TuringComplete.v",
+      "toFile": "coq/kernel/foundation/AxCore.v"
+    },
+    {
+      "from": "stop_stays",
+      "to": "tick",
+      "fromId": "coq/kernel/nfi/TuringComplete.v:120:lemma:stop_stays",
+      "toId": "coq/kernel/nfi/PreorderShadow.v:412:definition:tick",
+      "fromFile": "coq/kernel/nfi/TuringComplete.v",
+      "toFile": "coq/kernel/nfi/PreorderShadow.v"
+    },
+    {
+      "from": "stop_stays",
+      "to": "run_repeat_last",
+      "fromId": "coq/kernel/nfi/TuringComplete.v:120:lemma:stop_stays",
+      "toId": "coq/kernel/nfi/TuringComplete.v:111:lemma:run_repeat_last",
+      "fromFile": "coq/kernel/nfi/TuringComplete.v",
+      "toFile": "coq/kernel/nfi/TuringComplete.v"
+    },
+    {
+      "from": "stop_stays",
+      "to": "stop_permanent",
+      "fromId": "coq/kernel/nfi/TuringComplete.v:120:lemma:stop_stays",
+      "toId": "coq/kernel/nfi/TuringComplete.v:94:definition:stop_permanent",
+      "fromFile": "coq/kernel/nfi/TuringComplete.v",
+      "toFile": "coq/kernel/nfi/TuringComplete.v"
+    },
+    {
+      "from": "stop_stays",
+      "to": "k",
+      "fromId": "coq/kernel/nfi/TuringComplete.v:120:lemma:stop_stays",
+      "toId": "coq/kernel/reductions/RFC9162Merkle.v:61:definition:k",
+      "fromFile": "coq/kernel/nfi/TuringComplete.v",
+      "toFile": "coq/kernel/reductions/RFC9162Merkle.v"
+    },
+    {
+      "from": "least_or_none",
+      "to": "Q",
+      "fromId": "coq/kernel/nfi/TuringComplete.v:130:lemma:least_or_none",
+      "toId": "coq/kernel/foundation/LRecursion.v:422:definition:Q",
+      "fromFile": "coq/kernel/nfi/TuringComplete.v",
+      "toFile": "coq/kernel/foundation/LRecursion.v"
+    },
+    {
+      "from": "least_or_none",
+      "to": "j",
+      "fromId": "coq/kernel/nfi/TuringComplete.v:130:lemma:least_or_none",
+      "toId": "coq/kernel/reductions/RFC9162Merkle.v:57:definition:j",
+      "fromFile": "coq/kernel/nfi/TuringComplete.v",
+      "toFile": "coq/kernel/reductions/RFC9162Merkle.v"
+    },
+    {
+      "from": "least_or_none",
+      "to": "k",
+      "fromId": "coq/kernel/nfi/TuringComplete.v:130:lemma:least_or_none",
+      "toId": "coq/kernel/reductions/RFC9162Merkle.v:61:definition:k",
+      "fromFile": "coq/kernel/nfi/TuringComplete.v",
+      "toFile": "coq/kernel/reductions/RFC9162Merkle.v"
+    },
+    {
+      "from": "least_or_none",
+      "to": "left",
+      "fromId": "coq/kernel/nfi/TuringComplete.v:130:lemma:least_or_none",
+      "toId": "minimal/CommutingGrid.v:10:definition:left",
+      "fromFile": "coq/kernel/nfi/TuringComplete.v",
+      "toFile": "minimal/CommutingGrid.v"
+    },
+    {
+      "from": "least_or_none",
+      "to": "right",
+      "fromId": "coq/kernel/nfi/TuringComplete.v:130:lemma:least_or_none",
+      "toId": "minimal/CommutingGrid.v:12:definition:right",
+      "fromFile": "coq/kernel/nfi/TuringComplete.v",
+      "toFile": "minimal/CommutingGrid.v"
+    },
+    {
+      "from": "least_or_none",
+      "to": "Q",
+      "fromId": "coq/kernel/nfi/TuringComplete.v:130:lemma:least_or_none",
+      "toId": "minimal/QuantumChairs.v:35:definition:Q",
+      "fromFile": "coq/kernel/nfi/TuringComplete.v",
+      "toFile": "minimal/QuantumChairs.v"
+    },
+    {
+      "from": "computes_iff_kept",
+      "to": "ax_run",
+      "fromId": "coq/kernel/nfi/TuringComplete.v:145:theorem:computes_iff_kept",
+      "toId": "coq/kernel/foundation/AxCore.v:120:fixpoint:ax_run",
+      "fromFile": "coq/kernel/nfi/TuringComplete.v",
+      "toFile": "coq/kernel/foundation/AxCore.v"
+    },
+    {
+      "from": "computes_iff_kept",
+      "to": "tick",
+      "fromId": "coq/kernel/nfi/TuringComplete.v:145:theorem:computes_iff_kept",
+      "toId": "coq/kernel/nfi/PreorderShadow.v:412:definition:tick",
+      "fromFile": "coq/kernel/nfi/TuringComplete.v",
+      "toFile": "coq/kernel/nfi/PreorderShadow.v"
+    },
+    {
+      "from": "computes_iff_kept",
+      "to": "thiele_computes_kept",
+      "fromId": "coq/kernel/nfi/TuringComplete.v:145:theorem:computes_iff_kept",
+      "toId": "coq/kernel/nfi/TuringComplete.v:100:definition:thiele_computes_kept",
+      "fromFile": "coq/kernel/nfi/TuringComplete.v",
+      "toFile": "coq/kernel/nfi/TuringComplete.v"
+    },
+    {
+      "from": "computes_iff_kept",
+      "to": "stop_stays",
+      "fromId": "coq/kernel/nfi/TuringComplete.v:145:theorem:computes_iff_kept",
+      "toId": "coq/kernel/nfi/TuringComplete.v:120:lemma:stop_stays",
+      "fromFile": "coq/kernel/nfi/TuringComplete.v",
+      "toFile": "coq/kernel/nfi/TuringComplete.v"
+    },
+    {
+      "from": "computes_iff_kept",
+      "to": "least_or_none",
+      "fromId": "coq/kernel/nfi/TuringComplete.v:145:theorem:computes_iff_kept",
+      "toId": "coq/kernel/nfi/TuringComplete.v:130:lemma:least_or_none",
+      "fromFile": "coq/kernel/nfi/TuringComplete.v",
+      "toFile": "coq/kernel/nfi/TuringComplete.v"
+    },
+    {
+      "from": "computes_iff_kept",
+      "to": "thiele_computes",
+      "fromId": "coq/kernel/nfi/TuringComplete.v:145:theorem:computes_iff_kept",
+      "toId": "coq/kernel/nfi/TuringComplete.v:81:definition:thiele_computes",
+      "fromFile": "coq/kernel/nfi/TuringComplete.v",
+      "toFile": "coq/kernel/nfi/TuringComplete.v"
+    },
+    {
+      "from": "computes_iff_kept",
+      "to": "stop_permanent",
+      "fromId": "coq/kernel/nfi/TuringComplete.v:145:theorem:computes_iff_kept",
+      "toId": "coq/kernel/nfi/TuringComplete.v:94:definition:stop_permanent",
+      "fromFile": "coq/kernel/nfi/TuringComplete.v",
+      "toFile": "coq/kernel/nfi/TuringComplete.v"
+    },
+    {
+      "from": "computes_iff_kept",
+      "to": "f",
+      "fromId": "coq/kernel/nfi/TuringComplete.v:145:theorem:computes_iff_kept",
+      "toId": "coq/kernel/reductions/RFC9162Merkle.v:56:definition:f",
+      "fromFile": "coq/kernel/nfi/TuringComplete.v",
+      "toFile": "coq/kernel/reductions/RFC9162Merkle.v"
+    },
+    {
+      "from": "computes_iff_kept",
+      "to": "k",
+      "fromId": "coq/kernel/nfi/TuringComplete.v:145:theorem:computes_iff_kept",
+      "toId": "coq/kernel/reductions/RFC9162Merkle.v:61:definition:k",
+      "fromFile": "coq/kernel/nfi/TuringComplete.v",
+      "toFile": "coq/kernel/reductions/RFC9162Merkle.v"
+    },
+    {
+      "from": "tick_lift",
+      "to": "AxSys",
+      "fromId": "coq/kernel/nfi/TuringComplete.v:193:definition:tick_lift",
+      "toId": "coq/kernel/foundation/AxCore.v:106:record:AxSys",
+      "fromFile": "coq/kernel/nfi/TuringComplete.v",
+      "toFile": "coq/kernel/foundation/AxCore.v"
+    },
+    {
+      "from": "tick_lift",
+      "to": "two_pre",
+      "fromId": "coq/kernel/nfi/TuringComplete.v:193:definition:tick_lift",
+      "toId": "coq/kernel/foundation/AxCore.v:62:definition:two_pre",
+      "fromFile": "coq/kernel/nfi/TuringComplete.v",
+      "toFile": "coq/kernel/foundation/AxCore.v"
+    },
+    {
+      "from": "tick_lift",
+      "to": "TM_Config",
+      "fromId": "coq/kernel/nfi/TuringComplete.v:193:definition:tick_lift",
+      "toId": "coq/kernel/foundation/ProperSubsumption.v:93:record:TM_Config",
+      "fromFile": "coq/kernel/nfi/TuringComplete.v",
+      "toFile": "coq/kernel/foundation/ProperSubsumption.v"
+    },
+    {
+      "from": "tick_lift",
+      "to": "tm_next_conf",
+      "fromId": "coq/kernel/nfi/TuringComplete.v:193:definition:tick_lift",
+      "toId": "coq/kernel/nfi/ShadowTuring.v:39:definition:tm_next_conf",
+      "fromFile": "coq/kernel/nfi/TuringComplete.v",
+      "toFile": "coq/kernel/nfi/ShadowTuring.v"
+    },
+    {
       "from": "tick_starts",
       "to": "TM_Config",
-      "fromId": "coq/kernel/nfi/TuringComplete.v:101:definition:tick_starts",
+      "fromId": "coq/kernel/nfi/TuringComplete.v:199:definition:tick_starts",
       "toId": "coq/kernel/foundation/ProperSubsumption.v:93:record:TM_Config",
       "fromFile": "coq/kernel/nfi/TuringComplete.v",
       "toFile": "coq/kernel/foundation/ProperSubsumption.v"
@@ -140966,7 +141277,7 @@
     {
       "from": "tick_lift_is_thiele",
       "to": "two_le",
-      "fromId": "coq/kernel/nfi/TuringComplete.v:103:theorem:tick_lift_is_thiele",
+      "fromId": "coq/kernel/nfi/TuringComplete.v:201:theorem:tick_lift_is_thiele",
       "toId": "coq/kernel/foundation/AxCore.v:69:lemma:two_le",
       "fromFile": "coq/kernel/nfi/TuringComplete.v",
       "toFile": "coq/kernel/foundation/AxCore.v"
@@ -140974,39 +141285,39 @@
     {
       "from": "tick_lift_is_thiele",
       "to": "ax_thiele",
-      "fromId": "coq/kernel/nfi/TuringComplete.v:103:theorem:tick_lift_is_thiele",
+      "fromId": "coq/kernel/nfi/TuringComplete.v:201:theorem:tick_lift_is_thiele",
       "toId": "coq/kernel/foundation/AxThiele.v:93:definition:ax_thiele",
       "fromFile": "coq/kernel/nfi/TuringComplete.v",
       "toFile": "coq/kernel/foundation/AxThiele.v"
     },
     {
       "from": "tick_lift_is_thiele",
+      "to": "tick_lift",
+      "fromId": "coq/kernel/nfi/TuringComplete.v:201:theorem:tick_lift_is_thiele",
+      "toId": "coq/kernel/nfi/TuringComplete.v:193:definition:tick_lift",
+      "fromFile": "coq/kernel/nfi/TuringComplete.v",
+      "toFile": "coq/kernel/nfi/TuringComplete.v"
+    },
+    {
+      "from": "tick_lift_is_thiele",
       "to": "tick_starts",
-      "fromId": "coq/kernel/nfi/TuringComplete.v:103:theorem:tick_lift_is_thiele",
-      "toId": "coq/kernel/nfi/TuringComplete.v:101:definition:tick_starts",
+      "fromId": "coq/kernel/nfi/TuringComplete.v:201:theorem:tick_lift_is_thiele",
+      "toId": "coq/kernel/nfi/TuringComplete.v:199:definition:tick_starts",
       "fromFile": "coq/kernel/nfi/TuringComplete.v",
       "toFile": "coq/kernel/nfi/TuringComplete.v"
     },
     {
       "from": "tick_lift_is_thiele",
       "to": "tm_input",
-      "fromId": "coq/kernel/nfi/TuringComplete.v:103:theorem:tick_lift_is_thiele",
-      "toId": "coq/kernel/nfi/TuringComplete.v:41:definition:tm_input",
-      "fromFile": "coq/kernel/nfi/TuringComplete.v",
-      "toFile": "coq/kernel/nfi/TuringComplete.v"
-    },
-    {
-      "from": "tick_lift_is_thiele",
-      "to": "tick_lift",
-      "fromId": "coq/kernel/nfi/TuringComplete.v:103:theorem:tick_lift_is_thiele",
-      "toId": "coq/kernel/nfi/TuringComplete.v:95:definition:tick_lift",
+      "fromId": "coq/kernel/nfi/TuringComplete.v:201:theorem:tick_lift_is_thiele",
+      "toId": "coq/kernel/nfi/TuringComplete.v:49:definition:tm_input",
       "fromFile": "coq/kernel/nfi/TuringComplete.v",
       "toFile": "coq/kernel/nfi/TuringComplete.v"
     },
     {
       "from": "tick_lift_is_thiele",
       "to": "b",
-      "fromId": "coq/kernel/nfi/TuringComplete.v:103:theorem:tick_lift_is_thiele",
+      "fromId": "coq/kernel/nfi/TuringComplete.v:201:theorem:tick_lift_is_thiele",
       "toId": "coq/kernel/reductions/RFC9162Merkle.v:52:definition:b",
       "fromFile": "coq/kernel/nfi/TuringComplete.v",
       "toFile": "coq/kernel/reductions/RFC9162Merkle.v"
@@ -141014,7 +141325,7 @@
     {
       "from": "tick_lift_is_thiele",
       "to": "c",
-      "fromId": "coq/kernel/nfi/TuringComplete.v:103:theorem:tick_lift_is_thiele",
+      "fromId": "coq/kernel/nfi/TuringComplete.v:201:theorem:tick_lift_is_thiele",
       "toId": "coq/kernel/reductions/RFC9162Merkle.v:53:definition:c",
       "fromFile": "coq/kernel/nfi/TuringComplete.v",
       "toFile": "coq/kernel/reductions/RFC9162Merkle.v"
@@ -141022,7 +141333,7 @@
     {
       "from": "tick_lift_is_thiele",
       "to": "j",
-      "fromId": "coq/kernel/nfi/TuringComplete.v:103:theorem:tick_lift_is_thiele",
+      "fromId": "coq/kernel/nfi/TuringComplete.v:201:theorem:tick_lift_is_thiele",
       "toId": "coq/kernel/reductions/RFC9162Merkle.v:57:definition:j",
       "fromFile": "coq/kernel/nfi/TuringComplete.v",
       "toFile": "coq/kernel/reductions/RFC9162Merkle.v"
@@ -141030,7 +141341,7 @@
     {
       "from": "tick_lift_is_thiele",
       "to": "H",
-      "fromId": "coq/kernel/nfi/TuringComplete.v:103:theorem:tick_lift_is_thiele",
+      "fromId": "coq/kernel/nfi/TuringComplete.v:201:theorem:tick_lift_is_thiele",
       "toId": "minimal/GibbsGap.v:100:definition:H",
       "fromFile": "coq/kernel/nfi/TuringComplete.v",
       "toFile": "minimal/GibbsGap.v"
@@ -141038,7 +141349,7 @@
     {
       "from": "tick_lift_run",
       "to": "ax_run",
-      "fromId": "coq/kernel/nfi/TuringComplete.v:113:lemma:tick_lift_run",
+      "fromId": "coq/kernel/nfi/TuringComplete.v:211:lemma:tick_lift_run",
       "toId": "coq/kernel/foundation/AxCore.v:120:fixpoint:ax_run",
       "fromFile": "coq/kernel/nfi/TuringComplete.v",
       "toFile": "coq/kernel/foundation/AxCore.v"
@@ -141046,7 +141357,7 @@
     {
       "from": "tick_lift_run",
       "to": "tm_next_conf",
-      "fromId": "coq/kernel/nfi/TuringComplete.v:113:lemma:tick_lift_run",
+      "fromId": "coq/kernel/nfi/TuringComplete.v:211:lemma:tick_lift_run",
       "toId": "coq/kernel/nfi/ShadowTuring.v:39:definition:tm_next_conf",
       "fromFile": "coq/kernel/nfi/TuringComplete.v",
       "toFile": "coq/kernel/nfi/ShadowTuring.v"
@@ -141054,15 +141365,15 @@
     {
       "from": "tick_lift_run",
       "to": "tick_lift",
-      "fromId": "coq/kernel/nfi/TuringComplete.v:113:lemma:tick_lift_run",
-      "toId": "coq/kernel/nfi/TuringComplete.v:95:definition:tick_lift",
+      "fromId": "coq/kernel/nfi/TuringComplete.v:211:lemma:tick_lift_run",
+      "toId": "coq/kernel/nfi/TuringComplete.v:193:definition:tick_lift",
       "fromFile": "coq/kernel/nfi/TuringComplete.v",
       "toFile": "coq/kernel/nfi/TuringComplete.v"
     },
     {
       "from": "tick_lift_run",
       "to": "b",
-      "fromId": "coq/kernel/nfi/TuringComplete.v:113:lemma:tick_lift_run",
+      "fromId": "coq/kernel/nfi/TuringComplete.v:211:lemma:tick_lift_run",
       "toId": "coq/kernel/reductions/RFC9162Merkle.v:52:definition:b",
       "fromFile": "coq/kernel/nfi/TuringComplete.v",
       "toFile": "coq/kernel/reductions/RFC9162Merkle.v"
@@ -141070,7 +141381,7 @@
     {
       "from": "tick_lift_run",
       "to": "c",
-      "fromId": "coq/kernel/nfi/TuringComplete.v:113:lemma:tick_lift_run",
+      "fromId": "coq/kernel/nfi/TuringComplete.v:211:lemma:tick_lift_run",
       "toId": "coq/kernel/reductions/RFC9162Merkle.v:53:definition:c",
       "fromFile": "coq/kernel/nfi/TuringComplete.v",
       "toFile": "coq/kernel/reductions/RFC9162Merkle.v"
@@ -141078,7 +141389,7 @@
     {
       "from": "tick_lift_run",
       "to": "iter",
-      "fromId": "coq/kernel/nfi/TuringComplete.v:113:lemma:tick_lift_run",
+      "fromId": "coq/kernel/nfi/TuringComplete.v:211:lemma:tick_lift_run",
       "toId": "minimal/CompleteHost.v:9:fixpoint:iter",
       "fromFile": "coq/kernel/nfi/TuringComplete.v",
       "toFile": "minimal/CompleteHost.v"
@@ -141086,7 +141397,7 @@
     {
       "from": "tick_lift_run",
       "to": "iter",
-      "fromId": "coq/kernel/nfi/TuringComplete.v:113:lemma:tick_lift_run",
+      "fromId": "coq/kernel/nfi/TuringComplete.v:211:lemma:tick_lift_run",
       "toId": "minimal/HeatOrRoom.v:371:fixpoint:iter",
       "fromFile": "coq/kernel/nfi/TuringComplete.v",
       "toFile": "minimal/HeatOrRoom.v"
@@ -141094,7 +141405,7 @@
     {
       "from": "tick_lift_shadow",
       "to": "ax_run",
-      "fromId": "coq/kernel/nfi/TuringComplete.v:126:theorem:tick_lift_shadow",
+      "fromId": "coq/kernel/nfi/TuringComplete.v:224:theorem:tick_lift_shadow",
       "toId": "coq/kernel/foundation/AxCore.v:120:fixpoint:ax_run",
       "fromFile": "coq/kernel/nfi/TuringComplete.v",
       "toFile": "coq/kernel/foundation/AxCore.v"
@@ -141102,31 +141413,31 @@
     {
       "from": "tick_lift_shadow",
       "to": "tm_next_conf",
-      "fromId": "coq/kernel/nfi/TuringComplete.v:126:theorem:tick_lift_shadow",
+      "fromId": "coq/kernel/nfi/TuringComplete.v:224:theorem:tick_lift_shadow",
       "toId": "coq/kernel/nfi/ShadowTuring.v:39:definition:tm_next_conf",
       "fromFile": "coq/kernel/nfi/TuringComplete.v",
       "toFile": "coq/kernel/nfi/ShadowTuring.v"
     },
     {
       "from": "tick_lift_shadow",
-      "to": "tick_lift_run",
-      "fromId": "coq/kernel/nfi/TuringComplete.v:126:theorem:tick_lift_shadow",
-      "toId": "coq/kernel/nfi/TuringComplete.v:113:lemma:tick_lift_run",
+      "to": "tick_lift",
+      "fromId": "coq/kernel/nfi/TuringComplete.v:224:theorem:tick_lift_shadow",
+      "toId": "coq/kernel/nfi/TuringComplete.v:193:definition:tick_lift",
       "fromFile": "coq/kernel/nfi/TuringComplete.v",
       "toFile": "coq/kernel/nfi/TuringComplete.v"
     },
     {
       "from": "tick_lift_shadow",
-      "to": "tick_lift",
-      "fromId": "coq/kernel/nfi/TuringComplete.v:126:theorem:tick_lift_shadow",
-      "toId": "coq/kernel/nfi/TuringComplete.v:95:definition:tick_lift",
+      "to": "tick_lift_run",
+      "fromId": "coq/kernel/nfi/TuringComplete.v:224:theorem:tick_lift_shadow",
+      "toId": "coq/kernel/nfi/TuringComplete.v:211:lemma:tick_lift_run",
       "fromFile": "coq/kernel/nfi/TuringComplete.v",
       "toFile": "coq/kernel/nfi/TuringComplete.v"
     },
     {
       "from": "tick_lift_shadow",
       "to": "b",
-      "fromId": "coq/kernel/nfi/TuringComplete.v:126:theorem:tick_lift_shadow",
+      "fromId": "coq/kernel/nfi/TuringComplete.v:224:theorem:tick_lift_shadow",
       "toId": "coq/kernel/reductions/RFC9162Merkle.v:52:definition:b",
       "fromFile": "coq/kernel/nfi/TuringComplete.v",
       "toFile": "coq/kernel/reductions/RFC9162Merkle.v"
@@ -141134,7 +141445,7 @@
     {
       "from": "tick_lift_shadow",
       "to": "c",
-      "fromId": "coq/kernel/nfi/TuringComplete.v:126:theorem:tick_lift_shadow",
+      "fromId": "coq/kernel/nfi/TuringComplete.v:224:theorem:tick_lift_shadow",
       "toId": "coq/kernel/reductions/RFC9162Merkle.v:53:definition:c",
       "fromFile": "coq/kernel/nfi/TuringComplete.v",
       "toFile": "coq/kernel/reductions/RFC9162Merkle.v"
@@ -141142,7 +141453,7 @@
     {
       "from": "tick_lift_shadow",
       "to": "iter",
-      "fromId": "coq/kernel/nfi/TuringComplete.v:126:theorem:tick_lift_shadow",
+      "fromId": "coq/kernel/nfi/TuringComplete.v:224:theorem:tick_lift_shadow",
       "toId": "minimal/CompleteHost.v:9:fixpoint:iter",
       "fromFile": "coq/kernel/nfi/TuringComplete.v",
       "toFile": "minimal/CompleteHost.v"
@@ -141150,7 +141461,7 @@
     {
       "from": "tick_lift_shadow",
       "to": "iter",
-      "fromId": "coq/kernel/nfi/TuringComplete.v:126:theorem:tick_lift_shadow",
+      "fromId": "coq/kernel/nfi/TuringComplete.v:224:theorem:tick_lift_shadow",
       "toId": "minimal/HeatOrRoom.v:371:fixpoint:iter",
       "fromFile": "coq/kernel/nfi/TuringComplete.v",
       "toFile": "minimal/HeatOrRoom.v"
@@ -141158,7 +141469,7 @@
     {
       "from": "tick_input",
       "to": "Symbol",
-      "fromId": "coq/kernel/nfi/TuringComplete.v:130:definition:tick_input",
+      "fromId": "coq/kernel/nfi/TuringComplete.v:228:definition:tick_input",
       "toId": "coq/kernel/foundation/ProperSubsumption.v:33:definition:Symbol",
       "fromFile": "coq/kernel/nfi/TuringComplete.v",
       "toFile": "coq/kernel/foundation/ProperSubsumption.v"
@@ -141166,7 +141477,7 @@
     {
       "from": "tick_input",
       "to": "TM_Config",
-      "fromId": "coq/kernel/nfi/TuringComplete.v:130:definition:tick_input",
+      "fromId": "coq/kernel/nfi/TuringComplete.v:228:definition:tick_input",
       "toId": "coq/kernel/foundation/ProperSubsumption.v:93:record:TM_Config",
       "fromFile": "coq/kernel/nfi/TuringComplete.v",
       "toFile": "coq/kernel/foundation/ProperSubsumption.v"
@@ -141174,15 +141485,15 @@
     {
       "from": "tick_input",
       "to": "tm_input",
-      "fromId": "coq/kernel/nfi/TuringComplete.v:130:definition:tick_input",
-      "toId": "coq/kernel/nfi/TuringComplete.v:41:definition:tm_input",
+      "fromId": "coq/kernel/nfi/TuringComplete.v:228:definition:tick_input",
+      "toId": "coq/kernel/nfi/TuringComplete.v:49:definition:tm_input",
       "fromFile": "coq/kernel/nfi/TuringComplete.v",
       "toFile": "coq/kernel/nfi/TuringComplete.v"
     },
     {
       "from": "tick_stopped",
       "to": "TM_Config",
-      "fromId": "coq/kernel/nfi/TuringComplete.v:131:definition:tick_stopped",
+      "fromId": "coq/kernel/nfi/TuringComplete.v:229:definition:tick_stopped",
       "toId": "coq/kernel/foundation/ProperSubsumption.v:93:record:TM_Config",
       "fromFile": "coq/kernel/nfi/TuringComplete.v",
       "toFile": "coq/kernel/foundation/ProperSubsumption.v"
@@ -141190,7 +141501,7 @@
     {
       "from": "tick_stopped",
       "to": "tm_step",
-      "fromId": "coq/kernel/nfi/TuringComplete.v:131:definition:tick_stopped",
+      "fromId": "coq/kernel/nfi/TuringComplete.v:229:definition:tick_stopped",
       "toId": "coq/kernel/foundation/ProperSubsumption.v:99:definition:tm_step",
       "fromFile": "coq/kernel/nfi/TuringComplete.v",
       "toFile": "coq/kernel/foundation/ProperSubsumption.v"
@@ -141198,7 +141509,7 @@
     {
       "from": "tick_output",
       "to": "Tape",
-      "fromId": "coq/kernel/nfi/TuringComplete.v:132:definition:tick_output",
+      "fromId": "coq/kernel/nfi/TuringComplete.v:230:definition:tick_output",
       "toId": "coq/kernel/foundation/ProperSubsumption.v:43:record:Tape",
       "fromFile": "coq/kernel/nfi/TuringComplete.v",
       "toFile": "coq/kernel/foundation/ProperSubsumption.v"
@@ -141206,7 +141517,7 @@
     {
       "from": "tick_output",
       "to": "TM_Config",
-      "fromId": "coq/kernel/nfi/TuringComplete.v:132:definition:tick_output",
+      "fromId": "coq/kernel/nfi/TuringComplete.v:230:definition:tick_output",
       "toId": "coq/kernel/foundation/ProperSubsumption.v:93:record:TM_Config",
       "fromFile": "coq/kernel/nfi/TuringComplete.v",
       "toFile": "coq/kernel/foundation/ProperSubsumption.v"
@@ -141214,7 +141525,7 @@
     {
       "from": "tick_lift_computes",
       "to": "two_pre",
-      "fromId": "coq/kernel/nfi/TuringComplete.v:136:theorem:tick_lift_computes",
+      "fromId": "coq/kernel/nfi/TuringComplete.v:234:theorem:tick_lift_computes",
       "toId": "coq/kernel/foundation/AxCore.v:62:definition:two_pre",
       "fromFile": "coq/kernel/nfi/TuringComplete.v",
       "toFile": "coq/kernel/foundation/AxCore.v"
@@ -141222,7 +141533,7 @@
     {
       "from": "tick_lift_computes",
       "to": "subst",
-      "fromId": "coq/kernel/nfi/TuringComplete.v:136:theorem:tick_lift_computes",
+      "fromId": "coq/kernel/nfi/TuringComplete.v:234:theorem:tick_lift_computes",
       "toId": "coq/kernel/foundation/LRecursion.v:63:fixpoint:subst",
       "fromFile": "coq/kernel/nfi/TuringComplete.v",
       "toFile": "coq/kernel/foundation/LRecursion.v"
@@ -141230,7 +141541,7 @@
     {
       "from": "tick_lift_computes",
       "to": "Symbol",
-      "fromId": "coq/kernel/nfi/TuringComplete.v:136:theorem:tick_lift_computes",
+      "fromId": "coq/kernel/nfi/TuringComplete.v:234:theorem:tick_lift_computes",
       "toId": "coq/kernel/foundation/ProperSubsumption.v:33:definition:Symbol",
       "fromFile": "coq/kernel/nfi/TuringComplete.v",
       "toFile": "coq/kernel/foundation/ProperSubsumption.v"
@@ -141238,7 +141549,7 @@
     {
       "from": "tick_lift_computes",
       "to": "Tape",
-      "fromId": "coq/kernel/nfi/TuringComplete.v:136:theorem:tick_lift_computes",
+      "fromId": "coq/kernel/nfi/TuringComplete.v:234:theorem:tick_lift_computes",
       "toId": "coq/kernel/foundation/ProperSubsumption.v:43:record:Tape",
       "fromFile": "coq/kernel/nfi/TuringComplete.v",
       "toFile": "coq/kernel/foundation/ProperSubsumption.v"
@@ -141246,103 +141557,103 @@
     {
       "from": "tick_lift_computes",
       "to": "tm_next_conf",
-      "fromId": "coq/kernel/nfi/TuringComplete.v:136:theorem:tick_lift_computes",
+      "fromId": "coq/kernel/nfi/TuringComplete.v:234:theorem:tick_lift_computes",
       "toId": "coq/kernel/nfi/ShadowTuring.v:39:definition:tm_next_conf",
       "fromFile": "coq/kernel/nfi/TuringComplete.v",
       "toFile": "coq/kernel/nfi/ShadowTuring.v"
     },
     {
       "from": "tick_lift_computes",
+      "to": "tick_lift",
+      "fromId": "coq/kernel/nfi/TuringComplete.v:234:theorem:tick_lift_computes",
+      "toId": "coq/kernel/nfi/TuringComplete.v:193:definition:tick_lift",
+      "fromFile": "coq/kernel/nfi/TuringComplete.v",
+      "toFile": "coq/kernel/nfi/TuringComplete.v"
+    },
+    {
+      "from": "tick_lift_computes",
       "to": "tick_starts",
-      "fromId": "coq/kernel/nfi/TuringComplete.v:136:theorem:tick_lift_computes",
-      "toId": "coq/kernel/nfi/TuringComplete.v:101:definition:tick_starts",
+      "fromId": "coq/kernel/nfi/TuringComplete.v:234:theorem:tick_lift_computes",
+      "toId": "coq/kernel/nfi/TuringComplete.v:199:definition:tick_starts",
       "fromFile": "coq/kernel/nfi/TuringComplete.v",
       "toFile": "coq/kernel/nfi/TuringComplete.v"
     },
     {
       "from": "tick_lift_computes",
       "to": "tick_lift_is_thiele",
-      "fromId": "coq/kernel/nfi/TuringComplete.v:136:theorem:tick_lift_computes",
-      "toId": "coq/kernel/nfi/TuringComplete.v:103:theorem:tick_lift_is_thiele",
+      "fromId": "coq/kernel/nfi/TuringComplete.v:234:theorem:tick_lift_computes",
+      "toId": "coq/kernel/nfi/TuringComplete.v:201:theorem:tick_lift_is_thiele",
       "fromFile": "coq/kernel/nfi/TuringComplete.v",
       "toFile": "coq/kernel/nfi/TuringComplete.v"
     },
     {
       "from": "tick_lift_computes",
       "to": "tick_lift_shadow",
-      "fromId": "coq/kernel/nfi/TuringComplete.v:136:theorem:tick_lift_computes",
-      "toId": "coq/kernel/nfi/TuringComplete.v:126:theorem:tick_lift_shadow",
+      "fromId": "coq/kernel/nfi/TuringComplete.v:234:theorem:tick_lift_computes",
+      "toId": "coq/kernel/nfi/TuringComplete.v:224:theorem:tick_lift_shadow",
       "fromFile": "coq/kernel/nfi/TuringComplete.v",
       "toFile": "coq/kernel/nfi/TuringComplete.v"
     },
     {
       "from": "tick_lift_computes",
       "to": "tick_input",
-      "fromId": "coq/kernel/nfi/TuringComplete.v:136:theorem:tick_lift_computes",
-      "toId": "coq/kernel/nfi/TuringComplete.v:130:definition:tick_input",
+      "fromId": "coq/kernel/nfi/TuringComplete.v:234:theorem:tick_lift_computes",
+      "toId": "coq/kernel/nfi/TuringComplete.v:228:definition:tick_input",
       "fromFile": "coq/kernel/nfi/TuringComplete.v",
       "toFile": "coq/kernel/nfi/TuringComplete.v"
     },
     {
       "from": "tick_lift_computes",
       "to": "tick_stopped",
-      "fromId": "coq/kernel/nfi/TuringComplete.v:136:theorem:tick_lift_computes",
-      "toId": "coq/kernel/nfi/TuringComplete.v:131:definition:tick_stopped",
+      "fromId": "coq/kernel/nfi/TuringComplete.v:234:theorem:tick_lift_computes",
+      "toId": "coq/kernel/nfi/TuringComplete.v:229:definition:tick_stopped",
       "fromFile": "coq/kernel/nfi/TuringComplete.v",
       "toFile": "coq/kernel/nfi/TuringComplete.v"
     },
     {
       "from": "tick_lift_computes",
       "to": "tick_output",
-      "fromId": "coq/kernel/nfi/TuringComplete.v:136:theorem:tick_lift_computes",
-      "toId": "coq/kernel/nfi/TuringComplete.v:132:definition:tick_output",
+      "fromId": "coq/kernel/nfi/TuringComplete.v:234:theorem:tick_lift_computes",
+      "toId": "coq/kernel/nfi/TuringComplete.v:230:definition:tick_output",
       "fromFile": "coq/kernel/nfi/TuringComplete.v",
       "toFile": "coq/kernel/nfi/TuringComplete.v"
     },
     {
       "from": "tick_lift_computes",
       "to": "tm_input",
-      "fromId": "coq/kernel/nfi/TuringComplete.v:136:theorem:tick_lift_computes",
-      "toId": "coq/kernel/nfi/TuringComplete.v:41:definition:tm_input",
+      "fromId": "coq/kernel/nfi/TuringComplete.v:234:theorem:tick_lift_computes",
+      "toId": "coq/kernel/nfi/TuringComplete.v:49:definition:tm_input",
       "fromFile": "coq/kernel/nfi/TuringComplete.v",
       "toFile": "coq/kernel/nfi/TuringComplete.v"
     },
     {
       "from": "tick_lift_computes",
       "to": "tm_result",
-      "fromId": "coq/kernel/nfi/TuringComplete.v:136:theorem:tick_lift_computes",
-      "toId": "coq/kernel/nfi/TuringComplete.v:49:definition:tm_result",
+      "fromId": "coq/kernel/nfi/TuringComplete.v:234:theorem:tick_lift_computes",
+      "toId": "coq/kernel/nfi/TuringComplete.v:57:definition:tm_result",
       "fromFile": "coq/kernel/nfi/TuringComplete.v",
       "toFile": "coq/kernel/nfi/TuringComplete.v"
     },
     {
       "from": "tick_lift_computes",
       "to": "tm_computes",
-      "fromId": "coq/kernel/nfi/TuringComplete.v:136:theorem:tick_lift_computes",
-      "toId": "coq/kernel/nfi/TuringComplete.v:55:definition:tm_computes",
+      "fromId": "coq/kernel/nfi/TuringComplete.v:234:theorem:tick_lift_computes",
+      "toId": "coq/kernel/nfi/TuringComplete.v:63:definition:tm_computes",
       "fromFile": "coq/kernel/nfi/TuringComplete.v",
       "toFile": "coq/kernel/nfi/TuringComplete.v"
     },
     {
       "from": "tick_lift_computes",
       "to": "thiele_computes",
-      "fromId": "coq/kernel/nfi/TuringComplete.v:136:theorem:tick_lift_computes",
-      "toId": "coq/kernel/nfi/TuringComplete.v:73:definition:thiele_computes",
-      "fromFile": "coq/kernel/nfi/TuringComplete.v",
-      "toFile": "coq/kernel/nfi/TuringComplete.v"
-    },
-    {
-      "from": "tick_lift_computes",
-      "to": "tick_lift",
-      "fromId": "coq/kernel/nfi/TuringComplete.v:136:theorem:tick_lift_computes",
-      "toId": "coq/kernel/nfi/TuringComplete.v:95:definition:tick_lift",
+      "fromId": "coq/kernel/nfi/TuringComplete.v:234:theorem:tick_lift_computes",
+      "toId": "coq/kernel/nfi/TuringComplete.v:81:definition:thiele_computes",
       "fromFile": "coq/kernel/nfi/TuringComplete.v",
       "toFile": "coq/kernel/nfi/TuringComplete.v"
     },
     {
       "from": "tick_lift_computes",
       "to": "c",
-      "fromId": "coq/kernel/nfi/TuringComplete.v:136:theorem:tick_lift_computes",
+      "fromId": "coq/kernel/nfi/TuringComplete.v:234:theorem:tick_lift_computes",
       "toId": "coq/kernel/reductions/RFC9162Merkle.v:53:definition:c",
       "fromFile": "coq/kernel/nfi/TuringComplete.v",
       "toFile": "coq/kernel/reductions/RFC9162Merkle.v"
@@ -141350,7 +141661,7 @@
     {
       "from": "tick_lift_computes",
       "to": "k",
-      "fromId": "coq/kernel/nfi/TuringComplete.v:136:theorem:tick_lift_computes",
+      "fromId": "coq/kernel/nfi/TuringComplete.v:234:theorem:tick_lift_computes",
       "toId": "coq/kernel/reductions/RFC9162Merkle.v:61:definition:k",
       "fromFile": "coq/kernel/nfi/TuringComplete.v",
       "toFile": "coq/kernel/reductions/RFC9162Merkle.v"
@@ -141358,7 +141669,7 @@
     {
       "from": "tick_lift_computes",
       "to": "iter",
-      "fromId": "coq/kernel/nfi/TuringComplete.v:136:theorem:tick_lift_computes",
+      "fromId": "coq/kernel/nfi/TuringComplete.v:234:theorem:tick_lift_computes",
       "toId": "minimal/CompleteHost.v:9:fixpoint:iter",
       "fromFile": "coq/kernel/nfi/TuringComplete.v",
       "toFile": "minimal/CompleteHost.v"
@@ -141366,15 +141677,231 @@
     {
       "from": "tick_lift_computes",
       "to": "iter",
-      "fromId": "coq/kernel/nfi/TuringComplete.v:136:theorem:tick_lift_computes",
+      "fromId": "coq/kernel/nfi/TuringComplete.v:234:theorem:tick_lift_computes",
       "toId": "minimal/HeatOrRoom.v:371:fixpoint:iter",
       "fromFile": "coq/kernel/nfi/TuringComplete.v",
       "toFile": "minimal/HeatOrRoom.v"
     },
     {
+      "from": "tick_stop_permanent",
+      "to": "two_pre",
+      "fromId": "coq/kernel/nfi/TuringComplete.v:254:theorem:tick_stop_permanent",
+      "toId": "coq/kernel/foundation/AxCore.v:62:definition:two_pre",
+      "fromFile": "coq/kernel/nfi/TuringComplete.v",
+      "toFile": "coq/kernel/foundation/AxCore.v"
+    },
+    {
+      "from": "tick_stop_permanent",
+      "to": "Tape",
+      "fromId": "coq/kernel/nfi/TuringComplete.v:254:theorem:tick_stop_permanent",
+      "toId": "coq/kernel/foundation/ProperSubsumption.v:43:record:Tape",
+      "fromFile": "coq/kernel/nfi/TuringComplete.v",
+      "toFile": "coq/kernel/foundation/ProperSubsumption.v"
+    },
+    {
+      "from": "tick_stop_permanent",
+      "to": "tm_next_conf",
+      "fromId": "coq/kernel/nfi/TuringComplete.v:254:theorem:tick_stop_permanent",
+      "toId": "coq/kernel/nfi/ShadowTuring.v:39:definition:tm_next_conf",
+      "fromFile": "coq/kernel/nfi/TuringComplete.v",
+      "toFile": "coq/kernel/nfi/ShadowTuring.v"
+    },
+    {
+      "from": "tick_stop_permanent",
+      "to": "tick_lift",
+      "fromId": "coq/kernel/nfi/TuringComplete.v:254:theorem:tick_stop_permanent",
+      "toId": "coq/kernel/nfi/TuringComplete.v:193:definition:tick_lift",
+      "fromFile": "coq/kernel/nfi/TuringComplete.v",
+      "toFile": "coq/kernel/nfi/TuringComplete.v"
+    },
+    {
+      "from": "tick_stop_permanent",
+      "to": "tick_stopped",
+      "fromId": "coq/kernel/nfi/TuringComplete.v:254:theorem:tick_stop_permanent",
+      "toId": "coq/kernel/nfi/TuringComplete.v:229:definition:tick_stopped",
+      "fromFile": "coq/kernel/nfi/TuringComplete.v",
+      "toFile": "coq/kernel/nfi/TuringComplete.v"
+    },
+    {
+      "from": "tick_stop_permanent",
+      "to": "tick_output",
+      "fromId": "coq/kernel/nfi/TuringComplete.v:254:theorem:tick_stop_permanent",
+      "toId": "coq/kernel/nfi/TuringComplete.v:230:definition:tick_output",
+      "fromFile": "coq/kernel/nfi/TuringComplete.v",
+      "toFile": "coq/kernel/nfi/TuringComplete.v"
+    },
+    {
+      "from": "tick_stop_permanent",
+      "to": "stop_permanent",
+      "fromId": "coq/kernel/nfi/TuringComplete.v:254:theorem:tick_stop_permanent",
+      "toId": "coq/kernel/nfi/TuringComplete.v:94:definition:stop_permanent",
+      "fromFile": "coq/kernel/nfi/TuringComplete.v",
+      "toFile": "coq/kernel/nfi/TuringComplete.v"
+    },
+    {
+      "from": "tick_stop_permanent",
+      "to": "b",
+      "fromId": "coq/kernel/nfi/TuringComplete.v:254:theorem:tick_stop_permanent",
+      "toId": "coq/kernel/reductions/RFC9162Merkle.v:52:definition:b",
+      "fromFile": "coq/kernel/nfi/TuringComplete.v",
+      "toFile": "coq/kernel/reductions/RFC9162Merkle.v"
+    },
+    {
+      "from": "tick_stop_permanent",
+      "to": "c",
+      "fromId": "coq/kernel/nfi/TuringComplete.v:254:theorem:tick_stop_permanent",
+      "toId": "coq/kernel/reductions/RFC9162Merkle.v:53:definition:c",
+      "fromFile": "coq/kernel/nfi/TuringComplete.v",
+      "toFile": "coq/kernel/reductions/RFC9162Merkle.v"
+    },
+    {
+      "from": "tick_stop_decidable",
+      "to": "tm_step",
+      "fromId": "coq/kernel/nfi/TuringComplete.v:261:lemma:tick_stop_decidable",
+      "toId": "coq/kernel/foundation/ProperSubsumption.v:99:definition:tm_step",
+      "fromFile": "coq/kernel/nfi/TuringComplete.v",
+      "toFile": "coq/kernel/foundation/ProperSubsumption.v"
+    },
+    {
+      "from": "tick_stop_decidable",
+      "to": "tick_stopped",
+      "fromId": "coq/kernel/nfi/TuringComplete.v:261:lemma:tick_stop_decidable",
+      "toId": "coq/kernel/nfi/TuringComplete.v:229:definition:tick_stopped",
+      "fromFile": "coq/kernel/nfi/TuringComplete.v",
+      "toFile": "coq/kernel/nfi/TuringComplete.v"
+    },
+    {
+      "from": "tick_stop_decidable",
+      "to": "left",
+      "fromId": "coq/kernel/nfi/TuringComplete.v:261:lemma:tick_stop_decidable",
+      "toId": "minimal/CommutingGrid.v:10:definition:left",
+      "fromFile": "coq/kernel/nfi/TuringComplete.v",
+      "toFile": "minimal/CommutingGrid.v"
+    },
+    {
+      "from": "tick_stop_decidable",
+      "to": "right",
+      "fromId": "coq/kernel/nfi/TuringComplete.v:261:lemma:tick_stop_decidable",
+      "toId": "minimal/CommutingGrid.v:12:definition:right",
+      "fromFile": "coq/kernel/nfi/TuringComplete.v",
+      "toFile": "minimal/CommutingGrid.v"
+    },
+    {
+      "from": "tick_lift_computes_kept",
+      "to": "two_pre",
+      "fromId": "coq/kernel/nfi/TuringComplete.v:269:theorem:tick_lift_computes_kept",
+      "toId": "coq/kernel/foundation/AxCore.v:62:definition:two_pre",
+      "fromFile": "coq/kernel/nfi/TuringComplete.v",
+      "toFile": "coq/kernel/foundation/AxCore.v"
+    },
+    {
+      "from": "tick_lift_computes_kept",
+      "to": "Symbol",
+      "fromId": "coq/kernel/nfi/TuringComplete.v:269:theorem:tick_lift_computes_kept",
+      "toId": "coq/kernel/foundation/ProperSubsumption.v:33:definition:Symbol",
+      "fromFile": "coq/kernel/nfi/TuringComplete.v",
+      "toFile": "coq/kernel/foundation/ProperSubsumption.v"
+    },
+    {
+      "from": "tick_lift_computes_kept",
+      "to": "Tape",
+      "fromId": "coq/kernel/nfi/TuringComplete.v:269:theorem:tick_lift_computes_kept",
+      "toId": "coq/kernel/foundation/ProperSubsumption.v:43:record:Tape",
+      "fromFile": "coq/kernel/nfi/TuringComplete.v",
+      "toFile": "coq/kernel/foundation/ProperSubsumption.v"
+    },
+    {
+      "from": "tick_lift_computes_kept",
+      "to": "thiele_computes_kept",
+      "fromId": "coq/kernel/nfi/TuringComplete.v:269:theorem:tick_lift_computes_kept",
+      "toId": "coq/kernel/nfi/TuringComplete.v:100:definition:thiele_computes_kept",
+      "fromFile": "coq/kernel/nfi/TuringComplete.v",
+      "toFile": "coq/kernel/nfi/TuringComplete.v"
+    },
+    {
+      "from": "tick_lift_computes_kept",
+      "to": "computes_iff_kept",
+      "fromId": "coq/kernel/nfi/TuringComplete.v:269:theorem:tick_lift_computes_kept",
+      "toId": "coq/kernel/nfi/TuringComplete.v:145:theorem:computes_iff_kept",
+      "fromFile": "coq/kernel/nfi/TuringComplete.v",
+      "toFile": "coq/kernel/nfi/TuringComplete.v"
+    },
+    {
+      "from": "tick_lift_computes_kept",
+      "to": "tick_lift",
+      "fromId": "coq/kernel/nfi/TuringComplete.v:269:theorem:tick_lift_computes_kept",
+      "toId": "coq/kernel/nfi/TuringComplete.v:193:definition:tick_lift",
+      "fromFile": "coq/kernel/nfi/TuringComplete.v",
+      "toFile": "coq/kernel/nfi/TuringComplete.v"
+    },
+    {
+      "from": "tick_lift_computes_kept",
+      "to": "tick_starts",
+      "fromId": "coq/kernel/nfi/TuringComplete.v:269:theorem:tick_lift_computes_kept",
+      "toId": "coq/kernel/nfi/TuringComplete.v:199:definition:tick_starts",
+      "fromFile": "coq/kernel/nfi/TuringComplete.v",
+      "toFile": "coq/kernel/nfi/TuringComplete.v"
+    },
+    {
+      "from": "tick_lift_computes_kept",
+      "to": "tick_input",
+      "fromId": "coq/kernel/nfi/TuringComplete.v:269:theorem:tick_lift_computes_kept",
+      "toId": "coq/kernel/nfi/TuringComplete.v:228:definition:tick_input",
+      "fromFile": "coq/kernel/nfi/TuringComplete.v",
+      "toFile": "coq/kernel/nfi/TuringComplete.v"
+    },
+    {
+      "from": "tick_lift_computes_kept",
+      "to": "tick_stopped",
+      "fromId": "coq/kernel/nfi/TuringComplete.v:269:theorem:tick_lift_computes_kept",
+      "toId": "coq/kernel/nfi/TuringComplete.v:229:definition:tick_stopped",
+      "fromFile": "coq/kernel/nfi/TuringComplete.v",
+      "toFile": "coq/kernel/nfi/TuringComplete.v"
+    },
+    {
+      "from": "tick_lift_computes_kept",
+      "to": "tick_output",
+      "fromId": "coq/kernel/nfi/TuringComplete.v:269:theorem:tick_lift_computes_kept",
+      "toId": "coq/kernel/nfi/TuringComplete.v:230:definition:tick_output",
+      "fromFile": "coq/kernel/nfi/TuringComplete.v",
+      "toFile": "coq/kernel/nfi/TuringComplete.v"
+    },
+    {
+      "from": "tick_lift_computes_kept",
+      "to": "tick_lift_computes",
+      "fromId": "coq/kernel/nfi/TuringComplete.v:269:theorem:tick_lift_computes_kept",
+      "toId": "coq/kernel/nfi/TuringComplete.v:234:theorem:tick_lift_computes",
+      "fromFile": "coq/kernel/nfi/TuringComplete.v",
+      "toFile": "coq/kernel/nfi/TuringComplete.v"
+    },
+    {
+      "from": "tick_lift_computes_kept",
+      "to": "tick_stop_permanent",
+      "fromId": "coq/kernel/nfi/TuringComplete.v:269:theorem:tick_lift_computes_kept",
+      "toId": "coq/kernel/nfi/TuringComplete.v:254:theorem:tick_stop_permanent",
+      "fromFile": "coq/kernel/nfi/TuringComplete.v",
+      "toFile": "coq/kernel/nfi/TuringComplete.v"
+    },
+    {
+      "from": "tick_lift_computes_kept",
+      "to": "tick_stop_decidable",
+      "fromId": "coq/kernel/nfi/TuringComplete.v:269:theorem:tick_lift_computes_kept",
+      "toId": "coq/kernel/nfi/TuringComplete.v:261:lemma:tick_stop_decidable",
+      "fromFile": "coq/kernel/nfi/TuringComplete.v",
+      "toFile": "coq/kernel/nfi/TuringComplete.v"
+    },
+    {
+      "from": "tick_lift_computes_kept",
+      "to": "tm_computes",
+      "fromId": "coq/kernel/nfi/TuringComplete.v:269:theorem:tick_lift_computes_kept",
+      "toId": "coq/kernel/nfi/TuringComplete.v:63:definition:tm_computes",
+      "fromFile": "coq/kernel/nfi/TuringComplete.v",
+      "toFile": "coq/kernel/nfi/TuringComplete.v"
+    },
+    {
       "from": "turing_complete",
       "to": "AxSys",
-      "fromId": "coq/kernel/nfi/TuringComplete.v:157:theorem:turing_complete",
+      "fromId": "coq/kernel/nfi/TuringComplete.v:282:theorem:turing_complete",
       "toId": "coq/kernel/foundation/AxCore.v:106:record:AxSys",
       "fromFile": "coq/kernel/nfi/TuringComplete.v",
       "toFile": "coq/kernel/foundation/AxCore.v"
@@ -141382,7 +141909,7 @@
     {
       "from": "turing_complete",
       "to": "two_pre",
-      "fromId": "coq/kernel/nfi/TuringComplete.v:157:theorem:turing_complete",
+      "fromId": "coq/kernel/nfi/TuringComplete.v:282:theorem:turing_complete",
       "toId": "coq/kernel/foundation/AxCore.v:62:definition:two_pre",
       "fromFile": "coq/kernel/nfi/TuringComplete.v",
       "toFile": "coq/kernel/foundation/AxCore.v"
@@ -141390,7 +141917,7 @@
     {
       "from": "turing_complete",
       "to": "Symbol",
-      "fromId": "coq/kernel/nfi/TuringComplete.v:157:theorem:turing_complete",
+      "fromId": "coq/kernel/nfi/TuringComplete.v:282:theorem:turing_complete",
       "toId": "coq/kernel/foundation/ProperSubsumption.v:33:definition:Symbol",
       "fromFile": "coq/kernel/nfi/TuringComplete.v",
       "toFile": "coq/kernel/foundation/ProperSubsumption.v"
@@ -141398,7 +141925,7 @@
     {
       "from": "turing_complete",
       "to": "Tape",
-      "fromId": "coq/kernel/nfi/TuringComplete.v:157:theorem:turing_complete",
+      "fromId": "coq/kernel/nfi/TuringComplete.v:282:theorem:turing_complete",
       "toId": "coq/kernel/foundation/ProperSubsumption.v:43:record:Tape",
       "fromFile": "coq/kernel/nfi/TuringComplete.v",
       "toFile": "coq/kernel/foundation/ProperSubsumption.v"
@@ -141406,7 +141933,7 @@
     {
       "from": "turing_complete",
       "to": "TM_Delta",
-      "fromId": "coq/kernel/nfi/TuringComplete.v:157:theorem:turing_complete",
+      "fromId": "coq/kernel/nfi/TuringComplete.v:282:theorem:turing_complete",
       "toId": "coq/kernel/foundation/ProperSubsumption.v:68:definition:TM_Delta",
       "fromFile": "coq/kernel/nfi/TuringComplete.v",
       "toFile": "coq/kernel/foundation/ProperSubsumption.v"
@@ -141414,79 +141941,79 @@
     {
       "from": "turing_complete",
       "to": "tick",
-      "fromId": "coq/kernel/nfi/TuringComplete.v:157:theorem:turing_complete",
+      "fromId": "coq/kernel/nfi/TuringComplete.v:282:theorem:turing_complete",
       "toId": "coq/kernel/nfi/PreorderShadow.v:412:definition:tick",
       "fromFile": "coq/kernel/nfi/TuringComplete.v",
       "toFile": "coq/kernel/nfi/PreorderShadow.v"
     },
     {
       "from": "turing_complete",
+      "to": "tick_lift",
+      "fromId": "coq/kernel/nfi/TuringComplete.v:282:theorem:turing_complete",
+      "toId": "coq/kernel/nfi/TuringComplete.v:193:definition:tick_lift",
+      "fromFile": "coq/kernel/nfi/TuringComplete.v",
+      "toFile": "coq/kernel/nfi/TuringComplete.v"
+    },
+    {
+      "from": "turing_complete",
       "to": "tick_starts",
-      "fromId": "coq/kernel/nfi/TuringComplete.v:157:theorem:turing_complete",
-      "toId": "coq/kernel/nfi/TuringComplete.v:101:definition:tick_starts",
+      "fromId": "coq/kernel/nfi/TuringComplete.v:282:theorem:turing_complete",
+      "toId": "coq/kernel/nfi/TuringComplete.v:199:definition:tick_starts",
       "fromFile": "coq/kernel/nfi/TuringComplete.v",
       "toFile": "coq/kernel/nfi/TuringComplete.v"
     },
     {
       "from": "turing_complete",
       "to": "tick_input",
-      "fromId": "coq/kernel/nfi/TuringComplete.v:157:theorem:turing_complete",
-      "toId": "coq/kernel/nfi/TuringComplete.v:130:definition:tick_input",
+      "fromId": "coq/kernel/nfi/TuringComplete.v:282:theorem:turing_complete",
+      "toId": "coq/kernel/nfi/TuringComplete.v:228:definition:tick_input",
       "fromFile": "coq/kernel/nfi/TuringComplete.v",
       "toFile": "coq/kernel/nfi/TuringComplete.v"
     },
     {
       "from": "turing_complete",
       "to": "tick_stopped",
-      "fromId": "coq/kernel/nfi/TuringComplete.v:157:theorem:turing_complete",
-      "toId": "coq/kernel/nfi/TuringComplete.v:131:definition:tick_stopped",
+      "fromId": "coq/kernel/nfi/TuringComplete.v:282:theorem:turing_complete",
+      "toId": "coq/kernel/nfi/TuringComplete.v:229:definition:tick_stopped",
       "fromFile": "coq/kernel/nfi/TuringComplete.v",
       "toFile": "coq/kernel/nfi/TuringComplete.v"
     },
     {
       "from": "turing_complete",
       "to": "tick_output",
-      "fromId": "coq/kernel/nfi/TuringComplete.v:157:theorem:turing_complete",
-      "toId": "coq/kernel/nfi/TuringComplete.v:132:definition:tick_output",
+      "fromId": "coq/kernel/nfi/TuringComplete.v:282:theorem:turing_complete",
+      "toId": "coq/kernel/nfi/TuringComplete.v:230:definition:tick_output",
       "fromFile": "coq/kernel/nfi/TuringComplete.v",
       "toFile": "coq/kernel/nfi/TuringComplete.v"
     },
     {
       "from": "turing_complete",
       "to": "tick_lift_computes",
-      "fromId": "coq/kernel/nfi/TuringComplete.v:157:theorem:turing_complete",
-      "toId": "coq/kernel/nfi/TuringComplete.v:136:theorem:tick_lift_computes",
+      "fromId": "coq/kernel/nfi/TuringComplete.v:282:theorem:turing_complete",
+      "toId": "coq/kernel/nfi/TuringComplete.v:234:theorem:tick_lift_computes",
       "fromFile": "coq/kernel/nfi/TuringComplete.v",
       "toFile": "coq/kernel/nfi/TuringComplete.v"
     },
     {
       "from": "turing_complete",
       "to": "tm_computes",
-      "fromId": "coq/kernel/nfi/TuringComplete.v:157:theorem:turing_complete",
-      "toId": "coq/kernel/nfi/TuringComplete.v:55:definition:tm_computes",
+      "fromId": "coq/kernel/nfi/TuringComplete.v:282:theorem:turing_complete",
+      "toId": "coq/kernel/nfi/TuringComplete.v:63:definition:tm_computes",
       "fromFile": "coq/kernel/nfi/TuringComplete.v",
       "toFile": "coq/kernel/nfi/TuringComplete.v"
     },
     {
       "from": "turing_complete",
       "to": "thiele_computes",
-      "fromId": "coq/kernel/nfi/TuringComplete.v:157:theorem:turing_complete",
-      "toId": "coq/kernel/nfi/TuringComplete.v:73:definition:thiele_computes",
-      "fromFile": "coq/kernel/nfi/TuringComplete.v",
-      "toFile": "coq/kernel/nfi/TuringComplete.v"
-    },
-    {
-      "from": "turing_complete",
-      "to": "tick_lift",
-      "fromId": "coq/kernel/nfi/TuringComplete.v:157:theorem:turing_complete",
-      "toId": "coq/kernel/nfi/TuringComplete.v:95:definition:tick_lift",
+      "fromId": "coq/kernel/nfi/TuringComplete.v:282:theorem:turing_complete",
+      "toId": "coq/kernel/nfi/TuringComplete.v:81:definition:thiele_computes",
       "fromFile": "coq/kernel/nfi/TuringComplete.v",
       "toFile": "coq/kernel/nfi/TuringComplete.v"
     },
     {
       "from": "turing_complete",
       "to": "starts",
-      "fromId": "coq/kernel/nfi/TuringComplete.v:157:theorem:turing_complete",
+      "fromId": "coq/kernel/nfi/TuringComplete.v:282:theorem:turing_complete",
       "toId": "minimal/TwoArms.v:18:definition:starts",
       "fromFile": "coq/kernel/nfi/TuringComplete.v",
       "toFile": "minimal/TwoArms.v"
@@ -141494,7 +142021,7 @@
     {
       "from": "tm_input",
       "to": "Symbol",
-      "fromId": "coq/kernel/nfi/TuringComplete.v:41:definition:tm_input",
+      "fromId": "coq/kernel/nfi/TuringComplete.v:49:definition:tm_input",
       "toId": "coq/kernel/foundation/ProperSubsumption.v:33:definition:Symbol",
       "fromFile": "coq/kernel/nfi/TuringComplete.v",
       "toFile": "coq/kernel/foundation/ProperSubsumption.v"
@@ -141502,7 +142029,7 @@
     {
       "from": "tm_input",
       "to": "empty_tape",
-      "fromId": "coq/kernel/nfi/TuringComplete.v:41:definition:tm_input",
+      "fromId": "coq/kernel/nfi/TuringComplete.v:49:definition:tm_input",
       "toId": "coq/kernel/foundation/ProperSubsumption.v:49:definition:empty_tape",
       "fromFile": "coq/kernel/nfi/TuringComplete.v",
       "toFile": "coq/kernel/foundation/ProperSubsumption.v"
@@ -141510,7 +142037,7 @@
     {
       "from": "tm_input",
       "to": "TM_Config",
-      "fromId": "coq/kernel/nfi/TuringComplete.v:41:definition:tm_input",
+      "fromId": "coq/kernel/nfi/TuringComplete.v:49:definition:tm_input",
       "toId": "coq/kernel/foundation/ProperSubsumption.v:93:record:TM_Config",
       "fromFile": "coq/kernel/nfi/TuringComplete.v",
       "toFile": "coq/kernel/foundation/ProperSubsumption.v"
@@ -141518,7 +142045,7 @@
     {
       "from": "tm_input",
       "to": "a",
-      "fromId": "coq/kernel/nfi/TuringComplete.v:41:definition:tm_input",
+      "fromId": "coq/kernel/nfi/TuringComplete.v:49:definition:tm_input",
       "toId": "coq/kernel/reductions/RFC9162Merkle.v:51:definition:a",
       "fromFile": "coq/kernel/nfi/TuringComplete.v",
       "toFile": "coq/kernel/reductions/RFC9162Merkle.v"
@@ -141526,7 +142053,7 @@
     {
       "from": "tm_result",
       "to": "Symbol",
-      "fromId": "coq/kernel/nfi/TuringComplete.v:49:definition:tm_result",
+      "fromId": "coq/kernel/nfi/TuringComplete.v:57:definition:tm_result",
       "toId": "coq/kernel/foundation/ProperSubsumption.v:33:definition:Symbol",
       "fromFile": "coq/kernel/nfi/TuringComplete.v",
       "toFile": "coq/kernel/foundation/ProperSubsumption.v"
@@ -141534,7 +142061,7 @@
     {
       "from": "tm_result",
       "to": "Tape",
-      "fromId": "coq/kernel/nfi/TuringComplete.v:49:definition:tm_result",
+      "fromId": "coq/kernel/nfi/TuringComplete.v:57:definition:tm_result",
       "toId": "coq/kernel/foundation/ProperSubsumption.v:43:record:Tape",
       "fromFile": "coq/kernel/nfi/TuringComplete.v",
       "toFile": "coq/kernel/foundation/ProperSubsumption.v"
@@ -141542,7 +142069,7 @@
     {
       "from": "tm_result",
       "to": "TM_Delta",
-      "fromId": "coq/kernel/nfi/TuringComplete.v:49:definition:tm_result",
+      "fromId": "coq/kernel/nfi/TuringComplete.v:57:definition:tm_result",
       "toId": "coq/kernel/foundation/ProperSubsumption.v:68:definition:TM_Delta",
       "fromFile": "coq/kernel/nfi/TuringComplete.v",
       "toFile": "coq/kernel/foundation/ProperSubsumption.v"
@@ -141550,7 +142077,7 @@
     {
       "from": "tm_result",
       "to": "tm_step",
-      "fromId": "coq/kernel/nfi/TuringComplete.v:49:definition:tm_result",
+      "fromId": "coq/kernel/nfi/TuringComplete.v:57:definition:tm_result",
       "toId": "coq/kernel/foundation/ProperSubsumption.v:99:definition:tm_step",
       "fromFile": "coq/kernel/nfi/TuringComplete.v",
       "toFile": "coq/kernel/foundation/ProperSubsumption.v"
@@ -141558,7 +142085,7 @@
     {
       "from": "tm_result",
       "to": "tm_next_conf",
-      "fromId": "coq/kernel/nfi/TuringComplete.v:49:definition:tm_result",
+      "fromId": "coq/kernel/nfi/TuringComplete.v:57:definition:tm_result",
       "toId": "coq/kernel/nfi/ShadowTuring.v:39:definition:tm_next_conf",
       "fromFile": "coq/kernel/nfi/TuringComplete.v",
       "toFile": "coq/kernel/nfi/ShadowTuring.v"
@@ -141566,15 +142093,15 @@
     {
       "from": "tm_result",
       "to": "tm_input",
-      "fromId": "coq/kernel/nfi/TuringComplete.v:49:definition:tm_result",
-      "toId": "coq/kernel/nfi/TuringComplete.v:41:definition:tm_input",
+      "fromId": "coq/kernel/nfi/TuringComplete.v:57:definition:tm_result",
+      "toId": "coq/kernel/nfi/TuringComplete.v:49:definition:tm_input",
       "fromFile": "coq/kernel/nfi/TuringComplete.v",
       "toFile": "coq/kernel/nfi/TuringComplete.v"
     },
     {
       "from": "tm_result",
       "to": "c",
-      "fromId": "coq/kernel/nfi/TuringComplete.v:49:definition:tm_result",
+      "fromId": "coq/kernel/nfi/TuringComplete.v:57:definition:tm_result",
       "toId": "coq/kernel/reductions/RFC9162Merkle.v:53:definition:c",
       "fromFile": "coq/kernel/nfi/TuringComplete.v",
       "toFile": "coq/kernel/reductions/RFC9162Merkle.v"
@@ -141582,7 +142109,7 @@
     {
       "from": "tm_result",
       "to": "k",
-      "fromId": "coq/kernel/nfi/TuringComplete.v:49:definition:tm_result",
+      "fromId": "coq/kernel/nfi/TuringComplete.v:57:definition:tm_result",
       "toId": "coq/kernel/reductions/RFC9162Merkle.v:61:definition:k",
       "fromFile": "coq/kernel/nfi/TuringComplete.v",
       "toFile": "coq/kernel/reductions/RFC9162Merkle.v"
@@ -141590,7 +142117,7 @@
     {
       "from": "tm_result",
       "to": "iter",
-      "fromId": "coq/kernel/nfi/TuringComplete.v:49:definition:tm_result",
+      "fromId": "coq/kernel/nfi/TuringComplete.v:57:definition:tm_result",
       "toId": "minimal/CompleteHost.v:9:fixpoint:iter",
       "fromFile": "coq/kernel/nfi/TuringComplete.v",
       "toFile": "minimal/CompleteHost.v"
@@ -141598,7 +142125,7 @@
     {
       "from": "tm_result",
       "to": "iter",
-      "fromId": "coq/kernel/nfi/TuringComplete.v:49:definition:tm_result",
+      "fromId": "coq/kernel/nfi/TuringComplete.v:57:definition:tm_result",
       "toId": "minimal/HeatOrRoom.v:371:fixpoint:iter",
       "fromFile": "coq/kernel/nfi/TuringComplete.v",
       "toFile": "minimal/HeatOrRoom.v"
@@ -141606,7 +142133,7 @@
     {
       "from": "tm_computes",
       "to": "Symbol",
-      "fromId": "coq/kernel/nfi/TuringComplete.v:55:definition:tm_computes",
+      "fromId": "coq/kernel/nfi/TuringComplete.v:63:definition:tm_computes",
       "toId": "coq/kernel/foundation/ProperSubsumption.v:33:definition:Symbol",
       "fromFile": "coq/kernel/nfi/TuringComplete.v",
       "toFile": "coq/kernel/foundation/ProperSubsumption.v"
@@ -141614,7 +142141,7 @@
     {
       "from": "tm_computes",
       "to": "Tape",
-      "fromId": "coq/kernel/nfi/TuringComplete.v:55:definition:tm_computes",
+      "fromId": "coq/kernel/nfi/TuringComplete.v:63:definition:tm_computes",
       "toId": "coq/kernel/foundation/ProperSubsumption.v:43:record:Tape",
       "fromFile": "coq/kernel/nfi/TuringComplete.v",
       "toFile": "coq/kernel/foundation/ProperSubsumption.v"
@@ -141622,7 +142149,7 @@
     {
       "from": "tm_computes",
       "to": "TM_Delta",
-      "fromId": "coq/kernel/nfi/TuringComplete.v:55:definition:tm_computes",
+      "fromId": "coq/kernel/nfi/TuringComplete.v:63:definition:tm_computes",
       "toId": "coq/kernel/foundation/ProperSubsumption.v:68:definition:TM_Delta",
       "fromFile": "coq/kernel/nfi/TuringComplete.v",
       "toFile": "coq/kernel/foundation/ProperSubsumption.v"
@@ -141630,15 +142157,15 @@
     {
       "from": "tm_computes",
       "to": "tm_result",
-      "fromId": "coq/kernel/nfi/TuringComplete.v:55:definition:tm_computes",
-      "toId": "coq/kernel/nfi/TuringComplete.v:49:definition:tm_result",
+      "fromId": "coq/kernel/nfi/TuringComplete.v:63:definition:tm_computes",
+      "toId": "coq/kernel/nfi/TuringComplete.v:57:definition:tm_result",
       "fromFile": "coq/kernel/nfi/TuringComplete.v",
       "toFile": "coq/kernel/nfi/TuringComplete.v"
     },
     {
       "from": "thiele_computes",
       "to": "ax_run",
-      "fromId": "coq/kernel/nfi/TuringComplete.v:73:definition:thiele_computes",
+      "fromId": "coq/kernel/nfi/TuringComplete.v:81:definition:thiele_computes",
       "toId": "coq/kernel/foundation/AxCore.v:120:fixpoint:ax_run",
       "fromFile": "coq/kernel/nfi/TuringComplete.v",
       "toFile": "coq/kernel/foundation/AxCore.v"
@@ -141646,7 +142173,7 @@
     {
       "from": "thiele_computes",
       "to": "ax_thiele",
-      "fromId": "coq/kernel/nfi/TuringComplete.v:73:definition:thiele_computes",
+      "fromId": "coq/kernel/nfi/TuringComplete.v:81:definition:thiele_computes",
       "toId": "coq/kernel/foundation/AxThiele.v:93:definition:ax_thiele",
       "fromFile": "coq/kernel/nfi/TuringComplete.v",
       "toFile": "coq/kernel/foundation/AxThiele.v"
@@ -141654,7 +142181,7 @@
     {
       "from": "thiele_computes",
       "to": "tick",
-      "fromId": "coq/kernel/nfi/TuringComplete.v:73:definition:thiele_computes",
+      "fromId": "coq/kernel/nfi/TuringComplete.v:81:definition:thiele_computes",
       "toId": "coq/kernel/nfi/PreorderShadow.v:412:definition:tick",
       "fromFile": "coq/kernel/nfi/TuringComplete.v",
       "toFile": "coq/kernel/nfi/PreorderShadow.v"
@@ -141662,7 +142189,7 @@
     {
       "from": "thiele_computes",
       "to": "f",
-      "fromId": "coq/kernel/nfi/TuringComplete.v:73:definition:thiele_computes",
+      "fromId": "coq/kernel/nfi/TuringComplete.v:81:definition:thiele_computes",
       "toId": "coq/kernel/reductions/RFC9162Merkle.v:56:definition:f",
       "fromFile": "coq/kernel/nfi/TuringComplete.v",
       "toFile": "coq/kernel/reductions/RFC9162Merkle.v"
@@ -141670,7 +142197,7 @@
     {
       "from": "thiele_computes",
       "to": "k",
-      "fromId": "coq/kernel/nfi/TuringComplete.v:73:definition:thiele_computes",
+      "fromId": "coq/kernel/nfi/TuringComplete.v:81:definition:thiele_computes",
       "toId": "coq/kernel/reductions/RFC9162Merkle.v:61:definition:k",
       "fromFile": "coq/kernel/nfi/TuringComplete.v",
       "toFile": "coq/kernel/reductions/RFC9162Merkle.v"
@@ -141678,42 +142205,18 @@
     {
       "from": "thiele_computes",
       "to": "starts",
-      "fromId": "coq/kernel/nfi/TuringComplete.v:73:definition:thiele_computes",
+      "fromId": "coq/kernel/nfi/TuringComplete.v:81:definition:thiele_computes",
       "toId": "minimal/TwoArms.v:18:definition:starts",
       "fromFile": "coq/kernel/nfi/TuringComplete.v",
       "toFile": "minimal/TwoArms.v"
     },
     {
-      "from": "tick_lift",
-      "to": "AxSys",
-      "fromId": "coq/kernel/nfi/TuringComplete.v:95:definition:tick_lift",
-      "toId": "coq/kernel/foundation/AxCore.v:106:record:AxSys",
+      "from": "stop_permanent",
+      "to": "tick",
+      "fromId": "coq/kernel/nfi/TuringComplete.v:94:definition:stop_permanent",
+      "toId": "coq/kernel/nfi/PreorderShadow.v:412:definition:tick",
       "fromFile": "coq/kernel/nfi/TuringComplete.v",
-      "toFile": "coq/kernel/foundation/AxCore.v"
-    },
-    {
-      "from": "tick_lift",
-      "to": "two_pre",
-      "fromId": "coq/kernel/nfi/TuringComplete.v:95:definition:tick_lift",
-      "toId": "coq/kernel/foundation/AxCore.v:62:definition:two_pre",
-      "fromFile": "coq/kernel/nfi/TuringComplete.v",
-      "toFile": "coq/kernel/foundation/AxCore.v"
-    },
-    {
-      "from": "tick_lift",
-      "to": "TM_Config",
-      "fromId": "coq/kernel/nfi/TuringComplete.v:95:definition:tick_lift",
-      "toId": "coq/kernel/foundation/ProperSubsumption.v:93:record:TM_Config",
-      "fromFile": "coq/kernel/nfi/TuringComplete.v",
-      "toFile": "coq/kernel/foundation/ProperSubsumption.v"
-    },
-    {
-      "from": "tick_lift",
-      "to": "tm_next_conf",
-      "fromId": "coq/kernel/nfi/TuringComplete.v:95:definition:tick_lift",
-      "toId": "coq/kernel/nfi/ShadowTuring.v:39:definition:tm_next_conf",
-      "fromFile": "coq/kernel/nfi/TuringComplete.v",
-      "toFile": "coq/kernel/nfi/ShadowTuring.v"
+      "toFile": "coq/kernel/nfi/PreorderShadow.v"
     },
     {
       "from": "universal_nfi_any_substrate",
@@ -185721,6 +186224,9 @@
     "compute": [
       "minimal/SlicedEstablishment.v:205:definition:compute"
     ],
+    "computes_iff_kept": [
+      "coq/kernel/nfi/TuringComplete.v:145:theorem:computes_iff_kept"
+    ],
     "concrete_ram_write_reads_back": [
       "coq/kernel/reductions/ConcreteRAM.v:10:theorem:concrete_ram_write_reads_back"
     ],
@@ -187831,6 +188337,9 @@
     ],
     "least_lift_is_thiele": [
       "coq/audit/AxThieleLeast.v:99:theorem:least_lift_is_thiele"
+    ],
+    "least_or_none": [
+      "coq/kernel/nfi/TuringComplete.v:130:lemma:least_or_none"
     ],
     "least_price": [
       "coq/audit/LeastToll.v:29:definition:least_price"
@@ -192153,6 +192662,9 @@
     "run_population": [
       "minimal/SynchronizedCapacity.v:75:definition:run_population"
     ],
+    "run_repeat_last": [
+      "coq/kernel/nfi/TuringComplete.v:111:lemma:run_repeat_last"
+    ],
     "run_stores": [
       "coq/kernel/reductions/EVMStorageGas.v:86:definition:run_stores"
     ],
@@ -192733,6 +193245,12 @@
     "stmt": [
       "coq/kernel/computability/WLang.v:49:inductive:stmt"
     ],
+    "stop_permanent": [
+      "coq/kernel/nfi/TuringComplete.v:94:definition:stop_permanent"
+    ],
+    "stop_stays": [
+      "coq/kernel/nfi/TuringComplete.v:120:lemma:stop_stays"
+    ],
     "store": [
       "coq/kernel/computability/WLang.v:36:definition:store",
       "coq/kernel/reductions/EVMStorageGas.v:78:definition:store"
@@ -192969,7 +193487,10 @@
       "coq/kernel/computability/Converse.v:392:definition:tested"
     ],
     "thiele_computes": [
-      "coq/kernel/nfi/TuringComplete.v:73:definition:thiele_computes"
+      "coq/kernel/nfi/TuringComplete.v:81:definition:thiele_computes"
+    ],
+    "thiele_computes_kept": [
+      "coq/kernel/nfi/TuringComplete.v:100:definition:thiele_computes_kept"
     ],
     "thiele_computes_map": [
       "coq/kernel/computability/Universal.v:64:lemma:thiele_computes_map"
@@ -193071,37 +193592,46 @@
       "coq/kernel/nfi/PreorderShadow.v:443:lemma:tick_In"
     ],
     "tick_input": [
-      "coq/kernel/nfi/TuringComplete.v:130:definition:tick_input"
+      "coq/kernel/nfi/TuringComplete.v:228:definition:tick_input"
     ],
     "tick_length": [
       "coq/kernel/nfi/PreorderShadow.v:450:lemma:tick_length"
     ],
     "tick_lift": [
-      "coq/kernel/nfi/TuringComplete.v:95:definition:tick_lift"
+      "coq/kernel/nfi/TuringComplete.v:193:definition:tick_lift"
     ],
     "tick_lift_computes": [
-      "coq/kernel/nfi/TuringComplete.v:136:theorem:tick_lift_computes"
+      "coq/kernel/nfi/TuringComplete.v:234:theorem:tick_lift_computes"
+    ],
+    "tick_lift_computes_kept": [
+      "coq/kernel/nfi/TuringComplete.v:269:theorem:tick_lift_computes_kept"
     ],
     "tick_lift_is_thiele": [
-      "coq/kernel/nfi/TuringComplete.v:103:theorem:tick_lift_is_thiele"
+      "coq/kernel/nfi/TuringComplete.v:201:theorem:tick_lift_is_thiele"
     ],
     "tick_lift_run": [
-      "coq/kernel/nfi/TuringComplete.v:113:lemma:tick_lift_run"
+      "coq/kernel/nfi/TuringComplete.v:211:lemma:tick_lift_run"
     ],
     "tick_lift_shadow": [
-      "coq/kernel/nfi/TuringComplete.v:126:theorem:tick_lift_shadow"
+      "coq/kernel/nfi/TuringComplete.v:224:theorem:tick_lift_shadow"
     ],
     "tick_never_lowers": [
       "coq/kernel/nfi/PreorderShadow.v:437:lemma:tick_never_lowers"
     ],
     "tick_output": [
-      "coq/kernel/nfi/TuringComplete.v:132:definition:tick_output"
+      "coq/kernel/nfi/TuringComplete.v:230:definition:tick_output"
     ],
     "tick_starts": [
-      "coq/kernel/nfi/TuringComplete.v:101:definition:tick_starts"
+      "coq/kernel/nfi/TuringComplete.v:199:definition:tick_starts"
+    ],
+    "tick_stop_decidable": [
+      "coq/kernel/nfi/TuringComplete.v:261:lemma:tick_stop_decidable"
+    ],
+    "tick_stop_permanent": [
+      "coq/kernel/nfi/TuringComplete.v:254:theorem:tick_stop_permanent"
     ],
     "tick_stopped": [
-      "coq/kernel/nfi/TuringComplete.v:131:definition:tick_stopped"
+      "coq/kernel/nfi/TuringComplete.v:229:definition:tick_stopped"
     ],
     "ticked": [
       "coq/kernel/nfi/PreorderShadow.v:410:definition:ticked"
@@ -193192,7 +193722,7 @@
       "coq/kernel/nfi/PreorderTuring.v:42:corollary:tm_checklist_no_verifier_per_tick"
     ],
     "tm_computes": [
-      "coq/kernel/nfi/TuringComplete.v:55:definition:tm_computes"
+      "coq/kernel/nfi/TuringComplete.v:63:definition:tm_computes"
     ],
     "tm_computes_ext": [
       "coq/kernel/computability/WTuring.v:118:lemma:tm_computes_ext"
@@ -193201,7 +193731,7 @@
       "coq/kernel/computability/UInterp.v:489:lemma:tm_computes_halts_in"
     ],
     "tm_input": [
-      "coq/kernel/nfi/TuringComplete.v:41:definition:tm_input"
+      "coq/kernel/nfi/TuringComplete.v:49:definition:tm_input"
     ],
     "tm_jump_lift_is_thiele": [
       "coq/kernel/nfi/PreorderTuring.v:54:corollary:tm_jump_lift_is_thiele"
@@ -193228,7 +193758,7 @@
       "coq/kernel/nfi/ShadowTuring.v:86:theorem:tm_record_not_held"
     ],
     "tm_result": [
-      "coq/kernel/nfi/TuringComplete.v:49:definition:tm_result"
+      "coq/kernel/nfi/TuringComplete.v:57:definition:tm_result"
     ],
     "tm_run": [
       "coq/kernel/foundation/ProperSubsumption.v:108:fixpoint:tm_run"
@@ -193473,7 +194003,7 @@
       "minimal/HaltingHole.v:20:definition:tstep"
     ],
     "turing_complete": [
-      "coq/kernel/nfi/TuringComplete.v:157:theorem:turing_complete"
+      "coq/kernel/nfi/TuringComplete.v:282:theorem:turing_complete"
     ],
     "turing_computable_implies_thiele_computable": [
       "coq/kernel/foundation/ProperSubsumption.v:199:corollary:turing_computable_implies_thiele_computable"
@@ -194126,7 +194656,7 @@
     ]
   },
   "rank": {
-    "rootCount": 843,
+    "rootCount": 844,
     "leafCount": 214,
     "isolatedCount": 9,
     "roots": [
@@ -194689,7 +195219,8 @@
       "coq/kernel/nfi/ShadowTuring.v:73:theorem:tm_add_step_agrees",
       "coq/kernel/nfi/ShadowTuring.v:86:theorem:tm_record_not_held",
       "coq/kernel/nfi/StructuralUndecidability.v:206:corollary:admits_shortcut_not_decidable",
-      "coq/kernel/nfi/TuringComplete.v:157:theorem:turing_complete",
+      "coq/kernel/nfi/TuringComplete.v:269:theorem:tick_lift_computes_kept",
+      "coq/kernel/nfi/TuringComplete.v:282:theorem:turing_complete",
       "coq/kernel/nfi/UniversalCertificationCost.v:140:theorem:every_toll_system_pays_the_floor",
       "coq/kernel/nfi/UniversalCertificationCost.v:151:corollary:cert_trace_nonempty",
       "coq/kernel/nfi/UniversalCertificationCost.v:199:lemma:cs_total_cost_app",
@@ -195314,7 +195845,7 @@
       },
       {
         "id": "coq/kernel/reductions/RFC9162Merkle.v:52:definition:b",
-        "in": 494
+        "in": 495
       },
       {
         "id": "coq/kernel/reductions/RFC9162Merkle.v:51:definition:a",
@@ -195322,7 +195853,7 @@
       },
       {
         "id": "coq/kernel/reductions/RFC9162Merkle.v:53:definition:c",
-        "in": 292
+        "in": 293
       },
       {
         "id": "minimal/SharpHost.v:37:definition:step",
@@ -195362,11 +195893,11 @@
       },
       {
         "id": "coq/kernel/reductions/RFC9162Merkle.v:61:definition:k",
-        "in": 204
+        "in": 207
       },
       {
         "id": "coq/kernel/reductions/RFC9162Merkle.v:56:definition:f",
-        "in": 184
+        "in": 186
       },
       {
         "id": "coq/kernel/foundation/LRecursion.v:63:fixpoint:subst",
@@ -195390,7 +195921,7 @@
       },
       {
         "id": "coq/kernel/reductions/RFC9162Merkle.v:57:definition:j",
-        "in": 138
+        "in": 139
       },
       {
         "id": "coq/kernel/computability/WTuring.v:317:definition:tr",
@@ -195398,11 +195929,11 @@
       },
       {
         "id": "minimal/CommutingGrid.v:10:definition:left",
-        "in": 131
+        "in": 133
       },
       {
-        "id": "coq/kernel/foundation/AxCore.v:47:definition:bp_le",
-        "in": 116
+        "id": "minimal/CommutingGrid.v:12:definition:right",
+        "in": 117
       }
     ],
     "topFilesByDecl": [
@@ -195511,7 +196042,7 @@
       "count": 17,
       "largest": [
         {
-          "size": 3589,
+          "size": 3598,
           "sample": [
             "coq/audit/AdaptiveBlindness.v:17:fixpoint:probe",
             "coq/audit/AdaptiveBlindness.v:25:definition:visible",
