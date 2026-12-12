@@ -304,9 +304,6 @@ Proof.
   unfold mk_tape. cbn [move_tape tape_right tape_left tape_head]. rewrite rev_map_seq_S. reflexivity.
 Qed.
 
-Lemma rep_stay : forall t c j, rep t c j -> rep (move_tape Stay t) c j.
-Proof. intros. exact H. Qed.
-
 Lemma rep_write : forall t c j s, rep t c j ->
   rep (write_tape s t) (fun i => if Nat.eqb i j then s else c i) j.
 Proof.
@@ -589,7 +586,7 @@ Proof.
       rewrite (wdelta_at0 K code pc _ _ Ho) by apply cellv_lt.
       cbn [gadget]. rewrite cellv_bitS by exact Hx. destruct (Nat.ltb_spec m (v x)); [unfold m in *; lia | reflexivity]. }
     assert (Hr2 : rep (move_tape Stay (write_tape (Nat.setbit (cellv K v m) (S x)) t1)) (cellv K v') m).
-    { apply rep_stay. eapply rep_ext; [| apply rep_write; exact Hr1].
+    { change (move_tape Stay ?t) with t. eapply rep_ext; [| apply rep_write; exact Hr1].
       intro i. destruct (Nat.eq_dec i m) as [-> | Hne].
       - rewrite Nat.eqb_refl. unfold v', m. apply cellv_inc_at. exact Hx.
       - rewrite (proj2 (Nat.eqb_neq i m) Hne). unfold v'. symmetry. apply cellv_inc_other. exact Hne. }
@@ -648,7 +645,7 @@ Proof.
         rewrite (wdelta_at1 K code pc _ _ Ho) by apply cellv_lt. reflexivity. }
       assert (Hr3 : rep (move_tape Stay (write_tape (Nat.clearbit (cellv K v m') (S x)) (move_tape L t1)))
                         (cellv K v') m').
-      { apply rep_stay. eapply rep_ext; [| apply rep_write; exact Hr2].
+      { change (move_tape Stay ?t) with t. eapply rep_ext; [| apply rep_write; exact Hr2].
         intro i. destruct (Nat.eq_dec i m') as [-> | Hne].
         - rewrite Nat.eqb_refl. unfold v'. apply cellv_dec_at; assumption.
         - rewrite (proj2 (Nat.eqb_neq i m') Hne). unfold v'. symmetry. apply cellv_dec_other. rewrite Hvx. exact Hne. }

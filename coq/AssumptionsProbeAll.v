@@ -380,7 +380,7 @@ Print Assumptions Kernel.WLib.unpairp_spec.
 Print Assumptions Kernel.WLib.consp_spec.
 Print Assumptions Kernel.WLib.unconsp_spec.
 Print Assumptions Kernel.WLib.absdiff_spec.
-(* === Kernel.WTuring : 67 addressable theorems (unaddressable: 0) === *)
+(* === Kernel.WTuring : 66 addressable theorems (unaddressable: 0) === *)
 Print Assumptions Kernel.WTuring.find_app.
 Print Assumptions Kernel.WTuring.find_flat_map_seq.
 Print Assumptions Kernel.WTuring.find_flat_map_none.
@@ -409,7 +409,6 @@ Print Assumptions Kernel.WTuring.rep_write_same.
 Print Assumptions Kernel.WTuring.rev_map_seq_S.
 Print Assumptions Kernel.WTuring.rep_R.
 Print Assumptions Kernel.WTuring.rep_L.
-Print Assumptions Kernel.WTuring.rep_stay.
 Print Assumptions Kernel.WTuring.rep_write.
 Print Assumptions Kernel.WTuring.rep_step.
 Print Assumptions Kernel.WTuring.scan_right.

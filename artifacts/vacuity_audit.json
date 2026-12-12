@@ -2,8 +2,8 @@
   "schema": "vacuity_audit.v2",
   "summary": {
     "error": 0,
-    "ok": 1968,
-    "total": 1968,
+    "ok": 2136,
+    "total": 2136,
     "vacuous_hyp": 0,
     "vacuous_true": 0
   },
@@ -19686,6 +19686,1686 @@
       "probe_a": null,
       "probe_b": null,
       "statement": "embeds four four_pre four_elems four_latches /\\ length four_latches = 3 /\\ (forall G, incl G four_elems -> join_dense four four_pre four_elems G -> 4 <= length G)",
+      "status": "ok"
+    },
+    {
+      "file": "coq/kernel/nfi/TuringComplete.v",
+      "kind": "Theorem",
+      "line": 103,
+      "name": "tick_lift_is_thiele",
+      "probe_a": null,
+      "probe_b": null,
+      "statement": "ax_thiele tick_lift tick_starts",
+      "status": "ok"
+    },
+    {
+      "file": "coq/kernel/nfi/TuringComplete.v",
+      "kind": "Lemma",
+      "line": 113,
+      "name": "tick_lift_run",
+      "probe_a": null,
+      "probe_b": null,
+      "statement": "forall n c b, ax_run (X := tick_lift) (repeat tt n) (c, b) = (Nat.iter n (tm_next_conf delta) c, orb b (negb (Nat.eqb n 0)))",
+      "status": "ok"
+    },
+    {
+      "file": "coq/kernel/nfi/TuringComplete.v",
+      "kind": "Theorem",
+      "line": 126,
+      "name": "tick_lift_shadow",
+      "probe_a": null,
+      "probe_b": null,
+      "statement": "forall n c b, fst (ax_run (X := tick_lift) (repeat tt n) (c, b)) = Nat.iter n (tm_next_conf delta) c",
+      "status": "ok"
+    },
+    {
+      "file": "coq/kernel/nfi/TuringComplete.v",
+      "kind": "Theorem",
+      "line": 136,
+      "name": "tick_lift_computes",
+      "probe_a": null,
+      "probe_b": null,
+      "statement": "thiele_computes bool two_pre tick_lift tick_starts (list Symbol) Tape tt tick_input tick_stopped tick_output (tm_computes delta)",
+      "status": "ok"
+    },
+    {
+      "file": "coq/kernel/nfi/TuringComplete.v",
+      "kind": "Theorem",
+      "line": 157,
+      "name": "turing_complete",
+      "probe_a": null,
+      "probe_b": null,
+      "statement": "forall delta : TM_Delta, exists (X : AxSys bool two_pre) (starts : ax_state bool two_pre X -> Prop) (tick : ax_instr bool two_pre X) (input : list Symbol -> ax_state bool two_pre X) (stopped : ax_state bool two_pre X -> Prop) (output : ax_state bool two_pre X -> Tape), thiele_computes bool two_pre X starts (list Symbol) Tape tick input stopped output (tm_computes delta)",
+      "status": "ok"
+    },
+    {
+      "file": "coq/kernel/computability/WLang.v",
+      "kind": "Lemma",
+      "line": 41,
+      "name": "upd_eq",
+      "probe_a": null,
+      "probe_b": null,
+      "statement": "forall v x n, upd v x n x = n",
+      "status": "ok"
+    },
+    {
+      "file": "coq/kernel/computability/WLang.v",
+      "kind": "Lemma",
+      "line": 44,
+      "name": "upd_neq",
+      "probe_a": null,
+      "probe_b": null,
+      "statement": "forall v x y n, y <> x -> upd v x n y = v y",
+      "status": "ok"
+    },
+    {
+      "file": "coq/kernel/computability/WLang.v",
+      "kind": "Theorem",
+      "line": 70,
+      "name": "exec_deterministic",
+      "probe_a": null,
+      "probe_b": null,
+      "statement": "forall s v v1 v2, exec s v v1 -> exec s v v2 -> v1 = v2",
+      "status": "ok"
+    },
+    {
+      "file": "coq/kernel/computability/WLang.v",
+      "kind": "Lemma",
+      "line": 100,
+      "name": "wstep_halted_stays",
+      "probe_a": null,
+      "probe_b": null,
+      "statement": "forall v, wstep ([], v) = ([], v)",
+      "status": "ok"
+    },
+    {
+      "file": "coq/kernel/computability/WLang.v",
+      "kind": "Lemma",
+      "line": 103,
+      "name": "wsteps_halted",
+      "probe_a": null,
+      "probe_b": null,
+      "statement": "forall n v, wsteps n ([], v) = ([], v)",
+      "status": "ok"
+    },
+    {
+      "file": "coq/kernel/computability/WLang.v",
+      "kind": "Lemma",
+      "line": 106,
+      "name": "wsteps_add",
+      "probe_a": null,
+      "probe_b": null,
+      "statement": "forall m n c, wsteps (m + n) c = wsteps n (wsteps m c)",
+      "status": "ok"
+    },
+    {
+      "file": "coq/kernel/computability/WLang.v",
+      "kind": "Lemma",
+      "line": 111,
+      "name": "wsteps_succ",
+      "probe_a": null,
+      "probe_b": null,
+      "statement": "forall n c, wsteps (S n) c = wsteps n (wstep c)",
+      "status": "ok"
+    },
+    {
+      "file": "coq/kernel/computability/WLang.v",
+      "kind": "Lemma",
+      "line": 120,
+      "name": "wsteps_one",
+      "probe_a": null,
+      "probe_b": null,
+      "statement": "forall c, wsteps 1 c = wstep c",
+      "status": "ok"
+    },
+    {
+      "file": "coq/kernel/computability/WLang.v",
+      "kind": "Theorem",
+      "line": 123,
+      "name": "exec_steps",
+      "probe_a": null,
+      "probe_b": null,
+      "statement": "forall s v v', exec s v v' -> forall k, exists n, wsteps n (s :: k, v) = (k, v')",
+      "status": "ok"
+    },
+    {
+      "file": "coq/kernel/computability/WLang.v",
+      "kind": "Lemma",
+      "line": 147,
+      "name": "steps_split",
+      "probe_a": null,
+      "probe_b": null,
+      "statement": "forall n s k v v', wsteps n (s :: k, v) = ([], v') -> exists m v1, m <= n /\\ exec s v v1 /\\ wsteps (n - m) (k, v1) = ([], v')",
+      "status": "ok"
+    },
+    {
+      "file": "coq/kernel/computability/WLang.v",
+      "kind": "Theorem",
+      "line": 183,
+      "name": "steps_exec",
+      "probe_a": null,
+      "probe_b": null,
+      "statement": "forall n s v v', wsteps n ([s], v) = ([], v') -> exec s v v'",
+      "status": "ok"
+    },
+    {
+      "file": "coq/kernel/computability/WLang.v",
+      "kind": "Theorem",
+      "line": 190,
+      "name": "exec_iff_halts",
+      "probe_a": null,
+      "probe_b": null,
+      "statement": "forall s v v', exec s v v' <-> exists n, wsteps n ([s], v) = ([], v')",
+      "status": "ok"
+    },
+    {
+      "file": "coq/kernel/computability/WLib.v",
+      "kind": "Lemma",
+      "line": 38,
+      "name": "runs_exec",
+      "probe_a": null,
+      "probe_b": null,
+      "statement": "forall P v Q v', runs P v Q -> exec P v v' -> Q v'",
+      "status": "ok"
+    },
+    {
+      "file": "coq/kernel/computability/WLib.v",
+      "kind": "Lemma",
+      "line": 43,
+      "name": "runs_conseq",
+      "probe_a": null,
+      "probe_b": null,
+      "statement": "forall P v (Q1 Q2 : store -> Prop), runs P v Q1 -> (forall v', Q1 v' -> Q2 v') -> runs P v Q2",
+      "status": "ok"
+    },
+    {
+      "file": "coq/kernel/computability/WLib.v",
+      "kind": "Lemma",
+      "line": 47,
+      "name": "runs_skip",
+      "probe_a": null,
+      "probe_b": null,
+      "statement": "forall v (Q : store -> Prop), Q v -> runs Skip v Q",
+      "status": "ok"
+    },
+    {
+      "file": "coq/kernel/computability/WLib.v",
+      "kind": "Lemma",
+      "line": 50,
+      "name": "runs_inc",
+      "probe_a": null,
+      "probe_b": null,
+      "statement": "forall x v (Q : store -> Prop), Q (upd v x (S (v x))) -> runs (Inc x) v Q",
+      "status": "ok"
+    },
+    {
+      "file": "coq/kernel/computability/WLib.v",
+      "kind": "Lemma",
+      "line": 53,
+      "name": "runs_dec",
+      "probe_a": null,
+      "probe_b": null,
+      "statement": "forall x v (Q : store -> Prop), Q (upd v x (pred (v x))) -> runs (Dec x) v Q",
+      "status": "ok"
+    },
+    {
+      "file": "coq/kernel/computability/WLib.v",
+      "kind": "Lemma",
+      "line": 56,
+      "name": "runs_inc'",
+      "probe_a": null,
+      "probe_b": null,
+      "statement": "forall x v (Q : store -> Prop), (forall v', v' x = S (v x) -> (forall z, z <> x -> v' z = v z) -> Q v') -> runs (Inc x) v Q",
+      "status": "ok"
+    },
+    {
+      "file": "coq/kernel/computability/WLib.v",
+      "kind": "Lemma",
+      "line": 60,
+      "name": "runs_dec'",
+      "probe_a": null,
+      "probe_b": null,
+      "statement": "forall x v (Q : store -> Prop), (forall v', v' x = pred (v x) -> (forall z, z <> x -> v' z = v z) -> Q v') -> runs (Dec x) v Q",
+      "status": "ok"
+    },
+    {
+      "file": "coq/kernel/computability/WLib.v",
+      "kind": "Lemma",
+      "line": 64,
+      "name": "runs_seq",
+      "probe_a": null,
+      "probe_b": null,
+      "statement": "forall a b v Q, runs a v (fun v1 => runs b v1 Q) -> runs (Seq a b) v Q",
+      "status": "ok"
+    },
+    {
+      "file": "coq/kernel/computability/WLib.v",
+      "kind": "Lemma",
+      "line": 69,
+      "name": "runs_ifz",
+      "probe_a": null,
+      "probe_b": null,
+      "statement": "forall x a b v Q, (v x = 0 -> runs a v Q) -> (v x <> 0 -> runs b v Q) -> runs (IfZ x a b) v Q",
+      "status": "ok"
+    },
+    {
+      "file": "coq/kernel/computability/WLib.v",
+      "kind": "Lemma",
+      "line": 77,
+      "name": "runs_while",
+      "probe_a": null,
+      "probe_b": null,
+      "statement": "forall x s (I : store -> Prop) (m : store -> nat) (Q : store -> Prop), (forall v, I v -> v x <> 0 -> runs s v (fun v' => I v' /\\ m v' < m v)) -> (forall v, I v -> v x = 0 -> Q v) -> forall v, I v -> runs (While x s) v Q",
+      "status": "ok"
+    },
+    {
+      "file": "coq/kernel/computability/WLib.v",
+      "kind": "Lemma",
+      "line": 91,
+      "name": "notin_cons",
+      "probe_a": null,
+      "probe_b": null,
+      "statement": "forall (u a : nat) l, ~ In u (a :: l) -> u <> a /\\ ~ In u l",
+      "status": "ok"
+    },
+    {
+      "file": "coq/kernel/computability/WLib.v",
+      "kind": "Lemma",
+      "line": 118,
+      "name": "clr_spec",
+      "probe_a": null,
+      "probe_b": null,
+      "statement": "forall x v, runs (clr x) v (fun v' => v' x = 0 /\\ forall z, z <> x -> v' z = v z)",
+      "status": "ok"
+    },
+    {
+      "file": "coq/kernel/computability/WLib.v",
+      "kind": "Lemma",
+      "line": 132,
+      "name": "mov_spec",
+      "probe_a": null,
+      "probe_b": null,
+      "statement": "forall x y v, x <> y -> runs (mov x y) v (fun v' => v' x = 0 /\\ v' y = v y + v x /\\ forall z, z <> x -> z <> y -> v' z = v z)",
+      "status": "ok"
+    },
+    {
+      "file": "coq/kernel/computability/WLib.v",
+      "kind": "Lemma",
+      "line": 150,
+      "name": "cpy_spec",
+      "probe_a": null,
+      "probe_b": null,
+      "statement": "forall x y t v, x <> y -> x <> t -> y <> t -> runs (cpy x y t) v (fun v' => v' x = v x /\\ v' y = v y + v x /\\ v' t = 0 /\\ forall z, z <> y -> z <> t -> v' z = v z)",
+      "status": "ok"
+    },
+    {
+      "file": "coq/kernel/computability/WLib.v",
+      "kind": "Lemma",
+      "line": 196,
+      "name": "unp_succ",
+      "probe_a": null,
+      "probe_b": null,
+      "statement": "forall z, unp (S z) = nxt (unp z)",
+      "status": "ok"
+    },
+    {
+      "file": "coq/kernel/computability/WLib.v",
+      "kind": "Lemma",
+      "line": 199,
+      "name": "unp_tri",
+      "probe_a": null,
+      "probe_b": null,
+      "statement": "forall n b, b <= n -> unp (tri n + b) = (n - b, b)",
+      "status": "ok"
+    },
+    {
+      "file": "coq/kernel/computability/WLib.v",
+      "kind": "Theorem",
+      "line": 211,
+      "name": "unp_pr",
+      "probe_a": null,
+      "probe_b": null,
+      "statement": "forall a b, unp (pr a b) = (a, b)",
+      "status": "ok"
+    },
+    {
+      "file": "coq/kernel/computability/WLib.v",
+      "kind": "Lemma",
+      "line": 216,
+      "name": "pr_ge_r",
+      "probe_a": null,
+      "probe_b": null,
+      "statement": "forall a b, b <= pr a b",
+      "status": "ok"
+    },
+    {
+      "file": "coq/kernel/computability/WLib.v",
+      "kind": "Lemma",
+      "line": 219,
+      "name": "pr_ge_l",
+      "probe_a": null,
+      "probe_b": null,
+      "statement": "forall a b, a <= pr a b",
+      "status": "ok"
+    },
+    {
+      "file": "coq/kernel/computability/WLib.v",
+      "kind": "Lemma",
+      "line": 241,
+      "name": "ldec_fuel_lcode",
+      "probe_a": null,
+      "probe_b": null,
+      "statement": "forall l f, lcode l <= f -> ldec_fuel f (lcode l) = l",
+      "status": "ok"
+    },
+    {
+      "file": "coq/kernel/computability/WLib.v",
+      "kind": "Theorem",
+      "line": 249,
+      "name": "ldec_lcode",
+      "probe_a": null,
+      "probe_b": null,
+      "statement": "forall l, ldec (lcode l) = l",
+      "status": "ok"
+    },
+    {
+      "file": "coq/kernel/computability/WLib.v",
+      "kind": "Lemma",
+      "line": 259,
+      "name": "pairp_spec",
+      "probe_a": null,
+      "probe_b": null,
+      "statement": "forall a b z s t v, NoDup [a; b; z; s; t] -> runs (pairp a b z s t) v (fun v' => v' z = pr (v a) (v b) /\\ v' a = 0 /\\ v' b = 0 /\\ v' s = 0 /\\ v' t = 0 /\\ forall w, ~ In w [a; b; z; s; t] -> v' w = v w)",
+      "status": "ok"
+    },
+    {
+      "file": "coq/kernel/computability/WLib.v",
+      "kind": "Lemma",
+      "line": 315,
+      "name": "unpairp_spec",
+      "probe_a": null,
+      "probe_b": null,
+      "statement": "forall z a b v, NoDup [z; a; b] -> runs (unpairp z a b) v (fun v' => (v' a, v' b) = unp (v z) /\\ v' z = 0 /\\ forall w, ~ In w [z; a; b] -> v' w = v w)",
+      "status": "ok"
+    },
+    {
+      "file": "coq/kernel/computability/WLib.v",
+      "kind": "Lemma",
+      "line": 367,
+      "name": "consp_spec",
+      "probe_a": null,
+      "probe_b": null,
+      "statement": "forall h l z s t v, NoDup [h; l; z; s; t] -> runs (consp h l z s t) v (fun v' => v' l = S (pr (v h) (v l)) /\\ v' h = 0 /\\ v' z = 0 /\\ v' s = 0 /\\ v' t = 0 /\\ forall w, ~ In w [h; l; z; s; t] -> v' w = v w)",
+      "status": "ok"
+    },
+    {
+      "file": "coq/kernel/computability/WLib.v",
+      "kind": "Lemma",
+      "line": 388,
+      "name": "unconsp_spec",
+      "probe_a": null,
+      "probe_b": null,
+      "statement": "forall l h z v hd tl, NoDup [l; h; z] -> v l = S (pr hd tl) -> runs (unconsp l h z) v (fun v' => v' h = hd /\\ v' l = tl /\\ v' z = 0 /\\ forall w, ~ In w [l; h; z] -> v' w = v w)",
+      "status": "ok"
+    },
+    {
+      "file": "coq/kernel/computability/WLib.v",
+      "kind": "Lemma",
+      "line": 413,
+      "name": "absdiff_spec",
+      "probe_a": null,
+      "probe_b": null,
+      "statement": "forall x y n a b t v, NoDup [x; y; n; a; b; t] -> runs (absdiff x y n a b t) v (fun v' => v' n = (v x - v y) + (v y - v x) /\\ v' a = 0 /\\ v' b = 0 /\\ v' t = 0 /\\ forall w, ~ In w [n; a; b; t] -> v' w = v w)",
+      "status": "ok"
+    },
+    {
+      "file": "coq/kernel/computability/WTuring.v",
+      "kind": "Lemma",
+      "line": 62,
+      "name": "find_app",
+      "probe_a": null,
+      "probe_b": null,
+      "statement": "forall {A} (p : A -> bool) l1 l2, find p (l1 ++ l2) = match find p l1 with Some x => Some x | None => find p l2 end",
+      "status": "ok"
+    },
+    {
+      "file": "coq/kernel/computability/WTuring.v",
+      "kind": "Lemma",
+      "line": 72,
+      "name": "find_flat_map_seq",
+      "probe_a": null,
+      "probe_b": null,
+      "statement": "forall {A} (f : nat -> list A) (p : A -> bool) k, (forall x, x <> k -> find p (f x) = None) -> forall n a, find p (flat_map f (seq a n)) = if (a <=? k) && (k <? a + n) then find p (f k) else None",
+      "status": "ok"
+    },
+    {
+      "file": "coq/kernel/computability/WTuring.v",
+      "kind": "Lemma",
+      "line": 84,
+      "name": "find_flat_map_none",
+      "probe_a": null,
+      "probe_b": null,
+      "statement": "forall {A} (f : nat -> list A) (p : A -> bool) l, (forall x, find p (f x) = None) -> find p (flat_map f l) = None",
+      "status": "ok"
+    },
+    {
+      "file": "coq/kernel/computability/WTuring.v",
+      "kind": "Theorem",
+      "line": 88,
+      "name": "tabulate_ok",
+      "probe_a": null,
+      "probe_b": null,
+      "statement": "forall delta nq ns, (forall q s, delta q s <> None -> q < nq /\\ s < ns) -> forall q s, ftm_delta (tabulate delta nq ns) q s = delta q s",
+      "status": "ok"
+    },
+    {
+      "file": "coq/kernel/computability/WTuring.v",
+      "kind": "Lemma",
+      "line": 107,
+      "name": "tm_step_ext",
+      "probe_a": null,
+      "probe_b": null,
+      "statement": "forall d1 d2, (forall q s, d1 q s = d2 q s) -> forall c, tm_step d1 c = tm_step d2 c",
+      "status": "ok"
+    },
+    {
+      "file": "coq/kernel/computability/WTuring.v",
+      "kind": "Lemma",
+      "line": 111,
+      "name": "iter_ext",
+      "probe_a": null,
+      "probe_b": null,
+      "statement": "forall d1 d2, (forall q s, d1 q s = d2 q s) -> forall n c, Nat.iter n (tm_next_conf d1) c = Nat.iter n (tm_next_conf d2) c",
+      "status": "ok"
+    },
+    {
+      "file": "coq/kernel/computability/WTuring.v",
+      "kind": "Lemma",
+      "line": 118,
+      "name": "tm_computes_ext",
+      "probe_a": null,
+      "probe_b": null,
+      "statement": "forall d1 d2, (forall q s, d1 q s = d2 q s) -> forall w t, tm_computes d1 w t <-> tm_computes d2 w t",
+      "status": "ok"
+    },
+    {
+      "file": "coq/kernel/computability/WTuring.v",
+      "kind": "Lemma",
+      "line": 135,
+      "name": "reach_step",
+      "probe_a": null,
+      "probe_b": null,
+      "statement": "forall d c c', tm_step d c = Some c' -> reach d c 1 c'",
+      "status": "ok"
+    },
+    {
+      "file": "coq/kernel/computability/WTuring.v",
+      "kind": "Lemma",
+      "line": 142,
+      "name": "reach_trans",
+      "probe_a": null,
+      "probe_b": null,
+      "statement": "forall d c n1 c1 n2 c2, reach d c n1 c1 -> reach d c1 n2 c2 -> reach d c (n1 + n2) c2",
+      "status": "ok"
+    },
+    {
+      "file": "coq/kernel/computability/WTuring.v",
+      "kind": "Lemma",
+      "line": 156,
+      "name": "testbit_bnum",
+      "probe_a": null,
+      "probe_b": null,
+      "statement": "forall bs j, Nat.testbit (bnum bs) j = nth j bs false",
+      "status": "ok"
+    },
+    {
+      "file": "coq/kernel/computability/WTuring.v",
+      "kind": "Lemma",
+      "line": 169,
+      "name": "bnum_lt",
+      "probe_a": null,
+      "probe_b": null,
+      "statement": "forall bs, bnum bs < 2 ^ length bs",
+      "status": "ok"
+    },
+    {
+      "file": "coq/kernel/computability/WTuring.v",
+      "kind": "Lemma",
+      "line": 172,
+      "name": "nth_map_seq_b",
+      "probe_a": null,
+      "probe_b": null,
+      "statement": "forall (f : nat -> bool) K a x, x < K -> nth x (map f (seq a K)) false = f (a + x)",
+      "status": "ok"
+    },
+    {
+      "file": "coq/kernel/computability/WTuring.v",
+      "kind": "Lemma",
+      "line": 184,
+      "name": "cellv_bit0",
+      "probe_a": null,
+      "probe_b": null,
+      "statement": "forall K v i, Nat.testbit (cellv K v i) 0 = Nat.eqb i 0",
+      "status": "ok"
+    },
+    {
+      "file": "coq/kernel/computability/WTuring.v",
+      "kind": "Lemma",
+      "line": 187,
+      "name": "cellv_bitS",
+      "probe_a": null,
+      "probe_b": null,
+      "statement": "forall K v i x, x < K -> Nat.testbit (cellv K v i) (S x) = Nat.ltb i (v x)",
+      "status": "ok"
+    },
+    {
+      "file": "coq/kernel/computability/WTuring.v",
+      "kind": "Lemma",
+      "line": 193,
+      "name": "cellv_bit_hi",
+      "probe_a": null,
+      "probe_b": null,
+      "statement": "forall K v i x, K <= x -> Nat.testbit (cellv K v i) (S x) = false",
+      "status": "ok"
+    },
+    {
+      "file": "coq/kernel/computability/WTuring.v",
+      "kind": "Lemma",
+      "line": 199,
+      "name": "cellv_lt",
+      "probe_a": null,
+      "probe_b": null,
+      "statement": "forall K v i, cellv K v i < 2 ^ S K",
+      "status": "ok"
+    },
+    {
+      "file": "coq/kernel/computability/WTuring.v",
+      "kind": "Lemma",
+      "line": 205,
+      "name": "cellv_ext",
+      "probe_a": null,
+      "probe_b": null,
+      "statement": "forall K v w i, (forall x, x < K -> Nat.ltb i (v x) = Nat.ltb i (w x)) -> cellv K v i = cellv K w i",
+      "status": "ok"
+    },
+    {
+      "file": "coq/kernel/computability/WTuring.v",
+      "kind": "Lemma",
+      "line": 215,
+      "name": "cellv_zero",
+      "probe_a": null,
+      "probe_b": null,
+      "statement": "forall K v i, i <> 0 -> (forall x, x < K -> v x <= i) -> cellv K v i = 0",
+      "status": "ok"
+    },
+    {
+      "file": "coq/kernel/computability/WTuring.v",
+      "kind": "Lemma",
+      "line": 224,
+      "name": "cellv_inc_at",
+      "probe_a": null,
+      "probe_b": null,
+      "statement": "forall K v x, x < K -> Nat.setbit (cellv K v (v x)) (S x) = cellv K (upd v x (S (v x))) (v x)",
+      "status": "ok"
+    },
+    {
+      "file": "coq/kernel/computability/WTuring.v",
+      "kind": "Lemma",
+      "line": 237,
+      "name": "cellv_inc_other",
+      "probe_a": null,
+      "probe_b": null,
+      "statement": "forall K v x i, i <> v x -> cellv K (upd v x (S (v x))) i = cellv K v i",
+      "status": "ok"
+    },
+    {
+      "file": "coq/kernel/computability/WTuring.v",
+      "kind": "Lemma",
+      "line": 245,
+      "name": "cellv_dec_at",
+      "probe_a": null,
+      "probe_b": null,
+      "statement": "forall K v x m, x < K -> v x = S m -> Nat.clearbit (cellv K v m) (S x) = cellv K (upd v x (pred (v x))) m",
+      "status": "ok"
+    },
+    {
+      "file": "coq/kernel/computability/WTuring.v",
+      "kind": "Lemma",
+      "line": 259,
+      "name": "cellv_dec_other",
+      "probe_a": null,
+      "probe_b": null,
+      "statement": "forall K v x i, i <> pred (v x) -> cellv K (upd v x (pred (v x))) i = cellv K v i",
+      "status": "ok"
+    },
+    {
+      "file": "coq/kernel/computability/WTuring.v",
+      "kind": "Lemma",
+      "line": 275,
+      "name": "rep_ext",
+      "probe_a": null,
+      "probe_b": null,
+      "statement": "forall t c c' j, (forall i, c i = c' i) -> rep t c j -> rep t c' j",
+      "status": "ok"
+    },
+    {
+      "file": "coq/kernel/computability/WTuring.v",
+      "kind": "Lemma",
+      "line": 282,
+      "name": "rep_head",
+      "probe_a": null,
+      "probe_b": null,
+      "statement": "forall t c j, rep t c j -> tape_head t = c j",
+      "status": "ok"
+    },
+    {
+      "file": "coq/kernel/computability/WTuring.v",
+      "kind": "Lemma",
+      "line": 285,
+      "name": "rep_write_same",
+      "probe_a": null,
+      "probe_b": null,
+      "statement": "forall t c j, rep t c j -> write_tape (c j) t = t",
+      "status": "ok"
+    },
+    {
+      "file": "coq/kernel/computability/WTuring.v",
+      "kind": "Lemma",
+      "line": 288,
+      "name": "rev_map_seq_S",
+      "probe_a": null,
+      "probe_b": null,
+      "statement": "forall (c : nat -> nat) j, rev (map c (seq 0 (S j))) = c j :: rev (map c (seq 0 j))",
+      "status": "ok"
+    },
+    {
+      "file": "coq/kernel/computability/WTuring.v",
+      "kind": "Lemma",
+      "line": 292,
+      "name": "rep_R",
+      "probe_a": null,
+      "probe_b": null,
+      "statement": "forall t c j, rep t c j -> rep (move_tape R t) c (S j)",
+      "status": "ok"
+    },
+    {
+      "file": "coq/kernel/computability/WTuring.v",
+      "kind": "Lemma",
+      "line": 301,
+      "name": "rep_L",
+      "probe_a": null,
+      "probe_b": null,
+      "statement": "forall t c j, rep t c (S j) -> rep (move_tape L t) c j",
+      "status": "ok"
+    },
+    {
+      "file": "coq/kernel/computability/WTuring.v",
+      "kind": "Lemma",
+      "line": 307,
+      "name": "rep_write",
+      "probe_a": null,
+      "probe_b": null,
+      "statement": "forall t c j s, rep t c j -> rep (write_tape s t) (fun i => if Nat.eqb i j then s else c i) j",
+      "status": "ok"
+    },
+    {
+      "file": "coq/kernel/computability/WTuring.v",
+      "kind": "Lemma",
+      "line": 320,
+      "name": "rep_step",
+      "probe_a": null,
+      "probe_b": null,
+      "statement": "forall d q t c j w m n, rep t c j -> d q (c j) = tr w m n -> tm_step d {| tm_state := q; tm_tape := t |} = Some {| tm_state := n; tm_tape := move_tape m (write_tape w t) |}",
+      "status": "ok"
+    },
+    {
+      "file": "coq/kernel/computability/WTuring.v",
+      "kind": "Lemma",
+      "line": 327,
+      "name": "scan_right",
+      "probe_a": null,
+      "probe_b": null,
+      "statement": "forall d q c n j t, rep t c j -> (forall i, j <= i -> i < j + n -> d q (c i) = tr (c i) R q) -> exists t', rep t' c (j + n) /\\ reach d {| tm_state := q; tm_tape := t |} n {| tm_state := q; tm_tape := t' |}",
+      "status": "ok"
+    },
+    {
+      "file": "coq/kernel/computability/WTuring.v",
+      "kind": "Lemma",
+      "line": 342,
+      "name": "scan_left",
+      "probe_a": null,
+      "probe_b": null,
+      "statement": "forall d q c n j t, rep t c (j + n) -> (forall i, j < i -> i <= j + n -> d q (c i) = tr (c i) L q) -> exists t', rep t' c j /\\ reach d {| tm_state := q; tm_tape := t |} n {| tm_state := q; tm_tape := t' |}",
+      "status": "ok"
+    },
+    {
+      "file": "coq/kernel/computability/WTuring.v",
+      "kind": "Lemma",
+      "line": 393,
+      "name": "compile_length",
+      "probe_a": null,
+      "probe_b": null,
+      "statement": "forall s p e, length (compile s p e) = size s",
+      "status": "ok"
+    },
+    {
+      "file": "coq/kernel/computability/WTuring.v",
+      "kind": "Lemma",
+      "line": 403,
+      "name": "at_app",
+      "probe_a": null,
+      "probe_b": null,
+      "statement": "forall code p l1 l2, at_ code p (l1 ++ l2) -> at_ code p l1 /\\ at_ code (p + length l1) l2",
+      "status": "ok"
+    },
+    {
+      "file": "coq/kernel/computability/WTuring.v",
+      "kind": "Lemma",
+      "line": 412,
+      "name": "at_eq",
+      "probe_a": null,
+      "probe_b": null,
+      "statement": "forall code p p' l, at_ code p l -> p = p' -> at_ code p' l",
+      "status": "ok"
+    },
+    {
+      "file": "coq/kernel/computability/WTuring.v",
+      "kind": "Lemma",
+      "line": 415,
+      "name": "placed_seq",
+      "probe_a": null,
+      "probe_b": null,
+      "statement": "forall code a b p e, placed code (Seq a b) p e -> placed code a (S p) (S p + size a) /\\ placed code b (S p + size a) e",
+      "status": "ok"
+    },
+    {
+      "file": "coq/kernel/computability/WTuring.v",
+      "kind": "Lemma",
+      "line": 425,
+      "name": "placed_ifz",
+      "probe_a": null,
+      "probe_b": null,
+      "statement": "forall code x a b p e, placed code (IfZ x a b) p e -> placed code a (S p) e /\\ placed code b (S p + size a) e",
+      "status": "ok"
+    },
+    {
+      "file": "coq/kernel/computability/WTuring.v",
+      "kind": "Lemma",
+      "line": 435,
+      "name": "placed_while",
+      "probe_a": null,
+      "probe_b": null,
+      "statement": "forall code x b p e, placed code (While x b) p e -> placed code b (S p) p",
+      "status": "ok"
+    },
+    {
+      "file": "coq/kernel/computability/WTuring.v",
+      "kind": "Lemma",
+      "line": 442,
+      "name": "placed_head",
+      "probe_a": null,
+      "probe_b": null,
+      "statement": "forall code s p e, placed code s p e -> nth_error code p = nth_error (compile s p e) 0",
+      "status": "ok"
+    },
+    {
+      "file": "coq/kernel/computability/WTuring.v",
+      "kind": "Lemma",
+      "line": 457,
+      "name": "wsteps_S",
+      "probe_a": null,
+      "probe_b": null,
+      "statement": "forall n c, wsteps (S n) c = wstep (wsteps n c)",
+      "status": "ok"
+    },
+    {
+      "file": "coq/kernel/computability/WTuring.v",
+      "kind": "Lemma",
+      "line": 461,
+      "name": "conts_step",
+      "probe_a": null,
+      "probe_b": null,
+      "statement": "forall code pc s k fin v, conts code pc (s :: k) fin -> exists o, nth_error code pc = Some o /\\ conts code (fst (opstep o v)) (fst (wstep (s :: k, v))) fin /\\ snd (opstep o v) = snd (wstep (s :: k, v))",
+      "status": "ok"
+    },
+    {
+      "file": "coq/kernel/computability/WTuring.v",
+      "kind": "Lemma",
+      "line": 513,
+      "name": "div4",
+      "probe_a": null,
+      "probe_b": null,
+      "statement": "forall pc r, r < 4 -> (4 * pc + r) / 4 = pc /\\ (4 * pc + r) mod 4 = r",
+      "status": "ok"
+    },
+    {
+      "file": "coq/kernel/computability/WTuring.v",
+      "kind": "Lemma",
+      "line": 520,
+      "name": "wdelta_at",
+      "probe_a": null,
+      "probe_b": null,
+      "statement": "forall K code pc o r sy, nth_error code pc = Some o -> r < 4 -> sy < 2 ^ S K -> wdelta K code (4 * pc + r) sy = gadget pc o r sy",
+      "status": "ok"
+    },
+    {
+      "file": "coq/kernel/computability/WTuring.v",
+      "kind": "Lemma",
+      "line": 527,
+      "name": "wdelta_at0",
+      "probe_a": null,
+      "probe_b": null,
+      "statement": "forall K code pc o sy, nth_error code pc = Some o -> sy < 2 ^ S K -> wdelta K code (4 * pc) sy = gadget pc o 0 sy",
+      "status": "ok"
+    },
+    {
+      "file": "coq/kernel/computability/WTuring.v",
+      "kind": "Lemma",
+      "line": 531,
+      "name": "wdelta_at1",
+      "probe_a": null,
+      "probe_b": null,
+      "statement": "forall K code pc o sy, nth_error code pc = Some o -> sy < 2 ^ S K -> wdelta K code (S (4 * pc)) sy = gadget pc o 1 sy",
+      "status": "ok"
+    },
+    {
+      "file": "coq/kernel/computability/WTuring.v",
+      "kind": "Lemma",
+      "line": 535,
+      "name": "wdelta_at2",
+      "probe_a": null,
+      "probe_b": null,
+      "statement": "forall K code pc o sy, nth_error code pc = Some o -> sy < 2 ^ S K -> wdelta K code (S (S (4 * pc))) sy = gadget pc o 2 sy",
+      "status": "ok"
+    },
+    {
+      "file": "coq/kernel/computability/WTuring.v",
+      "kind": "Lemma",
+      "line": 539,
+      "name": "wdelta_end",
+      "probe_a": null,
+      "probe_b": null,
+      "statement": "forall K code pc sy, length code <= pc -> wdelta K code (4 * pc) sy = None",
+      "status": "ok"
+    },
+    {
+      "file": "coq/kernel/computability/WTuring.v",
+      "kind": "Lemma",
+      "line": 546,
+      "name": "wdelta_bounded",
+      "probe_a": null,
+      "probe_b": null,
+      "statement": "forall K code q sy, wdelta K code q sy <> None -> q < 4 * length code /\\ sy < 2 ^ S K",
+      "status": "ok"
+    },
+    {
+      "file": "coq/kernel/computability/WTuring.v",
+      "kind": "Lemma",
+      "line": 569,
+      "name": "gadget_run",
+      "probe_a": null,
+      "probe_b": null,
+      "statement": "forall pc o v t, nth_error code pc = Some o -> op_reg o < K -> rep t (cellv K v) 0 -> exists n t', 1 <= n /\\ reach d (bconf pc t) n (bconf (fst (opstep o v)) t') /\\ rep t' (cellv K (snd (opstep o v))) 0",
+      "status": "ok"
+    },
+    {
+      "file": "coq/kernel/computability/WTuring.v",
+      "kind": "Lemma",
+      "line": 703,
+      "name": "wvars_mono",
+      "probe_a": null,
+      "probe_b": null,
+      "statement": "forall s K K', K <= K' -> wvars K s -> wvars K' s",
+      "status": "ok"
+    },
+    {
+      "file": "coq/kernel/computability/WTuring.v",
+      "kind": "Lemma",
+      "line": 706,
+      "name": "wvars_maxvar",
+      "probe_a": null,
+      "probe_b": null,
+      "statement": "forall s, wvars (S (maxvar s)) s",
+      "status": "ok"
+    },
+    {
+      "file": "coq/kernel/computability/WTuring.v",
+      "kind": "Lemma",
+      "line": 714,
+      "name": "compile_regs",
+      "probe_a": null,
+      "probe_b": null,
+      "statement": "forall K s p e o, 0 < K -> wvars K s -> In o (compile s p e) -> op_reg o < K",
+      "status": "ok"
+    },
+    {
+      "file": "coq/kernel/computability/WTuring.v",
+      "kind": "Lemma",
+      "line": 729,
+      "name": "bnd_ge",
+      "probe_a": null,
+      "probe_b": null,
+      "statement": "forall K v x, x < K -> v x <= bnd K v",
+      "status": "ok"
+    },
+    {
+      "file": "coq/kernel/computability/WTuring.v",
+      "kind": "Lemma",
+      "line": 738,
+      "name": "win_rep",
+      "probe_a": null,
+      "probe_b": null,
+      "statement": "forall K v, rep (tm_tape (tm_input (win K v))) (cellv K v) 0",
+      "status": "ok"
+    },
+    {
+      "file": "coq/kernel/computability/WTuring.v",
+      "kind": "Lemma",
+      "line": 751,
+      "name": "lead_seq",
+      "probe_a": null,
+      "probe_b": null,
+      "statement": "forall K v x, x < K -> forall len a, a <= v x -> v x <= a + len -> lead x (map (cellv K v) (seq a len)) = v x - a",
+      "status": "ok"
+    },
+    {
+      "file": "coq/kernel/computability/WTuring.v",
+      "kind": "Lemma",
+      "line": 761,
+      "name": "tread_rep",
+      "probe_a": null,
+      "probe_b": null,
+      "statement": "forall K v t x, rep t (cellv K v) 0 -> x < K -> tread x t = v x",
+      "status": "ok"
+    },
+    {
+      "file": "coq/kernel/computability/WTuring.v",
+      "kind": "Lemma",
+      "line": 776,
+      "name": "bounded_search",
+      "probe_a": null,
+      "probe_b": null,
+      "statement": "forall (Q : nat -> Prop), (forall n, Q n \\/ ~ Q n) -> forall n, (forall k, k <= n -> ~ Q k) \\/ (exists m, Q m /\\ m <= n /\\ forall k, k < m -> ~ Q k)",
+      "status": "ok"
+    },
+    {
+      "file": "coq/kernel/computability/WTuring.v",
+      "kind": "Lemma",
+      "line": 793,
+      "name": "whalt_dec",
+      "probe_a": null,
+      "probe_b": null,
+      "statement": "forall P v n, whalt_at P v n \\/ ~ whalt_at P v n",
+      "status": "ok"
+    },
+    {
+      "file": "coq/kernel/computability/WTuring.v",
+      "kind": "Lemma",
+      "line": 808,
+      "name": "code_regs",
+      "probe_a": null,
+      "probe_b": null,
+      "statement": "forall pc o, nth_error code pc = Some o -> op_reg o < K",
+      "status": "ok"
+    },
+    {
+      "file": "coq/kernel/computability/WTuring.v",
+      "kind": "Lemma",
+      "line": 811,
+      "name": "code_length",
+      "probe_a": null,
+      "probe_b": null,
+      "statement": "length code = size P",
+      "status": "ok"
+    },
+    {
+      "file": "coq/kernel/computability/WTuring.v",
+      "kind": "Theorem",
+      "line": 815,
+      "name": "compile_simulates",
+      "probe_a": null,
+      "probe_b": null,
+      "statement": "forall v n, (forall k, k < n -> fst (wsteps k ([P], v)) <> []) -> exists T pc t, n <= T /\\ reach d (tm_input (win K v)) T (bconf pc t) /\\ conts code pc (fst (wsteps n ([P], v))) (size P) /\\ rep t (cellv K (snd (wsteps n ([P], v)))) 0",
+      "status": "ok"
+    },
+    {
+      "file": "coq/kernel/computability/WTuring.v",
+      "kind": "Lemma",
+      "line": 837,
+      "name": "halted_tm",
+      "probe_a": null,
+      "probe_b": null,
+      "statement": "forall t, tm_step d (bconf (size P) t) = None",
+      "status": "ok"
+    },
+    {
+      "file": "coq/kernel/computability/WTuring.v",
+      "kind": "Theorem",
+      "line": 844,
+      "name": "w_to_turing_halts",
+      "probe_a": null,
+      "probe_b": null,
+      "statement": "forall v v', exec P v v' -> exists t, tm_computes d (win K v) t /\\ forall x, x < K -> tread x t = v' x",
+      "status": "ok"
+    },
+    {
+      "file": "coq/kernel/computability/WTuring.v",
+      "kind": "Theorem",
+      "line": 864,
+      "name": "w_to_turing_back",
+      "probe_a": null,
+      "probe_b": null,
+      "statement": "forall v t, tm_computes d (win K v) t -> exists v', exec P v v' /\\ forall x, x < K -> tread x t = v' x",
+      "status": "ok"
+    },
+    {
+      "file": "coq/kernel/computability/WTuring.v",
+      "kind": "Lemma",
+      "line": 891,
+      "name": "wtm_delta",
+      "probe_a": null,
+      "probe_b": null,
+      "statement": "forall P K q s, ftm_delta (wtm P K) q s = wdelta K (compile P 0 (size P)) q s",
+      "status": "ok"
+    },
+    {
+      "file": "coq/kernel/computability/WTuring.v",
+      "kind": "Theorem",
+      "line": 898,
+      "name": "w_to_turing",
+      "probe_a": null,
+      "probe_b": null,
+      "statement": "forall P K, 0 < K -> wvars K P -> forall v, (forall v', exec P v v' -> exists t, tm_computes (ftm_delta (wtm P K)) (win K v) t /\\ forall x, x < K -> tread x t = v' x) /\\ (forall t, tm_computes (ftm_delta (wtm P K)) (win K v) t -> exists v', exec P v v' /\\ forall x, x < K -> tread x t = v' x)",
+      "status": "ok"
+    },
+    {
+      "file": "coq/kernel/computability/UInterp.v",
+      "kind": "Lemma",
+      "line": 34,
+      "name": "lcode_zero",
+      "probe_a": null,
+      "probe_b": null,
+      "statement": "forall l, lcode l = 0 -> l = []",
+      "status": "ok"
+    },
+    {
+      "file": "coq/kernel/computability/UInterp.v",
+      "kind": "Lemma",
+      "line": 65,
+      "name": "clr_spec'",
+      "probe_a": null,
+      "probe_b": null,
+      "statement": "forall x v, runs (clr x) v (fun v' => v' x = 0 /\\ forall z, ~ In z [x] -> v' z = v z)",
+      "status": "ok"
+    },
+    {
+      "file": "coq/kernel/computability/UInterp.v",
+      "kind": "Lemma",
+      "line": 72,
+      "name": "mov_spec'",
+      "probe_a": null,
+      "probe_b": null,
+      "statement": "forall x y v, x <> y -> runs (mov x y) v (fun v' => v' x = 0 /\\ v' y = v y + v x /\\ forall z, ~ In z [x; y] -> v' z = v z)",
+      "status": "ok"
+    },
+    {
+      "file": "coq/kernel/computability/UInterp.v",
+      "kind": "Lemma",
+      "line": 79,
+      "name": "cpy_spec'",
+      "probe_a": null,
+      "probe_b": null,
+      "statement": "forall x y t v, x <> y -> x <> t -> y <> t -> runs (cpy x y t) v (fun v' => v' x = v x /\\ v' y = v y + v x /\\ v' t = 0 /\\ forall z, ~ In z [y; t] -> v' z = v z)",
+      "status": "ok"
+    },
+    {
+      "file": "coq/kernel/computability/UInterp.v",
+      "kind": "Lemma",
+      "line": 122,
+      "name": "cleanup_spec",
+      "probe_a": null,
+      "probe_b": null,
+      "statement": "forall w, runs cleanup w (fun w' => forall z, ~ In z [rEQ; rES; rE; a1; a5] -> w' z = w z)",
+      "status": "ok"
+    },
+    {
+      "file": "coq/kernel/computability/UInterp.v",
+      "kind": "Lemma",
+      "line": 142,
+      "name": "ekey_true",
+      "probe_a": null,
+      "probe_b": null,
+      "statement": "forall q s e, ekey q s e = true <-> e_q e = q /\\ e_s e = s",
+      "status": "ok"
+    },
+    {
+      "file": "coq/kernel/computability/UInterp.v",
+      "kind": "Lemma",
+      "line": 145,
+      "name": "lookup_body_spec",
+      "probe_a": null,
+      "probe_b": null,
+      "statement": "forall M v w e suf, (forall z, ~ In z lookup_mods -> w z = v z) -> w rF = 0 -> w rTT = tcode (e :: suf) -> find (ekey (v rQ) (v rH)) M = find (ekey (v rQ) (v rH)) (e :: suf) -> runs lookup_body w (fun w' => lookup_inv M v w' /\\ w' rTT < w rTT)",
+      "status": "ok"
+    },
+    {
+      "file": "coq/kernel/computability/UInterp.v",
+      "kind": "Theorem",
+      "line": 221,
+      "name": "lookup_spec",
+      "probe_a": null,
+      "probe_b": null,
+      "statement": "forall M v, v rT = tcode M -> runs lookup v (fun w => (forall z, ~ In z lookup_mods -> w z = v z) /\\ found_ok M (v rQ) (v rH) w)",
+      "status": "ok"
+    },
+    {
+      "file": "coq/kernel/computability/UInterp.v",
+      "kind": "Lemma",
+      "line": 257,
+      "name": "moveL_spec",
+      "probe_a": null,
+      "probe_b": null,
+      "statement": "forall t w, enc_tape t w -> runs moveL w (fun w' => enc_tape (move_tape L t) w' /\\ forall z, ~ In z move_mods -> w' z = w z)",
+      "status": "ok"
+    },
+    {
+      "file": "coq/kernel/computability/UInterp.v",
+      "kind": "Lemma",
+      "line": 281,
+      "name": "moveR_spec",
+      "probe_a": null,
+      "probe_b": null,
+      "statement": "forall t w, enc_tape t w -> runs moveR w (fun w' => enc_tape (move_tape R t) w' /\\ forall z, ~ In z move_mods -> w' z = w z)",
+      "status": "ok"
+    },
+    {
+      "file": "coq/kernel/computability/UInterp.v",
+      "kind": "Lemma",
+      "line": 307,
+      "name": "dmove_spec",
+      "probe_a": null,
+      "probe_b": null,
+      "statement": "forall t d w, enc_tape t w -> w rD = dcode d -> runs dmove w (fun w' => enc_tape (move_tape d t) w' /\\ forall z, ~ In z (rD :: move_mods) -> w' z = w z)",
+      "status": "ok"
+    },
+    {
+      "file": "coq/kernel/computability/UInterp.v",
+      "kind": "Lemma",
+      "line": 337,
+      "name": "act_spec",
+      "probe_a": null,
+      "probe_b": null,
+      "statement": "forall M c tr w, enc M c w -> w rF = 1 -> w rW = tm_write tr -> w rD = dcode (tm_move tr) -> w rN = tm_next tr -> runs act w (fun w' => enc M {| tm_state := tm_next tr; tm_tape := move_tape (tm_move tr) (write_tape (tm_write tr) (tm_tape c)) |} w' /\\ w' rF = 0 /\\ forall z, ~ In z act_mods -> w' z = w z)",
+      "status": "ok"
+    },
+    {
+      "file": "coq/kernel/computability/UInterp.v",
+      "kind": "Theorem",
+      "line": 382,
+      "name": "pass_spec",
+      "probe_a": null,
+      "probe_b": null,
+      "statement": "forall M c w, enc M c w -> w rGO = 1 -> runs pass w (step_ok M c)",
+      "status": "ok"
+    },
+    {
+      "file": "coq/kernel/computability/UInterp.v",
+      "kind": "Theorem",
+      "line": 411,
+      "name": "Uloop_halts",
+      "probe_a": null,
+      "probe_b": null,
+      "statement": "forall M n c c', halts_in (ftm_delta M) c n c' -> forall w, enc M c w -> w rGO = 1 -> runs Uloop w (enc M c')",
+      "status": "ok"
+    },
+    {
+      "file": "coq/kernel/computability/UInterp.v",
+      "kind": "Theorem",
+      "line": 434,
+      "name": "Uloop_back",
+      "probe_a": null,
+      "probe_b": null,
+      "statement": "forall M w w', exec Uloop w w' -> forall c, enc M c w -> (w rGO = 1 \\/ (w rGO = 0 /\\ tm_step (ftm_delta M) c = None)) -> exists n c', halts_in (ftm_delta M) c n c' /\\ enc M c' w'",
+      "status": "ok"
+    },
+    {
+      "file": "coq/kernel/computability/UInterp.v",
+      "kind": "Lemma",
+      "line": 464,
+      "name": "uinit_enc",
+      "probe_a": null,
+      "probe_b": null,
+      "statement": "forall M wl, enc M (tm_input wl) (uinit M wl)",
+      "status": "ok"
+    },
+    {
+      "file": "coq/kernel/computability/UInterp.v",
+      "kind": "Lemma",
+      "line": 469,
+      "name": "U_start",
+      "probe_a": null,
+      "probe_b": null,
+      "statement": "forall M wl, runs (Seq (clr rGO) (Inc rGO)) (uinit M wl) (fun w => enc M (tm_input wl) w /\\ w rGO = 1)",
+      "status": "ok"
+    },
+    {
+      "file": "coq/kernel/computability/UInterp.v",
+      "kind": "Lemma",
+      "line": 483,
+      "name": "enc_utape",
+      "probe_a": null,
+      "probe_b": null,
+      "statement": "forall M c w, enc M c w -> utape w = tm_tape c",
+      "status": "ok"
+    },
+    {
+      "file": "coq/kernel/computability/UInterp.v",
+      "kind": "Lemma",
+      "line": 489,
+      "name": "tm_computes_halts_in",
+      "probe_a": null,
+      "probe_b": null,
+      "statement": "forall d wl t, tm_computes d wl t <-> exists n c, halts_in d (tm_input wl) n c /\\ tm_tape c = t",
+      "status": "ok"
+    },
+    {
+      "file": "coq/kernel/computability/UInterp.v",
+      "kind": "Theorem",
+      "line": 499,
+      "name": "U_correct",
+      "probe_a": null,
+      "probe_b": null,
+      "statement": "forall M wl, (forall t, tm_computes (ftm_delta M) wl t -> exists w, exec U (uinit M wl) w /\\ utape w = t) /\\ (forall w, exec U (uinit M wl) w -> tm_computes (ftm_delta M) wl (utape w))",
+      "status": "ok"
+    },
+    {
+      "file": "coq/kernel/computability/Universal.v",
+      "kind": "Lemma",
+      "line": 32,
+      "name": "U_regs",
+      "probe_a": null,
+      "probe_b": null,
+      "statement": "wvars UK U",
+      "status": "ok"
+    },
+    {
+      "file": "coq/kernel/computability/Universal.v",
+      "kind": "Theorem",
+      "line": 45,
+      "name": "universal_turing_machine",
+      "probe_a": null,
+      "probe_b": null,
+      "statement": "forall (M : ftm) (w : list Symbol) (t : Tape), tm_computes (ftm_delta M) w t <-> exists t', tm_computes (ftm_delta UTM) (uinput M w) t' /\\ uread t' = t",
+      "status": "ok"
+    },
+    {
+      "file": "coq/kernel/computability/Universal.v",
+      "kind": "Lemma",
+      "line": 64,
+      "name": "thiele_computes_map",
+      "probe_a": null,
+      "probe_b": null,
+      "statement": "forall (A : Type) (P : BPre A) (X : AxSys A P) (starts : ax_state A P X -> Prop) (I O I' O' : Type) (tick : ax_instr A P X) (input : I -> ax_state A P X) (stopped : ax_state A P X -> Prop) (output : ax_state A P X -> O) (f : I -> O -> Prop) (g : I' -> I) (h : O -> O') (f' : I' -> O' -> Prop), thiele_computes A P X starts I O tick input stopped output f -> (forall x o', f' x o' <-> exists o, f (g x) o /\\ h o = o') -> thiele_computes A P X starts I' O' tick (fun x => input (g x)) stopped (fun s => h (output s)) f'",
+      "status": "ok"
+    },
+    {
+      "file": "coq/kernel/computability/Universal.v",
+      "kind": "Theorem",
+      "line": 91,
+      "name": "universal_thiele_machine",
+      "probe_a": null,
+      "probe_b": null,
+      "statement": "thiele_computes bool two_pre UThiele tick_starts (ftm * list Symbol) Tape tt uthiele_input (tick_stopped (ftm_delta UTM)) uthiele_output (fun Mw t => tm_computes (ftm_delta (fst Mw)) (snd Mw) t)",
+      "status": "ok"
+    },
+    {
+      "file": "coq/kernel/computability/Converse.v",
+      "kind": "Lemma",
+      "line": 34,
+      "name": "exec_frame",
+      "probe_a": null,
+      "probe_b": null,
+      "statement": "forall s v v', exec s v v' -> forall K, wvars K s -> forall z, K <= z -> v' z = v z",
+      "status": "ok"
+    },
+    {
+      "file": "coq/kernel/computability/Converse.v",
+      "kind": "Lemma",
+      "line": 47,
+      "name": "runs_frame",
+      "probe_a": null,
+      "probe_b": null,
+      "statement": "forall P v Q K, wvars K P -> runs P v Q -> runs P v (fun v' => Q v' /\\ forall z, K <= z -> v' z = v z)",
+      "status": "ok"
+    },
+    {
+      "file": "coq/kernel/computability/Converse.v",
+      "kind": "Lemma",
+      "line": 59,
+      "name": "incs_spec",
+      "probe_a": null,
+      "probe_b": null,
+      "statement": "forall r n v, runs (incs r n) v (fun v' => v' r = v r + n /\\ forall z, z <> r -> v' z = v z)",
+      "status": "ok"
+    },
+    {
+      "file": "coq/kernel/computability/Converse.v",
+      "kind": "Lemma",
+      "line": 68,
+      "name": "setc_spec",
+      "probe_a": null,
+      "probe_b": null,
+      "statement": "forall r n v, runs (setc r n) v (fun v' => v' r = n /\\ forall z, z <> r -> v' z = v z)",
+      "status": "ok"
+    },
+    {
+      "file": "coq/kernel/computability/Converse.v",
+      "kind": "Lemma",
+      "line": 77,
+      "name": "wvars_clr",
+      "probe_a": null,
+      "probe_b": null,
+      "statement": "forall K x, x < K -> wvars K (clr x)",
+      "status": "ok"
+    },
+    {
+      "file": "coq/kernel/computability/Converse.v",
+      "kind": "Lemma",
+      "line": 80,
+      "name": "wvars_mov",
+      "probe_a": null,
+      "probe_b": null,
+      "statement": "forall K x y, x < K -> y < K -> wvars K (mov x y)",
+      "status": "ok"
+    },
+    {
+      "file": "coq/kernel/computability/Converse.v",
+      "kind": "Lemma",
+      "line": 83,
+      "name": "wvars_cpy",
+      "probe_a": null,
+      "probe_b": null,
+      "statement": "forall K x y t, x < K -> y < K -> t < K -> wvars K (cpy x y t)",
+      "status": "ok"
+    },
+    {
+      "file": "coq/kernel/computability/Converse.v",
+      "kind": "Lemma",
+      "line": 86,
+      "name": "wvars_unconsp",
+      "probe_a": null,
+      "probe_b": null,
+      "statement": "forall K l h z, l < K -> h < K -> z < K -> wvars K (unconsp l h z)",
+      "status": "ok"
+    },
+    {
+      "file": "coq/kernel/computability/Converse.v",
+      "kind": "Lemma",
+      "line": 89,
+      "name": "wvars_incs",
+      "probe_a": null,
+      "probe_b": null,
+      "statement": "forall K r n, r < K -> wvars K (incs r n)",
+      "status": "ok"
+    },
+    {
+      "file": "coq/kernel/computability/Converse.v",
+      "kind": "Lemma",
+      "line": 92,
+      "name": "wvars_setc",
+      "probe_a": null,
+      "probe_b": null,
+      "statement": "forall K r n, r < K -> wvars K (setc r n)",
+      "status": "ok"
+    },
+    {
+      "file": "coq/kernel/computability/Converse.v",
+      "kind": "Lemma",
+      "line": 95,
+      "name": "ax_run_app",
+      "probe_a": null,
+      "probe_b": null,
+      "statement": "forall A P (X : AxSys A P) (l1 l2 : list (ax_instr A P X)) s, ax_run (l1 ++ l2) s = ax_run l2 (ax_run l1 s)",
+      "status": "ok"
+    },
+    {
+      "file": "coq/kernel/computability/Converse.v",
+      "kind": "Lemma",
+      "line": 99,
+      "name": "ax_run_repeat_S",
+      "probe_a": null,
+      "probe_b": null,
+      "statement": "forall A P (X : AxSys A P) (i : ax_instr A P X) n s, ax_run (repeat i (S n)) s = ax_step A P X (ax_run (repeat i n) s) i",
+      "status": "ok"
+    },
+    {
+      "file": "coq/kernel/computability/Converse.v",
+      "kind": "Lemma",
+      "line": 146,
+      "name": "N_ge",
+      "probe_a": null,
+      "probe_b": null,
+      "statement": "forall k, In k [2; maxvar (pstep E); maxvar (pcost E); maxvar (pread E)] -> k < N",
+      "status": "ok"
+    },
+    {
+      "file": "coq/kernel/computability/Converse.v",
+      "kind": "Lemma",
+      "line": 153,
+      "name": "wvars_N",
+      "probe_a": null,
+      "probe_b": null,
+      "statement": "forall p, In p [pstep E; pcost E; pread E] -> wvars N p",
+      "status": "ok"
+    },
+    {
+      "file": "coq/kernel/computability/Converse.v",
+      "kind": "Lemma",
+      "line": 159,
+      "name": "N3",
+      "probe_a": null,
+      "probe_b": null,
+      "statement": "2 < N",
+      "status": "ok"
+    },
+    {
+      "file": "coq/kernel/computability/Converse.v",
+      "kind": "Lemma",
+      "line": 184,
+      "name": "sim_regs",
+      "probe_a": null,
+      "probe_b": null,
+      "statement": "wvars SK sim",
+      "status": "ok"
+    },
+    {
+      "file": "coq/kernel/computability/Converse.v",
+      "kind": "Lemma",
+      "line": 205,
+      "name": "sim_body_spec",
+      "probe_a": null,
+      "probe_b": null,
+      "statement": "forall s ms w, sim_inv s ms w -> w rLS <> 0 -> runs sim_body w (fun w' => sim_inv s ms w' /\\ w' rLS < w rLS)",
+      "status": "ok"
+    },
+    {
+      "file": "coq/kernel/computability/Converse.v",
+      "kind": "Theorem",
+      "line": 249,
+      "name": "sim_spec",
+      "probe_a": null,
+      "probe_b": null,
+      "statement": "forall s ms, runs sim (sim_init s ms) (sim_out s ms)",
+      "status": "ok"
+    },
+    {
+      "file": "coq/kernel/computability/Converse.v",
+      "kind": "Theorem",
+      "line": 292,
+      "name": "effective_run_simulated",
+      "probe_a": null,
+      "probe_b": null,
+      "statement": "forall s ms, (exists t, tm_computes (ftm_delta sim_tm) (win SK (sim_init s ms)) t) /\\ (forall t, tm_computes (ftm_delta sim_tm) (win SK (sim_init s ms)) t -> tread 0 t = cs E (ax_run ms s) /\\ tread 1 t = ax_total ms /\\ tread 2 t = ca E (ax_rec A P X (ax_run ms s)))",
+      "status": "ok"
+    },
+    {
+      "file": "coq/kernel/computability/Converse.v",
+      "kind": "Lemma",
+      "line": 329,
+      "name": "M2_ge",
+      "probe_a": null,
+      "probe_b": null,
+      "statement": "forall k, In k [N; maxvar pin; maxvar pstop; maxvar pout] -> k < M2",
+      "status": "ok"
+    },
+    {
+      "file": "coq/kernel/computability/Converse.v",
+      "kind": "Lemma",
+      "line": 336,
+      "name": "wvars_M2",
+      "probe_a": null,
+      "probe_b": null,
+      "statement": "forall p, In p [pstep E; pin; pstop; pout] -> wvars M2 p",
+      "status": "ok"
+    },
+    {
+      "file": "coq/kernel/computability/Converse.v",
+      "kind": "Lemma",
+      "line": 345,
+      "name": "M2_gt",
+      "probe_a": null,
+      "probe_b": null,
+      "statement": "2 < M2",
+      "status": "ok"
+    },
+    {
+      "file": "coq/kernel/computability/Converse.v",
+      "kind": "Lemma",
+      "line": 366,
+      "name": "fprog_regs",
+      "probe_a": null,
+      "probe_b": null,
+      "statement": "wvars FK fprog",
+      "status": "ok"
+    },
+    {
+      "file": "coq/kernel/computability/Converse.v",
+      "kind": "Lemma",
+      "line": 395,
+      "name": "ftest_spec",
+      "probe_a": null,
+      "probe_b": null,
+      "statement": "forall s w, w fS = cs E s -> runs ftest w (tested s)",
+      "status": "ok"
+    },
+    {
+      "file": "coq/kernel/computability/Converse.v",
+      "kind": "Lemma",
+      "line": 416,
+      "name": "fbody_spec",
+      "probe_a": null,
+      "probe_b": null,
+      "statement": "forall x k w, tested (runt x k) w -> runs fbody w (tested (runt x (S k)))",
+      "status": "ok"
+    },
+    {
+      "file": "coq/kernel/computability/Converse.v",
+      "kind": "Lemma",
+      "line": 437,
+      "name": "floop_halts",
+      "probe_a": null,
+      "probe_b": null,
+      "statement": "forall x n, first_stop x n -> forall d k w, k + d = n -> tested (runt x k) w -> runs (While fNS fbody) w (fun w' => w' fS = cs E (runt x n))",
+      "status": "ok"
+    },
+    {
+      "file": "coq/kernel/computability/Converse.v",
+      "kind": "Lemma",
+      "line": 449,
+      "name": "floop_back",
+      "probe_a": null,
+      "probe_b": null,
+      "statement": "forall x w w', exec (While fNS fbody) w w' -> forall k, tested (runt x k) w -> (forall j, j < k -> ~ stopped (runt x j)) -> exists n, first_stop x n /\\ w' fS = cs E (runt x n)",
+      "status": "ok"
+    },
+    {
+      "file": "coq/kernel/computability/Converse.v",
+      "kind": "Lemma",
+      "line": 464,
+      "name": "fprog_prefix",
+      "probe_a": null,
+      "probe_b": null,
+      "statement": "forall x, runs (Seq pin (Seq (clr fS) (Seq (mov 0 fS) ftest))) (fn_init x) (tested (runt x 0))",
+      "status": "ok"
+    },
+    {
+      "file": "coq/kernel/computability/Converse.v",
+      "kind": "Lemma",
+      "line": 474,
+      "name": "fout_spec",
+      "probe_a": null,
+      "probe_b": null,
+      "statement": "forall s w, w fS = cs E s -> runs fout w (fun w' => w' 0 = cO (output s))",
+      "status": "ok"
+    },
+    {
+      "file": "coq/kernel/computability/Converse.v",
+      "kind": "Lemma",
+      "line": 482,
+      "name": "exec_seq_inv",
+      "probe_a": null,
+      "probe_b": null,
+      "statement": "forall a b v v', exec (Seq a b) v v' -> exists v1, exec a v v1 /\\ exec b v1 v'",
+      "status": "ok"
+    },
+    {
+      "file": "coq/kernel/computability/Converse.v",
+      "kind": "Lemma",
+      "line": 485,
+      "name": "fprog_halts",
+      "probe_a": null,
+      "probe_b": null,
+      "statement": "forall x n, first_stop x n -> runs fprog (fn_init x) (fun w' => w' 0 = cO (output (runt x n)))",
+      "status": "ok"
+    },
+    {
+      "file": "coq/kernel/computability/Converse.v",
+      "kind": "Lemma",
+      "line": 499,
+      "name": "fprog_back",
+      "probe_a": null,
+      "probe_b": null,
+      "statement": "forall x w', exec fprog (fn_init x) w' -> exists n, first_stop x n /\\ w' 0 = cO (output (runt x n))",
+      "status": "ok"
+    },
+    {
+      "file": "coq/kernel/computability/Converse.v",
+      "kind": "Lemma",
+      "line": 518,
+      "name": "FK_pos",
+      "probe_a": null,
+      "probe_b": null,
+      "statement": "0 < FK",
+      "status": "ok"
+    },
+    {
+      "file": "coq/kernel/computability/Converse.v",
+      "kind": "Theorem",
+      "line": 525,
+      "name": "effective_thiele_turing",
+      "probe_a": null,
+      "probe_b": null,
+      "statement": "forall f : XI -> XO -> Prop, thiele_computes A P X starts XI XO tick input stopped output f -> forall x o, f x o <-> exists t, tm_computes (ftm_delta fn_tm) (win FK (fn_init x)) t /\\ tread 0 t = cO o",
+      "status": "ok"
+    },
+    {
+      "file": "coq/kernel/computability/Converse.v",
+      "kind": "Theorem",
+      "line": 546,
+      "name": "universal_runs_effective",
+      "probe_a": null,
+      "probe_b": null,
+      "statement": "forall f : XI -> XO -> Prop, thiele_computes A P X starts XI XO tick input stopped output f -> forall x o, f x o <-> exists t', tm_computes (ftm_delta UTM) (uinput fn_tm (win FK (fn_init x))) t' /\\ tread 0 (uread t') = cO o",
       "status": "ok"
     }
   ]
