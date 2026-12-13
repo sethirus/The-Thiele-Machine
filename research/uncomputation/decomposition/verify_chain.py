@@ -19,7 +19,8 @@ every mark budget up to MMAX, and this script checks:
   E   for every budget M, move(M) = min(2 R0(n, S), Cl(n, S, M) + 1,
       min over 1 <= a < n of Cl(a, S, M - 1) + 2 R0(n - a, S - 1) + 1),
       with R0 and Cl the book's zero-mark reach and clean price lists
-      (conjectured law at every time; see verify_extended.py for more cases);
+      (the law at every time, proved in section 4; see verify_extended.py for more
+      cases and verify_E_proof.py for the lemmas of its proof);
   and it prints the defect F_slot(T-1) - W(T) over all T.
 Also the input-in-room variant (section 6): its least marks against
 1 + W(n, S-1).

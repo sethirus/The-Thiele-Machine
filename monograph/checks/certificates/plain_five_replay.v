@@ -107,7 +107,7 @@ Fixpoint addn (B : board) (t : bm) : option bm :=
   | x :: B' => match addn B' (child x t) with None => None | Some c => Some (setchild x c t) end
   end.
 
-(* One layer: every successor that is not in the previous layer and not yet
+(* One layer: every successor that is in neither the previous layer nor, so far,
    in the next one is added to the next one. *)
 Definition visit (prevM : bm) (st : bm * list board) (Q : board) : bm * list board :=
   if mem Q prevM then st else
