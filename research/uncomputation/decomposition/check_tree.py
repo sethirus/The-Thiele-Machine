@@ -1,10 +1,11 @@
 """Rebuild the tree bounds and check the proof objects in an empty directory."""
 from pathlib import Path
+import resource
 from shutil import copyfile
-from subprocess import run
+from subprocess import PIPE, run
 from tempfile import TemporaryDirectory
 
-from stem.diagram import generate
+from stem.diagram import LONG_TABLE, generate
 
 
 HERE = Path(__file__).resolve().parent
@@ -12,9 +13,18 @@ BASE = HERE.parents[2] / "monograph/checks/ch22_toll.v"
 
 
 def main():
+    # The 14,594 nested let bindings need more than the 8 MiB Linux default.
+    # Change only this process and its children, preserving the hard limit.
+    soft, hard = resource.getrlimit(resource.RLIMIT_STACK)
+    stack = 64 * 1024 * 1024
+    if soft != resource.RLIM_INFINITY and soft < stack:
+        if hard != resource.RLIM_INFINITY and hard < stack:
+            raise RuntimeError("Tree replay needs a stack limit of at least 64 MiB")
+        resource.setrlimit(resource.RLIMIT_STACK, (stack, hard))
     with TemporaryDirectory(prefix="tree-proof-") as directory:
         root = Path(directory)
         generate(root / "Upper.v")
+        generate(root / "Two.v", LONG_TABLE, long=True)
         files = [
             (BASE, 151), (HERE / "TreeHome.v", 6), (HERE / "TreePrices.v", 2),
             (HERE / "stem/StemBoard.v", 0), (root / "Upper.v", 0),
@@ -24,18 +34,28 @@ def main():
             (HERE / "stem/Bridge.v", 2), (HERE / "stem/Layout.v", 0),
             (HERE / "stem/FirstJump.v", 4),
             (HERE / "stem/Residue.v", 1), (HERE / "stem/Retained.v", 3),
+            (HERE / "stem/Mixed.v", 0), (HERE / "stem/Anchor.v", 0),
+            (HERE / "stem/Release.v", 1), (HERE / "stem/Signals.v", 0),
+            (HERE / "stem/Five.v", 1), (HERE / "stem/Second.v", 2),
+            (HERE / "stem/LongLayout.v", 1), (HERE / "stem/LongBoard.v", 0),
+            (HERE / "stem/Shared.v", 0), (root / "Two.v", 0),
+            (HERE / "stem/Double.v", 0), (HERE / "stem/StepProof.v", 0),
+            (HERE / "stem/Jump.v", 4),
+            (HERE / "stem/Footprint.v", 0), (HERE / "stem/StripLock.v", 1),
+            (HERE / "stem/Unfold.v", 1),
+            (HERE / "stem/TreeLaw.v", 4),
         ]
         for source, count in files:
             if source.parent != root:
                 copyfile(source, root / source.name)
             print("Compiling", source.name, flush=True)
             proof = run(["coqc", "-q", source.name], cwd=root, text=True,
-                        stdout=-1, check=True)
+                        stdout=PIPE, check=True)
             if proof.stdout.splitlines() != ["Closed under the global context"] * count:
                 raise RuntimeError(f"{source.name} unexpected assumptions report\n{proof.stdout}")
         print("Rechecking all modules", flush=True)
-        run(["coqchk", "-silent", *(f.stem for f, _ in files)], cwd=root, check=True)
-        print("Tree constructions, height-36 jump and remaining price reduction checked.")
+        run(["coqchk", "-bytecode-compiler", "yes", "-silent", *(f.stem for f, _ in files)], cwd=root, check=True)
+        print("Both price jumps, minimum room, matching plays, stated return ranges and strip obstruction checked.")
 
 
 if __name__ == "__main__":

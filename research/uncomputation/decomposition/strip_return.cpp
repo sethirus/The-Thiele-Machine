@@ -8,7 +8,8 @@
 //                           free play from empty to X with p + 1 pennies; "none" if no X exists
 //   strip_return p lo hi    prints the number of usable boards X for each N in lo..hi
 #include <cstdio>
-#include <cstdlib>
+#include <charconv>
+#include <cstring>
 #include <cstdint>
 #include <vector>
 #include <deque>
@@ -49,16 +50,27 @@ static int usable(int p, int N, u64* ex, Res* out, Res* back) {
     if (out) *out = R; if (back) *back = F;
     return k;
 }
+static bool bounded(const char* arg, int lo, int hi, int& value) {
+    const char* end = arg + std::strlen(arg);
+    auto result = std::from_chars(arg, end, value);
+    return result.ec == std::errc{} && result.ptr == end && value >= lo && value <= hi;
+}
 int main(int argc, char** argv) {
+    int p, lo, hi;
+    // Only the N - 1 positions below the target occupy bits of a board.
+    if ((argc != 3 && argc != 4) || !bounded(argv[1], 1, 64, p) ||
+        !bounded(argv[2], 2, 65, lo) || (argc == 4 && !bounded(argv[3], lo, 65, hi))) {
+        std::fprintf(stderr, "Expected 1 <= p <= 64 and 2 <= N (or lo <= hi) <= 65\n");
+        return 2;
+    }
     if (argc == 3) {
-        int p = atoi(argv[1]), N = atoi(argv[2]); u64 x = 0; Res R, F;
+        int N = lo; u64 x = 0; Res R, F;
         if (!usable(p, N, &x, &R, &F)) { printf("none\n"); return 1; }
         printf("ok\n");
         for (int v : path(R, x)) printf("%d ", v); printf("%d\n", N);
         for (int v : path(F, x)) printf("%d ", v); printf("\n");
         return 0;
     }
-    int p = atoi(argv[1]), lo = atoi(argv[2]), hi = atoi(argv[3]);
     for (int N = lo; N <= hi; N++) printf("N=%d usable boards %d\n", N, usable(p, N, 0, 0, 0));
     return 0;
 }

@@ -34,8 +34,10 @@ expanded into single moves and replayed on the whole tree with tree_return.Board
 """
 import os, subprocess, sys, tempfile
 here = os.path.dirname(os.path.abspath(__file__))
-sys.path.insert(0, here)
-import tree_return as tr
+if __package__:
+    from . import tree_return as tr
+else:
+    import tree_return as tr
 
 # cited clean rooms (section 5): (height, marks) -> room
 def clean_room(j, marks):
@@ -103,10 +105,20 @@ class Macro:
 
 
 def strip_plays(exe, N):
-    out = subprocess.run([exe, '5', str(N)], capture_output=True, text=True).stdout.split('\n')
-    if out[0] != 'ok':
+    result = subprocess.run([exe, '5', str(N)], capture_output=True, text=True)
+    if result.returncode == 1 and result.stdout == 'none\n' and not result.stderr:
         return None
-    return [int(x) for x in out[1].split()], [int(x) for x in out[2].split()]
+    result.check_returncode()
+    out = result.stdout.splitlines()
+    if len(out) != 3 or out[0] != 'ok' or result.stderr:
+        raise ValueError('Invalid strip search response')
+    climb = [int(x) for x in out[1].split()]
+    build = [int(x) for x in out[2].split()]
+    if not climb or climb[-1] != N or not build or any(
+        not 1 <= x < N for x in climb[:-1] + build
+    ):
+        raise ValueError('Invalid strip search path')
+    return climb, build
 
 
 def run(h, exe):
@@ -176,7 +188,11 @@ def run_full(h, exe):
 
 
 def main(lo, hi, jmax):
-    d = tempfile.mkdtemp()
+    with tempfile.TemporaryDirectory() as directory:
+        return check_in(directory, lo, hi, jmax)
+
+
+def check_in(d, lo, hi, jmax):
     exe = os.path.join(d, 'strip_return')
     subprocess.run(['g++', '-O2', '-std=c++17', '-o', exe, os.path.join(here, 'strip_return.cpp')], check=True)
     ok = check_macros(jmax)

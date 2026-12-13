@@ -580,10 +580,56 @@ def replay_three_offers(root: Path) -> str:
 
 
 # Read all three publication diffs before refreshing these pins.
+TREE = "research/uncomputation/decomposition/"
+
+
+def replay_both_jumps(root: Path) -> str:
+    subprocess.run([sys.executable, TREE + "check_tree.py"], cwd=root, check=True)
+    return "T26-FULL"
+
+
+def replay_tree_prices(root: Path) -> str:
+    run = subprocess.run([sys.executable, "monograph/checks/ch22_wide.py"], cwd=root,
+                         text=True, stdout=subprocess.PIPE, check=True)
+    if run.stdout.splitlines() != ["failures: 0"]:
+        raise ValueError("The independent Chapter 22 examples failed")
+    room_cases(root, "tests/test_tree_home.py::test_long_table_structure",
+               "tests/test_tree_home.py::test_stem_diagrams_match_the_rows",
+               "tests/test_tree_home.py::test_damaged_stem_table",
+               "tests/test_book_ledger.py::test_every_cited_gallina_name_is_declared[T26]")
+    return "L-T26"
+
+
+def replay_last_penny(root: Path) -> str:
+    # TreeLaw is checked by T26-FULL, including the ceiling-free bounds.
+    # Execute the one-spare construction on independent small heap boards.
+    room_cases(root, "tests/test_tree_home.py::test_one_spare_leaves_only_the_root")
+    return "X:thiele_machine_math_spec:spec:last-penny"
+
+
+def replay_tree_returns(root: Path) -> str:
+    run = subprocess.run([sys.executable, TREE + "tree_stack_return.py"], cwd=root,
+                         text=True, stdout=subprocess.PIPE, check=True)
+    rows = run.stdout.splitlines()
+    if (len(rows) != 33 or not all("ok True" in line for line in rows[:17])
+            or not all(line.startswith(f"  whole tree h={h} ") and "ok True" in line
+                       for h, line in enumerate(rows[18:23], 8))
+            or not all(line.startswith(f"h={h} ") and "board empty True" in line
+                       and "ok True" in line for h, line in enumerate(rows[23:31], 36))
+            or rows[-2:] != ["N = 40 (h = 44): no usable strip board: True", "all ok"]):
+        raise ValueError("Incomplete or failed return checks")
+    room_cases(root, "tests/test_tree_home.py::test_foot_word",
+               "tests/test_tree_home.py::test_post_24_on_the_tree",
+               "tests/test_tree_home.py::test_unfold_both_legs",
+               "tests/test_tree_home.py::test_search_errors_cannot_exclude_board",
+               "tests/test_tree_home.py::test_return_intersections")
+    return "RETURN-BASE"
+
+
 WRITTEN = {
     BOOK: "89a04adc109c5cf81724d6abde52a43e392241050bc200270cbac0a2b02eb28d",
     SPEC: "c89e2834a1d78907b07352f0b4204a5b79a28da3c4e3444aea30e742dac4e5f0",
-    MAP: "93149e74b39da6847a91c46be15312b230ef1ef9e581e6702cbf661e1ff551d2",
+    MAP: "96c8088154152d4e414b1fd45fd9dfc1b2c0d33921da312ac88962a412a86f40",
 }
 
 LEVER_EVIDENCE = {
@@ -731,7 +777,7 @@ SINK_EVIDENCE = {
     "research/uncomputation/decomposition/graphs/SinkRules.v": "e415a154f38688d4572bc4335ccbc48b95452a6282c7f65967597f55546b2bcb",
     "research/uncomputation/decomposition/graphs/OutsideInput.v": "51007a4abdc817a7d1031e785b60a0a18e0f557883d3a1a35314de54b5ff7584",
     "research/uncomputation/decomposition/graphs/check_sink.py": "99b637c5f67460d9576f1b65eb88d77fbac4b7ed450c5fd2602d767d845147ac",
-    "research/uncomputation/decomposition.md": "20ad02358748b33da73af9750fb96e64936116f900d3fc75cdbb1d141ff5ba6a",
+    "research/uncomputation/decomposition.md": "029eeabc24a455ba9669c0fa48f941aee8da54a69cf736f6d44aa3f6a65073e0",
     "monograph/settle_and_return.tex": "fca517d24ef29cb41575aab2cf07e83360dcdc968a060ad98b619ca2057173c8",
     "tests/test_sink.py": "3f7445541b8507a9bfb3c801fa0709973fb0e653d677ac9e59c69a295834c603",
     "tests/conftest.py": "f6ee292b3b13e5e3edc328a163430e0fc7d6e06bde711b256fb247ae80a55522",
@@ -755,6 +801,51 @@ PACE_EVIDENCE = {
 
 
 # Register a dedicated verifier with the reviewed content, never a status bit.
+TREE_EVIDENCE = {
+    **PACE_EVIDENCE,
+    "research/uncomputation/decomposition/TreeHome.v": "6146845f70e410f83f816fd5ce62c869f674c790ed5309b7e029748dd48cf3b9",
+    "research/uncomputation/decomposition/TreePrices.v": "3d879dceba738447b60dcc2b26d12951ad567d0d08b6aaea4fb10d172d3c4fc7",
+    "research/uncomputation/decomposition/check_tree.py": "1392a202e5a5032a9b3d83a6cc053e37d752ab22f0e67512b97f2c94c0a51068",
+    "research/uncomputation/decomposition/tree_return.py": "1cce1495ff042b1faefb9f461286ff27942e97193cbd6f497582eeaa3906cb02",
+    "research/uncomputation/decomposition/tree_stack_return.py": "96b9c226c9d88f68e2c7b23643ce168fe3d51db84fdb3ca66daf0cd543b50927",
+    "research/uncomputation/decomposition/strip_return.cpp": "337a26ecdf6d6886075a9f87ebbfc7edc95c8c22f3612ae64886d55af7ec5325",
+    "research/uncomputation/decomposition/stem/diagram.py": "7c07c5344e9739379df983ed92195695da2396f897f07cf710dd62a1d0446636",
+    "research/uncomputation/decomposition/stem/Anchor.v": "d4c1bed7bb71e8c082e106604b643fa0896805bcc483582b127dfeda1dbfc28e",
+    "research/uncomputation/decomposition/stem/Bridge.v": "73eb97c20670e6b41c602fb4d438ac7074d0cbc453e9d53cf386456d0486df98",
+    "research/uncomputation/decomposition/stem/Checks.v": "02b17bb23099ac54eead209fab1bce1af6591d943fae553b6db2c8a4da332255",
+    "research/uncomputation/decomposition/stem/Cut.v": "884cab5fef2c6c2d8868417979b07078c4c695d6652ea7c00074cd270aa80372",
+    "research/uncomputation/decomposition/stem/Double.v": "49b148ab01b7b8feb4485b568f52047b257224344eb64f2b4ac278267a843a32",
+    "research/uncomputation/decomposition/stem/FirstJump.v": "3241bd24a9d96b9d5ade9b5a04dcb256f1f6097be9eecac444e1321032abb39e",
+    "research/uncomputation/decomposition/stem/Five.v": "d6ac360f73683d061aec4d829d19f3ad3d65a0d4d1b6ab08d9b29a2c0440439b",
+    "research/uncomputation/decomposition/stem/Footprint.v": "b6fa1e620818f0767dd108aeab3c8a8631a378905c266a07e54b646ea3a219bb",
+    "research/uncomputation/decomposition/stem/Jump.v": "8f6702272470cc7143038cb9d5e62d5724fa63d572f44da3868bcc679291834c",
+    "research/uncomputation/decomposition/stem/Layout.v": "a3e52c2415700dd07a7127d28d8c36b85b5ca02da8b053bbf719d235f015a563",
+    "research/uncomputation/decomposition/stem/LongBoard.v": "54c8335ac8e26d9931f95a9be0021205209199ddbbc483c5a63a42dba2a3eadf",
+    "research/uncomputation/decomposition/stem/LongLayout.v": "1b15eddbce7342e3206e4db239c7afc612f6b83268c3a80673730f1efb363037",
+    "research/uncomputation/decomposition/stem/Mixed.v": "714d86e6cd771e1048dddbba79a67ae09c84b2db2cabf1ee1c06446500f0ae2f",
+    "research/uncomputation/decomposition/stem/Projection.v": "fce99a7fcb7721cc3e354b997e7deeac70fb3e0f6d3559cb67551ff0a919a88a",
+    "research/uncomputation/decomposition/stem/Release.v": "a101ec7ea9c36a7c5c2cdbafd934a68ba1d9460f796a4396eb34cd5291644d43",
+    "research/uncomputation/decomposition/stem/Residue.v": "d06a38b9bf9001a48ffe68825646c6f3ba9dd1e2606dea95ca3820194c94438c",
+    "research/uncomputation/decomposition/stem/Retained.v": "1400e547eb408ad69fc828f2ce2987037f9c6a0d48c3c9fc793ef7c568372cd0",
+    "research/uncomputation/decomposition/stem/Second.v": "58635a4b73f4b37841f51dfdd0e7a28b749824068e8ee9d390e157d579abe894",
+    "research/uncomputation/decomposition/stem/Shared.v": "f322b2863c596b2d1585f0886a1c204dc288bff158a8a0090ebb97041dcb91a6",
+    "research/uncomputation/decomposition/stem/Signals.v": "ab75eee567a0a26be1bb96c15f7ffb72e0023352450b7bee605e9258e2eda0ee",
+    "research/uncomputation/decomposition/stem/StemBoard.v": "4656b1bf69d8ba81862c1070d156523e7344b6521c3e522f1d17359ef2d37539",
+    "research/uncomputation/decomposition/stem/StemProof.v": "bac013582b84fc88a60aba591a19caf5bcee1b64b452873505fd7366165514ac",
+    "research/uncomputation/decomposition/stem/StepProof.v": "1f3e827448abebe6885f55609835354ff24ebb47226f492d814bb1ebd4d066cc",
+    "research/uncomputation/decomposition/stem/StripLock.v": "18cbf77ddcbc9c63f2ba3ddece0898057e85f18f7c1df54bf0d6b2bbe8bfca57",
+    "research/uncomputation/decomposition/stem/Track.v": "7e02a9a6fa0432a1522e6c4df2ccbf2cfe13378626c8cb95f131134c6c1d2ea8",
+    "research/uncomputation/decomposition/stem/TreeLaw.v": "082f136f509b9289574f9623d9d2bdb7404dff432f7dd987ff21472df03e4d9a",
+    "research/uncomputation/decomposition/stem/Unfold.v": "3387f6287806b6026e9f65acaad6c2daa037153030c5ed34c3b4d7f1a38fb535",
+    "monograph/tree_home.tex": "3dbe2521c81071e66fb126ed05852b0ccc0f95f9de5a9872a48d8aaa79eadffa",
+    "monograph/tree_room.tex": "377cd589caa5cbfd674e951782476c547a4f08f22477f64ec2972de716ae344d",
+    "tests/test_tree_home.py": "2af5bfdca2d952579c70d0f3be23ddf6abdf84a2c52c1217c6649d81c7be9a2d",
+    "monograph/checks/ch22_wide.py": "c71625ed0166eeb89a00315d7e73343595da03ab983de0309dca256ed230e745",
+    "monograph/checks/certificates/stem_31.rows.xz": "ec9b132baf6a7b2761783961e95da20a89352954fa05d7e83a95e8aebf589826",
+    "monograph/checks/certificates/stem_47.rows.xz": "42cb2ac01d69b53a8ca28ed8d81cfc26e123db7f578f09ddfcdf12ad6bdcd1c4",
+}
+
+
 REVIEWS = {
     "REPLAY": Review(
         "e2fcfa43eca388472d9eda2dbb092cb51c7dde5d014ccd3b524f17f4e5072c3f",
@@ -1118,6 +1209,30 @@ REVIEWS = {
         PACE_EVIDENCE,
         replay_three_offers,
         requires=("SET-A", "SET-B", "L-T14", "L-T18", "REPLAY"),
+    ),
+    "T26-FULL": Review(
+        "0685183f507770ae9e71d49ef78880bc4797c825f994f599e17546fce2550d3a",
+        TREE_EVIDENCE,
+        replay_both_jumps,
+        requires=("REPLAY",),
+    ),
+    "L-T26": Review(
+        "ec1c043c74356a55b920c76a486d6a9cde81f85b11eb48bce331f31af8dd8dbb",
+        TREE_EVIDENCE,
+        replay_tree_prices,
+        requires=("T26-FULL",),
+    ),
+    "X:thiele_machine_math_spec:spec:last-penny": Review(
+        "2e8705ba4393e8f3caa0b47c41f12189c5cbe0ca95c53b636ef82805076d1a01",
+        TREE_EVIDENCE,
+        replay_last_penny,
+        requires=("T26-FULL", "L-T26"),
+    ),
+    "RETURN-BASE": Review(
+        "04cabb162738df3503022a75fdacc59b4d312813f4c9e4a6abe5b9534f2e0b90",
+        TREE_EVIDENCE,
+        replay_tree_returns,
+        requires=("T26-FULL", "L-T26", "SET-A", "SET-B"),
     ),
 }
 

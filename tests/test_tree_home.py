@@ -114,3 +114,87 @@ def test_damaged_stem_table(tmp_path, bad):
     path.write_bytes(lzma.compress(raw))
     with pytest.raises(ValueError):
         read_rows(path)
+
+
+@pytest.mark.parametrize("status, output, error", [
+    (1, "none\n", "failed"), (2, "none\n", ""), (-9, "", ""),
+    (0, "none\n", ""), (0, "ok\n1 3\n1\n", ""),
+    (0, "ok\n1 4 4\n1\n", ""), (0, "ok\n1 4\n0\n", ""),
+])
+def test_search_errors_cannot_exclude_board(monkeypatch, status, output, error):
+    import subprocess
+    from research.uncomputation.decomposition import tree_stack_return as stack
+
+    def response(command, **options):
+        return subprocess.CompletedProcess(command, status, output, error)
+
+    monkeypatch.setattr(stack.subprocess, "run", response)
+    with pytest.raises((subprocess.CalledProcessError, ValueError)):
+        stack.strip_plays("strip_return", 4)
+
+
+@pytest.mark.per_test_timeout(180)
+def test_return_intersections(tmp_path):
+    import subprocess
+    from research.uncomputation.decomposition import tree_stack_return as stack
+
+    source = Path(stack.__file__).with_name("strip_return.cpp")
+    exe = tmp_path / "strip_return"
+    subprocess.run(["g++", "-std=c++17", "-O2", str(source), "-o", str(exe)], check=True)
+    for args in [[], ["5", "1"], ["5", "66"], ["5x", "39"], ["5", "39", "38"]]:
+        result = subprocess.run([exe, *args], capture_output=True, text=True)
+        assert result.returncode == 2 and result.stderr and not result.stdout
+    counts = subprocess.check_output([exe, "5", "34", "40"], text=True)
+    assert counts.splitlines() == [
+        f"N={n} usable boards {count}"
+        for n, count in enumerate([98, 61, 33, 15, 4, 1, 0], start=34)
+    ]
+    assert stack.strip_plays(exe, 40) is None
+    assert stack.run(43, exe)
+
+
+@pytest.mark.per_test_timeout(180)
+def test_long_table_structure():
+    from research.uncomputation.decomposition.stem.diagram import (
+        LONG_BITS, LONG_TABLE, diagram, read_rows,
+    )
+
+    rows = read_rows(LONG_TABLE, bits=LONG_BITS, budget=2)
+    assert [sum(price == w for _, price in rows) for w in range(3)] == [4137, 36508, 1153555]
+    # The two budgets can have the same tree footprint. On the high
+    # end of the strip every footprint must be reachable for free.
+    mask = (1 << 15) - 1
+    free = {b for b, price in rows if price == 0}
+    assert all(b <= mask and not b & 1 for b in free)
+    high = [b for b, _ in rows if b >> (15 + 39 - 1)]
+    assert len(high) == 7472
+    assert all((b & mask) in free for b in high)
+    assert sum(1 for b, _ in rows if b >> (15 + 38 - 1) and (b & mask) not in free) == 1
+    assert LONG_BITS == (*range(61, 14, -1), *range(15))
+    for budget, count in enumerate([512, 2618, 14594]):
+        nodes, root = diagram([b for b, price in rows if price <= budget], LONG_BITS, dense=True)
+        assert len(nodes) == count
+        index = {value: key for key, value in nodes.items()}
+        # A missing level would make taking the next edge directly unsound.
+        for i, low, high in index.values():
+            for child in (low, high):
+                assert child < 2 or index[child][0] == i + 1
+        assert index[root][0] == index[root][2] == 0
+        for board, price in rows:
+            node = root
+            while node >= 2:
+                i, low, high = index[node]
+                node = high if board & (1 << LONG_BITS[i]) else low
+            assert node == int(price <= budget)
+
+
+@pytest.mark.parametrize("height", range(6, 13))
+def test_one_spare_leaves_only_the_root(height):
+    # Force the construction to start with the extra slot, and check
+    # that it is actually needed on these small instances.
+    room = height + 3
+    board = tree.Board(height, room)
+    board.run(tree.one_mark_clean(height, room))
+    assert board.held == {1}
+    assert board.marks == 1
+    assert board.peak == room
