@@ -17667,33 +17667,39 @@ complexity
 450   The claim ledger
 
 
-                Claim                                                  Kind                        Chapter
-                T25. Leave just the root penny on a complete          shown for the stated         22
+                Claim                                                 Kind                      Chapter
+                T25. Leave just the root penny on a complete          shown for the stated       22
                 binary tree, with no marks and only the minimum time bounds through
                 room for that clean finish. For height h through 133 height 133 and the
                 there is a play taking fewer than 3.29 3h ticks,      quadratic bound at
                 below 1.1( N + 1)1.585 for N nodes. At every height every height; the play
-                the construction takes at most N 2 ticks. Thus even written out and checked
-                at minimum room a fixed power of the tree size        against the rules move
-                suffices. The fastest play can only be quicker or tie by move, by machine,
-                                                                      to height nine; the play
-                                                                      is Chan, Lauria,
-                                                                      Nordström and
+                the construction takes at most N 2 ticks. Thus even written out move by
+                at minimum room a fixed power of the tree size        move and checked
+                suffices. The fastest play can only be quicker or tie against the rules at
+                                                                      every height in Coq,
+                                                                      and by trial to height
+                                                                      nine; the play is Chan,
+                                                                      Lauria, Nordström and
                                                                       Vinyals’s, the question
                                                                       whether a fixed power
                                                                       is enough is Komarath,
                                                                       Sarma and Sawlani’s
                                                                       (2018), and that the
                                                                       room is the least is cited
-                T25b. In the specified minimum-room clean tree        shown                        22
-                walk, count three copies at an ordinary height and
-                four at a change of foot. The product of these
-                counts bounds the time below and seven times that
-                product bounds it above. The ratio to three to the
-                height first exceeds 3.29 at 134 and is unbounded.
-                The logarithmic time exponent for this walk tends
-                to log base two of three
-                T26. Use h + 2 pennies to reach the root of a         shown by an all-height       22
+                T25b. In the specified minimum-room clean tree        shown; Coq checks, at 22
+                walk, count three copies at an ordinary height and every height, that the
+                four at a change of foot. The product of these        walk written out move
+                counts bounds the time below and seven times that by move obeys the rules
+                product bounds it above. The ratio to three to the in room h + ∆(h), ends
+                height first exceeds 3.29 at 134 and is unbounded. with the root alone and
+                The logarithmic time exponent for this walk tends takes exactly t(h) ticks,
+                to log base two of three                              and checks the counts,
+                                                                      the ratio and the two
+                                                                      integer exponent
+                                                                      bounds for t(h);
+                                                                      reading those bounds as
+                                                                      the limit is argued
+                T26. Use h + 2 pennies to reach the root of a         shown by an all-height 22
                 complete binary tree of positive height h. That is    induction, attaining
                 the least room even if marks are unlimited. At        plays, and checked
                 heights 1 through 4 no marks are needed. Height 5 finite certificates
@@ -17702,32 +17708,32 @@ complexity
                 through 35, h − 4 for 36 through 66, and h − 3 for
                 67 through 133. Try the first jump: height 35 costs
                 30 marks and height 36 costs 32
-                T27. Suppose a play reaches the root of an N-node shown for the wall and           22
-                tree in exactly 2N − S ticks with S pennies and M every stated minimum,
-                marks. Then N ≤ S(S + 1)/2 + (S − 1) M. With          by checked plays and
-                no marks, the fewest pennies for this pace at         lower bounds on every
-                heights 2, 3, 4, 5 and 6 are respectively 4, 6, 8, 13 fastest-pace play
-                and 18. Now give each tree just its minimum room
-                with marks. At heights 3, 4, 5 and 6 the fewest
-                marks to maintain that pace are 1, 5, 13 and 27
-                                                                                       The claim ledger   451
+                                                                                          The claim ledger   451
 
 
-Claim                                                    Kind                  Chapter
-109. Look at the square under the head of a Turing       shown                 0, 23
+Claim                                                    Kind                     Chapter
+T27. Suppose a play reaches the root of an N-node        shown for the wall and   22
+tree in exactly 2N − S ticks with S pennies and M        every stated minimum,
+marks. Then N ≤ S(S + 1)/2 + (S − 1) M. With             by checked plays and
+no marks, the fewest pennies for this pace at            lower bounds on every
+heights 2, 3, 4, 5 and 6 are respectively 4, 6, 8, 13    fastest-pace play
+and 18. Now give each tree just its minimum room
+with marks. At heights 3, 4, 5 and 6 the fewest
+marks to maintain that pace are 1, 5, 13 and 27
+109. Look at the square under the head of a Turing       shown                    0, 23
 machine. Its table can tell it to print a symbol there
 or erase the one there now. The move rule itself
 gives no particular ink mark a promise that it will
 stay
-109b. Alan Turing did give the reader something          cited (Turing); the   0, 1, 14,
-permanent in his 1936 construction. He put the           reading is mine       23
+109b. Alan Turing did give the reader something          cited (Turing); the      0, 1, 14,
+permanent in his 1936 construction. He put the           reading is mine          23
 figures on alternate squares and used the others for
 rough work his tables could erase. Read the figures
 in the order he printed them and you get the
 sequence he called computed. Keeping those figures
 is a convention of the tables. The tape rule permits
 erasure, and it puts no price on a figure
-110. Give a machine with a start and an available        shown                 0, 4, 23
+110. Give a machine with a start and an available        shown                    0, 4, 23
 instruction a flag beside it. At each step carry out
 the original move. Start the flag down. On the first
 instruction put it up, and on later instructions keep
@@ -17737,7 +17743,7 @@ machine stands still. Cover the flag and ignore the
 bill. Follow any list of instructions and you see
 exactly the original machine’s run. This is what the
 blindfold hides
-110b. Keep a record and a bill beside the original       shown                 23
+110b. Keep a record and a bill beside the original       shown                    23
 machine. Its ordinary moves run as before. A
 separate check reads the machine and may advance
 the record, never lower it. Price each check that can
@@ -17746,20 +17752,20 @@ from a permitted start actually produces a rise, the
 combined machine satisfies the Thiele rules. Read
 only the original moves and state and you get the
 same run downstairs
-110c. Take a run to a place where a check can raise      shown                 23
-the record. Compare doing the check there with
-skipping it. Both trials can have the same visible
-start, the same list of original moves and the same
-finish downstairs. One crosses a record level and
-pays at least one more. Any answer based only on
-those three visible things must be wrong in one
-trial. Any original run can also be replayed with
-ordinary moves alone, leaving the record where it
-began and its bill zero
 452   The claim ledger
 
 
                 Claim                                              Kind      Chapter
+                110c. Take a run to a place where a check can raise shown    23
+                the record. Compare doing the check there with
+                skipping it. Both trials can have the same visible
+                start, the same list of original moves and the same
+                finish downstairs. One crosses a record level and
+                pays at least one more. Any answer based only on
+                those three visible things must be wrong in one
+                trial. Any original run can also be replayed with
+                ordinary moves alone, leaving the record where it
+                began and its bill zero
                 110d. Suppose the machine stores the kept record shown       23
                 in its own state. In a family that lets you add any
                 state-to-state instruction, pick two states separated
@@ -17782,24 +17788,24 @@ began and its bill zero
                 reaches stays reached. For one repeated rule, an
                 answer is reliable on every sufficiently late look
                 exactly when it is kept from some tick onward
-                110g. Read a state by the questions whose answers shown      23
-                it keeps. A move adds a new one exactly when
-                there is no way back. With this reading, the Thiele
-                rules hold exactly when some run from an allowed
-                start has no way back and each instruction capable
-                of such a step costs at least one. If such a run exists,
-                making every move free breaks the toll. On finitely
-                many states, if every instruction keeps distinct
-                states apart, each can be undone by repeating it. No
-                new answer settles. With just one such rule each
-                start recurs. A finite instruction that can take a step
-                with no way back must merge two starts somewhere
                                                                                           The claim ledger   453
 
 
 Claim                                                 Kind                        Chapter
-110h. Three familiar meanings give us three            shown; Turing’s            23
-questions to ask. For a halting computation ask        definition and Gold’s
+110g. Read a state by the questions whose answers shown                           23
+it keeps. A move adds a new one exactly when
+there is no way back. With this reading, the Thiele
+rules hold exactly when some run from an allowed
+start has no way back and each instruction capable
+of such a step costs at least one. If such a run exists,
+making every move free breaks the toll. On finitely
+many states, if every instruction keeps distinct
+states apart, each can be undone by repeating it. No
+new answer settles. With just one such rule each
+start recurs. A finite instruction that can take a step
+with no way back must merge two starts somewhere
+110h. Three familiar meanings give us three              shown; Turing’s          23
+questions to ask. For a halting computation ask          definition and Gold’s
 whether the machine has stopped with the specified and Putnam’s cited, and
 answer still on display. For Turing’s printed figures the stopping definition
 ask whether the output so far starts with a specified taken in the form
@@ -17813,36 +17819,36 @@ the start
 Ask what answers could still change when the run
 began. Of those, which does the run come to keep?
 A kept answer may be no as well as yes
-110a. With that meaning, a run computes                shown, with computes       0, 23
+110a. With that meaning, a run computes                  shown, with computes     0, 23
 something new exactly when it settles a previously meaning what the row
 open answer. The blindfold construction places any above says, by the three
-machine that can take a step inside a larger           rows before it and the
+machine that can take a step inside a larger             rows before it and the
 machine with a kept record and a toll. Read just the blindfold
 original steps and its ordinary computation is still
 there. That is the sense in which I call it a shadow
-110e. A stopped Turing machine stays stopped           chosen (the definition);   23
-without a posted charge. To keep an ink mark the shown that the paper
-programmer has to write a table that leaves it alone. can’t tell
-In a Thiele machine the permitted moves must
-preserve the record’s level, and an instruction
-capable of raising it must have a positive price. Put
-that record beside the tape as in row 110c. Two
-readers with just the same tape history and original
-steps then lack the evidence to tell which trial
-raised it
-111. Set two boxes side by side, with each             shown                      23
-instruction acting only on its own side. Try reading
-either up, then try reading both up. Once either
-reading says yes, it keeps saying yes, and a new yes
-involves a paid instruction. Now ask whether the
-first is up and the second down. Raise the second
-while the first is up. That answer falls, breaking the
-rule that the record must be kept
 454   The claim ledger
 
 
-                Claim                                                    Kind    Chapter
-                111b. Give each instruction the cheapest price its       shown   23
+                Claim                                                 Kind                        Chapter
+                110e. A stopped Turing machine stays stopped           chosen (the definition);   23
+                without a posted charge. To keep an ink mark the shown that the paper
+                programmer has to write a table that leaves it alone. can’t tell
+                In a Thiele machine the permitted moves must
+                preserve the record’s level, and an instruction
+                capable of raising it must have a positive price. Put
+                that record beside the tape as in row 110c. Two
+                readers with just the same tape history and original
+                steps then lack the evidence to tell which trial
+                raised it
+                111. Set two boxes side by side, with each             shown                      23
+                instruction acting only on its own side. Try reading
+                either up, then try reading both up. Once either
+                reading says yes, it keeps saying yes, and a new yes
+                involves a paid instruction. Now ask whether the
+                first is up and the second down. Raise the second
+                while the first is up. That answer falls, breaking the
+                rule that the record must be kept
+                111b. Give each instruction the cheapest price its shown                          23
                 own box allows: one if it can raise the box from
                 some state, zero otherwise. Assume we can decide
                 which instructions can do that. The pair’s prices
@@ -17851,7 +17857,7 @@ rule that the record must be kept
                 somewhere. The two rises may be on different
                 trials. A paid instruction may raise the joint reading
                 on a step where neither separate box changes
-                111c. Follow a step of a wired machine through the       shown   23
+                111c. Follow a step of a wired machine through the shown                          23
                 moves it produces in a part. If that part’s own
                 record never falls on its moves, it cannot fall on the
                 combined step either. If it rises, the moves that
@@ -17862,33 +17868,33 @@ rule that the record must be kept
                 then land on up. A price list covering that rise must
                 charge at least one, even though the copier by itself
                 has no kept rise
-                111d. Stack three machines. The middle one waits         shown   23
-                for the bottom one. The top one needs both lower
-                levels to say yes. Join the bottom two first or the
-                top two first: match each triple of states and each
-                instruction to its counterpart. The steps, readings
-                and prices agree. Try adding a box with one state,
-                no instructions and a constant yes. Above, below or
-                alongside, with both-yes as the gate, it changes
-                nothing and has no rise of its own. Stack order still
-                matters. A gate that never says yes can block a cup
-                placed above it
-                111e. Put the machines side by side and let their        shown   23
-                joint gate say yes when both do. Exchange left and
-                right, or group three machines in either order. You
-                can match every move, its effect and its price. The
-                full record contains both component readings. If
-                either component can strictly raise its reading, give
-                the other any state and follow that run. In a stack a
-                lower run can do the same with any upper state,
-                since lower moves do not need upper permission. A
-                component rise can count in the full record while
-                the joint gate still says no
-                                                                             The claim ledger   455
+                                                                   The claim ledger   455
 
 
-Claim                                            Kind                  Chapter
-111f. Put an upper cup over each of two lower cups. shown              23
+Claim                                               Kind      Chapter
+111d. Stack three machines. The middle one waits shown        23
+for the bottom one. The top one needs both lower
+levels to say yes. Join the bottom two first or the
+top two first: match each triple of states and each
+instruction to its counterpart. The steps, readings
+and prices agree. Try adding a box with one state,
+no instructions and a constant yes. Above, below or
+alongside, with both-yes as the gate, it changes
+nothing and has no rise of its own. Stack order still
+matters. A gate that never says yes can block a cup
+placed above it
+111e. Put the machines side by side and let their     shown   23
+joint gate say yes when both do. Exchange left and
+right, or group three machines in either order. You
+can match every move, its effect and its price. The
+full record contains both component readings. If
+either component can strictly raise its reading, give
+the other any state and follow that run. In a stack a
+lower run can do the same with any upper state,
+since lower moves do not need upper permission. A
+component rise can count in the full record while
+the joint gate still says no
+111f. Put an upper cup over each of two lower cups. shown     23
 On the left raise the lower cup, then the upper. The
 right can still be all down. Now give both uppers
 one gate that waits for both lowers. That picture is
@@ -17899,7 +17905,7 @@ lowers say yes, the moves agree step for step. If the
 shared gate needs only one lower yes, the inclusion
 goes the other way. Give each upper instruction its
 own lower test and the two constructions match
-112. Follow one run that starts down and rises to a shown              23
+112. Follow one run that starts down and rises to a shown     23
 yes it keeps. The steps can have several possible
 successors. Suppose a state after the rise occurs
 twice. Walk the two visits back together: if their
@@ -17908,28 +17914,28 @@ would have the same state as a later yes. So
 somewhere two different visited states have steps to
 the same successor. If no such meeting occurs, no
 state after the rise repeats
-114. The Thiele thesis: nothing in the world          thesis           0, 15, 21,
-crowds itself. I mean a physical system together                       23
-with everything it touches. Its steps keep an even
-spread even. On a finite board a random step can
-do that without being reversible. On a countably
-infinite board, a step with one next state per place
-can keep every start distinct and still miss a place.
-The thesis asks it to reach every place as well
-114a. On a continuum I have to say what counts as chosen (a meaning)   23
-an even spread. Mark a patch in the diagram of
-positions and momenta. For the fixed mass in our
-mechanical example, this amounts to measuring
-position and velocity with a fixed change of units.
-Collect all starts whose step lands in the patch.
-Keeping the spread means this collection has the
-same measure, or size, as the patch, for every
-measurable patch
 456   The claim ledger
 
 
-                Claim                                                 Kind                      Chapter
-                114b. Give each start one next state. On a finite         shown                     23
+                Claim                                            Kind                  Chapter
+                114. The Thiele thesis: nothing in the world           thesis          0, 15, 21,
+                crowds itself. I mean a physical system together                       23
+                with everything it touches. Its steps keep an even
+                spread even. On a finite board a random step can
+                do that without being reversible. On a countably
+                infinite board, a step with one next state per place
+                can keep every start distinct and still miss a place.
+                The thesis asks it to reach every place as well
+                114a. On a continuum I have to say what counts as chosen (a meaning)   23
+                an even spread. Mark a patch in the diagram of
+                positions and momenta. For the fixed mass in our
+                mechanical example, this amounts to measuring
+                position and velocity with a fixed change of units.
+                Collect all starts whose step lands in the patch.
+                Keeping the spread means this collection has the
+                same measure, or size, as the patch, for every
+                measurable patch
+                114b. Give each start one next state. On a finite      shown           23
                 board the following tests agree: different starts land
                 separately, every place gets a landing, and an even
                 spread stays even. For countably many places use
@@ -17940,79 +17946,79 @@ measurable patch
                 but shrinks lengths. Doubling a point around a
                 circle keeps lengths in the preimage test while two
                 starts land together
-                114d. Suppose a finite part first acquires a lasting shown, given the thesis; 0, 23
-                yes. The old yes states stay in that set while a new the heat as in chapter
-                one joins them. Starts spread evenly over the finite twenty
-                part would now crowd the yes side. Under the
-                Thiele thesis this cannot be the entire closed update.
-                In the lossless case, let m different inside starts have
-                one finish. If every old outside setting was possible
-                with each of them, then d possible old outside
-                settings give md distinct finishes outside for that
-                one inside finish, for every finite choice of d settings.
-                For a heat bill there are further physical conditions.
-                Prepare the bath independently in thermal
-                equilibrium above absolute zero. Start any driver
-                independent of the pair and return it to its original
-                state. With a whole step preserving the even spread,
-                the mean heat to the bath is at least kT ln 2 per bit
-                of physical uncertainty the memory loses
-                116. Prepare the rest of the machine the same way shown; the room given 23
-                for each possible content of the part you want to         that nothing is ever lost
-                clear. If the whole stays lossless and the part always
-                finishes blank, the rest must still distinguish every
-                possible starting content. For n unknown bits it
-                needs room for 2n distinct finishes. Swap each
-                unknown bit with a prepared blank and n blank bits
-                suffice. A direct overwrite reuses the same square
-                every round by sending both possible old values to
-                blank
-                                                                                      The claim ledger   457
+                                                                                            The claim ledger   457
 
 
-Claim                                               Kind                      Chapter
-116b. On Turing’s tape a wipe lets the same square cited (Bennett; Wolf;      23
+Claim                                                   Kind                       Chapter
+114d. Suppose a finite part first acquires a lasting shown, given the thesis; 0, 23
+yes. The old yes states stay in that set while a new the heat as in chapter
+one joins them. Starts spread evenly over the finite twenty
+part would now crowd the yes side. Under the
+Thiele thesis this cannot be the entire closed update.
+In the lossless case, let m different inside starts have
+one finish. If every old outside setting was possible
+with each of them, then d possible old outside
+settings give md distinct finishes outside for that
+one inside finish, for every finite choice of d settings.
+For a heat bill there are further physical conditions.
+Prepare the bath independently in thermal
+equilibrium above absolute zero. Start any driver
+independent of the pair and return it to its original
+state. With a whole step preserving the even spread,
+the mean heat to the bath is at least kT ln 2 per bit
+of physical uncertainty the memory loses
+116. Prepare the rest of the machine the same way shown; the room given 23
+for each possible content of the part you want to         that nothing is ever lost
+clear. If the whole stays lossless and the part always
+finishes blank, the rest must still distinguish every
+possible starting content. For n unknown bits it
+needs room for 2n distinct finishes. Swap each
+unknown bit with a prepared blank and n blank bits
+suffice. A direct overwrite reuses the same square
+every round by sending both possible old values to
+blank
+116b. On Turing’s tape a wipe lets the same square cited (Bennett; Wolf;            23
 serve another round. Count only the squares used Coiteux-Roy and Wolf;
 and that beats setting aside a fresh blank each time. Wolpert; Bub after
 His move rule puts no charge on two old symbols Szilard); the reading is
-going to one. Here is the comparison I draw with      mine
+going to one. Here is the comparison I draw with          mine
 physics. Imagine a device that hands out a newly
 settled bit every round and puts itself completely
 back as it was, with every supply restored. Put one
 heat bath at its disposal and substitute useful work
 for that bit. That is the promise of perpetual motion
 of the second kind
-114c. For the next claim I assume the physical        assumed, once, as the   1, 23
+114c. For the next claim I assume the physical            assumed, once, as the     1, 23
 Church–Turing thesis in this form: whatever result a named condition of the
 physical process computes, a program can follow its next line
 computation. This is the premise about the physical
 world in the next argument
-115. Under that premise, consider a physical          shown                   23
-process taking a numbered input and sometimes
-issuing a final yes. Let a program follow the process
-on each input, giving each more turns. List a
-number when its final yes appears. That program
-lists exactly the set accepted by the process,
-however long individual answers take
-115b. Give a process a next state at every state and shown                    23
-three possible readings: waiting, yes and no.
-Suppose a yes or a no, once issued, never changes.
-Put waiting below either answer and leave yes and
-no incomparable. Following the specified next state
-is now one machine instruction. Its reading never
-falls. The construction describes the moves and the
-final answers. Prices would be a separate choice
-117a. Choose an ambient space and draw your cut. shown                        0
-Give each location on each side an open edge that
-can shut for one unit and then stays shut. Pick any
-allowed location, close its edge and read it again.
-That side has a Thiele machine if it has a starting
-location. An empty side supplies no trial
 458   The claim ledger
 
 
-                Claim                                                Kind      Chapter
-                117b. Try making the cut in a different way. Keep shown        0
+                Claim                                               Kind      Chapter
+                115. Under that premise, consider a physical          shown   23
+                process taking a numbered input and sometimes
+                issuing a final yes. Let a program follow the process
+                on each input, giving each more turns. List a
+                number when its final yes appears. That program
+                lists exactly the set accepted by the process,
+                however long individual answers take
+                115b. Give a process a next state at every state and shown    23
+                three possible readings: waiting, yes and no.
+                Suppose a yes or a no, once issued, never changes.
+                Put waiting below either answer and leave yes and
+                no incomparable. Following the specified next state
+                is now one machine instruction. Its reading never
+                falls. The construction describes the moves and the
+                final answers. Prices would be a separate choice
+                117a. Choose an ambient space and draw your cut. shown        0
+                Give each location on each side an open edge that
+                can shut for one unit and then stays shut. Pick any
+                allowed location, close its edge and read it again.
+                That side has a Thiele machine if it has a starting
+                location. An empty side supplies no trial
+                117b. Try making the cut in a different way. Keep shown       0
                 the old reading and prices. If a move would take
                 you across the boundary, stay where you are. A side
                 has a Thiele machine exactly when some run from
@@ -18020,50 +18026,50 @@ location. An empty side supplies no trial
                 Separate the two states of the open-to-shut latch:
                 its only raising arrow used to cross. Now neither
                 side can raise its reading
-                117c. Keep a whole structure at one fixed address. shown       0
+                117c. Keep a whole structure at one fixed address. shown      0
                 Someone reading that address at the next level gets
                 the point where you put it. If two different
                 addresses can hold identical contents, give a friend
                 just the contents. The friend cannot choose the
                 original point from those contents alone
-                117d. Give the surrounding machine its own open shown          16
+                117d. Give the surrounding machine its own open shown         16
                 edge and charge one to close it. Leave everything
                 below alone. Compare closing that edge with
                 leaving it open: the lower history is identical while
                 the upper readings differ. Add another surrounding
                 edge and try again. This construction works at
                 every finite depth
-                117e. Fix what the reader can observe, which           shown   23
-                continuations are allowed and what counts as
-                passing a test. A guarantee means every permitted
-                continuation passes. When all tests on those
-                possible observations are available, two starts
-                guarantee exactly the same answers precisely when
-                they allow the same observations. Preserve those
-                possibilities at the start and finish and you preserve
-                what a run newly guarantees. Rewriting its internal
-                code or adding a hidden counter has that effect if it
-                leaves the permitted observations unchanged
-                117f. Sample the answer of a reversible gate at the shown      23
-                agreed tick and save the copy. The gate can undo its
-                own move on the very next tick while the saved
-                answer stays put. For an ongoing stream,
-                appending a digit keeps all the digits already seen.
-                After any finite string of zeros you can continue
-                with zeros forever or with ones forever. Those
-                beginnings settle no verdict about the eventual digit
-                                                                    The claim ledger   459
+                                                                      The claim ledger   459
 
 
-Claim                                                Kind      Chapter
-117g. Begin with the starting edge open. Go in a       shown   0
+Claim                                                    Kind    Chapter
+117e. Fix what the reader can observe, which             shown   23
+continuations are allowed and what counts as
+passing a test. A guarantee means every permitted
+continuation passes. When all tests on those
+possible observations are available, two starts
+guarantee exactly the same answers precisely when
+they allow the same observations. Preserve those
+possibilities at the start and finish and you preserve
+what a run newly guarantees. Rewriting its internal
+code or adding a hidden counter has that effect if it
+leaves the permitted observations unchanged
+117f. Sample the answer of a reversible gate at the      shown   23
+agreed tick and save the copy. The gate can undo its
+own move on the very next tick while the saved
+answer stays put. For an ongoing stream,
+appending a digit keeps all the digits already seen.
+After any finite string of zeros you can continue
+with zeros forever or with ones forever. Those
+beginnings settle no verdict about the eventual digit
+117g. Begin with the starting edge open. Go in a         shown   0
 finite number of times, adding a shut edge at each
 level. To come back, count shut edges until you
 meet the first open one. The count gives the
 number of moves and there is the original whole.
 Start with an endless string of shut edges instead.
 One more shut edge gives exactly the same string
-117h. Suppose the step of point and surroundings shown         0
+117h. Suppose the step of point and surroundings         shown   0
 together keeps different starts apart, and once the
 point is shut it stays shut for every outside state.
 Start open and take a step that shuts the point. Call
@@ -18075,28 +18081,28 @@ outside states can be tested for equality, each of
 these thresholds has a yes-or-no reader on the
 whole outside. Charge one per tick and each reader
 gives a Thiele machine
-117i. The point may have several ways to be shut. shown        0
-Suppose there are finitely many, they stay shut, and
-each uses the same outside update. If the joint step
-keeps distinct starts apart and an open point enters
-the shut set, that outside update is one-to-one and
-misses the outside state at entry. Finiteness matters.
-With endlessly many shut states the point can move
-along them forever while the entire outside stays at
-one point
-117j. Two states can share an upstairs name exactly shown      23
-when every permitted finite button trial agrees. A
-separating trial rules out a simulator given only that
-shared name. For effectively named inputs and
-buttons, an unrestricted tape simulator exists
-exactly when one program can compute every
-required finite dialogue. Effective rules for the
-complete state, readings and prices suffice
 460   The claim ledger
 
 
-                Claim                                            Kind      Chapter
-                117k. Put a cup beside any Turing table. One press shown   23
+                Claim                                             Kind      Chapter
+                117i. The point may have several ways to be shut. shown     0
+                Suppose there are finitely many, they stay shut, and
+                each uses the same outside update. If the joint step
+                keeps distinct starts apart and an open point enters
+                the shut set, that outside update is one-to-one and
+                misses the outside state at entry. Finiteness matters.
+                With endlessly many shut states the point can move
+                along them forever while the entire outside stays at
+                one point
+                117j. Two states can share an upstairs name exactly shown   23
+                when every permitted finite button trial agrees. A
+                separating trial rules out a simulator given only that
+                shared name. For effectively named inputs and
+                buttons, an unrestricted tape simulator exists
+                exactly when one program can compute every
+                required finite dialogue. Effective rules for the
+                complete state, readings and prices suffice
+                117k. Put a cup beside any Turing table. One press shown    23
                 runs one step, staying put once halted, turns the
                 cup up and costs one. That is a Thiele machine, and
                 read at its first stopped state it computes exactly
@@ -26702,17 +26708,19 @@ minimum stock becomes h + 5 until the next room threshold. The two clock rules
                                                             4 h +1 − 1   N ( N + 2)
                                     1 + 4 + · · · + 4h =               =            ≤ N2,
                                                                  3            3
-                since 4h+1 = ( N + 1)2 and N + 2 ≤ 3N for N ≥ 1. That answers the fixed-power
-                question for every complete binary tree.
-                   Komarath, Sarma and Sawlani’s own time estimate also becomes much tighter if
-                you sum its branch terms instead of charging every branch as much as the largest.
-                For the walk here, each numbered move through height nine has been checked
-                against the rules. There’s still a difference between a play that meets a bound and
-                the quickest possible play. At height four this walk takes 199 ticks. In the same
-                minimum stock a search finds the exact clean time is 155. At any height even the
-                quickest clean play must make at least N placements and lift at least N − 1 pennies
-                to leave the root alone. That’s a floor of 2N − 1 ticks. For tall trees I can put the
-                quickest clean play between those two bounds. I don’t know its exact time.
+               since 4h+1 = ( N + 1)2 and N + 2 ≤ 3N for N ≥ 1. That answers the fixed-power
+               question for every complete binary tree.
+                  Komarath, Sarma and Sawlani’s own time estimate also becomes much tighter if
+               you sum its branch terms instead of charging every branch as much as the largest.
+               For the walk here, a proof checked by machine shows that at every height each
+               move obeys the rules, the room is never exceeded, the walk ends with the root alone
+               and its length is exactly the clock above. There’s still a difference between a play
+               that meets a bound and the quickest possible play. At height four this walk takes
+               199 ticks. In the same minimum stock a search finds the exact clean time is 155. At
+               any height even the quickest clean play must make at least N placements and lift at
+               least N − 1 pennies to leave the root alone. That’s a floor of 2N − 1 ticks. For tall
+               trees I can put the quickest clean play between those two bounds. I don’t know its
+               exact time.
 
                 What happens to this walk after height 133? Each time the foot changes, we do
                 four copies of yesterday’s work. At an ordinary height we do three copies and some
@@ -26721,18 +26729,17 @@ minimum stock becomes h + 5 until the next room threshold. The two clock rules
                 change of foot. Call its reading Ph . If the foot has changed J times from height one
                 through height h, then
                                                    Ph = 3h− J 4 J = 3h (4/3) J .
-
                 Both clocks start at one. The real walk does at least those copies at every step, so
                 Ph ≤ t(h). In particular, the ratio to 3h never falls. At height six it is 2397/729. At
                 height 134 the fourth copy multiplies that ratio by at least 4/3, taking it above four.
                 The bound of 3.29 times 3h really does end at 133 for this walk. The foot changes
                 again at each new room threshold, and every one of those thresholds is finite. Hence
                 no fixed multiple of 3h covers this walk forever.
-                   Could the climbing cost bury our little second clock? Here is a bound that keeps
-                the two within a constant factor at every height. The power-of-two climb rule gives
                                                              I.19 Where the toll comes from the job   663
 
 
+    Could the climbing cost bury our little second clock? Here is a bound that keeps
+the two within a constant factor at every height. The power-of-two climb rule gives
 s(m) ≤ 3q when m ≤ 2q : split a climb into three pieces of length at most 2q−1 when
 it first exceeds that length, and use induction from s(1) = 1. Take the least such
 q for this edge. Then 2q < 2m, and 3q ≤ 4q < 4m2 . At height h ≥ 1 the edge has
@@ -26755,6 +26762,7 @@ The fastest clean play in minimum room may follow a different route.
 
 
 I.19 Where the toll comes from the job
+
 Demaine and his coauthors asked about jobs where the work fans out. Take eight
 readings of a sound wave at equally spaced instants. A fast Fourier transform uses
 those readings to work out how much of each frequency is present. A sorting

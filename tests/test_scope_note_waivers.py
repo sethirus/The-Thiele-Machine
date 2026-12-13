@@ -210,6 +210,7 @@ WAIVED_FILES = [
     "monograph/checks/ch22_transform.v",
     "monograph/checks/ch22_tree_clock_growth.v",
     "monograph/checks/ch22_tree_floors.v",
+    "monograph/checks/ch22_tree_walk.v",
     "monograph/checks/ch22_xor.v",
     "monograph/checks/ch23_even_spread.v",
     "monograph/checks/ch23_final_answers.v",

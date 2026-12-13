@@ -4,8 +4,8 @@
    largest power of two below m, and the tree rule t(h) = 3 t(h-1) + s(m) -
    s(m-1) at an ordinary height, t(h) = 4 t(h-1) + 1 one height above each
    room threshold 0, 1, 5, 133, ...  That the move-by-move walk follows these
-   rules is checked by ch22_wide.py to height nine, not here, and nothing here
-   says the walk is the fastest. *)
+   rules at every height is proved in ch22_tree_walk.v, not here, and nothing
+   here says the walk is the fastest. *)
 (* Chapter twenty-two: how the clock of the clean tree walk grows.
 
    The climb.  [climb m] follows the climb rule word for word.  It never falls
