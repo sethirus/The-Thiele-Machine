@@ -1,0 +1,241 @@
+{
+ "case": "Certificate Transparency, protocol of 9 December 2026 (frozen at f49b779)",
+ "collected": "2026-12-13",
+ "collector": "python research/pointer/collect_network.py ct --trusted-pem research/pointer/observations/ct_log_list_pubkey.pem",
+ "instant": "2026-12-09T00:00:00Z",
+ "requests": [
+  {
+   "utc": "2026-12-13T09:47:48Z",
+   "url": "https://www.gstatic.com/ct/log_list/v3/log_list.json",
+   "status": 200,
+   "bytes": 69836,
+   "last_modified": "Sat, 12 Dec 2026 14:28:00 GMT",
+   "saved": "ct_log_list_v100.2.json.gz"
+  },
+  {
+   "utc": "2026-12-13T09:47:49Z",
+   "url": "https://www.gstatic.com/ct/log_list/v3/log_list.sig",
+   "status": 200,
+   "bytes": 512,
+   "saved": "ct_log_list_v100.2.sig"
+  },
+  {
+   "utc": "2026-12-13T09:47:49Z",
+   "url": "https://www.gstatic.com/ct/log_list/v3/log_list_pubkey.pem",
+   "status": 200,
+   "bytes": 800,
+   "note": "byte-identical to the Mozilla copy below"
+  },
+  {
+   "utc": "2026-12-13T09:47:49Z",
+   "url": "https://raw.githubusercontent.com/mozilla-firefox/firefox/629a232735487edaa49482d84806f83827cf8010/security/manager/tools/log_list_pubkey.pem",
+   "status": 200,
+   "bytes": 800,
+   "saved": "ct_log_list_pubkey.pem"
+  },
+  {
+   "utc": "2026-12-13T09:48:04Z",
+   "url": "https://ct2026-b.trustasia.com/log2026b/ct/v1/get-sth",
+   "status": 200
+  },
+  {
+   "utc": "2026-12-13T09:48:11Z",
+   "url": "collector run (list, signature, get-sth, get-entries?start=0&end=0, get-proof-by-hash)",
+   "status": "all 200; exit 0",
+   "finished": "2026-12-13T09:48:13Z"
+  },
+  {
+   "utc": "2026-12-13T09:48:37Z",
+   "url": "https://ct2026-b.trustasia.com/log2026b/ct/v1/get-entries?start=0&end=0",
+   "status": 429,
+   "note": "rate limit from the log server, not a gateway refusal; repeated once at 09:50:39"
+  },
+  {
+   "utc": "2026-12-13T09:48:39Z",
+   "url": "https://ct2026-b.trustasia.com/log2026b/ct/v1/get-sth",
+   "status": 200,
+   "note": "same head as 09:48:04"
+  },
+  {
+   "utc": "2026-12-13T09:48:53Z",
+   "url": "https://crt.sh/?q=yb809jxvmy.ct-test.ssl.pub&output=json",
+   "status": 200
+  },
+  {
+   "utc": "2026-12-13T09:49:13Z",
+   "url": "https://crt.sh/?id=13244925866",
+   "status": 200,
+   "saved": "ct_crtsh_13244925866.html.gz"
+  },
+  {
+   "utc": "2026-12-13T09:49:26Z",
+   "url": "https://crt.sh/monitored-logs",
+   "status": 200,
+   "saved": "ct_crtsh_monitored_logs.html.gz"
+  },
+  {
+   "utc": "2026-12-13T09:50:39Z",
+   "url": "https://ct2026-b.trustasia.com/log2026b/ct/v1/get-entries?start=0&end=0",
+   "status": 200,
+   "note": "leaf_input identical to the collector's"
+  },
+  {
+   "utc": "2026-12-13T09:50:40Z",
+   "url": "GitHub REST API, commit history of crtsh/ctloglists and Knight1/CTLogs (to find the list edition in force on 9 December)",
+   "status": 403,
+   "note": "refused by the session's GitHub gateway (repository access not enabled); not retried"
+  },
+  {
+   "utc": "2026-12-13T09:51:07Z",
+   "url": "https://api.certspotter.com/v1/issuances?domain=yb809jxvmy.ct-test.ssl.pub&expand=dns_names&expand=issuer",
+   "status": 200,
+   "body": "[]"
+  },
+  {
+   "utc": "2026-12-13T09:51:07Z",
+   "url": "https://ct.cloudflare.com/",
+   "status": 301,
+   "note": "redirect not followed; no monitor artifact sought there"
+  }
+ ],
+ "list": {
+  "version": "100.2",
+  "log_list_timestamp": "2026-12-12T13:34:36Z",
+  "sha256": "d42a95e6767123933a4f6f28cecfdb299eb0d65d1fa914720a6f55b05d8be9a6",
+  "signature_sha256": "7742fe58502d94b570e3a979a4447bd1b9aefe003e5d4f4364119dff4f46730d",
+  "trusted_key_sha256": "a284e4ad744211a6636a03c59aca9446ecd5ff2c14d7cb6edd69f7ba2108bf95",
+  "signature_verified": true
+ },
+ "candidates": [
+  "Jbfv3qETAZPtkweXcKoyKiZiDeNayKp8dRl94LGp4GU=",
+  "dNudWPfUfp39eHoWKpkcGM9pjafHKZGMmhiwRQ26RLw=",
+  "lE5Dh/rswe+B8xkkJqgYZQHH0184AgE/cmd9VTcuGdg=",
+  "r2eIO1ewTt2Pptl+9i6o64EKx3Fg8CReVdYML+eFhzo=",
+  "wjF+V0UZo0XufzjespBB68fCIVoiv3/Vta12mtkOUs0=",
+  "yKPEf8ezrbk1awE/anoSbeM6TkOlxkb5l605dZkdz5o=",
+  "yzj3FYl8hKFEX1vB3fvJbvKaWc1HCmkFhbDLFMMUWOc="
+ ],
+ "log": {
+  "name": "trustasia_log2026b",
+  "description": "TrustAsia log2026b",
+  "log_id": "Jbfv3qETAZPtkweXcKoyKiZiDeNayKp8dRl94LGp4GU=",
+  "key": "MFkwEwYHKoZIzj0CAQYIKoZIzj0DAQcDQgAEDxKMqebj7GLu31jIUOYmcHYQtwQ5s6f4THM7wzhaEgBM4NoOFopFMgoxqiLHnX0FU8eelOqbV0a/T6R++9/6hQ==",
+  "url": "https://ct2026-b.trustasia.com/log2026b/",
+  "mmd": 86400,
+  "state": {
+   "usable": {
+    "timestamp": "2024-09-20T00:00:00Z"
+   }
+  },
+  "temporal_interval": {
+   "start_inclusive": "2025-12-24T00:00:00Z",
+   "end_exclusive": "2027-01-08T00:00:00Z"
+  }
+ },
+ "head": {
+  "tree_size": 3117741433,
+  "timestamp": 1797155217144,
+  "sha256_root_hash": "h1ZsQc5WwNo4RH0TiK6y7HSAvhpJkIVckh1BB+i2FkY=",
+  "tree_head_signature": "BAMARzBFAiAo1x3j/9MugqxrDvNlwEIRHoGCFAKRg0+0Z9I6s/hxYQIhAItqA28NN6YJomSkadzumWIzzGDqHbdB42YNjC/4Mt8l"
+ },
+ "head_utc": "2026-12-13T09:46:57.144Z",
+ "head_signature_verified": true,
+ "leaf_index": 0,
+ "leaf_input": "AAAAAAGPLfuU1wABTNg9nB4WA5V+UgBtgoA1GyF6bNzet9Wsc9trmHEC5dwAAwQwggMAoAMCAQICFBOQEj6jjFnNtfY4phcaExRkV2eiMAoGCCqGSM49BAMDMF4xCzAJBgNVBAYTAkNOMSUwIwYDVQQKDBxUcnVzdEFzaWEgVGVjaG5vbG9naWVzLCBJbmMuMSgwJgYDVQQDDB9UcnVzdEFzaWEgRFYgVExTIEVDQyBUZXN0IENBIEc0MB4XDTI2MDQyOTE2MDAwMFoXDTI2MDYyOTE1NTk1OVowJTEjMCEGA1UEAwwaeWI4MDlqeHZteS5jdC10ZXN0LnNzbC5wdWIwdjAQBgcqhkjOPQIBBgUrgQQAIgNiAATYgXrAxMSf6wWMd9/yVMmFRqFqxLniDbPKrei1nNiJPf6ty8Rfb4ctRkjHVABn87S2Tlf6JAIMhnpzvRimskAXeLnrclnLsL27qr8lAict7h4yJM4Dgzq8wraDMjC+fEmjggG2MIIBsjAMBgNVHRMBAf8EAjAAMB8GA1UdIwQYMBaAFK+EtXQncN8UpyrMOlrc9zwECVObMIGlBggrBgEFBQcBAQSBmDCBlTBKBggrBgEFBQcwAoY+aHR0cDovL2ljYS53dC10ZXN0LnRydXN0YXNpYS5jb20vVHJ1c3RBc2lhRFZUTFNFQ0NUZXN0Q0FHNC5jcnQwRwYIKwYBBQUHMAGGO2h0dHA6Ly9vY3NwLnd0LXRlc3QudHJ1c3Rhc2lhLmNvbS9UcnVzdEFzaWFEVlRMU0VDQ1Rlc3RDQUc0MCUGA1UdEQQeMByCGnliODA5anh2bXkuY3QtdGVzdC5zc2wucHViMBMGA1UdIAQMMAowCAYGZ4EMAQIBMB0GA1UdJQQWMBQGCCsGAQUFBwMCBggrBgEFBQcDATBPBgNVHR8ESDBGMESgQqBAhj5odHRwOi8vY3JsLnd0LXRlc3QudHJ1c3Rhc2lhLmNvbS9UcnVzdEFzaWFEVlRMU0VDQ1Rlc3RDQUc0LmNybDAdBgNVHQ4EFgQUYyEmwzmLz5EUEZohEud9dghZ6c8wDgYDVR0PAQH/BAQDAgeAAAA=",
+ "extra_data": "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",
+ "leaf": {
+  "timestamp_ms": 1714463413463,
+  "timestamp_utc": "2024-04-30T07:50:13.463Z",
+  "entry_type": "precert_entry",
+  "issuer_key_hash": "4cd83d9c1e1603957e52006d8280351b217a6cdcdeb7d5ac73db6b987102e5dc",
+  "issuer": "C=CN, O=TrustAsia Technologies, Inc., CN=TrustAsia DV TLS ECC Test CA G4",
+  "subject_cn": "yb809jxvmy.ct-test.ssl.pub",
+  "serial": "1390123ea38c59cdb5f638a6171a1314645767a2",
+  "not_before": "2026-04-29T16:00:00Z",
+  "not_after": "2026-06-29T15:59:59Z",
+  "precertificate_sha256": "4ddadaf8776b248c5bf6b7acc5bfcfed8a0173e714abe43292fb768a829be2fa"
+ },
+ "proof": {
+  "leaf_index": 0,
+  "audit_path": [
+   "/ou0Oz57VENhDaGy8tu+yxjK9C4sN7n4kg0DB9VXSLI=",
+   "9XgYcZVNwVestT+rsPe79h7Xtknlo7Zz6mGlb5d2WGo=",
+   "L8OHIAB/o4+KjnWTti31LCXD8P6/pE0p1/SLgAxVfxA=",
+   "eRinO86VGUKAZ/0RlsM+HUYeyeHGG7fkkrPSkIhK3Cg=",
+   "Pr4ojt5aTSF9hJ+u+9k/MHWFvkvDlv4Ie4xJuu9g0k8=",
+   "opAW5Fn3r0hBpEP7M2v+GNmGbPEkqfbidBW8zr281pk=",
+   "OqVQo9miSHRc8KvmXap7UVEenI9rCVwAD48oy8HdBLs=",
+   "2vSb20xg1z2+qe0X6tvAl/uV7LnxidTMzdHhx6whE00=",
+   "7HXnqtCHNOFi3GNplvmALtccDuaxwe4Dhka8QicDuO8=",
+   "a6nnaS5xx8R/Vv8L+0g6MOe8C6TzwxGGkhquJ0WOq3Y=",
+   "PswXxjj7SI7uRxpsFq8eoDwTaBklkuoAa7G6itPpaZA=",
+   "vz5hs+lvdNeoOupFsTm4haKSZ4izsWKrEzFTUyKlw/s=",
+   "g8cduy7nQti13OgEUdqjiSbMHOwnjOEDiLctUP0Ud7k=",
+   "RGu4uQizMsAsQfKl8iDT8ptwIMWhk75Ob6mgcXrqsew=",
+   "jOf88NU5VrC0jD/nu4GjL5C6l1/bes8hhLO8Vxk+lEU=",
+   "+Gv0rz32s/Xe8A3TujMeJaucNG/+vcgDL0V4veokIsA=",
+   "bclzhqHViJMS0Ro3yysjy96IZ7xZRNAYTLpYsc91FM4=",
+   "QIA3fF2jVOw9bvYTqzBviZkk7ixTocKYrNatXtT+Usw=",
+   "rdr0042sJe8Ree1eMl3l9qoE4v0lFUKV8IH/akFsr78=",
+   "iJtLjPzbuJQoFPcRjPrIcme/EvarZH5ufUxNVN8Qhs0=",
+   "F5YGSpUPSNsR0fVWqgqG1h8EhkXtzEA+nsfUpucApeM=",
+   "lZ26/+72hSTlr0KdyBbFyMy4GMhzCxKwrfDwtQgxPIM=",
+   "76Z5k6ut9KbQVlJC4I8vCWN+b7ALRksd4VAm0g5y0fY=",
+   "ofOVvEEuoUiNN8A1/5pnxk3BBzvuldjhEa+g/sQpvvY=",
+   "6oZ5VdA+U6fN980FgI7K2jqAzV+1mqiVcSr7yXGtWCA=",
+   "D5GmKjhZ1bJOkS27FaMXphuZjAAqSD4jBmTNwo+S17U=",
+   "HivYUthTblMPnC1vwtXtLUwxn+c+BMPQj9wnRS/YJ8U=",
+   "aTZru8Mdq5Lv0rGdkMXQYwqHjiyI1suzR0+X8GY3v8Y=",
+   "LkXwybUUm4F42edUJ9mbrXY95AtIzoi8NDX8xHJcxK4=",
+   "R9wziH8bccXF6yxq9fJFZcy5729+fZtKjWSaw+Nvlrs=",
+   "uuNt00xuKqQPo6ZTBjcBY/8cQWOB7SQJR+gcw24F7e8=",
+   "0yqDn2pjAZA9+lWZWv155Cw/JCGSuqP7TjpWsAa8kdE="
+  ]
+ },
+ "inclusion_verified": true,
+ "monitors": {
+  "crt.sh": {
+   "operator": "Sectigo (not the log operator)",
+   "certificate_id": 13244925866,
+   "precertificate_sha256": "4ddadaf8776b248c5bf6b7acc5bfcfed8a0173e714abe43292fb768a829be2fa",
+   "log_entries": [
+    {
+     "log": "https://ct2026-a.trustasia.com/log2026a",
+     "entry": 0,
+     "timestamp_utc": "2024-04-30T07:49:47Z"
+    },
+    {
+     "log": "https://ct2026-b.trustasia.com/log2026b",
+     "entry": 0,
+     "timestamp_utc": "2024-04-30T07:50:13Z"
+    }
+   ],
+   "actions": "indexed the entry under the certificate's identity, serial and issuer; last CRL check 2026-10-14 22:18:30 UTC against the CRL URL in the certificate (connection reset)",
+   "published_head_for_log2026b": {
+    "latest_sth_utc": "2026-10-14T23:02:22Z",
+    "tree_size": 3004320509,
+    "root_hash": null,
+    "last_get_sth_call_utc": "2026-10-14T23:05:49Z"
+   },
+   "tied_to_entry": true,
+   "tied_to_head": false
+  },
+  "certspotter": {
+   "tied_to_entry": false,
+   "note": "issuances API returned an empty list for the leaf's DNS name"
+  }
+ },
+ "verdicts": {
+  "established_event": "pass",
+  "rival_independent_monitor": "inconclusive",
+  "first": "inconclusive",
+  "second": {
+   "sample": "empty",
+   "N": 0
+  },
+  "third": {
+   "leaf_only_reader": "insufficient (constructed pair)",
+   "inclusion_reader": "distinguishes the observed run"
+  }
+ }
+}

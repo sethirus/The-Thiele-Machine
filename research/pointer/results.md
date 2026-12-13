@@ -6,6 +6,8 @@ The sample and three verdict rules were published before collecting these observ
 
 The revised claim of [amendment 3](amendment-3.md) passed on its fresh sample, blocks 23,000,000 to 23,000,015: 13 of the 14 transactions that made a priced record left one that another sender relied on. [Results](results-amendment-3.md)
 
+The Certificate Transparency case was collected on December 13: the log list, the signed tree head and leaf zero's inclusion are now verified, and it stays inconclusive only because no independent monitor's action could be tied to that entry and head. [Results](results-ct.md). [Amendment 4](amendment-4.md) records that no system in Chapter 18's list, nor Git or SQLite, both prices record-making and has readers that can all be observed, so the second prediction can't fail outside Ethereum's on-chain boundary.
+
 | Sample | Established event and passing rivals | Priced events passing reliance | Can this reader recover the event? |
 |---|---|---|---|
 | Git, one hosted workflow, one job | The host selected the exact revision. We fetched the native commit bytes and independently recomputed its ID. The sole job was skipped before checkout. This supplies one exact reference and zero enacted job checkouts. Whether every passing rival accompanies establishment remains open. | Empty sample under Git's rules. | The selected SHA and fetched bytes distinguish this object. A branch name alone permits two repositories with the same branch name and different commit contents. This last pair is a construction. |

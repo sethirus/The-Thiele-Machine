@@ -149,3 +149,82 @@ def test_recorded_amendment_three_score_matches_its_records():
     assert score_transactions(full["records"]) == summary["transactions"]
     blocks = json.loads((obs / "ethereum_blocks_amendment3.json").read_text())
     assert blocks["heights"] == [23_000_000, 23_000_016] and len(blocks["checks"]) == 16
+
+
+def test_recorded_ct_verdict_matches_its_observations():
+    import base64
+    import gzip
+    import hashlib
+    import json
+    import shutil
+    import struct
+    from datetime import datetime, timezone
+    from research.pointer.collect_network import verify_signed
+
+    obs = ROOT / "research/pointer/observations"
+    rec = json.loads((obs / "ct.json").read_text())
+    raw = gzip.decompress((obs / "ct_log_list_v100.2.json.gz").read_bytes())
+    assert hashlib.sha256(raw).hexdigest() == rec["list"]["sha256"]
+    directory = json.loads(raw)
+    assert directory["version"] == rec["list"]["version"]
+
+    # The registered selection: an RFC 6962 log (not a tiled log) whose interval contains
+    # 9 December and whose state is usable; the smallest log ID, as text or as bytes.
+    instant = datetime(2026, 12, 9, tzinfo=timezone.utc)
+    at = lambda t: datetime.fromisoformat(t.replace("Z", "+00:00"))
+    eligible = [log for op in directory["operators"] for log in op.get("logs", [])
+                if log.get("temporal_interval") and "usable" in log.get("state", {})
+                and at(log["temporal_interval"]["start_inclusive"]) <= instant
+                < at(log["temporal_interval"]["end_exclusive"])]
+    assert sorted(log["log_id"] for log in eligible) == rec["candidates"]
+    by_text = min(eligible, key=lambda log: log["log_id"])
+    by_bytes = min(eligible, key=lambda log: base64.b64decode(log["log_id"]))
+    assert by_text == by_bytes == rec["log"]
+    key = base64.b64decode(rec["log"]["key"])
+    assert hashlib.sha256(key).digest() == base64.b64decode(rec["log"]["log_id"])
+
+    # Inclusion of leaf zero, by the general RFC 9162 audit-path algorithm.
+    head = rec["head"]
+    size, root = head["tree_size"], base64.b64decode(head["sha256_root_hash"])
+    leaf_input = base64.b64decode(rec["leaf_input"])
+    assert struct.unpack(">Q", leaf_input[2:10])[0] == rec["leaf"]["timestamp_ms"]
+    node = hashlib.sha256(b"\x00" + leaf_input).digest()
+    index, last = rec["proof"]["leaf_index"], size - 1
+    assert index == rec["leaf_index"] == 0
+    for sibling in rec["proof"]["audit_path"]:
+        sibling = base64.b64decode(sibling)
+        if index % 2 or index == last:
+            node = hashlib.sha256(b"\x01" + sibling + node).digest()
+            while index % 2 == 0 and index:
+                index, last = index >> 1, last >> 1
+        else:
+            node = hashlib.sha256(b"\x01" + node + sibling).digest()
+        index, last = index >> 1, last >> 1
+    assert last == 0 and (node == root) == rec["inclusion_verified"] is True
+
+    if shutil.which("openssl"):
+        verify_signed((obs / "ct_log_list_pubkey.pem").read_bytes(), raw,
+                      (obs / "ct_log_list_v100.2.sig").read_bytes())
+        tls = base64.b64decode(head["tree_head_signature"])
+        verify_signed(key, b"\x00\x01" + struct.pack(">QQ", head["timestamp"], size) + root,
+                      tls[4:], der=True)
+
+    # The monitor artifact names the same precertificate as the leaf's extra data.
+    extra = base64.b64decode(rec["extra_data"])
+    precert = extra[3:3 + int.from_bytes(extra[:3], "big")]
+    crtsh = rec["monitors"]["crt.sh"]
+    assert hashlib.sha256(precert).hexdigest() == crtsh["precertificate_sha256"]
+    assert {"log": rec["log"]["url"].rstrip("/"), "entry": 0} in [
+        {k: e[k] for k in ("log", "entry")} for e in crtsh["log_entries"]]
+    published = crtsh["published_head_for_log2026b"]
+    assert crtsh["tied_to_head"] == (published["tree_size"] == size
+                                     and published["root_hash"] == head["sha256_root_hash"])
+
+    # Registered rule: an independent monitor action counts only when tied to the same
+    # entry and head; an unobserved monitor leaves the verdict inconclusive, never failed.
+    tied = any(m.get("tied_to_entry") and m.get("tied_to_head") for m in rec["monitors"].values())
+    v = rec["verdicts"]
+    assert v["established_event"] == ("pass" if rec["inclusion_verified"] and rec["head_signature_verified"] else "inconclusive")
+    assert v["rival_independent_monitor"] == ("pass" if tied else "inconclusive")
+    assert v["first"] == ("pass" if tied and v["established_event"] == "pass" else "inconclusive")
+    assert v["second"] == {"sample": "empty", "N": 0}
