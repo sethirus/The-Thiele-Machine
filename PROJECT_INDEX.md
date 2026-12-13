@@ -149,6 +149,8 @@ Read the first column as a permanent identifier. Links point to the strongest cu
 
 - CHECKS. [CheckAndKeep](research/frame/CheckAndKeep.v) constructs the paid but unexamined box, runs the faulty comparison and proves that recording any row of choices on fresh slips is reversible. [DrawerLimit](research/frame/DrawerLimit.v) adds a proof of the fixed-size stopping test previously checked only by examples in 63f. Running out of search steps is an explicit result proved impossible. The general handoff replay passed, including kernel checks, 3,087 small drawer comparisons and 435 targeted tests. Checked the printed text on pages 228–229 and the corresponding specification. Four more reviews registered, 622 still awaiting review. Next take SET-A and SET-B.
 
+- SET-A through SET-E. [You can have the answer. I want my pennies back.](monograph/settle_and_return.tex) gives the graph cut, both clocks, the strip bill with the input inside or outside working room, and the three offers for every deadline. Checked the typeset proof in both editions. [Graph replay](research/uncomputation/decomposition/graphs/check_sink.py) and [strip replay](research/uncomputation/decomposition/pace/check_pace.py) passed clean Coq builds and kernel checks. The separate searches cover 2,632 graph and room pairs and 756 deadline comparisons. All 442 targeted tests passed and all six publication files matched. The earlier replay of 49 reviews passed. There are now 60 registered for replay, 615 still awaiting review. No combined final pass has been claimed. Continue with RETURN-BASE, RETURN-44 and RETURN-69.
+
 ### Evidence already available
 
 The following describes the earlier edition's proof scopes. The new completion register above controls sign-off.

@@ -1,0 +1,164 @@
+\subsection{You can have the answer. I want my pennies back.}
+
+One square. One penny. Put the penny on the square. You're finished, surely?
+
+I want you to tell me tomorrow that you got there, and I want my penny back tonight. I'll leave you a little sign beside the board. It says OPEN. When you reach the answer you can push the penny off its square into my hand, tipping the sign to KEPT on the way. Two ticks altogether. Now screw the sign to the table a little farther away. You have to turn it with one hand and come back for the penny. Three ticks. You can see the extra tick from here. Would it still be exactly one on a board the size of a football field?
+
+Draw an arrow from each answer you need to the answer it helps you get. Use any finite board, with no arrow from a square to itself. Pick a target with no arrows going out. Keep the inputs available throughout. We start empty with $S$ pennies in hand. The sign has a place of its own. Finish with KEPT showing and all $S$ pennies back. Here's the complete price card. Every press takes one tick, even a useless one.
+\begin{itemize}
+\item With all the incoming neighbours covered, put a penny on a square or lift the one there. You need a spare penny to put one down. This button costs nothing.
+\item Wipe a square for one mark. Take its penny if present, whatever the neighbours say.
+\item With the target covered and the sign OPEN, turn it to KEPT. In the move version return the target penny in the same tick. In the copy version leave it there. The button costs one unit either way.
+\end{itemize}
+A button that can't act leaves everything alone. It still has its printed price. The first button undoes itself, since its neighbours haven't changed and a lifted penny is available to put back. A wipe brings a board with a penny and the same board without it together. On a copy, compare the covered board with the sign first OPEN and then KEPT. On a move, take the penny off the target in the KEPT start too. Those are the two starts giving the same finish. No third start can join them. The sign tells us which operation could have changed it, and the rest of the board stays put. With no room for any penny the collisions involving a penny don't arise and the job is impossible. A mark here counts a wipe. The unit for the sign is paid separately.
+
+\paragraph{When can we put the sign up?}
+Cross out wasted presses. One press turned the sign. Look back to the last placement of the target penny before that press. Turn the sign the instant after that placement instead. In the move version the penny comes straight back. In the copy version pick it up on the very next tick for free. Every neighbour needed to do that is still there. A copy run had to spend at least one tick getting that penny off again somewhere. Cross out that removal and all later business on the target. No other square needs it. Elsewhere you have exactly the same pennies as before, and at least as many spare ones.
+
+You could even have done this at the \emph{first} placement. Just cross out every later placement and removal of the target. The same argument works. It would fail if an arrow went out of that square. Try taking the bottom penny away before you've covered the next square on a strip.
+
+\paragraph{The exact bill.}
+While the target is still bare, stop at any board $B$ with its incoming neighbours covered and a spare penny. Get there in $i$ ticks and $p$ wipes. From that very board get back to empty in $j$ ticks and $q$ wipes. For a deadline $T$ try every such choice with
+\[
+     i+2+e+j\leq T,\qquad
+     e=0\text{ for move},\qquad e=1\text{ for copy}.
+\]
+The least bill is one plus the smallest $p+q$ on this list. An empty list means impossible. Indeed, between those two walks place the target penny, turn the sign and, for copy, lift the penny. That gives exactly the time and bill advertised. Going the other way, the crossing-out argument turns every successful run into such a pair without spending more of either. For copy you can equally well cut at the sign itself, with the target held. Then count the two walks on either side and just one tick between them. They glue back together at the same board.
+
+So a move run fits $T$ ticks and a given bill exactly when a copy run fits $T+1$ ticks and that bill. Neither can succeed in zero ticks. Whenever the job is possible, the two fastest times at the same budget differ by exactly one. No comparison of two infinite times is needed.
+
+\paragraph{What does it cost to get home?}
+Suppose you can reach the target for free, and the fastest such trip takes $d$ ticks. Stop one tick early. Place the penny, turn the sign, lift if necessary and play the first $d-1$ ticks backward. Every free step undoes itself. That gives $2d+e$ ticks for the one unit on the sign. Can you beat it? With no wipes, either of our two walks will get you to $B$, the second one backward. One more tick reaches the target. So $i+1$ and $j+1$ must each be at least $d$. Adding gives the same clock. This also proves that a trip with no wipes exists exactly when a free reach exists.
+
+Now suppose the cheapest reach needs $R>0$ wipes. Getting to $B$ already takes at least $R$, since one free placement finishes the reach. Getting home needs at least one more wipe. Otherwise I could run that journey backward and reach the target for free. That's at least $R+1$ wipes, with the sign still to pay for. If even a paid reach is impossible, neither sign can turn. If a reach is possible, wiping the remaining pennies always gets us home given enough time and marks.
+
+Finally, if you've already managed to leave the target penny all by itself in $t$ ticks, a move finishes in $t+1$ with no more wipes. The time comparison gives a copy in at most $t+2$ with the same allowance. Beware of trying to lift that lonely penny for free where it sits. Its neighbours may be long gone. We earned the extra tick by changing the earlier play. On our one-square board you really do need it.
+
+\paragraph{What will my first wipe buy me?}
+Try square 3 with two pennies. Put them on 1 and 2. Lift 1. Put it on 3. Move 3 into the sign. I have a penny stranded on 2. Put the spare one back on 1, lift 2 and lift 1. Eight ticks and no wipes. Spend a wipe on 2 instead and it takes six. You've bought time. Can you buy a longer strip?
+
+Number the squares from 1 to $n$, with $n\geq1$. With one penny only square 1 is possible. With $S\geq2$ put $q=2^{S-2}$. Allow $M$ wipes. The sign costs one separate unit on the bill. We already proved two lengths from the price lists. A reach goes as far as $4q-1+Mq$. A clean finish with the last penny still on the strip goes as far as $2q+Mq$. Here are the limits for bringing all the pennies home.
+\[
+\begin{array}{c|c}
+\text{wipes available}&\text{last square we can settle}\\ \hline
+0\text{ or }1&4q-1\\
+M\geq2 &4q-1+(M-1)q
+\end{array}
+\]
+Every square up to the free reach is covered by going out and back. Beyond it we need a wipe on the way home, so at most $M-1$ are available to get there. To see that every extra square in the table works, count back $2q-1$ squares from $n$. Call the square you land on $a$. It's positive and at most $2q+(M-1)q$. Finish clean on $a$ with at most $M-1$ wipes. Using that penny as the starting post and the other $S-1$ pennies, the free reach above it is precisely $2q-1$. Make that trip, turn the sign, return to the post as in the free clock proof and wipe the post. The copy version takes its extra tick. So the first wipe buys no distance at all.
+
+Count only wipes for a moment. Write $R$ for the cheapest reach, $F$ for the cheapest clean finish and $W$ for the cheapest trip with the sign. Given as much time as we like, $W=R$ when $R=0$ and $W=R+1$ otherwise. Add one to $W$ for the total bill. Up to $2q$ both $F$ and $W$ are zero. From there through $4q-1$, $F$ is one or two while $W$ stays zero. Beyond that write $x=n-(4q-1)>0$. The lengths give
+\[
+ F=2+\left\lceil (x-1)/q\right\rceil,\qquad
+ W=1+\left\lceil x/q\right\rceil .
+\]
+Increasing $x-1$ by one changes the rounded quotient only when $x-1$ is a multiple of $q$. Then $F-W=0$. Otherwise it's one. With two pennies $q=1$, so the gap on this last stretch is always zero.
+
+\paragraph{No time to go back for anything.}
+The fastest clean finish takes $2n-1$ ticks. Move takes $2n$ and copy takes $2n+1$. Each square needs a penny at least once, every earlier penny must come off, and we know what the two signs cost in ticks. To hit the clean or move time, each square gets a penny just once. If we want the fewest wipes we lift for free whenever we can.
+
+Write the numbers 1 through $n-1$ in order. Cut just before each number whose penny we have to wipe. Inside an uncut piece the pennies come off in reverse order. Why? To lift 6 for free you still need 5, and once 5 comes off there's no time to put it back. When the square just past the piece goes on, the last penny in the piece is still there, so the whole piece is still there. With $M$ wipes, at most $M+1$ pieces of at most $S-1$ squares each have to cover $n-1$ squares.
+
+Take pieces of length $S-1$, shortening the last. Put down a piece and its successor. Lift the piece from the top down. Its successor stays as the first penny of the next piece or as the final answer. The bottom lift is free on the first piece and costs one wipe on each later piece. For $n=1$ just place the answer. This attains the times above, using the one-tick conversion for copy. The least number of wipes at each of the three speeds is the smallest $M$ with $n-1\leq(S-1)(M+1)$. That's zero for $n\leq S$, and $\lceil(n-S)/(S-1)\rceil$ otherwise.
+
+\paragraph{Does a longer afternoon always help by the same amount?}
+With four pennies and square 12, here are the first ticks on which each finish is possible. A dash means impossible.
+\[
+\begin{array}{c|rrrr}
+\text{wipe allowance}&0&1&2&3\\ \hline
+\text{clean}&-&35&27&23\\
+\text{move}&48&34&28&24
+\end{array}
+\]
+Here is a way to check the little table from scratch. Write down the empty set, OPEN and zero wipes on line zero. For each triple on a line, try each of the twelve squares. If its predecessor is covered (always for 1), toggle the square provided the resulting set has at most four members. Also try wiping any occupied square, increasing the count by one. From OPEN with 12 covered you may remove 12 and write KEPT. Put the resulting triples on the next line. Discard counts above three and triples already seen. Keep a single copy of each new triple. Repeat until a line is empty. There are only finitely many triples. A repeat can safely go because every continuation was available on its earlier appearance. Induction on the line number now gives the shortest time to each triple. Read off OPEN with just 12, or KEPT with nothing, taking the earliest line within the allowance. Going past 12 can't help. Deleting those moves only frees room.
+
+Give move $T$ ticks and clean $T-1$, allowing for the handover. At 34 and 35 ticks move saves one wipe. From 36 through 47 the saving disappears. At 48 it comes back and stays. Neither job got dearer. They got cheaper on different afternoons.
+
+\paragraph{Who lent me the first penny?}
+I've been taking a liberty with square 1. Where did its input come from? Put the input just to its left. If we wipe the input, it's gone. We can't put a new penny on 1 then, or lift one there for free. We can still wipe 1. This time I want the input gone by closing time too. Wiping it takes one tick and costs one mark.
+
+If the input has a place of its own, just wipe it last. How do we know that's best? Give me any successful play. Leave the input where it was when the player wiped it. Keep going. I can still make every later move. Even a paid wipe that's become unnecessary is still available at its old price. We haven't occupied a single extra working slot. Cutting out that one press gives a play with the input kept, one tick shorter and one unit cheaper. Conversely append the wipe. So with $T+1$ ticks we pay exactly two units plus the least working wipes possible in $T$ ticks, for either sign. The same argument works on a branching board whenever leaving the input in place only enables more moves. If no play fits on one side, none fits on the other.
+
+Now lend me just three pennies \emph{including} the input. Ask for square 4. Keeping the input throughout would leave me two working pennies. The table above says two wipes to go out and back. One more for the input and one for the sign make four units. Watch my hands.
+\begin{enumerate}
+\item Put pennies on 1 and 2. Lift 1 while the input is still there.
+\item Wipe the input. One mark. Look at my hand. Two spare pennies.
+\item Cover 3 and 4. Move 4 into the sign. One unit.
+\item Lift 3 beside 2. Wipe 2. One more mark.
+\end{enumerate}
+Three units. The wipe that got rid of the input also bought the slot we were going to pay for twice.
+
+Here's the count for every $n\geq1$, with time to spare. With one slot the input blocks the first placement and wiping it disables that placement. Take $S\geq2$ and $q=2^{S-2}$ again. The least bill, sign included, is
+\[
+   2+\left\lceil\frac{\max(0,n-(2q-1))}{q}\right\rceil .
+\]
+To see the limit, slide all our labels along an ordinary strip until the input sits on $A=2^S$. Leave everything below it bare. The original moves are legal here. In particular removing the input costs a mark because $A-1$ is bare. We can count using copy, since with the input treated as one more square the target still has no outgoing arrow. A move play can be converted to copy and back at the same wipe allowance.
+
+Cut at the copy. The return to empty must spend a mark. Otherwise reversing it would reach $A+n$ from empty for free, beyond the free reach $2^S-1$. The wall from the lone penny at $A$ is $A+2^{S-1}-1$. In the wall rule earlier in this appendix that penny is pinned, since it sits above the entire free reach, leaving $S-1$ pennies to climb from it. A wipe advances the wall by at most $q$ and a free press can't advance it. With bill $B$ we need at least two units for the sign and the return. That leaves at most $B-2$ wipes before the copy. Thus $n\leq 2q-1+(B-2)q$.
+
+Can we actually do it without borrowing any of those squares below the input? Start with the input penny as a post. While the answer is more than $2q-1$ squares away, use the other $S-1$ pennies to finish clean exactly $q$ squares beyond the post, for free. That's their clean limit, even when there's just one of them. Wipe the old post. The new penny is now our post and all the others are back in hand. Each round costs one mark and shortens the remaining trip by $q$. We can't jump past the answer because before a round it was at least $2q$ away. The number of rounds is exactly the rounded fraction in the bill. Now make the remaining free trip from the post, turn the sign, undo the trip and wipe the post. If there were no rounds, that last post is the input itself. At no point did we have to put the input back.
+
+\paragraph{Can we do every deadline without drawing every board?}
+Glue the input back down outside the room. Give me three pennies, one wipe and square 7. In nine ticks I can leave a penny alone on 4. With the other two I put pennies on 5 and 6, lift 5 and cover 7. Move 7 into the sign. Put 5 back, lift 6 and lift 5. Wipe 4. Eighteen ticks. There was never room to leave 7 by itself with just that one wipe. Square 4 did the job beautifully. How did I know where to stop?
+
+Call the free reach time for $j$ squares with $s$ pennies $R(j,s)$ and the clean time with up to $u$ wipes $C(j,s,u)$. These are times from the price lists, with infinity for a missing trip. Here are three offers for moving the answer to the sign. Take the cheapest, calling its time $D(n,S,M)$.
+\begin{enumerate}
+\item Go out and back for free. Allow $2R(n,S)$ ticks.
+\item Finish clean on $n$ and move it to the sign. Allow $C(n,S,M)+1$.
+\item If $M\geq1$, try every post $1\leq a<n$. Finish clean on $a$, saving one wipe. From there go out and back for free with one fewer penny. Wipe the post. Allow
+\[
+ C(a,S,M-1)+2R(n-a,S-1)+1.
+\]
+\end{enumerate}
+These instructions attain every finite offer. We showed how to include the sign in the free return by using its press instead of the first lift. The surprise is that we haven't missed a better play, even one that never looks like any of these.
+
+\paragraph{Cut the trip in two.}
+We prove that \emph{any} trip from empty back to empty that places $n$ takes at least $D$ ticks with allowance $M$. A move play gives just such a trip. Delete moves above $n$, turn the sign immediately after placing $n$ and count that press as a free lift. Each change can only help. For a general trip discard moves above $n$ too, then keep just one excursion between consecutive empty boards that places $n$. Every board inside it now has a penny.
+
+Induct on the room $S$. No pennies means no trip. With one penny we can only visit 1. Square 1 in any positive room needs two ticks out and back, and the first offer gives two. For $S,n\geq2$ inspect the lowest occupied square at each inside board. Let $m$ be the highest number you see in that inspection. If $m=n$, at some point $n$ sat alone. We paid for a clean finish and at least one more press, our second offer.
+
+Otherwise put $d=n-m$. Colour the moves at or below $m$ red and the others blue. Read each colour on its own.
+\begin{itemize}
+\item The blue trip can treat $m$ as permanently covered. This can make a lift cheaper. It can never invalidate a placement. Some red penny was always there inside the trip, so the blue trip uses at most $S-1$ pennies. It goes from empty to empty and places its own square $d$. If it uses $y$ wipes, induction charges at least $D(d,S-1,y)$ ticks.
+\item The red trip has no need of blue. At the chosen board the only red penny is on $m$. Suppose the reds paid $x$ wipes getting there and $z$ afterward. Getting there took at least $C(m,S,x)$ ticks. Getting home took at least one tick, and if $z=0$ we can reverse it, so it took at least $C(m,S,0)$.
+\end{itemize}
+The ticks add, and $x+y+z\leq M$. If $z>0$, use the first inequality below. If $z=0$ but $x>0$, count one outward tick and use the clean bound on the way home. Use the first inequality with zero in place of $x$. If both are zero, use the second.
+\[
+\begin{aligned}
+ C(m,S,x)+1+D(d,S-1,y)&\geq D(m+d,S,x+y+1),\\
+ 2C(m,S,0)+D(d,S-1,y)&\geq D(m+d,S,y).
+\end{aligned}
+\]
+Extra wipes can always be left unused. Thus these two comparisons will finish the proof.
+
+\paragraph{Check the prices.}
+Take a pencil and circle the tags you're buying. Write $c_s$ for the clean row with $s$ pennies and no wipes. The row contains a copy of $c_{s-1}$ and a pile of sums. Each row has a single 1. Write $h_s$ for the row with that 1 raised to 2. So $h_s$ contains a copy of $h_{s-1}$ too. Write $P_s$ for all the rows $c_1$ through $c_s$ pooled. A doubled pile means double each price, keeping the number of tags fixed.
+
+To buy $n$ tags with room $S$ and allowance $M$, the three offers become
+\begin{enumerate}
+\item buy from doubled $P_S$,
+\item pay one extra tick and buy from $c_S$ and $M$ copies of $h_{S-1}$,
+\item pay one extra tick and buy from $c_S$, $M-1$ copies of $h_{S-1}$ and doubled $P_{S-1}$, when $M\geq1$.
+\end{enumerate}
+Take the cheapest tags in each case. The first two are the price laws already proved. In the third, choosing how many tags to buy before the free trip chooses $a$. Buying entirely from the doubled pile would cost at least the first offer. Buying none from it would cost at least the second. Including those two endpoints therefore leaves the minimum unchanged.
+
+To prove a comparison, move every circled tag on the left to a distinct tag in one offer on the right, paying no more in total. If $S=2$ the smaller trip has one penny, so whenever possible we can use its first offer. In the other cases below where we use rows for $S-2$ we have $S\geq3$.
+
+\paragraph{First comparison.}
+The clean trip supplies tags from $c_S$ and $x$ copies of $h_{S-1}$. Leave them there. Which offer supplied the smaller trip?
+\begin{enumerate}
+\item Doubled $P_{S-1}$ fits straight into the third offer. The extra tick on the left pays its entry charge.
+\item The smaller clean row $c_{S-1}$ fits into one fresh $h_{S-1}$ except that its 1 might cost one more. We have two extra ticks, one for entry and one to cover that difference. Its $y$ copies of $h_{S-2}$ fit into $y$ fresh copies of $h_{S-1}$. That's the second offer with $x+1+y$ copies.
+\item Use the same placements with $y-1$ copies instead of $y$. Doubled $P_{S-2}$ fits inside doubled $P_{S-1}$. We have used $x+y$ copies in the third offer.
+\end{enumerate}
+
+\paragraph{Second comparison.}
+If the smaller trip used its first offer, pool its doubled tags with the doubled $c_S$ of the red trip. That's the first offer. If it used its second with $y=0$, a clean finish plus one tick is a free round trip, so costs at least the first. We have dealt with that case too.
+
+For the two remaining cases we want the third offer with $y-1$ copies. Split the red tags in doubled $c_S$ by where they came from. Put those from its copy of $c_{S-1}$ into the corresponding row of doubled $P_{S-1}$. Put those from its sums into the same sums in ordinary $c_S$. They only get cheaper. Now the copy of $c_{S-1}$ inside ordinary $c_S$ is still empty. So is doubled $P_{S-2}$.
+
+If the smaller trip used its third offer, its $c_{S-1}$ and doubled $P_{S-2}$ go into those two empty places. Its $y-1$ copies of $h_{S-2}$ fit inside $y-1$ copies of $h_{S-1}$. Its entry tick pays ours.
+
+If it used its second offer with $y\geq1$, set aside one of its $y$ copies of $h_{S-2}$. The other tags fit just as before, leaving doubled $P_{S-2}$ empty. Suppose we need $j$ tags from that last copy. For zero, we're done. For $j>0$ even the cheapest $j$ cost $C(j,S-2,0)+1$, since raising the unique 1 to 2 increases that purchase by one. A clean finish plus one tick gives a free round trip. So those tags cost at least $2R(j,S-2)$, enough to buy $j$ tags from the empty doubled pile. That pays for everything and completes the induction.
+
+So for any deadline take the smallest wipe allowance whose best offer fits. For copy first subtract one tick, rejecting a zero deadline. If nothing fits the trip is impossible. Add one to the wipe count for the sign. No one has to guess whether a cleverer way of moving the pennies was overlooked.

@@ -276,3 +276,12 @@ def test_handoff_needs_every_link():
         del reviews[key]
         with pytest.raises(ValueError, match="prerequisite"):
             gate.validate(gate.ROOT, items, reviews)
+
+
+def test_deadline_proof_requires_all_three_plays_and_prices():
+    items = gate.inventory(gate.ROOT)
+    for key in ("REPLAY", "SET-A", "SET-B", "L-T14", "L-T18", "SET-C"):
+        reviews = dict(gate.REVIEWS)
+        del reviews[key]
+        with pytest.raises(ValueError, match="prerequisite"):
+            gate.validate(gate.ROOT, items, reviews)

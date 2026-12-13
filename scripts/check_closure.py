@@ -521,11 +521,69 @@ def replay_handoff(root: Path, key: str) -> str:
     return key
 
 
+SINK = "research/uncomputation/decomposition/graphs/"
+
+
+def replay_sink(root: Path) -> str:
+    subprocess.run([sys.executable, SINK + "check_sink.py"], cwd=root, check=True)
+    room_cases(root, "tests/test_sink.py::test_copy_and_move")
+    return "SET-A"
+
+
+def replay_return_cost(root: Path) -> str:
+    room_cases(root, "tests/test_sink.py::test_free_and_paid_return")
+    return "SET-B"
+
+
+PACE = "research/uncomputation/decomposition/pace/"
+
+
+def replay_reach_prices(root: Path) -> str:
+    subprocess.run([sys.executable, PACE + "check_pace.py"], cwd=root, check=True)
+    room_cases(root, "tests/test_sink.py::test_reach_prices",
+               "tests/test_book_ledger.py::test_every_cited_gallina_name_is_declared[T14]")
+    return "L-T14"
+
+
+def replay_clean_prices(root: Path) -> str:
+    examples = subprocess.run([sys.executable, "monograph/checks/ch22_toll.py"],
+                              cwd=root, text=True, stdout=subprocess.PIPE, check=True)
+    if examples.stdout.splitlines() != ["failures: 0"]:
+        raise ValueError("The independent strip replay failed")
+    room_cases(root, "tests/test_sink.py::test_clean_prices",
+               "tests/test_book_ledger.py::test_every_cited_gallina_name_is_declared[T18]")
+    return "L-T18"
+
+
+def replay_strip_pace(root: Path) -> str:
+    room_cases(root, "tests/test_sink.py::test_deadline_changes")
+    return "SET-C"
+
+
+def replay_input_cost(root: Path) -> str:
+    room_cases(root, "tests/test_sink.py::test_input_location")
+    return "SET-D"
+
+
+def replay_three_offers(root: Path) -> str:
+    run = subprocess.run([sys.executable, "research/uncomputation/decomposition/verify_E_proof.py"],
+                         cwd=root, check=True, text=True, stdout=subprocess.PIPE)
+    if run.stdout.splitlines() != [
+        "0. pile facts, S <= 12: failures 0",
+        "1. tag form of Phi, S <= 8, M <= 4: 3845 cases, failures 0",
+        "2. P1: 719180 cases, failures 0; P2: 102740 cases, failures 0; D': 4095 cases, failures 0",
+        "3. cut bound against strip_search, S <= 5: 756 cases, failures 0",
+        "all ok",
+    ]:
+        raise ValueError("The cut or price comparison changed scope or failed")
+    return "SET-E"
+
+
 # Read all three publication diffs before refreshing these pins.
 WRITTEN = {
-    BOOK: "90496b0267ceaeb2e09a35e55d242a66cf2c4256be9e2f74a5815702b0902201",
-    SPEC: "c1fa438126fd1344504dc9df05f49a2a27bd5aea80b0dfa68ee6ee201d6ec3ef",
-    MAP: "02b4357866022507a3eb3b508fe6829428bc4e3fd53f446b42730eb1e01c9177",
+    BOOK: "536142157fc51a1908349483ba22d23481e0b90e2ca05cebd5d51dcb3aa71a79",
+    SPEC: "0a5b4965778085de191f217624861de43782d8d26a2720d97cadb9c2437c7dce",
+    MAP: "5b675ed61ecdc41e1337d4d073db34f20e28c539d3dc77d3ba9f528200eddcc3",
 }
 
 LEVER_EVIDENCE = {
@@ -664,6 +722,35 @@ HANDOFF_EVIDENCE = {
     "tests/test_handoff_scope.py": "10062fbf63a7512d245da0efd0cc028c24c01960783e3e1b090fe3cf0fda8941",
     "tests/test_book_ledger.py": "491d1d6dc8f10901976ea32e8388111cd4caf35bc604fe46048d2e194b8bf79c",
     "tests/conftest.py": "f6ee292b3b13e5e3edc328a163430e0fc7d6e06bde711b256fb247ae80a55522",
+}
+
+
+SINK_EVIDENCE = {
+    **WRITTEN,
+    "research/uncomputation/decomposition/graphs/Sink.v": "a0b4f21a823ac7a8addc9fae2affd1b2aecdcfb81ae10cf40140798f38410a69",
+    "research/uncomputation/decomposition/graphs/SinkRules.v": "e415a154f38688d4572bc4335ccbc48b95452a6282c7f65967597f55546b2bcb",
+    "research/uncomputation/decomposition/graphs/OutsideInput.v": "51007a4abdc817a7d1031e785b60a0a18e0f557883d3a1a35314de54b5ff7584",
+    "research/uncomputation/decomposition/graphs/check_sink.py": "99b637c5f67460d9576f1b65eb88d77fbac4b7ed450c5fd2602d767d845147ac",
+    "research/uncomputation/decomposition.md": "5230064e95b73e70200c17535bb3d2fca80f389adc71e115f619ade7a718c84c",
+    "monograph/settle_and_return.tex": "2031c38e2ffe1292996333ef3c861f29867341da2b5eebd24882d3caaa767eeb",
+    "tests/test_sink.py": "3f7445541b8507a9bfb3c801fa0709973fb0e653d677ac9e59c69a295834c603",
+    "tests/conftest.py": "f6ee292b3b13e5e3edc328a163430e0fc7d6e06bde711b256fb247ae80a55522",
+}
+
+
+PACE_EVIDENCE = {
+    **SINK_EVIDENCE,
+    "research/uncomputation/decomposition/pace/ChainPace.v": "8b718b2484787e17a9d9be7c7325fe440120b714dad48968c57f328b8f5c44e8",
+    "research/uncomputation/decomposition/pace/Deadline.v": "90384e0efb2c543fb8b2e8a60a745f1bf8b06a4c08ba6dc2a35d58d9d4ed1b65",
+    "research/uncomputation/decomposition/pace/Inside.v": "b3aff5f69194e194b518f97a167ad9e7dcea80f465127fc8569b88025b0363b6",
+    "research/uncomputation/decomposition/pace/check_pace.py": "1ea7ab427bfb90c6f20aabd90a85e5b2bce75cc79991c2ab0f570d61d860860e",
+    "research/uncomputation/decomposition/ch22_settle.v": "9a107199978e3622d99d2c0eac0e2d2244e7ca6569246befe75f6e74952c114f",
+    "monograph/checks/ch22_toll.v": "a101225ce05e3a58e2158dbb04dc356d5a072aae707a9d14a80404923cb8eaa3",
+    "monograph/checks/ch22_toll.py": "f96685ab77e772ddda06990bc44acfe09ba8a845bb06dd55e3a3f1206dd17796",
+    "tests/test_book_ledger.py": "491d1d6dc8f10901976ea32e8388111cd4caf35bc604fe46048d2e194b8bf79c",
+    "research/uncomputation/decomposition/verify_E_proof.py": "94587077bad67a3828d78da726f9a240ee22d01e2d2b776cef4c4dfa35c5c2be",
+    "research/uncomputation/decomposition/strip_search.cpp": "b17b34395bbf483840c8d4ec03f87d95d24df95a0f65de0ce9ec2bbb26c3298b",
+    "research/uncomputation/algebraic/chains/strip.py": "6424d4e9f85fc584d84b9c9b5d27ed7857a3a1def97bb079116e7918013704b5",
 }
 
 
@@ -979,7 +1066,7 @@ REVIEWS = {
         requires=(BARE_TOLL,),
     ),
     "L-63f": Review(
-        "396d9aaf3a215d07bccb84370c4e148247b2dcd7ab6261795339383d9fd84686",
+        "00590d6515eaaac7aefb7b89ce014b119f0641907cccfd079a2e0c5885df903d",
         HANDOFF_EVIDENCE,
         partial(replay_handoff, key="L-63f"),
         requires=(BARE_TOLL,),
@@ -989,6 +1076,48 @@ REVIEWS = {
         HANDOFF_EVIDENCE,
         partial(replay_handoff, key="CHECKS"),
         requires=(BARE_TOLL, "L-31", "L-32", "L-54", "L-55", "L-56", "L-57", "L-58", "L-63e", "L-63f"),
+    ),
+    "SET-A": Review(
+        "3e2b413bcdbb879fcd70643cae07bc7984b979c72b8587c1d855ecd84c846b01",
+        SINK_EVIDENCE,
+        replay_sink,
+        requires=("REPLAY",),
+    ),
+    "SET-B": Review(
+        "cf3bf921620ec5c85a7711f9e15c53cf354129b891a71177f936e09304378d34",
+        SINK_EVIDENCE,
+        replay_return_cost,
+        requires=("SET-A",),
+    ),
+    "L-T14": Review(
+        "9a40ba0a812457bce4766ec2f0807d10d52ac091b1a8941c0da57cdf328b42e3",
+        PACE_EVIDENCE,
+        replay_reach_prices,
+        requires=("REPLAY",),
+    ),
+    "L-T18": Review(
+        "02276b5fb493b93d83c5f593a5b6973b07dbb21114e26d37acaa471f1ca0d980",
+        PACE_EVIDENCE,
+        replay_clean_prices,
+        requires=("L-T14",),
+    ),
+    "SET-C": Review(
+        "10622f829599616258245e5dd63b5696707dfb56e9febeb8d843e216a3949698",
+        PACE_EVIDENCE,
+        replay_strip_pace,
+        requires=("L-T14", "L-T18", "SET-B"),
+    ),
+    "SET-D": Review(
+        "a7f6c846a7aa791d5deffea05eea84c63699d2ee0dffe2cf01e3a44b6060f6b3",
+        PACE_EVIDENCE,
+        replay_input_cost,
+        requires=("SET-A", "SET-C"),
+    ),
+    "SET-E": Review(
+        "1c459eaefa4ef613daaa7fd7dee066590fc0917ca103cb73bbfbabba237ed253",
+        PACE_EVIDENCE,
+        replay_three_offers,
+        requires=("SET-A", "SET-B", "L-T14", "L-T18", "REPLAY"),
     ),
 }
 

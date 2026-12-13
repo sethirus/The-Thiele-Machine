@@ -10,7 +10,7 @@ Each claim carries a status. **Proved** means a written proof here, **Coq** mean
 
 ## Summary
 
-1. **The split is exact** (proved; Coq for the strip). Settle one answer and clear every scratch penny. The least bill is exactly 1 + W(S, T). The 1 is the toll of the kept answer. W is the least number of marks of a penny play that goes out to the answer and back to an empty board. The two terms don't interact: the toll is one whatever S and T are, and W doesn't depend on how the answer is recorded, apart from one tick.
+1. **The split is exact** (proved; Coq for both forms). Settle one answer and clear every scratch penny. The least bill is exactly 1 + W(S, T). The 1 is the toll of the kept answer. W is the least number of marks of a penny play that goes out to the answer and back to an empty board. The two terms don't interact: the toll is one whatever S and T are, and W doesn't depend on how the answer is recorded, apart from one tick.
 2. **W is not the book's clean cost.** In Part III's clean finish the answer stays on the strip and takes up a slot. A settled answer lives in the record, outside the room. W therefore follows the reach law, plus one mark for the way back. On the strip, with unlimited time, W = 0 when n ≤ 2^S − 1. Otherwise W = R + 1, where R = ⌈(n − 2^S + 1)/2^(S−2)⌉ is the book's reach price (proved; Coq). The farthest square settled with M marks is 2^S − 1 when M ≤ 1 and 2^S − 1 + (M − 1)·2^(S−2) when M ≥ 1. The first mark buys nothing.
 3. **So the naive split, toll + clean cost, is false.** It overestimates the cheapest settle-and-clear by up to two marks at unlimited time. The toll + reach cost underestimates it by exactly one mark past the free wall. At Turing pace, 2n ticks, W equals the clean cost exactly: ⌈(n − S)/(S − 1)⌉ marks (proved). In between, the gap varies with T and need not be monotone. One formula built from the book's two price lists gives W at every time (proved, from the book's price laws T14 and T18; it matches every searched case, S ≤ 7). The least settle time with M marks is the best of three plays: Bennett's out and back; the clean finish, then the commit; or a clean finish on an anchor square with M − 1 marks, a free climb above it with one penny fewer, the commit, the climb backward and one mark for the anchor. Each of the three plays is an upper bound. The lower bound cuts any settle play at the highest square its bottom penny ever reaches, as in Knill's proof of the clean law, and compares the price lists tag by tag.
 4. **On trees** whenever reaching the target costs a positive finite number R of marks, the return-mark lower bound W ≥ R + 1 holds on every graph (proved). On complete binary trees it is met at every height from 5 to 43 and at heights 67 and 68 (proved from the book's tree constructions, row T26; computed at heights 5 and 6; replayed move by move at heights 6 to 14; at 36 to 43 a new reach play, with the climb on the right edge found by search and replayed on the tree). After the reach, the way back clears the topmost held side root with one mark and undoes the rest free from the bottom up. Up to height 43 this settles W at every room, because S = h + 2 is the only room where reach needs a mark. At heights 44 to 66 and 69 to 133 only R + 1 ≤ W ≤ R + 2 is known. On any graph, W = 0 at unlimited time exactly when the target can be reached with no mark (proved).
@@ -18,7 +18,7 @@ Each claim carries a status. **Proved** means a written proof here, **Coq** mean
 
 ## 1. The setting
 
-Fix a dependency graph G with a target node t that nothing depends on: the strip 1, …, n with target n, or a complete binary tree with target the root. Nodes with no predecessor read the glued input. The room is S. The machine Θ(G, t, S) has states (B, ρ), where B is the set of held nodes, |B| ≤ S, and ρ is a record, *open* or *kept*. Its instructions are as follows. An instruction that cannot act leaves the state alone, as in the book.
+Fix a finite dependency graph G without self-loops with a target node t that nothing depends on: the strip 1, …, n with target n, or a complete binary tree with target the root. Nodes with no predecessor read the glued input. The room is S. The machine Θ(G, t, S) has states (B, ρ), where B is the set of held nodes, |B| ≤ S, and ρ is a record, *open* or *kept*. Its instructions are as follows. An instruction that cannot act leaves the state alone, as in the book.
 
 - **toggle v**: place v if v is not held, all its predecessors are held and a slot is free; lift v if v is held and all its predecessors are held. This is the book's placement and free lift. It is an involution, so it never merges.
 - **wipe v**: lift a held v. Used with a predecessor missing, it is the book's paid lift, a mark. It sends B ∪ {v} and B to the same board, so it merges.
@@ -44,7 +44,7 @@ Two forgetting costs from Part III are kept for comparison, both on the bare boa
 
 Both forms are checked against exact search below. At a fixed deadline write W for move and W_copy for copy. Thus W_copy(S, T + 1) = W(S, T). With unlimited time the mark minima coincide.
 
-**Theorem A (exact split; proved; Coq for the strip, copy form).** For every graph, target, room and time,
+**Theorem A (exact split; proved; Coq for both forms).** For every graph, target, room and time,
 
   bill(S, T) = 1 + W(S, T),
 
@@ -56,6 +56,10 @@ In Coq (`decomposition/ch22_settle.v`, on the board moves of `monograph/checks/c
 
 So **the toll and the forgetting add, and they don't interact**: the toll term is exactly one, independent of S and T, and W is a function of the graph, S and T alone. Everything below is about W. In particular it is about how W differs from F_clean, which is what "the forgetting cost with the output kept" means in Part III.
 
+The [general proof](decomposition/graphs/Sink.v) splits a board into its target bit and everything else. An ordinary move away from the target remains possible at the same price if the target penny disappears. Only the spare room can increase. Thus even the **first** placement suffices. Omit every later touch of the target. For copy, at least one removal was necessary. The proof charges that tick for the immediate free lift. It permits arbitrary ineffective presses at nonnegative prices on the lower-bound side. The converse construction uses none. This also handles a zero deadline or a zero bill.
+
+[Button rules](decomposition/graphs/SinkRules.v) derive the two properties used in the cost and clock proofs. An addition and its reverse use the same neighbourhood and the same room test on the smaller board. The wiping rule can always remove a penny, so a reachable answer can always be handed over given enough time and marks. The finite tests include cycles off the target, unreachable answers and zero slots. If a vertex were its own prerequisite, lifting it could disable the inverse placement. The no-self-loop convention matters to the price of a toggle.
+
 ## 3. The forgetting term on any graph
 
 Write R₀ for the least ticks to first place t with no marks, and R for the least marks to place t at all (unlimited time).
@@ -64,7 +68,7 @@ Write R₀ for the least ticks to first place t with no marks, and R for the lea
 
 *Proof.* With no marks every move is a toggle, so the free board graph is undirected. A zero-mark run in normal form takes d(∅, B) + 2 + d(B, ∅) ticks, and d(∅, B) ≥ R₀ − 1 because one more placement holds t. Equality comes from a fastest reach, stopped just before t, then played backward. ∎
 
-**B2 (the way back needs a mark; proved; Coq for the strip).** If t can't be reached without marks (R ≥ 1), then W(S, ∞) ≥ R + 1.
+**B2 (the way back needs a mark; proved; Coq for both forms).** If t can't be reached without marks (R ≥ 1), then W(S, ∞) ≥ R + 1.
 
 *Proof.* Take an optimal run in normal form with M₁ marks out and M₂ back. The out part reaches t, so M₁ ≥ R. If M₂ = 0, the way back is all toggles. Played backward it is a free play from the empty board to B, and one more placement holds t with no mark, which contradicts R ≥ 1. So M₂ ≥ 1. ∎
 
@@ -92,7 +96,7 @@ The plays: for M = 0, Bennett's ladder out to the tower, then back. For M ≥ 1,
 
 In Coq, `settle_ceiling`, `settle_attained` and `settle_law` prove the wall for every S ≥ 2 and every bill. `three_pennies` gives 7, 7, 9, 11 for bills 1 to 4.
 
-**C2 (Turing pace; proved).** The fastest possible settle takes 2n ticks (move form), 2n + 1 (copy), and the fastest clean finish takes 2n − 1. At these paces both need exactly
+**C2 (Turing pace; proved).** For S ≥ 2 and n ≥ 1 the fastest possible settle takes 2n ticks (move form), 2n + 1 (copy), and the fastest clean finish takes 2n − 1. At these paces both need exactly
 
   ⌈(n − S)/(S − 1)⌉ marks for n > S, and none for n ≤ S.
 
@@ -111,7 +115,9 @@ Split 1 through n − 1 into consecutive runs of S − 1 squares, shortening the
 - n > 2^S − 1: with x = n − 2^S + 1, F_clean − W = 1 − [x ≡ 1 mod q] for S ≥ 3, and 0 for S = 2.
 - Against reach: W − F_reach = [F_reach ≥ 1] always (C1).
 
-**Across time (computed).** W(T) is the least marks for the settle within T ticks. Its rows, written marks:ticks where the time drops, against the clean finish (`chain_tables.txt` has every case):
+The [second proof](decomposition/pace/ChainPace.v) uses the exact time law E. In a clean list there is one 1 and all subsequent entries cost at least 2. The number costing at most 2 is S + M(S−1). Thus the clean time reaches its floor exactly up to that limit. A free reach can take just one tick per square only through S. In E's anchored play, equality therefore requires both a ≤ S + (M−1)(S−1) and n−a ≤ S−1. Adding gives the same limit. The simple runs argument in C2 works independently of E.
+
+**Across time (computed, with the change at square 12 proved).** W(T) is the least marks for the settle within T ticks. Its rows, written marks:ticks where the time drops, against the clean finish (`chain_tables.txt` has every case):
 
 | S | n | reach | clean | settle, move form (copy is +1 tick) | settle bill ∞ | toll + clean ∞ |
 |---|---|---|---|---|---|---|
@@ -249,7 +255,7 @@ and at Turing pace least merges = 1 + F_clean. Both hold exactly. At every T, F_
 
 Up to now the glued input stays. Suppose instead the job must also wipe the input, as information distance asks when only the output may remain (Bennett, Gács, Li, Vitányi and Zurek, IEEE Trans. Inf. Theory 44, 1998). In the penny game the input can never be rebuilt, so its wipe is always a mark. In the underlying registers it is a real loss of information whenever the computed function isn't one to one. This is the information term.
 
-**D1 (input outside the room: exact; proved).** Then the least bill is 2 + W: toll, information and forgetting add. *Proof.* Move the input's wipe to the very end. Earlier moves are unchanged. Later lifts of the nodes that read the input were paid and become free, and no placement of such a node could follow the wipe anyway. The room is unaffected. ∎
+**D1 (input outside the room).** With one extra tick for erasing the input, the least bill is 2 + W, where W uses the original deadline. *Proof.* Delete the input wipe. It was necessary and only one effective wipe was possible. Keep the input instead. Any later wipe is still legal at its old price even if the new position also allows a free lift. Every later placement is still enabled. The room is unaffected. Conversely, append the input wipe to the original play. This gives the equivalence at every deadline for either form of the sign. ∎
 
 **D2 (input inside the room: the split fails; proved by example).** Let the input occupy one of the S slots, from which it can only be wiped. The natural additive prediction is information + toll + forgetting with the input held throughout, 1 + 1 + W(n, S − 1). With S = 3 and n = 4 this is 1 + 1 + 2 = 4, using C1 with two slots. Yet a run with bill 3 exists:
 
@@ -267,7 +273,7 @@ so the least bill is one more. Equivalently, bill 1 settles nothing and bill B �
 
 Ceiling: take A ≥ 2^S. By Theorem A a bill B play has M₁ marks out and M₂ back with 1 + M₁ + M₂ ≤ B. The way back needs a mark: a free way back, played backward, would reach A + n from the empty board with no mark, and A + n is beyond the free wall 2^S − 1. The wall number from the proof of the book's space-merge law (row T3, `ch22_toll.v`) is unchanged by free moves and rises by at most 2^(S−2) at a merge. A lone penny at A > 2^(S−1) has wall A + 2^(S−1) − 1, so the out part reaches no square beyond A + 2^(S−1) − 1 + M₁·2^(S−2), with M₁ ≤ B − 2. The bound holds even for plays that also use the squares under A.
 
-The plays: from A, the ladder with the other S − 1 pennies reaches A + 2^(S−1) − 1 free. Then come B − 2 of the book's merge rounds, each moving the anchor 2^(S−2) squares for one mark; the first of them wipes the input. Copy the answer, play the ladder backward to the anchor and wipe it. For a smaller n, stop at the first placement of n in the round that reaches it, as in C1. ∎
+The plays: from A, the ladder with the other S − 1 pennies reaches A + 2^(S−1) − 1 free. Then come B − 2 of the book's merge rounds, each moving the anchor 2^(S−2) squares for one mark; the first of them wipes the input. Copy the answer, play the ladder backward to the anchor and wipe it. For every smaller positive n, move the anchor only while n is more than 2^(S−1) − 1 steps away. Each time finish clean 2^(S−2) beyond the current anchor using the S−1 remaining slots and no wipes. Pay one wipe to release the old anchor. When the remainder is within free reach, reach the answer with S−1 pennies, copy, reverse the free trip and wipe the last anchor. Neither a placement of the input nor any use of a square below it is needed. The move form has the same minimum by Lemma 2. The shifted-strip ceiling holds even for the larger class of unrestricted plays in the lower bound. ∎
 
 Against 1 + W(n, S − 1) the advantage grows linearly in n, because each mark then buys 2^(S−2) squares instead of 2^(S−3). Against the glued input, the input in the room costs exactly two more marks beyond 2^S − 1. In `ch22_settle.v` these are `input_ceiling`, `input_attained` and `input_law`. `verify_chain.py` (S ≤ 4, n ≤ 11) and `verify_extended.py` (S ≤ 6, n ≤ 63) confirm the law by exact search.
 
@@ -279,29 +285,31 @@ The toll term doesn't depend on the instruction set. It is one per settled answe
 
 | Claim | Status | Where checked |
 |---|---|---|
-| A. bill = 1 + W, any graph, any S, T | proved; Coq (strip, copy form) | `settle_split`, `settle_glue` |
-| Lemma 2. copy = move marks, +1 tick | proved; computed (strip S ≤ 5; trees h ≤ 3) | `verify_chain.py`, `verify_tree.py` |
-| B1. zero-mark settle time 2R₀ (2R₀ + 1) | proved (Bennett); Coq (strip, move form, from E); computed | `no_mark_settle_time`; both scripts |
-| B2. W(∞) ≥ R + 1 when R ≥ 1, any graph | proved; Coq (strip) | `return_needs_a_mark` |
-| B3. W(T + 1) ≤ F_clean(T), W_copy(T + 2) ≤ F_clean(T) | proved | move comparison in both scripts, copy by Lemma 2 |
+| A. bill = 1 + W, any graph, any S, T | proved in Coq | `exact_pair`, `exact_normal`, `zero_bill` |
+| Lemma 2. copy = move marks, +1 tick | proved in Coq | `copy_offset`, `graph_offset` |
+| B1. zero-mark settle time 2R₀ (2R₀ + 1) | proved in Coq | `free_clock`, `graph_clock` |
+| B2. W(∞) ≥ R + 1 when R ≥ 1, any graph | proved in Coq | `paid_return`, `return_needs_a_mark` |
+| B3. W(T + 1) ≤ F_clean(T), W_copy(T + 2) ≤ F_clean(T) | proved in Coq | `clean_handoff` |
 | C1. strip settle wall, every S ≥ 2, every bill | proved; Coq; computed | `settle_law`; `verify_chain.py` |
-| C2. Turing-pace marks max(0, ⌈(n − S)/(S − 1)⌉) for settle and clean | proved; computed | `verify_chain.py` |
-| C3. gap formulas at T = ∞ | proved (from C1 and T3/T18) | `verify_chain.py` |
+| C2. Turing-pace marks max(0, ⌈(n − S)/(S − 1)⌉) for settle and clean | proved in Coq | `clocks`, `common_threshold`, `rounded` |
+| C3. gap formulas at T = ∞ | proved in Coq | `all_deadlines`, `least_charges`, `gap`, `change_twice` |
 | E. settle time at every T = best of three plays from the price lists | proved; Coq (every S, M and n, move and copy forms, on T14 and T18); lemmas and the cut bound checked; computed (every searched case, S ≤ 7) | `settle_time_law`, `settle_within`, `round_trip_floor`, `round_trip_plays`; `verify_E_proof.py`, `verify_chain.py`, `verify_extended.py` |
-| T0. W(∞) = 0 iff the target is reachable with no mark, any graph | proved | B1, B2 |
+| T0. W(∞) = 0 iff the target is reachable with no mark, any graph | proved in Coq | `free_ever`, `possible` |
 | Trees: W(∞) = R + 1 at heights 5 and 6 (7 and 8 slots) | computed | `tree_runs/`, `verify_tree.py` |
 | T1. Trees: W(∞) = μ(h) + 1 at S = h + 2, heights 6 to 35, 67, 68 | proved (from T26, the clean rooms and the searched height-five clean); move-checked h = 6 to 14 | `tree_return.py` |
 | T1. Trees: the same at heights 36 to 43 | proved (from T26, T3, the clean rooms) with computed strip boards; replayed on the tree with macro side cleans | `strip_return.cpp`, `tree_stack_return.py` |
 | Trees: W(∞) at heights 44 to 66 and 69 to 133 | bounds μ + 1 ≤ W ≤ μ + 2; exact value open | |
-| D1. input outside the room: 2 + W | proved | |
-| D2. input in the room: split fails (S = 3, n = 4) | proved | explicit play + C1 |
-| D3. in-room law 1 + ⌈(n − 2^(S−1) + 1)⁺/2^(S−2)⌉ | proved; Coq; computed (S ≤ 6, n ≤ 63) | `input_law`; `verify_extended.py` |
+| D1. input outside the room: 2 + W | proved in Coq | `OutsideInput.deadline` |
+| D2. input in the room: split fails (S = 3, n = 4) | proved in Coq | `input_example`, nine presses and the lower bound |
+| D3. in-room law 1 + ⌈(n − 2^(S−1) + 1)⁺/2^(S−2)⌉ | proved; Coq; computed (S ≤ 6, n ≤ 63) | `input_law`, `exact_input`, `verify_extended.py` |
 
 The Coq file sits beside the scripts rather than in `monograph/checks/`. It imports `ch22_toll.v` for the strip moves, the space-merge law, the play-cutting lemmas and the two price laws with their recipes, and the book's harness compiles each file in `monograph/checks/` on its own. The book doesn't print these claims, so no proof-map row applies. Its 24 reported theorems print "Closed under the global context".
 
 Fourteen of the 24 are claim E. `three_plays n s M T` says T is one of the three times of formula E, with R₀ and Cl read off the book's price lists (`R0_is_the_free_reach_time` and `Cl_is_the_clean_time` restate T14 and T18 under those names). `round_trip_floor` is the cut: every strip play from the empty board back to it that places n, with at most M marks, takes at least the time of one of the three plays. `round_trip_plays` builds the three plays on the squares 1, …, n. `settle_time_floor` and `settle_time_plays` carry both to settle runs with the record, `settle_within` is E as stated (n is settled with at most M marks within T ticks exactly when one of the three plays takes at most T), and `settle_time_law` says the least settle time is the least of the three. The `_copy` versions give one tick more, and `no_mark_settle_time` is B1 on the strip. All hold for every S, M and n, and the floors also cover runs that use squares above n. The Coq proof follows the cut of Section 4 with two changes. It treats the cut square m = n as well: a closed play can pass through the board {n} alone, which is a clean finish on n, and the second play covers it. And it proves P1, P2 and D′ on the book's recipes (`anchor_paid`, `anchor_free`, `clean_and_one_covers_the_loop`) rather than on price tags, so the pile facts and the tag form of Φ are not needed.
 
 ## Reproduce
+
+From the project root, run `python3 research/uncomputation/decomposition/graphs/check_sink.py` and `python3 -m pytest -q tests/test_sink.py` for the graph proofs and small-board comparisons. Run `python3 research/uncomputation/decomposition/pace/check_pace.py` for the strip proofs, rebuilding T14, T18 and E from source.
 
 From `research/uncomputation/decomposition/`:
 
