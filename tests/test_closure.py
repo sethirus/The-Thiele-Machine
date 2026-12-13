@@ -257,3 +257,12 @@ def test_room_replay_checks_all_real_dependencies():
     for broken in (base + base, base * 3, base + middle + base + "new_axiom : False\n"):
         with pytest.raises(ValueError, match="assumption report|Unexpected dependencies"):
             gate.check_real_assumptions(broken)
+
+
+def test_tape_and_history_reviews_require_their_actual_proofs():
+    items = gate.inventory(gate.ROOT)
+    for key in ("L-117j", "L-117k", gate.GUARDS, gate.HISTORY, gate.EDITIONS):
+        reviews = dict(gate.REVIEWS)
+        del reviews[key]
+        with pytest.raises(ValueError, match="prerequisite"):
+            gate.validate(gate.ROOT, items, reviews)

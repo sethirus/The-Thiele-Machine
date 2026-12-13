@@ -405,10 +405,99 @@ def replay_cut(root: Path, key: str) -> str:
     return key
 
 
+POWER = "X:thiele_machine_math_spec:spec:same-power"
+TRIALS = "X:thiele_machine_math_spec:spec:finite-trial-code"
+
+
+def replay_power(root: Path) -> str:
+    # Also checks all dialogue and projection declarations used by the
+    # dependent reviews on fresh copies of the kernel sources.
+    subprocess.run([sys.executable, "research/frame/check_tapes.py"], cwd=root, check=True)
+    return POWER
+
+
+def replay_trials(root: Path) -> str:
+    room_cases(root, "tests/test_tape_views.py::test_equal_displays_and_total_can_hide_intermediate_charges",
+               "tests/test_tape_views.py::test_full_code_and_replay_agree_while_the_display_fails")
+    return TRIALS
+
+
+def replay_clerk(root: Path) -> str:
+    room_cases(root, "tests/test_tape_views.py::test_full_code_and_replay_agree_while_the_display_fails",
+               "tests/test_book_ledger.py::test_every_cited_gallina_name_is_declared[117j]")
+    return "L-117j"
+
+
+def replay_automatic(root: Path) -> str:
+    room_cases(root, "tests/test_tape_views.py::test_first_stop_does_not_require_pressing_an_empty_table",
+               "tests/test_tape_views.py::test_hidden_check_survives_a_full_tape_trace",
+               "tests/test_book_ledger.py::test_every_cited_gallina_name_is_declared[117k]")
+    return "L-117k"
+
+
+def replay_tapes(root: Path) -> str:
+    room_cases(root, "tests/test_tape_views.py", "tests/test_book_ledger.py")
+    return "TAPES"
+
+
+GUARDS = "X:thiele_machine_math_spec:spec:four-doors"
+
+
+def replay_guards(root: Path) -> str:
+    # The original finite implementation uses fixed functions and numbers.
+    # GuardTraces checks the unrestricted trace and value statements too.
+    with tempfile.TemporaryDirectory(prefix="guard-") as tmp:
+        for path, count in [("monograph/checks/ch16_four_doors.v", 3),
+                            ("minimal/Representation.v", 0), ("research/frame/GuardTraces.v", 8)]:
+            src = Path(tmp) / Path(path).name
+            src.write_bytes((root / path).read_bytes())
+            out = subprocess.run(["coqc", "-q", src.name], cwd=tmp, check=True,
+                                 text=True, stdout=subprocess.PIPE).stdout
+            if out.splitlines() != ["Closed under the global context"] * count:
+                raise ValueError(f"{path} has unexpected assumptions or missing results")
+        subprocess.run(["coqchk", "-silent", "GuardTraces"], cwd=tmp, check=True)
+    experiment = subprocess.run([sys.executable, "monograph/checks/ch16_reading_the_box.py"],
+                                cwd=root, check=True, stdout=subprocess.PIPE, text=True)
+    if experiment.stdout.splitlines()[-1:] != ["failures: 0 []"]:
+        raise ValueError("Four Doors examples disagree with the guard results")
+    return GUARDS
+
+
+def replay_guard_case(root: Path, key: str, test: str) -> str:
+    nodes = ["tests/test_guard_traces.py::test_" + test]
+    if key.startswith("L-"):
+        nodes.append("tests/test_book_ledger.py::test_every_cited_gallina_name_is_declared[" + key[2:] + "]")
+    room_cases(root, *nodes)
+    return key
+
+
+HISTORY = "X:thiele_machine_math_spec:spec:raised-tells"
+EDITIONS = "X:thiele_machine_math_spec:spec:editions"
+
+
+def replay_history(root: Path) -> str:
+    subprocess.run([sys.executable, "research/frame/check_history.py"], cwd=root, check=True)
+    return HISTORY
+
+
+def replay_editions(root: Path) -> str:
+    experiment = subprocess.run([sys.executable, "monograph/checks/ch08_established.py"],
+                                cwd=root, check=True, text=True, stdout=subprocess.PIPE)
+    if experiment.stdout.splitlines()[-1:] != ["failures: 0"]:
+        raise ValueError("The independent history counts failed")
+    return EDITIONS
+
+
+def replay_history_claim(root: Path, key: str) -> str:
+    room_cases(root, "tests/test_book_ledger.py::test_every_cited_gallina_name_is_declared[" + key[2:] + "]",
+               "tests/test_history_scope.py::test_" + ("check_time" if key == "L-31" else "finish_count"))
+    return key
+
+
 # Read all three publication diffs before refreshing these pins.
 WRITTEN = {
-    BOOK: "bc9b23bb79c0a3d9d6bd9cc92e11a24277667f2f919c314bada93d397a16f110",
-    SPEC: "d8e1f6905a6f5deb185cd01728428fccfddbc38e187f42ceadd85421376dc4d5",
+    BOOK: "90496b0267ceaeb2e09a35e55d242a66cf2c4256be9e2f74a5815702b0902201",
+    SPEC: "c1fa438126fd1344504dc9df05f49a2a27bd5aea80b0dfa68ee6ee201d6ec3ef",
     MAP: "02b4357866022507a3eb3b508fe6829428bc4e3fd53f446b42730eb1e01c9177",
 }
 
@@ -475,6 +564,62 @@ CUT_EVIDENCE = {
     "monograph/checks/ch00_two_sides.v": "860d48299ee0ce9e8e10eb5548a83de32a3e2abdf6d56b3fb7b43292d187577a",
     "monograph/figs/room-at-closing.tex": "2faef81ff593da9190a631f41cc77e9a010020bad0683ebcfa6c076fe8eefa1b",
     "monograph/figs/two-shut-faces.tex": "2c95f84d8bd1fc4ec1b3ffeb28aaba710585288b078362a5d01d1227f86bb160",
+}
+
+
+TAPE_EVIDENCE = {
+    **READING_EVIDENCE,
+    **CUT_EVIDENCE,
+    **BUTTON_EVIDENCE,
+    "monograph/two_tape_views.tex": "8e178b6993f4fa4ca18a867bd4fb23250364a9b6fc980e9f287124cdd507921f",
+    "monograph/representing_a_run.tex": "c89a7c43d0f6444180c01074120047798114350179c9a6a73420429a15d932fd",
+    "coq/kernel/computability/README.md": "02597c5a88382c04753a65fb7c741e71171049c0c4460831074b04bbe224bf95",
+    "research/frame/TapeViews.v": "ed8f07e5b875bc66a7a4b4fc5a4623bf07c5de58c44bc217bc0ee5c4242cc140",
+    "research/frame/check_tapes.py": "df4383e4a657d4af7c849be4c132e417289c96bbc33658b56d249ca119458f21",
+    "tests/test_tape_views.py": "e973ed295304560f17f805508ad027c424a1cd037fa00f106b0d98d83335d11c",
+    "tests/test_book_ledger.py": "491d1d6dc8f10901976ea32e8388111cd4caf35bc604fe46048d2e194b8bf79c",
+    "tests/conftest.py": "f6ee292b3b13e5e3edc328a163430e0fc7d6e06bde711b256fb247ae80a55522",
+    "coq/kernel/foundation/ProperSubsumption.v": "3a1c2e6e211aefe25553555b0bea24668ad66f5cd6aad6db16057d9c82432205",
+    "coq/kernel/nfi/ShadowLift.v": "0bff364aae4a154beafa7f65cb7d054d768e0951ca7d928b2e9acb7d391b6468",
+    "coq/kernel/nfi/ShadowTuring.v": "47a78387c0dea4c4658d8093ef650d85dcf25366b23c1217395b6e8db8266460",
+    "coq/kernel/nfi/TuringComplete.v": "cdad37362dd41ac1c4928dbb1470a0e35a1e2e87ad0ef0b72d3329d6e9c19f90",
+    "coq/kernel/computability/WLang.v": "c6159d788542b506f5ec8f29b11e4da12123fbce904456c347f5da3c582e5fb1",
+    "coq/kernel/computability/WLib.v": "3b515b3d929151f1ab08055093d64b797b3b7672dd89cf4016ee1c707a12a708",
+    "coq/kernel/computability/WTuring.v": "7b9b2e9bb6a0c405debfa813d318430e6a796c15b77a9e91b4ee91ddff0a2f1d",
+    "coq/kernel/computability/UInterp.v": "21533b8159d5ea4da187d21836ffc7c8f5e2d047df32bee53488e24e9a128ff6",
+    "coq/kernel/computability/Universal.v": "5e88781cb9bb79e59ee3ed000bd52128f7210ca4c10bb6ac15704b86841f3e0a",
+    "coq/kernel/computability/Converse.v": "26665312a549e0f7c66b855151decf6fdf29e31132440bbb6606620a4186238e",
+    "coq/kernel/computability/Dialogue.v": "28a7cc61c43087e49c08edeffc040471d06cc819a735f8279d94800d9c62d57c",
+    "coq/kernel/computability/TableClerk.v": "b9d937ebb9ee3607fbc696b193f51c187c4d8848522fccc0518d04a3272152ee",
+}
+
+
+GUARD_EVIDENCE = {
+    **WRITTEN,
+    "minimal/Representation.v": "cc9451b18e515123795984b3e0c75d9b0a29857979150952e3081261246260ce",
+    "monograph/checks/ch16_four_doors.v": "67095721979171e71046a2570ae7c23044a42045e553f8936a615eb5b674a20a",
+    "monograph/checks/ch16_reading_the_box.py": "889b7246bceb1809028d614c757af171a7f1b86b21d07bd1e437500c8b34f10c",
+    "research/frame/GuardTraces.v": "3d72e29d7e41a73790ff8f8c8c015028085eb6c8be1ac11159e043c5cd3eb881",
+    "tests/test_guard_traces.py": "3345fd30311765c73bed25f1421f85ff05471d9b73cb5f361a54c387f9e14c37",
+    "tests/test_book_ledger.py": "491d1d6dc8f10901976ea32e8388111cd4caf35bc604fe46048d2e194b8bf79c",
+    "tests/conftest.py": "f6ee292b3b13e5e3edc328a163430e0fc7d6e06bde711b256fb247ae80a55522",
+}
+
+
+HISTORY_EVIDENCE = {
+    **WRITTEN,
+    "minimal/Representation.v": "cc9451b18e515123795984b3e0c75d9b0a29857979150952e3081261246260ce",
+    "minimal/EditionCapacity.v": "cbce94e9b629881d9a8fa1ab6c9653417c6a1de1c5dde0dbca6a3a862deac88e",
+    "minimal/SliceCore.v": "95cc7bfffdbf22c1f3c141de9cd4092ed72b797fa1879778f870617022a8ca5c",
+    "minimal/CompleteHost.v": "b79e93f1c77e2354a5ae40d9b69eb994b275ec123ff7619744db334fd72941fd",
+    "minimal/SlicedEstablishment.v": "940db3b44678860ceb0547172826080c86993bd91acc554f46079e7a203698ed",
+    "monograph/checks/ch08_check_then_raise.v": "f86c13c8ba04925c26336d1e5292e17a61dacaddab984067fab1fdbaa60976ff",
+    "monograph/checks/ch08_established.py": "9da669eeaaf9e39ee71f0266b462951227f14d6751509f852534f246d14188f0",
+    "research/frame/CheckHistory.v": "3ee0ce2c74813e366c8b666a0c06dd7b8a7b16fc4c8c19bd42f5c05d3b0493d9",
+    "research/frame/check_history.py": "07ec7a11464a8c19244d9cb567ef0d47dd57010bf1476317a50d4cae1f36a52e",
+    "tests/test_history_scope.py": "1f28330a71e4459f18e456b91fb5091ef7d556c024ff7f12afec9340ddf8cd6b",
+    "tests/test_book_ledger.py": "491d1d6dc8f10901976ea32e8388111cd4caf35bc604fe46048d2e194b8bf79c",
+    "tests/conftest.py": "f6ee292b3b13e5e3edc328a163430e0fc7d6e06bde711b256fb247ae80a55522",
 }
 
 
@@ -665,6 +810,118 @@ REVIEWS = {
         CUT_EVIDENCE,
         partial(replay_cut, key="L-117i"),
         requires=(OUTSIDE,),
+    ),
+    POWER: Review(
+        "a26c4b9e58a2c38c74c3196056cbc0b8f3144d1602aafee3648c9a30ebe1e168",
+        TAPE_EVIDENCE,
+        replay_power,
+    ),
+    TRIALS: Review(
+        "fdd9b919b37c26095052fe23b0c56223137caf99c3bf5bceb364d84e53e654bd",
+        TAPE_EVIDENCE,
+        replay_trials,
+        requires=(POWER,),
+    ),
+    "L-117j": Review(
+        "e7414e49bcd9b68d97cb7e5f1aecc98612419a4e3d8a2a960bf7d6c227f445d2",
+        TAPE_EVIDENCE,
+        replay_clerk,
+        requires=(TRIALS,),
+    ),
+    "L-117k": Review(
+        "69e2d24a21ae3185efa23aaffb8b05583f5933172307433f3975a5cd19045c50",
+        TAPE_EVIDENCE,
+        replay_automatic,
+        requires=(POWER,),
+    ),
+    "TAPES": Review(
+        "812dee7ac9bcbff1caa4f8a2cba0d6c76c9baaca0fc2dcd96f9988820eed6d7a",
+        TAPE_EVIDENCE,
+        replay_tapes,
+        requires=("L-110f", "L-110g", "L-110h", "L-117a", "L-117b", "L-117c", "L-117d",
+                  "L-117e", "L-117f", "L-117g", "L-117h", "L-117i", "L-117j", "L-117k"),
+    ),
+    GUARDS: Review(
+        "5f5acb6de8511d8440395da5f540394c8537ee02e608b73f06f9dd228edfcd57",
+        GUARD_EVIDENCE,
+        replay_guards,
+    ),
+    "X:thiele_machine_math_spec:spec:fresh-editions": Review(
+        "799fc4d6d4142520a217e7b0c10252609a641236e619b5ccd226a9f96becafda",
+        GUARD_EVIDENCE,
+        partial(replay_guard_case, key="X:thiele_machine_math_spec:spec:fresh-editions", test="every_start_and_fresh_label"),
+        requires=(GUARDS,),
+    ),
+    "L-54": Review(
+        "ccfa8f817a2737300ac621bdf20da6e7d1b41b774c9fdbbe6f6215af6599a877",
+        GUARD_EVIDENCE,
+        partial(replay_guard_case, key="L-54", test="every_start_and_fresh_label"),
+        requires=("X:thiele_machine_math_spec:spec:fresh-editions",),
+    ),
+    "X:thiele_machine_math_spec:spec:wrap": Review(
+        "d991d5116ed49d9ed6a8871b68deae83a4daf96a7ee965e0c3f7767e797aaa71",
+        GUARD_EVIDENCE,
+        partial(replay_guard_case, key="X:thiele_machine_math_spec:spec:wrap", test="wrap_and_toggle"),
+        requires=(GUARDS,),
+    ),
+    "L-55": Review(
+        "db5147b9f39edf5a6d6a3ec9a7ecfcb604b36505088ca53bdfa6374cc176d2da",
+        GUARD_EVIDENCE,
+        partial(replay_guard_case, key="L-55", test="wrap_and_toggle"),
+        requires=("X:thiele_machine_math_spec:spec:wrap",),
+    ),
+    "L-56": Review(
+        "1eea7900e05bdf7402d7b46cf98af8feef5344e11036f098df35d650d4a3075f",
+        GUARD_EVIDENCE,
+        partial(replay_guard_case, key="L-56", test="rounds_with_arbitrary_hidden_choices"),
+        requires=(GUARDS,),
+    ),
+    "X:thiele_machine_math_spec:spec:value-room": Review(
+        "bfcd55eda919a071646cfe674817a58aa10de80d4cb89ce0280746254874c918",
+        GUARD_EVIDENCE,
+        partial(replay_guard_case, key="X:thiele_machine_math_spec:spec:value-room", test="one_bit_per_passing_value"),
+        requires=(GUARDS,),
+    ),
+    "L-57": Review(
+        "d28476adfff2f4aac5a947b75e754797569ab1688ba1ff1c0ff59e9c1f4d4135",
+        GUARD_EVIDENCE,
+        partial(replay_guard_case, key="L-57", test="one_bit_per_passing_value"),
+        requires=("X:thiele_machine_math_spec:spec:value-room",),
+    ),
+    "X:thiele_machine_math_spec:spec:toggle-merges": Review(
+        "1d8aa02eede4ef6204639053fd1b1edfbfba8562856fd34737405f1f62ba07c5",
+        GUARD_EVIDENCE,
+        partial(replay_guard_case, key="X:thiele_machine_math_spec:spec:toggle-merges", test="wrap_and_toggle"),
+        requires=(GUARDS,),
+    ),
+    "L-58": Review(
+        "f1d7bd9f6ea935d3692f06616b55a33243bc206dd714a07e9758bd9a06d89583",
+        GUARD_EVIDENCE,
+        partial(replay_guard_case, key="L-58", test="wrap_and_toggle"),
+        requires=("X:thiele_machine_math_spec:spec:toggle-merges",),
+    ),
+    HISTORY: Review(
+        "c42d2ea2bc11c1de21a48e86946c883d4ded541a090c11583e7061ffc2b1da32",
+        HISTORY_EVIDENCE,
+        replay_history,
+    ),
+    "L-31": Review(
+        "e9c67b59f224bacd7ba8319b18f2886b971895ca33df53358c42dd84ec2cc991",
+        HISTORY_EVIDENCE,
+        partial(replay_history_claim, key="L-31"),
+        requires=(HISTORY,),
+    ),
+    EDITIONS: Review(
+        "346784060d95ebb3508f169a65b494eed467a2b354bb1a9e5d3d5aaa2574922f",
+        HISTORY_EVIDENCE,
+        replay_editions,
+        requires=(HISTORY,),
+    ),
+    "L-32": Review(
+        "9a98b75eef28ca3b00bf02b531dd7f2f7a2f7acb8e64c0d97862967ce2bf12bd",
+        HISTORY_EVIDENCE,
+        partial(replay_history_claim, key="L-32"),
+        requires=(EDITIONS,),
     ),
 }
 
