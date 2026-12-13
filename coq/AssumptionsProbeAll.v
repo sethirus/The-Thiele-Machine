@@ -16,6 +16,7 @@ Require Audit.RepresentationCapacity.
 Require Audit.TraceFactorization.
 Require Audit.ValuationBoundary.
 Require Kernel.Converse.
+Require Kernel.Dialogue.
 Require Kernel.UInterp.
 Require Kernel.Universal.
 Require Kernel.WLang.
@@ -315,6 +316,47 @@ Print Assumptions Kernel.Converse.fprog_back.
 Print Assumptions Kernel.Converse.FK_pos.
 Print Assumptions Kernel.Converse.effective_thiele_turing.
 Print Assumptions Kernel.Converse.universal_runs_effective.
+(* === Kernel.Dialogue : 40 addressable theorems (unaddressable: 0) === *)
+Print Assumptions Kernel.Dialogue.inits_app_one.
+Print Assumptions Kernel.Dialogue.inits_length.
+Print Assumptions Kernel.Dialogue.nth_inits.
+Print Assumptions Kernel.Dialogue.map_inits.
+Print Assumptions Kernel.Dialogue.map_inits_cons.
+Print Assumptions Kernel.Dialogue.map_inits_snoc.
+Print Assumptions Kernel.Dialogue.exec_agree.
+Print Assumptions Kernel.Dialogue.win_ext.
+Print Assumptions Kernel.Dialogue.wsession_det.
+Print Assumptions Kernel.Dialogue.wsession_agree.
+Print Assumptions Kernel.Dialogue.lift_session.
+Print Assumptions Kernel.Dialogue.back_session.
+Print Assumptions Kernel.Dialogue.wserves_serves.
+Print Assumptions Kernel.Dialogue.wserves_by_invariant.
+Print Assumptions Kernel.Dialogue.report_spec.
+Print Assumptions Kernel.Dialogue.dopen_spec.
+Print Assumptions Kernel.Dialogue.dpress_spec.
+Print Assumptions Kernel.Dialogue.dclerk_regs.
+Print Assumptions Kernel.Dialogue.effective_dialogue_clerk.
+Print Assumptions Kernel.Dialogue.clrs_spec.
+Print Assumptions Kernel.Dialogue.wvars_clrs.
+Print Assumptions Kernel.Dialogue.revp_spec.
+Print Assumptions Kernel.Dialogue.wsession_cons_inv.
+Print Assumptions Kernel.Dialogue.wsession_nil_inv.
+Print Assumptions Kernel.Dialogue.dl_record_spec.
+Print Assumptions Kernel.Dialogue.dl_prog_regs.
+Print Assumptions Kernel.Dialogue.dl_prog_spec.
+Print Assumptions Kernel.Dialogue.JM_gt.
+Print Assumptions Kernel.Dialogue.wvars_D.
+Print Assumptions Kernel.Dialogue.lastp_spec.
+Print Assumptions Kernel.Dialogue.jclerk_regs.
+Print Assumptions Kernel.Dialogue.jcall_spec.
+Print Assumptions Kernel.Dialogue.jopen_spec.
+Print Assumptions Kernel.Dialogue.jpress_spec.
+Print Assumptions Kernel.Dialogue.dialogue_program_gives_clerk.
+Print Assumptions Kernel.Dialogue.clerk_gives_dialogue_program.
+Print Assumptions Kernel.Dialogue.tape_clerk_iff_dialogue_program.
+Print Assumptions Kernel.Dialogue.eff_prog_spec.
+Print Assumptions Kernel.Dialogue.effective_dialogue_run.
+Print Assumptions Kernel.Dialogue.effective_dialogue_each_press.
 (* === Kernel.UInterp : 20 addressable theorems (unaddressable: 0) === *)
 Print Assumptions Kernel.UInterp.lcode_zero.
 Print Assumptions Kernel.UInterp.clr_spec'.

@@ -170,6 +170,7 @@ WAIVED_FILES = [
     "monograph/checks/ch14_one_change.v",
     "monograph/checks/ch14_reset_wire.v",
     "monograph/checks/ch15_halving_and_piles.v",
+    "monograph/checks/ch16_drawer_halting.v",
     "monograph/checks/ch16_four_doors.v",
     "monograph/checks/ch16_reusable_drawer.v",
     "monograph/checks/ch16_the_next_level.v",

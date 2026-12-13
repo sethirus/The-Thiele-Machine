@@ -2,8 +2,8 @@
   "schema": "vacuity_audit.v2",
   "summary": {
     "error": 0,
-    "ok": 2148,
-    "total": 2148,
+    "ok": 2188,
+    "total": 2188,
     "vacuous_hyp": 0,
     "vacuous_true": 0
   },
@@ -21486,6 +21486,406 @@
       "probe_a": null,
       "probe_b": null,
       "statement": "ax_thiele X starts -> ax_thiele ax_surcharge starts /\\ (forall tr s, ax_run (X := ax_surcharge) tr s = ax_run (X := X) tr s) /\\ (forall tr s, ax_rec A P ax_surcharge (ax_run (X := ax_surcharge) tr s) = ax_rec A P X (ax_run (X := X) tr s)) /\\ (forall tr, ax_total (X := ax_surcharge) tr = ax_total (X := X) tr + length tr)",
+      "status": "ok"
+    },
+    {
+      "file": "coq/kernel/computability/Dialogue.v",
+      "kind": "Lemma",
+      "line": 58,
+      "name": "inits_app_one",
+      "probe_a": null,
+      "probe_b": null,
+      "statement": "forall (B : Type) (l : list B) b, inits (l ++ [b]) = inits l ++ [l ++ [b]]",
+      "status": "ok"
+    },
+    {
+      "file": "coq/kernel/computability/Dialogue.v",
+      "kind": "Lemma",
+      "line": 64,
+      "name": "inits_length",
+      "probe_a": null,
+      "probe_b": null,
+      "statement": "forall (B : Type) (l : list B), length (inits l) = S (length l)",
+      "status": "ok"
+    },
+    {
+      "file": "coq/kernel/computability/Dialogue.v",
+      "kind": "Lemma",
+      "line": 67,
+      "name": "nth_inits",
+      "probe_a": null,
+      "probe_b": null,
+      "statement": "forall (B : Type) (l : list B) k, k <= length l -> nth k (inits l) [] = firstn k l",
+      "status": "ok"
+    },
+    {
+      "file": "coq/kernel/computability/Dialogue.v",
+      "kind": "Lemma",
+      "line": 76,
+      "name": "map_inits",
+      "probe_a": null,
+      "probe_b": null,
+      "statement": "forall (B : Type) (f : list B -> nat) l, map f (inits l) = f [] :: map f (tl (inits l))",
+      "status": "ok"
+    },
+    {
+      "file": "coq/kernel/computability/Dialogue.v",
+      "kind": "Lemma",
+      "line": 80,
+      "name": "map_inits_cons",
+      "probe_a": null,
+      "probe_b": null,
+      "statement": "forall (B : Type) (f : list B -> nat) b l, map f (map (cons b) (inits l)) = f [b] :: map (fun q => f (b :: q)) (tl (inits l))",
+      "status": "ok"
+    },
+    {
+      "file": "coq/kernel/computability/Dialogue.v",
+      "kind": "Lemma",
+      "line": 84,
+      "name": "map_inits_snoc",
+      "probe_a": null,
+      "probe_b": null,
+      "statement": "forall (B : Type) (f : list B -> nat) l, exists L, map f (inits l) = L ++ [f l]",
+      "status": "ok"
+    },
+    {
+      "file": "coq/kernel/computability/Dialogue.v",
+      "kind": "Lemma",
+      "line": 93,
+      "name": "exec_agree",
+      "probe_a": null,
+      "probe_b": null,
+      "statement": "forall P v v', exec P v v' -> forall K, wvars K P -> forall u, (forall z, z < K -> u z = v z) -> exists u', exec P u u' /\\ (forall z, z < K -> u' z = v' z) /\\ (forall z, K <= z -> u' z = u z)",
+      "status": "ok"
+    },
+    {
+      "file": "coq/kernel/computability/Dialogue.v",
+      "kind": "Lemma",
+      "line": 131,
+      "name": "win_ext",
+      "probe_a": null,
+      "probe_b": null,
+      "statement": "forall K u v, (forall z, z < K -> u z = v z) -> win K u = win K v",
+      "status": "ok"
+    },
+    {
+      "file": "coq/kernel/computability/Dialogue.v",
+      "kind": "Lemma",
+      "line": 169,
+      "name": "wsession_det",
+      "probe_a": null,
+      "probe_b": null,
+      "statement": "forall Pp v bs a1, wsession Pp v bs a1 -> forall a2, wsession Pp v bs a2 -> a1 = a2",
+      "status": "ok"
+    },
+    {
+      "file": "coq/kernel/computability/Dialogue.v",
+      "kind": "Lemma",
+      "line": 179,
+      "name": "wsession_agree",
+      "probe_a": null,
+      "probe_b": null,
+      "statement": "forall Pp K, 0 < K -> wvars K Pp -> forall v bs ans, wsession Pp v bs ans -> forall u, (forall z, z < K -> u z = v z) -> wsession Pp u bs ans",
+      "status": "ok"
+    },
+    {
+      "file": "coq/kernel/computability/Dialogue.v",
+      "kind": "Lemma",
+      "line": 202,
+      "name": "lift_session",
+      "probe_a": null,
+      "probe_b": null,
+      "statement": "forall v bs ans, wsession Pp v bs ans -> forall t, (forall z, z < K -> tread z t = v z) -> session (wclerk Po Pp K) t bs ans",
+      "status": "ok"
+    },
+    {
+      "file": "coq/kernel/computability/Dialogue.v",
+      "kind": "Lemma",
+      "line": 216,
+      "name": "back_session",
+      "probe_a": null,
+      "probe_b": null,
+      "statement": "forall t bs ans, session (wclerk Po Pp K) t bs ans -> forall v, (forall z, z < K -> tread z t = v z) -> wsession Pp v bs ans",
+      "status": "ok"
+    },
+    {
+      "file": "coq/kernel/computability/Dialogue.v",
+      "kind": "Theorem",
+      "line": 262,
+      "name": "wserves_serves",
+      "probe_a": null,
+      "probe_b": null,
+      "statement": "forall Po Pp K, 0 < K -> wvars K Po -> wvars K Pp -> (wserves Po Pp <-> serves (wclerk Po Pp K))",
+      "status": "ok"
+    },
+    {
+      "file": "coq/kernel/computability/Dialogue.v",
+      "kind": "Lemma",
+      "line": 286,
+      "name": "wserves_by_invariant",
+      "probe_a": null,
+      "probe_b": null,
+      "statement": "forall Po Pp (Inv : I -> list B -> store -> Prop), (forall x, runs Po (ostore (cIn x)) (fun v => Inv x [] v /\\ v 0 = answer x [])) -> (forall x pre b v, Inv x pre v -> runs Pp (upd v 1 (cB b)) (fun v' => Inv x (pre ++ [b]) v' /\\ v' 0 = answer x (pre ++ [b]))) -> wserves Po Pp",
+      "status": "ok"
+    },
+    {
+      "file": "coq/kernel/computability/Dialogue.v",
+      "kind": "Lemma",
+      "line": 354,
+      "name": "report_spec",
+      "probe_a": null,
+      "probe_b": null,
+      "statement": "forall st c v, v dS = cs A P X E st -> v dC = c -> runs report v (fun v' => v' dS = cs A P X E st /\\ v' dC = c /\\ v' 0 = pr c (ca A P X E (ax_rec A P X st)))",
+      "status": "ok"
+    },
+    {
+      "file": "coq/kernel/computability/Dialogue.v",
+      "kind": "Lemma",
+      "line": 382,
+      "name": "dopen_spec",
+      "probe_a": null,
+      "probe_b": null,
+      "statement": "forall s, runs dopen (ostore (cs A P X E s)) (fun v => dinv s [] v /\\ v 0 = answer_eff s [])",
+      "status": "ok"
+    },
+    {
+      "file": "coq/kernel/computability/Dialogue.v",
+      "kind": "Lemma",
+      "line": 395,
+      "name": "dpress_spec",
+      "probe_a": null,
+      "probe_b": null,
+      "statement": "forall s pre i v, dinv s pre v -> runs dpress (upd v 1 (ci A P X E i)) (fun v' => dinv s (pre ++ [i]) v' /\\ v' 0 = answer_eff s (pre ++ [i]))",
+      "status": "ok"
+    },
+    {
+      "file": "coq/kernel/computability/Dialogue.v",
+      "kind": "Lemma",
+      "line": 433,
+      "name": "dclerk_regs",
+      "probe_a": null,
+      "probe_b": null,
+      "statement": "wvars DK dopen /\\ wvars DK dpress",
+      "status": "ok"
+    },
+    {
+      "file": "coq/kernel/computability/Dialogue.v",
+      "kind": "Theorem",
+      "line": 460,
+      "name": "effective_dialogue_clerk",
+      "probe_a": null,
+      "probe_b": null,
+      "statement": "serves (ax_state A P X) (ax_instr A P X) (cs A P X E) (ci A P X E) answer_eff (wclerk dopen dpress DK)",
+      "status": "ok"
+    },
+    {
+      "file": "coq/kernel/computability/Dialogue.v",
+      "kind": "Lemma",
+      "line": 481,
+      "name": "clrs_spec",
+      "probe_a": null,
+      "probe_b": null,
+      "statement": "forall l v, runs (clrs l) v (fun v' => (forall z, In z l -> v' z = 0) /\\ (forall z, ~ In z l -> v' z = v z))",
+      "status": "ok"
+    },
+    {
+      "file": "coq/kernel/computability/Dialogue.v",
+      "kind": "Lemma",
+      "line": 495,
+      "name": "wvars_clrs",
+      "probe_a": null,
+      "probe_b": null,
+      "statement": "forall M l, (forall r, In r l -> r < M) -> wvars M (clrs l)",
+      "status": "ok"
+    },
+    {
+      "file": "coq/kernel/computability/Dialogue.v",
+      "kind": "Lemma",
+      "line": 505,
+      "name": "revp_spec",
+      "probe_a": null,
+      "probe_b": null,
+      "statement": "forall src dst h z s t v a b, NoDup [src; dst; h; z; s; t] -> v src = lcode a -> v dst = lcode b -> runs (revp src dst h z s t) v (fun v' => v' dst = lcode (rev a ++ b) /\\ forall u, ~ In u [src; dst; h; z; s; t] -> v' u = v u)",
+      "status": "ok"
+    },
+    {
+      "file": "coq/kernel/computability/Dialogue.v",
+      "kind": "Lemma",
+      "line": 535,
+      "name": "wsession_cons_inv",
+      "probe_a": null,
+      "probe_b": null,
+      "statement": "forall Pp v b bs ans, wsession Pp v (b :: bs) ans -> exists v' ans', exec Pp (upd v 1 b) v' /\\ wsession Pp v' bs ans' /\\ ans = v' 0 :: ans'",
+      "status": "ok"
+    },
+    {
+      "file": "coq/kernel/computability/Dialogue.v",
+      "kind": "Lemma",
+      "line": 539,
+      "name": "wsession_nil_inv",
+      "probe_a": null,
+      "probe_b": null,
+      "statement": "forall Pp v ans, wsession Pp v [] ans -> ans = []",
+      "status": "ok"
+    },
+    {
+      "file": "coq/kernel/computability/Dialogue.v",
+      "kind": "Lemma",
+      "line": 577,
+      "name": "dl_record_spec",
+      "probe_a": null,
+      "probe_b": null,
+      "statement": "forall v acc, v fA = lcode acc -> runs dl_record v (fun v' => v' fA = lcode (v 0 :: acc) /\\ forall z, ~ In z [fH; fA; fZ; fS; fT] -> v' z = v z)",
+      "status": "ok"
+    },
+    {
+      "file": "coq/kernel/computability/Dialogue.v",
+      "kind": "Lemma",
+      "line": 591,
+      "name": "dl_prog_regs",
+      "probe_a": null,
+      "probe_b": null,
+      "statement": "wvars (K + 7) dl_prog",
+      "status": "ok"
+    },
+    {
+      "file": "coq/kernel/computability/Dialogue.v",
+      "kind": "Theorem",
+      "line": 603,
+      "name": "dl_prog_spec",
+      "probe_a": null,
+      "probe_b": null,
+      "statement": "computes_dialogues I B cIn cB answer dl_prog",
+      "status": "ok"
+    },
+    {
+      "file": "coq/kernel/computability/Dialogue.v",
+      "kind": "Lemma",
+      "line": 707,
+      "name": "JM_gt",
+      "probe_a": null,
+      "probe_b": null,
+      "statement": "1 < JM",
+      "status": "ok"
+    },
+    {
+      "file": "coq/kernel/computability/Dialogue.v",
+      "kind": "Lemma",
+      "line": 710,
+      "name": "wvars_D",
+      "probe_a": null,
+      "probe_b": null,
+      "statement": "wvars JM D",
+      "status": "ok"
+    },
+    {
+      "file": "coq/kernel/computability/Dialogue.v",
+      "kind": "Lemma",
+      "line": 717,
+      "name": "lastp_spec",
+      "probe_a": null,
+      "probe_b": null,
+      "statement": "forall v L a, v 0 = lcode (L ++ [a]) -> runs lastp v (fun v' => v' 0 = a /\\ forall z, ~ In z [0; jC; jh; jz] -> v' z = v z)",
+      "status": "ok"
+    },
+    {
+      "file": "coq/kernel/computability/Dialogue.v",
+      "kind": "Lemma",
+      "line": 755,
+      "name": "jclerk_regs",
+      "probe_a": null,
+      "probe_b": null,
+      "statement": "wvars JK jopen /\\ wvars JK jpress",
+      "status": "ok"
+    },
+    {
+      "file": "coq/kernel/computability/Dialogue.v",
+      "kind": "Lemma",
+      "line": 769,
+      "name": "jcall_spec",
+      "probe_a": null,
+      "probe_b": null,
+      "statement": "forall x pre v, jinv x pre v -> runs jcall v (fun v' => jinv x pre v' /\\ v' 0 = answer x pre)",
+      "status": "ok"
+    },
+    {
+      "file": "coq/kernel/computability/Dialogue.v",
+      "kind": "Lemma",
+      "line": 799,
+      "name": "jopen_spec",
+      "probe_a": null,
+      "probe_b": null,
+      "statement": "forall x, runs jopen (ostore (cIn x)) (fun v => jinv x [] v /\\ v 0 = answer x [])",
+      "status": "ok"
+    },
+    {
+      "file": "coq/kernel/computability/Dialogue.v",
+      "kind": "Lemma",
+      "line": 811,
+      "name": "jpress_spec",
+      "probe_a": null,
+      "probe_b": null,
+      "statement": "forall x pre b v, jinv x pre v -> runs jpress (upd v 1 (cB b)) (fun v' => jinv x (pre ++ [b]) v' /\\ v' 0 = answer x (pre ++ [b]))",
+      "status": "ok"
+    },
+    {
+      "file": "coq/kernel/computability/Dialogue.v",
+      "kind": "Theorem",
+      "line": 828,
+      "name": "dialogue_program_gives_clerk",
+      "probe_a": null,
+      "probe_b": null,
+      "statement": "serves I B cIn cB answer (wclerk jopen jpress JK)",
+      "status": "ok"
+    },
+    {
+      "file": "coq/kernel/computability/Dialogue.v",
+      "kind": "Theorem",
+      "line": 843,
+      "name": "clerk_gives_dialogue_program",
+      "probe_a": null,
+      "probe_b": null,
+      "statement": "forall (I B : Type) (cIn : I -> nat) (cB : B -> nat) (answer : I -> list B -> nat) Po Pp K, 1 < K -> wvars K Po -> wvars K Pp -> serves I B cIn cB answer (wclerk Po Pp K) -> computes_dialogues I B cIn cB answer (dl_prog Po Pp K)",
+      "status": "ok"
+    },
+    {
+      "file": "coq/kernel/computability/Dialogue.v",
+      "kind": "Theorem",
+      "line": 855,
+      "name": "tape_clerk_iff_dialogue_program",
+      "probe_a": null,
+      "probe_b": null,
+      "statement": "forall (I B : Type) (cIn : I -> nat) (cB : B -> nat) (answer : I -> list B -> nat), (exists Po Pp K, 1 < K /\\ wvars K Po /\\ wvars K Pp /\\ serves I B cIn cB answer (wclerk Po Pp K)) <-> (exists D, computes_dialogues I B cIn cB answer D)",
+      "status": "ok"
+    },
+    {
+      "file": "coq/kernel/computability/Dialogue.v",
+      "kind": "Lemma",
+      "line": 882,
+      "name": "eff_prog_spec",
+      "probe_a": null,
+      "probe_b": null,
+      "statement": "computes_dialogues (ax_state A P X) (ax_instr A P X) (cs A P X E) (ci A P X E) (answer_eff A P X E) eff_prog",
+      "status": "ok"
+    },
+    {
+      "file": "coq/kernel/computability/Dialogue.v",
+      "kind": "Theorem",
+      "line": 895,
+      "name": "effective_dialogue_run",
+      "probe_a": null,
+      "probe_b": null,
+      "statement": "forall s ms, (exists t, tm_computes (ftm_delta eff_tm) (win (DK A P X E + 7) (sim_init A P X E s ms)) t) /\\ (forall t, tm_computes (ftm_delta eff_tm) (win (DK A P X E + 7) (sim_init A P X E s ms)) t -> tread 0 t = lcode (map (answer_eff A P X E s) (inits ms)))",
+      "status": "ok"
+    },
+    {
+      "file": "coq/kernel/computability/Dialogue.v",
+      "kind": "Theorem",
+      "line": 914,
+      "name": "effective_dialogue_each_press",
+      "probe_a": null,
+      "probe_b": null,
+      "statement": "forall s ms t, tm_computes (ftm_delta eff_tm) (win (DK A P X E + 7) (sim_init A P X E s ms)) t -> forall k, k <= length ms -> nth k (ldec (tread 0 t)) 0 = pr (ax_total (firstn k ms)) (ca A P X E (ax_rec A P X (ax_run (firstn k ms) s)))",
       "status": "ok"
     }
   ]
