@@ -33,6 +33,7 @@ A dash means the goal can't be reached in that room.
 | 5 | 10 | 140 | 295 | 12,042,209 |
 | 5 | 11 | 125 | 261 | 38,765,668 |
 | 5 | 12 | 116 | 241 | 115,526,948 |
+| 5 | 13 | 113 | 225 | 321,589,079 |
 | 6 | 9 | 531 | – | 51,366,736 |
 | 6 | 10 | 402 | 1,001 | 340,107,572 |
 
@@ -44,7 +45,9 @@ Each first row for a height is the least room in which reach is possible. It agr
 
 **Clean takes at least 4N − 1 − 2S moves.** Look at the last time the root is placed. Before it, every other node was placed at least once and at most S − 1 of them are held, which takes at least 2N − 1 − S moves. Read the rest of the play backward and drop the root: it is a play on the two subtrees, in S − 1 slots, that ends holding both children, and it takes at least as many.
 
-Both bounds are met exactly once there is enough room: for height 3 from 6 slots for reach and 7 for clean, for height 4 from 8 and 9. In that range one extra slot saves exactly one move on reach and two on clean. Below it, nodes have to be computed more than once, and the clock rises far above the bound. At height 5 the reach bound is still not met at 12 slots (116 against 114).
+Both bounds are met exactly once there is enough room. Reach first meets its bound at 3, 4, 6, 8 and 13 slots for heights 1 to 5; clean at 3, 5, 7, 9 and 13. In that range one extra slot saves exactly one move on reach and two on clean. Below it, nodes have to be computed more than once, and the clock rises far above the bound: at height 5 with 12 slots reach takes 116 against a bound of 114.
+
+Both bounds are checked in Coq for any tree in which a node needs its children, and for the complete binary tree in particular, in [`monograph/checks/ch22_tree_floors.v`](../../monograph/checks/ch22_tree_floors.v). The same file checks plays that meet them: 10 moves at height 2 with 4 slots, 5 at height 1 with 3, and 17 at height 2 with 5.
 
 ## At the least room
 
@@ -54,7 +57,7 @@ Both bounds are met exactly once there is enough room: for height 3 from 6 slots
 
 R(h, S) = C(h − 1, S) + R(h − 1, S − 1, S − 2) + 1.
 
-That is: get the left child alone, then reach the right child in the remaining room while leaving one slot spare, then place the root. It holds for every height from 2 to 6. At height 6 it predicts the searched value from height-5 numbers alone: 339 + 191 + 1 = 531. With more room it fails, because leftover pennies on the left can then be cleared while the right side works (height 3 at 6 slots takes 24, against 26 for the split).
+That is: get the left child alone, then reach the right child in the remaining room while leaving one slot spare, then place the root. It holds for every height from 2 to 6. At height 6 it predicts the searched value from height-5 numbers alone: 339 + 191 + 1 = 531. If it holds at height 7, whose least reach room is 10, it predicts 1,001 + 532 + 1 = 1,534 moves, since holding the height-6 root among at most 8 pennies in 9 slots takes 532. That case is beyond the search. With more room it fails, because leftover pennies on the left can then be cleared while the right side works (height 3 at 6 slots takes 24, against 26 for the split).
 
 **Clean is not reach followed by its reverse.** Reaching the root and then undoing everything else costs 2(ready + 1) − 1, where ready is the least moves to hold both children of the root in S − 1 slots. That matches the clean clock with spare room, but at tight room the best clean play is shorter: 53 against 55 at height 3 with 6 slots, 155 against 165 at height 4 with 7, and 429 against 479 at height 5 with 8. The best plays clear the subtrees in a different order on the way down than on the way up.
 
