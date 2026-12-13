@@ -4,6 +4,8 @@ The sample and three verdict rules were published before collecting these observ
 
 [Amendment 1](amendment-1.md), published December 11 before any Ethereum or priced observation, limits the first prediction to events about one object and edition and scores the second prediction in three readings: every priced record (2a, unchanged), a majority in normal use (2b) and reliance at all (2c). The verdicts below are unchanged by it. [Amendment 2](amendment-2.md), published before any reliance observation, fixes an on-chain reliance rule for the Ethereum case. [Amendment 3](amendment-3.md), written after the Ethereum result, states a revised second claim and registers a fresh sample for it.
 
+The revised claim of [amendment 3](amendment-3.md) passed on its fresh sample, blocks 23,000,000 to 23,000,015: 13 of the 14 transactions that made a priced record left one that another sender relied on. [Results](results-amendment-3.md)
+
 | Sample | Established event and passing rivals | Priced events passing reliance | Can this reader recover the event? |
 |---|---|---|---|
 | Git, one hosted workflow, one job | The host selected the exact revision. We fetched the native commit bytes and independently recomputed its ID. The sole job was skipped before checkout. This supplies one exact reference and zero enacted job checkouts. Whether every passing rival accompanies establishment remains open. | Empty sample under Git's rules. | The selected SHA and fetched bytes distinguish this object. A branch name alone permits two repositories with the same branch name and different commit contents. This last pair is a construction. |

@@ -11,6 +11,11 @@ the stack of a frame that did not revert. Candidates come from per-block
 storage-access traces; each candidate is decided by a stack-taint tracer.
 
     python research/pointer/collect_ethereum_reliance.py --out research/pointer/observations
+
+Amendment 3's fresh sample uses the same collector with the heights changed:
+
+    python research/pointer/collect_ethereum_reliance.py --first 23000000 --suffix _amendment3 \
+        --out research/pointer/observations
 """
 
 import argparse
@@ -106,9 +111,9 @@ class Endpoint:
         raise RuntimeError(f"{method} failed after {attempts} attempts: {last}")
 
 
-def sample(headers, tracer, kept):
+def sample(headers, tracer, kept, first=FIRST, last_parent=LAST_PARENT):
     records, picks = [], []
-    for n in range(FIRST, LAST_PARENT + 1):
+    for n in range(first, last_parent + 1):
         block, _ = headers.call("eth_getBlockByNumber", [hex(n), True])
         pick = dict(height=n, block_hash=block["hash"], status="no successful contract transaction")
         # The registered endpoint has pruned receipts this old; take them from the trace endpoint,
@@ -178,7 +183,7 @@ def read_log(path):
     return out
 
 
-def scan(records, tracer, blocks_log, decisions_log, workers, resume=False):
+def scan(records, tracer, blocks_log, decisions_log, workers, resume=False, first=FIRST):
     open_ = {r["id"] + "@" + r["transaction"]: r for r in records}
     for r in records:
         r.update(verdict=None, candidates=[])
@@ -193,7 +198,7 @@ def scan(records, tracer, blocks_log, decisions_log, workers, resume=False):
         for d in read_log(decisions_log):
             logged[(d["transaction"], json.dumps(d["watch"], sort_keys=True))] = d["response"]
         print(f"resuming: {len(replay)} block lines and {len(logged)} decisions logged", flush=True)
-    first_live = max(replay) + 1 if replay else FIRST
+    first_live = max(replay) + 1 if replay else first
 
     def fetch(b):
         try:
@@ -208,7 +213,7 @@ def scan(records, tracer, blocks_log, decisions_log, workers, resume=False):
             return b, None, None, str(exc)
 
     def blocks(pool):
-        for b in range(FIRST, first_live):
+        for b in range(first, first_live):
             yield (b, None, None, None) if b in replay else fetch(b)
         ahead = deque()
         for b in range(first_live, end + 1):
@@ -286,12 +291,12 @@ def scan(records, tracer, blocks_log, decisions_log, workers, resume=False):
     return gaps
 
 
-def retry_gaps(out, tracer):
+def retry_gaps(out, tracer, suffix=""):
     """Retry blocks or candidates that failed during the scan, then rescore (amendment 2's repeated attempts)."""
-    path = out / "ethereum_reliance.json.gz"
+    path = out / f"ethereum_reliance{suffix}.json.gz"
     data = json.loads(gzip.decompress(path.read_bytes()))
     records, still = data["records"], []
-    with gzip.open(out / "ethereum_reliance_retries.jsonl.gz", "wt") as kept:
+    with gzip.open(out / f"ethereum_reliance_retries{suffix}.jsonl.gz", "wt") as kept:
         for gap in data["gaps"]:
             b = gap["height"]
             open_ = {r["id"] + "@" + r["transaction"]: r for r in records
@@ -329,10 +334,10 @@ def retry_gaps(out, tracer):
             r["verdict"] = "inconclusive" if r["gaps"] else "fail"
     data["score"] = score(records)
     path.write_bytes(gzip.compress((json.dumps(data, indent=1) + "\n").encode(), mtime=0))
-    summarize(out, data)
+    summarize(out, data, suffix)
 
 
-def summarize(out, data):
+def summarize(out, data, suffix=""):
     """Write the small summary: the score, why each failed record failed, and counts per sampled transaction."""
     why = {}
     for r in data["records"]:
@@ -352,8 +357,13 @@ def summarize(out, data):
         row["passed"] += r["verdict"] == "pass"
     summary = dict(rule="amendment-2.md", score=data["score"], gaps=data["gaps"], failed_records=why,
                    per_transaction=sorted(per.values(), key=lambda x: x["height"]))
-    (out / "ethereum_reliance_summary.json").write_text(json.dumps(summary, indent=1) + "\n")
+    if suffix:
+        # A fresh sample (amendment 3) is also scored per transaction.
+        summary.update(heights=data.get("heights"), transactions=score_transactions(data["records"]))
+    (out / f"ethereum_reliance_summary{suffix}.json").write_text(json.dumps(summary, indent=1) + "\n")
     print(json.dumps(summary["score"]))
+    if suffix:
+        print(json.dumps({k: v for k, v in summary["transactions"].items() if k != "per_transaction"}))
 
 
 def score(records):
@@ -367,39 +377,68 @@ def score(records):
                 c="pass" if k >= 1 else "fail" if f == n else "inconclusive")
 
 
+def score_transactions(records):
+    """Amendment 3: among transactions that made a priced record, one passes when any of its records passes,
+    fails when all fail, and is inconclusive otherwise; the claim passes if 2p > T, fails if 2(p + r) <= T."""
+    per = {}
+    for r in records:
+        per.setdefault((r["height"], r["transaction"]), []).append(r)
+    rows = []
+    for (height, tx), rs in sorted(per.items()):
+        verdicts = [r["verdict"] for r in rs]
+        verdict = ("pass" if "pass" in verdicts else "fail" if all(v == "fail" for v in verdicts)
+                   else "inconclusive")
+        rows.append(dict(height=height, transaction=tx, records=len(rs), passed=verdicts.count("pass"),
+                         failed=verdicts.count("fail"), verdict=verdict,
+                         gaps=sorted({g for r in rs for g in r.get("gaps") or []})))
+    t = len(rows)
+    p = sum(x["verdict"] == "pass" for x in rows)
+    q = sum(x["verdict"] == "fail" for x in rows)
+    r = t - p - q
+    claim = "pass" if 2 * p > t else "fail" if 2 * (p + r) <= t else "inconclusive"
+    return dict(rule="amendment-3.md", T=t, p=p, q=q, r=r, claim=claim,
+                untraced_blocks=sorted({g for x in rows for g in x["gaps"]}), per_transaction=rows)
+
+
 def main():
     ap = argparse.ArgumentParser(description=__doc__.splitlines()[0])
     ap.add_argument("--headers", default="https://ethereum-rpc.publicnode.com")
     ap.add_argument("--traces", default="https://eth.drpc.org")
     ap.add_argument("--workers", type=int, default=4)
     ap.add_argument("--out", type=Path, required=True)
+    ap.add_argument("--first", type=int, default=FIRST,
+                    help="first of the sixteen sampled parents (registered: 22000000; amendment 3: 23000000)")
+    ap.add_argument("--suffix", default="", help="appended to every output file name, e.g. _amendment3")
     ap.add_argument("--sample-only", action="store_true", help="stop after choosing the sample")
     ap.add_argument("--resume", action="store_true", help="continue an interrupted scan from its logs")
     ap.add_argument("--retry-gaps", action="store_true", help="retry the blocks a finished scan could not trace")
     args = ap.parse_args()
     headers, tracer = Endpoint(args.headers), Endpoint(args.traces)
+    first, last_parent, sfx = args.first, args.first + (LAST_PARENT - FIRST), args.suffix
     if args.retry_gaps:
-        retry_gaps(args.out, tracer)
+        retry_gaps(args.out, tracer, sfx)
         return
     if int(headers.call("eth_chainId", [])[0], 16) != 1 or int(tracer.call("eth_chainId", [])[0], 16) != 1:
         raise SystemExit("both endpoints must serve Ethereum mainnet")
     finalized = int(headers.call("eth_getBlockByNumber", ["finalized", False])[0]["number"], 16)
     args.out.mkdir(parents=True, exist_ok=True)
-    with gzip.open(args.out / "ethereum_reliance_samples.jsonl.gz", "wt") as kept:
-        picks, records = sample(headers, tracer, kept)
+    with gzip.open(args.out / f"ethereum_reliance_samples{sfx}.jsonl.gz", "wt") as kept:
+        picks, records = sample(headers, tracer, kept, first, last_parent)
     print(f"sampled {len(records)} records from {sum(p['status'] == 'sampled' for p in picks)} transactions", flush=True)
     if args.sample_only:
         print(json.dumps(picks, indent=1))
         return
-    gaps = scan(records, tracer, args.out / "ethereum_reliance_blocks.jsonl.gz",
-                args.out / "ethereum_reliance_decisions.jsonl.gz", args.workers, args.resume)
+    gaps = scan(records, tracer, args.out / f"ethereum_reliance_blocks{sfx}.jsonl.gz",
+                args.out / f"ethereum_reliance_decisions{sfx}.jsonl.gz", args.workers, args.resume, first)
     result = score(records)
     data = dict(rule="amendment-2.md", headers=args.headers, traces=args.traces,
                 finalized_at_collection=finalized, window=WINDOW, samples=picks, records=records, gaps=gaps,
                 score=result)
-    (args.out / "ethereum_reliance.json.gz").write_bytes(
+    if sfx:
+        data["heights"] = [first, last_parent]
+    (args.out / f"ethereum_reliance{sfx}.json.gz").write_bytes(
         gzip.compress((json.dumps(data, indent=1) + "\n").encode(), mtime=0))
-    summarize(args.out, data)
+    summarize(args.out, data, sfx)
 
 
 if __name__ == "__main__":

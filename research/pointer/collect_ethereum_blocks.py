@@ -4,6 +4,9 @@ Headers come from the registered endpoint and are cross-checked against a second
 endpoint and a consensus-layer (beacon) node. For each of the sixteen registered parents the
 script recomputes the child's base fee from the parent's gas figures (the registered rival)
 and records whether the beacon node reports the block's slot canonical and finalized.
+
+Amendment 3's fresh sample uses the same script with the heights changed:
+    python research/pointer/collect_ethereum_blocks.py --first 23000000 --suffix _amendment3 --out DIR
 """
 
 import argparse
@@ -41,7 +44,11 @@ def main():
     ap.add_argument("--second", default="https://eth.drpc.org")
     ap.add_argument("--beacon", default="https://ethereum-beacon-api.publicnode.com")
     ap.add_argument("--out", type=Path, required=True)
+    ap.add_argument("--first", type=int, default=FIRST,
+                    help="first sampled parent (registered: 22000000; amendment 3: 23000000)")
+    ap.add_argument("--suffix", default="", help="appended to the output file name, e.g. _amendment3")
     args = ap.parse_args()
+    first, last = args.first, args.first + (LAST - FIRST)
     for endpoint in (args.rpc, args.second):
         if int(rpc(endpoint, "eth_chainId", [])[0], 16) != 1:
             raise SystemExit(f"{endpoint} does not serve Ethereum mainnet")
@@ -49,7 +56,7 @@ def main():
     finalized_epoch = int(checkpoint["data"]["finalized"]["epoch"])
 
     blocks = []
-    for n in range(FIRST, LAST + 1):
+    for n in range(first, last + 1):
         block, digest = rpc(args.rpc, "eth_getBlockByNumber", [hex(n), False])
         other, _ = rpc(args.second, "eth_getBlockByNumber", [hex(n), False])
         slot = (int(block["timestamp"], 16) - GENESIS_TIME) // SECONDS_PER_SLOT
@@ -89,7 +96,9 @@ def main():
                                established_without_rival=sum(c["established"] and not c["rival_present"]
                                                              for c in checks)))
     args.out.mkdir(parents=True, exist_ok=True)
-    (args.out / "ethereum_blocks.json").write_text(json.dumps(result, indent=1) + "\n")
+    if args.suffix:
+        result["heights"] = [first, last]
+    (args.out / f"ethereum_blocks{args.suffix}.json").write_text(json.dumps(result, indent=1) + "\n")
     print(json.dumps(result["summary"]))
 
 

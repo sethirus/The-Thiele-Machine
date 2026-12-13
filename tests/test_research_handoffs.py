@@ -119,3 +119,33 @@ def test_recorded_ethereum_score_matches_its_records():
     summary = json.loads((obs / "ethereum_reliance_summary.json").read_text())
     assert score(full["records"]) == full["score"] == summary["score"]
     assert summary["score"]["N"] == sum(row["records"] for row in summary["per_transaction"])
+
+
+def test_ethereum_transaction_scoring_follows_amendment_three():
+    from research.pointer.collect_ethereum_reliance import score_transactions
+
+    def run(*transactions):
+        records = [dict(height=i, transaction=f"t{i}", verdict=v, gaps=[i] if v == "inconclusive" else [])
+                   for i, verdicts in enumerate(transactions) for v in verdicts]
+        s = score_transactions(records)
+        return s["T"], s["p"], s["q"], s["r"], s["claim"]
+
+    assert run(("pass", "fail"), ("fail",)) == (2, 1, 1, 0, "fail")
+    assert run(("pass", "fail"), ("pass",), ("fail", "fail")) == (3, 2, 1, 0, "pass")
+    assert run(("pass",), ("fail", "inconclusive")) == (2, 1, 0, 1, "inconclusive")
+    assert run(("fail", "inconclusive"), ("fail",)) == (2, 0, 1, 1, "fail")
+
+
+def test_recorded_amendment_three_score_matches_its_records():
+    import gzip
+    import json
+    from research.pointer.collect_ethereum_reliance import score, score_transactions
+
+    obs = ROOT / "research/pointer/observations"
+    full = json.loads(gzip.decompress((obs / "ethereum_reliance_amendment3.json.gz").read_bytes()))
+    summary = json.loads((obs / "ethereum_reliance_summary_amendment3.json").read_text())
+    assert full["heights"] == [23_000_000, 23_000_015]
+    assert score(full["records"]) == full["score"] == summary["score"]
+    assert score_transactions(full["records"]) == summary["transactions"]
+    blocks = json.loads((obs / "ethereum_blocks_amendment3.json").read_text())
+    assert blocks["heights"] == [23_000_000, 23_000_016] and len(blocks["checks"]) == 16
