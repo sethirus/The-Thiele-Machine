@@ -20,3 +20,9 @@ The direct proofs and the reduction to (N2) and (GD) use four more checks, built
 * `n2check K a` checks (N2) at height K with a = ρ(K) + 1: `n2check 2 5`, `n2check 3 6`, `n2check 4 7`, `n2check 5 9` (the last takes about a minute).
 * `exceptional H S` gives the least exceptional clean play (the subtree that starts first fills all S slots and empties first after the root is placed): `exceptional 3 6`, `exceptional 4 7`, `exceptional 5 8` print 61, 161 and 467.
 * `exbound K rho` evaluates the lower bound of step 6 for those plays at height K + 1: `exbound 2 4`, `exbound 3 5`, `exbound 4 6` print 55, 161 and 465.
+
+The one- and two-penny forms, the per-board bounds of (N2), and the slot-value comparisons (built the same way from `proofs/`):
+
+* `pairs K S0 S1` checks, on a height-K tree in every room from S0 to S1, that one penny costs C(i, S), two separate pennies cost the better sequential order, a leaf below a penny costs C(i, S) − 1, and two nested pennies cost at least C(i, S) − C(i′, S − 1); it also counts the nested boards where that bound is exact. `pairs 2 4 8` and `pairs 3 5 16` take seconds, `pairs 4 6 32` about six minutes, `pairs 5 8 11` about five.
+* `n2parts K a` prints C, M, U and the defects D at height K, then for every board of one or two pennies checks its gap against the bound proved for its shape and lists the boards whose bound exceeds G = C(K, a) − C(K, a + 1): `n2parts 2 5`, `n2parts 3 6`, `n2parts 4 7` are instant, `n2parts 5 9` takes about a minute.
+* `python3 proofs/slotvalues.py` checks (CM) and (CV) on every exactly known clean clock (heights 0 to 5, using the floors above the searched rooms), prints Δ(h, S), and checks (GD) at heights 2 to 7.

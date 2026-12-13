@@ -113,7 +113,7 @@ C(h, S) ≥ min(F, L_a, L_b, L_ab), where F is the formula's value,
 
 L_a = 2C(h − 1, S − 1) + 1 + min over W of [d_S(W) + d_(S−2)(W)], L_b = C(h − 1, S) + C(h − 1, S − 2) + 1 + 2R(h − 1, S − 1) and L_ab = C(h − 1, S − 1) + C(h − 1, S − 2) + 1 + R(h − 1, S) + R(h − 1, S − 1),
 
-with W over boards holding the root that are reachable in S − 2 slots. L_b and L_ab only arise just after a jump (heights 2, 6, 134, …); elsewhere C(h − 1, S − 2) is infinite. So the formula holds whenever L_a ≥ F, an inequality (N1) weaker than (M′), plus L_b ≥ F and L_ab ≥ F just after a jump. With the searched values these hold at every height from 2 to 6, so the formula is proved there by this route too, including height 6 (1,009, 1,047 and 1,070 against 1,001). At height 7 a further search of the 197,617 boards on a height-6 tree reachable in 9 slots gives M(6, 10, 9, 9) = 1,004, and crude bounds give L_a ≥ 1,011. So
+with W over boards holding the root that are reachable in S − 2 slots. L_b and L_ab only arise just after a jump (heights 2, 6, 134, …); elsewhere C(h − 1, S − 2) is infinite. So the formula holds whenever L_a ≥ F, an inequality (N1) weaker than (M′), plus L_b ≥ F and L_ab ≥ F just after a jump. With the searched values these hold at every height from 2 to 6, so the formula is proved there by this route too, including height 6 (1,041, 1,047 and 1,070 against 1,001; L_a = 2·339 + 1 + M(5, 10, 8, 8) with M(5, 10, 8, 8) = 362). At height 7 a further search of the 197,617 boards on a height-6 tree reachable in 9 slots gives M(6, 10, 9, 9) = 1,004, and crude bounds give L_a ≥ 1,011. So
 
 C(7, 11) = C(6, 11) + 2,006,
 
@@ -138,6 +138,64 @@ Comparing with F, the clean formula holds at height h as soon as
 together with (GD) at k when k is a height where the reach room jumps. This takes the place of (N1), and of L_b, L_ab ≥ F just after a jump.
 
 Where the reach room doesn't jump at k, a = γ(k) and the single pennies below the root are exactly (GD) above. Unlike (M′) and (N1), which range over every board reachable in ρ slots, (N2) is one inequality for each board of at most two pennies, one height down; M₁ is the same number that appears in F. The search confirms it at k = 2, 3, 4 and 5, each time with the first alternative: the largest gaps over boards without the root are 0, 4, 10 and 12 against 2, 8, 40 and 44, and boards holding the root reach the bound exactly, as the root alone must (`proofs/n2check.cpp`). With (GD) at k = 5 this reproves heights 3 to 6, the case just after a jump included, using one-height-down values on at most 56 small boards in place of L_a, L_b and L_ab. The exceptional plays are not close to optimal there: the least exceptional plays take 61, 161 and 467 moves against 53, 155 and 429 (`proofs/exceptional.cpp`), and the bound of step 6 alone gives 55, 161 and 465 (`proofs/exbound.cpp`). The first alternative alone is not a general law: at k = 5 in γ(5) = 8 slots, a room (N2) doesn't use, the board of the root and RRR has gap 92 against 90.
+
+**(N1) is enough, also just after a jump.** Step 6 can bound Y without Z. Y builds its board B at the root placement in S slots. Where the reach room doesn't jump at k, and in the first case of step 3 where it does, Y then clears B while the root and X are held, so in ρ slots. So Y costs at least M₂ = M(k, ρ + 2, ρ, ρ), and an exceptional play costs at least 2C(k, ρ + 1) + 1 + M₂, which is L_a. In the second case of step 3, just after a jump, Y loses C(j, ρ) − C(j, ρ + 1) and X gains C(k, ρ) − C(k, ρ + 1), as before. So the formula at h follows from (N1) at k = h − 1 where the reach room doesn't jump at k, and from (N1) with (GD) at k where it does. L_b and L_ab are not needed. (N1) is one inequality per height:
+
+M(k, ρ + 1, ρ, ρ) − M(k, ρ + 2, ρ, ρ) ≤ C(k, ρ + 1) − C(k, ρ + 2).
+
+At k = 2, 3, 4 and 5 the left side is 20 − 20, 56 − 54, 158 − 154 and 366 − 362, that is 0, 2, 4 and 4, against 2, 8, 40 and 44 on the right (`midtab`).
+
+**Boards of one or two pennies, at every height.** Most of (N2) can be written in clean clocks. Write Δ(h, S) = C(h, S) − C(h, S + 1) for what one more slot saves on a height-h tree, and G(h) = Δ(h, γ(h)). Write U(h, s) = C(h − 1, s) + C(h − 1, s − 1) + 1 + M(h − 1, s − 1, s − 2, s − 2) for the two-switch construction, and D(h, s) = U(h, s) − C(h, s) ≥ 0 for how far it is from optimal. In every room S:
+
+- *One penny.* If x has height i, then d_S({x}) = C(i, S), since moves outside the subtree of x can be deleted.
+- *Two separate pennies.* If x and y, of heights i and i′, lie in disjoint subtrees, then d_S({x, y}) = min(C(i, S) + C(i′, S − 1), C(i′, S) + C(i, S − 1)). Building one and then the other gives this. For the lower bound, look at the last time one of the two subtrees, say y's, is empty. From then on x's subtree holds a penny, so y's later moves are a clean play in S − 1 slots, and x's moves are a clean play in S slots.
+- *A leaf below a penny.* If y is a leaf below x, then d_S({x, y}) = C(i, S) − 1. The last move of a clean play lifts a leaf, because the board before it holds the root and one other penny, and that penny has to be liftable on its own. Every leaf below x is alike under the swaps.
+- *Two nested pennies.* If y lies below x, with heights i′ < i, then
+
+  C(i, S) − C(i′, S − 1) ≤ d_S({x, y}) ≤ C(i, S) − C(i′, S − 1) + D(i, S) + Σ D(h, S − 1),
+
+  with the sum over the heights i′ < h < i of the nodes strictly between x and y. The lower bound comes from clearing y with x held. For the upper bound, run the two-switch play at x with y's side built first, and in its last phase clear that side down to {y} instead of to nothing. Getting from {y} up to each node w on the path costs, at each step, the two-switch play at w started with its child on the path already built: U − C one height down.
+
+The search confirms the first three forms in every room at heights 2, 3 and 4, and in rooms 8 to 11 at height 5. The nested lower bound is exact for most nested boards (`proofs/pairs.cpp`).
+
+Where the clean formula holds at h, D(h, γ(h)) = 0. Comparing the construction one room up with the formula gives an identity, with γ = γ(h):
+
+G(h) = Δ(h − 1, γ) + Δ(h − 1, γ − 1) + μ(h) + D(h, γ + 1), where μ(h) = M(h − 1, γ − 1, γ − 2, γ − 2) − M(h − 1, γ, γ − 1, γ − 1) ≥ 0.
+
+Now take k ≥ 3 where the reach room jumps neither at k nor at k − 1, so a = γ(k) and a − 1 = γ(k − 1), and assume the clean formula at k and k − 1. The identity at k gives
+
+(★) G(k) ≥ Δ(k − 1, a) + G(k − 1) + μ(k).
+
+With no search, the first alternative of (N2) then holds for the following boards:
+
+- the root alone, and the root with a leaf: the gap is exactly G(k);
+- one child of the root: the gap is Δ(k − 1, a) ≤ G(k), by (★);
+- both children: the gap is Δ(k − 1, a) + G(k − 1) ≤ G(k);
+- the root with a child or a grandchild: D(k, a) = 0 and D(k − 1, a − 1) = 0, so the gap is at most G(k) − Δ(i′, a − 1);
+- a child of the root with its own child, or with its grandchild when the reach room doesn't jump at k − 2 either and the formula holds there: by the identity at k − 1 and k − 2, D(k − 1, a) + D(k − 2, a − 1) ≤ G(k − 1) − Δ(k − 2, γ(k − 1)), so the gap is at most Δ(k − 1, a) + G(k − 1) ≤ G(k);
+- any penny with a leaf below it: the same gap as the penny alone.
+
+Comparing slot values across heights settles more boards:
+
+- One penny of height i < k − 1 has gap Δ(i, a), so (N2) on it is (GD) at k for j = i. At k = 2 to 5 the second alternative never applies to a single penny below the root.
+- Two separate pennies of heights i, i′ ≤ k − 1 have gap at most max(Δ(i, a), Δ(i′, a)) + min(Δ(i, a − 1), Δ(i′, a − 1)), from the exact form in rooms a and a + 1. That is at most Δ(k − 1, a) + G(k − 1) ≤ G(k) as soon as Δ(i, s) ≤ Δ(k − 1, s) for s = a − 1 and a.
+- Take a penny of height i ≤ k − 1 with its own child, where the reach room jumps at none of the heights i to k and the formula holds at all of them. U only falls as the room grows, and the identity at i gives U(i, γ(i) + 1) ≤ C(i, γ(i)). So D(i, a) ≤ C(i, γ(i)) − C(i, a), and the gap is at most C(i, γ(i)) − C(i, a + 1). (★) at every height from i + 1 to k gives G(k) ≥ G(i) + Σ Δ(m − 1, γ(m)). That is at least C(i, γ(i)) − C(i, a + 1) once Δ(m − 1, γ(m)) ≥ Δ(i, γ(m)) for each m, since γ(m) then runs through γ(i) + 1, …, a.
+
+What is left of (N2) at such k: those comparisons of slot values across heights, the root with a penny three or more levels down that isn't a leaf, and nested pairs whose lower penny is two or more levels below its upper one, below the children (three or more below a child). For these last boards the excesses D two or more rooms above least room don't cancel. `proofs/n2parts.cpp` checks every bound above at k = 2 to 5. The only boards whose bound exceeds G are the root with RRR at k = 4 (bound 42, gap 38, against 40), and at k = 5, a jump height where D(5, 9) = 4, the root with RR, with RRR and with RRRR.
+
+**Slot values across heights and rooms.** Two statements about clean clocks alone would settle the one-penny and separate boards and (GD):
+
+(CM) Δ(i, S) ≤ Δ(i′, S) for i < i′, wherever both clocks are finite: a slot is worth at least as much on a taller tree.
+
+(CV) Δ(h, S + 1) ≤ Δ(h, S) for S ≥ γ(h): a slot is worth less the more slots there are.
+
+Both hold on every exactly known value, heights 0 to 5 in every room (`proofs/slotvalues.py`). (CM) is (GD) at every height at once. Neither is proved. Both compare clocks above the least room, where no formula is known and the only general lower bounds are the floors 2N − S and 4N − 1 − 2S.
+
+**(GD) at heights 2 to 7, and a chain to 133.** (GD) holds at heights 2 to 5 from the table. At 6 the right side is 1,001 − C(6, 11) ≥ 214, against at most Δ(5, 10) = 34 on the left. At 7, (★) and the formula at 7 give G(7) ≥ Δ(6, 11) + G(6) ≥ 214. The first term covers j = 6, and the second covers j ≤ 5, where the left side is at most Δ(5, 11) = 20. In general, if the reach room doesn't jump at k − 1 and the formula holds at k, then (GD) at k − 1 and (CV) give (GD) at k. For j ≤ k − 2,
+
+Δ(j, γ(k)) ≤ Δ(j, γ(k) − 1) ≤ G(k − 1) ≤ G(k),
+
+and j = k − 1 is the first term of (★). So (GD) at 133 follows from (CV) at heights 6 to 131 and the clean formula at heights 8 to 133. Just after a jump (6, 134, …) the chain has to restart, as it does at 6 from the searched values.
 
 **The 3^h + h − 1 pattern** comes from two identities that hold up to height 3 and fail at height 4: C(k, k + 3) = 2·3^k − 1 and R(k, k + 2, k + 1) = 3^k + k. It ends exactly where h + 2 stops being the least reach room.
 
@@ -178,8 +236,8 @@ For reach at the least room the planner's divide-and-conquer gives 11, 29, 88, 2
 
 ## What is still open
 
-These are exact values for heights up to 6, a reach split proved from height 2 to 133, a clean formula proved to height 7, and the thresholds where the lower bounds take over, proved at every height. Three things would finish it:
+These are exact values for heights up to 6, a reach split proved from height 2 to 133, a clean formula proved to height 7, (GD) proved at heights 2 to 7, and the thresholds where the lower bounds take over, proved at every height. Three things would finish it:
 
-1. A proof of (N2) at every height k ≥ 7, which makes the clean formula exact at every height, and with it the claim that some optimal clean play at least clean room switches at most twice. Just after a jump it also needs (GD) at k. The formula is proved to height 7 ((N2) is checked to k = 5), and at every height not just after a jump it is already proved against all plays except the exceptional ones. (N1) with L_b, L_ab ≥ F would do as well. The two-segment values M still come from search one height down; a fully recursive form needs more segments.
-2. A proof of (GD) at heights 133, g(5) and the later heights where the reach room jumps, which makes the reach split exact at every height (or of (I) one height up). It is already proved from 2 to 133. (GD) holds for j = k − 1 wherever the clean formula holds at height k, and for every j whose clean threshold is at most γ(k).
+1. A proof of (N1), or of (N2), at every height k ≥ 7, which makes the clean formula exact at every height, and with it the claim that some optimal clean play at least clean room switches at most twice. Just after a jump it also needs (GD) at k. The formula is proved to height 7 ((N1) and (N2) are checked to k = 5), and at every height not just after a jump it is already proved against all plays except the exceptional ones. (N1) is the leaner target: one inequality between two-segment values and clean clocks at each height. Of (N2), the boards listed above are proved from the formula one and two heights down, with no search, wherever the reach room doesn't jump; the single pennies are (GD) at k, and the single and separate pennies follow from (CM) in two rooms. Left are the root with a penny three or more levels down that isn't a leaf, and nested pairs set two or more levels apart below the children, where the excesses D above least room don't cancel. The two-segment values M still come from search one height down; a fully recursive form needs more segments.
+2. A proof of (GD) at heights 133, g(5) and the later heights where the reach room jumps, which makes the reach split exact at every height (or of (I) one height up). It is already proved from 2 to 133, and (GD) itself at heights 2 to 7. (GD) holds for j = k − 1 wherever the clean formula holds at height k, for every j whose clean threshold is at most γ(k), at every height under (CM), and at 133 under (CV) at heights 6 to 131 with the clean formula to 133. (CM) and (CV) compare clean clocks above least room, where only the floors are known in general.
 3. The same with marks. [Room, time and marks on trees](tree_marks/README.md) gives the exact trade-offs to height six, the exact one-mark clean for wide enough rooms, and block laws that hold on every computed row but are not proved in general.

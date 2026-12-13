@@ -16,6 +16,10 @@ every mark budget up to MMAX, and this script checks:
       and slot;
   T4  move(M) <= slot(M) + 1 for every budget M (settling after the book's
       clean finish), so W(T) <= F_slot(T - 1) for every time T;
+  E   for every budget M, move(M) = min(2 R0(n, S), Cl(n, S, M) + 1,
+      min over 1 <= a < n of Cl(a, S, M - 1) + 2 R0(n - a, S - 1) + 1),
+      with R0 and Cl the book's zero-mark reach and clean price lists
+      (conjectured law at every time; see verify_extended.py for more cases);
   and it prints the defect F_slot(T-1) - W(T) over all T.
 Also the input-in-room variant (section 6): its least marks against
 1 + W(n, S-1).
@@ -58,6 +62,19 @@ def floor_marks_formula(n, S):
     if S == 1:
         return None
     return ceil_div(n - S, S - 1)
+
+
+INF = float('inf')
+
+
+def settle_time_formula(n, S, M):
+    nz = lambda x: INF if x is None else x
+    best = 2 * nz(price_reach(n, S, 0))
+    best = min(best, nz(price_clean(n, S, M)) + 1)
+    if S >= 2 and M >= 1:
+        for a in range(1, n):
+            best = min(best, nz(price_clean(a, S, M - 1)) + 2 * nz(price_reach(n - a, S - 1, 0)) + 1)
+    return best
 
 
 def marks_within(tab, T):
@@ -110,6 +127,9 @@ for S, nmax in RANGES.items():
         for M in range(mm + 1):
             if L[M] is not None:
                 check(V[M] is not None and V[M] <= L[M] + 1, ('move <= slot + 1', n, S, M))
+        # E
+        for M in range(mm + 1):
+            check((V[M] if V[M] is not None else INF) == settle_time_formula(n, S, M), ('E', n, S, M))
         # defect over time
         Tmax = max(x for x in V if x is not None) + 2 if any(x is not None for x in V) else 0
         defects = []

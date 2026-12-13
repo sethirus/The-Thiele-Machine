@@ -36,6 +36,13 @@
                              2^sp - 1 for B = 1 and B = 2, and
                              2^sp - 1 + (B - 2) 2^(sp - 2) for B >= 2;
                              bill 0 settles nothing.
+     input_ceiling           the input in the room: put it on a lone penny
+     input_attained          at square A, the strip above it.  Bill B
+     input_law               settles exactly the squares up to
+                             2^(sp-1) - 1 + (B - 2) 2^(sp-2) above A, and
+                             bill 1 settles nothing; so the least marks,
+                             the input's wipe included, are
+                             1 + ceil((n - 2^(sp-1) + 1)^+ / 2^(sp-2)).
 
    So the toll and the forgetting add exactly, but the forgetting term is
    not the book's clean cost: past the free wall it is the reach price plus
@@ -275,9 +282,141 @@ Example three_pennies : settle_wall 3 1 = 7 /\ settle_wall 3 2 = 7 /\
   settle_wall 3 3 = 9 /\ settle_wall 3 4 = 11.
 Proof. repeat split; reflexivity. Qed.
 
+(* ------------------------------------------------------------------ *)
+(* Part 7. The input in the room.                                      *)
+(* ------------------------------------------------------------------ *)
+
+(* Let the input take one of the sp slots.  Put it on square A >= 2 and
+   the strip above it on A + 1, A + 2, ...: a play started from the lone
+   penny [A] is the game with the input in the room.  Square A + 1 needs
+   A, as square 1 needs the input; lifting A + 1 is free exactly while A
+   is held; A itself can never be placed again (A - 1 is never held on
+   squares the input's game uses), and lifting it is always a merge, the
+   input's wipe.  The ceiling below holds even for plays that also use
+   the squares under A, so it holds for the game with the input in the
+   room; the plays that attain it stay at A and above. *)
+
+Definition settles_from (sp B N : nat) (c0 : list nat) : Prop :=
+  exists ms, xplay sp N c0 false ms B [] true.
+
+Theorem settle_split_from : forall sp N c0 ms B, xplay sp N c0 false ms B [] true ->
+  exists ms1 M1 c ms2 M2, play sp c0 ms1 M1 c /\ In N c /\ play sp c ms2 M2 [] /\
+    1 + M1 + M2 <= B.
+Proof.
+  intros sp N c0 ms B H.
+  destruct (xplay_first_commit _ _ _ _ _ _ _ _ H eq_refl eq_refl)
+    as (ms1 & M1 & c & ms2 & B2 & P1 & Hin & P2 & E).
+  destruct (xplay_drop _ _ _ _ _ _ _ _ P2) as (ms2' & M2 & P2' & HM).
+  exists ms1, M1, c, ms2', M2. repeat split; auto. lia.
+Qed.
+
+Theorem settle_glue_from : forall sp N c0 ms1 M1 c ms2 M2,
+  play sp c0 ms1 M1 c -> In N c -> play sp c ms2 M2 [] ->
+  settles_from sp (1 + M1 + M2) N c0.
+Proof.
+  intros sp N c0 ms1 M1 c ms2 M2 P1 Hin P2.
+  exists (map Pebble ms1 ++ Commit :: map Pebble ms2 ++ []).
+  replace (1 + M1 + M2) with (M1 + (1 + (M2 + 0))) by lia.
+  apply play_xplay with (c1 := c); [assumption|].
+  apply xplay_commit; [assumption|].
+  apply play_xplay with (c1 := []); [assumption|constructor].
+Qed.
+
+(* A lone penny far enough out is pinned: its wall is its own square
+   plus the free reach of the other sp - 1 pennies. *)
+Lemma wall_lone : forall sp A, 1 <= sp -> 2 ^ (sp - 1) < A ->
+  wall sp (rev [A]) = A + 2 ^ (sp - 1) - 1.
+Proof.
+  intros sp A Hsp HA. simpl rev. unfold wall. simpl pinned.
+  replace (pred sp) with (sp - 1) by lia. unfold free_reach_of.
+  pose proof (pow2_pos (sp - 1)).
+  destruct (Nat.leb_spec (A - 1) (2 ^ (sp - 1) - 1)) as [Hle|Hgt]; [lia|reflexivity].
+Qed.
+
+Definition input_wall (sp B : nat) : nat := 2 ^ (sp - 1) - 1 + (B - 2) * 2 ^ (sp - 2).
+
+(* The ceiling: with the input in the room, bill B settles no square
+   beyond input_wall sp B, and bill one settles nothing. *)
+Theorem input_ceiling : forall sp A B n, 2 <= sp -> 2 ^ sp <= A ->
+  settles_from sp B (A + n) [A] -> 2 <= B /\ n <= input_wall sp B.
+Proof.
+  intros sp A B n Hsp HA [ms H].
+  destruct (settle_split_from _ _ _ _ _ H) as (ms1 & M1 & c & ms2 & M2 & P1 & Hin & P2 & HB).
+  assert (Hpos : 1 <= 2 ^ (sp - 1)) by apply pow2_pos.
+  assert (Hsucc : 2 ^ sp = 2 ^ (sp - 1) + 2 ^ (sp - 1)).
+  { replace sp with (S (sp - 1)) at 1 by lia. apply pow2_succ. }
+  assert (G0 : good sp [A]).
+  { repeat split; [repeat constructor|intros x [<-|[]]; lia|simpl; lia]. }
+  assert (G : good sp c) by (eapply play_good; eassumption).
+  assert (HM2 : 1 <= M2).
+  { destruct M2 as [|M2]; [|lia]. exfalso.
+    pose proof (play_undo _ _ _ _ P2 G) as U.
+    assert (R0 : reaches sp 0 (A + n)) by (exists c; split; [eapply play_reach; exact U|assumption]).
+    pose proof (space_merge_upper_bound _ _ _ Hsp R0). simpl in *. lia. }
+  pose proof (reach_wall _ _ _ _ (play_reach _ _ _ _ _ P1) Hsp G0) as W.
+  rewrite (wall_lone sp A) in W by lia.
+  destruct G as (_ & _ & Hl).
+  assert (Hc : A + n <= wall sp (rev c)).
+  { apply wall_covers; [rewrite rev_length; assumption|apply -> in_rev; assumption]. }
+  assert (M1 * 2 ^ (sp - 2) <= (B - 2) * 2 ^ (sp - 2)) by (apply Nat.mul_le_mono_r; lia).
+  unfold input_wall. split; lia.
+Qed.
+
+(* The plays: the ladder from the input, B - 2 merge rounds (the first
+   one wipes the input), the copy, back to the anchor, one mark. *)
+Theorem input_attained : forall sp A B, 2 <= sp -> 2 <= A -> 2 <= B ->
+  settles_from sp B (A + input_wall sp B) [A].
+Proof.
+  intros sp A B Hsp HA HB. destruct sp as [|[|s]]; [lia|lia|].
+  replace (S (S s)) with (s + 2) in * by lia.
+  set (M := B - 2). set (a := A + M * 2 ^ s).
+  assert (P0 : play (s + 2) [A] (ladder (S s) A) 0 (anchored s A)).
+  { unfold anchored; rewrite <- ins_all_single. apply ladder_reaches_the_tower.
+    - apply good_single; lia.
+    - right; left; reflexivity.
+    - intros x [<-|[]]; lia.
+    - simpl; lia. }
+  pose proof (merge_rounds_move_the_anchor s M A HA) as P1. fold a in P1.
+  assert (Ha : 2 <= a) by (unfold a; lia).
+  destruct (anchored_returns s a Ha) as [ms2 P2].
+  assert (Hin : In (A + input_wall (s + 2) B) (anchored s a)).
+  { unfold anchored; right.
+    replace (A + input_wall (s + 2) B) with (a + 2 ^ S s - 1).
+    - apply tower_top.
+    - unfold input_wall, a, M. replace (s + 2 - 1) with (S s) by lia.
+      replace (s + 2 - 2) with s by lia. pose proof (pow2_pos (S s)). lia. }
+  replace B with (1 + (0 + M) + 1) at 1 by (unfold M; lia).
+  eapply settle_glue_from; [eapply play_app; [exact P0|exact P1]|exact Hin|exact P2].
+Qed.
+
+(* The law: bill one settles nothing, and bill B >= 2 settles exactly the
+   squares up to input_wall sp B = 2^(sp-1) - 1 + (B - 2) 2^(sp-2).  In
+   marks (bill minus the toll): 1 + ceil((n - 2^(sp-1) + 1)^+ / 2^(sp-2)),
+   the input's own wipe included. *)
+Theorem input_law : forall sp B, 2 <= sp ->
+  (B <= 1 -> forall n, ~ settles_from sp B (2 ^ sp + n) [2 ^ sp]) /\
+  (2 <= B -> settles_from sp B (2 ^ sp + input_wall sp B) [2 ^ sp]) /\
+  (forall n, settles_from sp B (2 ^ sp + n) [2 ^ sp] -> n <= input_wall sp B).
+Proof.
+  intros sp B Hsp. repeat split.
+  - intros HB n HS. destruct (input_ceiling _ _ _ _ Hsp (le_n _) HS). lia.
+  - intros HB. apply input_attained; [assumption| |assumption].
+    pose proof (pow2_mono 1 sp). simpl in *. lia.
+  - intros n HS. apply (input_ceiling _ _ _ _ Hsp (le_n _) HS).
+Qed.
+
+(* Three slots: bills 2, 3, 4 settle 3, 5, 7 squares; so four squares
+   cost bill 3, against 4 for the toll plus the information term plus the
+   two-slot forgetting cost. *)
+Example input_three_slots : input_wall 3 2 = 3 /\ input_wall 3 3 = 5 /\ input_wall 3 4 = 7.
+Proof. repeat split; reflexivity. Qed.
+
 Print Assumptions settle_split.
 Print Assumptions settle_glue.
 Print Assumptions return_needs_a_mark.
 Print Assumptions settle_ceiling.
 Print Assumptions settle_attained.
 Print Assumptions settle_law.
+Print Assumptions input_ceiling.
+Print Assumptions input_attained.
+Print Assumptions input_law.
