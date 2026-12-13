@@ -25309,3 +25309,86 @@ b345925c0463d18363dfd41dc3b48aa3722bf725	693	29	Invert the minimum time to find 
 b345925c0463d18363dfd41dc3b48aa3722bf725	693	30	Copy loses one tick. Zero has to be handled before subtracting.	copy first subtract one tick, rejecting a zero deadline. If nothing fits the trip is
 b345925c0463d18363dfd41dc3b48aa3722bf725	693	31	The bill still includes a unit for the sign, even with no wipe.	impossible. Add one to the wipe count for the sign. No one has to guess whether a
 b345925c0463d18363dfd41dc3b48aa3722bf725	693	32	The lower bound over every trip is what rules out a cleverer play.	cleverer way of moving the pennies was overlooked.
+fb195ab1cff65d5ba15bbde2b7c85a8b27c5dc96	690	29	Name the strip wall directly so the same sentence works in both editions.	the lone penny at A is A + 2S−1 − 1. In the strip wall rule that penny is pinned,
+fb195ab1cff65d5ba15bbde2b7c85a8b27c5dc96	690	30	The single penny is out of reach from empty, leaving just the other S less one.	since it sits above the entire free reach, leaving S − 1 pennies to climb from it. A
+fb195ab1cff65d5ba15bbde2b7c85a8b27c5dc96	690	31	One wipe advances at most q. The free press leaves the bound alone.	wipe advances the wall by at most q and a free press can’t advance it. With bill B we
+fb195ab1cff65d5ba15bbde2b7c85a8b27c5dc96	690	32	Set aside the sign and the unavoidable return wipe from the total B.	need at least two units for the sign and the return. That leaves at most B − 2 wipes
+fb195ab1cff65d5ba15bbde2b7c85a8b27c5dc96	690	33	Subtract the input label before comparing n with the reach.	before the copy. Thus n ≤ 2q − 1 + ( B − 2)q.
+fb195ab1cff65d5ba15bbde2b7c85a8b27c5dc96	693	33	A choice about one actual penny puts the reader back in charge of the board.	Which penny would you throw away? Give me a complete binary tree of height
+fb195ab1cff65d5ba15bbde2b7c85a8b27c5dc96	693	34	Height 43 uses the bare 45 slots. Its outward price is 43 less four.	43. I have 45 pennies, the least I can get away with. I can get to the root for 39
+fb195ab1cff65d5ba15bbde2b7c85a8b27c5dc96	693	35	The photograph catches all 45 down. The last climb with four uses every one.	marks. You can have a photograph of me looking terribly pleased with myself, all 45
+fb195ab1cff65d5ba15bbde2b7c85a8b27c5dc96	693	36	Getting them back is a new job even with photographic evidence.	pennies on the board. How much to get them back?
+fb195ab1cff65d5ba15bbde2b7c85a8b27c5dc96	694	2	One is the extra wipe. The admission sets up the surprising choice.	One more mark. And here’s the part I’d have got wrong. On the way up I throw
+fb195ab1cff65d5ba15bbde2b7c85a8b27c5dc96	694	3	Two different pennies go at different times. Only one belongs to the climb.	away a penny on the path. On the way down I throw away one on a side branch.
+fb195ab1cff65d5ba15bbde2b7c85a8b27c5dc96	694	4	The common destination will be square 24 on the path.	Between them they let me do two different trips to the very same spot.
+fb195ab1cff65d5ba15bbde2b7c85a8b27c5dc96	694	5	Copy leaves the photograph unchanged for the first press home.	We’ll use copy so the photograph tells us exactly where to start coming home.
+fb195ab1cff65d5ba15bbde2b7c85a8b27c5dc96	694	6	Count wipes first so the fixed sign price cannot shift a row.	Count wipes only. As before, add one for the sign itself, and moving the answer
+fb195ab1cff65d5ba15bbde2b7c85a8b27c5dc96	694	7	The clock is unrestricted. The copy and move conversion remains available.	instead saves one tick at the same price. There’s no deadline. At height h give me
+fb195ab1cff65d5ba15bbde2b7c85a8b27c5dc96	694	8	Fix the room before defining either minimum. Otherwise an extra penny changes this problem.	h + 2 pennies. Call the fewest marks to reach the root µ and the fewest to get there
+fb195ab1cff65d5ba15bbde2b7c85a8b27c5dc96	694	9	W includes going home. The table stops at the last covered height.	and back W. Here’s what we can say through height 133.
+fb195ab1cff65d5ba15bbde2b7c85a8b27c5dc96	694	10	Read from the height to the outward wipes and then the entire trip.	h           µ          W
+fb195ab1cff65d5ba15bbde2b7c85a8b27c5dc96	694	11	Height five sits alone because subtracting five here would give zero.	5           1          2
+fb195ab1cff65d5ba15bbde2b7c85a8b27c5dc96	694	12	Through 35 each new height beyond six costs another outward mark.	6 to 35       h−5       µ+1
+fb195ab1cff65d5ba15bbde2b7c85a8b27c5dc96	694	13	The change at 36 is on the outward leg. The return still costs one.	36 to 43       h−4       µ+1
+fb195ab1cff65d5ba15bbde2b7c85a8b27c5dc96	694	14	The two entries are alternatives for the minimum. The text explains the open gap.	44 to 66       h−4   µ + 1 or µ + 2
+fb195ab1cff65d5ba15bbde2b7c85a8b27c5dc96	694	15	Both neighbouring heights use the taller foot and meet the lower bound.	67, 68        h−3       µ+1
+fb195ab1cff65d5ba15bbde2b7c85a8b27c5dc96	694	16	The final range includes 133, where the free room changes.	69 to 133      h−3   µ + 1 or µ + 2
+fb195ab1cff65d5ba15bbde2b7c85a8b27c5dc96	694	17	The earlier tree argument supplies just the reach prices. Their positivity is needed next.	The middle column comes from the earlier tree proof. Every entry is positive. If you
+fb195ab1cff65d5ba15bbde2b7c85a8b27c5dc96	694	18	Reverse from a clean desk if a free return was possible from the photographed board.	could go home for free from any photograph with the root held, read those moves
+fb195ab1cff65d5ba15bbde2b7c85a8b27c5dc96	694	19	The reversed play would be a forbidden free reach. A further mark is unavoidable.	backwards. You’d reach it for free. So we owe at least µ + 1. Let’s see what will buy
+fb195ab1cff65d5ba15bbde2b7c85a8b27c5dc96	694	20	The lower bound still needs actual trips to match it.	the trip.
+fb195ab1cff65d5ba15bbde2b7c85a8b27c5dc96	694	21	The cupboard picture gives every side calculation a place on the page.	A path with a cupboard at every fork. Go down the right edge of the tree. Stop
+fb195ab1cff65d5ba15bbde2b7c85a8b27c5dc96	694	22	Height four counts up from the leaves even though we walked down to find it.	at height four above the leaves. Call this spot the foot. Coming up from the foot,
+fb195ab1cff65d5ba15bbde2b7c85a8b27c5dc96	694	23	Numbering starts just above the foot, which acts as the starting input.	number the path 1, 2, 3 and so on to the root. At each fork we’ll need the other
+fb195ab1cff65d5ba15bbde2b7c85a8b27c5dc96	694	24	Each fork has a whole left subtree to prepare before treating the path as a strip.	child too. Imagine opening a cupboard there to find a whole tree to the left. We’ll do
+fb195ab1cff65d5ba15bbde2b7c85a8b27c5dc96	694	25	The closed cupboard still occupies one slot. The contents have been tidied.	all the work in that tree and shut the door on it with just its root held. That penny is
+fb195ab1cff65d5ba15bbde2b7c85a8b27c5dc96	694	26	With that child permanently held only the preceding path square varies.	the second child we need to make the fork behave like a square on a strip.
+fb195ab1cff65d5ba15bbde2b7c85a8b27c5dc96	694	27	The highest cupboard opens first. The subtraction counts the ones above the current job.	Fill the cupboards from the top down. For a side tree of height i the h − 1 − i
+fb195ab1cff65d5ba15bbde2b7c85a8b27c5dc96	694	28	Subtracting those roots from h plus two leaves i plus three.	roots already waiting leave i + 3 pennies. Here are the jobs we can do with the
+fb195ab1cff65d5ba15bbde2b7c85a8b27c5dc96	694	29	Reuse the earlier clean constructions with their stated costs.	earlier tree constructions.
+fb195ab1cff65d5ba15bbde2b7c85a8b27c5dc96	694	30	The two small heights fit in the smaller allowance without a paid lift.	• Clean a tree of height four or five for free with seven or eight pennies respectively.
+fb195ab1cff65d5ba15bbde2b7c85a8b27c5dc96	694	31	The largest side tree is 132. One more penny permits a free clean.	At height i from 6 through 132 we can clean for free with i + 4, or spend one
+fb195ab1cff65d5ba15bbde2b7c85a8b27c5dc96	694	32	The extra mark buys room exactly when a side tree needs it.	mark and use i + 3.
+fb195ab1cff65d5ba15bbde2b7c85a8b27c5dc96	694	33	At the foot only six pennies are available. The height-four exception now earns its keep.	• Clean a tree of height four for one mark with six pennies. That’s exactly what’s
+fb195ab1cff65d5ba15bbde2b7c85a8b27c5dc96	694	34	The foot is a separate tree from the lowest cupboard.	left for our foot.
+fb195ab1cff65d5ba15bbde2b7c85a8b27c5dc96	694	35	Count the paid side trees of heights six through h less one and then the foot.	For h ≥ 6 we’ve spent h − 6 marks on the side trees and one on the foot. At height
+fb195ab1cff65d5ba15bbde2b7c85a8b27c5dc96	694	36	The five-high case avoids a negative branch count. The foot still costs one.	five the one side tree cleans for free, so we spend just the one on the foot. The h − 4
+fb195ab1cff65d5ba15bbde2b7c85a8b27c5dc96	694	37	Subtract the side roots and the foot from h plus two. Five remain.	side roots and the foot leave five pennies for the climb.
+fb195ab1cff65d5ba15bbde2b7c85a8b27c5dc96	695	2	Five climbing pennies reach 31. Subtracting the four-high foot makes 35 the last height.	Through height 35 the climb is at most 31 squares. Five pennies can do it free.
+fb195ab1cff65d5ba15bbde2b7c85a8b27c5dc96	695	3	Reverse before wiping away the support needed for the final fork.	Copy the answer and retrace the climb. What now? Wipe the highest side root. That
+fb195ab1cff65d5ba15bbde2b7c85a8b27c5dc96	695	4	Work from the bottom once the uppermost side penny is gone.	one penny makes all the difference. Going back, start at the bottom. The h − 5 side
+fb195ab1cff65d5ba15bbde2b7c85a8b27c5dc96	695	5	Seven available pennies suffice for the free four-high clean, so reverse that trip.	roots left give us seven pennies to undo the foot. Play a free clean backwards. At
+fb195ab1cff65d5ba15bbde2b7c85a8b27c5dc96	695	6	The number of roots still occupied falls as the next subtree becomes taller.	each side tree of height i the h − 2 − i higher roots leave i + 4 pennies. Undo each
+fb195ab1cff65d5ba15bbde2b7c85a8b27c5dc96	695	7	No branch is left. The original paid cleanup was never reversed.	by its own free clean played backwards. Nothing is left. You don’t have to undo the
+fb195ab1cff65d5ba15bbde2b7c85a8b27c5dc96	695	8	A different route to the same board is what makes the return cheaper.	way you got there. You have to undo a way you could have got there from empty.
+fb195ab1cff65d5ba15bbde2b7c85a8b27c5dc96	695	9	The new eight heights give exactly eight strip lengths after subtracting four.	Two ways to square 24. At heights 36 through 43 the path has 32 to 39 squares.
+fb195ab1cff65d5ba15bbde2b7c85a8b27c5dc96	695	10	Five can leave 16 alone. The same arrangement at the foot supplies the input.	Use the same cupboards and foot. With five pennies go clean to 16 for free. Hold 16
+fb195ab1cff65d5ba15bbde2b7c85a8b27c5dc96	695	11	Four can leave the next eight clean. Removing 16 deliberately spends the outward extra mark.	and use the other four to go another eight clean for free. Wipe 16. We’re standing
+fb195ab1cff65d5ba15bbde2b7c85a8b27c5dc96	695	12	With 24 held the other four reach the largest remaining distance of 15.	on 24 with four spare pennies. They can reach the last 8 to 15 squares for free.
+fb195ab1cff65d5ba15bbde2b7c85a8b27c5dc96	695	13	The extra wipe takes h less five up to h less four before any return work.	That’s h − 4 marks so far. Take your photograph.
+fb195ab1cff65d5ba15bbde2b7c85a8b27c5dc96	695	14	Undo only the last run. Its support at 24 is still available.	Retrace only that last stretch. We’re back on 24. Wipe the highest side root. It
+fb195ab1cff65d5ba15bbde2b7c85a8b27c5dc96	695	15	The missing side root served square 32 or higher. No press through 24 needs it.	served the very last fork, so we won’t need it anywhere between the foot and 24.
+fb195ab1cff65d5ba15bbde2b7c85a8b27c5dc96	695	16	Six includes the penny already down. The reader must not count a seventh.	We have six climbing pennies counting the one on 24. With six I could have gone
+fb195ab1cff65d5ba15bbde2b7c85a8b27c5dc96	695	17	Six can leave 32 alone, and hence also 24. The reverse clears 24.	clean from the foot as far as 32 for free. So I can get rid of 24 by playing the free
+fb195ab1cff65d5ba15bbde2b7c85a8b27c5dc96	695	18	The deleted support remains absent so the reclaimed slot is available throughout.	trip to 24 backwards, without ever putting back the side root I wiped. Now undo
+fb195ab1cff65d5ba15bbde2b7c85a8b27c5dc96	695	19	The same bottom-up return finishes everything below the clean path.	the foot and all the remaining cupboards as before. That’s the promised one mark
+fb195ab1cff65d5ba15bbde2b7c85a8b27c5dc96	695	20	The largest case brings us back to the photograph at height 43.	home, right up to the photograph we started with.
+fb195ab1cff65d5ba15bbde2b7c85a8b27c5dc96	695	21	The new foot has two children of height four and seven pennies to begin.	A taller foot. Stop instead at height five. With seven pennies, clean its left child
+fb195ab1cff65d5ba15bbde2b7c85a8b27c5dc96	695	22	The held left root leaves six pennies. The other child now costs a mark.	for free. Keep that root. The other six suffice to clean its right child for one mark.
+fb195ab1cff65d5ba15bbde2b7c85a8b27c5dc96	695	23	The two child wipes after placement bring the foot alone to three.	Place the foot, then wipe both children. Three marks in all. This time the h − 5 side
+fb195ab1cff65d5ba15bbde2b7c85a8b27c5dc96	695	24	The height-five side tree is the only free one in this range. Six climbing pennies remain.	trees cost h − 6 marks, since the lowest one cleans for free. Six pennies remain for
+fb195ab1cff65d5ba15bbde2b7c85a8b27c5dc96	695	25	The foot at five and 63 further squares reach exactly 68.	the climb. They reach 63 squares, enough through height 68. Reverse the climb,
+fb195ab1cff65d5ba15bbde2b7c85a8b27c5dc96	695	26	Freeing a single slot leaves eight to undo a height-five clean.	wipe the highest side root and we have eight pennies to undo the foot for free. The
+fb195ab1cff65d5ba15bbde2b7c85a8b27c5dc96	695	27	Combining the six-through-top charges with three gives h less three outward.	other side trees come off as before. We paid h − 3 out and one home. At 67 and 68
+fb195ab1cff65d5ba15bbde2b7c85a8b27c5dc96	695	28	At 44 through 66 this is an upper bound one above the floor.	that’s best possible. At 44 through 66 we’re one above the lower bound.
+fb195ab1cff65d5ba15bbde2b7c85a8b27c5dc96	695	29	The six-high foot uses the separate earlier three-mark construction.	From 69 through 133 use the height-six foot already built for three marks with
+fb195ab1cff65d5ba15bbde2b7c85a8b27c5dc96	695	30	Every side tree is now at least six high. There is no free exception.	eight pennies. The h − 6 side trees each cost one mark. Seven spares take us up to
+fb195ab1cff65d5ba15bbde2b7c85a8b27c5dc96	695	31	At 133 the path has length 127. Seven pennies reach exactly that far.	127 squares, enough even at 133. Reverse the climb. Wipe the highest side root
+fb195ab1cff65d5ba15bbde2b7c85a8b27c5dc96	695	32	Two wipes remove the top side root and foot, releasing room for the rest.	and the foot. The remaining side trees still have i + 4 pennies apiece when we undo
+fb195ab1cff65d5ba15bbde2b7c85a8b27c5dc96	695	33	Count those two on the return only. The outward price stays h less three.	them from the bottom up. We paid h − 3 out and two home. This play works at the
+fb195ab1cff65d5ba15bbde2b7c85a8b27c5dc96	695	34	The whole free tree threshold can change without upsetting a climb along a prepared path.	change in the free reach room too. It never asks us to reach the entire height-133
+fb195ab1cff65d5ba15bbde2b7c85a8b27c5dc96	695	35	The final-height claim asks for free movement only on that strip.	tree for free.
+fb195ab1cff65d5ba15bbde2b7c85a8b27c5dc96	695	36	Nine slots after a single wipe is the concrete obstruction in the first new case.	Why are there two possibilities in the table? At height 69, wiping just that highest
+fb195ab1cff65d5ba15bbde2b7c85a8b27c5dc96	695	37	The free construction uses ten. That comparison concerns this board only.	side root gives us nine pennies for the foot. The free clean we know takes ten.
+fb195ab1cff65d5ba15bbde2b7c85a8b27c5dc96	695	38	A failed cleanup does not rule out every other route.	That’s an obstacle to this particular way of getting home. It leaves a perfectly good
+fb195ab1cff65d5ba15bbde2b7c85a8b27c5dc96	695	39	The photograph asks for a different finish to the outward leg and leaves the question open.	question. Could we arrange to be somewhere else when the photograph is taken?

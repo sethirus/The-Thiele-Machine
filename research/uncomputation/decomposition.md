@@ -193,35 +193,26 @@ Here G is the complete binary tree of height h, with the root as target. The fac
 - with no marks it needs ρ(h) slots, which is h + 2 for h ≤ 4 and h + 3 for 5 ≤ h ≤ 132 (row T35, [tree-clock.md](tree-clock.md); the reach stock h − 1 + d(h + 1) of Chan, Lauria, Nordström and Vinyals and of Kráľovič);
 - the least marks to reach the root in h + 2 slots are μ(h) = 1 at height 5, h − 5 for heights 6 to 35, h − 4 for 36 to 66 and h − 3 for 67 to 133 (row T26);
 - a height-j tree finishes clean with no marks in 7 slots at j = 4 and 8 at j = 5 (searched, tree clocks), and in j + 4 slots for 6 ≤ j ≤ 133 (the clean stock j + d(j); the book's appendix uses the same fact);
-- a height-five tree finishes clean in 7 slots with 3 marks (computed, `tree_runs/h5_S7.txt`).
+- a height-five tree finishes clean in 7 slots with 3 marks. The construction below uses 275 moves. The separate clock search in `tree_runs/h5_S7.txt` finds 271.
 
 **T0 (when W is zero; proved, any graph).** W(S, ∞) = 0 exactly when the target can be reached with no mark. If R = 0, reach and play it backward (B1). If R ≥ 1, B2 gives W ≥ 2. On the tree, R ≥ 1 exactly when h + 2 ≤ S < ρ(h). Up to height 132 that is the single room S = h + 2 at heights 5 and up, where R = μ(h).
 
-**T1 (the tree return; proved).** With S = h + 2, W(∞) = μ(h) + 1 for 6 ≤ h ≤ 43 and for h = 67 and 68. At 36 to 43 the proof also uses searched strip boards (computed). With height 5 (computed below) and T0, this gives W(∞) at every room for every height up to 43: no play below h + 2 slots, μ(h) + 1 at h + 2 from height 5 on, and 0 from ρ(h) on.
+**T1 (the tree return).** With S = h + 2, W(∞) = μ(h) + 1 for 5 ≤ h ≤ 43 and for h = 67 and 68. T0 handles the extra room case. The [written proof in both editions](../../monograph/tree_home.tex) uses no search for strip boards.
 
-*Proof.* B2 gives the lower bound. For the upper bound, take a reach with μ(h) marks that ends on a board one mark away from empty. Write s_h (the root), s_(h−1), … for the right edge and L_i for the left child of s_(i+1), a height-i tree. The book's reach play (appendix of `../papers/room_time_erasure.tex`) runs like this. Clean L_(h−1), L_(h−2), …, L_4 one at a time from the top and hold each root. When L_i is cleaned, the h − 1 − i roots above it leave i + 3 slots. For i ≥ 6 the clean costs one mark: clean the left half, reach the right half free keeping a spare, place L_i, lift the left half's root with a mark, and play the right half backward. L_5 and L_4 clean free in 8 and 7 slots. The foot s_4 cleans for one mark in the 6 slots left. The h − 3 held roots leave 5 pennies to climb the edge above the foot. With every side input held the edge is a strip, and 5 pennies reach 31 squares, enough for h ≤ 35. That is (h − 6) + 1 = h − 5 = μ(h) marks.
+*Proof.* Make a copy when the root is held. Since μ is positive, reversing a free return would contradict the reach floor. So at least one more mark is needed. On the way up follow the right edge from the root down to a foot of height f. Leave the root of each left branch L_i held, i = h − 1 down to f. With h − 1 − i earlier roots held, i + 3 slots are available. Clean for one mark at i ≥ 6, free at 4 or 5. The f + 2 slots still available suffice to clean the foot as follows.
 
-The way back. Copy the root and play the climb backward. This is free, since every side input is still held. The board is now the lone roots L_(h−1), …, L_4 and the foot. Wipe L_(h−1), the one mark. Undo the rest from the bottom up, each by playing a free clean of its subtree backward. First the foot: the roots L_4 to L_(h−2) take h − 5 slots, leaving 7, and a height-four tree cleans free in 7. Then L_i for i = 4, …, h − 2: the h − 2 − i roots above it leave i + 4 slots, and a height-i tree cleans free in i + 4. The board ends empty, with one mark back and μ(h) out.
+- For f = 4 spend one mark in six slots, using the height-four construction of T26.
+- For f = 5 clean its left child free in seven slots and hold its root. Clean the other child in six for one mark. Place the foot and wipe the two children. That is three marks. The actual word in [TreeHome.v](decomposition/TreeHome.v) replays those 275 moves, then lifts the play into an arbitrary surrounding tree with disjoint occupied vertices.
 
-At heights 67 and 68 use a height-five foot. Clean L_(h−1) to L_6 for one mark each and L_5 free in 8 slots. Clean the foot s_5 in the 7 slots left, which takes 3 marks. Climb h − 5 ≤ 63 squares with the 6 spare pennies. That is (h − 6) + 3 = h − 3 = μ(h) marks. On the way back, play the climb backward and wipe L_(h−1). Then play the foot's free clean backward in 8 slots, and L_5 to L_(h−2) in i + 4 slots each.
+Each step up from the foot has its side input held. That leaves a strip of h − f squares with f + 1 spares. With f = 4 through height 35 or f = 5 through height 68 this fits the free reach of 31 or 63. Copy the answer and play the climb backwards. Wipe the topmost side root L_(h−1). Now the foot can come off by reversing a free clean with f + 3 pennies. Remove the remaining side roots from the bottom up. While removing L_i, exactly h − 2 − i higher roots remain, leaving i + 4 pennies for its free clean in reverse. Count the outward marks. For f = 4 it is 1 + max(0, h − 6), attaining μ through 35. For f = 5 it is h − 3, attaining μ at 67 and 68. The return costs one in either case.
 
-At heights 36 to 43, μ(h) = h − 4, and the book's play there moves the foot up the edge for a mark. Use a different play with the same price. Build the same stack as for h ≤ 35: L_(h−1) to L_6 for one mark each, L_5 and L_4 free, the foot s_4 for one mark. That is h − 5 marks, and it leaves 5 pennies for the edge above the foot, a strip of N = h − 4 ≤ 39 squares. Climb the strip with one mark. The book's space-merge law (T3) gives 5 pennies and one mark a reach of 2^5 − 1 + 2^3 = 39 squares, so this works exactly up to h = 43. The climb must end on a board X with N − 1 held, at most 4 pennies, and one further property: X can be reached from empty with no mark by 6 pennies. That is h − 4 = μ(h) marks. Place the root and commit.
+**Heights 36 through 43.** Start as for f = 4. The strip length N = h − 4 lies between 32 and 39. Clean to 16 free with five pennies and then to 24 free with four, taking 16 as the new input. Wipe 16. Four pennies reach the remaining N − 24 ≤ 15 squares free. Copy the root. The bill so far is h − 4 wipes. Reverse just this last leg, leaving 24 alone above the foot. Wipe L_(h−1). Its only customer is square N, strictly higher than 24. Including the penny on 24 we have six climbing pennies. With six the free clean length is 32. Reverse a free clean to 24. No move needs the missing side root. Undo the foot and remaining branches as before. ∎
 
-On the way back, wipe L_(h−1), the one mark. The board left consists of the roots L_(h−2) to L_4, the foot and the strip board X, and it can be reached from empty with no mark in h + 2 slots:
+**Checks and dependencies.** `TreeHome.return_bounds` constructs the outward and return moves on the very same heap board for every height 5–133. `both_floors` proves the general h − 5 floor, the separate height-five case and the unavoidable return mark. `low_exact` gives the matching bills through 35. The sharper lower bound for 36 now follows in Coq from the strip above the foot. The height-67 proof still needs its last formal step for T26-FULL and RETURN-BASE. A checked construction alone does not exclude a cheaper outward trip.
 
-- clean L_(h−2) down to L_4 free, each L_i in i + 4 slots with the h − 2 − i roots above it held;
-- clean the foot free in 7 slots, with h − 5 roots held;
-- play the strip free to X with the 6 pennies left.
+The original `strip_return.cpp` experiment is an independent cross-check. It searches for a board X with N − 1 held using at most four pennies that fits both the outward and free rebuilding budgets. It finds one X at 39, then 4, 15, 33, 61 and 98 at 38 down to 34. `tree_stack_return.py` replays these alternative plays on the tree, expanding small subtrees. `tests/test_tree_home.py` checks the direct construction on all eight strips with heap indices and replays both foot choices move by move through height ten.
 
-Play that backward. A usable X exists for every N from 32 to 39, the strip lengths at heights 36 to 43 (computed). `strip_return.cpp` finds them by a 0-1 search over the strip boards, with 5 pennies and one mark out and 6 pennies and no mark back. It finds one X at N = 39, and 4, 15, 33, 61 and 98 at N = 38, 37, 36, 35 and 34. Beyond 39 no climb exists at all, by T3. ∎
-
-`tree_stack_return.py` checks this play from the rules at heights 36 to 43. It replays every edge move on the tree's right edge, using the tree's rule. Each side and foot clean is a macro whose legality is checked against the room: the pennies held outside the subtree plus the clean's room must fit in h + 2. For heights up to 12 it also builds each macro from the rules with `tree_return.py` and replays it on its own tree. As a check of the macro model, it expands the same play family into single moves at heights 8 to 12 and replays it on the whole tree with `tree_return.Board`. It finds h − 4 marks out with the root held, one mark back, a peak of h + 2 and an empty board at every height from 36 to 43.
-
-The order matters. The anchor of the strip walk becomes, on the tree, a stack of h − 3 lone side roots, and wiping each costs a mark. Uncleaning one free needs one slot more than cleaning it took on the way out. Wiping the topmost root frees exactly that slot for every root below it, so the rest come off free from the bottom up. Wiping the foot first would leave each L_i with i + 3 slots, one short at i ≥ 6.
-
-**Where T1 relies on searched or cited values.** It uses the reach play and the values μ(h) of row T26, the clean rooms above (cited for j ≥ 6 at the heights used, searched for j = 4, 5), at heights 67 and 68 the searched 3-mark clean of a height-five tree in 7 slots, and at heights 36 to 43 the searched strip boards X (found by `strip_return.cpp`, then replayed on the tree independently of the search). `tree_return.py` builds the plays from the rules alone, for both feet, and replays every move on the tree. Sub-plays at height three come from breadth-first search and larger ones from the book's recursions. With the height-four foot, at heights 6 to 14 it finds h − 5 marks out, the root held, one mark back, a peak of h + 2 and an empty board. With the height-five foot it checks the way back at heights 7 to 12, one mark. There the play out costs h − 3, which is not the least at those heights.
-
-**The other heights (bounds; open).** For 44 ≤ h ≤ 66 the height-five-foot play costs h − 3 = μ(h) + 1 out and one mark back, so μ(h) + 1 ≤ W ≤ μ(h) + 2. For 69 ≤ h ≤ 133, the book's play with a height-six foot (three marks in 8 slots) costs μ(h) = h − 3. On the way back, wipe L_(h−1) and the foot. Then L_6 comes off free in 10 slots and L_i in i + 4, so again W ≤ μ(h) + 2. The book's cheaper plays at heights 44 to 66 move the foot up the edge for a mark. The moved foot is a lone node of the edge, and undoing it free needs the old foot rebuilt in a slot that isn't there. No one-mark way back was found for them. The failure is the same at every anchor the book uses:
+**The other heights (bounds; open).** For 44 ≤ h ≤ 66 the height-five-foot play costs h − 3 = μ(h) + 1 out and one mark back, so μ(h) + 1 ≤ W ≤ μ(h) + 2. For 69 ≤ h ≤ 133, the book's play with a height-six foot (three marks in 8 slots) costs μ(h) = h − 3. On the way back, wipe L_(h−1) and the foot. Then L_6 comes off free in 10 slots and L_i in i + 4, so again W ≤ μ(h) + 2. The cheaper outward plays at heights 44 to 66 move the foot up the edge for a mark. The moved foot is a lone node of the edge, and undoing it free needs the old foot rebuilt in a slot that isn't there. No one-mark way back was found for them. The failure is the same at every anchor the book uses:
 
 - A lone edge node s_(j+1) of height j + 1 ≥ 6 whose side input L_j was wiped needs j + 5 slots to come back free. With the stack above it held, only j + 4 are left.
 - The foot-wipe anchor s_20 of the play up to height 51 is one slot short in the same way.
@@ -296,8 +287,8 @@ The toll term doesn't depend on the instruction set. It is one per settled answe
 | E. settle time at every T = best of three plays from the price lists | proved; Coq (every S, M and n, move and copy forms, on T14 and T18); lemmas and the cut bound checked; computed (every searched case, S ≤ 7) | `settle_time_law`, `settle_within`, `round_trip_floor`, `round_trip_plays`; `verify_E_proof.py`, `verify_chain.py`, `verify_extended.py` |
 | T0. W(∞) = 0 iff the target is reachable with no mark, any graph | proved in Coq | `free_ever`, `possible` |
 | Trees: W(∞) = R + 1 at heights 5 and 6 (7 and 8 slots) | computed | `tree_runs/`, `verify_tree.py` |
-| T1. Trees: W(∞) = μ(h) + 1 at S = h + 2, heights 6 to 35, 67, 68 | proved (from T26, the clean rooms and the searched height-five clean); move-checked h = 6 to 14 | `tree_return.py` |
-| T1. Trees: the same at heights 36 to 43 | proved (from T26, T3, the clean rooms) with computed strip boards; replayed on the tree with macro side cleans | `strip_return.cpp`, `tree_stack_return.py` |
+| T1. Trees: W(∞) = μ(h) + 1 at S = h + 2, heights 5 to 35, 67, 68 | exact in Coq through 35, then uses the printed height-67 floor | `TreeHome.v`, `tree_return.py` |
+| T1. Trees: the same at heights 36 to 43 | proved in Coq with the post at 24 | `FirstJump.return_through_43`, `tree_stack_return.py` |
 | Trees: W(∞) at heights 44 to 66 and 69 to 133 | bounds μ + 1 ≤ W ≤ μ + 2; exact value open | |
 | D1. input outside the room: 2 + W | proved in Coq | `OutsideInput.deadline` |
 | D2. input in the room: split fails (S = 3, n = 4) | proved in Coq | `input_example`, nine presses and the lower bound |
@@ -307,7 +298,69 @@ The Coq file sits beside the scripts rather than in `monograph/checks/`. It impo
 
 Fourteen of the 24 are claim E. `three_plays n s M T` says T is one of the three times of formula E, with R₀ and Cl read off the book's price lists (`R0_is_the_free_reach_time` and `Cl_is_the_clean_time` restate T14 and T18 under those names). `round_trip_floor` is the cut: every strip play from the empty board back to it that places n, with at most M marks, takes at least the time of one of the three plays. `round_trip_plays` builds the three plays on the squares 1, …, n. `settle_time_floor` and `settle_time_plays` carry both to settle runs with the record, `settle_within` is E as stated (n is settled with at most M marks within T ticks exactly when one of the three plays takes at most T), and `settle_time_law` says the least settle time is the least of the three. The `_copy` versions give one tick more, and `no_mark_settle_time` is B1 on the strip. All hold for every S, M and n, and the floors also cover runs that use squares above n. The Coq proof follows the cut of Section 4 with two changes. It treats the cut square m = n as well: a closed play can pass through the board {n} alone, which is a clean finish on n, and the second play covers it. And it proves P1, P2 and D′ on the book's recipes (`anchor_paid`, `anchor_free`, `clean_and_one_covers_the_loop`) rather than on price tags, so the pile facts and the tag form of Φ are not needed.
 
+### What remains at the two jumps
+
+[TreePrices.v](decomposition/TreePrices.v) gives the upper prices through 133.
+Its `price_reduction` makes both lower bounds precise. Can a
+play have the root and one free slot at height 35 for 30 marks, or at height
+66 for 62? Excluding both is equivalent to all the stated outward prices.
+One answer alone would leave the other open.
+
+For the first jump, [StemProof.v](decomposition/stem/StemProof.v) excludes
+the last square on the height-five tree with 31 unary steps above it, in
+seven slots for at most one mark. Positions 100 to 130 name those steps.
+The table numbers them 21 to 51 after the 21 cells of the folded triangle.
+[Projection.v](decomposition/stem/Projection.v) keeps all 31 steps separate
+and proves that folding cannot cost more. The Python reader proposes two
+sets of boards by sharing repeated branches of a yes/no test. The proof
+uses only the start, preservation under each move, and exclusion of the
+last square. Neither the table's completeness nor the optimality of its
+individual prices is assumed. The rest of the proof transfers that obstruction to the original tree.
+
+[Cut.v](decomposition/stem/Cut.v) preserves the actual child board at the
+cut. At child height five it removes a slot. At six and above it also
+removes at least one mark. [Track.v](decomposition/stem/Track.v) represents
+the upper squares by a list, nearest first. A free move of the parent
+flips the first entry. All later moves still fit because its sibling
+cannot empty. [Bridge.v](decomposition/stem/Bridge.v) repeats this cut.
+[Layout.v](decomposition/stem/Layout.v) translates the list back into
+moves on numbered squares and checks both their charges and the available
+slots. [FirstJump.v](decomposition/stem/FirstJump.v) proves the first
+exclusion, the outward minima through 66, and both legs through 43
+starting at five.
+
+There is also a shorter check on the last two pennies of the foot.
+Suppose the height-five root has been reached in seven slots for one
+mark. No free continuation can leave the root alone. The board with just
+the root fails both membership tests above. Could the play leave some
+other lone penny? Fold its position into the triangle. Every such single
+penny passes the zero-mark test. Reverse the free continuation. This
+would take the folded board to the root while remaining in the zero-mark
+set, which excludes the root. Reversing from empty fails for the same
+reason. [Residue.v](decomposition/stem/Residue.v) checks both tests. This
+argument needs no table indexed by the history of visits to the root.
+
+[Retained.v](decomposition/stem/Retained.v) gives a count for any height
+`h ≥ 5` reached for at most `1 + max(0, h − 6)` marks. Every free
+continuation leaves at least `h − 3` pennies down. Each cut above the foot
+keeps one more sibling occupied. It also proves that a free continuation
+on an initially empty strip of length `n` cannot reach the end unless
+`h + n ≤ 35` at that price. For a longer strip, stop just before the first
+use of the last square and repeat until only 31 squares above the foot
+remain. This contradicts the first obstruction.
+
+The second jump still requires a proof. A counterexample at height 67
+would give a height-35 tree under 32 squares, with 37 slots and 31
+marks. At height 35 only 30 marks are forced before the first visit.
+The extra mark can break the argument that the sibling stays occupied.
+The theorem `second_if_cut` isolates precisely the exclusion still needed.
+
 ## Reproduce
+
+Run `python3 research/uncomputation/decomposition/check_tree.py` from the
+project root for a fresh build and kernel replay of the tree bounds and
+the one-mark stem. Run `python3 -m pytest -q tests/test_tree_home.py` to
+check both legs, the diagram encoding and malformed-table rejection.
 
 From the project root, run `python3 research/uncomputation/decomposition/graphs/check_sink.py` and `python3 -m pytest -q tests/test_sink.py` for the graph proofs and small-board comparisons. Run `python3 research/uncomputation/decomposition/pace/check_pace.py` for the strip proofs, rebuilding T14, T18 and E from source.
 
@@ -316,8 +369,8 @@ From `research/uncomputation/decomposition/`:
 ```sh
 python3 verify_chain.py      # strip: L2, B1, C1, C2, B3, D2, D3, E on 76 (n, S) cases; writes chain_tables.txt (half a minute)
 python3 verify_extended.py   # strip: D3 and C1 for S <= 6, n <= 63; E on 1,602 timed cases; writes extended_tables.txt (about a minute on 4 cores)
-python3 tree_return.py 6 14          # trees: T1's plays, height-four foot, replayed move by move (seconds)
-python3 tree_return.py 7 12 foot5    # trees: the height-five foot's way back (about 15 seconds)
+python3 tree_return.py 5 14          # trees: T1's plays, height-four foot, replayed move by move (seconds)
+python3 tree_return.py 7 12 foot5    # trees: the height-five foot's way back
 python3 tree_stack_return.py         # trees: T1 at heights 36 to 43; builds strip_return.cpp in a temp dir (15 seconds)
 python3 verify_E_proof.py            # strip: the lemmas of E's lower bound and the cut bound against strip_search (seconds)
 python3 verify_tree.py       # trees: heights 2 to 4 fresh, 5 and 6 from tree_runs/ (a few minutes)

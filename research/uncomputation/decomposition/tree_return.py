@@ -1,7 +1,7 @@
 """Move-level check of the tree return play in ../decomposition.md, section 5 (item T1).
 
 On the complete binary tree of height h with S = h + 2 slots, build the book's
-reach play with h - 5 marks (row T26; the construction in the appendix of
+reach play with max(1, h - 5) marks (row T26; the construction in the appendix of
 ../../papers/room_time_erasure.tex): clean the left children L_i of the right
 edge from the top down (one mark each for height i >= 6 in i + 3 slots, free
 for heights 5 and 4 in 8 and 7 slots), clean the height-four foot for one mark
@@ -27,15 +27,12 @@ The same check with a height-five foot (the play used at heights 67 and 68):
 clean L_(h-1) .. L_6 for one mark each and L_5 free, clean the foot in the 7
 slots left with three marks, climb with six pennies; back: climb backward,
 wipe L_(h-1), the foot backward in 8 slots, L_i backward in i + 4.  The
-three-mark foot is a free clean of the left half in 7 slots, then an
-out-and-back loop of the right half in 6 slots through a board of at most 5
-pennies holding its root (2 marks, found by a 0-1 breadth-first search on the
-height-four tree), the root at the loop's midpoint, and a paid lift of the
-left root.  At small heights this play is not the cheapest reach (it costs
+three-mark foot cleans the left child free with seven pennies, then the
+right for one mark with six. Place the parent and wipe both children. At small heights this play is not the cheapest reach (it costs
 h - 3 marks), so the check there is of the way back: one mark.
 
-  python3 tree_return.py 6 14          # height-four foot, heights 6 to 14; seconds
-  python3 tree_return.py 7 12 foot5    # height-five foot; about half a minute
+  python3 tree_return.py 5 14          # height-four foot, heights 6 to 14; seconds
+  python3 tree_return.py 7 12 foot5    # height-five foot
 """
 import sys
 from collections import deque
@@ -217,60 +214,16 @@ class Board:
             self.move(v)
 
 
-def marked_loop(k, room, cap):
-    """least-mark out-and-back play on a height-k tree in `room` slots through a
-    board holding the root with at most `cap` pennies (0-1 BFS); returns
-    (play, index of the turning point)"""
-    N = (1 << (k + 1)) - 1
-    leaf0 = 1 << k
-    start = (0, 0)
-    dist = {start: 0}
-    par = {start: None}
-    dq = deque([start])
-    goal = None
-    while dq:
-        st = dq.popleft()
-        b, ph = st
-        d = dist[st]
-        if ph == 1 and b == 0:
-            goal = st; break
-        cnt = bin(b).count('1')
-        nxt = []
-        if ph == 0 and (b >> 1) & 1 and cnt <= cap:
-            nxt.append(((b, 1), 0, None))
-        for v in range(1, N + 1):
-            bit = 1 << v
-            kids = v >= leaf0 or ((b >> (2 * v)) & 1 and (b >> (2 * v + 1)) & 1)
-            if b & bit:
-                nxt.append(((b ^ bit, ph), 0 if kids else 1, v))
-            elif kids and cnt < room:
-                nxt.append(((b | bit, ph), 0, v))
-        for ns, w, mv in nxt:
-            if ns not in dist or dist[ns] > d + w:
-                dist[ns] = d + w; par[ns] = (st, mv)
-                if w:
-                    dq.append(ns)
-                else:
-                    dq.appendleft(ns)
-    path = []
-    s = goal
-    while par[s] is not None:
-        s0, mv = par[s]; path.append(mv); s = s0
-    path = path[::-1]
-    t = path.index(None)
-    return path[:t] + path[t + 1:], t
-
-
 def three_mark_foot5():
-    """clean of a height-five tree in 7 slots with three marks"""
-    if 'loop' not in _cache:
-        _cache['loop'] = marked_loop(4, 6, 5)
-    loop, t = _cache['loop']
-    Lp = shift(loop, 3)
-    return shift(rel_clean(4, 7), 2) + Lp[:t] + [1, 2] + Lp[t:]
+    """Build the same 275 moves checked in TreeHome.five_word."""
+    left = shift(rel_clean(4, 7), 2)
+    right = shift(one_mark_clean(4, 6), 3)
+    return left + right + [1, 2, 3]
 
 
 def closed_walk(h, f=4):
+    if f not in (4, 5) or not f < h <= f + (1 << (f + 1)) - 1:
+        raise ValueError("the free climb must reach the root above this foot")
     S = h + 2
     spine = {j: (1 << (h - j + 1)) - 1 for j in range(0, h + 1)}   # spine[h] = 1, the root
     L = {i: 2 * spine[i + 1] for i in range(0, h)}                   # left child of spine[i + 1]
@@ -305,7 +258,7 @@ def main(lo, hi, f):
         m_out, t_out = b.marks, b.ticks
         b.run(back)
         m_back = b.marks - m_out
-        want_out = h - 5 if f == 4 else h - 3
+        want_out = max(1, h - 5) if f == 4 else h - 3
         ok = root_held and not b.held and b.peak <= S and m_out == want_out and m_back == 1
         fails += not ok
         print(f'h={h} S={S} foot height {f}: out {t_out} ticks, {m_out} marks, root held {root_held}; '
@@ -316,7 +269,7 @@ def main(lo, hi, f):
 
 
 if __name__ == '__main__':
-    lo = int(sys.argv[1]) if len(sys.argv) > 1 else 6
+    lo = int(sys.argv[1]) if len(sys.argv) > 1 else 5
     hi = int(sys.argv[2]) if len(sys.argv) > 2 else 14
     f = 5 if len(sys.argv) > 3 and sys.argv[3] == 'foot5' else 4
     sys.exit(1 if main(lo, hi, f) else 0)

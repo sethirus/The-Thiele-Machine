@@ -581,9 +581,9 @@ def replay_three_offers(root: Path) -> str:
 
 # Read all three publication diffs before refreshing these pins.
 WRITTEN = {
-    BOOK: "536142157fc51a1908349483ba22d23481e0b90e2ca05cebd5d51dcb3aa71a79",
-    SPEC: "0a5b4965778085de191f217624861de43782d8d26a2720d97cadb9c2437c7dce",
-    MAP: "5b675ed61ecdc41e1337d4d073db34f20e28c539d3dc77d3ba9f528200eddcc3",
+    BOOK: "89a04adc109c5cf81724d6abde52a43e392241050bc200270cbac0a2b02eb28d",
+    SPEC: "c89e2834a1d78907b07352f0b4204a5b79a28da3c4e3444aea30e742dac4e5f0",
+    MAP: "93149e74b39da6847a91c46be15312b230ef1ef9e581e6702cbf661e1ff551d2",
 }
 
 LEVER_EVIDENCE = {
@@ -731,8 +731,8 @@ SINK_EVIDENCE = {
     "research/uncomputation/decomposition/graphs/SinkRules.v": "e415a154f38688d4572bc4335ccbc48b95452a6282c7f65967597f55546b2bcb",
     "research/uncomputation/decomposition/graphs/OutsideInput.v": "51007a4abdc817a7d1031e785b60a0a18e0f557883d3a1a35314de54b5ff7584",
     "research/uncomputation/decomposition/graphs/check_sink.py": "99b637c5f67460d9576f1b65eb88d77fbac4b7ed450c5fd2602d767d845147ac",
-    "research/uncomputation/decomposition.md": "5230064e95b73e70200c17535bb3d2fca80f389adc71e115f619ade7a718c84c",
-    "monograph/settle_and_return.tex": "2031c38e2ffe1292996333ef3c861f29867341da2b5eebd24882d3caaa767eeb",
+    "research/uncomputation/decomposition.md": "20ad02358748b33da73af9750fb96e64936116f900d3fc75cdbb1d141ff5ba6a",
+    "monograph/settle_and_return.tex": "fca517d24ef29cb41575aab2cf07e83360dcdc968a060ad98b619ca2057173c8",
     "tests/test_sink.py": "3f7445541b8507a9bfb3c801fa0709973fb0e653d677ac9e59c69a295834c603",
     "tests/conftest.py": "f6ee292b3b13e5e3edc328a163430e0fc7d6e06bde711b256fb247ae80a55522",
 }

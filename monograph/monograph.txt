@@ -106,7 +106,7 @@ III    The workbench                                      281
                G    Which paths cross Norton’s dome?                            539
                H    The count for a sealed quantum memory                       547
                I    Working out the strip, the tree and the registers           573
-               Sources                                                          697
+               Sources                                                          699
 Before you start
 
 Make a pencil dot on a sheet of paper and set it at the far end of the table. From
@@ -27708,14 +27708,14 @@ pay exactly two units plus the least working wipes possible in T ticks, for eith
                 using copy, since with the input treated as one more square the target still has no
                 outgoing arrow. A move play can be converted to copy and back at the same wipe
                 allowance.
-                    Cut at the copy. The return to empty must spend a mark. Otherwise reversing it
+                   Cut at the copy. The return to empty must spend a mark. Otherwise reversing it
                 would reach A + n from empty for free, beyond the free reach 2S − 1. The wall from
-                the lone penny at A is A + 2S−1 − 1. In the wall rule earlier in this appendix that
-                penny is pinned, since it sits above the entire free reach, leaving S − 1 pennies to
-                climb from it. A wipe advances the wall by at most q and a free press can’t advance
-                it. With bill B we need at least two units for the sign and the return. That leaves at
-                most B − 2 wipes before the copy. Thus n ≤ 2q − 1 + ( B − 2)q.
-                    Can we actually do it without borrowing any of those squares below the input?
+                the lone penny at A is A + 2S−1 − 1. In the strip wall rule that penny is pinned,
+                since it sits above the entire free reach, leaving S − 1 pennies to climb from it. A
+                wipe advances the wall by at most q and a free press can’t advance it. With bill B we
+                need at least two units for the sign and the return. That leaves at most B − 2 wipes
+                before the copy. Thus n ≤ 2q − 1 + ( B − 2)q.
+                   Can we actually do it without borrowing any of those squares below the input?
                 Start with the input penny as a post. While the answer is more than 2q − 1 squares
                 away, use the other S − 1 pennies to finish clean exactly q squares beyond the post,
                 for free. That’s their clean limit, even when there’s just one of them. Wipe the old
@@ -27805,7 +27805,7 @@ blue. Read each colour on its own.
 
                 First comparison. The clean trip supplies tags from cS and x copies of hS−1 . Leave
                 them there. Which offer supplied the smaller trip?
-                                                                 I.22 Found, chosen, and what’s left   693
+                                               I.21 You can have the answer. I want my pennies back.   693
 
 
 1. Doubled PS−1 fits straight into the third offer. The extra tick on the left pays its
@@ -27841,16 +27841,101 @@ copy first subtract one tick, rejecting a zero deadline. If nothing fits the tri
 impossible. Add one to the wipe count for the sign. No one has to guess whether a
 cleverer way of moving the pennies was overlooked.
 
-
-I.22 Found, chosen, and what’s left
-
-Put three loose pennies beside the printed penny on square zero. If you have all
-afternoon and spend no marks, you can touch square 7. Ask for full pace and you
-can touch only 6. What happened to that last square? At full pace every placement
-has to count. Each square gets its penny once, so the pennies that finish on the strip
+Which penny would you throw away? Give me a complete binary tree of height
+43. I have 45 pennies, the least I can get away with. I can get to the root for 39
+marks. You can have a photograph of me looking terribly pleased with myself, all 45
+pennies on the board. How much to get them back?
 694   I Working out the strip, the tree and the registers
 
 
+                   One more mark. And here’s the part I’d have got wrong. On the way up I throw
+                away a penny on the path. On the way down I throw away one on a side branch.
+                Between them they let me do two different trips to the very same spot.
+                   We’ll use copy so the photograph tells us exactly where to start coming home.
+                Count wipes only. As before, add one for the sign itself, and moving the answer
+                instead saves one tick at the same price. There’s no deadline. At height h give me
+                h + 2 pennies. Call the fewest marks to reach the root µ and the fewest to get there
+                and back W. Here’s what we can say through height 133.
+                                                 h           µ          W
+                                                 5           1          2
+                                              6 to 35       h−5       µ+1
+                                             36 to 43       h−4       µ+1
+                                             44 to 66       h−4   µ + 1 or µ + 2
+                                              67, 68        h−3       µ+1
+                                             69 to 133      h−3   µ + 1 or µ + 2
+                The middle column comes from the earlier tree proof. Every entry is positive. If you
+                could go home for free from any photograph with the root held, read those moves
+                backwards. You’d reach it for free. So we owe at least µ + 1. Let’s see what will buy
+                the trip.
+
+                A path with a cupboard at every fork. Go down the right edge of the tree. Stop
+                at height four above the leaves. Call this spot the foot. Coming up from the foot,
+                number the path 1, 2, 3 and so on to the root. At each fork we’ll need the other
+                child too. Imagine opening a cupboard there to find a whole tree to the left. We’ll do
+                all the work in that tree and shut the door on it with just its root held. That penny is
+                the second child we need to make the fork behave like a square on a strip.
+                    Fill the cupboards from the top down. For a side tree of height i the h − 1 − i
+                roots already waiting leave i + 3 pennies. Here are the jobs we can do with the
+                earlier tree constructions.
+                • Clean a tree of height four or five for free with seven or eight pennies respectively.
+                  At height i from 6 through 132 we can clean for free with i + 4, or spend one
+                  mark and use i + 3.
+                • Clean a tree of height four for one mark with six pennies. That’s exactly what’s
+                  left for our foot.
+                For h ≥ 6 we’ve spent h − 6 marks on the side trees and one on the foot. At height
+                five the one side tree cleans for free, so we spend just the one on the foot. The h − 4
+                side roots and the foot leave five pennies for the climb.
+                                              I.21 You can have the answer. I want my pennies back.   695
+
+
+   Through height 35 the climb is at most 31 squares. Five pennies can do it free.
+Copy the answer and retrace the climb. What now? Wipe the highest side root. That
+one penny makes all the difference. Going back, start at the bottom. The h − 5 side
+roots left give us seven pennies to undo the foot. Play a free clean backwards. At
+each side tree of height i the h − 2 − i higher roots leave i + 4 pennies. Undo each
+by its own free clean played backwards. Nothing is left. You don’t have to undo the
+way you got there. You have to undo a way you could have got there from empty.
+
+Two ways to square 24. At heights 36 through 43 the path has 32 to 39 squares.
+Use the same cupboards and foot. With five pennies go clean to 16 for free. Hold 16
+and use the other four to go another eight clean for free. Wipe 16. We’re standing
+on 24 with four spare pennies. They can reach the last 8 to 15 squares for free.
+That’s h − 4 marks so far. Take your photograph.
+    Retrace only that last stretch. We’re back on 24. Wipe the highest side root. It
+served the very last fork, so we won’t need it anywhere between the foot and 24.
+We have six climbing pennies counting the one on 24. With six I could have gone
+clean from the foot as far as 32 for free. So I can get rid of 24 by playing the free
+trip to 24 backwards, without ever putting back the side root I wiped. Now undo
+the foot and all the remaining cupboards as before. That’s the promised one mark
+home, right up to the photograph we started with.
+
+A taller foot. Stop instead at height five. With seven pennies, clean its left child
+for free. Keep that root. The other six suffice to clean its right child for one mark.
+Place the foot, then wipe both children. Three marks in all. This time the h − 5 side
+trees cost h − 6 marks, since the lowest one cleans for free. Six pennies remain for
+the climb. They reach 63 squares, enough through height 68. Reverse the climb,
+wipe the highest side root and we have eight pennies to undo the foot for free. The
+other side trees come off as before. We paid h − 3 out and one home. At 67 and 68
+that’s best possible. At 44 through 66 we’re one above the lower bound.
+   From 69 through 133 use the height-six foot already built for three marks with
+eight pennies. The h − 6 side trees each cost one mark. Seven spares take us up to
+127 squares, enough even at 133. Reverse the climb. Wipe the highest side root
+and the foot. The remaining side trees still have i + 4 pennies apiece when we undo
+them from the bottom up. We paid h − 3 out and two home. This play works at the
+change in the free reach room too. It never asks us to reach the entire height-133
+tree for free.
+   Why are there two possibilities in the table? At height 69, wiping just that highest
+side root gives us nine pennies for the foot. The free clean we know takes ten.
+That’s an obstacle to this particular way of getting home. It leaves a perfectly good
+question. Could we arrange to be somewhere else when the photograph is taken?
+696   I Working out the strip, the tree and the registers
+
+
+                I.22 Found, chosen, and what’s left
+               Put three loose pennies beside the printed penny on square zero. If you have all
+               afternoon and spend no marks, you can touch square 7. Ask for full pace and you
+               can touch only 6. What happened to that last square? At full pace every placement
+               has to count. Each square gets its penny once, so the pennies that finish on the strip
                have to sit there from the moment they go down. Count the free places between
                them and you can tell how much room there was to work in each gap.
                    If there’s no deadline, the pins on the board tell you which arrangements you
@@ -27885,15 +27970,15 @@ has to count. Each square gets its penny once, so the pennies that finish on the
                    What did we choose before we started playing? A placement or a lift takes one
                tick. A lift with a missing input takes a mark too. The penny printed on square zero
                comes with the strip. A loose penny holds one whole answer. Count that printed
-               penny in the stock and the very same three-loose-penny game takes four pennies in
-               all; its clock still reads the same. Price placements and lifts differently and you’ll
-               have to count the time again. Change what a register can hold and you get the
-               mixing race.
-                   Which parts did I get from somebody else? Take the strip first. Bennett’s rule for
-               building a trip out of shorter trips gives the wall when no pennies may be lifted for a
-                                                                 I.22 Found, chosen, and what’s left   695
+                                                                 I.22 Found, chosen, and what’s left   697
 
 
+penny in the stock and the very same three-loose-penny game takes four pennies in
+all; its clock still reads the same. Price placements and lifts differently and you’ll
+have to count the time again. Change what a register can hold and you get the
+mixing race.
+    Which parts did I get from somebody else? Take the strip first. Bennett’s rule for
+building a trip out of shorter trips gives the wall when no pennies may be lifted for a
 mark. Li, Tromp and Vitányi proved which arrangements you can reach and showed
 what to do with a paid lift. If you want to travel in time proportional to the length of
 the strip, Král’ovič gave a construction. If the job is to leave one penny alone with no
@@ -27928,22 +28013,22 @@ give a polynomial-time answer for every one of those questions. In the usual nam
 for the two classes, that would settle P = PSPACE in the affirmative. The hardness
 result for arbitrary boards leaves us free to keep looking for a rule for complete
 trees.
-    Even the clean finish on a tall tree has daylight between the counts. Leaving
-the root alone takes at least 2N − 1 ticks. The play on the page takes at most
-1.1 ( N + 1)1.585 through height 133 and at most N 2 at every height. We can put a
-ceiling on how long the job takes without knowing the fastest way to do it.
-    And which machine are we talking about? Give a register the mixing moves in
-this chapter and the proof tells you its reach. With no marks, at two, three and four
-696   I Working out the strip, the tree and the registers
+698   I Working out the strip, the tree and the registers
 
 
-                registers it also keeps time with pennies. At five it keeps time with them through
-                answer 28 and then wins: 89, 97 and 105 ticks against 91, 99 and 109. You can play
-                the first win yourself in Section I.8. Now change the job. Hand the machine a chain
-                of steps that each work only forwards. Give it a time budget for simulating the chain
-                reversibly, but let it choose how to use its memory. Does it need as much room as
-                Bennett’s method? That’s the Frank and Ammer question. The penny counts above
-                settle the game with the moves printed here.
+                   Even the clean finish on a tall tree has daylight between the counts. Leaving
+               the root alone takes at least 2N − 1 ticks. The play on the page takes at most
+               1.1 ( N + 1)1.585 through height 133 and at most N 2 at every height. We can put a
+               ceiling on how long the job takes without knowing the fastest way to do it.
+                   And which machine are we talking about? Give a register the mixing moves in
+               this chapter and the proof tells you its reach. With no marks, at two, three and four
+               registers it also keeps time with pennies. At five it keeps time with them through
+               answer 28 and then wins: 89, 97 and 105 ticks against 91, 99 and 109. You can play
+               the first win yourself in Section I.8. Now change the job. Hand the machine a chain
+               of steps that each work only forwards. Give it a time budget for simulating the chain
+               reversibly, but let it choose how to use its memory. Does it need as much room as
+               Bennett’s method? That’s the Frank and Ammer question. The penny counts above
+               settle the game with the moves printed here.
 Sources
 
 Take the first two entries. I wanted the words the Pointed Man says to Oblio. The
@@ -27981,8 +28066,8 @@ Allen and Unwin, 1969. Marxists Internet Archive, Hegel-by-HyperText, Being.
 Being, nothing and becoming open the first book; “Pure Being and pure nothing are,
 therefore, the same” is the site’s paragraph 134.
 
-                                                  697
-698   Sources
+                                                  699
+700   Sources
 
 
                 G. Spencer-Brown (1969). Laws of Form. London: George Allen and Unwin. The
@@ -28023,7 +28108,7 @@ therefore, the same” is the site’s paragraph 134.
                 10.1145/359810.359826. A test may have supplied neither a true nor a false result
                 yet. Scott gives a place to that possibility, “an extra element called ‘the undefined’,”
                 with a partial ordering read as “the information” a value carries.
-                                                                                         Sources   699
+                                                                                         Sources   701
 
 
 Francis Heylighen (1989). Causality as Distinction Conservation: a theory of
@@ -28064,7 +28149,7 @@ volume 42, pp. 230–265. DOI: 10.1112/plms/s2-42.1.230. The clerk keeps only a
 tape, a reading head, a current state and a card of rules. The appendix compares
 this way of specifying a calculation with Church’s. Section 1 has the figures of the
 answer and the rough notes, “It will only be these rough notes which will be liable
-700   Sources
+702   Sources
 
 
                 to erasure.” Section 2 defines the sequence computed as the figures the machine
@@ -28105,7 +28190,7 @@ answer and the rough notes, “It will only be these rough notes which will be l
                 in the Small Magellanic Cloud. Harvard College Observatory Circular 173, pp.
                 1–3. Leavitt compared how bright these stars appeared with the time each took to
                 brighten and fade. Once calibrated, that relation lets you estimate a star’s intrinsic
-                                                                                        Sources   701
+                                                                                        Sources   703
 
 
 brightness from its period and compare it with how bright it looks from here to
@@ -28146,7 +28231,7 @@ can do by shuffling its states on each letter. Allow a measurement after each le
 and it can also tell whether it has seen a b.
 Richard Dedekind (1888). Was sind und was sollen die Zahlen? Braunschweig:
 Vieweg. Dedekind calls a collection infinite when it matches one-to-one with a part
-702   Sources
+704   Sources
 
 
                 of itself that leaves something out. Move each hotel guest up one room and see
@@ -28185,7 +28270,7 @@ Vieweg. Dedekind calls a collection infinite when it matches one-to-one with a p
                 pointed him to Hilbert’s lecture notes.
                 Yves Lecerf (1963). Machines de Turing réversibles. Récursive insolubilité en n ∈ N
                 de l’équation u = θ n u, où θ est un “isomorphisme de codes.” Comptes Rendus
-                                                                                        Sources   703
+                                                                                        Sources   705
 
 
 de l’Académie des Sciences de Paris 257, pp. 2597–2600. English translation at
@@ -28225,7 +28310,7 @@ Jean-Éric Pin (1992). On reversible automata. In LATIN ’92, 1st Latin America
 Symposium on Theoretical Informatics, Lecture Notes in Computer Science 583,
 Springer, pp. 401–416. DOI: 10.1007/BFb0023844. What automata whose letters
 never land two states on one can recognize. Cited through Pin’s 1987 paper, On
-704   Sources
+706   Sources
 
 
                 the languages accepted by finite reversible automata, in Automata, Languages and
@@ -28266,7 +28351,7 @@ never land two states on one can recognize. Cited through Pin’s 1987 paper, On
                 is the number of states (p. 3).
                 Tommaso Toffoli (1980). Reversible computing. In Automata, Languages and
                 Programming (ICALP 1980), Lecture Notes in Computer Science 85, Springer, pp.
-                                                                                        Sources   705
+                                                                                        Sources   707
 
 
 632–644. DOI: 10.1007/3-540-10003-2_104. Give the gates extra wires initial-
@@ -28307,7 +28392,7 @@ DOI: 10.1038/ncomms8669; arXiv: 1211.1037. For an AND gate, three different
 input pairs can give the same zero. When all four inputs are possible and the gate
 must always give the right answer, their ideal work bound is k B T ln 3, or about 1.6
 times the work unit k B T ln 2 at temperature T.
-706   Sources
+708   Sources
 
 
                 G. H. Hardy (1940). A Mathematician’s Apology. Cambridge University Press. Hardy
@@ -28347,7 +28432,7 @@ times the work unit k B T ln 2 at temperature T.
                 ings of the Third Annual ACM Symposium on Theory of Computing (STOC ’71), pp.
                 151–158. DOI: 10.1145/800157.805047. For a formula built out of true-or-false
                 variables, try handing me a choice of values. I can check whether it makes the
-                                                                                          Sources   707
+                                                                                          Sources   709
 
 
 formula true just by following the formula. Cook shows how to turn a whole class
@@ -28386,7 +28471,7 @@ this paper.
 Dean P. Foster and Robert A. Stine (2008). α-investing: a procedure for sequential
 control of expected false discoveries. Journal of the Royal Statistical Society, Series
 B 70(2), pp. 429–444. DOI: 10.1111/j.1467-9868.2007.00643.x. Each test spends
-708   Sources
+710   Sources
 
 
                 some of an allowance. A result that passes the test earns some back. You can keep
@@ -28425,7 +28510,7 @@ B 70(2), pp. 429–444. DOI: 10.1111/j.1467-9868.2007.00643.x. Each test spends
                 the older mock sale.
                 Alvaro Martinelli (1983). The Ledger of Cristianus Lomellinus and Dominicus De
                 Garibaldo, Stewards of the City of Genoa (1340–41). Abacus 19(2), pp. 83–118.
-                                                                                          Sources   709
+                                                                                          Sources   711
 
 
 DOI: 10.1111/j.1467-6281.1983.tb00242.x. The Genoa treasurers’ ledger for 1340,
@@ -28464,7 +28549,7 @@ Supreme Court of the United States (2005). Arthur Andersen LLP v. United States,
 544 U.S. 696. The conviction reversed over the jury instructions.
 The Royal Society. History of the Royal Society. Web page at royalsociety.org, history.
 First meeting 28 November 1660, and the motto Nullius in verba.
-710   Sources
+712   Sources
 
 
                 Lorenzo Valla (c. 1440). De falso credita et ementita Constantini donatione decla-
@@ -28506,7 +28591,7 @@ First meeting 28 November 1660, and the motto Nullius in verba.
                 and Brillouin, which puts an entropy cost of at least k ln 2 per bit at the measurement.
                 Compare Bennett’s account above, where the demon still owes a blank memory for
                 the next round.
-                                                                                              Sources   711
+                                                                                              Sources   713
 
 
 Arthur S. Eddington (1928). The Nature of the Physical World. Cambridge University
@@ -28547,7 +28632,7 @@ factor.”
 Edwin T. Jaynes (1965). Gibbs vs Boltzmann entropies. American Journal of Physics
 33(5), pp. 391–398. DOI: 10.1119/1.1971557. Entropy as “an anthropomorphic
 concept,” a phrase he credits to Wigner (p. 398).
-712   Sources
+714   Sources
 
 
                 Edwin T. Jaynes (1989). Clearing up Mysteries: The Original Goal. In John
@@ -28588,7 +28673,7 @@ concept,” a phrase he credits to Wigner (p. 398).
                 vanish.
                 Hans Reichenbach (1956). The Direction of Time. University of California Press,
                 Berkeley. Rovelli credits him as the first to notice that any measurement dissipates.
-                                                                                       Sources   713
+                                                                                       Sources   715
 
 
 Richard Rhodes (1986). The Making of the Atomic Bomb. Simon and Schuster, New
@@ -28625,7 +28710,7 @@ validation of the generalized Jarzynski equality. Nature Physics 6(12), pp. 988�
 DOI: 10.1038/nphys1821. A particle jiggled upward by chance. When the camera
 saw it had climbed, the apparatus changed the forces so that it could keep some of
 that gain.
-714   Sources
+716   Sources
 
 
                 Chapter 7. Looking through a window
@@ -28664,7 +28749,7 @@ that gain.
                 10.1145/77648.77649. One inference in their logic starts with two beliefs. I trust
                 you to decide a particular question, and I believe you accept a particular answer to
                 it. On those premises I may accept that answer too.
-                                                                                        Sources   715
+                                                                                        Sources   717
 
 
 Alessandro Chiesa and Eran Tromer (2010). Proof-carrying data and hearsay ar-
@@ -28703,7 +28788,7 @@ Sanford C. Goldberg (2010). Relying on Others: An Essay in Epistemology. Oxford
 University Press. The weight put on the process behind the speaker’s word.
 Shafi Goldwasser, Silvio Micali and Charles Rackoff (1985). The Knowledge
 Complexity of Interactive Proof-Systems. Proceedings of the 17th Annual
-716   Sources
+718   Sources
 
 
                 ACM Symposium on Theory of Computing (STOC ’85), pp. 291–304. DOI:
@@ -28743,7 +28828,7 @@ Complexity of Interactive Proof-Systems. Proceedings of the 17th Annual
                 Problems. Journal of Basic Engineering 82(1), pp. 35–45. DOI: 10.1115/1.3662552.
                 The filter combines a prediction from a model of motion with a noisy reading to
                 estimate where a moving object is.
-                                                                                          Sources   717
+                                                                                          Sources   719
 
 
 Rudolf E. Kalman (1960). On the general theory of control systems. Proceedings
@@ -28784,7 +28869,7 @@ section 23. Modernized text of Book I. Locke asks how much you know for yourself
 when your entire reason for believing something is that someone else said so.
 Leonard A. McGee and Stanley F. Schmidt (1985). Discovery of the Kalman Filter as
 a Practical Tool for Aerospace and Industry. NASA Technical Memorandum 86847,
-718   Sources
+720   Sources
 
 
                 Ames Research Center. NTRS at ntrs.nasa.gov, 19860003843. Kalman’s visit to Ames
@@ -28823,7 +28908,7 @@ a Practical Tool for Aerospace and Industry. NASA Technical Memorandum 86847,
                 Demosthenis Teneketzis (1995). Diagnosability of discrete-event systems. IEEE
                 Transactions on Automatic Control 40(9), pp. 1555–1575. DOI: 10.1109/9.412626.
                 After a hidden fault, can a bounded number of further events always bring enough
-                                                                                        Sources   719
+                                                                                        Sources   721
 
 
 evidence to tell that it happened? The bound must work on every continuing run
@@ -28864,7 +28949,7 @@ policies: formally verified, tag-based security monitors. Proceedings of the 201
 IEEE Symposium on Security and Privacy, pp. 813–830. DOI: 10.1109/SP.2015.55.
 At each instruction a monitor checks tags attached to the machine’s data. The
 authors prove the guarantees of the policies they implement.
-720   Sources
+722   Sources
 
 
                 James P. Anderson (1972). Computer Security Technology Planning Study, Volume
@@ -28904,7 +28989,7 @@ authors prove the guarantees of the policies they implement.
                 Eric Budish (2025). Trust at Scale: The Economic Limits of Cryptocurrencies
                 and Blockchains. The Quarterly Journal of Economics 140(1), pp. 1–62. DOI:
                 10.1093/qje/qjae033. Budish compares the recurring cost of honest participation
-                                                                                            Sources   721
+                                                                                            Sources   723
 
 
 with the one-time gain someone might obtain by undermining the system. The
@@ -28944,7 +29029,7 @@ Stanford Encyclopedia of Philosophy entry on epistemic logic, Stanford Encyclope
 of Philosophy, entry logic-epistemic.
 Andrei N. Kolmogorov (1965). Three approaches to the quantitative definition of
 information. Problems of Information Transmission 1(1), pp. 1–7; reprinted in
-722   Sources
+724   Sources
 
 
                 International Journal of Computer Mathematics 2 (1968), pp. 157–168. DOI of the
@@ -28983,7 +29068,7 @@ information. Problems of Information Transmission 1(1), pp. 1–7; reprinted in
                 you used the same way of deciding, would you still believe it?
                 Daniel Oberhaus (2018). The World’s Oldest Blockchain Has Been Hiding in the New
                 York Times Since 1995. Vice (Motherboard), 27 August 2018. Article at vice.com,
-                                                                                         Sources   723
+                                                                                         Sources   725
 
 
 what was the first blockchain. Surety’s weekly hash under “Notices & Lost and
@@ -29025,7 +29110,7 @@ theory, the reading “by stage n the Creating Subject has made A evident,” an
 subject who can’t simply accept a proof from outside.
 L. E. J. Brouwer (1948). Essentieel-negatieve eigenschappen. Proceedings of the
 Koninklijke Nederlandse Akademie van Wetenschappen 51, pp. 963–964; also
-724   Sources
+726   Sources
 
 
                 Indagationes Mathematicae 10. English translation, Essentially negative properties,
@@ -29064,7 +29149,7 @@ Koninklijke Nederlandse Akademie van Wetenschappen 51, pp. 963–964; also
                 proof,” as quoted in secondary accounts; I haven’t seen the original.
                 MacTutor History of Mathematics. Percy John Heawood (J. J. O’Connor and E. F.
                 Robertson). University of St Andrews. MacTutor biography, Heawood. Lecturer
-                                                                                       Sources   725
+                                                                                       Sources   727
 
 
 at Durham from 1887, and, in G. A. Dirac’s words, “often accompanied by a dog,
@@ -29104,7 +29189,7 @@ dations of Mathematics 47, North-Holland, Amsterdam, pp. 138–186. DOI:
 at stage n. Kreisel’s own page not seen; his three axioms are taken here from the
 Stanford Encyclopedia’s entry and from Dean and Kurokawa, who differ on the
 never-forgetting rule.
-726   Sources
+728   Sources
 
 
                 Jeffrey C. Lagarias (ed.) (2011). The Kepler Conjecture: The Hales–Ferguson Proof.
@@ -29143,7 +29228,7 @@ never-forgetting rule.
                 World Health Organization and UNICEF (2007). WHO and UNICEF urge donors and
                 member states to fund and expand use of vaccine vial monitors to ensure effective
                 immunization. Joint press release, Geneva, 3 May 2007. Release at gavi.org. The
-                                                                                           Sources   727
+                                                                                           Sources   729
 
 
 first monitors on oral polio vaccine in 1996, with an inner square that darkens with
@@ -29182,7 +29267,7 @@ MacTutor History of Mathematics. The four colour theorem (J. J. O’Connor and E
 F. Robertson). University of St Andrews. MacTutor history topic, The four colour
 theorem. De Morgan’s letter to Hamilton of 23 October 1852, asking for “a reason
 for a fact which I did not know was a fact.”
-728   Sources
+730   Sources
 
 
                 László Fejes Tóth (1953). Lagerungen in der Ebene, auf der Kugel und im Raum.
@@ -29222,7 +29307,7 @@ for a fact which I did not know was a fact.”
                 Bolyai and Lobachevsky.
                 George Boole (1847). The Mathematical Analysis of Logic, Being an Essay towards
                 a Calculus of Deductive Reasoning. Macmillan, Barclay and Macmillan, Cambridge.
-                                                                                         Sources   729
+                                                                                         Sources   731
 
 
 George Boole (1854). An Investigation of the Laws of Thought. Walton and Maberly,
@@ -29261,7 +29346,7 @@ Gottlob Frege (1903). Grundgesetze der Arithmetik, vol. II. Hermann Pohle, Jena.
 The appendix answering Russell, which opens on how unwelcome it is for a scientific
 writer to have a foundation shaken after the work is finished. MacTutor extract,
 Frege10.
-730   Sources
+732   Sources
 
 
                 Peter D. Grünwald (2005). A tutorial introduction to the minimum description
@@ -29301,7 +29386,7 @@ Frege10.
                 they can do their work (MIT Classics, Book VII).
                 Iamblichus (c. AD 300). On the Pythagorean Life. Translated by Thomas Taylor
                 as Iamblichus’ Life of Pythagoras, A. J. Valpy, London, 1818. Project Gutenberg
-                                                                                      Sources   731
+                                                                                      Sources   733
 
 
 63300. Chapter XVIII tells a drowning story about Hippasus and a solid with twelve
@@ -29341,7 +29426,7 @@ qualification called a habilitation and could finally lecture in her own name.
 MacTutor History of Mathematics. Farkas Wolfgang Bolyai. University of St Andrews.
 MacTutor biography, Bolyai Farkas. His letter of 4 April 1820 begging his son to
 leave the parallels alone.
-732   Sources
+734   Sources
 
 
                 Michael Makkai (1998). Towards a categorical foundation of mathematics. In J. A.
@@ -29380,7 +29465,7 @@ leave the parallels alone.
                 Plato. Timaeus 50c–56b. Translated by W. R. M. Lamb. Perseus Digital Library text,
                 Perseus:text:1999.01.0180. The receptacle that takes impressions, the two right
                 triangles, and the four elements as regular solids.
-                                                                                          Sources   733
+                                                                                          Sources   735
 
 
 Proclus. A Commentary on the First Book of Euclid’s Elements. Translated by Glenn
@@ -29419,7 +29504,7 @@ Oxford University Press, New York. DOI: 10.1093/0195139305.001.0001.
 Theodore Sider (2011). Writing the Book of the World. Oxford University Press,
 Oxford. DOI: 10.1093/acprof:oso/9780199697908.001.0001. “The world has a
 distinguished structure, a privileged description” is in the preface, and “structure is
-734   Sources
+736   Sources
 
 
                 a worldly, not conceptual or linguistic, matter” in chapter 1, as read in the author’s
@@ -29461,7 +29546,7 @@ distinguished structure, a privileged description” is in the preface, and “s
                 Maurice Clint (1973). Program proving: Coroutines. Acta Informatica 2(1), pp.
                 50–63. DOI: 10.1007/BF00571463. The earliest use of auxiliary variables Owicki
                 and Gries had found.
-                                                                                     Sources   735
+                                                                                     Sources   737
 
 
 Bob Coecke, Tobias Fritz and Robert W. Spekkens (2016). A mathematical
@@ -29499,7 +29584,7 @@ Languages and Systems 34(3), 2012, article 14, DOI: 10.1145/2362389.2362393.
 Martin Hofmann and Steffen Jost (2003). Static prediction of heap space usage
 for first-order functional programs. Proceedings of POPL 2003, pp. 185–197. DOI:
 10.1145/604131.604148. The checker assigns credit to the data a program holds.
-736   Sources
+738   Sources
 
 
                 As the program works on those data, that credit helps bound how much heap space
@@ -29538,7 +29623,7 @@ for first-order functional programs. Proceedings of POPL 2003, pp. 185–197. DO
                 Richard fitz Nigel (c. 1180). The Dialogue Concerning the Exchequer (Dialogus
                 de Scaccario). Translated in Ernest F. Henderson, Select Historical Documents
                 of the Middle Ages, George Bell and Sons, London, 1896. Avalon Project text
-                                                                                       Sources   737
+                                                                                       Sources   739
 
 
 at avalon.law.yale.edu, excheq. Modern edition and translation by Emilie Amt,
@@ -29577,7 +29662,7 @@ living heritage, the great fire. Two cart-loads of tally sticks, unused since 18
 burned in the stoves under the House of Lords.
 Gavin Wood (2014). Ethereum: A Secure Decentralised Generalised Transaction
 Ledger (the yellow paper). Current version at ethereum.github.io, paper. The
-738   Sources
+740   Sources
 
 
                 appendix gives the gas schedule used to account for work during an Ethereum
@@ -29618,7 +29703,7 @@ Ledger (the yellow paper). Current version at ethereum.github.io, paper. The
                 Julien Dutant (2015). The Legend of the Justified True Belief Analysis. Philosophical
                 Perspectives 29(1), pp. 95–145. DOI: 10.1111/phpe.12061. Known here only from
                 its abstract and summaries.
-                                                                                        Sources   739
+                                                                                        Sources   741
 
 
 Euclid. Elements, Book X. D. E. Joyce’s online edition. The book on lengths that
@@ -29657,7 +29742,7 @@ and the Men Who Flew Them. Doubleday, Garden City, New York. The talk after the
 crash that the airplane was “too much airplane for one pilot to handle.”
 Lester R. Ford Jr.   and Selmer M. Johnson (1959).                  A Tournament
 Problem.   American Mathematical Monthly 66(5), pp.               387–389.  DOI:
-740   Sources
+742   Sources
 
 
                 10.1080/00029890.1959.11989306. Their sorting plan starts by comparing
@@ -29695,7 +29780,7 @@ Problem.   American Mathematical Monthly 66(5), pp.               387–389.  DO
                 Bertrand Russell (1948). Human Knowledge: Its Scope and Limits. George Allen
                 and Unwin, London. A stopped clock can tell you the right time if you happen to
                 look at the right moment. What grounds did you have for trusting it?
-                                                                                        Sources   741
+                                                                                        Sources   743
 
 
 Krister Segerberg (1998). Irrevocable Belief Revision in Dynamic Doxastic Logic.
@@ -29735,7 +29820,7 @@ Trench, Trubner, London, 1925. Sultan and the two sticks.
 Dennis V. Lindley (1956). On a Measure of the Information Provided by an
 Experiment. Annals of Mathematical Statistics 27(4), pp. 986–1005. DOI:
 10.1214/aoms/1177728069.
-742   Sources
+744   Sources
 
 
                 Janet Metcalfe (1986). Premonitions of insight predict impending error. Journal of
@@ -29775,7 +29860,7 @@ Experiment. Annals of Mathematical Statistics 27(4), pp. 986–1005. DOI:
                 Mechanics, Cambridge University Press, chapter page at cambridge.org. Bell asks
                 what a measurement in this model has actually recorded after a finite wait. Agree-
                 ment in the infinite-time limit alone gives no exact collapse at a particular tick.
-                                                                                      Sources   743
+                                                                                      Sources   745
 
 
 Thomas Blanchard (2024). Causation and the Time-Asymmetry of Knowl-
@@ -29815,7 +29900,7 @@ in Radio Review 1(3), pp. 143–146.
 W. H. Eccles and F. W. Jordan (1920). Improvements in ionic relays. British
 patent GB 148,582, filed 21 June 1918, published 5 August 1920. Google Patents,
 GB148582A. The two-valve circuit that became the flip-flop.
-744   Sources
+746   Sources
 
 
                 Yu. L. Ershov (1968). A hierarchy of sets. I. Algebra and Logic 7, pp. 25–43;
@@ -29855,7 +29940,7 @@ GB148582A. The two-valve circuit that became the flip-flop.
                 Klaus Hepp (1972). Quantum theory of measurement and macroscopic observables.
                 Helvetica Physica Acta 45, p. 237. The Coleman-Hepp model. Cited through Bell’s
                 1975 paper, not read in the original.
-                                                                                        Sources   745
+                                                                                        Sources   747
 
 
 Erik C. W. Krabbe (2001). The problem of retraction in critical discussion. Synthese
@@ -29895,7 +29980,7 @@ square and never erase one.
 Wikipedia. Programmable ROM, History section. Wikipedia, Programmable ROM.
 Chow’s invention at Arma in 1956, at the Air Force’s request, to hold the targeting
 constants of the Atlas computer, and “burn” as the patent’s word.
-746   Sources
+748   Sources
 
 
                 David H. Wolpert (1992). Memory systems, computation, and the second law of
@@ -29936,7 +30021,7 @@ constants of the Atlas computer, and “burn” as the patent’s word.
                 A. P. Ershov (1958). On programming of arithmetic operations. Communications
                 of the ACM 1(8), pp. 3–6. DOI: 10.1145/368892.368907. Translated by Morris D.
                 Friedman from Doklady Akademii Nauk SSSR 118(3), 1958, pp. 427–430. Never
-                                                                                           Sources   747
+                                                                                           Sources   749
 
 
 working out the same expression twice, in time that grows with the number of
@@ -29976,7 +30061,7 @@ Ronald L. Rivest and Adi Shamir (1982). How to reuse a “write-once” memory.
 Information and Control 55, pp. 1–19. Author’s copy at people.csail.mit.edu. Bit
 positions that start at 0 and may later be “irreversibly overwritten” with a 1 (p. 1); a
 one-bit value written t times takes t of them (p. 6).
-748   Sources
+750   Sources
 
 
                 R. Kent Treiber (1986). Systems Programming: Coping with Parallelism. Research
@@ -30018,7 +30103,7 @@ one-bit value written t times takes t of them (p. 6).
                 November 2006. Author’s text at math.stanford.edu, Godel-IAS. The announcement
                 at Königsberg met with general incomprehension except from von Neumann, and
                 von Neumann’s letter of 20 November 1930.
-                                                                                        Sources   749
+                                                                                        Sources   751
 
 
 Kurt Gödel (1951). Some basic theorems on the foundations of mathematics and
@@ -30057,7 +30142,7 @@ Bulletin of Symbolic Logic 16(2), pp. 189–239. DOI: 10.2178/bsl/1286889124.
 Extended abstract in Computer Science Logic 2009, Lecture Notes in Computer
 Science 5771, pp. 24–39. “This little gem is stated unbilled and proved (completely)
 in the last two lines of §2 of the short note Kleene [1938].”
-750   Sources
+752   Sources
 
 
                 Caspar Oesterheld (2019). Robust program equilibrium. Theory and Decision 86(1),
@@ -30097,7 +30182,7 @@ in the last two lines of §2 of the short note Kleene [1938].”
                 possible number of members.” Text of §100 at fair-use.org, s100.
                 Bertrand Russell (1906). Les paradoxes de la logique. Revue de métaphysique et
                 de morale 14, pp. 627–650. The first printing of Berry’s paradox, credited to G. G.
-                                                                                      Sources   751
+                                                                                      Sources   753
 
 
 Berry; for Berry’s work as a junior librarian at the Bodleian see Wikipedia, Berry
@@ -30137,7 +30222,7 @@ Programs. Advances in Cryptology, CRYPTO 2013. arXiv: 1211.1080. Read in the
 arXiv text. One-time programs “based solely on quantum information, do not exist,
 even with computational assumptions,” apart from a class of functions for which
 running the program again gives nothing away.
-752   Sources
+754   Sources
 
 
                 Vitalik Buterin (2016). EIP-150: Gas cost changes for IO-heavy operations. Ethereum
@@ -30177,7 +30262,7 @@ running the program again gives nothing away.
                 evident logging. Proceedings of the 18th USENIX Security Symposium, Montreal.
                 Conference page at usenix.org. Logs built on hash trees at Rice University, with short
                 proofs that an entry is in and that a later version extends an earlier one.
-                                                                                            Sources   753
+                                                                                            Sources   755
 
 
 Joe DeBlasio, for the Chrome CT team (2025). Discussion: removal of one-6962-log
@@ -30217,7 +30302,7 @@ Vipul Goyal, Yuval Ishai, Amit Sahai, Ramarathnam Venkatesan and Akshay Wadia
 (2010). Founding Cryptography on Tamper-Proof Hardware Tokens. Theory of
 Cryptography Conference (TCC 2010). Read in the Cryptology ePrint Archive text,
 report 2010/153. Theorem 13: tokens that are one-time memories for single bits
-754   Sources
+756   Sources
 
 
                 are enough, with no further assumption, for a class of two-party computations that
@@ -30257,7 +30342,7 @@ report 2010/153. Theorem 13: tokens that are one-time memories for single bits
                 Devon O’Brien (2018). Certificate Transparency Enforcement in Google Chrome.
                 Certificate Transparency Policy group, 6 February 2018. Google Groups post,
                 chromium.org ct-policy, thread wHILiYf31DE. Certificates issued after 30 April
-                                                                                            Sources   755
+                                                                                            Sources   757
 
 
 2018 must comply with Chrome’s CT policy or are not trusted, with a full-page
@@ -30295,7 +30380,7 @@ and Paulo Verissimo (2013). Efficient Byzantine fault-tolerance. IEEE Transactio
 on Computers 62(1), pp. 16–30. DOI: 10.1109/TC.2011.221. In MinBFT the copies
 use a trusted counter service. With that service the system can reach agreement
 with 2 f + 1 copies when at most f are faulty.
-756   Sources
+758   Sources
 
 
                 Chapter 19. Which box is worth keeping
@@ -30334,7 +30419,7 @@ with 2 f + 1 copies when at most f are faulty.
                 Philippe Allard Guérin, Veronika Baumann, Flavio Del Santo and Časlav Brukner
                 (2021). A no-go theorem for the persistent reality of Wigner’s friend’s perception.
                 Communications Physics 4, 93. DOI: 10.1038/s42005-021-00589-1.
-                                                                                          Sources   757
+                                                                                          Sources   759
 
 
 J. J. Halliwell (1999). Somewhere in the universe: Where is the information stored
@@ -30373,7 +30458,7 @@ does the wave packet collapse? Physical Review D 24(6), pp. 1516–1525. DOI:
 10.1103/PhysRevD.24.1516.
 Wojciech H. Zurek (2009). Quantum Darwinism. Nature Physics 5(3), pp. 181–188.
 DOI: 10.1038/nphys1202; arXiv: 0903.5082v1.
-758   Sources
+760   Sources
 
 
                 Chapter 20. Heat
@@ -30413,7 +30498,7 @@ DOI: 10.1038/nphys1202; arXiv: 0903.5082v1.
                 at the start of Part II.
                 Massimiliano Esposito, Katja Lindenberg and Christian Van den Broeck (2010).
                 Entropy production as correlation between system and reservoir. New Journal of
-                                                                                         Sources   759
+                                                                                         Sources   761
 
 
 Physics 12, 013013. DOI: 10.1088/1367-2630/12/1/013013. Not read here; Reeb
@@ -30452,7 +30537,7 @@ Landauer’s principle in a feedback trap. Physical Review Letters 113, 190601. 
 and the control that squashes nothing at 0.05 ± 0.03 kT, in the same trap.
 Ryoichi Kawai, Juan M. R. Parrondo and Christian Van den Broeck (2007). Dis-
 sipation: the phase-space perspective. Physical Review Letters 98, 080602. DOI:
-760   Sources
+762   Sources
 
 
                 10.1103/PhysRevLett.98.080602. The detailed version of Jarzynski’s equality for a
@@ -30492,7 +30577,7 @@ sipation: the phase-space perspective. Physical Review Letters 98, 080602. DOI:
                 absolutely irreversible processes. Physical Review E 90, 042110. DOI: 10.1103/Phys-
                 RevE.90.042110; arXiv: 1401.4494. Absolute irreversibility, and the free expansion
                 of a gas from one part of a box split in the ratio l to 1 minus l.
-                                                                                            Sources   761
+                                                                                            Sources   763
 
 
 John D. Norton (2005). Eaters of the Lotus: Landauer’s Principle and the Return
@@ -30532,7 +30617,7 @@ explicitly.”
 David Reeb and Michael M. Wolf (2014). An improved Landauer principle with
 finite-size corrections. New Journal of Physics 16, 103011. DOI: 10.1088/1367-
 2630/16/10/103011; arXiv: 1306.4352. Their heat bound assumes a reservoir that
-762   Sources
+764   Sources
 
 
                 starts thermal and uncorrelated with the memory, and a combined motion that is
@@ -30573,7 +30658,7 @@ finite-size corrections. New Journal of Physics 16, 103011. DOI: 10.1088/1367-
                 RevLett.121.070601; arXiv: 1802.06554.
                 Kousuke Shizume (1995). Heat generation required by information erasure. Physical
                 Review E 52(4), pp. 3495–3499. DOI: 10.1103/PhysRevE.52.3495. Not read here;
-                                                                                         Sources   763
+                                                                                         Sources   765
 
 
 Reeb and Wolf name it among derivations of Landauer’s floor in which the second
@@ -30615,7 +30700,7 @@ Chapter 21. Keeping without the heat
 E. Aprile and 177 coauthors, for the XENON collaboration (2026). Challenging
 spontaneous quantum collapse with the XENONnT dark matter detector. Physical
 Review Letters 136, 120201. DOI: 10.1103/2jm3-4976; arXiv: 2506.05507. The
-764   Sources
+766   Sources
 
 
                 values first proposed for the CSL model “are experimentally excluded for the first
@@ -30655,7 +30740,7 @@ Review Letters 136, 120201. DOI: 10.1103/2jm3-4976; arXiv: 2506.05507. The
                 New York. The essay Unity of Knowledge, an address given in October 1954 for
                 the bicentennial of Columbia University, first printed in The Unity of Knowledge
                 (Doubleday, 1955). The line about permanent marks on a photographic plate is on
-                                                                                         Sources   765
+                                                                                         Sources   767
 
 
 p. 73, where the sentence ends with electrons entering the emulsion, not with water
@@ -30695,7 +30780,7 @@ memory with state transitions described by an arbitrary directed acyclic graph.
 IEEE Transactions on Information Theory 45(1), pp. 308–313. Copy at uni-due.de.
 Theorem 3.2 (p. 309): the most a cell holds over T writes is the logarithm of the
 number of T-step chains in its order of what can be reached from what.
-766   Sources
+768   Sources
 
 
                 Li Gao, Marius Junge and Nicholas LaRacuente (2020). Fisher information and
@@ -30735,7 +30820,7 @@ number of T-step chains in its order of what can be reached from what.
                 atoms came partly back around.
                 Ville Salo and Ilkka Törmä (2014). Complexity of Conjugacy, Factoring and Embed-
                 ding for Countable Sofic Shifts of Rank 2. arXiv: 1408.6695. Read in the arXiv text
-                                                                                       Sources   767
+                                                                                       Sources   769
 
 
 for Lemma 3, which gives the number of rounds for a countable space of lists that
@@ -30776,7 +30861,7 @@ the entropy), read as stated with its hypotheses checked: the logarithmic mean
 is regular by Wirth’s Proposition 6.12, since Theorem 5.1 holds for the arithmetic
 mean too. The proof also uses Muratori and Savaré’s Theorem 3.5 and Li, Junge
 and LaRacuente’s Lemma 2.15, which were not read.
-768   Sources
+770   Sources
 
 
                 What does that give our box? Corollary 2.9 gives the modified logarithmic Sobolev
@@ -30818,7 +30903,7 @@ and LaRacuente’s Lemma 2.15, which were not read.
                 Michael Codish, Luís Cruz-Filipe, Michael Frank and Peter Schneider-Kamp (2014).
                 Twenty-five comparators is optimal when sorting nine inputs (and twenty-nine
                 for ten). arXiv: 1405.5754. Read in the arXiv text (version 3) for the abstract
-                                                                                          Sources   769
+                                                                                          Sources   771
 
 
 and section 2, which say Floyd and Knuth gave sorting networks of the fewest
@@ -30859,7 +30944,7 @@ Reversible and Irreversible Space-Time Complexity Classes. arXiv: 1708.08480; th
 arXiv note says versions dated 1997 to 2001 were on the web before. Known here
 from its abstract: they conjecture that Bennett’s reduction is the best there is for
 iterating a one-way function, and give “an oracle-relativized proof of the separation,
-770   Sources
+772   Sources
 
 
                 and of a lower bound on space for linear-time reversible simulations.” I haven’t read
@@ -30900,7 +30985,7 @@ iterating a one-way function, and give “an oracle-relativized proof of the sep
                 4.3, that leaving only the root pebbled on the tree one level taller takes two pebbles
                 more than a run that pebbles the root and clears the tree, and Theorem 4.9, that
                 both take the height plus a number that grows like the iterated logarithm.
-                                                                                         Sources   771
+                                                                                         Sources   773
 
 
 Klaus-Jörn Lange, Pierre McKenzie and Alain Tapp (2000). Reversible space equals
@@ -30942,7 +31027,7 @@ The paper defines the fewest erasures of a winning schedule, notes it is zero up
 2S−1 and at least one beyond, and plots it, but gives no closed form.
 Tetsuo Yokoyama (2026). The exact growth rate of space-optimal reversible pebbling
 on chains. arXiv: 2609.15062. Read in the arXiv text for Theorem 1.2, that at the
-772   Sources
+774   Sources
 
 
                 clean endpoint n = 2 p−1 with p pebbles, the fewest moves grow like n1.3317... ,
@@ -30983,7 +31068,7 @@ on chains. arXiv: 2609.15062. Read in the arXiv text for Theorem 1.2, that at th
                 Xavier Coiteux-Roy and Stefan Wolf (2022). Key Agreement and Oblivious Transfer
                 from Free-Energy Limitations. arXiv: 2206.01501. Read in the arXiv text, pp. 8–14.
                 Definition 1 (p. 8) is a logically reversible Turing machine with an “initially blank
-                                                                                         Sources   773
+                                                                                         Sources   775
 
 
 free-energy tape” among its tapes, and Definition 2 measures what a run consumes
@@ -31023,7 +31108,7 @@ Millennium Problems. Announced at a meeting in Paris on 24 May 2000, a million
 dollars each; P versus NP is listed as unsolved and Navier–Stokes as active.
 Ming Li and Paul Vitányi (1996). Reversibility and adiabatic computation: trading
 time and space for energy. Proceedings of the Royal Society of London A 452, pp.
-774   Sources
+776   Sources
 
 
                 769–789. DOI: 10.1098/rspa.1996.0039; arXiv: quant-ph/9703022. One unit of
@@ -31065,7 +31150,7 @@ time and space for energy. Proceedings of the Royal Society of London A 452, pp.
                 discover the exact value of the LVar.”
                 Robert K. Merton (1957). Priorities in Scientific Discovery: A Chapter in the
                 Sociology of Science. American Sociological Review 22(6), pp. 635–659. DOI:
-                                                                                      Sources   775
+                                                                                      Sources   777
 
 
 10.2307/2089193. What happens when two people find the same thing and each
