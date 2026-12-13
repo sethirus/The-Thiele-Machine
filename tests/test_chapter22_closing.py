@@ -68,12 +68,13 @@ def test_every_other_row_is_shown_cited_or_chosen() -> None:
 
 
 @pytest.mark.coq
-@pytest.mark.parametrize("game", ["four", pytest.param("five", marks=pytest.mark.per_test_timeout(1860)), "tree"])
+@pytest.mark.parametrize("game", ["four", pytest.param("five", marks=pytest.mark.per_test_timeout(3660)), "tree"])
 def test_distance_certificate_is_accepted(game: str) -> None:
-    if not shutil.which("coqc") or not shutil.which("ocamlopt"):
+    # The five-register layers are rebuilt inside the Coq kernel (about 40 minutes, 5.5 GB); no OCaml.
+    if not shutil.which("coqc") or (game != "five" and not shutil.which("ocamlopt")):
         pytest.skip("requires Coq and the native OCaml compiler")
     subprocess.run([sys.executable, str(ROOT / "scripts" / "check_ch22_layers.py"), game],
-                   cwd=ROOT, check=True, timeout=1800 if game == "five" else 900)
+                   cwd=ROOT, check=True, timeout=3600 if game == "five" else 900)
 
 
 @pytest.mark.per_test_timeout(240)

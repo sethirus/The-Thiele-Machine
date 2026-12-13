@@ -140,6 +140,7 @@ WAIVED_FILES = [
     # The short checks beside the book state their machines as hypotheses on the
     # standard library alone; the book, not the foundation chain, is what they check.
     "monograph/checks/certificates/pace_groups.v",
+    "monograph/checks/certificates/plain_five_replay.v",
     "monograph/checks/ch00_free_alone.v",
     "monograph/checks/ch00_free_breaker_odds.v",
     "monograph/checks/ch00_free_breaker_quantum.v",

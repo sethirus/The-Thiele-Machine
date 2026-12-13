@@ -86,7 +86,7 @@ Contents
 
 25 Time, space and the toll (book chapter 22)                                                   87
   25.1 Which pennies tell you the whole word? . . . . . . . . . . . . . . . . . . . . . . . 95
-  25.2 How soon can a register show the answer? . . . . . . . . . . . . . . . . . . . . . . 107
+  25.2 How soon can a register show the answer? . . . . . . . . . . . . . . . . . . . . . . 108
   25.3 What four registers can do after answer ten . . . . . . . . . . . . . . . . . . . . . 109
 
 
@@ -5887,14 +5887,17 @@ game reaches with two registers and up to five marks and with three registers an
 monograph/checks/ch22_mixexact_search.cpp does the same on every board reached with
 three registers and up to four marks, and on larger samples.
 Remark 25.29 (What is proved with marks). The proof of Theorem 25.14 uses that nothing is
-erased at one point only: the moves (Π−  1)
-                                           −1 run a stretch of the play backward. With a mark in
+erased at one point only: the moves (Π−
+                                      1)
+                                         −1 run a stretch of the play backward. With a mark in
 
 that stretch they cannot be run backward, and Proposition 25.12 shows the conclusion then
 fails: Nmax (2, 1) = 4 by Theorem 25.7, and Proposition 25.11 holds the fifth answer with two
 registers and one erasure. Proposition 25.16 bounds h(S, M ) by (M + 1) 2S − 1 in a few lines,
 and Theorem 25.27 gives its value: h(S, 0) = 2S − 1, and for M ≥ 1 and S ≥ 2
-                    h(S, M ) = 2S − 1 + (M + 1) 2S−2 = Nmax (S, M + 1).
+
+                   h(S, M ) = 2S − 1 + (M + 1) 2S−2 = Nmax (S, M + 1).
+
 So a mark buys the mixing game what it buys the strip game, 2S−2 answers, except the first,
 which buys twice that. A play that holds an answer N > 2S − 1 whole has at least max(1, m − 1)
 marks, where m = ⌈(N + 1 − 2S )/2S−2 ⌉ is the number the strip game needs. The mixing
@@ -5907,27 +5910,30 @@ reversible machine needs hardly more space than an irreversible one given expone
 Lange, McKenzie and Tapp’s theorem (2000); that Bennett’s schedule is optimal for iterating a
 one-way function is a conjecture of Frank and Ammer (2017); Theorems 25.14 and 25.27 are
 about room alone, and about machines of this one kind.
-Remark 25.30 (The clock). Theorem 25.14 says how far and not how soon; its rewriting makes
-plays longer. Count one tick for each query. For the machine of Remark 25.15 with no erasure,
-an exhaustive search (monograph/checks/ch22_mixclock.py) finds the fewest ticks to hold hN
-alone equal to Tmin (N, S, 0) of the strip game for S = 2, 3, 4 and every N ≤ 2S − 1. Coq checks
-the exact first-arrival times for every answer when S = 2, 3 and through N = 10 when S = 4
-(ch22_mixexact.v). For the last five four-register answers a distance certificate checked by the
-verifier extracted from Coq gives the lower bounds, and Coq checks the attaining plays. At five
-registers the minima agree through N = 28. At N = 29, 30, 31 mixing takes 89, 97, 105 ticks and
-pennies take 91, 99, 109. Section 25.4 proves the reduction to two bits per register, gives the
-finite distance calculation and exhibits the first faster play. If registers may be added into one
-another at no cost, the same search finds fewer ticks past N = S(S + 1)/2: 12 against 13 for
+Remark 25.30 (The clock). Theorem 25.14 says how far and not how soon; its rewriting
+makes plays longer. Count one tick for each query. For the machine of Remark 25.15 with
+no erasure, an exhaustive search (monograph/checks/ch22_mixclock.py) finds the fewest
+ticks to hold hN alone equal to Tmin (N, S, 0) of the strip game for S = 2, 3, 4 and every
+N ≤ 2S − 1. Coq checks the exact first-arrival times for every answer when S = 2, 3 and
+through N = 10 when S = 4 (ch22_mixexact.v). For the last five four-register answers a
+distance certificate checked by the verifier extracted from Coq gives the lower bounds, and
+Coq checks the attaining plays. At five registers the minima agree through N = 28. At
+N = 29, 30, 31 mixing takes 89, 97, 105 ticks and pennies take 91, 99, 109. Section 25.4 proves
+the reduction to two bits per register, gives the finite distance calculation and exhibits the
+first faster play. The Coq kernel runs that calculation itself, rebuilding every layer through
+tick 104, so the five-register lower bounds are proved with no extracted program or certificate
+file (monograph/checks/certificates/plain_five_replay.v). If registers may be added into
+one another at no cost, the same search finds fewer ticks past N = S(S + 1)/2: 12 against 13 for
 S = 3, N = 7.
 
 
-25.2    How soon can a register show the answer?
+
+                                              107
+25.2    How soon can a register show the answer?
 
 Remember putting 7 down twice in the table replay? Let’s count every trip this time. Start
 with S empty rows; give them names so you can follow the same row all afternoon. One tick
-
-                                               107
-flips one bit in one row. For bit j > 1, a different row must hold the whole predecessor j − 1.
+flips one bit in one row. For bit j > 1, a different row must hold the whole predecessor j − 1.
 The input authorizes bit 1. No wipes this time, and put the whole-row button away. Stop as
 soon as any row holds just the bit you asked for.
 Watch one row go from a whole 3 to a whole 5. You might put 5 in before you take 3 out, or
@@ -5951,7 +5957,6 @@ can’t shorten that trip. This row contributes at least 1 + 2(d − 1) = 2d −
 no assignment contributes zero to our lower count. If u rows received assignments, the d’s sum
 to k and we subtract one for each of those u rows. No tick has been counted in two rows, so
 t ≥ 2k − u. Since u ≤ k and u ≤ S, both k and 2k − S are floors:
-
                                         t ≥ max(k, 2k − S).
 
 
@@ -5974,12 +5979,12 @@ sweep, taking the low pennies off from right to left bought three new squares be
 the lift of 5. The block 8, 9 then bought one more square beyond 9.
 Try any positive stock S. First fill a block of S consecutive squares after the input. In a block
 of length r, keep the right endpoint and lift the other r − 1 pennies from right to left. After
-each lift put the freed penny one square beyond the current right end. Each lift still has its left
-neighbor, with the previous anchor or the input standing just before the block. Each placement
-has the rightmost penny to build from. The new block beyond the anchor has length r − 1. Stop
 
                                                 108
-when the block has just one penny. The successive blocks have added S, S − 1, . . . , 1 squares.
+each lift put the freed penny one square beyond the current right end. Each lift still has its left
+neighbor, with the previous anchor or the input standing just before the block. Each placement
+has the rightmost penny to build from. The new block beyond the anchor has length r − 1. Stop
+when the block has just one penny. The successive blocks have added S, S − 1, . . . , 1 squares.
 Up to answer S there was one tick per arrival. Each further square took exactly two more ticks.
 So the floor is attained for every 1 ≤ k ≤ S(S + 1)/2, including stock one and answer one.
 With four rows that settles the first ten answers. With five it settles the first fifteen, ending
@@ -6026,9 +6031,6 @@ trip and make the very same last move, after matching names if necessary. You’
 supposed shortest trip.
 Here’s a count to compare if you make the cards yourself. Each pair of columns gives a tick and
 the number of new cards at that tick. There are four pairs across the page.
-
-
-
 
                                                109
              Tick    New      Tick      New       Tick      New      Tick       New
@@ -6179,17 +6181,19 @@ and 2 gets 3. Whole 3 gets 4 and its two possible pairs get 5 and 6. In general 
 numbers and give each nine binary places in the address. Even the last pair, 30 and 31, fits: its
 number is 496, and nine places hold numbers up to 511. The file lists the addresses in increasing
 order, recording the difference from the previous address and the tick label. These are numerical
-exclusions checked with a computer.
+exclusions checked with a computer. The check that comes with the book doesn’t read this file
+any more. Coq’s kernel rebuilds every layer itself, from the empty board through tick 104, and
+finds the same 96,836,498 boards. It trusts no extracted program, no machine integers and no
+file.
 To get your hands back on the moves, keep the first board you find with your answer whole.
 Through answer 28 the penny plays already attain the five-row times. For 29 and 30 you can
 start at the indicated layer. For 31, try the moves from layer 104; one gives you 31 at tick 105.
-Walk back one layer at a time. A flip is legal backwards because its key sat in a different row
-and didn’t move. Try the flips on your five named piles, sorting a copy only to look up its layer.
-Keep one flip that goes down a layer. At tick zero the piles are empty. Read your list backwards
 
                                                 112
-and you have the play with the right pile named at every tick.
-
+Walk back one layer at a time. A flip is legal backwards because its key sat in a different row
+and didn’t move. Try the flips on your five named piles, sorting a copy only to look up its layer.
+Keep one flip that goes down a layer. At tick zero the piles are empty. Read your list backwards
+and you have the play with the right pile named at every tick.
 Proposition 25.31 (Turing’s pace). [shown] Every play that reaches N has at least N placements
 and at least N − S removals, so T ≥ max(N, 2N − S). For N < S the N placements alone
 attain the minimum. For N ≥ S call 2N − S ticks full pace. A play with exactly 2N − S ticks
@@ -6203,10 +6207,9 @@ end; and square k’s one placement comes after square k − 1’s.
 
 Theorem 25.32 (The wall at Turing’s pace). [shown] Let Nlin (S, M ) be the largest N with
 Tmin (N, S, M ) = 2N − S. Then
-
-                                                  S(S + 1)
-                                 Nlin (S, M ) =            + (S − 1)M.
-                                                     2
+                                       S(S + 1)
+                                 Nlin (S, M ) =  + (S − 1)M.
+                                           2
 For N ≥ S ≥ 2 the minimum mark count at this pace is max(0, ⌈(N − S(S + 1)/2)/(S − 1)⌉).
 
 Proof. Ceiling. Take a play with 2N − S ticks reaching N , cut at the placement of N , and let
@@ -6244,11 +6247,10 @@ initial clean run. Hence |Gi | ≤ (ti + 1)(S − i − 1), that is di ≤ (S �
 
 Schedule. For S = 1 only square 1 is reachable, as the formula says. For S ≥ 2, place 1, . . . , S.
 Every later round takes one penny off and places the next square, so the pace is two ticks a
-square. First take off S − 1, S − 2, . . . , 1, one a round, while placing S + 1, . . . , 2S − 1: the
-
 
                                                     113
-pennies hold S, . . . , 2S − 1, and square S has lost its left neighbour. Then, M times, with
+square. First take off S − 1, S − 2, . . . , 1, one a round, while placing S + 1, . . . , 2S − 1: the
+pennies hold S, . . . , 2S − 1, and square S has lost its left neighbour. Then, M times, with
 the block b, b + 1, . . . , b + S − 1 held and b − 1 empty: take off b + S − 2, . . . , b + 1 from the
 right, each beside a held square, while placing b + S, . . . , b + 2S − 3; then merge b while placing
 b + 2S − 2. The block is now b + S − 1, . . . , b + 2S − 2, moved by S − 1, with its first square’s left
@@ -6277,7 +6279,6 @@ F (0, S) = G(0, S) = 0, by F (1, S) = 1 for S ≥ 1, and by
                    1≤m≤n
 
 with the value ∞ in every case not listed. For M ≥ 0 put
-
                                             n             k
                                                                                      o
                        K(a, S, M ) = min F (a0 , S) +           F (gj , S − 1) + 1
@@ -6308,7 +6309,6 @@ pennies change which job the play has finished.
 
 Lemma 25.34 (Cutting a play at a square). [shown] Let B0 , . . . , BT be the boards of a play
 with S pennies and let j ≥ 0.
-
 
                                                     114
   (i) The moves on squares at or below j, in order, are a play through the boards Bt ∩ {1, . . . , j},

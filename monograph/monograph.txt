@@ -17459,28 +17459,33 @@ count as holding it whole
                 T30b. Try the same race with five registers and five shown by legal plays, a     22
                 pennies. The first 28 answers tie. For answers 29, two-bit reduction for
                 30 and 31 the registers take 89, 97 and 105 ticks. every register count and
-                The pennies take 91, 99 and 109. Both can reach       a checked distance
-                31. Answer 29 is the first to show a difference on    certificate
-                the clock
-                T6. Starting empty beyond square 0, reach square shown                           22
-                N with room for S pennies. Every one of the first N
-                squares needed a placement. At most S pennies
-                stayed on, so there were at least N − S removals.
-                Add the two counts for a floor of 2N − S ticks.
-                Hitting that floor means placing each square exactly
-                once, in order, and making exactly N − S removals
-                                                                                        The claim ledger   447
+                The pennies take 91, 99 and 109. Both can reach       a search of every
+                31. Answer 29 is the first to show a difference on    five-register layer
+                the clock                                             through tick 104 that
+                                                                      the Coq kernel runs
+                                                                      itself, with no
+                                                                      extraction, machine
+                                                                      integers or certificate
+                                                                      file
+                                                                                      The claim ledger   447
 
 
-Claim                                                  Kind                        Chapter
-T7. Ask to hit that floor of 2N − S ticks exactly.       shown                     22
+Claim                                                 Kind                       Chapter
+T6. Starting empty beyond square 0, reach square shown                           22
+N with room for S pennies. Every one of the first N
+squares needed a placement. At most S pennies
+stayed on, so there were at least N − S removals.
+Add the two counts for a floor of 2N − S ticks.
+Hitting that floor means placing each square exactly
+once, in order, and making exactly N − S removals
+T7. Ask to hit that floor of 2N − S ticks exactly.       shown                   22
 With S pennies and M marks the farthest square is
 S(S + 1)/2 + (S − 1) M. With three pennies and
 no mark that’s square 6. Count a gap together with
 the survivor on its right. With i earlier survivors, its
 unmarked allowance is S − i squares. A mark in
 that gap can add at most S − i − 1
-T8. At Turing’s pace of 2N − S ticks, S ≥ 2 pennies shown, as a reading of         22
+T8. At Turing’s pace of 2N − S ticks, S ≥ 2 pennies shown, as a reading of       22
 can go as far as S(S + 1)/2 without a mark. To           the wall at that pace
 push the limit farther, each mark buys at most S − 1
 more squares. Beyond that free limit, subtract it
@@ -17488,7 +17493,7 @@ from N, divide by S − 1 and round up. That many
 marks are necessary. Between S and the free limit,
 no marks are needed at that pace. If N < S, simply
 place each of the N pennies once in N ticks
-T9. To leave one penny alone, choose a halfway           shown; for one penny      22
+T9. To leave one penny alone, choose a halfway           shown; for one penny    22
 square, leave a penny there, hold it still while the left alone with no
 spares leave another penny alone at the target, then marks the theorem is
 hold the target and clear the halfway penny. With Knill’s (1995)
@@ -17499,24 +17504,24 @@ penny. Try the legal halfway choices and the
 possible paid rounds. The least tick count among
 those recipes is the least among all plays that reach
 the target
-T14. Give each additional square a price in ticks.       shown; the rule that      22
-For one penny the clean-play list contains just 1. To builds one list is Knill’s
-build the list for one more penny, copy the old list, lemma (1995)
-then merge it in increasing order with the sums of
-matching entries of the old and growing lists,
-starting at the cheap end. For a reach, pool the
-clean lists for S pennies down to one. For each
-allowed mark add a copy of the S − 1 list with its
-first 1 changed to 2. The least time to square N is
-the sum of the N cheapest tags. With S ≥ 2 the list
-has 2S − 1 + M2S−2 tags, of which
-S(S + 1)/2 + (S − 1) M cost at most two. Those
-counts give the room and pace limits
 448   The claim ledger
 
 
-                Claim                                                Kind                        Chapter
-                T18. Ask for a clean finish: one penny on square N shown; Knill for zero         22
+                Claim                                                  Kind                        Chapter
+                T14. Give each additional square a price in ticks.     shown; the rule that        22
+                For one penny the clean-play list contains just 1. To builds one list is Knill’s
+                build the list for one more penny, copy the old list, lemma (1995)
+                then merge it in increasing order with the sums of
+                matching entries of the old and growing lists,
+                starting at the cheap end. For a reach, pool the
+                clean lists for S pennies down to one. For each
+                allowed mark add a copy of the S − 1 list with its
+                first 1 changed to 2. The least time to square N is
+                the sum of the N cheapest tags. With S ≥ 2 the list
+                has 2S − 1 + M2S−2 tags, of which
+                S(S + 1)/2 + (S − 1) M cost at most two. Those
+                counts give the room and pace limits
+                T18. Ask for a clean finish: one penny on square N shown; Knill for zero           22
                 and all the others back in your hand. With S ≥ 2       marks; Yokoyama also
                 pennies use just the clean list for S plus one copy of gives the clean wall
                 the S − 1 list per allowed mark, again changing its
@@ -17525,7 +17530,7 @@ counts give the room and pace limits
                 The list ends at 2S−1 + M2S−2 tags. That is how far
                 a clean finish can reach. One penny by itself
                 reaches only square 1
-                T15. With no marks, reaching the wall takes 4, 13, shown, read off the           22
+                T15. With no marks, reaching the wall takes 4, 13, shown, read off the             22
                 38, 109, 302 and 833 ticks with two through seven price list; a machine
                 pennies respectively. For four pennies, Bennett’s      that tried every game
                 schedule takes (34 − 1)/2 = 40 ticks where the         for up to seven pennies
@@ -17537,7 +17542,7 @@ counts give the room and pace limits
                 million links and ten pennies, allow 2, 3, 4, 6 or 10
                 ticks per link. In that order the mark floors are
                 111,105, 55,549, 22,467, 11,232 and 5,646
-                T10. Trace one directed path on a dependency           shown                     22
+                T10. Trace one directed path on a dependency           shown                       22
                 graph. Keep just the placements and removals on
                 that path. Any required predecessor on the path
                 was present for a placement or a free removal in the
@@ -17546,17 +17551,17 @@ counts give the room and pace limits
                 using no more pennies, marks or ticks. Every path
                 the play completes must therefore respect the strip’s
                 room, mark and time bounds
-                T11. An unconditional wipe of a word of w bits         cited (Demaine, Lynch,    22
-                counts w bits in the register model’s bill for that    Mirano and Tyagi’s
-                mark. Try wiping a word whose contents you             model); the floor is
-                already know. It loses zero bits of uncertainty. To    chapter twenty’s, under
-                use the full w in a heat lower bound, the wipe must the stated physics
-                remove w bits of physical uncertainty and the bath
-                conditions in Chapter 20 must hold
                                                                                        The claim ledger   449
 
 
 Claim                                                 Kind                        Chapter
+T11. An unconditional wipe of a word of w bits          cited (Demaine, Lynch,    22
+counts w bits in the register model’s bill for that     Mirano and Tyagi’s
+mark. Try wiping a word whose contents you              model); the floor is
+already know. It loses zero bits of uncertainty. To     chapter twenty’s, under
+use the full w in a heat lower bound, the wipe must the stated physics
+remove w bits of physical uncertainty and the bath
+conditions in Chapter 20 must hold
 T12. On the graph of the eight-point transform,         shown for the             22
 three pennies cannot reach even one output. Four eight-point graph and
 can reach each output in turn with no marks. Ten the twelve butterflies
@@ -17590,27 +17595,27 @@ must come off. Reaching the answer in exactly
 required job once and spends no moves on other
 jobs. Increasing a room or mark allowance keeps
 every old play legal
-T20. With as many marks as you like, a complete shown for both room               22
-binary tree or a triangle of height h ≥ 1 still needs and time on the three
-h + 2 pennies to reach the top. A square table of       graphs and for the fold
-side n ≥ 2 needs n + 1 for its last cell. Give each     from the tree to the
-board its minimum room S. With enough marks             triangle
-each reaches its goal in exactly 2N − S ticks for N
-places. Fold the tree over the triangle. Reading a
-tree play through the fold gives a legal triangle play
-without increasing the room, marks or time
 450   The claim ledger
 
 
-                Claim                                                  Kind                   Chapter
-                T21. Reach the tree root without marks. At heights      cited (Chan, Lauria,   22
-                1 through 4 the minimum is h + 2 pennies, already       Nordström and Vinyals,
+                Claim                                                 Kind                        Chapter
+                T20. With as many marks as you like, a complete shown for both room               22
+                binary tree or a triangle of height h ≥ 1 still needs and time on the three
+                h + 2 pennies to reach the top. A square table of       graphs and for the fold
+                side n ≥ 2 needs n + 1 for its last cell. Give each     from the tree to the
+                board its minimum room S. With enough marks             triangle
+                each reaches its goal in exactly 2N − S ticks for N
+                places. Fold the tree over the triangle. Reading a
+                tree play through the fold gives a legal triangle play
+                without increasing the room, marks or time
+                T21. Reach the tree root without marks. At heights cited (Chan, Lauria,           22
+                1 through 4 the minimum is h + 2 pennies, already Nordström and Vinyals,
                 the minimum even with marks. At heights 5               2015, with a lemma of
-                through 132 the no-mark minimum is h + 3. Marks         Král’ovič’s, 2004); a
-                can save one penny there. This count is for reaching    machine that tried
+                through 132 the no-mark minimum is h + 3. Marks Král’ovič’s, 2004); a
+                can save one penny there. This count is for reaching machine that tried
                 the root while allowing other pennies to remain         every game agrees to
                                                                         height six
-                T22. Try reaching the root of a height-five tree with shown for every listed 22
+                T22. Try reaching the root of a height-five tree with shown for every listed      22
                 seven pennies. Zero marks is impossible. One, two tree and triangle time,
                 and three marks give minimum times of 241, 183 with checked attaining
                 and 167 ticks. Thirteen marks reach the 119-tick        plays and lower bounds
@@ -17620,7 +17625,7 @@ without increasing the room, marks or time
                 147, 135 and 123. On the height-five triangle with
                 seven pennies, zero marks is impossible. One, two
                 and three marks take 41, 37 and 35 ticks
-                T23. Keep p ≥ 3 leading binary digits and round         shown, for floats of   22
+                T23. Keep p ≥ 3 leading binary digits and round         shown, for floats of      22
                 ties to the even neighbor, with no overflow or          every size that keep p
                 underflow. Add and subtract two positive numbers binary digits, with no
                 with their leading digits in the same place. At most overflow or underflow;
@@ -24346,10 +24351,13 @@ any stock S.
                 give each nine binary places in the address. Even the last pair, 30 and 31, fits: its
                 number is 496, and nine places hold numbers up to 511. The file lists the addresses
                 in increasing order, recording the difference from the previous address and the tick
-                label. These are numerical exclusions checked with a computer.
+                label. These are numerical exclusions checked with a computer. The check that
+                comes with the book doesn’t read this file any more. Coq’s kernel rebuilds every
                                                I.8 Five registers reach answer 29 before five pennies   611
 
 
+layer itself, from the empty board through tick 104, and finds the same 96,836,498
+boards. It trusts no extracted program, no machine integers and no file.
     To get your hands back on the moves, keep the first board you find with your
 answer whole. Through answer 28 the penny plays already attain the five-row times.
 For 29 and 30 you can start at the indicated layer. For 31, try the moves from layer
@@ -24390,11 +24398,11 @@ steps. They proved a bound in a model that supplies the step as a sealed box. Th
 general optimality of Bennett’s schedule for that job remains their conjecture.
     Here’s a trick of that kind I could actually measure. Don’t wait for an empty
 register. Add the new value into whatever is already there, and later take the
-leftovers out by algebra. James Cook and Ian Mertz evaluate trees this way. Their
-registers may start holding anything. At the end every one holds exactly what it
 612   I Working out the strip, the tree and the registers
 
 
+               leftovers out by algebra. James Cook and Ian Mertz evaluate trees this way. Their
+               registers may start holding anything. At the end every one holds exactly what it
                started with, except one, which has the answer added in. They credit the register
                programs themselves to Michael Ben-Or and Richard Cleve. I tried Ben-Or and
                Cleve’s identity on the trees of this chapter, with one bit for each value and a table
@@ -24427,17 +24435,18 @@ registers may start holding anything. At the end every one holds exactly what it
 
 
                 I.9 What the law says about the blindfold
+
                 Cover the score sheet and give me two pennies. With the left neighbor required for
                 both placement and removal, the last square I can reach is 3. Suppose you come
                 back to find a penny on 4. What do you know about a move you didn’t see? At least
                 once I picked up a penny whose left neighbor was missing. Try it: put pennies on 1
                 and 2, take 1 off beside the input, and put it on 3. To put a penny on 4 now, I have
                 to pick up the 2. Square 1 is empty. That’s the move. A different route might hide
-                where I made such a lift. No route with two pennies reaches 4 without one, because
-                the unmarked wall is 3.
                                                                                            I.10 Put time on the clock   613
 
 
+where I made such a lift. No route with two pennies reaches 4 without one, because
+the unmarked wall is 3.
     Look at the three strips below. The top one models the ordinary overwrite allowed
 on a Turing tape: you can reuse a place, and the tape rules return no bill for what
 used to be there. Our strip still needs a penny on the previous square to go forward.
@@ -24480,14 +24489,13 @@ Filled circles are pennies still on the board. On the top strip the empty rings 
 
 
 I.10 Put time on the clock
-
 Put the clock back beside the strip. This time we can spend marks as well. Count
 one tick whenever a penny goes on or comes off. A lift with its neighbor missing
-takes one tick and one mark. How many marks does it take to keep up the fastest
-pace?
 614   I Working out the strip, the tree and the registers
 
 
+               takes one tick and one mark. How many marks does it take to keep up the fastest
+               pace?
                    Suppose we want square N and have S pennies. Stop at its first arrival. Every
                square from 1 to N had to get a penny at least once: you had to stand on the
                previous square to reach the next. That’s at least N placements. At most S pennies
@@ -24525,12 +24533,12 @@ pace?
                to its left was the input or held a penny at that moment, and such a penny comes
                off later or is a survivor. So wherever a stretch of neighbouring squares all come off
                for free, the rightmost goes first and the rest follow from the right.
-                   Now take the gap behind a survivor, the squares between one survivor and the
-               next. Let i count the survivors to the left of the gap, so the first gap, from the input
-               up to q1 , has i = 0. With no marks every square in the gap comes off free, so the
                                                                                            I.10 Put time on the clock   615
 
 
+    Now take the gap behind a survivor, the squares between one survivor and the
+next. Let i count the survivors to the left of the gap, so the first gap, from the input
+up to q1 , has i = 0. With no marks every square in the gap comes off free, so the
 gap’s rightmost square goes first. Look at the strip at that moment. The whole gap
 is on it: every square of the gap had its penny before the rightmost did, and none
 has come off yet. The i survivors to its left are on it. And the front penny is on it,

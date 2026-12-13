@@ -1,4 +1,11 @@
-"""Compile and replay a finite Chapter 22 distance certificate."""
+"""Compile and replay a finite Chapter 22 distance certificate.
+
+The four-register and tree games replay a certificate file through a verifier
+extracted from Coq to OCaml. The five-register game reads no certificate: its
+layers are rebuilt and checked inside the Coq kernel by
+monograph/checks/certificates/plain_five_replay.v, with vm_compute and no
+extraction, so only coqc is needed.
+"""
 import argparse
 import lzma
 from pathlib import Path
@@ -10,12 +17,28 @@ ROOT = Path(__file__).resolve().parents[1]
 CHECKS = ROOT / "monograph" / "checks"
 
 
+def replay_five_in_kernel():
+    """Compile ch22_mixexact.v, then the kernel replay that imports it."""
+    with tempfile.TemporaryDirectory(prefix="thiele-distance-") as tmp:
+        work = Path(tmp)
+        shutil.copyfile(CHECKS / "ch22_mixexact.v", work / "ch22_mixexact.v")
+        shutil.copyfile(CHECKS / "certificates" / "plain_five_replay.v", work / "plain_five_replay.v")
+        subprocess.run(["coqc", "ch22_mixexact.v"], cwd=work, check=True, stdout=subprocess.DEVNULL)
+        out = subprocess.run(["coqc", "plain_five_replay.v"], cwd=work, check=True,
+                             capture_output=True, text=True).stdout
+        closed = out.count("Closed under the global context")
+        if "Axioms:" in out or closed != 3:
+            raise SystemExit(f"kernel replay left assumptions:\n{out}")
+        print("The Coq kernel rebuilt and accepted every five-register layer through tick 104.")
+
+
 def verify(game):
-    clock = game in {"four", "five"}
+    if game == "five":
+        replay_five_in_kernel()
+        return
+    clock = game == "four"
     proof = "ch22_mixexact" if clock else "ch22_toll"
     target = "ClockLayers.check_four" if clock else "TreeLayers.check_height_five TreeLayers.check_small_pace"
-    if game == "five":
-        target = "PairReduction.check_five"
     libraries = "ExtrOcamlZInt" if clock else "Arith"
     arithmetic = "" if clock else '''
 Extract Constant Nat.div => "fun a b -> if b=0 then 0 else a / b".
@@ -24,19 +47,6 @@ Extract Constant Nat.odd => "fun a -> a land 1 = 1".
 Extract Constant Nat.min => "Stdlib.min".
 Extract Constant Nat.max => "Stdlib.max".
 '''
-    if game == "five":
-        arithmetic = """
-Extract Constant N.log2 => "Layer_table.log2".
-Extract Constant N.eqb => "(=)".
-Extract Constant N.lxor => "(lxor)".
-Extract Constant N.land => "(land)".
-Extract Constant N.lor => "(lor)".
-Extract Constant N.ldiff => "fun a b -> a land (lnot b)".
-Extract Constant N.shiftl => "(lsl)".
-Extract Constant N.to_nat => "fun n -> n".
-Extract Constant N.of_nat => "fun n -> n".
-"""
-        libraries += " NArith"
     certificates = [(f"plain_{game}", [])] if clock else [
         ("tree_five_seven", ["7"]), ("tree_five_eight", ["8"]), ("tree_five_nine", ["9"]),
         ("pace_four", ["pace4"]), ("pace_five", ["pace5"])
