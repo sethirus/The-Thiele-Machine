@@ -78,6 +78,7 @@ Require Kernel.StructuralCoreAnyBase.
 Require Kernel.StructuralCoreCover.
 Require Kernel.StructuralRecordAxis.
 Require Kernel.Substrate.
+Require Kernel.Surcharge.
 Require Kernel.EcosystemGame.
 Require Kernel.EcosystemGameTarget.
 Require Kernel.ObservationPolicy.
@@ -1194,6 +1195,12 @@ Print Assumptions Kernel.StructuralRecordAxis.clock_record_not_driven.
 Print Assumptions Kernel.Substrate.prog_equiv_sym.
 Print Assumptions Kernel.Substrate.prog_equiv_trans.
 Print Assumptions Kernel.Substrate.mu_monotone_chain.
+(* === Kernel.Surcharge : 5 addressable theorems (unaddressable: 0) === *)
+Print Assumptions Kernel.Surcharge.ax_reprice_run.
+Print Assumptions Kernel.Surcharge.ax_reprice_is_thiele.
+Print Assumptions Kernel.Surcharge.ax_surcharge_total.
+Print Assumptions Kernel.Surcharge.ax_surcharge_a2.
+Print Assumptions Kernel.Surcharge.ax_surcharge_is_thiele.
 (* === Kernel.EcosystemGame : 7 addressable theorems (unaddressable: 0) === *)
 Print Assumptions Kernel.EcosystemGame.toggle_game_positive.
 Print Assumptions Kernel.EcosystemGame.toggle_game_consensus.

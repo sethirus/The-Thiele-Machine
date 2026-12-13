@@ -598,7 +598,193 @@ Proof.
     apply prefJ_next with (i := x 1); [|exact IH].
     destruct (Hx 0) as [E|E]; [rewrite E; lia | unfold several in E; lia].
 Qed.
+
+(* Each stretch with several climbs a tick begins a history, so the stretches are exactly the beginnings. *)
+Theorem stretch_begins_a_history_several : forall T j l, prefJ T j l ->
+  exists x, Hist nat several x /\ x 0 = j /\ map x (seq 0 (S T)) = l.
+Proof.
+  intros T j l H. induction H as [j | T j i l Hij H IH].
+  - exists (fun _ => j). split; [intros n; left; reflexivity | split; reflexivity].
+  - destruct IH as [x [Hx [X0 Xl]]].
+    exists (fun n => match n with 0 => j | S n' => x n' end). split; [|split].
+    + intros [|n]; [| apply Hx]. rewrite X0.
+      destruct (Nat.eq_dec i j) as [E|E]; [left; exact E | right; unfold several; lia].
+    + reflexivity.
+    + change (seq 0 (S (S T))) with (0 :: seq 1 (S T)). rewrite <- seq_shift, map_cons, map_map.
+      apply f_equal2; [reflexivity | exact Xl].
+Qed.
+
+(* AT MOST. Any list, with no repeats, of beginnings of histories that may climb several places a tick and start
+   at j has at most C(T + j, j) entries. *)
+Theorem beginnings_several_at_most : forall T j (L : list (list nat)), NoDup L ->
+  (forall l, In l L -> exists x, Hist nat several x /\ x 0 = j /\ map x (seq 0 (S T)) = l) ->
+  length L <= binom (T + j) j.
+Proof.
+  intros T j L Hnd HL. rewrite <- (prefsJ_length T j). apply NoDup_incl_length; [exact Hnd |].
+  intros l Hl. destruct (HL l Hl) as [x [Hx [X0 Xl]]]. subst l. apply prefsJ_spec. rewrite <- X0.
+  apply history_begins_with_a_stretch_several. exact Hx.
+Qed.
+
+(* And the count is attained: one list, with no repeats, of exactly those beginnings, of length C(T + j, j). *)
+Theorem count_beginnings_several : forall T j, exists L : list (list nat),
+  NoDup L /\
+  (forall l, In l L <-> exists x, Hist nat several x /\ x 0 = j /\ map x (seq 0 (S T)) = l) /\
+  length L = binom (T + j) j.
+Proof.
+  intros T j. exists (prefsJ T j). split; [apply prefsJ_nodup | split; [| apply prefsJ_length]].
+  intros l. rewrite prefsJ_spec. split.
+  - apply stretch_begins_a_history_several.
+  - intros [x [Hx [X0 Xl]]]. subst l. rewrite <- X0. apply history_begins_with_a_stretch_several. exact Hx.
+Qed.
 End Horizon.
+
+(* THE CUPS THEMSELVES. A row of cups, true for up. A tick may turn any cups up and never turns one down; a rule about
+   which cups may turn together is any relation inside that. The reading is the number of cups still down. *)
+Section Cups.
+Definition downs (c : list bool) : nat := length (filter negb c).
+Definition turns_up (c c' : list bool) : Prop :=
+  length c' = length c /\ forall k, nth k c false = true -> nth k c' false = true.
+Definition rule_turns_up (R : list bool -> list bool -> Prop) : Prop := forall c c', R c c' -> turns_up c c'.
+Definition cup_history (R : list bool -> list bool -> Prop) (c : nat -> list bool) : Prop :=
+  forall n, R (c n) (c (S n)).
+
+Lemma turns_up_downs : forall c c', turns_up c c' -> downs c' <= downs c.
+Proof.
+  induction c as [|a r IH]; intros c' [Hl Hk].
+  - destruct c' as [|a' r']; [reflexivity | discriminate].
+  - destruct c' as [|a' r']; [discriminate |]. injection Hl as Hl.
+    assert (Hr : downs r' <= downs r).
+    { apply IH. split; [exact Hl |]. intros k. exact (Hk (S k)). }
+    specialize (Hk 0). simpl in Hk. unfold downs in *. simpl.
+    destruct a, a'; simpl; [lia | discriminate (Hk eq_refl) | lia | lia].
+Qed.
+
+(* The count of cups still down, under any rule, is a history of the row with several climbs a tick. *)
+Theorem cup_count_is_a_history : forall R c, rule_turns_up R -> cup_history R c ->
+  Hist nat several (fun n => downs (c n)).
+Proof.
+  intros R c HR Hc n. pose proof (turns_up_downs _ _ (HR _ _ (Hc n))) as Hle.
+  destruct (Nat.eq_dec (downs (c (S n))) (downs (c n))) as [E|E]; [left; exact E | right; unfold several; lia].
+Qed.
+
+Lemma downs_all_down : forall d, downs (repeat false d) = d.
+Proof. induction d as [|d IH]; [reflexivity |]. unfold downs in *. simpl. rewrite IH. reflexivity. Qed.
+
+(* AT MOST, FOR THE CUPS. Whatever rule says which cups may turn together, the different beginnings of the count,
+   from d cups down, are at most C(T + d, d). *)
+Theorem cup_beginnings_at_most : forall R, rule_turns_up R -> forall T d (L : list (list nat)), NoDup L ->
+  (forall l, In l L -> exists c, cup_history R c /\ c 0 = repeat false d /\
+     map (fun n => downs (c n)) (seq 0 (S T)) = l) ->
+  length L <= binom (T + d) d.
+Proof.
+  intros R HR T d L Hnd HL. apply beginnings_several_at_most; [exact Hnd |].
+  intros l Hl. destruct (HL l Hl) as [c [Hc [C0 Cl]]].
+  exists (fun n => downs (c n)). split; [apply (cup_count_is_a_history R); assumption |].
+  split; [rewrite C0; apply downs_all_down | exact Cl].
+Qed.
+
+(* With every turn allowed, every such beginning occurs: k cups down is the row with its last k cups down. *)
+Definition cups_of (d k : nat) : list bool := repeat true (d - k) ++ repeat false k.
+
+Lemma downs_cups_of : forall d k, downs (cups_of d k) = k.
+Proof.
+  intros d k. unfold downs, cups_of. rewrite filter_app.
+  assert (E : forall a, filter negb (repeat true a) = []) by (induction a as [|a IH]; [reflexivity | exact IH]).
+  rewrite E. simpl. apply downs_all_down.
+Qed.
+
+Lemma nth_cups : forall a b i, nth i (repeat true a ++ repeat false b) false = (i <? a).
+Proof.
+  induction a as [|a IH]; intros b i.
+  - simpl. rewrite nth_repeat. destruct i; reflexivity.
+  - destruct i as [|i]; [reflexivity |]. simpl. rewrite IH. reflexivity.
+Qed.
+
+Lemma cups_of_turns_up : forall d k k', k' <= k -> k <= d -> turns_up (cups_of d k) (cups_of d k').
+Proof.
+  intros d k k' Hk Hd. unfold cups_of. split.
+  - rewrite !app_length, !repeat_length. lia.
+  - intros i. rewrite !nth_cups. intros Hi. apply Nat.ltb_lt in Hi. apply Nat.ltb_lt. lia.
+Qed.
+
+Theorem cup_beginnings_all_occur : forall T d l, prefJ T d l ->
+  exists c, cup_history turns_up c /\ c 0 = repeat false d /\ map (fun n => downs (c n)) (seq 0 (S T)) = l.
+Proof.
+  intros T d l Hp. destruct (stretch_begins_a_history_several T d l Hp) as [x [Hx [X0 Xl]]].
+  assert (Hdown : forall n, x (S n) <= x n).
+  { intros n. destruct (Hx n) as [E|E]; [rewrite E; lia | unfold several in E; lia]. }
+  assert (Hle : forall n, x n <= d).
+  { induction n as [|n IH]; [rewrite X0; lia | specialize (Hdown n); lia]. }
+  exists (fun n => cups_of d (x n)). split; [| split].
+  - intros n. apply cups_of_turns_up; [apply Hdown | apply Hle].
+  - rewrite X0. unfold cups_of. rewrite Nat.sub_diag. reflexivity.
+  - rewrite <- Xl. apply map_ext. intros n. apply downs_cups_of.
+Qed.
+
+(* EXACTLY, FOR THE CUPS. With every turn allowed, the different beginnings of the count number C(T + d, d). *)
+Theorem cup_count_exact : forall T d, exists L : list (list nat),
+  NoDup L /\
+  (forall l, In l L <-> exists c, cup_history turns_up c /\ c 0 = repeat false d /\
+     map (fun n => downs (c n)) (seq 0 (S T)) = l) /\
+  length L = binom (T + d) d.
+Proof.
+  intros T d. exists (prefsJ T d). split; [apply prefsJ_nodup | split; [| apply prefsJ_length]].
+  intros l. rewrite prefsJ_spec. split; [apply cup_beginnings_all_occur |].
+  intros [c [Hc [C0 Cl]]]. subst l.
+  assert (Hd : downs (c 0) = d) by (rewrite C0; apply downs_all_down).
+  rewrite <- Hd. apply (history_begins_with_a_stretch_several T (fun n => downs (c n))).
+  apply (cup_count_is_a_history turns_up); [intros a b H; exact H | exact Hc].
+Qed.
+
+(* AT MOST ONE CUP A TICK. A tick that turns cups up and lowers the count by at most one. *)
+Definition turns_one (c c' : list bool) : Prop := turns_up c c' /\ downs c <= S (downs c').
+
+Theorem cup_count_is_a_history_one : forall R c, (forall a b, R a b -> turns_one a b) -> cup_history R c ->
+  Hist nat one (fun n => downs (c n)).
+Proof.
+  intros R c HR Hc n. destruct (HR _ _ (Hc n)) as [Hu Hs]. pose proof (turns_up_downs _ _ Hu) as Hle.
+  destruct (Nat.eq_dec (downs (c (S n))) (downs (c n))) as [E|E]; [left; exact E | right; unfold one; lia].
+Qed.
+
+Theorem cup_beginnings_one_at_most : forall R, (forall a b, R a b -> turns_one a b) ->
+  forall T d (L : list (list nat)), NoDup L ->
+  (forall l, In l L -> exists c, cup_history R c /\ c 0 = repeat false d /\
+     map (fun n => downs (c n)) (seq 0 (S T)) = l) ->
+  length L <= sumC T d.
+Proof.
+  intros R HR T d L Hnd HL. rewrite <- (prefs_length T d). apply NoDup_incl_length; [exact Hnd |].
+  intros l Hl. destruct (HL l Hl) as [c [Hc [C0 Cl]]]. subst l. apply prefs_spec.
+  assert (Hd : downs (c 0) = d) by (rewrite C0; apply downs_all_down).
+  rewrite <- Hd. apply (history_begins_with_a_stretch T (fun n => downs (c n))).
+  apply (cup_count_is_a_history_one R); assumption.
+Qed.
+
+(* EXACTLY, ONE CUP A TICK. With every single turn allowed, the different beginnings of the count number
+   C(T,0) + C(T,1) + ... + C(T,d). *)
+Theorem cup_count_one_exact : forall T d, exists L : list (list nat),
+  NoDup L /\
+  (forall l, In l L <-> exists c, cup_history turns_one c /\ c 0 = repeat false d /\
+     map (fun n => downs (c n)) (seq 0 (S T)) = l) /\
+  length L = sumC T d.
+Proof.
+  intros T d. exists (prefs T d). split; [apply prefs_nodup | split; [| apply prefs_length]].
+  intros l. rewrite prefs_spec. split.
+  - intros Hp. destruct (stretch_begins_a_history T d l Hp) as [x [Hx [X0 Xl]]].
+    assert (Hdown : forall n, x (S n) <= x n /\ x n <= S (x (S n))).
+    { intros n. destruct (Hx n) as [E|E]; [rewrite E; lia | unfold one in E; lia]. }
+    assert (Hle : forall n, x n <= d).
+    { induction n as [|n IH]; [rewrite X0; lia | specialize (Hdown n); lia]. }
+    exists (fun n => cups_of d (x n)). split; [| split].
+    + intros n. split; [apply cups_of_turns_up; [apply Hdown | apply Hle] |].
+      rewrite !downs_cups_of. apply Hdown.
+    + rewrite X0. unfold cups_of. rewrite Nat.sub_diag. reflexivity.
+    + rewrite <- Xl. apply map_ext. intros n. apply downs_cups_of.
+  - intros [c [Hc [C0 Cl]]]. subst l.
+    assert (Hd : downs (c 0) = d) by (rewrite C0; apply downs_all_down).
+    rewrite <- Hd. apply (history_begins_with_a_stretch T (fun n => downs (c n))).
+    apply (cup_count_is_a_history_one turns_one); [intros a b H; exact H | exact Hc].
+Qed.
+End Cups.
 
 (* TWO LEVELS. An outer row whose every rung is an inner row of d0 settlings. A place is (outer settlings left,
    inner settlings left). The inner row settles one place at a time; only when it has come to a point (0 left)
@@ -722,6 +908,21 @@ Print Assumptions length_flat_map_seq.
 Print Assumptions prefsJ_length.
 Print Assumptions count_to_horizon_several.
 Print Assumptions history_begins_with_a_stretch_several.
+Print Assumptions stretch_begins_a_history_several.
+Print Assumptions beginnings_several_at_most.
+Print Assumptions count_beginnings_several.
+Print Assumptions turns_up_downs.
+Print Assumptions cup_count_is_a_history.
+Print Assumptions downs_all_down.
+Print Assumptions cup_beginnings_at_most.
+Print Assumptions downs_cups_of.
+Print Assumptions nth_cups.
+Print Assumptions cups_of_turns_up.
+Print Assumptions cup_beginnings_all_occur.
+Print Assumptions cup_count_exact.
+Print Assumptions cup_count_is_a_history_one.
+Print Assumptions cup_beginnings_one_at_most.
+Print Assumptions cup_count_one_exact.
 Print Assumptions stepF_lowers.
 Print Assumptions nextF_step.
 Print Assumptions seen_from_above_is_a_history.

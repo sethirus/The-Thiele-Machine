@@ -33,6 +33,7 @@ counterexamples that show which premises do work.
 | Files | Purpose |
 |---|---|
 | `AxThiele.v` | The member predicate over any order: the toll, permanence and a run that makes a distinction (`ax_thiele`); a flat reading obeys the toll and is not a member (`flat_obeys_toll`, `flat_is_not_thiele`); the latch as the smallest member (`latch_is_thiele`, `latch_merges`, `no_one_state_member`); the history lift that makes every machine with a Boolean equality test on its states and a run that ends on a state other than its start the shadow of a member (`history_lift_is_thiele`, `history_lift_shadow`) |
+| `Surcharge.v` | The price list's freedom: any Thiele machine stays one under any price list at least as high, from the same starts, with the same runs and readings (`ax_reprice_is_thiele`); with every price raised by one the toll holds whatever the old prices were, and a run of n moves costs n more (`ax_surcharge_is_thiele`) |
 | `Ax*.v` | The record over any order of values: the axis, its toll and floor, chains of thresholds, the shadow and its fibres, the price of collapsing a fibre, latches per point, and the entropy a priced move can remove (`ax_floor_iff_a2`, `chain_bits_exact`, `ax_fibre_collapse_exit`) |
 | `Nec*.v` | Each premise is needed: for every headline result, a built counterexample with one premise dropped |
 | `LatchConst.v` | The latch theorem admits a constant event, an honest record that tells nothing apart (`latch_constant_up`, `latch_distinguishes`) |

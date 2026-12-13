@@ -1,11 +1,11 @@
 # INQUISITOR REPORT
-Generated: 2026-12-12 14:19:01Z (UTC)
-Scanned: 253 Coq files across the repo
+Generated: 2026-12-13 08:50:07Z (UTC)
+Scanned: 255 Coq files across the repo
 ## Summary
 - HIGH: 0
 - MEDIUM: 0
 - LOW: 1
-- SCOPE NOTES: 205 in-source scope markers across 179 files (180 SCOPE NOTE, 25 SAFE markers)
+- SCOPE NOTES: 206 in-source scope markers across 180 files (181 SCOPE NOTE, 25 SAFE markers)
   - Read the severity counts as *unsuppressed* findings. Each scope note silences one check at one site; the justification is the comment text itself. Grep for the markers to audit them.
 
 ## Rules

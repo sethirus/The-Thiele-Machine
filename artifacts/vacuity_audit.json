@@ -2,8 +2,8 @@
   "schema": "vacuity_audit.v2",
   "summary": {
     "error": 0,
-    "ok": 2143,
-    "total": 2143,
+    "ok": 2148,
+    "total": 2148,
     "vacuous_hyp": 0,
     "vacuous_true": 0
   },
@@ -21436,6 +21436,56 @@
       "probe_a": null,
       "probe_b": null,
       "statement": "forall delta : TM_Delta, exists (X : AxSys bool two_pre) (starts : ax_state bool two_pre X -> Prop) (tick : ax_instr bool two_pre X) (input : list Symbol -> ax_state bool two_pre X) (stopped : ax_state bool two_pre X -> Prop) (output : ax_state bool two_pre X -> Tape), thiele_computes bool two_pre X starts (list Symbol) Tape tick input stopped output (tm_computes delta)",
+      "status": "ok"
+    },
+    {
+      "file": "coq/kernel/foundation/Surcharge.v",
+      "kind": "Lemma",
+      "line": 51,
+      "name": "ax_reprice_run",
+      "probe_a": null,
+      "probe_b": null,
+      "statement": "forall c tr s, ax_run (X := ax_reprice c) tr s = ax_run (X := X) tr s",
+      "status": "ok"
+    },
+    {
+      "file": "coq/kernel/foundation/Surcharge.v",
+      "kind": "Theorem",
+      "line": 59,
+      "name": "ax_reprice_is_thiele",
+      "probe_a": null,
+      "probe_b": null,
+      "statement": "forall c, (forall i, ax_cost A P X i <= c i) -> ax_thiele X starts -> ax_thiele (ax_reprice c) starts /\\ (forall tr s, ax_run (X := ax_reprice c) tr s = ax_run (X := X) tr s) /\\ (forall tr s, ax_rec A P (ax_reprice c) (ax_run (X := ax_reprice c) tr s) = ax_rec A P X (ax_run (X := X) tr s))",
+      "status": "ok"
+    },
+    {
+      "file": "coq/kernel/foundation/Surcharge.v",
+      "kind": "Lemma",
+      "line": 85,
+      "name": "ax_surcharge_total",
+      "probe_a": null,
+      "probe_b": null,
+      "statement": "forall tr, ax_total (X := ax_surcharge) tr = ax_total (X := X) tr + length tr",
+      "status": "ok"
+    },
+    {
+      "file": "coq/kernel/foundation/Surcharge.v",
+      "kind": "Lemma",
+      "line": 94,
+      "name": "ax_surcharge_a2",
+      "probe_a": null,
+      "probe_b": null,
+      "statement": "ax_a2 (X := ax_surcharge)",
+      "status": "ok"
+    },
+    {
+      "file": "coq/kernel/foundation/Surcharge.v",
+      "kind": "Theorem",
+      "line": 97,
+      "name": "ax_surcharge_is_thiele",
+      "probe_a": null,
+      "probe_b": null,
+      "statement": "ax_thiele X starts -> ax_thiele ax_surcharge starts /\\ (forall tr s, ax_run (X := ax_surcharge) tr s = ax_run (X := X) tr s) /\\ (forall tr s, ax_rec A P ax_surcharge (ax_run (X := ax_surcharge) tr s) = ax_rec A P X (ax_run (X := X) tr s)) /\\ (forall tr, ax_total (X := ax_surcharge) tr = ax_total (X := X) tr + length tr)",
       "status": "ok"
     }
   ]

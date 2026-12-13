@@ -4,12 +4,12 @@
       "coq",
       "minimal"
     ],
-    "nodeCount": 3630,
-    "edgeCount": 19816,
+    "nodeCount": 3637,
+    "edgeCount": 19852,
     "note": "Edges are symbol-reference dependencies inferred from theorem statements and proof bodies.",
     "buildStats": {
       "ambiguous_token_hits": 1686,
-      "self_token_hits_skipped": 3630,
+      "self_token_hits_skipped": 3637,
       "multi_target_token_edges": 4276
     }
   },
@@ -10954,6 +10954,55 @@
       "kind": "Lemma",
       "file": "coq/kernel/foundation/Substrate.v",
       "line": 198
+    },
+    {
+      "id": "coq/kernel/foundation/Surcharge.v:48:definition:ax_reprice",
+      "name": "ax_reprice",
+      "kind": "Definition",
+      "file": "coq/kernel/foundation/Surcharge.v",
+      "line": 48
+    },
+    {
+      "id": "coq/kernel/foundation/Surcharge.v:51:lemma:ax_reprice_run",
+      "name": "ax_reprice_run",
+      "kind": "Lemma",
+      "file": "coq/kernel/foundation/Surcharge.v",
+      "line": 51
+    },
+    {
+      "id": "coq/kernel/foundation/Surcharge.v:59:theorem:ax_reprice_is_thiele",
+      "name": "ax_reprice_is_thiele",
+      "kind": "Theorem",
+      "file": "coq/kernel/foundation/Surcharge.v",
+      "line": 59
+    },
+    {
+      "id": "coq/kernel/foundation/Surcharge.v:83:definition:ax_surcharge",
+      "name": "ax_surcharge",
+      "kind": "Definition",
+      "file": "coq/kernel/foundation/Surcharge.v",
+      "line": 83
+    },
+    {
+      "id": "coq/kernel/foundation/Surcharge.v:85:lemma:ax_surcharge_total",
+      "name": "ax_surcharge_total",
+      "kind": "Lemma",
+      "file": "coq/kernel/foundation/Surcharge.v",
+      "line": 85
+    },
+    {
+      "id": "coq/kernel/foundation/Surcharge.v:94:lemma:ax_surcharge_a2",
+      "name": "ax_surcharge_a2",
+      "kind": "Lemma",
+      "file": "coq/kernel/foundation/Surcharge.v",
+      "line": 94
+    },
+    {
+      "id": "coq/kernel/foundation/Surcharge.v:97:theorem:ax_surcharge_is_thiele",
+      "name": "ax_surcharge_is_thiele",
+      "kind": "Theorem",
+      "file": "coq/kernel/foundation/Surcharge.v",
+      "line": 97
     },
     {
       "id": "coq/kernel/frontier/EcosystemGame.v:10:lemma:toggle_game_positive",
@@ -98675,6 +98724,294 @@
       "toFile": "minimal/GibbsGap.v"
     },
     {
+      "from": "ax_reprice",
+      "to": "AxSys",
+      "fromId": "coq/kernel/foundation/Surcharge.v:48:definition:ax_reprice",
+      "toId": "coq/kernel/foundation/AxCore.v:106:record:AxSys",
+      "fromFile": "coq/kernel/foundation/Surcharge.v",
+      "toFile": "coq/kernel/foundation/AxCore.v"
+    },
+    {
+      "from": "ax_reprice",
+      "to": "c",
+      "fromId": "coq/kernel/foundation/Surcharge.v:48:definition:ax_reprice",
+      "toId": "coq/kernel/reductions/RFC9162Merkle.v:53:definition:c",
+      "fromFile": "coq/kernel/foundation/Surcharge.v",
+      "toFile": "coq/kernel/reductions/RFC9162Merkle.v"
+    },
+    {
+      "from": "ax_reprice_run",
+      "to": "tr",
+      "fromId": "coq/kernel/foundation/Surcharge.v:51:lemma:ax_reprice_run",
+      "toId": "coq/kernel/computability/WTuring.v:317:definition:tr",
+      "fromFile": "coq/kernel/foundation/Surcharge.v",
+      "toFile": "coq/kernel/computability/WTuring.v"
+    },
+    {
+      "from": "ax_reprice_run",
+      "to": "ax_run",
+      "fromId": "coq/kernel/foundation/Surcharge.v:51:lemma:ax_reprice_run",
+      "toId": "coq/kernel/foundation/AxCore.v:120:fixpoint:ax_run",
+      "fromFile": "coq/kernel/foundation/Surcharge.v",
+      "toFile": "coq/kernel/foundation/AxCore.v"
+    },
+    {
+      "from": "ax_reprice_run",
+      "to": "ax_reprice",
+      "fromId": "coq/kernel/foundation/Surcharge.v:51:lemma:ax_reprice_run",
+      "toId": "coq/kernel/foundation/Surcharge.v:48:definition:ax_reprice",
+      "fromFile": "coq/kernel/foundation/Surcharge.v",
+      "toFile": "coq/kernel/foundation/Surcharge.v"
+    },
+    {
+      "from": "ax_reprice_run",
+      "to": "c",
+      "fromId": "coq/kernel/foundation/Surcharge.v:51:lemma:ax_reprice_run",
+      "toId": "coq/kernel/reductions/RFC9162Merkle.v:53:definition:c",
+      "fromFile": "coq/kernel/foundation/Surcharge.v",
+      "toFile": "coq/kernel/reductions/RFC9162Merkle.v"
+    },
+    {
+      "from": "ax_reprice_run",
+      "to": "i",
+      "fromId": "coq/kernel/foundation/Surcharge.v:51:lemma:ax_reprice_run",
+      "toId": "coq/kernel/reductions/RFC9162Merkle.v:60:definition:i",
+      "fromFile": "coq/kernel/foundation/Surcharge.v",
+      "toFile": "coq/kernel/reductions/RFC9162Merkle.v"
+    },
+    {
+      "from": "ax_reprice_is_thiele",
+      "to": "tr",
+      "fromId": "coq/kernel/foundation/Surcharge.v:59:theorem:ax_reprice_is_thiele",
+      "toId": "coq/kernel/computability/WTuring.v:317:definition:tr",
+      "fromFile": "coq/kernel/foundation/Surcharge.v",
+      "toFile": "coq/kernel/computability/WTuring.v"
+    },
+    {
+      "from": "ax_reprice_is_thiele",
+      "to": "ax_run",
+      "fromId": "coq/kernel/foundation/Surcharge.v:59:theorem:ax_reprice_is_thiele",
+      "toId": "coq/kernel/foundation/AxCore.v:120:fixpoint:ax_run",
+      "fromFile": "coq/kernel/foundation/Surcharge.v",
+      "toFile": "coq/kernel/foundation/AxCore.v"
+    },
+    {
+      "from": "ax_reprice_is_thiele",
+      "to": "bp_le",
+      "fromId": "coq/kernel/foundation/Surcharge.v:59:theorem:ax_reprice_is_thiele",
+      "toId": "coq/kernel/foundation/AxCore.v:47:definition:bp_le",
+      "fromFile": "coq/kernel/foundation/Surcharge.v",
+      "toFile": "coq/kernel/foundation/AxCore.v"
+    },
+    {
+      "from": "ax_reprice_is_thiele",
+      "to": "ax_thiele",
+      "fromId": "coq/kernel/foundation/Surcharge.v:59:theorem:ax_reprice_is_thiele",
+      "toId": "coq/kernel/foundation/AxThiele.v:93:definition:ax_thiele",
+      "fromFile": "coq/kernel/foundation/Surcharge.v",
+      "toFile": "coq/kernel/foundation/AxThiele.v"
+    },
+    {
+      "from": "ax_reprice_is_thiele",
+      "to": "ax_reprice",
+      "fromId": "coq/kernel/foundation/Surcharge.v:59:theorem:ax_reprice_is_thiele",
+      "toId": "coq/kernel/foundation/Surcharge.v:48:definition:ax_reprice",
+      "fromFile": "coq/kernel/foundation/Surcharge.v",
+      "toFile": "coq/kernel/foundation/Surcharge.v"
+    },
+    {
+      "from": "ax_reprice_is_thiele",
+      "to": "ax_reprice_run",
+      "fromId": "coq/kernel/foundation/Surcharge.v:59:theorem:ax_reprice_is_thiele",
+      "toId": "coq/kernel/foundation/Surcharge.v:51:lemma:ax_reprice_run",
+      "fromFile": "coq/kernel/foundation/Surcharge.v",
+      "toFile": "coq/kernel/foundation/Surcharge.v"
+    },
+    {
+      "from": "ax_reprice_is_thiele",
+      "to": "c",
+      "fromId": "coq/kernel/foundation/Surcharge.v:59:theorem:ax_reprice_is_thiele",
+      "toId": "coq/kernel/reductions/RFC9162Merkle.v:53:definition:c",
+      "fromFile": "coq/kernel/foundation/Surcharge.v",
+      "toFile": "coq/kernel/reductions/RFC9162Merkle.v"
+    },
+    {
+      "from": "ax_reprice_is_thiele",
+      "to": "i",
+      "fromId": "coq/kernel/foundation/Surcharge.v:59:theorem:ax_reprice_is_thiele",
+      "toId": "coq/kernel/reductions/RFC9162Merkle.v:60:definition:i",
+      "fromFile": "coq/kernel/foundation/Surcharge.v",
+      "toFile": "coq/kernel/reductions/RFC9162Merkle.v"
+    },
+    {
+      "from": "ax_reprice_is_thiele",
+      "to": "starts",
+      "fromId": "coq/kernel/foundation/Surcharge.v:59:theorem:ax_reprice_is_thiele",
+      "toId": "minimal/TwoArms.v:18:definition:starts",
+      "fromFile": "coq/kernel/foundation/Surcharge.v",
+      "toFile": "minimal/TwoArms.v"
+    },
+    {
+      "from": "ax_surcharge",
+      "to": "AxSys",
+      "fromId": "coq/kernel/foundation/Surcharge.v:83:definition:ax_surcharge",
+      "toId": "coq/kernel/foundation/AxCore.v:106:record:AxSys",
+      "fromFile": "coq/kernel/foundation/Surcharge.v",
+      "toFile": "coq/kernel/foundation/AxCore.v"
+    },
+    {
+      "from": "ax_surcharge",
+      "to": "ax_reprice",
+      "fromId": "coq/kernel/foundation/Surcharge.v:83:definition:ax_surcharge",
+      "toId": "coq/kernel/foundation/Surcharge.v:48:definition:ax_reprice",
+      "fromFile": "coq/kernel/foundation/Surcharge.v",
+      "toFile": "coq/kernel/foundation/Surcharge.v"
+    },
+    {
+      "from": "ax_surcharge",
+      "to": "i",
+      "fromId": "coq/kernel/foundation/Surcharge.v:83:definition:ax_surcharge",
+      "toId": "coq/kernel/reductions/RFC9162Merkle.v:60:definition:i",
+      "fromFile": "coq/kernel/foundation/Surcharge.v",
+      "toFile": "coq/kernel/reductions/RFC9162Merkle.v"
+    },
+    {
+      "from": "ax_surcharge_total",
+      "to": "tr",
+      "fromId": "coq/kernel/foundation/Surcharge.v:85:lemma:ax_surcharge_total",
+      "toId": "coq/kernel/computability/WTuring.v:317:definition:tr",
+      "fromFile": "coq/kernel/foundation/Surcharge.v",
+      "toFile": "coq/kernel/computability/WTuring.v"
+    },
+    {
+      "from": "ax_surcharge_total",
+      "to": "ax_total",
+      "fromId": "coq/kernel/foundation/Surcharge.v:85:lemma:ax_surcharge_total",
+      "toId": "coq/kernel/foundation/AxCore.v:126:fixpoint:ax_total",
+      "fromFile": "coq/kernel/foundation/Surcharge.v",
+      "toFile": "coq/kernel/foundation/AxCore.v"
+    },
+    {
+      "from": "ax_surcharge_total",
+      "to": "ax_surcharge",
+      "fromId": "coq/kernel/foundation/Surcharge.v:85:lemma:ax_surcharge_total",
+      "toId": "coq/kernel/foundation/Surcharge.v:83:definition:ax_surcharge",
+      "fromFile": "coq/kernel/foundation/Surcharge.v",
+      "toFile": "coq/kernel/foundation/Surcharge.v"
+    },
+    {
+      "from": "ax_surcharge_total",
+      "to": "i",
+      "fromId": "coq/kernel/foundation/Surcharge.v:85:lemma:ax_surcharge_total",
+      "toId": "coq/kernel/reductions/RFC9162Merkle.v:60:definition:i",
+      "fromFile": "coq/kernel/foundation/Surcharge.v",
+      "toFile": "coq/kernel/reductions/RFC9162Merkle.v"
+    },
+    {
+      "from": "ax_surcharge_a2",
+      "to": "ax_a2",
+      "fromId": "coq/kernel/foundation/Surcharge.v:94:lemma:ax_surcharge_a2",
+      "toId": "coq/kernel/foundation/AxCore.v:137:definition:ax_a2",
+      "fromFile": "coq/kernel/foundation/Surcharge.v",
+      "toFile": "coq/kernel/foundation/AxCore.v"
+    },
+    {
+      "from": "ax_surcharge_a2",
+      "to": "ax_surcharge",
+      "fromId": "coq/kernel/foundation/Surcharge.v:94:lemma:ax_surcharge_a2",
+      "toId": "coq/kernel/foundation/Surcharge.v:83:definition:ax_surcharge",
+      "fromFile": "coq/kernel/foundation/Surcharge.v",
+      "toFile": "coq/kernel/foundation/Surcharge.v"
+    },
+    {
+      "from": "ax_surcharge_a2",
+      "to": "i",
+      "fromId": "coq/kernel/foundation/Surcharge.v:94:lemma:ax_surcharge_a2",
+      "toId": "coq/kernel/reductions/RFC9162Merkle.v:60:definition:i",
+      "fromFile": "coq/kernel/foundation/Surcharge.v",
+      "toFile": "coq/kernel/reductions/RFC9162Merkle.v"
+    },
+    {
+      "from": "ax_surcharge_is_thiele",
+      "to": "tr",
+      "fromId": "coq/kernel/foundation/Surcharge.v:97:theorem:ax_surcharge_is_thiele",
+      "toId": "coq/kernel/computability/WTuring.v:317:definition:tr",
+      "fromFile": "coq/kernel/foundation/Surcharge.v",
+      "toFile": "coq/kernel/computability/WTuring.v"
+    },
+    {
+      "from": "ax_surcharge_is_thiele",
+      "to": "ax_run",
+      "fromId": "coq/kernel/foundation/Surcharge.v:97:theorem:ax_surcharge_is_thiele",
+      "toId": "coq/kernel/foundation/AxCore.v:120:fixpoint:ax_run",
+      "fromFile": "coq/kernel/foundation/Surcharge.v",
+      "toFile": "coq/kernel/foundation/AxCore.v"
+    },
+    {
+      "from": "ax_surcharge_is_thiele",
+      "to": "ax_total",
+      "fromId": "coq/kernel/foundation/Surcharge.v:97:theorem:ax_surcharge_is_thiele",
+      "toId": "coq/kernel/foundation/AxCore.v:126:fixpoint:ax_total",
+      "fromFile": "coq/kernel/foundation/Surcharge.v",
+      "toFile": "coq/kernel/foundation/AxCore.v"
+    },
+    {
+      "from": "ax_surcharge_is_thiele",
+      "to": "ax_thiele",
+      "fromId": "coq/kernel/foundation/Surcharge.v:97:theorem:ax_surcharge_is_thiele",
+      "toId": "coq/kernel/foundation/AxThiele.v:93:definition:ax_thiele",
+      "fromFile": "coq/kernel/foundation/Surcharge.v",
+      "toFile": "coq/kernel/foundation/AxThiele.v"
+    },
+    {
+      "from": "ax_surcharge_is_thiele",
+      "to": "ax_reprice_is_thiele",
+      "fromId": "coq/kernel/foundation/Surcharge.v:97:theorem:ax_surcharge_is_thiele",
+      "toId": "coq/kernel/foundation/Surcharge.v:59:theorem:ax_reprice_is_thiele",
+      "fromFile": "coq/kernel/foundation/Surcharge.v",
+      "toFile": "coq/kernel/foundation/Surcharge.v"
+    },
+    {
+      "from": "ax_surcharge_is_thiele",
+      "to": "ax_surcharge",
+      "fromId": "coq/kernel/foundation/Surcharge.v:97:theorem:ax_surcharge_is_thiele",
+      "toId": "coq/kernel/foundation/Surcharge.v:83:definition:ax_surcharge",
+      "fromFile": "coq/kernel/foundation/Surcharge.v",
+      "toFile": "coq/kernel/foundation/Surcharge.v"
+    },
+    {
+      "from": "ax_surcharge_is_thiele",
+      "to": "ax_surcharge_total",
+      "fromId": "coq/kernel/foundation/Surcharge.v:97:theorem:ax_surcharge_is_thiele",
+      "toId": "coq/kernel/foundation/Surcharge.v:85:lemma:ax_surcharge_total",
+      "fromFile": "coq/kernel/foundation/Surcharge.v",
+      "toFile": "coq/kernel/foundation/Surcharge.v"
+    },
+    {
+      "from": "ax_surcharge_is_thiele",
+      "to": "i",
+      "fromId": "coq/kernel/foundation/Surcharge.v:97:theorem:ax_surcharge_is_thiele",
+      "toId": "coq/kernel/reductions/RFC9162Merkle.v:60:definition:i",
+      "fromFile": "coq/kernel/foundation/Surcharge.v",
+      "toFile": "coq/kernel/reductions/RFC9162Merkle.v"
+    },
+    {
+      "from": "ax_surcharge_is_thiele",
+      "to": "H",
+      "fromId": "coq/kernel/foundation/Surcharge.v:97:theorem:ax_surcharge_is_thiele",
+      "toId": "minimal/GibbsGap.v:100:definition:H",
+      "fromFile": "coq/kernel/foundation/Surcharge.v",
+      "toFile": "minimal/GibbsGap.v"
+    },
+    {
+      "from": "ax_surcharge_is_thiele",
+      "to": "starts",
+      "fromId": "coq/kernel/foundation/Surcharge.v:97:theorem:ax_surcharge_is_thiele",
+      "toId": "minimal/TwoArms.v:18:definition:starts",
+      "fromFile": "coq/kernel/foundation/Surcharge.v",
+      "toFile": "minimal/TwoArms.v"
+    },
+    {
       "from": "toggle_game_positive",
       "to": "toggle_game",
       "fromId": "coq/kernel/frontier/EcosystemGame.v:10:lemma:toggle_game_positive",
@@ -185302,6 +185639,15 @@
     "ax_rdriven": [
       "coq/kernel/foundation/AxLatch.v:61:definition:ax_rdriven"
     ],
+    "ax_reprice": [
+      "coq/kernel/foundation/Surcharge.v:48:definition:ax_reprice"
+    ],
+    "ax_reprice_is_thiele": [
+      "coq/kernel/foundation/Surcharge.v:59:theorem:ax_reprice_is_thiele"
+    ],
+    "ax_reprice_run": [
+      "coq/kernel/foundation/Surcharge.v:51:lemma:ax_reprice_run"
+    ],
     "ax_rgrows": [
       "coq/kernel/foundation/AxLatch.v:58:definition:ax_rgrows"
     ],
@@ -185392,6 +185738,18 @@
     ],
     "ax_step_price_exact": [
       "coq/kernel/foundation/AxWindow.v:98:theorem:ax_step_price_exact"
+    ],
+    "ax_surcharge": [
+      "coq/kernel/foundation/Surcharge.v:83:definition:ax_surcharge"
+    ],
+    "ax_surcharge_a2": [
+      "coq/kernel/foundation/Surcharge.v:94:lemma:ax_surcharge_a2"
+    ],
+    "ax_surcharge_is_thiele": [
+      "coq/kernel/foundation/Surcharge.v:97:theorem:ax_surcharge_is_thiele"
+    ],
+    "ax_surcharge_total": [
+      "coq/kernel/foundation/Surcharge.v:85:lemma:ax_surcharge_total"
     ],
     "ax_thiele": [
       "coq/kernel/foundation/AxThiele.v:93:definition:ax_thiele"
@@ -194656,7 +195014,7 @@
     ]
   },
   "rank": {
-    "rootCount": 844,
+    "rootCount": 846,
     "leafCount": 214,
     "isolatedCount": 9,
     "roots": [
@@ -195037,6 +195395,8 @@
       "coq/kernel/foundation/Substrate.v:168:lemma:prog_equiv_sym",
       "coq/kernel/foundation/Substrate.v:171:lemma:prog_equiv_trans",
       "coq/kernel/foundation/Substrate.v:198:lemma:mu_monotone_chain",
+      "coq/kernel/foundation/Surcharge.v:94:lemma:ax_surcharge_a2",
+      "coq/kernel/foundation/Surcharge.v:97:theorem:ax_surcharge_is_thiele",
       "coq/kernel/frontier/EcosystemGame.v:31:theorem:toggle_game_refutes_strong_pointer_necessity",
       "coq/kernel/frontier/ObservationPolicy.v:118:theorem:bit_model_has_satisfiable_calibration",
       "coq/kernel/frontier/ObservationPolicy.v:141:theorem:history_simulates_observed_step",
@@ -195837,11 +196197,11 @@
     "topInDegree": [
       {
         "id": "coq/kernel/reductions/RFC9162Merkle.v:60:definition:i",
-        "in": 667
+        "in": 673
       },
       {
         "id": "minimal/GibbsGap.v:100:definition:H",
-        "in": 623
+        "in": 624
       },
       {
         "id": "coq/kernel/reductions/RFC9162Merkle.v:52:definition:b",
@@ -195853,7 +196213,7 @@
       },
       {
         "id": "coq/kernel/reductions/RFC9162Merkle.v:53:definition:c",
-        "in": 293
+        "in": 296
       },
       {
         "id": "minimal/SharpHost.v:37:definition:step",
@@ -195920,19 +196280,19 @@
         "in": 141
       },
       {
-        "id": "coq/kernel/reductions/RFC9162Merkle.v:57:definition:j",
-        "in": 139
+        "id": "coq/kernel/computability/WTuring.v:317:definition:tr",
+        "in": 140
       },
       {
-        "id": "coq/kernel/computability/WTuring.v:317:definition:tr",
-        "in": 136
+        "id": "coq/kernel/reductions/RFC9162Merkle.v:57:definition:j",
+        "in": 139
       },
       {
         "id": "minimal/CommutingGrid.v:10:definition:left",
         "in": 133
       },
       {
-        "id": "minimal/CommutingGrid.v:12:definition:right",
+        "id": "coq/kernel/foundation/AxCore.v:47:definition:bp_le",
         "in": 117
       }
     ],
@@ -196042,7 +196402,7 @@
       "count": 17,
       "largest": [
         {
-          "size": 3598,
+          "size": 3605,
           "sample": [
             "coq/audit/AdaptiveBlindness.v:17:fixpoint:probe",
             "coq/audit/AdaptiveBlindness.v:25:definition:visible",

@@ -153,6 +153,7 @@ WAIVED_FILES = [
     "monograph/checks/ch01_whole_state_and_rule.v",
     "monograph/checks/ch02_fixed_guess.v",
     "monograph/checks/ch03_price_on_the_move.v",
+    "monograph/checks/ch03_same_list.v",
     "monograph/checks/ch05_how_many_cups.v",
     "monograph/checks/ch05_without_the_third_rule.v",
     "monograph/checks/ch06_a_second_look.v",
