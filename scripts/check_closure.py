@@ -30,7 +30,7 @@ class Obligation:
 # Read statement environments independently of the printed ledger. In particular,
 # an uncatalogued theorem must remain visible even if nobody gives it a ledger ID.
 STATEMENT = re.compile(
-    r"\\begin\{(theorem|lemma|proposition|corollary|conjecture|claim)\}(.*?)\\end\{\1\}", re.S
+    r"\\begin\{(theorem|lemma|proposition|corollary|conjecture|claim|definition|example|remark|assumption|thesis)\}(.*?)\\end\{\1\}", re.S
 )
 
 
@@ -44,6 +44,9 @@ def statements(path: str, text: str) -> dict[str, Obligation]:
             name = label[1]
         elif title:
             name = re.sub("[^a-z0-9]+", "-", title[1].lower()).strip("-")
+        elif kind == "remark":
+            anchors = re.findall(r"\\label\{([^}]+)\}", text[:match.start()])
+            name = "remark-after-" + (anchors[-1] if anchors else "start")
         else:
             name = kind
         key = f"X:{Path(path).stem}:{name}"
@@ -51,7 +54,16 @@ def statements(path: str, text: str) -> dict[str, Obligation]:
             raise ValueError(f"Duplicate statement ID {key}. Give each statement its own label")
         if not body.strip():
             raise ValueError(f"Empty statement {key}")
-        blocks[key] = Obligation("Proof", path, match[0])
+        # Examples and unclassified remarks can contain mathematical claims.
+        # Explicit scope/credit notes still need evidence. Any "shown" clause
+        # in a mixed statement takes precedence over its other classifications.
+        tag = re.search(r"\\kind\{([^}]*)", body)
+        proof = kind not in ("definition", "thesis", "assumption")
+        if kind == "remark" and tag and re.match(r"(belief|thesis|cited|assumed)\b", tag[1]):
+            proof = False
+        if tag and re.search(r"\b(shown|proved here)\b", tag[1]):
+            proof = True
+        blocks[key] = Obligation("Proof" if proof else "Evidence", path, match[0])
     return blocks
 
 
@@ -116,7 +128,7 @@ def inventory_digest(items: dict[str, Obligation]) -> str:
 
 
 # Review inventory additions explicitly. Never rebaseline to remove an obligation.
-INVENTORY_DIGEST = "f1c2cbffdbe00815d33ae113fe63dc878757160da82d93ec007f0dd943935a77"
+INVENTORY_DIGEST = "afa051c896dd17e5741d4c47ed044184bb278b28ec02a19d94653ea168d62f00"
 
 
 @dataclass(frozen=True)
@@ -201,13 +213,47 @@ Print Assumptions attains_bound.
     return LEVER_STATEMENT
 
 
-# The same two written proofs and the same pair of checked bounds underlie
-# both the research question and its printed claim.
+BUTTON_STATEMENT = "X:thiele_machine_math_spec:spec:same-bill"
+
+
+def replay_button(root: Path) -> str:
+    checked = subprocess.run(["sh", "research/frame/check.sh"], cwd=root, check=True,
+                             stdout=subprocess.PIPE, text=True)
+    if checked.stdout.splitlines() != ["Closed under the global context"] * 2:
+        raise ValueError("Both largest_pile and same_readings_different_room must be closed")
+    return BUTTON_STATEMENT
+
+
+def replay_button_claim(root: Path) -> str:
+    subprocess.run([sys.executable, "-m", "pytest", "-q", "--strict-backends", "--require-passes",
+                    "tests/test_book_ledger.py", "tests/test_repeated_close.py"],
+                   cwd=root, check=True)
+    return "L-92a"
+
+
+# Read all three publication diffs before refreshing these pins.
+WRITTEN = {
+    BOOK: "6dac1c35384d7c16d139a33e34908b3363607ed530d646f22af6f503bee33c7c",
+    SPEC: "258f0d3514a2468fcb8e342750a2e2ec7e075d7abc411b9fa1dab2cc1805a5aa",
+    MAP: "50ea9a3121d60198313a8306da0567429fa798c493b20ad2549106c416094aaa",
+}
+
 LEVER_EVIDENCE = {
-    BOOK: "86e7b2c52b825bb8c57d2d519a459d9b8c48a10f901adc83be7659298d2b81bc",
-    SPEC: "a2e10ca16be6b817d54469f79743979e6b4f66c14fe9c309eaaf7f6710f23aeb",
-    MAP: "fce0ffb420ec43285aa9cc5703068d838779231fd7641cc9b8323bdbddbf2450",
+    **WRITTEN,
     LEVERS: "bcf2933d1be73f16759a1c7c6f24aa19587a28bc988abdd20dbb7e4d6a975577",
+}
+
+
+BUTTON_EVIDENCE = {
+    **WRITTEN,
+    "research/frame/RepeatedClose.v": "f1d64ab07ab65adce4204fcc1003f60cdbba0a47c7115d17fbd8a92a5d2da7bb",
+    "research/frame/check.sh": "be661860301abde4c3c0ed5a0903896e8e7cf5cc812768cfd9802a81622f605d",
+    "coq/kernel/nfi/UniversalCertificationCost.v": "77e044962562770fe1c5dbc417aacd21d810962c05c468d859d7148a014889cf",
+    "coq/kernel/nfi/CommitmentVsErasure.v": "f6b77b168c45d04755eb586067cbea84d48ff7babc605e695e3b55a1d493c390",
+    "coq/kernel/nfi/PermanentCertification.v": "0bc1a8ff2d6ca6773b7f5e487f75fee39c77b83f2467f0ffd987eaa7202ff277",
+    "coq/kernel/foundation/AxCore.v": "206d8c50ac28f87f0fb37bd24f81dd197ff8db554052c204d48c96d4c6dfa382",
+    "coq/kernel/foundation/AxMerge.v": "79a880bbef2206800465b0082a69109fcc57e69aa2eeff03a7a6d23c04266e56",
+    "coq/kernel/foundation/AxThiele.v": "53b8d9c155b7eb0753cddff87413c74ee5936605868be09090acaaff24d33eab",
 }
 
 
@@ -221,6 +267,22 @@ REVIEWS = {
             "monograph/checks/ch22_toll.v": "a101225ce05e3a58e2158dbb04dc356d5a072aae707a9d14a80404923cb8eaa3",
         },
         replay_settlement,
+    ),
+    BUTTON_STATEMENT: Review(
+        "bba7deaca9eca9b03b270292bcae6651ce3cf604f637fbc658cc1700ffbf5d60",
+        BUTTON_EVIDENCE,
+        replay_button,
+    ),
+    "L-92a": Review(
+        "86e9dcb9106b7ad11f3186360acb1c1d40abd1433b8dcea23501327ca1790247",
+        {
+            **BUTTON_EVIDENCE,
+            "tests/conftest.py": "f6ee292b3b13e5e3edc328a163430e0fc7d6e06bde711b256fb247ae80a55522",
+            "tests/test_repeated_close.py": "9c5649e5ecd32a419c75bb375293b305b8fffd829caa2c04b12a06f618b9a999",
+            "tests/test_book_ledger.py": "491d1d6dc8f10901976ea32e8388111cd4caf35bc604fe46048d2e194b8bf79c",
+        },
+        replay_button_claim,
+        requires=(BUTTON_STATEMENT,),
     ),
     "LEVERS": Review(
         "92bb25ba2375e088a639cfe1c751042c9c5ca9637fb50d824215023241d00afa",
@@ -273,9 +335,36 @@ def validate(root: Path, items: dict[str, Obligation], reviews: dict[str, Review
         validated.add(key)
 
 
+def print_register(items: dict[str, Obligation], reviews: dict[str, Review]) -> None:
+    """Generate a readable snapshot from the validated inventory, with no editable flags."""
+    print("# The Thiele Machine · completion register\n")
+    print(f"{len(items)} obligations. {len(items) - len(reviews)} awaiting review. "
+          "This inventory does not replay the evidence or certify completion.\n")
+    for name, prefix in (("Work programme", ""), ("Claim ledger", "L-"),
+                         ("Statements in the editions", "X:")):
+        print(f"## {name}\n")
+        for key, item in items.items():
+            if (prefix and not key.startswith(prefix)) or (not prefix and key.startswith(("L-", "X:"))):
+                continue
+            review = reviews.get(key)
+            status = "Registered for replay" if review else "Awaiting review"
+            print(f"### {key} · {item.track} · {status}\n")
+            print(f"[{item.source}]({item.source})\n")
+            if review and review.requires:
+                print("Depends on " + ", ".join(review.requires) + "\n")
+            if prefix:
+                # Preserve all qualifiers, LaTeX and proof-map columns verbatim.
+                print("    " + item.scope.replace("\n", "\n    ") + "\n")
+            else:
+                print(item.scope + "\n")
+
+
 def check(root: Path, reviews: dict[str, Review], mode: str) -> int:
     items = inventory(root)
     validate(root, items, reviews)
+    if mode == "markdown":
+        print_register(items, reviews)
+        return 0
     pending = [key for key in items if key not in reviews]
     for track in ("Proof", "Evidence", "Delivery"):
         keys = [key for key in pending if items[key].track == track]
@@ -303,7 +392,7 @@ def check(root: Path, reviews: dict[str, Review], mode: str) -> int:
 
 def main() -> int:
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("--mode", choices=("status", "replay", "require"), default="require")
+    parser.add_argument("--mode", choices=("status", "replay", "require", "markdown"), default="require")
     parser.add_argument("--show", metavar="ID", help="Inspect one obligation without issuing a verdict")
     args = parser.parse_args()
     try:

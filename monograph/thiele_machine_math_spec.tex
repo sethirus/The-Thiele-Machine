@@ -3397,6 +3397,25 @@ If $N>0$ and $L=T=0$, the total map must still send a start into $Z$. That targe
 
 \argued{sec:keeping}
 
+\begin{theorem}[Same readings and bills, different outside room]\label{spec:same-bill} \kind{shown}
+Let $X,Y$ be nonempty finite sets of open and shut places, with every place a start. On their disjoint union, CLOSE sends $x\in X$ to $f(x)\in Y$ and fixes $Y$. Read the side and price the instruction at one. All choices of $f$ give Thiele machines with identical readings and bills on every common start and instruction string.
+
+Implement the inside transition through $T\ge0$ presses by iterating one injection on $(X\sqcup Y)\times E$, starting with the same blank in $E$ in every trial. Require the correct inside place after each of the first $T$ presses. The minimum $|E|$ is $1+kT$, where $k=\max_{y\in Y}|f^{-1}(y)|$ counts only open preimages. For two copies of the same $m$ labels, preserving the label needs $1+T$ settings and sending every open label to one fixed label needs $1+mT$.
+\end{theorem}
+\begin{proof}
+The reading rises on each open start and never falls. After any positive number of presses it says shut. The bill is the length of the string.
+
+Fix $y$ attaining the maximum. From each open preimage take the whole states at times $1,\ldots,T$. Include the whole state from the shut start $y$ at time $T$. Equal times give distinct states by injectivity. If two different times gave the same state, cancel the shorter iterate. The earlier run starts open, whereas the later one is still shut after cancellation. This is impossible. All these states have inside place $y$, proving the bound.
+
+For $T>0$ number the open preimages separately over each $y$ with distinct indices in $\{1,\ldots,k\}$. Write $i(x)$ for the index and $b$ for the blank. Besides $b$, allow all index and time pairs with time in $\{1,\ldots,T\}$. For each $x$ use the cycle
+\[
+ (x,b)\longrightarrow(f(x),(i(x),1))\longrightarrow\cdots
+ \longrightarrow(f(x),(i(x),T))\longrightarrow(x,b).
+\]
+At $T=1$ the one ticket appears once. These cycles are disjoint since the pair $(f(x),i(x))$ determines $x$. Fix everything else. This permutation works through $T$ and uses exactly the stated room. For $T=0$ take the identity with a singleton outside. Substitution of $k=1,m$ gives the two counts.
+\end{proof}
+\argued{sec:same-bill}
+
 \begin{definition}[Two levers]\label{spec:levers-def} \kind{chosen}
 A \emph{two-lever box} is a set $S$ with a reading $\rd:S\to\{0,1,2\}$ and maps $F,G:S\to S$ with
 $\rd(F(x))=0$ if $\rd(x)=1$ and $\rd(F(x))=\rd(x)$ otherwise, and $\rd(G(x))=0$ if $\rd(x)=2$ and

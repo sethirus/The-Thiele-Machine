@@ -197,3 +197,44 @@ def test_evidence_must_still_match_after_replay(tmp_path):
 
     with pytest.raises(ValueError, match="evidence changed"):
         gate.check(tmp_path, {"REPLAY": replace(review, replay=changed_during_check)}, "replay")
+
+
+def test_readable_register_includes_every_scope_once(capsys):
+    items = gate.inventory(gate.ROOT)
+    assert gate.check(gate.ROOT, gate.REVIEWS, "markdown") == 0
+    report = capsys.readouterr().out
+    entries = report.split("\n### ")[1:]
+    assert len(entries) == len(items)
+    by_id = {entry.split(" · ", 1)[0]: entry for entry in entries}
+    assert by_id.keys() == items.keys()
+    for key, item in items.items():
+        assert item.source in by_id[key]
+        assert item.scope in by_id[key].replace("\n    ", "\n")
+        expected = "Registered for replay" if key in gate.REVIEWS else "Awaiting review"
+        assert expected in by_id[key].splitlines()[0]
+
+
+def test_lid_example_cannot_substitute_for_lossless_proof():
+    review = gate.REVIEWS["L-92a"]
+    with pytest.raises(ValueError, match="prerequisite"):
+        gate.validate(gate.ROOT, gate.inventory(gate.ROOT), {"L-92a": review})
+
+
+def test_claims_in_examples_and_remarks_get_their_own_reviews():
+    sample = r"""
+    \begin{definition}[Rule]\label{rule}\kind{chosen}Start on zero.\end{definition}
+    \begin{remark}The second pull has to collide.\end{remark}
+    \begin{example}[Second pull]A second pull reaches zero.\end{example}
+    \begin{assumption}[Cold start]\kind{assumed}The dial is blank.\end{assumption}
+    \begin{thesis}[Stability]\kind{thesis}The dial lasts.\end{thesis}
+    \begin{remark}[An estimate]\kind{cited and shown}Two pulls suffice.\end{remark}
+    """
+    found = gate.statements("paper.tex", sample)
+    assert {key: item.track for key, item in found.items()} == {
+        "X:paper:rule": "Evidence",
+        "X:paper:remark-after-rule": "Proof",
+        "X:paper:second-pull": "Proof",
+        "X:paper:cold-start": "Evidence",
+        "X:paper:stability": "Evidence",
+        "X:paper:an-estimate": "Proof",
+    }

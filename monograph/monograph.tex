@@ -3933,6 +3933,45 @@ Charles Bennett showed in 1989 how a reversible computer could save space by und
 
 There's a related way to count for several machines. Imagine that several computers keep copies of the same counter and can accept updates while they're out of touch. When they meet, they'll need enough information to make their copies agree. In 2014 Sebastian Burckhardt and three coauthors showed that the extra information a copy has to keep grows with the number of computers. They also studied sets whose members can be removed. Their proof builds runs the copies have to tell apart. That's a family resemblance worth noticing. What we counted here is the exact number of places in one box after a given number of presses.
 
+\subsection{Two boxes and one bill}
+\label{sec:same-bill}
+
+I owe you a rather peculiar pair of machines. You can try every start, press the button as often as you please and inspect every bill. I still won't have told you how much room to leave behind the machines.
+
+Each has a lid and three drawers marked A, B and C. A pointer picks out one drawer. The window tells you whether the lid is open or shut. Write down the drawer before you start. Put the lid up. Press CLOSE twice.
+
+\begin{center}
+\begin{tabular}{@{}lccc@{}}
+ & Start & First press & Second press \\ \hline
+First box & open B & shut B & shut B \\
+Second box & open B & shut A & shut A
+\end{tabular}
+\end{center}
+
+The first leaves the pointer alone. The second sets it to A as it shuts. If the lid is already shut, either box leaves the pointer and lid alone. The window in each case says open, shut, shut. Each press costs one, even the fairly disappointing second press. These are both Thiele machines. Each can settle the question about the lid, neither can reopen it and we've paid for every press that can shut it.
+
+Now build the works behind the drawers. Give me one button that does exactly the same thing each time. Looking at the \emph{whole} works afterwards I must be able to tell where they were just before I pressed it. Start the extra part blank every time we start a trial. Leave it connected between presses. Count how many different settings that extra part needs. If you've put a clock back there, I want to count its settings too.
+
+Try the second box. Here are seven finishes at shut A. I left a space in the last row on purpose. Start shut at A and the whole works could sit perfectly still. We can only count on getting one setting out of that row.
+\begin{center}
+\begin{tabular}{@{}lll@{}}
+Start open A & after one press & after two presses \\
+Start open B & after one press & after two presses \\
+Start open C & after one press & after two presses \\
+Start shut A & & after two presses
+\end{tabular}
+\end{center}
+
+Why keep the first column of finishes apart from the second? Suppose two of the whole finishes agree. Undo one press. In one trial the lid is now open. In the other it's still shut. How on earth did we get two different yesterdays out of exactly the same today?
+
+Here's the count for any number $T$ of presses. Allow any finite list of open places and shut places. Each open place goes to a particular shut place on the first press. Each shut place stays where it is. Find the shut place with the most open starts leading to it. Call that number $k$. Make a row like the ones above for each of those starts, with $T$ finishes per row. Add the finish after $T$ presses from that very shut place. Equal times can't give the same whole finish from different starts. For unequal times undo the shorter run. You get the same impossible pair of lids. All $1+kT$ finishes agree on the inside, so we need at least that many settings outside.
+
+We can make do with exactly that many. Give the open starts going to each shut place numbers from 1 up to at most $k$. Use the same numbers again at the next shut place. The pointer tells us which list to read. Give the outside a blank and tickets with two numbers, the number on the list and the press we just made.
+
+Starting open with a blank, shut the lid, set the pointer as promised and take the right ticket for press one. Each press advances the ticket. Here's the part I like. One press \emph{past} the promise takes us right back to the open start with its blank. We've made a little circle. The circles never touch because the shut place and the first number on the ticket together tell us which open start we used. Leave everything off the circles alone, including every shut start with its blank. Now every press can be undone. At zero presses just leave the blank alone.
+
+So the first box needs three outside settings for our two presses. It can use the very same two tickets at A, B and C. The second needs seven. Give me a hundred drawers and the answer is three against two hundred and one. You could have had a receipt for every press. Which number on the receipt would have told you that?
+
 \subsection{Two levers}
 
 Give our box two levers and a little window. The window can show 0, 1 or 2. The left lever clears a 1 to 0. The right clears a 2 to 0. In every other case the digit stays as it was. Try both orders starting at 1. Left then right shows 0 then 0. Right then left shows 1 then 0. Same final digit. Did the whole box end up in the same place? We haven't built the inside yet. We get to find out what that extra promise would cost.
@@ -4902,6 +4941,7 @@ P27.\enspace Where the questions came from. Euclid asks what part of a point you
 91b.\enspace Keep one half of a quantum pair in a safe. Give the box $n$ bits to protect the other half. Each tick flips the phase of each box bit independently with chance $p$, strictly between zero and one. Between ticks the box may use any control that keeps the even spread. Let $a=(1-2p)^2$ and $b=1-a$. Of the extra uncertainty a complete phase wash would create, the tick creates at least the fraction $b$. How often does the returned pair pass the original pair test? Call that chance $F$ and call the uncertainty of a coin with that chance of heads $h(F)$, in bits. If $F>1/2$, the sealed box can last at most $a(n+1)/(b(1-h(F)))$ ticks. Testing $k$ pairs together after $T$ ticks gives the bound $bT(kF-h(F))\le a(n+k)$. Allow fresh blanks or wipes instead. For one pair with $F>1/2$ and $a>0$, the box needs at least $bT(1-h(F))/a-(n+1)$ such supplies & shown, and checked in Lean given the single-site matrix entropy estimate, which is checked in Coq & 21 \\
 91c.\enspace Pick two different strings of bit labels. Count the positions where they differ and call the count $d$. Measure their contribution to the collision weight by squaring the size of the entry between them in the quantum table. One noisy tick leaves that squared size multiplied by $(1-2p)^{2d}$. With one differing bit the factor is $(1-2p)^2$. With more it is at most that much. At $p=1/2$ every such entry vanishes. Added over all the entries off the diagonal, the fraction of their weight lost is at least $4p(1-p)$ whenever there was weight to lose & shown & 21 \\
 92.\enspace Press RESET and every display shows zero. Of $N$ starting places, one already sits at zero and stays put. Require the box to keep distinct places apart when the same button is pressed through the first $T$ presses. Give each other start a separate trail with $T$ more places. Including the resting place the exact minimum is $1+(T+1)(N-1)$. With three starts and two presses that's seven places & shown & 21 \\
+92a.\enspace Every open place goes to a shut place, every shut place stays put. Read only the lid and charge one per press. With a common blank and one lossless step repeated through $T$ presses, the minimum outside room is $1+kT$ settings for the largest number $k$ of open starts going to one shut place. The readings and bills alone cannot tell us $k$ & shown & 21 \\
 93.\enspace The display can show 0, 1 or 2. Left clears a displayed 1, right clears a 2, and either leaves the other digits alone. Start once each at 0, 1 and 2. Up to $T$ pulls, different places before a pull must stay different under the same lever. For $T\ge1$ the minimum is $T+3$. Now require both orders of the levers to give the same whole state, even behind the display. The minimum is $2T+2$ & shown & 21 \\
 93a.\enspace Keep the commuting levers of row 93. Right swaps the start showing 1 with a different place showing 1. Left fixes the start showing 2. For $T\ge1$ the minimum is $3T+2$ places & shown & 21 \\
 94.\enspace Write the starting state on a slip and append the next state after each move. Rub out the last entry to recover the earlier slip. The update keeps different slips different even when the latest states on them agree. Every extra tick needs another place to write & shown & 21 \\
