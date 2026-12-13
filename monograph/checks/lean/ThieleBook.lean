@@ -4,5 +4,8 @@ import ThieleBook.DomeGeometry
 import ThieleBook.TranslatedPatch
 import ThieleBook.AreaChange
 import ThieleBook.DomeFlow
+import ThieleBook.DomeMotion
 import ThieleBook.PhaseKraus
 import ThieleBook.QuantumMemory
+import ThieleBook.TickBudget
+import ThieleBook.SealedMemory

@@ -17074,32 +17074,28 @@ shape but preserves its size
 438   The claim ledger
 
 
-                Claim                                                Kind                        Chapter
-                84b. On Norton’s dome the starts that can reach        proved on the page,       20
-                the summit at rest, or leave it from rest, have        with global existence
-                energy zero. Their positions and velocities lie on     and uniqueness at
-                four curves of zero area. Off those curves each start nonzero energy, the
-                has one motion, defined for all time, and the flow exceptional curves,
-                preserves area there. Two balls, one sent up each      their zero area, the
-                side on the exceptional curves, can reach the          arrival timing and the
-                summit at the same time and stay                       fixed-energy interval
-                                                                       covers checked in Coq
-                                                                       and planar area
-                                                                       preservation checked in
-                                                                       Lean
-                85. The book asks whether different complete           cited                     20
+                Claim                                                Kind                     Chapter
+                84b. On Norton’s dome the starts that can reach        shown, and checked     20
+                the summit at rest, or leave it from rest, have        end to end in Lean
+                energy zero. Their positions and velocities lie on
+                four curves of zero area. Off those curves each start
+                has one motion, defined for all time, and the flow
+                preserves area there. Two balls, one sent up each
+                side on the exceptional curves, can reach the
+                summit at the same time and stay
+                85. The book asks whether different complete           cited                  20
                 histories can ever meet in our world. Norton’s
                 dome, quantum measurement and black holes
                 supply three different places where physicists
                 debate what the complete description includes or
                 what its rules allow
-                86. Run the same lossless whole step from two          shown, given that         3, 20
+                86. Run the same lossless whole step from two          shown, given that      3, 20
                 starts with the same surroundings. If the machine nothing is ever lost
                 parts finish alike, their surroundings must finish
                 differently. For each old outside label a two-to-one
                 merge needs two distinguishable new labels, one bit
                 for which start
-                87. Repeat one lossless step. Start before the         shown, given that         3, 6, 20
+                87. Repeat one lossless step. Start before the         shown, given that      3, 6, 20
                 record first enters a kept YES and follow it           nothing is ever lost
                 afterward. Any repeated whole state would let you
                 retrace equal predecessors back to a tick with NO
@@ -17107,40 +17103,40 @@ shape but preserves its size
                 whole states keep being new. If the machine has
                 only finite memory, the surroundings need endlessly
                 many possible states
-                88. The usual quantum rule for a closed system         assumed, as physics       20
+                88. The usual quantum rule for a closed system         assumed, as physics    20
                 between measurements is unitary: it has an inverse, usually writes it
                 so two distinct complete states remain distinct. This
                 is the physical rule being assumed for that interval
-                89. For a chance step I choose to test whether         chosen (a meaning);       21
+                89. For a chance step I choose to test whether         chosen (a meaning);    21
                 equally likely starts remain equally spread after the shown for the coin
                 step. Merely requiring different starting
                 distributions to give different final distributions is
                 weaker: the chapter’s random coin can meet that
                 demand and still acquire a permanent yes
-                                                                                     The claim ledger   439
+                                                                                       The claim ledger   439
 
 
-Claim                                                 Kind                      Chapter
-90. Give each of finitely many states the same          shown                   21
+Claim                                                 Kind                        Chapter
+90. Give each of finitely many states the same          shown                     21
 starting share. If the YES states keep all the share
 they began with, an extra positive chance of
 entering from NO would leave them more than that
 share. A chance step that preserves the even spread
 cannot newly raise that kept answer
-91. In a finite-dimensional quantum system,             shown                   21
+91. In a finite-dimensional quantum system,             shown                     21
 suppose a unitary step keeps every state in the YES
 subspace inside it. It already takes up the full
 dimension of that subspace. Run the step backward
 from any state wholly in YES and you land in YES
 again. A state that began partly outside cannot
 finish wholly inside
-91b. Keep one half of a quantum pair in a safe.         proved on the page by   21
-Give the box n bits to protect the other half. Each the matrix entropy
-tick flips the phase of each box bit independently      estimate, contraction
-with chance p, strictly between zero and one.           under a channel, and
-Between ticks the box may use any control that          counting on the
-keeps the even spread. Let a = (1 − 2p)2 and            enlarged closed
-b = 1 − a. Of the extra uncertainty a complete          memory
+91b. Keep one half of a quantum pair in a safe.         shown, and checked in     21
+Give the box n bits to protect the other half. Each Lean given the
+tick flips the phase of each box bit independently      single-site matrix
+with chance p, strictly between zero and one.           entropy estimate, which
+Between ticks the box may use any control that          is checked in Coq
+keeps the even spread. Let a = (1 − 2p)2 and
+b = 1 − a. Of the extra uncertainty a complete
 phase wash would create, the tick creates at least
 the fraction b. How often does the returned pair
 pass the original pair test? Call that chance F and
@@ -17152,7 +17148,7 @@ bT (kF − h( F )) ≤ a(n + k). Allow fresh blanks or
 wipes instead. For one pair with F > 1/2 and
 a > 0, the box needs at least
 bT (1 − h( F ))/a − (n + 1) such supplies
-91c. Pick two different strings of bit labels. Count shown                      21
+91c. Pick two different strings of bit labels. Count shown                        21
 the positions where they differ and call the count d.
 Measure their contribution to the collision weight
 by squaring the size of the entry between them in

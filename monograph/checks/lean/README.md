@@ -39,6 +39,14 @@ the Lebesgue completion, including for infinite-area patches.
 trajectories of the dome, covers all nonzero-energy states, and proves
 ordinary planar area equality at every time.
 
+`DomeArea.norton_dome` proves row 84b end to end in Lean. It defines the
+equation of motion of the dome, proves energy conservation, the zero energy of
+every motion through the summit at rest, the four exceptional curves and their
+zero area, existence and uniqueness of the motion for all time from every
+other start, and the two balls that meet at the summit and stay. The flow is
+the time-`t` state of that unique motion; `DomeArea.flow_preserves_area`
+feeds its trajectory identities to `DomeArea.dome_flow_area`.
+
 `PhaseKraus.complete` and `PhaseKraus.entries` check the two Kraus operators
 for a dephasing tick, including its action on off-diagonal entries.
 
@@ -54,3 +62,16 @@ separable comparison for the decoded state and its binary measurement.
 `QuantumMemory.sign_readout` gives the exact trace-distance readout.
 The project uses the proved data-processing result in the pinned
 [Lean-QuantumInfo library](https://github.com/Timeroot/Lean-QuantumInfo/tree/56e83a9288a3c616285038748e273b3c0e1a36bf).
+
+`SealedMemory.sealed_memory` joins row 91b in Lean. It builds the run from
+these channels: the box noise, unital controls between ticks and a return
+channel at the end. `SealedMemory.rest_is_decoder` shows that the rest of the
+run after any tick is a channel on the box alone. `SealedMemory.separable_score`
+bounds the comparison's pass chance by `2⁻ᵏ`. The `TickBudget` file restates the
+Coq layer count, tick count and binary readout bounds. The theorem proves the
+tick gain, the `k`-pair bound and the one-pair lifetime bound for that run.
+`SealedMemory.supplies` gives the bound on supplies for an enlarged sealed box.
+One input is a hypothesis: `SealedMemory.SingleSiteDial`, the single-site
+entropy estimate that Coq proves as `single_site_entropy`. The page still
+identifies Coq's matrices and entropies with this Lean statement. It also
+argues that blanks and wipes can be packed into an enlarged sealed box.

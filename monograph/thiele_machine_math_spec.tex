@@ -3272,7 +3272,7 @@ $\Phi(\rho)\ge0$, $\Phi(\rho)P_Y=0$.
 
 \argued{sec:keeping}
 
-\begin{theorem}[A quantum memory with no fresh paper]\label{spec:dephasing} \kind{proved on the page by the matrix entropy estimate, contraction under a channel, and counting on the enlarged closed memory}
+\begin{theorem}[A quantum memory with no fresh paper]\label{spec:dephasing} \kind{shown, and checked in Lean given the single-site matrix entropy estimate, which is checked in Coq}
 Let $R$ be a reference system of dimension $d_R$ that is never touched and $A$ a computer of $n$ qubits. Let
 $\rho_0$ be any state on $R\otimes A$, with von Neumann entropy $S_0$ in bits. Fix $0<p<1$ and write
 $c_p=4p(1-p)$. For $t=1,\dots,T$ apply a unital channel on $A$ (for example any unitary or mixture of unitaries; it
@@ -5302,10 +5302,10 @@ problems whether an optimal play of a complete binary tree takes at most $O(n^k)
 Their own recursion, summed instead of bounded term by term, already gives $O(3^h)$ times their last term,
 which is $n^{\log_23+o(1)}$; Theorem~\ref{spec:tree-poly} gives the play with every count explicit, and the
 answer is yes with $k=2$. I found no statement of this in what I could read, and the reading is recorded
-under Sources in the book. What stays unknown is the exact fewest ticks. In the least room with no marks it
-lies between the $2N-1$ of Proposition~\ref{spec:anygraph} and $t(h)$; for the root left alone the search
+under Sources in the book. What stays unknown at every height is the exact fewest ticks. In the least room with no marks it
+lies between the floors of Proposition~\ref{spec:tree-floors} and $t(h)$; for the root left alone the search
 finds $5$, $17$, $53$ and $155$ for $h=1,\dots,4$, against $t(h)=5$, $21$, $65$ and $199$, so the play
-above is not the fastest. The check beside the chapter proves in Coq, for every $6\le h\le133$, that a
+above is not the fastest. Proposition~\ref{spec:tree-floors} gives the exact clocks through $h=6$. The check beside the chapter proves in Coq, for every $6\le h\le133$, that a
 play without marks takes $T_h$ from the empty board to its root alone with $h+4$ pennies in at most
 $3^{h-6}(2375+h)\le4\cdot3^h$ ticks, and the like for $h\le5$; it proves the step down the right-hand edge
 once, for any heights, and applies it. Its chain of three nodes is split one and two, which is why its
@@ -5474,6 +5474,39 @@ penny, or the board is full and lifting any one penny opens such a path. No form
 ticks between the two floors; with no marks and the least room Theorem~\ref{spec:tree-poly} puts it
 between $2N-1$ and $1.1\,(N+1)^{\log_23}$ through height 133; the upper bound $N^2$ holds at every height.
 \end{remark}
+
+\begin{proposition}[Two floors, and the exact clocks on small trees]\label{spec:tree-floors} \kind{shown for (i) and (ii); found by search for (iii); argued in the research notes for (iv) and (v), not checked by machine}
+Play with no marks and $S$ pennies on a graph in which every node is needed for the target $v^*$, and let
+$N$ count those nodes.
+\begin{enumerate}
+\item[(i)] A play that puts a penny on $v^*$ takes at least $2N-S$ ticks.
+\item[(ii)] If $v^*$ is nobody's predecessor, a play that ends with $v^*$ alone takes at least $4N-1-2S$ ticks.
+\item[(iii)] On $T_h$, each job in its least room, a reach takes $3,10,29,84,190,531$ ticks in $3,4,5,6,8,9$
+pennies and the root alone takes $5,17,53,155,429,1001$ ticks in $3,5,6,7,8,10$ pennies, for $h=1,\dots,6$.
+\item[(iv)] On $T_h$ the floor (i) is met from $3,4,6,8,13,18,26,36,52$ pennies and the floor (ii) from
+$3,5,7,9,13,19,27,37,53$, for $h=1,\dots,9$; at every height these rooms are the values of a recursion that interleaves two branches
+by Liu's merge at every height.
+\item[(v)] In its least room the fastest reach of $T_h$ cleans the left child alone in the least clean room,
+reaches the right child keeping one penny spare, and places the root, for $2\le h\le133$. In particular the
+fastest reach of $T_7$ in ten pennies takes $1001+532+1=1534$ ticks.
+\end{enumerate}
+\end{proposition}
+
+\begin{proof}
+(i) is Proposition~\ref{spec:anygraph}(i). (ii) Look at the last placement of $v^*$. Before it every other
+needed node has been placed and at most $S-1$ are held, so that part takes at least $2(N-1)-(S-1)=2N-1-S$
+ticks. After it $v^*$ stays put. Read the rest backwards with $v^*$ left out: it starts with no penny below
+$v^*$, keeps within $S-1$ pennies and ends holding every predecessor of $v^*$, so by the same count it takes at
+least $2N-1-S$ ticks as well. With the tick of $v^*$ that is $4N-1-2S$. Both are proved in Coq in
+\texttt{monograph/checks/ch22\_tree\_floors.v}, for any finite graph given by child lists and for $T_h$.
+(iii) is an exhaustive search of the boards up to the exchange of the two children of a node; the plays for
+$h\le2$ are checked in Coq against the rules and are least by (i) and (ii). (iv) The floor (i) is met
+exactly when some play places every node once and never holds more than $S$; the floor (ii) needs the same
+on both sides of the last placement of $v^*$. The least such $S$ satisfies a recursion over the two branches
+whose step is Liu's merge of two sequences of costs (Liu, 1987, Algorithm~6.1 and Theorem~6.4). (v) is
+an exchange of blocks of moves between the two halves, using the searched values. The arguments for
+(iv) and (v) are written out in \texttt{research/uncomputation/tree-clock.md}.
+\end{proof}
 
 \input{tree_swaps.tex}
 \input{tree_times.tex}
@@ -5660,7 +5693,7 @@ lost, which asks every step to be one-to-one; on countably infinitely many, a on
 exactly when it is also onto. On a continuum the two are independent (Remark~\ref{spec:continuum}).
 \end{thesis}
 
-\begin{remark}[On a continuum]\label{spec:continuum} \kind{proved on the page, with the motion checked in Coq and planar area preservation checked in Lean}
+\begin{remark}[On a continuum]\label{spec:continuum} \kind{shown, and checked end to end in Lean}
 On $\mathbb R$ with Lebesgue measure, $x\mapsto x/2$ is one-to-one and onto and sends a set of measure $m$ to one of measure
 $m/2$; on $[0,1)$, $x\mapsto 2x \bmod 1$ keeps Lebesgue measure and is two-to-one; and a map equal to the identity off
 one point can merge two points and keep the measure. For Norton's dome on a line through the top, $\ddot q=\operatorname{sgn}(q)|q|^{1/2}$,
