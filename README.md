@@ -69,6 +69,8 @@ The arguments are written out to be followed by hand; the formal development is 
 
 ### Tooling and tests
 
+The [completion register](PROJECT_INDEX.md#tier-1) tracks outstanding proofs, evidence and publication checks. Run `make closure-status` to see what remains. A routine build can pass while those questions are open. [Final verification](docs/ASSURANCE.md#completion) requires a successful `make closure` and full review of the same revision.
+
 - [`scripts/`](scripts/): the build and audit tooling, among them `reproduce_coq.py` (a fresh source-only rebuild), the receipt and vacuity scripts, the Inquisitor, `break_it.py` (a search of every small machine for counterexamples to the counting results, with a control for each premise) and `bead_erasure_sim.py` (a simulation of a bead-erasure model, not a measurement).
 - [`tower/`](tower/README.md): the engine and this repository's checks run on it (`make tower`).
 - [`tests/`](tests/): the pytest suite, which runs the checks, the searches, the document checks and the formal gates.

@@ -967,6 +967,23 @@ Proof. induction ms as [|m ms IH]; [reflexivity|]. simpl. rewrite IH. reflexivit
 Lemma pebbles_length : forall xs, length (pebbles xs) <= length xs.
 Proof. induction xs as [|x xs IH]; [simpl; lia|]. destruct x; simpl; lia. Qed.
 
+(* For move, the already kept start must omit the target. *)
+Definition move_commit_map (N : nat) (s : list nat * bool) : list nat * bool :=
+  if snd s then s
+  else if existsb (Nat.eqb N) (fst s) then (del N (fst s), true) else s.
+
+Theorem move_commit_merges : forall N c, In N c ->
+  (c, false) <> (del N c, true) /\
+  move_commit_map N (c, false) = move_commit_map N (del N c, true) /\
+  move_commit_map N (c, false) = (del N c, true).
+Proof.
+  intros N c Hin.
+  assert (H : existsb (Nat.eqb N) c = true).
+  { apply existsb_exists. exists N. split; [assumption|apply Nat.eqb_refl]. }
+  unfold move_commit_map. simpl. rewrite H.
+  split; [discriminate|split; reflexivity].
+Qed.
+
 (* The move form of the note: the commit takes N off the board and into
    the record, and it acts only on an open record.  (xplay above is the
    copy form: its commit leaves the board alone.) *)
@@ -1331,6 +1348,7 @@ Proof.
   - no_play_is_faster.
 Qed.
 
+Print Assumptions move_commit_merges.
 Print Assumptions settle_split.
 Print Assumptions settle_glue.
 Print Assumptions return_needs_a_mark.

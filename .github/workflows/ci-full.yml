@@ -4,6 +4,11 @@ on:
   schedule:
     - cron: "0 3 * * *"
   workflow_dispatch:
+    inputs:
+      require_closure:
+        description: Require project closure
+        type: boolean
+        default: false
 
 permissions:
   contents: read
@@ -19,6 +24,8 @@ jobs:
   # independent branch.
   fast-verify:
     uses: ./.github/workflows/ci.yml
+    with:
+      require_closure: ${{ inputs.require_closure || false }}
     secrets: inherit
 
   # Nightly FULL kernel-conversion vacuity sweep. The pre-commit hook only
@@ -134,6 +141,8 @@ jobs:
           cat > /tmp/summary.md << EOF
           ## Full Verification Summary
 
+          ${{ inputs.require_closure && 'Strict evidence replay requested for this revision.' || 'Progress checks only. Project closure was not requested.' }}
+
           | Phase | Status |
           |-------|--------|
           | Fast verify | ${{ needs.fast-verify.result }} |
@@ -160,3 +169,11 @@ jobs:
           done
 
           exit "$failed"
+
+      - name: Require strict replay for the candidate revision
+        if: inputs.require_closure
+        env:
+          VERIFIED: ${{ needs.fast-verify.outputs.closure_revision }}
+        run: |
+          test -n "$VERIFIED" && test "$VERIFIED" = "$GITHUB_SHA" || exit 1
+          echo "Strict replay passed for $VERIFIED. Final review still required." >> "$GITHUB_STEP_SUMMARY"

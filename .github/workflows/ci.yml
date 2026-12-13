@@ -11,6 +11,14 @@ on:
   pull_request:
   workflow_dispatch:
   workflow_call:
+    outputs:
+      closure_revision:
+        description: Revision with successful strict evidence replay
+        value: ${{ jobs.python-tests.outputs.closure_revision }}
+    inputs:
+      require_closure:
+        type: boolean
+        default: false
 
 permissions:
   contents: read
@@ -269,6 +277,8 @@ jobs:
     # A cold Coq build on this job takes about 36 minutes and the full suite
     # about 16, so 40 cancelled every run that missed the build cache.
     timeout-minutes: 75
+    outputs:
+      closure_revision: ${{ steps.closure.outputs.revision }}
     steps:
       - uses: actions/checkout@v4
         with:
@@ -361,6 +371,20 @@ jobs:
           # so it has its own job below; it is deselected here, not skipped.
           python -m pytest tests/ -q --tb=short --strict-backends \
             --deselect "tests/test_chapter22_closing.py::test_distance_certificate_is_accepted[five]"
+
+      - name: Check the completion register and replay registered evidence
+        id: closure
+        env:
+          REQUIRE_CLOSURE: ${{ inputs.require_closure }}
+        run: |
+          set -eo pipefail
+          if [[ "$REQUIRE_CLOSURE" == true ]]; then
+            test "$(git rev-parse HEAD)" = "$GITHUB_SHA"
+            make closure | tee -a "$GITHUB_STEP_SUMMARY"
+            echo "revision=$GITHUB_SHA" >> "$GITHUB_OUTPUT"
+          else
+            python scripts/check_closure.py --mode replay | tee -a "$GITHUB_STEP_SUMMARY"
+          fi
 
   five-register-replay:
     name: Five-register replay (Coq kernel)
@@ -485,6 +509,8 @@ jobs:
         run: |
           cat > /tmp/summary.md << EOF
           ## Verification Summary
+
+          ${{ inputs.require_closure && 'Strict evidence replay requested. Final review requires CI (Full).' || 'Progress checks only. Project closure was not requested.' }}
 
           | Component | Result |
           |-----------|--------|

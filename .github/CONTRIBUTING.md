@@ -1,6 +1,15 @@
-# Commit checks and CI access
+# Finishing The Thiele Machine
 
-For work on the book and its follow-on implementations, follow the [line-by-line reading guide and the author's order of work](../docs/editorial/reading-guide.md#after-the-edition-is-finished). Finish the edition before beginning the compiler pass, agent kernel or preregistered field audit.
+Use [the completion register](../PROJECT_INDEX.md#tier-1) for this work. Follow Devon's [reading guide](../docs/editorial/reading-guide.md). Treat this as a standing instruction for each authorized continuation. Respect later instructions to pause, inspect only, or change direction.
+
+1. Fetch the current work/thesis revision before resuming. Preserve local work. Run `make closure-status`, inspect the latest [work log](../PROJECT_INDEX.md#work-log) entry and read the actual claim, proof and verifier. Take the first open dependency you can advance. Add newly found gaps to the register immediately, including claims outside the printed ledger.
+2. Work the proof from its definitions. Try to break it at the boundaries. Write it for a first-time reader in both editions, check the mathematics in Coq or Lean and connect the exact statement, proof map, tests and review. Check all affected papers, public descriptions, examples and printed pages. Keep failed attempts that expose a real boundary.
+3. Continue after each result. A stuck approach calls for another proof, reduction or counterexample attempt. Record the exact obstruction, evidence and next experiment and work other open items. A timeout, missing data, external conjecture, project deadline or context reset never closes an item. Leave a reproducible handoff on interruption.
+4. Retain every ID and its original burden of proof. Add subclaims when needed. Never weaken a statement to fit a check, silently drop a hypothesis, count an assumed conclusion, rename a result to escape review, disable a gate or substitute samples for a general proof. Distinguish original proofs, citations, definitions, experimental results and beliefs. Report failed predictions.
+5. An item needs a substantive, claim-specific replay and review. Read the evidence before accepting it. Never use a success flag, file existence, a theorem name, a test count or a previous edition's result as sign-off. Use [the verification procedure](../docs/ASSURANCE.md#completion). Ordinary CI reports progress. Reserve final completion for zero open obligations, successful strict verification and review of the exact final revision. Disclose every exception as open.
+6. Preserve Devon's authorship. Keep working records outside the published text. Publication, merging and sharing require their own authorization.
+
+## Commit checks and CI access
 
 Run `make install-hooks` once in each checkout. The installer also supports
 linked Git worktrees and repairs a missing executable bit on an already
@@ -30,7 +39,10 @@ before retrying; outputs from earlier successful generators may already be stage
 `CI` runs automatically on branch pushes and pull requests. `CI (Full)` currently
 runs on a schedule or manual dispatch. A passing local hook does not replace its
 full vacuity sweep. Before merging,
-verify both workflows succeeded on the current PR head commit.
+verify both workflows succeeded on the current PR head commit. Regular runs
+check progress. For final review dispatch CI (Full) with
+`-f require_closure=true` and check its strict replay revision against the
+commit being reviewed.
 
 ```sh
 gh workflow run ci-full.yml --ref <branch-name>

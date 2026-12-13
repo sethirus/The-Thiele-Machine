@@ -11,22 +11,14 @@ import shutil
 import subprocess
 import sys
 
-import pytest
 from pathlib import Path
+
+import pytest
+
+from scripts.check_closure import inventory
 
 ROOT = Path(__file__).resolve().parents[1]
 MAP = ROOT / "monograph" / "checks" / "proof_map.md"
-
-INDEX = ROOT / "PROJECT_INDEX.md"
-# Rows still eligible for a ledger exception after the clock and tree certificates.
-OPEN_EXCEPTIONS: frozenset[str] = frozenset()
-
-
-def open_ledger_rows() -> set[str]:
-    section = INDEX.read_text(encoding="utf-8").split("### Chapter 22 ledger rows\n", 1)[1]
-    section = section.split("\n#", 1)[0]
-    return set(re.findall(r"^\| (T[0-9]+) \|", section, re.MULTILINE))
-
 
 def chapter22_rows() -> dict[str, dict[str, str]]:
     rows = {}
@@ -40,25 +32,21 @@ def chapter22_rows() -> dict[str, dict[str, str]]:
     return rows
 
 
-def test_the_list_only_shrinks() -> None:
-    extra = sorted(open_ledger_rows() - OPEN_EXCEPTIONS)
-    assert not extra, f"rows added to the list of rows not yet closed: {extra}"
+def test_no_ledger_exceptions() -> None:
+    for row in chapter22_rows().values():
+        assert not row["status"].startswith("[Open ledger row]"), row["id"]
 
 
-def test_every_listed_row_is_a_row_of_the_chapter() -> None:
+def test_register_covers_all_chapter_rows_including_suffixes() -> None:
     rows = chapter22_rows()
     assert len(rows) >= 30, "chapter twenty-two's rows not found in the proof map"
-    marked_open = {row_id for row_id, row in rows.items()
-                   if row["status"].startswith("[Open ledger row](../../PROJECT_INDEX.md#tier-1)")}
-    assert open_ledger_rows() == marked_open, "Tier 1 and the proof map disagree on open Chapter 22 rows"
+    registered = {key[2:] for key in inventory(ROOT) if key.startswith("L-T")}
+    assert registered == set(rows)
 
 
-def test_every_other_row_is_shown_cited_or_chosen() -> None:
+def test_every_row_is_shown_cited_or_chosen() -> None:
     bad = []
-    open_rows = open_ledger_rows()
     for row_id, row in sorted(chapter22_rows().items()):
-        if row_id in open_rows:
-            continue
         kind = row["kind"].lower()
         if not kind.startswith(("shown", "cited", "chosen")):
             bad.append(f"{row_id}: kind is neither shown, cited nor chosen: {row['kind'][:60]}")

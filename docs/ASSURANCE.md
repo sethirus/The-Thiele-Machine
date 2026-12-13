@@ -34,3 +34,16 @@ Earlier releases of this repository carried a 51-instruction virtual machine, a 
 - **Outside scope**: deliberately not claimed by the model or gate.
 
 Real limitations stay visible in the relevant theorem and document. Apart from the dated timeline in TECHNICAL_DISCLOSURE.md and the monograph's own history, the documentation does not describe the order in which a result was discovered, repaired, or deferred.
+
+<a id="completion"></a>
+
+## Completion
+
+[The register](../PROJECT_INDEX.md#tier-1) is append-only. Each proof-map ID also gets an independent scope review, including rows carrying evidence from a prior edition. An open review says what still needs checking. It does not revoke a theorem.
+
+- `make closure-status` checks inventory integrity and lists work. Registered checks still need a fresh replay. Invalid or missing entries are errors.
+- `make closure` runs the registered checks and fails for any unverified item. Every registration in [the checker](../scripts/check_closure.py) binds a specific question to its evidence by content digest and an executable verifier. A change to the question or evidence requires renewed review. Add a verifier only after inspecting the statement and proof. Include its dependencies in the review. Extend the pinned inventory when adding work. Keep previous IDs and requirements intact.
+- For mathematics, bind the manuscript and exact statement passages, proof map and formal source. Check that the formal theorem actually asserts the printed result and that all hypotheses are discharged or stated. Replay the compiler, audit assumptions and check any external certificates with a verified checker. Test that a weakened statement or damaged witness is rejected. For empirical work bind the registered protocol, observations, scorer and report. For editorial work bind the inspected edition, decisions and outputs. Review includes substance, scope and attribution. A digest checks identity only.
+- Run **CI (Full)** on the exact candidate with **Require project closure** enabled. Require every job, the explicit closure step and the full vacuity sweep to succeed. Review the commit, all reports and every changed page before declaring completion. Ordinary builds can succeed while research is open. A local pass alone cannot certify the final revision.
+
+A person able to change the checker can also change its rules. Review changes to the inventory, tests, workflows and verification code with the same care as changes to the proofs. Neither a program nor a signature can decide whether the prose faithfully matches the formal statement.

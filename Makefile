@@ -7,7 +7,7 @@
 .PHONY: test test-seq install-hooks
 .PHONY: coq-gate coq-core coq-kernel coq-clean proof-gate-repro proof-undeniable
 .PHONY: assumption-receipt assumption-receipt-check vacuity-audit
-.PHONY: tower
+.PHONY: tower closure closure-status
 .PHONY: check-sensitive-files check-sensitive-files-strict
 .PHONY: verify verify-research verify-holding-slice verify-manuscript-integration
 
@@ -19,6 +19,8 @@ help:
 	@echo "  make install_deps   - Install required dependencies"
 	@echo "  make install-hooks  - Point git at the in-repo pre-commit hook"
 	@echo ""
+	@echo "  make closure-status - List all obligations and missing reviews"
+	@echo "  make closure        - Require complete evidence and replay every review"
 	@echo "QUICK CHECK:"
 	@echo "  make verify         - Compile the axiom-free core (minimal/) and run the clean-room measurement"
 	@echo ""
@@ -37,6 +39,12 @@ help:
 	@echo "  make assumption-receipt - Re-derive the Print Assumptions receipt"
 	@echo "  make vacuity-audit  - Kernel-conversion vacuity gate"
 	@echo ""
+
+closure-status:
+	@python3 scripts/check_closure.py --mode status
+
+closure:
+	@python3 scripts/check_closure.py --mode require
 
 # Install dependencies
 install_deps:
