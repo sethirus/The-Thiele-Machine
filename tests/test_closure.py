@@ -238,3 +238,22 @@ def test_claims_in_examples_and_remarks_get_their_own_reviews():
         "X:paper:stability": "Evidence",
         "X:paper:an-estimate": "Proof",
     }
+
+
+def test_room_review_requires_both_branches():
+    items = gate.inventory(gate.ROOT)
+    for key in ("L-92a", gate.BUDGET, gate.RESERVE, "L-92b", "L-92c", gate.PAPER_RESERVE):
+        reviews = dict(gate.REVIEWS)
+        del reviews[key]
+        with pytest.raises(ValueError, match="prerequisite"):
+            gate.validate(gate.ROOT, items, reviews)
+
+
+def test_room_replay_checks_all_real_dependencies():
+    base = ("Axioms:\nClassicalDedekindReals.sig_forall_dec\n"
+            "FunctionalExtensionality.functional_extensionality_dep\n")
+    middle = base + "ClassicalDedekindReals.sig_not_dec\n"
+    gate.check_real_assumptions(base + middle + base)
+    for broken in (base + base, base * 3, base + middle + base + "new_axiom : False\n"):
+        with pytest.raises(ValueError, match="assumption report|Unexpected dependencies"):
+            gate.check_real_assumptions(broken)

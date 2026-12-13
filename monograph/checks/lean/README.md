@@ -75,3 +75,19 @@ One input is a hypothesis: `SealedMemory.SingleSiteDial`, the single-site
 entropy estimate that Coq proves as `single_site_entropy`. The page still
 identifies Coq's matrices and entropies with this Lean statement. It also
 argues that blanks and wipes can be packed into an enlarged sealed box.
+
+## The last noise layer
+
+[RoomBudget](ThieleBook/RoomBudget.lean) proves the least allowance for every
+finite walk, including a stop at the start. Its drawer example counts the
+blank. Its entropy example subtracts any supplied room between layers and
+retains the final wash allowance. The argument works at zero contraction
+factor and requires a positive layer count.
+
+[LastLayer](ThieleBook/LastLayer.lean) applies this to the actual channels.
+`SealedMemory.one_pair_reserve` uses the measured Bell score. A unital
+control is required only between layers. The proof takes the entropy ceiling
+on the fully washed joint state immediately after the last noise. It divides
+natural-log entropy by the natural logarithm of two to report bits.
+`SingleSiteDial` is a premise here as in row 91b. The separate MEMORY
+obligation includes proving that premise within the same formal chain.

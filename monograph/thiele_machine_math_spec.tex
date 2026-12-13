@@ -3416,6 +3416,40 @@ At $T=1$ the one ticket appears once. These cycles are disjoint since the pair $
 \end{proof}
 \argued{sec:same-bill}
 
+\begin{theorem}[Least allowance for all finite continuations]\label{spec:room-budget} \kind{shown}
+Take any states, permitted edges $s\xrightarrow{c}t$ with real net charge $c$ (use less supply), and a real reserve $r(s)$ due on stopping. Include in the state any restrictions on future moves. A finite walk demands the sum of charges plus the reserve at its end. Include the empty walk. These demands are bounded above separately at every start if and only if there is a real function $P$ with
+\[
+ P(s)\ge r(s),\qquad P(s)\ge c+P(t)\quad(s\xrightarrow{c}t).
+\]
+The least such function is the supremum of demands at each start.
+\end{theorem}
+\begin{proof}
+Induct backwards from the reserve, adding the first edge charge to the bound on the remaining walk. Thus every such $P$ bounds every demand. Conversely take the indicated suprema, which exist by boundedness and the empty walks. Those walks give the first inequality. Prepending an edge shows that $P(s)-c$ bounds every demand at $t$, hence bounds their supremum. This proves the second inequality and minimality, even with infinitely many choices and no maximizing walk.
+\end{proof}
+\argued{sec:room-budget}
+
+In Theorem~\ref{spec:same-bill}, use the number $j$ of promised presses remaining, charge $k$ on $j\to j-1$ and reserve one for the blank. The full walk demands $1+jk$, which satisfies both inequalities. The theorem about the button proves that this counts actual settings. A register fixed throughout contributes only one distinguishable value. With a free external clock selecting different permutations, for $T\ge1$ the first press still needs $1+k$, and the one-press construction followed by identities attains it. Thus the legal transformations matter even with the same observed rises and the same toll. The scalar inequalities by themselves do not produce a realization.
+
+\begin{corollary}[Room after the last noise layer]\label{spec:last-layer} \kind{shown}
+For $T\ge1$ layers numbered $0$ through $m=T-1$, let $S_j,N_j$ be entropy before and after noise and $C_j,D_j$ the corresponding coherences. Suppose
+\[
+ N_j-S_j=C_j-D_j,\quad L\le D_j\le aC_j,\quad 0\le a\le1,
+ \qquad N_m+D_m\le M.
+\]
+If $N_j\le S_{j+1}+u_{j+1}-u_j$ for $j<m$, then
+\[
+ ((1-a)T+a)L\le a(M-S_0+u_m-u_0).
+\]
+\end{corollary}
+\begin{proof}
+Every layer costs at least $(1-a)L$ in scaled units since
+$a(N_j-S_j)=aC_j-aD_j\ge(1-a)D_j\ge(1-a)L$.
+Before layer $j$ take allowance $a(M-S_j+u_m-u_j)$. It covers the charge and the next allowance by the control inequality. At the last layer it covers the charge and reserve $aL$ because $N_m\le M-L$. Apply the finite walk bound of Theorem~\ref{spec:room-budget}, allowing the full current allowance on earlier stops. No division by $a$ is needed.
+
+For Theorem~\ref{spec:dephasing}(b) with one pair take $M=n+1$, $a=(1-2p)^2$, $u_j=0$ and $L=1-h(F)$ for $F>1/2$. Coherence is the increase of entropy on completely washing the box. Noise preserves that washed state, giving the equality, and its entropy is at most $M$. The single-site contraction carried through the commuting washes gives $D_j\le aC_j$. The washed comparison is separable and stays so under the remaining local operations. Its final overlap is at most half, so binary data processing gives $D_j\ge L$. Unital controls cannot lower entropy, including any initial control. At $a=0$ a positive length is impossible. The last comparison precedes decoding, which need not be unital.
+\end{proof}
+\argued{sec:last-layer}
+
 \begin{definition}[Two levers]\label{spec:levers-def} \kind{chosen}
 A \emph{two-lever box} is a set $S$ with a reading $\rd:S\to\{0,1,2\}$ and maps $F,G:S\to S$ with
 $\rd(F(x))=0$ if $\rd(x)=1$ and $\rd(F(x))=\rd(x)$ otherwise, and $\rd(G(x))=0$ if $\rd(x)=2$ and

@@ -3972,6 +3972,32 @@ Starting open with a blank, shut the lid, set the pointer as promised and take t
 
 So the first box needs three outside settings for our two presses. It can use the very same two tickets at A, B and C. The second needs seven. Give me a hundred drawers and the answer is three against two hundred and one. You could have had a receipt for every press. Which number on the receipt would have told you that?
 
+\subsection{How much do I have to leave you?}
+\label{sec:room-budget}
+
+Suppose I lend you the car with half a tank of gas. You work out that you can just about get to my house on half a tank. Lovely. I live at the top of a hill and I can coast down to the filling station in the morning.
+
+I had rather hoped you'd bring it back with half a tank.
+
+There's a question missing from my arithmetic every time I divide all the room I've got by what one more step will cost. How much of that room did I promise somebody they'd still have when I got there?
+
+Here's how to do the sum even if I don't know which way you'll go. At each place write down how much has to be left if you stop there. Beside each road write what you'll use on the way, less anything you'll pick up. A stop at the pumps can make that number negative. Include in the description of a place anything that changes the deal, even how many days you've got the car. We're counting one thing at a time, in the same units all the way through.
+
+Take any finite trip. Add up the numbers on the roads and add what you owe at the end. Count staying home as a trip too. Now try to write a single allowance at each place that will cover every trip from there. Here are two checks you can do without going any farther than the next place.
+\begin{enumerate}
+\item Can I stop here and leave what I promised?
+\item Whichever road I take, can I pay for it and still arrive with the allowance written at the other end?
+\end{enumerate}
+If both answers are yes everywhere, I'm covered. Start at the very last stop of your trip and work backwards. At each step the second check buys the road and the rest of the trip together.
+
+Here's the lovely part. Suppose the totals from each place have some finite ceiling. Write the \emph{lowest} ceiling at each place. Staying home takes care of the first check. Take the price of any road off the ceiling here. What's left covers every trip from the far end, since I could have taken that road first. So what's left is at least the lowest ceiling there. That's the second check. Nobody can write a smaller allowance anywhere. Even if the totals creep up towards a dollar without ever quite reaching it, a dollar works. If they run away past every number, no finite allowance works there.
+
+Try it on the drawers. One blank has to be there even if we stop before the first press. Each extra press we promise adds a column of $k$ tickets. With $j$ presses to go, $1+jk$ covers both checks and using all $j$ needs the lot. The count of different yesterdays and the little circles above are what entitle us to write $k$ on that road. The Thiele machine's price card said one on both boxes.
+
+Give me a spare dial and insist I leave it alone. Every finish still has the same dial setting. Try instead telling the box from outside which press is the first. Now I can use the one-press circles once and do absolutely nothing on all the later presses. For any positive number of presses, $1+k$ settings suffice and the first press already needs them all. Somebody else is keeping track of the time.
+
+We'll catch ourselves making my half-tank mistake with the noisy box in Appendix~H. Even just after the very last tick, there has to be something left for the person who wants their answer back.
+
 \subsection{Two levers}
 
 Give our box two levers and a little window. The window can show 0, 1 or 2. The left lever clears a 1 to 0. The right clears a 2 to 0. In every other case the digit stays as it was. Try both orders starting at 1. Left then right shows 0 then 0. Right then left shows 1 then 0. Same final digit. Did the whole box end up in the same place? We haven't built the inside yet. We get to find out what that extra promise would cost.
@@ -4942,6 +4968,8 @@ P27.\enspace Where the questions came from. Euclid asks what part of a point you
 91c.\enspace Pick two different strings of bit labels. Count the positions where they differ and call the count $d$. Measure their contribution to the collision weight by squaring the size of the entry between them in the quantum table. One noisy tick leaves that squared size multiplied by $(1-2p)^{2d}$. With one differing bit the factor is $(1-2p)^2$. With more it is at most that much. At $p=1/2$ every such entry vanishes. Added over all the entries off the diagonal, the fraction of their weight lost is at least $4p(1-p)$ whenever there was weight to lose & shown & 21 \\
 92.\enspace Press RESET and every display shows zero. Of $N$ starting places, one already sits at zero and stays put. Require the box to keep distinct places apart when the same button is pressed through the first $T$ presses. Give each other start a separate trail with $T$ more places. Including the resting place the exact minimum is $1+(T+1)(N-1)$. With three starts and two presses that's seven places & shown & 21 \\
 92a.\enspace Every open place goes to a shut place, every shut place stays put. Read only the lid and charge one per press. With a common blank and one lossless step repeated through $T$ presses, the minimum outside room is $1+kT$ settings for the largest number $k$ of open starts going to one shut place. The readings and bills alone cannot tell us $k$ & shown & 21 \\
+92b.\enspace Count use less supply along any finite walk and include the promised reserve at its end. If those demands are bounded above at each start, their supremum gives the least allowance covering every stop and every next move. Conversely any such allowance bounds every walk & shown & 21 \\
+92c.\enspace After at least one noise layer in the one-pair box of row 91b, put $a=(1-2p)^2$ and $L=1-h(F)$ for $F>1/2$. The last layer must leave room for a wash. Thus $((1-a)T+a)L\le a(n+1-U_0)$ for initial uncertainty $U_0$ in bits & shown & 21 \\
 93.\enspace The display can show 0, 1 or 2. Left clears a displayed 1, right clears a 2, and either leaves the other digits alone. Start once each at 0, 1 and 2. Up to $T$ pulls, different places before a pull must stay different under the same lever. For $T\ge1$ the minimum is $T+3$. Now require both orders of the levers to give the same whole state, even behind the display. The minimum is $2T+2$ & shown & 21 \\
 93a.\enspace Keep the commuting levers of row 93. Right swaps the start showing 1 with a different place showing 1. Left fixes the start showing 2. For $T\ge1$ the minimum is $3T+2$ places & shown & 21 \\
 94.\enspace Write the starting state on a slip and append the next state after each move. Rub out the last entry to recover the earlier slip. The update keeps different slips different even when the latest states on them agree. Every extra tick needs another place to write & shown & 21 \\
@@ -5892,6 +5920,18 @@ with a zero contribution for an outcome that never occurs. The excess for the fa
 \]
 
 Try a thousand box bits with a one-in-a-hundred chance of a sign flip on each bit at every tick. Ask for nine passes in ten. The joint state holds at most 1,001 bits of uncertainty. The lower bound on each tick's charge comes to $0.021895$ bits to six decimal places. Divide using the unrounded price: at most 45,718 whole ticks. Ask for 99 passes in 100 and the ceiling comes down to 26,410 ticks. At one pass in two our whole argument runs out of leverage. I could return one half of a completely washed original pair and score a half forever by preserving the two classical numbers.
+
+\paragraph{Did I just spend the last half tank?}
+\label{sec:last-layer}
+I've allowed the uncertainty to fill the jar right to the brim. Try washing the box at that instant. How much higher can the level go?
+
+Now go back to the instant just after the last dose of noise, before anybody tries to get the answer out. There has been at least one tick. Washing then would still add at least $L$ bits of uncertainty. That's what we learnt from the twin. Even the washed state has to fit in the jar. So the level just after the noise can be at most $n+1-L$.
+
+If we began with $U_0$ bits of uncertainty, each tick used at least $(1-q^2)L/q^2$ of the room above that level, and the last stop owes us $L$. That's the road sum from Chapter~21. For $q^2>0$ it gives
+\[
+ T\frac{1-q^2}{q^2}L+L\le n+1-U_0.
+\]
+We don't have to wash anything in the experiment. Just knowing how much higher the level would go takes another 24 whole ticks off each of our two ceilings. They come down to 45,694 and 26,386. I'd have missed those ticks if I'd waited until after the handover to look in the jar. The person taking delivery is allowed to throw things away.
 
 Perfect return is worth trying separately. At any $0<p<1$ we can deal the same noise another way. Set $w=2\min(p,1-p)$. With chance $w$ give the bit a full fair-coin wash. Otherwise do nothing if $p\le1/2$, or flip the sign for certain if $p>1/2$. The net flip chance is $w/2=p$ in the first case and $w/2+(1-w)=p$ in the second. At one tick there's a chance $w^n>0$ that all $n$ bits take the full wash. On those trials even the best later recovery scores at most one half. Even if all the other trials pass, the total score is at most $1-w^n/2$. One tick is already too long for a promise of a perfect return from any finite sealed box.
 

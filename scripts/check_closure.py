@@ -4,6 +4,7 @@ from __future__ import annotations
 
 import argparse
 from dataclasses import dataclass
+from functools import partial
 from hashlib import sha256
 from pathlib import Path
 import re
@@ -128,7 +129,7 @@ def inventory_digest(items: dict[str, Obligation]) -> str:
 
 
 # Review inventory additions explicitly. Never rebaseline to remove an obligation.
-INVENTORY_DIGEST = "afa051c896dd17e5741d4c47ed044184bb278b28ec02a19d94653ea168d62f00"
+INVENTORY_DIGEST = "dc04f9726c1e432345b5973d84789fab9e2b532c1ef63d2fcab9b69df9bd99fd"
 
 
 @dataclass(frozen=True)
@@ -231,11 +232,184 @@ def replay_button_claim(root: Path) -> str:
     return "L-92a"
 
 
+BUDGET = "X:thiele_machine_math_spec:spec:room-budget"
+RESERVE = "X:thiele_machine_math_spec:spec:last-layer"
+PAPER_RESERVE = "X:sealed_dephasing:last-layer"
+LEAN = "monograph/checks/lean"
+
+
+def check_real_assumptions(output: str) -> None:
+    # Standard Coq reals use these principles. Completeness uses sig_not_dec too.
+    real = {"ClassicalDedekindReals.sig_forall_dec",
+            "FunctionalExtensionality.functional_extensionality_dep"}
+    expected = [real, real | {"ClassicalDedekindReals.sig_not_dec"}, real]
+    blocks = output.split("Axioms:\n")
+    if blocks[0] or len(blocks) != 4:
+        raise ValueError("Missing assumption report for a room proof")
+    for block, allowed in zip(blocks[1:], expected):
+        names = {line.split()[0].rstrip(":") for line in block.splitlines()
+                 if line and not line[0].isspace()}
+        if names != allowed:
+            raise ValueError(f"Unexpected dependencies in the room proof: {names}")
+
+
+def replay_budget(root: Path) -> str:
+    with tempfile.TemporaryDirectory(prefix="room-proof-") as tmp:
+        source = Path(tmp) / "RoomBudget.v"
+        source.write_bytes((root / "research/frame/RoomBudget.v").read_bytes())
+        output = subprocess.run(["coqc", "-q", source.name], cwd=tmp, check=True,
+                                text=True, stdout=subprocess.PIPE).stdout
+        check_real_assumptions(output)
+        subprocess.run(["coqchk", "-silent", source.stem], cwd=tmp, check=True)
+    # Re-elaborate the actual sources with guarded axiom reports, even on a cache hit.
+    subprocess.run(["lake", "env", "lean", "ThieleBook/RoomBudget.lean"],
+                   cwd=root / LEAN, check=True)
+    return BUDGET
+
+
+def replay_reserve(root: Path) -> str:
+    subprocess.run(["lake", "build", "ThieleBook.LastLayer"], cwd=root / LEAN, check=True)
+    subprocess.run(["lake", "env", "lean", "ThieleBook/LastLayer.lean"],
+                   cwd=root / LEAN, check=True)
+    return RESERVE
+
+
+def room_cases(root: Path, *nodes: str) -> None:
+    subprocess.run([sys.executable, "-m", "pytest", "-q", "--strict-backends",
+                    "--require-passes", *nodes], check=True, cwd=root)
+
+
+def replay_allowance_claim(root: Path) -> str:
+    room_cases(root, "tests/test_book_ledger.py",
+               "tests/test_room_budget.py::test_every_signed_three_stop_road_map")
+    return "L-92b"
+
+
+def replay_reserve_claim(root: Path) -> str:
+    room_cases(root, "tests/test_book_ledger.py",
+               "tests/test_room_budget.py::test_terminal_reserve_even_when_the_decoder_discards_everything")
+    return "L-92c"
+
+
+def replay_paper_reserve(root: Path) -> str:
+    room_cases(root, "tests/test_room_budget.py::test_integer_certificates_for_printed_ceilings")
+    return PAPER_RESERVE
+
+
+def replay_frame(root: Path) -> str:
+    # Both the fixed-button proof and the conditional channel theorem have run.
+    room_cases(root, "tests/test_repeated_close.py", "tests/test_room_budget.py")
+    return "FRAME"
+
+
+READINGS = "monograph/checks/ch23_what_a_run_computes"
+INTERFACE = "research/frame/Observations.v"
+SETTLES = "X:thiele_machine_math_spec:spec:settles"
+LATE = "X:thiele_machine_math_spec:spec:late-look"
+
+
+def replay_readings(root: Path, key: str) -> str:
+    """Rebuild the source and query every declaration in the reviewed claim."""
+    if key == SETTLES:
+        names = ["what_is_kept_stays_kept", "kept_is_what_every_later_look_agrees_on",
+                 "what_is_kept_grows_exactly_where_there_is_no_way_back",
+                 "a_run_settles_something_exactly_when_there_is_no_way_back",
+                 "any_record_that_stays_rises_only_where_there_is_no_way_back",
+                 "a_record_that_stays_is_made_of_kept_questions",
+                 "it_is_a_thiele_machine_exactly_when", "at_no_price_it_keeps_every_line_but_the_toll"]
+    elif key == LATE:
+        names = ["a_late_look_can_rely_on_it_exactly_when_it_is_kept",
+                 "with_one_rule_a_run_computes_something_exactly_when_its_start_never_comes_back",
+                 "with_no_two_arrows_meeting_the_machine_comes_back_to_its_start_again_and_again",
+                 "with_no_two_arrows_meeting_there_is_always_a_way_back",
+                 "with_no_two_arrows_meeting_nothing_is_settled",
+                 "a_move_with_no_way_back_lands_two_on_one"]
+    else:
+        row = inventory(root)[key].scope.split("|")[6].strip()
+        name_text, source = row.split(" (")
+        if source != "checks/ch23_what_a_run_computes.v)":
+            raise ValueError(f"{key} needs a different proof replay")
+        names = [s.strip() for s in name_text.split(",")]
+        if key == "L-117e":
+            names.extend(["same_gains", "stream_agreement", "parity_alone_is_insufficient"])
+        elif key == "L-117f":
+            names.extend(["saved_flip", "zero_prefix_is_open"])
+    if not names or not all(re.fullmatch(r"[a-z_]+", n) for n in names):
+        raise ValueError(f"Missing or invalid proof names for {key}")
+    with tempfile.TemporaryDirectory(prefix="readings-") as tmp:
+        for file, reports in [(READINGS + ".v", 34), (INTERFACE, 6)]:
+            src = Path(tmp) / Path(file).name
+            src.write_bytes((root / file).read_bytes())
+            out = subprocess.run(["coqc", "-q", src.name], cwd=tmp, check=True,
+                                 text=True, stdout=subprocess.PIPE).stdout
+            if out.splitlines() != ["Closed under the global context"] * reports:
+                raise ValueError(f"Unexpected assumptions in {file}")
+        probe = Path(tmp) / "Review.v"
+        probe.write_text("Require Import ch23_what_a_run_computes Observations.\n"
+                         "Import DeclaredInterface.\n" +
+                         "".join(f"Print Assumptions {name}.\n" for name in names))
+        out = subprocess.run(["coqc", "-q", probe.name], cwd=tmp, check=True,
+                             text=True, stdout=subprocess.PIPE).stdout
+        if out.splitlines() != ["Closed under the global context"] * len(names):
+            raise ValueError(f"{key} has unverified assumptions")
+        subprocess.run(["coqchk", "-silent", "Observations", "Review"], cwd=tmp, check=True)
+    if key == SETTLES:
+        result = subprocess.run([sys.executable, READINGS + ".py"], cwd=root, check=True,
+                                text=True, stdout=subprocess.PIPE)
+        if result.stdout.splitlines() != [
+            "machines: 69695 | stopping machines: 10552 | printing machines: 768 | guessing machines: 4330",
+            "failures: 0 []",
+        ]:
+            raise ValueError("The finite trial cross-check failed or changed scope")
+    return key
+
+
+CUT = "X:cut_and_observation:a-cut-carrying-the-point-s-edge"
+INHERIT = "X:cut_and_observation:inherited-machine-on-a-side"
+OUTSIDE = "X:cut_and_observation:kept-questions-forced-on-the-outside"
+ORIGIN = "X:cut_and_observation:finding-the-original-point-without-a-clock"
+
+
+def replay_cut(root: Path, key: str) -> str:
+    statements = {
+        CUT: "Cut.side_member_iff_place Cut.both_sides",
+        INHERIT: "InheritedCut.erase_rejections InheritedCut.inherited_membership",
+        OUTSIDE: ("CoupledOutside.outside_inj CoupledOutside.hole CoupledOutside.kept "
+                  "CoupledOutside.nested CoupledOutside.exact_layer CoupledOutside.distinct_ticks"),
+        ORIGIN: "OpenOrigin.prefix_shut OpenOrigin.open_origin_is_unique scan_recovers_origin",
+    }
+    if key in statements:
+        names = statements[key].split()
+    else:
+        names = [s.strip() for s in inventory(root)[key].scope.split("|")[6].split("(")[0].split(",")]
+    if not names or not all(re.fullmatch(r"[a-zA-Z_.]+", n) for n in names):
+        raise ValueError(f"Missing or invalid proof names for {key}")
+    origin = key in {ORIGIN, "L-117g"}
+    stem = "ch00_two_sides" if origin else "ch00_the_point"
+    imports = ("OpenOrigin" if origin else
+               "Cut RelativePoint InheritedCut CoupledOutside CoupledInside SettledRegion FiniteSettledOutside")
+    with tempfile.TemporaryDirectory(prefix="point-") as tmp:
+        src = Path(tmp) / (stem + ".v")
+        src.write_bytes((root / "monograph/checks" / src.name).read_bytes())
+        probe = Path(tmp) / "Review.v"
+        probe.write_text(f"Require Import {stem}.\nImport {imports}.\n" +
+                         "".join(f"Print Assumptions {name}.\n" for name in names))
+        for path, count in [(src, 28 if origin else 43), (probe, len(names))]:
+            out = subprocess.run(["coqc", "-q", path.name], cwd=tmp, check=True,
+                                 text=True, stdout=subprocess.PIPE).stdout
+            if out.splitlines() != ["Closed under the global context"] * count:
+                raise ValueError(f"Unexpected assumptions for {key}")
+        # All other reviews require the kernel replay for the identical source.
+        if key in {CUT, ORIGIN}:
+            subprocess.run(["coqchk", "-silent", stem], cwd=tmp, check=True)
+    return key
+
+
 # Read all three publication diffs before refreshing these pins.
 WRITTEN = {
-    BOOK: "6dac1c35384d7c16d139a33e34908b3363607ed530d646f22af6f503bee33c7c",
-    SPEC: "258f0d3514a2468fcb8e342750a2e2ec7e075d7abc411b9fa1dab2cc1805a5aa",
-    MAP: "50ea9a3121d60198313a8306da0567429fa798c493b20ad2549106c416094aaa",
+    BOOK: "bc9b23bb79c0a3d9d6bd9cc92e11a24277667f2f919c314bada93d397a16f110",
+    SPEC: "d8e1f6905a6f5deb185cd01728428fccfddbc38e187f42ceadd85421376dc4d5",
+    MAP: "02b4357866022507a3eb3b508fe6829428bc4e3fd53f446b42730eb1e01c9177",
 }
 
 LEVER_EVIDENCE = {
@@ -254,6 +428,53 @@ BUTTON_EVIDENCE = {
     "coq/kernel/foundation/AxCore.v": "206d8c50ac28f87f0fb37bd24f81dd197ff8db554052c204d48c96d4c6dfa382",
     "coq/kernel/foundation/AxMerge.v": "79a880bbef2206800465b0082a69109fcc57e69aa2eeff03a7a6d23c04266e56",
     "coq/kernel/foundation/AxThiele.v": "53b8d9c155b7eb0753cddff87413c74ee5936605868be09090acaaff24d33eab",
+}
+
+
+ROOM_EVIDENCE = {
+    **BUTTON_EVIDENCE,
+    "research/frame/RoomBudget.v": "e30bf4eb68c72ebf042c5c02da07c96ad9fdc4f5862667efdedc1204a4c7dd43",
+    "tests/test_room_budget.py": "f6f7ce4ec8f60717667d849ec7bf71e803bbb7268e886fc3fd2f491a4a6d1f81",
+    "tests/test_repeated_close.py": "9c5649e5ecd32a419c75bb375293b305b8fffd829caa2c04b12a06f618b9a999",
+    "tests/test_book_ledger.py": "491d1d6dc8f10901976ea32e8388111cd4caf35bc604fe46048d2e194b8bf79c",
+    "tests/conftest.py": "f6ee292b3b13e5e3edc328a163430e0fc7d6e06bde711b256fb247ae80a55522",
+    "monograph/figs/ch21-room.tex": "bec0c2cd006a5d8963e2c84196d9b6f2bfbd976d17a34bf04f00a2680df77fd4",
+    "research/papers/sealed_dephasing.tex": "579ae73a2738501f4f6242d8ad944d880091fe435aad3e3f3e6681e77d815bb8",
+    "monograph/checks/lean/lakefile.toml": "a4bf8da17d2a68aded91c526f864899f95afe8174a6fb213aa6548ec60142d41",
+    "monograph/checks/lean/lake-manifest.json": "aaa8b340faf0af37e64120294bf217d7b83751b213ecf5fd92af4821ede788c6",
+    "monograph/checks/lean/lean-toolchain": "26df5f74b79af0cd9e298b6583993699a54938d047ba1919428da80d3ae80c6e",
+    "monograph/checks/lean/quantumInfo-ci.patch": "faaa6939295efabf8d832892d439a212a90aebc470d989f84a42c59966f6dd06",
+    "monograph/checks/lean/ThieleBook/RoomBudget.lean": "6890de886bda346cbd0d19684542a1230a183d311aa79d2a5f87eb17c20aad57",
+    "monograph/checks/lean/ThieleBook/LastLayer.lean": "800eea60c9e7672ccf480aecfa3cbf0fe7e4e1309776e4f0e85050f33caac84f",
+    "monograph/checks/lean/ThieleBook/TickBudget.lean": "2076bae3541df0e47de3f685f99f178de9bbbdaf22a651b1b7d43a4c9b7ba5e9",
+    "monograph/checks/lean/ThieleBook/SealedMemory.lean": "591b148c380a32de61db4090506acedf271721a670fac6b9ac90df40690ecf60",
+    "monograph/checks/lean/ThieleBook/QuantumMemory.lean": "361665670b0ef5e2130162dbc9fedb4504039d3a70b24b5741ac3f95c7af72ad",
+    "monograph/checks/lean/ThieleBook/MemoryReadings.lean": "3b6d7052c755379058a72eb400c9c004e580a6f5f7aaa9a4f41ca8e788ef4405",
+    "monograph/checks/lean/ThieleBook/MemoryPinching.lean": "f53f306cc8ff5540928cf6784d8c091d2e8f927060d2e41ce9b2b1bf35935329",
+    "monograph/checks/lean/ThieleBook/MatrixReadings.lean": "0f34da68dc19b46d403a1e6c8e5c73082b6b419e048d4faf6d3d92b505d50ce5",
+    "monograph/checks/lean/ThieleBook/MemoryChannels.lean": "7491cf2b3f81fbf3096da2d046d4cc833c53ba349a5e37948038948abca742e7",
+    "monograph/checks/lean/ThieleBook/PhaseKraus.lean": "d358b936caafe4c78455363915fe9f486cf3da5e030d938b8d9cb4cc466a2f7c",
+}
+
+
+READING_EVIDENCE = {
+    **WRITTEN,
+    "monograph/permitted_readings.tex": "10d9d9e182156f62fc86881d6b19774f2423ed1d2eef0604614302f152269aa8",
+    "monograph/checks/ch23_what_a_run_computes.v": "f02dc7cee1506a18bcc95308f19ddb36db1a32a829a372000b51f102a7f5de93",
+    "monograph/checks/ch23_what_a_run_computes.py": "893216b283f16cdd8a4fc7cdac64f78eab1c7566b93fd4098bcb8392ebdcb788",
+    "research/frame/Observations.v": "6f5bbd3f08c8598f1c8aa93e56ccabdc9c24257516bfd0fef7bb57deb456297b",
+}
+
+
+CUT_EVIDENCE = {
+    **WRITTEN,
+    "monograph/cut_and_observation.tex": "177740e90735dd942e43b676325570de19bf18c55d3726ab7e27a9f4fd026307",
+    "monograph/point_and_room.tex": "b84f3c422e49846863092b08c0ddcdfdff54e05ea176d27cf0846510f177daf4",
+    "monograph/surrounding_levels.tex": "5af73705a5b3dc87cab948c06fe7b3d34e199168dc3ea626016e7aa0fe5ba7ac",
+    "monograph/checks/ch00_the_point.v": "7a55cf185da03d9a2c31a33f79ee52b340258ae1fd15f12bd1c0ec6e8245d317",
+    "monograph/checks/ch00_two_sides.v": "860d48299ee0ce9e8e10eb5548a83de32a3e2abdf6d56b3fb7b43292d187577a",
+    "monograph/figs/room-at-closing.tex": "2faef81ff593da9190a631f41cc77e9a010020bad0683ebcfa6c076fe8eefa1b",
+    "monograph/figs/two-shut-faces.tex": "2c95f84d8bd1fc4ec1b3ffeb28aaba710585288b078362a5d01d1227f86bb160",
 }
 
 
@@ -305,6 +526,145 @@ REVIEWS = {
         },
         replay_lever_claim,
         requires=("LEVERS", LEVER_STATEMENT),
+    ),
+    BUDGET: Review(
+        "f8ba533ac82d427a12e641f8385349f5fd870ba257cfa10c7706f1c809261bec",
+        ROOM_EVIDENCE,
+        replay_budget,
+    ),
+    "L-92b": Review(
+        "9154104b93b3dbbbaaed9b3fd8583c53293e2651effdc7b8187b37d6a13f3faa",
+        ROOM_EVIDENCE,
+        replay_allowance_claim,
+        requires=(BUDGET,),
+    ),
+    RESERVE: Review(
+        "99928f9e00b3809a661117ea134644c83383a5508a984efc03b2e9e8bdccc9e4",
+        ROOM_EVIDENCE,
+        replay_reserve,
+        requires=(BUDGET,),
+    ),
+    "L-92c": Review(
+        "a72f9ee10f05a5fb32021eaef5ddcccf9eee917439bf13c3808ec07a3dfc085e",
+        ROOM_EVIDENCE,
+        replay_reserve_claim,
+        requires=(RESERVE,),
+    ),
+    PAPER_RESERVE: Review(
+        "ee3064a6b90c6f6a7dbf5982d524c56925df1401011b340c831871e6c0ebc3a6",
+        ROOM_EVIDENCE,
+        replay_paper_reserve,
+        requires=(RESERVE, "L-92c"),
+    ),
+    "FRAME": Review(
+        "355915ba7bf614332282992866914da6ba9bd27bf66f41edbd63fbef0e81c8e3",
+        ROOM_EVIDENCE,
+        replay_frame,
+        requires=("L-92a", "L-92b", "L-92c", PAPER_RESERVE),
+    ),
+    SETTLES: Review(
+        "2b6717457396dc3637adce202d08fdfbb45f7a8f472364236d3b7f6e0fcf98e7",
+        READING_EVIDENCE,
+        partial(replay_readings, key=SETTLES),
+    ),
+    LATE: Review(
+        "ac3ad42f3b7f6171139e83023d55f5e7fb9e86e8242d6288876026460caa64ed",
+        READING_EVIDENCE,
+        partial(replay_readings, key=LATE),
+        requires=(SETTLES,),
+    ),
+    "L-110f": Review(
+        "2d37d108912d71e55ce47fa83d682ee95b0f234e6fc7a320100faf81532c337d",
+        READING_EVIDENCE,
+        partial(replay_readings, key="L-110f"),
+        requires=(SETTLES, LATE),
+    ),
+    "L-110g": Review(
+        "3b30b805df1d951c1d72d2b8041c7cfeec523135c493c98be7a022d8e14698c5",
+        READING_EVIDENCE,
+        partial(replay_readings, key="L-110g"),
+        requires=(SETTLES, LATE),
+    ),
+    "L-110h": Review(
+        "122b582a63c087597bb68dd9f081697697f76aabb1551bf4ad912a83512d22e1",
+        READING_EVIDENCE,
+        partial(replay_readings, key="L-110h"),
+        requires=(SETTLES,),
+    ),
+    "L-117e": Review(
+        "73380d28ec2948af3b64e6e1e37d49e8b8329d73905e887da44826cf43fdb70b",
+        READING_EVIDENCE,
+        partial(replay_readings, key="L-117e"),
+    ),
+    "L-117f": Review(
+        "5c6d13d2adfec1adc4be1e5145bf26a68d4092efae4d5c33ef4595591da2e88a",
+        READING_EVIDENCE,
+        partial(replay_readings, key="L-117f"),
+        requires=("L-117e",),
+    ),
+    CUT: Review(
+        "7d4447ffefb0e92bcf2ed48c84bd18ea3c0a0f1e484ef5cc0a14bb1fd8d8a3fb",
+        CUT_EVIDENCE,
+        partial(replay_cut, key=CUT),
+    ),
+    INHERIT: Review(
+        "5026c359c3da5e22ab3d84986701071627b8da7a69da994a8b54654cc9e44692",
+        CUT_EVIDENCE,
+        partial(replay_cut, key=INHERIT),
+        requires=(CUT,),
+    ),
+    OUTSIDE: Review(
+        "394e30d79b777ae17031e0f7e0ea1fedbcd63a395d9d436e765821e59bdab768",
+        CUT_EVIDENCE,
+        partial(replay_cut, key=OUTSIDE),
+        requires=(CUT,),
+    ),
+    ORIGIN: Review(
+        "d161744b8a8b63b47df5ac4f0347eea02122b65be734a38d0777fd9f430a6564",
+        CUT_EVIDENCE,
+        partial(replay_cut, key=ORIGIN),
+    ),
+    "L-117a": Review(
+        "22ee7793856e574a073d28caebbb04ca1c3c08fde69a7862d2d0df19e7cdc2db",
+        CUT_EVIDENCE,
+        partial(replay_cut, key="L-117a"),
+        requires=(CUT,),
+    ),
+    "L-117b": Review(
+        "ef7e2c9f32edf703a07bd15cd190eaf07f4aaae222a7ce2000599305429fe8f2",
+        CUT_EVIDENCE,
+        partial(replay_cut, key="L-117b"),
+        requires=(INHERIT,),
+    ),
+    "L-117c": Review(
+        "d1ed1c7f575f7b49e53d6829229f2268dfb9dd2aa18518dc224a9ffba52743eb",
+        CUT_EVIDENCE,
+        partial(replay_cut, key="L-117c"),
+        requires=(CUT,),
+    ),
+    "L-117d": Review(
+        "316ec58d3b542f668a302a1623bf414891024a12268f4e8c07efde4c3b4c04b7",
+        CUT_EVIDENCE,
+        partial(replay_cut, key="L-117d"),
+        requires=(CUT,),
+    ),
+    "L-117g": Review(
+        "050a2b8a53fd1274876b1e47f28a67a1356bd0c1fb0de37beabf8f84fb9fc65c",
+        CUT_EVIDENCE,
+        partial(replay_cut, key="L-117g"),
+        requires=(ORIGIN,),
+    ),
+    "L-117h": Review(
+        "8015199fcb17fd955b83018a5b616a9a79246de505e45a7e5cf2fc863f779f93",
+        CUT_EVIDENCE,
+        partial(replay_cut, key="L-117h"),
+        requires=(OUTSIDE,),
+    ),
+    "L-117i": Review(
+        "220e4be884b649dcf3981de4915fb61faef5f79ad6cf97723d7a1094269fe925",
+        CUT_EVIDENCE,
+        partial(replay_cut, key="L-117i"),
+        requires=(OUTSIDE,),
     ),
 }
 

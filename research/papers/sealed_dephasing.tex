@@ -14,7 +14,7 @@
 \begin{document}
 \maketitle
 \begin{abstract}
-A memory of $n$ noisy qubits is to return one half of a Bell pair after $T$ noise layers. Between layers it may apply arbitrary unital channels on those qubits. For independent phase flips of probability $p$, put $a=(1-2p)^2$. If the final Bell test passes with probability $F>1/2$, then $(1-a)T(1-h_2(F))\le a(n+1)$. The one-site contraction, even with an arbitrary reference, follows by averaging two inverse matrices and comparing their eigenvalues through a scalar inequality. This gives an elementary route to the layer estimate also accessible by logarithmic Sobolev methods. Successive pinchings extend it to the full memory, and the final recovery test forces an entropy gain at every layer. This sharpens the cubic upper bound in the sealed dephasing model of Ben-Or, Gottesman and Hassidim. The result is a ceiling on storage time. A matching code is open.
+A memory of $n$ noisy qubits is to return one half of a Bell pair after $T$ noise layers. Between layers it may apply arbitrary unital channels on those qubits. For independent phase flips of probability $p$, put $a=(1-2p)^2$. If the final Bell test passes with probability $F>1/2$, then $(1-a)T(1-h_2(F))\le a(n+1)$. For positive lengths a final reserve removes a further $a/(1-a)$ from the real time ceiling when $0<a<1$. The one-site contraction, even with an arbitrary reference, follows by averaging two inverse matrices and comparing their eigenvalues through a scalar inequality. This gives an elementary route to the layer estimate also accessible by logarithmic Sobolev methods. Successive pinchings extend it to the full memory, and the final recovery test forces an entropy gain at every layer. This sharpens the cubic upper bound in the sealed dephasing model of Ben-Or, Gottesman and Hassidim. The result is a ceiling on storage time. A matching code is open.
 \end{abstract}
 
 \section{The experiment}
@@ -99,6 +99,17 @@ Under the stated conditions, for a final test probability $F>1/2$,
 For $a>0$, a layer which leaves at least $1-h_2(F)$ coherence starts with at least $(1-h_2(F))/a$. The staircase estimate makes its entropy gain at least $(1-a)(1-h_2(F))/a$. Between layers a unital channel on $Q$, extended by the identity on $R$, preserves the maximally mixed state. Data processing relative to that state shows that the joint entropy cannot decrease. It starts nonnegative and never exceeds $\log_2\dim(RQ)=n+1$. Summing the lower bounds proves the claim. For $p=1/2$ the first layer fully washes $Q$, leaving a separable state. Then $F>1/2$ requires $T=0$.
 \end{proof}
 
+\begin{theorem}[Reserve after the last layer]\label{last-layer}
+For $T\ge1$ the stronger inequality
+\[
+ ((1-a)T+a)(1-h_2(F))\le a(n+1-S(\rho_0))
+\]
+holds, where $\rho_0$ is the initial joint state.
+\end{theorem}
+\begin{proof}
+Put $L=1-h_2(F)$. For the state $\tau$ immediately after the last noise layer, before decoding, $S(\tau)+L\le S(E\tau)\le n+1$ by the same final test. Each layer increases entropy by at least $(1-a)L/a$ for $a>0$ and intervening controls cannot lower it. Thus $S(\rho_0)+T(1-a)L/a\le n+1-L$. At $a=0$ no positive length meets the test.
+\end{proof}
+
 \section{Testing several stored pairs together}
 Suppose the reference is $k$ qubits and the decoder must return $k$ partners. Use a single pass projector onto the original $k$-pair maximally entangled state. Keep its measured probability $F$; multiplying separate marginal pass rates would require assumptions about their dependence.
 
@@ -117,10 +128,10 @@ for $a>0$. A negative right-hand side gives no positive requirement. This compar
 \section{Scale and scope}
 For $p=0.01$ and $n=1000$, the joint entropy budget is at most 1001 bits. The bounds below use the target score without rounding the per-tick charge first.
 \begin{center}
-\begin{tabular}{ccc}\toprule
-Score & entropy floor (bits/tick) & ceiling (whole ticks)\\\midrule
-0.90 & 0.021895 & 45,718\\
-0.99 & 0.037901 & 26,410\\\bottomrule
+\begin{tabular}{cccc}\toprule
+Score & bits/tick & first ceiling & with reserve\\\midrule
+0.90 & 0.021895 & 45,718 & 45,694\\
+0.99 & 0.037901 & 26,410 & 26,386\\\bottomrule
 \end{tabular}
 \end{center}
 With $F$ tending to $1/2$, the test ceases to separate a working memory from a separable output. With $p$ tending to zero the entropy gain also vanishes. Correlated errors would invalidate the factorization used on the staircase. An outside register of measurement outcomes, repeated cooling or a supply of clean scratch would change the entropy budget. The safe reference is included in the entropy count and unavailable for control.

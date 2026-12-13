@@ -14,7 +14,7 @@ on:
     outputs:
       closure_revision:
         description: Revision with successful strict evidence replay
-        value: ${{ jobs.python-tests.outputs.closure_revision }}
+        value: ${{ jobs.book-lean.outputs.closure_revision }}
     inputs:
       require_closure:
         type: boolean
@@ -277,8 +277,6 @@ jobs:
     # A cold Coq build on this job takes about 36 minutes and the full suite
     # about 16, so 40 cancelled every run that missed the build cache.
     timeout-minutes: 75
-    outputs:
-      closure_revision: ${{ steps.closure.outputs.revision }}
     steps:
       - uses: actions/checkout@v4
         with:
@@ -372,20 +370,6 @@ jobs:
           python -m pytest tests/ -q --tb=short --strict-backends --require-passes --separate-five \
             --deselect "tests/test_chapter22_closing.py::test_distance_certificate_is_accepted[five]"
 
-      - name: Check the completion register and replay registered evidence
-        id: closure
-        env:
-          REQUIRE_CLOSURE: ${{ inputs.require_closure }}
-        run: |
-          set -eo pipefail
-          if [[ "$REQUIRE_CLOSURE" == true ]]; then
-            test "$(git rev-parse HEAD)" = "$GITHUB_SHA"
-            make closure | tee -a "$GITHUB_STEP_SUMMARY"
-            echo "revision=$GITHUB_SHA" >> "$GITHUB_OUTPUT"
-          else
-            python scripts/check_closure.py --mode replay | tee -a "$GITHUB_STEP_SUMMARY"
-          fi
-
   five-register-replay:
     name: Five-register replay (Coq kernel)
     runs-on: ubuntu-24.04
@@ -452,6 +436,8 @@ jobs:
           retention-days: 7
 
   book-lean:
+    outputs:
+      closure_revision: ${{ steps.closure.outputs.revision }}
     name: Book proofs (Lean)
     runs-on: ubuntu-24.04
     steps:
@@ -475,6 +461,30 @@ jobs:
         run: |
           git -C .lake/packages/quantumInfo apply "$PWD/quantumInfo-ci.patch"
           lake build
+
+      # The register now replays the channel proof as well as Gallina.
+      - uses: ./.github/actions/apt-install
+        with:
+          packages: coq
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Install the registered test runner
+        run: python -m pip install "$(grep '^pytest==' requirements.txt)"
+
+      - name: Check the completion register and replay registered evidence
+        id: closure
+        env:
+          REQUIRE_CLOSURE: ${{ inputs.require_closure }}
+        run: |
+          set -eo pipefail
+          if [[ "$REQUIRE_CLOSURE" == true ]]; then
+            test "$(git rev-parse HEAD)" = "$GITHUB_SHA"
+            make closure | tee -a "$GITHUB_STEP_SUMMARY"
+            echo "revision=$GITHUB_SHA" >> "$GITHUB_OUTPUT"
+          else
+            python scripts/check_closure.py --mode replay | tee -a "$GITHUB_STEP_SUMMARY"
+          fi
 
   # Dependency audit (independent)
   dependencies:
