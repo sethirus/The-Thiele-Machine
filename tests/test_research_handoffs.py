@@ -14,6 +14,7 @@ ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "research/uncomputation"))
 from bench import fixture
 from compile_qasm import Circuit, Gate, compile_oracle, metrics, parse, verify
+import tree_schedule
 
 
 def test_live_reset_requires_the_classical_contract():
@@ -43,6 +44,53 @@ def test_qasm_rejects_aliased_gate_and_wrong_output():
         parse(source.replace("data[0],data[1]", "data[0],data[0]"))
     with pytest.raises(ValueError, match="copy"):
         compile_oracle(parse(source.replace("cx work[3],answer[0]", "cx work[2],answer[0]")), 3)
+
+
+def test_tree_plays_are_legal_at_the_least_stock_and_above():
+    for h in range(1, 9):
+        least = tree_schedule.stock(h)
+        play = tree_schedule.clnv(h)
+        assert len(play) == tree_schedule.t(h)
+        assert tree_schedule.replay(h, play)[1:] == (least, {1})
+        for slots in (least, least + 1, least + 3):
+            n, peak, board = tree_schedule.replay(h, tree_schedule.plan(h, slots))
+            assert n == tree_schedule.moves(h, slots) <= tree_schedule.t(h)
+            assert peak <= slots and board == {1}
+    with pytest.raises(ValueError):
+        tree_schedule.moves(4, tree_schedule.stock(4) - 1)
+    assert [tree_schedule.t(h) for h in range(7)] == [1, 5, 21, 65, 199, 599, 2397]
+
+
+def test_tree_plans_against_exact_search():
+    for h in (2, 3):
+        for slots in range(tree_schedule.stock(h), tree_schedule.size(h)):
+            best = tree_schedule.exact_moves(h, slots)
+            improved = tree_schedule.improve(h, slots, tree_schedule.plan(h, slots))
+            assert len(improved) == best <= tree_schedule.moves(h, slots)
+    assert tree_schedule.exact_moves(3, 5) is None
+    play = tree_schedule.improve(4, 7, tree_schedule.plan(4, 7))
+    assert len(play) == tree_schedule.HEIGHT4_OPTIMA[7] == 155
+
+
+def test_tree_oracle_reaches_at_the_least_stock():
+    for h in range(1, 10):
+        least = tree_schedule.reach_stock(h)
+        assert tree_schedule.least_reach_slots(h) == least
+        n, peak, board = tree_schedule.replay(h, tree_schedule.oracle_play(h, least))
+        assert peak <= least and 1 in board
+    assert len(tree_schedule.oracle_play(4, 6, polish=True)) == 84  # exact least reach
+    # the chain recursion matches published Reqomp on the 31-node chain (reqomp.csv)
+    assert [2 * tree_schedule.chain_reach(31, p)[0] for p in (6, 7, 8, 9)] == [152, 122, 108, 106]
+
+
+def test_tree_oracle_compiles_clean_at_least_stock():
+    original = fixture("tree", 31)
+    emitted = compile_oracle(original, 6)
+    checked = parse(emitted.qasm())
+    verify(original, checked, classical=False)
+    assert (metrics(checked)["ccx"], metrics(checked)["scratch"]) == (168, 6)
+    with pytest.raises(ValueError, match="no schedule"):
+        compile_oracle(original, 5)
 
 
 def test_edit_and_publication_share_a_serial_order(tmp_path):
