@@ -39,10 +39,12 @@
                            dialogue, a clerk that keeps the input and the
                            presses so far and reruns the program serves
                            the box.
-      tape_clerk_iff_dialogue_program
+      wclerk_iff_dialogue_program
                            a clerk given by W programs serves the box
                            exactly when one W program computes every finite
-                           dialogue. *)
+                           dialogue.  TableClerk.v proves the same for a
+                           clerk given by any tables
+                           (tape_clerk_iff_dialogue_program). *)
 
 From Coq Require Import List Arith.PeanoNat Lia.
 Import ListNotations.
@@ -851,8 +853,9 @@ Proof.
 Qed.
 
 (** A tape clerk compiled from W programs serves the box exactly when one
-    W program computes every finite dialogue. *)
-Theorem tape_clerk_iff_dialogue_program : forall (I B : Type) (cIn : I -> nat) (cB : B -> nat)
+    W program computes every finite dialogue.  (For a clerk given by any
+    tables, see [tape_clerk_iff_dialogue_program] in TableClerk.v.) *)
+Theorem wclerk_iff_dialogue_program : forall (I B : Type) (cIn : I -> nat) (cB : B -> nat)
   (answer : I -> list B -> nat),
   (exists Po Pp K, 1 < K /\ wvars K Po /\ wvars K Pp /\ serves I B cIn cB answer (wclerk Po Pp K)) <->
   (exists D, computes_dialogues I B cIn cB answer D).

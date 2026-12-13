@@ -17,6 +17,7 @@ Require Audit.TraceFactorization.
 Require Audit.ValuationBoundary.
 Require Kernel.Converse.
 Require Kernel.Dialogue.
+Require Kernel.TableClerk.
 Require Kernel.UInterp.
 Require Kernel.Universal.
 Require Kernel.WLang.
@@ -353,10 +354,37 @@ Print Assumptions Kernel.Dialogue.jopen_spec.
 Print Assumptions Kernel.Dialogue.jpress_spec.
 Print Assumptions Kernel.Dialogue.dialogue_program_gives_clerk.
 Print Assumptions Kernel.Dialogue.clerk_gives_dialogue_program.
-Print Assumptions Kernel.Dialogue.tape_clerk_iff_dialogue_program.
+Print Assumptions Kernel.Dialogue.wclerk_iff_dialogue_program.
 Print Assumptions Kernel.Dialogue.eff_prog_spec.
 Print Assumptions Kernel.Dialogue.effective_dialogue_run.
 Print Assumptions Kernel.Dialogue.effective_dialogue_each_press.
+(* === Kernel.TableClerk : 26 addressable theorems (unaddressable: 0) === *)
+Print Assumptions Kernel.TableClerk.testbit_2qr_S.
+Print Assumptions Kernel.TableClerk.testbit_2qr_0.
+Print Assumptions Kernel.TableClerk.half_spec.
+Print Assumptions Kernel.TableClerk.bitp_spec.
+Print Assumptions Kernel.TableClerk.monus_spec.
+Print Assumptions Kernel.TableClerk.ltp_spec.
+Print Assumptions Kernel.TableClerk.maxp_spec.
+Print Assumptions Kernel.TableClerk.dbl_spec.
+Print Assumptions Kernel.TableClerk.foldp_spec.
+Print Assumptions Kernel.TableClerk.downp_spec.
+Print Assumptions Kernel.TableClerk.lead_at_spec.
+Print Assumptions Kernel.TableClerk.seq_split.
+Print Assumptions Kernel.TableClerk.seq_nil.
+Print Assumptions Kernel.TableClerk.ocnts_spec.
+Print Assumptions Kernel.TableClerk.pcnts_spec.
+Print Assumptions Kernel.TableClerk.win_winL.
+Print Assumptions Kernel.TableClerk.horner_bnum.
+Print Assumptions Kernel.TableClerk.cellp_spec.
+Print Assumptions Kernel.TableClerk.winp_spec.
+Print Assumptions Kernel.TableClerk.U_runs.
+Print Assumptions Kernel.TableClerk.urun_spec.
+Print Assumptions Kernel.TableClerk.note_spec.
+Print Assumptions Kernel.TableClerk.session_cons_inv.
+Print Assumptions Kernel.TableClerk.table_clerk_gives_dialogue_program.
+Print Assumptions Kernel.TableClerk.tape_clerk_iff_dialogue_program.
+Print Assumptions Kernel.TableClerk.effective_machine_any_clerk.
 (* === Kernel.UInterp : 20 addressable theorems (unaddressable: 0) === *)
 Print Assumptions Kernel.UInterp.lcode_zero.
 Print Assumptions Kernel.UInterp.clr_spec'.
