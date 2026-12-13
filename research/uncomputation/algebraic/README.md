@@ -58,7 +58,7 @@ So the answer, for these trees, is yes. Algebra escapes the pebble law on erasur
 ## What this doesn't settle
 
 - The algebraic counts are upper bounds. Whether three bits allow fewer operations is open.
-- Trees are formulas. Ben-Or and Cleve's time grows as 4 to the depth, so for deep computations it is exponential. Whether every computation can forget nothing with almost linear time and space at once is still Buhrman, Tromp and Vitányi's open problem.
+- Trees are formulas. Ben-Or and Cleve's time grows as 4 to the depth, so evaluated directly a deep computation costs exponential time. [Chains](chains/README.md) show how far that goes: with a fixed number of values a chain of any length is still shallow once rewritten as a composition, and algebra beats the chain law there too, at a time exponent that grows with the width of a value. Whether every computation can forget nothing with almost linear time and space at once is still Buhrman, Tromp and Vitányi's open problem.
 - The control is counted, not charged. Ben-Or and Cleve's program counter takes 6, 8, 10 and 12 bits for h = 2 to 5. The natural recursive control resets a phase counter on entering each child, 340 times at height five. Every one of those resets overwrites the same finished value, so it erases no information, as `control.py` checks. Counters that wrap round avoid even the assignments. Registers plus program counter at height five come to 15 bits for Ben-Or and Cleve, 17 for reversible pebbling and 14 to 16 for pebbling with marks.
 
 ## Reproduce
