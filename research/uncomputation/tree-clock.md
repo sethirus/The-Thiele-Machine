@@ -77,7 +77,25 @@ B(h, S) = min over j of M(h − 1, S, S − 1, j) + M(h − 1, S − j, S − 1 
 
 The proof: in a play shaped left, right, left, the right subtree is empty before and after its block, so the root is placed inside that block while the left subtree holds some fixed board of j pennies. At least clean room every j ≥ 2 leaves the right subtree too little room to clear itself, so B reduces to the formula above. The formula is therefore exact as soon as some optimal clean play at least room switches at most twice. A search restricted to two switches confirms that at heights 3, 4 and 5, and at height 6 the formula agrees with the full search, but there is no proof for every height. With spare room it can fail: at height 4 with 8 and 9 slots the best plays switch four times (115 and 105, against 119 and 107).
 
-**The same reduction for reach.** Except at heights 1, 5, 133 and the other heights where the least reach room jumps, the reach split above is exactly the best play with one switch. So it holds at every height as soon as some optimal reach play at least room switches once. Part of that is proved. Let R be the subtree cleared last. When R's play first needs all S − 1 slots, the other subtree holds one penny. If that penny is the other child itself, moving the other subtree's earlier work in front gives a play that is no longer and switches once. The case where the penny is some other node is open.
+**The same reduction for reach, now proved.** Except at heights 1, 5, 133 and the other heights where the least reach room jumps, the reach split above is exactly the best play with one switch. That some optimal reach play at least room switches only once is now proved at every such height where the least clean room is the same one height down, that is every height except 2, 6, 134 and the others just after a jump. At those it is proved given the inequality (I) below, which holds at heights 2 and 6 from the searched values. So the split is exact at every height from 2 to 133, and the prediction for height 7 is a theorem: reaching the root of a height-7 tree in its least room of 10 slots takes exactly 1,001 + 532 + 1 = 1,534 moves.
+
+The proof uses three facts about an optimal play.
+
+- *(F0) No closed walks.* If one subtree's moves go from empty back to empty, deleting them keeps the play legal and makes it shorter. So once a subtree starts it never empties again, and the root is never placed and lifted in a pair.
+- *(SW) Swapping blocks.* Take two times s < p with no root move between them. If one subtree A never holds fewer pennies than it did at s, and the other subtree B never holds fewer than it will at p, then all of B's moves in between can be moved in front of all of A's. Every board stays within the room, and the boards at s and p are unchanged.
+- *(\*) Reaching from one penny is no cheaper in room.* On a height-k tree, a play that starts from a single penny other than the root and reaches the root has a board of at least the least reach room. If the least clean room is the same one height down, look back from the root placement to the last time a child subtree was empty: that subtree then reaches its root while the other holds a penny. Otherwise clearing the single penny first would give a reach from empty in less than the least room, which the space theorem rules out. The search checks this exhaustively to height 4 from every single penny.
+
+Now take an optimal reach play. Say the left subtree starts first. The right subtree has to reach its root from empty, so at some point it holds S − 1 pennies, and the left then holds exactly one. Swapping (SW) moves the left's earlier work in front. From there, whichever subtree holds a single penny either keeps it to the end, when it is its own root, or by (\*) the other side must later fill S − 1 slots while this side holds one penny, and (SW) applies again. Each swap moves forward in time, so the process ends with a play of the same length made of one-subtree blocks, every block after the first run while the other subtree holds a single penny. If the subtree frozen at its root is the left one, joining each subtree's blocks gives the split, so it is optimal. If it is the right one, the right subtree would have to clear itself in S − 1 slots. Where the least clean room is the same one height down, reading that play backward forces a reach in too little room, so this can't happen. Otherwise the play costs at least C(h − 1, S − 1) + R(h − 1, S, S − 2) + 1, which is no less than the split exactly when
+
+(I)  C(h − 1, S − 1) + R(h − 1, S, S − 2) ≥ C(h − 1, S) + R(h − 1, S − 1, S − 2).
+
+At height 2 this holds with equality, 5 + 4 = 5 + 4, and at height 6 as 429 + 119 or more against 339 + 191. The frozen penny really can be a node other than the child: at height 2 a third of sampled optimal plays end that way, so the exchange is needed. Running the whole procedure on thousands of random optimal plays at heights 2, 3 and 4 kept every step legal and every length unchanged.
+
+**The clean formula, proved given one inequality.** Where the least clean room is the same one height down, an optimal clean play places the root once, so it is a play to some board W in S slots, the root, and the reverse of a play to W in S − 1 slots. The second play runs in one more than the least reach room, so the same swaps freeze one subtree at its child. Moving that subtree's later work into the first play gives a clean play that switches at most twice, unless the first play fills all S slots in one subtree before the other starts. That case is handled by the inequality
+
+(M′)  d_{S−1}(W) − d_S(W) ≤ C(h − 1, S − 1) − C(h − 1, S) for every board W holding the root among at most S − 2 pennies, reachable in S − 2 slots,
+
+where d_a(W) is the least moves from empty to W in a slots. The search finds the largest left side 0, 2 and 4 against right sides 2, 8 and 40 for heights 3, 4 and 5, so (M′) holds with room to spare there, but it is not proved in general. The obstacle is that before the root comes down two pennies can sit in the idle subtree, so the single-penny swap isn't available. The heights just after a jump, such as 6 and 134, are not covered by this argument; at height 6 the formula agrees with the full search.
 
 **The 3^h + h − 1 pattern** comes from two identities that hold up to height 3 and fail at height 4: C(k, k + 3) = 2·3^k − 1 and R(k, k + 2, k + 1) = 3^k + k. It ends exactly where h + 2 stops being the least reach room.
 
@@ -103,9 +121,9 @@ For reach at the least room the planner's divide-and-conquer gives 11, 29, 88, 2
 
 ## What is still open
 
-These are exact values for heights up to 6 and a decomposition checked on that range. None of it is a proof for every height. Three things would turn it into one:
+These are exact values for heights up to 6, a reach split proved from height 2 to 133, and a clean formula proved given one inequality. Four things would finish it:
 
-1. A proof that some optimal clean play at least room switches between the subtrees at most twice, which makes the clean formula exact at every height. The two-segment values M still come from search one height down; a fully recursive form needs more segments.
-2. The remaining case of the one-switch lemma, which makes the reach split exact at every height.
+1. A proof of (M′), and of the heights just after a jump, which make the clean formula exact at every height. The two-segment values M still come from search one height down; a fully recursive form needs more segments.
+2. A proof of (I) at heights 134, g(5) + 1 and the later heights just after a jump, which makes the reach split exact at every height. It is already proved from 2 to 133.
 3. A proof that the hill–valley merge is optimal here, which fixes the thresholds.
 4. The same with marks, which the paper treats separately.
