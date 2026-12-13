@@ -182,65 +182,18 @@ def certificate_schedule(nodes, mixing):
     return moves + [("copy", 28)] + moves[::-1]
 
 
-def tree_shape(nodes):
-    """Heap numbers (root 1, children 2v and 2v+1) if the scratch DAG is a complete
-    binary tree whose leaves read only data, else None."""
-    root = len(nodes) - 1
-    used = Counter(j for g in nodes for j in parents(g))
-    if any(used[i] != 1 for i in range(root)) or used[root]:
-        return None
-    heap, depth = {root: 1}, {}
-    stack = [(root, 0)]
-    while stack:
-        i, d = stack.pop()
-        kids = parents(nodes[i])
-        if not kids:
-            depth[i] = d
-        elif len(kids) == 2:
-            for side, j in enumerate(kids):
-                heap[j] = 2 * heap[i] + side
-                stack.append((j, d + 1))
-        else:
-            return None
-    heights = set(depth.values())
-    if len(heap) != len(nodes) or len(heights) != 1:
-        return None
-    return heap, heights.pop()
-
-
-def tree_schedule_moves(nodes, slots):
-    import tree_schedule
-
-    heap, height = tree_shape(nodes)
-    if slots < tree_schedule.reach_stock(height):
-        raise ValueError("no schedule under this scratch and reset budget")
-    play = tree_schedule.oracle_play(height, slots, polish=len(nodes) <= 63)
-    index = {v: i for i, v in heap.items()}
-    forward = [("toggle", index[v]) for v in play]
-    return forward + [("copy", len(nodes) - 1)] + forward[::-1]
-
-
 def compile_oracle(circuit, slots, marks=0, classical=False, scheduler="auto"):
     if slots < 1 or marks < 0 or (marks and not classical):
         raise ValueError("positive room required; paid resets require the classical data contract")
     nodes = oracle(circuit)
     if scheduler == "auto":
-        if slots == 5 and len(nodes) == 29 and chain(nodes):
-            scheduler = "mix"
-        elif len(nodes) > 12 and not marks and tree_shape(nodes):
-            scheduler = "tree"
-        else:
-            scheduler = "search"
+        scheduler = "mix" if slots == 5 and len(nodes) == 29 and chain(nodes) else "search"
     if scheduler in ("mix", "pennies"):
         if slots != 5:
             raise ValueError("certified schedules use five slots")
         schedule = certificate_schedule(nodes, scheduler == "mix")
     elif scheduler == "search":
         schedule = shortest_schedule(nodes, slots, marks)
-    elif scheduler == "tree":
-        if marks or not tree_shape(nodes):
-            raise ValueError("the tree planner needs a complete binary tree and no resets")
-        schedule = tree_schedule_moves(nodes, slots)
     else:
         raise ValueError("unknown scheduler")
     emitted = Circuit(circuit.inputs, slots, lower(nodes, schedule, slots))
@@ -309,7 +262,7 @@ if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("input", type=Path)
     parser.add_argument("--scratch", required=True, type=int)
-    parser.add_argument("--scheduler", choices=["auto", "search", "mix", "pennies", "tree"], default="auto")
+    parser.add_argument("--scheduler", choices=["auto", "search", "mix", "pennies"], default="auto")
     parser.add_argument("--classical-data", action="store_true")
     parser.add_argument("--marks", type=int, default=0)
     args = parser.parse_args()

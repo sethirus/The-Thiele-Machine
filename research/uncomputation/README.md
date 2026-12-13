@@ -30,5 +30,3 @@ diff unqomp.csv /tmp/unqomp.csv
 ```
 
 [Branching experiments](branching-results.md) compare clean finishes on binary trees and compile a four-bit carry-lookahead adder under fixed scratch budgets.
-
-[Tree-shaped oracles](tree-results.md): for complete binary trees past twelve nodes, `--scheduler tree` (the default there) writes the schedule instead of searching. It meets any scratch budget down to the proved least, h − 1 + d(h + 1) qubits, where published Reqomp falls back to one qubit per node. Every play and circuit is checked.
