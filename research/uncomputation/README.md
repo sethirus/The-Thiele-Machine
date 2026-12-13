@@ -30,3 +30,5 @@ diff unqomp.csv /tmp/unqomp.csv
 ```
 
 [Branching experiments](branching-results.md) compare clean finishes on binary trees and compile a four-bit carry-lookahead adder under fixed scratch budgets.
+
+[Exact tree clocks](tree-clock.md) give the least moves to reach and to clean the root of complete binary trees up to height six, from an exact search over boards, and compare them with the known constructions.
