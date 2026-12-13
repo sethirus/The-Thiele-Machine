@@ -33,4 +33,6 @@ diff unqomp.csv /tmp/unqomp.csv
 
 [Exact tree clocks](tree-clock.md) give the least moves to reach and to clean the root of complete binary trees up to height six, from an exact search over boards, and compare them with the known constructions.
 
+[Room, time and marks on trees](tree_marks/README.md) adds paid lifts: exact trade-offs to height six, proved bounds including the exact one-mark clean, and block laws checked on every computed row.
+
 [Algebra against pennies](algebraic/README.md) measures erasures and operations for Ben-Or and Cleve's and Cook and Mertz's catalytic tree evaluation beside exact penny plays with marks. Below every penny room the algebra computes with no erasures, at a cost in time. [On chains](algebraic/chains/README.md) it escapes the chain law too, for any fixed number of values, at a time exponent that grows with the value's width.

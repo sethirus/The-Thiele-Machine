@@ -126,4 +126,4 @@ These are exact values for heights up to 6, a reach split proved from height 2 t
 1. A proof of (M′), and of the heights just after a jump, which make the clean formula exact at every height. The two-segment values M still come from search one height down; a fully recursive form needs more segments.
 2. A proof of (I) at heights 134, g(5) + 1 and the later heights just after a jump, which makes the reach split exact at every height. It is already proved from 2 to 133.
 3. A proof that the hill–valley merge is optimal here, which fixes the thresholds.
-4. The same with marks, which the paper treats separately.
+4. The same with marks. [Room, time and marks on trees](tree_marks/README.md) gives the exact trade-offs to height six, the exact one-mark clean for wide enough rooms, and block laws that hold on every computed row but are not proved in general.
