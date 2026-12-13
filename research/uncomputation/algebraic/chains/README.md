@@ -39,7 +39,7 @@ Cleaning up instead of reaching costs pennies one or two more marks in these row
 
 - **One register is impossible** for any n ≥ 1. A lone register only accumulates functions of single input items, and x_1 already contains the cross term (f_1(0) + f_1(1))·x_0.
 - **Two one-bit registers** run programs over the affine maps of a 2-bit space, a group isomorphic to S4, since any function of one bit is affine. Exact searches give the shortest programs: 4 operations for one step of the k = 2 chain, and 1, 4 and 8 for the AND of 1, 2 and 3 bits, with more than 10 for 4 bits (at most 18). The AND of n bits is a special case of the chain, so these are lower bounds for it. Whether two bits force exponential time is open; no lower bound of that kind is known for this group.
-- **Open:** whether a program with fixed reads can use O(log k + log n) bits, time polynomial in n and k, and no erasures, all at once.
+- **Answered in [logspace.md](logspace.md):** a program with fixed reads can use O(log k + log n) bits, time polynomial in n and k, and no erasures, all at once, by walking the chain's configuration tree as Lange, McKenzie and Tapp's simulation does. The time is exponential in the width b = log k of a value, so this says nothing about the regime where Bennett's schedule is conjectured optimal.
 
 ## Reproduce
 

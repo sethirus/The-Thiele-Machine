@@ -24428,8 +24428,11 @@ register. Add the new value into whatever is already there, and later take the
                the width of a value. When a value is as wide as log2 n bits, the way a general
                computation’s working state is, that time stops being a fixed power of n. Can
                every computation forget nothing and still keep close to its forward time and room?
-               Buhrman, Tromp and Vitányi compare the simulations that try. These trees and
-               chains don’t answer it.
+               Buhrman, Tromp and Vitányi compare the simulations that try. Walk round a tree
+               of the chain’s configurations, as Lange, McKenzie and Tapp’s simulation does, and
+               a few times log2 k + log2 n bits compute the chain with no erasure in fewer than
+               8k(n + 1)(n + 2) operations. That’s a fixed power of n and of the number of values,
+               but not of their width. These trees and chains don’t answer it.
                    For the strip calculation that follows, put away the mixtures. Each occupied
                square holds one whole answer.
 
@@ -24439,12 +24442,12 @@ register. Add the new value into whatever is already there, and later take the
                 Cover the score sheet and give me two pennies. With the left neighbor required for
                 both placement and removal, the last square I can reach is 3. Suppose you come
                 back to find a penny on 4. What do you know about a move you didn’t see? At least
-                once I picked up a penny whose left neighbor was missing. Try it: put pennies on 1
-                and 2, take 1 off beside the input, and put it on 3. To put a penny on 4 now, I have
-                to pick up the 2. Square 1 is empty. That’s the move. A different route might hide
-                                                                                           I.10 Put time on the clock   613
+                                                                          I.9 What the law says about the blindfold   613
 
 
+once I picked up a penny whose left neighbor was missing. Try it: put pennies on 1
+and 2, take 1 off beside the input, and put it on 3. To put a penny on 4 now, I have
+to pick up the 2. Square 1 is empty. That’s the move. A different route might hide
 where I made such a lift. No route with two pennies reaches 4 without one, because
 the unmarked wall is 3.
     Look at the three strips below. The top one models the ordinary overwrite allowed
@@ -24485,15 +24488,12 @@ receipts for a constraint you can find with the score sheet covered.
 Filled circles are pennies still on the board. On the top strip the empty rings show places already cleared. On
   the middle strip try lifting the 6: its neighbor on 5 is missing, so it has to stay. On the bottom strip the
                 strokes over 4 and 6 show where a penny was lifted with its neighbor missing.
-
-
-
-I.10 Put time on the clock
-Put the clock back beside the strip. This time we can spend marks as well. Count
-one tick whenever a penny goes on or comes off. A lift with its neighbor missing
 614   I Working out the strip, the tree and the registers
 
 
+                I.10 Put time on the clock
+               Put the clock back beside the strip. This time we can spend marks as well. Count
+               one tick whenever a penny goes on or comes off. A lift with its neighbor missing
                takes one tick and one mark. How many marks does it take to keep up the fastest
                pace?
                    Suppose we want square N and have S pennies. Stop at its first arrival. Every
@@ -24529,13 +24529,13 @@ one tick whenever a penny goes on or comes off. A lift with its neighbor missing
                squares in order, q1 < q2 < · · · < qS , with the last of them on square N. A survivor
                sits where it is from the moment it goes on, because nothing that comes off comes
                back.
-                   Three. Every other square loses its penny once. If it comes off for free, the square
-               to its left was the input or held a penny at that moment, and such a penny comes
-               off later or is a survivor. So wherever a stretch of neighbouring squares all come off
-               for free, the rightmost goes first and the rest follow from the right.
                                                                                            I.10 Put time on the clock   615
 
 
+    Three. Every other square loses its penny once. If it comes off for free, the square
+to its left was the input or held a penny at that moment, and such a penny comes
+off later or is a survivor. So wherever a stretch of neighbouring squares all come off
+for free, the rightmost goes first and the rest follow from the right.
     Now take the gap behind a survivor, the squares between one survivor and the
 next. Let i count the survivors to the left of the gap, so the first gap, from the input
 up to q1 , has i = 0. With no marks every square in the gap comes off free, so the

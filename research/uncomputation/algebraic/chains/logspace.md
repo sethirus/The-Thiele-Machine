@@ -1,0 +1,210 @@
+# Chains in O(log k + log n) bits, polynomial time, no erasures
+
+The question left open in [README.md](README.md): can a chain of n steps over k values be computed with no erasures, in O(log k + log n) bits of room and time polynomial in n and k, all at once?
+
+**Answer: yes.** The construction isn't algebraic. It walks around a tree of the chain's configurations, the idea of Lange, McKenzie and Tapp's reversible simulation. Three changes adapt it to straight-line register programs: the walk reads the tables in a fixed order, it runs a fixed number of steps (one full cycle), and a counter modulo K makes it catalytic. With b = ⌈log₂ k⌉, K = 2^b and ℓ = ⌈log₂(n+1)⌉:
+
+| instruction set | room (bits) | operations | erasures | starting contents allowed |
+|---|---|---|---|---|
+| additions plus input-controlled permutations of a register | 3b + ℓ + 2 | 2^(b+ℓ+1)·(n+2) + 1 < 8k(n+1)(n+2) + 1 | 0 | anything, in every register (catalytic) |
+| additions only (the instruction set of [../README.md](../README.md)) | 4b + 2ℓ + 4 | 2^(b+ℓ+1)·(2n+2) + 1 < 16k(n+1)² + 1 | 0 | anything, except one temporary register of b + ℓ + 2 bits, which starts at 0 |
+
+Started from all zeros, either program leaves every register at zero and x_n in the output register. That is the setting of the penny game. Reversible pebbling needs at least ⌈log₂(n+1)⌉ slots of b bits there, which is b·ℓ bits however long it runs (the chain law with no marks; `tables.md`, "S clean").
+
+The time bound is polynomial in n and k. It is *not* polynomial in n and b = log k. When a value is b bits wide, the walk costs about 2^b per link. That is the exponential time of Lange, McKenzie and Tapp. Their simulation already runs any computation of s bits reversibly in O(s) bits and time exponential in s, as Williams describes it; with s = log₂ k + log₂ n that time is polynomial in n and k. What this note adds is the form: straight-line register programs that read the tables in a fixed order, run a fixed number of steps and can start from any contents. The regime in which Bennett's schedule is conjectured optimal is untouched (see "What this doesn't settle").
+
+## The model
+
+A chain: x_0 ∈ [k], x_i = f_i(x_(i−1)) for i = 1..n, with read-only tables f_i : [k] → [k]. Values are padded to K = 2^b by f_i(y) = y for y ≥ k, which doesn't change x_n.
+
+Registers are integers modulo 2^w, for a width w in bits. Room is the sum of the widths. The program counter is counted separately, as in [../README.md](../README.md).
+
+- **Additions** (`'add'`): R_t ← R_t + g(R_a, R_b, I) mod 2^(w_t), with t ∉ {a, b}, at most two registers read, and at most one input item I. An item is x_0 or one whole table f_j. The function g is arbitrary. This is the instruction set of the tree and chain studies.
+- **Input-controlled permutations** (`'perm'`, catalytic set only): R_t ← π(R_t), where the permutation π of [2^(w_t)] may depend on at most two other registers and one input item. The program here uses only π depending on one table. Additions are the special case of translations, and the tree study's scaling R_t ← αR_t is another case.
+- **No erasing instruction.** Neither set has a `wipe`. Every operation is a bijection of the whole register file. An addition is undone by subtracting the same g; it reads only registers it doesn't change, so g can be recomputed. A permutation is undone by π⁻¹.
+- **Fixed reads.** The program is straight-line. Which registers and which item each operation reads is fixed in advance. The verifier enforces this: each operation is handed only its own registers and its own item.
+
+Correctness means: for every instance and every allowed starting content, every register returns to its starting content except the output O, which gains x_n mod K.
+
+## The construction
+
+**The tree.** Its vertices are (i, y) for levels i ∈ [0, 2^ℓ) and values y ∈ [K], plus a root ρ. For i < n the parent of (i, y) is (i+1, f_(i+1)(y)). Each (i, y) with i ≥ n is a child of ρ. Levels n+1, … are dummy leaves that pad the number of vertices to a power of two. The children of (i, y) are ordered by value. The children of ρ are ordered (n,0), (n,1), …, (n,K−1), then the dummies. The ancestors of (0, x_0) are (1, x_1), …, (n, x_n), ρ. So x_n names the child of ρ whose subtree holds (0, x_0). The tree has V = 2^ℓ·K non-root vertices and L = 2V = 2^(b+ℓ+1) *darts*: (i, y, ↓) enters a vertex from its parent, and (i, y, ↑) leaves it for its parent.
+
+**The tour.** T is the Euler-tour successor on darts:
+- (0, y, ↓) → (0, y, ↑). Level 0 has no children.
+- (j, y, ↓) with 1 ≤ j ≤ n → (j−1, y′, ↓), with y′ the least value having f_j(y′) = y. If there is none, it goes to (j, y, ↑).
+- (j−1, y, ↑) with 1 ≤ j ≤ n → (j−1, y′, ↓), with y′ the next value above y having f_j(y′) = f_j(y), the next sibling. If there is none, it goes to (j, f_j(y), ↑).
+- A child of ρ going up → the next child of ρ, cyclically, going down. A dummy going down → the same dummy going up.
+
+The Euler tour of a tree is a single cycle through all its darts. The verifier also checks this on every instance (`check_single_cycle`).
+
+**Fixed reads by phases.** Let A_j = {(j, ·, ↓), (j−1, ·, ↑)}. T moves the darts of A_j using only f_j. The sets A_j for j = 1..n, A_0 = {(0, ·, ↓)} and A_* = {children of ρ going up, dummies going down} partition the darts. Their images B_j = T(A_j) partition them too. Register D holds a dart and a phase bit φ, in b + ℓ + 2 bits, and every code is a valid pair. Define Π_j: (δ, 0) ↦ (Tδ, 1) and (Tδ, 1) ↦ (δ, 0) for δ ∈ A_j, and the identity elsewhere. Π_j is an involution that reads only f_j; Π_0 and Π_* read nothing. Their supports (A_j × {0}) ∪ (B_j × {1}) are disjoint, so the Π_j commute. One sweep Σ = Π_* Π_n ⋯ Π_1 Π_0 sends (δ, 0) to (Tδ, 1) and (δ, 1) to (T⁻¹δ, 0). Follow it with a flip of φ: one *tour step* sends (δ, φ) to (T^(±1)δ, φ), forward when φ = 0 and backward when φ = 1. Π_0 is merged into the operation for f_1, and Π_* and the flip into the operation for f_n. So a step is n operations, operation j reading f_j only.
+
+**The program.** Registers are D, a counter C of b bits and the output O of b bits. Repeat L times:
+
+1. O += s(φ)·C·([dart = (0, x_0, ↑)] − [dart = (n, 0, ↑)]), with s(0) = +1 and s(1) = −1. This reads D and C, and the item x_0.
+2. C += [dart = (n, z, ↑) for some z ∈ [K]]. This reads D.
+3. One tour step: D ← Π̂_j(D) for j = 1..n, where Π̂_j reads f_j.
+
+Then, once: O += φ (reads D).
+
+**Proof of correctness.** Fix any starting content (d, φ) of D, c of C and o of O. Each tour step moves the dart one place along T if φ = 0, or along T⁻¹ if φ = 1, and φ never changes. T is a single cycle of length L, so the L steps visit every dart once and D returns to (d, φ). Exactly K of the visited darts are ascents (n, z, ↑), so C gains K ≡ 0 and returns to c. Write ℓ* = (0, x_0, ↑) and A_z = (n, z, ↑). Line 1 fires twice: at ℓ*, with value C = c + (ascents seen before ℓ*), and at A_0, with the corresponding value. So O gains s(φ)·N, where N is the number of ascents met from A_0 (included) up to ℓ* (excluded), counted in the direction of travel. The starting point cancels in this difference, modulo K.
+
+- *Forward (φ = 0).* Going forward from A_0 the tour meets A_0, then the subtree of (n,1) and A_1, and so on. ℓ* lies inside the subtree of (n, x_n), after A_(x_n − 1) and before A_(x_n). So N = x_n. When x_n = 0 the walk meets all K ascents and wraps around, and N = K ≡ 0.
+- *Backward (φ = 1).* N counts the ascents in the forward interval (ℓ*, A_0]. Together with [A_0, ℓ*), that covers every ascent once, with A_0 counted twice. So N = K − x_n + 1, O gains −N ≡ x_n − 1, and the final O += φ adds the missing 1.
+
+So O ends at o + x_n mod K, and D and C end as they started, for every starting content. ∎
+
+**Additions only.** Π̂_j is a permutation of D chosen by f_j. With additions it needs a temporary register U of the same width that starts at 0: U += Π̂_j(D), then D −= Π̂_j⁻¹(U). That turns (d, 0) into (0, Π̂_j d). The next table's operations go back from U to D, so the dart ping-pongs between the two registers. Each operation is an addition into a register it doesn't read. There are nL ping-pongs, an even number, so the dart ends in D and U ends at 0. If U starts dirty the result is wrong; the verifier confirms this as a negative control.
+
+**Costs.** The general program has L·(n+2) + 1 operations and the additions-only program L·(2n+2) + 1, with L = 2^(b+ℓ+1) < 8k(n+1). `logspace_table.py` checks these formulas against the generated programs for n = 1..11 and k ∈ {2, 3, 4, 5, 8, 9}. The program counter needs ⌈log₂(ops + 1)⌉ ≤ b + 2ℓ + 3 bits. Charging it too still leaves O(log k + log n). The control is a step counter and a phase within the step, both plain counters.
+
+## Verification
+
+`verify_logspace.py` runs every program as a register program. Each operation gets only the registers and the item it names. The script checks that every `'perm'` operation is a bijection of its register, that one tour step is a single cycle through all L darts, that every register but O returns, and that O gains x_n mod K.
+
+Every row below was verified, and every program makes 0 erasures. In "exhaustive" rows the cases are every instance (x_0 and all n tables) times every starting content of D, C and O, with U = 0 in the additions-only rows. Random rows draw both at random.
+
+| set | n | k | room bits (registers) | operations | erasures | cases checked | mode |
+|---|---|---|---|---|---|---|---|
+| catalytic | 1 | 2 | 6 (D:4 + C:1 + O:1) | 25 | 0 | 512 | exhaustive |
+| catalytic | 2 | 2 | 7 (D:5 + C:1 + O:1) | 65 | 0 | 4,096 | exhaustive |
+| catalytic | 3 | 2 | 7 (D:5 + C:1 + O:1) | 81 | 0 | 16,384 | exhaustive |
+| catalytic | 4 | 2 | 8 (D:6 + C:1 + O:1) | 193 | 0 | 131,072 | exhaustive |
+| catalytic | 5 | 2 | 8 (D:6 + C:1 + O:1) | 225 | 0 | 524,288 | exhaustive |
+| catalytic | 6 | 2 | 8 (D:6 + C:1 + O:1) | 257 | 0 | 2,097,152 | exhaustive |
+| catalytic | 7 | 2 | 8 (D:6 + C:1 + O:1) | 289 | 0 | 8,388,608 | exhaustive |
+| catalytic | 8 | 2 | 9 (D:7 + C:1 + O:1) | 641 | 0 | 67,108,864 | exhaustive |
+| additions | 1 | 2 | 10 (D:4 + C:1 + O:1 + U:4) | 33 | 0 | 512 | exhaustive |
+| additions | 2 | 2 | 12 (D:5 + C:1 + O:1 + U:5) | 97 | 0 | 4,096 | exhaustive |
+| additions | 3 | 2 | 12 (D:5 + C:1 + O:1 + U:5) | 129 | 0 | 16,384 | exhaustive |
+| additions | 4 | 2 | 14 (D:6 + C:1 + O:1 + U:6) | 321 | 0 | 131,072 | exhaustive |
+| additions | 5 | 2 | 14 (D:6 + C:1 + O:1 + U:6) | 385 | 0 | 524,288 | exhaustive |
+| additions | 6 | 2 | 14 (D:6 + C:1 + O:1 + U:6) | 449 | 0 | 2,097,152 | exhaustive |
+| additions | 7 | 2 | 14 (D:6 + C:1 + O:1 + U:6) | 513 | 0 | 8,388,608 | exhaustive |
+| catalytic | 1 | 3 | 9 (D:5 + C:2 + O:2) | 49 | 0 | 41,472 | exhaustive |
+| additions | 1 | 3 | 14 (D:5 + C:2 + O:2 + U:5) | 65 | 0 | 41,472 | exhaustive |
+| catalytic | 2 | 3 | 10 (D:6 + C:2 + O:2) | 129 | 0 | 2,239,488 | exhaustive |
+| additions | 2 | 3 | 16 (D:6 + C:2 + O:2 + U:6) | 193 | 0 | 2,239,488 | exhaustive |
+| catalytic | 3 | 3 | 10 (D:6 + C:2 + O:2) | 161 | 0 | 60,466,176 | exhaustive |
+| additions | 3 | 3 | 16 (D:6 + C:2 + O:2 + U:6) | 257 | 0 | 60,466,176 | exhaustive |
+| catalytic | 1 | 4 | 9 (D:5 + C:2 + O:2) | 49 | 0 | 524,288 | exhaustive |
+| additions | 1 | 4 | 14 (D:5 + C:2 + O:2 + U:5) | 65 | 0 | 524,288 | exhaustive |
+| catalytic | 2 | 4 | 10 (D:6 + C:2 + O:2) | 129 | 0 | 268,435,456 | exhaustive |
+| additions | 2 | 4 | 16 (D:6 + C:2 + O:2 + U:6) | 193 | 0 | 268,435,456 | exhaustive |
+| catalytic | 1 | 5 | 12 (D:6 + C:3 + O:3) | 97 | 0 | 64,000,000 | exhaustive |
+| additions | 1 | 5 | 18 (D:6 + C:3 + O:3 + U:6) | 129 | 0 | 64,000,000 | exhaustive |
+| catalytic | 1 | 6 | 12 (D:6 + C:3 + O:3) | 97 | 0 | 1,099,136 | zero start, plus (all 279936 instances from zero; all 4096 starts on 200) |
+| additions | 1 | 6 | 18 (D:6 + C:3 + O:3 + U:6) | 129 | 0 | 689,536 | zero start, plus (all 279936 instances from zero; all 4096 starts on 100) |
+| catalytic | 8 | 2 | 9 (D:7 + C:1 + O:1) | 641 | 0 | 8,000 | random |
+| catalytic | 16 | 2 | 10 (D:8 + C:1 + O:1) | 2,305 | 0 | 8,000 | random |
+| catalytic | 31 | 2 | 10 (D:8 + C:1 + O:1) | 4,225 | 0 | 8,000 | random |
+| catalytic | 64 | 2 | 12 (D:10 + C:1 + O:1) | 33,793 | 0 | 8,000 | random |
+| catalytic | 8 | 4 | 12 (D:8 + C:2 + O:2) | 1,281 | 0 | 8,000 | random |
+| catalytic | 16 | 4 | 13 (D:9 + C:2 + O:2) | 4,609 | 0 | 8,000 | random |
+| catalytic | 8 | 6 | 15 (D:9 + C:3 + O:3) | 2,561 | 0 | 8,000 | random |
+| catalytic | 15 | 8 | 15 (D:9 + C:3 + O:3) | 4,353 | 0 | 8,000 | random |
+| catalytic | 32 | 8 | 17 (D:11 + C:3 + O:3) | 34,817 | 0 | 8,000 | random |
+| catalytic | 8 | 16 | 18 (D:10 + C:4 + O:4) | 5,121 | 0 | 8,000 | random |
+| catalytic | 16 | 16 | 19 (D:11 + C:4 + O:4) | 18,433 | 0 | 8,000 | random |
+| catalytic | 40 | 13 | 20 (D:12 + C:4 + O:4) | 86,017 | 0 | 512 | random |
+| catalytic | 64 | 16 | 21 (D:13 + C:4 + O:4) | 270,337 | 0 | 512 | random |
+| catalytic | 8 | 32 | 21 (D:11 + C:5 + O:5) | 10,241 | 0 | 8,000 | random |
+| catalytic | 100 | 3 | 15 (D:11 + C:2 + O:2) | 104,449 | 0 | 512 | random |
+| catalytic | 128 | 4 | 16 (D:12 + C:2 + O:2) | 266,241 | 0 | 512 | random |
+| catalytic | 256 | 2 | 14 (D:12 + C:1 + O:1) | 528,385 | 0 | 512 | random |
+| catalytic | 20 | 100 | 28 (D:14 + C:7 + O:7) | 180,225 | 0 | 32 | random |
+| additions | 8 | 2 | 16 (D:7 + C:1 + O:1 + U:7) | 1,153 | 0 | 8,000 | random |
+| additions | 16 | 2 | 18 (D:8 + C:1 + O:1 + U:8) | 4,353 | 0 | 8,000 | random |
+| additions | 31 | 2 | 18 (D:8 + C:1 + O:1 + U:8) | 8,193 | 0 | 8,000 | random |
+| additions | 64 | 2 | 22 (D:10 + C:1 + O:1 + U:10) | 66,561 | 0 | 8,000 | random |
+| additions | 8 | 4 | 20 (D:8 + C:2 + O:2 + U:8) | 2,305 | 0 | 8,000 | random |
+| additions | 16 | 4 | 22 (D:9 + C:2 + O:2 + U:9) | 8,705 | 0 | 8,000 | random |
+| additions | 8 | 6 | 24 (D:9 + C:3 + O:3 + U:9) | 4,609 | 0 | 8,000 | random |
+| additions | 15 | 8 | 24 (D:9 + C:3 + O:3 + U:9) | 8,193 | 0 | 8,000 | random |
+| additions | 32 | 8 | 28 (D:11 + C:3 + O:3 + U:11) | 67,585 | 0 | 8,000 | random |
+| additions | 8 | 16 | 28 (D:10 + C:4 + O:4 + U:10) | 9,217 | 0 | 8,000 | random |
+| additions | 16 | 16 | 30 (D:11 + C:4 + O:4 + U:11) | 34,817 | 0 | 8,000 | random |
+| additions | 40 | 13 | 32 (D:12 + C:4 + O:4 + U:12) | 167,937 | 0 | 512 | random |
+| additions | 64 | 16 | 34 (D:13 + C:4 + O:4 + U:13) | 532,481 | 0 | 512 | random |
+| additions | 8 | 32 | 32 (D:11 + C:5 + O:5 + U:11) | 18,433 | 0 | 8,000 | random |
+| additions | 100 | 3 | 26 (D:11 + C:2 + O:2 + U:11) | 206,849 | 0 | 512 | random |
+| additions | 128 | 4 | 28 (D:12 + C:2 + O:2 + U:12) | 528,385 | 0 | 512 | random |
+| additions | 256 | 2 | 26 (D:12 + C:1 + O:1 + U:12) | 1,052,673 | 0 | 512 | random |
+| additions | 20 | 100 | 42 (D:14 + C:7 + O:7 + U:14) | 344,065 | 0 | 32 | random |
+
+Negative controls, all rejected: deleting an operation at 10%, 50% and 90% of the program, walking L − 1 steps, leaving out the final O += φ, making the counter one bit wider (so it isn't modulo K), starting U dirty in the additions-only program, walking half the tour from zero over all instances with n = 2 and k = 3, and a `'perm'` operation made non-injective, which the bijectivity check catches. An addition that reads its own target is refused when the program is built. As a sanity check, leaving out O += φ is invisible from the zero start: φ = 0 there. JSON records are in `results_logspace_*.json`.
+
+## Against the other zero-erasure methods
+
+From `logspace_table.py`. Reversible pebbling's least room is b·⌈log₂(n+1)⌉ bits, at any running time (its times are in `tables.md`). The one-bit algebraic counts are from `onebit.py`.
+
+| n | k | b | tour, catalytic set: bits / ops | tour, additions only: bits / ops | reversible pebbling: least bits | one-bit algebra: bits / ops |
+|---|---|---|---|---|---|---|
+| 8 | 2 | 1 | 9 / 641 | 16 / 1,153 | 4 | 3 / 295 |
+| 64 | 2 | 1 | 12 / 33,793 | 22 / 66,561 | 7 | 3 / 20,629 |
+| 1,024 | 2 | 1 | 16 / 8,404,993 | 30 / 1.68e+07 | 11 | 3 / 5,493,989 |
+| 65,536 | 2 | 1 | 22 / 3.44e+10 | 42 / 6.87e+10 | 17 | 3 / 2.28e+10 |
+| 1,048,576 | 2 | 1 | 26 / 8.80e+12 | 50 / 1.76e+13 | 21 | 3 / 5.86e+12 |
+| 8 | 4 | 2 | 12 / 1,281 | 20 / 2,305 | 8 | 3 / 139,808 |
+| 64 | 4 | 2 | 15 / 67,585 | 26 / 133,121 | 14 | 3 / 5.73e+08 |
+| 1,024 | 4 | 2 | 19 / 1.68e+07 | 34 / 3.36e+07 | 22 | 3 / 3.75e+13 |
+| 65,536 | 4 | 2 | 25 / 6.87e+10 | 46 / 1.37e+11 | 34 | 3 / 6.30e+20 |
+| 1,048,576 | 4 | 2 | 29 / 1.76e+13 | 54 / 3.52e+13 | 42 | 3 / 4.13e+25 |
+| 8 | 16 | 4 | 18 / 5,121 | 28 / 9,217 | 16 | 5 / ~n^6 |
+| 64 | 16 | 4 | 21 / 270,337 | 34 / 532,481 | 28 | 5 / ~n^6 |
+| 1,024 | 16 | 4 | 25 / 6.72e+07 | 42 / 1.34e+08 | 44 | 5 / ~n^6 |
+| 65,536 | 16 | 4 | 31 / 2.75e+11 | 54 / 5.50e+11 | 68 | 5 / ~n^6 |
+| 1,048,576 | 16 | 4 | 35 / 7.04e+13 | 62 / 1.41e+14 | 84 | 5 / ~n^6 |
+| 8 | 256 | 8 | 30 / 81,921 | 44 / 147,457 | 32 | 9 / ~n^10 |
+| 64 | 256 | 8 | 33 / 4,325,377 | 50 / 8,519,681 | 56 | 9 / ~n^10 |
+| 1,024 | 256 | 8 | 37 / 1.08e+09 | 58 / 2.15e+09 | 88 | 9 / ~n^10 |
+| 65,536 | 256 | 8 | 43 / 4.40e+12 | 70 / 8.80e+12 | 136 | 9 / ~n^10 |
+| 1,048,576 | 256 | 8 | 47 / 1.13e+15 | 78 / 2.25e+15 | 168 | 9 / ~n^10 |
+
+Least n at which the tour uses fewer bits than reversible pebbling's least room, b * ceil(log2(n+1)):
+- b = 2: catalytic set n >= 2^8; additions only never
+- b = 3: catalytic set n >= 2^5; additions only n >= 2^16
+- b = 4: catalytic set n >= 2^4; additions only n >= 2^10
+- b = 5: catalytic set n >= 2^4; additions only n >= 2^8
+- b = 6: catalytic set n >= 2^4; additions only n >= 2^7
+- b = 8: catalytic set n >= 2^3; additions only n >= 2^6
+- b = 10: catalytic set n >= 2^3; additions only n >= 2^5
+- b = 16: catalytic set n >= 2^3; additions only n >= 2^4
+- b = 20: catalytic set n >= 2^3; additions only n >= 2^4
+
+For one-bit values Ben-Or and Cleve's three bits stay best. In the catalytic set the tour takes less room than every zero-erasure pebble play from n = 256 for k = 4, from n = 32 for k = 8 and from n = 16 for k = 16. The margin grows like b·log n / (3b + log n). In the additions-only set the crossovers come later, at n = 2^10 for k = 16, and never for k ≤ 4. Both pebbling's bits and the tour's include the register that ends up holding x_n. The tour's time stays polynomial, O(n²k), where the one-bit algebra's time is about n^(2+b).
+
+## What this proves, and what it doesn't settle
+
+1. **The open question is settled positively** in the chain study's model (fixed reads, whole-table items, room counted in register bits): O(log k + log n) bits, O(n²k) operations, zero erasures. In the catalytic set it is also fully catalytic. In the additions-only set, every register but one temporary is catalytic.
+2. **Tight for wide values.** The output register alone needs b bits. When k ≥ n^ε, b ≥ ε·log₂ n and 3b + ℓ + 2 ≤ (3 + 1/ε)·b + 3. So the room is optimal up to a constant factor there.
+3. **Algebra wasn't needed.** The algebraic programs pay 4 to the power of a formula's depth. The chain's composition formula used in [README.md](README.md) has depth log₂ n times the depth of composing two functions of b-bit values, and that is where their n^(2+b) comes from. The tour never builds a formula. It uses reversibility of a different kind: the successor map of an Euler tour is a permutation even though f_j isn't. It pays with time proportional to the number of configurations, (n+1)·k, instead of the chain's length n. That is exactly the "exponentially many steps" the book mentions for Lange, McKenzie and Tapp. For a chain, exponential in the space log(nk) is polynomial in n and k.
+4. **The regime of Bennett and of Frank and Ammer is untouched.** Time poly(n, k) lets the walk scan all k values for preimages. If time must be polynomial in n and b = log k, the tour costs about 2^b. Nothing here bears on whether Θ(b·log n) bits, as pebbling uses, are then necessary.
+5. **The additions-only set with no clean register is open.** Turning D ↦ Π̂_j(D) into additions without a clean temporary would need a decomposition of the input-controlled permutation into Feistel-type rounds D += g(U), U += h(D) that leaves a dirty U unchanged. I have not built one.
+6. **Reading one bit at a time (sketch, not implemented or measured).** Each bit of Π̂_j(d), as a function of the bits of d and of f_j, has a formula of depth O(b + ℓ). It picks the case from d's fields, and the least child or next sibling is an OR over y′ of [f_j(y′) = y] ∧ ⋀_(y″<y′)[f_j(y″) ≠ y]. Ben-Or and Cleve's identity, as in `../regprog.py`, adds such a formula into a target bit with two extra catalytic bits in 4^depth = poly(n, k) operations, each reading one register bit or one input bit. So a bit-read version should exist with two more bits and polynomial overhead. I have not counted it.
+7. **Lower bounds: a barrier.** Consider the decision version, one output bit, with each operation reading one bit of one item (bit reads).
+   - (a) *Constant room in polynomial time is exactly non-uniform NC¹.* One way: a formula of depth d over input bits becomes a program on three one-bit registers of about 4^d operations, by Ben-Or and Cleve's identity as implemented in `../regprog.py`. The other way: a program with c = O(1) bits and T operations composes T maps of a 2^c-element set, each chosen by one input bit, and composing them along a balanced tree gives a formula of depth O(log T).
+   - (b) *The chain with k = n is hard for deterministic logspace under projections.* Take a logspace machine on inputs of length N, with k = poly(N) configurations and all f_i equal to its step map. Each bit of an entry f(c) depends on the one input bit under the head in c. Halting configurations are fixed points, acceptance is one fixed bit of the configuration, and n = k steps suffice.
+   - So a proof that the decision chain needs room growing without bound in polynomial time would show, by (a), that it is not in non-uniform NC¹. By (b), every logspace problem would then fall outside it too. Whether logspace is contained in NC¹ is a well-known open problem. Whole-table reads contain bit reads, so a lower bound there implies one for bit reads and meets the same barrier.
+   - Without such a separation, the only bounds are trivial. The room is at least b with a whole output register, and the operations number at least n + 1, since every table must be read. Between those and O(log k + log n) bits with O(n²k) operations, the exact trade-off is open. So is whether O(log k) bits suffice in time poly(n, k) when k = n^(o(1)) and k isn't fixed. Fixed k is handled by the one-bit method's b + 1 bits.
+
+## Sources read for this note
+
+- Ryan Williams, *Space-Efficient Reversible Simulations*, manuscript dated 22 September 2000, https://people.csail.mit.edu/rrw/spacesim9_22.pdf. I read the abstract, the introduction and §3: the statement TISP[T, S] ⊆ rTISP[2^O(S), S] attributed to Lange, McKenzie and Tapp, and the depth-first-search description of their simulation, "the running time is bounded by the number of possible configurations".
+- Lange, McKenzie and Tapp, *Reversible space equals deterministic space*, J. Comput. System Sci. 60 (2000) 354–367: **not read**. The publisher's page was not accessible. Everything I say about it comes through Williams's account and the book's bibliography entry. The construction and proof above are self-contained and don't depend on it.
+- From this repository: [../README.md](../README.md), [README.md](README.md), `chainprog.py`, `onebit.py`, `verify_chains.py`, `cm_params.py`, `tables.md`, and the book passage in `monograph/monograph.tex` beginning "Here's a trick of that kind I could actually measure", with the paragraph after it. Ben-Or and Cleve's identity is used only as implemented and verified in `../regprog.py`. NC¹ and logspace appear only through the self-contained arguments in item 7.
+
+## Reproduce
+
+From this directory:
+
+```sh
+python3 verify_logspace.py exhaustive   # about 35 minutes on one core; results_logspace_exhaustive.json
+python3 verify_logspace.py random       # results_logspace_random.json
+python3 verify_logspace.py neg          # negative controls; results_logspace_neg.json
+python3 logspace_table.py [measured]    # checks the cost formulas, prints the comparison table
+                                        # (with 'measured': also the table of verified runs)
+```
+
+`logspace.py` holds the generator (`gen(n, k, model)` with model `'general'` or `'strict'`), the tour permutations (`level_pi`, `merged_pi`), the verifier (`run`, `verify`, `check_perm_ops`) and `check_single_cycle`.
