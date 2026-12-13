@@ -494,6 +494,33 @@ def replay_history_claim(root: Path, key: str) -> str:
     return key
 
 
+BARE_TOLL = "X:thiele_machine_math_spec:spec:bare-toll"
+
+
+def replay_bare_toll(root: Path) -> str:
+    subprocess.run([sys.executable, "research/frame/check_handoff.py"], cwd=root, check=True)
+    return BARE_TOLL
+
+
+def replay_handoff(root: Path, key: str) -> str:
+    experiment = "tests/test_handoff_scope.py::test_"
+    ledger = "tests/test_book_ledger.py::test_every_cited_gallina_name_is_declared"
+    if key == "L-63e":
+        room_cases(root, ledger + "[63e]", experiment + "exchange_cards")
+    elif key == "L-63f":
+        result = subprocess.run([sys.executable, "monograph/checks/ch16_reusable_drawer.py"],
+                                cwd=root, text=True, stdout=subprocess.PIPE, check=True)
+        if result.stdout.strip() != ("486 two-stop board/start/limit cases passed; "
+                                     "transient and unreachable cases passed. failures: 0"):
+            raise ValueError("The two-stop drawer comparisons failed")
+        room_cases(root, ledger + "[63f]", experiment + "capacity_from_arrival_packing")
+    elif key == "CHECKS":
+        room_cases(root, experiment + "bad_check_and_blank_paper")
+    else:
+        raise ValueError(f"No handoff test for {key}")
+    return key
+
+
 # Read all three publication diffs before refreshing these pins.
 WRITTEN = {
     BOOK: "90496b0267ceaeb2e09a35e55d242a66cf2c4256be9e2f74a5815702b0902201",
@@ -618,6 +645,23 @@ HISTORY_EVIDENCE = {
     "research/frame/CheckHistory.v": "3ee0ce2c74813e366c8b666a0c06dd7b8a7b16fc4c8c19bd42f5c05d3b0493d9",
     "research/frame/check_history.py": "07ec7a11464a8c19244d9cb567ef0d47dd57010bf1476317a50d4cae1f36a52e",
     "tests/test_history_scope.py": "1f28330a71e4459f18e456b91fb5091ef7d556c024ff7f12afec9340ddf8cd6b",
+    "tests/test_book_ledger.py": "491d1d6dc8f10901976ea32e8388111cd4caf35bc604fe46048d2e194b8bf79c",
+    "tests/conftest.py": "f6ee292b3b13e5e3edc328a163430e0fc7d6e06bde711b256fb247ae80a55522",
+}
+
+
+HANDOFF_EVIDENCE = {
+    **WRITTEN,
+    "monograph/checks/ch00_the_point.v": "7a55cf185da03d9a2c31a33f79ee52b340258ae1fd15f12bd1c0ec6e8245d317",
+    "monograph/checks/ch16_the_next_level.v": "bd452b2fabb4e382f13a21f9720099c1fd0ae4f1ede179929ffd8bc545121555",
+    "monograph/checks/ch16_reusable_drawer.v": "e4a9b45476ebc22713e673156f0a94dbce48ad23305142875d76a0753087f758",
+    "monograph/checks/ch16_drawer_halting.v": "366ca96256207fa4107f0b6135aa3b7460443f4a9926a7864cd67b2679863029",
+    "monograph/checks/ch16_reusable_drawer.py": "4e1bb6d501a68002247cf519d8fa84b1114f1a5f90628d7f242a0cf0e97cf19b",
+    "monograph/point_at_handoff.tex": "1b577d12cbf0e57fbcd6e367ecf1f31ea31c1b224cedbacbbd42804ebba93d2d",
+    "research/frame/CheckAndKeep.v": "2ea3fe2d4f58f97015cabcb4a3df65d2a042b2aca4bf44ec68ae718d56394826",
+    "research/frame/DrawerLimit.v": "72c4b9fcf73554a4d4278f3850f486ec9f3a634b820b1d3f581be110864b75a9",
+    "research/frame/check_handoff.py": "2b3981020de37ba1af86a300a8c201985764f029801c7df3b6e07437b5c24334",
+    "tests/test_handoff_scope.py": "10062fbf63a7512d245da0efd0cc028c24c01960783e3e1b090fe3cf0fda8941",
     "tests/test_book_ledger.py": "491d1d6dc8f10901976ea32e8388111cd4caf35bc604fe46048d2e194b8bf79c",
     "tests/conftest.py": "f6ee292b3b13e5e3edc328a163430e0fc7d6e06bde711b256fb247ae80a55522",
 }
@@ -922,6 +966,29 @@ REVIEWS = {
         HISTORY_EVIDENCE,
         partial(replay_history_claim, key="L-32"),
         requires=(EDITIONS,),
+    ),
+    BARE_TOLL: Review(
+        "641fe2129a9c4706469d6614c0bff8334adb75d2120074bed47a5547e53a6d9c",
+        HANDOFF_EVIDENCE,
+        replay_bare_toll,
+    ),
+    "L-63e": Review(
+        "f39f0fe29b70e5ab97475e6c96ed38b952ce7bf6e7f2c212c92a5067a949e471",
+        HANDOFF_EVIDENCE,
+        partial(replay_handoff, key="L-63e"),
+        requires=(BARE_TOLL,),
+    ),
+    "L-63f": Review(
+        "396d9aaf3a215d07bccb84370c4e148247b2dcd7ab6261795339383d9fd84686",
+        HANDOFF_EVIDENCE,
+        partial(replay_handoff, key="L-63f"),
+        requires=(BARE_TOLL,),
+    ),
+    "CHECKS": Review(
+        "dcb3820537bf2a1616cfe190a5e41dd3cef2b5efbd68dd13a2b74d3a9a532503",
+        HANDOFF_EVIDENCE,
+        partial(replay_handoff, key="CHECKS"),
+        requires=(BARE_TOLL, "L-31", "L-32", "L-54", "L-55", "L-56", "L-57", "L-58", "L-63e", "L-63f"),
     ),
 }
 

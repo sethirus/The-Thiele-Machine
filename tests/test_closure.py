@@ -266,3 +266,13 @@ def test_tape_and_history_reviews_require_their_actual_proofs():
         del reviews[key]
         with pytest.raises(ValueError, match="prerequisite"):
             gate.validate(gate.ROOT, items, reviews)
+
+
+def test_handoff_needs_every_link():
+    items = gate.inventory(gate.ROOT)
+    for key in (gate.BARE_TOLL, "L-31", "L-32", "L-54", "L-55", "L-56", "L-57",
+                "L-58", "L-63e", "L-63f"):
+        reviews = dict(gate.REVIEWS)
+        del reviews[key]
+        with pytest.raises(ValueError, match="prerequisite"):
+            gate.validate(gate.ROOT, items, reviews)
