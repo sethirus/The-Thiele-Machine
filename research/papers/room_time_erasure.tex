@@ -13,7 +13,7 @@
 \begin{document}
 \maketitle
 \begin{abstract}
-A clean endpoint, a first visit and an input/output trace impose different storage obligations. We give the exact marginal time list for an erasure-priced chain, the first five-register separation between singleton and XOR storage, and the complete-tree mark jumps at heights 36 and 67. Counting a known minimum-space clean construction gives a quadratic upper bound at every height. For branching programs recognizing OR we give a reduction from $r$ left-to-right scans on $W$ states to one scan on $W^r$ states which does not increase the total worst-fibre log charge. In particular OR on $n$ bits requires $n\le W^r-1+(W^r/2)B$ under charge budget $B$. A three-state permutation program shows that the free one-pass length bound already fails for two scans. We distinguish constructions, imported lower bounds, finite certificates and the scope of the instruction sets.
+A clean endpoint, a first visit and an input/output trace impose different storage obligations. We give the exact marginal time list for an erasure-priced chain, the first five-register separation between singleton and XOR storage, and the complete-tree mark jumps at heights 36 and 67. Counting a known minimum-space clean construction gives a quadratic upper bound at every height. On complete trees without marks we give the exact clocks through height six by exhaustive search, the floors $2N-S$ and $4N-1-2S$ at every height, and the exact rooms at which each floor is first met. For branching programs recognizing OR we give a reduction from $r$ left-to-right scans on $W$ states to one scan on $W^r$ states which does not increase the total worst-fibre log charge. In particular OR on $n$ bits requires $n\le W^r-1+(W^r/2)B$ under charge budget $B$. A three-state permutation program shows that the free one-pass length bound already fails for two scans. We distinguish constructions, imported lower bounds, finite certificates and the scope of the instruction sets.
 \end{abstract}
 
 \section{What is paid for?}
@@ -59,7 +59,7 @@ h&1\text{--}4&5&6\text{--}35&36\text{--}66&67\text{--}133\\
 \mu(h)&0&1&h-5&h-4&h-3.
 \end{array}
 \]
-At the first jump, $\mu(35)=30$ and $\mu(36)=32$. At the second, $\mu(66)=62$ and $\mu(67)=64$. In the lower-bound proof a late child needs the full budget remaining after the early child leaves a penny. The projected stem and triangle impose additional exclusions at heights 36 and 67. For example the seven-slot root-visited triangle certificate has 97,675 rows at zero marks and 37,724 at one; every flagged row has at least two occupied circles. Each real occupied projected circle requires a real penny. This is an exclusion for a relaxation, useful in a lower bound. An attaining tree play requires a lift back to the actual tree or a separate construction. At height six the 923-tick clean foot uses eight pennies and three marks. Its use at the bottom of the right spine supplies the attaining plays at the second jump through height 133. The exact general tall-tree clock remains open.
+At the first jump, $\mu(35)=30$ and $\mu(36)=32$. At the second, $\mu(66)=62$ and $\mu(67)=64$. In the lower-bound proof a late child needs the full budget remaining after the early child leaves a penny. The projected stem and triangle impose additional exclusions at heights 36 and 67. For example the seven-slot root-visited triangle certificate has 97,675 rows at zero marks and 37,724 at one; every flagged row has at least two occupied circles. Each real occupied projected circle requires a real penny. This is an exclusion for a relaxation, useful in a lower bound. An attaining tree play requires a lift back to the actual tree or a separate construction. At height six the 923-tick clean foot uses eight pennies and three marks. Its use at the bottom of the right spine supplies the attaining plays at the second jump through height 133. Only its mark count matters there. It is not the fastest play with that room and budget: an exhaustive search over boards up to swapping children gives 753 ticks as the least. The exact general tall-tree clock remains open.
 
 \section{Clean time at minimum unmarked space}\label{sec:cleantree}
 Write $g(1)=0$ and $g(d)=g(d-1)+2^{g(d-1)+d-2}$ for $d\ge2$. Let $d(h)$ be the least $d$ with $h\le g(d)$. The optimal clean stock is $h+d(h)$ by the established space theorem. Count the Chan--Lauria--Nordstr\"om--Vinyals construction in that stock \cite{chan}. Put $k=g(d(h)-1)$ and $m=h-k$ for $h>0$. Its clean tick count satisfies
@@ -88,6 +88,53 @@ adds a factor $4/3$ to $P_h/3^h$, making the ratio unbounded.
 Yet $g(d)\ge2^{d-2}$ for $d\ge2$ gives $J=d(h)-1=O(\log h)$.
 Taking logarithms yields $\log t(h)/\log(N+1)\to\log_2 3$ for
 this schedule. The shortest legal clean play may use a different one.
+
+\section{Exact clocks on small trees}\label{sec:exacttree}
+Again use no marks. Write $R(h,S)$ for the least ticks to reach the root of the height-$h$ tree in $S$ slots, with other pennies allowed to remain, and $C(h,S)$ for the least ticks to leave the root alone. A breadth-first search over boards, identifying two boards that differ by swapping the child subtrees of a node, gives exact values. The identification carries legal moves to legal moves and fixes the start and both goals.
+\begin{center}\begin{tabular}{rrrrrrrrrr}\toprule
+$h$&$S$&$R$&$C$&\quad&$h$&$S$&$R$&$C$\\\midrule
+1&3&3&5&&5&8&190&429\\
+2&4&10&--&&5&9&161&339\\
+2&5&9&17&&5&10&140&295\\
+3&5&29&--&&5&11&125&261\\
+3&6&24&53&&5&12&116&241\\
+3&7&23&45&&5&13&113&225\\
+4&6&84&--&&6&9&531&--\\
+4&7&63&155&&6&10&402&1001\\
+4&8&54&115&&&&&\\
+4&9&53&105&&&&&\\\bottomrule
+\end{tabular}\end{center}
+A dash marks an infeasible job. The first row at each height is the least reach room, $h-1+d(h+1)$, and the first clean entry is at the least clean stock $h+d(h)$. At minimum clean stock the construction of Section~\ref{sec:cleantree} takes 199, 599 and 2397 ticks at heights four to six, against 155, 429 and 1001.
+
+\begin{theorem}[Floors]\label{thm:floors}
+On the complete binary tree of height $h$, with $N=2^{h+1}-1$ nodes, $R(h,S)\ge 2N-S$ and $C(h,S)\ge 4N-1-2S$. The same floors hold on any finite tree in which a node can be toggled only while its children are held, with $N$ its number of nodes.
+\end{theorem}
+\begin{proof}
+Every node is placed before the root first is, and then at most $S$ are held, so at least $N-S$ lifts precede it. For the clean bound cut at the last placement of the root. Before it every other node has been placed and at most $S-1$ are held: at least $2N-1-S$ ticks. Reverse the remainder and delete the root. It is a play on the two subtrees in $S-1$ slots from empty to a board holding both children, so it takes at least as many. Add one for the root.
+\end{proof}
+Both bounds, and attaining plays at $(h,S)=(1,3)$, $(2,4)$ and $(2,5)$, are checked in Coq in the file \texttt{ch22\_tree\_floors.v}.
+
+A reach meets $2N-S$ exactly when some play places each node once with peak at most $S$: equality forces $N$ placements and a full final board, and conversely the latest lifts of a place-once play can be skipped without raising its peak. So $R(h,S)=2N-S$ exactly for $T(h)\le S\le N$, where $T(h)$ is the least such peak. Equality in the clean bound forces both halves around the last root placement to place each node once, so $C(h,S)=4N-1-2S$ exactly for $1+P(h-1)\le S\le N$, where $P(k)$ is the least peak of a place-once play on two height-$k$ trees that ends holding both roots.
+
+\begin{theorem}[Where the floors take over]\label{thm:thresholds}
+\[
+\begin{array}{c|ccccccccc}
+h&1&2&3&4&5&6&7&8&9\\\hline
+T(h)&3&4&6&8&13&18&26&36&52\\
+1+P(h-1)&3&5&7&9&13&19&27&37&53
+\end{array}
+\]
+\end{theorem}
+\begin{proof}[Outline]
+In a place-once play the subtree of $v$ is complete before $v$ is placed and only loses pennies afterwards. Every lifted node has a nearest ancestor that is never lifted; moving each such lift to just after that ancestor's placement, from the top down, keeps the play legal and lowers no count. The held counts of $v$'s subtree are then an interleaving of its children's count sequences followed by one step for $v$. Order sequences by a monotone matching that puts one below the other everywhere. Cut each sequence into hills and valleys. For two sequences, Liu's merge \cite{liu}, taking segments in order of decreasing drop, lies below every interleaving: moving straight from a hill to its valley only lowers the profile, and an exchange of adjacent segments from different sequences that puts the larger drop first never raises it. Liu's setting fixes which nodes are retained. Here that choice is handled by keeping every undominated sequence in a recursion over heights, and each kept sequence is realized by a play. The recursion gives the table.
+\end{proof}
+Through height five the table agrees with the exhaustive search, and through height six with an independent recomputation. The reach rooms through height six are also Coq-checked (T27 of \cite{thiele}). Plays meeting the floors at height seven in 26 and 27 slots take 484 and 965 ticks. The full proof is in the repository notes cited in \cite{thiele}; it has not been machine-checked.
+
+At the least reach room $S$ there is also a split. With $R(k,a,c)$ the least ticks to hold the height-$k$ root among at most $c$ pennies in $a$ slots,
+\[
+ R(h,S)=C(h-1,S)+R(h-1,S-1,S-2)+1:
+\]
+clean the left child alone, reach the right child leaving a slot spare, place the root. The search confirms it for $2\le h\le6$ (at height six, $339+191+1=531$). An exchange of one-subtree blocks, using the searched values at heights two and six, extends it to $2\le h\le133$. In particular $R(7,10)=1001+532+1=1534$. A related bound on clean plays gives $C(7,11)=C(6,11)+2006$, with $C(6,11)\le787$ not computed exactly. These arguments are likewise in the repository notes and not machine-checked. With more room the split fails: $R(3,6)=24$ against 26. The exact clock for tall trees remains open.
 
 \section{An input table with an intrinsic merge price}
 At position $i$ a deterministic program on $W\ge1$ states has two total maps. Its per-position price is $\log_2 k_i$, where $k_i$ is the largest preimage size under either map. Say it computes OR if the all-zero input has a finish different from that of every input containing a one. Let $A_i$ be the set of finishes after $i$ bits containing a one. The all-zero prefix finish $z_i$ lies outside $A_i$, since appending zeros preserves the correct distinction. Applying the 1-map to $A_{i-1}\cup\{z_{i-1}\}$ gives at least $(|A_{i-1}|+1)/k_i$ distinct members of $A_i$. The integer inequality $1-1/k\le\tfrac12\log_2k$ holds at 1 and 2 with equality, at 3 since $16<27$, and for $k\ge4$ since its right-hand side is at least one. Therefore
@@ -128,6 +175,8 @@ python scripts/check_ch22_stem.py --marks 1
 python scripts/check_ch22_stem.py --marks 2
 python scripts/check_ch22_stem.py --residue
 \end{verbatim}
+
+The exact tree clocks of Section~\ref{sec:exacttree} come from \texttt{research/uncomputation/tree\_clock.cpp}; for example \texttt{./tree\_clock 5 8} prints the height-five values in eight slots.
 
 The general repeated-scan reduction, the fibre count for the product update, its real-logarithm cost bound and the six permutation updates are checked in \texttt{ch22\_or\_stream.v}. In the repository, \texttt{python scripts/check\_ch22\_layers.py five} compiles the checker extracted from Coq and checks the five-register layers. Replacing \texttt{five} by \texttt{tree} checks the tree distance and pace certificates. The T14, T18, T21, T22, T26, T29--T31 and T33 ledger entries identify the corresponding structural proofs, certificate generators, checkers and prior results. The time comparison between XOR and singleton registers does not provide an arbitrarily programmable RAM lower bound; the repeated-scan theorem still assumes a fixed scan order and prices the full transition tables.
 
@@ -544,6 +593,7 @@ Several large language model assistants, among them ChatGPT (OpenAI) and Claude 
 \bibitem{yokorate} T. Yokoyama, The exact growth rate of space-optimal reversible pebbling on chains (2026), \href{https://arxiv.org/abs/2609.15062}{2609.15062}.
 \bibitem{ts} M. C. Thumann and D. Soloveichik, Energy-optimal scheduling for clocked reversible computing (2026), \href{https://arxiv.org/abs/2610.24435}{2610.24435}.
 \bibitem{bc} M. Ben-Or and R. Cleve, Computing algebraic formulas using a constant number of registers, \emph{SIAM J. Comput.} 21 (1992), 54--58.
+\bibitem{liu} J. W. H. Liu, An application of generalized tree pebbling to sparse matrix factorization, \emph{SIAM J. Algebraic Discrete Methods} 8 (1987), 375--395.
 \bibitem{cm} J. Cook and I. Mertz, Tree evaluation is in space $O(\log n\cdot\log\log n)$, STOC (2024), 1268--1278.
 \end{thebibliography}
 \end{document}
