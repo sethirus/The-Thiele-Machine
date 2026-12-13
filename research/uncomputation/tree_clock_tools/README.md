@@ -13,3 +13,10 @@ These support the sections of [tree-clock.md](../tree-clock.md) on clean at leas
 * `python3 proofs/normcheck.py H S N` runs the swap procedure of the one-switch proof on N random optimal reach plays and checks that every step is legal and keeps the length.
 * `python3 proofs/cleancheck.py H S N` does the same for the two-switch normalization of optimal clean plays.
 * `dag` builds the exact graph of optimal plays and prints the fewest switches and where the frozen penny sits; `single` and `tc_start` check reaches from a single starting penny; `mprime` computes both sides of the inequality (M′). Build `mprime` with `-I.` so it finds `mid_core.h`.
+
+The direct proofs and the reduction to (N2) and (GD) use four more checks, built from `proofs/` with `g++ -O3 -march=native -o NAME NAME.cpp`:
+
+* `lonepenny K` prints the least reach room of height K and the least room in which the root is reachable from a lone penny at each depth (fact (\*)); `lonepenny K S` only checks that no lone penny reaches the root in S slots. `lonepenny 5` takes seconds and `lonepenny 6 8` about a minute.
+* `n2check K a` checks (N2) at height K with a = ρ(K) + 1: `n2check 2 5`, `n2check 3 6`, `n2check 4 7`, `n2check 5 9` (the last takes about a minute).
+* `exceptional H S` gives the least exceptional clean play (the subtree that starts first fills all S slots and empties first after the root is placed): `exceptional 3 6`, `exceptional 4 7`, `exceptional 5 8` print 61, 161 and 467.
+* `exbound K rho` evaluates the lower bound of step 6 for those plays at height K + 1: `exbound 2 4`, `exbound 3 5`, `exbound 4 6` print 55, 161 and 465.
