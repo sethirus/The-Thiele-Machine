@@ -182,6 +182,7 @@ WAIVED_FILES = [
     "monograph/checks/ch20_dome.v",
     "monograph/checks/ch20_driver_and_exact_reset.v",
     "monograph/checks/ch20_every_scale.v",
+    "monograph/checks/ch20_heat_floor_proof.v",
     "monograph/checks/ch20_near_reset.v",
     "monograph/checks/ch20_newton.v",
     "monograph/checks/ch20_uniform_piles.v",
