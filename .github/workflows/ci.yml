@@ -369,7 +369,7 @@ jobs:
           echo "::add-matcher::.github/ci-errors.json"
           # The five-register replay runs the Coq kernel for about 40 minutes,
           # so it has its own job below; it is deselected here, not skipped.
-          python -m pytest tests/ -q --tb=short --strict-backends \
+          python -m pytest tests/ -q --tb=short --strict-backends --require-passes --separate-five \
             --deselect "tests/test_chapter22_closing.py::test_distance_certificate_is_accepted[five]"
 
       - name: Check the completion register and replay registered evidence
@@ -413,7 +413,7 @@ jobs:
           pip install --quiet -e . --no-deps
 
       - name: Replay every five-register layer in the Coq kernel
-        run: python -m pytest "tests/test_chapter22_closing.py::test_distance_certificate_is_accepted[five]" -q --tb=short --strict-backends
+        run: python -m pytest "tests/test_chapter22_closing.py::test_distance_certificate_is_accepted[five]" -q --tb=short --strict-backends --require-passes
 
   # Build all four publications from source before exposing the downloadable copies.
   book-build:

@@ -2,6 +2,7 @@
 
 from dataclasses import replace
 import os
+import re
 import subprocess
 
 import pytest
@@ -19,10 +20,11 @@ def test_inventory_covers_every_printed_row():
         if r".\enspace " in line and line.endswith(r"\\") and " & " in line
     }
     assert {key for key in items if key.startswith("L-")} == ledger
+    assert {gate.LEVER_STATEMENT, "X:sealed_dephasing:theorem", "X:room_time_erasure:spec:prices"} <= items.keys()
     assert {"L-T35", "L-91b", "L-117k", "RETURN-44", "RETURN-69"} <= items.keys()
 
 
-@pytest.mark.parametrize("key", ["L-T35", "TREE-CLEAN"])
+@pytest.mark.parametrize("key", ["L-T35", "TREE-CLEAN", "X:sealed_dephasing:theorem"])
 def test_deleting_a_requirement_invalidates_inventory(key):
     items = gate.inventory(gate.ROOT)
     del items[key]
@@ -77,7 +79,7 @@ def test_one_square_requires_an_extra_copy_tick():
 
 def test_mixed_rows_cannot_bypass_math_review_or_lose_a_clause():
     items = gate.inventory(gate.ROOT)
-    for key in ("L-73b", "L-110e", "L-T2"):
+    for key in ("L-9b", "L-48c", "L-73b", "L-110e", "L-T2"):
         assert items[key].track == "Proof"
     row = items["L-73b"]
     items["L-73b"] = replace(row, scope=row.scope.replace("shown", "checked"))
@@ -98,14 +100,100 @@ def test_repinning_cannot_erase_previous_obligations():
         return subprocess.check_output(["git", *args], cwd=gate.ROOT, text=True)
 
     current = gate.inventory(gate.ROOT)
-    revisions = git("rev-list", "--first-parent", "HEAD", "--", gate.INDEX, gate.MAP)
+    revisions = git("rev-list", "--first-parent", "HEAD", "--", gate.INDEX, gate.MAP, "scripts/check_closure.py")
+    examined = set()
     for rev in revisions.splitlines():
         index = git("show", f"{rev}:{gate.INDEX}")
         if "<!-- obligations:start -->" not in index:
             break  # Editions before the register.
         table = index.split("<!-- obligations:start -->")[1].split("<!-- obligations:end -->")[0]
-        prior = {line.split("|")[1].strip() for line in table.splitlines()[3:] if line.startswith("| ")}
-        prior.update("L-" + line.split("|")[1].strip()
-                     for line in git("show", f"{rev}:{gate.MAP}").splitlines()
-                     if line.startswith("| ") and not line.startswith("| #"))
+        prior = set()
+        for row in table.splitlines()[3:]:
+            if not row.startswith("| "):
+                continue
+            key, track, _, scope = (cell.strip() for cell in row.strip("|").split("|"))
+            prior.add(key)
+            assert current[key].scope == scope, f"Preserve {rev} {key}. Add a clarification separately."
+            assert current[key].track == track
+        for row in git("show", f"{rev}:{gate.MAP}").splitlines():
+            if not row.startswith("| ") or row.startswith("| #"):
+                continue
+            cells = row.split("|")
+            key = "L-" + cells[1].strip()
+            prior.add(key)
+            if re.search(r"\b(shown|proved here)\b", cells[4], re.I):
+                assert current[key].track == "Proof", f"Math demoted since {rev}: {key}"
+        # Most statement files stay unchanged across editions. Read each blob once.
+        sources = git("ls-tree", "-r", rev, "monograph", "research/papers")
+        for entry in sources.splitlines():
+            meta, path = entry.split("\t", 1)
+            if not path.endswith(".tex") or path.rsplit("/", 1)[0] not in ("monograph", "research/papers"):
+                continue
+            blob = meta.split()[-1]
+            if (path, blob) not in examined:
+                prior.update(gate.statements(path, git("cat-file", "blob", blob)))
+                examined.add((path, blob))
         assert prior <= current.keys(), f"Obligations lost from {rev}: {prior - current.keys()}"
+
+
+def test_construction_samples_cannot_replace_the_general_bound():
+    items = gate.inventory(gate.ROOT)
+    with pytest.raises(ValueError, match="prerequisite"):
+        gate.validate(gate.ROOT, items, {"L-93a": gate.REVIEWS["L-93a"]})
+    proof = gate.REVIEWS["LEVERS"]
+    missing = replace(proof, files={p: h for p, h in proof.files.items() if p != gate.LEVERS})
+    with pytest.raises(ValueError, match="missing formal"):
+        gate.validate(gate.ROOT, items, {"LEVERS": missing})
+
+
+@pytest.mark.parametrize("case", ["skip", "xfail", "xpass", "collection", "deselect", "collect-only", "pass"])
+def test_required_replay_has_no_escape(tmp_path, case):
+    import sys
+
+    (tmp_path / "conftest.py").write_bytes((gate.ROOT / "tests/conftest.py").read_bytes())
+    sources = {
+        "skip": "def test_two(): pytest.skip('missing')",
+        "xfail": "@pytest.mark.xfail\ndef test_two(): assert False",
+        "xpass": "@pytest.mark.xfail\ndef test_two(): pass",
+        "collection": "pytest.skip('missing', allow_module_level=True)",
+        "deselect": "def test_two(): pass",
+        "collect-only": "def test_two(): pass",
+        "pass": "def test_two(): pass",
+    }
+    (tmp_path / "test_one.py").write_text("def test_one(): pass\n")
+    (tmp_path / "test_two.py").write_text("import pytest\n" + sources[case] + "\n")
+    args = ["--deselect", "test_two.py::test_two"] if case == "deselect" else []
+    if case == "collect-only":
+        args.append("--collect-only")
+    result = subprocess.run(
+        [sys.executable, "-m", "pytest", "-q", "--require-passes", *args],
+        cwd=tmp_path, text=True, capture_output=True,
+        env={**os.environ, "CI": "true", "PYTEST_DISABLE_PLUGIN_AUTOLOAD": "1",
+             "PYTEST_ADDOPTS": ""},
+    )
+    report = result.stdout + result.stderr
+    if case == "pass":
+        assert result.returncode == 0 and "2 passed" in report, report
+    elif case == "collect-only":
+        assert result.returncode != 0 and "Required tests must execute" in report, report
+    else:
+        assert result.returncode != 0, report
+        assert "must pass unconditionally" in report or "Required test deselected" in report, report
+
+
+def test_evidence_must_still_match_after_replay(tmp_path):
+    import shutil
+
+    review = gate.REVIEWS["REPLAY"]
+    for name in {gate.INDEX, gate.MAP, *review.files,
+                 *(item.source for item in gate.inventory(gate.ROOT).values())}:
+        target = tmp_path / name
+        target.parent.mkdir(parents=True, exist_ok=True)
+        shutil.copyfile(gate.ROOT / name, target)
+
+    def changed_during_check(root):
+        (root / gate.SETTLE).write_text("# changed while running")
+        return "REPLAY"
+
+    with pytest.raises(ValueError, match="evidence changed"):
+        gate.check(tmp_path, {"REPLAY": replace(review, replay=changed_during_check)}, "replay")

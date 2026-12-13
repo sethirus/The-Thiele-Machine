@@ -3451,10 +3451,36 @@ four-place box.
 
 \argued{sec:keeping}
 
-\begin{remark}\label{spec:levers-general} \kind{found by search, not proved}
-A moved idle lever can cost more than Lemma~\ref{spec:levers-idle}'s $2T+3$ when the levers commute: with $G(G(a))=a\ne G(a)$ and
-$F(b)=b$, exhaustive search finds that commuting boxes need $3T+2$ states for $T=2,\dots,10$.
-\end{remark}
+\begin{theorem}[A hidden exchange]\label{spec:levers-general} \kind{shown}
+Let $T\ge1$. Suppose the two levers commute and keep states apart through $T$ pulls.
+If $G^2a=a\ne Ga$ and $Fb=b$, then $|S|\ge |R_T|\ge3T+2$. A box of this size exists for every such $T$.
+\end{theorem}
+
+\begin{proof}
+Write $X_i=F^ia$, $Y_i=F^iGa$ and $D_j=G^jb$. Count $X_i,Y_i$ for $0\le i<T$ and $D_j$ for $0\le j\le T$.
+These places lie in $R_T$ since the trip to $Y_i$ takes $i+1$ pulls.
+Even including $X_T$, all the $X$ and $Y$ places listed are distinct. Cancel matching final $F$ pulls as in Lemma~\ref{spec:levers-idle}.
+Every predecessor used is in $R_{T-1}$. Unequal indices would leave a 1 equal to a 0, and equal indices on different rows would give $a=Ga$.
+The $D$ places are distinct by the same argument with $G$ and the readings 2 and 0.
+
+Commutation gives $GX_i=Y_i$, $GY_i=X_i$ and $FD_j=D_j$. For $i<T$, $F$ moves $X_i$, so it also moves $Y_i$.
+Indeed, applying $G$ to $FY_i=Y_i$ would give $FX_i=X_i$. Thus the first $2T$ places are disjoint from the $T+1$ fixed places.
+If $X_T$ is outside the $D$ row it supplies the remaining place.
+
+Otherwise $FX_T=X_T$ and hence $FY_T=Y_T$. Now $z$ must be extra.
+It differs from the three row starts by its reading. If $z=X_i$ or $z=Y_i$ with $0<i<T$, the corresponding end at index $T$
+and its distinct predecessor are both in $R_{T-1}$ by walking from $z$. Both map to that end under $F$, a contradiction.
+If $z=D_j$ with $0<j\le T$, reach the earlier $D$ places from $b$ and the rest from $z$.
+This puts $X_T$ in $R_{T-1}$ alongside $X_{T-1}$, again impossible.
+
+For equality take the $3T+1$ counted places and a separate $z$. Identify both uncounted ends $X_T,Y_T$ with $D_T$.
+Let $F$ advance along $X,Y$ and fix $D$. Let $G$ exchange $X_i,Y_i$ at each $i<T$ and advance along $D$ up to its fixed end.
+Both fix $z$. Only $X_0,Y_0$ read 1, only $D_0$ reads 2, and all others read 0. This gives both reading rules.
+The levers commute on the two rows, including their last step since $G$ fixes the join, and on the remaining places since $F$ fixes them.
+Reaching $Y_{T-1}$ needs a switch and $T-1$ advances. Reaching $D_T$ takes at least $T$ pulls by either route.
+Thus $R_{T-1}$ contains only one of the three predecessors of $D_T$ under $F$, and only one of the two under $G$.
+No other place has two predecessors under either lever.
+\end{proof}
 
 \begin{proposition}[Two levers, forever]\label{spec:levers-forever} \kind{shown}
 Let $T\ge1$ and let $F$ and $G$ in a two-lever box be one-to-one on all of $S$.

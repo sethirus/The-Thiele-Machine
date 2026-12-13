@@ -27,6 +27,10 @@ def pytest_configure(config):
     """Enable pytest-xdist parallel execution when available and not running
     under VS Code's test adapter. VS Code manages its own parallelism by
     spawning separate processes per test; injecting xdist there adds overhead."""
+    if config.getoption("--require-passes"):
+        if config.option.collectonly or config.option.setuponly or config.option.setupplan:
+            raise pytest.UsageError("Required tests must execute")
+        config.pluginmanager.register(_RequirePasses(config))
     if not importlib.util.find_spec("xdist"):
         return
     if config.getoption("numprocesses", default=None) is not None:
@@ -41,6 +45,10 @@ if str(ROOT) not in sys.path:
 
 
 def pytest_addoption(parser):
+    parser.addoption("--require-passes", action="store_true",
+                     help="Fail on skipped, xfailed or deselected tests, including at collection.")
+    parser.addoption("--separate-five", action="store_true",
+                     help="The required five-register CI job runs that exact test separately.")
     parser.addini("per_test_timeout", "Per-test timeout in seconds", default="60")
     parser.addoption(
         "--per-test-timeout",
@@ -55,6 +63,38 @@ def pytest_addoption(parser):
         default=False,
         help="Fail (instead of skip) coq-marked tests when coqc is missing.",
     )
+
+
+class _RequirePasses:
+    """Enforce on each worker, even when the terminal report is disabled."""
+
+    def __init__(self, config):
+        self.separate_five = config.getoption("--separate-five")
+
+    def pytest_deselected(self, items):
+        five = "tests/test_chapter22_closing.py::test_distance_certificate_is_accepted[five]"
+        for item in items:
+            if not self.separate_five or item.nodeid != five:
+                raise pytest.UsageError(f"Required test deselected: {item.nodeid}")
+
+    @staticmethod
+    def require(report):
+        if report.skipped or hasattr(report, "wasxfail"):
+            # pytest ignores failures carrying this attribute in its exit code.
+            if hasattr(report, "wasxfail"):
+                del report.wasxfail
+            report.outcome = "failed"
+            report.longrepr = f"{report.nodeid} must pass unconditionally. {report.longrepr}"
+
+    @pytest.hookimpl(hookwrapper=True, tryfirst=True)
+    def pytest_runtest_makereport(self):
+        result = yield
+        self.require(result.get_result())
+
+    @pytest.hookimpl(hookwrapper=True, tryfirst=True)
+    def pytest_make_collect_report(self):
+        result = yield
+        self.require(result.get_result())
 
 
 def _alarm_handler(signum, frame):

@@ -9,6 +9,7 @@ from pathlib import Path
 import re
 import subprocess
 import sys
+import tempfile
 from typing import Callable
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -24,6 +25,34 @@ class Obligation:
     track: str
     source: str
     scope: str
+
+
+# Read statement environments independently of the printed ledger. In particular,
+# an uncatalogued theorem must remain visible even if nobody gives it a ledger ID.
+STATEMENT = re.compile(
+    r"\\begin\{(theorem|lemma|proposition|corollary|conjecture|claim)\}(.*?)\\end\{\1\}", re.S
+)
+
+
+def statements(path: str, text: str) -> dict[str, Obligation]:
+    blocks = {}
+    for match in STATEMENT.finditer(text):
+        kind, body = match.groups()
+        label = re.search(r"\\label\{([^}]+)\}", body)
+        title = re.match(r"\s*\[([^\]]+)\]", body)
+        if label:
+            name = label[1]
+        elif title:
+            name = re.sub("[^a-z0-9]+", "-", title[1].lower()).strip("-")
+        else:
+            name = kind
+        key = f"X:{Path(path).stem}:{name}"
+        if key in blocks:
+            raise ValueError(f"Duplicate statement ID {key}. Give each statement its own label")
+        if not body.strip():
+            raise ValueError(f"Empty statement {key}")
+        blocks[key] = Obligation("Proof", path, match[0])
+    return blocks
 
 
 def inventory(root: Path) -> dict[str, Obligation]:
@@ -60,8 +89,15 @@ def inventory(root: Path) -> dict[str, Obligation]:
         key = "L-" + cells[0]
         if key in items or not cells[2] or not cells[3]:
             raise ValueError(f"Duplicate or empty ledger entry: {key}")
-        track = "Proof" if re.search(r"\bshown\b", cells[3], re.I) else "Evidence"
+        track = "Proof" if re.search(r"\b(shown|proved here)\b", cells[3], re.I) else "Evidence"
         items[key] = Obligation(track, MAP, line)
+    for folder in ("monograph", "research/papers"):
+        for source in sorted((root / folder).glob("*.tex")):
+            path = source.relative_to(root).as_posix()
+            blocks = statements(path, source.read_text(encoding="utf-8"))
+            if items.keys() & blocks.keys():
+                raise ValueError(f"Statement ID collision in {path}")
+            items.update(blocks)
     return items
 
 
@@ -80,7 +116,7 @@ def inventory_digest(items: dict[str, Obligation]) -> str:
 
 
 # Review inventory additions explicitly. Never rebaseline to remove an obligation.
-INVENTORY_DIGEST = "c43f17038acdef6706e9ab81590e64e61d2b1c75c95bd50648bedf17a270e171"
+INVENTORY_DIGEST = "f1c2cbffdbe00815d33ae113fe63dc878757160da82d93ec007f0dd943935a77"
 
 
 @dataclass(frozen=True)
@@ -88,6 +124,7 @@ class Review:
     scope_digest: str
     files: dict[str, str]
     replay: Callable[[Path], str]
+    requires: tuple[str, ...] = ()
 
 
 def replay_settlement(root: Path) -> str:
@@ -96,6 +133,82 @@ def replay_settlement(root: Path) -> str:
         raise ValueError("Expected all 24 closed settlement results")
     print(result.stdout.splitlines()[-1])
     return "REPLAY"
+
+
+LEVERS = "monograph/checks/ch21_levers_general.v"
+
+
+def replay_levers(root: Path) -> str:
+    with tempfile.TemporaryDirectory(prefix="lever-proof-") as tmp:
+        source = Path(tmp) / Path(LEVERS).name
+        source.write_bytes((root / LEVERS).read_bytes())
+        result = subprocess.run(["coqc", source.name], cwd=tmp, check=True,
+                                stdout=subprocess.PIPE, text=True)
+        lines = result.stdout.splitlines()
+        closed = "Closed under the global context"
+        if ("Axioms:" in result.stdout or lines.count(closed) != 9
+                or lines[-2:] != [closed, closed]
+                or not {"SwapBox.swap_box", "swap_horizon"} <= set(lines)):
+            raise ValueError("Expected both lever bounds and nine closed assumption reports")
+        subprocess.run(["coqchk", "-silent", source.stem], cwd=tmp, check=True)
+    return "LEVERS"
+
+
+def replay_lever_claim(root: Path) -> str:
+    # The general proof must already have passed in this same invocation.
+    subprocess.run([sys.executable, "-m", "pytest", "-q", "--strict-backends", "--require-passes",
+                    "tests/test_book_ledger.py", "tests/test_lever_swap.py"],
+                   cwd=root, check=True)
+    return "L-93a"
+
+
+LEVER_STATEMENT = "X:thiele_machine_math_spec:spec:levers-general"
+
+
+def replay_lever_statement(root: Path) -> str:
+    # Apply the lower bound to the proposed closed table itself. A mismatch
+    # between the two models (or a missing premise) must fail type checking.
+    witness = r"""
+From Coq Require Import List Arith.
+Require Import ch21_levers_general.
+Import SwapBox.
+Theorem attains_bound : forall T, 1 <= T ->
+  length (places T) = 3*T+2 /\
+  forall cover : list label,
+    (forall p, reach label (left T) (right T) Z a b T p -> In p cover) ->
+    length (places T) <= length cover.
+Proof.
+  intros T H.
+  destruct (swap_box T H) as
+    [_ [size [_ [_ [_ [rz [ra [rb [gg [ne [fb [_ [comm [rf [rg inj]]]]]]]]]]]]]]].
+  split; [exact size|]. rewrite size.
+  apply (swap_horizon label (left T) (right T) digit rf rg Z a b rz ra rb T H);
+    auto.
+  - intros i j p q I J P Q. exact (proj1 (inj i j p q I J P Q)).
+  - intros i j p q I J P Q. exact (proj2 (inj i j p q I J P Q)).
+Qed.
+Print Assumptions attains_bound.
+"""
+    with tempfile.TemporaryDirectory(prefix="lever-fit-") as tmp:
+        source = Path(tmp) / Path(LEVERS).name
+        source.write_bytes((root / LEVERS).read_bytes())
+        (Path(tmp) / "Fit.v").write_text(witness)
+        subprocess.run(["coqc", source.name], cwd=tmp, check=True, stdout=subprocess.PIPE, text=True)
+        output = subprocess.run(["coqc", "Fit.v"], cwd=tmp, check=True,
+                                stdout=subprocess.PIPE, text=True).stdout
+        if output.strip() != "Closed under the global context":
+            raise ValueError("Lever bound and box failed to match without assumptions")
+    return LEVER_STATEMENT
+
+
+# The same two written proofs and the same pair of checked bounds underlie
+# both the research question and its printed claim.
+LEVER_EVIDENCE = {
+    BOOK: "86e7b2c52b825bb8c57d2d519a459d9b8c48a10f901adc83be7659298d2b81bc",
+    SPEC: "a2e10ca16be6b817d54469f79743979e6b4f66c14fe9c309eaaf7f6710f23aeb",
+    MAP: "fce0ffb420ec43285aa9cc5703068d838779231fd7641cc9b8323bdbddbf2450",
+    LEVERS: "bcf2933d1be73f16759a1c7c6f24aa19587a28bc988abdd20dbb7e4d6a975577",
+}
 
 
 # Register a dedicated verifier with the reviewed content, never a status bit.
@@ -109,13 +222,38 @@ REVIEWS = {
         },
         replay_settlement,
     ),
+    "LEVERS": Review(
+        "92bb25ba2375e088a639cfe1c751042c9c5ca9637fb50d824215023241d00afa",
+        LEVER_EVIDENCE,
+        replay_levers,
+    ),
+    LEVER_STATEMENT: Review(
+        "cf0a6c1f9d6d5e41fff861fa5587f300a53aaac84deca65adca3504c533d479b",
+        LEVER_EVIDENCE,
+        replay_lever_statement,
+        requires=("LEVERS",),
+    ),
+    "L-93a": Review(
+        "5fb1ed0add7f6589993977a9608e2b7229b9ef29c8aea462f088c4fe549d4705",
+        {
+            **LEVER_EVIDENCE,
+            "tests/conftest.py": "f6ee292b3b13e5e3edc328a163430e0fc7d6e06bde711b256fb247ae80a55522",
+            "tests/test_lever_swap.py": "da1d3df2d2099fa59766bed7a9071e4e90d608698b8e00e4478838c6354b97bb",
+            "tests/test_book_ledger.py": "491d1d6dc8f10901976ea32e8388111cd4caf35bc604fe46048d2e194b8bf79c",
+        },
+        replay_lever_claim,
+        requires=("LEVERS", LEVER_STATEMENT),
+    ),
 }
 
 
 def validate(root: Path, items: dict[str, Obligation], reviews: dict[str, Review]) -> None:
     if not items or inventory_digest(items) != INVENTORY_DIGEST:
         raise ValueError("Inventory changed. Inspect the register and ledger diff for lost or narrowed work")
+    validated = set()
     for key, review in reviews.items():
+        if not validated.issuperset(review.requires):
+            raise ValueError(f"{key}: prerequisite missing or out of order")
         if key not in items or review.scope_digest != digest(items[key].scope):
             raise ValueError(f"{key}: scope changed or missing")
         target = items[key]
@@ -132,6 +270,7 @@ def validate(root: Path, items: dict[str, Obligation], reviews: dict[str, Review
                 raise ValueError(f"{key}: invalid evidence {name}")
             if sha256(path.read_bytes()).hexdigest() != expected:
                 raise ValueError(f"{key}: evidence changed, review {name} again")
+        validated.add(key)
 
 
 def check(root: Path, reviews: dict[str, Review], mode: str) -> int:
@@ -153,6 +292,8 @@ def check(root: Path, reviews: dict[str, Review], mode: str) -> int:
         print(f"Replaying {key}", flush=True)
         if review.replay(root) != key:
             raise ValueError(f"{key}: verifier did not confirm this obligation")
+    # A long verification can overlap an edit. Never certify stale inputs.
+    validate(root, inventory(root), reviews)
     if pending:
         print("OPEN. Remaining obligations block completion.")
     else:
@@ -163,8 +304,19 @@ def check(root: Path, reviews: dict[str, Review], mode: str) -> int:
 def main() -> int:
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--mode", choices=("status", "replay", "require"), default="require")
+    parser.add_argument("--show", metavar="ID", help="Inspect one obligation without issuing a verdict")
     args = parser.parse_args()
     try:
+        if args.show:
+            items = inventory(ROOT)
+            validate(ROOT, items, REVIEWS)
+            if args.show not in items:
+                raise ValueError(f"Unknown obligation {args.show}")
+            item = items[args.show]
+            print(args.show, item.track, item.source, sep="  ")
+            print(item.scope)
+            print("Registered for replay" if args.show in REVIEWS else "Awaiting review")
+            return 0
         return check(ROOT, REVIEWS, args.mode)
     except (OSError, ValueError, subprocess.CalledProcessError) as error:
         if isinstance(error, subprocess.CalledProcessError) and error.stdout:

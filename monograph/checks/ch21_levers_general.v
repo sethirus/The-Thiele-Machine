@@ -9,6 +9,8 @@
    fewer than T pulls.
 
    Results, for every T >= 1:
+   With a two-cycle above 1 and F fixing b, swap_horizon gives the 3T + 2 lower bound.
+   SwapBox.swap_box gives the matching closed finite table, including the reach promise.
    1. idle_lever_moves_a / idle_lever_moves_b. If the second lever moves the start above 1 (G a <> a),
       or the first lever moves the start above 2 (F b <> b), then T pulls reach at least 2T + 3
       different states. No commuting is used.
@@ -445,6 +447,160 @@ Section Levers.
       intros all Hall Hin. destruct commuting_levers_reach_2T_plus_2 as [l [ND [LEN _]]].
       pose proof (NoDup_incl_length ND (fun x _ => Hin x)). lia.
     Qed.
+    (* G swaps the two starts over 1. F fixes the start over 2. *)
+    Section Swap.
+      Hypothesis exchange : G (G a) = a.
+      Hypothesis different : G a <> a.
+      Hypothesis holds : F b = b.
+      Hypothesis commute_all : forall x, F (G x) = G (F x).
+
+      Lemma swap_go : forall i x, G (itF i x) = itF i (G x).
+      Proof.
+        induction i; intro x; simpl; [reflexivity|].
+        rewrite <- commute_all, IHi. reflexivity.
+      Qed.
+
+      Lemma swap_d : forall j, F (itG j b) = itG j b.
+      Proof.
+        induction j; simpl; [exact holds|]. rewrite commute_all, IHj. reflexivity.
+      Qed.
+
+      Lemma swap_moves : forall i x, x = a \/ x = G a -> i < T -> F (itF i x) <> itF i x.
+      Proof.
+        intros i x [-> | ->] H E.
+        - apply (stepF_moves i H). exact E.
+        - apply (stepF_moves i H). apply (f_equal G) in E.
+          rewrite <- commute_all, swap_go, exchange in E. exact E.
+      Qed.
+
+      Definition swap_line (x : St) (n : nat) := map (fun i => itF i x) (seq 0 n).
+      Definition swap_pair := swap_line a T ++ swap_line (G a) T.
+      Definition swap_tail := map (fun i => itG i b) (seq 0 (S T)).
+
+      Lemma swap_sep : forall i j x y t u, reach t x -> reach u y ->
+        t+i <= T -> u+j <= T -> rd x = 1 -> rd y = 1 ->
+        itF i x = itF j y -> i = j /\ x = y.
+      Proof.
+        intros i j x y t u R Q L U A B E.
+        destruct (le_dec i j).
+        - apply (sep_le St F rd 1 one_ne F_read reach r_F T F_promise i j x y t u) in E; auto.
+        - symmetry in E. apply (sep_le St F rd 1 one_ne F_read reach r_F T F_promise j i y x u t) in E; auto; try lia.
+      Qed.
+
+      Lemma swap_shape : forall p, In p swap_pair ->
+        exists i x, i < T /\ (x = a \/ x = G a) /\ p = itF i x.
+      Proof.
+        intros p H. apply in_app_or in H. destruct H as [H|H];
+          apply in_map_iff in H as [i [E I]]; apply in_seq in I.
+        - exists i, a. split; [lia|auto].
+        - exists i, (G a). split; [lia|auto].
+      Qed.
+
+      Lemma swap_tail_shape : forall p, In p swap_tail -> exists i, i <= T /\ p = itG i b.
+      Proof.
+        intros p H. apply in_map_iff in H as [i [E I]]. apply in_seq in I.
+        exists i. split; [lia|auto].
+      Qed.
+
+      Lemma swap_rows_distinct : NoDup (swap_pair ++ swap_tail).
+      Proof.
+        assert (R : reach 1 (G a)) by (apply r_G, r_a).
+        assert (A : rd (G a) = 1) by (rewrite G_read, ra; reflexivity).
+        apply nodup_app.
+        - unfold swap_pair. apply nodup_app.
+          + apply nodup_map_on; [apply seq_NoDup|]. intros i j I J E.
+            apply in_seq in I, J. apply (swap_sep i j a a 0 0) in E; auto using r_a; lia.
+          + apply nodup_map_on; [apply seq_NoDup|]. intros i j I J E.
+            apply in_seq in I, J. apply (swap_sep i j (G a) (G a) 1 1) in E; auto; lia.
+          + intros p P Q. apply in_map_iff in P as [i [E I]], Q as [j [D J]].
+            apply in_seq in I, J. subst p. apply (swap_sep j i (G a) a 1 0) in D; auto using r_a; try lia.
+            destruct D. contradiction.
+        - apply nodup_map_on; [apply seq_NoDup|]. intros i j I J E.
+          apply in_seq in I, J. destruct (le_dec i j).
+          + apply (sep_le St G rd 2 two_ne G_read reach r_G T G_promise i j b b 0 0) in E; auto using r_b; lia.
+          + symmetry in E. apply (sep_le St G rd 2 two_ne G_read reach r_G T G_promise j i b b 0 0) in E; auto using r_b; lia.
+        - intros p P Q. destruct (swap_shape p P) as [i [x [I [A' E]]]].
+          destruct (swap_tail_shape p Q) as [j [J D]].
+          apply (swap_moves i x A' I). rewrite <- E, D. apply swap_d.
+      Qed.
+      Lemma swap_late : forall x, (x = a \/ x = G a) ->
+          F (itF T x) = itF T x ->
+          forall i, i < T -> reach i (itF (T-1) x) ->
+          forall j, j < T -> ~ reach j (itF T x).
+      Proof.
+        intros x X Fix i I P j J Q.
+        assert (E : F (itF (T-1) x) = itF T x).
+        { change (itF (S (T-1)) x = itF T x). f_equal. lia. }
+        apply (swap_moves (T-1) x X ltac:(lia)).
+        rewrite E. symmetry. apply (F_promise i j _ _ I J P Q). congruence.
+      Qed.
+
+      Lemma swap_extra : In (itF T a) swap_tail \/ ~ In (itF T a) swap_tail ->
+        exists p, reach T p /\ ~ In p (swap_pair ++ swap_tail).
+      Proof.
+        assert (X : ~ In (itF T a) swap_pair).
+        { intro E. destruct (swap_shape _ E) as [i [x [I [Q D]]]].
+          destruct Q; subst x.
+          - apply (swap_sep T i a a 0 0) in D; auto using r_a; lia.
+          - assert (A : rd (G a) = 1) by (rewrite G_read, ra; reflexivity).
+            apply (swap_sep T i a (G a) 0 1) in D; auto using r_a, r_G; lia. }
+        intros [E|E].
+        2: { exists (itF T a). split.
+             - exact (ritF T 0 a r_a).
+             - rewrite in_app_iff. tauto. }
+        destruct (swap_tail_shape _ E) as [j [J D]].
+        assert (Fix : F (itF T a) = itF T a) by (rewrite D; apply swap_d).
+        exists z. split; [apply (rmono 0); [lia|apply r_z]|].
+        intro H. apply in_app_or in H. destruct H as [H|H].
+        - destruct (swap_shape _ H) as [i [x [I [Q P]]]].
+          assert (A : rd x = 1) by (destruct Q; subst x; [exact ra|rewrite G_read, ra; reflexivity]).
+          assert (L : 0 < i) by (destruct i; [simpl in P; congruence|lia]).
+          assert (V : F (itF T x) = itF T x).
+          { destruct Q; subst x; [exact Fix|]. rewrite <- swap_go, commute_all, Fix. reflexivity. }
+          assert (R : forall n, i <= n -> reach (n-i) (itF n x)).
+          { intros n N. pose proof (ritF (n-i) 0 z r_z) as K.
+            rewrite P, (itM_add St F) in K. replace (n-i+i) with n in K by lia. exact K. }
+          apply (swap_late x Q V (T-1-i) ltac:(lia) (R (T-1) ltac:(lia))
+                   (T-i) ltac:(lia) (R T ltac:(lia))).
+        - destruct (swap_tail_shape _ H) as [i [I P]].
+          assert (L : 0 < i) by (destruct i; [simpl in P; congruence|lia]).
+          pose proof (swap_late a (or_introl eq_refl) Fix (T-1) ltac:(lia)
+            (ritF (T-1) 0 a r_a)) as N.
+          rewrite D in N. destruct (lt_dec j T) as [K|K].
+          + exact (N j K (ritG j 0 b r_b)).
+          + pose proof (ritG (j-i) 0 z r_z) as R.
+            rewrite P, (itM_add St G) in R. replace (j-i+i) with j in R by lia.
+            exact (N (j-i) ltac:(lia) R).
+      Qed.
+
+      Lemma swap_list : In (itF T a) swap_tail \/ ~ In (itF T a) swap_tail ->
+        exists l, NoDup l /\ length l = 3 * T + 2 /\ forall p, In p l -> reach T p.
+      Proof.
+        intro Dp. destruct (swap_extra Dp) as [p [R N]]. exists (p :: swap_pair ++ swap_tail).
+        split; [constructor; auto using swap_rows_distinct|]. split.
+        - cbn [length]. unfold swap_pair, swap_line, swap_tail.
+          rewrite !app_length, !map_length, !seq_length. lia.
+        - intros q [Q|Q]; [subst; exact R|]. apply in_app_or in Q. destruct Q as [Q|Q].
+          + destruct (swap_shape q Q) as [i [x [I [E D]]]]. subst q.
+            destruct E; subst x.
+            * apply (rmono (0+i)); [lia|apply ritF, r_a].
+            * apply (rmono (1+i)); [lia|apply ritF, r_G, r_a].
+          + destruct (swap_tail_shape q Q) as [i [I D]]. subst q.
+            apply (rmono (0+i)); [lia|apply ritG, r_b].
+      Qed.
+
+      (* Counting needs no equality decision on the hidden state type.
+         Either case rules out a short list covering all the reached states. *)
+      Theorem swap_horizon : forall all : list St,
+        (forall p, reach T p -> In p all) -> 3*T+2 <= length all.
+      Proof.
+        intros all covers. destruct (le_dec (3*T+2) (length all)) as [H|H]; [exact H|].
+        exfalso. enough (N : ~ (In (itF T a) swap_tail \/ ~ In (itF T a) swap_tail)) by tauto.
+        intro Dp. destruct (swap_list Dp) as [l [ND [L R]]].
+        pose proof (NoDup_incl_length ND (fun p I => covers p (R p I))). lia.
+      Qed.
+    End Swap.
+
   End Horizon.
 
   (* ===== 3. keeping states apart everywhere, forever: 2T + 3, with no condition on G a or F b ===== *)
@@ -570,3 +726,121 @@ Print Assumptions levers_reach_T_plus_3.
 Print Assumptions commuting_levers_reach_2T_plus_2.
 Print Assumptions commuting_levers_need_2T_plus_2_general.
 Print Assumptions commuting_forever_reach_2T_plus_3.
+
+(* The finite box is the closed list [places]. Its labels have no quotient. *)
+Module SwapBox.
+Inductive label := Z | Arm (other : bool) (i : nat) | Base (j : nat).
+Definition digit p :=
+  match p with Arm _ 0 => 1 | Base 0 => 2 | _ => 0 end.
+Definition cost p :=
+  match p with Z => 0 | Base i | Arm false i => i | Arm true i => S i end.
+Definition a := Arm false 0.
+Definition b := Base 0.
+Section Model.
+Variable T : nat.
+Hypothesis pos : 1 <= T.
+Definition places := Z :: map (Arm false) (seq 0 T) ++
+                      map (Arm true) (seq 0 T) ++ map Base (seq 0 (S T)).
+Definition left p :=
+  match p with
+  | Arm h i => if S i <? T then Arm h (S i) else Base T
+  | _ => p
+  end.
+Definition right p :=
+  match p with
+  | Arm h i => Arm (negb h) i
+  | Base j => Base (Nat.min (S j) T)
+  | Z => Z
+  end.
+Definition valid p := match p with Z => True | Arm _ i => i < T | Base j => j <= T end.
+Lemma listed : forall p, In p places <-> valid p.
+Proof.
+  intro p. unfold places. cbn [In]. rewrite !in_app_iff, !in_map_iff.
+  destruct p as [|[] i|j]; cbn [valid].
+  - tauto.
+  - split.
+    + intros [E|[ [k [E I]] | [ [k [E I]] | [k [E I]] ] ]]; try discriminate.
+      inversion E; subst. apply in_seq in I. lia.
+    + intro H. right; right; left. exists i. split; [auto|apply in_seq; lia].
+  - split.
+    + intros [E|[ [k [E I]] | [ [k [E I]] | [k [E I]] ] ]]; try discriminate.
+      inversion E; subst. apply in_seq in I. lia.
+    + intro H. right; left. exists i. split; [auto|apply in_seq; lia].
+  - split.
+    + intros [E|[ [k [E I]] | [ [k [E I]] | [k [E I]] ] ]]; try discriminate.
+      inversion E; subst. apply in_seq in I. lia.
+    + intro H. right; right; right. exists j. split; [auto|apply in_seq; lia].
+Qed.
+Lemma distinct : NoDup places.
+Proof.
+  unfold places. constructor.
+  - rewrite !in_app_iff, !in_map_iff. intros [[k [E _]]|[[k [E _]]|[k [E _]]]]; discriminate.
+  - apply nodup_app; [|apply nodup_app|].
+    all: try (apply nodup_map_on; [apply seq_NoDup|intros; congruence]).
+    all: intros p I J; apply in_map_iff in I as [k [E _]]; subst p.
+    + apply in_map_iff in J as [i [D _]]. discriminate.
+    + apply in_app_or in J. destruct J as [J|J]; apply in_map_iff in J as [i [D _]]; discriminate.
+Qed.
+Lemma step : forall p, valid p -> valid (left p) /\ valid (right p) /\
+    cost (left p) <= S (cost p) /\ cost (right p) <= S (cost p).
+Proof.
+  intros [|[] i|j]; cbn [left right cost valid negb]; try (intuition lia).
+  all: destruct (S i <? T) eqn:E; [apply Nat.ltb_lt in E|apply Nat.ltb_ge in E];
+       cbn [cost valid]; intuition lia.
+Qed.
+Lemma early : forall t p, reach label left right Z a b t p -> valid p /\ cost p <= t.
+Proof.
+  intros t p R. induction R; cbn [a b cost valid]; try (intuition lia).
+  all: destruct IHR as [I J]; pose proof (step _ I); intuition lia.
+Qed.
+Lemma left_inj : forall p q, cost p < T -> cost q < T -> left p = left q -> p = q.
+Proof.
+  intros [|[] i|j] [|[] k|l]; cbn [cost left]; intros P Q;
+  repeat match goal with
+  | |- context [if ?x <? ?y then _ else _] =>
+    let D := fresh in destruct (x <? y) eqn:D; [apply Nat.ltb_lt in D | apply Nat.ltb_ge in D]
+  end; intro Eq; inversion Eq; try congruence; try lia.
+  f_equal. lia.
+Qed.
+Lemma right_inj : forall p q, cost p < T -> cost q < T -> right p = right q -> p = q.
+Proof.
+  intros [|[] i|j] [|[] k|l]; cbn [cost right negb]; intros P Q H; try congruence.
+  rewrite !Nat.min_l in H by lia. congruence.
+Qed.
+
+Theorem swap_box :
+  NoDup places /\ length places = 3*T+2 /\
+  In Z places /\ In a places /\ In b places /\
+  digit Z = 0 /\ digit a = 1 /\ digit b = 2 /\
+  right (right a) = a /\ right a <> a /\ left b = b /\
+  (forall p, In p places -> In (left p) places /\ In (right p) places) /\
+  (forall p, left (right p) = right (left p)) /\
+  (forall p, digit (left p) = if digit p =? 1 then 0 else digit p) /\
+  (forall p, digit (right p) = if digit p =? 2 then 0 else digit p) /\
+  (forall i j p q, i < T -> j < T ->
+     reach label left right Z a b i p -> reach label left right Z a b j q ->
+     (left p = left q -> p = q) /\ (right p = right q -> p = q)).
+Proof.
+  split; [apply distinct|]. split.
+  { unfold places. cbn [length]. rewrite !app_length, !map_length, !seq_length. lia. }
+  rewrite !listed. cbn [valid a b]. repeat split; try lia; try discriminate.
+  - apply listed in H. apply listed. pose proof (step p H). tauto.
+  - apply listed in H. apply listed. pose proof (step p H). tauto.
+  - destruct p as [|h i|j]; cbn [left right]; try reflexivity.
+    destruct (S i <? T); [reflexivity|]. cbn [right].
+    rewrite Nat.min_r by lia. reflexivity.
+  - destruct p as [|h i|j]; cbn [left]; try reflexivity.
+    + destruct (S i <? T), i, T; cbn [digit]; try reflexivity; lia.
+    + destruct j; reflexivity.
+  - destruct p as [|h i|j]; cbn [right]; try reflexivity.
+    + destruct i; reflexivity.
+    + destruct j, T; cbn; try reflexivity; lia.
+  - apply left_inj; try assumption; pose proof (early i p H1); pose proof (early j q H2); lia.
+  - apply right_inj; try assumption; pose proof (early i p H1); pose proof (early j q H2); lia.
+Qed.
+End Model.
+End SwapBox.
+Check SwapBox.swap_box.
+Check swap_horizon.
+Print Assumptions swap_horizon.
+Print Assumptions SwapBox.swap_box.

@@ -3977,13 +3977,47 @@ Cover the last row. On the three starts, left gives E, B, Z, three different fin
 
 We can make a box like this for any positive $T$. Lay out two rows of $T$ zero places each. Left walks A onto the first row and advances along it, stopping at its end. Left holds B and the whole second row still. Right walks B onto the second row and advances along it, with one last arrow from its end to the end of the first row. Right holds A and the whole first row still. Start the zero trial at the \emph{first place of the second row}. Try following the two levers in either order. On the first row and at A, right holds both the start and the finish of every left arrow still. On the second and at B, left holds both ends of every right arrow still, even the last arrow across to the first row's end. So the orders agree everywhere. In either lever's column the only repeated finish is the end of the first row. One predecessor of that repeat is the end itself. Starting from any of our three starts, it takes at least $T$ pulls to reach that end, so no press out of it is covered by the promise. Two rows and two starts give exactly $2T+2$.
 
+Go back to A for a minute. Pull right. The window says 1. Pull right again. It says 1. I could keep you here all afternoon demonstrating how well that lever doesn't work.
+
+Suppose you can take the lid off. The first pull took us to A-prime. The second brought us back to A. At B the left lever really does leave the works alone. Keep the rule that the two orders agree. How much room does that little trip to A-prime and back take up?
+
+\begin{center}
+\begin{tikzpicture}[x=1cm,y=1cm,>=stealth,th-ink]
+\node (a) at (0,0) {A};
+\node (p) at (0,-1.15) {A-prime};
+\node (x) at (2.4,0) {X};
+\node (y) at (2.4,-1.15) {Y};
+\node (e) at (4.6,-.575) {E};
+\node (b) at (0,-2.15) {B};
+\node (d) at (2.4,-2.15) {D};
+\node at (6.2,-1.15) {Z};
+\draw[->] (a) -- node[above,th label] {left} (x);
+\draw[->] (p) -- node[above,th label] {left} (y);
+\draw[<->] (a) -- node[left,th label] {right} (p);
+\draw[<->] (x) -- node[right,th label] {right} (y);
+\draw[->] (x) -- (e);
+\draw[->] (y) -- (e);
+\draw[->] (b) -- node[above,th label] {right} (d);
+\draw[->] (d) to[out=0,in=-90] node[below right,th label] {right} (e);
+\end{tikzpicture}
+\end{center}
+For two pulls you can build it with those eight places. Trace the three ways into E. Left walks along either top row into E. Right switches rows, or walks along the bottom row. Leave everything else still. Z has a very quiet afternoon. Try left from X and from Y. Both go to E. How did we get away with that? Starting at A, it takes \emph{both} pulls to get to Y. Pulling from Y would be a third pull.
+
+Now promise $T$ pulls. Count $T$ places along each top row, including its start, stopping just short of the join in the drawing. The walk backwards we used for A and A-prime keeps all $2T$ places apart. It even gives us one more place on A's trail if we take the last left pull. Set that place aside for a minute. Right switches the two rows at every column. We can slide a right pull back through all the left pulls to see which start it gives us. So left moves every one of the $2T$ places. If it held one on the lower of the two rows still, switching rows would give us a place it held still on the upper one too.
+
+Walk right from B. Count B and the next $T$ places. They're all different by the same backwards walk, and left holds every one still. That gives $3T+1$ places so far. Remember the extra place we set aside? If it's off B's trail we have $3T+2$.
+
+If it's on B's trail, left holds it still. Left must then hold the end of the other top row still too, since the two orders agree. Try saving a place by putting Z partway along either top row. With that head start we can reach the end in fewer than $T$ pulls. Now a left pull from the end and one from its neighbour just behind it meet inside the promise. Try putting Z partway along B's trail instead. Then \emph{every} place on B's trail is within reach in fewer than $T$ pulls, including the end we set aside. Same forbidden meeting. The three row starts show 1, 1 and 2, so Z can't be any of those either. We owe Z a place of its own.
+
+Stretch the drawing to fit. Give each top row $T$ places before E and the bottom row $T$ places before that same E. Keep Z by itself. The two orders agree even at the join, because right leaves E alone. The last place before E on A-prime's row costs one switch and $T-1$ left pulls. E itself takes at least $T$ pulls. So of the three places left sends to E, only the last place on A's row can be used in time. Of the two places right sends there, only E's neighbour on B's row can be used. There are no other meetings. That's $3T+2$ places exactly. Put the lid back. What difference did we make to the digits you saw? None. We used $T$ extra places to keep a difference you couldn't see.
+
 What if the no-meeting rule has no expiry date? Even a single clearing lever needs an endless supply of places, for exactly the reason our reset needed a longer row every time we asked for one more press. This time we're counting how many \emph{different places we can visit in the first $T$ pulls} of that endless machine.
 
 Keep the commuting rule. If an idle lever moves its start, our count with A-prime already gave $2T+3$. Otherwise, make the two trails from A and B again. Neither can repeat anywhere, however far we go. Take two occurrences of the same place on one trail and back them up to its start. You'd have to give that start both its original digit and a 0. Now even the last two places we happened to count can't be shared. Left moves every place on A's trail to a new place and holds every place on B's trail still. That's $2T$ different zero places in the first $T$ pulls, besides A and B. If Z isn't one of the places counted yet, count it. If Z is on one of those trails, start there and use the walking lever $T$ times. Your head start brings you to a place beyond the $T$ you just counted. Either way you get one more.
 
 We can hit $2T+3$ exactly. Run two separate rows on forever. Left walks the A row, right walks the B row, and each hand leaves the other row alone. Let Z be the first zero on B's row. Counting from Z gets us one place farther down that row than counting from B. At two pulls that's A and its next two, B and its next three: seven places. At $T$ pulls it's $T+1$ on one row and $T+2$ on the other. If we drop the commuting rule, the single row of zeros from our first box can go on forever as well. There's no meeting at the far end now, because there is no far end. Z and its next $T$ places, plus A and B, are all that can be reached. Same display. Different promises about what happens underneath.
 
-Let's change the display. Give it two little lamps. Left turns off the first and right turns off the second. Neither ever turns a lamp on. Put a finger on the top left of the square below. Start with both lamps lit. Try left then right, then go back and try right then left.
+Let's change the display. Give it two little lamps. Left turns off the first and right turns off the second. Neither ever turns a lamp on. Put a finger on the top left of the square in the drawing. Start with both lamps lit. Try left then right, then go back and try right then left.
 
 \input{figs/ch21-levers.tex}
 
@@ -4869,6 +4903,7 @@ P27.\enspace Where the questions came from. Euclid asks what part of a point you
 91c.\enspace Pick two different strings of bit labels. Count the positions where they differ and call the count $d$. Measure their contribution to the collision weight by squaring the size of the entry between them in the quantum table. One noisy tick leaves that squared size multiplied by $(1-2p)^{2d}$. With one differing bit the factor is $(1-2p)^2$. With more it is at most that much. At $p=1/2$ every such entry vanishes. Added over all the entries off the diagonal, the fraction of their weight lost is at least $4p(1-p)$ whenever there was weight to lose & shown & 21 \\
 92.\enspace Press RESET and every display shows zero. Of $N$ starting places, one already sits at zero and stays put. Require the box to keep distinct places apart when the same button is pressed through the first $T$ presses. Give each other start a separate trail with $T$ more places. Including the resting place the exact minimum is $1+(T+1)(N-1)$. With three starts and two presses that's seven places & shown & 21 \\
 93.\enspace The display can show 0, 1 or 2. Left clears a displayed 1, right clears a 2, and either leaves the other digits alone. Start once each at 0, 1 and 2. Up to $T$ pulls, different places before a pull must stay different under the same lever. For $T\ge1$ the minimum is $T+3$. Now require both orders of the levers to give the same whole state, even behind the display. The minimum is $2T+2$ & shown & 21 \\
+93a.\enspace Keep the commuting levers of row 93. Right swaps the start showing 1 with a different place showing 1. Left fixes the start showing 2. For $T\ge1$ the minimum is $3T+2$ places & shown & 21 \\
 94.\enspace Write the starting state on a slip and append the next state after each move. Rub out the last entry to recover the earlier slip. The update keeps different slips different even when the latest states on them agree. Every extra tick needs another place to write & shown & 21 \\
 94a.\enspace On each tick a record may wait or climb. From every place there is a longest climb of finite length. Read a history up to the tick where it reaches the very top of its climb. All it can do now is wait, so this beginning identifies the whole history. Conversely, if it never gets to a place with no climb left, after any beginning one continuation can wait forever and another can climb. No finite beginning singles it out & shown & 21 \\
 94b.\enspace Put all those histories on the table. Take away every history you can identify from a finite beginning, then try again among the ones left. After $k$ rounds a history survives exactly when it has at least $k$ climbs left at every tick. If a history waits forever at a place with three climbs left, it survives three rounds and goes in the fourth. In general add one to the remaining height for its removal round. With $d$ climbs available at the start, round $d$ still leaves a history. Round $d+1$ clears the table & shown & 21 \\
