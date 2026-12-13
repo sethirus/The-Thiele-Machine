@@ -120,7 +120,7 @@ So at Turing pace W equals F_clean and the naive split holds. Compare the book's
 
 The gap F_clean(T − 1) − W(T) is not monotone in T. For S = 4 and n = 12 it is 1 at T = 34 and 35, 0 from 36 to 47, and 1 from 48 on. With marks the settle is often the clean finish plus the commit tick, but not always. With three slots and seven squares, one mark settles in 18 ticks, and no clean finish with one mark exists.
 
-**E (every time; proved).** Write R₀(m, p) for the book's least ticks to reach square m with p pennies and no marks, and Cl(a, S, M) for its least ticks to finish clean on square a with at most M marks (the book's price lists, `../algebraic/chains/strip.py`; ∞ where impossible). Then the least ticks to settle n with at most M marks, move form, are
+**E (every time; proved; Coq).** Write R₀(m, p) for the book's least ticks to reach square m with p pennies and no marks, and Cl(a, S, M) for its least ticks to finish clean on square a with at most M marks (the book's price lists, `../algebraic/chains/strip.py`; ∞ where impossible). Then the least ticks to settle n with at most M marks, move form, are
 
   min( 2R₀(n, S),  Cl(n, S, M) + 1,  min over 1 ≤ a < n of Cl(a, S, M − 1) + 2R₀(n − a, S − 1) + 1 ),
 
@@ -141,7 +141,7 @@ By shopping, the third term of E is 1 + Σ_n[c^S ⊎ (M − 1)ĉ^(S−1) ⊎ 2P_
 
 the last only for M ≥ 1. Φ falls as M grows. The proof is by induction on S. With one penny only square 1 settles, in 2 ticks, which is Φ. Let S ≥ 2 and n ≥ 2 (square 1 takes 2 ticks).
 
-*The cut.* The claim proved is stronger: every closed play from the empty board back to it that places n at least once, with at most M marks, takes at least Φ(n, S, M) ticks. A settle run in normal form (Lemma 1) is such a play, its commit counting as the free lift of n right after n's placement. Take such a play. If some board strictly inside it is empty, keep only the closed piece that places n: it is shorter and has no more marks. So every inner board is nonempty. Let m be the largest, over the inner boards, of the lowest held square. Then 1 ≤ m ≤ n − 1, because n is held only beside n − 1. Split the moves into low ones (squares ≤ m) and high ones (squares > m).
+*The cut.* The claim proved is stronger: every closed play from the empty board back to it that places n at least once, with at most M marks, takes at least Φ(n, S, M) ticks. A settle run in normal form (Lemma 1) is such a play, its commit counting as the free lift of n right after n's placement. Take such a play. If some board strictly inside it is empty, keep only the closed piece that places n: it is shorter and has no more marks. So every inner board is nonempty. Let m be the largest, over the inner boards, of the lowest held square. Then 1 ≤ m ≤ n. If m = n, some inner board is {n} alone. The play up to it is a clean finish on n with x_A ≤ M marks, so it takes at least Cl(n, S, x_A) ≥ Cl(n, S, M) ticks, and at least one tick follows. That is the second term of Φ. A settle run in normal form never meets this case, since n is lifted right after its placement, beside n − 1. A general closed play can: with two pennies, place 1, place 2, lift 1, wipe 2. So let m ≤ n − 1. Split the moves into low ones (squares ≤ m) and high ones (squares > m).
 
 - The high moves are a closed play on the strip m + 1, …, n with square m as its glued input. Placing m + 1 needed m held in the run, and a lift can only get cheaper. Every inner board holds a low penny, so this play uses at most S − 1 pennies, and it places n, so it is a play of the claim for S − 1 pennies. If it has y marks, then by induction it takes at least Φ(n − m, S − 1, y) ticks.
 - The low moves are a closed play on 1, …, m. At the board whose lowest square is m, the low part is {m} alone. Cut there. Part A goes from empty to {m} with x_A marks, which takes at least Cl(m, S, x_A) ticks. Part B goes from {m} back to empty with x_B marks. If x_B = 0, B played backward is a free play to {m}, so it takes at least Cl(m, S, 0) ticks. Otherwise it takes at least one tick.
@@ -154,7 +154,7 @@ If x_B ≥ 1, the run takes at least Cl(m, S, x_A) + 1 + Φ(n − m, S − 1, y)
 
 Both use D′: Cl(j, k, 0) + 1 ≥ 2R₀(j, k). To see it, finish clean on j with no mark and commit. That is a zero-mark settle, so B1 applies.
 
-*Proof of P1.* Let M′ = x + y + 1 and n = m + d. Take the three forms of Φ(d, S − 1, y) in turn. At S = 2 only the first exists, since Φ(d, 1, y) is 2 at d = 1 and ∞ beyond.
+*Proof of P1.* Let M′ = x + y + 1 and n = m + d. Take the three forms of Φ(d, S − 1, y) in turn. At S = 2, Φ(d, 1, y) is 2 at d = 1 and ∞ beyond, and every form that exists there gives 2.
 
 - Φ(d, S − 1, y) = 2Σ_d[P_(S−1)]. By shopping the left side is at least 1 + Σ_n[c^S ⊎ x·ĉ^(S−1) ⊎ 2P_(S−1)]. That list is a sub-list of C at M′, so the left side is at least the third term.
 - Φ(d, S − 1, y) = 1 + Σ_d[c^(S−1) ⊎ y·ĉ^(S−2)]. Match c^(S−1) with a fresh copy of ĉ^(S−1), tag for tag. Only its 1 turns dearer, by one, and the spare 1 pays for that. Match each ĉ^(S−2) with a fresh ĉ^(S−1). Then everything fits in B at M′ = c^S ⊎ (x + y + 1)ĉ^(S−1), so the left side is at least 1 + Σ_n[B], the second term.
@@ -163,7 +163,7 @@ Both use D′: Cl(j, k, 0) + 1 ≥ 2R₀(j, k). To see it, finish clean on j wit
 *Proof of P2.* By shopping and the pile facts, the m cheapest tags of c^S are m₁ tags from its copy pile c^(S−1) and m₂ from the rest. Doubled, match the copy-pile part with 2c^(S−1), a sub-list of 2P_(S−1). Match the rest with themselves in c^S, at half price. This leaves c^S's copy pile unused.
 
 - Φ(d, S − 1, y) = 2Σ_d[P_(S−1)]. The left side is at least 2Σ_n[c^S ⊎ P_(S−1)] = 2Σ_n[P_S], the first term.
-- Φ(d, S − 1, y) = 1 + Σ_d[c^(S−1) ⊎ y·ĉ^(S−2)]. If y = 0, D′ turns this into the first case. If y ≥ 1, shopping splits off one copy of ĉ^(S−2) taking d₁ tags. By the pile facts and D′, Σ_d₁[ĉ^(S−2)] = Σ_d₁[c^(S−2)] + 1 ≥ 2Σ_d₁[P_(S−2)]. Match c^(S−1) with the unused copy pile of c^S, the other y − 1 copies of ĉ^(S−2) with ĉ^(S−1), and 2P_(S−2) with the part of 2P_(S−1) not yet used, since P_(S−1) = P_(S−2) ⊎ c^(S−1). The left side is at least 1 + Σ_n[C] at y, the third term.
+- Φ(d, S − 1, y) = 1 + Σ_d[c^(S−1) ⊎ y·ĉ^(S−2)]. If y = 0, D′ turns this into the first case. If y ≥ 1, shopping splits off one copy of ĉ^(S−2) taking d₁ tags. By the pile facts and D′, Σ_d₁[ĉ^(S−2)] = Σ_d₁[c^(S−2)] + 1 ≥ 2Σ_d₁[P_(S−2)]. Match c^(S−1) with the unused copy pile of c^S, the other y − 1 copies of ĉ^(S−2) with ĉ^(S−1), and 2P_(S−2) with the unused part of 2P_(S−1), since P_(S−1) = P_(S−2) ⊎ c^(S−1). The left side is at least 1 + Σ_n[C] at y, the third term.
 - Φ(d, S − 1, y) = 1 + Σ_d[c^(S−1) ⊎ (y − 1)ĉ^(S−2) ⊎ 2P_(S−2)]. The same matches without D′ give the third term. ∎
 
 So W(S, T) is exactly the least M with Φ(n, S, M) ≤ T, at every S, T and n. In particular the cases M = 1 and M = 2 hold in general. Nothing in the proof relies on a searched value. `verify_E_proof.py` checks each step on its own:
@@ -277,13 +277,13 @@ The toll term doesn't depend on the instruction set. It is one per settled answe
 |---|---|---|
 | A. bill = 1 + W, any graph, any S, T | proved; Coq (strip, copy form) | `settle_split`, `settle_glue` |
 | Lemma 2. copy = move marks, +1 tick | proved; computed (strip S ≤ 5; trees h ≤ 3) | `verify_chain.py`, `verify_tree.py` |
-| B1. zero-mark settle time 2R₀ (2R₀ + 1) | proved (Bennett); computed | both scripts |
+| B1. zero-mark settle time 2R₀ (2R₀ + 1) | proved (Bennett); Coq (strip, move form, from E); computed | `no_mark_settle_time`; both scripts |
 | B2. W(∞) ≥ R + 1 when R ≥ 1, any graph | proved; Coq (strip) | `return_needs_a_mark` |
 | B3. W(T + 1) ≤ F_clean(T) | proved; computed | both scripts |
 | C1. strip settle wall, every S ≥ 2, every bill | proved; Coq; computed | `settle_law`; `verify_chain.py` |
 | C2. Turing-pace marks ⌈(n − S)/(S − 1)⌉ for settle and clean | proved; computed | `verify_chain.py` |
 | C3. gap formulas at T = ∞ | proved (from C1 and T3/T18) | `verify_chain.py` |
-| E. settle time at every T = best of three plays from the price lists | proved (from T14, T18, both Coq in the book, and B1); lemmas and the cut bound checked; computed (every searched case, S ≤ 7) | `verify_E_proof.py`, `verify_chain.py`, `verify_extended.py` |
+| E. settle time at every T = best of three plays from the price lists | proved; Coq (every S, M and n, move and copy forms, on T14 and T18); lemmas and the cut bound checked; computed (every searched case, S ≤ 7) | `settle_time_law`, `settle_within`, `round_trip_floor`, `round_trip_plays`; `verify_E_proof.py`, `verify_chain.py`, `verify_extended.py` |
 | T0. W(∞) = 0 iff the target is reachable with no mark, any graph | proved | B1, B2 |
 | Trees: W(∞) = R + 1 at heights 5 and 6 (7 and 8 slots) | computed | `tree_runs/`, `verify_tree.py` |
 | T1. Trees: W(∞) = μ(h) + 1 at S = h + 2, heights 6 to 35, 67, 68 | proved (from T26, the clean rooms and the searched height-five clean); move-checked h = 6 to 14 | `tree_return.py` |
@@ -293,7 +293,9 @@ The toll term doesn't depend on the instruction set. It is one per settled answe
 | D2. input in the room: split fails (S = 3, n = 4) | proved | explicit play + C1 |
 | D3. in-room law 1 + ⌈(n − 2^(S−1) + 1)⁺/2^(S−2)⌉ | proved; Coq; computed (S ≤ 6, n ≤ 63) | `input_law`; `verify_extended.py` |
 
-The Coq file sits beside the scripts rather than in `monograph/checks/`. It imports `ch22_toll.v` for the strip moves and the space-merge law, and the book's harness compiles each file in `monograph/checks/` on its own. The book doesn't print these claims, so no proof-map row applies. Its nine theorems print "Closed under the global context".
+The Coq file sits beside the scripts rather than in `monograph/checks/`. It imports `ch22_toll.v` for the strip moves, the space-merge law, the play-cutting lemmas and the two price laws with their recipes, and the book's harness compiles each file in `monograph/checks/` on its own. The book doesn't print these claims, so no proof-map row applies. Its 23 theorems print "Closed under the global context".
+
+Fourteen of the 23 are claim E. `three_plays n s M T` says T is one of the three times of formula E, with R₀ and Cl read off the book's price lists (`R0_is_the_free_reach_time` and `Cl_is_the_clean_time` restate T14 and T18 under those names). `round_trip_floor` is the cut: every strip play from the empty board back to it that places n, with at most M marks, takes at least the time of one of the three plays. `round_trip_plays` builds the three plays on the squares 1, …, n. `settle_time_floor` and `settle_time_plays` carry both to settle runs with the record, `settle_within` is E as stated (n is settled with at most M marks within T ticks exactly when one of the three plays takes at most T), and `settle_time_law` says the least settle time is the least of the three. The `_copy` versions give one tick more, and `no_mark_settle_time` is B1 on the strip. All hold for every S, M and n, and the floors also cover runs that use squares above n. The Coq proof follows the cut of Section 4 with two changes. It treats the cut square m = n as well: a closed play can pass through the board {n} alone, which is a clean finish on n, and the second play covers it. And it proves P1, P2 and D′ on the book's recipes (`anchor_paid`, `anchor_free`, `clean_and_one_covers_the_loop`) rather than on price tags, so the pile facts and the tag form of Φ are not needed.
 
 ## Reproduce
 
