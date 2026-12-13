@@ -36,3 +36,5 @@ diff unqomp.csv /tmp/unqomp.csv
 [Room, time and marks on trees](tree_marks/README.md) adds paid lifts: exact trade-offs to height six, proved bounds including the exact one-mark clean, and block laws checked on every computed row.
 
 [Algebra against pennies](algebraic/README.md) measures erasures and operations for Ben-Or and Cleve's and Cook and Mertz's catalytic tree evaluation beside exact penny plays with marks. Below every penny room the algebra computes with no erasures, at a cost in time. [On chains](algebraic/chains/README.md) it escapes the chain law too, for any fixed number of values, at a time exponent that grows with the value's width.
+
+[Toll plus forgetting](decomposition.md) asks whether the least erasure of a run splits into the toll of the settled answer plus a forgetting cost of room and time. It does, exactly, but the forgetting term is not the clean cost: on the strip it is the reach price plus one mark for the way back.
