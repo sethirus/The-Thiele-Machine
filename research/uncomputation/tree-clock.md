@@ -61,6 +61,34 @@ That is: get the left child alone, then reach the right child in the remaining r
 
 **Clean is not reach followed by its reverse.** Reaching the root and then undoing everything else costs 2(ready + 1) − 1, where ready is the least moves to hold both children of the root in S − 1 slots. That matches the clean clock with spare room, but at tight room the best clean play is shorter: 53 against 55 at height 3 with 6 slots, 155 against 165 at height 4 with 7, and 429 against 479 at height 5 with 8. The best plays clear the subtrees in a different order on the way down than on the way up.
 
+## Clean at least room
+
+Write M(k, a, b, c) for the least moves on a height-k tree to go from empty to a board holding the root among at most c pennies in a slots, and from there back to empty in b slots.
+
+**At least clean room S, for every height from 2 to 6,**
+
+C(h, S) = C(h − 1, S) + C(h − 1, S − 1) + 1 + M(h − 1, S − 1, S − 2, S − 2).
+
+For heights 2 to 6 this gives 5 + 5 + 1 + 6 = 17, 15 + 17 + 1 + 20 = 53, 45 + 53 + 1 + 56 = 155, 115 + 155 + 1 + 158 = 429 and 295 + 339 + 1 + 366 = 1,001, the searched values.
+
+**Why, and what is still missing.** Count the switches a play makes between working in the left subtree and working in the right one. Among plays with at most two switches, the least clean cost is
+
+B(h, S) = min over j of M(h − 1, S, S − 1, j) + M(h − 1, S − j, S − 1 − j, S − 1 − j) + 1.
+
+The proof: in a play shaped left, right, left, the right subtree is empty before and after its block, so the root is placed inside that block while the left subtree holds some fixed board of j pennies. At least clean room every j ≥ 2 leaves the right subtree too little room to clear itself, so B reduces to the formula above. The formula is therefore exact as soon as some optimal clean play at least room switches at most twice. A search restricted to two switches confirms that at heights 3, 4 and 5, and at height 6 the formula agrees with the full search, but there is no proof for every height. With spare room it can fail: at height 4 with 8 and 9 slots the best plays switch four times (115 and 105, against 119 and 107).
+
+**The same reduction for reach.** Except at heights 1, 5, 133 and the other heights where the least reach room jumps, the reach split above is exactly the best play with one switch. So it holds at every height as soon as some optimal reach play at least room switches once. Part of that is proved. Let R be the subtree cleared last. When R's play first needs all S − 1 slots, the other subtree holds one penny. If that penny is the other child itself, moving the other subtree's earlier work in front gives a play that is no longer and switches once. The case where the penny is some other node is open.
+
+**The 3^h + h − 1 pattern** comes from two identities that hold up to height 3 and fail at height 4: C(k, k + 3) = 2·3^k − 1 and R(k, k + 2, k + 1) = 3^k + k. It ends exactly where h + 2 stops being the least reach room.
+
+## Where the lower bounds take over
+
+**Reach meets 2N − S exactly when some play places every node only once and never holds more than S.** Every play makes at least N placements, and its final board has at most S pennies, so it makes at least 2N − S moves, with equality only when nothing is placed twice and the final board is full. Conversely, from a play that places each node once, skip its latest lifts to fill the final board without raising its peak. So the bound holds from that least peak T(h) up to N slots. **Clean meets 4N − 1 − 2S exactly from room 1 + P(h − 1),** where P(k) is the least peak of such a play on two height-k trees that ends holding both roots: equality forces both halves around the last root placement to place every node once.
+
+In such a play a lifted node's children stay held for its whole lifetime, and a node that is never lifted has its children held when it is placed. Merging the two subtrees' sequences of held counts in the order of Liu's hill–valley merge (J. W. H. Liu, "An application of generalized tree pebbling to sparse matrix factorization", SIAM J. Algebraic Discrete Methods 8, 1987) gives a recursion for the least peak. It reproduces the searched thresholds (reach 3, 4, 6, 8, 13; clean 3, 5, 7, 9, 13) and predicts reach 18 and 26 and clean 19 and 27 at heights 6 and 7. Plays meeting the bounds there are checked: reach takes 236 moves at height 6 with 18 slots and 484 at height 7 with 26, and clean 469 and 965 with 19 and 27. So the thresholds are at most those values. That they are not lower rests on the merge order being optimal for these sequences, which was checked against an exact computation on random cases but not proved.
+
+[Tools and plays](tree_clock_tools/README.md)
+
 ## Against the known constructions
 
 | Height | Clean stock | Chan–Lauria–Nordström–Vinyals | Planner without search | Exact |
@@ -77,6 +105,7 @@ For reach at the least room the planner's divide-and-conquer gives 11, 29, 88, 2
 
 These are exact values for heights up to 6 and a decomposition checked on that range. None of it is a proof for every height. Three things would turn it into one:
 
-1. A recursion for the clean clock at tight room. The reach split above reduces the oracle cost to clean values and one constrained reach, so this is the missing piece.
-2. A proof that the reach split is optimal at the least room for every height, not only up to 6.
-3. The same with marks, which the paper treats separately.
+1. A proof that some optimal clean play at least room switches between the subtrees at most twice, which makes the clean formula exact at every height. The two-segment values M still come from search one height down; a fully recursive form needs more segments.
+2. The remaining case of the one-switch lemma, which makes the reach split exact at every height.
+3. A proof that the hill–valley merge is optimal here, which fixes the thresholds.
+4. The same with marks, which the paper treats separately.
