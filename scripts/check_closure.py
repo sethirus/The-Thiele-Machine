@@ -129,7 +129,7 @@ def inventory_digest(items: dict[str, Obligation]) -> str:
 
 
 # Review inventory additions explicitly. Never rebaseline to remove an obligation.
-INVENTORY_DIGEST = "c0645cedde6a94b45e93a889ba431e47b7ae6c7e07b028deec654def6bb92f4b"
+INVENTORY_DIGEST = "072738aba8bb62f50a3806f8b7951efe6c6b1affa6905ed561b4d3b40d9b841b"
 
 
 @dataclass(frozen=True)
@@ -741,6 +741,13 @@ def replay_tree_plan(root: Path) -> str:
     return "TREE-PLAN"
 
 
+def replay_tree_offers(root: Path) -> str:
+    command = root / "research/uncomputation/tree_clock_tools/checked/check_supply.py"
+    subprocess.run([sys.executable, str(command)], cwd=root, check=True)
+    room_cases(root, "tests/test_tree_offers.py")
+    return "TREE-OFFERS"
+
+
 def replay_tree_spare(root: Path) -> str:
     command = root / "research/uncomputation/tree_clock_tools/checked/check_spare.py"
     subprocess.run([sys.executable, str(command)], cwd=root, check=True)
@@ -876,8 +883,8 @@ def replay_synthesis(root: Path) -> str:
 
 
 WRITTEN = {
-    BOOK: "0a72e0a6666e139c11c2669f6ec6d69e51785b6f9684ec144b69ed80e8d11541",
-    SPEC: "e9bd4a556fef4c3472e637e36528d205e1c29ad04c1960cfd693b4bc5f075e0d",
+    BOOK: "c056c72af1e2f65ae8faf8384c09287d22306c561eab5ebe4ba956af8d09201c",
+    SPEC: "e58a946f0b9600af7ba07f966bb3d565963c43d5be75494901bec833f6d42b24",
     MAP: "ba2af784791c7d6d17dc561a03a0d651f3808e95164d7d162e0e814bfcc3438f",
 }
 
@@ -2242,6 +2249,22 @@ REVIEWS = {
         },
         replay_tree_plan,
         requires=("TREE-PRUNE",),
+    ),
+    "TREE-OFFERS": Review(
+        "923cc53dfa15b73fbf4a08269e9b752398da11b781ec199e8b5bb36c0e60c50c",
+        {
+            **WRITTEN,
+            "monograph/tree_offers.tex": "7d3841259cb4c0567b1856248cddeaa5b9dc423aaaade2c5518694d76b046651",
+            "tests/test_tree_offers.py": "07c6df9993d0c00de0c31e2ce7b45712b3e93910d94627e02fe571c9ffdcd41c",
+            "research/uncomputation/tree_clock_tools/visit_search.cpp": "ac9bace968d5fc127e663c7e68c71d4201b875de5c4d171f090cd493e2d0ad33",
+            "research/uncomputation/tree_clock_tools/checked/Weave.v": "680c9ce257dc73ac15088ae4f0205ebf96738fbf6f4f8e1e661611e175a399ff",
+            "research/uncomputation/tree_clock_tools/checked/Supply.v": "98bcaf639848b1bf82a019e90afe466527b6ab9e48201860b5a8abb3ef409dcc",
+            "research/uncomputation/tree_clock_tools/checked/Offers.v": "78552bbf5fe2d9f2e8b96aa047c05a6b81611ae839e2a81ac4b5be6416238ac6",
+            "research/uncomputation/tree_clock_tools/checked/Drawer.v": "b3d9c6758d8f18a5dd891b35f2fc5eefda0cdb48517dcf279bcd4f9d6027b660",
+            "research/uncomputation/tree_clock_tools/checked/check_supply.py": "6c8dc9799236e5b3f93e29a4c8642a57f0e5d62bf5b0f948626501fb3c488161",
+        },
+        replay_tree_offers,
+        requires=("TREE-WEAVE",),
     ),
     "TREE-SPARE": Review(
         "90b9756658ef8fa544dd7b48a35ba08e2d9b192021debb84210f5115236b5100",

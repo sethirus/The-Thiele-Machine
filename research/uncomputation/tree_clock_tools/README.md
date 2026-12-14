@@ -1000,6 +1000,72 @@ coverage of the final comparisons. A bad graph or a missing class
 of finishes could otherwise make the exclusion too cheap. A successful
 C++ run cannot by itself close T35-DIST.
 
+### Which tickets does the visit search need?
+
+The [two walks in the book](../../../monograph/tree_offers.tex) reach
+the same leaf. They let you try the comparison with a pencil.
+At floor one the long walk still remembers a high of three. At floor
+two both walks remember nothing. On the next placement the two
+entries for floor two become two, even on the walk that once had three.
+
+[Offers.lines](checked/Offers.v) proves that comparing all the entries
+with blanks read as zero is equivalent to covering all the suffix peaks
+at every positive floor. The whole walk still has to fit the stock.
+The same next load preserves the comparison. On the empty board the
+start ticket covers a return for free. On a general graph a second
+card labelled zero could have different arrows. It still needs a ticket
+on that very card.
+
+[Drawer.quote](checked/Drawer.v) checks the finite version. Supply
+the graph, its loads, the finishing test, the time limit and stock,
+the drawer on each card and the final offers. For every ticket before
+the deadline, every arrow has to lead to a covered ticket. At a finish
+an offer has to cover the ticket, even at the deadline. The checker
+uses the actual destination load to write a new list of highs. A
+shorter list is padded with zeroes for comparison. The proof follows
+an arbitrary walk from the empty start. At each step the representative
+takes at most the elapsed time. The induction works even if the drawer
+contains tickets no walk could earn.
+
+Try it on a fork with two leaves. Both leaves must be down to place the
+parent and both must come back to leave it alone. In four moves the
+checked offer list for that finish is empty. In five, put down the two
+leaves and the parent and pick the leaves back up. The checker also
+accepts a free offer for that same five-move test. It only promises
+that **every walk has an offer**, so that free ticket cannot establish
+a route. Removing the ticket on one side of the fork fails even if
+the other side can still reach the parent.
+
+Run `python3 checked/check_supply.py` for the general proofs and the
+fork, including the kernel replay. The
+[additional tests](../../../tests/test_tree_offers.py) send damaged
+drawers to the C++ check and compare packed entries against backward
+counts on the original walks.
+
+The large runs use a separate check in [visit_search.cpp](visit_search.cpp).
+It reads the saved tickets in card order, unpacks each high and looks
+for coverage without using the queue, packed update or packed comparison.
+It checks arrows to empty as well as those the search actually queued.
+The counts below refer to visits to a card with a particular ticket.
+The same arrow can have many tickets. These are program checks on
+the supplied graphs. The large drawers have yet to pass through the
+formal checker.
+
+| Stock | Tickets | Required arrows | Finishing tickets | Final offers |
+| ---: | ---: | ---: | ---: | ---: |
+| 11 | 6,259,902 | 44,220,645 | 1,882,258 | 606 |
+| 12 | 19,999,659 | 155,755,664 | 7,330,984 | 1,910 |
+
+For this comparison I reused the two saved graph streams. To make
+them afresh, use the two `visit_search.py` commands above. The graph
+format uses native byte order. These are the SHA-256 sums of the
+little-endian inputs to the replay, in order of increasing stock.
+
+```
+5125973b049d16219a11299c360afde40310604f1c467eb06666baef5d0a6812
+b540ae5f73e74745caf6e1f8cbbc8e9c113e7ae3ec45fce0bcaa39baa3e0c953
+```
+
 ### Getting a schedule back from a table entry
 
 [Plan.v](checked/Plan.v) adds a second specification of the answer.

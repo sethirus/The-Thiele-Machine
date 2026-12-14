@@ -99,15 +99,80 @@ Word allowance(Word p, int count) {
 }
 
 using Offer = pair<int, Word>;
-vector<Offer> frontier() {
+// Replay the local conditions of Drawer.check on unpacked entries.
+// Do not use the search's step(), below(), length() or queue order here.
+struct Ticket {
+    int time;
+    array<uint8_t,12> highs{};
+};
+
+Ticket unpack(int t, Word p) {
+    Ticket a{t};
+    for (auto &h : a.highs) {
+        h = p % 16;
+        p /= 16;
+    }
+    if (p) throw runtime_error("ticket exceeds twelve places");
+    return a;
+}
+
+bool covers(const vector<Ticket> &row, const Ticket &need) {
+    for (const auto &a : row) {
+        if (a.time > need.time) continue;
+        size_t i = 0;
+        while (i < a.highs.size() && a.highs[i] <= need.highs[i]) ++i;
+        if (i == a.highs.size()) return true;
+    }
+    return false;
+}
+
+using Drawer = vector<vector<Ticket>>;
+void verify_drawer(const Drawer &rows, const vector<Offer> &offers, int limit) {
+    if (stock < 3 || stock > 12 || rows.size() != cards.size() ||
+        cards.at(1).load || !covers(rows.at(1), Ticket{0}))
+        throw runtime_error("bad starting ticket");
+    vector<Ticket> quotes;
+    for (auto [t,p] : offers) quotes.push_back(unpack(t,p));
+    uint64_t tickets = 0, edges = 0, finishes = 0;
+    for (size_t i = 1; i < cards.size(); ++i) {
+        const auto &c = cards[i];
+        for (const auto &a : rows[i]) {
+            ++tickets;
+            if (a.time < 0 || a.time > limit || c.load < 0 || c.load > stock)
+                throw runtime_error("bad time or stock");
+            for (int k = 0; k < 12; ++k) {
+                int h = a.highs[k];
+                if (k < c.load ? (h < c.load || h > stock) : h != 0)
+                    throw runtime_error("bad count on ticket");
+            }
+            if (c.root && c.load <= stock-2) {
+                ++finishes;
+                if (!covers(quotes,a)) throw runtime_error("missing offer");
+            }
+            if (a.time == limit) continue;
+            for (int j : c.edges) {
+                ++edges;
+                int n = cards.at(j).load;
+                if (j == 0 || n < 0 || n > stock) throw runtime_error("bad destination");
+                Ticket b{a.time+1};
+                for (int k = 0; k < n; ++k)
+                    b.highs[k] = max(n, int(a.highs[k]));
+                if (!covers(rows[j],b)) throw runtime_error("uncovered arrow");
+            }
+        }
+    }
+    cout << tickets << " tickets, " << edges << " arrows, " << finishes
+         << " finishes covered on the supplied graph." << endl;
+}
+
+template<class Save>
+vector<Offer> frontier(int limit, Save save) {
     vector<vector<Word>> seen(cards.size());
     vector<Offer> now{{1,0}}, next, out;
-    // All 63 nodes are placed. At most stock-2 remain on the other
-    // side, so that side already needs 126-(stock-2) moves.
-    int limit = target-2-(126-(stock-2));
     for (int t = 0; !now.empty() && t <= limit; ++t) {
         next.clear();
         for (auto [i,p] : now) {
+            save(i,t,p);
             auto &c = cards[i];
             if (c.root && c.load <= stock-2 &&
                 none_of(out.begin(),out.end(),[p](Offer x){return below(x.second,p);}))
@@ -317,7 +382,15 @@ int main(int argc,char **argv) {
     const int visit=stock==11 ? 369 : 344;
     read_cards();
     target=visit+1;  // include the known walk in the second comparison
-    auto offers=frontier();
+    // All 63 nodes are placed. At most stock-2 remain on the other
+    // side, so that side already needs 126-(stock-2) moves.
+    int limit = target-2-(126-(stock-2));
+    Drawer rows(cards.size());
+    auto offers=frontier(limit, [&](int i,int t,Word p){
+        rows.at(i).push_back(unpack(t,p));
+    });
+    verify_drawer(rows,offers,limit);
+    rows.clear();
     cout<<offers.size()<<" offers before the pair test"<<endl;
     target=visit;
     if (!check_bound(offers)) return 1;
@@ -325,4 +398,5 @@ int main(int argc,char **argv) {
     ++target;
     if (check_bound(offers)) throw runtime_error("search excluded a checked visit");
     cout<<"As required, raising the proposed floor by one failed."<<endl;
+    return 0;
 }
