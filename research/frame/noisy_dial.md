@@ -41,6 +41,25 @@ on any mismatch. Each result has the following scope.
   times this solution is increasing in the positive semidefinite order
   and concave in X. The proof constructs the solution before using the
   square expansion. It never inverts an unshifted singular operator.
+* [LogGain](LogGain.lean) integrates the logarithm through both endpoints.
+  For x positive put r=(1−t)/t. The transformed integrand is
+  (x−1)/(1−t+tx), the derivative of log(1−t+tx). Its denominator is
+  positive even at zero and one. Multiplication by t² gives
+  t−1/(x+r) in the open interval. This lets us compare integrands
+  without ever dividing by zero at an endpoint.
+* [AxesGain](AxesGain.lean) changes to each matrix's own eigenbasis.
+  The real trace pairing is preserved. Each shifted coordinate has
+  multiplier (1−s)xᵢ+s xⱼ+r. The sum of the squared entry magnitudes of
+  the transformed T is the original squared norm.
+* [MatrixLogGain](MatrixLogGain.lean) compares the integrands in the
+  original coordinates. The constant t times the squared norm is the
+  same for every matrix in the comparison. Subtract the shifted inverse
+  form, divide by t² on the interior and integrate. The logarithm form
+  is increasing and concave on positive definite matrices.
+* [HessianGain](HessianGain.lean) integrates over s, matching the double
+  sum of the displayed curvature formula on the page. The comparison
+  holds for the entire sum, including tied eigenvalues. It does not yet
+  identify the expression as the derivative of the trace function.
 * [BlockGain](BlockGain.lean) handles the two uses of concavity, the
   coordinate estimates by Cauchy–Schwarz, trace normalization, the reduction
   for an arbitrary corner and the combination of the induction bounds.
@@ -58,9 +77,8 @@ on any mismatch. Each result has the following scope.
 
 ## What still has to be checked
 
-Row 91o stays open. Formalize the trace Hessian on the fixed space of
-matrices, including repeated eigenvalues. Prove the convergence of the
-integrals of the shifted forms there. Show the sign average
+Row 91o stays open. Identify the checked sum with the second derivative
+of the trace function and justify integration along the block path. Show the sign average
 and singular-value reduction on the actual blocks, including the limit
 at a zero eigenvalue. Prove the trace weights for the Pauli generator,
 the moment derivative, the combination across all wire counts and the

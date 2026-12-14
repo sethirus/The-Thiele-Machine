@@ -1034,7 +1034,7 @@ def replay_voting(root: Path) -> str:
 WRITTEN = {
     BOOK: "324226a821d6734781cd25e6dec31d9e220bea2fbc21035fb8c17677fc957c41",
     SPEC: "ea7b54f1be9f64687823aa7a094bd2039aa7f782e9ff8ab9127079e769a33ac4",
-    MAP: "52920d803a96865c59137a96617443113694a9a51a6f0903be8b3b798274424b",
+    MAP: "ee84ef7a60fcfbe3db815301198f516bbf7355683f3faf2821c833ac028225f8",
 }
 
 TREE_BRANCHES = {
@@ -1721,6 +1721,86 @@ STOPPING_SCOPES = {
     "X:thiele_machine_math_spec:spec:toll-follows": "610cf8fb100b1002d816b51cb2cceef502610da6dd34514571ff64c422a1da11",
 }
 
+COUNT_EVIDENCE = {
+    **WRITTEN,
+    "research/frame/check_counts.py": "d75efa90d7a4c2f5893a355116ce6bf102aece579beae811354909d6214919b7",
+    "research/frame/counts.md": "34a8ab958f175069e7168f7ae55ea44ab665a6786a5e864519212b723069db2a",
+    "coq/kernel/nfi/UniversalCertificationCost.v": "77e044962562770fe1c5dbc417aacd21d810962c05c468d859d7148a014889cf",
+    "coq/kernel/nfi/CommitmentVsErasure.v": "f6b77b168c45d04755eb586067cbea84d48ff7babc605e695e3b55a1d493c390",
+    "coq/kernel/nfi/PermanentCertification.v": "0bc1a8ff2d6ca6773b7f5e487f75fee39c77b83f2467f0ffd987eaa7202ff277",
+    "coq/kernel/nfi/CostSemanticsComparison.v": "c65bc000c557b24e4b69f9d4fa60858ef8f5a18da6e62adea72dd492b5daf3bd",
+    "coq/kernel/nfi/CostFrameworks.v": "83a703c470e4dc7e28496692dbdda1b37c4eb3bb31986bf05ec8e5b8e3e22203",
+    "coq/kernel/nfi/DecisionTreeBound.v": "f90c82d2dbfc53d90a642672d10be76e3e81a871087c8f4c4cb4fc694ce5c4d1",
+    "coq/kernel/foundation/NecFFloor.v": "608519cd29ef259a38a41668fcc266102085f4bd6af399f69986cfce48923ff6",
+    "coq/kernel/foundation/NecFCounter.v": "88ce66ee33aad246ec17c88e7dc1918cc4bb72d771df2765b1a64823d7706eb1",
+    "coq/kernel/foundation/NecFPaperToys.v": "7ac88b61ecddfdd5b00f79acf6f8e8a74aa3ec12c773bb685c48df5aad0854b7",
+    "minimal/NecTPartition.v": "8f06dad8fee168ce4ffb572ac5e92cf19289ff78c6b6a5e60bc2572ef229a941",
+    "minimal/Grouping.v": "5db89dc033c2fbf23b401cda417d2c9a3f39ef24141883a055e7e59d6ee30fbd",
+    "monograph/checks/ch03_price_on_the_move.v": "7388828f2f4812c64e30c199da60930bcd0adab4cca40d7e7a34ef806b5b69c7",
+    "monograph/checks/ch10_walking_arrow.v": "e35aa7e3f0382d5d912ed9919944502e4de48b6d154827ec5c410f61ac99bc15",
+    "monograph/checks/ch11_one_price_per_button.v": "346cd210c4891ab157a9c351586e674fad5976e0b20e0de0818d5dce12e0a60a",
+    "monograph/checks/ch12_count_the_rivals.v": "2237d7bc9c216188c1ce2ef5307e10cd5d52dd99ce6fad679948a6ea00bf28b6",
+    "research/frame/CountRuns.v": "ef13d816607ca390762b2bb6d7ca7bc932b47a041f7761959032174b252eacb0",
+    "research/frame/CountQuestions.v": "fce54f269ef359c1424d1cb8a1836ff2b2e7d2a399ce8a61e7d160eaa98e995a",
+    "research/frame/CheckedWrites.v": "92b3fe1e330c50b710b2599efbf892105873b64dfd8bd51777895d6a2a4d0e30",
+    "research/frame/Descriptions.v": "155a8d347517ea9e493681e28d57b4afebb3577fe4491041bd498d88838e6a6d",
+    "monograph/checks/ch09_settled.py": "13e7eea66c9a586a1372f601fa50f527f1fc23036c0a7f7c4004cdecd47361fe",
+    "monograph/checks/ch10_structure.py": "710a12e8861aca363d64a75665ca58f4a1d87c5964ac18c35c7c71d3f9acd280",
+    "monograph/checks/ch11_counter.py": "12e7d689112cd533a336f8d4f6438aee94a7c7f481f185905f21b6966bc3c9a6",
+    "monograph/checks/ch12_lean_on.py": "7218840655b38341eb92122f485bc66d62c227137a28c8715d88b5d4f3ef9422",
+    "monograph/checks/ch13_insight.py": "be561864b4c704ddfb497e7a3ecdf388f7d1504f70b5f8e3a7c1764de6e7b83f",
+}
+
+COUNT_SCOPES = {
+    "L-33": "33c24e004f5553b8289b782f861f0a8edb5220591a4dfc75cdbc6e946525bac6",
+    "L-35": "0c99ea922152a0f7017722b1eb871aaffa7c826b019edfa7d9fb0e87acd532f0",
+    "L-36": "3594c358fa3d5ff737d0fe32cba020c8b521a62ac1e9fd4670701ebd47e8cc07",
+    "L-39": "8ac7e5d6fefef15f3000d7f88e3509b15495981dead875074b29a313ab217cd3",
+    "L-40": "5bd93cc702508919868311eb4ccbbe6931ed0b7a508cfb7bb8225dd3da9fd9d2",
+    "L-41": "6ed18b7637b7c3ecd83a12fdf37e831d12ff3314e7b75442d295592f1e503854",
+    "L-41b": "0aac2f99894d711f8c2c20c6ba8f1cca7ee998595c0b57f0725d649884846cf5",
+    "L-43": "741a563402e503230be1a44873dcd271848299b230abb23b47b809e3956f28a0",
+    "L-44": "fa026bcd64214db5fe63693f7a289e9033ddc3a81688904abbaa3633c3653eae",
+    "L-46": "58b940984c8f9bb773765b0ef6149ca1d4a894874eee058a5c45f1d3eccfd385",
+    "L-47": "1f1e4d94dd657856524fffae9d820dd04cc8513f15fd18d0db6a2dc4332cf583",
+    "X:thiele_machine_math_spec:spec:sorter-copier": "1e37cbeb0774bb8aa9fe2401e7f25f7c180cb4e15e1b53dd8015af0d668449e1",
+    "X:thiele_machine_math_spec:spec:established-scope": "8ee4977d1d60a7bb18ed5b59d67b1231a42b0429f37cb36313e5578cf5de2865",
+    "X:thiele_machine_math_spec:spec:settled-def": "e2eea5662c390128bcc3d32f975b3129d45e904d1ae2ef6b9bc9e45e4eaf48a7",
+    "X:thiele_machine_math_spec:spec:settled": "bc8d1c5fb16bb6d4ccdfb1c6f35557cd099c19906c7f6dca37a43deb4b9c7005",
+    "X:thiele_machine_math_spec:spec:ballots": "a64bf24afe42dc623ac04b7935e570dc432ba9f7ddd4d5382cdc19e9b4a9095d",
+    "X:thiele_machine_math_spec:spec:halmos": "7b2d11a33dfe60ba6730e1e39e11d7e56f59f197e10472b170355ae02711d7d0",
+    "X:thiele_machine_math_spec:spec:order-doors": "12600dc12e4323e37d75799a13de09cb439294fc120c5b41a5616939c6720ff1",
+    "X:thiele_machine_math_spec:spec:ruler": "3aea8ba1f313afad8172e60b6faab57ff63b5f4d51eef13b439040d60dd5ad57",
+    "X:thiele_machine_math_spec:spec:one-question": "b9fa806b69db70961de6120476bb543c8eb7cfdfb04decf08cf91706f8c2978e",
+    "X:thiele_machine_math_spec:spec:question-split": "d750e05505bf17be017fa9663774110de40a1dc883f5dc9e6c0b7edb1cb70e0b",
+    "X:thiele_machine_math_spec:spec:walking-arrow": "2cd17ff1c99cbc406b475aa1ff74284541a580cba726c5fca96a4e4bf44ffb25",
+    "X:thiele_machine_math_spec:spec:mdl": "7dbae407ae07ccf7315860656ca58acf35985675cab740d6e793b309cb919529",
+    "X:thiele_machine_math_spec:spec:few-short": "9754adb4796c3a8ac9a82478a4254990f53475b803d7aeb65b0ca95175c75130",
+    "X:thiele_machine_math_spec:spec:buckets": "0635fc228613659e93b10ca034515a93e9b2c1679f7ca8d7c4f82928f6f1477f",
+    "X:thiele_machine_math_spec:spec:counter-def": "41301fb6da09bb202812f9353b58b22e3bc8ae6764bd927c9df8c0509c406d9b",
+    "X:thiele_machine_math_spec:spec:conservation": "03afdb7f7dced2f747942954d5d4f857e9386738ef6cba53516541513d6885ae",
+    "X:thiele_machine_math_spec:spec:one-count": "ff884f6ac3313a6b925b206ea165afcaf69e82c1185ee67bfff8d04c6fe39851",
+    "X:thiele_machine_math_spec:spec:counter-fresh": "fea7385f8455e4d89cf94bdf961a926ce8f6a0b9b56d97fb5cdddf8965f1de82",
+    "X:thiele_machine_math_spec:spec:counter-scope": "cba6512c9347f26c46bfda3722e555fd11f10cad7ec554e8d6de7f1a0019cab0",
+    "X:thiele_machine_math_spec:spec:switch-history": "03ca2d5e45e3ee90913a763c6d0c1f19b79da35e6fcc64c5d5c6df9c5b6e6873",
+    "X:thiele_machine_math_spec:spec:stack": "e520d8ba0c5183ea0e97e8a82b9dbd64194cbb935405eb81e5ed1ab4a134cd0c",
+    "X:thiele_machine_math_spec:spec:floor-ceiling": "54125db9ae5ce4a79a74fb12fa163462528a6361badaca41ced65cee5eae7eb7",
+    "X:thiele_machine_math_spec:spec:count-window": "2701287c62d53da27f4073800e7cfbab6a07e7a6a4ca9faa353f3fc3edff022c",
+    "X:thiele_machine_math_spec:spec:not-proves-true": "09870ab7ee4b6e3f6b125af2ca4e3fe53f7c27bfebf4d0f3e535df9b5cea82bc",
+    "X:thiele_machine_math_spec:spec:narrower-test": "aad118b69017f875fc129c6346900a0318ee9a384d580c43c7fa812c070a144e",
+    "X:thiele_machine_math_spec:spec:cards-test": "03ecce655429aeb0e262ce2c8411c4a57957e9bc5f9d23f5a55c3b1e0de2fb3c",
+    "X:thiele_machine_math_spec:spec:question-tree": "02681febad0f13e34ead6d134d55c4f9f2141f5a63fb180964ebbfe17005c29e",
+    "X:thiele_machine_math_spec:spec:share": "829180d39a1c78ef92e433ce5a7e0bdab10877026ac314f3888a3e0cb23a7287",
+    "X:thiele_machine_math_spec:spec:share-needed": "fdc41d938717e9c5b8abbe4955b44e72f563c7568de1000a2029305ab61440f4",
+    "X:thiele_machine_math_spec:spec:grouping": "054d6ae5a9830f8990069fc3a67f71cbc9ce3d130e52eedf88efb3a2ffd982ec",
+    "X:thiele_machine_math_spec:spec:insight": "31f471fe613548d0c0952f1c73807191f93f4d07a5631ed630572bb1e40bc86a",
+    "X:thiele_machine_math_spec:spec:price-flat": "0b73b95224fad7aa709aeaf15354a0e98592b3ccbf9de425d03a0685ff27ad9c",
+    "X:thiele_machine_math_spec:spec:no-wait": "49b6ac0d838135b37c423f21dd49031ed7aa900c256aa7c4a23394d81c8653ac",
+    "X:thiele_machine_math_spec:remark-after-spec:settled": "3dff581b0086c23ff3f0aa5156d3777fd3dc973afaa8c44ecc1d7cfd9e2f3571",
+    "X:thiele_machine_math_spec:remark-after-spec:buckets": "71d7b749b50bf32a38095059148f2cf9e770513ce0ad68164ae298e01ba0049b",
+    "X:thiele_machine_math_spec:remark-after-spec:no-wait": "e09c7ff4dc88df8c94a1559abaac5bc264c9d8ac74dc3e8230e7ed5d17ec83b0",
+}
+
 GATE_EVIDENCE = {
     **WRITTEN,
     "research/frame/check_gates.py": "1f8d559353d9cf6775408c0174c03d06eb0503ac520e5f57b6c673d5c3fc0a7a",
@@ -1983,6 +2063,8 @@ KEEPING_SCOPES = {
 REVIEWS = {
     **{key: Review(scope, STOPPING_EVIDENCE, BatchReplay("research/frame/check_stopping.py", key))
        for key, scope in STOPPING_SCOPES.items()},
+    **{key: Review(scope, COUNT_EVIDENCE, BatchReplay("research/frame/check_counts.py", key))
+       for key, scope in COUNT_SCOPES.items()},
     **{key: Review(scope, GATE_EVIDENCE, BatchReplay("research/frame/check_gates.py", key))
        for key, scope in GATE_SCOPES.items()},
     **{key: Review(scope, PRICE_EVIDENCE, BatchReplay("research/frame/check_prices.py", key))

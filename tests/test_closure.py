@@ -1249,3 +1249,47 @@ def test_reject_edit_during_shared_read(tmp_path, monkeypatch):
     monkeypatch.setattr(Path, "read_bytes", edit)
     with pytest.raises(ValueError, match="changed during validation"):
         gate.validate(tmp_path, items, {"L-58b": review})
+
+
+def test_count_replay_checks_all_reports_kernel_and_examples(tmp_path, monkeypatch):
+    from research.frame import check_counts as batch
+
+    assert "CheckedWrites.established" in batch.SPEC["sorter-copier"]
+    assert "CheckedWrites.wrong" in batch.ROWS["33"]
+    assert "CountQuestions.two_blocks" in batch.SPEC["question-split"]
+    assert "CountRuns.endless" in batch.ROWS["40"]
+    assert "CountQuestions.lose" in batch.ROWS["43"]
+    assert "CountQuestions.capacity" in batch.ROWS["44"]
+    assert "CountRuns.board" in batch.SPEC["no-wait"]
+    for key, names in batch.CLAIMS.items():
+        review = gate.REVIEWS[key]
+        assert names and review.replay.key == key
+        assert review.replay.script == "research/frame/check_counts.py"
+        assert set(batch.SOURCES.values()) | set(batch.EXAMPLES) <= review.files.keys()
+
+    wanted = set.union(*batch.CLAIMS.values())
+    closed = "Closed under the global context\n" * len(wanted)
+
+    def run(cmd, **kw):
+        assert kw["check"]
+        if cmd[0] == "coqc":
+            output = closed if failure != "assumptions" else closed + "Axioms: extra\n"
+        elif cmd[0] == "coqchk":
+            assert all(name[:-2].replace("/", ".") in cmd for name in batch.SOURCES)
+            if failure == "kernel":
+                raise subprocess.CalledProcessError(1, cmd)
+            output = ""
+        else:
+            output = "failures: 0\n"
+            if cmd[-1].endswith(batch.EXAMPLES[-1]) and failure == "example":
+                output += "failures: 1\n"
+        return subprocess.CompletedProcess(cmd, 0, stdout=output)
+
+    monkeypatch.setattr(batch.subprocess, "run", run)
+    for failure in ("assumptions", "kernel", "example"):
+        with pytest.raises(subprocess.CalledProcessError if failure == "kernel" else ValueError):
+            batch.reports(tmp_path)
+    failure = None
+    assert batch.reports(tmp_path) == list(batch.CLAIMS)
+    assert (tmp_path / "Reports.v").read_text().splitlines()[1:] == [
+        f"Print Assumptions {name}." for name in sorted(wanted)]

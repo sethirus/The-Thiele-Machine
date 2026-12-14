@@ -17,6 +17,10 @@ REPORTS = {
     "InverseGain": ("trial", "optimum", "order", "bend", "limit"),
     "ShiftedGain": ("formula", "symmetric", "lower", "unique", "onto", "inc", "mix",
                     "square", "solution", "comparison", "shifted"),
+    "LogGain": ("log_integral", "change", "integrable", "integrate", "expand"),
+    "AxesGain": ("preserve", "transport", "positive", "entry", "mass", "spectrum", "evaluate"),
+    "MatrixLogGain": ("integrable", "eigenvalues", "common", "pointwise", "comparison"),
+    "HessianGain": ("entries", "continuous", "formula", "comparison"),
     "BlockGain": ("diagonal", "compress", "average_signs", "normalize", "arbitrary",
                   "induction_step"),
 }
