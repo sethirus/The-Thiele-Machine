@@ -1,0 +1,91 @@
+\paragraph{Which button owes the penny? (111b--111c)}
+On each side give a button price one if it can raise that side's
+reading somewhere and zero otherwise. Assume we can decide that test.
+For a proposed joint reading list the buttons that can raise it.
+Each must be on its own side's list of paid buttons, and that inclusion
+suffices, since it pays for every joint rise. The two tests needn't
+succeed at the same state. Advance a pointer from blank to ready to
+done, leaving done fixed. Its flag says yes at done. Keep the other
+flag up and ask whether it is up and the pointer has reached at least
+ready. The first press settles that question. The second possible
+advance is why the button costs a penny.
+
+If a wire makes a part perform a sequence of its own moves, transitivity
+carries its reading forward through the sequence. A zero bill would
+make every move free, hence comparable in reverse as well, ruling out
+a strict rise. This counts the part's moves. To see why a joint price
+list deserves its own check, give a copier commands to write either
+bit. Both settings can reach each other, so no permanent reading can
+rise. Now allow just copying a latch, which can be set but never
+cleared. Read yes when both bits are one. Once there, neither command
+can change the answer. Copying takes both $(1,0)$ and $(1,1)$ to
+$(1,1)$. The first input forces the copy command onto the paid list.
+
+\paragraph{Which arrangements agree? (111d--111f)}
+Keep both records, ordered coordinate by coordinate. Give each a yes
+test preserved by increases. A command names its part and keeps its
+price. Beside one another both parts are free to move. In a stack an
+upper call waits for a lower yes. A blocked call spends its price
+and changes nothing. In either arrangement a rise is a rise of the
+moving part, so permanence and the toll carry over. A witnessing run
+of either neighbour still works beside any fixed state of the other.
+In a stack this argument works for the lower part. A rise needn't
+turn the joint yes test on.
+
+Let the joint test require both yeses. Exchange neighbours or regroup
+three of them by matching the same states and calls by part. A call
+changes just its addressed state, and the test asks for all three
+yeses in either grouping. For a stack of three, the permissions from
+bottom to top in either grouping are always, bottom yes, both below
+yes. Thus these matches and their inverses preserve the steps, prices,
+record comparisons and tests. A one-state yes with no calls has no
+rise. Deleting its coordinate preserves everything above, beside or
+below a part. Asking only for the upper yes would spoil that result
+with this blank on top of a cup initially down. An unchanging no
+under a cup blocks its rise, whereas above the cup it cannot.
+
+Put two stacks side by side. Compare a single stack of two shelves
+whose upper calls require both lower yeses. Replay a shelf run on
+the separate stacks. Copy lower calls and permitted upper calls.
+Omit blocked upper calls. After each call all four states agree and
+we have spent at most the original bill. With both lowers up we
+can copy every call from then on. From four down, raising the left
+pair alone works only on separate stacks, since the right lower cup
+would have to rise and stay up to allow a shared upper call.
+If either lower yes suffices, replay in reverse direction by the same
+argument. The shelf can now raise upper left on lower right alone.
+Giving each upper call its own lower test restores equality call by call.
+
+\paragraph{What the observer misses (110, 110b--110e)}
+For any allowed start and available move, take a flag initially down
+and set it on every move. The first move witnesses a rise even on a
+self-loop. Every call costs one and the flag never falls. Dropping
+the flag after each step leaves exactly the original next state,
+hence the original run by induction.
+
+For a separate check use a state $(s,r,b)$ consisting of the original
+state, a record in a preorder and a bill initially zero. Original
+moves act only on $s$ and are free. A check leaves $s$ alone, adds
+its posted price to $b$ even on failure, and on success applies its
+inflationary update to $r$ (each old value lies below its update).
+Charge at least one for any check capable of a strict rise. These
+rules give permanence and the toll by cases. A reachable rise gives
+the remaining witness, since the earlier values lie below the value
+just before the rise.
+
+Erase check calls from a run. Induction on calls gives the same
+original start, moves and finish. Stop just before a successful
+strict rise, then compare stopping just after it. Those three visible
+facts agree. The two records differ even up to mutual comparison
+and the bills differ by at least one. A function of the three facts
+must give the same reply twice. Conversely any original run without
+checks leaves the initial record and zero bill intact.
+
+Store the reading on the original states instead. Given a strict
+rise from $u$ to $v$, adding a new command constantly returning $u$
+makes the reading fall at $v$. A free command constantly returning
+$v$ gives an unpaid rise at $u$. Neither trial changes old commands.
+A tape table permits this argument only given an unused entry and
+a legal action there witnessing the indicated change. Extra commands
+confined to $s$ preserve the separate construction, since the same
+case proof applies and its old witness still runs.

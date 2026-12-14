@@ -1033,8 +1033,8 @@ def replay_voting(root: Path) -> str:
 
 WRITTEN = {
     BOOK: "1091013578d9cc9c7c7b28f7fd0678bbebaece7883c04a281ef21723af20af6d",
-    SPEC: "7ad8bd66ff9016bc6228ebc9d389be544ee2c02e37cbe0530e590b9dc46e0cda",
-    MAP: "4605d279325020793fd54e7b08e57792b1c33610648c06fcf14582d29ab89aa6",
+    SPEC: "8b341f7a0b276071606e87d041f8d9aa204870f89dad20f241db011b5c5967b1",
+    MAP: "7758165b67369a6f8e5aab3646a5cb4c581ca607960400fb8ad4cdafa9e545f4",
 }
 
 TREE_BRANCHES = {
@@ -1673,7 +1673,7 @@ class BatchReplay:
 
 STOPPING_EVIDENCE = {
     **WRITTEN,
-    "research/frame/check_stopping.py": "53554e3e36c2f26a2492b9c5676562561d96fd2670f215fa725f5502c0f436b9",
+    "research/frame/check_stopping.py": "c5e475fc6b5fa25681b0c4a38d1c02bef65455dae4cc08f503fd1cde31822c61",
     "research/frame/stopping.md": "e21838f3f3cc4c57aaeb5b650f8bb2228224a5577f8bde52e1e1b7f435dd70a4",
     "monograph/checks/ch01_04.py": "dfe22234977f5c5136d410531a83ea7fbe429a7f6be192687378d752e9ce5d7c",
     "coq/kernel/nfi/UniversalCertificationCost.v": "77e044962562770fe1c5dbc417aacd21d810962c05c468d859d7148a014889cf",
@@ -1691,6 +1691,7 @@ STOPPING_EVIDENCE = {
 }
 
 STOPPING_SCOPES = {
+    "X:thiele_machine_math_spec:spec:stop-slips": "5dd818836e0224e86c1c10089ab2bbd38bcab27fdf74697a0585137c00143b43",
     "L-1": "1f2f445ba4d3310797b9126c5e99c71a625b045d1864da98e77dcfed18ac06a3",
     "L-2": "7bae19c12646cc48e909ca6ab016f31201099adab93f171bfc3576e31d242632",
     "L-3": "98967b46ac0888bb75a1ce708332a4712338d2ef5986fecfaa7900d0c8452703",
@@ -1799,6 +1800,69 @@ COUNT_SCOPES = {
     "X:thiele_machine_math_spec:remark-after-spec:settled": "3dff581b0086c23ff3f0aa5156d3777fd3dc973afaa8c44ecc1d7cfd9e2f3571",
     "X:thiele_machine_math_spec:remark-after-spec:buckets": "71d7b749b50bf32a38095059148f2cf9e770513ce0ad68164ae298e01ba0049b",
     "X:thiele_machine_math_spec:remark-after-spec:no-wait": "e09c7ff4dc88df8c94a1559abaac5bc264c9d8ac74dc3e8230e7ed5d17ec83b0",
+}
+
+COMPOSITION_EVIDENCE = {
+    **WRITTEN,
+    "research/frame/check_composition.py": "43363228e4382a01bbede0b1d2741ae3f07690a4acd1248ac307b32f38f94b25",
+    "monograph/joined_readings.tex": "18ee327c60536b2da831b9755b2422b399d74da431e57d6a29e348f261e82348",
+    "coq/kernel/nfi/UniversalCertificationCost.v": "77e044962562770fe1c5dbc417aacd21d810962c05c468d859d7148a014889cf",
+    "coq/kernel/nfi/CommitmentVsErasure.v": "f6b77b168c45d04755eb586067cbea84d48ff7babc605e695e3b55a1d493c390",
+    "coq/kernel/nfi/PermanentCertification.v": "0bc1a8ff2d6ca6773b7f5e487f75fee39c77b83f2467f0ffd987eaa7202ff277",
+    "coq/kernel/foundation/AxCore.v": "206d8c50ac28f87f0fb37bd24f81dd197ff8db554052c204d48c96d4c6dfa382",
+    "coq/kernel/foundation/AxMerge.v": "79a880bbef2206800465b0082a69109fcc57e69aa2eeff03a7a6d23c04266e56",
+    "coq/kernel/foundation/AxThiele.v": "53b8d9c155b7eb0753cddff87413c74ee5936605868be09090acaaff24d33eab",
+    "coq/kernel/foundation/ProperSubsumption.v": "3a1c2e6e211aefe25553555b0bea24668ad66f5cd6aad6db16057d9c82432205",
+    "coq/kernel/nfi/ShadowLift.v": "0bff364aae4a154beafa7f65cb7d054d768e0951ca7d928b2e9acb7d391b6468",
+    "coq/kernel/nfi/ShadowTuring.v": "47a78387c0dea4c4658d8093ef650d85dcf25366b23c1217395b6e8db8266460",
+    "coq/kernel/nfi/TuringComplete.v": "cdad37362dd41ac1c4928dbb1470a0e35a1e2e87ad0ef0b72d3329d6e9c19f90",
+    "coq/kernel/nfi/PreorderShadow.v": "eca8942217320d67c2c0a55d19f6c73a3807239ca0bd59139829d778c2758662",
+    "coq/kernel/nfi/PreorderTuring.v": "979ed1534c262db70c28f5cbc61e4aa0ed29f52fdcacb7019e82624cc987651c",
+    "coq/kernel/computability/WLang.v": "c6159d788542b506f5ec8f29b11e4da12123fbce904456c347f5da3c582e5fb1",
+    "coq/kernel/computability/WLib.v": "3b515b3d929151f1ab08055093d64b797b3b7672dd89cf4016ee1c707a12a708",
+    "coq/kernel/computability/WTuring.v": "7b9b2e9bb6a0c405debfa813d318430e6a796c15b77a9e91b4ee91ddff0a2f1d",
+    "coq/kernel/computability/UInterp.v": "21533b8159d5ea4da187d21836ffc7c8f5e2d047df32bee53488e24e9a128ff6",
+    "coq/kernel/computability/Universal.v": "5e88781cb9bb79e59ee3ed000bd52128f7210ca4c10bb6ac15704b86841f3e0a",
+    "monograph/checks/ch23_shown.v": "8483e4efcaedc91fcc8a82fadc09bed9cfb728a0af2ca0929df88a6e44d2f7ff",
+    "monograph/checks/ch23_wired_together.v": "21aa2d93fee410fa6f81dce5ec443e5bc5f024deca78027c4793edd93904a936",
+    "monograph/checks/ch23_final_answers.v": "61460d25b1edf905cba14770267f0ec18dba6bc5abf07a18579e33e78f0f3190",
+    "monograph/checks/ch23_pair_exact_test.v": "a053c0c281ca8b482fd2e446440a994190ac30579822b3883bf9b99f3810da54",
+    "monograph/checks/ch23_what_a_run_computes.v": "f02dc7cee1506a18bcc95308f19ddb36db1a32a829a372000b51f102a7f5de93",
+    "monograph/checks/ch16_the_next_level.v": "bd452b2fabb4e382f13a21f9720099c1fd0ae4f1ede179929ffd8bc545121555",
+    "minimal/NondetChairs.v": "7aedebc1f94114f28ca9575a1d5cbc3277cacd0052317fb41a6473cb7f786a22",
+    "minimal/VerifierSmall.v": "2714d571dd0f745442c498a3e2c2f837e8ffdb7836768f6b4901811e433acee6",
+    "research/frame/Closing.v": "f9722a436a46437fc0f9656f7977c311c59fa5f277d495601cbaec4f0d4b54a7",
+    "monograph/checks/ch23_shown.py": "3808a9a5440af3dc0fa4d1562c2355c70110acb9446fe54383a64a15dbccb833",
+    "monograph/checks/ch23_what_a_run_computes.py": "893216b283f16cdd8a4fc7cdac64f78eab1c7566b93fd4098bcb8392ebdcb788",
+    "monograph/checks/ch23_record_beside.py": "323b41104d0e6d84b6f43063346ac0597a0b453df89067f6aa6f5ce24a410ce1",
+}
+
+COMPOSITION_SCOPES = {
+    "L-109": "3a13bfc93ca22895072c1dddcde22bcbb13d2de2a6049a55848df93c1a89bffc",
+    "L-110": "bf0959ae9117e055ce88ea5792d303351af696e3121e98574bc3dec2075c428e",
+    "L-110b": "2dd3e10ac27e23eed9186c605d7cf8308aff3be51fbd895fe9c57e981a031d2a",
+    "L-110c": "8b9ec220854adcbd8ee4d28a396ebb097ab73a0ff72f180348ec98baeb5f0be3",
+    "L-110d": "5f63aa3376d78f30285cefb89f27b0ac177121115c57e05835ce5af66cf1050a",
+    "L-110e": "d5545e1472d87cd494d0a2cb33ec5a79c3ba970f8cc2349dc7e52a637c01f229",
+    "L-110a": "c8982865f0fffda551a0a26cc1bf7c1c5c6ee262040abf0c31a9bb69e8704527",
+    "L-111": "765cbbee399058b2c8ac20cb4562832915d28136eb0d3211cfeb3f60b760e53b",
+    "L-111b": "d903bf5831d5adacf60ac9fb5d47f1333b1e8ecb0e934978aa03c1a49c9233cf",
+    "L-111c": "f4abce4916ad42c43250bc53aca07371f5bf214e2d34b798d808c8fe15eb2fe6",
+    "L-111d": "aa1748e5a619e733f176709f1d9ac74d14baf3960f25308b00178b1f74d150f8",
+    "L-111e": "f8cc266337039ff89938537e6819369ddecbac10b2a9328eba274a6c2b117b98",
+    "L-111f": "110cf66aca6ca4d622a97316b2543625221311079b2d6f0d7e89c1759f33dd91",
+    "L-112": "c15b861e5efe590499593242204a3b1f918404051cb55dac2dd6628cfc6bf98f",
+    "L-115": "12e15f7599709ea5b8ae93e56bb686eb4eeb2577ac7e12901c9a00a0591aa094",
+    "L-115b": "94853d5cb8dd61966bf95ead6c70ed3d81c3619a9e447b3d60abdc303b4e522d",
+    "X:thiele_machine_math_spec:spec:pair": "63da412693e53b5d770df82d480c8cef253040045998ea97df25a214b0f07be3",
+    "X:thiele_machine_math_spec:spec:branch-choice": "5b5683e1ce4ae6c159c5bcfdabea97d2fdbe0b01eca17f0d074620743c4f14e8",
+    "X:thiele_machine_math_spec:spec:branch-run": "e832c549519bf70e1b5347b41416aafd14df989a87a7d9c50d9b2ee5bfb7f0da",
+    "X:thiele_machine_math_spec:spec:turing-marks": "8bb873e0a2e6491da0ac12ce131c6990d986903885de0a30fb59bbde4e6e1019",
+    "X:thiele_machine_math_spec:spec:blind-turing": "55a6d1c0639c5a4d44952d91f74ab017c1f12e16fe9e457319e41720a1ccf7ae",
+    "X:thiele_machine_math_spec:spec:blind-stop": "0574bd210a30675c9cb7ec796c2c5fe00e0551d3f4c56592caa33d749e1caa42",
+    "X:thiele_machine_math_spec:spec:final-answers": "1b969f5d5a856ba6436ae094c3a2a9233fc5f1d9ee31b341a6cfdb067146be8f",
+    "X:thiele_machine_math_spec:spec:three-definitions": "43345313f320d77601d77d43d0e142275e1379611abb25527f9f68950e7968e7",
+    "X:thiele_machine_math_spec:spec:computes-pressed": "5a10747573a381acb8817fc207e70d69504449430521524138bca6e4bfc15dfb",
 }
 
 STRIP_EVIDENCE = {
@@ -2245,6 +2309,8 @@ REVIEWS = {
        for key, scope in STOPPING_SCOPES.items()},
     **{key: Review(scope, COUNT_EVIDENCE, BatchReplay("research/frame/check_counts.py", key))
        for key, scope in COUNT_SCOPES.items()},
+    **{key: Review(scope, COMPOSITION_EVIDENCE, BatchReplay("research/frame/check_composition.py", key))
+       for key, scope in COMPOSITION_SCOPES.items()},
     **{key: Review(scope, STRIP_EVIDENCE, BatchReplay("research/frame/check_strips.py", key))
        for key, scope in STRIP_SCOPES.items()},
     **{key: Review(scope, PEEL_EVIDENCE, BatchReplay("research/frame/check_peeling.py", key))

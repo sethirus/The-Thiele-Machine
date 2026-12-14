@@ -48,6 +48,7 @@ ROWS = {
     "12": run("chair_price"),
 }
 SPEC = {
+    "spec:stop-slips": ROWS["5"] | ROWS["6"],
     "def:thiele": ROWS["1"], "def:toll": ROWS["1"],
     "spec:fresh": ROWS["4"] | ROWS["6"], "spec:step-law": ROWS["4"],
     "spec:keeping-run": ROWS["6"], "spec:stopped-reading": ROWS["3"],

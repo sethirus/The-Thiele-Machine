@@ -1081,10 +1081,11 @@ def test_mixed_delivery_keeps_both_directions_and_the_wider_claim_open(monkeypat
 def test_stopping_batch_has_an_individual_report_for_every_entry(tmp_path, monkeypatch):
     from research.frame import check_stopping as stops
 
-    assert len(stops.CLAIMS) == 28
+    assert len(stops.CLAIMS) == 29
     assert "Stopping.membership" in stops.ROWS["3"]
     assert "Stopping.counted" in stops.SPEC["spec:run-fresh"]
     assert "Stopping.chair_price" in stops.ROWS["12"]
+    assert stops.SPEC["spec:stop-slips"] == stops.ROWS["5"] | stops.ROWS["6"]
     assert "Stopping.no_gain" in stops.SPEC["spec:all-perm"]
     proof_set = set.union(*stops.CLAIMS.values())
     for key, names in stops.CLAIMS.items():
@@ -1308,7 +1309,8 @@ def check_coq_batch(batch, tmp_path, monkeypatch):
                 raise subprocess.CalledProcessError(1, cmd)
             output = ""
         else:
-            output = "failures: 0 []\n" if cmd[-1].endswith("ch21_keeping.py") else "failures: 0\n"
+            output = "failures: 0 []\n" if cmd[-1].endswith((
+                "ch21_keeping.py", "ch23_shown.py", "ch23_what_a_run_computes.py", "ch23_record_beside.py")) else "failures: 0\n"
             if cmd[-1].endswith(batch.EXAMPLES[-1]) and failure == "example":
                 output += "failures: 1\n"
         return subprocess.CompletedProcess(cmd, 0, stdout=output)
@@ -1338,4 +1340,17 @@ def test_strip_replay_requires_word_and_board_proofs(tmp_path, monkeypatch):
     assert "StripChecks.at_pace" in batch.ROWS["T6"]
     for theorem in ("cut", "lone", "timelaw", "prices"):
         assert batch.CLAIMS["X:room_time_erasure:spec:" + theorem] == batch.SPEC[theorem]
+    check_coq_batch(batch, tmp_path, monkeypatch)
+
+
+def test_composition_replay_checks_both_table_rules_and_both_shelf_directions(tmp_path, monkeypatch):
+    from research.frame import check_composition as batch
+
+    assert "Closing.single_entry" in batch.SPEC["turing-marks"]
+    assert "Closing.other_entries" in batch.SPEC["blind-turing"]
+    assert "Closing.raises_on_first" in batch.ROWS["110"]
+    assert "Closing.branching" in batch.SPEC["branch-choice"]
+    assert "Closing.diary_witness" in batch.SPEC["branch-run"]
+    assert {"Closing.either_replay", "ch16_the_next_level.Compose.runs_go_one_way",
+            "ch16_the_next_level.Compose.the_pair_on_the_pair_never_does"} <= batch.ROWS["111f"]
     check_coq_batch(batch, tmp_path, monkeypatch)
