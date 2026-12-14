@@ -99,9 +99,9 @@ Contents
     25.9 What if you get to read the row again? . . . . . . . . . . . . . . . . . . . . . . . . 150
     25.10You can have the answer. I want my pennies back. . . . . . . . . . . . . . . . . . 151
 
-26 What’s shown, what’s chosen, what’s argued (book chapter 23)                                   179
-    26.1 What did the reader get? . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 187
-    26.2 Could the tape clerk keep the whole thing? . . . . . . . . . . . . . . . . . . . . . 189
+26 What’s shown, what’s chosen, what’s argued (book chapter 23)                                   181
+    26.1 What did the reader get? . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 189
+    26.2 Could the tape clerk keep the whole thing? . . . . . . . . . . . . . . . . . . . . . 191
 
 
 1    Notation
@@ -9807,9 +9807,7 @@ Fish the last penny out of your pocket and put it on 0. Now do everything else b
 can undo each move because the children you needed are still there when you undo it. Nobody
 below 0 needs 0. The trip home uses the very same boards in reverse with one extra penny on
 top. The cost is
-                            2 2(N − 1) − (S − 1) + 1 = 4N − 1 − 2S.
-                                                 
-
+                            2[2(N − 1) − (S − 1)] + 1 = 4N − 1 − 2S.
 
 Could a quicker way out and a completely different way home do better? Stop just before the
 last placement on 0. We’ve visited every spot below it and left room for one penny. Even if we’ve
@@ -9824,22 +9822,119 @@ every play that puts a penny on the same spot twice. If we have fewer pennies th
 want those plays back.
 
 
+Which shopping lists can I throw away? Two leaves, two slips. Each says I put a penny
+down. Same move, same price, same penny. On one I mean to keep it. On the other I owe you a
+lift. Shall I throw that first slip away? The second one even promises to give you a penny back.
+Try it on both leaves under 1. Now ask me for a way of leaving both leaves covered for good.
+I’ve just thrown it away twice.
+Here’s a test I can trust. We’re comparing ways of doing the same branch. We agree about
+whether its top penny stays. The replacement has no more down, no more staying, and every
+
+
+                                               179
+report of a high above a floor on the new slip was already on the old one. Count all the weaker
+reports too. If all that holds, keep the new slip and let the old one go.
+Suppose you catch me throwing the new one away five minutes later. What about my promise?
+The next replacement keeps it. The counts can’t go up, the reports can only disappear and the
+answer about staying is still the same. So I can take the slips in any order. If one in the pile
+already does the job I needn’t put the newcomer in. Otherwise put it in and strike out any it
+replaces. I can even miss a saving. I’ll just have more paper to carry.
+
+
+What about a list I never got to write? Here’s the nerve of it. If I strike a slip out before
+I put the next storey on the tree, there’ll be whole families of slips I never even see.
+Make two piles at each height, if you have the kitchen to spare. In the first, try every pair from
+the preceding first pile, both ways of treating the new penny on top, and throw nothing away.
+In the second, use only the preceding second pile and make the savings I described. Fix a limit
+on room. In the second pile you can also throw out any slip whose highest count exceeds it.
+Take a slip in the first pile that fits. I say there’s a slip at least as good in the second pile. For a
+leaf we just saw why. For a larger tree first look at the two slips we used to make ours. They
+must both fit. Even if we give pennies back later, a high above floor zero on either side is still
+there on the combined list.
+One storey down we can therefore find replacements for both. Put them together in the order
+we found with the hills. Any report from one side alone was already there. A report that takes
+two sides uses two witnesses we had before, so the old pair had to pay for it too.
+Make the same choice about the new top penny. The count at placement is one plus the two
+present counts. It can’t go up. If the penny stays, the two counts after the lifts are both one plus
+the numbers kept on the two sides added together. If it comes off later, the present count stays
+at the placement count and the number kept is just the sum of the two kept counts. Neither can
+go up.
+An earlier high on a floor survives the lifts exactly when the new finish reaches that floor. The
+only new high we need consider is the count at placement. So the new slip makes no new demand.
+It still fits and the second pile will keep it or a replacement. That takes us up one storey and
+proves the claim at every height.
+Finally try either test with a supply within our limit. Use two branches whose top pennies stay.
+For a visit we need room to put down the parent after the two branches fit together. For a clean
+finish we need the extra place during the whole build. Either test that works in the first pile
+works with the replacements in the second. And everything in the second pile was offered in the
+first. That tells us exactly what the pruning saves us from having to write. To use the tables for
+real pennies we still have to show that the choices we offer describe the plays we need.
+
+
+Could I do it in 782? A penny more took us from a thousand and one moves down to 783.
+That’s 218 moves for one penny. I’m going to try to get one more move out of the deal.
+Remember where we stopped to take the photograph. Eleven pennies out on the table at most,
+ten after we put one aside for 0. The two branches have to come to the same photograph going
+out and coming back. We know how to do it in 382 moves on the way out and 400 on the way
+home.
+Call the number down on the less crowded branch n. We have at least one on each side since I
+need 1 and 2 to put down 0. We have ten places at most between the two of us. So n can only
+be one, two, three, four or five. Here are the cheapest bills on the slips, with every discount,
+
+                                                  180
+including the move on 0.
+                                n      1   2   3   4   5
+                               moves 871 787 783 787 795
+
+Here’s how to get those five numbers. Make the cards as we did for ten pennies. This time keep
+eight arrival columns, eleven down to four, through height four. At height five keep five, eleven
+down to seven. Keep the rows reachable from empty with eleven. For each, record the number
+down and whether we have the top of the branch. Bring every move across. I get 5,417,821
+ordered lines at height five and 66,543 cards. Keep three highs on the slips, giving the same
+discount after every move as before. From the empty card follow all the arrows, striking out a
+slip only if the same card already has one no dearer and no higher. I get 1,001,817 slips.
+Take a card with the top of the branch covered. Pick two slips on it, one for each trip. You may
+pick the same slip twice if it fits. The second trip has only ten pennies, so throw out any second
+slip that asks for eleven. Shorten both triples the way we just tried, subtracting eight on the
+way out and seven on the way home, stopping at zero. Write down the two triples, the number
+down and the sum of the two times. Do that for every pair on every such card. Now we can
+take the cheapest price for each pair of triples and count. If we’d sorted the trips separately, we
+might be coming home from the wrong house again.
+For column n take a line with n down and one with any number from n through 10 − n. Use
+the allowance slip twice. The other line must fit beside ours going out and it must fit beside
+ours coming home. Add the two prices and one for 0. Keep the least total in each column.
+Try the actual walk. In the branch under 1 we spent 101 + 71 + 1 = 173 going out and
+103 + 75 + 1 = 179 coming home. In the branch under 2 we spent 103 + 105 + 1 = 209 and
+105 + 115 + 1 = 221. That leaves seven pennies on one side of the photograph and three on the
+other. The first three highs on the seven side are 11, 9, 9 and 10, 8, 8. Both give 3, 1, 1. On the
+three side we get 10, 10, 3 and 9, 9, 3. Both give 2, 2, 0, exactly the allowance beside 3, 1, 1.
+We’ve given the bargain hunter every chance. Cut any clean play at its last placement on 0,
+rub out any earlier moves on 0 and read the return backwards. Each side gives two trips to one
+board. Each trip is represented on the cards for that board at its price or less, with highs no
+larger. Lower highs can only make it easier to pass both tests. So one of those five columns has
+to quote us a price no higher than the play cost. Even the cheapest says 783. There goes my
+extra move.
+
+
 26     What’s shown, what’s chosen, what’s argued
 
 A clock charges every move. Give it to someone who wants a receipt for each time a box was
 raised. It can never undercharge for the raises. Can it tell the reader how many there were?
+
 Proposition 26.1 (A clock passes the floor and fails the ceiling). [shown] (a) On any machine,
 the price list c ≡ 1 obeys the toll for every reading. (b) Let a machine carry a box and a price
 list c : I → N, and suppose some step from s by i raises the box. If c obeys the toll, then the run
 ii from s costs at least 2 and raises the box once, so c(τ, s) ≤ raises(τ, s) fails.
 
-                                               179
-Proof. (a) Every move costs 1. (b) c(i) ≥ 1 by the toll; from δ(s, i) the box is up, so the second
+Proof. (a) Every move costs 1. (b) c(i) ≥ 1 by the toll; from δ(s, i) the box is up, so the second
 step raises nothing and costs c(i).
 
 Argued in Chapter 23 of the book.
 
-Proposition 26.2 (Two machines side by side). [shown] Let (SA , IA , δA ) and (SB , IB , δB ) carry
+
+
+                                               181
+Proposition 26.2 (Two machines side by side). [shown] Let (SA , IA , δA ) and (SB , IB , δB ) carry
 boxes rA , rB that never fall and price lists cA , cB that obey the toll. The pair has states SA × SB ,
 moves IA ⊔ IB , each move acting on its own coordinate, and price cA or cB according to the
 move.
@@ -9888,16 +9983,18 @@ two starting terms are distinct, and y is not free in N . The single-run stateme
 applies to one run of any kind of step, including noisy and quantum steps with infinitely many
 yes states. Steps in continuous time are not covered.
 
-                                                 180
-Thesis 26.6 (The Thiele thesis). [thesis] Every physical system, taken together with everything it
+Thesis 26.6 (The Thiele thesis). [thesis] Every physical system, taken together with everything it
 interacts with, evolves by steps that keep the even spread: on a countable set of states, the step’s
 table of chances has every column summing to one as well as every row, as in Proposition 24.3;
 for quantum states, the step is unital, Φ(1) = 1; on a continuum of states with a measure µ
-(Liouville’s, for classical motion), µ(f −1 A) = µ(A) for every measurable A, a meaning chosen
+
+                                                 182
+(Liouville’s, for classical motion), µ(f −1 A) = µ(A) for every measurable A, a meaning chosen
 there. No closed system becomes more concentrated on its own. On finitely many states this is
 weaker than the assumption that nothing is ever lost, which asks every step to be one-to-one; on
 countably infinitely many, a one-to-one step keeps the even spread exactly when it is also onto.
 On a continuum the two are independent (Remark 26.7).
+
 Remark 26.7 (On a continuum). [shown, and checked end to end in Lean] On R with Lebesgue
 measure, x 7→ x/2 is one-to-one and onto and sends a set of measure m to one of measure m/2;
 on [0, 1), x 7→ 2x mod 1 keeps Lebesgue measure and is two-to-one; and a map equal to the
@@ -9908,6 +10005,7 @@ it every state has exactly one motion for all time, the flow is one-to-one and k
 measure by the energy and time coordinates of Section 23.1. At the resting top Newton’s law
 admits several continuations. Two states at equal√distance on opposite sides moving up with
 H = 0, reach the top together at rest after time 2 3 |q|1/4 .
+
 Proposition 26.8 (Room outside a merge, where nothing is lost). [shown] Let G : M × O →
 M × O be one-to-one, written G(x, o) = (g(x, o), h(x, o)), and let J ⊆ M × O be a set of joint
 starts with g(x, o) = m∗ for every (x, o) ∈ J. Then h is one-to-one on J, so the outside lands
@@ -9936,15 +10034,16 @@ the answer is a computable box that no run from any input ever turns from up to 
 accepted and rejected inputs alike. Proposition 26.11 shows that everything in this statement
 but computability holds by definition of any process with final answers and a next state for every
 state, taken on the states its runs reach from inputs indexed by N, which are countably many.
+
 Proposition 26.11 (Final answers are a reading that never goes back). [shown] Let f : S → S,
 a set of starts, and an answer q : S → {⊥, yes, no} be given, ordered by ⊥ ≤ yes, ⊥ ≤ no and
-
-                                                   181
-each value below itself. On the states reachable from the starts, q is final (once q(s) is yes or no,
+each value below itself. On the states reachable from the starts, q is final (once q(s) is yes or no,
 q(f (s)) is the same) exactly when q(s) ≤ q(f (s)) for every reachable s. So the process, with its
 reachable states, its own step and q as the reading, is a machine whose answer no run turns off.
 
-Proof. If q(s) = ⊥ the inequality holds; if q(s) is yes or no, q(s) ≤ q(f (s)) says exactly that
+
+                                                   183
+Proof. If q(s) = ⊥ the inequality holds; if q(s) is yes or no, q(s) ≤ q(f (s)) says exactly that
 q(f (s)) = q(s).
 
 Argued in Chapter 23 of the book.
@@ -9993,10 +10092,13 @@ goes back. The figures stay on the tape by the convention he uses in writing tab
 sequence computed stays by his definition of it. Neither is held by the model’s step, and both
 are priced at zero.
 
+Argued in Chapter 23 of the book.
 
-                                                182
-Argued in Chapter 23 of the book.
-Proposition 26.15 (A machine that stops, read through whether it has stopped). [shown] Let
+
+
+
+                                                184
+Proposition 26.15 (A machine that stops, read through whether it has stopped). [shown] Let
 g : S ⇀ S be a partial step, H the states with no next step, ḡ(s) = g(s) for s ∈
                                                                                 / H and ḡ(s) = s
 for s ∈ H, and r(s) = yes exactly when s ∈ H. If some start s0 ∈ / H reaches H, then ḡ with one
@@ -10007,6 +10109,7 @@ Proof. A stopped state stays stopped, so the box never falls; the run from s0 ra
 move costs 1.
 
 Argued in Chapter 23 of the book.
+
 Theorem 26.16 (The blindfold). [shown] Let (S, I, δ) be a machine with s0 ∈ S and a list of
 moves τ such that x = run(τ, s0 ) ̸= s0 . Let Ŝ = S × {no, yes}, δ̂((s, β), i) = (δ(s, i), β ′ ) with
 β ′ = yes when β = yes or δ(s, i) = x and β ′ = no otherwise, ĉ ≡ 1, the box r̂(s, β) = β, and
@@ -10047,10 +10150,10 @@ down and a bill of zero. In the second I pressed once, with the cup now up and a
 allowed a press after stopping. The clerk stays put.
 Now let me tell you how many times I pressed. There goes my trick. In this construction the
 cup starts down and every press puts it up and costs one. After j presses the bill is j, and the
+cup is up exactly when j > 0. That’s true on the empty list of presses, and one more press
 
-                                                   183
-cup is up exactly when j > 0. That’s true on the empty list of presses, and one more press
-adds one and puts the cup up. A film with one frame per press gives the count even if the clerk
+                                                   185
+adds one and puts the cup up. A film with one frame per press gives the count even if the clerk
 never moves. The printed price of an instruction is right there on the card all along. What the
 photograph can miss is the total paid.
 What if checking the work is a separate button? Reach a place that passes the check with the
@@ -10100,11 +10203,11 @@ once the box is covered, the moves are exactly the steps of δ, so the run stops
 parts of the tape as numbers coded by Cantor’s pairing, looks up the entry for the state and the
 symbol under the head, writes, moves and repeats, and halts when no entry applies. Compile
 programs to finite tables: register x becomes a column on the tape, cell j carrying the bit for x
+exactly when j is below the register’s value, and each statement becomes a few states that walk
 
 
-                                                 184
-exactly when j is below the register’s value, and each statement becomes a few states that walk
-out along the tape, change or test the column, and walk back. The compiled table halts exactly
+                                                 186
+out along the tape, change or test the column, and walk back. The compiled table halts exactly
 when the program does, with the registers readable from its tape. U is the interpreter compiled;
 (a) applied to U gives the Thiele machine.
 (c) The program that runs the given programs in turn, the step program once for each move
@@ -10119,12 +10222,10 @@ What a run computes
 
 Throughout, (S, I, δ) is any machine, with no condition on S or I. Write s ⇝ t when t = run(τ, s)
 for some list of moves τ , the empty list included.
-
 Definition 26.19 (A question, kept and open). [chosen] A question is a subset Q ⊆ S; its
 answer at s is whether s ∈ Q. The answer is kept at s when t ∈ Q ⇔ s ∈ Q for every t with
 s ⇝ t, and open at s when some t with s ⇝ t has t ∈ Q ̸⇔ s ∈ Q. Write K(s) for the set of
 questions kept at s.
-
 Theorem 26.20 (What a run settles). [shown] For every machine (S, I, δ):
 
  (a) (kept never goes back) K(s) ⊆ K(δ(s, i)) for every s and i;
@@ -10154,13 +10255,11 @@ two looks from s on agree. Conversely, if any two looks agree, take the first lo
 Every later one agrees with it. That’s the definition of kept.
 (c). Can you walk back from t to s? If you can, the two places have exactly the same futures. A
 question kept at either is kept at both.
-
-
-
-                                                185
-If you can’t, put a pencil ring round every place from which you can get back to s. State s is
+If you can’t, put a pencil ring round every place from which you can get back to s. State s is
 inside its own ring by the empty walk. State t is outside. Could any future of t lie inside? Walk
-there, then back to s, and you’d have a way back from t. So the question Am I inside the ring?
+
+                                                187
+there, then back to s, and you’d have a way back from t. So the question Am I inside the ring?
 is open at s and permanently no at t. This gives an actual member of K(t) missing from K(s).
 Taking t = δ(s, i) gives the one-step assertion.
 (d). If the reading never goes down, following the run gives r(s) ≤ r(t). A return walk would
@@ -10178,10 +10277,13 @@ condition on S.
 
  (a) For a question Q, there is a tick T with xt ∈ Q ⇔ xT ∈ Q for every t ≥ T exactly when Q
      is kept at xT for some T .
+
  (b) Some question open at x0 is kept at some xT exactly when xn ̸= x0 for every n ≥ 1.
+
  (c) If S is finite and f is one-to-one, then xkp = x0 for some p ≥ 1 and every k, and no
      question open at x0 is kept at any xT . For any moves: if S is finite and every move is
      one-to-one, then s ⇝ t gives t ⇝ s, and K is the same all along every run.
+
  (d) If S is finite and δ(s, i) ̸⇝ s, then the move i lands two states on one.
 
 Proof. (a) The states t with xT ⇝ t are the xt with t ≥ T . (b) If xn = x0 with n ≥ 1 then
@@ -10199,15 +10301,19 @@ today’s textbooks give it] Let f : S → S and xn = f n (x0 ).
      a state shows. The run stops showing a when xT ∈ H and o(xT ) = a for some T . That
      holds exactly when the question Ba = {s ∈ H : o(s) = a} holds and is kept at some xT . If
      x0 ∈/ H and the run stops showing a, then Ba is open at x0 .
+
  (b) (figures) Let ϕ : S → F ∗ give the figures printed so far, in order, with ϕ(f (s)) al-
      ways an extension of ϕ(s), as in Remark 26.14. For a word w ∈ F ∗ , the question
      {s : ϕ(s) begins with w} is kept at every state where it holds. So the sequence computed
      begins with w exactly when that question holds and is kept at some xT .
+
  (c) (the limit) Let γ : S → A be the guess a state shows. The run computes a in the limit when
      γ(xt ) = a for every t from some T on. That holds exactly when the question {s : γ(s) = a}
      holds and is kept at some xT .
 
-                                              186
+
+
+                                              188
 Proof. (a) A stopped state steps to itself, so from xT ∈ H the run stays at xT and every question
 is kept there; Ba fails at x0 ∈
                               / H and holds at xT . (b) By induction along the run, a word that
@@ -10264,7 +10370,7 @@ one to a counter inside, starting at zero. After the first press that counter wi
 zero. If all you can ask for is the next printed answer, what did the second box do for you that
 
 
-                                               187
+                                               189
 the first one didn’t? Now give the job to someone who’s asked to count presses and let them
 read the counter. The very same counter is where their answer lives.
 What are you allowed to do after the first press? If the only thing you can do is press again and
@@ -10314,7 +10420,7 @@ forever? After any finite number of zeros it could still start printing ones and
 that. The stream that prints only zeros does have limit zero. No finite look so far guarantees
 that limit while the other continuation is allowed. What you ask to read decides which of those
 
-                                              188
+                                              190
 two answers you have.
 
 
@@ -10366,7 +10472,7 @@ deadline, we have taken on another job.
 So when the clerk gets the complete effective description, the bit can come back in the simulated
 
 
-                                                189
+                                                191
 box exactly where you left it. When the clerk gets only the number 12, which of the two boxes
 was handed over? There is a room bound here too. Lend a box any one of 2k strings of k bits,
 take the input away, and ask later for the whole string. Two different loans cannot leave the
@@ -10418,7 +10524,7 @@ prefix is the dialogue already emitted by determinism. Emit the new entry. The e
 supplies the initial reading. This construction also works when hidden data have no effective
 encoding.
 
-                                                190
+                                                192
 Remark 26.28 (Whose the pieces are). [cited] A question kept from a state on is Chandy and
 Lamport’s stable property, taken at the state where it becomes fixed either way. The relation
 s ⇝ t with t ⇝ s sorts the states into the strongly connected components of the graph of
@@ -10456,5 +10562,5 @@ Argued in Chapter 23 of the book.
 
 
 
-                                               191
+                                               193
 

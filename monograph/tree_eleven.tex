@@ -1,0 +1,68 @@
+\paragraph{Could I do it in 782?}
+A penny more took us from a thousand and one moves down to 783.
+That's 218 moves for one penny. I'm going to try to get one more
+move out of the deal.
+
+Remember where we stopped to take the photograph. Eleven pennies
+out on the table at most, ten after we put one aside for 0. The
+two branches have to come to the same photograph going out and
+coming back. We know how to do it in 382 moves on the way out
+and 400 on the way home.
+
+Call the number down on the less crowded branch $n$. We have at
+least one on each side since I need 1 and 2 to put down 0. We
+have ten places at most between the two of us. So $n$ can only
+be one, two, three, four or five. Here are the cheapest bills on
+the slips, with every discount, including the move on 0.
+\[
+\begin{array}{c|rrrrr}
+ n&1&2&3&4&5\\\hline
+ \text{moves}&871&787&783&787&795
+\end{array}
+\]
+
+Here's how to get those five numbers. Make the cards as we did
+for ten pennies. This time keep eight arrival columns, eleven down
+to four, through height four. At height five keep five, eleven
+down to seven. Keep the rows reachable from empty with eleven. For each, record
+the number down and whether we have the top
+of the branch. Bring every move across. I get 5,417,821 ordered
+lines at height five and 66,543 cards. Keep three highs on the
+slips, giving the same discount after every move as before. From
+the empty card follow all the arrows, striking out a slip only if
+the same card already has one no dearer and no higher. I get
+1,001,817 slips.
+
+Take a card with the top of the branch covered. Pick two slips
+on it, one for each trip. You may pick the same slip twice if
+it fits. The second trip has only ten pennies, so throw out any
+second slip that asks for eleven. Shorten both triples the way we
+just tried, subtracting eight on the way out and seven on the
+way home, stopping at zero. Write down the two triples, the
+number down and the sum of the two times. Do that for every
+pair on every such card. Now we can take the cheapest price for
+each pair of triples and count. If we'd sorted the trips separately,
+we might be coming home from the wrong house again.
+
+For column $n$ take a line with $n$ down and one with any number
+from $n$ through $10-n$. Use the allowance slip twice. The other
+line must fit beside ours going out and it must fit beside ours
+coming home. Add the two prices and one for 0. Keep the least
+total in each column.
+
+Try the actual walk. In the branch under 1 we spent $101+71+1=173$
+going out and $103+75+1=179$ coming home. In the branch under 2
+we spent $103+105+1=209$ and $105+115+1=221$. That leaves seven
+pennies on one side of the photograph and three on the other.
+The first three highs on the seven side are $11,9,9$ and $10,8,8$.
+Both give $3,1,1$. On the three side we get $10,10,3$ and $9,9,3$.
+Both give $2,2,0$, exactly the allowance beside $3,1,1$.
+
+We've given the bargain hunter every chance. Cut any clean play at
+its last placement on 0, rub out any earlier moves on 0 and read
+the return backwards. Each side gives two trips to one board.
+Each trip is represented on the cards for that board at its price
+or less, with highs no larger. Lower highs can only make it easier
+to pass both tests. So one of those five columns has to quote us
+a price no higher than the play cost. Even the cheapest says 783.
+There goes my extra move.

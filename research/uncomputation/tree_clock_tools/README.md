@@ -480,6 +480,74 @@ give exactly the same decisions. This is a theorem about the tables.
 It leaves open the equivalence between those tables and all the needed
 tree plays, and whether the concrete arrays implement each rule.
 
+## Checking the finite table in the proof assistant
+
+Run `python3 checked/check_corners.py` here. This regenerates the
+calculation inside Coq and runs the kernel checker from a clean
+directory. The Python wrapper supplies no table values.
+
+Think of a report (i, u) as a corner of a rectangle. Fill in every
+integer pair from (0, 0) to (i, u), edges included. For example, (2, 8)
+covers (1, 7) but misses (1, 9). A row remembers a list of corners and
+the two counts we had before. It represents the union of the rectangles.
+
+* **Can we leave out this corner?** A corner belongs to the union
+  precisely when a listed corner reaches at least as far in both
+  directions. If so its entire rectangle belongs. Consequently, testing
+  all listed corners tests inclusion of whole unions. On insertion
+  ignore a covered corner. Otherwise insert it and erase any it covers.
+  Each step preserves the union, even with repeated corners in arbitrary
+  order. For rows require agreement on retention and compare both
+  counts as well. A row fits a cap exactly when no listed height exceeds
+  it, since every listed height occurs at floor zero.
+* **Why can we work on just the corners?** Keep the reports of each
+  child and, for every pair (i, u) and (j, v), include the corner
+  (i + j, min(u + j, i + v)). Every coordinate in this rule can only
+  increase when we replace a point by a covering corner. So we cover
+  all the demands that weaker points could have made. Conversely every
+  generated corner is itself a compulsory demand. If the parent ends
+  with e down, replace each floor i by min(i, e) and include (e, t)
+  where t is the count at placement. This clips the union at e and
+  adds the whole new rectangle, exactly the rule for placing the parent
+  and making the lifts due. [Corners.v](checked/Corners.v) checks
+  the two implications for these operations.
+* **Why can we use this at every level?** A leaf makes just the corner
+  (1, 1), once for each retention choice. If every remaining row
+  represents a full-table row, the corner rule just proved gives the
+  same fact for each newly generated parent. Conversely take a
+  full-table row within the cap. Each child fits because its high at
+  zero survives the parent. Using representatives at least as good
+  for both children preserves the parent's retention class and cannot
+  increase its two counts or reports. Its representative survives
+  screening. Each deletion during insertion leaves a replacement at
+  least as good. These comparisons are transitive. Thus a representative
+  remains, completing induction. The same comparisons preserve both
+  final tests. [Packed.decides](checked/Packed.v) proves this for the
+  executable calculation, keeping the full table as the specification.
+
+For height h, use the child table at h − 1. Test both child roots kept,
+enough room for the parent at placement, and enough room for the merger
+with zero or one place reserved throughout. For each proposed minimum r,
+check success with r and failure with r − 1. A pair passing with any
+smaller supply also passes with r − 1, so these two checks suffice.
+Both calls use the same cap, at least as large as the greater proposed
+minimum. The symbolic minima in [Totals.v](checked/Totals.v) are
+
+| Height | Visit | Clean |
+| ---: | ---: | ---: |
+| 1 | 3 | 3 |
+| 2 | 4 | 5 |
+| 3 | 6 | 7 |
+| 4 | 8 | 9 |
+| 5 | 13 | 13 |
+| 6 | 18 | 19 |
+| 7 | 26 | 27 |
+
+The statement concerns the full symbolic recurrence in Prune.v.
+The separate proof that this recurrence accounts for every relevant
+legal play in both directions remains open under T35-ROOM. This replay
+also leaves the C++ implementation outside the proof.
+
 ## Bringing a lift forward
 
 This step of T35-ROOM is in review. Run `python3 checked/check_early.py`
@@ -722,8 +790,8 @@ and an actual matching walk.
 
 ## Eleven and twelve places at height six
 
-The eleven-place proof has passed the recursive kernel check. Its
-printed lower proof is still due in both editions. Twelve places remains
+The eleven-place proof has passed the recursive kernel check. The
+[lower bound](../../../monograph/tree_eleven.tex) appears in both editions. Twelve places remains
 under review, including the kernel check. Both belong to T35-DIST. The commands start in empty temporary directories. They can
 take hours and use many gigabytes of memory. Use one at a time.
 
