@@ -1,70 +1,99 @@
-# How small a tree could expose a cheaper return?
+# Why the return price changes at height 69
 
-RETURN-69 stays open. Here is a necessary test on a smaller board. It only
-goes one way. The smaller board can grant a player a move that the large
-tree would refuse.
+For each complete binary tree of height H from 69 through 133, allow H + 2
+pennies and no deadline. Count paid lifts, take a copy of the answer and
+clear the same board. [TallReturn.tall_return](TallReturn.v) gives a play
+with H − 3 marks out and two home. Every split costs at least H − 1 in
+total. This does not say every optimum has the same split.
 
-Suppose a tree of height H between 69 and 133 can be reached and emptied
-for H − 2 marks using H + 2 pennies. Reaching needs H − 3 and the return
-needs one. At a fork write h for the child height, R for the side that
-last starts from empty before the parent goes down, L for its sibling.
-Cover L and replace the parent with a strip square as in the proof for
-heights 44 through 66. Make the following changes to that proof.
+At 68 the cheapest visit costs 65 and the round trip 66. At 69 the visit
+costs 66 and the trip 68. The extra cost appears when we ask for the
+borrowed room back. The height-six construction uses free cleans of
+smaller trees, so it still works at 133 where the whole tree's free
+room requirement changes.
 
-1. At a crowded moment when R has h + 2 pennies, L has one. If that
-   penny is away from its root, then L needs at least h − 6 further
-   marks to reach its root. Indeed, the last grandchild started from
-   empty must reach height h − 1 with h + 1 pennies. For h at least
-   eight this costs two marks or more. Whenever L costs only one mark
-   it must therefore have held just its root at that moment. The rest
-   of its history is free. This argument works at the first such moment.
-   It needs no upper bound on how much R spent. See TallCut.tall_cut.
-2. At the very top R costs at least h − 3, since h is at least 68.
-   Thus L costs exactly one on the way up. By the lone-root argument
-   L consumes the single mark on the return. Covering L gives a tree
-   with h + 2 slots on the way up and h + 3 on its free return.
-3. At each subsequent fork the parent has h + 3 slots on the way up
-   and h − 2 marks. At the first parent placement at most two marks
-   remain. Both sides must stay occupied until the photograph. The
-   first side to empty would have had to pay at least one by the
-   reverse-play argument. Even one mark left cannot restore the two
-   child roots. Project all moves from the empty side onward onto the
-   two sides, ignoring the parent and strip. They share h + 3 slots
-   on the outward trip. At the photograph there is a penny on the
-   strip. Until the last penny above the children comes off, at
-   most h + 3 slots are available to them even on the enlarged
-   return. To lift that last penny both child roots must be recovered.
-   The last side started from empty must reach its root in h + 2
-   slots, costing at least h − 5 marks. See TallGuard.tall_protected.
-4. Covering L saves exactly one mark. Saving two would leave h − 4
-   to reach total height H on a tree of height h with a strip on top.
-   If h is at most 35, truncate at total height 67 and apply the
-   second price jump's strip exclusion. If h is at least 36 the
-   first root already costs at least h − 4. The rest must be free.
-   Cut down to 35 by the first jump argument, then apply the same
-   exclusion. See TallLimit.tall_price.
-5. Thus L has its free history from a lone root. It cannot empty before
-   R on the return. If R empties with something higher still occupied,
-   there is no free route to remove the last higher penny. Stop when R
-   empties and pass the observed board and both legs down another level.
-   See TallTrip.tall_trip.
+## Following the same photograph down to height five
 
-High.height_eight concludes that the following trip would have to exist.
-Reach position H − 8 on a strip fed by a height-eight tree, starting empty
-with ten pennies and at most five marks. From that same board empty
-everything for free with eleven pennies. A paid strip lift can drop a
-penny without needing its predecessor. Free moves always need support.
-The next test must cover strip lengths 61 through 125. The clean-up
-condition must be preserved when shortening a strip. Truncating the
-outward trip alone does not preserve it.
+1. Use the [earlier cuts](../../decomposition.md#why-this-covers-every-play-at-heights-44-through-66).
+   At each fork write j for the height of a child. The fork has j + 3
+   pennies on the way up. The parent becomes the first square of a
+   strip. The outward price on a height-j tree with j + 2 pennies and
+   a strip continuing to H is at least j − 3 for j ≥ 6
+   ([TallLimit.tall_price](TallLimit.v)). Thus a suffix of a cheapest
+   visit is itself cheapest even among visits ending on different boards.
+2. [TallCut.tall_cut](TallCut.v) saves a mark for j ≥ 6. If the cut
+   saves just one, the hidden branch has a free history from a lone root.
+   The old proof with j − 3 marks still applies until the first parent
+   placement costs j − 2. In this extra case take a moment when the
+   last-started side uses j + 2 slots. Its sibling has one penny.
+   A misplaced penny forces at least j − 6 further marks in that sibling
+   since one of its children starts empty. This suffices from eight up.
+   At six and seven, if the cut saves less than two, reconstruct the
+   misplaced penny for at most one mark by a clean play on its own
+   subtree and follow that sibling instead. It has spent at most one
+   more since that position. Two marks suffice, saving at least two.
+3. At the top the chosen side needs at least j − 3 marks. Exactly one
+   is saved, and the hidden side consumes the one return mark. At
+   subsequent forks the first parent placement leaves at most two marks.
+   Emptying the first side costs one by reversal. The following argument
+   applies to any such emptying, down to j = 5.
+4. [Restart.stays_lit](Restart.v) forbids a bare parent and strip from
+   then to the photograph. Otherwise omit upstairs moves to that bare
+   position, then look at the next parent placement. The last child
+   started from empty uses the entire remaining mark to reach its root.
+   The free continuation would give a one-mark climb to H after projection,
+   contradicting the first jump. With a penny upstairs only j + 2 slots
+   remain below. Regaining both child roots requires at least j + 3.
+5. [Thrift](Thrift.v) and [NoWaste.keep_both](NoWaste.v) delete the moves
+   made in a side from any time it is empty in this stretch. A free
+   change of the parent would be the only move outside that side that
+   could require it. Hence no further mark can be spent there on the way
+   up, or the deletion would give a cheaper visit. On the real return,
+   before the last upstairs penny can come off, both roots must reappear.
+   At most j + 3 slots are available below until then. The last child
+   started from empty must reach its root in j + 2 slots for free,
+   an impossibility.
+6. [TallGuard](TallGuard.v), [TallTrip](TallTrip.v) and [High.height_five](High.v)
+   keep the outward board and free return together. At j = 5 the
+   smaller game gets all three marks on the way up and need only empty
+   the strip on the way home. It has seven slots out, eight home and
+   between 64 and 128 squares above the tree.
 
-The reduction stops at eight because h − 6 falls to one at seven.
-A proof that no such trip exists would give the missing lower bound.
-A successful trip on the easier board still needs lifting to the original
-tree before it can give an upper bound there.
+## The last mark
+
+Reaching square 64 alone is too weak a test. Use the same fold as for
+the [earlier obstruction](../stem/Unfold.v). Count only marks still paid
+after folding. Through two marks even square 47 is excluded.
+
+* [free_strip.py](free_strip.py) proposes a diagram for a six-penny
+  strip. [Shared](../stem/Shared.v) and [SixLaw](SixLaw.v) check free
+  moves on all 64 squares and exclusion of 64. They need closure of
+  the set and exclusion of the goal. Minimality of the set is unnecessary.
+* [Carry](Carry.v), [Rule](Rule.v), [ThirdCheck](ThirdCheck.v) and
+  [BridgeSix](BridgeSix.v) check every board in the old three price
+  classes under no change or one deletion. The strip is on that
+  six-penny list or the foot is on the zero-mark list. The unchanged
+  case includes deletions outside the visible bits.
+* [SixForward](SixForward.v), [Ending](Ending.v) and [LastPayment.at64](LastPayment.v)
+  carry the disjunction through every remaining free move. A foot off the
+  zero-mark list occupies at least one slot. A foot on it stays on it and
+  cannot supply square 1 on the return while a strip penny remains.
+  A visit to any square numbered 64 or higher therefore precludes
+  clearing the strip. [TallReturn](TallReturn.v) lifts this obstruction
+  back to the original game and matches the construction.
+
+The proof in [both editions](../../../../monograph/tree_home.tex) uses
+ordinary lists. The separate test constructs all 1,626,196 strip boards
+by individual moves and checks the 1,194,200 starting rows directly.
 
 ## Recheck
 
-Run `python3 research/uncomputation/decomposition/check_tree.py` from the
-repository root. The final five modules test this reduction. No entry for
-RETURN-69 can be closed from this necessary condition.
+From the project root run
+
+```sh
+python3 research/uncomputation/decomposition/check_tree.py
+python3 -m pytest -q tests/test_tree_home.py::test_last_mark_on_the_strip
+```
+
+The first builds in an empty directory, checks the assumptions reports
+and calls coqchk. The second uses no decision diagrams.

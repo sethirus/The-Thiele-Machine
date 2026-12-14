@@ -5,7 +5,8 @@ from shutil import copyfile
 from subprocess import PIPE, run
 from tempfile import TemporaryDirectory
 
-from stem.diagram import LONG_TABLE, generate
+from stem.diagram import LONG_TABLE, generate, emit_layer
+from higher.free_strip import generate_strip
 
 
 HERE = Path(__file__).resolve().parent
@@ -25,6 +26,7 @@ def main():
         root = Path(directory)
         generate(root / "Upper.v")
         generate(root / "Two.v", LONG_TABLE, long=True)
+        generate_strip(root / "SixStrip.v", emit_layer)
         files = [
             (BASE, 151), (HERE / "TreeHome.v", 6), (HERE / "TreePrices.v", 2),
             (HERE / "stem/StemBoard.v", 0), (root / "Upper.v", 0),
@@ -49,9 +51,16 @@ def main():
             (HERE / "stem/ForwardCut.v", 0), (HERE / "stem/PriceCut.v", 0),
             (HERE / "stem/TripCut.v", 1), (HERE / "stem/ReturnEnd.v", 1),
             (HERE / "stem/TwoHome.v", 1), (HERE / "stem/ReturnGap.v", 2),
-            (HERE / "higher/TallCut.v", 1), (HERE / "higher/TallGuard.v", 0),
-            (HERE / "higher/TallLimit.v", 1), (HERE / "higher/TallTrip.v", 1),
-            (HERE / "higher/High.v", 1),
+            (HERE / "higher/TallLimit.v", 1),
+            (HERE / "higher/TallCut.v", 1), (HERE / "higher/Restart.v", 1),
+            (HERE / "higher/Thrift.v", 0), (HERE / "higher/NoWaste.v", 1),
+            (HERE / "higher/TallGuard.v", 0), (HERE / "higher/TallTrip.v", 1),
+            (HERE / "higher/High.v", 1), (root / "SixStrip.v", 0),
+            (HERE / "higher/SixLaw.v", 0), (HERE / "higher/SixForward.v", 0),
+            (HERE / "higher/Carry.v", 0), (HERE / "higher/Rule.v", 0),
+            (HERE / "higher/ThirdCheck.v", 0), (HERE / "higher/BridgeSix.v", 0),
+            (HERE / "higher/Ending.v", 0), (HERE / "higher/LastPayment.v", 1),
+            (HERE / "higher/TallReturn.v", 1),
         ]
         for source, count in files:
             if source.parent != root:
@@ -63,7 +72,7 @@ def main():
                 raise RuntimeError(f"{source.name} unexpected assumptions report\n{proof.stdout}")
         print("Rechecking all modules", flush=True)
         run(["coqchk", "-bytecode-compiler", "yes", "-silent", *(f.stem for f, _ in files)], cwd=root, check=True)
-        print("Root prices through 133 and returns through 68 checked. Heights 69–133 reduced to eight, still open.")
+        print("Root prices and minimum-room returns verified through height 133.")
 
 
 if __name__ == "__main__":

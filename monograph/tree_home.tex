@@ -12,7 +12,7 @@ We'll use copy so the photograph tells us exactly where to start coming home. Co
  36\text{ to }43&h-4&\mu+1\\
  44\text{ to }66&h-4&\mu+2\\
  67,68&h-3&\mu+1\\
- 69\text{ to }133&h-3&\mu+1\text{ or }\mu+2
+ 69\text{ to }133&h-3&\mu+2
 \end{array}
 \]
 The middle column comes from the earlier tree proof. Every entry is positive. If you could go home for free from any photograph with the root held, read those moves backwards. You'd reach it for free. So we owe at least $\mu+1$. Let's see what will buy the trip.
@@ -86,4 +86,49 @@ We can now give the player that eighth penny. While a single strip penny remains
 \paragraph{Can we do it again?}
 From 69 through 133 use the height-six foot already built for three marks with eight pennies. The $h-6$ side trees each cost one mark. Seven spares take us up to 127 squares, enough even at 133. Reverse the climb. Wipe the highest side root and the foot. The remaining side trees still have $i+4$ pennies apiece when we undo them from the bottom up. We paid $h-3$ out and two home. This play works at the change in the free reach room too. It never asks us to reach the entire height-133 tree for free.
 
-Why are there still two possibilities in the last row? At height 69, wiping just that highest side root gives us nine pennies for the foot. The free clean we know takes ten. That's an obstacle to this particular way of getting home. It leaves a perfectly good question. Could we arrange to be somewhere else when the photograph is taken?
+At 69 suppose I wipe just the highest side root. I've got nine pennies for the foot and the free clean takes ten. That's where I'd get stuck. It tells us very little about you. Why should you have taken the same photograph?
+
+Here is how to catch you too. At 68 you can spend 65 marks going up and one coming home. At 69 you need 66 just to go up. Can we do the whole job for 67? It takes 68, two more than the one-way fare. The same thing happens all the way through 133.
+
+\paragraph{A little more money.}
+Suppose you manage it with only one extra. Write $H$ for your height, $69\le H\le133$. As before, you must pay the minimum going up, now $H-3$, and the single remaining mark coming home. I'll pass your photograph down to the height-five foot again. Two things have changed in the argument. You have one more mark to play with at each fork. And down at the foot you're going to have to reach at least $69-5=64$.
+
+We need a price check along the way. With a tree of height $j\ge6$, a strip leading up from its root to height $H$ and $j+2$ pennies, even getting there costs at least $j-3$ marks. Here's where we use the second jump in the earlier tree proof. Through $j=35$, stop at total height 67. A trip for $j-4$ would give the excluded two-mark trip from height five to square 62. From 36 up, the first root already costs at least $j-4$. If that's our entire allowance, the climb above it is free. Use the earlier free cuts down to 35, saving one slot and one mark per cut, and we're back at the same obstruction. We can stop at 67 for this check because we're only asking about the outward price. We have to keep going to $H$ when we want the photograph too.
+
+\paragraph{Suppose I cover the wrong half.}
+At a fork with children of height $j\ge6$ let $t$ be the cost up to the first placement of the parent. We have $t\le j-2$ of the marks on the way up. If $t\le j-3$, the old crowded moment argument still works. Otherwise take a moment when $R$, the side that last started from empty, holds $j+2$ pennies. Both sides stay occupied from here to the parent placement. There is one penny on $L$.
+
+If it's the root, we're in business. Cover $L$. We save at least one mark and, if we save only one, all of $L$'s moves since that lone root were free. If the penny is elsewhere, one of $L$'s own two branches is empty. The last one to start from empty has to reach height $j-1$ in $j+1$ slots. That costs at least $j-6$ marks. From eight up, we save at least two by covering $L$.
+
+What about six and seven? Suppose covering $L$ saves less than two. That leaves at most one mark spent in $L$ since the crowded moment. So switch hands. Cover $R$. Can we make that one misplaced penny in $L$ starting with an empty board? It's the root of a smaller tree, at most five high when $j=6$, at most six high when $j=7$. We have $j+2$ slots. The clean plays we used for the cupboards put that penny there for at most one mark. Follow the rest of your moves in $L$. That's at most two marks in all, saving at least two out of $t=j-2$ even at six. We've reproduced the very side of the board we'll be watching.
+
+At the top fork the side we keep already needs $j-3$ marks. So we saved exactly one. The covered lone root takes our only return mark as before. We have a tree with a one-square strip above it and a free trip home with one extra penny.
+
+\paragraph{Why can't you empty a side and start it again?}
+At each further fork down to $j=5$ the parent and its two sides have $j+3$ slots going up. At most $j-2$ marks there, of which at least $j-4$ have gone by the first parent placement. Emptying the first side after that takes a mark by the same backwards argument as before. Suppose you do empty one. There's at most one mark left before the photograph.
+
+Call the parent and the strip above it the upstairs. Could upstairs ever be bare between that empty side and the photograph? If so, ignore every upstairs move from that empty side to the bare moment. We can do all the downstairs moves just as well with the upstairs bare from the start. To get moving upstairs again we'll need both child roots. The last side to start from empty needs at least one mark to get its root in $j+2$ slots. That uses up the allowance. Cover the other side. From the new parent placement to the photograph neither side can empty, by the old stuck-penny argument with no marks left. We'd have a height-$j$ tree and a strip to $H$ for one mark, free after reaching its root. Even the first jump rules that out. At five it would reach square 64 with one mark where 31 was impossible.
+
+So there's always at least one penny upstairs. Just $j+2$ remain downstairs. We can't get both child roots again before the photograph. The last side started from empty would have to get its root in $j+1$ slots. Consequently there's no free move of the parent for the rest of the outward trip.
+
+Here's the trick. From any time a side is empty in that stretch, put your hand over it. Leave out every subsequent move there up to the photograph. What move outside it could possibly miss it? Only a free move of the parent. A paid lift is still available if it was missing a child. So if you spent a mark in that side after it emptied, I've just reached the same height for less than the outward price. For this comparison alone I don't owe you the same photograph.
+
+Now follow the real photograph home until you're about to take the last penny off upstairs. You'll need both child roots. Even with the extra return penny there's room for at most $j+3$ downstairs until then. The last side started from empty needs a mark to get its root in $j+2$ slots. It couldn't have spent it going up, as we just saw, and the return is free. That settles it. Neither side can empty before the photograph.
+
+\paragraph{Back at the foot.}
+We can now cover a side all the way to the photograph. For $j\ge6$ the price check rules out a saving of two. We therefore have the covered lone root again, with its free history, and can pass the return down exactly as before. At five simply keep all three marks and ask only for the strip to be bare on the return. We have seven pennies out, eight home. Fold the tree onto the same triangle on both trips. Remember how we did that. Two pennies landing on the same place count as one there. We only show a change when the first one arrives or the last one leaves. That can hide a payment. It can never create one. The strip stays exactly as it was.
+
+Here's a way of doing the last count without listing every board three marks could buy. Stop just before the third mark. We're still in the old table of $1{,}194{,}200$ boards. Even square 47 is out of reach so far. If a mark disappears in the folding, just count the marks you can still see. With two or fewer we can't even get to 47.
+
+Make one more list. Start with an empty strip of 64 squares, the first square always available, and six pennies. For every board on the list, try putting down or picking up one penny, keeping within six and requiring the preceding penny for a move above square 1. Add each new board once. Stop when you can't add any. There are $1{,}626{,}196$ boards. None holds 64. We knew that last part already. Six pennies reach $2^6-1=63$.
+
+For each row in the old table, try leaving it alone and try rubbing out each occupied bit in turn. We include doing nothing because a lift can be hidden below the fifteen bits we kept. On each result ask two questions.
+\begin{enumerate}
+\item Are the bottom fifteen bits on the zero-mark list with the strip bare?
+\item Are the remaining bits on the six-penny strip list?
+\end{enumerate}
+You can do the second lookup by dividing the board number by $2^{15}$ and throwing away the remainder. The first lookup uses the remainder. The number of times both answers are no is zero.
+
+If the first answer is yes, it stays yes. The foot has at most seven slots and every remaining outward move is free. If the answer is still no, there must be at least one penny in the foot. So the strip still has at most six. Its moves keep it on the second list. It can't reach 64, let alone go past it, until the first answer is yes. And once it is yes, the last strip penny can't come off on the way home. Even with eight pennies, one still on the strip leaves only seven below. The foot stays on its zero-mark list and can't supply the root to lift square 1.
+
+That's why the extra mark shows up at 69. At 68 I could leave you the foot and get to the very top with the other six pennies. One more square and I can still get you up there. It's getting the pennies back that costs us.

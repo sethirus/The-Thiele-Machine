@@ -250,3 +250,45 @@ def test_bare_foot_at_39():
     assert set(high) <= zero
     earlier = {board % (1 << 15) for board, _ in rows if board >= 1 << 52}
     assert earlier - zero == {6}
+
+
+def test_last_mark_on_the_strip():
+    """Direct list construction from the printed proof, independent of Coq's diagrams."""
+    from research.uncomputation.decomposition.stem.diagram import LONG_BITS, LONG_TABLE, read_rows
+
+    # No limit on the length of the strip here. Find the first excluded square.
+    free = {0}
+    pending = [0]
+    while pending:
+        board = pending.pop()
+        supported = (board << 1) | 1
+        if board.bit_count() == 6:
+            supported &= board
+        while supported:
+            bit = supported & -supported
+            supported ^= bit
+            new = board ^ bit
+            if new not in free:
+                free.add(new)
+                pending.append(new)
+    assert len(free) == 1_626_196
+    assert max(free).bit_length() == 63
+
+    rows = read_rows(LONG_TABLE, bits=LONG_BITS, budget=2)
+    zero = {b for b, price in rows if price == 0}
+    assert len(rows) == 1_194_200 and len(zero) == 4_137
+    assert all(b < 2**15 and not b & 1 for b in zero)
+    attempts = 0
+    for board, _ in rows:
+        assert board < 2**61
+        occupied = board
+        while True:
+            bit = occupied & -occupied  # zero also checks an invisible lift
+            strip, foot = divmod(board ^ bit, 1 << 15)
+            if strip not in free and foot not in zero:
+                pytest.fail(f"Discarding {bit} from {board} evades both tests")
+            attempts += 1
+            if not bit:
+                break
+            occupied ^= bit
+    assert attempts == sum(b.bit_count() + 1 for b, _ in rows)

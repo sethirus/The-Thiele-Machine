@@ -18,7 +18,7 @@ Proof.
  inversion G as [|? ? ? k ? t ? step tail];subst.
  inversion step as [X j J fresh ready space| |];subst.
  pose proof (has_roots _ _ ready) as roots.
- destruct (tall_cut h pre a B ltac:(lia) A space roots)
+ destruct (tall_cut h pre a B ltac:(lia) ltac:(lia) A space roots)
    as (b&ns&marks&Y&sub&found&slot&img&bound&less&pin).
  specialize (less ltac:(lia)).
  pose proof (proj2 (prices_through_133 h ltac:(lia)) ns marks Y sub found) as low.
@@ -44,16 +44,16 @@ Proof.
  - split;[lia|split;[reflexivity|exact home]].
 Qed.
 
-Lemma shrink h : 8<=h -> forall n,69<=h+n<=133 -> tall_round h n -> tall_round 8 (h+n-8).
+Lemma shrink h : 5<=h -> forall n,69<=h+n<=133 -> tall_round h n -> tall_round 5 (h+n-5).
 Proof.
  intro T. induction T as [|h T IH];intros n X R.
- - replace (8+n-8) with n by lia;auto.
- - replace (S h+n-8) with (h+S n-8) by lia.
+ - replace (5+n-5) with n by lia;auto.
+ - replace (S h+n-5) with (h+S n-5) by lia.
    apply IH;[lia|]. apply tall_trip;auto;lia.
 Qed.
-Theorem height_eight h : 69<=h<=133 -> paid_trip h (price h) 1 -> tall_round 8 (h-8).
+Theorem height_five h : 69<=h<=133 -> paid_trip h (price h) 1 -> tall_round 5 (h-5).
 Proof.
- intros T P. destruct h;[lia|]. replace (S h-8) with (h+1-8) by lia.
+ intros T P. destruct h;[lia|]. replace (S h-5) with (h+1-5) by lia.
  apply shrink;[lia|lia|]. eapply (high_start h (price (S h)));[lia|exact P|rewrite high_price by lia;lia].
 Qed.
-Print Assumptions height_eight.
+Print Assumptions height_five.

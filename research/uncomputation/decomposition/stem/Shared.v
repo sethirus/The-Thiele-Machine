@@ -23,19 +23,6 @@ Fixpoint ordered xs :=
  | [] => true
  | x::ys => forallb (fun v=> (negb (x=?v) && negb (memb x (graph v)))) ys && ordered ys
  end.
-Lemma first_keep i x ys : skipn i cells=x::ys ->
- forall v,In v ys -> forall b,rule_for graph v b x=Keep.
-Proof.
- assert (H:ordered cells=true) by (vm_compute;reflexivity).
- revert H;generalize cells as xs. revert i. induction i as [|i IH];intros [|y zs] H E;
- cbn [skipn] in E;try discriminate.
- - inversion E;subst. apply andb_true_iff in H as [H _].
-   intros v V b. rewrite forallb_forall in H. specialize (H v V).
-   apply andb_true_iff in H as [K N]. apply negb_true_iff in K,N.
-   unfold rule_for;rewrite K,N;reflexivity.
- - apply andb_true_iff in H as [_ H]. exact (IH zs H E).
-Qed.
-
 (** The generator pads a skipped question with two identical answers.
     Thus after checking the numbering we can follow an edge directly.
     Only sides permitted by the move need to be visited. *)
@@ -69,17 +56,38 @@ Proof.
    all: cbn [direct preserves];f_equal;[apply E|destruct n;[reflexivity|apply E]].
 Qed.
 
-Definition allowance v (b:bool) := if b then supply v-1 else supply v.
+Module Type Board.
+ Parameter field : list nat.
+ Parameter slots : nat -> nat.
+ Parameter order_ok : ordered field=true.
+End Board.
+
+Module Check (B:Board).
+Import B.
+Lemma first_keep i x ys : skipn i field=x::ys ->
+ forall v,In v ys -> forall b,rule_for graph v b x=Keep.
+Proof.
+ pose proof order_ok as H.
+ revert H;generalize field as xs. revert i. induction i as [|i IH];intros [|y zs] H E;
+ cbn [skipn] in E;try discriminate.
+ - inversion E;subst. apply andb_true_iff in H as [H _].
+   intros v V b. rewrite forallb_forall in H. specialize (H v V).
+   apply andb_true_iff in H as [K N]. apply negb_true_iff in K,N.
+   unfold rule_for;rewrite K,N;reflexivity.
+ - apply andb_true_iff in H as [_ H]. exact (IH zs H E).
+Qed.
+
+Definition allowance v (b:bool) := if b then slots v-1 else slots v.
 Definition here i cost t :=
- match skipn i cells with
+ match skipn i field with
  | [] => true
  | v::xs => forallb (fun b=>
     (allowance v b <? cost) ||
     direct (rules_for (v::xs) graph v b) (allowance v b-cost) t t) [true;false]
  end.
 Definition sound i cost t :=
- forall v,In v (skipn i cells) -> forall b room,room+cost<=allowance v b ->
- preserves (rules_for (skipn i cells) graph v b) i room t t=true.
+ forall v,In v (skipn i field) -> forall b room,room+cost<=allowance v b ->
+ preserves (rules_for (skipn i field) graph v b) i room t t=true.
 
 Record piece := build {
  value : diagram;
@@ -91,7 +99,7 @@ Definition terminal (b:bool) : piece.
 Proof.
  refine (build (Leaf b) (fun _ _=>true) _).
  intros i cost _;split;[exact I|]. intros v V a room H. unfold rules_for.
- destruct (skipn i cells) as [|x xs];[contradiction|].
+ destruct (skipn i field) as [|x xs];[contradiction|].
  destruct b;reflexivity.
 Defined.
 
@@ -105,7 +113,7 @@ Proof.
  assert (D:dense i (Branch i (value l) (value h))) by (split;auto).
  split;[exact D|]. intros v V b room B.
  unfold here in H.
- destruct (skipn i cells) as [|x ys] eqn:E;[contradiction|].
+ destruct (skipn i field) as [|x ys] eqn:E;[contradiction|].
  destruct V as [<-|V].
  - rewrite forallb_forall in H. specialize (H b ltac:(destruct b;simpl;auto)).
    apply orb_true_iff in H as [H|H].
@@ -113,7 +121,7 @@ Proof.
    + rewrite (direct_ok _ i _ _ _ D D) in H. eapply fewer;[exact H|lia].
  - assert (tail_eq:forall n xs,skipn (S n) xs=tl (skipn n xs):>list nat).
    { induction n as [|n IH];intros [|x0 xs0];try reflexivity;exact (IH xs0). }
-   assert (Y:skipn (S i) cells=ys) by (rewrite tail_eq,E;auto).
+   assert (Y:skipn (S i) field=ys) by (rewrite tail_eq,E;auto).
 
    unfold sound in low,high;rewrite Y in low,high.
    unfold rules_for;cbn [map]. rewrite (first_keep i x ys E v V b).
@@ -134,11 +142,22 @@ Proof.
  exact (branch_ok _ _ _ _ A B C n N).
 Defined.
 
+End Check.
+
+Module FortySeven <: Board.
+Definition field := cells.
+Definition slots := supply.
+Lemma order_ok : ordered field=true.
+Proof. vm_compute;reflexivity. Qed.
+End FortySeven.
+Module Table := Check FortySeven.
+Include Table.
+
 Lemma root_stable p : accepts p 0 0=true -> stable (value p)=true.
 Proof.
  intro A. pose proof (checked p _ _ A) as [_ H].
  unfold stable;rewrite forallb_forall. intros v V.
- apply andb_true_iff;split;[apply (H v V true)|apply (H v V false)];unfold allowance;lia.
+ apply andb_true_iff;split;[apply (H v V true)|apply (H v V false)];unfold allowance,FortySeven.slots;lia.
 Qed.
 
 Definition lifts_on xs s t :=
