@@ -22,10 +22,10 @@ def test_inventory_covers_every_printed_row():
     }
     assert {key for key in items if key.startswith("L-")} == ledger
     assert {gate.LEVER_STATEMENT, "X:sealed_dephasing:theorem", "X:room_time_erasure:spec:prices"} <= items.keys()
-    assert {"L-T35", "L-91b", "L-117k", "RETURN-44", "RETURN-69", "TREE-WEAVE", "TREE-CARDS", "TREE-PHOTO", "TREE-NINE", "TREE-ROUTES", "TREE-TEN", "TREE-SPARE", "TREE-SEVEN", "TREE-MERGE", "TREE-RANKS", "TREE-BRANCHES", "TREE-FILL", "TREE-ELEVEN", "TREE-TWELVE", "TREE-PRUNE", "TREE-PLAN", "TREE-OFFERS", "MIRROR", "PHASE-CUT", "PHASE-CODE", "L-91d", "REFILL", "L-91e", "WIDTH", "MASKS", "CARD-PAIR", "MEMORY", "APPOINTMENT", "L-91f", "L-91g", "L-91h", "L-91i", "L-91j", "L-91k", "L-91l", "DURATION", "PHASE-ORBITS", "PHASE-GENERAL", "SYNTHESIS", "BREAKTHROUGH", "TWO-AGES", "RESERVOIR-LIMIT", "RESERVOIR-READ", "ADVANCE"} <= items.keys()
+    assert {"L-T35", "L-91b", "L-117k", "RETURN-44", "RETURN-69", "TREE-WEAVE", "TREE-CARDS", "TREE-PHOTO", "TREE-NINE", "TREE-ROUTES", "TREE-TEN", "TREE-SPARE", "TREE-SEVEN", "TREE-MERGE", "TREE-RANKS", "TREE-BRANCHES", "TREE-FILL", "TREE-ELEVEN", "TREE-TWELVE", "TREE-TWELVE", "TREE-PRUNE", "TREE-PLAN", "TREE-OFFERS", "MIRROR", "PHASE-CUT", "PHASE-CODE", "L-91d", "REFILL", "L-91e", "WIDTH", "MASKS", "CARD-PAIR", "MEMORY", "APPOINTMENT", "L-91f", "L-91g", "L-91h", "L-91i", "L-91j", "L-91k", "L-91l", "DURATION", "PHASE-ORBITS", "PHASE-GENERAL", "SYNTHESIS", "BREAKTHROUGH", "TWO-AGES", "RESERVOIR-LIMIT", "RESERVOIR-READ", "ADVANCE"} <= items.keys()
 
 
-@pytest.mark.parametrize("key", ["L-T35", "TREE-CLEAN", "TREE-WEAVE", "TREE-CARDS", "TREE-PHOTO", "TREE-NINE", "TREE-ROUTES", "TREE-TEN", "TREE-SPARE", "TREE-SEVEN", "TREE-MERGE", "TREE-RANKS", "TREE-BRANCHES", "TREE-FILL", "TREE-ELEVEN", "TREE-TWELVE", "TREE-PRUNE", "TREE-PLAN", "TREE-OFFERS", "MIRROR", "PHASE-CUT", "PHASE-CODE", "L-91d", "REFILL", "L-91e", "WIDTH", "MASKS", "CARD-PAIR", "MEMORY", "APPOINTMENT", "L-91f", "L-91g", "L-91h", "L-91i", "L-91j", "L-91k", "L-91l", "DURATION", "PHASE-ORBITS", "PHASE-GENERAL", "SYNTHESIS", "BREAKTHROUGH", "TWO-AGES", "RESERVOIR-LIMIT", "RESERVOIR-READ", "ADVANCE", "X:sealed_dephasing:theorem"])
+@pytest.mark.parametrize("key", ["L-T35", "TREE-CLEAN", "TREE-WEAVE", "TREE-CARDS", "TREE-PHOTO", "TREE-NINE", "TREE-ROUTES", "TREE-TEN", "TREE-SPARE", "TREE-SEVEN", "TREE-MERGE", "TREE-RANKS", "TREE-BRANCHES", "TREE-FILL", "TREE-ELEVEN", "TREE-TWELVE", "TREE-TWELVE", "TREE-PRUNE", "TREE-PLAN", "TREE-OFFERS", "MIRROR", "PHASE-CUT", "PHASE-CODE", "L-91d", "REFILL", "L-91e", "WIDTH", "MASKS", "CARD-PAIR", "MEMORY", "APPOINTMENT", "L-91f", "L-91g", "L-91h", "L-91i", "L-91j", "L-91k", "L-91l", "DURATION", "PHASE-ORBITS", "PHASE-GENERAL", "SYNTHESIS", "BREAKTHROUGH", "TWO-AGES", "RESERVOIR-LIMIT", "RESERVOIR-READ", "ADVANCE", "X:sealed_dephasing:theorem"])
 def test_deleting_a_requirement_invalidates_inventory(key):
     items = gate.inventory(gate.ROOT)
     del items[key]
@@ -1144,3 +1144,29 @@ def test_price_and_window_replays_cover_the_boundaries(tmp_path, monkeypatch):
     for examples in ("", "failures: 1", "failures: 0\nfailures: 1"):
         with pytest.raises(ValueError, match="Missing or failed"):
             batch.reports(tmp_path)
+
+
+def test_twelve_places_needs_kernel_and_actual_walk(monkeypatch):
+    review = gate.REVIEWS["TREE-TWELVE"]
+    directory = "research/uncomputation/tree_clock_tools/checked/"
+    for name in ("Twelve.v", "ReadySplit12.v", "Compact12.v", "Final12.v",
+                 "check_twelve.py", "twelve_slots.py", "peak_prices.py"):
+        assert directory + name in review.files
+    calls = []
+
+    def simulate(cmd, **kwargs):
+        assert kwargs["check"]
+        calls.append(cmd)
+        if len(calls) == fail_at:
+            raise subprocess.CalledProcessError(1, cmd)
+        return subprocess.CompletedProcess(cmd, 0)
+
+    monkeypatch.setattr(gate.subprocess, "run", simulate)
+    for fail_at in (1, 2):
+        calls.clear()
+        with pytest.raises(subprocess.CalledProcessError):
+            review.replay(gate.ROOT)
+        assert len(calls) == fail_at
+        assert calls[0][1] == str(gate.ROOT / directory / "check_twelve.py")
+    assert {"tests/test_wide_tree_cards.py", "tests/test_tree_ranks.py",
+            "--strict-backends", "--require-passes"} <= set(calls[1])

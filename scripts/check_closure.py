@@ -810,6 +810,13 @@ def replay_tree_eleven(root: Path) -> str:
     return "TREE-ELEVEN"
 
 
+def replay_tree_twelve(root: Path) -> str:
+    command = root / "research/uncomputation/tree_clock_tools/checked/check_twelve.py"
+    subprocess.run([sys.executable, str(command)], cwd=root, check=True)
+    room_cases(root, "tests/test_wide_tree_cards.py", "tests/test_tree_ranks.py")
+    return "TREE-TWELVE"
+
+
 def replay_tree_prune(root: Path) -> str:
     command = root / "research/uncomputation/tree_clock_tools/checked/check_prune.py"
     subprocess.run([sys.executable, str(command)], cwd=root, check=True)
@@ -2970,6 +2977,27 @@ REVIEWS = {
         },
         replay_tree_eleven,
         requires=("TREE-TEN", "TREE-RANKS",),
+    ),
+    "TREE-TWELVE": Review(
+        "845245612aa894fe360683a6e13a823b7bd5a50eababad4ff7753a1f30606c40",
+        {
+            **TREE_BRANCHES,
+            "monograph/tree_twelve.tex": "87a78ea0e9661a4844f59e789a63ec6311b5b4e09349e3fe05f2b018d801fa18",
+            "monograph/tree_ranks.tex": "d3635bba3d2dfc55d8a0c21b3d74b148f0e7e012578e1c7495825c5d45daea8c",
+            "monograph/tree_ten.tex": "ced681876bc403a544e16a4c750fff3c6922bb5601cfa349fa33da4b9b4a3483",
+            "tests/test_wide_tree_cards.py": "85b4e4f640928f367583a700b7d15c5b335693c6b494d9600a8f946cbeaaeadb",
+            "tests/test_tree_ranks.py": "3832e9d1d32450b546c9f4d2e9f5013ca2258266fdcaa89178b8045e910045df",
+            "research/uncomputation/tree_clock_tools/checked/Fork.v": "ec44ab8670b7bc67277a516af177fd535adfbae1faac70703e7ecfb60762b15c",
+            "research/uncomputation/tree_clock_tools/checked/Twelve.v": "c2e2638048208795d7e57e7326044df0639261db0cc7bf8cd0dfffcbb91b1f08",
+            "research/uncomputation/tree_clock_tools/checked/ReadySplit12.v": "72aa0a268bd2c65ce99e51ff010c6c66ba1ea2f20a7c5cac415c2e8cd09d66a5",
+            "research/uncomputation/tree_clock_tools/checked/Compact12.v": "c3851116e17ffc29430dd74d2479c1b9228de53206c0fdb8b5a202218cf2ddbf",
+            "research/uncomputation/tree_clock_tools/checked/Final12.v": "ef9fccfb539601cf367fd6fa886a0682597306f2bad0c07c46294ca3d76ca333",
+            "research/uncomputation/tree_clock_tools/checked/check_twelve.py": "1d937371a60698422f9729879d4d2b7c87851e4fca72f6f2e29c8d3c667b498b",
+            "research/uncomputation/tree_clock_tools/checked/twelve_slots.py": "7f89570baeb2a26c65b0664b130aa2436dba31e71c94874e5e0e14a3e3658a4b",
+            "research/uncomputation/tree_clock_tools/checked/peak_prices.py": "f6d21909151ddd1bca7555321505fd7445a230608f3dcea4131c67542bedd03e",
+        },
+        replay_tree_twelve,
+        requires=("TREE-TEN", "TREE-RANKS"),
     ),
     "TREE-PRUNE": Review(
         "be2110319fe072d46b93e3b7040bed160fea5f52e399fef3f25557a329a7dd73",
