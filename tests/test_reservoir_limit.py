@@ -225,3 +225,23 @@ def test_four_step_exclusion():
     weights = [a**j/(1-p-a**j) for j in range(1, 5)]
     assert weights == [Q(3, n) for n in (7, 37, 157, 637)]
     assert 2+1/p+64*sum(weights)+138*weights[-1] < 43
+
+
+@pytest.mark.parametrize("probabilities", [(1., 0.), (.75, .25), (.5, .5)])
+def test_delivery_charge_and_saturation(probabilities):
+    # Changing the basis makes the new state non-diagonal in the first two cases.
+    basis = np.array([[1, 1j], [1j, 1]]) / np.sqrt(2)
+    fresh = basis @ np.diag(probabilities) @ basis.conj().T
+    factor = 2 * sum(p*p for p in probabilities)
+    signed = np.array([[0, 1j], [-1j, 0]])
+    equal_blocks = np.kron(np.eye(2), signed)
+    correlated = np.outer([1, 0, 0, 1], [1, 0, 0, 1]) - np.eye(4)/2
+    for x, sharp in [(equal_blocks, True), (correlated, False),
+                     (correlated + equal_blocks, False)]:
+        kept = np.trace(x.reshape(2, 2, 2, 2), axis1=0, axis2=2)
+        y = np.kron(fresh, kept)
+        ratio = np.vdot(y, y).real / np.vdot(x, x).real
+        if sharp:
+            assert ratio == pytest.approx(factor)
+        else:
+            assert ratio < factor

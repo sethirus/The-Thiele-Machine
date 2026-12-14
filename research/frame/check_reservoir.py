@@ -64,6 +64,7 @@ PROOFS = {
     "ScoreGate": ("size", "split", "one", "step"),
     "ScoreRun": ("first", "next", "simulate"),
     "ScoreRead": ("legal", "prepared", "measured", "separation"),
+    "PortPower": ("trace_power", "rotate", "purity", "tensor", "loss", "charge", "logarithmic"),
 }
 
 

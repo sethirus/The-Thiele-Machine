@@ -11,7 +11,7 @@ out. The [same inequality](TwoBudgets.lean) used for the alarm and the
 sealed pair turns the two accounts into a bound on the number of ticks.
 
 This is a working argument for RESERVOIR-LIMIT. It uses external matrix
-inequalities. The Lean file covers the scalar deduction. The full review,
+inequalities. Lean covers the delivery bound and scalar deduction. Full review,
 both editions and an independent literature check remain open.
 
 [How much can cancellation hide?](signed_reserve.md) uses entropy
@@ -89,12 +89,43 @@ Put cᵢ = kᵢ ln 2. Trace distance contracts, hence
 difference is at most the sum of the traces of its positive and negative
 parts after any positive trace-preserving map.
 
-Before the unitary, replacing a register of dimension m = 2^kᵢ maps
-X to m times the fresh density matrix tensored with the normalized
-partial trace of X. That partial trace contracts normalized 2-norm
-by Cauchy–Schwarz on the m diagonal blocks. The first factor has
-normalized squared norm m times the purity of the new state, at most m.
-Thus 2 ln |Y|₂ ≤ hᵢ + cᵢ. Interpolate by Hölder on the singular
+What does one fresh wire buy? A wire prepared with a fair coin and
+one reset to zero take up the same space. Their best possible gains
+in squared norm are one and two respectively. Here is the calculation
+including a delivery partway between them.
+
+Write P(X) for the sum of squared absolute entries, so the normalized
+squared norm divides P by the dimension. Split X into m by m blocks
+X_ab, where m = 2^kᵢ. The old wires may be correlated with the rest.
+Discarding them leaves Z = ∑ₐ X_aa. For each entry take the square
+of the absolute value of this sum and apply Cauchy–Schwarz. Summing
+over the entries gives
+
+    P(Z) ≤ m ∑ₐ P(X_aa) ≤ m P(X).
+
+The same independently supplied density matrix D goes to both
+histories. The replacement has blocks D_ab Z. Hence its power is
+P(D) P(Z), and the unitary preserves that product by cyclicity of
+trace. The initial and final dimensions agree. Consequently
+
+    |Y|₂² ≤ m P(D) |Xᵢ|₂².
+
+The factor is sharp. Put the discarded wires in the completely mixed
+state and let the retained wires carry any nonzero difference Z.
+Then X = (I/m) ⊗ Z has equal diagonal blocks Z/m and zero off-diagonal
+blocks. Both inequalities are equalities. A nonzero traceless Z for
+two histories needs at least two retained levels. This proves a
+single-step optimum. It gives no guarantee that a later noise layer
+will preserve the signal.
+
+The eigenvalues of D are nonnegative and sum to one. Their squared
+sum P(D) lies between 1/m and one by Cauchy–Schwarz and squaring the
+sum. Thus 2 ln |Y|₂ ≤ hᵢ + ln(m P(D)) ≤ hᵢ + cᵢ.
+[PortPower](PortPower.lean) checks the upper estimates, including
+the logarithmic bound with cᵢ. Run `python3 research/frame/check_reservoir.py`
+from the repository root. The equality argument above is on paper.
+
+Interpolate by Hölder on the singular
 values with 1/(1+q²) = 1−θ + θ/2. Using (S3),
 
     |Xᵢ₊₁|₂ ≤ |Y|₁^(1−θ) |Y|₂^θ,      hᵢ₊₁ ≤ θ(hᵢ + cᵢ).       (3)

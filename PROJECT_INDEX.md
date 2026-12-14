@@ -330,6 +330,8 @@ Read the first column as a permanent identifier. Links point to the strongest cu
 
 - TWO-AGES and ledger rows 91k and 91l registered for replay. [The final measurement](research/frame/two_ages.md#where-the-last-vote-happens) uses only the output after noise. One store precedes a common young-only command and 31,999,999,999 joint commands. The reader supplies the last vote. [ScoreRead.separation](research/frame/ScoreRead.lean) proves the gap above 11/1000 on 47 wires. [AgeCases](research/frame/AgeCases.lean) supplies the fixed-row rates and the reference ceiling. The review leaves the printed draft labels in place. Independent priority, a specifically quantum gain, optimality and the required breakthrough do not follow. The register has 121 entries ready for replay and 597 waiting for review.
 
+- RESERVOIR-LIMIT. [One fresh delivery](research/frame/reservoir_limit.md#why-the-cost-stays-on-the-books-just-once) now has a Lean upper bound for correlated inputs, with an exact multiplier given by dimension times purity. Equal diagonal blocks attain it on paper. The lifetime proof, source comparison and sign-off remain open.
+
 ### Evidence already available
 
 The following describes the earlier edition's proof scopes. The new completion register above controls sign-off.
