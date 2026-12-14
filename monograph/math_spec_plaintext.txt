@@ -99,9 +99,9 @@ Contents
     25.9 What if you get to read the row again? . . . . . . . . . . . . . . . . . . . . . . . . 150
     25.10You can have the answer. I want my pennies back. . . . . . . . . . . . . . . . . . 151
 
-26 What’s shown, what’s chosen, what’s argued (book chapter 23)                                   166
-    26.1 What did the reader get? . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 174
-    26.2 Could the tape clerk keep the whole thing? . . . . . . . . . . . . . . . . . . . . . 175
+26 What’s shown, what’s chosen, what’s argued (book chapter 23)                                   168
+    26.1 What did the reader get? . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 176
+    26.2 Could the tape clerk keep the whole thing? . . . . . . . . . . . . . . . . . . . . . 177
 
 
 1    Notation
@@ -9109,10 +9109,110 @@ even if two walks leave the same number of pennies down, check the spots before 
 come back by the other one.
 
 
+I owe you the same photograph. Let me have ten pennies. I’ll do the height-five tree, all
+63 places. No marks. You can have the answer in 140 moves. Now you’d like the other nine
+pennies back. How about 291 moves for the whole business?
+Here’s how I got 291. Just before I put the penny on top I want three pennies on the left and
+six on the right, with both children of the top covered. My cheapest shopping list says I can do
+that in 139 moves. One more for the top. For coming home I turn the page and look up the
+same order with only nine pennies to spend. Three on the left, six on the right, both children
+covered. I find 151. Run that backwards. There’s your 291.
+I like the price. There’s just the little matter of doing it.
+Take a photograph before the penny goes on top. Take another of the position where my 151
+moves are supposed to start on the way home. Cover the penny on top in the second picture.
+The two photographs have to agree. I compared the counts. I never checked the spots.
+Here are two actual photographs, with the top numbered 0 and the children of i numbered 2i + 1
+and 2i + 2. I’ve put the smaller crowd on the left both times.
+
+                                           left    right
+                             139 moves out 1, 3, 4 2, 11, 12, 13, 14, 29
+                           151 moves home 1, 3, 9 2, 5, 6, 13, 29, 30
+
+Can I lift the penny on 1? In the first picture I can. In the second I can’t. No amount of turning
+that little branch round will give 1 two occupied children. Of course, I’ve only spoiled one way
+of trying it. You might have a much better album.
+Let’s find out what asking for the same photograph costs. I’ll give the rules for making the lists
+so you can try a smaller tree first. Use the cards from our game of letting the other player cheat.
+We’ll even let him keep cheating, up to a point.
+
+   1. For each grandchild of the very top, make the cards as before, keeping a column for every
+      supply from the whole pile down to one. On each child of the top, keep the actual line, its
+      own penny and both grandchild cards. You can put the smaller card number first, since
+      swapping whole branches costs us nothing in the count of moves. Start with everything
+      bare.
+
+   2. On this child’s lines keep slips. A slip gives the number of moves taken and the list of
+      highs from the two-finger test. Start with zero moves and a blank list. For every allowed
+      move draw up the new slip. Add one to the time. If we now have three pennies down, for
+      instance, strike out everything beyond entry three and raise the first three entries to at
+      least three, filling in any missing ones. In general use the new count in place of three. Stay
+      within the whole supply.
+
+   3. Compare slips only on the same line. If another slip takes no longer and has no higher
+      entry anywhere, keep that one instead. Keep just one copy of a tie. Work one tick at a
+      time until there are no new slips. Lines with the same count, the same answer about their
+
+                                                166
+      own penny and identical lists of surviving slips can now share a card. Keep every arrow as
+      before.
+
+Try the pruning rule on 0, 1, 2, 1, 0, 1 and 0, 1. Both end with a single entry reading one. Would
+you lend me just one penny to do the first walk? Somewhere I’ve mislaid a two.
+That’s why we start at empty. Whenever we empty a branch again, we can leave out its whole
+trip to there. Nothing on the other branch needs a penny on this one. This is before we put
+the top on, or on the way back read in reverse. On a trip that hasn’t emptied again, entry one
+remembers the highest count of the whole trip. If I substitute a cheaper slip, copying the next
+move preserves the comparison. We strike out the same entries and raise what’s left to the same
+minimum. So I can copy every further move on the cards, and any partner that fitted before still
+fits. The slips can’t go on multiplying forever. Each has at most as many entries as there are
+pennies, each entry is at most that supply, and for a particular list we keep only its first time.
+Here’s a way to check the finished pile without taking my word for how I sorted it. Look for
+zero moves and the empty list on the bare card. For every arrow, in both directions, take every
+slip at the near end and do the update. At the far end there must be a slip at least as good.
+Even if we draw a blank list on returning to empty, the original zero slip does the job. Following
+the arrows now proves, one move at a time, that no real walk has been left without a slip at
+least as good.
+Pick a pair of child cards, each with its own root covered. Leave a penny spare for the top. Take
+the least sum of the two times on a pair of slips passing the two-finger test. Call it a. On those
+very same cards do it again with one fewer penny. For each sum check that each slip fits by
+itself with the supply for that trip too. Call the new sum b. If a sum is missing we can’t use it.
+Compare a + 1 over all pairs for a visit, and a + 1 + b over all pairs for the top alone.
+Why can we cut the walk just there? Circle the last placement of the penny on top. Cross out
+every earlier placement of that penny and its following lift. Nothing below used it. We’ve only
+made more room. From the circle onwards it’s sitting there, so the walk back, read from empty
+towards the photograph, does have one less penny to spend. This argument even lets you change
+your mind about which half to work on at every tick.
+Here are the counts. The middle two columns count child cards and their slips, once per card,
+including the bare one. Both times count the move onto the top.
+                            pennies cards    slips visit alone
+                                10 9,012 104,466 140       295
+                                11 11,857 171,500 125      261
+                                12 14,473 247,124 116      241
+To reproduce my bad bargain in the first row, let each child choose any card of the right count
+with its root covered. Three and six give 139. Let them choose afresh for the return. Three and
+six give 151. Keep the cards fixed across the photograph and even our cheating player needs at
+least 295 in all.
+For nine pennies the earlier card test with six columns below the top already suffices. There
+are 730,814 ordered lines at the top. It gives 161 for a visit and 339 for the answer alone. For
+thirteen pennies the counting floors give 113 and 225. There are at least 63 placements on a visit
+and at least 50 lifts to make them fit. With the top kept, reverse the return to the photograph.
+On each trip to it all 62 lower places must have been touched and at most twelve are still covered.
+That’s at least 62 + 50 moves each way and one for the top.
+Those are lower bounds. To check the other direction use the numbered-place search from
+the six-penny example on the 63 places. At each supply from nine through thirteen keep one
+
+                                               167
+representative per mirror class at its first appearance. At each stated visit time the layer contains
+a board with the top covered. At each stated time for the answer alone it contains the single
+penny on top. The parent links give actual moves all the way back to empty. No change of
+photograph needed.
+
+
 26     What’s shown, what’s chosen, what’s argued
 
 A clock charges every move. Give it to someone who wants a receipt for each time a box was
 raised. It can never undercharge for the raises. Can it tell the reader how many there were?
+
 Proposition 26.1 (A clock passes the floor and fails the ceiling). [shown] (a) On any machine,
 the price list c ≡ 1 obeys the toll for every reading. (b) Let a machine carry a box and a price
 list c : I → N, and suppose some step from s by i raises the box. If c obeys the toll, then the run
@@ -9122,6 +9222,7 @@ Proof. (a) Every move costs 1. (b) c(i) ≥ 1 by the toll; from δ(s, i) the box
 step raises nothing and costs c(i).
 
 Argued in Chapter 23 of the book.
+
 Proposition 26.2 (Two machines side by side). [shown] Let (SA , IA , δA ) and (SB , IB , δB ) carry
 boxes rA , rB that never fall and price lists cA , cB that obey the toll. The pair has states SA × SB ,
 moves IA ⊔ IB , each move acting on its own coordinate, and price cA or cB according to the
@@ -9143,6 +9244,7 @@ some move of each machine raises its box, each costing at least 1. (c) At (s, t)
 a raising step of B at t takes the reading from yes to no.
 
 Argued in Chapter 23 of the book.
+
 Proposition 26.3 (Branching steps on a finite yes side). [shown] Let → be a relation on S (a
 state may have several next states). Let Y be the finite set of states where the box is up, with
 every y ∈ Y having at least one next state and every next state of y ∈ Y in Y , and let some
@@ -9151,10 +9253,10 @@ s∈/ Y have a next state in Y . Then two distinct states of Y ∪ {s} have a co
 Proof. Choose one next state in Y for each of the |Y | + 1 states of Y ∪ {s}; two choices
 coincide.
 
-                                                 166
-Argued in Chapter 23 of the book.
+Argued in Chapter 23 of the book.
 
-Theorem 26.4 (A branching run after the raise). [shown] Let x0 , x1 , . . . be a run of a relation
+                                                 168
+Theorem 26.4 (A branching run after the raise). [shown] Let x0 , x1 , . . . be a run of a relation
 → on any set S (xn → xn+1 for every n), and let k ≥ 1 with the box down at xk−1 and up at
 every xn , n ≥ k. If xi = xj for some k ≤ i < j, then there are p, q with xp =
                                                                              ̸ xq and xp+1 = xq+1 .
@@ -9205,10 +9307,11 @@ Argued in Chapters 0 and 23 of the book.
 Remark 26.9 (What follows from it). [shown, given the thesis, by the results cited; the collapse
 sentence cited (Carlesso and five coauthors)] By Proposition 24.3, and for quantum steps
 Proposition 24.4(c), on finitely many states such a step cannot raise a reading that stays, so a
+reading raised and kept for good needs an unending supply of states outside the ones that carry
 
-                                                   167
-reading raised and kept for good needs an unending supply of states outside the ones that carry
-it. Where the whole step is one-to-one, Proposition 26.8 gives the size of that room. Where the
+
+                                                   169
+it. Where the whole step is one-to-one, Proposition 26.8 gives the size of that room. Where the
 room is taken from a heat bath under the conditions of Theorem 23.2, it costs at least kB T per
 natural unit of the memory’s entropy lost, on average. What would contradict the thesis is a
 closed system whose step concentrates the even spread; collapse models that thermalize toward
@@ -9261,7 +9364,8 @@ Argued in Chapter 23 of the book.
 
 
 
-                                                168
+
+                                                170
 The blindfold
 
 Proposition 26.13 (Turing’s model makes no mark hold). [shown] For finite sets Q of states
@@ -9317,7 +9421,7 @@ inspection.
 Argued in Chapter 23 of the book.
 
 
-                                                   169
+                                                   171
 The same computing power
 
 Definition 26.17 (Computing a relation). [chosen] Let (S, I, δ, r, c) with starts S0 be a Thiele
@@ -9371,7 +9475,7 @@ order.
      the code of s and the codes of a list of moves τ , halts with the codes of run(τ, s), its total
      price and its reading on its tape. If moreover the machine computes f by (ι, in, H, out)
 
-                                                 170
+                                                 172
       and programs compute the code of in(x) from a code of x, whether s ∈ H from the code
       of s, and an injective code of out(s) from the code of s, then a finite table, started on the
       code of x, halts with the code of y readable from its tape exactly when (x, y) ∈ f ; and U
@@ -9426,7 +9530,7 @@ Theorem 26.20 (What a run settles). [shown] For every machine (S, I, δ):
      question {z : a ≤ r(z)} is kept at s;
 
 
-                                                171
+                                                173
  (e) (the machine read through what is kept) take the reading s 7→ K(s), ordered by inclusion, a
      price list c and starts S0 . This is a Thiele machine exactly when c(i) ≥ 1 for every move i
      that has some s with δ(s, i) ̸⇝ s, and some s0 ∈ S0 has a t with s0 ⇝ t and t ̸⇝ s0 . With
@@ -9478,7 +9582,7 @@ back, and Theorem 26.20(c) gives K(s) = K(t). (d) If the move were one-to-one on
 set S, repeating it from δ(s, i) would come back to s.
 
 
-                                               172
+                                               174
 Proposition 26.22 (Three definitions of what a machine computes). [shown; Turing’s definition
 (1936) and Gold’s and Putnam’s (1965) cited, and the stopping definition taken in the form
 today’s textbooks give it] Let f : S → S and xn = f n (x0 ).
@@ -9537,7 +9641,7 @@ Proposition 26.25 (Two cases that press on that meaning). [shown]
 
 
 
-                                               173
+                                               175
 Proof. (a) Induct on the run: a move is undone by a move, and runs compose. (b) f (s) = f (f (s))
 with s ̸= f (s). (c) is one direction of Theorem 26.20.
 
@@ -9589,7 +9693,7 @@ Rename every state inside a box and carry its start, moves and permitted reads t
 names. Follow the commands forward under the renaming and back under its inverse. You get
 
 
-                                               174
+                                               176
 the same answers. Bolt on a counter and you can argue it just as directly. Give both boxes
 the same commands from matching starts. After each command their visible parts still match,
 provided the hidden part always has a next state and never changes a command, an answer or
@@ -9641,7 +9745,7 @@ for preparing the start, reading it, and working out the next spelling and recei
 must finish when given a legal case, including any required refusal. The clerk keeps the current
 
 
-                                                175
+                                                177
 spelling on the tape. For each button you press, the clerk runs the procedure, gives you its reply,
 adds the price to the bill, and keeps the new spelling. At the start the descriptions agree. If they
 agree before a press, the procedure gives exactly the specified reply, charge and next description.
@@ -9693,7 +9797,7 @@ states. If starts, transitions, replies and readings have uniform tape algorithm
 the complete codes give such a representation. More generally, for effectively named inputs x,
 buttons and replies, an unrestricted tape representation exists exactly when the dialogue function
 
-                                                176
+                                                178
 (x, w) 7→ D(sx , w) is uniformly computable on valid finite trials.
 
 Proof. The empty word tests the initial reading. Prefix a button i to every word. Equality of
@@ -9749,5 +9853,5 @@ Argued in Chapter 23 of the book.
 
 
 
-                                                177
+                                                179
 

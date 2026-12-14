@@ -1,4 +1,4 @@
-"""Explore a tighter lower certificate. This search is outside the proof gate.
+"""Explore a tighter lower certificate. Only the independent Coq checker certifies a result.
 
 Pair two child cards at the fork below the root. Don't group those pairs
 again. Instead carry each possible load profile to the point at which the
@@ -33,7 +33,18 @@ def fits(p, q, cap):
                for i, a in enumerate(p, 1) for j, b in enumerate(q, 1))
 
 
-def routes(graph, cap):
+def step(graph, b, i, j):
+    if graph[i][1] and graph[j][1]:
+        yield not b, i, j
+    for u in graph[i][2]:
+        yield b, min(u, j), max(u, j)
+    if i != j:
+        for u in graph[j][2]:
+            yield b, min(u, i), max(u, i)
+
+
+
+def branch_paths(graph, cap):
     """Enumerate paths in one of the two branches at the final fork.
 
     The two grandchildren can exchange places. A second visit to empty
@@ -43,21 +54,12 @@ def routes(graph, cap):
     layers = {start: {(): 0}}
     queue = deque([(start, ())])
 
-    def step(b, i, j):
-        if graph[i][1] and graph[j][1]:
-            yield not b, i, j
-        for u in graph[i][2]:
-            yield b, min(u, j), max(u, j)
-        if i != j:
-            for u in graph[j][2]:
-                yield b, min(u, i), max(u, i)
-
     while queue:
         state, p = queue.popleft()
         t = layers[state].get(p)
         if t is None:
             continue
-        for other in step(*state):
+        for other in step(graph, *state):
             b, i, j = other
             count = b + graph[i][0] + graph[j][0]
             if count > cap or not count:
@@ -70,7 +72,11 @@ def routes(graph, cap):
                 del row[x]
             row[q] = t+1
             queue.append((other, q))
-    for (b, _, _), row in layers.items():
+    return layers
+
+
+def routes(graph, cap):
+    for (b, _, _), row in branch_paths(graph, cap).items():
         if b:
             yield row
 

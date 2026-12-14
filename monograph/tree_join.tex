@@ -1,0 +1,51 @@
+\paragraph{I owe you the same photograph.}
+Let me have ten pennies. I'll do the height-five tree, all 63 places. No marks. You can have the answer in 140 moves. Now you'd like the other nine pennies back. How about 291 moves for the whole business?
+
+Here's how I got 291. Just before I put the penny on top I want three pennies on the left and six on the right, with both children of the top covered. My cheapest shopping list says I can do that in 139 moves. One more for the top. For coming home I turn the page and look up the same order with only nine pennies to spend. Three on the left, six on the right, both children covered. I find 151. Run that backwards. There's your 291.
+
+I like the price. There's just the little matter of doing it.
+
+Take a photograph before the penny goes on top. Take another of the position where my 151 moves are supposed to start on the way home. Cover the penny on top in the second picture. The two photographs have to agree. I compared the counts. I never checked the spots.
+
+Here are two actual photographs, with the top numbered 0 and the children of $i$ numbered $2i+1$ and $2i+2$. I've put the smaller crowd on the left both times.
+\[
+\begin{array}{r|l|l}
+&\text{left}&\text{right}\\ \hline
+139\text{ moves out}&1,3,4&2,11,12,13,14,29\\
+151\text{ moves home}&1,3,9&2,5,6,13,29,30
+\end{array}
+\]
+Can I lift the penny on 1? In the first picture I can. In the second I can't. No amount of turning that little branch round will give 1 two occupied children. Of course, I've only spoiled \emph{one} way of trying it. You might have a much better album.
+
+Let's find out what asking for the same photograph costs. I'll give the rules for making the lists so you can try a smaller tree first. Use the cards from our game of letting the other player cheat. We'll even let him keep cheating, up to a point.
+
+\begin{enumerate}
+\item For each grandchild of the very top, make the cards as before, keeping a column for every supply from the whole pile down to one. On each child of the top, keep the actual line, its own penny and both grandchild cards. You can put the smaller card number first, since swapping whole branches costs us nothing in the count of moves. Start with everything bare.
+\item On this child's lines keep slips. A slip gives the number of moves taken and the list of highs from the two-finger test. Start with zero moves and a blank list. For every allowed move draw up the new slip. Add one to the time. If we now have three pennies down, for instance, strike out everything beyond entry three and raise the first three entries to at least three, filling in any missing ones. In general use the new count in place of three. Stay within the whole supply.
+\item Compare slips only on the \emph{same line}. If another slip takes no longer and has no higher entry anywhere, keep that one instead. Keep just one copy of a tie. Work one tick at a time until there are no new slips. Lines with the same count, the same answer about their own penny and identical lists of surviving slips can now share a card. Keep every arrow as before.
+\end{enumerate}
+
+Try the pruning rule on $0,1,2,1,0,1$ and $0,1$. Both end with a single entry reading one. Would you lend me just one penny to do the first walk? Somewhere I've mislaid a two.
+
+That's why we start at empty. Whenever we empty a branch again, we can leave out its whole trip to there. Nothing on the other branch needs a penny on this one. This is before we put the top on, or on the way back read in reverse. On a trip that hasn't emptied again, entry one remembers the highest count of the \emph{whole} trip. If I substitute a cheaper slip, copying the next move preserves the comparison. We strike out the same entries and raise what's left to the same minimum. So I can copy every further move on the cards, and any partner that fitted before still fits. The slips can't go on multiplying forever. Each has at most as many entries as there are pennies, each entry is at most that supply, and for a particular list we keep only its first time.
+
+Here's a way to check the finished pile without taking my word for how I sorted it. Look for zero moves and the empty list on the bare card. For every arrow, in both directions, take every slip at the near end and do the update. At the far end there must be a slip at least as good. Even if we draw a blank list on returning to empty, the original zero slip does the job. Following the arrows now proves, one move at a time, that no real walk has been left without a slip at least as good.
+
+Pick a pair of child cards, each with its own root covered. Leave a penny spare for the top. Take the least sum of the two times on a pair of slips passing the two-finger test. Call it $a$. On those \emph{very same cards} do it again with one fewer penny. For each sum check that each slip fits by itself with the supply for that trip too. Call the new sum $b$. If a sum is missing we can't use it. Compare $a+1$ over all pairs for a visit, and $a+1+b$ over all pairs for the top alone.
+
+Why can we cut the walk just there? Circle the \emph{last} placement of the penny on top. Cross out every earlier placement of that penny and its following lift. Nothing below used it. We've only made more room. From the circle onwards it's sitting there, so the walk back, read from empty towards the photograph, does have one less penny to spend. This argument even lets you change your mind about which half to work on at every tick.
+
+Here are the counts. The middle two columns count child cards and their slips, once per card, including the bare one. Both times count the move onto the top.
+\[
+\begin{array}{r|rr|rr}
+\text{pennies}&\text{cards}&\text{slips}&\text{visit}&\text{alone}\\ \hline
+10&9{,}012&104{,}466&140&295\\
+11&11{,}857&171{,}500&125&261\\
+12&14{,}473&247{,}124&116&241
+\end{array}
+\]
+To reproduce my bad bargain in the first row, let each child choose any card of the right count with its root covered. Three and six give 139. Let them choose afresh for the return. Three and six give 151. Keep the cards fixed across the photograph and even our cheating player needs at least 295 in all.
+
+For nine pennies the earlier card test with six columns below the top already suffices. There are 730,814 ordered lines at the top. It gives 161 for a visit and 339 for the answer alone. For thirteen pennies the counting floors give 113 and 225. There are at least 63 placements on a visit and at least 50 lifts to make them fit. With the top kept, reverse the return to the photograph. On each trip to it all 62 lower places must have been touched and at most twelve are still covered. That's at least $62+50$ moves each way and one for the top.
+
+Those are lower bounds. To check the other direction use the numbered-place search from the six-penny example on the 63 places. At each supply from nine through thirteen keep one representative per mirror class at its first appearance. At each stated visit time the layer contains a board with the top covered. At each stated time for the answer alone it contains the single penny on top. The parent links give actual moves all the way back to empty. No change of photograph needed.

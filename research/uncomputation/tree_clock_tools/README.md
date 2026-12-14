@@ -153,11 +153,10 @@ lifts of the root can be deleted in pairs since no child needs it.
 Compare the two children by the [two-list test](../../../monograph/sharing.tex)
 in each direction. In the visit problem we need only the outward routes.
 
-The experimental answer is 125 and 261, agreeing with the direct search.
-The [formal interleaving proof](checked/Weave.v) is about fixed lists.
-It does not certify that this program covered every branch possibility
-or discarded only dominated histories. Those remain obligations under
-T35-DIST.
+This experiment gives 125 and 261, agreeing with the direct search.
+The [interleaving proof](checked/Weave.v) treats fixed lists. To prove
+the times we also need to know that every actual walk is covered. The
+independent checks below do that for height five.
 
 [Profile.v](checked/Profile.v) proves the part about replacing a prefix.
 At each positive threshold the new maximum is the larger of the old
@@ -177,3 +176,43 @@ too. Run the following from the repository root.
 ```sh
 python3 -m pytest tests/test_tree_profiles.py
 ```
+
+## Matching the photograph at the last placement
+
+Run these from the repository root. The larger checks take minutes and
+build their tables in temporary directories.
+
+```sh
+python3 research/uncomputation/tree_clock_tools/checked/check_layers.py --nine
+python3 research/uncomputation/tree_clock_tools/checked/check_photos.py
+python3 -m pytest tests/test_tree_photographs.py
+```
+
+The first command includes the nine-slot check. The second checks ten
+through thirteen. Use `--stock 10`, `--stock 11` or `--stock 12` on
+the second command for one of the three larger tables alongside the
+thirteen-slot counting proof. Both commands recheck with `coqchk`.
+
+| Slots | First visit | Top alone |
+| ---: | ---: | ---: |
+| 9 | 161 | 339 |
+| 10 | 140 | 295 |
+| 11 | 125 | 261 |
+| 12 | 116 | 241 |
+| 13 | 113 | 225 |
+
+In ten places, [two numbered plays](checked/Album.v) take 139 and 151
+moves. Each has three pennies on one side and six on the other.
+[Checking those orders separately](checked/PhotoRates.v) makes a
+291-move finish look possible. Compare the photographs in the
+[written proof](../../../monograph/tree_join.tex). Can you lift the
+penny on 1? The answers differ.
+
+[Crossing](checked/Crossing.v) cuts a real play at the last placement
+on top. [Quick](checked/Quick.v) checks the initial slips and every
+move between cards in both directions. [Join](checked/Join.v) checks
+the price for every pair that could occur at the cut, using the same
+cards for both trips. Any shortcuts introduced by grouping cards can
+only make these prices lower. Separate numbered plays attain the
+lower bounds. The remaining height-six distance checks belong to
+T35-DIST.
