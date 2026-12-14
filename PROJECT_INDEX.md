@@ -255,6 +255,10 @@ Read the first column as a permanent identifier. Links point to the strongest cu
 
 - WIDTH. The five width modules and the seven additional dependencies passed their combined check against the rebuilt reset proofs. The [integer check](tests/test_phase_width.py) verifies the two ways of counting the 89-voter tail and a decision at 21 wires. At a million ticks with both parameters a quarter, counting simultaneous complete washes alone leaves 21 open. The new bound excludes it. The case of two correlated flips in the same file breaks the argument if we keep the one-wire probabilities but drop independence. A fresh end-to-end run of [the width replay](research/frame/check_width.py) remains separate. The comparison does not establish priority.
 
+- REFILL. The combined source replay checked all 184 axiom reports across 45 modules. [One spare too few](research/frame/refill.md#checking-the-last-place) shows why charging only the note positions in the construction fails. Removing the answer wire from NoteRoom.enough broke the Lean proof. The review binds the arbitrary-channel entropy estimate, the charge including the safe and the fixed circuit, with a fresh replay required for sign-off. Ledger 91e remains a separate review.
+
+- MEMORY. [Where did the old bit go?](research/frame/enlargement.md) compares the matrix conventions and follows every joint entry through a fixed schedule of deliveries, retirements and resets. [Sheets](research/frame/Sheets.lean) passed its individual check, including initial work, mixed starts, several pairs, zero ticks and a fair wash. The [test](tests/test_enlargement.py) also gives the retired wire back, which breaks the simulation. Check the fresh combined replay. The book specifies a fixed schedule. The specification says the computer chooses the tick. Clarify the distinction between advance scheduling, internal controls and an outside observer before accepting either scope. Retain the separate specification obligations on arbitrary reference states and trace distance.
+
 ### Evidence already available
 
 The following describes the earlier edition's proof scopes. The new completion register above controls sign-off.

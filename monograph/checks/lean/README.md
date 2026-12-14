@@ -76,14 +76,19 @@ The underlying theorem takes `SealedMemory.SingleSiteDial` as a premise.
 reference and flip probability, including singular inputs.
 [Linked.sealed_memory and Linked.supplies](../../../research/frame/Linked.lean)
 apply it inside Lean. Coq's `single_site_entropy` provides a second check.
-MEMORY still includes comparing the two conventions and verifying that
-a reset schedule can be simulated in the enlarged sealed box.
+[The simulation](../../../research/frame/enlargement.md) matches
+the entries and entropy units on paper. In Lean it checks the full
+decoded state for a fixed schedule, including any work before the first
+noise layer. It does not grant a controller an outside measurement
+history. Check the scope of the printed schedule against this
+restriction when reviewing MEMORY.
 
 With the pinned library prepared, run from the repository root
 
 ```sh
 (cd monograph/checks/lean && lake build ThieleBook.LastLayer)
 python3 research/frame/check_two_budgets.py --site
+python3 research/frame/check_enlargement.py
 ```
 
 The replay starts with an empty directory for the six additional modules

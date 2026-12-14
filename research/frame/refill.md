@@ -128,3 +128,24 @@ must keep the channel fixed. In this model an unused zero survives an
 arbitrary number of ticks. A fully depolarizing component can disturb
 even such a waiting zero. A common order in T alone cannot establish
 equivalence, priority or an advance over earlier work.
+
+## Checking the last place
+
+Three voters voting twice need two blank note positions between
+votes. Four wires give the voter just one spare. Even the four
+good histories of the first vote (no flip or one of three flips)
+give four different notes, so a single binary spare cannot hold
+them all while the three voting positions start afresh. With no
+resets, dropping the 1 from 1 + T(l−1) would let this case through.
+In a separate copy of NoteRoom changing the right side of the
+equivalence in enough to T(l−1) ≤ n+r broke the proof. This is a
+check on that particular voter. It says nothing about the best
+circuit with four wires.
+
+The full replay checked all 184 reports including the fixed channel
+on every good word. The two orders apply for fixed p and δ strictly
+between zero and a half, with the starting time and both constants
+allowed to depend on them. RefillSize.order quantifies over both
+budgets after fixing the constants. A positive constant lower bound
+for n+1 also gives one for n at large times by halving the constant.
+The same argument removes the extra one from the total supply.

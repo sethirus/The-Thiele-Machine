@@ -90,3 +90,15 @@ def test_keep_swap_or_reset(spares):
     bell = np.array([1, 0, 0, 1]) / np.sqrt(2)
     bad = sum(p**sum(x) * (1-p)**(3-sum(x)) for x in product((0, 1), repeat=3) if sum(x) >= 2)
     assert bell @ final @ bell == pytest.approx((1+(1-2*bad)**3)/2)
+
+
+def test_answer_wire_cannot_double_as_a_spare():
+    # Three voters voting twice produce one two-bit note before the decoder.
+    voters, ticks, width = 3, 2, 4
+    spares = width - voters
+    unpaid = (ticks - 1) * (voters - 1) - spares
+    assert ticks * (voters - 1) == width
+    assert unpaid == 1
+    # Storing both note bits in one spare would identify two good histories.
+    notes = [tuple(j == i for j in range(voters)) for i in range(-1, voters)]
+    assert len(set(notes)) == 4 > 2**spares

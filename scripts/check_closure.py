@@ -792,6 +792,15 @@ def replay_phase_general(root: Path) -> str:
     return "PHASE-GENERAL"
 
 
+def replay_refill(root: Path) -> str:
+    """Check both bounds on the same controller and reset model."""
+    subprocess.run(["lake", "build", "ThieleBook.LastLayer"], cwd=root / LEAN, check=True)
+    subprocess.run([sys.executable, "research/frame/check_refill.py", "--both"],
+                   cwd=root, check=True)
+    room_cases(root, "tests/test_phase_refill.py", "tests/test_phase_lifetime.py")
+    return "REFILL"
+
+
 def replay_mirror(root: Path) -> str:
     """Check the reflection law, all basis changes and both experiments."""
     subprocess.run(["lake", "build", "ThieleBook.LastLayer"], cwd=root / LEAN, check=True)
@@ -814,7 +823,7 @@ def replay_synthesis(root: Path) -> str:
 WRITTEN = {
     BOOK: "f58fdaddb43ac46d20ec504dc1997622f695842d9dedb660676713fd3c780766",
     SPEC: "d271c7a6d1fb1dffee990369f6a7fc62571ab717e17b16652bb5b82c967f72a1",
-    MAP: "fbc7084ba56ee9a70ca267662340e17cd4e2144f600c11daad755d86a76f0afa",
+    MAP: "ba54705712c50520554c2b405118fa7a3390654fda08be7529a2d4747ee7afd0",
 }
 
 TREE_BRANCHES = {
@@ -1154,6 +1163,27 @@ LIFETIME_EVIDENCE = {
 }
 
 
+REFILL_EVIDENCE = {
+    **LIFETIME_EVIDENCE,
+    "research/frame/Refill.lean": "43c3658f654efbffdbe0549bbfc6901176a24a85a017f1acec019b5fa2817cd4",
+    "research/frame/Delivery.lean": "395add5419252186e69cddefa428ec81b61adba11bb8dfa4d460f64a4409e024",
+    "research/frame/NoteRoom.lean": "c7ccdababbd06a79e046559f26ec07d297777bd36d94c472adc669b9eff02ad9",
+    "research/frame/NoteSwap.lean": "91fcb6b56f4d907218685709e40766c92645aceb9171226b36dd9c7bcb3fc484",
+    "research/frame/NextVote.lean": "042b08a8c34fe701fc4ed2bffc7d16984476113c0a82cb5c7be80bfe68898181",
+    "research/frame/OneReset.lean": "b78251b67a9446179e399dc606e0959fc55857c79ab305d136dc0444e2c44535",
+    "research/frame/NoteWire.lean": "ac3071226b172a03f9d86278739865dddd43273b57e0045e63f946143b61bb68",
+    "research/frame/ClearNote.lean": "285b9ecb8d1fb7f2eefb519cd4c1f6c867b715df24d9e538a84836e44754233f",
+    "research/frame/SaveNote.lean": "b45ee3778101b5391695fd74a2e0159cf9b2a0210610fb223a70f68bc6b28149",
+    "research/frame/RefillRun.lean": "177123aa49d9faba60bd22a55c9684564b5ce74587474aa53cf73957214919e5",
+    "research/frame/Length.lean": "5defe9748f0c3361cb42676f8eb4d20b71b87abee412513a44a15e63fc08de03",
+    "research/frame/RefillSize.lean": "f754ab12f57307f5a5f15527df8cc3a4292a99c287fcfa29401ef4c80b252a1c",
+    "monograph/phase_refill.tex": "24e25cd4cb5d9a95945407b8852669e255d5bd82a37a16bbac1c5531e4a9a9a1",
+    "research/frame/check_refill.py": "dc22f4db7b13a595385ec6f50c77e8dea9cc8b237075eb20d6cd6c021c8e4faf",
+    "research/frame/refill.md": "5459f5cbfaa061224c3a7626685e2ee6bf8ba461ad08c56b07f0f4821ac29178",
+    "tests/test_phase_refill.py": "45f6aebcefc2780b148052005837b30871e8ce41b2856bb86da2c606da39bb9d",
+}
+
+
 MIRROR_EVIDENCE = {
     **LIFETIME_EVIDENCE,
     "tests/test_card_record.py": "444bcb986b892e4940f4517efaa7b81d68243b3588c7f8267b78ca497cd0dd49",
@@ -1219,6 +1249,12 @@ REVIEWS = {
         LIFETIME_EVIDENCE,
         replay_phase_general,
         requires=("PHASE-CUT", "PHASE-CODE"),
+    ),
+    "REFILL": Review(
+        "f9d9ea08e49119343bb7db6a1c2235bf78f9464876597bfbb44b5c7916f0dbb2",
+        REFILL_EVIDENCE,
+        replay_refill,
+        requires=("PHASE-GENERAL",),
     ),
     "REPLAY": Review(
         "e2fcfa43eca388472d9eda2dbb092cb51c7dde5d014ccd3b524f17f4e5072c3f",

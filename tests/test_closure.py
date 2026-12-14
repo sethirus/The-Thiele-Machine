@@ -541,3 +541,47 @@ def test_orbit_replay_stops_at_each_failure(monkeypatch, stage):
     if stage == 3:
         assert {"--require-passes", "--strict-backends", "tests/test_phase_lifetime.py",
                 "tests/test_phase_orbits.py", "tests/test_orbit_cards.py"} <= set(calls[2])
+
+
+def test_refill_requires_the_same_reset_model_on_both_sides():
+    from research.frame.check_refill import CHECKS, VOTES, PROTOCOL
+
+    review = gate.REVIEWS["REFILL"]
+    assert review.requires == ("PHASE-GENERAL",)
+    modules = CHECKS | VOTES | PROTOCOL
+    assert {"Refill", "Delivery", "NoteRoom", "OneReset", "ClearNote", "SaveNote",
+            "RefillRun", "RefillSize"} <= modules.keys()
+    sources = {f"research/frame/{name}.lean" for name in modules}
+    assert sources | {gate.BOOK, gate.SPEC, gate.MAP, "monograph/phase_refill.tex",
+                      "research/frame/check_refill.py", "tests/test_phase_refill.py",
+                      "research/frame/refill.md"} <= review.files.keys()
+    items = gate.inventory(gate.ROOT)
+    with pytest.raises(ValueError, match="prerequisite"):
+        gate.validate(gate.ROOT, items, {"REFILL": review})
+    for module in ("Delivery", "ClearNote", "RefillRun", "RefillSize"):
+        changed = dict(review.files)
+        changed[f"research/frame/{module}.lean"] = gate.digest("conditional score only")
+        with pytest.raises(ValueError, match="evidence changed"):
+            gate.validate(gate.ROOT, items, {**gate.REVIEWS, "REFILL": replace(review, files=changed)})
+
+
+@pytest.mark.parametrize("stage", [1, 2, 3])
+def test_refill_replay_requires_combined_proof(monkeypatch, stage):
+    calls = []
+
+    def run(command, **kwargs):
+        assert kwargs["check"] is True
+        calls.append(command)
+        if len(calls) == stage:
+            raise subprocess.CalledProcessError(1, command)
+
+    monkeypatch.setattr(subprocess, "run", run)
+    with pytest.raises(subprocess.CalledProcessError):
+        gate.REVIEWS["REFILL"].replay(gate.ROOT)
+    assert len(calls) == stage
+    assert calls[0] == ["lake", "build", "ThieleBook.LastLayer"]
+    if stage >= 2:
+        assert calls[1][1:] == ["research/frame/check_refill.py", "--both"]
+    if stage == 3:
+        assert {"--require-passes", "--strict-backends", "tests/test_phase_lifetime.py",
+                "tests/test_phase_refill.py"} <= set(calls[2])
