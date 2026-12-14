@@ -1,0 +1,69 @@
+"""Replay the block ceiling on actual histories. Does not certify the other READ obligations."""
+from pathlib import Path
+import os
+import subprocess
+import sys
+import tempfile
+
+if __package__:
+    from . import check_noise, check_reservoir, check_signal
+else:
+    import check_noise
+    import check_reservoir
+    import check_signal
+
+BASE = ("BackwardsRead", "AgeRead", "AgeRate", "AgeFlips", "AgeShift", "AgeVotes",
+        "AgeDepth", "AgeSeries", "BlockRate")
+READ = {
+    "ReadPower": ("table", "spectral", "nonneg", "rotate", "weather"),
+    "ReadDiagonal": ("concave", "diag", "spread"),
+    "ReadTensor": ("axesProduct", "tensor", "discard"),
+    "ReadDiscard": ("average", "discard", "replace"),
+    "ReadAllowance": ("gaugePos", "more", "reindex", "move", "total"),
+    "ReadPrice": ("discount", "agrees", "price", "wires"),
+    "ReadPair": ("rangePower", "advance", "reading"),
+    "ReadLoss": ("scaleGauge", "loss", "error"),
+    "ReadBlock": ("channel", "factor", "loss"),
+    "ReadStretch": ("initial", "nextState", "split", "every", "earlier"),
+    "ReadWindow": ("segment", "total"),
+    "ReadDepth": ("sum", "trialBound", "uniformBound"),
+    "ReadStates": ("morning", "uniform"),
+    "ReadExample": ("four", "wires", "discounted"),
+}
+DEPENDENCIES = (*check_noise.REPORTS, *check_signal.BASE, *check_signal.SIGNAL)
+MODULES = (*DEPENDENCIES, *BASE, *READ)
+
+
+def verify(module, output):
+    if module in DEPENDENCIES:
+        return check_signal.verify(module, output)
+    names = check_reservoir.PROOFS[module] if module in BASE else READ[module]
+    if output.splitlines() != [check_reservoir.report(module, name) for name in names]:
+        raise ValueError(f"Unexpected proof report for {module}:\n{output}")
+
+
+def main():
+    modules = MODULES
+    if len(set(modules)) != len(modules):
+        raise ValueError("Duplicate module in combined replay")
+    with tempfile.TemporaryDirectory(prefix="read-") as tmp:
+        for module in modules:
+            result = subprocess.run(
+                ["lake", "env", "lean", "--root", str(check_noise.HERE),
+                 "-o", str(Path(tmp) / f"{module}.olean"), str(check_noise.HERE / f"{module}.lean")],
+                cwd=check_noise.LEAN, env=dict(os.environ, LEAN_PATH=tmp),
+                stdout=subprocess.PIPE, text=True,
+            )
+            if result.returncode:
+                raise RuntimeError(result.stdout)
+            verify(module, result.stdout)
+            print(module, "checked", flush=True)
+    subprocess.run([sys.executable, "-m", "pytest", "-q", "--strict-backends",
+                    "--require-passes", "tests/test_book_ledger.py",
+                    "tests/test_reservoir_noise.py", "tests/test_reservoir_limit.py",
+                    "tests/test_read_blocks.py", "tests/test_mixed_delivery.py"],
+                   cwd=check_noise.HERE.parents[1], check=True)
+
+
+if __name__ == "__main__":
+    main()

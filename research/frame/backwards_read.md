@@ -8,7 +8,7 @@ a smaller one if the reader has to wait. We can put numbers on those
 coefficients by asking what today's decision would have looked like
 yesterday.
 
-The proposed base-two ceiling on the exponent of depth per fresh wire is
+The base-two ceiling on the exponent of depth per fresh wire is
 
     limsup log₂ W(q,k,ε)/k ≤ Σ_{j≥1} a^j/(1−a^j),     a = q².           (7)
 
@@ -18,8 +18,8 @@ the second term on. At fixed retention and tolerance this still
 leaves a gap above [the construction](two_ages.md). The proof uses
 the forward smoothing inequality (S3) of the October paper.
 [The two-way derivation](../../monograph/noisy_dial.tex) now gives
-both this estimate and (8) from the same entropy inequality. Priority and verification
-are open.
+both this estimate and (8) from the same entropy inequality. The [forward proof](#carry-the-two-signs-forward) now checks (7)
+on actual histories. Priority remains open.
 
 ## A ruler for tests
 
@@ -179,10 +179,9 @@ No test runs at p=0.
 For this fixed pair, **counted** takes the loss and summed allowance
 premises and derives the bound on log₂ J. **uniform** covers J=0
 by W ≤ l. For J positive it uses W ≤ 2Jl and absorbs the constant
-overhead by choosing k sufficiently large. This remains conditional
-on deriving those block premises for the actual states. In particular
-the starting sign deficits, backwards delivery and endpoint estimate
-still need to be connected. Run **python3 research/frame/check_reservoir.py**
+overhead by choosing k sufficiently large. The entropy route still needs a checked
+starting deficit. The forward proof below supplies the premises
+using the square bound instead. Run **python3 research/frame/check_reservoir.py**
 to replay the scalar calculation.
 
 For q=1/2, k=64, ε=1/4, take p=1/6 and l=4. Then
@@ -192,7 +191,7 @@ h ≤ 92 from the preceding proof suffices. A suffix of length
 
     43 ≤ 8 + 64(3/7 + 3/37 + 3/157 + 3/637) + 138(3/637) < 43.
 
-The proposed ceiling is now 2^45. [WireBounds](WireBounds.lean)
+The ceiling is now 2^45. [WireBounds](WireBounds.lean)
 checks (8). The comparison with the primary literature on reverse
 hypercontractivity remains open. The estimate concerns the
 same fresh-wire model throughout. It says nothing by itself about
@@ -252,8 +251,7 @@ not specify the preparation channel.
 
 ## What changes for the 64 incoming wires?
 
-This calculation **remains conditional on the noise and history
-bounds above**. Keep the same retention, tolerance, four ages and
+The alternative proof below uses the same prices. Keep the same retention, tolerance, four ages and
 64 incoming wires. Change the common deliveries within the suffix
 to 64 independent copies of the nine-in-ten coin at each tick.
 The previous worst-case allowance on earlier histories still applies.
@@ -288,3 +286,111 @@ on this input supply, where the pure-wire allowance only ruled out
 2^45. This compares bounds on the same mixed deliveries. It makes
 no comparison between actual optimal lifetimes. Sharpness for one
 delivery need not persist through the intervening noise and unitaries.
+
+## Carry the two signs forward
+
+There is a second way to finish (7). Imagine two photographs going
+through the same succession of washes. We can follow the reader's
+question back through the washes, as above. We can also send the
+parts on which the photographs differ forward. The latter route
+uses the square bound from [91p](reservoir_limit.md). It proves
+the block ceiling independently of the separate entropy estimate.
+
+Write |Z|ᵣ for (τ Z^r)^(1/r) on positive matrices. At a delivery
+with j washes still to come, including today's, use
+
+    rⱼ = 1−a^j/(1−p),        (1−rⱼ)/rⱼ = bⱼ.
+
+These powers lie strictly between zero and one. The earliest delivery
+in a block of length l uses r_l. The last uses r₁.
+
+**One delivery.** Replace a part of dimension m by a state D independent
+of the retained part, and allow a unitary on the result. Let Z be the
+old positive matrix and Y its partial trace over the part removed.
+Use a product basis with the retained part in an eigenbasis of Y.
+The m old diagonal entries above each retained coordinate sum to
+the corresponding eigenvalue y of Y. By concavity, their r-th powers
+sum to at most m^(1−r) y^r. Each diagonal entry is also a weighted
+mean of the eigenvalues of Z. The weights are squared overlaps of
+basis vectors and add to one in each row and column. A second use of
+concavity therefore gives
+
+    Tr Z^r ≤ sum of r-th powers of the diagonal ≤ m^(1−r) Tr Y^r.
+
+The eigenvalues of D ⊗ Y are the pairwise products. Unitary conjugation
+and relabelling preserve them. The old and new box have the same
+dimension. Taking normalized traces and roots gives, for delivery P,
+
+    |P Z|ᵣ ≥ exp(−c) |Z|ᵣ,
+    c = ((1−r)/r) ln m − (ln Tr D^r)/r.
+
+This is (9a), including singular D. It costs at most bⱼ k ln 2
+when m ≤ 2^k since Tr D^r ≥ Tr D = 1. A uniform replacement has
+cost zero. [ReadDiscard](ReadDiscard.lean) and [ReadPrice](ReadPrice.lean)
+check both the inequality and its conversion to this price.
+
+**One block.** For j>1 the power after the wash is
+1−(1−rⱼ)/a = r_{j−1}. Apply the reverse noise inequality to the
+positive matrix at each such wash. At the last wash use the two-test
+inequality with powers r₁ and p. Its condition holds with equality,
+(1−r₁)(1−p)=a. Thus for the block map N, any positive starting matrix
+G and positive final test E,
+
+    τ E N(G) ≥ |E|ₚ |G|_{r_l} exp(−Σ cⱼ).
+
+[ReadPair](ReadPair.lean) proves this for every positive block length.
+The positive-matrix inequalities extend to zero eigenvalues by continuity.
+
+Let X be the scaled difference at the block start, d = τ |X| ≥ ε,
+and e the final distance. Since τ X = 0, its positive and negative
+parts each have mean d/2. Turn each into a state of mean one by
+multiplying by 2/d. The best final test for these states has total
+error 1−e/d, by taking the positive eigenspace of N(X). Choose the
+error effect E of larger normalized trace and its corresponding starting
+state G. Then τ E^p ≥ τ E ≥ 1/2. For r = r_l, Jensen on the eigenvalues
+g of G with weights g divided by the dimension gives
+
+    τ G^r ≥ (τ G²)^(r−1),        |G|ᵣ ≥ (τ G²)^(−b_l).
+
+Here the function is x^(r−1) on positive x. Zero eigenvalues have
+zero weight. If τ X² ≤ exp(w), then τ G² ≤ 4 exp(w)/ε².
+Multiplying this one error by d gives the checked version of (10),
+
+    d−e ≥ ε 2^(−1/p) exp(−Σ cⱼ − b_l [w−2 ln(ε/2)]).
+
+[ReadBlock](ReadBlock.lean) includes the choice of final test. No
+measurement is made between deliveries.
+
+**Many blocks.** Take θ = 2a/(1+a), w = θ k ln 2/(1−θ).
+The earlier histories satisfy this square bound by 91p. Each common
+step preserves it since the new log square is at most θ(w+k ln 2)=w
+whenever the signal survives. Trace distance cannot increase, so a
+final distance above ε suffices at every block start. For J positive
+complete blocks the losses sum to at most one. Convexity of exp gives
+
+    ln(ε 2^(−1/p) J) ≤ mean over blocks of (Σ cⱼ + b_l [w−2 ln(ε/2)]).
+
+[ReadWindow](ReadWindow.lean) allows the cost to vary at each step.
+For arbitrary preparations the coefficient of k in the resulting
+bound on log₂ J is Σ bⱼ + b_l θ/(1−θ). The remainder depends only
+on q, ε, l and p. If T common steps fit, T+1 ≤ (J+1)l, also when
+J=0. Given any coefficient strictly above (7), first choose l at
+p=0 in the coefficient alone, then choose p strictly positive by
+continuity. This works since b_l tends to zero and the partial sums
+at zero tend to the series in (7). Absorb the fixed remainder and
+log₂(2l) by taking k sufficiently large. This choice works simultaneously
+for every box size and schedule, so it also bounds the supremum.
+[ReadStates](ReadStates.lean) checks the actual preparation and the
+uniform conclusion for two histories. [ReadDepth](ReadDepth.lean)
+handles the incomplete block.
+
+**Numbers.** In the four-day example the starting term in bits is
+64(2/3)+6 = 146/3. Substituting it for 138 in both comparisons above
+preserves both strict inequalities. [ReadExample](ReadExample.lean)
+derives T < 2^45 and, given the four discounted costs with the stated
+sum, T < 2^26. The nine-in-ten certificate uses the separate integer
+checks above. The latter Lean theorem takes the cost bound as a premise.
+
+Run **python3 research/frame/check_read.py** for the combined replay.
+The entropy route, the complete mixed-input certificate in Lean,
+both editions, ledger entry and independent comparisons remain open.
