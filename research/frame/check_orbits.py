@@ -65,6 +65,27 @@ CHECKS = {
         "OrbitSigns": "change self undo entry product channel ordinary against fair",
         "Moving": "self_inv noise wash reference sampled",
     },
+    "Bank": {"Bank": " ".join(THEOREMS["Bank"])},
+    "OrbitDrawers": {
+        "Divide": "parts current earlier family separates",
+        "Double": "twice action shifted chain normalized exchange",
+        "Tally": "test_shift pass reads resolve",
+        "Meet": "average together one ceiling",
+    },
+    "OrbitException": {
+        "TwoCode": "frame columns unit factor table first",
+        "TwoFlip": "change shifted renamed second distinct example_fails",
+    },
+    **{name: {name: " ".join(THEOREMS[name])}
+       for name in ("Move", "Store", "Round", "Guarantee", "Attain")},
+    "OrbitVote": {
+        "FourWay": "twice order product unit compatible",
+        "FourBase": "packed packed_table initial",
+        "FourShift": "update square expand slip",
+        "FourMove": "carry order",
+        "FourMix": "keep flip both noise control every",
+        "FourAttain": "sealed finite lower asymptotic",
+    },
 }
 
 
@@ -76,7 +97,8 @@ def main():
                 for name in names.split():
                     theorem = f"{namespace}.{name}"
                     axioms = ("[Quot.sound]" if theorem == "Moving.self_inv"
-                              else "[propext, Quot.sound]" if theorem == "Unequal.unique"
+                              else "[propext, Quot.sound]" if theorem in {
+                                  "Unequal.unique", "FourWay.twice", "FourWay.order"}
                               else "[propext, Classical.choice, Quot.sound]")
                     expected.append(f"'{theorem}' depends on axioms: {axioms}")
             result = subprocess.run(
@@ -88,7 +110,7 @@ def main():
             if result.returncode or result.stdout.splitlines() != expected:
                 raise RuntimeError(f"Unexpected proof report for {module}:\n" + result.stdout)
             print(f"{module} checked {len(expected)} reports.", flush=True)
-    print("Checked the signed weights and both sealed allowances. The spectral mapping is separate.")
+    print("Checked the commuting phase ceiling, matching vote and two-wire exception.")
 
 
 if __name__ == "__main__":

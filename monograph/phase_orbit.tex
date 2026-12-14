@@ -243,3 +243,44 @@ occupy separate blocks. The unused zero wires stay put.
 So the construction already given attains this order even with
 the extra rule. The two-wire example explains why this route
 alone would have left the general question unanswered.
+
+\ifdefined\thfigure\clearpage\fi
+\paragraph{A drawer with two names.}
+I can get away with asking a much ruder question about a number.
+Is it negative? That's all. I do, however, have to ask it rather
+a lot of times.
+
+Write $Y$ for the noisy average of $X$. Ask about the sign on
+every sign translate of $X$ and of $Y$. They all commute. Each
+translate of $Y$ is just a weighted sum of translates of $X$.
+So in the common basis each question picks out some directions.
+Call the projection onto those directions $P$. It keeps them and
+zeros the others. All these projections commute too.
+
+Begin with one drawer, the identity $I$. At each question split
+every drawer $D$ into $PDP$ and $(I-P)D(I-P)$. In our basis that's
+sorting its directions into yes and no. The pieces add back to
+$D$ and earlier answers stay put. Even an empty drawer can stay
+on the list. At the end each drawer sees only one sign, counting
+zero with the noes, on each table we asked about.
+
+Now give me a second name to write on each drawer. It's a slip
+$m$. Use every slip, even when two of them do the same thing to
+this drawer. For the pair of names use the table
+\[
+                 2^{-n} Z_m D Z_m .
+\]
+Here $Z_m$ applies the indicated flips. For each $m$ the tables
+add to $2^{-n}I$, so altogether they give one complete reading.
+A further flip changes just the slip name, cancelling any flip
+made twice. All names for the same $D$ form one family.
+
+Why did we ask so many questions? Slide the first flip round
+to the end of the trace,
+$\operatorname{Tr}(Z_m D Z_m X)=\operatorname{Tr}(D Z_m X Z_m)$.
+That's the question about $Z_m X Z_m$ we asked earlier. Each
+direction selected by $D$ goes under $Z_m$ to a direction of
+$X$ with the same eigenvalue. The same goes for $Y$. So no
+drawer cancels positive against negative weight on either reading. We can use the whole calculation above.
+The extra names are on my list of possible observations. The
+sealed box gets no extra wire.

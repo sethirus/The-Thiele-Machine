@@ -115,15 +115,46 @@ axiom, skipped report or compiler diagnostic fails the check.
     these flips permute as specified by its actions. It also shows why
     the inverse action in the lottery works. Applying the same slip
     twice takes every label back.
+12. [A drawer with two names](OrbitDrawers.lean). Divide.family asks
+    every sign question about the original table and its noisy average,
+    each under every possible flip. A new split leaves all earlier
+    answers intact because the projections commute. Double.observe
+    gives each piece a copy for every flip, each with weight 1/2ⁿ.
+    Even if two flips give identical pieces, they get distinct labels.
+    The weights add back to one complete measurement. Double.exchange
+    proves that a flip permutes the labels within each family.
+    Tally.resolve rules out cancellation of opposite signs on either
+    reading. Meet.together needs commutation only for the translates
+    of the original table. Every translate of the noisy average is a
+    weighted sum of those same tables. Meet.one now supplies the
+    measurement to Moving.sampled. Meet.ceiling derives the lifetime
+    bound for a fixed positive fraction of qualifying ticks, with
+    noise probability strictly between zero and one half, a fixed
+    positive margin over half on the final Bell test and controllers
+    that preserve the identity. The drawer labels belong to the proof.
+    The sealed memory has no additional storage.
 
-## What still has to be joined
+13. [Which wire changed?](OrbitException.lean). TwoCode.frame checks
+    the four sign columns in the actual two-wire space. TwoCode.first
+    identifies the partly transposed Bell table after encoding with
+    the real table in step 7, carried through that isometry. TwoFlip.second
+    takes the physical phase change on the last wire to the exchange
+    in step 7. TwoFlip.example_fails pulls a proposed commutation back
+    through the isometry, where the two unequal entries refute it.
+14. [Keep the wrong votes too](OrbitVote.lean). A fixed set of old
+    notes gives one block of the table. After the safe indices are
+    exchanged, the Bell table acts as half a swap in that block.
+    A wrong vote also flips both labels. Two such operations commute
+    within one block. On separate blocks both products vanish.
+    FourBase.initial identifies the encoded pair in these coordinates.
+    FourShift.slip follows every physical phase change, including changes
+    on the reserve wires. The common sign on a fixed reserve word
+    appears twice and cancels. FourMove.order follows any permutation
+    of the note slots. FourMix.every carries the result through every
+    tick, including all branches where a vote failed. FourAttain.asymptotic
+    uses the same sealed construction, now with this extra conclusion
+    for the same run that passes the Bell test.
 
-Construct the group measurement and its families from the joint
-eigenspaces of the actual sign translates. For Moving.sampled show
-that the signs permute the measurement operators according to the
-actions, and each group sees at most one sign in the original table
-and at most one in its noisy average. Then apply the one-tick result
-to OrbitReserve.from_readings at every selected time. Also check
-the common basis for the attaining code with its retained notes
-and the map from the real two-wire coordinates to the complex channel
-conventions. Until then PHASE-ORBITS remains open.
+The two-wire exception limits this proof method. It neither lengthens
+the lifetime nor supplies a counterexample to the unrestricted bound.
+The separate completion review still requires a clean combined replay.

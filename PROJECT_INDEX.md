@@ -237,6 +237,8 @@ Read the first column as a permanent identifier. Links point to the strongest cu
 
 - PHASE-ORBITS. [Flipping the actual wires](research/frame/OrbitSigns.lean) identifies the independent slip probabilities with the specified phase channel, on an ordinary state and on the transposed table. Moving.sampled derives all three averaging identities when the signs permute the measurement operators. Construct those operators from the joint eigenspaces, check their signs on both tables and join the tick to the clock. The two coordinate checks remain open as well.
 
+- PHASE-ORBITS. [A drawer with two names](research/frame/OrbitDrawers.lean) constructs the measurement in both editions. Repeated flips may give the same piece. Keeping their names separate makes the permutations exact and dividing the weight among the copies keeps the total unchanged. Meet.ceiling derives the upper bound for a positive fraction of commuting ticks. The [two-wire exception](research/frame/OrbitException.lean) uses the physical encoder and last wire flip. [Keep the wrong votes too](research/frame/OrbitVote.lean) proves commutation at every tick of the attaining construction with all notes present. The fresh combined replay and evidence review are pending.
+
 ### Evidence already available
 
 The following describes the earlier edition's proof scopes. The new completion register above controls sign-off.
