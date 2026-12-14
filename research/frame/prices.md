@@ -119,3 +119,26 @@ Each line of the ledger keeps its own scope.
   position. Its finite enumeration needs lists of all states and moves
   and equality of observations. The general construction takes a
   decision about observable rises as input.
+
+## What does Chapter 19 pick out?
+
+* **70.** Draw the passing events as loops round reachable dots.
+  [Passing](Passing.v) lets you choose any family of loops. If two
+  qualify as pointers, each fits inside the other on the reachable
+  dots. If the only passing loops surround different single dots, no
+  loop qualifies. This includes the particular copying and reliance
+  test in the kernel. The two-dot counterexample concerns the general
+  test. It makes no claim about which events real readers rely on.
+* **Separate carriers.** Put the slip for reader $j$ from world $j$
+  into a new world. Every reader sees the same thing as in their
+  chosen world. The new world belongs to the whole product. A machine
+  writing identical marks on both slips may never visit it.
+* **72.** [SixPrices](SixPrices.v) proves the entire family of prices
+  in the book. Four loops cost zero and the flip from blank costs one.
+  The remaining entry can be any natural number. On this diagram the
+  endpoints identify both moving arrows. The two loops at twice both
+  cost zero. This explains why the kernel can ask for a price determined
+  by endpoints even though the book gives the start and the move.
+  Smoothing once from the middle position forces the free entry to
+  zero under the ceiling. At zero, adding the prices along any run
+  counts exactly the raises.

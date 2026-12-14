@@ -123,10 +123,18 @@ divide by $d$. The average for $F$ divides by $2d$.
 
 Use separate axes in the two halves so that $C$ becomes diagonal
 with entries $c_i\ge0$. Call the diagonal entries of $A,B$ in
-these axes $a_i,b_i$. Each little square across the two halves
-is positive, so $c_i^2\le a_i b_i$. Add and use Cauchy--Schwarz.
-Since $\sum a_i^2\le da^2$ and likewise for $b$, this gives
-$c^2\le ab$. Our little table is positive too.
+these axes $a_i,b_i$. How do we know $M$ is positive?
+If $c=0$ it's diagonal. Otherwise take each little square
+$\bigl(\begin{smallmatrix}a_i&c_i\\c_i&b_i\end{smallmatrix}\bigr)$
+across the halves. Multiply it by $c_i$ and add the results.
+That gets both corners exactly right for $dcM$, since
+$\sum c_i^2=dc^2$. On the diagonal we may come up short.
+Indeed $\sum a_i^2\le da^2$ (we left out the other entries'
+squared sizes), so Cauchy--Schwarz gives $\sum c_i a_i\le dca$,
+and likewise for $b$. Fill in the shortage on each diagonal
+and divide by $dc$. Every step preserves positivity, even strict
+positivity when $F$ is strictly positive, since at least one
+square gets positive weight.
 
 Here are the two comparisons that let us do the whole job by
 induction:

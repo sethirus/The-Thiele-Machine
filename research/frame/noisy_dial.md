@@ -161,14 +161,26 @@ only starts for which both pictures are positive definite.
    own negative, so it vanishes. The quantity compared is precisely
    the gain $J(X,T)$ in the book. [Block check](SignGain.lean)
 
+* [TileGain](TileGain.lean) proves that the actual gain on a square with
+  corners equal to one is increasing and concave in its two diagonal
+  entries. [WeightedGain](WeightedGain.lean) uses this to add the
+  rescaled gains. A zero corner contributes zero and needs no division.
+* [MeanGain](MeanGain.lean) bounds the diagonal squares by the sum over
+  all entries. It builds the comparison square by weighting each little
+  square by its corner, then filling the two diagonal shortages.
+  [JoinedGain.bound](JoinedGain.lean) checks the resulting trace inequality
+  directly on positive definite block matrices with a nonnegative diagonal
+  corner, including an entirely zero corner. The two diagonal block sizes
+  must be positive and the common divisor must be positive.
+
 ## What still has to be checked
 
 Row 91o stays open. The direct proof of the gain no longer needs the
 moving-path derivative. The sign average and splitting into
 two-by-two squares now hold for positive definite inputs with diagonal
 corners. Still prove the two changes of axes giving those corners,
-the combination of normalized squares, the link from the
-actual diagonal norms to the scalar bounds and the singular limit. Prove the trace weights for the Pauli generator,
+preservation of the three block sizes under those changes and the
+singular limit. Prove the trace weights for the Pauli generator,
 the moment derivative, the combination across all wire counts and the
 endpoint substitutions for the particular channel, including the
 passage to singular inputs and extra noise after the equality case. Match the

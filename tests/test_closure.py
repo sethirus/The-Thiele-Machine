@@ -1108,6 +1108,10 @@ def test_stopping_batch_has_an_individual_report_for_every_entry(tmp_path, monke
 def test_price_and_window_replays_cover_the_boundaries(tmp_path, monkeypatch):
     from research.frame import check_prices as batch
 
+    assert {"Passing.agreement", "Passing.incomparable", "Passing.instantiated"} <= batch.ROWS["70"]
+    assert {"SixPrices.endpoints", "SixPrices.all_cards", "SixPrices.only_zero"} <= batch.ROWS["72"]
+    assert "Passing.assemble" in batch.SPEC["carriers"]
+    assert "SixPrices.only_zero" in batch.SPEC["ceiling-chooses"]
     assert "Prices.two_boxes" in batch.SPEC["smallest"]
     assert "Prices.no_toggle" in batch.SPEC["smallest"]
     assert "Prices.one_place" in batch.SPEC["coin-lift"]
@@ -1146,6 +1150,10 @@ def test_price_and_window_replays_cover_the_boundaries(tmp_path, monkeypatch):
     for examples in ("", "failures: 1", "failures: 0\nfailures: 1"):
         with pytest.raises(ValueError, match="Missing or failed"):
             batch.reports(tmp_path)
+
+    examples = "failures: 0"
+    with pytest.raises(ValueError, match="Chapter 19"):
+        batch.reports(tmp_path)
 
 
 def test_twelve_places_needs_kernel_and_actual_walk(monkeypatch):
@@ -1385,3 +1393,27 @@ def test_scan_results_separate_real_and_finite_assumptions():
     for bad in (text.replace("W=4  n=8", "W=4  n=7"), text.split("\n", 1)[1], text + "\nfailures: 1"):
         with pytest.raises(ValueError):
             batch.check_examples(bad)
+
+
+def test_chapter_18_proofs_and_examples_must_both_replay():
+    from research.frame import check_desk as desk
+
+    assert "Desk.collision" in desk.CLAIMS["L-66"]
+    assert any(name.endswith("the_world_can_change_between_the_check_and_the_commit")
+               for name in desk.CLAIMS["L-67"])
+    for key, proofs in desk.CLAIMS.items():
+        review = gate.REVIEWS[key]
+        assert proofs and review.replay.key == key
+        assert review.replay.script == "research/frame/check_desk.py"
+        assert set(desk.SOURCES.values()) | {desk.EXAMPLE} <= review.files.keys()
+    expected = set().union(*desk.CLAIMS.values())
+    proof = "Closed under the global context\n"
+    good = proof * len(expected)
+    examples = "casper forks checked: 16384 + 158\nfailures: 0 []\n"
+    desk.verify(good, expected, examples)
+    for reports in (good[len(proof):], good + proof, good.replace(proof, "Axioms: hole\n", 1)):
+        with pytest.raises(ValueError):
+            desk.verify(reports, expected, examples)
+    for output in ("", "failures: 0 []", examples + "failures: 1"):
+        with pytest.raises(ValueError):
+            desk.verify(good, expected, output)

@@ -198,6 +198,12 @@ def test_the_two_memory_claims_require_the_matrix_step():
 
 def test_noise_reports_fail_closed():
     from research.frame import check_noise
+    modules = list(check_noise.REPORTS)
+    for dep, target in (("ScaleGain", "TileGain"), ("BlockGain", "WeightedGain"),
+                        ("TileGain", "WeightedGain"), ("WeightedGain", "MeanGain"),
+                        ("MeanGain", "JoinedGain")):
+        assert modules.index(dep) < modules.index(target)
+    assert "bound" in check_noise.REPORTS["JoinedGain"]
     for module, names in check_noise.REPORTS.items():
         reports = ["'" + (name if "." in name else f"{module}.{name}") +
                    "' depends on axioms: [propext, Classical.choice, Quot.sound]" for name in names]

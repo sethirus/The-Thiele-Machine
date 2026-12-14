@@ -6516,14 +6516,20 @@ two table giving the size of each block.
 Take nonnegative square roots. The averages defining the sizes divide by d. The average for F
 divides by 2d.
 Use separate axes in the two halves so that C becomes diagonal with entries ci ≥ 0. Call the
-diagonal entries of A, B in these axes ai , bi . Each little square across the two halves is positive,
-so c2i ≤ ai bi . Add and use Cauchy–Schwarz. Since           ai ≤ da2 and likewise for b, this gives
-                                                          P 2
+diagonal entries of A, B in these axes ai, bi . How do we know M is positive? If c = 0 it’s diagonal.
+                                    a c
+Otherwise take each little square cii bii across the halves. Multiply it by ci and add the results.
+That gets both corners exactly right for dcM , since c2i = dc2 . On the diagonal we may come
+                                                         P
 
-c ≤ ab. Our little table is positive too.
- 2
+up short. Indeed a2i ≤ da2 (we left out the other entries’ squared sizes), so Cauchy–Schwarz
+                   P
 
+gives ci ai ≤ dca, and likewise for b. Fill in the shortage on each diagonal and divide by dc.
+      P
 
+Every step preserves positivity, even strict positivity when F is strictly positive, since at least
+one square gets positive weight.
 Here are the two comparisons that let us do the whole job by induction:
 
                             H(F ) ≤ 12 [H(A) + H(B) + 2H(C)] + H(M ),

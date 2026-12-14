@@ -1,4 +1,4 @@
-"""Fresh source replay for the price lists and cups in Chapters 3 to 8 and 15."""
+"""Fresh source replay for the price lists and cups in Chapters 3 to 8, 15 and 19."""
 from pathlib import Path
 import subprocess
 import sys
@@ -28,9 +28,13 @@ SOURCES.update({
 })
 SOURCES.update({name + ".v": f"monograph/checks/{name}.v" for name in (
     "ch06_a_second_look", "ch06_merged_or_moved", "ch07_every_check_so_far")})
+SOURCES["Kernel/NecFThreeState.v"] = "coq/kernel/foundation/NecFThreeState.v"
+SOURCES["Kernel/PointerObservable.v"] = "coq/kernel/frontier/PointerObservable.v"
+SOURCES["Passing.v"] = "research/frame/Passing.v"
+SOURCES["SixPrices.v"] = "research/frame/SixPrices.v"
 LOAD = ["-Q", "Kernel", "Kernel", "-Q", "Minimal", "Minimal"]
 EXAMPLES = tuple(f"monograph/checks/{name}.py" for name in (
-    "ch01_04", "ch05_more_settled", "ch06_looking", "ch07_window"))
+    "ch01_04", "ch05_more_settled", "ch06_looking", "ch07_window", "ch19_worth_keeping"))
 
 
 def names(module, *items):
@@ -52,7 +56,17 @@ def window(*items):
 LINES = names("ch09_lines_and_dimension", "the_lines_give_back_how_places_compare",
               "with_no_two_level_places_the_lines_give_back_the_places",
               "two_level_places_cross_every_line_together")
+DIAGRAM = names("Kernel.NecFThreeState", "nec_f_three_both_merge", "nec_f_three_automorphism_id",
+                "nec_f_three_total_app") | names("SixPrices", "endpoints", "requirements", "all_cards")
+TWO_PRICES = DIAGRAM | names("SixPrices", "two_choices") | names("Kernel.NecFThreeState",
+    "nec_f_three_toll_meets", "nec_f_three_merge_meets", "nec_f_three_bills_differ")
+CEILING = names("SixPrices", "only_zero") | names("Kernel.NecFThreeState",
+    "nec_f_record_ceiling_unique", "nec_f_three_ceiling_picks_toll")
+POINTER = names("Passing", "agreement", "instantiated", "incomparable") | names(
+    "Kernel.PointerObservable", "pointer_on_unique")
 ROWS = {
+    "70": POINTER,
+    "72": TWO_PRICES | CEILING,
     "3c": names("ch01_whole_state_and_rule", "any_whole_state_and_rule_has_page_ones_shape",
                 "registers_add_two_and_three", "lambda_takes_a_step", "lambda_at_rest_stays"),
     "13": prices("chairs", "cards") | names("Kernel.PermanentRecordPricing", "flip_merges_or_revokes"),
@@ -111,6 +125,9 @@ ROWS = {
     "52b": window("ax_exact_under_observed_raise_decision", "ax_window_exact_iff_no_collision"),
 }
 SPEC = {
+    "pointer-def": POINTER, "pointer-unique": POINTER,
+    "carriers": names("Passing", "local_view", "assemble", "two_slips"),
+    "three-states": DIAGRAM, "list-no-choice": TWO_PRICES, "ceiling-chooses": CEILING,
     "demon": ROWS["25"], "row-shrinks": ROWS["26"], "watcher-not-bound": ROWS["25"],
     "ring": ROWS["26b"], "finish-together": ROWS["26c"],
     "reader": ROWS["27b"], "four-readers": landing("four"),
@@ -154,6 +171,10 @@ def reports(directory):
     for script in EXAMPLES:
         examples = subprocess.run([sys.executable, str(ROOT / script)], cwd=directory,
                                   check=True, text=True, stdout=subprocess.PIPE)
+        if script.endswith("ch19_worth_keeping.py"):
+            if examples.stdout.splitlines() != ["prices meeting the naming-free list: 3", "failures: 0 []"]:
+                raise ValueError("Missing or failed Chapter 19 examples")
+            continue
         if [s for s in examples.stdout.splitlines() if s.startswith("failures:")] != ["failures: 0"]:
             raise ValueError(f"Missing or failed examples for {script}")
     return [key for key, needed in CLAIMS.items() if needed and needed.issubset(wanted)]

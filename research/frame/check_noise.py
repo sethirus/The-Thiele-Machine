@@ -34,6 +34,10 @@ REPORTS = {
     "ScaleGain": ("scalar", "undo", "scale_fn", "scale", "square", "corner", "normalized"),
     "BlockGain": ("diagonal", "compress", "average_signs", "normalize", "arbitrary",
                   "induction_step"),
+    "TileGain": ("value", "monotonicity", "concavity"),
+    "WeightedGain": ("scaled", "fallback", "combine"),
+    "MeanGain": ("diagonal_size", "positive_sum", "comparison"),
+    "JoinedGain": ("transfer", "bound"),
 }
 
 
