@@ -1,0 +1,62 @@
+\paragraph{Would you lend me that sixth penny again?}
+Try this on the little tree with seven places. The root is 1. Put six pennies on the table and see how quickly you can cover either of these sets and nothing else.
+\[
+ A=\{1,2,3,6,7\},\qquad B=\{1,2,5,6,7\}.
+\]
+Yes, I know there are only five in each set. I'd like to borrow the sixth one for a moment.
+
+Here are my two walks. As before, a number means put a penny there or take it off, whichever you can do.
+\[
+\begin{array}{c|rrrrrrrrr}
+ A&4&5&2&4&5&6&7&3&1\\
+ B&4&5&2&4&6&7&3&1&3
+\end{array}
+\]
+Both take nine ticks. Can you beat that? To touch 1 we have to visit all seven places. We're leaving five covered, so there have to be at least two lifts as well. Nine is it.
+
+Now put the sixth penny in your pocket. The first walk still works. Watch the second one on tick eight.
+
+You might think I've made a hash of the second walk. I have some experience of that. But any nine-tick walk to $B$ would have to put a penny down just once at each of the seven places. So 5, 6 and 7 would all have to be there when 1 goes on. Each had to go down before its parent and each has to stay to the finish. Add 2 and 3 and the penny we're putting on 1. There's the sixth penny. Ten ticks won't do either. Each tick changes the count by one, so we can only end with five on an odd tick. Eleven will do. Play $A$, lift 3 and put a penny on 5.
+
+What would I have to tell you about these two boards over the phone? Five down, root covered, nine ticks with six pennies. Every word of it true of both. Now you want to use this little tree as half of a bigger one. A penny is busy on the other half. Which board did I promise you in nine ticks?
+
+\paragraph{Let the other player cheat.}
+Here's a use for a description that leaves things out. Give my opponent every move available in \emph{any} picture that answers to the description. He can even change pictures between moves without telling me. If he still can't get there before tick 53, neither can I. If he gets there in 51, I'd like to see him do it with the pennies.
+
+Let's try it. No paid lifts. Call the whole supply $S$. A leaf has two cards, bare and covered, with an arrow each way. For a fork, write a line for its own penny (down or up) and the two cards below it, left and right. Begin with everything bare. Follow one arrow on either child card, or change the fork's own penny when both child roots are covered. Cross out moves that would put more than $S$ pennies down. Keep adding the lines you can get to until there are no new ones.
+
+Write the first arrival time on each line, starting at zero and working one tick at a time. Now try it again with one penny less. Keep the old lines. Put a dash in the new column wherever you can't get. For $k$ columns try $S,S-1,\ldots,S-k+1$ pennies, each time starting empty and using the very same child cards.
+
+Make one card of all the lines that agree on the number down, whether the fork itself is covered, and all $k$ entries. Draw an arrow between cards for \emph{every} move between their lines with the whole supply. Use these cards at the next fork. At the very top we need only the first column.
+
+Here's the check on the trick. A real leaf move has its arrow. Suppose both branches can report every real move. At their fork a move in a branch therefore has its arrow, and a move of the fork itself has exactly the two root answers it needs. The card counts add up with the fork's own penny, so a real move always fits. We included the empty line and followed every such arrow. Starting empty, we can trace any actual walk through the cards, one tick for each move. This proves the claim all the way up the tree.
+
+Check the top numbers by looking along each arrow. The number at the far end must be at most one more than the one here. With zero at the start, no walk can arrive in fewer ticks than the number on its card. Take the least number with the root covered for a visit. For the root alone insist on one penny down as well. No qualifying card rules the finish out altogether.
+
+\[
+\begin{array}{rrr|r|rr}
+\text{height}&S&k&\text{top lines}&\text{visit}&\text{alone}\\ \hline
+3&5&2&296&29&\text{impossible}\\
+3&6&3&869&24&53\\
+4&6&2&2{,}998&84&\text{impossible}\\
+4&7&3&11{,}546&63&155\\
+4&8&5&30{,}456&54&115\\
+5&8&5&211{,}959&190&429
+\end{array}
+\]
+Count left and right in order, before grouping the top lines. Try the six-penny row with just one column throughout. It gives 662 lines and a finish alone in 51 ticks. Give the player all three columns again. Now even he needs 53.
+
+Would you like to catch him at it? On the fifteen-place tree, root 1, play these four rows in order. The two stars cost him nothing. Keep an eye on places 5 and 9.
+\[
+\begin{array}{r|rrrrrrrrrrrrrrl}
+1&8&9&4&8&9&10&11&12&13&6&12&5&13&2&\star\\
+15&10&8&4&8&9&11&14&15&7&3&14&1&3&14&\\
+29&7&8&14&12&15&13&6&9&12&4&8&10&13&11&\star\\
+43&2&5&8&9&4&8&9&10&11&&&&&&
+\end{array}
+\]
+The number before the bar is the tick on which the row starts. At the first star slide the penny on 5 straight to 9. At the second slide it back. I can hear you objecting. Who gave him two free moves?
+
+Look just at the branch under 2, including 2 itself. Its seven places, in the order we used for the little tree, are $2,4,5,8,9,10,11$. After tick 14 the pennies there are on $2,4,5,10,11$. That's $A$. The first slide makes it $B$. The penny on 6 hasn't budged. After tick 42 it's $B$ with the spare penny on 1. The return slide makes it $A$. The one-column card reads exactly the same before and after each slide. Every numbered move is legal with the slides, and 1 ends up alone. Take the slides away and the card has promised me a walk I can't take.
+
+To check we can do it, go back to actual boards. Begin with the empty board on tick zero. Try each place in numerical order on each board from the last tick. Require both children on an internal move and a spare penny on a placement. Keep each new board once, with the board and move that first gave it to you. You can keep just one of a set of mirror pictures, as we proved above. Stop each search at the promised tick. In every numbered entry in the last two columns there's a board meeting that finish. Following the saved moves back to empty gives the walk in reverse. That's the half of the bargain where I have to give up cheating.

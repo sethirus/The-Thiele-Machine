@@ -99,3 +99,81 @@ to replay the Coq lists as sets and compare the two longest original
 visits with the saved files. These calculations show sufficiency at the
 stated stocks. Showing that a smaller stock misses its own floor requires
 a separate proof.
+
+## What goes wrong with a single arrival time
+
+Give the player an extra privilege. In a branch, exchange the position
+for any other position with the same card. The card shows whether its root
+is held, the number down and the first arrival times at several stocks.
+The player can still make every legal move. A lower bound for this player
+therefore holds for an ordinary player. A winning card route alone cannot
+supply an upper bound. See [the proof and worked plays](../../../monograph/tree_labels.tex).
+
+From this directory run
+
+```sh
+python3 checked/check_layers.py
+python3 checked/check_layers.py --nine
+```
+
+The first command checks eight pairs of claims. The second includes the
+larger height-five case with nine slots. Allow several GB of memory and
+several minutes for that run. All generated layers live in a temporary
+directory. Each command compiles the heap rules, coverage proof, proposed
+layers and actual numbered plays, checks assumptions and runs coqchk.
+For the extra case, use six arrival columns below the root and one at
+the root. There are 730,814 ordered lines at the top. The minimum visit
+is 161 and the minimum clean finish is 339. The move lists in
+[Nine.v](checked/Nine.v) count from zero. The independent heap replay is
+in [test_tree_profiles.py](../../../tests/test_tree_profiles.py).
+
+## When a whole column of times still misses a turn
+
+At height five with eleven slots, even including every smaller stock
+gives a 123-move visit on cards, two ticks short of a real visit.
+The following experiment tests a different summary.
+
+```sh
+python3 checked/try_profiles.py 5 11
+```
+
+Use cards only up through the grandchildren. In a child of the root,
+keep its own penny and the two grandchild cards. For each way to get
+there, write down its length and, for each count from one up to the
+present count, the largest load since the last dip below that count.
+Throw away a slower route only if the surviving one ends at the very
+same position in this description and has no greater load at any
+threshold. Appending a step preserves that order. A return to the
+empty branch can be cut out altogether.
+
+For a clean finish, join an outward and a reversed return route at the
+same position in each child before forgetting the position. The return
+has one fewer slot because the root stays down. Earlier placements and
+lifts of the root can be deleted in pairs since no child needs it.
+Compare the two children by the [two-list test](../../../monograph/sharing.tex)
+in each direction. In the visit problem we need only the outward routes.
+
+The experimental answer is 125 and 261, agreeing with the direct search.
+The [formal interleaving proof](checked/Weave.v) is about fixed lists.
+It does not certify that this program covered every branch possibility
+or discarded only dominated histories. Those remain obligations under
+T35-DIST.
+
+[Profile.v](checked/Profile.v) proves the part about replacing a prefix.
+At each positive threshold the new maximum is the larger of the old
+maximum and the new load, or is forgotten on a dip. Both updates preserve
+the order between two profiles. Suppose the cheaper prefix has never
+emptied since starting. Then its entry for one also bounds every load
+along that prefix. We can append the same continuation and, by the
+two-list test, still fit alongside any partner that fit before. This is a
+claim about loads. The caller needs the same endpoint to know the
+continuation is legal.
+
+For the exception, compare 0, 1, 2, 1, 0, 1 with 0, 1. Both report
+one at threshold one and nothing higher. With a partner that stays at
+zero, only the second fits in one place. The checker proves that example
+too. Run the following from the repository root.
+
+```sh
+python3 -m pytest tests/test_tree_profiles.py
+```

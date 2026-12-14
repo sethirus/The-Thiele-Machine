@@ -129,7 +129,7 @@ def inventory_digest(items: dict[str, Obligation]) -> str:
 
 
 # Review inventory additions explicitly. Never rebaseline to remove an obligation.
-INVENTORY_DIGEST = "6031f174362b821277568da9555b35ce48865660f8f2a59e6fe973860f661395"
+INVENTORY_DIGEST = "a7158d2da2113f53740fce30351a893a0aa9b997c375acae5aaba67839b51a15"
 
 
 @dataclass(frozen=True)
@@ -650,10 +650,20 @@ def replay_sharing(root: Path) -> str:
     return "TREE-WEAVE"
 
 
+def replay_cards(root: Path) -> str:
+    subprocess.run([sys.executable, "research/uncomputation/tree_clock_tools/checked/check_layers.py"],
+                   cwd=root, check=True)
+    room_cases(root, "tests/test_tree_cards.py::test_pocket_walks",
+               "tests/test_tree_cards.py::test_card_table_and_false_shortcut",
+               "tests/test_tree_cards.py::test_shortcut_needs_both_free_changes",
+               "tests/test_tree_cards.py::test_two_independent_searches")
+    return "TREE-CARDS"
+
+
 WRITTEN = {
-    BOOK: "4139b6bc4cee014a2e95dd8e230fde7e3b86061dfa82c6a39338465ab34a96f9",
-    SPEC: "8f8293391c93c046d30b4712d220905e0dc321923878bbaceda5569f0546a4a6",
-    MAP: "207e746300228c9550817ae82ecbe2ca4970c50d4a4e76c52b1e4e9d2b3cb801",
+    BOOK: "51e4ad4a805d0428007ef9e006aa2790b5b3285aeb780fd866b2f59c9cb7be22",
+    SPEC: "f5fc7d938a868f5a926cabb54f7d9906e29ece5c0be4ee7f6d96fb3a53925ff5",
+    MAP: "0050f7aa3f56939a6c270a397b48a99684f5107f1485b8d8241ebc3c67eadd5a",
 }
 
 LEVER_EVIDENCE = {
@@ -1312,6 +1322,25 @@ REVIEWS = {
             "tests/test_tree_sharing.py": "0f762250bd33d02e779b244fa78129731e392a3614c6d678c54353caeb7598b4",
         },
         replay_sharing,
+        requires=("REPLAY",),
+    ),
+    "TREE-CARDS": Review(
+        "e8a0d059fd94eff01e7aa6c53d2014ee3ee76dd6d46d32e7d28353dc907d8e50",
+        {
+            **WRITTEN,
+            "monograph/tree_labels.tex": "5946fe3b7cc2a73a580b3a9dc3728e7bec113bc22c21f181586ec91b8122dc53",
+            "monograph/checks/ch22_tree_floors.v": "3af80d969bce8196b09b198d7d099bb1a50fac41c78872e305adb590acd81c6b",
+            "research/uncomputation/tree_clock.cpp": "589e8f93eb43bd230470637c045286c0fd25a5eecbbb1e1c917657a0dfe31d31",
+            "research/uncomputation/tree_clock_tools/checked/Fast.v": "84c2e1117e19111e04a7892f53cae8e033712c0c55dda9947d5c159c206a2d48",
+            "research/uncomputation/tree_clock_tools/checked/Fold.v": "aa67bb1c26ee22d9e76d8983118bd0c5dc05950879500c91123576be264cbaac",
+            "research/uncomputation/tree_clock_tools/checked/TreeView.v": "6c5e680d6776a137ea74c59969a451b4dc570964945634dfe5014cd13563d15f",
+            "research/uncomputation/tree_clock_tools/checked/Pocket.v": "05c027eaae136ffc6f686ce067d24963221783b5aed5a88d3184832ef2c03f43",
+            "research/uncomputation/tree_clock_tools/checked/Small.v": "5c77389bd16d8ae2c14dfa66da1e77e10e0ee5b67d3fb023af38fa17bba3ebe3",
+            "research/uncomputation/tree_clock_tools/checked/check_layers.py": "3c6b8a9f89bb983f4b6b14e6eaa3ac687ad34c956d12265f0e91600be578000e",
+            "research/uncomputation/tree_clock_tools/checked/make_bounds.py": "05e50ec61931cdaa54e07863dfbc8f391fbd445da1be3083e6aa95a90d9539f4",
+            "tests/test_tree_cards.py": "dea7f6b0b2829ce4f54fe9dd492f93544d7a14ddfc11bcdba923ee6dd8c08621",
+        },
+        replay_cards,
         requires=("REPLAY",),
     ),
 }
