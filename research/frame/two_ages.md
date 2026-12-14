@@ -253,5 +253,5 @@ earlier use. The forced-write comparison gives a lower bound on what such
 reuse buys. The proof above does **not** apply the shared ceiling to that
 reuse. Doing that requires a bound on losing the remaining distinction
 that charges only the fresh supply, with no repeated charge for the
-same old paper. The comparison of models, the best attainable exponent,
+same old paper. The [upper calculation](reservoir_limit.md) tackles this accounting question separately. The comparison of models, the best attainable exponent,
 and a proof using the synthesis remain separate obligations.

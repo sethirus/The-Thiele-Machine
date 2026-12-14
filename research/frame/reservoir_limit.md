@@ -1,0 +1,186 @@
+# What do the old votes cost?
+
+[The extra row](two_ages.md) gives a ballot a second trip through the
+counter. Can we exploit that trick forever? Imagine someone saving all
+the ballots, or sending twice as many new ones on Monday and none on
+Tuesday. How do we put a ceiling on what any such machine can do?
+
+Charge only the deliveries. Keep a second account for how concentrated
+the remaining difference between the two histories is. Noise thins that
+out. The [same inequality](TwoBudgets.lean) used for the alarm and the
+sealed pair turns the two accounts into a bound on the number of ticks.
+
+This is a working argument for RESERVOIR-LIMIT. It uses external matrix
+inequalities. The Lean file covers the scalar deduction. The full review,
+both editions and an independent literature check remain open.
+
+## The claim and the units
+
+Use the [October 19 model and comparison](two_ages.md#which-question).
+Fix 0 < q < 1, 0 < ε < 1. All logs are natural unless marked otherwise.
+Allow any number n of qubits. During a common suffix of length T the two
+histories receive identical preparations at step i on kᵢ fresh wires,
+followed by a common unitary and independent depolarization of retention q
+on all wires. These maps can vary with i, with no outside feedback. The
+constant-k fixed-unitary machine is a special case.
+
+Set θ = 2q²/(1+q²). Choose any 0 < p < 1−q². Define
+
+    r = 1−q²/(1−p),     B = (1−r)/r = q²/(1−p−q²),
+    A = ε 2^(−1/p) (ε/2)^(2B),     C = B/(1−θ).
+
+Write Xᵢ = 2ⁿ(ρᵢ−σᵢ)/2 for the difference, with ρᵢ, σᵢ the states
+after i common steps. Use normalized trace τ = Tr/2ⁿ and the norm
+|X|ₐ = (τ |X|^a)^(1/a), a quasi-norm when a < 1.
+Then dᵢ = |Xᵢ|₁ is ordinary trace distance. Put hᵢ = 2 ln |Xᵢ|₂.
+If d_T > ε and T ≥ 1, then
+
+    T ln(A T) ≤ C [ (Σ kᵢ) ln 2 + h₀ − h_T ].                     (1)
+
+The charge includes the initial concentration. An arbitrary pure start
+can make that term grow with n. For echo states with at most k fresh
+qubits on each step **before** the suffix, it is at most
+θ k ln 2/(1−θ), independent of n. Also h_T ≥ 2 ln ε.
+
+For the original fixed-k memory depth this implies
+
+    limsup as k → ∞ of log₂ W(q,k,ε) / k ≤ q²(1+q²)/(1−q²)².         (2)
+
+This coefficient is q/(1+q) times the coefficient β in equation (3)
+of Baumann, Stein and Linnhoff-Popien, strictly less than half for
+0 < q < 1. A reduction in the exponent of an upper bound gives a
+stronger exclusion. It does not say any particular device runs faster.
+
+## What we import
+
+See Supplement III.A, equations (S3) and (S4) and the exponent ranges
+immediately following them in the [source copy](../papers/source-check.md).
+Write N for the product depolarizing channel. We use two facts.
+
+* For Hermitian Y, |NY|₂ ≤ |Y|_(1+q²). This is the instance of King's
+  hypercontractivity theorem used for (S3). For Hermitian input of
+  either sign, split into positive and negative parts. Their noisy
+  images are positive, so their trace product is nonnegative. Adding
+  them instead of subtracting can only increase the output 2-norm.
+* For positive M,G, τ(M N G) ≥ |M|ₚ |G|ᵣ when 0 < p,r < 1 and
+  q² ≤ (1−p)(1−r). We need the unequal exponents in the statement
+  following (S4), attributed there to Cubitt, Kastoryano, Montanaro
+  and Temme, Corollary 14. The symmetric displayed formula alone is
+  insufficient. If strict positivity is needed add a positive scalar
+  times the identity to each matrix and pass to the limit.
+
+The October manuscript gives both ranges in Supplement III.A. Its
+references 33 and 34 identify [King](https://doi.org/10.1007/s00220-014-1982-4)
+and [Cubitt and colleagues](https://doi.org/10.1063/1.4933219).
+Direct retrieval of these originals returned HTTP 403 on December 14,
+2026. Check them directly before closing the claim. Neither
+p=0 nor a reverse inequality for an indefinite difference is used.
+
+## Why the cost stays on the books just once
+
+In step i let Y be Xᵢ after replacement and the unitary, before noise.
+Put cᵢ = kᵢ ln 2. Trace distance contracts, hence
+1 ≥ dᵢ ≥ |Y|₁ ≥ dᵢ₊₁ > ε. Indeed the trace norm of a Hermitian
+difference is at most the sum of the traces of its positive and negative
+parts after any positive trace-preserving map.
+
+Before the unitary, replacing a register of dimension m = 2^kᵢ maps
+X to m times the fresh density matrix tensored with the normalized
+partial trace of X. That partial trace contracts normalized 2-norm
+by Cauchy–Schwarz on the m diagonal blocks. The first factor has
+normalized squared norm m times the purity of the new state, at most m.
+Thus 2 ln |Y|₂ ≤ hᵢ + cᵢ. Interpolate by Hölder on the singular
+values with 1/(1+q²) = 1−θ + θ/2. Using (S3),
+
+    |Xᵢ₊₁|₂ ≤ |Y|₁^(1−θ) |Y|₂^θ,      hᵢ₊₁ ≤ θ(hᵢ + cᵢ).       (3)
+
+For a single scaled state 2ⁿρ the identical estimate works with
+1-norm one. Its initial log squared norm is at most n ln 2.
+Iterating from s steps in the past gives at most
+θ^s n ln 2 + θ k ln 2/(1−θ). Fix n first and let s go to infinity.
+The triangle inequality on half the difference gives the asserted
+echo bound for h₀. The lower bound for h_T uses |X|₂ ≥ |X|₁.
+
+## How much of the distinction is lost?
+
+The test has to tell the positive part of Y from the negative part.
+Call their normalized versions G₊ and G₋. Both parts have trace
+|Y|₁/2 under τ, so τG = 1 and
+
+    |G|₂² ≤ 4 |Y|₂² / |Y|₁² ≤ (2/ε)² exp(hᵢ+cᵢ)
+
+for either G. For any test 0 ≤ M ≤ I reporting plus, the sum of
+its two conditional error probabilities is
+
+    τ((I−M) N G₊) + τ(M N G₋).
+
+Its minimum is 1−|NY|₁/|Y|₁. To see this, rewrite the sum as
+1−2 τ(M NY)/|Y|₁. Diagonalize NY. The best diagonal of M is one
+on positive eigenvalues and zero on negative ones. Those positive
+eigenvalues have normalized sum |NY|₁/2.
+
+One of the two error effects has trace under τ at least half. Call
+it H and take its corresponding G. Since H^p ≥ H, |H|ₚ ≥ 2^(−1/p).
+Hölder applied to G^r and G² with weights 1/(2−r) and (1−r)/(2−r)
+gives 1 = τG ≤ (τG^r)^(1/(2−r)) (τG²)^((1−r)/(2−r)).
+Hence |G|ᵣ ≥ (τG²)^(−B). By the unequal-exponent reverse inequality
+the error for this effect alone is at least
+
+    2^(−1/p) (ε/2)^(2B) exp(−B(hᵢ+cᵢ)).
+
+This holds even for the best test. Multiply by |Y|₁ ≥ ε and include
+any earlier loss in replacement. We have proved
+
+    dᵢ − dᵢ₊₁ ≥ A exp(−B(hᵢ+cᵢ)).                              (4)
+
+The effect and the state have different jobs. The effect already covers
+half the space. We can pay a large fixed factor for that half. Charging
+the concentration of the state at the same exponent would make us pay
+the larger price on every extra fresh wire.
+
+## Where the shared theorem enters
+
+Use mᵢ = dᵢ/2 and uᵢ = (hᵢ + Σ_{j=i}^{T−1} cⱼ)/(1−θ).
+Equation (3) gives uᵢ−uᵢ₊₁ ≥ hᵢ+cᵢ. The latter can be negative.
+The tangent argument needs only the step inequality and the total
+mass bound, so it still applies. In detail, (4) gives
+
+    2(mᵢ−mᵢ₊₁) ≥ A exp(−B(uᵢ−uᵢ₊₁)).
+
+Multiply by T and use exp(x) ≥ 1+x with x = ln(AT)−B(uᵢ−uᵢ₊₁).
+Sum and use 2(m₀−m_T) ≤ 1. This is precisely
+[TwoBudgets.logarithmic](TwoBudgets.lean) with constant A/2.
+It gives (1). Each delivery occurs once, however long any ballot
+survives. Taking the largest delivery instead of summing the actual
+deliveries would lose the bound for uneven schedules.
+
+## Passing to depth and checking a number
+
+With a constant allowance k and an echo start, apply (1) to any suffix
+still above ε. If T ≥ k ≥ 1, then
+
+    log₂ T ≤ C k − log₂ A + C [θ/(1−θ) + 2 log₂(1/ε)/k].
+
+Shorter suffixes contribute at most log₂ k. A separating suffix of
+length T implies W > T. Conversely if W exceeds an integer T there
+must be a separating pair at T by the definition of W. The bound is
+uniform in n and the circuit. Adding one to the last possible separating
+length does not change the limiting exponent. Take k to infinity with
+p fixed first. Now let p decrease to zero in C. This proves (2).
+
+For q=1/2, ε=1/4, k=64 and p=1/16, take T=2^59. Then θ=2/5,
+B=4/11, C=20/33, and (1) would force
+
+    59 ≤ 2 + 16 + 24/11 + (20/33)(64 + (128/3 + 4)/2^59) < 59.
+
+So W ≤ 2^59. The right hand side of equation (3) in the cited paper
+exceeds 2^112 at these same settings. These are ceilings. Neither
+claims a machine can actually reach either time.
+
+[ReservoirLimit.lean](ReservoirLimit.lean) checks the reserve calculation,
+application of the shared theorem, exponent algebra, continuity and
+last arithmetic contradiction. It takes (3) and (4) as inputs. A full
+verification still has to derive those facts from the channels and
+justify the limit for echo histories. The [two-age construction](two_ages.md)
+and this ceiling still leave a gap. In particular neither tells us
+whether quantum operations outperform all classical ones.
