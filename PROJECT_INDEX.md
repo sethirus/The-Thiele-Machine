@@ -381,6 +381,8 @@ Read the first column as a permanent identifier. Links point to the strongest cu
 - [Row 91o](research/frame/noisy_dial.md#putting-the-wires-on-the-clock) is registered for replay. Lean derives the path from the actual product and checks the endpoints, signed forward bound and two tests including singular inputs.
 - [Finite reservoir runs](research/frame/reservoir_limit.md#finite-runs-with-actual-noise). Lean now derives both charges through a sequence of deliveries and noise.
 - [Both pasts](research/frame/reservoir_limit.md#how-much-can-the-two-pasts-leave-behind). Lean bounds the starting and ending concentrations for histories obeying the actual channel recurrence. RESERVOIR-LIMIT still needs the asymptotic argument, both editions and independent comparison. BREAKTHROUGH remains open.
+- [RESERVOIR-LIMIT and row 91p](research/frame/reservoir_limit.md). Both editions now derive the uneven bill, the uniform rate and the 64-wire comparison. Lean proves the difference equation from two actual states, charges each delivery once and handles different box sizes at different lengths. The October 19 formula is checked against the authors’ PDF. Direct checks of King and Cubitt and colleagues, later results and independent comparison remain under ADVANCE. BREAKTHROUGH stays open.
+- [RESERVOIR-READ](research/frame/backwards_read.md#paying-once-per-delivery). Lean checks the limiting deduction conditional on the block loss and allowance. It selects a finite block length before choosing a positive power. Prove those premises for the actual states and complete the separate entropy calculation before claiming either refinement.
 
 ### Evidence already available
 

@@ -356,3 +356,34 @@ def test_signal_loss_selects_either_sign_on_a_rank_deficient_input(sgn):
             power = np.trace(g @ g).real/8
             assert err >= .5**(1/p)*power**(-(1-r)/r)-1e-12
     assert sum(terms) == pytest.approx(1-out/mass)
+
+
+def test_depth_replay_traces_the_states_through_the_numerical_comparison():
+    from research.frame import check_signal as replay
+
+    modules = [*replay.BASE, *replay.SIGNAL]
+    for before, after in (("SuffixRate", "SignalDepth"), ("SignalWindow", "SignalDepth"),
+                          ("SignalDepth", "SignalStates"), ("SignalDepth", "SignalExample")):
+        assert modules.index(before) < modules.index(after)
+    assert set(replay.SIGNAL["SignalDepth"]) == {"uneven", "trial", "uniform"}
+    assert {"earlier", "actualPair"} <= set(replay.SIGNAL["SignalStates"])
+    assert {"depth64", "earlier"} <= set(replay.SIGNAL["SignalExample"])
+
+
+@pytest.mark.parametrize("q", [0.15, 0.5, 0.95])
+def test_two_different_pasts_enter_a_common_suffix_with_the_right_scale(q):
+    from tests.test_reservoir_noise import noise
+
+    # One fresh wire arrives on every earlier tick. The common stretch
+    # begins with no delivery and ends by replacing that wire.
+    left, right = [noise(np.diag(v), q) for v in ([1., 0.], [0., 1.])]
+    theta = 2*q*q/(1+q*q)
+    for state in (left, right):
+        assert math.log(2*np.trace(state @ state).real) <= theta*math.log(2)/(1-theta)
+    x = (left-right)*2/2
+    assert np.mean(np.linalg.eigvalsh(x)**2) == pytest.approx(q*q)
+    for tick in range(1, 4):
+        left, right, x = (noise(v, q) for v in (left, right, x))
+        assert x == pytest.approx(left-right)
+        assert np.mean(abs(np.linalg.eigvalsh(x))) == pytest.approx(q**(1+tick))
+    assert noise(reset(x, 1), q) == pytest.approx(np.zeros_like(x))

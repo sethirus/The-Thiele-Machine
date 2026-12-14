@@ -1417,3 +1417,40 @@ def test_chapter_18_proofs_and_examples_must_both_replay():
     for output in ("", "failures: 0 []", examples + "failures: 1"):
         with pytest.raises(ValueError):
             desk.verify(good, expected, output)
+
+
+def test_uniform_depth_needs_the_actual_channel_and_separate_states():
+    from research.frame import check_signal
+
+    items = gate.inventory(gate.ROOT)
+    proof = gate.REVIEWS["RESERVOIR-LIMIT"]
+    row = gate.REVIEWS["L-91p"]
+    assert row.files == proof.files
+    assert proof.requires == ("L-91o",)
+    assert row.requires == ("RESERVOIR-LIMIT",)
+    modules = [*check_signal.check_noise.REPORTS, *check_signal.BASE, *check_signal.SIGNAL]
+    assert {f"research/frame/{m}.lean" for m in modules} <= proof.files.keys()
+    assert {"monograph/reservoir_limit.tex", "research/frame/check_signal.py",
+            "tests/test_reservoir_limit.py"} <= proof.files.keys()
+    with pytest.raises(ValueError, match="missing full depth"):
+        gate.validate(gate.ROOT, items, {**gate.REVIEWS, "L-91p": replace(row, requires=())})
+    with pytest.raises(ValueError, match="distinct supporting"):
+        gate.validate(gate.ROOT, items, {**gate.REVIEWS, "RESERVOIR-LIMIT": replace(
+            proof, files={**gate.NOISE_EVIDENCE, items["RESERVOIR-LIMIT"].source: proof.files[items["RESERVOIR-LIMIT"].source]})})
+
+
+def test_depth_batch_cannot_claim_a_missing_row(monkeypatch):
+    calls = []
+
+    def partial_result(command, **kwargs):
+        assert kwargs["check"]
+        calls.append(command)
+        return subprocess.CompletedProcess(command, 0, "L-91o\nRESERVOIR-LIMIT\n")
+
+    monkeypatch.setattr(gate.subprocess, "run", partial_result)
+    batch = {}
+    for key in ("L-91o", "RESERVOIR-LIMIT"):
+        assert gate.REVIEWS[key].replay(gate.ROOT, batch) == key
+    with pytest.raises(ValueError, match="L-91p: missing"):
+        gate.REVIEWS["L-91p"].replay(gate.ROOT, batch)
+    assert len(calls) == 1

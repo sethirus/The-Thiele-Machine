@@ -1,0 +1,239 @@
+\clearpage
+\subsection{How many times did we pay for Tuesday?}
+
+On Tuesday I buy a sheet of paper. On Wednesday I'm still using
+it. On Thursday I find Tuesday's sheet under the telephone, with
+Wednesday's telephone number on it. How many sheets did I buy?
+
+One. I mention this because it's awfully easy to buy the damned
+thing three times working out how long a machine could remember a letter.
+
+Remember the box with the postman? Let's give two copies of it
+different mail for as long as we please. From now on the postman
+brings them identical mail. If I can still tell the boxes apart next
+Friday, something about the old mail has survived. What I want to know
+is how much new paper it took to keep that difference alive.
+
+I'll even let the postman save up his allowance. In three mornings he
+can bring two fresh wires, then none, then one. Or he can bring one
+each morning. We'll charge three either way. Nobody's promising the
+two arrangements work equally well.
+
+\paragraph{What counts as a delivery?}
+Keep the box size fixed during an experiment. On morning $i$, throw
+away $k_i$ of its $n$ wires, put an independently prepared state in
+their places and apply a unitary, a reversible change of the whole
+box. Then put every wire through the independent weather $N_q$ we
+just studied, $0<q<1$. Which wires go, what comes in and which
+unitary we use can change by the day. During the common stretch
+they're the same for both boxes. There's no message going back to the
+postman, no safe wire and no third box keeping a copy.
+
+Here's how to follow the difference. There are $D=2^n$ rows. Write
+$\tau=\mathrm{Tr}/D$. For a Hermitian table $F$ with eigenvalues
+$f_j$ put
+\[
+  |F|_a=\left(D^{-1}\sum_j |f_j|^a\right)^{1/a}\qquad(a>0).
+\]
+If the states after $i$ common ticks are $\rho_i,\sigma_i$, set
+\[
+ X_i=D(\rho_i-\sigma_i)/2,\qquad
+ d_i=|X_i|_1,\qquad h_i=\ln |X_i|_2^2 .
+\]
+The first number $d_i$ is the biggest difference I can get between
+the chances of a yes in the two boxes. Indeed, in the axes of $X_i$
+the diagonal of a yes test runs between zero and one. Take one on
+positive entries and zero elsewhere. The positives sum to half the
+sum of the absolute values because the signed sum is zero. That's
+where the half in $X_i$ went.
+
+The other number $h_i$ tells us how bunched up the difference is.
+Look at the lists $(1,-1,0,0)$ and
+$(1/2,-1/2,1/2,-1/2)$. Both average $1/2$ in absolute value.
+Square first and the averages are $1/2$ and $1/4$. The first list
+has twice as much in this second account. We take logs so a
+doubling goes in as one addition of $\ln 2$.
+
+\paragraph{The bill.}
+Suppose $T\ge1$ and $d_T>\varepsilon$, with $0<\varepsilon<1$.
+Choose any $0<p<1-q^2$ and put
+\[
+\begin{aligned}
+ \theta&=\frac{2q^2}{1+q^2},&
+ r&=1-\frac{q^2}{1-p},&
+ B&=\frac{1-r}{r},\\
+ A&=\varepsilon\,2^{-1/p}(\varepsilon/2)^{2B},&
+ C(p)&=\frac B{1-\theta},&
+ c_i&= k_i\ln 2 .
+\end{aligned}
+\]
+Then
+\[
+ \boxed{\displaystyle T\ln(AT)\le
+ C(p)\left(\sum_{i=0}^{T-1} c_i+h_0-h_T\right).}
+\]
+A sheet can keep turning up in the calculation. Its price appears
+once. The two end entries matter. If we let the box start on
+Tuesday with a warehouse full of clean paper, the postman's
+receipts won't tell us what was in the warehouse on Monday.
+
+\paragraph{What the fresh wires can do.}
+Call the difference just before the weather $Y$. For any positive
+trace-preserving step, send the positive and negative parts through
+separately. The sum of their traces stays the same and bounds the
+absolute sum of their difference. Thus
+$1\ge d_i\ge |Y|_1\ge d_{i+1}>\varepsilon$. In particular all the
+logs of squared sizes here exist.
+
+Divide $X_i$ into $m$ by $m$ blocks, $m=2^{k_i}$, according to
+which wires are leaving. Throwing those wires away adds the diagonal
+blocks. At each position the squared size of a sum of $m$ entries is
+at most $m$ times the sum of their squared sizes, by Cauchy--Schwarz.
+Sum over positions. The incoming state multiplies this result by its
+own sum of squared entries, at most one since its eigenvalues are
+nonnegative and sum to one. The unitary preserves the sum and the
+two full tables have the same dimension. Thus
+$|Y|_2^2\le e^{c_i}|X_i|_2^2$, even if the old wires were entangled
+with those we kept.
+
+Forwards through the weather we proved
+$|N_qY|_2\le |Y|_{1+q^2}$. For a signed table this follows by washing
+its two parts. The trace of the product of two positive tables is
+nonnegative, so adding the washed parts gives at least as big a
+square as subtracting them. For the absolute entries apply
+H\"older's inequality with $1/(1+q^2)=1-\theta+\theta/2$.
+This gives
+\[
+ |X_{i+1}|_2\le |Y|_1^{1-\theta}|Y|_2^\theta,\qquad
+ h_{i+1}\le\theta(h_i+c_i).
+\]
+
+\paragraph{Where a mistake has to get in.}
+Take the two parts of $Y$ again. Each has average trace $|Y|_1/2$.
+Divide by that number to get $G_+,G_-$, each of average trace one.
+For either one,
+\[
+ \tau G^2\le 4|Y|_2^2/|Y|_1^2
+          \le (2/\varepsilon)^2 e^{h_i+c_i}.
+\]
+Ask a test $M$ to say yes to plus. The two ways it can be wrong
+have probabilities adding to
+\[
+ \tau((I-M)N_q G_+)+\tau(M N_q G_-)
+ =1-2\tau(M N_qY)/|Y|_1 .
+\]
+Use the best test, the positive entries of $N_qY$ as before.
+This sum becomes $1-d_{i+1}/|Y|_1$. Now look at the two doors
+through which a mistake can creep in. Between them $M$ and $I-M$
+cover the whole room. One covers at least half. Call that one $H$
+and take the $G$ paired with it in the sum.
+
+Since $H$ is a projection, $|H|_p\ge 2^{-1/p}$. By H\"older,
+\[
+ 1=\tau G\le(\tau G^r)^{1/(2-r)}(\tau G^2)^{(1-r)/(2-r)},
+ \qquad |G|_r\ge(\tau G^2)^{-B}.
+\]
+We chose $p,r$ so $(1-p)(1-r)=q^2$. The two-test inequality just
+proved gives $\tau(H N_q G)\ge |H|_p |G|_r$. This one error alone,
+multiplied by $|Y|_1\ge\varepsilon$, accounts for at least
+\[
+ d_i-d_{i+1}\ \ge\ A e^{-B(h_i+c_i)} .
+\]
+
+\paragraph{How to keep Tuesday from turning up on every bill.}
+Use the same two accounts as for the alarm. The first has
+$d_i/2$ left in it. The second has
+\[
+ u_i=\frac{h_i+\sum_{j=i}^{T-1}c_j}{1-\theta}.
+\]
+Put the undelivered mail in at the start. Each morning moves one
+entry out of that sum. By the forward estimate
+$u_i-u_{i+1}\ge h_i+c_i$. This works even when the right hand side
+is negative. Multiply the error estimate by $T$ and use
+$e^x\ge1+x$ to get
+\[
+ T(d_i-d_{i+1})\ge
+ \exp\bigl(\ln(AT)-B(u_i-u_{i+1})\bigr)
+ \ge 1+\ln(AT)-B(u_i-u_{i+1}).
+\]
+Add the $T$ lines. The left hand side is at most $T$. Cross out
+the $T$ ones on the right and substitute $u_0-u_T$. That's the
+boxed bill. Replacing every delivery by the biggest one would have
+charged six wires for our three mornings.
+
+\paragraph{How big was Monday's warehouse?}
+Suppose the postman has always been coming, bringing at most $k$
+fresh wires a tick before the common stretch. Number the old states
+\emph{backwards} from the start of that stretch. For just one history
+put $g_i=\ln |D\rho_{-i}|_2^2$. The average absolute size of this
+scaled state is one. The forward calculation therefore gives
+\[
+ g_i\le\theta(g_{i+1}+k\ln 2).
+\]
+Put $b=\theta\ln 2/(1-\theta)$. Subtract
+$bk=\theta(bk+k\ln 2)$ and repeat $s$ times. Since the sum of
+squared eigenvalues of a state is at most one,
+\[
+ g_0-bk\le\theta^s(g_s-bk)\le\theta^s(\ln D-bk).
+\]
+Keep the box fixed and let $s$ grow. We get $g_0\le bk$ in either
+history. Squaring half the difference of two entries gives at most
+the average of their squared sizes. Sum first, then take logs, to
+get $h_0\le bk$. At the far end Cauchy--Schwarz gives
+$|X_T|_2\ge d_T>\varepsilon$, so $h_T\ge2\ln\varepsilon$.
+The box size has dropped out. Now we may compare different boxes.
+
+\paragraph{How long can the old letter matter?}
+Let $W$ be the first length at which no two histories with identical
+mail for that many ticks still differ by more than $\varepsilon$.
+The same argument works for any proposed finite lower bound on
+this length. For each positive $T<W$ we can find a pair, possibly a
+different pair each time. Give the common stretch at most $kT$ fresh
+wires altogether. With $L=\ln 2$ and $d=-2\ln\varepsilon$ we have
+\[
+ T\ln(AT)\le C(p)(kTL+bk+d).
+\]
+Take $k\ge1$ and write $C=C(p)$. If $T\ge k$, divide by $T$ and
+use $T+1\le 2T$ to get
+$\ln(T+1)\le CLk+L+C(b+d)-\ln A$.
+If $0\le T<k$, then $T+1\le k$ for integer lengths, and
+$\ln(CLk)\le CLk-1$ gives
+$\ln(T+1)\le CLk-\ln(CL)$.
+At $T=W-1$ either way $\ln W\le CLk+H$, where $H$ is the larger
+of the two constant terms. This includes $W=1$ and rules out
+arbitrarily large finite lower bounds for a fixed $k$.
+
+Pick any number above the value of $C(p)$ at $p=0$. By continuity
+we can choose a strictly positive $p$ with $C(p)$ below that number.
+Keep this $p$ fixed. Divide by $kL$ and let $k$ grow. Even if $A$
+is painfully small, $H/(kL)$ goes to zero. Thus for the largest
+possible depth, taking the supremum over boxes,
+\[
+ \limsup_{k\to\infty}\frac{\log_2 W}{k}
+ \le \frac{q^2(1+q^2)}{(1-q^2)^2}.
+\]
+In words, every slightly larger coefficient works for all sufficiently
+large deliveries, however big a box we buy. We never put zero into
+the two-test estimate.
+
+\paragraph{Put numbers on it.}
+In equation (3) of the October 19 paper, Baumann, Stein and
+Linnhoff-Popien give an upper bound of
+$\lceil 2^{(1+4q)/(1-q)+\beta k}\ln(1/\varepsilon)\rceil$
+for their fixed delivery and fixed unitary, with
+$\beta=q(1+q^2)/((1-q)(1-q^2))$.
+Our coefficient is $\beta q/(1+q)$, strictly less than half theirs.
+
+Try $q=1/2$, $\varepsilon=1/4$ and $k=64$. Their exponent is
+$6+64(5/3)>112$ and $\ln 4>1$. Try $p=1/16$ in our bill.
+Then $\theta=2/5$, $B=4/11$ and $C=20/33$.
+If two histories still separated after $T=2^{59}$ ticks, dividing
+by $T\ln 2$ would give
+\[
+ 59\le 2+16+\frac{24}{11}+
+ \frac{20}{33}\left(64+\frac{128/3+4}{2^{59}}\right)<59 .
+\]
+The part before the tiny correction is $1946/33$, one
+thirty-third short. So $W\le 2^{59}$. If I tell you a cupboard
+can't hold a hundred plates and you show it can't hold ten,
+we still have to try putting nine in it.

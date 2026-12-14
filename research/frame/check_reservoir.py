@@ -29,6 +29,7 @@ PROOFS = {
                "blocks", "thirteen", "upper"),
     "TwoBudgets": ("tilt", "mirror", "accumulate", "spill", "logarithmic", "upper"),
     "BackwardsRead": ("add", "blocks", "weights", "finite"),
+    "BlockRate": ("select", "uniform", "counted"),
     "ReservoirLimit": ("charge", "ceiling", "admissible", "sharper", "continuous", "finite"),
     "SuffixRate": ("successor", "choose", "uniform"),
     "SignedReserve": ("split", "normalize", "cancel", "correction", "uniform", "slack", "pair", "limit", "sharper", "finite"),

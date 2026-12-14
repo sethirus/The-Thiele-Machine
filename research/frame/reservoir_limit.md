@@ -10,12 +10,16 @@ the remaining difference between the two histories is. Noise thins that
 out. The [same inequality](TwoBudgets.lean) used for the alarm and the
 sealed pair turns the two accounts into a bound on the number of ticks.
 
-This is a working argument for RESERVOIR-LIMIT. The [noise proof](../../monograph/noisy_dial.tex) now derives both
-matrix inequalities in both editions. [The channel replay](noisy_dial.md)
-checks both. [The finite run](SignalChain.lean) now combines them with
-deliveries. The [two histories](SignalWindow.lean) now include the infinite past.
-The asymptotic argument, both printed editions and the independent
-literature check remain open.
+[The hand proof](../../monograph/reservoir_limit.tex) follows
+[the noise inequalities](../../monograph/noisy_dial.tex) in both editions.
+The full replay is **python3 research/frame/check_signal.py**.
+[SignalStates](SignalStates.lean) proves that running two separate states
+and taking their scaled half difference agrees with propagating the
+difference directly. It also permits any earlier delivery up to the cap.
+[SignalDepth](SignalDepth.lean) sums an arbitrary schedule and proves
+the uniform exponent. [SignalExample](SignalExample.lean) specializes
+the bound and compares it to the printed formula. The separate search
+for stronger prior results remains open under ADVANCE.
 
 [How much can cancellation hide?](signed_reserve.md) uses entropy
 of the two surviving signs to reduce the limiting coefficient here
@@ -80,9 +84,16 @@ Write N for the product depolarizing channel. We use two facts.
 The October manuscript gives both ranges in Supplement III.A. Its
 references 33 and 34 identify [King](https://doi.org/10.1007/s00220-014-1982-4)
 and [Cubitt and colleagues](https://doi.org/10.1063/1.4933219).
-Direct retrieval of these originals returned HTTP 403 on December 14,
-2026. Check them directly before closing the claim. Neither
-p=0 nor a reverse inequality for an indefinite difference is used.
+The comparison here is with the authors’ October 19 PDF, SHA-256
+`f450ca6f27b70e5e10a8464532ab43dd6a593ffaf4ab6171365b777befabd3a9`.
+Theorem 1(i), equation (3), uses a fixed encoding rule, k reset wires,
+a fixed unitary and retention q on every wire. In particular the
+exponent multiplies k in base two and the trailing logarithm is natural.
+The comparison uses exactly that model as a special case. Downloads of
+the two earlier originals returned HTTP 403 on December 14, 2026.
+Direct attribution and priority checks remain open under ADVANCE.
+Both inequalities are proved here without importing either result.
+Neither p=0 nor a reverse inequality for an indefinite difference is used.
 
 ## Why the cost stays on the books just once
 
@@ -256,6 +267,14 @@ It gives (1). Each delivery occurs once, however long any ballot
 survives. Taking the largest delivery instead of summing the actual
 deliveries would lose the bound for uneven schedules.
 
+For example, two wires, none, then one costs three. Replacing the daily
+number by the peak charges six. [SignalDepth.uneven](SignalDepth.lean)
+uses the negative cumulative delivery count times ln 2 as the remaining
+allowance, so successive differences charge exactly the day's wires.
+Its successor bound needs only a total of at most kT during that common
+stretch. The infinite past separately requires a cap at each tick.
+The proof gives no permission to substitute an average there.
+
 ## Passing to depth and checking a number
 
 ### A cutoff that works before we choose the box
@@ -307,7 +326,7 @@ application of the shared theorem, exponent algebra, continuity and
 last arithmetic contradiction. It takes (3) and (4) as inputs. [PortHistory.lean](PortHistory.lean) checks the fixed-box
 limit, the passage to two histories and the resulting bound in (1)
 with b in place of h₀. Its delivery calculation uses the actual
-replacement and unitary. Its noise estimate is a premise there.
+replacement and unitary. Its noise estimate is a premise there, discharged for actual histories by [SignalEcho](SignalEcho.lean).
 
 ## Finite runs with actual noise
 
@@ -325,8 +344,8 @@ The input block may be correlated with the rest. Its charge is k log 2.
 [SignalChain](SignalChain.lean) starts from two positive matrices of
 normalized trace 1/2 each. For positive T, 0 < q < 1, 0 < p < 1 − q² and
 final separation strictly above ε > 0, it bounds T log(charge × T)
-by the rate times the total delivery allowance plus the drop in log
-squared size, with the rate multiplying both terms. The allowances may
+by the rate times the sum of the delivery allowance and the drop in
+log squared size. The allowances may
 vary by tick. Run **python3 research/frame/check_signal.py** to replay.
 
 ## How much can the two pasts leave behind?

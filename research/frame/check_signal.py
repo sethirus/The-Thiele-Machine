@@ -2,6 +2,7 @@
 from pathlib import Path
 import os
 import subprocess
+import sys
 import tempfile
 
 if __package__:
@@ -11,7 +12,7 @@ else:
     import check_reservoir
 
 BASE = ("TwoBudgets", "ReservoirLimit", "PortMoment", "Ages", "AgeRisk", "AgeNoise",
-        "AgeChannel", "AgeEcho", "AgeState", "PortPower", "PortHistory")
+        "AgeChannel", "AgeEcho", "AgeState", "PortPower", "PortHistory", "SuffixRate")
 SIGNAL = {
     "SignalSize": ("scalar", "absolute", "energy", "first"),
     "SignalSigns": ("fixed", "unital", "same", "signs"),
@@ -24,6 +25,9 @@ SIGNAL = {
     "SignalChain": ("make", "ceiling"),
     "SignalEcho": ("unit", "start", "size", "smooth"),
     "SignalWindow": ("last", "cap", "ceiling"),
+    "SignalDepth": ("uneven", "trial", "uniform"),
+    "SignalStates": ("increase", "scales", "earlier", "actualPair"),
+    "SignalExample": ("bill", "depth64", "comparison", "earlier"),
 }
 
 
@@ -51,6 +55,12 @@ def main():
                 raise RuntimeError(result.stdout)
             verify(module, result.stdout)
             print(module, "checked", flush=True)
+    subprocess.run([sys.executable, "-m", "pytest", "-q", "--strict-backends",
+                    "--require-passes", "tests/test_book_ledger.py",
+                    "tests/test_reservoir_noise.py", "tests/test_reservoir_limit.py"],
+                   cwd=check_noise.HERE.parents[1], check=True)
+    for key in ("L-91o", "RESERVOIR-LIMIT", "L-91p"):
+        print(key)
 
 
 if __name__ == "__main__":

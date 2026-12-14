@@ -1,6 +1,6 @@
 # Put the question through the box backwards
 
-A second draft for RESERVOIR-LIMIT. Start with the
+A second argument for RESERVOIR-READ. Start with the
 [same model](reservoir_limit.md#the-claim-and-the-units). Here is the
 difference from the [entropy calculation](signed_reserve.md). A new
 delivery gets one coefficient if the reader is just about to look,
@@ -83,8 +83,8 @@ use weights |Uᵢⱼ|²/(8N) in the instantaneous eigenbasis of X in
 dimension N, added over the wires and their four conjugations. This
 is the factor 1/(2N) from symmetrization times 1/4 for the average.
 Putting v at zero requires neither input at the crossing itself.
-The matrix reduction and forward smoothing theorem remain outside
-this scalar replay.
+[Row 91o](noisy_dial.md) now derives the matrix path and both
+comparisons, including the crossing, on every positive number of wires.
 
 **Delivery.** Conjugation changes no eigenvalues. For the remaining
 step let F be the incoming test, m=2^k the dimension being refreshed
@@ -167,6 +167,24 @@ zero, and bⱼ ≤ a^j/(1−p−a) gives convergence. Finally let p decrease
 to zero, using the summable bound 2a^j/(1−a) for p ≤ (1−a)/2.
 This proves (7) uniformly over finite widths.
 
+[BlockRate](BlockRate.lean) checks the limiting argument in a different
+order. Fix a target strictly above the series. At p=0 first select a
+finite length l whose partial sum plus the last weight times
+R = a/((1−a)ε) is below the target. Such a length exists since the
+series converges and its terms tend to zero. Only a finite sum remains,
+continuous at zero because every denominator is positive there.
+Choose a strictly positive p small enough to keep the strict gap.
+No test runs at p=0.
+
+For this fixed pair, **counted** takes the loss and summed allowance
+premises and derives the bound on log₂ J. **uniform** covers J=0
+by W ≤ l. For J positive it uses W ≤ 2Jl and absorbs the constant
+overhead by choosing k sufficiently large. This remains conditional
+on deriving those block premises for the actual states. In particular
+the starting sign deficits, backwards delivery and endpoint estimate
+still need to be connected. Run **python3 research/frame/check_reservoir.py**
+to replay the scalar calculation.
+
 For q=1/2, k=64, ε=1/4, take p=1/6 and l=4. Then
 b₁ through b₄ are 3/7, 3/37, 3/157 and 3/637. Even the coarse
 h ≤ 92 from the preceding proof suffices. A suffix of length
@@ -174,9 +192,9 @@ h ≤ 92 from the preceding proof suffices. A suffix of length
 
     43 ≤ 8 + 64(3/7 + 3/37 + 3/157 + 3/637) + 138(3/637) < 43.
 
-The proposed ceiling is now 2^45. The derivation of (8) still needs
-formal replay and a comparison with the primary
-literature on reverse hypercontractivity. The estimate concerns the
+The proposed ceiling is now 2^45. [WireBounds](WireBounds.lean)
+checks (8). The comparison with the primary literature on reverse
+hypercontractivity remains open. The estimate concerns the
 same fresh-wire model throughout. It says nothing by itself about
 the best possible circuit or about physical heat.
 
