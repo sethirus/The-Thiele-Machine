@@ -347,6 +347,10 @@ Read the first column as a permanent identifier. Links point to the strongest cu
 
 - 91m, [what an independent delivery brings](research/frame/backwards_read.md#the-sharp-delivery-cost-for-a-mixed-preparation). The new calculation gives the best possible single-step allowance for any preparation spectrum, including a fair wire and the nine-in-ten example. The [64-wire comparison](research/frame/backwards_read.md#what-changes-for-the-64-incoming-wires) checks its arithmetic with integers. That comparison is conditional. RESERVOIR-READ still requires the noise, history and block arguments.
 
+- 91n, [when the dial passes zero](monograph/crossing.tex). The comparison holds for continuous positive lists, including an exponent zero at either end. [Lean](research/frame/Crossing.lean) checks the square, the weighted inequality, derivative and crossing. Both channel checks are still owed for RESERVOIR-READ. The two failures in [the replay](tests/test_crossing.py) show why neither may be dropped.
+
+- [Chapters 1 to 3](research/frame/stopping.md). A clean Coq build and coqchk checked 46 named results for 13 ledger entries and 15 statements in the specification. This includes arbitrary sets of stopped states, the last landing at n+1, the sharp K-state delay and the reverse walk. Six entries record choices or definitions. The remaining 22 are proofs. The chapter examples reported zero failures.
+
 ### Evidence already available
 
 The following describes the earlier edition's proof scopes. The new completion register above controls sign-off.

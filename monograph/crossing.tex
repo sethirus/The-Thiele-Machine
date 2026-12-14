@@ -1,0 +1,124 @@
+\clearpage
+\subsection{When the dial goes through zero}
+
+Try the lamp on two settings, with chances $1$ and $1/4$. Turn
+the dial to $1$ and we take the ordinary average, $5/8$. At $-1$
+we get the harmonic mean, $2/5$. Somewhere between those two
+there ought to be a setting that gives us half.
+
+It's zero. Naturally that's the setting where the instructions
+tell us to divide by zero.
+
+What I want to do is turn that dial while the box itself is
+changing. I'll give you two checks on the box. Pass them and the
+score can only go up, even if we sail right through zero.
+Whether a particular box passes both checks is a separate job.
+
+\paragraph{Repair the dial.}
+Write $x_1,\ldots,x_N$ for the chances on the lamp's axes, all
+strictly positive. A bar means add the $N$ entries and divide by $N$.
+Use the log of the power mean so that we can compare scores by
+subtraction. Write $a_i=\ln x_i$. At setting $v\ne0$ the reading is
+\[
+ m=\overline{\exp(v a_i)},\qquad L=\frac{\ln m}{v}.
+\]
+The log of the average and the average of the logs are usually
+different. Watch what happens to that difference here.
+
+Let $D(z)=(e^z-1)/z$ and $B(u)=\ln u/(u-1)$. Give each its
+missing value, $D(0)=B(1)=1$. Those are the slopes of the
+exponential at zero and of the log at one. Both functions are
+now continuous where we need them. Since
+$m-1=v\,\overline{a_i D(v a_i)}$, we have
+\[
+             L=B(m)\,\overline{a_i D(v a_i)} .
+\]
+This works even when $m=1$. It gives $L=\overline{a_i}$ at zero
+and stays continuous if the chances themselves move continuously.
+So our two chances give $\exp((\ln 1+\ln(1/4))/2)=1/2$.
+
+\clearpage
+\paragraph{The two checks.}
+Turn the dial at speed $v'=-2(1-v)$, starting below one.
+For instance, start at $u<1$ at time zero. At time $t$ the
+setting is $1-(1-u)e^{2t}$. That's why we need the repair.
+
+Imagine a list of pairs of lamp settings. Each pair has a
+nonnegative weight $w_{ij}$. We can leave pairs out by giving
+them weight zero. At any instant write
+\[
+ \begin{aligned}
+ K&=\overline{x_i^v\ln x_i}, \qquad H=vK-m\ln m,\\
+ E&=\sum_{i,j}w_{ij}(x_i^{v/2}-x_j^{v/2})^2,\\
+ J&=\sum_{i,j}w_{ij}(x_i-x_j)(x_j^{v-1}-x_i^{v-1}).
+ \end{aligned}
+\]
+Here $H$ measures the unevenness of the powered list. Indeed it
+is the average of $z\ln z$ for $z=x_i^v$ less the same function
+at the average. $E$ compares the square roots of those entries
+in pairs. $J$ compares the original entries, giving more weight
+to a difference near zero.
+
+Suppose the chances vary continuously and at every interior
+time with $v\ne0$ we can find weights giving both
+\[
+             m'=v'K+vJ,\qquad H\le 2E.
+\]
+The first check splits the change in the average into the part
+from turning the dial and the part from the box. The second
+asks whether the pairs pick up enough of the unevenness.
+The weights may change with time. We need the same ones for
+both checks at that instant.
+
+\paragraph{What that buys us.}
+On any closed interval of this run the final log reading is
+at least the initial one. To see what needs proving,
+differentiate $\ln(m)/v$ away from zero. The first check gives
+\[
+          m v^2 L'=v^2 J-2(1-v)H.
+\]
+By the second check it will do to show $v^2J\ge 4(1-v)E$.
+For that we can take the pairs one at a time.
+
+\clearpage
+\paragraph{One pair.}
+Call the larger chance $x$ and the smaller $y$. Ties give
+zero on both sides. We want
+\[
+ v^2(x-y)(y^{v-1}-x^{v-1})
+ \ \ge\ 4(1-v)(x^{v/2}-y^{v/2})^2 .
+\]
+Try to replace the curve $z^{v/2-1}$ between $y$ and $x$ by
+a horizontal line at height $c$. Square the error. However
+well we choose $c$, the total squared error can't be negative.
+
+We can check that with one derivative. Put
+\[
+ G(z)=-\frac{z^{v-1}}{1-v}-\frac{4c}{v}z^{v/2}+c^2z .
+\]
+Then $G'(z)=(z^{v/2-1}-c)^2$, so $G(x)-G(y)\ge0$.
+Take $c$ to be the average height of the curve,
+\[
+             c=\frac{2(x^{v/2}-y^{v/2})}{v(x-y)} .
+\]
+The middle term in the difference is now $-2c^2(x-y)$,
+and the last gives us back $c^2(x-y)$. That leaves
+\[
+            \frac{y^{v-1}-x^{v-1}}{1-v}\ge c^2(x-y).
+\]
+Multiply by $(1-v)v^2(x-y)$ to get the promised inequality.
+Swapping the two chances changes neither side.
+
+Multiply each pair's inequality by its weight and add. This
+proves $L'\ge0$ wherever the dial is away from zero in the
+interior. Since the dial is strictly decreasing, at most one
+instant is missing. Split the interval there if necessary.
+On each piece the mean value theorem only needs derivatives
+in the interior and continuity at the ends. We have both.
+The two pieces meet at the very same reading.
+
+The restriction to positive chances matters. Leave the lamp
+unplugged on one setting and its log has no finite value.
+Nor can we assume the two checks just because somebody has
+called the box noisy. Both have to be proved for the noise
+we put in it.

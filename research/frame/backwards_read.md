@@ -72,6 +72,19 @@ The scalar expansion x^v=1+v ln x+O(v²) is uniform on that
 spectral interval. It proves continuity at the crossing. Take
 t=−ln q to get (8).
 
+**What is checked in (8).** [The dial argument](../../monograph/crossing.tex)
+and [Crossing.backwards](Crossing.lean) allow any positive continuous
+spectrum, without differentiating individual eigenvalues. Put
+m = τ X^v, K = τ X^v ln X. The two inputs to verify for the channel are
+m′ = v′ K + v J and Ent(X^v) ≤ 2 E, where J = −τ X^(v−1) L(X) and
+E = τ X^(v/2) L(X^(v/2)). For each wire and Pauli conjugation U
+use weights |Uᵢⱼ|²/(8N) in the instantaneous eigenbasis of X in
+dimension N, added over the wires and their four conjugations. This
+is the factor 1/(2N) from symmetrization times 1/4 for the average.
+Putting v at zero requires neither input at the crossing itself.
+The matrix reduction and forward smoothing theorem remain outside
+this scalar replay.
+
 **Delivery.** Conjugation changes no eigenvalues. For the remaining
 step let F be the incoming test, m=2^k the dimension being refreshed
 and R the backwards preparation map. For v<0,

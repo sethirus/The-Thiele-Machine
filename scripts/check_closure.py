@@ -129,7 +129,7 @@ def inventory_digest(items: dict[str, Obligation]) -> str:
 
 
 # Review inventory additions explicitly. Never rebaseline to remove an obligation.
-INVENTORY_DIGEST = "1ac47ccd993e87f9bcaf9a8b63ace65f1350f08f0765f6fdd49e840160dd736a"
+INVENTORY_DIGEST = "edc03f34d94cb545bdcfbc0165ae8aa8ba43184d4d4f3d51faaaa167d8f89b4d"
 
 
 @dataclass(frozen=True)
@@ -997,6 +997,20 @@ def replay_synthesis(root: Path) -> str:
     return "SYNTHESIS"
 
 
+def replay_crossing(root: Path) -> str:
+    source = root / "research/frame/Crossing.lean"
+    result = subprocess.run(["lake", "env", "lean", "--root", str(source.parent), str(source)],
+                            cwd=root / LEAN, stdout=subprocess.PIPE, text=True, check=True)
+    names = ("score_formula", "continuous_score", "through_zero", "square", "ordered",
+             "pair", "sum_pairs", "slope", "backwards")
+    expected = [f"'Crossing.{name}' depends on axioms: [propext, Classical.choice, Quot.sound]"
+                for name in names]
+    if result.stdout.splitlines() != expected:
+        raise ValueError("Unexpected crossing proof reports:\n" + result.stdout)
+    room_cases(root, "tests/test_book_ledger.py", "tests/test_crossing.py")
+    return "L-91n"
+
+
 def replay_mixed_delivery(root: Path) -> str:
     subprocess.run([sys.executable, "research/frame/check_mixed.py"], cwd=root, check=True)
     room_cases(root, "tests/test_book_ledger.py", "tests/test_mixed_delivery.py")
@@ -1011,9 +1025,9 @@ def replay_voting(root: Path) -> str:
 
 
 WRITTEN = {
-    BOOK: "e75104b8de00249ce82d308aad03a9795aa67113cecb1cfc2b6e223c0e6ff51d",
-    SPEC: "8deeb2885cee6efe899185eb7a3aa82e5bbd812a847bdb7c646253183493284f",
-    MAP: "1b931e456e5661ecb557aa9ba6c4edcaba7fc9b5641f59cf3ae7d261b22bab25",
+    BOOK: "3456ba57f86c9b0c769fad00f21d74f5c50afd1e86012f9f93849b4ed833015f",
+    SPEC: "2cb7e6683de8184d53baa07ddddd0014b281e92103115b4c45eeb9604ae04fcd",
+    MAP: "8eb299e9f124cd0f196961dec4a80f631a7f342ca8a93dd3d7735f6bd83b004a",
 }
 
 TREE_BRANCHES = {
@@ -1650,6 +1664,56 @@ class BatchReplay:
         return self.key
 
 
+STOPPING_EVIDENCE = {
+    **WRITTEN,
+    "research/frame/check_stopping.py": "53554e3e36c2f26a2492b9c5676562561d96fd2670f215fa725f5502c0f436b9",
+    "research/frame/stopping.md": "e21838f3f3cc4c57aaeb5b650f8bb2228224a5577f8bde52e1e1b7f435dd70a4",
+    "monograph/checks/ch01_04.py": "dfe22234977f5c5136d410531a83ea7fbe429a7f6be192687378d752e9ce5d7c",
+    "coq/kernel/nfi/UniversalCertificationCost.v": "77e044962562770fe1c5dbc417aacd21d810962c05c468d859d7148a014889cf",
+    "coq/kernel/nfi/CommitmentVsErasure.v": "f6b77b168c45d04755eb586067cbea84d48ff7babc605e695e3b55a1d493c390",
+    "coq/kernel/nfi/PermanentCertification.v": "0bc1a8ff2d6ca6773b7f5e487f75fee39c77b83f2467f0ffd987eaa7202ff277",
+    "coq/kernel/foundation/AxCore.v": "206d8c50ac28f87f0fb37bd24f81dd197ff8db554052c204d48c96d4c6dfa382",
+    "coq/kernel/foundation/AxMerge.v": "79a880bbef2206800465b0082a69109fcc57e69aa2eeff03a7a6d23c04266e56",
+    "coq/kernel/foundation/AxThiele.v": "53b8d9c155b7eb0753cddff87413c74ee5936605868be09090acaaff24d33eab",
+    "minimal/CompleteHost.v": "b79e93f1c77e2354a5ae40d9b69eb994b275ec123ff7619744db334fd72941fd",
+    "minimal/SharpHost.v": "050c884d7466dc3723bb7d8695a700973b96980bcde65f043d53eb2d4540cf22",
+    "minimal/HeatOrRoom.v": "c97aa60276873141b7c91d6d189f1bfc435607734943eda90a4f99f0f757f106",
+    "minimal/StepLaw.v": "ef2d855b9775ad0b4a20f110208ce8663bb1677945777abeb10526d754362c1d",
+    "minimal/HaltingHole.v": "6ea21e8129f3423f68395851aac8571c4cbaa2256cff63482c44dde8f351e948",
+    "research/frame/Stopping.v": "9c51b49db78f0af943bb00fab7bedee5a5434cd845369057b19e41f905fe661c",
+}
+
+STOPPING_SCOPES = {
+    "L-1": "1f2f445ba4d3310797b9126c5e99c71a625b045d1864da98e77dcfed18ac06a3",
+    "L-2": "7bae19c12646cc48e909ca6ab016f31201099adab93f171bfc3576e31d242632",
+    "L-3": "98967b46ac0888bb75a1ce708332a4712338d2ef5986fecfaa7900d0c8452703",
+    "L-4": "d6d26e66a4d4500e37d83d93ea9e9ead30238c5ee63311bab2051cda4bafb3ee",
+    "L-5": "169d874e7d46a1a95cb479b0a9fa6c6fd5c03a0307e4cf9ead42ff5b6aa60583",
+    "L-6": "0ed760abc2f1b8cb5d9fcc16eec1d3e4d6941a4c236e69f238d20b0486771327",
+    "L-7": "10255e63aee5d8ca07dfde8e1c82f00002407f8b851ed0f0f7599b18ed2ef0ec",
+    "L-8": "c1877bf0e6af24a44ced69cadeb963f1f403f535c30d7b9ca57932a64ac1ccc9",
+    "L-9": "6c20de5b9e56e649330c4ce0130ed040b7a849641065fb71ee8db56722a3acaf",
+    "L-10": "5edf65246f7866125aed7a601f4cce384c3132c94a2314a99c411575f52b46d7",
+    "L-11": "815007c50be26917542e1137534d76118f0406a29a0dcde45c5464971b734e05",
+    "L-11b": "d67e5c442dd9f490bd7fad838e1c78989c65e38b07e864493b47536c4addb742",
+    "L-12": "a18e8269f433344de4a2d37e20f369906888fc085f37d0cbe3d7761e6b130bc5",
+    "X:thiele_machine_math_spec:def:thiele": "96580eb0e0b8014cc721008f631527ac1c70936b01dfca5638e3374efba3ebdb",
+    "X:thiele_machine_math_spec:def:toll": "40f4d17408bd369548dd158da117dd9f87b9307b6605a782d49db8bf431f069a",
+    "X:thiele_machine_math_spec:spec:fresh": "9f97b3de9a827c34dd3155d9dcfdadc4fc7fd4d09d392aa56887f6a894f92c3f",
+    "X:thiele_machine_math_spec:spec:step-law": "89a10e645b963aef6d5ddce10f6ea54f7f2ed8a3f3ead47bc6e00b6e2a6ab465",
+    "X:thiele_machine_math_spec:spec:keeping-run": "8d70ad8faddea90866f50d10bc40a235baf09dc9d6bd5ebb8deea26c625d6aca",
+    "X:thiele_machine_math_spec:spec:stopped-reading": "b9f2a74061955e72088f050aeebdaa0cfbffd9ecb76a6c8b930c46374804b5c8",
+    "X:thiele_machine_math_spec:spec:chairs": "c4b7869a92ee9f1c11c535079f060a65fff25d4e18f3dffa48cac95f70f6e7c8",
+    "X:thiele_machine_math_spec:spec:5a5b": "eb9b9b03886d9175185b1cd136f803e3811d848b42f3e90493d324e4736a8ba6",
+    "X:thiele_machine_math_spec:spec:run-fresh": "7d1408fd6cd12246e00bdc2b9d9442e9bcbb96bf773e6645ea8efe28158fa5c2",
+    "X:thiele_machine_math_spec:spec:hotel": "cd50efb51723e99cfa7df8c4de27c80be376e069134a5bb0e5b9a1538d3684a4",
+    "X:thiele_machine_math_spec:spec:zermelo": "0c8986faa5bc776391efc6be0fca3d1f4adf51f608c31435d4e80aa58e7490aa",
+    "X:thiele_machine_math_spec:spec:all-perm": "97e934c23e1014b5968fda8257100cf7af6057e62a6c2aefb0416ab70ba38f94",
+    "X:thiele_machine_math_spec:spec:cut-strip": "d58fd838edb7abc373ea40fbb8dc809190f5af42d55879ef5a58705862657314",
+    "X:thiele_machine_math_spec:spec:hold-off": "73f4374abc62c229b6dc4bc15286b968b58986f55219bffa4393842c5da59c3b",
+    "X:thiele_machine_math_spec:spec:toll-follows": "610cf8fb100b1002d816b51cb2cceef502610da6dd34514571ff64c422a1da11",
+}
+
 POINT_EVIDENCE = {
     **WRITTEN,
     "research/frame/PointCheck.v": "4a3d790b8723b97968466dc9301979b300fbff85982cbf931f94db476a75db0b",
@@ -1753,6 +1817,8 @@ KEEPING_SCOPES = {
 
 
 REVIEWS = {
+    **{key: Review(scope, STOPPING_EVIDENCE, BatchReplay("research/frame/check_stopping.py", key))
+       for key, scope in STOPPING_SCOPES.items()},
     **{key: Review(scope, KEEPING_EVIDENCE, BatchReplay("research/frame/check_keeping.py", key))
        for key, scope in {**POINT_SCOPES, **KEEPING_SCOPES}.items()},
     "TWO-AGES": Review(
@@ -1769,6 +1835,20 @@ REVIEWS = {
             "tests/test_reservoir_ages.py::test_quantum_start_matches_diagonal_companion",
         )),
         requires=("TWO-AGES",),
+    ),
+    "L-91n": Review(
+        "fb365fa07b798db4cbb0b37e25afd6a9bb6d1951b34312ed18997b3c10b7b21b",
+        {
+            **WRITTEN,
+            "monograph/crossing.tex": "ede6ce70f9a68056378722ccabfae11fba38c363e7cd016558f3d8b1b9ce108f",
+            "research/frame/Crossing.lean": "7a62c9bffb21cd96f7c5d799e01c130e1b664d2dae640298438815c5df4aeb0f",
+            "tests/test_crossing.py": "dadd41a7e83ad58e16d5cf3172698fb2b741fbfbb487c987fc6c5f27426c50e4",
+            "tests/test_book_ledger.py": "491d1d6dc8f10901976ea32e8388111cd4caf35bc604fe46048d2e194b8bf79c",
+            "tests/conftest.py": "f6ee292b3b13e5e3edc328a163430e0fc7d6e06bde711b256fb247ae80a55522",
+            "monograph/checks/lean/lean-toolchain": "26df5f74b79af0cd9e298b6583993699a54938d047ba1919428da80d3ae80c6e",
+            "monograph/checks/lean/lake-manifest.json": "aaa8b340faf0af37e64120294bf217d7b83751b213ecf5fd92af4821ede788c6",
+        },
+        replay_crossing,
     ),
     "L-91m": Review(
         "d1c7a53260b0a6ffd69fafb8be41fe7fc9e4bad490690fea24078f702c0a84b7",
@@ -2875,7 +2955,7 @@ RESEARCH_DEPENDENCIES = {
     "MASKS": {"WIDTH"},
     "CARD-PAIR": {"MASKS"},
     "DURATION": {"CARD-PAIR"},
-    "RESERVOIR-READ": {"L-91m"},
+    "RESERVOIR-READ": {"L-91m", "L-91n"},
     "ADVANCE": {"SYNTHESIS"},
     "BREAKTHROUGH": {"SYNTHESIS", "ADVANCE"},
 }

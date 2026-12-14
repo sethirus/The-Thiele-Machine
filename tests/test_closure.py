@@ -1075,3 +1075,29 @@ def test_mixed_delivery_keeps_both_directions_and_the_wider_claim_open(monkeypat
     assert review.replay(gate.ROOT) == "L-91m"
     assert calls[0][-1] == "research/frame/check_mixed.py"
     assert {"tests/test_mixed_delivery.py", "tests/test_book_ledger.py"} <= set(calls[1])
+
+
+def test_stopping_batch_has_an_individual_report_for_every_entry(tmp_path, monkeypatch):
+    from research.frame import check_stopping as stops
+
+    assert len(stops.CLAIMS) == 28
+    assert "Stopping.membership" in stops.ROWS["3"]
+    assert "Stopping.counted" in stops.SPEC["spec:run-fresh"]
+    assert "Stopping.chair_price" in stops.ROWS["12"]
+    assert "Stopping.no_gain" in stops.SPEC["spec:all-perm"]
+    proof_set = set.union(*stops.CLAIMS.values())
+    for key, names in stops.CLAIMS.items():
+        review = gate.REVIEWS[key]
+        assert names and review.replay.key == key
+        assert review.replay.script == "research/frame/check_stopping.py"
+        assert set(stops.SOURCES.values()) | {stops.EXAMPLE, review.replay.script} <= review.files.keys()
+
+    def fake(cmd, **kw):
+        assert kw["check"]
+        return subprocess.CompletedProcess(cmd, 0, answer)
+
+    monkeypatch.setattr(stops.subprocess, "run", fake)
+    for answer in ("", "Closed under the global context\n" * (len(proof_set)-1),
+                   "Axioms: unchecked\n" * len(proof_set)):
+        with pytest.raises(ValueError, match="Incomplete stopping"):
+            stops.reports(tmp_path)
