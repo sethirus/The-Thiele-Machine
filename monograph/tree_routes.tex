@@ -1,0 +1,49 @@
+\paragraph{Would you lend me one more?}
+Give me a tenth penny. I can give you nine back and leave the answer where you can see it. And I'm going to use a curious little economy on the way home. I shall take \emph{longer} over the same piece of work.
+
+Number the two branches separately from 0 again. On the left leave the answer alone. That's 295 moves with ten. On the right ask the numbered-place search for
+\[
+  0,1,2,5,6,13,29,30.
+\]
+With nine I get there in 176 moves. Count the pennies on the page. Eight. There's one on the left. Put the tenth on top.
+
+Now try to take the 176 moves back. Where do I get nine pennies with one on top and one on the left? Ask for those same eight places again, this time with only eight pennies to play with. We can do it in 190 moves. Read \emph{that} walk backwards. The right side is clear. I have nine to work with on the left, so back out along the 339-move walk. We've taken
+\[
+  295+176+1+190+339=1{,}001
+\]
+moves. The two walks on the right can have quite different adventures in the middle. They have to agree to the penny where they meet.
+
+If you only want a visit, look down two storeys from the top. There are four smaller trees. Leave the answer alone on the first, third and fourth, working from left to right. The numbered-place search gives walks of 103, 105 and 115 moves with ten, nine and eight pennies respectively. Back on the left branch we have place 1. Starting there, with eight pennies including that one, ask for $0,1,5,13,14,30$. That's another 77 moves. The two pennies on the right let us put down the right answer. Then we can put one on the big top. We've spent $103+105+115+77+1+1=402$ moves.
+
+\paragraph{Two more photographs.}
+Let's see what an eleventh penny buys. This time I'll give you the photograph \emph{first}. Number the whole tree from 0. Here's where I want you to be just before you put down the penny on top.
+\[
+  1,2,3,4,5,6,9,21,45,46.
+\]
+If I can get you there with eleven and you can get there with ten, we're in business. Put down the eleventh penny and follow your directions backwards.
+
+Start at 3, then take 5, then 6. In each of those three trees leave just its top penny. Now work on the tree at 4. Leave pennies on $4,9,21,45,46$. Finally put pennies on 1 and 2. Here's my shopping list. Each entry gives the moves for that part only.
+\[
+\begin{array}{r|rrrr|r|r}
+\text{pennies}&3&5&6&4&\text{put down 1 and 2}&\text{total}\\ \hline
+11&101&103&105&71&2&382\\
+10&103&105&115&75&2&400
+\end{array}
+\]
+For instance, the 71 and the 75 ask for $0,1,5,13,14$ in the tree at 4, numbered from its own top. You have eight pennies for one trip and seven for the other. The whole job takes $382+1+400=783$ moves.
+
+With twelve there's a new wrinkle. Here's the photograph.
+\[
+  1,2,4,5,6,7,8,9,21,22,46.
+\]
+Put your finger on 8. It's there when we meet. On one trip it's the \emph{first} little answer we leave. On the other trip we won't have touched that tree by the time we've finished the entire job under 5 and 6.
+
+\begin{enumerate}
+\item With twelve, leave 8 alone in its tree in 35 moves, then 9 alone in its tree in 37. With eleven, skip 8 and do just 9 in 37.
+\item Either way there are ten pennies free. Leave 5 alone in its tree in 103 moves, then 6 alone in its tree in 105.
+\item Go back to the left branch, the one at 1. The pennies at 5 and 6 stay put. Ask for $1,4,7,8,9,21,22,46$ on the left. From 8 and 9 with ten pennies including those two, we can do it in 74 moves. From 9 with nine pennies including that one, we can do it in 121.
+\item Cover 2. Count the pennies against the photograph.
+\end{enumerate}
+The two totals are $35+37+103+105+74+1=355$ and $37+103+105+121+1=367$. Put the penny on top in between and we have $355+1+367=723$ moves.
+
+For any entry you want to check, put the stated starting board on the first line. Make the next line by trying each single lift or placement in that little tree, with its stated supply, keeping only legal boards you haven't seen. Keep the board each came from. Repeat until you find the requested board, then follow the trail back. If you turn a branch round to save work, turn the whole trail with it. These walks show what we can do. Ruling out a quicker way is a separate job.

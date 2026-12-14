@@ -244,4 +244,31 @@ python3 -m pytest tests/test_nine_slots.py
 ```
 
 [Six](checked/Six.v) joins the lower proof to the numbered moves.
-The ten-, eleven- and twelve-slot cases need their own certificates.
+
+## Matching the meeting boards in ten to twelve slots
+
+In the [book and specification](../../../monograph/tree_routes.tex) the walk from
+empty meets the reversed cleanup just below the root. Compare actual vertices
+at the meeting. The outward walk has the full stock and the return has one
+fewer penny available.
+
+| Stock | Before placing the root | After placing the root | Total including the root |
+| ---: | ---: | ---: | ---: |
+| 10 | 471 | 529 | 1,001 |
+| 11 | 382 | 400 | 783 |
+| 12 | 355 | 367 | 723 |
+
+[Both](checked/Both.v) checks the ten-slot walk and the 402-move visit.
+[Eleven](checked/Eleven.v) and [Twelve](checked/Twelve.v) check every
+toggle of the other two walks. Each file uses the same legal moves and
+heap numbering as the book. The replay recompiles these modules from
+source, checks their assumptions and runs the kernel over the results.
+The tests compare the numbered positions with both editions and the paper.
+
+```sh
+python3 research/uncomputation/tree_clock_tools/checked/check_routes.py
+python3 -m pytest tests/test_tree_routes.py
+```
+
+These witnesses prove upper bounds. Excluding faster routes remains a
+separate task under T35-DIST.

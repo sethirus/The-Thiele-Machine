@@ -129,7 +129,7 @@ def inventory_digest(items: dict[str, Obligation]) -> str:
 
 
 # Review inventory additions explicitly. Never rebaseline to remove an obligation.
-INVENTORY_DIGEST = "3b3f8c61a2cef535b78a7679a2311f33fedf52bbb748f62e9129453066d4986c"
+INVENTORY_DIGEST = "2b24427ad3bf73de26e39c71d79f490e66594e0f8a77b54fbccd986f9f898315"
 
 
 @dataclass(frozen=True)
@@ -676,10 +676,17 @@ def replay_nine(root: Path) -> str:
     return "TREE-NINE"
 
 
+def replay_tree_routes(root: Path) -> str:
+    command = root / "research/uncomputation/tree_clock_tools/checked/check_routes.py"
+    subprocess.run([sys.executable, str(command)], cwd=root, check=True)
+    room_cases(root, "tests/test_tree_routes.py")
+    return "TREE-ROUTES"
+
+
 WRITTEN = {
-    BOOK: "b07ed9da4693e3a3c47223bf27d633b63285b437c56f0688f1ea5773962c0e3e",
-    SPEC: "c679a79bfc5ad37268b12ce2b694c2a945f38eb6b2f78200d307b4e7c16aaeb1",
-    MAP: "c242e01f5ea3138554abb866f13f9363bacbd9a0dfb4cfe2797c548182f88ffb",
+    BOOK: "8a8c29226a4423c011999596bcb55e9f4d96f284887b7dc55c7c56346e027dc6",
+    SPEC: "652ac9336b9bfe67650ec096b25b96ff4cd6e9ba1bf6e8bfd15d9f8199db4a06",
+    MAP: "9e342f779085bbe8aa4433368ce5107cb888327eb61d94f417f6d44be5c58b63",
 }
 
 LEVER_EVIDENCE = {
@@ -1400,7 +1407,7 @@ REVIEWS = {
             "monograph/tree_nine.tex": "3b0a7151aed36e67a930c9b5fefdde0bfed997b26f9b2d5c0bae4d7304a18888",
             "monograph/checks/ch22_tree_floors.v": "3af80d969bce8196b09b198d7d099bb1a50fac41c78872e305adb590acd81c6b",
             "tests/test_nine_slots.py": "1f7eadef0b86e6add7c1ac5f50815701bac9f89283554825dd2b885c629698f0",
-            "research/papers/room_time_erasure.tex": "1249ee8248e7f43f4ecf9d18a05653b398b9882b375238dc0f8ebfd5486e798b",
+            "research/papers/room_time_erasure.tex": "044e184951467140d898ebc8c927bfac15c62f06999b3feb6e0ec85d00966550",
             "research/uncomputation/tree_clock_tools/checked/NoReturn.v": "b1659a378c7752555e97e9157bdcaf35177994bed5f01df14376eff49f3f6142",
             "research/uncomputation/tree_clock_tools/checked/Prices.v": "6a1cbcd4d2c4f92d48ef6bc4cabbeb22895d4e96e4b18b149bb7b4b38fc2715d",
             "research/uncomputation/tree_clock_tools/checked/Six.v": "a5bf3bdac22b93101c9d179dff80adca2ff52a94457f2598d4a212e6509e0c97",
@@ -1420,6 +1427,23 @@ REVIEWS = {
         },
         replay_nine,
         requires=("REPLAY", "TREE-WEAVE", "TREE-CARDS", "TREE-PHOTO"),
+    ),
+    "TREE-ROUTES": Review(
+        "f8f8dbef878caa78b6282022d74a73532326fcaae47cf023288ac4809167b0fc",
+        {
+            **WRITTEN,
+            "monograph/tree_routes.tex": "08d06f2c180fa0e10e7aa753a01fb045598b2ce8b4c6222a3bf9091451f40e70",
+            "monograph/checks/ch22_tree_floors.v": "3af80d969bce8196b09b198d7d099bb1a50fac41c78872e305adb590acd81c6b",
+            "tests/test_tree_routes.py": "a8d28e386cf3e5e38c73e44d20b829ebace31e654b37b94dfa7c518f6d8a97ed",
+            "research/papers/room_time_erasure.tex": "044e184951467140d898ebc8c927bfac15c62f06999b3feb6e0ec85d00966550",
+            "research/uncomputation/tree_clock_tools/checked/Both.v": "c4448fea7ce56c787950ec41421e7095341423db22d10f4b5cc4637e4ded9cda",
+            "research/uncomputation/tree_clock_tools/checked/Eleven.v": "ff1e12b8a428835528fe66618af980c5f3771de3743a6681ae795b93dcc0da63",
+            "research/uncomputation/tree_clock_tools/checked/Twelve.v": "c2e2638048208795d7e57e7326044df0639261db0cc7bf8cd0dfffcbb91b1f08",
+            "research/uncomputation/tree_clock_tools/checked/Fast.v": "84c2e1117e19111e04a7892f53cae8e033712c0c55dda9947d5c159c206a2d48",
+            "research/uncomputation/tree_clock_tools/checked/check_routes.py": "52b4cbfc18f0f9e871b1ed9287229a77589d63454e05720645aef95614c93986",
+        },
+        replay_tree_routes,
+        requires=("REPLAY",),
     ),
 }
 
