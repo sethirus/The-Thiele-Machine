@@ -96,8 +96,16 @@ def check_handoffs(moves, finish):
 
 def test_normalized_handoffs_and_deferred_lift_boundary():
     counts = set()
+    normalized = set()
+    total = 0
+    # pull is a function of just these two arguments. Retain every
+    # input play, then check each distinct argument pair once.
     for moves in all_finishes(set(), set(), []):
         places, finish, _ = replay(moves)
+        total += 1
+        normalized.add((tuple(places), frozenset(finish)))
+    assert (total, len(normalized)) == (86816, 5120)
+    for places, finish in normalized:
         counts.update(check_handoffs(pull(places, finish), finish))
     # Both cases occur, including a whole branch awaiting a lift.
     assert counts == {0, 1, 2, 3}

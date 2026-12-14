@@ -129,7 +129,7 @@ def inventory_digest(items: dict[str, Obligation]) -> str:
 
 
 # Review inventory additions explicitly. Never rebaseline to remove an obligation.
-INVENTORY_DIGEST = "a90003dcebd5f5a5c7161dce246a927e4be0d18f2d4f73ab76fa33a1ee6c0eaa"
+INVENTORY_DIGEST = "7e0cb1e7e1df13661f11d58381b1590a2276cc0598ff09d828e73f7abfb9059a"
 
 
 @dataclass(frozen=True)
@@ -664,6 +664,20 @@ def replay_ranks(root: Path) -> str:
     return "TREE-RANKS"
 
 
+def replay_branches(root: Path) -> str:
+    command = root / "research/uncomputation/tree_clock_tools/checked/check_branches.py"
+    subprocess.run([sys.executable, str(command)], cwd=root, check=True)
+    room_cases(root, "tests/test_tree_branches.py", "tests/test_tree_early.py")
+    return "TREE-BRANCHES"
+
+
+def replay_fill(root: Path) -> str:
+    command = root / "research/uncomputation/tree_clock_tools/checked/check_fill.py"
+    subprocess.run([sys.executable, str(command)], cwd=root, check=True)
+    room_cases(root, "tests/test_tree_fill.py")
+    return "TREE-FILL"
+
+
 def replay_cards(root: Path) -> str:
     subprocess.run([sys.executable, "research/uncomputation/tree_clock_tools/checked/check_layers.py"],
                    cwd=root, check=True)
@@ -719,9 +733,9 @@ def replay_tree_seven(root: Path) -> str:
 
 
 WRITTEN = {
-    BOOK: "4fd2cccb60e19792c9da841eb70acffdf93faa1e0b798d27684fb7feb20044b7",
-    SPEC: "f96e79b2f081961a049580a5e157fee45a10b2cb78d2284856b9cfa7098ee82c",
-    MAP: "b75a4af281a67fef8059e0c6cae74b4fddd9ebaff60ae62a723f4d63a5ab380d",
+    BOOK: "c1e45d3bf91c9023093c6737efcd46cbc6d63d6ceb6772df1fa84f97c4d8074a",
+    SPEC: "2fa3d477bc19d249b0e18cc27c6428b4f8c3616dde6a292dc518b7dea0de4253",
+    MAP: "58b6afafbdfc27a0aa52dd852372af8b928dd5cd66d1ae1ed334bbebbf3083a4",
 }
 
 TREE_BRANCHES = {
@@ -730,7 +744,7 @@ TREE_BRANCHES = {
     "monograph/tree_join.tex": "e6716e9713d377f01186cb5259956da2bdbd4a110eadf1d3ce4b635eda85e0ae",
     "monograph/tree_nine.tex": "3b0a7151aed36e67a930c9b5fefdde0bfed997b26f9b2d5c0bae4d7304a18888",
     "monograph/checks/ch22_tree_floors.v": "3af80d969bce8196b09b198d7d099bb1a50fac41c78872e305adb590acd81c6b",
-    "research/papers/room_time_erasure.tex": "2cb550914e294e174cf1a76b493625172290162941609ee49f208532faa29324",
+    "research/papers/room_time_erasure.tex": "e2cef5e20445153d57190415eb758c7a6dec60505077fb4ff5a2e3da889f9c93",
     "research/uncomputation/tree_clock_tools/checked/TreeView.v": "6c5e680d6776a137ea74c59969a451b4dc570964945634dfe5014cd13563d15f",
     "research/uncomputation/tree_clock_tools/checked/Fold.v": "aa67bb1c26ee22d9e76d8983118bd0c5dc05950879500c91123576be264cbaac",
     "research/uncomputation/tree_clock_tools/checked/Fast.v": "84c2e1117e19111e04a7892f53cae8e033712c0c55dda9947d5c159c206a2d48",
@@ -1397,7 +1411,7 @@ REVIEWS = {
             **WRITTEN,
             "monograph/sharing.tex": "df7dab6e92e02b7cd90648f16974c99c917c588dfedf172ee83fea7eef0a751d",
             "monograph/checks/ch22_tree_floors.v": "3af80d969bce8196b09b198d7d099bb1a50fac41c78872e305adb590acd81c6b",
-            "research/uncomputation/tree-clock.md": "dd64d59dfe652820943fa6fc71731697268a8a1ab9d234d97b319f2d7da98e90",
+            "research/uncomputation/tree-clock.md": "ac2f2d92a7257a4a19d9f82f3f7a767a6f9cff73a57a4206200354e2dcde4830",
             "research/uncomputation/tree_clock_tools/checked/Weave.v": "680c9ce257dc73ac15088ae4f0205ebf96738fbf6f4f8e1e661611e175a399ff",
             "research/uncomputation/tree_clock_tools/checked/Thirteen.v": "782f70a810ca59ab050b6f147ab5ff24a28de78b6a048c87bc391fe5ddafceb3",
             "research/uncomputation/tree_clock_tools/checked/check.py": "1f30527e9cd699dc3ac37fccdebd50ce17e03f7dc38153e83a13aff905270aff",
@@ -1411,8 +1425,8 @@ REVIEWS = {
         {
             **WRITTEN,
             "monograph/tree_hills.tex": "a053274a2373654352062ec9625efbe659aa75abb193b21385f6637126cbfb2f",
-            "research/papers/room_time_erasure.tex": "2cb550914e294e174cf1a76b493625172290162941609ee49f208532faa29324",
-            "research/uncomputation/tree-clock.md": "dd64d59dfe652820943fa6fc71731697268a8a1ab9d234d97b319f2d7da98e90",
+            "research/papers/room_time_erasure.tex": "e2cef5e20445153d57190415eb758c7a6dec60505077fb4ff5a2e3da889f9c93",
+            "research/uncomputation/tree-clock.md": "ac2f2d92a7257a4a19d9f82f3f7a767a6f9cff73a57a4206200354e2dcde4830",
             "tests/test_tree_hills.py": "6661497dc56355560f84d75d047ca18356657dc2a61a96f404464c73e7f03f35",
             "research/uncomputation/tree_clock_tools/liu.py": "f15140378d6a62a7c53598712e39d503d4593b5a0877ad967b0b92b49adc32de",
             "research/uncomputation/tree_clock_tools/checked/Weave.v": "680c9ce257dc73ac15088ae4f0205ebf96738fbf6f4f8e1e661611e175a399ff",
@@ -1447,7 +1461,7 @@ REVIEWS = {
         {
             **WRITTEN,
             "monograph/tree_ranks.tex": "d3635bba3d2dfc55d8a0c21b3d74b148f0e7e012578e1c7495825c5d45daea8c",
-            "research/papers/room_time_erasure.tex": "2cb550914e294e174cf1a76b493625172290162941609ee49f208532faa29324",
+            "research/papers/room_time_erasure.tex": "e2cef5e20445153d57190415eb758c7a6dec60505077fb4ff5a2e3da889f9c93",
             "tests/test_tree_ranks.py": "3832e9d1d32450b546c9f4d2e9f5013ca2258266fdcaa89178b8045e910045df",
             "monograph/checks/ch22_tree_floors.v": "3af80d969bce8196b09b198d7d099bb1a50fac41c78872e305adb590acd81c6b",
             "research/uncomputation/tree_clock_tools/checked/Weave.v": "680c9ce257dc73ac15088ae4f0205ebf96738fbf6f4f8e1e661611e175a399ff",
@@ -1473,6 +1487,53 @@ REVIEWS = {
         },
         replay_ranks,
         requires=("TREE-MERGE", "TREE-CARDS"),
+    ),
+    "TREE-BRANCHES": Review(
+        "6e10124eb76eea8a0af8558c32916f30a2c1f2a59c4686263ba35c99a45a29a7",
+        {
+            **WRITTEN,
+            "monograph/tree_branches.tex": "e5393931b2f09a4d37287f99c7e28555a50a58ae72b7bec400ff720c4673ec90",
+            "research/papers/room_time_erasure.tex": "e2cef5e20445153d57190415eb758c7a6dec60505077fb4ff5a2e3da889f9c93",
+            "tests/test_tree_branches.py": "1bcce3034e4d48dfb58fe39baa19483139f0df11766b57e08a481bea124075a0",
+            "tests/test_tree_early.py": "12352e77370762729909cdc1aa9c80c2692aa5f88c6665a495595266a61fa60e",
+            "monograph/checks/ch22_tree_floors.v": "3af80d969bce8196b09b198d7d099bb1a50fac41c78872e305adb590acd81c6b",
+            "research/uncomputation/tree_clock_tools/liu.py": "f15140378d6a62a7c53598712e39d503d4593b5a0877ad967b0b92b49adc32de",
+            "research/uncomputation/tree_clock_tools/checked/Weave.v": "680c9ce257dc73ac15088ae4f0205ebf96738fbf6f4f8e1e661611e175a399ff",
+            "research/uncomputation/tree_clock_tools/checked/Hills.v": "bced1b2b11d1f16f38127eb8958f1221f2888472c22a166d71801ae74bb7aaf4",
+            "research/uncomputation/tree_clock_tools/checked/Match.v": "c594fca73e490f0ae5129639b192b8b26db99ec683c148564ae77d0e2d753f05",
+            "research/uncomputation/tree_clock_tools/checked/Finish.v": "0c76c5e99a0041a3d70297250cc8d8e5d9590848d1411e5d9c64bfaa780ba2b9",
+            "research/uncomputation/tree_clock_tools/checked/TreeView.v": "6c5e680d6776a137ea74c59969a451b4dc570964945634dfe5014cd13563d15f",
+            "research/uncomputation/tree_clock_tools/checked/Fold.v": "aa67bb1c26ee22d9e76d8983118bd0c5dc05950879500c91123576be264cbaac",
+            "research/uncomputation/tree_clock_tools/checked/Crossing.v": "a419bb4f3c381ba0585548893f90b47454117137fad9f2c6ca97db33c93988cf",
+            "research/uncomputation/tree_clock_tools/checked/Recover.v": "eb1b384862bba956bbc4cafcfb9cd4030dc80d9487579bcf79519593d98c9b0a",
+            "research/uncomputation/tree_clock_tools/checked/Early.v": "6751d702c4909984df792f6edcd082259430162ceba85723a5b4159a6d52e6b3",
+            "research/uncomputation/tree_clock_tools/checked/Pending.v": "ca9d0aa65339c1ed8e20c2e84d37340f0b77c468ad92755673b90d9251e9290a",
+            "research/uncomputation/tree_clock_tools/checked/Repay.v": "2aec9e2e75d6de64f8cbcd56c1d1f1a435563a66062ba850ad5415af32deafc6",
+            "research/uncomputation/tree_clock_tools/checked/Branches.v": "102ea227a60c562e8b5ecf0ab6844f426d34a61b0387e8df1f09b87424349d20",
+            "research/uncomputation/tree_clock_tools/checked/check_branches.py": "d97347510bc1d5cea3b3004a9bd5c344ab279b9e16183a167d75dcae8f12bc4b",
+        },
+        replay_branches,
+        requires=("TREE-MERGE",),
+    ),
+    "TREE-FILL": Review(
+        "1deccc44420f4d2c7d7a0afc945d507d6bf975f59b6ce5c9a012da2f5415e773",
+        {
+            **WRITTEN,
+            "monograph/tree_fill.tex": "1950aa9c9af14fa7a53c61ed06e8a2f1f93a9a57ad02bed1f4c64ff16fd8e63f",
+            "research/papers/room_time_erasure.tex": "e2cef5e20445153d57190415eb758c7a6dec60505077fb4ff5a2e3da889f9c93",
+            "tests/test_tree_fill.py": "377e0feedfc8d8f3c768c263b61adfa875f6f9ff94b7740a891769f58217e1b2",
+            "monograph/checks/ch22_tree_floors.v": "3af80d969bce8196b09b198d7d099bb1a50fac41c78872e305adb590acd81c6b",
+            "research/uncomputation/tree-clock.md": "ac2f2d92a7257a4a19d9f82f3f7a767a6f9cff73a57a4206200354e2dcde4830",
+            "research/uncomputation/tree_clock_tools/checked/TreeView.v": "6c5e680d6776a137ea74c59969a451b4dc570964945634dfe5014cd13563d15f",
+            "research/uncomputation/tree_clock_tools/checked/Fold.v": "aa67bb1c26ee22d9e76d8983118bd0c5dc05950879500c91123576be264cbaac",
+            "research/uncomputation/tree_clock_tools/checked/Crossing.v": "a419bb4f3c381ba0585548893f90b47454117137fad9f2c6ca97db33c93988cf",
+            "research/uncomputation/tree_clock_tools/checked/Recover.v": "eb1b384862bba956bbc4cafcfb9cd4030dc80d9487579bcf79519593d98c9b0a",
+            "research/uncomputation/tree_clock_tools/checked/Early.v": "6751d702c4909984df792f6edcd082259430162ceba85723a5b4159a6d52e6b3",
+            "research/uncomputation/tree_clock_tools/checked/Fill.v": "a10f2d4dbb509673254bdfd422e15b3ac7c9917136f363e5b0c95d8620709fc6",
+            "research/uncomputation/tree_clock_tools/checked/CleanFill.v": "38ae33b29f15fb9f0cef74082056a82b7284ed782978eb9e66e4e13d9a1ab03a",
+            "research/uncomputation/tree_clock_tools/checked/check_fill.py": "36b40ef663b5f11557c5bc7f9d8dd408459edb48b255f5320d329c7eb872b339",
+        },
+        replay_fill,
     ),
     "TREE-PHOTO": Review(
         "ac5d5260e91110b49b3d1a320a9122c92b4d04682210af102a85783f4a50a6e6",
@@ -1515,7 +1576,7 @@ REVIEWS = {
             "monograph/tree_nine.tex": "3b0a7151aed36e67a930c9b5fefdde0bfed997b26f9b2d5c0bae4d7304a18888",
             "monograph/checks/ch22_tree_floors.v": "3af80d969bce8196b09b198d7d099bb1a50fac41c78872e305adb590acd81c6b",
             "tests/test_nine_slots.py": "1f7eadef0b86e6add7c1ac5f50815701bac9f89283554825dd2b885c629698f0",
-            "research/papers/room_time_erasure.tex": "2cb550914e294e174cf1a76b493625172290162941609ee49f208532faa29324",
+            "research/papers/room_time_erasure.tex": "e2cef5e20445153d57190415eb758c7a6dec60505077fb4ff5a2e3da889f9c93",
             "research/uncomputation/tree_clock_tools/checked/NoReturn.v": "b1659a378c7752555e97e9157bdcaf35177994bed5f01df14376eff49f3f6142",
             "research/uncomputation/tree_clock_tools/checked/Prices.v": "6a1cbcd4d2c4f92d48ef6bc4cabbeb22895d4e96e4b18b149bb7b4b38fc2715d",
             "research/uncomputation/tree_clock_tools/checked/Six.v": "a5bf3bdac22b93101c9d179dff80adca2ff52a94457f2598d4a212e6509e0c97",
@@ -1543,7 +1604,7 @@ REVIEWS = {
             "monograph/tree_routes.tex": "08d06f2c180fa0e10e7aa753a01fb045598b2ce8b4c6222a3bf9091451f40e70",
             "monograph/checks/ch22_tree_floors.v": "3af80d969bce8196b09b198d7d099bb1a50fac41c78872e305adb590acd81c6b",
             "tests/test_tree_routes.py": "a8d28e386cf3e5e38c73e44d20b829ebace31e654b37b94dfa7c518f6d8a97ed",
-            "research/papers/room_time_erasure.tex": "2cb550914e294e174cf1a76b493625172290162941609ee49f208532faa29324",
+            "research/papers/room_time_erasure.tex": "e2cef5e20445153d57190415eb758c7a6dec60505077fb4ff5a2e3da889f9c93",
             "research/uncomputation/tree_clock_tools/checked/Both.v": "c4448fea7ce56c787950ec41421e7095341423db22d10f4b5cc4637e4ded9cda",
             "research/uncomputation/tree_clock_tools/checked/Eleven.v": "ff1e12b8a428835528fe66618af980c5f3771de3743a6681ae795b93dcc0da63",
             "research/uncomputation/tree_clock_tools/checked/Twelve.v": "c2e2638048208795d7e57e7326044df0639261db0cc7bf8cd0dfffcbb91b1f08",

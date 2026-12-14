@@ -73,3 +73,41 @@ def test_original_witness_matches_load_split():
             down.symmetric_difference_update({i})
             assert len(down) <= stock
         assert down == {0}
+
+
+def test_eleven_penny_ledger_recovered_from_actual_walk():
+    # A cheapest relaxed offer need not have the branch prices of the witness.
+    from research.uncomputation.tree_clock_tools.checked.peak_prices import partner, word
+
+    text = (Path(check_eleven.__file__).parent / "Eleven.v").read_text()
+    raw = text.split("Definition clean6_11 : list nat := [")[1].split("]")[0]
+    moves = [int(v) for v in raw.split(";")]
+    cut = moves.index(0)
+    snapshots = []
+    for supply, path, times in [(11, moves[:cut], (173, 209)),
+                                (10, moves[cut+1:][::-1], (179, 221))]:
+        boards = [set(), set()]
+        loads = [[0], [0]]
+        for v in path:
+            assert v > 0
+            # Climb until the parent is the common root.
+            branch = v
+            while branch > 2:
+                branch = (branch-1)//2
+            side = branch-1
+            assert v >= 63 or {2*v+1, 2*v+2} <= boards[side]
+            boards[side].symmetric_difference_update({v})
+            loads[side].append(len(boards[side]))
+            assert sum(map(len, boards)) <= supply
+        assert tuple(len(xs)-1 for xs in loads) == times
+        assert boards == [{1, 3, 4, 9, 21, 45, 46}, {2, 5, 6}]
+        words = []
+        for xs in loads:
+            n = xs[-1]
+            highs = tuple(max(xs[len(xs)-xs[::-1].index(i-1):]) if i <= 3 else n
+                          for i in range(1, n+1))
+            words.append(word(highs, supply, 3))
+        assert words == [(3, 1, 1), (2, 2, 0)]
+        assert partner(words[0]) == words[1]
+        snapshots.append(boards)
+    assert snapshots[0] == snapshots[1]

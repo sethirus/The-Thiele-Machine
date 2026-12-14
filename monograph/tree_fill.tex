@@ -1,0 +1,72 @@
+\paragraph{Why am I trying to get rid of my last penny?}
+I've been pestering you to give me pennies back. Here I am with
+seven in my hand, and look what I do.
+\[
+                        3,4,1,3,5,6,2,0 .
+\]
+There sit six pennies on seven pieces of paper. I have one left
+in my hand and a perfectly good answer on 0. What was the fourth
+move for? Cross it out. I could have left the penny on 3. The job
+now takes seven moves instead of eight. I do need all seven pennies
+now. With six I'd have been glad of that fourth move.
+
+I'd like to know exactly when I can get away with the fewest moves
+the count allows. No paid lifts. We've got $N$ spots and $S$ pennies,
+at least one and at most $N$. We start with the paper bare.
+
+\paragraph{A visit.}
+To put a penny on top I need both children, and to put one on
+either child I need both of its children. Work down to the leaves.
+I must have put a penny on every spot. Every placement costs me
+one move going down and another coming up, except for the pennies
+still on the table. So I owe at least $2N-S$ moves. To get away
+with that I have to put a penny on each spot just once and use my
+whole supply at the finish.
+
+Suppose you can show me a way to put a penny on each spot just
+once and leave the top covered. Never mind how many you hand back.
+If you have a penny left in hand you must have made a lift. Find
+the \emph{last} lift and cross it out. We never touch that spot
+again. Everything still to come is a placement. The extra penny
+can't deprive a placement of either child. Will we run out of
+pennies? Look at the finish. We've used just one more there and
+after the crossing out the count goes only up. We're safe. Repeat
+until our hands are empty. That's the whole test for a visit.
+Can you do it without putting a penny on any spot twice?
+
+\paragraph{Just the answer.}
+Now I want a penny on 0 and every other penny back. Here's my
+test. Put one penny in your pocket. Can you get both children of
+0 covered at the same time without using 0 or putting a penny
+on any spot twice?
+
+If you can, use the crossing-out trick on the $N-1$ spots below
+0 until all $S-1$ pennies are down. Fish the last penny out of
+your pocket and put it on 0. Now do everything else backwards.
+You can undo each move because the children you needed are still
+there when you undo it. Nobody below 0 needs 0. The trip home
+uses the very same boards in reverse with one extra penny on top.
+The cost is
+\[
+                 2\bigl(2(N-1)-(S-1)\bigr)+1=4N-1-2S .
+\]
+
+Could a quicker way out and a completely different way home do
+better? Stop just before the \emph{last} placement on 0. We've
+visited every spot below it and left room for one penny. Even
+if we've been on 0 before, we owe at least $2(N-1)-(S-1)$ moves
+so far. Put the penny down. Now read the remaining moves backwards
+with the penny on 0 hidden. We start empty and end with both
+children covered, in $S-1$ places all the way. We owe at least
+the very same number again.
+
+To tie the total, that backwards trip has to tie its own count.
+So it places each penny below 0 just once. There's the very play
+I asked you for with a penny in your pocket. If the whole tree
+is a single spot, the pocket test takes no moves and both jobs
+take one.
+
+We've changed the question. To find where either count first
+comes true, we can now set aside every play that puts a penny
+on the same spot twice. If we have fewer pennies than that,
+we'll want those plays back.

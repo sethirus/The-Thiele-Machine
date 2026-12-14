@@ -424,9 +424,61 @@ lifted had the same load list and fewer permanent pennies than a retained
 leaf, so it could displace a required result. The missing options give
 thresholds 7 and 8 at height three where 6 and 7 suffice. The
 [regression test](../../../tests/test_threshold_reports.py) repeats this
-mistake in a temporary copy. Numerical agreement through height nine
-does not certify the move normalization, the two classes or the pruning
-implementation. These remain under T35-ROOM.
+mistake in a temporary copy. The [move proof](checked/Branches.v) and
+[pruning argument below](#replacement-in-the-report-table) deal with
+the abstract rules. Verifying the whole calculation still requires a
+proof that the recursion describes the needed plays and a check of the
+finite implementation.
+
+## Replacement in the report table
+
+Run `python3 checked/check_prune.py` for the proof in [Prune](checked/Prune.v).
+It compares two ways of building tables. The first keeps every pair of
+children and both choices about lifting their parent, starting with both
+choices at a leaf. The second may drop expensive rows as it goes.
+
+A row says how many pennies are down, how many will stay, and which
+pairs of floor and high the load list reports. Include all weaker
+reports. Two rows may trade places only when their roots agree about
+staying. For a replacement to be safe, both counts must be no larger
+and every report it makes must already have been made by the original.
+
+Here are the two conditions on the program.
+
+* A successful comparison means a safe replacement. It can miss one.
+* The test against a fixed cap passes every row whose highs at floor
+  zero are within that cap. It can keep extra rows.
+
+On inserting a row, either an existing row replaces it or the newcomer
+is kept and replaces any rows struck out. Every replacement can itself
+be replaced because counts compare transitively, reports include all
+weaker pairs and the class stays the same. Thus in any insertion order
+every row passing the cap test has a survivor at least as good.
+
+Why is this still true if we prune the *previous* tables as well?
+Fix a parent row from the full table that fits the cap. Each child
+fits too. Every child high at floor zero survives merging and putting
+down the parent, even if many lifts follow. By induction replace both
+children with survivors. Their combined reports are a subset of the
+original ones. Each single report is inherited, and for a paired report
+we can use the same two witnesses in the old rows. The peak on placing
+the parent is smaller or equal since it is one plus the two present
+counts. Make the same choice about keeping the parent. If kept, both
+new counts are one plus the two retained counts. Otherwise the present
+count is the peak at placement and the retained count is the sum of
+the retained counts. Each can only decrease. The surviving floors
+therefore only decrease, and the new high at each is the larger of the
+previous high there and the placement peak. The replacement still fits
+the cap. Apply the insertion argument once more. Conversely, induction
+shows every surviving row was in the full calculation.
+
+For a visit, both child roots must stay, the merged peak must fit and
+the final counts must leave space to put down the parent. For the clean
+test reserve one more place throughout the merge. Replacing either
+child preserves all these tests. Hence up to the cap both calculations
+give exactly the same decisions. This is a theorem about the tables.
+It leaves open the equivalence between those tables and all the needed
+tree plays, and whether the concrete arrays implement each rule.
 
 ## Bringing a lift forward
 
@@ -670,9 +722,9 @@ and an actual matching walk.
 
 ## Eleven and twelve places at height six
 
-These are working checks under T35-DIST. Keep both minima under review
-until the clean builds, kernel replays and proofs in both editions are
-complete. The commands start in empty temporary directories. They can
+The eleven-place proof has passed the recursive kernel check. Its
+printed lower proof is still due in both editions. Twelve places remains
+under review, including the kernel check. Both belong to T35-DIST. The commands start in empty temporary directories. They can
 take hours and use many gigabytes of memory. Use one at a time.
 
 ```sh
@@ -723,6 +775,23 @@ the other. Count both trips and it uses 304 moves on the left and
 using 352 and 430 moves. The [move tests](../../../tests/test_wide_tree_cards.py)
 check each toggle. These walks make no claim about how quickly other
 splits can be realized.
+
+For eleven pennies the smallest entry is 783, attained with three
+down on the smaller branch. Any clean play gives two trips on each side
+to the same board, by cutting at the last placement of the top and
+reading the rest backwards. Remove any earlier moves on that top.
+The outward trips share eleven places and the reversed trips share
+ten. Passing to cards and discounting the later highs only relaxes
+these requirements. The pair calculation therefore charges at most
+the time taken by the original play. Its minimum bounds every clean
+play from below. In the exhibited walk the seven-penny side takes
+173 moves out and 179 on the reverse trip. The three-penny side takes
+209 and 221. The first three highs shortened as above are 3,1,1 on
+both trips for the first side and 2,2,0 on both trips for the other.
+The opposite allowance for 3,1,1 is 2,2,0. The actual moves total
+173 + 179 + 209 + 221 + 1 = 783. The lower check uses only the
+minimum needed for the theorem, so it need not assume that every
+other discounted table entry can be played.
 
 The lower proofs use a second calculation. [Fork](checked/Fork.v)
 checks a tree of alternatives on the full tickets. At a question about
