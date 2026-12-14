@@ -270,15 +270,76 @@ calculation, read these four steps together.
    the ignored noise on the first outgoing ballot can differ between
    the two histories.
 
-The finite comparison has two separate checks.
+### Why three, four or a hundred votes also work
 
+A vote can go wrong today and again tomorrow because the same damaged
+digit gets counted twice. Multiplying today's risk by tomorrow's would
+be a mistake. Try the [three-row check](../../tests/test_reservoir_ages.py)
+with one digit in each row. Even when we insist on writing the right bit
+at every tick, the two errors occur together more often than the product
+of their chances. The check runs all 512 live patterns for each bit.
+
+* [AgeFlips](AgeFlips.lean) follows one digit through j flips. Each flip
+  multiplies its mean sign by q. Its sign after j flips therefore has
+  mean q to the j. [AgeSlots](AgeSlots.lean) checks which flips belong
+  to which digit. In a single vote they use distinct places on the
+  random tape. Across votes a digit brings its damage along.
+* [AgeShift](AgeShift.lean) gives the permutation and its inverse with
+  d+1 rows. Write the true bit d+1 times. On a second sheet always
+  write that bit, even after a bad vote. Through the first mistake the
+  two sheets agree on the evidence. [AgeVotes](AgeVotes.lean) adds
+  the risks on the second sheet, including the final read. This gives
+  the gap 1−2(L+1) exp(−r S), with S the sum for those ages.
+* [AgeRule](AgeRule.lean) verifies the likelihood comparison, counts
+  wires and allows a different starting mixture on each side.
+  [AgeDepth](AgeDepth.lean) chooses the odd row length and reserves
+  two command wires, with at most one fresh wire left over.
+  [AgeSeries.achieve](AgeSeries.lean) proves the order of choices.
+  Pick any nonnegative rate below the infinite sum. One finite number
+  of rows then works for every sufficiently large fresh budget. The
+  same file compares two proposed upper coefficients by summing their
+  terms. The channel inequality needed to use them is a separate step.
+
+### Put both readers at the same tick
+
+How much of the gain could be a lucky choice of seventeen wires?
+[OldRate](OldRate.lean) pairs each losing count with its mirror image.
+It bounds the chance of losing by exactly one ballot from below using
+the average binomial coefficient. [OldWidth](OldWidth.lean) shows that
+the resulting factor linear in the budget eventually fits inside any
+positive allowance in the exponent.
+
+Now pick a rate strictly between the one-row and two-row rates.
+[AgeCompare.strict](AgeCompare.lean) uses that same rate in both
+arguments. At every sufficiently large budget k there is a common
+length L at which the two-row reader still distinguishes the two
+messages. At this very L the one-row mixture cannot clear the threshold,
+even with any odd row length fitting k, any common sequence of keeps
+and stores, and any two conditional chances for the final test. The
+comparison gives the newer design more internal room. It compares
+these two rules for handling a delivery. It leaves the best possible
+use of the room open.
+
+### The finite comparison
+
+* [AgeCoins](AgeCoins.lean) gives a digit twenty equally likely faces,
+  nineteen to stay and one to change. For any arrangement of fifteen
+  bits and any payoff on the count, it proves that summing over the
+  individual flips gives exactly the count weights. [AgeKernel](AgeKernel.lean)
+  first keeps the actual young word to be damaged again. It proves
+  equality with the table at every length by applying the count identity
+  twice per vote, once on each independent set of new flips.
 * [AgeTable](AgeTable.lean) turns the integer counts into a normalized
   probability law on the 32 cases. [AgeGap.long_read](AgeGap.lean)
   proves the gap above 11/1000 at 32 billion joint counts. Its yes
   probability uses the shifted score S/(2D), where S = D(1+s). This
   puts each value in [0,1] and the added constant cancels in the gap.
   The same argument covers paths with wrong votes.
-* [OneRow.upper](OneRow.lean) allows arbitrary initial weights and
+* [OldWires](OldWires.lean) gives the old reader the whole surviving
+  word before the last operation. It derives the two mixing weights
+  from individual flips for any sequence of keeps and stores. The
+  reader can choose a different chance of saying yes at every word.
+  [OneRow.upper](OneRow.lean) allows arbitrary initial weights and
   final conditional yes probabilities in [0,1]. A common store erases
   the difference, while keeping contracts it by 1−2p. The final
   difference is multiplied by at most one. To double-check the printed
@@ -289,14 +350,13 @@ The finite comparison has two separate checks.
   Clearing denominators gives the integer comparison in
   `OneRow.powers`, hence a gap below 9/1000.
 
-The calculation on the 32 cases starts with the binomial weights.
-Deriving those weights from the wire process for every joint vote
-still needs formal replay, as does the reduction of all one-row
-measurements to two conditional yes probabilities.
-The gate calculation is on classical basis words. A full formal
-account still needs the identification with the density matrix
-channel, the infinite-past limit, the one-row asymptotic upper bound
-and the extension to every fixed number of ages.
+Both word calculations start after the irrelevant contents have been
+removed from the vote. To finish the formal comparison we still need
+the full channel leading to these word laws, including the initial
+replacement, the echo from the infinite past and the last quantum
+measurement. For arbitrary odd lengths we still need to connect the
+one-row noisy word to the binomial mixture used in the rate argument.
+The word reduction in OldWires is specific to fifteen bits.
 
 ## What remains for the synthesis
 

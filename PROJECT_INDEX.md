@@ -320,6 +320,8 @@ Read the first column as a permanent identifier. Links point to the strongest cu
 
 - RESERVOIR-READ and ADVANCE. [Pulling the final test backwards](research/frame/backwards_read.md) gives each delivery a coefficient that depends on its age. The draft improves the preceding exponent strictly at every retention between zero and one and excludes 2^45 separating ticks in the same example. [BackwardsRead](research/frame/BackwardsRead.lean) checks scalar steps. Formalize the matrix argument through exponent zero and the depth limit, then check both sources and the best known bounds separately. RESERVOIR-LIMIT retains its original scope.
 
+- TWO-AGES and RESERVOIR-READ. [The replay for any fixed number of rows](research/frame/two_ages.md#why-three-four-or-a-hundred-votes-also-work) follows the same damaged digit into later votes. It proves that one finite row count suffices for each rate strictly below the sum, for all large enough budgets. The [finite comparison](research/frame/two_ages.md#the-finite-comparison) now starts with individual flips on both sides. The proposed upper coefficients are strictly ordered. [AgeCompare.strict](research/frame/AgeCompare.lean) matches the two readers at the same time and fresh budget for all sufficiently large budgets. The channel, echo, arbitrary-length one-row mixture reduction and backwards matrix inequalities still need replay. No closure or priority claim follows.
+
 ### Evidence already available
 
 The following describes the earlier edition's proof scopes. The new completion register above controls sign-off.

@@ -1,4 +1,4 @@
-"""Rebuild the two-age channel on basis words and the scalar upper estimate."""
+"""Check finite-age voting on basis words and the scalar upper estimates."""
 import os
 from pathlib import Path
 import subprocess
@@ -15,6 +15,13 @@ PROOFS = {
                 "path", "bound", "separate"),
     "AgeRate": ("positive", "power", "faster", "suffix"),
     "AgeWires": ("constant", "rule", "reversible", "rows", "trace", "observe", "distinguish"),
+    "AgeFlips": ("separate", "digit_mean", "life_mass", "cost"),
+    "AgeShift": ("reversible", "agree", "first_bad"),
+    "AgeVotes": ("normalized", "births", "mean_cost", "wrong", "bound", "distance"),
+    "AgeSlots": ("address", "distinct", "hit", "product"),
+    "AgeDepth": ("room", "rate_pos", "ticks", "achievable"),
+    "AgeSeries": ("summable", "improves", "compare", "finite_rate", "limit", "achieve"),
+    "AgeRule": ("likelihood", "wires", "average", "mixtures"),
     "AgeTable": ("sums", "first_gap", "law"),
     "AgeGap": ("legal", "observable", "long_read", "check", "start", "tick",
                "iterate_gap", "block_bound", "thirty_two_billion"),
@@ -24,6 +31,12 @@ PROOFS = {
     "BackwardsRead": ("add", "blocks", "weights", "finite"),
     "ReservoirLimit": ("charge", "ceiling", "admissible", "sharper", "continuous", "finite"),
     "SignedReserve": ("split", "normalize", "cancel", "correction", "uniform", "slack", "pair", "limit", "sharper", "finite"),
+    "AgeCoins": ("coefficients", "ends", "face_step", "compress"),
+    "AgeKernel": ("young_counts", "step_reduce", "run_reduce", "long_read"),
+    "OldWires": ("bounded", "weight", "push", "reduce", "upper"),
+    "OldRate": ("normalized", "half", "centre", "middle"),
+    "OldWidth": ("decay", "bound", "absorb", "ceiling"),
+    "AgeCompare": ("event", "strict"),
 }
 
 
@@ -31,8 +44,13 @@ def report(module, name):
     full = f"'{module}.{name}'"
     axioms = "[propext, Classical.choice, Quot.sound]"
     if ((module == "AgeTable" and name in {"sums", "first_gap"})
+            or (module == "AgeCoins" and name in {"coefficients", "ends"})
             or (module == "OneRow" and name in {"probabilities", "powers"})):
         axioms = "[propext]"
+    if ((module == "AgeVotes" and name == "births")
+            or (module == "AgeSlots" and name in {"address", "distinct", "hit"})
+            or (module == "AgeDepth" and name == "room")):
+        axioms = "[propext, Quot.sound]"
     if module == "Ages":
         if name == "permutation":
             axioms = "[propext]"

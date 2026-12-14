@@ -128,3 +128,55 @@ def test_card_independent_one_step():
                       for i, a in enumerate(walk.flips(15, b*15))
                       for j, c in enumerate(walk.flips(15, h)))
         assert abs(Q(weights, 20**30) - (1-decay)*score(h, b)) <= 4
+
+
+@pytest.mark.parametrize("bit", [0, 1])
+def test_three_ages_share_errors_even_with_forced_writes(bit):
+    """Three stores, then one joint rewrite and the final read.
+
+    Use all nine live wire flips. A vote with the true bit written at
+    every step can be wrong twice because the same wire votes again.
+    """
+    def vote(row):
+        def weight(guess):
+            return prod(10**j + (9**j if x == guess else -9**j)
+                        for j, x in enumerate(row, 1))
+        return int(weight(1) > weight(0))
+
+    missing = [0, 0]
+    both = final = 0
+    for tape in product(range(2), repeat=9):
+        weight = 19**(9-sum(tape))
+        row = []
+        flips = iter(tape)
+        for _ in range(3):
+            row = [x ^ next(flips) for x in [bit, *row]]
+        first = vote(row)
+        last = list(flips)
+        assert len(last) == 3
+
+        def finish(write):
+            return vote([x ^ error for x, error in zip([write, *row[:2]], last, strict=True)])
+
+        actual = finish(first)
+        forced = finish(bit)
+        assert actual == bit or first != bit or forced != bit
+        missing[0] += weight*(first != bit)
+        missing[1] += weight*(forced != bit)
+        both += weight*(first != bit and forced != bit)
+        final += weight*(actual != bit)
+
+    assert 0 < missing[0] == missing[1] < 20**9
+    assert both*20**9 > missing[0]*missing[1]
+    assert 0 < final <= sum(missing)-both
+
+
+@pytest.mark.parametrize("q", [Q(1, 10), Q(1, 2), Q(9, 10), Q(99, 100)])
+def test_one_ballot_loss_causes_a_rate_ceiling(q):
+    """Check the printed central-layer bound with no floating point."""
+    for r in range(1, 32, 2):
+        wrong = counts(q, r)
+        i = (r+1)//2
+        assert all(wrong[h] > wrong[r-h] for h in range(i))
+        assert 0 < wrong[i] <= sum(wrong[i:]) < Q(1, 2)
+        assert (r+1)**2 * wrong[i]**2 >= (1-q)/(1+q)*(1-q*q)**r
