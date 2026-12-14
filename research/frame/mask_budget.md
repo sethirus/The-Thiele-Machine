@@ -11,7 +11,7 @@ rounds with flip probability and margin both 1/4. The card reader
 needs exactly **89** positions. For the pair **87** suffice
 and **78** cannot suffice. The interval from 79 to 87 is inclusive.
 The [printed proof](../../monograph/mask_budget.tex) is ledger
-91g. Its review and the clean combined replay are still pending.
+91g. The exact minimum for the pair remains open.
 
 ## One ceiling, used twice
 
@@ -163,12 +163,22 @@ lines of arithmetic as arguments. Its construction uses
 of 1−2q. Squaring then gives more than half, so the even count
 has probability above 3/4.
 
-The finite integer comparisons are checked separately by
-[the rational tests](../../tests/test_mask_budget.py), including
-the same three lines for all widths through 78 and the alarm
-obstruction through 88. The tests also check the shorter
-two-block estimate on the page. The Lean results alone do
-not assert the numerical premises.
+Where did the numbers on those three lines come from?
+[MaskIntegers](MaskIntegers.lean) clears the denominators, proves
+the resulting sums equal the original probabilities and checks all
+six integer totals by reduction in the Lean kernel. One position
+splits each row into two. The sum of their smaller entries cannot
+exceed either original entry. [MaskPadding](MaskPadding.lean)
+uses this fact to cover every smaller width, including zero.
+
+[MaskNumbers](MaskNumbers.lean) supplies the three lines.
+[MaskCards](MaskCards.lean) gives the two working protocols,
+excludes readers through 88 and proves that 87 works in just
+one of the two jobs. [Million.bounds](Million.lean) states the
+result directly for both least widths. It takes no arithmetic
+premises. The same file checks the printed bounds on q and the
+two half runs. The [rational tests](../../tests/test_mask_budget.py)
+also check the rows and each smaller width independently.
 
     (cd monograph/checks/lean && lake build ThieleBook.LastLayer)
     python3 research/frame/check_masks.py

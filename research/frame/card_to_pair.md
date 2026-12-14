@@ -87,9 +87,12 @@ For a ringing row that minimum is P. For a silent row it is
 s U. So the common weight is q+s/2 and the lower bound on the
 alarm chance is q exactly. [ReaderMemory](ReaderMemory.lean)
 proves the criterion for the whole schedule and applies
-[RefillRun.finite](RefillRun.lean). The reverse direction is
-tested separately at the printed parameters with the
-[finite inequalities](mask_budget.md). To check both from source
+[RefillRun.finite](RefillRun.lean). [Bill.least](Bill.lean) gives
+the attaining schedule and the lower bound for every other one.
+[MaskCards.strict](MaskCards.lean)
+refutes the converse at 87 places over a million rounds.
+The [finite inequalities](mask_budget.md) account for the
+resets and the detection requirement. To check both from source
 
     (cd monograph/checks/lean && lake build ThieleBook.LastLayer)
     python3 research/frame/check_card_to_pair.py

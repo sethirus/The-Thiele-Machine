@@ -18,6 +18,11 @@ expected count over a quarter. A zero card and a majority test attain
 each of 41 evenings, 820 in all. Just the cases with an even number
 of bad votes give a success probability greater than 79 percent.
 [Exact arithmetic](../../tests/test_duration.py) sums them directly.
+[Summer.reader and Summer.memory](Summer.lean) put that fraction
+back into the two experiments. The first gives an if and only if
+for every number of days. The second supplies a circuit and a
+lower bound on its score. It leaves open how long the best
+circuit lasts.
 
 ## One noise layer
 
@@ -29,6 +34,9 @@ A substituted uniform card corresponds to a full phase wash, after
 which local decoding has Bell score at most half. Thus the reader
 detects at least half the substitutions. Its false alarm rate is
 exactly the failure rate of the original memory.
+[ProxyCard.copy](ProxyCard.lean) constructs that reader once.
+For fixed encoding, repairs and decoding, the same rule works
+for every flip probability.
 
 The least possible rate is q, the majority tail on the largest odd
 width that fits. The vote achieves at least 1−q for the pair with

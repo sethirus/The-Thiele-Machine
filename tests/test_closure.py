@@ -717,3 +717,107 @@ def test_memory_claim_separately_pins_ledger_evidence():
     assert {"monograph/checks/" + name for name in SOURCES} <= claim.files.keys()
     assert {"research/frame/check_memory.py", "tests/test_memory_reports.py",
             "monograph/checks/ch21_dephasing.py"} <= claim.files.keys()
+
+
+@pytest.mark.parametrize("key,previous,row,section,program,case", [
+    ("MASKS", "WIDTH", "91g", "mask_budget", "masks", "mask_budget"),
+    ("CARD-PAIR", "MASKS", "91h", "card_to_pair", "card_to_pair", "card_to_pair"),
+    ("DURATION", "CARD-PAIR", "91i", "days", "duration", "duration"),
+])
+def test_comparison_and_ledger_require_the_full_chain(key, previous, row, section, program, case):
+    from research.frame.check_duration import BASE, FINISH, NUMBERS, TRANSFER, DURATION
+
+    review = gate.REVIEWS[key]
+    ledger = gate.REVIEWS["L-" + row]
+    assert review.requires == (previous,)
+    assert key in ledger.requires
+    assert {"monograph/" + section + ".tex", f"research/frame/check_{program}.py",
+            f"tests/test_{case}.py", gate.BOOK, gate.SPEC, gate.MAP} <= review.files.keys()
+    assert "tests/test_book_ledger.py" in ledger.files
+    needed = BASE | FINISH | NUMBERS
+    if key != "MASKS":
+        needed |= TRANSFER
+    if key == "DURATION":
+        needed |= DURATION
+    evidence = set(review.files)
+    pending = list(review.requires)
+    while pending:
+        parent = gate.REVIEWS[pending.pop()]
+        evidence.update(parent.files)
+        pending.extend(parent.requires)
+    assert {f"research/frame/{name}.lean" for name in needed} <= evidence
+    entries = dict(gate.REVIEWS)
+    del entries[key]
+    with pytest.raises(ValueError, match="prerequisite"):
+        gate.validate(gate.ROOT, gate.inventory(gate.ROOT), entries)
+
+
+@pytest.mark.parametrize("defect", ["missing conclusion", "extra assumption", "untrusted arithmetic"])
+def test_million_day_check_rejects_incomplete_proofs(monkeypatch, tmp_path, defect):
+    from research.frame import check_masks as masks
+
+    seen = []
+
+    def run(command, **kwargs):
+        assert kwargs["check"]
+        name = os.path.basename(command[-1]).removesuffix(".lean")
+        seen.append(name)
+        reports = [masks.expected(name, item) for item in masks.NUMBERS[name]]
+        if name == "Million" and defect == "missing conclusion":
+            reports = [line for line in reports if "Million.bounds" not in line]
+        if name == "Million" and defect == "extra assumption":
+            reports = [line.replace("Quot.sound", "Quot.sound, sorryAx") for line in reports]
+        if name == "MaskIntegers" and defect == "untrusted arithmetic":
+            reports = [line.replace("[propext]", "[propext, Lean.ofReduceBool]") for line in reports]
+        return subprocess.CompletedProcess(command, 0, "\n".join(reports))
+
+    monkeypatch.setattr(subprocess, "run", run)
+    with pytest.raises(RuntimeError, match="Unexpected proof report"):
+        masks.check(tmp_path, masks.NUMBERS)
+    assert seen[-1] == ("MaskIntegers" if defect == "untrusted arithmetic" else "Million")
+
+
+@pytest.mark.parametrize("row, dependencies, source, assertion", [
+    ("91d", {"PHASE-GENERAL", "PHASE-ORBITS", "SYNTHESIS"}, "Lifetime", "sealed"),
+    ("91e", {"REFILL", "L-91d"}, "RefillSize", "order"),
+    ("91f", {"WIDTH", "L-91d"}, "WidthLimit", "leading"),
+    ("91g", {"MASKS", "L-91f"}, "Million", "bounds"),
+    ("91h", {"CARD-PAIR", "L-91g"}, "Bill", "least"),
+    ("91i", {"DURATION", "L-91h"}, "ProxyCard", "copy"),
+])
+def test_memory_ledger_requires_predecessors_and_rejects_failed_recheck(
+        monkeypatch, row, dependencies, source, assertion):
+    claim = gate.REVIEWS["L-" + row]
+    assert set(claim.requires) == dependencies
+    assert f"research/frame/{source}.lean" in claim.files
+    assert f"{source}.{assertion}" in gate.inventory(gate.ROOT)["L-" + row].scope
+
+    def fail(command, **kwargs):
+        assert kwargs["check"] is True
+        assert {"--require-passes", "--strict-backends", "tests/test_book_ledger.py"} <= set(command)
+        assert len([arg for arg in command if arg.startswith("tests/")]) > 1
+        raise subprocess.CalledProcessError(1, command)
+
+    monkeypatch.setattr(subprocess, "run", fail)
+    with pytest.raises(subprocess.CalledProcessError):
+        claim.replay(gate.ROOT)
+
+
+@pytest.mark.parametrize("key,script", [
+    ("MASKS", "masks"), ("CARD-PAIR", "card_to_pair"), ("DURATION", "duration"),
+])
+def test_comparison_stops_if_compilation_fails(monkeypatch, key, script):
+    commands = []
+
+    def run(command, **kwargs):
+        assert kwargs["check"] is True
+        commands.append(command)
+        if len(commands) == 2:
+            raise subprocess.CalledProcessError(1, command)
+
+    monkeypatch.setattr(subprocess, "run", run)
+    with pytest.raises(subprocess.CalledProcessError):
+        gate.REVIEWS[key].replay(gate.ROOT)
+    assert commands[0] == ["lake", "build", "ThieleBook.LastLayer"]
+    assert commands[1][1:] == [f"research/frame/check_{script}.py"]
+    assert len(commands) == 2

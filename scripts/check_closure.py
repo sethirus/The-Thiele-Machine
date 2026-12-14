@@ -842,6 +842,20 @@ def replay_width(root: Path) -> str:
     return "WIDTH"
 
 
+def replay_comparison(root: Path, key: str, script: str, cases: tuple[str, ...]) -> str:
+    """Rebuild all required bounds before testing the printed numbers."""
+    subprocess.run(["lake", "build", "ThieleBook.LastLayer"], cwd=root / LEAN, check=True)
+    subprocess.run([sys.executable, f"research/frame/check_{script}.py"], cwd=root, check=True)
+    room_cases(root, *cases)
+    return key
+
+
+def replay_comparison_claim(root: Path, key: str, cases: tuple[str, ...]) -> str:
+    """After the required formal replay, check the mapped row and independent arithmetic."""
+    room_cases(root, "tests/test_book_ledger.py", *cases)
+    return key
+
+
 def replay_mirror(root: Path) -> str:
     """Check the reflection law, all basis changes and both experiments."""
     subprocess.run(["lake", "build", "ThieleBook.LastLayer"], cwd=root / LEAN, check=True)
@@ -864,7 +878,7 @@ def replay_synthesis(root: Path) -> str:
 WRITTEN = {
     BOOK: "0a72e0a6666e139c11c2669f6ec6d69e51785b6f9684ec144b69ed80e8d11541",
     SPEC: "e9bd4a556fef4c3472e637e36528d205e1c29ad04c1960cfd693b4bc5f075e0d",
-    MAP: "29d2504470dfde23a554b1ab0f7b38d75ddc2a5c3081bbe527654f4c01854f70",
+    MAP: "ba2af784791c7d6d17dc561a03a0d651f3808e95164d7d162e0e814bfcc3438f",
 }
 
 TREE_BRANCHES = {
@@ -1268,6 +1282,71 @@ ORBIT_EVIDENCE = {
 }
 
 
+MASKS_EVIDENCE = {
+    **WRITTEN,
+    "research/frame/MaskCap.lean": "87e6b365bf62d8a286dfecbad5820ded40610898bcf28d21863a603337732fc5",
+    "research/frame/MaskRound.lean": "ba009ba5c6883cb724be1a4993479ae80b868d6529d83c380190415df0789ab2",
+    "research/frame/MaskBlock.lean": "1cd1625eb0ea221d3fac1193930051b2771e4af7f88d70a4e7c087cda691cee2",
+    "research/frame/MaskCount.lean": "92575371ddfb924f30cb34530017e47b63b3f6ca478dfe9ff7eb639866d776f1",
+    "research/frame/MaskSteps.lean": "eb369ca56f482fd023e1cdc3c93d6020b2f93e635adf15dd540b274e819fe588",
+    "research/frame/Exchange.lean": "7a7aa474004d901884ecaa345febf9f75e2c0b4a7998b20708a71d198e1924c9",
+    "research/frame/Parity.lean": "b9c512374e68db746ae0b2ca0594d17992dac16660a78600513cf4674fbfae08",
+    "research/frame/MaskDecision.lean": "e2a69a43e86f6a9bea09426c47c23aa2035933e0cd530dd01b75fb0a45407577",
+    "research/frame/MaskIntegers.lean": "66da9e481fb48aa237497014db51a222a14405462e54f04117d42a8c817444e9",
+    "research/frame/MaskPadding.lean": "d7aec70952e4137c23aabe356db672e9152ec0642c1c58d7da2fe312348ffe1d",
+    "research/frame/MaskNumbers.lean": "86b143cdf2fb0a735d8bd48fa8fc0e9acbc13c9cc8d7405559408b41e8b72969",
+    "research/frame/MaskCards.lean": "9859099f11aed6c8cde645a19c57390aa21bbdb5bb5523e9e2df17f14e2b2595",
+    "research/frame/Million.lean": "6c5ff64b2024e1d56d461ac5012c1d7455fe6b9d3013c1810a23f9b93dfc9e3b",
+    "monograph/mask_budget.tex": "050a62e5b099f3f3f8bf006ee759d9f19e893532d4f948ea9e861f0dba1525c2",
+    "research/frame/mask_budget.md": "0e412f13ad9d188b7acfe60c09d04559caa4f0ec121f7df06f696ae2fdf531f7",
+    "research/frame/check_masks.py": "e0c15401d5f61b8384fa3aa08a1e16086de949562f7ad0ed4b779d7a6de6ce0e",
+    "tests/test_mask_budget.py": "5dbe35db12b0c6debaefd3f1f78b0349f0378ee113dd35043ccd61455c2c504e",
+}
+
+CARD_PAIR_EVIDENCE = {
+    **WRITTEN,
+    "research/frame/DropLast.lean": "ab4fd457eb598aae6f2aa93a6517c8a295a96124f71f6a48d819d36ec831bca0",
+    "research/frame/CardExact.lean": "528adff72971b963baff6ef946dbfe28fcf2eeec59a166288258f5f0b6cebe1b",
+    "research/frame/ReaderMemory.lean": "32ac58a29682cf95fdcfb34f47896775ccf4af4f01d322324a757d64eeeb4ef0",
+    "research/frame/Bill.lean": "94a7b50058908d567c780483b39f25b2fb76b226e54fcd06386801ca4df61d8d",
+    "monograph/card_to_pair.tex": "7a187eb7077d383a7b92a33223016caa5597c932105530db62aa36e792f4044f",
+    "research/frame/card_to_pair.md": "eb2ab7b3739c1bbe464c5192f73490dd46b5392979a222eb8cd3eb82f0f20744",
+    "research/frame/check_card_to_pair.py": "55d0386f3586385e1f7f416f9f507bc26f058cce5ff9499ee3c49a3df69e24b0",
+    "tests/test_card_to_pair.py": "499fa4360440ef8eb1f18275efa9376e4cf429d13138949e878040e9cf30bb0c",
+}
+
+DURATION_EVIDENCE = {
+    **WRITTEN,
+    "research/frame/FirstDay.lean": "626ccff8176627dd01d619d63f19442ae66b1cfd422510d0e0b28babb32afb4c",
+    "research/frame/ProxyCard.lean": "75eed3a81ee83c27b40a5738c3159795b49249cdcc04e1ca66cb65d13b33572f",
+    "research/frame/Longer.lean": "3c424ed1f6d95ad80dd45a5d70dd823758234d0840338d7791908350256730a6",
+    "research/frame/WideGap.lean": "abe69df39d0363e5563b6116a8383e72cf47685b24f193d71f54a0f68ca0b609",
+    "research/frame/Summer.lean": "50a74e9934115245a38728c69217efebb4cffb9046f01921ad05bf657d2865bd",
+    "monograph/days.tex": "837d26ac771eb73a1656586d1e96896973189fefe20072cb19635dfcbacc7775",
+    "research/frame/duration.md": "f29f07e24970608da6139fc778bb5cc7aaa440bba73f21a4b562c41aaa25be40",
+    "research/frame/check_duration.py": "a88539f86697d087cf650eca885ecc51563b06cd1b880b16c443b7a519f53171",
+    "tests/test_duration.py": "32b5ca4b3fd16b48726c06db9a24ff04d2912bef782bee450aeb49b39104499a",
+}
+
+
+WIDTH_EVIDENCE = {
+    **REFILL_EVIDENCE,
+    **MIRROR_EVIDENCE,
+    "research/frame/Alarm.lean": "82ebeebc03f6e3f19ecaf717ae64fd0aba80eabecf09aa08b8586f823faa988a",
+    "research/frame/FairWidth.lean": "c0dfa4586f859dd8c093c315d0fc43ef14c3d602e53a3c4d3d479a88bb33b400",
+    "research/frame/WidthTest.lean": "8454bf90b2365700259fa26efed4ed2496993de140ec2581f29709807b7e9b83",
+    "research/frame/WidthClock.lean": "71b7a8b5a7895a5e7ded29fc905ed22f12bfce5156c11bf18aa3f949ad803ba1",
+    "research/frame/WidthBell.lean": "ea047d24fd6d42e22f018994826ef0b307a872de3367f2eed041087b17c558dd",
+    "research/frame/WidthLaw.lean": "74a3dc263c6297da398cc86cbbcf8fc75edf5f11a10556de2a7c02ee6e927245",
+    "research/frame/WidthLimit.lean": "7b77059fc47473f6094f1e67faa2eff2d2cea720aa6f59330c96dbbeace09cd6",
+    "monograph/phase_width.tex": "19283ef35ba50deac21650b5651d9392e1dcfa8c38460276f5eccf0408c70b8a",
+    "research/frame/width.md": "2f842fbbdc79be798f664041ed901320568fe9932e923f500920e59a42fe4a96",
+    "research/frame/check_width.py": "c711835a7c083393d096f47b3feb964b04e46537077d993c62d09e87fc6cf37a",
+    "tests/test_phase_width.py": "41d4b2c82c0cc45dc56d8e0edda2f36e3907d406479fa9a70a8015b6718ebcc4",
+    "tests/test_alarm_schedule.py": "b9fb82342da0d0f02962490540d69b483d1302a544b4a38fd069f4765f2c28d3",
+}
+
+
 REVIEWS = {
     "PHASE-CUT": Review(
         "288323d530ddd7317129595ea77b78589ba65a6eca20d8827ea75008bede5986",
@@ -1431,7 +1510,7 @@ REVIEWS = {
             "research/frame/Sheets.lean": "1f617d9ea5f18bb3cfa1684d316269284a4b9e328631f9b3f02e7d4cf6dd3e4a",
             "research/frame/enlargement.md": "758549e7cf1b0e2e9a154beafa6b65f735fad833e07b993f729d101603e514e3",
             "research/frame/check_enlargement.py": "04debf9293d6377960fef20b0071966699a15bde2dcc42991c8219879077bac6",
-            "monograph/checks/lean/README.md": "b5d4680044956c7ab9906963416b39b7d92d362f90fe269d6cb406fe133d3336",
+            "monograph/checks/lean/README.md": "0565341e2850062e14231b1b588d0bf5fb9fbaf9a6da5b6c6b3f7ea38656b1de",
             "tests/test_enlargement.py": "bb39ff663ee8b6b915e91a9030e90acbea9a92deef38fe248e35eadc05337144",
             "tests/test_appointment.py": "08ff00b2ae2f1563fedfb6c790f29fad3445738b6c3fd315917c37589f036dca",
             "tests/test_room_budget.py": "f6f7ce4ec8f60717667d849ec7bf71e803bbb7268e886fc3fd2f491a4a6d1f81",
@@ -1468,24 +1547,98 @@ REVIEWS = {
     ),
     "WIDTH": Review(
         "1c9fff76c27abbe32366773f09132cc16ed12f816b872fbc4fa12139fb33e960",
-        {
-            **REFILL_EVIDENCE,
-            **MIRROR_EVIDENCE,
-            "research/frame/Alarm.lean": "82ebeebc03f6e3f19ecaf717ae64fd0aba80eabecf09aa08b8586f823faa988a",
-            "research/frame/FairWidth.lean": "c0dfa4586f859dd8c093c315d0fc43ef14c3d602e53a3c4d3d479a88bb33b400",
-            "research/frame/WidthTest.lean": "8454bf90b2365700259fa26efed4ed2496993de140ec2581f29709807b7e9b83",
-            "research/frame/WidthClock.lean": "71b7a8b5a7895a5e7ded29fc905ed22f12bfce5156c11bf18aa3f949ad803ba1",
-            "research/frame/WidthBell.lean": "ea047d24fd6d42e22f018994826ef0b307a872de3367f2eed041087b17c558dd",
-            "research/frame/WidthLaw.lean": "74a3dc263c6297da398cc86cbbcf8fc75edf5f11a10556de2a7c02ee6e927245",
-            "research/frame/WidthLimit.lean": "7b77059fc47473f6094f1e67faa2eff2d2cea720aa6f59330c96dbbeace09cd6",
-            "monograph/phase_width.tex": "19283ef35ba50deac21650b5651d9392e1dcfa8c38460276f5eccf0408c70b8a",
-            "research/frame/width.md": "2f842fbbdc79be798f664041ed901320568fe9932e923f500920e59a42fe4a96",
-            "research/frame/check_width.py": "c711835a7c083393d096f47b3feb964b04e46537077d993c62d09e87fc6cf37a",
-            "tests/test_phase_width.py": "41d4b2c82c0cc45dc56d8e0edda2f36e3907d406479fa9a70a8015b6718ebcc4",
-            "tests/test_alarm_schedule.py": "b9fb82342da0d0f02962490540d69b483d1302a544b4a38fd069f4765f2c28d3",
-        },
+        WIDTH_EVIDENCE,
         replay_width,
         requires=("REFILL", "SYNTHESIS"),
+    ),
+    "L-91d": Review(
+        "f37ca5a2c4d5e8921594ebce544724d31084c4e4bccf953f2d3492af51cdffb3",
+        {
+            **LIFETIME_EVIDENCE,
+            "tests/test_book_ledger.py": "491d1d6dc8f10901976ea32e8388111cd4caf35bc604fe46048d2e194b8bf79c",
+            "tests/test_card_record.py": "444bcb986b892e4940f4517efaa7b81d68243b3588c7f8267b78ca497cd0dd49",
+            "tests/test_alarm_schedule.py": "b9fb82342da0d0f02962490540d69b483d1302a544b4a38fd069f4765f2c28d3",
+        },
+        partial(replay_comparison_claim, key="L-91d",
+                cases=("tests/test_phase_orbits.py",
+                       "tests/test_phase_lifetime.py",
+                       "tests/test_card_record.py",
+                       "tests/test_alarm_schedule.py")),
+        requires=("PHASE-GENERAL", "PHASE-ORBITS", "SYNTHESIS"),
+    ),
+    "L-91e": Review(
+        "8f41dde175710a8efad52c1bde40933e41b04025a4ed108ffaadfb6b7a02a80e",
+        {
+            **REFILL_EVIDENCE,
+            "tests/test_book_ledger.py": "491d1d6dc8f10901976ea32e8388111cd4caf35bc604fe46048d2e194b8bf79c",
+        },
+        partial(replay_comparison_claim, key="L-91e",
+                cases=("tests/test_phase_refill.py",
+                       "tests/test_phase_lifetime.py")),
+        requires=("REFILL", "L-91d"),
+    ),
+    "L-91f": Review(
+        "d09c35d3f1f552ef6888cc8cbb2558a587aeed292e5fca0bed8b1f14e7ab601c",
+        {
+            **WIDTH_EVIDENCE,
+            "tests/test_book_ledger.py": "491d1d6dc8f10901976ea32e8388111cd4caf35bc604fe46048d2e194b8bf79c",
+        },
+        partial(replay_comparison_claim, key="L-91f",
+                cases=("tests/test_phase_width.py",
+                       "tests/test_phase_refill.py",
+                       "tests/test_alarm_schedule.py")),
+        requires=("WIDTH", "L-91d"),
+    ),
+    "MASKS": Review(
+        "7aef10d66bc3e0584a172d849ee6f2776981166832c6fd35ff23682397f954b8",
+        MASKS_EVIDENCE,
+        partial(replay_comparison, key="MASKS", script="masks",
+                cases=("tests/test_mask_budget.py",)),
+        requires=("WIDTH",),
+    ),
+    "L-91g": Review(
+        "15c737afb2a2830f954acd7dcd257887ee26f10ebf9a5bb923c483181e4927b4",
+        {
+            **MASKS_EVIDENCE,
+            "tests/test_book_ledger.py": "491d1d6dc8f10901976ea32e8388111cd4caf35bc604fe46048d2e194b8bf79c",
+        },
+        partial(replay_comparison_claim, key="L-91g",
+                cases=("tests/test_mask_budget.py",)),
+        requires=("MASKS", "L-91f"),
+    ),
+    "CARD-PAIR": Review(
+        "355179eb51230018d8734e76699dd33580138cdbf0b17d8b07601a80f6a5d179",
+        CARD_PAIR_EVIDENCE,
+        partial(replay_comparison, key="CARD-PAIR", script="card_to_pair",
+                cases=("tests/test_card_to_pair.py", "tests/test_mask_budget.py",)),
+        requires=("MASKS",),
+    ),
+    "L-91h": Review(
+        "702cf3b407f06d2cf80999c61afd8b09e23bb5f88a0c0f39b58a310afe23cd61",
+        {
+            **CARD_PAIR_EVIDENCE,
+            "tests/test_book_ledger.py": "491d1d6dc8f10901976ea32e8388111cd4caf35bc604fe46048d2e194b8bf79c",
+        },
+        partial(replay_comparison_claim, key="L-91h",
+                cases=("tests/test_card_to_pair.py", "tests/test_mask_budget.py",)),
+        requires=("CARD-PAIR", "L-91g",),
+    ),
+    "DURATION": Review(
+        "b73d49cfcf22643130656c916ae7b91457690f60e298acb5adc18cac2e685a05",
+        DURATION_EVIDENCE,
+        partial(replay_comparison, key="DURATION", script="duration",
+                cases=("tests/test_duration.py", "tests/test_card_to_pair.py", "tests/test_mask_budget.py",)),
+        requires=("CARD-PAIR",),
+    ),
+    "L-91i": Review(
+        "2b9d3692e7219e684756457133f1f75ea9dfbfbc5d10f57db33ec857c8f6ec14",
+        {
+            **DURATION_EVIDENCE,
+            "tests/test_book_ledger.py": "491d1d6dc8f10901976ea32e8388111cd4caf35bc604fe46048d2e194b8bf79c",
+        },
+        partial(replay_comparison_claim, key="L-91i",
+                cases=("tests/test_duration.py", "tests/test_card_to_pair.py", "tests/test_mask_budget.py",)),
+        requires=("DURATION", "L-91h",),
     ),
     SETTLES: Review(
         "2b6717457396dc3637adce202d08fdfbb45f7a8f472364236d3b7f6e0fcf98e7",

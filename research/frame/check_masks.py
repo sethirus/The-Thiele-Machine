@@ -23,7 +23,19 @@ FINISH = {
 }
 
 
+TOTALS = ("rows44", "rows39", "rows40", "rows41", "loss87", "loss89")
+NUMBERS = {
+    "MaskIntegers": ("sum", "ratio", "chance", *TOTALS),
+    "MaskPadding": ("one", "fewer", "ceiling"),
+    "MaskNumbers": ("row", "first", "second", "third"),
+    "MaskCards": ("refuse", "reader", "minimum", "memory", "strict"),
+    "Million": ("reject", "interval", "bounds", "twoHalves"),
+}
+
+
 def expected(module, statement):
+    if module == "MaskIntegers" and statement in TOTALS:
+        return f"'MaskIntegers.{statement}' depends on axioms: [propext]"
     if (module, statement) == ("Exchange", "twice"):
         return "'Exchange.twice' depends on axioms: [propext, Quot.sound]"
     return report(module, statement)
@@ -44,5 +56,5 @@ def check(directory, modules):
 
 if __name__ == "__main__":
     with TemporaryDirectory(prefix="masks-") as tmp:
-        check(tmp, BASE | FINISH)
-    print("Checked the mask inequalities, integer sum reductions and voting circuit.")
+        check(tmp, BASE | FINISH | NUMBERS)
+    print("Checked both million-round bounds from the two job definitions.")

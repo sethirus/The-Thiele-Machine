@@ -285,6 +285,12 @@ Read the first column as a permanent identifier. Links point to the strongest cu
 
 - Ledger 91b. [The independent Coq replay](research/frame/check_memory.py) rebuilt the nine files and checked 41 reports, including every one of the 27 named results. It accepts the stated real-number foundations. The [Lean schedule proof](research/frame/enlargement.md) supplies the joint-state argument for the fixed appointments. With MEMORY as a prerequisite the original row is now registered for final replay. The stronger asymptotic claims have their own reviews.
 
+- MASKS, CARD-PAIR and DURATION. [Million.bounds](research/frame/Million.lean) now proves the 89 and 79–87 decisions directly. The [six integer totals](research/frame/MaskIntegers.lean) reduce in the kernel. [Bill.least](research/frame/Bill.lean) minimizes over whole schedules. [ProxyCard.copy](research/frame/ProxyCard.lean) turns a one-day box into a reader with the same error at every noise setting. [Summer](research/frame/Summer.lean) checks the exact reader limit of 38 and a 42-day circuit with 820 resets. The exact best duration for that memory is still unknown.
+
+- Ledger 91d through 91i. The fresh width rebuild passed 223 assumption reports in 58 modules. Continuing from those clean dependencies in stages checked 313 reports across 80 modules altogether. A process started before the arithmetic modules were added failed to import their new list. Restarting the affected branch of the check with the current sources succeeded. [Reproduction](monograph/checks/lean/README.md#cards-and-the-pair) gives the single-run command. The six ledger reviews require the corresponding proof replays and independent numerical tests. They retain the printed draft classifications.
+
+- ADVANCE. [The reservoir comparison](research/frame/comparison.md#would-the-reservoir-result-settle-this-already) checks the October 19 author manuscript against the recorded digest. Its supplement VI.E gives the reason for keeping the return tests distinct. Under pure phase noise a basis bit survives indefinitely. Preserving the pair is another matter. The original sealed problem and two circuit papers identified in the supplement still need primary comparisons. Requests to arXiv and Dagstuhl returned HTTP 403. Neither ADVANCE nor BREAKTHROUGH is registered.
+
 ### Evidence already available
 
 The following describes the earlier edition's proof scopes. The new completion register above controls sign-off.

@@ -109,3 +109,43 @@ on the fully washed joint state immediately after the last noise. It divides
 natural-log entropy by the natural logarithm of two to report bits.
 The same replay checks `Linked.one_pair_reserve`. It applies this theorem
 with `Site.all`, so the resulting bound needs no one-site premise.
+
+## Cards and the pair
+
+Rows 91d through 91i use the research proofs under
+[research/frame](../../../research/frame). From the repository root,
+with the same pinned toolchain and library, run
+
+```sh
+(cd monograph/checks/lean && lake build ThieleBook.LastLayer)
+python3 research/frame/check_two_budgets.py
+python3 research/frame/check_two_budgets.py --synthesis
+python3 research/frame/check_orbits.py
+python3 research/frame/check_duration.py
+```
+
+The first research command puts both sealed lifetime bounds in the
+original channel model. The next checks the shared schedule. The
+third checks the separate argument for commuting translates.
+
+The [last replay](../../../research/frame/check_duration.py) starts
+empty and rebuilds the supply, width, million-day, card and duration
+proofs in order. For a shorter run stop after the million-day theorem
+with `python3 research/frame/check_masks.py` or after the implication
+from reader to memory with `python3 research/frame/check_card_to_pair.py`.
+All three commands include the integer calculations.
+
+* [Million.bounds](../../../research/frame/Million.lean) proves the
+  minimum card width and an interval for the minimum memory width.
+* [Bill.least](../../../research/frame/Bill.lean) minimizes expected
+  false alarms over whole schedules.
+* [ProxyCard.copy](../../../research/frame/ProxyCard.lean) turns a
+  fixed one-day experiment into a reader at the same width. Changing
+  the flip probability requires no change to that reader.
+* [WideGap.duration](../../../research/frame/WideGap.lean) proves
+  the eventual difference in duration. [Summer](../../../research/frame/Summer.lean)
+  checks the example at 21 places. These memories can reset wires
+  between rounds. The sealed lifetime theorem allows no such supply.
+
+The two experiments ask different questions of the final result.
+None of these replays measures hardware speed or establishes priority.

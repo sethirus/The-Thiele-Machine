@@ -101,3 +101,47 @@ the live width by one can save one reset while a note still needs
 somewhere to go. Once every note fits, more places save nothing.
 That last exchange rate describes this construction. No proof here
 says one reset has the same value as one wire for every code.
+
+## Would the reservoir result settle this already?
+
+Imagine writing a zero or a one on a single wire. A phase flip leaves
+either of those two messages perfectly readable. Try sending half of
+a Bell pair instead. A flip now exchanges the two signs of the pair.
+Both halves read the same as before if tested separately. The joint
+test can tell the signs apart. This is why the choice of what has
+to come back matters even before we count supplies.
+
+On December 14, 2026 the [October 19 author manuscript](https://github.com/eybmits/fresh-qubits-memory/blob/73149301941d5360559a3500ff463dbea66ef561/paper/memory_limits_prl_2026-10-19-concise.pdf)
+by Baumann, Stein and Linnhoff-Popien matched the PDF digest in the
+[source record](../papers/source-check.md). The relevant comparison is
+with their Theorem 1 and supplement VI.E.
+
+| Question | Reservoir, equations (1)–(4) | Rows 91d and 91e |
+| --- | --- | --- |
+| What must survive? | A detectable difference between input histories that agree on their recent inputs, measured by trace distance after the initial state has washed out | Enough of an initial Bell pair to pass a joint test with a protected reference with probability strictly above half |
+| What happens each tick? | Local depolarization, including a chance to replace the entire state of a wire by the uniform state | Independent phase flips, which leave both basis messages intact |
+| What gets counted? | A fresh input register of k qubits each step, no external classical feedback | The initial n memory wires and, in 91e, a total allowance of r single-wire resets whose dates can differ |
+| What follows? | At fixed noise and a fixed tolerance in the range of both bounds, optimal depth grows exponentially in k | In the sealed box, lifetime has order n/ln n. With resets, T rounds require order ln T live wires and order T ln T places counting refills, up to fixed factors |
+
+The supplement gives the single-wire counterexample above for a
+classical message under pure dephasing. So the depolarizing bound
+cannot simply be applied to this box. Conversely, putting r = kT in
+our bound leaves n on the bill. It would be wrong to strike it off
+and claim a bound independent of the initial supply.
+
+### Comparisons still to check
+
+Supplement VIII.B points to three different questions. Its reference
+22 is Ben-Or, Gottesman and Hassidim on the sealed box. Reference 26
+is Fawzi, Müller-Hermes and Shayeghi on width in fault-tolerant
+simulation (ITCS 2022, article 68). Reference 27 is Nelson, Rajakumar
+and Gullans on circuits restricted to Clifford gates (CCC 2026,
+article 38). For the latter two, check the allowed input states,
+gate restrictions, error criterion and fresh supply against 91e
+and 91f before inferring an improvement in width or duration.
+
+The primary downloads from arXiv and Dagstuhl returned HTTP 403 on
+December 14. These three entries are leads from the reservoir paper.
+This comparison excludes one proposed identification of models.
+It leaves the strongest prior bound for the same experiment and the
+independent check of an advance open.
