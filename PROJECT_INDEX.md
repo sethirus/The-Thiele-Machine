@@ -222,6 +222,8 @@ Read the first column as a permanent identifier. Links point to the strongest cu
 
 - MEMORY, 91b and 92c. [The two mirror images](monograph/dephasing_resolvent.tex) lose the same amount of coherence. [Site.all](research/frame/Site.lean) proves the square bound for every flip probability, including states with zero weights. [Linked](research/frame/Linked.lean) checks the sealed run and the last wash without assuming the one-site estimate. [Replay and proof details](research/frame/synthesis.md#how-much-of-one-bit-survives). The larger box is covered, but simulating a schedule of resets inside it and comparing matrix conventions remain under MEMORY. For 91d, [Charge.upper](research/frame/Charge.lean) now needs only the comparison in MIRROR beyond the stated operating conditions. Its constant must work for every box size.
 
+- MIRROR. [Two settings of the dial](research/frame/synthesis.md#checking-the-reverse-comparison-with-two-settings) give a second route to the constant printed in (1). Lean checks the bounds on the matrix error at both settings, the reflection, the binary measurement inequality and the final scalar limit. Joining both receipts to the channel comparison and treating singular second arguments remain open. The earlier square bound alone cannot do this job.
+
 ### Evidence already available
 
 The following describes the earlier edition's proof scopes. The new completion register above controls sign-off.

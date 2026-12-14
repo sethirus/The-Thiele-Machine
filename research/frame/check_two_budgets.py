@@ -15,6 +15,10 @@ THEOREMS = {
     "Edge": ("dial",),
     "Site": ("site", "all"),
     "Linked": ("sealed_memory", "supplies", "one_pair_reserve"),
+    "Secant": ("low", "cap"),
+    "Squeeze": ("small", "exact_price"),
+    "Tilt": ("test",),
+    "Dial": ("pairs", "blind"),
     "Spill": ("effects", "negative", "balance", "loss", "monotone", "bounded",
               "retained", "advantage"),
     "PairTest": ("pt_one", "pairing", "channel", "local_loss", "fair_erase", "wash",
@@ -45,10 +49,12 @@ CONSTRUCTION = ("Spill", "PairTest", "Majority", "Vote", "Bank", "Move",
                 "Store", "Round", "Guarantee", "Attain")
 
 
-SITE = ("Bend", "Arc", "Shape", "Edge", "Site", "Linked")
+ESTIMATE = ("Bend", "Arc", "Shape", "Edge", "Site")
+SITE = (*ESTIMATE, "Linked")
+MIRROR = (*ESTIMATE, "Secant", "Squeeze", "Tilt", "Dial")
 
 
-RETAINED = (*SITE[:-1], "Spill", "PairTest", "Labels", "Events", "TwoBudgets", "Joined",
+RETAINED = (*ESTIMATE, "Spill", "PairTest", "Labels", "Events", "TwoBudgets", "Joined",
             "Parallel", "Cut", "Margin", "Blend", "Fresh", "Charge")
 
 
@@ -61,8 +67,11 @@ def main():
                       help="Check the retained parts, entropy price and conditional ceiling")
     mode.add_argument("--site", action="store_true",
                       help="Check the single-site estimate and its applications to 91b and 92c")
+    mode.add_argument("--mirror", action="store_true",
+                      help="Check partial results toward the reverse comparison")
     args = parser.parse_args()
-    modules = (SITE if args.site else CONSTRUCTION if args.construction
+    modules = (SITE if args.site else MIRROR if args.mirror
+               else CONSTRUCTION if args.construction
                else RETAINED if args.retained else THEOREMS)
     with TemporaryDirectory(prefix="phase-proof-") as tmp:
         env = dict(os.environ, LEAN_PATH=tmp)
@@ -78,7 +87,7 @@ def main():
             if result.returncode or result.stdout.splitlines() != expected:
                 raise RuntimeError(f"Unexpected proof report for {module}:\n" + result.stdout)
             print(f"{module} checked {', '.join(names)}.", flush=True)
-    if "Charge" in modules:
+    if "Charge" in modules or args.mirror:
         print("The sharper upper estimate in 91d still needs Events.One.")
 
 

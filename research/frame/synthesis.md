@@ -425,6 +425,47 @@ uses the result for the sealed run, the enlarged box and the final
 wash reserve. Simulating an actual succession of resets inside that
 larger box is a separate proof obligation.
 
+### Checking the reverse comparison with two settings
+
+A way to check (1) without evaluating the derivative of a matrix
+logarithm is to use the dial twice. Keep the notation of the
+[printed proof](../../monograph/phase_lifetime.tex). Choose 0 < t ≤ u,
+where u = g/4. Write
+
+    L_t = (log B_t − log B_{−t}) / (2t)
+    H_z = log M + z L_t − log B_z.
+
+Take u ≤ z ≤ s. At t the error is positive semidefinite by concavity
+of the logarithm at the midpoint of B_t and B_{−t}. By concavity again,
+log B_t is at least (1−t/z) log M + (t/z) log B_z. So H_t ≤ (t/z) H_z.
+This proves positivity at both settings where we need it. We make
+no such assertion for z smaller than t.
+
+Since (1−t)M ≤ B_{±t} ≤ (1+t)M, monotonicity of log gives
+
+    2t L_t ≤ (ln(1+t) − ln(1−t)) I ≤ 2t/(1−t) I.
+
+Use ln x ≤ x−1 on 1+t and on 1/(1−t) for the second inequality.
+Also B_s ≥ (1−s)M. Thus H_s ≤ b(t) I where
+b(t) = s/(1−t) − ln(1−s). This bounds the yes-or-no test.
+
+The reflection interchanges the two readings in L_t, so the washed
+state R reads exactly zero on it. Hence f(z) = Tr R H_z is independent
+of t. Its value is half the trace against R of the paired log gap.
+Apply the square bound to the endpoints M ± sV with dial z/s.
+This gives s² f(z) ≤ z² f(s), including at d even if d < t.
+The two receipts in (3) and (4) now go through with b(t) in place of b.
+Only the scalar price still depends on t. Let t decrease to zero to
+recover the printed K without any limit of matrix derivatives.
+
+[Secant](Secant.lean) checks the matrix bounds. [Squeeze](Squeeze.lean)
+checks the mean and the real limit. [Dial](Dial.lean) identifies the
+two phase settings and proves the reflection identity by applying data
+processing in both directions. [Tilt](Tilt.lean) proves the binary
+inequality before (4), including outcomes of probability zero.
+We still have to supply these pieces to the two receipts for arbitrary
+states, handle singular comparison tables and check `Events.One`.
+
 ### Replay
 
 Run `lake build ThieleBook.LastLayer` in `monograph/checks/lean`, then
@@ -433,6 +474,7 @@ The script rebuilds the research modules in dependency order. Add
 `--construction` for the sealed majority construction, `--site` for
 the entropy estimate and its three applications, or `--retained`
 for the retained parts and the remaining conditional ceiling.
+Use `--mirror` for the partial reverse comparison above.
 The replay checks the exact assumption output for each named theorem.
 The final statement in the original notation has its own guarded
 assumption report. The upstream quantum library contains unfinished
