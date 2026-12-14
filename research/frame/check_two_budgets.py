@@ -114,14 +114,19 @@ def main():
                       help="Check arbitrary mirrors, including both word and quantum consequences")
     mode.add_argument("--synthesis", action="store_true",
                       help="Rebuild both applications and the joint schedule in a single clean run")
+    mode.add_argument("--returns", action="store_true",
+                      help="Rebuild the sealed bounds and transfer them to six states and every pure input")
     args = parser.parse_args()
-    modules = ((*THEOREMS, *CARDS, *CLOCKS) if args.synthesis
+    returns = {"ReturnTest": ("blocks", "send", "guarantee", "total", "average", "same",
+                              "mean", "lifetime")}
+    modules = ((*THEOREMS, *returns) if args.returns
+               else (*THEOREMS, *CARDS, *CLOCKS) if args.synthesis
                else BRIDGE if args.bridge
                else (*MIRROR, "Majority", "Vote", "Bank", *CARDS) if args.cards
                else SITE if args.site else MIRROR if args.mirror
                else CONSTRUCTION if args.construction
                else RETAINED if args.retained else THEOREMS)
-    checks = THEOREMS | CARDS | REFLECTIONS | CLOCKS
+    checks = THEOREMS | CARDS | REFLECTIONS | CLOCKS | returns
     with TemporaryDirectory(prefix="phase-proof-") as tmp:
         env = dict(os.environ, LEAN_PATH=tmp)
         for module in modules:

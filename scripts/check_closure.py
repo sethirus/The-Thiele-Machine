@@ -129,7 +129,7 @@ def inventory_digest(items: dict[str, Obligation]) -> str:
 
 
 # Review inventory additions explicitly. Never rebaseline to remove an obligation.
-INVENTORY_DIGEST = "072738aba8bb62f50a3806f8b7951efe6c6b1affa6905ed561b4d3b40d9b841b"
+INVENTORY_DIGEST = "b0868045ab07d4b6c0c75a7f02f366b0cd94cddcfe89727d887b81aaa30fe476"
 
 
 @dataclass(frozen=True)
@@ -234,6 +234,8 @@ def replay_button_claim(root: Path) -> str:
 
 BUDGET = "X:thiele_machine_math_spec:spec:room-budget"
 RESERVE = "X:thiele_machine_math_spec:spec:last-layer"
+PAPER_SITE = "X:sealed_dephasing:one"
+PAPER_CLOCK = "X:sealed_dephasing:theorem"
 PAPER_RESERVE = "X:sealed_dephasing:last-layer"
 LEAN = "monograph/checks/lean"
 
@@ -291,6 +293,24 @@ def replay_reserve_claim(root: Path) -> str:
     room_cases(root, "tests/test_book_ledger.py",
                "tests/test_room_budget.py::test_terminal_reserve_even_when_the_decoder_discards_everything")
     return "L-92c"
+
+
+def replay_paper_site(root: Path) -> str:
+    # The same clean compilation also checks the single-pair corollary in Linked.
+    subprocess.run(["lake", "build", "ThieleBook.LastLayer"], cwd=root / LEAN, check=True)
+    subprocess.run([sys.executable, "research/frame/check_two_budgets.py", "--site"],
+                   cwd=root, check=True)
+    room_cases(root, "tests/test_sealed_paper.py::test_whole_dial_with_a_three_dimensional_reference")
+    return PAPER_SITE
+
+
+def replay_paper_clock(root: Path) -> str:
+    # Requires the matrix proof in PAPER_SITE and the independent checks in L-91b.
+    room_cases(root, "tests/test_sealed_paper.py::test_one_pair_needs_independent_flips",
+               "tests/test_sealed_paper.py::test_fair_flip_with_and_without_a_layer",
+               "tests/test_room_budget.py::test_integer_certificates_for_printed_ceilings",
+               "tests/test_phase_lifetime.py::test_pair_through_encoding_changed_controls_and_local_decoder")
+    return PAPER_CLOCK
 
 
 def replay_paper_reserve(root: Path) -> str:
@@ -863,6 +883,31 @@ def replay_comparison_claim(root: Path, key: str, cases: tuple[str, ...]) -> str
     return key
 
 
+def replay_chairs(root: Path, test: str) -> None:
+    subprocess.run([sys.executable, "research/frame/check_chairs.py"], cwd=root, check=True)
+    room_cases(root, "tests/test_chairs.py::" + test, "tests/test_book_ledger.py",
+               "tests/test_book_checks.py::test_python_check_finds_no_failure[ch21_keeping.py]",
+               "tests/test_chairs.py::test_refuse_a_changed_or_missing_report")
+
+
+def replay_even(root: Path) -> str:
+    replay_chairs(root, "test_even_columns_and_a_single_leak")
+    return "L-90"
+
+
+def replay_support(root: Path) -> str:
+    replay_chairs(root, "test_full_range_and_coherent_inputs")
+    return "L-91"
+
+
+def replay_pure_returns(root: Path) -> str:
+    subprocess.run(["lake", "build", "ThieleBook.LastLayer"], cwd=root / LEAN, check=True)
+    subprocess.run([sys.executable, "research/frame/check_two_budgets.py", "--returns"],
+                   cwd=root, check=True)
+    room_cases(root, "tests/test_book_ledger.py", "tests/test_six_returns.py")
+    return "L-91j"
+
+
 def replay_mirror(root: Path) -> str:
     """Check the reflection law, all basis changes and both experiments."""
     subprocess.run(["lake", "build", "ThieleBook.LastLayer"], cwd=root / LEAN, check=True)
@@ -883,9 +928,9 @@ def replay_synthesis(root: Path) -> str:
 
 
 WRITTEN = {
-    BOOK: "c056c72af1e2f65ae8faf8384c09287d22306c561eab5ebe4ba956af8d09201c",
-    SPEC: "e58a946f0b9600af7ba07f966bb3d565963c43d5be75494901bec833f6d42b24",
-    MAP: "ba2af784791c7d6d17dc561a03a0d651f3808e95164d7d162e0e814bfcc3438f",
+    BOOK: "bd94931dcafd9becbb9d87de648bf9f8e859c7403977152d036a71e97def1fc9",
+    SPEC: "a266ba76afdd3b1fe550c225969c71aad5de15312c09d14d7e297de0e042569c",
+    MAP: "063e0383936e7cc58a823749b4397284b30dbc29cea83aefca6f7a265de0f374",
 }
 
 TREE_BRANCHES = {
@@ -1165,11 +1210,41 @@ SITE_EVIDENCE = {
 }
 
 
+SEALED_PAPER = {
+    **ROOM_EVIDENCE,
+    **SITE_EVIDENCE,
+    "research/frame/Linked.lean": "9b40549c0c4fe752d6deab341e6bfaac6b6e6d64ff6b49d2b1961a989ef87f30",
+    "research/frame/check_two_budgets.py": "2e9511b18426cc23c257dcd50b9fc8cba2262734d39531798395b3426c98707e",
+    "monograph/checks/lean/README.md": "b9858cdda57891cc5cfc357ab421179b03405a6fbe9cea5ae3722ce5ac39a3ea",
+    "tests/test_sealed_paper.py": "8d5b203d16af400092c79a181d48ef288bae8c127782455cc7a6c57ac6e58ea3",
+    "tests/test_phase_lifetime.py": "f9a2dded57d5cbb93c73df304126794f1f5e8dc3a82b4b5cb33c8b4b61e0146e",
+}
+
+
+CHAIR_EVIDENCE = {
+    **WRITTEN,
+    **{name: pin for name, pin in ROOM_EVIDENCE.items() if name.startswith(LEAN + "/")},
+    "research/frame/Chairs.lean": "5fb4c94307e98351bed1a71879a458e9169dbc9fa49012d056b830eaa36116d1",
+    "research/frame/check_chairs.py": "d0af89e878d8b9badf5999b457e8828715f890bc2fcc565fb12cf525c6a9ae65",
+    "tests/test_chairs.py": "883397d74d1f5cd4f426fc73e75e4cb838be3b509d7260b4b2da3cebfd6a099b",
+    "tests/test_book_ledger.py": "491d1d6dc8f10901976ea32e8388111cd4caf35bc604fe46048d2e194b8bf79c",
+    "tests/test_book_checks.py": "784a34ba66fd62ac7e4a32a686b021f84090426be7bb34c3c6be6c3f627410e2",
+    "tests/conftest.py": "f6ee292b3b13e5e3edc328a163430e0fc7d6e06bde711b256fb247ae80a55522",
+    "monograph/checks/ch21_keeping.py": "8775a119deea67efde22c105b1dca653c35bb9b9705ed3378f2816aea5fe2f10",
+    "minimal/NoisyChairs.v": "b0c57b5153925d8353f0895ceb4e8dabb94a1f6bc5a56e52792a2c39ce3afa3a",
+    "minimal/QuantumChairs.v": "c7300032c2d2e11e89df1e8ff0eb0daaa5b627172b859e151d0a4414d51ed431",
+    "minimal/GibbsGap.v": "428655fc5b30824ed6f824d40d38bfe8f9b403a16032fb931d3d53bee7def1ab",
+    "monograph/figs/ch21-table.tex": "3d1be6223f39f77dd8ac65184b0e099a07d7255671b5c5429b51f0f99e24b6a5",
+    "monograph/figs/ch21-sheet.tex": "156ce1ac62639722ab80754bb46bb114d1bea25629ac123cb2147f6a879eaf3d",
+    "monograph/checks/lean/README.md": "b9858cdda57891cc5cfc357ab421179b03405a6fbe9cea5ae3722ce5ac39a3ea",
+}
+
+
 PHASE_COMMON = {
     **WRITTEN,
     **{name: pin for name, pin in ROOM_EVIDENCE.items() if name.startswith(LEAN + "/")},
     "monograph/phase_lifetime.tex": "1e44908e2bf25b16c9da45e0c9db9f60d3be134e4a277a722cd6510694611a0b",
-    "research/frame/check_two_budgets.py": "b0eade1ff56bdc6f244bbb950f72f2049ee26c7c99f678cbfc062af37ea1fa53",
+    "research/frame/check_two_budgets.py": "2e9511b18426cc23c257dcd50b9fc8cba2262734d39531798395b3426c98707e",
     "tests/test_phase_lifetime.py": "f9a2dded57d5cbb93c73df304126794f1f5e8dc3a82b4b5cb33c8b4b61e0146e",
     "tests/conftest.py": "f6ee292b3b13e5e3edc328a163430e0fc7d6e06bde711b256fb247ae80a55522",
     "research/frame/Spill.lean": "c0aa0b8121608edf26ff216fa6de4f2092f7f046c22a4d6a4ed6b02dc9251d14",
@@ -1465,7 +1540,7 @@ REVIEWS = {
             **ROOM_EVIDENCE,
             **SITE_EVIDENCE,
             "research/frame/Linked.lean": "9b40549c0c4fe752d6deab341e6bfaac6b6e6d64ff6b49d2b1961a989ef87f30",
-            "research/frame/check_two_budgets.py": "b0eade1ff56bdc6f244bbb950f72f2049ee26c7c99f678cbfc062af37ea1fa53",
+            "research/frame/check_two_budgets.py": "2e9511b18426cc23c257dcd50b9fc8cba2262734d39531798395b3426c98707e",
         },
         replay_reserve_claim,
         requires=(RESERVE,),
@@ -1517,7 +1592,7 @@ REVIEWS = {
             "research/frame/Sheets.lean": "1f617d9ea5f18bb3cfa1684d316269284a4b9e328631f9b3f02e7d4cf6dd3e4a",
             "research/frame/enlargement.md": "758549e7cf1b0e2e9a154beafa6b65f735fad833e07b993f729d101603e514e3",
             "research/frame/check_enlargement.py": "04debf9293d6377960fef20b0071966699a15bde2dcc42991c8219879077bac6",
-            "monograph/checks/lean/README.md": "0565341e2850062e14231b1b588d0bf5fb9fbaf9a6da5b6c6b3f7ea38656b1de",
+            "monograph/checks/lean/README.md": "b9858cdda57891cc5cfc357ab421179b03405a6fbe9cea5ae3722ce5ac39a3ea",
             "tests/test_enlargement.py": "bb39ff663ee8b6b915e91a9030e90acbea9a92deef38fe248e35eadc05337144",
             "tests/test_appointment.py": "08ff00b2ae2f1563fedfb6c790f29fad3445738b6c3fd315917c37589f036dca",
             "tests/test_room_budget.py": "f6f7ce4ec8f60717667d849ec7bf71e803bbb7268e886fc3fd2f491a4a6d1f81",
@@ -1526,6 +1601,16 @@ REVIEWS = {
         },
         replay_memory,
         requires=("L-92c", "APPOINTMENT"),
+    ),
+    "L-90": Review(
+        "8a962e933cc23484e28152fdc64e11ccd3dfe4e10b94b82c1aaec532398859ce",
+        CHAIR_EVIDENCE,
+        replay_even,
+    ),
+    "L-91": Review(
+        "f28d91217bf67e12104548ccdac86d0b20e8ec32ce917145fd1eae03abaec239",
+        CHAIR_EVIDENCE,
+        replay_support,
     ),
     "L-91b": Review(
         "d565458049eeeca2edb072c61a6daf75414ab09414b8a1d1cc3c981bb48548b5",
@@ -1551,6 +1636,17 @@ REVIEWS = {
         },
         replay_memory_claim,
         requires=("MEMORY",),
+    ),
+    PAPER_SITE: Review(
+        "c99c22ed5bd4760e0bd03bff7c21bf76017d164f231bce3d57b4222c9ac16fb4",
+        SEALED_PAPER,
+        replay_paper_site,
+    ),
+    PAPER_CLOCK: Review(
+        "1e5aec6a3fe7d7ee65398f03445d908ad73bc3afe5122998d48c7709d717f76c",
+        SEALED_PAPER,
+        replay_paper_clock,
+        requires=(PAPER_SITE, "L-91b"),
     ),
     "WIDTH": Review(
         "1c9fff76c27abbe32366773f09132cc16ed12f816b872fbc4fa12139fb33e960",
@@ -1646,6 +1742,18 @@ REVIEWS = {
         partial(replay_comparison_claim, key="L-91i",
                 cases=("tests/test_duration.py", "tests/test_card_to_pair.py", "tests/test_mask_budget.py",)),
         requires=("DURATION", "L-91h",),
+    ),
+    "L-91j": Review(
+        "466a432fea6d268286a5fb39aeb95538f8e08ee83c98d46b475fd0f93f2d5aaa",
+        {
+            **LIFETIME_EVIDENCE,
+            "monograph/six_returns.tex": "cee74335477ef1018e2791f8fcbee7b6538961b509cd912f3e375498c155ea32",
+            "research/frame/ReturnTest.lean": "b2f280ad793b4b3562ed93a1b460c9544b1004707e5d7385fe4c4bd7d19088c8",
+            "tests/test_book_ledger.py": "491d1d6dc8f10901976ea32e8388111cd4caf35bc604fe46048d2e194b8bf79c",
+            "tests/test_six_returns.py": "0c771070c12e81bdfb2fa3735adb526c83aff878cbfa420cb09db986dd05cb4e",
+        },
+        replay_pure_returns,
+        requires=("L-91d",),
     ),
     SETTLES: Review(
         "2b6717457396dc3637adce202d08fdfbb45f7a8f472364236d3b7f6e0fcf98e7",
@@ -2309,6 +2417,7 @@ RESEARCH_DEPENDENCIES = {
     "SYNTHESIS": {"FRAME", "MIRROR", "PHASE-GENERAL"},
     "MEMORY": {"L-92c", "APPOINTMENT"},
     "L-91b": {"MEMORY"},
+    "L-91j": {"L-91d"},
     "WIDTH": {"REFILL", "SYNTHESIS"},
     "MASKS": {"WIDTH"},
     "CARD-PAIR": {"MASKS"},

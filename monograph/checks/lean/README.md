@@ -110,9 +110,62 @@ natural-log entropy by the natural logarithm of two to report bits.
 The same replay checks `Linked.one_pair_reserve`. It applies this theorem
 with `Site.all`, so the resulting bound needs no one-site premise.
 
+## Which claims in the short paper does that check?
+
+For [the single-site lemma](../../../research/papers/sealed_dephasing.tex)
+take the two labels in [Site.site](../../../research/frame/Site.lean) to
+be the two values of the chosen bit. Every other coordinate, including any
+finite reference, is part of the row and column indices. For a dial
+setting s between −1 and 1 inclusive take p = (1 − s)/2. This covers both
+signs and both endpoints. By `Site.endpoints` the channel output is the
+printed state at s. Washing again gives exactly the original wash by
+`pinch_after_phase`. Dividing both sides by ln 2 changes the units to bits.
+
+For the first theorem set k = 1 in
+[Linked.sealed_memory](../../../research/frame/Linked.lean). The initial
+state can be the output of the encoder with the safe untouched. The run
+has a control after each noise layer. Use the identity after the last
+layer and extend the control sequence by identities beyond the test
+time. The decoder remains arbitrary. Use the product inequality in the
+one-pair conclusion before dividing by anything. It covers T = 0 and
+a fair flip, where a vanishes. The test probability F is already an
+overlap squared. Taking its square root would change the entropy term.
+
+The `--site` replay checks both results. The proof in
+[both editions](../../dephasing_resolvent.tex) uses the same wash and
+counts the gain after each noise layer.
+[Boundary cases](../../../tests/test_sealed_paper.py) include an
+entangled input with a three-dimensional reference and a shared coin
+that defeats the ceiling when wire independence is dropped.
+
+## Can any new state get in?
+
+Run `python3 research/frame/check_chairs.py` from the repository root.
+In [Chairs](../../../research/frame/Chairs.lean) the amount sent to YES
+from each start is at least one for a YES start and at least zero
+otherwise. Both totals are the number of YES places. So every lower
+bound is met. The proof uses arbitrary real probabilities. The three
+older [table results](../../../minimal/NoisyChairs.v) use rationals.
+The separate strict entropy comparison in GibbsGap assumes positive
+weights. It plays no part in the no-entry proof.
+
+For row 91 take the linear equivalence to be the unitary. Its inverse
+is then its adjoint. The inverse image of YES equals YES by finite
+dimension and the trivial kernel. For a mixed state take the range
+of its density matrix. It lies in YES precisely when every column
+does. `Chairs.support` proves the equivalence before and after
+conjugation, even for a general linear operator in place of the
+density matrix. This uses the full field of complex numbers when
+specialized to quantum states. The older
+[orthogonal-complement check](../../../minimal/QuantumChairs.v)
+works over the algebraic numbers.
+
+These are the finite claims in the ledger. The separate propositions
+in the specification also cover infinite spaces and other channels.
+
 ## Cards and the pair
 
-Rows 91d through 91i use the research proofs under
+Rows 91d through 91j use the research proofs under
 [research/frame](../../../research/frame). From the repository root,
 with the same pinned toolchain and library, run
 
@@ -127,6 +180,11 @@ python3 research/frame/check_duration.py
 The first research command puts both sealed lifetime bounds in the
 original channel model. The next checks the shared schedule. The
 third checks the separate argument for commuting translates.
+
+For 91j use `python3 research/frame/check_two_budgets.py --returns`.
+It rebuilds the original lifetime proof and checks the score identity,
+the worst-input guarantee and both lifetime inequalities for a single
+fixed channel. No input description goes to the decoder.
 
 The [last replay](../../../research/frame/check_duration.py) starts
 empty and rebuilds the supply, width, million-day, card and duration

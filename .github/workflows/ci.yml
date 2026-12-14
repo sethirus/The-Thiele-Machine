@@ -373,8 +373,8 @@ jobs:
   five-register-replay:
     name: Five-register replay (Coq kernel)
     runs-on: ubuntu-24.04
-    # The kernel rebuilds 96,836,498 boards; about 40 minutes and 5.5 GB.
-    timeout-minutes: 120
+    # Rebuild all 96,836,498 boards. The test has 255 minutes, plus setup here.
+    timeout-minutes: 270
     steps:
       - uses: actions/checkout@v4
 

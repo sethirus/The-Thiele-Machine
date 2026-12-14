@@ -22,10 +22,10 @@ def test_inventory_covers_every_printed_row():
     }
     assert {key for key in items if key.startswith("L-")} == ledger
     assert {gate.LEVER_STATEMENT, "X:sealed_dephasing:theorem", "X:room_time_erasure:spec:prices"} <= items.keys()
-    assert {"L-T35", "L-91b", "L-117k", "RETURN-44", "RETURN-69", "TREE-WEAVE", "TREE-CARDS", "TREE-PHOTO", "TREE-NINE", "TREE-ROUTES", "TREE-TEN", "TREE-SPARE", "TREE-SEVEN", "TREE-MERGE", "TREE-RANKS", "TREE-BRANCHES", "TREE-FILL", "TREE-ELEVEN", "TREE-PRUNE", "TREE-PLAN", "TREE-OFFERS", "MIRROR", "PHASE-CUT", "PHASE-CODE", "L-91d", "REFILL", "L-91e", "WIDTH", "MASKS", "CARD-PAIR", "MEMORY", "APPOINTMENT", "L-91f", "L-91g", "L-91h", "L-91i", "DURATION", "PHASE-ORBITS", "PHASE-GENERAL", "SYNTHESIS", "BREAKTHROUGH", "ADVANCE"} <= items.keys()
+    assert {"L-T35", "L-91b", "L-117k", "RETURN-44", "RETURN-69", "TREE-WEAVE", "TREE-CARDS", "TREE-PHOTO", "TREE-NINE", "TREE-ROUTES", "TREE-TEN", "TREE-SPARE", "TREE-SEVEN", "TREE-MERGE", "TREE-RANKS", "TREE-BRANCHES", "TREE-FILL", "TREE-ELEVEN", "TREE-PRUNE", "TREE-PLAN", "TREE-OFFERS", "MIRROR", "PHASE-CUT", "PHASE-CODE", "L-91d", "REFILL", "L-91e", "WIDTH", "MASKS", "CARD-PAIR", "MEMORY", "APPOINTMENT", "L-91f", "L-91g", "L-91h", "L-91i", "L-91j", "DURATION", "PHASE-ORBITS", "PHASE-GENERAL", "SYNTHESIS", "BREAKTHROUGH", "ADVANCE"} <= items.keys()
 
 
-@pytest.mark.parametrize("key", ["L-T35", "TREE-CLEAN", "TREE-WEAVE", "TREE-CARDS", "TREE-PHOTO", "TREE-NINE", "TREE-ROUTES", "TREE-TEN", "TREE-SPARE", "TREE-SEVEN", "TREE-MERGE", "TREE-RANKS", "TREE-BRANCHES", "TREE-FILL", "TREE-ELEVEN", "TREE-PRUNE", "TREE-PLAN", "TREE-OFFERS", "MIRROR", "PHASE-CUT", "PHASE-CODE", "L-91d", "REFILL", "L-91e", "WIDTH", "MASKS", "CARD-PAIR", "MEMORY", "APPOINTMENT", "L-91f", "L-91g", "L-91h", "L-91i", "DURATION", "PHASE-ORBITS", "PHASE-GENERAL", "SYNTHESIS", "BREAKTHROUGH", "ADVANCE", "X:sealed_dephasing:theorem"])
+@pytest.mark.parametrize("key", ["L-T35", "TREE-CLEAN", "TREE-WEAVE", "TREE-CARDS", "TREE-PHOTO", "TREE-NINE", "TREE-ROUTES", "TREE-TEN", "TREE-SPARE", "TREE-SEVEN", "TREE-MERGE", "TREE-RANKS", "TREE-BRANCHES", "TREE-FILL", "TREE-ELEVEN", "TREE-PRUNE", "TREE-PLAN", "TREE-OFFERS", "MIRROR", "PHASE-CUT", "PHASE-CODE", "L-91d", "REFILL", "L-91e", "WIDTH", "MASKS", "CARD-PAIR", "MEMORY", "APPOINTMENT", "L-91f", "L-91g", "L-91h", "L-91i", "L-91j", "DURATION", "PHASE-ORBITS", "PHASE-GENERAL", "SYNTHESIS", "BREAKTHROUGH", "ADVANCE", "X:sealed_dephasing:theorem"])
 def test_deleting_a_requirement_invalidates_inventory(key):
     items = gate.inventory(gate.ROOT)
     del items[key]
@@ -821,3 +821,124 @@ def test_comparison_stops_if_compilation_fails(monkeypatch, key, script):
     assert commands[0] == ["lake", "build", "ThieleBook.LastLayer"]
     assert commands[1][1:] == [f"research/frame/check_{script}.py"]
     assert len(commands) == 2
+
+
+@pytest.mark.parametrize("stage", [1, 2, 3])
+def test_six_returns_requires_full_channel_and_the_same_decoder(monkeypatch, stage):
+    from research.frame.check_two_budgets import THEOREMS
+
+    row = gate.REVIEWS["L-91j"]
+    assert row.requires == ("L-91d",)
+    assert {f"research/frame/{mod}.lean" for mod in (*THEOREMS, "ReturnTest")} <= row.files.keys()
+    assert {"monograph/six_returns.tex", "tests/test_six_returns.py",
+            "research/frame/check_two_budgets.py"} <= row.files.keys()
+    calls = []
+
+    def run(command, **kwargs):
+        assert kwargs["check"] is True
+        calls.append(command)
+        if len(calls) == stage:
+            raise subprocess.CalledProcessError(1, command)
+
+    monkeypatch.setattr(subprocess, "run", run)
+    with pytest.raises(subprocess.CalledProcessError):
+        row.replay(gate.ROOT)
+    assert len(calls) == stage
+    assert calls[0] == ["lake", "build", "ThieleBook.LastLayer"]
+    if stage >= 2:
+        assert calls[1][1:] == ["research/frame/check_two_budgets.py", "--returns"]
+    if stage == 3:
+        assert {"tests/test_book_ledger.py", "tests/test_six_returns.py",
+                "--require-passes", "--strict-backends"} <= set(calls[2])
+
+
+@pytest.mark.parametrize("change", ["missing", "extra", "assumption"])
+def test_six_returns_rejects_changed_lean_reports(monkeypatch, change):
+    from research.frame import check_two_budgets as checker
+
+    modules = []
+
+    def run(command, **kwargs):
+        mod = command[-1].split("/")[-1].removesuffix(".lean")
+        modules.append(mod)
+        names = (("blocks", "send", "guarantee", "total", "average", "same", "mean", "lifetime")
+                 if mod == "ReturnTest" else checker.THEOREMS[mod])
+        rows = [f"'{mod}.{name}' depends on axioms: [propext, Classical.choice, Quot.sound]"
+                for name in names]
+        if mod == "ReturnTest":
+            if change == "missing":
+                rows.pop()
+            elif change == "extra":
+                rows.append(rows[-1])
+            else:
+                rows[-1] = rows[-1].replace("Quot.sound", "sorryAx")
+        return subprocess.CompletedProcess(command, 0, stdout="\n".join(rows))
+
+    monkeypatch.setattr(subprocess, "run", run)
+    monkeypatch.setattr("sys.argv", ["check_two_budgets.py", "--returns"])
+    with pytest.raises(RuntimeError, match="Unexpected proof report for ReturnTest"):
+        checker.main()
+    assert modules == [*checker.THEOREMS, "ReturnTest"]
+
+
+def test_paper_needs_the_matrix_lemma_and_the_joint_channel():
+    from research.frame.check_two_budgets import SITE
+
+    items = gate.inventory(gate.ROOT)
+    proof = gate.REVIEWS[gate.PAPER_CLOCK]
+    assert proof.requires == (gate.PAPER_SITE, "L-91b")
+    for key in (gate.PAPER_SITE, gate.PAPER_CLOCK):
+        assert {f"research/frame/{name}.lean" for name in SITE} | {
+            gate.BOOK, gate.SPEC, gate.MAP, "monograph/dephasing_resolvent.tex",
+            "research/papers/sealed_dephasing.tex", "tests/test_sealed_paper.py",
+            "research/frame/check_two_budgets.py", f"{gate.LEAN}/ThieleBook/SealedMemory.lean",
+        } <= gate.REVIEWS[key].files.keys()
+    for key in proof.requires:
+        with pytest.raises(ValueError, match="prerequisite"):
+            gate.validate(gate.ROOT, items, {k: v for k, v in gate.REVIEWS.items() if k != key})
+
+
+@pytest.mark.parametrize("key,stage", [(gate.PAPER_SITE, 1), (gate.PAPER_SITE, 2),
+                                       (gate.PAPER_SITE, 3), (gate.PAPER_CLOCK, 1)])
+def test_paper_stops_on_a_failed_stage(monkeypatch, key, stage):
+    calls = []
+
+    def run(command, **kwargs):
+        assert kwargs["check"] is True
+        calls.append(command)
+        if len(calls) == stage:
+            raise subprocess.CalledProcessError(1, command)
+
+    monkeypatch.setattr(subprocess, "run", run)
+    with pytest.raises(subprocess.CalledProcessError):
+        gate.REVIEWS[key].replay(gate.ROOT)
+    assert len(calls) == stage
+    if key == gate.PAPER_SITE and stage >= 2:
+        assert calls[1][1:] == ["research/frame/check_two_budgets.py", "--site"]
+    if key == gate.PAPER_CLOCK or stage == 3:
+        assert {"--strict-backends", "--require-passes"} <= set(calls[-1])
+        assert any(arg.startswith("tests/test_sealed_paper.py::") for arg in calls[-1])
+
+
+@pytest.mark.parametrize("key,case", [
+    ("L-90", "test_even_columns_and_a_single_leak"),
+    ("L-91", "test_full_range_and_coherent_inputs"),
+])
+def test_chairs_replay_covers_both_number_systems(monkeypatch, key, case):
+    review = gate.REVIEWS[key]
+    assert {"minimal/NoisyChairs.v", "minimal/QuantumChairs.v", "minimal/GibbsGap.v",
+            "research/frame/Chairs.lean", "research/frame/check_chairs.py",
+            "tests/test_chairs.py"} <= review.files.keys()
+    calls = []
+
+    def run(command, **kwargs):
+        assert kwargs["check"] is True
+        calls.append(command)
+        if len(calls) == 2:
+            raise subprocess.CalledProcessError(1, command)
+
+    monkeypatch.setattr(subprocess, "run", run)
+    with pytest.raises(subprocess.CalledProcessError):
+        review.replay(gate.ROOT)
+    assert calls[0][1:] == ["research/frame/check_chairs.py"]
+    assert "tests/test_chairs.py::" + case in calls[1]

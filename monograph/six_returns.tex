@@ -1,0 +1,93 @@
+\clearpage
+\subsection{What if I only send you one bit?}
+
+I have a complaint about my own experiment. I bought a box to keep
+one quantum bit. Along with the box I've apparently got to buy a
+safe and I've got to be able to make entangled pairs. Can I have
+a test I can do without the safe?
+
+Write down which bit you prepared. Send just the bit. When it
+comes back, ask whether it passes the test for the preparation
+you wrote down. The box never gets to see the note. Use the very
+same box every time, right down to the instructions for getting the
+bit back out. Give it the same number of ticks.
+
+Suppose I always send a zero or a one. A box that reads the bit
+on the way in and makes me a new one on the way out gets full
+marks. Give it equal parts zero and one with a plus sign between
+them. It hands me a zero or a one. Either passes the plus test
+only half the time. I should have asked a few more questions.
+
+\paragraph{Try these six.}
+Read each column as the two amplitudes for zero and one.
+Divide each of the last four columns by $\sqrt 2$ to get the
+length right. Here $i$ is the square root of $-1$ we use to turn a
+phase a quarter turn.
+\[
+\begin{array}{c|rr|rr|rr}
+ &0&1&+&-&+i&-i\\ \hline
+ 0&1&0&1&1&1&1\\
+ 1&0&1&1&-1&i&-i
+\end{array}
+\]
+Call the chance of passing on a given column its score. Take
+the average $a$ of the six scores, giving each the same weight.
+If $b$ is the chance that this box would pass our test on the
+pair, then
+\[
+                   3a=1+2b .
+\]
+That box that reads and replaces scores one twice and a half
+four times. Its average is two thirds. It gets just half on the pair.
+
+There's a second promise I'd like to make you. Pick \emph{any}
+pure preparation, even one I left off the list. Its chance of
+failure is at most $2(1-b)$. For example, if I can keep the
+pair with score $19/20$, every pure preparation gets at least
+nine out of ten. Averages by themselves don't usually let us
+write a guarantee for the customer who got the worst deal.
+
+\clearpage
+\paragraph{Where the two promises come from.}
+Call the whole trip $D$. That includes putting the bit away and
+taking it back out. Write $P=vv^*$ for the test on a unit column
+$v$. The star turns the column into a row and conjugates its
+entries. Let $B$ be the test on the pair $(00+11)/\sqrt 2$,
+and $J$ the table after the second half makes the trip.
+Keep the safe first in the order $00,01,10,11$.
+
+Look at $J$ as four little tables. In row $r$, column $s$ of
+this arrangement sits $D(E_{rs})/2$, where $E_{rs}$ has just a
+one in place $r,s$. That's what you get by multiplying the
+column for the pair by its starred row, then sending the second
+half through $D$. For any test $H$ on the returned bit this gives
+\[
+  2\operatorname{Tr}\big(J(P^{\mathsf T}\otimes H)\big)
+    =\sum_{r,s}P_{rs}\operatorname{Tr}\big(D(E_{rs})H\big)
+    =\operatorname{Tr}\big(D(P)H\big).
+\]
+The ordinary transpose $\mathsf T$ swaps row and column because
+the trace pairs opposite places. It leaves the $i$'s alone.
+
+Take $H=P$. Add $P^{\mathsf T}\otimes P$ over the six columns.
+The first two give ones at the two ends of the diagonal.
+For each of the other four take the column $(1,z,\bar z,1)/2$
+times its starred row. As $z$ runs through $1,-1,i,-i$, both
+$z$ and $z^2$ sum to zero. That leaves four ones on the diagonal
+and a one in each corner joining $00$ to $11$. Altogether we
+have $I+2B$. Twice its trace against $J$ gives $6a=2+4b$.
+
+For a miss take $H=I-P$. The test $Q=P^{\mathsf T}\otimes(I-P)$
+is a perpendicular projection. It kills the pair. In place $r,s$
+the resulting amplitude is $\sum_k P_{kr}(I-P)_{sk}/\sqrt 2$,
+zero since $(I-P)P=0$. So $B$ and $Q$ pick out perpendicular
+spaces. Their probabilities add to at most one. Twice the
+probability of $Q$ is our chance of a miss.
+
+Now seal the box as in row 91d. Fix a required score $f$ strictly
+between two thirds and one. A guarantee for every pure input gives
+$a\ge f$, so $b\ge(3f-1)/2>1/2$. That gives the upper clock.
+For the construction ask for $b\ge(1+f)/2<1$. That covers every
+input. Both clocks therefore have order $n/\ln n$ for either
+promise, the average of six or the worst pure input. We didn't
+spend a single extra wire inside the box.

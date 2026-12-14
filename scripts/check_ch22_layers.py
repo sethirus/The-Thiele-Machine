@@ -15,6 +15,8 @@ import tempfile
 
 ROOT = Path(__file__).resolve().parents[1]
 CHECKS = ROOT / "monograph" / "checks"
+# A shared four-core machine took 162 minutes for the second compilation alone.
+FIVE_REPLAY_SECONDS = 240 * 60
 
 
 def replay_five_in_kernel():
@@ -25,9 +27,8 @@ def replay_five_in_kernel():
         shutil.copyfile(CHECKS / "certificates" / "plain_five_replay.v", work / "plain_five_replay.v")
         subprocess.run(["coqc", "ch22_mixexact.v"], cwd=work, check=True, stdout=subprocess.DEVNULL)
         out = subprocess.run(["coqc", "plain_five_replay.v"], cwd=work, check=True,
-                             capture_output=True, text=True, timeout=105 * 60).stdout
-        closed = out.count("Closed under the global context")
-        if "Axioms:" in out or closed != 3:
+                             capture_output=True, text=True, timeout=FIVE_REPLAY_SECONDS).stdout
+        if out.splitlines() != ["Closed under the global context"] * 3:
             raise SystemExit(f"kernel replay left assumptions:\n{out}")
         print("The Coq kernel rebuilt and accepted every five-register layer through tick 104.")
 

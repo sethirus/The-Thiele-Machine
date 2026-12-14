@@ -15,7 +15,7 @@ from pathlib import Path
 
 import pytest
 
-from scripts.check_ch22_layers import verify
+from scripts.check_ch22_layers import FIVE_REPLAY_SECONDS, verify
 from scripts.check_closure import inventory
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -59,14 +59,14 @@ def test_every_row_is_shown_cited_or_chosen() -> None:
 @pytest.mark.coq
 @pytest.mark.parametrize("game", [
     "four",
-    pytest.param("five", marks=pytest.mark.per_test_timeout(110 * 60)),
+    pytest.param("five", marks=pytest.mark.per_test_timeout(FIVE_REPLAY_SECONDS + 15 * 60)),
     pytest.param("tree", marks=pytest.mark.per_test_timeout(15 * 60)),
 ])
 def test_distance_certificate_is_accepted(game: str) -> None:
     # Run in this process so a pytest timeout unwinds subprocess.run, reaps
     # the compiler and removes the temporary tree. Killing an intermediate
     # Python process used to leave a multi-GB compiler running for hours.
-    # The five-register CI job has 120 minutes including setup.
+    # Allow the first compilation and cleanup time outside the replay budget.
     if not shutil.which("coqc") or (game != "five" and not shutil.which("ocamlopt")):
         pytest.skip("requires Coq and the native OCaml compiler")
     verify(game)
@@ -78,3 +78,24 @@ def test_last_penny_stem_certificate(options):
     native = ["--coq"] if shutil.which("coqc") and shutil.which("ocamlopt") else []
     subprocess.run([sys.executable, str(ROOT / "scripts" / "check_ch22_stem.py"), *options, *native],
                    cwd=ROOT, check=True, timeout=225)
+
+
+@pytest.mark.parametrize("change", ["missing", "extra", "assumption", "other"])
+def test_five_rejects_incomplete_or_unexpected_reports(monkeypatch, change):
+    closed = "Closed under the global context\n"
+    invalid = {"missing": closed*2, "extra": closed*4,
+               "assumption": closed*2 + "Axioms:\n" + closed,
+               "other": closed*3 + "Unverified result\n"}
+    calls = []
+
+    def compile_source(command, **options):
+        assert options["check"] is True
+        calls.append(command[-1])
+        if command[-1] == "plain_five_replay.v":
+            assert options["timeout"] == FIVE_REPLAY_SECONDS
+        return subprocess.CompletedProcess(command, 0, stdout=invalid[change])
+
+    monkeypatch.setattr(subprocess, "run", compile_source)
+    with pytest.raises(SystemExit, match="kernel replay"):
+        verify("five")
+    assert calls == ["ch22_mixexact.v", "plain_five_replay.v"]

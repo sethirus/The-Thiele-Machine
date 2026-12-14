@@ -145,3 +145,46 @@ December 14. These three entries are leads from the reservoir paper.
 This comparison excludes one proposed identification of models.
 It leaves the strongest prior bound for the same experiment and the
 independent check of an advance open.
+
+## Do we have to keep a second bit safe to ask the question?
+
+Suppose the trip is fixed. Pick one of the six preparations on
+[the page](../../monograph/six_returns.tex) uniformly, without telling
+the memory which one. Send it alone. Let a be the probability that
+the returned bit passes the test for what we sent. Let b be the Bell
+score for the same trip. These scores use probabilities, or squared
+overlaps for pure states. A convention taking a square root needs a
+conversion before comparing thresholds.
+
+| Promise | Necessary or sufficient condition |
+| --- | --- |
+| Mean a at least f | Exactly b at least (3f − 1)/2 |
+| Every pure input scores at least f | Requires b at least (3f − 1)/2 |
+| Every pure input scores at least f | Guaranteed by b at least (1 + f)/2 |
+
+For example, a mean of 90% requires 85% on the pair. To guarantee
+90% even on the worst input, 95% on the pair suffices. Use two
+applications of the sealed theorem. The higher target supplies a
+construction and the lower target rules out longer lifetimes.
+Neither conversion spends an extra wire or a reset in the box.
+
+What could go wrong? If the tester names the input first, the box
+can throw it away and make a new one from the name. Six separate
+boxes could score 100% on their assigned inputs while each scores
+25% on the pair. The [direct checks](../../tests/test_six_returns.py)
+use this example, replacement after measurement, rotations and
+channels that lose information. The proof applies to one channel
+throughout. It compares ideal probabilities. A finite sample does
+not by itself determine any of them exactly.
+
+This is a use of the familiar relation between average gate
+fidelity and entanglement fidelity. The proof sums six projectors
+explicitly. A lead for the background is M. A. Nielsen,
+[A simple formula for the average gate fidelity of a quantum
+dynamical operation](https://arxiv.org/abs/quant-ph/0205035).
+The preprint request returned HTTP 403 on December 14. No priority
+claim is made for the identity. For the original storage question
+we still need to compare the allowed gates, timing of noise, error
+test, and uniformity of the code over inputs. Simulating an entire
+computation or certifying every intermediate output would add
+requirements to the final storage test.
