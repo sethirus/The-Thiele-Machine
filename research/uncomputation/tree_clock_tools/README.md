@@ -216,3 +216,32 @@ cards for both trips. Any shortcuts introduced by grouping cards can
 only make these prices lower. Separate numbered plays attain the
 lower bounds. The remaining height-six distance checks belong to
 T35-DIST.
+
+## Nine places at height six
+
+Two of the highs on a slip tell us enough for this case. On each side
+remember the peak since the last empty board and the peak since the
+last time fewer than two places were occupied. Absent entries read zero.
+With nine pennies, the first peak must be at most eight on one side.
+The second must be at most seven on one side. Those may be different
+sides. [Prices](checked/Prices.v) checks both possibilities against
+the four lower bounds in the [written proof](../../../monograph/tree_nine.tex).
+
+[Visit](checked/Visit.v) checks the 531 moves. After the left child is
+alone and the right child has been reached, all nine places are full.
+Lifting the penny on 6 frees the last place. This is the penny called
+2 when numbering just the right branch. To keep the top while clearing
+the rest would leave only eight places for both branches together.
+[NoReturn](checked/NoReturn.v) excludes that job at every length.
+
+From the repository root, rebuild the two tables and check the kernel.
+The 730,814 ordered lines give 16,187 cards and 71,035 slips. The large
+Coq compilation can take several minutes and several GiB of memory.
+
+```sh
+python3 research/uncomputation/tree_clock_tools/checked/check_six.py
+python3 -m pytest tests/test_nine_slots.py
+```
+
+[Six](checked/Six.v) joins the lower proof to the numbered moves.
+The ten-, eleven- and twelve-slot cases need their own certificates.

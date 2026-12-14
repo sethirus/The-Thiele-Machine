@@ -129,7 +129,7 @@ def inventory_digest(items: dict[str, Obligation]) -> str:
 
 
 # Review inventory additions explicitly. Never rebaseline to remove an obligation.
-INVENTORY_DIGEST = "3224959a0c5e564a7a35d80f57c5641a9ee40ace049f1686150763513d3b2b36"
+INVENTORY_DIGEST = "3b3f8c61a2cef535b78a7679a2311f33fedf52bbb748f62e9129453066d4986c"
 
 
 @dataclass(frozen=True)
@@ -669,10 +669,17 @@ def replay_photo(root: Path) -> str:
     return "TREE-PHOTO"
 
 
+def replay_nine(root: Path) -> str:
+    command = root / "research/uncomputation/tree_clock_tools/checked/check_six.py"
+    subprocess.run([sys.executable, str(command)], cwd=root, check=True)
+    room_cases(root, "tests/test_nine_slots.py")
+    return "TREE-NINE"
+
+
 WRITTEN = {
-    BOOK: "6a16ba3acbcc74a12db4941a326fb49b1a65ec6dcbe415ff55a63fd8557282fb",
-    SPEC: "37e244a7904753b8791d5bee95a3fa9e20f54e1f04be677fbd965117f2a66e71",
-    MAP: "6feed3cba12fabcdf8053f890539b61ea0f9d9dca50d0db9d6d2ad6b94e76564",
+    BOOK: "b07ed9da4693e3a3c47223bf27d633b63285b437c56f0688f1ea5773962c0e3e",
+    SPEC: "c679a79bfc5ad37268b12ce2b694c2a945f38eb6b2f78200d307b4e7c16aaeb1",
+    MAP: "c242e01f5ea3138554abb866f13f9363bacbd9a0dfb4cfe2797c548182f88ffb",
 }
 
 LEVER_EVIDENCE = {
@@ -1385,6 +1392,34 @@ REVIEWS = {
         },
         replay_photo,
         requires=("REPLAY", "TREE-WEAVE", "TREE-CARDS"),
+    ),
+    "TREE-NINE": Review(
+        "13c7a540acc88878d25a7d4b6be7ad9a02f160e26c6d74e4bce1421c947778ef",
+        {
+            **WRITTEN,
+            "monograph/tree_nine.tex": "3b0a7151aed36e67a930c9b5fefdde0bfed997b26f9b2d5c0bae4d7304a18888",
+            "monograph/checks/ch22_tree_floors.v": "3af80d969bce8196b09b198d7d099bb1a50fac41c78872e305adb590acd81c6b",
+            "tests/test_nine_slots.py": "1f7eadef0b86e6add7c1ac5f50815701bac9f89283554825dd2b885c629698f0",
+            "research/papers/room_time_erasure.tex": "1249ee8248e7f43f4ecf9d18a05653b398b9882b375238dc0f8ebfd5486e798b",
+            "research/uncomputation/tree_clock_tools/checked/NoReturn.v": "b1659a378c7752555e97e9157bdcaf35177994bed5f01df14376eff49f3f6142",
+            "research/uncomputation/tree_clock_tools/checked/Prices.v": "6a1cbcd4d2c4f92d48ef6bc4cabbeb22895d4e96e4b18b149bb7b4b38fc2715d",
+            "research/uncomputation/tree_clock_tools/checked/Six.v": "a5bf3bdac22b93101c9d179dff80adca2ff52a94457f2598d4a212e6509e0c97",
+            "research/uncomputation/tree_clock_tools/checked/Visit.v": "a9ecfe26bc66316ce37d6f65fc0ca77181e31cb2f746bc382a78e5b74641f8e0",
+            "research/uncomputation/tree_clock_tools/checked/Fast.v": "84c2e1117e19111e04a7892f53cae8e033712c0c55dda9947d5c159c206a2d48",
+            "research/uncomputation/tree_clock_tools/checked/Five.v": "401a8d4d0d910cd34ac93980b59101b72674347bccd927b84fb24a0dbff7e210",
+            "research/uncomputation/tree_clock_tools/checked/Fold.v": "aa67bb1c26ee22d9e76d8983118bd0c5dc05950879500c91123576be264cbaac",
+            "research/uncomputation/tree_clock_tools/checked/TreeView.v": "6c5e680d6776a137ea74c59969a451b4dc570964945634dfe5014cd13563d15f",
+            "research/uncomputation/tree_clock_tools/checked/Crossing.v": "a419bb4f3c381ba0585548893f90b47454117137fad9f2c6ca97db33c93988cf",
+            "research/uncomputation/tree_clock_tools/checked/Quick.v": "5754f8b2d2f7cc25ec5ea39deb96b2867be6fcf1941dd8397b6e494966317bd0",
+            "research/uncomputation/tree_clock_tools/checked/Join.v": "fa78fd524dd2f60f2400420d38538ae43b0733b467a323f50cafc5d8c9bc388b",
+            "research/uncomputation/tree_clock_tools/checked/make_bounds.py": "05e50ec61931cdaa54e07863dfbc8f391fbd445da1be3083e6aa95a90d9539f4",
+            "research/uncomputation/tree_clock_tools/checked/photographs.py": "88299a0e4a8b160d41590a5c8c7f5fd7693d63533f396f2b185d542288c34f8d",
+            "research/uncomputation/tree_clock_tools/checked/try_profiles.py": "ab1f675fc5219ee61a415fbf30bd6a74c0be2633a52679d5195845989d1a9890",
+            "research/uncomputation/tree_clock_tools/checked/nine_slots.py": "6dd175fcfaa02bc8a4cca02519d60beb87aadd3439693c13313132bbd8b10fee",
+            "research/uncomputation/tree_clock_tools/checked/check_six.py": "8fdb891e65401a42a27bde7c052cb8bfb6ecd94acfec833ebbeca9d408504bd9",
+        },
+        replay_nine,
+        requires=("REPLAY", "TREE-WEAVE", "TREE-CARDS", "TREE-PHOTO"),
     ),
 }
 

@@ -1,0 +1,26 @@
+\paragraph{All nine of them are down.}
+Let's put one more storey on our tree. Same nine pennies. With one penny on the left and eight on the right I've got the two answers I need. My next instruction is to put a penny on top.
+
+You'd think by now I'd count them before I started.
+
+One lift will do it. On the left use the 339 moves that leave the answer alone. On the right make the 190-move visit with eight. Here's which visit I mean. Number the right tree by itself from 0. Ask the numbered-place search for the board
+\[
+  0,1,2,5,6,13,14,29.
+\]
+It occurs at move 190. Lift 2. Its children 5 and 6 are both there. Spend that penny on the big top. The whole trip took $339+190+1+1=531$ moves.
+
+Could we have done better by going back and forth between the branches? Keep just the first two highs on each child's slip. Call them $a$ and $b$. Write zero for an absent entry. The first tells us the busiest we've been since we last had nothing down on that side. The second only goes back to the last time we had fewer than two.
+
+Here are the details for repeating the count. Use the nine-penny cards again, keeping six arrival columns through height four. On the height-five tree keep the three arrival times with nine, eight and seven pennies, along with the count and the answer about the penny on top. As before, give an unreachable position in a column a separate sign. The 730,814 ordered lines now give 16,187 cards. Keep every arrow. Make the slips on those cards as before. After updating, replace every entry past the second by the current count. That's a discount. Each replacement is at most the high it replaces. The update still preserves comparisons. Follow any walk from the start and the slip we give it can only be cheaper and easier to fit than the real thing.
+
+I get 71,035 slips. On every card with its own top covered, $a\ge8$. Among those, take the cards with at most seven pennies, since the other child and the big top need one apiece. Go through their slips, keeping the least time in each of these four piles. A slip can go in more than one pile.
+\[
+\begin{array}{c|rrrr}
+ &\text{all}&a\le8&b\le7&a\le8\text{ and }b\le7\\ \hline
+ \text{moves}&165&191&339&429
+\end{array}
+\]
+
+Try the two first entries against each other. If both were nine we'd need at least ten places. So one side has $a\le8$. Try the two second entries. If both were eight or more we'd need at least ten places again. So one side has $b\le7$. If those are different sides we owe at least $191+339$. If they're the same side we owe at least $429+165$. Either way, add the move onto the big top. Nobody gets there before 531.
+
+Now ask for the other eight pennies back. Read the return in reverse. We have eight places to spend on the two branches together. Each first high is at least eight. Take the earlier of those two highs. That side never empties again. When the other side gets to eight there's still at least one down on the first. We'd need nine places below the top. We can visit in 531 moves. We can't leave the answer alone in any number of moves.
