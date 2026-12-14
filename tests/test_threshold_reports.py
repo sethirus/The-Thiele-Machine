@@ -32,3 +32,35 @@ def test_dropping_the_terminal_condition_breaks_the_count(tmp_path):
     mutant = tmp_path / "merged.cpp"
     mutant.write_text(original.replace(guard, "").replace("heights = 9", "heights = 3"))
     assert table(mutant, tmp_path)[-1] == (3, 7, 8)
+
+
+def test_parent_placement_and_lifts():
+    from itertools import product
+
+    def reports(xs):
+        return {(i, u) for pos, count in enumerate(xs)
+                for i in range(min(xs[pos:]) + 1) for u in range(count + 1)}
+
+    for n in range(4):
+        for loads in product(range(4), repeat=n):
+            old = (0, *loads)
+            top = old[-1] + 1
+            earlier = reports(old)
+            for end in range(top + 1):
+                actual = reports(old + tuple(range(top, end - 1, -1)))
+                expected = {(i, u) for i, u in earlier if i <= end}
+                expected.update(product(range(end + 1), range(top + 1)))
+                assert actual == expected
+
+
+def test_both_endpoint_conditions_matter():
+    # Dipping below the last load breaks the old floor. An intervening
+    # load above the first one adds a new high.
+    def has(xs, floor, high):
+        return any(u >= high and min(xs[j:]) >= floor for j, u in enumerate(xs))
+
+    old = (0, 1, 2, 1)
+    assert has(old, 1, 2)
+    assert not has(old + (2, 1, 0, 1), 1, 2)
+    assert not has(old, 1, 3)
+    assert has(old + (2, 3, 2, 1), 1, 3)

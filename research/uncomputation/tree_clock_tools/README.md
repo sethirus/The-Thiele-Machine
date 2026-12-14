@@ -472,3 +472,51 @@ forward across the replacement of 3 and it fails. The
 the place-once finishes with the root kept on seven nodes. The formal
 proof still needs to be joined to the parent recursion and the retained
 count comparison in both printed editions.
+
+## What survives placing a parent?
+
+[Finish.v](checked/Finish.v) proves the following arithmetic under the
+stated handoff rules. Run `python3 checked/check_early.py` to check it
+and the separate early-lift proof. The link between the two is open.
+
+Say we had five pennies down between the two branches. We put a sixth
+on their parent and lift three, leaving three. Take an earlier promise
+that at some moment we reached eight and from then on never dipped below
+four. The eight happened. The promise about four is now false. A promise
+about three survives. And even if we had never reached six before, we
+can now promise six with a floor of three.
+
+In general append a stretch beginning at its highest load H and ending
+at its lowest load E. A report (i,u) says we reached at least u and
+from there onward kept at least i down. It holds on the longer list
+exactly when i is at most E and either u is at most H or the report
+already held on the old list. Every floor has to last through the end.
+If u exceeds H the witness has to be on the old list. Conversely, the
+first instant of the added stretch witnesses every allowed u up to H,
+and every old witness with floor at most E survives. This includes
+the case H = E with no lifts.
+
+Take the one schedule from the two-list theorem. The same schedule works
+for every such ending. If we replace both child lists by ones whose
+reports are subsets of the old reports, every compulsory report still
+comes from the old pair. Provided H and E do not increase, each report
+of the new schedule with its ending therefore holds on **every** old
+interleaving with its ending. This is `parent_mono`.
+
+For each child count how many pennies are down and how many will stay.
+The difference counts pending lifts. We have two cases.
+
+* If we keep the parent, it adds one to the sum of the two staying
+  counts. When all pending lifts are done that sum plus one is E.
+* If we still have to lift the parent, it adds one to the sum of the
+  two present counts, giving H. With no lifts yet, E equals H, and
+  the parent itself is among the pennies still due.
+
+In both cases H is the sum of the two present counts plus one. Reducing
+either child's two counts within its class cannot increase either new
+count or H. A kept parent has no pending lift left in its subtree.
+A parent due for a lift has at least one. These are `counts` and
+`replace_counts`. They do not say the required lifts are legal. To
+finish T35-ROOM we must still show that these cases represent the
+normalized tree plays in both directions, check the calculation of the
+thresholds and include the whole proof in both editions.
