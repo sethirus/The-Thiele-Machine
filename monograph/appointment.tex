@@ -1,0 +1,46 @@
+\clearpage
+\paragraph{Who picked the time?}
+``I only wiped one wire.'' Fair enough. Who told you when?
+
+Put two coins on the table. Call heads one and tails zero.
+I'm going to swap their places once. You get to turn the coin on
+the left to tails once, either just before the swap or just after.
+If it already shows tails, leave it alone. That still counts as
+your one wipe. I'd like two tails at the end.
+
+Try it with your eyes shut. I'll start you with two tails or
+one head, never two heads. Here are all your afternoons.
+Read each line from left to right.
+\begin{center}
+\begin{tabular}{c@{\qquad}c@{\qquad}c}
+Start & Wipe, then swap & Swap, then wipe \\
+\hline
+$00$ & $00\to00\to00$ & $00\to00\to00$ \\
+$10$ & $10\to00\to00$ & $10\to01\to01$ \\
+$01$ & $01\to01\to10$ & $01\to10\to00$
+\end{tabular}
+\end{center}
+Wipe early and $01$ beats you. Wipe late and $10$ beats you.
+Now let a friend peek at the first digit and call out ``now''
+before the swap if it's a one, after it otherwise. Try all three
+again. You get $00$ every time.
+
+Could a sealed box do that much with one spare zero? Give it any
+operation that preserves the uniform state, even a quantum one.
+Test the two live wires before handing them to a decoder.
+A decoder allowed to ignore the box and say ``two tails'' would
+have a rather good afternoon.
+
+Give the box all eight three-bit starts in turn, even the ones I
+didn't ask for. With equal chances they make the uniform state.
+Two of the eight possible finishes begin with $00$, namely
+$000$ and $001$. So the chance of reading $00$ on the live wires
+averages $1/4$. The eight chances add to two. My three starts
+with the spare at zero would already take three if they all
+worked. Even their average can't beat two thirds.
+
+In the supply count I can set the appointments as I please before
+we start. The box may still use its own bits to decide what to
+swap. My friend brought something else to the experiment.
+With my eyes shut I can tell you the first digit just from when
+I heard ``now''.

@@ -64,8 +64,13 @@ positive part of ln((1/2−δ)/(δ/2)) so the floor also holds for
 n > x. WidthLaw.together gives one odd width below
 x − ln(1/2−δ)/a + 2 that works for both, including a circuit
 using (T−1)(n−1) resets. The integer least widths therefore exist.
-The printed limit follows by division by x as T grows. Lean
-checks the two finite inequalities. The limit is taken on paper.
+[WidthLimit.attained](WidthLimit.lean) identifies the least
+feasible positive integer. WidthLimit.leading divides the two
+finite bounds by x. The possible relative shortfall is bounded
+by a constant divided by √(x/δ) plus a constant divided by x.
+The possible excess is bounded by a constant divided by x.
+Both tend to zero. The proof applies to each set of feasible
+widths without assuming that success is monotone in width.
 
 ## A decision that changes
 

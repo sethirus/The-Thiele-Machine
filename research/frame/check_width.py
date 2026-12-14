@@ -20,6 +20,7 @@ EXTRA = {
     "WidthClock": ("step", "ceiling", "clock"),
     "WidthBell": ("caps", "read", "ring", "ceiling"),
     "WidthLaw": ("either", "lower", "together"),
+    "WidthLimit": ("attained", "leading"),
 }
 
 
@@ -36,7 +37,7 @@ def main():
             if result.returncode or result.stdout.splitlines() != expected:
                 raise RuntimeError(f"Unexpected proof report for {name}:\n" + result.stdout)
             print(f"{name} checked {len(statements)} reports.", flush=True)
-    print("Checked both finite width bounds with the same coefficients.")
+    print("Checked both minimum-width limits and their common leading coefficient.")
 
 
 if __name__ == "__main__":

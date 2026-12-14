@@ -3359,19 +3359,20 @@ a\ \ge\ \frac{c_p\,(1-h(F))}{(1-2p)^2}\;T\;-\;(n+1-S_0).
 \]
 \end{corollary}
 \begin{proof}
-Let $A'$ be $A$ with $a$ further qubits, each starting in $|0\rangle$, so the entropy of the start is still
-$S_0$. A reset of a qubit is a swap with a further qubit that has not yet been used, after which the old one
-is not used again; a swap is unitary. A further qubit not yet used is in the state $|0\rangle\langle0|$,
-which $D_p$ fixes, and the channel at each tick acts on it as the identity, so that channel stays unital. A
-qubit that is no longer used is left out by the final channel from $A'$ to $B$, and the noise on it does not
-change the state of the rest. So the run is a run of Theorem~\ref{spec:dephasing} on the $n+a$ qubits of $A'$
-with the same $\omega$. At $p=1/2$ one layer gives a separable state, so $F>1/2$ requires $T=0$. For the remaining $p$, (b) gives $T\le(1-2p)^2\,(n+a+1-S_0)/(c_p(1-h(F)))$, which is the claim.
+Fix the service times before the run, as for the channels of Theorem~\ref{spec:dephasing}.
+The computer may control swaps internally. No outside reader signals when to wipe.
+Form $A'$ by appending $a$ zeros to $A$, keeping entropy $S_0$. A waiting zero survives
+$D_p$. To wipe, swap with a waiting zero and retire the old wire. Live work extends by
+the identity, so it stays unital. Tracing out retired wires commutes with live work and
+ignores their local noise, even for entangled inputs. Thus each step gives the same live
+state with $R$, hence the same $\omega$ after decoding. At $p=1/2$ one layer gives a separable state, so $F>1/2$ requires $T=0$. For the remaining $p$, (b) gives $T\le(1-2p)^2\,(n+a+1-S_0)/(c_p(1-h(F)))$, which is the claim.
 \end{proof}
 
 \input{dephasing_resolvent.tex}
 \input{phase_lifetime.tex}
 \input{phase_orbit.tex}
 \input{phase_refill.tex}
+\input{appointment.tex}
 \input{phase_width.tex}
 
 \begin{theorem}[How much room keeping takes]\label{spec:room} \kind{shown}

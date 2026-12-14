@@ -129,7 +129,7 @@ def inventory_digest(items: dict[str, Obligation]) -> str:
 
 
 # Review inventory additions explicitly. Never rebaseline to remove an obligation.
-INVENTORY_DIGEST = "3585ad2830857bbdcf9d12f4ae0b46c67eba33d2cb58abcec87e9dc51e2454cd"
+INVENTORY_DIGEST = "c5c0034b0b1471702f87847cb94d2e8a920db485b1f6e91f701f079ce2c630c0"
 
 
 @dataclass(frozen=True)
@@ -792,6 +792,20 @@ def replay_phase_general(root: Path) -> str:
     return "PHASE-GENERAL"
 
 
+def replay_appointment(root: Path) -> str:
+    """Include the unital quantum ceiling, beyond the two classical schedules."""
+    subprocess.run(["lake", "build", "ThieleBook.SealedMemory"], cwd=root / LEAN, check=True)
+    source = root / "research/frame/Appointment.lean"
+    result = subprocess.run(["lake", "env", "lean", "--root", str(source.parent), str(source)],
+                            cwd=root / LEAN, stdout=subprocess.PIPE, text=True, check=True)
+    expected = [f"'Appointment.{name}' depends on axioms: [propext, Classical.choice, Quot.sound]"
+                for name in ("outside", "fixed", "total", "limit")]
+    if result.stdout.splitlines() != expected:
+        raise ValueError("Unexpected appointment proof reports:\n" + result.stdout)
+    room_cases(root, "tests/test_appointment.py")
+    return "APPOINTMENT"
+
+
 def replay_refill(root: Path) -> str:
     """Check both bounds on the same controller and reset model."""
     subprocess.run(["lake", "build", "ThieleBook.LastLayer"], cwd=root / LEAN, check=True)
@@ -799,6 +813,15 @@ def replay_refill(root: Path) -> str:
                    cwd=root, check=True)
     room_cases(root, "tests/test_phase_refill.py", "tests/test_phase_lifetime.py")
     return "REFILL"
+
+
+def replay_width(root: Path) -> str:
+    """Require both applications of the common finite bound and both limits."""
+    subprocess.run(["lake", "build", "ThieleBook.LastLayer"], cwd=root / LEAN, check=True)
+    subprocess.run([sys.executable, "research/frame/check_width.py"], cwd=root, check=True)
+    room_cases(root, "tests/test_phase_width.py", "tests/test_phase_refill.py",
+               "tests/test_alarm_schedule.py")
+    return "WIDTH"
 
 
 def replay_mirror(root: Path) -> str:
@@ -821,8 +844,8 @@ def replay_synthesis(root: Path) -> str:
 
 
 WRITTEN = {
-    BOOK: "f58fdaddb43ac46d20ec504dc1997622f695842d9dedb660676713fd3c780766",
-    SPEC: "d271c7a6d1fb1dffee990369f6a7fc62571ab717e17b16652bb5b82c967f72a1",
+    BOOK: "e945c98eb884d14f0e7a6bbcdc9bc6eb47cc9f8acb3ace8d014c906e39f831c0",
+    SPEC: "7b21b23b6112d6dfb6e62231f521f6432c5435f17db3b8acaf541c02d73c13bb",
     MAP: "ba54705712c50520554c2b405118fa7a3390654fda08be7529a2d4747ee7afd0",
 }
 
@@ -1250,6 +1273,18 @@ REVIEWS = {
         replay_phase_general,
         requires=("PHASE-CUT", "PHASE-CODE"),
     ),
+    "APPOINTMENT": Review(
+        "18c2f486f0b979921064388267907edc4d6924a2bbb67f8b4dec34f59d9a66de",
+        {
+            **WRITTEN,
+            **{name: pin for name, pin in ROOM_EVIDENCE.items() if name.startswith(LEAN + "/")},
+            "tests/conftest.py": ROOM_EVIDENCE["tests/conftest.py"],
+            "monograph/appointment.tex": "3f0a714cd9477dc9f06601f73ac56443427ed582c57df0eddfba2ff9d0f816d4",
+            "research/frame/Appointment.lean": "2ae14a21a583610bdb6aa5a705ef1d3d51c1dcfc03d70636a683af77f18aaf4e",
+            "tests/test_appointment.py": "08ff00b2ae2f1563fedfb6c790f29fad3445738b6c3fd315917c37589f036dca",
+        },
+        replay_appointment,
+    ),
     "REFILL": Review(
         "f9d9ea08e49119343bb7db6a1c2235bf78f9464876597bfbb44b5c7916f0dbb2",
         REFILL_EVIDENCE,
@@ -1361,6 +1396,27 @@ REVIEWS = {
         },
         replay_synthesis,
         requires=("FRAME", "MIRROR", "PHASE-GENERAL"),
+    ),
+    "WIDTH": Review(
+        "1c9fff76c27abbe32366773f09132cc16ed12f816b872fbc4fa12139fb33e960",
+        {
+            **REFILL_EVIDENCE,
+            **MIRROR_EVIDENCE,
+            "research/frame/Alarm.lean": "82ebeebc03f6e3f19ecaf717ae64fd0aba80eabecf09aa08b8586f823faa988a",
+            "research/frame/FairWidth.lean": "c0dfa4586f859dd8c093c315d0fc43ef14c3d602e53a3c4d3d479a88bb33b400",
+            "research/frame/WidthTest.lean": "8454bf90b2365700259fa26efed4ed2496993de140ec2581f29709807b7e9b83",
+            "research/frame/WidthClock.lean": "71b7a8b5a7895a5e7ded29fc905ed22f12bfce5156c11bf18aa3f949ad803ba1",
+            "research/frame/WidthBell.lean": "ea047d24fd6d42e22f018994826ef0b307a872de3367f2eed041087b17c558dd",
+            "research/frame/WidthLaw.lean": "74a3dc263c6297da398cc86cbbcf8fc75edf5f11a10556de2a7c02ee6e927245",
+            "research/frame/WidthLimit.lean": "7b77059fc47473f6094f1e67faa2eff2d2cea720aa6f59330c96dbbeace09cd6",
+            "monograph/phase_width.tex": "19283ef35ba50deac21650b5651d9392e1dcfa8c38460276f5eccf0408c70b8a",
+            "research/frame/width.md": "2f842fbbdc79be798f664041ed901320568fe9932e923f500920e59a42fe4a96",
+            "research/frame/check_width.py": "c711835a7c083393d096f47b3feb964b04e46537077d993c62d09e87fc6cf37a",
+            "tests/test_phase_width.py": "41d4b2c82c0cc45dc56d8e0edda2f36e3907d406479fa9a70a8015b6718ebcc4",
+            "tests/test_alarm_schedule.py": "b9fb82342da0d0f02962490540d69b483d1302a544b4a38fd069f4765f2c28d3",
+        },
+        replay_width,
+        requires=("REFILL", "SYNTHESIS"),
     ),
     SETTLES: Review(
         "2b6717457396dc3637adce202d08fdfbb45f7a8f472364236d3b7f6e0fcf98e7",
@@ -2006,6 +2062,8 @@ REVIEWS = {
 # These obligations require distinct evidence in addition to the common reserve.
 RESEARCH_DEPENDENCIES = {
     "SYNTHESIS": {"FRAME", "MIRROR", "PHASE-GENERAL"},
+    "WIDTH": {"REFILL", "SYNTHESIS"},
+    "MASKS": {"WIDTH"},
     "ADVANCE": {"SYNTHESIS"},
     "BREAKTHROUGH": {"SYNTHESIS", "ADVANCE"},
 }

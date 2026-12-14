@@ -22,10 +22,10 @@ def test_inventory_covers_every_printed_row():
     }
     assert {key for key in items if key.startswith("L-")} == ledger
     assert {gate.LEVER_STATEMENT, "X:sealed_dephasing:theorem", "X:room_time_erasure:spec:prices"} <= items.keys()
-    assert {"L-T35", "L-91b", "L-117k", "RETURN-44", "RETURN-69", "TREE-WEAVE", "TREE-CARDS", "TREE-PHOTO", "TREE-NINE", "TREE-ROUTES", "TREE-TEN", "TREE-SPARE", "TREE-SEVEN", "TREE-MERGE", "TREE-RANKS", "TREE-BRANCHES", "TREE-FILL", "TREE-ELEVEN", "TREE-PRUNE", "TREE-PLAN", "MIRROR", "PHASE-CUT", "PHASE-CODE", "L-91d", "REFILL", "L-91e", "WIDTH", "L-91f", "PHASE-ORBITS", "PHASE-GENERAL", "SYNTHESIS", "BREAKTHROUGH", "ADVANCE"} <= items.keys()
+    assert {"L-T35", "L-91b", "L-117k", "RETURN-44", "RETURN-69", "TREE-WEAVE", "TREE-CARDS", "TREE-PHOTO", "TREE-NINE", "TREE-ROUTES", "TREE-TEN", "TREE-SPARE", "TREE-SEVEN", "TREE-MERGE", "TREE-RANKS", "TREE-BRANCHES", "TREE-FILL", "TREE-ELEVEN", "TREE-PRUNE", "TREE-PLAN", "MIRROR", "PHASE-CUT", "PHASE-CODE", "L-91d", "REFILL", "L-91e", "WIDTH", "MASKS", "APPOINTMENT", "L-91f", "PHASE-ORBITS", "PHASE-GENERAL", "SYNTHESIS", "BREAKTHROUGH", "ADVANCE"} <= items.keys()
 
 
-@pytest.mark.parametrize("key", ["L-T35", "TREE-CLEAN", "TREE-WEAVE", "TREE-CARDS", "TREE-PHOTO", "TREE-NINE", "TREE-ROUTES", "TREE-TEN", "TREE-SPARE", "TREE-SEVEN", "TREE-MERGE", "TREE-RANKS", "TREE-BRANCHES", "TREE-FILL", "TREE-ELEVEN", "TREE-PRUNE", "TREE-PLAN", "MIRROR", "PHASE-CUT", "PHASE-CODE", "L-91d", "REFILL", "L-91e", "WIDTH", "L-91f", "PHASE-ORBITS", "PHASE-GENERAL", "SYNTHESIS", "BREAKTHROUGH", "ADVANCE", "X:sealed_dephasing:theorem"])
+@pytest.mark.parametrize("key", ["L-T35", "TREE-CLEAN", "TREE-WEAVE", "TREE-CARDS", "TREE-PHOTO", "TREE-NINE", "TREE-ROUTES", "TREE-TEN", "TREE-SPARE", "TREE-SEVEN", "TREE-MERGE", "TREE-RANKS", "TREE-BRANCHES", "TREE-FILL", "TREE-ELEVEN", "TREE-PRUNE", "TREE-PLAN", "MIRROR", "PHASE-CUT", "PHASE-CODE", "L-91d", "REFILL", "L-91e", "WIDTH", "MASKS", "APPOINTMENT", "L-91f", "PHASE-ORBITS", "PHASE-GENERAL", "SYNTHESIS", "BREAKTHROUGH", "ADVANCE", "X:sealed_dephasing:theorem"])
 def test_deleting_a_requirement_invalidates_inventory(key):
     items = gate.inventory(gate.ROOT)
     del items[key]
@@ -289,6 +289,8 @@ def test_deadline_proof_requires_all_three_plays_and_prices():
 
 @pytest.mark.parametrize("key,required", [
     ("SYNTHESIS", {"FRAME", "MIRROR", "PHASE-GENERAL"}),
+    ("WIDTH", {"REFILL", "SYNTHESIS"}),
+    ("MASKS", {"WIDTH"}),
     ("ADVANCE", {"SYNTHESIS"}),
     ("BREAKTHROUGH", {"SYNTHESIS", "ADVANCE"}),
 ])
@@ -584,4 +586,81 @@ def test_refill_replay_requires_combined_proof(monkeypatch, stage):
         assert calls[1][1:] == ["research/frame/check_refill.py", "--both"]
     if stage == 3:
         assert {"--require-passes", "--strict-backends", "tests/test_phase_lifetime.py",
+                "tests/test_phase_refill.py"} <= set(calls[2])
+
+
+def test_timing_scope_keeps_the_live_reading_and_the_quantum_limit():
+    key = "APPOINTMENT"
+    items = gate.inventory(gate.ROOT)
+    review = gate.REVIEWS[key]
+    assert "before decoding" in items[key].scope
+    assert {gate.BOOK, gate.SPEC, gate.MAP, "monograph/appointment.tex",
+            "research/frame/Appointment.lean", "tests/test_appointment.py"} <= review.files.keys()
+    for name in ("monograph/appointment.tex", "research/frame/Appointment.lean"):
+        changed = {**review.files, name: gate.digest("only deterministic schedules")}
+        with pytest.raises(ValueError, match="evidence changed"):
+            gate.validate(gate.ROOT, items, {key: replace(review, files=changed)})
+
+
+@pytest.mark.parametrize("change", ["missing", "assumed", "extra"])
+def test_timing_replay_rejects_damaged_reports(monkeypatch, change):
+    reports = [f"'Appointment.{name}' depends on axioms: [propext, Classical.choice, Quot.sound]"
+               for name in ("outside", "fixed", "total", "limit")]
+    if change == "missing":
+        reports.pop()
+    elif change == "assumed":
+        reports[-1] = reports[-1].replace("Classical.choice", "sorryAx")
+    else:
+        reports.append("unexpected output")
+
+    def run(command, **kwargs):
+        assert kwargs["check"]
+        assert command[0] == "lake"
+        if command[1] == "build":
+            assert command[2] == "ThieleBook.SealedMemory"
+            return subprocess.CompletedProcess(command, 0)
+        assert command[1:3] == ["env", "lean"]
+        return subprocess.CompletedProcess(command, 0, "\n".join(reports))
+
+    monkeypatch.setattr(subprocess, "run", run)
+    with pytest.raises(ValueError, match="appointment proof reports"):
+        gate.REVIEWS["APPOINTMENT"].replay(gate.ROOT)
+
+
+def test_width_requires_both_models_and_an_actual_limit():
+    from research.frame.check_width import CHECKS, VOTES, PROTOCOL, EXTRA
+
+    review = gate.REVIEWS["WIDTH"]
+    assert review.requires == ("REFILL", "SYNTHESIS")
+    sources = {f"research/frame/{name}.lean" for name in CHECKS | VOTES | PROTOCOL | EXTRA}
+    assert sources | {gate.BOOK, gate.SPEC, gate.MAP, "monograph/phase_width.tex",
+                      "research/frame/check_width.py", "research/frame/width.md",
+                      "tests/test_phase_width.py"} <= review.files.keys()
+    items = gate.inventory(gate.ROOT)
+    for module in ("FairWidth", "WidthTest", "WidthClock", "WidthBell", "WidthLaw", "WidthLimit"):
+        changed = dict(review.files)
+        changed[f"research/frame/{module}.lean"] = gate.digest("finite examples alone")
+        with pytest.raises(ValueError, match="evidence changed"):
+            gate.validate(gate.ROOT, items, {**gate.REVIEWS, "WIDTH": replace(review, files=changed)})
+
+
+@pytest.mark.parametrize("stage", [1, 2, 3])
+def test_width_replay_requires_limits_and_numerical_checks(monkeypatch, stage):
+    calls = []
+
+    def run(command, **kwargs):
+        assert kwargs["check"] is True
+        calls.append(command)
+        if len(calls) == stage:
+            raise subprocess.CalledProcessError(1, command)
+
+    monkeypatch.setattr(subprocess, "run", run)
+    with pytest.raises(subprocess.CalledProcessError):
+        gate.REVIEWS["WIDTH"].replay(gate.ROOT)
+    assert len(calls) == stage
+    assert calls[0] == ["lake", "build", "ThieleBook.LastLayer"]
+    if stage >= 2:
+        assert calls[1][1:] == ["research/frame/check_width.py"]
+    if stage == 3:
+        assert {"--require-passes", "--strict-backends", "tests/test_alarm_schedule.py", "tests/test_phase_width.py",
                 "tests/test_phase_refill.py"} <= set(calls[2])
