@@ -900,6 +900,13 @@ def replay_support(root: Path) -> str:
     return "L-91"
 
 
+def replay_entries(root: Path) -> str:
+    subprocess.run([sys.executable, "research/frame/check_entries.py"], cwd=root, check=True)
+    room_cases(root, "tests/test_entries.py", "tests/test_book_ledger.py",
+               "tests/test_book_checks.py::test_python_check_finds_no_failure[ch21_dephasing.py]")
+    return "L-91c"
+
+
 def replay_pure_returns(root: Path) -> str:
     subprocess.run(["lake", "build", "ThieleBook.LastLayer"], cwd=root / LEAN, check=True)
     subprocess.run([sys.executable, "research/frame/check_two_budgets.py", "--returns"],
@@ -929,8 +936,8 @@ def replay_synthesis(root: Path) -> str:
 
 WRITTEN = {
     BOOK: "bd94931dcafd9becbb9d87de648bf9f8e859c7403977152d036a71e97def1fc9",
-    SPEC: "a266ba76afdd3b1fe550c225969c71aad5de15312c09d14d7e297de0e042569c",
-    MAP: "063e0383936e7cc58a823749b4397284b30dbc29cea83aefca6f7a265de0f374",
+    SPEC: "1ae901f5be716a1093baf79a46cb4cfba78125ab0945f22f04f97afa14c9c231",
+    MAP: "670f751ffd65edcdcd186ce0133441d42182993ca7dfe3f15a9d8d7e669bf090",
 }
 
 TREE_BRANCHES = {
@@ -1215,7 +1222,7 @@ SEALED_PAPER = {
     **SITE_EVIDENCE,
     "research/frame/Linked.lean": "9b40549c0c4fe752d6deab341e6bfaac6b6e6d64ff6b49d2b1961a989ef87f30",
     "research/frame/check_two_budgets.py": "2e9511b18426cc23c257dcd50b9fc8cba2262734d39531798395b3426c98707e",
-    "monograph/checks/lean/README.md": "b9858cdda57891cc5cfc357ab421179b03405a6fbe9cea5ae3722ce5ac39a3ea",
+    "monograph/checks/lean/README.md": "a7c12189464a0d192c70e6dc3ee29a520f96fe54edffa94256f17b96a0dd5a9b",
     "tests/test_sealed_paper.py": "8d5b203d16af400092c79a181d48ef288bae8c127782455cc7a6c57ac6e58ea3",
     "tests/test_phase_lifetime.py": "f9a2dded57d5cbb93c73df304126794f1f5e8dc3a82b4b5cb33c8b4b61e0146e",
 }
@@ -1236,7 +1243,7 @@ CHAIR_EVIDENCE = {
     "minimal/GibbsGap.v": "428655fc5b30824ed6f824d40d38bfe8f9b403a16032fb931d3d53bee7def1ab",
     "monograph/figs/ch21-table.tex": "3d1be6223f39f77dd8ac65184b0e099a07d7255671b5c5429b51f0f99e24b6a5",
     "monograph/figs/ch21-sheet.tex": "156ce1ac62639722ab80754bb46bb114d1bea25629ac123cb2147f6a879eaf3d",
-    "monograph/checks/lean/README.md": "b9858cdda57891cc5cfc357ab421179b03405a6fbe9cea5ae3722ce5ac39a3ea",
+    "monograph/checks/lean/README.md": "a7c12189464a0d192c70e6dc3ee29a520f96fe54edffa94256f17b96a0dd5a9b",
 }
 
 
@@ -1592,7 +1599,7 @@ REVIEWS = {
             "research/frame/Sheets.lean": "1f617d9ea5f18bb3cfa1684d316269284a4b9e328631f9b3f02e7d4cf6dd3e4a",
             "research/frame/enlargement.md": "758549e7cf1b0e2e9a154beafa6b65f735fad833e07b993f729d101603e514e3",
             "research/frame/check_enlargement.py": "04debf9293d6377960fef20b0071966699a15bde2dcc42991c8219879077bac6",
-            "monograph/checks/lean/README.md": "b9858cdda57891cc5cfc357ab421179b03405a6fbe9cea5ae3722ce5ac39a3ea",
+            "monograph/checks/lean/README.md": "a7c12189464a0d192c70e6dc3ee29a520f96fe54edffa94256f17b96a0dd5a9b",
             "tests/test_enlargement.py": "bb39ff663ee8b6b915e91a9030e90acbea9a92deef38fe248e35eadc05337144",
             "tests/test_appointment.py": "08ff00b2ae2f1563fedfb6c790f29fad3445738b6c3fd315917c37589f036dca",
             "tests/test_room_budget.py": "f6f7ce4ec8f60717667d849ec7bf71e803bbb7268e886fc3fd2f491a4a6d1f81",
@@ -1636,6 +1643,24 @@ REVIEWS = {
         },
         replay_memory_claim,
         requires=("MEMORY",),
+    ),
+    "L-91c": Review(
+        "8239e939f4a631e50f0978a0a603ba87e2b331c12b0bc32b2839fee623ddb36e",
+        {
+            **WRITTEN,
+            **{name: pin for name, pin in ROOM_EVIDENCE.items() if name.startswith(LEAN + "/")},
+            "monograph/checks/lean/README.md": "a7c12189464a0d192c70e6dc3ee29a520f96fe54edffa94256f17b96a0dd5a9b",
+            "monograph/checks/ch21_dephasing_share.v": "e3bb1fd8c3f54088455aecc7fbddbb1a1d63a8066ee402fdff34df15519bd383",
+            "monograph/checks/ch21_dephasing.py": "417a9050c52a648b9b50cb00f2a383e696e54ac132d9bfb27197d6ce073bf477",
+            "research/frame/Entries.lean": "eeb6ff23e26b13b22ba812ce10f5b089ee00b4bad6db884323b2a457b5d02267",
+            "research/frame/check_entries.py": "341d9136f21abd65b6e3ede6d1fdc4be9bf9224b086008e96e63d91a3894ce5e",
+            "research/frame/check_memory.py": "62ada1af5ec9988cdeb158afd5b59ea7c99a4c540de02cfc8f27336e64989af5",
+            "tests/test_entries.py": "30e5be86f0c61cf73de089e47c71fd3ac0e89d40418bf0d4da42756728987568",
+            "tests/test_book_ledger.py": "491d1d6dc8f10901976ea32e8388111cd4caf35bc604fe46048d2e194b8bf79c",
+            "tests/test_book_checks.py": "784a34ba66fd62ac7e4a32a686b021f84090426be7bb34c3c6be6c3f627410e2",
+            "tests/conftest.py": "f6ee292b3b13e5e3edc328a163430e0fc7d6e06bde711b256fb247ae80a55522",
+        },
+        replay_entries,
     ),
     PAPER_SITE: Review(
         "c99c22ed5bd4760e0bd03bff7c21bf76017d164f231bce3d57b4222c9ac16fb4",

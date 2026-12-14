@@ -163,6 +163,19 @@ works over the algebraic numbers.
 These are the finite claims in the ledger. The separate propositions
 in the specification also cover infinite spaces and other channels.
 
+## Which entries fade?
+
+For 91c run `python3 research/frame/check_entries.py` at the root.
+[Entries](../../../research/frame/Entries.lean) starts with the channel
+in SealedMemory. The row and column each carry a safe label and a
+memory string. Only a difference in the strings counts. The sum
+of squared sizes in a block with strings x and y gives its weight.
+Use these weights, each paired with the number of differing bits,
+in the [independent Coq calculation](../ch21_dephasing_share.v).
+The five Lean results also prove the bound directly, including a
+fair coin and zero starting weight. This sum measures squared sizes.
+The entropy argument in 91b requires a separate proof.
+
 ## Cards and the pair
 
 Rows 91d through 91j use the research proofs under

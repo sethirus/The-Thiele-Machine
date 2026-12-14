@@ -3383,6 +3383,29 @@ state with $R$, hence the same $\omega$ after decoding. At $p=1/2$ one layer giv
 \input{days.tex}
 \input{six_returns.tex}
 
+\paragraph{Which entries lose weight in a noisy tick?}
+Take the row labelled $(r,x)$ and the column labelled $(u,y)$.
+Here $r,u$ refer to the safe and $x,y$ to the two strings of $n$
+memory bits. The same independent noise as in Theorem~\ref{spec:dephasing} acts on the memory. If the strings are 00 and 01, only the last coin
+can change the sign of this entry. For 00 and 11 both coins can.
+Why? A phase flip on site $i$ multiplies the row by $(-1)^{x_i}$
+and the column by $(-1)^{y_i}$. Equal signs cancel. Where the
+bits differ, averaging over the flip multiplies the entry by
+$(1-p)-p=1-2p$. Each site acts on the result of the previous one
+because the coins are independent. Write $d$ for the number of
+sites with different bits. Thus an entry $z$ comes out as
+$(1-2p)^d z$ and its squared magnitude becomes $(1-2p)^{2d}|z|^2$.
+
+Call the sum of the squared magnitudes over $x\ne y$ the weight
+of the ties. A difference on the safe alone doesn't count. For
+$d\ge1$ the multiplier is at most $(1-2p)^2$, since each further
+factor is between zero and one. This is exact for $d=1$.
+A fair coin kills every tie. So the weight lost is at
+least $[1-(1-2p)^2]=4p(1-p)$ times the starting weight. Divide
+only if that weight was positive. This counts squares of entries.
+The entropy calculation still needs a proof.
+
+
 \begin{theorem}[How much room keeping takes]\label{spec:room} \kind{shown}
 Let $F:S\to S$ and let $Z\subseteq S$ be the states holding the fixed value, with $F(x)\in Z$ for every $x$.
 Let $s_1,\dots,s_N$ be distinct starts, $L$ of them in $Z$, with $F(s)=s$ for each start $s\in Z$. Let

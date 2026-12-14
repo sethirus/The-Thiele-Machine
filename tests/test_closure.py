@@ -942,3 +942,26 @@ def test_chairs_replay_covers_both_number_systems(monkeypatch, key, case):
         review.replay(gate.ROOT)
     assert calls[0][1:] == ["research/frame/check_chairs.py"]
     assert "tests/test_chairs.py::" + case in calls[1]
+
+
+@pytest.mark.parametrize("stage", [1, 2])
+def test_entry_review_requires_both_channel_and_checks(monkeypatch, stage):
+    row = gate.REVIEWS["L-91c"]
+    assert {"research/frame/Entries.lean", "research/frame/check_entries.py",
+            "research/frame/check_memory.py", "monograph/checks/ch21_dephasing_share.v",
+            "tests/test_entries.py"} <= row.files.keys()
+    calls = []
+
+    def run(command, **kwargs):
+        assert kwargs["check"] is True
+        calls.append(command)
+        if len(calls) == stage:
+            raise subprocess.CalledProcessError(1, command)
+
+    monkeypatch.setattr(subprocess, "run", run)
+    with pytest.raises(subprocess.CalledProcessError):
+        row.replay(gate.ROOT)
+    assert calls[0][-1] == "research/frame/check_entries.py"
+    if stage == 2:
+        assert {"--strict-backends", "--require-passes", "tests/test_entries.py",
+                "tests/test_book_ledger.py"} <= set(calls[-1])
