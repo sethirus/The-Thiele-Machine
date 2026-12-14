@@ -129,7 +129,7 @@ def inventory_digest(items: dict[str, Obligation]) -> str:
 
 
 # Review inventory additions explicitly. Never rebaseline to remove an obligation.
-INVENTORY_DIGEST = "216cb71519c0bd874263594506f61836f12c6180fd3eb60db75460358efc85d6"
+INVENTORY_DIGEST = "8198593e7cca1ed7043ece2b7065daa67b37589dd56d93cc1c367873da7002c5"
 
 
 @dataclass(frozen=True)
@@ -1032,9 +1032,9 @@ def replay_voting(root: Path) -> str:
 
 
 WRITTEN = {
-    BOOK: "1091013578d9cc9c7c7b28f7fd0678bbebaece7883c04a281ef21723af20af6d",
+    BOOK: "843d5bdba373ab1288a830e608f2bf90fe6b30b968e7176ee7d0983bb2b15c15",
     SPEC: "8b341f7a0b276071606e87d041f8d9aa204870f89dad20f241db011b5c5967b1",
-    MAP: "7758165b67369a6f8e5aab3646a5cb4c581ca607960400fb8ad4cdafa9e545f4",
+    MAP: "fe02db75b743667a2291f7e5c95e942d4956addaa7184b86f50bcf9651057933",
 }
 
 TREE_BRANCHES = {
@@ -1043,7 +1043,7 @@ TREE_BRANCHES = {
     "monograph/tree_join.tex": "e6716e9713d377f01186cb5259956da2bdbd4a110eadf1d3ce4b635eda85e0ae",
     "monograph/tree_nine.tex": "3b0a7151aed36e67a930c9b5fefdde0bfed997b26f9b2d5c0bae4d7304a18888",
     "monograph/checks/ch22_tree_floors.v": "3af80d969bce8196b09b198d7d099bb1a50fac41c78872e305adb590acd81c6b",
-    "research/papers/room_time_erasure.tex": "3bfeb9b9b287d7995655c83754fc424becc10bcd3c187d14fb77bef8d4b222ef",
+    "research/papers/room_time_erasure.tex": "76bf7829f3a81d8cab447df300a9d4fa87e839adc31778f89c498c76ac72d7f1",
     "research/uncomputation/tree_clock_tools/checked/TreeView.v": "6c5e680d6776a137ea74c59969a451b4dc570964945634dfe5014cd13563d15f",
     "research/uncomputation/tree_clock_tools/checked/Fold.v": "aa67bb1c26ee22d9e76d8983118bd0c5dc05950879500c91123576be264cbaac",
     "research/uncomputation/tree_clock_tools/checked/Fast.v": "84c2e1117e19111e04a7892f53cae8e033712c0c55dda9947d5c159c206a2d48",
@@ -1865,11 +1865,33 @@ COMPOSITION_SCOPES = {
     "X:thiele_machine_math_spec:spec:computes-pressed": "5a10747573a381acb8817fc207e70d69504449430521524138bca6e4bfc15dfb",
 }
 
+SCAN_EVIDENCE = {
+    **WRITTEN,
+    "research/frame/scan_budget.py": "d46086416f674a06ebef8ce96ff62bc9031a706db285e9df5534a7f3fc904497",
+    "research/frame/scans.md": "e9e0c984f96a764bdbc88d6357ba8f3fb478db243cecf02c24b4f34a2547f50a",
+    "tests/test_scan_budget.py": "ffad1f36507c25bab833d85dce99003b5e33f0b73b510d1e830c305520fb4cdd",
+    "research/frame/check_scans.py": "b0a32ec82dc8717952aef3c11d3fb9852c288a92be0dd2b50be24f48d44c23a9",
+    "monograph/repeated_passes.tex": "3dd29f9118d59e700dbd2f197c92b1f848b773e9f87fee99bd1dd6242525a912",
+    "research/papers/room_time_erasure.tex": "76bf7829f3a81d8cab447df300a9d4fa87e839adc31778f89c498c76ac72d7f1",
+    "research/frame/Profile.v": "fdd99e83a641012d548012f1b963591ade40ffebc1e33b42ef2e35723e771b5d",
+    "monograph/checks/ch22_or_stream.v": "b3809a66dcee7e0f61b536c4ba1d59a8993e1e64e0722f199abe4a742d1ea06f",
+    "research/frame/TwoSeats.v": "14dfbc0341f4af8ead33322bfd84f22d39c512a58d6cddf60631a27c635857b5",
+    "monograph/checks/ch22_or_stream.py": "d8d4d473e1588f741add0cf516e0f64f034ec03c52fc3d75835eaa32a571763f",
+}
+
+SCAN_SCOPES = {
+    "L-T31": "d41059e8daa82c40d3c92db299d378d8e66b5066832cf7cf2c204167aa53b2e7",
+    "L-T31b": "90314e08eb70316d7463a0e5fe5e02c0b271dc6d52b66e56174ab54d17c60a54",
+    "SCAN": "5b5dc93959c01cab97b67a190a29d0de7477ca4c6ad47dd0a48c3e6045621673",
+    "X:thiele_machine_math_spec:spec:or-stream": "2660c000b5fb9721d1a0a0bf14846b686bd13e6adf20a57c87b53a939ba1ddb5",
+    "X:thiele_machine_math_spec:spec:or-stream-reading": "b4e8498672de3ec78a82394f7113354814c3c3380099c83908af53600bf7af0e",
+}
+
 STRIP_EVIDENCE = {
     **WRITTEN,
     "research/frame/check_strips.py": "840c07cb92122dc330025c3f5848fc36dd8a8f8e75ef6a8e0cfc0d23c596e8ff",
     "research/frame/strips.md": "81e4216378e0ec98b4cd3e7c932a371922a5cd69490273ae425c3a26a583191f",
-    "research/papers/room_time_erasure.tex": "3bfeb9b9b287d7995655c83754fc424becc10bcd3c187d14fb77bef8d4b222ef",
+    "research/papers/room_time_erasure.tex": "76bf7829f3a81d8cab447df300a9d4fa87e839adc31778f89c498c76ac72d7f1",
     "monograph/mixing_penny_table.tex": "2cc5b3389f8e98741fcb59a8f71697506232a6911c462aa761169b554cd2c988",
     "monograph/mixed_delivery.tex": "3a153949d5f440a0194d70820ed93870be227dabe3859cfba493eba9554d7047",
     "monograph/checks/ch22_toll.v": "a101225ce05e3a58e2158dbb04dc356d5a072aae707a9d14a80404923cb8eaa3",
@@ -2311,6 +2333,8 @@ REVIEWS = {
        for key, scope in COUNT_SCOPES.items()},
     **{key: Review(scope, COMPOSITION_EVIDENCE, BatchReplay("research/frame/check_composition.py", key))
        for key, scope in COMPOSITION_SCOPES.items()},
+    **{key: Review(scope, SCAN_EVIDENCE, BatchReplay("research/frame/check_scans.py", key))
+       for key, scope in SCAN_SCOPES.items()},
     **{key: Review(scope, STRIP_EVIDENCE, BatchReplay("research/frame/check_strips.py", key))
        for key, scope in STRIP_SCOPES.items()},
     **{key: Review(scope, PEEL_EVIDENCE, BatchReplay("research/frame/check_peeling.py", key))
@@ -3127,7 +3151,7 @@ REVIEWS = {
         {
             **WRITTEN,
             "monograph/tree_hills.tex": "a053274a2373654352062ec9625efbe659aa75abb193b21385f6637126cbfb2f",
-            "research/papers/room_time_erasure.tex": "3bfeb9b9b287d7995655c83754fc424becc10bcd3c187d14fb77bef8d4b222ef",
+            "research/papers/room_time_erasure.tex": "76bf7829f3a81d8cab447df300a9d4fa87e839adc31778f89c498c76ac72d7f1",
             "research/uncomputation/tree-clock.md": "1875a1ec60d6a6e9f38dd1c290dcf5b802f8a7a5155a7864a1bdabf3300d714b",
             "tests/test_tree_hills.py": "6661497dc56355560f84d75d047ca18356657dc2a61a96f404464c73e7f03f35",
             "research/uncomputation/tree_clock_tools/liu.py": "f15140378d6a62a7c53598712e39d503d4593b5a0877ad967b0b92b49adc32de",
@@ -3163,7 +3187,7 @@ REVIEWS = {
         {
             **WRITTEN,
             "monograph/tree_ranks.tex": "d3635bba3d2dfc55d8a0c21b3d74b148f0e7e012578e1c7495825c5d45daea8c",
-            "research/papers/room_time_erasure.tex": "3bfeb9b9b287d7995655c83754fc424becc10bcd3c187d14fb77bef8d4b222ef",
+            "research/papers/room_time_erasure.tex": "76bf7829f3a81d8cab447df300a9d4fa87e839adc31778f89c498c76ac72d7f1",
             "tests/test_tree_ranks.py": "3832e9d1d32450b546c9f4d2e9f5013ca2258266fdcaa89178b8045e910045df",
             "monograph/checks/ch22_tree_floors.v": "3af80d969bce8196b09b198d7d099bb1a50fac41c78872e305adb590acd81c6b",
             "research/uncomputation/tree_clock_tools/checked/Weave.v": "680c9ce257dc73ac15088ae4f0205ebf96738fbf6f4f8e1e661611e175a399ff",
@@ -3195,7 +3219,7 @@ REVIEWS = {
         {
             **WRITTEN,
             "monograph/tree_branches.tex": "e5393931b2f09a4d37287f99c7e28555a50a58ae72b7bec400ff720c4673ec90",
-            "research/papers/room_time_erasure.tex": "3bfeb9b9b287d7995655c83754fc424becc10bcd3c187d14fb77bef8d4b222ef",
+            "research/papers/room_time_erasure.tex": "76bf7829f3a81d8cab447df300a9d4fa87e839adc31778f89c498c76ac72d7f1",
             "tests/test_tree_branches.py": "1bcce3034e4d48dfb58fe39baa19483139f0df11766b57e08a481bea124075a0",
             "tests/test_tree_early.py": "12352e77370762729909cdc1aa9c80c2692aa5f88c6665a495595266a61fa60e",
             "monograph/checks/ch22_tree_floors.v": "3af80d969bce8196b09b198d7d099bb1a50fac41c78872e305adb590acd81c6b",
@@ -3222,7 +3246,7 @@ REVIEWS = {
         {
             **WRITTEN,
             "monograph/tree_fill.tex": "e66a3ccac189e6610e6e006f02ce6d592a71c8d58240a27429a164b41e9800f2",
-            "research/papers/room_time_erasure.tex": "3bfeb9b9b287d7995655c83754fc424becc10bcd3c187d14fb77bef8d4b222ef",
+            "research/papers/room_time_erasure.tex": "76bf7829f3a81d8cab447df300a9d4fa87e839adc31778f89c498c76ac72d7f1",
             "tests/test_tree_fill.py": "377e0feedfc8d8f3c768c263b61adfa875f6f9ff94b7740a891769f58217e1b2",
             "monograph/checks/ch22_tree_floors.v": "3af80d969bce8196b09b198d7d099bb1a50fac41c78872e305adb590acd81c6b",
             "research/uncomputation/tree-clock.md": "1875a1ec60d6a6e9f38dd1c290dcf5b802f8a7a5155a7864a1bdabf3300d714b",
@@ -3278,7 +3302,7 @@ REVIEWS = {
             "monograph/tree_nine.tex": "3b0a7151aed36e67a930c9b5fefdde0bfed997b26f9b2d5c0bae4d7304a18888",
             "monograph/checks/ch22_tree_floors.v": "3af80d969bce8196b09b198d7d099bb1a50fac41c78872e305adb590acd81c6b",
             "tests/test_nine_slots.py": "1f7eadef0b86e6add7c1ac5f50815701bac9f89283554825dd2b885c629698f0",
-            "research/papers/room_time_erasure.tex": "3bfeb9b9b287d7995655c83754fc424becc10bcd3c187d14fb77bef8d4b222ef",
+            "research/papers/room_time_erasure.tex": "76bf7829f3a81d8cab447df300a9d4fa87e839adc31778f89c498c76ac72d7f1",
             "research/uncomputation/tree_clock_tools/checked/NoReturn.v": "b1659a378c7752555e97e9157bdcaf35177994bed5f01df14376eff49f3f6142",
             "research/uncomputation/tree_clock_tools/checked/Prices.v": "6a1cbcd4d2c4f92d48ef6bc4cabbeb22895d4e96e4b18b149bb7b4b38fc2715d",
             "research/uncomputation/tree_clock_tools/checked/Six.v": "a5bf3bdac22b93101c9d179dff80adca2ff52a94457f2598d4a212e6509e0c97",
@@ -3306,7 +3330,7 @@ REVIEWS = {
             "monograph/tree_routes.tex": "b13e89675910693eb8e207f6c83538ab546c4ed897ffd523ddbf0f6ce4568d65",
             "monograph/checks/ch22_tree_floors.v": "3af80d969bce8196b09b198d7d099bb1a50fac41c78872e305adb590acd81c6b",
             "tests/test_tree_routes.py": "846b0799f6d9d576479ebcecdf570473696b04b57ffec9f7a7b96d15d3bc20fa",
-            "research/papers/room_time_erasure.tex": "3bfeb9b9b287d7995655c83754fc424becc10bcd3c187d14fb77bef8d4b222ef",
+            "research/papers/room_time_erasure.tex": "76bf7829f3a81d8cab447df300a9d4fa87e839adc31778f89c498c76ac72d7f1",
             "research/uncomputation/tree_clock_tools/checked/Both.v": "c4448fea7ce56c787950ec41421e7095341423db22d10f4b5cc4637e4ded9cda",
             "research/uncomputation/tree_clock_tools/checked/Eleven.v": "ff1e12b8a428835528fe66618af980c5f3771de3743a6681ae795b93dcc0da63",
             "research/uncomputation/tree_clock_tools/checked/Twelve.v": "c2e2638048208795d7e57e7326044df0639261db0cc7bf8cd0dfffcbb91b1f08",

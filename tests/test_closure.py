@@ -1354,3 +1354,34 @@ def test_composition_replay_checks_both_table_rules_and_both_shelf_directions(tm
     assert {"Closing.either_replay", "ch16_the_next_level.Compose.runs_go_one_way",
             "ch16_the_next_level.Compose.the_pair_on_the_pair_never_does"} <= batch.ROWS["111f"]
     check_coq_batch(batch, tmp_path, monkeypatch)
+
+
+def test_scan_results_separate_real_and_finite_assumptions():
+    from research.frame import check_scans as batch
+
+    real = "Axioms:\n" + "".join(f"{name} : P\n" for name in sorted(batch.REALS))
+    closed = "Closed under the global context\n"
+    models = len(batch.ONE + batch.MANY)
+    total = models + len(batch.FINITE)
+    output = real * models + closed * len(batch.FINITE)
+    assert len(batch.verify(output)) == total
+    for bad in (output + closed, output[:-len(closed)], output.replace(closed, real, 1),
+                output.replace(real, closed, 1), output.replace("Axioms:", "Axioms:\nlocal : P", 1)):
+        with pytest.raises(ValueError):
+            batch.verify(bad)
+    assert "TwoSeats.exact_two" in batch.CLAIMS["L-T31b"]
+    assert set(batch.CLAIMS["SCAN"]) == set(batch.ONE + batch.MANY + batch.FINITE)
+    assert {"Profile.actual_passes", "Profile.exact_scan"} <= set(batch.FINITE)
+    for key, results in batch.CLAIMS.items():
+        review = gate.REVIEWS[key]
+        assert review.replay.key == key and review.replay.script == "research/frame/check_scans.py"
+        assert results and set(results) <= set(batch.verify(output))
+        assert set(batch.SOURCES.values()) | {
+            batch.EXAMPLE, review.replay.script, "monograph/repeated_passes.tex",
+            "research/papers/room_time_erasure.tex"} <= review.files.keys()
+    rows = [f"W={w}  n={n}  result" for w, stop in [(2, 9), (4, 10)] for n in range(1, stop)]
+    text = "\n".join(rows + ["sizes searched to the end: 17", "failures: 0"])
+    batch.check_examples(text)
+    for bad in (text.replace("W=4  n=8", "W=4  n=7"), text.split("\n", 1)[1], text + "\nfailures: 1"):
+        with pytest.raises(ValueError):
+            batch.check_examples(bad)

@@ -39,8 +39,10 @@ fails = []
 
 def fewest_toll(W, most):
     tables = list(itertools.product(range(W), repeat=W))
-    charge = {f: math.log2(max(f.count(y) for y in set(f))) for f in tables}
-    best = {(0, frozenset()): 0.0}
+    # Minimise 2**bill, the exact product of the largest pile sizes.
+    # A strict improvement can never disappear in a rounding tolerance.
+    pile = {f: max(f.count(y) for y in set(f)) for f in tables}
+    best = {(0, frozenset()): 1}
     found = []
     for n in range(1, most + 1):
         new = {}
@@ -56,8 +58,8 @@ def fewest_toll(W, most):
                     if z2 in a1:
                         continue
                     key = (z2, a0 | a1)
-                    cc = c + max(charge[f0], charge[f1])
-                    if cc < new.get(key, math.inf) - 1e-12:
+                    cc = c * max(pile[f0], pile[f1])
+                    if key not in new or cc < new[key]:
                         new[key] = cc
         best = new
         found.append(min(best.values()))
@@ -67,11 +69,13 @@ def fewest_toll(W, most):
 machines = 0
 for W, most in ((2, 8), (4, 9)):
     found = fewest_toll(W, most)
-    for n, toll in enumerate(found, start=1):
+    for n, product in enumerate(found, start=1):
         machines += 1
         asked = max(0.0, (n - (W - 1)) / (W / 2))
-        if abs(toll - math.ceil(asked - 1e-9)) > 1e-9:
-            fails.append('W=%d n=%d: fewest toll %.3f, the claim rounded up is %d' % (W, n, toll, math.ceil(asked - 1e-9)))
+        rounded = max(0, (2 * (n - W + 1) + W - 1) // W)
+        toll = math.log2(product)  # display only
+        if product != 2 ** rounded:
+            fails.append(f'W={W} n={n}: minimum product {product}, expected {2 ** rounded}')
         print('W=%d  n=%d  fewest toll found %.3f   the claim asks at least %.3f' % (W, n, toll, asked))
 
 # 3. parity

@@ -241,7 +241,106 @@ To see why, give the machine a row of zeros first. Write down where it starts ea
 
 Ask whether every clerk finished at the reference finish on their card. Zeros do that. Could any other row do it? The first clerk started at the real start, so the real first pass would finish where that clerk finished. That puts the real second pass exactly at the second clerk's start. Carry on down the line. If every finish matched, the real machine would end exactly where it ended on zeros and give the same answer. It computes OR, so a row containing a one can't do that. The clerks together can therefore recognize OR. They needn't reproduce the actual later pass states on a row that already fails their test.
 
-What do the clerks spend? Fix a position, an input bit and a joint destination. For each clerk, list the starts that land at its part of that destination. Choosing one start from each list gives exactly the joint starts that land there. The sizes multiply. Taking the larger pile over the two bit choices gives at most the product of the $r$ separate maximum pile sizes. The base-two logarithm turns that product into their sum. Thus the one-pass clerks' bill is at most $B$. Apply the one-pass count just proved, now with $W^r$ places. This proves the displayed inequality. It recovers the original bound at $r=1$. The three-bit play establishes a separation; it leaves the sharp general many-pass wall open.
+What do the clerks spend? Fix a position, an input bit and a joint destination. For each clerk, list the starts that land at its part of that destination. Choosing one start from each list gives exactly the joint starts that land there. The sizes multiply. Taking the larger pile over the two bit choices gives at most the product of the $r$ separate maximum pile sizes. The base-two logarithm turns that product into their sum. Thus the one-pass clerks' bill is at most $B$. Apply the one-pass count just proved, now with $W^r$ places. This proves the displayed inequality. It recovers the original bound at $r=1$. The three-bit play shows that changing the number of passes can change the answer. How close is this bound?
+
+\paragraph{Can two places do that trick?}
+Give me two places, called left and right, and I'll let you read
+the bits in any order you care to write down before you see them.
+Go back as often as you please. For $n\ge1$ the cheapest bill for
+OR is still $n-1$ bits, even with all those return trips.
+
+Circle a position if \emph{any} visit to it costs something. With
+two places a paid visit costs exactly one bit. A free visit has to
+keep the two places distinct for each possible input, so it either
+leaves them alone or swaps them.
+
+Suppose two positions escape the pencil. Set everything else to zero.
+Run four copies of your machine, one for each way to fill the two
+blanks, $00,01,10,11$. Count how many copies are on the right.
+Initially it's zero or four. Watch what can happen to an even count.
+\begin{itemize}
+\item At a circled position, or anywhere else outside our two blanks,
+all four copies read zero. The same rule applies to all four. It can
+keep the count, subtract it from four, or send everybody to one side.
+Every result is even.
+\item At either blank, two copies read zero and two read one.
+Within each pair we either do nothing or swap sides. Swapping can
+take the pair's count from zero to two, from two to zero, or from
+one to one. Again the total stays even.
+\end{itemize}
+OR needs the $00$ copy alone on one side and the other three together
+on the other side. That's one or three on the right. We've run out
+of ways to get there. So at most one position escaped the pencil,
+and every circle took at least one paid visit.
+
+Start on the left. On the first bit swap sides for a one and stay
+put for a zero. On each later bit send everybody right for a one
+and stay put for a zero. You're on the right exactly when a one
+has appeared. That's one free visit and $n-1$ paid ones. If more
+passes are required, leave both places alone throughout those passes.
+The empty row needs no moves. The argument counts the worst merge
+in each table, even if the particular row you fed in was all zeros.
+
+\paragraph{What will the next pass need to know?}
+Try keeping just the place each clerk reached. The second clerk
+points out a fairly serious omission. You haven't told her where
+she started. That depends on the \emph{end} of the first pass
+and we've only read half the row.
+
+Here's an exact calculation for any width $W\ge1$, any number
+of passes $r\ge1$ and any length $n$. Number the places from zero
+and call the start zero. Renaming them doesn't change a pile size.
+For each pass write a little directory. Next to \emph{every} possible
+start put the place you'd reach from there after reading the part of
+the row we've seen. Keep the $r$ directories for one input together
+as a packet. Once the row is complete, look up zero in the first
+directory. Look up the result in the second, and so on. Call the last
+result $F$ of the packet.
+
+Keep one packet $z$ for a prefix of zeros and a set $U$ of packets
+for all other prefixes of the same length. Start with every directory
+in $z$ equal to the identity and $U$ empty. Keep the zero packet
+separate even if it occurs in $U$.
+
+A column specifies what all $r$ clerks do at the next position.
+Call the packet of zero tables $A$ and the packet of one tables $D$.
+Write $uA$ for following each directory of $u$ by the corresponding
+table in $A$, and likewise for $D$. All clerks read the \emph{same}
+bit. The new pair is exactly
+\[
+       z'=zA,\qquad U'=\{uA:u\in U\}\cup\{uD:u\in U\cup\{z\}\}.
+\]
+Every nonzero prefix either already had a one or just acquired one.
+Every entry on the right comes from such a prefix. Equal packets
+give equal updates for every further column, so one copy suffices.
+Choosing the bit separately for each clerk would invent rows.
+
+Multiply the $r$ worst pile sizes of a column, one per visit,
+and call the product $m(A,D)$. A product of $K$ over the whole job
+means exactly $\log_2 K$ bits. Write $C_j(z,U)$ for the least further
+product with $j$ positions left. At zero positions write 1 if $F(z)$
+differs from every $F(u)$ for $u\in U$, and infinity otherwise. Use
+\[
+ C_{j+1}(z,U)=\min_{A,D} m(A,D)\, C_j(z',U').
+\]
+Try every pair of packets of tables on the $W$ places. The terminal
+test is necessary because different answers can't share a finish.
+It suffices because we can answer no just at $F(z)$. Each legal
+machine has a first column and its remaining columns cost at least
+the indicated entry by induction. Conversely, save a minimizing
+column at each finite entry. Follow those choices from the initial
+pair with $n$ positions left. The update depends on the chosen
+tables alone, so we can write down the entire machine \emph{before}
+anybody supplies the input. Induction gives the stated product.
+Infinity means no machine works.
+
+For an integer budget $K$, try each column with a remaining budget of
+$\lfloor K/m(A,D)\rfloor$. At the end require
+at least one unit and the same separation test. This is exact since
+every product is an integer. There are $H=W^{Wr}$ packets, hence
+at most $H2^H$ pairs at each length, however long the row. We can
+keep each entry once. Even the list of all rows eventually grows
+larger than this table. It may have to grow for quite some time.
 
 \section{Reproducibility}
 To check the three finite exclusions in Appendix~\ref{app:tree}, run the following commands from the repository root. Each verifies all relevant outgoing moves from every listed board. Add \texttt{--generate} to regenerate the finite table.
@@ -253,7 +352,7 @@ python scripts/check_ch22_stem.py --residue
 
 The exact tree clocks of Section~\ref{sec:exacttree} come from \texttt{research/uncomputation/tree\_clock.cpp}; for example \texttt{./tree\_clock 5 8} prints the height-five values in eight slots.
 
-The general repeated-scan reduction, the fibre count for the product update, its real-logarithm cost bound and the six permutation updates are checked in \texttt{ch22\_or\_stream.v}. In the repository, \texttt{python scripts/check\_ch22\_layers.py five} has the Coq kernel rebuild every five-register layer through tick 104 and check the lower bounds, with no extraction, machine integers or certificate file. Replacing \texttt{five} by \texttt{tree} checks the tree distance and pace certificates. The T14, T18, T21, T22, T26, T29--T31 and T33 ledger entries identify the corresponding structural proofs, certificate generators, checkers and prior results. The time comparison between XOR and singleton registers does not provide an arbitrarily programmable RAM lower bound; the repeated-scan theorem still assumes a fixed scan order and prices the full transition tables.
+The general repeated-scan reduction, the fibre count for the product update, its real-logarithm cost bound and the six permutation updates are checked in \texttt{ch22\_or\_stream.v}. The two-state minimum and the general budget recurrence are checked in \texttt{TwoSeats.v} and \texttt{Profile.v}. In the repository, \texttt{python scripts/check\_ch22\_layers.py five} has the Coq kernel rebuild every five-register layer through tick 104 and check the lower bounds, with no extraction, machine integers or certificate file. Replacing \texttt{five} by \texttt{tree} checks the tree distance and pace certificates. The T14, T18, T21, T22, T26, T29--T31 and T33 ledger entries identify the corresponding structural proofs, certificate generators, checkers and prior results. The time comparison between XOR and singleton registers does not provide an arbitrarily programmable RAM lower bound; the repeated-scan theorem still assumes a fixed scan order and prices the full transition tables.
 
 \appendix
 \section{From arbitrary strip plays to marginal prices}\label{app:strip}
