@@ -329,6 +329,14 @@ use of the room open.
   first keeps the actual young word to be damaged again. It proves
   equality with the table at every length by applying the count identity
   twice per vote, once on each independent set of new flips.
+* [ScoreFaces](ScoreFaces.lean) starts one step earlier. For each
+  pair of input and output words multiply the chances at the individual
+  wires. Summing over one digit gives nineteen copies of the
+  unchanged payoff and one of the changed payoff, divided by twenty.
+  Repeat for every digit and then for both rows. This works even for
+  a reader who cares which digit changed. Keeping the young word
+  intact until its next vote gives the same answer as the count
+  calculation for any number of votes, including 32 billion.
 * [AgeTable](AgeTable.lean) turns the integer counts into a normalized
   probability law on the 32 cases. [AgeGap.long_read](AgeGap.lean)
   proves the gap above 11/1000 at 32 billion joint counts. Its yes

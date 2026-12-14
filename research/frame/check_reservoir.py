@@ -58,6 +58,7 @@ PROOFS = {
     "OldLast": ("reduce", "range", "final", "shrink"),
     "OldEnd": ("transfer", "between", "ceiling"),
     "AgeMatch": ("separation",),
+    "ScoreFaces": ("length", "copies", "bit", "weighted", "pair", "refresh", "run", "long_read"),
     "OldFixed": ("exact_tail", "all_tests"),
 }
 
@@ -65,7 +66,8 @@ PROOFS = {
 def report(module, name):
     full = f"'{name}'" if "." in name else f"'{module}.{name}'"
     axioms = "[propext, Classical.choice, Quot.sound]"
-    if ((module == "AgeTable" and name in {"sums", "first_gap"})
+    if ((module == "ScoreFaces" and name in {"length", "copies"})
+            or (module == "AgeTable" and name in {"sums", "first_gap"})
             or (module == "AgeCoins" and name in {"coefficients", "ends"})
             or (module == "OneRow" and name in {"probabilities", "powers"})):
         axioms = "[propext]"

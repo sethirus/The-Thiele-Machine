@@ -326,6 +326,8 @@ Read the first column as a permanent identifier. Links point to the strongest cu
 
 - TWO-AGES. [From the wires to the comparison](research/frame/two_ages.md#from-the-wires-to-the-comparison) now includes arbitrary quantum starts, the full output test, the permutation and the noisy wire histories. [AgeMemory.rate](research/frame/AgeMemory.lean) realizes rates below the sum. [AgeMatch.separation](research/frame/AgeMatch.lean) compares the two-row device against every fitting odd one-row member of the reference family at the same fresh budget and suffix length. [OldFixed.all_tests](research/frame/OldFixed.lean) bounds the older machine at thirteen million steps. Next connect the different finite warm-up and scored final vote to the 47-wire circuit. Independent review, prior comparison and the synthesis requirement still apply.
 
+- TWO-AGES, 91l. [ScoreFaces.run](research/frame/ScoreFaces.lean) now derives the finite score calculation from products of individual bit probabilities for the two rows. It covers the first young vote and any number of joint votes. The resulting gap exceeds 11/1000 at 32 billion. Outstanding work connects the command sequence to the unitary on 47 wires and the final test to the actual noisy output. The ledger row remains open.
+
 ### Evidence already available
 
 The following describes the earlier edition's proof scopes. The new completion register above controls sign-off.
