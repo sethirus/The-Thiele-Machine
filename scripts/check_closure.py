@@ -653,7 +653,7 @@ def replay_sharing(root: Path) -> str:
 WRITTEN = {
     BOOK: "4139b6bc4cee014a2e95dd8e230fde7e3b86061dfa82c6a39338465ab34a96f9",
     SPEC: "8f8293391c93c046d30b4712d220905e0dc321923878bbaceda5569f0546a4a6",
-    MAP: "f0dfa2c74fa2111a4ab046b45f3264ec3f2a821aec6c486c131dff2d051da0b7",
+    MAP: "c5d2d99bdc4a45e9fd1d998a6d142560a62202b0f182f1ef2ce851483530aa7a",
 }
 
 LEVER_EVIDENCE = {
