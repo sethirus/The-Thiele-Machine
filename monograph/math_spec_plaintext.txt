@@ -99,9 +99,9 @@ Contents
     25.9 What if you get to read the row again? . . . . . . . . . . . . . . . . . . . . . . . . 150
     25.10You can have the answer. I want my pennies back. . . . . . . . . . . . . . . . . . 151
 
-26 What’s shown, what’s chosen, what’s argued (book chapter 23)                                   173
-    26.1 What did the reader get? . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 181
-    26.2 Could the tape clerk keep the whole thing? . . . . . . . . . . . . . . . . . . . . . 182
+26 What’s shown, what’s chosen, what’s argued (book chapter 23)                                   174
+    26.1 What did the reader get? . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 182
+    26.2 Could the tape clerk keep the whole thing? . . . . . . . . . . . . . . . . . . . . . 183
 
 
 1    Notation
@@ -9116,6 +9116,83 @@ even if two walks leave the same number of pennies down, check the spots before 
 come back by the other one.
 
 
+Who goes first? I’m going to need four pennies. You’ll need five. We’ve got six.
+I can almost hear the drawer opening. Hang on a minute. Here’s what each of us actually does.
+Read across. Each number tells you how many pennies are out on that side after a move. I’ve
+put in the two zeros so we have somewhere to start.
+
+                                me 0 1 2 3 4 3 2 1 2
+                                you 0 1 2 3 4 5 4 3
+
+If you do your whole job first, you’ll have three pennies down when I ask for four. Try it the
+other way round. I can come down from four to one, let you go up to five and back down to
+three, then put my last penny down. We fit. I was in such a hurry to tell you how many pennies
+I needed that I forgot to mention how many I’d be giving back.
+Joseph Liu studied how to share space between branches of a calculation. Here’s his hill and
+valley rule. On each list look ahead to the highest number still to come, then to the lowest
+number from there on. Use the last occurrence in either tie. That’s one hill and its valley. Write
+down the drop. Mine is three, yours is two. Let the bigger drop go first, right through to its
+valley. Leave the other finger where it is. Compare again. Either side can win a tie. A hill can
+end right at its top, with a drop of zero. Finish any list that’s left.
+
+
+What does that save us? A friend turns up with a third list. Do we have to unpick our
+arrangement and try every possible way of taking turns all over again?
+Here’s a promise we can make that friend. Look at any instant on a list. If we get as high as u
+there and never go below i from there on, including that instant, write (i, u). Call i the floor.
+You may lower either number in a true report. For example, the 4 on my list gives (1, 4) and the
+5 on yours gives (3, 5). The floor can be zero.
+Two kinds of report are unavoidable on the combined list.
+
+  1. Every report from either side still holds. The other side can only add pennies.
+
+  2. Take (i, u) on my side and (j, v) on yours. We owe
+
+                                        i + j, min(u + j, i + v) .
+                                                                 
+
+
+     Why the smaller number? If my high comes second, your j pennies are already spoken for.
+     If yours comes second, so are my i. From the later high on we owe both floors. Our two
+     reports force (4, 6). So even if we change hands after every single move, five pennies won’t
+     do.
+
+Liu’s order makes good on those reports and their weakenings without adding a single other
+one. To see it, catch me anywhere in a stretch I’ve been given. Say my hill is u and its valley
+i. You’re waiting at j. Our total can be at most u + j. By the time I reach my valley it’ll be
+
+
+                                                166
+i + j, so no floor promised where you caught me can exceed that. If you’re still at zero, my own
+report covers both numbers. Otherwise, what was the last hill v that brought you to j?
+The hills on either list can only get lower or stay put. The valleys can only get higher or stay
+put. So the drops on each list never grow. Taking the larger available drop each time means
+your earlier drop v − j was at least my present u − i. In other words, u + j ≤ i + v. Our second
+rule therefore already gives (i + j, u + j). It covers every instant in my stretch. The argument
+works just as well when it’s your turn. If neither of us moves, there’s only (0, 0).
+Now give the combined list to our friend. Whatever reports another arrangement could have
+spared us, this one spares us too. So if any arrangement fits beside the third list, ours does, by
+the two-finger test. And if we replace a branch by one making fewer reports, both rules above
+have fewer demands to pass on. This is why we can use the calculation again one storey up. We
+still have to check that the spots we leave occupied are the ones the next job calls for.
+
+
+A way of seeing the comparison. Put two lists starting at zero side by side. Let either
+finger wait as often as you please. Can we get both to the end keeping the first number at most
+the second at every stop? If so, every report on the first list holds on the second. When the first
+finger reaches the reported high, the second is at least that high. And from there on the second
+can’t dip below the promised floor.
+Suppose instead we’re given that every report carries over. Keep the first finger at zero. Run the
+second to its greatest number, say M . From here on read each second number b as the space it
+leaves unused, M − b. Now both lists start at zero and the question is exactly whether they fit in
+M places. Each fits alone, since even the first list’s highest number with floor zero carries over.
+Try to catch them with the two-finger test. Suppose the first list reaches u with floor i, and the
+unused space reaches v with floor j. Somewhere on the original second list we reach at least u
+and stay at or above i thereafter. If that happens first, i + v ≤ M . If the unused space reaches
+v first, u + j ≤ M . So the test always lets us through. Reading M − b as b again gives the
+promised comparison.
+
+
 I owe you the same photograph. Let me have ten pennies. I’ll do the height-five tree, all
 63 places. No marks. You can have the answer in 140 moves. Now you’d like the other nine
 pennies back. How about 291 moves for the whole business?
@@ -9135,7 +9212,9 @@ and 2i + 2. I’ve put the smaller crowd on the left both times.
                              139 moves out 1, 3, 4 2, 11, 12, 13, 14, 29
                            151 moves home 1, 3, 9 2, 5, 6, 13, 29, 30
 
-Can I lift the penny on 1? In the first picture I can. In the second I can’t. No amount of turning
+
+                                                167
+Can I lift the penny on 1? In the first picture I can. In the second I can’t. No amount of turning
 that little branch round will give 1 two occupied children. Of course, I’ve only spoiled one way
 of trying it. You might have a much better album.
 Let’s find out what asking for the same photograph costs. I’ll give the rules for making the lists
@@ -9158,9 +9237,7 @@ We’ll even let him keep cheating, up to a point.
    3. Compare slips only on the same line. If another slip takes no longer and has no higher
       entry anywhere, keep that one instead. Keep just one copy of a tie. Work one tick at a
       time until there are no new slips. Lines with the same count, the same answer about their
-
-                                                166
-      own penny and identical lists of surviving slips can now share a card. Keep every arrow as
+      own penny and identical lists of surviving slips can now share a card. Keep every arrow as
       before.
 
 Try the pruning rule on 0, 1, 2, 1, 0, 1 and 0, 1. Both end with a single entry reading one. Would
@@ -9186,15 +9263,17 @@ itself with the supply for that trip too. Call the new sum b. If a sum is missin
 Compare a + 1 over all pairs for a visit, and a + 1 + b over all pairs for the top alone.
 Why can we cut the walk just there? Circle the last placement of the penny on top. Cross out
 every earlier placement of that penny and its following lift. Nothing below used it. We’ve only
-made more room. From the circle onwards it’s sitting there, so the walk back, read from empty
+
+                                                168
+made more room. From the circle onwards it’s sitting there, so the walk back, read from empty
 towards the photograph, does have one less penny to spend. This argument even lets you change
 your mind about which half to work on at every tick.
 Here are the counts. The middle two columns count child cards and their slips, once per card,
 including the bare one. Both times count the move onto the top.
-                            pennies cards    slips visit alone
-                                10 9,012 104,466 140       295
-                                11 11,857 171,500 125      261
-                                12 14,473 247,124 116      241
+                             pennies cards    slips visit alone
+                                 10 9,012 104,466 140       295
+                                 11 11,857 171,500 125      261
+                                 12 14,473 247,124 116      241
 To reproduce my bad bargain in the first row, let each child choose any card of the right count
 with its root covered. Three and six give 139. Let them choose afresh for the return. Three and
 six give 151. Keep the cards fixed across the photograph and even our cheating player needs at
@@ -9207,9 +9286,7 @@ On each trip to it all 62 lower places must have been touched and at most twelve
 That’s at least 62 + 50 moves each way and one for the top.
 Those are lower bounds. To check the other direction use the numbered-place search from
 the six-penny example on the 63 places. At each supply from nine through thirteen keep one
-
-                                               167
-representative per mirror class at its first appearance. At each stated visit time the layer contains
+representative per mirror class at its first appearance. At each stated visit time the layer contains
 a board with the top covered. At each stated time for the answer alone it contains the single
 penny on top. The parent links give actual moves all the way back to empty. No change of
 photograph needed.
@@ -9222,7 +9299,9 @@ You’d think by now I’d count them before I started.
 One lift will do it. On the left use the 339 moves that leave the answer alone. On the right make
 the 190-move visit with eight. Here’s which visit I mean. Number the right tree by itself from 0.
 Ask the numbered-place search for the board
+
                                        0, 1, 2, 5, 6, 13, 14, 29.
+
 It occurs at move 190. Lift 2. Its children 5 and 6 are both there. Spend that penny on the big
 top. The whole trip took 339 + 190 + 1 + 1 = 531 moves.
 Could we have done better by going back and forth between the branches? Keep just the first
@@ -9234,12 +9313,15 @@ columns through height four. On the height-five tree keep the three arrival time
 and seven pennies, along with the count and the answer about the penny on top. As before, give
 an unreachable position in a column a separate sign. The 730,814 ordered lines now give 16,187
 cards. Keep every arrow. Make the slips on those cards as before. After updating, replace every
-entry past the second by the current count. That’s a discount. Each replacement is at most the
+
+                                                 169
+entry past the second by the current count. That’s a discount. Each replacement is at most the
 high it replaces. The update still preserves comparisons. Follow any walk from the start and the
 slip we give it can only be cheaper and easier to fit than the real thing.
 I get 71,035 slips. On every card with its own top covered, a ≥ 8. Among those, take the cards
 with at most seven pennies, since the other child and the big top need one apiece. Go through
 their slips, keeping the least time in each of these four piles. A slip can go in more than one pile.
+
                                  all a ≤ 8 b ≤ 7 a ≤ 8 and b ≤ 7
                           moves 165    191   339             429
 
@@ -9257,9 +9339,7 @@ can’t leave the answer alone in any number of moves.
 
 Would you lend me one more? Give me a tenth penny. I can give you nine back and leave
 the answer where you can see it. And I’m going to use a curious little economy on the way home.
-
-                                                 168
-I shall take longer over the same piece of work.
+I shall take longer over the same piece of work.
 Number the two branches separately from 0 again. On the left leave the answer alone. That’s
 295 moves with ten. On the right ask the numbered-place search for
 
@@ -9272,7 +9352,7 @@ the left? Ask for those same eight places again, this time with only eight penni
 We can do it in 190 moves. Read that walk backwards. The right side is clear. I have nine to
 work with on the left, so back out along the 339-move walk. We’ve taken
 
-                               295 + 176 + 1 + 190 + 339 = 1,001
+                                295 + 176 + 1 + 190 + 339 = 1,001
 
 moves. The two walks on the right can have quite different adventures in the middle. They have
 to agree to the penny where they meet.
@@ -9285,7 +9365,10 @@ right answer. Then we can put one on the big top. We’ve spent 103 + 105 + 115 
 moves.
 
 
-Two more photographs. Let’s see what an eleventh penny buys. This time I’ll give you the
+
+
+                                                 170
+Two more photographs. Let’s see what an eleventh penny buys. This time I’ll give you the
 photograph first. Number the whole tree from 0. Here’s where I want you to be just before you
 put down the penny on top.
                                  1, 2, 3, 4, 5, 6, 9, 21, 45, 46.
@@ -9304,15 +9387,13 @@ own top. You have eight pennies for one trip and seven for the other. The whole 
 382 + 1 + 400 = 783 moves.
 With twelve there’s a new wrinkle. Here’s the photograph.
 
-                                   1, 2, 4, 5, 6, 7, 8, 9, 21, 22, 46.
+                                  1, 2, 4, 5, 6, 7, 8, 9, 21, 22, 46.
 
 Put your finger on 8. It’s there when we meet. On one trip it’s the first little answer we leave.
 On the other trip we won’t have touched that tree by the time we’ve finished the entire job
 under 5 and 6.
 
-
-                                                  169
-  1. With twelve, leave 8 alone in its tree in 35 moves, then 9 alone in its tree in 37. With
+  1. With twelve, leave 8 alone in its tree in 35 moves, then 9 alone in its tree in 37. With
      eleven, skip 8 and do just 9 in 37.
 
   2. Either way there are ten pennies free. Leave 5 alone in its tree in 103 moves, then 6 alone
@@ -9338,7 +9419,9 @@ Can I have my penny back any sooner? Let’s try to beat the thousand and one. I
 borrowed your tenth penny. You may feel I’ve had it quite long enough.
 Take the photograph just before the last placement on top. Read the trip home backwards, so
 we now have two walks to the photograph. Give the first walk ten pennies and the second nine.
-Here’s a question for just the left branch. How cheap can I make my two trips to that part of
+
+                                                 171
+Here’s a question for just the left branch. How cheap can I make my two trips to that part of
 the photograph? I’m quite happy to go there by different roads. I do want to arrive at the same
 house.
 Make the cards as before, keeping seven arrival columns from ten down to four through height
@@ -9355,19 +9438,17 @@ nine. On each card take the least time meeting the first restriction and the lea
 the second, then add. Skip the card if either trip is missing. Take the least sum down the pile.
 A dash leaves that column unrestricted within its supply.
 
-                            ten pennies nine pennies both trips
-                                 −             −           316
-                                 −      a′ ≤ 8, b′ ≤ 7     724
-                                 −          b ≤7
-                                             ′             634
-                               a≤9          b′ ≤ 7         678
-                                 −          a′ ≤ 8         362
-                               a≤9          a ≤8
-                                             ′             366
+                             ten pennies nine pennies both trips
+                                  −             −           316
+                                  −      a′ ≤ 8, b′ ≤ 7     724
+                                  −          b ≤7
+                                              ′             634
+                                a≤9          b′ ≤ 7         678
+                                  −          a′ ≤ 8         362
+                                a≤9          a ≤8
+                                              ′             366
 
-
-                                               170
-For instance, to get the 366, look again at the eight places on the right in our walk. We got
+For instance, to get the 366, look again at the eight places on the right in our walk. We got
 there in 176 with nine pennies and in 190 with eight. The table says what happens when we
 give every other photograph a chance to beat that sum.
 The two-finger test still applies. Lowering a high can only make two slips easier to fit together.
@@ -9393,16 +9474,18 @@ that branch in the photograph. You can use all ten on the way there.
 One branch has c ≤ 7. Two eights in that column would need eleven pennies. Call this branch
 the left. If it also has b ≤ 8, we owe at least 259 + 144. Otherwise the right has b ≤ 8, since two
 nines in the second column won’t fit.
-Try putting your left finger on the second high on the left and your right finger on the first on
+
+                                                172
+Try putting your left finger on the second high on the left and your right finger on the first on
 the right. If the left reached ten and the right reached nine, which came last? Ten would meet
 at least one. Nine would meet at least two. We’re a penny short either way.
 
-   • If the right has a ≤ 8, count the pennies left down on the left. At most two gives us
-     212 + 190. Three or more leaves room for at most six on the right, giving 209 + 192.
+  • If the right has a ≤ 8, count the pennies left down on the left. At most two gives us
+    212 + 190. Three or more leaves room for at most six on the right, giving 209 + 192.
 
-   • Otherwise the left has b ≤ 9. At most two down on the left gives 226 + 178. With three or
-     more, the right again has at most six. One side has a ≤ 9. If it’s the left we pay at least
-     221 + 180. If it’s the right we pay at least 219 + 182.
+  • Otherwise the left has b ≤ 9. At most two down on the left gives 226 + 178. With three or
+    more, the right again has at most six. One side has a ≤ 9. If it’s the left we pay at least
+    221 + 180. If it’s the right we pay at least 219 + 182.
 
 Every bill comes to at least 401 before we touch the top. Our visit in 402 moves and our return
 in 1,001 are both as quick as they can be.
@@ -9416,10 +9499,7 @@ I’m going to need the penny in my pocket.
 Take it out. Make the 531 moves we just counted, numbering that tree by itself from zero. Here’s
 where the nine pennies are.
                                   0, 1, 2, 5, 13, 14, 29, 30, 61.
-
-
-                                                171
-Look at 14. Both its children, 29 and 30, are down. Pick up 14. There’s the penny for the big
+Look at 14. Both its children, 29 and 30, are down. Pick up 14. There’s the penny for the big
 top, and 0 is still covered. We needed nine to do the work. We only needed to finish with eight
 or fewer.
 Could we have arrived with a spare on move 531? Go back to the first two highs in the nine-penny
@@ -9442,7 +9522,12 @@ up to the time it emptied. Whatever you did on the other side would still work. 
 more pennies in your hand. And you’d be cross with me for finding a shorter play.
 The right branch has to use nine pennies at some point. The left still has at least one. That
 settles the room. We need all ten.
-Now wind the film backwards from just before you put the penny on top. Stop the first time you
+
+
+
+
+                                              173
+Now wind the film backwards from just before you put the penny on top. Stop the first time you
 see nine pennies on either branch. There must be such a picture. There are nine on one side
 and just one on the other. Where’s that one?
 It has to be on its branch’s answer. Here’s why. Suppose it’s somewhere below. Look at the two
@@ -9465,14 +9550,10 @@ spend at least 429 + 190 + 1 = 620 on a job we did in 531. Lend the left branch 
 and its 429 drops to 339. You still have eight to lend to the right.
 
 
-
-
-                                              172
-26     What’s shown, what’s chosen, what’s argued
+26     What’s shown, what’s chosen, what’s argued
 
 A clock charges every move. Give it to someone who wants a receipt for each time a box was
 raised. It can never undercharge for the raises. Can it tell the reader how many there were?
-
 Proposition 26.1 (A clock passes the floor and fails the ceiling). [shown] (a) On any machine,
 the price list c ≡ 1 obeys the toll for every reading. (b) Let a machine carry a box and a price
 list c : I → N, and suppose some step from s by i raises the box. If c obeys the toll, then the run
@@ -9482,7 +9563,6 @@ Proof. (a) Every move costs 1. (b) c(i) ≥ 1 by the toll; from δ(s, i) the box
 step raises nothing and costs c(i).
 
 Argued in Chapter 23 of the book.
-
 Proposition 26.2 (Two machines side by side). [shown] Let (SA , IA , δA ) and (SB , IB , δB ) carry
 boxes rA , rB that never fall and price lists cA , cB that obey the toll. The pair has states SA × SB ,
 moves IA ⊔ IB , each move acting on its own coordinate, and price cA or cB according to the
@@ -9490,14 +9570,13 @@ move.
 
  (a) The readings rA ∨ rB (either box up) and rA ∧ rB (both up) never fall, and the pair’s price
      list obeys the toll for each.
-
  (b) A run from a state with both boxes down to a state with both up costs at least 2.
-
  (c) The reading rA ∧ ¬rB (the first up and the second down) falls whenever the first box is
      up and the second machine raises its box. With such a step, it violates clause (i) of
      Definition 3.2.
 
-Proof. (a) A move changes one coordinate, whose box never falls, so neither reading falls. If
+                                                 174
+Proof. (a) A move changes one coordinate, whose box never falls, so neither reading falls. If
 either reading is raised by a move, the box of the machine that move belongs to is raised, and
 that machine’s toll charges at least 1. (b) Each box goes from down to up along the run, so
 some move of each machine raises its box, each costing at least 1. (c) At (s, t) with rA (s) = yes,
@@ -9521,10 +9600,7 @@ every xn , n ≥ k. If xi = xj for some k ≤ i < j, then there are p, q with xp
                                                                              ̸ xq and xp+1 = xq+1 .
 So after the raise, the run makes two arrows meet among its own states or never repeats a state.
 
-
-
-                                                 173
-Proof. Compare xi−d and xj−d for d = 0, 1, . . . , i−k+1. They are equal at d = 0. At d = i−k+1,
+Proof. Compare xi−d and xj−d for d = 0, 1, . . . , i−k+1. They are equal at d = 0. At d = i−k+1,
 xk−1 has the box down and xj−i+k−1 , with j − i + k − 1 ≥ k, has it up, so they differ. At the
 least d where they differ, p = i − d and q = j − d give xp ̸= xq and xp+1 = xq+1 .
 
@@ -9534,6 +9610,7 @@ N is one step from (λx.x)N and from (λy.N )M , where M can be chosen different
 two starting terms are distinct, and y is not free in N . The single-run statement, Theorem 26.4,
 applies to one run of any kind of step, including noisy and quantum steps with infinitely many
 yes states. Steps in continuous time are not covered.
+
 Thesis 26.6 (The Thiele thesis). [thesis] Every physical system, taken together with everything it
 interacts with, evolves by steps that keep the even spread: on a countable set of states, the step’s
 table of chances has every column summing to one as well as every row, as in Proposition 24.3;
@@ -9543,6 +9620,7 @@ there. No closed system becomes more concentrated on its own. On finitely many s
 weaker than the assumption that nothing is ever lost, which asks every step to be one-to-one; on
 countably infinitely many, a one-to-one step keeps the even spread exactly when it is also onto.
 On a continuum the two are independent (Remark 26.7).
+
 Remark 26.7 (On a continuum). [shown, and checked end to end in Lean] On R with Lebesgue
 measure, x 7→ x/2 is one-to-one and onto and sends a set of measure m to one of measure m/2;
 on [0, 1), x 7→ 2x mod 1 keeps Lebesgue measure and is two-to-one; and a map equal to the
@@ -9551,7 +9629,9 @@ through the top, q̈ = sgn(q)|q|1/2 , with H = 12 p2 − 23 |q|3/2 : a motion re
 at rest only if H = 0, a set of Lebesgue measure zero made of four curves and the origin; off
 it every state has exactly one motion for all time, the flow is one-to-one and keeps Lebesgue
 measure by the energy and time coordinates of Section 23.1. At the resting top Newton’s law
-admits several continuations. Two states at equal√distance on opposite sides moving up with
+
+                                                175
+admits several continuations. Two states at equal√distance on opposite sides moving up with
 H = 0, reach the top together at rest after time 2 3 |q|1/4 .
 Proposition 26.8 (Room outside a merge, where nothing is lost). [shown] Let G : M × O →
 M × O be one-to-one, written G(x, o) = (g(x, o), h(x, o)), and let J ⊆ M × O be a set of joint
@@ -9573,9 +9653,7 @@ natural unit of the memory’s entropy lost, on average. What would contradict t
 closed system whose step concentrates the even spread; collapse models that thermalize toward
 a temperature of their own are of that kind, and collapse models whose averaged equation takes
 the evenly mixed state to itself are not.
-
-                                                   174
-Remark 26.10 (The physical Church–Turing thesis for final answers). [assumed once, as the
+Remark 26.10 (The physical Church–Turing thesis for final answers). [assumed once, as the
 hypothesis of Proposition 26.12(c)] Every physical process that computes with final answers
 has an exact description as a machine with one next state for every state, given by a program-
 computable step on a countable set of states, with inputs placed by a computable map, on which
@@ -9583,7 +9661,6 @@ the answer is a computable box that no run from any input ever turns from up to 
 accepted and rejected inputs alike. Proposition 26.11 shows that everything in this statement
 but computability holds by definition of any process with final answers and a next state for every
 state, taken on the states its runs reach from inputs indexed by N, which are countably many.
-
 Proposition 26.11 (Final answers are a reading that never goes back). [shown] Let f : S → S,
 a set of starts, and an answer q : S → {⊥, yes, no} be given, ordered by ⊥ ≤ yes, ⊥ ≤ no and
 each value below itself. On the states reachable from the starts, q is final (once q(s) is yes or no,
@@ -9594,19 +9671,17 @@ Proof. If q(s) = ⊥ the inequality holds; if q(s) is yes or no, q(s) ≤ q(f (s
 q(f (s)) = q(s).
 
 Argued in Chapter 23 of the book.
-
 Proposition 26.12 (What a final answer accepts). [shown] Let f : S → S on a countable S
 coded in N, ι : N → S, and a box r, all computable, with r(f n (ι(x))) = yes ⇒ r(f n+1 (ι(x))) = yes
 for every x, n. Let A = {x : ∃n r(f n (ι(x))) = yes}.
 
  (a) A is listable: some program lists exactly the elements of A.
-
  (b) Every listable set is the set A of such a description.
-
  (c) Given the statement of Remark 26.10, every set that a physical process accepts with final
      answers is listable.
 
- (d) The condition on rejected inputs is needed: the reading that starts at no, is yes while
+                                                   176
+ (d) The condition on rejected inputs is needed: the reading that starts at no, is yes while
      program x is running, and falls to no for good when it stops, is yes for good exactly on the
      programs that never stop, and that set is not listable.
 
@@ -9629,8 +9704,7 @@ and every w ∈ Σ, the map equal to t except that at (q, a) it writes w is a ta
 mark, the model contains tables that rub it out and tables that print it with no check before; no
 condition of the model makes a mark, once written, stay.
 
-                                                175
-Proof. Every map of that type is a table.
+Proof. Every map of that type is a table.
 
 Remark 26.14 (Turing’s own record). [cited (Turing, 1936)] Turing’s 1936 machines write the
 figures of the computed sequence on alternate squares, and of the rest he wrote, “It will only be
@@ -9661,7 +9735,9 @@ starts {(s, no) : s ∈ S}. Then:
 
  (a) (Ŝ, I, δ̂, r̂, ĉ) with those starts is a Thiele machine;
 
- (b) through the window π(s, β) = s, every run of it is a run of (S, I, δ): π(run(τ ′ , (s, β))) =
+
+                                                   177
+ (b) through the window π(s, β) = s, every run of it is a run of (S, I, δ): π(run(τ ′ , (s, β))) =
      run(τ ′ , s) for every τ ′ , s, β;
 
  (c) (s, no) and (s, yes) have the same picture and different readings, so no function of the
@@ -9685,8 +9761,8 @@ out : S → Y , and write sn = run(ιn , in(x)). The machine computes a relation
 (ι, in, H, out) when in(x) ∈ S0 for every x, and (x, y) ∈ f exactly when some n has sn ∈ H,
 out(sn ) = y and sk ∈/ H for every k < n.
 
-                                                   176
-Which photograph did I give you? Take the table with no instructions in it. Our clerk
+
+Which photograph did I give you? Take the table with no instructions in it. Our clerk
 has already stopped. Take a photograph of the tape, the pencil and the clerk’s place in the
 rulebook. Press the button once. Take another photograph. I defy you to put them in order.
 Nothing in either picture moved. Yet in the first trial I stopped before pressing, with the cup
@@ -9712,35 +9788,36 @@ the tape t. A program is a program of the language whose statements add one to a
 one from it (stopping at zero), test it for zero, loop while it is not zero, and run statements in
 order.
 
- (a) (every Turing machine) Let δ be any table. The machine on pairs of a configuration and a
+
+
+                                                 178
+ (a) (every Turing machine) Let δ be any table. The machine on pairs of a configuration and a
      box, whose one move takes a step of δ (staying put once halted) and puts the box up, priced
      1, read through the box, with the configurations with the box down as starts, is a Thiele
      machine. It computes {(w, t) : δ : w ⇓ t}, with the move, the start configuration on w with
      the box down, the halted configurations and the tape as ι, in, H and out.
 
- (b) (one universal machine) There are one finite table U , a map c from a finite table and an
-     input to an input, and a map r from tapes to tapes, such that for every finite table M ,
-     input w and tape t: M : w ⇓ t exactly when U : c(M, w) ⇓ t′ for some t′ with r(t′ ) = t.
-     The one Thiele machine that (a) builds from U computes, from the pair (M, w), the tapes
-     t with M : w ⇓ t, for every finite table M .
+  (b) (one universal machine) There are one finite table U , a map c from a finite table and an
+      input to an input, and a map r from tapes to tapes, such that for every finite table M ,
+      input w and tape t: M : w ⇓ t exactly when U : c(M, w) ⇓ t′ for some t′ with r(t′ ) = t.
+      The one Thiele machine that (a) builds from U computes, from the pair (M, w), the tapes
+      t with M : w ⇓ t, for every finite table M .
 
- (c) (the converse) Call a Thiele machine effective when its states, moves and readings have
-     number codes and programs compute the code of δ(s, i) from the codes of s and i, the price
-     c(i) from the code of i, and the code of r(s) from the code of s. Then one finite table, given
-     the code of s and the codes of a list of moves τ , halts with the codes of run(τ, s), its total
-     price and its reading on its tape. If moreover the machine computes f by (ι, in, H, out)
-     and programs compute the code of in(x) from a code of x, whether s ∈ H from the code
-     of s, and an injective code of out(s) from the code of s, then a finite table, started on the
-     code of x, halts with the code of y readable from its tape exactly when (x, y) ∈ f ; and U
-     does the same, given that table.
+  (c) (the converse) Call a Thiele machine effective when its states, moves and readings have
+      number codes and programs compute the code of δ(s, i) from the codes of s and i, the price
+      c(i) from the code of i, and the code of r(s) from the code of s. Then one finite table, given
+      the code of s and the codes of a list of moves τ , halts with the codes of run(τ, s), its total
+      price and its reading on its tape. If moreover the machine computes f by (ι, in, H, out)
+      and programs compute the code of in(x) from a code of x, whether s ∈ H from the code
+      of s, and an injective code of out(s) from the code of s, then a finite table, started on the
+      code of x, halts with the code of y readable from its tape exactly when (x, y) ∈ f ; and U
+      does the same, given that table.
 
 So the two models compute the same relations; Thiele machines compute nothing beyond Turing
 machines. What separates the models is part (c) of Theorem 26.16: the box and the price, which
 no function of the tape’s picture gives.
 
-
-                                                 177
-Proof. (a) The box only goes up, the first move from a start raises it, and every move costs 1;
+Proof. (a) The box only goes up, the first move from a start raises it, and every move costs 1;
 once the box is covered, the moves are exactly the steps of δ, so the run stops at the step where
 δ halts, with the same tape.
 (b) Write an interpreter for finite tables as a program: it keeps the table, the state and the three
@@ -9763,39 +9840,37 @@ What a run computes
 
 Throughout, (S, I, δ) is any machine, with no condition on S or I. Write s ⇝ t when t = run(τ, s)
 for some list of moves τ , the empty list included.
-
 Definition 26.19 (A question, kept and open). [chosen] A question is a subset Q ⊆ S; its
 answer at s is whether s ∈ Q. The answer is kept at s when t ∈ Q ⇔ s ∈ Q for every t with
-s ⇝ t, and open at s when some t with s ⇝ t has t ∈ Q ̸⇔ s ∈ Q. Write K(s) for the set of
+
+                                                179
+s ⇝ t, and open at s when some t with s ⇝ t has t ∈ Q ̸⇔ s ∈ Q. Write K(s) for the set of
 questions kept at s.
 
 Theorem 26.20 (What a run settles). [shown] For every machine (S, I, δ):
 
  (a) (kept never goes back) K(s) ⊆ K(δ(s, i)) for every s and i;
 
-  (b) Q ∈ K(s) exactly when any two looks from s on agree: t ∈ Q ⇔ u ∈ Q whenever s ⇝ t
-      and s ⇝ u;
+ (b) Q ∈ K(s) exactly when any two looks from s on agree: t ∈ Q ⇔ u ∈ Q whenever s ⇝ t
+     and s ⇝ u;
 
-  (c) if s ⇝ t, then K(t) ⊆ K(s) exactly when t ⇝ s; and some question open at s is kept at t
-      exactly when t ̸⇝ s. In particular the move i at s settles a question that was open exactly
-      when there is no way back from δ(s, i) to s;
+ (c) if s ⇝ t, then K(t) ⊆ K(s) exactly when t ⇝ s; and some question open at s is kept at t
+     exactly when t ̸⇝ s. In particular the move i at s settles a question that was open exactly
+     when there is no way back from δ(s, i) to s;
 
  (d) (any record) if a reading r : S → (R, ≤) into a preorder satisfies clause (i) of Definition 3.2,
      then s ⇝ t and r(t) ̸≤ r(s) give t ̸⇝ s; and for every a ∈ R and every s with a ≤ r(s), the
      question {z : a ≤ r(z)} is kept at s;
 
-  (e) (the machine read through what is kept) take the reading s 7→ K(s), ordered by inclusion, a
-      price list c and starts S0 . This is a Thiele machine exactly when c(i) ≥ 1 for every move i
-      that has some s with δ(s, i) ̸⇝ s, and some s0 ∈ S0 has a t with s0 ⇝ t and t ̸⇝ s0 . With
-      c ≡ 0 and such an s0 , clauses (i) and (ii) of Definition 3.2 hold and clause (iii), the toll,
-      fails.
+ (e) (the machine read through what is kept) take the reading s 7→ K(s), ordered by inclusion, a
+     price list c and starts S0 . This is a Thiele machine exactly when c(i) ≥ 1 for every move i
+     that has some s with δ(s, i) ̸⇝ s, and some s0 ∈ S0 has a t with s0 ⇝ t and t ̸⇝ s0 . With
+     c ≡ 0 and such an s0 , clauses (i) and (ii) of Definition 3.2 hold and clause (iii), the toll,
+     fails.
 
 Proof. Draw the run from s to t. From t you can carry on along any legal path. Every place you
 could then see was already somewhere you could reach from s, by taking the drawn run first.
-
-
-                                                178
-(a) and (b). A question kept at s has the same answer everywhere you can reach from s. The
+(a) and (b). A question kept at s has the same answer everywhere you can reach from s. The
 first step can only take possible futures off that list. The question therefore stays kept. Any
 two looks from s on agree. Conversely, if any two looks agree, take the first look right now at s.
 Every later one agrees with it. That’s the definition of kept.
@@ -9819,7 +9894,10 @@ zero and that same run still rises, but its raising move goes unpaid.
 Theorem 26.21 (One rule: the late look). [shown] Let f : S → S and xn = f n (x0 ), with no
 condition on S.
 
- (a) For a question Q, there is a tick T with xt ∈ Q ⇔ xT ∈ Q for every t ≥ T exactly when Q
+
+
+                                                180
+ (a) For a question Q, there is a tick T with xt ∈ Q ⇔ xT ∈ Q for every t ≥ T exactly when Q
      is kept at xT for some T .
 
  (b) Some question open at x0 is kept at some xT exactly when xn ̸= x0 for every n ≥ 1.
@@ -9846,12 +9924,11 @@ today’s textbooks give it] Let f : S → S and xn = f n (x0 ).
      holds exactly when the question Ba = {s ∈ H : o(s) = a} holds and is kept at some xT . If
      x0 ∈/ H and the run stops showing a, then Ba is open at x0 .
 
-
-                                               179
- (b) (figures) Let ϕ : S → F ∗ give the figures printed so far, in order, with ϕ(f (s)) al-
+ (b) (figures) Let ϕ : S → F ∗ give the figures printed so far, in order, with ϕ(f (s)) al-
      ways an extension of ϕ(s), as in Remark 26.14. For a word w ∈ F ∗ , the question
      {s : ϕ(s) begins with w} is kept at every state where it holds. So the sequence computed
      begins with w exactly when that question holds and is kept at some xT .
+
  (c) (the limit) Let γ : S → A be the guess a state shows. The run computes a in the limit when
      γ(xt ) = a for every t from some T on. That holds exactly when the question {s : γ(s) = a}
      holds and is kept at some xT .
@@ -9859,12 +9936,16 @@ today’s textbooks give it] Let f : S → S and xn = f n (x0 ).
 Proof. (a) A stopped state steps to itself, so from xT ∈ H the run stays at xT and every question
 is kept there; Ba fails at x0 ∈
                               / H and holds at xT . (b) By induction along the run, a word that
-ϕ(s) begins with is one ϕ(f n (s)) begins with. (c) is Theorem 26.21(a) for that question, with
+ϕ(s) begins with is one ϕ(f (s)) begins with. (c) is Theorem 26.21(a) for that question, with
+                              n
+
 the answer yes.
+
 Definition 26.23 (What a run computes). [chosen (a meaning)] What the run of f from x0
 computes is the set of questions that are open at x0 and kept at some xT , each with the answer
 it is kept at. For a machine with several moves, what a run from s to t has computed is the set
 of questions open at s and kept at t.
+
 Remark 26.24 (Why that meaning). [shown that the three definitions fit it; the choice of the
 word is the author’s] By Proposition 26.22, under the stopping definition, under Turing’s and
 under the limit definition, “the run computes a” says that a named question holds and is kept
@@ -9873,7 +9954,9 @@ starts running and later stops with a on its display), it is among those of Defi
 Theorem 26.21(a), a question is kept from some tick on exactly when whoever looks at any later
 tick gets the same answer. For a question that no tick keeps, the same clause gives, in classical
 logic, a later look that disagrees after every tick, and by clause (c) a machine of finitely many
-states on which no two arrows meet is back at its start again and again. A read scheduled at a
+
+                                              181
+states on which no two arrows meet is back at its start again and again. A read scheduled at a
 particular tick is a different criterion: it can succeed on such a cycle even when the displayed
 answer changes afterward.
 Proposition 26.25 (Two cases that press on that meaning). [shown]
@@ -9889,6 +9972,7 @@ Proposition 26.25 (Two cases that press on that meaning). [shown]
 
 Proof. (a) Induct on the run: a move is undone by a move, and runs compose. (b) f (s) = f (f (s))
 with s ̸= f (s). (c) is one direction of Theorem 26.20.
+
 Remark 26.26. So a machine of finitely many states on which no two arrows meet (Theo-
 rem 26.21(c)), and on any number of states a machine that may itself make the move undoing
 each step, as a quantum circuit before it is measured may by (a), computes nothing in the sense
@@ -9898,8 +9982,8 @@ server that returns to the state it left has settled nothing alone; the pair it 
 keeps the reply has. A one-to-one machine on infinitely many states can settle things, by never
 repeating a state (Proposition 4.5).
 
-                                               180
-26.1    What did the reader get?
+
+26.1    What did the reader get?
 
 Put two boxes on the table. Press either button and the box prints zero. One of them also adds
 one to a counter inside, starting at zero. After the first press that counter will never again read
@@ -9921,7 +10005,9 @@ before the run and none left after it. A later step that only takes possibilitie
 guarantee.
 Suppose two boxes can show different things. Can you always find a test that tells their
 guarantees apart? If the first box can show a four and the second can’t, accept anything except
-four. The second box is sure to pass. The first might fail. Pick any reading that belongs to
+
+                                               182
+four. The second box is sure to pass. The first might fail. Pick any reading that belongs to
 just one box and that trick works. It takes permission to choose the test. If the only question
 allowed is whether the number is even, a box that always shows two and one that always shows
 four both pass.
@@ -9947,10 +10033,7 @@ telling you when to look is part of the job. Or let a reader copy the first answ
 cell that nobody can overwrite. Any later look at that cell gives the same answer. If looking
 before the copy could have shown an empty cell, the copy is where the reader first gained that
 guarantee.
-
-
-                                               181
-Read a stream instead. Once its first ten letters are out, appending more can never change
+Read a stream instead. Once its first ten letters are out, appending more can never change
 those ten. Suppose all ten were zeros. Can you now guarantee that the stream will stay zero
 forever? After any finite number of zeros it could still start printing ones and carry on doing
 that. The stream that prints only zeros does have limit zero. No finite look so far guarantees
@@ -9973,7 +10056,9 @@ Why is that the exact dividing line? Give two states the same name and try a seq
 tells them apart. A clerk working from that one name and those same instructions would have
 to give you two different replies. Now try the other direction. Group together states that agree
 on every such trial. They agree on what you can read now. Press a button on both. They give
-the same reply, and the places they land still agree on every trial. Otherwise you could have told
+
+                                               183
+the same reply, and the places they land still agree on every trial. Otherwise you could have told
 the original states apart by pressing that button first and then running the trial that separates
 the landings. So the clerk can put one button rule beside each group. Any box passing all the
 tests must keep at least one distinct place for each distinguishable group. A finite list of groups
@@ -10000,9 +10085,7 @@ had, including the first reading? If a tape simulator exists, just run it on tha
 Conversely, if we have the program, our clerk can save the starting input and every button
 pressed so far. Each time you press another button, add it to the list, run the program again,
 and read out the new reply and reading. Earlier replies still agree because the box followed the
-
-                                                182
-very same buttons to get there. This clerk may use a ridiculous amount of paper, but every
+very same buttons to get there. This clerk may use a ridiculous amount of paper, but every
 reply arrives after finitely many tape moves. If we also promise a fixed drawer of paper or a
 deadline, we have taken on another job.
 So when the clerk gets the complete effective description, the bit can come back in the simulated
@@ -10024,13 +10107,14 @@ came from specifying the answer to that undecidable question in the button rule.
 its price alone never supplied it.
 What if there is always another room upstairs? Try one latch per floor, with the floor number as
 the program number in that last example. On any one fixed floor a clerk with the right answer
-already written on a card can imitate the latch. Finding the right card for every floor by one
+
+                                                184
+already written on a card can imitate the latch. Finding the right card for every floor by one
 rule is exactly the problem the trick program ruled out. Now build a different tower. Give the
 clerk a working rule for going up a floor, coming back down and reading the lamp there, starting
 from a known ground floor. However many floors there are, every finite visit can be followed one
 instruction at a time. Saying there is always another floor tells us how far we may ask to go.
 What determines whether the clerk can follow is how the answers on those floors are supplied.
-
 Proposition 26.27 (Finite-trial representation). [shown] On reachable states let D(s, w) be the
 complete observed dialogue for the finite command word w, including the initial reading, replies
 and successive readings. Put s ∼ t when D(s, w) = D(t, w) for every w. For deterministic total
@@ -10052,10 +10136,7 @@ command boundaries, and ordinary addition gives the sum of the modeled charges. 
 command stream has the same readings at every finite prefix. This construction requires neither
 a decision procedure for ∼ nor a finite-time verdict about an entire infinite future. Its own tape
 space and running time depend on the routines. For necessity of the dialogue criterion, run the
-
-
-                                                183
-proposed simulator on the supplied finite word and collect its observations. For sufficiency, store
+proposed simulator on the supplied finite word and collect its observations. For sufficiency, store
 (x, w) after each press, append the next button, and compute the complete dialogue again. Its
 prefix is the dialogue already emitted by determinism. Emit the new entry. The empty word
 supplies the initial reading. This construction also works when hidden data have no effective
@@ -10069,7 +10150,6 @@ states, clause (c) of Theorem 26.21 is Zermelo’s recurrence in the finite form
 Whether a question is kept at a given state is not something a program can always decide: for
 the question “stopped,” deciding whether it is kept at no is deciding whether the machine never
 stops (Turing, 1936; the diagonal of Proposition 13.1).
-
 Theorem 26.29 (The direction). [shown, with “computes” as in Definition 26.23] Settling is
 what computing is, and every computer is its shadow. Precisely, for every machine:
 
@@ -10081,14 +10161,15 @@ what computing is, and every computer is its shadow. Precisely, for every machin
       and the machine read through what is kept is a Thiele machine exactly when the moves
       with no way back are priced and some run from a start has no way back;
 
-  (c) if some run from a designated start has no way back, setting every price to zero preserves
-      the kept reading and its reachable rise, and the move that raises it fails the toll;
+                                                185
+ (c) if some run from a designated start has no way back, setting every price to zero preserves
+     the kept reading and its reachable rise, and the move that raises it fails the toll;
 
  (d) on finitely many states with no two arrows meeting, no run computes anything, and a move
      that settles anything lands two states on one;
 
-  (e) every machine with a run that leaves its start is what remains of a Thiele machine when
-      its box is covered and every price is set to zero.
+ (e) every machine with a run that leaves its start is what remains of a Thiele machine when
+     its box is covered and every price is set to zero.
 
 Proof. (a) Theorem 26.20(c) and Theorem 26.21(b). (b) Theorem 26.20(d), (e). (c) Theo-
 rem 26.20(e). (d) Theorem 26.21(c), (d). (e) Theorem 26.16.
@@ -10098,5 +10179,5 @@ Argued in Chapter 23 of the book.
 
 
 
-                                               184
+                                             186
 

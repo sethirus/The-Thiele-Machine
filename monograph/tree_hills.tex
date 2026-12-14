@@ -1,0 +1,98 @@
+\paragraph{Who goes first?}
+I'm going to need four pennies. You'll need five. We've got six.
+
+I can almost hear the drawer opening. Hang on a minute. Here's what
+each of us actually does. Read across. Each number tells you how many
+pennies are out on that side after a move. I've put in the two zeros
+so we have somewhere to start.
+\[
+\begin{array}{c|rrrrrrrrr}
+\text{me}&0&1&2&3&4&3&2&1&2\\
+\text{you}&0&1&2&3&4&5&4&3
+\end{array}
+\]
+If you do your whole job first, you'll have three pennies down when I
+ask for four. Try it the other way round. I can come down from four to
+one, let you go up to five and back down to three, then put my last
+penny down. We fit. I was in such a hurry to tell you how many pennies
+I needed that I forgot to mention how many I'd be giving back.
+
+Joseph Liu studied how to share space between branches of a calculation.
+Here's his hill and valley rule. On each list look ahead to the highest
+number still to come, then to the lowest number from there on. Use the
+last occurrence in either tie. That's one hill and its valley. Write down
+the drop. Mine is three, yours is two. Let the bigger drop go first,
+right through to its valley. Leave the other finger where it is. Compare
+again. Either side can win a tie. A hill can end right at its top, with
+a drop of zero. Finish any list that's left.
+
+\paragraph{What does that save us?}
+A friend turns up with a third list. Do we have to unpick our arrangement
+and try every possible way of taking turns all over again?
+
+Here's a promise we can make that friend. Look at any instant on a list.
+If we get as high as $u$ there and never go below $i$ from there on,
+including that instant, write $(i,u)$. Call $i$ the floor. You may
+lower either number in a true report. For example, the 4 on my list
+gives $(1,4)$ and the 5 on yours gives $(3,5)$. The floor can be zero.
+
+Two kinds of report are unavoidable on the combined list.
+\begin{enumerate}
+\item Every report from either side still holds. The other side
+can only add pennies.
+\item Take $(i,u)$ on my side and $(j,v)$ on yours. We owe
+\[
+                \bigl(i+j,\ \min(u+j,\ i+v)\bigr).
+\]
+Why the smaller number? If my high comes second, your $j$ pennies
+are already spoken for. If yours comes second, so are my $i$. From
+the later high on we owe both floors. Our two reports force
+$(4,6)$. So even if we change hands after every single move, five
+pennies won't do.
+\end{enumerate}
+
+Liu's order makes good on those reports and their weakenings
+\emph{without adding a single other one}. To see it, catch me anywhere
+in a stretch I've been given. Say my hill is $u$ and its valley $i$.
+You're waiting at $j$. Our total can be at most $u+j$. By the time
+I reach my valley it'll be $i+j$, so no floor promised where you caught
+me can exceed that. If you're still at zero, my own report covers both
+numbers. Otherwise, what was the last hill $v$ that brought you to $j$?
+
+The hills on either list can only get lower or stay put. The valleys
+can only get higher or stay put. So the drops on each list never grow.
+Taking the larger available drop each time means your earlier drop
+$v-j$ was at least my present $u-i$. In other words, $u+j\le i+v$.
+Our second rule therefore already gives $(i+j,u+j)$. It covers every
+instant in my stretch. The argument works just as well when it's your
+turn. If neither of us moves, there's only $(0,0)$.
+
+Now give the combined list to our friend. Whatever reports another
+arrangement could have spared us, this one spares us too. So if any
+arrangement fits beside the third list, ours does, by the two-finger
+test. And if we replace a branch by one making fewer reports, both
+rules above have fewer demands to pass on. This is why we can use
+the calculation again one storey up. We still have to check that
+the spots we leave occupied are the ones the next job calls for.
+
+\paragraph{A way of seeing the comparison.}
+Put two lists starting at zero side by side. Let either finger wait as
+often as you please. Can we get both to the end keeping the first
+number at most the second at every stop? If so, every report on the
+first list holds on the second. When the first finger reaches the
+reported high, the second is at least that high. And from there on the
+second can't dip below the promised floor.
+
+Suppose instead we're given that every report carries over. Keep the
+first finger at zero. Run the second to its greatest number, say $M$.
+From here on read each second number $b$ as the space it leaves unused,
+$M-b$. Now both lists start at zero and the question is exactly whether
+they fit in $M$ places. Each fits alone, since even the first list's
+highest number with floor zero carries over.
+
+Try to catch them with the two-finger test. Suppose the first list
+reaches $u$ with floor $i$, and the unused space reaches $v$ with
+floor $j$. Somewhere on the original second list we reach at least $u$
+and stay at or above $i$ thereafter. If that happens first, $i+v\le M$.
+If the unused space reaches $v$ first, $u+j\le M$. So the test always
+lets us through. Reading $M-b$ as $b$ again gives the promised comparison.

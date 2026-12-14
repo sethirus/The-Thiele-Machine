@@ -367,3 +367,108 @@ Allow time for both compilation and the independent kernel pass.
 python3 research/uncomputation/tree_clock_tools/checked/check_seven.py
 python3 -m pytest --strict-backends --require-passes tests/test_tree_seven.py
 ```
+
+
+## Who goes first?
+
+Run `python3 checked/check_hills.py` here with Coq 8.18. The replay
+starts with the two-list fit test and compiles [Hills](checked/Hills.v)
+and [Match](checked/Match.v) in fresh space before kernel checking.
+
+List the occupancy after each move including the initial zero. At a
+position on the list, record both the current load and the smallest load
+from there to the end. Either number can be weakened. A higher entry is
+useful as a lower bound only while its accompanying floor is respected.
+
+* `one_walk` realizes exactly the reports forced by the two input lists.
+  When the two peaks occur in different orders, the price that is forced
+  is the smaller of the two sums. Taking blocks in decreasing order of
+  drop attains all those requirements on one walk.
+* `matching` identifies inclusion of reports with the two-finger comparison.
+  `universal` gives a single interleaving below all competitors.
+  `substitute` allows both input profiles to improve before merging.
+
+[Independent tests](../../../tests/test_tree_hills.py) enumerate schedules
+on short lists, including repeated zeros and ties. They compare the reports
+with the turning points printed by `liu_merge`. The general proofs apply to
+lists of arbitrary finite length. They do not certify the implementation
+of `thr4.py` or license substituting a board with different occupied nodes.
+
+## Computing the two thresholds from reports
+
+From this directory, compare the two calculations.
+
+```sh
+python3 thr4.py 9 53
+g++ -O2 -std=c++17 thresholds/reports.cpp -o /tmp/tree-reports
+/tmp/tree-reports
+```
+
+The first calculation keeps hills and valleys and compares two lists by
+moving fingers along them. The second keeps the largest high for every
+surviving floor. It combines reports using the two compulsory sums in
+[Hills](checked/Hills.v). The limit of 53 places suffices for this table
+because an already higher peak cannot be reduced by interleaving a second
+list or adding a parent. The program stops if either threshold exceeds
+that limit.
+
+Track the number kept permanently alongside the load at the end. Putting
+the parent down takes one place beyond the two final counts. With the
+parent kept, all lifts due at this parent can now run. They reduce the
+final count to the number kept. With the parent still due for a lift,
+the children must stay in place. For the two floor tests both child roots
+must be available as retained results. Prune within each class only.
+
+A failed shortcut compared those classes directly. A leaf waiting to be
+lifted had the same load list and fewer permanent pennies than a retained
+leaf, so it could displace a required result. The missing options give
+thresholds 7 and 8 at height three where 6 and 7 suffice. The
+[regression test](../../../tests/test_threshold_reports.py) repeats this
+mistake in a temporary copy. Numerical agreement through height nine
+does not certify the move normalization, the two classes or the pruning
+implementation. These remain under T35-ROOM.
+
+## Bringing a lift forward
+
+This step of T35-ROOM is in review. Run `python3 checked/check_early.py`
+for the [proof](checked/Early.v) against the original `legal` predicate.
+In a play starting empty with at most two toggles of each node, the first
+toggle places it and the second lifts it. Record the order of placements
+and the occupied spots at the end.
+
+Suppose we can put our finger on a held penny and see a lift of it coming
+up. No move in between changes that penny or uses it as a child. Can we
+lift it now?
+
+Every child of this penny had to be there at its placement and must
+be there for the lift. A child couldn't disappear in between and then
+return. That would require placing the child twice. So the lift is
+legal now. Perform it. Until the old lift, we have the same board as
+before with just this one penny missing. All the intervening moves
+are still legal, and a placement has at least as much space. Skip the
+old lift. We are back on the original board.
+
+Count how many moves follow each placement and add those counts.
+Bringing the lift forward decreases this number by one for every
+placement it passes. If it passes any placement, make the exchange.
+There are finitely many pairs of cuts to check and the number cannot
+decrease forever. [Early.normalize](checked/Early.v) therefore gives
+a legal play of the same length and final board, with the same placements
+in order, in which no such lift can pass a placement.
+
+For a lifted child with a unique parent that was touched, the parent's
+last toggle precedes the lift. Any later toggle would require a child
+that can never come back. Immediately after that last toggle the child
+is still there. Until the lift nothing can use it. By normalization
+there are only lifts in between. This is `Early.by_parent`. On a tree
+whose root stays, follow these parents up to the first retained one.
+The pending lifts in that chain belong to the same gap after its
+placement, in parent-before-child order.
+
+Try the heap numbered 0 through 6. Toggle 3, 4, 1, 3, 5, 6, 2, 0, 3, 1.
+The second placement of 3 makes the last lift possible. Bring that lift
+forward across the replacement of 3 and it fails. The
+[tests](../../../tests/test_tree_early.py) include this boundary and
+the place-once finishes with the root kept on seven nodes. The formal
+proof still needs to be joined to the parent recursion and the retained
+count comparison in both printed editions.

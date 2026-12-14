@@ -126,9 +126,19 @@ T(h)&3&4&6&8&13&18&26&36&52\\
 \]
 \end{theorem}
 \begin{proof}[Outline]
-In a place-once play the subtree of $v$ is complete before $v$ is placed and only loses pennies afterwards. Every lifted node has a nearest ancestor that is never lifted; moving each such lift to just after that ancestor's placement, from the top down, keeps the play legal and lowers no count. The held counts of $v$'s subtree are then an interleaving of its children's count sequences followed by one step for $v$. Order sequences by a monotone matching that puts one below the other everywhere. Cut each sequence into hills and valleys. For two sequences, Liu's merge \cite{liu}, taking segments in order of decreasing drop, lies below every interleaving: moving straight from a hill to its valley only lowers the profile, and an exchange of adjacent segments from different sequences that puts the larger drop first never raises it. Liu's setting fixes which nodes are retained. Here that choice is handled by keeping every undominated sequence in a recursion over heights, and each kept sequence is realized by a play. The recursion gives the table.
+In a place-once play, each child must be held at the placement of its parent and again at the parent's lift, if any. It stays throughout that interval. Thus every lifted node has a nearest retained ancestor. Move its lift to just after that ancestor's placement, ordering the lifts there from parent to child. All descendants were placed before the ancestor. At each lift the required children are still there, and the parent has finished using the node. Moving lifts earlier never increases the number held after any fixed number of placements and their associated lifts.
+
+Here is the merge argument for any two fixed load lists starting at zero. Record $(i,u)$ if some entry reaches at least $u$ and from that entry on the load stays at least $i$. Every interleaving inherits the reports of each list. From $(i,u)$ on one and $(j,v)$ on the other it also inherits
+\[
+             (i+j,\min(u+j,i+v)).
+\]
+At the later of the two entries the earlier floor is still due.
+
+These reports and their coordinatewise weakenings suffice. On each unfinished list take the last remaining maximum and the last subsequent minimum, including the maximum itself. Advance through that minimum on the side with the larger drop, breaking ties either way (Liu's merge \cite{liu}). Drops never increase, since the maxima cannot rise and the minima cannot fall. During a stretch to peak $u$ and valley $i$ with the other side waiting at $j$, every report is bounded by $(i+j,u+j)$ since the stretch ends at $i+j$. For $j=0$ this is inherited directly. Otherwise the preceding opposite peak $v$ satisfies $v-j\ge u-i$, so the pair rule already gives this bound. The all-zero start is immediate. Thus a single interleaving minimizes all these requirements simultaneously, and replacing either input by one with a subset of its reports preserves the comparison.
+
+The tree recursion additionally chooses the retained nodes. Interleave the child lists, place the parent and include the lifts due at that placement. Keep the undominated lists for each required handoff. The full recursion and numerical thresholds are discussed in the notes accompanying \cite{thiele}.
 \end{proof}
-Through height five the table agrees with the exhaustive search, and through height six with an independent recomputation. The reach rooms through height six are also Coq-checked (T27 of \cite{thiele}). Plays meeting the floors at height seven in 26 and 27 slots take 484 and 965 ticks. The full proof is in the repository notes cited in \cite{thiele}; it has not been machine-checked.
+Through height five the table agrees with the exhaustive search, and through height six with an independent recomputation. The reach rooms through height six are also Coq-checked (T27 of \cite{thiele}). Plays meeting the floors at height seven in 26 and 27 slots take 484 and 965 ticks. The two-list comparison has been machine-checked. The full tree recursion still needs formal verification.
 
 At the least reach room $S$ there is also a split. With $R(k,a,c)$ the least ticks to hold the height-$k$ root among at most $c$ pennies in $a$ slots,
 \[

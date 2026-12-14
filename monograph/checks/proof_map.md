@@ -25,6 +25,9 @@ The [ten-place price tables](../tree_ten.tex) and [the handoff](../tree_spare.te
 
 [Stop the film](../tree_seven.tex) proves the height-seven lower bound for any order of the moves. [Recover](../../research/uncomputation/tree_clock_tools/checked/Recover.v) reads an isolated walk back into heap moves. [Watch.split_bound](../../research/uncomputation/tree_clock_tools/checked/Watch.v) carries the last full branch argument through every step, resetting a branch whenever it empties. [Seven.time7_10](../../research/uncomputation/tree_clock_tools/checked/Seven.v) and [Room7.minimum_room7](../../research/uncomputation/tree_clock_tools/checked/Room7.v) establish exactly 1,534 steps with ten places and impossibility in fewer. [Budget.wrong_stock](../../research/uncomputation/tree_clock_tools/checked/Budget.v) disproves the old restriction on the first branch in part (v) of the specification. [Replay](../../research/uncomputation/tree_clock_tools/checked/check_seven.py).
 
+For the merge in T35, [Who goes first?](../tree_hills.tex) gives one order that minimizes the high above every lasting floor at once. [Hills.one_walk](../../research/uncomputation/tree_clock_tools/checked/Hills.v) includes the individual reports, the two possible orders of the highs and the construction in decreasing order of drop. [Match.matching, Match.substitute and Match.third](../../research/uncomputation/tree_clock_tools/checked/Match.v) prove the comparison by pausing either finger, and replacement on independent branches. [Rebuild and check](../../research/uncomputation/tree_clock_tools/checked/check_hills.py). This covers the merge for fixed lists. Moving lifts earlier on a tree and pruning the list of possible retained sets are separate obligations in T35-ROOM.
+
+
 
 
 | # | Ch. | Claim | Kind | Python | Gallina | Status |

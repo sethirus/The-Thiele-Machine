@@ -70,7 +70,7 @@ Both bounds are checked in Coq for any tree in which a node needs its children, 
 
 R(h, S) = C(h − 1, S) + R(h − 1, S − 1, S − 2) + 1.
 
-That is: get the left child alone, then reach the right child in the remaining room while leaving one slot spare, then place the root. It holds for every height from 2 to 6. At height 6 it predicts the searched value from height-5 numbers alone: 339 + 191 + 1 = 531. If it holds at height 7, whose least reach room is 10, it predicts 1,001 + 532 + 1 = 1,534 moves, since holding the height-6 root among at most 8 pennies in 9 slots takes 532. That case is beyond the search. With more room it fails, because leftover pennies on the left can then be cleared while the right side works (height 3 at 6 slots takes 24, against 26 for the split).
+That is: get the left child alone, then reach the right child in the remaining room while leaving one slot spare, then place the root. It holds for every height from 2 to 6. At height 6 it predicts the searched value from height-5 numbers alone: 339 + 191 + 1 = 531. At height 7 the least reach room is 10 and the split gives 1,001 + 532 + 1 = 1,534 moves, since holding the height-6 root among at most 8 pennies in 9 slots takes 532. The [last full branch](tree_clock_tools/checked/Seven.v) proves this minimum even with arbitrary switches, and [Room7](tree_clock_tools/checked/Room7.v) excludes nine places. With more room it fails, because leftover pennies on the left can then be cleared while the right side works (height 3 at 6 slots takes 24, against 26 for the split).
 
 **Clean is not reach followed by its reverse.** Reaching the root and then undoing everything else costs 2(ready + 1) − 1, where ready is the least moves to hold both children of the root in S − 1 slots. That matches the clean clock with spare room, but at tight room the best clean play is shorter: 53 against 55 at height 3 with 6 slots, 155 against 165 at height 4 with 7, and 429 against 479 at height 5 with 8. The best plays clear the subtrees in a different order on the way down than on the way up.
 
@@ -258,7 +258,7 @@ In such a play a lifted node's children stay held for its whole lifetime, and a 
 
 1. Every node below v is placed before v, and after v is placed its subtree only loses pennies.
 2. Every lifted node has a nearest ancestor that is never lifted, and the lift comes after that ancestor is placed. Moving each such lift to just after that placement, from the top down, keeps the play legal and never raises the count at any time.
-3. After that, the held counts of v's subtree are an interleaving of its two children's sequences, followed by one step for v itself. That is exactly the recursion.
+3. After that, the held counts of v's subtree are an interleaving of its two children's sequences, followed by the placement of v and, if v stays, the lifts assigned to it. If v is due to be lifted later, pass the count of pending lifts to its parent.
 
 Order sequences by x ≼ y when a monotone matching of their positions puts x at or below y everywhere. Then ≼ keeps maxima and endpoints, survives appending, and composes: interleavings of smaller sequences can be matched below interleavings of larger ones. The key lemma is that for two sequences cut into hills and valleys, Liu's merge is ≼ every interleaving of them. Moving each sequence straight from a hill to its valley only lowers the profile, and swapping two adjacent segments from different sequences so that the one with the larger drop goes first never raises it, with an explicit matching of seven positions. Sorting by drop gives Liu's order. Liu proved his merge optimal for one fixed set of nodes kept to the end. The choice of which nodes to keep is the extra step, handled by keeping every undominated sequence in the recursion. By induction every place-once play is matched from above by one the recursion keeps, and each of those is realized by a play. So the recursion gives the least peaks exactly:
 
@@ -267,7 +267,7 @@ Order sequences by x ≼ y when a monotone matching of their positions puts x at
 | reach threshold | 3 | 4 | 6 | 8 | 13 | 18 | 26 | 36 | 52 |
 | clean threshold | 3 | 5 | 7 | 9 | 13 | 19 | 27 | 37 | 53 |
 
-Through height 5 these match the exhaustive search, and through height 6 an independent recomputation (`tree_clock_tools/thresholds/burst2.py`). The lemma is also checked against every interleaving of 1,200 random pairs (`l2check.py`).
+Through height 5 these match the exhaustive search, and through height 6 an independent recomputation (`tree_clock_tools/thresholds/burst2.py`). The fixed-list merge now has a [general proof and kernel replay](tree_clock_tools/README.md#who-goes-first). It uses the last high above each lasting floor instead of sorting by adjacent exchanges. The proof still leaves the tree-specific normalization and the arithmetic of the recursion for formal review.
 
 [Tools and plays](tree_clock_tools/README.md)
 
