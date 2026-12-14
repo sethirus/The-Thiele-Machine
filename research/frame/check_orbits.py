@@ -4,10 +4,14 @@ from pathlib import Path
 import subprocess
 from tempfile import TemporaryDirectory
 
+from check_two_budgets import ESTIMATE, THEOREMS
+
 HERE = Path(__file__).resolve().parent
 LEAN = HERE.parents[1] / "monograph/checks/lean"
 
 CHECKS = {
+    **{name: {name: " ".join(THEOREMS[name])}
+       for name in (*ESTIMATE, "Spill", "PairTest")},
     "TwoBudgets": {"TwoBudgets": "tilt mirror accumulate spill logarithmic upper"},
     "TwoWires": {"TwoWires": "codewords norm involution forward reverse distinct"},
     "Tilt": {"Tilt": "test"},
@@ -43,6 +47,11 @@ CHECKS = {
         "Packet": "paid layer",
     },
     "OrbitClock": {"Tuesdays": "step clock", "Fraction": "cap"},
+    "OrbitWeights": {
+        "Signed": "normalize packet cost exact empty",
+        "PositiveDay": "wash covers sum before budget cost missing build",
+    },
+    "OrbitReserve": {"OrbitReserve": "nonneg gaps room missing selected from_readings"},
 }
 
 
@@ -65,7 +74,7 @@ def main():
             if result.returncode or result.stdout.splitlines() != expected:
                 raise RuntimeError(f"Unexpected proof report for {module}:\n" + result.stdout)
             print(f"{module} checked {len(expected)} reports.", flush=True)
-    print("Checked the classical comparison and conditional clock. The spectral mapping is separate.")
+    print("Checked the signed weights and both sealed allowances. The spectral mapping is separate.")
 
 
 if __name__ == "__main__":

@@ -76,14 +76,34 @@ axiom, skipped report or compiler diagnostic fails the check.
    noisy tick. This disproves the availability of a common basis
    for every encoding. It does not violate the general lifetime bound.
 
+8. [Sorting the weights](OrbitWeights.lean). For each group we start
+   with a signed weight z and a reference weight w. We require
+   |z| ≤ 2w. The fair wash of the signed weights is nonnegative,
+   so the positive pile covers the negative one. Signed.packet
+   constructs both lotteries and their comparison law. A pile of
+   weight zero can use a fair lottery. Multiplying it back by zero
+   restores each original entry. PositiveDay.build removes a whole
+   family only after proving that it contributes zero to the reference
+   weight, cost and loss. The missing mass is calculated for every p.
+9. [Accounting for skipped ticks](OrbitReserve.lean). Choose any
+   subset of the run. The amount lost during the noise alone is
+   nonnegative. A local control can only lose more. Sum over the
+   chosen ticks and put back the others to get an upper bound of
+   one half. The analogous calculation for room uses the one-site
+   estimate and the assumption that every control preserves the
+   identity matrix. The final Bell test supplies the required gap
+   at every selected tick. OrbitReserve.from_readings uses these
+   bounds without an assumption on the total cost or total loss.
+
 ## What still has to be joined
 
-The data in Packet.Family and Tuesdays.Day are inputs to the last two
-steps. A complete replay must build them from the actual partial
-transpose and the joint eigenspaces at each qualifying layer. In
-particular the scalar inequalities on each group, the entropy charge,
-the exact negative mass and both whole-run allowances have to follow
-from that construction. Check the common basis for the attaining code
-with its retained notes and the map from the real two-wire coordinates
-to the complex channel conventions. Until those connections are checked,
-PHASE-ORBITS remains open.
+The precise single-tick obligation is OrbitReserve.rows. Construct the
+groups from the joint eigenspaces of the actual partially transposed
+table. Show that their signed weights satisfy the pointwise bound and
+the wash condition. Verify the negative mass before noise, the negative
+mass after the indicated permutation average, total reference mass one
+and the entropy bound for the group reading. This would discharge
+the remaining input to OrbitReserve.from_readings. Also check the
+common basis for the attaining code with its retained notes and the
+map from the real two-wire coordinates to the complex channel conventions.
+Until those connections are checked, PHASE-ORBITS remains open.
