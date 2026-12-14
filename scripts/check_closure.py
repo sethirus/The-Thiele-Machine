@@ -753,10 +753,30 @@ def replay_tree_seven(root: Path) -> str:
     return "TREE-SEVEN"
 
 
+def replay_phase_cut(root: Path) -> str:
+    """Check the two retained parts against the original conditional estimate."""
+    subprocess.run(["lake", "build", "ThieleBook.SealedMemory"], cwd=root / LEAN, check=True)
+    subprocess.run([sys.executable, "research/frame/check_two_budgets.py", "--retained"],
+                   cwd=root, check=True)
+    room_cases(root, "tests/test_phase_lifetime.py::test_retained_weights_and_loss_without_common_basis",
+               "tests/test_phase_lifetime.py::test_pair_through_encoding_changed_controls_and_local_decoder")
+    return "PHASE-CUT"
+
+
+def replay_phase_code(root: Path) -> str:
+    """Rebuild the sealed protocol, then the construction and its assumption checks."""
+    subprocess.run(["lake", "build", "ThieleBook.SealedMemory"], cwd=root / LEAN, check=True)
+    subprocess.run([sys.executable, "research/frame/check_two_budgets.py", "--construction"],
+                   cwd=root, check=True)
+    room_cases(root, "tests/test_phase_lifetime.py::test_two_votes_in_six_wires_without_reset",
+               "tests/test_phase_lifetime.py::test_reused_voting_wires_with_every_old_note_in_the_box")
+    return "PHASE-CODE"
+
+
 WRITTEN = {
     BOOK: "17f86f958be9a32cfa7bc65146b499f38623f38fa2e53cf792c702a993bb9df8",
     SPEC: "43e9cd7c942c8bcdc15f8b266282b16eebb6cdb518d973db8be4338bcc377c2f",
-    MAP: "f0fa4045dedce530570e58fbea010d5a57af199e2577104863bd642bb4eb1a9b",
+    MAP: "d842ea7e205644ee839a80c1273431077481b4502acb04ff7271cbad2946a392",
 }
 
 TREE_BRANCHES = {
@@ -1027,6 +1047,52 @@ TREE_EVIDENCE = {
 
 
 REVIEWS = {
+    "PHASE-CUT": Review(
+        "288323d530ddd7317129595ea77b78589ba65a6eca20d8827ea75008bede5986",
+        {
+            **WRITTEN,
+            **{name: pin for name, pin in ROOM_EVIDENCE.items() if name.startswith(LEAN + "/")},
+            "monograph/phase_lifetime.tex": "5e758bbb559fe56bd06f670692006a606e4f5650d43ce786d70d0c9d140efcdf",
+            "research/frame/check_two_budgets.py": "1601d3d0080b7f6f01255d19e583991c599811afbe5d56568b2857c2d554c927",
+            "tests/test_phase_lifetime.py": "f9a2dded57d5cbb93c73df304126794f1f5e8dc3a82b4b5cb33c8b4b61e0146e",
+            "tests/conftest.py": "f6ee292b3b13e5e3edc328a163430e0fc7d6e06bde711b256fb247ae80a55522",
+            "research/frame/Spill.lean": "c0aa0b8121608edf26ff216fa6de4f2092f7f046c22a4d6a4ed6b02dc9251d14",
+            "research/frame/PairTest.lean": "39ba0bcd307097868e1cd7cd478a6de66c3e0db1e8b6ae6d4d3bf6bd4d31449f",
+            "research/frame/Labels.lean": "baf36f9fbc753a06b6ad7015b969c433a7ed5e69a806425f60188784fefc6128",
+            "research/frame/Events.lean": "7db6ce4fbfbba5313e4ad59e9a7c90590164604808124cffe50e85d4499b73a8",
+            "research/frame/TwoBudgets.lean": "47b6553e0634a1dfcd3d009623ff3e6f3d16d367399628738a65e281dfd4ef02",
+            "research/frame/Joined.lean": "c06ce860c4c312d9bcecb10c33b265d65ade08cb048082fef62d833e30ba9d30",
+            "research/frame/Parallel.lean": "e6900c552c793d82dc7b9aef474b99d5562fc8c54cb461b2361d97e711c64946",
+            "research/frame/Cut.lean": "e18ac8501cdc539c6296d539d1f7f687f9bef82bddc1b1cee605e39145f4eafd",
+            "research/frame/Margin.lean": "d3c82f454262c1db05e1d516a166cb6f612cb7adde3c707415a4a58cebd196b6",
+            "research/frame/Blend.lean": "fb53f2f0269be1360645a33c1d385c66aaafb239c9344c5c95bef13111d29231",
+            "research/frame/Fresh.lean": "a5cf5949a0d33d2e10fb1a64735666b175a785fea1934d1b917d95d8354229e0",
+            "research/frame/Charge.lean": "901fa0350e30bcdd7fce98354313bb78dca053f438b0f0eac7f9207c7d88d4f6",
+        },
+        replay_phase_cut,
+    ),
+    "PHASE-CODE": Review(
+        "726288567603aff3d08e93f549a5b4912298022d0b4ec8363931b75136c49605",
+        {
+            **WRITTEN,
+            **{name: pin for name, pin in ROOM_EVIDENCE.items() if name.startswith(LEAN + "/")},
+            "monograph/phase_lifetime.tex": "5e758bbb559fe56bd06f670692006a606e4f5650d43ce786d70d0c9d140efcdf",
+            "research/frame/check_two_budgets.py": "1601d3d0080b7f6f01255d19e583991c599811afbe5d56568b2857c2d554c927",
+            "tests/test_phase_lifetime.py": "f9a2dded57d5cbb93c73df304126794f1f5e8dc3a82b4b5cb33c8b4b61e0146e",
+            "tests/conftest.py": "f6ee292b3b13e5e3edc328a163430e0fc7d6e06bde711b256fb247ae80a55522",
+            "research/frame/Spill.lean": "c0aa0b8121608edf26ff216fa6de4f2092f7f046c22a4d6a4ed6b02dc9251d14",
+            "research/frame/PairTest.lean": "39ba0bcd307097868e1cd7cd478a6de66c3e0db1e8b6ae6d4d3bf6bd4d31449f",
+            "research/frame/Majority.lean": "adc02de40ec74671b96f58711ab0d85f672f21f0f18e826343c17f2d83d43035",
+            "research/frame/Vote.lean": "ecf2eb833e202c5f663e9795d31c3bc953946ef0960ada1181996032679c580c",
+            "research/frame/Bank.lean": "1e64f66f4995fdbab442844b74bbdbf7da8ff3a51168bd0375ee28083d4d07c7",
+            "research/frame/Move.lean": "c7e1f787b550c477c6aa9b285bcf0a18e881a8c81bed9192cd63ad74e2f38772",
+            "research/frame/Store.lean": "4a78ab463a66a8fa6218b094f91d80949ef39c8225b1c6d4a576fa57ab75e24c",
+            "research/frame/Round.lean": "5f7a1a2f326f6a33922d240cabf076199568cba7ee7554ee1ee194633d493c0c",
+            "research/frame/Guarantee.lean": "d0b3cd56b99adb90156e5e5014f069e1660aac8e6be133a24eb1fc845b7452bb",
+            "research/frame/Attain.lean": "fb8191b77fde6b108119359430073be9bdee662d66e516a778c12bcf68ba5396",
+        },
+        replay_phase_code,
+    ),
     "REPLAY": Review(
         "e2fcfa43eca388472d9eda2dbb092cb51c7dde5d014ccd3b524f17f4e5072c3f",
         {

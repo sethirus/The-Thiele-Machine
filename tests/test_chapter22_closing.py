@@ -15,6 +15,7 @@ from pathlib import Path
 
 import pytest
 
+from scripts.check_ch22_layers import verify
 from scripts.check_closure import inventory
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -56,13 +57,19 @@ def test_every_row_is_shown_cited_or_chosen() -> None:
 
 
 @pytest.mark.coq
-@pytest.mark.parametrize("game", ["four", pytest.param("five", marks=pytest.mark.per_test_timeout(3660)), "tree"])
+@pytest.mark.parametrize("game", [
+    "four",
+    pytest.param("five", marks=pytest.mark.per_test_timeout(110 * 60)),
+    pytest.param("tree", marks=pytest.mark.per_test_timeout(15 * 60)),
+])
 def test_distance_certificate_is_accepted(game: str) -> None:
-    # The five-register layers are rebuilt inside the Coq kernel (about 40 minutes, 5.5 GB); no OCaml.
+    # Run in this process so a pytest timeout unwinds subprocess.run, reaps
+    # the compiler and removes the temporary tree. Killing an intermediate
+    # Python process used to leave a multi-GB compiler running for hours.
+    # The five-register CI job has 120 minutes including setup.
     if not shutil.which("coqc") or (game != "five" and not shutil.which("ocamlopt")):
         pytest.skip("requires Coq and the native OCaml compiler")
-    subprocess.run([sys.executable, str(ROOT / "scripts" / "check_ch22_layers.py"), game],
-                   cwd=ROOT, check=True, timeout=3600 if game == "five" else 900)
+    verify(game)
 
 
 @pytest.mark.per_test_timeout(240)

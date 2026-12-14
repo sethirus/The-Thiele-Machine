@@ -281,3 +281,53 @@ def test_two_votes_in_six_wires_without_reset(p):
     fail = 2*bad*(1-bad)
     flipped = np.array([1., 0., 0., -1.])/np.sqrt(2)
     assert np.allclose(out, (1-fail)*np.outer(bell, bell)+fail*np.outer(flipped, flipped))
+
+
+@pytest.mark.parametrize("size,votes", [(1, 4), (3, 2), (3, 3), (5, 1)])
+@pytest.mark.parametrize("p", [0., .03, .27, .5])
+def test_reused_voting_wires_with_every_old_note_in_the_box(size, votes, p):
+    """Simulate the full box in the ordinary basis, independent of the Lean labels."""
+    from math import comb
+
+    notes = 2**(size-1)
+    waiting = notes**(votes-1)
+    dimension = 2*notes*waiting
+    assert dimension == 2**(1+votes*(size-1))
+
+    # Decode by a Hadamard on each voting wire, then a permutation of
+    # ordinary strings. The reserve stays in the ordinary basis throughout.
+    h = np.array([[1., 1.], [1., -1.]])/np.sqrt(2)
+    basis = np.ones((1, 1))
+    for _ in range(size):
+        basis = np.kron(basis, h)
+    minorities = [i for i in range(2*notes) if 2*i.bit_count() < size]
+    assert len(minorities) == notes
+    unpack = np.kron(basis[minorities + [2*notes-1-i for i in minorities]], np.eye(waiting))
+    assert np.allclose(unpack@unpack.T, np.eye(dimension))
+    # Prepare one entangled pair. No additional ancillas in this calculation.
+    bell = np.array([1., 0., 0., 1.])/np.sqrt(2)
+    v = np.kron(bell, np.eye(dimension//2)[0])
+
+    def active(x, u):
+        op = np.kron(np.eye(2), u)
+        return op@x@op.T
+
+    def read(x):
+        return x.reshape(2, 2, -1, 2, 2, dimension//2).trace(axis1=2, axis2=5).reshape(4, 4)
+
+    rho = active(np.outer(v, v), unpack.T)
+    q = sum(comb(size, j)*p**j*(1-p)**(size-j) for j in range(size//2+1, size+1))
+    for j in range(votes):
+        decoded = active(phase_layer(rho, 1-2*p), unpack)
+        # The odd-parity formula counts recoveries after several bad votes.
+        f = tr(np.outer(bell, bell), read(decoded))
+        assert f == pytest.approx((1+(1-2*q)**(j+1))/2)
+        assert f >= 1-(j+1)*q-TOL
+        if j+1 < votes:
+            addresses = np.arange(dimension).reshape((2,)+(notes,)*votes)
+            swap = addresses.swapaxes(1, j+2).ravel()
+            assert np.array_equal(swap[swap], np.arange(dimension))
+            control = unpack.T@unpack[swap]
+            assert np.allclose(control@control.T, np.eye(dimension))
+            # No readout, trace-out or branch selection feeds the next tick.
+            rho = active(decoded, unpack.T[:, swap])

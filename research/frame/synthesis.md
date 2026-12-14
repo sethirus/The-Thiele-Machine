@@ -203,13 +203,157 @@ pair of complex amplitudes for each reference label, so it checks what
 happens to a superposition. The weight of patterns that interchange
 the logical directions is precisely the failure sum in Majority.
 
-It remains to implement these coordinate operations as channels
-on the sealed register, prove the full density matrix calculation
-through decoding and iterate with the used notes still present.
-The [six-wire test](../../tests/test_phase_lifetime.py) traces out the
-notes only at the final reading. With two independent three-wire votes
-and single-vote error q, the final logical error is 2q(1−q). A second
-logical flip cancels the first.
+### What fits in the sealed box
+
+The question in PHASE-CODE is about the *attainable* lifetime.
+The following is the lower half of 91d. It supplies no upper bound.
+
+* Given an odd vote length l and T ≥ 1, **1 + T(l−1)** wires suffice.
+  If q is the probability that more than half of l independent coins
+  flip, the final Bell overlap is at least 1−Tq. A negative lower
+  bound is harmless. The argument works for l = 1 with no reserve.
+* At fixed 0 < p < 1/2 and 1/2 < F < 1, there are constants c > 0
+  and N such that every n ≥ N admits at least c n/ln n ticks at
+  overlap ≥ F, allowing only unitary controls on the n wires between
+  ticks. Write F = 1/2 + δ. The formal statement even permits δ ≤ 0.
+
+The [printed argument](../../monograph/phase_lifetime.tex) is shared
+by both editions. [Attain.readback](Attain.lean) states the conclusion
+directly with the original [run, pair and decoder](../../monograph/checks/lean/ThieleBook/SealedMemory.lean).
+The pair is prepared before encoding. No control has the reference as
+an input. The encoder and decoder are local channels. Every intermediate
+control is both unitary and unital. The only discard is at readout.
+
+#### Following one bad wire
+
+Suppose the middle voter of three flips. For an all-plus input we
+see plus, minus, plus. For an all-minus input we see minus, plus,
+minus. Both results put “middle” in the notebook. If instead we
+wrote down which *sign* was in the middle, the note could distinguish
+the two logical inputs. A later observer reading the answer alone
+could lose their interference. The minority positions avoid that.
+
+[Bank](Bank.lean) puts the amplitudes of [Vote](Vote.lean) in the
+columns of one square matrix, indexed by the answer, minority set and
+old notes. Its two Gram identities cover the whole space. The two
+coordinates of the logical qubit in this calculation label the two
+signs. Calling them 0 and 1 instead of plus and minus amounts to
+a fixed basis change on the logical input and the inverse change at
+return. A mistaken majority exchanges the coordinates. In the ordinary
+basis this exchange of plus and minus is a sign flip.
+
+[Move](Move.lean) changes to these coordinates, permutes the slots
+and changes back. The inverse exists even for a used slot. Correct
+re-encoding needs that particular slot blank. [Store](Store.lean)
+labels the reserve by T−1 notes and any unused wires. The label of
+the initial reserve can be all zeros. Swapping in order leaves every
+later slot blank. The last note can stay among the l voting wires
+until the decoder reads the answer. The count is therefore
+l + (T−1)(l−1). This is a sufficient size for this construction.
+
+[Round](Round.lean) follows every entry of the joint density matrix.
+The reserve indices on its two sides coincide on each branch, so
+every reserve factor in the noise multiplier equals one. The channel
+is a weighted sum of fixed patterns on the voting wires. The score
+of any subsequent decoding is the same weighted sum of the scores.
+This calculation does not ask the controller to observe the pattern.
+
+[Guarantee](Guarantee.lean) works backwards from the final test. With
+k votes still to come a correct vote preserves the induction guarantee
+1−kq. On a wrong vote the score is at least zero, hence at least
+1−kq−1. Averaging gives 1−(k+1)q. This argument applies even when
+the induction guarantee is negative. The last correct vote returns
+the original pair exactly. [Attain](Attain.lean) uses the finite
+guarantee with T = ⌊n/l⌋ and the length estimate above. The inequality
+1+T(l−1) ≤ Tl shows that the code fits even with that conservative
+choice of T. The existence of N follows by making ln n and √n exceed
+their fixed thresholds.
+
+The [numerical cross-check](../../tests/test_phase_lifetime.py)
+also simulates the full ordinary-basis density matrix. It checks the
+odd-parity error probability, which credits cancellations omitted
+from the lower bound. Two votes on three wires each fit into five,
+and three votes fit into seven. Tests include p = 0 and p = 1/2.
+Those rates are outside the asymptotic claim.
+
+### What was thrown away?
+
+The difficulty in PHASE-CUT is that two observers can agree on every
+probability for the sealed box and still disagree on what happened
+to its ties with the safe. We keep two labelled parts of the table
+after swapping the safe indices. We have to pay for *both* from
+the room in the original box. We choose them before we know which
+measurement will ask the question.
+
+Here is the link from the [printed calculation](../../monograph/phase_lifetime.tex)
+to the linear equations used in Lean. Write X for the partially
+transposed table and W for the box marginal repeated down two
+diagonal blocks. On the safe let Z change the sign of the second
+entry and let F exchange the two entries. Block multiplication gives
+
+    W − X = (ZF) ρ (ZF)†
+    W + X = ρ + ZρZ† + FρF†.
+
+Thus both sides are positive and Tr W = 2.
+[Margin](Margin.lean) checks this with either naming of the two
+safe states. The minus sign in ZF does the same job as the imaginary
+units in the book. A common phase cancels upon conjugation.
+
+Take D to be either sign part, a = 4/δ and M = D + aW. Solve
+KM = D. This is possible even when M has zero eigenvalues. Every
+vector killed by M is killed by D since 0 ≤ D ≤ M. Invert the
+positive eigenvalues and put zero on the rest, then multiply on
+the left by D. Keep J = D − KMK†. Expanding gives
+
+    J      = (I−K)D(I−K)† + K(aW)K†
+    aW − J = (I−K)M(I−K)†.
+
+These are sums of positive tables, and D − J is positive too.
+This is the same J as on the page. On the support of W put
+B = √D and H = I + B(aW)⁻¹B. Since M(aW)⁻¹B = BH,
+we have KBH = D(aW)⁻¹B = B(H−I). Hence
+J = (I−K)D = B H⁻¹ B. All terms vanish on the missing
+directions since the two sign parts kill the kernel of W.
+
+For a direct check of the discarded amount, let P project onto
+the chosen side and use Y = X or −X so that PY = D = YP.
+Assign the zero space to the positive side. Add the positive tables
+
+    (P−aK)(W+Y)(P−aK)† + (P+aK)(W−Y)(P+aK)†
+        = 2[PWP − a(D−J) − aKDK†].
+
+The equality uses KM = D = MK†. Thus a(D−J) ≤ PWP.
+The projections are complementary, so cyclically moving the last P
+to the front of each trace gives a combined loss at most
+Tr W/a = δ/2. [Parallel](Parallel.lean) and [Cut](Cut.lean)
+check the matrix argument, without asking that W commute with X.
+
+Place the two retained parts on separate diagonal blocks and call
+their total trace w. The [label calculation](Labels.lean) normalizes
+this table to a state L. At the mass levels in the proof we have
+0 < w ≤ 2. The [channel](Fresh.lean) which discards the safe and
+adds two fair bits produces G = (W ⊕ W)/4. Washing the box before
+or after this channel has the same effect, entry by entry.
+Data processing therefore gives C(G) ≤ C(ρ).
+
+We have wL ≤ 4aG. Take p = w/(4a), so 0 < p < 1, and write
+G = pL + (1−p)R by taking the normalized remainder. Expanding the
+two logarithms in each relative entropy gives
+
+    S(G) − p S(L) − (1−p) S(R) = p D(L‖G) + (1−p) D(R‖G).
+
+The right side is nonnegative. Each relative entropy is at most
+the negative logarithm of its weight by the operator bound on the
+page. Thus the right side is at most ln 2. Repeat the lower estimate
+after washing. Subtract and discard the nonnegative contribution
+(1−p) C(R). This gives w C(L) ≤ 4a(C(ρ) + ln 2).
+[Blend](Blend.lean) carries out the two comparisons using only
+the established operator estimate and entropy identities.
+[Charge](Charge.lean) proves the exact premise of the joined
+calculation and substitutes it in the lifetime estimate. The result
+still requires both one-site inequalities below.
+
+### What the ceiling still needs
 
 [Spill](Spill.lean) uses finite Hermitian matrices. It constructs the
 negative spectral projection, proves (5) and monotonicity for positive
@@ -237,26 +381,28 @@ therefore reads the two wrong-sign weights for either noise setting.
 proves a conditional ceiling for arbitrary local encoding and decoding
 and unital intermediate controls. The finite inequality is
 T ln(2AT) ≤ slope · (n+1). The constants are given in that file.
-Three inputs are still required in Lean.
+After applying the retained-parts proof, two inputs remain.
 
 * MIRROR must prove `Events.One` for arbitrary supported pairs with
   the same K at every box size for fixed noise. A different K for
   each n would give a finite estimate without the claimed order.
-* PHASE-CUT must prove `Joined.charged`. Choose both retained
-  parts before choosing the test. Prove the discarded trace bound
-  and the entropy bound for their normalized block matrix, including
-  when the box has directions of zero weight.
 * MEMORY must supply `SealedMemory.SingleSiteDial` from the first
   staircase in Appendix H. Its direction differs from MIRROR.
 
 PHASE-CODE tracks the matching coherent construction above. Run
 `lake build ThieleBook.SealedMemory` in `monograph/checks/lean`, then
 `python3 research/frame/check_two_budgets.py` at the project root.
-The script rebuilds the eight research modules in dependency order.
+The script rebuilds the research modules in dependency order. Add
+`--construction` to check the ten modules for the lower bound alone,
+or `--retained` to replay the twelve modules for the retained parts
+and the remaining conditional ceiling.
+The replay checks the exact assumption output for each named theorem.
+The final statement in the original notation has its own guarded
+assumption report. The upstream quantum library contains unfinished
+lemmas. Any dependency on those placeholders would fail these checks.
 [Numerical tests](../../tests/test_phase_lifetime.py)
-exercise the missing matrix steps on finite examples. Neither
-establishes the full operator theorem or the quantum construction. Recheck
-those, the earlier staircase, the primary problem statement in
+exercise the missing matrix steps on finite examples. Recheck the
+operator proof, the earlier staircase, the primary problem statement in
 [Quantum Refrigerator](https://arxiv.org/abs/1301.1995), and subsequent
 bounds for the same controls. In particular compare reverse
 hypercontractivity results for binary noise and quantum channels,

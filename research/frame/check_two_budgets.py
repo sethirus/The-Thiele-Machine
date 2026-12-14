@@ -1,4 +1,5 @@
 """Check the deductions of draft 91d, including the conditional lifetime bound."""
+import argparse
 import os
 from pathlib import Path
 import subprocess
@@ -18,14 +19,43 @@ THEOREMS = {
     "TwoBudgets": ("tilt", "mirror", "accumulate", "spill", "logarithmic", "upper"),
     "Majority": ("base_range", "blocks", "pairing", "paired", "notes", "mass", "tail"),
     "Vote": ("layer", "mixture", "orthogonal", "exchange", "read", "coherent", "wrong", "probability"),
+    "Bank": ("inner", "gram", "full", "picked", "fits", "word", "entry"),
+    "Move": ("seq", "reversible", "unitary", "unital", "renew", "drop", "return_bit"),
+    "Store": ("layout", "restore", "initial", "nextSlot", "last"),
+    "Round": ("cells", "idle", "density", "exact_score"),
+    "Guarantee": ("sure", "before", "average", "step", "rounds"),
+    "Attain": ("zeros", "sealed", "finite", "lower", "asymptotic"),
     "Joined": ("at_most", "payment", "ceiling", "upper"),
+    "Parallel": ("reflexive", "solve", "split", "square", "clip"),
+    "Cut": ("signs", "budget", "limit"),
+    "Margin": ("weight", "entry", "cell", "both", "retain"),
+    "Blend": ("cost", "identity", "mixture", "first", "price"),
+    "Fresh": ("apply", "wash", "comm", "less", "fair"),
+    "Charge": ("dominate", "paid", "upper"),
 }
 
 
+CONSTRUCTION = ("Spill", "PairTest", "Majority", "Vote", "Bank", "Move",
+                "Store", "Round", "Guarantee", "Attain")
+
+
+RETAINED = ("Spill", "PairTest", "Labels", "Events", "TwoBudgets", "Joined",
+            "Parallel", "Cut", "Margin", "Blend", "Fresh", "Charge")
+
+
 def main():
+    parser = argparse.ArgumentParser(description=__doc__)
+    mode = parser.add_mutually_exclusive_group()
+    mode.add_argument("--construction", action="store_true",
+                        help="Check only the sealed majority construction and its dependencies")
+    mode.add_argument("--retained", action="store_true",
+                      help="Check the retained parts, entropy price and conditional ceiling")
+    args = parser.parse_args()
+    modules = CONSTRUCTION if args.construction else RETAINED if args.retained else THEOREMS
     with TemporaryDirectory(prefix="phase-proof-") as tmp:
         env = dict(os.environ, LEAN_PATH=tmp)
-        for module, names in THEOREMS.items():
+        for module in modules:
+            names = THEOREMS[module]
             result = subprocess.run(
                 ["lake", "env", "lean", "--root", str(HERE),
                  "-o", str(Path(tmp) / f"{module}.olean"), str(HERE / f"{module}.lean")],
@@ -36,7 +66,7 @@ def main():
             if result.returncode or result.stdout.splitlines() != expected:
                 raise RuntimeError(f"Unexpected proof report for {module}:\n" + result.stdout)
             print(f"{module} checked {', '.join(names)}.", flush=True)
-    print("The local matrix premises and the quantum construction remain open.")
+    print("The upper estimate still needs Events.One and SealedMemory.SingleSiteDial.")
 
 
 if __name__ == "__main__":

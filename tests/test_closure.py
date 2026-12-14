@@ -305,3 +305,75 @@ def test_research_outcomes_cannot_reuse_the_reserve_review(key, required):
                             if path in {gate.BOOK, gate.SPEC, gate.MAP}})
     with pytest.raises(ValueError, match="distinct supporting evidence"):
         gate.validate(gate.ROOT, items, {key: reused})
+
+
+def test_sealed_construction_is_bound_to_the_original_readout_and_both_editions():
+    review = gate.REVIEWS["PHASE-CODE"]
+    from research.frame.check_two_budgets import CONSTRUCTION
+    sources = {f"research/frame/{name}.lean" for name in CONSTRUCTION}
+    assert {"research/frame/Attain.lean", "research/frame/Guarantee.lean",
+            "research/frame/Move.lean", "research/frame/Round.lean"} <= sources
+    assert sources | {gate.BOOK, gate.SPEC, gate.MAP, "monograph/phase_lifetime.tex",
+                      "research/frame/check_two_budgets.py", "tests/test_phase_lifetime.py",
+                      f"{gate.LEAN}/ThieleBook/SealedMemory.lean"} <= review.files.keys()
+    changed = dict(review.files)
+    changed["research/frame/Attain.lean"] = gate.digest("unrelated theorem")
+    with pytest.raises(ValueError, match="evidence changed"):
+        gate.validate(gate.ROOT, gate.inventory(gate.ROOT),
+                      {"PHASE-CODE": replace(review, files=changed)})
+
+
+@pytest.mark.parametrize("stage", [1, 2, 3])
+def test_sealed_construction_fails_if_a_stage_fails(monkeypatch, stage):
+    calls = []
+
+    def run(command, **kwargs):
+        assert kwargs["check"] is True
+        calls.append(command)
+        if len(calls) == stage:
+            raise subprocess.CalledProcessError(1, command)
+
+    monkeypatch.setattr(subprocess, "run", run)
+    with pytest.raises(subprocess.CalledProcessError):
+        gate.replay_phase_code(gate.ROOT)
+    assert len(calls) == stage
+    assert calls[0] == ["lake", "build", "ThieleBook.SealedMemory"]
+    if stage >= 2:
+        assert calls[1][-2:] == ["research/frame/check_two_budgets.py", "--construction"]
+    if stage == 3:
+        assert "--require-passes" in calls[2] and "--strict-backends" in calls[2]
+
+
+def test_retained_parts_check_is_bound_to_measurement_and_ceiling():
+    from research.frame.check_two_budgets import RETAINED
+    review = gate.REVIEWS["PHASE-CUT"]
+    assert {"Parallel", "Cut", "Margin", "Blend", "Fresh", "Charge",
+            "Labels", "PairTest", "Joined"} <= set(RETAINED)
+    sources = {f"research/frame/{name}.lean" for name in RETAINED}
+    assert sources | {gate.BOOK, gate.SPEC, gate.MAP, "monograph/phase_lifetime.tex",
+                      "research/frame/check_two_budgets.py", "tests/test_phase_lifetime.py",
+                      f"{gate.LEAN}/ThieleBook/SealedMemory.lean"} <= review.files.keys()
+    changed = dict(review.files)
+    changed["research/frame/Charge.lean"] = gate.digest("assume entropy instead")
+    with pytest.raises(ValueError, match="evidence changed"):
+        gate.validate(gate.ROOT, gate.inventory(gate.ROOT),
+                      {"PHASE-CUT": replace(review, files=changed)})
+
+
+@pytest.mark.parametrize("stage", [1, 2, 3])
+def test_retained_parts_fails_if_a_stage_fails(monkeypatch, stage):
+    calls = []
+
+    def run(command, **kwargs):
+        assert kwargs["check"] is True
+        calls.append(command)
+        if len(calls) == stage:
+            raise subprocess.CalledProcessError(1, command)
+
+    monkeypatch.setattr(subprocess, "run", run)
+    with pytest.raises(subprocess.CalledProcessError):
+        gate.replay_phase_cut(gate.ROOT)
+    assert len(calls) == stage
+    assert calls[0] == ["lake", "build", "ThieleBook.SealedMemory"]
+    if stage >= 2:
+        assert calls[1][1:] == ["research/frame/check_two_budgets.py", "--retained"]

@@ -27024,3 +27024,63 @@ c0c950eadd523dcbf49b195eb6ac9f358ecd6ba7	728	27	The end of the paragraph limits 
 252a26f0b21707c19ea3f1266ad921f843af10cf	578	6	An odd block fails for more than half flips. Printed j is the count and the square-root sign on the next line is intact.	p j count the  flips in one block. On failure ((1 − p)/p) j−l/2 ≥ 1. Its average
 252a26f0b21707c19ea3f1266ad921f843af10cf	578	7	Each independent factor has mean twice the square root of the product of the two probabilities.	is (2 p(1 − p))l by multiplying the independent coin averages. Choose the least
 252a26f0b21707c19ea3f1266ad921f843af10cf	578	8	The target is the allowed failure probability divided by the number of wires, sufficient for at most n rounds.	positive odd l making this at most (1/2 − δ)/n. The base is strictly below one, so l
+d14c45ebb9f58fb1e417a8a596433ae91f4b422f	577	24	Keep the proposed scale attributed here. The next lines supply the construction.	Can we last that long? Ben-Or, Gottesman and Hassidim suggested this scale of
+d14c45ebb9f58fb1e417a8a596433ae91f4b422f	577	25	An odd vote length excludes ties even when just one wire votes.	time. Here is a construction with a majority vote. Take an odd number l of wires to
+d14c45ebb9f58fb1e417a8a596433ae91f4b422f	577	26	The unused wires start in the ordinary basis. They face the same noise.	vote. Leave the rest in ordinary zeros, which survive every sign flip. On the voting
+d14c45ebb9f58fb1e417a8a596433ae91f4b422f	577	27	The two codewords are orthogonal strings of signs.	wires encode the plus direction as all plus and the minus direction as all minus.
+d14c45ebb9f58fb1e417a8a596433ae91f4b422f	577	28	Linearity is essential for the unknown half of the pair.	Encode a superposition by the same linear rule. A sign flip in the ordinary basis
+d14c45ebb9f58fb1e417a8a596433ae91f4b422f	577	29	A phase flip interchanges the two sign directions on each wire.	exchanges plus and minus.
+d14c45ebb9f58fb1e417a8a596433ae91f4b422f	577	30	I can count the plus signs in this row myself.	With three slots, suppose I see plus, minus, plus. I’d like to keep the majority, plus.
+d14c45ebb9f58fb1e417a8a596433ae91f4b422f	577	31	Keeping the middle position lets me reverse this particular vote.	What do I have to keep alongside it so I can go backwards? The middle position.
+d14c45ebb9f58fb1e417a8a596433ae91f4b422f	577	32	The complemented example changes the answer while preserving the note.	Minus, plus, minus gives me the same note and the opposite answer. The note tells
+d14c45ebb9f58fb1e417a8a596433ae91f4b422f	577	33	This independence concerns the encoded direction for fixed flips.	me nothing about which of the two answers I had.
+d14c45ebb9f58fb1e417a8a596433ae91f4b422f	577	34	The two output columns have distinct jobs.	Three directions Keep Note to keep too
+d14c45ebb9f58fb1e417a8a596433ae91f4b422f	577	35	The middle voter dissents from plus.	+−+            +           middle
+d14c45ebb9f58fb1e417a8a596433ae91f4b422f	577	36	The same position dissents from minus.	−+−            −           middle
+d14c45ebb9f58fb1e417a8a596433ae91f4b422f	577	37	Unanimous plus gets an empty note.	+++            +             none
+d14c45ebb9f58fb1e417a8a596433ae91f4b422f	577	38	Unanimous minus gets the very same note.	−−−            −             none
+d14c45ebb9f58fb1e417a8a596433ae91f4b422f	577	39	For an odd count the minority set is well defined.	For l places send each string to its majority and the set of minority positions.
+d14c45ebb9f58fb1e417a8a596433ae91f4b422f	577	40	The complementary pairs halve the number of words. Their labels fit in l minus one wires.	There are 2l −1 such sets, one for each complementary pair. Use l − 1 wires to label
+d14c45ebb9f58fb1e417a8a596433ae91f4b422f	577	41	The full basis correspondence makes the operation reversible.	them in the ordinary basis. This bijection between orthonormal bases is a unitary.
+d14c45ebb9f58fb1e417a8a596433ae91f4b422f	577	42	Both terms retain the same note for each pattern separately.	For any fixed flip pattern the note is identical on both encoded directions. The
+d14c45ebb9f58fb1e417a8a596433ae91f4b422f	577	43	The statement explicitly keeps the link to the safe.	majority wire therefore carries the whole input, including its ties to the safe, with a
+d14c45ebb9f58fb1e417a8a596433ae91f4b422f	577	44	The threshold is strict. There is no tie case.	logical sign flip exactly when more than half the coins flipped.
+d14c45ebb9f58fb1e417a8a596433ae91f4b422f	578	2	Keep the mistaken order as a way of asking what wire we have already paid for.	I nearly ordered three more wires for a second vote of three. I already have the
+d14c45ebb9f58fb1e417a8a596433ae91f4b422f	578	3	Three possible dissenters and unanimity make four labels on two wires.	answer wire. It’s the four possible notes that need a home. Two more wires will do.
+d14c45ebb9f58fb1e417a8a596433ae91f4b422f	578	4	Using zero for an empty note specifies what the reserve supplies.	Label the empty note with zeros. After each vote except the last, unpack, swap
+d14c45ebb9f58fb1e417a8a596433ae91f4b422f	578	5	The swap preserves the used note and puts zeros back in its old place.	the note with l − 1 waiting zeros and run the unpacking backwards. The empty
+d14c45ebb9f58fb1e417a8a596433ae91f4b422f	578	6	The inverse encoding acts on both amplitudes without reading the answer.	note gives all plus or all minus again, even in superposition. All three steps can be
+d14c45ebb9f58fb1e417a8a596433ae91f4b422f	578	7	Fixing a history explains why an old note can be treated as a string.	undone. Fix any history of flips. Each old note is an ordinary string. Flipping signs
+d14c45ebb9f58fb1e417a8a596433ae91f4b422f	578	8	The same sign occurs on both amplitudes so it disappears from each matrix entry.	on it gives both terms the same sign, which cancels in the density matrix. So we can
+d14c45ebb9f58fb1e417a8a596433ae91f4b422f	578	9	Average only after tracing a fixed history through the vote.	repeat the vote, then average over histories. The decoder unpacks once more and
+d14c45ebb9f58fb1e417a8a596433ae91f4b422f	578	10	The decoder needs no extra slot. At one vote the count reduces to l.	drops the last note. For T ≥ 1 votes we use l + ( T − 1)(l − 1) = 1 + T (l − 1) wires.
+d14c45ebb9f58fb1e417a8a596433ae91f4b422f	578	11	Adding failure chances gives a lower bound even when failures can cancel.	If each vote fails with probability q, Bell overlap is at least 1 − Tq. No errors give
+d14c45ebb9f58fb1e417a8a596433ae91f4b422f	578	12	The pair of errors explains why the estimate may be loose.	the original pair. Two errors can even cancel.
+d14c45ebb9f58fb1e417a8a596433ae91f4b422f	578	13	Read with the next line where the flip count is named.	Let
+d14c45ebb9f58fb1e417a8a596433ae91f4b422f	578	14	With odds greater than one the displayed power exceeds one on failure.	p j count the flips in one block. On failure ((1 − p)/p) j−l/2 ≥ 1. Its average
+d14c45ebb9f58fb1e417a8a596433ae91f4b422f	578	15	The raised l belongs to the complete one-coin average.	l
+d14c45ebb9f58fb1e417a8a596433ae91f4b422f	578	16	Independence is used here to multiply the averages.	is (2 p(1 − p)) by multiplying the independent coin averages. Choose the least
+d14c45ebb9f58fb1e417a8a596433ae91f4b422f	578	17	For fixed positive p below half the base is strictly between zero and one.	positive odd l making this at most (1/2 − δ)/n. The base is strictly below one, so l
+d14c45ebb9f58fb1e417a8a596433ae91f4b422f	578	18	The floor count fits even the more conservative full-block allowance.	grows at most as a constant times ln n for large n. In ⌊n/l ⌋ rounds the chance that
+d14c45ebb9f58fb1e417a8a596433ae91f4b422f	578	19	The sum over that many votes cannot exceed the allowed shortfall.	even one majority fails is at most 1/2 − δ by addition. With none the pair is perfect.
+d14c45ebb9f58fb1e417a8a596433ae91f4b422f	578	20	This ends the attainable bound. It says nothing about optimality.	That proves the lower bound with every used wire accounted for.
+d14c45ebb9f58fb1e417a8a596433ae91f4b422f	578	21	A deterministic correction reverses which coin outcome counts as an error.	For 1/2 < p < 1 undo a known sign flip on every wire after each layer and use
+d14c45ebb9f58fb1e417a8a596433ae91f4b422f	578	22	The fair coin and both deterministic limits are separate cases.	1 − p. At p = 1/2 one tick washes everything. At zero or one the noise is reversible.
+d14c45ebb9f58fb1e417a8a596433ae91f4b422f	578	23	The fixed target keeps the logarithmic claim in scope.	Letting the target approach half as the box grows would also change the question.
+d14c45ebb9f58fb1e417a8a596433ae91f4b422f	578	24	The question brings back the earlier attempted shortcut.	Did we need a common basis? I first tried reading all sign-flipped versions of
+d14c45ebb9f58fb1e417a8a596433ae91f4b422f	578	25	Condition on the old notes before claiming a common basis.	X in one basis. It works here. Fix the old notes. In the real plus and minus basis
+d14c45ebb9f58fb1e417a8a596433ae91f4b422f	578	26	Each string pair with the safe spans four dimensions.	each complementary pair of voting strings gives four Bell vectors with the safe. The
+d14c45ebb9f58fb1e417a8a596433ae91f4b422f	578	27	Conditioning on noise gives a mixture over Bell projectors.	state is a mixture of these vectors. Swapping the safe indices in any Bell projector
+d14c45ebb9f58fb1e417a8a596433ae91f4b422f	578	28	Exchanging the safe indices preserves the two diagonal entries.	leaves the diagonal entries alone and moves the crossed entries to the other two
+d14c45ebb9f58fb1e417a8a596433ae91f4b422f	578	29	The displaced pair of crossed entries is diagonal in the sum and difference basis.	positions. Their sum and difference directions are the other two Bell vectors. So the
+d14c45ebb9f58fb1e417a8a596433ae91f4b422f	578	30	A sign change permutes the directions up to an overall phase.	same basis still works. Flips just permute those vectors up to sign. The notes and
+d14c45ebb9f58fb1e417a8a596433ae91f4b422f	578	31	The reserve in this example stays diagonal in its original basis.	waiting zeros stay put.
+d14c45ebb9f58fb1e417a8a596433ae91f4b422f	578	32	The two-wire counterexample changes the encoding.	But give the√box two wires. Encode the two labels of the input as |00⟩ and
+d14c45ebb9f58fb1e417a8a596433ae91f4b422f	578	33	The second codeword has two equal amplitudes of reciprocal square root two.	(|01⟩ + |10⟩)/ 2, writing √ 0 and 1 on the box for plus and minus. The encoded
+d14c45ebb9f58fb1e417a8a596433ae91f4b422f	578	34	The three squared amplitudes add to one and the indices start at zero.	Bell vector has entries 1/ 2, 1/2, 1/2 in positions 0, 5, 6 when we count from zero
+d14c45ebb9f58fb1e417a8a596433ae91f4b422f	578	35	The safe comes first in the chosen indexing convention.	with the safe label first. Let X ′ be X with the last box label
+d14c45ebb9f58fb1e417a8a596433ae91f4b422f	578	36	Exchanging both indices implements the sign flip in this basis.	√ exchanged on rows
+d14c45ebb9f58fb1e417a8a596433ae91f4b422f	578	37	Read the prime with the second factor of the first product below.	′
+d14c45ebb9f58fb1e417a8a596433ae91f4b422f	578	38	The first order gives the path through index zero.	and columns. The√entry in row 0, column 5 of XX is 1/(4 2) through position 0.
+d14c45ebb9f58fb1e417a8a596433ae91f4b422f	578	39	The other order gives half that entry via index five.	For X ′ X it’s 1/(8 2) through position 5. Tables diagonal in the same basis would
+d14c45ebb9f58fb1e417a8a596433ae91f4b422f	578	40	Noncommutation rules out the shortcut and motivates retaining parts.	commute. That’s why we went to the trouble of keeping a little less of each part.

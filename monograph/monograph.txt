@@ -22921,35 +22921,44 @@ Smaller T already fit the claimed ceiling. The constants are poor for small boxe
 The earlier linear test is still useful there.
 
 Can we last that long? Ben-Or, Gottesman and Hassidim suggested this scale of
-time. Here is a construction with a majority vote. Divide the memory into blocks of
-odd length l. Waiting blocks sit in ordinary zeros, which survive every sign flip. In
-the first block encode the plus direction as all plus and the minus direction as all
-minus. Encode a superposition by the same linear rule. A sign flip in the ordinary
-basis exchanges plus and minus.
+time. Here is a construction with a majority vote. Take an odd number l of wires to
+vote. Leave the rest in ordinary zeros, which survive every sign flip. On the voting
+wires encode the plus direction as all plus and the minus direction as all minus.
+Encode a superposition by the same linear rule. A sign flip in the ordinary basis
+exchanges plus and minus.
    With three slots, suppose I see plus, minus, plus. I’d like to keep the majority, plus.
 What do I have to keep alongside it so I can go backwards? The middle position.
 Minus, plus, minus gives me the same note and the opposite answer. The note tells
 me nothing about which of the two answers I had.
                       Three directions Keep Note to keep too
-                          +−+             +           middle
-                          −+−             −           middle
-                          +++             +             none
-                          −−−             −             none
+                           +−+            +           middle
+                           −+−            −           middle
+                           +++            +             none
+                           −−−            −             none
    For l places send each string to its majority and the set of minority positions.
 There are 2l −1 such sets, one for each complementary pair. Use l − 1 wires to label
 them in the ordinary basis. This bijection between orthonormal bases is a unitary.
 For any fixed flip pattern the note is identical on both encoded directions. The
-majority wire therefore carries the whole input, including its ties to the safe, with
-a logical sign flip exactly when more than half the coins flipped. Swap it into the
+majority wire therefore carries the whole input, including its ties to the safe, with a
+logical sign flip exactly when more than half the coins flipped.
 578   H The count for a sealed quantum memory
 
 
-              next waiting block and repeat. Encoding with blank wires extends to a unitary by
-              completing the two orthonormal lists to bases. Leave the notes in the box. The last
-              decoder can ignore them.
+                  I nearly ordered three more wires for a second vote of three. I already have the
+              answer wire. It’s the four possible notes that need a home. Two more wires will do.
+                  Label the empty note with zeros. After each vote except the last, unpack, swap
+              the note with l − 1 waiting zeros and run the unpacking backwards. The empty
+              note gives all plus or all minus again, even in superposition. All three steps can be
+              undone. Fix any history of flips. Each old note is an ordinary string. Flipping signs
+              on it gives both terms the same sign, which cancels in the density matrix. So we can
+              repeat the vote, then average over histories. The decoder unpacks once more and
+              drops the last note. For T ≥ 1 votes we use l + ( T − 1)(l − 1) = 1 + T (l − 1) wires.
+              If each vote fails with probability q, Bell overlap is at least 1 − Tq. No errors give
+              the original pair. Two errors can even cancel.
                   Let
-                   p j count the  flips in one block. On failure ((1 − p)/p) j−l/2 ≥ 1. Its average
-              is (2 p(1 − p))l by multiplying the independent coin averages. Choose the least
+                    p j count the flips in one block. On failure ((1 − p)/p) j−l/2 ≥ 1. Its average
+                                l
+              is (2 p(1 − p)) by multiplying the independent coin averages. Choose the least
               positive odd l making this at most (1/2 − δ)/n. The base is strictly below one, so l
               grows at most as a constant times ln n for large n. In ⌊n/l ⌋ rounds the chance that
               even one majority fails is at most 1/2 − δ by addition. With none the pair is perfect.
@@ -22958,24 +22967,21 @@ a logical sign flip exactly when more than half the coins flipped. Swap it into 
               1 − p. At p = 1/2 one tick washes everything. At zero or one the noise is reversible.
               Letting the target approach half as the box grows would also change the question.
 
-              Did we need a common basis? One way I first tried counting the losses was to
-              read all the sign-flipped versions of X in the same basis. The construction above
-              even permits that. Condition on the old notes, stored in the ordinary basis. The state
-              of the pair going in is a mixture of the original pair and one with a logical sign flip.
-              In the real plus and minus basis on the safe and active wires, the strings on the block
-              come in complementary pairs. For each pair of strings there are four Bell vectors
-              with the safe. Swapping the safe indices takes a Bell projector to a table diagonal
-              in those same four vectors. Indeed it leaves the two diagonal entries in place and
-              moves the two crossed entries to the other pair of positions, where their sum and
-              difference directions are the other two Bell vectors. Changing signs permutes the
-              strings, hence permutes those bases as sets of directions. Old notes and waiting
-              zeros stay put. In this particular memory all those tables therefore commute.
-                  But give the√box two wires. Encode the two labels of the input as |00⟩ and
-              (|01⟩ + |10⟩)/ 2, writing  √ 0 and 1 on the box for plus and minus. The encoded
+              Did we need a common basis? I first tried reading all sign-flipped versions of
+              X in one basis. It works here. Fix the old notes. In the real plus and minus basis
+              each complementary pair of voting strings gives four Bell vectors with the safe. The
+              state is a mixture of these vectors. Swapping the safe indices in any Bell projector
+              leaves the diagonal entries alone and moves the crossed entries to the other two
+              positions. Their sum and difference directions are the other two Bell vectors. So the
+              same basis still works. Flips just permute those vectors up to sign. The notes and
+              waiting zeros stay put.
+                 But give the√box two wires. Encode the two labels of the input as |00⟩ and
+              (|01⟩ + |10⟩)/ 2, writing √ 0 and 1 on the box for plus and minus. The encoded
               Bell vector has entries 1/ 2, 1/2, 1/2 in positions 0, 5, 6 when we count from zero
               with the safe label first. Let X ′ be X with the last box label
                                                                            √ exchanged on rows
-              and columns. The√entry in row 0, column 5 of XX ′ is 1/(4 2) through position 0.
+                                                                  ′
+              and columns. The√entry in row 0, column 5 of XX is 1/(4 2) through position 0.
               For X ′ X it’s 1/(8 2) through position 5. Tables diagonal in the same basis would
               commute. That’s why we went to the trouble of keeping a little less of each part.
 APPENDIX I

@@ -25,7 +25,7 @@ def replay_five_in_kernel():
         shutil.copyfile(CHECKS / "certificates" / "plain_five_replay.v", work / "plain_five_replay.v")
         subprocess.run(["coqc", "ch22_mixexact.v"], cwd=work, check=True, stdout=subprocess.DEVNULL)
         out = subprocess.run(["coqc", "plain_five_replay.v"], cwd=work, check=True,
-                             capture_output=True, text=True).stdout
+                             capture_output=True, text=True, timeout=105 * 60).stdout
         closed = out.count("Closed under the global context")
         if "Axioms:" in out or closed != 3:
             raise SystemExit(f"kernel replay left assumptions:\n{out}")
