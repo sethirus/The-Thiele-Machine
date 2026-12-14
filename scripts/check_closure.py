@@ -997,10 +997,17 @@ def replay_synthesis(root: Path) -> str:
     return "SYNTHESIS"
 
 
+def replay_voting(root: Path) -> str:
+    """Both ledger claims depend on this fresh build and its assumption checks."""
+    subprocess.run([sys.executable, "research/frame/check_reservoir.py"], cwd=root, check=True)
+    room_cases(root, "tests/test_reservoir_ages.py")
+    return "TWO-AGES"
+
+
 WRITTEN = {
     BOOK: "748b5903fa2b82c2c692788c6fae54c47f4444b56c4b11e35eece81121ee9c79",
     SPEC: "416c91821957e911c5f11d6e7982c9006c9d9e7f8ce9d1ce2dd0e8b561f623cb",
-    MAP: "8c14e85f8191977311a5815e443a7451dd495e274f178c0cf3b18c570e1de8e7",
+    MAP: "8a796ff2967c9aeb43d3415c5053f2d79815564a928f31853c191324668a0e92",
 }
 
 TREE_BRANCHES = {
@@ -1547,7 +1554,98 @@ WIDTH_EVIDENCE = {
 }
 
 
+VOTING_EVIDENCE = {
+    **WRITTEN,
+    **{name: pin for name, pin in ROOM_EVIDENCE.items() if name.startswith(LEAN + "/")},
+    "monograph/second_vote.tex": "a036f25b9a401e1a908354e53e29f15801a9d646b6f9b0696ffa768883371c15",
+    "requirements.txt": "76bdac11297eb3d733a009f268e1bedb2a35a2f93de8eb844475384c7cc6b6d2",
+    "tests/test_reservoir_ages.py": "3cead56d680d363cb8c17bce0b8c91ba887c10a210d8db6930613488944f2214",
+    "tests/test_book_ledger.py": "491d1d6dc8f10901976ea32e8388111cd4caf35bc604fe46048d2e194b8bf79c",
+    "tests/conftest.py": "f6ee292b3b13e5e3edc328a163430e0fc7d6e06bde711b256fb247ae80a55522",
+    "research/frame/check_reservoir.py": "01c631c8cd4dfa991e1696b23a33c8be640e4a6b38b5491848bf2ed65d8ddb5b",
+    "research/frame/reservoir_walk.py": "79f2da1f0ad3e33198e96166816c329c24fcf313da4dda28d76660346cbc611a",
+    "research/frame/two_ages.py": "473949f21445b08cd5e73c7e662ea50df76ed29fffd7ba411cb7dc98b91db381",
+    "research/frame/two_ages.md": "6740dbf231635453e6b7b864da3f3f37afd841f6c6f4dc41e948cc3fcec9b55c",
+    "research/frame/Ages.lean": "e0ffad0909f1f2c625fe4d5e1d7b5d14a77e3cffc7831bf04f00f1a48299de54",
+    "research/frame/AgeRisk.lean": "761d25b852aeec2e7071f7a278181f3954c7bab3a8126efb1e68b3bdbf5053e6",
+    "research/frame/AgeRead.lean": "a2320f0b46f35824f7886cbcd469e2a0063cc0a01302d1e5e4897e71d51966ee",
+    "research/frame/AgeRate.lean": "0f2e6c083ff268e4cff4a81f2abc4949b5a0fc8c36f9475613e3879fb47cd214",
+    "research/frame/AgeWires.lean": "3fd67539c9a1af122904210b5fe7477d34a1a22e8832dc90fbbb593f0004ed35",
+    "research/frame/AgeFlips.lean": "1a616e89d6c5e14a54d015b32e450f2f70d735659a9c923736bc7f498fdb6872",
+    "research/frame/AgeShift.lean": "821a96ee754a3cf6a2424d3d1f14b3ba49e7a752eb682a12adfb91d27c86b70f",
+    "research/frame/AgeVotes.lean": "9de9f3aa6753adf1aad6fcb1f661fd6c91fc1638ddf91bb568da5a405f90d55f",
+    "research/frame/AgeSlots.lean": "7f1160a885be727dfe3dd23d501ffc9cd8ea848a5b5bd0ce5c23dd668ecc4717",
+    "research/frame/AgeDepth.lean": "942921c71d9d6d6a8ac70136ec2be9e3345b94dca4d210dc6faacac757ca3196",
+    "research/frame/AgeSeries.lean": "af676fe2386f293f4f22bf9326188f3917850616e690ed0695140963428a181a",
+    "research/frame/AgeRule.lean": "f38a254265ac8e161e290b0fe60fa22d3206aedbe20cb4243a7141b1d378ccce",
+    "research/frame/AgeTable.lean": "06b0021947a7656b920d2b61383a9aadddc1e5d661908c72c1d3212a5eaf501b",
+    "research/frame/AgeGap.lean": "95fcdb9d08045efabf57dd7dddd8787102c62432c7945e0098b4b227fc5b1b86",
+    "research/frame/OneRow.lean": "9c9810bc52f981e46e3ea59cbd2cf48c9e723cccac1f75d4037465414ae809d5",
+    "research/frame/TwoBudgets.lean": "47b6553e0634a1dfcd3d009623ff3e6f3d16d367399628738a65e281dfd4ef02",
+    "research/frame/BackwardsRead.lean": "4deb7c3910a37a95cfa6fb377e88aaa1c4d41b26a2f1ad0be366b737a2a31e91",
+    "research/frame/ReservoirLimit.lean": "fdc45730bc004da30d5c012cea5288e1c90dfbdb868d3bc523ca67407c19ca8f",
+    "research/frame/SignedReserve.lean": "729b83a849ba5ba88db036e2e0042aa07daeea4b70b5b05aa9c4920bf0feb1b7",
+    "research/frame/AgeCoins.lean": "46c6a50f27fcb6581d663c1f32dbc92b024bb5eb223f0604914f8022d2a7e7f0",
+    "research/frame/AgeKernel.lean": "f4a6b4aea384ccbe079964168abe6c79849170d19877382689a359f51c2f01be",
+    "research/frame/OldWires.lean": "f6dc1e7fe439464d9c21417d74be62be86b0e45dd21d1dc7a7de993f05e47057",
+    "research/frame/OldRate.lean": "393f711ddab9ff782ca2a2d6c631acbe185d1baf86075db803af552c1ad86f54",
+    "research/frame/OldWidth.lean": "17ec05cd42605b653543ea881e0f4d3b57bb2022f12489d90563c901800c442d",
+    "research/frame/AgeCompare.lean": "a8950660f87adc87ac1476df76ffaa578cf2c1a9e063a19a4980134a9dca7dde",
+    "research/frame/AgeNoise.lean": "494319d5089a621f9940055764015d71f170dd0277e9bceb354555adcceb0ae2",
+    "research/frame/AgeChannel.lean": "b82258010e9df58463111dd8f2cc2d18350aec487cf486a67aa87ec2b39851ee",
+    "research/frame/AgeEcho.lean": "3580ae5dc7f3d7edb85389f1d5714fbce7b2ddb6460510122b988c9dc27d03c5",
+    "research/frame/AgeHistory.lean": "8c78fde235ae60e0fb0300c0e8cac6130f9e4f90554681b2ba508ffae9403b51",
+    "research/frame/AgeOff.lean": "ad6773a39889f406f64ccd419d2887f8580d6b8640e23f0edf52971f49194484",
+    "research/frame/AgeDecay.lean": "f88612539b92905135d189af7be009db772cf873b3c5e7a61ce1bf7f61bebb96",
+    "research/frame/AgeState.lean": "7807d09e097e86650637ee19f46ae9c8e9843f31c0c8a55ef5450c81a869bb4a",
+    "research/frame/AgeStart.lean": "bb513f317f2e798c17d3def903de1ff035bbe890bcb8fb26c5b85adfab92ac13",
+    "research/frame/AgeTest.lean": "e373382c0da7b40b83320c266507a164b4fff7a8904cc2e0aa35c940d7c1a183",
+    "research/frame/AgeEnd.lean": "9cf076dc6ed7f586ad0bb6c6c48e1083fcd43c9390d62bb86d2c5b180603d237",
+    "research/frame/AgeLayout.lean": "2258b2e31271b7228515f4ffb6f0f75f49bf1c8bafbb6153c65d7498908518d9",
+    "research/frame/AgeStream.lean": "fef9cf5f372f44ea878105f0b4c5faafc32b159f28104848d6c1968cb058c692",
+    "research/frame/AgeRing.lean": "05eda5d94848d30bd02d5d68cc2c72aacbd4480037b69473e04962af5ec93756",
+    "research/frame/AgeBallot.lean": "4992690ecd34e819b6545801117dfc8c8b72aa58b19821146a5c64fb61c8fb18",
+    "research/frame/AgeMemory.lean": "ec2688da3a4eac56de83b99788ed6681a1b67195e603024a225b07d3ffbaf8d4",
+    "research/frame/OldBin.lean": "5aa93fbb488e300477d6d66a653bc26f061ead0320e5496dd5886fcba8b1ee35",
+    "research/frame/OldMajor.lean": "20465841041c4e9c76b59659bb10c9183e8675350f9f5925477098ddca6ac22c",
+    "research/frame/OldMix.lean": "14e293cc965fd5b6d0eb2c075cfd4e49658e1ae0c7a6c221f17db049b2a9abf0",
+    "research/frame/OldLast.lean": "2562cd69404ed8004d6bac3cfbe5faf6c840c02ab1f2965a3ad6fac0f3d7ebbf",
+    "research/frame/OldEnd.lean": "f5d9acf532a181b2782e35187ef6496c7d6dbe57965963c7bd72a951b7930222",
+    "research/frame/AgeMatch.lean": "d0d9f680cfb50190102c6e6f1dc6c06d8793f3de886e435947048d7bed5efa0d",
+    "research/frame/ScoreFaces.lean": "60dbe9cf6a4e0c9eaf5a76affa3729a34b9cd717cae82e0feb523148c9492031",
+    "research/frame/OldFixed.lean": "75c89922b642dbe575783d92d145c936e69d2603903f7a2fbe04836d7c343ad9",
+    "research/frame/AgeCases.lean": "6afc5da427639da86e579a3e13860b60383e1ad3317fc1b5fddcbc7316af2d63",
+    "research/frame/ScoreGate.lean": "d1a5e7dba37c49bdce1eaf65134b4cd3738e250742fa45905710ab1dc63ca6b9",
+    "research/frame/ScoreRun.lean": "a8bf2966c36c5d095e70083de25702c2a0378dab4eacfdc7bd010284ff7884e6",
+    "research/frame/ScoreRead.lean": "c399ff9ec525b667a58d838b2d9f6e9d766895ca3fa9583dcb3fc236ec4c0a43",
+}
+
 REVIEWS = {
+    "TWO-AGES": Review(
+        "680aecbe7e6e109b53e07fb8d831dfc8e16f3311ad6ba08bf9002a0d05222fa6",
+        VOTING_EVIDENCE,
+        replay_voting,
+    ),
+    "L-91k": Review(
+        "086b0c3c0327c168006a8509246d3024d1fb090fb6c036926570ed7ae16f43ce",
+        VOTING_EVIDENCE,
+        partial(replay_comparison_claim, key="L-91k", cases=(
+            "tests/test_reservoir_ages.py::test_three_ages_share_errors_even_with_forced_writes",
+            "tests/test_reservoir_ages.py::test_one_ballot_loss_causes_a_rate_ceiling",
+            "tests/test_reservoir_ages.py::test_quantum_start_matches_diagonal_companion",
+        )),
+        requires=("TWO-AGES",),
+    ),
+    "L-91l": Review(
+        "8cffd0b94dfc155d12df3b7d5902401fb21cd3d0641bb762a897ebdd2c675f28",
+        VOTING_EVIDENCE,
+        partial(replay_comparison_claim, key="L-91l", cases=(
+            "tests/test_reservoir_ages.py::test_card_independent_one_step",
+            "tests/test_reservoir_ages.py::test_joint_chain_including_wrong_votes",
+            "tests/test_reservoir_ages.py::test_two_ages_and_old_full_state",
+        )),
+        requires=("TWO-AGES",),
+    ),
     "PHASE-CUT": Review(
         "288323d530ddd7317129595ea77b78589ba65a6eca20d8827ea75008bede5986",
         PHASE_CUT,
@@ -2626,6 +2724,8 @@ def validate(root: Path, items: dict[str, Obligation], reviews: dict[str, Review
         raise ValueError("Inventory changed. Inspect the register and ledger diff for lost or narrowed work")
     validated = set()
     for key, review in reviews.items():
+        if key in {"L-91k", "L-91l"} and "TWO-AGES" not in review.requires:
+            raise ValueError(f"{key}: missing voting proof replay")
         if key in RESEARCH_DEPENDENCIES:
             if not RESEARCH_DEPENDENCIES[key].issubset(review.requires):
                 raise ValueError(f"{key}: missing research dependency")

@@ -60,6 +60,10 @@ PROOFS = {
     "AgeMatch": ("separation",),
     "ScoreFaces": ("length", "copies", "bit", "weighted", "pair", "refresh", "run", "long_read"),
     "OldFixed": ("exact_tail", "all_tests"),
+    "AgeCases": ("fixed", "upper"),
+    "ScoreGate": ("size", "split", "one", "step"),
+    "ScoreRun": ("first", "next", "simulate"),
+    "ScoreRead": ("legal", "prepared", "measured", "separation"),
 }
 
 
@@ -97,7 +101,7 @@ def main():
             if result.returncode or result.stdout.splitlines() != [report(module, n) for n in names]:
                 raise RuntimeError(f"Unexpected proof report for {module}:\n" + result.stdout)
             print(f"{module} checked {', '.join(names)}.", flush=True)
-    print("Checked the achievable voting rate from quantum inputs and the scalar estimates. Full comparisons and priority remain open.")
+    print("Checked voting rates, the finite comparison and scalar estimates. Optimality and priority remain open.")
 
 
 if __name__ == "__main__":

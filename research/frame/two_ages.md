@@ -10,7 +10,7 @@ then. We can allow for that. The interesting part is that we don't need
 another delivery of blank paper to do it.
 
 This is a working proof for TWO-AGES. The [printed proof](../../monograph/second_vote.tex) appears in both editions.
-Formal verification is partial. Independent comparison remains open.
+The rate and finite comparison have Lean replays. Independent priority review remains open.
 
 ## Which question?
 
@@ -455,10 +455,32 @@ distribution for every finite continuation and final measurement.
   conclusion allows more internal storage on the second machine.
   It does not bound arbitrary one-row algorithms.
 
-The outstanding finite check is to connect the two-row warm-up,
-the count transition and the signed score on page 605 to one final
-measurement on the physical wires. The score calculation by itself
-does not establish that connection.
+### Where the last vote happens
+
+There is an easy way to give the new box an extra turn by mistake.
+Send one store. The first common delivery asks for a vote on the young
+row alone. The next 31,999,999,999 deliveries ask for joint votes. Then
+stop. The two rows at the output have already gone through the noise.
+Count their ones, do the last joint vote as the reader, and use the
+score for that count and verdict. This last question needs no delivery.
+
+[ScoreGate](ScoreGate.lean) gives the permutation and its inverse on
+all inputs, counts the wires and sums out the outgoing row only after
+applying noise. [ScoreRun.simulate](ScoreRun.lean) works backwards
+from the question. Each joint command contributes one more pair of
+independent draws. At the first command the older row is ignored, so
+all its probabilities add to one. This removes the dependence on the
+memory before the store. [ScoreRead.separation](ScoreRead.lean)
+checks the chance of yes lies between zero and one on every word,
+realizes it as an effect on the entire box and proves the gap above
+11/1000 in the limit from arbitrary starting states. This is an exact
+inequality in the specified model. We have no measurement on hardware.
+
+[AgeCases.fixed](AgeCases.lean) separately gives the achievable rate
+for each fixed row count including one. [AgeCases.upper](AgeCases.lean)
+rules out every larger exponent for the original repetition rule.
+The rate proof can use repeated stores to fill the rows. The finite
+proof above needs just one store.
 
 ## What remains for the synthesis
 

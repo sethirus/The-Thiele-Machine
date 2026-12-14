@@ -1002,3 +1002,48 @@ def test_grid_requires_all_proof_reports(monkeypatch, index):
     with pytest.raises(ValueError, match="grid reports"):
         gate.replay_grid(gate.ROOT)
     assert len(seen) == index+1
+
+
+@pytest.mark.parametrize("key", ["L-91k", "L-91l"])
+def test_voting_claims_require_the_device_replay(key):
+    reviews = dict(gate.REVIEWS)
+    reviews[key] = replace(reviews[key], requires=())
+    with pytest.raises(ValueError, match="missing voting proof replay"):
+        gate.validate(gate.ROOT, gate.inventory(gate.ROOT), reviews)
+
+
+@pytest.mark.parametrize("source,before,after", [
+    ("monograph/second_vote.tex", "814282820021221671", "814282820021221670"),
+    ("research/frame/ScoreRead.lean", "11/1000", "1/1000"),
+    ("research/frame/AgeCases.lean", "succeeds q ε", "succeeds q 0"),
+    ("research/frame/check_reservoir.py", '"measured", "separation"', '"measured"'),
+])
+def test_voting_replay_refuses_damaged_evidence(tmp_path, source, before, after):
+    review = gate.REVIEWS["TWO-AGES"]
+    for name in review.files:
+        target = tmp_path / name
+        target.parent.mkdir(parents=True, exist_ok=True)
+        target.write_bytes((gate.ROOT / name).read_bytes())
+    items = gate.inventory(gate.ROOT)
+    gate.validate(tmp_path, items, {"TWO-AGES": review})
+    path = tmp_path / source
+    text = path.read_text()
+    assert before in text
+    path.write_text(text.replace(before, after))
+    with pytest.raises(ValueError, match="evidence changed"):
+        gate.validate(tmp_path, items, {"TWO-AGES": review})
+
+
+def test_voting_stops_on_failure_before_counting_success(monkeypatch):
+    calls = []
+
+    def reject(command, **kwargs):
+        assert kwargs["check"]
+        calls.append(command)
+        raise subprocess.CalledProcessError(1, command)
+
+    monkeypatch.setattr(gate.subprocess, "run", reject)
+    with pytest.raises(subprocess.CalledProcessError):
+        gate.REVIEWS["TWO-AGES"].replay(gate.ROOT)
+    assert len(calls) == 1
+    assert calls[0][1:] == ["research/frame/check_reservoir.py"]
