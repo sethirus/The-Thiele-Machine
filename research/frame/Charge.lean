@@ -1,3 +1,4 @@
+import Site
 import Fresh
 import Blend
 import Joined
@@ -66,12 +67,12 @@ theorem upper {p : Prob} {δ K : ℝ}
     (step : Events.One (Label × Wire n) p K)
     (dp : 0 < δ) (kp : 0 ≤ K)
     (noisePos : 0 < 1-(1-2*(p:ℝ))^2)
-    (dial : SingleSiteDial 1 n p) (unital : ∀ j, (Φ j).map 1 = 1)
+    (unital : ∀ j, (Φ j).map 1 = 1)
     (hn : 1 < (n:ℝ)) (large : -4*Real.log (2*Joined.A δ K) ≤ Real.log n)
     {t : ℕ} (tp : 0 < t)
     (endtest : 1/2 + δ ≤ readout p Φ (start enc) Λ t) :
     (t:ℝ) ≤ max 2 (8*slope p δ K) * n / Real.log n :=
-  Joined.upper Φ enc Λ step (paid dp) dp kp noisePos dial unital hn large tp endtest
+  Joined.upper Φ enc Λ step (paid dp) dp kp noisePos (Site.all 1 n p) unital hn large tp endtest
 #print axioms dominate
 #print axioms paid
 #print axioms upper

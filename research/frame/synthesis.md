@@ -381,21 +381,58 @@ therefore reads the two wrong-sign weights for either noise setting.
 proves a conditional ceiling for arbitrary local encoding and decoding
 and unital intermediate controls. The finite inequality is
 T ln(2AT) ≤ slope · (n+1). The constants are given in that file.
-After applying the retained-parts proof, two inputs remain.
+[Charge.upper](Charge.lean) supplies both the retained parts and the
+one-site entropy estimate. MIRROR must still prove `Events.One` for
+arbitrary supported pairs with the same K at every box size for fixed
+noise. A different K for each n would give a finite estimate without
+the claimed order.
 
-* MIRROR must prove `Events.One` for arbitrary supported pairs with
-  the same K at every box size for fixed noise. A different K for
-  each n would give a finite estimate without the claimed order.
-* MEMORY must supply `SealedMemory.SingleSiteDial` from the first
-  staircase in Appendix H. Its direction differs from MIRROR.
+### How much of one bit survives?
 
-PHASE-CODE tracks the matching coherent construction above. Run
-`lake build ThieleBook.SealedMemory` in `monograph/checks/lean`, then
+[The first staircase in both editions](../../monograph/dephasing_resolvent.tex)
+bounds how much coherence survives a phase flip. It uses two mirror images
+of one table. MIRROR asks about a second table as well. The direction of
+the comparison matters. Here is where the proofs overlap.
+
+Put K = M⁻¹ and D = M + zV for Hermitian M and V with positive definite
+endpoints M ± V and 0 ≤ z ≤ 1. Twice using the inverse identity gives
+
+    D⁻¹ = K − z K V K + z² K V D⁻¹ V K.
+
+Multiply through by D, or substitute D⁻¹ = K − z D⁻¹ V K into
+D⁻¹ = K − z K V D⁻¹. Add the line for −z. The middle terms cancel.
+Both inside inverses are bounded together by their sum at the endpoints,
+by convexity of inversion with weights (1±z)/2. Multiplying the difference
+on the left by KV and on the right by its adjoint VK preserves the order.
+This proves the square bound for the excess over 2K, before taking a
+trace. [Bend.scale](Bend.lean) checks that calculation. Add rI to M.
+Integration up to a common cutoff followed by the limit gives
+[Arc.arc](Arc.lean), the paired matrix logarithm estimate.
+
+For entropy, each direction contributes a constant term in
+D(D+rI)⁻¹ = I − r(D+rI)⁻¹. The constants cancel between the two ends
+and two copies of the middle. What remains is r times the trace of
+the same inverse excess. [Shape.dial](Shape.lean) integrates that
+inequality. [Edge.dial](Edge.lean) removes a common positive shift by
+continuity of x ln x at zero in the finite eigenvalue sums. The log
+alone need never be evaluated by continuity at zero.
+
+[Site](Site.lean) takes M to be the completely washed table and V the
+difference from the input. A sign change exchanges the endpoints
+without changing entropy. For negative z it swaps the two contributions.
+Taking z = 1−2p gives the desired factor (1−2p)². [Linked](Linked.lean)
+uses the result for the sealed run, the enlarged box and the final
+wash reserve. Simulating an actual succession of resets inside that
+larger box is a separate proof obligation.
+
+### Replay
+
+Run `lake build ThieleBook.LastLayer` in `monograph/checks/lean`, then
 `python3 research/frame/check_two_budgets.py` at the project root.
 The script rebuilds the research modules in dependency order. Add
-`--construction` to check the ten modules for the lower bound alone,
-or `--retained` to replay the twelve modules for the retained parts
-and the remaining conditional ceiling.
+`--construction` for the sealed majority construction, `--site` for
+the entropy estimate and its three applications, or `--retained`
+for the retained parts and the remaining conditional ceiling.
 The replay checks the exact assumption output for each named theorem.
 The final statement in the original notation has its own guarded
 assumption report. The upstream quantum library contains unfinished

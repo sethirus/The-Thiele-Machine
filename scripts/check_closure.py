@@ -286,6 +286,8 @@ def replay_allowance_claim(root: Path) -> str:
 
 
 def replay_reserve_claim(root: Path) -> str:
+    subprocess.run([sys.executable, "research/frame/check_two_budgets.py", "--site"],
+                   cwd=root, check=True)
     room_cases(root, "tests/test_book_ledger.py",
                "tests/test_room_budget.py::test_terminal_reserve_even_when_the_decoder_discards_everything")
     return "L-92c"
@@ -776,7 +778,7 @@ def replay_phase_code(root: Path) -> str:
 WRITTEN = {
     BOOK: "17f86f958be9a32cfa7bc65146b499f38623f38fa2e53cf792c702a993bb9df8",
     SPEC: "43e9cd7c942c8bcdc15f8b266282b16eebb6cdb518d973db8be4338bcc377c2f",
-    MAP: "d842ea7e205644ee839a80c1273431077481b4502acb04ff7271cbad2946a392",
+    MAP: "4ce5defdf6523f5ce0717ac36f4685aaeb03cc1ac337da4d83501d61cda484d7",
 }
 
 TREE_BRANCHES = {
@@ -1046,6 +1048,16 @@ TREE_EVIDENCE = {
 }
 
 
+SITE_EVIDENCE = {
+    "monograph/dephasing_resolvent.tex": "8b1a26a3ee3ff71ef7efb02bd62fedc2d103f56bd6a319c50e810cb9b22a92e3",
+    "research/frame/Bend.lean": "8b9d520f000dcce216aa6d77cd1922ce65b6964cd3f745da938728b8f1ed3399",
+    "research/frame/Arc.lean": "07f0dceedd46e3bb19433887af445bde142af6c5f0146ff6bbf67ccc7e52fb5c",
+    "research/frame/Shape.lean": "2de16d02de581d516230c54b795a185b340aa9b80a05cbc6435f6cad25af6d41",
+    "research/frame/Edge.lean": "5441aa39975fade9216353e4f6f73802e3f605379a756b1836c3912a93156b18",
+    "research/frame/Site.lean": "c6259ac2a1da4282e2e49df94b669ef1d3cf93f367190918611c734e806676f3",
+}
+
+
 REVIEWS = {
     "PHASE-CUT": Review(
         "288323d530ddd7317129595ea77b78589ba65a6eca20d8827ea75008bede5986",
@@ -1053,7 +1065,7 @@ REVIEWS = {
             **WRITTEN,
             **{name: pin for name, pin in ROOM_EVIDENCE.items() if name.startswith(LEAN + "/")},
             "monograph/phase_lifetime.tex": "5e758bbb559fe56bd06f670692006a606e4f5650d43ce786d70d0c9d140efcdf",
-            "research/frame/check_two_budgets.py": "1601d3d0080b7f6f01255d19e583991c599811afbe5d56568b2857c2d554c927",
+            "research/frame/check_two_budgets.py": "12417ee94f92f8245dbfe5b34363a77f9a0536758813b2d318f5f82ce62d8215",
             "tests/test_phase_lifetime.py": "f9a2dded57d5cbb93c73df304126794f1f5e8dc3a82b4b5cb33c8b4b61e0146e",
             "tests/conftest.py": "f6ee292b3b13e5e3edc328a163430e0fc7d6e06bde711b256fb247ae80a55522",
             "research/frame/Spill.lean": "c0aa0b8121608edf26ff216fa6de4f2092f7f046c22a4d6a4ed6b02dc9251d14",
@@ -1067,7 +1079,8 @@ REVIEWS = {
             "research/frame/Margin.lean": "d3c82f454262c1db05e1d516a166cb6f612cb7adde3c707415a4a58cebd196b6",
             "research/frame/Blend.lean": "fb53f2f0269be1360645a33c1d385c66aaafb239c9344c5c95bef13111d29231",
             "research/frame/Fresh.lean": "a5cf5949a0d33d2e10fb1a64735666b175a785fea1934d1b917d95d8354229e0",
-            "research/frame/Charge.lean": "901fa0350e30bcdd7fce98354313bb78dca053f438b0f0eac7f9207c7d88d4f6",
+            **SITE_EVIDENCE,
+            "research/frame/Charge.lean": "f948dcf05ee0b6049da5cd4cd782e61cdd176e793aed20163af9cf59ed99ca9a",
         },
         replay_phase_cut,
     ),
@@ -1077,7 +1090,7 @@ REVIEWS = {
             **WRITTEN,
             **{name: pin for name, pin in ROOM_EVIDENCE.items() if name.startswith(LEAN + "/")},
             "monograph/phase_lifetime.tex": "5e758bbb559fe56bd06f670692006a606e4f5650d43ce786d70d0c9d140efcdf",
-            "research/frame/check_two_budgets.py": "1601d3d0080b7f6f01255d19e583991c599811afbe5d56568b2857c2d554c927",
+            "research/frame/check_two_budgets.py": "12417ee94f92f8245dbfe5b34363a77f9a0536758813b2d318f5f82ce62d8215",
             "tests/test_phase_lifetime.py": "f9a2dded57d5cbb93c73df304126794f1f5e8dc3a82b4b5cb33c8b4b61e0146e",
             "tests/conftest.py": "f6ee292b3b13e5e3edc328a163430e0fc7d6e06bde711b256fb247ae80a55522",
             "research/frame/Spill.lean": "c0aa0b8121608edf26ff216fa6de4f2092f7f046c22a4d6a4ed6b02dc9251d14",
@@ -1158,8 +1171,13 @@ REVIEWS = {
         requires=(BUDGET,),
     ),
     "L-92c": Review(
-        "a72f9ee10f05a5fb32021eaef5ddcccf9eee917439bf13c3808ec07a3dfc085e",
-        ROOM_EVIDENCE,
+        "f64c7d952eb8abaeb57b5c2ea2cbb416e9ed60be9f6acaaa894461436e3025fa",
+        {
+            **ROOM_EVIDENCE,
+            **SITE_EVIDENCE,
+            "research/frame/Linked.lean": "9b40549c0c4fe752d6deab341e6bfaac6b6e6d64ff6b49d2b1961a989ef87f30",
+            "research/frame/check_two_budgets.py": "12417ee94f92f8245dbfe5b34363a77f9a0536758813b2d318f5f82ce62d8215",
+        },
         replay_reserve_claim,
         requires=(RESERVE,),
     ),

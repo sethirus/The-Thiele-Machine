@@ -377,3 +377,24 @@ def test_retained_parts_fails_if_a_stage_fails(monkeypatch, stage):
     assert calls[0] == ["lake", "build", "ThieleBook.SealedMemory"]
     if stage >= 2:
         assert calls[1][1:] == ["research/frame/check_two_budgets.py", "--retained"]
+
+
+def test_reserve_includes_the_single_site_proof(monkeypatch):
+    from research.frame.check_two_budgets import SITE, THEOREMS
+
+    review = gate.REVIEWS["L-92c"]
+    assert gate.RESERVE in review.requires
+    assert {"Bend", "Arc", "Shape", "Edge", "Site", "Linked"} <= set(SITE)
+    assert {"sealed_memory", "supplies", "one_pair_reserve"} <= set(THEOREMS["Linked"])
+    sources = {f"research/frame/{name}.lean" for name in SITE}
+    assert sources | {"monograph/dephasing_resolvent.tex", "research/frame/check_two_budgets.py",
+                      f"{gate.LEAN}/ThieleBook/LastLayer.lean"} <= review.files.keys()
+
+    def fail_site(command, **kwargs):
+        assert command[1:] == ["research/frame/check_two_budgets.py", "--site"]
+        assert kwargs["check"] is True
+        raise subprocess.CalledProcessError(1, command)
+
+    monkeypatch.setattr(subprocess, "run", fail_site)
+    with pytest.raises(subprocess.CalledProcessError):
+        review.replay(gate.ROOT)

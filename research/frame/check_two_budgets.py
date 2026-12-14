@@ -1,4 +1,4 @@
-"""Check the deductions of draft 91d, including the conditional lifetime bound."""
+"""Check the sealed memory bounds and deductions of draft 91d."""
 import argparse
 import os
 from pathlib import Path
@@ -9,6 +9,12 @@ HERE = Path(__file__).resolve().parent
 LEAN = HERE.parents[1] / "monograph/checks/lean"
 # Dependency order. No compiled file from a previous research run is needed.
 THEOREMS = {
+    "Bend": ("scale",),
+    "Arc": ("arc",),
+    "Shape": ("dial",),
+    "Edge": ("dial",),
+    "Site": ("site", "all"),
+    "Linked": ("sealed_memory", "supplies", "one_pair_reserve"),
     "Spill": ("effects", "negative", "balance", "loss", "monotone", "bounded",
               "retained", "advantage"),
     "PairTest": ("pt_one", "pairing", "channel", "local_loss", "fair_erase", "wash",
@@ -39,7 +45,10 @@ CONSTRUCTION = ("Spill", "PairTest", "Majority", "Vote", "Bank", "Move",
                 "Store", "Round", "Guarantee", "Attain")
 
 
-RETAINED = ("Spill", "PairTest", "Labels", "Events", "TwoBudgets", "Joined",
+SITE = ("Bend", "Arc", "Shape", "Edge", "Site", "Linked")
+
+
+RETAINED = (*SITE[:-1], "Spill", "PairTest", "Labels", "Events", "TwoBudgets", "Joined",
             "Parallel", "Cut", "Margin", "Blend", "Fresh", "Charge")
 
 
@@ -50,8 +59,11 @@ def main():
                         help="Check only the sealed majority construction and its dependencies")
     mode.add_argument("--retained", action="store_true",
                       help="Check the retained parts, entropy price and conditional ceiling")
+    mode.add_argument("--site", action="store_true",
+                      help="Check the single-site estimate and its applications to 91b and 92c")
     args = parser.parse_args()
-    modules = CONSTRUCTION if args.construction else RETAINED if args.retained else THEOREMS
+    modules = (SITE if args.site else CONSTRUCTION if args.construction
+               else RETAINED if args.retained else THEOREMS)
     with TemporaryDirectory(prefix="phase-proof-") as tmp:
         env = dict(os.environ, LEAN_PATH=tmp)
         for module in modules:
@@ -66,7 +78,8 @@ def main():
             if result.returncode or result.stdout.splitlines() != expected:
                 raise RuntimeError(f"Unexpected proof report for {module}:\n" + result.stdout)
             print(f"{module} checked {', '.join(names)}.", flush=True)
-    print("The upper estimate still needs Events.One and SealedMemory.SingleSiteDial.")
+    if "Charge" in modules:
+        print("The sharper upper estimate in 91d still needs Events.One.")
 
 
 if __name__ == "__main__":

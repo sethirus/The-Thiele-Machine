@@ -71,10 +71,23 @@ bounds the comparison's pass chance by `2⁻ᵏ`. The `TickBudget` file restates
 Coq layer count, tick count and binary readout bounds. The theorem proves the
 tick gain, the `k`-pair bound and the one-pair lifetime bound for that run.
 `SealedMemory.supplies` gives the bound on supplies for an enlarged sealed box.
-One input is a hypothesis: `SealedMemory.SingleSiteDial`, the single-site
-entropy estimate that Coq proves as `single_site_entropy`. The page still
-identifies Coq's matrices and entropies with this Lean statement. It also
-argues that blanks and wipes can be packed into an enlarged sealed box.
+The underlying theorem takes `SealedMemory.SingleSiteDial` as a premise.
+[Site.all](../../../research/frame/Site.lean) proves it for every box,
+reference and flip probability, including singular inputs.
+[Linked.sealed_memory and Linked.supplies](../../../research/frame/Linked.lean)
+apply it inside Lean. Coq's `single_site_entropy` provides a second check.
+MEMORY still includes comparing the two conventions and verifying that
+a reset schedule can be simulated in the enlarged sealed box.
+
+With the pinned library prepared, run from the repository root
+
+```sh
+(cd monograph/checks/lean && lake build ThieleBook.LastLayer)
+python3 research/frame/check_two_budgets.py --site
+```
+
+The replay starts with an empty directory for the six additional modules
+and verifies the transitive axiom reports, including all three applications.
 
 ## The last noise layer
 
@@ -89,5 +102,5 @@ factor and requires a positive layer count.
 control is required only between layers. The proof takes the entropy ceiling
 on the fully washed joint state immediately after the last noise. It divides
 natural-log entropy by the natural logarithm of two to report bits.
-`SingleSiteDial` is a premise here as in row 91b. The separate MEMORY
-obligation includes proving that premise within the same formal chain.
+The same replay checks `Linked.one_pair_reserve`. It applies this theorem
+with `Site.all`, so the resulting bound needs no one-site premise.
