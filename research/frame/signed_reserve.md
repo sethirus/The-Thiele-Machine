@@ -1,8 +1,8 @@
 # How much can cancellation hide?
 
-A draft strengthening of [RESERVOIR-LIMIT](reservoir_limit.md) under
-the same two imported matrix inequalities. All the conditions there
-on the model, the references and independent review still apply.
+Both editions include [the proof of row 91r](../../monograph/surviving_signs.tex).
+It strengthens [RESERVOIR-LIMIT](reservoir_limit.md) under the same two
+imported matrix inequalities. The same model and review limits apply.
 
 Give me two piles of votes, one for each answer. Before you give them
 to me, cancel every vote you can pair with its opposite. What's left
@@ -40,9 +40,26 @@ For the memory depth W with k incoming wires per tick this gives
 
 That divides the [earlier ceiling](reservoir_limit.md) on the exponent
 by 1+q². The cost f per tick makes (5) worth comparing to the earlier
-bound separately for each finite example. [Working backwards from the
-final test](backwards_read.md) uses the entropy step below to lower the
-exponent again.
+bound separately for each finite example. The [age calculation](backwards_read.md)
+gives a tighter ceiling by tracking the square of the difference.
+Here we follow the surviving part of each state separately.
+
+## Read the slope at one
+
+[SignSlope](SignSlope.lean) and [SignContract](SignContract.lean) use
+the dial and delivery inequalities already checked in the age proof.
+For positive semidefinite Z of normalized trace one, the slope of
+|Z|ᵣ at one is I(Z) = τ(Z ln Z). Differentiate ln(τ Zʳ)/r and take
+the exponential back. Zero eigenvalues contribute a constant zero
+near one. The two comparisons for r just below one are
+
+    |Z|_{1−a(1−r)} ≤ |N_q Z|ᵣ
+    exp(−cᵢ(1−r)/r) |Z|ᵣ ≤ |Pᵢ Z|ᵣ.
+
+Both sides equal one at one. Subtract one and divide by r−1, which
+reverses the inequalities. Taking the limit gives I(N_q Z) ≤ a I(Z)
+and I(Pᵢ Z) ≤ I(Z)+cᵢ. The next section gives an alternative
+derivation of the first comparison.
 
 ## Why entropy contracts by a
 
@@ -231,9 +248,12 @@ Both estimates bound what any design can do under these assumptions.
 estimates on finite lists, the eight-place gap, the allowance for
 survivors, the use of the shared ceiling,
 the strict coefficient comparison and final rational arithmetic.
-The [combined replay](check_read.py) checks the matrix cancellation
-and the eight entries. Entropy contraction on the channel, the
-entropy estimate in the one-tick test and the passage to the full
-sequence of scalar premises still need formal verification. These results do not establish the optimum
-or a quantum advantage. Prior work and the comparison remain under
-ADVANCE. No publication claim or register closure follows from this draft.
+The [combined replay](check_read.py) also checks the step with two
+cancellations in [SignDay](SignDay.lean), the finite bill (5) in
+[SignRun](SignRun.lean), the passage from separate past histories
+in [SignHistory](SignHistory.lean) and the uniform cutoff for (6)
+in [SignUniform](SignUniform.lean). [SignExample](SignExample.lean)
+checks the 64-wire case. Run `python3 research/frame/check_read.py`.
+The entropy argument uses the shared channel estimates and does
+not assume the depth conclusion of 91q. Optimality, any quantum
+advantage and independent comparisons under ADVANCE remain open.

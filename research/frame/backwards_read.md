@@ -397,5 +397,5 @@ histories still have the full 64-wire allowance.
 
 Run **python3 research/frame/check_read.py** for the combined replay.
 [Row 91q in both editions](../../monograph/delivery_ages.tex) gives the
-forward proof. RESERVOIR-READ also requires the separate entropy and
-cancellation argument and independent comparisons. Those remain open.
+forward proof. [Row 91r](signed_reserve.md) gives the separate entropy and
+cancellation argument. RESERVOIR-READ still requires independent comparisons.

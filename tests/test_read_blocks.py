@@ -83,3 +83,29 @@ def test_forward_signs_and_final_test(length):
     loss = distance-np.abs(np.linalg.eigvalsh(x)).mean()
     extra = math.log(size)-2*math.log(distance/2)
     assert loss >= distance*2**(-1/p)*math.exp(-cost-initial*extra) > 0
+
+
+@pytest.mark.parametrize("rank", [1, 3, 8])
+def test_entropy_from_the_left_including_zero_eigenvalues(rank):
+    rng = np.random.default_rng(2026+rank)
+    q = .72
+    u = random_unitary(rng, 8)
+    x = (u[:, :rank] * np.arange(1, rank+1)) @ u[:, :rank].conj().T
+    x *= 8/x.trace().real
+    replaced = replace(x, np.diag([1., 0.]))
+    washed = noise(replaced, q)
+
+    def slope(z):
+        values = np.linalg.eigvalsh(z)
+        assert values.min() > -1e-12
+        nonzero = values[values > 1e-12]
+        exact = (nonzero * np.log(nonzero)).sum()/8
+        step = 1e-5
+        r = 1-step
+        estimate = (1-(moment(z, r)/8)**(1/r))/step
+        assert estimate == pytest.approx(exact, abs=1e-4)
+        return exact
+
+    initial, before, after = map(slope, (x, replaced, washed))
+    assert before <= initial+math.log(2)+1e-11
+    assert after <= q*q*before+1e-11

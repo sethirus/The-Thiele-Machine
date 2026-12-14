@@ -1,0 +1,179 @@
+\clearpage
+\subsection{What the two piles agree on}
+
+I've got two piles of a hundred votes apiece. In the first pile
+fifty went to Alice. In the other pile fifty went to Bob. The other
+fifty votes in each pile are identical. Take those away and the
+election in either pile is unanimous. Good Lord. Who changed a vote?
+
+We're going to do that to two boxes. Take away everything they have
+in common and measure how concentrated the two remainders are.
+There is a small trap here. The smaller the remainder, the more
+important each vote looks when I work out the percentages.
+
+Keep the same weather, with $a=q^2$. Here is a second way to charge
+for a long run. It gives us a bill even when we keep a separate
+receipt for each morning and want to know how much of the difference
+was left at the end. We'll use the two piles \emph{twice} in one
+morning. They needn't have the same votes in them both times.
+
+\paragraph{A scale for concentration.}
+Use tables $Z$ with nonnegative eigenvalues and $\tau Z=1$, so an
+ordinary state is multiplied by the number $D$ of rows. Put
+\[
+ I(Z)=\tau(Z\ln Z).
+\]
+Set $0\ln0=0$. On a list of eigenvalues $x_i$ this is the average
+of $x_i\ln x_i$. It measures the shortfall of the entropy from that
+of the uniform list. It lies between zero and $\ln D$ by convexity
+at the mean one and the bound $x_i\le D$.
+
+We already have the two inequalities we need. Here's how to get
+the numbers out of them. At $r=1$ the reading $|Z|_r$ is one.
+Its slope there is $I(Z)$. Indeed differentiate
+$\ln(\tau Z^r)/r$. The logarithm vanishes at one, and
+differentiating each $x_i^r$ gives $x_i\ln x_i$ there. Zero entries
+stay zero on a whole interval about one. Taking the exponential
+back multiplies the slope by one.
+
+Approach one from below. The dial inequality and the delivery
+estimate just proved give, for a delivery of $k_i$ wires and
+$c_i=k_i\ln 2$,
+\[
+ |Z|_{1-a(1-r)}\le |N_q Z|_r,\qquad
+ e^{-c_i(1-r)/r}|Z|_r\le |P_i Z|_r .
+\]
+Both sides of each comparison meet at one. The side that was
+lower has to come up at least as fast to get there. Subtract
+one on each side and divide by the \emph{negative} number $r-1$
+to see it. The two slope comparisons are
+\[
+ I(N_q Z)\le a I(Z),\qquad I(P_i Z)\le I(Z)+c_i.
+\]
+If the old mail always had $c_i\le c$, the concentration today
+is at most $ac/(1-a)$. Indeed go back $s$ days. Today's bound
+is $a^s\ln D+ac(1-a^s)/(1-a)$. Let $s$ grow in the same box.
+
+\paragraph{Cancel the matching votes.}
+Take two such states $U,V$. Read $U-V$ in its own axes. Its
+positive and negative piles each have mean
+$t=|U-V|_1/2$. Suppose $t>0$. Divide both piles by $t$ to get
+two states $G,H$ of mean one. Thus $U-V=t(G-H)$.
+Look at one diagonal entry $u$ of $U$ in those axes. If the
+corresponding entry of $V$ is $v$, then $y=\max(u-v,0)$ is
+between zero and $u$. Consequently
+\[
+ y\ln y\le u\ln u+\tfrac12 .
+\]
+Above one the function increases. Below one the left side is
+nonpositive and the right side is at least $1/2-1/\exp(1)>0$.
+The average of $u\ln u$ is at most $I(U)$ by convexity on the
+same squared changes of axes we used for the postman's sheet.
+Since $y$ is an entry of $tG$, we have
+\[
+ t I(G)\le I(U)+\tfrac12-t\ln t .
+\]
+Interchange $U,V$ for the other pile. Nowhere did we have to
+find axes that diagonalize both original states.
+
+Try crossing out $-t\ln t$. On eight places put half the votes
+on place one for the first pile and place two for the second.
+Divide the other half equally among the six remaining places in
+both. The scaled lists start with $4,0$ and $0,4$ respectively,
+followed by six copies of $2/3$. Each concentration is
+$(\ln4+\ln(2/3))/2$. After cancellation $t=1/2$ and both new
+concentrations are $\ln8$. The rise even after multiplying by
+$t$ is $(\ln3)/2>1/2$. We need a correction.
+We'll use $-t\ln t\le1/2$ and also $-t\ln t\le1-t$.
+The latter follows from $\ln(1/t)\le1/t-1$.
+
+\paragraph{Two elections in one morning.}
+Start morning $i$ with distance $d=d_i$. Call the larger concentration
+of the two normalized piles $h=h_i$. After delivery let the distance
+be $b$, and after the wash $e=d_{i+1}$. As before, assume the last
+distance exceeds $\varepsilon$, so $d\ge b\ge e>\varepsilon$.
+Write $z=h+c_i$. Run the two starting piles separately through
+the delivery. Their concentrations are at most $z$. Their distance
+is $b/d$ by linearity. Cancel again, and call the larger concentration
+of the survivors $u$. The correction with $t=b/d$ gives
+\[
+ b u\le dz+d/2+(d-b).
+\]
+For the second calculation go back to the morning's starting piles
+and run them through delivery \emph{and} wash before cancelling.
+Now each concentration is at most $az$ and the distance is $e/d$.
+The two corrections give
+\[
+ e h_{i+1}\le adz+d,\qquad
+ e h_{i+1}\le adz+d/2+(d-e).
+\]
+Put $f=1/(2a)$ and
+\[
+ R=\frac{d(z+f)+(d-e)/a}{e}.
+\]
+Then $h_{i+1}\le aR$ by the last inequality. Also $u\le R$,
+since $b\ge e$, $f\ge1/2$ and $d-b\le(d-e)/a$.
+
+\paragraph{The reader's chance of a mistake.}
+For either survivor $G$ just before the wash, use its positive
+eigenvalues $x_i$ with weights $x_i/D$. They sum in weight to one.
+The weighted mean of $\exp((r-1)\ln x_i)$ is $\tau G^r$.
+Convexity of the exponential gives
+$\ln(\tau G^r)\ge(r-1)I(G)$. Take
+\[
+ 0<p<1-a,\qquad r=1-a/(1-p),\qquad B=(1-r)/r.
+\]
+Thus $|G|_r\ge\exp(-BR)$. The two survivors after the wash have
+distance $e/b$. Use the better half of the same two-test argument
+as before. The error projection covering at least half the rows
+gives $1-e/b\ge2^{-1/p}\exp(-BR)$. Multiply by $b$ to get
+\[
+ d-e\ge b-e\ge A\exp(-BR),\qquad A=\varepsilon\,2^{-1/p}.
+\]
+
+\paragraph{Pay only for what disappeared.}
+Let $c$ bound every $c_i$. Choose
+\[
+ H\ge\max\{d_0h_0,(ac+1)/(1-a)\},\qquad
+ M=(H/\varepsilon+c+f+1/a)/\varepsilon .
+\]
+The first bound on $e h_{i+1}$ preserves $d_i h_i\le H$ since
+$a(H+c)+1\le H$. For two old histories the initial cancellation
+even gives $d_0h_0\le ac/(1-a)+1$.
+Now $h\le H/\varepsilon$, so
+\[
+ R-(z+f)=\frac{(d-e)(z+f+1/a)}e\le M(d-e).
+\]
+Add $s_i=c_i+f+M(d_i-d_{i+1})$ to the account. Then
+$h_{i+1}\le a(h_i+s_i)$ and the loss is at least
+$A\exp(-B(h_i+s_i))$. Thus
+$(1-a)(h_i+s_i)\le h_i-h_{i+1}+s_i$.
+Average the loss over $T>0$ days, use convexity of the exponential
+again and the fact that the losses sum to at most one. Taking
+logs gives
+\[
+ T\ln(AT)\le\frac{B}{1-a}
+ \left[\sum_{i=0}^{T-1}c_i+Tf+M(d_0-d_T)+h_0-h_T\right].
+\]
+There it is. The price of working out percentages on smaller and
+smaller piles can cost us at most $M$ in the bracket, however
+many mornings there are.
+
+With $c=k\ln2$ and $H=(ac+1)/(1-a)$ the last three terms together
+are at most $M+H/\varepsilon$, an affine function of $k$.
+For $T\ge k\ge1$, divide by $T\ln2$ to get
+$\log_2(T+1)\le Bk/(1-a)$ plus a constant independent of $k$ and
+the box. For $T<k$ use $\log_2 k$. Divide by $k$, take the upper
+limit and then let $p$ decrease to zero. This gives the ceiling
+$a/(1-a)^2$ on the coefficient. The dated sheets beat it.
+
+At $q=1/2$, $\varepsilon=1/4$, $k=64$, take $p=1/8$.
+Here $A=2^{-10}$, $B/(1-a)=8/15$ and $f=2$.
+Since $2/3\le\ln2\le1$ by integrating $1/x$ on $[1,2]$
+with its tangent at $3/2$ below it, we can take $c=64$,
+$H=23$, $h_0\le92$ and $M=648$. Use the actual
+$c_i\le64\ln2$ in the sum. At $T=2^{46}$ the bill would give
+\[
+ 46\le10+\frac8{15}\left(64+3+\frac{1110}{2^{46}}\right)<46.
+\]
+That puts $W\le2^{46}$ using the two piles alone.

@@ -129,7 +129,7 @@ def inventory_digest(items: dict[str, Obligation]) -> str:
 
 
 # Review inventory additions explicitly. Never rebaseline to remove an obligation.
-INVENTORY_DIGEST = "06305f514db00ada64199bb8c01b22efe0f806fa9a38005f8d8e31a94ab4194d"
+INVENTORY_DIGEST = "cf72bc2c8baecd587c5cb6849dbdad42c0c1172f182ab1e0129c03cd5a287ac0"
 
 
 @dataclass(frozen=True)
@@ -1032,9 +1032,9 @@ def replay_voting(root: Path) -> str:
 
 
 WRITTEN = {
-    BOOK: "1dd1faeaaad009df29c62d66f651dae0a35bdc7fef1b1fc49ff6a54c58a19264",
-    SPEC: "2401acda4296a42a0ec8534ac8c7597e50f49a3d3d866464821d9f2871327082",
-    MAP: "7967d1fe68056c0d92e97174076c94327339808673b899e0ded667a70b18eb1a",
+    BOOK: "2c7ea8d5b69e489d86b05720aecb63dfdb6a684eabf04ae887f694855b5effbe",
+    SPEC: "c6278519caa464092ea0cbf8b85d4a36b643dca940f56ff803cad61c95400449",
+    MAP: "29c31ca54d176d987b619066427a49a983bbf65f1b188be35f54f107f847e8c3",
 }
 
 TREE_BRANCHES = {
@@ -2365,7 +2365,7 @@ KEEPING_SCOPES = {
 
 
 NOISE_EVIDENCE = {
-    "research/frame/check_read.py": "03494192c50effef1fb655c231545e6b9052d5d1410bd1611f26e5dcd9b67709",
+    "research/frame/check_read.py": "afe8e1b24512d8fd5369f195feb525aea81415fee755c2df46f4845dc555ee32",
     **WRITTEN,
     "research/frame/check_signal.py": "75a15a6e21ed97ce771ae88454de428179606d6d4fca4a21a4989021eb6b0607",
     "monograph/noisy_dial.tex": "0b240fac65b1b341388f865310ee83fce5e9d8e992a021e781a2f25a6cec97be",
@@ -2485,8 +2485,8 @@ READ_EVIDENCE = {
     "research/frame/SignBoth.lean": "da80560440ad0e4ff0b398c97273cd3be180c1e15cffd515bd612da7e80509f7",
     "research/frame/SignEight.lean": "facc33492eebd77db2fc5ea86fe33190b314730cf20cf5943511f01a5c7d44e9",
     "monograph/delivery_ages.tex": "e7c36e065ab673029c408ea6d0e27e63c10e64e26cd9d60cc9e124d8e804fe18",
-    "research/frame/backwards_read.md": "668e8cde787ca6fa0902423b5f4c04f61a54535b53f9bc02a0ff1a52b5d9e639",
-    "tests/test_read_blocks.py": "73bfc4a539f0c20e339d626f393257f36b06fc204f227c49298af2e4d27d83f4",
+    "research/frame/backwards_read.md": "63ab2357f80db430e6e4dd6e0306baba3682d1d0fb244d5c2b5428c6fc36e7c6",
+    "tests/test_read_blocks.py": "7cd9be4bc7323c6d207b4215ce5e924d77a29bc326a32bce9fdb673ee39a487c",
     "tests/test_mixed_delivery.py": "fb0e7a1ba0c6eb6e791ab090c4ecfc16464eb2422a89646cc07e49cb4c4634d1",
     "research/frame/check_mixed.py": "2bc8b2213d4c9a7f7bb0e3fb0119b951642514834cc51f015a56e0b22d985393",
     "research/frame/BackwardsRead.lean": "4deb7c3910a37a95cfa6fb377e88aaa1c4d41b26a2f1ad0be366b737a2a31e91",
@@ -2515,6 +2515,26 @@ READ_EVIDENCE = {
     "research/frame/ReadDigits.lean": "95985acc0aef1ccbdded225abf84a6530313cca8e5cf83fb413d002b0a4a98ff",
     "research/frame/ReadCoins.lean": "8c24d5a221b581c8b7a497ea79f560040d634cba88891109d0e8b3dde34b8949",
     "research/frame/ReadBiased.lean": "e2ae98f31fad87993e9d352ca417ec30f864d84df3de67a729bace5836970fd5",
+}
+
+SIGN_EVIDENCE = {
+    **READ_EVIDENCE,
+    "research/frame/SignSlope.lean": "756b83e957dad3eda46cf4ecdfddd2acbeaabc34efee20327bc7bf8b2dd615a9",
+    "research/frame/SignContract.lean": "2ce9faba0d2a5f737994fb43f5fbdb7db2890181a33eb7d9abfe3e4360afd73b",
+    "research/frame/SignMoment.lean": "700ae67db8c44a9a3a2b0141dcb9fc7b5068175012a36a44364fcd28e7a47a72",
+    "research/frame/SignRecovery.lean": "e9282c97f1c0fbc6879f412fc47df57de907e5a9db7dbc62fe4cd866f7c95f60",
+    "research/frame/SignError.lean": "de2f7c35d643560280db9a7e0df3ae3b3537a908e059742ddb3c89ebf1cd6c94",
+    "research/frame/SignPort.lean": "53c6a1a22e3412814881f9147b37fca1aaa18448e364d455c54658ac3f185f3b",
+    "research/frame/SignDay.lean": "4636e66e53a4aece8b9d762f7b54d3ac8858079e84e9654be8a628eb46587301",
+    "research/frame/SignChain.lean": "de12b500217657a6247531aef004afec14421a84b2e35d8a934c40346e120722",
+    "research/frame/SignRun.lean": "07db72fb90b73be7e16b1b59a16ba7028a096aee4c2f067b216b69e580b93d69",
+    "research/frame/SignEcho.lean": "19a3348cf369fc8702ae8ed4a2da80b3952e4135d3e84c95dac6ea31e1b04f33",
+    "research/frame/SignHistory.lean": "d8880e1d7871722733b39e8615804ff3bba4351ebeff0749e265743bdbfa16d9",
+    "research/frame/SignRate.lean": "7baadc501b5db4a97d75af9c7b0c70cb116aa2cb50b91e828c5556aa0b00f548",
+    "research/frame/SignUniform.lean": "547d99cc65340601d8efec99270a82691e81b0685320099e708906e10848ff91",
+    "research/frame/SignExample.lean": "0d568f9f356f3f112ff9f5dae06118f7bbd33db10b667cc6dd730e8206c174f8",
+    "monograph/surviving_signs.tex": "c53b6765d7ebe16bb409a46f9b00a6ca45578a9023a34d395c59dcab6ca3cc19",
+    "research/frame/signed_reserve.md": "be7afd82bd3d08371681a09aacebb93656862123bab6a8fcbc8bfa66002b6fd4",
 }
 
 REVIEWS = {
@@ -2592,6 +2612,12 @@ REVIEWS = {
         READ_EVIDENCE,
         BatchReplay("research/frame/check_read.py", "L-91q"),
         requires=("L-91p",),
+    ),
+    "L-91r": Review(
+        "aee6aede12686c34ee4e0a746acc0386811b7967450b26af79475bddb707aee6",
+        SIGN_EVIDENCE,
+        BatchReplay("research/frame/check_read.py", "L-91r"),
+        requires=("L-91q",),
     ),
     "L-91m": Review(
         "d1c7a53260b0a6ffd69fafb8be41fe7fc9e4bad490690fea24078f702c0a84b7",
@@ -3722,7 +3748,8 @@ RESEARCH_DEPENDENCIES = {
     "L-91o": {"L-91n"},
     "RESERVOIR-LIMIT": {"L-91o"},
     "L-91q": {"L-91p"},
-    "RESERVOIR-READ": {"L-91m", "L-91n", "L-91o", "L-91q"},
+    "L-91r": {"L-91q"},
+    "RESERVOIR-READ": {"L-91m", "L-91n", "L-91o", "L-91q", "L-91r"},
     "ADVANCE": {"SYNTHESIS"},
     "BREAKTHROUGH": {"SYNTHESIS", "ADVANCE"},
 }

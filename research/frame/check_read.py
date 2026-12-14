@@ -14,7 +14,7 @@ else:
 
 BASE = ("BackwardsRead", "AgeRead", "AgeRate", "AgeFlips", "AgeShift", "AgeVotes",
         "AgeDepth", "AgeSeries", "BlockRate", "SignedReserve")
-READ = {
+AGE = {
     "ReadPower": ("table", "spectral", "nonneg", "rotate", "weather"),
     "ReadDiagonal": ("concave", "diag", "spread"),
     "ReadTensor": ("axesProduct", "tensor", "discard"),
@@ -37,8 +37,26 @@ READ = {
     "SignBoth": ("one", "both"),
     "SignEight": ("input", "difference", "fails"),
 }
+SIGNS = {
+    "SignSlope": ("scalar", "moment", "unit", "tangent", "left"),
+    "SignContract": ("delivery", "wash"),
+    "SignMoment": ("jensen", "lower", "test"),
+    "SignRecovery": ("scale", "unit", "recover"),
+    "SignError": ("sub", "effect", "loss"),
+    "SignPort": ("actualPort", "nonneg", "recordNonneg", "send"),
+    "SignDay": ("advance",),
+    "SignChain": ("chain",),
+    "SignRun": ("finite",),
+    "SignEcho": ("bound", "cap", "initial"),
+    "SignHistory": ("backwards", "run"),
+    "SignRate": ("nonnegative", "select", "trial"),
+    "SignUniform": ("uniform",),
+    "SignExample": ("charge46", "ceiling"),
+}
+READ = {**AGE, **SIGNS}
 DEPENDENCIES = (*check_noise.REPORTS, *check_signal.BASE, *check_signal.SIGNAL)
-MODULES = (*DEPENDENCIES, *BASE, *READ)
+AGE_MODULES = (*DEPENDENCIES, *BASE, *AGE)
+MODULES = (*AGE_MODULES, *SIGNS)
 
 
 def report(module, name):
@@ -76,7 +94,7 @@ def main():
                     "tests/test_reservoir_noise.py", "tests/test_reservoir_limit.py",
                     "tests/test_read_blocks.py", "tests/test_mixed_delivery.py"],
                    cwd=check_noise.HERE.parents[1], check=True)
-    for key in ("L-91o", "RESERVOIR-LIMIT", "L-91p", "L-91q"):
+    for key in ("L-91o", "RESERVOIR-LIMIT", "L-91p", "L-91q", "L-91r"):
         print(key)
 
 

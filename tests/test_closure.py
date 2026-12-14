@@ -1463,7 +1463,8 @@ def test_age_bound_requires_preparation_certificate_and_full_depth(monkeypatch):
     proof = gate.REVIEWS["L-91q"]
     assert proof.requires == ("L-91p",)
     assert "L-91q" in gate.RESEARCH_DEPENDENCIES["RESERVOIR-READ"]
-    assert {f"research/frame/{m}.lean" for m in check_read.MODULES} <= proof.files.keys()
+    assert len(check_read.AGE_MODULES) == 119
+    assert {f"research/frame/{m}.lean" for m in check_read.AGE_MODULES} <= proof.files.keys()
     assert {"monograph/delivery_ages.tex", "research/frame/check_read.py",
             "tests/test_read_blocks.py", "tests/test_mixed_delivery.py"} <= proof.files.keys()
     with pytest.raises(ValueError, match="missing research dependency"):
@@ -1483,3 +1484,17 @@ def test_age_bound_requires_preparation_certificate_and_full_depth(monkeypatch):
     with pytest.raises(ValueError, match="L-91q: missing"):
         proof.replay(gate.ROOT, cache)
     assert len(calls) == 1
+
+
+def test_entropy_bill_requires_full_channel_evidence_and_separate_replay():
+    from research.frame import check_read
+
+    proof = gate.REVIEWS["L-91r"]
+    assert proof.requires == ("L-91q",)
+    assert "L-91r" in gate.RESEARCH_DEPENDENCIES["RESERVOIR-READ"]
+    assert {f"research/frame/{m}.lean" for m in check_read.MODULES} <= proof.files.keys()
+    assert {"monograph/surviving_signs.tex", "research/frame/signed_reserve.md",
+            "research/frame/SignHistory.lean", "research/frame/SignUniform.lean",
+            "research/frame/SignExample.lean"} <= proof.files.keys()
+    with pytest.raises(ValueError, match="L-91r: missing"):
+        proof.replay(gate.ROOT, {"research/frame/check_read.py": {"L-91q"}})
