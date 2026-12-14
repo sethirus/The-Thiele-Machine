@@ -1062,3 +1062,16 @@ def test_odd_clock_needs_the_actual_path_comparison():
     entries["ODD-CLOCK"] = replace(review, requires=("L-91i",))
     with pytest.raises(ValueError, match="missing short-run proof replay"):
         gate.validate(gate.ROOT, gate.inventory(gate.ROOT), entries)
+
+
+def test_mixed_delivery_keeps_both_directions_and_the_wider_claim_open(monkeypatch):
+    review = gate.REVIEWS["L-91m"]
+    assert {"monograph/mixed_delivery.tex", "research/frame/MixedPort.lean",
+            "research/frame/MixedBasis.lean", "research/frame/check_mixed.py",
+            "tests/test_mixed_delivery.py"} <= review.files.keys()
+    assert "L-91m" in gate.RESEARCH_DEPENDENCIES["RESERVOIR-READ"]
+    calls = []
+    monkeypatch.setattr(gate.subprocess, "run", lambda cmd, **kw: calls.append(cmd))
+    assert review.replay(gate.ROOT) == "L-91m"
+    assert calls[0][-1] == "research/frame/check_mixed.py"
+    assert {"tests/test_mixed_delivery.py", "tests/test_book_ledger.py"} <= set(calls[1])

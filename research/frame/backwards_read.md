@@ -160,8 +160,8 @@ h ≤ 92 from the preceding proof suffices. A suffix of length
 
     43 ≤ 8 + 64(3/7 + 3/37 + 3/157 + 3/637) + 138(3/637) < 43.
 
-The proposed ceiling is now 2^45. The derivation of (8) and (9)
-still needs formal replay and a comparison with the primary
+The proposed ceiling is now 2^45. The derivation of (8) still needs
+formal replay and a comparison with the primary
 literature on reverse hypercontractivity. The estimate concerns the
 same fresh-wire model throughout. It says nothing by itself about
 the best possible circuit or about physical heat.
@@ -173,3 +173,86 @@ losses to the shared theorem and the rational comparison. The
 sequence of three-wire channels to a state and pull a final test
 back through the same sequence. They check the intermediate bounds
 and agreement of the probabilities on those instances.
+
+## The sharp delivery cost for a mixed preparation
+
+The earlier proof of (9) deliberately threw away the weights. That can
+matter as much as replacing a known blank by a fair coin. For this step
+alone we can do the optimization exactly, independently of the noise
+claims. See [the lamp calculation in both editions](../../monograph/mixed_delivery.tex),
+ledger 91m. The calculation is a weighted Hölder inequality.
+
+Let the independent preparation have m eigenvalues wᵢ, including zeros,
+with sum one. Use a positive definite test. Put b = −1/v > 0, s = 1+b
+and A = Σ wᵢ^(1/s). For the input and output of the backwards delivery,
+
+    Lᵥ(R F) ≥ Lᵥ(F) − [b ln m − (1+b) ln A].                        (9a)
+
+The bracket is the least uniform allowance. In the notation of (9)
+it is b times the difference between ln m and the Rényi entropy of
+order 1/(1+b). The power sum A multiplies on products, so independent
+parcels have additive allowances. A fair preparation has A = m^(1−1/s)
+and costs zero. A pure preparation has A = 1 and recovers the old b ln m.
+For example, a lamp with chances 1/3 and 1 has harmonic mean 1/2.
+A nine-in-ten chance of the first face gives 2/5, the smallest possible
+ratio 4/5 times the original score.
+
+[MixedBasis](MixedBasis.lean) checks the unitary change of basis,
+diagonal averages and the log bound. [MixedPort](MixedPort.lean)
+checks the least possible constant in the equivalent power-sum
+inequality, including the restriction to lamps bounded by one. Its
+parameter p denotes the s here. In particular the zero-weight
+coordinates may be approached by positive values. Taking a negative
+power of zero would be invalid. A nontrivial retained system can
+repeat the same diagonal example on every retained basis state.
+The basis choice and the reduction to eigenvalues are written out in
+the editions. The formal result accepts the eigenvalues and change
+of basis as its inputs. Run `python3 research/frame/check_mixed.py`
+to rebuild just these two files. The independent matrix checks contract
+the original complex matrices without supplying a diagonal state.
+
+Independence from the retained system matters. Give each coin a fair
+marginal but always set them equal. Let a lamp give chance 1 on unequal
+faces and 1/20 on equal faces. The actual chance is 1/20, below the
+four-place harmonic mean 2/21. An independent fair preparation
+would give 21/40 on either retained face. A marginal alone does
+not specify the preparation channel.
+
+## What changes for the 64 incoming wires?
+
+This calculation **remains conditional on the noise and history
+bounds above**. Keep the same retention, tolerance, four ages and
+64 incoming wires. Change the common deliveries within the suffix
+to 64 independent copies of the nine-in-ten coin at each tick.
+The previous worst-case allowance on earlier histories still applies.
+
+For b = 3/d the single-wire cost from (9a), now in bits, is
+
+    [3 − (d+3) log₂ A] / d,
+    A = (9/10)^(d/(d+3)) + (1/10)^(d/(d+3)).
+
+The integers below give strict upper bounds u/1000 on this cost.
+
+| d | x | y | B | u |
+|---:|---:|---:|---:|---:|
+| 7 | 928901 | 199526 | 33476 | 180 |
+| 37 | 907140 | 118850 | 27907 | 42 |
+| 157 | 901779 | 104411 | 26841 | 11 |
+| 637 | 900444 | 101085 | 26586 | 3 |
+
+To check each row, raise x/10⁶ and y/10⁶ to power d+3. They fall
+below (9/10)^d and (1/10)^d respectively, proving A > (x+y)/10⁶.
+The latter raised to d+3 exceeds B/10⁴, and (B/10⁴)^1000 exceeds
+2^(3000−ud). These comparisons use integers alone.
+[The exact replay](../../tests/test_mixed_delivery.py) checks all four.
+
+If a length 2^26 still separated, J would be 2^24. Substitution
+in the block argument would give
+
+    24 ≤ 8 + 64(180+42+11+3)/1000 + 138(3/637) < 24.
+
+Thus (8) and the stated history estimate would rule out 2^26
+on this input supply, where the pure-wire allowance only ruled out
+2^45. This compares bounds on the same mixed deliveries. It makes
+no comparison between actual optimal lifetimes. Sharpness for one
+delivery need not persist through the intervening noise and unitaries.

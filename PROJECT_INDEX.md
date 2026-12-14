@@ -345,6 +345,8 @@ Read the first column as a permanent identifier. Links point to the strongest cu
 
 - RESERVOIR-LIMIT, [a uniform cutoff](research/frame/reservoir_limit.md#a-cutoff-that-works-before-we-choose-the-box). Given the separating-suffix estimate, three more Lean results give the depth bound including the last step, a positive choice of exponent and one threshold for all boxes. The two channel inequalities and primary-source comparison remain open.
 
+- 91m, [what an independent delivery brings](research/frame/backwards_read.md#the-sharp-delivery-cost-for-a-mixed-preparation). The new calculation gives the best possible single-step allowance for any preparation spectrum, including a fair wire and the nine-in-ten example. The [64-wire comparison](research/frame/backwards_read.md#what-changes-for-the-64-incoming-wires) checks its arithmetic with integers. That comparison is conditional. RESERVOIR-READ still requires the noise, history and block arguments.
+
 ### Evidence already available
 
 The following describes the earlier edition's proof scopes. The new completion register above controls sign-off.

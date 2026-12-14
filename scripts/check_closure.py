@@ -129,7 +129,7 @@ def inventory_digest(items: dict[str, Obligation]) -> str:
 
 
 # Review inventory additions explicitly. Never rebaseline to remove an obligation.
-INVENTORY_DIGEST = "67e773bd2ed71ed6d576fd0972322344bd7b2223a90383de19fa760d3b7c1744"
+INVENTORY_DIGEST = "1ac47ccd993e87f9bcaf9a8b63ace65f1350f08f0765f6fdd49e840160dd736a"
 
 
 @dataclass(frozen=True)
@@ -997,6 +997,12 @@ def replay_synthesis(root: Path) -> str:
     return "SYNTHESIS"
 
 
+def replay_mixed_delivery(root: Path) -> str:
+    subprocess.run([sys.executable, "research/frame/check_mixed.py"], cwd=root, check=True)
+    room_cases(root, "tests/test_book_ledger.py", "tests/test_mixed_delivery.py")
+    return "L-91m"
+
+
 def replay_voting(root: Path) -> str:
     """Both ledger claims depend on this fresh build and its assumption checks."""
     subprocess.run([sys.executable, "research/frame/check_reservoir.py"], cwd=root, check=True)
@@ -1005,9 +1011,9 @@ def replay_voting(root: Path) -> str:
 
 
 WRITTEN = {
-    BOOK: "748b5903fa2b82c2c692788c6fae54c47f4444b56c4b11e35eece81121ee9c79",
-    SPEC: "18f1c6cf5f731847466665a1537b15152b4392a515cc4081db6c775c005b9bba",
-    MAP: "97ddb81dc9e36f7875f37ee89b56ccd5080e93a9684317b90a98549673142082",
+    BOOK: "e75104b8de00249ce82d308aad03a9795aa67113cecb1cfc2b6e223c0e6ff51d",
+    SPEC: "8deeb2885cee6efe899185eb7a3aa82e5bbd812a847bdb7c646253183493284f",
+    MAP: "1b931e456e5661ecb557aa9ba6c4edcaba7fc9b5641f59cf3ae7d261b22bab25",
 }
 
 TREE_BRANCHES = {
@@ -1763,6 +1769,22 @@ REVIEWS = {
             "tests/test_reservoir_ages.py::test_quantum_start_matches_diagonal_companion",
         )),
         requires=("TWO-AGES",),
+    ),
+    "L-91m": Review(
+        "d1c7a53260b0a6ffd69fafb8be41fe7fc9e4bad490690fea24078f702c0a84b7",
+        {
+            **WRITTEN,
+            "monograph/mixed_delivery.tex": "3a153949d5f440a0194d70820ed93870be227dabe3859cfba493eba9554d7047",
+            "research/frame/MixedBasis.lean": "bb51dbfc801d3fbcede4ff61fbacbd6b57fc306c2b79d27419369b3c77ff6310",
+            "research/frame/MixedPort.lean": "d441af61e50ef6cbee4ef269e914dc99e63ae2f9fd882c453afd3f79c70b56c8",
+            "research/frame/check_mixed.py": "2bc8b2213d4c9a7f7bb0e3fb0119b951642514834cc51f015a56e0b22d985393",
+            "tests/test_mixed_delivery.py": "fb0e7a1ba0c6eb6e791ab090c4ecfc16464eb2422a89646cc07e49cb4c4634d1",
+            "tests/test_book_ledger.py": "491d1d6dc8f10901976ea32e8388111cd4caf35bc604fe46048d2e194b8bf79c",
+            "tests/conftest.py": "f6ee292b3b13e5e3edc328a163430e0fc7d6e06bde711b256fb247ae80a55522",
+            "monograph/checks/lean/lean-toolchain": "26df5f74b79af0cd9e298b6583993699a54938d047ba1919428da80d3ae80c6e",
+            "monograph/checks/lean/lake-manifest.json": "aaa8b340faf0af37e64120294bf217d7b83751b213ecf5fd92af4821ede788c6",
+        },
+        replay_mixed_delivery,
     ),
     "L-91l": Review(
         "8cffd0b94dfc155d12df3b7d5902401fb21cd3d0641bb762a897ebdd2c675f28",
@@ -2853,6 +2875,7 @@ RESEARCH_DEPENDENCIES = {
     "MASKS": {"WIDTH"},
     "CARD-PAIR": {"MASKS"},
     "DURATION": {"CARD-PAIR"},
+    "RESERVOIR-READ": {"L-91m"},
     "ADVANCE": {"SYNTHESIS"},
     "BREAKTHROUGH": {"SYNTHESIS", "ADVANCE"},
 }
