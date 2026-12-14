@@ -1,0 +1,107 @@
+\clearpage
+\subsection{How often do I have to empty the wastebasket?}
+
+Suppose you offer me a blank qubit every morning, for life.
+Yesterday I was worrying about how many would fit in the box.
+Today I'm wondering whether you can deliver them fast enough.
+
+Try three wires. Unpack the vote. I have one answer and a note
+on two wires. I can put both note wires back to zero and use them
+again tomorrow. Lovely. What happens to my answer if I go on taking
+votes of three? However many clean wires you send, I still ask
+only three voters. And if I ask more voters I've got a bigger note
+to get rid of. Could a cleverer arrangement get round both bills?
+
+Keep the noise, safe and final test of the two-budget proof. Let
+$T\ge1$. This time allow \emph{any} channel on the $n$ memory wires
+after each noise layer. Take the last one to be the identity if
+there's no work to do. No outside record can follow the pair from
+one tick to the next. A box whose helper puts yesterday's answer
+in a noiseless pocket would win with embarrassing ease.
+
+\paragraph{Three readings on one tick.}
+Count the entropy of the safe and box together, in natural units.
+On tick $j$ read $x_j$ before noise, $y_j$ after noise and
+$x_{j+1}$ after the helper has finished. These are numbers we
+calculate from the tables. Nobody measures the pair. Add up
+\[
+ G=\sum_{j=0}^{T-1}(y_j-x_j),\qquad
+ D=\sum_{j=0}^{T-1}(y_j-x_{j+1}).
+\]
+$G$ counts how much disorder the noise put in. $D$ counts how
+much the helper took out, subtracting whatever the helper
+put in. Subtract the two sums. All the middle $x$'s cancel.
+That leaves $G-D=x_T-x_0$.
+
+We can now say what the helper has to manage. Use $A,B,\lambda$
+from the two-budget proof. A successful run requires
+\[
+ \frac{\lambda}{B}T\ln(2AT)
+ \ \le\ G\ \le\
+ \min\{T(n+1)\ln 2,\ (n+1)\ln 2-x_0+D\}.
+\]
+For the right side, every entropy lies between zero and
+$(n+1)\ln 2$. Apply this first to each rise and then to $x_T$.
+
+For the left, the staircase still gives
+$y_j-x_j\ge\lambda C_j$, where $C_j$ is the starting coherence
+on that tick. In the argument for (5) even an arbitrary local
+channel cannot restore lost negative mass. It sends the two
+positive parts to positive tables with unchanged traces.
+Consequently all the losses still add to at most half, and
+each is at least $A\exp(-B C_j)$. Average as before to get
+$1/2\ge TA\exp(-BG/(\lambda T))$. Take logs.
+The old requirement that a control preserve the uniform state
+entered only when we tried to pay for $G$ out of the box alone.
+
+\paragraph{Now count the deliveries.}
+Let the helper use operations preserving the uniform state and
+$r$ resets of single wires, in any order. A reset throws away
+one wire and puts an independent zero in its place. Write $P$
+for everything else, safe included, and $Q$ for that wire.
+Before the reset $S(PQ)\le S(P)+S(Q)$. Indeed the relative
+entropy of the joint table to the product of its two margins
+is $S(P)+S(Q)-S(PQ)\ge0$, by expanding the logarithm in the
+product basis on their supports. A zero direction of either
+margin has zero weight in the joint table, so positivity removes
+its whole row and column. After the reset the entropy is $S(P)$.
+One delivery can therefore remove at most $\ln 2$. Each other
+operation can only increase entropy or leave it alone. Adding
+over the operations gives $D\le r\ln 2$.
+
+Put $b=\lambda/(B\ln 2)>0$. That gives us two bills.
+\[
+ n+1\ge b\ln(2AT),\qquad
+ n+1+r\ge bT\ln(2AT).
+\]
+The first holds even for the unrestricted helper. The second
+counts actual resets under the delivery rule. For a long enough
+run $\ln(2AT)\ge(\ln T)/2$. Give me even as many starting wires
+as ticks. Any fixed number of deliveries per morning eventually
+falls short, since dividing the second bill by $T$ leaves a bounded
+left side and a growing right side. Giving me all the deliveries on Monday won't help.
+
+\paragraph{What would be enough?}
+Choose the least positive odd $l$ with
+$(2\sqrt{p(1-p)})^l\le(1/2-\delta)/T$. We can do the job if
+\[
+       n\ge l,\qquad n+r\ge 1+T(l-1).
+\]
+Take the vote already proved, using $l$ wires. Between rounds
+we need $(T-1)(l-1)$ blank places altogether. Use the $n-l$
+spares first, swapping one note wire into each. When the spares
+run out, reset just the remaining note wires as needed. A single
+note may straddle payday. For each fixed history of flips the note
+is identical on the two directions of the answer. Throwing away
+any part of it leaves the same answer wire, still tied to the safe.
+Run the unpacking backwards with the cleared note, exactly as before.
+The last note can go straight to the decoder. The chance of even
+one bad vote is at most $1/2-\delta$ by addition.
+
+The base of that power is strictly between zero and one. Taking
+logs, the required length before rounding is
+$\ln(T/(1/2-\delta))/\ln(1/(2\sqrt{p(1-p)}))$. Rounding up to
+an odd integer adds less than two voters. So, up to constants fixed by the noise and target,
+we need $\ln T$ places side by side and $T\ln T$ places counting
+the refills too. Neither number tells us how much heat a particular
+refrigerator gives off.

@@ -129,7 +129,7 @@ def inventory_digest(items: dict[str, Obligation]) -> str:
 
 
 # Review inventory additions explicitly. Never rebaseline to remove an obligation.
-INVENTORY_DIGEST = "1c5d8db9a6fce3b2d1b512e6bfa9c466b3c4542311aa8ff25581fde0cc3ce11c"
+INVENTORY_DIGEST = "ed96901d228be03291be6daedcf058354a9027e1f109f14b7b7da4b0c155e129"
 
 
 @dataclass(frozen=True)
@@ -812,9 +812,9 @@ def replay_synthesis(root: Path) -> str:
 
 
 WRITTEN = {
-    BOOK: "5d90a77026757365da4f2087aa4c174e3ee52ee5109e0b1cc46f25b921c23629",
-    SPEC: "8e416cd29598b0c0814144c1361785a1286cf82151576b11ad4e5537a082230a",
-    MAP: "4d0333995794420d7b775a81ff96a50bf9d2ef688d1215abfd2417b2f487ef35",
+    BOOK: "ccedc7e022fbd65de6261101a1eb290ba9b2e0d22308f9990001f3e54c30685c",
+    SPEC: "1125781c986562b00c25b36c47a4d9a5830ef36a187b20c67cc53da8578fc18a",
+    MAP: "789309b39a3a603065d067b07cc84dc4f3305aba45f39283252cc1d5522c5fc6",
 }
 
 TREE_BRANCHES = {
