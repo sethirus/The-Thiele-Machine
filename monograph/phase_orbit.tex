@@ -1,0 +1,245 @@
+\clearpage
+\subsection{When can we put two slips in the same drawer?}
+
+Suppose I've written a number on every drawer in the kitchen.
+You hand me a slip with instructions to exchange some of the
+numbers in pairs. I do it. You hand me the same slip again
+and everything goes back where it was.
+
+Now give me two different slips. Does it matter which I read first?
+It might. Exchange 1 and 2, then 2 and 3. Try it backwards.
+But if the numbers are binary strings and a slip just says which
+digits to change in every string, the order makes no difference.
+Changing the first and third digits, then the third and fourth,
+does exactly what changing the first and fourth would have done.
+
+Here is the question I was trying to answer when I ran into those
+two wires that wouldn't cooperate. How much of the argument for
+the pair can we do with ordinary chances and a few exchanges?
+I'll give the route in full because there's a catch even with
+ordinary chances. We have to earn the right to put things away
+in the same drawer.
+
+\paragraph{Make a bet before I toss.}
+Circle at least half the possible finished cards of length $d$.
+I draw the start from a lottery $P$, then independently change
+each digit with chance $p$, where $0<p<1/2$. How small can I
+make the chance $q$ of landing in your circle?
+
+Let $U$ give each card the same chance $u=2^{-d}$. Write
+$D(P\Vert U)=\sum_x P(x)\ln(P(x)/u)$. A term with zero weight
+counts zero. This is exactly the starting shortage we charged
+the watchman. Here we'll prove, with our own constant $k$,
+\[
+ q\ge \exp\{-k(D(P\Vert U)+\ln 2)\},
+ \qquad k=\ln(2/p)/p^2 .
+\]
+This time the reader uses a fixed circle. We won't need a table
+of quantum amplitudes to get the inequality.
+
+Here's the trick. I'll arrange a second, quite dishonest lottery
+that lands in your circle every time. I want the start to have
+the very same chances as before. I also want the finish to be
+uniform on your circle. I have some say in which starts I pair
+with which finishes. Can I do it cheaply enough? We'll measure
+cheap against what would happen if we started fair and let the
+coins do their job.
+
+\ifdefined\thfigure\clearpage\fi
+\paragraph{Two rows, two columns.}
+Take one digit. Write the chances of a one at the start and finish
+as $1/2+a$ and $1/2+b$. The ordinary fair-start lottery has the
+table on the left. For $|a|+|b|\le p$ add the changes on the right.
+Rows and columns both run from zero to one.
+\[
+ J=\tfrac12\begin{pmatrix}1-p&p\\p&1-p\end{pmatrix},
+ \qquad
+ \Delta=\tfrac12\begin{pmatrix}-a-b&-a+b\\a-b&a+b\end{pmatrix}.
+\]
+Try adding across a row and then down a column. The $b$ disappears
+the first time and the $a$ the second. Every old entry is at least
+$p/2$ and no change exceeds that in size.
+
+For old weight $y>0$ and new weight $x\ge0$, the inequality
+$\ln t\le t-1$ gives
+\[
+ x\ln(x/y)\le x-y+(x-y)^2/y .
+\]
+At zero both sides vanish. The changes add to zero and their
+squares add to $a^2+b^2$. Thus $D(J+\Delta\Vert J)$ costs at most
+$2(a^2+b^2)/p$. The cost of the rows alone against fair is at
+least $2a^2$. Indeed the cost as a function of the chance $z$ of
+a one has value and slope zero at half and second derivative
+$1/z+1/(1-z)\ge4$. Integrate twice and take the end values by
+continuity. The columns give the same bound with $b$.
+
+If $|a|+|b|>p$, draw the two digits independently with their
+requested chances. Against $J$ the cost is at most $\ln(2/p)$
+since no new weight exceeds one. The two separate costs add to
+at least $2(a^2+b^2)\ge(|a|+|b|)^2>p^2$. In either case we pay
+at most $k$ times the sum of the separate costs, since
+$\ln(2/p)\ge1-p/2\ge p$.
+
+\paragraph{Keep both beginnings.}
+Make the next row chances depend on the start digits already
+drawn. Make the column chances depend on the finish digits already
+drawn. Use the rule just proved for that pair of chances. Even
+knowing both beginnings, each next digit on its own gets exactly
+the chances its own beginning calls for. A beginning of chance
+zero can ask for a fair coin. Its weight stays zero.
+
+\ifdefined\thfigure\clearpage\fi
+Call the resulting joint lottery $L$ and the ordinary one
+$H=J^{\otimes d}$, meaning one independent copy of $J$ per digit.
+Write $B$ for the uniform finish on your circle. The row and
+column argument, one digit at a time, gives exactly $P$ and $B$.
+To add the costs use
+\[
+ xy\ln\frac{xy}{uv}=y\,x\ln\frac xu+x\,y\ln\frac yv .
+\]
+Here $x,u$ are the two chances of the beginning and $y,v$ the
+chances of the next outcome given that beginning. The reference
+chances are positive. Sum over the next outcome. The first term
+pays for the beginning once. The second pays the new cost with
+weight $x$. Repeat on both sides separately as well as on the
+pair. Since each side sees its own chances we get
+\[
+ D(L\Vert H)\le k\{D(P\Vert U)+D(B\Vert U)\}.
+\]
+
+Now let $G$ be the real game, starting with $P$. The factor
+changing $H$ to $G$ is $P(x)/u$ at start $x$. On every entry
+used by $L$ it is positive. Split the logarithm there to get
+$D(L\Vert G)=D(L\Vert H)-D(P\Vert U)$. Restrict $G$ to finishes
+in the circle and divide by $q$ to get a lottery $G'$. We can
+divide since every slip has positive chance. The same calculation
+gives $D(L\Vert G)=D(L\Vert G')-\ln q$. No divergence on the
+right of either identity can be negative. Indeed
+$-\ln t\ge1-t$ applied to the second weight divided by the first
+and summed with the first weights proves this even with missing
+entries. Finally $D(B\Vert U)$ is the log of the reciprocal of
+the circled fraction, at most $\ln 2$. That proves the bet.
+
+\paragraph{Back to the drawers.}
+Suppose each slip permutes a set of labels, doing two slips has
+the effect of changing just the digits marked on exactly one of
+them, and we can get from one chosen label to every label.
+Think of a drawer per label. File each slip by where it takes
+the chosen label. All drawers have the same number of slips.
+To go from one drawer to another, combine each slip with a fixed
+slip carrying the first label to the second. Combining again
+takes us back. Such a slip exists by going via the chosen label.
+
+\ifdefined\thfigure\clearpage\fi
+Choose the starting label, then draw a slip uniformly from its
+drawer. A label with chance $v$ and $b$ slips gives each of them
+chance $v/b$. Its fair share is divided by the same $b$. The
+ratio stays put and adding the $b$ terms gives exactly the old
+cost. Circle all the slips in the winning drawers. The circled
+fraction stays put too. A new noisy slip acting on the label
+does exactly what changing the digits of the drawn slip does
+before filing it again. So the bet holds for labels.
+
+What if I file just the all-zero card in one drawer and all the
+others in another? Give each drawer half the starting chance.
+Circle the first drawer. Take $128$ digits and $p=1/4$. No
+matter which card we draw, only one slip can take it to zero.
+Its chance is at most $(3/4)^{128}<2^{-48}$, since
+$(3/4)^8<1/8$. Using just the two labels, I'd have charged zero
+shortage and promised at least $2^{-k}$, with $k=16\ln8<48$.
+I'd owe you money. A slip changing the first digit can take one
+card from the big drawer to zero and leave another in the big
+drawer. It gives no instruction on drawers alone.
+
+\paragraph{Which labels does the pair give us?}
+Go back to $X$, the table obtained by exchanging the safe indices.
+On this tick suppose all its sign translates commute. Diagonalize
+them together. Group directions with the same whole list of
+eigenvalues, one for every translate. A sign change permutes the
+list positions, since it combines slips. So it carries each group
+onto another entire group of the same size. Take as one family
+all groups reachable from a given group. These are our drawers.
+
+Give each group the trace of $X$ on it. Every direction in the
+group has the same eigenvalue, so a negative weight counts in full
+toward the negative mass $m$. Noise averages permutations of the
+weights. Washing gives the family average at every group. It is
+nonnegative since washing leaves positive blocks transposed on
+the safe. In each family the positive total $b$ therefore covers
+the absolute negative total $a$.
+
+\ifdefined\thfigure\clearpage\fi
+Take a family with $a>0$. Divide the negative and positive piles
+by $a$ and $b$ respectively, giving two lotteries with shortages
+$D_-$ and $D_+$ against uniform in the family. Circle the groups
+whose weights are negative after noise. The loss of negative
+mass is exactly
+\[
+ a\Pr(\text{outside from the negative pile})
+ +b\Pr(\text{inside from the positive pile}).
+\]
+That's the negative weight that went missing plus the positive
+weight that got in. At least one target contains half the family
+or more. Since $b\ge a$, the bet gives at least
+$a\exp\{-k(D_-+D_++\ln 2)\}$ for the loss. A family with no
+negative weight contributes zero.
+
+\paragraph{Who pays for the two lotteries?}
+Read the group on $W/2$, with $W=I_R\otimes\rho_Q$ as before.
+Call the resulting chances $s$. Reading after washing gives their
+averages within families. Thus the average shortage within families
+is at most $C(\rho)$. Indeed this is the divergence between the
+two readings, and we got them from $\rho$ and its wash by the
+same operations, discarding the safe, adjoining a fair bit and
+reading the group.
+
+For a group of signed weight $z$, the bound $-W\le X\le W$
+gives $|z|\le2s$ there. Give it a ticket marked with its sign
+with chance $|z|/(2s)$, otherwise a blank ticket. Ignore groups
+of zero chance. Within a family, sorting by ticket now gives
+exactly the two lotteries and possibly a leftover pile.
+How much can the sorting add to the average shortage?
+The log of the family size stays fixed. The average entropy
+falls by at most $\ln3$. To see it, compute the entropy of
+group and ticket together in both orders by splitting the log
+of each joint chance. The fall is the entropy of the ticket
+less its average entropy given the group. There are only
+three tickets.
+
+Drop the blank terms and double the weights. Across families
+this gives $\sum(aD_-+bD_+)\le2(C(\rho)+\ln3)$, omitting
+empty piles. Average the exponential bounds with weights $a/m$,
+using $b\ge a$ and $m\ge\delta$. Convexity gives a total loss
+at least
+\[
+ \delta\exp\{-k(2(C(\rho)+\ln3)/\delta+\ln2)\}.
+\]
+
+\ifdefined\thfigure\clearpage\fi
+\paragraph{Suppose the drawers work only on Tuesdays.}
+We can change the labels from one tick to the next. Even if
+the translates commute on only $t$ ticks out of $T$, the losses
+there still add to at most half and their $C(\rho)$ still add
+to at most $(n+1)\ln2/\lambda$. Every omitted tick contributes
+nonnegative amounts to both sums. Write
+\[
+ A=\delta\exp\{-k(2\ln3/\delta+\ln2)\},\qquad
+ B=2k\ln2/(\delta\lambda).
+\]
+For $t>0$ the same averaging as for the bell gives
+$1/2\ge t A\exp(-B(n+1)/t)$, hence $t\ln(2At)\le B(n+1)$.
+If $t\ge\sqrt n$, then $\ln(2At)\ge(\ln n)/4$ for all
+sufficiently large $n$. Smaller $t$ already fits this order.
+So if $t\ge c T$ for any fixed $c>0$, the whole run lasts at
+most a constant times $n/\ln n$.
+
+The vote above meets the restriction every day. With the old
+notes fixed, any pattern of earlier mistakes leaves the answer
+either unchanged or flipped. These two possibilities give the
+Bell vectors on a complementary pair of strings. The calculation
+before the card experiment shows why all translates of the
+partly transposed table then share a basis. Different notes
+occupy separate blocks. The unused zero wires stay put.
+So the construction already given attains this order even with
+the extra rule. The two-wire example explains why this route
+alone would have left the general question unanswered.

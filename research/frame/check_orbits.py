@@ -1,0 +1,72 @@
+"""Rebuild the classical coupling route from source and check its axiom reports."""
+import os
+from pathlib import Path
+import subprocess
+from tempfile import TemporaryDirectory
+
+HERE = Path(__file__).resolve().parent
+LEAN = HERE.parents[1] / "monograph/checks/lean"
+
+CHECKS = {
+    "TwoBudgets": {"TwoBudgets": "tilt mirror accumulate spill logarithmic upper"},
+    "TwoWires": {"TwoWires": "codewords norm involution forward reverse distinct"},
+    "Tilt": {"Tilt": "test"},
+    "OrbitCoins": {
+        "PairLaw": "quadratic small large",
+        "Cells": "rows cols valid couple",
+        "Prefix": "factor law range_half price",
+        "Leaf": "rows cols valid bound",
+    },
+    "OrbitPairs": {
+        "BranchLaw": "earlier chain rows cols",
+        "BranchCost": "expand next_bound",
+        "Couple": "start step",
+        "Paid": "cell row",
+        "Seen": "positive entropy compare",
+        "Wide": "select event",
+    },
+    "OrbitWords": {
+        "CubeLaw": "move cube",
+        "Chance": "permute product unit event",
+        "OrbitMap": "same average expect",
+        "OrbitTest": "lifted cost event",
+        "Unequal": "unique upper low fail",
+    },
+    "OrbitSpaces": {"Slips": "carry complete", "Drawers": "join back' act ranks"},
+    "OrbitPiles": {
+        "Families": "total prob outside bound",
+        "Piles": "readout exact_loss account",
+        "Ticket": "entry sort",
+        "Tickets": "fee bill signed",
+        "SpareTicket": "rest pay",
+        "PileLoss": "tangent charge",
+        "Packet": "paid layer",
+    },
+    "OrbitClock": {"Tuesdays": "step clock", "Fraction": "cap"},
+}
+
+
+def main():
+    with TemporaryDirectory(prefix="orbit-check-") as tmp:
+        for module, groups in CHECKS.items():
+            expected = []
+            for namespace, names in groups.items():
+                for name in names.split():
+                    theorem = f"{namespace}.{name}"
+                    axioms = ("[propext, Quot.sound]" if theorem == "Unequal.unique"
+                              else "[propext, Classical.choice, Quot.sound]")
+                    expected.append(f"'{theorem}' depends on axioms: {axioms}")
+            result = subprocess.run(
+                ["lake", "env", "lean", "--root", str(HERE),
+                 "-o", str(Path(tmp) / f"{module}.olean"), str(HERE / f"{module}.lean")],
+                cwd=LEAN, env=dict(os.environ, LEAN_PATH=tmp),
+                stdout=subprocess.PIPE, stderr=subprocess.STDOUT, text=True,
+            )
+            if result.returncode or result.stdout.splitlines() != expected:
+                raise RuntimeError(f"Unexpected proof report for {module}:\n" + result.stdout)
+            print(f"{module} checked {len(expected)} reports.", flush=True)
+    print("Checked the classical comparison and conditional clock. The spectral mapping is separate.")
+
+
+if __name__ == "__main__":
+    main()

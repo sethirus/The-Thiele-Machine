@@ -1,0 +1,89 @@
+# Which slips may go in the same drawer?
+
+Put 000, 001, 010 and 100 in one drawer. Put 011, 101, 110 and 111
+in another. You know my card is in the first drawer. I change the
+last digit. Which drawer do I need now?
+
+Starting with 000 I get 001. Starting with 010 I get 011. Knowing
+the drawer was enough to answer the old question about a majority.
+It lost a distinction the next move needs. Even two drawers of
+exactly equal size can do that. The [three examples](../../tests/test_orbit_cards.py)
+also try a partition that works and one that makes a false numerical
+promise.
+
+## The conditional argument
+
+[Both editions](../../monograph/phase_orbit.tex) give the argument for
+the restricted memory in full. This file describes what can be replayed
+for PHASE-ORBITS. The [unrestricted result](Lifetime.lean) uses a
+different proof. The implication from that result to an upper bound on
+a subclass does not verify this route.
+
+Build the local library in `monograph/checks/lean` with
+`lake build ThieleBook.LastLayer`. From the repository root run
+`python3 research/frame/check_orbits.py`. The replay uses a fresh
+directory and checks the exact assumption reports. An unexpected
+axiom, skipped report or compiler diagnostic fails the check.
+
+1. [One digit](OrbitCoins.lean). Cells.couple covers both sides of the
+   cutoff, with equality in the small-change case. For the separate
+   binary costs the page integrates twice. PairLaw.quadratic uses an
+   exponential tilt at twice the bias and the bound on the hyperbolic
+   cosine instead. Both give twice the squared bias, including zero
+   and one probabilities. Prefix.law allows an arbitrary unused branch
+   to request a fair toss because multiplying by zero recovers its
+   actual weight of zero.
+2. [All digits](OrbitPairs.lean). Couple.step extends both requested
+   lotteries by one position. The two marginal next-bit laws can each
+   depend on their entire prefix. Seen.compare subtracts the cost of
+   changing the starting law. Wide.event covers every fixed circle
+   containing at least half the reference mass.
+3. [What the reader gets](OrbitWords.lean). Chance.event uses the actual
+   product of independent slip probabilities. OrbitMap.Action requires
+   an exchange for every slip, the composition rule and reach from one
+   chosen label. OrbitMap.average proves that the uniform pushforward
+   is uniform. OrbitTest.cost proves that lifting the starting law
+   preserves its shortage. OrbitTest.event transfers the bet. Unequal
+   checks the unique winning mask and the strict failure of the
+   would-be bound at 128 bits for every starting distribution.
+4. [Joint directions](OrbitSpaces.lean). Slips.complete applies
+   simultaneous diagonalization to a commuting family of symmetric
+   translates. Slips.carry tracks an entire joint eigenvalue list.
+   Drawers.act makes the finite set of its translates an action on
+   labels and Drawers.ranks proves that the associated spaces have
+   equal dimension. A single eigenvalue could hide different lists.
+5. [What can disappear](OrbitPiles.lean). For each family the two
+   starting lotteries are normalized. Their weights u and v are
+   unconditional. Piles.exact_loss measures the negative part after
+   averaging the actual permutations. The set used in the proof is
+   chosen from the sign of this average. The clause on the reference
+   lottery q is pointwise, uN + vP ≤ 2s q, where s is its family's
+   mass. Dividing by 2s leaves room for a blank ticket. SpareTicket.rest
+   covers a zero remainder. Packet.layer derives the exponential loss
+   from these data and the overall weighted shortage allowance.
+6. [Selected ticks](OrbitClock.lean). Each tick can use its own
+   families. Fraction.cap allows any finite index set for the selected
+   ticks. It requires a fraction c of the total duration, an upper bound
+   on the sum of their losses and the entropy allowance in the original
+   box. Its explicit size threshold depends on the fixed noise and test
+   gap. The empty selection is included.
+
+7. [Two wires](TwoWires.lean). A real encoding in the plus and minus
+   basis suffices for a counterexample. The two codewords are
+   orthonormal. Form the Bell amplitudes, transpose the safe indices
+   and exchange the last memory label on both sides. The two orders
+   give different entries in row zero and column five, even before a
+   noisy tick. This disproves the availability of a common basis
+   for every encoding. It does not violate the general lifetime bound.
+
+## What still has to be joined
+
+The data in Packet.Family and Tuesdays.Day are inputs to the last two
+steps. A complete replay must build them from the actual partial
+transpose and the joint eigenspaces at each qualifying layer. In
+particular the scalar inequalities on each group, the entropy charge,
+the exact negative mass and both whole-run allowances have to follow
+from that construction. Check the common basis for the attaining code
+with its retained notes and the map from the real two-wire coordinates
+to the complex channel conventions. Until those connections are checked,
+PHASE-ORBITS remains open.
