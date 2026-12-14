@@ -477,7 +477,7 @@ count comparison in both printed editions.
 
 [Finish.v](checked/Finish.v) proves the following arithmetic under the
 stated handoff rules. Run `python3 checked/check_early.py` to check it
-and the separate early-lift proof. The link between the two is open.
+along with the early-lift proof and the count on the actual board below.
 
 Say we had five pennies down between the two branches. We put a sixth
 on their parent and lift three, leaving three. Take an earlier promise
@@ -516,7 +516,224 @@ In both cases H is the sum of the two present counts plus one. Reducing
 either child's two counts within its class cannot increase either new
 count or H. A kept parent has no pending lift left in its subtree.
 A parent due for a lift has at least one. These are `counts` and
-`replace_counts`. They do not say the required lifts are legal. To
-finish T35-ROOM we must still show that these cases represent the
-normalized tree plays in both directions, check the calculation of the
-thresholds and include the whole proof in both editions.
+`replace_counts`. The
+link to actual plays goes as follows.
+
+## Which pennies are still on the board?
+
+Stop the film just before a penny goes down. Fast forward through
+that placement and any lifts, stopping just before the next penny
+goes down or at the end. Call these the two cuts. Use the order of
+lifts from [the earlier argument](#bringing-a-lift-forward). Each
+node can be placed at most once, and the root stays to the end.
+
+Try 3, 4, 1, 5, 6, 2, 0, 3 on the seven-node tree. At the second
+cut for 1 we still have 3, 4 and 1. We finish with 4 and 1 on that
+branch. Where did the calculation go wrong? We waited to lift 3.
+Bring the lift forward to just after placing 1. Now the branch at
+the second cut looks exactly as it will at the finish.
+
+Here is the rule that makes this work. At either cut pick any child
+already touched. It has a lift coming exactly when both of these hold.
+
+* The child will be absent at the finish.
+* Its parent still has a move to make.
+
+If a lift is coming, it is the second and last touch. Suppose the
+parent has no move left. From this cut to the lift nothing can use
+the child. Only its parent could. So we could bring the lift forward
+across the next placement, contrary to the chosen order. Conversely
+the parent needs the child for its coming move. The child has already
+been placed once and cannot come back. It must still be down. If it
+will be absent at the finish we owe a lift. This is
+[Pending.next_lift](checked/Pending.v).
+
+The new penny is still there at the second cut. The root stays by
+assumption. For every other node its parent must be used to reach
+the root. That parent couldn't have been placed before this penny
+and we have stopped before the next placement.
+
+Now every descendant was placed by the first cut. At the second cut
+there are two possibilities.
+
+* If the new penny stays, it has no more moves. The rule above says
+  that no child has a lift coming. Repeat down the tree. The entire
+  subtree is now on its final board.
+* If the new penny will be lifted, it has a move coming at both cuts.
+  So for each child the rule gives the same answer twice. Repeat
+  down the tree. Every descendant has exactly the same status at
+  the two cuts. A descendant awaiting a lift is still there. Any
+  other descendant is already in its final state.
+
+Count the places on the two branches separately. In the first case
+we end the stretch with the two final counts plus one. In the second
+we end it with the two original counts plus one. Immediately after
+the placement we always have those original counts plus one.
+[Pending.heap_handoff](checked/Pending.v) proves these equations
+directly with the original move rules and the two entries of
+[Finish.after](checked/Finish.v). Count each site once in its own
+branch. The [test](../../../tests/test_tree_early.py) follows every
+placement in the normalized seven-node examples and the delayed
+lift above.
+
+## Can I actually lift them?
+
+Take the left branch with 1, 3 and 4 all down and all due to be
+lifted. Start with 4 and we lose a child of 1. Start with 1 and we
+can take all three. The penny at 0 can stay where it is.
+
+More generally pick any collection of whole subtrees, all of whose
+nodes have been placed in a legal play with at most one placement
+per node. Save the board at this cut and the board at the finish.
+We want to restore the selected part to its final condition. We
+can even start with different pennies outside it.
+
+Every selected node absent at the cut has already been lifted.
+Every selected penny due to come off has its children present at
+the cut. They were required at its placement and will be required
+again at its lift. They cannot be placed twice. This is the earlier
+argument in [Early.before](checked/Early.v). We still have those
+children on the changed board because we picked whole subtrees.
+
+Go through the heap numbers in increasing order. Lift just the
+selected pennies present now and absent at the finish. Every child
+has a larger number than its parent, so none of the required children
+has gone missing. Each move returns a penny. No outside spot changes.
+This proves [Repay.repay](checked/Repay.v). It also works without
+normalizing the order first. Lifting a penny now may prevent a
+future use by its parent, so this construction is for the point
+where we have finished using the selected results. It need not
+preserve an arbitrary continuation of the old play.
+
+Run `python3 checked/check_early.py` to replay both steps. The
+[tests](../../../tests/test_tree_early.py) vary all four outside
+spots in the example. Still needed are the full decomposition of a
+play into two histories, construction of a play from their chosen
+schedule, the pruning proof, the numerical thresholds and the
+complete argument in both editions.
+
+## How short can the slip be?
+
+Run `python3 checked/check_ranks.py` for a fresh build and kernel check.
+The [printed argument](../../../monograph/tree_ranks.tex) uses one-based
+finger positions. The Coq files use index zero for the first high.
+
+For two independent jobs give the longer final load list of highs to
+the left. Let the loads at the end be n and m with n ≥ m > 0. Each
+walk starts at zero, moves by one at each step and fits separately
+in s places. Assume n + m ≤ s. Test just the first k highs on both
+lists for 0 ≤ k ≤ s, or all of them on a shorter list.
+
+* [Climb](checked/Climb.v) links the peaks read from actual moves to
+  the interleaving relation. A test that always works requires k ≥ n.
+* [Shortage](checked/Shortage.v) shows that for k < n any pair passing
+  the test fits with at most min(m,n−k) extra places.
+* [Twin](checked/Twin.v) constructs two inputs agreeing on both
+  lengths, final loads and reported highs. One fits and the other
+  requires that many extra places, so inventing a different decision
+  rule on just those observations cannot fix the problem.
+
+The proposed guess that one extra place would always suffice failed.
+At s = 6, n = m = 3 and k = 1 the hard pair reaches six and five,
+respectively, and keeps three apiece. The last high needs at least
+eight places. Giving the first job a dip to one lets the second finish
+while it waits. Two harmless excursions at the start of the hard
+version equalize the lengths. The [tests](../../../tests/test_tree_ranks.py)
+evaluate the moves by interleaving directly, including repeated visits
+to zero. This is a worst case for load lists. More restrictions may
+apply on a particular tree.
+
+[Ranks](checked/Ranks.v) handles a different operation. Once all later
+highs have been lowered to the final count, clipping the first k highs
+above s−k preserves the discounted test exactly. The greatest partner
+is itself a valid decreasing word. Applying the operation twice recovers
+the original word. [Pairs](checked/Pairs.v) shows how to use this for
+prices. Both tickets belong to one marked card before pairing. Check
+the return against s−1 places. A substitute from another card must
+carry its own pair, the same count and both clipped words. Given that
+each omitted pair has such a retained pair at no greater cost, a lower
+bound on the retained pairs covers all pairs. The visit component of
+`compressed_meet` is deliberately zero. Only the clean bill is at issue.
+
+[peak_prices.py](checked/peak_prices.py) computes the small tables for
+widths up to four. For each inward and outward allowance, decreasing
+one positive entry by one while preserving order gives a predecessor.
+Every smaller word is reached by such steps, decreasing entries from
+right to left until each reaches its target. Process words by increasing
+sum to propagate the cheapest offers, first over the outbound allowance
+and then over the return allowance. Each cell now contains the minimum
+for all pairs below both allowances. The tests compare the result with
+all combinations of four tickets on small tables. The proof of the
+general comparison is independent of this implementation. A proposed
+numerical minimum still needs a lower certificate against legal moves
+and an actual matching walk.
+
+## Eleven and twelve places at height six
+
+These are working checks under T35-DIST. Keep both minima under review
+until the clean builds, kernel replays and proofs in both editions are
+complete. The commands start in empty temporary directories. They can
+take hours and use many gigabytes of memory. Use one at a time.
+
+```sh
+python3 checked/check_eleven.py
+python3 checked/check_twelve.py
+```
+
+Both check the original heap rules in 127 places on the tree, with
+no paid erasures. In the eleven-penny case, keep the separate arrival
+prices with eleven down to four pennies through height four. At five
+keep eleven through seven. Retain three highs on the discounted slips.
+
+In twelve places retain the columns down to four and seven again.
+[Two extra arrival questions](checked/twelve_slots.py) keep apart
+some boards these columns alone would mix.
+
+1. At height four allow a head start with at most one penny already
+   down on any line reachable with twelve. Give each such line price
+   zero and take distances with ten.
+2. At height five start with nine and return three pennies all at once
+   while at most three are down. Take the nine-place arrival prices at
+   those possible handoffs as starting prices. Propagate them with six.
+   The priority queue handles sources that start at different prices.
+
+Use these answers to separate cards. The player never has to take the
+head start or return three pennies. Passing to cards still carries
+every permitted step to an edge. Retain four highs. The generator
+splits the sheet under its first four levels into sixteen subtrees,
+then checks that putting them back together recovers the entire sheet.
+
+Here are the arithmetic checks on the candidate tables. The smaller
+count n is measured just before placing the top. It is positive and at
+most half the available space after reserving a place for the top.
+For each n use every other count from n through supply minus one minus
+n. Match trips on one card, compare their clipped words as above and add
+one for the parent. The entries include that one.
+
+| Supply | Ordered lines at five | Cards | Slips | n=1 | n=2 | n=3 | n=4 | n=5 |
+| ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
+| 11 | 5,417,821 | 66,543 | 1,001,817 | 871 | 787 | 783 | 787 | 795 |
+| 12 | 17,614,861 | 111,788 | 3,987,054 | 777 | 727 | 723 | 723 | 723 |
+
+A low bill need not describe a legal walk. For example, the value
+723 occurs for three different smaller counts. The [checked twelve-place
+walk](checked/Twelve.v) has three down on one branch and eight on
+the other. Count both trips and it uses 304 moves on the left and
+418 on the right. The eleven-place walk has seven down and three,
+using 352 and 430 moves. The [move tests](../../../tests/test_wide_tree_cards.py)
+check each toggle. These walks make no claim about how quickly other
+splits can be realized.
+
+The lower proofs use a second calculation. [Fork](checked/Fork.v)
+checks a tree of alternatives on the full tickets. At a question about
+highs, the two-finger inequality forces at least one of two restrictions
+on the left or the right. At a question about space, a lower limit
+on one count forces an upper limit on the other. Carry both trips
+together down every possible branch. At a leaf even the cheapest
+remaining pair on each side must suffice for the proposed lower bound.
+[Time11](checked/Time11.v) and [Final12](checked/Final12.v) connect
+this check and the exhibited plays via the last placement of the root.
+The lower proofs do not rely on trusting Python's word comparisons.
+The eleven-place visit component only tests a lower bound of 339.
+The twelve-place visit component is zero. Neither is an exact visit
+claim.

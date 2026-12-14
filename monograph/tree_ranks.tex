@@ -1,0 +1,154 @@
+\paragraph{How short can I make the slip?}
+I'm rather pleased with the three little numbers on that slip. I'm also
+the fellow who lent himself two free moves by changing photographs.
+Let's see just what I got away with this time.
+
+Give us four pennies between us. Here's what each of us wants to do.
+\[
+\begin{array}{r|rrrrr}
+\text{me}&0&1&2&3&2\\
+\text{you}&0&1&2&3&2
+\end{array}
+\]
+Our two answers fit at the end. My first high is three and so is yours.
+Three and one make four. A slip with just the first high says go ahead.
+
+Go ahead.
+
+Whoever gets to three first keeps at least two. The other fellow
+is still waiting for his third penny. We need five. Our second highs
+were both three. That's the entry I threw away.
+
+\paragraph{How much did the discount cost us?}
+Take any two lists of counts starting at zero, going up or down one
+at a time. Say they end at $n$ and $m$, both positive, and each
+fits by itself in $s$ places. Give us room for both finishes together,
+$n+m\le s$. Ask for a rule that always gives the right answer by
+testing just the first $k$ highs on each side, $0\le k\le s$.
+Remember that high number $i$ is the most we've had down since the
+last time we had fewer than $i$. We only have entries up to the
+number still down.
+
+We have to go as far as the longer slip. If $k<n$, let me climb all
+the way to $s$ and come back to $n$. You climb to $s-k$ and come back
+to $m$. You've room to do that because $m\le s-n$. Every high on my
+slip is $s$. Every high on yours is $s-k$. Against any of my first
+$k$ entries your high fits, since $(s-k)+k=s$. Now put a finger on
+my entry $k+1$ and on your first. If I get to my high last I need
+$s+1$. If you get to yours last you need $(s-k)+(k+1)$. Same penny
+short either way. Exchange our parts if $k<m$. Keeping both slips
+in full works by the two-finger test.
+
+\paragraph{Is it always just one penny?}
+I'd have said yes. Give us six. I'll go up to six and come back to
+three. You go up to five and come back to three. Keep one entry each.
+Your five fits beside my one. In the actual game try sending me up first.
+When you reach five I've still got three. Send you first and when I get
+to six you've still got three. Eight is the best we can do.
+
+Here's exactly how far out we can be. Give the longer slip to me, so
+$n\ge m$. If we keep $k<n$ entries apiece and pass every test there,
+the most extra pennies the two walks can need is
+\[
+                     \min(m,\,n-k).
+\]
+That's the smaller of the number you finish with and the number I
+rubbed out.
+
+For one ceiling let you finish first. Your $m$ pennies stay put and I
+can do all my work with the original $s$. So $m$ extra always suffice.
+That settles the ceiling when $k=0$. Otherwise, put your fingers on
+any two entries. Slide each finger that's past $k$ back to $k$.
+These two entries passed our test. Now slide the fingers back out
+to where you had them. Neither high can go up. Neither finger can
+travel more than $n-k$ places. Whichever sum fitted before, the high
+on one slip plus the finger number on the other, can therefore go
+over by at most $n-k$. The full two-finger test gives the second ceiling.
+
+To make us spend every one of those extra pennies, use the two climbs
+to $s$ and $s-k$ again. If I get to $s$ last you've still got at least
+$m$ down. If you get to $s-k$ last I've still got at least $n$ down.
+That's $s+m$ or $s+n-k$. Doing one whole job and then the other in
+the cheaper order attains the smaller sum.
+
+\paragraph{Could a cleverer reader tell?}
+I'll let you have the length of each walk as well, the exact count
+at the end, and those first $k$ highs in full. I'll even let you
+throw away my test and invent your own.
+
+Keep your walk. Change mine. I still climb to $s$, but this time
+I come all the way back to $k$. I wait there while you do your
+whole job. Then I go up to $n$. We fit in $s$. My first $k$ highs
+are still all $s$, because I never dipped below $k$ after reaching
+the top. When $k=0$ there are no highs to compare.
+
+You'll catch me on the clock. Coming down to $k$ and climbing back
+cost me $2(n-k)$ extra moves. So give the original walk a little
+exercise before it starts. Put one penny down and pick it up again,
+$n-k$ times. It changes none of the highs. That walk still needs
+every extra penny we counted. Now even the lengths agree.
+
+With six pennies, try my two walks. Yours is still up to five and
+back to three. I can go up to six, back to one and up to three.
+Or I can put one down and pick it up, do that again, then go to
+six and back to three. Count thirteen moves either way. Your slip
+and mine read exactly the same in the two trials. In one we can
+finish with six. In the other we need eight. What could you circle
+on those slips to tell me which trial you saw?
+
+That's for arbitrary lists of counts. A particular tree might never
+let me make that climb. And we were asking a different question when
+we took the discount. Give the player the benefit of every doubt.
+If even he can't get there by Tuesday, neither can I.
+
+\paragraph{What can I rub out for free?}
+This time take the slips \emph{after} the discount. Every high past
+number $k$ on my slip has been lowered to $n$, and on yours to $m$.
+Any test involving one of those entries passes. For instance my $n$
+plus any entry \emph{number} on yours is at most $n+m$.
+
+Here's a second saving. With eleven pennies and three entries I need
+only tell you how far each high sticks up above eight. Write zero if
+it doesn't, or if that entry is missing. My $11,11,8$ becomes $3,3,0$.
+With ten pennies on the way home the dividing line is seven, so
+$10,10,7$ gives the very same three numbers.
+
+In general subtract $s-k$, stopping at zero. Call the shortened
+numbers $x_i$ on my slip and $y_j$ on yours. We have exactly the
+old test, now with $k$ places on paper. For each $i,j$ from one to
+$k$ we need
+\[
+ x_i+j\le k\qquad\text{or}\qquad i+y_j\le k.
+\]
+Indeed any high at most $s-k$ can share with as many as $k$ pennies
+opposite. A zero passes that same test. Above that line we took $s-k$ off both sides.
+
+Put my $3,3,0$ on the table. How high can each of your three numbers
+be? Against your first entry either of my threes would take us over.
+So you have to fit beside my second finger. That leaves you one.
+The same two threes get in the way at your second and third entries.
+Your allowance is $1,1,1$.
+
+Here's the whole recipe. At your entry $j$ count how many of my
+numbers plus $j$ exceed $k$. Say there are $r$. They're the first
+$r$, since my numbers never increase. To pass every one of those
+tests you need only pass the last, so your allowance is $k-r$.
+If there are none, take the whole $k$. These allowances never
+increase as your finger moves along. You may take them all at once.
+
+Now give me your allowance slip and ask what I can have beside it.
+I get my own slip back, entry for entry. To see why, call your
+allowance at $j$ by the name $b_j$. My $x_i+j$ exceeds $k$ exactly
+when $i$ is among those first $r$, that is, when $i+b_j\le k$.
+So the entries on your allowance slip that \emph{fail} beside my
+finger $i$ are exactly the $j$ with $x_i+j\le k$. There are $k-x_i$
+of them. Take that away from $k$ and there's my $x_i$.
+
+For each branch, take a trip out and a trip home meeting on the
+same card with the branch top covered. Check each trip fits its own
+supply. Pile together pairs with the same shortened numbers on both
+trips and the same count down. Keep the cheapest pair on each pile.
+Any opposite pair that fitted before still fits. Match the card
+\emph{before} putting the pair on the pile. The
+allowances preserve every test on the discounted slips. They can't
+put back the second three we threw away at the start.

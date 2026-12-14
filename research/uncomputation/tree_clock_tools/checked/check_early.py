@@ -1,4 +1,4 @@
-"""Recheck legal early lifts, then the separate arithmetic of the handoff."""
+"""Recheck early lifts and the counts at placement boundaries on legal plays."""
 from pathlib import Path
 from shutil import copyfile
 from subprocess import PIPE, run
@@ -11,7 +11,8 @@ FLOORS = HERE.parents[3] / "monograph/checks/ch22_tree_floors.v"
 def main():
     modules = ((FLOORS, 7), (HERE / "Early.v", 2),
                (HERE / "Weave.v", 2), (HERE / "Hills.v", 1),
-               (HERE / "Match.v", 4), (HERE / "Finish.v", 5))
+               (HERE / "Match.v", 4), (HERE / "Finish.v", 5),
+               (HERE / "Pending.v", 7), (HERE / "Repay.v", 2))
     with TemporaryDirectory(prefix="tree-lift-") as work:
         for src, count in modules:
             copyfile(src, Path(work) / src.name)
@@ -19,9 +20,9 @@ def main():
                          check=True, text=True, stdout=PIPE)
             if result.stdout.splitlines() != ["Closed under the global context"] * count:
                 raise RuntimeError(f"Unexpected assumptions in {src.name}\n{result.stdout}")
-        run(["coqchk", "-silent", "-bytecode-compiler", "yes", "Early", "Finish"],
+        run(["coqchk", "-silent", "-bytecode-compiler", "yes", "Repay"],
             cwd=work, check=True)
-    print("Checked early lifts on place-once plays and the load comparison under the stated handoff rules.")
+    print("Checked early lifts on place-once plays, the subtree handoff counts and legal release of pending sites.")
 
 
 if __name__ == "__main__":

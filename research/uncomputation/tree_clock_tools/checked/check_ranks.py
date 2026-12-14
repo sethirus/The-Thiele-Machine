@@ -1,0 +1,27 @@
+"""Rebuild the high-list compression theorem against Crossing.fit."""
+from pathlib import Path
+from subprocess import run
+from tempfile import TemporaryDirectory
+
+if __package__:
+    from .check_ten import FLOORS, compile_module
+else:
+    from check_ten import FLOORS, compile_module
+
+
+def main():
+    with TemporaryDirectory(prefix="tree-ranks-") as directory:
+        work = Path(directory)
+        modules = [(FLOORS.stem, 7), ("TreeView", 2), ("Fold", 2),
+                   ("Crossing", 1), ("Ranks", 5), ("Weave", 2),
+                   ("Hills", 1), ("Match", 4), ("Finish", 5), ("Climb", 4),
+                   ("Pairs", 3), ("Shortage", 2), ("Twin", 1)]
+        for name, reports in modules:
+            compile_module(work, name, reports)
+        run(["coqchk", "-bytecode-compiler", "yes", "-silent", "Ranks", "Climb", "Pairs", "Shortage", "Twin"],
+            cwd=work, check=True)
+    print("Checked discounted fit, largest partner, inversion exact prefix width, paired prices and sharp equal-length shortage.")
+
+
+if __name__ == "__main__":
+    main()

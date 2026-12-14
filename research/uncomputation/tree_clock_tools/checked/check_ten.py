@@ -5,7 +5,10 @@ from shutil import copyfile
 from subprocess import PIPE, run
 from tempfile import TemporaryDirectory
 
-from large_sides import generate, PARTS
+if __package__:
+    from .large_sides import generate, PARTS
+else:
+    from large_sides import generate, PARTS
 
 HERE = Path(__file__).resolve().parent
 FLOORS = HERE.parents[3] / "monograph/checks/ch22_tree_floors.v"
