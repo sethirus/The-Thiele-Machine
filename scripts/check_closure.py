@@ -129,7 +129,7 @@ def inventory_digest(items: dict[str, Obligation]) -> str:
 
 
 # Review inventory additions explicitly. Never rebaseline to remove an obligation.
-INVENTORY_DIGEST = "230289e622e72cb406764c0e97ca4899226e5c027ee2892bce6cc1d590f055bd"
+INVENTORY_DIGEST = "216cb71519c0bd874263594506f61836f12c6180fd3eb60db75460358efc85d6"
 
 
 @dataclass(frozen=True)
@@ -1032,9 +1032,9 @@ def replay_voting(root: Path) -> str:
 
 
 WRITTEN = {
-    BOOK: "6593d8a7a2a54913123f37b63eac418083f3cb56d76f9b96cb6f21a1f284cb80",
-    SPEC: "6f8daadbad1a1548cedd6257a4b429718f8d16f6c8d03d1edaf70a2584b34b91",
-    MAP: "24380d2cb3acff34d6f2548dc6fe57d2e0ef26fcd782d599c3bf55f9087f7537",
+    BOOK: "1091013578d9cc9c7c7b28f7fd0678bbebaece7883c04a281ef21723af20af6d",
+    SPEC: "7ad8bd66ff9016bc6228ebc9d389be544ee2c02e37cbe0530e590b9dc46e0cda",
+    MAP: "4605d279325020793fd54e7b08e57792b1c33610648c06fcf14582d29ab89aa6",
 }
 
 TREE_BRANCHES = {
@@ -1803,8 +1803,8 @@ COUNT_SCOPES = {
 
 STRIP_EVIDENCE = {
     **WRITTEN,
-    "research/frame/check_strips.py": "ab2631576c591558a6616a3f6ab68f6ab6e0ae3c39b29f2d72e0f2632aa57e3f",
-    "research/frame/strips.md": "23e410a4370e5b4333497c0a206f4b7938de663856511aabfd196c89b7259023",
+    "research/frame/check_strips.py": "840c07cb92122dc330025c3f5848fc36dd8a8f8e75ef6a8e0cfc0d23c596e8ff",
+    "research/frame/strips.md": "81e4216378e0ec98b4cd3e7c932a371922a5cd69490273ae425c3a26a583191f",
     "research/papers/room_time_erasure.tex": "3bfeb9b9b287d7995655c83754fc424becc10bcd3c187d14fb77bef8d4b222ef",
     "monograph/mixing_penny_table.tex": "2cc5b3389f8e98741fcb59a8f71697506232a6911c462aa761169b554cd2c988",
     "monograph/mixed_delivery.tex": "3a153949d5f440a0194d70820ed93870be227dabe3859cfba493eba9554d7047",
@@ -1813,16 +1813,26 @@ STRIP_EVIDENCE = {
     "monograph/checks/ch22_xor.v": "b3616e2595831e84c5ab05252cad61a13ee41894e3f759d232992c8d1b526f17",
     "monograph/checks/ch22_transform.v": "d0e907ddb034bb8b1be5555490ff1f6e1da7a5e42e2a8524ec3393741f87c8fa",
     "monograph/checks/ch22_rounding.v": "22915cee069892e3b21972a3e1c2bc06dc20c37a84317b1d861b2bd7dca48813",
+    "monograph/checks/ch22_threshold_clock.v": "e1acb3bd46d7ee0f292b3988edc12a46250a09f2b21376b5f9a9c2514afb9125",
+    "monograph/checks/ch22_tree_clock_growth.v": "48bf839b52b80b6c3844dc580f89d56c0e76bd0456039c97aa538c0eda14f610",
+    "monograph/checks/ch22_tree_walk.v": "a08d36aad81046af0aca35dbbf0d80ea423d37f6024d1a71bd9c31003ad71926",
+    "monograph/checks/ch22_tree_floors.v": "3af80d969bce8196b09b198d7d099bb1a50fac41c78872e305adb590acd81c6b",
     "research/frame/StripChecks.v": "290303a858a35c3fbb853bce791423bf057ee663400d3804272ba82645a21090",
     "research/frame/WordChecks.v": "1d66fc39454b9264d39b17a11bd289a57aa08aa3fac7e934500b03868c6dcd29",
     "research/frame/BoardChecks.v": "9311bc9b1f369d8271ebb21fc7efbbd162b900c745929812993a758a4b615886",
     "research/frame/DeadlineChecks.v": "a2504abc9f8a59a756d8f0ccb5cd1124153e2b44e4300b2581b883b2f87b7702",
+    "research/frame/GraphBudget.v": "3a1a32707c792531c599a489ad78d3664bd134048528942fb369dadc53c62c3d",
     "monograph/checks/ch22_toll.py": "f96685ab77e772ddda06990bc44acfe09ba8a845bb06dd55e3a3f1206dd17796",
     "monograph/checks/ch22_mixexact.py": "0e859bd46677c87265ba4c563be837c570ee935096a33a1012b0a56f26220f7d",
     "monograph/checks/ch22_mixmarks.py": "6959769b296bbd61088d59e1187e87a1c072077004e8b5301f6cc6d999da78da",
     "monograph/checks/ch22_xor.py": "92ba3e33ea4c5021de3aa3a548d421ef4800507b80f88e09de119778adf150a9",
     "monograph/checks/ch22_wide.py": "c71625ed0166eeb89a00315d7e73343595da03ab983de0309dca256ed230e745",
     "monograph/checks/ch22_mixwall.py": "0cf81b2888a72c8d6025e95bbec24830c990f8511d217712495582d06ee94169",
+    "monograph/million_links.tex": "a651cbf8393d5703bee9b9819dfe0901068317810d494dc0ec8e02d6d9d6352b",
+    "monograph/why_three.tex": "2014a91cbe01dd57b29bcafa54463af2e8767dfa0117edebcf5ffc62acd1a990",
+    "monograph/tree_times.tex": "02cb4ea11213bf7601a9559867201642bf19273a9246cffb393e31862cd0a3e6",
+    "monograph/tree_threshold_clock.tex": "15911813b7f135cbd301e15c99cac146ac3e3eecd72bbd0079e65e43c262d550",
+    "monograph/tree_labels.tex": "5946fe3b7cc2a73a580b3a9dc3728e7bec113bc22c21f181586ec91b8122dc53",
 }
 
 STRIP_SCOPES = {
@@ -1842,6 +1852,14 @@ STRIP_SCOPES = {
     "L-T12": "387df96c2aba9f6c2d0eacedcc046e82a323469edd2402c9b52fd93365436ea1",
     "L-T16": "7692c9e26f9d8bc178cc8aeb67aa54cbdc714a6ce8640b36f9d0625443ab163a",
     "L-T23": "2f390b151f900382db352c5e1fc7e188ab32390bd12fe9667582d18e68cae735",
+    "L-T15": "4a0f68da0a0adfa3f3f68ed443bac1be271ec689a5f7fcca83def4768dae0e61",
+    "L-T19": "58e461fba64dfc6ed219f7859cfe580c1fd75375717f0663ad47cf659392305f",
+    "L-T20": "ebf60dfb20d8405d083cb73885d87229d101fd36fcabd28553c36854b8bf3be1",
+    "L-T25": "5e960f6589a88259b602ed52c0bef15d12409d5076e13ba021ea6d510f51f570",
+    "L-T25b": "74d91d55be98786780748761a0f3144e679f30b5993284745001dcaf531e81f1",
+    "L-T34": "cbbb6d62588150065a0f216bcfb89c34b75190da46461c1b359c869ab626c741",
+    "X:thiele_machine_math_spec:spec:fold": "451dfac522e5aecd88e75a86dea98babc88aeee41c53dd99bc2a9e06d6db2f80",
+    "X:thiele_machine_math_spec:spec:anygraph": "dc3c284ea131b84102f92319cc9905bc77878303d4905405ad288b88b7d4e173",
     "X:thiele_machine_math_spec:spec:pin-basic": "fc97b46caf9916581cae3891ca1f167140de4391945a159dee46716dd08c98ee",
     "X:thiele_machine_math_spec:spec:pin-grow": "217a076fc2feda9d2ecd93e14281475f31b6693218edd8ded636e1880329f910",
     "X:thiele_machine_math_spec:spec:pin-free": "6db9d641d277bbef4bd44c9a0c2f5fd53614fdf35cf01af1022b1ed6887d1c22",

@@ -1,0 +1,64 @@
+\paragraph{Would another ten ticks save an erasure?}
+With ten pennies we can reach square one million in 1,999,990 ticks
+if we spend 111,105 marks. Suppose I offer you a round two million ticks.
+I'd have expected a little change back on a purchase that large.
+
+Try 111,104 marks. The starting list has 55 entries cheaper than four
+ticks. They cost 100 ticks in all. Each mark supplies nine more at two
+ticks apiece. That gives us
+\[
+ 55+9\cdot111{,}104=999{,}991
+\]
+entries for $100+18\cdot111{,}104=1{,}999{,}972$ ticks. Nine entries
+still to buy, at least four ticks each. We need at least 2,000,008 ticks.
+Even with my ten extra ticks you're eight short.
+
+Here's how to check every deadline without writing out a million prices.
+Start with the ten lists for leaving one penny alone, from one penny
+through ten. A mark supplies one more copy of the nine-penny list with
+its initial 1 changed to a 2. Pick a price $v$. Count the entries cheaper
+than $v$, add what they cost, then count how many entries you could buy
+if you also accepted the price $v$. Read those three numbers across each
+half of the table.
+\begin{center}
+\small
+\begin{tabular}{@{}r rrr rrr@{}}
+&\multicolumn{3}{c}{Starting lists}&\multicolumn{3}{c}{One mark}\\
+$v$ & cheaper & cost & up to $v$ & cheaper & cost & up to $v$\\
+2  & 10 & 10 & 55 & 0 & 0 & 9\\
+4  & 55 & 100 & 175 & 9 & 18 & 37\\
+8  & 203 & 748 & 385 & 43 & 166 & 93\\
+18 & 642 & 5,710 & 707 & 164 & 1,536 & 183\\
+44 & 990 & 14,772 & 1,002 & 255 & 3,792 & 256
+\end{tabular}
+\end{center}
+
+Add the right three numbers $M$ times to the left three. Call the
+results $A,B,C$. When $A\le 1{,}000{,}000\le C$, buy all $A$ cheaper
+entries for $B$ ticks, then fill the remaining places at $v$ apiece.
+The price theorem gives the exact time
+\[
+ B+v(1{,}000{,}000-A).
+\]
+If $C$ falls short, this is still a lower bound. Anything we have to buy
+above $v$ only makes the trip dearer.
+
+\begin{center}
+\small
+\begin{tabular}{@{}r r r r@{}}
+Ticks allowed & Marks $M$ & $v$ & Fewest ticks with $M$\\
+1,999,990 & 111,105 & 2 & 1,999,990\\
+3,000,000 & 55,549 & 4 & 2,999,998\\
+4,000,000 & 22,467 & 8 & 3,999,998\\
+6,000,000 & 11,232 & 8 & 5,999,828\\
+10,000,000 & 5,646 & 18 & 9,999,418\\
+No deadline & 3,903 & 44 & 14,979,728
+\end{tabular}
+\end{center}
+
+Why can't we pay one mark less? We tried that on the first row.
+For the next four rows put $M-1$ into the same calculation with the
+same $v$. The lower bounds exceed their deadlines by
+16, 176, 6 and 834 ticks respectively. With no deadline we can count
+squares alone. The limit is $1{,}023+256M$. With 3,902 marks it comes
+to 999,935, still 65 squares short.

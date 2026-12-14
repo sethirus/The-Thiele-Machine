@@ -1,4 +1,4 @@
-"""Rebuild the strip, register and arithmetic results and recheck their dependencies."""
+"""Rebuild the strip, register, graph and arithmetic results and recheck their dependencies."""
 from pathlib import Path
 import subprocess
 import sys
@@ -6,8 +6,9 @@ import tempfile
 
 ROOT = Path(__file__).resolve().parents[2]
 SOURCES = {name + ".v": f"monograph/checks/{name}.v" for name in (
-    "ch22_toll", "ch22_mixexact", "ch22_xor", "ch22_transform", "ch22_rounding")}
-for module in ("StripChecks", "WordChecks", "BoardChecks", "DeadlineChecks"):
+    "ch22_toll", "ch22_mixexact", "ch22_xor", "ch22_transform", "ch22_rounding",
+    "ch22_threshold_clock", "ch22_tree_clock_growth", "ch22_tree_walk", "ch22_tree_floors")}
+for module in ("StripChecks", "WordChecks", "BoardChecks", "DeadlineChecks", "GraphBudget"):
     SOURCES[module + ".v"] = f"research/frame/{module}.v"
 EXAMPLES = [f"monograph/checks/ch22_{name}.py" for name in (
     "toll", "mixexact", "mixmarks", "xor", "wide", "mixwall")]
@@ -17,6 +18,9 @@ def names(module, declarations):
     return {module + "." + name for name in declarations.split()}
 
 
+WALK = names("ch22_tree_walk.TreeWalk",
+             "clock_is_page_sum clean_walk_ok tree_walk_legal_and_clean "
+             "tree_walk_never_over_room tree_walk_length subtree_walk jumps_is_least")
 ROWS = {
     "T2": names("ch22_toll",
               "ladder_reaches_the_tower space_merge_lower_bound space_merge_law "
@@ -111,8 +115,39 @@ ROWS = {
               "all_the_smaller_numbers_go_to_one a_step_that_adds_a_rounded_amount_forgets_nothing "
               "fl_rounds_to_the_nearest_with_ties_to_even "
               "a_step_that_adds_an_amount_forgets_nothing_wherever_adding_can_be_undone"),
+    "T15": names("DeadlineChecks", "six_deadlines two_per_link") | names(
+            "ch22_toll",
+            "the_fewest_ticks_to_the_wall "
+            "bennetts_count_is_the_fewest_up_to_three_pennies_and_not_from_four_on "
+            "the_last_square_costs six_pennies_to_square_sixty a_million_links_in_ten_registers"),
+    "T19": names("ch22_toll",
+              "any_graph_takes_two_ticks_a_node at_the_fastest_pace_every_node_is_placed_once "
+              "more_marks_never_hurt more_pennies_never_hurt gvisits_needs gvisits_placed") |
+        {"ch22_toll.FastConstruction.fastest", "GraphBudget.live_budget"},
+    "T20": {"ch22_toll.a_tree_takes_two_more_than_its_height",
+            "ch22_toll.BoardFolding.a_tree_play_folds_onto_the_triangle",
+            "GraphBudget.restrict_square"} |
+        names("ch22_toll.PyramidRoom",
+              "the_triangle_takes_two_more_than_its_height the_square_takes_one_more_than_its_side") |
+        names("ch22_toll.FastConstruction",
+              "a_tree_meets_the_floor a_triangle_meets_the_floor a_square_meets_the_floor"),
+    "T25": names("ch22_toll",
+              "the_clean_tree_bound_through_133 size_exponent_comparison "
+              "a_tree_in_its_threshold_room_takes_at_most_its_size_squared") |
+        names("GraphBudget", "clock_bridge root_in_quadratic_time through_133") | WALK,
+    "T25b": WALK | {"GraphBudget.clock_bridge"} |
+        names("ch22_threshold_clock.ThresholdClock", "counted_copies threshold_clock_sandwich") |
+        names("ch22_tree_clock_growth.TreeClockGrowth",
+              "clock_through_sixteen foot_changes_below_134 clock_below_329_through_133 "
+              "clock_jumps_at_134 clock_sandwich clock_between_powers clock_ratio_unbounded "
+              "clock_exponent_above clock_exponent_below"),
+    "T34": names("ch22_tree_floors",
+              "reach_floor clean_floor tree_reach_floor tree_clean_floor tree_reach_two_four_is_ten "
+              "tree_clean_one_three_is_five tree_clean_two_five_is_seventeen"),
 }
 SPEC = {
+    "fold": ROWS["T20"],
+    "anygraph": ROWS["T19"],
     "pin-basic": names("ch22_toll",
               "free_reach_empty free_reach_pinned pinned_app pinned_in pinned_single_far "
               "wall_ge_base wall_ge_free_reach wall_ge_head"),
@@ -164,15 +199,6 @@ CLAIMS.update({f"X:room_time_erasure:spec:{k}": SPEC[k] for k in (
     "cut", "lone", "timelaw", "prices")})
 
 
-# Replay the deadline results now, but do not register the printed T15
-# claim until both editions carry the full calculation.
-PENDING = names("DeadlineChecks", "six_deadlines two_per_link") | names(
-    "ch22_toll",
-    "the_fewest_ticks_to_the_wall "
-    "bennetts_count_is_the_fewest_up_to_three_pennies_and_not_from_four_on "
-    "the_last_square_costs six_pennies_to_square_sixty a_million_links_in_ten_registers")
-
-
 def compile_sources(room):
     for file, source in SOURCES.items():
         (room / file).write_bytes((ROOT / source).read_bytes())
@@ -182,7 +208,7 @@ def compile_sources(room):
 
 def assumptions(room):
     modules = [file[:-2].replace("/", ".") for file in SOURCES]
-    names = sorted(set.union(*CLAIMS.values()) | PENDING)
+    names = sorted(set.union(*CLAIMS.values()))
     (room / "Reports.v").write_text(
         "Require " + " ".join(modules) + ".\n"
         + "".join(f"Print Assumptions {name}.\n" for name in names))

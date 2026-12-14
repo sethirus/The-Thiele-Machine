@@ -6655,6 +6655,8 @@ Two bigger searches also agreed square for square: six pennies with two marks, a
 
 One thing in the numbers I'd have bet against. Bennett's thirteen moves for three pennies are the fewest. His schedule for $S$ pennies takes $(3^S-1)/2$ moves to reach the wall, and from four pennies on that is no longer the fewest: 38 beats 40, 109 beats 121, 302 beats 364, 833 beats 1{,}093. Halfway is the right place to cut only some of the time.
 
+\input{why_three.tex}
+
 Knill saw this in 1995; the growth rate of the cheapest crawl, about $N^{1.33}$ against Bennett's $N^{1.58}$, was pinned down by Tetsuo Yokoyama in 2026. So when this book has said that Bennett's machine crawls, you can speed up Bennett's particular schedule while keeping his rule about every removal.
 
 \subsection{Which computations inherit the strip's bill?}
@@ -6671,20 +6673,9 @@ Start empty except for the inputs. If the full play reaches the end of a path of
 
 With $S\ge2$, the strip's free reach ends at $2^S-1$. Beyond it, divide the remaining distance by $2^{S-2}$ and round up to get a floor on marks for the whole play. The faster wall has a different starting point. Suppose the whole play must finish within the strip's quickest possible pace, $2N-S$ ticks for $N\ge S$. The path gets at most that many ticks too. Its unmarked full-pace reach ends at $S(S+1)/2$. Beyond \emph{that} square each mark buys at most $S-1$ more. A deadline for a branching job measured per node needn't be this tight for any one path.
 
-Take a chain of a million links, with room for ten whole answers. Imagine a hash chain: the only way we allow ourselves to get the next answer is to give the previous one to the hash rule. We store and remove answers by the penny rules above. Ten pennies reach 1,023 for free, then each mark buys up to 256 more squares. Even with all afternoon to play we need 3,903 marks. At full pace the first 55 squares are free of marks and each mark buys nine more. That takes 111,105 marks. Here are the deadlines in ticks for the whole trip:
-\begin{center}
-\small
-\begin{tabular}{@{}lr@{}}
-ticks allowed in all & fewest marks\\
-1{,}999{,}990 (full pace) & 111{,}105\\
-3{,}000{,}000 & 55{,}549\\
-4{,}000{,}000 & 22{,}467\\
-6{,}000{,}000 & 11{,}232\\
-10{,}000{,}000 & 5{,}646\\
-no deadline & 3{,}903
-\end{tabular}
-\end{center}
-Spend just those 3,903 marks and the quickest play takes 14,979,728 ticks, nearly fifteen per link.
+Take a chain of a million links, with room for ten whole answers. Imagine a hash chain: the only way we allow ourselves to get the next answer is to give the previous one to the hash rule. We store and remove answers by the penny rules above. Ten pennies reach 1,023 for free, then each mark buys up to 256 more squares. Even with all afternoon to play we need 3,903 marks. At full pace the first 55 squares are free of marks and each mark buys nine more. That takes 111,105 marks.
+
+\input{million_links.tex}
 
 Can you hand that bill to anybody who writes a million-step program? Try a counter. Add one to a register a million times. Subtract one and you get the previous answer straight back. Or try our five mixing registers: at square 29 they take 89 ticks where the pennies need 91. Change what a register can hold or what one tick can do and you owe the reader a new lower bound. In 2016 Erik Demaine, Jayson Lynch, Geronimo Mirano and Nirvan Tyagi asked for lower bounds in a more general instruction model that charges for the bits an instruction destroys. The projection proof here tells us exactly when we can send somebody the penny bill.
 

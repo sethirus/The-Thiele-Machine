@@ -1,0 +1,13 @@
+How do we know Bennett never catches up? Take the list for leaving one penny
+alone. Call its length $r$ and add its entries to get $A$. The next list
+includes the entire old list. So its cheapest $r$ entries cost at most $A$
+together. The other part of the recipe pairs those cheapest $r$ entries
+with the old list, adding across each pair. That's at most $2A$ more.
+The whole new list costs at most $3A$. The first four lists cost
+$1,3,9,25$. The fourth has already slipped below $27$, and tripling
+can never close the gap to the powers of three.
+
+To reach the farthest square we use every entry of every list through
+$S$. Bennett pays $1+3+\cdots+3^{S-1}=(3^S-1)/2$. We match him through
+three pennies. From four on, at least one of those bills is smaller
+and none is larger.

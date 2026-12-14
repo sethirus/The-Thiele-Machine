@@ -1295,7 +1295,7 @@ def check_coq_batch(batch, tmp_path, monkeypatch):
         assert review.replay.script == str(Path(batch.__file__).relative_to(gate.ROOT))
         assert set(batch.SOURCES.values()) | set(batch.EXAMPLES) <= review.files.keys()
 
-    wanted = set.union(*batch.CLAIMS.values()) | getattr(batch, "PENDING", set())
+    wanted = set.union(*batch.CLAIMS.values())
     closed = "Closed under the global context\n" * len(wanted)
 
     def run(cmd, **kw):
@@ -1326,8 +1326,11 @@ def check_coq_batch(batch, tmp_path, monkeypatch):
 def test_strip_replay_requires_word_and_board_proofs(tmp_path, monkeypatch):
     from research.frame import check_strips as batch
 
-    assert "DeadlineChecks.two_per_link" in batch.PENDING
-    assert "L-T15" not in batch.CLAIMS
+    assert "DeadlineChecks.two_per_link" in batch.CLAIMS["L-T15"]
+    assert "GraphBudget.live_budget" in batch.SPEC["anygraph"]
+    assert "GraphBudget.restrict_square" in batch.SPEC["fold"]
+    assert "GraphBudget.clock_bridge" in batch.ROWS["T25"] & batch.ROWS["T25b"]
+    assert "ch22_tree_floors.tree_clean_floor" in batch.ROWS["T34"]
     assert "WordChecks.concrete_wall" in batch.SPEC["mixing-play"]
     assert "BoardChecks.ceiling" in batch.ROWS["T32"]
     assert "BoardChecks.reconstruction" in batch.SPEC["mixing-wall"]

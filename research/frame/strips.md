@@ -113,5 +113,27 @@ Try M−1 with the same v for rows two through five. The lower bound
 exceeds each deadline. The first row uses v = 4 for that check. In the
 last row the reach limit 1,023 + 256M already rules out one fewer mark.
 [DeadlineChecks.v](DeadlineChecks.v) proves the counting rule and
-attainment. T15 stays open until both printed accounts include this
-calculation and the separate comparison with Bennett has been reviewed.
+attainment. Both editions now print [the calculation](../../monograph/million_links.tex)
+and [the comparison with Bennett](../../monograph/why_three.tex).
+
+## Where the pennies have to be
+
+Imagine stopping halfway through a list of jobs. Which finished jobs
+still have a customer further down the list? Leave their pennies in
+place. If there's room for those and one more at every cut before a job,
+we can do the next job. With marks available for discards, each job
+is done once and each penny except the last is lifted once. This meets
+the floor of twice the number of jobs less one, for a target that needs
+every job. [GraphBudget.v](GraphBudget.v) checks the cut condition
+against the construction. It also checks why ignoring the first part
+of a square grid gives a legal play on its last triangle. A lift that
+cost a mark can become free when we drop a prerequisite.
+
+For the complete tree the clock calculation and the move list were
+written separately. The proof now identifies their counts at every
+height, down to the choice of the first threshold that fits. This gives
+the quadratic bound on the actual clean walk, and the sharper bound
+through height 133. The exponent belongs to that walk. Whether some
+other walk is faster is a separate question. The proof uses the room
+specified by the threshold formula. Minimality of that room is cited
+separately in the book and still needs its own review.
