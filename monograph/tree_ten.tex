@@ -1,0 +1,46 @@
+\paragraph{Can I have my penny back any sooner?}
+Let's try to beat the thousand and one. I've borrowed your tenth penny. You may feel I've had it quite long enough.
+
+Take the photograph just before the last placement on top. Read the trip home backwards, so we now have two walks to the photograph. Give the first walk ten pennies and the second nine. Here's a question for just the left branch. How cheap can I make my \emph{two} trips to that part of the photograph? I'm quite happy to go there by different roads. I do want to arrive at the same house.
+
+Make the cards as before, keeping seven arrival columns from ten down to four through height four. At height five keep four columns, ten down to seven. Keep the count and whether the branch has its own top covered. The 2,228,485 ordered lines at height five give 35,030 cards. Carry every arrow across. This time keep the first \emph{three} highs on each slip, $a,b,c$. As with nine pennies, after each move lower any entries beyond those three to the current count. Put zero for an absent entry. The same discount applies on every card with the same count. If one slip was no dearer and no higher, updating both slips and applying the discount keeps it that way. Starting at empty and striking out slips beaten on the same card gives 354,383 slips.
+
+Keep the cards with the branch top covered and at most eight pennies down. The other branch needs one, and I owe you a place for the big top. Put a prime on the highs for the trip with nine. On each card take the least time meeting the first restriction and the least time meeting the second, then add. Skip the card if either trip is missing. Take the least sum down the pile. A dash leaves that column unrestricted within its supply.
+\[
+\begin{array}{c|c|r}
+\text{ten pennies}&\text{nine pennies}&\text{both trips}\\ \hline
+ -&-&316\\
+ -&a'\le8,\ b'\le7&724\\
+ -&b'\le7&634\\
+ a\le9&b'\le7&678\\
+ -&a'\le8&362\\
+ a\le9&a'\le8&366
+\end{array}
+\]
+For instance, to get the 366, look again at the eight places on the right in our walk. We got there in 176 with nine pennies and in 190 with eight. The table says what happens when we give every other photograph a chance to beat that sum.
+
+The two-finger test still applies. Lowering a high can only make two slips easier to fit together. With nine pennies one branch has $b'\le7$. Otherwise the later eight would find at least two pennies still down opposite it. In just the same way one branch has $a'\le8$. If it's the same branch, the price is at least $724+316$. If they're different, look at the trip with ten. One branch has $a\le9$. Depending on which one it is, we owe at least $678+362$ or $634+366$. The smallest of the three bills is 1,000. Put the penny on top. There's your thousand and one.
+
+\paragraph{What if I only want to see it once?}
+Now keep just the trip with ten. Here are the least times on one branch. The number in the middle column is the most pennies I'll let you leave on that branch in the photograph. You can use all ten on the way there.
+\[
+\begin{array}{l|r|r@{\qquad}l|r|r}
+\text{highs}&\text{most down}&\text{moves}&\text{highs}&\text{most down}&\text{moves}\\ \hline
+ -&8&144 & a\le9,\ c\le7&8&221\\
+ b\le8,\ c\le7&8&259 & b\le8&8&178\\
+ c\le7&8&209 & b\le8&6&180\\
+ c\le7&2&212 & a\le9,\ b\le8&6&182\\
+ b\le9,\ c\le7&8&219 & a\le8&8&190\\
+ b\le9,\ c\le7&2&226 & a\le8&6&192
+\end{array}
+\]
+
+One branch has $c\le7$. Two eights in that column would need eleven pennies. Call this branch the left. If it also has $b\le8$, we owe at least $259+144$. Otherwise the right has $b\le8$, since two nines in the second column won't fit.
+
+Try putting your left finger on the \emph{second} high on the left and your right finger on the \emph{first} on the right. If the left reached ten and the right reached nine, which came last? Ten would meet at least one. Nine would meet at least two. We're a penny short either way.
+
+\begin{itemize}
+\item If the right has $a\le8$, count the pennies left down on the left. At most two gives us $212+190$. Three or more leaves room for at most six on the right, giving $209+192$.
+\item Otherwise the left has $b\le9$. At most two down on the left gives $226+178$. With three or more, the right again has at most six. One side has $a\le9$. If it's the left we pay at least $221+180$. If it's the right we pay at least $219+182$.
+\end{itemize}
+Every bill comes to at least 401 before we touch the top. Our visit in 402 moves and our return in 1,001 are both as quick as they can be.

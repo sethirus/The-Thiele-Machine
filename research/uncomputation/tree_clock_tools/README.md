@@ -272,3 +272,98 @@ python3 -m pytest tests/test_tree_routes.py
 
 These witnesses prove upper bounds. Excluding faster routes remains a
 separate task under T35-DIST.
+
+## Two clocks in ten places
+
+[The printed calculation](../../../monograph/tree_ten.tex) limits the
+number of high points we have to remember to three. The fourth and later
+entries are discounted to the current load. There are 2,228,485 ordered
+lines on the child, 35,030 cards and 354,383 surviving slips. The
+[generator](checked/large_sides.py) splits the large final table into
+twelve files for the Coq parser. [Ready10](checked/Ready10.v) checks
+both directions of every arrow and the initial slip. [Bills10](checked/Bills10.v)
+recomputes every entry in the two printed tables.
+
+At the final placement keep both trips to a branch on the same card.
+[Fork](checked/Fork.v) certifies a way of ruling out cheap pairs without
+trying every possible partner. Each question splits one necessary
+condition into two cases. In each case we can keep all the offers on one
+side and restrict the other side. Only the end of a case needs a sum.
+There, charge the cheapest allowed trip or pair of trips on each side.
+For a pair, take the two minima on a card before comparing cards.
+
+In [Branch10](checked/Branch10.v), `Space k` means the left load is at
+most k or the right uses at most 8 minus k. This saves a place for the
+root. `Peak false i j` compares outward highs numbered from zero.
+`Peak true i j` uses the reversed trip, with one fewer place. If one
+entry is absent its side passes that test. A branch succeeds only if
+both cases succeed. The two outer questions discard positions that
+cannot leave one place per child and one for the root. [Short10](checked/Short10.v)
+combines the resulting lower bounds with the numbered plays. The first
+visit costs 402 moves and leaving only the root costs 1,001.
+
+```sh
+python3 research/uncomputation/tree_clock_tools/checked/check_ten.py
+python3 -m pytest --strict-backends --require-passes tests/test_ten_slots.py
+```
+
+## One place free at the handoff
+
+With nine places on the height-six tree, there are three different jobs.
+
+| Requirement | Result | Proof |
+| --- | --- | --- |
+| Visit the root | 531 | [Six](checked/Six.v) |
+| Finish the visit with at most eight down | 532 | [Spare](checked/Spare.v) |
+| Never use the ninth place | Impossible | [Reserve](checked/Reserve.v) |
+
+For the second job either the root was already reached one move earlier
+or the final placement has at most seven pennies below it. In the latter
+case each branch has at most six. The eight-high column now starts at
+192. The numbered witness follows the 531 moves with a lift of 14.
+[Handoff](checked/Handoff.v) uses these 532 moves in the right branch
+of the 255-node tree. It verifies all 1,534 moves in ten places and
+leaves the lower bound to the next proof. The three-node example in
+that file checks the first three moves against the visit floor.
+
+```sh
+python3 research/uncomputation/tree_clock_tools/checked/check_spare.py
+python3 -m pytest --strict-backends --require-passes tests/test_tree_spare.py
+```
+
+## The last full branch
+
+The [height-seven proof](../../../monograph/tree_seven.tex) stops the film
+at the last nine. [Recover](checked/Recover.v) converts any walk in a
+branch to a legal play with its own heap numbering. A move at a leaf
+needs no children, a move at a fork still needs both, and the free
+place needed for a placement follows from the new load.
+
+[Watch](checked/Watch.v) reads the film forwards. For each prefix it
+keeps a walk on each branch, with total length no greater than the
+elapsed time. The second branch can use one fewer place. If its
+neighbour empties, forget the empty branch's earlier walk and exchange
+the roles. The first branch has either paid the clean minimum already
+or some branch still has to fill nine places. In the latter case one
+of its two children can be reached from empty with seven, so it cannot
+be holding its answer. This condition survives a move within eight
+places. If one child empties, that empty child supplies the condition.
+If a branch reaches nine, check the singleton opposite it afresh.
+
+[Seven](checked/Seven.v) specializes the argument to height seven.
+[Room7](checked/Room7.v) proves the minimum stock. The proof allows
+earlier restarts, switches in either direction and either starting
+side. It bounds time up to any visit, including one followed by more
+work. [Budget](checked/Budget.v) uses the actual height-five floors
+to show why the first branch must be allowed the parent's full stock
+in the recipe. Restricting the first cleanup to eight places at height
+six costs at least 620 moves overall, yet a visit takes just 531.
+
+Rebuild all the required tables and check the complete dependency tree
+from source with the following commands. The ten-place tables are large.
+Allow time for both compilation and the independent kernel pass.
+
+```sh
+python3 research/uncomputation/tree_clock_tools/checked/check_seven.py
+python3 -m pytest --strict-backends --require-passes tests/test_tree_seven.py
+```

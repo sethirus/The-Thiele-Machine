@@ -1,0 +1,16 @@
+\paragraph{When do you need the spare penny?}
+Put one more storey on the tree. Say I've left one penny on the answer on the left. I started with ten and have nine in my hand. I need one for the big top. Should I put it in my pocket now?
+
+Try it. That leaves eight for the tree on the right. With eight we can't even get to its answer. I'm going to need the penny in my pocket.
+
+Take it out. Make the 531 moves we just counted, numbering that tree by itself from zero. Here's where the nine pennies are.
+\[
+  0,1,2,5,13,14,29,30,61.
+\]
+Look at 14. Both its children, 29 and 30, are down. Pick up 14. There's the penny for the big top, and 0 is still covered. We needed nine to do the work. We only needed to finish with eight or fewer.
+
+Could we have arrived with a spare on move 531? Go back to the first two highs in the nine-penny count. If the answer appeared any earlier we'd have beaten 531. So we'd have to put the penny on 0 on that very last move. There could be at most seven down below it, at least one on each side. That's at most six on either side.
+
+Repeat just the $a\le8$ column of the four piles, throwing out the slips with more than six down. The least time goes from 191 to 192. As before one branch has $a\le8$ and one has $b\le7$. On different branches we now owe at least $192+339$. On the same branch we still owe at least $429+165$. Put 0 on and the earliest we can finish with a spare is move 532.
+
+So we have a way to reach the top of the taller tree in ten places. Leave the answer alone on the left, bring back one penny from the right and put it on top. That's $1{,}001+532+1=1{,}534$. Could you beat me by working on both sides at once?

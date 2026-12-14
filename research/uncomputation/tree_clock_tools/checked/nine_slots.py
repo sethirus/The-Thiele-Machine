@@ -42,7 +42,7 @@ def update(profile, n):
     return kept + (n,) * (n - len(kept))
 
 
-def branch(graph):
+def branch(graph, advance=update):
     paths = {i: {} for i in graph}
     paths[1][()] = 0
     queue = deque([(1, ())])
@@ -55,7 +55,7 @@ def branch(graph):
             n = graph[j][0]
             if not n:
                 continue
-            q = update(p, n)
+            q = advance(p, n)
             options = paths[j]
             if any(dominates(a, q) for a in options):
                 continue

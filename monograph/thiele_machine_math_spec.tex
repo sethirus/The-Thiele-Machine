@@ -5554,7 +5554,7 @@ ticks between the two floors; with no marks and the least room Theorem~\ref{spec
 between $2N-1$ and $1.1\,(N+1)^{\log_23}$ through height 133; the upper bound $N^2$ holds at every height.
 \end{remark}
 
-\begin{proposition}[Two floors, and the exact clocks on small trees]\label{spec:tree-floors} \kind{shown for (i) and (ii); found by search for (iii); argued in the research notes for (iv) and (v), not checked by machine}
+\begin{proposition}[Two floors, and the exact clocks on small trees]\label{spec:tree-floors} \kind{shown for (i) and (ii); search and checked bounds for (iii); checked at height seven in (v); the general arguments for (iv) and (v) are in the research notes}
 Play with no marks and $S$ pennies on a graph in which every node is needed for the target $v^*$, and let
 $N$ count those nodes.
 \begin{enumerate}
@@ -5565,8 +5565,8 @@ pennies and the root alone takes $5,17,53,155,429,1001$ ticks in $3,5,6,7,8,10$ 
 \item[(iv)] On $T_h$ the floor (i) is met from $3,4,6,8,13,18,26,36,52$ pennies and the floor (ii) from
 $3,5,7,9,13,19,27,37,53$, for $h=1,\dots,9$; at every height these rooms are the values of a recursion that interleaves two branches
 by Liu's merge at every height.
-\item[(v)] In its least room the fastest reach of $T_h$ cleans the left child alone in the least clean room,
-reaches the right child keeping one penny spare, and places the root, for $2\le h\le133$. In particular the
+\item[(v)] For $2\le h\le133$, give $T_h$ its least reach room $S$. Some fastest play leaves the left child alone using up to $S$ pennies,
+reaches the right child with the other $S-1$ and at least one of those free at the end of that stage, and places the root. In particular the
 fastest reach of $T_7$ in ten pennies takes $1001+532+1=1534$ ticks.
 \end{enumerate}
 \end{proposition}
@@ -5579,11 +5579,10 @@ $v^*$, keeps within $S-1$ pennies and ends holding every predecessor of $v^*$, s
 least $2N-1-S$ ticks as well. With the tick of $v^*$ that is $4N-1-2S$. Both are proved in Coq in
 \texttt{monograph/checks/ch22\_tree\_floors.v}, for any finite graph given by child lists and for $T_h$.
 (iii) is an exhaustive search of the boards up to the exchange of the two children of a node; the plays for
-$h\le2$ are checked in Coq against the rules and are least by (i) and (ii). (iv) The floor (i) is met
+$h\le2$ are checked in Coq against the rules and are least by (i) and (ii). For heights three through six the card and peak proofs below give matching lower bounds. In particular, at height six the nine-place visit leaves all nine places occupied. The condition in (v) applies at the handoff. Reserving a place throughout that visit would make it impossible. (iv) For $S\le N$ the floor (i) is met
 exactly when some play places every node once and never holds more than $S$; the floor (ii) needs the same
 on both sides of the last placement of $v^*$. The least such $S$ satisfies a recursion over the two branches
-whose step is Liu's merge of two sequences of costs (Liu, 1987, Algorithm~6.1 and Theorem~6.4). (v) is
-an exchange of blocks of moves between the two halves, using the searched values. The arguments for
+whose step is Liu's merge of two sequences of costs (Liu, 1987, Algorithm~6.1 and Theorem~6.4). In (v) the first branch has the parent's full stock. At height six, limiting the left branch to its own minimum clean stock would cost $429+190+1=620$ moves at least, against 531. The height-seven proof below allows arbitrary switches. The general argument exchanges blocks of moves, using the searched values. The arguments for
 (iv) and (v) are written out in \texttt{research/uncomputation/tree-clock.md}.
 \end{proof}
 
@@ -5690,6 +5689,9 @@ $\log_2n!$ bits for a sorter.
 \input{tree_join.tex}
 \input{tree_nine.tex}
 \input{tree_routes.tex}
+\input{tree_ten.tex}
+\input{tree_spare.tex}
+\input{tree_seven.tex}
 
 \section[What's shown, what's chosen, what's argued (book chapter 23)]{What's shown, what's chosen, what's argued}\label{spec:ch23}
 
