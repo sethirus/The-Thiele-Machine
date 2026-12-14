@@ -188,3 +188,19 @@ we still need to compare the allowed gates, timing of noise, error
 test, and uniformity of the code over inputs. Simulating an entire
 computation or certifying every intermediate output would add
 requirements to the final storage test.
+
+## Can we see a difference with three wires?
+
+Try two ticks with the same noise, pure start and target of three quarters.
+The earlier test allows the attempt, since its left side is 7L < 7/4 and
+the right side is 4. The [short-run proof](duration.md#when-even-and-odd-give-the-exact-answer)
+rules it out even if we allow fresh zeros during repair. Only the three
+wires can carry information between noise layers. A majority goes wrong
+with probability 5/32, so the best score is
+
+    (27/32)² + (5/32)² = 377/512 < 384/512.
+
+That leaves a shortfall of exactly 7/512. The upper bound applies to
+the sealed case too. Attaining the displayed optimum with the voting
+construction uses two resets. We make no claim here that a sealed
+machine can attain it.

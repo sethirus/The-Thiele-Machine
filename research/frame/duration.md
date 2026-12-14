@@ -74,6 +74,65 @@ An alarm counts on every morning it sounds. Only the final
 orientation of the pair is tested. Counting bad votes cumulatively
 for the memory would throw away the effect being measured here.
 
+## When even and odd give the exact answer
+
+Keep the protocol of the one-day test. In particular the decoder has
+no outside copy of the noise history. Each inter-layer channel can
+depend on the date, and can include any local reset or measurement
+with its surviving records on the noisy wires. Let n be odd, 0 < p < 1/2
+and T a positive integer. If Tp ≤ 1−p, the best Bell score is exactly
+
+    c(T) = (1 + (1−2q)^T)/2,
+
+where q is the probability of a strict majority of flips in a round.
+This includes equality at Tp = 1−p. At n = 3 and p = 1/4 we get
+
+| Rounds | Optimal Bell score | Wipes sufficient |
+| ---: | ---: | ---: |
+| 1 | 27/32 | 0 |
+| 2 | 377/512 | 2 |
+| 3 | 5427/8192 | 4 |
+
+Here is a second way to do the count in the [two printed editions](../../monograph/days.tex).
+[TwoSides.line](TwoSides.lean) is the watchman's bound. Take any
+collection of previous paths of total probability c. Fix a decoder
+after the next layer, including the work on that date. For each mask
+m let f(m) be its success summed with those path weights. Then
+0 ≤ f(m) ≤ c. By the fair wash the uniform average is at most c/2.
+There are equally many good and bad masks. So the unweighted sum
+of f over bad masks is at most the sum of c−f over good ones.
+Under the actual probabilities the most likely bad mask weighs
+r = p/(1−p) times as much as the least likely good one. Thus
+
+    ∑bad P(m) f(m) ≤ r ∑good P(m) (c−f(m)).
+
+[OddClock.paths](OddClock.lean) keeps the two collections after t
+rounds. E and O are success summed on the even and odd histories.
+Even means an even count of bad majorities, whatever code is in use.
+The even collection has mass c(t), by c(0)=1 and
+c(t+1)=(1−q)c(t)+q(1−c(t)). For every decoder we claim
+
+    O ≤ t r (c(t)−E).
+
+This starts with O = 0. To finish odd, either the last mask is good
+and we were odd, or it is bad and we were even. For each good mask
+use the induction bound with that fixed mask and the subsequent
+work folded into the decoder. For the bad masks apply the watchman's
+bound to the even collection. Both right sides count the same misses
+on previously even paths followed by a good mask. Together the
+coefficient is (t+1)r. Including the other even misses can only
+increase the bound. The two collections are sums of physical scores.
+Nobody observes the path label during the protocol.
+
+Thus E+O ≤ c(T) when Tr ≤ 1. [OddClock.exact_time](OddClock.lean)
+pairs the ceiling for arbitrary local channels with
+[Parity.protocol](Parity.lean) at (T−1)(n−1) wipes. The exact
+finite checks in [test_duration.py](../../tests/test_duration.py)
+instead assign prices to lines in the table of histories. They verify
+every coefficient, including zero slack at the endpoint. At four
+rounds and p = 1/4 the line prices can overspend. The argument gives
+no converse there. The earlier million-round interval still stands.
+
 ## Replay
 
     (cd monograph/checks/lean && lake build ThieleBook.LastLayer)

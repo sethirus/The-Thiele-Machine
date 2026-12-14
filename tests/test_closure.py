@@ -1047,3 +1047,18 @@ def test_voting_stops_on_failure_before_counting_success(monkeypatch):
         gate.REVIEWS["TWO-AGES"].replay(gate.ROOT)
     assert len(calls) == 1
     assert calls[0][1:] == ["research/frame/check_reservoir.py"]
+
+
+def test_odd_clock_needs_the_actual_path_comparison():
+    from research.frame.check_duration import DURATION
+
+    review = gate.REVIEWS["ODD-CLOCK"]
+    assert {"DURATION", "L-91i"} <= set(review.requires)
+    assert {"leak", "paths", "ceiling", "exact_time"} <= set(DURATION["OddClock"])
+    assert "line" in DURATION["TwoSides"]
+    for module in ("TwoSides", "OddClock"):
+        assert f"research/frame/{module}.lean" in review.files
+    entries = dict(gate.REVIEWS)
+    entries["ODD-CLOCK"] = replace(review, requires=("L-91i",))
+    with pytest.raises(ValueError, match="missing short-run proof replay"):
+        gate.validate(gate.ROOT, gate.inventory(gate.ROOT), entries)

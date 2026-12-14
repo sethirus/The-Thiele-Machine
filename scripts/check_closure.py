@@ -129,7 +129,7 @@ def inventory_digest(items: dict[str, Obligation]) -> str:
 
 
 # Review inventory additions explicitly. Never rebaseline to remove an obligation.
-INVENTORY_DIGEST = "18640b3da3bd6c5b22a45b7f58bc0f986175cfd8f4bb945b884df4e586919e27"
+INVENTORY_DIGEST = "96d32d75f7a0d563d095d69ea85451a93faf14af4a02acda1d237b8a1314dbe2"
 
 
 @dataclass(frozen=True)
@@ -1007,7 +1007,7 @@ def replay_voting(root: Path) -> str:
 WRITTEN = {
     BOOK: "748b5903fa2b82c2c692788c6fae54c47f4444b56c4b11e35eece81121ee9c79",
     SPEC: "416c91821957e911c5f11d6e7982c9006c9d9e7f8ce9d1ce2dd0e8b561f623cb",
-    MAP: "8a796ff2967c9aeb43d3415c5053f2d79815564a928f31853c191324668a0e92",
+    MAP: "3573cbee3a2cd858d47bde4cf190d83ae9d4abc7a37aad4fef0364fc022ada8e",
 }
 
 TREE_BRANCHES = {
@@ -1523,16 +1523,18 @@ CARD_PAIR_EVIDENCE = {
 }
 
 DURATION_EVIDENCE = {
+    "research/frame/OddClock.lean": "15a210d27c51a24b4860329646c6f2d38c6f8a614ceba3d9e96e740f31e2291f",
+    "research/frame/TwoSides.lean": "6e480f5612f6797a653e326dcd299c8ff2ff744d3112b0ebb20220a12d120209",
     **WRITTEN,
     "research/frame/FirstDay.lean": "626ccff8176627dd01d619d63f19442ae66b1cfd422510d0e0b28babb32afb4c",
     "research/frame/ProxyCard.lean": "75eed3a81ee83c27b40a5738c3159795b49249cdcc04e1ca66cb65d13b33572f",
     "research/frame/Longer.lean": "3c424ed1f6d95ad80dd45a5d70dd823758234d0840338d7791908350256730a6",
     "research/frame/WideGap.lean": "abe69df39d0363e5563b6116a8383e72cf47685b24f193d71f54a0f68ca0b609",
     "research/frame/Summer.lean": "50a74e9934115245a38728c69217efebb4cffb9046f01921ad05bf657d2865bd",
-    "monograph/days.tex": "837d26ac771eb73a1656586d1e96896973189fefe20072cb19635dfcbacc7775",
-    "research/frame/duration.md": "f29f07e24970608da6139fc778bb5cc7aaa440bba73f21a4b562c41aaa25be40",
-    "research/frame/check_duration.py": "a88539f86697d087cf650eca885ecc51563b06cd1b880b16c443b7a519f53171",
-    "tests/test_duration.py": "32b5ca4b3fd16b48726c06db9a24ff04d2912bef782bee450aeb49b39104499a",
+    "monograph/days.tex": "3355d9eb5a8027d535081b8be7ca565106519f6a76ad4611df2eceafb73d9599",
+    "research/frame/duration.md": "d916fcb9241366fffcfe8000e234358678c1773f0a86ee2b62fb0a1d9da375d0",
+    "research/frame/check_duration.py": "6e31dcba460ec73e750616316f5896c7d719ea33a4f76f51ec4d2d40e72eb418",
+    "tests/test_duration.py": "837b2a26f5216a26ce55494f1f7badc8b593c7cc5be292b6849efbc29c774cd4",
 }
 
 
@@ -1623,7 +1625,72 @@ VOTING_EVIDENCE = {
     "research/frame/ScoreRead.lean": "c399ff9ec525b667a58d838b2d9f6e9d766895ca3fa9583dcb3fc236ec4c0a43",
 }
 
+@dataclass(frozen=True)
+class BatchReplay:
+    """Share a verified list of IDs only inside one invocation of check."""
+    script: str
+    key: str
+
+    def __call__(self, root: Path, batch=None) -> str:
+        if batch is None:
+            batch = {}
+        if self.script not in batch:
+            result = subprocess.run([sys.executable, self.script], cwd=root, check=True,
+                                    text=True, stdout=subprocess.PIPE)
+            batch[self.script] = set(result.stdout.splitlines())
+        if self.key not in batch[self.script]:
+            raise ValueError(f"{self.key}: missing from {self.script} replay")
+        return self.key
+
+
+POINT_EVIDENCE = {
+    **WRITTEN,
+    "research/frame/PointCheck.v": "4a3d790b8723b97968466dc9301979b300fbff85982cbf931f94db476a75db0b",
+    "research/frame/check_point.py": "7fbb3c58c39397b33920273d83ea7332722f3ff4745cc8de9e4830c827134946",
+    "research/frame/point_checks.md": "884c76d0f15ca1914272a575e0dce0d3a9be8706876696d7b001e8a8c827ffa5",
+    "tests/test_point_replay.py": "a1d31864e8f1479c97c3981aa7d9f55e0ecbef51d658864111d4c6c137afda22",
+    "monograph/checks/ch00_the_point.v": "7a55cf185da03d9a2c31a33f79ee52b340258ae1fd15f12bd1c0ec6e8245d317",
+    "monograph/checks/ch00_free_alone.v": "7e47d69577d08ca8903b6464aaee35c6afeb5643094f7d467ed68324d0ede2e1",
+    "monograph/checks/ch00_free_loopholes.v": "ee22c607938c39605027a23bef1d4160de726e5eda01b1362e987508beff4ac6",
+    "monograph/checks/ch00_free_trilemma.v": "efe86ec589b2650f34b2a831862f5ab2e19046c65a297e4ab7cba2b837143ba9",
+    "monograph/checks/ch00_free_breaker_runs.v": "909b4bd49ee004d15997dddb15bf0c46c6a9e51bbf5dbd100294ec0046ecdde3",
+    "monograph/checks/ch00_the_point.py": "791b355b152d495071f8a96c419c1739bfb5966c2017f8755f04b70dc81ebe64",
+    "monograph/checks/ch00_free_alone.py": "b30f765db42e2df0cb845c7889669e0c490b875c3e6b40708d1ec858119e1830",
+    "monograph/checks/ch00_free_loopholes.py": "37d178895162eb847cabf3a2b9f9acc6737058569e9123ba76dd4416100c84dc",
+    "monograph/checks/ch00_free_trilemma.py": "51f1e86ff3ecb3143737b00bd738ec50e7c2d2513f3b27340e9114845dd2e0de",
+}
+
+POINT_SCOPES = {
+    "L-P1": "7f4034939f5af3e89b13ccab752ee4816afb585caa1f39e9b2619d0d4b13f36f",
+    "L-P2": "c462f2af8efe89f34d5fd1497cbe33940bd05b7531f40c6007070ea017302deb",
+    "L-P3": "478d2992920a08a524eac729214bac06747b6d54bd5dc5ca6700220ae0ff3a69",
+    "L-P4": "5c21af1e30093551be2cd43b51a403f60a56c6a47bb87c9fcfe9eac876effc33",
+    "L-P5": "c81000c57fda5739e289ca44692c7b11055296ca9a82ba2f35edc229fb22f9e9",
+    "L-P6": "e082b50f0944f8d05a30200abe750fa01a604f804bc9233cadb300229e502d26",
+    "L-P7": "68c98fe782953e775c779ea5c6803bb3b777f90567fb2977168c93150209a7fa",
+    "L-P8": "7d0b7b9f2cbae1d88489cdac6832857979f27644d70f700c77940808d447440e",
+    "L-P9": "2b2b9629fd609067f98ae9f5b1f2d9ba7c7a0a92f0ac3b53579b7f6121ca1875",
+    "L-P10": "f96d3ef3389c0d5b8e68713e0b4c8dc1d353026a4f59eead3139b4646908a2e9",
+    "L-P11": "b461b2166d39a3c60471154e22e52c29e085f985481542a41a7e320088db71e1",
+    "L-P12": "41a179e89eb612311be2a5016bc297ac45870fad1b316186415f60c622c04433",
+    "L-P13": "2c46fed757f4c05ced93b50e39e68a6bbfcf5e9c888d8a781e5539922c5bb67b",
+    "L-P14": "c8e05cdb28c1158c24b78e0166ef6677bafa9f280ae9ccbbd78d53060e7ddbeb",
+    "L-P15": "0b42a28a48775144e97ec8da3186eaaa825cf0b59095daf68a4b1130d53cd6f9",
+    "L-P16": "db880736cdbacd58f5ba75b416d5bf53790d95dd2885ae7ccc7cb63a8c806c92",
+    "X:thiele_machine_math_spec:spec:pt-place": "ad475fc45f9a1d4f9f2c07fde16c5d475babfabe9e81a198dac9182b5d3b4360",
+    "X:thiele_machine_math_spec:spec:pt-three": "7f2bf8247292040a1408e858fc935351f15e01bffe0ac739be83690e481715e8",
+    "X:thiele_machine_math_spec:spec:pt-machine": "5eeae69c0df983afc42addc868b4dc424d2d4431573f221c7265f86b3fb74a84",
+    "X:thiele_machine_math_spec:spec:pt-merge": "6e9c4aca14aa7520edcc4cf2ad99b9b7d1abc69b5965ea5aa1ce3312c1e33871",
+    "X:thiele_machine_math_spec:spec:pt-whole": "9df7864108b9552e4424b91814da42172801de47fe55775a0ec315bb2d6491ea",
+    "X:thiele_machine_math_spec:spec:pt-two-worlds": "2a27506786eac7fa95f7d73d535b9658a23ee449abaada2235d3c6f6eb61cabc",
+    "X:thiele_machine_math_spec:spec:pt-end": "ff6e1a9f98afa32d49951fc14894a820b5c83195a4353d133c02c3cbbcda508d",
+    "X:thiele_machine_math_spec:spec:pt-end-merge": "6869bfd3c5f55b21870486f2d903cdd60e0f5c01d043ddca87138c01942c7421",
+    "X:thiele_machine_math_spec:spec:pt-finite": "5d5cb6cce1ffd09b4df9cd65810242ab4796153bc56be22fd6d0a9b136df1c28",
+}
+
 REVIEWS = {
+    **{key: Review(scope, POINT_EVIDENCE, BatchReplay("research/frame/check_point.py", key))
+       for key, scope in POINT_SCOPES.items()},
     "TWO-AGES": Review(
         "680aecbe7e6e109b53e07fb8d831dfc8e16f3311ad6ba08bf9002a0d05222fa6",
         VOTING_EVIDENCE,
@@ -2029,7 +2096,7 @@ REVIEWS = {
         requires=("CARD-PAIR",),
     ),
     "L-91i": Review(
-        "2b9d3692e7219e684756457133f1f75ea9dfbfbc5d10f57db33ec857c8f6ec14",
+        "dc7ef0c9ec2a82c60db9953b558f54c20ca19cdbb80337c7bbcd6dd9c0d33686",
         {
             **DURATION_EVIDENCE,
             "tests/test_book_ledger.py": "491d1d6dc8f10901976ea32e8388111cd4caf35bc604fe46048d2e194b8bf79c",
@@ -2037,6 +2104,17 @@ REVIEWS = {
         partial(replay_comparison_claim, key="L-91i",
                 cases=("tests/test_duration.py", "tests/test_card_to_pair.py", "tests/test_mask_budget.py",)),
         requires=("DURATION", "L-91h",),
+    ),
+    # DURATION runs the combined Lean checker, including TwoSides and OddClock.
+    # Check the independent history prices and the proof map after that replay.
+    "ODD-CLOCK": Review(
+        "76afe300c8b6f818c016437b53f8ca84a5a0a14a75b66a6a1dfa9bdd6117f2aa",
+        {
+            **DURATION_EVIDENCE,
+            "tests/test_book_ledger.py": "491d1d6dc8f10901976ea32e8388111cd4caf35bc604fe46048d2e194b8bf79c",
+        },
+        partial(replay_comparison_claim, key="ODD-CLOCK", cases=("tests/test_duration.py",)),
+        requires=("DURATION", "L-91i"),
     ),
     "L-91j": Review(
         "466a432fea6d268286a5fb39aeb95538f8e08ee83c98d46b475fd0f93f2d5aaa",
@@ -2727,6 +2805,8 @@ def validate(root: Path, items: dict[str, Obligation], reviews: dict[str, Review
         raise ValueError("Inventory changed. Inspect the register and ledger diff for lost or narrowed work")
     validated = set()
     for key, review in reviews.items():
+        if key == "ODD-CLOCK" and not {"DURATION", "L-91i"}.issubset(review.requires):
+            raise ValueError("ODD-CLOCK: missing short-run proof replay")
         if key in {"L-91k", "L-91l"} and "TWO-AGES" not in review.requires:
             raise ValueError(f"{key}: missing voting proof replay")
         if key in RESEARCH_DEPENDENCIES:
@@ -2803,9 +2883,12 @@ def check(root: Path, reviews: dict[str, Review], mode: str) -> int:
     if mode == "require" and pending:
         print("OPEN. Final sign-off refused before replay.", file=sys.stderr)
         return 1
+    batch = {}
     for key, review in reviews.items():
         print(f"Replaying {key}", flush=True)
-        if review.replay(root) != key:
+        replay = review.replay
+        confirmed = replay(root, batch) if isinstance(replay, BatchReplay) else replay(root)
+        if confirmed != key:
             raise ValueError(f"{key}: verifier did not confirm this obligation")
     # A long verification can overlap an edit. Never certify stale inputs.
     validate(root, inventory(root), reviews)

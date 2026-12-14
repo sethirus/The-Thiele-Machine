@@ -50,3 +50,104 @@ formula for an even number of exchanges. Our score is at least
 since $x\ge A$. We paid for $(T-1)(n-1)$ wipes.
 We compared two different promises all summer. The watchman
 can't take back yesterday's ring. I can turn the photograph over again.
+
+\clearpage
+\paragraph{Would you trust the second photograph?}
+Suppose the photograph is upside down on Tuesday and right side
+up on Wednesday. Did I get through two mornings without a mistake?
+I may have made two. As far as the photograph is concerned I'll take it.
+
+Try three wires and give each sign a one-in-four chance of changing
+each morning. The vote goes wrong if two signs change or all three do.
+That costs us
+\[
+ q=3(1/4)^2(3/4)+(1/4)^3=5/32 .
+\]
+Two votes leave us right side up with chance
+\[
+              (27/32)^2+(5/32)^2=377/512 .
+\]
+That's just short of three quarters. Perhaps you'd like to try
+a cleverer repair on Tuesday night. I'll give you any local operation
+you like, including fresh zeros. All you can carry into Wednesday
+is what's on those three wires. Can you get to three quarters?
+
+Here's why you can't. With an odd number $n$ of wires, independent
+sign flips of chance $0<p<1/2$ and $T$ whole mornings, write $q$
+for the chance that a majority flip in one morning. For
+$T\ge1$ and $Tp\le 1-p$, the best possible final Bell score is
+\[
+                   \frac{1+(1-2q)^T}{2}.
+\]
+We already have a way to get there. Each bad majority exchanges
+the two answers. The note we clear is the same for both, even
+in a superposition. Two exchanges cancel. The chance of an even
+number of exchanges is the displayed number, since the difference
+between the even and odd chances starts at one and is multiplied
+by $1-2q$ each morning. We need $(T-1)(n-1)$ wipes.
+
+\paragraph{Let the watchman try to beat it.}
+Write out a row of signs for each morning. A whole page of rows
+is a possible history of the noise. Call a row bad when a majority
+flip. Whatever code you built, even if it never takes a vote, I can
+sort the pages by whether the number of bad rows is even or odd.
+For each page write the probability $f$ that your code passes on
+that page. You never get to see the page. I use it to do the sum.
+
+Hold every row but one fixed. Average $f$ over all possible rows
+in that place, giving each equal weight. The answer is at most
+a half. The earlier rows prepare a state. Fair signs on every wire
+wash it down to a mixture of products with the safe half. The
+later operations, including the fixed later signs, make one local
+decoder. We've just done the watchman's one-morning test again.
+
+\clearpage
+\paragraph{Where could a better score come from?}
+Exactly half the rows are good. Turn over every sign to pair each
+good row with a bad one. The fair test therefore says
+\[
+           \sum_{\rm bad} f\ \le\ \sum_{\rm good}(1-f).
+\]
+Now put back the actual chance $P$ of each row. Each extra flip
+multiplies the chance of a particular row by $r=p/(1-p)$.
+The most likely bad row has one more flip than the least likely
+good row. Multiply the last inequality by the chance of that
+most likely bad row. Decreasing the weights on the left and
+increasing them on the right gives
+\[
+           \sum_{\rm bad} P f\ \le\ r\sum_{\rm good}P(1-f).
+\]
+
+Take all the pages with an odd number of bad rows. Every success
+there gains you something over the ordinary vote. Pick out the
+\emph{first} bad row on each such page. Here's what can happen
+on three mornings. A dot means a good row.
+\[
+\begin{array}{ccl}
+ \text{Odd page}&\text{Change the first bad row to good}&
+ \text{Where we look for the misses}\\
+ B\,\cdot\,\cdot&\longrightarrow&\cdot\,\cdot\,\cdot\\
+ \cdot\,B\,\cdot&\longrightarrow&\cdot\,\cdot\,\cdot\\
+ \cdot\,\cdot\,B&\longrightarrow&\cdot\,\cdot\,\cdot\\
+ B\,B\,B&\longrightarrow&\cdot\,B\,B
+\end{array}
+\]
+Each dot stands for all the possible good rows. Fix the position
+of that first bad row and the exact signs on all other mornings.
+The earlier rows are good and the later ones contain an even
+number of bad rows. Use the inequality at that position and
+multiply by the probability of those other rows. Independence
+lets us do that on both sides.
+
+Add up. Each odd page has been counted once. On the right every
+page is even. The very first line of dots on the right occurs
+three times in the table. In general each even page can occur
+at most $T$ times, once for each possible position. So the total
+chance of passing on odd pages is at most $Tr$ times the total
+chance of missing on even pages. While $Tr\le1$ you can't gain
+more than you give up. That proves the ceiling.
+
+At a quarter chance of a flip the argument covers three mornings.
+On the fourth, the same page might be charged four times at a
+third apiece. That's where this proof runs out. It doesn't tell
+us a better repair exists on the fourth morning.
