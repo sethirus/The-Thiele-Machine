@@ -75,6 +75,14 @@ on any mismatch. Each result has the following scope.
   Apply the rectangular result and sum the diagonal entries. Each
   coordinate is counted once. Subtracting the trace with the corners
   zero gives the exact sum of the two-by-two gains.
+* [ScaleGain](ScaleGain.lean) proves the scaling identity in both
+  eigenbases at once. An entry connecting two basis vectors vanishes
+  unless their eigenvalues differ by the scale factor. On every surviving
+  entry the ordinary product rule for the logarithm gives
+  $g(cx)=c^2g(x)+g(c)x^2$. On a two-by-two square, inserting unit
+  off-diagonal entries increases the trace of the square by two.
+  So normalizing a positive corner of size $c$ gives the extra $2g(c)$
+  in the printed formula. Dividing by $c$ preserves positive definiteness.
 * [BlockGain](BlockGain.lean) handles the two uses of concavity, the
   coordinate estimates by Cauchy–Schwarz, trace normalization, the reduction
   for an arbitrary corner and the combination of the induction bounds.
@@ -159,7 +167,7 @@ Row 91o stays open. The direct proof of the gain no longer needs the
 moving-path derivative. The sign average and splitting into
 two-by-two squares now hold for positive definite inputs with diagonal
 corners. Still prove the two changes of axes giving those corners,
-the scaling identity for the individual squares, the link from the
+the combination of normalized squares, the link from the
 actual diagonal norms to the scalar bounds and the singular limit. Prove the trace weights for the Pauli generator,
 the moment derivative, the combination across all wire counts and the
 endpoint substitutions for the particular channel, including the

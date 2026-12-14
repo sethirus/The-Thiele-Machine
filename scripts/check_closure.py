@@ -129,7 +129,7 @@ def inventory_digest(items: dict[str, Obligation]) -> str:
 
 
 # Review inventory additions explicitly. Never rebaseline to remove an obligation.
-INVENTORY_DIGEST = "10abdac85a36462e627a0ff4832b97f4b57a53c1b2fff470a3b280a0fcb29367"
+INVENTORY_DIGEST = "230289e622e72cb406764c0e97ca4899226e5c027ee2892bce6cc1d590f055bd"
 
 
 @dataclass(frozen=True)
@@ -1032,9 +1032,9 @@ def replay_voting(root: Path) -> str:
 
 
 WRITTEN = {
-    BOOK: "324226a821d6734781cd25e6dec31d9e220bea2fbc21035fb8c17677fc957c41",
-    SPEC: "1b6442808a6346af92425bed2449a213f3e1902cd38d55c599627be3fc061a3d",
-    MAP: "ba3230e2b35dbad5b13b28814a94c79b91654e2edacbf7a0f94be6f0f2761bf8",
+    BOOK: "6593d8a7a2a54913123f37b63eac418083f3cb56d76f9b96cb6f21a1f284cb80",
+    SPEC: "6f8daadbad1a1548cedd6257a4b429718f8d16f6c8d03d1edaf70a2584b34b91",
+    MAP: "24380d2cb3acff34d6f2548dc6fe57d2e0ef26fcd782d599c3bf55f9087f7537",
 }
 
 TREE_BRANCHES = {
@@ -1801,6 +1801,78 @@ COUNT_SCOPES = {
     "X:thiele_machine_math_spec:remark-after-spec:no-wait": "e09c7ff4dc88df8c94a1559abaac5bc264c9d8ac74dc3e8230e7ed5d17ec83b0",
 }
 
+STRIP_EVIDENCE = {
+    **WRITTEN,
+    "research/frame/check_strips.py": "ab2631576c591558a6616a3f6ab68f6ab6e0ae3c39b29f2d72e0f2632aa57e3f",
+    "research/frame/strips.md": "23e410a4370e5b4333497c0a206f4b7938de663856511aabfd196c89b7259023",
+    "research/papers/room_time_erasure.tex": "3bfeb9b9b287d7995655c83754fc424becc10bcd3c187d14fb77bef8d4b222ef",
+    "monograph/mixing_penny_table.tex": "2cc5b3389f8e98741fcb59a8f71697506232a6911c462aa761169b554cd2c988",
+    "monograph/mixed_delivery.tex": "3a153949d5f440a0194d70820ed93870be227dabe3859cfba493eba9554d7047",
+    "monograph/checks/ch22_toll.v": "a101225ce05e3a58e2158dbb04dc356d5a072aae707a9d14a80404923cb8eaa3",
+    "monograph/checks/ch22_mixexact.v": "744f9a3e591809c552a918905b52fa6bb8336f34956e4a61d2ca52d6f0d2e151",
+    "monograph/checks/ch22_xor.v": "b3616e2595831e84c5ab05252cad61a13ee41894e3f759d232992c8d1b526f17",
+    "monograph/checks/ch22_transform.v": "d0e907ddb034bb8b1be5555490ff1f6e1da7a5e42e2a8524ec3393741f87c8fa",
+    "monograph/checks/ch22_rounding.v": "22915cee069892e3b21972a3e1c2bc06dc20c37a84317b1d861b2bd7dca48813",
+    "research/frame/StripChecks.v": "290303a858a35c3fbb853bce791423bf057ee663400d3804272ba82645a21090",
+    "research/frame/WordChecks.v": "1d66fc39454b9264d39b17a11bd289a57aa08aa3fac7e934500b03868c6dcd29",
+    "research/frame/BoardChecks.v": "9311bc9b1f369d8271ebb21fc7efbbd162b900c745929812993a758a4b615886",
+    "research/frame/DeadlineChecks.v": "a2504abc9f8a59a756d8f0ccb5cd1124153e2b44e4300b2581b883b2f87b7702",
+    "monograph/checks/ch22_toll.py": "f96685ab77e772ddda06990bc44acfe09ba8a845bb06dd55e3a3f1206dd17796",
+    "monograph/checks/ch22_mixexact.py": "0e859bd46677c87265ba4c563be837c570ee935096a33a1012b0a56f26220f7d",
+    "monograph/checks/ch22_mixmarks.py": "6959769b296bbd61088d59e1187e87a1c072077004e8b5301f6cc6d999da78da",
+    "monograph/checks/ch22_xor.py": "92ba3e33ea4c5021de3aa3a548d421ef4800507b80f88e09de119778adf150a9",
+    "monograph/checks/ch22_wide.py": "c71625ed0166eeb89a00315d7e73343595da03ab983de0309dca256ed230e745",
+    "monograph/checks/ch22_mixwall.py": "0cf81b2888a72c8d6025e95bbec24830c990f8511d217712495582d06ee94169",
+}
+
+STRIP_SCOPES = {
+    "L-T2": "ce6aa3c18d7956a5da420cd6b45b332f64faeda7197a0d92cb7d639da191ad19",
+    "L-T3": "731e046c078752c111bac79d7ee14140d88052e88b84225a7bf74ea00bc38e8f",
+    "L-T4": "8d1a1e6ad3325fcbe92ca135ae8d312ddd28b19e288caf58d84bd10d06a15515",
+    "L-T5": "1d8667ad056cfe9c518f8cd1d5ff181ab36b1075dea3ae999dd9f5b0333aa6bf",
+    "L-T13": "83ac3f5ccc70a5d51bdfebaca23bfb160001808aed63701e8fa236aa24c82fd1",
+    "L-T28": "cd4103e11bc3631e0b6a030c27e3d84eca3ae3d6a73565d73217aaaa8985b4ed",
+    "L-T29": "cac703031d9848d03b392a3f5ef16431c3e6fa13bdff55d9e2d61d38cd4e013b",
+    "L-T32": "89b3160bd35991260a9ce6e779e7387054c1fed54bd031cf7fd7ecb77320871f",
+    "L-T33": "194bbf1173e5c220c20d46db71d0ab1381659754d5444b951cdf44826641dc35",
+    "L-T6": "6cdb536a6c5cee82c7d246421efb934c1686a5fcf871accfb606ac3c44523592",
+    "L-T8": "3c8ff8fbf04294cede6fd6f2a320e499a40449fdfa734fb52275f163a6567df6",
+    "L-T9": "7eb9cc2a7aecdb59d959b51c152800376bc51d6efb8d404f181a442d0d72f767",
+    "L-T10": "7825353f8da106fced4ba6250a87e501f8970d5e912345ebb6cc592c3db88930",
+    "L-T12": "387df96c2aba9f6c2d0eacedcc046e82a323469edd2402c9b52fd93365436ea1",
+    "L-T16": "7692c9e26f9d8bc178cc8aeb67aa54cbdc714a6ce8640b36f9d0625443ab163a",
+    "L-T23": "2f390b151f900382db352c5e1fc7e188ab32390bd12fe9667582d18e68cae735",
+    "X:thiele_machine_math_spec:spec:pin-basic": "fc97b46caf9916581cae3891ca1f167140de4391945a159dee46716dd08c98ee",
+    "X:thiele_machine_math_spec:spec:pin-grow": "217a076fc2feda9d2ecd93e14281475f31b6693218edd8ded636e1880329f910",
+    "X:thiele_machine_math_spec:spec:pin-free": "6db9d641d277bbef4bd44c9a0c2f5fd53614fdf35cf01af1022b1ed6887d1c22",
+    "X:thiele_machine_math_spec:spec:pin-merge": "fbefa3430052854a966a811df924abe8a85e4d87de27bdda7052af7dd696cf8e",
+    "X:thiele_machine_math_spec:spec:cut": "9f6047c78a64df2b6a13145d8d241d9c3b825771edc34c3562c4a9ed68fb0c49",
+    "X:thiele_machine_math_spec:spec:lone": "ae92ba8993ad4f69c88cf2a3af079a3f47b0e4bc76c354a8b224261f93ef6505",
+    "X:thiele_machine_math_spec:spec:mix-whole": "5f83d15a90664b6c18e11abdbc328ad588ba99fc5a7029d65af11feb6624d49b",
+    "X:thiele_machine_math_spec:spec:mix-free": "fb0b55b4bc89c6dc3cedb1e2de1229a55765a5dc09f2a155ae62402c0b0dabb4",
+    "X:thiele_machine_math_spec:spec:mix-gap": "52febd62ae6a687ca99bcaa4ca4b2a1aef6e9c06aae53aaffc02121d16bffefb",
+    "X:thiele_machine_math_spec:spec:mix-back": "b048e2513af43649df100746a9382cf4cae014637205e0ff8c45d20160b5214a",
+    "X:thiele_machine_math_spec:spec:mix-lone": "bbf8971b634fc48c1ac1ad7e26d9fd7442cba6be81c797f88e57e280bc7690e3",
+    "X:thiele_machine_math_spec:spec:wall": "bb1683097163fb18b18eba95a6035c29a6e2c96258aa8d40b0e3ba26059441bb",
+    "X:thiele_machine_math_spec:spec:pin-normal": "1be055d0941e184f360f3a852e6ddcfd5720abfe77c71116d7b79e5bf1ad3ce5",
+    "X:thiele_machine_math_spec:spec:wall-number": "578e4f5d8191524739d0d6b3063c076a891721ead6bd00d41e102846177d1a62",
+    "X:thiele_machine_math_spec:spec:mixing": "52b15d6b51d4b7a1c7e34625b3639b808b6d31217cd7e856e233ea222c397285",
+    "X:thiele_machine_math_spec:spec:mixing-play": "2f6278ba75bfba9306e7487814dd702a943a58a1e2cff3ab2953060457b12ea3",
+    "X:thiele_machine_math_spec:spec:mixing-wall": "ada2d3512ffb591eb13b153068976fd998763ce78e4d1fd99486c8d2ab14b834",
+    "X:thiele_machine_math_spec:spec:mixing-ceiling": "7d0f2044d229f5978a6412a4d24da9196c773c7c8209be542b638d2c22a5666e",
+    "X:thiele_machine_math_spec:spec:mixing-exact": "70552bd9e585e7ee0720d2a6b205ba4038a8b4ea726eb39dd8c092485522859f",
+    "X:thiele_machine_math_spec:spec:pace": "f88b8fe084e3b755ce16053625358c302c97346b968a1bfd3cf36ddf5c8664ed",
+    "X:thiele_machine_math_spec:spec:pacewall": "4019dc809f4a3a203d3be3e047575ee7c47e793211c671f629cdb443f44e2299",
+    "X:thiele_machine_math_spec:spec:timelaw": "0f51a6f7399ea9e237f32741a279a88bdf7ce3c87e0f4e15aedac154b0be16e3",
+    "X:thiele_machine_math_spec:spec:projection": "8d81322e96dd41c63ef44596f9fd9916952993605c09d09f80e874f3d43941b2",
+    "X:thiele_machine_math_spec:spec:rounding": "4185d314aa784c08d46166f14b088b4a8904e1a03870208a15b13dbad1680843",
+    "X:thiele_machine_math_spec:spec:prices": "3c44642c0ef05cc540f5cae963af4e2bdf88c76b043864a6ce836107958f6fdd",
+    "X:room_time_erasure:spec:cut": "4f7b72c6ab2a8c39ea1fcf8c927b0f99ffce0aafa06a2e9dc237491979cfe1a8",
+    "X:room_time_erasure:spec:lone": "6fe996c3393d2b99d6fc1b35862d7773f50f444d0f57ed4547ccdba527d81d55",
+    "X:room_time_erasure:spec:timelaw": "1749a6c20bf96a9df9fc0bd3b6a47c144dddf4b92727020a1fda4837ccedffc0",
+    "X:room_time_erasure:spec:prices": "0e77d100a2b6c4d7ecbb62d7258c5e4760f4fe5c7f243b41bcd25c352b8b7d44",
+}
+
 PEEL_EVIDENCE = {
     **WRITTEN,
     "research/frame/check_peeling.py": "74ae4775ea373949b0390b9a5c49402de8a1fd80f7cd258f4ee4ede5cfc1292b",
@@ -2155,6 +2227,8 @@ REVIEWS = {
        for key, scope in STOPPING_SCOPES.items()},
     **{key: Review(scope, COUNT_EVIDENCE, BatchReplay("research/frame/check_counts.py", key))
        for key, scope in COUNT_SCOPES.items()},
+    **{key: Review(scope, STRIP_EVIDENCE, BatchReplay("research/frame/check_strips.py", key))
+       for key, scope in STRIP_SCOPES.items()},
     **{key: Review(scope, PEEL_EVIDENCE, BatchReplay("research/frame/check_peeling.py", key))
        for key, scope in PEEL_SCOPES.items()},
     **{key: Review(scope, CUP_EVIDENCE, BatchReplay("research/frame/check_cups.py", key))

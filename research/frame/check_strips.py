@@ -1,0 +1,216 @@
+"""Rebuild the strip, register and arithmetic results and recheck their dependencies."""
+from pathlib import Path
+import subprocess
+import sys
+import tempfile
+
+ROOT = Path(__file__).resolve().parents[2]
+SOURCES = {name + ".v": f"monograph/checks/{name}.v" for name in (
+    "ch22_toll", "ch22_mixexact", "ch22_xor", "ch22_transform", "ch22_rounding")}
+for module in ("StripChecks", "WordChecks", "BoardChecks", "DeadlineChecks"):
+    SOURCES[module + ".v"] = f"research/frame/{module}.v"
+EXAMPLES = [f"monograph/checks/ch22_{name}.py" for name in (
+    "toll", "mixexact", "mixmarks", "xor", "wide", "mixwall")]
+
+
+def names(module, declarations):
+    return {module + "." + name for name in declarations.split()}
+
+
+ROWS = {
+    "T2": names("ch22_toll",
+              "ladder_reaches_the_tower space_merge_lower_bound space_merge_law "
+              "one_pebble_reaches_one_square") |
+        names("StripChecks",
+              "three_gaps"),
+    "T3": names("ch22_toll",
+              "space_merge_law space_merge_lower_bound space_merge_upper_bound "
+              "merge_rounds_move_the_anchor one_pebble_reaches_one_square "
+              "space_merge_law_two_pebbles space_merge_law_three_pebbles "
+              "space_merge_law_four_pebbles"),
+    "T4": names("ch22_toll",
+              "merges_needed space_merge_upper_bound space_merge_wall_within_budget "
+              "the_price_list_is_as_long_as_the_wall the_fewest_ticks_are_the_cheapest_prices"),
+    "T5": names("ch22_toll",
+              "free_reach_covers a_free_pebble_pins_nothing a_removal_moves_the_wall_one_step "
+              "a_move_moves_the_wall_by_its_toll wall_ge_free_reach wall_covers wall_place "
+              "wall_unplace wall_merge the_free_reach_is_exact"),
+    "T13": names("ch22_toll",
+              "free_moves_keep_the_pinned_pebbles every_board_walks_to_its_pinned_pebbles "
+              "the_free_reach_is_exact the_pinned_pebbles_name_the_class "
+              "boards_reached_for_free_have_no_pinned_pebble"),
+    "T28": names("ch22_xor",
+              "two_registers_and_one_mark_reach_five the_register_holds_two_answers_mixed "
+              "every_other_move_undoes_itself the_erasure_lands_two_on_one") |
+        names("ch22_toll",
+              "space_merge_law_two_pebbles") |
+        names("ch22_mixexact",
+              "the_plain_machine_reaches_the_mixing_wall the_mixing_wall_is_reached "
+              "ten_moves_reach_the_wall_with_two_registers") | {"WordChecks.concrete_wall"},
+    "T29": names("ch22_mixexact",
+              "with_nothing_erased_the_wall_is_bennetts one_register_holds_only_the_first_answer "
+              "machine_wall_without_an_erasure mixing_wall_without_a_mark") |
+        names("ch22_mixexact.TableCoordinates",
+              "rebuild_span projection_one_to_one every_whole_on_table_is_a_penny") |
+        names("ch22_mixexact.TurnCoordinates",
+              "turned_tags turn_preserves_cleared_span") |
+        names("ch22_mixexact.TableReplay",
+              "omit_joins any_ghost_leave") |
+        names("ch22_mixexact.PivotPath",
+              "exchange_reaches_turn eliminate_leave") |
+        names("ch22_mixexact.QueryTables",
+              "mixing_boards_have_pennies machine_board_reconstruction tables_for_machine_runs") |
+        {"BoardChecks.reconstruction"},
+    "T32": names("ch22_mixexact",
+              "a_cruder_ceiling_for_every_number_of_registers a_cruder_ceiling_for_the_game") |
+        {"BoardChecks.ceiling"},
+    "T33": names("ch22_mixexact",
+              "the_mixing_wall_is_exact the_mixing_wall_is_exact_for_the_plain_machine "
+              "the_mixing_game_wall_is_exact the_marks_a_chain_costs "
+              "the_marks_an_answer_costs_in_the_game the_plain_machine_reaches_the_mixing_wall "
+              "no_register_holds_an_answer_past_the_mixing_wall machine_wall_with_erasures "
+              "no_whole_answer_past_the_mixing_wall mixing_wall_with_marks "
+              "marks_needed_to_hold_an_answer an_anchored_board_comes_from_an_anchored_board "
+              "a_lone_pin_moves_one_step a_query_keeps_the_frozen_part "
+              "whole_answers_are_inside_the_reach machine_wall_with_at_most_M_erasures "
+              "mixing_wall_with_at_most_M_marks answers_up_to_the_first_wall_cost_no_erasure "
+              "wall_zero wall_marks") | {"WordChecks.concrete_wall"},
+    "T6": names("ch22_toll",
+              "time_lower_bound time_bound_places_and_removals play_frontier_identity mstep_frontier") |
+        names("StripChecks",
+              "at_pace"),
+    "T8": names("ch22_toll",
+              "linear_time_ceiling linear_time_ceiling_closed_form "
+              "the_cheap_prices_are_the_wall_at_pace_two linear_time_schedule_one_pebble") |
+        names("StripChecks",
+              "straight cheap_prefix pace_budget"),
+    "T9": names("ch22_toll",
+              "time_space_merge_law one_pebble_alone_costs_the_recipe "
+              "holding_a_square_costs_the_recipe the_recipe_can_be_played "
+              "the_hold_recipe_can_be_played the_merge_recipe_can_be_played "
+              "the_toll_recipe_can_be_played knill_recursion hcost_zero_hold "
+              "the_fewest_ticks_are_the_cheapest_prices the_price_list_is_as_long_as_the_wall"),
+    "T10": names("ch22_toll",
+              "a_path_plays_the_strip a_path_inherits_the_merge_wall a_path_inherits_the_time_floor "
+              "a_path_inherits_the_wall a_path_inherits_the_three_pebble_wall "
+              "a_path_inherits_the_time_law gmstep_projects linear_time_ceiling"),
+    "T12": names("ch22_toll.EightPointGraph",
+              "three_pennies_reach_no_output four_pennies_reach_each_output "
+              "nine_pennies_cannot_hold_all_outputs ten_pennies_hold_all_outputs") |
+        names("ch22_toll.PrimeButterflies",
+              "twelve_butterflies_on_eight_registers"),
+    "T16": names("ch22_toll",
+              "a_wraparound_butterfly_merges") |
+        names("ch22_transform",
+              "a_wraparound_butterfly_sends_two_pairs_to_one "
+              "the_wraparound_transform_sends_this_many_inputs_to_one"),
+    "T23": names("ch22_rounding",
+              "a_rounded_butterfly_sends_at_most_two_pairs_to_one "
+              "two_pairs_meet_only_when_the_sum_is_odd half_the_pairs_have_an_even_sum "
+              "fewer_than_half_the_pairs_have_a_partner a_far_smaller_number_is_forgotten_whole "
+              "all_the_smaller_numbers_go_to_one a_step_that_adds_a_rounded_amount_forgets_nothing "
+              "fl_rounds_to_the_nearest_with_ties_to_even "
+              "a_step_that_adds_an_amount_forgets_nothing_wherever_adding_can_be_undone"),
+}
+SPEC = {
+    "pin-basic": names("ch22_toll",
+              "free_reach_empty free_reach_pinned pinned_app pinned_in pinned_single_far "
+              "wall_ge_base wall_ge_free_reach wall_ge_head"),
+    "pin-grow": names("ch22_toll",
+              "free_reach_grows"),
+    "pin-free": names("ch22_toll",
+              "pinned_place pinned_unplace wall_place wall_unplace"),
+    "pin-merge": names("ch22_toll",
+              "wall_merge a_removal_moves_the_wall_one_step"),
+    "cut": names("ch22_toll",
+              "mstep_low play_low trace_low mstep_high play_high trace_high play_tight play_undo"),
+    "lone": names("ch22_toll",
+              "one_pebble_alone_costs_the_recipe the_merge_recipe_can_be_played "
+              "the_recipe_can_be_played knill_recursion"),
+    "mix-whole": names("ch22_mixexact",
+              "gate_free whole_answers_are_inside_the_reach"),
+    "mix-free": names("ch22_mixexact",
+              "a_query_keeps_the_frozen_part"),
+    "mix-gap": names("ch22_mixexact",
+              "no_gap"),
+    "mix-back": names("ch22_mixexact",
+              "an_anchored_board_comes_from_an_anchored_board"),
+    "mix-lone": names("ch22_mixexact",
+              "a_lone_pin_moves_one_step"),
+    "wall": ROWS["T3"] | ROWS["T4"],
+    "pin-normal": ROWS["T13"],
+    "wall-number": ROWS["T5"] | {"StripChecks.lift_middle"},
+    "mixing": ROWS["T28"],
+    "mixing-play": ROWS["T28"],
+    "mixing-wall": ROWS["T29"],
+    "mixing-ceiling": ROWS["T32"],
+    "mixing-exact": ROWS["T33"],
+    "pace": ROWS["T6"] | {"StripChecks.straight"},
+    "pacewall": ROWS["T8"],
+    "timelaw": ROWS["T9"] | ROWS["T3"],
+    "projection": ROWS["T10"],
+    "rounding": ROWS["T23"],
+    "prices": names("ch22_toll",
+              "the_fewest_ticks_are_the_cheapest_prices the_price_list_is_the_lists_sorted_together "
+              "the_rule_that_builds_a_price_list one_penny_alone_pays_the_prices "
+              "the_prices_leave_one_penny_alone the_price_list_is_as_long_as_the_wall "
+              "the_cheap_prices_are_the_wall_at_pace_two the_first_price_lists "
+              "a_clean_finish_pays_its_own_prices a_clean_finish_has_its_own_wall "
+              "one_pebble_alone_costs_the_recipe the_merge_recipe_can_be_played") | {"StripChecks.marginal_seventh"},
+}
+CLAIMS = {f"L-{k}": v for k, v in ROWS.items()}
+CLAIMS.update({f"X:thiele_machine_math_spec:spec:{k}": v for k, v in SPEC.items()})
+CLAIMS.update({f"X:room_time_erasure:spec:{k}": SPEC[k] for k in (
+    "cut", "lone", "timelaw", "prices")})
+
+
+# Replay the deadline results now, but do not register the printed T15
+# claim until both editions carry the full calculation.
+PENDING = names("DeadlineChecks", "six_deadlines two_per_link") | names(
+    "ch22_toll",
+    "the_fewest_ticks_to_the_wall "
+    "bennetts_count_is_the_fewest_up_to_three_pennies_and_not_from_four_on "
+    "the_last_square_costs six_pennies_to_square_sixty a_million_links_in_ten_registers")
+
+
+def compile_sources(room):
+    for file, source in SOURCES.items():
+        (room / file).write_bytes((ROOT / source).read_bytes())
+        subprocess.run(["coqc", "-q", file], cwd=room,
+                       check=True, stdout=subprocess.DEVNULL)
+
+
+def assumptions(room):
+    modules = [file[:-2].replace("/", ".") for file in SOURCES]
+    names = sorted(set.union(*CLAIMS.values()) | PENDING)
+    (room / "Reports.v").write_text(
+        "Require " + " ".join(modules) + ".\n"
+        + "".join(f"Print Assumptions {name}.\n" for name in names))
+    result = subprocess.run(["coqc", "-q", "Reports.v"], cwd=room, text=True,
+                            check=True, stdout=subprocess.PIPE)
+    if result.stdout.splitlines() != ["Closed under the global context"] * len(names):
+        raise ValueError("Unverified strip result\n" + result.stdout)
+    return modules, names
+
+
+def reports(room):
+    modules, names = assumptions(room)
+    subprocess.run(["coqchk", "-silent", *modules], cwd=room, check=True)
+    for script in EXAMPLES:
+        out = subprocess.run([sys.executable, str(ROOT / script)], cwd=room,
+                             text=True, check=True, stdout=subprocess.PIPE)
+        expected = "failures: 0"
+        if [line for line in out.stdout.splitlines() if line.startswith("failures:")] != [expected]:
+            raise ValueError(f"Example failure or absent summary in {script}")
+    return [key for key, required in CLAIMS.items() if required and required.issubset(names)]
+
+
+def replay():
+    with tempfile.TemporaryDirectory(prefix="strip-") as tmp:
+        room = Path(tmp)
+        compile_sources(room)
+        return reports(room)
+
+
+if __name__ == "__main__":
+    print(*replay(), sep="\n")

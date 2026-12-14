@@ -31,6 +31,7 @@ REPORTS = {
     "PinchGain": ("move", "fixed", "full", "average"),
     "PinchOrder": ("midpoint", "step", "remove", "pinching"),
     "SliceGain": ("orth", "pd", "split", "isolate", "parts", "reduction"),
+    "ScaleGain": ("scalar", "undo", "scale_fn", "scale", "square", "corner", "normalized"),
     "BlockGain": ("diagonal", "compress", "average_signs", "normalize", "arbitrary",
                   "induction_step"),
 }

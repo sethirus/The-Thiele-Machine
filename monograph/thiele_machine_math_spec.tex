@@ -5382,7 +5382,7 @@ $(a,b)\mapsto(a+wb,\ a-wb)$ is a bijection of $R^2$. Hence the $n$-point transfo
 odd prime with a root of unity of order $n=2^d$, done on $n$ registers by $\tfrac n2\log_2n$ butterflies
 that each overwrite the two registers they read, is a list of bijections of $(\Z/p)^n$: no step of it sends
 two states to one.
-\item[(b)] On $\Z/2^k$ the butterfly $(a,b)\mapsto(a+b,\ a-b)$ sends exactly two pairs to each pair it
+\item[(b)] For $k\ge1$ on $\Z/2^k$ the butterfly $(a,b)\mapsto(a+b,\ a-b)$ sends exactly two pairs to each pair it
 reaches. If $2^k\ge n=2^d$, the Walsh--Hadamard transform built from these unweighted butterflies on $n$ registers sends exactly
 $2^{(n/2)\log_2n}$ inputs to each output it reaches.
 \item[(c)] If each of $g_1,\dots,g_c:X\to X$ sends at most two points to one, then
@@ -5411,9 +5411,23 @@ The $n!$ orders all go to the sorted row.
 
 \begin{remark}\label{spec:wide-reading}
 On these two graphs the marks of the penny game are not the toll. The game on a graph treats a node's inputs
-as values that may be wanted again, and on the eight-point butterfly graph it finds that three pennies
-reach no output, four reach each output without a mark, and holding all eight outputs takes ten: the last
-output goes on beside the other seven and its own two inputs. By (a) the transform itself needs eight
+as values that may be wanted again. On the eight-point graph each output needs two children,
+each with two leaves. The input row below the leaves is always available. The first time
+both children are present, the second has just gone down beside the first and its own two
+leaves. That takes four pennies, however many lifts we pay for. Four suffice without marks.
+Build each child in turn and lift its two leaves immediately. Place the output. Reverse
+the moves to start again for any other output.
+
+To hold all eight outputs at once takes at least ten pennies. The last goes down beside
+seven outputs and its own two children. Pair output $i$ with $i+4$ for $1\le i\le4$.
+Each pair shares its two children. Build them as above, then put down both outputs.
+For the first three pairs, lift each child by rebuilding its leaves and taking them back
+afterwards. At most four earlier outputs are waiting, so even with the two new outputs,
+two children and two leaves we use at most ten pennies. Six outputs wait for the last pair.
+We can build its children with the four pennies left. Place both outputs and stop with
+the children still down. All lifts were free.
+
+By (a) the transform itself needs eight
 registers for eight separately held outputs, twelve steps when each prescribed butterfly counts as one operation, and no merge. The twelve count refers to this network. By (b) and (c) what a transform on
 wrapping integers or a sorter must merge is fixed by the function: under the halving rule
 (Definition~\ref{spec:halving}) a run that sends $2^b$ states to one costs at least $b$

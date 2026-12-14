@@ -1295,7 +1295,7 @@ def check_coq_batch(batch, tmp_path, monkeypatch):
         assert review.replay.script == str(Path(batch.__file__).relative_to(gate.ROOT))
         assert set(batch.SOURCES.values()) | set(batch.EXAMPLES) <= review.files.keys()
 
-    wanted = set.union(*batch.CLAIMS.values())
+    wanted = set.union(*batch.CLAIMS.values()) | getattr(batch, "PENDING", set())
     closed = "Closed under the global context\n" * len(wanted)
 
     def run(cmd, **kw):
@@ -1321,3 +1321,18 @@ def check_coq_batch(batch, tmp_path, monkeypatch):
     assert batch.reports(tmp_path) == list(batch.CLAIMS)
     assert (tmp_path / "Reports.v").read_text().splitlines()[1:] == [
         f"Print Assumptions {name}." for name in sorted(wanted)]
+
+
+def test_strip_replay_requires_word_and_board_proofs(tmp_path, monkeypatch):
+    from research.frame import check_strips as batch
+
+    assert "DeadlineChecks.two_per_link" in batch.PENDING
+    assert "L-T15" not in batch.CLAIMS
+    assert "WordChecks.concrete_wall" in batch.SPEC["mixing-play"]
+    assert "BoardChecks.ceiling" in batch.ROWS["T32"]
+    assert "BoardChecks.reconstruction" in batch.SPEC["mixing-wall"]
+    assert "StripChecks.pace_budget" in batch.SPEC["pacewall"]
+    assert "StripChecks.at_pace" in batch.ROWS["T6"]
+    for theorem in ("cut", "lone", "timelaw", "prices"):
+        assert batch.CLAIMS["X:room_time_erasure:spec:" + theorem] == batch.SPEC[theorem]
+    check_coq_batch(batch, tmp_path, monkeypatch)
