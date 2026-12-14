@@ -15,6 +15,7 @@ theorem make (k : ℕ) {T : ℕ} {q : ℝ} (lo : 0 < q) (hi : q < 1)
     (D : ℕ → Table k → Table k) (s : ℕ → ℝ)
     (d : ∀ i < T, Delivery (D i) (s i - s (i+1)))
     {Z : Table k} (z : Z.IsHermitian) (tr : avg Z = 0) (m : amt Z ≤ 1) :
+    (trajectory k q D Z T).IsHermitian ∧
     Run k T q (trajectory k q D Z) (fun i => D i (trajectory k q D Z i)) s := by
   let X := trajectory k q D Z
   have state (i : ℕ) (l : i ≤ T) : (X i).IsHermitian ∧ avg (X i) = 0 := by
@@ -36,6 +37,7 @@ theorem make (k : ℕ) {T : ℕ} {q : ℝ} (lo : 0 < q) (hi : q < 1)
         (WashLimits.positive (actual k) r lo.le hi.le).isHermitian
   have f (i : ℕ) (l : i < T) :=
     SignalDelivery.contract (d i l) (state i l.le).1 (state i l.le).2
+  refine ⟨(state T le_rfl).1, ?_⟩
   exact ⟨m, fun i l => (f i l).1, fun i l => (f i l).2.1, fun i l => (f i l).2.2,
     fun i l => (d i l).size _, fun _ _ => rfl⟩
 
@@ -51,7 +53,7 @@ theorem ceiling (k : ℕ) {T : ℕ} (t : 0 < T) {q p ε : ℝ}
     T * log (SignalStep.charge ε p b * T) ≤ rate q p *
       ((s 0 - s T) + log (sqr (A-B)) - log (sqr (trajectory k q D (A-B) T))) := by
   obtain ⟨h,tr,w⟩ := SignalDelivery.start a b m l
-  have f := SignalRun.bound k t lo hi pos cap ep _ _ s (make k lo hi D s d h tr w) finish
+  have f := SignalRun.bound k t lo hi pos cap ep _ _ s (make k lo hi D s d h tr w).2 finish
   rw [show trajectory k q D (A-B) 0 = A-B from rfl] at f
   exact f
 

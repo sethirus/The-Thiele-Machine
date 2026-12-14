@@ -11,7 +11,7 @@ else:
     import check_reservoir
 
 BASE = ("TwoBudgets", "ReservoirLimit", "PortMoment", "Ages", "AgeRisk", "AgeNoise",
-        "AgeChannel", "AgeEcho", "AgeState", "PortPower")
+        "AgeChannel", "AgeEcho", "AgeState", "PortPower", "PortHistory")
 SIGNAL = {
     "SignalSize": ("scalar", "absolute", "energy", "first"),
     "SignalSigns": ("fixed", "unital", "same", "signs"),
@@ -22,6 +22,8 @@ SIGNAL = {
     "SignalDelivery": ("difference", "contract", "start"),
     "SignalPort": ("reindexAvg", "reindexSize", "discardPos", "reset", "move"),
     "SignalChain": ("make", "ceiling"),
+    "SignalEcho": ("unit", "start", "size", "smooth"),
+    "SignalWindow": ("last", "cap", "ceiling"),
 }
 
 

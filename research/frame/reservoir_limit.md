@@ -13,8 +13,9 @@ sealed pair turns the two accounts into a bound on the number of ticks.
 This is a working argument for RESERVOIR-LIMIT. The [noise proof](../../monograph/noisy_dial.tex) now derives both
 matrix inequalities in both editions. [The channel replay](noisy_dial.md)
 checks both. [The finite run](SignalChain.lean) now combines them with
-deliveries. Joining this to the infinite past, the asymptotic argument,
-both printed editions and the independent literature check remains open.
+deliveries. The [two histories](SignalWindow.lean) now include the infinite past.
+The asymptotic argument, both printed editions and the independent
+literature check remain open.
 
 [How much can cancellation hide?](signed_reserve.md) uses entropy
 of the two surviving signs to reduce the limiting coefficient here
@@ -328,7 +329,33 @@ by the rate times the total delivery allowance plus the drop in log
 squared size, with the rate multiplying both terms. The allowances may
 vary by tick. Run **python3 research/frame/check_signal.py** to replay.
 
-The fixed-box proof still needs to invoke these estimates on its own
-two histories. The [two-age construction](two_ages.md)
+## How much can the two pasts leave behind?
+
+Number past steps backwards, starting with 0 just before the first
+common input. Multiply each trace-one state by the number of rows N.
+Its average eigenvalue is now one. Its mean squared size is exactly
+N times its purity. [SignalEcho](SignalEcho.lean) checks the conversion.
+With log squared size g and delivery cap c, the actual channel gives
+
+    g(i) ≤ θ (g(i+1) + c).
+
+Substituting s times leaves at most θ^s log N from the earlier state
+plus the geometric sum bounded by θc/(1−θ). Keep the box
+fixed while sending s to infinity. [PortHistory](PortHistory.lean)
+then gives the same ceiling for each history. It also bounds the squared
+size of half their difference by the average of the two squared sizes.
+This step takes the average before taking the logarithm.
+
+At the other end, the square of the average absolute eigenvalue is at
+most the average squared eigenvalue by Cauchy–Schwarz. Consequently
+[SignalWindow](SignalWindow.lean) proves (1) with the bracket replaced by
+
+    total suffix allowance + θc/(1−θ) − 2 log ε.
+
+This covers any two pasts satisfying the actual channel recurrence in
+a fixed finite box. It does not establish existence or uniqueness of a
+past for a prescribed infinite input sequence.
+
+The [two-age construction](two_ages.md)
 and this ceiling still leave a gap. In particular neither tells us
 whether quantum operations outperform all classical ones.

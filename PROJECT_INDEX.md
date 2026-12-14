@@ -379,7 +379,8 @@ Read the first column as a permanent identifier. Links point to the strongest cu
 - [Every positive number of wires](research/frame/noisy_dial.md#every-positive-number-of-wires). Lean proves the first inequality in 91o on arbitrary complex matrices.
 - [Following a changing matrix](research/frame/noisy_dial.md#following-a-changing-matrix). Lean derives common weights, continuity through eigenvalue ties and the moving trace derivative. It proves both directions along continuous positive definite paths satisfying the wire equation inside the interval.
 - [Row 91o](research/frame/noisy_dial.md#putting-the-wires-on-the-clock) is registered for replay. Lean derives the path from the actual product and checks the endpoints, signed forward bound and two tests including singular inputs.
-- [Finite reservoir runs](research/frame/reservoir_limit.md#finite-runs-with-actual-noise). Lean now derives both charges through a sequence of deliveries and noise. RESERVOIR-LIMIT still needs the link to the two histories, the asymptotic argument, both editions and independent comparison. BREAKTHROUGH remains open.
+- [Finite reservoir runs](research/frame/reservoir_limit.md#finite-runs-with-actual-noise). Lean now derives both charges through a sequence of deliveries and noise.
+- [Both pasts](research/frame/reservoir_limit.md#how-much-can-the-two-pasts-leave-behind). Lean bounds the starting and ending concentrations for histories obeying the actual channel recurrence. RESERVOIR-LIMIT still needs the asymptotic argument, both editions and independent comparison. BREAKTHROUGH remains open.
 
 ### Evidence already available
 

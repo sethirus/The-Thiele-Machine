@@ -321,6 +321,8 @@ def test_signal_replay_keeps_both_proof_chains_and_rejects_partial_output():
     assert modules.index("PortPower") < modules.index("SignalPort")
     assert modules.index("SignalStep") < modules.index("SignalRun")
     assert "ceiling" in replay.SIGNAL["SignalChain"]
+    assert modules.index("PortHistory") < modules.index("SignalEcho") < modules.index("SignalWindow")
+    assert "ceiling" in replay.SIGNAL["SignalWindow"]
     for module, names in replay.SIGNAL.items():
         lines = [replay.check_reservoir.report(module, name) for name in names]
         replay.verify(module, "\n".join(lines))
