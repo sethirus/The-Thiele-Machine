@@ -173,15 +173,41 @@ only starts for which both pictures are positive definite.
   corner, including an entirely zero corner. The two diagonal block sizes
   must be positive and the common divisor must be positive.
 
+## Two comparisons on actual matrices
+
+* [CornerAxes](CornerAxes.lean) derives the two sets of axes for any
+  square corner. Two maps with equal Gram matrices have the same null
+  vectors and preserve the same lengths. Match them on their ranges,
+  then extend the isometry. No inverse of a singular corner is taken.
+  [FreeCorner](FreeCorner.lean) rotates the entire table with those
+  axes, preserving the trace gain and all three squared sizes.
+* [ContinuousGain](ContinuousGain.lean) evaluates the trace of
+  $Z\ln Z$ by applying the continuous function $x\ln x$ to $Z=X^*X$,
+  including zero. [ClosedGain](ClosedGain.lean) shifts both diagonal
+  blocks by the same amount. The small comparison square also moves.
+  Both sides of the inequality converge as the shift decreases to zero.
+* [TraceTotal](TraceTotal.lean) adds the traces of the two diagonal
+  blocks. [BlockEntropy.inequality](BlockEntropy.lean) proves the
+  complete entropy comparison for a positive semidefinite table,
+  with the corner unrestricted apart from positivity of the whole.
+  Use the block dimension for the positive divisor $d$.
+* [BlockEnergy.inequality](BlockEnergy.lean) proves the energy comparison
+  for any old generator that preserves adjoints. Its lift applies the
+  old generator to each block and subtracts the equal-block projection
+  from the new input as the new wire's contribution.
+  [BlockStep.step](BlockStep.lean) joins the two. It requires the bound
+  on **arbitrary** smaller matrices and on a single wire. Positivity
+  of the large table alone would not justify applying a positive-only
+  induction hypothesis to its corner.
+
 ## What still has to be checked
 
-Row 91o stays open. The direct proof of the gain no longer needs the
-moving-path derivative. The sign average and splitting into
-two-by-two squares now hold for positive definite inputs with diagonal
-corners. Still prove the two changes of axes giving those corners,
-preservation of the three block sizes under those changes and the
-singular limit. Prove the trace weights for the Pauli generator,
-the moment derivative, the combination across all wire counts and the
+Row 91o stays open. Connect the scalar one-wire result to the actual
+two-dimensional matrices. Prove the trace comparison that transfers
+the positive case to arbitrary matrices for the Pauli average, then
+iterate the step and identify the lifted generator on every wire.
+Prove the trace weights for the Pauli generator,
+the moment derivative and the
 endpoint substitutions for the particular channel, including the
 passage to singular inputs and extra noise after the equality case. Match the
 primary sources and their hypotheses as a separate evidence check.

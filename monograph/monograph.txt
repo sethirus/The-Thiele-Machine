@@ -24427,7 +24427,7 @@ the dial will both matter.
               two. Each of the four operations is its own inverse and its own adjoint. Thus the
               averaging and the whole layer are self-adjoint for the trace pairing. The same noise
               takes a test backwards.
-                                                                     H.14 Does the box pass both checks?   617
+                                                                      H.14 Does the box pass both checks?   617
 
 
 Start with a single wire. For a positive F with two eigenvalues a, b, the two
@@ -24441,15 +24441,28 @@ Indeed E = 1 − (( a + b)/2)2 . Both sides and their slopes agree at zero. Thei
 second derivatives are 1/(1 − h2 ) on the left and 1/(1 − h2 )3/2 on the right. The
 right bends up faster. Take the limit at one.
 
-How to use a proof for positive tables twice. A corner cut out of a positive table
-needn’t be positive. Write an arbitrary square corner as C = UDV ∗ , with U, V
-unitary and D diagonal with nonnegative entries c j . These are the singular values.
-Put C1 = UDU ∗ , C2 = VDV ∗ . All three have the same H. For a conjugating matrix
-W above put R = U ∗ WU, S = V ∗ WV. Then
-                                                                  | R jk |2 + |S jk |2
-          Re Tr(C ∗ WCW ) = ∑ c j ck Re( R jk S jk ) ≤ ∑ c j ck                        .
-                                j,k                     j,k
-                                                                            2
+How to use a proof for positive tables twice. A corner cut out of a positive
+table needn’t be positive. Imagine drawing a set of perpendicular axes on a sheet of
+rubber. Stretch the sheet in one direction and two axes drawn on the slant may no
+longer meet at right angles. Can we choose the axes before the stretch so that they
+still do?
+    For the square corner C, choose perpendicular unit vectors v j diagonalizing C ∗ C.
+Its eigenvalues are nonnegative since v∗ C ∗ Cv = ∥Cv∥2 . Call their square roots c j ,
+the singular values. Look at the arrows Cv j . Their lengths are c j , and for j ̸= k their
+inner product is v∗j C ∗ Cvk = c2k v∗j vk = 0.
+    What if an arrow shrank to a dot? For each surviving arrow put u j = Cv j /c j . Fill
+the empty places with perpendicular unit vectors in the space left over. There are
+exactly enough places, since the input and output have the same dimension. Even
+in an empty place Cv j = c j u j holds, as both sides are zero. With these two sets of
+axes as the columns of V and U, and D diagonal with entries c j , we have CV = UD,
+hence C = UDV ∗ . Turning either set of axes preserves the sum of squared lengths,
+since Tr(V ∗ C ∗ UU ∗ CV ) = Tr(C ∗ C ).
+    Put C1 = UDU ∗ , C2 = VDV ∗ . All three have the same H. For a conjugating
+matrix W above put R = U ∗ WU, S = V ∗ WV. Then
+                                                                   | R jk |2 + |S jk |2
+           Re Tr(C ∗ WCW ) = ∑ c j ck Re( R jk S jk ) ≤ ∑ c j ck                        .
+                                 j,k                     j,k
+                                                                             2
 
 The right side is the average of the two corresponding trace products for C1 , C2 .
 The squared sizes agree, so subtracting, averaging and summing gives 2E(C ) ≥

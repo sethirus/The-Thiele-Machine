@@ -94,9 +94,29 @@ Take the limit at one.
 
 \paragraph{How to use a proof for positive tables twice.}
 A corner cut out of a positive table needn't be positive.
-Write an arbitrary square corner as $C=U D V^*$, with $U,V$
-unitary and $D$ diagonal with nonnegative entries $c_j$. These
-are the singular values. Put $C_1=UDU^*$, $C_2=VDV^*$. All three
+Imagine drawing a set of perpendicular axes on a sheet of
+rubber. Stretch the sheet in one direction and two axes drawn on
+the slant may no longer meet at right angles. Can we choose the
+axes \emph{before} the stretch so that they still do?
+
+For the square corner $C$, choose perpendicular unit vectors
+$v_j$ diagonalizing $C^*C$. Its eigenvalues are nonnegative
+since $v^*C^*Cv=\|Cv\|^2$. Call their square roots $c_j$, the
+\emph{singular values}. Look at the arrows $Cv_j$. Their lengths
+are $c_j$, and for $j\ne k$ their inner product is
+$v_j^*C^*Cv_k=c_k^2v_j^*v_k=0$.
+
+What if an arrow shrank to a dot? For each surviving arrow put
+$u_j=Cv_j/c_j$. Fill the empty places with perpendicular unit
+vectors in the space left over. There are exactly enough places,
+since the input and output have the same dimension. Even in an
+empty place $Cv_j=c_j u_j$ holds, as both sides are zero.
+With these two sets of axes as the columns of $V$ and $U$,
+and $D$ diagonal with entries $c_j$, we have $CV=UD$, hence
+$C=UDV^*$. Turning either set of axes preserves the sum of squared
+lengths, since $\mathrm{Tr}(V^*C^*U U^*CV)=\mathrm{Tr}(C^*C)$.
+
+Put $C_1=UDU^*$, $C_2=VDV^*$. All three
 have the same $H$. For a conjugating matrix $W$ above put
 $R=U^*WU$, $S=V^*WV$. Then
 \[

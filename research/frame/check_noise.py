@@ -38,6 +38,14 @@ REPORTS = {
     "WeightedGain": ("scaled", "fallback", "combine"),
     "MeanGain": ("diagonal_size", "positive_sum", "comparison"),
     "JoinedGain": ("transfer", "bound"),
+    "CornerAxes": ("same_norm", "represent", "match_range", "choose_axes", "norm_sq"),
+    "FreeCorner": ("sides", "corners", "bound"),
+    "ContinuousGain": ("cont", "agrees", "singular_values"),
+    "ClosedGain": ("size_sq", "joint", "strict", "bound"),
+    "TraceTotal": ("rotate", "read_total", "split", "two"),
+    "BlockEntropy": ("mass", "little", "sides", "inequality"),
+    "BlockEnergy": ("cauchy", "blocks", "average", "one", "inequality"),
+    "BlockStep": ("blocks", "lift_star", "step"),
 }
 
 

@@ -1034,7 +1034,7 @@ def replay_voting(root: Path) -> str:
 WRITTEN = {
     BOOK: "843d5bdba373ab1288a830e608f2bf90fe6b30b968e7176ee7d0983bb2b15c15",
     SPEC: "8b341f7a0b276071606e87d041f8d9aa204870f89dad20f241db011b5c5967b1",
-    MAP: "4c43fea4c749d98ec45e2889ea27edc22721ad95b5bf8a790a4f65d6fd3a2d8b",
+    MAP: "8297db93b778fbed172a5245ab6b614896c498b3b3fd68c5bab2ede3b65d9c84",
 }
 
 TREE_BRANCHES = {

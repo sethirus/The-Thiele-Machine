@@ -204,6 +204,14 @@ def test_noise_reports_fail_closed():
                         ("MeanGain", "JoinedGain")):
         assert modules.index(dep) < modules.index(target)
     assert "bound" in check_noise.REPORTS["JoinedGain"]
+    chain = ["JoinedGain", "CornerAxes", "FreeCorner", "ContinuousGain", "ClosedGain",
+             "TraceTotal", "BlockEntropy", "BlockEnergy", "BlockStep"]
+    assert [m for m in modules if m in chain] == chain
+    assert "choose_axes" in check_noise.REPORTS["CornerAxes"]
+    assert "bound" in check_noise.REPORTS["ClosedGain"]
+    assert "inequality" in check_noise.REPORTS["BlockEntropy"]
+    assert "inequality" in check_noise.REPORTS["BlockEnergy"]
+    assert "step" in check_noise.REPORTS["BlockStep"]
     for module, names in check_noise.REPORTS.items():
         reports = ["'" + (name if "." in name else f"{module}.{name}") +
                    "' depends on axioms: [propext, Classical.choice, Quot.sound]" for name in names]

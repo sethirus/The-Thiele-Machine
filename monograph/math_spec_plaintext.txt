@@ -6487,16 +6487,27 @@ limit at one.
 
 
 How to use a proof for positive tables twice. A corner cut out of a positive table needn’t
-be positive. Write an arbitrary square corner as C = U DV ∗ , with U, V unitary and D diagonal
-with nonnegative entries cj . These are the singular values. Put C1 = U DU ∗ , C2 = V DV ∗ . All
-three have the same H. For a conjugating matrix W above put R = U ∗ W U , S = V ∗ W V . Then
+be positive. Imagine drawing a set of perpendicular axes on a sheet of rubber. Stretch the sheet
+in one direction and two axes drawn on the slant may no longer meet at right angles. Can we
+choose the axes before the stretch so that they still do?
+For the square corner C, choose perpendicular unit vectors vj diagonalizing C ∗ C. Its eigenvalues
+are nonnegative since v ∗ C ∗ Cv = ∥Cv∥2 . Call their square roots cj , the singular values. Look at
+the arrows Cvj . Their lengths are cj , and for j ̸= k their inner product is vj∗ C ∗ Cvk = c2k vj∗ vk = 0.
+What if an arrow shrank to a dot? For each surviving arrow put uj = Cvj /cj . Fill the empty
+places with perpendicular unit vectors in the space left over. There are exactly enough places,
+since the input and output have the same dimension. Even in an empty place Cvj = cj uj holds,
+as both sides are zero. With these two sets of axes as the columns of V and U , and D diagonal
+with entries cj , we have CV = U D, hence C = U DV ∗ . Turning either set of axes preserves the
+sum of squared lengths, since Tr(V ∗ C ∗ U U ∗ CV ) = Tr(C ∗ C).
+Put C1 = U DU ∗ , C2 = V DV ∗ . All three have the same H. For a conjugating matrix W above
+put R = U ∗ W U , S = V ∗ W V . Then
 
-                                                                               |Rjk |2 + |Sjk |2
-               Re Tr(C ∗ W CW ) =         cj ck Re(Rjk Sjk ) ≤
-                                    X                            X
-                                                                       cj ck                     .
-                                    j,k                          j,k
-                                                                                       2
+                                                                                  |Rjk |2 + |Sjk |2
+                Re Tr(C ∗ W CW ) =           cj ck Re(Rjk Sjk ) ≤
+                                      X                             X
+                                                                          cj ck                     .
+                                       j,k                          j,k
+                                                                                          2
 
 The right side is the average of the two corresponding trace products for C1 , C2 . The squared
 sizes agree, so subtracting, averaging and summing gives 2E(C) ≥ E(C1 ) + E(C2 ). Thus the
@@ -6505,7 +6516,7 @@ positive case gives the arbitrary case at each size.
 
 
 
-                                                  128
+                                                     128
 One wire more. Split a positive table into four d by d blocks. Beside it write a little two by
 two table giving the size of each block.
                         !                   !
