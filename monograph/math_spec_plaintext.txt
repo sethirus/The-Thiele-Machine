@@ -6543,67 +6543,73 @@ sizes? That’s the part I want to do in detail.
 on positive tables. Use the ordinary sum here. Start at the diagonal blocks D of F and slide the
 off-diagonal blocks T into place. Let
 
-                                           J(D, T ) = G(D + T ) − G(D).
+                                       J(D, T ) = G(D + T ) − G(D).
 
-We will show that for fixed T this gain is concave in D and increases when we increase D in
-the positive matrix order. Work first with F strictly positive. So is D + tT for 0 ≤ t ≤ 1. The
-initial slope is zero since Tr g ′ (D)T = 0. Thus J is the integral from zero to one of 1 − t times
-the second derivative of G(D + tT ).
-Here is that derivative. In axes diagonalizing X = D + tT let the eigenvalues be xj . It is
-                                    Z 1
-                                          g ′′ ((1 − s)xj + sxk ) ds,   g ′′ (z) = 6 + 4 ln z.
-                   X
-                          |Tjk |2
-                    j,k              0
+We will show that for fixed T this gain is concave in D and increases when we increase D in the
+positive matrix order. Work first with F strictly positive. So is D, since each diagonal block
+gets its own test vectors.
+Take two pictures, X = D and Y = D + T . I was worried that the axes would move on me
+between pictures. Let them. Use unit eigenvectors ui in the first picture and vj in the second,
+each a full set at right angles. Call the corresponding eigenvalues xi and yj . How much of the
+first direction shows up in the second? Give that pair weight |u∗i vj |2 . Across any row or down
+any column the weights add to one, the squared length of the vector we just took apart.
+Try two positive numbers x, y first. Put z = (1 − s)x + sy. Differentiate g(z) + (1 − s)(y − x)g ′ (z)
+in s. The two terms with g ′ cancel. Integrating what’s left gives
+                                                              Z 1
+                                   ′
+                  g(y) − g(x) − g (x)(y − x) = (y − x)    2
+                                                                    (1 − s)(6 + 4 ln z) ds.
+                                                               0
 
-
-To check this without differentiating a single moving axis, try a polynomial g first. In each
-power the first derivative puts one T in every possible place. Cyclically turning the factors
-under the trace gives Tr g ′ (X)T . For a term X m of g ′ (X) the next derivative gives the coefficient
-                  on |Tjk |2 . That’s the difference quotient of the power, its derivative when
-Pm−1 ℓ m−1−ℓ
-  ℓ=0 xj xk
-the entries tie. Integrating along the straight segment gives exactly the displayed integral.
-On the compact positive interval containing all the eigenvalues, approximate g ′′ uniformly by
-polynomials and integrate twice, matching value and slope at one end. The formulas converge
-uniformly, since the sum of |Tjk |2 is fixed. This proves the formula for g.
-
+This even works when the numbers tie. Multiply by the weights and add over all pairs xi , yj .
+The first two terms give J. The third gives zero. Indeed, averaging yj − xi along row i gives
+u∗i T ui . So the sum we’d subtract is Tr g ′ (D)T . Reverse the signs of the second half of the axes.
+This fixes D and therefore g ′ (D), but negates T . The trace stays the same and changes sign.
+On the right the weight times the square becomes |u∗i T vj |2 , since u∗i T vj = (yj − xi )u∗i vj .
 
 
 
-                                                           130
-Keep the axes still. Think of the space of all tables as one long list of entries, with inner
-product ⟨U, V ⟩ = Tr(U ∗ V ). On this space use the linear operation
 
-                                  QX (V ) = (1 − s)XV + sV X.
+                                                   130
+Keep the axes still. To compare two starts, put the pictures side by side in Z = diag(X, Y ).
+Put T in the upper right corner of an otherwise empty table R of that same size. Think of each
+table as one long list of entries with inner product ⟨U, V ⟩ = Tr(U ∗ V ). Use the operation
 
-In the axes just used, it multiplies entry jk by (1 − s)xj + sxk . So the integrand after summation
-is simply
-                                      6⟨T, T ⟩ + 4⟨T, (ln QX )T ⟩.
-Now we can use the original axes for every D. QX is linear in X and a positive increase in X
-gives a positive increase in QX . To see the latter, diagonalize just the increase and look at the
-multipliers.
+                                     QZ (V ) = (1 − s)ZV + sV Z.
+
+It works on each corner separately. In the upper right, the tables ui vj∗ form an orthonormal
+basis. Multiplication on the left gives the factor xi , on the right yj . So QZ multiplies each by
+(1 − s)xi + syj . Our sum is
+                               Z 1
+                          J=         (1 − s) 6⟨R, R⟩ + 4⟨R, (ln QZ )R⟩ ds.
+                                                                        
+                                0
+
+Now we can use the original axes for every D. Averaging starts averages the two blocks of Z.
+Increasing D increases both blocks equally. The operation respects both comparisons. For the
+second, diagonalize just the increase and look at the multipliers.
 For any positive definite Q and fixed vector T , ⟨T, (ln Q)T ⟩ increases with Q and is concave in
 Q. Here’s the whole reason. Complete the square to get
 
                            ⟨T, Q−1 T ⟩ = max{2 Re⟨T, V ⟩ − ⟨V, QV ⟩}.
-                                           V
+                                             V
 
 The maximum occurs at V = Q−1 T . Every candidate decreases when Q increases, and is affine
 in Q, so the maximum is decreasing and convex. Diagonalize to check
-                                      Z ∞
-                                              I
-                                                                
-                             ln Q =              − (Q + rI)−1       dr.
-                                      0      1+r
+                                        Z ∞
+                                                I
+                                                                  
+                             ln Q =                − (Q + rI)−1       dr.
+                                         0     1+r
 At each finite cutoff the desired inequalities follow by subtraction and integration. Take the
-limit on the finitely many eigenvalues. This proves both assertions. Now integrate over s and
-then over t with the nonnegative weight 1 − t. We’ve proved the two promised properties of J.
+limit on the finitely many eigenvalues. This proves both assertions. Now integrate over s with
+the nonnegative weight 1 − s, taking R for the fixed vector in the inverse calculation. We’ve
+proved the two promised properties of J.
 
 
 
 
-                                                131
+                                                  131
 Spend the concavity twice. Return to the axes where C is diagonal. Flip the signs on any
 subset of the axes, making exactly the same flips in both halves. That keeps T fixed. Each
 resulting D gives the same J, by unitary conjugation. Average over the signs. This kills the

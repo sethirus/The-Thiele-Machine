@@ -1,6 +1,7 @@
 """Regression cases for the difference between inventory, evidence and closure."""
 
 from dataclasses import replace
+from pathlib import Path
 import os
 import re
 import subprocess
@@ -1261,10 +1262,26 @@ def test_count_replay_checks_all_reports_kernel_and_examples(tmp_path, monkeypat
     assert "CountQuestions.lose" in batch.ROWS["43"]
     assert "CountQuestions.capacity" in batch.ROWS["44"]
     assert "CountRuns.board" in batch.SPEC["no-wait"]
+    check_coq_batch(batch, tmp_path, monkeypatch)
+
+
+def test_cup_replay_checks_moves_start_and_chances(tmp_path, monkeypatch):
+    from research.frame import check_cups as batch
+
+    assert {"MoveCups.factor", "MoveCups.whole_run", "MoveCups.must_reach",
+            "MoveCups.cup_box", "MoveCups.clean"} <= batch.ROWS["48"]
+    assert {"MoveCups.surcharge", "MoveCups.random_boxes", "MoveCups.chances",
+            "Kernel.Surcharge.ax_surcharge_total"} <= batch.ROWS["49"]
+    assert "MoveCups.in_step" in batch.SPEC["toggle-timestamp"]
+    assert "MoveCups.no_return" in batch.SPEC["history-cup"]
+    check_coq_batch(batch, tmp_path, monkeypatch)
+
+
+def check_coq_batch(batch, tmp_path, monkeypatch):
     for key, names in batch.CLAIMS.items():
         review = gate.REVIEWS[key]
         assert names and review.replay.key == key
-        assert review.replay.script == "research/frame/check_counts.py"
+        assert review.replay.script == str(Path(batch.__file__).relative_to(gate.ROOT))
         assert set(batch.SOURCES.values()) | set(batch.EXAMPLES) <= review.files.keys()
 
     wanted = set.union(*batch.CLAIMS.values())

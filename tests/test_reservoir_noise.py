@@ -206,3 +206,21 @@ def test_noise_reports_fail_closed():
                     reports[:-1]+[reports[-1].replace("propext", "sorryAx")]):
             with pytest.raises(ValueError):
                 check_noise.verify(module, "\n".join(bad))
+
+
+def test_two_snapshot_remainder_noncommuting_and_tied():
+    # No zero slope assumption here. The first eigenvalue is repeated in
+    # both spectra, with different eigenspaces. The middle case is X = Y.
+    u, _ = np.linalg.qr(sample(4, 23))
+    v, _ = np.linalg.qr(sample(4, 98))
+    x, y = np.array([1., 1., 2., 3.]), np.array([1., 1., 1.5, 4.])
+    a = (u*x) @ u.conj().T
+    slope = (u*(2*x + 4*x*np.log(x))) @ u.conj().T
+    nodes, weights = np.polynomial.legendre.leggauss(48)
+    for w, z in ((v, y), (u, x), (u, y)):
+        t = (w*z) @ w.conj().T - a
+        direct = 2*(z**2 @ np.log(z) - x**2 @ np.log(x)) - np.vdot(slope, t).real
+        cross = abs(u.conj().T @ t @ w)**2
+        integral = sum(q*(1-s)*np.sum(cross*(6+4*np.log((1-s)*x[:, None]+s*z)))
+                       for s, q in zip((nodes+1)/2, weights/2))
+        assert integral == pytest.approx(direct, abs=1e-11)

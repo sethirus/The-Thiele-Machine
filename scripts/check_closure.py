@@ -1034,7 +1034,7 @@ def replay_voting(root: Path) -> str:
 WRITTEN = {
     BOOK: "324226a821d6734781cd25e6dec31d9e220bea2fbc21035fb8c17677fc957c41",
     SPEC: "ea7b54f1be9f64687823aa7a094bd2039aa7f782e9ff8ab9127079e769a33ac4",
-    MAP: "ee84ef7a60fcfbe3db815301198f516bbf7355683f3faf2821c833ac028225f8",
+    MAP: "c77fe94233d44964add588f34b54b609acf3c70006686e88779c17dbac39d70b",
 }
 
 TREE_BRANCHES = {
@@ -1801,6 +1801,40 @@ COUNT_SCOPES = {
     "X:thiele_machine_math_spec:remark-after-spec:no-wait": "e09c7ff4dc88df8c94a1559abaac5bc264c9d8ac74dc3e8230e7ed5d17ec83b0",
 }
 
+CUP_EVIDENCE = {
+    **WRITTEN,
+    "research/frame/check_cups.py": "48ee36c0f429b69d6e5381cd686e94c4fd60066c5f6451c1255f201496b22c31",
+    "research/frame/cups.md": "e727af9a78c9fa657c5cd27612f6251b68c0dc85cdba01eaac48168f4d5b9175",
+    "coq/kernel/foundation/StructuralCore.v": "50da2eb9a97df43dfa14cbf2f54030ce2c916db2890e5d4d3142d9c9445028fb",
+    "coq/kernel/foundation/StructuralCoreCover.v": "2dbd75af1dace5e1241d47043b217a88ef2198e505696efac3db511201b40012",
+    "coq/kernel/foundation/StructuralCoreAnyBase.v": "ff8be5bcb32d4c6575827c120870e1a1f9ef1f808de68cd0d0df2635cc7648d5",
+    "coq/kernel/foundation/StructuralRecordAxis.v": "ec839499c1be35148c388f4e1a947e22addfa1b41ee83b06c68e249e8e95cdc4",
+    "coq/kernel/nfi/UniversalCertificationCost.v": "77e044962562770fe1c5dbc417aacd21d810962c05c468d859d7148a014889cf",
+    "coq/kernel/nfi/CommitmentVsErasure.v": "f6b77b168c45d04755eb586067cbea84d48ff7babc605e695e3b55a1d493c390",
+    "coq/kernel/nfi/PermanentCertification.v": "0bc1a8ff2d6ca6773b7f5e487f75fee39c77b83f2467f0ffd987eaa7202ff277",
+    "coq/kernel/foundation/RecordAxisDiscrimination.v": "215332134832fe2bb432b6913f75cbe6bac9ea829e4cda9146bbd84ca09fa8e6",
+    "coq/kernel/foundation/AxCore.v": "206d8c50ac28f87f0fb37bd24f81dd197ff8db554052c204d48c96d4c6dfa382",
+    "coq/kernel/foundation/AxMerge.v": "79a880bbef2206800465b0082a69109fcc57e69aa2eeff03a7a6d23c04266e56",
+    "coq/kernel/foundation/AxThiele.v": "53b8d9c155b7eb0753cddff87413c74ee5936605868be09090acaaff24d33eab",
+    "coq/kernel/foundation/Surcharge.v": "822769a1ba2824c4a60a69fc5fd0647ef26bdd392e68a06e8f692b6f1d1a2abd",
+    "coq/kernel/foundation/ProbabilisticRecordCore.v": "be31992c53179a2fed6dab076818704a11728e0c4cc0126aec8ec3dddcfe90f9",
+    "coq/kernel/foundation/ProbabilisticRecord.v": "7cd608c514344e9200977f50fbe867f40ce84922107818f3818d939ca6b66378",
+    "research/frame/MoveCups.v": "7307cec23931b99fa4201e7d27c5cc5cde4fa2b601a2c3253d217757b33585df",
+    "monograph/checks/ch14_box.py": "6be2c4d6e9d9fc4738a3639fdc64d7943f62046aecd0813bd7bafff2557c38b0",
+}
+
+CUP_SCOPES = {
+    "L-48": "8bc052c1fb893db98ae5c7ecc792a1ff19740807b7d5bb4f4d04c372ba626d2f",
+    "L-49": "95f13b93412af8e654ad796bfc2af0702659bc367409af26ea922d597d0ea68b",
+    "X:thiele_machine_math_spec:spec:box-is-cup": "a9f655d89af4b382bcd1cf1ac2a72105be70dfce6ace0b2ab61d555e6a093855",
+    "X:thiele_machine_math_spec:spec:clean-start": "ee60a84998a8fcb71e528bcf3f271710672b943cb7a5e86858bd88b8e7ac14be",
+    "X:thiele_machine_math_spec:spec:toggle-timestamp": "85ed517184f29275451fe32021e38ab66f0c324f41b98dfdb7b6f589ed7442d3",
+    "X:thiele_machine_math_spec:spec:history-cup": "ac3d47c7c90c3934ad72979a3ac3286e42ed1f3cb6a30b70be9d393165a1cdec",
+    "X:thiele_machine_math_spec:spec:free-choices": "576048ad1c87d5aa7f24f3eca8e0c0e293b51e30c440d573604f3b0179438be6",
+    "X:thiele_machine_math_spec:spec:random-box": "1257d5cb3644c7b4eafcc293aaf4e013a5582b658ea6cf899ff075fbfa0acbad",
+    "X:thiele_machine_math_spec:a-cup-and-a-die": "f54a3fa18c3ad73e9b9fed725b3d25bdf08b4121f09aca241531205ab4535a5f",
+}
+
 GATE_EVIDENCE = {
     **WRITTEN,
     "research/frame/check_gates.py": "1f8d559353d9cf6775408c0174c03d06eb0503ac520e5f57b6c673d5c3fc0a7a",
@@ -2065,6 +2099,8 @@ REVIEWS = {
        for key, scope in STOPPING_SCOPES.items()},
     **{key: Review(scope, COUNT_EVIDENCE, BatchReplay("research/frame/check_counts.py", key))
        for key, scope in COUNT_SCOPES.items()},
+    **{key: Review(scope, CUP_EVIDENCE, BatchReplay("research/frame/check_cups.py", key))
+       for key, scope in CUP_SCOPES.items()},
     **{key: Review(scope, GATE_EVIDENCE, BatchReplay("research/frame/check_gates.py", key))
        for key, scope in GATE_SCOPES.items()},
     **{key: Review(scope, PRICE_EVIDENCE, BatchReplay("research/frame/check_prices.py", key))

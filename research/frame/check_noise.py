@@ -21,6 +21,12 @@ REPORTS = {
     "AxesGain": ("preserve", "transport", "positive", "entry", "mass", "spectrum", "evaluate"),
     "MatrixLogGain": ("integrable", "eigenvalues", "common", "pointwise", "comparison"),
     "HessianGain": ("entries", "continuous", "formula", "comparison"),
+    "TaylorGain": ("cont", "scalar"),
+    "CrossGain": ("iso", "delta", "trace_formula"),
+    "CornerGain": ("pd", "order", "pairing", "equation"),
+    "BridgeGain": ("entry", "logarithm", "entries", "bridge"),
+    "TraceGain": ("comparison", "increases", "concave"),
+    "SignGain": ("commutes", "slope_zero", "increasing", "concavity"),
     "BlockGain": ("diagonal", "compress", "average_signs", "normalize", "arbitrary",
                   "induction_step"),
 }

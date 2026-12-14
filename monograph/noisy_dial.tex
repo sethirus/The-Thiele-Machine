@@ -157,48 +157,58 @@ Let
 \]
 We will show that for fixed $T$ this gain is concave in $D$
 and increases when we increase $D$ in the positive matrix order.
-Work first with $F$ strictly positive. So is $D+tT$ for
-$0\le t\le1$. The initial slope is zero since
-$\mathrm{Tr}\,g'(D)T=0$. Thus $J$ is the integral from zero to
-one of $1-t$ times the second derivative of $G(D+tT)$.
+Work first with $F$ strictly positive. So is $D$, since
+each diagonal block gets its own test vectors.
 
-Here is that derivative. In axes diagonalizing $X=D+tT$ let the
-eigenvalues be $x_j$. It is
+Take two pictures, $X=D$ and $Y=D+T$. I was worried that the
+axes would move on me between pictures. Let them. Use unit
+eigenvectors $u_i$ in the first picture and $v_j$ in the second,
+each a full set at right angles. Call the corresponding eigenvalues
+$x_i$ and $y_j$. How much of the first direction shows up in
+the second? Give that pair weight $|u_i^*v_j|^2$. Across any
+row or down any column the weights add to one, the squared
+length of the vector we just took apart.
+
+Try two positive numbers $x,y$ first. Put $z=(1-s)x+sy$.
+Differentiate $g(z)+(1-s)(y-x)g'(z)$ in $s$. The two terms
+with $g'$ cancel. Integrating what's left gives
 \[
- \sum_{j,k}|T_{jk}|^2\int_0^1
-         g''((1-s)x_j+s x_k)\,ds,\qquad g''(z)=6+4\ln z .
+ g(y)-g(x)-g'(x)(y-x)
+ =(y-x)^2\int_0^1(1-s)(6+4\ln z)\,ds .
 \]
-To check this without differentiating a single moving axis, try
-a polynomial $g$ first. In each power the first derivative puts
-one $T$ in every possible place. Cyclically turning the factors
-under the trace gives $\mathrm{Tr}\,g'(X)T$. For a term $X^m$ of
-$g'(X)$ the next derivative gives the coefficient
-$\sum_{\ell=0}^{m-1}x_j^\ell x_k^{m-1-\ell}$ on $|T_{jk}|^2$.
-That's the difference quotient of the power, its derivative
-when the entries tie. Integrating along the straight segment
-gives exactly the displayed integral. On the compact positive
-interval containing all the eigenvalues, approximate $g''$ uniformly
-by polynomials and integrate twice, matching value and slope at
-one end. The formulas converge uniformly, since the sum of
-$|T_{jk}|^2$ is fixed. This proves the formula for $g$.
+This even works when the numbers tie. Multiply by the weights
+and add over all pairs $x_i,y_j$. The first two terms give
+$J$. The third gives zero. Indeed, averaging $y_j-x_i$ along
+row $i$ gives $u_i^*Tu_i$. So the sum we'd subtract is
+$\mathrm{Tr}\,g'(D)T$. Reverse the signs of the second half
+of the axes. This fixes $D$ and therefore $g'(D)$, but negates
+$T$. The trace stays the same and changes sign.
+
+On the right the weight times the square becomes
+$|u_i^*T v_j|^2$, since $u_i^*T v_j=(y_j-x_i)u_i^*v_j$.
 
 \clearpage
 \paragraph{Keep the axes still.}
-Think of the space of all tables as one long list of entries,
-with inner product $\langle U,V\rangle=\mathrm{Tr}(U^*V)$.
-On this space use the linear operation
+To compare two starts, put the pictures side by side in
+$Z=\mathrm{diag}(X,Y)$. Put $T$ in the upper right corner
+of an otherwise empty table $R$ of that same size.
+Think of each table as one long list of entries with inner
+product $\langle U,V\rangle=\mathrm{Tr}(U^*V)$. Use the operation
 \[
-            Q_X(V)=(1-s)XV+sVX .
+            Q_Z(V)=(1-s)ZV+sVZ .
 \]
-In the axes just used, it multiplies entry $jk$ by
-$(1-s)x_j+s x_k$. So the integrand after summation is simply
+It works on each corner separately. In the upper right,
+the tables $u_i v_j^*$ form an orthonormal basis. Multiplication
+on the left gives the factor $x_i$, on the right $y_j$.
+So $Q_Z$ multiplies each by $(1-s)x_i+s y_j$. Our sum is
 \[
-              6\langle T,T\rangle+4\langle T,(\ln Q_X)T\rangle .
+ J=\int_0^1(1-s)\big(6\langle R,R\rangle+
+     4\langle R,(\ln Q_Z)R\rangle\big)\,ds .
 \]
-Now we can use the original axes for \emph{every} $D$. $Q_X$
-is linear in $X$ and a positive increase in $X$ gives a positive
-increase in $Q_X$. To see the latter, diagonalize just the
-increase and look at the multipliers.
+Now we can use the original axes for every $D$. Averaging starts
+averages the two blocks of $Z$. Increasing $D$ increases both
+blocks equally. The operation respects both comparisons. For the
+second, diagonalize just the increase and look at the multipliers.
 
 For any positive definite $Q$ and fixed vector $T$,
 $\langle T,(\ln Q)T\rangle$ increases with $Q$ and is concave
@@ -216,7 +226,8 @@ decreasing and convex. Diagonalize to check
 At each finite cutoff the desired inequalities follow by
 subtraction and integration. Take the limit on the finitely
 many eigenvalues. This proves both assertions. Now integrate
-over $s$ and then over $t$ with the nonnegative weight $1-t$.
+over $s$ with the nonnegative weight $1-s$, taking $R$ for the
+fixed vector in the inverse calculation.
 We've proved the two promised properties of $J$.
 
 \clearpage

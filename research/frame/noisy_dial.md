@@ -56,8 +56,8 @@ on any mismatch. Each result has the following scope.
   same for every matrix in the comparison. Subtract the shifted inverse
   form, divide by t² on the interior and integrate. The logarithm form
   is increasing and concave on positive definite matrices.
-* [HessianGain](HessianGain.lean) integrates over s, matching the double
-  sum of the displayed curvature formula on the page. The comparison
+* [HessianGain](HessianGain.lean) integrates over s, giving a separate
+  comparison for the curvature sum. The comparison
   holds for the entire sum, including tied eigenvalues. It does not yet
   identify the expression as the derivative of the trace function.
 * [BlockGain](BlockGain.lean) handles the two uses of concavity, the
@@ -75,10 +75,73 @@ on any mismatch. Each result has the following scope.
   matrix of overlaps having row and column sums one. It reuses the
   weighted inequality in [MixedPort](MixedPort.lean).
 
+## Two snapshots suffice
+
+Both editions now compare the gain directly on strictly positive
+matrices. It uses only the starting and finishing pictures. In particular,
+an eigenvalue can meet another one without our having to decide which
+is which on the way out.
+
+Write $g(z)=2z^2\ln z$ and $G(X)=\operatorname{Tr}g(X)$.
+Let $X,Y$ be positive definite and $T=Y-X$. We first prove that
+
+$$
+G(Y)-G(X)-\operatorname{Tr}(g'(X)T)
+$$
+
+is increasing and concave in $X$ for fixed $T$. The domain includes
+only starts for which both pictures are positive definite.
+
+1. For $x,y>0$ put $z=(1-s)x+sy$. Differentiate
+   $g(z)+(1-s)(y-x)g'(z)$. The two first-derivative terms cancel.
+   Integrating the rest from zero to one gives
+   $g(y)-g(x)-g'(x)(y-x)=(y-x)^2\int_0^1(1-s)(6+4\ln z)\,ds$.
+   There is no division by $y-x$. [Scalar check](TaylorGain.lean)
+2. Use orthonormal eigenvectors $u_i$ for $X$ and $v_j$ for $Y$,
+   with eigenvalues $x_i,y_j$. Multiply each scalar identity by
+   $|u_i^*v_j|^2$ and add. Every row and column of weights sums to one.
+   The linear term sums to the indicated trace since
+   $\sum_j |u_i^*v_j|^2y_j=u_i^*Y u_i$. On the other side,
+   $(y_j-x_i)u_i^*v_j=u_i^*T v_j$. [Trace check](CrossGain.lean)
+3. To compare different starts we need the same coordinates. Put
+   $Z=\operatorname{diag}(X,Y)$ and let $R$ have $T$ in its upper
+   right corner and zeros elsewhere. On matrices of this doubled size
+   set $Q_Z(A)=(1-s)ZA+sAZ$. In the upper right corner the matrices
+   $u_i v_j^*$ form an orthonormal eigenbasis with multipliers
+   $(1-s)x_i+s y_j$. All other corners of $R$ vanish. The sum is thus
+
+   $$
+   \int_0^1 (1-s)\left(6\langle R,R\rangle+
+   4\langle R,(\ln Q_Z)R\rangle\right)\,ds .
+   $$
+
+   The inner product is the real part of the trace of the first
+   matrix's adjoint times the second. The [corner](CornerGain.lean)
+   and [integral](BridgeGain.lean) checks evaluate the shifted inverse
+   in these two bases, so no convention for repeated eigenvectors
+   affects the equality.
+4. Increasing $X$ increases both blocks of $Z$ by the same amount.
+   Averaging starts averages the two blocks. Hence $Q_Z$ respects
+   order and averages. For $r>0$, the inverse form at $Q_Z+rI$ is
+   the maximum over $A$ of
+   $2\langle R,A\rangle-\langle A,(Q_Z+rI)A\rangle$, by completing
+   the square. Each candidate is decreasing and affine in $Z$.
+   The maximum is decreasing and convex. Subtract it from
+   $\langle R,R\rangle/(1+r)$ and integrate from zero to infinity.
+   Evaluating on each positive eigenvalue gives exactly the logarithm
+   form above. The weight $1-s$ is nonnegative. This proves both
+   comparisons. [Fixed difference check](TraceGain.lean)
+5. Finally let $X$ be block diagonal and $T$ off diagonal. Change
+   the signs of the second half of the coordinates. This fixes $X$
+   and hence $g'(X)$, since the sign change preserves each eigenspace.
+   It sends $T$ to $-T$. The trace of their product is therefore its
+   own negative, so it vanishes. The quantity compared is precisely
+   the gain $J(X,T)$ in the book. [Block check](SignGain.lean)
+
 ## What still has to be checked
 
-Row 91o stays open. Identify the checked sum with the second derivative
-of the trace function and justify integration along the block path. Show the sign average
+Row 91o stays open. The direct proof of the gain no longer needs the
+moving-path derivative. Show the sign average
 and singular-value reduction on the actual blocks, including the limit
 at a zero eigenvalue. Prove the trace weights for the Pauli generator,
 the moment derivative, the combination across all wire counts and the
