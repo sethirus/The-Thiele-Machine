@@ -271,17 +271,43 @@ on the dial. Here is how the replay checks each one.
    near the starting time because the sum is the trace of a continuous
    matrix function. Negating the entries gives the other direction.
 
-## What still has to be checked
+## Putting the wires on the clock
 
-Row 91o stays open. Build the particular matrix path by multiplying the
-independent wire factors. Check continuity, strict positivity and the
-equation of motion. One can keep the path constant before time zero,
-since the derivative is only used in the interior. Verify the initial
-and final readings at the specified retention, including the
-passage to singular inputs and extra noise after the equality case. Match the
-primary sources and their hypotheses as a separate evidence check.
+Take one wire and let P average the four Pauli conjugations there.
+A second wash changes nothing. So D = I − P also satisfies D² = D.
+[WashSite](WashSite.lean) writes the partially washed matrix as
+X + (q − 1)DX. Washing twice multiplies the retentions. On separate
+wires the washes commute, since the earlier wash acts on each of the
+four blocks of the new wire in exactly the same way. [BlockSite](BlockSite.lean)
+and [WashProduct](WashProduct.lean) prove this and carry positivity and
+self-adjointness up to the [full product](WireNoise.lean).
+
+Set q = exp(−t). Differentiating one factor gives −qD, which is also
+−D times that factor. Move each D past the other factors. The product
+rule now gives precisely the sum in the [wire equation](WashClock.lean).
+Before time zero we hold the matrix still. The path is continuous at
+zero and the derivative is needed only inside the interval.
+[WireBounds](WireBounds.lean) stops at −log q. The forward powers run
+from 1 + q² to 2. The reverse powers run from u to 1 − (1 − u)/q²,
+including a crossing of zero.
+
+For two tests with 0 < p,r < 1 and 0 < q² ≤ (1 − p)(1 − r), choose
+u = 1 − q²/(1 − r). Then p ≤ u < 1 and the reverse endpoint is
+−r/(1 − r). Raising p to u can only increase the starting mean by
+[Jensen’s inequality](PowerOrder.lean). This gives the slack case
+directly. [TestPair](TestPair.lean) pairs the resulting bound with the
+other test using [squared overlaps](TestAxes.lean) of their two bases.
+Each row and column sums to one even when the tests do not commute.
+
+Add a small positive multiple of the identity to both tests and let it
+shrink to zero. [ClosedWash](ClosedWash.lean) takes this limit **after**
+pairing, when [the remaining powers](WireGauge.lean) are positive.
+[SignedWash](SignedWash.lean) also extends the forward comparison to a
+Hermitian difference. Washing its positive and negative parts gives
+two positive matrices. The trace of their product is nonnegative, so
+subtracting them has no larger squared size than adding them.
 
 [The numerical checks](../../tests/test_reservoir_noise.py) exercise
 noncommuting blocks, singular corners, an entangled input, the Hessian,
-the moving basis, both exponent directions and the pair of tests. These
-can find mistakes in a reduction. Passing them cannot complete row 91o.
+the moving basis, both exponent directions and the pair of tests.
+The proof for every positive wire count is the Lean replay above.

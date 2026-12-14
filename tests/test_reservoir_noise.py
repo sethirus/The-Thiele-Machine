@@ -117,6 +117,31 @@ def test_both_directions_and_unequal_exponents(q):
             assert np.trace(g@z).real/n >= math.exp(log_mean(x, p)+log_mean(g, second))-1e-9
 
 
+def test_noise_product_and_singular_endpoints():
+    # Compare the printed product to independent replacements by a fair coin.
+    for n in (2, 4, 8):
+        a, b = sample(n, 812), sample(n, 813)
+        x = a[:, :1] @ a[:, :1].conj().T
+        y = b[:, :1] @ b[:, :1].conj().T
+        q, r = .6, .3
+        actual = noise(x, q)
+        expected = x.reshape((2,)*(2*round(math.log2(n))))
+        for i in range(expected.ndim//2):
+            t = np.moveaxis(expected, (i, i+expected.ndim//2), (0, 1))
+            clean = np.zeros_like(t)
+            clean[0, 0] = clean[1, 1] = (t[0, 0]+t[1, 1])/2
+            expected = np.moveaxis(q*t+(1-q)*clean, (0, 1), (i, i+expected.ndim//2))
+        np.testing.assert_allclose(actual, expected.reshape(n, n), atol=1e-12)
+        np.testing.assert_allclose(noise(actual, r), noise(x, q*r), atol=1e-12)
+        assert np.vdot(actual, y) == pytest.approx(np.vdot(x, noise(y, q)), abs=1e-11)
+        # For rank-one inputs the only nonzero eigenvalue is the trace.
+        for p in (.2, 1-q*q/(1-r)):
+            floor = x.trace().real*y.trace().real/n**(1/p+1/r)
+            assert np.vdot(actual, y).real/n >= floor-1e-11
+        np.testing.assert_allclose(noise(x, 0), x.trace()*np.eye(n)/n, atol=1e-12)
+        np.testing.assert_allclose(noise(x, 1), x, atol=1e-12)
+
+
 def test_moment_derivative_and_weights_in_the_moving_basis():
     for v in (-1.3, 0.3, 1.7):
         for n in (2, 4, 8):
@@ -217,6 +242,10 @@ def test_two_concavity_steps_with_zero_singular_values():
 
 def test_the_two_memory_claims_require_the_matrix_step():
     from scripts import check_closure as gate
+    from research.frame import check_noise
+    review = gate.REVIEWS["L-91o"]
+    assert review.requires == ("L-91n",)
+    assert {f"research/frame/{m}.lean" for m in check_noise.REPORTS} <= review.files.keys()
     assert gate.inventory(gate.ROOT)["L-91o"].track == "Proof"
     assert "L-91n" in gate.RESEARCH_DEPENDENCIES["L-91o"]
     for key in ("RESERVOIR-LIMIT", "RESERVOIR-READ"):
@@ -235,7 +264,15 @@ def test_noise_reports_fail_closed():
              "TraceTotal", "BlockEntropy", "BlockEnergy", "BlockStep", "WireScalar",
              "WireBase", "TwoCopies", "PauliBuilt", "AllWires", "TraceWeights",
              "WireWeights", "DialWeights", "TraceSecant", "TracePath", "PowerShift",
-             "DialPath", "SortedTrace", "WirePath"]
+             "DialPath", "SortedTrace", "WirePath", "WashSite", "BlockSite", "WashProduct",
+             "WireNoise", "WashClock", "WireBounds", "TestAxes", "PowerOrder", "TestPair",
+             "WashLimits", "WireGauge", "ClosedWash", "SignedWash"]
+    assert modules.index("TwoDials") < modules.index("WireBounds")
+    assert "actual" in check_noise.REPORTS["WireNoise"]
+    assert "equation" in check_noise.REPORTS["WashClock"]
+    assert {"geometric", "reverse", "forward"} <= set(check_noise.REPORTS["WireBounds"])
+    assert "pairBound" in check_noise.REPORTS["ClosedWash"]
+    assert "forward" in check_noise.REPORTS["SignedWash"]
     assert modules.index("ForwardDial") < modules.index("DialWeights")
     assert "channel" in check_noise.REPORTS["DialWeights"]
     assert "trace" in check_noise.REPORTS["TracePath"]
@@ -254,7 +291,9 @@ def test_noise_reports_fail_closed():
         reports = ["'" + (name if "." in name else f"{module}.{name}") +
                    "' depends on axioms: [propext, Classical.choice, Quot.sound]" for name in names]
         check_noise.verify(module, "\n".join(reports))
-        for bad in (reports[:-1], reports[::-1], reports+["extra"],
+        # Reversing a single line is the identity. Substitute a wrong name in that case.
+        wrong_order = reports[::-1] if len(reports) > 1 else [reports[0].replace(module, "Other")]
+        for bad in (reports[:-1], wrong_order, reports+["extra"],
                     reports[:-1]+[reports[-1].replace("propext", "sorryAx")]):
             with pytest.raises(ValueError):
                 check_noise.verify(module, "\n".join(bad))

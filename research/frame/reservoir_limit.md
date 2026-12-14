@@ -11,10 +11,10 @@ out. The [same inequality](TwoBudgets.lean) used for the alarm and the
 sealed pair turns the two accounts into a bound on the number of ticks.
 
 This is a working argument for RESERVOIR-LIMIT. The [noise proof](../../monograph/noisy_dial.tex) now derives both
-matrix inequalities in both editions. [The formal replay](noisy_dial.md)
-covers parts of that derivation. The delivery and scalar deductions have
-separate checks. The full reservoir argument still needs both editions,
-a complete replay and an independent literature check.
+matrix inequalities in both editions. [The channel replay](noisy_dial.md)
+checks both. [The finite run](SignalChain.lean) now combines them with
+deliveries. Joining this to the infinite past, the asymptotic argument,
+both printed editions and the independent literature check remains open.
 
 [How much can cancellation hide?](signed_reserve.md) uses entropy
 of the two surviving signs to reduce the limiting coefficient here
@@ -306,7 +306,29 @@ application of the shared theorem, exponent algebra, continuity and
 last arithmetic contradiction. It takes (3) and (4) as inputs. [PortHistory.lean](PortHistory.lean) checks the fixed-box
 limit, the passage to two histories and the resulting bound in (1)
 with b in place of h₀. Its delivery calculation uses the actual
-replacement and unitary. Its noise estimate is a premise. Deriving
-(3) and (4) from the full channel remains open. The [two-age construction](two_ages.md)
+replacement and unitary. Its noise estimate is a premise there.
+
+## Finite runs with actual noise
+
+[SignalSize](SignalSize.lean) derives (3) for the signed difference after
+delivery. For (4), split the difference into its positive and negative
+parts. Their masses agree because the trace is zero. [SignalTest](SignalTest.lean)
+chooses the sign test after noise. Of the two ways it can be wrong,
+[SignalLoss](SignalLoss.lean) uses the one with more test space, at least
+half the room. The unequal-power bound on that part pays for a loss of
+signal. [SignalStep](SignalStep.lean) checks both estimates together.
+
+[SignalPort](SignalPort.lean) allows a relabeling of the wires, replacement
+of a chosen block of k wires by an independent state and a unitary.
+The input block may be correlated with the rest. Its charge is k log 2.
+[SignalChain](SignalChain.lean) starts from two positive matrices of
+normalized trace 1/2 each. For positive T, 0 < q < 1, 0 < p < 1 − q² and
+final separation strictly above ε > 0, it bounds T log(charge × T)
+by the rate times the total delivery allowance plus the drop in log
+squared size, with the rate multiplying both terms. The allowances may
+vary by tick. Run **python3 research/frame/check_signal.py** to replay.
+
+The fixed-box proof still needs to invoke these estimates on its own
+two histories. The [two-age construction](two_ages.md)
 and this ceiling still leave a gap. In particular neither tells us
 whether quantum operations outperform all classical ones.

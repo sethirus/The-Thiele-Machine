@@ -1018,6 +1018,12 @@ def replay_crossing(root: Path) -> str:
     return "L-91n"
 
 
+def replay_wire_noise(root: Path) -> str:
+    subprocess.run([sys.executable, "research/frame/check_noise.py"], cwd=root, check=True)
+    room_cases(root, "tests/test_book_ledger.py", "tests/test_reservoir_noise.py")
+    return "L-91o"
+
+
 def replay_mixed_delivery(root: Path) -> str:
     subprocess.run([sys.executable, "research/frame/check_mixed.py"], cwd=root, check=True)
     room_cases(root, "tests/test_book_ledger.py", "tests/test_mixed_delivery.py")
@@ -1034,7 +1040,7 @@ def replay_voting(root: Path) -> str:
 WRITTEN = {
     BOOK: "843d5bdba373ab1288a830e608f2bf90fe6b30b968e7176ee7d0983bb2b15c15",
     SPEC: "8b341f7a0b276071606e87d041f8d9aa204870f89dad20f241db011b5c5967b1",
-    MAP: "af7310d3c523335314b2bb2a180bbe779d00c2b717fe69b6fe1e060f3cac6b35",
+    MAP: "5890cf67f4d7aecfe4e16c52096e859ecd2e816023cde114214fc7d10584a249",
 }
 
 TREE_BRANCHES = {
@@ -2414,6 +2420,87 @@ REVIEWS = {
             "monograph/checks/lean/lake-manifest.json": "aaa8b340faf0af37e64120294bf217d7b83751b213ecf5fd92af4821ede788c6",
         },
         replay_crossing,
+    ),
+    "L-91o": Review(
+        "075c7c74871970f6027012b02296951a7040ee99e5c84d2cf00b0305874fb669",
+        {
+            **WRITTEN,
+            "monograph/noisy_dial.tex": "0b240fac65b1b341388f865310ee83fce5e9d8e992a021e781a2f25a6cec97be",
+            "monograph/crossing.tex": "ede6ce70f9a68056378722ccabfae11fba38c363e7cd016558f3d8b1b9ce108f",
+            "monograph/mixed_delivery.tex": "3a153949d5f440a0194d70820ed93870be227dabe3859cfba493eba9554d7047",
+            "research/frame/check_noise.py": "cc0750af5a359852c30d2b45e9266a10c2f28036b48036e0419a2e6ddba768f6",
+            "research/frame/noisy_dial.md": "0b293bb7176a5bf0dabd355eba80301e5e11bb9023ccc7c19b27e6092da15947",
+            "research/frame/Crossing.lean": "dad6cb849dabf5689f94c9fa839010e32c858eb4143f92422d6402f0c6ca8eab",
+            "research/frame/ForwardDial.lean": "ab685aee213d3cc11ec4e2af7216fd3ce38c18187a0334a0807bcf6767d9ad90",
+            "research/frame/MixedPort.lean": "d441af61e50ef6cbee4ef269e914dc99e63ae2f9fd882c453afd3f79c70b56c8",
+            "research/frame/TwoDials.lean": "6be863892023dc3c66f16aed490c5dbe7c31c2f62dbd316540c7c6753f21b317",
+            "research/frame/WireBend.lean": "ac3fc84f9bcd081bcfb35e192694e48f8bac12f5ff352545a57cb18456fa0703",
+            "research/frame/InverseGain.lean": "cde936c20513f769da8f04fad44bd200230db2a288389f63d0e1c8852eb57af0",
+            "research/frame/ShiftedGain.lean": "fabb805a596705b4b96fd0b42086e348e7d198baabdbba1e9391a77dbafcde69",
+            "research/frame/LogGain.lean": "bfb36c9f955ebd7b5bd85174afdf1747363609104d6ad7199b75ec6fb5f6e1c3",
+            "research/frame/AxesGain.lean": "3bf063fd2effdb2cb669f1056f5ea326d507dc1f56412089014192474612f3a5",
+            "research/frame/MatrixLogGain.lean": "f0331e7f98fa47c31c24ff8812fe9a06bdbc3f0e07223682a02052e567ea1d8d",
+            "research/frame/HessianGain.lean": "5aa2519754bbb0bd51dd07b6ffee2f243f41638ecac58dc60193f5a1738e0003",
+            "research/frame/TaylorGain.lean": "8a4379c01843fb708376241f9eff61e2ef977fffca89ce96bf6d96355d4015f7",
+            "research/frame/CrossGain.lean": "1a39f1d08e109df0e664e887cbfd0cbbf78bf496a80b35692750b1d449506e3a",
+            "research/frame/CornerGain.lean": "b40df8a915f5ed65f3afb5ffb8a4d2c9ba2342dd8d27fd8b5e272674bbea5659",
+            "research/frame/BridgeGain.lean": "3461377d554f782ed795781f4757d3f1305d8e03912959d538a7f13ad8af020c",
+            "research/frame/TraceGain.lean": "f6e4d8f7c1791c335b2e3ca75db10428bf53f27ded7a8ddb06a62d6107a3009e",
+            "research/frame/SignGain.lean": "a0da3572db66563b57fb74f658f99c2db82408ffc0caaa0034b709aa7bda9fc8",
+            "research/frame/TransportGain.lean": "e85120424882a72471df890c284a0c37a07e01f40848461bfa67fbe7c91d9533",
+            "research/frame/PinchGain.lean": "9697b9e9159ebdf4ea7bbc81ae88f2034023d05d2c06034852a05cefe52ecbbd",
+            "research/frame/PinchOrder.lean": "2262791accefa9e26a8934966f3e2be0fb3cef0e3999818e4ac7d0a330818a73",
+            "research/frame/SliceGain.lean": "65897971ed4192ec4666fba9244b0c0a3c42ca564226a582794183841c895a68",
+            "research/frame/ScaleGain.lean": "ed5d14c15744516c2e7fa39150c2239077dd19e9a4e1eed0f337ad0df08fc259",
+            "research/frame/BlockGain.lean": "8ecafdbca32b24d432f10fcbb5eedcc335a8fbda5f6b7efc07adf5563582cd19",
+            "research/frame/TileGain.lean": "f38eede0659734bafff393122e7dacedf5e55cd5fcce1470c2abd491725f5365",
+            "research/frame/WeightedGain.lean": "eed1ee8c555b8f49168d37efe21712045c1d58591838aecb0e83c35b42762fab",
+            "research/frame/MeanGain.lean": "55b992e0f159169312c4d39855248d3eef2fd19884f63a7489b9e1b7c7e87649",
+            "research/frame/JoinedGain.lean": "cc9a2209ff55819aa70fc684cc4071f80d5292c7333277b693efa830f38f81a7",
+            "research/frame/CornerAxes.lean": "a30922a0ef428d114b9a17f0c1723405eae071a93617b6375dcc16262c2de8c8",
+            "research/frame/FreeCorner.lean": "1610f76d6ba5834ddad306cea240859717a33ad9b649c94806c9f7580b6c8d64",
+            "research/frame/ContinuousGain.lean": "d65a9f262bb7c1592cd2603de83aa918a45bcbba4ec938a6420b2c2842d90c15",
+            "research/frame/ClosedGain.lean": "f078b0dba43ce39f78e5016cc520741971db06cff41102c43e1b42e6ec66d76a",
+            "research/frame/TraceTotal.lean": "2061450c258bfa2d76ea112f18590df39ecd40232b6248051fae75cf53e0c3ff",
+            "research/frame/BlockEntropy.lean": "b11ea40af9d33f8324fb54b296d667370ac0f80ac6d08f7e12b47d56e429e4b4",
+            "research/frame/BlockEnergy.lean": "b2e7c9ab4663d90a8f6e647c517db5c9ad37de9e416cd6a8f8c4b165454e77f7",
+            "research/frame/BlockStep.lean": "42b589a477015c55d557d31e03d48c01c1285fa0539ac8ed99f49137a912a0aa",
+            "research/frame/WireScalar.lean": "95ac8dff386d60888084395d4b7d75468b90558ac9886faad0526b104c93100d",
+            "research/frame/WireBase.lean": "54b2a616f3d2cebeb607a500b598d9691feba8cf4552a088ad46757463872c41",
+            "research/frame/TwoCopies.lean": "0a01400fdea73dc5a7965532f0e66d735bbdf0f66d345d6a392dea9cf403aa9a",
+            "research/frame/PauliBuilt.lean": "73a0bf8bba1c0fafa7b47c404de3a9216ad0f3941e7f069ee33898345eab7c1f",
+            "research/frame/AllWires.lean": "7a2b597e8df67b2591050fd1778e3e1fac614ab658c67dcfa85ab0ba2d53fdee",
+            "research/frame/TraceWeights.lean": "332beef292316fca38877dfb31b486e35e76a3bb00a62776556edae5b1651c58",
+            "research/frame/WireWeights.lean": "c1be2ff3957377f63c03300adeb910b1a8f0c981017be30a0d03687c9649bdb5",
+            "research/frame/DialWeights.lean": "36507213faf7a761a5916fa350e2c3cfbe6b688b1135fabc6c15f5ed2b0eab56",
+            "research/frame/TraceSecant.lean": "b75f508ac69192962984fd3dcc540792fbf5b26993e11253b5c642945d461f0f",
+            "research/frame/TracePath.lean": "9c80c3128fe6a0bea59c413abcb01ff19fa8f5e2a27c73d270d9f74f8c21a27b",
+            "research/frame/PowerShift.lean": "be4d3c8f948faab838b1d3956238d555f84db68ef0e57b2390f638210a5c0caf",
+            "research/frame/DialPath.lean": "365a98a905daed40fc9870d352a9900dfe5c7b467197be8cea1905dc68f8ff02",
+            "research/frame/SortedTrace.lean": "9ab3f0bf64362e7c4b2ff857823c2ce226ae23d842c53a77532764ed149941c5",
+            "research/frame/WirePath.lean": "6c5bcc7804dc2f1ad6957f667e6cc9ebeadb448b054a99b22565f56ba79ac334",
+            "research/frame/WashSite.lean": "c2d327daa1a336f9fc63a063485d0e5dcf568a3a8a833ae3dda9079c13a596f3",
+            "research/frame/BlockSite.lean": "2c3003a17bf2bf52ca100316ad788ec25c196d6a055dc8b7d53a3ee136ed3264",
+            "research/frame/WashProduct.lean": "ddbb396ff2c3611f746f4bc4b34cd7da8aac12b4bdcd8cbd1d38ed44e9337d97",
+            "research/frame/WireNoise.lean": "f5bdcc058ebb614fa254c83bfdb7b546d7fdfadfe50c2bd3878d3a3c51cbfa26",
+            "research/frame/WashClock.lean": "7d9c15ce5cd0cf14b9e4b23f205f7a57cbee5bc016bb3188d1015244e4521a20",
+            "research/frame/WireBounds.lean": "ae4ca7323783b0ce445c775194a002585223aa6b12e382ee1e8fdd6f4e6dd9c2",
+            "research/frame/TestAxes.lean": "5d67865a7f63f71e8dcc7fd7e4ae9b032bb71f102597491e7cd002fd45b22b10",
+            "research/frame/PowerOrder.lean": "36f8f9f8d9b72ec74be5716014d24752ef46e43b2a935210abd2dc56106132ee",
+            "research/frame/TestPair.lean": "4c6b2a7905dd8e0a8d4eb326374828743f9e575343d0c50fb5e9f503470d0613",
+            "research/frame/WashLimits.lean": "1b0b433c1f5c3ffda062fc1e47bf408c2f20849e52399f8d1edeb4067911e8f7",
+            "research/frame/WireGauge.lean": "5496dda3b7bd296b232c66445aa37fbfd18173bf6166874e1c5fa7b5e8bfbd85",
+            "research/frame/ClosedWash.lean": "06a11931381e9bc30b671e8409ce8301fccb5448bd6c09b10beca13102bbc30a",
+            "research/frame/SignedWash.lean": "15d43c94dfe07064175e477d49c838cad418cf06930198ebd4865e6c601dc4d4",
+            "tests/test_reservoir_noise.py": "2f41ada0ad98c91b7a75666db98b430bae1c419cb02cbf7a30308cebf392762b",
+            "tests/test_book_ledger.py": "491d1d6dc8f10901976ea32e8388111cd4caf35bc604fe46048d2e194b8bf79c",
+            "tests/conftest.py": "f6ee292b3b13e5e3edc328a163430e0fc7d6e06bde711b256fb247ae80a55522",
+            "monograph/checks/lean/lean-toolchain": "26df5f74b79af0cd9e298b6583993699a54938d047ba1919428da80d3ae80c6e",
+            "monograph/checks/lean/lakefile.toml": "a4bf8da17d2a68aded91c526f864899f95afe8174a6fb213aa6548ec60142d41",
+            "monograph/checks/lean/lake-manifest.json": "aaa8b340faf0af37e64120294bf217d7b83751b213ecf5fd92af4821ede788c6",
+        },
+        replay_wire_noise,
+        requires=("L-91n",),
     ),
     "L-91m": Review(
         "d1c7a53260b0a6ffd69fafb8be41fe7fc9e4bad490690fea24078f702c0a84b7",

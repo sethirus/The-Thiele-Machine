@@ -310,3 +310,47 @@ def test_uniform_cutoff_chosen_before_the_box(q):
             if t and t*(log_a+math.log(t)) > C*(k*t*ln2+b*k+d):
                 continue
             assert math.log(t+1) <= C*ln2*k+h <= c*ln2*k
+
+
+def test_signal_replay_keeps_both_proof_chains_and_rejects_partial_output():
+    from research.frame import check_signal as replay
+
+    modules = [*replay.check_noise.REPORTS, *replay.BASE, *replay.SIGNAL]
+    assert len(set(modules)) == len(modules)
+    assert modules.index("SignedWash") < modules.index("SignalSize")
+    assert modules.index("PortPower") < modules.index("SignalPort")
+    assert modules.index("SignalStep") < modules.index("SignalRun")
+    assert "ceiling" in replay.SIGNAL["SignalChain"]
+    for module, names in replay.SIGNAL.items():
+        lines = [replay.check_reservoir.report(module, name) for name in names]
+        replay.verify(module, "\n".join(lines))
+        for bad in (lines[:-1], lines[::-1], lines+["warning"],
+                    [lines[0].replace("propext", "sorryAx"), *lines[1:]]):
+            with pytest.raises(ValueError):
+                replay.verify(module, "\n".join(bad))
+
+
+@pytest.mark.parametrize("sgn", [1, -1])
+def test_signal_loss_selects_either_sign_on_a_rank_deficient_input(sgn):
+    # A single exceptional value among eight gives one sign more than
+    # half the space. Reversing the signal makes the other sign pay.
+    q = .55
+    p = .3
+    r = 1-q*q/(1-p)
+    x = sgn*np.diag([4., -2., -2., 0., 0., 0., 0., 0.])
+    y = noise(x, q)
+    mass = np.mean(abs(np.diag(x)))
+    out = np.mean(abs(np.linalg.eigvalsh(y)))
+    plus = np.diag(np.diag(y) >= 0).astype(float)
+    minus = np.eye(8)-plus
+    assert (np.trace(plus) > 4) == (sgn < 0)
+    terms = []
+    for effect, sign in [(minus, x), (plus, -x)]:
+        g = np.diag(np.maximum(np.diag(sign), 0)) * (2/mass)
+        assert np.trace(g)/8 == pytest.approx(1)
+        err = np.trace(effect @ noise(g, q)).real/8
+        terms.append(err)
+        if np.trace(effect) >= 4:
+            power = np.trace(g @ g).real/8
+            assert err >= .5**(1/p)*power**(-(1-r)/r)-1e-12
+    assert sum(terms) == pytest.approx(1-out/mass)

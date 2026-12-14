@@ -1,4 +1,4 @@
-"""Replay the checked components of 91o. The full channel result remains open."""
+"""Replay the matrix and channel proofs for row 91o."""
 from pathlib import Path
 import os
 import subprocess
@@ -60,6 +60,19 @@ REPORTS = {
     "DialPath": ("atPower", "rate", "fixed", "moving"),
     "SortedTrace": ("lower", "follow", "order", "continuous"),
     "WirePath": ("snapshot", "point", "fromData", "run", "speed", "wires"),
+    "WashSite": ("linear", "symmetric", "coin", "strict", "twice"),
+    "BlockSite": ("first", "extra", "copies", "inheritSite", "independent"),
+    "WashProduct": ("laws", "strict", "init", "compose", "symmetric"),
+    "WireNoise": ("inheritProduct", "addWire", "actual"),
+    "WashClock": ("combine", "equation", "path"),
+    "WireBounds": ("geometric", "mean", "endpoint", "both", "forward", "reverse"),
+    "TestAxes": ("rows", "cols", "read", "pairBound"),
+    "PowerOrder": ("ordered", "adjust"),
+    "TestPair": ("strict",),
+    "WashLimits": ("positive", "site", "layer", "pairing"),
+    "WireGauge": ("axesOf", "read", "nonnegative", "agrees", "two", "continuous"),
+    "ClosedWash": ("forward", "pairBound"),
+    "SignedWash": ("nonnegative", "difference", "parts", "forward"),
 }
 
 
