@@ -94,16 +94,27 @@ axiom, skipped report or compiler diagnostic fails the check.
    identity matrix. The final Bell test supplies the required gap
    at every selected tick. OrbitReserve.from_readings uses these
    bounds without an assumption on the total cost or total loss.
+10. [Reading the actual box](OrbitReadings.lean). ReadWeights.twice
+    proves the fair replacement channel gives exactly W/2. For
+    any finite measurement, the two matrix inequalities of Margin.both
+    give the pointwise bound. ReadWeights.read proves the entropy
+    charge by applying the same replacement and measurement to the
+    state and its wash. It checks the support before taking logarithms.
+    If a group sees only one sign, taking the negative part after
+    reading it counts the whole negative contribution. ReadDrawers.mass
+    proves this without requiring rank one. ReadDrawers.build constructs
+    OrbitReserve.rows from a measurement and the single-tick identities
+    below. It does not take the entropy bound as an input.
 
 ## What still has to be joined
 
-The precise single-tick obligation is OrbitReserve.rows. Construct the
-groups from the joint eigenspaces of the actual partially transposed
-table. Show that their signed weights satisfy the pointwise bound and
-the wash condition. Verify the negative mass before noise, the negative
-mass after the indicated permutation average, total reference mass one
-and the entropy bound for the group reading. This would discharge
-the remaining input to OrbitReserve.from_readings. Also check the
-common basis for the attaining code with its retained notes and the
-map from the real two-wire coordinates to the complex channel conventions.
-Until those connections are checked, PHASE-ORBITS remains open.
+Construct the measurement and its families from the joint eigenspaces.
+In ReadDrawers.build both the before and the after table have to give
+each group at most one sign. The ordinary slip distribution must give
+the indicated noisy average of the signed weights. The uniform slips
+must reproduce the fully washed signed reading at the chosen group
+in each family and the washed reference reading at every group.
+Prove these facts for the actual sign operators of the channel.
+Also check the common basis for the attaining code with its retained
+notes and the map from the real two-wire coordinates to the complex
+channel conventions. Until then PHASE-ORBITS remains open.

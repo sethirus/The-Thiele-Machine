@@ -233,6 +233,8 @@ Read the first column as a permanent identifier. Links point to the strongest cu
 
 - PHASE-ORBITS. [Sorting the weights](research/frame/OrbitWeights.lean) constructs the two lotteries and proves that dropping a zero-weight family changes neither cost nor lost mass. [Accounting for skipped ticks](research/frame/OrbitReserve.lean) derives both total allowances from the sealed run for any subset of its ticks. The Bell test supplies the gap. The proof now requires a [specific one-tick calculation](research/frame/orbit_replay.md#what-still-has-to-be-joined) on the joint eigenspaces. The attaining code and two-wire example also need their coordinate checks. Keep this row open.
 
+- PHASE-ORBITS. [Reading the actual box](research/frame/OrbitReadings.lean) derives the pointwise bound and entropy charge for every finite measurement after replacing the safe qubit by a fair one. A group containing positive and negative directions could hide mass. The proof requires that each group sees at most one sign before noise and at most one after. It states the three averaging identities still needed from the sign action. Construct the measurement and prove these conditions on the joint eigenspaces. This is a conditional result.
+
 ### Evidence already available
 
 The following describes the earlier edition's proof scopes. The new completion register above controls sign-off.

@@ -4,7 +4,10 @@ from pathlib import Path
 import subprocess
 from tempfile import TemporaryDirectory
 
-from check_two_budgets import ESTIMATE, THEOREMS
+if __package__:
+    from .check_two_budgets import ESTIMATE, THEOREMS
+else:
+    from check_two_budgets import ESTIMATE, THEOREMS
 
 HERE = Path(__file__).resolve().parent
 LEAN = HERE.parents[1] / "monograph/checks/lean"
@@ -52,6 +55,12 @@ CHECKS = {
         "PositiveDay": "wash covers sum before budget cost missing build",
     },
     "OrbitReserve": {"OrbitReserve": "nonneg gaps room missing selected from_readings"},
+    **{name: {name: " ".join(THEOREMS[name])}
+       for name in ("Labels", "Parallel", "Cut", "Margin", "Fresh")},
+    "OrbitReadings": {
+        "ReadWeights": "twice pointwise read",
+        "ReadDrawers": "mass build",
+    },
 }
 
 
