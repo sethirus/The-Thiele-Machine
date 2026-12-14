@@ -24026,6 +24026,32 @@ its score is at least 0.999998. A correct zero does as well in the other directi
               with chance (1 + s)/2. The gap in yes chances is exactly g. There it is, more than
               a percentage point. We needed fifteen more places to keep yesterday’s votes. We
               didn’t need one more delivery.
+
+              Did I shortchange the other reader? I handed you a count of ones. I promised
+              the other reader a quantum measurement of the whole box. Why should a sum over
+              ordinary words settle what that reader can do?
+                 Take the table for the state of the box. Down the diagonal are the chances of
+              reading the different words. An entry off the diagonal has two different labels, say
+              001 and 011. Follow that one entry. Our gate rearranges the words. It changes both
+              labels by the same permutation, so they still differ somewhere. Taking away a wire
+              adds together entries with matching digits on that wire. If the labels disagree there,
+              the entry drops out. If they agree, the difference is still on a wire we kept. Putting
+              the same new letter on both labels leaves it there.
+                 Now let in the noise. At a digit where the labels agree the entry splits in the
+              proportions (1 + q)/2 and (1 − q)/2. They add to one. Where the labels differ,
+              replacing that digit kills the entry, so only the fraction q survives. Every off-diagonal
+              entry has at least one such digit. Even adding absolute values before any cancellation,
+              the total off the diagonal after a tick is at most q times what it was. How big could it
+              start? Write the positive table as B∗ B using its square root. Each column of B has
+              squared length equal to the corresponding probability, at most one. Each entry in
+              the table is the inner product of two such columns, so its absolute value is at most
+              one by Cauchy–Schwarz. There are only finitely many entries. Their total off the
+              diagonal tends to zero, and none gets onto the diagonal.
+                 So in the echo state we can hand the reader an ordinary lottery over whole words.
+              For each word w, ask how often the reader’s apparatus says yes on that word alone.
+              Call the chance aw . On the lottery the chance is exactly ∑w pw aw , by linearity. And
+              any list of numbers from zero to one will do. Read the word, then toss a coin with
+              that chance of yes. The reader got every wire I promised.
 APPENDIX I
 
 

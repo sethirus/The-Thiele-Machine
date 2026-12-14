@@ -1,4 +1,4 @@
-"""Check finite-age voting on basis words and the scalar upper estimates."""
+"""Check finite-age voting from quantum starts and the scalar upper estimates."""
 import os
 from pathlib import Path
 import subprocess
@@ -36,16 +36,34 @@ PROOFS = {
     "OldWires": ("bounded", "weight", "push", "reduce", "upper"),
     "OldRate": ("normalized", "half", "centre", "middle"),
     "OldWidth": ("decay", "bound", "absorb", "ceiling"),
-    "AgeCompare": ("event", "strict"),
+    "AgeCompare": ("event", "budget", "strict"),
     "AgeNoise": ("one", "diagonal", "unitary", "permute"),
     "AgeChannel": ("total", "common", "replace", "match_step", "run"),
     "AgeEcho": ("span", "expand", "mass", "leftover", "contract"),
     "AgeHistory": ("valid", "recent", "echo", "reservoir"),
+    "AgeOff": ("cross", "weight", "diag_zero", "bound"),
+    "AgeDecay": ("no_diagonal", "decay", "reindex", "discard", "tick_bound"),
+    "AgeState": ("column", "entries"),
+    "AgeStart": ("subtract", "follow", "distance", "reservoir"),
+    "AgeTest": ("limits", "observable", "gap"),
+    "AgeEnd": ("AgeTest.read_limit", "next", "after", "continuations"),
+    "AgeLayout": ("count", "ports", "split", "mask", "ignore", "step"),
+    "AgeStream": ("last", "distribution"),
+    "AgeRing": ("weights", "live", "same", "whole"),
+    "AgeBallot": ("legal", "suffix", "average", "exact_mean", "separate"),
+    "AgeMemory": ("prepared", "from_past", "success", "rate"),
+    "OldBin": ("digits", "mass", "counts", "total", "error"),
+    "OldMajor": ("right", "wrong", "nearer", "decision", "misses"),
+    "OldMix": ("forced", "keep", "output", "next"),
+    "OldLast": ("reduce", "range", "final", "shrink"),
+    "OldEnd": ("transfer", "between", "ceiling"),
+    "AgeMatch": ("separation",),
+    "OldFixed": ("exact_tail", "all_tests"),
 }
 
 
 def report(module, name):
-    full = f"'{module}.{name}'"
+    full = f"'{name}'" if "." in name else f"'{module}.{name}'"
     axioms = "[propext, Classical.choice, Quot.sound]"
     if ((module == "AgeTable" and name in {"sums", "first_gap"})
             or (module == "AgeCoins" and name in {"coefficients", "ends"})
@@ -77,7 +95,7 @@ def main():
             if result.returncode or result.stdout.splitlines() != [report(module, n) for n in names]:
                 raise RuntimeError(f"Unexpected proof report for {module}:\n" + result.stdout)
             print(f"{module} checked {', '.join(names)}.", flush=True)
-    print("Checked discrete votes, diagonal evolution and scalar deductions. Full quantum bounds and priority remain open.")
+    print("Checked the achievable voting rate from quantum inputs and the scalar estimates. Full comparisons and priority remain open.")
 
 
 if __name__ == "__main__":

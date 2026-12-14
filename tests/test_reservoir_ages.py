@@ -228,3 +228,57 @@ def test_full_channel_with_outgoing_wires():
         distance = sum(abs(x-y) for x, y in zip(a, b, strict=True))
         a, b = step(a, cmd), step(b, cmd)
         assert sum(abs(x-y) for x, y in zip(a, b, strict=True)) <= (1-(1-q)**5)*distance
+
+
+def test_quantum_start_matches_diagonal_companion():
+    """A phase, two entangled ballots and the boundary of the permutation proof."""
+    import numpy as np
+
+    # In order: two commands, incoming blank, young, old.
+    def wire(x):
+        c, z, y, a = x >> 3, x >> 2 & 1, x >> 1 & 1, x & 1
+        b = (walk.vote(1, y, a), y, 0, 1)[c]
+        return 8*c + 4*a + 2*(z ^ b) + y
+
+    permutation = np.argsort([wire(x) for x in range(32)])
+    q = 0.9
+
+    def move(rho, cmd):
+        kept = np.trace(rho.reshape(8, 4, 8, 4), axis1=0, axis2=2)
+        start = np.kron(np.diag(np.eye(8)[cmd*2]), kept)
+        rho = start[np.ix_(permutation, permutation)]
+        # Pauli mixture, independent of the partial-trace route above.
+        for i in range(5):
+            bit = 1 << i
+            flip = np.arange(32) ^ bit
+            signs = np.where(np.arange(32) & bit, -1, 1)
+            zz = np.outer(signs, signs)
+            xx = rho[np.ix_(flip, flip)]
+            rho = q*rho + (1-q)*(rho + xx + rho*zz + xx*zz)/4
+        return rho
+
+    def off(rho):
+        return np.abs(rho - np.diag(np.diag(rho))).sum()
+
+    rng = np.random.default_rng(1729)
+    phase = np.zeros(32, complex)
+    phase[[0, 3]] = [1, 1j]
+    for ket in (phase, rng.normal(size=32) + 1j*rng.normal(size=32)):
+        rho = np.outer(ket, ket.conjugate()) / np.vdot(ket, ket)
+        diag = np.diag(np.diag(rho))
+        assert off(rho) > 0.99
+        for cmd in (0, 1, 2, 3, 0):
+            before = off(rho)
+            rho, diag = move(rho, cmd), move(diag, cmd)
+            assert off(rho) <= q*before + 1e-13
+            np.testing.assert_allclose(np.diag(rho), np.diag(diag), atol=1e-14, rtol=0)
+            assert abs(np.trace(rho)-1) < 1e-13
+            v = rng.normal(size=32) + 1j*rng.normal(size=32)
+            effect = np.outer(v, v.conjugate()) / np.vdot(v, v)
+            assert abs(np.trace(effect @ diag) - np.dot(np.diag(effect), np.diag(diag))) < 1e-13
+
+    # A different admissible unitary converts phase into a readable bit.
+    h = np.array([[1, 1], [1, -1]]) / np.sqrt(2)
+    plus, minus = [np.outer(v, v) for v in h]
+    assert np.array_equal(np.diag(plus), np.diag(minus))
+    assert abs((h @ (plus-minus) @ h)[0, 0] - 1) < 1e-13

@@ -324,6 +324,8 @@ Read the first column as a permanent identifier. Links point to the strongest cu
 
 - TWO-AGES. [From matrices to words](research/frame/two_ages.md#does-the-matrix-give-the-same-answers) checks the depolarizing map, partial trace, installation and unitary permutation on a general input port. The matrix and word laws agree for every finite list starting diagonal. The [infinite history](research/frame/AgeHistory.lean) has a unique limit for diagonal starts. Outstanding steps include specializing the layouts, handling general initial density matrices and final tests, and deriving the arbitrary odd one-row law. Both ledger drafts stay open.
 
+- TWO-AGES. [From the wires to the comparison](research/frame/two_ages.md#from-the-wires-to-the-comparison) now includes arbitrary quantum starts, the full output test, the permutation and the noisy wire histories. [AgeMemory.rate](research/frame/AgeMemory.lean) realizes rates below the sum. [AgeMatch.separation](research/frame/AgeMatch.lean) compares the two-row device against every fitting odd one-row member of the reference family at the same fresh budget and suffix length. [OldFixed.all_tests](research/frame/OldFixed.lean) bounds the older machine at thirteen million steps. Next connect the different finite warm-up and scored final vote to the 47-wire circuit. Independent review, prior comparison and the synthesis requirement still apply.
+
 ### Evidence already available
 
 The following describes the earlier edition's proof scopes. The new completion register above controls sign-off.

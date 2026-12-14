@@ -383,12 +383,74 @@ gives answers differing by at most twice the Nth power of this factor.
 Every coordinate converges, the answers add to one, and the starting
 distribution may even change with N.
 
-These results cover diagonal starts. Still to connect in Lean are the
-specific gate and port layouts to the noisy tapes and word recurrences,
-the full quantum echo from arbitrary initial density matrices and the
-last quantum measurement. For arbitrary odd lengths the one-row noisy
-word still has to give the binomial mixture used in the rate argument.
-The word reduction in OldWires is specific to fifteen bits.
+What if we start with a quantum superposition? Take one entry with two
+different labels. [AgeOff](AgeOff.lean) and [AgeDecay](AgeDecay.lean)
+follow it through a tick. The permutation keeps the labels distinct.
+Discarding a wire either kills the entry or leaves the labels different
+on a remaining wire. Each differing digit contributes a factor q under
+noise. The sum of the absolute values off the diagonal shrinks by at
+least this much even if we take no credit for cancellation. The gate
+matters here. A Hadamard gate could turn a relative sign into a different
+probability on the diagonal. Our permutation cannot.
+
+[AgeState](AgeState.lean) bounds each starting entry by one using the
+columns of a square root. So after N ticks even the sum is bounded by
+the number of entries times q to the N. [AgeStart](AgeStart.lean)
+takes the limit for arbitrary density matrices, including a different
+one at each horizon. [AgeTest](AgeTest.lean) gives both directions
+between a quantum yes/no measurement on a diagonal state and a biased
+coin for each word. [AgeEnd](AgeEnd.lean) keeps the same limiting
+distribution for every finite continuation and final measurement.
+
+### From the wires to the comparison
+
+* [AgeLayout](AgeLayout.lean) counts the command, blank, padding and
+  stored wires and implements the permutation. If a question looks
+  only at the board, summing over outgoing wires gives one. For a
+  question about the whole box we keep those wires.
+* [AgeStream](AgeStream.lean) and [AgeRing](AgeRing.lean) give each
+  flip two addresses. At tick t in row j, the ballot was born at
+  t−j. For a fixed row, subtracting j modulo the length of the run is
+  a permutation. Wrapped addresses occur before a relevant ballot can
+  arrive in that row. [AgeBallot.exact_mean](AgeBallot.lean) shows
+  that these initial contents have no effect after the stores. This
+  is why we can use independent flips without pretending successive
+  votes on one piece of paper are independent.
+* [AgeMemory.rate](AgeMemory.lean) supplies a fixed row count and
+  a threshold budget for each rate strictly below the sum. Above
+  that budget the machine has exactly k fresh wires, including at most
+  one padding wire. The code numbers rows from zero, so d+1 is the
+  number of rows and k+(d+1)r the total size. Each history first fills
+  all the rows with stores of the chosen bit and then has the same L
+  blank commands. The read separates the messages for any two earlier
+  histories. This is the growing-budget construction. The finite
+  example uses a different warm-up.
+* In Supplement V, equation (S15), move the two command wires to
+  the front of each word. The resulting permutation is the one-row
+  case of the same gate. [OldBin](OldBin.lean) counts subsets of
+  flipped digits. [OldMajor.misses](OldMajor.lean) compares the two
+  actual likelihoods on every word and gets the binomial tail for
+  either message and every odd length. [OldMix](OldMix.lean)
+  checks both keep codes and both stores.
+* [OldLast](OldLast.lean) starts with the last test of all the wires,
+  including the departing votes. Once that step is pulled back, all
+  it needs from the previous box is its one remaining row. Each keep
+  before that contracts the difference of the two conditional means
+  by 1−2p. A store makes it zero. [OldEnd.ceiling](OldEnd.lean)
+  averages the first common write over two arbitrary pasts. The bound
+  has exactly L−2 factors. [OldFixed.all_tests](OldFixed.lean)
+  specializes it to thirteen million steps and the threshold 9/1000.
+* [AgeMatch.separation](AgeMatch.lean) puts the two machines side by
+  side at one L for every sufficiently large k. Any fitting odd
+  one-row device of this family falls within tolerance for every
+  final test. One test on the two-row machine exceeds tolerance. The
+  conclusion allows more internal storage on the second machine.
+  It does not bound arbitrary one-row algorithms.
+
+The outstanding finite check is to connect the two-row warm-up,
+the count transition and the signed score on page 605 to one final
+measurement on the physical wires. The score calculation by itself
+does not establish that connection.
 
 ## What remains for the synthesis
 
