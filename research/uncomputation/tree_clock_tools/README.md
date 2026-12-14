@@ -874,3 +874,33 @@ The lower proofs do not rely on trusting Python's word comparisons.
 The eleven-place visit component only tests a lower bound of 339.
 The twelve-place visit component is zero. Neither is an exact visit
 claim.
+
+### Getting a schedule back from a table entry
+
+[Plan.v](checked/Plan.v) adds a second specification of the answer.
+It mentions no heights measured above floors, comparisons, sorting or
+discarding rows. A leaf goes from zero to one. At each fork interleave
+the two child schedules in any order, add one, then count back one at a
+time to the held count. A child waiting for its own lift keeps its
+current whole load. The scan stops before adding the final parent.
+At that point both child roots must stay and one more penny must fit.
+The clean test also reserves a place throughout the scan.
+
+* Starting with any such schedule, choose rows for the child schedules
+  by induction with the same counts and only compulsory reports.
+  Each report for one side and each joint demand appears on the actual
+  interleaving by Hills.due. Adding the parent and counting down
+  preserve the comparison by Finish.finish_high. The leaf is immediate.
+  This proves covers_plan.
+* In reverse, take a row. Build its child schedules within their reports.
+  The one order from Hills.one_walk meets every floor simultaneously.
+  Prune.at_parent therefore gives a schedule for the parent within its
+  reports, with exactly its declared counts. Again the leaf is immediate.
+  This proves row_plan.
+* Apply both arguments at the final pair. Every load appears as a high
+  at floor zero and every such high is bounded by a load that occurs.
+  Thus the peak test is equivalent to a bound on every frame, with
+  the stated reservation. Plan.room_test and Plan.run_test prove the
+  equivalence for the full and executable tables. Run check_corners.py
+  above to replay these results. The assignment of moves to numbered
+  sites requires a separate proof.

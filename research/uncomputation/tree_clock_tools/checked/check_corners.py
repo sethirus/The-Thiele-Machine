@@ -10,7 +10,7 @@ HERE = Path(__file__).resolve().parent
 def main():
     counts = {
         "Weave": 2, "Hills": 1, "Match": 4, "Finish": 5, "Prune": 4,
-        "Corners": 4, "Packed": 2, "Totals": 7,
+        "Corners": 4, "Packed": 2, "Plan": 4, "Totals": 7,
     }
     with TemporaryDirectory(prefix="tree-corners-") as tmp:
         for name, expected in counts.items():
@@ -21,9 +21,9 @@ def main():
                          check=True, text=True, stdout=PIPE)
             if result.stdout.splitlines() != ["Closed under the global context"] * expected:
                 raise RuntimeError(f"Unexpected assumptions in {src.name}\n{result.stdout}")
-        run(["coqchk", "-silent", "-bytecode-compiler", "yes", "Totals"],
+        run(["coqchk", "-silent", "-bytecode-compiler", "yes", "Plan", "Totals"],
             cwd=tmp, check=True)
-    print("Checked the finite representation and symbolic thresholds through height seven.")
+    print("Checked count schedules at all heights and symbolic thresholds through height seven.")
 
 
 if __name__ == "__main__":

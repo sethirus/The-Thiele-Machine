@@ -129,7 +129,7 @@ def inventory_digest(items: dict[str, Obligation]) -> str:
 
 
 # Review inventory additions explicitly. Never rebaseline to remove an obligation.
-INVENTORY_DIGEST = "dfbb72935cb04a51718f3873c4521caafb0e32e14649b201b55b5ed7b74afbdf"
+INVENTORY_DIGEST = "8e319a067d33cc8bf09b70b3cb485735bec3685abd260677e30d730a13e18f81"
 
 
 @dataclass(frozen=True)
@@ -732,6 +732,13 @@ def replay_tree_prune(root: Path) -> str:
     return "TREE-PRUNE"
 
 
+def replay_tree_plan(root: Path) -> str:
+    command = root / "research/uncomputation/tree_clock_tools/checked/check_corners.py"
+    subprocess.run([sys.executable, str(command)], cwd=root, check=True)
+    room_cases(root, "tests/test_threshold_reports.py")
+    return "TREE-PLAN"
+
+
 def replay_tree_spare(root: Path) -> str:
     command = root / "research/uncomputation/tree_clock_tools/checked/check_spare.py"
     subprocess.run([sys.executable, str(command)], cwd=root, check=True)
@@ -747,9 +754,9 @@ def replay_tree_seven(root: Path) -> str:
 
 
 WRITTEN = {
-    BOOK: "4d9cb4d5a12b0837da112107d56cd7cf218e20b9cc27dc8f6b633fe7eb6783b3",
-    SPEC: "511bb7df853c39c654ce0d5d081d77d3828971b916becb4e9a623c396cd1bfc6",
-    MAP: "56f7861d8c52dd81736a4f15c317897dfc253a92b5b5ecc199cdeddf3d6b3151",
+    BOOK: "d0275052eab190397d504682fd647e7421c18043d42b7396d6cc9a4a6f2f1afe",
+    SPEC: "7cd9f600cc92e02a4ce99ddd217fa5ce8cfd476e4e4713391c463aa10b132cbe",
+    MAP: "14c32aec3591aca57a0b86f1bc90f7e770b854dce4c7f62e68eae5d44113c6f9",
 }
 
 TREE_BRANCHES = {
@@ -1683,6 +1690,27 @@ REVIEWS = {
         replay_tree_prune,
         requires=("TREE-BRANCHES", "TREE-FILL",),
     ),
+    "TREE-PLAN": Review(
+        "5b0fe7a8066baa4161558de6dd8358099bacad2c24dab1465ab33976c754b092",
+        {
+            **WRITTEN,
+            "monograph/tree_plan.tex": "a403f60dd3040c35f34479908b8feae4b96d95adc02eb3f91126e69d6604cba6",
+            "monograph/tree_prune.tex": "0ba1f534079e8df06b62fd556d2750a7427103fa92e8acf946c91b9cedc9a885",
+            "tests/test_threshold_reports.py": "fdbde1fc411058bb3b5ce3d28869fc88a646f46c0dfb907916cf56bdf2df9c97",
+            "research/uncomputation/tree_clock_tools/checked/Weave.v": "680c9ce257dc73ac15088ae4f0205ebf96738fbf6f4f8e1e661611e175a399ff",
+            "research/uncomputation/tree_clock_tools/checked/Hills.v": "bced1b2b11d1f16f38127eb8958f1221f2888472c22a166d71801ae74bb7aaf4",
+            "research/uncomputation/tree_clock_tools/checked/Match.v": "c594fca73e490f0ae5129639b192b8b26db99ec683c148564ae77d0e2d753f05",
+            "research/uncomputation/tree_clock_tools/checked/Finish.v": "0c76c5e99a0041a3d70297250cc8d8e5d9590848d1411e5d9c64bfaa780ba2b9",
+            "research/uncomputation/tree_clock_tools/checked/Prune.v": "1309c532697160919f7d7cbe15ce6b31b8a4efd8860919dad5eadfa119f41ac5",
+            "research/uncomputation/tree_clock_tools/checked/Corners.v": "0ebd91ee07660722c6a2d176e3467b9f244e478759ce1d853c1e9736f171fdef",
+            "research/uncomputation/tree_clock_tools/checked/Packed.v": "bb5e520e827f3c936e0cc2e8aa8fa60eb463ad7e940cf1050e35fa52f513dd31",
+            "research/uncomputation/tree_clock_tools/checked/Plan.v": "59a3461cbecdd80567cbf5e6d008b14157a95371df40db6ae59a011011ee58d3",
+            "research/uncomputation/tree_clock_tools/checked/Totals.v": "7f6ff12f54b3659e91139237fbb4f81a77081ecaf310eb78ebfdc165af4d5061",
+            "research/uncomputation/tree_clock_tools/checked/check_corners.py": "42815453dbb840967ed1dfd6768c3cb824fbdd96487436566ff4d5d5c432bea4",
+        },
+        replay_tree_plan,
+        requires=("TREE-PRUNE",),
+    ),
     "TREE-SPARE": Review(
         "90b9756658ef8fa544dd7b48a35ba08e2d9b192021debb84210f5115236b5100",
         {
@@ -1721,11 +1749,30 @@ REVIEWS = {
 }
 
 
+# These obligations require distinct evidence in addition to the common reserve.
+RESEARCH_DEPENDENCIES = {
+    "SYNTHESIS": {"FRAME"},
+    "ADVANCE": {"SYNTHESIS"},
+    "BREAKTHROUGH": {"SYNTHESIS", "ADVANCE"},
+}
+
+
 def validate(root: Path, items: dict[str, Obligation], reviews: dict[str, Review]) -> None:
     if not items or inventory_digest(items) != INVENTORY_DIGEST:
         raise ValueError("Inventory changed. Inspect the register and ledger diff for lost or narrowed work")
     validated = set()
     for key, review in reviews.items():
+        if key in RESEARCH_DEPENDENCIES:
+            if not RESEARCH_DEPENDENCIES[key].issubset(review.requires):
+                raise ValueError(f"{key}: missing research dependency")
+            separate = set(review.files) - {items[key].source, BOOK, SPEC, MAP}
+            for dependency in review.requires:
+                if dependency in reviews:
+                    separate.difference_update(reviews[dependency].files)
+            if items[key].track == "Proof":
+                separate = {name for name in separate if name.endswith((".v", ".lean"))}
+            if not separate:
+                raise ValueError(f"{key}: need distinct supporting evidence")
         if not validated.issuperset(review.requires):
             raise ValueError(f"{key}: prerequisite missing or out of order")
         if key not in items or review.scope_digest != digest(items[key].scope):

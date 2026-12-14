@@ -7,7 +7,8 @@ Use [the completion register](../PROJECT_INDEX.md#tier-1) for this work. Follow 
 3. Continue after each result. A stuck approach calls for another proof, reduction or counterexample attempt. Record the exact obstruction, evidence and next experiment and work other open items. A timeout, missing data, external conjecture, project deadline or context reset never closes an item. Leave a reproducible handoff on interruption.
 4. Retain every ID and its original burden of proof. Add subclaims when needed. Never weaken a statement to fit a check, silently drop a hypothesis, count an assumed conclusion, rename a result to escape review, disable a gate or substitute samples for a general proof. Distinguish original proofs, citations, definitions, experimental results and beliefs. Report failed predictions.
 5. An item needs a substantive, claim-specific replay and review. Read the evidence before accepting it. Never use a success flag, file existence, a theorem name, a test count or a previous edition's result as sign-off. Use [the verification procedure](../docs/ASSURANCE.md#completion). Ordinary CI reports progress. Reserve final completion for zero open obligations, successful strict verification and review of the exact final revision. Disclose every exception as open.
-6. Preserve Devon's authorship. Keep working records outside the published text. Publication, merging and sharing require their own authorization.
+6. Require both the [cross-model synthesis and the breakthrough](../research/frame/synthesis.md) in addition to all previous work. Prove the shared result, use it in the advance, and check the comparison independently. Keep SYNTHESIS, BREAKTHROUGH and ADVANCE open until their separate requirements hold. No amount of unrelated progress satisfies them.
+7. Preserve Devon's authorship. Keep working records outside the published text. Publication, merging and sharing require their own authorization.
 
 ## Commit checks and CI access
 

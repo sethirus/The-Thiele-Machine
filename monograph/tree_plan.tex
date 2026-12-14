@@ -1,0 +1,112 @@
+\paragraph{A smaller piece of paper.}
+You tell me you had eight pennies down once and kept at least
+two down from then on. Can I go next door and say you had
+at least seven down once and never went below one after that?
+I can. Can I say you had nine? They'll want to know where
+I got the ninth penny.
+
+Get some squared paper. Count the floor across and the high
+up. Start at the bottom left. Go two squares across and eight up.
+Put a dot there. Shade the rectangle between there and the
+origin, edges included. Take a look at the little crossing one
+across and seven up. It's in the shade. One across and nine up
+is in the sunshine. Every crossing in the shade is a report
+we get to make on the strength of that one dot.
+
+\ifdefined\tikzpicture
+\begin{center}
+\begin{tikzpicture}[x=.39cm,y=.39cm,font=\small]
+\fill[black!16] (0,0) rectangle (2,8);
+\draw[step=1,black!45,thin] (0,0) grid (3,10);
+\draw (0,10)--(0,0)--(3,0);
+\foreach \x in {0,1,2,3} \node[below] at (\x,0) {\x};
+\foreach \y in {1,...,10} \node[left] at (0,\y) {\y};
+\fill (2,8) circle (2pt);
+\draw (2,8)--(4,8) node[right]{Two and eight. What you told me.};
+\foreach \y in {7,9} \draw[fill=white] (1,\y) circle (2pt);
+\draw (1,9.14)--(2,10)--(4,10) node[right]{One and nine. I'd be guessing.};
+\draw (1,6.86)--(2,6)--(4,6) node[right]{One and seven. Safe to say.};
+\end{tikzpicture}
+\end{center}
+\fi
+Do that for all the reports on one slip. If a new dot lands
+in the shade, save the ink. If it lands outside, shade its
+rectangle and rub out any old dots in that rectangle. Leave
+the shading. We can do that with a perfectly clear conscience.
+Cover a dot and you cover every crossing down and to its left
+as well. So to see whether one patch of shade fits inside
+another, check just the dots that made the first patch. To
+check a limit on room look at their heights. Every dot shades
+a crossing at its own height on the upright axis.
+
+\paragraph{What happens when we put two sheets together?}
+Start a leaf with one dot, one across and one up. The film
+shows zero and then one. We make a slip for each choice about
+keeping it. When we join two branches, copy both sets of dots.
+Now take a dot $(i,u)$ on one and $(j,v)$ on the other. Add
+one at
+\[
+           (i+j,\ \min(u+j,i+v)).
+\]
+For instance with $(2,8)$ and $(1,5)$ we go three across
+and take the lesser of nine and seven. That's the price
+the two hills together insist on. Try a crossing in the shade
+of either dot instead. Neither coordinate of the answer
+can increase. So trying just the dots covers every report
+the pair can force. And we haven't claimed a crossing too many,
+since the dots themselves are reports.
+
+Suppose we have $t$ down at the instant the new penny goes on
+and $e$ after the lifts. Slide any dot lying to the right of
+$e$ back to $e$, keeping its height. Add the dot $(e,t)$.
+That cuts the old shade off at the final count and adds exactly
+what the placement can report. Every old crossing up to that
+floor survives. Any higher floor is broken by the finish.
+
+We can now do the whole job with dots. We still write the two
+counts on the slip and check whether the top penny stays. At
+a leaf we have the whole list. If we have it a storey down,
+the two drawing rules give precisely the reports for
+each pair and each choice about the parent. That proves it
+all the way up. If we save paper as we go, every comparison
+in the shopping list proof is exact on the dots. So that
+proof applies with the very same limit on room.
+
+\paragraph{Can I have the counts back?}
+Imagine I lend you two films. In each you see a number of
+pennies, starting at zero. You can run one frame of either
+film while the other waits. Write the sum after each frame,
+including the opening zero. When both films end, put down
+the parent and give the pennies due back one by one. The
+two counts on the slips tell you how many. For a leaf just
+show zero and one. This is the sort of film I want back.
+
+Start with any such film, however often you changed sides.
+Some slip in the full pile has the same two counts at the
+end and asks for no more than we saw. That's true at a leaf.
+Take such slips for the two child films. Every report
+they insist on, singly or together, had to appear on the
+joined film by the two hills argument. The placement and
+the lifts have exactly the counts we used on the slip.
+Clipping at the finish therefore preserves the comparison.
+
+Now start with any slip from the full pile. Can we get a
+film within its demands? At a leaf, yes. One storey up,
+take films for its two children and run them in the order
+given by the hills proof. That one order works for every
+floor at once. Each report it makes was already allowed
+by the two slips. Put the parent down and count back to
+the promised finish. The two ending counts are right and
+every report still fits. Repeat to the top.
+
+So for either test the final pair can be run within the
+promised room. Look at floor zero. Every frame reports its
+own height there. Conversely every pair of films that
+works gives a pair of slips that passes. To check a least
+supply, get a yes there and a no one place lower. Anyone
+managing with still fewer could leave the difference in
+his pocket.
+
+There's something I left out of the films. Which spot did
+you put the penny on? That's the question we still owe
+when we go from these counts back to a numbered tree.

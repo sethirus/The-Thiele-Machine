@@ -21,10 +21,10 @@ def test_inventory_covers_every_printed_row():
     }
     assert {key for key in items if key.startswith("L-")} == ledger
     assert {gate.LEVER_STATEMENT, "X:sealed_dephasing:theorem", "X:room_time_erasure:spec:prices"} <= items.keys()
-    assert {"L-T35", "L-91b", "L-117k", "RETURN-44", "RETURN-69", "TREE-WEAVE", "TREE-CARDS", "TREE-PHOTO", "TREE-NINE", "TREE-ROUTES", "TREE-TEN", "TREE-SPARE", "TREE-SEVEN", "TREE-MERGE", "TREE-RANKS", "TREE-BRANCHES", "TREE-FILL", "TREE-ELEVEN", "TREE-PRUNE"} <= items.keys()
+    assert {"L-T35", "L-91b", "L-117k", "RETURN-44", "RETURN-69", "TREE-WEAVE", "TREE-CARDS", "TREE-PHOTO", "TREE-NINE", "TREE-ROUTES", "TREE-TEN", "TREE-SPARE", "TREE-SEVEN", "TREE-MERGE", "TREE-RANKS", "TREE-BRANCHES", "TREE-FILL", "TREE-ELEVEN", "TREE-PRUNE", "TREE-PLAN", "PHASE-ORBITS", "PHASE-GENERAL", "SYNTHESIS", "BREAKTHROUGH", "ADVANCE"} <= items.keys()
 
 
-@pytest.mark.parametrize("key", ["L-T35", "TREE-CLEAN", "TREE-WEAVE", "TREE-CARDS", "TREE-PHOTO", "TREE-NINE", "TREE-ROUTES", "TREE-TEN", "TREE-SPARE", "TREE-SEVEN", "TREE-MERGE", "TREE-RANKS", "TREE-BRANCHES", "TREE-FILL", "TREE-ELEVEN", "TREE-PRUNE", "X:sealed_dephasing:theorem"])
+@pytest.mark.parametrize("key", ["L-T35", "TREE-CLEAN", "TREE-WEAVE", "TREE-CARDS", "TREE-PHOTO", "TREE-NINE", "TREE-ROUTES", "TREE-TEN", "TREE-SPARE", "TREE-SEVEN", "TREE-MERGE", "TREE-RANKS", "TREE-BRANCHES", "TREE-FILL", "TREE-ELEVEN", "TREE-PRUNE", "TREE-PLAN", "PHASE-ORBITS", "PHASE-GENERAL", "SYNTHESIS", "BREAKTHROUGH", "ADVANCE", "X:sealed_dephasing:theorem"])
 def test_deleting_a_requirement_invalidates_inventory(key):
     items = gate.inventory(gate.ROOT)
     del items[key]
@@ -285,3 +285,22 @@ def test_deadline_proof_requires_all_three_plays_and_prices():
         del reviews[key]
         with pytest.raises(ValueError, match="prerequisite"):
             gate.validate(gate.ROOT, items, reviews)
+
+@pytest.mark.parametrize("key,required", [
+    ("SYNTHESIS", {"FRAME"}),
+    ("ADVANCE", {"SYNTHESIS"}),
+    ("BREAKTHROUGH", {"SYNTHESIS", "ADVANCE"}),
+])
+def test_research_outcomes_cannot_reuse_the_reserve_review(key, required):
+    items = gate.inventory(gate.ROOT)
+    assert items[key].track == ("Evidence" if key == "ADVANCE" else "Proof")
+    review = replace(gate.REVIEWS["FRAME"], scope_digest=gate.digest(items[key].scope))
+    for dependency in required:
+        partial = replace(review, requires=tuple(required - {dependency}))
+        with pytest.raises(ValueError, match="missing research dependency"):
+            gate.validate(gate.ROOT, items, {key: partial})
+    reused = replace(review, requires=tuple(required),
+                     files={path: digest for path, digest in review.files.items()
+                            if path in {gate.BOOK, gate.SPEC, gate.MAP}})
+    with pytest.raises(ValueError, match="distinct supporting evidence"):
+        gate.validate(gate.ROOT, items, {key: reused})
