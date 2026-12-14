@@ -163,6 +163,24 @@ works over the algebraic numbers.
 These are the finite claims in the ledger. The separate propositions
 in the specification also cover infinite spaces and other channels.
 
+## How many places does a reset need?
+
+Run `python3 research/frame/check_seats.py` to rebuild rows 92 and 96.
+[The lower bound](../ch21_room.v) compares every two states reached
+before the promised number of presses, even at different times.
+Write M for the number of starts away from zero and L for those
+already resting there. In [Seats](../../../research/frame/Seats.lean)
+the state space has L places plus M rows of T+1. Its size is
+L+M+TM, exactly N+T(N−L) when N=L+M. The last arrow points to the
+first resting start if there is one. Otherwise it stays in the last
+column, which already shows zero when T is positive. The exceptional
+case of no presses, no resting starts and some moving starts gets
+one extra target. With no starts at all the empty example suffices.
+The theorem `bits` translates the state count for positive sizes
+to a base-two logarithm. A finite state set admits an enumeration,
+so the lower bound on list lengths applies. An infinite set already
+has at least that many elements.
+
 ## Which entries fade?
 
 For 91c run `python3 research/frame/check_entries.py` at the root.

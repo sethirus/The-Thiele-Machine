@@ -237,8 +237,9 @@ Section Levers.
     Hypothesis F_promise : forall t u x y, t < T -> u < T -> reach t x -> reach u y -> F x = F y -> x = y.
     Hypothesis G_promise : forall t u x y, t < T -> u < T -> reach t x -> reach u y -> G x = G y -> x = y.
 
-    Theorem idle_lever_moves_a : G a <> a ->
-      exists l, NoDup l /\ length l = 2 * T + 3 /\ forall x, In x l -> reach T x.
+    Theorem idle_places_a : G a <> a ->
+      let l := b :: moved St F T z a (G a) in
+      NoDup l /\ length l = 2 * T + 3 /\ forall x, In x l -> reach T x.
     Proof.
       intro Ne.
       assert (ra' : rd (G a) = 1) by (rewrite G_read, ra; reflexivity).
@@ -248,14 +249,19 @@ Section Levers.
       pose proof (moved_length St F rd 1 one_ne T z a (G a) rz ra ra' T_pos) as LEN.
       pose proof (moved_reach St F rd 1 one_ne reach r_stay r_F T z a (G a) rz ra ra' r_z r_a R1 T_pos) as RE.
       pose proof (moved_rd St F rd 1 one_ne F_read T z a (G a) rz ra ra' T_pos) as RD.
-      exists (b :: moved St F T z a (G a)). split; [|split].
+      cbn zeta. split; [|split].
       - constructor; [|exact ND]. intro E. destruct (RD b E) as [Q|Q]; rewrite rb in Q; discriminate.
       - cbn [length]. rewrite LEN. lia.
       - intros x [E|E]; [subst x; apply (rmono 0); [lia | exact r_b] | exact (RE x E)].
     Qed.
 
-    Theorem idle_lever_moves_b : F b <> b ->
+    Theorem idle_lever_moves_a : G a <> a ->
       exists l, NoDup l /\ length l = 2 * T + 3 /\ forall x, In x l -> reach T x.
+    Proof. intro Ne. exists (b :: moved St F T z a (G a)). exact (idle_places_a Ne). Qed.
+
+    Theorem idle_places_b : F b <> b ->
+      let l := a :: moved St G T z b (F b) in
+      NoDup l /\ length l = 2 * T + 3 /\ forall x, In x l -> reach T x.
     Proof.
       intro Ne.
       assert (rb' : rd (F b) = 2) by (rewrite F_read, rb; reflexivity).
@@ -265,11 +271,15 @@ Section Levers.
       pose proof (moved_length St G rd 2 two_ne T z b (F b) rz rb rb' T_pos) as LEN.
       pose proof (moved_reach St G rd 2 two_ne reach r_stay r_G T z b (F b) rz rb rb' r_z r_b R1 T_pos) as RE.
       pose proof (moved_rd St G rd 2 two_ne G_read T z b (F b) rz rb rb' T_pos) as RD.
-      exists (a :: moved St G T z b (F b)). split; [|split].
+      cbn zeta. split; [|split].
       - constructor; [|exact ND]. intro E. destruct (RD a E) as [Q|Q]; rewrite ra in Q; discriminate.
       - cbn [length]. rewrite LEN. lia.
       - intros x [E|E]; [subst x; apply (rmono 0); [lia | exact r_a] | exact (RE x E)].
     Qed.
+
+    Theorem idle_lever_moves_b : F b <> b ->
+      exists l, NoDup l /\ length l = 2 * T + 3 /\ forall x, In x l -> reach T x.
+    Proof. intro Ne. exists (a :: moved St G T z b (F b)). exact (idle_places_b Ne). Qed.
 
     (* T + 3 counted inside R_T (the bound of ch21_levers.v, levers_need_T_plus_3, stated for the
        reached states, so that it also speaks about endless boxes) *)
@@ -719,6 +729,8 @@ Check levers_reach_T_plus_3.
 Check commuting_levers_reach_2T_plus_2.
 Check commuting_levers_need_2T_plus_2_general.
 Check commuting_forever_reach_2T_plus_3.
+Print Assumptions idle_places_a.
+Print Assumptions idle_places_b.
 Print Assumptions idle_lever_moves_a.
 Print Assumptions idle_lever_moves_b.
 Print Assumptions small_box_holds_starts.

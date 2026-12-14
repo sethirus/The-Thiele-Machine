@@ -3504,9 +3504,11 @@ when $F(b)\ne b$. Commuting is not assumed.
 Put $a'=G(a)$; it reads $1$, differs from $a$, and lies in $R_1$. If $x\in R_t$, $y\in R_u$, $t+i\le T$, $u+j\le T$,
 $i\le j$ and $F^ix=F^jy$, then cancelling $F$ $i$ times, each time on states of $R_{T-1}$, gives $x=F^{j-i}y$; if $x$ reads $1$ and
 $y$ reads $1$ or $0$, then $j=i$ and $x=y$, since $F^{j-i}y$ reads $0$ for $j>i$. This rules out every coincidence among
-the listed states that read $0$: two on one chain give $i=j$; one on each of the chains from $a$ and $a'$ gives $a=a'$ or
-$i=j$; and $F^Tz=F^ia$ or $F^Tz=F^ja'$ makes a state reading $1$ equal to $F^{T-i}z$ or $z$, which read $0$. The states $a$, $a'$, $b$
-read $1$, $1$, $2$ and are distinct.
+the listed places that read $0$. A repeat on one chain forces equal indices.
+A meeting between the chains from $a$ and $a'$ forces both equal indices and $a=a'$, contrary to our choice of $a'$.
+If $F^Tz=F^ia$ or $F^Tz=F^ja'$, walking back gives $a=F^{T-i}z$ or $a'=F^{T-j}z$.
+Each left side reads $1$ and each right side reads $0$. The three remaining places $a$, $a'$ and $b$
+read $1$, $1$ and $2$ and are distinct.
 \end{proof}
 
 \begin{theorem}[Two levers]\label{spec:levers} \kind{shown}
@@ -5734,6 +5736,7 @@ $\log_2n!$ bits for a sorter.
 \input{tree_fill.tex}
 \input{tree_prune.tex}
 \input{tree_eleven.tex}
+\input{tree_twelve.tex}
 \input{tree_plan.tex}
 \input{tree_offers.tex}
 

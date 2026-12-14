@@ -108,9 +108,9 @@ Contents
     25.9   What if you get to read the row again? . . . . . . . . . . . . . . . . . . . . . . . 177
     25.10 You can have the answer. I want my pennies back. . . . . . . . . . . . . . . . . 178
 
-26 What’s shown, what’s chosen, what’s argued (book chapter 23)                                    211
-    26.1   What did the reader get? . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 219
-    26.2   Could the tape clerk keep the whole thing? . . . . . . . . . . . . . . . . . . . . 221
+26 What’s shown, what’s chosen, what’s argued (book chapter 23)                                    212
+    26.1   What did the reader get? . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 220
+    26.2   Could the tape clerk keep the whole thing? . . . . . . . . . . . . . . . . . . . . 222
 
 
 1    Notation
@@ -5838,10 +5838,11 @@ F (b) ̸= b. Commuting is not assumed.
 Proof. Put a′ = G(a); it reads 1, differs from a, and lies in R1 . If x ∈ Rt , y ∈ Ru , t + i ≤ T ,
 u + j ≤ T , i ≤ j and F i x = F j y, then cancelling F i times, each time on states of RT −1 , gives
 x = F j−i y; if x reads 1 and y reads 1 or 0, then j = i and x = y, since F j−i y reads 0 for j > i.
-This rules out every coincidence among the listed states that read 0: two on one chain give i = j;
-one on each of the chains from a and a′ gives a = a′ or i = j; and F T z = F i a or F T z = F j a′
-makes a state reading 1 equal to F T −i z or z, which read 0. The states a, a′ , b read 1, 1, 2 and
-are distinct.
+This rules out every coincidence among the listed places that read 0. A repeat on one chain
+forces equal indices. A meeting between the chains from a and a′ forces both equal indices and
+a = a′ , contrary to our choice of a′ . If F T z = F i a or F T z = F j a′ , walking back gives a = F T −i z
+or a′ = F T −j z. Each left side reads 1 and each right side reads 0. The three remaining places a,
+a′ and b read 1, 1 and 2 and are distinct.
 
 Theorem 24.13 (Two levers). [shown] Let T ≥ 1 and let a two-lever box keep states apart
 through horizon T .
@@ -5860,9 +5861,7 @@ as in Theorem 24.7, the states F k (a), 1 ≤ k ≤ T , are distinct and read 0,
 Commuting gives G(F k a) = F k (Ga) = F k a and F (Gk b) = Gk b. If F i a = Gj b with i < T , then
 F moves this state to F i+1 a ̸= F i a and also holds it still, which is impossible; so i = T , and
 likewise j = T . If F T a =             ̸ GT b, the two chains give 2T zero states, and a, b give 2T + 2. If
-F a = G b =: e, the chains give 2T − 1 states, and F (e) = e. Were z = F i a with 1 ≤ i ≤ T ,
-  T            T
-
+F T a = GT b =: e, the chains give 2T − 1 states, and F (e) = e. Were z = F i a with 1 ≤ i ≤ T ,
 then e = F T −i (z) ∈ RT −1 and F (F T −1 a) = e = F (e) with F T −1 a ∈ RT −1 , so F T −1 a = e:
 for T = 1 this makes a read 0, and for T ≥ 2 it contradicts distinctness. So z is off the first
 chain, and likewise off the second, giving 2T − 1 + 1 + 2 = 2T + 2. A box with 2T + 2 states:
@@ -5876,7 +5875,6 @@ Argued in Chapter 21 of the book.
 Theorem 24.14 (A hidden exchange). [shown] Let T ≥ 1. Suppose the two levers commute
 and keep states apart through T pulls. If G2 a = a ̸= Ga and F b = b, then |S| ≥ |RT | ≥ 3T + 2.
 A box of this size exists for every such T .
-
 
                                                        112
 Proof. Write Xi = F i a, Yi = F i Ga and Dj = Gj b. Count Xi , Yi for 0 ≤ i < T and Dj for
@@ -11062,6 +11060,51 @@ to quote us a price no higher than the play cost. Even the cheapest says 783. Th
 extra move.
 
 
+What will you give me for the twelfth penny? Sixty moves. I tried to get sixty-one. I
+even gave myself a penny already on the board in one of the little trees. I’d better explain that
+before you ask for a recount.
+Go back to the photograph with eight down on one side and three on the other. On the eight
+side I finished the little tree at 8 first on one trip and left it till much later on the other. If I
+came upon a tree with a single penny in it, I’d rather like to know how much of a head start
+that gave me. So I added a column to the cards.
+Make the rows as before, this time with twelve places. Through height four write down the
+times from empty with twelve places down to four. At height five keep twelve down to seven. In
+each case keep the rows reachable with twelve. Use these two extra questions before grouping
+the rows at their respective heights.
+
+   1. At height four, give every row with at most one penny on it a time of zero. Follow the
+
+                                                208
+     arrows with ten places. Put the earliest arrival from any of those starts in the extra
+     column.
+  2. At height five, offer the player nine places and then take three away. For each row with at
+     most three down, start with its time from empty using nine. From there follow the arrows
+     with six. Keep the least total time, including the part with nine.
+
+Leave a dash wherever there’s no way in. I haven’t given anybody a free move in the actual
+game. Two rows that used to get the same card may now get different cards. We still carry over
+every arrow. Nothing requires the real player to start with a penny or to hand three back.
+I get 17,614,861 ordered rows at height five and 111,788 cards. Keep the first four highs on each
+slip, discounting the rest to the number down after each move. I get 3,987,054 slips. Pair the
+two trips on the same card with the branch top covered. Allow twelve going out and eleven
+coming back. Shorten the four highs by eight and seven respectively, stopping at zero and filling
+missing places with zeros. For n down on the less crowded side, try n through 11 − n down
+opposite. Check the allowance in both directions of travel. Add one for the top.
+                                 n      1   2   3   4   5
+                                moves 777 727 723 723 723
+
+Three bargains at the same price. Which can I actually take home? I can vouch for the one
+under three. Here are the shortened highs on the walk we made, with the moves in parentheses.
+                                     eight down       three down
+                                out 4, 4, 2, 2 (146) 2, 2, 0, 0 (209)
+                               back 4, 2, 2, 2 (158) 3, 3, 0, 0 (209)
+On each trip the three side uses the full allowance from the eight side. Count 146 + 209 + 1 +
+158 + 209 = 723. Cut any cheaper walk at its last placement on 0 as before. We’d have to find
+a price at least as cheap in one of the five columns, even if the walk changed sides after every
+move. There isn’t one. That settles the time. It doesn’t tell us whether we can have the same
+deal with five pennies on one side and six on the other.
+
+
 A smaller piece of paper. You tell me you had eight pennies down once and kept at least
 two down from then on. Can I go next door and say you had at least seven down once and never
 went below one after that? I can. Can I say you had nine? They’ll want to know where I got
@@ -11072,24 +11115,21 @@ origin, edges included. Take a look at the little crossing one across and seven 
 shade. One across and nine up is in the sunshine. Every crossing in the shade is a report we get
 to make on the strength of that one dot.
 
+                         10             One and nine. I’d be guessing.
+                          9
+                          8             Two and eight. What you told me.
+                          7
+                          6             One and seven. Safe to say.
+                          5
+                          4
+                          3
+                          2
+                          1
+                              0 1 2 3
 
 
-
-                                               208
-                          10             One and nine. I’d be guessing.
-                           9
-                           8             Two and eight. What you told me.
-                           7
-                           6             One and seven. Safe to say.
-                           5
-                           4
-                           3
-                           2
-                           1
-                               0 1 2 3
-
-
-Do that for all the reports on one slip. If a new dot lands in the shade, save the ink. If it lands
+                                                209
+Do that for all the reports on one slip. If a new dot lands in the shade, save the ink. If it lands
 outside, shade its rectangle and rub out any old dots in that rectangle. Leave the shading. We
 can do that with a perfectly clear conscience. Cover a dot and you cover every crossing down
 and to its left as well. So to see whether one patch of shade fits inside another, check just the
@@ -11128,9 +11168,7 @@ same two counts at the end and asks for no more than we saw. That’s true at a 
 slips for the two child films. Every report they insist on, singly or together, had to appear on
 the joined film by the two hills argument. The placement and the lifts have exactly the counts
 we used on the slip. Clipping at the finish therefore preserves the comparison.
-
-                                                 209
-Now start with any slip from the full pile. Can we get a film within its demands? At a leaf, yes.
+Now start with any slip from the full pile. Can we get a film within its demands? At a leaf, yes.
 One storey up, take films for its two children and run them in the order given by the hills proof.
 That one order works for every floor at once. Each report it makes was already allowed by the
 two slips. Put the parent down and count back to the promised finish. The two ending counts
@@ -11139,13 +11177,17 @@ So for either test the final pair can be run within the promised room. Look at f
 frame reports its own height there. Conversely every pair of films that works gives a pair of slips
 that passes. To check a least supply, get a yes there and a no one place lower. Anyone managing
 with still fewer could leave the difference in his pocket.
-There’s something I left out of the films. Which spot did you put the penny on? That’s the
+
+
+
+                                                210
+There’s something I left out of the films. Which spot did you put the penny on? That’s the
 question we still owe when we go from these counts back to a numbered tree.
 
 
 
 
-                                               210
+                                           211
 Which ticket can I throw away? Let’s go back to those first visits with eleven and twelve
 pennies. I’ll look after one branch. You need to know what I’ll leave you to work with.
 I’ve come to the same place twice. Here are the counts on my two tickets. I put pennies on
@@ -11197,7 +11239,7 @@ Argued in Chapter 23 of the book.
 Proposition 26.2 (Two machines side by side). [shown] Let (SA , IA , δA ) and (SB , IB , δB ) carry
 boxes rA , rB that never fall and price lists cA , cB that obey the toll. The pair has states SA × SB ,
 
-                                                 211
+                                                 212
 moves IA ⊔ IB , each move acting on its own coordinate, and price cA or cB according to the
 move.
 
@@ -11252,7 +11294,7 @@ for quantum states, the step is unital, Φ(1) = 1; on a continuum of states with
 (Liouville’s, for classical motion), µ(f −1 A) = µ(A) for every measurable A, a meaning chosen
 there. No closed system becomes more concentrated on its own. On finitely many states this is
 
-                                                212
+                                                213
 weaker than the assumption that nothing is ever lost, which asks every step to be one-to-one; on
 countably infinitely many, a one-to-one step keeps the even spread exactly when it is also onto.
 On a continuum the two are independent (Remark 26.7).
@@ -11303,7 +11345,7 @@ reachable states, its own step and q as the reading, is a machine whose answer n
 Proof. If q(s) = ⊥ the inequality holds; if q(s) is yes or no, q(s) ≤ q(f (s)) says exactly that
 q(f (s)) = q(s).
 
-                                                   213
+                                                   214
 Argued in Chapter 23 of the book.
 
 Proposition 26.12 (What a final answer accepts). [shown] Let f : S → S on a countable S
@@ -11360,7 +11402,7 @@ move of price 1, the box r and that start is a Thiele machine. Every stopping st
 to g(s) ∈ H, makes two arrows meet: ḡ(s) = ḡ(g(s)).
 
 
-                                                214
+                                                215
 Proof. A stopped state stays stopped, so the box never falls; the run from s0 raises it; the one
 move costs 1.
 
@@ -11414,7 +11456,7 @@ What if checking the work is a separate button? Reach a place that passes the ch
 cup still down. In one trial stop there. In the other press CHECK, turning the cup up for one
 
 
-                                                   215
+                                                   216
 unit without moving the tape. Even a list of every tape move is identical, because that list
 leaves out CHECK. A list of all the buttons would tell the trials apart. Which record you hand
 me matters just as much as which box you built.
@@ -11468,7 +11510,7 @@ when the program does, with the registers readable from its tape. U is the inter
 of the list while it adds up the prices, is compiled as in (b). For f , the program computes the
 
 
-                                                 216
+                                                 217
 code of in(x), then tests for H and, while the state is not stopped, applies the step program to
 it; when the test passes it computes the code of the output. By the definition of computing, it
 halts exactly when the Thiele run reaches its first stopped state, and the injective code of the
@@ -11517,7 +11559,7 @@ Taking t = δ(s, i) gives the one-step assertion.
 also give r(t) ≤ r(s), which a strict raise rules out. Once a ≤ r(s), every later z still has
 a ≤ r(s) ≤ r(z). That particular question stays yes.
 
-                                                217
+                                                218
 (e). Read the set K(s) itself. Part (a) keeps everything already there. Part (c) tells you
 exactly when one move adds something, namely when you can’t walk back from its landing
 place. Charging all such moves meets the toll. A run from an allowed start with no way back
@@ -11575,7 +11617,7 @@ the answer yes.
 
 
 
-                                              218
+                                              219
 Definition 26.23 (What a run computes). [chosen (a meaning)] What the run of f from x0
 computes is the set of questions that are open at x0 and kept at some xT , each with the answer
 it is kept at. For a machine with several moves, what a run from s to t has computed is the set
@@ -11630,7 +11672,7 @@ What are you allowed to do after the first press? If the only thing you can do i
 read what comes out, both boxes give you zero. They did before you pressed the first time, too.
 You gained no new guarantee about the next printed number. Open a little window onto the
 
-                                               219
+                                               220
 counter. Let me look now or after any number of further presses. Before the first press I could
 see zero by looking right away. After it every permitted look shows at least one. The first press
 earned that guarantee. Somebody who wanted a count had a reason to ask for the window.
@@ -11679,7 +11721,7 @@ two answers you have.
 
 
 
-                                              220
+                                              221
 26.2    Could the tape clerk keep the whole thing?
 
 Two boxes show 12. You lend me either box and ask me to double the number. I give you 24.
@@ -11730,7 +11772,7 @@ box exactly where you left it. When the clerk gets only the number 12, which of 
 was handed over? There is a room bound here too. Lend a box any one of 2k strings of k bits,
 take the input away, and ask later for the whole string. Two different loans cannot leave the
 
-                                                221
+                                                222
 same complete surviving state. The same request from that state would have to return two
 different strings. Hence at least 2k states must survive somewhere the return step can reach.
 The bound is tight for this job. Keep the k bits and hand them back. To find out how many
@@ -11784,7 +11826,7 @@ Remark 26.28 (Whose the pieces are). [cited] A question kept from a state on is 
 Lamport’s stable property, taken at the state where it becomes fixed either way. The relation
 
 
-                                                222
+                                                223
 s ⇝ t with t ⇝ s sorts the states into the strongly connected components of the graph of
 moves, and a step with no way back is a step from one component to another. On finitely many
 states, clause (c) of Theorem 26.21 is Zermelo’s recurrence in the finite form of Proposition 5.5.
@@ -11820,5 +11862,5 @@ Argued in Chapter 23 of the book.
 
 
 
-                                               223
+                                               224
 

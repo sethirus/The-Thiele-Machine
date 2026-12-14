@@ -76,16 +76,28 @@ def test_original_witness_matches_load_split():
 
 
 def test_eleven_penny_ledger_recovered_from_actual_walk():
+    check_walk("Eleven", 11, 3, [{1, 3, 4, 9, 21, 45, 46}, {2, 5, 6}],
+               ((173, 209), (179, 221)),
+               ([(3, 1, 1), (2, 2, 0)], [(3, 1, 1), (2, 2, 0)]))
+
+
+def test_twelve_penny_ledger_recovered_from_actual_walk():
+    check_walk("Twelve", 12, 4, [{1, 4, 7, 8, 9, 21, 22, 46}, {2, 5, 6}],
+               ((146, 209), (158, 209)),
+               ([(4, 4, 2, 2), (2, 2, 0, 0)], [(4, 2, 2, 2), (3, 3, 0, 0)]))
+
+
+def check_walk(name, stock, width, expected_board, costs, expected_words):
     # A cheapest relaxed offer need not have the branch prices of the witness.
     from research.uncomputation.tree_clock_tools.checked.peak_prices import partner, word
 
-    text = (Path(check_eleven.__file__).parent / "Eleven.v").read_text()
-    raw = text.split("Definition clean6_11 : list nat := [")[1].split("]")[0]
+    text = (Path(check_eleven.__file__).parent / (name + ".v")).read_text()
+    raw = text.split(f"Definition clean6_{stock} : list nat := [")[1].split("]")[0]
     moves = [int(v) for v in raw.split(";")]
     cut = moves.index(0)
     snapshots = []
-    for supply, path, times in [(11, moves[:cut], (173, 209)),
-                                (10, moves[cut+1:][::-1], (179, 221))]:
+    for trip, path in enumerate((moves[:cut], moves[cut+1:][::-1])):
+        supply = stock - trip
         boards = [set(), set()]
         loads = [[0], [0]]
         for v in path:
@@ -99,15 +111,15 @@ def test_eleven_penny_ledger_recovered_from_actual_walk():
             boards[side].symmetric_difference_update({v})
             loads[side].append(len(boards[side]))
             assert sum(map(len, boards)) <= supply
-        assert tuple(len(xs)-1 for xs in loads) == times
-        assert boards == [{1, 3, 4, 9, 21, 45, 46}, {2, 5, 6}]
+        assert tuple(len(xs)-1 for xs in loads) == costs[trip]
+        assert boards == expected_board
         words = []
         for xs in loads:
             n = xs[-1]
-            highs = tuple(max(xs[len(xs)-xs[::-1].index(i-1):]) if i <= 3 else n
+            highs = tuple(max(xs[len(xs)-xs[::-1].index(i-1):]) if i <= width else n
                           for i in range(1, n+1))
-            words.append(word(highs, supply, 3))
-        assert words == [(3, 1, 1), (2, 2, 0)]
+            words.append(word(highs, supply, width))
+        assert words == expected_words[trip]
         assert partner(words[0]) == words[1]
         snapshots.append(boards)
     assert snapshots[0] == snapshots[1]

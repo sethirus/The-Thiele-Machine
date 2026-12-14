@@ -22,10 +22,10 @@ def test_inventory_covers_every_printed_row():
     }
     assert {key for key in items if key.startswith("L-")} == ledger
     assert {gate.LEVER_STATEMENT, "X:sealed_dephasing:theorem", "X:room_time_erasure:spec:prices"} <= items.keys()
-    assert {"L-T35", "L-91b", "L-117k", "RETURN-44", "RETURN-69", "TREE-WEAVE", "TREE-CARDS", "TREE-PHOTO", "TREE-NINE", "TREE-ROUTES", "TREE-TEN", "TREE-SPARE", "TREE-SEVEN", "TREE-MERGE", "TREE-RANKS", "TREE-BRANCHES", "TREE-FILL", "TREE-ELEVEN", "TREE-PRUNE", "TREE-PLAN", "TREE-OFFERS", "MIRROR", "PHASE-CUT", "PHASE-CODE", "L-91d", "REFILL", "L-91e", "WIDTH", "MASKS", "CARD-PAIR", "MEMORY", "APPOINTMENT", "L-91f", "L-91g", "L-91h", "L-91i", "L-91j", "DURATION", "PHASE-ORBITS", "PHASE-GENERAL", "SYNTHESIS", "BREAKTHROUGH", "ADVANCE"} <= items.keys()
+    assert {"L-T35", "L-91b", "L-117k", "RETURN-44", "RETURN-69", "TREE-WEAVE", "TREE-CARDS", "TREE-PHOTO", "TREE-NINE", "TREE-ROUTES", "TREE-TEN", "TREE-SPARE", "TREE-SEVEN", "TREE-MERGE", "TREE-RANKS", "TREE-BRANCHES", "TREE-FILL", "TREE-ELEVEN", "TREE-TWELVE", "TREE-PRUNE", "TREE-PLAN", "TREE-OFFERS", "MIRROR", "PHASE-CUT", "PHASE-CODE", "L-91d", "REFILL", "L-91e", "WIDTH", "MASKS", "CARD-PAIR", "MEMORY", "APPOINTMENT", "L-91f", "L-91g", "L-91h", "L-91i", "L-91j", "DURATION", "PHASE-ORBITS", "PHASE-GENERAL", "SYNTHESIS", "BREAKTHROUGH", "ADVANCE"} <= items.keys()
 
 
-@pytest.mark.parametrize("key", ["L-T35", "TREE-CLEAN", "TREE-WEAVE", "TREE-CARDS", "TREE-PHOTO", "TREE-NINE", "TREE-ROUTES", "TREE-TEN", "TREE-SPARE", "TREE-SEVEN", "TREE-MERGE", "TREE-RANKS", "TREE-BRANCHES", "TREE-FILL", "TREE-ELEVEN", "TREE-PRUNE", "TREE-PLAN", "TREE-OFFERS", "MIRROR", "PHASE-CUT", "PHASE-CODE", "L-91d", "REFILL", "L-91e", "WIDTH", "MASKS", "CARD-PAIR", "MEMORY", "APPOINTMENT", "L-91f", "L-91g", "L-91h", "L-91i", "L-91j", "DURATION", "PHASE-ORBITS", "PHASE-GENERAL", "SYNTHESIS", "BREAKTHROUGH", "ADVANCE", "X:sealed_dephasing:theorem"])
+@pytest.mark.parametrize("key", ["L-T35", "TREE-CLEAN", "TREE-WEAVE", "TREE-CARDS", "TREE-PHOTO", "TREE-NINE", "TREE-ROUTES", "TREE-TEN", "TREE-SPARE", "TREE-SEVEN", "TREE-MERGE", "TREE-RANKS", "TREE-BRANCHES", "TREE-FILL", "TREE-ELEVEN", "TREE-TWELVE", "TREE-PRUNE", "TREE-PLAN", "TREE-OFFERS", "MIRROR", "PHASE-CUT", "PHASE-CODE", "L-91d", "REFILL", "L-91e", "WIDTH", "MASKS", "CARD-PAIR", "MEMORY", "APPOINTMENT", "L-91f", "L-91g", "L-91h", "L-91i", "L-91j", "DURATION", "PHASE-ORBITS", "PHASE-GENERAL", "SYNTHESIS", "BREAKTHROUGH", "ADVANCE", "X:sealed_dephasing:theorem"])
 def test_deleting_a_requirement_invalidates_inventory(key):
     items = gate.inventory(gate.ROOT)
     del items[key]
@@ -965,3 +965,40 @@ def test_entry_review_requires_both_channel_and_checks(monkeypatch, stage):
     if stage == 2:
         assert {"--strict-backends", "--require-passes", "tests/test_entries.py",
                 "tests/test_book_ledger.py"} <= set(calls[-1])
+
+
+def test_reset_lever_and_grid_reviews_need_their_constructions():
+    items = gate.inventory(gate.ROOT)
+    for row, required in (("L-92", gate.RESET_PLACES), ("L-96", gate.RESET_PLACES),
+                          ("L-93", gate.FINITE_LEVERS), ("L-98", gate.ENDLESS_LEVERS),
+                          (gate.FINITE_LEVERS, gate.IDLE_TRAILS),
+                          (gate.ENDLESS_LEVERS, gate.FINITE_LEVERS),
+                          ("L-97", gate.GRID)):
+        assert required in gate.REVIEWS[row].requires
+        reviews = dict(gate.REVIEWS)
+        del reviews[required]
+        with pytest.raises(ValueError, match="prerequisite"):
+            gate.validate(gate.ROOT, items, reviews)
+    assert {"minimal/HeatOrRoom.v", "monograph/checks/ch21_room.v", "research/frame/Seats.lean",
+            "research/frame/check_seats.py"} <= gate.REVIEWS[gate.RESET_PLACES].files.keys()
+    assert {"monograph/checks/ch21_levers_general.v", "monograph/checks/ch21_levers_boxes.v",
+            "research/frame/check_levers.py"} <= gate.REVIEWS[gate.IDLE_TRAILS].files.keys()
+    assert set(gate.GRID_SOURCES) <= gate.REVIEWS[gate.GRID].files.keys()
+
+
+@pytest.mark.parametrize("index", range(3))
+def test_grid_requires_all_proof_reports(monkeypatch, index):
+    seen = []
+
+    def compile_proof(command, **kwargs):
+        assert kwargs["check"] is True
+        reports = (1, 0, 8)[len(seen)]
+        seen.append(command[-1])
+        if len(seen) == index+1:
+            reports = max(0, reports-1) if reports else 1
+        return subprocess.CompletedProcess(command, 0, stdout="Closed under the global context\n"*reports)
+
+    monkeypatch.setattr(subprocess, "run", compile_proof)
+    with pytest.raises(ValueError, match="grid reports"):
+        gate.replay_grid(gate.ROOT)
+    assert len(seen) == index+1
