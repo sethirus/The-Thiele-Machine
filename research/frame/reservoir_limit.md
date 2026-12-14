@@ -14,6 +14,11 @@ This is a working argument for RESERVOIR-LIMIT. It uses external matrix
 inequalities. The Lean file covers the scalar deduction. The full review,
 both editions and an independent literature check remain open.
 
+[How much can cancellation hide?](signed_reserve.md) uses entropy
+of the two surviving signs to reduce the limiting coefficient here
+by another factor of 1+q². It costs a constant per tick, so retain
+both bounds when checking a finite example.
+
 ## The claim and the units
 
 Use the [October 19 model and comparison](two_ages.md#which-question).

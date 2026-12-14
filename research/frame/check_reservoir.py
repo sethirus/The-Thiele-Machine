@@ -21,7 +21,9 @@ PROOFS = {
     "OneRow": ("probabilities", "range", "contraction", "event", "powers",
                "blocks", "thirteen", "upper"),
     "TwoBudgets": ("tilt", "mirror", "accumulate", "spill", "logarithmic", "upper"),
+    "BackwardsRead": ("add", "blocks", "weights", "finite"),
     "ReservoirLimit": ("charge", "ceiling", "admissible", "sharper", "continuous", "finite"),
+    "SignedReserve": ("split", "normalize", "cancel", "correction", "uniform", "slack", "pair", "limit", "sharper", "finite"),
 }
 
 

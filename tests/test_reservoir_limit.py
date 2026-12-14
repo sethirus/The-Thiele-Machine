@@ -96,3 +96,132 @@ def test_uneven_suffix(q, schedule):
 def test_replacement_can_destroy_the_entire_signal():
     x = np.diag([0.5, -0.5]+[0.0]*6)
     assert not reset(x, 3).any()  # h is undefined here. The suffix has failed.
+
+
+def deficit(prob):
+    positive = prob[prob > 0]
+    assert positive.sum() == pytest.approx(1)
+    return positive @ np.log(positive*len(prob))
+
+
+def signs(delta):
+    vals = np.linalg.eigvalsh(delta)
+    d = abs(vals).sum()/2
+    assert d > 1e-10
+    return d, max(deficit(np.maximum(side, 0)/d) for side in (vals, -vals))
+
+
+def test_signed_ceiling_at_64():
+    a, p, eps = Q(1, 4), Q(1, 8), Q(1, 4)
+    coeff = a/(1-p-a)/(1-a)
+    f = 1/(2*a)
+    h = 23
+    assert (a*64+1)/(1-a) <= h
+    m = (h/eps+64+f+1/a)/eps
+    assert m == 648
+    # Divide costs in nats by ln 2 >= 2/3.
+    assert 2+1/p+coeff*(64+Q(3, 2)*(f+(m+h/eps)/2**46)) < 46
+
+
+@pytest.mark.parametrize("q", [0.2, 0.5, 0.9, 0.99])
+@pytest.mark.parametrize("rank", [1, 3, 8])
+def test_signed_concentration_after_cancelling(q, rank):
+    rng = np.random.default_rng(237+rank)
+
+    def sample(cols):
+        return rng.normal(size=(8, cols))+1j*rng.normal(size=(8, cols))
+
+    def state():
+        z = sample(rank)
+        x = z @ z.conj().T
+        return x/x.trace()
+
+    x, y = state(), state()
+    a = q*q
+    f = 1/(2*a)
+    p = (1-a)/4
+    rate = a/(1-p-a)
+    for k in [2, 0, 1, 0]:
+        d, h = signs(x-y)
+        u = np.linalg.qr(sample(8))[0]
+        x, y = (u @ reset(z, k) @ u.conj().T for z in (x, y))
+        b, j = signs(x-y)
+        assert np.linalg.norm(x@y-y@x) > 1e-12
+        after = []
+        for z in (x, y):
+            out = noise(z, q)
+            assert deficit(np.linalg.eigvalsh(out)) <= a*deficit(np.linalg.eigvalsh(z))+1e-12
+            after.append(out)
+        x, y = after
+        e, end = signs(x-y)
+        c = k*math.log(2)
+        cost = (d*(h+c+f)+(d-e)/a)/e
+        assert d+1e-12 >= b >= e > 0
+        assert b*j <= d*(h+c)+d/2+d-b+1e-12
+        assert e*end <= a*d*(h+c)+d/2+d-e+1e-12
+        assert j <= cost and end <= a*cost
+        assert math.log(1-e/b) >= -math.log(2)/p-rate*j
+
+
+def test_eight_places_need_the_normalization_term():
+    u = np.array([0.5, 0.0]+[1/12]*6)
+    v = u.copy()
+    v[:2] = u[1::-1]
+    t, survivor = signs(np.diag(u-v))
+    assert t == 0.5
+    assert survivor == pytest.approx(math.log(8))
+    for initial in (u, v):
+        correction = t*survivor-deficit(initial)
+        assert correction == pytest.approx(math.log(3)/2)
+        assert 0.5 < correction <= 0.5-t*math.log(t)
+
+
+def log_mean(x, v):
+    vals = np.linalg.eigvalsh(x)
+    if v > 0:  # A singular test is allowed at the final read.
+        assert vals.min() >= 0
+        return math.log(np.mean(vals**v))/v
+    assert vals.min() > 0
+    logs = np.log(vals)
+    if v == 0:
+        return logs.mean()
+    return (np.logaddexp.reduce(v*logs)-math.log(len(x)))/v
+
+
+@pytest.mark.parametrize("q", [0.25, 0.5, 0.8, 0.95])
+def test_pull_back_four_steps(q):
+    rng = np.random.default_rng(913)
+    p = (1-q*q)/3
+    v = p
+    effect = np.diag([0.0]*4+[1.0]*4)
+    lower = -math.log(2)/p
+    trace = []
+    for j, k in enumerate([1, 0, 2, 1], 1):
+        after_noise = noise(effect, q)
+        w = 1-(1-v)/(q*q)
+        assert w < 0
+        assert log_mean(after_noise, w)+1e-10 >= log_mean(effect, v)
+        u = np.linalg.qr(rng.normal(size=(8, 8))+1j*rng.normal(size=(8, 8)))[0]
+        trace.append((k, u))
+        y = u.conj().T @ after_noise @ u
+        # Prepared state is the first basis vector on the replaced wires.
+        retained = 8 >> k
+        effect = np.kron(np.eye(1 << k), y[:retained, :retained])
+        weight = q**(2*j)/(1-p-q**(2*j))
+        assert weight == pytest.approx(-1/w)
+        lower -= weight*k*math.log(2)
+        assert log_mean(effect, w) >= lower-1e-10
+        v = w
+    z = np.diag([1.0]+[0.0]*7)
+    prediction = np.trace(z @ effect).real
+    assert math.log(prediction) >= lower+math.log(8)/v-1e-10
+    for k, u in reversed(trace):
+        z = noise(u @ reset(z, k) @ u.conj().T, q)
+    assert prediction == pytest.approx(np.trace(z[4:, 4:]).real)
+
+
+def test_four_step_exclusion():
+    a, p = Q(1, 4), Q(1, 6)
+    weights = [a**j/(1-p-a**j) for j in range(1, 5)]
+    assert weights == [Q(3, n) for n in (7, 37, 157, 637)]
+    assert 2+1/p+64*sum(weights)+138*weights[-1] < 43
