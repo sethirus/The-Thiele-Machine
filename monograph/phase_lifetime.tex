@@ -136,18 +136,26 @@ can only decrease. As $\operatorname{Tr} A_s L=sh$, we obtain
 \]
 Those are (3), (4) and (2), in that order. This proves (1).
 
-Start both entries at the same state. For each bit in turn, fully
-wash the first entry on that bit and set the second to $d$ on that
-bit. Each charge $c$ in (1) is exactly the rise in entropy of the
-first entry. They add to $C(A)$. The starting comparison was zero.
-That proves (*) for strictly positive states. For a singular state
-mix in a fraction $\epsilon$ of the uniform state first. The two
-finished tables have the same support because both are mixtures
-of all the sign patterns with strictly positive weights. On that
-support the logarithms converge as $\epsilon$ goes to zero. Off it
-both entries are identical. Entropy is continuous since $x\ln x$
-tends to zero at zero. This proves (*) in full. The same proof works
-for commuting mirrors on any finite space, including two separate
+What if some directions have weight zero? A finite $D(A\Vert B)$
+requires every direction killed by $B$ to be killed by $A$.
+Otherwise the right side in (1) is infinite. This inclusion survives
+the two washes. A vector has zero weight in a positive mixture
+exactly when it has zero weight in every ingredient. Both settings
+give positive weight to doing nothing and to reflecting. Also $R$ kills only
+directions killed by $A$.
+
+Mix the same fraction $\epsilon$ of the uniform state into each
+input. It passes unchanged through both washes. In each comparison,
+on the kernel of the second table both new entries are identical.
+On its support the second logarithm converges as $\epsilon$ tends to
+zero. For the first table use continuity of $x\ln x$ at zero. Thus
+(1) holds even with missing directions.
+
+Now start both entries at $A$. For each bit in turn fully wash the
+first entry and set the second to $d$ on that bit. The charges $c$
+are the successive rises in entropy of the first entry. They add
+to $C(A)$. The starting comparison was zero. That proves (*),
+also for commuting mirrors on any finite space, including two
 copies of the box with the same flips on both.
 
 Try (*) with ordinary probabilities on binary strings. Mirror one

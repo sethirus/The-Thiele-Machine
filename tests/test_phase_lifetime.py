@@ -161,3 +161,123 @@ def test_common_flip_defeats_the_washed_sign_test():
         assert np.array_equal(mirror(x, both, d), x)
         assert np.linalg.eigvalsh(mirror(x, both, d))[0] == -.5
         assert np.linalg.eigvalsh(phase_layer(x, d))[0] == -d**2/2
+
+
+def test_simultaneous_regularization_on_unequal_supports():
+    # Both inputs vanish on the fifth axis. The mirror swaps axes 2 and 3,
+    # so the wash grows the support while still leaving a common kernel.
+    rng = np.random.default_rng(916)
+    a = np.zeros((5, 5), complex)
+    b = np.zeros_like(a)
+    a[:3, :3] = state(rng, 3, 1)
+    b[:3, :3] = state(rng, 3, 3)
+    u = np.eye(5)[[0, 1, 3, 2, 4]]
+    assert np.linalg.norm(a@b-b@a) > .01
+
+    def terms(x, y):
+        r = mirror(x, u, 0)
+        return np.array([rel(x, y), rel(r, mirror(y, u, .7)), rel(x, r)])
+
+    assert np.linalg.matrix_rank(mirror(b, u, .7)) == 4
+    limit = terms(a, b)
+    assert limit[1] <= limit[0]+loss_constants(.7)[-1]*limit[2]+TOL
+    for eps in (1e-4, 1e-7, 1e-10):
+        extra = eps*np.eye(5)/5
+        actual = terms((1-eps)*a+extra, (1-eps)*b+extra)
+        assert np.max(np.abs(actual-limit)) < 10*eps*abs(np.log(eps))
+
+
+@pytest.mark.parametrize("p", [.01, .13, .39])
+def test_pair_through_encoding_changed_controls_and_local_decoder(p):
+    rng = np.random.default_rng(91)
+    bell = np.array([1, 0, 0, 1])/np.sqrt(2)
+    rho = np.outer(bell, bell)
+
+    def transpose_reference(x):
+        size = len(x)//2
+        return x.reshape(2, size, 2, size).transpose(2, 1, 0, 3).reshape(x.shape)
+
+    def mass(x):
+        return -np.minimum(np.linalg.eigvalsh(transpose_reference(x)), 0).sum()
+
+    def unitary():
+        return np.linalg.qr(state(rng, 4, 4))[0]
+
+    def local(x, ops):
+        lifted = [np.kron(np.eye(2), op) for op in ops]
+        return sum(k@x@k.conj().T for k in lifted)
+
+    enc = unitary()
+    x = local(rho, [enc[:, :2]])
+    assert abs(mass(x)-.5) < TOL
+    for _ in range(3):
+        xx = transpose_reference(x)
+        positive(phase_layer(xx, 0))
+        y = phase_layer(x, 1-2*p)
+        assert np.allclose(transpose_reference(y), phase_layer(xx, 1-2*p))
+        assert mass(y) <= mass(x)+TOL
+        v = unitary()
+        controls = [np.sqrt(.98)*v, np.sqrt(.02)*unitary()]
+        enc = v@enc
+        x = local(y, controls)
+        assert np.allclose(transpose_reference(x), local(transpose_reference(y), controls))
+        assert mass(x) <= mass(y)+TOL
+        dec = enc.conj().T
+        out = local(x, [dec[:2], dec[2:]])
+        assert abs(out.trace()-1) < TOL
+        assert mass(out) <= mass(x)+TOL
+        f = tr(rho, out)
+        assert f <= .5+mass(out)+TOL
+        if p == .01:
+            assert f > .5
+
+
+@pytest.mark.parametrize("p", [.01, .2, .49])
+def test_two_votes_in_six_wires_without_reset(p):
+    # Reference, three active wires, then three waiting wires. Evolve
+    # the full density matrix, including idle wires and every old note.
+    h = np.array([[1., 1.], [1., -1.]])/np.sqrt(2)
+    first = np.kron(h, np.eye(4))
+    all_three = np.kron(h, np.kron(h, h))
+    # XOR the first index into the two others in the sign basis.
+    copy = np.eye(8)[:, [i ^ (3 if i >= 4 else 0) for i in range(8)]]
+    encode = all_three@copy@first
+
+    def label(i):
+        vote = i.bit_count() >= 2
+        minority = i ^ (7 if vote else 0)
+        return 4*vote + [0, 1, 2, 4].index(minority)
+
+    decode = first@np.eye(8)[:, [label(i) for i in range(8)]]@all_three
+    for matrix in (encode, decode):
+        assert np.allclose(matrix.T@matrix, np.eye(8))
+    # Fixed six-wire permutation exchanges the first wire in each block.
+    swap = np.eye(64)[:, [i ^ (36 if bool(i & 32) != bool(i & 4) else 0)
+                          for i in range(64)]]
+    bell = (np.eye(4)[0]+np.eye(4)[3])/np.sqrt(2)
+    start = np.kron(bell, np.eye(32)[0])
+    rho = np.outer(start, start)
+
+    def move(x, gate):
+        u = np.kron(np.eye(2), gate)
+        return u@x@u.T
+
+    def tick(x, front):
+        def here(u):
+            return np.kron(u, np.eye(8)) if front else np.kron(np.eye(8), u)
+        return move(phase_layer(move(x, here(encode)), 1-2*p), here(decode))
+
+    rho = tick(rho, True)
+    # No operation measures or clears a note. Compare the old block's
+    # marginal before and after the second layer, including idle noise.
+    rho = move(rho, swap)
+    old = np.einsum("aijakj->ik", rho.reshape(2, 8, 8, 2, 8, 8))
+    rho = tick(rho, False)
+    assert np.allclose(np.einsum("aijakj->ik", rho.reshape(2, 8, 8, 2, 8, 8)), old)
+    # Ignore the notes only at readout. Two logical flips cancel.
+    out = np.einsum("aibjcidj->abcd",
+                    rho.reshape(2, 8, 2, 4, 2, 8, 2, 4)).reshape(4, 4)
+    bad = 3*p**2*(1-p)+p**3
+    fail = 2*bad*(1-bad)
+    flipped = np.array([1., 0., 0., -1.])/np.sqrt(2)
+    assert np.allclose(out, (1-fail)*np.outer(bell, bell)+fail*np.outer(flipped, flipped))

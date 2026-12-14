@@ -4686,7 +4686,7 @@ over the two signs. The middle factor becomes z 2 Y 2 (I − z 2 Y 2 )−1 . Hen
 on this one bit. By the channel inequality proved above, the result D(R∥M ) cannot be larger.
 Subtract it and expand. For u = g/4 < s this gives
 
-                uh ≤ c + Tr AHu ≤ c + 2f (u),        s2 h ≤ (4s2 /g)c + (g/2)f (s).             (3)
+                uh ≤ c + Tr AHu ≤ c + 2f (u),        s2 h ≤ (4s2 /g)c + (g/2)f (s).            (3)
 
 Here A ≤ 2R, and the last step uses (2).
 Now use Hs /b as a yes-or-no test. Its eigenvalues are between zero and one, so we can read
@@ -4697,7 +4697,7 @@ distribution’s yes weight by e−g and divide both weights by their new sum. R
 to these new weights is nonnegative. Expand it to get the bound. Since − ln(1 − v) ≥ v and
 1 − e−g ≥ g − g 2 /2, we have
 
-                            Tr As Hs = bx ≥ (1 − g/2)f (s) − (b/g)c.                            (4)
+                            Tr As Hs = bx ≥ (1 − g/2)f (s) − (b/g)c.                           (4)
 
 
 The two receipts. Partly wash both original tables to setting s. Again the comparison can
@@ -4707,15 +4707,19 @@ only decrease. As Tr As L = sh, we obtain
                                            ≥ (1 − g)f (s) − Kc ≥ f (d) − Kc.
 
 Those are (3), (4) and (2), in that order. This proves (1).
-Start both entries at the same state. For each bit in turn, fully wash the first entry on that bit
-and set the second to d on that bit. Each charge c in (1) is exactly the rise in entropy of the
-first entry. They add to C(A). The starting comparison was zero. That proves (*) for strictly
-positive states. For a singular state mix in a fraction ϵ of the uniform state first. The two
-finished tables have the same support because both are mixtures of all the sign patterns with
-strictly positive weights. On that support the logarithms converge as ϵ goes to zero. Off it both
-entries are identical. Entropy is continuous since x ln x tends to zero at zero. This proves (*) in
-full. The same proof works for commuting mirrors on any finite space, including two separate
-copies of the box with the same flips on both.
+What if some directions have weight zero? A finite D(A∥B) requires every direction killed by B
+to be killed by A. Otherwise the right side in (1) is infinite. This inclusion survives the two
+washes. A vector has zero weight in a positive mixture exactly when it has zero weight in every
+ingredient. Both settings give positive weight to doing nothing and to reflecting. Also R kills
+only directions killed by A.
+Mix the same fraction ϵ of the uniform state into each input. It passes unchanged through both
+washes. In each comparison, on the kernel of the second table both new entries are identical. On
+its support the second logarithm converges as ϵ tends to zero. For the first table use continuity
+of x ln x at zero. Thus (1) holds even with missing directions.
+Now start both entries at A. For each bit in turn fully wash the first entry and set the second to
+d on that bit. The charges c are the successive rises in entropy of the first entry. They add to
+C(A). The starting comparison was zero. That proves (*), also for commuting mirrors on any
+finite space, including two copies of the box with the same flips on both.
 Try (*) with ordinary probabilities on binary strings. Mirror one digit by exchanging its two
 values. Use diagonal tables. The full wash gives the uniform law. If a set has uniform probability
 at least half and noisy probability q, testing membership gives − 12 ln q − ln 2 ≤ KC(A). Here
@@ -4728,15 +4732,15 @@ the safe’s two indices in each matrix entry, leaving the box indices alone. Th
 transpose X = ρTR . If the four blocks of ρ are A, B, C, D in reading order, the new order is
 A, C, B, D. It still has trace one. It can have negative eigenvalues. Write X = X+ − X− by
 separating the positive and negative eigenvalues and using their magnitudes. Put m = Tr X− .
-For a Bell pair the partial transpose is half the swap of the two qubits. Three directions have
+
+
+                                                85
+For a Bell pair the partial transpose is half the swap of the two qubits. Three directions have
 eigenvalue 1/2 and the antisymmetric direction has −1/2. So we start with m = 1/2.
 Any operation on the box alone commutes with swapping the safe indices. A channel sends the
 two positive parts to positive tables with the same traces. The negative mass of their difference
 can’t exceed the trace of the subtracted part. Just take the trace on its negative eigenspace.
-
-
-                                                85
-Thus m never rises, even in encoding and decoding. And at the end the Bell overlap is at most
+Thus m never rises, even in encoding and decoding. And at the end the Bell overlap is at most
 (1 + 2m)/2. Indeed in the trace against the Bell projector swap the safe indices on both tables.
 This preserves their pairing and the new test has eigenvalues ±1/2. The traces of the two parts
 sum to 1 + 2m. Hence m ≥ δ at every tick.
@@ -4754,12 +4758,11 @@ swapping the indices?
 Keep a little less of each part. I want to show you exactly how much we can afford to leave out.
 Put W = IR ⊗ ρQ , where ρQ is the state of the box alone. Then
 
-                                  −W ≤ X ≤ W,         Tr W = 2.
+                                 −W ≤ X ≤ W,          Tr W = 2.
 
-To check it, take Y = i 0 on the safe. Multiplying the four blocks gives X = W − Y ρY .
-                         0 −i
-                              
-
+To check it, take Y = 0i −i   on the safe. Multiplying the four blocks gives X = W − Y ρY .
+                             
+                           0
 Also ρ ≤ 2W . For a pure vector with box components a, b opposite the two safe labels, test it
 against the vector with components u, v. The squared overlap is at most 2(|⟨u, a⟩|2 + |⟨v, b⟩|2 ),
 which is at most twice the reading of W since ρQ = aa∗ + bb∗ . Add the pure cases with their
@@ -4784,16 +4787,17 @@ discarded traces is at most
 The cross terms in the trace vanish because X− X+ = X+ X− = 0.
 
 
-One test with two labels. Put the two retained tables in separate diagonal blocks of a table
+
+
+                                               86
+One test with two labels. Put the two retained tables in separate diagonal blocks of a table
 J. This keeps the signs apart. Write w = Tr J. The test reads P on the first block and I − P
 on the second. Wash or add noise to the box, leaving the block label alone. After washing, its
 yes weight r on EJ is at least m − δ/2 ≥ δ/2. After noise its yes weight v on N J is at most the
 actual loss (5). In particular δ/2 ≤ w ≤ 2.
 We can pay for J/w out of the original coherence. The state G = (W ⊕ W )/4 is just the box
 with two independent fair bits. So C(G) ≤ C(ρ) by discarding the safe and adding these bits in
-
-                                               86
-the comparison with the wash. Also J ≤ 4aG. Hence G is a mixture of J/w with probability
+the comparison with the wash. Also J ≤ 4aG. Hence G is a mixture of J/w with probability
 w/(4a) and a second state given by the normalized remainder. The average coherence of a
 two-state mixture’s ingredients is at most the mixture’s coherence plus ln 2. Indeed for a mixture
 G = pi Gi the entropy increase over the average is pi D(Gi ∥G). This lies between zero and
@@ -4801,9 +4805,7 @@ G = pi Gi the entropy increase over the average is pi D(Gi ∥G). This lies betw
 
 the entropy of the weights since G ≥ pi Gi and log preserves order (use a positive regularization
 at zero). Apply the lower bound after washing and the upper one before washing. Thus
-
                                      wC(J/w) ≤ 4a(C(ρ) + ln 2).
-
 Apply (*) to J/w and read the two-label test. Its binary comparison, multiplied by w, is at least
 r ln(w/v) − w ln 2, by expanding it and dropping the nonnegative cost of the no outcome. This
 gives
@@ -4819,7 +4821,6 @@ with λ = 4p(1 − p). The uniform state is fixed by every allowed intermediate 
 comparison with it shows that entropy cannot fall between layers. Thus the sum of the starting
 coherences is at most (n+1) ln 2/λ. All the losses of m together are at most 1/2. The exponential
 is convex. For T > 0 its value at the average cannot exceed its average value. We get
-
                                     B(n + 1) ln 2                       B(n + 1) ln 2
                                                
                 2 ≥ T A exp                              T ln(2AT ) ≤
@@ -4842,26 +4843,23 @@ have to keep alongside it so I can go backwards? The middle position. Minus, plu
 me the same note and the opposite answer. The note tells me nothing about which of the two
 answers I had.
 
-                           Three directions     Keep     Note to keep too
-                               +−+               +           middle
-                               −+−               −           middle
-                               +++               +             none
-                               −−−               −             none
+                          Three directions      Keep     Note to keep too
+                              +−+                +           middle
+                              −+−                −           middle
+                              +++                +             none
+                              −−−                −             none
 
-
-For l places send each string to its majority and the set of minority positions. There are 2l−1 such
+                                                    87
+For l places send each string to its majority and the set of minority positions. There are 2l−1 such
 sets, one for each complementary pair. Use l − 1 wires to label them in the ordinary basis. This
 bijection between orthonormal bases is a unitary. For any fixed flip pattern the note is identical
 on both encoded directions. The majority wire therefore carries the whole input, including its
-
-
-                                                    87
-ties to the safe, with a logical sign flip exactly when more than half the coins flipped. Swap
+ties to the safe, with a logical sign flip exactly when more than half the coins flipped. Swap
 it into the next waiting block and repeat. Encoding with blank wires extends to a unitary by
 completing the two orthonormal lists to bases. Leave the notes in the box. The last decoder can
 ignore them.
 Let j count the flips in one block. On failure ((1 − p)/p)j−l/2 ≥ 1. Its average is (2 p(1 − p))l
-                                                                                            p
+                                                                                           p
 
 by multiplying the independent coin averages. Choose the least positive odd l making this at
 most (1/2 − δ)/n. The base is strictly below one, so l grows at most as a constant times ln n for
@@ -4897,7 +4895,7 @@ states holding the fixed value, with F (x) ∈ Z for every x. Let s1 , . . . , s
 of them in Z, with F (s) = s for each start s ∈ Z. Let T ≥ 0 and suppose the promise: for all
 starts s, s′ and 0 ≤ i, j < T , F (F i (s)) = F (F j (s′ )) ⇒ F i (s) = F j (s′ ). Then
 
-                                        |S| ≥ N + T (N − L).
+                                       |S| ≥ N + T (N − L).
 
 The bound is attained except when N > 0 and L = T = 0. In that case the exact minimum is
 N + 1. For L = 1 the least number   of states is 1 + (T + 1)(N − 1), and a memory of B bits
@@ -4906,20 +4904,17 @@ needs B ≥ log2 1 + (T + 1)(N − 1) .
 
 
 Proof. Walking back: if F i (s) = F j (s′ ) with i ≤ j ≤ T , then s = F j−i (s′ ), by applying the
-promise i times. Consider the positions (s, k) with 0 ≤ k ≤ T for each start s ∈       / Z, and (s, 0) for
-each start s ∈ Z: there are N + T (N − L) of them. Suppose F (s) = F (s ) for two positions,
-                                                                         i       j   ′
+promise i times. Consider the positions (s, k) with 0 ≤ k ≤ T for each start s ∈     / Z, and (s, 0) for
+each start s ∈ Z: there are N + T (N − L) of them. Suppose F i (s) = F j (s′ ) for two positions,
+i ≤ j. If s, s′ ∈
+                / Z, then s = F j−i (s′ ), which lies in Z if j > i; so j = i and s = s′ . If s ∈ Z, then
 
-i ≤ j. If s, s′ ∈/ Z, then s = F j−i (s′ ), which lies in Z if j > i; so j = i and s = s′ . If s ∈ Z, then
-i = 0 and F (s) = s = F j (s′ ), so walking back j steps gives s = s′ . If s′ ∈ Z, then j = 0 = i
-               j
-
+                                                   88
+i = 0 and F j (s) = s = F j (s′ ), so walking back j steps gives s = s′ . If s′ ∈ Z, then j = 0 = i
 and s = s′ . So the positions give distinct states. For attainment, give each start in Z one state,
 fixed by F , and each other start a row of T + 1 states, the first being the start and the others
 in Z, with F walking the row and sending its last state to a start in Z (or to itself if L = 0
-
-                                                   88
-and T > 0). Steps from states reached in fewer than T repetitions land on distinct states. If
+and T > 0). Steps from states reached in fewer than T repetitions land on distinct states. If
 N > 0 and L = T = 0, the total map must still send a start into Z. That target is outside the
 N starts. One extra state suffices: mark it resting and send every state to it. At zero presses the
 injectivity promise is empty. For N = 0 the empty state set and its empty map attain zero.
@@ -4970,12 +4965,11 @@ at every start if and only if there is a real function P with
 
 The least such function is the supremum of demands at each start.
 
-Proof. Induct backwards from the reserve, adding the first edge charge to the bound on the
+                                                  89
+Proof. Induct backwards from the reserve, adding the first edge charge to the bound on the
 remaining walk. Thus every such P bounds every demand. Conversely take the indicated
 suprema, which exist by boundedness and the empty walks. Those walks give the first inequality.
-
-                                                  89
-Prepending an edge shows that P (s)−c bounds every demand at t, hence bounds their supremum.
+Prepending an edge shows that P (s)−c bounds every demand at t, hence bounds their supremum.
 This proves the second inequality and minimality, even with infinitely many choices and no
 maximizing walk.
 
@@ -4987,15 +4981,11 @@ contributes only one distinguishable value. With a free external clock selecting
 tations, for T ≥ 1 the first press still needs 1 + k, and the one-press construction followed by
 identities attains it. Thus the legal transformations matter even with the same observed rises
 and the same toll. The scalar inequalities by themselves do not produce a realization.
-
 Corollary 24.10 (Room after the last noise layer). [shown] For T ≥ 1 layers numbered 0
 through m = T − 1, let Sj , Nj be entropy before and after noise and Cj , Dj the corresponding
 coherences. Suppose
-
             Nj − Sj = Cj − Dj ,    L ≤ Dj ≤ aCj ,     0 ≤ a ≤ 1,      Nm + Dm ≤ M.
-
 If Nj ≤ Sj+1 + uj+1 − uj for j < m, then
-
                             ((1 − a)T + a)L ≤ a(M − S0 + um − u0 ).
 
 Proof. Every layer costs at least (1 − a)L in scaled units since a(Nj − Sj ) = aCj − aDj ≥
@@ -5013,20 +5003,16 @@ At a = 0 a positive length is impossible. The last comparison precedes decoding,
 be unital.
 
 Argued in Chapter H.1 of the book.
-
 Definition 24.11 (Two levers). [chosen] A two-lever box is a set S with a reading r : S → {0, 1, 2}
 and maps F, G : S → S with r(F (x)) = 0 if r(x) = 1 and r(F (x)) = r(x) otherwise, and
 r(G(x)) = 0 if r(x) = 2 and r(G(x)) = r(x) otherwise, with starts z, a, b reading 0, 1, 2. Rt
 is the set of states reached from a start by at most t pulls of F or G. The box keeps states
 apart through horizon T when F and G are each one-to-one on RT −1 . The levers commute when
 F (G(x)) = G(F (x)) for every x ∈ S.
-
 Lemma 24.12 (An idle lever that moves a start). [shown] Let T ≥ 1, let F be one-to-one on
 RT −1 , and suppose G(a) ̸= a. Then the 2T + 3 states a, G(a), b, F T z, F k a for 1 ≤ k ≤ T and
 F k G(a) for 1 ≤ k ≤ T − 1 are distinct and lie in RT . Likewise with the levers swapped when
 F (b) ̸= b. Commuting is not assumed.
-
-
 
                                                 90
 Proof. Put a′ = G(a); it reads 1, differs from a, and lies in R1 . If x ∈ Rt , y ∈ Ru , t + i ≤ T ,

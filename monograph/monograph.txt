@@ -22789,24 +22789,30 @@ Hence
                              D ( A∥ B) − D ( R∥ M ) ≥ D ( As ∥ R) − s2 h + Tr As Hs
                                                    ≥ (1 − g) f (s) − Kc ≥ f (d) − Kc.
               Those are (3), (4) and (2), in that order. This proves (1).
-                 Start both entries at the same state. For each bit in turn, fully wash the first entry
-              on that bit and set the second to d on that bit. Each charge c in (1) is exactly the
-              rise in entropy of the first entry. They add to C ( A). The starting comparison was
-              zero. That proves (*) for strictly positive states. For a singular state mix in a fraction
-              ϵ of the uniform state first. The two finished tables have the same support because
-              both are mixtures of all the sign patterns with strictly positive weights. On that
-              support the logarithms converge as ϵ goes to zero. Off it both entries are identical.
-              Entropy is continuous since x ln x tends to zero at zero. This proves (*) in full. The
-              same proof works for commuting mirrors on any finite space, including two separate
-              copies of the box with the same flips on both.
+                 What if some directions have weight zero? A finite D ( A∥ B) requires every
+              direction killed by B to be killed by A. Otherwise the right side in (1) is infinite. This
+              inclusion survives the two washes. A vector has zero weight in a positive mixture
+              exactly when it has zero weight in every ingredient. Both settings give positive
+              weight to doing nothing and to reflecting. Also R kills only directions killed by A.
+                 Mix the same fraction ϵ of the uniform state into each input. It passes unchanged
+              through both washes. In each comparison, on the kernel of the second table both
+              new entries are identical. On its support the second logarithm converges as ϵ tends
+              to zero. For the first table use continuity of x ln x at zero. Thus (1) holds even with
+              missing directions.
+                 Now start both entries at A. For each bit in turn fully wash the first entry and
+              set the second to d on that bit. The charges c are the successive rises in entropy of
+              the first entry. They add to C ( A). The starting comparison was zero. That proves
+              (*), also for commuting mirrors on any finite space, including two copies of the box
+              with the same flips on both.
                  Try (*) with ordinary probabilities on binary strings. Mirror one digit by exchang-
               ing its two values. Use diagonal tables. The full wash gives the uniform law. If a
-              set has uniform probability at least half and noisy probability q, testing membership
-              gives − 12 ln q − ln 2 ≤ KC ( A). Here C ( A) is the starting entropy shortage from
-              uniform. The same comparison will do the work for a quantum test whose entries
-              needn’t share any reading basis.
                                               H.3 What if we spend almost nothing on the next tick?   575
 
+
+set has uniform probability at least half and noisy probability q, testing membership
+gives − 12 ln q − ln 2 ≤ KC ( A). Here C ( A) is the starting entropy shortage from
+uniform. The same comparison will do the work for a quantum test whose entries
+needn’t share any reading basis.
 
 How much of the pair is left? Write ρ for the state of safe and box just before
 a tick. Swap the safe’s two indices in each matrix entry, leaving the box indices
@@ -22845,18 +22851,18 @@ To check it, take Y = 0i −0i on the safe. Multiplying the four blocks gives X 
 W − YρY. Also ρ ≤ 2W. For a pure vector with box components a, b opposite the
 two safe labels, test it against the vector with components u, v. The squared overlap
 is at most 2(|⟨u, a⟩|2 + |⟨v, b⟩|2 ), which is at most twice the reading of W since
-ρQ = aa∗ + bb∗ . Add the pure cases with their probabilities. As Y preserves W, both
-bounds follow.
-    Work on the support of W. The bounds force X to vanish on the kernel, since
-both W + X and W − X are positive and have zero reading there. Squaring
 576   H The count for a sealed quantum memory
 
 
+              ρQ = aa∗ + bb∗ . Add the pure cases with their probabilities. As Y preserves W, both
+              bounds follow.
+                 Work on the support of W. The bounds force X to vanish on the kernel, since
+              both W + X and W − X are positive and have zero reading there. Squaring
               W −1/2 XW −1/2 gives at most I. Consequently XW −1 X ≤ W. This step doesn’t
               say that X+ and X− are each below W.
                  Take a = 4/δ. For either part D = X+ or X− keep
-                                                                 −1 1/2
-                                 JD = D1/2 I + D1/2 W −1 D1/2 /a    D .
+                                                                   −1 1/2
+                                  JD = D1/2 I + D1/2 W −1 D1/2 /a        D .
               Here are the three comparisons we need.
 
                              0 ≤ JD ≤ D,        JD ≤ aW,      D − JD ≤ DW −1 D/a.
@@ -22865,8 +22871,8 @@ both W + X and W − X are positive and have zero reading there. Squaring
               the middle one put B = W −1/2 D1/2 / a. After conjugation and division by a the
               retained table becomes B( I + B∗ B)−1 B∗ = I − ( I + BB∗ )−1 ≤ I. Return zeros on
               the kernel. The sum of the two discarded traces is at most
-                                          Tr( XW −1 X )/a ≤ 2/a = δ/2.
 
+                                          Tr( XW −1 X )/a ≤ 2/a = δ/2.
               The cross terms in the trace vanish because X− X+ = X+ X− = 0.
 
               One test with two labels. Put the two retained tables in separate diagonal blocks
@@ -22885,17 +22891,17 @@ both W + X and W − X are positive and have zero reading there. Squaring
               at zero). Apply the lower bound after washing and the upper one before washing.
               Thus
                                            wC ( J/w) ≤ 4a(C (ρ) + ln 2).
-
               Apply (*) to J/w and read the two-label test. Its binary comparison, multiplied by
               w, is at least r ln(w/v) − w ln 2, by expanding it and dropping the nonnegative cost
-              of the no outcome. This gives
-                                     δ
-                                       ln(w/v) ≤ 4aK (C (ρ) + ln 2) + 2 ln 2.
-                                     2
-              Write B = 8aK/δ and A = (δ/2) exp(−( B + 4/δ) ln 2). Every tick therefore loses
-              at least A exp(− BC (ρ)) of m. No choice about the next control can refund it.
                                                 H.3 What if we spend almost nothing on the next tick?   577
 
+
+of the no outcome. This gives
+                       δ
+                         ln(w/v) ≤ 4aK (C (ρ) + ln 2) + 2 ln 2.
+                       2
+Write B = 8aK/δ and A = (δ/2) exp(−( B + 4/δ) ln 2). Every tick therefore loses
+at least A exp(− BC (ρ)) of m. No choice about the next control can refund it.
 
 Counting both ways. By the staircase proof each noise layer gains at least λC (ρ)
 in entropy, with λ = 4p(1 − p). The uniform state is fixed by every allowed
@@ -22905,8 +22911,10 @@ losses of m together are at most 1/2. The exponential is convex. For T > 0 its v
 at the average cannot exceed its average value. We get
                                           
           1                 B(n + 1) ln 2                    B(n + 1) ln 2
-          2 ≥  TA exp    −                   , T ln(2AT ) ≤                .
-                                  λT                              λ
+          2 ≥ TA exp −            λT
+                                             , T ln(2AT ) ≤
+                                                                  λ
+                                                                           .
           √
 For T ≥ n the logarithm on the left is at least (ln n)/4 once n is large enough.
 Smaller T already fit the claimed ceiling. The constants are poor for small boxes.
@@ -22918,36 +22926,35 @@ odd length l. Waiting blocks sit in ordinary zeros, which survive every sign fli
 the first block encode the plus direction as all plus and the minus direction as all
 minus. Encode a superposition by the same linear rule. A sign flip in the ordinary
 basis exchanges plus and minus.
-    With three slots, suppose I see plus, minus, plus. I’d like to keep the majority, plus.
+   With three slots, suppose I see plus, minus, plus. I’d like to keep the majority, plus.
 What do I have to keep alongside it so I can go backwards? The middle position.
 Minus, plus, minus gives me the same note and the opposite answer. The note tells
 me nothing about which of the two answers I had.
-                       Three directions Keep Note to keep too
-                            +−+            +           middle
-                            −+−            −           middle
-                            +++            +             none
-                            −−−            −             none
-    For l places send each string to its majority and the set of minority positions.
+                      Three directions Keep Note to keep too
+                          +−+             +           middle
+                          −+−             −           middle
+                          +++             +             none
+                          −−−             −             none
+   For l places send each string to its majority and the set of minority positions.
 There are 2l −1 such sets, one for each complementary pair. Use l − 1 wires to label
 them in the ordinary basis. This bijection between orthonormal bases is a unitary.
 For any fixed flip pattern the note is identical on both encoded directions. The
 majority wire therefore carries the whole input, including its ties to the safe, with
 a logical sign flip exactly when more than half the coins flipped. Swap it into the
-next waiting block and repeat. Encoding with blank wires extends to a unitary by
-completing the two orthonormal lists to bases. Leave the notes in the box. The last
-decoder can ignore them.
-    Let
-     p j count the   flips in one block. On failure ((1 − p)/p) j−l/2 ≥ 1. Its average
-                  l
-is (2 p(1 − p)) by multiplying the independent coin averages. Choose the least
-positive odd l making this at most (1/2 − δ)/n. The base is strictly below one, so l
 578   H The count for a sealed quantum memory
 
 
+              next waiting block and repeat. Encoding with blank wires extends to a unitary by
+              completing the two orthonormal lists to bases. Leave the notes in the box. The last
+              decoder can ignore them.
+                  Let
+                   p j count the  flips in one block. On failure ((1 − p)/p) j−l/2 ≥ 1. Its average
+              is (2 p(1 − p))l by multiplying the independent coin averages. Choose the least
+              positive odd l making this at most (1/2 − δ)/n. The base is strictly below one, so l
               grows at most as a constant times ln n for large n. In ⌊n/l ⌋ rounds the chance that
               even one majority fails is at most 1/2 − δ by addition. With none the pair is perfect.
               That proves the lower bound with every used wire accounted for.
-                 For 1/2 < p < 1 undo a known sign flip on every wire after each layer and use
+                  For 1/2 < p < 1 undo a known sign flip on every wire after each layer and use
               1 − p. At p = 1/2 one tick washes everything. At zero or one the noise is reversible.
               Letting the target approach half as the box grows would also change the question.
 

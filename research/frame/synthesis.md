@@ -192,21 +192,68 @@ b = 2√(p(1−p)), it uses the sufficient odd length
 2⌈ln n/(−ln b)⌉ + 1. Put R = 2/(−ln b) + 3 and ε = 1/2 − δ.
 Once ln n ≥ max(1, −ln ε) and √n ≥ 2R, complete blocks give at least
 n/(2R ln n) votes with the sum of their error bounds at most ε.
-The basis change and the noisy quantum run still need to be connected
-to these counts formally.
+
+[Vote](Vote.lean) gives the coordinates of the sign basis and proves
+orthogonality by multiplying the two-term sums at the individual
+sites. The sum over fixed flip patterns is exactly the action of the
+book's phase channel on each entry, including the entries joining
+different reference labels. For any one pattern, decoding the two
+encoded directions gives the same note. The proof follows an arbitrary
+pair of complex amplitudes for each reference label, so it checks what
+happens to a superposition. The weight of patterns that interchange
+the logical directions is precisely the failure sum in Majority.
+
+It remains to implement these coordinate operations as channels
+on the sealed register, prove the full density matrix calculation
+through decoding and iterate with the used notes still present.
+The [six-wire test](../../tests/test_phase_lifetime.py) traces out the
+notes only at the final reading. With two independent three-wire votes
+and single-vote error q, the final logical error is 2q(1−q). A second
+logical flip cancels the first.
 
 [Spill](Spill.lean) uses finite Hermitian matrices. It constructs the
 negative spectral projection, proves (5) and monotonicity for positive
 trace-preserving linear maps, and bounds the effect of removing part
 of each sign. Its final estimate converts a test score into a lower
 bound on negative mass when the test operator lies between minus and
-plus half the identity. It does not yet derive those order bounds for
-the transposed Bell projector, the positivity of the full wash, the
-discarded mass estimate or the reverse entropy comparison. It does
-not identify negative mass with the best possible decoding probability.
+plus half the identity. The test gives a bound on what can
+be decoded. Equality with the best decoder is unnecessary.
 
-Run `python3 research/frame/check_two_budgets.py`
-with the book's Lean environment installed. [Numerical tests](../../tests/test_phase_lifetime.py)
+[PairTest](PairTest.lean) now proves these order bounds for the
+transposed Bell projector by squaring the swap divided by two. It
+starts with the exact negative mass of the pair, transports the
+transpose through local channels, and proves positivity after a full
+wash. The measured overlap at the end bounds the mass from below at
+every earlier tick. This is why the same before-and-after comparison
+can be used even if the controller changes from one tick to the next.
+
+[Events](Events.lean) telescopes a one-site comparison through the
+actual phase channels and proves the measured binary event estimate,
+including the zero-probability cases. [Labels](Labels.lean) joins the
+retained parts in two diagonal blocks, normalizes them and constructs
+one binary measurement. Noise acts inside each block. The same test
+therefore reads the two wrong-sign weights for either noise setting.
+[Joined](Joined.lean) then
+proves a conditional ceiling for arbitrary local encoding and decoding
+and unital intermediate controls. The finite inequality is
+T ln(2AT) ≤ slope · (n+1). The constants are given in that file.
+Three inputs are still required in Lean.
+
+* MIRROR must prove `Events.One` for arbitrary supported pairs with
+  the same K at every box size for fixed noise. A different K for
+  each n would give a finite estimate without the claimed order.
+* PHASE-CUT must prove `Joined.charged`. Choose both retained
+  parts before choosing the test. Prove the discarded trace bound
+  and the entropy bound for their normalized block matrix, including
+  when the box has directions of zero weight.
+* MEMORY must supply `SealedMemory.SingleSiteDial` from the first
+  staircase in Appendix H. Its direction differs from MIRROR.
+
+PHASE-CODE tracks the matching coherent construction above. Run
+`lake build ThieleBook.SealedMemory` in `monograph/checks/lean`, then
+`python3 research/frame/check_two_budgets.py` at the project root.
+The script rebuilds the eight research modules in dependency order.
+[Numerical tests](../../tests/test_phase_lifetime.py)
 exercise the missing matrix steps on finite examples. Neither
 establishes the full operator theorem or the quantum construction. Recheck
 those, the earlier staircase, the primary problem statement in
