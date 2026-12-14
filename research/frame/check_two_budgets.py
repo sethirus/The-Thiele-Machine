@@ -42,6 +42,12 @@ THEOREMS = {
     "Blend": ("cost", "identity", "mixture", "first", "price"),
     "Fresh": ("apply", "wash", "comm", "less", "fair"),
     "Charge": ("dominate", "paid", "upper"),
+    "Compare": ("first", "both"),
+    "Probe": ("receipt",),
+    "Positive": ("step",),
+    "Smooth": ("cost", "pass"),
+    "Uniform": ("ranges", "one"),
+    "Lifetime": ("order",),
 }
 
 
@@ -51,7 +57,8 @@ CONSTRUCTION = ("Spill", "PairTest", "Majority", "Vote", "Bank", "Move",
 
 ESTIMATE = ("Bend", "Arc", "Shape", "Edge", "Site")
 SITE = (*ESTIMATE, "Linked")
-MIRROR = (*ESTIMATE, "Secant", "Squeeze", "Tilt", "Dial")
+MIRROR = (*ESTIMATE, "Secant", "Squeeze", "Tilt", "Dial", "Events", "TwoBudgets",
+          "Compare", "Probe", "Positive", "Smooth", "Uniform")
 
 
 RETAINED = (*ESTIMATE, "Spill", "PairTest", "Labels", "Events", "TwoBudgets", "Joined",
@@ -68,7 +75,7 @@ def main():
     mode.add_argument("--site", action="store_true",
                       help="Check the single-site estimate and its applications to 91b and 92c")
     mode.add_argument("--mirror", action="store_true",
-                      help="Check partial results toward the reverse comparison")
+                      help="Check the dimension-independent reverse comparison")
     args = parser.parse_args()
     modules = (SITE if args.site else MIRROR if args.mirror
                else CONSTRUCTION if args.construction
@@ -87,8 +94,8 @@ def main():
             if result.returncode or result.stdout.splitlines() != expected:
                 raise RuntimeError(f"Unexpected proof report for {module}:\n" + result.stdout)
             print(f"{module} checked {', '.join(names)}.", flush=True)
-    if "Charge" in modules or args.mirror:
-        print("The sharper upper estimate in 91d still needs Events.One.")
+    if "Lifetime" in modules:
+        print("Both inequalities checked in the sealed protocol. Priority requires separate evidence.")
 
 
 if __name__ == "__main__":

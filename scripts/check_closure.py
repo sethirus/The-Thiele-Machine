@@ -778,7 +778,7 @@ def replay_phase_code(root: Path) -> str:
 WRITTEN = {
     BOOK: "17f86f958be9a32cfa7bc65146b499f38623f38fa2e53cf792c702a993bb9df8",
     SPEC: "43e9cd7c942c8bcdc15f8b266282b16eebb6cdb518d973db8be4338bcc377c2f",
-    MAP: "4ce5defdf6523f5ce0717ac36f4685aaeb03cc1ac337da4d83501d61cda484d7",
+    MAP: "e8d39a298f0cfffcaac71b970829828337d250f04def390a1a078abf079ad046",
 }
 
 TREE_BRANCHES = {
@@ -1065,7 +1065,7 @@ REVIEWS = {
             **WRITTEN,
             **{name: pin for name, pin in ROOM_EVIDENCE.items() if name.startswith(LEAN + "/")},
             "monograph/phase_lifetime.tex": "5e758bbb559fe56bd06f670692006a606e4f5650d43ce786d70d0c9d140efcdf",
-            "research/frame/check_two_budgets.py": "36d44126f6a297c5ae4e8c9fc1c6c47d6e89738b5cb3b61d8c2970e72147ab5b",
+            "research/frame/check_two_budgets.py": "688f624efe291440f7f2ed8fdaadc9be9e499992c4b8427c2590821e53cd31e9",
             "tests/test_phase_lifetime.py": "f9a2dded57d5cbb93c73df304126794f1f5e8dc3a82b4b5cb33c8b4b61e0146e",
             "tests/conftest.py": "f6ee292b3b13e5e3edc328a163430e0fc7d6e06bde711b256fb247ae80a55522",
             "research/frame/Spill.lean": "c0aa0b8121608edf26ff216fa6de4f2092f7f046c22a4d6a4ed6b02dc9251d14",
@@ -1090,7 +1090,7 @@ REVIEWS = {
             **WRITTEN,
             **{name: pin for name, pin in ROOM_EVIDENCE.items() if name.startswith(LEAN + "/")},
             "monograph/phase_lifetime.tex": "5e758bbb559fe56bd06f670692006a606e4f5650d43ce786d70d0c9d140efcdf",
-            "research/frame/check_two_budgets.py": "36d44126f6a297c5ae4e8c9fc1c6c47d6e89738b5cb3b61d8c2970e72147ab5b",
+            "research/frame/check_two_budgets.py": "688f624efe291440f7f2ed8fdaadc9be9e499992c4b8427c2590821e53cd31e9",
             "tests/test_phase_lifetime.py": "f9a2dded57d5cbb93c73df304126794f1f5e8dc3a82b4b5cb33c8b4b61e0146e",
             "tests/conftest.py": "f6ee292b3b13e5e3edc328a163430e0fc7d6e06bde711b256fb247ae80a55522",
             "research/frame/Spill.lean": "c0aa0b8121608edf26ff216fa6de4f2092f7f046c22a4d6a4ed6b02dc9251d14",
@@ -1176,7 +1176,7 @@ REVIEWS = {
             **ROOM_EVIDENCE,
             **SITE_EVIDENCE,
             "research/frame/Linked.lean": "9b40549c0c4fe752d6deab341e6bfaac6b6e6d64ff6b49d2b1961a989ef87f30",
-            "research/frame/check_two_budgets.py": "36d44126f6a297c5ae4e8c9fc1c6c47d6e89738b5cb3b61d8c2970e72147ab5b",
+            "research/frame/check_two_budgets.py": "688f624efe291440f7f2ed8fdaadc9be9e499992c4b8427c2590821e53cd31e9",
         },
         replay_reserve_claim,
         requires=(RESERVE,),

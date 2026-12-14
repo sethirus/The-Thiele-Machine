@@ -224,6 +224,8 @@ Read the first column as a permanent identifier. Links point to the strongest cu
 
 - MIRROR. [Two settings of the dial](research/frame/synthesis.md#checking-the-reverse-comparison-with-two-settings) give a second route to the constant printed in (1). Lean checks the bounds on the matrix error at both settings, the reflection, the binary measurement inequality and the final scalar limit. Joining both receipts to the channel comparison and treating singular second arguments remain open. The earlier square bound alone cannot do this job.
 
+- PHASE-GENERAL, MIRROR and 91d. [Uniform.one](research/frame/Uniform.lean) chooses the same price before seeing the size, either input or the Boolean sign label. [Smooth](research/frame/Smooth.lean) removes the restriction on the second input. [Lifetime.sealed](research/frame/Lifetime.lean) puts the construction and ceiling in the same original protocol. At fixed independent noise and fixed target strictly between half and one the two bounds agree in order, n/ln n. [Replay, constants and limits](research/frame/synthesis.md#matching-lifetimes). Keep 91d in draft pending full replay and review. The classical mapping, the independent comparison with prior work and the separate SYNTHESIS and BREAKTHROUGH decisions remain open.
+
 ### Evidence already available
 
 The following describes the earlier edition's proof scopes. The new completion register above controls sign-off.

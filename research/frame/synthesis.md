@@ -73,11 +73,11 @@ In a sealed quantum memory the distinction to keep is whether a stored
 half of an entangled pair can still pass the final joint test. The
 [current proof](../papers/sealed_dephasing.tex) charges each independent
 phase-noise layer against the finite entropy allowance. The term for
-stopping keeps the last layer honest. An open target is to determine
-the asymptotic lifetime at fixed noise and target fidelity. Compare the
-linear ceiling and the proposed scale of n divided by log n under the
-same controls. Verify the literature and the attainable direction
-separately. A better constant in one example would leave this gap open.
+stopping keeps the last layer honest. The [two-sided result](#matching-lifetimes) goes further
+by tracking the decline of a second quantity. Compare the linear
+ceiling with n divided by log n at the same fixed noise and target
+fidelity. Their ratio grows without bound. The literature comparison
+and the independent review remain open.
 
 A useful attack is to price the loss of recoverability **over a whole
 run**. For example, move a candidate decoder back one step by composing
@@ -382,10 +382,10 @@ proves a conditional ceiling for arbitrary local encoding and decoding
 and unital intermediate controls. The finite inequality is
 T ln(2AT) ≤ slope · (n+1). The constants are given in that file.
 [Charge.upper](Charge.lean) supplies both the retained parts and the
-one-site entropy estimate. MIRROR must still prove `Events.One` for
-arbitrary supported pairs with the same K at every box size for fixed
-noise. A different K for each n would give a finite estimate without
-the claimed order.
+one-site entropy estimate. [Uniform.one](Uniform.lean) supplies
+`Events.One` with K fixed before choosing the dimension, label or
+either state. A different K for each n would give a finite estimate
+without the claimed order.
 
 ### How much of one bit survives?
 
@@ -463,8 +463,57 @@ checks the mean and the real limit. [Dial](Dial.lean) identifies the
 two phase settings and proves the reflection identity by applying data
 processing in both directions. [Tilt](Tilt.lean) proves the binary
 inequality before (4), including outcomes of probability zero.
-We still have to supply these pieces to the two receipts for arbitrary
-states, handle singular comparison tables and check `Events.One`.
+[Compare.first and Compare.both](Compare.lean) check the two
+data-processing steps. [Probe](Probe.lean) takes the very same positive
+error matrix, divides it by b(t) and constructs the binary measurement.
+[Positive.step](Positive.lean) combines the inequalities for any first
+input and a strictly positive second input. For this step the positivity
+of its reflection is supplied explicitly too.
+
+[Both editions](../../monograph/phase_lifetime.tex) regularize both inputs.
+The [Lean proof](Smooth.lean) can leave the first one alone. Mix the
+second state B with a fraction t of the uniform state. The result B′
+and its reflection have strictly positive weights. Since B ≤ B′/(1−t),
+the incoming relative entropy rises by at most ln(1/(1−t)). This tends
+to zero. The comparison on the output side is lower semicontinuous
+as the second state varies. If its value at the limit were too large,
+choose a number strictly between the proposed bound and that value.
+For all sufficiently small t the output would exceed this number while
+the bound would be smaller. This contradicts the positive case even
+if the limiting comparison were infinite.
+
+[Uniform.one](Uniform.lean) therefore accepts any two inputs with
+finite incoming comparison. For a general self-adjoint involution,
+choose a basis of its two sign spaces. In these coordinates the label
+is the Boolean sign at each index. The one-site statement in Lean uses
+these coordinates. The memory application already has them. Iterating
+over the sites uses [Events.telescope](Events.lean).
+
+### Matching lifetimes
+
+Choose a phase flip probability p strictly between 0 and 1/2. Choose
+a required chance 1/2 + δ of passing the joint Bell test, with
+0 < δ < 1/2. Hold both choices fixed as the memory grows.
+
+[Lifetime.sealed](Lifetime.lean) states both bounds using the original
+encoding, run, return channel and measurement. It chooses positive
+constants c and C and a threshold N **before** choosing the number n
+of memory qubits. For every n ≥ N the following two statements hold.
+
+* There is a unitary control sequence and a successful storage time
+  of at least c n/ln n. The encoder and decoder act on the box alone.
+* For every encoder, control sequence preserving the uniform state,
+  decoder and time T, passing with the required chance implies
+  T ≤ C n/ln n. This includes the unitary case.
+
+The upper bound counts each drop of negative mass just once. The
+lower bound keeps all old notes inside the memory. A decoder is
+free to discard the notes at the end. New blank qubits during the
+run, dependence between the flips, and targets that change with n
+are outside this statement. The constants need not agree. The result
+settles an order of growth in the model and gives no exact optimum
+for a particular memory. A separate comparison must establish what
+was known for this exact model.
 
 ### Replay
 
@@ -474,13 +523,14 @@ The script rebuilds the research modules in dependency order. Add
 `--construction` for the sealed majority construction, `--site` for
 the entropy estimate and its three applications, or `--retained`
 for the retained parts and the remaining conditional ceiling.
-Use `--mirror` for the partial reverse comparison above.
+Use `--mirror` for the reverse comparison above. Omit the switches
+to check the combined theorem.
 The replay checks the exact assumption output for each named theorem.
 The final statement in the original notation has its own guarded
 assumption report. The upstream quantum library contains unfinished
 lemmas. Any dependency on those placeholders would fail these checks.
 [Numerical tests](../../tests/test_phase_lifetime.py)
-exercise the missing matrix steps on finite examples. Recheck the
+exercise the matrix steps on finite examples. Recheck the
 operator proof, the earlier staircase, the primary problem statement in
 [Quantum Refrigerator](https://arxiv.org/abs/1301.1995), and subsequent
 bounds for the same controls. In particular compare reverse
