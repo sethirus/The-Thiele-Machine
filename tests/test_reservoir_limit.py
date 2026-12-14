@@ -245,3 +245,29 @@ def test_delivery_charge_and_saturation(probabilities):
             assert ratio == pytest.approx(factor)
         else:
             assert ratio < factor
+
+
+def test_past_charge_needs_a_fixed_box():
+    # At the worst per-tick equality the part carried from s ticks ago is t**s.
+    t, c = Q(2, 5), Q(3)
+    b = t*c/(1-t)
+    for s in range(12):
+        for cap in (Q(0), Q(8), b + (1/t)**s):
+            start = cap
+            for _ in range(s):
+                start = t*(start+c)
+            assert start == b + t**s*(cap-b)
+            if cap > 8:
+                assert start == b+1  # A growing cap need not wash out.
+
+
+def test_two_histories_use_half_the_signed_difference():
+    # A coherent start and a classical mixture on two wires.
+    v = np.array([1, 0, 0, 1j])/np.sqrt(2)
+    x = np.outer(v, v.conj())
+    y = np.diag([0., .5, .5, 0.])
+    weight = lambda a: len(a)*np.vdot(a, a).real
+    assert weight(x) == pytest.approx(4.)
+    assert weight(y) == pytest.approx(2.)
+    assert weight((x-y)/2) == pytest.approx(1.5)
+    assert weight(x-y) > max(weight(x), weight(y))

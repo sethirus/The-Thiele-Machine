@@ -332,6 +332,8 @@ Read the first column as a permanent identifier. Links point to the strongest cu
 
 - RESERVOIR-LIMIT. [One fresh delivery](research/frame/reservoir_limit.md#why-the-cost-stays-on-the-books-just-once) now has a Lean upper bound for correlated inputs, with an exact multiplier given by dimension times purity. Equal diagonal blocks attain it on paper. The lifetime proof, source comparison and sign-off remain open.
 
+- RESERVOIR-LIMIT. [A fixed box with a long past](research/frame/reservoir_limit.md#can-the-box-live-on-what-it-started-with) now has a finite remainder and an echo limit for two histories. [PortHistory.suffix](research/frame/PortHistory.lean) carries the resulting allowance into the shared bound. The one-step noise and loss inequalities remain premises. Full channel verification, original sources, independent comparison and both editions remain outstanding.
+
 ### Evidence already available
 
 The following describes the earlier edition's proof scopes. The new completion register above controls sign-off.

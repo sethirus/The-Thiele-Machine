@@ -130,12 +130,43 @@ values with 1/(1+q²) = 1−θ + θ/2. Using (S3),
 
     |Xᵢ₊₁|₂ ≤ |Y|₁^(1−θ) |Y|₂^θ,      hᵢ₊₁ ≤ θ(hᵢ + cᵢ).       (3)
 
-For a single scaled state 2ⁿρ the identical estimate works with
-1-norm one. Its initial log squared norm is at most n ln 2.
-Iterating from s steps in the past gives at most
-θ^s n ln 2 + θ k ln 2/(1−θ). Fix n first and let s go to infinity.
-The triangle inequality on half the difference gives the asserted
-echo bound for h₀. The lower bound for h_T uses |X|₂ ≥ |X|₁.
+## Can the box live on what it started with?
+
+Say the postman started coming last Tuesday. We could have filled
+the entire box with clean paper on Monday. Why should a rule about
+the mail tell us how much we have to write on? We have to carry
+Monday's allowance through the calculation and see what becomes of it.
+
+Keep the box fixed. Write d = 2ⁿ for its dimension and w(Z) = d P(Z).
+For one density matrix ρ, w(ρ) = |dρ|₂² lies between 1 and d by the
+purity bounds above. Count **backwards** from the first common letter.
+Call the state just before that letter ρ₀ and the state s ticks earlier
+ρₛ. An echo history gives such a state at every earlier time. Let
+Hᵢ = ln w(ρᵢ), c = k ln 2 and b = θc/(1−θ).
+
+During the tick from i+1 to i the delivery costs at most c. The scaled
+state has normalized 1-norm one. Thus the same smoothing argument as
+in (3) gives Hᵢ ≤ θ(Hᵢ₊₁ + c). Now b = θ(b+c). Subtract this equality
+and apply the resulting inequality s times to get
+
+    H₀ − b ≤ θ^s (Hₛ − b) ≤ θ^s (ln d − b).
+
+This also gives a finite answer for Tuesday's box. For an entire
+past, let s grow at fixed d. Since 0 < θ < 1 the right side tends to
+zero. Thus w(ρ₀) ≤ exp(b). We need no convergence of the older states
+themselves. If we let the initial log allowance grow like b + θ^(−s),
+the last estimate would still allow one extra unit. That is why we
+take the limit separately for each box.
+
+The other history σ has the same bound even if its letters were
+different all the way back. For each entry use |x−y|² ≤ 2(|x|²+|y|²),
+then sum. The half in the definition of X₀ matters here.
+
+    |X₀|₂² = w(ρ₀−σ₀)/4 ≤ (w(ρ₀)+w(σ₀))/2 ≤ exp(b).
+
+When the final distance exceeds ε the initial difference is nonzero.
+Taking logs gives h₀ ≤ b. At the other end |X_T|₂ ≥ |X_T|₁ > ε
+by Cauchy–Schwarz with normalized trace, so h_T ≥ 2 ln ε.
 
 ## How much of the distinction is lost?
 
@@ -215,8 +246,10 @@ claims a machine can actually reach either time.
 
 [ReservoirLimit.lean](ReservoirLimit.lean) checks the reserve calculation,
 application of the shared theorem, exponent algebra, continuity and
-last arithmetic contradiction. It takes (3) and (4) as inputs. A full
-verification still has to derive those facts from the channels and
-justify the limit for echo histories. The [two-age construction](two_ages.md)
+last arithmetic contradiction. It takes (3) and (4) as inputs. [PortHistory.lean](PortHistory.lean) checks the fixed-box
+limit, the passage to two histories and the resulting bound in (1)
+with b in place of h₀. Its delivery calculation uses the actual
+replacement and unitary. Its noise estimate is a premise. Deriving
+(3) and (4) from the full channel remains open. The [two-age construction](two_ages.md)
 and this ceiling still leave a gap. In particular neither tells us
 whether quantum operations outperform all classical ones.
