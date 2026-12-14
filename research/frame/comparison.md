@@ -1,0 +1,76 @@
+# What decision changes if we count the second loss?
+
+Try to keep half a Bell pair for one tick per wire. Give every
+memory wire an independent one-in-four chance of a sign flip on
+each tick. Ask for a three-in-four chance of passing the final Bell
+test. Can we rule this out even with pure initial storage and the
+best choice of code?
+
+Here's a comparison with the earlier estimate in this project.
+At every size from **2¹⁰⁷⁷¹ wires** up, the old inequality leaves
+one tick per wire possible on paper. The two-budget inequality
+rules it out. That number is enormous. It is a sufficient threshold
+from rounding the constants outwards. It says nothing about the
+first size where the estimates part company.
+
+## The same job on both sides
+
+An isolated reference qubit stays out of the computation. A channel
+encodes its partner into n qubits. Independent phase noise acts on
+all n each tick. Between ticks any channel on the n qubits preserving
+the uniform state is allowed. No outside notes come back later.
+The final decoder can be any channel on those qubits. For the comparison
+take a pure initial joint state. That makes the right side of the
+earlier inequality as large as possible.
+Both upper tests apply there. Increasing that entropy tightens the
+earlier test, so the comparison below is specifically for a pure start.
+
+With F = 3/4, put L = 1 − h₂(F). The [earlier last-layer test](../papers/sealed_dephasing.tex)
+with (1 − 2p)² = 1/4 reads
+
+    (3T + 1)L ≤ n + 1.
+
+The actual L is (3/4) log₂ 3 − 1. Since 3³ < 2⁵, L < 1/4.
+So even at T = n the test passes. Passing a necessary test supplies
+no code.
+
+## How large a gap can we exhibit?
+
+Pick any integer r ≥ 0 and put k = 2ʳ. We will rule out even T ≥ n/k
+when log₂ n ≥ 4627 + r + 6144k. For example, to rule out half a tick
+per wire take r = 1 and log₂ n ≥ 16916.
+
+Here are the constants, so that the size in this comparison is
+checkable without a floating-point logarithm. In [the common estimate](synthesis.md#the-bell-and-the-box),
+p = δ = 1/4. The [comparison price](Uniform.lean) uses s = 3/4 and
+g = 5/9. Hence K = (3 + ln 4)·9/5 < 9, using ln 2 < 1. The
+[finite clock](Joined.lean) has B = 32K/δ² < 4608,
+2A = 2^(−B−18) and λ = 4p(1−p) = 3/4. Divide the clock by ln 2.
+For T positive this implies the weaker inequality
+
+    T (log₂ T − 4626) ≤ 6144 (n + 1).
+
+If T ≥ n/k, the parentheses are at least 1 + 6144k. Multiplying
+by T gives at least n/k + 6144n. But n/k ≥ 2^(4627 + 6144k) > 6144.
+That contradicts the inequality, including equality at the threshold.
+
+Try the [alarm clock](Alarm.lean) with the same error chance and a
+budget of n bits. Each round must detect a fair replacement at least
+half the time. The allowed expected number of false alarms is 1/4
+over the entire run without replacements. The same K gives
+
+    T (log₂ T − 1) ≤ 18 n.
+
+Already at log₂ n ≥ 2 + r + 18k, T ≥ n/k would give a left side at
+least n/k + 18n. The two jobs use different units for the loss.
+The shared step is the bound on a test under biased flips from its
+chance under fair flips, followed by adding the loss over time.
+The comparison buys a decision in each model without identifying a
+false alarm with a damaged qubit.
+
+[Check the arithmetic](../../tests/test_clock_comparison.py).
+The proof for all r is above. The checks also try one power of two
+below each sufficient threshold to catch a lost factor or a misplaced
+strict inequality. This compares two results of this project.
+ADVANCE still requires dated primary sources and an independent check
+of the strongest outside result in the same model.

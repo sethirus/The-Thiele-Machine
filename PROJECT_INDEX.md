@@ -239,6 +239,12 @@ Read the first column as a permanent identifier. Links point to the strongest cu
 
 - PHASE-ORBITS. [A drawer with two names](research/frame/OrbitDrawers.lean) constructs the measurement in both editions. Repeated flips may give the same piece. Keeping their names separate makes the permutations exact and dividing the weight among the copies keeps the total unchanged. Meet.ceiling derives the upper bound for a positive fraction of commuting ticks. The [two-wire exception](research/frame/OrbitException.lean) uses the physical encoder and last wire flip. [Keep the wrong votes too](research/frame/OrbitVote.lean) proves commutation at every tick of the attaining construction with all notes present. The fresh combined replay and evidence review are pending.
 
+- PHASE-ORBITS. The [clean replay](research/frame/orbit_replay.md) passed all 285 reports across 36 modules, including the ceiling, a matching order of lifetime by voting, and the two-wire exception. The restriction applies to the translated tables at selected ticks. It need only hold on a fixed positive fraction of them. This registers 87 of 699 obligations for replay. The unrestricted argument uses a different comparison.
+
+- SYNTHESIS and ADVANCE. [Try one tick per wire](research/frame/comparison.md) at one chance in four of a phase flip and a three-in-four recovery target. For a pure start the earlier linear test in this project permits that many ticks. The common estimate excludes them from 2¹⁰⁷⁷¹ wires up. The [integer checks](tests/test_clock_comparison.py) test both sides of several sufficient thresholds. This internal comparison gives no practical device threshold or priority evidence. ADVANCE and BREAKTHROUGH remain open.
+
+- T35-DIST. [Both editions](monograph/tree_routes.tex) give first visits in 369 moves with eleven pennies and 344 with twelve. [Visits](research/uncomputation/tree_clock_tools/checked/Visits.v) checks both routes, including every earlier prefix. The [lower search](research/uncomputation/tree_clock_tools/README.md#can-either-first-visit-be-cheaper) rejects shorter visits and stops rejecting at each witness length. [Supply](research/uncomputation/tree_clock_tools/checked/Supply.v) proves that the changes of stock and the two alternatives at a split cover real plays. The offer lists, distances, reverse search and final exclusions still need proof. Keep the minima open.
+
 ### Evidence already available
 
 The following describes the earlier edition's proof scopes. The new completion register above controls sign-off.

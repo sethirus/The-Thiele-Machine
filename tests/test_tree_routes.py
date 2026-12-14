@@ -1,4 +1,4 @@
-"""Replay four height-six walks independently of the compressed search."""
+"""Replay six height-six walks independently of the compressed search."""
 from pathlib import Path
 import re
 
@@ -116,3 +116,50 @@ def test_printed_meetings():
         assert f"{stock}&{picture}&{outward}&{home}" in paper
         assert all(0 in b for b in boards[outward+1:])
         assert boards[-1] == {0}
+
+
+def test_shorter_visits():
+    # Each new clean subtree lets us put just its root on the shopping list.
+    for stock, places, times, total in (
+        (11, [14, 5, 3, 13], [37, 103, 105, 43], 369),
+        (12, [10, 9, 8, 5, 7], [35, 37, 39, 105, 43], 344),
+    ):
+        boards = replay(f"reach6_{stock}", stock, "Visits.v")
+        assert len(boards) == total + 1
+        assert all(0 not in b for b in boards[:-1])
+        assert boards[-1] == boards[-2] | {0}
+        assert len(boards[-1]) == stock
+        assert "&".join(map(str, places)) in TEXT
+        assert "&".join(map(str, times)) in TEXT
+        t = 0
+        for top, price in zip(places, times, strict=True):
+            before = boards[t]
+            t += price
+            assert boards[t] == before | {top}
+            for b in boards[t-price:t+1]:
+                assert before <= b
+                assert all(bin(x+1).startswith(bin(top+1)) for x in b-before)
+        if stock == 11:
+            ten = replay("reach6_10")
+            for a, b in zip(ten[323:401], boards[t:t+78], strict=True):
+                assert a - {5, 6} == b - {5, 13, 14}
+                assert {5, 13, 14} <= b
+            t += 77
+            assert boards[t] == {1, 3, 5, 9, 13, 14, 21, 22, 46}
+            assert "37+103+105+43+77+3+1=369" in TEXT
+        else:
+            before = boards[t]
+            for b in boards[t:t+77]:
+                assert before <= b
+                assert all(bin(x+1).startswith("0b111") for x in b-before)
+            t += 76
+            assert boards[t] == before | {13, 14, 29, 62}
+            assert local(local(boards[t], "1"), "1") == [1, 2, 5, 14]
+            assert "35+37+39+105+43+76+5+3+1=344" in TEXT
+            for v in (4, 3, 1, 4, 3):
+                assert boards[t+1] == boards[t] ^ {v}
+                t += 1
+        for v in (6, 2, 6, 0):
+            assert boards[t+1] == boards[t] ^ {v}
+            t += 1
+        assert t == total

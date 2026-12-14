@@ -14,7 +14,7 @@ def main():
         modules = []
         for name, reports in (
             (FLOORS.stem, 7), ("Fast", 17),
-            ("Both", 2), ("Eleven", 1), ("Twelve", 1),
+            ("Both", 2), ("Eleven", 1), ("Twelve", 1), ("Visits", 2),
         ):
             src = work / (name + ".v")
             copyfile(FLOORS if name == FLOORS.stem else HERE / src.name, src)
@@ -26,7 +26,7 @@ def main():
             modules.append(name)
         run(["coqchk", "-bytecode-compiler", "yes", "-silent", *modules],
             cwd=work, check=True)
-        print("Height six. Checked a visit in 402 and clean finishes in 1001, 783 and 723.")
+        print("Height six. Checked first visits in 369 and 344, a visit in 402 and clean finishes in 1001, 783 and 723.")
 
 
 if __name__ == "__main__":

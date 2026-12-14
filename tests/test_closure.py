@@ -493,3 +493,51 @@ def test_comparison_replay_rejects_partial_success(monkeypatch, key, flag, stage
                 "tests/test_phase_lifetime.py"} <= set(calls[2])
         if key == "SYNTHESIS":
             assert "tests/test_alarm_schedule.py" in calls[2]
+
+
+def test_orbit_route_requires_its_own_ceiling_construction_and_counterexample():
+    from research.frame.check_orbits import CHECKS
+
+    key = "PHASE-ORBITS"
+    review = gate.REVIEWS[key]
+    assert review.requires == ("PHASE-CODE",)
+    assert "Lifetime" not in CHECKS
+    assert "ceiling" in CHECKS["OrbitDrawers"]["Meet"].split()
+    assert "example_fails" in CHECKS["OrbitException"]["TwoFlip"].split()
+    assert "every" in CHECKS["OrbitVote"]["FourMix"].split()
+    assert "asymptotic" in CHECKS["OrbitVote"]["FourAttain"].split()
+    sources = {f"research/frame/{name}.lean" for name in CHECKS}
+    assert sources | {gate.BOOK, gate.SPEC, gate.MAP, "monograph/phase_orbit.tex",
+                      "research/frame/check_orbits.py", "tests/test_phase_lifetime.py",
+                      "tests/test_phase_orbits.py", "tests/test_orbit_cards.py",
+                      "research/frame/orbit_replay.md"} <= review.files.keys()
+    items = gate.inventory(gate.ROOT)
+    with pytest.raises(ValueError, match="prerequisite"):
+        gate.validate(gate.ROOT, items, {key: review})
+    for module in ("OrbitDrawers", "OrbitException", "OrbitVote"):
+        changed = dict(review.files)
+        changed[f"research/frame/{module}.lean"] = gate.digest("numerical examples only")
+        with pytest.raises(ValueError, match="evidence changed"):
+            gate.validate(gate.ROOT, items, {**gate.REVIEWS, key: replace(review, files=changed)})
+
+
+@pytest.mark.parametrize("stage", [1, 2, 3])
+def test_orbit_replay_stops_at_each_failure(monkeypatch, stage):
+    calls = []
+
+    def run(command, **kwargs):
+        assert kwargs["check"] is True
+        calls.append(command)
+        if len(calls) == stage:
+            raise subprocess.CalledProcessError(1, command)
+
+    monkeypatch.setattr(subprocess, "run", run)
+    with pytest.raises(subprocess.CalledProcessError):
+        gate.replay_phase_orbits(gate.ROOT)
+    assert len(calls) == stage
+    assert calls[0] == ["lake", "build", "ThieleBook.LastLayer"]
+    if stage >= 2:
+        assert calls[1][1:] == ["research/frame/check_orbits.py"]
+    if stage == 3:
+        assert {"--require-passes", "--strict-backends", "tests/test_phase_lifetime.py",
+                "tests/test_phase_orbits.py", "tests/test_orbit_cards.py"} <= set(calls[2])

@@ -157,4 +157,7 @@ axiom, skipped report or compiler diagnostic fails the check.
 
 The two-wire exception limits this proof method. It neither lengthens
 the lifetime nor supplies a counterexample to the unrestricted bound.
-The separate completion review still requires a clean combined replay.
+The clean combined replay checked 285 reports in 36 modules.
+This replay and the separate proof of Clocks.common establish
+mathematical bounds. Priority and physical observations require
+independent evidence.

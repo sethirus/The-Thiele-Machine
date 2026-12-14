@@ -260,7 +260,17 @@ fewer penny available.
 
 [Both](checked/Both.v) checks the ten-slot walk and the 402-move visit.
 [Eleven](checked/Eleven.v) and [Twelve](checked/Twelve.v) check every
-toggle of the other two walks. Each file uses the same legal moves and
+toggle of those two clean walks. [Visits](checked/Visits.v) uses
+different walks when the other pennies may stay. The first placement
+on 0 is at move 369 with eleven pennies and 344 with twelve. The
+clean walks first get there at moves 383 and 356 respectively.
+In the shorter visits, 6 is still removable when 2 goes down.
+Picking it up frees the very last penny for 0. The [steps in both
+editions](../../../monograph/tree_routes.tex) use the same 77 moves
+as the ten-place visit in the eleven-place case. The twelve-place
+walk uses a new 76-move trip in the tree at 6. The proof checks that
+no earlier prefix of either list already visits 0. Minimum visit
+times need lower bounds of their own. Each file uses the same legal moves and
 heap numbering as the book. The replay recompiles these modules from
 source, checks their assumptions and runs the kernel over the results.
 The tests compare the numbered positions with both editions and the paper.
@@ -874,6 +884,121 @@ The lower proofs do not rely on trusting Python's word comparisons.
 The eleven-place visit component only tests a lower bound of 339.
 The twelve-place visit component is zero. Neither is an exact visit
 claim.
+
+### Can either first visit be cheaper?
+
+The [search](visit_search.cpp) works on these two supplies only.
+It is an independent calculation. The formal review of the floors
+in T35-DIST remains open. The two Coq lists establish the other
+inequality. Rebuild the graphs and run the search with
+
+```sh
+python3 visit_search.py 11
+python3 visit_search.py 12
+```
+
+Run one at a time from this directory. Generating the twelve-place
+graph alone takes several gigabytes. The [driver](visit_search.py)
+writes the same child grids as the clean calculation, with four
+unsigned 32-bit integers per entry. The final graph retains every
+projected move. We can always follow a real play on it. Following
+its arrows backwards to a real play can fail, because an arrow
+out of a card might start at a different board.
+
+Here is how the two searches meet.
+
+1. Stop just before the first placement on 0. Each branch ends
+   with its top down. Each has visited all 63 places, by following
+   the prerequisites down to the leaves. If it ends with n pennies,
+   it has taken at least 126 − n moves. At least one place is needed
+   for the other top and one more for 0. Subtract those from the
+   stock to bound n. This gives a safe stopping time on the other
+   branch, even in the test where we ask for one move too many.
+2. Walk the graph from empty in increasing time. Keep *every* high
+   on the slip. High i is the largest load since the last time we
+   had fewer than i down. On a lift drop the last high. On a
+   placement bring each high up to at least the new load, recording
+   that load as the last high. On the same card we may ignore a
+   later slip with every high at least as large. Both updates preserve
+   this comparison and both slips can follow the same graph arrows.
+3. Once the branch top is down we can compare across cards. A cheaper
+   slip with fewer entries and no higher entries might replace the
+   real one in our list. It follows that every successful pair must
+   have a pair of offers no dearer, no longer and no higher.
+   This is only a necessary condition. Try **every** actual pair of
+   final counts at least as large as the offer lengths, with room left
+   for 0. In particular do not insist that the cheaper slip tells us
+   how many pennies the real walk leaves behind.
+4. If high i on the first branch plus j exceeds the stock, then high j
+   on the other branch plus i must fit. Otherwise consider the two last
+   rises to i and j. The later branch has to perform its entire remaining
+   trip beside at least the earlier count. Its high breaks the budget.
+   Apply this test to each offer to get upper limits on its partner.
+   Each resulting list of limits is nonincreasing.
+5. For a given list of limits and an actual final count, find how
+   cheaply a **real** branch can finish. Suppose the limit drops
+   after position i. Change to the lower supply at a time with at most
+   i pennies down. If a play meets the limits, the last time it had
+   at most i down is such a time. These times come in order. That
+   instant fits the lower supply too, since even the lowest limit is
+   at least the final count. Conversely, if a change is possible,
+   every high beyond i occurs after the change. Several changes may
+   happen together.
+6. Start at the empty card on the first supply. Compute distances
+   for card and supply together, giving the changes cost zero and
+   each ordinary move cost one. Now start at the **other end** on
+   the tree itself. Enumerate every finishing board with the top down
+   and the specified count, up to swapping children. Undo legal moves
+   and supply changes. A move is its own inverse when the children are
+   present. Drop a search branch if the projected distance exceeds the
+   time left. A real prefix would have given a card path within that
+   time. An absent grid entry likewise rules out a reachable prefix.
+   Reaching empty early is allowed since we ask about an upper limit
+   on time. Every remaining change of supply can be undone at empty.
+7. Two subtrees have the same code exactly when the root bits agree
+   and the two sorted child codes agree. At leaves the bit alone
+   suffices. This proves the child-swap test by induction. Each code
+   has one bit per position, so even the last fits in 63 bits. Equal
+   children need only one choice of side for the next move. Cache
+   the greatest time allowance tried on a board at a given supply
+   stage. Returning there with less time cannot help. A cycle back
+   to an unfinished search can be removed. Test time allowances in
+   twos since the parity of the length equals that of the load on
+   every card path and every real path.
+8. Add the two prices and one for 0. We can stop a branch search
+   as soon as even its cheapest remaining possibility rules out a
+   saving. If a pair still looks cheap and two limits conflict at i
+   and j, split into two searches. In one reduce the first limit to
+   stock minus j at i and lower all later limits as needed. In the
+   other do the corresponding thing at j. Step 4 guarantees coverage,
+   and each split strictly reduces the sum of the limits. If we
+   cannot exclude a pair, report it. A surviving pair still needs
+   a walk.
+
+The [supply theorem](checked/Supply.v) proves step 5 starting at any
+load no larger than the first threshold. It allows a whole list of
+changes on one board. It also proves coverage of both arms in step 8
+for every actual interleaving. If any later high violates the reduced
+limit, the same suffix witnesses a violation at the earlier threshold.
+Run `python3 checked/check_supply.py` to check these statements.
+
+| Pennies | Offers | Pairs | Choices of actual counts | Lists of limits queried | Extra splits | Proposed floor |
+| ---: | ---: | ---: | ---: | ---: | ---: | ---: |
+| 11 | 606 | 509 | 1,533 | 84 | 0 | 369 |
+| 12 | 1,910 | 54 | 54 | 72 | 14 | 344 |
+
+Both searches refuse a floor one higher. With eleven, 186 and 182
+survive the second test. With twelve, 147 and 196 survive it.
+Include one move for the top. That second split differs from the
+159 and 184 on the actual twelve-place slip. The distinction matters.
+A failed exclusion alone would give us no construction.
+
+To certify the remaining argument we still need to check the complete
+offer lists against the graphs, the lower distances at each supply
+change, the backward search including its child-swap cache, and the
+coverage of the final comparisons. A bad graph or a missing class
+of finishes could otherwise make the exclusion too cheap. A successful
+C++ run cannot by itself close T35-DIST.
 
 ### Getting a schedule back from a table entry
 

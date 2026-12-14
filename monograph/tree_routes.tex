@@ -47,3 +47,57 @@ Put your finger on 8. It's there when we meet. On one trip it's the \emph{first}
 The two totals are $35+37+103+105+74+1=355$ and $37+103+105+121+1=367$. Put the penny on top in between and we have $355+1+367=723$ moves.
 
 For any entry you want to check, put the stated starting board on the first line. Make the next line by trying each single lift or placement in that little tree, with its stated supply, keeping only legal boards you haven't seen. Keep the board each came from. Repeat until you find the requested board, then follow the trail back. If you turn a branch round to save work, turn the whole trail with it. These walks show what we can do. Ruling out a quicker way is a separate job.
+
+\paragraph{Hang on. Did you say I had to tidy up?}
+We've been laying the table with one eye on the washing up.
+If all you want is to see a penny on 0, let me try that again.
+
+Keep the numbers on the big tree. Start empty. Read across one
+line of the table. Work in the little tree whose top I've named,
+leaving just that penny in it. Leave all the earlier pennies alone.
+The number underneath each place tells you how many moves to make.
+\[
+\begin{array}{c|rrrrr}
+\text{eleven pennies}&14&5&3&13&\\
+\text{moves}&37&103&105&43&\\[3pt]
+\text{twelve pennies}&10&9&8&5&7\\
+\text{moves}&35&37&39&105&43
+\end{array}
+\]
+Why do both lines end in 43? By the time I get to that little
+tree, three pennies have other jobs on the first line and four
+on the second. Either way I have eight left and a tree of height
+three. It takes me a while to save a penny.
+
+\emph{With eleven,} I have 3 on the left and 5, 13 and 14 on
+the right. That leaves eight to use on the left, counting the one
+on 3. Take the same 77 moves we used with ten pennies. In the big
+tree that takes us from 3 to $1,3,9,21,22,46$. I have two pennies
+in my hand. Put one on 6, the other on 2. Now what am I going to
+put on 0? Pick up 6. Its children 13 and 14 are still there.
+There's my penny.
+\[
+37+103+105+43+77+3+1=369.
+\]
+
+\emph{With twelve,} five are down. Use the seven in hand in the
+tree at 6. In 76 moves leave $13,14,29,62$ there. I have three
+pennies left. Put them on 4, 3 and 1. Pick up 4 and 3 again.
+The four pennies on 7 through 10 have done us the courtesy of
+staying put. Finish as before, down on 6, down on 2, up on 6,
+down on 0.
+\[
+35+37+39+105+43+76+5+3+1=344.
+\]
+
+Here's a way to check every entry without guessing the route.
+Use the numbered-place search just on the named tree. On line
+zero put the starting board. On the next line copy each board
+once for each move you can make, making that move on the copy.
+Stay within the pennies available. Cross out duplicates on the
+\emph{same} line. A board on line 76 then means exactly 76 moves
+will get you there, even if you saw it earlier. For that entry
+number the tree at 6 from zero. Start empty and look on line 76
+for $1,2,5,14$. On the big tree those are $13,14,29,62$.
+Trace back one line at a time to get the moves. Both walks give
+us a date by which we can visit. Could we get there earlier?

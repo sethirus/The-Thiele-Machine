@@ -222,6 +222,16 @@ Write SOLO(h, S) when some least clean play in S slots passes through one child 
 
 **SOLO fails at height 6.** SOLO holds at the least room at heights 2 to 5. Above it, it fails at height 2 with 6 slots, at 3 with 7, at 4 with 8 to 11, and at 5 with 9 to 11, and holds at 3 with 8 (`proofs/solo.cpp`, `proofs/pbfs.cpp`). All of those rooms have S ≥ θ(h − 1), so (CM) holds there anyway. Through height 5 the range that matters contains only the least room of height 5. At height 6 it is 10, 11 and 12 slots. A search from the root alone in 11 slots (`proofs/pbfs.cpp`) gives C(6, 11) = 783 and puts the board holding one child alone 610 moves from the root. A least play through that board would cost C(5, 11) + 610 = 871, so SOLO(6, 11) is false, and the reduction above can't be used as it stands. The prefix form of the lemma doesn't recover the saving on small boards either. Of the 2,323 boards (Z, ∅) with at most four pennies in Z, 747 lie on least clean plays in 11 slots. The largest gap d_11(Z) − d_12(Z) among them is 4, for instance for the two children of the child, against Δ(5, 11) = 20 (`proofs/solo6.py`). So (CM) for heights 5 and 6 with 11 slots, Δ(6, 11) ≥ 20, that is C(6, 12) ≤ 763, is not settled by the lemma. The same search in 12 slots (8,880,701,374 boards) gives C(6, 12) = 723. So Δ(6, 11) = 60, and both statements hold on every exactly known value at height 6: (CM) as 34 ≤ 218 and 20 ≤ 60, and (CV) as 60 ≤ 218. In 12 slots SOLO fails again: the child alone is 536 moves from the root, and 241 + 536 = 777 > 723. Among 1,122 small prefix boards on least plays the largest gap d_12(Z) − d_13(Z) is 6, for the child of the child with both of its children, against Δ(5, 12) = 16. So the gap Δ(6, 11) − Δ(5, 11) = 40 does not come from any single prefix board. The play draws on the extra slot throughout, in a way the solo lemma doesn't see.
 
+**Getting there before the clean walk.** With eleven pennies the clean
+walk first reaches the top on move 383. With twelve it takes 356.
+In the [shorter visits](../../monograph/tree_routes.tex), the eleventh
+penny goes to 0 on move 369 and the twelfth on move 344. The last
+four moves agree. Use 13 and 14 to place a penny on 6, use 5 and 6
+to place one on 2, lift 6 again and use that penny on 0. The
+[Coq witnesses](tree_clock_tools/checked/Visits.v) check the full
+lists including every earlier prefix. T35-DIST stays open until
+the lower prices are also verified.
+
 **Thirteen places suffice for 685 moves.** This resolves the requested upper bound of 707. Use the [five walks in both editions](../../monograph/sharing.tex). Label the children of the top by L and R. A and C end with a height-four root alone. B and D visit a height-four root. E visits a height-five root. A reversed walk uses exactly the same boards in reverse order. Each move leaves its own supports unchanged.
 
 | Where | Walk | Room check | Moves |
