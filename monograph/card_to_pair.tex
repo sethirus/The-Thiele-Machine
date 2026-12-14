@@ -1,0 +1,49 @@
+\clearpage
+\subsection{Put your thumb over one place}
+
+I'll tell you just one thing about the watchman. He can do his
+job with twelve places across. I won't tell you what he writes
+on the cards. I won't even let you meet him.
+
+Can you promise me the pair will pass its test often enough
+with those same twelve places? You're still allowed to wipe
+the voting notes. Yes. In fact, you can put your thumb over
+the twelfth place.
+
+Keep the same flip chance $0<p<1/2$, number of days $T\ge1$
+and margin $0<\delta<1/2$. If the width $n$ is odd, keep
+all $n$ places. Otherwise ignore the last one. Call the odd
+number left $L$. Start a card at zero and ring for a majority
+of changes in those $L$ places. The chance of a false alarm is
+\[
+ q=\sum_{i>L/2}\binom Li p^i(1-p)^{L-i}.
+\]
+Opposite strings give opposite decisions, so we catch a uniform
+substitution exactly half the time.
+
+Could he do better? Allow him a different trick every morning.
+On each row of flips, write down his chance $f$ of ringing,
+averaged over his starting card and any coins he uses, and our
+answer $g$, zero or one. With fair flips he has to ring at least
+half the time. We ring exactly half the time.
+
+Back to the two lists. Each extra flip multiplies $P/U$ by
+$p/(1-p)$, which is less than one. At the middle its value
+is $s=(2\sqrt{p(1-p)})^n$, using the formula at $n/2$
+even if that falls between two counts. When we ring, at least
+half of \emph{all} $n$ places changed. When we're quiet, at most
+half changed. At a tie $P=sU$. So in every row
+\[
+              (P-sU)(f-g)\ge0 .
+\]
+When we ring both factors are zero or negative. When we don't,
+both are zero or positive. Adding gives
+$\sum P(f-g)\ge s\sum U(f-g)\ge0$.
+That's the likelihood ratio test in this particular suit of clothes.
+
+So $Tq$ is the least possible bill for false alarms. The watchman
+we never met has already promised us $Tq\le1/2-\delta$.
+Use the same $L$ places for the pair, wiping $L-1$ note wires
+between votes. Even counting every bad vote as fatal, the score
+is at least $1-Tq\ge1/2+\delta$. The promise goes one way.
+With 87 places we just saw why it can't go both.

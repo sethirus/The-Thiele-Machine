@@ -15,7 +15,10 @@ part is kept with chance q, on every coverage count over 2 to 4 parts.  Last, th
 as a count of fresh paper: a blank qubit set to 0 comes through the noise unchanged whatever
 it sits beside; wiping a qubit is trading it for a blank and dropping the old one; and for
 whole numbers of qubits, blanks and ticks the count of blanks is the ceiling for the bigger
-machine solved for the blanks, a sheet for every 24.25 ticks at one hit in a hundred.
+machine solved for the blanks. At one hit in a hundred, each sheet adds 2401/99
+ticks to the unrounded ceiling for a perfect return. For score F above one half,
+divide that increment by 1 - h(F), with h the binary entropy in bits. This counts
+what the ceiling permits. It does not promise a circuit that lasts that long.
 """
 from itertools import product
 import numpy as np
@@ -101,14 +104,23 @@ for n in (1, 2):
             wiped = ptrace_qubit(swapped, n, n + 1, dR)
             if np.abs(wiped - np.kron(ptrace_qubit(r, n - 1, n, dR), ket0)).max() > 1e-12: fails.append(('4 wipe', n, dR))
 for pn, pd in ((1, 100), (1, 10), (1, 4), (3, 5)):
-    p = Fraction(pn, pd); rate = 4 * p * (1 - p) / (1 - 2 * p) ** 2
-    for n in range(0, 6):
-        for a in range(0, 8):
-            for T in range(0, 400):
-                under_the_ceiling = T * rate <= n + a + 1
-                enough_sheets = a >= rate * T - (n + 1)
-                if under_the_ceiling != enough_sheets: fails.append(('4 count', p, n, a, T))
-if 1 / (4 * Fraction(1, 100) * Fraction(99, 100) / Fraction(98, 100) ** 2) != Fraction(2401, 99): fails.append('4 rate')
+    p = Fraction(pn, pd)
+    keep = (1 - 2 * p) ** 2
+    loss = 4 * p * (1 - p)
+    if p == Fraction(1, 100) and keep / loss != Fraction(2401, 99):
+        fails.append('4 rate')
+    # L = 1 - h(F). Check perfect return and non-unit reserves separately.
+    # Use the two sides of the printed bound, including both sides of the last tick.
+    for L in (Fraction(1), Fraction(1, 2), Fraction(1, 10)):
+        charge = loss * L / keep
+        for n, extra in product(range(6), range(8)):
+            capacity = n + extra + 1
+            last = capacity // charge
+            for T in (*range(400), last, last + 1):
+                under_the_ceiling = T * charge.numerator <= capacity * charge.denominator
+                enough_sheets = extra >= (loss * T * L - keep * (n + 1)) / keep
+                if under_the_ceiling != enough_sheets:
+                    fails.append(('4 count', p, L, n, extra, T))
 # Three independent two-coin shakes, with a sign flip only on double heads.
 flip_counts = {}
 washed_trials = 0
