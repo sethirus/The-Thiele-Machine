@@ -193,7 +193,19 @@ b = 2√(p(1−p)), it uses the sufficient odd length
 Once ln n ≥ max(1, −ln ε) and √n ≥ 2R, complete blocks give at least
 n/(2R ln n) votes with the sum of their error bounds at most ε.
 The basis change and the noisy quantum run still need to be connected
-to these counts formally. Run `python3 research/frame/check_two_budgets.py`
+to these counts formally.
+
+[Spill](Spill.lean) uses finite Hermitian matrices. It constructs the
+negative spectral projection, proves (5) and monotonicity for positive
+trace-preserving linear maps, and bounds the effect of removing part
+of each sign. Its final estimate converts a test score into a lower
+bound on negative mass when the test operator lies between minus and
+plus half the identity. It does not yet derive those order bounds for
+the transposed Bell projector, the positivity of the full wash, the
+discarded mass estimate or the reverse entropy comparison. It does
+not identify negative mass with the best possible decoding probability.
+
+Run `python3 research/frame/check_two_budgets.py`
 with the book's Lean environment installed. [Numerical tests](../../tests/test_phase_lifetime.py)
 exercise the missing matrix steps on finite examples. Neither
 establishes the full operator theorem or the quantum construction. Recheck

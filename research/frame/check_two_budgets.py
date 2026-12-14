@@ -1,10 +1,12 @@
-"""Re-elaborate the scalar and majority calculations of draft 91d."""
+"""Re-elaborate the scalar, majority and sign loss calculations of draft 91d."""
 from pathlib import Path
 import subprocess
 
 HERE = Path(__file__).resolve().parent
 LEAN = HERE.parents[1] / "monograph/checks/lean"
 THEOREMS = {
+    "Spill": ("effects", "negative", "balance", "loss", "monotone", "bounded",
+              "retained", "advantage"),
     "TwoBudgets": ("tilt", "mirror", "accumulate", "spill", "logarithmic", "upper"),
     "Majority": ("base_range", "blocks", "pairing", "paired", "notes", "mass", "tail"),
 }
