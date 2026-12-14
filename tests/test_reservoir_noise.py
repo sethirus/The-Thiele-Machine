@@ -205,7 +205,11 @@ def test_noise_reports_fail_closed():
         assert modules.index(dep) < modules.index(target)
     assert "bound" in check_noise.REPORTS["JoinedGain"]
     chain = ["JoinedGain", "CornerAxes", "FreeCorner", "ContinuousGain", "ClosedGain",
-             "TraceTotal", "BlockEntropy", "BlockEnergy", "BlockStep"]
+             "TraceTotal", "BlockEntropy", "BlockEnergy", "BlockStep", "WireScalar",
+             "WireBase", "TwoCopies", "PauliBuilt", "AllWires"]
+    assert modules.index("WireBend") < modules.index("WireScalar")
+    assert "arbitrary" in check_noise.REPORTS["TwoCopies"]
+    assert "entropy" in check_noise.REPORTS["AllWires"]
     assert [m for m in modules if m in chain] == chain
     assert "choose_axes" in check_noise.REPORTS["CornerAxes"]
     assert "bound" in check_noise.REPORTS["ClosedGain"]

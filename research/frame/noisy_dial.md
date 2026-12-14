@@ -200,13 +200,32 @@ only starts for which both pictures are positive definite.
   of the large table alone would not justify applying a positive-only
   induction hypothesis to its corner.
 
+## Every positive number of wires
+
+[AllWires.entropy](AllWires.lean) gives $H(X) \le 2E(X)$ for every complex
+matrix on $k+1$ wires, of dimension $2^{k+1}$. Each new wire doubles the
+list of positions. Its contribution subtracts the average of the two
+diagonal blocks from each diagonal block and keeps the off-diagonal
+blocks. The old wires act on all four blocks.
+
+* [WireScalar](WireScalar.lean) puts the scale back into the two-number
+  inequality, including the case where both numbers vanish.
+  [WireBase](WireBase.lean) uses the trace to reduce the positive
+  one-wire matrix to those two numbers.
+* The corner of a positive matrix can fail to be positive. To use
+  induction on that corner we need the result for **arbitrary** matrices
+  at the previous size. [TwoCopies](TwoCopies.lean) puts the same singular
+  values in each of the two sets of axes. Both positive copies have the
+  original entropy. Their average energy is at most the original energy,
+  by the nonnegativity of a squared difference.
+* [PauliBuilt](PauliBuilt.lean) checks that the one-wire generator is the
+  required average of conjugation differences and that adding a wire
+  preserves the form needed for the two-copy argument. This lets the
+  induction alternate the block step and the passage to arbitrary inputs.
+
 ## What still has to be checked
 
-Row 91o stays open. Connect the scalar one-wire result to the actual
-two-dimensional matrices. Prove the trace comparison that transfers
-the positive case to arbitrary matrices for the Pauli average, then
-iterate the step and identify the lifted generator on every wire.
-Prove the trace weights for the Pauli generator,
+Row 91o stays open. Prove the trace weights for the Pauli generator,
 the moment derivative and the
 endpoint substitutions for the particular channel, including the
 passage to singular inputs and extra noise after the equality case. Match the

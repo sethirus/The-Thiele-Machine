@@ -46,6 +46,11 @@ REPORTS = {
     "BlockEntropy": ("mass", "little", "sides", "inequality"),
     "BlockEnergy": ("cauchy", "blocks", "average", "one", "inequality"),
     "BlockStep": ("blocks", "lift_star", "step"),
+    "WireScalar": ("scale", "ordered", "two"),
+    "WireBase": ("commute", "diagonal", "positive"),
+    "TwoCopies": ("weighted", "compare", "copied", "arbitrary"),
+    "PauliBuilt": ("phase", "single", "inherited", "appended", "extend", "adjoint"),
+    "AllWires": ("start", "next", "dimension", "entropy"),
 }
 
 
