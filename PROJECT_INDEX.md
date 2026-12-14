@@ -322,6 +322,8 @@ Read the first column as a permanent identifier. Links point to the strongest cu
 
 - TWO-AGES and RESERVOIR-READ. [The replay for any fixed number of rows](research/frame/two_ages.md#why-three-four-or-a-hundred-votes-also-work) follows the same damaged digit into later votes. It proves that one finite row count suffices for each rate strictly below the sum, for all large enough budgets. The [finite comparison](research/frame/two_ages.md#the-finite-comparison) now starts with individual flips on both sides. The proposed upper coefficients are strictly ordered. [AgeCompare.strict](research/frame/AgeCompare.lean) matches the two readers at the same time and fresh budget for all sufficiently large budgets. The channel, echo, arbitrary-length one-row mixture reduction and backwards matrix inequalities still need replay. No closure or priority claim follows.
 
+- TWO-AGES. [From matrices to words](research/frame/two_ages.md#does-the-matrix-give-the-same-answers) checks the depolarizing map, partial trace, installation and unitary permutation on a general input port. The matrix and word laws agree for every finite list starting diagonal. The [infinite history](research/frame/AgeHistory.lean) has a unique limit for diagonal starts. Outstanding steps include specializing the layouts, handling general initial density matrices and final tests, and deriving the arbitrary odd one-row law. Both ledger drafts stay open.
+
 ### Evidence already available
 
 The following describes the earlier edition's proof scopes. The new completion register above controls sign-off.

@@ -180,3 +180,51 @@ def test_one_ballot_loss_causes_a_rate_ceiling(q):
         assert all(wrong[h] > wrong[r-h] for h in range(i))
         assert 0 < wrong[i] <= sum(wrong[i:]) < Q(1, 2)
         assert (r+1)**2 * wrong[i]**2 >= (1-q)/(1+q)*(1-q*q)**r
+
+
+def test_full_channel_with_outgoing_wires():
+    """Two one-digit rows. Compare full diagonal states from two routes.
+
+    Matrix route uses the uniform-replacement part of local depolarization.
+    Word route sums over complete flip masks. Keep even the spent wires
+    until the next replacement, and use different initial distributions.
+    """
+    import numpy as np
+
+    q = Q(9, 10)
+    size = 32
+    # Bit order is command (2), clean delivery, young and old.
+    def permute(w):
+        c, z, x, y = w >> 3, w >> 2 & 1, w >> 1 & 1, w & 1
+        b = (walk.vote(1, x, y), x, 0, 1)[c]
+        return c*8 + y*4 + (z ^ b)*2 + x
+
+    gate = np.eye(size, dtype=int)[[permute(w) for w in range(size)]].T
+    assert np.array_equal(gate.T @ gate, np.eye(size))
+    masks = [Q(19**(5-w.bit_count()), 20**5) for w in range(size)]
+
+    def step(p, cmd):
+        reduced = np.trace(np.diag(p).reshape(8, 4, 8, 4), axis1=0, axis2=2)
+        incoming = np.diag(np.eye(8, dtype=int)[2*cmd])
+        inverse = gate.argmax(axis=1)
+        rho = np.kron(incoming, reduced)[np.ix_(inverse, inverse)]
+        for i in range(5):
+            # Trace this digit out, tensor with I/2 and put it back.
+            order = [i, *(j for j in range(5) if j != i)]
+            axes = order + [5+j for j in order]
+            pair = rho.reshape((2,)*10).transpose(axes).reshape(2, 16, 2, 16)
+            rest = np.trace(pair, axis1=0, axis2=2)
+            erased = np.kron(np.eye(2, dtype=int), rest).reshape((2,)*10)
+            rho = q*rho + ((1-q)/2)*erased.transpose(np.argsort(axes)).reshape(size, size)
+        predicted = [sum(p[x]*masks[permute(cmd*8 + (x & 3)) ^ y]
+                         for x in range(size)) for y in range(size)]
+        assert sum(predicted) == 1
+        assert np.array_equal(rho, np.diag(predicted))
+        return predicted
+
+    a = [Q(i, 496) for i in range(size)]
+    b = [Q(int(i == 0)) for i in range(size)]
+    for cmd in (3, 1, 0, 0, 2):
+        distance = sum(abs(x-y) for x, y in zip(a, b, strict=True))
+        a, b = step(a, cmd), step(b, cmd)
+        assert sum(abs(x-y) for x, y in zip(a, b, strict=True)) <= (1-(1-q)**5)*distance

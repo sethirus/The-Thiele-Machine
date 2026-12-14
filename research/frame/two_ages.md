@@ -350,12 +350,44 @@ use of the room open.
   Clearing denominators gives the integer comparison in
   `OneRow.powers`, hence a gap below 9/1000.
 
-Both word calculations start after the irrelevant contents have been
-removed from the vote. To finish the formal comparison we still need
-the full channel leading to these word laws, including the initial
-replacement, the echo from the infinite past and the last quantum
-measurement. For arbitrary odd lengths we still need to connect the
-one-row noisy word to the binomial mixture used in the rate argument.
+### Does the matrix give the same answers?
+
+Take an arbitrary probability distribution on whole words, including
+the input port. Put the probabilities down the diagonal of a matrix.
+[AgeNoise](AgeNoise.lean) applies the one-qubit depolarizing map to
+each little matrix with just one entry set to one. Multiplying their
+entries gives the independent channel on all the wires. The off-diagonal
+entries of a diagonal input stay zero. Each digit stays the same with
+probability (1+q)/2 and changes with probability (1−q)/2. The same
+file checks both inverse identities for the permutation matrix.
+
+[AgeChannel](AgeChannel.lean) discards the previous delivery by summing
+over its matching row and column indices, then installs the next basis
+word. It proves equality of the matrix and probability calculations
+for **every finite list** of such deliveries, at fixed permutation.
+The [five-wire test](../../tests/test_reservoir_ages.py) checks a tiny
+box two ways. One calculation mixes each digit with a fair coin after
+tracing it out. The other lists every mask of flips. They agree entry
+by entry, including the spent wires, in exact fractions.
+
+What about a history with no first delivery? Take two different starting
+distributions. Even if they have nothing in common, every possible
+word of n digits gets at least ((1−q)/2) to the power n after the next
+tick. Subtract that same amount at every word before comparing the two
+answers. It cancels. The sum of the absolute differences can therefore
+shrink to at most 1−(1−q)ⁿ times its previous value.
+[AgeEcho.contract](AgeEcho.lean) proves this subtraction and the
+normalization. [AgeHistory.reservoir](AgeHistory.lean) puts the most
+recent delivery first on the list. Starting N ticks back or any earlier
+gives answers differing by at most twice the Nth power of this factor.
+Every coordinate converges, the answers add to one, and the starting
+distribution may even change with N.
+
+These results cover diagonal starts. Still to connect in Lean are the
+specific gate and port layouts to the noisy tapes and word recurrences,
+the full quantum echo from arbitrary initial density matrices and the
+last quantum measurement. For arbitrary odd lengths the one-row noisy
+word still has to give the binomial mixture used in the rate argument.
 The word reduction in OldWires is specific to fifteen bits.
 
 ## What remains for the synthesis

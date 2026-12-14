@@ -37,6 +37,10 @@ PROOFS = {
     "OldRate": ("normalized", "half", "centre", "middle"),
     "OldWidth": ("decay", "bound", "absorb", "ceiling"),
     "AgeCompare": ("event", "strict"),
+    "AgeNoise": ("one", "diagonal", "unitary", "permute"),
+    "AgeChannel": ("total", "common", "replace", "match_step", "run"),
+    "AgeEcho": ("span", "expand", "mass", "leftover", "contract"),
+    "AgeHistory": ("valid", "recent", "echo", "reservoir"),
 }
 
 
@@ -73,7 +77,7 @@ def main():
             if result.returncode or result.stdout.splitlines() != [report(module, n) for n in names]:
                 raise RuntimeError(f"Unexpected proof report for {module}:\n" + result.stdout)
             print(f"{module} checked {', '.join(names)}.", flush=True)
-    print("Checked discrete votes and scalar deductions. Matrix premises and priority remain open.")
+    print("Checked discrete votes, diagonal evolution and scalar deductions. Full quantum bounds and priority remain open.")
 
 
 if __name__ == "__main__":
