@@ -626,10 +626,18 @@ def replay_tree_returns(root: Path) -> str:
     return "RETURN-BASE"
 
 
+def replay_return_gap(root: Path) -> str:
+    # T26-FULL builds and kernel-checks ReturnGap.both_routes. Check
+    # the actual hinge moves and the finite cut independently as well.
+    room_cases(root, "tests/test_tree_home.py::test_side_exchange_return",
+               "tests/test_tree_home.py::test_bare_foot_at_39")
+    return "RETURN-44"
+
+
 WRITTEN = {
     BOOK: "89a04adc109c5cf81724d6abde52a43e392241050bc200270cbac0a2b02eb28d",
     SPEC: "c89e2834a1d78907b07352f0b4204a5b79a28da3c4e3444aea30e742dac4e5f0",
-    MAP: "96c8088154152d4e414b1fd45fd9dfc1b2c0d33921da312ac88962a412a86f40",
+    MAP: "a1271dc7253408939c2f9f8194036771cde0bb2bb9db1aa7cafd61c47d017e17",
 }
 
 LEVER_EVIDENCE = {
@@ -777,7 +785,7 @@ SINK_EVIDENCE = {
     "research/uncomputation/decomposition/graphs/SinkRules.v": "e415a154f38688d4572bc4335ccbc48b95452a6282c7f65967597f55546b2bcb",
     "research/uncomputation/decomposition/graphs/OutsideInput.v": "51007a4abdc817a7d1031e785b60a0a18e0f557883d3a1a35314de54b5ff7584",
     "research/uncomputation/decomposition/graphs/check_sink.py": "99b637c5f67460d9576f1b65eb88d77fbac4b7ed450c5fd2602d767d845147ac",
-    "research/uncomputation/decomposition.md": "029eeabc24a455ba9669c0fa48f941aee8da54a69cf736f6d44aa3f6a65073e0",
+    "research/uncomputation/decomposition.md": "a8ff5ffcc5af1dcbc29aeedb159682a827e9a530995b97247bc47dbcf0c53683",
     "monograph/settle_and_return.tex": "fca517d24ef29cb41575aab2cf07e83360dcdc968a060ad98b619ca2057173c8",
     "tests/test_sink.py": "3f7445541b8507a9bfb3c801fa0709973fb0e653d677ac9e59c69a295834c603",
     "tests/conftest.py": "f6ee292b3b13e5e3edc328a163430e0fc7d6e06bde711b256fb247ae80a55522",
@@ -805,7 +813,7 @@ TREE_EVIDENCE = {
     **PACE_EVIDENCE,
     "research/uncomputation/decomposition/TreeHome.v": "6146845f70e410f83f816fd5ce62c869f674c790ed5309b7e029748dd48cf3b9",
     "research/uncomputation/decomposition/TreePrices.v": "3d879dceba738447b60dcc2b26d12951ad567d0d08b6aaea4fb10d172d3c4fc7",
-    "research/uncomputation/decomposition/check_tree.py": "1392a202e5a5032a9b3d83a6cc053e37d752ab22f0e67512b97f2c94c0a51068",
+    "research/uncomputation/decomposition/check_tree.py": "71b2a40706d972a1b31e38b8047ed7a1b24cabf855054a44dedbf8ca0c12c29e",
     "research/uncomputation/decomposition/tree_return.py": "1cce1495ff042b1faefb9f461286ff27942e97193cbd6f497582eeaa3906cb02",
     "research/uncomputation/decomposition/tree_stack_return.py": "96b9c226c9d88f68e2c7b23643ce168fe3d51db84fdb3ca66daf0cd543b50927",
     "research/uncomputation/decomposition/strip_return.cpp": "337a26ecdf6d6886075a9f87ebbfc7edc95c8c22f3612ae64886d55af7ec5325",
@@ -813,13 +821,13 @@ TREE_EVIDENCE = {
     "research/uncomputation/decomposition/stem/Anchor.v": "d4c1bed7bb71e8c082e106604b643fa0896805bcc483582b127dfeda1dbfc28e",
     "research/uncomputation/decomposition/stem/Bridge.v": "73eb97c20670e6b41c602fb4d438ac7074d0cbc453e9d53cf386456d0486df98",
     "research/uncomputation/decomposition/stem/Checks.v": "02b17bb23099ac54eead209fab1bce1af6591d943fae553b6db2c8a4da332255",
-    "research/uncomputation/decomposition/stem/Cut.v": "884cab5fef2c6c2d8868417979b07078c4c695d6652ea7c00074cd270aa80372",
+    "research/uncomputation/decomposition/stem/Cut.v": "7089343056ff841db322b6508052d3234d0dabcb07104206099a7834804cceb7",
     "research/uncomputation/decomposition/stem/Double.v": "49b148ab01b7b8feb4485b568f52047b257224344eb64f2b4ac278267a843a32",
     "research/uncomputation/decomposition/stem/FirstJump.v": "3241bd24a9d96b9d5ade9b5a04dcb256f1f6097be9eecac444e1321032abb39e",
     "research/uncomputation/decomposition/stem/Five.v": "d6ac360f73683d061aec4d829d19f3ad3d65a0d4d1b6ab08d9b29a2c0440439b",
     "research/uncomputation/decomposition/stem/Footprint.v": "b6fa1e620818f0767dd108aeab3c8a8631a378905c266a07e54b646ea3a219bb",
     "research/uncomputation/decomposition/stem/Jump.v": "8f6702272470cc7143038cb9d5e62d5724fa63d572f44da3868bcc679291834c",
-    "research/uncomputation/decomposition/stem/Layout.v": "a3e52c2415700dd07a7127d28d8c36b85b5ca02da8b053bbf719d235f015a563",
+    "research/uncomputation/decomposition/stem/Layout.v": "ab1577396038ae00a1bdaddc072bd9e4fc2be5a5bffaf3d696813bc21a4a525a",
     "research/uncomputation/decomposition/stem/LongBoard.v": "54c8335ac8e26d9931f95a9be0021205209199ddbbc483c5a63a42dba2a3eadf",
     "research/uncomputation/decomposition/stem/LongLayout.v": "1b15eddbce7342e3206e4db239c7afc612f6b83268c3a80673730f1efb363037",
     "research/uncomputation/decomposition/stem/Mixed.v": "714d86e6cd771e1048dddbba79a67ae09c84b2db2cabf1ee1c06446500f0ae2f",
@@ -837,12 +845,22 @@ TREE_EVIDENCE = {
     "research/uncomputation/decomposition/stem/Track.v": "7e02a9a6fa0432a1522e6c4df2ccbf2cfe13378626c8cb95f131134c6c1d2ea8",
     "research/uncomputation/decomposition/stem/TreeLaw.v": "082f136f509b9289574f9623d9d2bdb7404dff432f7dd987ff21472df03e4d9a",
     "research/uncomputation/decomposition/stem/Unfold.v": "3387f6287806b6026e9f65acaad6c2daa037153030c5ed34c3b4d7f1a38fb535",
-    "monograph/tree_home.tex": "3dbe2521c81071e66fb126ed05852b0ccc0f95f9de5a9872a48d8aaa79eadffa",
+    "monograph/tree_home.tex": "762a1f0e8e64adc099f61e30f7fca5e3bdbff9ba4830a83b71467852eef9ae58",
     "monograph/tree_room.tex": "377cd589caa5cbfd674e951782476c547a4f08f22477f64ec2972de716ae344d",
-    "tests/test_tree_home.py": "2af5bfdca2d952579c70d0f3be23ddf6abdf84a2c52c1217c6649d81c7be9a2d",
+    "tests/test_tree_home.py": "618371cc991734d0a7b163dbd993ce966ea3551465d1705136b9bcd6009d8258",
     "monograph/checks/ch22_wide.py": "c71625ed0166eeb89a00315d7e73343595da03ab983de0309dca256ed230e745",
     "monograph/checks/certificates/stem_31.rows.xz": "ec9b132baf6a7b2761783961e95da20a89352954fa05d7e83a95e8aebf589826",
     "monograph/checks/certificates/stem_47.rows.xz": "42cb2ac01d69b53a8ca28ed8d81cfc26e123db7f578f09ddfcdf12ad6bdcd1c4",
+    "research/uncomputation/decomposition/stem/BackCut.v": "fae95be501dc83303f24ac07f758b4c8182b6f813b5c9f50df76a164f7d13d76",
+    "research/uncomputation/decomposition/stem/CleanFloor.v": "508a8f3c6cd20a60799a3eb62b4f3f6b58b1d8e211ae8b947122fb03a0eaec8b",
+    "research/uncomputation/decomposition/stem/ForwardCut.v": "c1b87ccf0b8e12bb83833b37a552b0eb6ce166a2036d421fe0e2f063e92af510",
+    "research/uncomputation/decomposition/stem/LastPeak.v": "ecda0be6d1ecb9e4f73bdc63eb1988361a821e4cab59d020773b9d47a4fc3c97",
+    "research/uncomputation/decomposition/stem/PriceCut.v": "811a8eac77f2ff08e4f577d4a4803e78358542ca75b859bd36e42e43deb80797",
+    "research/uncomputation/decomposition/stem/ReturnEnd.v": "6c7248a01b29976e5f8a57feea5ed53b4f0d02dccbeebda4734e22342f2fe43c",
+    "research/uncomputation/decomposition/stem/ReturnGap.v": "a4dd6ca104c9c6d9fee8a78db900933502bc942098fdaf72c538d56381e8dbc7",
+    "research/uncomputation/decomposition/stem/Stranded.v": "01f5f4eb46d7a27b5eb20029c877ed53323613b49daee7926c0686e5594baaaa",
+    "research/uncomputation/decomposition/stem/TripCut.v": "ad17f6c4716e6ec22694ac93a2bf1ec13dc5e8faa9914992d183655db3e3852d",
+    "research/uncomputation/decomposition/stem/TwoHome.v": "4ce59518e177fb944b2109d978d036c3c4b1d90af89d18307b58b03765420df4",
 }
 
 
@@ -1233,6 +1251,12 @@ REVIEWS = {
         TREE_EVIDENCE,
         replay_tree_returns,
         requires=("T26-FULL", "L-T26", "SET-A", "SET-B"),
+    ),
+    "RETURN-44": Review(
+        "c074c1b3af4fa7e283edfe38ee8f1510b2dd3d3817ceb666834808e6ed6e3e25",
+        TREE_EVIDENCE,
+        replay_return_gap,
+        requires=("T26-FULL", "RETURN-BASE"),
     ),
 }
 

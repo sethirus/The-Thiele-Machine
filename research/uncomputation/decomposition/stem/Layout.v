@@ -64,10 +64,10 @@ Proof.
  assert (~In x (strip 100 u)) by (intro Y;apply strip_range in Y;lia);tauto.
 Qed.
 
-Lemma tree_in_layout C X u m D w :
- gmstep (tpreds 5) 7 C m D w -> tidy 5 C -> NoDup X ->
- sameb X (C++strip 100 u) -> length D+load u<=7 ->
- exists Y,gmstep laid 7 X m Y w /\ sameb Y (D++strip 100 u).
+Lemma tree_in_layout {cap:nat} C X u m D w :
+ gmstep (tpreds 5) cap C m D w -> tidy 5 C -> NoDup X ->
+ sameb X (C++strip 100 u) -> length D+load u<=cap ->
+ exists Y,gmstep laid cap X m Y w /\ sameb Y (D++strip 100 u).
 Proof.
  intros move clean N I room.
  destruct move as [C v B F guard space|C v V guard|C v V [x [A absent]]].
@@ -92,10 +92,10 @@ Proof.
      assert (~In v (strip 100 u)) by (intro Y;apply strip_range in Y;lia);intuition congruence.
 Qed.
 
-Lemma stem_in_layout C X u v :
+Lemma stem_in_layout {cap:nat} C X u v :
  toggle (held C) u v -> tidy 5 C -> NoDup X ->
- sameb X (C++strip 100 u) -> length C+load v<=7 ->
- exists m Y,gmstep laid 7 X m Y 0 /\ sameb Y (C++strip 100 v).
+ sameb X (C++strip 100 u) -> length C+load v<=cap ->
+ exists m Y,gmstep laid cap X m Y 0 /\ sameb Y (C++strip 100 v).
 Proof.
  intros T clean N I room.
  destruct (changing _ _ _ T 100) as (L&j&J&feed&bit&other).
@@ -116,15 +116,15 @@ Proof.
  - assert (rel:sameb (j::X) (C++strip 100 v)).
    { intro k;cbn [In]. destruct (Nat.eq_dec k j) as [->|K];[tauto|rewrite others by auto;intuition congruence]. }
    exists (Place j),(j::X);split;[|exact rel]. constructor;try tauto.
-   pose proof (sameb_length _ _ (NoDup_cons _ up N) rel) as cap.
-   rewrite app_length,strip_length in cap;cbn [length] in cap;lia.
+   pose proof (sameb_length _ _ (NoDup_cons _ up N) rel) as size.
+   rewrite app_length,strip_length in size;cbn [length] in size;lia.
 Qed.
 
-Lemma advance C m D w :
- gmstep (tpreds 5) 7 C m D w -> tidy 5 C -> length C<=7 ->
- tidy 5 D /\ length D<=7.
+Lemma advance {cap:nat} C m D w :
+ gmstep (tpreds 5) cap C m D w -> tidy 5 C -> length C<=cap ->
+ tidy 5 D /\ length D<=cap.
 Proof.
- intros H T L. assert (P:gplay (tpreds 5) 7 C [m] (w+0) D)
+ intros H T L. assert (P:gplay (tpreds 5) cap C [m] (w+0) D)
    by (econstructor;[exact H|constructor]).
  split;[eapply TwoGuards.tidy_run|eapply LastPennyFloor.segment_end_space];eassumption.
 Qed.

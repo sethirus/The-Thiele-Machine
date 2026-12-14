@@ -4,12 +4,18 @@ From Coq Require Import Arith Lia Bool List.
 Require Import ch22_toll.
 Import ListNotations RelativeBranch ReservedBranch ConfinedPlay LastPennyFloor TwoGuards.
 
-Theorem child_at_cut h prefix t B : 5<=h ->
+Theorem child_origin h prefix t B : 5<=h ->
  gplay (tpreds (S h)) (S h+2) [] prefix t B ->
  length B<S h+2 -> (forall b,In (root b) B) ->
  exists b ns marks Q, gplay (tpreds h) (h+2) [] ns marks Q /\
    In 1 Q /\ length Q<h+2 /\ BoardFolding.image (rename b) (filter (inside b) B) Q /\
-   marks<=t /\ (6<=h -> marks<t).
+   marks<=t /\ (6<=h -> marks<t) /\
+   exists pre C a tail w, prefix=pre++tail /\
+     gplay (tpreds (S h)) (S h+2) [] pre a C /\ occ b C=false /\
+     gplay (tpreds (S h)) (S h+2) C tail w B /\
+     throughout (occ (negb b)) C tail /\
+     marks<=branch_marks (inside b) tail /\
+     (6<=h -> branch_marks (inside b) tail < t).
 Proof.
  intros highEnough P slot roots.
  assert (bothEnd:both B=true) by (apply andb_true_iff;split;apply occ_root,roots).
@@ -32,12 +38,14 @@ Proof.
  exists b,ns,marks,Q;split;[exact sub|];split;[exact (image_root _ _ _ img (roots b))|].
  pose proof (single_budget b prefix) as full. rewrite (count_all _ _ _ _ _ _ P) in full.
  assert (allR:marks<=branch_marks (inside b) prefix) by (rewrite E,add_marks;lia).
- split;[lia|]. split;[exact img|]. split;[lia|]. intro tall.
+ split;[lia|]. split;[exact img|]. split;[lia|].
+ assert (strict:6<=h -> branch_marks (inside b) (m::tail)<t).
+ { intro tall.
  assert (floorR:marks<=branch_marks (inside b) prefix) by (rewrite E,add_marks;lia).
- destruct (le_dec (S marks) t) as [big|little];[lia|exfalso].
+ destruct (le_dec (S (branch_marks (inside b) (m::tail))) t) as [big|little];[lia|exfalso].
  assert (noL:branch_marks (inside (negb b)) prefix=0).
  { pose proof (disjoint_spending _ _ (apart b) prefix) as disjoint.
-   rewrite (count_all _ _ _ _ _ _ P) in disjoint;lia. }
+   rewrite (count_all _ _ _ _ _ _ P) in disjoint;rewrite E,add_marks in disjoint;rewrite E;lia. }
  destruct (peak h _ _ _ _ _ b ltac:(lia) run empty (roots b)) as
    (climb&after&u&v&high&parts&charge&up&height&down).
  assert (nonempty:climb<>[]).
@@ -63,5 +71,22 @@ Proof.
    destruct (extract _ _ _ _ _ _ (negb b) 1 down keepL) as (p&n&X&back&e&im).
    change (gplay (tpreds h) (S h+2-1) small p n X) in back;replace (S h+2-1) with (h+2) in back by lia.
    pose proof (lone_start_needs_mark _ _ _ _ _ tall smallsize r back (image_root _ _ _ im (roots (negb b))));lia.
+ }
+ split;[intro H;specialize (strict H);lia|].
+ exists pre,C,s,(m::tail),(a+z).
+ split;[exact E|]. split;[exact start|]. split;[exact empty|].
+ split;[exact run|]. split;[exact other|]. auto.
+Qed.
+
+Theorem child_at_cut h prefix t B : 5<=h ->
+ gplay (tpreds (S h)) (S h+2) [] prefix t B ->
+ length B<S h+2 -> (forall b,In (root b) B) ->
+ exists b ns marks Q, gplay (tpreds h) (h+2) [] ns marks Q /\
+   In 1 Q /\ length Q<h+2 /\ BoardFolding.image (rename b) (filter (inside b) B) Q /\
+   marks<=t /\ (6<=h -> marks<t).
+Proof.
+ intros H P L R.
+ destruct (child_origin h prefix t B H P L R) as (b&ns&marks&Q&sub&found&slot&img&bound&less&_).
+ exists b,ns,marks,Q;auto 8.
 Qed.
 Print Assumptions child_at_cut.

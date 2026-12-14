@@ -198,3 +198,55 @@ def test_one_spare_leaves_only_the_root(height):
     assert board.held == {1}
     assert board.marks == 1
     assert board.peak == room
+
+
+@pytest.mark.parametrize("h", range(44, 67))
+def test_side_exchange_return(h):
+    """Check the actual spine moves and each clean call's available room."""
+    n = h - 4
+
+    def vertex(j):
+        return (1 << (n - j + 1)) - 1
+
+    board = tree.Board(h, h + 2)
+    stack = {2 * vertex(j) for j in range(1, n + 1)} | {vertex(0)}
+    board.held.update(stack)
+    first = [vertex(j) for j in tree.strip_reach(30, 5)]
+    board.run(first)
+    assert board.held == stack | {vertex(j) for j in (16, 24, 28, 30)}
+    board.move(vertex(31))
+    side = 2 * vertex(31)
+    board.move(side)
+    board.run(reversed(first))
+    assert board.held == (stack - {side}) | {vertex(31)}
+    last = [vertex(31 + j) for j in tree.strip_reach(n - 31, 5)]
+    board.run(last)
+    assert 1 in board.held and board.marks == 1
+    board.run(reversed(last))
+    board.move(vertex(31))
+    board.move(2)
+    assert board.marks == 3 and board.peak == h + 2
+    assert board.held == stack - {side, 2}
+
+    # Each call starts by removing its root from the count of held coins.
+    # Coq proves the calls, so we needn't expand trees with 2**65 leaves.
+    board.held.remove(vertex(0))
+    assert h + 2 - len(board.held) >= 7
+    for j in range(1, n):
+        if j != 31:
+            board.held.remove(2 * vertex(j))
+            assert h + 2 - len(board.held) >= (j + 3) + 4
+    assert not board.held
+
+
+def test_bare_foot_at_39():
+    from research.uncomputation.decomposition.stem.diagram import LONG_BITS, LONG_TABLE, read_rows
+
+    rows = read_rows(LONG_TABLE, bits=LONG_BITS, budget=2)
+    zero = {board for board, price in rows if price == 0}
+    assert not any(board & 1 for board in zero)
+    high = [board % (1 << 15) for board, _ in rows if board >= 1 << 53]
+    assert (len(high), len(set(high))) == (7472, 12)
+    assert set(high) <= zero
+    earlier = {board % (1 << 15) for board, _ in rows if board >= 1 << 52}
+    assert earlier - zero == {6}

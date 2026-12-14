@@ -13,7 +13,7 @@ Each claim carries a status. **Proved** means a written proof here, **Coq** mean
 1. **The split is exact** (proved; Coq for both forms). Settle one answer and clear every scratch penny. The least bill is exactly 1 + W(S, T). The 1 is the toll of the kept answer. W is the least number of marks of a penny play that goes out to the answer and back to an empty board. The two terms don't interact: the toll is one whatever S and T are, and W doesn't depend on how the answer is recorded, apart from one tick.
 2. **W is not the book's clean cost.** In Part III's clean finish the answer stays on the strip and takes up a slot. A settled answer lives in the record, outside the room. W therefore follows the reach law, plus one mark for the way back. On the strip, with unlimited time, W = 0 when n ≤ 2^S − 1. Otherwise W = R + 1, where R = ⌈(n − 2^S + 1)/2^(S−2)⌉ is the book's reach price (proved; Coq). The farthest square settled with M marks is 2^S − 1 when M ≤ 1 and 2^S − 1 + (M − 1)·2^(S−2) when M ≥ 1. The first mark buys nothing.
 3. **So the naive split, toll + clean cost, is false.** It overestimates the cheapest settle-and-clear by up to two marks at unlimited time. The toll + reach cost underestimates it by exactly one mark past the free wall. At Turing pace, 2n ticks, W equals the clean cost exactly: ⌈(n − S)/(S − 1)⌉ marks (proved). In between, the gap varies with T and need not be monotone. One formula built from the book's two price lists gives W at every time (proved, from the book's price laws T14 and T18; it matches every searched case, S ≤ 7). The least settle time with M marks is the best of three plays: Bennett's out and back; the clean finish, then the commit; or a clean finish on an anchor square with M − 1 marks, a free climb above it with one penny fewer, the commit, the climb backward and one mark for the anchor. Each of the three plays is an upper bound. The lower bound cuts any settle play at the highest square its bottom penny ever reaches, as in Knill's proof of the clean law, and compares the price lists tag by tag.
-4. **On trees** whenever reaching the target costs a positive finite number R of marks, the return-mark lower bound W ≥ R + 1 holds on every graph (proved). On complete binary trees it is met at every height from 5 to 43 and at heights 67 and 68 (proved from the book's tree constructions, row T26; computed at heights 5 and 6; replayed move by move at heights 6 to 14; at 36 to 43 a direct play via square 24 and an independent search replay). After the reach, the way back clears the topmost held side root with one mark and undoes the rest free from the bottom up. Up to height 43 this settles W at every room, because S = h + 2 is the only room where reach needs a mark. At heights 44 to 66 and 69 to 133 only R + 1 ≤ W ≤ R + 2 is known. On any graph, W = 0 at unlimited time exactly when the target can be reached with no mark (proved).
+4. **On trees** whenever reaching the target costs a positive finite number R of marks, the return-mark lower bound W ≥ R + 1 holds on every graph (proved). On complete binary trees it is met at every height from 5 to 43 and at heights 67 and 68 (proved from the book's tree constructions, row T26; computed at heights 5 and 6; replayed move by move at heights 6 to 14; at 36 to 43 a direct play via square 24 and an independent search replay). After the reach, the way back clears the topmost held side root with one mark and undoes the rest free from the bottom up. Up to height 43 this settles W at every room, because S = h + 2 is the only room where reach needs a mark. At heights 44 to 66 the exact cost in minimum room is R + 2, with both ways of splitting the bill attainable. At heights 69 to 133 we have R + 1 ≤ W ≤ R + 2. On any graph, W = 0 at unlimited time exactly when the target can be reached with no mark (proved).
 5. **When the input must be forgotten too**, an information term appears, one more merge. If the input sits outside the room, the split stays exact: 2 + W (proved). If the input takes a slot, it fails. The input's own wipe also frees a slot and serves as a step of the walk. With three slots and four squares the bill is 3, where information + toll + forgetting with the input held predicts 4 (proved). The exact law is that the least marks, the input's wipe included, are 1 + ⌈(n − 2^(S−1) + 1)⁺/2^(S−2)⌉ (proved; Coq). The input is the first anchor of the book's walk, and wiping it is the walk's first merge round.
 
 ## 1. The setting
@@ -212,13 +212,9 @@ Each step up from the foot has its side input held. That leaves a strip of h −
 
 The original `strip_return.cpp` experiment is an independent cross-check. It searches for a board X with N − 1 held using at most four pennies that fits both the outward and free rebuilding budgets. It finds one X at 39, then 4, 15, 33, 61 and 98 at 38 down to 34. `tree_stack_return.py` replays these alternative plays on the tree, expanding small subtrees. `tests/test_tree_home.py` checks the direct construction on all eight strips with heap indices and replays both foot choices move by move through height ten.
 
-**The other heights (bounds; open).** For 44 ≤ h ≤ 66 the height-five-foot play costs h − 3 = μ(h) + 1 out and one mark back, so μ(h) + 1 ≤ W ≤ μ(h) + 2. For 69 ≤ h ≤ 133, the book's play with a height-six foot (three marks in 8 slots) costs μ(h) = h − 3. On the way back, wipe L_(h−1) and the foot. Then L_6 comes off free in 10 slots and L_i in i + 4, so again W ≤ μ(h) + 2. The cheaper outward plays at heights 44 to 66 move the foot up the edge for a mark. The moved foot is a lone node of the edge, and undoing it free needs the old foot rebuilt in a slot that isn't there. No one-mark way back was found for them. The failure is the same at every anchor the book uses:
+**Heights 44 through 66.** In h + 2 slots we have W = μ(h) + 2. Both splits work. Use the height-five foot to pay μ + 1 out and one home. To pay μ out and two home, use the height-four foot. Place 31, wipe its side input, undo the climb to 30. Five slots suffice for the remaining 9 to 31 steps. Copy and undo those steps, then wipe 31 and the highest side root. The free clean constructions undo each remaining tree in reverse order, skipping the absent side. [TwoHome.v](decomposition/stem/TwoHome.v) proves the skip and both legs of this second play. [Why a second mark is necessary](#one-obstruction-on-the-way-home) covers arbitrary plays, including interleaving.
 
-- A lone edge node s_(j+1) of height j + 1 ≥ 6 whose side input L_j was wiped needs j + 5 slots to come back free. With the stack above it held, only j + 4 are left.
-- The foot-wipe anchor s_20 of the play up to height 51 is one slot short in the same way.
-- At 69 to 133, the height-six foot cleans free in 10 slots, where 9 are left.
-
-The stack play above can't go further. The side roots cost one mark each, and a free clean needs one slot more than the stack leaves. So the h − 4 marks allow only one on the edge, and the one-mark wall 39 of T3 stops it at h = 43. Two edge marks reach 47 squares but cost one mark too many. A lower bound W = μ(h) + 2 would need the book's certificate method for the jumps at 36 and 67 (`../../monograph/tree_room.tex`) carried over to closed plays. That has not been done. Above height 133 μ is not known, and a second room, S = h + 3, needs marks.
+**Heights 69 through 133 remain open.** The height-six foot costs three marks in eight slots. The side roots cost h − 6, for μ(h) = h − 3 out. Wipe the highest side root and the foot. The height-six side comes off free in ten slots, each higher side of height i in i + 4. This gives W ≤ μ + 2. Wiping only the highest side root would leave nine slots to undo the foot, one too few for that free clean. That rules out this particular shortcut. A cheaper play could hand over a different board. Above 133 the outward price itself needs more work.
 
 **Exact search (computed).** `settle_tree.cpp` adapts the tree search `../tree_marks/pm4.cpp`, which works on boards up to child swaps. For each budget it finds the least ticks to every board with paid lifts, and separately with paid drops, the reverse of a paid lift. It combines them by Theorem A and Lemma 1. Heights 2 and 3 are cross-checked against the plain search in `settle.py`. Least ticks for 0, 1, 2, … marks:
 
@@ -289,7 +285,8 @@ The toll term doesn't depend on the instruction set. It is one per settled answe
 | Trees: W(∞) = R + 1 at heights 5 and 6 (7 and 8 slots) | computed | `tree_runs/`, `verify_tree.py` |
 | T1. Trees: W(∞) = μ(h) + 1 at S = h + 2, heights 5 to 35, 67, 68 | exact in Coq in both ranges | `TreeHome.v`, `Jump.both_legs`, `tree_return.py` |
 | T1. Trees: the same at heights 36 to 43 | proved in Coq with the post at 24 | `FirstJump.return_through_43`, `tree_stack_return.py` |
-| Trees: W(∞) at heights 44 to 66 and 69 to 133 | bounds μ + 1 ≤ W ≤ μ + 2; exact value open | |
+| Trees: W(∞) at heights 44 to 66 | μ + 2 with both optimal splits in minimum room | `ReturnGap.both_routes` |
+| Trees: W(∞) at heights 69 to 133 | bounds μ + 1 ≤ W ≤ μ + 2; exact value open | |
 | D1. input outside the room: 2 + W | proved in Coq | `OutsideInput.deadline` |
 | D2. input in the room: split fails (S = 3, n = 4) | proved in Coq | `input_example`, nine presses and the lower bound |
 | D3. in-room law 1 + ⌈(n − 2^(S−1) + 1)⁺/2^(S−2)⌉ | proved; Coq; computed (S ≤ 6, n ≤ 63) | `input_law`, `exact_input`, `verify_extended.py` |
@@ -378,7 +375,7 @@ first two sets land in the next. [Jump.v](decomposition/stem/Jump.v)
 checks the start and the missing square 47, then carries the exclusion
 back to the original tree. Its `last_penny` gives the minimum room,
 a play at the stated price and a lower bound for every play in that room.
-The price to come home at heights 44–66 and 69–133 remains open.
+The return at heights 44–66 needs a second argument below. Heights 69–133 remain open.
 
 [TreeLaw.v](decomposition/stem/TreeLaw.v) keeps the unbounded statements
 separate. For any play that reaches a parent, it produces a play on
@@ -427,8 +424,36 @@ square 1 needs the root we just excluded.
 [Unfold.v](decomposition/stem/Unfold.v) folds both legs, starting the
 second on the image of the first leg's actual finish. Every strip
 square keeps its own number. This proves the obstruction on the
-unfolded tree with the strip attached. RETURN-44 still needs the
-reduction from an arbitrary round trip on a tall binary tree.
+unfolded tree with the strip attached. Of 1,194,200 rows, 7,472 trigger
+the test. Their twelve visible patterns all pass. Including square 38
+adds a failure, pattern 6, the two children of the root.
+
+### Why this covers every play at heights 44 through 66
+
+Start with the [proof shared by both editions](../../monograph/tree_home.tex).
+Here is how the checks join up.
+
+1. [CleanFloor](decomposition/stem/CleanFloor.v) counts the two child
+   wipes after the last root placement. [LastPeak](decomposition/stem/LastPeak.v)
+   locates the lone root opposite the crowded branch.
+   [PriceCut](decomposition/stem/PriceCut.v) preserves its free history
+   if covering that branch removes only one mark.
+2. [ReturnGap](decomposition/stem/ReturnGap.v) puts the one allowed return
+   mark in the hidden branch. The visible part must therefore come back
+   free with one spare. The photograph is unchanged on every visible cell.
+3. [Stranded](decomposition/stem/Stranded.v) shows why losing either
+   support while the strip is occupied prevents a free return even with
+   the spare. [ForwardCut](decomposition/stem/ForwardCut.v) and
+   [BackCut](decomposition/stem/BackCut.v) project the moves in each direction.
+4. [TripCut](decomposition/stem/TripCut.v) shortens the tree and lengthens
+   the strip. Losing a second outward mark would contradict the first
+   price jump. [ReturnEnd](decomposition/stem/ReturnEnd.v) repeats this
+   down to five and uses the obstruction above. The conclusion
+   `both_routes` combines necessity with both matching plays.
+
+At 69 the starting budget has risen again. Losing a second mark in a
+later cut need no longer contradict the first jump. The two-mark table
+alone cannot justify repeating that argument.
 
 ## Reproduce
 
