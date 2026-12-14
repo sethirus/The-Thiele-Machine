@@ -74,3 +74,46 @@ def test_mirrors_against_labelled_boards(clocks, height, cap):
             assert result.split() == summary
             assert len(steps) == distance
             check_play(height, cap, steps, goal == "clean")
+
+
+@pytest.mark.parametrize("height,reach,clean", [(3, 6, 7), (4, 8, 9), (5, 13, 13),
+                                                 (6, 18, 19), (7, 26, 27)])
+def test_fast_lists(height, reach, clean):
+    """Replay the literal Coq prefixes without evaluating any Coq expressions."""
+    tools = SOURCE.parent / "tree_clock_tools"
+    text = (tools / "checked/Fast.v").read_text()
+    raw = text.split(f"Definition work{height} : list nat := [", 1)[1].split("].", 1)[0]
+    moves = [int(x) for x in raw.split(";")]
+    nodes = 2 ** (height + 1) - 1
+
+    def replay(prefix, cap, finish):
+        board = set()
+        last_lift = None
+        for tick, place in enumerate(prefix):
+            assert 0 <= place < nodes
+            if 2 * place + 1 < nodes:
+                assert {2 * place + 1, 2 * place + 2} <= board
+            if place in board:
+                last_lift = tick
+            board ^= {place}
+            assert len(board) <= cap
+        assert 0 in board
+        if finish:
+            assert board == {0}
+            assert len(prefix) == 4 * nodes - 1 - 2 * cap
+        else:
+            assert len(prefix) == 2 * nodes - cap
+        return last_lift
+
+    last = replay(moves + [0], reach, False)
+    if height >= 6:
+        original = (tools / f"reach_h{height}_s{reach}.txt").read_text().split()
+        assert original[-1] == "+*"
+        paths = [bin(v + 1)[3:].translate(str.maketrans("01", "LR")) for v in moves]
+        assert [word[1:] for word in original[:-1]] == paths
+    if reach != clean:
+        assert last is not None
+        assert f"firstn {last} work{height} ++ skipn {last + 1} work{height}" in text
+        moves.pop(last)
+        replay(moves + [0], clean, False)
+    replay(moves + [0] + moves[::-1], clean, True)

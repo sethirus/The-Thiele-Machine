@@ -46,3 +46,56 @@ The slot-value analysis (where (CM) and (CV) are open, the solo lemma, and its f
 * `lbm h s0 s1` evaluates the lower bound from the split at the last time a subtree is empty: `lbm 4 7 11`, `lbm 5 9 11` (233, 217, 213 against 339, 295, 261).
 * `wlist K rho` lists the boards holding the root among at most rho pennies reachable in rho slots, with their gaps between rho + 1 and rho + 2 slots: `wlist 2 4`, `wlist 3 5`, `wlist 4 6`; `wlist 6 9 0` counts the 197,617 at height 6.
 * `python3 proofs/slotvalues.py` now also prints the rooms where (CM) and (CV) are not settled by the floors.
+
+## When a play proves its own minimum
+
+Give the player a fixed pile of pennies and allow no marks. Count one move
+for a placement or a lift. There are two different finish lines. For a
+visit we want a penny at the root. For a clean finish we want it there alone.
+
+| Height | Places for visit | Moves | Places for clean finish | Moves | Visit with the clean stock |
+| ---: | ---: | ---: | ---: | ---: | ---: |
+| 3 | 6 | 24 | 7 | 45 | 23 |
+| 4 | 8 | 54 | 9 | 105 | 53 |
+| 5 | 13 | 113 | 13 | 225 | 113 |
+| 6 | 18 | 236 | 19 | 469 | 235 |
+| 7 | 26 | 484 | 27 | 965 | 483 |
+
+Each of the fourteen distinct entries for a given height, job and stock
+meets its lower bound. The height-five visit appears twice.
+
+A tree with N places needs at least N placements before we have its root.
+With S pennies at least N − S lifts must already have occurred. That gives
+2N − S moves. For a clean finish cut at the last placement of the root.
+By then all N − 1 other places have been visited, with at most S − 1 still
+occupied. The work before that placement took at least 2N − 1 − S moves.
+Read the rest backwards with the root held. We must get both children
+again, so the same count applies. The total is at least 4N − 1 − 2S.
+
+Try height three. The 23 moves before placing the root use six places.
+Reversing all 23 after placing the root uses seven and takes the clock to
+47. The last lift removed a penny that nothing later needed out of the
+way. Leave it down. The shorter outward walk still fits in six, as the
+list confirms. Reverse those 22 moves with the root held and we finish
+in 22 + 1 + 22 = 45. The extra place also lets us reach in 23.
+At height five the original 112 moves already fit in twelve before we
+place the root. No lift needs to be omitted.
+
+[Fast.v](checked/Fast.v) gives the five outward lists before the root,
+numbering from zero with children 2v + 1 and 2v + 2. Use the listed
+prefix followed by zero for the first visit column. For the last two
+columns omit the last lift at heights 3, 4, 6 and 7, at positions 22,
+53, 233 and 482 counting from one. Follow the resulting prefix by zero
+and, for the clean finish, by the reversed prefix. Check both children
+before each move and count occupied places after it. The formal checker
+may carry an upper bound on the count. A legal placement adds at most
+one. On a lift the removed place together with all remaining occupied
+places was present just before it. Subtracting one from the upper bound
+is therefore safe. Start at zero.
+
+Run `python3 research/uncomputation/tree_clock_tools/checked/check_fast.py`
+from the project root. Run `python3 -m pytest -q tests/test_tree_mirrors.py`
+to replay the Coq lists as sets and compare the two longest original
+visits with the saved files. These calculations show sufficiency at the
+stated stocks. Showing that a smaller stock misses its own floor requires
+a separate proof.
