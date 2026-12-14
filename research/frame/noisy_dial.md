@@ -60,6 +60,21 @@ on any mismatch. Each result has the following scope.
   comparison for the curvature sum. The comparison
   holds for the entire sum, including tied eigenvalues. It does not yet
   identify the expression as the derivative of the trace function.
+* [TransportGain](TransportGain.lean) proves that a rectangular map
+  carrying one matrix action to another still works after applying
+  the same scalar function to their spectra. This includes repeated
+  eigenvalues. For a unitary change of axes it preserves the trace.
+* [PinchGain](PinchGain.lean) flips one matching pair of signs in the
+  two halves. Diagonal corners stay fixed. Averaging with the original
+  cancels exactly the unwanted entries in that row and column.
+  [PinchOrder](PinchOrder.lean) repeats this for an arbitrary finite
+  set of coordinates. The gain cannot decrease at any stage.
+* [SliceGain](SliceGain.lean) inserts the two coordinates for each
+  matching pair and proves that the resulting small table is positive
+  definite and acts exactly like the big one on those coordinates.
+  Apply the rectangular result and sum the diagonal entries. Each
+  coordinate is counted once. Subtracting the trace with the corners
+  zero gives the exact sum of the two-by-two gains.
 * [BlockGain](BlockGain.lean) handles the two uses of concavity, the
   coordinate estimates by Cauchy–Schwarz, trace normalization, the reduction
   for an arbitrary corner and the combination of the induction bounds.
@@ -141,9 +156,11 @@ only starts for which both pictures are positive definite.
 ## What still has to be checked
 
 Row 91o stays open. The direct proof of the gain no longer needs the
-moving-path derivative. Show the sign average
-and singular-value reduction on the actual blocks, including the limit
-at a zero eigenvalue. Prove the trace weights for the Pauli generator,
+moving-path derivative. The sign average and splitting into
+two-by-two squares now hold for positive definite inputs with diagonal
+corners. Still prove the two changes of axes giving those corners,
+the scaling identity for the individual squares, the link from the
+actual diagonal norms to the scalar bounds and the singular limit. Prove the trace weights for the Pauli generator,
 the moment derivative, the combination across all wire counts and the
 endpoint substitutions for the particular channel, including the
 passage to singular inputs and extra noise after the equality case. Match the

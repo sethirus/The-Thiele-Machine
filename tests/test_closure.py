@@ -1277,6 +1277,17 @@ def test_cup_replay_checks_moves_start_and_chances(tmp_path, monkeypatch):
     check_coq_batch(batch, tmp_path, monkeypatch)
 
 
+def test_peeling_replay_checks_every_scope(tmp_path, monkeypatch):
+    from research.frame import check_peeling as batch
+
+    assert "ch16_the_next_level.InsideSpace.peel" in batch.SPEC["peeling"]
+    assert "HistoryChecks.empty_counter" in batch.SPEC["finite-counter"]
+    assert "HistoryChecks.eight_exact" in batch.ROWS["100"]
+    assert "Kernel.NecFRepeat.nec_f_orbit_merges_visited" in batch.ROWS["95"]
+    assert "HistoryChecks.parked_count" in batch.SPEC["parked"]
+    check_coq_batch(batch, tmp_path, monkeypatch)
+
+
 def check_coq_batch(batch, tmp_path, monkeypatch):
     for key, names in batch.CLAIMS.items():
         review = gate.REVIEWS[key]
@@ -1297,7 +1308,7 @@ def check_coq_batch(batch, tmp_path, monkeypatch):
                 raise subprocess.CalledProcessError(1, cmd)
             output = ""
         else:
-            output = "failures: 0\n"
+            output = "failures: 0 []\n" if cmd[-1].endswith("ch21_keeping.py") else "failures: 0\n"
             if cmd[-1].endswith(batch.EXAMPLES[-1]) and failure == "example":
                 output += "failures: 1\n"
         return subprocess.CompletedProcess(cmd, 0, stdout=output)

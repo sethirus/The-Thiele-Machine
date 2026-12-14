@@ -3819,6 +3819,55 @@ From $(\step(s,i),s\eta)$ the pair $(s,\eta)$ is read off the list. The list gro
 
 \argued{sec:keeping}
 
+\begin{theorem}[Which beginnings determine a history?]\label{spec:peeling}\kind{shown}
+At each tick one may wait or climb. A place $p$ has finite remaining height $h(p)$.
+Every climb strictly reduces it and, whenever it is positive, a chosen climb reduces it
+by exactly one. In each round remove all histories singled out by some finite beginning
+among those still present. After $k$ rounds precisely the histories with height at least
+$k$ at every tick remain. In particular, a beginning identifies a history among all histories
+exactly when it has reached height zero. A history resting at height $r$ goes in round $r+1$.
+From a fixed start of height $d$ the last survivor after $d$ rounds always waits.
+
+If an upper machine can act only at lower height zero, any rise above witnesses
+a lower beginning that already determines the whole lower history, even among
+histories allowed to wait. By contrast, for a bit freely rewritable at each tick no
+round removes anything.
+\end{theorem}
+
+\begin{proof}
+Initially all heights are nonnegative. Assume the description after $k$ rounds.
+A survivor reaching $k$ can only wait from then on among survivors, so the beginning
+through that tick singles it out. If every height exceeds $k$, copy any beginning,
+follow the chosen climbs down to $k$, then wait. This gives a different survivor
+with the same beginning. That proves the next round and the isolation criterion.
+There are only finitely many climbs, so each history rests eventually and its least
+height gives its last surviving round. At the starting height even one climb is too
+many to survive that round. The gate requires height zero before the first upper
+action, so the criterion applies there. For the rewritable bit either next value
+is possible after every beginning. The table is unchanged in the first round
+and hence in every round.
+\end{proof}
+
+\begin{proposition}[Counting the beginnings]\label{spec:cup-prefixes}\kind{shown}
+Read only the count on $d$ initially down cups. If at most one may turn up per tick,
+the unrestricted row has $\sum_{j=0}^{\min(d,T)}\binom{T}{j}$ beginnings through tick $T$.
+For $d>0$, fixing the first turn at any tick $t\ge1$ leaves a copy of all histories
+on $d-1$ cups. If simultaneous turns are allowed, there are at most
+$\binom{T+d}{d}$ beginnings.
+\end{proposition}
+
+\begin{proof}
+Record the distinct turn ticks. Each subset of size at most $d$ reconstructs the
+counts and extends by waiting. For a first turn at $t$, put zeros before $t$ and
+add one to each count of the smaller row beginning at $t$. Subtraction inverts
+this construction. For simultaneous turns put one token per turn immediately
+before its tick mark, then park unused tokens after the last tick. The $d$ token
+positions among $T+d$ places reconstruct every increase, even a repeated one.
+Extra restrictions can only discard lists.
+\end{proof}
+
+\argued{sec:keeping}
+
 \begin{proposition}[The counter and the heat can agree]\label{spec:calibrated} \kind{shown}
 Let $E\subseteq I$ be the counted moves and $\cost:I\to\N$. There is $d:I\to[0,\infty)$ with $d(i)\ge1$ for
 every $i\in E$ and $d(i)\le\cost(i)$ for every $i\in I$ if and only if $\cost(i)\ge1$ for every $i\in E$.
@@ -3853,13 +3902,14 @@ $|M|=1$ for $L\ge2$, and the run ends in $\mathrm{yes}$ in both cases.
 \argued{sec:keeping}
 
 \begin{proposition}[A running total in finite memory]\label{spec:finite-counter} \kind{shown}
-Let $S$ be finite, $\cost:I\to\N$, and $\mu:S\to\N$ with $\mu(\step(s,i))=\mu(s)+\cost(i)$ for every $s\in S$
+Let $S$ be finite and nonempty, $\cost:I\to\N$, and $\mu:S\to\N$ with $\mu(\step(s,i))=\mu(s)+\cost(i)$ for every $s\in S$
 and $i\in I$. Then $\cost(i)=0$ for every $i$. A total kept in the machine's own finite state is honest only on
 states where adding the charge stays within its width.
 \end{proposition}
 
 \begin{proof}
 At a state $s$ where $\mu$ is largest, $\mu(s)+\cost(i)=\mu(\step(s,i))\le\mu(s)$.
+For the empty set the equation has no instances, even with one instruction priced at $1$.
 \end{proof}
 
 \argued{sec:keeping}

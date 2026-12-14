@@ -27,6 +27,10 @@ REPORTS = {
     "BridgeGain": ("entry", "logarithm", "entries", "bridge"),
     "TraceGain": ("comparison", "increases", "concave"),
     "SignGain": ("commutes", "slope_zero", "increasing", "concavity"),
+    "TransportGain": ("intertwine", "positive", "same"),
+    "PinchGain": ("move", "fixed", "full", "average"),
+    "PinchOrder": ("midpoint", "step", "remove", "pinching"),
+    "SliceGain": ("orth", "pd", "split", "isolate", "parts", "reduction"),
     "BlockGain": ("diagonal", "compress", "average_signs", "normalize", "arbitrary",
                   "induction_step"),
 }
