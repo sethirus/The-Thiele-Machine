@@ -288,7 +288,7 @@ def test_deadline_proof_requires_all_three_plays_and_prices():
             gate.validate(gate.ROOT, items, reviews)
 
 @pytest.mark.parametrize("key,required", [
-    ("SYNTHESIS", {"FRAME"}),
+    ("SYNTHESIS", {"FRAME", "MIRROR", "PHASE-GENERAL"}),
     ("ADVANCE", {"SYNTHESIS"}),
     ("BREAKTHROUGH", {"SYNTHESIS", "ADVANCE"}),
 ])
@@ -398,3 +398,98 @@ def test_reserve_includes_the_single_site_proof(monkeypatch):
     monkeypatch.setattr(subprocess, "run", fail_site)
     with pytest.raises(subprocess.CalledProcessError):
         review.replay(gate.ROOT)
+
+
+def test_lifetime_review_requires_both_bounds_and_the_unrestricted_comparison():
+    from research.frame.check_two_budgets import THEOREMS
+
+    key = "PHASE-GENERAL"
+    review = gate.REVIEWS[key]
+    assert set(review.requires) == {"PHASE-CUT", "PHASE-CODE"}
+    sources = {f"research/frame/{name}.lean" for name in THEOREMS}
+    assert {"Uniform", "Charge", "Attain", "Lifetime", "Positive", "Smooth"} <= THEOREMS.keys()
+    assert sources | {gate.BOOK, gate.SPEC, gate.MAP, "monograph/phase_lifetime.tex",
+                      "research/frame/check_two_budgets.py", "tests/test_phase_lifetime.py",
+                      "tests/test_phase_orbits.py", f"{gate.LEAN}/ThieleBook/SealedMemory.lean",
+                      "research/frame/phase_orbits.md"} <= review.files.keys()
+    items = gate.inventory(gate.ROOT)
+    for missing in review.requires:
+        partial = {k: gate.REVIEWS[k] for k in review.requires if k != missing}
+        with pytest.raises(ValueError, match="prerequisite"):
+            gate.validate(gate.ROOT, items, {**partial, key: review})
+    for module in ("Uniform", "Lifetime"):
+        changed = dict(review.files)
+        changed[f"research/frame/{module}.lean"] = gate.digest("commuting inputs only")
+        with pytest.raises(ValueError, match="evidence changed"):
+            gate.validate(gate.ROOT, items, {**gate.REVIEWS, key: replace(review, files=changed)})
+
+
+@pytest.mark.parametrize("stage", [1, 2, 3])
+def test_sealed_lifetime_requires_combined_replay(monkeypatch, stage):
+    calls = []
+
+    def run(command, **kwargs):
+        assert kwargs["check"] is True
+        calls.append(command)
+        if len(calls) == stage:
+            raise subprocess.CalledProcessError(1, command)
+
+    monkeypatch.setattr(subprocess, "run", run)
+    with pytest.raises(subprocess.CalledProcessError):
+        gate.replay_phase_general(gate.ROOT)
+    assert len(calls) == stage
+    assert calls[0] == ["lake", "build", "ThieleBook.LastLayer"]
+    if stage >= 2:
+        assert calls[1][1:] == ["research/frame/check_two_budgets.py"]
+    if stage == 3:
+        assert {"--require-passes", "--strict-backends", "tests/test_phase_lifetime.py",
+                "tests/test_phase_orbits.py"} <= set(calls[2])
+
+
+def test_shared_comparison_keeps_both_models_and_its_own_proof():
+    from research.frame.check_two_budgets import BRIDGE, CARDS, CLOCKS, THEOREMS
+
+    items = gate.inventory(gate.ROOT)
+    common = gate.REVIEWS["SYNTHESIS"]
+    mirror = gate.REVIEWS["MIRROR"]
+    assert {"Axes", "Reflect", "Series", "Fixed", "Cost", "Transfer",
+            "Words", "Record", "Shortage", "Uniform"} <= set(BRIDGE)
+    assert {"Alarm", "Schedule", "Clocks"} <= CLOCKS.keys()
+    assert {"FRAME", "MIRROR", "PHASE-GENERAL"} <= set(common.requires)
+    for review, modules in ((mirror, BRIDGE), (common, (*THEOREMS, *CARDS, *CLOCKS))):
+        assert {f"research/frame/{name}.lean" for name in modules} <= review.files.keys()
+        assert {gate.BOOK, gate.MAP, gate.SPEC, "monograph/phase_lifetime.tex",
+                "tests/test_card_record.py", "research/frame/check_two_budgets.py"} <= review.files.keys()
+    shared_only = replace(common, files={**mirror.files, items["SYNTHESIS"].source:
+                                         common.files[items["SYNTHESIS"].source]})
+    with pytest.raises(ValueError, match="distinct supporting evidence"):
+        gate.validate(gate.ROOT, items, {**gate.REVIEWS, "SYNTHESIS": shared_only})
+    for name in ("tests/test_alarm_schedule.py", "research/frame/Clocks.lean"):
+        changed = replace(common, files={**common.files, name: gate.digest("two unrelated examples")})
+        with pytest.raises(ValueError, match="evidence changed"):
+            gate.validate(gate.ROOT, items, {**gate.REVIEWS, "SYNTHESIS": changed})
+
+
+@pytest.mark.parametrize("key,flag", [("MIRROR", "--bridge"), ("SYNTHESIS", "--synthesis")])
+@pytest.mark.parametrize("stage", [1, 2, 3])
+def test_comparison_replay_rejects_partial_success(monkeypatch, key, flag, stage):
+    calls = []
+
+    def run(command, **kwargs):
+        assert kwargs["check"] is True
+        calls.append(command)
+        if len(calls) == stage:
+            raise subprocess.CalledProcessError(1, command)
+
+    monkeypatch.setattr(subprocess, "run", run)
+    with pytest.raises(subprocess.CalledProcessError):
+        gate.REVIEWS[key].replay(gate.ROOT)
+    assert len(calls) == stage
+    assert calls[0] == ["lake", "build", "ThieleBook.LastLayer"]
+    if stage >= 2:
+        assert calls[1][1:] == ["research/frame/check_two_budgets.py", flag]
+    if stage == 3:
+        assert {"--require-passes", "--strict-backends", "tests/test_card_record.py",
+                "tests/test_phase_lifetime.py"} <= set(calls[2])
+        if key == "SYNTHESIS":
+            assert "tests/test_alarm_schedule.py" in calls[2]

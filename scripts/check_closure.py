@@ -775,10 +775,37 @@ def replay_phase_code(root: Path) -> str:
     return "PHASE-CODE"
 
 
+def replay_phase_general(root: Path) -> str:
+    """Check both bounds together at fixed noise and Bell target in the original protocol."""
+    subprocess.run(["lake", "build", "ThieleBook.LastLayer"], cwd=root / LEAN, check=True)
+    subprocess.run([sys.executable, "research/frame/check_two_budgets.py"], cwd=root, check=True)
+    room_cases(root, "tests/test_phase_lifetime.py", "tests/test_phase_orbits.py")
+    return "PHASE-GENERAL"
+
+
+def replay_mirror(root: Path) -> str:
+    """Check the reflection law, all basis changes and both experiments."""
+    subprocess.run(["lake", "build", "ThieleBook.LastLayer"], cwd=root / LEAN, check=True)
+    subprocess.run([sys.executable, "research/frame/check_two_budgets.py", "--bridge"],
+                   cwd=root, check=True)
+    room_cases(root, "tests/test_card_record.py", "tests/test_phase_lifetime.py")
+    return "MIRROR"
+
+
+def replay_synthesis(root: Path) -> str:
+    """Rebuild the shared argument with both exact return tests and the same schedule."""
+    subprocess.run(["lake", "build", "ThieleBook.LastLayer"], cwd=root / LEAN, check=True)
+    subprocess.run([sys.executable, "research/frame/check_two_budgets.py", "--synthesis"],
+                   cwd=root, check=True)
+    room_cases(root, "tests/test_alarm_schedule.py", "tests/test_card_record.py",
+               "tests/test_phase_lifetime.py", "tests/test_book_ledger.py")
+    return "SYNTHESIS"
+
+
 WRITTEN = {
     BOOK: "17f86f958be9a32cfa7bc65146b499f38623f38fa2e53cf792c702a993bb9df8",
     SPEC: "43e9cd7c942c8bcdc15f8b266282b16eebb6cdb518d973db8be4338bcc377c2f",
-    MAP: "e8d39a298f0cfffcaac71b970829828337d250f04def390a1a078abf079ad046",
+    MAP: "e3ebb4304d708c49a1f7ecb5642146cab8e27da3edb952888d9b3e8ed1223353",
 }
 
 TREE_BRANCHES = {
@@ -1058,53 +1085,102 @@ SITE_EVIDENCE = {
 }
 
 
+PHASE_COMMON = {
+    **WRITTEN,
+    **{name: pin for name, pin in ROOM_EVIDENCE.items() if name.startswith(LEAN + "/")},
+    "monograph/phase_lifetime.tex": "1e44908e2bf25b16c9da45e0c9db9f60d3be134e4a277a722cd6510694611a0b",
+    "research/frame/check_two_budgets.py": "b0eade1ff56bdc6f244bbb950f72f2049ee26c7c99f678cbfc062af37ea1fa53",
+    "tests/test_phase_lifetime.py": "f9a2dded57d5cbb93c73df304126794f1f5e8dc3a82b4b5cb33c8b4b61e0146e",
+    "tests/conftest.py": "f6ee292b3b13e5e3edc328a163430e0fc7d6e06bde711b256fb247ae80a55522",
+    "research/frame/Spill.lean": "c0aa0b8121608edf26ff216fa6de4f2092f7f046c22a4d6a4ed6b02dc9251d14",
+    "research/frame/PairTest.lean": "39ba0bcd307097868e1cd7cd478a6de66c3e0db1e8b6ae6d4d3bf6bd4d31449f",
+}
+
+
+PHASE_CUT = {
+    **PHASE_COMMON,
+    "research/frame/Labels.lean": "baf36f9fbc753a06b6ad7015b969c433a7ed5e69a806425f60188784fefc6128",
+    "research/frame/Events.lean": "7db6ce4fbfbba5313e4ad59e9a7c90590164604808124cffe50e85d4499b73a8",
+    "research/frame/TwoBudgets.lean": "47b6553e0634a1dfcd3d009623ff3e6f3d16d367399628738a65e281dfd4ef02",
+    "research/frame/Joined.lean": "c06ce860c4c312d9bcecb10c33b265d65ade08cb048082fef62d833e30ba9d30",
+    "research/frame/Parallel.lean": "e6900c552c793d82dc7b9aef474b99d5562fc8c54cb461b2361d97e711c64946",
+    "research/frame/Cut.lean": "e18ac8501cdc539c6296d539d1f7f687f9bef82bddc1b1cee605e39145f4eafd",
+    "research/frame/Margin.lean": "d3c82f454262c1db05e1d516a166cb6f612cb7adde3c707415a4a58cebd196b6",
+    "research/frame/Blend.lean": "fb53f2f0269be1360645a33c1d385c66aaafb239c9344c5c95bef13111d29231",
+    "research/frame/Fresh.lean": "a5cf5949a0d33d2e10fb1a64735666b175a785fea1934d1b917d95d8354229e0",
+    **SITE_EVIDENCE,
+    "research/frame/Charge.lean": "f948dcf05ee0b6049da5cd4cd782e61cdd176e793aed20163af9cf59ed99ca9a",
+}
+
+
+PHASE_CODE = {
+    **PHASE_COMMON,
+    "research/frame/Majority.lean": "adc02de40ec74671b96f58711ab0d85f672f21f0f18e826343c17f2d83d43035",
+    "research/frame/Vote.lean": "ecf2eb833e202c5f663e9795d31c3bc953946ef0960ada1181996032679c580c",
+    "research/frame/Bank.lean": "1e64f66f4995fdbab442844b74bbdbf7da8ff3a51168bd0375ee28083d4d07c7",
+    "research/frame/Move.lean": "c7e1f787b550c477c6aa9b285bcf0a18e881a8c81bed9192cd63ad74e2f38772",
+    "research/frame/Store.lean": "4a78ab463a66a8fa6218b094f91d80949ef39c8225b1c6d4a576fa57ab75e24c",
+    "research/frame/Round.lean": "5f7a1a2f326f6a33922d240cabf076199568cba7ee7554ee1ee194633d493c0c",
+    "research/frame/Guarantee.lean": "d0b3cd56b99adb90156e5e5014f069e1660aac8e6be133a24eb1fc845b7452bb",
+    "research/frame/Attain.lean": "fb8191b77fde6b108119359430073be9bdee662d66e516a778c12bcf68ba5396",
+}
+
+
+LIFETIME_EVIDENCE = {
+    **PHASE_CUT,
+    **PHASE_CODE,
+    "research/frame/phase_orbits.md": "335824e55a270aad2b608d9c80256fdba069dbdded623355aafd103df6ace5c8",
+    "tests/test_phase_orbits.py": "c7571c8d77ce87a266e5bf321202260b3cc6d22af2db6ae0709a395a0fc60c27",
+    "research/frame/Linked.lean": "9b40549c0c4fe752d6deab341e6bfaac6b6e6d64ff6b49d2b1961a989ef87f30",
+    "research/frame/Secant.lean": "ef355f84438270fa677ad9c2718df736fcb331289bbc2ee590a7c20db98e92dd",
+    "research/frame/Squeeze.lean": "c0a79c542fbf1c82dcf1a0a1deea5a016560d74ea8d41e3a57f77c5ccf51d097",
+    "research/frame/Tilt.lean": "e3881dbd661030a9b4dbbb5de0f58c6605eabf3b48cd383cd3897ecce7095ee7",
+    "research/frame/Dial.lean": "c097fcea2837bd34fa367bbd919583572cb6298238f80a881fb4db1754149ee1",
+    "research/frame/Compare.lean": "00d5c8dbcfb794512b3d2a35a7af7205a99630f01a3e59f82c556ecef87eafc2",
+    "research/frame/Probe.lean": "f365b7dc6a0e2bfca979dcde0578106f41af84ecef5621de8bfdf78f33555851",
+    "research/frame/Positive.lean": "450e4aafba87ebf8c29c0ce504260e5f56b5d32a7bb3db434c1aeb8e34e48f53",
+    "research/frame/Smooth.lean": "ca2da53b8302a93eef27d71ddc949b0ca7284919329dbc206302525826786e7e",
+    "research/frame/Uniform.lean": "7eeaa407e2af66de8c3fc8afb04c0096dd9e75a980a0cc700d00ad8f8c54f532",
+    "research/frame/Lifetime.lean": "f55ea744f1b7fe72c265f5c10dcc1476f0459514a40e7ef28df41cf16f8b5753",
+}
+
+
+MIRROR_EVIDENCE = {
+    **LIFETIME_EVIDENCE,
+    "tests/test_card_record.py": "444bcb986b892e4940f4517efaa7b81d68243b3588c7f8267b78ca497cd0dd49",
+    "research/frame/Mask.lean": "4e04b785af807502956972196c0d4f3a8fe923c50172ade5d396df49d54a35f0",
+    "research/frame/Alphabet.lean": "170a4f21c31dafb30fd870b06e5d6234758bb70f76a90565db00b0cb323ff2ad",
+    "research/frame/Shortage.lean": "f4fd01e71629e0e54e58b3babacc04c8e69c61e973744ec327852f69490e09c2",
+    "research/frame/Watch.lean": "662ade08daee01e74b079478bb80432663c3333eedf915207f6a908e7cca47ab",
+    "research/frame/Words.lean": "96db04f4792e9929c1f57fc1b6174922170877bd160ba15690a250858b5fc11e",
+    "research/frame/Rivals.lean": "fac956a4707fcdf351ed02fafc9199d25e50110417f4e2c00eba536fd1c0db42",
+    "research/frame/Leak.lean": "d3bd1899412bfe3f87a2f6ae6708d487bdd7666719103c2088fad4e63058e627",
+    "research/frame/Record.lean": "26ec3647da351892e95373b82b4a3de847aef3fe69d84bee51e8c81a081b3795",
+    "research/frame/Axes.lean": "aaf2e07967ace1e487a04c45c69c184b44c521e28596d895bddee2eb7d3e4a95",
+    "research/frame/Reflect.lean": "5c76b5ae43ab86c1788fe81bed4a58452e3383dcef2792addce9cfe351eb8958",
+    "research/frame/Series.lean": "bff76ef6fc47e550218d99b88d67a7e8f4c1f6323447ceaea1733b6bc854eef5",
+    "research/frame/Fixed.lean": "629ba2382e8802603fc1bc93c57df2334c51a0f3c4bd0480f4b78cc187eb710a",
+    "research/frame/Cost.lean": "eebf852f3520feaf2d471b6d85ae7076ccba0c7605ad3bddb01a2ecccbcd7278",
+    "research/frame/Transfer.lean": "2c09c40e3b905e570b7cf21a28492e0092f35c523571d9fb5b4a0398497cc947",
+}
+
+
 REVIEWS = {
     "PHASE-CUT": Review(
         "288323d530ddd7317129595ea77b78589ba65a6eca20d8827ea75008bede5986",
-        {
-            **WRITTEN,
-            **{name: pin for name, pin in ROOM_EVIDENCE.items() if name.startswith(LEAN + "/")},
-            "monograph/phase_lifetime.tex": "5e758bbb559fe56bd06f670692006a606e4f5650d43ce786d70d0c9d140efcdf",
-            "research/frame/check_two_budgets.py": "688f624efe291440f7f2ed8fdaadc9be9e499992c4b8427c2590821e53cd31e9",
-            "tests/test_phase_lifetime.py": "f9a2dded57d5cbb93c73df304126794f1f5e8dc3a82b4b5cb33c8b4b61e0146e",
-            "tests/conftest.py": "f6ee292b3b13e5e3edc328a163430e0fc7d6e06bde711b256fb247ae80a55522",
-            "research/frame/Spill.lean": "c0aa0b8121608edf26ff216fa6de4f2092f7f046c22a4d6a4ed6b02dc9251d14",
-            "research/frame/PairTest.lean": "39ba0bcd307097868e1cd7cd478a6de66c3e0db1e8b6ae6d4d3bf6bd4d31449f",
-            "research/frame/Labels.lean": "baf36f9fbc753a06b6ad7015b969c433a7ed5e69a806425f60188784fefc6128",
-            "research/frame/Events.lean": "7db6ce4fbfbba5313e4ad59e9a7c90590164604808124cffe50e85d4499b73a8",
-            "research/frame/TwoBudgets.lean": "47b6553e0634a1dfcd3d009623ff3e6f3d16d367399628738a65e281dfd4ef02",
-            "research/frame/Joined.lean": "c06ce860c4c312d9bcecb10c33b265d65ade08cb048082fef62d833e30ba9d30",
-            "research/frame/Parallel.lean": "e6900c552c793d82dc7b9aef474b99d5562fc8c54cb461b2361d97e711c64946",
-            "research/frame/Cut.lean": "e18ac8501cdc539c6296d539d1f7f687f9bef82bddc1b1cee605e39145f4eafd",
-            "research/frame/Margin.lean": "d3c82f454262c1db05e1d516a166cb6f612cb7adde3c707415a4a58cebd196b6",
-            "research/frame/Blend.lean": "fb53f2f0269be1360645a33c1d385c66aaafb239c9344c5c95bef13111d29231",
-            "research/frame/Fresh.lean": "a5cf5949a0d33d2e10fb1a64735666b175a785fea1934d1b917d95d8354229e0",
-            **SITE_EVIDENCE,
-            "research/frame/Charge.lean": "f948dcf05ee0b6049da5cd4cd782e61cdd176e793aed20163af9cf59ed99ca9a",
-        },
+        PHASE_CUT,
         replay_phase_cut,
     ),
     "PHASE-CODE": Review(
         "726288567603aff3d08e93f549a5b4912298022d0b4ec8363931b75136c49605",
-        {
-            **WRITTEN,
-            **{name: pin for name, pin in ROOM_EVIDENCE.items() if name.startswith(LEAN + "/")},
-            "monograph/phase_lifetime.tex": "5e758bbb559fe56bd06f670692006a606e4f5650d43ce786d70d0c9d140efcdf",
-            "research/frame/check_two_budgets.py": "688f624efe291440f7f2ed8fdaadc9be9e499992c4b8427c2590821e53cd31e9",
-            "tests/test_phase_lifetime.py": "f9a2dded57d5cbb93c73df304126794f1f5e8dc3a82b4b5cb33c8b4b61e0146e",
-            "tests/conftest.py": "f6ee292b3b13e5e3edc328a163430e0fc7d6e06bde711b256fb247ae80a55522",
-            "research/frame/Spill.lean": "c0aa0b8121608edf26ff216fa6de4f2092f7f046c22a4d6a4ed6b02dc9251d14",
-            "research/frame/PairTest.lean": "39ba0bcd307097868e1cd7cd478a6de66c3e0db1e8b6ae6d4d3bf6bd4d31449f",
-            "research/frame/Majority.lean": "adc02de40ec74671b96f58711ab0d85f672f21f0f18e826343c17f2d83d43035",
-            "research/frame/Vote.lean": "ecf2eb833e202c5f663e9795d31c3bc953946ef0960ada1181996032679c580c",
-            "research/frame/Bank.lean": "1e64f66f4995fdbab442844b74bbdbf7da8ff3a51168bd0375ee28083d4d07c7",
-            "research/frame/Move.lean": "c7e1f787b550c477c6aa9b285bcf0a18e881a8c81bed9192cd63ad74e2f38772",
-            "research/frame/Store.lean": "4a78ab463a66a8fa6218b094f91d80949ef39c8225b1c6d4a576fa57ab75e24c",
-            "research/frame/Round.lean": "5f7a1a2f326f6a33922d240cabf076199568cba7ee7554ee1ee194633d493c0c",
-            "research/frame/Guarantee.lean": "d0b3cd56b99adb90156e5e5014f069e1660aac8e6be133a24eb1fc845b7452bb",
-            "research/frame/Attain.lean": "fb8191b77fde6b108119359430073be9bdee662d66e516a778c12bcf68ba5396",
-        },
+        PHASE_CODE,
         replay_phase_code,
+    ),
+    "PHASE-GENERAL": Review(
+        "9e47b695909b7fda2bbbca80a94bfeca7983fb6b0dcef51f01832443b89e733c",
+        LIFETIME_EVIDENCE,
+        replay_phase_general,
+        requires=("PHASE-CUT", "PHASE-CODE"),
     ),
     "REPLAY": Review(
         "e2fcfa43eca388472d9eda2dbb092cb51c7dde5d014ccd3b524f17f4e5072c3f",
@@ -1176,7 +1252,7 @@ REVIEWS = {
             **ROOM_EVIDENCE,
             **SITE_EVIDENCE,
             "research/frame/Linked.lean": "9b40549c0c4fe752d6deab341e6bfaac6b6e6d64ff6b49d2b1961a989ef87f30",
-            "research/frame/check_two_budgets.py": "688f624efe291440f7f2ed8fdaadc9be9e499992c4b8427c2590821e53cd31e9",
+            "research/frame/check_two_budgets.py": "b0eade1ff56bdc6f244bbb950f72f2049ee26c7c99f678cbfc062af37ea1fa53",
         },
         replay_reserve_claim,
         requires=(RESERVE,),
@@ -1192,6 +1268,25 @@ REVIEWS = {
         ROOM_EVIDENCE,
         replay_frame,
         requires=("L-92a", "L-92b", "L-92c", PAPER_RESERVE),
+    ),
+    "MIRROR": Review(
+        "b819f2fe11ba3341163a8c4e153575bd12dcfaa59a03cab61f3d1061672fb31f",
+        MIRROR_EVIDENCE,
+        replay_mirror,
+        requires=("PHASE-CUT",),
+    ),
+    "SYNTHESIS": Review(
+        "cbeab9b6fa9b478bdf97125158b8674f0e6845b367b83b6ae08a850750938dfc",
+        {
+            **MIRROR_EVIDENCE,
+            "research/frame/synthesis.md": "92d3adea4f3c11a6e37482653a62da7f17029f24ac8e094de561f2cc31079d1d",
+            "tests/test_alarm_schedule.py": "b9fb82342da0d0f02962490540d69b483d1302a544b4a38fd069f4765f2c28d3",
+            "research/frame/Alarm.lean": "82ebeebc03f6e3f19ecaf717ae64fd0aba80eabecf09aa08b8586f823faa988a",
+            "research/frame/Schedule.lean": "fbea2f74d50ccbff9e22225c271b8ff5f7530c4ddd2a2a755e72c7abcf70f6ea",
+            "research/frame/Clocks.lean": "aaaa4800d8c6db7a5e38245b1041f1bc59759c1776fd6d6509a8cd721e88af6a",
+        },
+        replay_synthesis,
+        requires=("FRAME", "MIRROR", "PHASE-GENERAL"),
     ),
     SETTLES: Review(
         "2b6717457396dc3637adce202d08fdfbb45f7a8f472364236d3b7f6e0fcf98e7",
@@ -1835,7 +1930,7 @@ REVIEWS = {
 
 # These obligations require distinct evidence in addition to the common reserve.
 RESEARCH_DEPENDENCIES = {
-    "SYNTHESIS": {"FRAME"},
+    "SYNTHESIS": {"FRAME", "MIRROR", "PHASE-GENERAL"},
     "ADVANCE": {"SYNTHESIS"},
     "BREAKTHROUGH": {"SYNTHESIS", "ADVANCE"},
 }

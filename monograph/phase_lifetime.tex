@@ -17,7 +17,7 @@ we can put both questions to the very same tick. We'll prove a lower
 bound on the loss when that tick uses little room. We won't have to
 open the box and test the pair a hundred times.
 
-Here is the proposed result, pending independent and formal checks.
+Here is the proposed result. It still needs an independent check.
 Fix the flip chance $0<p<1/2$ and the required final Bell test
 probability $1/2+\delta$, with $0<\delta<1/2$. Each of the $n$
 memory qubits gets its own independent flip coin at every tick.
@@ -277,7 +277,7 @@ washing and the upper one before washing. Thus
 \]
 Apply (*) to $J/w$ and read the two-label test. Its binary comparison,
 multiplied by $w$, is at least $r\ln(w/v)-w\ln 2$, by expanding it
-and dropping the nonnegative cost of the no outcome. This gives
+and omitting $-(w-r)\ln(1-v/w)$, nonnegative (zero for $r=w$). This gives
 \[
  \frac{\delta}{2}\ln(w/v)\le 4aK(C(\rho)+\ln 2)+2\ln 2 .
 \]
@@ -390,3 +390,99 @@ row 0, column 5 of $XX'$ is $1/(4\sqrt2)$ through position 0.
 For $X'X$ it's $1/(8\sqrt2)$ through position 5. Tables diagonal
 in the same basis would commute. That's why we went to the
 trouble of keeping a little less of each part.
+
+\ifdefined\thfigure\clearpage\fi
+\paragraph{Can I see your slip?}
+Out of sight I'll write three digits on a card and toss three coins.
+At each head I'll change the corresponding digit, zero to one or
+one to zero. I'll write a 1 on my slip wherever I changed a digit
+and a 0 everywhere else. You get the card. I keep the slip.
+
+Each toss is independent of the card and the other tosses. I'll
+try fair coins and then coins with a one in ten chance of heads.
+You ask the same question each time. Are there more ones than zeros? Here's where you ask me which
+piece of paper you're supposed to be looking at.
+\begin{center}
+\begin{tabular}{llcc}
+You read & I started with & Fair & One in ten\\\hline
+Card & three independent fair digits & $1/2$ & $1/2$\\
+Card & $000$ & $1/2$ & $28/1000$\\
+Slip & three independent fair digits & $1/2$ & $28/1000$
+\end{tabular}
+\end{center}
+For any fixed slip, changing those same digits twice takes the card
+back. So eight equally likely cards stay equally likely. Four have
+a majority of ones. Starting with zeros makes the card a copy of
+the slip. Two heads can come three ways and three heads just one,
+giving $3(1/10)^2(9/10)+(1/10)^3=28/1000$.
+
+Here's the connection with the pair. Represent a zero by plus and
+a one by minus on each wire. These strings form an orthonormal
+basis. Put the chance of each card on its own diagonal place in
+that basis. A sign flip exchanges plus and minus, so every slip
+gives exactly the same change of card. Reading in that basis gets
+the card back. Of the $2^n$ possible slips exactly one takes any
+given start to any given finish. Fair coins therefore give the
+uniform table. Its entropy exceeds the starting entropy by
+$C=n\ln 2-S(\text{start})$.
+
+You get just the finished card. Use the same rule and any fresh coins you like. For each final
+card write down your chance of saying yes. That's one test with
+those chances on its diagonal. If you say yes at least half the
+time after the fair tosses, (*) and the binary test give $-\tfrac12\ln q-\ln 2\le KC$, so
+$q\ge e^{-2KC}/4$ after the biased ones. On the first line $C=0$,
+so we get at least a quarter. In fact every rule on a uniform card
+gives the same chance with either set of coins. Try that quarter
+on the last line. It fails. You took the slip home too.
+
+The middle line shows why we kept $C$. For odd $n$ the same vote
+on a card that started at zero has chance at most
+$(2\sqrt{p(1-p)})^n$ by the coin calculation above. Both starts
+look identical after a fair wash. Only the all-zero start lost $n\ln 2$ of
+certainty. That's enough to let the chance fall exponentially.
+
+\ifdefined\thfigure\clearpage\fi
+\paragraph{How often can I afford to be wrong?}
+Suppose you get a fresh card every morning. Most days I'll use the
+biased coins, one for each digit, with the same chance $p$ of heads.
+Once in a while I might replace the whole card with fair random
+digits. You have to catch me at least half the time on \emph{each}
+morning I might try it. There's a bell on the table. Ring it if
+you think I switched cards.
+
+I can do that with my elbow. Just leave it on the bell.
+
+So here's the other requirement. If I never switch a card, the
+expected number of false alarms in the whole run must be at most
+$1/2-\delta$. Pick the same $0<\delta<1/2$ as for the pair.
+Each morning can have its own width, starting distribution and
+rule. Choose them in advance. The rule gets that morning's
+finished card and any fresh randomness it wants. There's no
+equipment to give back. We charge the starting shortage $C_i$ on
+day $i$. Give me $n\ln 2$ altogether. That's what it costs to
+start with $n$ known digits. Take as many fair, independent extra
+digits as you please.
+
+Let $q_i$ be the false alarm chance. A replacement has exactly the
+law of a full wash. So the calculation on the card gives
+$q_i\ge e^{-2K C_i}/4$. Add the chances, since each ring counts.
+We can hear one
+on Monday and another on Tuesday. For $T>0$ days, convexity gives
+\[
+ \tfrac12\ge\sum_i q_i\ge (T/4)e^{-2K n\ln 2/T},
+ \qquad T\ln(T/2)\le 2K n\ln 2 .
+\]
+This is the very same clock we got for the pair. There the loss
+was a drop in the negative mass. Here it's a false alarm. In both
+places (*) makes a small expenditure of room expensive in losses.
+Splitting at $\sqrt n$ as before gives the same upper order.
+
+Try the very same odd block length $l$ as for the pair. Start each
+card with $l$ zeros. Ring for a majority of ones. You'll catch
+exactly half the replacements. An ordinary day's false alarm is
+exactly a bad vote in the box. With $T=\lfloor n/l\rfloor$ the
+cards cost $Tl\ln 2$ and the box needs $1+T(l-1)$ wires. Both fit
+for large $n$. The sum of the bad vote chances is at most
+$1/2-\delta$, so the very same schedule gives order $n/\ln n$
+in both experiments. The bell counts every mistake. Two bad votes
+can cancel in the box.

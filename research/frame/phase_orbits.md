@@ -1,11 +1,31 @@
 # Two finite budgets for a sealed phase memory
 
-**Research draft.** This argument is up for falsification. It needs independent
-review, formal verification, comparison with the literature and proofs in
-both editions. The commutation condition below is essential to the present
-argument. No claim of priority or of resolving the unrestricted question.
+## Which bound applies to which box?
 
-## Statement to check
+The first attempt below assumes that the sign translates commute.
+Its proposed coupling and spectral proof have their own review under
+PHASE-ORBITS. The two-wire counterexample at the end shows why that
+argument alone cannot cover arbitrary encoders.
+
+**PHASE-GENERAL** uses a different proof. The [text in both editions](../../monograph/phase_lifetime.tex)
+and [formal statement](Lifetime.lean) treat all encoders into the box
+and all intermediate channels fixing the uniform state. Hold the
+independent phase flip probability and target in the open intervals
+below fixed as n grows. For large enough n the best duration is between
+positive constants times n/ln n, both for unitary controls alone and
+for the larger class. The same construction works in both classes.
+No controller has extra persistent memory. A final control in the
+formal run can be folded into the decoder. For the converse convention
+take that control to be the identity.
+
+The [comparison](Uniform.lean) and [two retained parts](Charge.lean)
+replace the shared eigenbasis. They also avoid assuming the two sign
+parts of the partial transpose are bounded above in matrix order by
+the original box marginal. Both mistakes would matter to the price
+of the next tick. See [scope and replay](synthesis.md#matching-lifetimes).
+A proof of this order does not establish priority.
+
+## Earlier restricted argument
 
 Take the [sealed memory experiment](../papers/sealed_dephasing.tex).
 Fix a phase flip probability 0 < p < 1/2 and a required final Bell overlap

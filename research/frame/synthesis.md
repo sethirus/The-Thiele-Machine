@@ -15,7 +15,7 @@ What exactly may I discard, and what later decision can I still make?
 
 ## The two requirements for completion
 
-These are additional requirements. Both are open. The register in
+These are additional requirements. The verification register controls their status. The register in
 [PROJECT_INDEX.md](../../PROJECT_INDEX.md#tier-1) fixes their scope.
 
 1. **SYNTHESIS.** State a common theorem before specializing it. Give
@@ -98,12 +98,114 @@ binary-noise argument onto quantum spectral projections. Its example
 on two memory qubits explains why the common basis cannot be assumed.
 The restricted result and unrestricted lifetime are separate targets.
 
+## The bell and the box
+
+The comparison (*) and the two-budget argument apply to two jobs
+that even count mistakes differently. The [last two pages of the
+shared proof](../../monograph/phase_lifetime.tex) give the card
+experiment and the calculation. The [joint theorem](Clocks.lean)
+chooses **one schedule** before running either job.
+
+Fix independent sign error probability 0 < p < 1/2 and 0 < δ < 1/2.
+Write K for [the price in the comparison](Uniform.lean). Use natural
+entropy units. At a single step choose a state A, the mirrors, and
+one binary test. E uses fair coins and N uses chance p. Use the same
+test after both. Write r and q for their respective yes chances and
+C for the entropy gain of the full wash. For r positive,
+
+    r ln(1/q) − ln 2 ≤ D(EA ∥ NA) ≤ K C.
+
+The first comparison follows by reading the bit, bounding binary
+entropy by ln 2 and omitting the nonnegative surprise of no. The
+second is the [asymmetric comparison](#the-reverse-comparison).
+It is essential that K be independent of dimension. Suppose the
+resulting minimum loss on step i is a exp(−b uᵢ), where uᵢ is room
+spent, with a,b positive. If these losses sum to at most 1/2, then
+
+    T ln(2aT) ≤ b Σ uᵢ.
+
+Average the convex exponential on T positive steps, multiply by T
+and take logarithms. [TwoBudgets.logarithmic](TwoBudgets.lean)
+uses its tangent inequality instead. The work in the application
+is to derive the loss from the same mirror comparison in both
+models and to show what pays for it. Neither program supplies a
+minimum loss or a maximum duration as part of its input.
+
+| What is available | [Alarm](Alarm.lean) | [Sealed pair](Transfer.lean) |
+| --- | --- | --- |
+| State used for the comparison | Distribution of the starting card in the sign basis | Normalized retained parts of the partially transposed joint state, with the two signs separated |
+| One action | Exchange the indicated digits | Reverse the signs on the indicated memory wires in both blocks |
+| Fair test | Chance of ringing on a uniform replacement is at least 1/2 | Wrong-sign weight after washing is at least δ/2 before dividing by the retained weight w |
+| What happens next | Same randomized rule on the final word. No slip, original card or earlier readout | Same wrong-sign test for either channel. The controller sees neither the test nor the sign block. Later local operations cannot recover lost negative mass |
+| Room spent | uᵢ is entropy shortage of the fresh card. Total at most n ln 2 | uᵢ is joint entropy increase over noise and control. Total at most (n+1) ln 2 |
+| Loss | Probability of a false alarm, added across checks | Drop in negative mass, added along the run |
+| Required finish | Expected total false alarms ≤ 1/2−δ if there were no replacements. No work register promised back | Local decoder returns one half for a Bell test with probability ≥ 1/2+δ. All unused qubits and voting notes stay inside until decoding |
+
+In the first column r ≥ 1/2 gives a = 1/4 and b = 2K. The clocks
+may use different widths and different randomized readers on every
+day. They are fixed in advance. The total is the expectation of a
+count. It is not the probability of at least one alarm. The argument
+requires only each day's marginal law and the absence of side
+information at the reader.
+
+In the second column the price of the retained parts is proved in
+[Charge.paid](Charge.lean). The comparison gives the loss in
+[Joined.payment](Joined.lean), with its local premises discharged in
+[Transfer.spill](Transfer.lean). Write B = 32K/δ². Use
+a = (δ/2) exp(−(B+4/δ) ln 2) and b = B/(4p(1−p)).
+Indeed the [staircase](Site.lean) and the unital control give
+uᵢ ≥ 4p(1−p) times the incoming coherence. The decision to label
+two retained parts is a device for performing the comparison. There
+is no free copy of those labels for the decoder.
+
+The same bound gives order at most n/ln n in both columns. For the
+other direction [Schedule.same and Schedule.both](Schedule.lean)
+use one odd length l with T = floor(n/l). Every card starts at zero.
+The bell rings for a strict majority of ones. Exactly half of fair
+replacements ring by complementation. Its false alarm chance equals
+the bad-vote probability on the l active wires. The tail calculation
+makes their sum at most 1/2−δ. The cards consume Tl ln 2 and the
+quantum run fits in 1+T(l−1) wires. The old notes remain inside.
+Thus one choice attains the common order. This says nothing about
+equality of the two exact optimum times.
+
+### A schedule you can check by hand
+
+Take p = 1/10, n = 100, l = 5, T = 20. The probability of three,
+four or five flips is (10·81 + 5·9 + 1)/100000 = 107/12500. Twenty
+cards use 100 known digits and give 107/625 expected false alarms.
+The box needs 81 wires. It passes with probability at least
+1−107/625. Both meet the target at δ = 3/10.
+
+The converse direction fails at δ = 34/100 for this very schedule.
+The bell exceeds 16/100. The box still passes. Each bad vote reverses
+the logical sign. The parity of the independent bad votes decides
+the final test. Subtracting the odd probability from the even one
+gives (1−2·107/12500)²⁰ by multiplication. The even probability is
+therefore between 0.85398 and 0.85399. The [exact check](../../tests/test_alarm_schedule.py)
+enumerates single-block outcomes and independently sums even counts.
+
+### Where the connection stops
+
+Keeping only the fair output would identify the first two rows of
+the card table, losing the shortage. Giving the reader the flip list
+invalidates the alarm bound. On the quantum side correlated flips
+can preserve a whole code. Permitting new zeros breaks the finite
+entropy allowance. These are tests of the allowed continuations and
+returned room that enter [FRAME](RoomBudget.v). None equates a chosen
+integer toll with a natural unit of entropy. In particular the
+axioms for a kept reading alone do not imply the noise law.
+
+The alarm problem is defined here to expose the comparison. It is
+not offered as a previously open problem. Whether the memory result
+resolves one is a separate mathematical and historical question.
+
 ## The reverse comparison
 
 Suppose the only number I have is how often a test says yes after
 every coin has been made perfectly fair. Can I put a floor under its
 chance of saying yes when the coins are biased? The [draft shared by
-both editions](../../monograph/phase_lifetime.tex) gives a candidate
+both editions](../../monograph/phase_lifetime.tex) gives a quantitative
 answer. The old linear lifetime estimate only followed the increase
 in disorder. It left open how much of the pair could be lost at each
 step. Here a yes will mean that some of the pair was lost.
@@ -114,11 +216,11 @@ mirror with chance p to get N, or with chance one half to get E.
 Require commuting mirrors and fix 0 < p < 1/2. Unaffected labels can
 be carried along. Let C be the entropy gained in going from A to EA,
 in natural units. For any later yes-or-no test, write r for the chance
-of yes on EA and q for that chance on NA. The proposed common rule is
+of yes on EA and q for that chance on NA. The common estimate is
 
     r ln(1/q) − ln 2 ≤ D(EA ∥ NA) ≤ K(p) C.
 
-Read the left side by continuity at r = q = 0. The right side needs
+Read the left side by continuity at r = q = 0. The right side uses
 the asymmetric comparison in the draft. Washing both sides by the
 same amount only proves a different inequality. Its proof charges
 each partially biased choice to the corresponding full wash. Reading
@@ -147,6 +249,46 @@ The second is at most (2√(p(1−p)))^n. Indeed, for j flips, the variable
 displayed product. Here C = n ln 2. Thus an exponential penalty in C
 really is necessary, even for one fixed test at each length. The
 constant in the exponent is still loose.
+
+#### Which record went home?
+
+The [card and slip calculation in both editions](../../monograph/phase_lifetime.tex)
+uses the same comparison that bounds the loss of the pair. Here is
+the map, including the information available after the action.
+
+* [Mask](Mask.lean) represents a word by the locations of its ones.
+  A slip names a permutation and is its own inverse. Independent
+  tosses weight the slips. The probability of each finished word is
+  the sum over slips of the probability of that slip times the
+  probability of the unique starting word it would take there.
+* [Alphabet](Alphabet.lean) writes the distribution as a mixture of
+  orthogonal sign strings. Entry by entry, acting by each slip and
+  then averaging agrees with one phase layer. Reading in the sign basis
+  returns the exact word distribution. The single reference label is
+  empty of information. The map needs no copy of the start.
+* [Shortage](Shortage.lean) uses the inverse change of basis to preserve
+  relative entropy in both directions. A fair wash is uniform, so
+  the same C in the comparison is the classical shortage, even when
+  some words have probability zero.
+* [Watch](Watch.lean) implements any final randomized yes probability
+  as a diagonal measurement. [Words.event](Words.lean) applies the
+  comparison. Further steps based on the word and independent
+  randomness reduce to such a test by conditioning on the word.
+  Use the same continuation after both channels.
+* [Rivals](Rivals.lean) proves the majority separation for every odd
+  length. [Leak](Leak.lean) and [Record](Record.lean) evaluate two
+  readers of the same joint distribution. For uniform input every
+  card-only rule gives identical probabilities on the two channels.
+  If the reader sees which digits changed, the quarter guarantee
+  can already fail on three digits. The exact 28/1000 is checked by
+  [enumerating the joint outcomes](../../tests/test_card_record.py).
+  The slip is extra information. In the quantum problem access to the
+  slip would even allow undoing all the sign flips.
+
+Run the replay below with `--cards` for this derivation. It uses
+the same `Uniform.one` and `Events.phases` as the pair. The shortage
+is measured in natural entropy units. Identifying this cost with an
+instruction price, a bit erased or heat would need a separate law.
 
 ### A test on the two parts of a pair
 
@@ -182,7 +324,7 @@ comparison still holds for this one mirror. The step that fails is
 positivity of the fully washed partial transpose. This locates the
 need for independent noise in the physical application.
 
-### Evidence still needed
+### Supporting results
 
 [Lean](TwoBudgets.lean) checks six deductions conditional on the
 indicated inequalities. [Majority](Majority.lean) checks the reversible
@@ -353,7 +495,7 @@ the established operator estimate and entropy identities.
 calculation and substitutes it in the lifetime estimate. The result
 still requires both one-site inequalities below.
 
-### What the ceiling still needs
+### How the ceiling uses the two estimates
 
 [Spill](Spill.lean) uses finite Hermitian matrices. It constructs the
 negative spectral projection, proves (5) and monotonicity for positive
@@ -489,6 +631,37 @@ is the Boolean sign at each index. The one-site statement in Lean uses
 these coordinates. The memory application already has them. Iterating
 over the sites uses [Events.telescope](Events.lean).
 
+### When the mirrors need different coordinates
+
+[Axes](Axes.lean) diagonalizes each Hermitian involution in turn.
+Squaring it forces each diagonal entry to be 1 or −1. Entropy and
+relative entropy survive the two inverse changes of basis by data
+processing in both directions. [Reflect](Reflect.lean) verifies the
+actual law Y = (1−p)X + p UXU and constructs an output for each
+input. The right side fixes every matrix entry, so choosing such an
+output introduces no freedom. [Series.one](Series.lean) transports
+(1) back to the original state. The list in that file acts from the
+right. The repeated estimate in terms of the **entropy increase**
+uses no common basis.
+
+To replace the increase with D(A ∥ EA) we use commuting reflections.
+Each full wash leaves the result fixed by its reflection. Each later
+commuting wash preserves that fact. The logarithm of the final table
+is therefore also fixed, and testing against it gives the same trace
+at each step. The kernel can only shrink along the way because each
+wash includes half the input. [Fixed](Fixed.lean) proves these local
+facts. [Cost.bound](Cost.lean) gives the result for any finite list,
+including the empty list and singular states.
+
+Here is a [failure case](../../tests/test_card_record.py) for forgetting
+this distinction. Start at the first of three positions. Average with
+the swap of the first two, then average with the swap of the last
+two. The final probabilities are 1/2, 1/4, 1/4. In bits the entropy
+gained is 3/2 while the relative entropy from the start to that finish
+is 1. Reversing the order gives 1/2, 1/2, 0. This is a counterexample
+to the identity. It makes no claim about the best possible inequality
+for noncommuting mirrors.
+
 ### Matching lifetimes
 
 Choose a phase flip probability p strictly between 0 and 1/2. Choose
@@ -522,9 +695,11 @@ Run `lake build ThieleBook.LastLayer` in `monograph/checks/lean`, then
 The script rebuilds the research modules in dependency order. Add
 `--construction` for the sealed majority construction, `--site` for
 the entropy estimate and its three applications, or `--retained`
-for the retained parts and the remaining conditional ceiling.
-Use `--mirror` for the reverse comparison above. Omit the switches
-to check the combined theorem.
+for the retained parts and the conditional ceiling.
+Use `--mirror` for the one-site estimate in sign coordinates,
+`--bridge` for arbitrary mirrors, the card and the quantum loss,
+and `--synthesis` for both time bounds and the common schedule.
+Omitting the switches checks the original sealed lifetime theorem.
 The replay checks the exact assumption output for each named theorem.
 The final statement in the original notation has its own guarded
 assumption report. The upstream quantum library contains unfinished
@@ -537,5 +712,7 @@ bounds for the same controls. In particular compare reverse
 hypercontractivity results for binary noise and quantum channels,
 including their reference assumptions and their fixed states.
 The December 14 request for the original paper returned HTTP 403.
-No claim of priority, independent confirmation or completed
-SYNTHESIS or BREAKTHROUGH review follows from this draft.
+The public Crossref query also returned HTTP 403. These failed
+requests supply no information about priority. Neither the mathematical
+synthesis nor a clean local replay can substitute for ADVANCE or
+BREAKTHROUGH.

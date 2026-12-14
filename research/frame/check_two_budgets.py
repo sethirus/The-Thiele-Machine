@@ -50,6 +50,34 @@ THEOREMS = {
     "Lifetime": ("order",),
 }
 
+CARDS = {
+    "Mask": ("entry", "blank", "toggle"),
+    "Alphabet": ("back", "channel"),
+    "Shortage": ("transport", "exact_cost", "compare"),
+    "Watch": ("read",),
+    "Words": ("event",),
+    "Rivals": ("from_zeros", "fair_read", "rare"),
+    "Leak": ("zero", "fair_mask", "fails"),
+    "Record": ("word", "record", "unchanged", "contrast"),
+}
+
+
+REFLECTIONS = {
+    "Axes": ("basis", "keep", "price"),
+    "Reflect": ("carries", "exists_output"),
+    "Series": ("one", "series"),
+    "Fixed": ("pair", "support"),
+    "Cost": ("holds", "shortage", "bound"),
+    "Transfer": ("spill",),
+}
+
+
+CLOCKS = {
+    "Alarm": ("clock", "bill", "risk"),
+    "Schedule": ("same", "both"),
+    "Clocks": ("limit", "common"),
+}
+
 
 CONSTRUCTION = ("Spill", "PairTest", "Majority", "Vote", "Bank", "Move",
                 "Store", "Round", "Guarantee", "Attain")
@@ -65,6 +93,10 @@ RETAINED = (*ESTIMATE, "Spill", "PairTest", "Labels", "Events", "TwoBudgets", "J
             "Parallel", "Cut", "Margin", "Blend", "Fresh", "Charge")
 
 
+# Put each common dependency through the checker once, in dependency order.
+BRIDGE = (*dict.fromkeys((*MIRROR, *RETAINED, "Majority", "Vote", "Bank")), *REFLECTIONS, *CARDS)
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     mode = parser.add_mutually_exclusive_group()
@@ -76,14 +108,24 @@ def main():
                       help="Check the single-site estimate and its applications to 91b and 92c")
     mode.add_argument("--mirror", action="store_true",
                       help="Check the dimension-independent reverse comparison")
+    mode.add_argument("--cards", action="store_true",
+                      help="Rebuild the shared comparison, word experiment and leaked-record test")
+    mode.add_argument("--bridge", action="store_true",
+                      help="Check arbitrary mirrors, including both word and quantum consequences")
+    mode.add_argument("--synthesis", action="store_true",
+                      help="Rebuild both applications and the joint schedule in a single clean run")
     args = parser.parse_args()
-    modules = (SITE if args.site else MIRROR if args.mirror
+    modules = ((*THEOREMS, *CARDS, *CLOCKS) if args.synthesis
+               else BRIDGE if args.bridge
+               else (*MIRROR, "Majority", "Vote", "Bank", *CARDS) if args.cards
+               else SITE if args.site else MIRROR if args.mirror
                else CONSTRUCTION if args.construction
                else RETAINED if args.retained else THEOREMS)
+    checks = THEOREMS | CARDS | REFLECTIONS | CLOCKS
     with TemporaryDirectory(prefix="phase-proof-") as tmp:
         env = dict(os.environ, LEAN_PATH=tmp)
         for module in modules:
-            names = THEOREMS[module]
+            names = checks[module]
             result = subprocess.run(
                 ["lake", "env", "lean", "--root", str(HERE),
                  "-o", str(Path(tmp) / f"{module}.olean"), str(HERE / f"{module}.lean")],
