@@ -1101,3 +1101,46 @@ def test_stopping_batch_has_an_individual_report_for_every_entry(tmp_path, monke
                    "Axioms: unchecked\n" * len(proof_set)):
         with pytest.raises(ValueError, match="Incomplete stopping"):
             stops.reports(tmp_path)
+
+
+def test_price_and_window_replays_cover_the_boundaries(tmp_path, monkeypatch):
+    from research.frame import check_prices as batch
+
+    assert "Prices.two_boxes" in batch.SPEC["smallest"]
+    assert "Prices.no_toggle" in batch.SPEC["smallest"]
+    assert "Prices.one_place" in batch.SPEC["coin-lift"]
+    assert "Prices.working_witness" in batch.REMARKS["coin-lift"]
+    assert "Prices.worst" in batch.SPEC["halving-piles"]
+    assert "Landing.second_hidden" in batch.SPEC["two-computers"]
+    assert "Landing.tight" in batch.ROWS["28"]
+    assert "Landing.crush" in batch.ROWS["51"]
+    for key, proofs in batch.CLAIMS.items():
+        review = gate.REVIEWS[key]
+        assert proofs and review.replay.key == key
+        assert review.replay.script == "research/frame/check_prices.py"
+        assert set(batch.SOURCES.values()) | set(batch.EXAMPLES) <= review.files.keys()
+
+    count = len(set.union(*batch.CLAIMS.values()))
+    good = "Closed under the global context\n" * count
+
+    def simulate(cmd, **kwargs):
+        assert kwargs["check"]
+        if cmd[0] == "coqc":
+            return subprocess.CompletedProcess(cmd, 0, report)
+        if cmd[0] == "coqchk":
+            if fail_check:
+                raise subprocess.CalledProcessError(1, cmd)
+            return subprocess.CompletedProcess(cmd, 0)
+        return subprocess.CompletedProcess(cmd, 0, examples)
+
+    monkeypatch.setattr(batch.subprocess, "run", simulate)
+    for report in ("", good.split("\n", 1)[1], good + "Axioms: hidden\n"):
+        with pytest.raises(ValueError, match="Incomplete price"):
+            batch.reports(tmp_path)
+    report, fail_check = good, True
+    with pytest.raises(subprocess.CalledProcessError):
+        batch.reports(tmp_path)
+    fail_check = False
+    for examples in ("", "failures: 1", "failures: 0\nfailures: 1"):
+        with pytest.raises(ValueError, match="Missing or failed"):
+            batch.reports(tmp_path)

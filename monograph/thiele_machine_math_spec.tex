@@ -495,7 +495,14 @@ and is \emph{stopped}.
 \begin{remark}
 A configuration is the whole state: the table does not change, and the next configuration is a
 function of the configuration alone. So a Turing machine is a machine with at most one next state,
-with the configurations as states. The claims that other models of computation compute the same
+with the configurations as states.
+
+The same argument works whenever a description fixes one next description.
+Take the descriptions for states and the specified update for the step.
+A register program needs the next instruction's address as well as the
+register values. For a lambda expression with several possible substitutions,
+fix which to perform first. A term with no step left may stay put.
+This gives the shape of one step. The claims that other models of computation compute the same
 functions as Turing's are \kind{cited}. The Church-Turing thesis, and the claim that every machine
 that can be built is covered, are claims about the world. The only result here that rests on one is
 Proposition~\ref{spec:listing}(c), which takes the physical form as a stated hypothesis,
@@ -785,7 +792,7 @@ If no such $t$ exists, $i$ keeps done states done, and Proposition~\ref{spec:cha
 \begin{example}[Charged is not the same as kept]\label{spec:three-cards}
 $S=\{T_0,T_1,T_2\}$, $Y=\{T_1\}$, one move $f$ with $f(T_0)=T_1$, $f(T_1)=T_2$, $f(T_2)=T_1$. The move
 settles at $T_0$, takes back at $T_1$, and makes two arrows meet ($f(T_0)=f(T_2)$). Bennett's rule
-charges it, and it keeps nothing. The implication of Theorem~\ref{spec:toll-follows} has no converse.
+charges it although it takes back this YES. The implication of Theorem~\ref{spec:toll-follows} has no converse.
 \end{example}
 
 \argued{sec:why-charge}
@@ -852,8 +859,8 @@ and a move with a pile of three states costs at least two.
 
 \begin{proof}
 If every pile has at most $2^{\cost(i)}$ states, $D$ is covered by its $|\step_i(D)|$ piles, so
-$|D|\le2^{\cost(i)}|\step_i(D)|$. Conversely, a finite subset $D$ of one pile has $|\step_i(D)|=1$, so
-$|D|\le2^{\cost(i)}$; hence the pile is finite with at most $2^{\cost(i)}$ states. A pile of two forces
+$|D|\le2^{\cost(i)}|\step_i(D)|$. Conversely, a nonempty finite subset $D$ of one pile has $|\step_i(D)|=1$, so
+$|D|\le2^{\cost(i)}$. A larger pile would supply $2^{\cost(i)}+1$ distinct starts, a contradiction. An empty pile already satisfies the bound. A pile of two forces
 $\cost(i)\ge1$; a pile of three forces $2^{\cost(i)}\ge3$.
 \end{proof}
 
@@ -877,6 +884,18 @@ $m\ge1$ since $\step_i(F)\subseteq Y$ and $F\neq\emptyset$. The $m+k$ states of 
 $|\step_i(F\cup Y)|\le m$, and the halving rule gives $m+k\le2^{\cost(i)}m$. The $m+k$ states are spread
 over at most $m$ piles, so one pile has at least $(m+k)/m$ of them. In the example the single pile has
 four states, and Lemma~\ref{spec:worst-pile} gives exactly $\cost\ge2$.
+
+Here is when all three lists in chapter 3 agree. On a finite machine
+with a kept two-point reading, suppose each pile has at most two starts
+and every move with a merge raises the reading somewhere.
+The chairs give the converse. Thus the smallest toll and the smallest
+Bennett price are both one on precisely those moves, zero elsewhere.
+For the third list, keep a tag alongside the finish so that the pair
+identifies the start. In each pile of two, give one start tag zero and
+one tag one. Reuse the tags at the next finish. One bit suffices and
+without it those two starts agree on everything returned. When all
+piles have size at most one, the finish alone suffices. This counts
+the bits needed for one use with the tag initially blank.
 \end{proof}
 
 \argued{sec:why-charge}
@@ -915,10 +934,17 @@ Draw NO and YES. One stamp sends either box to YES. Try the stamp from each box 
 The \emph{latch} is the machine with $S=\Bool$, one move $\mathrm{stamp}$ with
 $\step(s,\mathrm{stamp})=\mathrm{yes}$ for both $s$, the reading $\rd(s)=s$, the price
 $\cost(\mathrm{stamp})=1$, and $S_0=\{\mathrm{no}\}$.
+Why require the starting NO when we want news of this run?
+Start at YES. The empty run and one stamp both end at YES.
+No function of the final bit can distinguish them. Starting at NO,
+the empty run ends at NO and any nonempty run ends at YES.
 \end{definition}
 
 \argued{sec:smallest}
 
+\newpage
+\begingroup
+\setlist[enumerate]{nosep}
 \begin{proposition}[The smallest Thiele machine]\label{spec:smallest} \kind{shown}
 \begin{enumerate}[label=(\alph*)]
 \item The latch is a Thiele machine, and two arrows meet at its move.
@@ -926,8 +952,8 @@ $\cost(\mathrm{stamp})=1$, and $S_0=\{\mathrm{no}\}$.
 and its reading is not constant.
 \item Let a Thiele machine have exactly two states. Let $s$ be a start from which some run settles more
 (clause (ii)) and $t$ the other state. Then $\rd(s)\le\rd(t)$, $\rd(t)\not\le\rd(s)$, and some move $i$
-has $\step(s,i)=\step(t,i)=t$. On the two-point reading $t$ is the yes state, and the move $i$ with its
-price is the latch.
+has $\step(s,i)=\step(t,i)=t$. On the two-point reading $t$ is the yes state, and the move $i$ acts as the latch. Its price is at least one
+and may exceed the latch's minimum price.
 \item The toggle, two states and one move that swaps them, is not a Thiele machine for any reading, any
 price list, and any starts.
 \end{enumerate}
@@ -982,9 +1008,13 @@ both to $(\ast,\mathrm{yes})$ at price $1$.
 \argued{sec:point}
 \argued{sec:shown-chosen}
 
+\endgroup
 \begin{remark}
-A Turing machine read through whether it has stopped needs no extra coin: by
-Proposition~\ref{spec:stopped-reading} it is a Thiele machine once a price is put on its move.
+Take an allowed start on which a working Turing machine eventually stops.
+Whether it has stopped supplies a kept reading. By
+Proposition~\ref{spec:stopped-reading}, charging at least one for the tick
+makes this a Thiele machine. Without a working start that stops,
+the reading never rises along an allowed run and clause (ii) fails.
 \end{remark}
 
 \begin{proposition}[Which question gets charged]\label{spec:which-question} \kind{shown}
@@ -1250,6 +1280,20 @@ If $\cost$ obeys the halving rule, then for every finite $D\subseteq S$ and ever
 By induction on $\tau$. For the empty list both sides are $|D|$. For $\tau=i\tau'$,
 $|D|\le 2^{\cost(i)}|\step(D,i)|\le 2^{\cost(i)}2^{\cost(\tau')}|\run(\tau',\step(D,i))|
 =2^{\cost(\tau)}|\run(\tau,D)|$.
+At cost three a single finish can therefore take at most eight starts.
+On a machine of eight states, send all eight to the same one at price three.
+Every nonempty trial then has one finish and at most eight starts, as required.
+
+How much of a smaller row did one part of the machine lose?
+Start with $N>0$ possibilities in that part and the rest fixed.
+At the finish count $K$ possibilities in that part, $Z$ in the rest
+and $E$ complete pairs. Each pair occupies one cell of a grid, so
+$E\le KZ$. Divide to get $N/K\le (N/E)Z$.
+If the part shrank by $2^k$, the whole by $2^m$ and $Z=2^b$,
+then $k\le m+b$. For equality start with two bits and a blank.
+Copy the second bit to the blank, then clear the originals.
+Four starts leave one local result and two whole results.
+One bit was lost and one moved.
 \end{proof}
 \argued{sec:looking}
 
@@ -1460,14 +1504,20 @@ The condition of Definition~\ref{def:established} is used throughout.
 
 \begin{proposition}[Two computers, one answer]\label{spec:two-computers} \kind{shown}
 Let $S\ne\emptyset$, let $\mathrm{flag}:S\to\Bool$, and let $\mathrm{set}:S\times\Bool\to S$ satisfy
-$\mathrm{flag}(\mathrm{set}(s,b))=b$ and $\pi(\mathrm{set}(s,b))=\pi(s)$ for all $s,b$: the flag can be set on
-its own, and the window drops it. Then there is no reader $g:B\to\Bool$ with $g(\pi(s))=\mathrm{flag}(s)$ for
+$\mathrm{flag}(\mathrm{set}(s,b))=b$ and $\pi(\mathrm{set}(s,b))=\pi(s)$ for all $s,b$: setting the flag
+leaves the picture alone. Then there is no reader $g:B\to\Bool$ with $g(\pi(s))=\mathrm{flag}(s)$ for
 all $s$. In particular two end states $\mathrm{set}(s_0,\mathrm{yes})$ and $\mathrm{set}(s_0,\mathrm{no})$
-show the same picture and differ only in the flag.
+show the same picture and have opposite flags. They differ only in the flag
+when the state consists of the picture and that flag. With further hidden
+parts, the two equations alone do not guarantee this.
 \end{proposition}
 \begin{proof}
 For any $s_0$, $g(\pi(s_0))=g(\pi(\mathrm{set}(s_0,\mathrm{yes})))=\mathrm{yes}$ and likewise
 $g(\pi(s_0))=\mathrm{no}$.
+To check the last distinction, put a second hidden bit beside the flag.
+Keep the picture and set both bits to $b$. Both equations hold, yet
+the two results differ in both bits. Leave the second bit untouched
+and the two results differ only in the flag.
 \end{proof}
 \argued{sec:established}
 
@@ -2344,13 +2394,13 @@ For a move $i$ and $\cost(i)\in\N$, on a machine of any size, the following are 
 \item for every finite $D\subseteq S$, $|D|\le 2^{\cost(i)}\cdot|\{\step(x,i):x\in D\}|$ (the halving rule at $i$);
 \item every landing pile of $i$ has at most $2^{\cost(i)}$ elements.
 \end{enumerate}
-Under (ii), $\cost(i)\ge\log_2$ of the size of every landing pile of $i$. With
+Under (ii), $\cost(i)\ge\log_2$ of the size of every nonempty landing pile of $i$. With
 Theorem~\ref{spec:crush-pile}(a), the states a landing pile collects all lie in one pile, so $\cost(i)$ is at
 least $\log_2$ of the number of states of one pile that $i$ lands together.
 \end{proposition}
 
 \begin{proof}
-(i)$\Rightarrow$(ii): a finite subset $D$ of one landing pile has one image, so $|D|\le 2^{\cost(i)}$.
+(i)$\Rightarrow$(ii): an empty subset satisfies the bound immediately. A nonempty finite subset $D$ of one landing pile has one image, so $|D|\le 2^{\cost(i)}$.
 (ii)$\Rightarrow$(i): split $D$ by its image; each part lies in one landing pile and has at most
 $2^{\cost(i)}$ elements.
 \end{proof}

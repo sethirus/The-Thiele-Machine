@@ -353,6 +353,9 @@ Read the first column as a permanent identifier. Links point to the strongest cu
 
 - 91o, RESERVOIR-LIMIT and RESERVOIR-READ. [Does the box pass both checks?](monograph/noisy_dial.tex) derives the two noise comparisons used by the memory bounds from a common entropy inequality. Both editions give the argument. [The formal replay and its limits](research/frame/noisy_dial.md) distinguish the checked component proofs from the matrix work still owed. The gate requires the full 91o result before either reservoir claim. ADVANCE still requires a separate comparison with the sources.
 
+- [Which price follows from the move?](research/frame/prices.md) The shared replay checked 144 Coq reports and the compiled modules with coqchk, then the four sets of examples. It covers 31 ledger entries and 43 printed statements in chapters 1, 3 to 8 and 15. The five choices and initial conditions keep their evidence status. The finite cover need only contain the YES states. The one-state lift can start on its own target. The price at a two-state rise can exceed one. An empty pile needs no logarithm.
+- The two-computer argument in chapter 8 needs equal pictures and opposite flags. Setting the flag can change a second hidden bit. [The counterexample](research/frame/Landing.v) shows that the old assertion of agreement everywhere else needs an additional condition. It holds when the picture and flag are the entire state, or the setter fixes every remaining part. The review preserves the negative result about reading the flag. The separate reservoir and breakthrough requirements remain open.
+
 ### Evidence already available
 
 The following describes the earlier edition's proof scopes. The new completion register above controls sign-off.

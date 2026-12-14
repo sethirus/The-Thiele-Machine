@@ -129,7 +129,7 @@ def inventory_digest(items: dict[str, Obligation]) -> str:
 
 
 # Review inventory additions explicitly. Never rebaseline to remove an obligation.
-INVENTORY_DIGEST = "8a58a8f7f59f8a52e63902574e7bce2209e9bd962abe2d0c81ef36d71f786017"
+INVENTORY_DIGEST = "41c8499db156c38fb8df302f8e84bcfcad034cbda483bca4f70d6e8ec162e5b1"
 
 
 @dataclass(frozen=True)
@@ -1026,8 +1026,8 @@ def replay_voting(root: Path) -> str:
 
 WRITTEN = {
     BOOK: "324226a821d6734781cd25e6dec31d9e220bea2fbc21035fb8c17677fc957c41",
-    SPEC: "2f357717b66dd852348b3ddb53b88cae0f95694c7ba3e37b8df35553c8c65419",
-    MAP: "193dbd78235b721e67e6d85b3a794c06fe04b9c354cde009eb5e772d708a974f",
+    SPEC: "c24c71029a63b67ed44e986e29a1d72fc12505733eedf0b0acef6c358748d515",
+    MAP: "3b276446e866273f249db41dad329078e166f7200359ce26bea31b7fdd83c3da",
 }
 
 TREE_BRANCHES = {
@@ -1714,6 +1714,125 @@ STOPPING_SCOPES = {
     "X:thiele_machine_math_spec:spec:toll-follows": "610cf8fb100b1002d816b51cb2cceef502610da6dd34514571ff64c422a1da11",
 }
 
+PRICE_EVIDENCE = {
+    **WRITTEN,
+    "research/frame/check_prices.py": "601c653e491e40ee3a3f002ad795896971221cdb60e356f8f34b9f17d4017ce2",
+    "research/frame/prices.md": "dc69d5beaac698cb4805fc55a707081d0e049445d4d7437946957c957a24f247",
+    "monograph/checks/ch01_04.py": "dfe22234977f5c5136d410531a83ea7fbe429a7f6be192687378d752e9ce5d7c",
+    "monograph/checks/ch05_more_settled.py": "74a6c78b9e7a01a6ae92d98ed15c79347b444f3f03f9da6d8e4178ce2357092b",
+    "monograph/checks/ch06_looking.py": "c604b4c352447b722e0effe3d08d41ace6518b74037688de5960c03c68205908",
+    "monograph/checks/ch07_window.py": "4a3edbc6b27af10ff8fbddc8c435b2f452f1c1414a2f949d8b117fb7e47b1dca",
+    "coq/kernel/nfi/UniversalCertificationCost.v": "77e044962562770fe1c5dbc417aacd21d810962c05c468d859d7148a014889cf",
+    "coq/kernel/nfi/CommitmentVsErasure.v": "f6b77b168c45d04755eb586067cbea84d48ff7babc605e695e3b55a1d493c390",
+    "coq/kernel/nfi/PermanentCertification.v": "0bc1a8ff2d6ca6773b7f5e487f75fee39c77b83f2467f0ffd987eaa7202ff277",
+    "coq/kernel/nfi/PermanentRecordPricing.v": "24103ae8cddf4e87efc4709735be14273afb370edb6657cb1ed0711817c67386",
+    "coq/kernel/foundation/AxCore.v": "206d8c50ac28f87f0fb37bd24f81dd197ff8db554052c204d48c96d4c6dfa382",
+    "coq/kernel/foundation/AxMerge.v": "79a880bbef2206800465b0082a69109fcc57e69aa2eeff03a7a6d23c04266e56",
+    "coq/kernel/foundation/AxThiele.v": "53b8d9c155b7eb0753cddff87413c74ee5936605868be09090acaaff24d33eab",
+    "coq/kernel/foundation/StructuralCore.v": "50da2eb9a97df43dfa14cbf2f54030ce2c916db2890e5d4d3142d9c9445028fb",
+    "coq/kernel/foundation/StructuralCoreCover.v": "2dbd75af1dace5e1241d47043b217a88ef2198e505696efac3db511201b40012",
+    "coq/kernel/foundation/StructuralCoreAnyBase.v": "ff8be5bcb32d4c6575827c120870e1a1f9ef1f808de68cd0d0df2635cc7648d5",
+    "coq/kernel/foundation/StructuralRecordAxis.v": "ec839499c1be35148c388f4e1a947e22addfa1b41ee83b06c68e249e8e95cdc4",
+    "coq/kernel/foundation/GrowingRecordCore.v": "6c798bb76875f50df0563e73181f327e74de91afec674755efccb5de998dd140",
+    "coq/kernel/foundation/GrowingRecord.v": "6d247225e183ca9168d57877996b36891bf585bfb59aeb9d828ea880a7a133b4",
+    "coq/kernel/foundation/AxLatch.v": "cec87eb3bbc06d56f3c13abf2101ab6b59cfd6855dff6ba7514c978c1c06f081",
+    "coq/kernel/foundation/AxLatch2.v": "5f3c83e8fac2f7bb1f3e450567b317e53c0f4debc8bd0ccd99d02ac607a69917",
+    "minimal/HeatOrRoom.v": "c97aa60276873141b7c91d6d189f1bfc435607734943eda90a4f99f0f757f106",
+    "minimal/StepLaw.v": "ef2d855b9775ad0b4a20f110208ce8663bb1677945777abeb10526d754362c1d",
+    "research/frame/Stopping.v": "9c51b49db78f0af943bb00fab7bedee5a5434cd845369057b19e41f905fe661c",
+    "monograph/checks/ch01_whole_state_and_rule.v": "a9348ca56eeff31a3dc8d330ec438926d3590aa3d7228f37f49643d916e64a15",
+    "monograph/checks/ch03_same_list.v": "457c9d155268804218c5c38a0a9aed4c34e364586d4bae6fe5f74cd86f0e036e",
+    "monograph/checks/ch05_without_the_third_rule.v": "9e4a84f9f1b769ebe6e47df1c26e72c893d1f43e1760dc3fbde31a86a1ef8c47",
+    "monograph/checks/ch05_how_many_cups.v": "6c7527fce8cc0ce480fe4f92f6086864f31d321273473afa0932ca97a6214465",
+    "monograph/checks/ch09_lines_and_dimension.v": "1778ae07e2618bf2a595746cf3f96dcd709ac6d8858b9fd886885a7f7025afa3",
+    "research/frame/Prices.v": "62a7b9b24ee3541673a90a844cced391af560ab0988628df527b6e4503cd35ef",
+    "coq/kernel/nfi/ShadowPricing.v": "aa36c352a756303c1a4cb56b4f28c03356c54be864b308f767a87785455dc949",
+    "coq/kernel/foundation/AxWindow.v": "7858829437cf7599b04ef5c453ea4aca788b14fef6da0e627568c839e5f2d7b9",
+    "minimal/CompleteHost.v": "b79e93f1c77e2354a5ae40d9b69eb994b275ec123ff7619744db334fd72941fd",
+    "minimal/SynchronizedCapacity.v": "1bff0e446dbbeae7e86f786d3cce8c1ee1986e030c1ac2946a02f86cb4adecbf",
+    "research/frame/Landing.v": "a5d2079e6e27c36b29e0df03604e6a2230e0b41c25a50f1924bb40622004e02c",
+    "monograph/checks/ch06_a_second_look.v": "8bc8854d2f2b4cc4d5782d57965433f09a47b709e75ff6b06ba0b4ca08b48819",
+    "monograph/checks/ch06_merged_or_moved.v": "d35501ce5557bd9a198993b3d6599e5deec1602f3ee17c395dd0fb26bdd1e417",
+    "monograph/checks/ch07_every_check_so_far.v": "d7ab20173e9376866fbaf1953f00a690c019f3f71d4c57cb8a521165be316e98",
+}
+
+PRICE_SCOPES = {
+    "L-3c": "a9d39d63b0fc75a4f3ee176a238e0aba518d545a71d58c8f9938cc87df77792e",
+    "L-13": "2837df64ae655a29a0690662dbadcbc341110c18f04cf95bca516bbb747e97d6",
+    "L-14": "058b0937536c6425eece55c5a665c5864dc9ad36d3df84c2fd8b55daf8c42b94",
+    "L-14b": "778034a050bc9c4e27232c8dce0d60bb6ed45f002262303bb7a1bec1b9898a4d",
+    "L-15": "a6e2914c31e07ba541b4af1abbd5faf175e1bd09d5e39ad3ededd8235d64d554",
+    "L-16": "3829936982a94693118a3e9eca39bcef64018dfb790cac826bfae98bbe1e0974",
+    "L-19": "2f127bd09d2d96a2014ada8b783c31429c71479d9692c7f2e085fb5c7e6d3fe4",
+    "L-20": "50f39acdee0c255cc872d5661e1aedf8b3810b9ac5bc133d995b8335549f164c",
+    "L-20b": "46a43b94ce9e36cdc3ece0583c94818f9aafc8e08cfaff2275d1af03c0f74db1",
+    "L-20c": "850988f5da14782d702e1c105c1d11f2d25f2a6eb966f54dbb503ad9f419f6f5",
+    "L-21": "27542abebdbdf3cf021782443f554705c143ffb29ee9615c77e4573f299fbadf",
+    "L-23": "3dd5b9b6d4ddc4c418c979fb1e8808c56ee8727ade770ddb86aa9cb3d7d392e5",
+    "L-23b": "854a3f67b63035ec1e3b01209bae42139028b8ddcc802ad575d86f9e3d862f4d",
+    "L-24": "eb28f4ff9499b1cc02b24ad4039afe511e8c3c309731e7ad442f1219615cb1de",
+    "L-24b": "6e288f0f144e97a37dd0ccb0894638277641eb010dd566ece2d88b49f1099fb8",
+    "L-24c": "ec7885d94793df14744291892aa2d6b163814d3294582ac49c979fea6b67b541",
+    "L-25": "b78135489b4c22acb708ab5f1d1338d98d38f7607596f23419f84187035e9521",
+    "L-26": "e0a0300bb7e0bfa81031b1c4d42008308eb866c39e118b859132fd3cb56d24aa",
+    "L-26b": "697f4ba424a5ecb4c72e077a6b51b25fd83ff66f5b6760f2fccf74ab9ced92e6",
+    "L-26c": "fa2487e3a79af3633f1fb2749c8fdeed366ed7ce79283fc7589616b572a14922",
+    "L-27a": "c503a525ce6a87a24f22c259ce7785f380d727a33e6b261ad382faa7bfecbeed",
+    "L-27b": "761b36d68c58da7aa24f1a2264e4e9ec303e18eb47a0fae05280d91f4b62fdfc",
+    "L-28": "0673fab8f3d789968ae01ffcd31cec6dc435b5a31186afa41c3d1c28ab9ed645",
+    "L-28a": "138a66f76d806bca924a60a9cd723c4b7e4565016e569da8adc106d08cc1e37d",
+    "L-28b": "5b139ce9c7154a266af7226cd240814cc8a35e4ebc5a736d760e2270344117fa",
+    "L-30": "8aa46e7a2e71d1dbf27871e1a12d9575f54a138ec492c843eebae8ac408c10a6",
+    "L-33b": "e26d1757e939a2ba5835268affca396c5cc8ac9397bd9afb6fea2c91d6c4088f",
+    "L-51": "8650a3322ecc29793a976303014e3cf24524d8b9c139368e4dbf4392df0db9bc",
+    "L-51b": "8a4d04cea935a742b82978afed00c2e3717b5f40d6e2071873abd161403595bf",
+    "L-52": "50f60114ddaaa31497843bc107348347ed51a0ee6959e1533583971659bb58b3",
+    "L-52b": "003e1b7b97a77d61f66eda6b2f4a459aec02e42860e8481d40938c0d3a6f2401",
+    "X:thiele_machine_math_spec:spec:demon": "83cc20aaeea75eeee206200755d7661f7fd756b9adf8c254f33a1144568b4c14",
+    "X:thiele_machine_math_spec:spec:row-shrinks": "69d342f100dcbe4f369479d8cf6b64a1bd25bb92515152e7aea2f6884aafe249",
+    "X:thiele_machine_math_spec:spec:watcher-not-bound": "756c5c68aa1d8a35c2c19c5120fab81893438f9d72942456a4c6e51fd7db7dfd",
+    "X:thiele_machine_math_spec:spec:ring": "cddd79a73bdc095b1f68154a6da186519f7d0c5ab9a04e5657e8d04b8d80dfc5",
+    "X:thiele_machine_math_spec:spec:finish-together": "0bde6e1fb46c65bd108a92e886aa7857daf48c95fff91de94b9cd2d347e586ec",
+    "X:thiele_machine_math_spec:spec:reader": "40e8aa1f6de86019313e73352b4eccbbf1a47250f0034cd96088246233f7d45b",
+    "X:thiele_machine_math_spec:spec:four-readers": "8e1cf15cdebc8b2f25a3869bcef7774bf96d0eee63905223e9df845d75ebfb4e",
+    "X:thiele_machine_math_spec:spec:album": "ca3565fbdde22e0b50ed444489d2d1dc157d35fffa5f93b9a8d78c79fe915f0d",
+    "X:thiele_machine_math_spec:spec:transcript": "e0a520bd124a7bda25c64f6372d52918a6477a1ad3f8a6dec03bf01302e5b674",
+    "X:thiele_machine_math_spec:spec:and-bit": "7145179dec5fed1f51b139cd9aa7aca6539392a6e512149221c124789194bf68",
+    "X:thiele_machine_math_spec:spec:clerk-def": "dc4f69af3be81e572c2f68dabc9e983f420406e2fe4586484f96e03b312e2ef0",
+    "X:thiele_machine_math_spec:spec:clerk": "11f2b60cfa625934418fca209f7e5a7261d206118cc017bf6032f2f917e2e00b",
+    "X:thiele_machine_math_spec:spec:two-computers": "a0446c124df6ee41d064e22264053b0cb7f45f0a9b65c4b09ee42113ede281d2",
+    "X:thiele_machine_math_spec:spec:finite-chairs": "c512405a98e6b3e4b368acd3ad62f6f0f0d1e785ff4bdc0d7d357d5c78a5416e",
+    "X:thiele_machine_math_spec:spec:crush-pile": "44a5efde9610f5f1f1e95faa9422d88ee33e1d32f54db9b5314f2859edff8a39",
+    "X:thiele_machine_math_spec:spec:halving-piles": "8ede18e961d0005f08854e6501c9bcbccd73cceef9ba70a59fc52576cd98c9e0",
+    "X:thiele_machine_math_spec:spec:bennett": "f72e1dfe45c193796d666f1fb40a09fab32989a46c9604480e5d73369b1e208f",
+    "X:thiele_machine_math_spec:spec:merge-or-revoke": "aa0c86aba9b74da3f2a5a4ea07e076f11a2f4a6dd1ae694a6d62c79c9cd65964",
+    "X:thiele_machine_math_spec:spec:three-cards": "fed9dfa358a1033b4b7c3dfdea67223644ac12c36b28bff3ee87f874bf1fcb15",
+    "X:thiele_machine_math_spec:spec:forced": "69e108f1dc523d1dc963cfc7d302cea801e534082209f8c938e63fc67a3a2864",
+    "X:thiele_machine_math_spec:spec:forced-kept": "1a7eceed3d9703f3f08bb3836aa47ef71c5f25e972cf59eb4597654713edf6de",
+    "X:thiele_machine_math_spec:spec:three-doors": "14db2c1cc0d722eb90530a6bef9442fb49085bc2d7352983c6bcd5ca21b12bb1",
+    "X:thiele_machine_math_spec:spec:halving": "94e1e78d83d81efbd900dffe408b020ed91d454e183b9b01abc4915efe9ae41b",
+    "X:thiele_machine_math_spec:spec:worst-pile": "b6ef9a31b28462defdc778c4e74a691471eec822fbd9f2a31e047815c344a0da",
+    "X:thiele_machine_math_spec:spec:squeeze": "4d6c34b53e3bcbb19e0b339b22bd9a814595a0dbcd5731d5bad8868fdc44794e",
+    "X:thiele_machine_math_spec:spec:run-count": "696bb692de98db806e284b30ffd3f8d8ebf3a2c05ac98fab0e307b5b41d3ab9e",
+    "X:thiele_machine_math_spec:spec:latch": "dd74726a397435cc45bf8b457aa87fae011d02ee13be467298b8d4074bff7b4e",
+    "X:thiele_machine_math_spec:spec:smallest": "1ad258f3c46990c72931d2fd3ca36a91e2aaaa535f2786a92ba166ab198058f7",
+    "X:thiele_machine_math_spec:spec:coin-lift": "f841da417e7d4294c0d79ba9b9d148051b1cd7ed752e5630a9718a90d800fc2c",
+    "X:thiele_machine_math_spec:spec:which-question": "925bebd847385ae9cb74a7332a64ec652428db039dab2af2246616dcfb8b2606",
+    "X:thiele_machine_math_spec:spec:cheapest": "80c04f22190d050788fa387b3441e62284c1df811499fee4a7d3accf525d6d41",
+    "X:thiele_machine_math_spec:spec:cup-latch": "435fc4c0dd512cdad82bb8e0c6ad8b90b2a915b9c29cd04eddb7f9932d56c0ff",
+    "X:thiele_machine_math_spec:spec:row-cups": "5db32f268d68e6d63b99fe54cb1597df7cdcf8e01be86c2ca79f395d36745458",
+    "X:thiele_machine_math_spec:spec:antisym": "e2e016ed6da28241f7ad77f1a9a8d5a1cab0ab3f6dcff595c02be65b6463a1cb",
+    "X:thiele_machine_math_spec:spec:turns-up": "6199fc02b0efbbad8398a0208214854f876f76b40c5e66c30b09d0c99e980d65",
+    "X:thiele_machine_math_spec:spec:toll-cups": "38a136ee93f9ef369bd6861d34c5ae9162e33b3e0186ace7b24e946734a84a0d",
+    "X:thiele_machine_math_spec:spec:one-cup": "5339fd9c55146292a1f212422893648b1b041f7760d71886f6827ee0b19da1ed",
+    "X:thiele_machine_math_spec:spec:how-many-cups": "0c5ae0310014592240ac7a81839552018bb475ffd592b558745b03c7be75a29c",
+    "X:thiele_machine_math_spec:spec:toll-direction": "410460ef867dc97e74bc016e9c8538d1eeee5b5517f1d2c62a4021a76ff5f0db",
+    "X:thiele_machine_math_spec:remark-after-spec:transcript": "957e08eaa8492d9b0097b464f4afc77d88a208c5f72353c8d1e1075ce8e9d85b",
+    "X:thiele_machine_math_spec:remark-after-spec:coin-lift": "35e8c718c943b2588649127bcee04149a1749f391599b5b7f3e164f9dec5fa61",
+    "X:thiele_machine_math_spec:remark-after-spec:cheapest": "a13639dccf5967aadf02742c114d59cdc806eb1f0245f71165a579791041df0d",
+    "X:thiele_machine_math_spec:remark-after-spec:toll-direction": "d590f425f097af58612fc073c8a9ca8aef2ec56ec0db3ae45d03f363c5751bbd",
+}
+
 POINT_EVIDENCE = {
     **WRITTEN,
     "research/frame/PointCheck.v": "4a3d790b8723b97968466dc9301979b300fbff85982cbf931f94db476a75db0b",
@@ -1819,6 +1938,8 @@ KEEPING_SCOPES = {
 REVIEWS = {
     **{key: Review(scope, STOPPING_EVIDENCE, BatchReplay("research/frame/check_stopping.py", key))
        for key, scope in STOPPING_SCOPES.items()},
+    **{key: Review(scope, PRICE_EVIDENCE, BatchReplay("research/frame/check_prices.py", key))
+       for key, scope in PRICE_SCOPES.items()},
     **{key: Review(scope, KEEPING_EVIDENCE, BatchReplay("research/frame/check_keeping.py", key))
        for key, scope in {**POINT_SCOPES, **KEEPING_SCOPES}.items()},
     "TWO-AGES": Review(
