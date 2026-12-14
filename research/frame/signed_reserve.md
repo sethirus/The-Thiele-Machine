@@ -99,11 +99,19 @@ Keep N fixed while taking the past farther back.
 Take two positive matrices U,V of normalized trace one. Let t be
 half the trace norm of U−V under τ. Suppose t>0. Divide each of
 the positive and negative parts by t to get Z₊, Z₋ of normalized
-trace one. In decreasing order the eigenvalues of t Z₊ are bounded
-term by term by those of U. Indeed U−V ≤ U gives the bound by
-minimax, and replacing negative eigenvalues by zero preserves it
-because U is positive. The same comparison works for t Z₋ and V.
-We do not need a matrix order between the positive part and U.
+trace one. Work in axes that diagonalize U−V. If its diagonal is x, with
+u and v the diagonals of U and V in those axes, then xᵢ = uᵢ−vᵢ.
+The two lists max(xᵢ,0) and max(−xᵢ,0) each sum to Nt, since the
+signed sum is zero and the sum of absolute values is 2Nt. Dividing
+each by t gives the two unit-mean states and U−V = t(Z₊−Z₋).
+
+Now max(xᵢ,0) ≤ uᵢ and max(−xᵢ,0) ≤ vᵢ. These are scalar
+comparisons on one diagonal. Each uᵢ is an average of eigenvalues
+of U with weights given by the squared magnitudes of the changes
+of axes. The weights sum to one along each row and each column.
+By convexity the mean of uᵢ ln uᵢ is at most D(U). Likewise for V.
+This lets us compare the two signs with their respective parents
+even when U and V cannot be diagonalized together.
 
 D is nonnegative by convexity of x ln x and the unit mean.
 If 0 ≤ y ≤ x, then y ln y ≤ x ln x + 1/2. For y ≥ 1 use
@@ -126,7 +134,11 @@ first two entries exchanged in the second list. Each surviving deficit
 is ln 8 and t=1/2. The increase after weighting by t is (ln 3)/2,
 strictly above 1/2 because exp(1)<3. This disproves the shortened
 inequality already for diagonal matrices. Allowing the normalization
-term covers the example.
+term covers the example. [SignEight](SignEight.lean) constructs the
+two lists, checks their means and surviving masses and proves both
+strict failures. [SignDiagonal](SignDiagonal.lean) checks the change
+of axes, [SignCancel](SignCancel.lean) the weighted inequality and
+[SignBoth](SignBoth.lean) the simultaneous construction and estimates.
 
 We need both −t ln t ≤ 1/2 and −t ln t ≤ 1−t. The first follows
 from the same minimum, the second from ln(1/t) ≤ 1/t−1. Apply
@@ -219,8 +231,9 @@ Both estimates bound what any design can do under these assumptions.
 estimates on finite lists, the eight-place gap, the allowance for
 survivors, the use of the shared ceiling,
 the strict coefficient comparison and final rational arithmetic.
-The passage from the channel to the scalar premises, including the
-entropy argument, spectral comparison and reverse inequality, still
-needs formal verification. These results do not establish the optimum
+The [combined replay](check_read.py) checks the matrix cancellation
+and the eight entries. Entropy contraction on the channel, the
+entropy estimate in the one-tick test and the passage to the full
+sequence of scalar premises still need formal verification. These results do not establish the optimum
 or a quantum advantage. Prior work and the comparison remain under
 ADVANCE. No publication claim or register closure follows from this draft.

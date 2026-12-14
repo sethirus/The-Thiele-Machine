@@ -13,7 +13,7 @@ else:
     import check_signal
 
 BASE = ("BackwardsRead", "AgeRead", "AgeRate", "AgeFlips", "AgeShift", "AgeVotes",
-        "AgeDepth", "AgeSeries", "BlockRate")
+        "AgeDepth", "AgeSeries", "BlockRate", "SignedReserve")
 READ = {
     "ReadPower": ("table", "spectral", "nonneg", "rotate", "weather"),
     "ReadDiagonal": ("concave", "diag", "spread"),
@@ -29,16 +29,29 @@ READ = {
     "ReadDepth": ("sum", "trialBound", "uniformBound"),
     "ReadStates": ("morning", "uniform"),
     "ReadExample": ("four", "wires", "discounted"),
+    "ReadDigits": ("digits", "root", "small"),
+    "ReadCoins": ("moment", "cost", "morning"),
+    "ReadBiased": ("four", "bound"),
+    "SignDiagonal": ("table", "spread", "basis"),
+    "SignCancel": ("positive",),
+    "SignBoth": ("one", "both"),
+    "SignEight": ("input", "difference", "fails"),
 }
 DEPENDENCIES = (*check_noise.REPORTS, *check_signal.BASE, *check_signal.SIGNAL)
 MODULES = (*DEPENDENCIES, *BASE, *READ)
+
+
+def report(module, name):
+    if (module, name) == ("ReadDigits", "digits"):
+        return "'ReadDigits.digits' depends on axioms: [propext]"
+    return check_reservoir.report(module, name)
 
 
 def verify(module, output):
     if module in DEPENDENCIES:
         return check_signal.verify(module, output)
     names = check_reservoir.PROOFS[module] if module in BASE else READ[module]
-    if output.splitlines() != [check_reservoir.report(module, name) for name in names]:
+    if output.splitlines() != [report(module, name) for name in names]:
         raise ValueError(f"Unexpected proof report for {module}:\n{output}")
 
 
@@ -63,6 +76,8 @@ def main():
                     "tests/test_reservoir_noise.py", "tests/test_reservoir_limit.py",
                     "tests/test_read_blocks.py", "tests/test_mixed_delivery.py"],
                    cwd=check_noise.HERE.parents[1], check=True)
+    for key in ("L-91o", "RESERVOIR-LIMIT", "L-91p", "L-91q"):
+        print(key)
 
 
 if __name__ == "__main__":

@@ -129,7 +129,7 @@ def inventory_digest(items: dict[str, Obligation]) -> str:
 
 
 # Review inventory additions explicitly. Never rebaseline to remove an obligation.
-INVENTORY_DIGEST = "8e560e3475befddd94955d831b3060823ac9b9f9703542fda0ef99d5d3b7c11d"
+INVENTORY_DIGEST = "06305f514db00ada64199bb8c01b22efe0f806fa9a38005f8d8e31a94ab4194d"
 
 
 @dataclass(frozen=True)
@@ -1032,9 +1032,9 @@ def replay_voting(root: Path) -> str:
 
 
 WRITTEN = {
-    BOOK: "9c594ae25fa82fcb6cf2e31eea843bb1272bb9a3f059bd7098cf7c5bcb648755",
-    SPEC: "b290580cb858e5763659f91adcbadd6f2dacab9e718d00553e4c6339aeaffb0e",
-    MAP: "a0d4bf38f7887f214cbe2120736ece36c27c643ed30633031ae75fac99614e2c",
+    BOOK: "1dd1faeaaad009df29c62d66f651dae0a35bdc7fef1b1fc49ff6a54c58a19264",
+    SPEC: "2401acda4296a42a0ec8534ac8c7597e50f49a3d3d866464821d9f2871327082",
+    MAP: "7967d1fe68056c0d92e97174076c94327339808673b899e0ded667a70b18eb1a",
 }
 
 TREE_BRANCHES = {
@@ -2365,6 +2365,7 @@ KEEPING_SCOPES = {
 
 
 NOISE_EVIDENCE = {
+    "research/frame/check_read.py": "03494192c50effef1fb655c231545e6b9052d5d1410bd1611f26e5dcd9b67709",
     **WRITTEN,
     "research/frame/check_signal.py": "75a15a6e21ed97ce771ae88454de428179606d6d4fca4a21a4989021eb6b0607",
     "monograph/noisy_dial.tex": "0b240fac65b1b341388f865310ee83fce5e9d8e992a021e781a2f25a6cec97be",
@@ -2476,6 +2477,46 @@ DEPTH_EVIDENCE = {
     "research/frame/SignalExample.lean": "52eccaa81100124a3690d23ad7696c957ef4099408c5c9a7220061f2c2ba51e2",
 }
 
+READ_EVIDENCE = {
+    **DEPTH_EVIDENCE,
+    "research/frame/SignedReserve.lean": "729b83a849ba5ba88db036e2e0042aa07daeea4b70b5b05aa9c4920bf0feb1b7",
+    "research/frame/SignDiagonal.lean": "637af0e4246148009dbbcc35bf4179d76552059b385eebfb4f163df6e675e4f6",
+    "research/frame/SignCancel.lean": "0a90a177532e5a7caf8209881add3705b7ef3d44ff8c6273c6f39402defdc20b",
+    "research/frame/SignBoth.lean": "da80560440ad0e4ff0b398c97273cd3be180c1e15cffd515bd612da7e80509f7",
+    "research/frame/SignEight.lean": "facc33492eebd77db2fc5ea86fe33190b314730cf20cf5943511f01a5c7d44e9",
+    "monograph/delivery_ages.tex": "e7c36e065ab673029c408ea6d0e27e63c10e64e26cd9d60cc9e124d8e804fe18",
+    "research/frame/backwards_read.md": "668e8cde787ca6fa0902423b5f4c04f61a54535b53f9bc02a0ff1a52b5d9e639",
+    "tests/test_read_blocks.py": "73bfc4a539f0c20e339d626f393257f36b06fc204f227c49298af2e4d27d83f4",
+    "tests/test_mixed_delivery.py": "fb0e7a1ba0c6eb6e791ab090c4ecfc16464eb2422a89646cc07e49cb4c4634d1",
+    "research/frame/check_mixed.py": "2bc8b2213d4c9a7f7bb0e3fb0119b951642514834cc51f015a56e0b22d985393",
+    "research/frame/BackwardsRead.lean": "4deb7c3910a37a95cfa6fb377e88aaa1c4d41b26a2f1ad0be366b737a2a31e91",
+    "research/frame/AgeRead.lean": "a2320f0b46f35824f7886cbcd469e2a0063cc0a01302d1e5e4897e71d51966ee",
+    "research/frame/AgeRate.lean": "0f2e6c083ff268e4cff4a81f2abc4949b5a0fc8c36f9475613e3879fb47cd214",
+    "research/frame/AgeFlips.lean": "1a616e89d6c5e14a54d015b32e450f2f70d735659a9c923736bc7f498fdb6872",
+    "research/frame/AgeShift.lean": "821a96ee754a3cf6a2424d3d1f14b3ba49e7a752eb682a12adfb91d27c86b70f",
+    "research/frame/AgeVotes.lean": "9de9f3aa6753adf1aad6fcb1f661fd6c91fc1638ddf91bb568da5a405f90d55f",
+    "research/frame/AgeDepth.lean": "942921c71d9d6d6a8ac70136ec2be9e3345b94dca4d210dc6faacac757ca3196",
+    "research/frame/AgeSeries.lean": "af676fe2386f293f4f22bf9326188f3917850616e690ed0695140963428a181a",
+    "research/frame/BlockRate.lean": "f657b0262a0cbaa32d66f5bb1174b6c5dd2f4876339db479107a5e32b39e3654",
+    "research/frame/ReadPower.lean": "0a5461894eddebe1f24abd8b7482f59cc41f61e456ebc0b5693693bf74561c52",
+    "research/frame/ReadDiagonal.lean": "250bbcc5b21efedbd4509dff97ee90ed3cf167f35f4aa3c048b39f1469a97605",
+    "research/frame/ReadTensor.lean": "ee68873af5c457251ce672e322968faf080c2ebfe3a44ebd2c120a49ea00fad1",
+    "research/frame/ReadDiscard.lean": "01b88720c875fc3df0c8e5143a0721574383df9c00bb2fd077589691333dc426",
+    "research/frame/ReadAllowance.lean": "81c0f6ee3db8ef51bcf622f8a25c12b7f0b4931471690b00256a4d50c527de3b",
+    "research/frame/ReadPrice.lean": "6d1410d1f986f6bf6f2ed002e2af5a021dd8e5bd90f2ca853ebe84d77daaa30b",
+    "research/frame/ReadPair.lean": "bfaffb70dde79b6a3dc2faa175425df8629f3d894ea89378d0a8dc14da0fc31c",
+    "research/frame/ReadLoss.lean": "b2d9c2a40af02dee571ba673a0c00c5cb69a602a1221725c66eabc223f3dc2cf",
+    "research/frame/ReadBlock.lean": "12aaec9789f95b01ce0d4dfdfb896f856892ce346dabc678e8489c71a6684169",
+    "research/frame/ReadStretch.lean": "7ad05475b53e69fcb98c0aa01026e1d46c69762d6ffaf406bba71eb389fec9e6",
+    "research/frame/ReadWindow.lean": "ff36ae87d0d94e8ac38b66ba9cd621b5606521fca23e5ea41804e3ff1c2aa53d",
+    "research/frame/ReadDepth.lean": "49d02faf12bcc1a2ed8474aaf049d4acac2475e2cdd0665ddb45e0c5ce057292",
+    "research/frame/ReadStates.lean": "ffff4d11a9fdc55b5084b717e5a59181d9ae44eeefaa02945044226acb2113fa",
+    "research/frame/ReadExample.lean": "049733bc4f00428a75376478dfa034ea2736e3e90da80be167bd9e939ffda86d",
+    "research/frame/ReadDigits.lean": "95985acc0aef1ccbdded225abf84a6530313cca8e5cf83fb413d002b0a4a98ff",
+    "research/frame/ReadCoins.lean": "8c24d5a221b581c8b7a497ea79f560040d634cba88891109d0e8b3dde34b8949",
+    "research/frame/ReadBiased.lean": "e2ae98f31fad87993e9d352ca417ec30f864d84df3de67a729bace5836970fd5",
+}
+
 REVIEWS = {
     **{key: Review(scope, STOPPING_EVIDENCE, BatchReplay("research/frame/check_stopping.py", key))
        for key, scope in STOPPING_SCOPES.items()},
@@ -2531,20 +2572,26 @@ REVIEWS = {
     "L-91o": Review(
         "075c7c74871970f6027012b02296951a7040ee99e5c84d2cf00b0305874fb669",
         NOISE_EVIDENCE,
-        BatchReplay("research/frame/check_signal.py", "L-91o"),
+        BatchReplay("research/frame/check_read.py", "L-91o"),
         requires=("L-91n",),
     ),
     "RESERVOIR-LIMIT": Review(
         "de915ea54465c22b144cb36ce6a2506956d3d39eaab6a89a983c3a02467a8841",
         DEPTH_EVIDENCE,
-        BatchReplay("research/frame/check_signal.py", "RESERVOIR-LIMIT"),
+        BatchReplay("research/frame/check_read.py", "RESERVOIR-LIMIT"),
         requires=("L-91o",),
     ),
     "L-91p": Review(
         "b3278b03b74bdca8003468a64644fd4b527572ddda809632b7ef62731f0ddeb1",
         DEPTH_EVIDENCE,
-        BatchReplay("research/frame/check_signal.py", "L-91p"),
+        BatchReplay("research/frame/check_read.py", "L-91p"),
         requires=("RESERVOIR-LIMIT",),
+    ),
+    "L-91q": Review(
+        "2fdaad3d83f53f100239f936001b3cf1a4bca5c7b6d99c2de4a1f047ede6ad4a",
+        READ_EVIDENCE,
+        BatchReplay("research/frame/check_read.py", "L-91q"),
+        requires=("L-91p",),
     ),
     "L-91m": Review(
         "d1c7a53260b0a6ffd69fafb8be41fe7fc9e4bad490690fea24078f702c0a84b7",
@@ -3674,7 +3721,8 @@ RESEARCH_DEPENDENCIES = {
     "DURATION": {"CARD-PAIR"},
     "L-91o": {"L-91n"},
     "RESERVOIR-LIMIT": {"L-91o"},
-    "RESERVOIR-READ": {"L-91m", "L-91n", "L-91o"},
+    "L-91q": {"L-91p"},
+    "RESERVOIR-READ": {"L-91m", "L-91n", "L-91o", "L-91q"},
     "ADVANCE": {"SYNTHESIS"},
     "BREAKTHROUGH": {"SYNTHESIS", "ADVANCE"},
 }

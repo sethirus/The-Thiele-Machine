@@ -1,0 +1,173 @@
+\clearpage
+\subsection{How old is Tuesday's paper?}
+
+Suppose the postman brought us four sheets this week. He put each
+one through the wash the evening he delivered it, along with everything
+else in the box. By Thursday night Monday's sheet has had four washes.
+Thursday's has had one. I've been adding up receipts as though I
+could still write equally well on either of them.
+
+Here's a way of finding out how much that matters. Keep the same two
+boxes, the same weather and the same question about the old letter.
+From here on the limit of $k$ new wires applies \emph{each morning},
+including the mornings before the mail became identical. No saving
+up. For any fixed retention $0<q<1$ and tolerance $0<\varepsilon<1$,
+put $a=q^2$. We'll get
+\[
+ \limsup_{k\to\infty}\frac{\log_2 W}{k}
+ \le \sum_{j=1}^{\infty}\frac{a^j}{1-a^j}
+ <\frac{a}{(1-a)^2}.
+\]
+The first sign says that any number a little above the sum will do
+as a ceiling once $k$ is large enough. For the second sign, change
+every denominator to $1-a$. That enlarges every term after the first
+and leaves a geometric sum. Even this larger answer beats our last
+ceiling, which had another factor of $1+a$.
+
+\paragraph{Give the reader a date.}
+Take a block of $l$ mornings and read the box after the last wash.
+Count backwards from there. The newest delivery is number one.
+Choose $0<p<1-a$ and give delivery $j$ the two numbers
+\[
+ r_j=1-\frac{a^j}{1-p},\qquad
+ b_j=\frac{1-r_j}{r_j}=\frac{a^j}{1-p-a^j}.
+\]
+Each $r_j$ is between zero and one. The trick is to measure the
+same piece of mail on a different scale each morning. Put $r_j$
+on the dial before a wash. For $j>1$ it comes out at
+$1-(1-r_j)/a=r_{j-1}$, ready for the next delivery.
+
+\paragraph{One morning.}
+Let $Z$ be a positive table. The wires leaving the box have $m$
+possible settings. Forget those wires, leaving a table $Y$ on the
+rest. Put a new state $D'$ of trace one in their place independently.
+Call the whole operation, including the reversible rearrangement
+afterwards, $P$. For $r=r_j$ the price we'll need is
+\[
+ c_j=b_j\ln m-\frac{\ln\mathrm{Tr}((D')^r)}{r},
+ \qquad |PZ|_r\ge e^{-c_j}|Z|_r .
+\]
+
+To check it, choose axes on the retained part that make $Y$
+diagonal. Each entry $y$ down that diagonal is the sum of $m$
+diagonal entries of $Z$, one for each setting we threw away.
+Raising those entries to $r$ and adding gives at most
+$m^{1-r}y^r$, by concavity. And each diagonal entry of $Z$ is a
+weighted average of its eigenvalues. The weights are the squared
+magnitudes of the changes of axes. They add to one both ways.
+Concavity applied to those averages gives the other side,
+\[
+ \mathrm{Tr}(Z^r)\le\sum_i Z_{ii}^r\le m^{1-r}\mathrm{Tr}(Y^r).
+\]
+Putting the new state beside $Y$ multiplies the two power sums,
+since every eigenvalue of one gets paired and multiplied with every
+eigenvalue of the other. The rearrangement leaves them alone.
+Divide the old and new sums by the same box size and take the
+$r$th root. That's the claimed price.
+
+A delivery in one known state, with a single eigenvalue one, costs
+$b_j\ln m$. No delivery costs more, since $x^r\ge x$ on $[0,1]$.
+Try the other extreme. If all $m$ entries are $1/m$ the price is
+zero. The postman has obligingly brought us a sheet already as
+washed out as it can get.
+
+\paragraph{Follow the difference.}
+Write $M$ for the whole block. Apply the morning estimate and then
+the dial inequality for the wash, carrying the new power forward
+each time. At the last wash use the two-test inequality above,
+since $(1-p)(1-r_1)=a$. For a positive starting table $G$ and
+final test $H$ this gives
+\[
+ \tau(H M(G))\ge |H|_p\,|G|_{r_l}\exp\left(-\sum_{j=1}^l c_j\right).
+\]
+Zero entries cause no trouble. Add a little identity to a singular
+table in the wash inequality and let the addition decrease to zero.
+All the powers used on these tables are positive.
+
+Let $d$ and $e$ be the distances at the two ends, and $X$ the
+scaled difference at the start. The positive and negative parts of
+$X$ each have mean $d/2$. Multiply each by $2/d$ to give two
+states of mean one. Their final distance is $e/d$ by linearity.
+Take the test that tells them apart best. Its two chances of error
+add to $1-e/d$. Of the two error projections, which add to the
+identity, take one with $\tau H\ge1/2$ and call the corresponding
+starting state $G$. Then $|H|_p\ge 2^{-1/p}$.
+
+The earlier square bound holds at every block start since the
+postman has stuck to his daily limit all along. Thus
+\[
+ w=\frac{\theta k\ln 2}{1-\theta},\qquad
+ \tau X^2\le e^w,\qquad \tau G^2\le 4e^w/d^2 .
+\]
+As before, H\"older gives $|G|_{r_l}\ge(\tau G^2)^{-b_l}$.
+If the final distance for the whole run exceeds $\varepsilon$, so
+does $d$, since a test made later could be made now by running
+the intervening steps first. Multiply the one error by $d$. We get
+\[
+ d-e\ge \varepsilon\,2^{-1/p} e^{-v},\qquad
+ v=\sum_{j=1}^l c_j+b_l\bigl(w-2\ln(\varepsilon/2)\bigr).
+\]
+Only the oldest coefficient multiplies what we brought into the block.
+
+\paragraph{Put the weeks together.}
+Fit $J$ complete blocks into $T$ common ticks. Leave any spare days
+at the end. For $J>0$ the losses telescope to at most one. The
+average of $e^{-v}$ is at least the exponential of the average
+of $-v$ by convexity. With $\bar v$ the average bill this says
+\[
+ \log_2 J\le\log_2(1/\varepsilon)+1/p+\bar v/\ln 2 .
+\]
+Since $m\le2^k$, the coefficient of $k$ on the right is at most
+\[
+ \sum_{j=1}^l b_j+b_l\,\frac{\theta}{1-\theta}.
+\]
+All that's left over is fixed once we choose $p$ and $l$.
+To get under any number above our series, first put $p=0$
+\emph{in this coefficient alone}. Choose $l$ large enough,
+since the sum approaches the series and $b_l$ tends to zero.
+By continuity a sufficiently small positive $p$ still works.
+Use that positive value throughout the proof. Now
+$T+1\le (J+1)l\le2Jl$ for $J>0$, and $T+1\le l$ otherwise.
+Dividing the logs by $k$ makes the fixed extras vanish.
+This works for every pair of histories in every size of box,
+so it gives the promised bound on $W$.
+
+\paragraph{Four mornings with the postman.}
+Try $q=1/2$, $\varepsilon=1/4$ and $k=64$ again.
+Take $p=1/6$ and $l=4$. The four coefficients are $3/d$ with
+$d=7,37,157,637$ in that order. The starting allowance in bits
+is $128/3+6=146/3$. If $2^{45}$ ticks still left a difference
+above tolerance, we'd have $2^{43}$ blocks and
+\[
+ 43\le 8+64(3/7+3/37+3/157+3/637)+(146/3)(3/637)<43 .
+\]
+
+Now give each incoming wire during the common stretch chances
+nine in ten and one in ten, independently. Keep the old allowance
+for the earlier histories. Each wire now costs, in bits,
+\[
+ \frac{3-(d+3)\log_2 A}{d},\qquad
+ A=(9/10)^{d/(d+3)}+(1/10)^{d/(d+3)} .
+\]
+The power sums multiply across the 64 wires, so the prices add.
+Here are integer checks for the upper bounds $u/1000$.
+\[
+\begin{array}{r|rrrr}
+ d&x&y&B&u\\ \hline
+ 7&928901&199526&33476&180\\
+ 37&907140&118850&27907&42\\
+ 157&901779&104411&26841&11\\
+ 637&900444&101085&26586&3
+\end{array}
+\]
+Raise $x/10^6$ and $y/10^6$ to $d+3$. They come out below
+$(9/10)^d$ and $(1/10)^d$, respectively. So $A$ exceeds
+$(x+y)/10^6$. Raise that sum to $d+3$ and it exceeds $B/10^4$.
+Finally $(B/10^4)^{1000}>2^{3000-ud}$. Taking logs gives the
+stated bounds. If $2^{26}$ ticks still worked we'd get
+\[
+ 24\le 8+64(180+42+11+3)/1000+(146/3)(3/637)<24 .
+\]
+So $W\le 2^{45}$ for arbitrary deliveries under the daily limit,
+and $W\le 2^{26}$ for these particular deliveries. We tightened
+the ceiling twice. How high can a box actually get?

@@ -1454,3 +1454,32 @@ def test_depth_batch_cannot_claim_a_missing_row(monkeypatch):
     with pytest.raises(ValueError, match="L-91p: missing"):
         gate.REVIEWS["L-91p"].replay(gate.ROOT, batch)
     assert len(calls) == 1
+
+
+def test_age_bound_requires_preparation_certificate_and_full_depth(monkeypatch):
+    from research.frame import check_read
+
+    items = gate.inventory(gate.ROOT)
+    proof = gate.REVIEWS["L-91q"]
+    assert proof.requires == ("L-91p",)
+    assert "L-91q" in gate.RESEARCH_DEPENDENCIES["RESERVOIR-READ"]
+    assert {f"research/frame/{m}.lean" for m in check_read.MODULES} <= proof.files.keys()
+    assert {"monograph/delivery_ages.tex", "research/frame/check_read.py",
+            "tests/test_read_blocks.py", "tests/test_mixed_delivery.py"} <= proof.files.keys()
+    with pytest.raises(ValueError, match="missing research dependency"):
+        gate.validate(gate.ROOT, items, {**gate.REVIEWS, "L-91q": replace(proof, requires=())})
+
+    calls = []
+
+    def old_result(command, **kwargs):
+        assert kwargs["check"]
+        calls.append(command)
+        return subprocess.CompletedProcess(command, 0, "L-91o\nRESERVOIR-LIMIT\nL-91p\n")
+
+    monkeypatch.setattr(gate.subprocess, "run", old_result)
+    cache = {}
+    for key in ("L-91o", "RESERVOIR-LIMIT", "L-91p"):
+        assert gate.REVIEWS[key].replay(gate.ROOT, cache) == key
+    with pytest.raises(ValueError, match="L-91q: missing"):
+        proof.replay(gate.ROOT, cache)
+    assert len(calls) == 1

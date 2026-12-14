@@ -19,9 +19,9 @@ def test_reports_and_import_order():
                 assert line.split()[1] in seen
         seen.add(module)
     for module, names in check_read.READ.items():
-        lines = [check_read.check_reservoir.report(module, name) for name in names]
+        lines = [check_read.report(module, name) for name in names]
         check_read.verify(module, "\n".join(lines))
-        for bad in (lines[:-1], lines[::-1], lines+["warning"],
+        for bad in (lines[:-1], lines[::-1] if len(lines) > 1 else lines*2, lines+["warning"],
                     [lines[0].replace("propext", "sorryAx"), *lines[1:]]):
             with pytest.raises(ValueError):
                 check_read.verify(module, "\n".join(bad))

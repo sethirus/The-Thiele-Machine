@@ -388,9 +388,14 @@ handles the incomplete block.
 64(2/3)+6 = 146/3. Substituting it for 138 in both comparisons above
 preserves both strict inequalities. [ReadExample](ReadExample.lean)
 derives T < 2^45 and, given the four discounted costs with the stated
-sum, T < 2^26. The nine-in-ten certificate uses the separate integer
-checks above. The latter Lean theorem takes the cost bound as a premise.
+sum, T < 2^26. [ReadDigits](ReadDigits.lean) checks all four integer rows in the Lean
+kernel and derives each real logarithm bound. [ReadCoins](ReadCoins.lean)
+sums over every bit string, including all multiplicities, to obtain the
+64th power of the one-wire sum even in rotated axes. [ReadBiased](ReadBiased.lean)
+supplies the missing premise of the discounted comparison. The previous
+histories still have the full 64-wire allowance.
 
 Run **python3 research/frame/check_read.py** for the combined replay.
-The entropy route, the complete mixed-input certificate in Lean,
-both editions, ledger entry and independent comparisons remain open.
+[Row 91q in both editions](../../monograph/delivery_ages.tex) gives the
+forward proof. RESERVOIR-READ also requires the separate entropy and
+cancellation argument and independent comparisons. Those remain open.
