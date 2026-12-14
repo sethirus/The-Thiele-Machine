@@ -9,8 +9,8 @@ keep the ballot papers for one more count. They will be in worse shape by
 then. We can allow for that. The interesting part is that we don't need
 another delivery of blank paper to do it.
 
-This is a working proof for TWO-AGES. Both editions, formal verification
-and independent comparison remain open.
+This is a working proof for TWO-AGES. The [printed proof](../../monograph/second_vote.tex) appears in both editions.
+Formal verification is partial. Independent comparison remains open.
 
 ## Which question?
 
@@ -236,13 +236,67 @@ or discarded wires is needed. Any observable bounded by one gives
 a lower bound on trace distance equal to half its mean gap. This
 certificate and the matrix calculation use different final tests.
 
-With Lean 4.28 run `lean research/frame/Ages.lean`. The two inverse
-identities assume a self-inverse controlled toggle, here XOR. The
-first-error implication is pathwise. The four finite arithmetic checks
-use kernel reduction. They check the sums, score table and power
-estimate. The probability argument connecting these computations
-to the reservoir and the general rate proof above still require
-formalization.
+## Which parts can be checked mechanically?
+
+Use Lean 4.28 from the project environment and run
+`python3 research/frame/check_reservoir.py`. The script builds the
+modules again in dependency order, checks each assumption report, and
+fails if any expected report is missing or differs. For the probability
+calculation, read these four steps together.
+
+1. [AgeRisk](AgeRisk.lean) samples a pair of independent flips for each
+   digit of each newly written row. Its second use retains the first
+   flip. For each proposed original bit multiply the factors
+   √(1−q²)/(2P) over digits, where P is that digit’s probability given
+   the proposal. At age two replace q by q². The product for one
+   proposal is the reciprocal of the other. On a wrong vote the
+   product for the true bit is at least one.
+2. [AgeRead](AgeRead.lean) fixes the original bit in the margin run.
+   A wrong final answer implies a wrong count on the same sheet in
+   that run, by [Ages.first_error](Ages.lean). Sum the products over
+   votes. That sum is at least one on the bad sheets and nonnegative
+   on all others. Its exact mean is the bound in the printed proof.
+   The last unused random draw makes the indexing uniform and has
+   probability mass one.
+3. [AgeRate.suffix](AgeRate.lean) turns the mean into a gap above
+   tolerance for every positive common length satisfying the two
+   explicit size inequalities. It also checks the strict improvement
+   over the one-age coefficient.
+4. [AgeWires](AgeWires.lean) gives the actual gate on arbitrary basis
+   words, including dirty delivered wires for the inverse. With a
+   clean delivery it follows the scheduled controls through the
+   final test. The choice between the two products is proved
+   equivalent to comparing the likelihoods. The starting rows and
+   the ignored noise on the first outgoing ballot can differ between
+   the two histories.
+
+The finite comparison has two separate checks.
+
+* [AgeTable](AgeTable.lean) turns the integer counts into a normalized
+  probability law on the 32 cases. [AgeGap.long_read](AgeGap.lean)
+  proves the gap above 11/1000 at 32 billion joint counts. Its yes
+  probability uses the shifted score S/(2D), where S = D(1+s). This
+  puts each value in [0,1] and the added constant cancels in the gap.
+  The same argument covers paths with wrong votes.
+* [OneRow.upper](OneRow.lean) allows arbitrary initial weights and
+  final conditional yes probabilities in [0,1]. A common store erases
+  the difference, while keeping contracts it by 1−2p. The final
+  difference is multiplied by at most one. To double-check the printed
+  ten-term estimate, split off 500 blocks of 25,999 of the 12,999,998
+  intermediate ticks. Each block contributes at most
+  1/(1+25,999·2p), by (1−2p)(1+2p) ≤ 1 and Bernoulli's inequality.
+  Dropping the remaining 498 factors can only enlarge the bound.
+  Clearing denominators gives the integer comparison in
+  `OneRow.powers`, hence a gap below 9/1000.
+
+The calculation on the 32 cases starts with the binomial weights.
+Deriving those weights from the wire process for every joint vote
+still needs formal replay, as does the reduction of all one-row
+measurements to two conditional yes probabilities.
+The gate calculation is on classical basis words. A full formal
+account still needs the identification with the density matrix
+channel, the infinite-past limit, the one-row asymptotic upper bound
+and the extension to every fixed number of ages.
 
 ## What remains for the synthesis
 

@@ -1,5 +1,7 @@
 """Check the memory bound by two routes and compare to literal noisy wires."""
 from fractions import Fraction as Q
+from pathlib import Path
+import re
 from math import prod
 from itertools import product
 
@@ -100,11 +102,18 @@ def test_ties_and_dimensions():
 
 def test_card_independent_one_step():
     """Read the proposed integers, then check by the noise-polynomial route."""
-    import re
-    from pathlib import Path
-
     lean = (Path(walk.__file__).parent / "Ages.lean").read_text()
     raw = list(map(int, re.findall(r"^  \| (?:\d+|_) => (\d{18})$", lean, re.M)))
+    editions = Path(walk.__file__).parents[2] / "monograph"
+    paper = (editions / "second_vote.tex").read_text()
+    printed = re.findall(r"^(\d+)&(\d{18})&(\d+)&(\d{18})\\\\$", paper, re.M)
+    pairs = [(int(k), int(n)) for i, a, j, b in printed for k, n in [(i, a), (j, b)]]
+    assert sorted(pairs) == list(enumerate(raw))
+    for name in ["monograph.tex", "thiele_machine_math_spec.tex"]:
+        assert (editions / name).read_text().count(r"\input{second_vote.tex}") == 1
+    assert r"\lambda=1-140128867/D" in paper
+    assert r"\frac{749393255921}{4096000000000000000}" in paper
+    assert risks(Q(9, 10), 15)[0] == Q(749393255921, 4096000000000000000)
     d = 10**18
     assert len(raw) == 16 and max(raw) <= d and min(raw[8:])*10**6 >= 999998*d
     decay = Q(140128867, d)

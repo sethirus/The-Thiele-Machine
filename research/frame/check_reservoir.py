@@ -1,0 +1,60 @@
+"""Rebuild the two-age channel on basis words and the scalar upper estimate."""
+import os
+from pathlib import Path
+import subprocess
+from tempfile import TemporaryDirectory
+
+HERE = Path(__file__).resolve().parent
+LEAN = HERE.parents[1] / "monograph/checks/lean"
+PROOFS = {
+    "Ages": ("permutation", "first_error", "seven_billion", "thirteen_million",
+             "all_rows", "blocks"),
+    "AgeRisk": ("pair", "cancel", "mean", "mask_total", "one", "two",
+                "mass", "inverse", "new_mean", "old_mean"),
+    "AgeRead": ("wrong", "normalized", "nonneg", "start_mean", "later_mean",
+                "path", "bound", "separate"),
+    "AgeRate": ("positive", "power", "faster", "suffix"),
+    "AgeWires": ("constant", "rule", "reversible", "rows", "trace", "observe", "distinguish"),
+    "AgeTable": ("sums", "first_gap", "law"),
+    "AgeGap": ("legal", "observable", "long_read", "check", "start", "tick",
+               "iterate_gap", "block_bound", "thirty_two_billion"),
+    "OneRow": ("probabilities", "range", "contraction", "event", "powers",
+               "blocks", "thirteen", "upper"),
+    "TwoBudgets": ("tilt", "mirror", "accumulate", "spill", "logarithmic", "upper"),
+    "ReservoirLimit": ("charge", "ceiling", "admissible", "sharper", "continuous", "finite"),
+}
+
+
+def report(module, name):
+    full = f"'{module}.{name}'"
+    axioms = "[propext, Classical.choice, Quot.sound]"
+    if ((module == "AgeTable" and name in {"sums", "first_gap"})
+            or (module == "OneRow" and name in {"probabilities", "powers"})):
+        axioms = "[propext]"
+    if module == "Ages":
+        if name == "permutation":
+            axioms = "[propext]"
+        elif name == "first_error":
+            axioms = "[propext, Quot.sound]"
+        else:
+            return full + " does not depend on any axioms"
+    return full + " depends on axioms: " + axioms
+
+
+def main():
+    with TemporaryDirectory(prefix="reservoir-") as tmp:
+        env = dict(os.environ, LEAN_PATH=tmp)
+        for module, names in PROOFS.items():
+            result = subprocess.run(
+                ["lake", "env", "lean", "--root", str(HERE),
+                 "-o", str(Path(tmp) / f"{module}.olean"), str(HERE / f"{module}.lean")],
+                cwd=LEAN, env=env, stdout=subprocess.PIPE, text=True,
+            )
+            if result.returncode or result.stdout.splitlines() != [report(module, n) for n in names]:
+                raise RuntimeError(f"Unexpected proof report for {module}:\n" + result.stdout)
+            print(f"{module} checked {', '.join(names)}.", flush=True)
+    print("Checked discrete votes and scalar deductions. Matrix premises and priority remain open.")
+
+
+if __name__ == "__main__":
+    main()
