@@ -139,6 +139,33 @@ def test_moment_derivative_and_weights_in_the_moving_basis():
             assert derivative == pytest.approx(v*j-2*(1-v)*np.mean(a**v*np.log(a)), abs=2e-8)
 
 
+def test_dial_derivative_with_tied_eigenvalues_and_a_change_of_basis():
+    # The two equal entries split along the path. Choosing another basis
+    # inside their plane changes the weights but must leave the sums alone.
+    u, _ = np.linalg.qr(sample(4, 174))
+    a = np.array([.5, .5, 1., 2.])
+    x = (u * a) @ u.conj().T
+    rotated = u.copy()
+    rotated[:, :2] = u[:, :2] @ np.linalg.qr(sample(2, 32))[0]
+    def weights(basis):
+        return sum(abs(basis.conj().T @ op @ basis)**2
+                   for group in sites(x) for op in group) / 32
+    w, z = weights(u), weights(rotated)
+    assert not np.allclose(w, z)
+    def diff(v):
+        return a[:, None]**v - a[None, :]**v
+    for v in (-1., 0., .5, 2.):
+        for parts in (diff(v/2)**2, diff(1)*diff(v-1)):
+            assert (w*parts).sum() == pytest.approx((z*parts).sum(), abs=1e-12)
+        def moment(t):
+            y = noise(x, math.exp(-t))
+            return np.mean(np.linalg.eigvalsh(y)**(1+(v-1)*math.exp(2*t)))
+        step = 1e-5
+        slope = (moment(step)-moment(-step))/(2*step)
+        expected = 2*(v-1)*np.mean(a**v*np.log(a)) - v*(w*diff(1)*diff(v-1)).sum()
+        assert slope == pytest.approx(expected, abs=2e-8)
+
+
 def trace_g(x):
     r = np.linalg.eigvalsh(x)**2
     return r @ np.log(r)
@@ -206,7 +233,14 @@ def test_noise_reports_fail_closed():
     assert "bound" in check_noise.REPORTS["JoinedGain"]
     chain = ["JoinedGain", "CornerAxes", "FreeCorner", "ContinuousGain", "ClosedGain",
              "TraceTotal", "BlockEntropy", "BlockEnergy", "BlockStep", "WireScalar",
-             "WireBase", "TwoCopies", "PauliBuilt", "AllWires"]
+             "WireBase", "TwoCopies", "PauliBuilt", "AllWires", "TraceWeights",
+             "WireWeights", "DialWeights", "TraceSecant", "TracePath", "PowerShift",
+             "DialPath", "SortedTrace", "WirePath"]
+    assert modules.index("ForwardDial") < modules.index("DialWeights")
+    assert "channel" in check_noise.REPORTS["DialWeights"]
+    assert "trace" in check_noise.REPORTS["TracePath"]
+    assert "moving" in check_noise.REPORTS["DialPath"]
+    assert "wires" in check_noise.REPORTS["WirePath"]
     assert modules.index("WireBend") < modules.index("WireScalar")
     assert "arbitrary" in check_noise.REPORTS["TwoCopies"]
     assert "entropy" in check_noise.REPORTS["AllWires"]

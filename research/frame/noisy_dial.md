@@ -92,7 +92,8 @@ on any mismatch. Each result has the following scope.
 * [Crossing](Crossing.lean) and [ForwardDial](ForwardDial.lean) prove the
   inequalities on every pair, the weighted sums and the differential
   comparisons on the whole interval. The derivative of the trace moment and
-  the entropy inequality are explicit inputs in spectral coordinates.
+  the entropy inequality are explicit inputs at that stage. [WirePath](WirePath.lean) supplies
+  them from the matrix equation below.
 * [TwoDials](TwoDials.lean) checks the endpoint at retention
   √((1−p)(1−r)) and the last Hölder step with an arbitrary nonnegative
   matrix of overlaps having row and column sums one. It reuses the
@@ -223,11 +224,60 @@ blocks. The old wires act on all four blocks.
   preserves the form needed for the two-copy argument. This lets the
   induction alternate the block step and the passage to arbitrary inputs.
 
+## Following a changing matrix
+
+[WirePath.wires](WirePath.lean) compares the log readings at times zero
+and $b$ in **both** directions. Start the dial at $u$ and let it read
+$1+(u-1)e^{2t}$ at time $t$. Below one, the log reading increases or
+stays put, even on crossing zero. Above one, it decreases or stays put.
+The path must be continuous at every point of the closed interval,
+positive definite locally there and satisfy $X'=-L(X)$ in the interior.
+Here $L$ is the actual sum of wire generators from [AllWires](AllWires.lean).
+
+Three things could go wrong in substituting a matrix for the numbers
+on the dial. Here is how the replay checks each one.
+
+1. **Using different weights for the two checks.** For a reflection $W$,
+   multiply out the trace pairing of $AW-WA$ with $BW-WB$. Moving the
+   last factor round to the front gives twice the pairing of $A$ with
+   $B-WBW$. With $A,B$ diagonal, entry $ij$ of the first difference
+   is $(a_i-a_j)W_{ij}$. Thus the weights are squared entry sizes,
+   divided by two from the pairing, four from the average and the
+   dimension from the trace. The identity term vanishes.
+   [TraceWeights](TraceWeights.lean) and [WireWeights](WireWeights.lean)
+   do this on every wire. [DialWeights](DialWeights.lean) fixes a single
+   set of weights **before** choosing the readings and power.
+2. **Differentiating a choice of axes.** [TraceSecant](TraceSecant.lean)
+   gives another proof of the trace derivative in the printed argument.
+   Fix the axes at the first snapshot $X$. In row $i$, subtracting $X$
+   on the left means subtracting the scalar $a=x_i$. Put
+   $d_a(z)=(f(z)-f(a))/(z-a)$, filling in $f'(a)$ at equality.
+   The same row of $f(Y)-f(X)$ is exactly the row of $(Y-X)d_a(Y)$,
+   by diagonalizing $Y$ in the scalar identity. Divide by the elapsed
+   time. As $Y$ tends to $X$, the second factor tends to $d_a(X)$ by
+   continuity of the matrix function on positive inputs. Its column
+   $i$ has only the diagonal entry $f'(a)$ available. Sum the diagonal
+   to obtain the trace of $X'f'(X)$, including at tied eigenvalues.
+   [TracePath](TracePath.lean) checks that limit. [PowerShift](PowerShift.lean)
+   subtracts the two powers on the *same* new snapshot. The difference
+   vanishes at the old time, so the remaining factor only needs continuity.
+   [DialPath](DialPath.lean) adds the two derivatives.
+3. **A jump when entries trade places.** [SortedTrace](SortedTrace.lean)
+   puts a ruler on each eigenvalue. To keep the chosen entry above a
+   threshold $b$ below its initial value $a$, read zero up to $b$, rise
+   linearly to $a-b$ at $a$, then stop. If the entry falls to $b$, all
+   entries ranked below it read zero. Every higher entry was already
+   at the maximum. Thus the sum drops by at least $a-b$, impossible
+   near the starting time because the sum is the trace of a continuous
+   matrix function. Negating the entries gives the other direction.
+
 ## What still has to be checked
 
-Row 91o stays open. Prove the trace weights for the Pauli generator,
-the moment derivative and the
-endpoint substitutions for the particular channel, including the
+Row 91o stays open. Build the particular matrix path by multiplying the
+independent wire factors. Check continuity, strict positivity and the
+equation of motion. One can keep the path constant before time zero,
+since the derivative is only used in the interior. Verify the initial
+and final readings at the specified retention, including the
 passage to singular inputs and extra noise after the equality case. Match the
 primary sources and their hypotheses as a separate evidence check.
 

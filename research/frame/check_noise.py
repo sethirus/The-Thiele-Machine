@@ -1,4 +1,4 @@
-"""Replay the checked components of 91o. The full matrix result remains open."""
+"""Replay the checked components of 91o. The full channel result remains open."""
 from pathlib import Path
 import os
 import subprocess
@@ -51,6 +51,15 @@ REPORTS = {
     "TwoCopies": ("weighted", "compare", "copied", "arbitrary"),
     "PauliBuilt": ("phase", "single", "inherited", "appended", "extend", "adjoint"),
     "AllWires": ("start", "next", "dimension", "entropy"),
+    "TraceWeights": ("square", "entries", "change"),
+    "WireWeights": ("skew", "start", "extra", "carry", "full", "weights", "normalized"),
+    "DialWeights": ("half", "read", "common", "channel"),
+    "TraceSecant": ("step", "row", "limit", "secant"),
+    "TracePath": ("entry", "trace"),
+    "PowerShift": ("product", "shift", "moving"),
+    "DialPath": ("atPower", "rate", "fixed", "moving"),
+    "SortedTrace": ("lower", "follow", "order", "continuous"),
+    "WirePath": ("snapshot", "point", "fromData", "run", "speed", "wires"),
 }
 
 

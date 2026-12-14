@@ -26,15 +26,19 @@ lemma phase (W X : Mat) :
   rw [conjTranspose_smul, Matrix.smul_mul, Matrix.smul_mul, Matrix.mul_smul, smul_smul]
   simp
 
-theorem single : Built bit := by
+lemma single_eq : bit = three (tile 0 0 1 1) (tile 0 0 (-1) 1) (tile 1 (-1) 0 0) := by
   let P := tile 0 0 1 1
   let Q := tile 0 0 (-1) 1
   let R := tile 1 (-1) 0 0
-  suffices e : bit = three P Q R by rw [e]; exact price P Q R
+  change bit = three P Q R
   funext X
   ext i j
   cases i <;> cases j <;>
     simp [bit, three, Matrix.mul_apply, P, Q, R, tile, Complex.real_smul] <;> ring
+
+theorem single : Built bit := by
+  rw [single_eq]
+  exact price _ _ _
 
 omit [DecidableEq n] in
 lemma inherited {L : Mat → Mat} (h : Built L) : Built (old L) := by
@@ -65,17 +69,22 @@ def fresh (X : Big) :=
   let M := (2⁻¹ : ℝ) • (X.toBlocks₁₁ + X.toBlocks₂₂)
   X - both M M
 
-theorem appended : Built (fresh : Big → Big) := by
+lemma appended_eq : (fresh : Big → Big) =
+    three (fromBlocks 0 1 1 0) (fromBlocks 0 (-1) 1 0) (both 1 (-1)) := by
   let P : Big := fromBlocks 0 1 1 0
   let Q : Big := fromBlocks 0 (-1) 1 0
   let R : Big := both 1 (-1)
-  suffices e : fresh = three P Q R by rw [e]; exact price P Q R
+  change fresh = three P Q R
   funext X
   rw [← fromBlocks_toBlocks X]
   simp [fresh, three, P, Q, R, both, sub_eq_add_neg, fromBlocks_add, fromBlocks_neg,
     fromBlocks_smul, fromBlocks_conjTranspose, fromBlocks_multiply]
   repeat' constructor
   all_goals module
+
+theorem appended : Built (fresh : Big → Big) := by
+  rw [appended_eq]
+  exact price _ _ _
 
 theorem extend {L : Mat → Mat} (h : Built L) : Built (lift L) :=
   Built.add (inherited h) appended
