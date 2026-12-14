@@ -129,7 +129,7 @@ def inventory_digest(items: dict[str, Obligation]) -> str:
 
 
 # Review inventory additions explicitly. Never rebaseline to remove an obligation.
-INVENTORY_DIGEST = "537913f66a3fb6f9671eba72c3844589a83832d269a0e26f7e285655a2af14b4"
+INVENTORY_DIGEST = "8693a451ff56c463ae4f7d16ccdf406c58d839881e8cee9804af7bd83ebc1fc1"
 
 
 @dataclass(frozen=True)

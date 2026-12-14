@@ -1,0 +1,257 @@
+# What if we let the old votes vote again?
+
+Someone sends us a bit. Then we hear nothing worth reporting for thirty-two
+billion ticks. By then every one of the original copies has been in the bin
+for a very long time. Could we still tell which bit they sent?
+
+Here is one change to a published machine. When the votes have been counted,
+keep the ballot papers for one more count. They will be in worse shape by
+then. We can allow for that. The interesting part is that we don't need
+another delivery of blank paper to do it.
+
+This is a working proof for TWO-AGES. Both editions, formal verification
+and independent comparison remain open.
+
+## Which question?
+
+Use equations (1)–(4), Figure 4 and Supplement V of the
+[October 19, 2026 manuscript by Baumann, Stein and Linnhoff-Popien](https://github.com/eybmits/fresh-qubits-memory/blob/73149301941d5360559a3500ff463dbea66ef561/paper/memory_limits_prl_2026-10-19-concise.pdf).
+The [source record](../papers/source-check.md) identifies the copy.
+The conclusion asks whether a quantum code can beat the classical rate
+α(q) = −ln(1−q²)/2. Supplement III.G and V.C distinguish that construction's
+exact exponent from the open gap to the upper bound.
+
+At each tick discard and replace the same k input qubits, apply one fixed
+unitary and independently depolarize **every** qubit with retention q
+strictly between zero and one. There are no intermediate measurements,
+external feedback or noiseless storage. In the computational basis, a bit
+flips with probability (1−q)/2. After two such steps its retention is q².
+All the states we use are diagonal, so classical probabilities give the
+complete calculation. For fixed finite size the echo state is unique.
+Indeed the channel has a common completely mixed component of weight
+(1−q)ⁿ each tick. Each common input contracts trace distance by at least
+that fraction. Starting farther and farther back therefore gives a Cauchy
+sequence independent of the initial state. Starting diagonal gives a
+diagonal limit.
+
+W is the least suffix length for which **all** pairs of histories agreeing
+on that suffix have final trace distance at most ε. Write W(q,k,ε) for
+the supremum over allowed reservoirs. For any fixed 0 < ε < 1 we get
+
+    liminf as k → ∞ of ln W(q,k,ε) / k ≥ α(q) + α(q²) > α(q).
+
+In fact any fixed number d of ages gives the sum of α(q^j) from j=1
+to d. This improves the achievable exponent in that manuscript. It does
+not determine the optimal exponent. The circuit is a permutation that
+works on ordinary classical bits too. Claiming a separation from classical
+machines would get the comparison backwards.
+
+## A fixed reversible step
+
+Take odd r. Use k=r+2 fresh wires and n=k+2r total. Two fresh wires
+select an instruction. The remaining fresh string z is prepared as r
+zeros. Call the memory rows x (young) and y (old). If c is the instruction,
+use the following permutation on all basis words, even when z is dirty.
+
+    (c,z,x,y) ↦ (c,y,z XOR r copies of f(c,x,y),x).
+
+The outputs reveal c, x and y, so we can calculate f and undo the XOR.
+This gives a unitary without a work tape. It specifies a full unitary
+as allowed in equation (2). Its gate count and circuit depth are separate
+costs. The discarded row goes through noise with everything else before
+the next replacement.
+
+* 10 and 11 store 0 and 1.
+* 01 takes a majority of x alone.
+* 00 chooses the more likely original bit from x and y. Break ties
+  in favor of zero.
+
+For that last test compare two products. If a proposed bit agrees with
+a digit of age j, give that digit factor (1+q^j)/2, otherwise (1−q^j)/2.
+Multiply over the two rows. We specify a finite truth table once for the
+chosen q and r. No fresh register stores a running likelihood.
+
+Choose identical remote pasts. Store opposite bits once. Follow each by
+the same L inputs, first 01, then L−1 copies of 00. Thus the fourth
+instruction is an explicit common warm-up signal. It carries no clue to
+the bit. We could keep just the original three symbols by storing each
+bit twice, followed by L identical joint votes. That variant changes two
+past inputs. Finally test the noisy rows by the same joint vote without
+writing anything. This last test is a diagonal observable. It needs no
+extra refresh.
+
+## The mistake that would spoil the proof
+
+Once a vote goes wrong it can put an entire wrong row into the next
+election. Nor are successive votes independent, even when they agree.
+Multiplying the chances of winning them would be unjustified.
+
+For each possible sequence of physical flips, draw a second run on paper
+with precisely those flips. **Always** write the original bit in this
+second run. Still record how each vote would have gone. Through the
+first wrong vote the two runs have identical inputs to the voter.
+Consequently a wrong final answer implies that at least one of the
+recorded votes in the second run was wrong. This argument uses its
+unconditional probabilities. Conditioning on a run of earlier successes
+could bias the rows.
+
+At a specified vote in the paper run the two rows have disjoint noise
+histories. Each was written from fresh zeros and follows its own path
+through the swaps. The young row has had one noise step and the old row
+two. Let P and Q be the two distributions for the two original bits.
+On any word where we get the answer wrong under P, P ≤ Q. Thus the
+probability of error is at most the sum of √(PQ) over all words. The
+same argument works under Q, even with ties. Independence **within this
+one vote** factors that sum. A single digit of age j contributes
+
+    2 √[((1+q^j)/2)((1−q^j)/2)] = √(1−q^(2j)).
+
+So the first vote costs at most exp(−r α(q)) in error probability.
+Each of the remaining L−1 votes and the last read costs at most
+exp(−r [α(q)+α(q²)]). Add them. If this total is e, the event “read
+one” has probabilities at most e and at least 1−e. Trace distance is
+at least 1−2e.
+
+Take L equal to the floor of (1−ε) exp(r [α(q)+α(q²)])/4. Eventually
+the first error term is strictly below (1−ε)/4. Hence W > L. Rounding
+r down to odd leaves at most one unused fresh wire. Divide the logarithm
+by k and take the lower limit.
+
+For fixed d keep d rows, shift them in the same way and discard the oldest.
+Store the bit d times before the common suffix. No warm-up selector is
+needed. At a given vote the d noise paths in the paper run are disjoint
+and the same product now has d factors, each raised to r. There are L+1
+tests including the final one. The preceding choice of L with the longer
+sum works for all sufficiently large r. This uses n=k+dr. Taking the
+supremum over fixed d gives the infinite sum as a lower bound since n is
+free in the maximum. The sum converges by −ln(1−x) ≤ x/(1−x) and geometric
+summation. No single reservoir needs infinitely many rows.
+
+## Check the yardstick too
+
+In the paper's one-row construction, after the first common input
+the memory is a mixture of noisy repetitions of a bit. Each further
+common keep step updates its mixing weight by a binary symmetric channel
+of error p, the ordinary majority tail. A common store sets the weight
+difference to zero. Hence after L−1 common steps the weight difference
+is at most (1−2p)^(L−2) for L ≥ 2. On the last step the former memory
+is all that can survive the replacement. The two final **whole** states
+are mixtures of the same two outputs, with that weight difference.
+This proves the same upper bound even for someone who can see the
+outgoing row. Bounding just the one-wire signal in equation (6)
+would give the wrong direction for this purpose.
+
+For odd r the leading wrong count (r+1)/2 alone has probability at least
+
+    √[(1−q)/(1+q)] exp(−r α(q)) / (r+1)
+
+because the largest binomial coefficient is at least 2^r/(r+1).
+Together with the first-vote bound and (1−2p)^m ≤ exp(−2pm) this
+bounds the one-row exponent above by α(q). The paper gives the lower
+bound for ε < q. Alternatively test the majority of the final row
+and add the L+1 risks to get the lower bound for every fixed ε < 1.
+
+## Seventeen fresh wires, retention 9/10, threshold 1/100
+
+The reference has 32 wires. The new machine uses 47. Both refresh 17
+per step. Padding the old machine with 15 untouched spectators in their
+mixed echo state changes no distance. This compares two explicit machines,
+leaving open what other uses of the extra wires could do.
+
+1. [Count the wrong votes](two_ages.py). For r=15 the first probability is
+   below 183/10⁹ and the second below 701/10¹³. Multiply each pair of
+   binomial probabilities for counts i,j and compare to counts 15−i,15−j.
+   Charge ties on both sides. The sum bound gives distance above 0.019 at
+   seven billion common steps. For the reference at thirteen million
+   steps put m=12,999,998. Bound (1−2p)^m above by the reciprocal of the
+   first ten terms of the binomial expansion of (1+2p)^m. This is below
+   0.009.
+2. [Follow even the wrong votes](reservoir_walk.py). Just before noise
+   keep the number h of ones in the row moving into second place and the
+   new bit b. There are 32 cases. The two rows after noise are independent
+   conditional on these data **in their counts**. In a row with h ones
+   the weight for i ones is the coefficient of t^i in
+   (19+t)^(15−h)(1+19t)^h divided by 20^15. For the young row use 15b
+   in place of h. With new counts i,j the destination is (i,vote(i,j)).
+   Start after the first young-only vote with (i,majority(i)), where i
+   comes from the noisy store. Take L powers of the transition matrix,
+   counting the last vote as a read. Round every nonnegative entry down
+   to a multiple of 2^−96, both initially and after each matrix product.
+   Multiplication preserves entrywise lower bounds. Never normalize.
+   For L=32,000,000,000 the two correct-answer probabilities each have
+   lower numerator 40061196249359314815026991056 over 2^96. Add the two
+   and subtract one. The resulting distance exceeds 0.011. Thus this
+   example gives more than 2,460 times the reference depth at this k.
+   This says nothing about physical time per tick.
+
+Run both scripts with Python 3 and run
+`python3 -m pytest tests/test_reservoir_ages.py`. The [tests](../../tests/test_reservoir_ages.py)
+also follow individual noisy wires for small cases without compressing
+them to counts. The two calculations are different checks in this
+repository. Neither constitutes independent external review.
+
+## A short certificate for the long walk
+
+A second way of proving the 32-billion figure uses just one step of
+the matrix. Pick a number s(h,b) between −1 and 1 for each of the 32
+cases. Use the sixteen integers in [Ages.card](Ages.lean) divided by
+D = 10¹⁸ for s(h,1), in order from h = 0 through 15. Use −s(15−h,1)
+for s(h,0). To find the numbers we started with the sign of b, took
+six steps of expected scores and rounded. Their origin can be forgotten
+once the following checks pass.
+
+Let λ = 1 − 140128867/D. The expected score after one step differs
+from λ times the present score by at most 4/D **for every starting
+case**. Here is how to check a row by integer arithmetic.
+
+* If the old wire string had h ones and now has j, count all possible
+  numbers t of surviving ones. Their weights are
+  C(h,t) C(15−h,j−t) 19^(t+15−h−j+t). Sum over valid t.
+* Multiply by C(15,i) times 19 to the power i if b=1 or 15−i if b=0.
+  This counts the young row. Multiply by the score at (i,vote(i,j))
+  and sum over i and j. Divide by 20³⁰ to obtain the expectation.
+* To avoid negative numbers, the checker uses D(1+s) for each score.
+  Then the desired centre for the next number is λ D(1+s) + (1−λ)D
+  with tolerance four. The added constant is essential.
+
+Immediately after the first vote, a correct write of one has h ≥ 8
+and score at least 0.999998. A correct write of zero has score at
+most −0.999998. A mistake has probability below 183/10⁹, and it
+can shift a score by at most two. Half the difference of the mean
+scores therefore starts above 0.999997. Call this half difference g.
+By averaging the checked inequalities under each distribution,
+
+    g(next) ≥ λ g(now) − 4/D.
+
+Induct to get g after L steps at least λ^L g(start) − 4L/D.
+For L = 32 billion, split the power into a thousand blocks of
+32 million. Bernoulli's inequality bounds each block below by
+1 − 32000000(1−λ). The thousandth power of this last fraction
+exceeds 111/10000. Consequently g still exceeds 0.011.
+
+Can we see this score from outside? Yes. At the last test count i,j
+on the two noisy rows and report s(i,vote(i,j)). This is exactly the
+last transition used above. No access to the preceding vote, noise
+or discarded wires is needed. Any observable bounded by one gives
+a lower bound on trace distance equal to half its mean gap. This
+certificate and the matrix calculation use different final tests.
+
+With Lean 4.28 run `lean research/frame/Ages.lean`. The two inverse
+identities assume a self-inverse controlled toggle, here XOR. The
+first-error implication is pathwise. The four finite arithmetic checks
+use kernel reduction. They check the sums, score table and power
+estimate. The probability argument connecting these computations
+to the reservoir and the general rate proof above still require
+formalization.
+
+## What remains for the synthesis
+
+The [shared ceiling](synthesis.md#the-bell-and-the-box) charges a fresh
+experiment against a reserve and tracks remaining recoverability. Here the
+same ballot can be used twice, and its later noise is correlated with its
+earlier use. The forced-write comparison gives a lower bound on what such
+reuse buys. The proof above does **not** apply the shared ceiling to that
+reuse. Doing that requires a bound on losing the remaining distinction
+that charges only the fresh supply, with no repeated charge for the
+same old paper. The comparison of models, the best attainable exponent,
+and a proof using the synthesis remain separate obligations.
