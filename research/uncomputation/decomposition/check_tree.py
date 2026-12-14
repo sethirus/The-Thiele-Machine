@@ -49,6 +49,9 @@ def main():
             (HERE / "stem/ForwardCut.v", 0), (HERE / "stem/PriceCut.v", 0),
             (HERE / "stem/TripCut.v", 1), (HERE / "stem/ReturnEnd.v", 1),
             (HERE / "stem/TwoHome.v", 1), (HERE / "stem/ReturnGap.v", 2),
+            (HERE / "higher/TallCut.v", 1), (HERE / "higher/TallGuard.v", 0),
+            (HERE / "higher/TallLimit.v", 1), (HERE / "higher/TallTrip.v", 1),
+            (HERE / "higher/High.v", 1),
         ]
         for source, count in files:
             if source.parent != root:
@@ -60,7 +63,7 @@ def main():
                 raise RuntimeError(f"{source.name} unexpected assumptions report\n{proof.stdout}")
         print("Rechecking all modules", flush=True)
         run(["coqchk", "-bytecode-compiler", "yes", "-silent", *(f.stem for f, _ in files)], cwd=root, check=True)
-        print("Both price jumps, minimum room, matching plays, return gap through 66 and strip obstruction checked.")
+        print("Root prices through 133 and returns through 68 checked. Heights 69–133 reduced to eight, still open.")
 
 
 if __name__ == "__main__":

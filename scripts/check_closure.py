@@ -813,7 +813,7 @@ TREE_EVIDENCE = {
     **PACE_EVIDENCE,
     "research/uncomputation/decomposition/TreeHome.v": "6146845f70e410f83f816fd5ce62c869f674c790ed5309b7e029748dd48cf3b9",
     "research/uncomputation/decomposition/TreePrices.v": "3d879dceba738447b60dcc2b26d12951ad567d0d08b6aaea4fb10d172d3c4fc7",
-    "research/uncomputation/decomposition/check_tree.py": "71b2a40706d972a1b31e38b8047ed7a1b24cabf855054a44dedbf8ca0c12c29e",
+    "research/uncomputation/decomposition/check_tree.py": "46239bdc924fb924b74f466beacd581429ab47e88548afece18629d08f5a3b0f",
     "research/uncomputation/decomposition/tree_return.py": "1cce1495ff042b1faefb9f461286ff27942e97193cbd6f497582eeaa3906cb02",
     "research/uncomputation/decomposition/tree_stack_return.py": "96b9c226c9d88f68e2c7b23643ce168fe3d51db84fdb3ca66daf0cd543b50927",
     "research/uncomputation/decomposition/strip_return.cpp": "337a26ecdf6d6886075a9f87ebbfc7edc95c8c22f3612ae64886d55af7ec5325",
@@ -861,6 +861,11 @@ TREE_EVIDENCE = {
     "research/uncomputation/decomposition/stem/Stranded.v": "01f5f4eb46d7a27b5eb20029c877ed53323613b49daee7926c0686e5594baaaa",
     "research/uncomputation/decomposition/stem/TripCut.v": "ad17f6c4716e6ec22694ac93a2bf1ec13dc5e8faa9914992d183655db3e3852d",
     "research/uncomputation/decomposition/stem/TwoHome.v": "4ce59518e177fb944b2109d978d036c3c4b1d90af89d18307b58b03765420df4",
+    "research/uncomputation/decomposition/higher/High.v": "9419c5f17dc9c963d9ccab0636fadde6801ef5fd8019a315f996be46e81af52f",
+    "research/uncomputation/decomposition/higher/TallCut.v": "34464d0eed3b314a93db90fd6e94a3dacd52dcd5f554623ff08fcf35624f1bff",
+    "research/uncomputation/decomposition/higher/TallGuard.v": "5ca78c90b2557385d6a623d6ad9eb793990ceeba2d1168169b0930acd4cc838c",
+    "research/uncomputation/decomposition/higher/TallLimit.v": "2d1ee2eb2525eb7a1c1092cadd61c9161139e91759e3bd0bbfd20a4ef2b6eb6a",
+    "research/uncomputation/decomposition/higher/TallTrip.v": "5e68d1e738e7882efbf28c60236c7e973170db92590dc25601e015ab424c3698",
 }
 
 
