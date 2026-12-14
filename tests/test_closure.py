@@ -14,6 +14,7 @@ from research.uncomputation.decomposition.settle import chain_table
 def test_inventory_covers_every_printed_row():
     items = gate.inventory(gate.ROOT)
     gate.validate(gate.ROOT, items, gate.REVIEWS)
+    assert items["L-91d"].track == "Proof"
     ledger = {
         "L-" + line.split(r".\enspace ")[0].strip()
         for line in (gate.ROOT / gate.BOOK).read_text().splitlines()
@@ -21,10 +22,10 @@ def test_inventory_covers_every_printed_row():
     }
     assert {key for key in items if key.startswith("L-")} == ledger
     assert {gate.LEVER_STATEMENT, "X:sealed_dephasing:theorem", "X:room_time_erasure:spec:prices"} <= items.keys()
-    assert {"L-T35", "L-91b", "L-117k", "RETURN-44", "RETURN-69", "TREE-WEAVE", "TREE-CARDS", "TREE-PHOTO", "TREE-NINE", "TREE-ROUTES", "TREE-TEN", "TREE-SPARE", "TREE-SEVEN", "TREE-MERGE", "TREE-RANKS", "TREE-BRANCHES", "TREE-FILL", "TREE-ELEVEN", "TREE-PRUNE", "TREE-PLAN", "PHASE-ORBITS", "PHASE-GENERAL", "SYNTHESIS", "BREAKTHROUGH", "ADVANCE"} <= items.keys()
+    assert {"L-T35", "L-91b", "L-117k", "RETURN-44", "RETURN-69", "TREE-WEAVE", "TREE-CARDS", "TREE-PHOTO", "TREE-NINE", "TREE-ROUTES", "TREE-TEN", "TREE-SPARE", "TREE-SEVEN", "TREE-MERGE", "TREE-RANKS", "TREE-BRANCHES", "TREE-FILL", "TREE-ELEVEN", "TREE-PRUNE", "TREE-PLAN", "MIRROR", "L-91d", "PHASE-ORBITS", "PHASE-GENERAL", "SYNTHESIS", "BREAKTHROUGH", "ADVANCE"} <= items.keys()
 
 
-@pytest.mark.parametrize("key", ["L-T35", "TREE-CLEAN", "TREE-WEAVE", "TREE-CARDS", "TREE-PHOTO", "TREE-NINE", "TREE-ROUTES", "TREE-TEN", "TREE-SPARE", "TREE-SEVEN", "TREE-MERGE", "TREE-RANKS", "TREE-BRANCHES", "TREE-FILL", "TREE-ELEVEN", "TREE-PRUNE", "TREE-PLAN", "PHASE-ORBITS", "PHASE-GENERAL", "SYNTHESIS", "BREAKTHROUGH", "ADVANCE", "X:sealed_dephasing:theorem"])
+@pytest.mark.parametrize("key", ["L-T35", "TREE-CLEAN", "TREE-WEAVE", "TREE-CARDS", "TREE-PHOTO", "TREE-NINE", "TREE-ROUTES", "TREE-TEN", "TREE-SPARE", "TREE-SEVEN", "TREE-MERGE", "TREE-RANKS", "TREE-BRANCHES", "TREE-FILL", "TREE-ELEVEN", "TREE-PRUNE", "TREE-PLAN", "MIRROR", "L-91d", "PHASE-ORBITS", "PHASE-GENERAL", "SYNTHESIS", "BREAKTHROUGH", "ADVANCE", "X:sealed_dephasing:theorem"])
 def test_deleting_a_requirement_invalidates_inventory(key):
     items = gate.inventory(gate.ROOT)
     del items[key]
@@ -121,7 +122,7 @@ def test_repinning_cannot_erase_previous_obligations():
             cells = row.split("|")
             key = "L-" + cells[1].strip()
             prior.add(key)
-            if re.search(r"\b(shown|proved here)\b", cells[4], re.I):
+            if re.search(r"\b(shown|proved here|draft proof)\b", cells[4], re.I):
                 assert current[key].track == "Proof", f"Math demoted since {rev}: {key}"
         # Most statement files stay unchanged across editions. Read each blob once.
         sources = git("ls-tree", "-r", rev, "monograph", "research/papers")

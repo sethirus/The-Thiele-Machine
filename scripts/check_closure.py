@@ -102,7 +102,7 @@ def inventory(root: Path) -> dict[str, Obligation]:
         key = "L-" + cells[0]
         if key in items or not cells[2] or not cells[3]:
             raise ValueError(f"Duplicate or empty ledger entry: {key}")
-        track = "Proof" if re.search(r"\b(shown|proved here)\b", cells[3], re.I) else "Evidence"
+        track = "Proof" if re.search(r"\b(shown|proved here|draft proof)\b", cells[3], re.I) else "Evidence"
         items[key] = Obligation(track, MAP, line)
     for folder in ("monograph", "research/papers"):
         for source in sorted((root / folder).glob("*.tex")):
@@ -129,7 +129,7 @@ def inventory_digest(items: dict[str, Obligation]) -> str:
 
 
 # Review inventory additions explicitly. Never rebaseline to remove an obligation.
-INVENTORY_DIGEST = "8e319a067d33cc8bf09b70b3cb485735bec3685abd260677e30d730a13e18f81"
+INVENTORY_DIGEST = "bf1e2e3d92987c8ee8d8d116445e3ad7053113ed6659773a68e5ba3a64ff7762"
 
 
 @dataclass(frozen=True)
@@ -754,9 +754,9 @@ def replay_tree_seven(root: Path) -> str:
 
 
 WRITTEN = {
-    BOOK: "d0275052eab190397d504682fd647e7421c18043d42b7396d6cc9a4a6f2f1afe",
-    SPEC: "7cd9f600cc92e02a4ce99ddd217fa5ce8cfd476e4e4713391c463aa10b132cbe",
-    MAP: "14c32aec3591aca57a0b86f1bc90f7e770b854dce4c7f62e68eae5d44113c6f9",
+    BOOK: "17f86f958be9a32cfa7bc65146b499f38623f38fa2e53cf792c702a993bb9df8",
+    SPEC: "43e9cd7c942c8bcdc15f8b266282b16eebb6cdb518d973db8be4338bcc377c2f",
+    MAP: "861561d9d4be972908d8c70cd9900148089c9fa72058c8be3030d2e05e83c71b",
 }
 
 TREE_BRANCHES = {
@@ -810,7 +810,7 @@ ROOM_EVIDENCE = {
     "tests/test_book_ledger.py": "491d1d6dc8f10901976ea32e8388111cd4caf35bc604fe46048d2e194b8bf79c",
     "tests/conftest.py": "f6ee292b3b13e5e3edc328a163430e0fc7d6e06bde711b256fb247ae80a55522",
     "monograph/figs/ch21-room.tex": "bec0c2cd006a5d8963e2c84196d9b6f2bfbd976d17a34bf04f00a2680df77fd4",
-    "research/papers/sealed_dephasing.tex": "579ae73a2738501f4f6242d8ad944d880091fe435aad3e3f3e6681e77d815bb8",
+    "research/papers/sealed_dephasing.tex": "714c13094384bc74e24eb30efb991e22fd4ca33c540ae8b07dc359e3bc0271bc",
     "monograph/checks/lean/lakefile.toml": "a4bf8da17d2a68aded91c526f864899f95afe8174a6fb213aa6548ec60142d41",
     "monograph/checks/lean/lake-manifest.json": "aaa8b340faf0af37e64120294bf217d7b83751b213ecf5fd92af4821ede788c6",
     "monograph/checks/lean/lean-toolchain": "26df5f74b79af0cd9e298b6583993699a54938d047ba1919428da80d3ae80c6e",

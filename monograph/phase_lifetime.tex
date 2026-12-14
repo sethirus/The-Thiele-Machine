@@ -1,0 +1,378 @@
+\subsection{What if we spend almost nothing on the next tick?}
+\label{phase:two}
+\paragraph{A proof to check.}
+I had a perfectly good reason to count the room left for disorder.
+I had a perfectly good reason to count what was left of the pair.
+Then I did something expensive. I looked at the second number just
+long enough to see whether it was big enough, and threw it away.
+
+Imagine trying to keep a photograph for a hundred years. Each year
+you have to make a copy. Someone offers you a hundred sheets of paper
+and a machine guaranteed to lose no more than a tenth of the detail
+on any one copy. I'd like to see the hundredth photograph.
+
+There are two questions here. How many more sheets can I use?
+How many more little losses can the photograph stand? For the pair,
+we can put both questions to the very same tick. We'll prove a lower
+bound on the loss when that tick uses little room. We won't have to
+open the box and test the pair a hundred times.
+
+Here is the proposed result, pending independent and formal checks.
+Fix the flip chance $0<p<1/2$ and the required final Bell test
+probability $1/2+\delta$, with $0<\delta<1/2$. Each of the $n$
+memory qubits gets its own independent flip coin at every tick.
+The reference qubit stays in the safe. Start with a Bell pair and
+allow any encoding of the exposed half into the memory. Between ticks
+allow any channel on the memory that preserves the uniform state.
+The final decoder can be any channel on the memory. No extra memory
+may follow the box around. Then for all sufficiently large $n$ the
+greatest possible number of ticks lies between
+\[
+          c\,n/\ln n \quad\text{and}\quad C\,n/\ln n
+\]
+for positive constants depending only on $p,\delta$. Even reversible
+controls suffice for the lower end. We'll use natural logarithms
+throughout this argument, including for entropy. Changing the unit
+multiplies both sides of the staircase inequality by the same factor.
+
+\paragraph{Compare two ways of losing a sign.}
+Take a table $A$ of probabilities and ties. Write $E$ for the full
+wash on the memory and $N$ for one noisy tick. Put
+$C(A)=S(EA)-S(A)=D(A\Vert EA)$, where
+$D(A\Vert B)=\operatorname{Tr} A(\ln A-\ln B)$.
+For a wash, the log of the washed table is unchanged by washing.
+That's why taking the trace against it gives the same answer before
+and after washing. The comparison in the other direction we need is
+\[
+               D(EA\Vert NA)\le K C(A).                 \tag{*}
+\]
+$K$ can be large. The important thing is that it doesn't count the
+qubits. The order of the two entries matters. The first tells us
+how often something happens under a complete wash. The second will
+tell us how rare the noisy tick could make it.
+
+\paragraph{One mirror, two different tables.}
+Take any self-adjoint unitary $U$, so $U^2=I$. For just this paragraph
+and the next two, write $P B=(B+UBU)/2$ and
+$B_z=P B+z(B-P B)$, and likewise for $A$. Fix $d=1-2p$ and set
+\[
+ s=(1+d)/2,\qquad g=1-d^2/s^2,\qquad
+ b=s-\ln(1-s),\qquad K=(4s^2+b)/g .
+\]
+We have $0<d<s<1$ and $0<g<1$. The trick is to pay for washing
+$A$ on one side of the comparison while we only partly wash $B$
+on the other. We'll show
+\[
+ D(P A\Vert B_d)\le D(A\Vert B)+K D(A\Vert P A).       \tag{1}
+\]
+This lets us do the next bit even though the two tables no longer
+agree.
+
+First take strictly positive tables of trace one. Put $M=P B$,
+$V=B-M$, $R=P A$, and $c=D(A\Vert R)$. To see how far the logarithm
+bends, write
+\[
+ \ln B_z=\ln M+zL-H_z,\qquad
+ L=\int_0^\infty (M+rI)^{-1}V(M+rI)^{-1}\,dr .
+\]
+For $0\le z<1$, $H_z$ is positive semidefinite. Indeed, set
+$J=(M+rI)^{-1/2}$ and $Y=JVJ$. Since $-M\le V\le M$, the
+eigenvalues of $Y$ lie between $-1$ and $1$. Using the integral
+for the logarithm above and subtracting the constant and linear terms
+gives
+\[
+ H_z=\int_0^\infty J\,z^2Y^2(I+zY)^{-1}J\,dr .
+\]
+This is just $1/(1+w)=1-w+w^2/(1+w)$ on each eigenvalue.
+The integrands are bounded near zero and decay at least as fast as
+$1/r^2$ at infinity. Also $-I\le L\le I$, by substituting $\pm M$
+in its integral. Since $B_s\ge(1-s)M$, taking logs gives
+$0\le H_s\le bI$. The order for logs follows from the same
+integral since taking an inverse reverses positive definite order
+(conjugate by the smaller table's inverse square root).
+
+Call $f(z)=\operatorname{Tr} R H_z$. The mirror fixes $R,M$ and
+negates $V,L,Y$. Average the integrand for $f$ over the two signs.
+The middle factor becomes $z^2Y^2(I-z^2Y^2)^{-1}$. Hence
+\[
+ f(z)\le (z/s)^2 f(s)\quad(0\le z\le s),\qquad
+ D(R\Vert B_d)=D(R\Vert M)+f(d).                         \tag{2}
+\]
+
+\paragraph{What about that linear term?}
+Put $h=\operatorname{Tr} A L$. Wash both sides of $D(A\Vert B_u)$
+completely on this one bit. By the channel inequality proved above,
+the result $D(R\Vert M)$ cannot be larger. Subtract it and expand.
+For $u=g/4<s$ this gives
+\[
+ uh\le c+\operatorname{Tr} A H_u\le c+2f(u),\qquad
+ s^2h\le (4s^2/g)c+(g/2) f(s).                           \tag{3}
+\]
+Here $A\le 2R$, and the last step uses (2).
+
+Now use $H_s/b$ as a yes-or-no test. Its eigenvalues are between
+zero and one, so we can read its eigenbasis and use each eigenvalue
+as the chance of yes. Call the yes chances on $A_s,R$ respectively
+$x,y$. Their binary relative entropy is at most
+$D(A_s\Vert R)\le c$ by applying the partial wash and then the test.
+It's at least $-gx-\ln(1-y+ye^{-g})$. To see this, multiply the
+second distribution's yes weight by $e^{-g}$ and divide both weights by their
+new sum. Relative entropy to these new weights is nonnegative.
+Expand it to get the bound. Since $-\ln(1-v)\ge v$ and
+$1-e^{-g}\ge g-g^2/2$, we have
+\[
+ \operatorname{Tr} A_s H_s=bx\ge (1-g/2)f(s)-(b/g)c.     \tag{4}
+\]
+
+\paragraph{The two receipts.}
+Partly wash both original tables to setting $s$. Again the comparison
+can only decrease. As $\operatorname{Tr} A_s L=sh$, we obtain
+\[
+\begin{aligned}
+ D(A\Vert B)-D(R\Vert M)
+ &\ge D(A_s\Vert R)-s^2h+\operatorname{Tr} A_s H_s\\
+ &\ge (1-g)f(s)-Kc\ \ge f(d)-Kc .
+\end{aligned}
+\]
+Those are (3), (4) and (2), in that order. This proves (1).
+
+Start both entries at the same state. For each bit in turn, fully
+wash the first entry on that bit and set the second to $d$ on that
+bit. Each charge $c$ in (1) is exactly the rise in entropy of the
+first entry. They add to $C(A)$. The starting comparison was zero.
+That proves (*) for strictly positive states. For a singular state
+mix in a fraction $\epsilon$ of the uniform state first. The two
+finished tables have the same support because both are mixtures
+of all the sign patterns with strictly positive weights. On that
+support the logarithms converge as $\epsilon$ goes to zero. Off it
+both entries are identical. Entropy is continuous since $x\ln x$
+tends to zero at zero. This proves (*) in full. The same proof works
+for commuting mirrors on any finite space, including two separate
+copies of the box with the same flips on both.
+
+Try (*) with ordinary probabilities on binary strings. Mirror one
+digit by exchanging its two values. Use diagonal tables. The full
+wash gives the uniform law. If a set has uniform probability at
+least half and noisy probability $q$, testing membership gives
+$-\tfrac12\ln q-\ln 2\le K C(A)$. Here $C(A)$ is the starting
+entropy shortage from uniform. The same comparison will do the work
+for a quantum test whose entries needn't share any reading basis.
+
+\paragraph{How much of the pair is left?}
+Write $\rho$ for the state of safe and box just before a tick.
+Swap the safe's two indices in each matrix entry, leaving the box
+indices alone. This is the partial transpose $X=\rho^{\mathsf T_R}$.
+If the four blocks of $\rho$ are $A,B,C,D$ in reading order, the
+new order is $A,C,B,D$. It still has trace one. It can have negative
+eigenvalues. Write $X=X_+-X_-$ by separating the positive and
+negative eigenvalues and using their magnitudes. Put
+$m=\operatorname{Tr} X_-$. For a Bell pair the partial transpose
+is half the swap of the two qubits. Three directions have eigenvalue
+$1/2$ and the antisymmetric direction has $-1/2$. So we start with
+$m=1/2$.
+
+Any operation on the box alone commutes with swapping the safe indices.
+A channel sends the two positive parts to positive tables with the
+same traces. The negative mass of their difference can't exceed the
+trace of the subtracted part. Just take the trace on its negative
+eigenspace. Thus $m$ never rises, even in encoding and decoding.
+And at the end the Bell overlap is at most $(1+2m)/2$. Indeed in
+the trace against the Bell projector swap the safe indices on both
+tables. This preserves their pairing and the new test has eigenvalues
+$\pm1/2$. The traces of the two parts sum to $1+2m$.
+Hence $m\ge\delta$ at every tick.
+
+Let $P$ now be the projection onto the negative eigenspace of $NX$.
+The amount of $m$ lost in this tick is exactly
+\[
+       \operatorname{Tr} P N X_+
+          +\operatorname{Tr}(I-P)N X_- .                  \tag{5}
+\]
+It's what spills over to the wrong side of the test in either
+direction. Replace $N$ by $E$ in this sum and it becomes
+$m+\operatorname{Tr} P E X\ge m$. Indeed $E X$ is positive.
+Washing leaves one block on the safe per box label, each the
+transpose of a positive table.
+
+\paragraph{Whose room pays for those two tables?}
+I'd like to apply (*) to the two parts in (5). We can afford the
+coherence of $\rho$. Who said we could afford the coherence of its
+two parts after swapping the indices?
+
+Keep a little less of each part. I want to show you exactly how
+much we can afford to leave out. Put
+$W=I_R\otimes\rho_Q$, where $\rho_Q$ is the state of the box
+alone. Then
+\[
+      -W\le X\le W,\qquad \operatorname{Tr}W=2 .
+\]
+To check it, take $Y=\left(\begin{smallmatrix}0&-i\\i&0\end{smallmatrix}\right)$
+on the safe. Multiplying the four blocks gives $X=W-Y\rho Y$.
+Also $\rho\le 2W$. For a pure vector with box components $a,b$
+opposite the two safe labels, test it against the vector with
+components $u,v$. The squared overlap is at most
+$2(|\langle u,a\rangle|^2+|\langle v,b\rangle|^2)$, which is
+at most twice the reading of $W$ since
+$\rho_Q=aa^*+bb^*$. Add the pure cases with their probabilities.
+As $Y$ preserves $W$, both bounds follow.
+
+Work on the support of $W$. The bounds force $X$ to vanish on the
+kernel, since both $W+X$ and $W-X$ are positive and have zero reading
+there. Squaring $W^{-1/2}XW^{-1/2}$ gives at most $I$. Consequently
+$XW^{-1}X\le W$. This step doesn't say that $X_+$ and $X_-$ are
+each below $W$.
+
+Take $a=4/\delta$. For either part $D=X_+$ or $X_-$ keep
+\[
+ J_D=D^{1/2}\bigl(I+D^{1/2}W^{-1}D^{1/2}/a\bigr)^{-1}D^{1/2}.
+\]
+Here are the three comparisons we need.
+\[
+ 0\le J_D\le D,\qquad J_D\le aW,\qquad
+ D-J_D\le DW^{-1}D/a .
+\]
+The first and last follow on each eigenvalue $t\ge0$ from
+$0\le 1-1/(1+t)\le t$. For the middle one put
+$B=W^{-1/2}D^{1/2}/\sqrt a$. After conjugation and division by $a$
+the retained table becomes
+$B(I+B^*B)^{-1}B^*=I-(I+BB^*)^{-1}\le I$.
+Return zeros on the kernel. The sum of the two discarded traces
+is at most
+\[
+  \operatorname{Tr}(X W^{-1} X)/a\le 2/a=\delta/2 .
+\]
+The cross terms in the trace vanish because $X_-X_+=X_+X_-=0$.
+
+\paragraph{One test with two labels.}
+Put the two retained tables in separate diagonal blocks of a
+table $J$. This keeps the signs apart. Write $w=\operatorname{Tr} J$.
+The test reads $P$ on the first block and $I-P$ on the second.
+Wash or add noise to the box, leaving the block label alone.
+After washing, its yes weight $r$ on $EJ$ is at least
+$m-\delta/2\ge\delta/2$. After noise its yes weight $v$ on $NJ$
+is at most the actual loss (5). In particular $\delta/2\le w\le 2$.
+
+We can pay for $J/w$ out of the original coherence. The state
+$G=(W\oplus W)/4$ is just the box with two independent fair bits.
+So $C(G)\le C(\rho)$ by discarding the safe and adding these bits
+in the comparison with the wash. Also $J\le 4aG$. Hence $G$ is a
+mixture of $J/w$ with probability $w/(4a)$ and a second state given
+by the normalized remainder. The average coherence of a two-state
+mixture's ingredients is at most the mixture's coherence plus $\ln 2$.
+Indeed for a mixture $G=\sum p_i G_i$ the entropy increase over the
+average is $\sum p_i D(G_i\Vert G)$. This lies between zero and the
+entropy of the weights since $G\ge p_iG_i$ and log preserves order
+(use a positive regularization at zero). Apply the lower bound after
+washing and the upper one before washing. Thus
+\[
+              w C(J/w)\le 4a(C(\rho)+\ln 2).
+\]
+Apply (*) to $J/w$ and read the two-label test. Its binary comparison,
+multiplied by $w$, is at least $r\ln(w/v)-w\ln 2$, by expanding it
+and dropping the nonnegative cost of the no outcome. This gives
+\[
+ \frac{\delta}{2}\ln(w/v)\le 4aK(C(\rho)+\ln 2)+2\ln 2 .
+\]
+Write $B=8aK/\delta$ and $A=(\delta/2)\exp(-(B+4/\delta)\ln 2)$.
+Every tick therefore loses at least $A\exp(-B C(\rho))$ of $m$.
+No choice about the next control can refund it.
+
+\paragraph{Counting both ways.}
+By the staircase proof each noise layer gains at least
+$\lambda C(\rho)$ in entropy, with $\lambda=4p(1-p)$.
+The uniform state is fixed by every allowed intermediate control,
+so comparison with it shows that entropy cannot fall between layers.
+Thus the sum of the starting coherences is at most
+$(n+1)\ln 2/\lambda$. All the losses of $m$ together are at most
+$1/2$. The exponential is convex. For $T>0$ its value at the average
+cannot exceed its average value. We get
+\[
+ \tfrac12\ge T A\exp\left(-\frac{B(n+1)\ln 2}{\lambda T}\right),
+ \qquad T\ln(2AT)\le \frac{B(n+1)\ln 2}{\lambda}.
+\]
+For $T\ge\sqrt n$ the logarithm on the left is at least
+$(\ln n)/4$ once $n$ is large enough. Smaller $T$ already fit the
+claimed ceiling. The constants are poor for small boxes. The earlier
+linear test is still useful there.
+
+\paragraph{Can we last that long?}
+Ben-Or, Gottesman and Hassidim suggested this scale of time. Here
+is a construction with a majority vote. Divide the memory into
+blocks of odd length $l$. Waiting blocks sit in ordinary zeros,
+which survive every sign flip. In the first block encode the plus
+direction as all plus and the minus direction as all minus. Encode
+a superposition by the same linear rule. A sign flip in the ordinary
+basis exchanges plus and minus.
+
+With three slots, suppose I see plus, minus, plus. I'd like to keep
+the majority, plus. What do I have to keep alongside it so I can
+go backwards? The middle position. Minus, plus, minus gives me the
+same note and the opposite answer. The note tells me nothing about
+which of the two answers I had.
+
+\begin{center}
+\begin{tabular}{ccc}
+Three directions & Keep & Note to keep too\\
+\hline
+$+\ {-}\ +$ & $+$ & middle\\
+$-\ {+}\ -$ & $-$ & middle\\
+$+\ {+}\ +$ & $+$ & none\\
+$-\ {-}\ -$ & $-$ & none
+\end{tabular}
+\end{center}
+
+For $l$ places send each string to its majority and the set of
+minority positions. There are $2^{l-1}$ such sets, one for each
+complementary pair. Use $l-1$ wires to label them in the ordinary
+basis. This bijection between orthonormal bases is a unitary. For
+any fixed flip pattern the note is identical on both encoded
+directions. The majority wire therefore carries the whole input,
+including its ties to the safe, with a logical sign flip exactly
+when more than half the coins flipped. Swap it into the next
+waiting block and repeat. Encoding with blank wires extends to
+a unitary by completing the two orthonormal lists to bases.
+Leave the notes in the box. The last decoder can ignore them.
+
+Let $j$ count the flips in one block. On failure
+$((1-p)/p)^{j-l/2}\ge1$. Its average is
+$(2\sqrt{p(1-p)})^l$ by multiplying the independent coin averages.
+Choose the least positive odd $l$ making this at most
+$(1/2-\delta)/n$. The base is strictly below one, so $l$ grows
+at most as a constant times $\ln n$ for large $n$. In
+$\lfloor n/l\rfloor$ rounds the chance that even one majority fails
+is at most $1/2-\delta$ by addition. With none the pair is perfect.
+That proves the lower bound with every used wire accounted for.
+
+For $1/2<p<1$ undo a known sign flip on every wire after each
+layer and use $1-p$. At $p=1/2$ one tick washes everything.
+At zero or one the noise is reversible. Letting the target approach
+half as the box grows would also change the question.
+
+\paragraph{Did we need a common basis?}
+One way I first tried counting the losses was to read all the
+sign-flipped versions of $X$ in the same basis. The construction
+above even permits that. Condition on the old notes, stored in
+the ordinary basis. The state of the pair going in is a mixture
+of the original pair and one with a logical sign flip. In the
+real plus and minus basis on the safe and active wires, the
+strings on the block come in complementary pairs. For each
+pair of strings there are four Bell vectors with the safe.
+Swapping the safe indices takes a Bell projector to a table
+diagonal in those same four vectors. Indeed it leaves the two
+diagonal entries in place and moves the two crossed entries to
+the other pair of positions, where their sum and difference
+directions are the other two Bell vectors. Changing signs
+permutes the strings, hence permutes those bases as sets of
+directions. Old notes and waiting zeros stay put. In this
+particular memory all those tables therefore commute.
+
+But give the box two wires. Encode the two labels of the input
+as $|00\rangle$ and $(|01\rangle+|10\rangle)/\sqrt2$, writing
+0 and 1 on the box for plus and minus. The encoded Bell vector
+has entries $1/\sqrt2,1/2,1/2$ in positions $0,5,6$ when we count
+from zero with the safe label first. Let $X'$ be $X$ with the
+last box label exchanged on rows and columns. The entry in
+row 0, column 5 of $XX'$ is $1/(4\sqrt2)$ through position 0.
+For $X'X$ it's $1/(8\sqrt2)$ through position 5. Tables diagonal
+in the same basis would commute. That's why we went to the
+trouble of keeping a little less of each part.

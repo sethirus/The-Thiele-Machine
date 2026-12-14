@@ -97,3 +97,111 @@ derives a loss estimate for a restricted class by moving a classical
 binary-noise argument onto quantum spectral projections. Its example
 on two memory qubits explains why the common basis cannot be assumed.
 The restricted result and unrestricted lifetime are separate targets.
+
+## The reverse comparison
+
+Suppose the only number I have is how often a test says yes after
+every coin has been made perfectly fair. Can I put a floor under its
+chance of saying yes when the coins are biased? The [draft shared by
+both editions](../../monograph/phase_lifetime.tex) gives a candidate
+answer. The old linear lifetime estimate only followed the increase
+in disorder. It left open how much of the pair could be lost at each
+step. Here a yes will mean that some of the pair was lost.
+
+Take a finite state table A, classical or quantum, of trace one.
+Each mirror is a self-adjoint unitary. Independently apply each
+mirror with chance p to get N, or with chance one half to get E.
+Require commuting mirrors and fix 0 < p < 1/2. Unaffected labels can
+be carried along. Let C be the entropy gained in going from A to EA,
+in natural units. For any later yes-or-no test, write r for the chance
+of yes on EA and q for that chance on NA. The proposed common rule is
+
+    r ln(1/q) − ln 2 ≤ D(EA ∥ NA) ≤ K(p) C.
+
+Read the left side by continuity at r = q = 0. The right side needs
+the asymmetric comparison in the draft. Washing both sides by the
+same amount only proves a different inequality. Its proof charges
+each partially biased choice to the corresponding full wash. Reading
+one bit of the result costs at most the original comparison by data
+processing. Any common subsequent channel followed by a test is
+allowed, since together they still give one test on the original
+output. No observer gets the flip list.
+
+### A test on strings
+
+Use diagonal tables indexed by binary strings. Exchanging the two
+values at a coordinate is exactly a mirror. Conjugation permutes the
+probabilities, composition adds the chosen mask modulo two, and fair
+independent masks give the uniform law U. C is then the shortage of
+entropy from uniform. Further randomized operations on the strings
+followed by reporting membership are a stochastic test. There is no
+workspace to return. Success means landing in the requested set.
+Whenever U gives it at least half the mass, q is at least
+exp(−2K C)/4.
+
+If I keep only the washed law I cannot tell a uniformly drawn string
+from a string that started all zeros. With odd length n ask whether
+most digits are one. The first chance after noise is exactly one half.
+The second is at most (2√(p(1−p)))^n. Indeed, for j flips, the variable
+((1−p)/p)^(j−n/2) exceeds one on that event, and its mean is the
+displayed product. Here C = n ln 2. Thus an exponential penalty in C
+really is necessary, even for one fixed test at each length. The
+constant in the exponent is still loose.
+
+### A test on the two parts of a pair
+
+Use phase mirrors on the memory. A is now the normalized direct sum
+of the two retained sign parts J in the draft. The signs are labels
+for the proof. They supply no extra wire to the controller. Each
+mirror acts on both blocks, commuting with swapping the safe indices.
+Full washing makes the partial transpose positive. The test asks
+whether the first part went into the negative eigenspace after noise,
+or the second into its complement. The same projection must be used
+on both the washed and the noisy inputs. Its weighted yes chance
+after washing is at least δ/2. Its weighted yes chance after noise is
+at most the actual drop in negative mass. Truncation and the binary
+mixture argument pay for the test state from the original coherence.
+These three facts let the string bound's underlying comparison force
+a loss even when no common basis exists.
+
+Only the memory can be controlled. Its uniform state must be preserved
+between noise layers. The final decoder must return a qubit whose
+joint Bell test with the safe passes with probability at least 1/2 + δ.
+Unused wires and all syndrome notes stay inside the n wires through
+the run. The return condition bounds the total loss. The entropy
+ceiling bounds the sum of the coherence charges. Together they give
+the proposed n/ln n order. The matching construction uses the same
+majority tail as the string example.
+
+Knowing the single-wire flip chances alone would make this deduction
+false. Flip both wires together with chance p and neither otherwise.
+The two codewords 00 and 11 get exactly the same sign, so every
+superposition and its ties to the safe survive indefinitely. The
+corresponding fair wash also preserves that pair. The common
+comparison still holds for this one mirror. The step that fails is
+positivity of the fully washed partial transpose. This locates the
+need for independent noise in the physical application.
+
+### Evidence still needed
+
+[Lean](TwoBudgets.lean) checks six deductions conditional on the
+indicated inequalities. [Majority](Majority.lean) checks the reversible
+pairing of words with vote and note, the identical note on complementary
+inputs, the number of labels, normalization and the failure tail. For
+b = 2√(p(1−p)), it uses the sufficient odd length
+2⌈ln n/(−ln b)⌉ + 1. Put R = 2/(−ln b) + 3 and ε = 1/2 − δ.
+Once ln n ≥ max(1, −ln ε) and √n ≥ 2R, complete blocks give at least
+n/(2R ln n) votes with the sum of their error bounds at most ε.
+The basis change and the noisy quantum run still need to be connected
+to these counts formally. Run `python3 research/frame/check_two_budgets.py`
+with the book's Lean environment installed. [Numerical tests](../../tests/test_phase_lifetime.py)
+exercise the missing matrix steps on finite examples. Neither
+establishes the full operator theorem or the quantum construction. Recheck
+those, the earlier staircase, the primary problem statement in
+[Quantum Refrigerator](https://arxiv.org/abs/1301.1995), and subsequent
+bounds for the same controls. In particular compare reverse
+hypercontractivity results for binary noise and quantum channels,
+including their reference assumptions and their fixed states.
+The December 14 request for the original paper returned HTTP 403.
+No claim of priority, independent confirmation or completed
+SYNTHESIS or BREAKTHROUGH review follows from this draft.
