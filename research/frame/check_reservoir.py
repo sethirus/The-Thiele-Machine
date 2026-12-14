@@ -30,6 +30,7 @@ PROOFS = {
     "TwoBudgets": ("tilt", "mirror", "accumulate", "spill", "logarithmic", "upper"),
     "BackwardsRead": ("add", "blocks", "weights", "finite"),
     "ReservoirLimit": ("charge", "ceiling", "admissible", "sharper", "continuous", "finite"),
+    "SuffixRate": ("successor", "choose", "uniform"),
     "SignedReserve": ("split", "normalize", "cancel", "correction", "uniform", "slack", "pair", "limit", "sharper", "finite"),
     "AgeCoins": ("coefficients", "ends", "face_step", "compress"),
     "AgeKernel": ("young_counts", "step_reduce", "run_reduce", "long_read"),

@@ -287,3 +287,26 @@ def test_singular_moment_bounds_are_sharp_before_noise(rank):
     # If the normalization condition on g is dropped, the second bound fails.
     half = g/2
     assert np.mean(half**r)**(1/r) < np.mean(half**2)**(-(1-r)/r)
+
+
+@pytest.mark.parametrize("q", [0.01, 0.5, 0.99])
+def test_uniform_cutoff_chosen_before_the_box(q):
+    # Compute the cutoff without choosing a circuit or a separating pair.
+    ln2, eps = math.log(2), 0.25
+    theta = 2*q*q/(1+q*q)
+    base = q*q/((1-q*q)*(1-theta))
+    c = 1.1*base
+    p = (1-q*q)*(1-base/c)/2
+    B = q*q/(1-p-q*q)
+    C = B/(1-theta)
+    assert 0 < p < 1-q*q and base < C < c
+    log_a = math.log(eps) - ln2/p + 2*B*math.log(eps/2)
+    b, d = theta*ln2/(1-theta), 2*math.log(1/eps)
+    h = max(-math.log(C*ln2), ln2+C*(b+d)-log_a)
+    cutoff = max(1, math.floor(h/((c-C)*ln2))+1)
+    for k in (cutoff, 2*cutoff, 100*cutoff):
+        # W=1, last separating length k-1, k, and a far longer suffix.
+        for t in (0, k-1, k, k*k):
+            if t and t*(log_a+math.log(t)) > C*(k*t*ln2+b*k+d):
+                continue
+            assert math.log(t+1) <= C*ln2*k+h <= c*ln2*k

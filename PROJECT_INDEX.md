@@ -341,6 +341,10 @@ Read the first column as a permanent identifier. Links point to the strongest cu
 
 - P1 through P16 and nine corresponding statements in the math specification. [Opening proofs and choices](research/frame/point_checks.md) checks address equality, the three reports, a crossing with its own merge and price, the outside record, the stopped state and the finite-room obstruction. The shared replay leaves the physical assumption open.
 
+- P17–P18i, P19b and P20–P26b, plus eleven specification entries. [How much of a point comes back?](research/frame/keeping.md) includes the arbitrary-set converse, mixed instructions, the all-yes exception, a decoder for the integer record and the real-valued capacity count. The proof in the specification now states exactly when the first open entry distinguishes times. The 56 opening reviews share one fresh build. The physical premise in P19 and historical sources in P27 still need their own evidence.
+
+- RESERVOIR-LIMIT, [a uniform cutoff](research/frame/reservoir_limit.md#a-cutoff-that-works-before-we-choose-the-box). Given the separating-suffix estimate, three more Lean results give the depth bound including the last step, a positive choice of exponent and one threshold for all boxes. The two channel inequalities and primary-source comparison remain open.
+
 ### Evidence already available
 
 The following describes the earlier edition's proof scopes. The new completion register above controls sign-off.

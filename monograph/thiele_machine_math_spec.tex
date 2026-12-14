@@ -311,9 +311,13 @@ Proposition~\ref{spec:pt-any-kept}(e). (d) Division by $3$. (e) $\theta^{-1}(y)_
 \end{proof}
 
 \begin{remark}
-By (a) and (b), the kept point alone loses nothing and its dot shuts; whatever move comes after, it stays
-shut the way it shut, so it is never open again, and no state of its run comes back. By (c), and Proposition~\ref{spec:pt-finite}(b), a finite inside
-does not do it; by (d), what is kept need not be the whole of what the point was.
+Start open. The first move shuts the dot and every later move keeps that answer. On strings,
+after any $k$ moves the first $k$ entries are shut and entry $k$ is the original open dot, since
+each move puts one shut entry in front. Different times therefore give different strings. The
+open start matters here. On a string of yeses every move gives the same string. On finite lists
+the length distinguishes times even from a shut start. By (c) and Proposition~\ref{spec:pt-finite}(b),
+a finite inside cannot support a lossless permanent closing. In (d) a number replaces the literal
+list. It still determines the entire previous state, by quotient and remainder.
 \end{remark}
 
 \begin{remark}[Under the Thiele thesis]\label{spec:pt-thesis} \kind{shown, given the thesis; the bit of room argued in the book}
@@ -322,9 +326,12 @@ shut states form a finite closed set, and by Proposition~\ref{spec:noisy}(a) no 
 the point alone, beside a finite outside, or with a finite inside, never shuts. On countably many
 states Thesis~\ref{spec:thiele-thesis} asks a one-to-one step to be onto; $\kappa(\cdot,\iota)$ on the
 countable $W\times W^*$ is one-to-one and, as $\gamma(s,\iota)\ne\circ$, not onto, so the thesis rules it
-out. That shutting takes at least one bit of room when nothing holds the road is argued in the book under
-the thesis; the exact bit and the new place every tick of Proposition~\ref{spec:pt-room} use the
-hypotheses stated there.
+out. To count room, take two possible dot starts with the same $d$ possible outside settings
+apiece. Suppose all $2d$ rows of the transition table land on one dot answer. Each row sends one
+unit of probability into those columns. Each column receives at most one unit from the selected
+rows since its full sum is one. Thus at least $2d$ outside settings are needed at the finish.
+For $d>0$ that doubles the room, one bit. Exact equality for a lossless map and the new place
+at every later tick use the separate hypotheses of Proposition~\ref{spec:pt-room}.
 \end{remark}
 
 \par\noindent\textit{Argued in Chapters~\ref{B-sec:point} and~\ref{B-sec:shown-chosen} of the book.}\par

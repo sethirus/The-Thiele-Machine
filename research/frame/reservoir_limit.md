@@ -255,17 +255,40 @@ deliveries would lose the bound for uneven schedules.
 
 ## Passing to depth and checking a number
 
-With a constant allowance k and an echo start, apply (1) to any suffix
-still above ε. If T ≥ k ≥ 1, then
+### A cutoff that works before we choose the box
 
-    log₂ T ≤ C k − log₂ A + C [θ/(1−θ) + 2 log₂(1/ε)/k].
+The order of the choices matters. If I let the box get bigger each time
+you give me another fresh wire, does the same estimate still work?
+Write L = ln 2, b = θL/(1−θ), d = 2 ln(1/ε) and C = C(p) as above.
+For a fixed admissible p, the suffix estimate and the echo budget give
 
-Shorter suffixes contribute at most log₂ k. A separating suffix of
-length T implies W > T. Conversely if W exceeds an integer T there
-must be a separating pair at T by the definition of W. The bound is
-uniform in n and the circuit. Adding one to the last possible separating
-length does not change the limiting exponent. Take k to infinity with
-p fixed first. Now let p decrease to zero in C. This proves (2).
+    T ln(A T) ≤ C [k T L + b k + d].
+
+Suppose k ≥ 1. The depth W counts the first length at which no pair
+still separates. Every positive T below W therefore obeys this inequality.
+One can also take W to be any proposed lower bound on the depth. We
+needn't find a single pair, or even a single circuit, that works for all T.
+
+If T ≥ k, divide by T. Since k/T ≤ 1 and 1/T ≤ 1, then
+
+    ln(T+1) ≤ C L k + L + C(b+d) − ln A.
+
+Here the extra L pays for counting T+1 instead of T. If 0 ≤ T < k,
+use T+1 ≤ 2k and ln(C L k) ≤ C L k − 1. Since L ≤ 1 this gives
+
+    ln(T+1) ≤ C L k − ln(C L).
+
+Take H to be the larger of the two constant terms. At T = W−1 these
+bounds give ln W ≤ C L k + H, including W = 1. In particular arbitrary
+finite lower bounds on W cannot all hold for the same k.
+
+Now name any target c above C(0). By continuity choose a **positive**
+admissible p so small that C(p) < c. Freeze it. Even if A is tiny,
+H is now a fixed finite number. Choose an integer K ≥ 1 greater than
+H/((c−C(p))L). Every k ≥ K gives log₂ W/k ≤ c, uniformly over all
+the boxes. This proves (2) without using the reverse inequality at
+exponent zero. [SuffixRate.uniform](SuffixRate.lean) checks this deduction
+from the separating-suffix bound. It does not assume an optimal box exists.
 
 For q=1/2, ε=1/4, k=64 and p=1/16, take T=2^59. Then θ=2/5,
 B=4/11, C=20/33, and (1) would force
