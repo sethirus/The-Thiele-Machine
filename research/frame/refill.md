@@ -55,8 +55,9 @@ It makes no estimate of the first time the promise fails.
 Build ThieleBook.LastLayer with Lake in monograph/checks/lean.
 From the project root run
 `python3 research/frame/check_refill.py` for the finite inequalities.
-Each named result must report only propositional extensionality,
-classical choice and quotient soundness. No numerical fit enters.
+The checker pins the exact axiom list for each proof. Only propositional
+extensionality, classical choice and quotient soundness appear. Two
+reports use a proper subset. No numerical fit enters.
 The companion test runs all five choices of spare room from zero
 through four in the three-day example. It propagates both indices of
 the joint state, traces out every reset wire and checks the final
@@ -75,10 +76,49 @@ suffix. This includes the cases w = 0 and s = 0.
 each good word in a round becomes a fresh codeword on the same input
 and the unused reserve stays blank. It charges every bad vote in full.
 
-The attaining protocol still needs a full channel proof. The sealed
-protocol stores every note and proves the zero-reset case. An actual
-stream of partly saved notes must also be followed through the unitary
-change of basis, each permitted reset and the final measurement.
+## Following the actual channels
+
+Run `python3 research/frame/check_refill.py --both` to build the
+whole proof from source in one directory. The two shorter runs
+above check parts of it. The combined test expects 184 reports from
+45 modules, including these steps.
+
+* [NoteWire](NoteWire.lean) isolates a specified digit by the same
+  relabelling for every possible note. [OneReset](OneReset.lean)
+  traces out that digit, inserts a zero and checks the result on
+  **both** matrix indices, including the safe. At fixed flips the
+  old digit is the same for the two directions of the vote. A reset
+  would remove the cross term if those digits differed.
+* [ClearNote](ClearNote.lean) requires a circuit made of unital
+  channels and specified resets. This is stronger than picking,
+  for each input, some sequence that happens to implement the
+  right output there. The proof chooses one circuit before the
+  input and proves that a suffix of length r costs exactly r resets
+  in that circuit. Each relabelling of wires is a basis permutation.
+  It can be undone on the same wires.
+* [SaveNote](SaveNote.lean) names the blank note by the all-zero
+  word. A unitary unpacks the vote and swaps the available spare
+  digits into the note. The circuit clears the suffix and packs
+  the vote again. Its choice of addresses depends on time, width
+  and vote length alone. The channel equality on every good word
+  holds on all input matrices.
+* [RefillRun](RefillRun.lean) chooses these circuits before the
+  run, leaves the last vote to the decoder and checks the total
+  bill. For any odd l, positive T, n ≥ l and n+r ≥ 1+T(l−1),
+  the score is at least one minus T times the majority error.
+  This covers a single vote, one voter and no spare places.
+* [Length](Length.lean) takes the least positive odd integer above
+  or equal to the real threshold. The difference is strictly less
+  than two, including when one voter suffices.
+  [RefillSize.order](RefillSize.lean) chooses positive constants
+  c, C and a starting time using only p and δ. For every T after
+  that time, success requires n+1 ≥ c ln T and
+  n+1+r ≥ c T ln T. If n ≥ C ln T and n+r ≥ C T ln T the
+  specified voter succeeds. The extra one in the necessary bounds
+  counts the safe. It is never lent to the voter.
+
+The [finite comparison](comparison.md#can-i-buy-one-tick-per-wire-by-refilling-the-box)
+uses the earlier reset estimate under the same phase noise.
 The direct entropy argument does not simulate a whole reset schedule
 inside a larger sealed system. That separate obligation remains under
 MEMORY.

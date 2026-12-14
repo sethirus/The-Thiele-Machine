@@ -26,6 +26,17 @@ VOTES = {
 }
 
 
+PROTOCOL = {
+    "OneReset": ("onCode", "cell", "joint", "wipe"),
+    "NoteWire": ("one",),
+    "ClearNote": ("followed", "realizes", "idle", "addr_inj", "scrub"),
+    "SaveNote": ("zero", "basis", "closing", "free", "cleanIdx", "opened", "packed", "turn"),
+    "RefillRun": ("count", "fixed", "finite"),
+    "Length": ("threshold", "roundUp", "choose"),
+    "RefillSize": ("need", "enough", "order"),
+}
+
+
 def report(module, name):
     # Some proofs require fewer foundational axioms. Pin the exact list.
     axioms = {
@@ -37,10 +48,13 @@ def report(module, name):
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("--votes", action="store_true",
-                        help="Check the supply calculation and conditional voting guarantee")
-    votes = parser.parse_args().votes
-    checks = VOTES if votes else CHECKS
+    mode = parser.add_mutually_exclusive_group()
+    mode.add_argument("--votes", action="store_true",
+                      help="Check the supply calculation and conditional voting guarantee")
+    mode.add_argument("--both", action="store_true",
+                      help="Prove both directions in the same model, including the reset channels")
+    args = parser.parse_args()
+    checks = CHECKS | VOTES | PROTOCOL if args.both else VOTES if args.votes else CHECKS
     with TemporaryDirectory(prefix="refill-") as tmp:
         env = dict(os.environ, LEAN_PATH=tmp)
         for module, names in checks.items():
@@ -53,7 +67,9 @@ def main():
             if result.returncode or result.stdout.splitlines() != expected:
                 raise RuntimeError(f"Unexpected proof report for {module}:\n" + result.stdout)
             print(f"{module} checked {len(names)} reports.", flush=True)
-    if votes:
+    if args.both:
+        print("Checked the simultaneous orders for live width and supply at fixed noise and target.")
+    elif args.votes:
         print("Checked the counts, swaps and conditional score. Channel realization remains separate.")
     else:
         print("Checked the finite lower bounds. This does not check the recycling protocol.")

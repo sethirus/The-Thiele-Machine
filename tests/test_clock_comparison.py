@@ -43,3 +43,16 @@ def test_finite_clocks():
             n = 2**exponent
             t = n // k
             assert (t*(exponent-r-1) > 2*unit*n) == (exponent == alarm)
+
+
+def test_single_wire_supply_cutoff():
+    # Keep all n wires under noise, and count each reset as one supply.
+    for q in (0, 1, 2, 10):
+        cutoff = 10771 + 6144*q
+        for exponent in (cutoff - 1, cutoff):
+            n = 2**exponent
+            r = q*n
+            assert 3*n*Q(1, 4) < n + 1 + r
+            slack = 6144*(n+1+r) - n*(exponent-4626)
+            assert slack == (6144 if exponent < cutoff else 6144-n)
+            assert (slack < 0) == (exponent == cutoff)

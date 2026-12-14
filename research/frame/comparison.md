@@ -74,3 +74,30 @@ below each sufficient threshold to catch a lost factor or a misplaced
 strict inequality. This compares two results of this project.
 ADVANCE still requires dated primary sources and an independent check
 of the strongest outside result in the same model.
+
+## Can I buy one tick per wire by refilling the box?
+
+Keep the same noise, test and width, and give me up to q resets of a
+single wire per tick on average. Move the deliveries around however
+you like. The [earlier estimate for supplied bits](../papers/sealed_dephasing.tex)
+requires at least 3TL − (n+1) resets. At T = n it asks for none,
+since L < 1/4. Compare this with [the second bill](Refill.lean).
+If the total number of resets r is at most qT, then
+
+    T (log₂ T − 4626) ≤ 6144 (n + 1 + r).
+
+At T = n this fails as soon as log₂ n ≥ 10771 + 6144q. Indeed it
+would require n ≤ 6144. For a whole number q ≥ 0, the comparison
+can be made on adjacent powers of two. At exponent 10770 + 6144q
+and r = qn the rounded test still has slack 6144. Raising that
+exponent by one makes its slack 6144 − n. This rules out every
+fixed refill rate at large enough sizes. The number is a sufficient
+cutoff from a deliberately loose bound.
+
+What if I can replace as many wires as I please? The other bill
+still requires log₂ T ≤ 4626 + 6144(n+1). Spending more on resets
+cannot remove that condition. In the voting construction, increasing
+the live width by one can save one reset while a note still needs
+somewhere to go. Once every note fits, more places save nothing.
+That last exchange rate describes this construction. No proof here
+says one reset has the same value as one wire for every code.
