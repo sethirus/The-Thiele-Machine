@@ -1,0 +1,107 @@
+\clearpage
+\subsection{How wide do I have to make the slot?}
+
+Yesterday you offered to empty my wastebasket. Today you've taken
+the sides off it. Throw out as much as I like, whenever I like.
+Very nice of you. Can I send a million votes through a slot twenty
+wires wide?
+
+Give each wire a one-in-four chance of a sign flip at each tick.
+I want a three-in-four chance of getting the pair through its final
+test. Twenty won't do. Eighty-nine will. Now go back to the cards
+and the bell. Let me buy as many fresh cards as I like, all the
+same width. Ask for a million mornings, with the same coins, at
+least half a chance of detecting each possible switch and at most
+a quarter of a false alarm on average over the whole run.
+Twenty won't do there either. Eighty-nine will.
+
+Those are two fences. I don't know the first width that works for
+the pair. Here's what I can pin down. As I increase the time, the
+least widths for those two jobs have the same leading term, right
+down to the number multiplying the logarithm.
+
+Keep $0<p<1/2$ and $0<\delta<1/2$ fixed as before. Use a fixed positive width $n$
+throughout a run of $T\ge1$ ticks. For the pair allow any local
+channel between ticks, with no record carried outside the box.
+For the bell allow any starting distribution and any rule on each
+day as before, with no bill for preparing the cards. Write
+\[
+ a=-\ln(2\sqrt{p(1-p)}),\qquad d=\tfrac12\ln((1-p)/p).
+\]
+Both are positive. In either job the leading term is $(\ln T)/a$.
+
+\paragraph{Lay the coins out in a row.}
+Write a plus for each flip and a minus for each leave-alone.
+Call the excess of pluses over minuses $z$. Toss fair coins first.
+The average of $z^2$ is $n$. In fact, if the excess so far is $x$,
+the next two squares are $(x+1)^2$ and $(x-1)^2$. Their average
+is $x^2+1$. We started at zero.
+
+Now put a number $f$ between zero and two beside each possible
+row. Suppose its fair average is at least $\delta$. How small
+could its average be under our actual coins? A row with excess $z$
+has $(n+z)/2$ flips. Its actual chance divided by its fair chance is
+\[
+ 2^n p^{(n+z)/2}(1-p)^{(n-z)/2}=e^{-an-dz}.
+\]
+Set $h=2\sqrt{n/\delta}$. Rows with $z>h$ have fair chance at
+most $n/h^2$, since each contributes more than $h^2$ times its
+chance to the average square. Even giving them two apiece accounts
+for at most $\delta/2$ of the fair average. On every remaining row
+the ratio is at least $e^{-an-dh}$. So the actual average is at
+least
+\[
+                     (\delta/2)e^{-an-dh}.                 \tag{6}
+\]
+
+\clearpage
+\paragraph{Where do I get the numbers to write down?}
+On a card, fix a row of flips. Write down the chance of ringing
+the bell, averaging over the starting card and the reader's own
+randomness. Fair flips leave a uniform card whatever the start.
+So the fair average is at least $1/2$, more than we need. The
+actual average is that morning's false alarm chance.
+
+For the pair, go back to the sign test in (5). Use the whole
+table $X$ with the reference indices exchanged. Let $m$ be its
+negative mass, between $\delta$ and $1/2$ at every tick of a
+successful run. Pick the negative directions $P$ of the noisy
+average. Keep that same $P$ for every row. For the sign change $Z$
+on this row write down
+\[
+ f=\operatorname{Tr}(PZX_+Z)+\operatorname{Tr}((I-P)ZX_-Z)
+   =m+\operatorname{Tr}(PZXZ).
+\]
+Both terms in the sum are nonnegative. Together they are at most
+the two full traces, $1+2m\le2$. The fair average of $ZXZ$ is
+positive or zero by the full wash. So the fair average
+of $f$ is at least $m$. Its actual average is precisely the loss
+in (5). The helper can't undo that loss. We never ask anyone to
+measure the pair to find the row.
+
+Either way, adding the actual averages costs at most $1/2-\delta$.
+For the bell that's the agreement. For the pair we started with at
+most half a unit and we still need $\delta$ at the finish.
+Use (6) on every tick and take logs. We get
+\[
+ \ln T\le an+2d\sqrt{n/\delta}+\ln((1/2-\delta)/(\delta/2)).
+\]
+Put $x=(\ln T)/a$. If $n<x$, replacing $n$ by $x$ under the root
+only makes the right side larger. Thus the shortfall below $x$
+is at most a constant times $\sqrt{x}$ plus a constant.
+
+For the other fence use the same odd vote length in both jobs.
+Start every card at zero and ring for a majority of flips.
+A fair switch rings exactly half the time by pairing opposite rows.
+For the pair, reset the entire note between votes. Each job has
+error at most $T e^{-an}$ by the vote calculation. Take the least
+positive odd $n$ at least $x-\ln(1/2-\delta)/a$. It adds less
+than two to that threshold. Both fences divided by $x$ tend to one.
+
+\paragraph{Try the million.}
+With $p=\delta=1/4$ and $n\le20$, (6) is at least
+$(3/4)^{10}3^{-9}/8=3/(8\cdot4^{10})$, since $2\sqrt{20}<9$.
+A million of those exceed a quarter. For 89 voters count the bad
+rows directly. Set $b_0=3^{89}$ and $b_{i+1}=b_i(89-i)/(3(i+1))$.
+These are the weights $\binom{89}{i}3^{89-i}$. Adding gives
+$4\cdot10^6\sum_{i=45}^{89}b_i<4^{89}$. That's enough for both jobs.
