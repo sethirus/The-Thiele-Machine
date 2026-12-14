@@ -67,6 +67,8 @@ PROOFS = {
     "PortPower": ("trace_power", "rotate", "purity", "tensor", "loss", "charge", "logarithmic"),
     "PortHistory": ("past", "forever", "pair", "bounds", "echo", "initial", "convert",
                     "delivery", "received", "suffix"),
+    "PortMoment": ("mix", "smooth", "overlap", "forward", "reverse_size", "effect",
+                   "error_floor"),
 }
 
 

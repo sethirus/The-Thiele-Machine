@@ -271,3 +271,19 @@ def test_two_histories_use_half_the_signed_difference():
     assert weight(y) == pytest.approx(2.)
     assert weight((x-y)/2) == pytest.approx(1.5)
     assert weight(x-y) > max(weight(x), weight(y))
+
+
+@pytest.mark.parametrize("rank", [1, 3, 8])
+def test_singular_moment_bounds_are_sharp_before_noise(rank):
+    # Zeros outside the support matter. All means divide by eight, not rank.
+    g = np.zeros(8)
+    g[:rank] = 8/rank
+    q, p = .5, 1/16
+    r = 1-q*q/(1-p)
+    power = np.mean(g**2)
+    assert np.mean(g) == pytest.approx(1)
+    assert np.mean(g**(1+q*q)) == pytest.approx(power**(q*q))
+    assert np.mean(g**r)**(1/r) == pytest.approx(power**(-(1-r)/r))
+    # If the normalization condition on g is dropped, the second bound fails.
+    half = g/2
+    assert np.mean(half**r)**(1/r) < np.mean(half**2)**(-(1-r)/r)

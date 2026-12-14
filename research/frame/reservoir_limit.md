@@ -205,6 +205,38 @@ half the space. We can pay a large fixed factor for that half. Charging
 the concentration of the state at the same exponent would make us pay
 the larger price on every extra fresh wire.
 
+## Why one list needs rescaling
+
+Try a list of eight numbers. Put a 4 in two places and zeros in
+the other six. Its average is one. Its average square is four. Halve
+the two 4s. Now the average is a half and the average square is one.
+If we applied the last lower bound to this new list, we'd predict
+a size of at least one. Take r = 1/2. The actual size is the square of
+the average square root, or 1/8. We need that division by |Y|₁/2
+when we form each G.
+
+Here are both calculations with the zeros left in. Write M(a) for
+the average of the a-th powers of all the entries of a nonnegative
+list x. For a,b > 0 and u > 1, split x^(a+b) into the product of
+(x^a)^(1−1/u) and (x^(a+bu))^(1/u). Apply Hölder with exponents
+u/(u−1) and u to the uniform average. This gives
+
+    M(a+b) ≤ M(a)^(1−1/u) M(a+bu)^(1/u).
+
+* Take the singular values of Y. With a = 1, b = q² and u = 1/q²,
+  the first factor is at most one, so M(1+q²) ≤ M(2)^(q²).
+  Raise to 1/(1+q²), apply (S3) and take twice the log. This gives
+  the coefficient θ in (3). It works even for the halved list.
+* Take the eigenvalues of G. With a = r, b = 1−r and
+  u = (2−r)/(1−r), the left side is exactly one. Raise both sides
+  to (2−r)/r and divide by M(2)^((1−r)/r). This gives the lower
+  bound on |G|ᵣ used in (4).
+
+For the original list M(a) = 4^(a−1), so both interpolations are
+equalities. That says nothing about equality in the noise estimates.
+[PortMoment.lean](PortMoment.lean) checks both deductions and the
+half-space test under the stated (S3) and (S4) premises.
+
 ## Where the shared theorem enters
 
 Use mᵢ = dᵢ/2 and uᵢ = (hᵢ + Σ_{j=i}^{T−1} cⱼ)/(1−θ).

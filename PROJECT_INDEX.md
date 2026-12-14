@@ -334,6 +334,8 @@ Read the first column as a permanent identifier. Links point to the strongest cu
 
 - RESERVOIR-LIMIT. [A fixed box with a long past](research/frame/reservoir_limit.md#can-the-box-live-on-what-it-started-with) now has a finite remainder and an echo limit for two histories. [PortHistory.suffix](research/frame/PortHistory.lean) carries the resulting allowance into the shared bound. The one-step noise and loss inequalities remain premises. Full channel verification, original sources, independent comparison and both editions remain outstanding.
 
+- RESERVOIR-LIMIT. [The two normalizations](research/frame/reservoir_limit.md#why-one-list-needs-rescaling) now have Lean proofs for arbitrary finite lists with zeros. The deductions use the two noise comparisons as premises. They do not verify the original sources, the channel inequalities or the full lifetime claim.
+
 ### Evidence already available
 
 The following describes the earlier edition's proof scopes. The new completion register above controls sign-off.
