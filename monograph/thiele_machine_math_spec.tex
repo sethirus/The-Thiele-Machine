@@ -1972,6 +1972,22 @@ Proposition~\ref{spec:reader} with $q=\mu$.
 \end{proof}
 \argued{sec:counter}
 
+\begin{proposition}[Drawing the return arrows]\label{spec:return-arrows}\kind{shown}
+Give each step a nonnegative integer price and compare readings by a
+decidable preorder. Draw every step and also draw a return arrow for
+each free step. The reading never falls along these paths exactly when
+it never falls on a step and every strict rise costs at least one.
+\end{proposition}
+
+\begin{proof}
+Look first at paths of length one. They include every step. Across
+a free step they give comparisons in both directions, ruling out a
+strict rise. Conversely a free step already gives the forward comparison.
+If the reverse comparison failed, the step would cost at least one.
+This covers every drawn arrow. Reflexivity covers an empty path and
+transitivity joins the comparisons along any finite path.
+\end{proof}
+
 \begin{remark}\label{spec:counter-scope}
 Given its start and its price list, the counter is arithmetic.
 \end{remark}
@@ -2333,6 +2349,19 @@ state.
 
 \argued{sec:any-machine}
 
+\begin{proposition}[Cutting the reset wire]\label{spec:reset-wire}\kind{shown}
+Give a cell two instructions. SET sends either state up, RESET sends
+either state down. No nondecreasing reading rises strictly. With just
+SET the cell can rise once.
+\end{proposition}
+
+\begin{proof}
+SET compares down to up and RESET compares up to down. Neither can
+give a strict rise. Cut RESET and read down as zero and up as one.
+From down the first SET raises the reading. From either start all
+subsequent presses leave it at one.
+\end{proof}
+
 \begin{proposition}[One change from no to yes]\label{spec:one-change} \kind{cited}
 (The bottom rung of the hierarchy of guessing with a bounded number of changes, after Putnam, Gold and
 Ershov.) A set $A\subseteq\N$ is listed by some program if and only if there is a computable
@@ -2341,13 +2370,21 @@ $x\in A\Leftrightarrow\exists s\ g(x,s)=\mathrm{yes}$.
 \end{proposition}
 
 \begin{proof}
-If a program lists $A$, let $g(x,s)=\mathrm{yes}$ when $x$ appears among the first $s$ outputs. Conversely,
-run $g(x,s)$ for all pairs $(x,s)$ in a fixed order and output $x$ the first time $g(x,s)=\mathrm{yes}$.
+Give the listing program $s$ ticks. A tick can print a number or
+leave the slot blank. Answer yes for $x$ if it has appeared by then.
+This works even for a program that prints nothing. Conversely visit
+all pairs $(x,s)$ by increasing $x+s$. Print $x$ precisely when the
+guesses at $s$ and $s+1$ for $x$ are no and yes respectively. Every
+pair gets a turn, and every member has exactly one such change.
 \end{proof}
 
 \begin{remark}
-On this rung a guess $\mathrm{yes}$ is final when it appears and a guess $\mathrm{no}$ never is. A single
-cup can record that an event happened and cannot record that it did not.
+A yes is final. A no, by itself, cannot certify that the number
+will never appear. Compare a list of blank slots with the same
+list up to the observed tick followed by the number. The event cup
+starts down and turns up on the first occurrence. By induction it
+is up exactly when the event has occurred by that tick. In the two
+lists it is still down at the observation and the futures disagree.
 \end{remark}
 
 \argued{sec:any-machine}
@@ -2582,6 +2619,70 @@ way gives too. What reading the box saves is steps, the way a cache does.
 
 \argued{sec:reading-box}
 
+\subsection{What permission costs}
+
+\begin{theorem}[Standing on the box]\label{spec:standing}\kind{shown}
+Take two Thiele machines. Start each in an allowed state. Pick a yes-or-no question
+on the lower record whose yes persists as the record rises. On each turn choose
+one instruction and pay its listed price. A lower instruction acts downstairs
+alone. An upper instruction acts upstairs alone if the lower answer is yes,
+and does nothing otherwise.
+
+The pair, with its two records compared entry by entry, is a Thiele machine.
+The gate stays open once it opens. A change upstairs requires permission
+before the move. If opening the gate from a closed start costs at least $c$,
+a strict rise upstairs from that start costs at least $c+1$, and we can
+always take $c=1$.
+
+In a stack of copies, each waiting only on its immediate predecessor,
+opening gate $j$ when gates $1$ through $j$ start closed costs at least
+$j$. Number the bottom level $1$. If a run opens one copy for $b$ marks,
+starting each copy there and playing that run from bottom to top opens
+the first $j$ gates for $jb$ marks.
+\end{theorem}
+
+\begin{proof}
+A comparison in both entries is reflexive and transitive because each
+comparison is. At most one entry changes. That entry cannot fall and
+its own price covers any strict rise. Run a rising lower word with the
+upper machine idle to witness a strict rise of the pair. If a lower
+word opens the gate, follow it by any upper instruction that raises
+the upper record from its start. The lower word has left that start intact.
+
+Lower moves preserve a yes and upper moves leave the lower state alone.
+While the answer is no, even a paid upper attempt leaves both states
+unchanged. Read off just the lower moves before the first effective upper
+move. They give the very same lower history with the pauses removed, so
+they cost at least $c$. The first change from no to yes is a strict rise.
+If the old record had reached or passed the new one, persistence would
+already have given yes at the old one. This proves the bound of one
+downstairs. A strict rise upstairs requires some strict upper step,
+since comparisons in both directions pass along a finite list. That
+step adds at least one more mark. Two cups initially down, each with
+a one-mark instruction to turn it up, attain two.
+
+Use a persistent question upstairs too. Turning its no to yes is again
+a strict rise. Work backwards from the first yes at level $j$. Each
+preceding gate had to turn earlier. These are $j$ different paid moves.
+In the proposed forward play each gate stays open for the whole run of
+the next copy. Each copy therefore follows its own run at its own price.
+One-mark cups attain the lower bound at every height.
+\end{proof}
+
+\begin{proposition}[Reading more than the yes]\label{spec:frozen-read}\kind{shown}
+Allow an admitted upper instruction to read the lower record. If every
+lower step after permission leaves that record fixed, every admitted
+read agrees with the final lower record of the run. Keeping permission
+alone does not suffice.
+\end{proposition}
+
+\begin{proof}
+From the read onward each lower step preserves the value by the extra
+rule and each upper step by construction. For a counterexample open
+the gate when the first of two cups turns up. Read the row, then turn
+up the second cup. The gate still says yes.
+\end{proof}
+
 \input{surrounding_levels.tex}
 
 \input{point_at_handoff.tex}
@@ -2642,6 +2743,11 @@ $\kappa$ passes only at states where the box is up, no run from a clean start ra
 Let the run be $s_0,s_1,\dots$ with the box down at $s_0$, and let the raise be the step from $s_j$ to
 $s_{j+1}$. Since the box never comes down, it is down at $s_0,\dots,s_j$ and up from $s_{j+1}$ on, so there is no
 second raise. The passing check is a step from $s_k$ to $s_{k+1}$ with $k<j$, and $k+1\le j$.
+Thus both ends of the check are down. If a passing check implies
+the claim is true where the check begins, a claim requiring an up
+box cannot earn the first raise either. Without that condition a
+checker could always pass, even on the claim that the box is up.
+Let it leave the down box untouched, then stamp on that pass.
 \end{proof}
 
 \argued{sec:diagonal}
@@ -2654,6 +2760,19 @@ compute.
 \end{remark}
 
 \argued{sec:diagonal}
+\begin{proposition}[What a scrap of history can certify]\label{spec:scrap}\kind{shown}
+Suppose a history can stay put at any tick. If its last observed record
+has a permitted strictly higher next record, a test using only the
+observed stretch cannot soundly certify on that stretch that the
+record will never change again.
+\end{proposition}
+
+\begin{proof}
+Copy the stretch twice. Leave the first copy alone forever. Take the
+higher step on the second and then leave it alone. Both copies obey the
+rules. A yes on the common stretch accepts the second copy too.
+\end{proof}
+
 %=============================================================================
 \section[Five real systems (book chapter 18)]{Five real systems}\label{spec:ch18}
 

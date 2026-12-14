@@ -15,6 +15,8 @@ REPORTS = {
     "TwoDials": ("endpoint", "pair"),
     "WireBend": ("gap_deriv", "slope_deriv", "binary"),
     "InverseGain": ("trial", "optimum", "order", "bend", "limit"),
+    "ShiftedGain": ("formula", "symmetric", "lower", "unique", "onto", "inc", "mix",
+                    "square", "solution", "comparison", "shifted"),
     "BlockGain": ("diagonal", "compress", "average_signs", "normalize", "arbitrary",
                   "induction_step"),
 }

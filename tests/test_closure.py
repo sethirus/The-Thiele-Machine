@@ -1170,3 +1170,82 @@ def test_twelve_places_needs_kernel_and_actual_walk(monkeypatch):
         assert calls[0][1] == str(gate.ROOT / directory / "check_twelve.py")
     assert {"tests/test_wide_tree_cards.py", "tests/test_tree_ranks.py",
             "--strict-backends", "--require-passes"} <= set(calls[1])
+
+
+def test_gate_replay_requires_exact_assumptions_and_kernel(tmp_path, monkeypatch):
+    from research.frame import check_gates as batch
+
+    assert {"Gates.strict_bill", "Gates.tight"} <= batch.SPEC["spec:standing"]
+    assert "Gates.final_read" in batch.ROWS["58h"]
+    assert "Gates.both_ends" in batch.ROWS["62"]
+    assert "Gates.scrap" in batch.ROWS["63a"]
+    for key, names in batch.CLAIMS.items():
+        review = gate.REVIEWS[key]
+        assert names and review.replay.key == key
+        assert review.replay.script == "research/frame/check_gates.py"
+        assert set(batch.SOURCES.values()) <= review.files.keys()
+
+    wanted = set.union(*batch.CLAIMS.values())
+    closed = "Closed under the global context\n" * len(wanted)
+
+    def simulate(cmd, **kwargs):
+        assert kwargs["check"]
+        if cmd[0] == "coqchk":
+            assert set(cmd[2:]) == set(batch.SOURCES)
+            raise subprocess.CalledProcessError(1, cmd)
+        return subprocess.CompletedProcess(cmd, 0, stdout=output)
+
+    monkeypatch.setattr(batch.subprocess, "run", simulate)
+    for output in ("", closed.replace("Closed under the global context", "Axioms", 1)):
+        with pytest.raises(ValueError):
+            batch.reports(tmp_path)
+    output = closed
+    with pytest.raises(subprocess.CalledProcessError):
+        batch.reports(tmp_path)
+    statements = (tmp_path / "Reports.v").read_text().splitlines()[1:]
+    assert statements == [f"Print Assumptions {name}." for name in sorted(wanted)]
+
+
+def test_shared_files_are_read_once_per_pass_but_checked_for_each_claim(monkeypatch):
+    from pathlib import Path
+
+    items = gate.inventory(gate.ROOT)
+    reviews = {k: gate.REVIEWS[k] for k in ("L-58a", "L-58b")}
+    read = Path.read_bytes
+    calls = []
+
+    def observe(path):
+        calls.append(path)
+        return read(path)
+
+    monkeypatch.setattr(Path, "read_bytes", observe)
+    gate.validate(gate.ROOT, items, reviews)
+    book = gate.ROOT / gate.BOOK
+    assert calls.count(book) == 1
+    second = reviews["L-58b"]
+    reviews["L-58b"] = replace(second, files={**second.files, gate.BOOK: "0" * 64})
+    with pytest.raises(ValueError, match="L-58b: evidence changed"):
+        gate.validate(gate.ROOT, items, reviews)
+    assert calls.count(book) == 2
+
+
+def test_reject_edit_during_shared_read(tmp_path, monkeypatch):
+    from pathlib import Path
+
+    items = gate.inventory(gate.ROOT)
+    review = gate.REVIEWS["L-58b"]
+    for name in review.files:
+        target = tmp_path / name
+        target.parent.mkdir(parents=True, exist_ok=True)
+        target.write_bytes((gate.ROOT / name).read_bytes())
+    read = Path.read_bytes
+
+    def edit(path):
+        data = read(path)
+        if path == tmp_path / gate.BOOK:
+            path.write_bytes(data + b"changed")
+        return data
+
+    monkeypatch.setattr(Path, "read_bytes", edit)
+    with pytest.raises(ValueError, match="changed during validation"):
+        gate.validate(tmp_path, items, {"L-58b": review})

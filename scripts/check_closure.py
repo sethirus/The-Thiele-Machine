@@ -129,7 +129,7 @@ def inventory_digest(items: dict[str, Obligation]) -> str:
 
 
 # Review inventory additions explicitly. Never rebaseline to remove an obligation.
-INVENTORY_DIGEST = "41c8499db156c38fb8df302f8e84bcfcad034cbda483bca4f70d6e8ec162e5b1"
+INVENTORY_DIGEST = "03865bf61d47169cc73986d5cc827c5c77160eb7ccf5930102a0704a8bdfea39"
 
 
 @dataclass(frozen=True)
@@ -1033,8 +1033,8 @@ def replay_voting(root: Path) -> str:
 
 WRITTEN = {
     BOOK: "324226a821d6734781cd25e6dec31d9e220bea2fbc21035fb8c17677fc957c41",
-    SPEC: "c24c71029a63b67ed44e986e29a1d72fc12505733eedf0b0acef6c358748d515",
-    MAP: "3b276446e866273f249db41dad329078e166f7200359ce26bea31b7fdd83c3da",
+    SPEC: "ea7b54f1be9f64687823aa7a094bd2039aa7f782e9ff8ab9127079e769a33ac4",
+    MAP: "52920d803a96865c59137a96617443113694a9a51a6f0903be8b3b798274424b",
 }
 
 TREE_BRANCHES = {
@@ -1721,6 +1721,44 @@ STOPPING_SCOPES = {
     "X:thiele_machine_math_spec:spec:toll-follows": "610cf8fb100b1002d816b51cb2cceef502610da6dd34514571ff64c422a1da11",
 }
 
+GATE_EVIDENCE = {
+    **WRITTEN,
+    "research/frame/check_gates.py": "1f8d559353d9cf6775408c0174c03d06eb0503ac520e5f57b6c673d5c3fc0a7a",
+    "research/frame/gates.md": "8bc35a8c57d4f7bac36e33db25fa2d765cbb79762684e8a37d4daee878d813a0",
+    "monograph/checks/ch11_free_moves_leave_it.v": "89d973109072d28360ab88f4bd1d467ce37b42f73d2cbba07b5ed9fbd86d8caa",
+    "monograph/checks/ch14_reset_wire.v": "f04e4a81fca27707a97eb5b5f1ccafcd7259ebdb781980a080ee7a8f1ba2bcf5",
+    "monograph/checks/ch14_one_change.v": "167ab7111feb85ef3b86cf8fdee72fc18bd508f7d7e54f86e20d1a90dc33f703",
+    "monograph/checks/ch14_a_cup_says_yes.v": "95203c0936b3d37d7299a4a402577fb1fd33842c203f252a9b61dccc2bf9ac8e",
+    "monograph/checks/ch16_the_next_level.v": "bd452b2fabb4e382f13a21f9720099c1fd0ae4f1ede179929ffd8bc545121555",
+    "monograph/checks/ch17_cannot_rest_on_itself.v": "e9ced06a900949565a33c3cfcf50e9d33831f86e3db381051bd846f2d243e0b3",
+    "research/frame/Gates.v": "518e3d1ce6ab6f8eb26e86e791b81ad986dc094723c1fe8f3a22953a9402028b",
+}
+
+GATE_SCOPES = {
+    "L-42b": "a5cb0d4196427035018c7f5bd9245a47d2cc03bf7d278e98606fc8334aeed177",
+    "L-48b": "edbbaa1beb473b07130391b884e39266ae03dd3e102886b26cb725caf74a9932",
+    "L-50a": "da83d3e8632e12a57e55b4ad0c6b5e2bf43c7462931e2c1238fcdee3e8dc4c1d",
+    "L-50b": "1969f0c1ae07cae361dc849b132c2786950537f82ec03122919cd792f4b77ac3",
+    "L-58a": "c54eb68ca05e756ea07af81cfbc7190ec25caa799500fcdbaa54b0ef1ba23924",
+    "L-58b": "654b5a155a07341397c47fd43d5b2d9eb86329ab1631862caeba85743df6858e",
+    "L-58c": "0c40cb29affac11a125b61e28d9e482d09646fa1cba6aa97e65dcad70d1ba4e1",
+    "L-58d": "b4fbd3714e3bc023e0c434876e194097b34def4c0b9817d5143a58a55aaf9e22",
+    "L-58e": "f0b5b68278848a85dcf0ed28f8d0e96557e15038b384ac6490ad72fc5dbdc50e",
+    "L-58f": "ce59583c1f605ed4ac86b1e22ee9ebd7f5154ace507c0497614be61457f16e38",
+    "L-58g": "fd7edf161c40af35f68350a4869c42da9c6a9db11f9cfa2a5fc88488e9c1ae1f",
+    "L-58h": "058568718d05f76dd58945494a8700dbec25f19b15db089d11ddec33b7fbb688",
+    "L-62": "0ac56e62773ed8d7343798a3ae8e73e70d4419d9acba499553662d3f9a3e33f1",
+    "L-63a": "1a1148c15220b8a9604efd8948e4f322d560cedb8a973a15cf409cfe65ffb46c",
+    "X:thiele_machine_math_spec:spec:return-arrows": "498f306c80ebd2fac370e84b6c5f72260ed0f816347a9841b67ca02d40476215",
+    "X:thiele_machine_math_spec:spec:reset-wire": "c01ab2feb173b873719c841f83f78415d5b88c4c257140091c8be0ec7e8f996b",
+    "X:thiele_machine_math_spec:spec:one-change": "b95a8bd783f9de2f303242ad46eb77307f5e2891cde46a2cc45cfe928ee64686",
+    "X:thiele_machine_math_spec:remark-after-spec:one-change": "36adb1a08aa79ae224d58d31a4a34aaa44b36eebefe32723d040c41788fa7109",
+    "X:thiele_machine_math_spec:spec:standing": "c8d6036fecbc3bf6429098fec3b35768cdb8e58c1b1801f6b398e43ffe3cbd20",
+    "X:thiele_machine_math_spec:spec:frozen-read": "b7a1a989e6ed8a197309a6c4cfa68d8076e816d68389efa953d583faf17b24e2",
+    "X:thiele_machine_math_spec:spec:grounded": "031438547980808369af4e694d2e88b1c773b5c9654fb096456da0ce089f1ba7",
+    "X:thiele_machine_math_spec:spec:scrap": "515b8084ed78d990d730ec9a3255241a6e0268c72ab9ffe31983707c15d1c25f",
+}
+
 PRICE_EVIDENCE = {
     **WRITTEN,
     "research/frame/check_prices.py": "601c653e491e40ee3a3f002ad795896971221cdb60e356f8f34b9f17d4017ce2",
@@ -1945,6 +1983,8 @@ KEEPING_SCOPES = {
 REVIEWS = {
     **{key: Review(scope, STOPPING_EVIDENCE, BatchReplay("research/frame/check_stopping.py", key))
        for key, scope in STOPPING_SCOPES.items()},
+    **{key: Review(scope, GATE_EVIDENCE, BatchReplay("research/frame/check_gates.py", key))
+       for key, scope in GATE_SCOPES.items()},
     **{key: Review(scope, PRICE_EVIDENCE, BatchReplay("research/frame/check_prices.py", key))
        for key, scope in PRICE_SCOPES.items()},
     **{key: Review(scope, KEEPING_EVIDENCE, BatchReplay("research/frame/check_keeping.py", key))
@@ -3112,9 +3152,22 @@ RESEARCH_DEPENDENCIES = {
 }
 
 
+def evidence_stamp(root: Path, name: str):
+    path = (root / name).resolve()
+    if root not in path.parents or not path.is_file():
+        raise ValueError(f"invalid evidence {name}")
+    info = path.stat()
+    if not info.st_size:
+        raise ValueError(f"invalid evidence {name}")
+    return path, info.st_dev, info.st_ino, info.st_size, info.st_mtime_ns, info.st_ctime_ns
+
+
 def validate(root: Path, items: dict[str, Obligation], reviews: dict[str, Review]) -> None:
     if not items or inventory_digest(items) != INVENTORY_DIGEST:
         raise ValueError("Inventory changed. Inspect the register and ledger diff for lost or narrowed work")
+    # The book and proof files recur across hundreds of claims. Share reads
+    # only within this pass. After replay validate() starts from zero again.
+    stamps, hashes = {}, {}
     validated = set()
     for key, review in reviews.items():
         if key == "ODD-CLOCK" and not {"DURATION", "L-91i"}.issubset(review.requires):
@@ -3145,12 +3198,16 @@ def validate(root: Path, items: dict[str, Obligation], reviews: dict[str, Review
             if not any(path.endswith((".v", ".lean")) for path in review.files):
                 raise ValueError(f"{key}: missing formal evidence")
         for name, expected in review.files.items():
-            path = (root / name).resolve()
-            if root not in path.parents or not path.is_file() or not path.stat().st_size:
-                raise ValueError(f"{key}: invalid evidence {name}")
-            if sha256(path.read_bytes()).hexdigest() != expected:
+            if name not in hashes:
+                stamps[name] = evidence_stamp(root, name)
+                hashes[name] = sha256(stamps[name][0].read_bytes()).hexdigest()
+            if hashes[name] != expected:
                 raise ValueError(f"{key}: evidence changed, review {name} again")
         validated.add(key)
+    for name, stamp in stamps.items():
+        if evidence_stamp(root, name) != stamp:
+            raise ValueError(f"evidence changed during validation: {name}")
+
 
 
 def print_register(items: dict[str, Obligation], reviews: dict[str, Review]) -> None:

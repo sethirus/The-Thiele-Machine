@@ -32,6 +32,15 @@ on any mismatch. Each result has the following scope.
   product. The sign in **part** is negative because the resolvent is
   subtracted. The positive weights include the two integrals on the unit
   interval and a finite cutoff in the logarithm integral.
+* [ShiftedGain](ShiftedGain.lean) supplies that form on complex square
+  matrices of every finite size. For a positive semidefinite X, a dial s
+  between zero and one inclusive and r strictly positive, the operator
+  sending Z to (1−s)XZ + sZX + rZ is symmetric in the real trace pairing.
+  Its quadratic form dominates r times the squared norm. Thus it has a
+  unique solution Z for each right side T. The negative real trace of T*
+  times this solution is increasing in the positive semidefinite order
+  and concave in X. The proof constructs the solution before using the
+  square expansion. It never inverts an unshifted singular operator.
 * [BlockGain](BlockGain.lean) handles the two uses of concavity, the
   coordinate estimates by Cauchy–Schwarz, trace normalization, the reduction
   for an arbitrary corner and the combination of the induction bounds.
@@ -50,8 +59,8 @@ on any mismatch. Each result has the following scope.
 ## What still has to be checked
 
 Row 91o stays open. Formalize the trace Hessian on the fixed space of
-matrices, including repeated eigenvalues. Implement the shifted positive
-forms and the convergence of the integrals there. Show the sign average
+matrices, including repeated eigenvalues. Prove the convergence of the
+integrals of the shifted forms there. Show the sign average
 and singular-value reduction on the actual blocks, including the limit
 at a zero eigenvalue. Prove the trace weights for the Pauli generator,
 the moment derivative, the combination across all wire counts and the
