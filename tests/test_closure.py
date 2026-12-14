@@ -22,10 +22,10 @@ def test_inventory_covers_every_printed_row():
     }
     assert {key for key in items if key.startswith("L-")} == ledger
     assert {gate.LEVER_STATEMENT, "X:sealed_dephasing:theorem", "X:room_time_erasure:spec:prices"} <= items.keys()
-    assert {"L-T35", "L-91b", "L-117k", "RETURN-44", "RETURN-69", "TREE-WEAVE", "TREE-CARDS", "TREE-PHOTO", "TREE-NINE", "TREE-ROUTES", "TREE-TEN", "TREE-SPARE", "TREE-SEVEN", "TREE-MERGE", "TREE-RANKS", "TREE-BRANCHES", "TREE-FILL", "TREE-ELEVEN", "TREE-PRUNE", "TREE-PLAN", "MIRROR", "PHASE-CUT", "PHASE-CODE", "L-91d", "REFILL", "L-91e", "WIDTH", "MASKS", "CARD-PAIR", "MEMORY", "APPOINTMENT", "L-91f", "L-91g", "L-91h", "PHASE-ORBITS", "PHASE-GENERAL", "SYNTHESIS", "BREAKTHROUGH", "ADVANCE"} <= items.keys()
+    assert {"L-T35", "L-91b", "L-117k", "RETURN-44", "RETURN-69", "TREE-WEAVE", "TREE-CARDS", "TREE-PHOTO", "TREE-NINE", "TREE-ROUTES", "TREE-TEN", "TREE-SPARE", "TREE-SEVEN", "TREE-MERGE", "TREE-RANKS", "TREE-BRANCHES", "TREE-FILL", "TREE-ELEVEN", "TREE-PRUNE", "TREE-PLAN", "MIRROR", "PHASE-CUT", "PHASE-CODE", "L-91d", "REFILL", "L-91e", "WIDTH", "MASKS", "CARD-PAIR", "MEMORY", "APPOINTMENT", "L-91f", "L-91g", "L-91h", "L-91i", "DURATION", "PHASE-ORBITS", "PHASE-GENERAL", "SYNTHESIS", "BREAKTHROUGH", "ADVANCE"} <= items.keys()
 
 
-@pytest.mark.parametrize("key", ["L-T35", "TREE-CLEAN", "TREE-WEAVE", "TREE-CARDS", "TREE-PHOTO", "TREE-NINE", "TREE-ROUTES", "TREE-TEN", "TREE-SPARE", "TREE-SEVEN", "TREE-MERGE", "TREE-RANKS", "TREE-BRANCHES", "TREE-FILL", "TREE-ELEVEN", "TREE-PRUNE", "TREE-PLAN", "MIRROR", "PHASE-CUT", "PHASE-CODE", "L-91d", "REFILL", "L-91e", "WIDTH", "MASKS", "CARD-PAIR", "MEMORY", "APPOINTMENT", "L-91f", "L-91g", "L-91h", "PHASE-ORBITS", "PHASE-GENERAL", "SYNTHESIS", "BREAKTHROUGH", "ADVANCE", "X:sealed_dephasing:theorem"])
+@pytest.mark.parametrize("key", ["L-T35", "TREE-CLEAN", "TREE-WEAVE", "TREE-CARDS", "TREE-PHOTO", "TREE-NINE", "TREE-ROUTES", "TREE-TEN", "TREE-SPARE", "TREE-SEVEN", "TREE-MERGE", "TREE-RANKS", "TREE-BRANCHES", "TREE-FILL", "TREE-ELEVEN", "TREE-PRUNE", "TREE-PLAN", "MIRROR", "PHASE-CUT", "PHASE-CODE", "L-91d", "REFILL", "L-91e", "WIDTH", "MASKS", "CARD-PAIR", "MEMORY", "APPOINTMENT", "L-91f", "L-91g", "L-91h", "L-91i", "DURATION", "PHASE-ORBITS", "PHASE-GENERAL", "SYNTHESIS", "BREAKTHROUGH", "ADVANCE", "X:sealed_dephasing:theorem"])
 def test_deleting_a_requirement_invalidates_inventory(key):
     items = gate.inventory(gate.ROOT)
     del items[key]
@@ -290,9 +290,11 @@ def test_deadline_proof_requires_all_three_plays_and_prices():
 @pytest.mark.parametrize("key,required", [
     ("SYNTHESIS", {"FRAME", "MIRROR", "PHASE-GENERAL"}),
     ("MEMORY", {"L-92c", "APPOINTMENT"}),
+    ("L-91b", {"MEMORY"}),
     ("WIDTH", {"REFILL", "SYNTHESIS"}),
     ("MASKS", {"WIDTH"}),
     ("CARD-PAIR", {"MASKS"}),
+    ("DURATION", {"CARD-PAIR"}),
     ("ADVANCE", {"SYNTHESIS"}),
     ("BREAKTHROUGH", {"SYNTHESIS", "ADVANCE"}),
 ])
@@ -706,3 +708,12 @@ def test_memory_replay_blocks_partial_checks(monkeypatch, stage):
     if stage == 3:
         assert {"--require-passes", "--strict-backends", "tests/test_appointment.py", "tests/test_enlargement.py",
                 "tests/test_room_budget.py"} <= set(calls[2])
+
+def test_memory_claim_separately_pins_ledger_evidence():
+    from research.frame.check_memory import SOURCES
+
+    claim = gate.REVIEWS["L-91b"]
+    assert claim.requires == ("MEMORY",)
+    assert {"monograph/checks/" + name for name in SOURCES} <= claim.files.keys()
+    assert {"research/frame/check_memory.py", "tests/test_memory_reports.py",
+            "monograph/checks/ch21_dephasing.py"} <= claim.files.keys()

@@ -129,7 +129,7 @@ def inventory_digest(items: dict[str, Obligation]) -> str:
 
 
 # Review inventory additions explicitly. Never rebaseline to remove an obligation.
-INVENTORY_DIGEST = "9e472d23b4c7dd04a78e202974279ecd7ee9ace4e8da8e3e577fdbbf705e32d3"
+INVENTORY_DIGEST = "c0645cedde6a94b45e93a889ba431e47b7ae6c7e07b028deec654def6bb92f4b"
 
 
 @dataclass(frozen=True)
@@ -824,6 +824,15 @@ def replay_memory(root: Path) -> str:
     return "MEMORY"
 
 
+def replay_memory_claim(root: Path) -> str:
+    """Require the ledger's independent matrix, scalar and fresh-supply checks."""
+    subprocess.run([sys.executable, "research/frame/check_memory.py"], cwd=root, check=True)
+    room_cases(root, "tests/test_memory_reports.py", "tests/test_book_ledger.py",
+               "tests/test_book_checks.py::test_python_check_finds_no_failure[ch21_dephasing.py]",
+               "tests/test_room_budget.py::test_integer_certificates_for_printed_ceilings")
+    return "L-91b"
+
+
 def replay_width(root: Path) -> str:
     """Require both applications of the common finite bound and both limits."""
     subprocess.run(["lake", "build", "ThieleBook.LastLayer"], cwd=root / LEAN, check=True)
@@ -853,9 +862,9 @@ def replay_synthesis(root: Path) -> str:
 
 
 WRITTEN = {
-    BOOK: "bac6004e44e0a4738227ea22b52025d2be4ac2d6339f0b33a098da1589f9775b",
-    SPEC: "ec553f1ee26616af3799d50de1e678087e57a09fedfbe7e969a00bdcc3dda132",
-    MAP: "8a3d7e75a6e85e0747c781861db2125b621d7d80be340a38e0040cfd24f1c4fb",
+    BOOK: "0a72e0a6666e139c11c2669f6ec6d69e51785b6f9684ec144b69ed80e8d11541",
+    SPEC: "e9bd4a556fef4c3472e637e36528d205e1c29ad04c1960cfd693b4bc5f075e0d",
+    MAP: "29d2504470dfde23a554b1ab0f7b38d75ddc2a5c3081bbe527654f4c01854f70",
 }
 
 TREE_BRANCHES = {
@@ -1431,6 +1440,31 @@ REVIEWS = {
         },
         replay_memory,
         requires=("L-92c", "APPOINTMENT"),
+    ),
+    "L-91b": Review(
+        "d565458049eeeca2edb072c61a6daf75414ab09414b8a1d1cc3c981bb48548b5",
+        {
+            **WRITTEN,
+            "monograph/checks/ch21_dephasing.v": "ac967ee4cf2fe755e503731adeb55b974501b80a7394b34527e9d25b8b94063d",
+            "monograph/checks/ch21_blank_supply.v": "7dc8e768519e350472be71a3ef688cd99f3d8fde54c003d7269a3a90f6afee16",
+            "monograph/checks/quantum/vendor/spectral.v": "a333e74d32d6f4e912cc499e824252409430b5fc0121c4c9826d76f63e5bc356",
+            "monograph/checks/ch21_matrix_resolvent.v": "0ef9ab753ab948f7e14391d3769256760a5fadb3ec18dca42c2c370b2654d8b5",
+            "monograph/checks/quantum/hermitian_resolvent.v": "84b079043b20aa2703ef5c434642b8ee2020a3f3db0b4c3b903566efb7e08825",
+            "monograph/checks/ch21_dephasing_share.v": "e3bb1fd8c3f54088455aecc7fbddbb1a1d63a8066ee402fdff34df15519bd383",
+            "monograph/checks/ch21_tensor_layer.v": "a790b934c857acf6cc10dabf553bfa8831f773381e35a90142563ce324c6eba7",
+            "monograph/checks/ch21_dephasing_after_the_tick.v": "d64c0f134e6c8e06bec284f9ebc706e8bd6493b8d348cba7256e62f822d55859",
+            "monograph/checks/quantum/entropy_from_matrices.v": "bf8aa1b5f2342e3590fa9387882437a5ab2df018475fd1614d4719c8c3feec70",
+            "monograph/checks/ch21_dephasing.py": "417a9050c52a648b9b50cb00f2a383e696e54ac132d9bfb27197d6ce073bf477",
+            "research/frame/check_memory.py": "62ada1af5ec9988cdeb158afd5b59ea7c99a4c540de02cfc8f27336e64989af5",
+            "tests/test_memory_reports.py": "765a0081ef77cb765344a5aeb171e8c8918e860c2ae09425a04295916dc2e357",
+            "tests/test_book_ledger.py": "491d1d6dc8f10901976ea32e8388111cd4caf35bc604fe46048d2e194b8bf79c",
+            "tests/test_book_checks.py": "784a34ba66fd62ac7e4a32a686b021f84090426be7bb34c3c6be6c3f627410e2",
+            "tests/test_room_budget.py": "f6f7ce4ec8f60717667d849ec7bf71e803bbb7268e886fc3fd2f491a4a6d1f81",
+            "tests/conftest.py": "f6ee292b3b13e5e3edc328a163430e0fc7d6e06bde711b256fb247ae80a55522",
+            "research/papers/sealed_dephasing.tex": "714c13094384bc74e24eb30efb991e22fd4ca33c540ae8b07dc359e3bc0271bc",
+        },
+        replay_memory_claim,
+        requires=("MEMORY",),
     ),
     "WIDTH": Review(
         "1c9fff76c27abbe32366773f09132cc16ed12f816b872fbc4fa12139fb33e960",
@@ -2098,9 +2132,11 @@ REVIEWS = {
 RESEARCH_DEPENDENCIES = {
     "SYNTHESIS": {"FRAME", "MIRROR", "PHASE-GENERAL"},
     "MEMORY": {"L-92c", "APPOINTMENT"},
+    "L-91b": {"MEMORY"},
     "WIDTH": {"REFILL", "SYNTHESIS"},
     "MASKS": {"WIDTH"},
     "CARD-PAIR": {"MASKS"},
+    "DURATION": {"CARD-PAIR"},
     "ADVANCE": {"SYNTHESIS"},
     "BREAKTHROUGH": {"SYNTHESIS", "ADVANCE"},
 }

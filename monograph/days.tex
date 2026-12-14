@@ -1,0 +1,52 @@
+\clearpage
+\subsection{One morning and a long summer}
+
+Try it for just one morning. I'll give you the box that keeps half
+the pair and ask you to make me a watchman. This time we can go
+either way.
+
+You get to see the whole row of changes on a card that started
+at zero. Imagine making just those changes of sign on the box.
+How often would the returned pair fail? Ring with that chance.
+That's a legal rule for the watchman. It's a list of numbers,
+one for each row. A fair replacement gives him fair rows, and
+we saw that fair sign changes wash out the pair. So he rings
+at least half the time on replacements. With real flips his
+false alarm chance is exactly the failure chance of the box.
+
+That costs him at least $q$, even with the best box you could
+give him. The vote achieves a score of at least $1-q$ for the pair
+without a single wipe. So the best score is \emph{exactly} $1-q$,
+including at even widths. You can check the upper bound in
+Two bad votes too. Start at $c=1$ and use the middle multiplier.
+The rows we ring on contribute $q$ to $l$, the others $s/2$.
+
+\paragraph{Can the difference last?}
+We saw a gap at a million mornings. Perhaps we picked just
+the right million. Fix the flip chance and margin again.
+Write $A=1/2-\delta$ for the alarm allowance. Give me any
+sufficiently large odd width. I can keep the pair for at least
+$1+A/4$ times as long as \emph{any} reader can last at that width.
+
+Here's the trick. Take the last even number $T$ of mornings with
+$Tq\le A+A^2/2$. There is a last one since all the places can
+flip together, so $q>0$. Make the width large enough that
+$q\le A^2/8$. We can, since the voting bound
+$(2\sqrt{p(1-p)})^n$ tends to zero. Missing the next even number
+costs us at most $2q$, so
+\[
+       0<A+A^2/4\le x=Tq\le A+A^2/2<1 .
+\]
+Any reader lasting $r$ mornings needs $rq\le A$. That gives
+$T\ge (1+A/4)r$. Can the box really last those $T$ mornings?
+
+Split the summer in half. Toss a coin with chance $2q$ of heads
+independently on each of $T/2$ mornings. The chance of any heads is
+at most $x$, so $(1-2q)^{T/2}\ge 1-x>0$. Square that in the
+formula for an even number of exchanges. Our score is at least
+\[
+   \frac{1+(1-x)^2}{2}=1-x+x^2/2\ge 1-A ,
+\]
+since $x\ge A$. We paid for $(T-1)(n-1)$ wipes.
+We compared two different promises all summer. The watchman
+can't take back yesterday's ring. I can turn the photograph over again.
