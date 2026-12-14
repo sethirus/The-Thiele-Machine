@@ -129,7 +129,7 @@ def inventory_digest(items: dict[str, Obligation]) -> str:
 
 
 # Review inventory additions explicitly. Never rebaseline to remove an obligation.
-INVENTORY_DIGEST = "dc04f9726c1e432345b5973d84789fab9e2b532c1ef63d2fcab9b69df9bd99fd"
+INVENTORY_DIGEST = "6031f174362b821277568da9555b35ce48865660f8f2a59e6fe973860f661395"
 
 
 @dataclass(frozen=True)
@@ -641,10 +641,19 @@ def replay_tall_return(root: Path) -> str:
     return "RETURN-69"
 
 
+def replay_sharing(root: Path) -> str:
+    subprocess.run([sys.executable, "research/uncomputation/tree_clock_tools/checked/check.py"],
+                   cwd=root, check=True)
+    room_cases(root, "tests/test_tree_sharing.py::test_interleavings_with_dips_and_restarts",
+               "tests/test_tree_sharing.py::test_printed_thirteen_places",
+               "tests/test_tree_sharing.py::test_equal_peak_profiles_can_need_different_continuations")
+    return "TREE-WEAVE"
+
+
 WRITTEN = {
-    BOOK: "89a04adc109c5cf81724d6abde52a43e392241050bc200270cbac0a2b02eb28d",
-    SPEC: "c89e2834a1d78907b07352f0b4204a5b79a28da3c4e3444aea30e742dac4e5f0",
-    MAP: "31ff708a38ef9f79171637aa6d232940e5c280eb18c2c9a0d1001a4ae6d779a3",
+    BOOK: "4139b6bc4cee014a2e95dd8e230fde7e3b86061dfa82c6a39338465ab34a96f9",
+    SPEC: "8f8293391c93c046d30b4712d220905e0dc321923878bbaceda5569f0546a4a6",
+    MAP: "f0dfa2c74fa2111a4ab046b45f3264ec3f2a821aec6c486c131dff2d051da0b7",
 }
 
 LEVER_EVIDENCE = {
@@ -1289,6 +1298,21 @@ REVIEWS = {
         TREE_EVIDENCE,
         replay_tall_return,
         requires=("T26-FULL", "RETURN-BASE", "RETURN-44"),
+    ),
+    "TREE-WEAVE": Review(
+        "faa6886a7c30d602341ad9b8c7aac17f24d64c8849fdc7468ffb8242def69ae2",
+        {
+            **WRITTEN,
+            "monograph/sharing.tex": "df7dab6e92e02b7cd90648f16974c99c917c588dfedf172ee83fea7eef0a751d",
+            "monograph/checks/ch22_tree_floors.v": "3af80d969bce8196b09b198d7d099bb1a50fac41c78872e305adb590acd81c6b",
+            "research/uncomputation/tree-clock.md": "911d593be034ce5b14428aa8a51c00457ac248518632af51458cd6b91e6d3813",
+            "research/uncomputation/tree_clock_tools/checked/Weave.v": "680c9ce257dc73ac15088ae4f0205ebf96738fbf6f4f8e1e661611e175a399ff",
+            "research/uncomputation/tree_clock_tools/checked/Thirteen.v": "782f70a810ca59ab050b6f147ab5ff24a28de78b6a048c87bc391fe5ddafceb3",
+            "research/uncomputation/tree_clock_tools/checked/check.py": "1f30527e9cd699dc3ac37fccdebd50ce17e03f7dc38153e83a13aff905270aff",
+            "tests/test_tree_sharing.py": "0f762250bd33d02e779b244fa78129731e392a3614c6d678c54353caeb7598b4",
+        },
+        replay_sharing,
+        requires=("REPLAY",),
     ),
 }
 

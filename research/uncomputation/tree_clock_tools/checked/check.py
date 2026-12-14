@@ -1,0 +1,28 @@
+"""Rebuild the sharing theorem and the height-six witness in a fresh directory."""
+from pathlib import Path
+from shutil import copyfile
+from subprocess import PIPE, run
+from tempfile import TemporaryDirectory
+
+HERE = Path(__file__).resolve().parent
+ROOT = HERE.parents[3]
+FLOORS = ROOT / "monograph/checks/ch22_tree_floors.v"
+
+
+def main():
+    with TemporaryDirectory(prefix="sharing-") as work:
+        sources = ((FLOORS, 7), (HERE / "Thirteen.v", 1), (HERE / "Weave.v", 2))
+        for source, count in sources:
+            copyfile(source, Path(work) / source.name)
+            print("Checking", source.name, flush=True)
+            proof = run(["coqc", "-q", source.name], cwd=work, check=True,
+                        text=True, stdout=PIPE)
+            if proof.stdout.splitlines() != ["Closed under the global context"] * count:
+                raise RuntimeError(f"{source.name} unexpected assumptions report\n{proof.stdout}")
+        run(["coqchk", "-bytecode-compiler", "yes", "-silent", *(source.stem for source, _ in sources)],
+            cwd=work, check=True)
+    print("Checked the sharing test and one 685-move clean play in 13 slots.")
+
+
+if __name__ == "__main__":
+    main()

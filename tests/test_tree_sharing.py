@@ -1,0 +1,115 @@
+"""Check the printed five walks against the independently compiled heap itinerary."""
+from itertools import product
+from pathlib import Path
+import re
+
+
+ROOT = Path(__file__).resolve().parents[1]
+CHECKS = ROOT / "research/uncomputation/tree_clock_tools/checked"
+
+
+def walk(h, slots, moves):
+    limit = 2 ** (h + 1) - 1
+    board = set()
+    for v in moves:
+        assert 0 <= v < limit
+        if 2 * v + 2 < limit:
+            assert {2 * v + 1, 2 * v + 2} <= board
+        board.symmetric_difference_update({v})
+        assert len(board) <= slots
+        yield board.copy()
+
+
+def embed(ancestor, steps):
+    # Remove the leading 1 of each one-based heap address and prefix the
+    # remaining directions with the address of this little tree's root.
+    return [int(bin(ancestor + 1) + bin(v + 1)[3:], 2) - 1 for v in steps]
+
+
+def test_printed_thirteen_places():
+    tex = (ROOT / "monograph/sharing.tex").read_text()
+    body = tex.split(r"\begin{verbatim}")[1].split(r"\end{verbatim}")[0]
+    assert re.findall(r"^[A-Z]$", body, re.M) == list("ABCDE")
+    parts = re.split(r"^[A-E]$", body, flags=re.M)[1:]
+    moves = []
+    expected = ((4, 13, 97, 1), (4, 11, 51, 11), (4, 12, 99, 1),
+                (4, 10, 52, 10), (5, 10, 140, 10))
+    for part, (h, slots, count, final) in zip(parts, expected, strict=True):
+        assert all(re.fullmatch(r"[0-9]{2}", pair) for pair in part.split())
+        seq = list(map(int, part.split()))
+        assert len(seq) == count
+        boards = list(walk(h, slots, seq))
+        assert 0 in boards[-1] and len(boards[-1]) == final
+        moves.append(seq)
+    a, b, c, d, e = moves
+    outward = embed(3, a) + embed(4, b) + [1] + embed(4, b[::-1])
+    other = embed(3, c) + embed(4, d) + [1] + embed(4, d[::-1])
+    visit = embed(2, e)
+    formal = (CHECKS / "Thirteen.v").read_text()
+    for name, path in (("outward", outward), ("visit", visit), ("other_outward", other)):
+        line = formal.split(f"Definition {name} : list nat := [")[1].split("].")[0]
+        assert list(map(int, line.split(";"))) == path
+    assert list(walk(6, 12, other))[-1] == {1, 3}
+    trip = outward + visit + [0] + visit[::-1] + other[::-1]
+    boards = list(walk(6, 13, trip))
+    assert len(boards) == 685 and boards[-1] == {0}
+    assert boards[199] == {1, 3}
+    assert boards[480] == {0, 1, 3}
+    assert len(boards[340]) == 13
+    assert all(0 not in board for board in boards[:340])
+    assert all(0 in board for board in boards[340:])
+
+
+def saved_peaks(loads):
+    high = {}
+    for a in loads:
+        high = {i: max(high.get(i, 0), a) for i in range(1, a + 1)}
+    return high.items()
+
+
+def grid(x, y, slots):
+    # The two indices may advance independently. Do not use the peak test.
+    reached = set()
+    for i, a in enumerate(x):
+        for j, b in enumerate(y):
+            if a + b <= slots and ((i, j) == (0, 0) or (i - 1, j) in reached
+                                    or (i, j - 1) in reached):
+                reached.add((i, j))
+    return (len(x) - 1, len(y) - 1) in reached
+
+
+def test_interleavings_with_dips_and_restarts():
+    paths = [(0,) + tail for n in range(4) for tail in product(range(4), repeat=n)]
+    for x, y in product(paths, repeat=2):
+        px, py = saved_peaks(x), saved_peaks(y)
+        required = max([max(x), max(y)] + [min(a + j, b + i)
+                                          for i, a in px for j, b in py])
+        assert grid(x, y, required)
+        if required:
+            assert not grid(x, y, required - 1)
+
+
+def test_equal_peak_profiles_can_need_different_continuations():
+    text = (ROOT / "research/uncomputation/tree-clock.md").read_text()
+    section = text.split("## When equal loads hide a difference")[1].split("## ")[0]
+    rows = [line.split("|")[1:4] for line in section.splitlines() if line.startswith("| 3,")]
+    assert len(rows) == 2
+    for (prefix, state, suffix), required in zip(rows, (6, 8), strict=True):
+        first = list(map(int, prefix.split(",")))
+        boards = list(walk(2, 4, first))
+        assert [len(b) for b in boards] == [1, 2, 3, 4]
+        start = boards[-1]
+        assert start == set(map(int, state.strip().strip("{}").split(",")))
+        moves = [int(t.strip().replace("−", "-")) for t in suffix.split(",")]
+        assert len(moves) == required
+        seen = list(walk(2, 4, first + list(map(abs, moves))))
+        for old, move in zip(seen[3:-1], moves, strict=True):
+            assert (abs(move) in old) == (move < 0)
+        assert seen[-1] == {0, 1, 2, 6}
+        layer = {frozenset(start)}
+        for _ in range(required):
+            assert all(0 not in b for b in layer)
+            layer = {b ^ {v} for b in layer for v in range(7)
+                     if (v in b or len(b) < 4) and
+                     (v >= 3 or {2 * v + 1, 2 * v + 2} <= b)}
+        assert any(0 in b for b in layer)
