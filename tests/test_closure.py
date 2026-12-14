@@ -22,10 +22,10 @@ def test_inventory_covers_every_printed_row():
     }
     assert {key for key in items if key.startswith("L-")} == ledger
     assert {gate.LEVER_STATEMENT, "X:sealed_dephasing:theorem", "X:room_time_erasure:spec:prices"} <= items.keys()
-    assert {"L-T35", "L-91b", "L-117k", "RETURN-44", "RETURN-69", "TREE-WEAVE", "TREE-CARDS", "TREE-PHOTO", "TREE-NINE", "TREE-ROUTES", "TREE-TEN", "TREE-SPARE", "TREE-SEVEN", "TREE-MERGE", "TREE-RANKS", "TREE-BRANCHES", "TREE-FILL", "TREE-ELEVEN", "TREE-PRUNE", "TREE-PLAN", "MIRROR", "PHASE-CUT", "PHASE-CODE", "L-91d", "REFILL", "L-91e", "WIDTH", "MASKS", "APPOINTMENT", "L-91f", "PHASE-ORBITS", "PHASE-GENERAL", "SYNTHESIS", "BREAKTHROUGH", "ADVANCE"} <= items.keys()
+    assert {"L-T35", "L-91b", "L-117k", "RETURN-44", "RETURN-69", "TREE-WEAVE", "TREE-CARDS", "TREE-PHOTO", "TREE-NINE", "TREE-ROUTES", "TREE-TEN", "TREE-SPARE", "TREE-SEVEN", "TREE-MERGE", "TREE-RANKS", "TREE-BRANCHES", "TREE-FILL", "TREE-ELEVEN", "TREE-PRUNE", "TREE-PLAN", "MIRROR", "PHASE-CUT", "PHASE-CODE", "L-91d", "REFILL", "L-91e", "WIDTH", "MASKS", "CARD-PAIR", "MEMORY", "APPOINTMENT", "L-91f", "L-91g", "PHASE-ORBITS", "PHASE-GENERAL", "SYNTHESIS", "BREAKTHROUGH", "ADVANCE"} <= items.keys()
 
 
-@pytest.mark.parametrize("key", ["L-T35", "TREE-CLEAN", "TREE-WEAVE", "TREE-CARDS", "TREE-PHOTO", "TREE-NINE", "TREE-ROUTES", "TREE-TEN", "TREE-SPARE", "TREE-SEVEN", "TREE-MERGE", "TREE-RANKS", "TREE-BRANCHES", "TREE-FILL", "TREE-ELEVEN", "TREE-PRUNE", "TREE-PLAN", "MIRROR", "PHASE-CUT", "PHASE-CODE", "L-91d", "REFILL", "L-91e", "WIDTH", "MASKS", "APPOINTMENT", "L-91f", "PHASE-ORBITS", "PHASE-GENERAL", "SYNTHESIS", "BREAKTHROUGH", "ADVANCE", "X:sealed_dephasing:theorem"])
+@pytest.mark.parametrize("key", ["L-T35", "TREE-CLEAN", "TREE-WEAVE", "TREE-CARDS", "TREE-PHOTO", "TREE-NINE", "TREE-ROUTES", "TREE-TEN", "TREE-SPARE", "TREE-SEVEN", "TREE-MERGE", "TREE-RANKS", "TREE-BRANCHES", "TREE-FILL", "TREE-ELEVEN", "TREE-PRUNE", "TREE-PLAN", "MIRROR", "PHASE-CUT", "PHASE-CODE", "L-91d", "REFILL", "L-91e", "WIDTH", "MASKS", "CARD-PAIR", "MEMORY", "APPOINTMENT", "L-91f", "L-91g", "PHASE-ORBITS", "PHASE-GENERAL", "SYNTHESIS", "BREAKTHROUGH", "ADVANCE", "X:sealed_dephasing:theorem"])
 def test_deleting_a_requirement_invalidates_inventory(key):
     items = gate.inventory(gate.ROOT)
     del items[key]
@@ -289,8 +289,10 @@ def test_deadline_proof_requires_all_three_plays_and_prices():
 
 @pytest.mark.parametrize("key,required", [
     ("SYNTHESIS", {"FRAME", "MIRROR", "PHASE-GENERAL"}),
+    ("MEMORY", {"L-92c", "APPOINTMENT"}),
     ("WIDTH", {"REFILL", "SYNTHESIS"}),
     ("MASKS", {"WIDTH"}),
+    ("CARD-PAIR", {"MASKS"}),
     ("ADVANCE", {"SYNTHESIS"}),
     ("BREAKTHROUGH", {"SYNTHESIS", "ADVANCE"}),
 ])
@@ -664,3 +666,43 @@ def test_width_replay_requires_limits_and_numerical_checks(monkeypatch, stage):
     if stage == 3:
         assert {"--require-passes", "--strict-backends", "tests/test_alarm_schedule.py", "tests/test_phase_width.py",
                 "tests/test_phase_refill.py"} <= set(calls[2])
+
+
+def test_memory_checks_the_enlargement_and_the_original_matrix_bound():
+    from research.frame.check_enlargement import CHECKS, SUPPLIES
+
+    review = gate.REVIEWS["MEMORY"]
+    modules = CHECKS | SUPPLIES
+    assert {"Site", "Linked", "OneReset", "Wipe", "Flow", "Sheets"} <= modules.keys()
+    files = {f"research/frame/{name}.lean" for name in modules}
+    assert files | {gate.BOOK, gate.SPEC, gate.MAP, "monograph/dephasing_resolvent.tex",
+                    "research/frame/enlargement.md", "research/frame/check_enlargement.py",
+                    "tests/test_enlargement.py"} <= review.files.keys()
+    items = gate.inventory(gate.ROOT)
+    for path in ("Site", "Linked", "Wipe", "Flow", "Sheets"):
+        changed = dict(review.files)
+        changed[f"research/frame/{path}.lean"] = gate.digest("only the marginal")
+        with pytest.raises(ValueError, match="evidence changed"):
+            gate.validate(gate.ROOT, items, {**gate.REVIEWS, "MEMORY": replace(review, files=changed)})
+
+
+@pytest.mark.parametrize("stage", [1, 2, 3])
+def test_memory_replay_blocks_partial_checks(monkeypatch, stage):
+    calls = []
+
+    def run(command, **kwargs):
+        assert kwargs["check"] is True
+        calls.append(command)
+        if len(calls) == stage:
+            raise subprocess.CalledProcessError(1, command)
+
+    monkeypatch.setattr(subprocess, "run", run)
+    with pytest.raises(subprocess.CalledProcessError):
+        gate.REVIEWS["MEMORY"].replay(gate.ROOT)
+    assert len(calls) == stage
+    assert calls[0] == ["lake", "build", "ThieleBook.LastLayer"]
+    if stage >= 2:
+        assert calls[1][1:] == ["research/frame/check_enlargement.py"]
+    if stage == 3:
+        assert {"--require-passes", "--strict-backends", "tests/test_appointment.py", "tests/test_enlargement.py",
+                "tests/test_room_budget.py"} <= set(calls[2])

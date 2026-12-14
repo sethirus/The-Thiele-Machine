@@ -64,6 +64,10 @@ The contents give the book's chapter number beside each title. Theorem numbers b
 
 \end{abstract}
 
+% Leave room between a number like 25.10 and its title.
+\makeatletter
+\renewcommand*\l@subsection{\@dottedtocline{2}{1.5em}{3.1em}}
+\makeatother
 \tableofcontents
 
 %=============================================================================
@@ -3374,6 +3378,7 @@ state with $R$, hence the same $\omega$ after decoding. At $p=1/2$ one layer giv
 \input{phase_refill.tex}
 \input{appointment.tex}
 \input{phase_width.tex}
+\input{mask_budget.tex}
 
 \begin{theorem}[How much room keeping takes]\label{spec:room} \kind{shown}
 Let $F:S\to S$ and let $Z\subseteq S$ be the states holding the fixed value, with $F(x)\in Z$ for every $x$.

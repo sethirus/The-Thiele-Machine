@@ -85,3 +85,41 @@ def test_equal_notes_and_parity_on_small_odd_words():
             for bit in (0, 1):
                 mid = unpack(bit*full ^ x)[0]
                 assert unpack(mid*full ^ y)[0] == bit ^ err
+
+
+def test_every_narrower_slot_against_the_same_price():
+    # Work directly with the card and decoder sums for every width.
+    # This does not use the argument about appending unused flips.
+    for largest, cut in [(88, 44), (78, 39), (78, 40), (78, 41)]:
+        s, floor = overlap(largest, cut)
+        for n in range(largest + 1):
+            mass = sum(comb(n, i)*min(F(3**(n-i), 4**n), s/2**n)
+                       for i in range(n+1))
+            assert floor <= mass <= 1
+            if largest == 88:
+                assert N*(mass-s/2) > F(1, 4)
+
+
+def test_printed_tail_interval_and_parity_bound():
+    q = sum(F(comb(87, i)*3**(87-i), 4**87) for i in range(44, 88))
+    assert 261 < 10**9*q < 262
+    assert 1-N*q/2 > F(869, 1000)
+    assert F(869, 1000)**2 > F(3, 4)
+    # Bernoulli on half the exponent of the signed difference,
+    # then square. (1-2q)^(N/2) >= 1-Nq > 0.
+    assert 1-N*q > 0
+    assert (1+(1-N*q)**2)/2 > F(3, 4)
+    for rounds in range(10):
+        counted = sum(comb(rounds, k)*q**k*(1-q)**(rounds-k)
+                      for k in range(0, rounds+1, 2))
+        assert (1+(1-2*q)**rounds)/2 == counted
+
+
+def test_card_to_pair_is_strict_at_one_width():
+    # An 87-place card has exactly the width of the voting circuit.
+    # The very same tail both breaks the alarm budget and meets the
+    # memory target. The decoder lower bound is for an allowed protocol.
+    q = sum(F(comb(87, i)*3**(87-i), 4**87) for i in range(44, 88))
+    assert N*q > F(1, 4)
+    assert 1-N*q >= F(73, 100)
+    assert (1+F(73, 100)**2)/2 > F(3, 4)

@@ -10,8 +10,8 @@ against the memory. Take the [two jobs](width.md) at a million
 rounds with flip probability and margin both 1/4. The card reader
 needs exactly **89** positions. For the pair **87** suffice
 and **78** cannot suffice. The interval from 79 to 87 is inclusive.
-This is a working proof for MASKS. Full replay, both printed
-editions and ledger review are still outstanding.
+The [printed proof](../../monograph/mask_budget.tex) is ledger
+91g. Its review and the clean combined replay are still pending.
 
 ## One ceiling, used twice
 
@@ -142,3 +142,34 @@ checks the coefficients both by polynomial multiplication
 and by binomial counts. Run from the repository root
 
     python3 -m pytest -q tests/test_mask_budget.py
+
+## Which facts does the machine check?
+
+[MaskCap](MaskCap.lean) proves the shared score ceiling.
+[MaskRound](MaskRound.lean) treats the sign change as a local
+channel, expands the measured score and proves the fair bound.
+[MaskBlock](MaskBlock.lean) iterates a cap on every decoder.
+[MaskSteps](MaskSteps.lean) checks the four-term bound and
+[MaskCount](MaskCount.lean) reduces the sums by flip count.
+
+[Exchange](Exchange.lean) identifies the action of a bad mask
+using its good complement. [Parity](Parity.lean) passes the
+changed joint state through the next channel and proves the
+even-vote lower bound with the actual reset count.
+[MaskDecision](MaskDecision.lean) connects the inequalities to
+the two job definitions. Its three-block theorem takes three
+lines of arithmetic as arguments. Its construction uses
+1−Tq ≥ 73/100 and Bernoulli's inequality for the half power
+of 1−2q. Squaring then gives more than half, so the even count
+has probability above 3/4.
+
+The finite integer comparisons are checked separately by
+[the rational tests](../../tests/test_mask_budget.py), including
+the same three lines for all widths through 78 and the alarm
+obstruction through 88. The tests also check the shorter
+two-block estimate on the page. The Lean results alone do
+not assert the numerical premises.
+
+    (cd monograph/checks/lean && lake build ThieleBook.LastLayer)
+    python3 research/frame/check_masks.py
+    python3 -m pytest --strict-backends --require-passes -q tests/test_mask_budget.py

@@ -1,0 +1,144 @@
+\clearpage
+\subsection{Two bad votes}
+
+If I pay you a dollar every time the bell rings by mistake, how
+much do I owe you for two mistakes? Two dollars. Now take a
+photograph, turn it upside down by mistake and do it again.
+Which way up is it?
+
+Go back to the million mornings. Keep the quarter chance of a
+flip in each place, independently, and the same two tests.
+I'll need exactly 89 places across for the watchman. For the
+pair I can manage with 87. I can rule out 78. That leaves nine
+possibilities for the first width that works.
+
+\paragraph{A trick with two piles of coins.}
+A row says which places flipped. With $i$ flips in $n$ places
+the chance of that particular row is $P=3^{n-i}/4^n$.
+With fair coins it's $U=1/2^n$. Lay the two lists side by side.
+Pick any $s\ge0$ and multiply the fair list by $s$. At each
+row take the smaller number. Call the sum of those numbers $l$.
+
+Now write a score between zero and $c$ on every row. Suppose its
+average with fair coins is at most half. Then
+\[
+  \text{average with our coins}\ \le\ s/2+(1-l)c .
+\]
+The part we took on each row fits inside the scaled fair list.
+So together those parts contribute at most $s/2$. What we left
+on our list weighs $1-l$ and earns at most $c$ per unit.
+If the machine has fewer than $n$ places, toss the extra coins
+and ignore them in scoring. Neither average changes.
+
+Here's how to do all the sums on these pages. Start with
+$b_0=3^n$ and use $b_{i+1}=b_i(n-i)/(3(i+1))$, just as before.
+Use $s=3^{n-k}/2^n$. The two columns agree at $k$ flips.
+Before that the scaled fair number is smaller. So
+\[
+   4^n l=3^{n-k}\sum_{i<k}\binom ni+\sum_{i=k}^n b_i .
+\]
+For the watchman write down the chance of \emph{silence} for
+each row, averaging over his choice of card and any coins he
+uses to read it. Fair flips give him a uniform card whatever he
+started with. He must ring at least half the time on those.
+Use $c=1$. Each morning therefore costs at least $l-s/2$ false
+alarms on average. Put $n=88$, $k=44$ in the sum. It gives
+$4\cdot10^6(l-s/2)>1$. Too many. We've already seen 89 work.
+
+\clearpage
+\paragraph{What do I write down for the pair?}
+Suppose that after today's noise and repairs no decoder can pass
+the final test with chance above $c$. Tomorrow I'll try one more
+round. Choose any decoder for tomorrow. For each row of flips
+write down its chance of passing after those flips and tomorrow's
+repairs.
+
+Can any of those numbers beat $c$? If so, I could do better
+today. I'd build that particular row of sign changes into today's
+decoder, followed by tomorrow's repairs and tomorrow's decoder.
+That's a perfectly good operation on the wires I have today.
+I never have to catch a coin in the act.
+
+The fair average is at most half. Fair sign changes wash out
+every entry between different memory words. Just pair the rows
+that differ in a place where the words disagree. Their signs
+cancel. That leaves a mixture of memory words, each with its
+own state of the safe. Local repairs and decoding keep it
+separable, so the half ceiling for the pair applies. Averaging
+with our coins gives the actual score by linearity.
+
+We can therefore start at one and replace $c$ by $s/2+(1-l)c$
+each day. Here's my arithmetic for 78 wires. I changed $k$
+twice, spending the three stretches in the order shown.
+\begin{center}
+\begin{tabular}{r r r r r}
+$k$ & days $D$ & $10^9 l$ above & $1000s/(2l)$ below & new $1000c$ \\
+\hline
+39 & 100000 & 7870 & 852 & 921 \\
+40 & 500000 & 2998 & 746 & 788 \\
+41 & 400000 & 1113 & 670 & 747
+\end{tabular}
+\end{center}
+To check a line, divide the third entry by a billion to get
+$d$ and the fourth by a thousand to get $h$. Check the two
+middle bounds with the sum for $l$. The update leaves $b=s/(2l)$
+fixed and multiplies the gap from $b$ by $1-l$. So after $D$
+days the ceiling is
+\[
+ b+(c-b)(1-l)^D
+ \ <\ h+\frac{c-h}{1+Dd+\binom D2d^2+\binom D3d^3}.
+\]
+Indeed, raising $b$ to $h$ raises the answer. Each time $c>h$
+on entry. And $(1-l)(1+d)<1$, so we can divide by the first
+four terms of $(1+d)^D$. The fraction and $h$ together come
+in below the last entry divided by a thousand. At the end
+we have at most $747/1000$. We needed $750/1000$.
+
+\clearpage
+\paragraph{Why I can stop at 87.}
+Write the input zero as 87 zeros and the input one as 87 ones
+in the voting basis, where a sign change exchanges zero and one.
+Take the majority and keep a note of the places that disagree
+with it. There are just as many possible notes as there are
+pairs of opposite words. Each pair gives one note, and the note
+picks out the pair. That's $2^{86}$ notes in 86 wires, with
+one wire left for the answer.
+
+Here's the bit that matters if you have half of a pair in
+your hand. Whatever the row of flips, the words for the two
+possible inputs still come out opposite. They give the very
+same note. So on that row the reversible rearrangement into
+answer and note, with no extra signs, takes
+\[
+  |0\rangle\longmapsto |e\rangle|\text{note}\rangle,
+  \qquad
+  |1\rangle\longmapsto |1-e\rangle|\text{note}\rangle ,
+\]
+where $e=1$ for a bad vote and zero otherwise. Take any
+combination of the two lines, even with different safe states
+beside them. The note still factors out. Wiping it leaves the
+answer alone. Wipe the 86 note wires between rounds and use
+them again for the next vote. That's $86(10^6-1)$ resets.
+Discard the last note and read the answer.
+
+What became of the upside down photograph? Every bad vote
+exchanges the two answers. Two exchanges restore the pair.
+Let $q=\sum_{i=44}^{87}b_i/4^{87}$ with $n=87$. This is the
+chance of a bad vote each time, independently. If the chance
+of an even count so far is $v$, the next one is
+$(1-q)v+q(1-v)$. Subtract a half and you see the distance
+from a half gets multiplied by $1-2q$. Starting at one, after
+$T$ votes the chance of an even count is
+\[
+                    \frac{1+(1-2q)^T}{2}.
+\]
+Every one of those afternoons passes.
+
+You can check 87 without raising anything to the millionth
+power. The integer sum gives $261<10^9q<262$.
+Even asking for no mistakes at all, we have at least
+$1-500000q$ chance in each half of the run. Multiply the two
+independent chances. The result beats $(869/1000)^2>3/4$.
+
+The two slots grow at the same leading rate. To tell them
+apart today I had to ask what happened to the second mistake.

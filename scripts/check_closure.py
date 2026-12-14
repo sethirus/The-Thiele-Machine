@@ -129,7 +129,7 @@ def inventory_digest(items: dict[str, Obligation]) -> str:
 
 
 # Review inventory additions explicitly. Never rebaseline to remove an obligation.
-INVENTORY_DIGEST = "c5c0034b0b1471702f87847cb94d2e8a920db485b1f6e91f701f079ce2c630c0"
+INVENTORY_DIGEST = "54070ed17e6f1f81e9952a29f358c9fce80030c1907ff7fde5c13f274c9eb4ea"
 
 
 @dataclass(frozen=True)
@@ -815,6 +815,15 @@ def replay_refill(root: Path) -> str:
     return "REFILL"
 
 
+def replay_memory(root: Path) -> str:
+    """Carry the actual joint state through the scheduled deliveries and decoder."""
+    subprocess.run(["lake", "build", "ThieleBook.LastLayer"], cwd=root / LEAN, check=True)
+    subprocess.run([sys.executable, "research/frame/check_enlargement.py"], cwd=root, check=True)
+    room_cases(root, "tests/test_enlargement.py", "tests/test_appointment.py",
+               "tests/test_room_budget.py", "tests/test_phase_lifetime.py")
+    return "MEMORY"
+
+
 def replay_width(root: Path) -> str:
     """Require both applications of the common finite bound and both limits."""
     subprocess.run(["lake", "build", "ThieleBook.LastLayer"], cwd=root / LEAN, check=True)
@@ -844,9 +853,9 @@ def replay_synthesis(root: Path) -> str:
 
 
 WRITTEN = {
-    BOOK: "e945c98eb884d14f0e7a6bbcdc9bc6eb47cc9f8acb3ace8d014c906e39f831c0",
-    SPEC: "7b21b23b6112d6dfb6e62231f521f6432c5435f17db3b8acaf541c02d73c13bb",
-    MAP: "ba54705712c50520554c2b405118fa7a3390654fda08be7529a2d4747ee7afd0",
+    BOOK: "cd52e8bce9ffcc662d43499f39b3b86f851360b3befabd8b040b72dc01b687bf",
+    SPEC: "c9aa310a2f1ba509c5a41cbdf3f02c628c5beaca8abf850e629da202eb9a6bfb",
+    MAP: "3b4cb644b330745aae2a4d6c7877e0e00088c9ee1274c036fe80d880a2022fa2",
 }
 
 TREE_BRANCHES = {
@@ -1396,6 +1405,32 @@ REVIEWS = {
         },
         replay_synthesis,
         requires=("FRAME", "MIRROR", "PHASE-GENERAL"),
+    ),
+    "MEMORY": Review(
+        "8a53c90f1c768c300da93d0f117edad39b207772353be56b37dce0de4d303cdc",
+        {
+            **REFILL_EVIDENCE,
+            "research/frame/Waiting.lean": "a418609b36adffddcab7d6c612348319bf65d34da2c8347976d2c24c0721cb60",
+            "research/frame/Blocks.lean": "797d3802cd5158d79a7319b513de1f2d8480454c903d52472d1c7da1e279c138",
+            "research/frame/Keep.lean": "8c61c2e8a2a8e3a9ad51929b32edefd109b863c7acdf25e8daf1e2b93c414e30",
+            "research/frame/Issue.lean": "6e04b01e7a79b5decf198e75668824a3c1cbe767c974158dc215b58f2df3fa04",
+            "research/frame/Retire.lean": "cb2a8a33a3bb090993ebda06c8bb321acf28f115d443550645de71fb8de8375a",
+            "research/frame/Boundary.lean": "52f1b3504c2290e307c6f8e72abe712efb57ce9022a5b63a3b6c2dfa371e5147",
+            "research/frame/Window.lean": "84e7499002d26428d4c6c7d233dd6856a547b16e4e484e9230f08b36dcc736ab",
+            "research/frame/Wipe.lean": "1ed179cc18d9cfb408ca2922d27f01ba927b0933b5d8d0678489a3935f5dd428",
+            "research/frame/Flow.lean": "0d5c847c6b2735d2c5e3a3a802148682acfaa8475d87301f42384b04259f5036",
+            "research/frame/Sheets.lean": "1f617d9ea5f18bb3cfa1684d316269284a4b9e328631f9b3f02e7d4cf6dd3e4a",
+            "research/frame/enlargement.md": "758549e7cf1b0e2e9a154beafa6b65f735fad833e07b993f729d101603e514e3",
+            "research/frame/check_enlargement.py": "04debf9293d6377960fef20b0071966699a15bde2dcc42991c8219879077bac6",
+            "monograph/checks/lean/README.md": "b5d4680044956c7ab9906963416b39b7d92d362f90fe269d6cb406fe133d3336",
+            "tests/test_enlargement.py": "bb39ff663ee8b6b915e91a9030e90acbea9a92deef38fe248e35eadc05337144",
+            "tests/test_appointment.py": "08ff00b2ae2f1563fedfb6c790f29fad3445738b6c3fd315917c37589f036dca",
+            "tests/test_room_budget.py": "f6f7ce4ec8f60717667d849ec7bf71e803bbb7268e886fc3fd2f491a4a6d1f81",
+            "monograph/appointment.tex": "3f0a714cd9477dc9f06601f73ac56443427ed582c57df0eddfba2ff9d0f816d4",
+            "research/frame/Appointment.lean": "2ae14a21a583610bdb6aa5a705ef1d3d51c1dcfc03d70636a683af77f18aaf4e",
+        },
+        replay_memory,
+        requires=("L-92c", "APPOINTMENT"),
     ),
     "WIDTH": Review(
         "1c9fff76c27abbe32366773f09132cc16ed12f816b872fbc4fa12139fb33e960",
@@ -2062,8 +2097,10 @@ REVIEWS = {
 # These obligations require distinct evidence in addition to the common reserve.
 RESEARCH_DEPENDENCIES = {
     "SYNTHESIS": {"FRAME", "MIRROR", "PHASE-GENERAL"},
+    "MEMORY": {"L-92c", "APPOINTMENT"},
     "WIDTH": {"REFILL", "SYNTHESIS"},
     "MASKS": {"WIDTH"},
+    "CARD-PAIR": {"MASKS"},
     "ADVANCE": {"SYNTHESIS"},
     "BREAKTHROUGH": {"SYNTHESIS", "ADVANCE"},
 }
