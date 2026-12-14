@@ -56,10 +56,14 @@ CHECKS = {
     },
     "OrbitReserve": {"OrbitReserve": "nonneg gaps room missing selected from_readings"},
     **{name: {name: " ".join(THEOREMS[name])}
-       for name in ("Labels", "Parallel", "Cut", "Margin", "Fresh")},
+       for name in ("Labels", "Parallel", "Cut", "Margin", "Fresh", "Majority", "Vote")},
     "OrbitReadings": {
         "ReadWeights": "twice pointwise read",
         "ReadDrawers": "mass build",
+    },
+    "OrbitSigns": {
+        "OrbitSigns": "change self undo entry product channel ordinary against fair",
+        "Moving": "self_inv noise wash reference sampled",
     },
 }
 
@@ -71,7 +75,8 @@ def main():
             for namespace, names in groups.items():
                 for name in names.split():
                     theorem = f"{namespace}.{name}"
-                    axioms = ("[propext, Quot.sound]" if theorem == "Unequal.unique"
+                    axioms = ("[Quot.sound]" if theorem == "Moving.self_inv"
+                              else "[propext, Quot.sound]" if theorem == "Unequal.unique"
                               else "[propext, Classical.choice, Quot.sound]")
                     expected.append(f"'{theorem}' depends on axioms: {axioms}")
             result = subprocess.run(

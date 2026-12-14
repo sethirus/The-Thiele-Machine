@@ -105,16 +105,25 @@ axiom, skipped report or compiler diagnostic fails the check.
     proves this without requiring rank one. ReadDrawers.build constructs
     OrbitReserve.rows from a measurement and the single-tick identities
     below. It does not take the entropy bound as an input.
+11. [Flipping the actual wires](OrbitSigns.lean). The matrix Z multiplies
+    each coordinate by the product of the signs of the marked wires.
+    Two flips of one wire cancel. OrbitSigns.product expands the
+    independent probabilities into a sum over marked sets. The next two
+    equalities identify the resulting average with the channel on the
+    transposed table and on an ordinary state. Moving.sampled proves
+    the three averaging identities for any group measurement that
+    these flips permute as specified by its actions. It also shows why
+    the inverse action in the lottery works. Applying the same slip
+    twice takes every label back.
 
 ## What still has to be joined
 
-Construct the measurement and its families from the joint eigenspaces.
-In ReadDrawers.build both the before and the after table have to give
-each group at most one sign. The ordinary slip distribution must give
-the indicated noisy average of the signed weights. The uniform slips
-must reproduce the fully washed signed reading at the chosen group
-in each family and the washed reference reading at every group.
-Prove these facts for the actual sign operators of the channel.
-Also check the common basis for the attaining code with its retained
-notes and the map from the real two-wire coordinates to the complex
-channel conventions. Until then PHASE-ORBITS remains open.
+Construct the group measurement and its families from the joint
+eigenspaces of the actual sign translates. For Moving.sampled show
+that the signs permute the measurement operators according to the
+actions, and each group sees at most one sign in the original table
+and at most one in its noisy average. Then apply the one-tick result
+to OrbitReserve.from_readings at every selected time. Also check
+the common basis for the attaining code with its retained notes
+and the map from the real two-wire coordinates to the complex channel
+conventions. Until then PHASE-ORBITS remains open.

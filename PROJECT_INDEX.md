@@ -235,6 +235,8 @@ Read the first column as a permanent identifier. Links point to the strongest cu
 
 - PHASE-ORBITS. [Reading the actual box](research/frame/OrbitReadings.lean) derives the pointwise bound and entropy charge for every finite measurement after replacing the safe qubit by a fair one. A group containing positive and negative directions could hide mass. The proof requires that each group sees at most one sign before noise and at most one after. It states the three averaging identities still needed from the sign action. Construct the measurement and prove these conditions on the joint eigenspaces. This is a conditional result.
 
+- PHASE-ORBITS. [Flipping the actual wires](research/frame/OrbitSigns.lean) identifies the independent slip probabilities with the specified phase channel, on an ordinary state and on the transposed table. Moving.sampled derives all three averaging identities when the signs permute the measurement operators. Construct those operators from the joint eigenspaces, check their signs on both tables and join the tick to the clock. The two coordinate checks remain open as well.
+
 ### Evidence already available
 
 The following describes the earlier edition's proof scopes. The new completion register above controls sign-off.
