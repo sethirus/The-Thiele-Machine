@@ -46,7 +46,9 @@ exponent again.
 
 ## Why entropy contracts by a
 
-Here is a derivation using (S3) alone for this part. In dimension N
+[The block argument](../../monograph/noisy_dial.tex) derives the
+entropy inequality directly. Here is a second derivation using
+(S3) alone for this part. In dimension N
 use τ = Tr/N. For positive Z with τZ=1 put D(Z)=τ Z ln Z, taking
 0 ln 0 = 0. This is ln N minus the entropy of the density matrix Z/N.
 

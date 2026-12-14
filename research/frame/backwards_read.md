@@ -16,8 +16,9 @@ It is strictly smaller than a/(1−a)² for every 0 < q < 1. Replace
 each denominator by 1−a to see this, with strict inequality from
 the second term on. At fixed retention and tolerance this still
 leaves a gap above [the construction](two_ages.md). The proof uses
-the forward smoothing inequality (S3) of the October paper. It
-derives the reverse estimate it needs. Priority and verification
+the forward smoothing inequality (S3) of the October paper.
+[The two-way derivation](../../monograph/noisy_dial.tex) now gives
+both this estimate and (8) from the same entropy inequality. Priority and verification
 are open.
 
 ## A ruler for tests

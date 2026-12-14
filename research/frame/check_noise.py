@@ -1,0 +1,46 @@
+"""Replay the checked components of 91o. The full matrix result remains open."""
+from pathlib import Path
+import os
+import subprocess
+import tempfile
+
+HERE = Path(__file__).resolve().parent
+LEAN = HERE.parents[1] / "monograph/checks/lean"
+REPORTS = {
+    "Crossing": ("score_formula", "continuous_score", "through_zero", "square",
+                 "ordered", "pair", "sum_pairs", "slope", "backwards"),
+    "ForwardDial": ("Crossing.both", "pair", "total", "forwards"),
+    "MixedPort": ("probability", "lamp", "split", "rearrange", "column", "bound",
+                  "attain", "sharp", "reading"),
+    "TwoDials": ("endpoint", "pair"),
+    "WireBend": ("gap_deriv", "slope_deriv", "binary"),
+    "InverseGain": ("trial", "optimum", "order", "bend", "limit"),
+    "BlockGain": ("diagonal", "compress", "average_signs", "normalize", "arbitrary",
+                  "induction_step"),
+}
+
+
+def verify(module, report):
+    names = [name if "." in name else f"{module}.{name}" for name in REPORTS[module]]
+    if report.splitlines() != [
+        f"'{name}' depends on axioms: [propext, Classical.choice, Quot.sound]" for name in names
+    ]:
+        raise ValueError(f"Unexpected noise reports for {module}:\n{report}")
+
+
+def main():
+    with tempfile.TemporaryDirectory(prefix="noisy-dial-") as tmp:
+        for module, names in REPORTS.items():
+            result = subprocess.run(
+                ["lake", "env", "lean", "--root", str(HERE),
+                 "-o", str(Path(tmp) / f"{module}.olean"), str(HERE / f"{module}.lean")],
+                cwd=LEAN, env=dict(os.environ, LEAN_PATH=tmp), text=True, stdout=subprocess.PIPE,
+            )
+            if result.returncode:
+                raise RuntimeError(result.stdout)
+            verify(module, result.stdout)
+            print(module, "checked", len(names), "reports.", flush=True)
+
+
+if __name__ == "__main__":
+    main()

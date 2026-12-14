@@ -1,0 +1,329 @@
+\clearpage
+\subsection{Does the box pass both checks?}
+
+Try this particular way of spoiling a memory. On each wire
+independently, leave it alone with probability $q$. Otherwise
+throw away whatever was there and put in a fair coin. Even if
+the wire was one half of a pair, the new coin knows absolutely
+nothing about the other half. The name for this is
+\emph{depolarizing noise}. It's different from the phase flips
+we started with. Leave a list of ordinary zeros and ones out in
+this weather and even \emph{that} list gets wet.
+
+There are two ways to read the calculation coming up. Going
+forwards, how much of a very concentrated signal can survive?
+Going backwards, how small can the chance of a mistake have
+been yesterday, given the test we plan to make today?
+
+Write $N_q$ for one such layer. For $d=2^n$ rows on $n$ wires put $\tau=\mathrm{Tr}/d$,
+so a list of all ones averages to one. For a positive table
+$X$ let $M_p(X)$ be the power mean of its eigenvalues. At zero
+we take the geometric mean. Here are the two rules we'll prove,
+for $0<q<1$:
+\[
+ \begin{aligned}
+ M_2(N_q X)&\le M_{1+q^2}(X),\\
+ M_{1-(1-u)/q^2}(N_q X)&\ge M_u(X) \qquad(u<1).
+ \end{aligned}
+\]
+Use strictly positive tables for the second line. For the first
+we can even start with a difference of two tables, provided we
+take absolute eigenvalues on both sides.
+
+These are forms of the forward and reverse noise inequalities
+associated with King and with Cubitt, Kastoryano, Montanaro and
+Temme. I'll work out what we need here. The direction of that
+second inequality and the two \emph{different} settings of the
+dial will both matter.
+
+\clearpage
+\paragraph{A clock for the weather.}
+Set $q=e^{-t}$. Two stretches of weather run together give
+another stretch, since to keep the original wire you have to
+keep it both times. Let $P_i$ replace wire $i$ by the fair coin,
+and write $L=\sum_i(I-P_i)$. Here $I$ leaves the whole table alone.
+The $P_i$ commute and $P_i^2=P_i$. Differentiating the product of
+the factors $P_i+e^{-t}(I-P_i)$ gives $X'=-L(X)$ for
+$X=N_{e^{-t}}X_0$.
+
+We need two numbers. On a square table $F$, possibly with complex
+entries, put $Z=F^*F$ and
+\[
+ \begin{aligned}
+ H(F)&=\tau(Z\ln Z)-(\tau Z)\ln(\tau Z),\\
+ E(F)&=\operatorname{Re}\tau(F^*L(F)).
+ \end{aligned}
+\]
+As usual $0\ln0=0$. $H$ measures how unevenly the squared sizes
+are distributed. $E$ adds what you catch by comparing the table
+with a copy washed on just one wire at a time. Our main job is
+to prove
+\[
+                         H(F)\le 2E(F).
+\]
+
+Here's why the comparisons really do come in pairs. $P_i$ is
+the average of conjugating on wire $i$ by the four matrices
+\[
+ I,\quad \begin{pmatrix}0&1\\1&0\end{pmatrix},\quad
+ \begin{pmatrix}0&-i\\i&0\end{pmatrix},\quad
+ \begin{pmatrix}1&0\\0&-1\end{pmatrix}.
+\]
+In the third matrix $i$ is the square root of $-1$. Multiply out
+the four copies. The two off-diagonal blocks cancel and each
+diagonal block becomes the average of the old two. Each of the
+four operations is its own inverse and its own adjoint. Thus the
+averaging and the whole layer are self-adjoint for the trace
+pairing. The same noise takes a test backwards.
+
+\clearpage
+\paragraph{Start with a single wire.}
+For a positive $F$ with two eigenvalues $a,b$, the two numbers
+are homogeneous of degree two. Scale so $(a^2+b^2)/2=1$, putting
+the larger one first. The all-zero table already works. Now the
+squares are $1+h,1-h$ for $0\le h\le1$. The required inequality
+becomes
+\[
+ \frac{(1+h)\ln(1+h)+(1-h)\ln(1-h)}2
+             \ \le\ 1-\sqrt{1-h^2}.
+\]
+Indeed $E=1-((a+b)/2)^2$. Both sides and their slopes agree
+at zero. Their second derivatives are $1/(1-h^2)$ on the left
+and $1/(1-h^2)^{3/2}$ on the right. The right bends up faster.
+Take the limit at one.
+
+\paragraph{How to use a proof for positive tables twice.}
+A corner cut out of a positive table needn't be positive.
+Write an arbitrary square corner as $C=U D V^*$, with $U,V$
+unitary and $D$ diagonal with nonnegative entries $c_j$. These
+are the singular values. Put $C_1=UDU^*$, $C_2=VDV^*$. All three
+have the same $H$. For a conjugating matrix $W$ above put
+$R=U^*WU$, $S=V^*WV$. Then
+\[
+ \operatorname{Re}\mathrm{Tr}(C^* W C W)
+ =\sum_{j,k}c_jc_k\operatorname{Re}(R_{jk}\overline{S_{jk}})
+ \le\sum_{j,k}c_jc_k\,\frac{|R_{jk}|^2+|S_{jk}|^2}2 .
+\]
+The right side is the average of the two corresponding trace
+products for $C_1,C_2$. The squared sizes agree, so subtracting,
+averaging and summing gives $2E(C)\ge E(C_1)+E(C_2)$.
+Thus the positive case gives the arbitrary case at each size.
+
+\clearpage
+\paragraph{One wire more.}
+Split a positive table into four $d$ by $d$ blocks. Beside it
+write a little two by two table giving the size of each block.
+\[
+ F=\begin{pmatrix}A&C\\C^*&B\end{pmatrix},\qquad
+ M=\begin{pmatrix}a&c\\c&b\end{pmatrix},\qquad
+ a^2=\tau A^2,\quad b^2=\tau B^2,\quad c^2=\tau C^*C .
+\]
+Take nonnegative square roots. The averages defining the sizes
+divide by $d$. The average for $F$ divides by $2d$.
+
+Use separate axes in the two halves so that $C$ becomes diagonal
+with entries $c_i\ge0$. Call the diagonal entries of $A,B$ in
+these axes $a_i,b_i$. Each little square across the two halves
+is positive, so $c_i^2\le a_i b_i$. Add and use Cauchy--Schwarz.
+Since $\sum a_i^2\le da^2$ and likewise for $b$, this gives
+$c^2\le ab$. Our little table is positive too.
+
+Here are the two comparisons that let us do the whole job by
+induction:
+\[
+ \begin{aligned}
+ H(F)&\le \tfrac12[H(A)+H(B)+2H(C)]+H(M),\\
+ E(F)&\ge \tfrac12[E(A)+E(B)+2E(C)]+E(M).
+ \end{aligned}
+\]
+For $E$, the old wires act separately on each block in the
+original axes. The new wire contributes
+$\tau_{2d}F^2-\tau_d((A+B)/2)^2$. The first term is
+$\tau_2 M^2$ and the second is at most $((a+b)/2)^2$ by
+Cauchy--Schwarz. That's the claimed comparison.
+
+For $H$ the blocks can have quite different axes. How on earth
+do we compare them just by their sizes? That's the part I want
+to do in detail.
+
+\clearpage
+\paragraph{What changes when we put the corners back?}
+Write $g(z)=z^2\ln z^2$ and $G(F)=\mathrm{Tr}\,g(F)$ on positive
+tables. Use the ordinary sum here. Start at the diagonal blocks
+$D$ of $F$ and slide the off-diagonal blocks $T$ into place.
+Let
+\[
+        J(D,T)=G(D+T)-G(D).
+\]
+We will show that for fixed $T$ this gain is concave in $D$
+and increases when we increase $D$ in the positive matrix order.
+Work first with $F$ strictly positive. So is $D+tT$ for
+$0\le t\le1$. The initial slope is zero since
+$\mathrm{Tr}\,g'(D)T=0$. Thus $J$ is the integral from zero to
+one of $1-t$ times the second derivative of $G(D+tT)$.
+
+Here is that derivative. In axes diagonalizing $X=D+tT$ let the
+eigenvalues be $x_j$. It is
+\[
+ \sum_{j,k}|T_{jk}|^2\int_0^1
+         g''((1-s)x_j+s x_k)\,ds,\qquad g''(z)=6+4\ln z .
+\]
+To check this without differentiating a single moving axis, try
+a polynomial $g$ first. In each power the first derivative puts
+one $T$ in every possible place. Cyclically turning the factors
+under the trace gives $\mathrm{Tr}\,g'(X)T$. For a term $X^m$ of
+$g'(X)$ the next derivative gives the coefficient
+$\sum_{\ell=0}^{m-1}x_j^\ell x_k^{m-1-\ell}$ on $|T_{jk}|^2$.
+That's the difference quotient of the power, its derivative
+when the entries tie. Integrating along the straight segment
+gives exactly the displayed integral. On the compact positive
+interval containing all the eigenvalues, approximate $g''$ uniformly
+by polynomials and integrate twice, matching value and slope at
+one end. The formulas converge uniformly, since the sum of
+$|T_{jk}|^2$ is fixed. This proves the formula for $g$.
+
+\clearpage
+\paragraph{Keep the axes still.}
+Think of the space of all tables as one long list of entries,
+with inner product $\langle U,V\rangle=\mathrm{Tr}(U^*V)$.
+On this space use the linear operation
+\[
+            Q_X(V)=(1-s)XV+sVX .
+\]
+In the axes just used, it multiplies entry $jk$ by
+$(1-s)x_j+s x_k$. So the integrand after summation is simply
+\[
+              6\langle T,T\rangle+4\langle T,(\ln Q_X)T\rangle .
+\]
+Now we can use the original axes for \emph{every} $D$. $Q_X$
+is linear in $X$ and a positive increase in $X$ gives a positive
+increase in $Q_X$. To see the latter, diagonalize just the
+increase and look at the multipliers.
+
+For any positive definite $Q$ and fixed vector $T$,
+$\langle T,(\ln Q)T\rangle$ increases with $Q$ and is concave
+in $Q$. Here's the whole reason. Complete the square to get
+\[
+ \langle T,Q^{-1}T\rangle=
+ \max_V \{2\operatorname{Re}\langle T,V\rangle-\langle V,QV\rangle\}.
+\]
+The maximum occurs at $V=Q^{-1}T$. Every candidate decreases
+when $Q$ increases, and is affine in $Q$, so the maximum is
+decreasing and convex. Diagonalize to check
+\[
+ \ln Q=\int_0^\infty\left(\frac{I}{1+r}-(Q+rI)^{-1}\right)\,dr .
+\]
+At each finite cutoff the desired inequalities follow by
+subtraction and integration. Take the limit on the finitely
+many eigenvalues. This proves both assertions. Now integrate
+over $s$ and then over $t$ with the nonnegative weight $1-t$.
+We've proved the two promised properties of $J$.
+
+\clearpage
+\paragraph{Spend the concavity twice.}
+Return to the axes where $C$ is diagonal. Flip the signs on any
+subset of the axes, making exactly the same flips in both halves.
+That keeps $T$ fixed. Each resulting $D$ gives the same $J$, by
+unitary conjugation. Average over the signs. This kills the
+off-diagonal entries of $A$ and $B$. Concavity says $J$ can only
+increase. We now have separate two by two squares.
+
+Write $j(a,b,c)$ for the gain on a single such square, with
+diagonal $a,b$ and corners $c$. A zero corner contributes nothing.
+Suppose $c>0$ for the size of the whole corner and set
+$p_i=c_i^2/(dc^2)$, omitting zeros. Scaling both axes of a square
+by $c_i$ in value gives
+\[
+ j(a_i,b_i,c_i)=c_i^2 j(a_i/c_i,b_i/c_i,1)+2g(c_i).
+\]
+Indeed the change in the sum of the squares at unit corner is
+two. Average the first gains on the right with weights $p_i$.
+Concavity bounds their average by the gain at the averaged
+diagonal. And
+\[
+        \sum_i p_i\,a_i/c_i=\frac{\sum_i c_i a_i}{dc^2}
+                 \le a/c,
+\]
+with the same bound for $b/c$. Use monotonicity, then undo the
+scaling. This gives
+\[
+ J(D,T)\le d\,j(a,b,c)+2\sum_i g(c_i)-2d\,g(c).
+\]
+For $c=0$ both sides vanish. Add $G(A)+G(B)$, divide by $2d$
+and subtract $(\tau F^2)\ln(\tau F^2)$. Since $\tau F^2=\tau M^2$
+with the respective averages, this is precisely the comparison
+for $H$. For a singular $F$ add $\delta I$ and let $\delta$ decrease
+to zero, using continuity of $g$ there. The induction is complete.
+
+\clearpage
+\paragraph{Cash the two checks.}
+Return to $X=N_{e^{-t}}X_0$ with $X_0$ strictly positive.
+Its original lower and upper scalar bounds persist because
+each averaging preserves the identity and positivity. Ordered
+eigenvalues are continuous by the minimum and maximum description
+of eigenvalues on subspaces. In the instantaneous axes of $X$,
+for any real functions $f,h$ of the eigenvalues, we have
+\[
+ \tau f(X)L(h(X))=\sum_{j,k}w_{jk}(f(x_j)-f(x_k))(h(x_j)-h(x_k)).
+\]
+Use $w_{jk}=\sum_W |W_{jk}|^2/(8N)$ in dimension $N$, summing
+over all four conjugations at each wire. Expand the product.
+Each matrix of squared entries is symmetric with every row and
+column summing to one, giving exactly the trace on the left.
+
+Set $m=\tau X^v$, $K=\tau X^v\ln X$, with $v'=2(v-1)$. The
+trace derivative above gives
+\[
+               m'=v'K-v\,\tau X^{v-1}L(X).
+\]
+Indeed the partial derivative in the exponent is $K$, and
+the table derivative for a fixed exponent follows by the same
+polynomial argument on the positive interval. The partials
+are continuous there. Thus the first check uses exactly the
+$J$ of the dial proof. The second is $H(X^{v/2})\le2E(X^{v/2})$
+from our induction, with exactly the same weights.
+
+For $u<1$ start the dial at $u$ and run it to time $-\ln q$.
+Its final setting is $1-(1-u)/q^2$. The preceding proof, including
+the crossing at zero, gives the reverse rule.
+
+\clearpage
+\paragraph{Run it the other way.}
+Start at $1+q^2$ instead and finish at two. The same squared
+error between $y$ and $x$ in the dial proof now gives
+\[
+ v^2(x-y)(x^{v-1}-y^{v-1})\ge
+                 4(v-1)(x^{v/2}-y^{v/2})^2 .
+\]
+Indeed the derivative of $G$ in that calculation is still a
+square, and we multiply the resulting bound by
+$(v-1)v^2(x-y)>0$. Multiply by the weights and add as before.
+For the log reading $\ell=(\ln m)/v$ we now get
+\[
+ m v^2\ell'=2(v-1)H(X^{v/2})-v^2\tau X^{v-1}L(X)\le0 .
+\]
+Exponentiate to get the forward rule. Extend to positive
+semidefinite inputs by continuity. For a Hermitian difference
+$Y=Y_+-Y_-$ use its positive and negative parts. Their noisy
+images are positive, so the trace of their product is nonnegative
+by putting the square root of one on either side of the other.
+Thus the squared size of their difference is at most that of
+their sum. Apply the positive case to $|Y|=Y_++Y_-$.
+
+\paragraph{Two different dials.}
+For $0<p,r<1$ and $q^2\le(1-p)(1-r)$ this gives, for positive
+semidefinite $A,B$,
+\[
+                 \tau(A N_q B)\ge M_p(A)M_r(B).
+\]
+First take both strictly positive. Use the reverse rule on $A$
+at retention $q_0=\sqrt{(1-p)(1-r)}$, giving final exponent
+$v=-r/(1-r)$. For $Y=N_{q_0}A$, in the separate eigenbases of
+$Y,B$ use weights $|\langle i,j\rangle|^2/N$. Their marginals
+are uniform. Apply ordinary H\"older to
+$b_j^r=(y_i b_j)^r(y_i^v)^{1-r}$ to get
+$\tau(YB)\ge M_v(Y)M_r(B)$. For extra weather put
+$N_{q/q_0} B$ in place of $B$. This cannot decrease $M_r$ by
+scalar concavity on the diagonal in the new axes, since the
+noise is a mixture of unitary conjugations. Use self-adjointness
+and composition, then take limits for zero eigenvalues.

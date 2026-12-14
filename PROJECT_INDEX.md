@@ -351,6 +351,8 @@ Read the first column as a permanent identifier. Links point to the strongest cu
 
 - [Chapters 1 to 3](research/frame/stopping.md). A clean Coq build and coqchk checked 46 named results for 13 ledger entries and 15 statements in the specification. This includes arbitrary sets of stopped states, the last landing at n+1, the sharp K-state delay and the reverse walk. Six entries record choices or definitions. The remaining 22 are proofs. The chapter examples reported zero failures.
 
+- 91o, RESERVOIR-LIMIT and RESERVOIR-READ. [Does the box pass both checks?](monograph/noisy_dial.tex) derives the two noise comparisons used by the memory bounds from a common entropy inequality. Both editions give the argument. [The formal replay and its limits](research/frame/noisy_dial.md) distinguish the checked component proofs from the matrix work still owed. The gate requires the full 91o result before either reservoir claim. ADVANCE still requires a separate comparison with the sources.
+
 ### Evidence already available
 
 The following describes the earlier edition's proof scopes. The new completion register above controls sign-off.

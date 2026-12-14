@@ -10,9 +10,11 @@ the remaining difference between the two histories is. Noise thins that
 out. The [same inequality](TwoBudgets.lean) used for the alarm and the
 sealed pair turns the two accounts into a bound on the number of ticks.
 
-This is a working argument for RESERVOIR-LIMIT. It uses external matrix
-inequalities. Lean covers the delivery bound and scalar deduction. Full review,
-both editions and an independent literature check remain open.
+This is a working argument for RESERVOIR-LIMIT. The [noise proof](../../monograph/noisy_dial.tex) now derives both
+matrix inequalities in both editions. [The formal replay](noisy_dial.md)
+covers parts of that derivation. The delivery and scalar deductions have
+separate checks. The full reservoir argument still needs both editions,
+a complete replay and an independent literature check.
 
 [How much can cancellation hide?](signed_reserve.md) uses entropy
 of the two surviving signs to reduce the limiting coefficient here
@@ -56,7 +58,7 @@ of Baumann, Stein and Linnhoff-Popien, strictly less than half for
 0 < q < 1. A reduction in the exponent of an upper bound gives a
 stronger exclusion. It does not say any particular device runs faster.
 
-## What we import
+## Which inequalities are used
 
 See Supplement III.A, equations (S3) and (S4) and the exponent ranges
 immediately following them in the [source copy](../papers/source-check.md).

@@ -105,22 +105,26 @@ theorem through_zero {a b : ℝ} (hab : a ≤ b) {v : ℝ → ℝ} {x : ℝ → 
 def primitive (v c z : ℝ) :=
   -(z^(v-1)) / (1-v) - (4*c/v)*z^(v/2) + c^2*z
 
-theorem square {v z : ℝ} (hv : v ≠ 0) (hl : v < 1) (hz : 0 < z) (c : ℝ) :
+theorem square_off_one {v z : ℝ} (hv : v ≠ 0) (hl : v ≠ 1) (hz : 0 < z) (c : ℝ) :
     HasDerivAt (primitive v c) ((z^(v/2-1) - c)^2) z := by
   have d (a : ℝ) := Real.hasDerivAt_rpow_const (x := z) (p := a) (Or.inl hz.ne')
   have e := (((d (v-1)).neg.div_const (1-v)).sub
     ((d (v/2)).const_mul (4*c/v))).add ((hasDerivAt_id' z).const_mul (c^2))
   convert e using 1
   rw [show v-1-1 = (v/2-1)+(v/2-1) by ring, Real.rpow_add hz]
-  have h := sub_ne_zero.mpr hl.ne'
+  have h := sub_ne_zero.mpr (Ne.symm hl)
   field_simp
   ring
 
-theorem ordered {x y v : ℝ} (hy : 0 < y) (h : y < x) (hv : v ≠ 0) (hl : v < 1) :
-    4*(1-v)*(x^(v/2)-y^(v/2))^2 ≤ v^2*(x-y)*(y^(v-1)-x^(v-1)) := by
+theorem square {v z : ℝ} (hv : v ≠ 0) (hl : v < 1) (hz : 0 < z) (c : ℝ) :
+    HasDerivAt (primitive v c) ((z^(v/2-1) - c)^2) z :=
+  square_off_one hv hl.ne hz c
+
+theorem both {x y v : ℝ} (hy : 0 < y) (h : y < x) (hv : v ≠ 0) (hl : v ≠ 1) :
+    4*(1-v)^2*(x^(v/2)-y^(v/2))^2 ≤ (1-v)*v^2*(x-y)*(y^(v-1)-x^(v-1)) := by
   let c := 2*(x^(v/2)-y^(v/2))/(v*(x-y))
   have m : MonotoneOn (primitive v c) (Icc y x) := by
-    have d (z) (hz : z ∈ Icc y x) := square hv hl (hy.trans_le hz.1) c
+    have d (z) (hz : z ∈ Icc y x) := square_off_one hv hl (hy.trans_le hz.1) c
     apply monotoneOn_of_deriv_nonneg (convex_Icc y x)
     · exact fun z hz => (d z hz).continuousAt.continuousWithinAt
     · exact fun z hz => (d z (interior_subset hz)).differentiableAt.differentiableWithinAt
@@ -129,13 +133,18 @@ theorem ordered {x y v : ℝ} (hy : 0 < y) (h : y < x) (hv : v ≠ 0) (hl : v < 
       exact sq_nonneg _
   have a := sub_nonneg.mpr (m (left_mem_Icc.mpr h.le) (right_mem_Icc.mpr h.le) h.le)
   have dx := sub_pos.mpr h
-  have dv := sub_pos.mpr hl
-  have b := mul_nonneg (show 0 ≤ (1-v)*v^2*(x-y) by positivity) a
+  have dv := sub_ne_zero.mpr (Ne.symm hl)
+  have b := mul_nonneg (show 0 ≤ (1-v)^2*v^2*(x-y) by positivity) a
   apply sub_nonneg.mp
   convert b using 1
   unfold primitive c
   field_simp
   ring
+
+theorem ordered {x y v : ℝ} (hy : 0 < y) (h : y < x) (hv : v ≠ 0) (hl : v < 1) :
+    4*(1-v)*(x^(v/2)-y^(v/2))^2 ≤ v^2*(x-y)*(y^(v-1)-x^(v-1)) := by
+  apply le_of_mul_le_mul_left _ (sub_pos.mpr hl)
+  convert both hy h hv hl.ne using 1 <;> ring
 
 theorem pair {x y v : ℝ} (hx : 0 < x) (hy : 0 < y) (hv : v ≠ 0) (hl : v < 1) :
     4*(1-v)*(x^(v/2)-y^(v/2))^2 ≤ v^2*(x-y)*(y^(v-1)-x^(v-1)) := by

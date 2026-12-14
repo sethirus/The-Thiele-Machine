@@ -129,7 +129,7 @@ def inventory_digest(items: dict[str, Obligation]) -> str:
 
 
 # Review inventory additions explicitly. Never rebaseline to remove an obligation.
-INVENTORY_DIGEST = "edc03f34d94cb545bdcfbc0165ae8aa8ba43184d4d4f3d51faaaa167d8f89b4d"
+INVENTORY_DIGEST = "8a58a8f7f59f8a52e63902574e7bce2209e9bd962abe2d0c81ef36d71f786017"
 
 
 @dataclass(frozen=True)
@@ -1025,9 +1025,9 @@ def replay_voting(root: Path) -> str:
 
 
 WRITTEN = {
-    BOOK: "3456ba57f86c9b0c769fad00f21d74f5c50afd1e86012f9f93849b4ed833015f",
-    SPEC: "2cb7e6683de8184d53baa07ddddd0014b281e92103115b4c45eeb9604ae04fcd",
-    MAP: "8eb299e9f124cd0f196961dec4a80f631a7f342ca8a93dd3d7735f6bd83b004a",
+    BOOK: "324226a821d6734781cd25e6dec31d9e220bea2fbc21035fb8c17677fc957c41",
+    SPEC: "2f357717b66dd852348b3ddb53b88cae0f95694c7ba3e37b8df35553c8c65419",
+    MAP: "193dbd78235b721e67e6d85b3a794c06fe04b9c354cde009eb5e772d708a974f",
 }
 
 TREE_BRANCHES = {
@@ -1841,7 +1841,7 @@ REVIEWS = {
         {
             **WRITTEN,
             "monograph/crossing.tex": "ede6ce70f9a68056378722ccabfae11fba38c363e7cd016558f3d8b1b9ce108f",
-            "research/frame/Crossing.lean": "7a62c9bffb21cd96f7c5d799e01c130e1b664d2dae640298438815c5df4aeb0f",
+            "research/frame/Crossing.lean": "dad6cb849dabf5689f94c9fa839010e32c858eb4143f92422d6402f0c6ca8eab",
             "tests/test_crossing.py": "dadd41a7e83ad58e16d5cf3172698fb2b741fbfbb487c987fc6c5f27426c50e4",
             "tests/test_book_ledger.py": "491d1d6dc8f10901976ea32e8388111cd4caf35bc604fe46048d2e194b8bf79c",
             "tests/conftest.py": "f6ee292b3b13e5e3edc328a163430e0fc7d6e06bde711b256fb247ae80a55522",
@@ -2955,7 +2955,9 @@ RESEARCH_DEPENDENCIES = {
     "MASKS": {"WIDTH"},
     "CARD-PAIR": {"MASKS"},
     "DURATION": {"CARD-PAIR"},
-    "RESERVOIR-READ": {"L-91m", "L-91n"},
+    "L-91o": {"L-91n"},
+    "RESERVOIR-LIMIT": {"L-91o"},
+    "RESERVOIR-READ": {"L-91m", "L-91n", "L-91o"},
     "ADVANCE": {"SYNTHESIS"},
     "BREAKTHROUGH": {"SYNTHESIS", "ADVANCE"},
 }
