@@ -151,6 +151,67 @@ So the dial alone cannot make even one strict rise in the book's
 ordering. Look at the output wire separately. We promised to give
 the dial back. We never promised to give back the old answer.
 
+### From the exchanges to the walk
+
+Try one fork with three children, A, B and C. Put a penny on B.
+Exchange the hub with A, then B, then C. The first exchange misses
+your penny. The next takes it to the hub. The last puts it on C.
+Put it on C to begin with and it ends on the hub. Start it on the
+hub instead and the very first exchange sends it to A for good.
+
+[Spokes](../../../frame/Spokes.v) checks the following argument for
+all the forks at once. Decode a departure as a row, a value and a
+direction. For fixed input, discard every exchange with a false test.
+Exactly one parent test succeeds for each real child. Padded children
+have their one fixed parent. The remaining exchanges at a fork
+therefore list exactly its children in order.
+
+* For an empty list the hub stays put. Otherwise its first exchange
+  sends it to the first child. That child cannot occur again. Starting
+  at the first child instead puts us on the hub with the remaining
+  list to go. All later children skip this first exchange. Induction
+  gives the whole cycle.
+* Two hubs on a row have disjoint sets of cards. A downward departure
+  goes to just one parent and no upward departure is a child. Each
+  exchange stays inside its own set. This is why the other hubs can
+  run before or after ours without changing our answer.
+* After processing through row j we have touched only rows below j
+  and upward departures on j. The next layer uses downward departures
+  on j and upward departures on j+1. Induct up the rows. The root
+  cycles the remaining downward departures, beginning with top value
+  zero, followed by all other top values and the spares. Each spare's
+  upward departure is untouched. Reverse direction before applying
+  these cycles and we have exactly the arrows proved above.
+* Each exchange undoes itself. Reverse the list, then reverse direction,
+  and the two steps cancel the forward turn in reverse order. Apply
+  this inverse to the two ends of every arrow of the cycle. The result
+  is the same list walked backwards. Thus decoded_tour uses the actual
+  order of the exchanges in both directions, for every starting card.
+
+Two smaller proofs take us closer to the wires. To exchange distant
+addresses, change each differing bit once. The path has no repeated
+address because a changed bit stays changed. On a path A, B, …, Z,
+swap A with B, exchange B with Z recursively, then swap A with B again.
+A and Z trade places and B returns. The one-edge case is a single
+swap. This proves the out-and-back instruction list by induction.
+
+For addition, write the output as a low bit plus twice the rest. Add
+the matching counter bit. Carry past a one on addition or a zero on
+subtraction. Higher bits are tested first so all carry tests see the
+old bits. The low output bit is now final. Apply the same argument
+to the two shorter words. An overflow there is multiplied by two,
+hence is a multiple of the original word's modulus. This proves
+weighted for both signs and arbitrary starting words.
+
+The decoded proof assumes the physical bit addresses and guards implement
+these operations. To check that interface separately, the tests build the
+cycles directly from all tables at (n,k) equal to (2,2), (1,3) and (2,3).
+They compare one actual turn on every card, side and pair of loan bits
+(192,128 cases). A second test checks all counter and output words,
+enable and loan bits and both signs through width four (5,440 cases).
+The general correspondence of the emitted addresses and guards with
+the decoded operations remains open.
+
 ### Counting the bit instructions without listing them
 
 How many steps to check five bits? Split them into two and three. A

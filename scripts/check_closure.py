@@ -3260,7 +3260,7 @@ REVIEWS = {
             **WRITTEN,
             "monograph/borrow_counter.tex": "b40cfb704a0ddee3d080eafa871e7c258d54c7df17656b147fc5a525ee55f12f",
             "research/frame/BorrowCounter.v": "77268aa00d7315253fe6e2e3220146ce25b440a335e5d45a5cf5a70e67bceb59",
-            "research/uncomputation/algebraic/chains/logspace.md": "76b618fc641dec2c92be32115aeecf9cad314c95585c9e0485ac21d16558cac0",
+            "research/uncomputation/algebraic/chains/logspace.md": "06b12303849f085b15c26ea8bdcc1b51443dd3cac77443d31d86edce6fab777e",
             "research/uncomputation/algebraic/chains/logspace.py": "ae75cc1acb328329701789484499ac953ecf9279604ebc09299fa8ad045ee277",
             "tests/test_borrow_counter.py": "02a06713ee4b01ef6ccc24c66c2f3d6af26971098ad7cc9e86db0364a2db2f1d",
         },

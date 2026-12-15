@@ -107,7 +107,13 @@ def test_coq_tour_algebra(tmp_path):
     result = subprocess.run(["coqc", "-q", *flags, turns.name], cwd=tmp_path, check=True,
                             text=True, stdout=subprocess.PIPE)
     assert result.stdout.splitlines() == ["Closed under the global context"] * 7
-    subprocess.run(["coqchk", "-silent", *flags, source.stem, turns.stem], cwd=tmp_path, check=True)
+    spokes = source.with_name("Spokes.v")
+    (tmp_path / spokes.name).write_bytes(spokes.read_bytes())
+    result = subprocess.run(["coqc", "-q", *flags, spokes.name], cwd=tmp_path, check=True,
+                            text=True, stdout=subprocess.PIPE)
+    assert result.stdout.splitlines() == ["Closed under the global context"] * 6
+    subprocess.run(["coqchk", "-silent", *flags, source.stem, turns.stem, spokes.stem],
+                   cwd=tmp_path, check=True)
     # The two orders disagree. A subtree can also have no children.
     (tmp_path / "Examples.v").write_text("""
 From Coq Require Import List ZArith.
@@ -137,3 +143,68 @@ def test_balanced_guard_count():
     for q in range(66):
         assert flip_cost(q) == sum(1 for _ in tour.flip(0, [(1, 0)] * q))
         assert 3*flip_cost(q) + 4 <= 8*max(1, q)**2
+
+
+@pytest.mark.parametrize("n,k", [(2, 2), (1, 3), (2, 3)])
+def test_enabled_exchanges(n, k):
+    """Compare the actual bit instructions to the child lists for every table.
+
+    Exercise the turn on every departure and side, including unreachable
+    padded values and spare rows. Vary both borrowed wires independently.
+    """
+    tour = Tour(n, k)
+    width = 1 << tour.b
+    darts = 1 << (tour.w - 1)
+    starts = 8 * darts
+    tables = np.array(list(product(range(k), repeat=n*k)))
+    cases = np.repeat(tables, starts, axis=0)
+    work = np.tile(np.arange(starts), len(tables))
+    # The two bits above the side and dart are the arbitrary loan contents.
+    state = pack(work, tour.w) + [0] * (2*tour.b) + pack(work >> tour.w, 2)
+    state.extend([0] * tour.b)  # turns must not depend on the initial chain value
+    for word in cases.T:
+        state.extend(pack(word, tour.b))
+    original = state.copy()
+    forward = np.empty((len(tables), darts), dtype=int)
+    for idx, table in enumerate(tables):
+        turn = np.arange(darts)
+        for j, f in enumerate(table.reshape(n, k)):
+            padded = [*f, *range(k, width)]
+            for parent in range(width):
+                hub = 2*((j+1)*width + parent) + 1
+                ring = [hub, *(2*(j*width + child)
+                               for child, value in enumerate(padded) if value == parent)]
+                turn[ring] = ring[1:] + ring[:1]
+        hook = list(range(2*n*width, darts, 2))
+        turn[hook] = hook[1:] + hook[:1]
+        forward[idx] = turn[np.arange(darts) ^ 1]
+    reverse = np.argsort(forward, axis=1)
+    instance = np.arange(len(work)) // starts
+    side, dart = work & 1, (work >> 1) % darts
+    expected = np.where(side, reverse[instance, dart], forward[instance, dart])
+    execute(state, tour.walk())
+    mask = (1 << len(work)) - 1
+    assert [x & mask for x in state] == pack(2*expected + side, tour.w) + original[tour.w:]
+
+
+@pytest.mark.parametrize("k", [2, 3, 5, 9])
+def test_signed_suffixes(k):
+    tour = Tour(1, k)
+    # All counter, output, side (used here as enable) and loan contents.
+    rows = np.arange(1 << (2*tour.b + 3))
+    modulus = 1 << tour.b
+    enabled = rows & 1
+    counter = (rows >> 1) % modulus
+    output = (rows >> (1 + tour.b)) % modulus
+    output_bits = tour.bits(tour.w + tour.b)
+    before = (pack(enabled, tour.w) + pack(counter, tour.b) + pack(output, tour.b)
+              + pack(rows >> (1 + 2*tour.b), 2) + [0] * (tour.size - tour.room))
+    for subtract in (False, True):
+        state = before.copy()
+        for i, bit in enumerate(tour.bits(tour.w)):
+            execute(state, tour.increment(output_bits[i:], [(0, 1), (bit, 1)], subtract))
+        expected = before.copy()
+        delta = enabled * counter
+        expected[output_bits.start:output_bits.stop] = pack(
+            (output - delta if subtract else output + delta) % modulus, tour.b)
+        assert [x & ((1 << len(rows)) - 1) for x in state] == expected
