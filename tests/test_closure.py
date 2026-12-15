@@ -1548,3 +1548,24 @@ failures: 0 []
     for wrong in (log.replace("37564", "0"), log.replace("failures: 0", "failures: 1")):
         with pytest.raises(ValueError):
             requests.verify(actual, reports, wrong)
+
+
+def test_windows_require_all_49_reports_and_their_actual_assumptions():
+    from research.frame import check_windows as window
+
+    assert window.CLAIMS.keys() == gate.WINDOW_SCOPES.keys()
+    reports = {name: window.expected(name) for group in window.CLAIMS.values() for name in group}
+    assert len(reports) == 49
+    output = "\n".join(reports.values())
+    assert set(window.verify(output)) == gate.WINDOW_SCOPES.keys()
+    for name, report in reports.items():
+        for bad in ("", f"'Windows.{name}' depends on axioms: [sorryAx]", report + "\n" + report):
+            with pytest.raises(ValueError, match="unexpected Lean reports"):
+                window.verify(output.replace(report, bad).strip())
+    for key, group in window.CLAIMS.items():
+        review = gate.REVIEWS[key]
+        assert group and review.replay == gate.BatchReplay("research/frame/check_windows.py", key)
+        assert {"research/frame/Windows.lean", "research/frame/check_windows.py",
+                gate.SPEC, gate.BOOK, gate.MAP} <= review.files.keys()
+        with pytest.raises(ValueError, match="missing from"):
+            review.replay(gate.ROOT, {review.replay.script: set(window.CLAIMS) - {key}})

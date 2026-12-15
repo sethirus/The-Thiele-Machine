@@ -129,7 +129,7 @@ def inventory_digest(items: dict[str, Obligation]) -> str:
 
 
 # Review inventory additions explicitly. Never rebaseline to remove an obligation.
-INVENTORY_DIGEST = "9eb3dcd5117a1af27a69f24924ebf3849a3bafdf9f914eb12f6f8cd41cee71bf"
+INVENTORY_DIGEST = "5a04282b3255445eacde0492e18f74bd03acb6e875a7e86255eda8b96e6af904"
 
 
 @dataclass(frozen=True)
@@ -1032,9 +1032,9 @@ def replay_voting(root: Path) -> str:
 
 
 WRITTEN = {
-    BOOK: "0ce4262e36101845563add31128d9f27e808a4932b8e832106351b3ff8e86ea2",
-    SPEC: "34a8ccb9470a0be277e3539f5288e76bd38187bdb63afa3c1bc12c10e864d710",
-    MAP: "2166a8fcbfeeb116ec5394045d92fe838c3957d5b56067feb6c41736a56928a1",
+    BOOK: "677e97a8814284fb4304c9b11b908c9d0504f68b5ce591b4c02cff8c7f92b1e5",
+    SPEC: "2cfde844354a471d3ec2ccd9e499e2cb799dede8a76d00170cf955cda5a9a15e",
+    MAP: "82491a6d191d4b2093992d068b142de15a22d8074dc7caa74be3330749af73d1",
 }
 
 TREE_BRANCHES = {
@@ -2567,7 +2567,33 @@ JUDGE_SCOPES = {
     "L-60c": "e8531def4a0e4f2f63653a9e326dcff6da8f34d369a09974023ee95e79b8f3d5",
 }
 
+WINDOW_EVIDENCE = {
+    **WRITTEN,
+    "research/frame/check_windows.py": "6169a914d4614ca2b3fa8ddf44aafd3f9041a5e086b91a9b2d6e57dcde8f5cc9",
+    "research/frame/Windows.lean": "e5de4853aed7827c7aa3a3525b49f7f59848f6b0f827b9076ab9570b9da43aab",
+}
+
+WINDOW_SCOPES = {
+    "X:thiele_machine_math_spec:remark-after-def:thiele": "1b8df17e893f08484072b707c7e84734d72b0637e3fdb7feecaccbcdd51ba61f",
+    "X:thiele_machine_math_spec:spec:projection-account": "af120138dbc3711d01cc2e495e57ab08dec7afe213163e434b4f8ecc63d2426d",
+    "X:thiele_machine_math_spec:the-same-input-output-function-with-and-without-a-check": "ec193b9d2a40d301b9dae5716302d9d02c05f2cc83da951a9947b4864cb87722",
+    "X:thiele_machine_math_spec:remark-after-spec:hold-off": "0b3124d4e37e21e3d6e3422bb522452b5ff4031a0658e52ca0bb29330ed84770",
+    "X:thiele_machine_math_spec:remark-after-spec:reader": "686d1c657c09172f84d7fe4f1068c4b8287ca0fa4981c4479c73dbd0ed3ac83e",
+    "X:thiele_machine_math_spec:remark-after-spec:album": "d0a25e79a2a9918a6ebb491d4d7989cdcbafca7600f6afb8c46a95a44e23bf0b",
+    "X:thiele_machine_math_spec:spec:window-not-claimed": "fbdc24305a01e9518fe3a35c3c21b935d61086ff897257df65f59cb488395559",
+    "X:thiele_machine_math_spec:spec:sheets": "b67ef1a1af4e79ee87b2516456024752f149367f5986a8d6613160ac8e496a16",
+    "X:thiele_machine_math_spec:remark-after-spec:sheets": "e1c98236772481906f9f4ca130db60e5496cee7ca7d4af968c09fc20f48e092f",
+    "X:thiele_machine_math_spec:spec:check-merge": "fd70e1cb843deb989a6d342ee8bd534e354607d80ae07a141dee9c2636af4f26",
+    "X:thiele_machine_math_spec:remark-after-spec:editions": "f5adf3eab32f0a2157454a80ef7e159967068fa354e90385c00853f1344b73e6",
+    "X:thiele_machine_math_spec:spec:chain": "c365dcf55d907fe66ffbbd5c0159b8c7149e032f39e32d2d17943aee040fdcfd",
+    "X:thiele_machine_math_spec:spec:diagonal": "4419006f5fc4030b5aadd8bbe4476edc344b6735ae53e21da63e3deea059ca9b",
+    "X:thiele_machine_math_spec:spec:orbits": "f1673fbf8f523ffbcefaa1c328d735bc476320ca1441d2f41ca2ad50a2ba5fa8",
+    "X:thiele_machine_math_spec:spec:realization": "636aac45c83bf3382a9ffe5f608948cb2301387121fa922b2bf17eda1b2da9d5",
+}
+
 REVIEWS = {
+    **{key: Review(scope, WINDOW_EVIDENCE, BatchReplay("research/frame/check_windows.py", key))
+       for key, scope in WINDOW_SCOPES.items()},
     **{key: Review(scope, JUDGE_EVIDENCE, BatchReplay("research/frame/check_judge.py", key))
        for key, scope in JUDGE_SCOPES.items()},
     "L-55b": Review(

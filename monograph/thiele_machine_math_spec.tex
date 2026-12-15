@@ -1387,7 +1387,9 @@ arbitrary off the image.
 
 \begin{remark}
 The reader is an existence statement. Evaluating $g(b)$ may need a state behind $b$,
-and finding one may be hard or impossible to carry out. For a verifier that reads a transcript, the negative test needs two supplied colliding transcripts. Check that both could actually have come from the runs in question, that their visible parts agree, and that the claim is true on one run and false on the other. A verifier that always accepts true claims and rejects false ones would then have to answer the same picture both ways. The argument uses the pair you supplied. Finding such a pair for a given window is a separate job.
+and finding one may be hard or impossible to carry out. List all finite programs by length and then alphabetically, interpreting nonsense as silence. Let $d(n)$ be no if program $n$ ever returns yes on input $n$, and yes otherwise. The states $(n,d(n))$ project to $n$, with just one state per picture. A program recovering a state at every $n$ would give a program returning $d(n)$ by reading the second coordinate. At its own index this last program must fail. The state set need not be effectively given.
+
+For a verifier that reads a transcript, the negative test needs two supplied colliding transcripts. Check that both could actually have come from the runs in question, that their visible parts agree, and that the claim is true on one run and false on the other. A verifier that always accepts true claims and rejects false ones would then have to answer the same picture both ways. The argument uses the pair you supplied. Finding such a pair for a given window is a separate job.
 \end{remark}
 
 \begin{example}[Four readers]\label{spec:four-readers} \kind{shown}
@@ -1490,9 +1492,7 @@ $p$ charges it at least $1$; sum along the run. (e) and (f) follow from the defi
 \input{price_from_photographs.tex}
 
 \begin{remark}\label{spec:window-not-claimed}
-Seeing the whole state and the move prices exactly. A window with no collision prices exactly without
-showing the reading; a later chapter has one that shows when the record moves and not where it is. Three ways past a window are named in the chapter (the whole state, a promise mark, a question
-answered); each rests on trusting something.
+Given the state and the instruction, compute the successor and compare the two readings. This gives the exact indicator of a rise. A smaller window can do it too. From count $n$ allow only waiting or adding one and show $n$ modulo two. Counts zero and two look alike, yet a change of picture detects every rise and only a rise. Allow adding two and a wait at zero and a jump from zero to two show the same pair. A promise mark or an answer to a question also suffices if it reports the rise faithfully. If the two runs can give the same report, the collision remains.
 \end{remark}
 
 %=============================================================================
@@ -1535,7 +1535,7 @@ $\kappa\in P(v)$ and stays put otherwise, has exactly that many states.
 \end{proposition}
 \begin{proof}
 Two pairs $(v,X)\ne(v',X')$ differ in $\mathrm{val}$ or in some $\mathrm{tick}_\kappa$, so the states that
-realize them differ.
+realize them differ. Conversely write $v$, then run exactly the checks in $X$, once each. Each adds just its own tick. This reaches every listed pair. A failed check changes nothing, and a new write clears the slip, so no other pair is needed.
 \end{proof}
 \argued{sec:established}
 
@@ -1563,8 +1563,7 @@ Histories $h\ne h'$ differ at some $k$, so $r_k(s_h)\ne r_k(s_{h'})$.
 \argued{sec:established}
 
 \begin{remark}
-The question ``was anything ever checked'' is the disjunction of the file. As a reading it is a single box
-that only goes up, which is a reading of a Thiele machine.
+Start with an empty file and append each round's bit $b$. Keep a box $e$ initially down and set $e$ to $e\lor b$ on each append. Induction gives the disjunction of the file, even if we discard the pages. The box stays up once raised. Allowing a first round with $b=1$ supplies a strict rise. Charging one for appending a one and zero for appending a zero meets the toll. On these histories each check passes when run, so the box answers ``was anything ever checked?'' It would miss a failed attempt if the bits recorded passes alone.
 \end{remark}
 
 \begin{example}[The sorter and the copier]\label{spec:sorter-copier} \kind{shown}
@@ -1683,14 +1682,14 @@ does not occur.
 \end{proposition}
 \begin{proof}
 If the sequence does not stop and no term repeats, it is defined forever with distinct terms. A finite $X$
-has no infinite sequence of distinct elements.
+has no infinite sequence of distinct elements. For exclusivity, suppose $x_i=x_j$ with $i<j$. Each entry from $i$ up to $j-1$ has its successor defined. Following the very same successors from $j$ repeats this block forever, so the sequence cannot later stop.
 \end{proof}
 \argued{sec:settled}
 
 %=============================================================================
 \section[What structure is (book chapter 10)]{What structure is}\label{spec:ch10}
 
-Draw a square, then draw it again on its corner. Should those count as the same drawing? First say what you allow someone to do to one to make it match the other. Before picking those moves, try an older question about just one of the squares.
+Draw a square, then draw it again on its corner. Should those count as the same drawing? First say what you allow someone to do to one to make it match the other. Before picking those moves, try the strip experiment in the book's appendix on structure. A square on the diagonal has twice the original area by the Pythagorean theorem.
 
 \begin{proposition}[The diagonal]\label{spec:diagonal} \kind{shown}
 There are no positive integers $p,q$ with $p^2=2q^2$: the diagonal of a square is not a ratio of whole
