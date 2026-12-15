@@ -1355,6 +1355,9 @@ def test_strip_replay_requires_word_and_board_proofs(tmp_path, monkeypatch):
     assert "StripChecks.at_pace" in batch.ROWS["T6"]
     assert {"Gap.gap", "Gap.piece", "StripChecks.pace_budget"} <= batch.ROWS["T7"]
     assert {"Orders.eight", "ch22_toll.a_sorting_network_has_the_halvings"} <= batch.ROWS["T17"]
+    assert batch.CLAIMS["X:room_time_erasure:thm:floors"] == batch.ROWS["T34"]
+    assert {"ch22_tree_floors.reach_floor", "ch22_tree_floors.clean_floor"} <= batch.ROWS["T34"]
+    assert batch.SPEC["wide-reading"] >= batch.ROWS["T12"] | batch.ROWS["T17"] | batch.SPEC["wide"]
     assert "Orders.least" in batch.SPEC["sorting-floor"]
     assert gate.REVIEWS["X:thiele_machine_math_spec:spec:sorting-floor"].requires == (
         "X:thiele_machine_math_spec:spec:question-tree",)

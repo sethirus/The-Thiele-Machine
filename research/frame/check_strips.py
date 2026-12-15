@@ -260,7 +260,9 @@ SPEC = {
               "a_clean_finish_pays_its_own_prices a_clean_finish_has_its_own_wall "
               "one_pebble_alone_costs_the_recipe the_merge_recipe_can_be_played") | {"StripChecks.marginal_seventh"},
 }
+SPEC["wide-reading"] = SPEC["wide"] | ROWS["T12"] | ROWS["T17"]
 CLAIMS = {f"L-{k}": v for k, v in ROWS.items()}
+CLAIMS["X:room_time_erasure:thm:floors"] = ROWS["T34"]
 CLAIMS.update({f"X:thiele_machine_math_spec:spec:{k}": v for k, v in SPEC.items()})
 CLAIMS.update({f"X:room_time_erasure:spec:{k}": SPEC[k] for k in (
     "cut", "lone", "timelaw", "prices")})

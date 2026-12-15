@@ -2040,7 +2040,7 @@ SCAN_SCOPES = {
 STRIP_EVIDENCE = {
     **WRITTEN,
     CERTIFICATION_SOURCE: "77e044962562770fe1c5dbc417aacd21d810962c05c468d859d7148a014889cf",
-    "research/frame/check_strips.py": "0f605848c8952c3de2ef906bd07dc37833507b5e250764c8c342fb9df26a4e8a",
+    "research/frame/check_strips.py": "a7285f89260e94f347ff777ef0522343fcebdf35eb1f9498d22d3bae117fc9da",
     "research/frame/strips.md": "ea46ab4112a82f70212f79f49fbd37fc18ab649faa5e5b1d5781bd8b3b096564",
     "research/papers/room_time_erasure.tex": "76bf7829f3a81d8cab447df300a9d4fa87e839adc31778f89c498c76ac72d7f1",
     "monograph/mixing_penny_table.tex": "2cc5b3389f8e98741fcb59a8f71697506232a6911c462aa761169b554cd2c988",
@@ -2099,6 +2099,13 @@ FIVE_EVIDENCE = {
     "tests/conftest.py": "f6ee292b3b13e5e3edc328a163430e0fc7d6e06bde711b256fb247ae80a55522",
 }
 
+STRIP_PREREQUISITES = {
+    "X:thiele_machine_math_spec:spec:sorting-floor": ("X:thiele_machine_math_spec:spec:question-tree",),
+    "X:thiele_machine_math_spec:spec:wide-reading": (
+        "X:thiele_machine_math_spec:spec:wide", "X:thiele_machine_math_spec:spec:row-shrinks",
+        "L-T12", "L-T17"),
+    "X:room_time_erasure:thm:floors": ("L-T34",),
+}
 STRIP_SCOPES = {
     "X:thiele_machine_math_spec:spec:sorting-floor": "f58cab7c140a6f207a73a1de0602901e0b2c8fca2b1e421904407ecc59e98b40",
     "L-T7": "13ae3d4b4053a7d7d8981daa6c4088542a1ef4d161d6d9f409a24df3d2ee7a7b",
@@ -2163,6 +2170,8 @@ STRIP_SCOPES = {
     "X:room_time_erasure:spec:lone": "6fe996c3393d2b99d6fc1b35862d7773f50f444d0f57ed4547ccdba527d81d55",
     "X:room_time_erasure:spec:timelaw": "1749a6c20bf96a9df9fc0bd3b6a47c144dddf4b92727020a1fda4837ccedffc0",
     "X:room_time_erasure:spec:prices": "0e77d100a2b6c4d7ecbb62d7258c5e4760f4fe5c7f243b41bcd25c352b8b7d44",
+    "X:room_time_erasure:thm:floors": "1891d4f1a2cdec6215fd4023833c41c1c5084b32668231a2eba4977817c86ca9",
+    "X:thiele_machine_math_spec:spec:wide-reading": "746d5031170d56679ab5ecba87081f54537eb63c22a211b205bab297b66f841d",
 }
 
 PEEL_EVIDENCE = {
@@ -2842,10 +2851,8 @@ REVIEWS = {
        for key, scope in COMPOSITION_SCOPES.items()},
     **{key: Review(scope, SCAN_EVIDENCE, BatchReplay("research/frame/check_scans.py", key))
        for key, scope in SCAN_SCOPES.items()},
-    **{key: Review(scope, STRIP_EVIDENCE, BatchReplay("research/frame/check_strips.py", key),
-                   requires=("X:thiele_machine_math_spec:spec:question-tree",)
-                   if key.endswith(":sorting-floor") else ())
-       for key, scope in STRIP_SCOPES.items()},
+    **{key: Review(scope, STRIP_EVIDENCE, BatchReplay("research/frame/check_strips.py", key))
+       for key, scope in STRIP_SCOPES.items() if key not in STRIP_PREREQUISITES},
     FIVE_CLOCK[0]: Review(
         "0588ffcb524ba179a3a6573709102a4346fcf87098b26304b776b49dc0fa66a0",
         FIVE_EVIDENCE, replay_five_clock, ("L-T30",)),
@@ -4186,6 +4193,9 @@ REVIEWS = {
         "95eb21f2708d8648895291bd9e1b795fa9599215a8a2c2cd3b5001c9d4fb5b1d",
         COPY_EVIDENCE, BatchReplay("research/frame/check_copies.py", "X:thiele_machine_math_spec:spec:base-fee"),
     ),
+    **{key: Review(STRIP_SCOPES[key], STRIP_EVIDENCE,
+                   BatchReplay("research/frame/check_strips.py", key), requires=deps)
+       for key, deps in STRIP_PREREQUISITES.items()},
 }
 
 
