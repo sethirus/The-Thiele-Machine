@@ -1,5 +1,7 @@
 """Rebuild the classical coupling route from source and check its axiom reports."""
 import os
+import sys
+from itertools import zip_longest
 from pathlib import Path
 import subprocess
 from tempfile import TemporaryDirectory
@@ -89,6 +91,24 @@ CHECKS = {
 }
 
 
+def verify_report(module, result, expected):
+    lines = result.stdout.splitlines()
+    if not result.returncode and lines == expected:
+        return
+    # The first mismatched line is often behind many successful axiom reports.
+    # Make it visible to the GitHub problem matcher even without raw log access.
+    mismatch = next(((n, want, got) for n, (want, got) in
+                     enumerate(zip_longest(expected, lines), 1) if want != got), None)
+    if mismatch:
+        n, want, got = mismatch
+        excerpt = " ".join(lines[n - 1:n + 6])[:1200]
+        print(f"error: {module} report {n}, expected {want!r}, got {got!r}. {excerpt}",
+              file=sys.stderr, flush=True)
+    else:
+        print(f"error: Lean exited {result.returncode} after {module}", file=sys.stderr, flush=True)
+    raise RuntimeError(f"Unexpected proof report for {module}:\n" + result.stdout)
+
+
 def main():
     with TemporaryDirectory(prefix="orbit-check-") as tmp:
         for module, groups in CHECKS.items():
@@ -107,8 +127,7 @@ def main():
                 cwd=LEAN, env=dict(os.environ, LEAN_PATH=tmp),
                 stdout=subprocess.PIPE, stderr=subprocess.STDOUT, text=True,
             )
-            if result.returncode or result.stdout.splitlines() != expected:
-                raise RuntimeError(f"Unexpected proof report for {module}:\n" + result.stdout)
+            verify_report(module, result, expected)
             print(f"{module} checked {len(expected)} reports.", flush=True)
     print("Checked the commuting phase ceiling, matching vote and two-wire exception.")
 

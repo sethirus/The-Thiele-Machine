@@ -1574,7 +1574,7 @@ ORBIT_EVIDENCE = {
     "research/frame/OrbitWeights.lean": "d4edc5602270689c072589963613cb16ae7e3d17afb6ab9bad39d330dcdc2ae3",
     "research/frame/OrbitWords.lean": "9c6d635009ce2d749e6825d3329ed2b1df194e0033342e0cb5f7cf7aedbb4d70",
     "research/frame/TwoWires.lean": "f0433611d1046660f1b0930c3b5ec69869565e08bc5936b5f8fd1390e1c6eb8b",
-    "research/frame/check_orbits.py": "9de61cc4f7e2616f1b08dfe1cbe58c6dc4f5a0c666d5fe5ecc064597dee8ddc1",
+    "research/frame/check_orbits.py": "c66346d1016e4e2df76a8e5bdeacb404832179cc3a5cdcad9c58c20dba8d8caf",
     "research/frame/orbit_replay.md": "86c4280d840f031852c6d8fadd50c0b8f03222e5fdc55d6b7780636db0b0a02a",
     "tests/test_orbit_cards.py": "ebbe28c91bb725c24caf79ce84dcdf3473f0afc0dec6cb25884b0d99e0d0f958",
 }
@@ -2830,6 +2830,18 @@ COPY_EVIDENCE = {
 }
 
 REVIEWS = {
+    # Check this independent route before the long certificate searches.
+    "PHASE-CODE": Review(
+        "726288567603aff3d08e93f549a5b4912298022d0b4ec8363931b75136c49605",
+        PHASE_CODE,
+        replay_phase_code,
+    ),
+    "PHASE-ORBITS": Review(
+        "a7cea61053c2927946d4b3dd13b9c21e0f09cd4bba64aa6936d1becd57e8ed8b",
+        ORBIT_EVIDENCE,
+        replay_phase_orbits,
+        requires=("PHASE-CODE",),
+    ),
     **{key: Review(scope, WINDOW_EVIDENCE, BatchReplay("research/frame/check_windows.py", key))
        for key, scope in WINDOW_SCOPES.items()},
     **{key: Review(scope, JUDGE_EVIDENCE, BatchReplay("research/frame/check_judge.py", key))
@@ -2960,17 +2972,6 @@ REVIEWS = {
         "288323d530ddd7317129595ea77b78589ba65a6eca20d8827ea75008bede5986",
         PHASE_CUT,
         replay_phase_cut,
-    ),
-    "PHASE-CODE": Review(
-        "726288567603aff3d08e93f549a5b4912298022d0b4ec8363931b75136c49605",
-        PHASE_CODE,
-        replay_phase_code,
-    ),
-    "PHASE-ORBITS": Review(
-        "a7cea61053c2927946d4b3dd13b9c21e0f09cd4bba64aa6936d1becd57e8ed8b",
-        ORBIT_EVIDENCE,
-        replay_phase_orbits,
-        requires=("PHASE-CODE",),
     ),
     "PHASE-GENERAL": Review(
         "9e47b695909b7fda2bbbca80a94bfeca7983fb6b0dcef51f01832443b89e733c",

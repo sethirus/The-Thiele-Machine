@@ -1835,3 +1835,15 @@ def test_replay_failure_is_annotated_without_swallowing_the_error(capsys):
     line = capsys.readouterr().out.splitlines()[-1]
     assert re.fullmatch(matcher["pattern"][0]["regexp"], line)
     assert "at REPLAY" in line and "coqc" in line and "Example.v" in line
+
+
+def test_orbit_diagnostic_keeps_exact_reports_and_compiler_status(capsys):
+    from research.frame.check_orbits import verify_report
+
+    expected = ["one", "two"]
+    verify_report("Example", subprocess.CompletedProcess([], 0, "one\ntwo\n"), expected)
+    for code, text in [(0, "one\n"), (0, "one\nwrong\n"), (0, "one\ntwo\nextra\n"),
+                       (1, "one\ntwo\n"), (1, "one\nerror: bad proof\nmore\n")]:
+        with pytest.raises(RuntimeError):
+            verify_report("Example", subprocess.CompletedProcess([], code, text), expected)
+        assert "error:" in capsys.readouterr().err
