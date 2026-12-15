@@ -1,0 +1,134 @@
+\subsection{Suppose I can only read one bit}
+\label{sec:tour-bit}
+
+One of my instructions has just read a whole table. You might reasonably
+want to know how big a table I had in mind. Give me a sufficiently
+generous definition of one look and I'll have the book read by breakfast.
+
+Here's the job. Start with a number $x_0$. Look it up in the first
+table, look that answer up in the second, and so on through $n\ge1$
+tables. The numbers run from 0 through $k-1$, with $k\ge2$. Write
+$f_j$ for table $j$ and $x_j=f_j(x_{j-1})$. We'll add $x_n$ to the
+output and give everything else back. Even the output can start full.
+All the input is read-only.
+
+\paragraph{Take the tables for a walk.}
+Put $b=\lceil\log_2 k\rceil$, $K=2^b$, $\ell=\lceil\log_2(n+1)\rceil$.
+Let the unused numbers up to $K-1$ go to themselves. Lay out $2^\ell$
+rows of $K$ places, starting with row 0. Draw a string from place $y$
+in row $j-1$ to place $f_j(y)$ in row $j$, for $1\le j\le n$.
+Join each place in row $n$ and each spare place above that row to a
+common hook. Following strings upwards takes every place to the hook,
+with just one choice at each step. We've got a tree.
+
+Walk down each string and back up it. At each fork visit the children
+in increasing order, finishing each visit before starting the next.
+At the hook take row $n$ in order, then the spares in row order,
+then begin again. Each visit consists of going down, visiting each
+child, and coming up. Starting with leaves, this proves that every
+string in that branch is walked once each way. The successor $T$
+on directed strings therefore makes one circuit of length
+$L=2^{b+\ell+1}$. A directed string takes a row, a place and a
+direction to name. Every bit pattern names one.
+
+\paragraph{How to take one step.}
+The register $D$ holds a directed string $d$ and one bit $p$.
+For each arrival $d$, exchange $(d,0)$ with $(Td,1)$. These pairs
+are disjoint because every departure has exactly one predecessor.
+Now flip $p$. We have advanced by $T$ if $p$ started at 0 and by
+$T^{-1}$ otherwise. In both cases $p$ is back where it started.
+Group the exchanges by the fork where we turn. All turns in row $j$,
+$1\le j\le n$, need just table $j$ to find the children. Turns at
+the bottom, spares and hook are fixed. Include those and the final
+flip in the last group, in that order. This gives $n$ permutations,
+each depending on one prescribed table.
+
+\paragraph{Where the answer gets in.}
+Call the upward strings out of row $n$ the bells $A_0,\ldots,A_{K-1}$.
+Mark the upward string out of place $x_0$ in row 0 with a star.
+It lies under bell $A_{x_n}$ by the very rule for drawing the strings.
+Use two more $b$-bit registers, counter $C$ and output $O$, both
+wrapping at $K$. Before each step, in this order,
+\begin{enumerate}
+\item add $C$ to $O$ at the star and subtract $C$ at $A_0$.
+Reverse both signs when $p=1$,
+\item add one to $C$ at any bell.
+\end{enumerate}
+Each line is one addition in the whole-table model. The first reads
+$D,C,x_0$ and the second reads $D$. After $L$ steps add $p$ to $O$.
+
+Why can I start you anywhere, even halfway up a string with an
+old number on your counter? One circuit restores $D$. The counter
+has gone up by $K$ so it too is back. The two readings subtract
+away the old number. Their difference, star minus $A_0$, counts
+bells from $A_0$ inclusive to the star exclusive, modulo $K$, even
+if we went through the starting place between readings. Going forward
+we count $A_0$ through $A_{x_n-1}$, or all $K$ when $x_n=0$.
+Going backward we count the complementary bells and $A_0$ again,
+giving $1-x_n$ modulo $K$. Reversing the sign and adding one then
+gives $x_n$ too. This proves the whole-table count
+$L(n+2)+1$ in $3b+\ell+2$ bits. The previous seven-move exchange
+applies directly to each of these permutations.
+
+\paragraph{One bit per look.}
+Now an instruction flips one working bit according to at most two
+other working bits or one input bit. All addresses are fixed before
+we see the input. We'll borrow two more bits in any condition.
+
+First, a flip can require a list of $q$ specified bits to match.
+An empty list means flip, and one test takes one instruction.
+For a longer list divide it as evenly as possible into two halves.
+Call the answers $u,v$, each 0 or 1. Call the two borrowed bits
+$a,b'$ and the target $t$. Add $ab'$ to $t$, flip $a$ by $u$,
+add the current product again, flip $b'$ by $v$, add the product
+again, flip $a$ by $u$, add the product again, flip $b'$ by $v$.
+The four products add modulo two to
+\[
+ ab'+(a+u)b'+(a+u)(b'+v)+a(b'+v)=uv.
+\]
+Each smaller flip can borrow the other two of the same three bits.
+None appears in the tests. Induction proves restoration, and at depth
+$d=\lceil\log_2\max(1,q)\rceil$ the count is at most
+$4^d+4(4^d-1)/3$, by four smaller calls and four products.
+This is the three-register trick of Ben-Or and Cleve.
+
+To exchange two addresses that differ in one bit, flip that bit
+when the rest match. For more differences, change one differing bit
+at a time to draw a path. Exchange neighbours all the way along
+the path, then retrace all but the last exchange. The first value
+travels to the far end and the last travels back, restoring every
+intermediate value. An extra test on every flip can turn the entire
+exchange on or off.
+
+Here is how we avoid reading a table to find the next child.
+First imagine reversing direction on a string as soon as you arrive.
+To obtain $T$ we then have to turn the resulting departure into the
+next departure at that fork. Call this turn $R$ and the reversal $J$,
+so $T=RJ$. At an ordinary fork take the upward departure as the hub.
+Exchange it with each downward child departure in increasing order.
+The hub goes to the first child, each child to the next and the last
+to the hub. With no children nothing moves. For each possible parent
+$z$ and child $y$ in layer $j$, perform that exchange only if the
+$b$ bits of $f_j(y)$ spell $z$. Padded entries are constants. The
+hook uses its first departure as hub and the rest in order.
+
+Apply $R^{-1}$ on side $p=1$ alone by running those exchanges backwards.
+Flip direction and side. Apply $R$ on side 1 alone and flip the side
+again. Side 0 thus gets $RJ$ and side 1 gets $JR^{-1}$, exactly as
+before. No table address depends on a result of the walk.
+
+Finally, adding $2^i$ to a word flips each bit $j\ge i$ if bits
+$i$ through $j-1$ were all ones. Subtraction tests for zeros instead.
+Work from high to low so the tests see the original bits. This gives
+the bell increment directly. At the two readings add or subtract
+$2^i$ for each set bit $i$ of $C$, testing the side and address too.
+For the star try each of the $K$ places with the matching test on $x_0$.
+
+Put $w=b+\ell+2$. Each turn uses at most $nK^2+L$ exchanges of
+at most $2w$ neighbour flips each. The readings and increments use
+$O(Kb^2)$ conditional flips per step. No list of tests is longer
+than $3w$. Including the final addition, the resulting fixed program
+uses $O(L(nK^2+L)w^3)$ one-bit instructions and $3b+\ell+4$ working
+bits. A position in the program costs another logarithmic number of
+bits if charged. We can now take away the privilege of reading a
+whole table at once and still finish in polynomial time in $n,k$.

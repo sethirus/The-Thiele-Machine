@@ -1,3 +1,5 @@
+(* PROOF SCOPE: standalone algebra. This is the ring identity used by
+   the butterfly calculation, independent of any execution model. *)
 (* A modular inverse of two need not be supplied. The inverse of twice
    the weight already gives it, even over a ring with zero divisors. *)
 From Coq Require Import Ring.

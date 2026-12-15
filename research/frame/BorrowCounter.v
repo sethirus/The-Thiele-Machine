@@ -1,3 +1,6 @@
+(* SCOPE NOTE: standalone proof scope. This is a translation between
+   two Chapter 22 register instruction sets. It assumes modular addition
+   and table-selected permutations and derives exact register return. *)
 (* Borrowing the high bit of an arbitrary counter. A number is read only
    by an instruction targeting the other dial. *)
 From Coq Require Import Arith PeanoNat Bool Lia List.

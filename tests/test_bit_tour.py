@@ -1,0 +1,96 @@
+"""Exercise the actual one-bit program, including every loan and input wire."""
+from itertools import product
+from pathlib import Path
+import subprocess
+
+import numpy as np
+import pytest
+
+from research.uncomputation.algebraic.chains import logspace
+from research.uncomputation.algebraic.chains.bit_tour import Tour, execute
+
+
+def pack(rows, width):
+    return [int.from_bytes(np.packbits((rows >> i) & 1, bitorder='little'), 'little')
+            for i in range(width)]
+
+
+def audit(tour, program):
+    count = 0
+    for t, *controls in program:
+        assert 0 <= t < tour.room
+        assert len(controls) <= 2
+        for i, want in controls:
+            assert i != t and 0 <= i < tour.size and want in (0, 1)
+            if len(controls) == 2:
+                assert i < tour.room
+        count += 1
+    return count
+
+
+@pytest.mark.parametrize("n,k,gates", [
+    (1, 2, 13625), (2, 2, 98705), (1, 3, 260121), (3, 3, 1830057),
+    pytest.param(3, 5, 23799647, marks=pytest.mark.per_test_timeout(240)),
+])
+def test_bit_tour(n, k, gates):
+    t = Tour(n, k)
+    rng = np.random.default_rng(2026)
+    starts = 1 << t.room
+    if k == 2:
+        inputs = np.array(list(product(range(k), repeat=1+n*k)))
+        cases = np.repeat(inputs, starts, axis=0)
+        work = np.tile(np.arange(starts), len(inputs))
+    else:
+        cases = rng.integers(k, size=(starts, 1+n*k))
+        work = np.arange(starts)
+    # Avoid packing a large input word into a NumPy scalar.
+    wires = pack(work, t.room)
+    for word in cases.T:
+        wires.extend(pack(word, t.b))
+    before = wires.copy()
+    mask = (1 << len(work)) - 1
+    K = 1 << t.b
+    state = work % (1 << t.w)
+    expected = cases[:, 0]
+    # Compare the intermediate permutation as well. The full cycle alone
+    # cannot detect every change of order.
+    for j in range(n):
+        table = cases[:, 1+j*k:1+(j+1)*k]
+        expected = table[np.arange(len(work)), expected]
+        padding = np.broadcast_to(np.arange(k, K), (len(work), K-k))
+        all_rows, row = np.unique(np.hstack([table, padding]), axis=0, return_inverse=True)
+        perm = logspace.merged_pi(all_rows, j+1, n, K, 1 << n.bit_length())
+        state = perm[row.ravel(), state]
+    execute(wires, t.walk())
+    assert [x & mask for x in wires] == pack(state, t.w) + before[t.w:]
+    tick = audit(t, t.walk()) + audit(t, t.readings())
+    assert tick * (1 << (t.w - 1)) + audit(t, t.finish()) == gates
+    wires = before.copy()
+    t.run(wires)
+    pos = t.w + t.b
+    target = before.copy()
+    target[pos:pos+t.b] = pack((work >> pos) + expected, t.b)
+    assert [x & mask for x in wires] == target
+
+
+def test_reading_direction_repair_matters():
+    t = Tour(1, 2)
+    # Choosing a zero table makes the answer 0. Omitting the final correction
+    # still damages every lane which started on the backwards side.
+    state = [1] + [0] * (t.size - 1)
+    for _ in range(1 << (t.w - 1)):
+        execute(state, t.readings())
+        execute(state, t.walk())
+    assert state[t.w + t.b] & 1
+    execute(state, t.finish())
+    assert [v & 1 for v in state] == [1] + [0] * (t.size - 1)
+
+
+@pytest.mark.per_test_timeout(120)
+def test_coq_tour_algebra(tmp_path):
+    source = Path(__file__).resolve().parents[1] / "research/frame/ChainTour.v"
+    (tmp_path / source.name).write_bytes(source.read_bytes())
+    result = subprocess.run(["coqc", "-q", source.name], cwd=tmp_path, check=True,
+                            text=True, stdout=subprocess.PIPE)
+    assert result.stdout.splitlines() == ["Closed under the global context"] * 6
+    subprocess.run(["coqchk", "-silent", source.stem], cwd=tmp_path, check=True)

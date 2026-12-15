@@ -1088,8 +1088,8 @@ def replay_voting(root: Path) -> str:
 
 
 WRITTEN = {
-    BOOK: "57505b348411b751f0c5ca761c0cf43da04c3d69ab2a730033c8b8b27ca7bafa",
-    SPEC: "f843b917ee7fdda1e1246f1ae4e4a2650235e3e3ef7cd683efcc569aa9988204",
+    BOOK: "4b32adbdea5b86d5bc934ff1d9d50c3fb762e0a169362d9ae78a9ba6cb2aa749",
+    SPEC: "e1e416f361a04af140be6c5ec7d94ac5f34f01d10e5a28cf4ffc0200b666ddb5",
     MAP: "79b78e24d9dc26288841eca3b586c7442b5f6d0bf961a522d1cf543c62436efa",
 }
 
@@ -2070,7 +2070,7 @@ STRIP_EVIDENCE = {
     "monograph/tree_threshold_clock.tex": "15911813b7f135cbd301e15c99cac146ac3e3eecd72bbd0079e65e43c262d550",
     "monograph/tree_labels.tex": "5946fe3b7cc2a73a580b3a9dc3728e7bec113bc22c21f181586ec91b8122dc53",
     "research/frame/ClockComparison.v": "26faed3d244559cbb2ea6a3d9d264dfda78dac56f9f283cb072991bec4f67cfb",
-    "research/frame/Butterfly.v": "f6cdf2ad0b169e9688dd0eb5f9ff4555252edf6b29c154a91153022c14607d85",
+    "research/frame/Butterfly.v": "fcb894bf7ad9bfdcf7f37a677733ecdeefb16115b19a37c824a35623759d517f",
     "monograph/checks/certificates/pace_groups.v": "e416cda6f3eccffb652f89f2fd9f6a770b263f4ee33cdb1e0263356dc5a6b2d8",
     "monograph/checks/ch22_mixclock.py": "8e1b9717336e1682e19462efb5607b48dcb2bf8536028903d302c14d2e146515",
     "monograph/figs/ch22-butterfly.tex": "d722db652ac77976876348af4f84742c1f5598f6c8dc48c58493002b33ff8f9b",
@@ -2951,8 +2951,8 @@ REVIEWS = {
         {
             **WRITTEN,
             "monograph/borrow_counter.tex": "b40cfb704a0ddee3d080eafa871e7c258d54c7df17656b147fc5a525ee55f12f",
-            "research/frame/BorrowCounter.v": "0ba57976dfb621d55e84a574a6e526bd52a235a0481bca64210535360d0a72b7",
-            "research/uncomputation/algebraic/chains/logspace.md": "38e0dbabd58aca71408d7feb949713514f719eeee421c451c08254bd25bbdb20",
+            "research/frame/BorrowCounter.v": "77268aa00d7315253fe6e2e3220146ce25b440a335e5d45a5cf5a70e67bceb59",
+            "research/uncomputation/algebraic/chains/logspace.md": "ed0820e30c07b5c1e2dea0da6b72abe9bf7d8581d57ef7160fbe4c68a68d77d7",
             "research/uncomputation/algebraic/chains/logspace.py": "ae75cc1acb328329701789484499ac953ecf9279604ebc09299fa8ad045ee277",
             "tests/test_borrow_counter.py": "02a06713ee4b01ef6ccc24c66c2f3d6af26971098ad7cc9e86db0364a2db2f1d",
         },
