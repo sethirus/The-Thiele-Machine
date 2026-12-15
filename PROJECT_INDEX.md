@@ -50,7 +50,7 @@ The observable interface determines what counts as an answer. Deriving a price n
 
 ## Tier 1 · Completion register
 
-**OPEN.** Start with `make closure-status`. It lists each outstanding obligation. Run `make closure-list` for the complete Markdown list with every statement, source and review status. Regenerate it after each change. Start work at the first one you can advance, record the evidence or obstruction, and keep going. [Standing instructions](.github/CONTRIBUTING.md#finishing-the-thiele-machine) · [Editorial rules](docs/editorial/reading-guide.md) · [What the checks establish](docs/ASSURANCE.md)
+**OPEN.** Start with `make closure-status`. It lists each outstanding obligation. Run `make closure-list` for the complete Markdown list with every statement, source and review status. For a searchable list of open items run `make closure-html > /tmp/open-reviews.html`. The review types help you find related claims. The full requirement still applies to every row. Regenerate the list after each change. Start work at the first one you can advance, record the evidence or obstruction, and keep going. [Standing instructions](.github/CONTRIBUTING.md#finishing-the-thiele-machine) · [Editorial rules](docs/editorial/reading-guide.md) · [What the checks establish](docs/ASSURANCE.md)
 
 **Two additional results are mandatory.** [SYNTHESIS and BREAKTHROUGH](research/frame/synthesis.md) require a theorem that does work across models and a demonstrated advance that uses it. ADVANCE checks the comparison independently. FRAME by itself cannot discharge either requirement. All earlier obligations remain in force.
 

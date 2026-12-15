@@ -4215,7 +4215,7 @@ RESEARCH_DEPENDENCIES = {
     "RESERVOIR-LIMIT": {"L-91o"},
     "L-91q": {"L-91p"},
     "L-91r": {"L-91q"},
-    "RESERVOIR-READ": {"L-91m", "L-91n", "L-91o", "L-91q", "L-91r"},
+    "RESERVOIR-READ": {"L-91m", "L-91n", "L-91o", "L-91q", "L-91r", "ADVANCE"},
     "ADVANCE": {"SYNTHESIS"},
     "BREAKTHROUGH": {"SYNTHESIS", "ADVANCE"},
 }

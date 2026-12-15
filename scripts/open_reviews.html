@@ -1,0 +1,69 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>The Thiele Machine · Remaining reviews</title>
+<style>
+body {max-width:930px; margin:3em auto; background:#faf8f1; color:#172b32; padding:0 1em; font:17px/1.5 system-ui}
+h1,h2 {font-family:Georgia,serif; line-height:1.12}
+h1 {font-size:2.4em; margin:0}
+h2 {margin:1.4em 0 .4em}
+a {color:#06655b}
+nav {position:sticky; top:0; display:flex; gap:7px; flex-wrap:wrap; padding:.8em 0; background:#faf8f1; align-items:center}
+input,select {padding:.5em; background:white; border:1px solid #a5b7b6; border-radius:6px; font:inherit; max-width:100%}
+input {flex:1; min-width:120px}
+article {border-top:1px solid #c4cdca; padding:1em 0; overflow-wrap:anywhere}
+strong {color:#8c3c1e}
+small {font-weight:650; letter-spacing:.06em}
+summary {cursor:pointer}
+pre {white-space:pre-wrap; overflow-wrap:anywhere; font-size:.84em}
+article p {margin:.3em 0}
+article a {font-size:.88em}
+output {font-variant-numeric:tabular-nums; font-weight:bold}
+table {border-collapse:collapse; width:100%}
+td,th {text-align:right; border-bottom:1px solid #c4cdca; padding:.35em}
+td:first-child,th:first-child {text-align:left}
+@media print {nav {display:none} article {break-inside:avoid}}
+@media (max-width:550px) {nav {position:static} body {padding:0 .5em} td,th {padding:.15em}}
+</style>
+<small>THE THIELE MACHINE &nbsp; / &nbsp; WORKING EDITION</small>
+<h1>$pending reviews still open</h1>
+<p>Snapshot at <a href="$index">$revision</a>. $note
+The register lists $total obligations. It has $registered reviews registered for replay.
+One theorem can appear in several places. Generating this list checks the inventory and leaves the proof replays and final approval to separate steps.</p>
+<table>
+<tr><th>Track</th><th>Tasks</th><th>Ledger</th><th>Printed</th><th>Open</th></tr>
+$table
+</table>
+<p>Start with the named tasks. Each gives the full condition for closing it.
+Expand the ledger and printed entries to see the original wording.
+Review types suggest what to check first. A single entry may require several checks.</p>
+<nav>
+<input type="search" aria-label="Search" placeholder="Find a topic or claim ID">
+<select id="track" aria-label="Track"><option value="">All tracks</option><option>Proof</option><option>Evidence</option><option>Delivery</option></select>
+<select id="source" aria-label="Source"><option value="">All sources</option><option>Task</option><option>Ledger</option><option>Printed</option></select>
+<select id="review" aria-label="Review type"><option value="">All review types</option>$options</select>
+<output>$pending / $pending</output>
+</nav>
+$sections
+<script>
+const query = document.querySelector('input');
+const filters = Array.from(document.querySelectorAll('select'));
+function update() {
+  let visible = 0;
+  const term = query.value.trim().toLowerCase();
+  for (const section of document.querySelectorAll('section')) {
+    const start = visible;
+    for (const row of section.querySelectorAll('article')) {
+      row.hidden = filters.some(f => f.value && row.dataset[f.id] !== f.value)
+        || !row.textContent.toLowerCase().includes(term);
+      if (!row.hidden) visible++;
+    }
+    section.hidden = visible === start;
+  }
+  document.querySelector('output').textContent = visible + ' / $pending';
+}
+for (const control of [query, ...filters]) control.addEventListener('input', update);
+update();
+</script>
+</html>

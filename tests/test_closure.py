@@ -1866,3 +1866,43 @@ def test_orbit_patch_notice_cannot_supply_or_change_a_proof_report(capsys):
     ):
         with pytest.raises(RuntimeError):
             verify_report("Bend", subprocess.CompletedProcess([], code, out, err), [theorem])
+
+
+def test_reservoir_comparison_cannot_be_skipped():
+    key = "RESERVOIR-READ"
+    previous = ("L-91m", "L-91n", "L-91o", "L-91q", "L-91r")
+    assert set(previous) | {"ADVANCE"} <= gate.RESEARCH_DEPENDENCIES[key]
+    incomplete = replace(gate.REVIEWS["L-91r"], requires=previous)
+    with pytest.raises(ValueError, match="missing research dependency"):
+        gate.validate(gate.ROOT, gate.inventory(gate.ROOT), {key: incomplete})
+
+
+def test_open_review_view_preserves_every_key_and_source_clause():
+    from html import unescape
+    from scripts import open_reviews as view
+
+    html = view.render()
+    items = gate.inventory(gate.ROOT)
+    pending = {k: v for k, v in items.items() if k not in gate.REVIEWS}
+    keys = re.findall(r"<strong>(.*?)</strong>", html)
+    assert sorted(keys) == sorted(pending)
+    plain = unescape(html)
+    assert all(item.scope in plain for item in pending.values())
+    prefix = "X:thiele_machine_math_spec:spec:"
+    for name, label in (("pt-lost", "Nothing is ever lost"),
+                        ("dephasing-rate", "Fresh paper at a rate"),
+                        ("physical-ct", "The physical Church–Turing thesis for final answers")):
+        key = prefix + name
+        assert view.title(key, items[key].scope) == label
+    for label in re.findall("<summary>(.*?)</summary>", html):
+        assert label and not any(bad in label for bad in (r"\end{", r"\kind{", "] }", r"\ref{"))
+    assert view.review_type("L-T24", items["L-T24"]) == "Citation"
+    assert view.review_type("L-17", items["L-17"]) == "Belief"
+    assert view.review_type("L-65", items["L-65"]) == "Proof"
+    assert view.review_type(prefix + "slot", items[prefix + "slot"]) == "Definition"
+
+
+def test_recipe_agrees_in_the_paper_and_specification():
+    items = gate.inventory(gate.ROOT)
+    assert (items["X:thiele_machine_math_spec:spec:recipe"].scope
+            == items["X:room_time_erasure:spec:recipe"].scope)

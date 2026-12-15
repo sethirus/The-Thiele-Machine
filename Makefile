@@ -7,7 +7,7 @@
 .PHONY: test test-seq install-hooks
 .PHONY: coq-gate coq-core coq-kernel coq-clean proof-gate-repro proof-undeniable
 .PHONY: assumption-receipt assumption-receipt-check vacuity-audit
-.PHONY: tower closure closure-status closure-list
+.PHONY: tower closure closure-status closure-list closure-html
 .PHONY: check-sensitive-files check-sensitive-files-strict
 .PHONY: verify verify-research verify-holding-slice verify-manuscript-integration
 
@@ -19,6 +19,7 @@ help:
 	@echo "  make install_deps   - Install required dependencies"
 	@echo "  make install-hooks  - Point git at the in-repo pre-commit hook"
 	@echo ""
+	@echo "  make closure-html   - Write a searchable list of open reviews to stdout"
 	@echo "  make closure-status - List all obligations and missing reviews"
 	@echo "  make closure-list   - Print the full Markdown register with scopes and sources"
 	@echo "  make closure        - Require complete evidence and replay every review"
@@ -40,6 +41,9 @@ help:
 	@echo "  make assumption-receipt - Re-derive the Print Assumptions receipt"
 	@echo "  make vacuity-audit  - Kernel-conversion vacuity gate"
 	@echo ""
+
+closure-html:
+	@python3 -m scripts.open_reviews
 
 closure-list:
 	@python3 scripts/check_closure.py --mode markdown
