@@ -1574,7 +1574,7 @@ ORBIT_EVIDENCE = {
     "research/frame/OrbitWeights.lean": "d4edc5602270689c072589963613cb16ae7e3d17afb6ab9bad39d330dcdc2ae3",
     "research/frame/OrbitWords.lean": "9c6d635009ce2d749e6825d3329ed2b1df194e0033342e0cb5f7cf7aedbb4d70",
     "research/frame/TwoWires.lean": "f0433611d1046660f1b0930c3b5ec69869565e08bc5936b5f8fd1390e1c6eb8b",
-    "research/frame/check_orbits.py": "c66346d1016e4e2df76a8e5bdeacb404832179cc3a5cdcad9c58c20dba8d8caf",
+    "research/frame/check_orbits.py": "f7ba1a75d3a90a83775620da922135c1038d6fd30079f34fd5f3e5499e14f013",
     "research/frame/orbit_replay.md": "86c4280d840f031852c6d8fadd50c0b8f03222e5fdc55d6b7780636db0b0a02a",
     "tests/test_orbit_cards.py": "ebbe28c91bb725c24caf79ce84dcdf3473f0afc0dec6cb25884b0d99e0d0f958",
 }

@@ -14,6 +14,11 @@ else:
 HERE = Path(__file__).resolve().parent
 LEAN = HERE.parents[1] / "monograph/checks/lean"
 
+# The Lean job applies the pinned quantumInfo-ci.patch before lake build.
+# Lake reports the modified checkout on stderr. It is never an axiom report.
+PATCH_NOTICE = (f"warning: quantumInfo: repository '{LEAN / '.lake/packages/quantumInfo'}' "
+                "has local changes")
+
 CHECKS = {
     **{name: {name: " ".join(THEOREMS[name])}
        for name in (*ESTIMATE, "Spill", "PairTest")},
@@ -92,6 +97,11 @@ CHECKS = {
 
 
 def verify_report(module, result, expected):
+    diagnostics = result.stderr or ""
+    if diagnostics:
+        print(diagnostics, file=sys.stderr, end="")
+        if diagnostics.splitlines() != [PATCH_NOTICE]:
+            raise RuntimeError(f"Unexpected diagnostic for {module}: {diagnostics}")
     lines = result.stdout.splitlines()
     if not result.returncode and lines == expected:
         return
@@ -125,7 +135,7 @@ def main():
                 ["lake", "env", "lean", "--root", str(HERE),
                  "-o", str(Path(tmp) / f"{module}.olean"), str(HERE / f"{module}.lean")],
                 cwd=LEAN, env=dict(os.environ, LEAN_PATH=tmp),
-                stdout=subprocess.PIPE, stderr=subprocess.STDOUT, text=True,
+                stdout=subprocess.PIPE, stderr=subprocess.PIPE, text=True,
             )
             verify_report(module, result, expected)
             print(f"{module} checked {len(expected)} reports.", flush=True)

@@ -1847,3 +1847,22 @@ def test_orbit_diagnostic_keeps_exact_reports_and_compiler_status(capsys):
         with pytest.raises(RuntimeError):
             verify_report("Example", subprocess.CompletedProcess([], code, text), expected)
         assert "error:" in capsys.readouterr().err
+
+
+def test_orbit_patch_notice_cannot_supply_or_change_a_proof_report(capsys):
+    from research.frame.check_orbits import LEAN, verify_report
+
+    notice = (f"warning: quantumInfo: repository '{LEAN}/.lake/packages/quantumInfo' "
+              "has local changes\n")
+    theorem = "'Bend.scale' depends on axioms: [propext, Classical.choice, Quot.sound]"
+    report = theorem + "\n"
+    verify_report("Bend", subprocess.CompletedProcess([], 0, report, notice), [theorem])
+    assert capsys.readouterr().err == notice
+    for code, out, err in (
+        (0, notice + report, ""), (0, "", notice), (1, report, notice),
+        (0, report.replace("Quot.sound", "extra"), notice),
+        (0, report, notice.replace("quantumInfo", "otherPackage")),
+        (0, report, notice + "warning: unexpected\n"), (0, report, notice * 2),
+    ):
+        with pytest.raises(RuntimeError):
+            verify_report("Bend", subprocess.CompletedProcess([], code, out, err), [theorem])
