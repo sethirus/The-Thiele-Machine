@@ -414,6 +414,8 @@ Read the first column as a permanent identifier. Links point to the strongest cu
 - [Turing's paper](research/frame/turing_source.md) and [GasToken](research/frame/refunds.md). Replays check the first four-row table and a later erasure, and the old and replacement refund caps. The source notes give the exact passages, versions and online rechecks.
 - [Chapter 3 premises and P19](research/frame/whole_step.md). A reversible whole can have an irreversible display. The thermal replay includes the closed quantum inverse, local uniqueness of motion, and the case where two starting states actually do merge. Testing a physical claim still requires evidence about the physical system.
 
+- [TOUR](research/frame/ChainTour.v). For arbitrary in-range tables, [the ordered visits](research/uncomputation/algebraic/chains/logspace.md#what-the-ordered-walk-proves) now give the exact circuit length and both counter readings. A fixed sweep implements an invertible turn when each exchange belongs to exactly one group. The remaining proof must identify the actual local turns with those ordered visits and derive the emitted register and one-bit instructions and counts from them.
+
 ### Evidence already available
 
 The following describes the earlier edition's proof scopes. The new completion register above controls sign-off.

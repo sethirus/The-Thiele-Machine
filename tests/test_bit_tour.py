@@ -92,5 +92,22 @@ def test_coq_tour_algebra(tmp_path):
     (tmp_path / source.name).write_bytes(source.read_bytes())
     result = subprocess.run(["coqc", "-q", source.name], cwd=tmp_path, check=True,
                             text=True, stdout=subprocess.PIPE)
-    assert result.stdout.splitlines() == ["Closed under the global context"] * 6
+    assert result.stdout.splitlines() == ["Closed under the global context"] * 11
     subprocess.run(["coqchk", "-silent", source.stem], cwd=tmp_path, check=True)
+    # The two orders disagree. A subtree can also have no children.
+    (tmp_path / "Examples.v").write_text("""
+From Coq Require Import List ZArith.
+Require Import ChainTour.
+Import ListNotations OrderedVisits.
+Definition zero (_ : nat) := 0.
+Definition flip (i : nat) := 1-i.
+Example one : signals (around 2 1 [flip;zero] 2) = [first;star;bell].
+Proof. reflexivity. Qed.
+Example wrapped : signals (around 2 1 [zero;flip] 2) = [first;bell;star].
+Proof. reflexivity. Qed.
+Example padded : length (around 2 1 [zero;flip] 2) = 16.
+Proof. reflexivity. Qed.
+Example reversed : readback true 3 7 (rev (around 2 1 [flip;zero] 2)) = (5,8)%Z.
+Proof. reflexivity. Qed.
+""")
+    subprocess.run(["coqc", "-q", "Examples.v"], cwd=tmp_path, check=True)

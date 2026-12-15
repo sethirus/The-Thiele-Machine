@@ -74,6 +74,42 @@ In the tour, m = 2L. The count is L(7mn + 2) + 1, polynomial in n and k and slow
 
 **Costs.** The general program has L·(n+2) + 1 operations and the additions-only program L·(2n+2) + 1, with L = 2^(b+ℓ+1) < 8k(n+1). `logspace_table.py` checks these formulas against the generated programs for n = 1..11 and k ∈ {2, 3, 4, 5, 8, 9}. The program counter needs ⌈log₂(ops + 1)⌉ ≤ b + 2ℓ + 3 bits. Charging it too still leaves O(log k + log n). The control is a step counter and a phase within the step, both plain counters.
 
+## What the ordered walk proves
+
+Try two tables on the numbers 0 and 1. One always gives 0. The other
+swaps 0 and 1. Use the constant table first. Both inputs now travel
+together and end under branch 1. Reverse the two tables and they
+both end under branch 0. The branch with neither input still gets a
+visit. Forgetting it would change the clock.
+
+[The ordered visit proof](../../../frame/ChainTour.v) starts with the
+last table at the top of the tree. Give each edge a downward and an
+upward visit. At the bottom only the upward visit from the starting
+value rings the star. Suppose the lower rows put it in the subtree at
+value x. The next table sends x to exactly one parent. Listing each
+parent's children in order therefore puts the star under exactly that
+parent. This is induction on the list of tables, including constant
+tables and tables with empty branches.
+
+Cut the walk at the upward visit from branch 0. Count that bell first,
+then the bells from branches 1 through K−1. If the answer is positive,
+the star precedes its own bell and we have counted exactly the answer.
+If the answer is zero we have counted K, which is zero on this dial.
+The proof checks that ignoring silent events preserves the two readings
+even when the cut is moved or the order is reversed. It counts the
+silent events on the clock. Summing over the parents counts each child
+once. Each row contributes 2K steps and each spare contributes two.
+With n tables and K times (2^ℓ − n − 1) spares, the total is 2K·2^ℓ.
+
+For the turn itself, tag each pair of exchanged settings by its group.
+On the reverse end use the tag of the predecessor. Exchanging a pair
+preserves that tag, so a sweep through all groups acts exactly once.
+The final phase flip restores the direction bit. This part assumes the
+two turn functions are inverses. It still takes a proof that the
+particular table operations implement those turns and that their orbit
+is precisely the ordered visit list. The [gate tests](../../../../tests/test_bit_tour.py)
+exercise that implementation on bounded inputs.
+
 ## Verification
 
 `verify_logspace.py` runs every program as a register program. Each operation gets only the registers and the item it names. The script checks that every `'perm'` operation is a bijection of its register, that one tour step is a single cycle through all L darts, that every register but O returns, and that O gains x_n mod K.
