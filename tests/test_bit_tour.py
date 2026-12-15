@@ -101,9 +101,9 @@ Require Import ChainTour.
 Import ListNotations OrderedVisits.
 Definition zero (_ : nat) := 0.
 Definition flip (i : nat) := 1-i.
-Example one : signals (around 2 1 [flip;zero] 2) = [first;star;bell].
+Example one : signals (around 2 1 [flip;zero] 2) = [first;star;count_ascent].
 Proof. reflexivity. Qed.
-Example wrapped : signals (around 2 1 [zero;flip] 2) = [first;bell;star].
+Example wrapped : signals (around 2 1 [zero;flip] 2) = [first;count_ascent;star].
 Proof. reflexivity. Qed.
 Example padded : length (around 2 1 [zero;flip] 2) = 16.
 Proof. reflexivity. Qed.

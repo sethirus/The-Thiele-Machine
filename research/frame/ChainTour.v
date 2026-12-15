@@ -168,7 +168,7 @@ Module OrderedVisits.
 Local Open Scope nat_scope.
 Definition blank : event := (0,0)%Z.
 Definition star : event := (0,1)%Z.
-Definition bell : event := (1,0)%Z.
+Definition count_ascent : event := (1,0)%Z.
 Definition first : event := (1,-1)%Z.
 Definition audible (e : event) := negb ((fst e =? 0)%Z && (snd e =? 0)%Z).
 Definition signals := filter audible.
@@ -255,13 +255,13 @@ Qed.
 Fixpoint range_visits fs a n :=
   match n with
   | 0 => []
-  | S m => body fs a ++ bell :: range_visits fs (S a) m
+  | S m => body fs a ++ count_ascent :: range_visits fs (S a) m
   end.
 Lemma range_signal fs : fs <> [] -> legal fs -> forall n a,
     signals (range_visits fs a n) =
       if (a <=? answer fs) && (answer fs <? a+n)
-      then repeat bell (answer fs-a) ++ star :: repeat bell (a+n-answer fs)
-      else repeat bell n.
+      then repeat count_ascent (answer fs-a) ++ star :: repeat count_ascent (a+n-answer fs)
+      else repeat count_ascent n.
 Proof.
   intros pos law n. induction n as [|n ih]; intro a.
   - destruct (Nat.leb_spec0 a (answer fs)); destruct (Nat.ltb_spec0 (answer fs) (a+0));
@@ -285,12 +285,12 @@ Definition around fs spare :=
 
 Lemma no_spare n : signals (repeat blank n) = [].
 Proof. induction n; [reflexivity|exact IHn]. Qed.
-Lemma bells n : quiet (repeat bell n) /\ total (repeat bell n) = Z.of_nat n.
+Lemma bells n : quiet (repeat count_ascent n) /\ total (repeat count_ascent n) = Z.of_nat n.
 Proof.
   induction n; simpl.
   - split; [constructor|reflexivity].
   - destruct IHn as [A B]. split; [constructor; auto|].
-    change (1+total (repeat bell n) = Z.of_nat (S n))%Z. lia.
+    change (1+total (repeat count_ascent n) = Z.of_nat (S n))%Z. lia.
 Qed.
 
 Theorem order_from_tables fs spare : fs <> [] -> legal fs ->
@@ -304,10 +304,10 @@ Proof.
   replace (1+(K-1)) with K by lia.
   destruct (Nat.leb_spec0 1 (answer fs)); destruct (Nat.ltb_spec0 (answer fs) K);
      destruct (Nat.eqb_spec 0 (answer fs)); try lia; cbn [andb app].
-  - exists (repeat bell (answer fs-1)), (repeat bell (K-answer fs)), 0%Z.
+  - exists (repeat count_ascent (answer fs-1)), (repeat count_ascent (K-answer fs)), 0%Z.
     rewrite app_nil_r. destruct (bells (answer fs-1)), (bells (K-answer fs)).
     unfold circuit, first, star. repeat split; auto; lia.
-  - exists (repeat bell (K-1)), [], 1%Z.
+  - exists (repeat count_ascent (K-1)), [], 1%Z.
     destruct (bells (K-1)). split; [reflexivity|]. split; [assumption|].
     split; [constructor|]. cbn [total]. lia.
 Qed.
