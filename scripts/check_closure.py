@@ -1088,8 +1088,8 @@ def replay_voting(root: Path) -> str:
 
 
 WRITTEN = {
-    BOOK: "15e9fcdd447e72c1d92b5757e1a581ea12d048459728d8ce1eb761d4539dca0a",
-    SPEC: "77fa73c8f0139c2f10b4f3bafe51bfa574073ff7468c5735fcf82939149a95a9",
+    BOOK: "4ddd63475a8ef3c1b8e3ad0243aa14f478d70a2f5f883ccebb9afbb50cb295bd",
+    SPEC: "43320f83edd33730fa9fa9f688a72ad9ad6beaed27783ad8e346d00a903604ce",
     MAP: "79b78e24d9dc26288841eca3b586c7442b5f6d0bf961a522d1cf543c62436efa",
 }
 
@@ -2899,8 +2899,8 @@ OBSERVATION_ROWS = {
 
 SCOPE_EVIDENCE = {
     **WRITTEN,
-    "research/frame/check_scope_reviews.py": "93dd1234dd0705a4c3eca4bb2b62d364703af9360e5c32e5844b58f17c845944",
-    "research/frame/scope_reviews.md": "112003652d8c401b5d9fd2cf8327033a43ca645a9035374af3b52f5db17a5dec",
+    "research/frame/check_scope_reviews.py": "450daf7ae5c96c49e57a32618dd1cf9ee53e274ffdcb1d2df7a3d9cca933ee70",
+    "research/frame/scope_reviews.md": "ad035a3a584e830567324da86c7f29e02b2ba913b5519db6aedd76399c20e87c",
     "research/papers/room_time_erasure.tex": "76bf7829f3a81d8cab447df300a9d4fa87e839adc31778f89c498c76ac72d7f1",
 }
 
@@ -3010,6 +3010,9 @@ SCOPE_ROWS = {
     "X:thiele_machine_math_spec:spec:physical-ct": (
         "3e4c31480f8ff35fee69755a613651efaede065641d7b54b5641dea35934c768",
         ("X:thiele_machine_math_spec:spec:final-answers", "X:thiele_machine_math_spec:spec:listing")),
+    "X:thiele_machine_math_spec:spec:device-identity": (
+        "5f52fc0ccbce1ba40d1ff340abfe04e5b525f9f35b49d05ee562ed493917affd",
+        ("L-79", "X:thiele_machine_math_spec:spec:some-input")),
 }
 
 EVENT_ROWS = {
@@ -4408,6 +4411,21 @@ REVIEWS = {
                    requires=("X:thiele_machine_math_spec:spec:base-fee", "L-65")
                    if key == "RELIANCE" else ("RELIANCE",))
        for key, scope in OBSERVATION_ROWS.items()},
+    "WIRES": Review(
+        "08c2ca0321d060267b8258297f6b1c3323dc1f800e399ba35e08b9fcbee26639",
+        {
+            **WRITTEN,
+            "research/borrowed_room/and-tree.md": "7d92bcc6a3f1a8db292fc3bbbcb6690b99ddbbdce9af66145153347822721259",
+            "research/borrowed_room/Wires.v": "e2a563e536a9b17c4b4b1fc44a80dafc094aba06c01b5b796c93754cff04013b",
+            "research/borrowed_room/and_tree.py": "ebce94381049cbf29d263f2ca9586439d7103d00c68d9260f21a46588ed49b5a",
+            "research/borrowed_room/check_wires.py": "8f512c2c805a51723a44b121affe9712f15ea7250e098b95cd28bc88abd31e4c",
+            "research/borrowed_room/and16-balanced.ccx": "8523bda52e3584fc99df35fb3ec1f3380a64ffe8c7de1fb1c1a1d74feb3b011e",
+            "research/borrowed_room/and16-regrouped.ccx": "746a450a35ee4688192389ec828f3ab00caec9d286833d1360bde6bed4af218b",
+            "monograph/occupied_wire.tex": "5d17c9bc048485ad6796d36a8f82bb9f7d64df12fe282cdd7add42bd5a85ac03",
+        },
+        BatchReplay("research/borrowed_room/check_wires.py", "WIRES"),
+        requires=("L-T29",),
+    ),
     "CAMERA": Review(
         "eec1675bbb235b53e0068f42b4f63530fa5a4e6787579029c46fdc3e4738f5ed",
         {
@@ -4428,6 +4446,7 @@ REVIEWS = {
 
 # These obligations require distinct evidence in addition to the common reserve.
 RESEARCH_DEPENDENCIES = {
+    "WIRES": {"L-T29"},
     "CAMERA": {"L-63f", "L-117j"},
     "TREE-OFFERS": {"TREE-WEAVE", "TREE-CARDS"},
     "SYNTHESIS": {"FRAME", "MIRROR", "PHASE-GENERAL"},

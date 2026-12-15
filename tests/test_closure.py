@@ -2029,3 +2029,54 @@ def test_camera_handoffs_and_changed_picture(monkeypatch):
     monkeypatch.setattr(rail.h, "render", crop)
     with pytest.raises(ValueError, match="pixel mismatch at 2"):
         rail.scenes()
+
+
+def test_work_filter_separates_computer_research_from_external_dependencies():
+    from scripts import open_reviews as view
+    items = gate.inventory(gate.ROOT)
+    groups = [key for keys in view.WORK.values() for key in keys]
+    assert len(groups) == len(set(groups))
+    assert set(groups) <= items.keys()
+    assert all(view.work_needed(k, item) != "Needs assessment"
+               for k, item in items.items() if k not in gate.REVIEWS)
+    for key, work in [
+        ("TREE-GENERAL", "Open mathematics"), ("POLICIES", "Computer experiment"),
+        ("L-T24", "Primary sources"), ("PRICE", "Outside records"),
+        ("MONITOR", "Outside records"), ("BATH", "Physical tests"),
+        ("L-114", "Physical tests"), ("ADVANCE", "Independent verification"),
+        ("RESERVOIR-READ", "Independent verification"), ("BUILD", "Publication checks"),
+    ]:
+        assert view.work_needed(key, items[key]) == work
+
+
+def test_borrowed_wire_checks_cover_both_lists_and_the_loan(monkeypatch):
+    from research.borrowed_room import check_wires as w
+    evidence = gate.REVIEWS["WIRES"]
+    assert "research/borrowed_room/Wires.v" in evidence.files
+    assert "monograph/occupied_wire.tex" in evidence.files
+    for source in (gate.BOOK, gate.SPEC):
+        assert (gate.ROOT / source).read_text().count(r"\input{occupied_wire.tex}") == 1
+    assert [(name, len(gates), loan) for name, gates, _, loan in w.lists()] == [
+        ("balanced", 56, False), ("regrouped", 54, False), ("loaned", 56, True)]
+    with pytest.raises(ValueError, match="illegal Toffoli"):
+        w.proof("example", [(1, 2, 1)], 1, False)
+    # Reversing the four central gates computes the same change but no
+    # longer matches the printed directions gate by gate.
+    label, gates, count = next(w.printed())
+    gates[29:33] = gates[29:33][::-1]
+    assert w.and_tree.verify(range(16), 16, range(17,21), [], gates) == (56, 0, 131072)
+    monkeypatch.setattr(w, "printed", lambda: [(label, gates, count)])
+    with pytest.raises(ValueError, match="differs from printed"):
+        list(w.lists())
+
+
+def test_reset_bound_needs_complete_reset_and_second_law():
+    from research.frame import check_scope_reviews as scope
+    items = gate.inventory(gate.ROOT)
+    book = (gate.ROOT / gate.BOOK).read_text()
+    with pytest.raises(ValueError, match="visible versus physical"):
+        scope.reset_premise(items, book.replace("same complete reset state", "same display"))
+    key = scope.SPEC + "device-identity"
+    items[key] = replace(items[key], scope=items[key].scope.replace(r"\sigma(p)\ge0", ""))
+    with pytest.raises(ValueError, match="second law"):
+        scope.reset_premise(items, book)

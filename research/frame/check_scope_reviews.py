@@ -209,6 +209,40 @@ def premises(items):
     expect(len(set(full)) == 4 and full[0][0] == full[2][0], "lossless swap")
 
 
+def reset_premise(items, book):
+    premise = items[SPEC + "device-identity"].scope
+    expect(r"\kind{assumed}" in premise and r"\sigma(p)\ge0" in premise,
+           "second law missing or promoted")
+    expect(r"\ref{spec:device-identity}" in items[SPEC + "some-input"].scope,
+           "worst input lost its premise")
+    expect("same complete reset state" in book and "scratches inside the device" in book,
+           "visible versus physical reset")
+
+    def bits(rows):
+        # Equiprobable trials, with power-of-two multiplicities.
+        from collections import Counter
+        counts = Counter(rows)
+        n = len(rows)
+        expect(n and not n & (n - 1) and all(not m & (m - 1) for m in counts.values()),
+               "non-dyadic test data")
+        return sum(Fraction(m, n) * (n.bit_length() - m.bit_length())
+                   for m in counts.values())
+
+    for starts in [(0,), (0,1), (0,0,1,2), (0,1,2,3)]:
+        # Two internal substates per label, preserved at reset.
+        cells = [(i,j) for i in starts for j in (0,1)]
+        after = [(0,j) for _,j in cells]
+        gap = bits(cells) - bits(after)
+        expect(gap == bits(starts), "fixed reset accounting")
+        bills = [i + 1 for i in starts]
+        mixture = Fraction(sum(bills), len(starts)) - gap
+        expect(mixture >= 0 and max(bills) >= gap, "known input bound")
+    starts = (0, 1, 2, 3)
+    retained = [(0, i % 2) for i in starts]
+    expect(bits(starts) - bits(retained) == 1 < bits(starts),
+           "a common display cannot certify a complete reset")
+
+
 def replay():
     items = gate.inventory(ROOT)
     beliefs(items, (ROOT / gate.BOOK).read_text())
@@ -219,6 +253,7 @@ def replay():
     strip(items)
     answers()
     premises(items)
+    reset_premise(items, (ROOT / gate.BOOK).read_text())
     return (
         "L-17", "L-53", "L-107", "L-108", SPEC + "second-law", SPEC + "measurement",
         "L-29", ESTABLISHED, SPEC + "entitlement", "L-63", "L-34", SPEC + "structure-def",
@@ -227,6 +262,7 @@ def replay():
         "L-T1", SPEC + "strip", SPEC + "pinned", SPEC + "recipe", PAPER, SPEC + "tree-table",
         "L-110i", SPEC + "kept", SPEC + "computes", SPEC + "computes-relation",
         "L-18", SPEC + "pt-lost", "L-88", "L-114c", SPEC + "physical-ct",
+        SPEC + "device-identity",
     )
 
 

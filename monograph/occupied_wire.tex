@@ -1,0 +1,38 @@
+\subsection{Can I borrow a wire if I don't know what's on it?}
+
+You lend me a bit. You won't tell me whether it's a zero or a one. You want it back the way you gave it to me. I thought the only interesting question left was how soon you'd need it back. I missed one. What can I do with it while I've got it?
+
+Try the game with names first. Give the loan its own name $C$, different from every answer in the tree. I can toggle a tree name in a register if each answer it needs sits alone in some other register. There's no instruction here for copying one register into another. A wipe empties a register and costs a mark.
+
+Whatever else I put on your wire, $C$ stays there. A wipe would lose the only $C$ and there's no way to make another, so a play that gives it back can't do that. Your wire can never show a tree name alone. Cross out every move I made on it. At the first remaining move I have exactly the same permissions. After that move the ordinary registers still agree, so the next permission agrees too, all the way down the page. That works for any number of loans with separate names. In the other direction I can leave every loan alone. For any goal on the ordinary registers and any mark budget I can reach exactly the same goals in the same minimum time. I hope you didn't drive all the way over here to lend me that.
+
+Now try real bits. A gate has three different wires. I'll write $[a,b;t]$ for the operation that flips $t$ if both $a$ and $b$ are one. It's called a Toffoli gate. A product of bits means they're all one. I write $\oplus$ for addition where two ones cancel. The gate replaces $t$ by $t\oplus ab$.
+
+Try $[a,b;u]$, then $[u,c;v]$. Do those same two things again. The first and third gates put $u$ back. The changes to $v$ add up to
+\[
+ (u\oplus ab)c\oplus uc=abc.
+\]
+Call those four gates $D(a,b,c;u,v)$. Neither $u$ nor $v$ had to start blank.
+
+Give me four inputs $a,b,c,d$ I can read, an answer wire $O$ and your bit $C$. Do $D(a,b,c;O,C)$ and then $[C,d;O]$. Repeat the pair. Your $C$ comes back. My answer changes by $(C\oplus abc)d\oplus Cd=abcd$. Ten gates. Try it without your wire. With only $O$ writable, each change depends on at most two inputs. Fix $d=1$ and lay out all eight rows for $a,b,c$. Every gate flips an even number of rows because there's a spare input you can vary either way. This holds even for an unconditional flip or a flip with just one control. Adding even changes leaves even parity. I need exactly one row flipped. This time your loan makes the job possible.
+
+\paragraph{Sixteen inputs and a surprise.}
+I tried sixteen read-only inputs numbered 0 through 15. Wire 16 is the answer, initially either bit. Wires 17 through 20 start blank and have to finish blank. I had a way to do it in 56 gates with a loan. Here are two ways to do it without one. You can check them with four little columns for the scratch wires. Let $P_j$ mean the product of inputs 0 through $j$. In the lists below numbers name wires.
+
+First make $P_3$ in 20. Put the products of 0 with 1 and 2 with 3 in 19 and 18, use $[19,18;20]$, then undo the two preparations in reverse order. Five gates. Now put the products of 4 with 5 and 6 with 7 in 18 and 17, do $D(18,17,20;16,19)$ and undo both preparations. Eight gates leave $P_7$ in 19. Put the product of 8 with 9 in 17, do $D(10,11,17;19,18)$ and undo the preparation. Six gates leave the product of 8 through 11 in 18. Wire 17 is blank.
+
+Put the product of 12 with 13 in 17, do $D(14,15,17;18,20)$ and undo the preparation. Call this six-gate stretch $A$. It toggles 20 by the product of 12 through 15. For $B$ do
+\[
+ [18,20;17],\quad [19,17;16],\quad [18,20;17].
+\]
+Wire 17 comes back blank. Do $A,B,A^{-1},B$ in all. The little $-1$ means to read that gate list backwards. It makes the same change because toggling twice puts the wire back. The old $P_3$ on 20 contributes twice and cancels. What reaches 16 is the product on 18 times $P_7$ times the product of 12 through 15. That's $P_{15}$. Run the first nineteen gates backwards. They work for either answer bit and leave it alone overall. The count is $19+2(6+3)+19=56$.
+
+Now group the first five inputs together. Start with
+\[
+ [0,1;19],\quad[2,19;18],\quad[3,18;17],\quad[4,17;20].
+\]
+Undo just the first three in reverse order. That leaves $P_4$ in 20. Use $[5,20;18]$, $[6,18;17]$, $[7,17;19]$ and undo the first two. That leaves $P_7$ in 19. Use $[8,19;17]$, $[9,17;18]$, $[8,19;17]$. That leaves $P_9$ in 18. Do $D(10,18,11;16,17)$. Now 17 holds $P_{11}$.
+
+For $A$ use $D(12,17,13;16,18)$. For $B$ use $D(14,18,15;17,16)$. Do $A,B,A^{-1},B^{-1}$. Each four-gate list has the same effect backwards as forwards. This time 18 holds $P_9\oplus P_{13}$ for the first $B$ and $P_9$ for the second. Only $P_{13}$ survives the addition, multiplied by inputs 14 and 15. The four scratch wires are back where they were before $A$. Undo the first nineteen gates in reverse order. We used $19+16+19=54$ gates.
+
+Both lists work on all $2^{17}$ starts. Each gate undoes itself, so no wipe was needed. The four-input impossibility was about having only one writable wire. Here we had five. A saving against one way of arranging the work can disappear when somebody finds another arrangement. I still don't know the shortest list.

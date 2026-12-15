@@ -171,3 +171,32 @@ It supplies no algorithm to read the box. The physical premise supplies
 a computable input map, deterministic total computable update and
 computable answer box which never drops, on rejected inputs too.
 The final-answers and listing replays check the conditional mathematics.
+
+## A fixed device and the second law
+
+The assumption in spec:device-identity concerns the same preparation
+procedure for the device, the same controls and the same complete physical
+reset state for every input. The chapter gives the counterexample of
+scratches still identifying the input. A common displayed zero is insufficient.
+
+To see what enters, prepare i with probability p(i). In units of k_B,
+the initial entropy of disjoint alternatives exceeds their mean individual
+entropy by H(p) in nats. Expand -p(i)q(j|i) ln(p(i)q(j|i)) and sum over
+internal states j to get the two terms. Omit zero weights. With one common
+physical finish the final entropy has no such excess. The mean entropy
+flow to the bath is the same whether the trials are sorted before or
+after counting. Therefore the weighted mean of the individual productions
+exceeds production on the mixture by k_B H(p). Nonnegative production on
+the mixture is the second physical premise. Neither premise follows from
+a software instruction that writes zero.
+
+For K distinct inputs with equal weights, H is ln K. At least one
+individual average reaches k_B ln K, since otherwise the mean would
+fall below it. K=1 gives zero. The conversion to dissipated work uses
+positive T and the stated work relation. The formal fixed_device theorem
+uses this uniform specialization. HeatChecks.unequal_costs checks that
+the bills need not agree, even with the mixture inequality at all odds.
+The replay uses exact binary fractions and measures entropy in units of
+k_B ln 2. It includes a four-input device whose display always reads zero
+while one hidden bit survives. Only one of the two initial bits disappears.
+The device premise must still be tested on any actual hardware.

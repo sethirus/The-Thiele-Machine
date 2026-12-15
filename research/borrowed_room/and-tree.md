@@ -40,3 +40,30 @@ The search allowed an intermediate that still had a job later to serve as dirty 
 For a hand check of the 54-gate circuit, write Pj for the product of inputs 0 through j, inclusive. Gates 1–15 leave P4, P7 and P9 on wires 20, 19 and 18, respectively, with wire 17 blank. Gates 16–19 put P11 on wire 17 and restore the output. Gates 20–23 toggle **the already occupied wire 18** by P13 and restore the output again. The next four gates toggle the output by the current wire 18 times inputs 14 and 15, while restoring wire 17. Gates 28–31 undo the change to wire 18. Gates 32–35 toggle the output by its restored value times inputs 14 and 15. The two contributions involving P9 cancel, leaving exactly P15 added to the output. Gates 36–54 undo the remaining preparation. These cancellations work for either initial output value.
 
 These witnesses dispose of a proposed lower bound above 56 for five wires. They determine neither the unrestricted minimum nor how fast a better borrowed-wire circuit could be.
+
+## Replay the proof
+
+Run `python research/borrowed_room/check_wires.py` with Coq 8.18.
+[The argument in both editions](../../monograph/occupied_wire.tex)
+specifies the two straight-line circuits by groups of gates. The replay
+expands those instructions and compares every triple with the files.
+The two controls can exchange places. The target cannot. Reading the
+second A backwards and, in the shorter circuit, the second B backwards
+matters for reproducing the exact sequences.
+
+[Wires.v](Wires.v) treats ordinary and borrowed slots as separate arbitrary
+index sets. Each borrowed slot has a Boolean recording presence of its
+private name. A toggle changes only the ordinary payload. Projecting a play
+that returns every name deletes all moves on loans. Extending the shortened
+play does nothing at all to the loans, including their payloads. The proof
+counts ticks and wipes in both directions. The parity proof even allows a
+control to occur twice, which includes every legal smaller gate.
+
+For the two files and the original 56-gate construction with the extra loan,
+the checker proposes a Boolean expression for every intermediate wire.
+Coq verifies each proposed state against one actual gate, then checks the
+whole output vector against the product of the sixteen original inputs.
+It also checks the wire indices, read-only inputs, distinct controls and
+target, and total length. The replay rejects new assumptions and calls
+`coqchk`. The six recursive benchmarks are also replayed by the truth table
+checker. The reset cases concern ordinary classical inputs.
