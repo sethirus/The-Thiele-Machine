@@ -1088,8 +1088,8 @@ def replay_voting(root: Path) -> str:
 
 
 WRITTEN = {
-    BOOK: "8bf7bdd67d45e91cfba1fa234a2cbac7acd678b26b80090dbaaa489bc4540ea6",
-    SPEC: "67288fdcd6077c53b6a8f3cc942b7b834a2268d634e69138194db86d54f0f285",
+    BOOK: "15e9fcdd447e72c1d92b5757e1a581ea12d048459728d8ce1eb761d4539dca0a",
+    SPEC: "77fa73c8f0139c2f10b4f3bafe51bfa574073ff7468c5735fcf82939149a95a9",
     MAP: "79b78e24d9dc26288841eca3b586c7442b5f6d0bf961a522d1cf543c62436efa",
 }
 
@@ -4408,11 +4408,27 @@ REVIEWS = {
                    requires=("X:thiele_machine_math_spec:spec:base-fee", "L-65")
                    if key == "RELIANCE" else ("RELIANCE",))
        for key, scope in OBSERVATION_ROWS.items()},
+    "CAMERA": Review(
+        "eec1675bbb235b53e0068f42b4f63530fa5a4e6787579029c46fdc3e4738f5ed",
+        {
+            **WRITTEN,
+            "research/renderer/Rail.v": "0ecdc597079db1fe720529030c7e4e6e5cd27e4aa5ada447ad80bd9a6e7fb267",
+            "research/renderer/README.md": "9b7afa068fd9623dfe8e6c30b21e73e7bf1ce6f08e890410dee5bb9de083afc9",
+            "research/renderer/check_rail.py": "4fd24b10e17c524b98ca6bc3b69d095b30e858bab00a54e785d9fb5ed60a704a",
+            "research/renderer/handoff.py": "d9e4a17678e2526414d575b4598f5eb7c9a086515cb981a7a8c561caea45d59e",
+            "research/renderer/handoff.png": "70289ba40fee71eea68848b7a38d9043c581cfcf25e39027926188a4d94ff55d",
+            "monograph/camera_rail.tex": "9128f5e505ae842aac2bd52def8bb7891ca9b3cde03b9f3e5d5598f744d3c382",
+            "monograph/checks/ch16_reusable_drawer.py": "4e1bb6d501a68002247cf519d8fa84b1114f1a5f90628d7f242a0cf0e97cf19b",
+        },
+        BatchReplay("research/renderer/check_rail.py", "CAMERA"),
+        requires=("L-63f", "L-117j"),
+    ),
 }
 
 
 # These obligations require distinct evidence in addition to the common reserve.
 RESEARCH_DEPENDENCIES = {
+    "CAMERA": {"L-63f", "L-117j"},
     "TREE-OFFERS": {"TREE-WEAVE", "TREE-CARDS"},
     "SYNTHESIS": {"FRAME", "MIRROR", "PHASE-GENERAL"},
     "MEMORY": {"L-92c", "APPOINTMENT"},

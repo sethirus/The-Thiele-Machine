@@ -1,0 +1,45 @@
+\subsection{I forgot to give you the camera}
+
+I send you a picture of a green card. You put it up on your screen. We're both quite pleased with how little I had to send you. Then you press the button marked LEFT.
+
+There was a red slip behind that card.
+
+Here's a little camera you can build on squared paper. Give it five stops, numbered $-2,-1,0,1,2$, with home at zero. A press takes it one stop left or right, or leaves it alone. At either end a press off the rail goes nowhere. Count columns from $-24$ up to $23$ and rows from $-16$ up to $15$, going up the page. Column zero runs from 0 to 1. Color a square according to what you see through its center. The nearest card wins. The paper behind everything is cream.
+
+At home put the green card between $-8$ and $8$ both ways. The red slip runs from $-8$ to $-2$ across and 0 to 6 up. Put a yellow one between 2 and 6 across and $-6$ and 0 up. A gray slip spans $-2$ to 2 across and $-4$ to 4 up. One more red slip spans 60 to 66 across and $-4$ to 4 up. That's an awfully long way to go for a slip of paper nobody will ever see.
+
+At stop $x$ subtract $4x$ from both horizontal edges of the green card and $2x$ from those of each slip. That's the whole drawing rule. The card is six units away, the slips twelve. With the picture plane 24 units from the eye, moving the eye one unit shifts the picture by $24/6$ or $24/12$ squares respectively, the other way.
+
+\begin{center}
+\begin{tabular}{r|rrrrr}
+Stop & $-2$ & $-1$ & 0 & 1 & 2\\
+\hline
+Left edge of green & 0 & $-4$ & $-8$ & $-12$ & $-16$\\
+Right edge of green & 16 & 12 & 8 & 4 & 0\\
+Red columns showing & 4 & 2 & 0 & 0 & 0\\
+Yellow columns showing & 0 & 0 & 0 & 0 & 2
+\end{tabular}
+\end{center}
+
+Try the last column. Yellow now runs from $-2$ to 2. Green ends at zero. Two columns of six squares show. Gray stays covered at all five stops and the other red slip never gets onto the page. One press left exposes twelve red squares. Yellow needs two presses right. Depth at home wouldn't help. The front card is the same distance away in all sixteen ways of including or leaving out the four slips.
+
+Suppose you already have the drawing instructions. How many bits must I send about this scene? If you can only stay home, zero. With just left, one bit for red works, and the two different pictures after one press require it. With just right, the same argument takes two presses and one bit for yellow. Give you all three buttons and each of the four red and yellow pairs differs from every other on at least one of those trips. I need four different messages. Two bits do it. You can draw every future picture from them because you can track the stop yourself. If I have to send whole cards from the full scene, green, red and yellow are each indispensable by their visible colors. The other two can go. At five two-byte coordinates and three color bytes apiece that's 39 bytes instead of 65. Different agreement, different bill.
+
+Try the green card alone at twice the distance and twice the size. At home the pictures agree. One step sideways shifts one by four columns and the other by two. Two strips of two columns each, sixteen squares high, give 64 different squares.
+
+Now you ask me which buttons you pressed. I knew I should have kept those. At the left end, LEFT and STAY have precisely the same effect.
+
+Keep the scene fixed and give the reader the stop and the tick. Allow at most $K$ arrivals to share a recorder setting there. An arrival names the previous stop, its setting and the button. Start with $(0,0,1,0,0)$. From counts $(a,b,c,d,e)$ the five piles of arrivals are
+\[
+ (2a+b,\ a+b+c,\ b+c+d,\ c+d+e,\ d+2e).
+\]
+Divide each pile by $K$ and round up. Fewer settings would put too many arrivals together. Number the arrivals from zero and give number $i$ setting $\lfloor i/K\rfloor$. That attains every count together, and increasing any earlier count can only increase or preserve the later ones. Ten rounds give
+\[
+\begin{array}{c|rrrrr}
+ K & -2& -1&0&1&2\\ \hline
+ 1&11770&11825&11859&11825&11770\\
+ 2&41&41&41&41&41\\
+ 3&1&1&1&1&1
+\end{array}
+\]
+Take the largest entry across a row because you already know the stop. Only the first rule guarantees recovery of every press. For either of the first two rules the total grows by a factor of at least $3/2$ each tick. Five fixed drawers must eventually overflow. For the third rule three arrows come into each stop, so one setting per stop suffices forever. If all you want is the next picture, you can forget the buttons as fast as you press them.

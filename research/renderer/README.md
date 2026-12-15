@@ -53,3 +53,18 @@ From the repository root run `python research/renderer/handoff.py`. To regenerat
 This is a reference renderer for Claim 117j. It draws static, opaque rectangles with fixed colors, without shadows, on a 48 by 32 pixel screen. The camera moves one unit per press and stops at either end of a five-position rail. The only observation is the RGB picture. The checker starts at home, follows every available button until it finds no new position, and compares the full frame at each position. That covers arbitrarily long button sequences: the camera position after each press depends only on its previous position and that button. There is no clock, animation or other changing state.
 
 This procedure gives a renderer developer two concrete outputs: geometry that can be dropped for the promised views, and the shortest camera move that exposes an unsafe deletion. A free-flying camera, moving lights, shadows or transparency change what has to be tested. The original digital DNA implementation has not been tested here.
+
+## Check both handoffs
+
+Run `python research/renderer/check_rail.py` with Coq installed. The
+[printed proof](../../monograph/camera_rail.tex) gives the projected
+edges directly. The checker draws from those edges independently and compares
+each pixel with the ray renderer for all 32 subsets and the isolated far card,
+at all five positions. It tests the decoder with each set of buttons and packs
+the individual button arrivals into numbered settings for ten ticks.
+
+[Rail.v](Rail.v) checks the column spans, the two depth trials, recovery of
+both visible flags and the one-bit impossibility. Its recorder proof gives
+the least width at every tick, the three tenth rows and the bounded versus
+unbounded cases. The replay checks the assumptions of all thirteen results
+and rechecks the compiled module in the Coq kernel.

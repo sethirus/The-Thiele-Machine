@@ -405,6 +405,8 @@ Read the first column as a permanent identifier. Links point to the strongest cu
 - [Small piles](research/frame/SmallPiles.v), [five record-making events](research/frame/FiveEvents.v), [counting runs](research/frame/CountRuns.v) and [mixing registers](research/frame/strips.md) add checks of the sharp bound, policy classifications, clock and legal moves. The five-system comparison is limited to the named events.
 - [RELIANCE](research/pointer/replay.md). Reconstruct both Ethereum samples from the saved traces. Only 99 of the first 211 writes passed. In the fresh sample 13 of 14 eligible transactions left at least one passing write. The log inclusion checks out, while the independent monitor question stays open. Together these changes register 51 more reviews, bringing the total to 632 of 732. The [completion check](scripts/check_closure.py) still requires every remaining review, independent comparison and release check.
 
+- [CAMERA](research/renderer/README.md#check-both-handoffs). The [two printed proofs](monograph/camera_rail.tex) and [Coq calculation](research/renderer/Rail.v) separate a scene description from a recorder for the buttons. Two bits describe all permitted pictures of the sixteen scenes. Recording all ten presses without loss takes 11,859 settings in the busiest drawer. The register now has 633 reviews and 99 open items.
+
 ### Evidence already available
 
 The following describes the earlier edition's proof scopes. The new completion register above controls sign-off.

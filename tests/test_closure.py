@@ -2010,3 +2010,22 @@ def test_missing_trace_cannot_count_as_a_failed_write():
     blocks = [dict(height=0, transactions=2, candidates=[[1, "tx", ["A"]]])]
     with pytest.raises(ValueError, match="missing or mismatched decision"):
         observed.follow(records, blocks, iter(()), 0)
+
+
+def test_camera_handoffs_and_changed_picture(monkeypatch):
+    from research.renderer import check_rail as rail
+    evidence = gate.REVIEWS["CAMERA"]
+    assert set(evidence.requires) == {"L-63f", "L-117j"}
+    assert {"monograph/camera_rail.tex", "research/renderer/Rail.v"} <= evidence.files.keys()
+    for name in (gate.BOOK, gate.SPEC):
+        assert (gate.ROOT / name).read_text().count(r"\input{camera_rail.tex}") == 1
+    rail.scenes()
+    rail.recorder()
+    render = rail.h.render
+
+    def crop(scene, x):
+        return render(scene, min(x, 1))
+
+    monkeypatch.setattr(rail.h, "render", crop)
+    with pytest.raises(ValueError, match="pixel mismatch at 2"):
+        rail.scenes()
