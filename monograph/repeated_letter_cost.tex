@@ -41,6 +41,11 @@ Replacing $A$ by one in the first two terms costs at most $\epsilon\ln N+\epsilo
  \log_2 N+\frac{1}{\ln2}-1 .
 \]
 
+Here's the promised extra bit. Fit the best fixed guess for $N$ draws and do the fitting afresh for $2N$ draws. Subtract the two estimates. The constant goes away and $\log_2(2N)-\log_2 N=1$. The two errors could pull in opposite directions. Even then, for $N\ge4$, the difference between the bills misses one bit by at most
+\[
+  \frac{4}{N\ln 2}+\frac{4}{2N\ln 2}=\frac{6}{N\ln 2}.
+\]
+
 \paragraph{Let the reader see the draw number.}
 Before the first draw you know the light is off. Before the third, it can still be off only if the first two letters were $aa$, one chance in four. After $j$ draws, the chance of still being off is $r_j=2^{-j}$. The next letter is independent of those draws. So when it's a $b$, you can now give zero the share $r_j$, changing the odds as the run goes on.
 

@@ -3781,17 +3781,20 @@ of the trials in that pile. Its overall chance is one half times one quarter, or
                for probability distributions, including ones spread evenly over the possibilities.
                Their work helped me recognize the case in which nothing merges. I haven’t found
                this accounting for a whole priced run stated in quite this form.
-                   Where does your note fit? With the instructions fixed, the start determines every
-               reading you could have taken along the way. If I know the finish, the only things
-               your note can still clear up concern which start in that pile actually occurred. It
-               can’t give me more missing information than the whole pile contains. With a bill
-               of zero under the halving rule each occupied pile has just one member. I could
-               reconstruct your readings from that start, even if you took your note home. With
-               the two switches and the reset you saw exactly what can happen when two different
-               starts share a finish.
+                   Where does your note fit? You might have written down every flick of both
+               switches. You might have drawn a duck on the page whenever the switches agreed.
+               With the instructions fixed and your rule for taking notes decided, the start deter-
+               mines the whole page. If you toss a coin of your own to decide whether to draw the
+               duck, we’ll have to count your coin among the things we started with. If I know the
+               finish, the only things your note can still clear up concern which start in that pile
+               actually occurred. It can’t give me more missing information than the whole pile
+               contains. With a bill of zero under the halving rule each occupied pile has just one
                                                        6.9 Who gets charged is partly bookkeeping   109
 
 
+member. I could reconstruct your readings from that start, even if you took your
+note home. With the two switches and the reset you saw exactly what can happen
+when two different starts share a finish.
     That’s the sense in which looking borrowed a page. You needed somewhere
 to put your copy. The machine could still have carried every distinction written
 there. If I already know the exact start, there’s no uncertainty to begin with and
@@ -3829,12 +3832,12 @@ paper as a promise about a working instrument.
 again. There are still four different destinations. The paper price can be zero even
 if an instrument following the same arrows warms the room. What I’d lose in that
 case is the claim that a real keeper could take its look for free.
-    In 2010 Shoichi Toyabe and four colleagues in Tokyo tried a version of the
-keeper’s job with a tiny particle jiggling in a fluid. Think of a staircase whose next
-lower step you can block just after the particle jiggles upward. A camera told their
 110   6 Looking isn’t keeping
 
 
+                  In 2010 Shoichi Toyabe and four colleagues in Tokyo tried a version of the
+               keeper’s job with a tiny particle jiggling in a fluid. Think of a staircase whose next
+               lower step you can block just after the particle jiggles upward. A camera told their
                apparatus where the particle had got to. The apparatus changed the forces on the
                particle according to what the camera saw. That’s feedback. Over many such turns
                the particle gained energy from thermal motion. The observation told the apparatus
@@ -3871,13 +3874,13 @@ lower step you can block just after the particle jiggles upward. A camera told t
                of the same question in his coin. His answer concerns making an unpredictable
                outcome stable enough to count as a choice. You’ll have to decide how much of my
                recognition survives those differences.
-                   I found a closer version of the copying question in biology. Imagine a template
-               and a copy joined together. Separate them and take a look later. From the copy
-               alone, can you still tell something about the template? Thomas Ouldridge and Pieter
-               Rein ten Wolde studied the physical work of making molecular copies that keep such
                                                              6.11 What the toll is for, said at last   111
 
 
+   I found a closer version of the copying question in biology. Imagine a template
+and a copy joined together. Separate them and take a look later. From the copy
+alone, can you still tell something about the template? Thomas Ouldridge and Pieter
+Rein ten Wolde studied the physical work of making molecular copies that keep such
 a match and of destroying them. With Christopher Govern they also studied how a
 cell can record a reading from a sensor. The value of a copy here is something you
 can check after the original and the reader have let go.
@@ -3913,13 +3916,13 @@ Remember the coin under the cup? Finding it let you answer a question your frien
 couldn’t answer. On the paper machine you can find out which side the molecule is
 on with a free use of MEASURE. So long as you still have the original, you can give
 back the blank you used to make the copy.
-   Now take the stamp card from chapter four. Starting at NO, press it once. From
-now on every allowed instruction keeps the answer at YES. That is the job my toll
-charges for. On a finite machine the chairs argument tells you why an instruction
-that does it must also merge somewhere. With the merge price we wrote on the
 112   6 Looking isn’t keeping
 
 
+                   Now take the stamp card from chapter four. Starting at NO, press it once. From
+               now on every allowed instruction keeps the answer at YES. That is the job my toll
+               charges for. On a finite machine the chairs argument tells you why an instruction
+               that does it must also merge somewhere. With the merge price we wrote on the
                card, it has to cost at least one. You pay the listed price even on a later press when
                the stamp has nothing new to settle.
                    “No Free Insight” was the name I gave the toll before I understood it. I kept it
@@ -6368,6 +6371,17 @@ to a state to keep track of work across steps. In 1985 Robert Tarjan explained t
 method for working out what a sequence of operations on stored data could cost.
 He credited Daniel Sleator for the potential viewpoint. Here the pile can go up or
 down; what we made simple was the work plus the change in the pile.
+    Try keeping two little columns beside the bill. Write down how many coins were
+there when you arrived and how many you left. Add the second number to the price
+and take away the first. Now add up all those adjusted prices. Every pile you left
+between turns was the very pile you came back to, so it goes in once with a plus and
+once with a minus. Only the last pile and the first survive.
+    That works for any number you write beside each state, even a negative one.
+If each adjusted price is at least zero, the bill must cover the drop from the first
+number to the last. If each is at most seven, the bill can be at most seven times the
+number of turns plus that drop. You can put any ceiling you like in place of seven.
+And if you promise either bound on every run, I can find out what you’ve promised
+on a single step by stopping after one turn.
     Aleksandr Lyapunov used a related idea in his 1892 Russian doctoral thesis about
 the stability of motion. Imagine a ball rattling around the bottom of a bowl. If
 friction keeps taking mechanical energy away, the ball can’t climb to a place that
@@ -6389,18 +6403,18 @@ add the rule over a whole run, each intermediate potential is added at one step 
 subtracted at the next. So the total price is at least the starting potential minus the
 finishing potential. From waiting to done that’s at least one, however long the route
 was.
-    What if I require the price to be at most the drop as well? Look at the drawing.
-The floor and ceiling meet the price block from below and above. On a crossing the
-only number that fits is 1. On a move that keeps the answer fixed the drop is 0, so
-the price has to be 0. Returning from done to waiting would give a drop of minus
-one; none of our nonnegative prices could fit under that ceiling. Try putting one
-price sticker on the Stamp button. Press it on waiting and the sticker would have
-to say 1. Press it again on done and it would have to say 0. A fixed sticker on that
-button can’t do both jobs. A table that tells you the price for this starting state and
-this button can.
 174   11 What does the receipt remember?
 
 
+                  What if I require the price to be at most the drop as well? Look at the drawing.
+               The floor and ceiling meet the price block from below and above. On a crossing the
+               only number that fits is 1. On a move that keeps the answer fixed the drop is 0, so
+               the price has to be 0. Returning from done to waiting would give a drop of minus
+               one; none of our nonnegative prices could fit under that ceiling. Try putting one
+               price sticker on the Stamp button. Press it on waiting and the sticker would have
+               to say 1. Press it again on done and it would have to say 0. A fixed sticker on that
+               button can’t do both jobs. A table that tells you the price for this starting state and
+               this button can.
                                  not done, potential 1                               done, potential 0
 
 
@@ -6421,33 +6435,33 @@ this button can.
                Start above the 1. Its arrow joins the last open dot to the first shaded one. Look straight down: the raised
                floor and ceiling leave room for just that price, and the two tally halves each carry their part of one notch.
                                                   Try the same check on the next arrow.
-                  Whose number have we actually been reading? Put a clerk next to a program
-              that checks a list. Every time the program compares two neighbors, the clerk makes
-              a mark. At the end it reports whether the list was in order, and the clerk can hand
-              you the number of comparisons. Norman Danner and Daniel Licata studied how to
-              describe program results together with costs in this way.
-                  Suppose instead I want a guarantee before the list arrives. Give the instruction
-              for one comparison a tag of 1. Two of those instructions in succession get a tag of
-              2. A tag that combines when instructions combine is the idea behind what Shin-ya
-              Katsumata calls a grade. Dominic Orchard and his colleagues developed a language
-              in which such tags can be checked. What happens if the program quits on the first
-              pair out of order? On four entries it might check just one pair, or it might check all
-              three. A single tag saying “at most three” covers both trials. Our clerk’s pencil will
-              tell you which count this run actually reached.
-                  People have also taught a checker the coin trick from the saucer. Martin Hofmann
-              and Steffen Jost used potentials to predict how much storage a program would need
-              before running it. Jan Hoffmann, Klaus Aehlig and Martin Hofmann extended the
-              analysis to bounds that depend on several input sizes. And a proof about costs can
-              say exactly what a particular input will cost whenever you can establish it. In a
-              system called calf, Yue Niu and his colleagues gave programmers rules for writing
-              and checking such proofs. These are different places to get information. Reading
-              a theorem before we start and reading a window halfway through a run are two
-              things someone might reasonably want to do.
-                  Here’s a way to find out what that window is doing for the rest of the machine.
-              Cover it and have someone else feed in the same list. Would it make the program
+                   Whose number have we actually been reading? Put a clerk next to a program
+               that checks a list. Every time the program compares two neighbors, the clerk makes
+               a mark. At the end it reports whether the list was in order, and the clerk can hand
+               you the number of comparisons. Norman Danner and Daniel Licata studied how to
+               describe program results together with costs in this way.
+                   Suppose instead I want a guarantee before the list arrives. Give the instruction
+               for one comparison a tag of 1. Two of those instructions in succession get a tag of
+               2. A tag that combines when instructions combine is the idea behind what Shin-ya
+               Katsumata calls a grade. Dominic Orchard and his colleagues developed a language
+               in which such tags can be checked. What happens if the program quits on the first
+               pair out of order? On four entries it might check just one pair, or it might check all
+               three. A single tag saying “at most three” covers both trials. Our clerk’s pencil will
+               tell you which count this run actually reached.
+                   People have also taught a checker the coin trick from the saucer. Martin Hofmann
+               and Steffen Jost used potentials to predict how much storage a program would need
                                                            11.5 The toll’s arithmetic is an old trick   175
 
 
+before running it. Jan Hoffmann, Klaus Aehlig and Martin Hofmann extended the
+analysis to bounds that depend on several input sizes. And a proof about costs can
+say exactly what a particular input will cost whenever you can establish it. In a
+system called calf, Yue Niu and his colleagues gave programmers rules for writing
+and checking such proofs. These are different places to get information. Reading
+a theorem before we start and reading a window halfway through a run are two
+things someone might reasonably want to do.
+    Here’s a way to find out what that window is doing for the rest of the machine.
+Cover it and have someone else feed in the same list. Would it make the program
 compare different pairs, or change the yes or no it gave back? If the only instructions
 using the counter are the ones that maintain it, we can take them away and the
 ordinary list answer will stay the same. A person who came to read the comparison
@@ -6479,18 +6493,21 @@ how to find and compare monotones for them.
 permitted move lowers it. So a free arrow has exactly the same answer at each end.
 Trace it forwards or run your finger back along it on the drawing. Either way the
 reading stays put. On a paid arrow trace only forwards; the reading can stay or rise.
-Put these pieces together however you like and the reading never drops along the
-path you trace. Running your finger backwards across a free edge doesn’t require
-the machine to have a reverse button. You’re comparing the answers at its ends.
-This works with a whole row of cups, one kept answer at each cup.
-    The old tricks let me compare a cost with a change in a quantity. The choice I’m
-making here is to watch the quantity that drops when the record first settles. There’s
-a question still waiting for us: what if the person trying to read it can see only part
-of the machine?
 176   11 What does the receipt remember?
 
 
+               Put these pieces together however you like and the reading never drops along the
+               path you trace. Running your finger backwards across a free edge doesn’t require
+               the machine to have a reverse button. You’re comparing the answers at its ends.
+               This works with a whole row of cups, one kept answer at each cup.
+                   The old tricks let me compare a cost with a change in a quantity. The choice I’m
+               making here is to watch the quantity that drops when the record first settles. There’s
+               a question still waiting for us: what if the person trying to read it can see only part
+               of the machine?
+
+
                11.6 What the counter is, said once
+
               Open the door in the morning and read the window. If it started at zero and every
               move added exactly its nonnegative price, the figure in the window is the bill for the
               whole night. A jam counted whenever the price list charged for the attempt. Give
@@ -20514,6 +20531,13 @@ The second term gives at most p − q. They cancel. The bill at p is therefore t
                                                               1
                                                   log2 N +        − 1.
                                                              ln 2
+                   Here’s the promised extra bit. Fit the best fixed guess for N draws and do the
+               fitting afresh for 2N draws. Subtract the two estimates. The constant goes away
+               and log2 (2N ) − log2 N = 1. The two errors could pull in opposite directions. Even
+               then, for N ≥ 4, the difference between the bills misses one bit by at most
+                                               4      4         6
+                                                   +        =        .
+                                             N ln 2 2N ln 2   N ln 2
 
                Let the reader see the draw number. Before the first draw you know the light
                is off. Before the third, it can still be off only if the first two letters were aa, one
@@ -20522,19 +20546,19 @@ The second term gives at most p − q. They cancel. The bill at p is therefore t
                changing the odds as the run goes on.
                    Try our two-draw run now. The first draw costs zero: you know where the
                light began. On draw two an a costs zero as usual. A b costs one bit, since the
-               first letter left the old light at even odds. Half the second draws are b, so your
-               whole run now averages half a bit. With the fixed three-quarter card it averaged
-               −(3/4) log2 (3/4) − (1/4) log2 (1/4) bits, about 0.81. That is what knowing the
-               draw number bought you on this little job.
                                                            E.1 What it costs to remember the first b   521
 
 
-   For the general run, draw j + 1 costs nothing on a. On b the two bills have to be
+first letter left the old light at even odds. Half the second draws are b, so your
+whole run now averages half a bit. With the fixed three-quarter card it averaged
+−(3/4) log2 (3/4) − (1/4) log2 (1/4) bits, about 0.81. That is what knowing the
+draw number bought you on this little job.
+    For the general run, draw j + 1 costs nothing on a. On b the two bills have to be
 weighted by r j and 1 − r j . Since b comes with chance a half, the expected total in
 nats is
-                        1 N −1
-                        2 j∑
-                                [−r j ln r j − (1 − r j ) ln(1 − r j )].
+                          1 N −1
+                          2 j∑
+                                 [−r j ln r j − (1 − r j ) ln(1 − r j )].
                              =0
 
     Omit a term if its outcome has zero chance. The first part in brackets is jr j ln 2

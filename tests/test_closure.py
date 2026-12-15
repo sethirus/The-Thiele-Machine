@@ -1118,6 +1118,7 @@ def test_price_and_window_replays_cover_the_boundaries(tmp_path, monkeypatch):
     assert "Prices.working_witness" in batch.REMARKS["coin-lift"]
     assert "Prices.worst" in batch.SPEC["halving-piles"]
     assert "Landing.second_hidden" in batch.SPEC["two-computers"]
+    assert {"Landing.exact_price", "Kernel.AxWindow.ax_window_no_exact_price"} <= batch.SPEC["clash-row"]
     assert "Landing.tight" in batch.ROWS["28"]
     assert "Landing.crush" in batch.ROWS["51"]
     for key, proofs in batch.CLAIMS.items():
@@ -1587,3 +1588,30 @@ def test_machine_bridges_pin_the_kernel_and_the_isolated_builder():
                and name.endswith(".py") and "build_meter" in (gate.ROOT / name).read_text()
                for name in files):
             assert helper in files and gate.CERTIFICATION_SOURCE in files
+
+
+def test_meter_replays_match_the_printed_clauses_and_exact_assumptions():
+    from research.frame import check_counts, check_meter as meter
+
+    key = meter.SPEC + "spec:potential"
+    assert check_counts.CLAIMS[key] == check_counts.runs("potential_floor potential_ceiling")
+    assert meter.LETTERS + ".extra_bit" in meter.CLAIMS["L-9b"] & meter.CLAIMS["L-48c"]
+    assert meter.WATCH + ".watcher_bound" in meter.CLAIMS["L-27"] & meter.CLAIMS[meter.SPEC + "spec:certainty"]
+    assert meter.WATCH + ".any_measure_price" in meter.CLAIMS[meter.SPEC + "spec:looking-scope"]
+    assert meter.WIPE + ".a_swap_clears_it" in meter.CLAIMS["L-116"]
+    for key in meter.CLAIMS:
+        review = gate.REVIEWS[key]
+        assert review.replay.key == key and review.replay.script == "research/frame/check_meter.py"
+        assert set(meter.SOURCES.values()) | set(meter.EXAMPLES) <= review.files.keys()
+        assert "monograph/repeated_letter_cost.tex" in review.files
+
+    pure = "Closed under the global context\n"
+    real = "Axioms:\n" + "".join(f"{a} : signature\n" for a in sorted(meter.REALS))
+    names = sorted(set.union(*meter.CLAIMS.values()))
+    output = "".join(pure if name in meter.PURE else real for name in names)
+    meter.verify(output)
+    for bad in (output + pure, output.replace(real, "", 1),
+                output.replace(pure, real, 1), output.replace(real, pure, 1),
+                output.replace(real, real + "LocalGuess : Prop\n", 1)):
+        with pytest.raises(ValueError):
+            meter.verify(bad)

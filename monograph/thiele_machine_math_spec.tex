@@ -1353,7 +1353,7 @@ still held in the end state.
 (b) Given $E=e$, $X$ lies in the pile of the run over $e$. By the halving rule each pile of a move $i$ has at
 most $2^{\cost(i)}$ states, so the pile of the run has at most $\prod_k 2^{\cost(i_k)}=2^{\cost(\tau)}$
 states, and the entropy of a distribution on a set of size $m$ is at most $\log_2 m$.
-(c) Since $E$ is a function of $X$, $\mathrm{I}(W;X)=\mathrm{I}(W;X,E)=\mathrm{I}(W;E)+\mathrm{I}(W;X\mid E)$ and
+(c) Within each end pile, grouping starts by their notes can only decrease uncertainty. Indeed, for a start of positive conditional probability $p$ in a group of conditional probability $q$, $p\le q$, so $-p\log_2 q\le -p\log_2 p$. Summing first inside groups and then across piles gives $\mathrm H(W\mid E)\le\mathrm H(X\mid E)$. Since $E$ is a function of $X$, $\mathrm{I}(W;X)=\mathrm{I}(W;X,E)=\mathrm{I}(W;E)+\mathrm{I}(W;X\mid E)$ and
 $\mathrm{I}(W;X\mid E)\le\mathrm{H}(X\mid E)$. With $\cost(\tau)=0$, (b) gives $\mathrm{H}(X\mid E)=0$, so
 $\mathrm{I}(W;X)\le\mathrm{I}(W;E)$; the reverse inequality holds because $E$ is a function of $X$.
 \end{proof}
@@ -1927,7 +1927,7 @@ every $s$ and $\tau$; conversely the bound for every run implies the one-step co
 $\cost(s,i)+\Phi(\step(s,i))-\Phi(s)\le a$ for all $s,i$, then $\cost(\tau,s)\le a|\tau|+\Phi(s)-\Phi(\run(\tau,s))$.
 \end{proposition}
 \begin{proof}
-Sum the one-step inequality along the run; the potentials telescope. The converse is the run of length one.
+Each intermediate potential occurs once with each sign. Thus the sum of the adjusted prices is the actual bill plus the final potential minus the initial potential. Bounding this sum below by zero or above by $a|\tau|$ and rearranging gives the two bounds. Taking a run of length one recovers each step condition.
 \end{proof}
 \argued{sec:counter}
 
@@ -6138,7 +6138,9 @@ $|P|\cdot|A|$ states, $|P|$ times the $|A|$ it could be in before; for $|P|=2$ t
 \end{proposition}
 
 \begin{proof}
-If $h(x,o)=h(x',o')$ for two different starts in $J$, then $G(x,o)=(m^*,h(x,o))=G(x',o')$.
+Two members of $J$ with the same outside finish also have the same inside finish $m^*$. Injectivity of $G$ makes the two starts equal. For a product of finite sets there is one start for every choice from each factor, giving the stated product.
+
+For clearing $n$ bits, take $P$ to be all $2^n$ words and prepare the rest in one fixed state. The outside then needs $2^n$ finishes. With $F$ binary places and no other variable storage this requires $2^n\le 2^F$, hence $n\le F$. Equality is attained by swapping the two words. Swapping twice restores the start, and $(x,0^n)$ goes to $(0^n,x)$. Directly writing zero instead sends both old bit values to zero. It clears a square on every invocation and fails injectivity on the first.
 \end{proof}
 
 \par\noindent\textit{Argued in Chapters~\ref{B-sec:point} and~\ref{B-sec:shown-chosen} of the book.}\par

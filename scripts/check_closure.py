@@ -1036,9 +1036,9 @@ def replay_voting(root: Path) -> str:
 
 
 WRITTEN = {
-    BOOK: "677e97a8814284fb4304c9b11b908c9d0504f68b5ce591b4c02cff8c7f92b1e5",
-    SPEC: "2cfde844354a471d3ec2ccd9e499e2cb799dede8a76d00170cf955cda5a9a15e",
-    MAP: "82491a6d191d4b2093992d068b142de15a22d8074dc7caa74be3330749af73d1",
+    BOOK: "b1f893aac7b534b38c3c743d2b2bcc9d03f662fab7e8f0cd2910e8d6e27f112b",
+    SPEC: "e63143ca0ea83f0c173c3bf55a187dbc047227f61da9546457b7b3ba91965497",
+    MAP: "7bbabc5c20a203ef3298e7d3c1ab687dc1102e644628910e3c1cc861cb5a46e9",
 }
 
 TREE_BRANCHES = {
@@ -1735,9 +1735,38 @@ STOPPING_SCOPES = {
     "X:thiele_machine_math_spec:spec:toll-follows": "610cf8fb100b1002d816b51cb2cceef502610da6dd34514571ff64c422a1da11",
 }
 
+METER_EVIDENCE = {
+    **WRITTEN,
+    "research/frame/check_meter.py": "ed9fad06f0901eb2075827eeb81fc7d858aeb86f1b51a31f5210ca7617cf6107",
+    "monograph/repeated_letter_cost.tex": "78e7baa629852d5019f55b84762e185858764a48589cc9838f61298e5ffab66c",
+    "coq/kernel/nfi/UniversalCertificationCost.v": "77e044962562770fe1c5dbc417aacd21d810962c05c468d859d7148a014889cf",
+    "coq/kernel/nfi/CommitmentVsErasure.v": "f6b77b168c45d04755eb586067cbea84d48ff7babc605e695e3b55a1d493c390",
+    "coq/kernel/nfi/PermanentCertification.v": "0bc1a8ff2d6ca6773b7f5e487f75fee39c77b83f2467f0ffd987eaa7202ff277",
+    "coq/kernel/foundation/AxCore.v": "206d8c50ac28f87f0fb37bd24f81dd197ff8db554052c204d48c96d4c6dfa382",
+    "coq/kernel/foundation/AxMerge.v": "79a880bbef2206800465b0082a69109fcc57e69aa2eeff03a7a6d23c04266e56",
+    "coq/kernel/foundation/AxShadow.v": "78016432ea7b28918d0feb75257c66c718633fe8ce97737d6b5fa0a639c36db3",
+    "coq/kernel/foundation/AxProb.v": "21f0a5b84d20dfbb4fb737d3ef1c3ec889838091578fb74bfc889396f0201e33",
+    "coq/kernel/foundation/AxInfinite.v": "9dcfa242eb723a08babb2ac5976d694ace519226fe9488ab771b87a54b992f81",
+    "monograph/checks/ch02_fixed_guess.v": "d978fcaff55f5856713658862d1c4155de2cb51ad11260c69f4ca351a3141dcb",
+    "monograph/checks/ch06_the_certainty_count.v": "6f528a9732e2e744dd7ef93612c044b3679f6df8d447feb340337b12cd827e26",
+    "monograph/checks/ch06_merged_or_moved.v": "d35501ce5557bd9a198993b3d6599e5deec1602f3ee17c395dd0fb26bdd1e417",
+    "monograph/checks/ch23_wiping.v": "3cf376311965232ab7e069f72161e4dae3e883ae1bffc8c9051b95558bab1fcf",
+    "monograph/checks/ch02_settles_once.py": "6efd40a69c1f2a59e5deb0bc4e3414feddc4125f3f1faa956a8e12cf5ec97551",
+    "monograph/checks/ch06_looking.py": "c604b4c352447b722e0effe3d08d41ace6518b74037688de5960c03c68205908",
+    "monograph/checks/ch23_wiping.py": "760002256b0f9fbbf355bcf63025fcce98c32faa8a92d4ca30c18fd39b8a9348",
+}
+METER_SCOPES = {
+    "L-9b": "e226e6047d85f944bac245c7c6e9b3b340ece07d1e7c6cbf1a9fa7293b35e96c",
+    "L-48c": "2b9dca3bd21b0b7feb923f8409c280fe9e408141bab8f7bb0ba809611e3f1d54",
+    "L-27": "2955f499e783cc615a6b76ee353317c683801e550be17a616ae23a00d6ea3c0f",
+    "X:thiele_machine_math_spec:spec:certainty": "b61f1cc7a0be2f4579312158bbe73dbf1f6045532daca4de705e880059a8faf5",
+    "X:thiele_machine_math_spec:spec:looking-scope": "b93e4b5c112c1a58e634a3901ca88b2038d649346e1746d485d4ae0eb1a2a84c",
+    "L-116": "dca3ca01fe8df6f66e57f86504ec90acc4e9957fc7a74d048d4b87599ba74729",
+}
+
 COUNT_EVIDENCE = {
     **WRITTEN,
-    "research/frame/check_counts.py": "d75efa90d7a4c2f5893a355116ce6bf102aece579beae811354909d6214919b7",
+    "research/frame/check_counts.py": "263773943252a9d50380997188a6e431677e0fa25c4ea0c1e1cf930c087d886f",
     "research/frame/counts.md": "34a8ab958f175069e7168f7ae55ea44ab665a6786a5e864519212b723069db2a",
     "coq/kernel/nfi/UniversalCertificationCost.v": "77e044962562770fe1c5dbc417aacd21d810962c05c468d859d7148a014889cf",
     "coq/kernel/nfi/CommitmentVsErasure.v": "f6b77b168c45d04755eb586067cbea84d48ff7babc605e695e3b55a1d493c390",
@@ -1766,6 +1795,7 @@ COUNT_EVIDENCE = {
 }
 
 COUNT_SCOPES = {
+    "X:thiele_machine_math_spec:spec:potential": "dbc39531f18e1a8853b7ba8d0dc4cae1dc78bf3fd060cc9fcbc55051322de4c4",
     "L-33": "33c24e004f5553b8289b782f861f0a8edb5220591a4dfc75cdbc6e946525bac6",
     "L-35": "0c99ea922152a0f7017722b1eb871aaffa7c826b019edfa7d9fb0e87acd532f0",
     "L-36": "3594c358fa3d5ff737d0fe32cba020c8b521a62ac1e9fd4670701ebd47e8cc07",
@@ -2152,7 +2182,7 @@ PRICE_EVIDENCE = {
     "research/frame/Passing.v": "4ae34cef355f25a7aae7de89e217698b1a5a8630696b5e58ebfc2ca574625939",
     "research/frame/SixPrices.v": "bedcb2c44d6abea38a2a148fbc433a4798357de105a207fa4ee77bd8d575adbe",
     **WRITTEN,
-    "research/frame/check_prices.py": "702b3b8082e7a4692a1baca513fe9676cdada45c02d4b6a38f7eae0e5a5d83b7",
+    "research/frame/check_prices.py": "2df24b99b5186bc74f702e7cc1a4a7935c0ec0ad70e696f401fb1929aa43f997",
     "research/frame/prices.md": "96f16a9c23c784caf00b41e51581bfb2c1fad69c2c348576d23c9f5ff0736e37",
     "monograph/checks/ch01_04.py": "dfe22234977f5c5136d410531a83ea7fbe429a7f6be192687378d752e9ce5d7c",
     "monograph/checks/ch05_more_settled.py": "74a6c78b9e7a01a6ae92d98ed15c79347b444f3f03f9da6d8e4178ce2357092b",
@@ -2193,6 +2223,7 @@ PRICE_EVIDENCE = {
 }
 
 PRICE_SCOPES = {
+    "X:thiele_machine_math_spec:spec:clash-row": "c5be43a0177e0edcea0c614480a54939b6d17ddede4e2961164def9b4d4958a2",
     "L-70": "a9b884154a03b3516b4261d6e1d0d9f03eebd27cab7d03cbe9d0cdef1e9e9df8",
     "L-72": "1638a69614ad79fd8c6e04d334376e69845ef0ba3e5ed108cec802e9972c6cda",
     "X:thiele_machine_math_spec:spec:carriers": "74a248d37789d8fec92db38d2213081f766a2d81d1fd7e1ad101bf1cda5b61a3",
@@ -2620,6 +2651,8 @@ REVIEWS = {
     ),
     **{key: Review(scope, STOPPING_EVIDENCE, BatchReplay("research/frame/check_stopping.py", key))
        for key, scope in STOPPING_SCOPES.items()},
+    **{key: Review(scope, METER_EVIDENCE, BatchReplay("research/frame/check_meter.py", key))
+       for key, scope in METER_SCOPES.items()},
     **{key: Review(scope, COUNT_EVIDENCE, BatchReplay("research/frame/check_counts.py", key))
        for key, scope in COUNT_SCOPES.items()},
     **{key: Review(scope, COMPOSITION_EVIDENCE, BatchReplay("research/frame/check_composition.py", key))

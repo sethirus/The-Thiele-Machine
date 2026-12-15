@@ -243,3 +243,29 @@ Proof.
     apply (Rmult_lt_compat_l t) in H; [|lra]. now rewrite !Id,Eq in H; lra.
 Qed.
 Print Assumptions optimal_iid_run.
+
+(* Refit the fixed guess at each horizon. Both error bars contribute. *)
+Definition fitted n := fixed_cost n (first_weight n / total_weight n).
+Theorem extra_bit (n:nat) (H:(4<=n)%nat) :
+  Rabs ((fitted (2*n)%nat - fitted n) / ln 2 - 1) <= 6/(INR n * ln 2).
+Proof.
+  pose proof (logarithmic_total n H) as A.
+  pose proof (logarithmic_total (2*n) ltac:(lia)) as B.
+  cbv zeta in A,B. fold (fitted n) in A. fold (fitted (2*n)%nat) in B.
+  assert (N:0<INR n) by (apply lt_0_INR;lia).
+  assert (P:0<ln 2) by (rewrite <- ln_1; apply ln_increasing; lra).
+  rewrite mult_INR in B. change (INR 2) with 2 in B.
+  rewrite ln_mult in B by lra.
+  replace (4/(2*INR n)) with (2/INR n) in B by (field; lra).
+  apply Rabs_le.
+  assert (both: forall x y, Rabs x <= y -> -y <= x <= y).
+  { intros x y L. pose proof (Rle_abs x). pose proof (Rle_abs (-x)) as R. rewrite Rabs_Ropp in R. lra. }
+  apply both in A. apply both in B.
+  replace (6/(INR n * ln 2)) with ((6/INR n)/ln 2) by (field; lra).
+  set (d:=fitted (2*n)%nat - fitted n).
+  replace (d/ln 2-1) with ((d-ln 2)/ln 2) by (field;lra).
+  replace (- (6/INR n / ln 2)) with ((- (6/INR n)) / ln 2) by (unfold Rdiv; ring).
+  unfold d. split; apply Rmult_le_compat_r; try (left; apply Rinv_0_lt_compat; exact P);
+    unfold Rdiv in *; lra.
+Qed.
+Print Assumptions extra_bit.

@@ -107,6 +107,7 @@ SPEC = {
     "counter-def": ROWS["39"], "conservation": ROWS["39"], "one-count": ROWS["39"],
     "counter-fresh": ROWS["40"], "counter-scope": ROWS["39"],
     "switch-history": runs("switch"),
+    "potential": runs("potential_floor potential_ceiling"),
     "stack": runs("stack"), "floor-ceiling": ROWS["41"], "count-window": runs("blind"),
     "not-proves-true": CUPS | desk("wrong"), "narrower-test": questions("narrower"),
     "cards-test": desk("cards"), "question-tree": LEAVES, "share": SHARE,

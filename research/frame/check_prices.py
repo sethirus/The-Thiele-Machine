@@ -132,6 +132,7 @@ SPEC = {
     "ring": ROWS["26b"], "finish-together": ROWS["26c"],
     "reader": ROWS["27b"], "four-readers": landing("four"),
     "album": landing("same_album", "hidden", "tiles"), "transcript": ROWS["28b"],
+    "clash-row": landing("exact_price", "over") | window("ax_window_no_exact_price"),
     "and-bit": ROWS["28a"], "clerk-def": ROWS["28"], "clerk": ROWS["28"],
     "two-computers": ROWS["30"], "finite-chairs": landing("finite_chairs"),
     "crush-pile": ROWS["51"], "halving-piles": ROWS["51b"],

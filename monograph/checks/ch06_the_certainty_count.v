@@ -31,8 +31,8 @@
     [the_count_by_end_states] shows destroyed and still_held are the same
     numbers as the sums over end states that the Python check computes.
 
-    The watcher sees part of the machine along the run: a window [obs] on
-    every state the run passes through ([view]).  What they still don't
+    The watcher keeps any function [obs] of the start. A window on
+    every state along a fixed run is one such function.  What they still don't
     know about the start after looking is [left_to_the_watcher], and what
     they learned is how far looking took them down from not_known
     ([learned]).  Of that, [learned_and_held] is what the end state still
@@ -511,12 +511,10 @@ Fixpoint states_along (s : St) (t : list I) : list St :=
   | i :: rest => s :: states_along (step s i) rest
   end.
 
-(** What the watcher sees: the window at every state the run passes. *)
-Definition view (x : St) : list O := map obs (states_along x tr).
-
-Definition view_dec : forall a b : list O, {a = b} + {a <> b} := list_eq_dec O_dec.
-
-Definition pair_dec : forall a b : list O * St, {a = b} + {a <> b}.
+(** Only equality of two observations matters when forming the piles. *)
+Definition view (x : St) : O := obs x.
+Definition view_dec : forall a b : O, {a = b} + {a <> b} := O_dec.
+Definition pair_dec : forall a b : O * St, {a = b} + {a <> b}.
 Proof.
   intros [v1 e1] [v2 e2].
   destruct (view_dec v1 v2) as [Hv | Hv]; destruct (eq_dec e1 e2) as [He | He];
@@ -739,6 +737,16 @@ Proof.
   - rewrite (the_watcher_s_split Hc), Hgone. ring.
 Qed.
 
+Theorem watcher_bound : chances_on_the_starts ->
+    learned <= learned_and_held + destroyed /\
+    (halving_rule -> total tr = 0%nat -> learned = learned_and_held).
+Proof.
+  intro P. split.
+  - pose proof (what_is_gone_was_destroyed P).
+    rewrite (the_watcher_s_split P). lra.
+  - intros H Z. symmetry.
+    exact (proj2 (proj2 (a_free_run_keeps_everything_the_watcher_learned H Z P))).
+Qed.
 End Count.
 
 End Machine.
@@ -750,11 +758,11 @@ Arguments chances_on_the_starts {St} D p.
 Arguments chance {St} D p {B} dec f x.
 Arguments ends_alike {St I} step eq_dec tr D p x.
 Arguments destroyed {St I} step eq_dec tr D p.
-Arguments sees_alike {St I} step tr D p {O} obs O_dec x.
-Arguments learned {St I} step tr D p {O} obs O_dec.
+Arguments sees_alike {St} D p {O} obs O_dec x.
+Arguments learned {St} D p {O} obs O_dec.
 Arguments learned_and_held {St I} step eq_dec tr D p {O} obs O_dec.
 Arguments learned_and_gone {St I} step eq_dec tr D p {O} obs O_dec.
-Arguments what_the_watcher_learned_is_a_fact_about_the_start {St I} step tr D p {O} obs O_dec _.
+Arguments what_the_watcher_learned_is_a_fact_about_the_start {St} D p {O} obs O_dec _.
 Arguments a_free_run_keeps_everything_the_watcher_learned {St I} step price eq_dec tr D p {O} obs O_dec _ _ _.
 
 (** * The demon on a sheet of paper *)
@@ -800,23 +808,25 @@ Definition half (_ : bool * bool) : R := / 2.
 Lemma lg_half : lg (/ 2) = -1.
 Proof. unfold lg. rewrite ln_Rinv by lra. pose proof ln2_pos. field. lra. Qed.
 
+Definition photographs (s : bool * bool) :=
+  map snd (@states_along _ _ demon_step s [measure]).
 Theorem the_demon_s_watcher_learns_one_bit_and_the_machine_keeps_it :
   total demon_price [measure] = 0%nat /\
-  learned demon_step [measure] blank_display half snd bool_dec = 1 /\
-  learned_and_held demon_step demon_dec [measure] blank_display half snd bool_dec = 1 /\
-  learned_and_gone demon_step demon_dec [measure] blank_display half snd bool_dec = 0.
+  learned blank_display half photographs (list_eq_dec bool_dec) = 1 /\
+  learned_and_held demon_step demon_dec [measure] blank_display half photographs (list_eq_dec bool_dec) = 1 /\
+  learned_and_gone demon_step demon_dec [measure] blank_display half photographs (list_eq_dec bool_dec) = 0.
 Proof.
   assert (Hc : chances_on_the_starts blank_display half).
   { split; [| split].
     - constructor; [simpl; intros [H | []]; discriminate | constructor; [simpl; tauto | constructor]].
     - intros x _. unfold half. lra.
     - unfold rsum, half. simpl. lra. }
-  assert (Hlearned : learned demon_step [measure] blank_display half snd bool_dec = 1).
+  assert (Hlearned : learned blank_display half photographs (list_eq_dec bool_dec) = 1).
   { rewrite what_the_watcher_learned_is_a_fact_about_the_start by exact Hc.
     unfold rsum, sees_alike, chance, view, half. simpl.
     rewrite ?Rplus_0_r, ?Rplus_0_l, lg_half. lra. }
   destruct (a_free_run_keeps_everything_the_watcher_learned demon_step demon_price demon_dec
-              [measure] blank_display half snd bool_dec demon_halving_rule eq_refl Hc)
+              [measure] blank_display half photographs (list_eq_dec bool_dec) demon_halving_rule eq_refl Hc)
     as [Hgone [_ Hheld]].
   split; [reflexivity |]. split; [exact Hlearned |]. split; [rewrite Hheld; exact Hlearned | exact Hgone].
 Qed.
@@ -875,3 +885,19 @@ Print Assumptions map_injective_nodup.
 Print Assumptions demon_halving_rule.
 Print Assumptions lg_half.
 Print Assumptions the_demon_s_watcher_learns_one_bit_and_the_machine_keeps_it.
+
+Theorem certain_start (S : Type) (s : S) : not_known S [s] (fun _ => 1%R) = 0%R.
+Proof. unfold not_known, rsum, lg. simpl. rewrite ln_1. unfold Rdiv. ring. Qed.
+Print Assumptions watcher_bound.
+Print Assumptions certain_start.
+
+(* This is a lower bound on prices. Even with the same reversible
+   measuring instruction, any natural number is an admissible price. *)
+Theorem any_measure_price (price : demon_move -> nat) :
+    halving_rule demon_step price demon_dec.
+Proof.
+  intros i D HD. specialize (demon_halving_rule i D HD) as H.
+  eapply Nat.le_trans; [exact H|]. apply Nat.mul_le_mono_r.
+  apply Nat.pow_le_mono_r; unfold demon_price; lia.
+Qed.
+Print Assumptions any_measure_price.
