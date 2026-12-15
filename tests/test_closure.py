@@ -1789,3 +1789,22 @@ def test_no_dome_verdict_after_a_failed_lean_check(monkeypatch):
         entry = gate.REVIEWS[key]
         assert set(batch.SOURCES.values()) <= entry.files.keys()
         assert entry.replay.key == key
+
+
+def test_static_voting_and_fee_replay_pins_every_dependency():
+    from research.frame import check_copies as batch
+    for row in ("casper", "casper-examples", "gas-floor", "gas-arith", "base-fee"):
+        key = "X:thiele_machine_math_spec:spec:" + row
+        entry = gate.REVIEWS[key]
+        assert entry.replay.key == key
+        assert {batch.EXAMPLES, *batch.SOURCES.values(),
+                "research/frame/check_copies.py"} <= entry.files.keys()
+        assert batch.ROWS[row]
+    names = ["CopyChecks.Weighted.one_third", "CopyChecks.Prices.storage"]
+    real = "Axioms:\n" + "".join(f"{name} : R\n" for name in sorted(batch.REAL))
+    closed = "Closed under the global context\n"
+    batch.check_reports(names, real + closed)
+    for reports in (closed, real * 2, real + closed * 2, closed + real,
+                    real + "extra : False\n" + closed, closed * 2):
+        with pytest.raises(ValueError):
+            batch.check_reports(names, reports)

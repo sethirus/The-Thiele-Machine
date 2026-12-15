@@ -2804,6 +2804,17 @@ DIAL_EVIDENCE = {
 }
 
 
+COPY_EVIDENCE = {
+    **WRITTEN,
+    "research/frame/check_copies.py": "33149d1a6d045f6f82d1d444300e0cdf28bf43bfc26d25a30a2a9b4f35495a38",
+    "monograph/checks/ch18_five_systems.py": "82b2578163fd27a71070258355c08ea2179c287ce60249d14a90f18b98241b83",
+    "coq/kernel/reductions/CasperFFG.v": "b2869964a9bb2c1b2d5b52ab1d381aee2234e2cb9c08a2a862c5dd3798513360",
+    "coq/kernel/reductions/CasperRecordReading.v": "ce640935afbf578d03bb4855bab01fe6f20dc1a88e666dc61d831c4e0e1e3d58",
+    "coq/kernel/reductions/CasperForkWitness.v": "b5d868a8dcadef2c2827abdea6652dd073a5c890e3351b76041c4af9a3336697",
+    "coq/kernel/reductions/EVMStorageGas.v": "4d13760288cdc7347bacf085195db4c1f18d58ba3d46c5a1033d9933a20f22ea",
+    "research/frame/CopyChecks.v": "86fd67b19a3c7dd6e46d4ff6ea809e2d527f8ec654f315e18275489cba1f2bec",
+}
+
 REVIEWS = {
     **{key: Review(scope, WINDOW_EVIDENCE, BatchReplay("research/frame/check_windows.py", key))
        for key, scope in WINDOW_SCOPES.items()},
@@ -4146,6 +4157,27 @@ REVIEWS = {
         "afa0197471e020555f6b93bcd472027e1cd3f9d9eb5434c439e3f7a0421a207c",
         DIAL_EVIDENCE, BatchReplay("research/frame/check_dials.py", "X:thiele_machine_math_spec:spec:continuum"),
         requires=("L-114b", "L-84b"),
+    ),
+    "X:thiele_machine_math_spec:spec:casper": Review(
+        "2c0ce53031fb7cc39984c1c7edddd57fe3dd74cad57afd52cf713646cc764695",
+        COPY_EVIDENCE, BatchReplay("research/frame/check_copies.py", "X:thiele_machine_math_spec:spec:casper"),
+    ),
+    "X:thiele_machine_math_spec:spec:casper-examples": Review(
+        "5267b33ec017b16d10b211b0fc050df8eb20f3f02e15a95dfdb7909285af07f6",
+        COPY_EVIDENCE, BatchReplay("research/frame/check_copies.py", "X:thiele_machine_math_spec:spec:casper-examples"),
+    ),
+    "X:thiele_machine_math_spec:spec:gas-floor": Review(
+        "9b2793a05423c136388858c03f58c62167b889d77134fcd282bdb73526d579e9",
+        COPY_EVIDENCE, BatchReplay("research/frame/check_copies.py", "X:thiele_machine_math_spec:spec:gas-floor"),
+    ),
+    "X:thiele_machine_math_spec:spec:gas-arith": Review(
+        "13eed8742197c05df6ff63c537644f616fd1b12b5d853a18e7c7f742c820f2e7",
+        COPY_EVIDENCE, BatchReplay("research/frame/check_copies.py", "X:thiele_machine_math_spec:spec:gas-arith"),
+        requires=("X:thiele_machine_math_spec:spec:gas-floor",),
+    ),
+    "X:thiele_machine_math_spec:spec:base-fee": Review(
+        "95eb21f2708d8648895291bd9e1b795fa9599215a8a2c2cd3b5001c9d4fb5b1d",
+        COPY_EVIDENCE, BatchReplay("research/frame/check_copies.py", "X:thiele_machine_math_spec:spec:base-fee"),
     ),
 }
 
