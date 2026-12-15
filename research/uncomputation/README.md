@@ -38,3 +38,21 @@ diff unqomp.csv /tmp/unqomp.csv
 [Algebra against pennies](algebraic/README.md) measures erasures and operations for Ben-Or and Cleve's and Cook and Mertz's catalytic tree evaluation beside exact penny plays with marks. Below every penny room the algebra computes with no erasures, at a cost in time. [On chains](algebraic/chains/README.md) it escapes the chain law too, for any fixed number of values, at a time exponent that grows with the value's width.
 
 [Toll plus forgetting](decomposition.md) asks whether the least erasure of a run splits into the toll of the settled answer plus a forgetting cost of room and time. It does, exactly, but the forgetting term is not the clean cost: with unlimited time the strip needs zero marks on a free reach, otherwise the reach price plus one mark for the way back. The latter holds in minimum room on complete binary trees at heights 5–43, 67 and 68. With the input in the room the law is proved too, and at intermediate times the Coq proof derives the exact strip clock from the two price lists. [Remaining proof and publication work](../../PROJECT_INDEX.md#tier-1).
+
+## Replay the registered comparison
+
+Use a separate Python 3.8.20 environment for the historical baseline. These commands start at the repository root and use a temporary directory. The main compiler and its tests still use the current project interpreter.
+
+```sh
+python -m pip install uv==0.8.22
+lab=$(mktemp -d)
+bash research/uncomputation/prepare_baseline.sh "$lab"
+export UNQOMP_REPO="$lab/Unqomp" UNQOMP_PYTHON="$lab/py38/bin/python"
+python research/uncomputation/replay_compiler.py
+```
+
+The replay reads the package directly from the named Git commit, checks its tree hash and the interpreter versions, and builds the circuits in a fresh directory. Keep the two exported variables available for the completion register. Missing baseline tools stop the replay.
+
+* For each of the 15 logical circuits the target is the AND of all the data bits, XORed into the answer. The replay checks that polynomial directly, including the input and scratch wires. It counts each reset, including the three paid lifts under the classical contract. Those three circuits are excluded from the coherent comparison.
+* The common-basis table has 16 rows. Twelve are coherent schedules and four use the published compiler. The comparison checks the logical output and relative phase before counting decomposed gates. The five-slot saving of four gates costs five extra logical layers for these schedules. No circuit here beats the published compiler on all measures.
+* The four-bit adder replay tries one through five scratch wires. It checks all 8,192 input and answer assignments for the emitted schedules and compares their signatures to the pinned compiler's output. At three scratch wires both schedules reach 39 gates at depth 25. Unqomp uses four scratch wires and 39 gates at depth 26, with 112 CX gates after decomposition against 184. See [the fixed network and limits of the comparison](branching-results.md).

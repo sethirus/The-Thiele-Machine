@@ -472,6 +472,14 @@ jobs:
       - name: Install the test runner and numerical checks for the proof replay
         run: python -m pip install -r requirements.txt
 
+      - name: Prepare isolated Unqomp baseline for compiler replay
+        run: |
+          python -m pip install uv==0.8.22
+          lab=$(mktemp -d)
+          bash research/uncomputation/prepare_baseline.sh "$lab"
+          echo "UNQOMP_REPO=$lab/Unqomp" >> "$GITHUB_ENV"
+          echo "UNQOMP_PYTHON=$lab/py38/bin/python" >> "$GITHUB_ENV"
+
       - name: Check the completion register and replay registered evidence
         id: closure
         env:

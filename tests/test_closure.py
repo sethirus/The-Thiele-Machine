@@ -1670,3 +1670,11 @@ def test_service_review_requires_the_live_restart_and_control_trials(monkeypatch
     monkeypatch.setattr(gate, "room_cases", lambda root, *nodes: seen.extend(nodes))
     assert review.replay(gate.ROOT) == "SERVICE"
     assert seen == ["tests/test_service_delivery.py"]
+
+
+def test_compiler_review_requires_completed_comparison(monkeypatch):
+    monkeypatch.setattr(gate, "room_cases", lambda *args: None)
+    monkeypatch.setattr(gate.subprocess, "run", lambda *args, **kwargs:
+                        subprocess.CompletedProcess(args, 0, stdout=""))
+    with pytest.raises(ValueError, match="missing compiler replay result"):
+        gate.REVIEWS["COMPILER"].replay(gate.ROOT)

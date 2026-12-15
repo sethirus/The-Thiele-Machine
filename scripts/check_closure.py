@@ -348,6 +348,18 @@ def room_cases(root: Path, *nodes: str) -> None:
                     "--require-passes", *nodes], check=True, cwd=root)
 
 
+def replay_compiler(root: Path) -> str:
+    room_cases(root, "tests/test_compiler_replay.py",
+               "tests/test_research_handoffs.py::test_live_reset_requires_the_classical_contract",
+               "tests/test_research_handoffs.py::test_fixed_room_compilation_preserves_output_and_cleans_work",
+               "tests/test_research_handoffs.py::test_qasm_rejects_aliased_gate_and_wrong_output")
+    result = subprocess.run([sys.executable, "research/uncomputation/replay_compiler.py"],
+                            cwd=root, check=True, text=True, stdout=subprocess.PIPE)
+    if result.stdout.splitlines() != ["COMPILER"]:
+        raise ValueError("missing compiler replay result")
+    return "COMPILER"
+
+
 def replay_service(root: Path) -> str:
     room_cases(root, "tests/test_service_delivery.py")
     return "SERVICE"
@@ -2860,6 +2872,28 @@ REVIEWS = {
         REFILL_EVIDENCE,
         replay_refill,
         requires=("PHASE-GENERAL",),
+    ),
+    "COMPILER": Review(
+        "80941718b00fadc91468d87867e03d5fb6df1eae6cb6df823791137a56cf31ed",
+        {
+            **WRITTEN,
+            "tests/test_compiler_replay.py": "b3600616fa61ffbc6a07b0e8c7fedbbdfa4157eeda1b7203a1b7c12d51edac66",
+            "tests/test_research_handoffs.py": "7641c2f721fb2ebb6bf5c836aaf31caea5dd0365478306f1eecbbc7f7724e7e8",
+            "monograph/checks/ch22_mixexact.v": "744f9a3e591809c552a918905b52fa6bb8336f34956e4a61d2ca52d6f0d2e151",
+            "research/uncomputation/README.md": "54ec32df622412512d501cb3b185e511921b6979279f338999979084297739d0",
+            "research/uncomputation/benchmark-protocol.md": "9c9714b525ffe7665d003ed3c6f042b5c0cb4fb56e5e18b30ce46f874bb5ce9e",
+            "research/uncomputation/branching-results.md": "5359107f5d287046e8ba779dfce557dd62602d23652198edac14323ddb0cd20f",
+            "research/uncomputation/prepare_baseline.sh": "85ed5ccb330df9caf67440a0d32825e13ed3be28af36dc5076c19a544b262fbd",
+            "research/uncomputation/replay_compiler.py": "07108bc9a26714e70ea4590f5686e19c974f52e3a62e997ef8b5f479bf78fea2",
+            "research/uncomputation/bench.py": "2c8fee3a381e7799051cf00afb867dced02eb61f75aeaef76d8d949828b996c1",
+            "research/uncomputation/compile_qasm.py": "ff5b03efabea703e5ae08eeca94c3dec42c066d299a33c1e7f84daeff9986616",
+            "research/uncomputation/carry_lookahead.py": "7ba6f4402efb96124f46525d4fc1ef9b1b81ab7f458e248589919a0290ed1863",
+            "research/uncomputation/carry_unqomp.py": "26e4dc5732443b5c7358b234e1a77e44267d1d50c3234fbf651ddb11d6c3204f",
+            "research/uncomputation/compare_unqomp.py": "9c74b45d733bd257e204996155143924a78af65949d9a4212e786dc57df5a4f5",
+            "research/uncomputation/measurements.csv": "f5c7c996cf5c9c3d96a41108cad29c88685e692d6e97033bed280d92fec2a999",
+            "research/uncomputation/unqomp.csv": "144387e60f830abb6a7096145ee59e033fb39760d638fd8c18dcfd86f93a0db0",
+        },
+        replay_compiler,
     ),
     "SERVICE": Review(
         "7da929ab7148e616b692af2bb0fdc32529f0865726acf6b22c2dcc71da1a10ee",
