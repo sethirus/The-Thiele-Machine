@@ -5,14 +5,19 @@ import sys
 import tempfile
 
 ROOT = Path(__file__).resolve().parents[2]
+if __name__ == "__main__":
+    sys.path.insert(0, str(ROOT))
+from scripts.check_ch22_layers import verify_extracted
+
 SOURCES = {"UniversalCertificationCost.v": "coq/kernel/nfi/UniversalCertificationCost.v"}
 SOURCES.update({name + ".v": f"monograph/checks/{name}.v" for name in (
     "ch22_toll", "ch22_mixexact", "ch22_xor", "ch22_transform", "ch22_rounding",
     "ch22_threshold_clock", "ch22_tree_clock_growth", "ch22_tree_walk", "ch22_tree_floors")})
-for module in ("StripChecks", "WordChecks", "BoardChecks", "DeadlineChecks", "GraphBudget"):
+for module in ("ClockComparison", "Butterfly", "StripChecks", "WordChecks", "BoardChecks", "DeadlineChecks", "GraphBudget"):
     SOURCES[module + ".v"] = f"research/frame/{module}.v"
+SOURCES["pace_groups.v"] = "monograph/checks/certificates/pace_groups.v"
 EXAMPLES = [f"monograph/checks/ch22_{name}.py" for name in (
-    "toll", "mixexact", "mixmarks", "xor", "wide", "mixwall")]
+    "toll", "mixexact", "mixmarks", "mixclock", "xor", "wide", "mixwall")]
 
 
 def names(module, declarations):
@@ -146,7 +151,57 @@ ROWS = {
               "root_touch_and_time reach_floor clean_floor tree_reach_floor tree_clean_floor tree_reach_two_four_is_ten "
               "tree_clean_one_three_is_five tree_clean_two_five_is_seventeen"),
 }
+TREE_WALL = names("ch22_toll",
+    "a_tree_at_the_fastest_pace_has_its_wall a_tree_placed_once_has_its_wall "
+    "the_fastest_pace_with_no_marks_needs_this_much_room")
+ROWS["T22"] = {
+    "ch22_toll.CountedPlays.height_five_counts_are_attained",
+    "ch22_toll.CountedPlays.triangle_five_counts_are_attained",
+    "ch22_toll.TriangleFive.triangle_five_needs_a_mark",
+    "ch22_toll.TriangleFive.tree_five_needs_a_mark",
+    "ch22_toll.TriangleClock.triangle_five_weighted_clock",
+    "ch22_toll.FiveTickFloor.triangle_five_tick_floor",
+    "ch22_toll.FiveTickFloor.tree_five_tick_floor",
+    "ch22_toll.TreeSymmetry.tree_swap_preserves_play",
+    "ch22_toll.TreeLayers.height_five_lower",
+    "ch22_toll.TreeLayers.pace_five_needs_thirteen",
+    "ch22_toll.PaceWitness.attained_at_5",
+}
+ROWS["T27"] = TREE_WALL | {
+    "ch22_toll.SmallTreeBudgets.fastest_no_mark_room_two_and_four",
+    "ch22_toll.TreeSymmetry.tree_swap_preserves_play",
+    "ch22_toll.GroupFloor.group_bounds", "ch22_toll.GroupFloor.root_price",
+    "ch22_toll.GroupCheck.no_fast_play",
+} | names("ch22_toll.CountedPlays",
+          "height_two_counts_are_attained height_three_counts_are_attained "
+          "height_four_counts_are_attained height_five_counts_are_attained") | names(
+    "ch22_toll.TreeThreeClock", "five_penny_clean_floor height_three_fastest_room "
+    "height_three_fastest_needs_mark") | names(
+    "ch22_toll.TreeLayers", "pace_four_needs_five pace_five_needs_thirteen") | names(
+    "ch22_toll.PaceWitness", "attained_at_4 attained_at_5 attained_at_6") | names(
+    "pace_groups.PaceExclusions", "five_clean_excluded six_clean_excluded six_marks_excluded")
+ROWS["T30"] = names("ch22_mixexact.TickCount",
+    "first_arrivals_for_two_registers first_arrivals_for_three_registers "
+    "first_arrivals_for_four_registers_through_seven") | names(
+    "ch22_mixexact.ClockWitness", "attained_four exact_four_through_ten") | names(
+    "ch22_mixexact.ClockLayers", "certificate_excludes four_clock_exact") | names(
+    "ClockComparison", "compare_prefix two_and_three four") | {
+    "ch22_mixexact.WholeClock.plain_tick_floor", "ch22_toll.read_off_the_list",
+    "ch22_mixexact.machine_wall_without_an_erasure",
+}
+FIVE_BRIDGE = names("ch22_mixexact.FiveMixWitness", "reached_29 reached_30 reached_31") | {
+    "ch22_mixexact.PairReduction.whole_answer_with_two_bits",
+    "ch22_mixexact.ClockWitness.attained_five", "ch22_mixexact.ClockWitness.exact_five_through_fifteen",
+    "ch22_toll.five_penny_clock", "ClockComparison.first_split",
+}
 SPEC = {
+    "tree-pace": TREE_WALL | ROWS["T19"],
+    "wide": ROWS["T16"] | {"Butterfly.two_sided", "ch22_toll.PrimeButterflies.butterfly_recovers_inputs"} |
+            names("ch22_toll", "a_chain_of_halvings a_sorter_pays_for_every_order "
+                  "a_comparator_on_a_row_merges_two a_sorting_network_has_the_halvings"),
+    "mixing-game": ROWS["T29"] | ROWS["T33"] | {"ch22_mixexact.query_split"},
+    "mix-anchored": names("ch22_mixexact", "anchored_peel a_lone_pin_moves_one_step "
+                          "an_anchored_board_comes_from_an_anchored_board"),
     "fold": ROWS["T20"],
     "anygraph": ROWS["T19"],
     "pin-basic": names("ch22_toll",
@@ -209,7 +264,7 @@ def compile_sources(room):
 
 def assumptions(room):
     modules = [file[:-2].replace("/", ".") for file in SOURCES]
-    names = sorted(set.union(*CLAIMS.values()))
+    names = sorted(set.union(FIVE_BRIDGE, *CLAIMS.values()))
     (room / "Reports.v").write_text(
         "Require " + " ".join(modules) + ".\n"
         + "".join(f"Print Assumptions {name}.\n" for name in names))
@@ -232,11 +287,28 @@ def reports(room):
     return [key for key, required in CLAIMS.items() if required and required.issubset(names)]
 
 
+DISTANCES = {
+    "four": ["Accepted 4926304 rows. Four registers, answers 11-15: 20 24 28 32 38 ticks."],
+    "tree": [f"Accepted {n} rows for tree certificate {mode}." for n, mode in (
+        (177633, "7"), (813439, "8"), (2918332, "9"), (4451, "pace4"), (164387, "pace5"))],
+}
+
+
+def distances(room):
+    # The same two fresh .vo files feed Print Assumptions and extraction.
+    # Never trust an old extracted executable or just its return code.
+    for game, expected in DISTANCES.items():
+        if verify_extracted(game, room) != expected:
+            raise ValueError(f"Missing or changed {game} certificate")
+
+
 def replay():
     with tempfile.TemporaryDirectory(prefix="strip-") as tmp:
         room = Path(tmp)
         compile_sources(room)
-        return reports(room)
+        confirmed = reports(room)
+        distances(room)
+        return confirmed
 
 
 if __name__ == "__main__":

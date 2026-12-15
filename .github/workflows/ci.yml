@@ -397,7 +397,7 @@ jobs:
           pip install --quiet -e . --no-deps
 
       - name: Replay every five-register layer in the Coq kernel
-        run: python -m pytest "tests/test_chapter22_closing.py::test_distance_certificate_is_accepted[five]" -q --tb=short --strict-backends --require-passes
+        run: python scripts/check_closure.py --mode replay --partition five
 
   # Build all four publications from source before exposing the downloadable copies.
   book-build:
@@ -465,7 +465,7 @@ jobs:
       # The register now replays the channel proof as well as Gallina.
       - uses: ./.github/actions/apt-install
         with:
-          packages: coq
+          packages: coq ocaml
       - uses: actions/setup-python@v5
         with:
           python-version: "3.12"
@@ -491,7 +491,7 @@ jobs:
             make closure | tee -a "$GITHUB_STEP_SUMMARY"
             echo "revision=$GITHUB_SHA" >> "$GITHUB_OUTPUT"
           else
-            python scripts/check_closure.py --mode replay | tee -a "$GITHUB_STEP_SUMMARY"
+            python scripts/check_closure.py --mode replay --partition book | tee -a "$GITHUB_STEP_SUMMARY"
           fi
 
   # Dependency audit (independent)

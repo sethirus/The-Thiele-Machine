@@ -360,6 +360,25 @@ def replay_compiler(root: Path) -> str:
     return "COMPILER"
 
 
+FIVE_CLOCK = ("L-T30b", "X:thiele_machine_math_spec:spec:mixing-clock")
+
+
+def replay_five_clock(root: Path) -> str:
+    # The same test is mandatory in the separate five-register CI job.
+    room_cases(root, "tests/test_chapter22_closing.py::test_distance_certificate_is_accepted[five]")
+    return FIVE_CLOCK[0]
+
+
+def replay_clock_reading(root: Path) -> str:
+    # The printed remark also contrasts the free register-addition game.
+    run = subprocess.run([sys.executable, "monograph/checks/ch22_mixclock.py"],
+                         cwd=root, check=True, text=True, stdout=subprocess.PIPE)
+    if ("S=3  free   [1, 2, 3, 5, 7, 9, 12]   pennies [1, 2, 3, 5, 7, 9, 13]"
+            not in run.stdout.splitlines() or not run.stdout.endswith("failures: 0\n")):
+        raise ValueError("missing free-addition clock comparison")
+    return FIVE_CLOCK[1]
+
+
 def replay_service(root: Path) -> str:
     room_cases(root, "tests/test_service_delivery.py")
     return "SERVICE"
@@ -2004,8 +2023,8 @@ SCAN_SCOPES = {
 STRIP_EVIDENCE = {
     **WRITTEN,
     CERTIFICATION_SOURCE: "77e044962562770fe1c5dbc417aacd21d810962c05c468d859d7148a014889cf",
-    "research/frame/check_strips.py": "ce9580be3f85bc1de369ac66c4623c6bfaadac30acaaa8c6926ab041bb228ac8",
-    "research/frame/strips.md": "81e4216378e0ec98b4cd3e7c932a371922a5cd69490273ae425c3a26a583191f",
+    "research/frame/check_strips.py": "79a17478287a8ccc680344bdd227c71590b316cfbc05cf8717d9b03c4a3f7506",
+    "research/frame/strips.md": "cf030f3208159e1cacd1cfa54c49d73c6e8da9b2e1f9d56ea471a476f4094116",
     "research/papers/room_time_erasure.tex": "76bf7829f3a81d8cab447df300a9d4fa87e839adc31778f89c498c76ac72d7f1",
     "monograph/mixing_penny_table.tex": "2cc5b3389f8e98741fcb59a8f71697506232a6911c462aa761169b554cd2c988",
     "monograph/mixed_delivery.tex": "3a153949d5f440a0194d70820ed93870be227dabe3859cfba493eba9554d7047",
@@ -2034,9 +2053,41 @@ STRIP_EVIDENCE = {
     "monograph/tree_times.tex": "02cb4ea11213bf7601a9559867201642bf19273a9246cffb393e31862cd0a3e6",
     "monograph/tree_threshold_clock.tex": "15911813b7f135cbd301e15c99cac146ac3e3eecd72bbd0079e65e43c262d550",
     "monograph/tree_labels.tex": "5946fe3b7cc2a73a580b3a9dc3728e7bec113bc22c21f181586ec91b8122dc53",
+    "research/frame/ClockComparison.v": "26faed3d244559cbb2ea6a3d9d264dfda78dac56f9f283cb072991bec4f67cfb",
+    "research/frame/Butterfly.v": "f6cdf2ad0b169e9688dd0eb5f9ff4555252edf6b29c154a91153022c14607d85",
+    "monograph/checks/certificates/pace_groups.v": "e416cda6f3eccffb652f89f2fd9f6a770b263f4ee33cdb1e0263356dc5a6b2d8",
+    "monograph/checks/ch22_mixclock.py": "8e1b9717336e1682e19462efb5607b48dcb2bf8536028903d302c14d2e146515",
+    "monograph/figs/ch22-butterfly.tex": "d722db652ac77976876348af4f84742c1f5598f6c8dc48c58493002b33ff8f9b",
+    "monograph/plain_clock_bound.tex": "c711cc16201087811beddc81de8810ec2ce1cfe475bda2fce091e525a72a161f",
+    "monograph/tree_pace.tex": "10628eaee507dcf693534c23db33514eebbab64002c7ed2477c3aedb4d6d9323",
+    "monograph/five_register_clock.tex": "c51d5d6d03fc3c6bf9cf4a34404006af207ebbbdea7cd96f97f02cc59d4d1e0f",
+    "scripts/check_ch22_layers.py": "aee10c91840e2b463b9eb3d0d16ba7a6869ee3486360daa110a68d51d2e8fb66",
+    "scripts/layer_table.ml": "2a159decd201e056890eeb296f78b7bf241b35866c6cf563f0902fb89a69f45f",
+    "scripts/check_ch22_four_layers.ml": "8b95f3028b5089e378fd85356b05264e3a15756140d3616f5cae83f9be717da4",
+    "scripts/check_ch22_tree_layers.ml": "74c8ee0f8603d21524dc2b55e0bfb2a8d3624d4a146fb640611367c8bc03e460",
+    "monograph/checks/certificates/plain_four.layers.xz": "b66f0201ddb0175e89126f4e4c0089fade0ec1e74aeb37bccb435cbf83498536",
+    "monograph/checks/certificates/tree_five_seven.layers.xz": "bc93bd26dc75fe8840f5240c43f40ff03614b66338a648248be5d2f1e84eb78b",
+    "monograph/checks/certificates/tree_five_eight.layers.xz": "4db9f26d295099f544cb3f0179b1b20649f49e48125603563dbf78b66f9fed97",
+    "monograph/checks/certificates/tree_five_nine.layers.xz": "97d867572b4c4bf7c42a4c1f9b51bf95eb5d5556ac6b60474590fe212a5c598d",
+    "monograph/checks/certificates/pace_four.layers.xz": "46132adc0f93dbd868eda85d8e35d5b5d8c08c09ffbc959f41fc48c9625712cc",
+    "monograph/checks/certificates/pace_five.layers.xz": "54c0ca665be191080e5e7fef3cbb4e120fbdd52424aaa3554afb6ad492b3987a",
+}
+
+FIVE_EVIDENCE = {
+    **STRIP_EVIDENCE,
+    "monograph/checks/certificates/plain_five_replay.v": "51632f3494a5119e9b7b25885dbc374dd24141d39d9b2f54722e889c41b83d1c",
+    "tests/test_chapter22_closing.py": "c3675e2375eb40619eaa38d5c1e0b3088379107766e419ee6762e8a283512c81",
+    "tests/conftest.py": "f6ee292b3b13e5e3edc328a163430e0fc7d6e06bde711b256fb247ae80a55522",
 }
 
 STRIP_SCOPES = {
+    "L-T22": "e4e99e3352efb005bae13c1d50dbfcdb850661c250ccecedcfb2d59c038154d4",
+    "L-T27": "22d4d0dda4378aa498d5292c1fdd7818af877a241f273f32fa1414e9d5ff46d8",
+    "L-T30": "5508b6ca7c9109ee9a08a955264dc2b2e5dafda0ff24d92a6ed2601879cd5701",
+    "X:thiele_machine_math_spec:spec:mix-anchored": "86b6582ff65821d5f48349795f4cf513bbf1e32f133163bb2335b3fbc7e76f8f",
+    "X:thiele_machine_math_spec:spec:mixing-game": "f99850b42205ade8d8afd7154b1ac385d7a6be14354b92310202522be1c8d01f",
+    "X:thiele_machine_math_spec:spec:tree-pace": "27b0c93a77ec351e109d2383dc761800aac7e2190d02169b498ba233f5e1ae66",
+    "X:thiele_machine_math_spec:spec:wide": "c0cac4409e6a2aac907509d7c719554f1476b40e8fca098b6244ee77df1b926a",
     "L-T2": "ce6aa3c18d7956a5da420cd6b45b332f64faeda7197a0d92cb7d639da191ad19",
     "L-T3": "731e046c078752c111bac79d7ee14140d88052e88b84225a7bf74ea00bc38e8f",
     "L-T4": "8d1a1e6ad3325fcbe92ca135ae8d312ddd28b19e288caf58d84bd10d06a15515",
@@ -2736,6 +2787,12 @@ REVIEWS = {
        for key, scope in SCAN_SCOPES.items()},
     **{key: Review(scope, STRIP_EVIDENCE, BatchReplay("research/frame/check_strips.py", key))
        for key, scope in STRIP_SCOPES.items()},
+    FIVE_CLOCK[0]: Review(
+        "0588ffcb524ba179a3a6573709102a4346fcf87098b26304b776b49dc0fa66a0",
+        FIVE_EVIDENCE, replay_five_clock, ("L-T30",)),
+    FIVE_CLOCK[1]: Review(
+        "ecb119ff399f5a2079fcd514628bc3087146e92411184cbc1cb9da948a787b33",
+        FIVE_EVIDENCE, replay_clock_reading, ("L-T30", FIVE_CLOCK[0])),
     **{key: Review(scope, PEEL_EVIDENCE, BatchReplay("research/frame/check_peeling.py", key))
        for key, scope in PEEL_SCOPES.items()},
     **{key: Review(scope, CUP_EVIDENCE, BatchReplay("research/frame/check_cups.py", key))
@@ -4027,6 +4084,8 @@ def validate(root: Path, items: dict[str, Obligation], reviews: dict[str, Review
     stamps, hashes = {}, {}
     validated = set()
     for key, review in reviews.items():
+        if key in FIVE_CLOCK and not {"L-T30", *FIVE_CLOCK[:FIVE_CLOCK.index(key)]}.issubset(review.requires):
+            raise ValueError(f"{key}: missing clock comparisons")
         if key == "L-91p" and "RESERVOIR-LIMIT" not in review.requires:
             raise ValueError("L-91p: missing full depth proof replay")
         if key == "ODD-CLOCK" and not {"DURATION", "L-91i"}.issubset(review.requires):
@@ -4093,12 +4152,32 @@ def print_register(items: dict[str, Obligation], reviews: dict[str, Review]) -> 
                 print(item.scope + "\n")
 
 
-def check(root: Path, reviews: dict[str, Review], mode: str) -> int:
+def review_counts(items, reviews):
+    """Separate repeat reviews of printed statements from research questions."""
+    for track in ("Proof", "Evidence", "Delivery"):
+        keys = [key for key, item in items.items() if item.track == track]
+        remaining = [key for key in keys if key not in reviews]
+        ledger = sum(k.startswith("L-") for k in remaining)
+        text = sum(k.startswith("X:") for k in remaining)
+        yield (f"{track} reviews registered {len(keys)-len(remaining)}/{len(keys)}. "
+               f"Awaiting review by source — {ledger} ledger, {text} printed, "
+               f"{len(remaining)-ledger-text} named tasks.")
+
+
+def check(root: Path, reviews: dict[str, Review], mode: str, partition=None) -> int:
+    if partition is not None:
+        if mode != "replay" or partition not in ("book", "five"):
+            raise ValueError("only a full replay can certify closure")
+        if not set(FIVE_CLOCK) <= reviews.keys():
+            raise ValueError("incomplete clock registration")
+        print(f"Partial CI replay ({partition}). Both jobs are required. No final sign-off.")
     items = inventory(root)
     validate(root, items, reviews)
     if mode == "markdown":
         print_register(items, reviews)
         return 0
+    print(*review_counts(items, reviews), sep="\n")
+    print("One result can occur in several places. These counts track reviews, not distinct theorems.")
     pending = [key for key in items if key not in reviews]
     for track in ("Proof", "Evidence", "Delivery"):
         keys = [key for key in pending if items[key].track == track]
@@ -4113,6 +4192,8 @@ def check(root: Path, reviews: dict[str, Review], mode: str) -> int:
         return 1
     batch = {}
     for key, review in reviews.items():
+        if partition and (key in FIVE_CLOCK) != (partition == "five"):
+            continue
         print(f"Replaying {key}", flush=True)
         replay = review.replay
         confirmed = replay(root, batch) if isinstance(replay, BatchReplay) else replay(root)
@@ -4120,7 +4201,9 @@ def check(root: Path, reviews: dict[str, Review], mode: str) -> int:
             raise ValueError(f"{key}: verifier did not confirm this obligation")
     # A long verification can overlap an edit. Never certify stale inputs.
     validate(root, inventory(root), reviews)
-    if pending:
+    if partition:
+        print(f"Partial replay passed ({partition}). No closure verdict.")
+    elif pending:
         print("OPEN. Remaining obligations block completion.")
     else:
         print("Local replays passed. Check full CI and review this exact revision.")
@@ -4130,6 +4213,8 @@ def check(root: Path, reviews: dict[str, Review], mode: str) -> int:
 def main() -> int:
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--mode", choices=("status", "replay", "require", "markdown"), default="require")
+    parser.add_argument("--partition", choices=("book", "five"),
+                        help="Parallel CI replays only. Neither part can grant sign-off.")
     parser.add_argument("--show", metavar="ID", help="Inspect one obligation without issuing a verdict")
     args = parser.parse_args()
     try:
@@ -4143,7 +4228,7 @@ def main() -> int:
             print(item.scope)
             print("Registered for replay" if args.show in REVIEWS else "Awaiting review")
             return 0
-        return check(ROOT, REVIEWS, args.mode)
+        return check(ROOT, REVIEWS, args.mode, args.partition)
     except (OSError, ValueError, subprocess.CalledProcessError) as error:
         if isinstance(error, subprocess.CalledProcessError) and error.stdout:
             print(error.stdout, file=sys.stderr)

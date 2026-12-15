@@ -66,6 +66,8 @@ Run `python3 scripts/check_closure.py --show L-93a` to read a ledger entry. Use 
 - **Evidence.** A definition needs its precise scope. A citation needs the passage, version and attribution. A belief must be identified as such. A physical prediction needs a predeclared test, observations, uncertainty and reproducible scoring. Prove all conditional mathematics separately. No test of finitely many examples proves a universal physical claim. Inconclusive, ineligible and unobserved cases stay visible.
 - **Delivery.** Reproduce the stated outcome on the current revision and inspect the resulting artifacts. Every row needs a specific replay and review. No row can disappear by moving it to another tier. The research boundary and experimental protocols below supply context for these obligations.
 
+**How to read the count.** A single race can turn up in the ledger, the math specification and a paper. The number awaiting review counts each appearance. An open review can mean that a printed qualification still needs checking against a proof already on file. Use the named tasks to find the larger research questions. On ordinary pushes the two CI jobs divide the replays between them. The five-register job checks the long calculation and the free-addition example. The book job checks the comparison of clocks and the other registered results. Both must pass on the same revision. Neither partial run can certify closure.
+
 ### What must be settled
 
 Read the first column as a permanent identifier. Links point to the strongest current starting evidence, which may cover only part of the requested result. The list contains no editable completion flags.
@@ -395,6 +397,7 @@ Read the first column as a permanent identifier. Links point to the strongest cu
 - CI on 34708fc. The two Chapter 22 tests now build their certification dependency from source before compiling the meter proofs, in temporary directories. Both pass with the original restrictions on assumptions.
 - [SERVICE](tower/receipts.md#which-copy-survived). Repeat all 25 trials through the socket and compare both controls. After restart the current authority rejects an old ticket. A separate authority with only the old database accepts it. The test requires both outcomes. It checks publication retries, recovery from an invalid write and persistence of the edition limit and invalidation charge.
 - [COMPILER](research/uncomputation/README.md). Rebuild the 15 logical circuits, the 16 common-basis comparisons and the four-bit adder against the pinned Unqomp source. At five scratch wires on the 29-link chain, mixing saves four gates and costs five layers compared with pennies. Unqomp takes 59 gates and 29 scratch wires. A reset of live data is allowed only in the classical trials.
+- [Chapter 22 clocks and arithmetic](research/frame/strips.md#where-do-the-clocks-first-disagree). Compare the first arrival of each answer with its penny price. Check T22 and T27 against every distance table and the separate impossibility arguments. Check the reversible butterfly over a general commutative ring, including the inverse in both directions.
 
 ### Evidence already available
 

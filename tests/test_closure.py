@@ -1309,7 +1309,7 @@ def check_coq_batch(batch, tmp_path, monkeypatch):
         assert review.replay.script == str(Path(batch.__file__).relative_to(gate.ROOT))
         assert set(batch.SOURCES.values()) | set(batch.EXAMPLES) <= review.files.keys()
 
-    wanted = set.union(*batch.CLAIMS.values())
+    wanted = set.union(*batch.CLAIMS.values()) | getattr(batch, "FIVE_BRIDGE", set())
     closed = "Closed under the global context\n" * len(wanted)
 
     def run(cmd, **kw):
@@ -1678,3 +1678,51 @@ def test_compiler_review_requires_completed_comparison(monkeypatch):
                         subprocess.CompletedProcess(args, 0, stdout=""))
     with pytest.raises(ValueError, match="missing compiler replay result"):
         gate.REVIEWS["COMPILER"].replay(gate.ROOT)
+
+
+def test_clock_and_tree_reviews_need_every_table_and_both_price_lists(tmp_path, monkeypatch):
+    from research.frame import check_strips as batch
+
+    assert {"ClockComparison.two_and_three", "ClockComparison.four",
+            "ch22_mixexact.ClockLayers.four_clock_exact"} <= batch.CLAIMS["L-T30"]
+    assert {"ClockComparison.first_split", "ch22_toll.five_penny_clock"} <= batch.FIVE_BRIDGE
+    assert "ch22_toll.TriangleFive.tree_five_needs_a_mark" in batch.ROWS["T22"]
+    assert "pace_groups.PaceExclusions.six_marks_excluded" in batch.ROWS["T27"]
+    assert "Butterfly.two_sided" in batch.SPEC["wide"]
+    assert len(batch.DISTANCES["tree"]) == 5
+    for game, rows in batch.DISTANCES.items():
+        for i in range(len(rows)):
+            def missing(which, room):
+                return rows[:i] + rows[i+1:] if which == game else batch.DISTANCES[which]
+            monkeypatch.setattr(batch, "verify_extracted", missing)
+            with pytest.raises(ValueError, match=game):
+                batch.distances(tmp_path)
+
+
+def test_parallel_replays_are_disjoint_complete_and_cannot_sign_off(monkeypatch, capsys):
+    visits = []
+    def record(key):
+        def visit(root):
+            visits.append(key)
+            return key
+        return visit
+    entries = {key: replace(review, replay=record(key)) for key, review in gate.REVIEWS.items()}
+    for part in ("five", "book"):
+        with pytest.raises(ValueError, match="full replay"):
+            gate.check(gate.ROOT, entries, "require", part)
+        assert gate.check(gate.ROOT, entries, "replay", part) == 0
+        assert "No closure verdict" in capsys.readouterr().out
+        if part == "five":
+            assert tuple(visits) == gate.FIVE_CLOCK
+    assert sorted(visits) == sorted(entries)
+    entries[gate.FIVE_CLOCK[0]] = replace(entries[gate.FIVE_CLOCK[0]], requires=())
+    with pytest.raises(ValueError, match="clock comparisons"):
+        gate.validate(gate.ROOT, gate.inventory(gate.ROOT), entries)
+
+
+def test_long_clock_partition_calls_mandatory_kernel_test(monkeypatch):
+    calls = []
+    monkeypatch.setattr(gate, "room_cases", lambda *args: calls.append(args))
+    assert gate.replay_five_clock(gate.ROOT) == "L-T30b"
+    assert calls == [(gate.ROOT, "tests/test_chapter22_closing.py::test_distance_certificate_is_accepted[five]")]
+    assert gate.replay_clock_reading(gate.ROOT) == gate.FIVE_CLOCK[1]

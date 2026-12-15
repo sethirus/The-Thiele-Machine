@@ -137,3 +137,54 @@ through height 133. The exponent belongs to that walk. Whether some
 other walk is faster is a separate question. The proof uses the room
 specified by the threshold formula. Minimality of that room is cited
 separately in the book and still needs its own review.
+
+## Where do the clocks first disagree?
+
+Start both clocks on an empty desk. Stop as soon as you can point to the
+answer by itself in a single place. The other places may still be full.
+For instance, answer 29 in the five-register play sits beside 28, 26, 14
+and 22. Asking for four blanks would change the race.
+
+Take each answer number in order, starting with one. Look up its first
+arrival in the register game. For answer number k add the first k entries
+of the penny price list.
+For answer seven with three places those prices add to 13. The register
+also takes 13 ticks. If adding registers into each other costs nothing,
+seven takes 12. Keep those rules separate.
+
+[ClockComparison.v](ClockComparison.v) checks the two minima at each
+index. A shared prefix has no gaps because its indices are constructed
+from the integers one through its length. At two, three and four places
+that prefix runs right to the last reachable answer, respectively 3, 7
+and 15. At five places it runs through 28. Here are the remaining pairs.
+
+| Answer | Register ticks | Penny ticks |
+| ---: | ---: | ---: |
+| 29 | 89 | 91 |
+| 30 | 97 | 99 |
+| 31 | 105 | 109 |
+
+The four-place implication takes the result of the extracted distance
+checker. The five-place implication takes precisely the statement
+proved by `KernelReplay.five_exact_replayed`. The five-place job rebuilds
+every layer through 104. A shorter clock for reaching an answer leaves
+open how long it takes to clear the desk, even on that same strip.
+
+For the tree the three distance tables use seven, eight and nine pennies.
+At seven the first column of the checker uses 241 as a lower bound.
+That number alone could never tell us that zero marks are impossible.
+The separate proof `TriangleFive.tree_five_needs_a_mark` does that job.
+The two other tables test the fastest pace at heights four and five.
+The exclusions for heights five and six also need the three forest
+proofs in `pace_groups.v`. These checks cover T22 and T27. The longer
+list of intermediate rooms in the specification has its own review.
+
+## Why the arithmetic matters
+
+If doubling a weight w gives a number with inverse d, then wd undoes
+doubling. So for outputs u and v, multiplying their sum by wd recovers
+the first input, and multiplying their difference by d recovers the
+second. [Butterfly.v](Butterfly.v) checks both directions in a commutative
+ring. There is no division by a possibly noninvertible number. For example,
+modulo 15, a weight of 2 works with d equal to 4, but a weight of 3 fails.
+With weight 3 the inputs (0,0) and (0,5) give the very same pair.
