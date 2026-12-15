@@ -1,6 +1,16 @@
 {
   "problemMatcher": [
     {
+      "owner": "evidence-replay",
+      "severity": "error",
+      "pattern": [
+        {
+          "regexp": "^((?:Evidence replay failed at |Closure check failed: ).+)$",
+          "message": 1
+        }
+      ]
+    },
+    {
       "owner": "lake-build",
       "severity": "error",
       "pattern": [

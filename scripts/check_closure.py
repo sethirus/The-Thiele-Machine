@@ -2040,8 +2040,8 @@ SCAN_SCOPES = {
 STRIP_EVIDENCE = {
     **WRITTEN,
     CERTIFICATION_SOURCE: "77e044962562770fe1c5dbc417aacd21d810962c05c468d859d7148a014889cf",
-    "research/frame/check_strips.py": "79a17478287a8ccc680344bdd227c71590b316cfbc05cf8717d9b03c4a3f7506",
-    "research/frame/strips.md": "cf030f3208159e1cacd1cfa54c49d73c6e8da9b2e1f9d56ea471a476f4094116",
+    "research/frame/check_strips.py": "0f605848c8952c3de2ef906bd07dc37833507b5e250764c8c342fb9df26a4e8a",
+    "research/frame/strips.md": "ea46ab4112a82f70212f79f49fbd37fc18ab649faa5e5b1d5781bd8b3b096564",
     "research/papers/room_time_erasure.tex": "76bf7829f3a81d8cab447df300a9d4fa87e839adc31778f89c498c76ac72d7f1",
     "monograph/mixing_penny_table.tex": "2cc5b3389f8e98741fcb59a8f71697506232a6911c462aa761169b554cd2c988",
     "monograph/mixed_delivery.tex": "3a153949d5f440a0194d70820ed93870be227dabe3859cfba493eba9554d7047",
@@ -2054,6 +2054,8 @@ STRIP_EVIDENCE = {
     "monograph/checks/ch22_tree_clock_growth.v": "48bf839b52b80b6c3844dc580f89d56c0e76bd0456039c97aa538c0eda14f610",
     "monograph/checks/ch22_tree_walk.v": "a08d36aad81046af0aca35dbbf0d80ea423d37f6024d1a71bd9c31003ad71926",
     "monograph/checks/ch22_tree_floors.v": "2599d58d7119f8b8617035878b4546a8ea46205315a6cb69a474b27666e7a09a",
+    "research/frame/Gap.v": "2d44cbd209d3dbdce825f1812bd244d53e1e623afa44e13acc01c11773963260",
+    "research/frame/Orders.v": "e364159d8c1a0d65cdd1470c6336a451ff3352281325540dc8217ff909fb807c",
     "research/frame/StripChecks.v": "290303a858a35c3fbb853bce791423bf057ee663400d3804272ba82645a21090",
     "research/frame/WordChecks.v": "a829ea0d7e2f1e688e6da05a786706f6e075a95e221a2869c8f7ea08c0a5d154",
     "research/frame/BoardChecks.v": "84a487eb76c1da55cf48f87d6000574eec16ddc8b89dcc78a417504f904d47fd",
@@ -2098,6 +2100,9 @@ FIVE_EVIDENCE = {
 }
 
 STRIP_SCOPES = {
+    "X:thiele_machine_math_spec:spec:sorting-floor": "f58cab7c140a6f207a73a1de0602901e0b2c8fca2b1e421904407ecc59e98b40",
+    "L-T7": "13ae3d4b4053a7d7d8981daa6c4088542a1ef4d161d6d9f409a24df3d2ee7a7b",
+    "L-T17": "8dd4db318229a95b64807133b2c60d51edaf4a00a2cebefd36e4e484f9af2b94",
     "L-T22": "e4e99e3352efb005bae13c1d50dbfcdb850661c250ccecedcfb2d59c038154d4",
     "L-T27": "22d4d0dda4378aa498d5292c1fdd7818af877a241f273f32fa1414e9d5ff46d8",
     "L-T30": "5508b6ca7c9109ee9a08a955264dc2b2e5dafda0ff24d92a6ed2601879cd5701",
@@ -2837,7 +2842,9 @@ REVIEWS = {
        for key, scope in COMPOSITION_SCOPES.items()},
     **{key: Review(scope, SCAN_EVIDENCE, BatchReplay("research/frame/check_scans.py", key))
        for key, scope in SCAN_SCOPES.items()},
-    **{key: Review(scope, STRIP_EVIDENCE, BatchReplay("research/frame/check_strips.py", key))
+    **{key: Review(scope, STRIP_EVIDENCE, BatchReplay("research/frame/check_strips.py", key),
+                   requires=("X:thiele_machine_math_spec:spec:question-tree",)
+                   if key.endswith(":sorting-floor") else ())
        for key, scope in STRIP_SCOPES.items()},
     FIVE_CLOCK[0]: Review(
         "0588ffcb524ba179a3a6573709102a4346fcf87098b26304b776b49dc0fa66a0",
@@ -4333,9 +4340,16 @@ def check(root: Path, reviews: dict[str, Review], mode: str, partition=None) -> 
             continue
         print(f"Replaying {key}", flush=True)
         replay = review.replay
-        confirmed = replay(root, batch) if isinstance(replay, BatchReplay) else replay(root)
-        if confirmed != key:
-            raise ValueError(f"{key}: verifier did not confirm this obligation")
+        try:
+            confirmed = replay(root, batch) if isinstance(replay, BatchReplay) else replay(root)
+            if confirmed != key:
+                raise ValueError(f"{key}: verifier did not confirm this obligation")
+        except Exception as error:
+            # stdout also goes to the GitHub step summary. Preserve the exception
+            # and exit status, including any captured proof-checker output.
+            detail = " ".join(str(error).split())[:600]
+            print(f"Evidence replay failed at {key} ({type(error).__name__}) {detail}", flush=True)
+            raise
     # A long verification can overlap an edit. Never certify stale inputs.
     validate(root, inventory(root), reviews)
     if partition:

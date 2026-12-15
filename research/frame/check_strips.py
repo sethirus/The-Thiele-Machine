@@ -13,7 +13,7 @@ SOURCES = {"UniversalCertificationCost.v": "coq/kernel/nfi/UniversalCertificatio
 SOURCES.update({name + ".v": f"monograph/checks/{name}.v" for name in (
     "ch22_toll", "ch22_mixexact", "ch22_xor", "ch22_transform", "ch22_rounding",
     "ch22_threshold_clock", "ch22_tree_clock_growth", "ch22_tree_walk", "ch22_tree_floors")})
-for module in ("ClockComparison", "Butterfly", "StripChecks", "WordChecks", "BoardChecks", "DeadlineChecks", "GraphBudget"):
+for module in ("ClockComparison", "Butterfly", "StripChecks", "WordChecks", "BoardChecks", "DeadlineChecks", "GraphBudget", "Gap", "Orders"):
     SOURCES[module + ".v"] = f"research/frame/{module}.v"
 SOURCES["pace_groups.v"] = "monograph/checks/certificates/pace_groups.v"
 EXAMPLES = [f"monograph/checks/ch22_{name}.py" for name in (
@@ -28,6 +28,16 @@ WALK = names("ch22_tree_walk.TreeWalk",
              "clock_is_page_sum clean_walk_ok tree_walk_legal_and_clean "
              "tree_walk_never_over_room tree_walk_length subtree_walk jumps_is_least")
 ROWS = {
+    "T7": names("ch22_toll", "linear_time_law linear_time_ceiling_closed_form "
+                "linear_time_schedule linear_time_schedule_one_pebble "
+                "one_pebble_linear_time_spends_no_merge") |
+        names("Gap", "forced stop piece pieces gap mark_count three") |
+        names("StripChecks", "at_pace pace_budget"),
+    "T17": names("ch22_toll", "a_comparator_merges_two a_step_beside_idle_registers "
+                 "a_comparator_on_a_row_merges_two a_chain_of_halvings "
+                 "a_sorter_pays_for_every_order sorting_takes_the_halvings_of_the_orders "
+                 "a_sorting_network_has_the_halvings") |
+        names("Orders", "counts floors least eight"),
     "T2": names("ch22_toll",
               "ladder_reaches_the_tower space_merge_lower_bound space_merge_law "
               "one_pebble_reaches_one_square") |
@@ -195,6 +205,7 @@ FIVE_BRIDGE = names("ch22_mixexact.FiveMixWitness", "reached_29 reached_30 reach
     "ch22_toll.five_penny_clock", "ClockComparison.first_split",
 }
 SPEC = {
+    "sorting-floor": names("Orders", "counts floors least"),
     "tree-pace": TREE_WALL | ROWS["T19"],
     "wide": ROWS["T16"] | {"Butterfly.two_sided", "ch22_toll.PrimeButterflies.butterfly_recovers_inputs"} |
             names("ch22_toll", "a_chain_of_halvings a_sorter_pays_for_every_order "

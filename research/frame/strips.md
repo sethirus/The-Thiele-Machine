@@ -39,6 +39,36 @@ from the same price theorem. It also checks the middle lift on the jammed
 board and the cost of the seventh square. A mark can raise the *free reach*
 by three there. The wall number rises by only two.
 
+### Where can I spend that mark?
+
+With three pennies I can spend a mark in the first gap and buy two
+squares. Wait until two of my pennies have to stay put and the same
+mark buys me nothing there. Why does it matter where I spend it?
+
+At full pace there is no second placement on any square. Suppose I
+take off the penny on 4 and then take the one on 5 off for free. What
+held 4 when I picked up 5? So if 5 has to come off for free, 4 must
+still be down when 5 comes off. Work backwards along the whole row of
+free lifts. Stop at the first paid lift, including its square.
+
+[Gap.v](Gap.v) checks this against the actual move list. Between the
+previous survivor and the next, cut just **before** each paid lift's
+square. When the first square beyond a piece goes down, the whole
+piece is still there. The i earlier survivors are down too. That
+leaves at most S−i−1 places for the piece. With t marks there are at
+most t+1 pieces. Add the closing survivor and the gap spans at most
+S−i + t(S−i−1) squares. A gap containing just its closing survivor
+works too.
+
+### How many comparisons?
+
+[Orders.v](Orders.v) puts the factorials for three, eight and twelve
+cards between consecutive powers of two. The information floors are
+3, 16 and 29. The eight-wire network check also runs all 40,320 orders
+through both the 19- and 24-comparator constructions. This proves
+that those sizes suffice. The stronger minima of 19 comparators and
+30 adaptive comparisons for twelve cards retain their separate citations.
+
 ## Which answer have we actually got?
 
 [BoardChecks.v](BoardChecks.v) follows a board's legal queries to a table

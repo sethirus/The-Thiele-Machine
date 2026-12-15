@@ -1353,6 +1353,11 @@ def test_strip_replay_requires_word_and_board_proofs(tmp_path, monkeypatch):
     assert "BoardChecks.reconstruction" in batch.SPEC["mixing-wall"]
     assert "StripChecks.pace_budget" in batch.SPEC["pacewall"]
     assert "StripChecks.at_pace" in batch.ROWS["T6"]
+    assert {"Gap.gap", "Gap.piece", "StripChecks.pace_budget"} <= batch.ROWS["T7"]
+    assert {"Orders.eight", "ch22_toll.a_sorting_network_has_the_halvings"} <= batch.ROWS["T17"]
+    assert "Orders.least" in batch.SPEC["sorting-floor"]
+    assert gate.REVIEWS["X:thiele_machine_math_spec:spec:sorting-floor"].requires == (
+        "X:thiele_machine_math_spec:spec:question-tree",)
     for theorem in ("cut", "lone", "timelaw", "prices"):
         assert batch.CLAIMS["X:room_time_erasure:spec:" + theorem] == batch.SPEC[theorem]
     check_coq_batch(batch, tmp_path, monkeypatch)
@@ -1808,3 +1813,22 @@ def test_static_voting_and_fee_replay_pins_every_dependency():
                     real + "extra : False\n" + closed, closed * 2):
         with pytest.raises(ValueError):
             batch.check_reports(names, reports)
+
+
+def test_replay_failure_is_annotated_without_swallowing_the_error(capsys):
+    import json
+
+    error = subprocess.CalledProcessError(2, ["coqc", "Example.v"])
+
+    def fail(root):
+        raise error
+
+    review = replace(gate.REVIEWS["REPLAY"], replay=fail)
+    with pytest.raises(subprocess.CalledProcessError) as exc:
+        gate.check(gate.ROOT, {"REPLAY": review}, "replay")
+    assert exc.value is error
+    config = json.loads((gate.ROOT / ".github/ci-errors.json").read_text())
+    matcher = next(m for m in config["problemMatcher"] if m["owner"] == "evidence-replay")
+    line = capsys.readouterr().out.splitlines()[-1]
+    assert re.fullmatch(matcher["pattern"][0]["regexp"], line)
+    assert "at REPLAY" in line and "coqc" in line and "Example.v" in line
