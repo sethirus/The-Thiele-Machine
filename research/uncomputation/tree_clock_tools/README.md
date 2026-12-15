@@ -1066,6 +1066,17 @@ little-endian inputs to the replay, in order of increasing stock.
 b540ae5f73e74745caf6e1f8cbbc8e9c113e7ae3ec45fce0bcaa39baa3e0c953
 ```
 
+[VisitCards.v](checked/VisitCards.v) starts with a play on numbered
+vertices. Its projection records the initial empty board and the number
+of pennies after **each** move. For a valid graph and a table that
+passes the drawer check, every legal play within the move limit ending
+with the root occupied has a matching offer. It fits the play's loads
+and leaves at most as many pennies on the board. The one-leaf example
+passes with the destination present and fails the check when it is
+missing. Run `python3 checked/check_supply.py` from this directory.
+Applying this proof at height six still requires checking the large
+tables themselves.
+
 ### Getting a schedule back from a table entry
 
 [Plan.v](checked/Plan.v) adds a second specification of the answer.

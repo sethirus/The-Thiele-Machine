@@ -1498,3 +1498,53 @@ def test_entropy_bill_requires_full_channel_evidence_and_separate_replay():
             "research/frame/SignExample.lean"} <= proof.files.keys()
     with pytest.raises(ValueError, match="L-91r: missing"):
         proof.replay(gate.ROOT, {"research/frame/check_read.py": {"L-91q"}})
+
+
+def test_judge_checker_separates_programs_observation_and_two_reader_proofs():
+    from research.frame import check_judge as judge
+
+    names = sorted(set().union(*judge.CLAIMS.values()))
+    proof = "Closed under the global context\n"
+    output = proof * len(names)
+    example = "failures: 0\n"
+    assert set(judge.verify(output, names, example)) == gate.JUDGE_SCOPES.keys()
+    for key, claims in judge.CLAIMS.items():
+        assert claims and gate.REVIEWS[key].replay.script == "research/frame/check_judge.py"
+        for claim in claims:
+            # A valid report on the remaining theorems cannot cover a missing one.
+            smaller = [n for n in names if n != claim]
+            assert key not in judge.verify(proof * len(smaller), smaller, example)
+    for wrong in ("", output + proof, output.replace(proof, "Axioms: missing\n", 1)):
+        with pytest.raises(ValueError):
+            judge.verify(wrong, names, example)
+    with pytest.raises(ValueError):
+        judge.verify(output, names, "failures: 1\n")
+
+
+def test_shortcut_bill_requires_unrounded_totals_and_both_proofs():
+    from research.frame import check_requests as requests
+
+    assert gate.REVIEWS["L-55b"].replay.script == "research/frame/check_requests.py"
+    reports = [["Closed under the global context"] * n for n in (12, 2)]
+    log = """plain long way, average steps: 25992
+door 1 wrong answers: 37564 average steps: 17027
+door 2 wrong answers: 0 average steps: 22529
+door 3 wrong answers: 0 average steps: 20082
+door 4 wrong answers: 0 average steps: 17997
+door 2 with editions that never run out, wrong answers: 0
+door 4, most boxes any program used: 3
+failures: 0 []
+"""
+    actual = requests.count()
+    assert requests.verify(actual, reports, log) == "L-55b"
+    a, quick, bad, peak = actual
+    # A missing quick answer can be invisible after division by 20,000.
+    assert (1000*a - 999*(quick[0]-1)) // 20000 == 17027
+    with pytest.raises(ValueError):
+        requests.verify((a, (quick[0]-1, *quick[1:]), bad, peak), reports, log)
+    for wrong in (reports[:1], reports[::-1], [reports[0], reports[1][:1]]):
+        with pytest.raises(ValueError):
+            requests.verify(actual, wrong, log)
+    for wrong in (log.replace("37564", "0"), log.replace("failures: 0", "failures: 1")):
+        with pytest.raises(ValueError):
+            requests.verify(actual, reports, wrong)

@@ -2593,6 +2593,8 @@ check or consult a box keyed to the current value. Even a single observed bit of
 decision. Failure of (C1) alone implies neither that the whole value is read nor that the shortcut is sound.
 The room bound in Proposition~\ref{spec:value-room} uses the additional requirement of answering exact
 membership for every set of previously checked passing values.
+
+To see the repetition explicitly, let a write clear the bit. In each round the passing check leaves 1 from either start, the failing write leaves 0 from either start, and the same argument applies to the next round. Each map thus merges the two possible bit settings at fixed input. For (C1) take a number with two bits and let even numbers pass. Its low bit suffices to unlock exactly the even numbers while leaving 0 and 2 indistinguishable. Reversing that decision still uses the bit and unlocks on 1. Neither decision is a function of memory alone.
 \end{remark}
 
 \argued{sec:reading-box}
@@ -2615,9 +2617,38 @@ There are $2^k$ sets $T$.
 \begin{remark}\label{spec:no-new-computation}
 Every answer a sound shortcut gives, the long
 way gives too. What reading the box saves is steps, the way a cache does.
+
+Indeed let $f$ give the long answer on every input and $g$ the quick answer. Soundness means $g(x)=f(x)$ whenever the guard opens. If it stays shut the machine already uses $f(x)$. So each individual answer agrees with $f(x)$, whatever the guard's history. At the chapter's prices an open guard saves $1000-1=999$ answering steps. Soundness alone promises no particular saving.
 \end{remark}
 
 \argued{sec:reading-box}
+
+\paragraph{Reproducing the four columns (55b).}
+Use one CPython 3.12 generator $r=\texttt{random.Random(2)}$ throughout.
+Repeat the following 20,000 times. Begin with $x=w=0$ and empty sets $M,V$.
+Draw 40 instructions in order, each from a new $u=\texttt{r.random()}$.
+For $u<0.2$, increment $w$ and set $x=\texttt{r.randrange(6)}$.
+Otherwise for $u<0.35$, if $x$ is even adjoin $w$ to $M$ and $x$ to $V$.
+In all other cases ($u\ge0.35$) count one request and record the four bits
+\[
+ [\exists m\in M:\ m\equiv w\pmod 4],\quad
+ [w<4\text{ and }w\in M],\quad [w\in M],\quad [x\in V].
+\]
+Count each 1 on an odd $x$ as an error in its column.
+Indeed, after any prefix $M$ lists the editions with a passing check and
+$V$ their values. A write advances to a new edition without changing either
+set. A check adds precisely the passing pair. A request changes neither.
+Reducing the labels modulo four gives the first rule. Retiring the labels
+at the fourth write gives the second. Membership of the current edition
+starts false and becomes false on each write, exactly the third rule.
+The fourth reads $V\subseteq\{0,2,4\}$ directly. Thus only the first
+can unlock on a failing value.
+
+The totals are $A=519851$ requests, column sums
+$(179490,69339,118314,160061)$, errors $(37564,0,0,0)$ and
+maximum $|V|=3$. Each of the $Q$ quick answers saves 999 steps.
+Taking $\lfloor(1000A-999Q)/20000\rfloor$ first at $Q=0$ and then
+at each column sum gives $25992,17027,22529,20082,17997$.
 
 \subsection{What permission costs}
 
@@ -2728,6 +2759,7 @@ its own conditions.
 For each single program $p$, one of the two constant
 procedures ``say yes'' and ``say no'' is right on $p$. Theorem~\ref{spec:no-autopilot} rules out one inside
 procedure that is right on every program.
+Indeed, by cases in classical logic, if $p\in A$ choose the constant yes and otherwise choose the constant no. An inside routine that selected the right constant for every $p$ would give a judge by returning its choice, subject to the same requirement on running its flip.
 \end{remark}
 
 \argued{sec:diagonal}
@@ -2757,6 +2789,7 @@ Two limits stay apart. Theorem~\ref{spec:no-autopilot} is about what no inside p
 of Chapter~\ref{B-sec:window} of the book is about what no outside watcher can see: two states with different
 boxes and the same view cannot be told apart through that view, on small finite machines with nothing to
 compute.
+For example let the states be the two possible positions of a single box. With a constant view any reader returns the same bit twice, hence fails on one state. With the position in view the identity reader succeeds. The diagonal argument allows the judge the whole program as input.
 \end{remark}
 
 \argued{sec:diagonal}
@@ -2937,6 +2970,11 @@ it is a further assumption about the hash function.
 \end{example}
 
 \argued{sec:five-systems}
+
+\paragraph{Two notebooks (60b and 60c).}
+Charge reader $i$ an amount $f(i,u,m)$ on receiving page $m$ after the list $u$. Call two notebooks compatible when one is an initial part of the other. Suppose any delivery that first breaks compatibility costs at least one. Pick any $i,u,m$ with another reader and another possible page $m'\ne m$. Begin with both readers at $u$. Giving $m$ to $i$ preserves compatibility. Repeat with the other reader one page ahead, at $u$ followed by $m'$. They agree up to the end of the shorter book before delivery and disagree just after it. Both deliveries cost $f(i,u,m)$, so both cost at least one. For any interleaving, start the two local totals at zero. Each delivery adds exactly the next term of its recipient's separate bill and leaves the other unchanged. Induction gives their sum as the entire bill.
+
+Assume a known signing key and an authenticity guarantee. Every accepted pair (position, page) was issued by its holder. Demand consecutive positions from one. For incompatible lists, scan to the first unequal pair. It exists since otherwise the shorter list would be an initial part of the longer. The two accepted entries there give checkable evidence of two issues for the same position. The holder can sign two different first pages. With a single trusted issuer that instead numbers every issue by incrementing a counter starting at zero, issue $j$ has number $j$ by induction. No such pair exists. One reset suffices to permit it. Issue $m$, reset to zero and issue $m'$. Both one-page lists pass individually.
 
 \subsection*{The fourth currency}
 

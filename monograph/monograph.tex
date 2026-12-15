@@ -2817,6 +2817,19 @@ Long answer every time & 0 & 25{,}992 & no marks \\
 
 The machine that reused its labels spent the fewest steps answering. Each time it gave a wrong quick answer, that answer still cost it just one step. Among the three sound designs the value labels came out ahead in this trial. Only 0, 2 and 4 could pass the check. Even a very lucky run could earn only three different marks. What if the card held a whole list and we had to pay for reading it?
 
+Want the very same deal? Use Python's \texttt{random.Random(2)} once. Think of the 2 as a place to start cutting the deck. Deal forty moves to each of twenty thousand runs without starting the deck over. For each move take one \texttt{random()} from that dealer. Below 0.2, write the number you get from the dealer's next \texttt{randrange(6)}. Otherwise below 0.35, check. Otherwise ask. The first five moves are ASK, ASK, WRITE 0, ASK, WRITE 5.
+
+Here's a way of checking my arithmetic without building four machines. Start each list with no marks. Number the cards by how many writes have gone by, starting at zero, even when a write puts the same number back. On a passing check jot down the card number and the value. At each ASK put a tick in each column that qualifies.
+\begin{enumerate}
+\item A marked card number has the same remainder on division by four as today's.
+\item Today's card number is below four and is marked.
+\item Today's card number is marked.
+\item Today's value is marked.
+\end{enumerate}
+Why does that third column work? A write rubs out the tick on our slip. It also changes the card number to one we've never seen. Both ways we have to check again. In the first column we reuse the label every fourth write. In the second we quit using labels altogether at the fourth write. In the last column the number of writes doesn't enter into it.
+
+I got 519,851 requests. In order I counted 179,490, 69,339, 118,314 and 160,061 ticks. A tick on an odd value is a wrong answer. All 37,564 were in column one. Start each bill at 519,851,000, take off 999 for each tick in its column and divide by 20,000. Drop the fraction. That's the steps column.
+
 Give the checker a small job you can do yourself. Is every number on the list at least as big as the one before it? Someone hands in $[2,1]$ and writes PASSED. Save those words exactly as they arrived. Tomorrow you can check every letter against the copy you kept today. You will still have a beautifully preserved wrong answer.
 
 I tried three desks. One accepted the submitted word. One checked that the saved report still matched its fingerprint. The third kept the list itself, ran the comparison, and handed out a ticket naming that particular edition only when it passed. To release a list, the third desk had to match the ticket and copy the checked edition in one operation. Try $[1,2]$. It passes. Change it to $[3,1]$ before release. Change it back again. The old ticket still tells the truth about the first list. It doesn't say the checker came back to work.
@@ -2858,6 +2871,10 @@ There's a separate count for labeling marks with values. Suppose we promise to r
 For 0, 2 and 4, there are two choices for each value: checked or still unchecked. That's two times two times two, or eight possible sets. We need at least eight distinguishable memories, and three cups give us exactly eight arrangements. With $k$ passing values the same count doubles $k$ times. It takes at least $2^k$ memory states. One cup per value meets the bound.
 
 Where did the proof use our rules? When my decision changed I knew a cup must have changed because the cups were all I could see. When I added up the changes I knew I couldn't spend an up cup twice. A machine that can read the value itself or lower a mark has more to work with. The four designs are ways of doing the job. The limit we proved applies to the guard who has to play by those two rules.
+
+Here's how little of the card I could get away with seeing. Write the number in binary and give me just the last bit, the one that tells even from odd. With the cup in exactly the same position I'll say yes to 4 and no to 5. I still can't tell 4 from 6. Cross the wires and I'll say yes to 5 instead. Being able to look buys me a choice. It takes a separate argument to show I've made the right one.
+
+Or hide the card again and let me lower the cup. Write 4, check it, and up it goes. Write 5 and down it goes. We're back where we can do the whole thing again. Look at either operation with the card fixed. CHECK on 4 leaves the cup up whichever way it started. Writing 5 leaves it down whichever way it started. There's the pair of merges. And anywhere a shortcut is sound, I can replace its answer with the long calculation on that very card. I get the same number. In our game I give back the 999 steps I saved.
 
 \subsection{Standing on the box}
 
@@ -2995,6 +3012,10 @@ We can ask the same question about any proposed behavior test under the followin
 Take any card X. We have a mechanical recipe for making a fresh program. The fresh program asks the judge about X. If the verdict is PASS, it runs the failing card on whatever input it gets. If the verdict is FAIL, it runs the passing card on that input. Kleene gives us a card whose behavior agrees with that of the program our recipe makes from \emph{that very card}. Now ask for its verdict. A PASS would make it behave on every input like the failing card. By the rules of the test it would have to fail. A FAIL would make it behave like the passing card, so it would pass. We've tried both lamps on the judge. Neither prediction works.
 
 Did we use the cup? Did we spend a mark? We used the runnable recipe, its matching card from Kleene's theorem, the two witnesses and the agreement of verdicts on equal behaviors. That's why this part of the Thiele machine story has the same limit Rice found for ordinary programs. If the tray contained only cards we could check by a finite table, or every customer had to hand over a proof we could verify, we'd have changed the job.
+
+Put two people beside a single card. One says PASS to everything. The other says FAIL to everything. One of them is right about this card. Now give me a way to pick the right person every time, before I know the answer. Good. You've just given me the judge again.
+
+I can get myself into trouble with a much smaller request. Hide a cup under a hat. Tell me which way it's facing from a photograph of the hat. Turn the cup over and take the identical picture. Any rule I use on that picture gives the same answer twice and gets one wrong. There are only two cases here. Lift the hat and I'm done. In the card argument I let the judge read every last line of the program.
 
 One qualification about my word \emph{shortcut}. The tray test asks whether the calculation is correct. How quickly it does the job is a separate question. In 1967 Manuel Blum proved a speedup theorem. For suitable calculations in his model, every program computing the answers has another program computing the same answers faster on all but finitely many inputs. There needn't even be a fastest program for that job. That's a statement about costs after we fix what the programs compute.
 
@@ -3252,7 +3273,9 @@ There's a little proof behind one difficulty a fee runs into. Suppose all a cler
 
 Stand behind the clerk who charges for your delivery. Your identity, your old notebook and your incoming A look exactly the same in those two cases. A rule that sets its price from just those three things must return the same number both times. If it promises to charge at least a dollar whenever the delivery creates a disagreement, it has to charge at least a dollar for the ordinary delivery too. Your old notebook and A could have been any legal prefix and next page in this model, provided there is a second reader and a different possible next page. Nor does adding up the two local bills produce an extra conflict charge. Each bill depends only on what its own reader received. That's the window problem of Chapter 7, with the other reader's page outside the window.
 
-Suppose both pages carry signatures. When they come together a third reader can check who signed the different entries for the same place. Under a bond rule that evidence may now trigger a loss. Or a trusted counter can enforce that just one content is ever issued for each numbered place; that promise needs the same counter to retain its state. A signature, a running number and a dollar are three different things you could put on a slip. Only the dollar is a fee collected at the write in this example.
+Suppose the clerk signs the page number along with the page. Give me the two notebooks. I'll read along until I find the first place where the pages differ. If I run out of one notebook first, all I've seen is a shorter copy. Otherwise I can hand you two different pages with the same number, both signed by the same clerk. You can check both. I'm assuming only that clerk can issue anything that passes the check for that key, and that we know whose key it is. The clerk can perfectly well sign both. A bond rule might make that expensive once somebody brings the pages together.
+
+Try giving the clerk a stamp that supplies its own number and advances after each page. Accept only pages stamped that way, beginning at one with no gaps. Now my first disagreement would need a number the stamp had used twice. Let me wind it back to zero just once. Stamp A, wind back, stamp B. We each have an impeccable page one. I'd like to hear the clerk explain that.
 
 Suppose my checking rule looks at just the first pair in a list. I hand it 2, 4, 3. Two is less than four, so it stamps the page and keeps a perfectly accurate record of that check forever. Now run your finger from the four to the three. I could pay a write fee on top and be permanently, expensively wrong about the list. A faulty test and a missing record need different repairs. The signature, the check of the page, and the rule about who can replace it answer three separate questions. That's why I look for the particular promise in each design before I count what it costs.
 

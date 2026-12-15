@@ -129,7 +129,7 @@ def inventory_digest(items: dict[str, Obligation]) -> str:
 
 
 # Review inventory additions explicitly. Never rebaseline to remove an obligation.
-INVENTORY_DIGEST = "cf72bc2c8baecd587c5cb6849dbdad42c0c1172f182ab1e0129c03cd5a287ac0"
+INVENTORY_DIGEST = "9eb3dcd5117a1af27a69f24924ebf3849a3bafdf9f914eb12f6f8cd41cee71bf"
 
 
 @dataclass(frozen=True)
@@ -1032,9 +1032,9 @@ def replay_voting(root: Path) -> str:
 
 
 WRITTEN = {
-    BOOK: "2c7ea8d5b69e489d86b05720aecb63dfdb6a684eabf04ae887f694855b5effbe",
-    SPEC: "c6278519caa464092ea0cbf8b85d4a36b643dca940f56ff803cad61c95400449",
-    MAP: "29c31ca54d176d987b619066427a49a983bbf65f1b188be35f54f107f847e8c3",
+    BOOK: "0ce4262e36101845563add31128d9f27e808a4932b8e832106351b3ff8e86ea2",
+    SPEC: "34a8ccb9470a0be277e3539f5288e76bd38187bdb63afa3c1bc12c10e864d710",
+    MAP: "2166a8fcbfeeb116ec5394045d92fe838c3957d5b56067feb6c41736a56928a1",
 }
 
 TREE_BRANCHES = {
@@ -2537,7 +2537,44 @@ SIGN_EVIDENCE = {
     "research/frame/signed_reserve.md": "be7afd82bd3d08371681a09aacebb93656862123bab6a8fcbc8bfa66002b6fd4",
 }
 
+JUDGE_EVIDENCE = {
+    **WRITTEN,
+    "research/frame/check_judge.py": "e67ade7c9b0c947c96d1d3e5a7ce305bb00c6ef3c166a991a3326250d30b1622",
+    "research/frame/Judge.v": "1e66f9d8f4ec4fbe3a09b61855f73953c4b54def4fef59cadf434edf66d5edfe",
+    "monograph/checks/ch18_fees_and_walls.v": "6e25b043b029a0e4290e84d03e7abda915e54088d20e0df43122a55cb5a6f295",
+    "monograph/checks/ch18_evidence_cost.v": "aa9c9305214c2d0455a86e853fe0375f59707a9db47762088b8b0a00213607fe",
+    "monograph/checks/ch17_diagonal.py": "78cacab46c6f5db8aae7d52246824f66e9d24b991462f861cc727fe7f7cf857d",
+}
+
+REQUEST_EVIDENCE = {
+    **WRITTEN,
+    "research/frame/check_requests.py": "38b6c17e5420268696d8ebe78b82e91d7c5cfc92db9add5d19894ffd3e52fd83",
+    "monograph/checks/ch16_twenty_thousand_programs.v": "6a8e30eb55bd957ca75bad8f12cc4577a8288cd85457bab19271b1ee0925ec0a",
+    "research/frame/Requests.v": "2624fba3d3027c5f68776a8780d1a7d1ed81eed92b883ef1f359384828a32e60",
+    "monograph/checks/ch16_reading_the_box.py": "889b7246bceb1809028d614c757af171a7f1b86b21d07bd1e437500c8b34f10c",
+    "research/frame/Judge.v": "1e66f9d8f4ec4fbe3a09b61855f73953c4b54def4fef59cadf434edf66d5edfe",
+}
+
+JUDGE_SCOPES = {
+    "X:thiele_machine_math_spec:spec:other-doors": "924306fb3eef6045291a9118f77f81c99a60be54df21aa81490bea8d21e3e165",
+    "X:thiele_machine_math_spec:spec:no-new-computation": "0376351bc0c3370b07b8c98bd3f935f4d9fc3c0716cf2f42c11ced141c067a75",
+    "L-60": "10c748a9eac4159d437cb2a8a4a2e04ef90cd65a507617ac594aab08a209cfaf",
+    "X:thiele_machine_math_spec:spec:no-autopilot": "4fb7468bb2c5a2e1ed3bfd4e26367a9035917d9b89037de380e6ca57093134fd",
+    "X:thiele_machine_math_spec:remark-after-spec:no-autopilot": "0de01b93f5df220f4d63a4fd2875c4d788838edce4d062524136ac549049d0cc",
+    "X:thiele_machine_math_spec:spec:not-unknowable": "5e54d5df3730d65d42e9f6a07aa70c39171fb8c3eb96e013481be0ada5dbdcec",
+    "X:thiele_machine_math_spec:remark-after-spec:grounded": "21cc180e70d3d08f1670e9c49673e22ee3f909df88d3a3953cebd2d47731eb7f",
+    "L-60b": "016a526859b6e8e3633506668930b55c511a85ac57ec13c6441547aac56bde62",
+    "L-60c": "e8531def4a0e4f2f63653a9e326dcff6da8f34d369a09974023ee95e79b8f3d5",
+}
+
 REVIEWS = {
+    **{key: Review(scope, JUDGE_EVIDENCE, BatchReplay("research/frame/check_judge.py", key))
+       for key, scope in JUDGE_SCOPES.items()},
+    "L-55b": Review(
+        "b16d6406fa07a90792ac9a54dba1fc6a0a4d354c2db05836c96add3dcd54e8a1",
+        REQUEST_EVIDENCE,
+        BatchReplay("research/frame/check_requests.py", "L-55b"),
+    ),
     **{key: Review(scope, STOPPING_EVIDENCE, BatchReplay("research/frame/check_stopping.py", key))
        for key, scope in STOPPING_SCOPES.items()},
     **{key: Review(scope, COUNT_EVIDENCE, BatchReplay("research/frame/check_counts.py", key))
@@ -3685,6 +3722,11 @@ REVIEWS = {
         "923cc53dfa15b73fbf4a08269e9b752398da11b781ec199e8b5bb36c0e60c50c",
         {
             **WRITTEN,
+            "monograph/tree_labels.tex": "5946fe3b7cc2a73a580b3a9dc3728e7bec113bc22c21f181586ec91b8122dc53",
+            "monograph/checks/ch22_tree_floors.v": "3af80d969bce8196b09b198d7d099bb1a50fac41c78872e305adb590acd81c6b",
+            "research/uncomputation/tree_clock_tools/checked/TreeView.v": "6c5e680d6776a137ea74c59969a451b4dc570964945634dfe5014cd13563d15f",
+            "research/uncomputation/tree_clock_tools/checked/Fold.v": "aa67bb1c26ee22d9e76d8983118bd0c5dc05950879500c91123576be264cbaac",
+            "research/uncomputation/tree_clock_tools/checked/VisitCards.v": "e97cbe8b95b0e916cadbefd894e897b74aa72f816156ef8d5e8d3579a858e2e2",
             "monograph/tree_offers.tex": "7d3841259cb4c0567b1856248cddeaa5b9dc423aaaade2c5518694d76b046651",
             "tests/test_tree_offers.py": "07c6df9993d0c00de0c31e2ce7b45712b3e93910d94627e02fe571c9ffdcd41c",
             "research/uncomputation/tree_clock_tools/visit_search.cpp": "ac9bace968d5fc127e663c7e68c71d4201b875de5c4d171f090cd493e2d0ad33",
@@ -3692,10 +3734,10 @@ REVIEWS = {
             "research/uncomputation/tree_clock_tools/checked/Supply.v": "98bcaf639848b1bf82a019e90afe466527b6ab9e48201860b5a8abb3ef409dcc",
             "research/uncomputation/tree_clock_tools/checked/Offers.v": "78552bbf5fe2d9f2e8b96aa047c05a6b81611ae839e2a81ac4b5be6416238ac6",
             "research/uncomputation/tree_clock_tools/checked/Drawer.v": "b3d9c6758d8f18a5dd891b35f2fc5eefda0cdb48517dcf279bcd4f9d6027b660",
-            "research/uncomputation/tree_clock_tools/checked/check_supply.py": "6c8dc9799236e5b3f93e29a4c8642a57f0e5d62bf5b0f948626501fb3c488161",
+            "research/uncomputation/tree_clock_tools/checked/check_supply.py": "fb2576999347a6c651e90bd1fbf731a3cc056846e87e43c63274e585dcf29339",
         },
         replay_tree_offers,
-        requires=("TREE-WEAVE",),
+        requires=("TREE-WEAVE", "TREE-CARDS"),
     ),
     "TREE-SPARE": Review(
         "90b9756658ef8fa544dd7b48a35ba08e2d9b192021debb84210f5115236b5100",
@@ -3737,6 +3779,7 @@ REVIEWS = {
 
 # These obligations require distinct evidence in addition to the common reserve.
 RESEARCH_DEPENDENCIES = {
+    "TREE-OFFERS": {"TREE-WEAVE", "TREE-CARDS"},
     "SYNTHESIS": {"FRAME", "MIRROR", "PHASE-GENERAL"},
     "MEMORY": {"L-92c", "APPOINTMENT"},
     "L-91b": {"MEMORY"},
