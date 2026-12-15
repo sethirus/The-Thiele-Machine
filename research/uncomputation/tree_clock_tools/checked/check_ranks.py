@@ -4,6 +4,11 @@ from subprocess import run
 from tempfile import TemporaryDirectory
 
 if __package__:
+    from .certification import build_meter
+else:
+    from certification import build_meter
+
+if __package__:
     from .check_ten import FLOORS, compile_module
 else:
     from check_ten import FLOORS, compile_module
@@ -11,9 +16,10 @@ else:
 
 def main():
     with TemporaryDirectory(prefix="tree-ranks-") as directory:
+        build_meter(directory)
         work = Path(directory)
-        modules = [(FLOORS.stem, 7), ("TreeView", 2), ("Fold", 2),
-                   ("Crossing", 1), ("Ranks", 5), ("Weave", 2),
+        modules = [(FLOORS.stem, 8), ("TreeView", 2), ("Fold", 2),
+                   ("Crossing", 1), ("Ranks", 5), ("Weave", 3),
                    ("Hills", 1), ("Match", 4), ("Finish", 5), ("Climb", 4),
                    ("Pairs", 3), ("Shortage", 2), ("Twin", 1)]
         for name, reports in modules:

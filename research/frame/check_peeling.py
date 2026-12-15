@@ -14,11 +14,11 @@ SOURCES = {f"Kernel/{name}.v": f"coq/kernel/{folder}/{name}.v" for folder, files
 SOURCES.update({
     "ObservationPolicy.v": "coq/kernel/frontier/ObservationPolicy.v",
     "KeptDistinction.v": "minimal/KeptDistinction.v",
-    "HistoryChecks.v": "research/frame/HistoryChecks.v",
 })
 SOURCES.update({name + ".v": f"monograph/checks/{name}.v" for name in (
     "ch00_the_point", "ch00_free_trilemma", "ch00_free_room",
     "ch16_the_next_level", "ch21_receipts")})
+SOURCES["HistoryChecks.v"] = "research/frame/HistoryChecks.v"
 EXAMPLES = [f"monograph/checks/{name}.py" for name in (
     "ch00_free_trilemma", "ch00_free_room", "ch21_keeping")]
 

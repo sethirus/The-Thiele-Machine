@@ -3,17 +3,23 @@ from pathlib import Path
 from subprocess import run
 from tempfile import TemporaryDirectory
 
+if __package__:
+    from .certification import build_meter
+else:
+    from certification import build_meter
+
 from check_ten import FLOORS, compile_module
 from nine_slots import generate
 
 
 def main():
     with TemporaryDirectory(prefix="tree-spare-") as directory:
+        build_meter(directory)
         work = Path(directory)
         generate(work)
         modules = []
         for name, reports in (
-            (FLOORS.stem, 7), ("TreeView", 2), ("Fold", 2), ("Fast", 17),
+            (FLOORS.stem, 8), ("TreeView", 2), ("Fold", 2), ("Fast", 17),
             ("Crossing", 1), ("Quick", 1), ("Join", 1), ("Five", 1), ("Prices", 1),
             ("NoReturn", 1), ("Visit", 1), ("Sides", 1), ("Slips9", 0), ("Six", 1),
             ("Spare", 1), ("Reserve", 1), ("Both", 2), ("Handoff", 2),

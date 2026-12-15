@@ -190,3 +190,23 @@ Proof.
     rewrite E in F. apply existsb_exists in F.
     destruct F as [j [_ G]]. discriminate.
 Qed.
+
+Require Import UniversalCertificationCost.
+(* Meter paid visits, with the input row fixed for the whole run. *)
+Definition visit_meter (x : row) : CertificationSystem.
+Proof.
+  refine (mk_cert_system (bool*bool) visit
+    (fun s v => (snd v (x (fst v)) (fst s), snd s || negb (free (snd v))))
+    (fun v => if free (snd v) then 0 else 1) snd _).
+  intros [q b] [i f] H. simpl in H. subst b. cbn [snd negb orb]. destruct (free f); simpl; intros; try discriminate; lia.
+Defined.
+Lemma show_bill x p : length (paid p) = cs_total_cost (visit_meter x) p.
+Proof.
+  induction p as [|[i f] t IH]; simpl; [reflexivity|].
+  destruct (free f); simpl; congruence.
+Qed.
+Theorem scan_bill x p q n (H : solves p q n) :
+  n <= 1 + cs_total_cost (visit_meter x) p.
+Proof.
+  rewrite <- (show_bill x p). exact (repeated_lower p q n H).
+Qed.

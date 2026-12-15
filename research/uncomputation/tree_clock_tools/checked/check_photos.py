@@ -5,6 +5,11 @@ from shutil import copyfile
 from subprocess import PIPE, run
 from tempfile import TemporaryDirectory
 
+if __package__:
+    from .certification import build_meter
+else:
+    from certification import build_meter
+
 from photographs import CASES, generate
 
 HERE = Path(__file__).resolve().parent
@@ -13,6 +18,7 @@ FLOORS = HERE.parents[3] / "monograph/checks/ch22_tree_floors.v"
 
 def check(stocks):
     with TemporaryDirectory(prefix="tree-photos-") as directory:
+        build_meter(directory)
         work = Path(directory)
         modules = []
 
@@ -27,7 +33,7 @@ def check(stocks):
                 raise RuntimeError(f"Unexpected assumptions in {name}\n{out}")
             modules.append(name)
 
-        compile_proof(FLOORS.stem, 7)
+        compile_proof(FLOORS.stem, 8)
         compile_proof("TreeView", 2)
         compile_proof("Fold", 2)
         compile_proof("Fast", 17)

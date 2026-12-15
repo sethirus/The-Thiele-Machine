@@ -5,6 +5,7 @@ import tempfile
 
 ROOT = Path(__file__).resolve().parents[2]
 SOURCES = {
+    "UniversalCertificationCost": "coq/kernel/nfi/UniversalCertificationCost.v",
     "ch11_free_moves_leave_it": "monograph/checks/ch11_free_moves_leave_it.v",
     "ch14_reset_wire": "monograph/checks/ch14_reset_wire.v",
     "ch14_one_change": "monograph/checks/ch14_one_change.v",

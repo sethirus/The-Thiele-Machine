@@ -76,7 +76,14 @@ Theorem missed {S : Type} (flag : R -> S -> bool) r a b n
 Proof. intros [read ok]. apply different. now rewrite <- (ok a), <- (ok b). Qed.
 End Quotes.
 
-Definition accepts {P M S : Type} (_ : P) (_ : M) (_ : S) := true.
+(* A policy that allows every signature admits a forgery even when
+   the genuine signature also passes. *)
+Definition verify {P M S : Type} (policy : S -> bool) (_ : P) (_ : M) := policy.
+Definition accepts {P M S : Type} := @verify P M S (fun _ => true).
+Theorem no_origin_from_acceptance :
+  exists (real fake : bool), real <> fake /\ accepts tt tt real = true /\
+    accepts tt tt fake = true.
+Proof. exists true, false. repeat split; discriminate. Qed.
 Theorem vacuous {P K M S : Type} (sign : K -> M -> S) (pk : P) sk m (sig : S) :
   accepts pk m (sign sk m) = true /\ accepts pk m sig = true.
 Proof. split; reflexivity. Qed.

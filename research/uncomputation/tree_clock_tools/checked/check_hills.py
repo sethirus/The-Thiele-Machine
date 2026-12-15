@@ -4,12 +4,18 @@ from shutil import copyfile
 from subprocess import PIPE, run
 from tempfile import TemporaryDirectory
 
+if __package__:
+    from .certification import build_meter
+else:
+    from certification import build_meter
+
 HERE = Path(__file__).resolve().parent
 
 
 def main():
-    modules = {"Weave": 2, "Hills": 1, "Match": 4}
+    modules = {"Weave": 3, "Hills": 1, "Match": 4}
     with TemporaryDirectory(prefix="tree-merge-") as work:
+        build_meter(work)
         for name, count in modules.items():
             source = name + ".v"
             copyfile(HERE / source, Path(work) / source)

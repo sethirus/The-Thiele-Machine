@@ -127,7 +127,10 @@ Proof.
 Qed.
 End Freeze.
 
-Definition mark (u : unit) (_ : bool) := true.
+Definition latch (signal old : bool) := signal || old.
+Definition mark (_ : unit) := latch true.
+Lemma retained signal : latch signal true = true.
+Proof. destruct signal; reflexivity. Qed.
 Definition one (_ : unit) := 1.
 Theorem tight k :
   Tower.runT bool unit bool mark (fun x => x) (fun x => x)
@@ -138,4 +141,20 @@ Proof.
   - exact (Tower.tower_can_settle bool unit bool mark (fun x => x) (fun x => x)
       [tt] false k eq_refl).
   - rewrite Tower.climb_cost. simpl. lia.
+Qed.
+
+Require Import UniversalCertificationCost.
+(* The latch in the tower has a permanent reading and an exact bill. *)
+Definition gate_meter : CertificationSystem.
+Proof.
+  refine (mk_cert_system bool unit (fun b i => mark i b) one (fun b => b) _).
+  intros. unfold one. lia.
+Defined.
+Theorem first_mark w :
+  cs_cert gate_meter (cs_run gate_meter w false) = true <->
+  cs_total_cost gate_meter w > 0.
+Proof.
+  assert (H : forall u, cs_run gate_meter u true = true).
+  { induction u as [|[] u IH]; simpl; auto. }
+  destruct w as [|[] w]; simpl; [split; [discriminate|lia]|]. change (cs_run gate_meter w true = true <-> S (cs_total_cost gate_meter w) > 0). rewrite (H w). intuition lia.
 Qed.

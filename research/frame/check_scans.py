@@ -5,7 +5,9 @@ import sys
 import tempfile
 
 ROOT = Path(__file__).resolve().parents[2]
-SOURCES = {"Profile": "research/frame/Profile.v",
+SOURCES = {
+    "UniversalCertificationCost": "coq/kernel/nfi/UniversalCertificationCost.v",
+    "Profile": "research/frame/Profile.v",
            "ch22_or_stream": "monograph/checks/ch22_or_stream.v",
            "TwoSeats": "research/frame/TwoSeats.v"}
 EXAMPLE = "monograph/checks/ch22_or_stream.py"

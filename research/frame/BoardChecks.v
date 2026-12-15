@@ -98,3 +98,12 @@ Proof.
           - rewrite rank_table by (auto using tb_e). lia. }
         intro v. now rewrite F,span_canon.
 Qed.
+
+Require Import UniversalCertificationCost.
+(* Any implementation that projects a run to a legal board has the
+   same ceiling when its actual bill covers the paid deletions. *)
+Theorem projected_wall (C : CertificationSystem) q (see : cs_state C -> list N)
+    s w m k : 1 <= q -> game q m (see (cs_run C w s)) ->
+    m <= cs_total_cost C w -> whole (see (cs_run C w s)) k ->
+    k <= (cs_total_cost C w + 1)*2^q-1.
+Proof. intros L G M H. pose proof (ceiling _ _ _ _ L G H). nia. Qed.

@@ -21,7 +21,8 @@ def replay(root: Path):
             name = "minimal/" + module + ".v"
             (tmp / name).write_bytes((root / name).read_bytes())
             compile_source(name, count)
-        for name, count in [("monograph/checks/ch08_check_then_raise.v", 0),
+        for name, count in [("coq/kernel/nfi/UniversalCertificationCost.v", 1),
+                            ("monograph/checks/ch08_check_then_raise.v", 0),
                             ("research/frame/CheckHistory.v", 4)]:
             (tmp / Path(name).name).write_bytes((root / name).read_bytes())
             compile_source(Path(name).name, count)

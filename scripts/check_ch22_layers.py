@@ -54,6 +54,10 @@ Extract Constant Nat.max => "Stdlib.max".
     ]
     with tempfile.TemporaryDirectory(prefix="thiele-distance-") as tmp:
         work = Path(tmp)
+        if proof == "ch22_toll":
+            kernel = ROOT / "coq/kernel/nfi/UniversalCertificationCost.v"
+            shutil.copyfile(kernel, work / kernel.name)
+            subprocess.run(["coqc", kernel.name], cwd=work, check=True, stdout=subprocess.DEVNULL)
         shutil.copyfile(CHECKS / f"{proof}.v", work / f"{proof}.v")
         (work / "Extract.v").write_text(
             f"Require Import {proof}.\n"

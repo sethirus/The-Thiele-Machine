@@ -109,3 +109,18 @@ Proof.
 Qed.
 Print Assumptions rounds_capacity.
 Print Assumptions no_fixed_room.
+
+Require Import UniversalCertificationCost.
+(* Locate the actual charged instruction, even if the flag later falls. *)
+Theorem charged_edge (C : CertificationSystem) x w :
+  cs_cert C x = false -> cs_cert C (cs_run C w x) = true ->
+  exists u i v, w = u ++ i :: v /\ cs_cert C (cs_run C u x) = false /\
+   cs_cert C (cs_step C (cs_run C u x) i) = true /\ 1 <= cs_cost C i.
+Proof.
+  assert (E : forall l s, follow (cs_step C) s l = cs_run C l s).
+  { induction l; intros; simpl; auto. }
+  intros A B. rewrite <- E in B.
+  destruct (first_raise (cs_step C) (cs_cert C) x w A B) as (u&i&v&D&H&K).
+  rewrite E in H,K. exists u,i,v. repeat split; auto.
+  exact (cs_cert_costs C _ _ H K).
+Qed.

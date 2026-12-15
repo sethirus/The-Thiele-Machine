@@ -18,6 +18,7 @@ def replay(root: Path):
                 raise ValueError(f"Unexpected assumptions in {name}")
             modules.append(module)
 
+        compile_source("UniversalCertificationCost", (root / "coq/kernel/nfi/UniversalCertificationCost.v").read_bytes(), 1)
         for module, count in [("ch00_the_point", 43), ("ch16_the_next_level", 189),
                               ("ch16_reusable_drawer", 20), ("ch16_drawer_halting", 6),
                               ("DrawerLimit", 1), ("CheckAndKeep", 6)]:

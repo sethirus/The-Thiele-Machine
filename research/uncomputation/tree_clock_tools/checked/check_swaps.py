@@ -10,7 +10,8 @@ BASE = HERE.parents[3] / "monograph/checks/ch22_toll.v"
 
 def main():
     with TemporaryDirectory(prefix="tree-swaps-") as directory:
-        files = ((BASE, 151), (HERE / "AnySwap.v", 2))
+        files = ((HERE.parents[3] / "coq/kernel/nfi/UniversalCertificationCost.v", 1),
+                 (BASE, 152), (HERE / "AnySwap.v", 2))
         for path, count in files:
             copyfile(path, Path(directory) / path.name)
             result = run(["coqc", "-q", path.name], cwd=directory,

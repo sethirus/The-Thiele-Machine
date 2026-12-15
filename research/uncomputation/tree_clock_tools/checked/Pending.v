@@ -1,5 +1,5 @@
 (* A placement boundary is a cut just before a placement, or at the end.
-   Decide exactly which previously touched nodes are waiting for a lift.
+   Decide exactly which nodes touched so far are waiting for a lift.
    A parent may still be unplaced at such a cut. *)
 From Coq Require Import Arith Bool List Lia.
 Require Import ch22_tree_floors Early Finish.

@@ -3,6 +3,11 @@ from pathlib import Path
 from subprocess import run
 from tempfile import TemporaryDirectory
 
+if __package__:
+    from .certification import build_meter
+else:
+    from certification import build_meter
+
 from check_ten import compile_module, ten
 from make_bounds import generate as layers
 from nine_slots import generate as sides
@@ -10,6 +15,7 @@ from nine_slots import generate as sides
 
 def main():
     with TemporaryDirectory(prefix="tree-seven-") as directory:
+        build_meter(directory)
         work = Path(directory)
         modules = ten(work)
         sides(work)

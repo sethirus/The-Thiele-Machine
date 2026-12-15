@@ -54,7 +54,8 @@ Theorem across : let f := fun _ : bool => true in
 Proof. split; [reflexivity|discriminate]. Qed.
 
 Definition eight := [0;1;2;3;4;5;6;7].
-Definition erase (_ : nat) := 0.
+Definition erase_to (blank : nat) (_ : nat) := blank.
+Definition erase := erase_to 0.
 Theorem eight_to_one :
     length eight = 8 /\ NoDup eight /\ image Nat.eq_dec erase eight = [0] /\
     (forall d, NoDup d -> incl d eight ->
@@ -213,13 +214,20 @@ Proof.
 Qed.
 Theorem over p (h : meets p) x : may (see x) -> 1<=p (see x).
 Proof. intros [y [e s]]. rewrite <-e; auto. Qed.
+Lemma least_safe_price (no : ~mixed) :
+    meets high /\ safe high /\ forall p, meets p -> forall x, high (see x) <= p (see x).
+Proof.
+  split; [apply floor_high|]. split.
+  - intros x h. unfold high. destruct (dec _); auto. exfalso. apply no. exists x; auto.
+  - intros p h x. unfold high. destruct (dec _) as [a|]; [apply over; assumption|lia].
+Qed.
 Theorem exact_price : (exists p, meets p /\ safe p) <-> ~mixed.
 Proof.
   split.
   - intros [p [h s]] [x [n a]]. pose proof (over p h x a).
     specialize (s x n); lia.
-  - intro no. exists high. split; [apply floor_high|].
-    intros x n. unfold high. destruct (dec _); auto. exfalso. apply no. exists x; auto.
+  - intro no. destruct (least_safe_price no) as [floor [safe_high _]].
+    exact (ex_intro _ high (conj floor safe_high)).
 Qed.
 Theorem same_prices : (forall x, high (see x)=low (see x)) <-> ~mixed.
 Proof.

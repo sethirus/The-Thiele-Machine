@@ -63,10 +63,11 @@ Theorem zero_prefix_is_open n :
   exists x y, (forall k, k < n -> x k = y k /\ x k = false) /\
      eventually x false /\ eventually y true /\ ~ eventually y false.
 Proof.
-  exists (fun _ => false), (fun k => Nat.leb n k).
+  (* Both turn on at n. Only one stays on. *)
+  exists (Nat.eqb n), (Nat.leb n).
   split.
-  - intros k K. split; [symmetry; apply Nat.leb_gt; assumption | reflexivity].
-  - split; [exists n; auto|]. split.
+  - intros k K. rewrite (proj2 (Nat.eqb_neq n k) ltac:(lia)). split; [symmetry; apply Nat.leb_gt; assumption | reflexivity].
+  - split; [exists (S n); intros k K; apply Nat.eqb_neq; lia|]. split.
     + exists n. intros k K. apply Nat.leb_le; assumption.
     + intros [j J]. specialize (J (n+j) ltac:(lia)). apply Nat.leb_gt in J. lia.
 Qed.
@@ -77,3 +78,19 @@ Print Assumptions parity_alone_is_insufficient.
 Print Assumptions saved_flip.
 Print Assumptions zero_prefix_is_open.
 Print Assumptions permitted_observations_agree.
+
+Require Import UniversalCertificationCost.
+(* A single allowed continuation that produces different readings
+   rules out a common answer for the two starting states. *)
+Theorem separating_trial (C : CertificationSystem) s t w :
+  cs_cert C (cs_run C w s) <> cs_cert C (cs_run C w t) ->
+  ~ (forall o, plain _ _ _ (cs_step C) (cs_cert C) s (fun u => u=w) o <->
+               plain _ _ _ (cs_step C) (cs_cert C) t (fun u => u=w) o).
+Proof.
+  assert (E : forall l x, run _ (cs_step C) x l = cs_run C l x).
+  { induction l; intros; simpl; auto. }
+  intros D H. apply D.
+  destruct (proj1 (H (cs_cert C (cs_run C w s))) (ex_intro _ w (conj eq_refl
+    (f_equal (cs_cert C) (E w s))))) as [u [-> A]].
+  rewrite E in A. symmetry. exact A.
+Qed.

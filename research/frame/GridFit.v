@@ -66,3 +66,17 @@ Print Assumptions steps_commute.
 Print Assumptions every_place.
 Print Assumptions exact_places.
 Print Assumptions best_box.
+
+Require Import UniversalCertificationCost.
+(* A reset of both lamps via independent buttons pays on each axis
+   if each extinguished lamp is a certification on its own meter. *)
+Theorem both_buttons (C : CertificationSystem) (lamp : cs_state C -> bool)
+    (second : forall s i, lamp s = true -> lamp (cs_step C s i) = false ->
+       1 <= cs_cost C i) a i j :
+  cs_cert C a = false -> cs_cert C (cs_step C a i) = true ->
+  lamp (cs_step C a i) = true -> lamp (cs_step C (cs_step C a i) j) = false ->
+  2 <= cs_total_cost C [i;j].
+Proof.
+  intros A B D E. pose proof (cs_cert_costs C _ _ A B).
+  specialize (second _ _ D E). simpl. lia.
+Qed.

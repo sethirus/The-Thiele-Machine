@@ -249,3 +249,39 @@ Proof.
 Qed.
 Print Assumptions two_lists.
 Print Assumptions sharing.
+
+Require Import UniversalCertificationCost.
+
+(* Run each machine independently and record all intermediate loads.
+   If we can schedule the two traces and both certify, each needs a
+   paid instruction. Overlapping their work cannot share that payment. *)
+Local Unset Implicit Arguments.
+Section Scheduled.
+Variable C : CertificationSystem.
+Variable load : cs_state C -> nat.
+Fixpoint loads (x : cs_state C) (xs : list (cs_instr C)) : list nat :=
+  match xs with
+  | [] => []
+  | i :: t => let y := cs_step C x i in load y :: loads y t
+  end.
+Lemma last_load x xs :
+  In (load (cs_run C xs x)) (load x :: loads x xs).
+Proof.
+  revert x. induction xs; intro x; simpl; [auto|]. right. apply IHxs.
+Qed.
+End Scheduled.
+
+Theorem scheduled_pair (A B : CertificationSystem) fa fb a b xs ys s :
+  fa a = 0 -> fb b = 0 ->
+  cs_cert A a = false -> cs_cert B b = false ->
+  cs_cert A (cs_run A xs a) = true -> cs_cert B (cs_run B ys b) = true ->
+  together s (0::loads A fa a xs) (0::loads B fb b ys) = true ->
+  weave s (fa a::loads A fa a xs) (fb b::loads B fb b ys) /\
+  2 <= cs_total_cost A xs + cs_total_cost B ys.
+Proof.
+  intros X Y U V P Q H. split.
+  - rewrite X,Y. apply sharing. exact H.
+  - pose proof (universal_nfi_any_substrate A xs a U P).
+    pose proof (universal_nfi_any_substrate B ys b V Q). lia.
+Qed.
+Print Assumptions scheduled_pair.

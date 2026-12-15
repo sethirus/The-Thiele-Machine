@@ -262,3 +262,15 @@ Print Assumptions free_ever.
 Print Assumptions paid_return.
 Print Assumptions clean_handoff.
 Print Assumptions cannot_make_answer.
+
+Require Import UniversalCertificationCost.
+From Coq Require Import List.
+(* Project every instruction to one edge, keeping both length and bill. *)
+Theorem machine_path (C : CertificationSystem) {B : Type}
+    (view : cs_state C -> B) (edge : B -> B -> nat -> Prop)
+    (act : forall s i, edge (view s) (view (cs_step C s i)) (cs_cost C i)) s w :
+  path edge (view s) (view (cs_run C w s)) (length w) (cs_total_cost C w).
+Proof.
+  revert s. induction w; intro s; simpl; [constructor|].
+  econstructor; [apply act|apply IHw].
+Qed.

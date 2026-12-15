@@ -77,3 +77,15 @@ Proof.
   destruct (Nat.ltb_spec (wall s m) d); [rewrite <- wall_marks by assumption; exact J|unfold d in *; lia].
 Qed.
 End Words.
+
+Require Import UniversalCertificationCost.
+(* Project a unit instruction on integer states to its register word. *)
+Theorem iterated_word (C : CertificationSystem) (encode : cs_state C -> Z)
+    i h (step : forall x, encode (cs_step C x i) = h (encode x)) x n :
+  encode (cs_run C (repeat i n) x) = link h (encode x) n.
+Proof.
+  assert (E : forall m s, cs_run C (repeat i (S m)) s =
+     cs_step C (cs_run C (repeat i m) s) i).
+  { induction m; intro s; [reflexivity|]. exact (IHm (cs_step C s i)). }
+  induction n; [reflexivity|]. rewrite E,step,IHn. reflexivity.
+Qed.

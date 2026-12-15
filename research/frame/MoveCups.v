@@ -232,3 +232,24 @@ Proof.
   destruct u; [contradiction|simpl in L;lia].
 Qed.
 End Strip.
+
+From Kernel Require Import UniversalCertificationCost.
+(* The strip appends the old bit on each press. With one unit charged
+   per press, growth of its history equals the whole bill. *)
+Section ChargedStrip.
+Variable B : Type.
+Variable f : B -> B.
+Variable h : B -> bool.
+Definition history_meter : CertificationSystem.
+Proof.
+  refine (mk_cert_system (B*bool*list bool) unit (store f h)
+    (fun _ => 1) (fun s => snd (fst s)) _). auto.
+Defined.
+Theorem history_bill u x :
+  length (snd (cs_run history_meter u x)) =
+  length (snd x) + cs_total_cost history_meter u.
+Proof.
+  revert x. induction u as [|[] u IH]; intros [[b r] w]; simpl; [lia|].
+  rewrite IH. simpl. lia.
+Qed.
+End ChargedStrip.

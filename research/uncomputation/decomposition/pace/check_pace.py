@@ -8,7 +8,8 @@ def replay():
     here = Path(__file__).resolve().parent
     root = here.parents[3]
     modules = (
-        (root / "monograph/checks/ch22_toll.v", 151),
+        (root / "coq/kernel/nfi/UniversalCertificationCost.v", 1),
+        (root / "monograph/checks/ch22_toll.v", 152),
         (here.parent / "ch22_settle.v", 24),
         (here / "ChainPace.v", 6),
         (here / "Deadline.v", 3),

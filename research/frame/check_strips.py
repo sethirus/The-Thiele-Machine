@@ -5,9 +5,10 @@ import sys
 import tempfile
 
 ROOT = Path(__file__).resolve().parents[2]
-SOURCES = {name + ".v": f"monograph/checks/{name}.v" for name in (
+SOURCES = {"UniversalCertificationCost.v": "coq/kernel/nfi/UniversalCertificationCost.v"}
+SOURCES.update({name + ".v": f"monograph/checks/{name}.v" for name in (
     "ch22_toll", "ch22_mixexact", "ch22_xor", "ch22_transform", "ch22_rounding",
-    "ch22_threshold_clock", "ch22_tree_clock_growth", "ch22_tree_walk", "ch22_tree_floors")}
+    "ch22_threshold_clock", "ch22_tree_clock_growth", "ch22_tree_walk", "ch22_tree_floors")})
 for module in ("StripChecks", "WordChecks", "BoardChecks", "DeadlineChecks", "GraphBudget"):
     SOURCES[module + ".v"] = f"research/frame/{module}.v"
 EXAMPLES = [f"monograph/checks/ch22_{name}.py" for name in (
@@ -28,7 +29,7 @@ ROWS = {
         names("StripChecks",
               "three_gaps"),
     "T3": names("ch22_toll",
-              "space_merge_law space_merge_lower_bound space_merge_upper_bound "
+              "StripMeter.strip_price space_merge_law space_merge_lower_bound space_merge_upper_bound "
               "merge_rounds_move_the_anchor one_pebble_reaches_one_square "
               "space_merge_law_two_pebbles space_merge_law_three_pebbles "
               "space_merge_law_four_pebbles"),
@@ -142,7 +143,7 @@ ROWS = {
               "clock_jumps_at_134 clock_sandwich clock_between_powers clock_ratio_unbounded "
               "clock_exponent_above clock_exponent_below"),
     "T34": names("ch22_tree_floors",
-              "reach_floor clean_floor tree_reach_floor tree_clean_floor tree_reach_two_four_is_ten "
+              "root_touch_and_time reach_floor clean_floor tree_reach_floor tree_clean_floor tree_reach_two_four_is_ten "
               "tree_clean_one_three_is_five tree_clean_two_five_is_seventeen"),
 }
 SPEC = {

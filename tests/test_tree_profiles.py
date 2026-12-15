@@ -74,7 +74,9 @@ def test_nine_slot_witnesses():
 @pytest.mark.coq
 def test_same_endpoint_replacement(tmp_path):
     sources = ROOT / 'research/uncomputation/tree_clock_tools/checked'
-    for name, count in [('Weave.v', 2), ('Profile.v', 3)]:
+    from research.uncomputation.tree_clock_tools.checked.certification import build_meter
+    build_meter(tmp_path)
+    for name, count in [('Weave.v', 3), ('Profile.v', 3)]:
         shutil.copyfile(sources / name, tmp_path / name)
         out = subprocess.check_output(['coqc', '-q', '-noglob', name],
                                       cwd=tmp_path, text=True)

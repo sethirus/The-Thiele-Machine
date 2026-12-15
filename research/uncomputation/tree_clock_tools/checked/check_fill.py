@@ -4,16 +4,22 @@ from shutil import copyfile
 from subprocess import PIPE, run
 from tempfile import TemporaryDirectory
 
+if __package__:
+    from .certification import build_meter
+else:
+    from certification import build_meter
+
 HERE = Path(__file__).resolve().parent
 FLOORS = HERE.parents[3] / "monograph/checks/ch22_tree_floors.v"
 
 
 def main():
     counts = {
-        "ch22_tree_floors": 7, "TreeView": 2, "Fold": 2, "Crossing": 1, "Recover": 1,
+        "ch22_tree_floors": 8, "TreeView": 2, "Fold": 2, "Crossing": 1, "Recover": 1,
         "Early": 2, "Fill": 4, "CleanFill": 2,
     }
     with TemporaryDirectory(prefix="tree-fill-") as tmp:
+        build_meter(tmp)
         for name, expected in counts.items():
             src = FLOORS if name == FLOORS.stem else HERE / (name + ".v")
             copyfile(src, Path(tmp) / src.name)

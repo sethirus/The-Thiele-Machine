@@ -21,7 +21,7 @@ Proof.
   - apply existsb_exists. exists u. now rewrite Nat.eqb_refl.
 Qed.
 
-(* past lists previously placed nodes in reverse order. *)
+(* past lists placed nodes in reverse order. *)
 Inductive ordered : list nat -> list nat -> nat -> Prop :=
 | last past goal : pred goal <> [] ->
     (forall u, In u (pred goal) -> covered pred past u) ->

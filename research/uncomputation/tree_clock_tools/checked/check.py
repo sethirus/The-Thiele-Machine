@@ -4,6 +4,11 @@ from shutil import copyfile
 from subprocess import PIPE, run
 from tempfile import TemporaryDirectory
 
+if __package__:
+    from .certification import build_meter
+else:
+    from certification import build_meter
+
 HERE = Path(__file__).resolve().parent
 ROOT = HERE.parents[3]
 FLOORS = ROOT / "monograph/checks/ch22_tree_floors.v"
@@ -11,7 +16,8 @@ FLOORS = ROOT / "monograph/checks/ch22_tree_floors.v"
 
 def main():
     with TemporaryDirectory(prefix="sharing-") as work:
-        sources = ((FLOORS, 7), (HERE / "Thirteen.v", 1), (HERE / "Weave.v", 2))
+        build_meter(work)
+        sources = ((FLOORS, 8), (HERE / "Thirteen.v", 1), (HERE / "Weave.v", 3))
         for source, count in sources:
             copyfile(source, Path(work) / source.name)
             print("Checking", source.name, flush=True)

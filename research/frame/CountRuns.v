@@ -13,6 +13,8 @@ Fixpoint cost (p:X -> I -> nat) (x:X) (l:list I) :=
 Variable p : X -> I -> nat.
 Variable mu : X -> nat.
 Hypothesis exact_step : forall x i, mu (step x i) = mu x + p x i.
+Lemma step_invariant_iff_free x i : mu (step x i) = mu x <-> p x i = 0.
+Proof. rewrite exact_step. lia. Qed.
 Lemma conservation x l : mu (finish x l) = mu x + cost p x l.
 Proof.
   revert x. induction l; intros; simpl; [lia | rewrite IHl, exact_step; lia].
@@ -156,4 +158,15 @@ Proof.
   assert (price : (exists x, raise x i) -> p i = 1).
   { intros [x r]. specialize (floor x i r). lia. }
   auto.
+Qed.
+
+From Kernel Require Import UniversalCertificationCost.
+(* Count every upward crossing, including those after a reset. *)
+Theorem paid_crossings (C : CertificationSystem) x w :
+  cost _ _ (cs_step C) (mark _ _ (cs_step C) (cs_cert C)) x w <= cs_total_cost C w.
+Proof.
+  pose (p := fun (_ : cs_state C) => cs_cost C).
+  assert (E : forall l s, cost _ _ (cs_step C) p s l = cs_total_cost C l).
+  { induction l; intros; simpl; [reflexivity|]. now rewrite IHl. }
+  rewrite <- (E w x). exact (count _ _ _ p (fun _ => 0%Z) _ (cs_cert_costs C) x w).
 Qed.

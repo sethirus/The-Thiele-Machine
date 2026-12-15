@@ -28,7 +28,8 @@ def main():
         generate(root / "Two.v", LONG_TABLE, long=True)
         generate_strip(root / "SixStrip.v", emit_layer)
         files = [
-            (BASE, 151), (HERE / "TreeHome.v", 6), (HERE / "TreePrices.v", 2),
+            (HERE.parents[2] / "coq/kernel/nfi/UniversalCertificationCost.v", 1),
+            (BASE, 152), (HERE / "TreeHome.v", 6), (HERE / "TreePrices.v", 2),
             (HERE / "stem/StemBoard.v", 0), (root / "Upper.v", 0),
             (HERE / "stem/Checks.v", 0), (HERE / "stem/Projection.v", 0),
             (HERE / "stem/StemProof.v", 2),

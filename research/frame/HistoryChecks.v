@@ -48,7 +48,10 @@ Theorem partial : forall x y, x = b -> y = b -> w x = w y -> x = y.
 Proof. congruence. Qed.
 End Cell.
 
-Definition close (_ : bool) := true.
+Definition press (button state : bool) := button || state.
+Definition close := press true.
+Lemma press_stays_closed button : press button true = true.
+Proof. destruct button; reflexivity. Qed.
 Definition fee (x : bool) := if x then 0 else 1.
 Lemma parked_tail : forall n, ch21_receipts.iter bool close false (S n) = true.
 Proof. reflexivity. Qed.

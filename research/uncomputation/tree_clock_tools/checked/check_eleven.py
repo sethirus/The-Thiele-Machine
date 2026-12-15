@@ -5,6 +5,11 @@ from subprocess import run
 from tempfile import TemporaryDirectory
 
 if __package__:
+    from .certification import build_meter
+else:
+    from certification import build_meter
+
+if __package__:
     from .check_ten import FLOORS, compile_module
     from .large_sides import generate, PARTS
     from .peak_prices import combined
@@ -30,10 +35,11 @@ def tables(work):
 
 def main():
     with TemporaryDirectory(prefix="tree-eleven-") as directory:
+        build_meter(directory)
         work = Path(directory)
         tables(work)
         for name, reports in (
-            (FLOORS.stem, 7), ("TreeView", 2), ("Fold", 2), ("Fast", 17),
+            (FLOORS.stem, 8), ("TreeView", 2), ("Fold", 2), ("Fast", 17),
             ("Crossing", 1), ("Quick", 1), ("Join", 1), ("Fork", 1), ("Eleven", 1),
         ):
             compile_module(work, name, reports)

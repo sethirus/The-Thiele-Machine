@@ -291,3 +291,20 @@ Proof.
     apply H; auto using repeat_length. intro G. apply repeat_spec in G. discriminate.
 Qed.
 Print Assumptions exact_scan.
+
+Require Import UniversalCertificationCost.
+(* Pair a column with the input bit actually supplied to that column.
+   The reading is the final decision. Charge a tick per column. *)
+Definition scanner : CertificationSystem.
+Proof.
+  refine (mk_cert_system effect (column * bool)
+    (fun u i => advance u (fst i) (snd i)) (fun _ => 1)
+    (fun u => negb (Nat.eqb (finish u) 0)) _). auto.
+Defined.
+Theorem compiled_scan p u x :
+  cs_run scanner (combine p x) u = read p u x /\
+  cs_total_cost scanner (combine p x) = Nat.min (length p) (length x).
+Proof.
+  revert x u. induction p as [|c p IH]; intros [|b x] u; simpl; auto.
+  destruct (IH x (advance u c b)) as [E L]. now rewrite E,L.
+Qed.

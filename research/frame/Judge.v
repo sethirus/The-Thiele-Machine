@@ -5,8 +5,10 @@ Import ListNotations.
 
 (* An arbitrary number of successful rounds, even starting with a stale bit.
    Each pair records permission after the passing check and failing write. *)
-Definition check4 (_ : bool) := true.
-Definition write5 (_ : bool) := false.
+Definition check (value : nat) (stale : bool) := Nat.even value || stale.
+Definition write (value : nat) (valid : bool) := Nat.even value && valid.
+Definition check4 := check 4.
+Definition write5 := write 5.
 Fixpoint rounds (n : nat) (b : bool) : list (bool * bool) :=
  match n with
  | 0 => []
@@ -110,4 +112,22 @@ Proof.
  split.
  - intros read H. pose proof (H true); pose proof (H false); congruence.
  - exists (fun b => b); reflexivity.
+Qed.
+
+Require Import UniversalCertificationCost.
+(* Repeating the same request can establish permission afresh each round. *)
+Definition permission : CertificationSystem.
+Proof.
+  refine (mk_cert_system bool bool (fun b i => if i then check4 b else write5 b)
+    (fun i => if i then 1 else 0) (fun b => b) _).
+  intros b []; simpl; auto; discriminate.
+Defined.
+Theorem repeated_cost n b :
+  let w := concat (repeat [true;false] n) in
+  cs_total_cost permission w = n /\
+  cs_run permission w b = match n with 0 => b | S _ => false end.
+Proof.
+  revert b. induction n; intros b; simpl; [auto|].
+  destruct (IHn false) as [bill finish]. simpl in *. rewrite bill. split; [reflexivity|]. change (cs_run permission (concat (repeat [true;false] n)) false = false). rewrite finish.
+  destruct n; auto.
 Qed.

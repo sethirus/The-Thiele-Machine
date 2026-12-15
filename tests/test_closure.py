@@ -62,7 +62,7 @@ def test_late_compiler_error_after_last_assumption_fails(tmp_path):
     # Emulate a compiler which reports every expected result, then exits 1.
     compiler = tmp_path / "coqc"
     compiler.write_text("""#!/bin/sh
-if [ "$1" = ch22_toll.v ]; then exit 0; fi
+if [ "$1" = ch22_toll.v ] || [ "$1" = UniversalCertificationCost.v ]; then exit 0; fi
 sed -n 's/^Print Assumptions .*/Closed under the global context/p' "$1"
 exit 1
 """)
@@ -987,13 +987,13 @@ def test_reset_lever_and_grid_reviews_need_their_constructions():
     assert set(gate.GRID_SOURCES) <= gate.REVIEWS[gate.GRID].files.keys()
 
 
-@pytest.mark.parametrize("index", range(3))
+@pytest.mark.parametrize("index", range(len(gate.GRID_SOURCES)))
 def test_grid_requires_all_proof_reports(monkeypatch, index):
     seen = []
 
     def compile_proof(command, **kwargs):
         assert kwargs["check"] is True
-        reports = (1, 0, 8)[len(seen)]
+        reports = (1, 1, 0, 8)[len(seen)]
         seen.append(command[-1])
         if len(seen) == index+1:
             reports = max(0, reports-1) if reports else 1
@@ -1340,6 +1340,8 @@ def test_strip_replay_requires_word_and_board_proofs(tmp_path, monkeypatch):
     assert "GraphBudget.live_budget" in batch.SPEC["anygraph"]
     assert "GraphBudget.restrict_square" in batch.SPEC["fold"]
     assert "GraphBudget.clock_bridge" in batch.ROWS["T25"] & batch.ROWS["T25b"]
+    assert "ch22_toll.StripMeter.strip_price" in set.union(*batch.ROWS.values())
+    assert "ch22_tree_floors.root_touch_and_time" in batch.ROWS["T34"]
     assert "ch22_tree_floors.tree_clean_floor" in batch.ROWS["T34"]
     assert "WordChecks.concrete_wall" in batch.SPEC["mixing-play"]
     assert "BoardChecks.ceiling" in batch.ROWS["T32"]
@@ -1525,7 +1527,7 @@ def test_shortcut_bill_requires_unrounded_totals_and_both_proofs():
     from research.frame import check_requests as requests
 
     assert gate.REVIEWS["L-55b"].replay.script == "research/frame/check_requests.py"
-    reports = [["Closed under the global context"] * n for n in (12, 2)]
+    reports = [["Closed under the global context"] * n for n in (1, 12, 2)]
     log = """plain long way, average steps: 25992
 door 1 wrong answers: 37564 average steps: 17027
 door 2 wrong answers: 0 average steps: 22529
@@ -1542,7 +1544,7 @@ failures: 0 []
     assert (1000*a - 999*(quick[0]-1)) // 20000 == 17027
     with pytest.raises(ValueError):
         requests.verify((a, (quick[0]-1, *quick[1:]), bad, peak), reports, log)
-    for wrong in (reports[:1], reports[::-1], [reports[0], reports[1][:1]]):
+    for wrong in (reports[:1], reports[::-1], [reports[0], reports[1][:1], reports[2]], reports[:2]):
         with pytest.raises(ValueError):
             requests.verify(actual, wrong, log)
     for wrong in (log.replace("37564", "0"), log.replace("failures: 0", "failures: 1")):
@@ -1569,3 +1571,19 @@ def test_windows_require_all_49_reports_and_their_actual_assumptions():
                 gate.SPEC, gate.BOOK, gate.MAP} <= review.files.keys()
         with pytest.raises(ValueError, match="missing from"):
             review.replay(gate.ROOT, {review.replay.script: set(window.CLAIMS) - {key}})
+
+
+def test_machine_bridges_pin_the_kernel_and_the_isolated_builder():
+    helper = "research/uncomputation/tree_clock_tools/checked/certification.py"
+    for row in gate.REVIEWS.values():
+        files = row.files
+        if any(name in files for name in (
+                "monograph/checks/ch22_toll.v", "monograph/checks/ch22_tree_floors.v",
+                "research/frame/CountRuns.v", "research/frame/CheckHistory.v",
+                "research/frame/RoomBudget.v", "research/frame/Observations.v",
+                "research/uncomputation/decomposition/graphs/Sink.v")):
+            assert gate.CERTIFICATION_SOURCE in files
+        if any(name.startswith("research/uncomputation/tree_clock_tools/checked/check")
+               and name.endswith(".py") and "build_meter" in (gate.ROOT / name).read_text()
+               for name in files):
+            assert helper in files and gate.CERTIFICATION_SOURCE in files

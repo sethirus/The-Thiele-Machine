@@ -79,3 +79,15 @@ Qed.
 Print Assumptions walk_bound.
 Print Assumptions least_allowance.
 Print Assumptions after_noise_reserve.
+
+Require Import UniversalCertificationCost.
+(* A reserve for a concrete machine also bounds its entire remaining bill. *)
+Theorem reserve_run (C : CertificationSystem) (P : cs_state C -> R)
+    (H : forall s i, INR (cs_cost C i) + P (cs_step C s i) <= P s) s w :
+  INR (cs_total_cost C w) + P (cs_run C w s) <= P s.
+Proof.
+  revert s. induction w as [|i w IH]; intro s.
+  - simpl. lra.
+  - cbn [cs_run cs_total_cost]. rewrite plus_INR.
+    specialize (IH (cs_step C s i)). specialize (H s i). lra.
+Qed.

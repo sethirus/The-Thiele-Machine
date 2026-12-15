@@ -212,3 +212,19 @@ Proof.
     rewrite halvings_pow2 in B. lia. }
   specialize (limit _ (le_n t)). split;nia.
 Qed.
+
+From Kernel Require Import UniversalCertificationCost.
+(* If a free question cannot halve a pile, only paid ones enter the bound. *)
+Theorem paid_halvings (C : CertificationSystem) (w : list (cs_instr C))
+    (sizes : nat -> nat) k :
+  (forall j, j < length w -> sizes j <=
+    2^(k * cs_total_cost C (firstn 1 (skipn j w))) * sizes (S j)) ->
+  sizes 0 <= 2^(k * cs_total_cost C w) * sizes (length w).
+Proof.
+  revert sizes. induction w as [|i w IH]; intros sizes H.
+  - simpl. rewrite Nat.mul_0_r. simpl. lia.
+  - specialize (IH (fun j => sizes (S j)) (fun j J => H (S j) (proj1 (Nat.succ_lt_mono _ _) J))).
+    specialize (H 0 ltac:(simpl;lia)). simpl in *.
+    rewrite Nat.add_0_r in H. rewrite Nat.mul_add_distr_l, Nat.pow_add_r.
+    eapply Nat.le_trans; [exact H|]. rewrite <- Nat.mul_assoc. apply Nat.mul_le_mono_l. exact IH.
+Qed.

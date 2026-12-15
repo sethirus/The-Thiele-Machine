@@ -9,7 +9,7 @@ here=$(cd "$(dirname "$0")" && pwd)
 root=$(cd "$here/../../.." && pwd)
 work=$(mktemp -d)
 trap 'rm -rf -- "$work"' EXIT
-cp "$root/monograph/checks/ch22_toll.v" "$here/ch22_settle.v" "$work/"
+cp "$root/coq/kernel/nfi/UniversalCertificationCost.v" "$root/monograph/checks/ch22_toll.v" "$here/ch22_settle.v" "$work/"
 cd "$work"
 if grep -Eq "^[[:space:]]*(Admitted|Axiom|Parameter|Hypothesis|Variable|Conjecture)" ch22_settle.v; then
   echo "ch22_settle.v admits or assumes something"; exit 1
@@ -23,6 +23,7 @@ for t in move_commit_merges settle_split settle_glue return_needs_a_mark settle_
   grep -q "^Theorem $t " ch22_settle.v || { echo "theorem $t is missing"; exit 1; }
   grep -q "^Print Assumptions $t\.$" ch22_settle.v || { echo "theorem $t is not reported"; exit 1; }
 done
+coqc UniversalCertificationCost.v > /dev/null
 coqc ch22_toll.v > /dev/null
 # POSIX pipelines return the last command's status. Preserve a late Coq failure
 # even if it happens after the last Print Assumptions.

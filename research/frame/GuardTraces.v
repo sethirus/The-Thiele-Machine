@@ -85,3 +85,15 @@ Print Assumptions wrap_four_moves_wrong.
 Print Assumptions flip_alone_one_to_one.
 Print Assumptions toggle_check_merges.
 Print Assumptions toggle_wipe_merges.
+
+Require Import UniversalCertificationCost.
+(* A key can itself be a whole future experiment. *)
+Theorem continuation_room (C : CertificationSystem)
+    (keys : list (list (cs_instr C))) (store : list bool -> cs_state C)
+    (memory : list (cs_state C)) (full : forall m, In m memory)
+    (answers : forall bits, length bits = length keys ->
+      map (fun w => cs_cert C (cs_run C w (store bits))) keys = bits) :
+  2 ^ length keys <= length memory.
+Proof.
+  exact (exact_value_room keys (fun s w => cs_cert C (cs_run C w s)) store memory full answers).
+Qed.

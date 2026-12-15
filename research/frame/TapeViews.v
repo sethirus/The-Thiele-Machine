@@ -1,7 +1,7 @@
 (* Which photograph? The automatic tick and optional certificate have
    different histories. Keep their observation functions separate. *)
 From Coq Require Import List Bool Arith.
-From Kernel Require Import AxCore AxThiele ProperSubsumption ShadowLift ShadowTuring TuringComplete.
+From Kernel Require Import AxCore ProperSubsumption ShadowLift ShadowTuring TuringComplete.
 Require Import ch23_what_a_run_computes.
 Import ListNotations ProperSubsumption.
 

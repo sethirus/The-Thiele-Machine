@@ -4,6 +4,11 @@ from shutil import copyfile
 from subprocess import PIPE, run
 from tempfile import TemporaryDirectory
 
+if __package__:
+    from .certification import build_meter
+else:
+    from certification import build_meter
+
 from nine_slots import generate
 
 HERE = Path(__file__).resolve().parent
@@ -12,11 +17,12 @@ FLOORS = HERE.parents[3] / "monograph/checks/ch22_tree_floors.v"
 
 def main():
     with TemporaryDirectory(prefix="tree-six-") as directory:
+        build_meter(directory)
         work = Path(directory)
         generate(work)
         modules = []
         for name, reports in (
-            (FLOORS.stem, 7), ("TreeView", 2), ("Fold", 2), ("Fast", 17),
+            (FLOORS.stem, 8), ("TreeView", 2), ("Fold", 2), ("Fast", 17),
             ("Crossing", 1), ("Quick", 1), ("Join", 1), ("Five", 1), ("Prices", 1),
             ("NoReturn", 1), ("Visit", 1), ("Sides", 1), ("Slips9", 0), ("Six", 1),
         ):

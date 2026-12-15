@@ -5,6 +5,11 @@ from shutil import copyfile
 from subprocess import PIPE, run
 from tempfile import TemporaryDirectory
 
+if __package__:
+    from .certification import build_meter
+else:
+    from certification import build_meter
+
 from make_bounds import CASES, generate
 
 HERE = Path(__file__).resolve().parent
@@ -17,6 +22,7 @@ def main():
                         help="also check height five with nine slots (larger certificate)")
     args = parser.parse_args()
     with TemporaryDirectory(prefix="tree-layers-") as directory:
+        build_meter(directory)
         root = Path(directory)
         modules = []
 
@@ -30,7 +36,7 @@ def main():
                 raise RuntimeError(f"Unexpected assumptions in {source.name}\n{result.stdout}")
             modules.append(source.stem)
 
-        compile_proof(BASE, 7)
+        compile_proof(BASE, 8)
         compile_proof(HERE / "Pocket.v", 2)
         compile_proof(HERE / "TreeView.v", 2)
         compile_proof(HERE / "Fold.v", 2)

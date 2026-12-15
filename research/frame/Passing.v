@@ -55,3 +55,13 @@ Proof.
   split; [exists (fun b => b); auto|].
   split; [reflexivity|]. unfold tied. intros [s [H [A B]]]. congruence.
 Qed.
+
+From Kernel Require Import UniversalCertificationCost.
+(* Two successful pointer tests cannot disagree on an executable trace. *)
+Theorem agreement_on_runs (C : CertificationSystem) start test e f :
+  let reachable := fun s => exists w, cs_run C w start = s in
+  pointer reachable test e -> pointer reachable test f ->
+  forall w, e (cs_run C w start) <-> f (cs_run C w start).
+Proof.
+  intros R E F w. apply (agreement R test e f E F). exists w. reflexivity.
+Qed.

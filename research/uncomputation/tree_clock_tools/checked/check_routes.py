@@ -4,16 +4,22 @@ from shutil import copyfile
 from subprocess import PIPE, run
 from tempfile import TemporaryDirectory
 
+if __package__:
+    from .certification import build_meter
+else:
+    from certification import build_meter
+
 HERE = Path(__file__).resolve().parent
 FLOORS = HERE.parents[3] / "monograph/checks/ch22_tree_floors.v"
 
 
 def main():
     with TemporaryDirectory(prefix="tree-routes-") as directory:
+        build_meter(directory)
         work = Path(directory)
         modules = []
         for name, reports in (
-            (FLOORS.stem, 7), ("Fast", 17),
+            (FLOORS.stem, 8), ("Fast", 17),
             ("Both", 2), ("Eleven", 1), ("Twelve", 1), ("Visits", 2),
         ):
             src = work / (name + ".v")

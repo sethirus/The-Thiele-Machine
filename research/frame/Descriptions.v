@@ -59,3 +59,14 @@ Theorem patterns :
   cost 5 2 5 = 38 /\ cost 5 6 0 = 17 /\ cost 5 32 0 = 43 /\
   cost 7 2 3 = 34 /\ cost 5 2 3 = 28 /\ 28 < 1+32 < 34.
 Proof. vm_compute; repeat split; lia. Qed.
+
+From Kernel Require Import UniversalCertificationCost.
+(* A short program is a description of its finish at a fixed start. *)
+Theorem short_finishes (C : CertificationSystem) x
+    (parse : list bool -> list (cs_instr C)) n k rows :
+  NoDup rows ->
+  (forall y, In y rows -> exists w, length w < n-k /\ cs_run C (parse w) x = y) ->
+  length rows * 2^k < 2^n.
+Proof.
+  intros D H. exact (proj2 (few _ (fun w => cs_run C (parse w) x) n k rows D H)).
+Qed.

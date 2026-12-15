@@ -6,7 +6,8 @@ import sys
 import tempfile
 
 ROOT = Path(__file__).resolve().parents[2]
-SOURCES = ("monograph/checks/ch16_twenty_thousand_programs.v", "research/frame/Requests.v")
+SOURCES = ("coq/kernel/nfi/UniversalCertificationCost.v",
+           "monograph/checks/ch16_twenty_thousand_programs.v", "research/frame/Requests.v")
 EXAMPLE = "monograph/checks/ch16_reading_the_box.py"
 EXPECTED = (519851, (179490, 69339, 118314, 160061), (37564, 0, 0, 0), 3)
 
@@ -42,7 +43,7 @@ def count():
 def verify(totals, reports, example):
     if totals != EXPECTED:
         raise ValueError("Different request totals before rounding")
-    if reports != [["Closed under the global context"] * n for n in (12, 2)]:
+    if reports != [["Closed under the global context"] * n for n in (1, 12, 2)]:
         raise ValueError("Incomplete or open program proofs")
     asks, quick, errors, most = totals
     expected = [f"plain long way, average steps: {asks * 1000 // 20000}"]

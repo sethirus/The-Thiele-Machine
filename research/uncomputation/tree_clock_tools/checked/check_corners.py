@@ -4,15 +4,21 @@ from shutil import copyfile
 from subprocess import PIPE, run
 from tempfile import TemporaryDirectory
 
+if __package__:
+    from .certification import build_meter
+else:
+    from certification import build_meter
+
 HERE = Path(__file__).resolve().parent
 
 
 def main():
     counts = {
-        "Weave": 2, "Hills": 1, "Match": 4, "Finish": 5, "Prune": 4,
+        "Weave": 3, "Hills": 1, "Match": 4, "Finish": 5, "Prune": 4,
         "Corners": 4, "Packed": 2, "Plan": 4, "Totals": 7,
     }
     with TemporaryDirectory(prefix="tree-corners-") as tmp:
+        build_meter(tmp)
         for name, expected in counts.items():
             src = HERE / (name + ".v")
             copyfile(src, Path(tmp) / src.name)

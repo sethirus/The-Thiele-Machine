@@ -89,3 +89,25 @@ Proof.
 Qed.
 End Limit.
 Print Assumptions width_decided.
+
+Require Import UniversalCertificationCost.
+(* An accepting width decision covers each future of the machine. *)
+Section Concrete.
+Variable C : CertificationSystem.
+Variable board : list (cs_state C).
+Hypothesis all : forall s, In s board.
+Variable into : cs_state C -> list (cs_state C).
+Variable k w : nat.
+Variable initial : cs_state C -> nat.
+Theorem all_futures (positive : 0 < k) :
+  check_width board into k w initial = Some true <->
+  forall t s u, run into k initial t (cs_run C u s) <= w.
+Proof.
+  destruct (width_decided board all into k w positive initial) as [_ [E _]].
+  rewrite E. split.
+  - intros H t s u. apply H.
+  - intros H t s. specialize (H t s []). simpl in H.
+    (* The number of steps in the room recurrence is independent of the trial. *)
+    exact H.
+Qed.
+End Concrete.

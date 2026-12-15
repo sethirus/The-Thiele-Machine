@@ -1,4 +1,3 @@
-(* SCOPE NOTE: standalone proof scope. The penny game on a tree is defined here on the standard library alone, for any finite graph given by child lists; the complete binary tree is its heap-numbered case. *)
 (* Chapter twenty-two: two floors for the tree clock.
 
    A board is the set of nodes that hold a penny.  A move toggles one node.
@@ -609,3 +608,36 @@ Print Assumptions tree_clean_floor.
 Print Assumptions tree_reach_two_four_is_ten.
 Print Assumptions tree_clean_one_three_is_five.
 Print Assumptions tree_clean_two_five_is_seventeen.
+
+(* Root occupancy may fall again. The certification floor needs only
+   the rising edge. Here the meter counts root touches, not erasures. *)
+Require Import UniversalCertificationCost.
+
+Definition root_meter : CertificationSystem.
+Proof.
+  refine (mk_cert_system board nat (fun b v => toggle v b)
+    (fun v => one (v =? 0)) (fun b => b 0) _).
+  intros b v off on. unfold toggle in on. rewrite Nat.eqb_sym in on.
+  destruct (v =? 0); [simpl; lia | congruence].
+Defined.
+
+Lemma meter_run (ms : list nat) (b : board) :
+  cs_run root_meter ms b = run b ms.
+Proof.
+  unfold run. revert b. induction ms; intros; simpl; auto.
+Qed.
+
+Lemma meter_cost (ms : list nat) :
+  cs_total_cost root_meter ms = occ ms 0.
+Proof. induction ms; simpl; congruence. Qed.
+
+Theorem root_touch_and_time h room ms :
+  legal (tree_size h) (heap_kids (tree_size h)) room empty ms ->
+  cs_cert root_meter (cs_run root_meter ms empty) = true ->
+  1 <= occ ms 0 /\ 2 * tree_size h - room <= length ms.
+Proof.
+  intros L F. split.
+  - rewrite <- meter_cost. exact (universal_nfi_any_substrate root_meter ms empty eq_refl F).
+  - rewrite meter_run in F. exact (tree_reach_floor h room ms L F).
+Qed.
+Print Assumptions root_touch_and_time.

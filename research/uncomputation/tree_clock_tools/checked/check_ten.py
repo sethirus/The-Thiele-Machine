@@ -6,6 +6,11 @@ from subprocess import PIPE, run
 from tempfile import TemporaryDirectory
 
 if __package__:
+    from .certification import build_meter
+else:
+    from certification import build_meter
+
+if __package__:
     from .large_sides import generate, PARTS
 else:
     from large_sides import generate, PARTS
@@ -30,7 +35,7 @@ def ten(work):
     generate(work, 10)
     modules = []
     for name, reports in (
-        (FLOORS.stem, 7), ("TreeView", 2), ("Fold", 2), ("Fast", 17),
+        (FLOORS.stem, 8), ("TreeView", 2), ("Fold", 2), ("Fast", 17),
         ("Crossing", 1), ("Quick", 1), ("Join", 1), ("Five", 1),
         ("Fork", 1), ("Both", 2),
     ):
@@ -50,6 +55,7 @@ def ten(work):
 
 def main():
     with TemporaryDirectory(prefix="tree-ten-") as directory:
+        build_meter(directory)
         work = Path(directory)
         modules = ten(work)
         print("Checking all modules and dependencies", flush=True)

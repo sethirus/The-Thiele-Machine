@@ -20,3 +20,24 @@ Theorem before_division :
 Proof. vm_compute; reflexivity. Qed.
 Print Assumptions recover.
 Print Assumptions before_division.
+
+Require Import UniversalCertificationCost.
+(* False denotes the long check. A quick answer costs one step. *)
+From Coq Require Import List.
+Definition desk : CertificationSystem.
+Proof.
+  refine (mk_cert_system bool bool (fun _ _ => true)
+    (fun quick => if quick then 1%nat else 1000%nat) (fun b => b) _).
+  intros s []; simpl; lia.
+Defined.
+Theorem recover_trace (w : list bool) :
+  quick_total (N.of_nat (length w)) (N.of_nat (cs_total_cost desk w)) =
+    N.of_nat (length (filter (fun x => x) w)).
+Proof.
+  assert (H : (length (filter (fun x => x) w) <= length w)%nat /\
+    (cs_total_cost desk w + 999 * length (filter (fun x => x) w) = 1000 * length w)%nat).
+  { induction w as [|[] w IH]; cbn [filter length cs_total_cost cs_cost desk]; lia. }
+  replace (N.of_nat (cs_total_cost desk w)) with
+    (1000*N.of_nat (length w) - 999*N.of_nat (length (filter (fun x => x) w))) by lia.
+  apply recover. lia.
+Qed.

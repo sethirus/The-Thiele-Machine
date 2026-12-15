@@ -1,4 +1,3 @@
-(* SCOPE NOTE: standalone proof scope. A short check written beside the book: it states its own game and conditions as hypotheses and uses only the Coq standard library, so it does not import the foundation chain. *)
 (* Chapter twenty-two: pennies on a strip; the space-merge law and the linear-time law. *)
 
 From Coq Require Import List Arith Lia Bool PeanoNat.
@@ -1893,6 +1892,54 @@ Proof.
   { apply wall_covers; [rewrite rev_length; assumption|apply -> in_rev; assumption]. }
   change (wall sp (rev [])) with (2 ^ sp - 1) in H. lia.
 Qed.
+
+
+(* Read "a merge has occurred" on the very same legal plays used to
+   establish the strip wall. The meter counts each paid lift, including
+   later ones after the first rise. *)
+Require UniversalCertificationCost.
+Module StripMeter.
+Import UniversalCertificationCost.
+Definition update (s : list nat * bool) (i : move) :=
+  let '(c,seen) := s in
+  match i with
+  | Place k => (ins k c,seen)
+  | Unplace k => (del k c,seen)
+  | Merge k => (del k c,true)
+  end.
+Definition price i := match i with Merge _ => 1 | _ => 0 end.
+Definition machine : CertificationSystem.
+Proof.
+  refine (mk_cert_system (list nat * bool) move update price snd _).
+  intros [c b] [k|k|k]; simpl; intros; try congruence; lia.
+Defined.
+
+Lemma faithful sp c ms m d (H : play sp c ms m d) b :
+  cs_run machine ms (c,b) = (d,b || negb (m =? 0)) /\
+  cs_total_cost machine ms = m.
+Proof.
+  revert b. induction H as [c|c i d w tail m e step rest IH]; intros b.
+  - simpl. rewrite orb_false_r. auto.
+  - destruct step; simpl; try apply IH.
+    destruct (IH true) as [run cost]. rewrite run, cost, orb_true_r. auto.
+Qed.
+
+Theorem strip_price sp ms m d n :
+  2 <= sp -> play sp [] ms m d -> In n d ->
+  n <= 2 ^ sp - 1 + cs_total_cost machine ms * 2 ^ (sp - 2) /\
+  (cs_cert machine (cs_run machine ms ([],false)) = true <-> 1 <= m).
+Proof.
+  intros room legal target. destruct (faithful _ _ _ _ _ legal false) as [run bill].
+  split.
+  - rewrite bill. apply space_merge_upper_bound; auto.
+    exists d. split; [exact (play_reach _ _ _ _ _ legal)|exact target].
+  - split.
+    + intro raised. rewrite <- bill.
+      exact (universal_nfi_any_substrate machine ms ([],false) eq_refl raised).
+    + rewrite run. destruct m; [lia|reflexivity].
+Qed.
+End StripMeter.
+Print Assumptions StripMeter.strip_price.
 
 (* The space-merge law, for every number of pebbles from two up and
    every number of merges. *)
