@@ -3120,6 +3120,8 @@ $(\mathsf{once},\mathsf{smooth})$ raises nothing and costs $n$.
 \argued{sec:worth-keeping}
 
 %=============================================================================
+\input{phase_readout.tex}
+
 \section[Heat (book chapter 20)]{Heat}\label{spec:ch20}
 
 Put two preparations into one memory state. With two equally likely preparations the memory carried one bit of uncertainty before the move and none afterward. With a certain input it carried none either time. The distribution matters before any heat can be counted.
@@ -6134,7 +6136,9 @@ lost, which asks every step to be one-to-one; on countably infinitely many, a on
 exactly when it is also onto. On a continuum the two are independent (Remark~\ref{spec:continuum}).
 \end{thesis}
 
-\begin{remark}[On a continuum]\label{spec:continuum} \kind{shown, and checked end to end in Lean}
+\input{length_test.tex}
+
+\begin{remark}[On a continuum]\label{spec:continuum} \kind{shown; length comparisons checked in Coq, dome motion and area in Lean}
 On $\mathbb R$ with Lebesgue measure, $x\mapsto x/2$ is one-to-one and onto and sends a set of measure $m$ to one of measure
 $m/2$; on $[0,1)$, $x\mapsto 2x \bmod 1$ keeps Lebesgue measure and is two-to-one; and a map equal to the identity off
 one point can merge two points and keep the measure. For Norton's dome on a line through the top, $\ddot q=\operatorname{sgn}(q)|q|^{1/2}$,

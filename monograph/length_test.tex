@@ -1,0 +1,55 @@
+\paragraph{Does each place get its fair share?}
+Put one penny on every square of a finite board and move them all
+according to one instruction. If no two land together, there must be
+one on every square. If every square gets a penny, there can't be a
+spare to land beside another. Both tests say exactly the same thing
+as keeping the original spread. With a row numbered $0,1,2,\ldots$,
+send every penny one place to the right. No two meet. Who paid square
+zero? On a countable board the test is still one arrival per place.
+That suffices for any collection of places, since we can pair each
+place in the collection with its unique start.
+
+Now draw a line. Give me your pencil and I'll send each position
+$x$ to $x/2$. Each position has exactly one start. Yet all the ink
+on a length of ten inches fits into five. Can we make the opposite
+mistake and say that keeping lengths proves nobody landed together?
+
+Wrap the strip from 0 to 1 round a tin, with 1 standing for 0.
+Go round twice as fast. At the quarter mark the starting points
+were an eighth and five eighths. In general the starts for $y$ are
+$y/2$ and $(1+y)/2$, one on each half of the strip. Give me a piece
+of the strip. Its two sets of starts are half-size copies.
+Between them they have exactly the length you gave me.
+
+What if your piece has holes in it? What if it has no first little
+stretch of ink I can pick up? Cover the ink with a countable list
+of intervals, including each left end and leaving out each right end.
+The least upper budget we can approach for their total length is
+called \emph{outer length}. For measurable sets it's the ordinary
+Lebesgue length. It helps to compare all the lower bounds on the
+budgets. That works even for infinite length. We can hand over a
+finite handful of intervals at a time. A budget covers a list if
+every running total fits.
+
+Halving a cover halves its cost, and doubling the new cover recovers
+the old scale. Sliding a cover costs nothing. That proves the line
+calculation both ways. On the tin, copying a cover onto each half
+costs the original budget altogether. For the other direction take
+\emph{any} cover of the starts. Split each interval at the halfway
+mark if it straddles it. Stretch the two lists separately back to
+full size. Each now covers the original piece. If every cover of
+the original needs at least $B$, each half before stretching needs
+at least $B/2$.
+
+Here's the one subtlety about adding those halves. Say the two lists
+together fit a budget $C$. Stop counting the first after any finite
+subtotal $a$. Every subtotal of the second fits $C-a$, since we can
+wait until both have been reached. So $C-a\ge B/2$. Now every
+subtotal of the first fits $C-B/2$. This too must be at least
+$B/2$. Hence $C\ge B$. The two lengths really do agree.
+
+Finally, leave every point where it is except for sending 0 to
+$1/2$. The starts for any piece change by at most the point 0.
+Any cover can include that point for as little extra length as you
+please. The two lower bounds agree in both directions. Two starts
+can meet even when no length is lost.

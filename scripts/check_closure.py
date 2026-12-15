@@ -129,7 +129,7 @@ def inventory_digest(items: dict[str, Obligation]) -> str:
 
 
 # Review inventory additions explicitly. Never rebaseline to remove an obligation.
-INVENTORY_DIGEST = "5a04282b3255445eacde0492e18f74bd03acb6e875a7e86255eda8b96e6af904"
+INVENTORY_DIGEST = "be1b4feae117ba4bd877391d635009398ff3b002de7352af4b0dee57d8c46bc2"
 
 
 @dataclass(frozen=True)
@@ -1088,8 +1088,8 @@ def replay_voting(root: Path) -> str:
 
 
 WRITTEN = {
-    BOOK: "4b32adbdea5b86d5bc934ff1d9d50c3fb762e0a169362d9ae78a9ba6cb2aa749",
-    SPEC: "e1e416f361a04af140be6c5ec7d94ac5f34f01d10e5a28cf4ffc0200b666ddb5",
+    BOOK: "29e44d2a19455540fd306c40db461f7e75e700357de36d72f7cdc6911e4bd4c8",
+    SPEC: "389897944814006ff699e993bd2ecb263ca036d0fec990cbc5ad2eca33ebf2b0",
     MAP: "79b78e24d9dc26288841eca3b586c7442b5f6d0bf961a522d1cf543c62436efa",
 }
 
@@ -1951,8 +1951,9 @@ COUNT_SCOPES = {
 }
 
 COMPOSITION_EVIDENCE = {
+    "research/frame/Direction.v": "d8f37a604abdcd437f4691edcd52ec9dc801bb742d88409ab788a1bf5f8702bc",
     **WRITTEN,
-    "research/frame/check_composition.py": "43363228e4382a01bbede0b1d2741ae3f07690a4acd1248ac307b32f38f94b25",
+    "research/frame/check_composition.py": "6f7f6a66a1e07010a5aaa11b50f63ec430a1f9af9072e4a126c1da63d0074374",
     "monograph/joined_readings.tex": "18ee327c60536b2da831b9755b2422b399d74da431e57d6a29e348f261e82348",
     "coq/kernel/nfi/UniversalCertificationCost.v": "77e044962562770fe1c5dbc417aacd21d810962c05c468d859d7148a014889cf",
     "coq/kernel/nfi/CommitmentVsErasure.v": "f6b77b168c45d04755eb586067cbea84d48ff7babc605e695e3b55a1d493c390",
@@ -2253,7 +2254,7 @@ CUP_SCOPES = {
 GATE_EVIDENCE = {
     **WRITTEN,
     CERTIFICATION_SOURCE: "77e044962562770fe1c5dbc417aacd21d810962c05c468d859d7148a014889cf",
-    "research/frame/check_gates.py": "b6fe954133da406a7658842d44ebd2b4adf9bdc133c3caab146b47709bff55b1",
+    "research/frame/check_gates.py": "6b7856489f991f4ef6bc417e4e807005a0bebf5b13284f6745692c0c4a69b04d",
     "research/frame/gates.md": "8bc35a8c57d4f7bac36e33db25fa2d765cbb79762684e8a37d4daee878d813a0",
     "monograph/checks/ch11_free_moves_leave_it.v": "89d973109072d28360ab88f4bd1d467ce37b42f73d2cbba07b5ed9fbd86d8caa",
     "monograph/checks/ch14_reset_wire.v": "f04e4a81fca27707a97eb5b5f1ccafcd7259ebdb781980a080ee7a8f1ba2bcf5",
@@ -2778,6 +2779,30 @@ WINDOW_SCOPES = {
     "X:thiele_machine_math_spec:spec:orbits": "f1673fbf8f523ffbcefaa1c328d735bc476320ca1441d2f41ca2ad50a2ba5fa8",
     "X:thiele_machine_math_spec:spec:realization": "636aac45c83bf3382a9ffe5f608948cb2301387121fa922b2bf17eda1b2da9d5",
 }
+
+DIAL_EVIDENCE = {
+    **WRITTEN,
+    "monograph/phase_readout.tex": "d71d420cca33e04a52e8a7b010282ced07d783de9ffb528bf9799e509917c248",
+    "monograph/length_test.tex": "ebb79894d9e378b87473e1d0fdc4cc25de0b1bd8d28cdfc56ebb64951f9dea11",
+    "monograph/dome_flow.tex": "87b6f2a986c726f778454c49a5e1cd6e6fbdd28acd3b6e4a4eee7daeb0e11540",
+    "research/frame/check_dials.py": "3d88db58a53104a10a1f00c8b10951b22c041a89fef19d2d8e944a03bda38759",
+    "monograph/checks/ch19_worth_keeping.py": "4b2dce6546142b8bb8230791815f588d080f5cac96514a62f7eabee0d9a64dbf",
+    "monograph/checks/ch19_the_dial.v": "019cad083b17bd859160dae5d3a579c3bdc910d682e65703fcb77125464bb8e7",
+    "monograph/checks/ch23_even_spread.v": "1aac3d17e06b143f12a19063ffe7d9825355c88b96881b206cf4850acd20b161",
+    "research/frame/DialReadout.v": "92fa386dde92db44f64f403cab05c9a2a9d412e532d590fb1289b5db4f915b5e",
+    "research/frame/LengthTest.v": "be37a4a1ed8e95a489c871b2da9c7b54ab4eb786624f7757c5e8225fad2935a8",
+    "monograph/checks/lean/lean-toolchain": "26df5f74b79af0cd9e298b6583993699a54938d047ba1919428da80d3ae80c6e",
+    "monograph/checks/lean/lakefile.toml": "a4bf8da17d2a68aded91c526f864899f95afe8174a6fb213aa6548ec60142d41",
+    "monograph/checks/lean/lake-manifest.json": "aaa8b340faf0af37e64120294bf217d7b83751b213ecf5fd92af4821ede788c6",
+    "monograph/checks/lean/ThieleBook/DomeMotion.lean": "1e7194bf60fd98b0cb4b3b45c979feaa469d7bf87531dc25dd6be99ba7d2e0e8",
+    "monograph/checks/lean/ThieleBook/DomeFlow.lean": "336cd7a2db63c6f676aae56f3758ee767304ea487a61f290b79c94d276f5919d",
+    "monograph/checks/lean/ThieleBook/AreaChange.lean": "30e0ef5d5d2a90a86290e7869d977b44a568e1815acaecbd4e0b1d7943211dc7",
+    "monograph/checks/lean/ThieleBook/TranslatedPatch.lean": "23203740bf5100961ebda2e7b05a0d2b12ba309a2f1d9cf8d7d9679769374517",
+    "monograph/checks/lean/ThieleBook/MeasureParts.lean": "c40b9675f6537b71a0e6a5005834d646ec62a827e196061feda7628926df4045",
+    "monograph/checks/lean/ThieleBook/DomeGeometry.lean": "aa6d2ce1674c59dcf48b6969a9bd7ab3f966f44087b05f629fbd988e4e9f9b69",
+    "monograph/checks/lean/ThieleBook/EnergySlices.lean": "4ad245018140d4744e9dd418eb3de813cbe5c1114953135a6f5e20de5d8023cc",
+}
+
 
 REVIEWS = {
     **{key: Review(scope, WINDOW_EVIDENCE, BatchReplay("research/frame/check_windows.py", key))
@@ -4069,6 +4094,58 @@ REVIEWS = {
         },
         replay_tree_seven,
         requires=("TREE-CARDS", "TREE-PHOTO", "TREE-TEN", "TREE-SPARE"),
+    ),
+    "L-63d": Review(
+        "795e7b3409565afbdd2b8b1fb01ea95457464d11dd0e0a9fe3d8815c88d92154",
+        GATE_EVIDENCE, BatchReplay("research/frame/check_gates.py", "L-63d"),
+        requires=("L-58a", "L-58c", "L-58d", "L-58f", "L-58h", "L-94c", "L-94f", "L-63e"),
+    ),
+    "X:thiele_machine_math_spec:spec:lambda": Review(
+        "5f314f1192c1f971e76f17ec8d78d9c519e69be58c48ce9d420eee1e2d19cc4e",
+        COMPOSITION_EVIDENCE, BatchReplay("research/frame/check_composition.py", "X:thiele_machine_math_spec:spec:lambda"),
+        requires=("X:thiele_machine_math_spec:spec:branch-run",),
+    ),
+    "X:thiele_machine_math_spec:spec:blindfold": Review(
+        "e38ae913b3e105b67085feaaed3f4e831495485a8ebedcc0b189841bf3990937",
+        COMPOSITION_EVIDENCE, BatchReplay("research/frame/check_composition.py", "X:thiele_machine_math_spec:spec:blindfold"),
+        requires=("L-110",),
+    ),
+    "X:thiele_machine_math_spec:spec:listing": Review(
+        "fbc76086e9b8d032f5ef2da1b47581f9982775a47f687b6d83fd179e8d8ac4e5",
+        COMPOSITION_EVIDENCE, BatchReplay("research/frame/check_composition.py", "X:thiele_machine_math_spec:spec:listing"),
+        requires=("L-50a", "L-115", "L-115b", "X:thiele_machine_math_spec:spec:diagonal"),
+    ),
+    "X:thiele_machine_math_spec:spec:computes-reading": Review(
+        "8d431e12fa068f2bd14fde1108bb54c7907ad04b55334805ff2fd933e5d04781",
+        COMPOSITION_EVIDENCE, BatchReplay("research/frame/check_composition.py", "X:thiele_machine_math_spec:spec:computes-reading"),
+        requires=("X:thiele_machine_math_spec:spec:three-definitions", "X:thiele_machine_math_spec:spec:late-look"),
+    ),
+    "X:thiele_machine_math_spec:spec:computes-pressed-reading": Review(
+        "4a0039f23cb787f6d0e7eb5d5ff9be1c4e61e56bfbc0d56be7130bf2ffa30d94",
+        COMPOSITION_EVIDENCE, BatchReplay("research/frame/check_composition.py", "X:thiele_machine_math_spec:spec:computes-pressed-reading"),
+        requires=("X:thiele_machine_math_spec:spec:computes-pressed", "X:thiele_machine_math_spec:spec:late-look"),
+    ),
+    "X:thiele_machine_math_spec:spec:direction": Review(
+        "475bb5a17eaba8a73979708f0132edd86f312b7bd07a35e5f72733dec9d21c15",
+        COMPOSITION_EVIDENCE, BatchReplay("research/frame/check_composition.py", "X:thiele_machine_math_spec:spec:direction"),
+        requires=("X:thiele_machine_math_spec:spec:settles", "X:thiele_machine_math_spec:spec:late-look", "X:thiele_machine_math_spec:spec:blindfold"),
+    ),
+    "L-71b": Review(
+        "e05cde880ea201c8b44a853327025ecbcb7952c0bc02638164263dbfcb5dd192",
+        DIAL_EVIDENCE, BatchReplay("research/frame/check_dials.py", "L-71b"),
+    ),
+    "L-114b": Review(
+        "e9bd9cff0518afd66491c5767bdbc4aae3dbc9024d62562a04c0d465d168ad9c",
+        DIAL_EVIDENCE, BatchReplay("research/frame/check_dials.py", "L-114b"),
+    ),
+    "L-84b": Review(
+        "3c0b9b4521ca0ac51850b934111659ecee2d479143474a92649005fb687dc17b",
+        DIAL_EVIDENCE, BatchReplay("research/frame/check_dials.py", "L-84b"),
+    ),
+    "X:thiele_machine_math_spec:spec:continuum": Review(
+        "afa0197471e020555f6b93bcd472027e1cd3f9d9eb5434c439e3f7a0421a207c",
+        DIAL_EVIDENCE, BatchReplay("research/frame/check_dials.py", "X:thiele_machine_math_spec:spec:continuum"),
+        requires=("L-114b", "L-84b"),
     ),
 }
 

@@ -16,7 +16,7 @@ SOURCES.update({m + ".v": f"monograph/checks/{m}.v" for m in (
     "ch23_shown", "ch23_wired_together", "ch23_final_answers", "ch23_pair_exact_test",
     "ch23_what_a_run_computes", "ch16_the_next_level")})
 SOURCES.update({"NondetChairs.v": "minimal/NondetChairs.v", "VerifierSmall.v": "minimal/VerifierSmall.v",
-                "Closing.v": "research/frame/Closing.v"})
+                "Closing.v": "research/frame/Closing.v", "Direction.v": "research/frame/Direction.v"})
 EXAMPLES = [f"monograph/checks/ch23_{m}.py" for m in ("shown", "what_a_run_computes", "record_beside")]
 FLAGS = ["-R", "Kernel", "Kernel"]
 
@@ -121,6 +121,29 @@ SPEC = {
               "a_machine_that_stops_and_stays_lands_two_on_one "
               "a_run_settles_something_exactly_when_there_is_no_way_back"),
 }
+# The first-move flag is insufficient for this statement. The box must
+# rise exactly on arrival at the selected state, which may take many moves.
+SPEC["blindfold"] = names("Kernel.AxThiele",
+    "history_lift_is_thiele history_lift_shadow history_lift_bit_up history_lift_bit_stays "
+    "shadow_hides_history shadow_hides_history_reachable") | {"Direction.blindfold"}
+SPEC["lambda"] = SPEC["branch-run"] | {"Direction.Beta.unused", "Direction.Beta.collision"}
+SPEC["listing"] = ROWS["115"] | ROWS["115b"] | names("Direction",
+    "Listing.persistent Listing.from_list Listing.no_complement eventual")
+SPEC["computes-reading"] = SPEC["three-definitions"] | names(RUN,
+    "a_late_look_can_rely_on_it_exactly_when_it_is_kept kept_is_what_every_later_look_agrees_on "
+    "with_no_two_arrows_meeting_the_machine_comes_back_to_its_start_again_and_again "
+    "DeclaredInterface.timed_gate") | {"Direction.later_disagreement"}
+SPEC["computes-pressed-reading"] = SPEC["computes-pressed"] | names(RUN,
+    "with_no_two_arrows_meeting_nothing_is_settled DeclaredInterface.timed_gate") | names(
+    "Direction", "infinite_counter joint_return")
+SPEC["direction"] = SPEC["blindfold"] | names(RUN,
+    "a_run_settles_something_exactly_when_there_is_no_way_back "
+    "what_is_kept_grows_exactly_where_there_is_no_way_back "
+    "with_one_rule_a_run_computes_something_exactly_when_its_start_never_comes_back "
+    "any_record_that_stays_rises_only_where_there_is_no_way_back "
+    "a_record_that_stays_is_made_of_kept_questions "
+    "it_is_a_thiele_machine_exactly_when at_no_price_it_keeps_every_line_but_the_toll "
+    "with_no_two_arrows_meeting_nothing_is_settled a_move_with_no_way_back_lands_two_on_one")
 CLAIMS = {f"L-{k}": v for k, v in ROWS.items()}
 CLAIMS.update({f"X:thiele_machine_math_spec:spec:{k}": v for k, v in SPEC.items()})
 

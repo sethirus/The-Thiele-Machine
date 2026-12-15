@@ -1737,3 +1737,55 @@ def test_borrowed_counter_requires_every_closed_proof(monkeypatch):
     monkeypatch.setattr(gate.subprocess, "run", short_report)
     with pytest.raises(ValueError, match="incomplete borrowed counter proof"):
         gate.replay_borrow_counter(gate.ROOT)
+
+
+def test_direction_replays_the_selected_arrival_and_the_actual_reading():
+    from research.frame import check_composition as batch
+    spec = "X:thiele_machine_math_spec:spec:"
+    exact = batch.SPEC["blindfold"]
+    assert {"Direction.blindfold", "Kernel.AxThiele.history_lift_is_thiele",
+            "Kernel.AxThiele.shadow_hides_history_reachable"} <= exact
+    assert exact <= batch.SPEC["direction"]
+    assert {gate.SETTLES, gate.LATE, spec + "blindfold"} <= set(
+        gate.REVIEWS[spec + "direction"].requires)
+    assert {"Direction.Listing.from_list", "Direction.Listing.no_complement",
+            "Direction.eventual"} <= batch.SPEC["listing"]
+    assert "Direction.Beta.collision" in batch.SPEC["lambda"]
+    assert {"L-94f", "L-63e"} <= set(gate.REVIEWS["L-63d"].requires)
+
+
+def test_dial_dependencies_are_checked_per_theorem():
+    from research.frame import check_dials as batch
+
+    closed = "Closed under the global context\n"
+    real = "Axioms:\n" + "".join(n + "\n  : example\n" for n in sorted(batch.REAL))
+    batch.check_reports("LengthTest", real * 4)
+    batch.check_reports("ch19_the_dial", closed * 13)
+    for text in (real * 3, real * 5, real * 3 + closed, real * 4 + "extra : False\n",
+                 (real + "Classical_Prop.classic : extra\n") * 4):
+        with pytest.raises(ValueError):
+            batch.check_reports("LengthTest", text)
+    with pytest.raises(ValueError):
+        batch.check_reports("ch19_the_dial", closed * 12 + real)
+
+
+def test_no_dome_verdict_after_a_failed_lean_check(monkeypatch):
+    from research.frame import check_dials as batch
+    calls = []
+    monkeypatch.setattr(batch, "coq", lambda: calls.append("coq"))
+
+    def run(cmd, **kwargs):
+        assert kwargs["check"]
+        calls.append(cmd[-1])
+        if cmd[-1] == "ThieleBook/DomeMotion.lean":
+            raise batch.subprocess.CalledProcessError(1, cmd)
+
+    monkeypatch.setattr(batch.subprocess, "run", run)
+    with pytest.raises(batch.subprocess.CalledProcessError):
+        batch.replay()
+    assert calls == ["coq", "ThieleBook.DomeMotion", "ThieleBook/DomeFlow.lean",
+                     "ThieleBook/DomeMotion.lean"]
+    for key in ("L-71b", "L-114b", "L-84b", "X:thiele_machine_math_spec:spec:continuum"):
+        entry = gate.REVIEWS[key]
+        assert set(batch.SOURCES.values()) <= entry.files.keys()
+        assert entry.replay.key == key

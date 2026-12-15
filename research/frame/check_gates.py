@@ -129,6 +129,11 @@ ROWS = {
         | names("Gates",
         "scrap"),
 }
+# The extension to nature has no mathematical verdict. The row names the
+# proved constructions of Chapters 16 and 21 and the separate quotient test.
+ROWS["63d"] = set.union(*(ROWS["58" + letter] for letter in "acdfh")) | names(
+    PAIR + ".InsideSpace", "line_of_the_ones_below", "settled_is_isolated") | names(
+    PAIR, "the_next_level_steps_only_on_a_point")
 SPEC = {
     "spec:return-arrows": ROWS["42b"],
     "spec:reset-wire": ROWS["48b"],

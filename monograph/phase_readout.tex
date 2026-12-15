@@ -1,0 +1,42 @@
+\paragraph{What could I actually read on the dial?}
+Give me two settings, left and right. Put half the chance on each.
+I can do that twice and get two quite different preparations.
+The trick is in what happens when I bring the two contributions
+together. Try adding $1$ and $1$. Now add $1$ and $-1$.
+
+Here's the whole calculation. The two starts have amplitudes
+$(1,1)/\sqrt{2}$ and $(1,-1)/\sqrt{2}$. Square either entry and
+you get a half. A second test asks how much of the first preparation
+is present. Multiply matching entries by those of the first preparation,
+add, then square. This time the chances are one and zero.
+
+Let a second bit start at zero. Flip it on the right and leave it alone
+on the left. The same instruction undoes the change. In the order
+left-zero, left-one, right-zero, right-one the joint lists are now
+$(1,0,0,1)/\sqrt{2}$ and $(1,0,0,-1)/\sqrt{2}$. They're still different.
+What if you hand me just the dial?
+
+To get the dial's table, make one row of amplitudes for each position.
+Multiply each row against each row, matching the second bit and summing
+the products. The diagonal records the two ordinary chances. The
+off-diagonal entries say what the two positions can contribute together.
+Here each row has its nonzero entry where the other has a zero.
+Both tables therefore have halves on the diagonal and zeros elsewhere.
+Every measurement restricted to the dial takes its chances from that
+same table. Even letting me choose the measurement won't help.
+
+If instead each tick keeps a fraction $r$ of each off-diagonal entry,
+the tables after $t$ ticks are
+\[
+ \frac12\begin{pmatrix}1& r^t\\r^t&1\end{pmatrix}
+ \quad\hbox{and}\quad
+ \frac12\begin{pmatrix}1&-r^t\\-r^t&1\end{pmatrix}.
+\]
+That's induction, starting with $r^0=1$ and multiplying by $r$ once
+per tick. For the second test above, multiply the table on the
+right by the first preparation as a column and on the left by it
+as a row. Each entry gets weight $1/2$. The chances are
+$(1+r^t)/2$ and $(1-r^t)/2$. Their difference is $r^t$, positive
+at every finite tick for $0<r\le1$. At $r=1$ it never shrinks.
+At $r=0$ one tick finishes the job. No temperature or energy change
+entered that calculation.
