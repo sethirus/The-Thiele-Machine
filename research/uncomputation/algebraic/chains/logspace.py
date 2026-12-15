@@ -19,7 +19,7 @@ register file.  The program is straight-line: which registers and which input it
 reads is fixed in advance (the verifier passes an operation nothing but its own item).
 
 Program (n >= 1):  registers D (dart and phase, w_D = b + 2 + ceil(log2(n+1)) bits), C (b bits),
-O (output, b bits) and, in the strict set only, a temporary U (w_D bits) that must start at 0.
+O (output, b bits) and, in the original strict program only, a temporary U (w_D bits) that must start at 0.
   repeat L = 2^(w_D - 1) times:
       O += s(phi) * C * ([dart = (0, x0, up)] - [dart = (n, 0, up)])      (reads D, C, item x0)
       C += [dart = (n, z, up) for some z]                                (reads D)
@@ -161,8 +161,58 @@ class Program:
                     pc_bits=math.ceil(math.log2(len(self.ops) + 1)))
 
 
+def swap_partners(permutation):
+    """One row per instance. At i, exchange the values i and partner[i]."""
+    values = permutation.copy()
+    batch, m = values.shape
+    rows = np.arange(batch)
+    positions = np.argsort(values, axis=1)
+    if not np.all(np.take_along_axis(values, positions, axis=1) == np.arange(m)):
+        raise ValueError("expected a permutation")
+    partners = np.empty_like(values)
+    for i in range(m):
+        old = values[:, i].copy()
+        where = positions[:, i].copy()
+        partners[:, i] = old
+        values[rows, where] = old
+        positions[rows, old] = where
+        values[:, i] = positions[:, i] = i
+    return partners
+
+
+def borrowed_step(program, item, partners):
+    """Emit all 7m additions, even for pairs that do nothing on some inputs."""
+    half = 1 << (program.widths['C'] - 1)
+    for i in reversed(range(1 << program.widths['D'])):
+        def amount(c, table, i=i):
+            other = partners(table)[:, i:i+1]
+            return (i - other) * (c >= half)
+
+        def negative(c, table, amount=amount):
+            return -amount(c, table)
+
+        def flip_at_i(d, table, i=i):
+            other = partners(table)[:, i:i+1]
+            return half * ((i != other) & (d == i))
+
+        def flip_other(d, table, i=i):
+            other = partners(table)[:, i:i+1]
+            return half * ((i != other) & (d == other))
+
+        def restore(d, table, i=i):
+            other = partners(table)[:, i:i+1]
+            return half * ((d == i) ^ (d == other))
+
+        for shift, flip, undo in ((amount, flip_at_i, negative), (negative, flip_other, amount)):
+            program.emit('add', 'D', ('C',), item, shift)
+            program.emit('add', 'C', ('D',), item, flip)
+            program.emit('add', 'D', ('C',), item, undo)
+        program.emit('add', 'C', ('D',), item, restore)
+
+
 def gen(n, k, model='general', drop=None, steps=None, fix=True, cwidth=None):
     """model: 'general' (catalytic, D/C/O) or 'strict' (additions only, temporary U must start at 0).
+    The dirty program uses only additions with no U and borrows the high bit of C.
     drop / steps / fix / cwidth exist only for the negative controls."""
     p = params(n, k)
     b, K, Np, wD, L = p['b'], p['K'], p['Np'], p['wD'], p['L']
@@ -191,6 +241,23 @@ def gen(n, k, model='general', drop=None, steps=None, fix=True, cwidth=None):
     def pi_back(j):
         return lambda T, f: -np.take_along_axis(cache.get(f, j)[1], T, axis=1)
 
+    # A fixed block can be shared across rounds by the Python generator.
+    # Each function of an input item is evaluated from that item alone.
+    steps_by_level = {}
+    def borrowed(j):
+        if j not in steps_by_level:
+            block = Program(P.widths, 'borrow')
+            memo = {}
+            def partners(table):
+                # Cache pure table evaluations only, never a register reading.
+                if memo.get('item') is not table:
+                    memo['pairs'] = swap_partners(cache.get(table, j)[0])
+                    memo['item'] = table
+                return memo['pairs']
+            borrowed_step(block, ('f', j), partners)
+            steps_by_level[j] = block.ops
+        return steps_by_level[j]
+
     holder = 'D'
     nsteps = L if steps is None else steps
     for s in range(nsteps):
@@ -199,6 +266,8 @@ def gen(n, k, model='general', drop=None, steps=None, fix=True, cwidth=None):
         for j in range(1, n + 1):
             if model == 'general':
                 P.emit('perm', 'D', (), ('f', j), pi_perm(j))
+            elif model == 'dirty':
+                P.ops.extend(borrowed(j))
             else:
                 other = 'U' if holder == 'D' else 'D'
                 P.emit('add', other, (holder,), ('f', j), pi_fwd(j))

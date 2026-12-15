@@ -1,0 +1,74 @@
+\subsection{Can I borrow your counter for seven moves?}
+
+I want to exchange 2 and 5 on a dial. Hand it to me at 2 and you should
+get it back at 5. Hand it to me at 5 and you should get 2. Every other
+number stays put. There's a catch. The only thing I can do to my dial
+is add a number I pick by looking at something \emph{else}.
+
+You've got a second dial with eight numbers on it, 0 through 7. You've been
+counting something. I haven't the foggiest idea where you've got to, and
+I doubt you'd lend it to me if I told you the first thing I planned to
+do was set it to zero.
+
+Call 0 through 3 the downstairs rooms and 4 through 7 the upstairs rooms.
+Adding four, going round the dial, takes you to the same room on the other
+floor. Try it from 6. You go to 2. Do it again and you're back at 6.
+
+Draw my dial twice, once on each floor. Here's how to exchange just
+the downstairs 2 and the upstairs 5.
+\begin{enumerate}
+\item If upstairs, subtract three on my dial.
+\item If my dial now shows 2, add four to yours.
+\item If upstairs \emph{now}, add three on my dial.
+\end{enumerate}
+Follow the downstairs 2. It sits still, goes upstairs, then goes to 5.
+The upstairs 5 goes to 2, comes downstairs and sits still. Every other
+visitor stays on the same floor, so the last turn undoes the first.
+
+Do that exchange. Then exchange the downstairs 5 and the upstairs 2
+by the same trick with 5 in the middle test and the turns reversed.
+We've used six moves. Both 2 and 5 have changed places and everybody
+involved is on the wrong floor. Move seven changes floors wherever my
+dial shows 2 or 5. Your counter is exactly as you left it. You can go
+right on counting.
+
+\paragraph{Any rearrangement, seven instructions per pair.}
+Let my dial $D$ have $m=2^w$ settings and yours $C$ have $2H=2^b$,
+with $b\ge1$. Both wrap. One instruction adds to a dial an amount
+determined by the other dial and at most one read-only input item.
+That item can be a whole table. Its address and the dials to read
+and write are fixed before the run. The rule for finding the amount
+can be any function of those permitted readings.
+
+For distinct $a,c$ turn by $a-c$ upstairs, change floors at $a$,
+then turn by $c-a$ upstairs. Only the upstairs $c$ lands on $a$,
+so this exchanges precisely $(a,0)$ and $(c,1)$, where the second
+coordinate is the floor. Repeat with $a,c$ exchanged. Change floors
+at either number. Each floor change adds $H$, so the room within the
+floor never changes. The result is the exchange of $a,c$ on both
+floors. If $a=c$, make all seven additions zero.
+
+Suppose one table chooses a permutation $p$ of the $m$ settings.
+How do we choose the pairs without looking at either dial? On paper
+start with the list $p(0),\ldots,p(m-1)$. At position $i$, exchange
+the \emph{values} $i$ and the current entry at $i$ throughout the list.
+This fixes position $i$. Neither value occurs earlier, since those
+positions are already right and the list has no duplicates. After
+$m$ pairs the list is in order. Each exchange undoes itself, so
+performing the pairs in reverse order on my dial gives $p$.
+Each pair is a function of the one table and the position in this
+fixed program. No list of pairs has to survive between instructions.
+
+Thus we can replace a table-controlled permutation by $7m$ additions
+without a blank temporary. At the boundary of each replacement all
+registers agree with the old program. Induction over the program
+therefore permits us to borrow even a counter that changes between
+replacements. For a chain walk with $L$ rounds, $n$ such permutations
+and two other additions per round, followed by one last addition,
+the new count is $L(7mn+2)+1$. With $b=\lceil\log_2 k\rceil$ for
+$k\ge2$, $\ell=\lceil\log_2(n+1)\rceil$, $L=2^{b+\ell+1}$ and
+$m=2L$, this is $O(k^2(n+1)^3)$ additions. The two $b$-bit registers
+and the $(b+\ell+2)$-bit dial still take $3b+\ell+2$ bits in all.
+The instruction counter, if charged, takes logarithmic room too.
+The longer run buys back the blank register. Counting the work inside
+the function of a whole table would be a different clock.

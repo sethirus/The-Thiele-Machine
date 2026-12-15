@@ -379,6 +379,22 @@ def replay_clock_reading(root: Path) -> str:
     return FIVE_CLOCK[1]
 
 
+def replay_borrow_counter(root: Path) -> str:
+    for edition in (BOOK, SPEC):
+        if (root / edition).read_text().splitlines().count(r"\input{borrow_counter.tex}") != 1:
+            raise ValueError("missing seven-move proof in " + edition)
+    with tempfile.TemporaryDirectory(prefix="borrow-counter-") as tmp:
+        proof = Path(tmp) / "BorrowCounter.v"
+        proof.write_bytes((root / "research/frame" / proof.name).read_bytes())
+        reports = subprocess.run(["coqc", "-q", proof.name], check=True, cwd=tmp,
+                                 stdout=subprocess.PIPE, text=True)
+        if reports.stdout.splitlines() != ["Closed under the global context"] * 8:
+            raise ValueError("incomplete borrowed counter proof")
+        subprocess.run(["coqchk", "-silent", proof.stem], cwd=tmp, check=True)
+    room_cases(root, "tests/test_borrow_counter.py")
+    return "DIRTY"
+
+
 def replay_service(root: Path) -> str:
     room_cases(root, "tests/test_service_delivery.py")
     return "SERVICE"
@@ -1072,8 +1088,8 @@ def replay_voting(root: Path) -> str:
 
 
 WRITTEN = {
-    BOOK: "42934918791a8ae054dbcd48ebaf4fe21e1182678b726d8ac55535cff49a2c13",
-    SPEC: "54769acabbbf78021c32bddd3a1529c7cace1d7abeee5696105c71368053d460",
+    BOOK: "57505b348411b751f0c5ca761c0cf43da04c3d69ab2a730033c8b8b27ca7bafa",
+    SPEC: "f843b917ee7fdda1e1246f1ae4e4a2650235e3e3ef7cd683efcc569aa9988204",
     MAP: "79b78e24d9dc26288841eca3b586c7442b5f6d0bf961a522d1cf543c62436efa",
 }
 
@@ -2929,6 +2945,18 @@ REVIEWS = {
         REFILL_EVIDENCE,
         replay_refill,
         requires=("PHASE-GENERAL",),
+    ),
+    "DIRTY": Review(
+        "2ecbfb429e81a9076d0ec0ff058da8a161afab48b06e65e039e008a5dccd9277",
+        {
+            **WRITTEN,
+            "monograph/borrow_counter.tex": "b40cfb704a0ddee3d080eafa871e7c258d54c7df17656b147fc5a525ee55f12f",
+            "research/frame/BorrowCounter.v": "0ba57976dfb621d55e84a574a6e526bd52a235a0481bca64210535360d0a72b7",
+            "research/uncomputation/algebraic/chains/logspace.md": "38e0dbabd58aca71408d7feb949713514f719eeee421c451c08254bd25bbdb20",
+            "research/uncomputation/algebraic/chains/logspace.py": "ae75cc1acb328329701789484499ac953ecf9279604ebc09299fa8ad045ee277",
+            "tests/test_borrow_counter.py": "02a06713ee4b01ef6ccc24c66c2f3d6af26971098ad7cc9e86db0364a2db2f1d",
+        },
+        replay_borrow_counter,
     ),
     "COMPILER": Review(
         "80941718b00fadc91468d87867e03d5fb6df1eae6cb6df823791137a56cf31ed",

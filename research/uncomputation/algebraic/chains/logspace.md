@@ -8,8 +8,9 @@ The question left open in [README.md](README.md): can a chain of n steps over k 
 |---|---|---|---|---|
 | additions plus input-controlled permutations of a register | 3b + ℓ + 2 | 2^(b+ℓ+1)·(n+2) + 1 < 8k(n+1)(n+2) + 1 | 0 | anything, in every register (catalytic) |
 | additions only (the instruction set of [../README.md](../README.md)) | 4b + 2ℓ + 4 | 2^(b+ℓ+1)·(2n+2) + 1 < 16k(n+1)² + 1 | 0 | anything, except one temporary register of b + ℓ + 2 bits, which starts at 0 |
+| additions only, borrowing the counter | 3b + ℓ + 2 | L(7mn + 2) + 1 with L = 2^(b+ℓ+1) and m = 2L | 0 | anything in every register |
 
-Started from all zeros, either program leaves every register at zero and x_n in the output register. That is the setting of the penny game. Reversible pebbling needs at least ⌈log₂(n+1)⌉ slots of b bits there, which is b·ℓ bits however long it runs (the chain law with no marks; `tables.md`, "S clean").
+Started from all zeros, each program leaves every register at zero and x_n in the output register. That is the setting of the penny game. Reversible pebbling needs at least ⌈log₂(n+1)⌉ slots of b bits there, which is b·ℓ bits however long it runs (the chain law with no marks; `tables.md`, "S clean").
 
 The time bound is polynomial in n and k. It is *not* polynomial in n and b = log k. When a value is b bits wide, the walk costs about 2^b per link. That is the exponential time of Lange, McKenzie and Tapp. Their simulation already runs any computation of s bits reversibly in O(s) bits and time exponential in s, as Williams describes it; with s = log₂ k + log₂ n that time is polynomial in n and k. What this note adds is the form: straight-line register programs that read the tables in a fixed order, run a fixed number of steps and can start from any contents. The regime in which Bennett's schedule is conjectured optimal is untouched (see "What this doesn't settle").
 
@@ -56,6 +57,20 @@ Then, once: O += φ (reads D).
 So O ends at o + x_n mod K, and D and C end as they started, for every starting content. ∎
 
 **Additions only.** Π̂_j is a permutation of D chosen by f_j. With additions it needs a temporary register U of the same width that starts at 0: U += Π̂_j(D), then D −= Π̂_j⁻¹(U). That turns (d, 0) into (0, Π̂_j d). The next table's operations go back from U to D, so the dart ping-pongs between the two registers. Each operation is an addition into a register it doesn't read. There are nL ping-pongs, an even number, so the dart ends in D and U ends at 0. If U starts dirty the result is wrong; the verifier confirms this as a negative control.
+
+**Additions only, with no blank temporary.** The ping-pong failure applies to that particular program. The following replacement works for every table-controlled permutation, regardless of the starting dial and counter. See [the proof printed in both editions](../../../../monograph/borrow_counter.tex) and [the general Coq proof](../../../frame/BorrowCounter.v).
+
+Write the counter as r + tH, where H = K/2, 0 ≤ r < H and t is zero or one. A conditional change of floor adds H and preserves r. For distinct dial values a,c, use three operations.
+
+1. Add (a−c)t to D.
+2. Add H to C if the dial now reads a.
+3. Add (c−a)t to D, reading the **new** floor.
+
+Exactly (a,0) and (c,1) exchange places. All other points keep the same floor, so their two displacements cancel. Repeat with c and a interchanged and finally change floors at either dial value. These seven additions exchange a and c on both floors and return C. For equal partners perform seven zero additions.
+
+For each fixed input table, repair its permutation of the m dial values by replacing value i with the current value at position i and vice versa throughout the list, for i = 0,…,m−1. Earlier positions stay correct by injectivity. The final list is the identity. Perform those m exchanges in reverse order to get the original permutation. Each instruction reads the same one input item and the other register. The pair for its position is a function of just that table. Python caches the result for speed during simulation. The abstract model prices the entire function as one operation. It does not bound the host memory or time needed to compute it.
+
+In the tour, m = 2L. The count is L(7mn + 2) + 1, polynomial in n and k and slower than the two original constructions. After each block the client sees exactly the same dial and counter as after the original permutation. This proves the replacement independently of which tour is used. TOUR separately tracks the traversal, its bit-read variant and their costs.
 
 **Costs.** The general program has L·(n+2) + 1 operations and the additions-only program L·(2n+2) + 1, with L = 2^(b+ℓ+1) < 8k(n+1). `logspace_table.py` checks these formulas against the generated programs for n = 1..11 and k ∈ {2, 3, 4, 5, 8, 9}. The program counter needs ⌈log₂(ops + 1)⌉ ≤ b + 2ℓ + 3 bits. Charging it too still leaves O(log k + log n). The control is a step counter and a phase within the step, both plain counters.
 
@@ -177,11 +192,11 @@ For one-bit values Ben-Or and Cleve's three bits stay best. In the catalytic set
 
 ## What this proves, and what it doesn't settle
 
-1. **The open question is settled positively** in the chain study's model (fixed reads, whole-table items, room counted in register bits): O(log k + log n) bits, O(n²k) operations, zero erasures. In the catalytic set it is also fully catalytic. In the additions-only set, every register but one temporary is catalytic.
+1. **The open question is settled positively** in the chain study's model (fixed reads, whole-table items, room counted in register bits): O(log k + log n) bits, O(n²k) operations, zero erasures. In the catalytic set it is also fully catalytic. The slower additions-only program also restores arbitrary borrowed contents.
 2. **Tight for wide values.** The output register alone needs b bits. When k ≥ n^ε, b ≥ ε·log₂ n and 3b + ℓ + 2 ≤ (3 + 1/ε)·b + 3. So the room is optimal up to a constant factor there.
 3. **Algebra wasn't needed.** The algebraic programs pay 4 to the power of a formula's depth. The chain's composition formula used in [README.md](README.md) has depth log₂ n times the depth of composing two functions of b-bit values, and that is where their n^(2+b) comes from. The tour never builds a formula. It uses reversibility of a different kind: the successor map of an Euler tour is a permutation even though f_j isn't. It pays with time proportional to the number of configurations, (n+1)·k, instead of the chain's length n. That is exactly the "exponentially many steps" the book mentions for Lange, McKenzie and Tapp. For a chain, exponential in the space log(nk) is polynomial in n and k.
 4. **The regime of Bennett and of Frank and Ammer is untouched.** Time poly(n, k) lets the walk scan all k values for preimages. If time must be polynomial in n and b = log k, the tour costs about 2^b. Nothing here bears on whether Θ(b·log n) bits, as pebbling uses, are then necessary.
-5. **The additions-only set with no clean register is open.** Turning D ↦ Π̂_j(D) into additions without a clean temporary would need a decomposition of the input-controlled permutation into Feistel-type rounds D += g(U), U += h(D) that leaves a dirty U unchanged. I have not built one.
+5. **No blank is necessary for additions.** The seven-addition exchange above gives a fixed schedule with the same room as the permutation program. Whether the quadratic dependence on chain length can be retained this way remains separate.
 6. **Reading one bit at a time (sketch, not implemented or measured).** Each bit of Π̂_j(d), as a function of the bits of d and of f_j, has a formula of depth O(b + ℓ). It picks the case from d's fields, and the least child or next sibling is an OR over y′ of [f_j(y′) = y] ∧ ⋀_(y″<y′)[f_j(y″) ≠ y]. Ben-Or and Cleve's identity, as in `../regprog.py`, adds such a formula into a target bit with two extra catalytic bits in 4^depth = poly(n, k) operations, each reading one register bit or one input bit. So a bit-read version should exist with two more bits and polynomial overhead. I have not counted it.
 7. **Lower bounds: a barrier.** Consider the decision version, one output bit, with each operation reading one bit of one item (bit reads).
    - (a) *Constant room in polynomial time is exactly non-uniform NC¹.* One way: a formula of depth d over input bits becomes a program on three one-bit registers of about 4^d operations, by Ben-Or and Cleve's identity as implemented in `../regprog.py`. The other way: a program with c = O(1) bits and T operations composes T maps of a 2^c-element set, each chosen by one input bit, and composing them along a balanced tree gives a formula of depth O(log T).
@@ -207,4 +222,7 @@ python3 logspace_table.py [measured]    # checks the cost formulas, prints the c
                                         # (with 'measured': also the table of verified runs)
 ```
 
-`logspace.py` holds the generator (`gen(n, k, model)` with model `'general'` or `'strict'`), the tour permutations (`level_pi`, `merged_pi`), the verifier (`run`, `verify`, `check_perm_ops`) and `check_single_cycle`.
+`logspace.py` holds the generator (`gen(n, k, model)` with model `'general'`, `'strict'` or `'dirty'`), the tour permutations (`level_pi`, `merged_pi`), the verifier (`run`, `verify`, `check_perm_ops`) and `check_single_cycle`.
+
+
+For the borrowed-counter program, run `python -m pytest -q tests/test_borrow_counter.py` at the repository root. The tests cover all 24 permutations of four settings and all 32 joint dial and counter starts, then 46,080 chain runs over (n,k) = (1,2), (2,2), (1,3), including every input table, initial value, counter, dial and output. Dropping the last repair can preserve D while changing C. The earlier timing tables describe the two original programs.

@@ -1726,3 +1726,14 @@ def test_long_clock_partition_calls_mandatory_kernel_test(monkeypatch):
     assert gate.replay_five_clock(gate.ROOT) == "L-T30b"
     assert calls == [(gate.ROOT, "tests/test_chapter22_closing.py::test_distance_certificate_is_accepted[five]")]
     assert gate.replay_clock_reading(gate.ROOT) == gate.FIVE_CLOCK[1]
+
+
+def test_borrowed_counter_requires_every_closed_proof(monkeypatch):
+    def short_report(args, **kwargs):
+        assert args == ["coqc", "-q", "BorrowCounter.v"]
+        return gate.subprocess.CompletedProcess(
+            args, 0, stdout="Closed under the global context\n" * 7)
+
+    monkeypatch.setattr(gate.subprocess, "run", short_report)
+    with pytest.raises(ValueError, match="incomplete borrowed counter proof"):
+        gate.replay_borrow_counter(gate.ROOT)
