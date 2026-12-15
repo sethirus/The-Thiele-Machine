@@ -64,3 +64,30 @@ def test_both_endpoint_conditions_matter():
     assert not has(old + (2, 1, 0, 1), 1, 2)
     assert not has(old, 1, 3)
     assert has(old + (2, 3, 2, 1), 1, 3)
+
+
+def test_reconstruct_and_replay_both_clocks(tmp_path):
+    import pytest
+    from research.uncomputation.tree_clock_tools.checked.check_tall import prefixes
+
+    table(SOURCE, tmp_path)
+    text = subprocess.check_output([tmp_path / "thresholds", "--plays"], text=True)
+    for h, s, clean, before in prefixes(text):
+        n = (1 << (h+1)) - 1
+        moves = before + [0] + (before[::-1] if clean else [])
+        assert len(moves) == (4*n-1-2*s if clean else 2*n-s)
+        board, peak = set(), 0
+        for v in moves:
+            if 2*v+1 < n:
+                assert {2*v+1, 2*v+2} <= board
+            board.symmetric_difference_update([v])
+            peak = max(peak, len(board))
+        assert peak == s
+        assert 0 in board
+        assert len(board) == (1 if clean else s)
+    with pytest.raises(ValueError, match="both prefixes"):
+        list(prefixes(text.split("\n", 1)[1]))
+    with pytest.raises(ValueError, match="wrong height"):
+        list(prefixes(text.replace("1 3 ", "1 2 ", 1)))
+    with pytest.raises(ValueError, match="bad prefix"):
+        list(prefixes(text.replace("1 3 ", "1 3 0 ", 1)))

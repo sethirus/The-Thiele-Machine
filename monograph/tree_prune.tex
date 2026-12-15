@@ -71,3 +71,46 @@ in the second. And everything in the second pile was offered in
 the first. That tells us exactly what the pruning saves us from
 having to write. To use the tables for real pennies we still have
 to show that the choices we offer describe the plays we need.
+
+\paragraph{Can I have the pennies now?}
+I asked for a play and got a number. Suppose the number is 52.
+Which penny do I put down first?
+
+Keep the two child slips that supplied each entry. Follow those
+pointers down to the leaves. Give the root number 0, and give the
+children of place $v$ the numbers $2v+1$ and $2v+2$. At a leaf
+write its number once. If it must come off later, write its number
+on a separate list of lifts owed.
+
+Coming back up, take the two films of actual moves. On each
+unfinished side find the last highest count still ahead, then the
+last lowest count from there on. Play through that low on the side
+with the bigger fall. Take the left on a tie. Repeat until both
+films are spent. Put the parent down. If it stays, perform the
+owed lifts, parent before child within each branch. Otherwise
+put the parent at the head of the list of lifts owed.
+
+Stop one storey short of the root and join two films whose top
+pennies stay. Leave out the last lift as often as necessary to
+finish with one place free. For the clean job reserve that place
+throughout. Put the root down. To clean up, run the shortened film
+backwards with the root there. Try that with a child missing and
+the very next check at the root will catch you.
+
+Here are the two longest rows. Each time I started over with an
+empty board and checked both children at every move, even on
+the way back. A leaf has no children to check.
+\[
+\begin{array}{c|r|rr|rr}
+ & & \multicolumn{2}{c|}{\text{first visit}}&
+     \multicolumn{2}{c}{\text{root alone}}\\
+\text{height}&\text{places}&\text{pennies}&\text{moves}&\text{pennies}&\text{moves}\\ \hline
+8&511&36&986&37&1{,}969\\
+9&1{,}023&52&1{,}994&53&3{,}985
+\end{array}
+\]
+For instance, the last film has 1,992 moves before the root,
+one at the root and 1,992 after it. Check the two floors above.
+There isn't a move to spare in either job at the stock shown.
+Could 51 pennies reach the big root in 1,995 moves? That's a
+different test. Checking the film for 52 can't answer it.

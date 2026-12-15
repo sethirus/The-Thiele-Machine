@@ -1,0 +1,48 @@
+\paragraph{How many lamps will you need?}
+One lamp will do if I can count on you seeing what it says.
+Suppose I'm at one end of a railway platform and you're at the
+other. You can see the row of lamps. Somebody's hat hides one
+of them. You know which one. A reflection can make you read one
+of the others wrong. You have no idea which one that is.
+
+Try three lamps. All dark means NO. All lit means YES. You see
+dark, hat, light. I could have sent either answer. Four lamps
+will do. Even with the hat in the way, two of the three you can
+see will be telling the truth.
+
+Now keep your eye on the switch. Can I go along the row turning
+the lamps on one at a time? Suppose you're allowed to look after
+\emph{every} move and I owe you a definite, correct reading each
+time. Somewhere along that row of moves you'll find the last NO
+and the first YES. If only one lamp changed, put the hat there.
+You didn't even need the reflection.
+
+Here's a different ruler for the same first lasting change. Count
+the binary positions I must show you, then the largest number I
+have to change in one move. At each look up to $e$ positions can
+be hidden, with their places marked, and up to $t$ other readings
+can be wrong. Only the picture you receive is disturbed. You must
+be able to tell NO from YES from that picture alone. The machine
+starts at NO, can get to YES and can never go back to NO. It can
+have as many private states as it likes.
+
+The least width and the least possible largest change are both
+$2t+e+1$. Take any two pictures meant to give opposite answers.
+If they differ in at most $2t+e$ places, hide up to $e$ of the
+differences. Split the remaining differences into two piles of at
+most $t$ each. Show the first picture's answers on one pile and
+the second picture's on the other. The same report is now possible
+from either. Apply that argument to the pictures on either side
+of the first crossing. We need at least $2t+e+1$ places and that
+many must change together.
+
+Give me exactly that many lamps. One switch lights them all and
+leaves them lit however often I press it. At least $2t+1$ remain
+visible and at most $t$ of those are wrong. Take the majority.
+That proves both minima at once. With perfect sight we're back
+to one lamp. With the hat and the reflection we're up to four.
+It's the familiar repetition code, with the extra demand that you
+can interrupt me between any two moves. Let me put up a sign
+asking you to wait and you've changed the question. Nothing here
+measures how fast a real switch works or what happens if a fault
+changes the stored answer itself.

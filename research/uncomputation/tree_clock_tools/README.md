@@ -440,6 +440,39 @@ the abstract rules. Verifying the whole calculation still requires a
 proof that the recursion describes the needed plays and a check of the
 finite implementation.
 
+### Can the program put the pennies where it says?
+
+The table of least candidate stocks gives two numbers per height. Now
+we can also extract all eighteen plays.
+
+    python3 research/uncomputation/tree_clock_tools/checked/check_tall.py
+
+Run from the project root. To see the addresses yourself, compile
+`thresholds/reports.cpp` as above and pass `--plays`. Each line gives the
+height, the stock and the prefix of a play before placing the root.
+The first line at each height is a visit, the second a clean finish.
+Append 0 to both. On the clean line alone, append the prefix in reverse.
+
+The generator keeps the indices of both children of each surviving
+entry. Go down to their leaves, carrying the heap addresses. On the way
+up, merge their actual moves by the larger drop. A branch whose root
+will be lifted owes its own root first, then the lifts it inherited.
+When a parent stays, do the owed lifts just after its placement.
+Choose two retained roots at the top and omit final lifts until the
+prefix leaves one free place. This procedure only proposes moves.
+An error in the table or the merge cannot certify an illegal move.
+
+[Tall.v](checked/Tall.v) keeps a short list of occupied addresses in
+binary. Membership agrees with the original board at the start and
+toggling preserves agreement at every address. The move and load tests
+therefore give the hypotheses of [Fast.start_count](checked/Fast.v).
+Check the final board as well, including every nonroot address on a
+clean return. The kernel compares each length with its matching floor.
+At heights 8 and 9 this gives 986 and 1,994 moves for visits and 1,969
+and 3,985 for clean finishes. Those lengths are optimal at the stated
+stocks. To certify the *first* stock, we still need the exclusions
+below it.
+
 ## Replacement in the report table
 
 Run `python3 checked/check_prune.py` for the proof in [Prune](checked/Prune.v).
