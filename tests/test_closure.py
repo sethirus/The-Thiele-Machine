@@ -1906,3 +1906,13 @@ def test_recipe_agrees_in_the_paper_and_specification():
     items = gate.inventory(gate.ROOT)
     assert (items["X:thiele_machine_math_spec:spec:recipe"].scope
             == items["X:room_time_erasure:spec:recipe"].scope)
+
+
+def test_lean_replay_job_installs_its_own_coq_quantum_libraries():
+    workflow = (gate.ROOT / ".github/workflows/ci.yml").read_text()
+    job = workflow.split("\n  book-lean:", 1)[1].split("\n  dependencies:", 1)[0]
+    setup = job.split("Check the completion register", 1)[0]
+    packages = re.search(r"^ +packages: (.*)$", setup, re.M).group(1).split()
+    assert {"coq", "libcoq-mathcomp-field", "libcoq-mathcomp-analysis"} <= set(packages)
+    assert "all_field." in setup and "From mathcomp.analysis Require Import forms." in setup
+    assert 'coqc -q -noglob "$RUNNER_TEMP/CheckImports.v"' in setup

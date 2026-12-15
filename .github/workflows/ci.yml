@@ -462,10 +462,16 @@ jobs:
           git -C .lake/packages/quantumInfo apply "$PWD/quantumInfo-ci.patch"
           lake build
 
-      # The register now replays the channel proof as well as Gallina.
+      # QuantumChairs imports all_field. The Hermitian resolvent imports
+      # mathcomp.analysis.forms. This job gets its own clean runner.
       - uses: ./.github/actions/apt-install
         with:
-          packages: coq ocaml
+          packages: coq coinor-csdp libcoq-mathcomp-field libcoq-mathcomp-analysis ocaml ocaml-findlib
+      - name: Check the quantum replay imports before running the register
+        run: |
+          echo 'From mathcomp Require Import all_ssreflect all_algebra all_field.' > "$RUNNER_TEMP/CheckImports.v"
+          echo 'From mathcomp.analysis Require Import forms.' >> "$RUNNER_TEMP/CheckImports.v"
+          coqc -q -noglob "$RUNNER_TEMP/CheckImports.v"
       - uses: actions/setup-python@v5
         with:
           python-version: "3.12"
