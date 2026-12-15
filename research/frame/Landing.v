@@ -254,3 +254,44 @@ Proof.
   unfold high. destruct (dec _) as [a|a]; [apply over; auto|lia].
 Qed.
 End Clerk.
+
+(* A step is the old count and the choice to increment or wait. *)
+Module CounterViews.
+Definition after (e : nat * bool) := if snd e then S (fst e) else fst e.
+Definition rises e := fst e < after e.
+Definition pictures (view : nat -> bool) (e : nat * bool) :=
+  (view (fst e), view (after e)).
+Definition charge (b : bool * bool) := if xorb (fst b) (snd b) then 1 else 0.
+
+Theorem first_cup : mixed (pictures (Nat.leb 1)) rises.
+Proof.
+  exists (1,false). split; [unfold rises, after; simpl; lia|].
+  exists (1,true). split; [reflexivity|unfold rises, after; simpl; lia].
+Qed.
+
+Lemma odd_price n inc :
+    charge (pictures Nat.odd (n,inc)) = if inc then 1 else 0.
+Proof.
+  destruct inc; unfold charge, pictures, after; cbn [fst snd].
+  - rewrite Nat.odd_succ, <- Nat.negb_odd. destruct (Nat.odd n); reflexivity.
+  - destruct (Nat.odd n); reflexivity.
+Qed.
+
+Theorem parity_prices :
+    meets (pictures Nat.odd) rises charge /\ safe (pictures Nat.odd) rises charge.
+Proof.
+  split; intros [n []] h; rewrite odd_price; unfold rises, after in h; simpl in *; lia.
+Qed.
+
+Theorem no_fixed_price (c : nat) :
+    ~ (meets (pictures Nat.odd) rises (fun _ => c) /\
+       safe (pictures Nat.odd) rises (fun _ => c)).
+Proof.
+  intros [hit miss]. specialize (hit (0,true)). specialize (miss (0,false)).
+  unfold rises, after in *. simpl in *. lia.
+Qed.
+
+Theorem count_hidden (read : bool -> nat) : ~ forall n, read (Nat.odd n) = n.
+Proof. intro h. specialize (h 0) as zero. specialize (h 2) as two.
+  change (read false = 0) in zero. change (read false = 2) in two. congruence. Qed.
+End CounterViews.

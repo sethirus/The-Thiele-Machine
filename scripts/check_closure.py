@@ -348,6 +348,11 @@ def room_cases(root: Path, *nodes: str) -> None:
                     "--require-passes", *nodes], check=True, cwd=root)
 
 
+def replay_service(root: Path) -> str:
+    room_cases(root, "tests/test_service_delivery.py")
+    return "SERVICE"
+
+
 def replay_allowance_claim(root: Path) -> str:
     room_cases(root, "tests/test_book_ledger.py",
                "tests/test_room_budget.py::test_every_signed_three_stop_road_map")
@@ -1036,9 +1041,9 @@ def replay_voting(root: Path) -> str:
 
 
 WRITTEN = {
-    BOOK: "b1f893aac7b534b38c3c743d2b2bcc9d03f662fab7e8f0cd2910e8d6e27f112b",
-    SPEC: "e63143ca0ea83f0c173c3bf55a187dbc047227f61da9546457b7b3ba91965497",
-    MAP: "7bbabc5c20a203ef3298e7d3c1ab687dc1102e644628910e3c1cc861cb5a46e9",
+    BOOK: "42934918791a8ae054dbcd48ebaf4fe21e1182678b726d8ac55535cff49a2c13",
+    SPEC: "54769acabbbf78021c32bddd3a1529c7cace1d7abeee5696105c71368053d460",
+    MAP: "79b78e24d9dc26288841eca3b586c7442b5f6d0bf961a522d1cf543c62436efa",
 }
 
 TREE_BRANCHES = {
@@ -1083,7 +1088,7 @@ GRID_EVIDENCE = {
     "monograph/figs/ch21-triangle.tex": "cf3fd4f4a0c500f0fd1eb8bcbca26a3f4a8b7acc2266fdbf9083581e124f747a",
     "monograph/checks/ch21_keeping.py": "8775a119deea67efde22c105b1dca653c35bb9b9705ed3378f2816aea5fe2f10",
     "tests/test_grid_places.py": "2a2732a01ed2dc9662cbf114126a75524d5032c17b26bd6fcc933d87fba082af",
-    "tests/test_book_checks.py": "784a34ba66fd62ac7e4a32a686b021f84090426be7bb34c3c6be6c3f627410e2",
+    "tests/test_book_checks.py": "ed61302d8d5a424ae1562b11692145e70261eca7f8b1ff5f75920af26b5c0530",
     "tests/test_book_ledger.py": "491d1d6dc8f10901976ea32e8388111cd4caf35bc604fe46048d2e194b8bf79c",
     "tests/conftest.py": "f6ee292b3b13e5e3edc328a163430e0fc7d6e06bde711b256fb247ae80a55522",
 }
@@ -1099,7 +1104,7 @@ TRAIL_EVIDENCE = {
     "research/frame/check_levers.py": "eec3e703c8afd370a4723fda04d65c3e1681703cad24efc594a67ace8b1f35f6",
     "monograph/checks/ch21_keeping.py": "8775a119deea67efde22c105b1dca653c35bb9b9705ed3378f2816aea5fe2f10",
     "tests/test_lever_trails.py": "0a2c3cc6502fe1c806d85906eb2644505c0f63e19a1df01e057d3856b560b6ab",
-    "tests/test_book_checks.py": "784a34ba66fd62ac7e4a32a686b021f84090426be7bb34c3c6be6c3f627410e2",
+    "tests/test_book_checks.py": "ed61302d8d5a424ae1562b11692145e70261eca7f8b1ff5f75920af26b5c0530",
     "tests/test_book_ledger.py": "491d1d6dc8f10901976ea32e8388111cd4caf35bc604fe46048d2e194b8bf79c",
     "tests/conftest.py": "f6ee292b3b13e5e3edc328a163430e0fc7d6e06bde711b256fb247ae80a55522",
 }
@@ -1379,7 +1384,7 @@ RESET_EVIDENCE = {
     "research/frame/Seats.lean": "4cc6f826cbdc92d33817fdf9dd11223abbcccb9e9031b8a04a9bb8e752e93dc8",
     "research/frame/check_seats.py": "3191caade110b25789653e37747577057cc99fa21a2b360b49f8cd1c03d2061f",
     "tests/test_reset_places.py": "ac561e96f0beef7513c0adf2a126afde194deb525ba99809b7476df07fef84b3",
-    "tests/test_book_checks.py": "784a34ba66fd62ac7e4a32a686b021f84090426be7bb34c3c6be6c3f627410e2",
+    "tests/test_book_checks.py": "ed61302d8d5a424ae1562b11692145e70261eca7f8b1ff5f75920af26b5c0530",
     "tests/test_book_ledger.py": "491d1d6dc8f10901976ea32e8388111cd4caf35bc604fe46048d2e194b8bf79c",
     "tests/conftest.py": "f6ee292b3b13e5e3edc328a163430e0fc7d6e06bde711b256fb247ae80a55522",
 }
@@ -1392,7 +1397,7 @@ CHAIR_EVIDENCE = {
     "research/frame/check_chairs.py": "d0af89e878d8b9badf5999b457e8828715f890bc2fcc565fb12cf525c6a9ae65",
     "tests/test_chairs.py": "883397d74d1f5cd4f426fc73e75e4cb838be3b509d7260b4b2da3cebfd6a099b",
     "tests/test_book_ledger.py": "491d1d6dc8f10901976ea32e8388111cd4caf35bc604fe46048d2e194b8bf79c",
-    "tests/test_book_checks.py": "784a34ba66fd62ac7e4a32a686b021f84090426be7bb34c3c6be6c3f627410e2",
+    "tests/test_book_checks.py": "ed61302d8d5a424ae1562b11692145e70261eca7f8b1ff5f75920af26b5c0530",
     "tests/conftest.py": "f6ee292b3b13e5e3edc328a163430e0fc7d6e06bde711b256fb247ae80a55522",
     "monograph/checks/ch21_keeping.py": "8775a119deea67efde22c105b1dca653c35bb9b9705ed3378f2816aea5fe2f10",
     "minimal/NoisyChairs.v": "b0c57b5153925d8353f0895ceb4e8dabb94a1f6bc5a56e52792a2c39ce3afa3a",
@@ -1735,6 +1740,59 @@ STOPPING_SCOPES = {
     "X:thiele_machine_math_spec:spec:toll-follows": "610cf8fb100b1002d816b51cb2cceef502610da6dd34514571ff64c422a1da11",
 }
 
+THERMAL_EVIDENCE = {
+    **WRITTEN,
+    "research/frame/check_thermal.py": "242f54fa2452af77c8fd60febd1acf4ac6bf1dde0f4601c51de8ddd22c38f56a",
+    "coq/kernel/nfi/UniversalCertificationCost.v": "77e044962562770fe1c5dbc417aacd21d810962c05c468d859d7148a014889cf",
+    "coq/kernel/nfi/CommitmentVsErasure.v": "f6b77b168c45d04755eb586067cbea84d48ff7babc605e695e3b55a1d493c390",
+    "coq/kernel/nfi/PermanentCertification.v": "0bc1a8ff2d6ca6773b7f5e487f75fee39c77b83f2467f0ffd987eaa7202ff277",
+    "coq/kernel/nfi/PermanentRecordPricing.v": "24103ae8cddf4e87efc4709735be14273afb370edb6657cb1ed0711817c67386",
+    "coq/kernel/nfi/PermanentCertificationEntropy.v": "c0151d9f52b82f949aeb53b246c54a1a0f5fd62feb9ce3f28dd6e57ff61b29dd",
+    "coq/kernel/nfi/PricingOnePremise.v": "8aafa6f445cdb367ede518bb426d5c00df94f1c2a18b55fdcd1a32f3e9a19249",
+    "coq/kernel/nfi/FiniteCertMachine.v": "4f7cb3400766bb921cc94a7f0b59907cfd9095ea377c91f4b90304f7942da55a",
+    "coq/kernel/foundation/NecFSqueeze.v": "c8b9729733c7d80662528c1238f6998f1ab4b5fdb2ad5bb96a0a2b3401311f9c",
+    "coq/kernel/foundation/NecFEntropyTight.v": "7158bcf3d66fc975cd5da79490b80772879fa87d3a69fdbca46614596c949db6",
+    "minimal/StepLaw.v": "ef2d855b9775ad0b4a20f110208ce8663bb1677945777abeb10526d754362c1d",
+    "minimal/Recurrence.v": "c5be22ed2e76a5dd6709fa60a5451c824861de40159e70b2bdc344b1a449b2aa",
+    "minimal/NoisyChairs.v": "b0c57b5153925d8353f0895ceb4e8dabb94a1f6bc5a56e52792a2c39ce3afa3a",
+    "monograph/checks/ch00_free_room.v": "da2279016afea4d41024a2eab7582a10b570c469f0fa45694a9c53436365b0e1",
+    "monograph/checks/ch00_free_loopholes.v": "ee22c607938c39605027a23bef1d4160de726e5eda01b1362e987508beff4ac6",
+    "monograph/checks/ch21_still_possible.v": "178e624bee9148d5e3458a7950126c0977e23093477ad1486c658bfaf3c948c8",
+    "monograph/checks/ch20_heat_floor_proof.v": "ca879b06844e7dd93b2dcb798cc043fd42a965b99fb6a47b00457e851902c965",
+    "monograph/checks/ch20_driver_and_exact_reset.v": "e6300966d785a5bbe1aa8ff0b6b62f662ccc9740d0ce208775f5cf9ada851a9c",
+    "monograph/checks/ch20_near_reset.v": "5c92890d0d399842726479b2132f01f4e1ac380d8cf8d3c60ff8d1186a5f5ba0",
+    "monograph/checks/ch20_uniform_piles.v": "ce258684df30c98fe7e600437be6aeb66d0eaa0bd7a643dca26b8987ddbf136a",
+    "monograph/checks/ch20_every_scale.v": "d629c1ef5ef0263f8c60dd3406fb867da118b163517cfc666bdd89ca5b757fc5",
+    "monograph/checks/ch20_walker.v": "9b2e8fe3f1f37f22f347f2c648275cc6d78028305401718b1c2b601449fa01c3",
+    "monograph/checks/ch20_newton.v": "21d47ecb5cd8b32fb9742df6ee4c3350c61b63cbaeae3a4c81e1216ffcf35edc",
+    "research/frame/HeatChecks.v": "cf2225e19cdad6ad3fe3db6c7fcc4e7938308719e8e4c69b35eaaaabb513f6f3",
+    "monograph/checks/ch20_heat.py": "c7e2a298d0f044dd9601471668531df110ee49d161a6edd27761f636b804f4f8",
+    "monograph/checks/ch20_heat_floor.py": "eb1ef677385cb13fd95c81685b9e6db0a8905d480232b9e43b1eea2483de0c81",
+}
+THERMAL_SCOPES = {
+    "X:thiele_machine_math_spec:spec:log-line": "554530fc9873c89b600512f29db15bd0f79ce0577b8c2602b93f33772b8f6b3c",
+    "X:thiele_machine_math_spec:spec:per-state": "d524f9b9f4c0a09d8366ce663e16c3e80131487b585869f05a72f5fd406e05c8",
+    "L-107a": "4019362b21328de5862c84bf63e26d2760e172811797eed8b4f38bea48759e5b",
+    "L-114d": "5f73445f0cdb0cdf56d2ba03687b3a9f80cc60a63e7bdacdd31234ecc6243a11",
+    "L-74": "304251547ef2d0f6a21b880d6f74a04c82812f338f275de5ef6e489d2ff1e430",
+    "L-75": "7ddc62637ac1eee7d80fca4e49c1169a42cf1edd7b31ff3a8926974578f44562",
+    "L-76": "4121f5419f7fbf18dd7e1a83dcce359637d7e52d71b562755db466acd829a049",
+    "L-77": "6c7cdc52cffc04d4ad35bec0258336409ade2b3b0d22bb60ebc2ed961c3be4f4",
+    "L-79": "6c17cafa75946fa3e8669317954b4fd76ec54e843e06fe53911c3c90bd775a5d",
+    "L-80": "f8eaa9342a6ffbb8598ee24f3e8a4576f17f2619ff7e2ccc67c855f7404f9946",
+    "L-81": "3a7af679d7ae5e574a508636e94158f10ebe08da879ff9ce65cbad7b57356eff",
+    "L-83": "da8572e06e0700c2893f1706644c0e900dfac687cd58819bc5428b4f0119b23d",
+    "L-86": "2a831796f007ec1e80a676136a19cdd8066fa6c7c8d1654fe0c9f9d36bcb1dbb",
+    "L-89": "6e571d8ffbd3d1ca9442cbb7fe50edd2a2d9b5d34ac2b8f8b288af47b859bcc7",
+    "X:thiele_machine_math_spec:spec:any-spread": "75f673366e135190bf0199b48918787334788cc774146541629ee6619d154c64",
+    "X:thiele_machine_math_spec:spec:every-scale": "9f8396548878073c7a2b2a63fc19c99602b22da052db0383eb482e464a507cfa",
+    "X:thiele_machine_math_spec:spec:known-state": "870ae767014687f80a6c0c1f90b2224178487c49ae41776b92364e7e0518b41e",
+    "X:thiele_machine_math_spec:spec:newcomer": "bca5bdacafd6000749c54059f13a802c424a1c9dffa4afbc3284210e7556420e",
+    "X:thiele_machine_math_spec:spec:some-input": "890bef95e1e8b873665e8bda703c597f19d58884f092a5910f6c13aba0a52837",
+    "X:thiele_machine_math_spec:spec:three-roads": "1bfda0b9964a60c515d4b04c29070d2994e8931bc4026143cd75dc32a8144b4a",
+    "X:thiele_machine_math_spec:spec:walker": "a3108fd705c24c2c255f96ffcdc2951879a3667b4b3a7dbfbda5e07e16210574",
+}
+
 METER_EVIDENCE = {
     **WRITTEN,
     "research/frame/check_meter.py": "ed9fad06f0901eb2075827eeb81fc7d858aeb86f1b51a31f5210ca7617cf6107",
@@ -2024,7 +2082,7 @@ STRIP_SCOPES = {
 
 PEEL_EVIDENCE = {
     **WRITTEN,
-    "research/frame/check_peeling.py": "46af54034533299d2c971a5ff2f4d3c37ae3cf934d2a58da7f414a4576f57752",
+    "research/frame/check_peeling.py": "589971ea954333590e157e2e594e9be73f123b5dfa3439f723aaa0d2c641a266",
     "research/frame/peeling.md": "1bd9612ae4e29f4d7c34cb42ce8e2ee84004f79e587f7af3ba7d74185a4983cf",
     "coq/kernel/nfi/UniversalCertificationCost.v": "77e044962562770fe1c5dbc417aacd21d810962c05c468d859d7148a014889cf",
     "coq/kernel/nfi/CommitmentVsErasure.v": "f6b77b168c45d04755eb586067cbea84d48ff7babc605e695e3b55a1d493c390",
@@ -2049,6 +2107,7 @@ PEEL_EVIDENCE = {
 }
 
 PEEL_SCOPES = {
+    "X:thiele_machine_math_spec:spec:counter-not-heat": "a2790d6e8afb15b0392a5235d4224f3a0251b686cc3a21b12e47712e1b428953",
     "L-87": "1cdc87817351a75bbdeb533a97331edcc6a9e9061e7a0b67bef4543d8b4a95c0",
     "L-94": "ff9d69453d372ae96967af5d7c60636617d22840ec5c4ba0349d2830791802f8",
     "L-94a": "3aefed77dc1695b0db7fc849e7d0d7b2a0218f63687aa421912ad7785fed94ac",
@@ -2182,7 +2241,7 @@ PRICE_EVIDENCE = {
     "research/frame/Passing.v": "4ae34cef355f25a7aae7de89e217698b1a5a8630696b5e58ebfc2ca574625939",
     "research/frame/SixPrices.v": "bedcb2c44d6abea38a2a148fbc433a4798357de105a207fa4ee77bd8d575adbe",
     **WRITTEN,
-    "research/frame/check_prices.py": "2df24b99b5186bc74f702e7cc1a4a7935c0ec0ad70e696f401fb1929aa43f997",
+    "research/frame/check_prices.py": "cae99520b84b826c47d1c7129bab2082e7e0e6677ed698ee90093497ef3f756c",
     "research/frame/prices.md": "96f16a9c23c784caf00b41e51581bfb2c1fad69c2c348576d23c9f5ff0736e37",
     "monograph/checks/ch01_04.py": "dfe22234977f5c5136d410531a83ea7fbe429a7f6be192687378d752e9ce5d7c",
     "monograph/checks/ch05_more_settled.py": "74a6c78b9e7a01a6ae92d98ed15c79347b444f3f03f9da6d8e4178ce2357092b",
@@ -2216,13 +2275,15 @@ PRICE_EVIDENCE = {
     "coq/kernel/foundation/AxWindow.v": "7858829437cf7599b04ef5c453ea4aca788b14fef6da0e627568c839e5f2d7b9",
     "minimal/CompleteHost.v": "b79e93f1c77e2354a5ae40d9b69eb994b275ec123ff7619744db334fd72941fd",
     "minimal/SynchronizedCapacity.v": "1bff0e446dbbeae7e86f786d3cce8c1ee1986e030c1ac2946a02f86cb4adecbf",
-    "research/frame/Landing.v": "42747abf8575b43d6dbc21ca54ac430c19d146d6aa0f492f8fa8bf19a4211af0",
+    "research/frame/Landing.v": "7c33975965c91a403f8b9cf64d0cd224d63190df56f480c2da71f89cb1de5952",
     "monograph/checks/ch06_a_second_look.v": "8bc8854d2f2b4cc4d5782d57965433f09a47b709e75ff6b06ba0b4ca08b48819",
     "monograph/checks/ch06_merged_or_moved.v": "d35501ce5557bd9a198993b3d6599e5deec1602f3ee17c395dd0fb26bdd1e417",
     "monograph/checks/ch07_every_check_so_far.v": "d7ab20173e9376866fbaf1953f00a690c019f3f71d4c57cb8a521165be316e98",
 }
 
 PRICE_SCOPES = {
+    "X:thiele_machine_math_spec:remark-after-spec:show-move": "a38294a55d09b687d18a0ef1dca2fcdb548111f0e63473ae1dcad6038b8071be",
+    "X:thiele_machine_math_spec:spec:show-move": "2c2f52d489d06e35e000c081741c13a091d9650cd797efdd9b3c569fd0196492",
     "X:thiele_machine_math_spec:spec:clash-row": "c5be43a0177e0edcea0c614480a54939b6d17ddede4e2961164def9b4d4958a2",
     "L-70": "a9b884154a03b3516b4261d6e1d0d9f03eebd27cab7d03cbe9d0cdef1e9e9df8",
     "L-72": "1638a69614ad79fd8c6e04d334376e69845ef0ba3e5ed108cec802e9972c6cda",
@@ -2651,6 +2712,8 @@ REVIEWS = {
     ),
     **{key: Review(scope, STOPPING_EVIDENCE, BatchReplay("research/frame/check_stopping.py", key))
        for key, scope in STOPPING_SCOPES.items()},
+    **{key: Review(scope, THERMAL_EVIDENCE, BatchReplay("research/frame/check_thermal.py", key))
+       for key, scope in THERMAL_SCOPES.items()},
     **{key: Review(scope, METER_EVIDENCE, BatchReplay("research/frame/check_meter.py", key))
        for key, scope in METER_SCOPES.items()},
     **{key: Review(scope, COUNT_EVIDENCE, BatchReplay("research/frame/check_counts.py", key))
@@ -2797,6 +2860,19 @@ REVIEWS = {
         REFILL_EVIDENCE,
         replay_refill,
         requires=("PHASE-GENERAL",),
+    ),
+    "SERVICE": Review(
+        "7da929ab7148e616b692af2bb0fdc32529f0865726acf6b22c2dcc71da1a10ee",
+        {
+            **WRITTEN,
+            "tower/receipts.md": "d85c40d62464c1a6522feaf51934b35a36679f5103088716042337d252dbf538",
+            "tower/engine.py": "d14aecfd2a3cf7fc82f402cdb2dca9095b7b63b8014cb722f83f8194b773edea",
+            "tower/receipt_service.py": "047acda46a5c86a79c6be311e1cbcf8a6059cad36aee04dd29b97c5a01c23ef0",
+            "tower/examples/receipt_trials.py": "1201f533cafecad29b480ffa5e439e46d3a31c7100382684c45b1c4dc8ef91a5",
+            "tower/examples/receipt_trials.json": "5a864fd462d91d6716994d52f7cb2abba79e3d9d8a6d7c875ca5e7162db723dc",
+            "tests/test_service_delivery.py": "86132a6b735d63da8a2b62fb93801cc223b9b4f8259986cfcf8827c06499a2eb",
+        },
+        replay_service,
     ),
     "REPLAY": Review(
         "e2fcfa43eca388472d9eda2dbb092cb51c7dde5d014ccd3b524f17f4e5072c3f",
@@ -3016,7 +3092,7 @@ REVIEWS = {
             "research/frame/check_memory.py": "62ada1af5ec9988cdeb158afd5b59ea7c99a4c540de02cfc8f27336e64989af5",
             "tests/test_memory_reports.py": "765a0081ef77cb765344a5aeb171e8c8918e860c2ae09425a04295916dc2e357",
             "tests/test_book_ledger.py": "491d1d6dc8f10901976ea32e8388111cd4caf35bc604fe46048d2e194b8bf79c",
-            "tests/test_book_checks.py": "784a34ba66fd62ac7e4a32a686b021f84090426be7bb34c3c6be6c3f627410e2",
+            "tests/test_book_checks.py": "ed61302d8d5a424ae1562b11692145e70261eca7f8b1ff5f75920af26b5c0530",
             "tests/test_room_budget.py": "f6f7ce4ec8f60717667d849ec7bf71e803bbb7268e886fc3fd2f491a4a6d1f81",
             "tests/conftest.py": "f6ee292b3b13e5e3edc328a163430e0fc7d6e06bde711b256fb247ae80a55522",
             "research/papers/sealed_dephasing.tex": "714c13094384bc74e24eb30efb991e22fd4ca33c540ae8b07dc359e3bc0271bc",
@@ -3037,7 +3113,7 @@ REVIEWS = {
             "research/frame/check_memory.py": "62ada1af5ec9988cdeb158afd5b59ea7c99a4c540de02cfc8f27336e64989af5",
             "tests/test_entries.py": "30e5be86f0c61cf73de089e47c71fd3ac0e89d40418bf0d4da42756728987568",
             "tests/test_book_ledger.py": "491d1d6dc8f10901976ea32e8388111cd4caf35bc604fe46048d2e194b8bf79c",
-            "tests/test_book_checks.py": "784a34ba66fd62ac7e4a32a686b021f84090426be7bb34c3c6be6c3f627410e2",
+            "tests/test_book_checks.py": "ed61302d8d5a424ae1562b11692145e70261eca7f8b1ff5f75920af26b5c0530",
             "tests/conftest.py": "f6ee292b3b13e5e3edc328a163430e0fc7d6e06bde711b256fb247ae80a55522",
         },
         replay_entries,

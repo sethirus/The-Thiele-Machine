@@ -1119,6 +1119,9 @@ def test_price_and_window_replays_cover_the_boundaries(tmp_path, monkeypatch):
     assert "Prices.worst" in batch.SPEC["halving-piles"]
     assert "Landing.second_hidden" in batch.SPEC["two-computers"]
     assert {"Landing.exact_price", "Kernel.AxWindow.ax_window_no_exact_price"} <= batch.SPEC["clash-row"]
+    assert "Landing.CounterViews.first_cup" in batch.SPEC["show-move"]
+    assert "Landing.CounterViews.parity_prices" in batch.SPEC["show-move"]
+    assert "Landing.tight" in batch.REMARKS["show-move"]
     assert "Landing.tight" in batch.ROWS["28"]
     assert "Landing.crush" in batch.ROWS["51"]
     for key, proofs in batch.CLAIMS.items():
@@ -1290,6 +1293,7 @@ def test_cup_replay_checks_moves_start_and_chances(tmp_path, monkeypatch):
 def test_peeling_replay_checks_every_scope(tmp_path, monkeypatch):
     from research.frame import check_peeling as batch
 
+    assert batch.CLAIMS["X:thiele_machine_math_spec:spec:counter-not-heat"] == batch.SPEC["calibrated"]
     assert "ch16_the_next_level.InsideSpace.peel" in batch.SPEC["peeling"]
     assert "HistoryChecks.empty_counter" in batch.SPEC["finite-counter"]
     assert "HistoryChecks.eight_exact" in batch.ROWS["100"]
@@ -1615,3 +1619,54 @@ def test_meter_replays_match_the_printed_clauses_and_exact_assumptions():
                 output.replace(real, real + "LocalGuess : Prop\n", 1)):
         with pytest.raises(ValueError):
             meter.verify(bad)
+
+
+def test_thermal_proofs_cover_full_fence_and_memory_cases():
+    from research.frame import check_thermal as thermal
+
+    claims = thermal.CLAIMS
+    assert thermal.device("every_scale returns_or_fresh") <= claims["L-80"]
+    assert claims["L-80"] == claims[thermal.SPEC + "every-scale"]
+    assert thermal.device("fixed_device") <= claims[thermal.SPEC + "some-input"]
+    assert thermal.cases("contribution four_card_map") <= claims[thermal.SPEC + "per-state"]
+    assert thermal.cases("even_unique") <= claims[thermal.SPEC + "log-line"]
+    assert thermal.cases("step_accounting_invariant") <= claims["L-79"]
+    assert thermal.proofs("ch20_heat_floor_proof.HeatFloorProof",
+                          "column_budget bath_support driver_support") <= claims["L-114d"]
+    assert thermal.proofs("ch20_near_reset.ThermalSwap", "arbitrarily_small") <= set(thermal.NAMES)
+    for key, required in claims.items():
+        review = gate.REVIEWS[key]
+        assert required and required <= set(thermal.NAMES)
+        assert review.replay == gate.BatchReplay("research/frame/check_thermal.py", key)
+        assert set(thermal.SOURCES.values()) | set(thermal.EXAMPLES) <= review.files.keys()
+
+
+def test_thermal_replay_rejects_missing_extra_or_misplaced_assumptions():
+    from research.frame import check_thermal as thermal
+
+    closed = "Closed under the global context\n"
+    classic = "Axioms:\nClassical_Prop.classic : signature\n"
+    blocks = []
+    for name in thermal.NAMES:
+        allowed = thermal.allowed(name)
+        blocks.append("Axioms:\n" + "".join(f"{a} : signature\n" for a in sorted(allowed))
+                      if allowed else closed)
+    output = "".join(blocks)
+    thermal.verify(output)
+    assert closed in blocks and classic in blocks
+    for bad in (output + closed, output.replace(closed, "", 1),
+                output.replace(classic, closed, 1), output.replace(closed, classic, 1),
+                output.replace(classic, classic + "LocalGuess : Prop\n", 1)):
+        with pytest.raises(ValueError):
+            thermal.verify(bad)
+
+
+def test_service_review_requires_the_live_restart_and_control_trials(monkeypatch):
+    review = gate.REVIEWS["SERVICE"]
+    assert {gate.BOOK, "tower/engine.py", "tower/receipt_service.py", "tower/receipts.md",
+            "tower/examples/receipt_trials.py", "tower/examples/receipt_trials.json",
+            "tests/test_service_delivery.py"} <= review.files.keys()
+    seen = []
+    monkeypatch.setattr(gate, "room_cases", lambda root, *nodes: seen.extend(nodes))
+    assert review.replay(gate.ROOT) == "SERVICE"
+    assert seen == ["tests/test_service_delivery.py"]

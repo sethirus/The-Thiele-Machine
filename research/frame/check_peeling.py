@@ -97,6 +97,7 @@ SPEC = {
     "mixed": ROWS["104"],
 }
 CLAIMS = {f"L-{k}": v for k, v in ROWS.items()}
+CLAIMS["X:thiele_machine_math_spec:spec:counter-not-heat"] = SPEC["calibrated"]
 CLAIMS.update({f"X:thiele_machine_math_spec:spec:{k}": v for k, v in SPEC.items()})
 
 

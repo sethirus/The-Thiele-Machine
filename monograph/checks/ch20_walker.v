@@ -61,3 +61,39 @@ Proof.
 Qed.
 
 Print Assumptions heat_time_twice.
+
+(* Local detailed balance supplies opposite log odds on the two moves. *)
+Definition tick (p : R) :=
+  p * ln (p / (1-p)) + (1-p) * (- ln (p / (1-p))).
+
+Theorem mean_tick p (hp : 0 < p < 1) :
+    tick p = (2*p-1) * ln (p / (1-p)) /\
+    0 <= tick p /\ (tick p = 0 <-> p = 1/2).
+Proof.
+  unfold tick. split; [ring|].
+  replace (p * ln (p / (1-p)) + (1-p) * - ln (p / (1-p)))
+    with ((2*p-1) * ln (p / (1-p))) by ring.
+  assert (L : ln (p / (1-p)) = ln p - ln (1-p)).
+  { unfold Rdiv. rewrite ln_mult, ln_Rinv; try apply Rinv_0_lt_compat; lra. }
+  rewrite L. destruct (Rtotal_order p (1-p)) as [lt|[eq|gt]].
+  - pose proof (ln_increasing p (1-p) ltac:(lra) lt). split; [nra|split; nra].
+  - replace (2*p-1) with 0 by lra. rewrite Rmult_0_l. split; [lra|split; lra].
+  - pose proof (ln_increasing (1-p) p ltac:(lra) gt). split; [nra|split; nra].
+Qed.
+
+Theorem walker_distance p v N (hv : v = 2*p-1) (hp : 0 < v < 1) (hn : 0 <= N) :
+    tick p / v = ln ((1+v)/(1-v)) /\ 2*v <= tick p / v /\
+    tick p * time N v = heat N v /\ 2*(N*N) <= tick p * time N v * time N v.
+Proof.
+  assert (E : tick p = v * ln ((1+v)/(1-v))).
+  { rewrite (proj1 (mean_tick p ltac:(lra))), <- hv.
+    replace (p / (1-p)) with ((1+v)/(1-v)) by (subst v; field; lra). reflexivity. }
+  assert (H : tick p * time N v = heat N v) by (rewrite E; unfold time, heat; field; lra).
+  rewrite H. split; [rewrite E; field; lra|].
+  split.
+  - replace (tick p / v) with (ln ((1+v)/(1-v))) by (rewrite E; field; lra).
+    now apply ln_ratio_ge_2v.
+  - split; [reflexivity|now apply heat_time_twice].
+Qed.
+Print Assumptions mean_tick.
+Print Assumptions walker_distance.

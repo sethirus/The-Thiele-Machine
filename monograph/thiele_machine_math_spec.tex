@@ -3177,6 +3177,12 @@ of positive chance before and $B$ after. Every row from a state of $A$ puts all 
 $\sum_{x\in A}\sum_{y\in B}P(x,y)=|A|$; every column sums to one, so the same sum is at most $|B|$. A memory with
 fewer than $k$ states of positive chance leaves room for fewer than $k$ times as many as the bath has. A merge
 $f$ of two states of positive chance gives $f_*p$ fewer than $k$ of them, so $p'\ne f_*p$.
+With an independent driver supported on $d$ settings the same count multiplies both sides by $d$, since the
+driver is returned on each input. To approach reset, swap with an independent thermal bit at energies
+$0,h k_BT$ for $h>0$. The swap is a permutation and the error $1/(1+e^h)\le1/(2+h)$ tends to zero.
+This concerns the error and hence the limiting entropy bound, without asserting that the heat of this
+particular swap approaches the bound.
+
 For quantum states and a unitary step, the statement is Reeb and Wolf's Theorem 3 and the rank remark after their
 Proposition 5. For a unital step, and for a driver uncorrelated with the memory and the bath taken together and left
 unchanged (their memory register $M$), their Section 5.1 gives the inequality, using that a unital positive
@@ -3306,7 +3312,7 @@ which asks for $c\ge3$.
 $\Delta_f(p)=\sum_{y:\,q(y)>0}q(y)\,H(p_y)$, where $p_y$ is $p$ conditioned on $f\inv(y)$; by
 Lemma~\ref{spec:log-line} each $H(p_y)\le\log_2|f\inv(y)|\le\log_2m_f$. The even spread on a biggest pile
 loses $\log_2 m_f$. (b) follows from (a), as $c\in\N$. (c) A spread on two states loses $1$ bit if they merge
-with equal chances and at most $1$ in any case, and loses $0$ if they do not merge. (d) $m_f=8$.
+with equal chances and at most $1$ in any case, and loses $0$ if they do not merge. (d) $m_f=8$, and $2^2<8=2^3$. With four starts the same argument gives $2^1<4=2^2$.
 \end{proof}
 
 \argued{sec:heat}
@@ -3339,7 +3345,9 @@ dissipated work on that input is at least $k_BT\ln K$.
 
 \begin{proof}
 For the even spread on the $K$ inputs, $\frac1K\sum_x\sigma(x)=\sigma(p)+k_B\ln K\ge k_B\ln K$, and the largest
-term is at least the average.
+term is at least the average. Multiplication by $T>0$ preserves the inequality. The identity permits
+unequal costs. For two inputs take $\sigma(0)=k_B\ln 2$, $\sigma(1)=2k_B\ln 2$. The residual after
+subtracting $k_B$ times the entropy from the mean is nonnegative for every spread by Lemma~\ref{spec:log-line}.
 \end{proof}
 
 \argued{sec:heat}
@@ -3351,6 +3359,9 @@ chance on states where the box is down loses no bits under $f$.
 \end{example}
 
 \argued{sec:heat}
+
+Indeed the four landing piles, in order, are empty, $\{1\}$, $\{2,3\}$ and $\{4\}$.
+Conditioning on the box being down leaves only $1$, so the known-state result applies.
 
 \begin{theorem}[Every scale pays the same way]\label{spec:every-scale} \kind{shown}
 Let $F:X'\to X'$ be a fine step, $X\subseteq X'$ the fenced fine states, $\pi:X\to C$ onto (each coarse state is

@@ -61,7 +61,18 @@ def book_minimal_library(tmp_path_factory: pytest.TempPathFactory) -> Path:
 def test_proof_compiles_closed(proof: Path, tmp_path: Path, book_minimal_library: Path) -> None:
     work = tmp_path / proof.name
     work.write_text(proof.read_text(encoding="utf-8"), encoding="utf-8")
-    out = subprocess.run(["coqc", "-Q", str(book_minimal_library), "Minimal", str(work)],
+    # The two Chapter 22 meters import the book's certification kernel
+    # without a logical prefix. Build it in the same fresh room as the proof.
+    if proof.name in {"ch22_toll.v", "ch22_tree_floors.v"}:
+        source = ROOT / "coq/kernel/nfi/UniversalCertificationCost.v"
+        shutil.copyfile(source, tmp_path / source.name)
+        dependency = subprocess.run(["coqc", "-q", source.name], cwd=tmp_path,
+                                    capture_output=True, text=True, timeout=60)
+        assert dependency.returncode == 0, dependency.stderr
+        assert "Closed under the global context" in dependency.stdout
+        assert "Axioms:" not in dependency.stdout
+    out = subprocess.run(["coqc", "-q", "-Q", str(book_minimal_library), "Minimal", work.name],
+                         cwd=tmp_path,
                          capture_output=True, text=True, timeout=580)
     assert out.returncode == 0, (out.stdout + out.stderr)[-3000:]
     check_real_number_axioms(out.stdout)

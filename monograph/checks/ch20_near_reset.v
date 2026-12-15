@@ -91,3 +91,33 @@ End NearReset.
 
 Print Assumptions NearReset.near_reset_erases_less_than_a_bit.
 Print Assumptions NearReset.near_reset_floor_tends_to_kT_ln2.
+
+(* A bath bit of energies 0 and h*kT in thermal equilibrium. On a
+   swap the memory inherits exactly its chance of occupying the high level. *)
+Module ThermalSwap.
+Local Open Scope R_scope.
+Definition error h := / (1 + exp h).
+Theorem swap_error h : 0 < h ->
+    exp (-h) / (exp 0 + exp (-h)) = error h /\
+    0 < error h <= / (2+h).
+Proof.
+  intro hp. unfold error. pose proof (exp_pos h).
+  split.
+  - rewrite exp_0, exp_Ropp. field; lra.
+  - split; [apply Rinv_0_lt_compat; lra|].
+    apply Rinv_le_contravar; [lra|]. pose proof (exp_ineq1_le h). lra.
+Qed.
+
+Theorem arbitrarily_small eps : 0 < eps ->
+    exists h, 0 < h /\ forall x, h <= x -> 0 < error x < eps.
+Proof.
+  intro he. pose proof (Rinv_0_lt_compat eps he) as pos.
+  exists (/eps). split; [exact pos|].
+  intros x hx. destruct (proj2 (swap_error x ltac:(lra))) as [lo hi].
+  split; [exact lo|]. apply Rle_lt_trans with (/ (2+x)); [exact hi|].
+  apply Rlt_le_trans with (/ (/eps)).
+  - apply Rinv_lt_contravar; nra.
+  - rewrite Rinv_inv; lra.
+Qed.
+End ThermalSwap.
+Print Assumptions ThermalSwap.arbitrarily_small.

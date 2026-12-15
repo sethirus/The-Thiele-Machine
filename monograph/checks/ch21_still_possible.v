@@ -106,6 +106,16 @@ Proof.
   eapply r_cons; [apply f_stop_looking; [exact Hn | exact Hp | exact H1 | exact H3 | exact H2 | rewrite Nat.mul_comm; exact Ha] | apply r_nil].
 Qed.
 
+Theorem five_to_two n k : 5 <= n ->
+    (run (n * 2 ^ k, 5) (n, 2) <-> 2 <= k).
+Proof.
+  intro hn. split.
+  - intro play. pose proof (settling_takes_settled_bits n 5 2 k ltac:(lia) play).
+    destruct k as [|[|k]]; simpl in *; lia.
+  - intro hk. apply and_that_many_are_enough; try lia.
+    assert (h : 2^2 <= 2^k) by (apply Nat.pow_le_mono_r; lia). change (4 <= 2^k) in h. lia.
+Qed.
+Print Assumptions five_to_two.
 Print Assumptions settling_takes_settled_bits.
 Print Assumptions any_settling_takes_a_whole_bit.
 Print Assumptions and_that_many_are_enough.

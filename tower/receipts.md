@@ -15,3 +15,13 @@ The Python binding is `tower.receipt_service.call`. Call create with a name, val
 Across 25 independent fixture objects, both the self-reported status and the digest-checked archived status accepted four invalid current claims on every trial. The service rejected all four each time. All three accepted the genuine case. Reusing an answer on identical data passed while the service still identified its earlier edition. Every trial also exercised an exhausted finite budget and invalidation. The timing fields report a whole fixture and medians of 100 valid calls per consumer, including local socket and SQLite costs for the service and in-memory work for the other two. They measure this host and these three consumers. [Trial data](examples/receipt_trials.json) · [Replay](examples/receipt_trials.py)
 
 The restored snapshot in the fixture belongs to the client. Receipts depend on a trusted checker, a surviving authority database and a consumer which requires publication. Rolling that database and all its witnesses back together requires an independently surviving freshness record for detection.
+
+## Which copy survived?
+
+Run `python -m pytest -q --require-passes tests/test_service_delivery.py` to reproduce Chapter 16's 25 trials and the restart checks. The test compares every decision count with both the printed claim and the stored fixture. Timings depend on the host.
+
+The service compares adjacent integers in a list. Its claim is exactly `integers-in-nondecreasing-order/v1`. Publication means committing the checked list to the database. A ticket says nothing about an external deployment or a different checker.
+
+Save a copy of the authority after the first successful check. Edit the list and restart the live authority. It refuses the old ticket. Put the numbers back. It can reuse the answer about those numbers and still tell you which edition passed. Checking the new edition gives a different ticket. Retrying publication after a restart leaves one publication for that ticket. The finite edition limit, cache invalidations and charge count also survive a restart. A rejected write leaves the previous cache entry and charge count intact.
+
+Now run a separate authority on the earlier copy. That one accepts the original ticket and has never seen the new one. This is the limit in the last question at the third desk. The caller's clock can be wrong. If the authority's entire history is also replaced, detecting the replacement requires evidence outside that history.

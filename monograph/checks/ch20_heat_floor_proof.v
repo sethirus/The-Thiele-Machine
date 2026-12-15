@@ -735,6 +735,122 @@ Proof.
     rewrite <- (Push _ (InY x I)), (Shape x I), Ef. reflexivity.
 Qed.
 
+(* Count the memory settings with positive probability, even when
+   the driver itself has zero probability on some of its settings. *)
+Definition lit (x : R) := if Rlt_dec 0 x then 1 else 0.
+Definition support {A} (l : list A) (p : A -> R) := sum l (fun x => lit (p x)).
+
+Lemma support_count {A} (l : list A) p :
+    support l p = INR (length (filter (fun x => if Rlt_dec 0 (p x) then true else false) l)).
+Proof.
+  unfold support, lit. induction l as [|x l ih]; [reflexivity|].
+  cbn [sum filter]. destruct (Rlt_dec 0 (p x)); rewrite ih; cbn [length]; [rewrite S_INR|]; lra.
+Qed.
+
+Lemma lit_product x y : 0 <= x -> 0 <= y -> lit (x*y) = lit x * lit y.
+Proof.
+  intros hx hy. unfold lit. destruct (Rlt_dec 0 (x*y)), (Rlt_dec 0 x), (Rlt_dec 0 y); nra.
+Qed.
+
+Lemma support_pos {A} (l : list A) p : distribution l p -> 0 < support l p.
+Proof.
+  intros [n e]. unfold support.
+  assert (z : forall x, In x l -> 0 <= lit (p x)).
+  { intros. unfold lit. destruct Rlt_dec; lra. }
+  pose proof (sum_nonneg _ _ z) as bound.
+  destruct (Req_dec (sum l (fun x => lit (p x))) 0) as [zero|ne]; [|lra].
+  assert (h : sum l p = sum l (fun _ => 0)).
+  { apply sum_ext. intros x hx. specialize (n x hx).
+    pose proof (sum_nonneg_zero _ _ z zero x hx) as off.
+    unfold lit in off. destruct Rlt_dec; lra. }
+  rewrite sum_zero in h. lra.
+Qed.
+
+(* Each positive start sends a whole row into the allowed columns. *)
+Lemma column_budget {A} (l : list A) (W : A -> A -> R) a b :
+    doubly_stochastic l W ->
+    (forall x y, In x l -> In y l -> 0 < W x y -> a x <= b y) ->
+    sum l a <= sum l b.
+Proof.
+  intros [nonneg [rows cols]] arrow.
+  apply Rle_trans with (sum l (fun x => sum l (fun y => a x * W x y))).
+  - apply Req_le, sum_ext. intros x hx. rewrite sum_scale_l, rows by assumption. ring.
+  - rewrite sum_swap. apply sum_le. intros y hy.
+    apply Rle_trans with (sum l (fun x => b y * W x y)).
+    + apply sum_le. intros x hx. destruct (Rlt_dec 0 (W x y)) as [pos|zero].
+      * apply Rmult_le_compat_r; [lra|auto].
+      * assert (zz : W x y = 0) by (specialize (nonneg x y hx hy); lra). rewrite zz. lra.
+    + rewrite sum_scale_l, cols by assumption. lra.
+Qed.
+
+Theorem memory_support {A B} (la : list A) (lb : list B) p q W :
+    distribution la p -> distribution lb q ->
+    doubly_stochastic (list_prod la lb) W ->
+    (forall s t, In s (list_prod la lb) -> In t (list_prod la lb) ->
+       0 < W s t -> 0 < q (snd s) -> 0 < q (snd t)) ->
+    let final := apply (list_prod la lb) W (prod_dist p q) in
+    support la p <= support la (margL lb final).
+Proof.
+  intros dp dq ds stay final. set (l := list_prod la lb).
+  assert (start := prod_distribution la lb p q dp dq).
+  assert (finish : distribution l final) by (apply apply_distribution; assumption).
+  apply Rmult_le_reg_r with (support lb q); [now apply support_pos|].
+  unfold support. rewrite <- !sum_scale_r.
+  assert (factor : forall u : A -> R,
+      sum la (fun x => u x * sum lb (fun y => lit (q y))) =
+      sum l (fun s => u (fst s) * lit (q (snd s)))).
+  { intro u. unfold l. rewrite sum_prod. apply sum_ext. intros x _. rewrite <- sum_scale_l. reflexivity. }
+  rewrite !factor. apply (column_budget _ W _ _ ds).
+  intros [x y] [u v] i j edge. cbn [fst snd].
+  assert (iy := i). assert (jv := j).
+  apply in_prod_iff in iy as [ix iy]. apply in_prod_iff in jv as [ju jv].
+  rewrite <- lit_product by (first [apply (proj1 dp) | apply (proj1 dq)]; auto).
+  unfold lit. destruct (Rlt_dec 0 (p x * q y)) as [on|off].
+  - assert (dest : 0 < q v).
+    { apply (stay (x,y) (u,v) i j edge). simpl. pose proof (proj1 dp _ ix). nra. }
+    assert (pos : 0 < final (u,v)).
+    { apply Rlt_le_trans with (prod_dist p q (x,y) * W (x,y) (u,v)).
+      - apply Rmult_lt_0_compat; assumption.
+      - apply (sum_term_le l (fun s => prod_dist p q s * W s (u,v)) (x,y)); [|exact i]. intros s hs.
+        apply Rmult_le_pos; [now apply (proj1 start)|now apply (proj1 ds)]. }
+    assert (mem : 0 < margL lb final u).
+    { apply Rlt_le_trans with (final (u,v)); [assumption|].
+      apply (sum_term_le lb (fun b => final (u,b)) v); [|assumption].
+      intros b ib. apply (proj1 finish), in_prod_iff. auto. }
+    destruct Rlt_dec, Rlt_dec; lra.
+  - destruct Rlt_dec, Rlt_dec; lra.
+Qed.
+
+Theorem bath_support {A B} (la : list A) (lb : list B) p kT E W :
+    distribution la p -> lb <> [] -> doubly_stochastic (list_prod la lb) W ->
+    support la p <= support la (margL lb (apply (list_prod la lb) W
+      (prod_dist p (gibbs lb kT E)))).
+Proof.
+  intros dp ne ds. apply memory_support; auto using gibbs_distribution.
+  intros. apply gibbs_pos. assumption.
+Qed.
+
+Theorem driver_support {A B D} (la : list A) (lb : list B) (ld : list D) p r kT E W :
+    distribution la p -> lb <> [] -> distribution ld r ->
+    doubly_stochastic (list_prod la (list_prod lb ld)) W ->
+    (forall s t, In s (list_prod la (list_prod lb ld)) ->
+       In t (list_prod la (list_prod lb ld)) ->
+       snd (snd s) <> snd (snd t) -> W s t = 0) ->
+    let final := apply (list_prod la (list_prod lb ld)) W
+      (prod_dist p (prod_dist (gibbs lb kT E) r)) in
+    support la p <= support la (mem_after lb ld final).
+Proof.
+  intros dp ne dr ds keep final.
+  assert (same : support la (mem_after lb ld final) = support la (margL (list_prod lb ld) final)).
+  { unfold support, mem_after, margL. apply sum_ext. intros x _. now rewrite sum_prod. }
+  rewrite same. apply memory_support; auto using gibbs_distribution, prod_distribution.
+  intros [x [b d]] [y [c e]] i j pos. simpl.
+  destruct (Classical_Prop.classic (d=e)) as [<-|diff].
+  - unfold prod_dist. simpl. pose proof (gibbs_pos lb kT E b ne).
+    pose proof (gibbs_pos lb kT E c ne). intro h. apply Rmult_lt_0_compat; nra.
+  - pose proof (keep _ _ i j diff). lra.
+Qed.
+
 End HeatFloorProof.
 
 Print Assumptions HeatFloorProof.heat_floor_doubly_stochastic.

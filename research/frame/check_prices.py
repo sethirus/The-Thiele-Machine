@@ -132,6 +132,8 @@ SPEC = {
     "ring": ROWS["26b"], "finish-together": ROWS["26c"],
     "reader": ROWS["27b"], "four-readers": landing("four"),
     "album": landing("same_album", "hidden", "tiles"), "transcript": ROWS["28b"],
+    "show-move": landing("CounterViews.first_cup", "CounterViews.parity_prices",
+                         "CounterViews.no_fixed_price", "CounterViews.count_hidden", "exact_price"),
     "clash-row": landing("exact_price", "over") | window("ax_window_no_exact_price"),
     "and-bit": ROWS["28a"], "clerk-def": ROWS["28"], "clerk": ROWS["28"],
     "two-computers": ROWS["30"], "finite-chairs": landing("finite_chairs"),
@@ -149,6 +151,7 @@ SPEC = {
     "how-many-cups": ROWS["24c"], "toll-direction": prices("chairs", "kept", "direction"),
 }
 REMARKS = {
+    "show-move": ROWS["28"],
     "transcript": ROWS["28b"],
     "coin-lift": prices("working_witness") | names("Stopping", "membership", "toll_member", "stays"),
     "cheapest": prices("minimum", "stamp") | names("Kernel.AxThiele", "latch_is_thiele"),
