@@ -399,6 +399,31 @@ jobs:
       - name: Replay every five-register layer in the Coq kernel
         run: python scripts/check_closure.py --mode replay --partition five
 
+  # The large height-six kernels can take hours apiece. Each uses a
+  # separate temporary build and has to succeed on the same commit.
+  tree-replay:
+    name: Height-six kernel (${{ matrix.partition }})
+    runs-on: ubuntu-24.04
+    strategy:
+      fail-fast: false
+      matrix:
+        partition: [tree-9, tree-10, tree-11, tree-12]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: ./.github/actions/apt-install
+        with:
+          packages: coq ocaml ocaml-findlib
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: pip
+          cache-dependency-path: requirements.txt
+      - run: |
+          python -m pip install -q -r requirements.txt
+          python -m pip install -q -e . --no-deps
+      - name: Rebuild and verify this room from source
+        run: python scripts/check_closure.py --mode replay --partition "${{ matrix.partition }}"
+
   # Build all four publications from source before exposing the downloadable copies.
   book-build:
     name: Book build (monograph + math spec)
@@ -526,7 +551,7 @@ jobs:
   verify-summary:
     name: Verification Summary
     runs-on: ubuntu-24.04
-    needs: [build-coq, proof-check, proof-repro-gate, python-tests, five-register-replay, book-build, book-lean, dependencies]
+    needs: [build-coq, proof-check, proof-repro-gate, python-tests, five-register-replay, tree-replay, book-build, book-lean, dependencies]
     if: always()
     steps:
       - name: Check job results
@@ -543,12 +568,13 @@ jobs:
           | Proof reproducibility gate (clean rebuild + coqchk) | ${{ needs.proof-repro-gate.result }} |
           | Python Tests | ${{ needs.python-tests.result }} |
           | Five-register replay (Coq kernel) | ${{ needs.five-register-replay.result }} |
+          | Height-six kernels (9–12 places) | ${{ needs.tree-replay.result }} |
           | Book proofs (Lean) | ${{ needs.book-lean.result }} |
           | Book build | ${{ needs.book-build.result }} |
           | Dependency Scan | ${{ needs.dependencies.result }} |
 
           Critical path: build-coq → proof-check, in parallel with
-          proof-repro-gate, python-tests, five-register-replay, book-build,
+          proof-repro-gate, python-tests, five-register-replay, tree-replay, book-build,
           book-lean, dependencies.
 
           The nightly CI (Full) adds the full kernel-conversion vacuity sweep.

@@ -229,6 +229,15 @@ SPEC = {
     "lone": names("ch22_toll",
               "one_pebble_alone_costs_the_recipe the_merge_recipe_can_be_played "
               "the_recipe_can_be_played knill_recursion"),
+    "mix-walk": names("ch22_mixexact",
+              "fr_nil fr_cons_S pinned_shape canonical_fr length_fr frozen_is_cleared "
+              "lmap_ins ldiff_xor freeb_le_reach freeb_reach_succ"),
+    "mix-read": names("ch22_mixexact",
+              "frozen_is_cleared frozen_not_free untouched_is_free length_fr "
+              "free_stays_free free_up free_vector_changes_nothing "
+              "one_more_register_lifts_the_reach cut_keeps_frozen peel "
+              "touch_lmap_keep span_tl_bit pinned_touches_top") |
+        names("BoardChecks", "clear_twice frozen_growth empty_truncation"),
     "mix-whole": names("ch22_mixexact",
               "gate_free whole_answers_are_inside_the_reach"),
     "mix-free": names("ch22_mixexact",

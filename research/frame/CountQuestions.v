@@ -228,3 +228,13 @@ Proof.
     rewrite Nat.add_0_r in H. rewrite Nat.mul_add_distr_l, Nat.pow_add_r.
     eapply Nat.le_trans; [exact H|]. rewrite <- Nat.mul_assoc. apply Nat.mul_le_mono_l. exact IH.
 Qed.
+
+(* Changing the key can break an earlier certificate even with no
+   change at all to the items or grouping. *)
+Theorem old_key (X H K : Type) (h : X -> H) (v : K) (new : X -> K) x y :
+  h x = h y -> new x <> new y ->
+  safe X h (fun _ => v) /\ ~ safe X h new.
+Proof.
+  intros E D. split; [intros a b _; reflexivity|].
+  intro now. apply D. apply now. exact E.
+Qed.

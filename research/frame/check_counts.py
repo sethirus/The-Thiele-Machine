@@ -112,10 +112,13 @@ SPEC = {
     "not-proves-true": CUPS | desk("wrong"), "narrower-test": questions("narrower"),
     "cards-test": desk("cards"), "question-tree": LEAVES, "share": SHARE,
     "share-needed": tests("eight_things_and_one_question the_share_does_real_work"),
+    "clock": runs("clock_pays repeat_cost") | PAY,
+    "two-climb": runs("two_climbs"),
     "grouping": ROWS["43"], "insight": ROWS["46"], "price-flat": ROWS["46"],
     "no-wait": ROWS["47"],
 }
 REMARKS = {
+    "grouping": questions("old_key transfer lose"),
     "settled": CUPS | desk("wrong"),
     "buckets": questions("identity buckets"),
     "no-wait": runs("checked") | CUPS,

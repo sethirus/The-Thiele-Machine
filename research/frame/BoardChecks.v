@@ -107,3 +107,58 @@ Theorem projected_wall (C : CertificationSystem) q (see : cs_state C -> list N)
     m <= cs_total_cost C w -> whole (see (cs_run C w s)) k ->
     k <= (cs_total_cost C w + 1)*2^q-1.
 Proof. intros L G M H. pose proof (ceiling _ _ _ _ L G H). nia. Qed.
+
+(* Reading the walk, part (ii). Once the mask grows we can first clear
+   the old free part. This factors the new map through the old frozen
+   space, including when the new vector was already in the span. *)
+Lemma clear_twice U p T : canonical U -> length U <= p ->
+  (forall k, freeb p (fr p U) k = true -> tb T k = true) ->
+  lmap (fun v => N.ldiff v T) (fr p U) = lmap (fun v => N.ldiff v T) U.
+Proof.
+  intros C H incl. rewrite (fr_eq_lmap U p C H).
+  rewrite (lmap_lmap _ _ _ (linear_ldiff _) (linear_ldiff _)).
+  apply lmap_ext. intros x. apply ldiff_sub2. intros k. rewrite tb_freem. apply incl.
+Qed.
+
+Theorem frozen_growth U z p : canonical U -> length U <= p ->
+  reach p (fr p U) <= reach (S p) (fr (S p) (ins z U)) /\
+  length (fr (S p) (ins z U)) <= S (length (fr p U)) /\
+  length (fr (S p) U) <= length (fr p U).
+Proof.
+  intros C H. split.
+  - pose proof (free_stays_free U z p C H _ (freeb_reach_succ _ _)) as F.
+    apply freeb_le_reach in F. lia.
+  - split.
+    + assert (fits' : length (ins z U) <= S p) by
+        (pose proof (length_ins_le z U); lia).
+      rewrite (fr_eq_lmap _ _ (canonical_ins z U C) fits').
+      rewrite lmap_ins by apply linear_ldiff.
+      eapply Nat.le_trans; [apply length_ins_le|]. apply le_n_S.
+      rewrite <- (clear_twice U p _ C H).
+      * apply length_lmap.
+      * intros k. rewrite tb_freem. apply free_stays_free; assumption.
+    + rewrite (fr_eq_lmap U (S p) C (Nat.le_trans _ _ _ H (Nat.le_succ_diag_r p))).
+      rewrite <- (clear_twice U p _ C H).
+      * apply length_lmap.
+      * intros k. rewrite tb_freem. apply free_up; assumption.
+Qed.
+
+Theorem empty_truncation X p s w Y : canonical X -> length X <= p ->
+  fr p X = [] -> lmap (keepm s) X = w :: Y ->
+  (lead w - 1 <=? reach (p - 1) (fr (p - 1) Y)) = true.
+Proof.
+  intros C H empty E.
+  pose proof (length_lmap (keepm s) X) as size.
+  pose proof (canonical_lmap (keepm s) X) as canon'.
+  rewrite E in size, canon'. simpl in size.
+  destruct p as [|p]; [lia|]. replace (S p - 1) with p by lia.
+  assert (Z : fr (S p) (w :: Y) = []).
+  { rewrite <- E, (cut_keeps_frozen (sz X) _ X s C H (le_n _)).
+    - exact empty.
+    - rewrite empty. intros k (v & M & B).
+      apply span_nil in M. subst. rewrite tb_0 in B. discriminate. }
+  rewrite (fr_cons_S _ _ _ canon') in Z.
+  destruct (lead w - 1 <=? reach p (fr p Y)) eqn:L; [reflexivity|].
+  destruct (pinned_shape p w Y canon' L) as (h & K & _).
+  rewrite (fr_cons_S _ _ _ canon'), L in K. congruence.
+Qed.

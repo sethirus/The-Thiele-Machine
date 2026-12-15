@@ -1271,6 +1271,9 @@ def test_count_replay_checks_all_reports_kernel_and_examples(tmp_path, monkeypat
     assert "CheckedWrites.established" in batch.SPEC["sorter-copier"]
     assert "CheckedWrites.wrong" in batch.ROWS["33"]
     assert "CountQuestions.two_blocks" in batch.SPEC["question-split"]
+    assert {"CountRuns.repeat_cost", "CountRuns.clock_pays"} <= batch.SPEC["clock"]
+    assert "CountQuestions.old_key" in batch.REMARKS["grouping"]
+    assert "L-27" in gate.REVIEWS["X:thiele_machine_math_spec:spec:two-climb"].requires
     assert "CountRuns.endless" in batch.ROWS["40"]
     assert "CountQuestions.lose" in batch.ROWS["43"]
     assert "CountQuestions.capacity" in batch.ROWS["44"]
@@ -1633,6 +1636,8 @@ def test_thermal_proofs_cover_full_fence_and_memory_cases():
     from research.frame import check_thermal as thermal
 
     claims = thermal.CLAIMS
+    assert {"SmallPiles.pile_preimage", "SmallPiles.equal_second"} <= claims[thermal.SPEC + "raise-bits"]
+    assert claims[thermal.SPEC + "settlement-counts"] == claims["L-107a"]
     assert thermal.device("every_scale returns_or_fresh") <= claims["L-80"]
     assert claims["L-80"] == claims[thermal.SPEC + "every-scale"]
     assert thermal.device("fixed_device") <= claims[thermal.SPEC + "some-input"]
@@ -1715,13 +1720,16 @@ def test_parallel_replays_are_disjoint_complete_and_cannot_sign_off(monkeypatch,
             return key
         return visit
     entries = {key: replace(review, replay=record(key)) for key, review in gate.REVIEWS.items()}
-    for part in ("five", "book"):
+    for part in gate.PARTITIONS:
+        start = len(visits)
         with pytest.raises(ValueError, match="full replay"):
             gate.check(gate.ROOT, entries, "require", part)
         assert gate.check(gate.ROOT, entries, "replay", part) == 0
         assert "No closure verdict" in capsys.readouterr().out
         if part == "five":
             assert tuple(visits) == gate.FIVE_CLOCK
+        if part in gate.TREE_JOBS:
+            assert visits[start:] == [gate.TREE_JOBS[part]]
     assert sorted(visits) == sorted(entries)
     entries[gate.FIVE_CLOCK[0]] = replace(entries[gate.FIVE_CLOCK[0]], requires=())
     with pytest.raises(ValueError, match="clock comparisons"):
@@ -1916,3 +1924,89 @@ def test_lean_replay_job_installs_its_own_coq_quantum_libraries():
     assert {"coq", "libcoq-mathcomp-field", "libcoq-mathcomp-analysis"} <= set(packages)
     assert "all_field." in setup and "From mathcomp.analysis Require Import forms." in setup
     assert 'coqc -q -noglob "$RUNNER_TEMP/CheckImports.v"' in setup
+
+
+def test_scope_checks_keep_distinct_sources_and_conditional_proofs(monkeypatch):
+    from research.frame import check_scope_reviews as scope
+    from research.frame import check_strips
+
+    assert set(scope.replay()) == set(gate.SCOPE_ROWS)
+    items = gate.inventory(gate.ROOT)
+    for key in gate.SCOPE_ROWS:
+        review = gate.REVIEWS[key]
+        assert review.replay.key == key and review.replay.script in review.files
+        assert "research/frame/scope_reviews.md" in review.files
+        assert items[key].track == "Evidence"
+    for name in (scope.PAPER, scope.SPEC + "recipe"):
+        assert {"L-T14", "L-T18"} <= set(gate.REVIEWS[name].requires)
+    assert {"BoardChecks.frozen_growth", "BoardChecks.empty_truncation",
+            "ch22_mixexact.peel"} <= check_strips.SPEC["mix-read"]
+    assert gate.REVIEWS[scope.SPEC + "mix-read"].requires == (scope.SPEC + "mix-walk",)
+    items = gate.inventory(gate.ROOT)
+    items[scope.PAPER] = replace(items[scope.PAPER], scope="simpler recipe")
+    with pytest.raises(ValueError, match="recipe mismatch"):
+        scope.strip(items)
+    book = (gate.ROOT / gate.BOOK).read_text()
+    with pytest.raises(ValueError, match="belief"):
+        scope.beliefs(items, book.replace(" & belief & ", " & shown & "))
+    with pytest.raises(ValueError, match="new use"):
+        scope.beliefs(items, book + r"\ref{spec:measurement}")
+    monkeypatch.setattr(scope, "pieces", lambda n, s, m: iter([0]))
+    with pytest.raises(ValueError):
+        scope.strip(gate.inventory(gate.ROOT))
+
+
+def test_five_event_count_rejects_changed_cells_or_missing_qualifiers():
+    from research.frame import check_copies
+
+    book = (gate.ROOT / gate.BOOK).read_text()
+    check_copies.check_table(book)
+    for fragment in ("None across blocks", "Stake liable for conflicting votes",
+                     "gas allowance is renewed each block", "Transparency & None",
+                     "separate penalty for prolonged inactivity"):
+        with pytest.raises(ValueError):
+            check_copies.check_table(book.replace(fragment, "changed"))
+    for key in gate.EVENT_ROWS:
+        assert set(check_copies.SOURCES.values()) <= gate.REVIEWS[key].files.keys()
+    assert "FiveEvents.table_exact" in check_copies.ROWS["five-count"]
+    assert "FiveEvents.scope_matters" in check_copies.ROWS["copy-not-system"]
+    assert "X:thiele_machine_math_spec:spec:five-count" in gate.REVIEWS["L-65"].requires
+
+
+def test_progress_workflow_runs_every_partition_and_requires_all_results():
+    workflow = (gate.ROOT / ".github/workflows/ci.yml").read_text()
+    jobs = dict(re.findall(r"^  ([a-z-]+):\n((?:    .*\n|\n)+)", workflow, re.M))
+    assert "partition: [" + ", ".join(gate.TREE_JOBS) + "]" in jobs["tree-replay"]
+    needs = re.search(r"^    needs: \[(.+)\]$", jobs["verify-summary"], re.M)[1].split(", ")
+    assert gate.replay_partition("FUTURE-ROW") == "book"
+    for name, part in (("five-register-replay", "five"), ("book-lean", "book"),
+                       ("tree-replay", '"${{ matrix.partition }}"')):
+        assert name in needs
+        assert f"--mode replay --partition {part}" in jobs[name]
+    missing = dict(gate.REVIEWS)
+    del missing["TREE-TWELVE"]
+    with pytest.raises(ValueError, match="incomplete tree registration"):
+        gate.check(gate.ROOT, missing, "replay", "tree-12")
+
+
+def test_registered_observations_replay_offline():
+    from research.pointer import replay_observations as observed
+    assert set(observed.replay()) == set(gate.OBSERVATION_ROWS)
+
+
+def test_inclusion_rejects_different_sibling():
+    import json
+    from research.pointer import replay_observations as observed
+    saved = json.loads((observed.DATA / "ct.json").read_text())
+    path = saved["proof"]["audit_path"]
+    path[0], path[1] = path[1], path[0]
+    with pytest.raises(ValueError, match="invalid inclusion proof"):
+        observed.inclusion(saved)
+
+
+def test_missing_trace_cannot_count_as_a_failed_write():
+    from research.pointer import replay_observations as observed
+    records = [dict(id="A", height=0, index=0, verdict="fail", value="1")]
+    blocks = [dict(height=0, transactions=2, candidates=[[1, "tx", ["A"]]])]
+    with pytest.raises(ValueError, match="missing or mismatched decision"):
+        observed.follow(records, blocks, iter(()), 0)

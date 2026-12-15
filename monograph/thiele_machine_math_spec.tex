@@ -3054,6 +3054,17 @@ The 211 writes are not evidence for the revision. A fresh sample of sixteen late
 for it.
 \end{remark}
 
+The fresh test used blocks 23,000,000 through 23,000,015. Two of the sixteen sampled
+transactions made no priced record. Of the other fourteen, thirteen left at least one
+record that passed and one left none. Thus $2\cdot13>14$ and the revised prediction
+passed this sample. Counting writes instead gives 72 passes and 47 failures out of 119.
+All sixteen parent and child comparisons passed again. Here a different sender means
+a different address. The test observes a later successful transaction loading that slot
+value and using it in a branch, within the registered window. It cannot identify the
+people behind the addresses. In the unpriced controls, GitHub selected a revision but
+skipped the job, and a SQLite reader kept the old view after a commit while a fresh
+reader saw the new one. Neither control enters a fee denominator.
+
 \argued{sec:worth-keeping}
 
 \begin{example}[A rival event that is copied and relied on]\label{spec:base-fee} \kind{shown}

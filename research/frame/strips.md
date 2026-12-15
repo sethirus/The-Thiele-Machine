@@ -218,3 +218,27 @@ second. [Butterfly.v](Butterfly.v) checks both directions in a commutative
 ring. There is no division by a possibly noninvertible number. For example,
 modulo 15, a weight of 2 works with d equal to 4, but a weight of 3 fails.
 With weight 3 the inputs (0,0) and (0,5) give the very same pair.
+
+### The walk and its five reading rules
+
+For the printed mix-walk and mix-read statements use a canonical basis in
+descending leading coordinate. Its tail is the kernel of the top coordinate.
+Replacing a top representative by another adds a tail vector. Clearing the
+lower free mask sends the difference into the lower frozen space by
+frozen_is_cleared. Both choices therefore generate the same next span.
+
+1. Projection, support and rank use frozen_is_cleared, frozen_not_free,
+   untouched_is_free and length_fr.
+2. free_stays_free gives inclusion. Apply it to the old reach plus one and
+   use freeb_le_reach to compare reaches. Clearing the old mask before the
+   larger one gives the same projection (clear_twice). The new span is the
+   image of the old frozen span with at most one generator added. With a
+   blank place there is no new generator. frozen_growth checks both bounds.
+3. free_vector_changes_nothing covers arbitrary vectors on free coordinates.
+4. one_more_register_lifts_the_reach gives the full increment.
+5. cut_keeps_frozen works above the frozen top, and at every cutoff when
+   the frozen space is zero. empty_truncation excludes a pinned top in the
+   latter case. For a nonempty frozen basis peel gives the leading pivot,
+   its pinned status and the lower frozen basis. span_tl_bit makes every
+   lower vector zero there. Adding the pivot changes that bit to one,
+   so the tail is exactly the claimed kernel.

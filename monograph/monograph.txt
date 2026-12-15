@@ -10644,26 +10644,30 @@ block used more gas than its target.” Whether that event passes the independen
               either side of a real commit. These were two processes I ran on SQLite 3.45.1. I can
               tell you which edition each used. Counting them as two independent organizations
               would give me credit for being in two places at once.
-                  Neither case priced the making of the record. The two other samples fixed in
-              advance were sixteen pairs of Ethereum blocks and an entry in a public certificate
-              log. I still couldn’t check the certificate entry. Ethereum I could. Before I looked at a
-              single later read, I wrote down a rule that counts only what happens on the chain.
-              A priced write is relied on if, within the next 7,200 blocks, about a day, a successful
-              transaction from somebody else loads that exact value and branches on it. Anyone
-              can read Ethereum privately, so the rule can miss a real reader. It can’t invent one.
-                  All sixteen blocks were finalized, and every child’s base fee was exactly what the
-              rule gives from its parent’s gas figures. The rival was there wherever the established
-              record was. The first prediction survived these sixteen cases.
-                  The second didn’t. The first transactions in those blocks made 211 priced writes.
-              Ninety-nine were loaded and acted on by another sender within the day. A hundred
-                                                             19.5 Where the argument has got to   279
+                  Neither case charged for making the record. For my third test I picked the first
+              entry in a public certificate log. On December 9 I couldn’t even get the paperwork.
+              Four days later I could check that the entry was in the log. I could also find somebody
+              else’s copy of the entry. Had they checked it against the very same signed page count
+              and fingerprint I had? Theirs belonged to a different edition. I still can’t answer that
+              question.
+                  That left sixteen pairs of Ethereum blocks. Before looking at later reads I decided
+              what I’d count. A different sender has to load the value from that slot and use it
+              to choose which way to go in a successful transaction, later in the same block or
+              within the next 7,200 blocks, about a day. I can see a change of address. I can’t tell
+              whether the same person owns both addresses, or who read the record in private.
+                                                               19.5 Where the argument has got to   279
 
 
-and twelve weren’t. Seventy were never touched again. Twenty-four were acted
-on only by the sender who wrote them. Eighteen were read or rewritten but never
-decided anything. The claim that every priced record is relied on by somebody else
-failed, and so did the weaker claim that most of them are. Only the weakest reading
-held: the one priced instruction does carry records other people use.
+    All sixteen blocks were finalized, and every child’s base fee was exactly what the
+rule gives from its parent’s gas figures. The rival was there wherever the established
+record was. The first prediction survived these sixteen cases.
+    The second didn’t. The first transactions in those blocks made 211 priced writes.
+Ninety-nine were loaded and acted on by another sender within the day. A hundred
+and twelve weren’t. Seventy went untouched during the watch. Twenty-four were
+acted on only by the sender who wrote them. Eighteen were read or rewritten but
+never decided anything. The claim that every priced record is relied on by somebody
+else failed, and so did the weaker claim that most of them are. Only the weakest
+reading held: the one priced instruction does carry records other people use.
     What should I make of that? Somebody paid for each of those 112 writes. Often
 the payer is the one who comes back for it: a program keeps its own books and
 reads them on its next turn. That’s reliance, but not by somebody who didn’t make
@@ -10684,25 +10688,24 @@ transactions made a priced record. Thirteen of those left at least one that anot
 sender read and branched on within a day, and one left none. So the revised claim
 passed, thirteen of fourteen. The first claim held again in all sixteen pairs. Counted
 record by record, the fresh blocks still refute the old claim that every priced record
-is relied on, since 47 of their 119 went unused. But 72 of the 119 were relied on, a
+is relied on, since 47 of their 119 failed the test. But 72 of the 119 were relied on, a
 majority this time, where the first sample had 99 of 211.
 
 
 19.5 Where the argument has got to
-
 Let me try the question from the beginning once more. I want to know which box
 is worth keeping. A one-way lid will give me a perfectly good box, but so far I can
 make one for a two and one for a six. Where along the way could a reason for
 choosing between them have come in?
-   Start with the move that closes a lid for good. If the same update keeps all the
-already shut states shut and admits another one, all those starting arrows have to
-go somewhere. With only finitely many shut states, there’s one more starting arrow
-than there are places for them to land. Two arrows must meet. If the update is
-one-to-one instead, the fresh arrival forces an endless supply of different places
-under repeated updates. Those were the counts in Chapters 1 and 2. Chapter 3 was
 280   19 Which box is worth keeping
 
 
+                 Start with the move that closes a lid for good. If the same update keeps all the
+              already shut states shut and admits another one, all those starting arrows have to
+              go somewhere. With only finitely many shut states, there’s one more starting arrow
+              than there are places for them to land. Two arrows must meet. If the update is
+              one-to-one instead, the fresh arrival forces an endless supply of different places
+              under repeated updates. Those were the counts in Chapters 1 and 2. Chapter 3 was
               where I actually chose to put a price on merging arrows. With that choice the finite
               permanent rise costs at least one. Chapter 4’s little machine lets you try it: start
               open or shut, do the closing move, and see both arrows end at shut.
@@ -10736,20 +10739,21 @@ under repeated updates. Those were the counts in Chapters 1 and 2. Chapter 3 was
               different bare positions still have different destinations. Something was lost from
               one such pile, even though two different bare working states haven’t become the
               same one.
-                 Chapter 16 let the machine use a checked answer. We tried four ways to handle a
-              change to the data. One left us trusting a result worked out for yesterday’s numbers.
-              In Chapter 17 we handed the machine a tray of programs. It could record the result
-              of a particular check. Under the conditions of the tray proof it couldn’t decide every
-              card’s behavior itself. In Chapter 18 I looked for the charge in five actual designs
-              and found one fee at the selected write. None of those counts tells me by itself
-                                                 19.6 Does the list of requirements pick out the toll?   281
+                                                19.6 Does the list of requirements pick out the toll?   281
 
 
+   Chapter 16 let the machine use a checked answer. We tried four ways to handle a
+change to the data. One left us trusting a result worked out for yesterday’s numbers.
+In Chapter 17 we handed the machine a tray of programs. It could record the result
+of a particular check. Under the conditions of the tray proof it couldn’t decide every
+card’s behavior itself. In Chapter 18 I looked for the charge in five actual designs
+and found one fee at the selected write. None of those counts tells me by itself
 which record real readers will take up. That’s why I’ve stated the pointer thesis in a
 form that can lose a case.
 
 
 19.6 Does the list of requirements pick out the toll?
+
 Could I avoid making a choice about the reading by writing down enough sensible
 rules for the price? Let’s be the people who have to put actual numbers on a price
 list. There are only three positions, blank, once and twice. The box reads no at blank

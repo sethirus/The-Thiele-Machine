@@ -170,3 +170,36 @@ Proof.
   { induction l; intros; simpl; [reflexivity|]. now rewrite IHl. }
   rewrite <- (E w x). exact (count _ _ _ p (fun _ => 0%Z) _ (cs_cert_costs C) x w).
 Qed.
+
+Section Prices.
+Variables (X I R : Type) (next : X -> I -> X).
+Variables (read : X -> R) (leq : R -> R -> Prop) (price : I -> nat).
+
+(* The extra halving hypothesis is only used for the entropy bound,
+   replayed separately in ch06_the_certainty_count. *)
+Theorem two_climbs
+    (grows : forall x i, leq (read x) (read (next x i)))
+    (paid : forall x i, ~leq (read (next x i)) (read x) -> 1 <= price i)
+    x i total :
+  leq (read x) (read (next x i)) /\ total <= total + price i /\
+  (~leq (read (next x i)) (read x) -> total + 1 <= total + price i).
+Proof.
+  split; [apply grows|]. split; [lia|]. intro H. specialize (paid x i H). lia.
+Qed.
+
+Variable up : X -> bool.
+Definition pays (c : I -> nat) :=
+  forall x i, up x = false -> up (next x i) = true -> 1 <= c i.
+
+Theorem clock_pays : pays (fun _ => 1).
+Proof. unfold pays; auto. Qed.
+
+Theorem repeat_cost : pays price ->
+  forall x i, up x = false -> up (next x i) = true ->
+  2 <= cost X I next (fun _ => price) x [i;i] /\
+  cost X I next (mark X I next up) x [i;i] = 1.
+Proof.
+  intros H x i A B. specialize (H x i A B).
+  cbn [cost]. unfold mark. rewrite A,B. split; [lia|reflexivity].
+Qed.
+End Prices.

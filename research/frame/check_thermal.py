@@ -19,6 +19,7 @@ SOURCES.update({f"{name}.v": f"monograph/checks/{name}.v" for name in (
     "ch00_free_room", "ch00_free_loopholes", "ch21_still_possible", "ch20_heat_floor_proof",
     "ch20_driver_and_exact_reset", "ch20_near_reset", "ch20_uniform_piles", "ch20_every_scale",
     "ch20_walker", "ch20_newton")})
+SOURCES["SmallPiles.v"] = "research/frame/SmallPiles.v"
 SOURCES["HeatChecks.v"] = "research/frame/HeatChecks.v"
 EXAMPLES = {f"monograph/checks/ch20_{name}.py": "failures: 0 []" for name in ("heat", "heat_floor")}
 
@@ -93,6 +94,8 @@ CLAIMS = {
     SPEC + "every-scale": FENCE,
     SPEC + "walker": WALK,
 }
+CLAIMS[SPEC + "settlement-counts"] = CLAIMS["L-107a"]
+CLAIMS[SPEC + "raise-bits"] = CLAIMS["L-74"] | proofs("SmallPiles", "pile_preimage equal_second")
 NAMES = sorted(RESET | LIMIT | set.union(*CLAIMS.values()))
 
 
@@ -103,7 +106,7 @@ def query():
 
 # Exact Coq 8.18 reports. In particular, the infinite-fence case
 # uses excluded middle while the original finite proof does not.
-PURE = (ROOM | COIN | RESET | BLANKS | cases("four_or_eight newcomer")
+PURE = ({"SmallPiles.pile_preimage"} | ROOM | COIN | RESET | BLANKS | cases("four_or_eight newcomer")
         | device("coarse_merges_nothing some_input_pays") | {"Minimal.NoisyChairs.noisy_chairs"})
 CLASSIC = device("returns_or_fresh every_scale")
 BASE = {"ClassicalDedekindReals.sig_forall_dec", "FunctionalExtensionality.functional_extensionality_dep"}

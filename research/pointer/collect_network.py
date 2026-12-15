@@ -143,9 +143,9 @@ def verify_signed(key, message, signature, der=False):
         subprocess.run(cmd + [str(msg)], check=True, stdout=subprocess.DEVNULL)
 
 
-def certificate_transparency(list_url, list_signature_url, pubkey):
-    raw = fetch(list_url)
-    verify_signed(pubkey.read_bytes(), raw, fetch(list_signature_url))
+def certificate_transparency(list_url, list_signature_url, pubkey, *, read=fetch):
+    raw = read(list_url)
+    verify_signed(pubkey.read_bytes(), raw, read(list_signature_url))
     directory = json.loads(raw)
     instant = datetime(2026, 12, 9, tzinfo=timezone.utc)
 
@@ -163,7 +163,7 @@ def certificate_transparency(list_url, list_signature_url, pubkey):
         raise ValueError("no eligible v1 log")
     log = min(logs, key=lambda l: l["log_id"])
     url = log["url"].rstrip("/") + "/ct/v1/"
-    head = json.loads(fetch(url + "get-sth"))
+    head = json.loads(read(url + "get-sth"))
     size = head["tree_size"]
     if size < 1:
         raise ValueError("no leaf zero")
@@ -182,10 +182,10 @@ def certificate_transparency(list_url, list_signature_url, pubkey):
     verify_signed(
         key, b"\x00\x01" + struct.pack(">QQ", head["timestamp"], size) + root, tls[4:], der=True
     )
-    entry = json.loads(fetch(url + "get-entries?start=0&end=0"))["entries"][0]["leaf_input"]
+    entry = json.loads(read(url + "get-entries?start=0&end=0"))["entries"][0]["leaf_input"]
     leaf = sha(b"\x00" + base64.b64decode(entry, validate=True))
     proof = json.loads(
-        fetch(
+        read(
             url
             + "get-proof-by-hash?"
             + urlencode(dict(hash=base64.b64encode(leaf).decode(), tree_size=size))
